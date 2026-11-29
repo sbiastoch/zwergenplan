@@ -6,12 +6,11 @@
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
-     "title": "Waldkrabbelgruppe (Eltern-Kind, donnerstags 10–11 Uhr)",
-     "summary": "Eltern-Kind-Gruppe im Wald am Faberpark, Treffpunkt laut Beschreibung Bogen an der Weiherbrücke. Jeden Donnerstag außer in den Schulferien, bei fast jedem Wetter. Einstieg jederzeit möglich.",
+     "title": "Waldkrabbelgruppe (Donnerstag, Faberpark)",
+     "summary": "Eltern-Kind-Gruppe im Wald, donnerstags 10–11 Uhr, bei fast jedem Wetter; in den Schulferien findet sie nicht statt. Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke im Faberpark.",
      "topics": [
       "waldgruppe",
-      "krabbelgruppe",
-      "eltern-kind-gruppe"
+      "krabbelgruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -19,9 +18,13 @@
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333422.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
      "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung angegeben, einfach zum Treffpunkt kommen"
+      "status": "unbekannt",
+      "note": "Keine Angabe zu Anmeldung oder Plätzen in der Quelle."
      },
      "schedule": {
       "kind": "weekly",
@@ -38,14 +41,13 @@
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
      "title": "Rhythmik mit Eltern und Kindern (1–3 Jahre)",
-     "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils, freitags im Kleinen Saal des Gemeindehauses Eibach. Anmeldung laut Kalender nicht angegeben, bei der Gemeinde erfragen.",
+     "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils, freitags 9:30–10:30 Uhr im Kleinen Saal des Gemeindehauses Eibach. Außerhalb der Ferien.",
      "topics": [
       "musik",
-      "singen",
-      "eltern-kind-gruppe"
+      "singen"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8107099.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
@@ -56,7 +58,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung, bei der Gemeinde erfragen"
+      "note": "Keine Angabe zu Anmeldung oder Plätzen in der Quelle."
      },
      "schedule": {
       "kind": "weekly",
@@ -72,11 +74,10 @@
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
-     "title": "Mini-Gottesdienst zu Lucia (Kinder 0–3 Jahre mit Geschwistern)",
-     "summary": "Familiengottesdienst für Kleinkinder von 0 bis 3 Jahren mit Geschwistern in der Johanneskirche. Einmaliger Termin am 17.12.2026.",
+     "title": "Mini-Gottesdienst Lucia (Kinder 0–3 Jahre mit Geschwistern)",
+     "summary": "Kurzer Gottesdienst in der Johanneskirche für Kinder von 0 bis 3 Jahren mit Geschwistern.",
      "topics": [
-      "krabbelgottesdienst",
-      "elterntreff"
+      "krabbelgottesdienst"
      ],
      "format": "einmalig",
      "registration": "ohne-anmeldung",
@@ -89,8 +90,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung angegeben"
+      "status": "unbekannt",
+      "note": "Keine Angabe zu Anmeldung oder Plätzen in der Quelle."
      },
      "schedule": {
       "kind": "dates",
@@ -105,10 +106,11 @@
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
-     "title": "Waldkrabbelgruppe im Faberpark",
-     "summary": "Eltern-Kind-Gruppe im Wald: donnerstags 10–11 Uhr am Bogen an der Weiherbrücke im Faberpark, außer in Schulferien und bei fast jedem Wetter.",
+     "title": "Waldkrabbelgruppe (Do 10–11 Uhr, Faberpark)",
+     "summary": "Eltern-Kind-Gruppe im Wald am Faberpark, jeden Donnerstag von 10 bis 11 Uhr, außer in den Schulferien und bei fast jedem Wetter. Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke.",
      "topics": [
       "waldgruppe",
+      "krabbelgruppe",
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
@@ -117,13 +119,9 @@
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333426.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
      "category": "bewegung",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig, Treffpunkt laut Katalog: Bogen an der Weiherbrücke, Faberpark"
+      "status": "unbekannt",
+      "note": "Keine Anmeldung in der Quelle genannt; Treffpunkt s. Beschreibung"
      },
      "schedule": {
       "kind": "weekly",
@@ -139,8 +137,7 @@
    ],
    "inputHash": "0e82dc602ad5f902758163a29689aad3a66dcd1920d7ba797a7ba71d5f956701",
    "dated": {
-    "2026-11-28": "d03a3a920e664f993ac09089b134329d10ee47c4070093d6b5a8c6a9b09e8926",
-    "2026-11-29": "a7c6a5ca58257a46d02792bb9d596279f4f3c48a8f74d217ef65ccf52042b273",
+    "2026-11-29": "d3facca9feea0769fe932025deda436594b7a84e761fd67b1f83cde0389ae21f",
     "2026-11-30": "e068985acace188364c5b5b00fcf316d6703fdde9a6cb1303ba8e13d399b8128",
     "2026-12-01": "08b6ea7e631e50e3adcdc1171c02ef60b0171e1dd09e3d23f55e9337c9896254",
     "2026-12-02": "dda17e7f54eb3210b695017422e5be7e0c19b0346fa672abcde5c8fab18c5feb",
@@ -303,8 +300,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-28T10:18:30+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "changedAt": "2026-11-29T10:13:51+01:00",
    "partsHash": "fba2a6efe99605faf2d92f3badbfe71942e1dd98593fb6249346c6ccbd4b1fc1"
   },
   "kandidaten": {
@@ -348,7 +345,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-11-29T10:13:51+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "sources": [
     "evtermine"

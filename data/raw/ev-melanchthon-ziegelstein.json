@@ -213,7 +213,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-11-29T10:13:51+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "partsHash": "7a588f5684743d34f43b434b2b4bca9b975902153d2249675e9a712e6c1c9142"
   },
@@ -222,8 +222,8 @@
     {
      "providerId": "ev-melanchthon-ziegelstein",
      "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe für Eltern mit Kindern von 0 bis 3 Jahren",
-     "summary": "Eltern tauschen sich über den Erziehungsalltag aus und bekommen pädagogische Anregungen. Die Kinder spielen zusammen und hören Lieder und Geschichten. Anmeldung und Kosten nennt der Eintrag nicht; bitte bei der Gemeinde nachfragen.",
+     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren",
+     "summary": "Treffen für Eltern mit Kleinkindern: Austausch über den Familienalltag, Anregungen zu Ernährung, Entwicklung und Sprache, gemeinsames Singen und Geschichten, erste Spielerfahrungen in der Gruppe für die Kinder. Dienstags 9:30–11 Uhr; Anmeldung und Kosten sind in der Quelle nicht angegeben.",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -240,7 +240,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Eintrag; Anfrage bei der Melanchthonkirche Ziegelstein."
+      "note": "Keine Angabe zu Plätzen oder Anmeldung in der Quelle; Nachfrage beim Veranstalter im Gemeindehaus, Gumbinner Straße 12"
      },
      "schedule": {
       "kind": "dates",
@@ -340,6 +340,10 @@
        {
         "start": "2027-06-29T09:30",
         "end": "2027-06-29T11:00"
+       },
+       {
+        "start": "2027-07-06T09:30",
+        "end": "2027-07-06T11:00"
        }
       ]
      },
@@ -371,12 +375,13 @@
     "2027-06-08": "1f21f504645677a2d49ade2540a777c2f0400a69622340686e2b223d37a63986",
     "2027-06-15": "69880417a4ee35dd729a7d1024aad31ae83a74f5f49cd1381c9d889c942d5188",
     "2027-06-22": "4596dbf958b04b644aa9bd9927f03ec6b0c0ed8cca926b3f3ad21ea4207446e9",
-    "2027-06-29": "0026a10fa8b94d6284cbae2c136257e78b6799d81d7a078b40d9d203b4cb21f3"
+    "2027-06-29": "0026a10fa8b94d6284cbae2c136257e78b6799d81d7a078b40d9d203b4cb21f3",
+    "2027-07-06": "2480813979d0e3d891b7833102679e85844015774aabd9a5f4836443555068a2"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-28T10:18:30+01:00",
-   "changedAt": "2026-11-27T11:02:31+01:00",
+   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "changedAt": "2026-11-29T10:13:51+01:00",
    "sources": [
     "evtermine"
    ],

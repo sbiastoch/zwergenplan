@@ -39,7 +39,7 @@
    "inputHash": "7bbe49055391106f61ef39bab34929a32e88ad5d2a16343c8ed635f0f2279dec",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-11-29T10:13:51+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
   },
@@ -49,11 +49,11 @@
      "providerId": "kath-st-martin-nordstadt",
      "venueId": "kath-st-martin-nordstadt",
      "title": "Kleinkindergottesdienst (0–8 Jahre)",
-     "summary": "Gottesdienst für Kleinkinder im Pfarrzentrum St. Martin, laut Ankündigung für Kinder von 0 bis 8 Jahren. Auf der Terminseite steht der Termin am 13. Dezember 2026.",
+     "summary": "Gottesdienst für die Kleinsten von 0 bis 8 Jahren im Pfarrzentrum St. Martin. Zur Anmeldung und zum Preis macht die Seite keine Angaben; Fragen beantwortet das Pfarrbüro.",
      "topics": [
       "krabbelgottesdienst"
      ],
-     "format": "regelmaessig",
+     "format": "einmalig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://st-martin-nuernberg.de/aktuelles/termine",
@@ -65,7 +65,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf der Seite"
+      "note": "Keine Anmeldung auf der Seite genannt; Pfarrbüro Tel. 0911 9909 8871"
      },
      "schedule": {
       "kind": "dates",
@@ -78,11 +78,11 @@
      }
     }
    ],
-   "inputHash": "be81c76ca2f3b3bd4a16b44d2556af2926756222719e20d60e0fa98f53f28d31",
+   "inputHash": "e5e818ab66d4591e4b7534f872a006bd1026ce9f433d9b346301fd0823994033",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-28T10:18:30+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "changedAt": "2026-11-29T10:13:51+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
   }
  }
