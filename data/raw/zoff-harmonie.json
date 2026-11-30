@@ -6,8 +6,8 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP (Babys geb. April–Juni 2026)",
-     "summary": "Entwicklungsbegleitung mit Spiel- und Bewegungsanregungen für Babys und ihre Eltern. Läuft noch bis 15. Dezember 2026; Plätze und Einstieg auf der Detailseite prüfen.",
+     "title": "PEKiP-Gruppe Di 9:30 (Babys geb. April–Juni 2026)",
+     "summary": "Entwicklungsbegleitung für Eltern mit ihren Babys, mit Spiel- und Bewegungsanregungen. Der Kurs läuft seit September und geht im Dezember weiter; Plätze stehen auf der Detailseite.",
      "topics": [
       "pekip"
      ],
@@ -19,25 +19,25 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Plätze auf der Detailseite prüfen (Anmeldung über das Online-Formular)"
+      "note": "Platzangabe auf der Detailseite prüfen; Anmeldung über das Online-Formular"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TU"
       ],
-      "interval": 1,
       "start": "09:30",
+      "end": "11:00",
       "from": "2026-12-01",
       "until": "2026-12-15",
-      "skipHolidays": false
+      "skipHolidays": true
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP (Babys geb. Dez. 2025–Feb. 2026)",
-     "summary": "Entwicklungsbegleitung mit Spiel- und Bewegungsanregungen für Babys und ihre Eltern. Laut Übersicht ausgebucht; läuft noch bis 15. Dezember 2026.",
+     "title": "PEKiP-Gruppe Di 11:30 (Babys geb. Dez. 2025–Feb. 2026)",
+     "summary": "Entwicklungsbegleitung für Eltern mit ihren Babys, mit Spiel- und Bewegungsanregungen. Die Gruppe ist laut Angebot ausgebucht.",
      "topics": [
       "pekip"
      ],
@@ -49,25 +49,25 @@
      "category": "babykurse",
      "availability": {
       "status": "ausgebucht",
-      "note": "In der Übersicht als ausgebucht markiert"
+      "note": "im Angebot als ausgebucht markiert"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TU"
       ],
-      "interval": 1,
       "start": "11:30",
+      "end": "13:00",
       "from": "2026-12-01",
       "until": "2026-12-15",
-      "skipHolidays": false
+      "skipHolidays": true
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "Singen mit dem Baby (Kinder 4–12 Monate)",
-     "summary": "Gemeinsames Singen mit dem Baby, mit Liedern für Alltagssituationen, Kniereitern und Fingerspielen. Läuft noch bis 15. Dezember 2026; Plätze auf der Detailseite prüfen.",
+     "title": "Singen mit dem Baby (Musikkurs, Babys 4–12 Monate)",
+     "summary": "Lieder, Fingerspiele und Kniereiter für Eltern mit Babys ab 4 Monaten. Der Kurs läuft bereits seit Mitte November; ein späterer Einstieg ist nicht angegeben.",
      "topics": [
       "musik",
       "singen"
@@ -84,94 +84,26 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Plätze auf der Detailseite prüfen (Anmeldung über das Online-Formular)"
+      "note": "Platzangabe auf der Detailseite prüfen; Anmeldung über das Online-Formular"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TU"
       ],
-      "interval": 1,
       "start": "15:00",
+      "end": "15:45",
       "from": "2026-12-01",
       "until": "2026-12-15",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "zoff-harmonie",
-     "venueId": "zoff-harmonie",
-     "title": "Spielgruppe „Schritte ins Leben“ (10–24 Monate)",
-     "summary": "Spielgruppe, in der Kleinkinder mit allen Sinnen die Welt entdecken und in der Gemeinschaft wachsen. Läuft noch bis 15. Dezember 2026; Plätze auf der Detailseite prüfen.",
-     "topics": [
-      "spielgruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 10,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Plätze auf der Detailseite prüfen (Anmeldung über das Online-Formular)"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "interval": 1,
-      "start": "16:00",
-      "from": "2026-12-01",
-      "until": "2026-12-15",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "zoff-harmonie",
-     "venueId": "zoff-harmonie",
-     "title": "Musikalische Entdeckungsreise (1–2 Jahre)",
-     "summary": "Gruppenangebot rund um Musik für Eltern mit Kindern von 1 bis 2 Jahren. Läuft noch bis 10. Dezember 2026; Plätze auf der Detailseite prüfen.",
-     "topics": [
-      "musik"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
-     "category": "musik",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Plätze auf der Detailseite prüfen (Anmeldung über das Online-Formular)"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "interval": 1,
-      "start": "09:30",
-      "from": "2026-12-03",
-      "until": "2026-12-10",
-      "skipHolidays": false
+      "skipHolidays": true
      }
     }
    ],
-   "inputHash": "9fc3b8a3fd5c58a68bee8e2da0e8be16ca77fa036735912b55b2eae7651578a2",
+   "inputHash": "7d52a1590f96cc4c9a491641fee12905c57634e812b62116c9e4bf4a267cb9c7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip": {
@@ -282,7 +214,7 @@
    "inputHash": "1903487e9bf4fb659141d285ce82c9199700d3f2fe946781f634c4bb93cbafac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-11-21T09:41:55+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -291,7 +223,7 @@
    "inputHash": "7dec4a0dda160e9dd229b8a2361e586180d08acd994edf0c3ea5e8c3f8fe8c17",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -300,47 +232,14 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "Spielgruppe „Schritte ins Leben“ (Kinder 10–24 Monate, dienstags)",
-     "summary": "Spielgruppe für Mütter und Väter mit Kindern von 10 bis 24 Monaten: gemeinsames Entdecken mit allen Sinnen und Austausch. Die Reihe läuft bereits und endet am 15. Dezember 2026; ein späterer Einstieg ist im Programm nicht genannt.",
-     "topics": [
-      "spielgruppe",
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
-     "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 10,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Platzangabe nicht genannt; Anmeldung über die Detailseite („mehr“) bzw. das Online-Anmeldeformular"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-17T16:00",
-        "end": "2026-12-15T17:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "zoff-harmonie",
-     "venueId": "zoff-harmonie",
-     "title": "Offener Elterntreff: Adventsvormittag mit Baby/Kleinkind (0–2 Jahre)",
-     "summary": "Offener Elterntreff für Eltern mit Kindern von 0 bis 2 Jahren mit Austausch zu Entwicklungsthemen, diesmal als entspannter Adventsvormittag mit Kind. Details und Anmeldung über die Detailseite.",
+     "title": "Offener Elterntreff – Adventsvormittag (Kinder 0–2 Jahre)",
+     "summary": "Offener Elterntreff mit Austausch zu Entwicklungsthemen, diesmal als entspannter Adventsvormittag. Kommen Sie mit Baby oder Kleinkind vorbei; eine Anmeldung ist laut Ankündigung nicht nötig. Kosten stehen nicht auf der Seite.",
      "topics": [
       "elterntreff"
      ],
      "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
      "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
      "category": "treffs-cafes",
@@ -349,8 +248,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Platzangabe nicht genannt; Anmeldung über die Detailseite („mehr“)"
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff, laut Titel ohne Anmeldung. Bitte Kosten auf der Seite prüfen."
      },
      "schedule": {
       "kind": "dates",
@@ -363,11 +262,11 @@
      }
     }
    ],
-   "inputHash": "facc50d6c038c034a21585c15da7972aa8fc5bd3e5fb4558b46a8176368c4ae7",
+   "inputHash": "524221d7b39034dfcc2349e31d1a5f0630999e0aab00a480e9077670f68e0b01",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote": {
@@ -375,8 +274,8 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "Singen mit dem Baby (Musikkurs, Babys 4–12 Monate)",
-     "summary": "Lieder, Kniereiter und Fingerspiele für Eltern mit Babys von 4 bis 12 Monaten. Fünf Termine dienstags, Anmeldung erforderlich.",
+     "title": "Singen mit dem Baby (Musikkurs für Babys 4–12 Monate)",
+     "summary": "Eltern singen mit ihrem Baby Lieder für Alltagssituationen, dazu Kniereiter und Fingerspiele. Der Kurs läuft seit 17. November 2026, der letzte Termin ist am 15. Dezember 2026.",
      "topics": [
       "musik",
       "singen"
@@ -393,7 +292,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe nicht auf der Übersicht; Anmeldung über das Online-Formular bzw. Detailseite (X von Y Plätzen)."
+      "note": "Platzstand nicht angegeben; Anmeldung über das Online-Anmeldeformular der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -402,51 +301,17 @@
       ],
       "start": "15:00",
       "end": "15:45",
-      "from": "2026-11-17",
+      "from": "2026-12-01",
       "until": "2026-12-15",
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "zoff-harmonie",
-     "venueId": "zoff-harmonie",
-     "title": "Musikalische Entdeckungsreise (Kinder 1–2 Jahre)",
-     "summary": "Gemeinsame Musikerfahrungen für Eltern mit Kindern von 1 bis 2 Jahren. Vier Termine donnerstags, Anmeldung erforderlich.",
-     "topics": [
-      "musik"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
-     "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
-     "category": "musik",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Platzangabe nicht auf der Übersicht; Anmeldung über das Online-Formular bzw. Detailseite (X von Y Plätzen)."
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:30",
-      "end": "10:30",
-      "from": "2026-11-19",
-      "until": "2026-12-10",
-      "skipHolidays": true
+      "skipHolidays": false
      }
     }
    ],
-   "inputHash": "e8f2b51135bc88c3162a9c7c607e9b8d8048f3f63ab5c72eebf820c0e2835097",
+   "inputHash": "b53c3a0c41cd811a79d0bb913b1ea2bd13019519d9f273eec0b12b26bccb710f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote": {
@@ -488,7 +353,7 @@
    "inputHash": "b0f0cd537b118e472fefb53a675945ba581145c8531f1282738d875754fa2e11",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -497,7 +362,7 @@
    "inputHash": "c9452e09995dab30629b11d5c6d5a8ea4aff7f094f651daba85b4935102bfb09",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
@@ -507,7 +372,7 @@
    "inputHash": "352bcaa7d1bf11f0bebbd21b99006b92499187da1d2f418e0fcfdda8daf2a5af",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -516,7 +381,7 @@
    "inputHash": "fae2a67cf63b71b4279877b0a8ce0c70497d3495fe79bf505b7f50d0e9b2b937",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "stadt-vk"

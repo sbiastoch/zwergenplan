@@ -6,61 +6,15 @@
     {
      "providerId": "ev-zerzabelshof-musikzwerge",
      "venueId": "ev-zerzabelshof-musikzwerge",
-     "title": "Musikzwerge für Eltern mit Kind ab ca. 2 Jahren",
-     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten, dazu Krabbel- und Fingerspiele zum Weitergeben an zuhause sowie Raum für Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; bitte beim Veranstalter erfragen.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8108186",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108186",
-     "category": "musik",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Anmeldung laut Quelle nicht angegeben, beim Veranstalter erfragen."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-30T09:15",
-        "end": "2026-11-30T10:15"
-       },
-       {
-        "start": "2026-12-07T09:15",
-        "end": "2026-12-07T10:15"
-       },
-       {
-        "start": "2026-12-14T09:15",
-        "end": "2026-12-14T10:15"
-       },
-       {
-        "start": "2026-12-21T09:15",
-        "end": "2026-12-21T10:15"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-zerzabelshof-musikzwerge",
-     "venueId": "ev-zerzabelshof-musikzwerge",
      "title": "Musikzwerge für Eltern mit Baby ab ca. 3 Monaten",
-     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten für Eltern mit ganz kleinen Kindern, dazu Krabbel- und Fingerspiele zum Nachmachen sowie Raum für Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; bitte beim Veranstalter erfragen.",
+     "summary": "Babys ab ca. 3 Monaten mit ihren Eltern: Singen, Musik mit Klangmaterial und Instrumenten, Fingerspiele zum Weitergeben. Auch Erziehungsfragen werden besprochen. Preis und Anmeldung sind in der Quelle nicht angegeben.",
      "topics": [
       "musik",
       "singen"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8108200",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108200",
      "category": "musik",
@@ -70,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Anmeldung laut Quelle nicht angegeben, beim Veranstalter erfragen."
+      "note": "Keine Platzangabe in der Quelle; Anmeldung nicht angegeben, vor dem Besuch beim Veranstalter nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -99,14 +53,14 @@
      "providerId": "ev-zerzabelshof-musikzwerge",
      "venueId": "ev-zerzabelshof-musikzwerge",
      "title": "Musikzwerge für Eltern mit Kind ab ca. 1 Jahr",
-     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten, dazu Krabbel- und Fingerspiele zum Weitergeben an zuhause sowie Raum für Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; bitte beim Veranstalter erfragen.",
+     "summary": "Kinder ab ca. 1 Jahr mit ihren Eltern: gemeinsames Singen und Musizieren mit Instrumenten und tönendem Material, Krabbel- und Fingerspiele für zu Hause. Preis und Anmeldung sind in der Quelle nicht angegeben.",
      "topics": [
       "musik",
       "singen"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8122218",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8122218",
      "category": "musik",
@@ -116,7 +70,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Anmeldung laut Quelle nicht angegeben, beim Veranstalter erfragen."
+      "note": "Keine Platzangabe in der Quelle; Anmeldung nicht angegeben, vor dem Besuch beim Veranstalter nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -145,14 +99,14 @@
      "providerId": "ev-zerzabelshof-musikzwerge",
      "venueId": "ev-zerzabelshof-musikzwerge",
      "title": "Musikzwerge für Eltern mit Kind ab ca. 18 Monaten",
-     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten, dazu Krabbel- und Fingerspiele zum Weitergeben an zuhause sowie Raum für Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; bitte beim Veranstalter erfragen.",
+     "summary": "Kinder ab ca. 18 Monaten mit ihren Eltern: Singen, Rhythmus und Musik mit Instrumenten; Eltern lernen Lieder und Fingerspiele. Preis und Anmeldung sind in der Quelle nicht angegeben.",
      "topics": [
       "musik",
       "singen"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8108213",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108213",
      "category": "musik",
@@ -162,7 +116,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Anmeldung laut Quelle nicht angegeben, beim Veranstalter erfragen."
+      "note": "Keine Platzangabe in der Quelle; Anmeldung nicht angegeben, vor dem Besuch beim Veranstalter nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -186,23 +140,65 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge für Eltern mit Kind ab ca. 2 Jahren",
+     "summary": "Kinder ab 2 Jahren mit ihren Eltern: Singen, Rhythmus und Musik mit Instrumenten; Eltern lernen altes und neues Musikgut. Auch Erziehungsfragen werden besprochen. Preis und Anmeldung sind in der Quelle nicht angegeben.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8108187",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108187",
+     "category": "musik",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle; Anmeldung nicht angegeben, vor dem Besuch beim Veranstalter nachfragen."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-07T09:15",
+        "end": "2026-12-07T10:15"
+       },
+       {
+        "start": "2026-12-14T09:15",
+        "end": "2026-12-14T10:15"
+       },
+       {
+        "start": "2026-12-21T09:15",
+        "end": "2026-12-21T10:15"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
    "inputHash": "71821cadb602e27f22ad5cfda1ea40f2eb324209885e68ff92ce7c9b915d104e",
    "dated": {
-    "2026-11-30": "5242e6fa5eef3d5364891c98e08cf574888c446712aa9af5a5761b112a02f1c1",
+    "2026-11-30": "ea2b60be3e5915a1dab9e92adce1792f614ca682c75c73419337c91e2ce95171",
     "2026-12-01": "f87a35ba65d633210fa62cf26f5ee3f66a3e7da5eb8c514c1d4518c5c73301e1",
-    "2026-12-07": "12b97bdf569ea0fecba26b02eb92cd2302a348eca76bed07875c7a7a25304073",
+    "2026-12-07": "514355d3c016d216aea0457a497e40ec5f1dc655f8ab479f0ade2cacbd9f6713",
     "2026-12-08": "b73952ae5661bbd9c77ff0c42556d96c0f035f738bb9e4911da9776daea7e265",
-    "2026-12-14": "1f931f5b90623d5a947bbe6bac6185d98202228f6b1512421e1a4ae28fbdf4e2",
+    "2026-12-14": "b5e666419f1ae3a5e5218f484217a5cc83776c1d77be530fb3fd2b601a87e3cd",
     "2026-12-15": "359bd9a06b734ca3c265fefa7c080636a248d697bc1e82102ad995129b35da50",
-    "2026-12-21": "cfabe82ca2d15859339226478f6b1428380b32364098cec517aab7b3db3f35fe",
+    "2026-12-21": "2c8978208c095d58750038d7f6a09dc2e2f849a974d1301efba0aa61f21f5557",
     "2026-12-22": "250ff707b2629fd7bcf6128c416fc369c8939e4ded03d0b5d89ea32c5144ae6d"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-11-24T12:31:01+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "sources": [
     "evtermine"
    ],

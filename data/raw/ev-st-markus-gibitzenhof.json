@@ -6,8 +6,8 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein – montags im FreiRaum",
-     "summary": "Offener Treff im FreiRaum der Markuskirche für Groß und Klein, montags 9–11 Uhr. Einfach vorbeikommen, keine Anmeldung nötig.",
+     "title": "Offene Tür für Groß und Klein (montags, FreiRaum)",
+     "summary": "Offener Familientreff im FreiRaum der Markuskirche für Eltern mit Kindern jeden Alters, also auch für die Kleinsten. Einfach vorbeikommen, keine Anmeldung und keine Plätze nötig.",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -20,23 +20,41 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "offener Treff, keine Anmeldung nötig"
+      "note": "offener Treff, keine Anmeldung und keine Plätze"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "09:00",
-      "end": "11:00",
-      "from": "2026-12-07",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-07T09:00",
+        "end": "2026-12-07T11:00"
+       },
+       {
+        "start": "2026-12-14T09:00",
+        "end": "2026-12-14T11:00"
+       },
+       {
+        "start": "2026-12-21T09:00",
+        "end": "2026-12-21T11:00"
+       },
+       {
+        "start": "2027-01-11T09:00",
+        "end": "2027-01-11T11:00"
+       },
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T11:00"
+       }
+      ]
      }
     }
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-11-30": "b6590a72276106004676e84683020822537faab8cfdacde50c818d012bc4501b",
     "2026-12-01": "9e88396a041d653294fb5267bad92c1444849b80efba7252ee5ddef36313d36c",
     "2026-12-02": "9bee4865df70ed5dba28fd7d68728c036544eb86be02ce17533ad84c9a994775",
     "2026-12-03": "b5673240bc6a02a43995a680bf12567a4b1e6321ac58b14dd6d1853ba2d16a77",
@@ -60,10 +78,10 @@
     "2026-12-24": "b326beecb4bf22308e898e83cf32354b814c56f6db1fa072e3c5d67e661e6bc8",
     "2026-12-25": "e36b1aa5eb55d28f32b78aae2abb017dd0828632acd6e023fb0a39bc83764200",
     "2026-12-26": "859393f4800d10347cd4351a7ae0b61f832894dbe513aa859ff626e059e20a86",
-    "2026-12-29": "2f41c69c3f4fb20fdffebd523946ecefaf2511458f192f678d6a79dd86143c5e",
+    "2026-12-29": "660b13791e3a230e42a9bf358a388e96239c8162a5545f02d801c4462e2ef75b",
     "2027-01-01": "20314120b903fed3a657377d3e61ea686fa4a7834524f3035c4b0eb9c44ba16b",
     "2027-01-03": "a2745a750efc73ffc554e1a2c1a0eae7b0ffae32f15cd088f25dc76d516f43f1",
-    "2027-01-05": "d42ed70f7439323b85b75e071405ed3045f2424a223d454276c5835695ed91fc",
+    "2027-01-05": "aae80790fc7497333227689dcc1d8a78bf68ba6f3bcf63920d65ea23f80b5f21",
     "2027-01-08": "6b617abe175e82812556012fa5477543704a65ab139d18094401602166bf9492",
     "2027-01-10": "db4ef99f41507aa82e14571fdd39354dc3798ab69dc166549efc431c22ce8b92",
     "2027-01-11": "09b343c420de88b6187c18e2085ffb7918d372a5fb44cc45f195388539121516",
@@ -187,8 +205,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -196,8 +214,8 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Café für Alle – Familiencafe im FreiRaum (dienstags)",
-     "summary": "Offenes Café für Familien und alle Interessierten im FreiRaum der Markuskirche, bei Sonne auf dem Platz davor. Kinderprogramm wie Basteln und Bilderbuchkino. Einstieg jederzeit möglich. Die Seite nennt widersprüchlich 14–17 Uhr und 15–18 Uhr, daher vorab prüfen.",
+     "title": "Café für Alle – offener Dienstagstreff im FreiRaum",
+     "summary": "Offener Treff für Familien mit Kindern jeden Alters bei Kaffee und Kuchen gegen Spende, mit Bastelaktionen und Bilderbuchkino. Einfach vorbeikommen. Die Seite nennt sowohl 14–17 Uhr als auch 15–18 Uhr, die Zeit daher vorab prüfen.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -211,53 +229,101 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Einfach vorbeikommen, keine Anmeldung nötig"
+      "note": "Offener Treff ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TU"
       ],
-      "start": "14:00",
-      "end": "17:00",
+      "start": "15:00",
+      "end": "18:00",
       "from": "2026-12-01",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "4b19abf2f4564da1977dac99f5d176b36420757bf5a01116cb5fb197f1f0bd45",
+   "inputHash": "f802a061bd1417b7a7b9b210251107007eabb6b26aab7f46f66bacdbbfd0b0a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-11-25T11:17:44+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familien-kinder/": {
    "events": [],
-   "inputHash": "22ea43209a6eb41c2628d9f476a5480472648f0202bfdc4681b14bab0bc3db80",
+   "inputHash": "a35f9bc96b06f959b79788e108eca07d0f21f449cd063f37033cb750ba329b34",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "kandidaten": {
-   "events": [],
+   "events": [
+    {
+     "providerId": "ev-st-markus-gibitzenhof",
+     "venueId": "ev-st-markus-gibitzenhof",
+     "title": "Offene Tür für Groß und Klein – Markuskirche",
+     "summary": "Offener Vormittagstreff im FreiRaum: Spielzeit für Kleinkinder, dazu Kaffee und Gesellschaft für Erwachsene. Einfach vorbeikommen, eine Anmeldung ist nicht nötig.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8275182",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8275182",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "offener Treff, keine Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-07T09:00",
+        "end": "2026-12-07T11:00"
+       },
+       {
+        "start": "2026-12-14T09:00",
+        "end": "2026-12-14T11:00"
+       },
+       {
+        "start": "2026-12-21T09:00",
+        "end": "2026-12-21T11:00"
+       },
+       {
+        "start": "2027-01-11T09:00",
+        "end": "2027-01-11T11:00"
+       },
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T11:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
    "inputHash": "f9ea0e425d4417eab8d3936b51459581f40e8f4e8112f3228d94159ca084b7a8",
    "dated": {
-    "2026-11-30": "24ba61260a79dc3bdb5e1963dbdff69be1d4096191d23e3d182be70e6ce65b40",
-    "2026-12-07": "75cd2a5b249bc6867d57ea980975b83ccd302454a8d864bda156f4d32326e1a5",
-    "2026-12-14": "02ee13487bc493202c0406634ee93c272b29a0261fcb7ba6a26be404431038c4",
-    "2026-12-21": "af595a3da5e4eb0b93ca949578d678577bb9bca6debed3bf2df6511137fd11e1",
-    "2027-01-11": "40e5b2ce20407cc2237d2dc8030b51280f538af39706ebaa822731e6dc0d370a",
-    "2027-01-18": "6b54e09d6036603b78120f79ff0decc12b3905016f79ed7976b707b58668c2a8",
-    "2027-01-25": "61d78196cb65336d00320bd578c4b1c83d2ddb184565b2b74e1659e3c3eedf08"
+    "2026-12-07": "2e4a1615387c350f34663c43152ed78acd69ebf5b09612a52333ff8b45310437",
+    "2026-12-14": "f2e345f1e46f2ec21a74eced49e481942c9d30235b422be1e956d59f05248d9d",
+    "2026-12-21": "febd3892674cfed47cec5241a5dbbf9add386119d569d3e45b58994463c4a30e",
+    "2027-01-11": "09a35fffeefaa1e3518d50084b868726cd51fdcbb315a7e9ec064067a9e9aac8",
+    "2027-01-18": "4d5ec16b5380c30534f4ba9a1e4c66e33f5024c38d827b7028b95429d1c76113",
+    "2027-01-25": "fc25e036e1bb66d100d04a0ba91f21bbed6084e90f29a44a5a0ecd2b03f7bf78"
    },
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-11-29T10:13:51+01:00",
-   "changedAt": "2026-11-25T11:17:44+01:00",
-   "emptySince": "2026-11-25T11:17:44+01:00",
+   "status": "ok",
+   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "changedAt": "2026-11-30T11:25:28+01:00",
    "sources": [
     "evtermine"
    ],
