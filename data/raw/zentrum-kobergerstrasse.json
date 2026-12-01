@@ -106,7 +106,7 @@
    "inputHash": "0141a0c703bc6b7a04d1561cb0f0e2d5838e4ad36473a8ff17903131ce861676",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
   },
@@ -115,7 +115,7 @@
    "inputHash": "c761b311240f5ff23556b057a7d317127286062dd38d8ee778cbe5e985031729",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-11-14T08:57:02+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
@@ -125,7 +125,7 @@
    "inputHash": "d4c8b6b3d7b438c52bf4e2b250accb4bc213d33e961623e5aa81880518b34774",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
   },
@@ -135,7 +135,7 @@
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Midis – Elterncafé mit Babys (6–12 Monate)",
-     "summary": "Offenes Elterncafé für Eltern mit Babys ab 6 bis 12 Monaten: Austausch mit anderen Eltern und Entdeckungsangebote für die Kleinen. Ohne Anmeldung, keine Termine in den Schulferien.",
+     "summary": "Offenes Elterncafé für Eltern mit Babys von 6 bis 12 Monaten: Austausch mit anderen Eltern und altersgerechte Entdeckungsmöglichkeiten für die Kleinen. Ohne Anmeldung, nicht in den Schulferien.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -143,8 +143,8 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.frankenkids.de/veranstaltungen/koberger-midis-elterncafe-mit-babys-6-12-mon/2026-11-10/",
-     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/koberger-midis-elterncafe-mit-babys-6-12-mon/2026-11-10/",
+     "url": "https://www.frankenkids.de/veranstaltungen/koberger-midis-elterncafe-mit-babys-6-12-mon/2026-12-01/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/koberger-midis-elterncafe-mit-babys-6-12-mon/2026-12-01/",
      "category": "treffs-cafes",
      "age": {
       "minMonths": 6,
@@ -157,18 +157,6 @@
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-11-10T15:00",
-        "end": "2026-11-10T16:15"
-       },
-       {
-        "start": "2026-11-17T15:00",
-        "end": "2026-11-17T16:15"
-       },
-       {
-        "start": "2026-11-24T15:00",
-        "end": "2026-11-24T16:15"
-       },
        {
         "start": "2026-12-01T15:00",
         "end": "2026-12-01T16:15"
@@ -208,16 +196,17 @@
     {
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
-     "title": "Koberger Minis – offener Eltern-Treff (1–6 Monate, donnerstags)",
-     "summary": "Offener Treff für Eltern mit Babys von 1 bis 6 Monaten zum Kennenlernen und Austauschen; Fachkräfte beantworten Fragen. Donnerstags, ohne Anmeldung, nicht in den Schulferien.",
+     "title": "Koberger Minis – offener Eltern-Treff mit Babys (1–6 Monate)",
+     "summary": "Offener Donnerstagstreff für Eltern mit Babys von 1 bis 6 Monaten: Austausch unter frischgebackenen Eltern und erste Kontakte der Babys zu Gleichaltrigen. Ohne Anmeldung, nicht in den Schulferien.",
      "topics": [
-      "elterntreff"
+      "elterntreff",
+      "elterncafe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.frankenkids.de/veranstaltungen/koberger-minis-offener-eltern-treff-mit-babys-1-6-mon-2/2026-11-12/",
-     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/koberger-minis-offener-eltern-treff-mit-babys-1-6-mon-2/2026-11-12/",
+     "url": "https://www.frankenkids.de/veranstaltungen/koberger-minis-offener-eltern-treff-mit-babys-1-6-mon-2/2026-12-03/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/koberger-minis-offener-eltern-treff-mit-babys-1-6-mon-2/2026-12-03/",
      "category": "treffs-cafes",
      "age": {
       "minMonths": 1,
@@ -230,18 +219,6 @@
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-11-12T10:30",
-        "end": "2026-11-12T11:45"
-       },
-       {
-        "start": "2026-11-19T10:30",
-        "end": "2026-11-19T11:45"
-       },
-       {
-        "start": "2026-11-26T10:30",
-        "end": "2026-11-26T11:45"
-       },
        {
         "start": "2026-12-03T10:30",
         "end": "2026-12-03T11:45"
@@ -277,26 +254,26 @@
    ],
    "inputHash": "890f2ddf63770d61f8696e49262f66e5ed344897821af21102234fdbe2622c35",
    "dated": {
-    "2026-12-01": "a9b0177b9563b12fb2d3adf8eb72b424384f3be5943faa5302002fda26a185f5",
-    "2026-12-03": "d05278f9eb8e9ff87717a5848d33ce788dbe28f1606017a53d2bac961b0e0ff6",
-    "2026-12-08": "96f464ed083b27fbf8f041c0559eae753df5abd9bc747845728a2958f3b94181",
-    "2026-12-10": "4daecfc51c0b47c66e22c966f95e40dbf836a4fa90a320baeb4f4491db5db669",
-    "2026-12-15": "b203d94d44613c8ca57c0b94b74fca7c8b5e93e51e40d05391024228a07ea94c",
-    "2026-12-17": "47515d0a967669a6672fc7395dd438d3243013a7eb75445429fa756cea64017d",
-    "2026-12-22": "9a0414f96019603edf6da3f16625e45b59cdb36c88909370793998eaaac5a936",
-    "2027-01-12": "7af4812e9f3a42a3a85bc25fae8a3c50f3d294116107f1e00c4e1f9006338cf8",
-    "2027-01-14": "9d41f8ca78d80f2680a743087e232e556cfdb25db44dcf9d2e1d3841ef962a44",
-    "2027-01-19": "efe7f4bbdc4d4535795fa532eae615bd456a5390ed306c609bcce96b9ea0c9e0",
-    "2027-01-21": "a8b30103342a214f883c68751828a5787174d2e30e742ef1ad7a35e9ba1a61c9",
-    "2027-01-26": "ec5ddc6e4d3646b68e06d09b1ed1b4aa96b9e3284efdf13d2f363d45720a6e80",
-    "2027-01-28": "46620235a4c3624ccb312f3d60c4fbc6dca6252c0a62482d92c13681d5ea9279",
-    "2027-02-02": "c2a7897a5ad9bc9a675c6af25d1f71d4c5387750732b3900269ac94a0cd5f320",
-    "2027-02-04": "33939937f3bf5a56de5d6631d8d70c6461ff4677b6cd9c2937f4c7109497b7d5"
+    "2026-12-01": "40f8eea18e77eae38c420fe5df3477435ad1da5f6b505a1fbadcf4ec2f2620b0",
+    "2026-12-03": "65b5ff05a907b320c4abd108597a808b7ffae39dccb53020998a6788d92d2d75",
+    "2026-12-08": "6e7c35bdb05d397e5d1b456b3065c5d4fc8179c2263f617021c254b8c8a74b8f",
+    "2026-12-10": "58d1a36c2d016359a9ae59c89ce189f224491e97d7dd98f86194a03fc5f48077",
+    "2026-12-15": "6715b72260509f5fef5741add35ee1e813d59779dcad525c7a602d3890187f86",
+    "2026-12-17": "b5e8723bec4c8deea7e50131da345c936c259be5636ab595af88faf5ce50e938",
+    "2026-12-22": "eb98885598924563f3b307e41a441a8635a47ef301df051880d5331f67c4a866",
+    "2027-01-12": "547ea1b481fa9e91882e928a92009b77dbcb1d5784316fe0a61f81e275be66c2",
+    "2027-01-14": "2ab606fa812776b4dd680a23f91eac8c3fb1dac13da95c58a94491eee7d7fa2a",
+    "2027-01-19": "73efa684f851f9744c0db9d97cbb6ed0967504ae898918ae23a4f4e161ad7b75",
+    "2027-01-21": "42e62a390cb01edc7beb7c941d42e96c39cb75caf64178d1ba4f643f5f3f7997",
+    "2027-01-26": "9046dd1d109c68f1f1a4728efc7a41feacdf34b3d745d0064d81be4aab02c0e3",
+    "2027-01-28": "44fceeb40a33c759042e6ffa03c09c2a669033234865add22f452f34f594efcd",
+    "2027-02-02": "b2acf6e9c531ab4a40af5651b9da81d61ea286d6041df6a53c19cc86e708d31f",
+    "2027-02-04": "d7d60d9ab62720be95706e903679a9661ac7ad64e5364e88f43ccda32d43db9c"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-01T08:58:52+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "frankenkids"
    ],

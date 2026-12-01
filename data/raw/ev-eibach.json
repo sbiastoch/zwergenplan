@@ -6,11 +6,12 @@
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
-     "title": "Waldkrabbelgruppe (Donnerstag, Faberpark)",
-     "summary": "Eltern-Kind-Gruppe im Wald, donnerstags 10–11 Uhr, bei fast jedem Wetter; in den Schulferien findet sie nicht statt. Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke im Faberpark.",
+     "title": "Waldkrabbelgruppe (Do 10–11 Uhr, Faberpark)",
+     "summary": "Draußen-Treff für Eltern mit kleinen Kindern im Faberpark, donnerstags 10–11 Uhr, außer in Schulferien und bei fast jedem Wetter. Anmeldung und Preis stehen nicht in der Quelle.",
      "topics": [
       "waldgruppe",
-      "krabbelgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -23,8 +24,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Keine Angabe zu Anmeldung oder Plätzen in der Quelle."
+      "status": "ohne-anmeldung",
+      "note": "Offene Waldgruppe, Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke"
      },
      "schedule": {
       "kind": "weekly",
@@ -41,10 +42,11 @@
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
      "title": "Rhythmik mit Eltern und Kindern (1–3 Jahre)",
-     "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils, freitags 9:30–10:30 Uhr im Kleinen Saal des Gemeindehauses Eibach. Außerhalb der Ferien.",
+     "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils, freitags im Kleinen Saal des Gemeindehauses. Preis und Anmeldung stehen nicht im Kalender; Nachfrage bei der Gemeinde empfohlen.",
      "topics": [
       "musik",
-      "singen"
+      "singen",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -58,24 +60,35 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zu Anmeldung oder Plätzen in der Quelle."
+      "note": "Keine Platzangabe im Kalender; bei der Gemeinde Eibach nachfragen"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "09:30",
-      "end": "10:30",
-      "from": "2026-12-04",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-04T09:30",
+        "end": "2026-12-04T10:30"
+       },
+       {
+        "start": "2026-12-11T09:30",
+        "end": "2026-12-11T10:30"
+       },
+       {
+        "start": "2026-12-18T09:30",
+        "end": "2026-12-18T10:30"
+       },
+       {
+        "start": "2027-01-15T09:30",
+        "end": "2027-01-15T10:30"
+       }
+      ]
      }
     },
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
-     "title": "Mini-Gottesdienst Lucia (Kinder 0–3 Jahre mit Geschwistern)",
-     "summary": "Kurzer Gottesdienst in der Johanneskirche für Kinder von 0 bis 3 Jahren mit Geschwistern.",
+     "title": "Mini-Gottesdienst: Lucia (Kinder 0–3 Jahre mit Geschwistern)",
+     "summary": "Kurzer Gottesdienst in der Johanneskirche für Kleinkinder bis 3 Jahre, Geschwister sind willkommen. Keine Anmeldung angegeben.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -90,8 +103,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Keine Angabe zu Anmeldung oder Plätzen in der Quelle."
+      "status": "ohne-anmeldung",
+      "note": "Offener Gottesdienst, keine Anmeldung angegeben"
      },
      "schedule": {
       "kind": "dates",
@@ -105,23 +118,26 @@
     },
     {
      "providerId": "ev-eibach",
-     "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
-     "title": "Waldkrabbelgruppe (Do 10–11 Uhr, Faberpark)",
-     "summary": "Eltern-Kind-Gruppe im Wald am Faberpark, jeden Donnerstag von 10 bis 11 Uhr, außer in den Schulferien und bei fast jedem Wetter. Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke.",
+     "venueId": "ev-eibach",
+     "title": "Waldkrabbelgruppe (Eltern-Kind, donnerstags)",
+     "summary": "Eltern-Kind-Gruppe im Wald, donnerstags 10–11 Uhr, nicht in den Schulferien und bei fast jedem Wetter. Treffpunkt im Faberpark laut Beschreibung der Gruppe.",
      "topics": [
       "waldgruppe",
-      "krabbelgruppe",
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333426.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333427.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
      "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Anmeldung in der Quelle genannt; Treffpunkt s. Beschreibung"
+      "note": "Keine Anmeldeangabe im Kalender; Auskunft über die Ev. Johanneskirche Eibach."
      },
      "schedule": {
       "kind": "weekly",
@@ -130,15 +146,13 @@
       ],
       "start": "10:00",
       "end": "11:00",
-      "from": "2027-01-21",
+      "from": "2027-01-28",
       "skipHolidays": true
      }
     }
    ],
    "inputHash": "0e82dc602ad5f902758163a29689aad3a66dcd1920d7ba797a7ba71d5f956701",
    "dated": {
-    "2026-11-30": "e068985acace188364c5b5b00fcf316d6703fdde9a6cb1303ba8e13d399b8128",
-    "2026-12-01": "08b6ea7e631e50e3adcdc1171c02ef60b0171e1dd09e3d23f55e9337c9896254",
     "2026-12-02": "dda17e7f54eb3210b695017422e5be7e0c19b0346fa672abcde5c8fab18c5feb",
     "2026-12-03": "1a0ba40f2427724ae41361e6f5ec7ce9fe58873bb0a231174a1e19168c482376",
     "2026-12-04": "edc85741292c86feb98a784882be8c5132f3abc3289a1e2e73cf8ec2b5de38de",
@@ -299,8 +313,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "fba2a6efe99605faf2d92f3badbfe71942e1dd98593fb6249346c6ccbd4b1fc1"
   },
   "kandidaten": {
@@ -344,7 +358,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "sources": [
     "evtermine"

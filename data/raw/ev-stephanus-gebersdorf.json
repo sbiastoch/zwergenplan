@@ -6,12 +6,12 @@
     {
      "providerId": "ev-stephanus-gebersdorf",
      "venueId": "ev-stephanus-gebersdorf",
-     "title": "Eltern-Kind-Gruppe Stephanuskirche (donnerstags 9:30–11:30)",
-     "summary": "Spielen, Singen und Austausch für Eltern mit ihren Kleinkindern im Gemeindehaus der Stephanuskirche Gebersdorf. Die Termine sind einzeln aufgeführt, zwischen Juli und September gibt es eine Pause. Zu Anmeldung und Kosten macht die Quelle keine Angaben.",
+     "title": "Vater-Mutter-Kind-Gruppe (Eltern-Kind-Gruppe, donnerstags)",
+     "summary": "Gemeinsames Spielen, Singen und Austausch für Eltern mit ihren Kleinkindern im Gemeindehaus der Stephanuskirche, donnerstags 9:30–11:30 Uhr. Im Kalender stehen keine Angaben zu Anmeldung, Plätzen oder Preis.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe",
-      "elterntreff"
+      "singen"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -19,9 +19,13 @@
      "url": "https://www.evangelische-termine.de/detail-bt?ID=7670267",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7670267",
      "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung auf der Seite; bei Fragen die Kirchengemeinde Stephanuskirche Gebersdorf kontaktieren."
+      "note": "Keine Angabe zu Plätzen oder Anmeldung; beim Veranstalter (Ev. Stephanuskirche Gebersdorf) nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -161,6 +165,18 @@
        {
         "start": "2027-11-25T09:30",
         "end": "2027-11-25T11:30"
+       },
+       {
+        "start": "2027-12-02T09:30",
+        "end": "2027-12-02T11:30"
+       },
+       {
+        "start": "2027-12-09T09:30",
+        "end": "2027-12-09T11:30"
+       },
+       {
+        "start": "2027-12-16T09:30",
+        "end": "2027-12-16T11:30"
        }
       ]
      },
@@ -202,12 +218,15 @@
     "2027-10-28": "dc53eba62eea2d5e5a2f34f6c56b63f65535606568d07277205d719ad3429f65",
     "2027-11-11": "ca085093af32375d6729712aa6a616e52500657dc20a08b96869746e77dbf054",
     "2027-11-18": "05db054b2a6149b46b23d1e1a59df4f9034a6b26488e63a7f7650899c865222f",
-    "2027-11-25": "ee4775c15a26e6a5ec27a7d687e48129ff329059dd977791f47524bcb3ec2f0d"
+    "2027-11-25": "ee4775c15a26e6a5ec27a7d687e48129ff329059dd977791f47524bcb3ec2f0d",
+    "2027-12-02": "fc7a8a2e9f74d0039dce5e7bc91428b0ecd6ce7bf8b5968d4c0383c5efa5c277",
+    "2027-12-09": "3082d3e6df11b1df28897b35b0e6f61a6ddca771abe6b3f2859474377ecd4719",
+    "2027-12-16": "a97dd92ff45d878a58f137bbdb1e1890a3e3f57466abc75a73fb91c17f9ecf66"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-27T11:02:31+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],

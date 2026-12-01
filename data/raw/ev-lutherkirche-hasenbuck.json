@@ -6,15 +6,16 @@
     {
      "providerId": "ev-lutherkirche-hasenbuck",
      "venueId": "ev-lutherkirche-hasenbuck",
-     "title": "Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)",
-     "summary": "Wöchentliche Krabbelgruppe für Kleinkinder im Keller des Pfarramts (Zugang vom Garten). Angaben zu Kosten und Anmeldung stehen im Kalender nicht; bitte im Pfarramt nachfragen.",
+     "title": "Krabbelgruppe im Pfarramt Lutherkirche (dienstags)",
+     "summary": "Regelmäßige Krabbelgruppe für Babys und Kleinkinder mit ihren Eltern im Keller des Pfarramts, Zugang vom Garten. Im Dezember 2026 sind drei Termine eingetragen.",
      "topics": [
-      "krabbelgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/ical?vid=571",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8146749.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=571",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -23,15 +24,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zu Plätzen oder Anmeldung; Nachfrage beim Pfarramt Lutherkirche."
+      "note": "Keine Angabe zur Anmeldung; Rückfragen beim Pfarramt Lutherkirche"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-01T10:30",
-        "end": "2026-12-01T11:30"
-       },
        {
         "start": "2026-12-08T10:30",
         "end": "2026-12-08T11:30"
@@ -50,7 +47,6 @@
    ],
    "inputHash": "a0108ccb4f8fe493aff87dbcab8df70cdbb41277343519898856532532a985f6",
    "dated": {
-    "2026-12-01": "43c44ef5ebbeba168c32e9639254945eacc1552f66a1315bf0357d04c84cf8bd",
     "2026-12-02": "2fcbf3a507200f9684d9650aed2d9384811607c5e29c690a000f4a72b72994a3",
     "2026-12-03": "f354cd0da988384b888ddc475968a885ffb7feba805c37624e3820a2f65d57fc",
     "2026-12-04": "ba9ba04ee424f06512f530fe9edf05c75aac556d6fe6d3b29f4786f19f6ecfb3",
@@ -87,8 +83,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "4997115d57eea8441ea456e2b3761ec206a77bdc46a1b3ec23688c24be8d9b27"
   },
   "kandidaten": {
@@ -96,8 +92,8 @@
     {
      "providerId": "ev-lutherkirche-hasenbuck",
      "venueId": "ev-lutherkirche-hasenbuck",
-     "title": "Krabbelgruppe Lutherkirche Hasenbuck (Dezember 2026)",
-     "summary": "Treffen für Eltern mit Kleinkindern im Keller des Pfarramts, Zugang vom Garten. Termine im Dezember 2026 laut Kalender; zur Anmeldung und zu Kosten macht der Eintrag keine Angaben.",
+     "title": "Krabbelgruppe, dienstags 10:30 Uhr (Lutherkirche Hasenbuck)",
+     "summary": "Regelmäßige Krabbelgruppe für Babys und Kleinkinder im Keller des Pfarramts der Lutherkirche Hasenbuck, Zugang vom Garten. Der Eintrag nennt weder Kosten noch Anmeldung; bei Fragen ans Pfarramt wenden.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -105,8 +101,8 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8146748",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8146748",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8146749",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8146749",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -114,14 +110,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung im Eintrag; Pfarramt Lutherkirche fragen."
+      "note": "Keine Angabe zu Plätzen oder Anmeldung im Kalendereintrag; Nachfrage beim Pfarramt Lutherkirche"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-01T10:30"
-       },
        {
         "start": "2026-12-08T10:30"
        },
@@ -138,15 +131,14 @@
    ],
    "inputHash": "8abadccc4fbb77c2f471edc1b73b050678b7a11fa93db672c1960d276885a17b",
    "dated": {
-    "2026-12-01": "5a731773e91a2bbd2d98e8a64bcbbaeafdd1f70f5fa13fc5ec8e232912df5e14",
-    "2026-12-08": "20b3b10f9b9f51a2c6ccca45184fc48c371e80a26ecd34bffa5e2f9eede8f2aa",
-    "2026-12-15": "8979a30bd63674fddfa17045cdcdc473a9fb145e25c8640bec91ddb60bfc9dba",
-    "2026-12-22": "f6af7c76370e7d22ed7d9ee746537f4f73f5b7d6abd1ba05e283950d233ad486"
+    "2026-12-08": "2a33c4bc96f52829c907d2f93fb49e20e051bd8531b5cda2a684be205da92484",
+    "2026-12-15": "7204029d46e81f8ed7fe7d14538cc1e688700f7d6af524d48b47b24c1780118d",
+    "2026-12-22": "14f565ad989ed9851c45dfbc6724dd7fd681cfc0306bbee6299de1816829f435"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-24T12:31:01+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],

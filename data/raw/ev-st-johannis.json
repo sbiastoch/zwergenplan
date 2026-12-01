@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -215,17 +215,17 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1 bis 3 Jahren, mittwochs",
-     "summary": "Offene Krabbelgruppe zum Kennenlernen und Austausch unter Eltern, mittwochs 14:30–17:00 Uhr im TabeaHaus. Ob eine Anmeldung nötig ist, geht aus den Terminen nicht hervor; bei der Gemeinde nachfragen.",
+     "title": "Mutter-Kind-Gruppe (Kinder 1–3 Jahre, mittwochs)",
+     "summary": "Mütter mit Kindern von 1 bis 3 Jahren treffen sich im TabeaHaus zum Kennenlernen und Austausch über verschiedene Themen. Eingetragen sind die Mittwochstermine im Dezember 2026; Platzangaben fehlen.",
      "topics": [
       "krabbelgruppe",
-      "elterntreff",
+      "eltern-kind-gruppe",
       "muetter"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8125923.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8125924.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -233,59 +233,74 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Platzangabe in den Terminen; Anfrage bei der Gemeinde"
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Kalender"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "14:30",
-      "end": "17:00",
-      "from": "2026-11-25",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-02T14:30",
+        "end": "2026-12-02T17:00"
+       },
+       {
+        "start": "2026-12-09T14:30",
+        "end": "2026-12-09T17:00"
+       },
+       {
+        "start": "2026-12-16T14:30",
+        "end": "2026-12-16T17:00"
+       },
+       {
+        "start": "2026-12-23T14:30",
+        "end": "2026-12-23T17:00"
+       }
+      ]
      }
     },
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder, donnerstags",
-     "summary": "Vormittags zum Spielen und Austauschen für Eltern mit Babys und Kleinkindern, donnerstags 9:30–11:30 Uhr im TabeaHaus. Ob eine Anmeldung nötig ist, geht aus den Terminen nicht hervor; bei der Gemeinde nachfragen.",
+     "title": "Eltern-Kind-Gruppe Vormittag (donnerstags)",
+     "summary": "Eltern mit Säuglingen und Kleinkindern treffen sich donnerstags vormittags im TabeaHaus zum gemeinsamen Spielen und zum Austausch. Eingetragen sind die Termine im Dezember 2026; Platzangaben fehlen.",
      "topics": [
       "eltern-kind-gruppe",
-      "spielgruppe"
+      "krabbelgruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8126126.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8126127.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Platzangabe in den Terminen; Anfrage bei der Gemeinde"
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Kalender"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:30",
-      "end": "11:30",
-      "from": "2026-11-26",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-03T09:30",
+        "end": "2026-12-03T11:30"
+       },
+       {
+        "start": "2026-12-10T09:30",
+        "end": "2026-12-10T11:30"
+       },
+       {
+        "start": "2026-12-17T09:30",
+        "end": "2026-12-17T11:30"
+       }
+      ]
      }
     },
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Kirche Kunterbunt Mini, Gottesdienst am 20.12.2026",
-     "summary": "Gottesdienst für die Kleinsten im TabeaHaus, 10:30–11:30 Uhr. Weitere Termine der Reihe stehen gegebenenfalls auf anderen Seiten des Anbieters.",
+     "title": "Kirche Kunterbunt Mini (Gottesdienst für die Kleinsten)",
+     "summary": "Gottesdienst für die Kleinsten, den Kinder gemeinsam mit ihren Eltern besuchen, im TabeaHaus. Im Kalender ist ein Termin am 20. Dezember 2026 eingetragen.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -296,8 +311,8 @@
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Gottesdienst ohne Platzangabe"
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Kalender"
      },
      "schedule": {
       "kind": "dates",
@@ -312,8 +327,7 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-11-30": "8783c451135b2cc164a0b374097840f8e445e02439f386690b0cbcaa8e068354",
-    "2026-12-01": "5caab8cd723757a3e74fe75a70cd555bf0473e2ffeabcc2e7fe0bb9feb4ad2ce",
+    "2026-12-01": "88570a10b31e7f303daf52035bda67daa1287501a646f487a854acff7b72445e",
     "2026-12-02": "fd846dfa2888f987422d488a739ba4ee5822ef221841cc14dae627ffc5e15a81",
     "2026-12-03": "9e401ab41e7ce1e9ab744f60845d5156ca4e8e05e598eb34501de929d8d3ce74",
     "2026-12-04": "a7e9bc1dff04c940b0a97c8b0e33359d980c6ac1c2bef5b03ca9e5af462ab0ac",
@@ -349,8 +363,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-25T11:17:44+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
   "kandidaten": {
@@ -433,7 +447,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "evtermine"

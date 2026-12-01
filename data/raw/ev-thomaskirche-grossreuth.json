@@ -6,8 +6,8 @@
     {
      "providerId": "ev-thomaskirche-grossreuth",
      "venueId": "ev-thomaskirche-grossreuth",
-     "title": "Krabbelgruppe, montags 15:30–17:30 (Gemeindehaus Thomaskirche)",
-     "summary": "Spielen, Krabbeln, Fingerspiele und Musik sowie Austausch für Eltern mit Kleinkindern im kleinen Saal des Gemeindehauses. Die Termine sind unregelmäßig (Ferienpausen). Platzangaben und Preis stehen nicht in der Quelle; bitte beim Veranstalter nachfragen.",
+     "title": "Krabbelgruppe Großreuth (montags, Gemeindehaus Thomaskirche)",
+     "summary": "Offene Krabbelgruppe für Eltern mit kleinen Kindern: Spielen, Entdecken, Musik, Fingerspiele und Austausch. Die Termine sind unregelmäßig, nicht jede Woche findet ein Treffen statt.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -15,20 +15,20 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8004139",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8004139",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8004140",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8004140",
      "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Rückfrage beim Veranstalter (Gemeindehaus Thomaskirche, Winterstraße 22)"
+      "note": "Keine Platzangabe im Kalendereintrag; bei Fragen die Gemeinde kontaktieren."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-11-30T15:30",
-        "end": "2026-11-30T17:30"
-       },
        {
         "start": "2026-12-07T15:30",
         "end": "2026-12-07T17:30"
@@ -172,6 +172,71 @@
        {
         "start": "2027-11-22T15:30",
         "end": "2027-11-22T17:30"
+       },
+       {
+        "start": "2027-11-29T15:30",
+        "end": "2027-11-29T17:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-thomaskirche-grossreuth",
+     "venueId": "ev-thomaskirche-grossreuth",
+     "title": "FenKid – Frühe Entwicklung begleiten (Babys 5–12 Monate)",
+     "summary": "Kurs für Eltern mit Babys von 5 bis 12 Monaten zur frühen Entwicklung ihres Kindes. Acht Termine donnerstags von 9:45 bis 11:00 Uhr zwischen Januar und März 2027.",
+     "topics": [
+      "fenkid"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8335946",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8335946",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Kalendereintrag; Anmeldung bei der Gemeinde erfragen."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-21T09:45",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-01-28T09:45",
+        "end": "2027-01-28T11:00"
+       },
+       {
+        "start": "2027-02-04T09:45",
+        "end": "2027-02-04T11:00"
+       },
+       {
+        "start": "2027-02-18T09:45",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-02-25T09:45",
+        "end": "2027-02-25T11:00"
+       },
+       {
+        "start": "2027-03-04T09:45",
+        "end": "2027-03-04T11:00"
+       },
+       {
+        "start": "2027-03-11T09:45",
+        "end": "2027-03-11T11:00"
+       },
+       {
+        "start": "2027-03-18T09:45",
+        "end": "2027-03-18T11:00"
        }
       ]
      },
@@ -180,49 +245,59 @@
    ],
    "inputHash": "33d17872e2186f6a2a263eaf08a4a898b1cf92ccc768923fc39ba81bff8b342f",
    "dated": {
-    "2026-11-30": "e844aaa157de60cc4c8c7c97caa7765d2d1de03443f8de7831be76ff1490dfdd",
-    "2026-12-07": "96e4865acde8243a08a618ce2d2c70779fae89005f0e5c5bf1f19e4574420bb7",
-    "2026-12-14": "576799114556ca12e048f5fd87cb0025247aedf0a0f4ce65aef583415f1f010b",
-    "2026-12-21": "be6290ad246b855548061d3648767f14e24d71e2dc1f20fbfcc17f866df8388d",
-    "2027-01-11": "8193e2dcadd9eebd98cb84e51fff6115be890c83af553deb2df3a6b89dc48965",
-    "2027-01-18": "12bf6a6b97d3259ae6b389e0d8632793e4d60dc8febc06c06eddb20f782369cb",
-    "2027-01-25": "7908ffa4ac854c0dda031e8fed8b6f8d90eef78413cf483169d37402567dc41d",
-    "2027-02-01": "fca75ee80bae0384eb85e373d412a5750aeb4442d13bb2c3f28fc55b42a06007",
-    "2027-02-15": "468ad249df028c65bcabfa0dcff90f0d6b7fab24378fe63ce361c8437ae1c497",
-    "2027-02-22": "2cb1bfdabdbca0721196337f374be6afa14f7663d4bf1d5f23834359ca07f01e",
-    "2027-03-01": "8de92d312602dcce663af807cec1537a7d752c8cf67ce6d8f2b4e3f86bde7a46",
-    "2027-03-08": "ba667fe16245cb553cfa638e6e4afac9be39d1a4c42b2145b85c9fbb6ea0a6bd",
-    "2027-03-15": "47877d1a60cefb2b3103d9c96918c1e341c386e686cdb3bf5c62c76d8efe2d9e",
-    "2027-04-05": "9b1573f21e8cb7a82b7d47786f90e23a6dd922ac364fcc27d911abad40819e80",
-    "2027-04-12": "0277bce7a64b08c1c67b907449f059de9c367acfdc328e70f987bbf69994cc97",
-    "2027-04-19": "3fc9e98156f0b44897f3ec8ba0d5bfb1e096e46e89ee6c46b331d4894254d654",
-    "2027-04-26": "9ae0cf424f3595913c60ea888d81761c6c140dc3b63b2514b5071154f3e44c9f",
-    "2027-05-03": "6855fcdc2a4eee26a882684f912723b40c5f0f3d553e5977053e02150e6c3c7d",
-    "2027-05-10": "6cd2a9d66ae14474260e31b9c4eca43f01494a8c1f62b958a5da61eed91192c0",
-    "2027-05-31": "1026ca6782177ac17abc284263a6932d1897233ceb8a6e554e39f590b6db4759",
-    "2027-06-07": "8d197d62b46f59e2b25247d1ba2d0ed27f998946142ee5bc031d9bed11c8d7c4",
-    "2027-06-14": "862da4ce884c93b53da77cb59d574a24e9617ea644fedea340e97640bda7cd89",
-    "2027-06-21": "dc390518ac2cad94b80574e8809b8da0fa8d5a5d82f8cfa91491215c6be4f760",
-    "2027-06-28": "b94badb804651a31f4a9ce0014428d8ddf759fb39bc672f8593ef0f9b8e59c90",
-    "2027-07-05": "961e20bb601bd3134c5f8d83aedfadf8939bbfc65cf0372c2e4b642f70d28233",
-    "2027-07-12": "f134b0e8614b2f3cd0e92f7b910ac02af679667dc37c66208c083baba73a3f08",
-    "2027-07-19": "2d8016aeb6774b6b0c5e49fab8a76ad0ab7cde467b2ea5ad8849000b2e2af388",
-    "2027-07-26": "be6c1a9059c4b1df150a8afb25379ed2dcc05293760d9834bbd8149c4776fa73",
-    "2027-09-20": "7329ba25b48330e6fbe3f21a99410c513db2cc4c7ae2951e51fb207c6f5a0e98",
-    "2027-09-27": "9e799fb8588ce3ba38df363b10908cea544d03cd6bca3a09ecd8183fd0cb6ff0",
-    "2027-10-04": "eb25d4dee29998b8c2f8a02834c78877893629ab6151bf6fb20eb07d35450c76",
-    "2027-10-11": "26558240130df7af953bd79c4af77518c978165272e4488a26039daed34b3bcf",
-    "2027-10-18": "24d5f952a9fd27a6a31621c01a0e50120e88c6d393a5635d33a00ffd3a931bfd",
-    "2027-10-25": "54e74a33424a2b9e1aac5cd612abc77db42cb343ab1df826f7a36a60f10722c4",
-    "2027-11-08": "c9ea5991b6a51533884f7ddcee894b7c341313d07940ca5c575d8386fcc7f5e2",
-    "2027-11-15": "d2595680c97b6f4a3ac538438458f31b3ca24e1d49310ca583a7d576464391f3",
-    "2027-11-22": "0539f73d568b00b96102dd43b126c6f013a0534b4872489a6133c229b1d0b361",
-    "2027-11-29": "1c358b211a8f18b3bfe1eef6efc189a7f615f9c846086b0bee63cdf3d8338842"
+    "2026-12-07": "d4c9c5fc5561733bf84ffd1b8b9087a89dc054fb811f40106fc5105a5d142e67",
+    "2026-12-14": "362e5ace6f06e001aca874aa925806a04a0014a225ac5c7aeb1a15e46ca1cba3",
+    "2026-12-21": "a3aa4b68f839932474d5f2de0bbe34df6e6d8849d382d4e0a41b08499fc45438",
+    "2027-01-11": "c9f777acba002299a584b61080aa9000837f01a7e19b61350508ddd844acd0f2",
+    "2027-01-18": "e9a1bb89fa5985a7c93cf811d7f043d07b88209aeb1a5370472d8cbe166f3ebf",
+    "2027-01-21": "8817c2b10f40eb388408798be29f704f88ca04f4b5d141a6212779034ce14c4e",
+    "2027-01-25": "d104fcf3760d18ac052ac7071d7b077615d2539c583f780b10426d278f368734",
+    "2027-01-28": "23ad55b43d79b96d815120cb37df893a0282bc892834d586de0eb8a4ed56b494",
+    "2027-02-01": "525216258a4af6edd1afbc8542e67b53f4b73b401bfa892bc9ca14702e268d32",
+    "2027-02-04": "72fa3fed3bb31b7c3634292ea9d9a9e507024761791832453882d977829886ae",
+    "2027-02-15": "8e1a90eb68d59dc617f4d988ce97332bc978f6282cd8eecd70bcb2dd188eb2c8",
+    "2027-02-18": "74588e93d8ffb484b5f081dc7add936224cd346b60d0af6ace5ec0c5fd2a1040",
+    "2027-02-22": "9df6838534319a706ac378ca87905aab90642684f0bf6e6496fc07b1d945d419",
+    "2027-02-25": "1d51d0a824663c21e58edd689a3cd8d6153861e8e5858262fad6b33452efdea9",
+    "2027-03-01": "bf6c932a117b7a7548b7ba6d209041fdba7832654150c3080e3cd6dc1ddf573c",
+    "2027-03-04": "23e1f2a8c5ecbe7e062681d0284cb565ae86e095185b084c2d93944498ed1a0d",
+    "2027-03-08": "cedaf445b4fc4d3aca634dd0cb9f5410dba548f0356fee53ee76b2d9ad2b32c1",
+    "2027-03-11": "7eb166f0fe890b7bf7013588447203704a8faf706aceb52fbeaa2b9428584ca7",
+    "2027-03-15": "2527bc785bd06ebab2a7a4d2993466a5863e24a1c7e84d29ff54d8062234cb18",
+    "2027-03-18": "1580e8811c7ecf6af2e346c3c4ddbec79170daa25d3cebd31407d12a0b2a293b",
+    "2027-04-05": "0cef5140a182e2e6346d7ff78816906b9da8254fb066fc1530cd746e4d1c7643",
+    "2027-04-12": "ca8eac53dc43e37bb694435e231f37aea493eacf7609d718e76004ed4aa4309e",
+    "2027-04-19": "d414c3d216731eb24d3cff74aa4fedd13a29051b2bf0ecb5d4aa14b05fa3cd89",
+    "2027-04-26": "0094d85d3092e9bc364a50d96916b21fbc896ef190a024003e605e037fa47fda",
+    "2027-05-03": "2585a6226e2ca697d0006430201c82b3cf6de98065444f3084d770ccae42ff87",
+    "2027-05-10": "9a35760e602c5627d3a754a4c0008dc21fde96a7b3d65e9e282a632614b48a3b",
+    "2027-05-31": "e9b7c48e812eb4dbfdb13bd4013126462f77ddd9318f85a2ee23d94088c6da25",
+    "2027-06-07": "9984e2b4dac5709739e18707b53e39c0208adfd8a5bbda3d84a83f30bbc29056",
+    "2027-06-14": "225a49d3f8b26644fff3397c994fdd939a33023725972839759c26111452e323",
+    "2027-06-21": "3978eada5d71a64c63ed094bc26253ecbdeab13a923ab776a47648945996781e",
+    "2027-06-28": "316fbd9f45d54708a782c68bb1fabc3059bac766ca290043994bcfdbbe2e4ee0",
+    "2027-07-05": "597d4d2fc8b4bc676f66848b6160a2df77344088951291a9f39d95f26ffa5847",
+    "2027-07-12": "cde87e20ba29723236e6e1eed35d0b5c7ea893167eff3e0418cc45b0311f9de7",
+    "2027-07-19": "003ef5cf94d520c6be47d5e2eb125523cd32ea2980dd5884e64df640ef68f21b",
+    "2027-07-26": "ad3ff2a84865273cc548b615fc3328b1c0d69072ffe19312e869340e109da7d9",
+    "2027-09-20": "f11a659eaba12e1b7e1540d50f348336687f71952ef3675137d7c00ce2f1746c",
+    "2027-09-27": "62a886734bc30e23a60b30d8aa9e2f95b90803762c8f6cdf27bba36e322e81b5",
+    "2027-10-04": "9a36a352c60d43c10d0c938cf5e24bddec6f7f7242bbe3d6264bd60119e48f4b",
+    "2027-10-11": "09dd2eef05f00471f5e8fd653fb56d1c654e75c0be0633b31beaca72b1aeba81",
+    "2027-10-18": "18c1d975efffd4e9c40508f053cb7d22b975cb0c6c637e15f990915c4d98ed58",
+    "2027-10-25": "13fafce11e51ad045431684019bc0f01d7867172a4f4200392963ed4fb3529a6",
+    "2027-11-08": "471e7d41f8b6a5acf7a5dcb258390cfa17c69db57030ed3fac3c0c86c3cd47d1",
+    "2027-11-15": "3fbfece2d02ac6d0c0d47526efd4e43a0a5ff6c0aac27261bc1aadb442d317d0",
+    "2027-11-22": "1f0f4d6d40e29404a7634f465cac06d50a63d4c1ac9ddff401ca70046a8ece03",
+    "2027-11-29": "b741f9b8782269eab4483123b63f4f5f7ab019d3ab95f360dc78b32ff15caa36",
+    "2027-12-06": "7b8a505ad326b836f2b0a1c748ab1b13231156f562829e2b2911735a9443d755",
+    "2027-12-13": "2039c3ee8078e98e4d0599fe998e13d00740df23dc24879bdd30c63a433ac030",
+    "2027-12-20": "00b1e9843245fb2f67846faf99a6bc61ef36826f0a1ca177e63ab5cedfcfc14b"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-24T12:31:01+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],

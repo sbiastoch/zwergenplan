@@ -6,17 +6,17 @@
     {
      "providerId": "ev-st-jobst",
      "venueId": "ev-st-jobst",
-     "title": "Miniclub-Eltern-Kind-Gruppe (Kinder 1–2 Jahre)",
-     "summary": "Spielen und Austausch für Eltern mit Kindern von etwa 1 bis 2 Jahren im Miniclubraum. Die Termine im Dezember 2026 stehen einzeln im Kalender; Anmeldung und Platzzahl sind der Quelle nicht zu entnehmen.",
+     "title": "Miniclub Eltern-Kind-Gruppe (1–2 Jahre)",
+     "summary": "Spielgruppe für Eltern mit Kindern von etwa 1 bis 2 Jahren im Miniclubraum von St. Jobst. Die Kinder machen erste Gruppenerfahrungen, die Eltern tauschen sich aus. Im Dezember 2026 finden Treffen dienstags von 15 bis 16:30 Uhr statt.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=7984034",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7984034",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=7984035",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7984035",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
@@ -24,15 +24,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage beim Veranstalter (Ev.-Luth. Gemeinde St. Jobst)"
+      "note": "Im Kalender keine Angabe zur Anmeldung; bei der Gemeinde St. Jobst nachfragen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-01T15:00",
-        "end": "2026-12-01T16:30"
-       },
        {
         "start": "2026-12-08T15:00",
         "end": "2026-12-08T16:30"
@@ -56,13 +52,12 @@
    ],
    "inputHash": "886b17f2f27bfa229a70d4b6082cfb9ba42cddb66b3b8f70af3a17e81d6a3e73",
    "dated": {
-    "2026-12-01": "79f5283753bde98c2011593df9c688d926597c9ee36af83feaa280603431efe8",
     "2026-12-02": "ca8e2bd67ac2e22fb3c43ac6ce713f55b45c1caa24901bf886b14c961bf40b74",
-    "2026-12-08": "874a99baa2b15f6b085da52e16d4b88796423453dad658af1d82bc2a07f07375",
-    "2026-12-15": "abcf861d2a4759fd8a721cee9d337e8be5a556b29b5538459f566e3286dc6ee1",
+    "2026-12-08": "788823870decb7bc4e737f7e28599f33d5e3f61c96de9bd901dd6302d4a29d81",
+    "2026-12-15": "df96687e91594937b9415bb6360f3d235ca0452fcdfee57a89738bdfc2421e3d",
     "2026-12-16": "030b09bd2e06365516ab5d1b79c0997484c0fc979faa6ac2128f4f388a75ebff",
-    "2026-12-22": "55cc49ff791f64afe4049f978cf6439dc30c72a253873ae294488c5ffa32863f",
-    "2026-12-29": "90806d9a7cecc2f01c1e5545e02b7981f247d480e3cbd50cee75f973c0f0d9e5",
+    "2026-12-22": "70682f3e51eac4fa8e60dd1e8ad12420c0fc8988fa85e5a455896a06d2b12490",
+    "2026-12-29": "3cb3125b41c451f7dba07dad0687fac1cd97acca0b75948fe0e7fffdb5e86976",
     "2027-01-13": "e26b83d233fed0161fd8d3f983523e82c45588dc71ef5ddaf30be8e38d005d8a",
     "2027-01-27": "84c322d7ad623fb966872d972a302ac707347fb95acafaa1f27d304ebfdc6298",
     "2027-02-03": "7468c971bf3f304c8f8c2be0c93fe3945ebcbba5b12bc4839189092f2887e387",
@@ -72,8 +67,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],

@@ -6,59 +6,46 @@
     {
      "providerId": "ev-altenfurt-minigottesdienst",
      "venueId": "ev-altenfurt-minigottesdienst",
-     "title": "Krabbelgruppe (Eltern-Kind-Gruppe, Christuskirche Altenfurt)",
-     "summary": "Eltern-Kind-Treffen mit Singen, Spielen, Kreis- und Fingerspielen sowie Bilderbüchern, dazu Austausch und pädagogische Anregungen für Eltern. Auch für Kinder, die schon die Krippe besuchen. Die Quelle nennt weder Anmeldung noch Kosten.",
+     "title": "Krabbelgruppe Altenfurt (dienstags 9:30 Uhr)",
+     "summary": "Wöchentliche Eltern-Kind-Krabbelgruppe im Gemeindehaus Altenfurt mit Singen, Spielen, Fingerspielen und Bilderbüchern. Auch Kinder, die schon die Krippe besuchen, sind willkommen. Eltern tauschen sich aus. Kosten und Anmeldung bitte bei der Gemeinde erfragen.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe",
-      "elterntreff",
       "singen"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8290611",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8290611",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8290612",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8290612",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angaben zu Plätzen oder Anmeldung in der Quelle; bei Fragen die Gemeinde kontaktieren."
+      "note": "Keine Angabe zu freien Plätzen oder zur Anmeldung in der Quelle; bitte bei der Christuskirche Altenfurt nachfragen."
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-01T09:30",
-        "end": "2026-12-01T10:30"
-       },
-       {
-        "start": "2026-12-08T09:30",
-        "end": "2026-12-08T10:30"
-       },
-       {
-        "start": "2026-12-15T09:30",
-        "end": "2026-12-15T10:30"
-       },
-       {
-        "start": "2026-12-22T09:30",
-        "end": "2026-12-22T10:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2026-12-08",
+      "skipHolidays": true
      },
      "via": "evtermine"
     }
    ],
    "inputHash": "8630eb7322bdadf670b7b1e6bc3856686638ced50b00020d0598aa0d09ec2252",
    "dated": {
-    "2026-12-01": "c6104c0e45edcd73092faddb1c65f52f8c9d573a77e4238f76e807631caf93c6",
-    "2026-12-08": "e9d586b15bc42672c0959d2f6f9660fab8afc60431bf56d33d02c9bb0da2132c",
-    "2026-12-15": "f3e8fd5cc40c4210ff910b70d5437702e50033d24f46286b116f4b5d606f700b",
-    "2026-12-22": "3da288e73768f42375d677ff11d26d702e745040a0d0b03b5e9a332abf8f04ba"
+    "2026-12-08": "5ee1bbffb5f954b53f136d1c400acb484455bf8dd4a66c8e81ee1ba83647362e",
+    "2026-12-15": "a10ae6841e6479b7634311b617647439fa1ace8dcab42e2db4e85656633baccd",
+    "2026-12-22": "9a5fe7de03293a06932cc1cd66262500511e27825d8ecb626b092db9c05f72f8"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-24T12:31:01+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],

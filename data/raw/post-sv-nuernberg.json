@@ -73,7 +73,7 @@
    "inputHash": "652251b6c2631d2e715f9500257c479dba5c8767fada0f2c5eb5c41b51ee3217",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -116,7 +116,7 @@
    "inputHash": "93c135fa4a41f2655268eb16cfbdfd98b1811a3cca0df51da5bd8fab8caf2e68",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -125,7 +125,7 @@
    "inputHash": "374e87af1ebeab2d75a9876d4971d1ba20fd7f12d823fd12fcc1f2eeabf03156",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -134,14 +134,14 @@
     {
      "providerId": "post-sv-nuernberg",
      "venueId": "post-sv-nuernberg-sportzentrum-nordost",
-     "title": "Krabbelturnen 0–1 Jahre, Mittwoch",
-     "summary": "Turnstunde für Krabbelkinder mit Begleitperson, mit Spielen und Bewegungsanregungen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
+     "title": "Krabbelturner (0–1 J.), Mittwoch",
+     "summary": "Wöchentliche Turnstunde für Krabbelkinder mit Begleitperson, mit Bewegungsbaustellen und Spielen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -153,7 +153,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
      },
      "schedule": {
       "kind": "weekly",
@@ -162,21 +162,21 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-11-11",
-      "skipHolidays": false
+      "from": "2026-12-02",
+      "skipHolidays": true
      }
     },
     {
      "providerId": "post-sv-nuernberg",
      "venueId": "post-sv-nuernberg-sportzentrum-nordost",
-     "title": "Turnzwerge 1–2 Jahre, Dienstag",
-     "summary": "Eltern-Kind-Turnstunde mit Lauf- und Fangspielen sowie Bewegungsbaustellen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
+     "title": "Turnzwerge (1–2 J.), Dienstag 09:30",
+     "summary": "Wöchentliche Turnstunde für Kleinkinder mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -188,7 +188,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
      },
      "schedule": {
       "kind": "weekly",
@@ -197,21 +197,21 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-11-10",
-      "skipHolidays": false
+      "from": "2026-12-01",
+      "skipHolidays": true
      }
     },
     {
      "providerId": "post-sv-nuernberg",
      "venueId": "post-sv-nuernberg-sportzentrum-nordost",
-     "title": "Turnzwerge 2–3 Jahre, Dienstag",
-     "summary": "Eltern-Kind-Turnstunde mit Lauf- und Fangspielen sowie Bewegungsbaustellen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
+     "title": "Turnzwerge (2–3 J.), Dienstag 10:15",
+     "summary": "Wöchentliche Turnstunde für Kinder ab zwei Jahren mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -223,7 +223,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
      },
      "schedule": {
       "kind": "weekly",
@@ -232,56 +232,21 @@
       ],
       "start": "10:15",
       "end": "11:00",
-      "from": "2026-11-10",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg-theodor-billroth-schule",
-     "title": "Turnzwerge 1–3 Jahre, Dienstag",
-     "summary": "Eltern-Kind-Turnstunde mit Lauf- und Fangspielen sowie Bewegungsbaustellen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
-     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "15:00",
-      "end": "15:45",
-      "from": "2026-11-10",
-      "skipHolidays": false
+      "from": "2026-12-01",
+      "skipHolidays": true
      }
     },
     {
      "providerId": "post-sv-nuernberg",
      "venueId": "post-sv-nuernberg-vereinshalle-hasenbuck",
-     "title": "Turnzwerge 1–3 Jahre, Donnerstag",
-     "summary": "Eltern-Kind-Turnstunde mit Lauf- und Fangspielen sowie Bewegungsbaustellen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
+     "title": "Turnzwerge (1–3 J.), Montag",
+     "summary": "Wöchentliche Turnstunde für Kleinkinder mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -293,77 +258,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:30",
-      "end": "10:15",
-      "from": "2026-11-12",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg-sportpark-schweinau",
-     "title": "Turnzwerge 1–3 Jahre, Freitag",
-     "summary": "Eltern-Kind-Turnstunde mit Lauf- und Fangspielen sowie Bewegungsbaustellen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
-     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "15:00",
-      "end": "15:45",
-      "from": "2026-11-13",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg-vereinshalle-hasenbuck",
-     "title": "Turnzwerge 1–3 Jahre, Montag",
-     "summary": "Eltern-Kind-Turnstunde mit Lauf- und Fangspielen sowie Bewegungsbaustellen. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
-     "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
-     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
      },
      "schedule": {
       "kind": "weekly",
@@ -372,21 +267,126 @@
       ],
       "start": "15:30",
       "end": "16:15",
-      "from": "2026-11-16",
-      "skipHolidays": false
+      "from": "2026-12-07",
+      "skipHolidays": true
      }
     },
     {
      "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg-reutersbrunnenschule",
-     "title": "Eltern-Kind-Turnen 2–4 Jahre, Montag",
-     "summary": "Eltern-Kind-Turnstunde für Kinder von 2 bis 4 Jahren mit Begleitperson. Dauerangebot ohne feste Terminbindung; Teilnahme mit Zusatzbeitrag, Probestunde möglich.",
+     "venueId": "post-sv-nuernberg-vereinshalle-hasenbuck",
+     "title": "Turnzwerge (1–3 J.), Donnerstag",
+     "summary": "Wöchentliche Turnstunde für Kleinkinder mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "10:15",
+      "from": "2026-12-03",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-theodor-billroth-schule",
+     "title": "Turnzwerge (1–3 J.), Dienstag",
+     "summary": "Wöchentliche Turnstunde für Kleinkinder mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2026-12-01",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-sportpark-schweinau",
+     "title": "Turnzwerge (1–3 J.), Freitag",
+     "summary": "Wöchentliche Turnstunde für Kleinkinder mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
+     "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+     "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2026-12-04",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg-reutersbrunnenschule",
+     "title": "Eltern-Kind-Turnen (2–4 J.), Montag",
+     "summary": "Wöchentliche Turnstunde für Kinder ab zwei Jahren mit Begleitperson, mit Bewegungsspielen und Bewegungsbaustellen. Dauerangebot; Mitgliedschaft mit Zusatzbeitrag nötig, Probestunde möglich.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -398,7 +398,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige; Probestunde möglich, Fragen an kindersport@post-sv.de"
+      "note": "Dauerangebot ohne Platzanzeige. Anfrage: kindersport@post-sv.de, Tel. 0911 540554766"
      },
      "schedule": {
       "kind": "weekly",
@@ -407,16 +407,16 @@
       ],
       "start": "16:30",
       "end": "17:15",
-      "from": "2026-11-16",
-      "skipHolidays": false
+      "from": "2026-12-07",
+      "skipHolidays": true
      }
     }
    ],
-   "inputHash": "1dff1e54904867215d182a086705ccd1e903566a58f4592c39e307e727a7321b",
+   "inputHash": "15e9893dc9e0ad2c7b3245a363c7868078128757c37b923e7397df02726bb7a1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-10T09:46:47+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
   "seite:https://post-sv.de/abteilungen/tanz/baby-dance/": {
@@ -424,7 +424,7 @@
    "inputHash": "107832c74d46ac62e412ef801480b8f1d04e91e1a4d4f58124b136a2c8edf212",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   }

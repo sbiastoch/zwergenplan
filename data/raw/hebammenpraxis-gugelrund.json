@@ -6,8 +6,8 @@
     {
      "providerId": "hebammenpraxis-gugelrund",
      "venueId": "hebammenpraxis-gugelrund",
-     "title": "Babymassagekurs (Freitags, Jan./Feb. 2027)",
-     "summary": "Massagetechniken für Babys, Körperwahrnehmung und Erfahrungsaustausch mit anderen Eltern. Fünf Freitagstermine à eine Stunde; bitte großes Handtuch und Körperöl mitbringen.",
+     "title": "Babymassagekurs (Freitagvormittag)",
+     "summary": "Fünf Termine mit Massagetechniken für Babys, Entspannung und Körperwahrnehmung sowie Tipps zur Massage zu Hause. Bitte großes Handtuch und Körperöl mitbringen.",
      "topics": [
       "babymassage"
      ],
@@ -20,29 +20,40 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige; Anfrage telefonisch bei der Praxis (0911/32 36 19 2) oder per Nachricht auf dem Anrufbeantworter"
+      "note": "Anmeldung telefonisch unter 0911/32 36 19 2 (Nachricht auf dem Anrufbeantworter, Rückruf)"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "10:15",
-      "end": "11:15",
-      "from": "2027-01-15",
-      "until": "2027-02-26",
-      "skipHolidays": true,
-      "except": [
-       "2027-01-29"
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:15",
+        "end": "2027-01-15T11:15"
+       },
+       {
+        "start": "2027-01-22T10:15",
+        "end": "2027-01-22T11:15"
+       },
+       {
+        "start": "2027-02-05T10:15",
+        "end": "2027-02-05T11:15"
+       },
+       {
+        "start": "2027-02-19T10:15",
+        "end": "2027-02-19T11:15"
+       },
+       {
+        "start": "2027-02-26T10:15",
+        "end": "2027-02-26T11:15"
+       }
       ]
      }
     }
    ],
-   "inputHash": "435cb3d613e3483ccb40d4513eb0149e95c95c141ae7ef6cad3aef6968997524",
+   "inputHash": "1b09165aac7b0441a917cf67aad819f7c279beb814d38c2e158997f6ecd3a332",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-19T02:10:39+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "ce605bba308b8bfe7b1612520322d55d7e6f1b0999847171c13f0c3708f904aa"
   }
  }

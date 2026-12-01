@@ -7,7 +7,7 @@
      "providerId": "ev-langwasser-miniclubs",
      "venueId": "ev-langwasser-miniclubs",
      "title": "MiniClub Dietrich-Bonhoeffer-Kirche (montags 15–17 Uhr)",
-     "summary": "Spielgruppe für Kleinkinder in Begleitung eines Erwachsenen im Gemeindezentrum (Blaues Sofa). Im Kalender stehen vier Montage im Advent bis 21.12.; für die Zeit danach ist kein weiterer Termin gelistet, bitte bei der Gemeinde nachfragen.",
+     "summary": "Spiel- und Austauschtreff für Kinder bis 3 Jahre mit Begleitung im Blauen Sofa des Gemeindezentrums, montags 15–17 Uhr. Eingetragen sind die Termine am 7., 14. und 21. Dezember 2026.",
      "topics": [
       "spielgruppe",
       "eltern-kind-gruppe"
@@ -15,7 +15,7 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8106122.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8106123.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=560",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -24,15 +24,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Anfrage bei der Evangelischen Kirchengemeinde Langwasser."
+      "note": "Keine Platzangabe im Kalender; bei der Gemeinde nachfragen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-11-30T15:00",
-        "end": "2026-11-30T17:00"
-       },
        {
         "start": "2026-12-07T15:00",
         "end": "2026-12-07T17:00"
@@ -51,8 +47,6 @@
    ],
    "inputHash": "19e18430b75108533aca76fc7eaf290e1c9a7906384a518c8591c7a09f468f92",
    "dated": {
-    "2026-11-30": "5f6247cb0734835a60e3e78156d10e942094831f1733a868b63a12b9f7f70625",
-    "2026-12-01": "f3d95f23ca10ecc36f0c9028f1a48bfa5c353b6d706483c509611e0419d1469d",
     "2026-12-02": "4e6c3eb80cc5d0dbe5150dc40f14d53ca849330d5dbbf6cc0b4ffaf0f1ad859b",
     "2026-12-07": "c58a08f219e353c7202ee68f29508454f1eeef23e63a134a0e627c6ab2851fbd",
     "2026-12-08": "5a28b280837ceaea18c7402a9418efe1a57d0ee8e27d62451d14bbe69ce80293",
@@ -164,25 +158,25 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-27T11:02:31+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
   "seite:https://www.evangelische-termine.de/ical?vid=555": {
    "events": [
     {
      "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs",
-     "title": "Mini-Club Passionskirche (donnerstags 9:00–10:30)",
-     "summary": "Wöchentlicher Treff für Mütter, Väter und Großeltern mit kleinen Kindern im Bühnenraum des Gemeindehauses Passionskirche. Anmeldung laut Quelle nicht angegeben; bei Unklarheit beim Veranstalter nachfragen.",
+     "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
+     "title": "Mini-Club Passionskirche (donnerstags)",
+     "summary": "Vormittags treffen sich Mütter, Väter, Großeltern und kleine Kinder im Bühnenraum des Gemeindehauses Passionskirche. Keine Termine in den Weihnachtsferien. Anmeldung und Kosten stehen auf der Seite nicht.",
      "topics": [
-      "spielgruppe",
+      "krabbelgruppe",
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8009822.html",
+     "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -191,7 +185,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung; Rückfrage beim Veranstalter (Evangelisch in Langwasser)"
+      "note": "Keine Platzangabe auf der Seite. Fragen über die Gemeinde (evangelisch-in-langwasser.de)."
      },
      "schedule": {
       "kind": "weekly",
@@ -201,14 +195,18 @@
       "start": "09:00",
       "end": "10:30",
       "from": "2026-12-03",
-      "skipHolidays": true
+      "skipHolidays": true,
+      "except": [
+       "2026-12-24",
+       "2026-12-31"
+      ]
      }
     },
     {
      "providerId": "ev-langwasser-miniclubs",
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
-     "title": "Mini-Club Do 9:00–10:30 Uhr, Passionskirche Langwasser",
-     "summary": "Gruppentreffen für Mütter, Väter oder Großeltern mit kleinen Kindern im Bühnenraum des Gemeindehauses. Die Quelle nennt keine Platzzahl und keine Anmeldung; bei Fragen die Gemeinde kontaktieren.",
+     "title": "Mini-Club Passionskirche (Eltern, Großeltern mit kleinen Kindern)",
+     "summary": "Offene Gruppe für Mütter, Väter und Großeltern mit kleinen Kindern, donnerstags 9–10:30 Uhr im Bühnenraum des Gemeindehauses. Vorab Kosten und Anmeldung beim Anbieter erfragen.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -225,15 +223,44 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platz- oder Anmeldeangabe in der Quelle; Nachfrage bei der Evangelischen Gemeinde Langwasser."
+      "note": "Keine Platzangabe in der Quelle; Rückfrage bei der Kirchengemeinde"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-03-04",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "ev-langwasser-miniclubs",
+     "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
+     "title": "Mini-Club Passionskirche (Do, Eltern mit kleinen Kindern)",
+     "summary": "Offenes Treffen für Mütter, Väter und Großeltern mit kleinen Kindern im Bühnenraum des Gemeindehauses Passionskirche. Kosten und Anmeldung stehen nicht in der Quelle; bitte bei der Gemeinde nachfragen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
+     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle; bei der Gemeinde nachfragen"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2027-05-13T09:00",
-        "end": "2027-05-13T10:30"
-       },
        {
         "start": "2027-06-03T09:00",
         "end": "2027-06-03T10:30"
@@ -260,16 +287,16 @@
     {
      "providerId": "ev-langwasser-miniclubs",
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
-     "title": "Mini-Club Passionskirche (Do, Eltern mit kleinen Kindern)",
-     "summary": "Offener Treff für Mütter, Väter und Großeltern mit kleinen Kindern, donnerstags von 9:00 bis 10:30 Uhr im Bühnenraum des Gemeindehauses. Keine Platzangabe; Preis laut Kalender nicht angegeben.",
+     "title": "Mini-Club für Eltern mit kleinen Kindern (Do 9–10:30)",
+     "summary": "Regelmäßige Gruppe für Mütter, Väter und Großeltern mit kleinen Kindern, donnerstags im Gemeindehaus Passionskirche. Kosten und Anmeldung stehen nicht im Terminkalender, daher bei der Gemeinde nachfragen.",
      "topics": [
-      "krabbelgruppe",
-      "eltern-kind-gruppe"
+      "eltern-kind-gruppe",
+      "spielgruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8115908.html",
+     "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -278,23 +305,57 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, keine Platzangabe"
+      "note": "Im Kalender keine Platzangabe; bei Unklarheiten Gemeinde fragen"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:00",
-      "end": "10:30",
-      "from": "2027-09-16",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-16T09:00",
+        "end": "2027-09-16T10:30"
+       },
+       {
+        "start": "2027-09-23T09:00",
+        "end": "2027-09-23T10:30"
+       },
+       {
+        "start": "2027-09-30T09:00",
+        "end": "2027-09-30T10:30"
+       },
+       {
+        "start": "2027-10-07T09:00",
+        "end": "2027-10-07T10:30"
+       },
+       {
+        "start": "2027-10-14T09:00",
+        "end": "2027-10-14T10:30"
+       },
+       {
+        "start": "2027-10-21T09:00",
+        "end": "2027-10-21T10:30"
+       },
+       {
+        "start": "2027-10-28T09:00",
+        "end": "2027-10-28T10:30"
+       },
+       {
+        "start": "2027-11-11T09:00",
+        "end": "2027-11-11T10:30"
+       },
+       {
+        "start": "2027-11-18T09:00",
+        "end": "2027-11-18T10:30"
+       },
+       {
+        "start": "2027-11-25T09:00",
+        "end": "2027-11-25T10:30"
+       }
+      ]
      }
     }
    ],
    "inputHash": "65acb1193277cc55ced981affa2dcf8c05d2a94de948b400998a3d4465db67d3",
    "dated": {
-    "2026-11-30": "9a5d7a6589fef70e32bdf874da89b97aa1fcd77bc30a634e2d99f56269ba5c3d",
     "2026-12-01": "069673b3953e31a9600cf3fcf09d87c393dc541df2ec541ea7b7d8ec7d1ba2ad",
     "2026-12-02": "91c89fcc25489d71d7d63f8c2ac8de2056c5c5bcb0a9aa631d51b2b1cbcf8d28",
     "2026-12-03": "2ec74703bebd827b08c4b1523cb3d36394c8b84e7b1f47066da14dd659bb8cef",
@@ -379,7 +440,7 @@
     "2027-04-07": "aaac1a2accfc448b573a4bc04a4e36eb0d5290ebbbc3000477c8c5fef53a6c64",
     "2027-04-08": "029b89b1af64e39e11eb3b4d8b22a40a665ce76a4f4912ed0f684f1ee57b22a6",
     "2027-04-11": "26f57aaaced0f0b2ebb4fa3fa89816929420c32eb8e817639a2bb2f140a05c13",
-    "2027-04-12": "d17393c1befedafa6a5b80bc2ce9c8ce8b01d4dcc9c032c397ff6021366d959c",
+    "2027-04-12": "61b7b52730419461e54660ff4a590d54d1e1e3213d97ab1362e2b282fdc41985",
     "2027-04-13": "300b899e2a11789af3b3d0f841b0540f842c3ff8d040ea6e65ccc65f4c441245",
     "2027-04-14": "756d93b93c24c43891c2546bf657af78a85344111cd1290794f2021c4be297d3",
     "2027-04-15": "e7340cfb4c3beb5b36ce5fb7ccaa69c8eb61cf6c8b26f5ab79c8cd57b000cbd0",
@@ -579,8 +640,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
   "seite:http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html": {
@@ -619,7 +680,7 @@
    "inputHash": "109a72f1a39bef22740f66a490b8961c6868405cf63eb9c79bd89f51618bafa5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -660,7 +721,7 @@
    "inputHash": "514b8310743c6612ac0c4fc82a665bbce136aa7d2605a36c3f1c1ec1595ee752",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -668,55 +729,9 @@
    "events": [
     {
      "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs",
-     "title": "MiniClub Dietrich-Bonhoeffer (Mo 15–17 Uhr)",
-     "summary": "Eltern-Kind-Gruppe mit gemeinsamem Spiel, ersten Liedern und Reimen sowie Austausch unter Eltern. Im Kalender stehen Montagstermine bis 21. Dezember; Platzangaben fehlen, Anfrage beim Anbieter.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelisch-in-langwasser.de",
-     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Anfrage beim Anbieter"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-30T15:00",
-        "end": "2026-11-30T17:00"
-       },
-       {
-        "start": "2026-12-07T15:00",
-        "end": "2026-12-07T17:00"
-       },
-       {
-        "start": "2026-12-14T15:00",
-        "end": "2026-12-14T17:00"
-       },
-       {
-        "start": "2026-12-21T15:00",
-        "end": "2026-12-21T17:00"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-langwasser-miniclubs",
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
-     "title": "Mini-Club Passionskirche (Do 9–10:30 Uhr)",
-     "summary": "Eltern-Kind-Gruppe mit ersten Liedern und Reimen, Kontakt zu Gleichaltrigen und Austausch unter Eltern. Termine von Dezember 2026 bis November 2027 mit Pausen in den Ferien; Platzangaben fehlen, Anfrage beim Anbieter.",
+     "title": "Mini-Club Passionskirche, Donnerstag 9–10:30 Uhr",
+     "summary": "Eltern-Kind-Gruppe im Bühnenraum des Gemeindehauses: Spiel, erste Lieder und Reime für die Kleinen, Austausch und Anregungen für Eltern. Termine wie im Sammelkalender angegeben; Anmeldung und Kosten bitte vorab klären.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -733,7 +748,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Anfrage beim Anbieter"
+      "note": "Keine Platzangabe in der Quelle; Anfrage über evangelisch-in-langwasser.de"
      },
      "schedule": {
       "kind": "dates",
@@ -889,17 +904,58 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-langwasser-miniclubs",
+     "venueId": "ev-langwasser-miniclubs",
+     "title": "MiniClub Dietrich-Bonhoeffer-Kirche, Montag 15–17 Uhr",
+     "summary": "Eltern-Kind-Gruppe im Gemeindezentrum (Blaues Sofa) der Dietrich-Bonhoeffer-Kirche: gemeinsames Spiel, Lieder und Reime, Austausch unter Eltern. Die Termine stehen im Sammelkalender; Anmeldung und Kosten bitte vorab klären.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelisch-in-langwasser.de",
+     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle; Anfrage über evangelisch-in-langwasser.de"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-07T15:00",
+        "end": "2026-12-07T17:00"
+       },
+       {
+        "start": "2026-12-14T15:00",
+        "end": "2026-12-14T17:00"
+       },
+       {
+        "start": "2026-12-21T15:00",
+        "end": "2026-12-21T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
    "inputHash": "6f986df1dae2b4e4a05686667a4f52adb4c1faa34770a470fa535f36669437eb",
    "dated": {
-    "2026-11-30": "b6be35b0ac840b7cbc1ac58847e97ecf74002da36644322141242f3a93d51d95",
     "2026-12-03": "86a54c6d69ae6556d80cf8535216f792422ee4b997be8608f4d55e4cf0e18484",
-    "2026-12-07": "2b5bb9e7e64de08910ea2ba136120cf53b28b99c3e817731ebf050ba805fb138",
+    "2026-12-07": "7ea2ab95f97ceaf10490f7fddc7c73aa67d335fffb2f62f5d1d49bb3a33fc0f5",
     "2026-12-10": "232c3d808c6ed439d03f7f7d15b85e0f4a09493018055347148f9eaa0c2b072a",
-    "2026-12-14": "d8b5b0e73e06fb58e114d99d79a0eb582f83016f4e495142dbe7c791fa8855d9",
+    "2026-12-14": "14b1e5bca00227e4cf60b0e5031ef89da02e984447405727e438726839ce5943",
     "2026-12-17": "90bd578709ecb0b2baa3e5b1757191ce21556f3d5be873e8a4a06e5fdb883197",
-    "2026-12-21": "e2ac5b68a59e53e82e57ca6b2dedafce61003d5b127f21089980a241058eac8c",
+    "2026-12-21": "fa5035027a15a72e74a804f2ddf079aac58aeebc155cc4793fcee5a583663ac3",
     "2027-01-07": "80443ab25346dc6dbc80887620d52c8ce24420df777ff36cafbc7088ff0c31c6",
     "2027-01-14": "7af35fa0ba2ed8122b0e27c3e79da11040552a47bf06a2d9207f14a8c0e38492",
     "2027-01-21": "88ccbfdbf9d9d8a9f4bcb4afa99908484c0f073d98f3fe2511bf7d28cb82d23e",
@@ -933,12 +989,16 @@
     "2027-10-28": "5b5d4ccce4c1c831e32b2849db441fcf22be58dd361270dd185f0f54f4b9b1ec",
     "2027-11-11": "d29f8ca61286ad751eaf09a1a0209e863c61834bfcff9e1a4e7d11433f00e145",
     "2027-11-18": "575d51c95eb3d2bc5cc0ad29aefd82beaa53391b9bdc85d3131aba5afe1f627e",
-    "2027-11-25": "215d5db8d6a888063c6a68a0a0c99242a3606434bb460813ad62eeefefcabaea"
+    "2027-11-25": "215d5db8d6a888063c6a68a0a0c99242a3606434bb460813ad62eeefefcabaea",
+    "2027-12-02": "cce5716d033a6f12dc16609122cf9bd338ac33d596254df72e8724bd87e46cb3",
+    "2027-12-09": "6b417a0eea5a38e1b11a6e4e8365fc86750eb4e848fab2ad4f16d0d13dbbf40e",
+    "2027-12-16": "c3ba980bea7f198f2965367b8b6f5be28ce52849e38ba539453d7bd376a56b89",
+    "2027-12-23": "1dc870ff10a0e8e571cd3c18b952ed1b77785604b147d8296ba81e09727cf9fe"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],

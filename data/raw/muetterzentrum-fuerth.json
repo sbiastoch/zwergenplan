@@ -6,64 +6,15 @@
     {
      "providerId": "muetterzentrum-fuerth",
      "venueId": "muetterzentrum-fuerth",
-     "title": "Nachhaltigkeitstreff: Info-Nachmittage für Familien mit Kleinkind",
-     "summary": "Kostenlose Info-Nachmittage (14–16 Uhr) mit Stoffwindeln und wechselnden Schwerpunkten, abwechselnd für Baby und Kleinkind, Frauen oder die ganze Familie. Kinder sind willkommen, keine Voranmeldung nötig.",
-     "topics": [
-      "elterntreff",
-      "beratung"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html",
-     "sourceUrl": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html",
-     "category": "babykurse",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Voranmeldung nötig"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-25T14:00",
-        "end": "2027-02-25T16:00"
-       },
-       {
-        "start": "2027-03-25T14:00",
-        "end": "2027-03-25T16:00"
-       },
-       {
-        "start": "2027-04-29T14:00",
-        "end": "2027-04-29T16:00"
-       },
-       {
-        "start": "2027-05-20T14:00",
-        "end": "2027-05-20T16:00"
-       },
-       {
-        "start": "2027-06-24T14:00",
-        "end": "2027-06-24T16:00"
-       },
-       {
-        "start": "2027-07-29T14:00",
-        "end": "2027-07-29T16:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "muetterzentrum-fuerth",
-     "venueId": "muetterzentrum-fuerth",
-     "title": "Einführung von Beikost für Babys (ab ca. 4 Monaten)",
-     "summary": "Praxisnachmittag zur Beikost: was man anbieten kann, worauf zu achten ist, und Breie selbst zubereiten. Das Baby darf mitkommen; Anmeldung ist verpflichtend. Im Horizont bleibt der Termin am 14.12.2026.",
+     "title": "Beikost-Einführung für Babys ab ca. 4 Monaten (montags)",
+     "summary": "Kurs für Mütter und Väter mit Babys ab ca. 4 Monaten zum Start der Beikost: welche Lebensmittel passen, was zu beachten ist, dazu praktische Breizubereitung. Das Baby darf mitgebracht werden. Anmeldung ist verpflichtend.",
      "topics": [
       "beikost"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "15 € je Termin",
+     "price": "15 € je Termin; für Mitglieder ermäßigt",
      "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html",
      "sourceUrl": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html",
      "category": "babykurse",
@@ -73,11 +24,39 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung und Information im Mütterzentrum, Telefon 0911/77 27 99"
+      "note": "Anmeldung verpflichtend: Mütterzentrum, Telefon 0911/77 27 99"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
+       {
+        "start": "2026-03-16T13:00",
+        "end": "2026-03-16T15:30"
+       },
+       {
+        "start": "2026-04-13T13:00",
+        "end": "2026-04-13T15:30"
+       },
+       {
+        "start": "2026-05-18T13:00",
+        "end": "2026-05-18T15:30"
+       },
+       {
+        "start": "2026-06-29T13:00",
+        "end": "2026-06-29T15:30"
+       },
+       {
+        "start": "2026-07-20T13:00",
+        "end": "2026-07-20T15:30"
+       },
+       {
+        "start": "2026-08-31T13:00",
+        "end": "2026-08-31T15:30"
+       },
+       {
+        "start": "2026-10-12T13:00",
+        "end": "2026-10-12T15:30"
+       },
        {
         "start": "2026-12-14T13:00",
         "end": "2026-12-14T15:30"
@@ -86,11 +65,11 @@
      }
     }
    ],
-   "inputHash": "e715789b845428d0f7bd57a8128389c6ad32db4928588286eef685153b086c70",
+   "inputHash": "c00c5a37b4c039f337bf87e54450823daa5348d419a72c7b740bb85ed86e594f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-02T09:03:46+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "4931ecef9e2fb9aa7c07b2fdafd616783679a6259b5aeae4fc2db97c260300b2"
   },
   "seite:https://www.muetterzentrum-fuerth.de/kurse-kopie.html": {
@@ -98,41 +77,43 @@
     {
      "providerId": "muetterzentrum-fuerth",
      "venueId": "muetterzentrum-fuerth",
-     "title": "Offene Krabbelgruppe (grüne Spielgruppe, mittwochs)",
-     "summary": "Offene Spielgruppe für Kinder mit Eltern oder Großeltern, mit Austausch über umweltfreundlichen Alltag, Spielen und Basteln. Keine Anmeldung nötig. Die Quelle nennt Geburtsjahr 2022; das Alter bitte prüfen.",
+     "title": "Offenes Familiencafé (Mo–Fr 9–13:30 Uhr)",
+     "summary": "Offener Treff im Café des Mütterzentrums mit Kaffee, Frühstück und Austausch, ohne Verzehrzwang. Einstieg jederzeit, keine Anmeldung nötig. Ab 13:30 Uhr bis 16 Uhr ohne Betreuung geöffnet. Angaben zum Mindestalter fehlen.",
      "topics": [
-      "krabbelgruppe",
-      "spielgruppe",
-      "eltern-kind-gruppe"
+      "elterncafe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "4 € Unkostenbeitrag (Mitglieder kostenfrei)",
+     "cost": "kostenlos",
      "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
      "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
-     "category": "krabbel-spielgruppen",
+     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig"
+      "note": "Einfach vorbeikommen, keine Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
-       "WE"
+       "MO",
+       "TU",
+       "WE",
+       "TH",
+       "FR"
       ],
-      "start": "15:00",
-      "end": "17:00",
-      "from": "2026-11-04",
+      "start": "09:00",
+      "end": "13:30",
+      "from": "2026-12-01",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "aa2442464d75e1af811529c4a4c46960fa4bb56cf3a4fd067e545ae9c6839a00",
+   "inputHash": "0337c6e5d20e12a1c94e42b7883cf23c377fd7eb15a494a820bfeeb2074eec39",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-02T09:03:46+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "4931ecef9e2fb9aa7c07b2fdafd616783679a6259b5aeae4fc2db97c260300b2"
   }
  }

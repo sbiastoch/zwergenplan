@@ -75,7 +75,7 @@
    "inputHash": "b4f8666250751c3ce6a4bb064f50dd67ad6959794b8fbe30cc38f3520b00393a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "8fdc3a8a582919153c413399f039f64479ccfa6fed10791255713e99ba7f3951"
   },
@@ -83,7 +83,6 @@
    "events": [],
    "inputHash": "0f93a49928c2a4cdfdc9ab4e4d3f64090f762076d5f4ffbedef552f213aa2657",
    "dated": {
-    "2026-11-30": "835564f2cf8d3135f18e3c3b10606ccc3764719ecf63065ea10de50edede3581",
     "2026-12-01": "57bb0f110fb5aab4915d7be882ca73f90845a6f2a4d8671047da06e68de69537",
     "2026-12-02": "a67d32f503a6763585bfd37f36f089fe167235f92e62518076ec37542c4d08f2",
     "2026-12-03": "714fbd5da86b3a08e542c507e40b811606c2f76066795456e0a23925ea49d853",
@@ -190,7 +189,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8fdc3a8a582919153c413399f039f64479ccfa6fed10791255713e99ba7f3951"
   },
@@ -199,27 +198,28 @@
     {
      "providerId": "ev-suedstadt-krabbelgruppen",
      "venueId": "ev-suedstadt-krabbelgruppen-christuskirche-steinbuehl",
-     "title": "Eltern-Kind-Gruppe, dienstags 9 Uhr (Christuskirche Steinbühl)",
-     "summary": "Regelmäßige Eltern-Kind-Gruppe im Gemeindesaal der Christuskirche Steinbühl, dienstags um 9 Uhr. Angegeben sind Termine im Dezember 2026. Anmeldung und Kosten stehen in der Quelle nicht, bitte bei der Gemeinde nachfragen.",
+     "title": "Eltern-Kind-Gruppe Steinbühl (dienstags, 9 Uhr)",
+     "summary": "Treffen für Eltern mit Kindern bis 3 Jahre im Gemeindesaal der Christuskirche Steinbühl, dienstags um 9 Uhr. Beitrag und Anmeldung stehen nicht in der Quelle; bitte beim Anbieter nachfragen.",
      "topics": [
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8289395",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8289395",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8289396",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8289396",
      "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe. Anfrage über die Christuskirche Steinbühl (Kontakt laut Quelle)."
+      "note": "Keine Platzangabe. Anfrage über den Kontakt des Anbieters (Ev.-Luth. Pfarrei Südstadt)."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-01T09:00"
-       },
        {
         "start": "2026-12-08T09:00"
        },
@@ -236,15 +236,14 @@
    ],
    "inputHash": "894a8cdafbf52c2aa0388a6a7b87933b61e9d738d571165ff0a59a375765cea3",
    "dated": {
-    "2026-12-01": "e4c8606366626f1757b3c602bb37c922fa80ba90b256a4fbafc8f0d099584c44",
-    "2026-12-08": "210df11e1d53014b12a57ab5ff30516bb00593b47edb90da1ff19b5b41abccb2",
-    "2026-12-15": "3a431573ffaed5a58a6d3c2c19a4b9bcf4e345f67f98c5ec639fbd6e785642ad",
-    "2026-12-22": "459a96a5567c41c70981bb37f1300123febaabbbaae762d867be8ec17325f1ab"
+    "2026-12-08": "c7dbd1c9d440171774c1057e3ef24cbaa3cce99eea2e50442aafaa4709f4db06",
+    "2026-12-15": "103301ceac59dd5e20964de2f5a807314358c866db130d352855bcf4acb91374",
+    "2026-12-22": "29e2368826c5ba3b87027487d56cec36e158e7c7d41ccb6543a7f6639075191e"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-30T11:25:28+01:00",
-   "changedAt": "2026-11-24T12:31:01+01:00",
+   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"
    ],
