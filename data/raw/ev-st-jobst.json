@@ -6,14 +6,14 @@
     {
      "providerId": "ev-st-jobst",
      "venueId": "ev-st-jobst",
-     "title": "Miniclub Eltern-Kind-Gruppe (1–2 Jahre)",
-     "summary": "Spielgruppe für Eltern mit Kindern von etwa 1 bis 2 Jahren im Miniclubraum von St. Jobst. Die Kinder machen erste Gruppenerfahrungen, die Eltern tauschen sich aus. Im Dezember 2026 finden Treffen dienstags von 15 bis 16:30 Uhr statt.",
+     "title": "Miniclub Eltern-Kind-Gruppe (1–2 Jahre, dienstags)",
+     "summary": "Spielgruppe für Eltern mit Kindern von 1 bis 2 Jahren im Miniclubraum der Gemeinde: gemeinsames Spielen, Kontakte zu Eltern aus dem Stadtteil und Austausch. Die Termine stehen im Kalender; zu Plätzen und Anmeldung gibt es keine Angaben.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=7984035",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=7984035",
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Im Kalender keine Angabe zur Anmeldung; bei der Gemeinde St. Jobst nachfragen."
+      "note": "Kosten und Anmeldung stehen nicht im Kalendereintrag. Bei der Gemeinde St. Jobst (Miniclubraum, Äußere Sulzbacher Str. 144) nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -52,23 +52,22 @@
    ],
    "inputHash": "886b17f2f27bfa229a70d4b6082cfb9ba42cddb66b3b8f70af3a17e81d6a3e73",
    "dated": {
-    "2026-12-02": "ca8e2bd67ac2e22fb3c43ac6ce713f55b45c1caa24901bf886b14c961bf40b74",
     "2026-12-08": "788823870decb7bc4e737f7e28599f33d5e3f61c96de9bd901dd6302d4a29d81",
     "2026-12-15": "df96687e91594937b9415bb6360f3d235ca0452fcdfee57a89738bdfc2421e3d",
-    "2026-12-16": "030b09bd2e06365516ab5d1b79c0997484c0fc979faa6ac2128f4f388a75ebff",
+    "2026-12-16": "ace58be59bdeda556a804874288d2e0c06a2c15db028cddb1682fb99ff9ae302",
     "2026-12-22": "70682f3e51eac4fa8e60dd1e8ad12420c0fc8988fa85e5a455896a06d2b12490",
     "2026-12-29": "3cb3125b41c451f7dba07dad0687fac1cd97acca0b75948fe0e7fffdb5e86976",
-    "2027-01-13": "e26b83d233fed0161fd8d3f983523e82c45588dc71ef5ddaf30be8e38d005d8a",
-    "2027-01-27": "84c322d7ad623fb966872d972a302ac707347fb95acafaa1f27d304ebfdc6298",
-    "2027-02-03": "7468c971bf3f304c8f8c2be0c93fe3945ebcbba5b12bc4839189092f2887e387",
-    "2027-02-17": "f0cd516e72317d30d02e1a552e67dd8b649682cf9d4221877e5335ed12a3b0f1",
-    "2027-03-03": "8cef10966c0c0ad0367193395f12a8d62b135c1602bb5a140bae44e9421db31d",
-    "2027-03-17": "c9b86cf9f4960029f281ec261604936e34c1af9d9166da70fe2718bce0318871"
+    "2027-01-13": "53696c9cc02a58fe96b34de723882d70bf48ae45c0f1c533ffe8629e96aa5f7f",
+    "2027-01-27": "40a0a614fb73403b9f9372c0e820afac15bb57b8b93d553277d6379e6f1c5a74",
+    "2027-02-03": "1714d93636f4ae4d629e1b02923d8f3898a6620da5f216b9117e8475b47859d1",
+    "2027-02-17": "4e205772fab495b96bea652953182913ee42cf1ad9f2c1c99a8281d62a944524",
+    "2027-03-03": "629fb999b618ad4adcbe937cbb732f067b7c2730136106ee5fcbb10d5bb6618b",
+    "2027-03-17": "1ade65ec8d90b7f65a1189eaf6f774842a8901c484779727a18716c24717dca8"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "sources": [
     "evtermine"
    ],

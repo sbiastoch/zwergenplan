@@ -6,11 +6,12 @@
     {
      "providerId": "cvjm-nuernberg-wuselwelt",
      "venueId": "cvjm-nuernberg-wuselwelt",
-     "title": "Wuselwelt – offenes Freispiel für Kinder 0–3 mit Eltern (freitags)",
-     "summary": "Offenes Freispiel in der Turnhalle des CVJM für Kinder von 0 bis 3 Jahren mit Eltern oder Bezugsperson, während die Erwachsenen sich austauschen. Keine Anmeldung und kostenlos; Hallenschuhe oder ABS-Socken mitbringen. Nicht in den Ferien.",
+     "title": "Wuselwelt – offene Bewegungszeit für Kinder 0–3 Jahre",
+     "summary": "Freispiel in der Turnhalle des CVJM-Hauses mit vorbereiteter Spielumgebung, Eltern oder Bezugspersonen sind dabei und tauschen sich aus. Jeden Freitag außer in den Ferien, ohne Anmeldung einfach kommen; Hallenschuhe oder ABS-Socken mitbringen.",
      "topics": [
       "bewegung",
-      "spielplatz-indoor"
+      "spielplatz-indoor",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -25,7 +26,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offenes Angebot, keine Anmeldung nötig"
+      "note": "Offenes Angebot, keine Anmeldung erforderlich. Kontakt: wuselwelt@cvjm-nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -39,11 +40,11 @@
      }
     }
    ],
-   "inputHash": "17a04ffba134760f7e5eac30e50f1b1c51938cbec10f58be52f0c72ab1cc38cf",
+   "inputHash": "bdf9037d70f235d75e1acc619e28abf54733af61504e8903fc30728e9310b0dd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
@@ -95,14 +96,19 @@
    "status": "ok",
    "checkedAt": "2026-12-01T19:01:09+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
+   "pending": {
+    "inputHash": "54ea2094fdb297d8294ded1067767922cd8277ff94b5bdd3cda13aa8de9bb434",
+    "model": "haiku",
+    "events": []
+   },
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
    "events": [],
-   "inputHash": "43984b674fb383462fa90140eee3ab9aeccfc4ccd03e83553ed6058b72637aec",
+   "inputHash": "a9ccb271e26a6980bef53d009496d06a0da6a8925a6c9a0ca3fec0f564724200",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "emptySince": "2026-11-24T12:31:01+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -113,7 +119,7 @@
      "providerId": "cvjm-nuernberg-wuselwelt",
      "venueId": "cvjm-nuernberg-wuselwelt",
      "title": "Wuselwelt – offene Bewegungs- und Spielzeit (0–3 Jahre)",
-     "summary": "Offene Bewegungs- und Spielzeit für Kinder bis 3 Jahre in der Turnhalle des CVJM (2. UG), freitags 09:30–10:15. Ohne Anmeldung einfach vorbeikommen; Kosten sind auf der Seite nicht genannt.",
+     "summary": "Offene Bewegungs- und Spielzeit in der Turnhalle des CVJM (2. UG), freitags von 9:30 bis 10:15 Uhr. Keine Anmeldung nötig, Einstieg jederzeit. Kosten laut Quelle nicht angegeben.",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -129,7 +135,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "ohne-anmeldung",
+      "note": "Offenes Angebot ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -143,11 +150,11 @@
      }
     }
    ],
-   "inputHash": "d5047fd3389c2a3369dcec37cafb1df222c15e642ee6ae507f50a2ad40419d9d",
+   "inputHash": "fee8fbac3c562b01e73c8582014889d2c7282f69d079dfcdb786888c3c4d6070",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "kandidaten": {
@@ -219,7 +226,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "frankenkids"

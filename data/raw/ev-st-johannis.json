@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -327,8 +327,6 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-12-01": "88570a10b31e7f303daf52035bda67daa1287501a646f487a854acff7b72445e",
-    "2026-12-02": "fd846dfa2888f987422d488a739ba4ee5822ef221841cc14dae627ffc5e15a81",
     "2026-12-03": "9e401ab41e7ce1e9ab744f60845d5156ca4e8e05e598eb34501de929d8d3ce74",
     "2026-12-04": "a7e9bc1dff04c940b0a97c8b0e33359d980c6ac1c2bef5b03ca9e5af462ab0ac",
     "2026-12-06": "4e8ad3461f852117ce665f706d622d34c5785b42500bbfde9d465e0aa331c475",
@@ -363,7 +361,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -372,14 +370,47 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Krabbelgruppe (1–3 Jahre), mittwochs",
-     "summary": "Regelmäßiger Treffpunkt im TabeaHaus für Mütter und Väter mit Kindern von 1 bis 3 Jahren: spielen, Austausch und Kennenlernen. Keine Platzangabe; Anfrage bei der Gemeinde.",
+     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (donnerstags vormittags)",
+     "summary": "Eltern treffen sich mit ihren Babys und Kleinkindern zum Austausch über Alltagsfragen. Gemeinsam wird gespielt, gesungen und gebastelt. Die Platzlage bitte beim Veranstalter erfragen.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "http://www.st-johannis-nuernberg.de",
+     "sourceUrl": "http://www.st-johannis-nuernberg.de",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzlage nicht angegeben; Anfrage beim Veranstalter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "interval": 1,
+      "start": "09:30",
+      "end": "11:30",
+      "from": "2026-12-03",
+      "skipHolidays": true
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-johannis",
+     "venueId": "ev-st-johannis",
+     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren (mittwochs nachmittags)",
+     "summary": "Treff für Mütter mit Kindern von 1 bis 3 Jahren zum Kennenlernen, Austausch und gemeinsamen Spielen. Die Platzlage bitte beim Veranstalter erfragen.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "http://www.st-johannis-nuernberg.de",
      "sourceUrl": "http://www.st-johannis-nuernberg.de",
@@ -390,46 +421,17 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe. Anfrage bei der Kirchengemeinde St. Johannis."
+      "note": "Platzlage nicht angegeben; Anfrage beim Veranstalter"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "WE"
       ],
+      "interval": 1,
       "start": "14:30",
       "end": "17:00",
-      "from": "2026-12-02",
-      "skipHolidays": true
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-st-johannis",
-     "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe Säuglinge & Kleinkinder (vormittags), donnerstags",
-     "summary": "Vormittags im TabeaHaus: Eltern mit Säuglingen und Kleinkindern spielen, singen und tauschen sich zu Alltagsfragen aus. Keine Platzangabe; Anfrage bei der Gemeinde.",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "url": "http://www.st-johannis-nuernberg.de",
-     "sourceUrl": "http://www.st-johannis-nuernberg.de",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe. Anfrage bei der Kirchengemeinde St. Johannis."
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:30",
-      "end": "11:30",
-      "from": "2026-12-03",
+      "from": "2026-12-09",
       "skipHolidays": true
      },
      "via": "evtermine"
@@ -437,18 +439,17 @@
    ],
    "inputHash": "2107585a269fc2ebb86d53d358d672e272e259d5a2b1ad4b99fd90ea6873a9ba",
    "dated": {
-    "2026-12-02": "59a79f988155d27635e57dbbdae0bb5b3706a3982066fb41fdb240301d7ae871",
     "2026-12-03": "2df3ac8f2fb665081d1ea0fe52b938d5067cf5c9e137f9932b58cf4d1254da9d",
-    "2026-12-09": "5b446b467c67fe22823d5783244ec30ccceff9ecbb7c5ead5ff61625a6b6e75d",
+    "2026-12-09": "d036b6356a5743b7087974419b1ab394506482f38f98df5202d7d2c88bcb3bd1",
     "2026-12-10": "92f063fbbec3376d373c5c3b6275c36ea0821fd7aa32a7ce81ab7a2532d5a723",
-    "2026-12-16": "f1866dc0afb87b8803479e44a092166a8ff87e1a10090e37da99a071d2fd0de5",
+    "2026-12-16": "d6a4937934526d499efc4d5d9cb94a3602d13fce6ec3e1b53a5ac23f6299dc8e",
     "2026-12-17": "c4a131f0d63b4a5899be964047ffb9c69ada6bc784745c014878bebb3bdaabe8",
-    "2026-12-23": "f310d982aef0258a480199e1820349e81dda58d37dbf5579d5ba2bf8de84def6"
+    "2026-12-23": "fd38b587cf1488f8fc8535cfff29cbadfa5dd5187edf0e230caacd7f111c8827"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-11-27T11:02:31+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "sources": [
     "evtermine"
    ],

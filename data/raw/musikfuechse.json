@@ -312,7 +312,7 @@
    "inputHash": "58bc52e6202ee0d80ea95455adec1a8f7d5a7c4ce26da242fb0f90d33535c91d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-21T09:41:55+01:00",
    "partsHash": "934c3dd4db5beb92773e1e4b19222db4464586cc4e901262f24f1cbc915a47e3"
   },
@@ -321,10 +321,11 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse",
-     "title": "Musikfüchse-Musikzwerge I (18 Mon.–3 J.), montags 15:30",
-     "summary": "Musikgarten für Kinder ab ca. 18 Monaten mit Bezugsperson: Singen, Echospiele und Musizieren mit einfachen Instrumenten, 45 Min. pro Stunde. Der Kurs ist ausgebucht.",
+     "title": "Musikfüchse-Musikzwerge I (18–36 Monate, Mo 15:30)",
+     "summary": "Musikgarten für Kleinkinder mit Singen, Echospielen und einfachen Instrumenten, 45 Minuten, gemeinsam mit einer Bezugsperson. Der Kurs ist laut Anbieter ausgebucht.",
      "topics": [
-      "musik"
+      "musik",
+      "singen"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -339,7 +340,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht"
+      "note": "Kurs als ausgebucht markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -382,10 +383,11 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I (18 Mon.–3 J.), dienstags 15:30",
-     "summary": "Musikgarten für Kinder ca. 18 Monate bis 3 Jahre mit Bezugsperson: Singen und Musizieren mit einfachen Instrumenten, 45 Min. Der Kurs läuft seit 24.11.; Anmeldung über „Kurs buchen“.",
+     "title": "Musikfüchse I (18–36 Monate, Di 15:30)",
+     "summary": "Musikgarten für Kleinkinder mit Singen und Musizieren an einfachen Instrumenten, 45 Minuten, mit einer Bezugsperson. Die Anmeldung läuft online über den Button „Kurs buchen“; Platzzahl wird nicht angegeben.",
      "topics": [
-      "musik"
+      "musik",
+      "singen"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -400,7 +402,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über „Kurs buchen“; keine Platzzahl angegeben"
+      "note": "Online buchbar über „Kurs buchen“; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "dates",
@@ -443,10 +445,11 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II (18 Mon.–4,5 J.), dienstags 16:30",
-     "summary": "Musikgarten für Kinder ca. 18 Monate bis 4,5 Jahre, auch für Geschwisterkinder: Singen und Musizieren mit einfachen Instrumenten, 45 Min. Der Kurs läuft seit 24.11.; Anmeldung über „Kurs buchen“.",
+     "title": "Musikfüchse I & II (18 Monate–4,5 Jahre, Di 16:30)",
+     "summary": "Musikgarten für Kleinkinder bis etwa 4,5 Jahre, auch für Geschwisterkinder geeignet; Singen und Musizieren an einfachen Instrumenten, 45 Minuten. Der Kurs ist laut Anbieter ausgebucht.",
      "topics": [
-      "musik"
+      "musik",
+      "singen"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -460,8 +463,8 @@
       "maxMonths": 54
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung über „Kurs buchen“; keine Platzzahl angegeben"
+      "status": "ausgebucht",
+      "note": "Kurs als ausgebucht markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -504,10 +507,11 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II (18 Mon.–4,5 J.), donnerstags 16:30",
-     "summary": "Musikgarten für Kinder ca. 18 Monate bis 4,5 Jahre, auch für Geschwisterkinder: Singen und Musizieren mit einfachen Instrumenten, 45 Min. Der Kurs ist ausgebucht.",
+     "title": "Musikfüchse I & II (18 Monate–4,5 Jahre, Do 16:30)",
+     "summary": "Musikgarten für Kleinkinder bis etwa 4,5 Jahre, auch für Geschwisterkinder geeignet; Singen und Musizieren an einfachen Instrumenten, 45 Minuten. Der Kurs ist laut Anbieter ausgebucht.",
      "topics": [
-      "musik"
+      "musik",
+      "singen"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -522,7 +526,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht"
+      "note": "Kurs als ausgebucht markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -563,11 +567,11 @@
      }
     }
    ],
-   "inputHash": "3996cbe58cb21503139175666e7bdaa17d52c53a563d0f0635cfa170598d2f00",
+   "inputHash": "585cdcd19754867379caaed36881195f19af949da74ed3fd5f4bfdab18d8448f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-11-25T11:17:44+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "a421d1863f17b57b26765135d9398706a483182ee29173eaf1b1c4cfbae5c5a5"
   },
   "seite:https://musikfuechse.com/workshops/": {
@@ -575,7 +579,7 @@
    "inputHash": "4c498328f03f4de5035acf3ef6791d26e003cb7003609ef262ac4b2749deb878",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "73ff7c6dd89368375a1bb91128658250c43613d8d77b62b2ab845b8798eb97d6"
   }

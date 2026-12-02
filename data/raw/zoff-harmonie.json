@@ -6,38 +6,36 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Gruppe Di 9:30 (Babys geb. April–Juni 2026)",
-     "summary": "Entwicklungsbegleitung für Eltern mit ihren Babys, mit Spiel- und Bewegungsanregungen. Der Kurs läuft seit September und geht im Dezember weiter; Plätze stehen auf der Detailseite.",
+     "title": "PEKiP (geb. April - Juni 2026)",
+     "summary": "Entwicklungsbegleitung für Mütter und Väter mit Babys, geboren April bis Juni 2026. Die Gruppe läuft seit September; bekannte Termine reichen bis 15.12.2026. Platzangabe auf der Detailseite prüfen.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe auf der Detailseite prüfen; Anmeldung über das Online-Formular"
+      "note": "Anmeldung über die Detailseite; Platzangabe dort prüfen"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:30",
-      "end": "11:00",
-      "from": "2026-12-01",
-      "until": "2026-12-15",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-15T09:30",
+        "end": "2026-12-15T11:00"
+       }
+      ]
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Gruppe Di 11:30 (Babys geb. Dez. 2025–Feb. 2026)",
-     "summary": "Entwicklungsbegleitung für Eltern mit ihren Babys, mit Spiel- und Bewegungsanregungen. Die Gruppe ist laut Angebot ausgebucht.",
+     "title": "PEKiP (geb. Dezember 2025 bis Februar 2026)",
+     "summary": "Entwicklungsbegleitung für Mütter und Väter mit Babys, geboren Dezember 2025 bis Februar 2026. Die Gruppe ist ausgebucht; bekannte Termine reichen bis 15.12.2026.",
      "topics": [
       "pekip"
      ],
@@ -49,25 +47,53 @@
      "category": "babykurse",
      "availability": {
       "status": "ausgebucht",
-      "note": "im Angebot als ausgebucht markiert"
+      "note": "In der Übersicht als ausgebucht markiert"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "11:30",
-      "end": "13:00",
-      "from": "2026-12-01",
-      "until": "2026-12-15",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-15T11:30",
+        "end": "2026-12-15T13:00"
+       }
+      ]
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "Singen mit dem Baby (Musikkurs, Babys 4–12 Monate)",
-     "summary": "Lieder, Fingerspiele und Kniereiter für Eltern mit Babys ab 4 Monaten. Der Kurs läuft bereits seit Mitte November; ein späterer Einstieg ist nicht angegeben.",
+     "title": "PEKiP (geb. Juni - August 2026)",
+     "summary": "Entwicklungsbegleitung für Mütter und Väter mit Babys, geboren Juni bis August 2026. Der Kurs beginnt am 03.12.2026 donnerstags und läuft bis 04.02.2027.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "babykurse",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite; Platzangabe dort prüfen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "14:00",
+      "end": "15:30",
+      "from": "2026-12-03",
+      "until": "2027-02-04",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Singen mit dem Baby (Musikkurs, Babys 4 bis 12 Monate)",
+     "summary": "Lieder, Kniereiter und Fingerspiele für Eltern mit Babys von 4 bis 12 Monaten. Laufende Gruppe; bekannte Termine reichen bis 15.12.2026.",
      "topics": [
       "musik",
       "singen"
@@ -75,7 +101,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "category": "musik",
      "age": {
@@ -84,26 +110,24 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe auf der Detailseite prüfen; Anmeldung über das Online-Formular"
+      "note": "Anmeldung über die Detailseite; Platzangabe dort prüfen"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "15:00",
-      "end": "15:45",
-      "from": "2026-12-01",
-      "until": "2026-12-15",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-15T15:00",
+        "end": "2026-12-15T15:45"
+       }
+      ]
      }
     }
    ],
-   "inputHash": "7d52a1590f96cc4c9a491641fee12905c57634e812b62116c9e4bf4a267cb9c7",
+   "inputHash": "d1621c56b4c6a31753d95e272b2c113ba40fdf0e6d30b08e71ff66d7af289885",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip": {
@@ -214,7 +238,7 @@
    "inputHash": "1903487e9bf4fb659141d285ce82c9199700d3f2fe946781f634c4bb93cbafac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-21T09:41:55+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -223,7 +247,7 @@
    "inputHash": "7dec4a0dda160e9dd229b8a2361e586180d08acd994edf0c3ea5e8c3f8fe8c17",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -265,7 +289,7 @@
    "inputHash": "524221d7b39034dfcc2349e31d1a5f0630999e0aab00a480e9077670f68e0b01",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -310,7 +334,7 @@
    "inputHash": "b53c3a0c41cd811a79d0bb913b1ea2bd13019519d9f273eec0b12b26bccb710f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -353,7 +377,7 @@
    "inputHash": "b0f0cd537b118e472fefb53a675945ba581145c8531f1282738d875754fa2e11",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -362,7 +386,7 @@
    "inputHash": "c9452e09995dab30629b11d5c6d5a8ea4aff7f094f651daba85b4935102bfb09",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
@@ -372,7 +396,7 @@
    "inputHash": "352bcaa7d1bf11f0bebbd21b99006b92499187da1d2f418e0fcfdda8daf2a5af",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -381,7 +405,7 @@
    "inputHash": "fae2a67cf63b71b4279877b0a8ce0c70497d3495fe79bf505b7f50d0e9b2b937",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "stadt-vk"

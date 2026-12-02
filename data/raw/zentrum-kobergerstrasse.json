@@ -6,8 +6,8 @@
     {
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
-     "title": "Koberger Minis – offener Treff (1–6 Monate)",
-     "summary": "Offener Treff für Eltern mit Babys von 1 bis 6 Monaten im Souterrain der Beratungsstelle. Eltern tauschen sich aus, Babys knüpfen erste Kontakte zu Gleichaltrigen. Einfach vorbeikommen, nicht in den Schulferien.",
+     "title": "Koberger Minis – Offener Treff für Eltern mit Babys (1–6 Monate)",
+     "summary": "Offener Treff für Eltern mit Babys von 1 bis 6 Monaten zum Austausch und Kennenlernen. Donnerstags, nicht in den Schulferien; Einstieg jederzeit ohne Anmeldung möglich.",
      "topics": [
       "elterntreff"
      ],
@@ -22,7 +22,8 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff, keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "weekly",
@@ -38,10 +39,11 @@
     {
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
-     "title": "Koberger Midis – offenes Café (6–12 Monate)",
-     "summary": "Offenes Café für Eltern mit Babys von 6 bis 12 Monaten im Souterrain der Beratungsstelle, mit Tee oder Kaffee und Spielangeboten für die Kleinen. Ohne Anmeldung, nicht in den Schulferien. Am 1.12. findet kein Treff statt.",
+     "title": "Koberger Midis – Offenes Café für Eltern mit Babys (6–12 Monate)",
+     "summary": "Offenes Café für Eltern mit Babys von 6 bis 12 Monaten; die Kinder spielen im Souterrain, die Eltern tauschen sich aus. Dienstags, nicht in den Schulferien; ohne Anmeldung.",
      "topics": [
-      "elterncafe"
+      "elterncafe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -54,7 +56,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "ohne-anmeldung",
+      "note": "Offenes Café, keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "weekly",
@@ -64,19 +67,17 @@
       "start": "15:00",
       "end": "16:15",
       "from": "2026-12-08",
-      "skipHolidays": true,
-      "except": [
-       "2026-12-01"
-      ]
+      "skipHolidays": true
      }
     },
     {
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
-     "title": "Koberger Maxis – offenes Café (12–24 Monate)",
-     "summary": "Offenes Café für Eltern mit Kleinkindern von 12 bis 24 Monaten im Souterrain der Beratungsstelle, mit viel Platz zum Toben und Klettern. Eltern kommen bei Tee oder Kaffee ins Gespräch. Ohne Anmeldung, nicht in den Schulferien.",
+     "title": "Koberger Maxis – Offenes Café für Eltern mit Kleinkindern (12–24 Monate)",
+     "summary": "Offenes Café für Eltern mit Kleinkindern von 12 bis 24 Monaten; die Kinder toben und klettern im Souterrain. Mittwochs, nicht in den Schulferien; ohne Anmeldung.",
      "topics": [
-      "elterncafe"
+      "elterncafe",
+      "spielgruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -89,7 +90,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "ohne-anmeldung",
+      "note": "Offenes Café, keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "weekly",
@@ -98,16 +100,16 @@
       ],
       "start": "15:00",
       "end": "16:15",
-      "from": "2026-12-02",
+      "from": "2026-12-09",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "0141a0c703bc6b7a04d1561cb0f0e2d5838e4ad36473a8ff17903131ce861676",
+   "inputHash": "7af57f6aecfe5a42e992ad74b700125a7e3175bbd9e43e8a75752dd82ba33b9a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
-   "changedAt": "2026-11-27T11:02:31+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
   },
   "seite:https://www.zentrum-koberger.de/koberger-fruehstueck-fuer-vaeter/": {
@@ -115,7 +117,7 @@
    "inputHash": "c761b311240f5ff23556b057a7d317127286062dd38d8ee778cbe5e985031729",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-11-14T08:57:02+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
@@ -125,7 +127,7 @@
    "inputHash": "d4c8b6b3d7b438c52bf4e2b250accb4bc213d33e961623e5aa81880518b34774",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
   },
@@ -254,7 +256,6 @@
    ],
    "inputHash": "890f2ddf63770d61f8696e49262f66e5ed344897821af21102234fdbe2622c35",
    "dated": {
-    "2026-12-01": "40f8eea18e77eae38c420fe5df3477435ad1da5f6b505a1fbadcf4ec2f2620b0",
     "2026-12-03": "65b5ff05a907b320c4abd108597a808b7ffae39dccb53020998a6788d92d2d75",
     "2026-12-08": "6e7c35bdb05d397e5d1b456b3065c5d4fc8179c2263f617021c254b8c8a74b8f",
     "2026-12-10": "58d1a36c2d016359a9ae59c89ce189f224491e97d7dd98f86194a03fc5f48077",
@@ -272,7 +273,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-03T00:14:21+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "frankenkids"
