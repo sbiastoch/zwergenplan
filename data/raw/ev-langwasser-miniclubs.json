@@ -157,7 +157,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -355,7 +355,6 @@
    ],
    "inputHash": "65acb1193277cc55ced981affa2dcf8c05d2a94de948b400998a3d4465db67d3",
    "dated": {
-    "2026-12-03": "2ec74703bebd827b08c4b1523cb3d36394c8b84e7b1f47066da14dd659bb8cef",
     "2026-12-06": "70e0a41c5d0006f72af6909262c87824c9679fb21b9b9974ee16fc5523126dcc",
     "2026-12-07": "f504ec70459c8b6d08fdb7dbf9498308cb2ddc872a1284d5c7cd59bd38c9b75e",
     "2026-12-08": "7cec3f042bbba5f6677533eaac9c0dc1afcfdc5b20c1c447e99a0b1711fe3786",
@@ -637,7 +636,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -677,7 +676,7 @@
    "inputHash": "109a72f1a39bef22740f66a490b8961c6868405cf63eb9c79bd89f51618bafa5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -718,7 +717,7 @@
    "inputHash": "514b8310743c6612ac0c4fc82a665bbce136aa7d2605a36c3f1c1ec1595ee752",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -726,18 +725,19 @@
    "events": [
     {
      "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
-     "title": "Mini-Club Passionskirche, Donnerstag 9–10:30 Uhr",
-     "summary": "Eltern-Kind-Gruppe im Bühnenraum des Gemeindehauses: Spiel, erste Lieder und Reime für die Kleinen, Austausch und Anregungen für Eltern. Termine wie im Sammelkalender angegeben; Anmeldung und Kosten bitte vorab klären.",
+     "venueId": "ev-langwasser-miniclubs",
+     "title": "MiniClub (Eltern-Kind-Gruppe, Mo 15–17 Uhr)",
+     "summary": "Eltern-Kind-Gruppe mit gemeinsamem Spiel, ersten Liedern und Reimen sowie Austausch für Eltern. Kosten und Anmeldung stehen nicht in der Quelle; bitte beim Veranstalter erfragen.",
      "topics": [
       "eltern-kind-gruppe",
-      "spielgruppe"
+      "spielgruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8009822",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8009822",
+     "url": "https://www.evangelisch-in-langwasser.de",
+     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -745,15 +745,55 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage über evangelisch-in-langwasser.de"
+      "note": "Keine Platzangabe; Fragen an den Veranstalter Evangelisch in Langwasser."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2026-12-03T09:00",
-        "end": "2026-12-03T10:30"
+        "start": "2026-12-07T15:00",
+        "end": "2026-12-07T17:00"
        },
+       {
+        "start": "2026-12-14T15:00",
+        "end": "2026-12-14T17:00"
+       },
+       {
+        "start": "2026-12-21T15:00",
+        "end": "2026-12-21T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-langwasser-miniclubs",
+     "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
+     "title": "Mini-Club (Eltern-Kind-Gruppe, Do 9–10:30 Uhr)",
+     "summary": "Eltern-Kind-Gruppe am Donnerstagvormittag: Die Kinder lernen unter Anleitung erste Lieder und Reime und treffen Gleichaltrige, Eltern tauschen sich aus. Kosten und Anmeldung nicht angegeben; bitte beim Veranstalter erfragen.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe",
+      "elterntreff",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8009823",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8009823",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Fragen an den Veranstalter Evangelisch in Langwasser."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2026-12-10T09:00",
         "end": "2026-12-10T10:30"
@@ -897,48 +937,10 @@
        {
         "start": "2027-11-25T09:00",
         "end": "2027-11-25T10:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs",
-     "title": "MiniClub Dietrich-Bonhoeffer-Kirche, Montag 15–17 Uhr",
-     "summary": "Eltern-Kind-Gruppe im Gemeindezentrum (Blaues Sofa) der Dietrich-Bonhoeffer-Kirche: gemeinsames Spiel, Lieder und Reime, Austausch unter Eltern. Die Termine stehen im Sammelkalender; Anmeldung und Kosten bitte vorab klären.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelisch-in-langwasser.de",
-     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage über evangelisch-in-langwasser.de"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-07T15:00",
-        "end": "2026-12-07T17:00"
        },
        {
-        "start": "2026-12-14T15:00",
-        "end": "2026-12-14T17:00"
-       },
-       {
-        "start": "2026-12-21T15:00",
-        "end": "2026-12-21T17:00"
+        "start": "2027-12-02T09:00",
+        "end": "2027-12-02T10:30"
        }
       ]
      },
@@ -947,55 +949,54 @@
    ],
    "inputHash": "6f986df1dae2b4e4a05686667a4f52adb4c1faa34770a470fa535f36669437eb",
    "dated": {
-    "2026-12-03": "86a54c6d69ae6556d80cf8535216f792422ee4b997be8608f4d55e4cf0e18484",
     "2026-12-07": "7ea2ab95f97ceaf10490f7fddc7c73aa67d335fffb2f62f5d1d49bb3a33fc0f5",
-    "2026-12-10": "232c3d808c6ed439d03f7f7d15b85e0f4a09493018055347148f9eaa0c2b072a",
+    "2026-12-10": "ca35b742b0bfc17d9179ee63d6ca21aed0313598d5300bd0d523ebcff1a63f3d",
     "2026-12-14": "14b1e5bca00227e4cf60b0e5031ef89da02e984447405727e438726839ce5943",
-    "2026-12-17": "90bd578709ecb0b2baa3e5b1757191ce21556f3d5be873e8a4a06e5fdb883197",
+    "2026-12-17": "c7a8b0e819da8b900408a5fd17c60b0099aa8d33d9eeefd7bd8a84471a1f2a4f",
     "2026-12-21": "fa5035027a15a72e74a804f2ddf079aac58aeebc155cc4793fcee5a583663ac3",
-    "2027-01-07": "80443ab25346dc6dbc80887620d52c8ce24420df777ff36cafbc7088ff0c31c6",
-    "2027-01-14": "7af35fa0ba2ed8122b0e27c3e79da11040552a47bf06a2d9207f14a8c0e38492",
-    "2027-01-21": "88ccbfdbf9d9d8a9f4bcb4afa99908484c0f073d98f3fe2511bf7d28cb82d23e",
-    "2027-01-28": "44fc307ac18e518c5fad95a8696e6b7be4e7b7e58303c2df10d726610ef3c67d",
-    "2027-02-04": "fa06a72fe72e227b12cc045b2b6963ce875e823e5559b1f1bb281294c18f7c62",
-    "2027-02-11": "6f0a70f5a7a09dc20fee92cc045b32bfeabacff3283faaa536d418c77b3886c7",
-    "2027-02-18": "14c4d1a7c13a5095ac177e0cecf6a3dce0d05ed3fa96b14476f805c3b599b685",
-    "2027-02-25": "3903c66d26d67c8ce2f33378e4cfcd61bc3cd7516cf4bffa0f9512d3fc5e1499",
-    "2027-03-04": "3531bcc04143bbb12f17f7cc00cfc7af6f49705ebae7e160cd227434911dfcdf",
-    "2027-03-11": "04cc7412b7d4db7f67b76050cf5c02db139285bddf68ef0f2fdb4c050fa5762f",
-    "2027-03-18": "c71dfed145c79e3b53cbb16147b831eddb4dfe9b6c18772eea4d35fe2fb33e95",
-    "2027-03-25": "9500fb11c83bda8af5a8f30b9c944d53c84463f7670606eff219c76dd0dc08f3",
-    "2027-04-01": "1ed671a61e87b0c9185a1e35d7bdae8476309394adbebd506a2c00cba4a543e1",
-    "2027-04-08": "ad13f561e6c638be62366f8850791efc1c601e668222d0826a9f586e36f706b9",
-    "2027-04-15": "86c48b54e6763f7392234073d16fb1fc05a794ca1048a548164e4b79634efb24",
-    "2027-04-22": "a5cfce2b5075b3832764e45df646efbe7f47a0df636374cc1b840b013290fae4",
-    "2027-04-29": "04252a3fb16c781b2aca9b87b0003964d6538f4ff836f54c6002f73012332753",
-    "2027-05-06": "2ae851bd460f05460ef5457cd269807f980ea74227c3d13b95a4fff14bc55d79",
-    "2027-05-13": "6ef1df3a8538afa3da0eda5ece83d57d3c2637a734baaa180f3b42b864d0fddc",
-    "2027-06-03": "1ec65adb1db76f21a2850344ede933e76a016e68889bd2a3727f226dbb7d8a74",
-    "2027-06-10": "87cbd4f6a17856fe1cc6639148d53c3fac4c2961277a94ca5dd0f599828b5012",
-    "2027-06-17": "d98d5daa0145e32a6c63979bd2d23d5c16621da235c5207f392f7748828f90c9",
-    "2027-06-24": "098400f4bf4acb29889e428035900241a0374a9d10210266e31a8b37f277887d",
-    "2027-07-01": "93a7d96a356185479917f3e458a941c2e60952837b25ec1c8db65e5b84e0ce43",
-    "2027-09-16": "29fc54cf480c599f565fccd4ff7e94a5dbb5d9117d10f033927d9204ee74c6a9",
-    "2027-09-23": "a6723f98d86257a7f2203896cb1690ae70703fbf0b98afe949ee0085a837cced",
-    "2027-09-30": "760bc74b518f97da27d077f1f947beea8379eddfd1a9ae760d43a0adb974ddce",
-    "2027-10-07": "700bf0815dc47f85fb6b2b5a0f8562540bc35edf46debd67c7b30115d8ee020b",
-    "2027-10-14": "d411e16975c49eeb31106b14de2769b97fc857822aad2d2fde240dd87515c186",
-    "2027-10-21": "4d149cd62c777893af3b44f3271c630d5c2c957772cb40ae2d2ed4d70b77439e",
-    "2027-10-28": "5b5d4ccce4c1c831e32b2849db441fcf22be58dd361270dd185f0f54f4b9b1ec",
-    "2027-11-11": "d29f8ca61286ad751eaf09a1a0209e863c61834bfcff9e1a4e7d11433f00e145",
-    "2027-11-18": "575d51c95eb3d2bc5cc0ad29aefd82beaa53391b9bdc85d3131aba5afe1f627e",
-    "2027-11-25": "215d5db8d6a888063c6a68a0a0c99242a3606434bb460813ad62eeefefcabaea",
-    "2027-12-02": "cce5716d033a6f12dc16609122cf9bd338ac33d596254df72e8724bd87e46cb3",
-    "2027-12-09": "6b417a0eea5a38e1b11a6e4e8365fc86750eb4e848fab2ad4f16d0d13dbbf40e",
-    "2027-12-16": "c3ba980bea7f198f2965367b8b6f5be28ce52849e38ba539453d7bd376a56b89",
-    "2027-12-23": "1dc870ff10a0e8e571cd3c18b952ed1b77785604b147d8296ba81e09727cf9fe"
+    "2027-01-07": "3b64cd2f6a9dc21cea5c3e69dea3f35e757039d69f4882b26a1d6592de79341c",
+    "2027-01-14": "06748ba25ceedb37af0a497eab7cf874481609e2f00d158a1e9d7dd681dc4a42",
+    "2027-01-21": "84a77d3823d8f408ea12449bb634a602c7d2943da17b73f9a0422eabd20ca597",
+    "2027-01-28": "36ffc0bfa5ffd0f1e74bcc2ef049582965acc8e43992675970274fa07d978fd0",
+    "2027-02-04": "a29b08b63867aa7b29ead591371f1a208ec6e069f6382d73e6ffddcdf28fce50",
+    "2027-02-11": "5ff7be496e4ca778af273cdfa93ded43962496ebb87d8291b213df468a10015a",
+    "2027-02-18": "2bd74c3e262688f0cd9096e0b3c051822650f0dcadd3b5833b7beb9f87d2fad7",
+    "2027-02-25": "bbc7250a8d5e250ccc5f18424c09e2317dce87ef90dab971d88e69ca5af91462",
+    "2027-03-04": "9af94f2a8ec9f31b1ba9b48c82ae20fa34cdbcd8ed9911930fe5d0e3951d16c4",
+    "2027-03-11": "c2aa4ec4465b222305b743807aa0bd12ba67a9f579eb603f6138b8f1a3c2b5a6",
+    "2027-03-18": "3e750538c004bc001fdfa2f524edaefdf76bfc546e47b20f2c1389f6457a2c86",
+    "2027-03-25": "334cdf88db704f3671ad72ce76f6ba478cdeb04d4f10f1d496e3163b9bc7cf37",
+    "2027-04-01": "62940d98b383532e0533e7b285f5e94f58daffabe1b9fadf5df5bd1dc8f1ec33",
+    "2027-04-08": "2c874a32d5a2e4a20d62a14b12d1cba691e3af1b172cfc940fd9f021e6298691",
+    "2027-04-15": "7744f5b56b717f67feba5946e3f5c70c0c6c397737a341600ce76b776a32062c",
+    "2027-04-22": "d0ed099649228c75b7ff71c29f25b389d3b0cb32a812c77e8533bba74e0193f5",
+    "2027-04-29": "39069229a182bff6cf2a025fee29a73bed376023063a312695a289c96500e08a",
+    "2027-05-06": "7e13137d8da508cd4842b0f78979ead0ec113d3de6da7a27ea7ec7ac69295f7a",
+    "2027-05-13": "ea47a0fca28102d219f838e42bbf303bab789de6002df43a580b6e8cf27bc195",
+    "2027-06-03": "84900d1f86a9525b2ddc6b95d3a08f02bcb8a2cb4db844c2fb20d76d33b146f0",
+    "2027-06-10": "dcc1e8b945fa5681f8d0bf5be94bfe40f4d2369d2e77f964d80faf4813b8a87f",
+    "2027-06-17": "ed138ff348a3c8dcaa7b00ccd9cb19c63a9ee93a8dfde253136904244cde39ae",
+    "2027-06-24": "00de4508bd5e601c26d4ce300b4036103f8ba7f924a82b9cfaef147ea6ed368c",
+    "2027-07-01": "4ecaf9efe4eb109395149c48dfc321250bce20549a03ca250fca0a330ec65932",
+    "2027-09-16": "61dfaa09505f78235caa041aec789c60e16ecfef43937c330ddbaf3d458aecdc",
+    "2027-09-23": "d1232e29ba88c1b028741963f25be67c5a59d61074e03cab69f32af49f2eda58",
+    "2027-09-30": "52beef79336c1061fd72fb19122738f802fcacef5fd7ee2c8cbc45fce2f23755",
+    "2027-10-07": "eba80eab8872a4ada48fdf5b73f1dff078a43f8812060be6945e3359f4d8605f",
+    "2027-10-14": "0999b36e5ce18cd61921eb5e251d58dd2038727e957eef9956448303da33d2fb",
+    "2027-10-21": "51449a10851410df20a9431a7a4888d2bda1d421a7ea007234872e745d14d27d",
+    "2027-10-28": "99091fe5b74c3ce12f256ca0c1d9cbf31b0ba67b5c3430378775879f7f9801f2",
+    "2027-11-11": "945d0b7da068555be0f4f710c05b2a501c44b316ec5b926151e31dbdc64b9fe5",
+    "2027-11-18": "49be70fac810bba67a5953bfeb9f090493fa0e7fa662da408e03385aa94469b9",
+    "2027-11-25": "34739078df452eb75bb1f6f617b2db8c23c76481c16dbafea1561ca5b416b22d",
+    "2027-12-02": "58d7ce79a93034ddfae50465406ad5e0a7732e10041397006adfb4350b5a7813",
+    "2027-12-09": "61d9a7caf73f66865cbd39fe6b0754469536e4307a3b9ac6880c7014aadde3f5",
+    "2027-12-16": "2c2cb898d35eacf610785b08149d48bbecb70266fe6ad4239164cda87133edc3",
+    "2027-12-23": "cdd225a7b3cd8ed5f671624819282bb9a0ad33a3dd10a129794a099b44356060"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "sources": [
     "evtermine"
    ],

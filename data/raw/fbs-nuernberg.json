@@ -6,8 +6,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "MilchZeit – offener Treff für Schwangere und Eltern mit Baby",
-     "summary": "Offener Treff rund um Stillen, Abpumpen und Zufüttern, geleitet von einer Stillbegleiterin. Einfach vorbeikommen, Unkostenbeitrag von 3 € vor Ort.",
+     "title": "MilchZeit – Offener Stillcafé-Treff für Eltern mit Baby",
+     "summary": "Offener Treff rund um Stillen, Abpumpen und Flaschennahrung, geleitet von einer Stillbegleiterin. Fragen können offen oder persönlich gestellt werden. Keine Anmeldung nötig, 3 € Unkostenbeitrag vor Ort.",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -16,12 +16,12 @@
      "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "3 € Unkostenbeitrag vor Ort",
-     "url": "https://www.fbs-nuernberg.de/begegnung/milchzeit/",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "dates",
@@ -61,14 +61,14 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "PEKiP Dienstag (Babys geb. Juni–Aug. 2026)",
-     "summary": "Bewegungsanregungen und Elternaustausch für Babys im ersten Lebensjahr, die Kinder sind dabei im warmen Raum unbekleidet. Kurs ist belegt, Anmeldung nur auf der Warteliste; Einstieg bei freien Plätzen mit anteiliger Gebühr.",
+     "summary": "Bewegungsanregungen für Babys im 1. Lebensjahr in einer warm beheizten Gruppe, dazu Austausch für Eltern. Einstieg in den laufenden Kurs ist möglich, sofern Plätze frei sind; 2 € Materialgeld.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "116,00 € Kursgebühr (zzgl. ggf. 2 € Material)",
+     "price": "116,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
@@ -121,18 +121,22 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP Montag (Babys geb. Apr.–Juni 2026)",
-     "summary": "Bewegungsanregungen und Elternaustausch für Babys im ersten Lebensjahr. Restplätze sind frei; Einstieg in den laufenden Kurs ist möglich, die Gebühr wird dann anteilig berechnet.",
+     "title": "PEKiP Montag (Babys geb. April–Juni 2026)",
+     "summary": "Bewegungsanregungen für Babys im 1. Lebensjahr in einer warm beheizten Gruppe, dazu Austausch für Eltern. Einstieg in den laufenden Kurs ist möglich; 2 € Materialgeld.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "101,00 € Kursgebühr (zzgl. ggf. 2 € Material)",
+     "price": "101,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
      "availability": {
       "status": "wenige",
       "note": "Restplätze frei"
@@ -175,17 +179,21 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "PEKiP Freitag (Babys geb. Juli–Sept. 2026)",
-     "summary": "Bewegungsanregungen und Elternaustausch für Babys im ersten Lebensjahr. Restplätze sind frei; der Kurs läuft bis 18.12.2026.",
+     "summary": "Bewegungsanregungen für Babys im 1. Lebensjahr in einer warm beheizten Gruppe, dazu Austausch für Eltern. Einstieg in den laufenden Kurs ist möglich; die Gebühr wird anteilig berechnet. 2 € Materialgeld.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "87,00 € Kursgebühr (zzgl. ggf. 2 € Material)",
+     "price": "87,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
      "availability": {
       "status": "wenige",
       "note": "Restplätze frei"
@@ -223,8 +231,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 1–3 Jahre (Dienstag)",
-     "summary": "Spielerische Bewegungserfahrungen für Kinder von 1 bis 3 Jahren, Eltern begleiten. Kurs ist belegt, Anmeldung nur auf der Warteliste; Einstieg in den laufenden Kurs möglich, Gebühr anteilig.",
+     "title": "Kinderturnen Dienstag (Kinder 1–3 Jahre)",
+     "summary": "Bewegungsspiele und Bewegungslandschaft für Kinder von 1–3 Jahren, Eltern begleiten mit. Der Kurs ist belegt; Anmeldung auf der Warteliste möglich, ein Einstieg in den laufenden Kurs ist möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -232,7 +240,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "54,00 € Kursgebühr",
+     "price": "54,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
@@ -277,8 +285,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 1–3 Jahre (Mittwoch)",
-     "summary": "Spielerische Bewegungserfahrungen für Kinder von 1 bis 3 Jahren, Eltern begleiten. Kurs ist belegt, Anmeldung nur auf der Warteliste; Einstieg in den laufenden Kurs möglich, Gebühr anteilig.",
+     "title": "Kinderturnen Mittwoch (Kinder 1–3 Jahre)",
+     "summary": "Bewegungsspiele und Bewegungslandschaft für Kinder von 1–3 Jahren, Eltern begleiten mit. Der Kurs ist belegt; Anmeldung auf der Warteliste möglich, ein Einstieg in den laufenden Kurs ist möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -286,7 +294,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "54,00 € Kursgebühr",
+     "price": "54,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
@@ -331,8 +339,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA)",
-     "summary": "Mütter tanzen mit ihrem Baby in der Tragehilfe, Stillen und Wickeln sind während des Kurses möglich. Voraussetzung sind ein positiver gynäkologischer Check nach der Geburt und eine geeignete Tragehilfe; Restplätze sind frei.",
+     "title": "MAWIBA Baby – Tanzen mit Mama & Baby in der Trage",
+     "summary": "Mütter tanzen und lernen beckenbodenaktivierende Choreografien, das Baby kuschelt in einer Tragehilfe mit. Stillen und Wickeln sind jederzeit möglich. Voraussetzung ist ein positiver gynäkologischer Check, frühestens 6 Wochen nach der Geburt.",
      "topics": [
       "tanz",
       "fitness-mit-baby"
@@ -340,7 +348,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "89,00 € Kursgebühr",
+     "price": "89,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
@@ -377,16 +385,15 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "EntdeckerZeit (Kinder bis 2 Jahre, Donnerstag)",
-     "summary": "Eltern-Kind-Gruppe mit Bewegungslandschaft, Sinnesmaterialien und freiem Spiel, dazu Impulse und Austausch für Eltern. Restplätze sind frei; Einstieg in den laufenden Kurs ist möglich, Gebühr anteilig.",
+     "title": "EntdeckerZeit – Eltern-Kind-Gruppe für Kinder bis 2 Jahre",
+     "summary": "Gemeinsames Entdecken mit Bewegungslandschaft, Sinnesmaterialien und freiem Spiel, dazu Impulse und Austausch für Eltern. Einstieg in den laufenden Kurs ist möglich; die Gebühr wird anteilig berechnet.",
      "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
+      "eltern-kind-gruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64,00 € Kursgebühr",
+     "price": "64,00 € (Kursgebühr)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "krabbel-spielgruppen",
@@ -431,21 +438,21 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "BauchBeutelPo – Fitness mit dem Baby (Mo, 10:45 Uhr)",
-     "summary": "Fitness und Pilates nach der Rückbildung, das Baby ist dabei: in der Tragehilfe oder in der Spielgruppe. Präventionskurs, die Krankenkasse beteiligt sich an der Gebühr. Der Kurs ist belegt, die Anmeldung läuft über die Warteliste.",
+     "title": "BauchBeutelPo – Fitness mit Baby (Mo 10:45)",
+     "summary": "Fitness und Pilates nach der Rückbildung. Das Baby spielt in der Gruppe mit oder fährt in der Tragehilfe mit. Präventionskurs, die Krankenkasse beteiligt sich meist an den Kosten. Kurs ist belegt, Anmeldung auf Warteliste möglich.",
      "topics": [
       "fitness-mit-baby"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "89,00 € (8 Termine)",
+     "price": "89,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
      "availability": {
       "status": "warteliste",
-      "note": "Kurs belegt, Anmeldung auf Warteliste möglich"
+      "note": "Kurs belegt; Anmeldung auf Warteliste möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -488,8 +495,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Abenteuerturnen 1 – Fr 04.12.2026 (1–3 Jahre)",
-     "summary": "Spielerische Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen für Kinder mit einer Begleitperson. Der Kurs ist kostenlos, die Anmeldung ist erforderlich und der Termin ist belegt, es gibt eine Warteliste.",
+     "title": "Abenteuerturnen 1 für Kinder 1–3 J. (Fr 04.12., 15:00)",
+     "summary": "Kostenlose Bewegungsstunde mit Klettern, Balancieren und Bewegungsspielen für Kinder von 1–3 Jahren mit einer Begleitperson. Vorherige Anmeldung nötig, online nicht buchbar.",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -506,8 +513,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste",
-      "note": "Veranstaltung belegt, Anmeldung auf Warteliste"
+      "status": "unbekannt",
+      "note": "Seite zeigt 'Beendet'; Online-Anmeldung nicht möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -522,8 +529,42 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Abenteuerturnen 1 – Fr 11.12.2026 (1–3 Jahre)",
-     "summary": "Spielerische Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen für Kinder mit einer Begleitperson. Der Kurs ist kostenlos, die Anmeldung ist erforderlich und der Termin ist belegt, es gibt eine Warteliste.",
+     "title": "Adventszeit für Familien (Kinder 2–6 J., Sa 05.12.)",
+     "summary": "Adventsvormittag mit einer Geschichte aus dem Kamishibai, einer kleinen Bastelei sowie Punsch und Keksen für Familien. BuT-Gutscheine werden verrechnet. Kurs ist belegt, Warteliste möglich.",
+     "topics": [
+      "kreativ",
+      "vorlesen"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "15,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "buehne",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 72
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs belegt; Anmeldung auf Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-05T10:00",
+        "end": "2026-12-05T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Abenteuerturnen 1 für Kinder 1–3 J. (Fr 11.12., 15:00)",
+     "summary": "Kostenlose Bewegungsstunde mit Klettern, Balancieren und Bewegungsspielen für Kinder von 1–3 Jahren mit einer Begleitperson. Vorherige Anmeldung nötig, online nicht buchbar.",
      "topics": [
       "bewegung",
       "eltern-kind-turnen"
@@ -541,7 +582,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "Veranstaltung belegt, Anmeldung auf Warteliste"
+      "note": "Kurs belegt; Anmeldung auf Warteliste möglich. Vorherige Anmeldung erforderlich"
      },
      "schedule": {
       "kind": "dates",
@@ -555,43 +596,9 @@
     },
     {
      "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Adventszeit für Familien (Kinder 2–6 Jahre)",
-     "summary": "Gemeinsamer Adventsvormittag mit einer Bildergeschichte im Kamishibai, einer kleinen Bastelei und Punsch. Anmeldung erforderlich, der Termin ist belegt, es gibt eine Warteliste.",
-     "topics": [
-      "vorlesen",
-      "kreativ"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "15,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 72
-     },
-     "availability": {
-      "status": "warteliste",
-      "note": "Veranstaltung belegt, Anmeldung auf Warteliste"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-05T10:00",
-        "end": "2026-12-05T11:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-wald-angebot-steinbruechlein",
-     "title": "PapaZeit Spezial: Waldweihnacht (ab 2 Jahren)",
-     "summary": "Winterlicher Nachmittag im Wald für Väter mit Kindern: Vögel-Futterplätze gestalten, Tiere im Winter entdecken, Geschichte und warme Getränke. Wetterfeste Kleidung und festes Schuhwerk mitbringen.",
+     "title": "PapaZeit Spezial: Waldweihnacht (Kinder ab 2 J., Fr 11.12.)",
+     "summary": "Winterlicher Waldnachmittag für Väter mit Kindern ab 2 Jahren: Tiere im Winter entdecken und Futterstellen für Vögel anlegen. Treffpunkt Parkplatz Steinbrüchlein; wetterfeste Kleidung mitbringen.",
      "topics": [
       "waldgruppe",
       "tiere-natur",
@@ -609,7 +616,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei"
+      "status": "frei",
+      "note": "Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -623,9 +631,76 @@
     },
     {
      "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "PapaZeit Spezial: Weihnachtswerkstatt (Kinder ab 2 J., Sa 10:00)",
+     "summary": "Basteln an mehreren Stationen für Väter mit Kindern ab 2 Jahren: Weihnachtsdekoration und kleine Geschenke zum Mitnehmen. Kleidung mitbringen, die Farbe verträgt; BuT-Gutscheine möglich.",
+     "topics": [
+      "kreativ",
+      "vaeter"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "15,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "buehne",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Restplätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-12T10:00",
+        "end": "2026-12-12T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Weihnachtswerkstatt für Familien (Kinder ab 2 J., Sa 13:00)",
+     "summary": "Gemeinsames Basteln an Mitmachstationen für Kinder ab 2 Jahren mit einer Begleitperson: weihnachtliche Dekoration und Geschenke zum Mitnehmen. BuT-Gutscheine möglich.",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "15,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "buehne",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Restplätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-12T13:00",
+        "end": "2026-12-12T14:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Mit Waldwichtel Knorke durch den Advent (10 Uhr)",
-     "summary": "Waldgeschichte mit dem Waldwichtel Knorke zur Adventszeit, dazu Naturentdeckungen für die ganze Familie. Treffpunkt ist der Parkplatz an der Schiestlstraße in Kraftshof, wenige Plätze sind noch frei.",
+     "title": "Waldwichtel Knorke durch den Advent – Sa 10:00",
+     "summary": "Geschichte mit dem Waldwichtel und Entdeckungen im Wald für Familien mit Kindern von 2,5–6 Jahren. Treffpunkt Parkplatz an der Schiestlstraße in Kraftshof. BuT-Gutscheine möglich.",
      "topics": [
       "waldgruppe"
      ],
@@ -657,8 +732,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Mit Waldwichtel Knorke durch den Advent (12:30 Uhr)",
-     "summary": "Waldgeschichte mit dem Waldwichtel Knorke zur Adventszeit, dazu Naturentdeckungen für die ganze Familie. Treffpunkt ist der Parkplatz an der Schiestlstraße in Kraftshof, wenige Plätze sind noch frei.",
+     "title": "Waldwichtel Knorke durch den Advent – Sa 12:30",
+     "summary": "Geschichte mit dem Waldwichtel und Entdeckungen im Wald für Familien mit Kindern von 2,5–6 Jahren. Treffpunkt Parkplatz an der Schiestlstraße in Kraftshof. BuT-Gutscheine möglich.",
      "topics": [
       "waldgruppe"
      ],
@@ -690,120 +765,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Weihnachtswerkstatt für Familien (ab 2 Jahren)",
-     "summary": "Gemeinsames Basteln und Gestalten an mehreren Mitmachstationen, am Ende entstehen Weihnachtsdekorationen und kleine Geschenke zum Mitnehmen. Kleidung mitbringen, die auch mal einen Farbklecks verträgt.",
-     "topics": [
-      "kreativ"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "15,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "wenige",
-      "note": "Restplätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-12T13:00",
-        "end": "2026-12-12T14:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "PapaZeit Spezial: Weihnachtswerkstatt (ab 2 Jahren)",
-     "summary": "Basteln an mehreren Stationen für Väter mit Kindern: Dekorationen und kleine Geschenke entstehen gemeinsam. Kleidung mitbringen, die auch mal einen Farbklecks verträgt.",
-     "topics": [
-      "kreativ",
-      "vaeter"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "15,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-12T10:00",
-        "end": "2026-12-12T11:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "PapaZeit – Abenteuerreihe für Väter (1–3 Jahre)",
-     "summary": "Vierteilige Erlebnisreihe für Väter mit Kindern: jeder Termin bietet ein anderes Abenteuer mit Bewegungsparcours, Experimenten, Matschen und Werkeln. Kleidung, die schmutzig werden darf, mitbringen.",
-     "topics": [
-      "kreativ",
-      "bewegung",
-      "vaeter"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "53,00 € (4 Termine)",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-09T15:15",
-        "end": "2027-01-09T16:15"
-       },
-       {
-        "start": "2027-01-16T15:15",
-        "end": "2027-01-16T16:15"
-       },
-       {
-        "start": "2027-01-23T15:15",
-        "end": "2027-01-23T16:15"
-       },
-       {
-        "start": "2027-01-30T15:15",
-        "end": "2027-01-30T16:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Geschwisterkurs – Hurra, ein Baby kommt! (ab 2,5 Jahren)",
-     "summary": "Kurs zur Vorbereitung auf ein Geschwisterkind: Fragen rund um Schwangerschaft und Baby, Übungen mit Puppe, Wickeln und Füttern, Basteln. Eine Puppe oder ein Kuscheltier mitbringen.",
+     "title": "Geschwisterkurs – Hurra, ein Baby kommt! (ab 2,5 J.)",
+     "summary": "Spielerische Vorbereitung auf ein Geschwisterkind für Familien mit Kindern ab 2,5 Jahren: Wickeln und Füttern mit der mitgebrachten Puppe üben. Einmaliger Termin; BuT-Gutscheine möglich.",
      "topics": [
       "beratung"
      ],
@@ -835,15 +798,61 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
+     "title": "PapaZeit – Erlebnisreihe für Väter mit Kindern 1–3 J.",
+     "summary": "Vierteilige Erlebnisreihe für Väter mit Kindern von 1–3 Jahren: Bewegungsparcours, Experimente, Matschen und Werkeln, jeder Termin ist anders. Kleidung mitbringen, die schmutzig werden darf.",
+     "topics": [
+      "kreativ",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "53,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "buehne",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmelden (frei)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T15:15",
+        "end": "2027-01-09T16:15"
+       },
+       {
+        "start": "2027-01-16T15:15",
+        "end": "2027-01-16T16:15"
+       },
+       {
+        "start": "2027-01-23T15:15",
+        "end": "2027-01-23T16:15"
+       },
+       {
+        "start": "2027-01-30T15:15",
+        "end": "2027-01-30T16:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
      "title": "PEKiP-Gruppe (Babys geb. Mai–Juli 2026)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr im warm beheizten Raum, dazu Austausch für Eltern. 9 Termine, 2 € Materialgeld kommen im Kurs dazu.",
+     "summary": "Bewegungsanregungen für Babys im 1. Lebensjahr im warmen Raum, dazu Austausch für Eltern. Neun Termine; Materialgeld 2 € bei Bedarf. Krankenkassen beteiligen sich oft an den Kosten.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "130,50 € (9 Termine)",
+     "price": "130,50 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
@@ -900,8 +909,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung (Kinder 1–3 Jahre)",
-     "summary": "Gemeinsames Singen, Fingerspiele, Tänze und Musizieren mit Klanghölzern, Rasseln und Trommeln, Eltern machen aktiv mit. 6 Termine.",
+     "title": "Musikalische Früherziehung für Kinder 1–3 J. (Mo 15:30)",
+     "summary": "Gemeinsames Singen, Fingerspiele, Tänze und Musizieren mit Kindern von 1–3 Jahren und ihren Eltern. Sechs Termine; BuT-Gutscheine werden verrechnet.",
      "topics": [
       "musik",
       "singen"
@@ -909,7 +918,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64,00 € (6 Termine)",
+     "price": "64,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "musik",
@@ -918,7 +927,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei"
+      "status": "frei",
+      "note": "Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -953,8 +963,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung für Babys (6–12 Monate)",
-     "summary": "Gemeinsames Singen, Fingerspiele, Tänze und Musizieren mit Klanghölzern, Rasseln und Trommeln, Eltern machen aktiv mit. 6 Termine.",
+     "title": "Musikalische Früherziehung für Babys 6–12 Monate (Mo 14:30)",
+     "summary": "Singen, Klanghölzer, Rasseln und Bewegung zur Musik für Babys von 6–12 Monaten mit ihren Eltern. Sechs Termine; BuT-Gutscheine werden verrechnet.",
      "topics": [
       "musik",
       "singen"
@@ -962,7 +972,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64,00 € (6 Termine)",
+     "price": "64,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "musik",
@@ -971,7 +981,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "frei"
+      "status": "frei",
+      "note": "Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -1006,8 +1017,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung (1–3 Jahre, montags)",
-     "summary": "Gemeinsames Singen, Sprechen, Tanzen und Musizieren mit einfachen Instrumenten für Kinder von 1 bis 3 Jahren und ihre Eltern. 6 Termine im Januar und Februar 2027.",
+     "title": "Musikalische Früherziehung 1–3 J., Mo 16:30",
+     "summary": "Gemeinsames Singen, Fingerspiele, Tänze und Bewegung zur Musik für Eltern mit Kindern von 1 bis 3 Jahren. Sechs Termine, noch Restplätze.",
      "topics": [
       "musik",
       "singen"
@@ -1015,7 +1026,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64,00 €",
+     "price": "Kursgebühr 64,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "musik",
@@ -1024,8 +1035,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (frei)"
+      "status": "wenige",
+      "note": "Restplätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1060,25 +1071,25 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe (Babys geb. Sept.–Nov. 2026, montags)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, die Kinder bewegen sich dabei unbekleidet im warmen Raum; Eltern tauschen sich aus. Wickelunterlage und Handtuch mitbringen.",
+     "title": "PEKiP-Gruppe Mo 9:30 (Babys geb. Sept.–Nov. 2026)",
+     "summary": "PEKiP-Gruppe mit Bewegungsanregungen für Babys im ersten Lebensjahr und Austausch für Eltern. Die Kinder bewegen sich im warm beheizten Raum; Wickelunterlage und Handtuch mitbringen.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "130,50 €",
+     "price": "Kursgebühr 130,50 € (ggf. zzgl. 2,00 € Materialgeld)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
      "age": {
       "minMonths": 0,
-      "maxMonths": 11
+      "maxMonths": 12
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1125,21 +1136,67 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe (Babys geb. Juni–Aug. 2026, dienstags 9 Uhr)",
-     "summary": "Bewegung und Spiel für Babys im ersten Lebensjahr sowie Austausch unter Eltern. Einstieg in den laufenden Kurs ist möglich, die Gebühr wird dann anteilig berechnet.",
+     "title": "Kinderturnen 1–3 J., Di 10:30 Uhr",
+     "summary": "Spielerische Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen, Eltern begleiten die Kinder. Vier Termine im Januar und Februar 2027.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 36,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:30",
+        "end": "2027-01-12T11:30"
+       },
+       {
+        "start": "2027-01-19T10:30",
+        "end": "2027-01-19T11:30"
+       },
+       {
+        "start": "2027-01-26T10:30",
+        "end": "2027-01-26T11:30"
+       },
+       {
+        "start": "2027-02-02T10:30",
+        "end": "2027-02-02T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "PEKiP-Gruppe Di 9:00 (Babys geb. Juni–Aug. 2026)",
+     "summary": "PEKiP-Gruppe mit Bewegungsanregungen für Babys im ersten Lebensjahr und Austausch für Eltern. Einstieg in den laufenden Kurs ist möglich, die Gebühr wird dann anteilig berechnet.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "116,00 €",
+     "price": "Kursgebühr 116,00 € (ggf. zzgl. 2,00 € Materialgeld)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
      "age": {
       "minMonths": 0,
-      "maxMonths": 11
+      "maxMonths": 12
      },
      "availability": {
       "status": "wenige",
@@ -1186,21 +1243,21 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe (Babys geb. Mitte Jan.–Mitte Apr. 2026, dienstags 11 Uhr)",
-     "summary": "Bewegung und Spiel für Babys im ersten Lebensjahr mit Gesprächsrunde für Eltern. Bei abweichendem Babyalter kann man vorab Interesse melden.",
+     "title": "PEKiP-Gruppe Di 11:00 (Babys geb. Mitte Jan.–Apr. 2026)",
+     "summary": "PEKiP-Gruppe mit Bewegungsanregungen für Babys im ersten Lebensjahr und Austausch für Eltern. Bei anderem Babyalter auf Anfrage beim Anbieter.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "116,00 €",
+     "price": "Kursgebühr 116,00 € (ggf. zzgl. 2,00 € Materialgeld)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
      "age": {
       "minMonths": 0,
-      "maxMonths": 11
+      "maxMonths": 12
      },
      "availability": {
       "status": "wenige",
@@ -1247,45 +1304,53 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 1–3 Jahre, dienstags 9:30 Uhr",
-     "summary": "Spielerische Bewegungslandschaft und Bewegungsspiele für Kinder von 1 bis 3 Jahren, Eltern begleiten. 4 Termine im Januar und Februar 2027.",
+     "title": "nappydancers® Tanzen, 20–40 Monate, Di 15:00",
+     "summary": "Tanzen gemeinsam mit Mama oder Papa zur nappydancers-Musik. Alle Kinder brauchen die Tanzstoppersocken (8 €), die es vor der ersten Stunde bei der Kursleitung gibt.",
      "topics": [
-      "eltern-kind-turnen",
+      "tanz",
       "bewegung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "36,00 €",
+     "price": "Kursgebühr 63,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
      "age": {
-      "minMonths": 12,
-      "maxMonths": 36
+      "minMonths": 20,
+      "maxMonths": 40
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-12T09:30",
-        "end": "2027-01-12T10:30"
+        "start": "2027-01-12T15:00",
+        "end": "2027-01-12T15:50"
        },
        {
-        "start": "2027-01-19T09:30",
-        "end": "2027-01-19T10:30"
+        "start": "2027-01-19T15:00",
+        "end": "2027-01-19T15:50"
        },
        {
-        "start": "2027-01-26T09:30",
-        "end": "2027-01-26T10:30"
+        "start": "2027-01-26T15:00",
+        "end": "2027-01-26T15:50"
        },
        {
-        "start": "2027-02-02T09:30",
-        "end": "2027-02-02T10:30"
+        "start": "2027-02-02T15:00",
+        "end": "2027-02-02T15:50"
+       },
+       {
+        "start": "2027-02-16T15:00",
+        "end": "2027-02-16T15:50"
+       },
+       {
+        "start": "2027-02-23T15:00",
+        "end": "2027-02-23T15:50"
        }
       ]
      }
@@ -1293,62 +1358,16 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 1–3 Jahre, dienstags 10:30 Uhr",
-     "summary": "Spielerische Bewegungslandschaft und Bewegungsspiele für Kinder von 1 bis 3 Jahren, Eltern begleiten. 4 Termine im Januar und Februar 2027.",
+     "title": "Tanzen und Turnen mit Musik 1,5–2,5 J., Di 15:30",
+     "summary": "Musik, Tanz und Bewegung mit Tüchern und Bällen für Kleinkinder mit Eltern. Bequeme Kleidung, Turnschläppchen oder Stoppersocken und etwas zu trinken mitbringen.",
      "topics": [
-      "eltern-kind-turnen",
+      "tanz",
       "bewegung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "36,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Anmelden (frei)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-12T10:30",
-        "end": "2027-01-12T11:30"
-       },
-       {
-        "start": "2027-01-19T10:30",
-        "end": "2027-01-19T11:30"
-       },
-       {
-        "start": "2027-01-26T10:30",
-        "end": "2027-01-26T11:30"
-       },
-       {
-        "start": "2027-02-02T10:30",
-        "end": "2027-02-02T11:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Tanzen und Turnen mit Musik (ca. 1,5–2,5 Jahre), dienstags 15:30",
-     "summary": "Musik, Klatschen, Tanzen und Spielen mit Tüchern für Kleinkinder von etwa 1,5 bis 2,5 Jahren mit Begleitperson. Bequeme Kleidung und Stoppersocken mitbringen; Bildungsgutscheine verrechenbar.",
-     "topics": [
-      "bewegung",
-      "tanz"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "84,00 €",
+     "price": "Kursgebühr 84,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
@@ -1358,7 +1377,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1405,16 +1424,16 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen und Turnen mit Musik (2,5–4 Jahre), dienstags 16:45",
-     "summary": "Musik und Bewegung mit Tüchern und Kreativmaterial für Kinder von etwa 2,5 bis 4 Jahren mit Begleitperson. Bequeme Kleidung und Stoppersocken mitbringen; Bildungsgutscheine verrechenbar.",
+     "title": "Tanzen und Turnen mit Musik 2,5–4 J., Di 16:45",
+     "summary": "Musik, Tanz und Bewegung mit Tüchern und kreativem Material für ältere Kleinkinder mit Eltern. Bequeme Kleidung, Turnschläppchen oder Stoppersocken mitbringen.",
      "topics": [
-      "bewegung",
-      "tanz"
+      "tanz",
+      "bewegung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "84,00 €",
+     "price": "Kursgebühr 84,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
@@ -1471,62 +1490,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "nappydancers® Tanzen für Kinder von 20–40 Monaten",
-     "summary": "Tanzkurs, in dem Kleinkinder gemeinsam mit Mama oder Papa zur Musik tanzen. Für alle Kinder werden die Tanzstoppersocken (8 €) benötigt, die es vor der ersten Einheit bei der Kursleitung gibt.",
-     "topics": [
-      "tanz",
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "63,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 20,
-      "maxMonths": 40
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Anmelden (frei)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-12T15:00",
-        "end": "2027-01-12T15:50"
-       },
-       {
-        "start": "2027-01-19T15:00",
-        "end": "2027-01-19T15:50"
-       },
-       {
-        "start": "2027-01-26T15:00",
-        "end": "2027-01-26T15:50"
-       },
-       {
-        "start": "2027-02-02T15:00",
-        "end": "2027-02-02T15:50"
-       },
-       {
-        "start": "2027-02-16T15:00",
-        "end": "2027-02-16T15:50"
-       },
-       {
-        "start": "2027-02-23T15:00",
-        "end": "2027-02-23T15:50"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 1–3 Jahre, mittwochs 14:45 Uhr",
-     "summary": "Spielerische Bewegungslandschaft und Bewegungsspiele für Kinder von 1 bis 3 Jahren, Eltern begleiten. 4 Termine im Januar und Februar 2027; BuT-Gutscheine möglich.",
+     "title": "Kinderturnen 1–3 J., Di 9:30 Uhr",
+     "summary": "Spielerische Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen, Eltern begleiten die Kinder. Vier Termine im Januar und Februar 2027.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -1534,7 +1499,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "36,00 €",
+     "price": "Kursgebühr 36,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
@@ -1544,26 +1509,26 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-13T14:45",
-        "end": "2027-01-13T15:45"
+        "start": "2027-01-12T09:30",
+        "end": "2027-01-12T10:30"
        },
        {
-        "start": "2027-01-20T14:45",
-        "end": "2027-01-20T15:45"
+        "start": "2027-01-19T09:30",
+        "end": "2027-01-19T10:30"
        },
        {
-        "start": "2027-01-27T14:45",
-        "end": "2027-01-27T15:45"
+        "start": "2027-01-26T09:30",
+        "end": "2027-01-26T10:30"
        },
        {
-        "start": "2027-02-03T14:45",
-        "end": "2027-02-03T15:45"
+        "start": "2027-02-02T09:30",
+        "end": "2027-02-02T10:30"
        }
       ]
      }
@@ -1571,63 +1536,17 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 2–4 Jahre, mittwochs 15:45 Uhr",
-     "summary": "Bewegungsspiele und Kinderturnen für Kinder von 2 bis 4 Jahren gemeinsam mit einem Elternteil. 4 Termine im Januar und Februar 2027; BuT-Gutscheine möglich.",
+     "title": "FamilienOase – offener Treff 0–4 J., Mi 15:30",
+     "summary": "Offener Treff mit Spielmaterial, Liedern und Fingerspielen für Familien mit Kindern von 0 bis 4 Jahren. Keine Anmeldung nötig; Unkostenbeitrag 3 €.",
      "topics": [
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "36,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 48
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Anmelden (frei)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-13T15:45",
-        "end": "2027-01-13T16:45"
-       },
-       {
-        "start": "2027-01-20T15:45",
-        "end": "2027-01-20T16:45"
-       },
-       {
-        "start": "2027-01-27T15:45",
-        "end": "2027-01-27T16:45"
-       },
-       {
-        "start": "2027-02-03T15:45",
-        "end": "2027-02-03T16:45"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "FamilienOase – offener Treff für Familien mit Kindern 0–4 Jahre",
-     "summary": "Offener Treff ohne Anmeldung: Kinder spielen mit altersgerechtem Material, dazu Lieder und Fingerspiele; Eltern können sich austauschen. Unkostenbeitrag, Bildungsgutscheine verrechenbar.",
-     "topics": [
-      "elterntreff",
-      "spielgruppe"
+      "eltern-kind-gruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "3,00 € Unkostenbeitrag",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "price": "Unkostenbeitrag 3,00 €",
+     "url": "https://www.fbs-nuernberg.de/begegnung/familienoase/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "treffs-cafes",
      "age": {
@@ -1636,7 +1555,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig, einfach vorbeikommen"
+      "note": "Offener Treff, keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "dates",
@@ -1695,22 +1614,67 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Krabbelkäfer – offener Treff für Eltern mit Baby",
-     "summary": "Offener Eltern-Kind-Treff ohne Anmeldung, geleitet von einer bindungsorientierten Familienbegleiterin. Austausch unter Eltern, Kinder spielen mit vorhandenem Material; zeitweise Impulse zu Familienthemen.",
+     "title": "Kinderturnen 1–3 J., Mi 14:45 Uhr",
+     "summary": "Spielerische Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen, Eltern begleiten die Kinder. Vier Termine im Januar und Februar 2027.",
      "topics": [
-      "krabbelgruppe",
-      "elterntreff"
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 36,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T14:45",
+        "end": "2027-01-13T15:45"
+       },
+       {
+        "start": "2027-01-20T14:45",
+        "end": "2027-01-20T15:45"
+       },
+       {
+        "start": "2027-01-27T14:45",
+        "end": "2027-01-27T15:45"
+       },
+       {
+        "start": "2027-02-03T14:45",
+        "end": "2027-02-03T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Krabbelkäfer – offener Treff für Eltern mit Baby, Mi 10:00",
+     "summary": "Offener Eltern-Kind-Treff mit Austausch und Impulsen einer Familienbegleiterin, während die Kinder spielen. Auch für Schwangere; eine Anmeldung ist nicht erforderlich.",
+     "topics": [
+      "elterntreff",
+      "krabbelgruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "price": "0,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "url": "https://www.fbs-nuernberg.de/begegnung/krabbelkaefer/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "krabbel-spielgruppen",
+     "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig, einfach vorbeikommen"
+      "note": "Keine Anmeldung erforderlich"
      },
      "schedule": {
       "kind": "dates",
@@ -1769,8 +1733,54 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA® Baby, Mi 09:30)",
-     "summary": "Mütter tanzen mit ihrem Baby in der Tragehilfe und lernen beckenbodenaktivierende Choreografien; keine Vorkenntnisse nötig. Voraussetzung sind eine geeignete Tragehilfe und der ärztliche Check nach der Geburt.",
+     "title": "Kinderturnen 2–4 J., Mi 15:45 Uhr",
+     "summary": "Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen für Kinder von 2 bis 4 Jahren mit Eltern. Vier Termine im Januar und Februar 2027.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 36,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T15:45",
+        "end": "2027-01-13T16:45"
+       },
+       {
+        "start": "2027-01-20T15:45",
+        "end": "2027-01-20T16:45"
+       },
+       {
+        "start": "2027-01-27T15:45",
+        "end": "2027-01-27T16:45"
+       },
+       {
+        "start": "2027-02-03T15:45",
+        "end": "2027-02-03T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA®)",
+     "summary": "Tanzen mit dem Baby in der Tragehilfe, mit beckenbodenaktivierenden Choreografien für Mütter. Keine Vorkenntnisse nötig. Voraussetzung: positiver gynäkologischer Check (frühestens 6 Wochen nach der Geburt) und eigene Tragehilfe.",
      "topics": [
       "tanz",
       "bewegung"
@@ -1783,8 +1793,7 @@
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1811,8 +1820,54 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen für Kinder von 1,5 bis 3 Jahren (Do 14:45)",
-     "summary": "Eltern und Kinder erkunden gemeinsam eine Bewegungslandschaft mit Bewegungsspielen; die Kinder üben Koordination und Gleichgewicht. 7 Termine ab 14. Januar 2027.",
+     "title": "MilchZeit – Offener Treff für Schwangere und Eltern mit Baby",
+     "summary": "Offener Treff rund um Stillen, Abpumpen, Zufüttern und Flaschennahrung, geleitet von einer Stillbegleiterin. Ohne Anmeldung einfach vorbeikommen; Unkostenbeitrag 3 € vor Ort. Anschließend startet der Krabbelkäfer-Treff.",
+     "topics": [
+      "stillcafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "3 € Unkostenbeitrag vor Ort",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:00",
+        "end": "2027-01-13T10:00"
+       },
+       {
+        "start": "2027-01-27T09:00",
+        "end": "2027-01-27T10:00"
+       },
+       {
+        "start": "2027-02-17T09:00",
+        "end": "2027-02-17T10:00"
+       },
+       {
+        "start": "2027-03-03T09:00",
+        "end": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-17T09:00",
+        "end": "2027-03-17T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Kinderturnen für Kinder von 1,5–3 Jahren",
+     "summary": "Bewegungslandschaft und Bewegungsspiele, bei denen Eltern das eigenständige Bewegen ihres Kindes begleiten; fördert Koordination und Gleichgewicht. Sieben Termine donnerstags; BuT-Gutscheine können verrechnet werden.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -1829,8 +1884,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1869,8 +1923,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-gemeindehaus-thomaskirche",
-     "title": "Musikalische Früherziehung 1–3 Jahre (Do 15:30, Thomaskirche)",
-     "summary": "Gemeinsames Singen, Sprechverse, Fingerspiele und Tanz mit Instrumenten für Eltern und Kinder. Einstieg in den laufenden Kurs ist möglich; die Gebühr wird anteilig verrechnet.",
+     "title": "Musikalische Früherziehung für Kinder von 1–3 Jahren",
+     "summary": "Gemeinsames Singen, Fingerspiele, Tanz und Rhythmus mit Klanghölzern und Trommeln, Eltern machen aktiv mit. Ein Einstieg im laufenden Kurs ist möglich; die Gebühr wird dann anteilig verrechnet.",
      "topics": [
       "musik",
       "singen"
@@ -1887,8 +1941,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1923,11 +1976,11 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "EntdeckerZeit für Kinder im ersten Lebensjahr (Do 10:30)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Impulse und Austausch für Eltern. Kein klassischer Turnkurs; 6 Termine ab 14. Januar 2027.",
+     "title": "EntdeckerZeit für Babys im 1. Lebensjahr (Do 10:30)",
+     "summary": "Eltern-Kind-Gruppe mit Bewegungs- und Spielanregungen, dazu Impulse zu Entwicklung und Familienalltag sowie Zeit zum Austausch. Kein klassischer Turnkurs. Sechs Termine donnerstags.",
      "topics": [
       "eltern-kind-gruppe",
-      "bewegung"
+      "elterntreff"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -1941,8 +1994,7 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -1977,11 +2029,11 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "EntdeckerZeit für Kinder von 1 bis 2 Jahren (Do 09:00)",
-     "summary": "Bewegungs- und Spielanregungen für Kinder von 1 bis 2 Jahren, dazu Impulse und Austausch für Eltern. Kein klassischer Turnkurs; 6 Termine ab 14. Januar 2027.",
+     "title": "EntdeckerZeit für Kinder von 1–2 Jahren (Do 9:00)",
+     "summary": "Eltern-Kind-Gruppe mit Bewegungs- und Spielanregungen, Impulse zu Entwicklung und Familienalltag sowie Austausch unter Eltern. Kein klassischer Turnkurs. Sechs Termine donnerstags.",
      "topics": [
       "eltern-kind-gruppe",
-      "bewegung"
+      "elterntreff"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -1995,8 +2047,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -2031,25 +2082,20 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe (Babys geb. Juli–Sept. 2026, Fr 11:30)",
-     "summary": "Bewegungsanregungen für Babys im ersten Lebensjahr im warm beheizten Raum, dazu Austausch für Eltern. 9 Termine; Materialgeld 2 € bei Bedarf. Wickelunterlage und Handtuch mitbringen.",
+     "title": "PEKiP-Gruppe Fr 11:30 (Babys geb. Juli–Sept. 2026)",
+     "summary": "Bewegungsanregungen für Babys im ersten Lebensjahr, die nackt im warm beheizten Raum spielen; Eltern tauschen sich über den Alltag aus. Neun Treffen à 90 Minuten, Materialgeld 2 € bei Bedarf.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "130,50 € Kursgebühr (+ 2 € Material bei Bedarf)",
+     "price": "130,50 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -2096,25 +2142,20 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe (Babys geb. Aug.–Okt. 2026, Fr 09:30)",
-     "summary": "Bewegungsanregungen für Babys im ersten Lebensjahr im warm beheizten Raum, dazu Austausch für Eltern. 9 Termine; Materialgeld 2 € bei Bedarf. Wickelunterlage und Handtuch mitbringen.",
+     "title": "PEKiP-Gruppe Fr 9:30 (Babys geb. Aug.–Okt. 2026)",
+     "summary": "Bewegungsanregungen für Babys im ersten Lebensjahr, die nackt im warm beheizten Raum spielen; Eltern tauschen sich über den Alltag aus. Neun Treffen à 90 Minuten, Materialgeld 2 € bei Bedarf.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "130,50 € Kursgebühr (+ 2 € Material bei Bedarf)",
+     "price": "130,50 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -2161,10 +2202,11 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Mama Flow – Yoga mit Baby (Fr 09:30)",
-     "summary": "Sanftes Yoga, Atmung und Beckenbodenwahrnehmung für Eltern nach der Geburt; das Baby wird einbezogen. Decke für das Baby mitbringen. 6 Termine ab 15. Januar 2027.",
+     "title": "Mama Flow – Yoga mit Baby",
+     "summary": "Sanfte Yogaübungen, Atem- und Beckenbodenwahrnehmung für Mütter, bei denen das Baby einbezogen wird; ergänzend zur Rückbildung geeignet. Sechs Termine freitags, Decke für das Baby mitbringen.",
      "topics": [
-      "yoga-mit-baby"
+      "yoga-mit-baby",
+      "bewegung"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -2174,8 +2216,7 @@
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "bewegung",
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -2210,8 +2251,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Eltern-Kind-Yoga für Kinder von 2 bis 4 Jahren (Sa 10:00)",
-     "summary": "Gemeinsames Kinderyoga mit Partnerübungen, Atem- und Entspannungsspielen für Eltern und Kinder. 3 Samstagstermine; Übungsimpulse für zu Hause gibt es dazu.",
+     "title": "Eltern-Kind-Yoga für Familien mit Kindern von 2–4 Jahren",
+     "summary": "Gemeinsames Kinderyoga mit Partnerübungen, Atem- und Entspannungsspielen sowie Bewegungsgeschichten. Für Kinder ab 2 Jahren geeignet; drei Samstagstermine.",
      "topics": [
       "bewegung"
      ],
@@ -2227,8 +2268,7 @@
       "maxMonths": 48
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -2251,8 +2291,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Babymassage für Eltern mit Baby (Mi 09:00)",
-     "summary": "Eltern lernen sanfte Babymassage und stärken die Bindung zum Kind; dazu Austausch über Stillen, Schlafen und Beikost. Ideal ab 6 Wochen bis 5 Monate. Handtuch als Unterlage mitbringen.",
+     "title": "Babymassage für Babys ab 6 Wochen bis 5 Monate",
+     "summary": "Massagekurs, bei dem Eltern lernen, ihr Baby sanft zu berühren; Raum für Austausch über Stillen, Schlaf und Beikost. Mamas und Papas sind willkommen. Vier Termine mittwochs, Handtuch als Unterlage mitbringen.",
      "topics": [
       "babymassage"
      ],
@@ -2268,8 +2308,7 @@
       "maxMonths": 5
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -2296,8 +2335,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-gemeindehaus-thomaskirche",
-     "title": "FenKid® – Frühe Entwicklung begleiten (Babys 5–12 Monate, Do 09:45)",
-     "summary": "Babys erkunden in vorbereiteter Umgebung in eigenem Tempo Spiel und Bewegung. Eltern tauschen sich zu Themen wie Wickeln, Bindung und Entwicklung aus. 8 Termine, BuT-Gutscheine möglich.",
+     "title": "FenKid® – Frühe Entwicklung begleiten (Babys 5–12 Monate)",
+     "summary": "Achtsame Entwicklungsbegleitung für Babys mit ihren Eltern: freies Spielen und Bewegen, dazu wechselnde Alltagsthemen und Austausch. 8 Termine, Kursgebühr 125 €; BuT-Gutscheine werden verrechnet.",
      "topics": [
       "fenkid"
      ],
@@ -2314,7 +2353,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2357,8 +2396,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Die pädagogische Idee: Reden ist Silber – Handeln ist Gold (FamilienOase)",
-     "summary": "Kurzer Fachimpuls zu Regeln, Grenzen und Freiräumen im Familienalltag mit anschließender Fragerunde. Für Eltern mit Kindern von 0–4 Jahren im Offenen Treff FamilienOase.",
+     "title": "FamilienOase-Impuls: Regeln und Grenzen im Familienalltag",
+     "summary": "Monatlicher Impuls im offenen Treff FamilienOase mit einer Fachfrau der Stadtmission, danach Zeit für Fragen und Austausch. Für Eltern mit Kindern von 0–4 Jahren; Unkostenbeitrag von 3 € pro Kind vor Ort.",
      "topics": [
       "beratung",
       "elterntreff"
@@ -2366,7 +2405,7 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "3,00 € Unkostenbeitrag pro Kind",
+     "price": "3,00 € pro Kind (Unkostenbeitrag, vor Ort)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
@@ -2376,7 +2415,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2391,8 +2430,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Waldracker – Komm wir spielen im Wald (Di 14:15, 2,5–6 J.)",
-     "summary": "Naturerlebnis im Wald mit Spielen, Bauen mit Naturmaterial und Tierbeobachtung. 5 Termine dienstags; Treffpunkt ist der Parkplatz an der Schiestlstraße. BuT-Gutscheine möglich.",
+     "title": "Waldracker: Komm wir spielen im Wald – Di 14:15 (2,5–6 Jahre)",
+     "summary": "Waldgruppe für Familien mit Kindern ab 2,5 Jahren: Naturerkundung mit Bauen, Lauschen und Entdecken, 5 Termine. Treffpunkt ist der Parkplatz hinter dem Spielplatz an der Schiestlstraße.",
      "topics": [
       "waldgruppe"
      ],
@@ -2409,7 +2448,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2440,8 +2479,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Waldracker – Komm wir spielen im Wald (Di 15:30, 2,5–6 J.)",
-     "summary": "Naturerlebnis im Wald mit Spielen, Bauen mit Naturmaterial und Tierbeobachtung. 5 Termine dienstags; Treffpunkt ist der Parkplatz an der Schiestlstraße. BuT-Gutscheine möglich.",
+     "title": "Waldracker: Komm wir spielen im Wald – Di 15:30 (2,5–6 Jahre)",
+     "summary": "Waldgruppe für Familien mit Kindern ab 2,5 Jahren: Naturerkundung mit Bauen, Lauschen und Entdecken, 5 Termine. Treffpunkt ist der Parkplatz hinter dem Spielplatz an der Schiestlstraße.",
      "topics": [
       "waldgruppe"
      ],
@@ -2458,7 +2497,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2489,8 +2528,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen (Di 10:30, Kinder 1–3 J.)",
-     "summary": "Bewegungslandschaft und Bewegungsspiele zum gemeinsamen Ausprobieren, Eltern begleiten das eigenständige Bewegen. 5 Termine ab 16.02.2027; Einstieg auch später möglich, Gebühr dann anteilig.",
+     "title": "Kinderturnen Di 09:30 (1–3 Jahre)",
+     "summary": "Gemeinsames Bewegungsangebot für Kinder mit ihren Eltern: Bewegungslandschaft und Bewegungsspiele für Koordination und Gleichgewicht. 5 Termine; Einstieg in den laufenden Kurs ist möglich, die Gebühr wird anteilig berechnet.",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -2507,56 +2546,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-16T10:30",
-        "end": "2027-02-16T11:30"
-       },
-       {
-        "start": "2027-02-23T10:30",
-        "end": "2027-02-23T11:30"
-       },
-       {
-        "start": "2027-03-02T10:30",
-        "end": "2027-03-02T11:30"
-       },
-       {
-        "start": "2027-03-09T10:30",
-        "end": "2027-03-09T11:30"
-       },
-       {
-        "start": "2027-03-16T10:30",
-        "end": "2027-03-16T11:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen (Di 09:30, Kinder 1–3 J.)",
-     "summary": "Bewegungslandschaft und Bewegungsspiele zum gemeinsamen Ausprobieren, Eltern begleiten das eigenständige Bewegen. 5 Termine ab 16.02.2027; Einstieg auch später möglich, Gebühr dann anteilig.",
-     "topics": [
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "46,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2587,8 +2577,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen (Mi 14:45, Kinder 1–3 J.)",
-     "summary": "Bewegungslandschaft und Bewegungsspiele, Eltern begleiten das eigenständige Bewegen der Kinder. 5 Termine ab 17.02.2027, BuT-Gutscheine möglich.",
+     "title": "Kinderturnen Di 10:30 (1–3 Jahre)",
+     "summary": "Gemeinsames Bewegungsangebot für Kinder mit ihren Eltern: Bewegungslandschaft und Bewegungsspiele für Koordination und Gleichgewicht. 5 Termine; Einstieg in den laufenden Kurs ist möglich, die Gebühr wird anteilig berechnet.",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -2605,7 +2595,56 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T10:30",
+        "end": "2027-02-16T11:30"
+       },
+       {
+        "start": "2027-02-23T10:30",
+        "end": "2027-02-23T11:30"
+       },
+       {
+        "start": "2027-03-02T10:30",
+        "end": "2027-03-02T11:30"
+       },
+       {
+        "start": "2027-03-09T10:30",
+        "end": "2027-03-09T11:30"
+       },
+       {
+        "start": "2027-03-16T10:30",
+        "end": "2027-03-16T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Kinderturnen Mi 14:45 (1–3 Jahre)",
+     "summary": "Gemeinsames Bewegungsangebot für Kinder mit ihren Eltern: spielerische Bewegungserfahrungen und Koordinationsspiele. 5 Termine ab Mitte Februar 2027.",
+     "topics": [
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,00 €",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2636,8 +2675,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen (Mi 15:45, Kinder 2–4 J.)",
-     "summary": "Bewegungslandschaft und Bewegungsspiele für ältere Kleinkinder, Eltern begleiten das eigenständige Bewegen. 5 Termine ab 17.02.2027, BuT-Gutscheine möglich.",
+     "title": "Kinderturnen Mi 15:45 (2–4 Jahre)",
+     "summary": "Gemeinsames Bewegungsangebot für ältere Kleinkinder mit ihren Eltern: spielerische Bewegungserfahrungen und Koordinationsspiele. 5 Termine ab Mitte Februar 2027.",
      "topics": [
       "eltern-kind-turnen"
      ],
@@ -2654,7 +2693,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2685,8 +2724,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA® Baby, Mi 09:30)",
-     "summary": "Mütter tanzen mit dem Baby in der Tragehilfe und lernen beckenbodenaktivierende Choreografien. Stillen und Wickeln sind jederzeit möglich. Voraussetzung sind eine geeignete Tragehilfe und ein positiver gynäkologischer Check.",
+     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA®) – Mi 09:30",
+     "summary": "Mütter tanzen mit ihrem Baby in der Tragehilfe und lernen beckenbodenaktivierende Choreografien; Vorkenntnisse sind nicht nötig. Voraussetzung: gynäkologischer Check (frühestens 6 Wochen nach der Geburt) und eine geeignete Tragehilfe. 5 Termine.",
      "topics": [
       "tanz",
       "fitness-mit-baby"
@@ -2700,7 +2739,7 @@
      "category": "bewegung",
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2731,8 +2770,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Matschen, kleckern und Probieren – Beikost spielerisch entdecken",
-     "summary": "Babys fühlen, riechen und probieren sichere Lebensmittel ohne Druck, Eltern bekommen Orientierung zum Beikoststart. Einmaliger Termin am Samstag, BuT-Gutscheine möglich.",
+     "title": "Matschen, kleckern und Probieren – Beikost-Workshop",
+     "summary": "Einmaliger Workshop zum Beikoststart: Babys entdecken sichere Lebensmittel mit allen Sinnen, ohne Essenszwang; Eltern erhalten Orientierung und Sicherheit für den Start.",
      "topics": [
       "beikost"
      ],
@@ -2745,7 +2784,7 @@
      "category": "babykurse",
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2760,8 +2799,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung (Mo 15:30, Kinder 1–3 J.)",
-     "summary": "Gemeinsames Singen, Sprechen, Fingerspiele und Tanz mit Kindern und Eltern, dazu kindgerechte Instrumente. 6 Termine montags, BuT-Gutscheine möglich.",
+     "title": "Musikalische Früherziehung Mo 15:30 (1–3 Jahre)",
+     "summary": "Musikkurs für Eltern und Kinder mit gemeinsamem Singen, Fingerspielen, Tanz und Klanginstrumenten. 6 Termine von März bis April 2027.",
      "topics": [
       "musik",
       "singen"
@@ -2779,7 +2818,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2814,8 +2853,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung (Mo 16:30, Kinder 1–3 J.)",
-     "summary": "Gemeinsames Singen, Sprechen, Fingerspiele und Tanz mit Kindern und Eltern, dazu kindgerechte Instrumente. 6 Termine montags, BuT-Gutscheine möglich.",
+     "title": "Musikalische Früherziehung Mo 16:30 (1–3 Jahre)",
+     "summary": "Musikkurs für Eltern und Kinder mit gemeinsamem Singen, Fingerspielen, Tanz und Klanginstrumenten. 6 Termine von März bis April 2027.",
      "topics": [
       "musik",
       "singen"
@@ -2833,7 +2872,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2868,8 +2907,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung für Babys (Mo 14:30, 6–12 Mon.)",
-     "summary": "Singen, Fingerspiele, Rhythmus und Bewegung zur Musik für Babys mit ihren Eltern, die aktiv mitmachen. 6 Termine montags, BuT-Gutscheine möglich.",
+     "title": "Musikalische Früherziehung für Babys Mo 14:30 (6–12 Monate)",
+     "summary": "Musikkurs für Babys mit ihren Eltern: Singen, Fingerspiele, Bewegung zur Musik sowie Rasseln und Trommeln. 6 Termine von März bis April 2027.",
      "topics": [
       "musik",
       "singen"
@@ -2887,7 +2926,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2922,8 +2961,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-gemeindehaus-thomaskirche",
-     "title": "Musikalische Früherziehung (Do 15:30, Kinder 1–3 J.)",
-     "summary": "Gemeinsames Singen, Sprechen, Fingerspiele und Tanz mit Kindern und Eltern. 6 Termine donnerstags; Einstieg im laufenden Kurs ist möglich, die Gebühr wird dann anteilig berechnet.",
+     "title": "Musikalische Früherziehung Do 15:30 (1–3 Jahre, Thomaskirche)",
+     "summary": "Musikkurs für Eltern und Kinder im Gemeindehaus Thomaskirche mit Singen, Fingerspielen und Tanz. 6 Termine; Einstieg in den laufenden Kurs ist möglich, die Gebühr wird anteilig verrechnet.",
      "topics": [
       "musik",
       "singen"
@@ -2941,7 +2980,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Online-Anmeldung möglich (Ampel grün)"
+      "note": "Anmeldung frei (Ampel grün)"
      },
      "schedule": {
       "kind": "dates",
@@ -2976,8 +3015,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Die pädagogische Idee: Stressfrei Essen am Familientisch",
-     "summary": "Kurzer Impuls, wie Essen am Familientisch entspannter wird, danach Fragen und Austausch mit Fachleuten. Teil des Offenen Treffs FamilienOase; Kinder von 0 bis 4 Jahren willkommen.",
+     "title": "Vortrag „Stressfrei Essen am Familientisch“ (Kinder 0–4 J.)",
+     "summary": "Kurzer Input und Fragerunde für Eltern mit Kindern bis 4 Jahren im Offenen Treff FamilienOase: wie entspannte Essenssituationen am Familientisch gelingen. Unkostenbeitrag von 3 € pro Kind, vor Ort zu zahlen.",
      "topics": [
       "beratung",
       "elterntreff"
@@ -2985,7 +3024,7 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "3,00 € pro Kind (vor Ort)",
+     "price": "3,00 € pro Kind (Unkostenbeitrag, vor Ort)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "category": "babykurse",
@@ -2995,7 +3034,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -3010,8 +3049,42 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Kinderturnen 1,5–3 Jahre, Do 14:45 (März–Mai 2027)",
-     "summary": "Bewegungslandschaft und Bewegungsspiele für Kinder von 1,5 bis 3 Jahren, Eltern begleiten das Bewegen. Sechs Donnerstage vom 18.03. bis 13.05.2027.",
+     "title": "Vortrag „Angst – wie Eltern Kinder bei Ängsten unterstützen“",
+     "summary": "Impuls aus der Familienberatung zu Ängsten bei kleinen Kindern und zum Umgang damit, danach Austausch unter Eltern. Für Eltern mit Kindern bis 4 Jahren im Offenen Treff FamilienOase; 3 € Unkostenbeitrag pro Kind vor Ort.",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "3,00 € pro Kind (Unkostenbeitrag, vor Ort)",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: Anmelden (frei)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-28T16:00",
+        "end": "2027-04-28T17:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Kinderturnen für 1,5–3-Jährige mit Eltern (Do 14:45 Uhr)",
+     "summary": "Gemeinsames Bewegen an einer Bewegungslandschaft mit Bewegungsspielen, Eltern begleiten die Kinder. Sechs Termine donnerstags 14:45–15:45 Uhr; Anmeldung für den ganzen Kurs, BuT-Gutscheine möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -3029,7 +3102,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -3064,11 +3137,10 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Geschwisterkurs „Hurra, ein Baby kommt!“ (ab 2,5 Jahre)",
-     "summary": "Spielerische Vorbereitung großer Geschwisterkinder auf ein Baby: Wickeln und Füttern üben, basteln, Geschwisterdiplom. Bitte eine Puppe oder ein Kuscheltier mitbringen.",
+     "title": "Geschwisterkurs „Hurra, ein Baby kommt!“ (Kinder ab 2,5 J.)",
+     "summary": "Vorbereitung großer Geschwister auf das Baby: Gespräch, Üben von Wickeln und Füttern an der Puppe, Basteln. Einmaltermin am Samstag 10:30–11:30 Uhr; bitte Puppe oder Kuscheltier mitbringen. BuT-Gutscheine möglich.",
      "topics": [
-      "elterntreff",
-      "kreativ"
+      "beratung"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -3083,7 +3155,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -3098,11 +3170,10 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Waldracker Di 16:45, Apr.–Mai 2027 (Kinder 2,5–6 Jahre)",
-     "summary": "Naturerlebnis im Wald mit Bauen, Waldbeobachtung und Kreativspiel. Treffpunkt ist der Parkplatz beim Spielplatz an der Schiestlstraße in Kraftshof.",
+     "title": "Komm wir spielen im Wald, Di 15:30 Uhr (Apr./Mai 2027)",
+     "summary": "Waldgruppe für Familien mit Kindern von 2,5 bis 6 Jahren, Treffpunkt auf dem Parkplatz an der Schiestlstraße in Kraftshof. Fünf Termine dienstags 15:30–16:30 Uhr; Anmeldung für den ganzen Kurs, BuT-Gutscheine möglich.",
      "topics": [
-      "waldgruppe",
-      "eltern-kind-gruppe"
+      "waldgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -3117,57 +3188,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-04-06T16:45",
-        "end": "2027-04-06T17:45"
-       },
-       {
-        "start": "2027-04-13T16:45",
-        "end": "2027-04-13T17:45"
-       },
-       {
-        "start": "2027-04-20T16:45",
-        "end": "2027-04-20T17:45"
-       },
-       {
-        "start": "2027-04-27T16:45",
-        "end": "2027-04-27T17:45"
-       },
-       {
-        "start": "2027-05-04T16:45",
-        "end": "2027-05-04T17:45"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg-waldracker",
-     "title": "Waldracker Di 15:30, Apr.–Mai 2027 (Kinder 2,5–6 Jahre)",
-     "summary": "Naturerlebnis im Wald mit Bauen, Waldbeobachtung und Kreativspiel. Treffpunkt ist der Parkplatz beim Spielplatz an der Schiestlstraße in Kraftshof.",
-     "topics": [
-      "waldgruppe",
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "58,00 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 30,
-      "maxMonths": 72
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -3198,11 +3219,10 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Waldracker Di 16:45, Juni 2027 (Kinder 2,5–6 Jahre)",
-     "summary": "Naturerlebnis im Wald mit Bauen, Waldbeobachtung und Kreativspiel. Treffpunkt ist der Parkplatz beim Spielplatz an der Schiestlstraße in Kraftshof.",
+     "title": "Komm wir spielen im Wald, Di 16:45 Uhr (Apr./Mai 2027)",
+     "summary": "Waldgruppe für Familien mit Kindern von 2,5 bis 6 Jahren, Treffpunkt auf dem Parkplatz an der Schiestlstraße in Kraftshof. Fünf Termine dienstags 16:45–17:45 Uhr; Anmeldung für den ganzen Kurs, BuT-Gutscheine möglich.",
      "topics": [
-      "waldgruppe",
-      "eltern-kind-gruppe"
+      "waldgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -3217,30 +3237,30 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-06-01T16:45",
-        "end": "2027-06-01T17:45"
+        "start": "2027-04-06T16:45",
+        "end": "2027-04-06T17:45"
        },
        {
-        "start": "2027-06-08T16:45",
-        "end": "2027-06-08T17:45"
+        "start": "2027-04-13T16:45",
+        "end": "2027-04-13T17:45"
        },
        {
-        "start": "2027-06-15T16:45",
-        "end": "2027-06-15T17:45"
+        "start": "2027-04-20T16:45",
+        "end": "2027-04-20T17:45"
        },
        {
-        "start": "2027-06-22T16:45",
-        "end": "2027-06-22T17:45"
+        "start": "2027-04-27T16:45",
+        "end": "2027-04-27T17:45"
        },
        {
-        "start": "2027-06-29T16:45",
-        "end": "2027-06-29T17:45"
+        "start": "2027-05-04T16:45",
+        "end": "2027-05-04T17:45"
        }
       ]
      }
@@ -3248,11 +3268,10 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg-waldracker",
-     "title": "Waldracker Di 15:30, Juni 2027 (Kinder 2,5–6 Jahre)",
-     "summary": "Naturerlebnis im Wald mit Bauen, Waldbeobachtung und Kreativspiel. Treffpunkt ist der Parkplatz beim Spielplatz an der Schiestlstraße in Kraftshof.",
+     "title": "Komm wir spielen im Wald, Di 15:30 Uhr (Juni 2027)",
+     "summary": "Waldgruppe für Familien mit Kindern von 2,5 bis 6 Jahren, Treffpunkt auf dem Parkplatz an der Schiestlstraße in Kraftshof. Fünf Termine dienstags 15:30–16:30 Uhr; Anmeldung für den ganzen Kurs, BuT-Gutscheine möglich.",
      "topics": [
-      "waldgruppe",
-      "eltern-kind-gruppe"
+      "waldgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -3267,7 +3286,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -3297,44 +3316,59 @@
     },
     {
      "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Die pädagogische Idee: Angst – Kinder bei Ängsten unterstützen",
-     "summary": "Impuls zu kindlichen Ängsten und wie Eltern ihr Kind begleiten können, mit Austausch unter Eltern und Input aus der Erziehungsberatung. Teil des Offenen Treffs FamilienOase.",
+     "venueId": "fbs-nuernberg-waldracker",
+     "title": "Komm wir spielen im Wald, Di 16:45 Uhr (Juni 2027)",
+     "summary": "Waldgruppe für Familien mit Kindern von 2,5 bis 6 Jahren, Treffpunkt auf dem Parkplatz an der Schiestlstraße in Kraftshof. Fünf Termine dienstags 16:45–17:45 Uhr; Anmeldung für den ganzen Kurs, BuT-Gutscheine möglich.",
      "topics": [
-      "beratung",
-      "elterntreff"
+      "waldgruppe"
      ],
-     "format": "einmalig",
+     "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "3,00 € pro Kind (vor Ort)",
+     "price": "58,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/",
-     "category": "babykurse",
+     "category": "bewegung",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 48
+      "minMonths": 30,
+      "maxMonths": 72
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Ampel: Anmelden (frei)"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-04-28T16:00",
-        "end": "2027-04-28T17:00"
+        "start": "2027-06-01T16:45",
+        "end": "2027-06-01T17:45"
+       },
+       {
+        "start": "2027-06-08T16:45",
+        "end": "2027-06-08T17:45"
+       },
+       {
+        "start": "2027-06-15T16:45",
+        "end": "2027-06-15T17:45"
+       },
+       {
+        "start": "2027-06-22T16:45",
+        "end": "2027-06-22T17:45"
+       },
+       {
+        "start": "2027-06-29T16:45",
+        "end": "2027-06-29T17:45"
        }
       ]
      }
     }
    ],
-   "inputHash": "6666123265a9509c6f24b54b7ab8438718d35d95e68296951a69d634968e88d3",
+   "inputHash": "5ad24f01b055649eb6aaaf0ceca564ee0df95f13feb7c6c851aa86339b7b0918",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
   },
   "seite:https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/": {
@@ -3342,8 +3376,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "MilchZeit – offener Treff für Schwangere und Eltern mit Baby",
-     "summary": "Offener Treff mit Stillbegleiterin zu Stillen, Abpumpen, Zufüttern und Flasche, dazu Austausch unter Familien. Keine Anmeldung nötig, Unkostenbeitrag 3 € vor Ort.",
+     "title": "MilchZeit – Offener Treff rund ums Stillen (Mittwoch)",
+     "summary": "Offener Treff für Schwangere und Eltern mit Baby rund um Stillen, Abpumpen und Zufüttern, geleitet von einer Stillbegleiterin. Keine Anmeldung nötig; 3 € Unkostenbeitrag vor Ort.",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -3351,13 +3385,13 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "3 € Unkostenbeitrag vor Ort (Kursgebühr 0,00 €)",
+     "price": "3 € Unkostenbeitrag vor Ort",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig, Unkostenbeitrag 3 € vor Ort"
      },
      "schedule": {
       "kind": "dates",
@@ -3396,25 +3430,25 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe Di (Babys geb. Juni–Aug. 2026)",
-     "summary": "Bewegungsanregungen für Babys im 1. Lebensjahr und Austausch für Eltern. Der Kurs läuft bereits; ein Einstieg ist nur bei freien Plätzen möglich, die Gebühr wird dann anteilig berechnet.",
+     "title": "PEKiP-Gruppe Di. (Babys geb. Juni–Aug. 2026)",
+     "summary": "PEKiP-Gruppe mit Bewegungsanregungen für Babys im ersten Lebensjahr und Austausch unter den Eltern. Der Kurs ist belegt, Anmeldung nur auf die Warteliste. Einstieg in den laufenden Kurs ist möglich, sofern Plätze frei sind.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "116,00 € Kursgebühr (zzgl. 2 € Materialgeld bei Bedarf)",
+     "price": "116 € (8 Termine) zzgl. ggf. 2 € Materialgeld",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 1,
+      "maxMonths": 4
      },
      "availability": {
       "status": "warteliste",
-      "note": "Kurs belegt, Anmeldung auf Warteliste möglich"
+      "note": "Kurs belegt – Anmeldung auf Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -3457,21 +3491,21 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe Mo (Babys geb. April–Juni 2026)",
-     "summary": "Bewegungsanregungen im warmen Raum und Austausch für Eltern mit Babys im 1. Lebensjahr. Der Kurs läuft bereits; ein Einstieg ist möglich, die Gebühr wird dann anteilig berechnet.",
+     "title": "PEKiP-Gruppe Mo. (Babys geb. Apr.–Juni 2026)",
+     "summary": "PEKiP für Babys im ersten Lebensjahr mit Bewegungsanregungen im warm beheizten Raum und Austausch der Eltern. Noch wenige Plätze; Einstieg in den laufenden Kurs möglich, die Gebühr wird anteilig berechnet.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "101,00 € Kursgebühr (zzgl. 2 € Materialgeld bei Bedarf)",
+     "price": "101 € (7 Termine) zzgl. ggf. 2 € Materialgeld",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 4,
+      "maxMonths": 7
      },
      "availability": {
       "status": "wenige",
@@ -3514,61 +3548,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP-Gruppe Fr (Babys geb. Juli–Sept. 2026)",
-     "summary": "Bewegungsanregungen für Babys im 1. Lebensjahr im warmen Raum und Austausch für Eltern. Der Kurs startet im November und läuft bis Mitte Dezember.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "87,00 € Kursgebühr (zzgl. 2 € Materialgeld bei Bedarf)",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "wenige",
-      "note": "Restplätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-13T11:30",
-        "end": "2026-11-13T13:00"
-       },
-       {
-        "start": "2026-11-20T11:30",
-        "end": "2026-11-20T13:00"
-       },
-       {
-        "start": "2026-11-27T11:30",
-        "end": "2026-11-27T13:00"
-       },
-       {
-        "start": "2026-12-04T11:30",
-        "end": "2026-12-04T13:00"
-       },
-       {
-        "start": "2026-12-11T11:30",
-        "end": "2026-12-11T13:00"
-       },
-       {
-        "start": "2026-12-18T11:30",
-        "end": "2026-12-18T13:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "MAWIBA Baby – Tanzen für Mama & Baby in der Trage (Mi)",
-     "summary": "Tanz- und Beckenbodenchoreografien für Mütter, das Baby kuschelt in der Tragehilfe mit. Vorkenntnisse nicht nötig; eigene Tragehilfe mitbringen, gynäkologischer Check ist Voraussetzung.",
+     "title": "MAWIBA Baby – Tanzen mit Baby in der Tragehilfe",
+     "summary": "Tanz- und Bewegungskurs für Mütter mit Baby in der Tragehilfe, mit beckenbodenaktivierenden Choreografien; Vorkenntnisse sind nicht nötig. Tragehilfe mitbringen; Voraussetzung ist ein gynäkologischer Check ab 6 Wochen nach der Geburt.",
      "topics": [
       "tanz",
       "bewegung"
@@ -3576,7 +3557,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "89,00 € Kursgebühr",
+     "price": "89 € (5 Termine)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "bewegung",
@@ -3613,8 +3594,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "EntdeckerZeit – Eltern-Kind-Gruppe für Kinder bis 2 Jahre (Do)",
-     "summary": "Gemeinsam Bewegungslandschaften, Materialien und Sinneserfahrungen erkunden, dazu Impulse und Austausch für Eltern. Der Kurs läuft; ein Einstieg ist möglich, die Gebühr wird dann anteilig berechnet.",
+     "title": "EntdeckerZeit – Eltern-Kind-Gruppe bis 2 Jahre",
+     "summary": "Eltern-Kind-Gruppe für Kinder bis 2 Jahre mit Bewegungslandschaften, Sinneserfahrungen und freiem Spiel, dazu Impulse zu Entwicklung und Austausch mit anderen Eltern. Einstieg in den laufenden Kurs möglich, die Gebühr wird anteilig berechnet.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
@@ -3622,7 +3603,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64,00 € Kursgebühr",
+     "price": "64 € (6 Termine)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "krabbel-spielgruppen",
@@ -3667,8 +3648,61 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "BauchBeutelPo – Fitness mit Baby (SuperMamaFitness, Mo)",
-     "summary": "Fitness und Pilates nach der Rückbildung, das Baby spielt in der Mitte oder liegt in der Tragehilfe. Präventionskurs, die Krankenkassen beteiligen sich. Der Kurs ist aktuell belegt, eine Warteliste ist möglich.",
+     "title": "PEKiP-Gruppe Fr. (Babys geb. Juli–Sept. 2026)",
+     "summary": "PEKiP für Babys im ersten Lebensjahr mit Bewegungsanregungen im warm beheizten Raum und Austausch der Eltern. Noch wenige Plätze frei. Wickelunterlage, Handtuch und leichte Kleidung mitbringen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "87 € (6 Termine) zzgl. ggf. 2 € Materialgeld",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Restplätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-13T11:30",
+        "end": "2026-11-13T13:00"
+       },
+       {
+        "start": "2026-11-20T11:30",
+        "end": "2026-11-20T13:00"
+       },
+       {
+        "start": "2026-11-27T11:30",
+        "end": "2026-11-27T13:00"
+       },
+       {
+        "start": "2026-12-04T11:30",
+        "end": "2026-12-04T13:00"
+       },
+       {
+        "start": "2026-12-11T11:30",
+        "end": "2026-12-11T13:00"
+       },
+       {
+        "start": "2026-12-18T11:30",
+        "end": "2026-12-18T13:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "BauchBeutelPo – Fitness mit dem Baby (Montag)",
+     "summary": "Fitness und Pilates nach der Rückbildung; das Baby spielt in der Mitte mit anderen Kindern oder ist in der Tragehilfe dabei. Präventionskurs, viele Krankenkassen erstatten einen Großteil der Gebühr. Aktuell nur Warteliste.",
      "topics": [
       "fitness-mit-baby",
       "bewegung"
@@ -3676,13 +3710,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "89,00 € Kursgebühr",
+     "price": "89 € (8 Termine)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "bewegung",
      "availability": {
       "status": "warteliste",
-      "note": "Kurs belegt, Anmeldung auf Warteliste möglich"
+      "note": "Kurs belegt – Anmeldung auf Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -3725,18 +3759,22 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Geschwisterkurs – Hurra, ein Baby kommt! (Kinder ab 2,5 Jahren)",
-     "summary": "Spielerische Vorbereitung für Geschwisterkinder ab 2,5 Jahren: Üben mit Puppe, Wickeln und Füttern, Basteln. Einmaliger Termin am 09.01.2027; bitte Puppe oder Kuscheltier mitbringen.",
+     "title": "Geschwisterkurs – Hurra, ein Baby kommt! (ab 2,5 Jahre)",
+     "summary": "Spielerischer Kurs für Geschwisterkinder ab 2,5 Jahren zur Vorbereitung auf das kommende Baby: Üben mit Puppe oder Kuscheltier, Wickeln und Füttern, Basteln. Puppe oder Kuscheltier mitbringen.",
      "topics": [
       "kreativ"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "19,00 € Kursgebühr",
+     "price": "19 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "buehne",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "wenige",
       "note": "Restplätze frei"
@@ -3754,140 +3792,21 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung für Babys (6–12 Monate, Mo)",
-     "summary": "Gemeinsames Singen, Fingerspiele, Tanz und Musizieren mit Klanghölzern, Rasseln und Trommeln für Babys mit ihren Eltern. Sechs Termine ab 11.01.2027.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "64,00 € Kursgebühr",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "category": "musik",
-     "age": {
-      "minMonths": 6,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-11T14:30",
-        "end": "2027-01-11T15:15"
-       },
-       {
-        "start": "2027-01-18T14:30",
-        "end": "2027-01-18T15:15"
-       },
-       {
-        "start": "2027-01-25T14:30",
-        "end": "2027-01-25T15:15"
-       },
-       {
-        "start": "2027-02-01T14:30",
-        "end": "2027-02-01T15:15"
-       },
-       {
-        "start": "2027-02-15T14:30",
-        "end": "2027-02-15T15:15"
-       },
-       {
-        "start": "2027-02-22T14:30",
-        "end": "2027-02-22T15:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "PEKiP Mo 9:30 Uhr (Babys geb. Sept.–Nov. 2026)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im 1. Lebensjahr sowie Austausch für Eltern; die Kinder spielen unbekleidet im warm beheizten Raum. 9 Termine, Materialgeld 2 € im Kurs. Wickelunterlage und Handtuch mitbringen.",
+     "title": "PEKiP-Gruppe Mo. (Babys geb. Mai–Juli 2026)",
+     "summary": "PEKiP für Babys im ersten Lebensjahr mit Bewegungsanregungen und Elternaustausch im warmen Raum. Noch wenige Plätze; Einstieg in den laufenden Kurs möglich, die Gebühr wird anteilig berechnet.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "130,50 €",
+     "price": "130,50 € (9 Termine) zzgl. ggf. 2 € Materialgeld",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-11T09:30",
-        "end": "2027-01-11T11:00"
-       },
-       {
-        "start": "2027-01-18T09:30",
-        "end": "2027-01-18T11:00"
-       },
-       {
-        "start": "2027-01-25T09:30",
-        "end": "2027-01-25T11:00"
-       },
-       {
-        "start": "2027-02-01T09:30",
-        "end": "2027-02-01T11:00"
-       },
-       {
-        "start": "2027-02-15T09:30",
-        "end": "2027-02-15T11:00"
-       },
-       {
-        "start": "2027-02-22T09:30",
-        "end": "2027-02-22T11:00"
-       },
-       {
-        "start": "2027-03-01T09:30",
-        "end": "2027-03-01T11:00"
-       },
-       {
-        "start": "2027-03-08T09:30",
-        "end": "2027-03-08T11:00"
-       },
-       {
-        "start": "2027-03-15T09:30",
-        "end": "2027-03-15T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "PEKiP Mo 11:30 Uhr (Babys geb. Mai–Juli 2026)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im 1. Lebensjahr sowie Austausch für Eltern; die Kinder spielen unbekleidet im warm beheizten Raum. 9 Termine, Materialgeld 2 € im Kurs. Wickelunterlage und Handtuch mitbringen.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "130,50 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 5,
+      "maxMonths": 8
      },
      "availability": {
       "status": "wenige",
@@ -3938,21 +3857,138 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP Di 9:00 Uhr (Babys geb. Juni–Aug. 2026)",
-     "summary": "PEKiP-Gruppe für Babys im 1. Lebensjahr mit Bewegungsanregungen und Elternaustausch. Einstieg in den laufenden Kurs ist möglich, solange Plätze frei sind; die Gebühr wird dann anteilig berechnet.",
+     "title": "Musikalische Früherziehung für Babys (6–12 Monate, Mo 14:30)",
+     "summary": "Gemeinsames Singen, Sprechverse, Fingerspiele und Bewegung zur Musik, bei dem die Eltern aktiv mitmachen. Sechs Termine von Januar bis Februar 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 64,00 € (BuT-Gutscheine möglich)",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "category": "musik",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T14:30",
+        "end": "2027-01-11T15:15"
+       },
+       {
+        "start": "2027-01-18T14:30",
+        "end": "2027-01-18T15:15"
+       },
+       {
+        "start": "2027-01-25T14:30",
+        "end": "2027-01-25T15:15"
+       },
+       {
+        "start": "2027-02-01T14:30",
+        "end": "2027-02-01T15:15"
+       },
+       {
+        "start": "2027-02-15T14:30",
+        "end": "2027-02-15T15:15"
+       },
+       {
+        "start": "2027-02-22T14:30",
+        "end": "2027-02-22T15:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "PEKiP Mo 9:30 (Babys geb. Sept.–Nov. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch für Eltern. Die Babys bewegen sich unbekleidet im warm beheizten Raum; Wickelunterlage und Handtuch mitbringen.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "116,00 €",
+     "price": "Kursgebühr 130,50 € (zzgl. 2,00 € Materialgeld bei Bedarf)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T09:30",
+        "end": "2027-01-11T11:00"
+       },
+       {
+        "start": "2027-01-18T09:30",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-01-25T09:30",
+        "end": "2027-01-25T11:00"
+       },
+       {
+        "start": "2027-02-01T09:30",
+        "end": "2027-02-01T11:00"
+       },
+       {
+        "start": "2027-02-15T09:30",
+        "end": "2027-02-15T11:00"
+       },
+       {
+        "start": "2027-02-22T09:30",
+        "end": "2027-02-22T11:00"
+       },
+       {
+        "start": "2027-03-01T09:30",
+        "end": "2027-03-01T11:00"
+       },
+       {
+        "start": "2027-03-08T09:30",
+        "end": "2027-03-08T11:00"
+       },
+       {
+        "start": "2027-03-15T09:30",
+        "end": "2027-03-15T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "PEKiP Di 9:00 (Babys geb. Juni–Aug. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch für Eltern. Die Babys bewegen sich unbekleidet im warm beheizten Raum. Einstieg in den laufenden Kurs ist möglich, solange Plätze frei sind; die Gebühr wird dann anteilig berechnet.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 116,00 € (zzgl. 2,00 € Materialgeld bei Bedarf)",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 7
      },
      "availability": {
       "status": "wenige",
@@ -3999,21 +4035,21 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP Di 11:00 Uhr (Babys geb. Jan.–Apr. 2026)",
-     "summary": "PEKiP-Gruppe für Babys im 1. Lebensjahr mit Bewegungsanregungen und Elternaustausch. Bei anderem Babyalter fragt man laut Anbieter gerne nach; 8 Termine.",
+     "title": "PEKiP Di 11:00 (Babys geb. Jan.–Apr. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch für Eltern. Die Babys bewegen sich unbekleidet im warm beheizten Raum. Bei einem anderen Babyalter lohnt sich eine Nachfrage beim Anbieter.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "116,00 €",
+     "price": "Kursgebühr 116,00 € (zzgl. 2,00 € Materialgeld bei Bedarf)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 8,
+      "maxMonths": 11
      },
      "availability": {
       "status": "wenige",
@@ -4060,138 +4096,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PEKiP Fr 11:30 Uhr (Babys geb. Juli–Sept. 2026)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im 1. Lebensjahr sowie Austausch für Eltern; die Kinder spielen unbekleidet im warm beheizten Raum. 9 Termine, Materialgeld 2 € im Kurs. Wickelunterlage und Handtuch mitbringen.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "130,50 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-15T11:30",
-        "end": "2027-01-15T13:00"
-       },
-       {
-        "start": "2027-01-22T11:30",
-        "end": "2027-01-22T13:00"
-       },
-       {
-        "start": "2027-01-29T11:30",
-        "end": "2027-01-29T13:00"
-       },
-       {
-        "start": "2027-02-05T11:30",
-        "end": "2027-02-05T13:00"
-       },
-       {
-        "start": "2027-02-19T11:30",
-        "end": "2027-02-19T13:00"
-       },
-       {
-        "start": "2027-02-26T11:30",
-        "end": "2027-02-26T13:00"
-       },
-       {
-        "start": "2027-03-05T11:30",
-        "end": "2027-03-05T13:00"
-       },
-       {
-        "start": "2027-03-12T11:30",
-        "end": "2027-03-12T13:00"
-       },
-       {
-        "start": "2027-03-19T11:30",
-        "end": "2027-03-19T13:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "PEKiP Fr 9:30 Uhr (Babys geb. Aug.–Okt. 2026)",
-     "summary": "Bewegungs- und Spielanregungen für Babys im 1. Lebensjahr sowie Austausch für Eltern; die Kinder spielen unbekleidet im warm beheizten Raum. 9 Termine, Materialgeld 2 € im Kurs. Wickelunterlage und Handtuch mitbringen.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "130,50 €",
-     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-15T09:30",
-        "end": "2027-01-15T11:00"
-       },
-       {
-        "start": "2027-01-22T09:30",
-        "end": "2027-01-22T11:00"
-       },
-       {
-        "start": "2027-01-29T09:30",
-        "end": "2027-01-29T11:00"
-       },
-       {
-        "start": "2027-02-05T09:30",
-        "end": "2027-02-05T11:00"
-       },
-       {
-        "start": "2027-02-19T09:30",
-        "end": "2027-02-19T11:00"
-       },
-       {
-        "start": "2027-02-26T09:30",
-        "end": "2027-02-26T11:00"
-       },
-       {
-        "start": "2027-03-05T09:30",
-        "end": "2027-03-05T11:00"
-       },
-       {
-        "start": "2027-03-12T09:30",
-        "end": "2027-03-12T11:00"
-       },
-       {
-        "start": "2027-03-19T09:30",
-        "end": "2027-03-19T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "MilchZeit – offener Stillcafé-Treff für Eltern mit Baby",
-     "summary": "Offener Treff rund um Stillen, Abpumpen und Flaschennahrung, geleitet von einer Stillbegleiterin; Schwangere und Eltern mit Baby sind willkommen. Keine Anmeldung nötig, 3 € Unkostenbeitrag vor Ort.",
+     "title": "MilchZeit – offener Treff für Schwangere und Eltern mit Baby (Mi 9:00)",
+     "summary": "Offener Stillcafé-Treff zu Stillen, Abpumpen, Flasche und Beikost, geleitet von einer BFB-Stillbegleiterin. Keine Anmeldung nötig; der Unkostenbeitrag wird vor Ort bezahlt.",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -4205,7 +4111,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "dates",
@@ -4236,11 +4142,11 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Krabbelkäfer – offener Eltern-Kind-Treff mittwochs",
-     "summary": "Offener Treff mit Familienbegleiterin für Austausch, Spielmöglichkeiten für die Kleinen und gelegentliche Impulse zu Schlaf, Beikost und Entwicklung. Einstieg jederzeit, keine Anmeldung nötig, kostenlos.",
+     "title": "Krabbelkäfer – offener Eltern-Kind-Treff (Mi 10:00)",
+     "summary": "Offener Treff für Eltern mit Baby und Kleinkind mit Austausch und kurzen Impulsen, etwa zu Schlaf, Beikost und Entwicklung. Geleitet von einer BFB-Familienbegleiterin; Spielsachen und Wickelmöglichkeit sind vorhanden.",
      "topics": [
-      "elterntreff",
-      "krabbelgruppe"
+      "krabbelgruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -4251,7 +4157,7 @@
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "dates",
@@ -4310,8 +4216,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA)",
-     "summary": "Tanzen und beckenbodenaktivierende Choreografien für Mütter, das Baby liegt dabei in einer Tragehilfe. Voraussetzung ist ein gynäkologischer Check frühestens 6 Wochen nach der Geburt und eine geeignete Tragehilfe. 4 Termine.",
+     "title": "Tanzen für Mama & Baby in der Trage (MAWIBA Baby, Mi 9:30)",
+     "summary": "Mütter tanzen mit ihrem Baby in einer Tragehilfe; dabei werden Beckenbodenübungen in Choreografien eingebaut. Voraussetzung ist ein positiver gynäkologischer Check (frühestens 6 Wochen nach der Geburt) und eine geeignete Tragehilfe.",
      "topics": [
       "tanz",
       "fitness-mit-baby"
@@ -4319,13 +4225,12 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "60,00 €",
+     "price": "Kursgebühr 60,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "bewegung",
      "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4352,22 +4257,148 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Mama Flow – Yoga mit Baby",
-     "summary": "Sanfte Yogaübungen für Mütter nach der Geburt, das Baby wird spielerisch einbezogen; Stillen und Wickeln sind jederzeit möglich. Ergänzung zur Rückbildung, keine Vorkenntnisse nötig. Decke fürs Baby mitbringen.",
+     "title": "PEKiP Fr 11:30 (Babys geb. Juli–Sept. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch für Eltern. Die Babys bewegen sich unbekleidet im warm beheizten Raum; Wickelunterlage und Handtuch mitbringen.",
      "topics": [
-      "yoga-mit-baby",
-      "rueckbildung"
+      "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64,00 €",
+     "price": "Kursgebühr 130,50 € (zzgl. 2,00 € Materialgeld bei Bedarf)",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T11:30",
+        "end": "2027-01-15T13:00"
+       },
+       {
+        "start": "2027-01-22T11:30",
+        "end": "2027-01-22T13:00"
+       },
+       {
+        "start": "2027-01-29T11:30",
+        "end": "2027-01-29T13:00"
+       },
+       {
+        "start": "2027-02-05T11:30",
+        "end": "2027-02-05T13:00"
+       },
+       {
+        "start": "2027-02-19T11:30",
+        "end": "2027-02-19T13:00"
+       },
+       {
+        "start": "2027-02-26T11:30",
+        "end": "2027-02-26T13:00"
+       },
+       {
+        "start": "2027-03-05T11:30",
+        "end": "2027-03-05T13:00"
+       },
+       {
+        "start": "2027-03-12T11:30",
+        "end": "2027-03-12T13:00"
+       },
+       {
+        "start": "2027-03-19T11:30",
+        "end": "2027-03-19T13:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "PEKiP Fr 9:30 (Babys geb. Aug.–Okt. 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch für Eltern. Die Babys bewegen sich unbekleidet im warm beheizten Raum; Wickelunterlage und Handtuch mitbringen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 130,50 € (zzgl. 2,00 € Materialgeld bei Bedarf)",
+     "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T09:30",
+        "end": "2027-01-15T11:00"
+       },
+       {
+        "start": "2027-01-22T09:30",
+        "end": "2027-01-22T11:00"
+       },
+       {
+        "start": "2027-01-29T09:30",
+        "end": "2027-01-29T11:00"
+       },
+       {
+        "start": "2027-02-05T09:30",
+        "end": "2027-02-05T11:00"
+       },
+       {
+        "start": "2027-02-19T09:30",
+        "end": "2027-02-19T11:00"
+       },
+       {
+        "start": "2027-02-26T09:30",
+        "end": "2027-02-26T11:00"
+       },
+       {
+        "start": "2027-03-05T09:30",
+        "end": "2027-03-05T11:00"
+       },
+       {
+        "start": "2027-03-12T09:30",
+        "end": "2027-03-12T11:00"
+       },
+       {
+        "start": "2027-03-19T09:30",
+        "end": "2027-03-19T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Mama Flow – Yoga mit Baby (Fr 9:30)",
+     "summary": "Sanfte Yogaübungen für Mütter, bei denen das Baby einbezogen wird; Stillen, Füttern und Wickeln sind jederzeit möglich. Als Ergänzung zur Rückbildung geeignet, Vorkenntnisse sind nicht nötig.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kursgebühr 64,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "bewegung",
      "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4402,15 +4433,15 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Babymassage (Babys ca. 6 Wochen bis 5 Monate)",
-     "summary": "Kurs für Eltern mit Babys ab etwa 6 Wochen bis 5 Monate: Massage und Austausch über Stillen, Schlafen und Beikost. Handtuch als Unterlage mitbringen; BuT-Gutscheine werden verrechnet. 4 Termine.",
+     "title": "Babymassage für Babys von 6 Wochen bis 5 Monaten (Mi 9:00)",
+     "summary": "Eltern lernen, ihr Baby zu massieren, und stärken so die Bindung; Väter und Mütter sind willkommen. Zu Beginn ist Zeit für Austausch über Stillen, Schlafen und Beikost. Ein Handtuch als Unterlage mitbringen; BuT-Gutscheine werden verrechnet.",
      "topics": [
       "babymassage"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "48,00 €",
+     "price": "Kursgebühr 48,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
@@ -4419,8 +4450,7 @@
       "maxMonths": 5
      },
      "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4446,16 +4476,16 @@
     },
     {
      "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "FenKid – Babys von 5 bis 12 Monaten",
-     "summary": "Bedürfnisorientierter Babykurs: Babys bewegen und entdecken in eigenem Tempo, Eltern tauschen sich zu wechselnden Alltagsthemen aus. Ort: Gemeindehaus Thomaskirche Großreuth. BuT-Gutscheine können verrechnet werden.",
+     "venueId": "fbs-nuernberg-gemeindehaus-thomaskirche",
+     "title": "FenKid® für Babys von 5 bis 12 Monaten (Donnerstag)",
+     "summary": "Bedürfnisorientierter Kurs für Eltern mit Babys: Spielen und Entdecken im eigenen Tempo, dazu ein Thema pro Stunde und Austausch. 8 Termine donnerstags vom 21.01. bis 18.03.2027. BuT-Gutscheine können verrechnet werden.",
      "topics": [
       "fenkid"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "125 € (Kursgebühr)",
+     "price": "125,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "babykurse",
@@ -4465,7 +4495,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Anmelden (Frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -4509,7 +4539,7 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "Tanzen für Mama & Baby in der Trage (MAWIBA® Baby)",
-     "summary": "Tanzkurs für Mütter mit Baby in der Tragehilfe, stärkt Bindung und Beckenboden; Vorkenntnisse nicht nötig. Voraussetzung: gynäkologischer Check (frühestens 6 Wochen nach der Geburt) und geeignete Tragehilfe. Stillen ist jederzeit möglich.",
+     "summary": "Mütter tanzen gemeinsam, das Baby liegt in einer Tragehilfe am Körper; Vorkenntnisse sind nicht nötig. Teilnahme ab etwa 6 Wochen nach der Geburt mit positivem gynäkologischem Check, eine geeignete Tragehilfe mitbringen. 5 Termine mittwochs vom 17.02. bis 17.03.2027.",
      "topics": [
       "tanz",
       "fitness-mit-baby"
@@ -4517,13 +4547,13 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "75 € (Kursgebühr)",
+     "price": "75,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "bewegung",
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Anmelden (Frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -4554,8 +4584,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Musikalische Früherziehung für Babys (6–12 Monate)",
-     "summary": "Gemeinsames Singen, Sprechen, Fingerspiele und Tanz für Babys mit 6–12 Monaten; Eltern machen aktiv mit. Kursraum Zimmer 10 in der Südlichen Fürther Straße. BuT-Gutscheine können verrechnet werden.",
+     "title": "Musikalische Früherziehung für Babys (6–12 Monate, montags)",
+     "summary": "Musikkurs für Eltern mit Babys von 6 bis 12 Monaten: gemeinsames Singen, Fingerspiele, Tanz und freie Bewegung zur Musik, Eltern machen aktiv mit. 6 Termine montags von März bis April 2027.",
      "topics": [
       "musik",
       "singen"
@@ -4563,7 +4593,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "64 € (Kursgebühr)",
+     "price": "64,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "category": "musik",
@@ -4573,7 +4603,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Anmelden (Frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -4609,24 +4639,25 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "Geschwisterkurs „Hurra, ein Baby kommt!“ (Kinder ab 2,5 Jahren)",
-     "summary": "Spielerische Vorbereitung großer Geschwisterkinder auf das Baby: Üben mit Puppe oder Kuscheltier, Wickeln und Füttern, Basteln, Abschluss mit Geschwisterdiplom. Bitte Puppe oder Kuscheltier mitbringen.",
+     "summary": "Vorbereitungskurs auf ein Geschwisterkind für Familien mit Kindern ab 2,5 Jahren: Spiel mit Puppe, Wickeln und Füttern üben, Basteln. Einmaliger Termin am 20.03.2027; bitte eine Puppe oder ein Kuscheltier mitbringen.",
      "topics": [
+      "beratung",
       "kreativ"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "19 € (Kursgebühr)",
+     "price": "19,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/",
-     "category": "buehne",
+     "category": "babykurse",
      "age": {
       "minMonths": 30,
       "maxMonths": 36
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (frei)"
+      "note": "Anmelden (Frei)"
      },
      "schedule": {
       "kind": "dates",
@@ -4639,11 +4670,11 @@
      }
     }
    ],
-   "inputHash": "ab4aaad2bbf011ac7bd44d36ba8c23b6e4bc113f9180076e1da5505a1d5f0a1d",
+   "inputHash": "075b92f173693cc2d5f5e6aee801bf5a7016ad5679b3ced23fcb13134ce0fcf6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "118d30994ee833377924dab6023add70db17c8a2ba0369799fd75596689957bf"
   },
   "seite:https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/": {
@@ -4652,26 +4683,25 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "Adventszeit für Familien (Kinder 2–6 Jahre)",
-     "summary": "Familienvormittag mit einer Kamishibai-Geschichte, einer kleinen Weihnachtsbastelei, Punsch und Keksen. Derzeit nur über die Warteliste anmeldbar.",
+     "summary": "Adventsvormittag mit Kindern ab 2 Jahren und Begleitperson: Geschichte per Kamishibai, danach gemeinsames Basteln, zum Abschluss Punsch und Kekse.",
      "topics": [
-      "elterntreff",
       "kreativ",
       "vorlesen"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "15,00 €",
+     "price": "Kursgebühr 15,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
-     "category": "treffs-cafes",
+     "category": "buehne",
      "age": {
       "minMonths": 24,
       "maxMonths": 72
      },
      "availability": {
       "status": "warteliste",
-      "note": "Kurs belegt – Anmeldung auf Warteliste"
+      "note": "Veranstaltung belegt – Anmeldung auf Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -4687,7 +4717,7 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "PapaZeit Spezial: Weihnachtswerkstatt (Kinder ab 2 Jahren)",
-     "summary": "Weihnachtliches Basteln an mehreren Stationen für Väter mit Kindern ab 2 Jahren; Dekorationen und kleine Geschenke gehen mit nach Hause. Kleidung mitbringen, die Farbe verträgt.",
+     "summary": "Väter basteln mit ihren Kindern ab 2 Jahren an mehreren Stationen weihnachtliche Dekorationen und kleine Geschenke zum Mitnehmen. Kleidung, die Farbe verträgt, mitbringen.",
      "topics": [
       "kreativ",
       "vaeter"
@@ -4695,7 +4725,7 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "15,00 €",
+     "price": "Kursgebühr 15,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "category": "buehne",
@@ -4704,8 +4734,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmelden (Frei)"
+      "status": "wenige",
+      "note": "Restplätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4721,14 +4751,14 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "Weihnachtswerkstatt für Familien (ab 2 Jahren)",
-     "summary": "Gemeinsames Basteln und Gestalten an Mitmachstationen für Kinder ab 2 Jahren mit einer Begleitperson. Weihnachtsdekorationen und kleine Geschenke zum Mitnehmen; Kleidung mitbringen, die Farbe verträgt.",
+     "summary": "Gemeinsames Basteln und Gestalten an Mitmachstationen für Kinder ab 2 Jahren mit einer Begleitperson; die Werke dürfen mit nach Hause.",
      "topics": [
       "kreativ"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "15,00 €",
+     "price": "Kursgebühr 15,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "category": "buehne",
@@ -4753,8 +4783,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PapaZeit Erlebnisreihe für Väter (Kinder 1–3 Jahre)",
-     "summary": "Vier Samstage mit wechselnden Erlebnissen für Väter mit Kindern von 1 bis 3 Jahren: Bewegungsparcours, kleine Experimente, Matschen und Werkeln. Kleidung mitbringen, die schmutzig werden darf.",
+     "title": "PapaZeit: Erlebnisreihe für Väter mit Kindern 1–3 Jahre",
+     "summary": "Vierteilige Reihe für Väter mit Kindern von 1 bis 3 Jahren: Bewegungsparcours, Forschen, Matschen und Werkeln. Kleidung, die schmutzig werden darf, mitbringen.",
      "topics": [
       "kreativ",
       "vaeter"
@@ -4762,7 +4792,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "53,00 € (4 Termine)",
+     "price": "Kursgebühr 53,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "category": "buehne",
@@ -4772,7 +4802,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4799,16 +4829,15 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "nappydancers® – Tanzen mit Mama oder Papa (20–40 Monate)",
-     "summary": "Tanzkurs für Kleinkinder mit einer Begleitperson nach dem nappydancers-Konzept. Alle Kinder brauchen die nappydancers-Tanzsocken, die es bei der Kursleitung für 8 € gibt.",
+     "title": "nappydancers® Tanzen (Kinder 20–40 Monate, Di 15:00)",
+     "summary": "Tanzkurs für Kinder von 20 bis 40 Monaten gemeinsam mit Mama oder Papa. Alle Kinder brauchen die nappydancers-Tanzsocken, die es vor der ersten Stunde bei der Kursleitung gibt.",
      "topics": [
-      "tanz",
-      "bewegung"
+      "tanz"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "63,00 € (6 Termine)",
+     "price": "Kursgebühr 63,00 € (Tanzsocken 8 € extra)",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "category": "bewegung",
@@ -4818,7 +4847,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4853,16 +4882,16 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen und Turnen mit Musik (ca. 1,5–2,5 Jahre)",
-     "summary": "Klatschen, Tanzen und Spielen mit Tüchern und Material für Familien mit Kleinkindern. Bequeme Kleidung, Turnschläppchen oder Stoppersocken und etwas zu trinken mitbringen.",
+     "title": "Tanzen und Turnen mit Musik (1,5–2,5 Jahre, Di 15:30)",
+     "summary": "Bewegung und Musik für Kleinkinder von etwa 1,5 bis 2,5 Jahren mit Mama oder Papa: klatschen, tanzen und spielen mit Tüchern. Bequeme Kleidung und Stoppersocken mitbringen.",
      "topics": [
-      "tanz",
-      "eltern-kind-turnen"
+      "eltern-kind-turnen",
+      "tanz"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "84,00 € (9 Termine)",
+     "price": "Kursgebühr 84,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "category": "bewegung",
@@ -4872,7 +4901,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmelden (Frei)"
+      "note": "Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4919,16 +4948,16 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Tanzen und Turnen mit Musik (2,5–4 Jahre)",
-     "summary": "Tanzen, Singen und Bewegungsspiele mit Tüchern und Material für Familien mit älteren Kleinkindern. Bequeme Kleidung, Turnschläppchen oder Stoppersocken und etwas zu trinken mitbringen.",
+     "title": "Tanzen und Turnen mit Musik (2,5–4 Jahre, Di 16:45)",
+     "summary": "Bewegung und Musik für Kinder von etwa 2,5 bis 4 Jahren mit Mama oder Papa, mit Tüchern und kreativem Material. Bequeme Kleidung und Stoppersocken mitbringen.",
      "topics": [
-      "tanz",
-      "eltern-kind-turnen"
+      "eltern-kind-turnen",
+      "tanz"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "84,00 € (9 Termine)",
+     "price": "Kursgebühr 84,00 €",
      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "sourceUrl": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
      "category": "bewegung",
@@ -4983,11 +5012,11 @@
      }
     }
    ],
-   "inputHash": "894f244d9f7fcc9442c247e0c78cda573569bcd5b8f6a9e20743ed05c8ced475",
+   "inputHash": "72466ebc1f04c20c2b6361eb2f4154c7aac8509c031db8ad7503e18b9073a193",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "a0ebfd49afc6080d9712a98b550d170dde7ea5063161b140da7c5090311a1eac"
   },
   "seite:https://www.fbs-nuernberg.de/kursprogramm/einzelveranstaltungen/": {
@@ -4995,13 +5024,13 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Abenteuerturnen 1 (1–3 Jahre)",
-     "summary": "Spielerische Bewegungsstunde mit Bewegungslandschaft und Bewegungsspielen für 1–3-Jährige mit Begleitperson. Kostenlos, Anmeldung erforderlich; die Termine sind derzeit belegt, es gibt nur die Warteliste.",
+     "title": "Abenteuerturnen 1 für Kinder von 1–3 Jahren (11.12.)",
+     "summary": "Spielerische Eltern-Kind-Sportstunde mit Bewegungslandschaft und Bewegungsspielen. Die Teilnahme ist kostenlos, eine Anmeldung ist erforderlich; der Kurs ist belegt, ein Platz ist nur über die Warteliste möglich.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
      ],
-     "format": "kurs",
+     "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
      "price": "0,00 €",
@@ -5014,15 +5043,11 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "Kurs belegt – Anmeldung auf Warteliste möglich"
+      "note": "Kurs belegt – Anmeldung nur mit Platz auf der Warteliste (Kurs-Nr. EKSO 8007 c)"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-04T15:00",
-        "end": "2026-12-04T16:00"
-       },
        {
         "start": "2026-12-11T15:00",
         "end": "2026-12-11T16:00"
@@ -5033,11 +5058,11 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Adventszeit für Familien (2–6 Jahre)",
-     "summary": "Familienvormittag mit einer Kamishibai-Geschichte, einer Bastelei zum Mitnehmen, Kinderpunsch und Keksen. Für Kinder von 2 bis 6 Jahren mit Begleitperson; die Veranstaltung ist derzeit belegt, Anmeldung auf Warteliste.",
+     "title": "Adventszeit für Familien (Kinder von 2–6 Jahren)",
+     "summary": "Adventsvormittag mit Kamishibai-Geschichte, einer kleinen Bastelei zum Mitnehmen sowie Punsch und Keksen. Der Kurs ist belegt, Anmeldung nur auf die Warteliste; BuT-Gutscheine werden verrechnet.",
      "topics": [
       "kreativ",
-      "vorlesen"
+      "elterntreff"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -5052,7 +5077,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "Veranstaltung belegt – Anmeldung auf Warteliste"
+      "note": "Veranstaltung belegt – Anmeldung auf Warteliste (Kurs-Nr. EKSO 0903 c)"
      },
      "schedule": {
       "kind": "dates",
@@ -5067,8 +5092,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PapaZeit Spezial: Waldweihnacht (ab 2 Jahren)",
-     "summary": "Winterlicher Nachmittag im Wald für Väter mit Kindern ab 2 Jahren: Futterplätze für Vögel anlegen, Geschichte und warme Getränke. Treffpunkt Parkplatz Steinbrüchlein; wetterfeste Kleidung und festes Schuhwerk mitbringen.",
+     "title": "PapaZeit Spezial: Waldweihnacht (Kinder ab 2 Jahren)",
+     "summary": "Winterlicher Waldnachmittag für Väter mit Kind: Tiere im Winter entdecken, Futterstellen für Vögel richten, dazu Geschichte und warme Getränke. Treffpunkt ist der Parkplatz Steinbrüchlein; wetterfeste Kleidung mitbringen.",
      "topics": [
       "waldgruppe",
       "tiere-natur",
@@ -5087,7 +5112,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Plätze frei"
+      "note": "Anmeldung über die Kursseite (Kurs-Nr. EKSO 0906 c)"
      },
      "schedule": {
       "kind": "dates",
@@ -5102,8 +5127,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "PapaZeit Spezial: Weihnachtswerkstatt (ab 2 Jahren)",
-     "summary": "Bastelstationen für Väter und Kinder ab 2 Jahren: Weihnachtsdekorationen und kleine Geschenke entstehen gemeinsam. Kleidung mitbringen, die auch mal einen Farbklecks verträgt.",
+     "title": "PapaZeit Spezial: Weihnachtswerkstatt (Kinder ab 2 Jahren)",
+     "summary": "Väter basteln mit ihren Kindern weihnachtliche Dekorationen und kleine Geschenke zum Mitnehmen. Kleidung mitbringen, die auch mal einen Klecks Farbe verträgt; BuT-Gutscheine können verrechnet werden.",
      "topics": [
       "kreativ",
       "vaeter"
@@ -5120,8 +5145,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "Plätze frei"
+      "status": "wenige",
+      "note": "Restplätze frei (Kurs-Nr. EKSO 0905 c)"
      },
      "schedule": {
       "kind": "dates",
@@ -5136,8 +5161,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Weihnachtswerkstatt für Familien (ab 2 Jahren)",
-     "summary": "Gemeinsames Basteln an Mitmachstationen für Kinder ab 2 Jahren mit einer Begleitperson; es entstehen Weihnachtsdeko und kleine Geschenke zum Mitnehmen. Nur noch wenige Restplätze.",
+     "title": "Weihnachtswerkstatt für Familien (Kinder ab 2 Jahren)",
+     "summary": "Gemeinsam mit Mama, Papa, Oma, Opa oder einer anderen Begleitperson basteln und gestalten Kinder ab 2 Jahren weihnachtliche Dekorationen zum Mitnehmen. BuT-Gutscheine können verrechnet werden.",
      "topics": [
       "kreativ"
      ],
@@ -5154,7 +5179,7 @@
      },
      "availability": {
       "status": "wenige",
-      "note": "Restplätze frei"
+      "note": "Restplätze frei (Kurs-Nr. EKSO 0904 c)"
      },
      "schedule": {
       "kind": "dates",
@@ -5169,8 +5194,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Matschen, kleckern und Probieren – Essen lernen ohne Druck",
-     "summary": "Eltern erhalten Orientierung zum Beikoststart, während Babys Lebensmittel mit allen Sinnen erkunden dürfen – ohne Essenszwang. Anmeldung erforderlich; BuT-Gutscheine können verrechnet werden.",
+     "title": "Matschen, kleckern und Probieren – Beikost für Babys",
+     "summary": "Beikoststart zum Erleben: Babys dürfen Lebensmittel anfassen, zerdrücken und probieren, ganz ohne Essdruck. Eltern erhalten Orientierung rund um den Beikoststart; BuT-Gutscheine können verrechnet werden.",
      "topics": [
       "beikost"
      ],
@@ -5183,7 +5208,7 @@
      "category": "babykurse",
      "availability": {
       "status": "frei",
-      "note": "Plätze frei"
+      "note": "Anmeldung über die Kursseite (Kurs-Nr. EKSO 0710 a)"
      },
      "schedule": {
       "kind": "dates",
@@ -5196,11 +5221,11 @@
      }
     }
    ],
-   "inputHash": "279b1618f234ea18c265d569b4adb6d6e1dccd4c324cd603fe7d7c5303e8c889",
+   "inputHash": "cc751060eee18a65bce53e166cbfac1b617be9a81e8bc005fb6d69ebb5839b9f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
   },
   "seite:https://www.fbs-nuernberg.de/begegnung/familienoase/": {
@@ -5247,7 +5272,7 @@
    "inputHash": "e1ea11310abe42590428c1e9f127700709dcb984ca3e539b53bbbd928d91ca56",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-11-17T10:40:21+01:00",
    "partsHash": "26110d5250d0ac56bb644dd0b65e31586f6928a3e1ab10252dd73661a00e50e5"
   },
@@ -5293,7 +5318,7 @@
    "inputHash": "76c2f141dac31e0c56dfca70d0bf28a997ed7d0326399694c52f374f8e669998",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "partsHash": "a6bd9cf843c221c88ce35c564960f783787f86912c02a2b498ecb0d29395be5d"
   },
@@ -5339,7 +5364,7 @@
    "inputHash": "53842e1e2dbd42c19de2210037c2d9d3803b658aa028c15670a7eec4608802eb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "partsHash": "1435b92433c8bd91a5975d052c19cfcdbffae11ba413908012ec03b162be6601"
   },
@@ -5381,7 +5406,7 @@
    "inputHash": "662c0693731eb89c966cc74707251391502324a13e06c76891104ce0bdb0fdb5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "partsHash": "2da1dd414e3e0bc3bdb31e8abf313a6eb903417ad2dab8bb4bbfc3f4cca536a8"
   },
@@ -5391,29 +5416,26 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "Krabbelkäfer – offener Eltern-Kind-Treff",
-     "summary": "Offener Treff für Eltern, Großeltern und Bezugspersonen mit Baby oder Kleinkind, mit Austausch und kurzen Impulsen einer Familienbegleiterin. Keine Anmeldung nötig, kostenfrei, Spielsachen und Wickelmöglichkeit vorhanden.",
+     "summary": "Offener Treff für Eltern mit Baby oder Kleinkind zum Austausch, mit Impulsen zu Schlaf, Beikost und Spiel, begleitet von einer Familienbegleiterin. Einstieg jederzeit ohne Anmeldung, kostenlos.",
      "topics": [
       "krabbelgruppe",
-      "elterntreff"
+      "elterntreff",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "price": "0,00 €",
+     "price": "Kursgebühr 0,00 €",
      "url": "https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer",
      "sourceUrl": "https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig (Online-Anmeldung nicht möglich)"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-02T10:00",
-        "end": "2026-12-02T11:30"
-       },
        {
         "start": "2026-12-09T10:00",
         "end": "2026-12-09T11:30"
@@ -5480,8 +5502,68 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
+     "title": "MilchZeit – offener Treff rund ums Stillen",
+     "summary": "Offener Treff für Schwangere und Eltern mit Baby mit Schwerpunkt Stillen, Abpumpen und Flaschennahrung, geleitet von einer Stillbegleiterin. Keine Anmeldung nötig; 3 € Unkostenbeitrag vor Ort.",
+     "topics": [
+      "stillcafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Unkostenbeitrag 3 € vor Ort (Kursgebühr 0,00 €)",
+     "url": "https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer",
+     "sourceUrl": "https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung nötig (Online-Anmeldung nicht möglich)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-09T09:00",
+        "end": "2026-12-09T10:00"
+       },
+       {
+        "start": "2027-01-13T09:00",
+        "end": "2027-01-13T10:00"
+       },
+       {
+        "start": "2027-01-27T09:00",
+        "end": "2027-01-27T10:00"
+       },
+       {
+        "start": "2027-02-17T09:00",
+        "end": "2027-02-17T10:00"
+       },
+       {
+        "start": "2027-03-03T09:00",
+        "end": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-17T09:00",
+        "end": "2027-03-17T10:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "b054cdd889979ab40c343506b8a83f72c7a8784c801b64bb9ad71764d4b3f6a5",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
+   "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
+  },
+  "seite:https://www.fbs-nuernberg.de/?s=MilchZeit": {
+   "events": [
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
      "title": "MilchZeit – offener Treff für Schwangere und Eltern mit Baby",
-     "summary": "Offener Stillcafé-Treff für Schwangere sowie Eltern mit Baby, die stillen, abpumpen oder mit der Flasche füttern. Fragen zur Milchernährung sind willkommen, keine Anmeldung nötig; vor Ort ist ein Unkostenbeitrag von 3 € zu zahlen.",
+     "summary": "Offener Treff rund um Stillen, Abpumpen und Flaschennahrung, geleitet von einer Stillbegleiterin. Einfach vorbeikommen, ohne Anmeldung; Unkostenbeitrag 3 € vor Ort.",
      "topics": [
       "stillcafe",
       "elterntreff"
@@ -5490,12 +5572,12 @@
      "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "3 € Unkostenbeitrag vor Ort",
-     "url": "https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer",
-     "sourceUrl": "https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer",
+     "url": "https://www.fbs-nuernberg.de/begegnung/milchzeit/",
+     "sourceUrl": "https://www.fbs-nuernberg.de/?s=MilchZeit",
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig; Online-Anmeldung nicht möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -5526,22 +5608,12 @@
        }
       ]
      }
-    }
-   ],
-   "inputHash": "e486937a57319b8dcb7ebb869b619dcad6700f0283258764cbc19bde5655f989",
-   "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
-   "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
-  },
-  "seite:https://www.fbs-nuernberg.de/?s=MilchZeit": {
-   "events": [
+    },
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Krabbelkäfer – Offener Eltern-Kind-Treff (Sept.–Dez. 2026)",
-     "summary": "Offener Treff für Eltern mit Baby oder Kleinkind: Austausch unter Familien, Spielmöglichkeiten für die Kinder und kurze Impulse, etwa zu Schlaf, Beikost oder Entwicklung. Keine Anmeldung nötig, kostenfrei.",
+     "title": "Krabbelkäfer – offener Eltern-Kind-Treff (mittwochs 10–11:30)",
+     "summary": "Offener Treff für Eltern mit Baby oder Kleinkind: Austausch unter Familien, während die Kinder spielen, dazu kurze Impulse etwa zu Schlaf, Beikost oder Gefühlen. Einstieg jederzeit ohne Anmeldung, Kursgebühr entfällt.",
      "topics": [
       "krabbelgruppe",
       "elterntreff"
@@ -5549,57 +5621,17 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "price": "Kursgebühr 0,00 €",
+     "price": "0,00 €",
      "url": "https://www.fbs-nuernberg.de/begegnung/krabbelkaefer/",
      "sourceUrl": "https://www.fbs-nuernberg.de/?s=MilchZeit",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
+      "note": "Keine Anmeldung nötig; Online-Anmeldung nicht möglich"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-09-16T10:00",
-        "end": "2026-09-16T11:30"
-       },
-       {
-        "start": "2026-09-23T10:00",
-        "end": "2026-09-23T11:30"
-       },
-       {
-        "start": "2026-09-30T10:00",
-        "end": "2026-09-30T11:30"
-       },
-       {
-        "start": "2026-10-07T10:00",
-        "end": "2026-10-07T11:30"
-       },
-       {
-        "start": "2026-10-14T10:00",
-        "end": "2026-10-14T11:30"
-       },
-       {
-        "start": "2026-10-21T10:00",
-        "end": "2026-10-21T11:30"
-       },
-       {
-        "start": "2026-10-28T10:00",
-        "end": "2026-10-28T11:30"
-       },
-       {
-        "start": "2026-11-11T10:00",
-        "end": "2026-11-11T11:30"
-       },
-       {
-        "start": "2026-11-25T10:00",
-        "end": "2026-11-25T11:30"
-       },
-       {
-        "start": "2026-12-02T10:00",
-        "end": "2026-12-02T11:30"
-       },
        {
         "start": "2026-12-09T10:00",
         "end": "2026-12-09T11:30"
@@ -5611,33 +5643,7 @@
        {
         "start": "2026-12-23T10:00",
         "end": "2026-12-23T11:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "Krabbelkäfer – Offener Eltern-Kind-Treff (Jan.–Apr. 2027)",
-     "summary": "Offener Treff für Eltern mit Baby oder Kleinkind: Austausch unter Familien, Spielmöglichkeiten für die Kinder und kurze Impulse, etwa zu Schlaf, Beikost oder Entwicklung. Keine Anmeldung nötig, kostenfrei.",
-     "topics": [
-      "krabbelgruppe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "price": "Kursgebühr 0,00 €",
-     "url": "https://www.fbs-nuernberg.de/begegnung/krabbelkaefer/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/?s=MilchZeit",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
+       },
        {
         "start": "2027-01-13T10:00",
         "end": "2027-01-13T11:30"
@@ -5688,113 +5694,13 @@
        }
       ]
      }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "MilchZeit – Stillcafé & offener Treff (Sept.–Dez. 2026)",
-     "summary": "Offener Treff für Schwangere und Eltern mit Baby rund um Stillen, Abpumpen und Flaschennahrung, geleitet von einer Stillbegleiterin. Keine Anmeldung; Unkostenbeitrag 3 € vor Ort.",
-     "topics": [
-      "stillcafe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Unkostenbeitrag 3 € vor Ort (Kursgebühr 0,00 €)",
-     "url": "https://www.fbs-nuernberg.de/begegnung/milchzeit/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/?s=MilchZeit",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-09-16T09:00",
-        "end": "2026-09-16T10:00"
-       },
-       {
-        "start": "2026-09-30T09:00",
-        "end": "2026-09-30T10:00"
-       },
-       {
-        "start": "2026-10-14T09:00",
-        "end": "2026-10-14T10:00"
-       },
-       {
-        "start": "2026-10-28T09:00",
-        "end": "2026-10-28T10:00"
-       },
-       {
-        "start": "2026-11-11T09:00",
-        "end": "2026-11-11T10:00"
-       },
-       {
-        "start": "2026-11-25T09:00",
-        "end": "2026-11-25T10:00"
-       },
-       {
-        "start": "2026-12-09T09:00",
-        "end": "2026-12-09T10:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "fbs-nuernberg",
-     "venueId": "fbs-nuernberg",
-     "title": "MilchZeit – Stillcafé & offener Treff (Jan.–März 2027)",
-     "summary": "Offener Treff für Schwangere und Eltern mit Baby rund um Stillen, Abpumpen und Flaschennahrung, geleitet von einer Stillbegleiterin. Keine Anmeldung; Unkostenbeitrag 3 € vor Ort.",
-     "topics": [
-      "stillcafe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Unkostenbeitrag 3 € vor Ort (Kursgebühr 0,00 €)",
-     "url": "https://www.fbs-nuernberg.de/begegnung/milchzeit/",
-     "sourceUrl": "https://www.fbs-nuernberg.de/?s=MilchZeit",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-13T09:00",
-        "end": "2027-01-13T10:00"
-       },
-       {
-        "start": "2027-01-27T09:00",
-        "end": "2027-01-27T10:00"
-       },
-       {
-        "start": "2027-02-17T09:00",
-        "end": "2027-02-17T10:00"
-       },
-       {
-        "start": "2027-03-03T09:00",
-        "end": "2027-03-03T10:00"
-       },
-       {
-        "start": "2027-03-17T09:00",
-        "end": "2027-03-17T10:00"
-       }
-      ]
-     }
     }
    ],
-   "inputHash": "f52b64669c5a297da8508a894c8f3f8322c54fda67ec617b4b9677a64689938a",
+   "inputHash": "9000f346efaa17048ba5fa7d87d5380ecc29847eb32551e2f1b6649c01f4d583",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-11-27T11:02:31+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
   },
   "seite:https://www.fbs-nuernberg.de/?s=FamilienOase": {
@@ -5803,65 +5709,29 @@
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
      "title": "FamilienOase – offener Treff für Familien mit Kindern 0–4 Jahren",
-     "summary": "Offener Treff mittwochs 15:30–17:00 mit Spielmaterial, Liedern und Fingerspielen; Eltern können sich austauschen. Einfach vorbeikommen, keine Anmeldung nötig. Unkostenbeitrag 3 € pro Kind, Bildungsgutscheine werden verrechnet.",
+     "summary": "Offener Spieltreff mit Spielmaterial, Liedern und Fingerspielen, auch zum Austausch für Eltern. Einfach vorbeikommen, keine Anmeldung nötig; Unkostenbeitrag 3 € pro Kind.",
      "topics": [
-      "elterntreff",
-      "spielgruppe"
+      "spielgruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "Unkostenbeitrag 3,00 € (Bildungsgutscheine verrechenbar)",
+     "price": "3,00 € Unkostenbeitrag pro Kind",
      "url": "https://www.fbs-nuernberg.de/?s=FamilienOase",
      "sourceUrl": "https://www.fbs-nuernberg.de/?s=FamilienOase",
-     "category": "treffs-cafes",
+     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
       "maxMonths": 48
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, Online-Anmeldung nicht möglich; einfach vorbeikommen"
+      "note": "Offener Treff, keine Anmeldung nötig; Online-Anmeldung nicht möglich"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-09-16T15:30",
-        "end": "2026-09-16T17:00"
-       },
-       {
-        "start": "2026-09-23T15:30",
-        "end": "2026-09-23T17:00"
-       },
-       {
-        "start": "2026-09-30T15:30",
-        "end": "2026-09-30T17:00"
-       },
-       {
-        "start": "2026-10-07T15:30",
-        "end": "2026-10-07T17:00"
-       },
-       {
-        "start": "2026-10-14T15:30",
-        "end": "2026-10-14T17:00"
-       },
-       {
-        "start": "2026-10-21T15:30",
-        "end": "2026-10-21T17:00"
-       },
-       {
-        "start": "2026-10-28T15:30",
-        "end": "2026-10-28T17:00"
-       },
-       {
-        "start": "2026-11-25T15:30",
-        "end": "2026-11-25T17:00"
-       },
-       {
-        "start": "2026-12-02T15:30",
-        "end": "2026-12-02T17:00"
-       },
        {
         "start": "2026-12-09T15:30",
         "end": "2026-12-09T17:00"
@@ -5924,8 +5794,8 @@
     {
      "providerId": "fbs-nuernberg",
      "venueId": "fbs-nuernberg",
-     "title": "Elternimpuls in der FamilienOase: Grenzen, Essen, Ängste",
-     "summary": "Kurzer Fachimpuls mit anschließendem Austausch im offenen Treff FamilienOase: 27.01. Regeln und Grenzen, 10.03. Essen am Familientisch, 28.04. Ängste. Eltern mit Kindern 0–4 Jahren sind willkommen; Anmeldung über die Seite, 3 € pro Kind vor Ort.",
+     "title": "Vortrag: Regeln, Grenzen und Freiräume im Familienalltag",
+     "summary": "Gesprächsrunde im Rahmen der FamilienOase mit einer Diplom-Psychologin der Erziehungsberatung, danach Fragen und Austausch. Anmeldung erforderlich; Unkostenbeitrag 3 € pro Kind.",
      "topics": [
       "beratung",
       "elterntreff"
@@ -5933,7 +5803,7 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "Unkostenbeitrag 3,00 € pro Kind",
+     "price": "3,00 € pro Kind (vor Ort)",
      "url": "https://www.fbs-nuernberg.de/?s=FamilienOase",
      "sourceUrl": "https://www.fbs-nuernberg.de/?s=FamilienOase",
      "category": "babykurse",
@@ -5943,7 +5813,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über ANMELDEN-Button; alle drei Termine laut Ampel frei"
+      "note": "Plätze frei, Anmeldung über den Anmelden-Button"
      },
      "schedule": {
       "kind": "dates",
@@ -5951,11 +5821,71 @@
        {
         "start": "2027-01-27T16:00",
         "end": "2027-01-27T17:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Vortrag: Stressfrei essen am Familientisch",
+     "summary": "Impulse zu entspannter Essatmosphäre mit Kleinkindern, Tipps aus dem Familienalltag und Raum für eigene Fragen. Anmeldung erforderlich; Unkostenbeitrag 3 € pro Kind.",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "3,00 € pro Kind (vor Ort)",
+     "url": "https://www.fbs-nuernberg.de/?s=FamilienOase",
+     "sourceUrl": "https://www.fbs-nuernberg.de/?s=FamilienOase",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei, Anmeldung über den Anmelden-Button"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-03-10T16:00",
         "end": "2027-03-10T17:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "fbs-nuernberg",
+     "venueId": "fbs-nuernberg",
+     "title": "Vortrag: Ängste bei Kindern – wie Eltern unterstützen können",
+     "summary": "Anregungen aus der Familienberatung zum Umgang mit kindlichen Ängsten, mit Erfahrungsaustausch unter den Eltern. Anmeldung erforderlich; Unkostenbeitrag 3 € pro Kind.",
+     "topics": [
+      "beratung",
+      "elterntreff"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "3,00 € pro Kind (vor Ort)",
+     "url": "https://www.fbs-nuernberg.de/?s=FamilienOase",
+     "sourceUrl": "https://www.fbs-nuernberg.de/?s=FamilienOase",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei, Anmeldung über den Anmelden-Button"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-04-28T16:00",
         "end": "2027-04-28T17:00"
@@ -5964,11 +5894,11 @@
      }
     }
    ],
-   "inputHash": "d9d7ab774197319cd0402f2d051b26a9748d1369657ec751f7a095da63d857b6",
+   "inputHash": "fe803b4de06b31aefe93b8961860f78b692947eb805ce582aa92d4535b010d4e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
   },
   "seite:https://www.fbs-nuernberg.de/?s=BewegungsOase": {
@@ -6063,7 +5993,7 @@
    "inputHash": "1f04fb6729f4b9eb1d9f2e1523914cfca0fa05d4c0e00e141bae8e0db456759e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "1ebf18d5a0d0fd357428fe92e4fa89d6ee2af97deb7d6fc238eb29bb1b912230"
   },
@@ -6646,7 +6576,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "sources": [
     "evtermine"

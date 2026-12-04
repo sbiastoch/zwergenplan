@@ -7,15 +7,16 @@
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
      "title": "Krabbelgruppe bis 3 Jahre (mittwochs 9:00–10:30)",
-     "summary": "Eltern mit ihren Kleinen treffen sich vormittags zum Austausch und zu gemeinsamen Aktionen. Anmeldung und Kontakt über Diakonin Marion Hanek.",
+     "summary": "Einmal pro Woche vormittags Treffen für Eltern mit Kindern bis 3 Jahre zum Austausch und für gemeinsame Aktionen. Anmeldung bzw. Einstieg nach Absprache bei Diakonin Marion Hanek.",
      "topics": [
-      "krabbelgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.nikodemuskirche-nbg.de",
-     "sourceUrl": "https://www.nikodemuskirche-nbg.de",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8107485",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8107485",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -52,15 +53,16 @@
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
      "title": "Krabbelgruppe bis 3 Jahre (donnerstags 9:30–11:00)",
-     "summary": "Eltern mit ihren Kleinen treffen sich vormittags zum Austausch und zu gemeinsamen Aktionen. Anmeldung und Kontakt über Diakonin Marion Hanek.",
+     "summary": "Einmal pro Woche vormittags Treffen für Eltern mit Kindern bis 3 Jahre zum Austausch und für gemeinsame Aktionen. Anmeldung bzw. Einstieg nach Absprache bei Diakonin Marion Hanek.",
      "topics": [
-      "krabbelgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.nikodemuskirche-nbg.de",
-     "sourceUrl": "https://www.nikodemuskirche-nbg.de",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8107485",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8107485",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -73,10 +75,6 @@
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-03T09:30",
-        "end": "2026-12-03T11:00"
-       },
        {
         "start": "2026-12-10T09:30",
         "end": "2026-12-10T11:00"
@@ -97,7 +95,7 @@
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
      "title": "Café Niko – Das Familiencafé",
-     "summary": "Nachmittags gibt es Kaffee und Kuchen zum Austausch zwischen Jung und Alt. Für die Kinder stehen Spielsachen bereit.",
+     "summary": "Familiencafé mit Kaffee und Kuchen: Jung und Alt kommen ins Gespräch, für die Kinder stehen Spielsachen bereit. Der Termin im Kalender ist der 22. Januar 2027.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -109,7 +107,8 @@
      "sourceUrl": "https://www.pfar-rer.de",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung genannt"
      },
      "schedule": {
       "kind": "dates",
@@ -125,20 +124,19 @@
    ],
    "inputHash": "ff24f096f9a19b357ee4a1b36e0e85d8bf60cb0515ad70f8c8a46c37e7b5ab31",
    "dated": {
-    "2026-12-03": "5e39595462d31aa59372586125dede4d2dbe475905055fccd75f9dc8d39b0f11",
-    "2026-12-09": "31cbba4831c408e3c27810cd7465df6695f150e564eeb8e365ab66c8a624dc64",
-    "2026-12-10": "341c00ec87554492e1126ea036face47d37f58f592de9b3b4884df378e5ffd78",
-    "2026-12-16": "c79a4f18c72cd2074a9929cf0fa7d2031ba1deb8a6b423c30d7f98154d700b86",
-    "2026-12-17": "14aafc1a906cee19a8726b67c6f789b4476b5b1638dcf324706c2887feaa135c",
-    "2026-12-23": "8d40d3be305e21ad9dd345f3010e7c1899f737ea4c495070ec7e9cb1559b06b9",
-    "2027-01-13": "2e818d4b438186559f6a62ca3c7c7f2b684f1945689379e47826a9107ad35685",
-    "2027-01-14": "271956dafd9b17e19ee56bb35a946681792ee27d784ad98ddd9d358fa4bbb6bd",
+    "2026-12-09": "24ff81cd6d37169b66a0fdaa1d4b1ed12e70185e432be68aafdf0c3133af3fe4",
+    "2026-12-10": "5b4258ef5dc6bc47e516dfdc12e60a9059b4df43c894c7244f5f7ea6d88d0a66",
+    "2026-12-16": "5ac95eb602477e7378a64d780a303abb3d172058b43d0106c108b71c75171b3c",
+    "2026-12-17": "ef3481ec812723da411749e84a7a809f9b75e9fe782afd42efb952d249f99e8a",
+    "2026-12-23": "d841f90d2afed4f62f2019c77bb86b5d8cf9189b3f950bf02050b44891e18d32",
+    "2027-01-13": "f8579d12b3ac05d25de0eaa3ba83594ca807fbb65445891316dfd13530746797",
+    "2027-01-14": "9025bc2b7cb414eead0d8309e97fe86a9b73beb2e378ae1cbc885aee207eb2bc",
     "2027-01-22": "145e5b9388a3a31120d5c370a3d7f6d420442a1f4177339c9b132aa8f1d196df"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "sources": [
     "evtermine"
    ],

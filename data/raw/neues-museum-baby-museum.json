@@ -6,11 +6,10 @@
     {
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
-     "title": "Baby & Museum: Kurzführung für Erwachsene mit Babys",
-     "summary": "Kurzführung (60 Min.) durch das Neue Museum für Erwachsene mit Babys, mit wechselnden Themen je Monat. Pausen zum Füttern und Wickeln sind eingeplant; danach Kaffee und Austausch. Kinderwagen und Trage sind erlaubt.",
+     "title": "Baby & Museum – Kurzführung für Erwachsene mit Babys",
+     "summary": "Gemeinsame Kurzführung durch das Museum zu monatlich wechselnden Themen, mit Pausen zum Füttern und Wickeln. Anschließend Kaffee und Austausch. Kinderwagen und Trage sind erlaubt.",
      "topics": [
-      "museum",
-      "elterntreff"
+      "museum"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -19,9 +18,13 @@
      "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "category": "buehne",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
      "availability": {
-      "status": "unbekannt",
-      "note": "Tickets über den Ticket-Button je Termin (go~mus-Shop, nmn-tickets.de); Platzangaben sind nur im Shop sichtbar"
+      "status": "ausgebucht",
+      "note": "Beide auf der Programmseite angezeigten Termine (04.12. und 11.12.2026) sind ausverkauft"
      },
      "schedule": {
       "kind": "dates",
@@ -38,19 +41,19 @@
      }
     }
    ],
-   "inputHash": "6f63bcc05f177996cebfa1918cc6963ba2eb70c52da9cef1a75e7989c9f1dc6a",
+   "inputHash": "cceba32bc3c81b0a25588229171ea706bca7713027377c58c16d80c29ff5cdb3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-11-29T10:13:51+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
    "events": [],
-   "inputHash": "cd6b4ac0916ebf3fd702ebb084c707c5967550932dcf6b3f82591d0a171d261f",
+   "inputHash": "a1304131bced05270e3c927d717c3f5960866dc6580c75eace89561eb2c1e250",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "emptySince": "2026-11-28T10:18:30+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
@@ -141,7 +144,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

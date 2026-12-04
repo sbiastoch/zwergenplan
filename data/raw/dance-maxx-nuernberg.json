@@ -6,11 +6,10 @@
     {
      "providerId": "dance-maxx-nuernberg",
      "venueId": "dance-maxx-nuernberg",
-     "title": "fitdankbaby® MAXI (Mittwoch 09:30)",
-     "summary": "Tanz- und Fitnessstunde für Eltern mit Baby, mittwochs 09:30–10:30 in Nürnberg. Anmeldung über das Buchungssystem oder Kontakt; eine kostenlose Probestunde ist buchbar.",
+     "title": "fitdankbaby® MAXI (Mittwoch 9:30 Uhr)",
+     "summary": "Bewegungseinheit mit Baby am Mittwochvormittag im Studio am Kornmarkt, laufend. Einstieg auf Anfrage möglich; eine kostenlose Probestunde ist über Calendly buchbar.",
      "topics": [
-      "fitness-mit-baby",
-      "tanz"
+      "fitness-mit-baby"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -20,7 +19,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine öffentliche Platzanzeige. Anmeldung über den Nimbuscloud-Login oder Kontakt; Probestunde über Calendly."
+      "note": "Keine öffentliche Platzanzeige. Anmeldung über Nimbuscloud-Login oder Kontakt; Probestunde über Calendly."
      },
      "schedule": {
       "kind": "weekly",
@@ -29,18 +28,17 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-11-25",
+      "from": "2026-12-04",
       "skipHolidays": false
      }
     },
     {
      "providerId": "dance-maxx-nuernberg",
      "venueId": "dance-maxx-nuernberg",
-     "title": "fitdankbaby® MINI (Mittwoch 10:45)",
-     "summary": "Tanz- und Fitnessstunde für Eltern mit Baby, mittwochs 10:45–11:45 in Nürnberg. Anmeldung über das Buchungssystem oder Kontakt; eine kostenlose Probestunde ist buchbar.",
+     "title": "fitdankbaby® MINI (Mittwoch 10:45 Uhr)",
+     "summary": "Bewegungseinheit mit Baby am Mittwochvormittag im Studio am Kornmarkt, laufend. Einstieg auf Anfrage möglich; eine kostenlose Probestunde ist über Calendly buchbar.",
      "topics": [
-      "fitness-mit-baby",
-      "tanz"
+      "fitness-mit-baby"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -50,7 +48,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine öffentliche Platzanzeige. Anmeldung über den Nimbuscloud-Login oder Kontakt; Probestunde über Calendly."
+      "note": "Keine öffentliche Platzanzeige. Anmeldung über Nimbuscloud-Login oder Kontakt; Probestunde über Calendly."
      },
      "schedule": {
       "kind": "weekly",
@@ -59,15 +57,15 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-11-25",
+      "from": "2026-12-04",
       "skipHolidays": false
      }
     },
     {
      "providerId": "dance-maxx-nuernberg",
      "venueId": "dance-maxx-nuernberg",
-     "title": "Eltern-Kind Tanz (Donnerstag 15:40)",
-     "summary": "Gemeinsames Tanzen für Eltern und Kleinkind, donnerstags 15:40–16:25 in Nürnberg. Keine öffentliche Platzanzeige; Anmeldung über das Buchungssystem oder Kontakt.",
+     "title": "Eltern-Kind Tanz (Donnerstag 15:40 Uhr)",
+     "summary": "Gemeinsames Tanzen für Eltern und Kleinkinder am Donnerstagnachmittag im Studio am Kornmarkt, laufend. Einstieg auf Anfrage; Anmeldung über Kontakt oder Nimbuscloud-Login.",
      "topics": [
       "tanz",
       "eltern-kind-gruppe"
@@ -80,7 +78,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine öffentliche Platzanzeige. Anmeldung über den Nimbuscloud-Login oder Kontakt; Probestunde über Calendly."
+      "note": "Keine öffentliche Platzanzeige. Anmeldung über Nimbuscloud-Login oder Kontakt."
      },
      "schedule": {
       "kind": "weekly",
@@ -89,42 +87,42 @@
       ],
       "start": "15:40",
       "end": "16:25",
-      "from": "2026-11-19",
+      "from": "2026-12-04",
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "ca890a72710e08bca63a40b4ed20d14d5d3d64564c998242b1302f940656bd72",
+   "inputHash": "9c2466d3c91ede132d12677b151f55bb523772abf51b0b207c40e50f5adc4ea8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-11-19T02:10:39+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
   "seite:https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/": {
    "events": [],
-   "inputHash": "9eb4967e39caffa1e3c0984ef1dce2def5f1a35faeabe6d7ef63f1aff6d17825",
+   "inputHash": "0c88e3cbb34f2146658990c623d6e3712bd624832e44436eb9e67931e4d10053",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
   "seite:https://www.dance-maxx.de/kursplan/eltern-kind-tanz/": {
    "events": [],
-   "inputHash": "ffeb5907a541f4a4893d356ddcb437ee8ad5bf78a7b337cddb20e48136098221",
+   "inputHash": "d3ae6ea65be28cc4efdd51ff8c36747e31ab565cea40e9d959dc577eab327bc3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
   "seite:https://dance-maxx.de/kursplan/fit-dank-baby-maxi/": {
    "events": [],
-   "inputHash": "a305033b7bff10222a86cac5f21ca1a03ab23cdea74965284bd3ef6210addce1",
+   "inputHash": "96688352c99234685671729332d22825f6fafd0483e178de55e0217d60e0f166",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   }
@@ -132,7 +130,7 @@
  "beilagen": {
   "seite:https://calendly.com/dance-maxx-info/kostenlose-probestunde-fitdankbaby-in-nurnberg": {
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00"
+   "checkedAt": "2026-12-04T03:27:24+01:00"
   }
  }
 }

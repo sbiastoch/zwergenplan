@@ -7,14 +7,14 @@
      "providerId": "sternenhaus-kuf",
      "venueId": "sternenhaus-kuf",
      "title": "WiWaWaldtraum – Mitmachtheater ab 2 Jahren",
-     "summary": "Puppen- und Mitmachtheater im Zauberwald Baumbolino: Trolli Tolpatsch legt seine Waldprüfung ab, begleitet von einer Fee. Die Vorstellung am 4.12. ist ausverkauft; für den 5.12. liegt keine Ausverkauft-Meldung vor.",
+     "summary": "Trolli Tolpatsch und die Fee Fiofina im Zauberwald, ein Mitmachtheater für Kleinkinder. Tickets im Eventim-Shop; die Vorstellungen am 4.12. und 6.12. sind ausverkauft.",
      "topics": [
       "theater"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.nuernberg.de/internet/kuf_kultur/sternenhaus.html",
+     "url": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28ortID%20%3D%3D%206239%29&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,AUSVERKAUFT&MAX_LIMIT=300&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
      "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28ortID%20%3D%3D%206239%29&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,AUSVERKAUFT&MAX_LIMIT=300&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
      "category": "buehne",
      "age": {
@@ -23,7 +23,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "04.12. 14:30 ausverkauft; 05.12. 17:00 ohne Ausverkauft-Meldung. Tickets im Eventim-Inhouse-Webshop des Sternenhauses."
+      "note": "Tickets im Eventim-Webshop. Ausverkauft: 4.12. 14:30 und 6.12. 14:00. Für 5.12. 17:00 keine Ausverkauft-Meldung."
      },
      "schedule": {
       "kind": "dates",
@@ -35,35 +35,7 @@
        {
         "start": "2026-12-05T17:00",
         "end": "2026-12-05T17:40"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "sternenhaus-kuf",
-     "venueId": "sternenhaus-kuf",
-     "title": "WiWaWaldtraum – Mitmachtheater ab 2 Jahren (Purzeltraumtheater)",
-     "summary": "Mitmachtheater im Zauberwald: Trolli Tolpatsch legt seine Waldprüfung ab, und die Fee Fiofina verwandelt sich mehrfach. Einzelvorstellung am 6.12. um 14 Uhr, Dauer etwa 40 Minuten; ausverkauft.",
-     "topics": [
-      "theater"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.nuernberg.de/internet/kuf_kultur/sternenhaus.html",
-     "sourceUrl": "https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28ortID%20%3D%3D%206239%29&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,AUSVERKAUFT&MAX_LIMIT=300&ALLETERMINE=1&ORDER=DATUM&START_DATUM=2026-12-01&USERNAME=KundF",
-     "category": "buehne",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "ausverkauft (Tickets im Eventim-Webshop)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
+       },
        {
         "start": "2026-12-06T14:00",
         "end": "2026-12-06T14:40"
@@ -72,11 +44,11 @@
      }
     }
    ],
-   "inputHash": "3a1abf2821e9e50aa1f63ee9f87a35e004d95f4f152e9bd8c245edc5c9940b5b",
+   "inputHash": "7d2a28c7eaa4be512290410c777925a022666b4bfc22f58d846edfdb4af9ba37",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "1773169258ff9b94e692feaa4cb6c79f6de49ce0e4ff6630b0de1afcb56cb389"
   },
   "kandidaten": {
@@ -125,13 +97,12 @@
    ],
    "inputHash": "1cbf33f2d533ecf2f48d8e8aeffc807bd6b81b9ce0a406ce42e2981e113f55a9",
    "dated": {
-    "2026-12-03": "fafc039852a0ad3d39e6c74e45e151b8099bd398ed73d380707f572d615c324f",
     "2026-12-04": "78ff0fa35fb74da92f70e824d774414cc7f11320bb1691133b976b36c23bc144",
     "2026-12-05": "62d1fad8089b785741d9ac9585e998b29603519e50d19401ab4722351c878e2d"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "sources": [
     "stadt-vk"
