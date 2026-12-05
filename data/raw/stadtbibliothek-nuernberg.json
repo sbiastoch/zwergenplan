@@ -82,7 +82,7 @@
    "inputHash": "340697a2cc931cfe297d1aebda10ef695ad9fc9f914877f7a6f8b11f8c67b271",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "1538a1345b41710bc1066230a7f9c5a9558ac1723ac8ad5efa4afbc498136360"
   },
@@ -92,7 +92,7 @@
      "providerId": "stadtbibliothek-nuernberg",
      "venueId": "stadtbibliothek-nuernberg-stadtbibliothek-langwasser",
      "title": "Bücherzwerge (12–36 Monate), Stadtbibliothek Langwasser",
-     "summary": "Monatliche Gruppe für Kinder von 12 bis 36 Monaten mit Begleitperson: Lieder, Fingerspiele, Reime und Bilderbücher, danach Zeit zum Austausch. Anmeldung telefonisch oder per E-Mail bei der Zweigstelle Langwasser.",
+     "summary": "Einmal im Monat erkunden Kinder von 12 bis 36 Monaten mit Begleitperson die Bibliothek, mit Singen, Reimen und Bilderbüchern, dazu Tipps zum Vorlesen. Anmeldung nötig, telefonisch oder per Mail in der Zweigstelle Langwasser.",
      "topics": [
       "bibliothek",
       "vorlesen",
@@ -110,15 +110,44 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung telefonisch unter 0911/231-4157 oder per E-Mail bei der Stadtbibliothek Langwasser"
+      "note": "Keine Platzanzeige. Anmeldung telefonisch unter 0911/231-4157 oder per E-Mail bei der Stadtbibliothek Langwasser."
      },
      "schedule": {
-      "kind": "monthly",
-      "nth": 3,
-      "weekday": "TH",
-      "start": "10:00",
-      "from": "2026-12-17",
-      "skipHolidays": false
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-17T10:00",
+        "end": "2026-12-17T11:00"
+       },
+       {
+        "start": "2027-01-21T10:00",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-02-18T10:00",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-03-18T10:00",
+        "end": "2027-03-18T11:00"
+       },
+       {
+        "start": "2027-04-15T10:00",
+        "end": "2027-04-15T11:00"
+       },
+       {
+        "start": "2027-05-13T10:00",
+        "end": "2027-05-13T11:00"
+       },
+       {
+        "start": "2027-06-10T10:00",
+        "end": "2027-06-10T11:00"
+       },
+       {
+        "start": "2027-07-08T10:00",
+        "end": "2027-07-08T11:00"
+       }
+      ]
      },
      "via": "stadt-vk"
     }
@@ -127,12 +156,22 @@
    "dated": {
     "2026-12-11": "a81798179ca7a19d3447f387b34da20fea6df8a25e43436296b9b3c218162ec1",
     "2026-12-17": "87a47ff89e56c9a3406d5d569cc7c4c570954cc4f3432a4a70e9bec0a2aa967b",
-    "2027-03-05": "e9f8cafa9dbdaa4ca970a48e1df2f4fa82533015087b7540c0ec8c317e5bdc13"
+    "2027-01-21": "63ef174695dcbad4283fe12bcbf92ce0a545811393aa9cd061c86cb9f3931694",
+    "2027-02-18": "04f7edeece67f46303a1fb85ef1ceea3b04447ae55eee4340b5dfdf229f02e18",
+    "2027-02-19": "069757513617a936859dd865723c8695e7305400b1582d6f2bcf6cd2bbdff653",
+    "2027-03-05": "e9f8cafa9dbdaa4ca970a48e1df2f4fa82533015087b7540c0ec8c317e5bdc13",
+    "2027-03-18": "08d4b88b414d67dab95dfed10c563412d59e789d4f92ff01e08754b452d6d041",
+    "2027-03-19": "a3ff65ac0ffbad10c6b61597894c4b6ea6ae05fdbab231e48f721609a255de4e",
+    "2027-04-15": "c60dd0669f08385461769e17f0abd48f3fe0c2b783c38f83e82dd98581ce51c2",
+    "2027-04-16": "f33d9e81ac1dc32909fc99dfe73388eb90491d78f91b6da60092fc0279ed2b1c",
+    "2027-05-13": "a898ffd41d1ec133bac590d62c58058b04be36ec7f8e50bcd9420dbc68044b6b",
+    "2027-06-10": "e635f756f5fd1e8af3093888786fa21ed1d973cdf04a59d7f29a41cc5fc853d5",
+    "2027-07-08": "79999fc7fcca8eeb0ee4420584b10d29709ae0e5e85ed4f760175c0196bf5fe7"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "changedAt": "2026-12-05T10:40:38+01:00",
    "sources": [
     "stadt-vk"
    ],

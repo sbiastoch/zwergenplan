@@ -2,132 +2,23 @@
  "version": 2,
  "units": {
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/": {
-   "events": [
-    {
-     "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg",
-     "title": "Babyschwimmen 3–6 Monate (freitags)",
-     "summary": "Spielerische Eltern-Kind-Gymnastik im warmen Wasser im Hallenbad Ebensee, freitags 10:45–11:15. Der Kurs läuft seit 25.09.2026; Anfragen an die Kursverwaltung schwimmen@post-sv.de.",
-     "topics": [
-      "babyschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
-     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
-     "category": "wasser",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 6
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Platz frei (Stand Seitenabruf)"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "10:45",
-      "end": "11:15",
-      "from": "2026-10-30",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg",
-     "title": "Babyschwimmen 6–12 Monate (freitags)",
-     "summary": "Spielerische Eltern-Kind-Gymnastik im warmen Wasser im Hallenbad Ebensee, freitags 11:15–11:45. Der Kurs läuft seit 25.09.2026; derzeit ausgebucht, Anfragen an schwimmen@post-sv.de.",
-     "topics": [
-      "babyschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
-     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
-     "category": "wasser",
-     "age": {
-      "minMonths": 6,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "ausgebucht (Stand Seitenabruf)"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "11:15",
-      "end": "11:45",
-      "from": "2026-10-30",
-      "skipHolidays": false
-     }
-    }
-   ],
-   "inputHash": "652251b6c2631d2e715f9500257c479dba5c8767fada0f2c5eb5c41b51ee3217",
+   "events": [],
+   "inputHash": "8685d80748e38f285e5e09f5740c095549126544b01659eccf2e17e5ee8c8048",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "pending": {
-    "inputHash": "8685d80748e38f285e5e09f5740c095549126544b01659eccf2e17e5ee8c8048",
-    "model": "haiku",
-    "events": []
-   },
+   "status": "keine-termine",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "changedAt": "2026-12-05T10:40:38+01:00",
+   "emptySince": "2026-12-05T10:40:38+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/": {
-   "events": [
-    {
-     "providerId": "post-sv-nuernberg",
-     "venueId": "post-sv-nuernberg",
-     "title": "Kleinkindschwimmen 2–3 Jahre, mittwochs 15:00 (Hallenbad Ebensee)",
-     "summary": "Kind und Begleitperson lernen gemeinsam das Element Wasser kennen, spielerisch mit Schwimmhilfen. Der Kurs läuft seit 23.09.2026; die Plätze sind laut Kurstabelle ausgebucht, Anfragen über die Kursverwaltung.",
-     "topics": [
-      "kleinkindschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
-     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
-     "category": "wasser",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Kurstabelle: ausgebucht. Anfrage an schwimmen@post-sv.de oder Tel. 0911-540554764"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "15:00",
-      "end": "15:45",
-      "from": "2026-11-04",
-      "skipHolidays": true
-     }
-    }
-   ],
-   "inputHash": "93c135fa4a41f2655268eb16cfbdfd98b1811a3cca0df51da5bd8fab8caf2e68",
+   "events": [],
+   "inputHash": "4fd7a0733ca871866e36debaa5255a6ac4fa3efacdf793234ce71fcb3400a4b1",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-03T00:14:21+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "pending": {
-    "inputHash": "4fd7a0733ca871866e36debaa5255a6ac4fa3efacdf793234ce71fcb3400a4b1",
-    "model": "haiku",
-    "events": []
-   },
+   "status": "keine-termine",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "changedAt": "2026-12-05T10:40:38+01:00",
+   "emptySince": "2026-12-05T10:40:38+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/": {
@@ -135,7 +26,7 @@
    "inputHash": "374e87af1ebeab2d75a9876d4971d1ba20fd7f12d823fd12fcc1f2eeabf03156",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -425,7 +316,7 @@
    "inputHash": "a71cfa0aed3009c42a977b8883996979b524b5974df3469ff8ae8fa6d59e0490",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -434,7 +325,7 @@
    "inputHash": "107832c74d46ac62e412ef801480b8f1d04e91e1a4d4f58124b136a2c8edf212",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   }

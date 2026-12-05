@@ -6,8 +6,8 @@
     {
      "providerId": "sternenhaus-kuf",
      "venueId": "sternenhaus-kuf",
-     "title": "WiWaWaldtraum – Mitmachtheater ab 2 Jahren",
-     "summary": "Trolli Tolpatsch und die Fee Fiofina im Zauberwald, ein Mitmachtheater für Kleinkinder. Tickets im Eventim-Shop; die Vorstellungen am 4.12. und 6.12. sind ausverkauft.",
+     "title": "WiWaWaldtraum – Mitmachtheater (ab 2 Jahren)",
+     "summary": "Mitmachtheater im Zauberwald: Trolli Tolpatsch legt eine Waldprüfung ab, und die Fee verwandelt sich dabei in mehrere Figuren. Einzelne Vorstellungen; eine der Vorstellungen im Horizont ist bereits ausverkauft.",
      "topics": [
       "theater"
      ],
@@ -23,15 +23,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets im Eventim-Webshop. Ausverkauft: 4.12. 14:30 und 6.12. 14:00. Für 5.12. 17:00 keine Ausverkauft-Meldung."
+      "note": "Vorstellung 6.12. 14:00 ausverkauft; Vorstellung 5.12. 17:00 nicht als ausverkauft markiert. Tickets im Eventim-Webshop."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-04T14:30",
-        "end": "2026-12-04T15:10"
-       },
        {
         "start": "2026-12-05T17:00",
         "end": "2026-12-05T17:40"
@@ -44,11 +40,11 @@
      }
     }
    ],
-   "inputHash": "7d2a28c7eaa4be512290410c777925a022666b4bfc22f58d846edfdb4af9ba37",
+   "inputHash": "bfab3b5f87a27127fe44d6fed7fd446ac03372d8a731dcb8c1dad457677b7d74",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "changedAt": "2026-12-05T10:40:38+01:00",
    "partsHash": "1773169258ff9b94e692feaa4cb6c79f6de49ce0e4ff6630b0de1afcb56cb389"
   },
   "kandidaten": {
@@ -97,12 +93,11 @@
    ],
    "inputHash": "1cbf33f2d533ecf2f48d8e8aeffc807bd6b81b9ce0a406ce42e2981e113f55a9",
    "dated": {
-    "2026-12-04": "78ff0fa35fb74da92f70e824d774414cc7f11320bb1691133b976b36c23bc144",
     "2026-12-05": "62d1fad8089b785741d9ac9585e998b29603519e50d19401ab4722351c878e2d"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "sources": [
     "stadt-vk"

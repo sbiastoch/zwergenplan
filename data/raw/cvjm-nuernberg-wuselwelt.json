@@ -6,12 +6,11 @@
     {
      "providerId": "cvjm-nuernberg-wuselwelt",
      "venueId": "cvjm-nuernberg-wuselwelt",
-     "title": "Wuselwelt – offene Bewegungszeit für Kinder 0–3 Jahre",
-     "summary": "Freispiel in der Turnhalle des CVJM-Hauses mit vorbereiteter Spielumgebung, Eltern oder Bezugspersonen sind dabei und tauschen sich aus. Jeden Freitag außer in den Ferien, ohne Anmeldung einfach kommen; Hallenschuhe oder ABS-Socken mitbringen.",
+     "title": "Wuselwelt – offene Bewegungszeit 0–3 Jahre (freitags)",
+     "summary": "Freies Spielen und Toben in der Turnhalle des CVJM mit vorbereiteter Spielumgebung, Kinder 0–3 Jahre mit Eltern oder Bezugsperson. Hallenschuhe oder ABS-Socken mitbringen. Einstieg jederzeit möglich, danach optional Kaffee im Café.",
      "topics": [
       "bewegung",
-      "spielplatz-indoor",
-      "eltern-kind-gruppe"
+      "spielplatz-indoor"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -26,7 +25,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offenes Angebot, keine Anmeldung erforderlich. Kontakt: wuselwelt@cvjm-nuernberg.de"
+      "note": "Offenes Angebot ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -35,34 +34,34 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-12-04",
+      "from": "2026-12-11",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "bdf9037d70f235d75e1acc619e28abf54733af61504e8903fc30728e9310b0dd",
+   "inputHash": "a383fbd22334916638774fd1c3ec6593e5780dc1ba9e893515a135fdbe781f67",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "changedAt": "2026-12-05T10:40:38+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
    "events": [],
-   "inputHash": "54ea2094fdb297d8294ded1067767922cd8277ff94b5bdd3cda13aa8de9bb434",
+   "inputHash": "331bd18e0a89f8d608a3d798bcd51a037dab000af472ad233f3b1d3266987e99",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "emptySince": "2026-12-04T03:27:24+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
    "events": [],
-   "inputHash": "a9ccb271e26a6980bef53d009496d06a0da6a8925a6c9a0ca3fec0f564724200",
+   "inputHash": "0ef3b2717d613a61fb0a6abf58c54fe408a6bcc124f6d23868cc9fc60fc8fd72",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "emptySince": "2026-11-24T12:31:01+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -109,6 +108,11 @@
    "status": "ok",
    "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
+   "pending": {
+    "inputHash": "7c62f678372f8e5faa79314623fecfbb9c9442a03b60537d81523ef8327991cd",
+    "model": "haiku",
+    "events": []
+   },
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "kandidaten": {
@@ -171,7 +175,6 @@
    ],
    "inputHash": "9014d4bb27ab7dbb3157a73c8dd388cfde0e579cdb5bcae0a8ad63e084098ab1",
    "dated": {
-    "2026-12-04": "69e33abdbd17c66eb8acda1b5dbf3bc14c526be521f1e9ba459a209f56e263ab",
     "2026-12-11": "e8946604a2d60dc87294512bac74150c8f227e784a9d58cba85bfe3bb2f637e5",
     "2026-12-18": "6674ae076561780f9c12bb5375b96d7ea8e1566c4b1b3485ea62997af85fc8ac",
     "2027-01-15": "ebfe88b867d0f5a277471a20f901165fd16c0047ae22e2658aef669979a8879c",
@@ -180,7 +183,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "frankenkids"

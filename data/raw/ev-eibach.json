@@ -153,7 +153,6 @@
    ],
    "inputHash": "0e82dc602ad5f902758163a29689aad3a66dcd1920d7ba797a7ba71d5f956701",
    "dated": {
-    "2026-12-04": "edc85741292c86feb98a784882be8c5132f3abc3289a1e2e73cf8ec2b5de38de",
     "2026-12-06": "4a609ceab58a914b01a2008ad2b9eafd98d413566b7663887e74700ef94b6778",
     "2026-12-07": "932ec1b6a9875b9ff16dc3f1470d6031a9be2f0bbf9ff8da54cb7bfe5b9e5006",
     "2026-12-08": "20161e25f120681403dbc11417524d067647a8354252a8b8f914d2411983b874",
@@ -311,7 +310,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "fba2a6efe99605faf2d92f3badbfe71942e1dd98593fb6249346c6ccbd4b1fc1"
   },
@@ -356,7 +355,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "sources": [
     "evtermine"

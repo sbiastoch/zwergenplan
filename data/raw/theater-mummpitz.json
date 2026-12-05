@@ -6,11 +6,11 @@
     {
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
-     "title": "Jazz für Kinder (Konzert ohne Altersgrenze)",
-     "summary": "Jazz-Konzert für Kinder ohne Altersgrenze im Theater Mummpitz, sonntags um 11 Uhr. Im Abruf waren alle sechs Vormittagstermine ausverkauft; Karten laufen über Reservix.",
+     "title": "Jazz für Kinder – Konzert im Theater Mummpitz",
+     "summary": "Jazzkonzert der Reihe „Jazz für Kinder“ ohne Altersgrenze; Eltern sind mit dabei. Alle Vorstellungen im Horizont sind laut Spielplan ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "musik",
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -20,7 +20,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Alle Termine im Abruf ausverkauft; Tickets über Reservix"
+      "note": "Alle Termine im Spielplan als ausverkauft markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -50,10 +50,10 @@
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Brummen und Summen mit dem Kontrabass",
-     "summary": "Klassisches Vormittagskonzert für Kinder ohne Altersgrenze mit dem Kontrabass. Die Vorstellung war im Abruf ausverkauft; Karten laufen über Reservix.",
+     "summary": "Klassisches Konzert für Kinder ohne Altersgrenze, Eltern sind dabei. Der Termin ist laut Spielplan ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "musik",
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -63,7 +63,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Im Abruf ausverkauft; Tickets über Reservix"
+      "note": "Im Spielplan als ausverkauft markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -78,10 +78,10 @@
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Die Oboe auf Reisen",
-     "summary": "Klassisches Vormittagskonzert für Kinder ohne Altersgrenze, in dem die Oboe vorgestellt wird. Die Vorstellung war im Abruf ausverkauft; Karten laufen über Reservix.",
+     "summary": "Klassisches Konzert für Kinder ohne Altersgrenze, Eltern sind dabei. Der Termin ist laut Spielplan ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "musik",
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -91,7 +91,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Im Abruf ausverkauft; Tickets über Reservix"
+      "note": "Im Spielplan als ausverkauft markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -105,11 +105,11 @@
     {
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder: Pfeif drauf! Die Blockflötenfamilie",
-     "summary": "Klassisches Vormittagskonzert für Kinder ohne Altersgrenze, das die Blockflötenfamilie vorstellt. Die Vorstellung war im Abruf ausverkauft; Karten laufen über Reservix.",
+     "title": "Klassik für Kinder: Pfeif drauf! Die Blockflötenfamilie stellt sich vor",
+     "summary": "Klassisches Konzert für Kinder ohne Altersgrenze, Eltern sind dabei. Der Termin ist laut Spielplan ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "musik",
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -119,7 +119,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Im Abruf ausverkauft; Tickets über Reservix"
+      "note": "Im Spielplan als ausverkauft markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -134,10 +134,10 @@
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Klingende und singende Violine",
-     "summary": "Klassisches Vormittagskonzert für Kinder ohne Altersgrenze mit der Violine, die klingt und singt. Die Vorstellung war im Abruf ausverkauft; Karten laufen über Reservix.",
+     "summary": "Klassisches Konzert für Kinder ohne Altersgrenze, Eltern sind dabei. Der Termin ist laut Spielplan ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "musik",
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -147,7 +147,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Im Abruf ausverkauft; Tickets über Reservix"
+      "note": "Im Spielplan als ausverkauft markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -162,10 +162,10 @@
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
      "title": "Klassik für Kinder: Vorhang auf für die Überraschung",
-     "summary": "Klassisches Vormittagskonzert für Kinder ohne Altersgrenze mit einer Überraschung auf der Bühne. Die Vorstellung war im Abruf ausverkauft; Karten laufen über Reservix.",
+     "summary": "Klassisches Konzert für Kinder ohne Altersgrenze, Eltern sind dabei. Der Termin ist laut Spielplan ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "musik",
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -175,7 +175,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Im Abruf ausverkauft; Tickets über Reservix"
+      "note": "Im Spielplan als ausverkauft markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -187,11 +187,11 @@
      }
     }
    ],
-   "inputHash": "0e3bddd610b9c2972690fb9811f941deed546aca0580c27d2107c4cc4e0b8731",
+   "inputHash": "06779537b11ee4e628b68340daacf64b005db3c36e3480031480b67c38adb8b1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "changedAt": "2026-12-05T10:40:38+01:00",
    "partsHash": "35534a05e45ec78c75433e4af4b6d7dfa3f5816cd79353a2c1c234fa0573313c"
   },
   "seite:https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/": {
@@ -244,7 +244,7 @@
    "inputHash": "73486eeb0d295c1cb347888c4480908255301c6210b6b7f9ce2416245fa423f5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-11-09T09:33:21+01:00",
    "partsHash": "67db435ae95f168364699da3314de5713a2fef4255efe206593843bd57c6c72e"
   },
@@ -300,7 +300,7 @@
    "inputHash": "0aefe8228423e85c9fd71f56ed62ee0d4f302c4647bef2582756d9258128dc7f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "67db435ae95f168364699da3314de5713a2fef4255efe206593843bd57c6c72e"
   },
@@ -319,7 +319,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids",

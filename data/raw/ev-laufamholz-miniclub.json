@@ -56,6 +56,15 @@
    "status": "ok",
    "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
+   "pending": {
+    "inputHash": "6f5fb68c166723310b6ad8a626bfd0ecb8c132cd8fa92e84115670af1641a160",
+    "dated": {
+     "2026-12-11": "8da231659ce7c7f212c3c87c0dd795366d0740b9313544a927bb30540a9eaf14",
+     "2026-12-18": "6923796fc88bc56217fea0d5757fba4cd5899ad8d3d474f3e88f89257cb7c0d6"
+    },
+    "model": "haiku",
+    "events": []
+   },
    "sources": [
     "evtermine"
    ],

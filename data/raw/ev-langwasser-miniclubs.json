@@ -157,7 +157,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -636,7 +636,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -675,9 +675,13 @@
    ],
    "inputHash": "109a72f1a39bef22740f66a490b8961c6868405cf63eb9c79bd89f51618bafa5",
    "model": "haiku",
-   "status": "ok",
+   "status": "fehler",
+   "reason": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html: robots.txt nicht erreichbar (The operation was aborted due to timeout)",
    "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
+   "failingSince": "2026-12-05T10:40:38+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-05T10:40:38+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
   "seite:http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html": {
@@ -716,9 +720,13 @@
    ],
    "inputHash": "514b8310743c6612ac0c4fc82a665bbce136aa7d2605a36c3f1c1ec1595ee752",
    "model": "haiku",
-   "status": "ok",
+   "status": "fehler",
+   "reason": "http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html: robots.txt nicht erreichbar (The operation was aborted due to timeout)",
    "checkedAt": "2026-12-04T03:27:24+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
+   "failingSince": "2026-12-05T10:40:38+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-05T10:40:38+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
   "kandidaten": {
@@ -995,7 +1003,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-05T10:40:38+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "sources": [
     "evtermine"
