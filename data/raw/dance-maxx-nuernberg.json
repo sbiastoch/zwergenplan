@@ -95,7 +95,7 @@
    "inputHash": "9c2466d3c91ede132d12677b151f55bb523772abf51b0b207c40e50f5adc4ea8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
@@ -104,7 +104,7 @@
    "inputHash": "0c88e3cbb34f2146658990c623d6e3712bd624832e44436eb9e67931e4d10053",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
@@ -113,7 +113,7 @@
    "inputHash": "d3ae6ea65be28cc4efdd51ff8c36747e31ab565cea40e9d959dc577eab327bc3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
@@ -122,7 +122,7 @@
    "inputHash": "96688352c99234685671729332d22825f6fafd0483e178de55e0217d60e0f166",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   }
@@ -130,7 +130,7 @@
  "beilagen": {
   "seite:https://calendly.com/dance-maxx-info/kostenlose-probestunde-fitdankbaby-in-nurnberg": {
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00"
+   "checkedAt": "2026-12-06T10:21:06+01:00"
   }
  }
 }

@@ -6,8 +6,8 @@
     {
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
-     "title": "Baby & Museum: Kunst- und Architekturführung mit Baby",
-     "summary": "Kurzführung für Erwachsene mit Babys durch das Neue Museum, zu monatlich wechselnden Themen. Pausen zum Füttern und Wickeln sind eingeplant, danach Austausch bei Kaffee. Kinderwagen und Trage sind erlaubt. Eintritt 3 € zzgl. Museumseintritt.",
+     "title": "Baby & Museum: Kurzführung für Erwachsene mit Babys",
+     "summary": "Rund 60-minütige Kurzführung im Neuen Museum zu monatlich wechselnden Themen, mit Pausen zum Füttern und Wickeln. Danach Kaffee zum Austausch. Kinderwagen und Trage sind erlaubt.",
      "topics": [
       "museum"
      ],
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Termin 11.12.2026 ausverkauft"
+      "note": "Termin Fr 11.12.2026, 10:30 ausverkauft"
      },
      "schedule": {
       "kind": "dates",
@@ -37,19 +37,19 @@
      }
     }
    ],
-   "inputHash": "638e019c1b662afea4b42d54fea79a858b8ff66513f5935ec4f10b182367b6c8",
+   "inputHash": "a735a6a3effad1950a8ed4931065f56419e7b579a33609f0bbca65d1e4035c46",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
    "events": [],
-   "inputHash": "1e131f7d48b9d1d15cc138d2fcadf81c4684766cc6c6369abc3cafd4d894e4af",
+   "inputHash": "f605bfed8809a4e8736bf554c8c95e7b22c1831e04707aeca93b8990eae7df71",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "emptySince": "2026-11-28T10:18:30+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
@@ -139,7 +139,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

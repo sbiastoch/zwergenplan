@@ -6,49 +6,15 @@
     {
      "providerId": "ev-melanchthon-ziegelstein",
      "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren (dienstags)",
-     "summary": "Offene Gruppe für Eltern mit Kindern von 0 bis 3 Jahren im Gemeindehaus Ziegelstein, dienstags 9:30–11:00 Uhr. Angaben zur Anmeldung stehen in der Quelle nicht; bei Fragen die Gemeinde kontaktieren.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/ical?vid=574",
-     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; bei Fragen Gemeindebüro Melanchthonkirche kontaktieren."
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:30",
-      "end": "11:00",
-      "from": "2026-12-08",
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "ev-melanchthon-ziegelstein",
-     "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe 0–3 Jahre (dienstags 9:30 Uhr)",
-     "summary": "Eltern-Kind-Gruppe im Gemeindehaus der Melanchthonkirche Ziegelstein für Eltern mit Kindern von 0 bis 3 Jahren, dienstags 9:30–11:00 Uhr. Anmeldung und Kosten stehen im Kalendereintrag nicht; vorher bei der Gemeinde nachfragen.",
+     "title": "Eltern-Kind-Gruppe für Kinder von 0–3 Jahren (dienstags)",
+     "summary": "Dienstags von 9:30 bis 11:00 Uhr treffen sich Eltern mit ihren Kindern von 0 bis 3 Jahren im Gemeindehaus der Melanchthonkirche Ziegelstein. Die Termine stehen im Gemeindekalender; Anmeldung und Kosten sind dort nicht genannt.",
      "topics": [
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8300934.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8109716.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -57,11 +23,91 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Kein Hinweis auf Plätze oder Anmeldung im Kalendereintrag; Nachfrage bei der Ev. Melanchthonkirche Ziegelstein"
+      "note": "Keine Platzangabe im Termineintrag; bei Fragen direkt an die Gemeinde wenden."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
+       {
+        "start": "2026-12-08T09:30",
+        "end": "2026-12-08T11:00"
+       },
+       {
+        "start": "2026-12-15T09:30",
+        "end": "2026-12-15T11:00"
+       },
+       {
+        "start": "2026-12-22T09:30",
+        "end": "2026-12-22T11:00"
+       },
+       {
+        "start": "2027-01-12T09:30",
+        "end": "2027-01-12T11:00"
+       },
+       {
+        "start": "2027-01-19T09:30",
+        "end": "2027-01-19T11:00"
+       },
+       {
+        "start": "2027-01-26T09:30",
+        "end": "2027-01-26T11:00"
+       },
+       {
+        "start": "2027-02-02T09:30",
+        "end": "2027-02-02T11:00"
+       },
+       {
+        "start": "2027-02-16T09:30",
+        "end": "2027-02-16T11:00"
+       },
+       {
+        "start": "2027-02-23T09:30",
+        "end": "2027-02-23T11:00"
+       },
+       {
+        "start": "2027-03-02T09:30",
+        "end": "2027-03-02T11:00"
+       },
+       {
+        "start": "2027-03-09T09:30",
+        "end": "2027-03-09T11:00"
+       },
+       {
+        "start": "2027-03-16T09:30",
+        "end": "2027-03-16T11:00"
+       },
+       {
+        "start": "2027-04-06T09:30",
+        "end": "2027-04-06T11:00"
+       },
+       {
+        "start": "2027-04-13T09:30",
+        "end": "2027-04-13T11:00"
+       },
+       {
+        "start": "2027-04-20T09:30",
+        "end": "2027-04-20T11:00"
+       },
+       {
+        "start": "2027-04-27T09:30",
+        "end": "2027-04-27T11:00"
+       },
+       {
+        "start": "2027-05-04T09:30",
+        "end": "2027-05-04T11:00"
+       },
+       {
+        "start": "2027-05-11T09:30",
+        "end": "2027-05-11T11:00"
+       },
+       {
+        "start": "2027-06-01T09:30",
+        "end": "2027-06-01T11:00"
+       },
+       {
+        "start": "2027-06-08T09:30",
+        "end": "2027-06-08T11:00"
+       },
        {
         "start": "2027-06-15T09:30",
         "end": "2027-06-15T11:00"
@@ -69,7 +115,35 @@
        {
         "start": "2027-06-22T09:30",
         "end": "2027-06-22T11:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "ev-melanchthon-ziegelstein",
+     "venueId": "ev-melanchthon-ziegelstein",
+     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren (dienstags)",
+     "summary": "Treffen für Eltern mit ihren Kindern von 0 bis 3 Jahren im Gemeindehaus Ziegelstein, dienstags 9:30–11:00 Uhr. Der Kalendereintrag nennt keine Angaben zu Anmeldung und Kosten.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8300936.html",
+     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Angabe im Kalendereintrag; Anmeldung und Kosten bei der Gemeinde erfragen."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-06-29T09:30",
         "end": "2027-06-29T11:00"
@@ -96,8 +170,6 @@
    ],
    "inputHash": "e7e200d6e8a22eb245aeae6783534cf554ac015a072d78fc5f8e45aa693359d3",
    "dated": {
-    "2026-12-05": "d6781ed4d4d8c67407dc06582e63927d787d3ab358fe9c85d389e11b59ce9102",
-    "2026-12-06": "e1ecd051c5a381773424c01b551a65746e38c4ac6e01bceb00a8911bb69e92ea",
     "2026-12-07": "d7fd2b6289c8322200eecd1b0451f029721e43a3b747af067fc07575442efb23",
     "2026-12-08": "6749acaa82bdfc15053ccffa50ce81189c5287942d13b87da6f781fee3fb9cba",
     "2026-12-09": "37453960a0f2b4e61eccd1351b6ec17fa9e0a7cca4d7459b9303706b53df0387",
@@ -189,8 +261,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "7a588f5684743d34f43b434b2b4bca9b975902153d2249675e9a712e6c1c9142"
   },
   "kandidaten": {
@@ -366,7 +438,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-12-05T10:40:38+01:00",
    "sources": [
     "evtermine"

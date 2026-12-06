@@ -6,8 +6,8 @@
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Babyschwimmen ab 3 Monate, Sa 9:30 (Start 23.01.2027)",
-     "summary": "Babyschwimmkurs für Babys ab 3 Monaten, samstags 9:30 Uhr im Kursort Kontumazgarten 4–19 (Kliniken Dr. Erler). Anmeldung über die Buchungsseite; laut Buchungssystem sind Plätze frei.",
+     "title": "Babyschwimmen Sa 9:30 Uhr (ab 3 Monate), Start 23.01.2027",
+     "summary": "Babyschwimmen für Babys ab 3 Monaten in den Kliniken Dr. Erler, samstags vormittags, acht Termine von Ende Januar bis Mitte März 2027. Anmeldung über die Buchungsseite.",
      "topics": [
       "babyschwimmen"
      ],
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über die Buchungsseite; Kursinstanz laut Buchungssystem buchbar"
+      "note": "Freie Plätze laut Buchungsseite; Buchung über Kursolino"
      },
      "schedule": {
       "kind": "weekly",
@@ -40,8 +40,8 @@
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Babyschwimmen ab 3 Monate, Sa 10:15 (Start 23.01.2027)",
-     "summary": "Babyschwimmkurs für Babys ab 3 Monaten, samstags 10:15 Uhr im Kursort Kontumazgarten 4–19 (Kliniken Dr. Erler). Anmeldung über die Buchungsseite; laut Buchungssystem sind Plätze frei.",
+     "title": "Babyschwimmen Sa 10:15 Uhr (ab 3 Monate), Start 23.01.2027",
+     "summary": "Babyschwimmen für Babys ab 3 Monaten in den Kliniken Dr. Erler, samstags vormittags, acht Termine von Ende Januar bis Mitte März 2027. Anmeldung über die Buchungsseite.",
      "topics": [
       "babyschwimmen"
      ],
@@ -58,7 +58,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über die Buchungsseite; Kursinstanz laut Buchungssystem buchbar"
+      "note": "Freie Plätze laut Buchungsseite; Buchung über Kursolino"
      },
      "schedule": {
       "kind": "weekly",
@@ -74,8 +74,8 @@
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Babyschwimmen ab 3 Monate, Sa 10:15 (Start 20.03.2027)",
-     "summary": "Babyschwimmkurs für Babys ab 3 Monaten, samstags 10:15 Uhr im Kursort Kontumazgarten 4–19 (Kliniken Dr. Erler). Anmeldung über die Buchungsseite; laut Buchungssystem sind Plätze frei.",
+     "title": "Babyschwimmen Sa 10:15 Uhr (ab 3 Monate), Start 20.03.2027",
+     "summary": "Babyschwimmen für Babys ab 3 Monaten in den Kliniken Dr. Erler, samstags vormittags, zehn Termine von Ende März bis Ende Mai 2027. Anmeldung über die Buchungsseite.",
      "topics": [
       "babyschwimmen"
      ],
@@ -92,7 +92,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über die Buchungsseite; Kursinstanz laut Buchungssystem buchbar"
+      "note": "Freie Plätze laut Buchungsseite; Buchung über Kursolino"
      },
      "schedule": {
       "kind": "weekly",
@@ -106,11 +106,11 @@
      }
     }
    ],
-   "inputHash": "354fc5366a9fed8213a19e56715bd66d08887a7cdb66d0c4b9da8b33e1c05cc8",
+   "inputHash": "1958a5f2e4fcbe81d5931cc3114c055d9b0717658b6aab46abd8421e38b5a645",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "af30022381f70d519ba33965e65b3cf352e86a32734bb09c23c093e407046922"
   },
   "seite:https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291": {
@@ -118,8 +118,8 @@
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Minis ab 1 Jahr: Kleinkindschwimmen samstags 9:30 Uhr",
-     "summary": "Wassergewöhnung für Kinder ab einem Jahr, samstags um 9:30 Uhr in den Kliniken Dr. Erler. Der Kurs ist laut Buchungsseite ausgebucht.",
+     "title": "Minis ab 1 Jahr – Samstag 9:30 (Start 20.03.2027)",
+     "summary": "Schwimmkurs für Kleinkinder ab 12 Monaten, samstags um 9:30 Uhr im Kurs in den Kliniken Dr. Erler (Kontumazgarten). Laut Buchungssystem ist dieser Kurs ausgebucht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -136,7 +136,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht (SoldOut)"
+      "note": "Kurs ausgebucht (Buchungssystem: SoldOut)"
      },
      "schedule": {
       "kind": "weekly",
@@ -150,11 +150,11 @@
      }
     }
    ],
-   "inputHash": "97c43d564d24051444da80087208d7ddbcc715431c1371ea8342fe36ad586e80",
+   "inputHash": "193c7e7033059f63dbfc814906fdd31bd453a479ca153606b78704ce1c65c56e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "a84bb2ed546ae4814a96439cd5b0b540a11301612e87220b19845c91708fd1a7"
   },
   "seite:https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292": {
@@ -162,8 +162,8 @@
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Schwimmkurs Maxis ab 2 Jahre – Sa 11 Uhr, Start 23.01.2027",
-     "summary": "Schwimmkurs für Kinder ab 2 Jahren in den Kliniken Dr. Erler, samstags um 11 Uhr bis 13. März 2027. Derzeit ausgebucht, die Buchungsseite zeigt keine freien Plätze.",
+     "title": "Maxis-Schwimmkurs ab 2 Jahre (Sa 11:00, Start 23.01.2027)",
+     "summary": "Schwimmkurs für Kinder ab 2 Jahren im Bad der Kliniken Dr. Erler, samstags 11:00, acht Termine bis 13.03.2027. Ausgebucht. Ob Eltern dabei sind, steht auf der Seite nicht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -180,7 +180,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Ausgebucht laut Buchungsseite (Kliniken Dr. Erler, Kurs NDE-23.01.)"
+      "note": "Kurs ist ausgebucht."
      },
      "schedule": {
       "kind": "weekly",
@@ -189,15 +189,15 @@
       ],
       "start": "11:00",
       "from": "2027-01-23",
-      "until": "2027-03-13",
+      "count": 8,
       "skipHolidays": false
      }
     },
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Schwimmkurs Maxis ab 2 Jahre – Sa 11 Uhr, Start 20.03.2027",
-     "summary": "Schwimmkurs für Kinder ab 2 Jahren in den Kliniken Dr. Erler, samstags um 11 Uhr bis 22. Mai 2027. Laut Buchungsseite sind noch Plätze frei.",
+     "title": "Maxis-Schwimmkurs ab 2 Jahre (Sa 11:00, Start 20.03.2027)",
+     "summary": "Schwimmkurs für Kinder ab 2 Jahren im Bad der Kliniken Dr. Erler, samstags 11:00, zehn Termine bis 22.05.2027. Ob Eltern dabei sind, steht auf der Seite nicht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -214,7 +214,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Plätze frei laut Buchungsseite (Kliniken Dr. Erler, Kurs NDE-20.03.)"
+      "note": "Buchbar laut Buchungsseite (keine Platzzahl angegeben)."
      },
      "schedule": {
       "kind": "weekly",
@@ -223,16 +223,16 @@
       ],
       "start": "11:00",
       "from": "2027-03-20",
-      "until": "2027-05-22",
+      "count": 10,
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "038a5bdd76b2f3b79a8f7928f44fc7eb7eb4149527b7f4c4aa41698902019e4b",
+   "inputHash": "d9f9a8381bd671f95429d7b070b1903289cc6b994fb16440474228d65e9f81aa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "2dbca5b3382f77e652ff85c49279a49db4118d6b0d169dda8535979136d77bff"
   }
  }

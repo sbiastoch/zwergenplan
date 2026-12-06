@@ -6,15 +6,15 @@
     {
      "providerId": "hebamme-elena-paulus",
      "venueId": "hebamme-elena-paulus",
-     "title": "Babymassage-Kurs (ab 4 Wochen bis 6 Monate)",
-     "summary": "Sanfte Massage mit dem Baby zur Förderung der Bindung und zur Entspannung, dienstags 9:00–9:45 Uhr in Nürnberg-Fischbach. Der Start ist laut Seite voraussichtlich am 16.02.2027, Gebühr 65 € inkl. Skript.",
+     "title": "Babymassage (ab 4 Wochen bis 6 Monate)",
+     "summary": "Sanfte Massage und Körperkontakt fördern Bindung und Entspannung von Baby und Eltern. Fünf Dienstagstermine; der Starttermin 16.02.2027 ist laut Anbieter voraussichtlich. Anmeldung und Plätze bitte bei der Hebamme erfragen.",
      "topics": [
       "babymassage"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "65 Euro (inkl. Skript)",
+     "price": "65 € (inkl. Skript)",
      "url": "https://www.elena-paulus.de/kurse",
      "sourceUrl": "https://www.elena-paulus.de/kurse",
      "category": "babykurse",
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf der Seite."
+      "note": "Keine Platzangabe auf der Seite; Anmeldung bei Hebamme Elena Paulus erfragen"
      },
      "schedule": {
       "kind": "weekly",
@@ -34,16 +34,16 @@
       "start": "09:00",
       "end": "09:45",
       "from": "2027-02-16",
-      "until": "2027-03-16",
+      "count": 5,
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "d2c900a7cd0950e820bf28430f029b9665768aecdfbd4913da99b5aa17912c8c",
+   "inputHash": "66f6f2a05aad3918b82018a43d5620284821a1c86cedc1dbc56e120350a0b0da",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-11-21T09:41:55+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "bb9d6fde7e81c173cbc00f829ce7d140fffc7ecaefde6f88961af01e5c6d26bb"
   }
  }

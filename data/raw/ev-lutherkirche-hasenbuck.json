@@ -6,8 +6,8 @@
     {
      "providerId": "ev-lutherkirche-hasenbuck",
      "venueId": "ev-lutherkirche-hasenbuck",
-     "title": "Krabbelgruppe im Pfarramt Lutherkirche (dienstags)",
-     "summary": "Regelmäßige Krabbelgruppe für Babys und Kleinkinder mit ihren Eltern im Keller des Pfarramts, Zugang vom Garten. Im Dezember 2026 sind drei Termine eingetragen.",
+     "title": "Krabbelgruppe (dienstags, Pfarramt Lutherkirche)",
+     "summary": "Regelmäßige Krabbelgruppe im Keller des Pfarramts (Zugang vom Garten). Eingetragen sind Termine am 8., 15. und 22.12.2026, danach keine in der Quelle. Kosten und Anmeldung stehen nicht in der Quelle; im Pfarramt nachfragen.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -18,13 +18,9 @@
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8146749.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=571",
      "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung; Rückfragen beim Pfarramt Lutherkirche"
+      "note": "Keine Angabe zur Anmeldung in der Quelle; Nachfrage im Pfarramt Lutherkirche."
      },
      "schedule": {
       "kind": "dates",
@@ -47,7 +43,6 @@
    ],
    "inputHash": "a0108ccb4f8fe493aff87dbcab8df70cdbb41277343519898856532532a985f6",
    "dated": {
-    "2026-12-06": "437ab6ee1aab4ff9f59539a814aa880cd727c7dabcd3513669bffb40ade07a81",
     "2026-12-07": "524529de08ca69edd026210f898fbc1bcbdb4cf97398ee6ed01b0de83efdcd7e",
     "2026-12-08": "bef6c27a723d7aaf828b5415e8065b841ca9571aaf54a6f2318494384bf4d462",
     "2026-12-09": "541149c714554ba4bb940a41dbb1232788af3700fb2ab60b883fa2ea27503662",
@@ -80,8 +75,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "4997115d57eea8441ea456e2b3761ec206a77bdc46a1b3ec23688c24be8d9b27"
   },
   "kandidaten": {
@@ -134,7 +129,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "evtermine"

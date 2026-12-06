@@ -6,10 +6,11 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe Dienstag (3 Monate bis 3 Jahre)",
-     "summary": "Treffen für Mütter und Eltern mit Babys und Kleinkindern bis 3 Jahre im Haus der Begegnung. Im Dezember 2026 am 8. und 15. Dezember, jeweils 9:30 bis 11:30 Uhr.",
+     "title": "Mutter-Kind-Gruppe Dienstag (Kinder 3 Monate–3 Jahre)",
+     "summary": "Offene Mutter-Kind-Gruppe im Haus der Begegnung für Kinder von 3 Monaten bis 3 Jahren, dienstags 9:30–11:30 Uhr. Im Kalender stehen Termine bis 15.12.; Anmeldung und Kosten sind dort nicht angegeben.",
      "topics": [
-      "eltern-kind-gruppe"
+      "eltern-kind-gruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -23,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zu Plätzen oder Anmeldung auf der Quelle."
+      "note": "Im Kalender keine Angabe zur Anmeldung; bei Fragen über die Gemeinde Fischbach erfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -42,10 +43,11 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe Donnerstag (3 Monate bis 3 Jahre)",
-     "summary": "Treffen für Mütter und Eltern mit Babys und Kleinkindern bis 3 Jahre im Haus der Begegnung. Im Dezember 2026 am 10. und 17. Dezember, jeweils 9:30 bis 10:30 Uhr.",
+     "title": "Mutter-Kind-Gruppe Donnerstag (Kinder 3 Monate–3 Jahre)",
+     "summary": "Offene Mutter-Kind-Gruppe im Haus der Begegnung für Kinder von 3 Monaten bis 3 Jahren, donnerstags 9:30–10:30 Uhr. Im Kalender stehen Termine bis 17.12.; Anmeldung und Kosten sind dort nicht angegeben.",
      "topics": [
-      "eltern-kind-gruppe"
+      "eltern-kind-gruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -59,7 +61,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zu Plätzen oder Anmeldung auf der Quelle."
+      "note": "Im Kalender keine Angabe zur Anmeldung; bei Fragen über die Gemeinde Fischbach erfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -78,7 +80,7 @@
    ],
    "inputHash": "0d786924c6f71bec5dc879f39c8ed104c247624126309ab6770b95fd7b007770",
    "dated": {
-    "2026-12-06": "6fddd82016fbd09170ae020c523b1cd363ba17c1220ebb3b7c0f0ac866cbb0f8",
+    "2026-12-06": "09661113a2c4c4f3f5606ce19b8d341a777ab8ee71d66483c84cc8ff33bd8415",
     "2026-12-07": "3fa1f02dae69a9f4a58524ee158001436d922c31fbd0cc391ca30e75c72e2564",
     "2026-12-08": "6dc5f15f8899da58175b1738d46d8cc458efbc9be75429f36e403daf48be85ed",
     "2026-12-10": "ebe605884d018d9a329b2b3da30b6b2a1a73da836e9cd0fea18384c7719a8aef",
@@ -101,6 +103,7 @@
     "2027-01-17": "fc278f67eaf0d6c64f12b7299517f01216d5eeb7b698e8403bddc91c603efced",
     "2027-01-23": "d9ede5b6a35581357f161725d34f27f25e9234be7024a16bc5bc3ea27d762434",
     "2027-01-24": "afd3fc019c1bcafba3605f72b89f047aba4c4d96f87efbf65b57c5841089b57a",
+    "2027-01-30": "af86259e009d2c982407270eb98b57ff1bdcefe61ec606033ecba5ca7d8ea4c6",
     "2027-01-31": "b9304ad97c22ba2a0126aa1b72d246c687f1a40b865b17b422e71e807a58f1cc",
     "2027-02-01": "0ffc56103948fbdfb14b31997c4d573b01fd392ee45374a866fcc0a43c27b747",
     "2027-02-03": "ffb2e4df2fe8d19ba85de2d3f0545d91a685196e5374845a668e7f63a4c20972",
@@ -133,8 +136,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "d7bdfa5dfc673ef24ea44d79155ceb596d1cdbc06557d29dc3f2f911053987ba"
   },
   "kandidaten": {
@@ -259,7 +262,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "sources": [
     "evtermine"
