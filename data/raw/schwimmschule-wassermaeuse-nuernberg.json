@@ -6,8 +6,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Babyschwimmen (3–12 Monate), Start 07.12.2026",
-     "summary": "Wassergewöhnung für Babys von 3 bis 12 Monaten gemeinsam mit einer Begleitperson in der Boxdorfer Werkstatt. Der Termin ist derzeit ausgebucht.",
+     "title": "Babyschwimmen (3–12 Mon.) – Kursstart 07.12.2026",
+     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten. Laut Buchungssystem ist der Kurs ausgebucht.",
      "topics": [
       "babyschwimmen"
      ],
@@ -37,8 +37,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Babyschwimmen (3–12 Monate), Start 21.02.2027",
-     "summary": "Wassergewöhnung für Babys von 3 bis 12 Monaten mit Begleitperson im Langwasser Bad. Es ist kein Platz frei, eine Person steht auf der Warteliste.",
+     "title": "Babyschwimmen (3–12 Mon.) – Kursstart 21.02.2027",
+     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten in Langwasser. Der Kurs ist voll; es gibt eine Warteliste mit einem Eintrag.",
      "topics": [
       "babyschwimmen"
      ],
@@ -67,40 +67,9 @@
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
-     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Babyschwimmen 2 (ab 8 Monate), Start 22.02.2027",
-     "summary": "Wasserspaß für Babys ab 8 Monaten mit Begleitperson in der Boxdorfer Werkstatt. Zum Zeitpunkt der Abfrage sind alle 10 Plätze frei.",
-     "topics": [
-      "babyschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-     "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
-     "age": {
-      "minMonths": 8,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei",
-      "note": "10 Plätze frei"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-22T16:20"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Kleinkinderschwimmen (ab 15 Monate), Start 21.02.2027",
-     "summary": "Wasserspaß für Kleinkinder ab 15 Monaten zusammen mit einem Elternteil im Langwasser Bad. Der Termin ist ausgebucht.",
+     "title": "Kleinkinderschwimmen (ab 15 Mon.) – Kursstart 21.02.2027",
+     "summary": "Wassergewöhnung für Kleinkinder ab 15 Monaten in Langwasser. Laut Buchungssystem ist der Kurs ausgebucht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -130,8 +99,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 Jahren), Start 21.02.2027",
-     "summary": "Schwimmen mit einem Elternteil für Kinder ab 2,5 Jahren im Langwasser Bad. Der Termin ist ausgebucht.",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.) – Kursstart 21.02.2027",
+     "summary": "Gemeinsames Schwimmen für Eltern und Kinder ab 2,5 Jahren in Langwasser. Laut Buchungssystem ist der Kurs ausgebucht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -157,13 +126,44 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
+     "title": "Babyschwimmen 2 (ab 8 Mon.) – Kursstart 22.02.2027",
+     "summary": "Babyschwimmen für Babys ab 8 Monaten in der Boxdorfer Werkstatt. Laut Buchungssystem sind alle 10 Plätze frei.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "10 von 10 Plätzen frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-22T16:20"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "99c51754355cffcb8298cb9a3f0336eca137f0b2e4b1b0b54da4a6a13095d479",
+   "inputHash": "272e4d2a4536a63e7c6f3c6faaf853fc8c010a476740a6c34c168dd291f614c0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "e214e5f818d739a00baad01c33c44a169546b2e788677037cad30c1990911103"
   }
  }

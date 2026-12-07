@@ -6,8 +6,8 @@
     {
      "providerId": "cvjm-nuernberg-wuselwelt",
      "venueId": "cvjm-nuernberg-wuselwelt",
-     "title": "Wuselwelt – freie Bewegungszeit für Kinder 0–3 mit Eltern",
-     "summary": "Freispiel in der vorbereiteten Turnhalle im CVJM-Haus, Eltern oder Großeltern begleiten die Kleinen. Keine Anmeldung und keine Kosten; Hallenschuhe oder ABS-Socken mitbringen. Anschließend ist ein Kaffee oder Tee in der Kostbar möglich.",
+     "title": "Wuselwelt – offene Bewegungszeit für Kinder 0–3 Jahre",
+     "summary": "Freispiel in der Turnhalle im CVJM-Haus mit vorbereiteter Spielumgebung; Eltern tauschen sich aus. Hallenschuhe oder ABS-Socken mitbringen. Kostenlos, ohne Anmeldung, im Anschluss Kaffee oder Tee im Café Kostbar möglich.",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offenes Angebot, keine Anmeldung nötig"
+      "note": "Offenes Angebot ohne Anmeldung; Kontakt: wuselwelt@cvjm-nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -39,29 +39,29 @@
      }
     }
    ],
-   "inputHash": "7d287ab67cb60921f018a6ea7262d296e4c39c3dad6e9ba85896a4624556ad2e",
+   "inputHash": "6aa2fb81f45bb4a3b9b70c429d84aa1186bdd13e0b54248c82b956b611994001",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
-   "changedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
    "events": [],
-   "inputHash": "6d26d1e2d6821c700d7deb3f560d0f0ad195bcb4282d847f95ae4c85bddba89b",
+   "inputHash": "f59c2c37aa420cbbea7dac89211e83f68e97026cdf94d318ddabaebccd5c9c1e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "emptySince": "2026-12-04T03:27:24+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
    "events": [],
-   "inputHash": "9dfc8c9b75b827a13e69e07e7277c8b1c0c5e83e75510f99a5e7bc3baa0658da",
+   "inputHash": "b90609be2392d648b6d084643a0f7416695894a15526bf560ea4a42421def5c0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "emptySince": "2026-11-24T12:31:01+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -108,6 +108,11 @@
    "status": "ok",
    "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-12-06T10:21:06+01:00",
+   "pending": {
+    "inputHash": "36b8758dcc0adcfc4c9a5f7b42647494dd877dd7a20f728ba7eda50c80ace016",
+    "model": "haiku",
+    "events": []
+   },
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "kandidaten": {
@@ -178,7 +183,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "frankenkids"

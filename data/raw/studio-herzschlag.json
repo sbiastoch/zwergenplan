@@ -147,7 +147,7 @@
    "inputHash": "c9b9e44ddfb84970b70871a8aabddec868990ec648cb23c5fd5e4ce2141b0f50",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -405,7 +405,7 @@
    "inputHash": "0bd74d66f79fbe1a62c9f8b8500f7ac241b72bf3d5497468b9d260fdec2a7dac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -414,7 +414,7 @@
    "inputHash": "45297fd07bb7faa675bf0027ce1c8577d85057527fa33c8ff58d743647989d1d",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -423,7 +423,7 @@
    "inputHash": "d9772f4c83b4da1f73fa770816b140e4b657498a039f356011950f270567a3c7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
@@ -432,9 +432,13 @@
    "events": [],
    "inputHash": "8502a8b9608a0cae337c2f787bf8517703038a9eb6772d93bf9a6b907ef7f5e7",
    "model": "haiku",
-   "status": "keine-termine",
+   "status": "fehler",
+   "reason": "https://studioherzschlag.de/angebot/kursart-offener-treff/: Vorab-Auflösung: fetch failed (fetch failed)",
    "checkedAt": "2026-12-06T10:21:06+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
+   "failingSince": "2026-12-07T11:24:07+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-07T11:24:07+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "seite:https://studioherzschlag.de/kurse-ab-september/": {
@@ -1459,7 +1463,7 @@
    "inputHash": "7cae72c438fb3734ea66bf06701df59c3721260c58570e17aec2e5a485700bfc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "partsHash": "9db45cc5a1d2c9375b1f1575385c64979b5743bda545f07e340e1eaf70618558"
   },
@@ -1593,7 +1597,7 @@
    "inputHash": "ae43a482b8a7c2340593978ccef3747d49e7f7f6d2e6d78e7576c7651d39c5ca",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1789,7 +1793,7 @@
    "inputHash": "c46416e97aac67e6dbe581e426f553f80bb743dbfcab5778bdfc3ce243a224ca",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1798,12 +1802,11 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "HerzZeit – Vom Winter zum Frühling (Kinder 1,5–3 Jahre mit Mama)",
-     "summary": "Eltern-Kind-Gruppe mit Spielen, Gestalten mit verschiedenen Materialien und Austausch unter Mamas, Kaffee inklusive. 10 Termine dienstags 14–15 Uhr, auch am Faschingsdienstag. Anmeldung und Preis über die Buchungsseite des externen Anbieters.",
+     "title": "HerzZeit – Vom Winter zum Frühling (1,5–3 Jahre mit Mama)",
+     "summary": "Wöchentliche Spielgruppe für Kinder von 1,5 bis 3 Jahren und ihre Mamas: gemeinsames Spielen und Gestalten, kurze Impulse, Austausch unter den Müttern, Kaffee inklusive. Findet auch am Faschingsdienstag statt. Anmeldung über die Buchungsseite des externen Partners.",
      "topics": [
-      "spielgruppe",
       "eltern-kind-gruppe",
-      "muetter"
+      "elterntreff"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -1817,77 +1820,43 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über die Buchungsseite des externen Anbieters; Platzangabe nicht sichtbar"
+      "note": "Anmeldung über die Buchungsseite des externen Anbieters; keine Platzangabe sichtbar"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-12T14:00",
-        "end": "2027-01-12T15:00"
-       },
-       {
-        "start": "2027-01-19T14:00",
-        "end": "2027-01-19T15:00"
-       },
-       {
-        "start": "2027-01-26T14:00",
-        "end": "2027-01-26T15:00"
-       },
-       {
-        "start": "2027-02-02T14:00",
-        "end": "2027-02-02T15:00"
-       },
-       {
-        "start": "2027-02-09T14:00",
-        "end": "2027-02-09T15:00"
-       },
-       {
-        "start": "2027-02-16T14:00",
-        "end": "2027-02-16T15:00"
-       },
-       {
-        "start": "2027-02-23T14:00",
-        "end": "2027-02-23T15:00"
-       },
-       {
-        "start": "2027-03-02T14:00",
-        "end": "2027-03-02T15:00"
-       },
-       {
-        "start": "2027-03-09T14:00",
-        "end": "2027-03-09T15:00"
-       },
-       {
-        "start": "2027-03-16T14:00",
-        "end": "2027-03-16T15:00"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "14:00",
+      "end": "15:00",
+      "from": "2027-01-12",
+      "count": 10,
+      "skipHolidays": false
      }
     }
    ],
-   "inputHash": "567abca8f78e02f9b6f0b2fe79ecf828e2a56e0abaae924f252249971185748d",
+   "inputHash": "46b003d4039d8eed6fe81b7561f2952c7beee2eb2accf341873894a4d849d6d1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "seite:https://studioherzschlag.de/angebot/yoga-mit-baby/": {
    "events": [],
-   "inputHash": "d6195280356abe82c361c8a03ab5ad2a5f824ff3e654ad8945e0b1eeb68f7787",
+   "inputHash": "6327c224181bb929523c0eb090faa4d5ef3fb24803db9a3c173995623c8ed7e9",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "seite:https://studioherzschlag.de/angebot/pilates-fitness-mit-baby/": {
    "events": [],
-   "inputHash": "050f3147799814de715738217bd9bdd774fc5ffab801ad7238fd4a982597bf8b",
+   "inputHash": "56526e66e5676195acbad7d153ca0213567f5832c2b12e37b739b0c9a8d8ee48",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1895,9 +1864,9 @@
    "events": [
     {
      "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag-outdoor-fitness-mit-baby",
-     "title": "Outdoor-Fitness mit Baby – Anfänger (Di 10:00)",
-     "summary": "Ausdauer- und Krafttraining an der frischen Luft am Wöhrder See, Baby im Kinderwagen oder in der Trage dabei. Kursleitung ist eine externe Partnerin. Einstieg auf Anfrage; laut Seite jederzeit möglich.",
+     "venueId": "studio-herzschlag",
+     "title": "Outdoor-Fitness mit Baby, Anfänger (dienstags 10 Uhr)",
+     "summary": "Ausdauer- und Krafttraining im Freien am Wöhrder See, Baby im Kinderwagen oder in der Trage dabei. 10 Termine; Einstieg auf Anfrage über das Formular. Externer Partnerkurs, Vertrag und Rechnung beim Kursanbieter.",
      "topics": [
       "fitness-mit-baby",
       "bewegung"
@@ -1910,7 +1879,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung über das Formular auf der Seite, keine Platzanzeige"
+      "note": "Kurstermin über das Formular auf der Seite buchen"
      },
      "schedule": {
       "kind": "weekly",
@@ -1919,15 +1888,15 @@
       ],
       "start": "10:00",
       "end": "11:00",
-      "from": "2026-12-03",
-      "skipHolidays": false
+      "from": "2026-12-07",
+      "skipHolidays": true
      }
     },
     {
      "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag-outdoor-fitness-mit-baby",
-     "title": "Outdoor-Fitness mit Baby – Fortgeschritten (Di 15:00)",
-     "summary": "Ausdauer- und Krafttraining an der frischen Luft am Wöhrder See, Baby im Kinderwagen oder in der Trage dabei. Kursleitung ist eine externe Partnerin. Einstieg auf Anfrage; laut Seite jederzeit möglich.",
+     "venueId": "studio-herzschlag",
+     "title": "Outdoor-Fitness mit Baby, Fortgeschritten (dienstags 15 Uhr)",
+     "summary": "Kraft-, Cardio- und Beweglichkeitstraining für Fortgeschrittene im Freien am Wöhrder See, Baby im Kinderwagen oder in der Trage dabei. 10 Termine; Einstieg auf Anfrage über das Formular. Externer Partnerkurs, Vertrag und Rechnung beim Kursanbieter.",
      "topics": [
       "fitness-mit-baby",
       "bewegung"
@@ -1940,7 +1909,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung über das Formular auf der Seite, keine Platzanzeige"
+      "note": "Kurstermin über das Formular auf der Seite buchen"
      },
      "schedule": {
       "kind": "weekly",
@@ -1949,16 +1918,16 @@
       ],
       "start": "15:00",
       "end": "16:00",
-      "from": "2026-12-03",
-      "skipHolidays": false
+      "from": "2026-12-07",
+      "skipHolidays": true
      }
     }
    ],
-   "inputHash": "cf8fe55d7ea36938ef80cca47d770e235eeeb6e4179c14c209a6e6f3d514f640",
+   "inputHash": "fc88994d5770154c4d4c1c98bfb68f28e5df69be7049a65e77f12f0e1798fe39",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "seite:https://studioherzschlag.de/angebot/bewegungsraum-mit-pikler-hengstenberg-elementen/": {
@@ -1966,7 +1935,7 @@
    "inputHash": "fa6b4729072fa03883f43b834b9e52c7aa454e035043a25948dd665b99beea32",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1975,7 +1944,7 @@
    "inputHash": "551113c08b19e6567e2772d2aaaded2de9d98ea922fa04b78839dec8851dcf7a",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -2018,7 +1987,7 @@
    "inputHash": "9a68ab9ecefeadd39374f386f726b6cb5de17d870ef612af218e81ceb983bee6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "emptySince": "2026-12-01T19:01:09+01:00",
    "sources": [

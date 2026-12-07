@@ -164,7 +164,7 @@
    "inputHash": "c952a7e88894e8f48427648d14d5976200a18fc7c98b23ff08327f34d38c4f45",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-06T10:21:06+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -173,8 +173,8 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Kurs (Babys geb. Juni–August 2026)",
-     "summary": "Entwicklungsbegleitung für Babys mit gezielten Anregungen zu Sinnen und Bewegung, dazu Austausch für die Eltern. Donnerstags 14:00–15:30 Uhr. Handtuch fürs Baby mitbringen.",
+     "title": "PEKiP-Gruppe Donnerstag (geb. Sept. bis Nov. 2026)",
+     "summary": "Entwicklungsbegleitung für Babys mit Sinnesanregungen und Spielmaterial, dazu Kind-Kind-Kontakt und Austausch für Eltern. Die Gebühr gilt pro Erwachsenem mit einem Kind; ein Handtuch für das Kind mitbringen. Krankenkassen bezuschussen teils.",
      "topics": [
       "pekip"
      ],
@@ -190,7 +190,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe steht auf der Detailseite; Anmeldung über das Online-Formular"
+      "note": "Platzstand steht nicht auf der Programmseite; Anmeldung über die Detailseite bzw. das Online-Formular des Anbieters."
      },
      "schedule": {
       "kind": "weekly",
@@ -198,51 +198,16 @@
        "TH"
       ],
       "start": "14:00",
-      "end": "15:30",
-      "from": "2026-12-03",
-      "until": "2027-02-04",
-      "skipHolidays": false
+      "from": "2027-01-21",
+      "until": "2027-03-18",
+      "skipHolidays": true
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Kurs (Babys geb. Dezember 2025–Februar 2026)",
-     "summary": "Laufender PEKiP-Kurs mit Anregungen für Sinne und Bewegung sowie Austausch der Eltern. Dienstags 11:30–13:00 Uhr bis 15. Dezember 2026. Derzeit ausgebucht.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
-     "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 1,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "auf der Programmseite als ausgebucht markiert"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "11:30",
-      "end": "13:00",
-      "from": "2026-09-22",
-      "until": "2026-12-15",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "zoff-harmonie",
-     "venueId": "zoff-harmonie",
-     "title": "PEKiP-Kurs (Babys geb. April–Juni 2026)",
-     "summary": "Laufender PEKiP-Kurs mit Entwicklungsanregungen für Babys und Austausch der Eltern. Dienstags 9:30–11:00 Uhr bis 15. Dezember 2026. Handtuch fürs Baby mitbringen.",
+     "title": "PEKiP-Gruppe Dienstag (geb. Aug. bis Okt. 2026)",
+     "summary": "Entwicklungsbegleitung für Babys mit Sinnesanregungen und Spielmaterial, dazu Kind-Kind-Kontakt und Austausch für Eltern. Die Gebühr gilt pro Erwachsenem mit einem Kind; ein Handtuch für das Kind mitbringen. Krankenkassen bezuschussen teils.",
      "topics": [
       "pekip"
      ],
@@ -258,26 +223,25 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe steht auf der Detailseite; Anmeldung über das Online-Formular"
+      "note": "Platzstand steht nicht auf der Programmseite; Anmeldung über die Detailseite bzw. das Online-Formular des Anbieters."
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TU"
       ],
-      "start": "09:30",
-      "end": "11:00",
-      "from": "2026-09-22",
-      "until": "2026-12-15",
-      "skipHolidays": false
+      "start": "11:30",
+      "from": "2027-01-19",
+      "until": "2027-03-16",
+      "skipHolidays": true
      }
     }
    ],
-   "inputHash": "1903487e9bf4fb659141d285ce82c9199700d3f2fe946781f634c4bb93cbafac",
+   "inputHash": "7a334bd3bd46a2c2b232b77556c4684e2ebb09766ad083e606d44b363108299b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
-   "changedAt": "2026-11-21T09:41:55+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/fenkid": {
@@ -285,7 +249,7 @@
    "inputHash": "7dec4a0dda160e9dd229b8a2361e586180d08acd994edf0c3ea5e8c3f8fe8c17",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -327,7 +291,7 @@
    "inputHash": "524221d7b39034dfcc2349e31d1a5f0630999e0aab00a480e9077670f68e0b01",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -336,8 +300,8 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "Singen mit dem Baby (Musikkurs für Babys 4–12 Monate)",
-     "summary": "Eltern singen mit ihrem Baby Lieder für Alltagssituationen, dazu Kniereiter und Fingerspiele. Der Kurs läuft seit 17. November 2026, der letzte Termin ist am 15. Dezember 2026.",
+     "title": "Singen mit dem Baby (Babys 4–12 Monate)",
+     "summary": "Lieder, Kniereiter und Fingerspiele für Mütter und Väter mit Babys ab etwa 4 Monaten. Der Kurs läuft seit November; im Horizont stehen noch die Termine am 8. und 15.12.2026.",
      "topics": [
       "musik",
       "singen"
@@ -354,7 +318,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzstand nicht angegeben; Anmeldung über das Online-Anmeldeformular der Seite"
+      "note": "Platzangabe nicht abrufbar; Anmeldung über das Online-Formular der Kursseite"
      },
      "schedule": {
       "kind": "weekly",
@@ -363,17 +327,52 @@
       ],
       "start": "15:00",
       "end": "15:45",
-      "from": "2026-12-01",
-      "until": "2026-12-15",
+      "from": "2026-12-08",
+      "count": 2,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Musikalische Entdeckungsreise (Kinder 1–2 Jahre)",
+     "summary": "Gemeinsames Singen, Tanzen und Musizieren für Eltern und Kinder von 1 bis 2 Jahren, mit allen Sinnen. Donnerstagvormittags von Ende Januar bis Mitte März 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
+     "sourceUrl": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
+     "category": "musik",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Platzangabe nicht abrufbar; Anmeldung über das Online-Formular der Kursseite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-28",
+      "count": 8,
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "b53c3a0c41cd811a79d0bb913b1ea2bd13019519d9f273eec0b12b26bccb710f",
+   "inputHash": "040944a73d3272ed5c349975c1250682211601139d38ecf3d14de90c23874513",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
-   "changedAt": "2026-11-30T11:25:28+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote": {
@@ -381,7 +380,7 @@
    "inputHash": "cc6cb491fba27bc2f779c996177241d564e17f7dc71cf598ec2cb4777fc58608",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-12-06T10:21:06+01:00",
    "emptySince": "2026-12-06T10:21:06+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
@@ -391,7 +390,7 @@
    "inputHash": "c9452e09995dab30629b11d5c6d5a8ea4aff7f094f651daba85b4935102bfb09",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
@@ -401,7 +400,7 @@
    "inputHash": "352bcaa7d1bf11f0bebbd21b99006b92499187da1d2f418e0fcfdda8daf2a5af",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -410,7 +409,7 @@
    "inputHash": "fae2a67cf63b71b4279877b0a8ce0c70497d3495fe79bf505b7f50d0e9b2b937",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-07T11:24:07+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "stadt-vk"
