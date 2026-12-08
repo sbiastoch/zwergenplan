@@ -6,15 +6,15 @@
     {
      "providerId": "ev-melanchthon-ziegelstein",
      "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe für Kinder von 0–3 Jahren (dienstags)",
-     "summary": "Dienstags von 9:30 bis 11:00 Uhr treffen sich Eltern mit ihren Kindern von 0 bis 3 Jahren im Gemeindehaus der Melanchthonkirche Ziegelstein. Die Termine stehen im Gemeindekalender; Anmeldung und Kosten sind dort nicht genannt.",
+     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren",
+     "summary": "Wöchentliche Eltern-Kind-Gruppe im Gemeindehaus Ziegelstein, dienstags 9:30–11:00 Uhr, nicht in den Ferien. Angaben zu Kosten und Anmeldung stehen nicht in der Terminübersicht; bitte im Gemeindehaus nachfragen.",
      "topics": [
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8109716.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8109717.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -23,15 +23,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Termineintrag; bei Fragen direkt an die Gemeinde wenden."
+      "note": "Keine Angabe zur Anmeldung; Auskunft im Gemeindehaus, Gumbinner Straße 12"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-08T09:30",
-        "end": "2026-12-08T11:00"
-       },
        {
         "start": "2026-12-15T09:30",
         "end": "2026-12-15T11:00"
@@ -115,54 +111,10 @@
        {
         "start": "2027-06-22T09:30",
         "end": "2027-06-22T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "ev-melanchthon-ziegelstein",
-     "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren (dienstags)",
-     "summary": "Treffen für Eltern mit ihren Kindern von 0 bis 3 Jahren im Gemeindehaus Ziegelstein, dienstags 9:30–11:00 Uhr. Der Kalendereintrag nennt keine Angaben zu Anmeldung und Kosten.",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8300936.html",
-     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Angabe im Kalendereintrag; Anmeldung und Kosten bei der Gemeinde erfragen."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
+       },
        {
         "start": "2027-06-29T09:30",
         "end": "2027-06-29T11:00"
-       },
-       {
-        "start": "2027-07-06T09:30",
-        "end": "2027-07-06T11:00"
-       },
-       {
-        "start": "2027-07-13T09:30",
-        "end": "2027-07-13T11:00"
-       },
-       {
-        "start": "2027-07-20T09:30",
-        "end": "2027-07-20T11:00"
-       },
-       {
-        "start": "2027-07-27T09:30",
-        "end": "2027-07-27T11:00"
        }
       ]
      }
@@ -170,8 +122,7 @@
    ],
    "inputHash": "e7e200d6e8a22eb245aeae6783534cf554ac015a072d78fc5f8e45aa693359d3",
    "dated": {
-    "2026-12-07": "d7fd2b6289c8322200eecd1b0451f029721e43a3b747af067fc07575442efb23",
-    "2026-12-08": "6749acaa82bdfc15053ccffa50ce81189c5287942d13b87da6f781fee3fb9cba",
+    "2026-12-08": "64d60a96d93d1100350d4f2d51e7b35865cce76db2a63f748d444770e5188056",
     "2026-12-09": "37453960a0f2b4e61eccd1351b6ec17fa9e0a7cca4d7459b9303706b53df0387",
     "2026-12-10": "28bd6e0b8d78119b3c65b286fbe4a938f6e834e37c4bca661ae4d72dffeef901",
     "2026-12-13": "cc1a5eb27f73f8c0fcf487fe40dd9dddc327c4a1f6a4f1e420a157303aa26ca4",
@@ -261,8 +212,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "7a588f5684743d34f43b434b2b4bca9b975902153d2249675e9a712e6c1c9142"
   },
   "kandidaten": {
@@ -270,8 +221,8 @@
     {
      "providerId": "ev-melanchthon-ziegelstein",
      "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe 0–3 Jahre (Di, 9:30–11 Uhr)",
-     "summary": "Eltern-Kind-Gruppe der Melanchthonkirche Ziegelstein mit Austausch unter Eltern, Liedern, Geschichten und Spielen für die Kleinen. Termine dienstags, in den Ferien pausiert. Anmeldung und Kosten bitte bei der Gemeinde erfragen.",
+     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren",
+     "summary": "Eltern tauschen sich über den Erziehungsalltag aus und erhalten pädagogische Anregungen, Kinder spielen gemeinsam und lernen Lieder und Geschichten kennen. Kosten und Anmeldung stehen im Kalendereintrag nicht; im Gemeindehaus nachfragen.",
      "topics": [
       "eltern-kind-gruppe",
       "elterntreff"
@@ -279,8 +230,8 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109716",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109716",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109717",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109717",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -288,15 +239,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Anmeldung und Kosten bei der Gemeinde erfragen"
+      "note": "Im Kalender keine Angabe zu Plätzen oder Anmeldung; bitte beim Gemeindehaus nachfragen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-08T09:30",
-        "end": "2026-12-08T11:00"
-       },
        {
         "start": "2026-12-15T09:30",
         "end": "2026-12-15T11:00"
@@ -408,38 +355,37 @@
    ],
    "inputHash": "abbcb2cdebefa3ab4545071ba62eb4c5bf09db228038b3a92a97b8f31f6b5964",
    "dated": {
-    "2026-12-08": "bd21ff2b6c8622d88017d238782d55c2328a257e1a37b0e6f9780e67389a3a66",
-    "2026-12-15": "cc28f42e8b22264307e8d76969aff5421073164b1bfe2f1cd57b04610087ebd1",
-    "2026-12-22": "7b3bc9c88f3ffed4c0d5aeffec76b47da96dad69e0c13acb39ed563a361eb55e",
-    "2027-01-12": "2078215e61896e572a74b76e79104b382fee4d39c2727501f76fc42bfcd1c668",
-    "2027-01-19": "131b107bcf325cbe7511c175e9d8db59ad1b865e6baec7e9c6da5969205208ec",
-    "2027-01-26": "5aed6522c7b02353caaf3eb8853ab600bcd3e699d12a451a54fcf0a774f90130",
-    "2027-02-02": "8149a921311ffebe651500af07cd05d8a5899ba4bee88d095c31163fada0ffd7",
-    "2027-02-16": "9566a6965f3df233a0c52267be03f7df3dc2b4817b1ad775425d048463538ace",
-    "2027-02-23": "51e78c119549829f737b2441b6942e06417506c731d0f8b43528dbde8daf21fc",
-    "2027-03-02": "562d81c6b73ebf2cdbef09790a31ac4b4c3948e14bc13210497afb829db92bed",
-    "2027-03-09": "35feb4f5f311ef5a852e8ae240e098503e3558bacbfed83e9094237788ff5e7b",
-    "2027-03-16": "a2b33a3a53b48a2950c2480d163858de7f4586e3344a7340d8da73ce238e531e",
-    "2027-04-06": "9492ed245fc522c7850d3fb6f7e06384c0be64c0b34e7642e40d451deaaea28f",
-    "2027-04-13": "638d5b805f52aff6982d7e5ee623a07ab358c59ca53e111b8746b66207898002",
-    "2027-04-20": "de617d9a3073892687a3e488dbe528e908b0b640beeb1a3b3caf14f716ece2c4",
-    "2027-04-27": "3ceb4386d10efab6519546737c3017e63b4f5c77b8aae4a77948c5082b65b171",
-    "2027-05-04": "c9dfee4eb94bc527466d6400f766ec273dd5f33878868c0ac180325e53406768",
-    "2027-05-11": "ccc3d80b221ac3d2901b9645bb38032bcd3afcce09233bcbcc62aff2cba8aaf1",
-    "2027-06-01": "99ba0fb14498680e684256a5cd605f256da47151e0f31de01fa09d75b96e5c50",
-    "2027-06-08": "b4ff49b053c22be33c83c0bdd4da4ac111de2da430fe5ed35fe733e6dfcf7b05",
-    "2027-06-15": "0bfde39ee7bfc32cbc6af532cd33bc96b7c8717158059a5f412840f1d5d88362",
-    "2027-06-22": "122799125c61707c3b41e0b546e2d760ceb2bc99e2928ccb0ca05b364f122e36",
-    "2027-06-29": "527dfd899e253f552289d09415a75eeae1b807fd696294f6c012dbf361b85c46",
-    "2027-07-06": "3ed986a35bab0b7b228be7bfbd7284218233cdfc05daa8b8b3ef8d7fba0610be",
-    "2027-07-13": "fe6f1813b04ac1e55160caf04a8f44386ddd1bcae104c54feb60d6fe2af90372",
-    "2027-07-20": "c9088ae74808298d80ee1a8b7b229871c005f5124ee9083bd97d214f589ffc6a",
-    "2027-07-27": "9943ee313951657f7f972c6920a1737911153bbd21104fca67e9ebd9af1395e6"
+    "2026-12-15": "a806136d5ee734c3bf7e8c54a2c7dfd5dba34ead61f61c118f7cbff1a741c1a0",
+    "2026-12-22": "7ce458d2ec365031ce417d09244499e8de88e699442f9b62da7ea11deb1e1fa6",
+    "2027-01-12": "cee19351c45e88d9add7781078737827db65aee1295ef963de9679afdc5597fa",
+    "2027-01-19": "c56060893698420cae2ab8f82b96d67ad7ac832997a732a8b7a535517e5d59af",
+    "2027-01-26": "49319eccb462f0bbad9b64480012537bc2a889fffe601fb08c804b1a280fc443",
+    "2027-02-02": "babd31ef0ddcee24bade6bb1152eb1da864efa001647fc2e8d6a7ba69931bfff",
+    "2027-02-16": "32fae8607fdc006be3e03ee66d3f81e1d06ead220f20e2a9c6b9797b99395ba9",
+    "2027-02-23": "7000db46a0e2bd50273ef0efd0bab4867ff877ef864e3b5ff79ea83d8a8a9ddf",
+    "2027-03-02": "7d2f8becda2041d53e3391a4a44afc67bcc4c07a0297e077014ebc96c9d69436",
+    "2027-03-09": "2ae1a4dde476cc40058fa61a4f85635a90463851b75aff9fdb3cb8f6c7b6c7d6",
+    "2027-03-16": "a384b25558bbf4f7c30f53f8f042cab9b3d4ca3271e747d75782bb6b9d10b7d2",
+    "2027-04-06": "20ae8f10ef158d424a01bfe86b798fe0e415b9dbddf26993b2efa11e2bca2528",
+    "2027-04-13": "2a572141ddfde68c9615c95fcfec18050170ef45cd25474cc3cb106cde6b9251",
+    "2027-04-20": "cbe9e7f0863261dfe75b55b67a0b530417456842922e0a1562b68c7cbf827c59",
+    "2027-04-27": "56f59d65607a79461861cb6f99eaf4219ff852b964fa8b43540f2bb0511b65f1",
+    "2027-05-04": "4f83f103457f3b8c8a18a10fffae7d2b2703c6d32b3171a8e9b2b8bb79721c40",
+    "2027-05-11": "172a71a0d226db4f7e8402b4128c3ffc7b6ab1738379da8506801a22d826e777",
+    "2027-06-01": "80bacced625dcccbef8d0c27e45754d6b7298b3102854c144d63e1ed26c0f5aa",
+    "2027-06-08": "1e3c6c7b6ebf0e2ba7759e4bcefbcab6ddd5ecf7a52b892529fef907c7eb0d38",
+    "2027-06-15": "5bc4ca57bc2d0e71fd1a0bde10625e97515c31e8f220a764a75ee0a97c843dd7",
+    "2027-06-22": "b555eca0b6cd5a40511d6432d24399d0fe451ee2707fa2ae555128b181f6706c",
+    "2027-06-29": "e7e9a0272e1ff8ddf42a3db6ca43236d77e7e10a8c523bf8bdb9fb8f071930d9",
+    "2027-07-06": "182be566e94a86703ec04d343903331da0511a9e73bbfbdb09a26f028f3c88e6",
+    "2027-07-13": "50d3cbec40380d4e8f95e41e89f9e11772369a1115f0890ee32d8c56dbaccf84",
+    "2027-07-20": "5f7e2da219a49d1bb439fc17490faa53002149faaacc79540d01f0267909e8cd",
+    "2027-07-27": "be5b6851691a1116578f977b22ef88f9a128946951dc2de2e4358670dddccfdd"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"
    ],

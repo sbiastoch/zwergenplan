@@ -6,8 +6,8 @@
     {
      "providerId": "babykonzert-nuernberg",
      "venueId": "babykonzert-nuernberg",
-     "title": "Weihnachts-Babykonzert: Live-Klassik auf der Krabbeldecke",
-     "summary": "Weihnachtliche Live-Klassik mit Musikern, speziell für Babys: Eltern und Kinder hören gemeinsam zu. Babys und Kinder zahlen keinen Eintritt. Gutscheingäste bitte vorher per Mail reservieren.",
+     "title": "Weihnachts-Babykonzert Klassik auf der Krabbeldecke (13.12., 11 und 13 Uhr)",
+     "summary": "Weihnachtliches Live-Klassikkonzert für Babys und ihre Eltern im Marmorsaal des Presseclubs. Der Termin um 11 Uhr ist ausverkauft, es gibt einen Zusatztermin um 13 Uhr. Babys und Kinder zahlen keinen Eintritt; Gutscheingäste reservieren vorab per Mail.",
      "topics": [
       "konzert",
       "musik"
@@ -15,7 +15,6 @@
      "format": "einmalig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "Babys und Kinder frei, Erwachsene zahlen Eintritt (Preis nicht angegeben)",
      "url": "https://babykonzert.de/home/nuernberg/",
      "sourceUrl": "https://babykonzert.de/home/nuernberg/",
      "category": "buehne",
@@ -25,23 +24,26 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets über Eventim Light; die Seite zeigt den Stand nicht an. Gutscheingäste per Mail an saskia.duerr@babykonzert.de reservieren."
+      "note": "11 Uhr ausverkauft; Karten für den Zusatztermin 13 Uhr über Eventim Light prüfen"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
         "start": "2026-12-13T11:00"
+       },
+       {
+        "start": "2026-12-13T13:00"
        }
       ]
      }
     }
    ],
-   "inputHash": "48d066744b012f01238a7316bbc11192c7275af113b85d098a038cec6119d086",
+   "inputHash": "c2fff420755cc33681c4fe40c07c690aeb29d1d222fa34ddbfb27fb6dc18cf9f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-11-10T09:46:47+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "8abd2e55503a2b34a97db6ffb15b33b62b86a626e4b1b07e6f24d61ad1794298"
   }
  }

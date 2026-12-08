@@ -6,11 +6,10 @@
     {
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
-     "title": "Jazz für Kinder",
-     "summary": "Jazzkonzert für die Kleinsten im Theater, sonntags um 11 Uhr, ohne Altersgrenze. Alle im Spielplan aufgeführten Termine sind ausverkauft.",
+     "title": "Jazz für Kinder (Sonntags 11 Uhr)",
+     "summary": "Jazzkonzert für Kinder ohne Altersgrenze an fünf Sonntagen um 11 Uhr, Eltern und Kinder sitzen gemeinsam im Saal. Alle Termine im Horizont sind ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -24,7 +23,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Alle aufgeführten Termine ausverkauft (Stand Spielplan)"
+      "note": "Alle Termine ausverkauft"
      },
      "schedule": {
       "kind": "dates",
@@ -50,11 +49,10 @@
     {
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder",
-     "summary": "Klassische Konzerte für Kinder mit wechselndem Programm, sonntags um 11 Uhr, ohne Altersgrenze. Jeder Termin hat ein eigenes Stück; alle im Spielplan aufgeführten Termine sind ausverkauft.",
+     "title": "Klassik für Kinder: Brummen und Summen mit dem Kontrabass",
+     "summary": "Klassikkonzert für die Kleinsten, in dem der Kontrabass im Mittelpunkt steht. Eltern und Kind sitzen gemeinsam im Saal. Der Termin ist ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -62,29 +60,121 @@
      "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
      "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
      "category": "buehne",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
      "availability": {
       "status": "ausgebucht",
-      "note": "Alle aufgeführten Termine ausverkauft (Stand Spielplan)"
+      "note": "Ausverkauft"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
         "start": "2026-12-20T11:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Die Oboe auf Reisen",
+     "summary": "Klassikkonzert für die Kleinsten, in dem die Oboe auf Reisen geht. Eltern und Kind sitzen gemeinsam im Saal. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-01-24T11:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Pfeif drauf! Die Blockflötenfamilie stellt sich vor",
+     "summary": "Klassikkonzert für die Kleinsten, in dem sich die Blockflötenfamilie vorstellt. Eltern und Kind sitzen gemeinsam im Saal. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-02-21T11:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Klingende und singende Violine",
+     "summary": "Klassikkonzert für die Kleinsten mit einer klingenden und singenden Violine. Eltern und Kind sitzen gemeinsam im Saal. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-03-14T11:00"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Vorhang auf für die Überraschung",
+     "summary": "Klassikkonzert für die Kleinsten rund um eine Überraschung. Eltern und Kind sitzen gemeinsam im Saal. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
        {
         "start": "2027-04-25T11:00"
        }
@@ -92,11 +182,11 @@
      }
     }
    ],
-   "inputHash": "c6bf7ad6fd05fa097a951a671811835524773704d0ad6c3ef5f09dd75b40ba0d",
+   "inputHash": "e72425ebf6de1a2c92f5a1770df79ba8557ae72e5a1c0fe70e1539f7fd14516c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "35534a05e45ec78c75433e4af4b6d7dfa3f5816cd79353a2c1c234fa0573313c"
   },
   "seite:https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/": {
@@ -146,7 +236,7 @@
    "inputHash": "6de7f9b446f772e5c66a45dca53aa5917c6143c8f0e2af67950a7a778c87624f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "67db435ae95f168364699da3314de5713a2fef4255efe206593843bd57c6c72e"
   },
@@ -202,7 +292,7 @@
    "inputHash": "0aefe8228423e85c9fd71f56ed62ee0d4f302c4647bef2582756d9258128dc7f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "67db435ae95f168364699da3314de5713a2fef4255efe206593843bd57c6c72e"
   },
@@ -219,7 +309,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids",

@@ -6,137 +6,8 @@
     {
      "providerId": "ev-zerzabelshof-musikzwerge",
      "venueId": "ev-zerzabelshof-musikzwerge",
-     "title": "Musikzwerge für Eltern mit Baby ab ca. 3 Monaten (montags)",
-     "summary": "Gemeinsames Singen, Fingerspiele und Musizieren mit Instrumenten für Eltern mit ganz kleinen Kindern, dazu Austausch über Erziehungsfragen. Keine Platzangabe; bei Fragen direkt beim Veranstalter nachfragen.",
-     "topics": [
-      "musik",
-      "singen",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8108201",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108201",
-     "category": "musik",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Nachfrage beim Veranstalter (Ev. Auferstehungskirche Zerzabelshof)."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-07T10:30",
-        "end": "2026-12-07T11:30"
-       },
-       {
-        "start": "2026-12-14T10:30",
-        "end": "2026-12-14T11:30"
-       },
-       {
-        "start": "2026-12-21T10:30",
-        "end": "2026-12-21T11:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-zerzabelshof-musikzwerge",
-     "venueId": "ev-zerzabelshof-musikzwerge",
-     "title": "Musikzwerge für Eltern mit Kind ab ca. 1 Jahr (dienstags, 9:15)",
-     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten, dazu Krabbel- und Fingerspiele zum Weitergeben an Zuhause. Keine Platzangabe; bei Fragen direkt beim Veranstalter nachfragen.",
-     "topics": [
-      "musik",
-      "singen",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8122219",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8122219",
-     "category": "musik",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Nachfrage beim Veranstalter (Ev. Auferstehungskirche Zerzabelshof)."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-08T09:15",
-        "end": "2026-12-08T10:15"
-       },
-       {
-        "start": "2026-12-15T09:15",
-        "end": "2026-12-15T10:15"
-       },
-       {
-        "start": "2026-12-22T09:15",
-        "end": "2026-12-22T10:15"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-zerzabelshof-musikzwerge",
-     "venueId": "ev-zerzabelshof-musikzwerge",
-     "title": "Musikzwerge für Eltern mit Kind ab ca. 18 Monaten (dienstags, 10:30)",
-     "summary": "Musik und Rhythmus mit Gesang, Instrumenten und Fingerspielen für Eltern mit Kind, dazu Austausch über Erziehungsfragen. Keine Platzangabe; bei Fragen direkt beim Veranstalter nachfragen.",
-     "topics": [
-      "musik",
-      "singen",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8108214",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108214",
-     "category": "musik",
-     "age": {
-      "minMonths": 18,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Nachfrage beim Veranstalter (Ev. Auferstehungskirche Zerzabelshof)."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-08T10:30",
-        "end": "2026-12-08T11:30"
-       },
-       {
-        "start": "2026-12-15T10:30",
-        "end": "2026-12-15T11:30"
-       },
-       {
-        "start": "2026-12-22T10:30",
-        "end": "2026-12-22T11:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-zerzabelshof-musikzwerge",
-     "venueId": "ev-zerzabelshof-musikzwerge",
-     "title": "Musikzwerge für Eltern mit Kind ab ca. 2 Jahren (montags, 9:15)",
-     "summary": "Musik, Gesang und Instrumente für Kinder ab etwa zwei Jahren mit ihren Eltern, dazu Fingerspiele und Anregungen für zu Hause. Keine Platzangabe; bei Fragen direkt beim Veranstalter nachfragen.",
+     "title": "Musikzwerge für Eltern mit Kind ab ca. 2 Jahren",
+     "summary": "Gemeinsam singen und musizieren mit Rhythmusinstrumenten und tönenden Materialien. Eltern lernen Lieder und Fingerspiele zum Weitergeben, dazu gibt es Raum für Erziehungsfragen.",
      "topics": [
       "musik",
       "singen",
@@ -154,7 +25,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Nachfrage beim Veranstalter (Ev. Auferstehungskirche Zerzabelshof)."
+      "note": "Keine Platzangabe in der Quelle; bei Fragen direkt an die Auferstehungskirche Zerzabelshof wenden."
      },
      "schedule": {
       "kind": "dates",
@@ -170,21 +41,136 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge für Eltern mit Baby ab ca. 3 Monaten",
+     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten für Eltern und Babys. Eltern erhalten Anregungen für Krabbel- und Fingerspiele zuhause, dazu Austausch über Erziehungsfragen.",
+     "topics": [
+      "musik",
+      "singen",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8108202",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108202",
+     "category": "musik",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle; bei Fragen direkt an die Auferstehungskirche Zerzabelshof wenden."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-14T10:30",
+        "end": "2026-12-14T11:30"
+       },
+       {
+        "start": "2026-12-21T10:30",
+        "end": "2026-12-21T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge für Eltern mit Kind ab ca. 1 Jahr",
+     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten für Eltern und Kleinkinder. Eltern lernen Lieder und Fingerspiele zum Weitergeben, dazu Austausch über Erziehungsfragen.",
+     "topics": [
+      "musik",
+      "singen",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8122220",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8122220",
+     "category": "musik",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle; bei Fragen direkt an die Auferstehungskirche Zerzabelshof wenden."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-15T09:15",
+        "end": "2026-12-15T10:15"
+       },
+       {
+        "start": "2026-12-22T09:15",
+        "end": "2026-12-22T10:15"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-zerzabelshof-musikzwerge",
+     "venueId": "ev-zerzabelshof-musikzwerge",
+     "title": "Musikzwerge für Eltern mit Kind ab ca. 18 Monaten",
+     "summary": "Musik und Rhythmus mit Gesang, tönenden Materialien und Instrumenten für Eltern und Kleinkinder. Eltern lernen Lieder und Fingerspiele zum Weitergeben, dazu Austausch über Erziehungsfragen.",
+     "topics": [
+      "musik",
+      "singen",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8108215",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8108215",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe in der Quelle; bei Fragen direkt an die Auferstehungskirche Zerzabelshof wenden."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-15T10:30",
+        "end": "2026-12-15T11:30"
+       },
+       {
+        "start": "2026-12-22T10:30",
+        "end": "2026-12-22T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
    "inputHash": "71821cadb602e27f22ad5cfda1ea40f2eb324209885e68ff92ce7c9b915d104e",
    "dated": {
-    "2026-12-07": "e414564f855bbb7c60a3cd7f9cc7b6b2b13adadc4fa6eb447e081bd0d711130b",
-    "2026-12-08": "18f64e5d0fb9a3b95b78be60dc87fabdd61324c0ed6ea551996c0a6364d222ad",
-    "2026-12-14": "3a890f6a71c368bd16da6f147d1d6a456901f6c4950bb8148ed8e5c8bdeab163",
-    "2026-12-15": "04b08318603d516e1258064d69a35f0d7434deedeaff1fe8ef4c42db0626f2c5",
-    "2026-12-21": "adbaa41ba9cdcbeaad83cac6bc2025fe0f85547fab8ab3ccfa8bf3832085c303",
-    "2026-12-22": "0d119dbce4459962d5dc0ac22e67cb11dc472344fbbec29cab9feff1ff24b198"
+    "2026-12-14": "b6f94657470ba98a7565e4737db29fcf6d6158e9c950b68e8204dd7a9d2b5839",
+    "2026-12-15": "2bd768112eff1db491d5de48ca60690721daf192deaf48331217bf7a9b945ceb",
+    "2026-12-21": "82f14247e45698f5528a93a1e5de0d3da97bb13642c1cd722584591611f32a0f",
+    "2026-12-22": "7497df2ae596702ed1c908a5bf5503172f4fcc8394f9b300825bcc1257a56468"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"
    ],

@@ -2,23 +2,155 @@
  "version": 2,
  "units": {
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/": {
-   "events": [],
-   "inputHash": "8685d80748e38f285e5e09f5740c095549126544b01659eccf2e17e5ee8c8048",
+   "events": [
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg",
+     "title": "Babyschwimmen 3–6 Monate, Freitag",
+     "summary": "Spielerische Eltern-Kind-Gymnastik im warmen Wasser für Babys von 3 bis 6 Monaten, freitags im Hallenbad Ebensee. Erster Termin am 15.01.2027, Anmeldung über die Kursverwaltung. Zum Zeitpunkt der Abfrage war noch ein Platz frei.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Platz frei (Anmeldung über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:45",
+      "end": "11:15",
+      "from": "2027-01-15",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg",
+     "title": "Babyschwimmen 6–12 Monate, Freitag",
+     "summary": "Spielerische Eltern-Kind-Gymnastik im warmen Wasser für Babys von 6 bis 12 Monaten, freitags im Hallenbad Ebensee. Erster Termin am 15.01.2027. Der Kurs war zum Zeitpunkt der Abfrage ausgebucht.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "ausgebucht; Anfragen über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:15",
+      "end": "11:45",
+      "from": "2027-01-15",
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "2489692e817f6b6df2bfad5bffbb3f8364272f20ccacae816a3c1b5fe8cc9981",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
-   "emptySince": "2026-12-05T10:40:38+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/": {
-   "events": [],
-   "inputHash": "4fd7a0733ca871866e36debaa5255a6ac4fa3efacdf793234ce71fcb3400a4b1",
+   "events": [
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg",
+     "title": "Kleinkindschwimmen 2–3 Jahre (Mittwoch 15:00)",
+     "summary": "Spielerisches Heranführen an das Wasser für Kind und Begleitperson: Springen, Tauchen und Antreiben. Start am 13.01.2027, laut Kursliste sind Plätze frei. Preis auf der Seite nicht genannt.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
+     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Platz frei (Kursliste)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "15:45",
+      "from": "2027-01-13",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "post-sv-nuernberg",
+     "venueId": "post-sv-nuernberg",
+     "title": "Kleinkindschwimmen 1–2 Jahre (Donnerstag 10:15)",
+     "summary": "Wasserangewöhnung und erste Schwimmgrundlagen für Kleinkind mit Begleitperson. Start am 14.01.2027, laut Kursliste sind Plätze frei. Preis auf der Seite nicht genannt.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
+     "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Platz frei (Kursliste)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:15",
+      "end": "11:00",
+      "from": "2027-01-14",
+      "skipHolidays": false
+     }
+    }
+   ],
+   "inputHash": "15bf25ee0a809007bc0f083f233eb1b1de27e13984ec52a5e010a2ee14e31971",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-05T10:40:38+01:00",
-   "emptySince": "2026-12-05T10:40:38+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/": {
@@ -26,7 +158,7 @@
    "inputHash": "374e87af1ebeab2d75a9876d4971d1ba20fd7f12d823fd12fcc1f2eeabf03156",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -316,7 +448,7 @@
    "inputHash": "a71cfa0aed3009c42a977b8883996979b524b5974df3469ff8ae8fa6d59e0490",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -325,7 +457,7 @@
    "inputHash": "107832c74d46ac62e412ef801480b8f1d04e91e1a4d4f58124b136a2c8edf212",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   }

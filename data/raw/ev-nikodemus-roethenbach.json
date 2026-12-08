@@ -6,8 +6,8 @@
     {
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
-     "title": "Krabbelgruppe bis 3 Jahre (mittwochs 9:00–10:30)",
-     "summary": "Einmal pro Woche vormittags Treffen für Eltern mit Kindern bis 3 Jahre zum Austausch und für gemeinsame Aktionen. Anmeldung bzw. Einstieg nach Absprache bei Diakonin Marion Hanek.",
+     "title": "Krabbelgruppe Mittwochvormittag (bis 3 Jahre)",
+     "summary": "Vormittags treffen sich Eltern mit Kleinkindern bis 3 Jahren zum Austausch und für gemeinsame Aktionen. Anmeldung vorab bei Diakonin Marion Hanek.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anfrage bei Diakonin Marion Hanek"
+      "note": "Anmeldung bei Diakonin Marion Hanek"
      },
      "schedule": {
       "kind": "dates",
@@ -52,8 +52,8 @@
     {
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
-     "title": "Krabbelgruppe bis 3 Jahre (donnerstags 9:30–11:00)",
-     "summary": "Einmal pro Woche vormittags Treffen für Eltern mit Kindern bis 3 Jahre zum Austausch und für gemeinsame Aktionen. Anmeldung bzw. Einstieg nach Absprache bei Diakonin Marion Hanek.",
+     "title": "Krabbelgruppe Donnerstagvormittag (bis 3 Jahre)",
+     "summary": "Vormittags treffen sich Eltern mit Kleinkindern bis 3 Jahren zum Austausch und für gemeinsame Aktionen. Anmeldung vorab bei Diakonin Marion Hanek.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -70,7 +70,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anfrage bei Diakonin Marion Hanek"
+      "note": "Anmeldung bei Diakonin Marion Hanek"
      },
      "schedule": {
       "kind": "dates",
@@ -94,21 +94,19 @@
     {
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
-     "title": "Café Niko – Das Familiencafé",
-     "summary": "Familiencafé mit Kaffee und Kuchen: Jung und Alt kommen ins Gespräch, für die Kinder stehen Spielsachen bereit. Der Termin im Kalender ist der 22. Januar 2027.",
+     "title": "Café Niko – Familiencafé",
+     "summary": "Eltern und Großeltern kommen bei Kaffee und Kuchen zusammen; für die Kinder stehen Spielsachen bereit. Die Termine werden einzeln angekündigt.",
      "topics": [
-      "elterncafe",
-      "elterntreff"
+      "elterncafe"
      ],
-     "format": "einmalig",
+     "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.pfar-rer.de",
      "sourceUrl": "https://www.pfar-rer.de",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung genannt"
+      "status": "ohne-anmeldung"
      },
      "schedule": {
       "kind": "dates",
@@ -116,6 +114,14 @@
        {
         "start": "2027-01-22T14:30",
         "end": "2027-01-22T16:30"
+       },
+       {
+        "start": "2027-03-12T14:30",
+        "end": "2027-03-12T16:30"
+       },
+       {
+        "start": "2027-04-30T14:30",
+        "end": "2027-04-30T16:30"
        }
       ]
      },
@@ -131,12 +137,14 @@
     "2026-12-23": "d841f90d2afed4f62f2019c77bb86b5d8cf9189b3f950bf02050b44891e18d32",
     "2027-01-13": "f8579d12b3ac05d25de0eaa3ba83594ca807fbb65445891316dfd13530746797",
     "2027-01-14": "9025bc2b7cb414eead0d8309e97fe86a9b73beb2e378ae1cbc885aee207eb2bc",
-    "2027-01-22": "145e5b9388a3a31120d5c370a3d7f6d420442a1f4177339c9b132aa8f1d196df"
+    "2027-01-22": "743e2af9b07f64c4f52852c6e7d39765b0c8e4da60fb97cd17c144c91f9a96f1",
+    "2027-03-12": "9a0948d3a6057f516c1b1c1f63548fc5f0ef81d16ae6c9609fc03266281573bf",
+    "2027-04-30": "c824f0ef07d936d45d4859716a89b3768c85430f2de46a7f9ba99b789d7e76b2"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"
    ],

@@ -3,10 +3,10 @@
  "units": {
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28ortID%20%3D%3D%206239%29&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,AUSVERKAUFT&MAX_LIMIT=300&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF": {
    "events": [],
-   "inputHash": "84f3be4ff5fe7ea7d05501a8fd5fc6bc964ba6f8c04df325c7e802bca46f944c",
+   "inputHash": "f25fcc3a03ccf16a6788e63e17b198999cb3de6a7b17342e662eb716ce53d400",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "emptySince": "2026-12-07T11:24:07+01:00",
    "partsHash": "1773169258ff9b94e692feaa4cb6c79f6de49ce0e4ff6630b0de1afcb56cb389"
@@ -58,7 +58,7 @@
    "inputHash": "1cbf33f2d533ecf2f48d8e8aeffc807bd6b81b9ce0a406ce42e2981e113f55a9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "emptySince": "2026-12-06T10:21:06+01:00",
    "sources": [

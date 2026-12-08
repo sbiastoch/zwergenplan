@@ -196,7 +196,7 @@
    "inputHash": "516321cc391404ba844f1fc7b3e60040d9433270217cc342937e5a336e408fba",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-11-18T10:00:22+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
@@ -242,7 +242,7 @@
    "inputHash": "5f410d8ab0b49cdcad83c7960e82015bd23cb4c1f62c930b27cd86b5b48d21dd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
@@ -307,7 +307,7 @@
    "inputHash": "9fa6b6bda2716a642fdf2f0773ad1985e25e1189c2ba4cfe623b2e0c8287119f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
@@ -316,8 +316,8 @@
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "Auf Entdeckungsreise mit Papa – Vater-Kind-Spielgruppe (10–24 Monate)",
-     "summary": "Spielgruppe nur für Väter mit Kind: Singspiele, kreative Aktionen, freies Spiel und eine gemeinsame Brotzeit. Der laufende Block endet am 28.10.2026, der nächste startet am 11.11.2026. Anmeldung telefonisch oder per E-Mail bis 10 Tage vor Kursbeginn.",
+     "title": "Auf Entdeckungsreise mit Papa (Jan.–März 2027)",
+     "summary": "Spielgruppe für Väter mit Kindern von 10 bis 24 Monaten: Singspiele, kreatives Spiel und eine gemeinsame Brotzeit. Mittwochs 16–17.30 Uhr, insgesamt 6 Treffen im Zeitraum (nicht jede Woche). Anmeldung bis 10 Tage vor Kursbeginn.",
      "topics": [
       "spielgruppe",
       "vaeter"
@@ -325,7 +325,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "72 € je Block (6 Einheiten)",
+     "price": "72 € (6 Einheiten)",
      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
      "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
      "category": "krabbel-spielgruppen",
@@ -335,48 +335,62 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldung per Telefon 0911/5301-280 oder per E-Mail, bis 10 Tage vor Kursbeginn."
+      "note": "Anmeldung telefonisch unter 0911/5301-280 oder per E-Mail, bis 10 Tage vor Kursbeginn"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-10-28T16:00",
-        "end": "2026-10-28T17:30"
-       },
-       {
-        "start": "2026-11-11T16:00",
-        "end": "2026-11-11T17:30"
-       },
-       {
-        "start": "2026-11-18T16:00",
-        "end": "2026-11-18T17:30"
-       },
-       {
-        "start": "2026-11-25T16:00",
-        "end": "2026-11-25T17:30"
-       },
-       {
-        "start": "2026-12-02T16:00",
-        "end": "2026-12-02T17:30"
-       },
-       {
-        "start": "2026-12-09T16:00",
-        "end": "2026-12-09T17:30"
-       },
-       {
-        "start": "2026-12-16T16:00",
-        "end": "2026-12-16T17:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2027-01-27",
+      "count": 6,
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "brk-familienzentrum",
+     "venueId": "brk-familienzentrum",
+     "title": "Auf Entdeckungsreise mit Papa (April–Mai 2027)",
+     "summary": "Spielgruppe für Väter mit Kindern von 10 bis 24 Monaten: Singspiele, kreatives Spiel und eine gemeinsame Brotzeit. Mittwochs 16–17.30 Uhr, insgesamt 6 Treffen im Zeitraum (nicht jede Woche). Anmeldung bis 10 Tage vor Kursbeginn.",
+     "topics": [
+      "spielgruppe",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "72 € (6 Einheiten)",
+     "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
+     "sourceUrl": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch unter 0911/5301-280 oder per E-Mail, bis 10 Tage vor Kursbeginn"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2027-04-07",
+      "count": 6,
+      "skipHolidays": true
      }
     }
    ],
-   "inputHash": "0bb643eeabb86fd3d335b17de27c3b3956939d1d18aa4d3490417a4767c003ca",
+   "inputHash": "ff431b3c6a0ccf58e6ee4d91550b48266d0a1df5d16919b6a0307b325411dd02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
   "kandidaten": {
@@ -391,7 +405,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-11-02T09:03:46+01:00",
    "emptySince": "2026-11-02T09:03:46+01:00",
    "sources": [

@@ -6,29 +6,24 @@
     {
      "providerId": "ev-lutherkirche-hasenbuck",
      "venueId": "ev-lutherkirche-hasenbuck",
-     "title": "Krabbelgruppe (dienstags, Pfarramt Lutherkirche)",
-     "summary": "Regelmäßige Krabbelgruppe im Keller des Pfarramts (Zugang vom Garten). Eingetragen sind Termine am 8., 15. und 22.12.2026, danach keine in der Quelle. Kosten und Anmeldung stehen nicht in der Quelle; im Pfarramt nachfragen.",
+     "title": "Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)",
+     "summary": "Treffen für Krabbelkinder im Keller des Pfarramts (Zugang vom Garten). Der Kalender nennt die Termine 15. und 22.12.2026; Anmeldung und Kosten bitte beim Pfarramt erfragen.",
      "topics": [
-      "krabbelgruppe",
-      "eltern-kind-gruppe"
+      "krabbelgruppe"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8146749.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8146750.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=571",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung in der Quelle; Nachfrage im Pfarramt Lutherkirche."
+      "note": "Keine Angabe zur Anmeldung; beim Pfarramt Lutherkirche nachfragen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-08T10:30",
-        "end": "2026-12-08T11:30"
-       },
        {
         "start": "2026-12-15T10:30",
         "end": "2026-12-15T11:30"
@@ -43,8 +38,6 @@
    ],
    "inputHash": "a0108ccb4f8fe493aff87dbcab8df70cdbb41277343519898856532532a985f6",
    "dated": {
-    "2026-12-07": "524529de08ca69edd026210f898fbc1bcbdb4cf97398ee6ed01b0de83efdcd7e",
-    "2026-12-08": "bef6c27a723d7aaf828b5415e8065b841ca9571aaf54a6f2318494384bf4d462",
     "2026-12-09": "541149c714554ba4bb940a41dbb1232788af3700fb2ab60b883fa2ea27503662",
     "2026-12-10": "5feab6e3bfc6663b03901b34f49eece09961fad3d6fedc5ebae9696c48cc456e",
     "2026-12-13": "ffdf6a80826e306c793b6de4f09943eccd448a0d96c796b08a85498533ffdbc8",
@@ -75,8 +68,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "4997115d57eea8441ea456e2b3761ec206a77bdc46a1b3ec23688c24be8d9b27"
   },
   "kandidaten": {
@@ -84,8 +77,8 @@
     {
      "providerId": "ev-lutherkirche-hasenbuck",
      "venueId": "ev-lutherkirche-hasenbuck",
-     "title": "Krabbelgruppe, dienstags 10:30 Uhr (Lutherkirche Hasenbuck)",
-     "summary": "Regelmäßige Krabbelgruppe für Babys und Kleinkinder im Keller des Pfarramts der Lutherkirche Hasenbuck, Zugang vom Garten. Der Eintrag nennt weder Kosten noch Anmeldung; bei Fragen ans Pfarramt wenden.",
+     "title": "Krabbelgruppe (Lutherkirche Hasenbuck)",
+     "summary": "Krabbelgruppe der Lutherkirche im Keller des Pfarramts (Zugang vom Garten) für Kleinkinder bis drei Jahre mit Eltern. Die Quelle nennt weder Kosten noch Anmeldung; dazu bitte im Pfarramt nachfragen.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -93,8 +86,8 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8146749",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8146749",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8146750",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8146750",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -102,14 +95,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zu Plätzen oder Anmeldung im Kalendereintrag; Nachfrage beim Pfarramt Lutherkirche"
+      "note": "Keine Angabe zur Anmeldung. Auskunft beim Pfarramt Lutherkirche, Nerzstraße 34."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-08T10:30"
-       },
        {
         "start": "2026-12-15T10:30"
        },
@@ -123,14 +113,13 @@
    ],
    "inputHash": "8abadccc4fbb77c2f471edc1b73b050678b7a11fa93db672c1960d276885a17b",
    "dated": {
-    "2026-12-08": "2a33c4bc96f52829c907d2f93fb49e20e051bd8531b5cda2a684be205da92484",
-    "2026-12-15": "7204029d46e81f8ed7fe7d14538cc1e688700f7d6af524d48b47b24c1780118d",
-    "2026-12-22": "14f565ad989ed9851c45dfbc6724dd7fd681cfc0306bbee6299de1816829f435"
+    "2026-12-15": "c5ece607c530ca36cbd05777e1190d59c006802ce569535e7b74647b368d6715",
+    "2026-12-22": "06f8368d77c052e98d4f3145e5d625115660ff76355db9c72ce168f9daf57ffc"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"
    ],

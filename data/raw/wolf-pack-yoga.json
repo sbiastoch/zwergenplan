@@ -7,7 +7,7 @@
      "providerId": "wolf-pack-yoga",
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 10.12.2026 (Do 9:30)",
-     "summary": "Yoga für Mütter und Väter mit Babys von 3 bis 12 Monaten, zur Kräftigung nach Schwangerschaft und Geburt; das Baby ist dabei. 6 Donnerstagstermine, am 24.12. und 31.12. entfällt die Stunde.",
+     "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine; 24.12. und 31.12. entfallen.",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Freie Plätze nicht angezeigt; Buchung über „hier buchen“ (Eversports)"
+      "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -46,7 +46,7 @@
      "providerId": "wolf-pack-yoga",
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 11.02.2027 (Do 9:30)",
-     "summary": "Yoga für Mütter und Väter mit Babys von 3 bis 12 Monaten, zur Kräftigung nach Schwangerschaft und Geburt; das Baby ist dabei. Kurs mit 6 Donnerstagsterminen.",
+     "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine.",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -63,7 +63,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Freie Plätze nicht angezeigt; Buchung über „hier buchen“ (Eversports)"
+      "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -81,7 +81,7 @@
      "providerId": "wolf-pack-yoga",
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 01.04.2027 (Do 9:30)",
-     "summary": "Yoga für Mütter und Väter mit Babys von 3 bis 12 Monaten, zur Kräftigung nach Schwangerschaft und Geburt; das Baby ist dabei. Kurs mit 6 Donnerstagsterminen.",
+     "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine.",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -98,7 +98,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Freie Plätze nicht angezeigt; Buchung über „hier buchen“ (Eversports)"
+      "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -116,7 +116,7 @@
      "providerId": "wolf-pack-yoga",
      "venueId": "wolf-pack-yoga",
      "title": "Yoga mit Baby ab 03.06.2027 (Do 9:30)",
-     "summary": "Yoga für Mütter und Väter mit Babys von 3 bis 12 Monaten, zur Kräftigung nach Schwangerschaft und Geburt; das Baby ist dabei. Kurs mit 6 Donnerstagsterminen.",
+     "summary": "Kräftigende, fließende Übungen mit Atmung und Entspannung, das Baby ist dabei. Für Mamas am Ende der Rückbildung oder danach sowie Papas. Ergänzt die Rückbildung, ersetzt sie nicht. 6 Termine.",
      "topics": [
       "yoga-mit-baby"
      ],
@@ -133,7 +133,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Freie Plätze nicht angezeigt; Buchung über „hier buchen“ (Eversports)"
+      "note": "Anmeldung über „hier buchen“ auf wolfpack.yoga; Platzangabe nicht sichtbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -148,18 +148,18 @@
      }
     }
    ],
-   "inputHash": "6632122ac6a4bb4069b87c038e7e3265e48649ddb7f31e6842d35403241a2056",
+   "inputHash": "0bdc66319be5fd3600f50eb8b66ebed6698752aa48f7ce3a789594ec5aab0f08",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "766e03d83a107d8c166739ed26c23c79486547433de07097e17bb784a4f8c7f9"
   }
  },
  "beilagen": {
   "seite:https://www.eversports.de/org/activity/f9e64e0f-0aa7-4b1d-bef9-54c89588bdbe": {
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00"
+   "checkedAt": "2026-12-08T13:15:25+01:00"
   }
  }
 }

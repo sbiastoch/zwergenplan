@@ -6,31 +6,32 @@
     {
      "providerId": "ev-altenfurt-minigottesdienst",
      "venueId": "ev-altenfurt-minigottesdienst",
-     "title": "Krabbelgruppe Altenfurt (dienstags 9:30 Uhr)",
-     "summary": "Wöchentliche Eltern-Kind-Krabbelgruppe im Gemeindehaus Altenfurt mit Singen, Spielen, Fingerspielen und Bilderbüchern. Auch Kinder, die schon die Krippe besuchen, sind willkommen. Eltern tauschen sich aus. Kosten und Anmeldung bitte bei der Gemeinde erfragen.",
+     "title": "Eltern-Kind-Krabbelgruppe Altenfurt (dienstags 9:30)",
+     "summary": "Offene Krabbelgruppe der Christuskirche Altenfurt mit Singen, Spielen, Fingerspielen und Bilderbüchern. Auch Kinder, die schon die Krippe besuchen, sind willkommen. Eltern tauschen sich aus und erhalten Anregungen zu Erziehungsthemen. Keine Anmeldung im Eintrag genannt.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe",
-      "singen"
+      "elterntreff"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8290612",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8290612",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8290613",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8290613",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zu freien Plätzen oder zur Anmeldung in der Quelle; bitte bei der Christuskirche Altenfurt nachfragen."
+      "note": "Im Kalendereintrag ist keine Anmeldung oder Platzangabe genannt; bei der Christuskirche Altenfurt nachfragen."
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TU"
       ],
+      "interval": 1,
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-12-08",
+      "from": "2026-12-15",
       "skipHolidays": true
      },
      "via": "evtermine"
@@ -38,14 +39,13 @@
    ],
    "inputHash": "8630eb7322bdadf670b7b1e6bc3856686638ced50b00020d0598aa0d09ec2252",
    "dated": {
-    "2026-12-08": "5ee1bbffb5f954b53f136d1c400acb484455bf8dd4a66c8e81ee1ba83647362e",
-    "2026-12-15": "a10ae6841e6479b7634311b617647439fa1ace8dcab42e2db4e85656633baccd",
-    "2026-12-22": "9a5fe7de03293a06932cc1cd66262500511e27825d8ecb626b092db9c05f72f8"
+    "2026-12-15": "d044e4439b94aaf78f92d9bf4dd4b5a498fe33a0c444178dda28f1fefc30e327",
+    "2026-12-22": "32506d9985240151b3669862d0937fa4495282dfcb4639aa9c7523a011e04d69"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-07T11:24:07+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"
    ],
