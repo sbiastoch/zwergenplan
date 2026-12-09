@@ -73,7 +73,7 @@
    "inputHash": "2489692e817f6b6df2bfad5bffbb3f8364272f20ccacae816a3c1b5fe8cc9981",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -83,7 +83,7 @@
      "providerId": "post-sv-nuernberg",
      "venueId": "post-sv-nuernberg",
      "title": "Kleinkindschwimmen 2–3 Jahre (Mittwoch 15:00)",
-     "summary": "Spielerisches Heranführen an das Wasser für Kind und Begleitperson: Springen, Tauchen und Antreiben. Start am 13.01.2027, laut Kursliste sind Plätze frei. Preis auf der Seite nicht genannt.",
+     "summary": "Wassergewöhnung für Kinder von 2 bis 3 Jahren zusammen mit einer Begleitperson im Hallenbad Ebensee: Springen, Tauchen und erste Bewegungen im Wasser. Start am 13.01.2027, die Kurstabelle zeigt freie Plätze.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -99,13 +99,14 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Platz frei (Kursliste)"
+      "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "WE"
       ],
+      "interval": 1,
       "start": "15:00",
       "end": "15:45",
       "from": "2027-01-13",
@@ -116,7 +117,7 @@
      "providerId": "post-sv-nuernberg",
      "venueId": "post-sv-nuernberg",
      "title": "Kleinkindschwimmen 1–2 Jahre (Donnerstag 10:15)",
-     "summary": "Wasserangewöhnung und erste Schwimmgrundlagen für Kleinkind mit Begleitperson. Start am 14.01.2027, laut Kursliste sind Plätze frei. Preis auf der Seite nicht genannt.",
+     "summary": "Wassergewöhnung für Kleinkinder von 1 bis 2 Jahren mit Begleitperson im Hallenbad Ebensee; spielerisches Herantasten an Wasser und Schwimmhilfen. Start am 14.01.2027, die Kurstabelle zeigt freie Plätze.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -132,13 +133,14 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Platz frei (Kursliste)"
+      "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "TH"
       ],
+      "interval": 1,
       "start": "10:15",
       "end": "11:00",
       "from": "2027-01-14",
@@ -146,11 +148,11 @@
      }
     }
    ],
-   "inputHash": "15bf25ee0a809007bc0f083f233eb1b1de27e13984ec52a5e010a2ee14e31971",
+   "inputHash": "8a1c352eca7572ad19fbc65eaedea83e71cd097bc252e45db5954e39e54b2083",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/": {
@@ -158,7 +160,7 @@
    "inputHash": "374e87af1ebeab2d75a9876d4971d1ba20fd7f12d823fd12fcc1f2eeabf03156",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -448,7 +450,7 @@
    "inputHash": "a71cfa0aed3009c42a977b8883996979b524b5974df3469ff8ae8fa6d59e0490",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   },
@@ -457,7 +459,7 @@
    "inputHash": "107832c74d46ac62e412ef801480b8f1d04e91e1a4d4f58124b136a2c8edf212",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "63a78212914953bb0688cc84bb4472267e447e4a901dd4e6bc68fdf25e220339"
   }

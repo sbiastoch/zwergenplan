@@ -6,11 +6,12 @@
     {
      "providerId": "musikschule-nuernberg-eltern-kind",
      "venueId": "musikschule-nuernberg-eltern-kind-musikschulschloesschen",
-     "title": "Eltern-Kind-Kurs Montag 15 Uhr (Mögeldorf)",
-     "summary": "Gemeinsam mit einem Elternteil lauschen, singen, sich bewegen und Instrumente entdecken, zu Geschichten und Liedern. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung über die Musikschule. Kein Unterricht in den bayerischen Schulferien.",
+     "title": "Eltern-Kind-Kurs Mo 15 Uhr (Ziegenstraße)",
+     "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
      "topics": [
       "musik",
-      "singen"
+      "singen",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -24,7 +25,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldung per E-Mail an musikschule.nuernberg@stadt.nuernberg.de mit Anmeldeformular."
+      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -32,18 +33,20 @@
        "MO"
       ],
       "start": "15:00",
-      "from": "2026-11-02",
+      "end": "15:45",
+      "from": "2026-12-14",
       "skipHolidays": true
      }
     },
     {
      "providerId": "musikschule-nuernberg-eltern-kind",
      "venueId": "musikschule-nuernberg-eltern-kind-musikschulschloesschen",
-     "title": "Eltern-Kind-Kurs Montag 16 Uhr (Mögeldorf)",
-     "summary": "Gemeinsam mit einem Elternteil lauschen, singen, sich bewegen und Instrumente entdecken, zu Geschichten und Liedern. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung über die Musikschule. Kein Unterricht in den bayerischen Schulferien.",
+     "title": "Eltern-Kind-Kurs Mo 16 Uhr (Ziegenstraße)",
+     "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
      "topics": [
       "musik",
-      "singen"
+      "singen",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -57,7 +60,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldung per E-Mail an musikschule.nuernberg@stadt.nuernberg.de mit Anmeldeformular."
+      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -65,18 +68,20 @@
        "MO"
       ],
       "start": "16:00",
-      "from": "2026-11-02",
+      "end": "16:45",
+      "from": "2026-12-14",
       "skipHolidays": true
      }
     },
     {
      "providerId": "musikschule-nuernberg-eltern-kind",
      "venueId": "musikschule-nuernberg-eltern-kind",
-     "title": "Eltern-Kind-Kurs Dienstag 15.45 Uhr (Auf AEG)",
-     "summary": "Gemeinsam mit einem Elternteil lauschen, singen, sich bewegen und Instrumente entdecken, zu Geschichten und Liedern. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung über die Musikschule. Kein Unterricht in den bayerischen Schulferien.",
+     "title": "Eltern-Kind-Kurs Di 15.45 Uhr (Auf AEG)",
+     "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
      "topics": [
       "musik",
-      "singen"
+      "singen",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -90,7 +95,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldung per E-Mail an musikschule.nuernberg@stadt.nuernberg.de mit Anmeldeformular."
+      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -98,18 +103,20 @@
        "TU"
       ],
       "start": "15:45",
-      "from": "2026-11-03",
+      "end": "16:30",
+      "from": "2026-12-15",
       "skipHolidays": true
      }
     },
     {
      "providerId": "musikschule-nuernberg-eltern-kind",
      "venueId": "musikschule-nuernberg-eltern-kind",
-     "title": "Eltern-Kind-Kurs Dienstag 16.45 Uhr (Auf AEG)",
-     "summary": "Gemeinsam mit einem Elternteil lauschen, singen, sich bewegen und Instrumente entdecken, zu Geschichten und Liedern. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung über die Musikschule. Kein Unterricht in den bayerischen Schulferien.",
+     "title": "Eltern-Kind-Kurs Di 16.45 Uhr (Auf AEG)",
+     "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Gruppen mit 4–6 Eltern-Kind-Paaren; Anmeldung per Formular per E-Mail. Läuft wöchentlich außer in den bayerischen Schulferien.",
      "topics": [
       "musik",
-      "singen"
+      "singen",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -123,7 +130,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldung per E-Mail an musikschule.nuernberg@stadt.nuernberg.de mit Anmeldeformular."
+      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -131,16 +138,52 @@
        "TU"
       ],
       "start": "16:45",
-      "from": "2026-11-03",
+      "end": "17:30",
+      "from": "2026-12-15",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "musikschule-nuernberg-eltern-kind",
+     "venueId": "musikschule-nuernberg-eltern-kind",
+     "title": "Eltern-Kind-Kurs Di 14.15 Uhr (Ludwig-Uhland-Grundschule)",
+     "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Stattfinden an der Ludwig-Uhland-Grundschule; Gruppen mit 4–6 Eltern-Kind-Paaren. Anmeldung per Formular per E-Mail; läuft wöchentlich außer in den bayerischen Schulferien.",
+     "topics": [
+      "musik",
+      "singen",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
+     "sourceUrl": "https://www.nuernberg.de/internet/musikschule/elementarbereich.html",
+     "category": "musik",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 42
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "14:15",
+      "end": "15:00",
+      "from": "2026-12-15",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "8b94b100f25afd6c1d983dacdc303ffbdd677f4b6ae3654727f0016d1c8a690c",
+   "inputHash": "6fa07737582083f958584f23937027a9b2e66881d153277b8818fedd819c302e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "00fbd5e89db292585ca79a9f9266636e0f94d0966a214a85b9abd0d90c1af5cc"
   }
  }

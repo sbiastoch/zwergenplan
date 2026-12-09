@@ -6,8 +6,8 @@
     {
      "providerId": "schwimmschule-baer-ritterbad",
      "venueId": "schwimmschule-baer-ritterbad",
-     "title": "Babyschwimmen im Ritterbad (montags 11:10)",
-     "summary": "Babyschwimmen im Ritterbad, montags 11:10 bis 11:40 Uhr, Leitung Julia Makarevich. Anmeldung nur per Anfrage über das Kontaktformular; Platzangaben gibt es nicht, laut Anbieter sind die Wartelisten lang.",
+     "title": "Babyschwimmen (montags 11:10–11:40 Uhr)",
+     "summary": "Babyschwimmen im Ritterbad, montags 11:10–11:40 Uhr. Anmeldung nur per Anfrageformular; der Anbieter meldet lange Wartelisten und bittet, keine Mehrfachanfragen zu stellen.",
      "topics": [
       "babyschwimmen"
      ],
@@ -23,7 +23,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Nur Anfrage über den Anfragen-Button (Kontaktformular mit vorbelegtem Termin); keine Platzanzeige."
+      "note": "Keine Platzanzeige; Anfrage über den „Anfragen“-Button (Kontaktformular). Laut Anbieter lange Wartelisten."
      },
      "schedule": {
       "kind": "weekly",
@@ -33,15 +33,15 @@
       "start": "11:10",
       "end": "11:40",
       "from": "2026-12-14",
-      "skipHolidays": false
+      "skipHolidays": true
      }
     }
    ],
-   "inputHash": "36ae57b80e7e92a86eb523b1c952872b4107a2c6957914e40acac3c6ecdf9f3b",
+   "inputHash": "c6a3b70b63723fd1390c3a56dead531c17bba4e86b9baaeafcc252ceb729b1de",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "1234f35077d7fecde34482cb9db6618c9f1531138f68c66ed5056b806c5c2a8d"
   }
  }

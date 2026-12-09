@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -215,14 +215,15 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren (Mittwochnachmittag)",
-     "summary": "Mittwochs im TabeaHaus zum Kennenlernen und Austausch für Eltern mit Kindern von 1 bis 3 Jahren. Platzangaben fehlen im Kalender; bei Interesse beim Anbieter nachfragen.",
+     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren",
+     "summary": "Krabbelgruppe im TabeaHaus zum Kennenlernen und zum Austausch unter Eltern, mit Spielen und Gesprächen. Platzangaben fehlen; bei der Gemeinde nachfragen.",
      "topics": [
       "krabbelgruppe",
-      "elterntreff"
+      "eltern-kind-gruppe",
+      "muetter"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8125925.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
@@ -233,7 +234,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Anmeldung beim Anbieter erfragen"
+      "note": "Keine Platzangabe auf evangelische-termine.de; bei der Gemeinde nachfragen"
      },
      "schedule": {
       "kind": "dates",
@@ -256,21 +257,25 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Donnerstagvormittag)",
-     "summary": "Donnerstagvormittags im TabeaHaus zum Spielen und Austauschen für Eltern mit Säuglingen und Kleinkindern. Platzangaben fehlen im Kalender; bei Interesse beim Anbieter nachfragen.",
+     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Donnerstag Vormittag)",
+     "summary": "Vormittagsgruppe im TabeaHaus zum Spielen und zum Austausch für Eltern mit Babys und Kleinkindern. Platzangaben fehlen; bei der Gemeinde nachfragen.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "krabbelgruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8126128.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Anmeldung beim Anbieter erfragen"
+      "note": "Keine Platzangabe auf evangelische-termine.de; bei der Gemeinde nachfragen"
      },
      "schedule": {
       "kind": "dates",
@@ -289,20 +294,24 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Kirche Kunterbunt Mini – Gottesdienst für die Kleinsten",
-     "summary": "Gottesdienst der Reihe Kirche Kunterbunt Mini für die Jüngsten im TabeaHaus. Altersangabe und Hinweise zur Teilnahme der Eltern fehlen im Kalender.",
+     "title": "Kirche Kunterbunt Mini (Krabbelgottesdienst)",
+     "summary": "Kurzer Gottesdienst im TabeaHaus für die Kleinsten mit ihren Eltern, mit Liedern und Geschichten. Weitere Termine auf der Gemeindeseite prüfen.",
      "topics": [
       "krabbelgottesdienst"
      ],
-     "format": "einmalig",
+     "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8169166.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Gottesdienst ohne Anmeldung laut Kalender"
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Gottesdienst ist offen für Familien"
      },
      "schedule": {
       "kind": "dates",
@@ -317,8 +326,7 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-12-08": "21b0f3b9049467c4608d7713e8302f28b5bc3b8addfda0890eaa8893d5bd8bd3",
-    "2026-12-09": "e62d7b421671f7c30f189bd87edd223b2cc99d871aecea420bc770cc3559d99d",
+    "2026-12-09": "04afdecc53b190c58c08d18c64bcbbf052bfbfb7e8bcbab551ec4899acb14299",
     "2026-12-10": "75ef446911fcdb6db806285bbd79601df550c6a05cbfc3fd3debe5d86541451b",
     "2026-12-11": "2cbf67af0b8db9e4d5b1bfbf9f1c7e4fccf2f0bd118ef90d62c34d0f2741e499",
     "2026-12-13": "421ce1fafa2182b832bb6d1d45819413176c0d3c49681e8ca7e10bc7be3f2db9",
@@ -347,8 +355,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
   "kandidaten": {
@@ -431,7 +439,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
    "sources": [
     "evtermine"

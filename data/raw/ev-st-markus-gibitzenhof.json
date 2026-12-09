@@ -6,10 +6,11 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein (montags, FreiRaum)",
-     "summary": "Offener Treff für Familien mit Kindern im FreiRaum der Markuskirche, montags 9–11 Uhr. Ohne Anmeldung, einfach vorbeikommen.",
+     "title": "Offene Tür für Groß und Klein (FreiRaum Markuskirche)",
+     "summary": "Offener Treff im FreiRaum der Markuskirche für Familien mit Kindern jeden Alters. Ohne Anmeldung, einfach vorbeikommen. Termine montags 9–11 Uhr, nicht durchgehend jede Woche.",
      "topics": [
-      "elterntreff"
+      "elterntreff",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -19,7 +20,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, keine Anmeldung nötig"
+      "note": "Offener Treff, ohne Anmeldung"
      },
      "schedule": {
       "kind": "dates",
@@ -50,8 +51,7 @@
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-08": "b95946485c9e5732cc26c8d766fa87e915d78edc23f346b61dcff562a344c41e",
-    "2026-12-09": "cf78064b43ff609582560bc4801edbd57d98b7fd23327853d7638d2fdbd7a94d",
+    "2026-12-09": "7d7b4bd3dfce54049667616cb19ef0054cd488d22f7c1f6b32b336dd2b6e522f",
     "2026-12-10": "20fc0ba4e890ec7cb93d31bb57c49f5ca229e5ce20147de60033ffa14562eb9e",
     "2026-12-11": "708d629776dc63b6a724b78c0f104bc2c36e24f97de431cdc0b3868c94530880",
     "2026-12-13": "c183777716888a284520311a950abca033909498169433e77c06d84961b936a8",
@@ -194,8 +194,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -203,11 +203,10 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Café für Alle – offener Familientreff, dienstags",
-     "summary": "Offener Café-Treff für Familien mit Kindern jeden Alters, mit Kaffee und Kuchen gegen Spende; gelegentlich Bastelaktionen oder Bilderbuchkino. Einfach vorbeikommen. Die Seite nennt zwei Uhrzeiten (15–18 bzw. 14–17 Uhr), bitte vorher prüfen.",
+     "title": "Café für Alle – offener Familientreff dienstags im FreiRaum",
+     "summary": "Offener Treff für Familien mit Kindern jeden Alters, dienstags im FreiRaum, bei schönem Wetter vor der Markuskirche. Kaffee und Kuchen gegen Spende, ab und zu Basteln oder Bilderbuchkino. Die Uhrzeiten widersprechen sich auf der Seite (15–18 bzw. 14–17 Uhr), bitte vorher nachfragen.",
      "topics": [
-      "elterncafe",
-      "elterntreff"
+      "elterncafe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -218,7 +217,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, keine Anmeldung nötig"
+      "note": "offener Treff, einfach vorbeikommen"
      },
      "schedule": {
       "kind": "weekly",
@@ -226,25 +225,24 @@
        "TU"
       ],
       "start": "15:00",
-      "end": "18:00",
-      "from": "2026-12-08",
+      "from": "2026-12-15",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "00bf56ebb1e8a956559b565a0cd5133b32dbafd18b5af4bb49c8d5f37821c769",
+   "inputHash": "0dc2cdae049e739496dee9c8d7c49fdf94d67143330e436cda5d60126ed78a02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-12-07T11:24:07+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familien-kinder/": {
    "events": [],
-   "inputHash": "aa132d5ef3064028e45a79b71810ccfe25c0dc00453269f23a1b3e9c74040077",
+   "inputHash": "3819f488488170132e25c317286c5477350c1c66ad558b59829d661d79928513",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -306,7 +304,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "sources": [
     "evtermine"

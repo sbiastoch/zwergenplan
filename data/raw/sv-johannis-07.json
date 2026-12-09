@@ -77,6 +77,11 @@
    "status": "ok",
    "checkedAt": "2026-12-08T13:15:25+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
+   "pending": {
+    "inputHash": "76402be5fd3219dbdc8a9a4b8473125db28a6c4172197e9174212d6c06608bfc",
+    "model": "haiku",
+    "events": []
+   },
    "partsHash": "e7e87374b993bfadda5a96e476a21c603f1349fa0b1dfdb94ac6ca8888fe38e7"
   },
   "seite:https://shop.sv-johannis07.de/de/courses/": {
@@ -84,7 +89,7 @@
    "inputHash": "c7f468b2cc4e89c2a5f979c599e1b2f799560f382f640c36646ca0a2b2248773",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "e7e87374b993bfadda5a96e476a21c603f1349fa0b1dfdb94ac6ca8888fe38e7"
   }

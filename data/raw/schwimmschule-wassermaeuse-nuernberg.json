@@ -7,7 +7,7 @@
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
      "title": "Babyschwimmen (3–12 Monate), Start 21.02.2027",
-     "summary": "Wassergewöhnung für Babys von etwa 3 bis 12 Monaten im Nürnberger Langwasser Bad. Der Termin am 21.02.2027 ist belegt, es gibt eine Warteliste.",
+     "summary": "Wassergewöhnung für Babys von 3 bis 12 Monaten mit einem Elternteil. Derzeit keine freien Plätze, es gibt eine Warteliste mit einem Eintrag.",
      "topics": [
       "babyschwimmen"
      ],
@@ -37,10 +37,10 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 Jahren), Start 21.02.2027",
-     "summary": "Gemeinsames Schwimmen für Kinder ab 2,5 Jahren mit Eltern im Langwasser Bad. Der Termin am 21.02.2027 ist ausgebucht.",
+     "title": "Babyschwimmen (3–12 Monate), Start 02.05.2027",
+     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten mit einem Elternteil. Für den Termin im Mai 2027 sind noch Plätze frei.",
      "topics": [
-      "kleinkindschwimmen"
+      "babyschwimmen"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -49,18 +49,18 @@
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
      "age": {
-      "minMonths": 30,
-      "maxMonths": 36
+      "minMonths": 3,
+      "maxMonths": 12
      },
      "availability": {
-      "status": "ausgebucht",
-      "note": "0 Plätze frei, keine Warteliste"
+      "status": "frei",
+      "note": "11 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-02-21T15:00"
+        "start": "2027-05-02T13:30"
        }
       ]
      }
@@ -68,8 +68,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Kleinkinderschwimmen (ab 15 Monaten), Start 21.02.2027",
-     "summary": "Wasserkurs für Kleinkinder ab 15 Monaten im Langwasser Bad. Der Termin am 21.02.2027 ist ausgebucht.",
+     "title": "Kleinkinderschwimmen (ab 15 Monate), Start 21.02.2027",
+     "summary": "Schwimmkurs für Kinder ab 15 Monaten mit Begleitperson. Für den Termin im Februar 2027 gibt es keine freien Plätze und keine Warteliste.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -85,7 +85,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "0 Plätze frei, keine Warteliste"
+      "note": "0 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -98,9 +98,71 @@
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 Jahren), Start 21.02.2027",
+     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren. Für den Termin im Februar 2027 sind alle Plätze belegt und es gibt keine Warteliste.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://api.kursorganizer.com/graphql",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "0 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-21T15:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 Jahren), Start 02.05.2027",
+     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren. Für den Termin im Mai 2027 sind noch Plätze frei.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://api.kursorganizer.com/graphql",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "4 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-02T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Babyschwimmen 2 (ab 8 Monaten), Start 22.02.2027",
-     "summary": "Babyschwimmen für Babys ab 8 Monaten in der Boxdorfer Werkstatt. Alle 10 Plätze für den Termin am 22.02.2027 sind noch frei.",
+     "title": "Babyschwimmen 2 (ab 8 Monate), Start 22.02.2027",
+     "summary": "Babyschwimmen für Babys ab 8 Monaten in der Boxdorfer Werkstatt. Für den Termin im Februar 2027 sind noch alle 10 Plätze frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -116,7 +178,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "10 von 10 Plätzen frei"
+      "note": "10 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -128,11 +190,11 @@
      }
     }
    ],
-   "inputHash": "e1e41adf5bc4338a2a11527835576a93035e57d80493c8063c4c2b2debe9ca1b",
+   "inputHash": "3589f98ba740d46f1489648b6cb040a232e095fcbf744da7c4c8e99799a329e2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-08T13:15:25+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "e214e5f818d739a00baad01c33c44a169546b2e788677037cad30c1990911103"
   }
  }
