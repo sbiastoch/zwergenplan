@@ -6,8 +6,8 @@
     {
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
-     "title": "Musikgarten für Babys (4–18 Monate), Dienstag 9:15",
-     "summary": "Singen, Fingerspiele und Musizieren mit Rasseln und Klanghölzern, gemeinsam mit einer Bezugsperson. 15 Treffen à 35 Minuten, nicht in den Schulferien. Kursbeginn war am 06.10.2026, Ende am 02.02.2027.",
+     "title": "Musikgarten für Babys (4–18 Monate) – Dienstag 9:15",
+     "summary": "15 Musikstunden à 35 Minuten für Babys von 4 bis 18 Monaten mit Bezugsperson, mit Liedern, Fingerspielen und Rhythmusspielen an einfachen Instrumenten. Keine Stunden in den Schulferien; der Preis enthält das Instrumentenpaket.",
      "topics": [
       "musik",
       "singen"
@@ -15,7 +15,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "170 € inkl. Instrumentenpaket",
+     "price": "€ 170,- inkl. Instrumentenpaket",
      "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "category": "musik",
@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über „Jetzt anmelden“ auf der Kursseite (Onlinebuchung)"
+      "note": "Button „Jetzt anmelden“ aktiv; Anmeldung über die Onlinebuchung (MSVplus)"
      },
      "schedule": {
       "kind": "weekly",
@@ -34,16 +34,16 @@
       ],
       "start": "09:15",
       "end": "09:50",
-      "from": "2026-11-03",
-      "until": "2027-02-02",
+      "from": "2027-02-23",
+      "count": 15,
       "skipHolidays": true
      }
     },
     {
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
-     "title": "Musikgarten für Babys (4–18 Monate), Mittwoch 14:30",
-     "summary": "Singen, Fingerspiele und Musizieren mit Rasseln und Klanghölzern, gemeinsam mit einer Bezugsperson. 15 Treffen à 35 Minuten, nicht in den Schulferien. Kursbeginn war am 07.10.2026, Ende am 03.02.2027. Die Gruppe ist belegt, eine Anmeldung ist nur auf die Warteliste möglich.",
+     "title": "Musikgarten für Babys (4–18 Monate) – Mittwoch 14:30",
+     "summary": "15 Musikstunden à 35 Minuten für Babys von 4 bis 18 Monaten mit Bezugsperson, mit Liedern, Fingerspielen und Rhythmusspielen an einfachen Instrumenten. Keine Stunden in den Schulferien; der Preis enthält das Instrumentenpaket.",
      "topics": [
       "musik",
       "singen"
@@ -51,7 +51,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "170 € inkl. Instrumentenpaket",
+     "price": "€ 170,- inkl. Instrumentenpaket",
      "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
      "category": "musik",
@@ -60,8 +60,8 @@
       "maxMonths": 18
      },
      "availability": {
-      "status": "warteliste",
-      "note": "Gruppe belegt, Eintrag über „klicken für Warteliste“ auf der Kursseite"
+      "status": "frei",
+      "note": "Button „Jetzt anmelden“ aktiv; Anmeldung über die Onlinebuchung (MSVplus)"
      },
      "schedule": {
       "kind": "weekly",
@@ -70,17 +70,53 @@
       ],
       "start": "14:30",
       "end": "15:05",
-      "from": "2026-10-28",
-      "until": "2027-02-03",
+      "from": "2027-02-17",
+      "count": 15,
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "musication-musikgarten",
+     "venueId": "musication-musikgarten",
+     "title": "Musikgarten für Babys (4–18 Monate) – Donnerstag 15:00",
+     "summary": "15 Musikstunden à 35 Minuten für Babys von 4 bis 18 Monaten mit Bezugsperson, mit Liedern, Fingerspielen und Rhythmusspielen an einfachen Instrumenten. Keine Stunden in den Schulferien; der Preis enthält das Instrumentenpaket.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "€ 170,- inkl. Instrumentenpaket",
+     "url": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
+     "sourceUrl": "https://musication.de/kinder-musik/musikgarten-fuer-babys/",
+     "category": "musik",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Button „Jetzt anmelden“ aktiv; Anmeldung über die Onlinebuchung (MSVplus)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:00",
+      "end": "15:35",
+      "from": "2027-02-25",
+      "count": 15,
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "b8d802c77ec4b570c43eb8fd5570c3919b8afea8a0cc8392da9718104533d5cf",
+   "inputHash": "26666c5ca570a1df0255e7e47595df04c3aa1d48bfb0e87b478dd26a1367447d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
   },
   "seite:https://musication.de/kinder-musik/musikgarten/": {
@@ -89,7 +125,7 @@
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Dienstag 10:00 Uhr (18 Monate–3 Jahre)",
-     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und einfachen Instrumenten, 15 Termine à 35 Minuten. Pausiert in den Schulferien; der Kurs läuft bereits und endet im Februar 2027.",
+     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
      "topics": [
       "musik",
       "singen"
@@ -107,7 +143,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldung über „Jetzt anmelden“ (Onlinebuchung)"
+      "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -116,8 +152,8 @@
       ],
       "start": "10:00",
       "end": "10:35",
-      "from": "2026-12-01",
-      "until": "2027-02-16",
+      "from": "2027-02-23",
+      "count": 15,
       "skipHolidays": true
      }
     },
@@ -125,7 +161,7 @@
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Mittwoch 15:15 Uhr (18 Monate–3 Jahre)",
-     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und einfachen Instrumenten, 15 Termine à 35 Minuten. Pausiert in den Schulferien; der Kurs ist belegt und nur noch über die Warteliste buchbar.",
+     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
      "topics": [
       "musik",
       "singen"
@@ -142,8 +178,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste",
-      "note": "belegt – Eintrag auf die Warteliste über die Kursseite"
+      "status": "frei",
+      "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -152,8 +188,8 @@
       ],
       "start": "15:15",
       "end": "15:50",
-      "from": "2026-12-02",
-      "until": "2027-02-03",
+      "from": "2027-02-17",
+      "count": 15,
       "skipHolidays": true
      }
     },
@@ -161,7 +197,7 @@
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Mittwoch 15:30 Uhr (18 Monate–3 Jahre)",
-     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und einfachen Instrumenten, 15 Termine à 35 Minuten. Pausiert in den Schulferien; der Kurs ist belegt und nur noch über die Warteliste buchbar.",
+     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
      "topics": [
       "musik",
       "singen"
@@ -178,8 +214,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste",
-      "note": "belegt – Eintrag auf die Warteliste über die Kursseite"
+      "status": "frei",
+      "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -188,8 +224,8 @@
       ],
       "start": "15:30",
       "end": "16:05",
-      "from": "2026-12-02",
-      "until": "2027-01-27",
+      "from": "2027-02-17",
+      "count": 15,
       "skipHolidays": true
      }
     },
@@ -197,7 +233,7 @@
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Donnerstag 15:45 Uhr (18 Monate–3 Jahre)",
-     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und einfachen Instrumenten, 15 Termine à 35 Minuten. Pausiert in den Schulferien; der Kurs ist belegt und nur noch über die Warteliste buchbar.",
+     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
      "topics": [
       "musik",
       "singen"
@@ -214,8 +250,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste",
-      "note": "belegt – Eintrag auf die Warteliste über die Kursseite"
+      "status": "frei",
+      "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -224,8 +260,8 @@
       ],
       "start": "15:45",
       "end": "16:20",
-      "from": "2026-11-26",
-      "until": "2027-02-04",
+      "from": "2027-02-25",
+      "count": 15,
       "skipHolidays": true
      }
     },
@@ -233,7 +269,7 @@
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
      "title": "Musikgarten Donnerstag 16:15 Uhr (18 Monate–3 Jahre)",
-     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und einfachen Instrumenten, 15 Termine à 35 Minuten. Pausiert in den Schulferien; der Kurs ist belegt und nur noch über die Warteliste buchbar.",
+     "summary": "Eltern-Kind-Musikkurs mit Singen, Bewegen und Musizieren mit einfachen Instrumenten. 15 Termine à 35 Minuten, nicht in den Schulferien. Kursgebühr 150 €.",
      "topics": [
       "musik",
       "singen"
@@ -250,8 +286,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste",
-      "note": "belegt – Eintrag auf die Warteliste über die Kursseite"
+      "status": "frei",
+      "note": "Onlinebuchung über MSVplus; keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -260,17 +296,17 @@
       ],
       "start": "16:15",
       "end": "16:50",
-      "from": "2026-11-26",
-      "until": "2027-02-04",
+      "from": "2027-02-18",
+      "count": 15,
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "8e959e2a9f34113b0bc5a18f3c53df026b3073dd38eeca5374a84ace3745703e",
+   "inputHash": "2f9e823ef29ad11071bb210d3c4cd35b2dfe4570fc393274e406e65cc3414994",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-11-25T11:17:44+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
   },
   "seite:https://musication.de/kinder-musik/musikgarten-englisch-singing-english/": {
@@ -278,8 +314,8 @@
     {
      "providerId": "musication-musikgarten",
      "venueId": "musication-musikgarten",
-     "title": "Musikgarten auf Englisch (2–4 Jahre, mittwochs 16:15)",
-     "summary": "Musikgarten mit englischen Liedern, Reimen und Bewegungsspielen, gemeinsam mit einer Bezugsperson. 15 Einheiten à 35 Minuten, außer in den Schulferien. Der Kurs läuft seit 30.09.2026; der Termin ist belegt, Anmeldung nur über die Warteliste.",
+     "title": "Musikgarten auf Englisch (2–4 Jahre, Mi 16:15)",
+     "summary": "Englische Lieder, Reime und Bewegungsspiele für Kinder von 2 bis 4 Jahren mit Bezugsperson. 15 Einheiten à 35 Minuten, einmal wöchentlich außer in den Schulferien. Anmeldung über die Onlinebuchung.",
      "topics": [
       "musik",
       "singen",
@@ -297,8 +333,8 @@
       "maxMonths": 48
      },
      "availability": {
-      "status": "warteliste",
-      "note": "Kurs belegt – Warteliste über „belegt – klicken für Warteliste“ auf der Kursseite"
+      "status": "unbekannt",
+      "note": "Freie Plätze nicht angegeben; Anmeldung über den Button „Jetzt anmelden“ (MSVplus-Onlinebuchung)"
      },
      "schedule": {
       "kind": "weekly",
@@ -307,17 +343,17 @@
       ],
       "start": "16:15",
       "end": "16:50",
-      "from": "2026-10-28",
-      "until": "2027-01-27",
+      "from": "2027-02-17",
+      "count": 15,
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "22e5aed1755dbcdb8aa05d0af7eb65d003fc38da814cdfd6e8695011fc711bd8",
+   "inputHash": "9345fe0423943cb080b468d5d34bd836c75fde153cc3a99c1bfd1c951de4fc33",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
   },
   "seite:https://musication.de/kinder-musik/musikgarten-sommerkurs/": {
@@ -325,7 +361,7 @@
    "inputHash": "738c41b048bf4e5c3bcd6c7f51dea4dca87e65e8c56d11f622c9a0e991b6d0d0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
   }

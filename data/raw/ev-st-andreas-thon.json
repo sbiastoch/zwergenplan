@@ -6,21 +6,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub: Kinder geb. 04/2025–09/2025",
-     "summary": "Miniclub für Eltern mit Kindern, die zwischen April und September 2025 geboren sind: Austausch unter Eltern, Spielen, Basteln und Singen. Donnerstags 15:30–17:00 mit Pausen über Weihnachten und den Jahreswechsel. Derzeit nur Warteliste, Kontakt über das Pfarrbüro.",
+     "title": "Miniclub für Kinder geb. 04/2025–09/2025",
+     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Plätze derzeit nur auf der Warteliste, Anfrage über das Pfarrbüro.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
-     "cost": "kostenlos",
+     "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8154890",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154890",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
-      "note": "Warteliste; Kontakt über das Pfarrbüro"
+      "note": "Warteliste; Anfrage über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -148,21 +148,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub: Kinder geb. 09/2025–01/2026",
-     "summary": "Miniclub für Eltern mit Kindern, die zwischen September 2025 und Januar 2026 geboren sind: Austausch unter Eltern, Spielen, Basteln und Singen. Freitags 10:00–11:30 mit Pausen über Weihnachten und den Jahreswechsel. Anmeldung über das Pfarrbüro.",
+     "title": "Miniclub für Kinder geb. 09/2025–01/2026",
+     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Anmeldung über das Pfarrbüro.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
-     "cost": "kostenlos",
+     "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8163735",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8163735",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über das Pfarrbüro"
+      "note": "Keine Online-Anmeldung angegeben; Anfrage über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -298,21 +298,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub: Kinder geb. 04/2024–07/2024",
-     "summary": "Miniclub für Eltern mit Kindern, die zwischen April und Juli 2024 geboren sind: Austausch unter Eltern, Spielen, Basteln und Singen. Montags 15:15–16:45 mit Pausen über Weihnachten und den Jahreswechsel. Anmeldung über das Pfarrbüro.",
+     "title": "Miniclub für Kinder geb. 04/2024–07/2024",
+     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Anmeldung über das Pfarrbüro.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
-     "cost": "kostenlos",
+     "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8245255",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8245255",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über das Pfarrbüro"
+      "note": "Keine Online-Anmeldung angegeben; Anfrage über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -440,21 +440,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub: Kinder geb. 07/2024–02/2025",
-     "summary": "Miniclub für Eltern mit Kindern, die zwischen Juli 2024 und Februar 2025 geboren sind: Austausch unter Eltern, Spielen, Basteln und Singen. Dienstags 15:00–16:30 mit Pausen über Weihnachten und den Jahreswechsel. Derzeit nur Warteliste, Kontakt über das Pfarrbüro.",
+     "title": "Miniclub für Kinder geb. 07/2024–02/2025",
+     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Plätze derzeit nur auf der Warteliste, Anfrage über das Pfarrbüro.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
-     "cost": "kostenlos",
+     "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8225010",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8225010",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
-      "note": "Warteliste; Kontakt über das Pfarrbüro"
+      "note": "Warteliste; Anfrage über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -466,14 +466,6 @@
        {
         "start": "2026-12-22T15:00",
         "end": "2026-12-22T16:30"
-       },
-       {
-        "start": "2026-12-29T15:00",
-        "end": "2026-12-29T16:30"
-       },
-       {
-        "start": "2027-01-05T15:00",
-        "end": "2027-01-05T16:30"
        },
        {
         "start": "2027-01-12T15:00",
@@ -598,21 +590,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub: Kinder geb. 02–06/2026",
-     "summary": "Miniclub für Eltern mit Kindern, die zwischen Februar und Juni 2026 geboren sind: Austausch unter Eltern, Spielen, Basteln und Singen. Mittwochs 09:30–11:00 mit Pausen über Weihnachten und den Jahreswechsel. Derzeit nur Warteliste, Kontakt über das Pfarrbüro.",
+     "title": "Miniclub für Kinder geb. 02/2026–06/2026",
+     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Plätze derzeit nur auf der Warteliste, Anfrage über das Pfarrbüro.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
-     "cost": "kostenlos",
+     "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8154389",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154389",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
-      "note": "Warteliste; Kontakt über das Pfarrbüro"
+      "note": "Warteliste; Anfrage über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -758,8 +750,6 @@
     "2026-12-21": "1b865397b790764f0867be69f38c5b8af9bde066c95dc9b6c1fe701d6587c9e9",
     "2026-12-22": "bdd14233077ece52e2ed3dc39be3fad0673c551590d368fa0c25ce6bd09c456d",
     "2026-12-23": "26f4f7ffadf854836dea64c4483af70d964d24c290604550b363733985dca597",
-    "2026-12-29": "144e469bcca59ea0369f4063b875447c2a40daacb2e741d50957a90c768a5e45",
-    "2027-01-05": "cb869794a6d9c790a586516badf7e35d26007eb4be1ea317773eb2f05a4ca672",
     "2027-01-08": "7b9a3486dfef32fced710ddcee4a81bf796f8d1c1be40ef32792628d66cd7d31",
     "2027-01-11": "5468acdbc7f7634010d79e57d42edc1a809420c23841bba4efb70a965f93dddd",
     "2027-01-12": "db762fd19edbbc7b8b1d5d76c50a5ebd3a827f4528d4aaef225a570ee7ebee52",
@@ -904,8 +894,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "sources": [
     "evtermine"
    ],

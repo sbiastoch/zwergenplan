@@ -6,8 +6,8 @@
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "PEKiP-Gruppe Babys Juli/Aug. 2026, Mi, bis 16.12.2026",
-     "summary": "Achtsames Spielen und Bewegen mit dem Baby, Austausch unter Eltern. Der Kurs läuft bereits; die Anmeldung war bis 14 Tage vor Kursbeginn möglich.",
+     "title": "PEKiP Mi Okt.–Dez. 2026 (Babys geb. Juli/Aug. 2026)",
+     "summary": "Achtsames Spielen und Bewegen für Babys zusammen mit einem Elternteil, dazu Austausch mit anderen Eltern. Der Kurs läuft bereits bis 16. Dezember; laut Anbieter 9 Einheiten, der Terminplan ergibt mehr, bitte beim Familienzentrum prüfen.",
      "topics": [
       "pekip"
      ],
@@ -20,7 +20,7 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über das Familienzentrum per Telefon (0911/5301-280) oder E-Mail"
+      "note": "Anmeldung telefonisch (0911/5301-280) oder per E-Mail"
      },
      "schedule": {
       "kind": "weekly",
@@ -29,16 +29,19 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-11-18",
+      "from": "2026-10-07",
       "until": "2026-12-16",
-      "skipHolidays": false
+      "skipHolidays": false,
+      "except": [
+       "2026-11-04"
+      ]
      }
     },
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "PEKiP-Gruppe Babys März/Apr. 2026, Do, bis 04.02.2027",
-     "summary": "Achtsames Spielen und Bewegen mit dem Baby, Austausch unter Eltern. Der Kurs läuft bereits; in den Weihnachtsferien finden keine Treffen statt.",
+     "title": "PEKiP Do Nov. 2026–Feb. 2027 (Babys geb. März/Apr. 2026)",
+     "summary": "PEKiP-Kurs mit Bewegungs- und Spielanregungen für Babys und Eltern. Der Kurs läuft schon und pausiert in den Weihnachtsferien; laut Anbieter 10 Einheiten. Anmeldung telefonisch oder per E-Mail, Anmeldeschluss 14 Tage vor Kursbeginn.",
      "topics": [
       "pekip"
      ],
@@ -51,7 +54,7 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über das Familienzentrum per Telefon (0911/5301-280) oder E-Mail; Anmeldeschluss war 14 Tage vor Kursbeginn"
+      "note": "Anmeldung telefonisch (0911/5301-280) oder per E-Mail"
      },
      "schedule": {
       "kind": "weekly",
@@ -60,7 +63,7 @@
       ],
       "start": "11:15",
       "end": "12:45",
-      "from": "2026-11-19",
+      "from": "2026-11-12",
       "until": "2027-02-04",
       "skipHolidays": true
      }
@@ -68,8 +71,8 @@
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "PEKiP-Gruppe Babys Apr./Mai 2026, Mo, ab 18.01.2027",
-     "summary": "Achtsames Spielen und Bewegen mit dem Baby, Austausch unter Eltern; die Babys sind dabei unbekleidet. 8 Treffen. Anmeldung jetzt möglich, Anmeldeschluss 14 Tage vor Kursbeginn.",
+     "title": "PEKiP Mo Jan.–März 2027 (Babys geb. Apr./Mai 2026)",
+     "summary": "PEKiP-Kurs für Babys, die im April oder Mai 2026 geboren sind. Laut Anbieter 8 Einheiten, der Terminplan ergibt mehr Montage, bitte beim Familienzentrum prüfen. Anmeldung telefonisch oder per E-Mail bis 14 Tage vor Kursbeginn.",
      "topics": [
       "pekip"
      ],
@@ -82,7 +85,7 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung per Telefon (0911/5301-280) oder E-Mail an das Familienzentrum"
+      "note": "Anmeldung telefonisch (0911/5301-280) oder per E-Mail"
      },
      "schedule": {
       "kind": "weekly",
@@ -92,15 +95,15 @@
       "start": "10:00",
       "end": "11:30",
       "from": "2027-01-18",
-      "count": 8,
+      "until": "2027-03-15",
       "skipHolidays": false
      }
     },
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "PEKiP-Gruppe Babys Juni/Juli 2026, Di, ab 19.01.2027",
-     "summary": "Achtsames Spielen und Bewegen mit dem Baby, Austausch unter Eltern; die Babys sind dabei unbekleidet. 9 Treffen. Anmeldung jetzt möglich, Anmeldeschluss 14 Tage vor Kursbeginn.",
+     "title": "PEKiP Di Jan.–März 2027 (Babys geb. Juni/Juli 2026)",
+     "summary": "PEKiP-Kurs für Babys, die im Juni oder Juli 2026 geboren sind. Laut Anbieter 9 Einheiten. Anmeldung telefonisch oder per E-Mail bis 14 Tage vor Kursbeginn.",
      "topics": [
       "pekip"
      ],
@@ -113,7 +116,7 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung per Telefon (0911/5301-280) oder E-Mail an das Familienzentrum"
+      "note": "Anmeldung telefonisch (0911/5301-280) oder per E-Mail"
      },
      "schedule": {
       "kind": "weekly",
@@ -123,15 +126,15 @@
       "start": "09:30",
       "end": "11:00",
       "from": "2027-01-19",
-      "count": 9,
+      "until": "2027-03-16",
       "skipHolidays": false
      }
     },
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "PEKiP-Gruppe Babys Juli/Aug. 2026, Mi, ab 20.01.2027",
-     "summary": "Achtsames Spielen und Bewegen mit dem Baby, Austausch unter Eltern; die Babys sind dabei unbekleidet. 9 Treffen. Anmeldung jetzt möglich, Anmeldeschluss 14 Tage vor Kursbeginn.",
+     "title": "PEKiP Mi Jan.–März 2027 (Babys geb. Juli/Aug. 2026)",
+     "summary": "PEKiP-Kurs für Babys, die im Juli oder August 2026 geboren sind. Laut Anbieter 9 Einheiten. Anmeldung telefonisch oder per E-Mail bis 14 Tage vor Kursbeginn.",
      "topics": [
       "pekip"
      ],
@@ -144,7 +147,7 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung per Telefon (0911/5301-280) oder E-Mail an das Familienzentrum"
+      "note": "Anmeldung telefonisch (0911/5301-280) oder per E-Mail"
      },
      "schedule": {
       "kind": "weekly",
@@ -154,15 +157,15 @@
       "start": "09:30",
       "end": "11:00",
       "from": "2027-01-20",
-      "count": 9,
+      "until": "2027-03-17",
       "skipHolidays": false
      }
     },
     {
      "providerId": "brk-familienzentrum",
      "venueId": "brk-familienzentrum",
-     "title": "PEKiP-Gruppe Babys Sept./Okt. 2026, Fr, ab 15.01.2027",
-     "summary": "Achtsames Spielen und Bewegen mit dem Baby, Austausch unter Eltern; die Babys sind dabei unbekleidet. 9 Treffen, am 12.02. findet keiner statt. Anmeldung jetzt möglich.",
+     "title": "PEKiP Fr Feb.–März 2027 (Babys geb. Sept./Okt. 2026)",
+     "summary": "PEKiP-Kurs für Babys, die im September oder Oktober 2026 geboren sind. Am 12. Februar findet kein Termin statt; laut Anbieter 9 Einheiten, der Terminplan ergibt weniger, bitte beim Familienzentrum prüfen.",
      "topics": [
       "pekip"
      ],
@@ -175,7 +178,7 @@
      "category": "babykurse",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung per Telefon (0911/5301-280) oder E-Mail an das Familienzentrum; Anmeldeschluss 14 Tage vor Kursbeginn"
+      "note": "Anmeldung telefonisch (0911/5301-280) oder per E-Mail"
      },
      "schedule": {
       "kind": "weekly",
@@ -184,7 +187,7 @@
       ],
       "start": "09:00",
       "end": "10:30",
-      "from": "2027-01-15",
+      "from": "2027-02-05",
       "until": "2027-03-19",
       "skipHolidays": false,
       "except": [
@@ -193,11 +196,11 @@
      }
     }
    ],
-   "inputHash": "516321cc391404ba844f1fc7b3e60040d9433270217cc342937e5a336e408fba",
+   "inputHash": "d285b265a8b7800eaac27260c73d490cffbb0ae28b0c328b452a44268041bd88",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-11-18T10:00:22+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html": {
@@ -242,7 +245,7 @@
    "inputHash": "5f410d8ab0b49cdcad83c7960e82015bd23cb4c1f62c930b27cd86b5b48d21dd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
@@ -307,7 +310,7 @@
    "inputHash": "9fa6b6bda2716a642fdf2f0773ad1985e25e1189c2ba4cfe623b2e0c8287119f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
@@ -389,7 +392,7 @@
    "inputHash": "ff431b3c6a0ccf58e6ee4d91550b48266d0a1df5d16919b6a0307b325411dd02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "191616779e3a9f6c190c44d5263bbddf904a4b676610a6d6a11ace2c9c81cad2"
   },
@@ -397,7 +400,6 @@
    "events": [],
    "inputHash": "47c66de2dc73ec2899f4d32019b8522ef113ad37a2d4049f5fffe08eb2db1a53",
    "dated": {
-    "2026-12-09": "f9afbf1d15a14b0016863620b9834edfd3abea4619727a55f83feecdb3f51219",
     "2026-12-13": "d3d9b8541d5b4a2389245d86bd898bc9087549bceb4ab1ae8096f58f0d289a13",
     "2027-01-15": "b6d18346fbc96495ca30716e36199e3ef8f32eb52c2caf65b7cae02b34017049",
     "2027-01-18": "29e8cfbeec733458518d123f94ae4828d597249747bfc1eb920a396980b1e08a",
@@ -405,7 +407,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-11-02T09:03:46+01:00",
    "emptySince": "2026-11-02T09:03:46+01:00",
    "sources": [

@@ -6,7 +6,7 @@
    "inputHash": "d7b9a2987e7b46b3ccb1c60bb73919898ac1d845d751e9135e667eb8753f7693",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
@@ -47,7 +47,7 @@
    "inputHash": "a9112440d647e8141dd03b029c100ae537afdd9bcca1b71eb6177bd49319b9b5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-11-23T10:37:03+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
@@ -56,11 +56,12 @@
     {
      "providerId": "mutherstudio",
      "venueId": "mutherstudio",
-     "title": "Mama, Mini & Mental Health (0–18 Monate) – Start 13.01.2027",
-     "summary": "Austausch für Mütter zu Alltag, Partnerschaft und eigenen Bedürfnissen, dazu sanfte Mobility-Übungen; die Kinder spielen mit wechselnden Materialien. Sechs Mittwochstermine, nicht in Ferien und an Feiertagen.",
+     "title": "Mama, Mini & Mental Health (Babys ca. 0–18 Monate, mittwochs)",
+     "summary": "Sechs Mittwochs à 60 Minuten: Mütter tauschen sich über Alltag, Grenzen und Mindset aus, dazu kurze Beweglichkeitsübungen. Die Kinder spielen parallel mit wechselnden Materialien. Keine Termine in Ferien und Feiertagen; kostenlose Stornierung bis 30 Tage vor Start.",
      "topics": [
       "elterntreff",
-      "spielgruppe"
+      "eltern-kind-gruppe",
+      "muetter"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -68,14 +69,14 @@
      "price": "90 € (6 Termine)",
      "url": "https://mutherstudio.com/body-mind-and-kids",
      "sourceUrl": "https://mutherstudio.com/body-mind-and-kids",
-     "category": "krabbel-spielgruppen",
+     "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
       "maxMonths": 18
      },
      "availability": {
       "status": "wenige",
-      "note": "Seite: „Nur noch wenige Plätze“; Buchung über den Buchen-Button"
+      "note": "Laut Seite nur noch wenige Plätze; Buchung über „Termin wählen“"
      },
      "schedule": {
       "kind": "weekly",
@@ -85,50 +86,16 @@
       "start": "09:30",
       "end": "10:30",
       "from": "2027-01-13",
-      "until": "2027-02-24",
+      "count": 6,
       "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "mutherstudio",
-     "venueId": "mutherstudio",
-     "title": "Mama, Mini & Mental Health (0–18 Monate) – Herbst 2026, läuft bis 25.11.",
-     "summary": "Laufender Herbstkurs mit Austausch für Mütter und Spielmaterial für die Kinder. Letzter Termin am 25.11.2026; für eine Teilnahme die Buchungsseite prüfen.",
-     "topics": [
-      "elterntreff",
-      "spielgruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "90 € (6 Termine)",
-     "url": "https://mutherstudio.com/body-mind-and-kids",
-     "sourceUrl": "https://mutherstudio.com/body-mind-and-kids",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 18
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Buchen-Button; Platzstand nicht angegeben"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-25T09:30",
-        "end": "2026-11-25T10:30"
-       }
-      ]
      }
     }
    ],
-   "inputHash": "3c321f791db880cdb62b84ed55c8fb408d5240282667b02d18d8885c8ca67752",
+   "inputHash": "c6b5d287c3231c80c300fe016de14678527a62d83f6dd92e045b229ec3e64869",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-11-23T10:37:03+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
   "seite:https://mutherstudio.com/waldspielracker": {
@@ -233,7 +200,7 @@
    "inputHash": "37b44d11ea58720fd790ab0b60dfc5f72085576a54ac7790bcc51a937d436937",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
@@ -242,7 +209,7 @@
    "inputHash": "07c82d826f5abe57ef62a462b1db4985a978a3f219ad258ab0dfba78c46dbc09",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"

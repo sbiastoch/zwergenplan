@@ -6,52 +6,44 @@
     {
      "providerId": "ev-buchenbuehl-miniclub",
      "venueId": "ev-buchenbuehl-miniclub",
-     "title": "Miniclub Himmelfahrtskirche Buchenbühl (Krabbelalter)",
-     "summary": "Spiel- und Bewegungsangebot im Gemeindesaal, das Sinne, Motorik und das soziale Miteinander im Krabbelalter fördert. Die Termine im Dezember 2026 liegen mittwochs von 15:00 bis 16:30 Uhr. Kosten, Altersgrenze und Anmeldung stehen nicht in der Quelle; bitte bei der Gemeinde nachfragen.",
+     "title": "Miniclub Himmelfahrtskirche Buchenbühl (mittwochs)",
+     "summary": "Wöchentlicher Miniclub im Gemeindesaal, der Sinne, Motorik und das Miteinander spielerisch fördert. Nächste Termine: 16. und 23.12. Ferien- und Kostenregelung bitte beim Veranstalter erfragen.",
      "topics": [
-      "spielgruppe",
-      "eltern-kind-gruppe"
+      "krabbelgruppe",
+      "spielgruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8231123",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8231123",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8231124",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8231124",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage über die Detailseite bzw. bei der Gemeinde."
+      "note": "Keine Platzangabe im Kalendereintrag; Rückfragen beim Veranstalter (Ev. Himmelfahrtskirche Buchenbühl)."
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-09T15:00",
-        "end": "2026-12-09T16:30"
-       },
-       {
-        "start": "2026-12-16T15:00",
-        "end": "2026-12-16T16:30"
-       },
-       {
-        "start": "2026-12-23T15:00",
-        "end": "2026-12-23T16:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "16:30",
+      "from": "2026-12-16",
+      "skipHolidays": true
      },
      "via": "evtermine"
     }
    ],
    "inputHash": "c699e5e4090d59e2d3e979ccb582d46f048a0737eeabe0eed156587d19b7cde7",
    "dated": {
-    "2026-12-09": "f48655da4387bb38fbdc9b80ae0aec23436bdc6d9aef0dff8254c07c8ccc7c18",
-    "2026-12-16": "235ee24c898c9d23bdd3dbb33ef48d17df3a6bda16c5e3e0d0f521ff7cc7fd91",
-    "2026-12-23": "a200fcc69aab67f8b1190cb89e97987f4e6b16430ec0a9854fcbdf548439d1a3"
+    "2026-12-16": "da8fe7d3d7995f60a7d09c3bc49744f41bc6ffeee598aef38e569206fb9f858e",
+    "2026-12-23": "84c1aca9260992a08ba9b0392d52739fbf95f23023288d2633a6cc2e9f192ec6"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "sources": [
     "evtermine"
    ],

@@ -6,10 +6,10 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein (FreiRaum Markuskirche)",
-     "summary": "Offener Treff im FreiRaum der Markuskirche für Familien mit Kindern jeden Alters. Ohne Anmeldung, einfach vorbeikommen. Termine montags 9–11 Uhr, nicht durchgehend jede Woche.",
+     "title": "Offene Tür für Groß und Klein (Montagvormittag)",
+     "summary": "Offener Vormittag für Familien mit kleinen Kindern im FreiRaum der Markuskirche, montags 9–11 Uhr. Ohne Anmeldung einfach vorbeikommen; über Weihnachten und Neujahr fehlen Termine.",
      "topics": [
-      "elterntreff",
+      "spielgruppe",
       "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
@@ -17,10 +17,10 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8275183.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
+     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, ohne Anmeldung"
+      "note": "offener Treff, keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "dates",
@@ -47,12 +47,84 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "ev-st-markus-gibitzenhof",
+     "venueId": "ev-st-markus-gibitzenhof",
+     "title": "Café für Alle (dienstags, Helmut-Herold-Platz)",
+     "summary": "Offenes Café für Familien im Freien am Helmut-Herold-Platz vor der Markuskirche, dienstags meist 15–17 Uhr, ohne Anmeldung. Am 19.01.2027 mit Bilderbuchkino ab 14:30 Uhr; die Termine am 29.12.2026 und 05.01.2027 entfallen.",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8053915.html",
+     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "offener Treff, keine Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-22T15:00",
+        "end": "2026-12-22T17:00"
+       },
+       {
+        "start": "2027-01-12T15:00",
+        "end": "2027-01-12T17:00"
+       },
+       {
+        "start": "2027-01-19T14:30",
+        "end": "2027-01-19T17:00"
+       },
+       {
+        "start": "2027-01-26T15:00",
+        "end": "2027-01-26T17:00"
+       },
+       {
+        "start": "2027-02-02T15:00",
+        "end": "2027-02-02T17:00"
+       },
+       {
+        "start": "2027-02-16T15:00",
+        "end": "2027-02-16T17:00"
+       },
+       {
+        "start": "2027-02-23T15:00",
+        "end": "2027-02-23T17:00"
+       },
+       {
+        "start": "2027-03-02T15:00",
+        "end": "2027-03-02T17:00"
+       },
+       {
+        "start": "2027-03-09T15:00",
+        "end": "2027-03-09T17:00"
+       },
+       {
+        "start": "2027-03-16T15:00",
+        "end": "2027-03-16T17:00"
+       },
+       {
+        "start": "2027-04-06T15:00",
+        "end": "2027-04-06T17:00"
+       },
+       {
+        "start": "2027-04-13T15:00",
+        "end": "2027-04-13T17:00"
+       }
+      ]
+     }
     }
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-09": "7d7b4bd3dfce54049667616cb19ef0054cd488d22f7c1f6b32b336dd2b6e522f",
-    "2026-12-10": "20fc0ba4e890ec7cb93d31bb57c49f5ca229e5ce20147de60033ffa14562eb9e",
+    "2026-12-10": "e0ce2798b6649454c1e383650944d0d50767e336798741a99e451e1715805cbc",
     "2026-12-11": "708d629776dc63b6a724b78c0f104bc2c36e24f97de431cdc0b3868c94530880",
     "2026-12-13": "c183777716888a284520311a950abca033909498169433e77c06d84961b936a8",
     "2026-12-14": "71e85c456bb369c19aa542f392afd45e687e0526b1b1bb42d5029526312a0c94",
@@ -194,8 +266,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -233,7 +305,7 @@
    "inputHash": "0dc2cdae049e739496dee9c8d7c49fdf94d67143330e436cda5d60126ed78a02",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -242,7 +314,7 @@
    "inputHash": "3819f488488170132e25c317286c5477350c1c66ad558b59829d661d79928513",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -304,7 +376,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "sources": [
     "evtermine"

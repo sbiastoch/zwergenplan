@@ -6,26 +6,27 @@
     {
      "providerId": "nachbarschaftshaus-gostenhof",
      "venueId": "nachbarschaftshaus-gostenhof",
-     "title": "Offenes Kinderzimmer – Dienstagvormittag (0–3 Jahre)",
-     "summary": "Offener Treff für Eltern mit Kindern bis 3 Jahre zum Spielen, Austauschen und Kennenlernen, ohne festes Programm. Im Sommer kann der Garten genutzt werden. Findet nicht in den Ferien statt.",
+     "title": "Offenes Kinderzimmer Dienstag 9–12 Uhr (Kinder 0–2 Jahre)",
+     "summary": "Offener Treff für Eltern mit Kleinkindern bis 2 Jahre: Spielen, Kennenlernen und Austausch ohne festes Programm. Kostenfrei, ohne Anmeldung, nicht in den Ferien.",
      "topics": [
-      "elterntreff",
-      "spielgruppe"
+      "spielgruppe",
+      "eltern-kind-gruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "price": "kostenfrei",
+     "price": "Kostenfrei",
      "url": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
      "sourceUrl": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
-     "category": "treffs-cafes",
+     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
-      "maxMonths": 36
+      "maxMonths": 24
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, einfach vorbeikommen"
+      "note": "Offener Treff, keine Plätze oder Buchung nötig"
      },
      "schedule": {
       "kind": "weekly",
@@ -34,33 +35,34 @@
       ],
       "start": "09:00",
       "end": "12:00",
-      "from": "2026-11-17",
+      "from": "2026-12-15",
       "skipHolidays": true
      }
     },
     {
      "providerId": "nachbarschaftshaus-gostenhof",
      "venueId": "nachbarschaftshaus-gostenhof",
-     "title": "Offenes Kinderzimmer – Donnerstagnachmittag (0–3 Jahre)",
-     "summary": "Offener Treff für Eltern mit Kindern bis 3 Jahre zum Spielen, Austauschen und Kennenlernen, ohne festes Programm. Im Sommer kann der Garten genutzt werden. Findet nicht in den Ferien statt.",
+     "title": "Offenes Kinderzimmer Donnerstag 14–17 Uhr (Kinder 0–2 Jahre)",
+     "summary": "Offener Treff für Eltern mit Kleinkindern bis 2 Jahre: Spielen, Kennenlernen und Austausch ohne festes Programm. Kostenfrei, ohne Anmeldung, nicht in den Ferien.",
      "topics": [
-      "elterntreff",
-      "spielgruppe"
+      "spielgruppe",
+      "eltern-kind-gruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "price": "kostenfrei",
+     "price": "Kostenfrei",
      "url": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
      "sourceUrl": "https://www.nuernberg.de/internet/nh_gostenhof/kurse.html",
-     "category": "treffs-cafes",
+     "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
-      "maxMonths": 36
+      "maxMonths": 24
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, einfach vorbeikommen"
+      "note": "Offener Treff, keine Plätze oder Buchung nötig"
      },
      "schedule": {
       "kind": "weekly",
@@ -69,16 +71,16 @@
       ],
       "start": "14:00",
       "end": "17:00",
-      "from": "2026-11-12",
+      "from": "2026-12-10",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "29cfa8bc19a60da9cbdcb4e169e689167b52d194c7fead7e0b10ffb2cb2cceb5",
+   "inputHash": "227d4a1765ba2da6d4b724d27d32127af04098171d7de90c255fdd8b2dfb6a33",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-11-11T09:09:51+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "159ed93d0c00e8cf48580e9e3ed297a9c837e7328224ec8a037d9ce33b01c06b"
   },
   "seite:https://www.nuernberg.de/internet/nh_gostenhof/veranstaltungen.html": {
@@ -86,7 +88,7 @@
    "inputHash": "d08a3cbaf2c5d79d958bc835d626b03361ec40c07d0752a15cfeadce1570b288",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
   },
@@ -95,7 +97,7 @@
    "inputHash": "64d52e71222e02442d7eb11c1ddb04da6cf4e8ddcee9604ef615ebe346144a00",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
   }

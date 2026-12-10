@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -216,16 +216,16 @@
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
      "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren",
-     "summary": "Krabbelgruppe im TabeaHaus zum Kennenlernen und zum Austausch unter Eltern, mit Spielen und Gesprächen. Platzangaben fehlen; bei der Gemeinde nachfragen.",
+     "summary": "Krabbelgruppe im TabeaHaus zum Kennenlernen und Austausch der Eltern über verschiedene Themen. Im Kalender stehen der 16. und 23. Dezember 2026; Anmeldung und Kosten sind dort nicht genannt.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe",
-      "muetter"
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8125925.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8125926.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -234,15 +234,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf evangelische-termine.de; bei der Gemeinde nachfragen"
+      "note": "Keine Platzangabe im Kalender; bei der Gemeinde nachfragen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-09T14:30",
-        "end": "2026-12-09T17:00"
-       },
        {
         "start": "2026-12-16T14:30",
         "end": "2026-12-16T17:00"
@@ -257,33 +253,25 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Donnerstag Vormittag)",
-     "summary": "Vormittagsgruppe im TabeaHaus zum Spielen und zum Austausch für Eltern mit Babys und Kleinkindern. Platzangaben fehlen; bei der Gemeinde nachfragen.",
+     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Do-Vormittag)",
+     "summary": "Spiel- und Austauschgruppe für Säuglinge und Kleinkinder im TabeaHaus, am 17. Dezember 2026 vormittags. Weitere Termine stehen im Kalender nicht; Anmeldung und Kosten sind nicht genannt.",
      "topics": [
       "eltern-kind-gruppe",
-      "krabbelgruppe"
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8126128.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8126129.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf evangelische-termine.de; bei der Gemeinde nachfragen"
+      "note": "Keine Platzangabe im Kalender; bei der Gemeinde nachfragen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-10T09:30",
-        "end": "2026-12-10T11:30"
-       },
        {
         "start": "2026-12-17T09:30",
         "end": "2026-12-17T11:30"
@@ -295,7 +283,7 @@
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
      "title": "Kirche Kunterbunt Mini (Krabbelgottesdienst)",
-     "summary": "Kurzer Gottesdienst im TabeaHaus für die Kleinsten mit ihren Eltern, mit Liedern und Geschichten. Weitere Termine auf der Gemeindeseite prüfen.",
+     "summary": "Gottesdienst für die Kleinsten mit ihren Eltern im TabeaHaus, am 20. Dezember 2026. Weitere Termine stehen im Kalender nicht; Anmeldung und Kosten sind nicht genannt.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -305,13 +293,9 @@
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8169166.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "treffs-cafes",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe; Gottesdienst ist offen für Familien"
+      "note": "Keine Angabe im Kalender; bei der Gemeinde nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -326,8 +310,6 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-12-09": "04afdecc53b190c58c08d18c64bcbbf052bfbfb7e8bcbab551ec4899acb14299",
-    "2026-12-10": "75ef446911fcdb6db806285bbd79601df550c6a05cbfc3fd3debe5d86541451b",
     "2026-12-11": "2cbf67af0b8db9e4d5b1bfbf9f1c7e4fccf2f0bd118ef90d62c34d0f2741e499",
     "2026-12-13": "421ce1fafa2182b832bb6d1d45819413176c0d3c49681e8ca7e10bc7be3f2db9",
     "2026-12-14": "1a65124b65a5eb8b47897e35e44187568d5e936538cecc6872cea822ddc30f6d",
@@ -355,8 +337,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
   "kandidaten": {
@@ -364,12 +346,12 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren (Mi. Nachmittag)",
-     "summary": "Treffpunkt für Eltern mit Kindern von 1 bis 3 Jahren im TabeaHaus: Austausch unter den Eltern und gemeinsames Spielen. Freie Plätze stehen nicht auf der Seite; bei Interesse bei der Gemeinde nachfragen.",
+     "title": "Mutter-Kind-Gruppe für Kinder von 1 bis 3 Jahren (mittwochs)",
+     "summary": "Krabbelgruppe für Eltern mit Kindern etwa von 1 bis 3 Jahren: Austausch unter Eltern, Spiel und Kennenlernen. Mittwochs 14:30–17:00 Uhr im TabeaHaus. Eine Anfrage bei der Gemeinde klärt, ob noch Plätze frei sind.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe",
-      "muetter"
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -383,7 +365,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe fehlt; Anfrage bei der Gemeinde St. Johannis"
+      "note": "Keine Platzangabe im Katalog; Anfrage bei der Kirchengemeinde St. Johannis"
      },
      "schedule": {
       "kind": "weekly",
@@ -392,7 +374,7 @@
       ],
       "start": "14:30",
       "end": "17:00",
-      "from": "2026-12-09",
+      "from": "2026-12-16",
       "skipHolidays": true
      },
      "via": "evtermine"
@@ -400,11 +382,12 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe Säuglinge & Kleinkinder (Do. Vormittag)",
-     "summary": "Offene Eltern-Kind-Gruppe für Säuglinge und Kleinkinder im TabeaHaus: Eltern tauschen sich aus, die Kinder spielen, singen und basteln gemeinsam. Platzangabe fehlt; bei Interesse bei der Gemeinde anfragen.",
+     "title": "Eltern-Kind-Gruppe am Vormittag (Säuglinge und Kleinkinder, donnerstags)",
+     "summary": "Vormittagsgruppe für Eltern mit Säuglingen und Kleinkindern: gemeinsames Spielen, Singen, Reime und Basteln, dazu Zeit für Gespräche unter Eltern. Donnerstags 9:30–11:30 Uhr im TabeaHaus.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "spielgruppe",
+      "singen"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -414,7 +397,7 @@
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe fehlt; Anfrage bei der Gemeinde St. Johannis"
+      "note": "Keine Platzangabe im Katalog; Anfrage bei der Kirchengemeinde St. Johannis"
      },
      "schedule": {
       "kind": "weekly",
@@ -423,7 +406,7 @@
       ],
       "start": "09:30",
       "end": "11:30",
-      "from": "2026-12-10",
+      "from": "2026-12-17",
       "skipHolidays": true
      },
      "via": "evtermine"
@@ -431,16 +414,14 @@
    ],
    "inputHash": "2107585a269fc2ebb86d53d358d672e272e259d5a2b1ad4b99fd90ea6873a9ba",
    "dated": {
-    "2026-12-09": "d036b6356a5743b7087974419b1ab394506482f38f98df5202d7d2c88bcb3bd1",
-    "2026-12-10": "4caacd2ee6c2bd777242add02563ca1e3e277e31818c7107af1feaf446295928",
-    "2026-12-16": "d6a4937934526d499efc4d5d9cb94a3602d13fce6ec3e1b53a5ac23f6299dc8e",
-    "2026-12-17": "115cf9615429a1598da110f7302038ee3edb86af416d7edf3cff905e45492672",
-    "2026-12-23": "fd38b587cf1488f8fc8535cfff29cbadfa5dd5187edf0e230caacd7f111c8827"
+    "2026-12-16": "fec6a1896550b306cc5dd85b0372c6dc4d963a0a7531969ee4b32f45df07d21a",
+    "2026-12-17": "c53f1b2c6f25dd5f4222dda265a27cc482be60fe9ccc11b8462faa0e93bb328c",
+    "2026-12-23": "733453934e385cbabd77826bdd3b6c03da7176f44258c9caf018c6efedb694da"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "sources": [
     "evtermine"
    ],

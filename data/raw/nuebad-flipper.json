@@ -6,8 +6,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Baby-Schwimmen Mo 16:30 Uhr",
-     "summary": "Babyschwimmen mit Mutter oder Vater im Langwasserbad, montags. 12 Termine von Januar bis April 2027, Anmeldung über das Buchungssystem.",
+     "title": "Baby-Schwimmen Mo 16:30 Uhr (Mutter/Vater)",
+     "summary": "Wassergewöhnung für Babys gemeinsam mit Mutter oder Vater im Langwasserbad, 12 Termine von Januar bis April 2027. Fünf Plätze sind frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -17,6 +17,10 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "5 Plätze frei"
@@ -78,8 +82,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Baby-Schwimmen Mo 17:00 Uhr",
-     "summary": "Babyschwimmen mit Mutter oder Vater im Langwasserbad, montags. 12 Termine von Januar bis April 2027, Anmeldung über das Buchungssystem.",
+     "title": "Baby-Schwimmen Mo 17:00 Uhr (Mutter/Vater)",
+     "summary": "Wassergewöhnung für Babys gemeinsam mit Mutter oder Vater im Langwasserbad, 12 Termine von Januar bis April 2027. Ein Platz ist noch frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -89,6 +93,10 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "wenige",
       "note": "1 Platz frei"
@@ -150,8 +158,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Baby-Schwimmen Mo 17:30 Uhr",
-     "summary": "Babyschwimmen mit Mutter oder Vater im Langwasserbad, montags. 12 Termine von Januar bis April 2027, Anmeldung über das Buchungssystem.",
+     "title": "Baby-Schwimmen Mo 17:30 Uhr (Mutter/Vater)",
+     "summary": "Wassergewöhnung für Babys gemeinsam mit Mutter oder Vater im Langwasserbad, 12 Termine von Januar bis April 2027. Drei Plätze sind frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -161,6 +169,10 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "3 Plätze frei"
@@ -222,8 +234,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Kleinkind-Schwimmen Do 16:30 Uhr",
-     "summary": "Schwimmen für Kinder gemeinsam mit einem Elternteil im Langwasserbad, donnerstags. 12 Termine von Januar bis April 2027, Anmeldung über das Buchungssystem.",
+     "title": "Kleinkind-Schwimmen Do 16:30 Uhr (Mutter/Vater)",
+     "summary": "Schwimmen für Kleinkinder gemeinsam mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Zwei Plätze sind frei.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -233,6 +245,10 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "wenige",
       "note": "2 Plätze frei"
@@ -294,8 +310,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Baby-Schwimmen Sa 10:15 Uhr",
-     "summary": "Babyschwimmen mit Mutter oder Vater im Langwasserbad, samstags. 12 Termine von Januar bis April 2027. Der Kurs ist voll, es gibt eine Warteliste.",
+     "title": "Baby-Schwimmen Sa 10:15 Uhr (Mutter/Vater)",
+     "summary": "Wassergewöhnung für Babys gemeinsam mit Mutter oder Vater im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist voll, eine Person steht auf der Warteliste.",
      "topics": [
       "babyschwimmen"
      ],
@@ -305,9 +321,13 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "warteliste",
-      "note": "1 Person auf der Warteliste"
+      "note": "0 Plätze frei, 1 Person auf der Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -366,8 +386,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Kleinkinderschwimmen ab 2 Jahre Sa 10:45 Uhr",
-     "summary": "Schwimmkurs für Kinder ab 2 Jahren gemeinsam mit einem Elternteil im Langwasserbad, samstags. 12 Termine von Januar bis April 2027. Der Kurs ist voll, es gibt eine Warteliste.",
+     "title": "Kleinkinderschwimmen Sa 10:45 Uhr (ab 2 Jahre)",
+     "summary": "Schwimmkurs für Kinder ab zwei Jahren mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist voll, fünf Personen stehen auf der Warteliste.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -383,7 +403,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "5 Personen auf der Warteliste"
+      "note": "0 Plätze frei, 5 Personen auf der Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -442,8 +462,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Baby-Schwimmen So 08:45 Uhr",
-     "summary": "Babyschwimmen mit Mutter oder Vater im Langwasserbad, sonntags. 12 Termine von Januar bis April 2027, Anmeldung über das Buchungssystem.",
+     "title": "Baby-Schwimmen So 08:45 Uhr (Mutter/Vater)",
+     "summary": "Wassergewöhnung für Babys gemeinsam mit Mutter oder Vater im Langwasserbad, 12 Termine von Januar bis April 2027. Sechs Plätze sind frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -453,6 +473,10 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
       "note": "6 Plätze frei"
@@ -514,8 +538,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Baby-Schwimmen So 09:15 Uhr",
-     "summary": "Babyschwimmen mit Mutter oder Vater im Langwasserbad, sonntags. 12 Termine von Januar bis April 2027. Der Kurs ist ausgebucht und hat keine Warteliste.",
+     "title": "Baby-Schwimmen So 09:15 Uhr (Mutter/Vater)",
+     "summary": "Wassergewöhnung für Babys gemeinsam mit Mutter oder Vater im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist ausgebucht.",
      "topics": [
       "babyschwimmen"
      ],
@@ -525,9 +549,13 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "ausgebucht",
-      "note": "keine freien Plätze, keine Warteliste"
+      "note": "0 Plätze frei, keine Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -586,8 +614,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Mutter/Vater-Kleinkind-Schwimmen So 09:45 Uhr",
-     "summary": "Schwimmen für Kinder gemeinsam mit einem Elternteil im Langwasserbad, sonntags. 12 Termine von Januar bis April 2027. Der Kurs ist voll, es gibt eine Warteliste.",
+     "title": "Kleinkind-Schwimmen So 09:45 Uhr (Mutter/Vater)",
+     "summary": "Schwimmen für Kleinkinder gemeinsam mit einem Elternteil am Sonntagvormittag im Langwasserbad, 12 Termine von Januar bis April 2027. Der Kurs ist voll, eine Person steht auf der Warteliste.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -597,9 +625,13 @@
      "url": "https://www.xn--nbad-flipper-dlb.de/kurskategorie/eltern-kind-schwimmkurse/",
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "warteliste",
-      "note": "1 Person auf der Warteliste"
+      "note": "0 Plätze frei, 1 Person auf der Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -658,8 +690,8 @@
     {
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
-     "title": "Kleinkinderschwimmen ab 2 Jahre So 10:30 Uhr",
-     "summary": "Schwimmkurs für Kinder ab 2 Jahren gemeinsam mit einem Elternteil im Langwasserbad, sonntags. 12 Termine von Januar bis April 2027. Der Kurs ist voll, es gibt eine Warteliste.",
+     "title": "Kleinkinderschwimmen So 10:30 Uhr (ab 2 Jahre)",
+     "summary": "Schwimmkurs für Kinder ab zwei Jahren mit einem Elternteil am Sonntag im Langwasserbad, 12 Termine von Januar bis April 2027. Ein Platz ist frei, sechs Personen stehen auf der Warteliste.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -674,8 +706,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "warteliste",
-      "note": "6 Personen auf der Warteliste"
+      "status": "wenige",
+      "note": "1 Platz frei, 6 Personen auf der Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -732,11 +764,11 @@
      }
     }
    ],
-   "inputHash": "16f3002d7e611c9f51f3125815b0f83e36a26b58d1804f40e6849de123d8b214",
+   "inputHash": "38faeb84de90b9101affd5fadb8e27398d01800efac423ff2fb602350d3aee04",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "7e4189b6e0885976631a734b2a544575d93a3ce1710d2ccbd90ec018a8c34d38"
   }
  }

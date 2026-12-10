@@ -6,17 +6,15 @@
     {
      "providerId": "stadtteiltreff-nordost",
      "venueId": "stadtteiltreff-nordost",
-     "title": "Offener Krabbeltreff für Eltern mit Kindern unter 3 Jahren (dienstags)",
-     "summary": "Offener Treff im Stadtteiltreff Nordost für Eltern und Aufsichtsberechtigte mit Kindern bis 3 Jahren, mit Spielmöglichkeiten; ältere Geschwister sind willkommen. Einfach vorbeikommen, Einstieg jederzeit möglich.",
+     "title": "Offener Krabbeltreff Nordost (dienstags)",
+     "summary": "Offener Treff für Eltern mit Kindern unter 3 Jahren aus dem Stadtteil am Nordostbahnhof, mit Spielmöglichkeiten im Raum. Ältere Geschwister sind willkommen. Kostenfrei, einfach vorbeikommen.",
      "topics": [
       "krabbelgruppe",
-      "elterntreff",
-      "eltern-kind-gruppe"
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "price": "keine Kosten",
      "url": "https://www.nuernberg.de/internet/sozialamt_nbg/vor_ort_nordost.html",
      "sourceUrl": "https://www.nuernberg.de/internet/sozialamt_nbg/vor_ort_nordost.html",
      "category": "krabbel-spielgruppen",
@@ -26,7 +24,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, einfach vorbeikommen"
+      "note": "Offener Treff, keine Anmeldung nötig"
      },
      "schedule": {
       "kind": "weekly",
@@ -35,16 +33,16 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-11-17",
+      "from": "2026-12-15",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "4e94a0ed719f4f9363c319e3d8c0b828d593b1656ba301902f6d8f9e972296ca",
+   "inputHash": "b6aae2ae7b55b33836253c75dbee3c5d73d4e9360b0e4773c97f4aaf0b95e3ed",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-11-14T08:57:02+01:00",
+   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "96311cfd65fba31f7d477bdecc4ee04587b83ff7e2812dc5ac3580ce10c12c89"
   }
  }

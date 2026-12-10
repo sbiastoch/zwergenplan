@@ -51,6 +51,14 @@
    "status": "ok",
    "checkedAt": "2026-12-09T14:25:34+01:00",
    "changedAt": "2026-12-04T03:27:24+01:00",
+   "pending": {
+    "inputHash": "08d91838abdcc9e5f57688a5545cd7f71170e1c74bf69350423566b1d3eab1ac",
+    "dated": {
+     "2026-12-17": "adb614665f21b5ec42e5816ab8e844e4f1dbfe83687ddd6e7b856c17b48ff731"
+    },
+    "model": "haiku",
+    "events": []
+   },
    "sources": [
     "evtermine"
    ],
