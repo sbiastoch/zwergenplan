@@ -2,17 +2,50 @@
  "version": 2,
  "units": {
   "kandidaten": {
-   "events": [],
+   "events": [
+    {
+     "providerId": "ev-laufamholz-miniclub",
+     "venueId": "ev-laufamholz-miniclub",
+     "title": "Miniclub Laufamholz (Eltern-Kind-Gruppe, 0–3 Jahre)",
+     "summary": "Eltern-Kind-Gruppe mit Austausch zu Erziehungsfragen, Liedern und Geschichten, dazu gemeinsames Spielen für die Kleinen. Im Eintrag stehen nur dieser eine Termin, keine Kosten und keine Anmeldeangabe; bitte vorher bei der Gemeinde nachfragen.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109130",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109130",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Termineintrag; bei der Gemeinde Laufamholz erfragen, ob Anmeldung nötig ist."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-18T09:00",
+        "end": "2026-12-18T10:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    }
+   ],
    "inputHash": "6f5fb68c166723310b6ad8a626bfd0ecb8c132cd8fa92e84115670af1641a160",
    "dated": {
-    "2026-12-11": "8da231659ce7c7f212c3c87c0dd795366d0740b9313544a927bb30540a9eaf14",
-    "2026-12-18": "6923796fc88bc56217fea0d5757fba4cd5899ad8d3d474f3e88f89257cb7c0d6"
+    "2026-12-18": "3eb040131c641ec82330ec849a83845d869f12e1f86a3957129d89b6b6ec9c4d"
    },
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
-   "changedAt": "2026-12-06T10:21:06+01:00",
-   "emptySince": "2026-12-06T10:21:06+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
+   "changedAt": "2026-12-11T18:00:37+01:00",
    "sources": [
     "evtermine"
    ],

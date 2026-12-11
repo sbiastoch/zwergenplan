@@ -109,7 +109,7 @@
    "inputHash": "a2ec84bbc9430d6eeac38ffb131cbed7997052712252ebba84d88754128c8187",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
    "changedAt": "2026-12-09T14:25:34+01:00",
    "partsHash": "af30022381f70d519ba33965e65b3cf352e86a32734bb09c23c093e407046922"
   },
@@ -118,8 +118,8 @@
     {
      "providerId": "schwimmschule-ohana-nuernberg",
      "venueId": "schwimmschule-ohana-nuernberg",
-     "title": "Minis ab 1 Jahr – Samstag 9:30 (Start 20.03.2027)",
-     "summary": "Schwimmkurs für Kleinkinder ab 12 Monaten, samstags um 9:30 Uhr im Kurs in den Kliniken Dr. Erler (Kontumazgarten). Laut Buchungssystem ist dieser Kurs ausgebucht.",
+     "title": "Minis ab 1 Jahr – Kleinkindschwimmen, Samstag 9:30 Uhr",
+     "summary": "Schwimmkurs für Kinder ab einem Jahr, samstags um 9:30 Uhr, Kliniken Dr. Erler in Nürnberg. Laut Buchungssystem ausgebucht; Anmeldung und Warteplatz über die Kursseite prüfen.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -136,7 +136,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht (Buchungssystem: SoldOut)"
+      "note": "Kursolino meldet ausgebucht (SoldOut)"
      },
      "schedule": {
       "kind": "weekly",
@@ -150,11 +150,11 @@
      }
     }
    ],
-   "inputHash": "193c7e7033059f63dbfc814906fdd31bd453a479ca153606b78704ce1c65c56e",
+   "inputHash": "dc998fd1715ebc081e8cdeeea6e80a79a1b46c65218446587fbe391c184b38a0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
-   "changedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
+   "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "a84bb2ed546ae4814a96439cd5b0b540a11301612e87220b19845c91708fd1a7"
   },
   "seite:https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292": {
@@ -231,7 +231,7 @@
    "inputHash": "0a3bc216c07da6faabab3a2030fa8dcebeff41ea6335057694c5c43c92ad1045",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "2dbca5b3382f77e652ff85c49279a49db4118d6b0d169dda8535979136d77bff"
   }

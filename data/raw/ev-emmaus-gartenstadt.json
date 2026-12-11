@@ -2,63 +2,16 @@
  "version": 2,
  "units": {
   "kandidaten": {
-   "events": [
-    {
-     "providerId": "ev-emmaus-gartenstadt",
-     "venueId": "ev-emmaus-gartenstadt",
-     "title": "Miniclub der Emmauskirche Gartenstadt (donnerstags)",
-     "summary": "Miniclub im kleinen Saal des Gemeindezentrums für Kleinkinder bis 3 Jahre. Anmeldung ist erforderlich. Preis und Platzzahl sind nicht angegeben, bitte bei der Gemeinde erfragen.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.emmaus-nuernberg.de",
-     "sourceUrl": "https://www.emmaus-nuernberg.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung erforderlich, Platzangabe nicht verfügbar. Anfrage bei der Emmauskirche Gartenstadt."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-10T09:30",
-        "end": "2026-12-10T11:00"
-       },
-       {
-        "start": "2026-12-17T09:30",
-        "end": "2026-12-17T11:00"
-       }
-      ]
-     },
-     "via": "evtermine"
-    }
-   ],
+   "events": [],
    "inputHash": "08d91838abdcc9e5f57688a5545cd7f71170e1c74bf69350423566b1d3eab1ac",
    "dated": {
-    "2026-12-10": "95a13ac63e8e2f9dd3f30755e5abb520b59718c7a2c603ddd1611c4bf221cc55",
-    "2026-12-17": "dc219841491a94966638e28cd735e55dbfe355b5bf0f78572ed0a18f573e60cd"
+    "2026-12-17": "adb614665f21b5ec42e5816ab8e844e4f1dbfe83687ddd6e7b856c17b48ff731"
    },
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-09T14:25:34+01:00",
-   "changedAt": "2026-12-04T03:27:24+01:00",
-   "pending": {
-    "inputHash": "08d91838abdcc9e5f57688a5545cd7f71170e1c74bf69350423566b1d3eab1ac",
-    "dated": {
-     "2026-12-17": "adb614665f21b5ec42e5816ab8e844e4f1dbfe83687ddd6e7b856c17b48ff731"
-    },
-    "model": "haiku",
-    "events": []
-   },
+   "status": "keine-termine",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
+   "changedAt": "2026-12-11T18:00:37+01:00",
+   "emptySince": "2026-12-11T18:00:37+01:00",
    "sources": [
     "evtermine"
    ],

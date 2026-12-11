@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -215,11 +215,10 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren",
-     "summary": "Krabbelgruppe im TabeaHaus zum Kennenlernen und Austausch der Eltern über verschiedene Themen. Im Kalender stehen der 16. und 23. Dezember 2026; Anmeldung und Kosten sind dort nicht genannt.",
+     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren (mittwochs)",
+     "summary": "Krabbelgruppe zum Kennenlernen und Austausch der Eltern, mittwochs im TabeaHaus. Im Kalender stehen nur die Termine 16. und 23.12.; weitere Termine bitte bei der Gemeinde erfragen.",
      "topics": [
       "krabbelgruppe",
-      "eltern-kind-gruppe",
       "elterntreff"
      ],
      "format": "regelmaessig",
@@ -234,7 +233,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; bei der Gemeinde nachfragen."
+      "note": "Keine Platzangabe im Terminkalender; aktuellen Stand bei der Gemeinde erfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -253,11 +252,10 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Do-Vormittag)",
-     "summary": "Spiel- und Austauschgruppe für Säuglinge und Kleinkinder im TabeaHaus, am 17. Dezember 2026 vormittags. Weitere Termine stehen im Kalender nicht; Anmeldung und Kosten sind nicht genannt.",
+     "title": "Eltern-Kind-Gruppe am Vormittag (Säuglinge und Kleinkinder)",
+     "summary": "Spiel- und Austauschgruppe für Säuglinge und Kleinkinder mit ihren Eltern im TabeaHaus. Im Kalender steht bisher nur der Termin am 17.12.",
      "topics": [
-      "eltern-kind-gruppe",
-      "elterntreff"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -267,7 +265,7 @@
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; bei der Gemeinde nachfragen."
+      "note": "Keine Platzangabe im Terminkalender."
      },
      "schedule": {
       "kind": "dates",
@@ -283,7 +281,7 @@
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
      "title": "Kirche Kunterbunt Mini (Krabbelgottesdienst)",
-     "summary": "Gottesdienst für die Kleinsten mit ihren Eltern im TabeaHaus, am 20. Dezember 2026. Weitere Termine stehen im Kalender nicht; Anmeldung und Kosten sind nicht genannt.",
+     "summary": "Gottesdienst für die Kleinsten gemeinsam mit den Eltern im TabeaHaus. Im Kalender steht der Termin am 20.12.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -295,7 +293,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe im Kalender; bei der Gemeinde nachfragen."
+      "note": "Keine Platzangabe im Terminkalender."
      },
      "schedule": {
       "kind": "dates",
@@ -310,7 +308,6 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-12-11": "2cbf67af0b8db9e4d5b1bfbf9f1c7e4fccf2f0bd118ef90d62c34d0f2741e499",
     "2026-12-13": "421ce1fafa2182b832bb6d1d45819413176c0d3c49681e8ca7e10bc7be3f2db9",
     "2026-12-14": "1a65124b65a5eb8b47897e35e44187568d5e936538cecc6872cea822ddc30f6d",
     "2026-12-15": "e6a3d6b9afafeae3c353f7dee356a921fc498065677474c276e5a0548b675756",
@@ -337,8 +334,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
-   "changedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
+   "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
   "kandidaten": {
@@ -420,7 +417,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
    "sources": [
     "evtermine"

@@ -6,8 +6,8 @@
     {
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
-     "title": "Baby & Museum: Führung für Erwachsene mit Babys",
-     "summary": "Monatliche Kurzführung (60 Min.) durch das Neue Museum mit Babys im Kinderwagen oder in der Trage, mit Pausen zum Füttern und Wickeln. Danach gibt es bei einem Kaffee Zeit zum Austausch. Der Eintritt kommt zusätzlich zum Führungspreis.",
+     "title": "Baby & Museum: Kunst- und Architekturführung für Eltern mit Babys",
+     "summary": "Monatliche Kurzführung durch das Neue Museum mit Babys im Kinderwagen oder in der Trage, Pausen zum Füttern und Wickeln sind eingeplant. Danach gibt es Kaffee und Austausch. Tickets je Termin im Online-Shop; der Termin am 11.12.2026 ist bereits ausverkauft.",
      "topics": [
       "museum",
       "elterntreff"
@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets je Termin im go~mus-Shop (nmn-tickets.de); 11.12.2026 ausverkauft, Kontingent der übrigen Termine nur im Shop sichtbar"
+      "note": "Tickets je Termin über den go~mus-Shop (nmn-tickets.de). Restkontingent der übrigen Termine dort prüfen; 11.12.2026 ausverkauft."
      },
      "schedule": {
       "kind": "dates",
@@ -62,19 +62,19 @@
      }
     }
    ],
-   "inputHash": "37ccda99ca1ad5921c98bd09cd751a5f6d4ed16e3310ffd66b4564fba22e49a8",
+   "inputHash": "d4b3c73ea531cd1e08e950ef3be6c7aa4e3329da79575a550f7a98480361cd1e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
-   "changedAt": "2026-12-09T14:25:34+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
+   "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
    "events": [],
-   "inputHash": "8bf65fdabafd09033ab6cfa5a0f5fca070b5aa0bde9963ab16fe50fcdb7aa1c0",
+   "inputHash": "7b62db8e93908dafda19365efe849e3f4c9370f8a3e911360876cabd88df1324",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "emptySince": "2026-11-28T10:18:30+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
@@ -163,7 +163,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

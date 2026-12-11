@@ -6,313 +6,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub für Kinder geb. 04/2025–09/2025",
-     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Plätze derzeit nur auf der Warteliste, Anfrage über das Pfarrbüro.",
+     "title": "Miniclub: Kinder geb. 04–07/2024 (Mo 15:15)",
+     "summary": "Offene Eltern-Kind-Gruppe mit Spielen, Basteln und Singen für Kinder geb. 04–07/2024. Anfragen über das Pfarrbüro.",
      "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8154890",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154890",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "warteliste",
-      "note": "Warteliste; Anfrage über das Pfarrbüro"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-10T15:30",
-        "end": "2026-12-10T17:00"
-       },
-       {
-        "start": "2026-12-17T15:30",
-        "end": "2026-12-17T17:00"
-       },
-       {
-        "start": "2027-01-14T15:30",
-        "end": "2027-01-14T17:00"
-       },
-       {
-        "start": "2027-01-21T15:30",
-        "end": "2027-01-21T17:00"
-       },
-       {
-        "start": "2027-01-28T15:30",
-        "end": "2027-01-28T17:00"
-       },
-       {
-        "start": "2027-02-04T15:30",
-        "end": "2027-02-04T17:00"
-       },
-       {
-        "start": "2027-02-11T15:30",
-        "end": "2027-02-11T17:00"
-       },
-       {
-        "start": "2027-02-18T15:30",
-        "end": "2027-02-18T17:00"
-       },
-       {
-        "start": "2027-02-25T15:30",
-        "end": "2027-02-25T17:00"
-       },
-       {
-        "start": "2027-03-04T15:30",
-        "end": "2027-03-04T17:00"
-       },
-       {
-        "start": "2027-03-11T15:30",
-        "end": "2027-03-11T17:00"
-       },
-       {
-        "start": "2027-03-18T15:30",
-        "end": "2027-03-18T17:00"
-       },
-       {
-        "start": "2027-03-25T15:30",
-        "end": "2027-03-25T17:00"
-       },
-       {
-        "start": "2027-04-01T15:30",
-        "end": "2027-04-01T17:00"
-       },
-       {
-        "start": "2027-04-08T15:30",
-        "end": "2027-04-08T17:00"
-       },
-       {
-        "start": "2027-04-15T15:30",
-        "end": "2027-04-15T17:00"
-       },
-       {
-        "start": "2027-04-22T15:30",
-        "end": "2027-04-22T17:00"
-       },
-       {
-        "start": "2027-04-29T15:30",
-        "end": "2027-04-29T17:00"
-       },
-       {
-        "start": "2027-05-13T15:30",
-        "end": "2027-05-13T17:00"
-       },
-       {
-        "start": "2027-05-20T15:30",
-        "end": "2027-05-20T17:00"
-       },
-       {
-        "start": "2027-06-03T15:30",
-        "end": "2027-06-03T17:00"
-       },
-       {
-        "start": "2027-06-10T15:30",
-        "end": "2027-06-10T17:00"
-       },
-       {
-        "start": "2027-06-17T15:30",
-        "end": "2027-06-17T17:00"
-       },
-       {
-        "start": "2027-06-24T15:30",
-        "end": "2027-06-24T17:00"
-       },
-       {
-        "start": "2027-07-01T15:30",
-        "end": "2027-07-01T17:00"
-       },
-       {
-        "start": "2027-07-08T15:30",
-        "end": "2027-07-08T17:00"
-       },
-       {
-        "start": "2027-07-15T15:30",
-        "end": "2027-07-15T17:00"
-       },
-       {
-        "start": "2027-07-22T15:30",
-        "end": "2027-07-22T17:00"
-       },
-       {
-        "start": "2027-07-29T15:30",
-        "end": "2027-07-29T17:00"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-st-andreas-thon",
-     "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub für Kinder geb. 09/2025–01/2026",
-     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Anmeldung über das Pfarrbüro.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8163735",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8163735",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Online-Anmeldung angegeben; Anfrage über das Pfarrbüro"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-11T10:00",
-        "end": "2026-12-11T11:30"
-       },
-       {
-        "start": "2026-12-18T10:00",
-        "end": "2026-12-18T11:30"
-       },
-       {
-        "start": "2027-01-08T10:00",
-        "end": "2027-01-08T11:30"
-       },
-       {
-        "start": "2027-01-15T10:00",
-        "end": "2027-01-15T11:30"
-       },
-       {
-        "start": "2027-01-22T10:00",
-        "end": "2027-01-22T11:30"
-       },
-       {
-        "start": "2027-01-29T10:00",
-        "end": "2027-01-29T11:30"
-       },
-       {
-        "start": "2027-02-05T10:00",
-        "end": "2027-02-05T11:30"
-       },
-       {
-        "start": "2027-02-12T10:00",
-        "end": "2027-02-12T11:30"
-       },
-       {
-        "start": "2027-02-19T10:00",
-        "end": "2027-02-19T11:30"
-       },
-       {
-        "start": "2027-02-26T10:00",
-        "end": "2027-02-26T11:30"
-       },
-       {
-        "start": "2027-03-05T10:00",
-        "end": "2027-03-05T11:30"
-       },
-       {
-        "start": "2027-03-12T10:00",
-        "end": "2027-03-12T11:30"
-       },
-       {
-        "start": "2027-03-19T10:00",
-        "end": "2027-03-19T11:30"
-       },
-       {
-        "start": "2027-04-02T10:00",
-        "end": "2027-04-02T11:30"
-       },
-       {
-        "start": "2027-04-09T10:00",
-        "end": "2027-04-09T11:30"
-       },
-       {
-        "start": "2027-04-16T10:00",
-        "end": "2027-04-16T11:30"
-       },
-       {
-        "start": "2027-04-23T10:00",
-        "end": "2027-04-23T11:30"
-       },
-       {
-        "start": "2027-04-30T10:00",
-        "end": "2027-04-30T11:30"
-       },
-       {
-        "start": "2027-05-07T10:00",
-        "end": "2027-05-07T11:30"
-       },
-       {
-        "start": "2027-05-14T10:00",
-        "end": "2027-05-14T11:30"
-       },
-       {
-        "start": "2027-05-21T10:00",
-        "end": "2027-05-21T11:30"
-       },
-       {
-        "start": "2027-05-28T10:00",
-        "end": "2027-05-28T11:30"
-       },
-       {
-        "start": "2027-06-04T10:00",
-        "end": "2027-06-04T11:30"
-       },
-       {
-        "start": "2027-06-11T10:00",
-        "end": "2027-06-11T11:30"
-       },
-       {
-        "start": "2027-06-18T10:00",
-        "end": "2027-06-18T11:30"
-       },
-       {
-        "start": "2027-06-25T10:00",
-        "end": "2027-06-25T11:30"
-       },
-       {
-        "start": "2027-07-02T10:00",
-        "end": "2027-07-02T11:30"
-       },
-       {
-        "start": "2027-07-09T10:00",
-        "end": "2027-07-09T11:30"
-       },
-       {
-        "start": "2027-07-16T10:00",
-        "end": "2027-07-16T11:30"
-       },
-       {
-        "start": "2027-07-23T10:00",
-        "end": "2027-07-23T11:30"
-       },
-       {
-        "start": "2027-07-30T10:00",
-        "end": "2027-07-30T11:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-st-andreas-thon",
-     "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub für Kinder geb. 04/2024–07/2024",
-     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Anmeldung über das Pfarrbüro.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8245255",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8245255",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Online-Anmeldung angegeben; Anfrage über das Pfarrbüro"
+      "note": "Keine Platzangabe; Kontakt über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -440,21 +148,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub für Kinder geb. 07/2024–02/2025",
-     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Plätze derzeit nur auf der Warteliste, Anfrage über das Pfarrbüro.",
+     "title": "Miniclub: Kinder geb. 07/2024–02/2025 (Di 15:00)",
+     "summary": "Offene Eltern-Kind-Gruppe mit Spielen, Basteln und Singen, offen für alle Konfessionen. Derzeit Warteliste; Kontakt über das Pfarrbüro.",
      "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8225010",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8225010",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
-      "note": "Warteliste; Anfrage über das Pfarrbüro"
+      "note": "Warteliste laut Titel; Kontakt über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -590,21 +298,21 @@
     {
      "providerId": "ev-st-andreas-thon",
      "venueId": "ev-st-andreas-thon",
-     "title": "Miniclub für Kinder geb. 02/2026–06/2026",
-     "summary": "Eltern-Kind-Gruppe mit Spielen, Basteln und Singen sowie Austausch für Eltern. Plätze derzeit nur auf der Warteliste, Anfrage über das Pfarrbüro.",
+     "title": "Miniclub: Kinder geb. 02–06/2026 (Mi 09:30)",
+     "summary": "Offene Eltern-Kind-Gruppe mit Spielen, Basteln und Singen, offen für alle Konfessionen. Derzeit Warteliste; Kontakt über das Pfarrbüro.",
      "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8154389",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154389",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "warteliste",
-      "note": "Warteliste; Anfrage über das Pfarrbüro"
+      "note": "Warteliste laut Titel; Kontakt über das Pfarrbüro"
      },
      "schedule": {
       "kind": "dates",
@@ -736,166 +444,611 @@
       ]
      },
      "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-andreas-thon",
+     "venueId": "ev-st-andreas-thon",
+     "title": "Miniclub: Kinder geb. 04–09/2025 (Do 15:30)",
+     "summary": "Offene Eltern-Kind-Gruppe mit Spielen, Basteln und Singen, offen für alle Konfessionen. Derzeit Warteliste; Kontakt über das Pfarrbüro.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8154891",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8154891",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste laut Titel; Kontakt über das Pfarrbüro"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-17T15:30",
+        "end": "2026-12-17T17:00"
+       },
+       {
+        "start": "2027-01-14T15:30",
+        "end": "2027-01-14T17:00"
+       },
+       {
+        "start": "2027-01-21T15:30",
+        "end": "2027-01-21T17:00"
+       },
+       {
+        "start": "2027-01-28T15:30",
+        "end": "2027-01-28T17:00"
+       },
+       {
+        "start": "2027-02-04T15:30",
+        "end": "2027-02-04T17:00"
+       },
+       {
+        "start": "2027-02-11T15:30",
+        "end": "2027-02-11T17:00"
+       },
+       {
+        "start": "2027-02-18T15:30",
+        "end": "2027-02-18T17:00"
+       },
+       {
+        "start": "2027-02-25T15:30",
+        "end": "2027-02-25T17:00"
+       },
+       {
+        "start": "2027-03-04T15:30",
+        "end": "2027-03-04T17:00"
+       },
+       {
+        "start": "2027-03-11T15:30",
+        "end": "2027-03-11T17:00"
+       },
+       {
+        "start": "2027-03-18T15:30",
+        "end": "2027-03-18T17:00"
+       },
+       {
+        "start": "2027-03-25T15:30",
+        "end": "2027-03-25T17:00"
+       },
+       {
+        "start": "2027-04-01T15:30",
+        "end": "2027-04-01T17:00"
+       },
+       {
+        "start": "2027-04-08T15:30",
+        "end": "2027-04-08T17:00"
+       },
+       {
+        "start": "2027-04-15T15:30",
+        "end": "2027-04-15T17:00"
+       },
+       {
+        "start": "2027-04-22T15:30",
+        "end": "2027-04-22T17:00"
+       },
+       {
+        "start": "2027-04-29T15:30",
+        "end": "2027-04-29T17:00"
+       },
+       {
+        "start": "2027-05-13T15:30",
+        "end": "2027-05-13T17:00"
+       },
+       {
+        "start": "2027-05-20T15:30",
+        "end": "2027-05-20T17:00"
+       },
+       {
+        "start": "2027-06-03T15:30",
+        "end": "2027-06-03T17:00"
+       },
+       {
+        "start": "2027-06-10T15:30",
+        "end": "2027-06-10T17:00"
+       },
+       {
+        "start": "2027-06-17T15:30",
+        "end": "2027-06-17T17:00"
+       },
+       {
+        "start": "2027-06-24T15:30",
+        "end": "2027-06-24T17:00"
+       },
+       {
+        "start": "2027-07-01T15:30",
+        "end": "2027-07-01T17:00"
+       },
+       {
+        "start": "2027-07-08T15:30",
+        "end": "2027-07-08T17:00"
+       },
+       {
+        "start": "2027-07-15T15:30",
+        "end": "2027-07-15T17:00"
+       },
+       {
+        "start": "2027-07-22T15:30",
+        "end": "2027-07-22T17:00"
+       },
+       {
+        "start": "2027-07-29T15:30",
+        "end": "2027-07-29T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-andreas-thon",
+     "venueId": "ev-st-andreas-thon",
+     "title": "Miniclub: Kinder geb. 09/2025–01/2026 (Mi 15:30)",
+     "summary": "Offene Eltern-Kind-Gruppe mit Spielen, Basteln und Singen, offen für alle Konfessionen. Mittwochstermine für Kinder geb. 09/2025–01/2026; Kontakt über das Pfarrbüro.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8163736",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8163736",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Kontakt über das Pfarrbüro"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T15:30",
+        "end": "2027-01-13T16:30"
+       },
+       {
+        "start": "2027-01-20T15:30",
+        "end": "2027-01-20T16:30"
+       },
+       {
+        "start": "2027-01-27T15:30",
+        "end": "2027-01-27T16:30"
+       },
+       {
+        "start": "2027-02-03T15:30",
+        "end": "2027-02-03T16:30"
+       },
+       {
+        "start": "2027-02-10T15:30",
+        "end": "2027-02-10T16:30"
+       },
+       {
+        "start": "2027-02-17T15:30",
+        "end": "2027-02-17T16:30"
+       },
+       {
+        "start": "2027-02-24T15:30",
+        "end": "2027-02-24T16:30"
+       },
+       {
+        "start": "2027-03-03T15:30",
+        "end": "2027-03-03T16:30"
+       },
+       {
+        "start": "2027-03-10T15:30",
+        "end": "2027-03-10T16:30"
+       },
+       {
+        "start": "2027-03-17T15:30",
+        "end": "2027-03-17T16:30"
+       },
+       {
+        "start": "2027-03-24T15:30",
+        "end": "2027-03-24T16:30"
+       },
+       {
+        "start": "2027-03-31T15:30",
+        "end": "2027-03-31T16:30"
+       },
+       {
+        "start": "2027-04-07T15:30",
+        "end": "2027-04-07T16:30"
+       },
+       {
+        "start": "2027-04-14T15:30",
+        "end": "2027-04-14T16:30"
+       },
+       {
+        "start": "2027-04-21T15:30",
+        "end": "2027-04-21T16:30"
+       },
+       {
+        "start": "2027-04-28T15:30",
+        "end": "2027-04-28T16:30"
+       },
+       {
+        "start": "2027-05-05T15:30",
+        "end": "2027-05-05T16:30"
+       },
+       {
+        "start": "2027-05-12T15:30",
+        "end": "2027-05-12T16:30"
+       },
+       {
+        "start": "2027-05-19T15:30",
+        "end": "2027-05-19T16:30"
+       },
+       {
+        "start": "2027-05-26T15:30",
+        "end": "2027-05-26T16:30"
+       },
+       {
+        "start": "2027-06-02T15:30",
+        "end": "2027-06-02T16:30"
+       },
+       {
+        "start": "2027-06-09T15:30",
+        "end": "2027-06-09T16:30"
+       },
+       {
+        "start": "2027-06-16T15:30",
+        "end": "2027-06-16T16:30"
+       },
+       {
+        "start": "2027-06-23T15:30",
+        "end": "2027-06-23T16:30"
+       },
+       {
+        "start": "2027-06-30T15:30",
+        "end": "2027-06-30T16:30"
+       },
+       {
+        "start": "2027-07-07T15:30",
+        "end": "2027-07-07T16:30"
+       },
+       {
+        "start": "2027-07-14T15:30",
+        "end": "2027-07-14T16:30"
+       },
+       {
+        "start": "2027-07-21T15:30",
+        "end": "2027-07-21T16:30"
+       },
+       {
+        "start": "2027-07-28T15:30",
+        "end": "2027-07-28T16:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-andreas-thon",
+     "venueId": "ev-st-andreas-thon",
+     "title": "Miniclub: Kinder geb. 09/2025–01/2026 (Fr 18.12., 10:00)",
+     "summary": "Einzeltermin am Freitag, 18.12.2026, 10:00–11:30, aus der Miniclub-Reihe für Kinder geb. 09/2025–01/2026. Anfragen über das Pfarrbüro.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8163736",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8163736",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Kontakt über das Pfarrbüro"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-18T10:00",
+        "end": "2026-12-18T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-andreas-thon",
+     "venueId": "ev-st-andreas-thon",
+     "title": "Miniclub: Kinder geb. 11/2025–/2026 (Fr 10:00)",
+     "summary": "Offene Eltern-Kind-Gruppe mit Spielen, Basteln und Singen, offen für alle Konfessionen. Freitagstermine für Kinder geb. 11/2025–/2026; Kontakt über das Pfarrbüro.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8361424",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8361424",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Kontakt über das Pfarrbüro"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-01-22T10:00",
+        "end": "2027-01-22T11:30"
+       },
+       {
+        "start": "2027-01-29T10:00",
+        "end": "2027-01-29T11:30"
+       },
+       {
+        "start": "2027-02-05T10:00",
+        "end": "2027-02-05T11:30"
+       },
+       {
+        "start": "2027-02-12T10:00",
+        "end": "2027-02-12T11:30"
+       },
+       {
+        "start": "2027-02-19T10:00",
+        "end": "2027-02-19T11:30"
+       },
+       {
+        "start": "2027-02-26T10:00",
+        "end": "2027-02-26T11:30"
+       },
+       {
+        "start": "2027-03-05T10:00",
+        "end": "2027-03-05T11:30"
+       },
+       {
+        "start": "2027-03-12T10:00",
+        "end": "2027-03-12T11:30"
+       },
+       {
+        "start": "2027-03-19T10:00",
+        "end": "2027-03-19T11:30"
+       },
+       {
+        "start": "2027-04-02T10:00",
+        "end": "2027-04-02T11:30"
+       },
+       {
+        "start": "2027-04-09T10:00",
+        "end": "2027-04-09T11:30"
+       },
+       {
+        "start": "2027-04-16T10:00",
+        "end": "2027-04-16T11:30"
+       },
+       {
+        "start": "2027-04-23T10:00",
+        "end": "2027-04-23T11:30"
+       },
+       {
+        "start": "2027-04-30T10:00",
+        "end": "2027-04-30T11:30"
+       },
+       {
+        "start": "2027-05-07T10:00",
+        "end": "2027-05-07T11:30"
+       },
+       {
+        "start": "2027-05-14T10:00",
+        "end": "2027-05-14T11:30"
+       },
+       {
+        "start": "2027-05-21T10:00",
+        "end": "2027-05-21T11:30"
+       },
+       {
+        "start": "2027-05-28T10:00",
+        "end": "2027-05-28T11:30"
+       },
+       {
+        "start": "2027-06-04T10:00",
+        "end": "2027-06-04T11:30"
+       },
+       {
+        "start": "2027-06-11T10:00",
+        "end": "2027-06-11T11:30"
+       },
+       {
+        "start": "2027-06-18T10:00",
+        "end": "2027-06-18T11:30"
+       },
+       {
+        "start": "2027-06-25T10:00",
+        "end": "2027-06-25T11:30"
+       },
+       {
+        "start": "2027-07-02T10:00",
+        "end": "2027-07-02T11:30"
+       },
+       {
+        "start": "2027-07-09T10:00",
+        "end": "2027-07-09T11:30"
+       },
+       {
+        "start": "2027-07-16T10:00",
+        "end": "2027-07-16T11:30"
+       },
+       {
+        "start": "2027-07-23T10:00",
+        "end": "2027-07-23T11:30"
+       },
+       {
+        "start": "2027-07-30T10:00",
+        "end": "2027-07-30T11:30"
+       }
+      ]
+     },
+     "via": "evtermine"
     }
    ],
    "inputHash": "19f9bae4c68567ff670c30e84bfaec800a5dadf8859ead8649083129f18bc9b2",
    "dated": {
-    "2026-12-10": "4f6120d3810356dfe3579718121bdded0b97a65ecfae054a31ec23c70eb2b5bd",
-    "2026-12-11": "f15b79790f1b1a6c73845547b40189674da6733706893be3fcd9230f801a22ba",
     "2026-12-14": "f04d17dd5ca8a3a49308025c423ca46cde870c55c6001391bf7701a1d67781ae",
     "2026-12-15": "faeedac44e447b29e4ee9185aaf96e746df497e756a4cb30f06b52e38d96a0b4",
     "2026-12-16": "94204b3f0eb690c597265b97e89ca6202ebc9feb62319d3c6c4955faf22b1a3b",
-    "2026-12-17": "fbaf4bcc566eee51d15a080a3bc8be0154a60ad550d2139890084e400e976bc1",
-    "2026-12-18": "f102041991ecbdf4902e6c46f0821702f5810d330b9d65428a1e4779810f6eee",
+    "2026-12-17": "99c1a2fab7b0af663b028571c9f04a776ccdb8449595353d4a84f9d0c40abbf0",
+    "2026-12-18": "22bbf687554138829183d587969314309005cc7d0642d70833448730180d968d",
     "2026-12-21": "1b865397b790764f0867be69f38c5b8af9bde066c95dc9b6c1fe701d6587c9e9",
     "2026-12-22": "bdd14233077ece52e2ed3dc39be3fad0673c551590d368fa0c25ce6bd09c456d",
     "2026-12-23": "26f4f7ffadf854836dea64c4483af70d964d24c290604550b363733985dca597",
-    "2027-01-08": "7b9a3486dfef32fced710ddcee4a81bf796f8d1c1be40ef32792628d66cd7d31",
     "2027-01-11": "5468acdbc7f7634010d79e57d42edc1a809420c23841bba4efb70a965f93dddd",
     "2027-01-12": "db762fd19edbbc7b8b1d5d76c50a5ebd3a827f4528d4aaef225a570ee7ebee52",
-    "2027-01-13": "c7f843f89c72744af778cd9e36ea44b08ebc608bd45195b9d20ec17c93be12ed",
-    "2027-01-14": "0df434edb2562c014d616b410d39f6d1d5dde1b70b3fae4e4a5c550fd819b6ab",
-    "2027-01-15": "d57cac9d09c261600a477a496c3573d990446c442f9bc5a4831af74c861a3010",
+    "2027-01-13": "aba6df3ae994b519cefe9db2a1bb00dc7a8e167b6f1dc686f7f249ad9d95c725",
+    "2027-01-14": "4438d83ffa57580fdf2d831f32ef72242c3a6adbd4123acf4048964c5b4189a0",
+    "2027-01-15": "a3dbd5e37a61c8558d1365033a92cda296db2b3ec0e091ffa32eea82407280e2",
     "2027-01-18": "8c40e7fb8c084e18d95a64f0548ea75c79d78db863caf5c5cda98afe9823fd3f",
     "2027-01-19": "9fd10b51cd0cf414f3a9a9fd6ecc9fd67d1908ed3b02997779dae36b0584c780",
-    "2027-01-20": "7c43c50afa070866958e97671a0771a94dd5aaf726b6e6bfa26d087ee8c79e72",
-    "2027-01-21": "30cab6e01c35c3630e5517ed7d54633cd166446eb7401e9fc5ee4cf62d9d84eb",
-    "2027-01-22": "452083faf750270263dbeaa6a0fc52abf97ba3ebf20736a8948d058b64757f33",
+    "2027-01-20": "f3c0a930f96f52f943d347dd2ef40a45532089f4e9a1d9bbe87b0fa92a9fa0f9",
+    "2027-01-21": "4a7a61dd455cd40020b95f18360bafb28eb60bd09aa117edec7ce1c3710f9743",
+    "2027-01-22": "ef3232c0a65547d537708ba382760ee368d93cfcd39d7ba6a683cdd8ce832308",
     "2027-01-25": "76f80dc886edabf58e75dc5afcec7b5185f983afb77e0eac79652a594c5745ee",
     "2027-01-26": "f49ac22cd46fc74779bf65c641c2357b5ffb75a00e2f9a2726daecf3ac944e7e",
-    "2027-01-27": "338e3e905c6b14426c26896c9749dd979678d377d4d1ef3f2015bb9e1e4aa47a",
-    "2027-01-28": "114f0a1592d769585dea7cfd411c562b4549925855dd5728fb51f57eb41e24dd",
-    "2027-01-29": "2e02bed91a2ecb80c2730e748d8b2aaf95fdbea7e6ae8bc406109d0f02db26a5",
+    "2027-01-27": "96e8ddec6749505ff55b13b7928e399d92e9e8e6b7635f049845c7d877d5a3ed",
+    "2027-01-28": "37986c47cd1ab3a942c87ad4575e3ed383682a7ecf0b8ac9c69d6be7e5d0bc73",
+    "2027-01-29": "c0fa85430bae01057f6b2605e238b88894f59de7d31c550c1ca43e699ce019a1",
     "2027-02-01": "56e7dd5864889b7a7ea6f498c893bb0de4610fa315411f56311ab402d20c099c",
     "2027-02-02": "78f327d29071c956ee32c39adc2cd5c3be63bfeb713360557bd9d2766ede37c3",
-    "2027-02-03": "0b2b5f7f7399df75263010985f31082b794a3b7a69e3c5c5f2189972cdebbdcf",
-    "2027-02-04": "19a58160ed37901111dac7a1cc744b5505ff98f9a9454f799f6fd3cb9c41bb58",
-    "2027-02-05": "70a34287b70c2d0a18fdaf554f7d582a1d2635649ccfbfea3d89d9a02ec270d5",
+    "2027-02-03": "82d523e3fc8e391f7a4ac5b87b19f95b342a7d47f0f21c7d4694faa1ef4645d3",
+    "2027-02-04": "37e11085a63c2babc67739967f63df801f23cb391899b511d5973eba1e3f71f5",
+    "2027-02-05": "e55d241acaa0ff0523af1ef8006224143c0038a25ff1ba2fc20c5dd7993fec6d",
     "2027-02-08": "876aab0b13f45f21810b0d0b921578580e30438b7a6cdbd0394ad8a374f733de",
     "2027-02-09": "e0fe1c8f35b10080c3f54808d0612265121612fea778e4a9675e1346098d8be2",
-    "2027-02-10": "d8adcd31d3f0efa2f6dba6b16d7cc18676098106f43113293a4f79350a3947bb",
-    "2027-02-11": "002c98fb86c62b7ffd59387459e8a658299d480e27902929a70b5106e583e7e3",
-    "2027-02-12": "9eecb04d848a3a97557692540a1b3b0892c5709a8d33e40aff4d8cc06e3493ff",
+    "2027-02-10": "342c91884ced9acad1afa0e45a7ab5eaf363a434e4f77b155546975a4cad1179",
+    "2027-02-11": "99b6966fff92cc6139cc90ae323a9ae34e107a767ae845f960a225261c7d3376",
+    "2027-02-12": "9f9237ce708a8583d2f08f1ffe4dfaddb67ebd8f8023a48c7630cf18ca33b4e3",
     "2027-02-15": "17abe4d3fc9a3e5c8c45da5e9463985a0e8155fc54da3357a79f6e4208b9787c",
     "2027-02-16": "922cf22f459fdab0df763ab8a4d64afc0d21a3ad7f2f4e80134292a963288165",
-    "2027-02-17": "11381ecf8003f5b682dcc3b872a00d5e6adbf924cd9f9f68a82e39ce62806d70",
-    "2027-02-18": "10810e877ff08acee6d48f6fa1b8c5dfe3b98feef8842e99e4b5d257b726c735",
-    "2027-02-19": "2e48e620a9dc69743964e236a93050147278365650f0f4104e15e1e4ca896458",
+    "2027-02-17": "d1cfab5f210aaa9495f806c5d778feeab110be1a8696abe0322b119330771634",
+    "2027-02-18": "973cb5852b753cc3967430c6ec2523537482644817666ee97179d542582409dd",
+    "2027-02-19": "1a559469f01227e988d8394c8a3e62b1164d467137cd1b06d0816bafeeee3d39",
     "2027-02-22": "85ff834b0b1ed787468923c0d147dcbe9676e33fdc77bf5477ff02f5c3a52264",
     "2027-02-23": "039e76f3b9792cc8a6d9d968556b2d7e7d0ebf7a79470c938e90bea884cdd36e",
-    "2027-02-24": "d6b5a2223f985cdf1854a5bff5223a91c1fc94842ad9e34b16a5c14951140394",
-    "2027-02-25": "2a69cf1e52af23fc7c6b4023d4ca32d340f661b724e94cd5bdd605792ea5939e",
-    "2027-02-26": "4aeeb16963e68ac338069cc4656d68eead8a1c203cf91d31e506aa85a673b641",
+    "2027-02-24": "03ad2638d56086a6f40d4367787317b736e709525e2166bf1b0fa60ec4971e67",
+    "2027-02-25": "f0ba7d3a7454c51ca020f1f8f9992e66cd718703cbe07bf945a7ce862cf11f69",
+    "2027-02-26": "62a40716da4ecae579d5d6488430a754370d33922c2dd10b287758d2c9f3c34e",
     "2027-03-01": "99dc297762c933b86eead9a694099286134b80923927c00f41ab1d8d5199cb4b",
     "2027-03-02": "7d4b9908440d3ce27021a955cc2cb96b0a00b9e0ba8188c5b182facfc3a17c5a",
-    "2027-03-03": "c61724a9d2e261f3c507a2561553d6fc9362a8cd82803bae57b3dba44bf96f3e",
-    "2027-03-04": "6553d88fa56459065597c784d87d01e945554deabc1acb58e25c49f8116de47b",
-    "2027-03-05": "9c1463006f27cf4e509077bd7ee6b0ad9edf4ba8f6ecb45f6d290afda3b9be9b",
+    "2027-03-03": "614f077b4638f29fa5abf91dc7a1404411a25e6a0aee3eb8d9d4933d0b08432f",
+    "2027-03-04": "11d7dafbfd33d54c09b374ebdf0df25ff8135199254beeb1f0f623fc3d321de1",
+    "2027-03-05": "15d5f8f6d3bded150b324e7e44a365a2291223266bdc47d964b350d824444cba",
     "2027-03-08": "5c0212a3ecd36c3c45d2c598858f95c324c4b38fd813000489ccf83dddc06b07",
     "2027-03-09": "5aa20d54829520ba3688c6e35066ca7c726b0b0532471bf788a89b40fb7bc711",
-    "2027-03-10": "970417ec0eb0119e15b5de2a451823b3b2b26adc876e1e584ab66b01ad9d586a",
-    "2027-03-11": "c3fc86c94fcc970b2ff2b7867125f84589c239088093a3b4ba3e083d7de957fb",
-    "2027-03-12": "ce40f70f8f85eb092d8163ce5273bd7ea6a6592d90021db851dd216eca7e623c",
+    "2027-03-10": "671433c16717d1f0562e0aa6a47598c412ad2dc28410fd6e1a7dda23aa0921b3",
+    "2027-03-11": "09c2ca8cc9d14d5a847ad2b39a45c7f3439466046739c99266e3858798da55d4",
+    "2027-03-12": "00ef187069e2436b99743127344f3474370b209e243582d00f70bdf931a89ff0",
     "2027-03-15": "43ed1e87d18f583d11814c341438a4ba92cbc3380e297b3247e26e7df1c7961c",
     "2027-03-16": "3ae3ef42bac4ced4327c0355c509d05eb8f753dc66de73417b28419bbdcecfe8",
-    "2027-03-17": "8207fbd8fe33855df214d457c2250be4306389280ef6b5769a24948944c41431",
-    "2027-03-18": "6b49e0a262c6bd96d9f64ab26313c17cc785c7cf8f2d2869903fc30fdfd3eb99",
-    "2027-03-19": "7295b5c24954b74fbda927928e669b9c349fff8b6de7c0e65394ece1733a7e5c",
+    "2027-03-17": "665202a9f8644950762e77feaee997abef1c98d4ec89c0368db0ab8072a42d05",
+    "2027-03-18": "5a40a44a58d26b79c2454b6eed107fff06877ec106a0c168cfc8c66f701d9d73",
+    "2027-03-19": "eb2a533074fb85f290c7e128a34be98b3aead84a8b1793057218d1ca2958168d",
     "2027-03-22": "f0725520706fc87c3cc6aa37335a09846a50b214d48c5e5b4799c6abbb0d10b5",
     "2027-03-23": "968e8dfdff9a7907adc59dcee68c3f9d268cbb22509808b372a8233c939ba2da",
-    "2027-03-24": "91666b2207e37802eec252bffc8d317ee0aa20b096fb592f682f2623784f0b7e",
-    "2027-03-25": "6b408d02078a6fcacdbe164820fc4955cafbf171f3535798eb63604d2e6fe212",
+    "2027-03-24": "14e873200074e9ebe580f2017a76fcfed7c29549fa3b51c27663d7b40c754f14",
+    "2027-03-25": "dfbd62645e74ce43c14f13b8dd0a40442d2648de86a302986c1fd525229dd10f",
     "2027-03-30": "75848a76ae2352a5b7a601b952fa82ac0f5400d2aa52c06c42001de01424b9e6",
-    "2027-03-31": "0b7d59ec88a360a41a1efda7f64f03a084c318eb05390cc67607d98ed98e1f90",
-    "2027-04-01": "fa92b0353d8ca83a5c199b4705fa026fb9485f5b64619b8e2ecad865f5d54035",
-    "2027-04-02": "0b227d828728811477a23defb027ca11cce19fa490e3a4542aa87c43876456cb",
+    "2027-03-31": "a41ad306f103e8efd3a98df2081676fa105abfd018b87d284f171aa97670afda",
+    "2027-04-01": "8d4aa31d14459288eaf17b642a6663b68e6591b39701ba7acf4e3dda628606c9",
+    "2027-04-02": "b48870b78016271421a22677bc2dba7aa9215e01d382691f366f99fefb2a026c",
     "2027-04-05": "18fea67a222cd056d0c7571dc865c5c7905a60ae0d96dc1785dd01df01e2b29a",
     "2027-04-06": "7788f1baae957566fc2d28fcc80d063092c232deeb3a4525b8bd19ad027cdb49",
-    "2027-04-07": "012c150850b1082614b39eab574a519e8ee5b2114b604ef195d1537b941d9973",
-    "2027-04-08": "d524a94688fc99564fba73bb4966e396dab912a21300293db8b832dc66654d23",
-    "2027-04-09": "75965ef7ed26149907f0de7cca412986b33c7c6192e6df03873450bf5419cd75",
+    "2027-04-07": "760f402a900df57c2aabc96aa97668c264b5cf3ff72babc45bc57439e679bdba",
+    "2027-04-08": "fc3715480d76956b2041e79611cd61e64a90240f6552d0bfe41179183fcc869f",
+    "2027-04-09": "45c6543ee9b79731effe4bc34016c343d378d20a3e3dc81853299f43d59af2c1",
     "2027-04-12": "115da3f36dd5e72ebf951a74df3d4e647c1a8c6012c31dd0f8fba63caddb583f",
     "2027-04-13": "50b5117b8d5a1f702052f43d4172fe69dfc7df213d8aa565bc0d846e61ad8423",
-    "2027-04-14": "1036e6b55f74166237ab77d1229e9059ebed466ce288959ad2274b2b5c2f1b1f",
-    "2027-04-15": "bae1cc2b87cd93be9aa6e2e313fb35015d8d2864c66e5c8b7f0e4f834a54aaf8",
-    "2027-04-16": "313b2f100b642d51baddaa5780c100a802f4845302ce302e567246477d484b2c",
+    "2027-04-14": "67a4a8bc9fd085bd28e483fd6e60735c463204c56738a079b90f36c5cd76a997",
+    "2027-04-15": "e07c772b49ef4d82b916a48082e17e450040100103be36691f1aa3b9f05be7fa",
+    "2027-04-16": "10ddea3e22641934961706cdc9aeaf9d8ab2d533aa016a0aee1c0e6bf8261e4b",
     "2027-04-19": "f785450a70668f27772c1d1a73abd9144544eaeba1483f00c934ef994698c40d",
     "2027-04-20": "6461602894804aba3b1a3604c32f6816e8fa32fdbb0d5b368010158faa7d65eb",
-    "2027-04-21": "eecda73dd1b889c2d5651522f7bb5780906ed90cbbde8bcfda4e3da6d747b9b1",
-    "2027-04-22": "599be0a60849402f3f7abef8088c323fabba40ea27492cef184dfe9f35983657",
-    "2027-04-23": "4e14acb0fc288152d4bea837e34f74660403ab896a35042bcceaaafb446b48b7",
+    "2027-04-21": "001c50e056fa4f07bdf8f98643a1e5e5abc2a8d4952a5f6f2fc26222c840be25",
+    "2027-04-22": "3c03c0a5692d02ae06c50d11eae60b5fe09dc191cca336d90b3c14f49483f5f9",
+    "2027-04-23": "34ec294eab17068566aec3af643d8c2cfa9076e245436e991e297ff86e19e659",
     "2027-04-26": "38f65c6a14384853c0c74c04b372c08e9a9481d7ac6861602f56659fbc579273",
     "2027-04-27": "3727c863af99a457cde6b7c07edb9484d695c8e6a5d4882920237b9d68c20a65",
-    "2027-04-28": "ee938231db1bf9ae4c10b54f5db86b87655356c1d02d626d1aafd92ac29b530f",
-    "2027-04-29": "7531280d110e5a9da2715ce05aa8b4108c7368f061cb39389cabd80229f2f8b9",
-    "2027-04-30": "9f9ec9dedf8e040e4583fbfd886a2b3e993c4a45be480fc377a55974dffdbf85",
+    "2027-04-28": "9c145264953f8fa74c874ffada7eb3075f10105792ee3364f22f588e0bfa71f0",
+    "2027-04-29": "e15c2d8f082eb492bd1e59c721a69c159d884f115277d652c708bfa0f43aac64",
+    "2027-04-30": "8d07d12d245ca74a682bd032936f9130cf7cebc22107350d70a88009b74c536b",
     "2027-05-03": "6b295cc09eaa271e0e3763792bfd07b6fb073b9300e5d705e3ebec6455ea8117",
     "2027-05-04": "bd8d4ae69fb7eaf50ff05fc9f7a3ae77b44bcc00157054ca86ef2606759e8e40",
-    "2027-05-05": "c0a4bf2194e3afcef935d0aae5f20dec4a7136388b0a2066168d3592240a4bb6",
-    "2027-05-07": "5b45d12696db659b3378ff8ba66cb20577f8a0b8af1ace83fcf927a7865b8461",
+    "2027-05-05": "08ef5669aec6a043135e6f77079ff38ff8cdc886c3c5cd1571cc39ceaf25a17e",
+    "2027-05-07": "b9289cceaf70af711cab670d13cd9fb47eec3852754075c969f31bf2d0c75523",
     "2027-05-10": "c28c29128eb3801389d366e3085dfc130f87f710d99da7134a32e8a98fa37c70",
     "2027-05-11": "16fb12c9c3845dc6bfdbcef9a8dc8f31126c8b1f46c3da55fe18248d377e608f",
-    "2027-05-12": "6bb69863048163499878a9f9e85440ae612f898c7621a406d781f9b20e1e3ea1",
-    "2027-05-13": "9504760e66f9e129b4e46601beaacecaebf2e01df9faee7aca760ffeb37a5e76",
-    "2027-05-14": "5bc57cd729494b3ff37fd8c8bb487305e8267fdbda5e788e5f5f7a7a53d38c2a",
+    "2027-05-12": "70423768cba5567e0488ad8e2bb12a320664758eb78f9a40e07ef500070a9cdc",
+    "2027-05-13": "e2872256a4be039e9e621425d0b58c495795a4e4ef421b8cb6e6173b233988d1",
+    "2027-05-14": "ab77d4ff584aaf2351ab25790db18b71123da0f784a2da6b4c80c174683fa4b4",
     "2027-05-18": "df06180c90b15c932e3fad7f996c1c8579cb0bad2a3a89826dc12692cbcec7c1",
-    "2027-05-19": "65e37fd2fb405d626c228289a6a097c7537949f2cad1d6cef66756dbc62ea35e",
-    "2027-05-20": "43ebdf0f4512ca597955a29e6e217e2305d40a1338401b03928ee71ab17c4fae",
-    "2027-05-21": "feee2bfc9c267df6a49db5b90bb96ee5f6a195e34b498db9a5b325b579c58d9c",
+    "2027-05-19": "fa584b5fb49d636a1ea91fc33a94e6f1ab98dc6e59f77ffd234f2b762acd9773",
+    "2027-05-20": "7bc8262105850fbaa7460c83a47b77e975d1bc39b75ce0b4d0dc84f2e8c293bf",
+    "2027-05-21": "f92b04ffb2a7db28d203890c3d4e36f405b3bbf81a3efc2f233a07b71e9f0d69",
     "2027-05-24": "c3b5a9f1e370545637cd45cbb51f9e661a81d1acdfec35848389435e4fbbd7e5",
     "2027-05-25": "e0b4efdd15c132b0bc119c2e525f04e6db5d3f016b4a13e5baa65c41ab0d501b",
-    "2027-05-26": "254aa991e236ca66204ab85f99a63b4be1fd805396ef078edccf39dbd359c381",
-    "2027-05-28": "89bd6283ed0fb04c38e55fb6e13910ea36bbc07407a29917d0d79775938b4463",
+    "2027-05-26": "7050ca7079afb8d80ff0ac21c086bf046647203a2136c3d093116fa0da845869",
+    "2027-05-28": "632a091a9542d1eb3ed24e4f0f8e0c22e588bc346cee814361de23c2f491728d",
     "2027-05-31": "e19a4764f7a2e5c2bf2e73e13e2eb576b9a6fbf29611522fc0893475ec307278",
     "2027-06-01": "1bbc4b1ed08b172d65753f35d36daaf1c3b2f8695d6f2b5b4d60610d3d17e0ac",
-    "2027-06-02": "7f2fbbe3d4b99b016f9eae56975910b5c89949951a022f180872f54cc952d296",
-    "2027-06-03": "367f8f2b09ceb6a40aa11d24d56939fb695f9a541b516795c8070f285d48573a",
-    "2027-06-04": "a4f3ce041ef832153ad219f80493a4b6aadcf5ff46fba6a6e88a7c603cf39d2b",
+    "2027-06-02": "d2087ec0c23430d9bc949d4ad0169ea87924d2853177aaf42042b369885e9ce0",
+    "2027-06-03": "b7053a4c91ff2997f996570da8d61ee4172ad36ebdd15c8ef8ed2d66894564b9",
+    "2027-06-04": "ba8be56af6997321de1df5f8f586c04d04b1d36b7768da34107e3226ce417b9c",
     "2027-06-07": "ff8c9185dd1432716c16b879b494b388811484263a0f701b6387e29e84bdad9b",
     "2027-06-08": "76d0dea9bed887715d19654ac6ac6b86a18b50372d9df9f028f77af79fcc6dc7",
-    "2027-06-09": "2626bc61b6485122a18e3a49d5d7d86153d45620df0fd7170a91ff41805185d5",
-    "2027-06-10": "de38c361260f8af3b22a67fd49131859f67b9a3c55f267caff1fc13ced7fdd29",
-    "2027-06-11": "9a1e1f78603483b45edc0d5efd5d7ab6b0ac14ee8077da330a58d9ed290a9bc6",
+    "2027-06-09": "6af6582feed8824c53ca3a99594e39b3523001bce440c963c4753bd4721ea3ca",
+    "2027-06-10": "9fbee36c9c8502966c422d26026d687528371005ab35c49d5daecace926e93d7",
+    "2027-06-11": "be633e7f9a28f82344611078976efc9e09e010be2ef870389e5369108b206105",
     "2027-06-14": "0f81108b083fda567c9273200a05086207a0e2e09e2a04edfb09ff0d1d616c9c",
     "2027-06-15": "b3be2559aa220af1a13064e42b411f008c17b76b4f07b3b03b3329f2a75ac5c3",
-    "2027-06-16": "f169b8164d609f48c86c573e6dba9eec8d8a0436886a75eb23d71cc8c8c364b7",
-    "2027-06-17": "42f0af3117fde3b2446ad69368b987d3cb6353386b58d002da475d8e52204e1f",
-    "2027-06-18": "fe1f772b796751fdbb69a567434e879ed811ac443e83524afdf76b9703f3ff2b",
+    "2027-06-16": "a76e9d6e8622ce35271358b847ac43d4a8ff8aa28ec8c5e1d9299b1bf6a4b998",
+    "2027-06-17": "d5f7b8fd753496cadb2ad142f1847b06776088cc1123f3cc0be9d3ab7d4532dc",
+    "2027-06-18": "b865a9cc7f2405b82e6d483ed1e17ad0336b7b8358b39677a233d7786781629c",
     "2027-06-21": "a4a8c488a478165a6b448006da15731f16d33f664699d55f1656f3c664dfbf32",
     "2027-06-22": "890deefffa25bd0e8cc4fb9d2835c3e82795faa1d2277b2b6347981869b072ae",
-    "2027-06-23": "095ccf014361ed1285d7e5581d46e51d98dbe97d91546022d5a635083f7af631",
-    "2027-06-24": "cf3f0ad0a2e87b29cbd0dfae8651441681129b1e7e6717390d34784a6a7b8572",
-    "2027-06-25": "4bf99161b01cec6ba4222ebd4433082d13a4465e104429854ff9f0ae1e607ee9",
+    "2027-06-23": "e05197aaafa044b6e04ef4d1d4dc8f70709fa88c7b27d942be7c5546cd002883",
+    "2027-06-24": "f417bfd4b596d2eef896f64e28c84c6a8d869a5867d9aeaf91b6405803196732",
+    "2027-06-25": "e8b845021fbc9b3ea7186b6fdb0cedf5b5a19df3d1f5ea22e23d18012301c935",
     "2027-06-28": "8777984507f2b47ba414ca01ddcbf51541eb5ffc79a389b0ab7c3ff87aca5b5b",
     "2027-06-29": "b817da04aba2932649d3a87b0a9c20250e8274a49adf0f360e0df0ec2e732b38",
-    "2027-06-30": "1418c7c8f203556baf66a355e7fecd05e75265ea5505c3fae48d61536c820d97",
-    "2027-07-01": "9fcfae0933ed5ab11860d475142ec172abba36a677c2ccf09a71fd39cf92ecf6",
-    "2027-07-02": "81c55d970e6b29e9fa13d34457fc331b200df680a1f859d92fa140e63277a187",
+    "2027-06-30": "6c7e9415ed16ace9f210566a992e1106b094473dfcefcccefc208921df4a5913",
+    "2027-07-01": "3bbf9169429a1cfed80420346810898c0b21e1d84f14d67f1d60b460dea22208",
+    "2027-07-02": "cc3f003a16f963ac836d2704017d49e2a04edd95e117b48184c9f42a3ba0bb5c",
     "2027-07-05": "b991ded66967794b04d08e9ee719c8ac1bf77ed7974fd3d5a63ca25cffb20459",
     "2027-07-06": "7560d53cee6c0f6167db6bcdc2f77855ab9663d06a69ad4209e8fd65cccc3a23",
-    "2027-07-07": "8500d403124b0f6fba4187766889d0a90a03fd148c36aaee65c8c32445de094e",
-    "2027-07-08": "dbd1f3c09d5daf0bb3eb295f66296bf04e50d30db6d453370b95062c5895867a",
-    "2027-07-09": "f0009d1c40fcaee8e2829ec872da6f0fa12ede4b4f67567085a76b91e59e42a6",
+    "2027-07-07": "3236d96216cb36b08d23718e24b925a9e7d40db5d54406f2d750a1161448d578",
+    "2027-07-08": "738c47248097d689d42eeccba32e5649115ddc96fa226efbedec99eb253e0854",
+    "2027-07-09": "433be77d7c8cb4d0c701abf4db9e3ecbb313d257fa0fea01141adc0f0734f6b5",
     "2027-07-12": "21954ad6d2ee19cca937f24ccde6db60fdef23c477ce4d4c0c2ebdf9d02b54bd",
     "2027-07-13": "6e4d72e76869fe512e5f80fd02e29f8f9005ea85157b41ae2fc9f535972ade0b",
-    "2027-07-14": "5fe91df807d496365d1b22e2381f19f9274be38ee898b2fcae9ecac1265c4578",
-    "2027-07-15": "e5f7f8e8635bb9f97d0bbc76d5a4fbc5455657c2843dd38d2dd8065ae5336282",
-    "2027-07-16": "7566cdd833a66c82581038a16869a547c4de651f69cbae339e788d8b4a10e8c4",
+    "2027-07-14": "f332a3fec775a74ac4c43bb8654608e8032d0b4c86f4e254b571b37fd9b3175f",
+    "2027-07-15": "c3fc3cb504f05203077d21c1aea431f62336013442af4e120a9ac26cb8a68f12",
+    "2027-07-16": "9bea5743840944025fc2c6791c156ea40a86a1205e56eca60a00f76b26082750",
     "2027-07-19": "e922b682a7e1e18baae9cea4e390754ef1e5aeb124941cba1b8985a369c042a1",
     "2027-07-20": "e0740eff1716e71e0f0e7c87bba18856465f1c3207b38dd8d478e7e2d401af73",
-    "2027-07-21": "ad22239b51ba9d241099c7ae9afe99aa37465c9145d5a2ad34e8b4b9aba035ac",
-    "2027-07-22": "36604c7a25377b5421daaec415fc13165b94a425302f754b4027cd8dca0d0fca",
-    "2027-07-23": "4100b639ebb74da523692186222ae5ae5be03005ed3ed2c5d7c838b495b16d95",
+    "2027-07-21": "816e1743f475f53f8a7d9a8c4013b91c7279ab9dd26c43af25159048cf296708",
+    "2027-07-22": "a808c920400ee12fd744cb5d840f71107c18d04cc6c05c80fefe094415259772",
+    "2027-07-23": "b86074b7c363710684a6710f631b1b3cf6366901ef18c29da3ca4a879ee67964",
     "2027-07-26": "c77c4c6672b626f79ea4423a37bfe1bf257307da3aef00ba7f4d655780a6851d",
     "2027-07-27": "fc0eae465649da0ead8d713cb4d9ff584245c7e51a2537fcc7d82ced4761dfcd",
-    "2027-07-28": "23f1b91c22167bdad9f98e87cde177382668a2ce004b69324ccd0c38a3d95a59",
-    "2027-07-29": "430a22cb136b56e38072a17bb8d678efb817a81e44ce6035cb4a3f045624f2f6",
-    "2027-07-30": "ecd41e4e0dc813b0b54dad73e5ebf4b550f6d2e85d43cad7d8b0e8cdec05e5c1"
+    "2027-07-28": "6c8e77b1c2ec0181041bb09ac39190bc7dd8d07ba952bdb1907815877b37f4a1",
+    "2027-07-29": "45b5d69f64e09a1e4676b5023054db40a00f5e87ab23acea5ed8f894e721b41c",
+    "2027-07-30": "818f92a1bc26034a49b7d2d88c53913485a0b0bf43c5f204c5dec9d727881194"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-10T16:50:55+01:00",
-   "changedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-11T18:00:37+01:00",
+   "changedAt": "2026-12-11T18:00:37+01:00",
    "sources": [
     "evtermine"
    ],
