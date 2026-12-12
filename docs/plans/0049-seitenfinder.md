@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 in Umsetzung (Branch `plan-0049-n4`), danach `/arch-review` und D2)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`); nächstes: `/arch-review` von D1, dann D2)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1473,6 +1473,26 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
 - **`/arch-review` nach D1** (Review, Minor 11): Mit Messregel, `meiden`, Schatten und Berichtsfeldern sind es voraussichtlich mehr als 200 Zeilen ohne Tests.
 - **D2 – Abnahme** wie oben. Die Zeilen kommen nach `evals/results.md`, mit „Beweis erreicht“, „Ziel 1 mit (b)“ und der Gegenprobe als Bemerkung.
 - **E** ist mit D1 als Schatten gebaut; nach D2 gilt der Entscheid oben. Dann folgt **F** (Trockenlauf erste Hälfte) wie in Nachtrag 3. Dazu weist F die Liste „würde anhängen“ nach Signalgrund aus (Minor 4) und listet die Anhänge des Schattens getrennt.
+
+#### D1 – Umsetzung (2026-12-12)
+
+Umgesetzt wie oben, test-first, auf dem Stand von S2 (Branch `plan-0049-n4`). Wo der Plan offen war oder die Umsetzung abweicht:
+- `costOf(result)` in `lib/site-crawl.ts` ist die eine Regel für 0 ohne Abruf, sonst `max(1, cost)`. `visit` und `kosten` in `lauf.json` nutzen sie.
+- Ist der Lauf während der Vorprüfung abgebrochen worden, endet der Abruf mit „abgebrochen“ wie vorher. Eine ungültige Adresse geht ohne Vorprüfung an den Abruf, der den Fehler meldet.
+- `score` und `naehe` fehlen auch bei den Kontaktseiten, denn die stehen nicht in der Rangfolge.
+- `runPflege` nimmt `wiederholen` (Standard `PFLEGE_WIEDERHOLEN`), damit der Test den echten zweiten Versuch prüfen kann. Zählt er, nennt der Kandidat „erster Versuch: …“ unter seinen Hinweisen. Der Bericht nennt je Kandidat „zweiter Versuch: …“.
+- „Beweis erreicht“ zählt Kandidaten mit einem Ergebnis außer `ruhe`.
+- Mit (b) zählt eine nicht erkennbare Seite, die erst der Schatten findet, auch zu n dieser Wertung.
+- `ziel1.md` hat die Spalten „neu“ und „mit (b)“. Die Zelle der Ergebniszeile lautet „x/n (k nicht erkennbar); mit (b) y/n“.
+- Die Gegenprobe nennt ihr Urteil („hält“, „hält nicht“, „zählt noch nicht“) und den Befund „sonst“ unter 80 % ab 3 Seiten.
+- Als Schreibfehler zählt auch eine unlesbare Datei im Repo.
+- ADR 0033, Nachtrag 2 hat die Sätze zu gesperrten Seiten, zum Überziehen und zum zweiten Versuch. Plan 0050 hatte den Vermerk zu B, C und G schon.
+
+**Abnahme D2, Eingaben** (`gh workflow run discover.yml --ref main`, je Lauf erst nach dem Ende des vorigen und nach der Übernahme von `gemessen.json`):
+1. `-f lauf=pflege -f modus=trocken -f stichprobe=49`
+2. `-f lauf=pflege -f modus=trocken -f stichprobe=50`
+3. `-f lauf=pflege -f modus=trocken -f stichprobe=51 -f meiden=true`
+4. `-f lauf=pflege -f modus=trocken -f stichprobe=52 -f meiden=true`
 
 ## Nutzerentscheide (entschieden 2026-12-12, nach Empfehlung; Nachtrag 3)
 
