@@ -631,6 +631,7 @@ Entscheidungen, die E4 offenließ, und Abweichungen:
 - **Adressen:** `normalizeAddress` entfernt Gebäudezusätze („Rückgebäude“, „Hinterhaus“, „Hinterhof“, „Seitenflügel“, „Seitengebäude“, „Vorderhaus“; S2 – Befunde, zentrum-kobergerstrasse).
 - **Nicht in S3:** G3 25 je Region und der Deckel für Lauf-Klärfälle (S6), Zeit je Region (S4), Kennzahl „zweite Runde“ in der Tabelle je Stufe (die zweite Runde steht als Hinweis am Eintrag).
 - **Prüfung:** `pnpm verify`; E2E entfällt (nur Pipeline, `node scripts/e2e-select.ts`). Das Eval (zwei Läufe) läuft in Actions: `discover.yml` per `workflow_dispatch` mit `eval: true`, `modus: trocken`, ohne `region`, `model`/`effort` leer (Opus high). Der Workflow braucht dafür keine Änderung.
+- **Offen für S4/S5 (aus Plan 0049, Nachtrag 4):** Die Erkundung bekommt dort Korrekturen der Rangfolge: Nähe zu den Startseiten (B), Termin im Linktext (C) und Zielgruppe statt Einzelwörter (G). Sie gelten nur in der Pflege (`CrawlLimits.rank: "pflege"`). Der Modus `alle` ordnet weiter wie in S3 (`rank: "alle"`). Ob sie dem Bewerten helfen, zeigt ein Vergleichslauf des Entdecken-Evals mit beiden Werten; danach wird entschieden. Die Fehlerkorrekturen A (keine RSS-Feeds als iCal, keine Anmelde- und Login-Links, gesperrte Seiten kosten nichts) und D (Umbruch im Wort vor `isRelevant`, auch in `proveYield`) gelten schon für beide Modi. Die S3-Evals auf Commit `1f769b5b` messen ohne sie.
 
 ## Nutzerentscheide
 

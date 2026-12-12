@@ -117,6 +117,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **apt-Pakete der Browser in der CI cachen** (Plan 0052, verworfen zugunsten des Spiegelwechsels): `actions/cache` über `/var/cache/apt/archives`, Schlüssel je Image und Playwright-Version. Erst, wenn ein Lauf trotz Wechsel des Spiegels an der Installation scheitert.
 - **Geburtszeitraum als Schemafeld** (Plan 0053, verworfen für den Anfang): Regelmäßige Gruppen für einen Jahrgang („Miniclub: Kinder geb. 02-06/2026“) wachsen mit, ein festes `age` passt nicht. Ein Feld `birthCohort` am Angebot (Prüfung „Geburtsdatum im Zeitraum“) wäre exakt; braucht Schemaänderung, Export und Prompt.
 - **Leerzustand bei nur laufenden Kursen** (Plan 0053, Offen): Mit „Format: Kurs“ kann die Liste leer sein, obwohl gemerkte laufende Kurse auf der Merkliste stehen. Ein Hinweis darauf, falls es auffällt.
+- **Kleinkindbezug ab 3 Jahren** (Plan 0049, Nachtrag 4, Review Minor 9): `RELEVANT` (`scripts/pipeline/lib/relevance.ts`) trifft „ab 3 Jahren“ und „Familien mit Kindern jeden Alters“ nicht. Der Ertragsbeweis nimmt aber Angebote bis `minMonths` 36 an. So bleiben Programmseiten wie die Kindertheaterreihe der KuF oder ein offenes Familiencafé für Seitenfinder und Entdecken unsichtbar. Eine Erweiterung ändert auch die Sammelkalender-Adapter und braucht deshalb eine eigene Messung.
 
 ## Offen aus abgeschlossenen Plänen
 
