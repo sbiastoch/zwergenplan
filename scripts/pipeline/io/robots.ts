@@ -15,6 +15,8 @@ const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] 
 
 export interface RobotsCache {
   check(url: string, fetchRobotsTxt: FetchRobotsTxt): Promise<RobotsVerdict>;
+  /** robots.txt des Origins schon geladen oder im Laden, auch „unerreichbar“ (Plan 0049, Nachtrag 4, A) */
+  has(origin: string): boolean;
 }
 
 export function robotsCache(): RobotsCache {
@@ -28,6 +30,7 @@ export function robotsCache(): RobotsCache {
     }
   };
   return {
+    has: (origin) => byOrigin.has(origin),
     async check(url, fetchRobotsTxt) {
       const u = new URL(url);
       let state = byOrigin.get(u.origin);

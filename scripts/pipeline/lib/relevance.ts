@@ -7,3 +7,10 @@ const RELEVANT =
 export function isRelevant(...texts: Array<string | null | undefined>): boolean {
   return RELEVANT.test(texts.filter(Boolean).join(" "));
 }
+
+/**
+ * Wortumbrüche zusammenziehen (Plan 0049, Nachtrag 4, D): `textOf` verbindet Textknoten mit `\n`, und ein Baukasten
+ * zerlegt Wörter in Spans („Rü“ + „ckbildung“). Ein Umbruch zwischen zwei Kleinbuchstaben fällt weg; Absätze und
+ * Umbrüche vor Großbuchstaben bleiben. Nur für Seitentext vor `isRelevant`, nicht für Felder aus APIs.
+ */
+export const joinWordBreaks = (text: string): string => text.replace(/(?<=\p{Ll})\n(?=\p{Ll})/gu, "");

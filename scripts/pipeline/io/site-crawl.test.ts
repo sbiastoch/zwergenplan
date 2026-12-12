@@ -208,3 +208,71 @@ describe("crawlFetcher", () => {
     expect(log.filter((u) => u.endsWith("/mehr"))).toEqual([]);
   });
 });
+
+describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", () => {
+  const browser = { render: async () => Promise.reject(new Error("kein Browser")) };
+  const robots = (txt: string) => () => new Response(txt, { status: 200, headers: { "content-type": "text/plain" } });
+
+  it("gesperrt vor dem ersten Abruf: kein Seitenabruf, Kosten 0; gesperrt am Weiterleitungsziel: Kosten der Weiterleitung (Nachtrag 4, A)", async () => {
+    setAbruf("neu");
+    const f = fakeFetch({
+      "https://s.de/robots.txt": robots("User-agent: *\nDisallow: /intern/\n"),
+      "https://s.de/alt": () => new Response(null, { status: 301, headers: { location: "https://s.de/intern/neu" } }),
+    });
+    const p = provider("s", "https://s.de/");
+    const one = crawlFetcher(crawlScope(p, [p]), { queue: hostQueue(fakeClock()), browser, fetchImpl: f.impl });
+    expect(await one("https://s.de/intern/kurse")).toEqual({
+      ok: false,
+      url: "https://s.de/intern/kurse",
+      reason: "robots.txt sperrt /intern/kurse",
+      cost: 0,
+      gesperrt: true,
+      ohneAbruf: true,
+    });
+    expect(f.log).toEqual(["https://s.de/robots.txt"]);
+    const r = await one("https://s.de/alt");
+    expect(r).toMatchObject({ ok: false, gesperrt: true, cost: 1 });
+    expect(r.ok === false && r.ohneAbruf).toBeFalsy();
+    expect(f.log).toEqual(["https://s.de/robots.txt", "https://s.de/alt"]);
+  });
+
+  it("20 gesperrte Seiten eines Hosts warten nicht (Nachtrag 4, A, Fake-Uhr)", async () => {
+    setAbruf("neu");
+    const clock = fakeClock();
+    const f = fakeFetch({ "https://z.de/robots.txt": robots("User-agent: *\nDisallow: /intern/\n") });
+    const p = provider("z", "https://z.de/");
+    const queued: string[] = [];
+    const queue = hostQueue(clock);
+    const spy = <T>(url: string, fn: () => Promise<T>) => {
+      queued.push(url);
+      return queue(url, fn);
+    };
+    const one = crawlFetcher(crawlScope(p, [p]), { queue: spy, browser, fetchImpl: f.impl });
+    for (let i = 0; i < 20; i++) expect(await one(`https://z.de/intern/${i}`)).toMatchObject({ cost: 0 });
+    // nur die erste Vorprüfung (lädt die robots.txt) geht durch die Warteschlange; danach vergeht keine Zeit
+    expect(queued).toEqual(["https://z.de/intern/0"]);
+    expect(clock.t).toBe(0);
+    setAbruf("neu");
+    await one("https://z.de/intern/x");
+    expect(queued).toEqual(["https://z.de/intern/0", "https://z.de/intern/x"]);
+  });
+
+  it("robots.txt unerreichbar: Seite nicht abgerufen, Kosten 0, Grund aus der Vorprüfung, nicht in `gesperrt` (Nachtrag 4, A, Minor 4)", async () => {
+    setAbruf("neu");
+    const f = fakeFetch({
+      "https://u.de/robots.txt": () => new Response("weg", { status: 503 }),
+      "https://u.de/": html('<a href="/kurse">Kurse</a>'),
+    });
+    const p = provider("u", "https://u.de/");
+    const scope = crawlScope(p, [p]);
+    const r = await exploreSite(
+      scope,
+      crawlFetcher(scope, { queue: hostQueue(fakeClock()), browser, fetchImpl: f.impl }),
+    );
+    expect(f.log).toEqual(["https://u.de/robots.txt"]);
+    expect(r.pages[0]?.result).toMatchObject({ ok: false, cost: 0, ohneAbruf: true });
+    expect(r.pages[0]?.result.ok === false && r.pages[0].result.reason).toMatch(/^robots\.txt nicht erreichbar/);
+    expect(r.gesperrt).toEqual([]);
+    expect(r.startFetches).toBe(0);
+  });
+});

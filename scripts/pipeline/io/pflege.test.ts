@@ -52,7 +52,7 @@ const KRABBEL = html(
 );
 
 /** Fake-Website: URL → HTML; Abrufe werden mitgeschrieben */
-function site(pages: Record<string, string>) {
+function site(pages: Record<string, string>, blocked: readonly string[] = []) {
   const log: string[] = [];
   const remaining: number[] = [];
   const crawlFetch =
@@ -60,6 +60,9 @@ function site(pages: Record<string, string>) {
     async (url: string, left: number): Promise<CrawlFetch> => {
       log.push(url);
       remaining.push(left);
+      // robots.txt sperrt: nicht abgerufen (Vorprüfung, Nachtrag 4, A)
+      if (blocked.includes(url))
+        return { ok: false, url, reason: "robots.txt sperrt", cost: 0, gesperrt: true, ohneAbruf: true };
       const body = pages[url];
       if (body === undefined) return { ok: false, url, reason: "HTTP 404", cost: 1 };
       return {
@@ -198,8 +201,12 @@ async function pflege(o: {
   participants?: string[];
   live?: Parameters<typeof runPflege>[0]["live"];
   termineHints?: "anhaengen" | "bericht";
+  blocked?: string[];
+  /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
+  extract?: (fake: Extractor) => Extractor;
+  wiederholen?: boolean;
 }) {
-  const s = site(o.pages);
+  const s = site(o.pages, o.blocked);
   const x = extractor();
   const tasks: string[] = [];
   const runDir = join(scratch, `run-${runs++}`);
@@ -223,6 +230,7 @@ async function pflege(o: {
     modell: "haiku/high",
     ...(o.live ? { live: o.live } : {}),
     ...(o.termineHints ? { termineHints: o.termineHints } : {}),
+    ...(o.wiederholen === undefined ? {} : { wiederholen: o.wiederholen }),
     deps: {
       crawlFetch: s.crawlFetch,
       fetchTask: async (task) => {
@@ -231,7 +239,7 @@ async function pflege(o: {
           o.fetchTask?.(task.url) ?? { url: task.url, art: "html", ok: true, text: "## TEXT\nfreie Plätze", ms: 0 }
         );
       },
-      extractor: x.fn,
+      extractor: o.extract ? o.extract(x.fn) : x.fn,
     },
   });
   return { run, crawled: s.log, remaining: s.remaining, seen: x.seen, tasks, runDir };
@@ -274,7 +282,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(existsSync(join(runDir, "angehaengt.json"))).toBe(false);
   });
 
-  it("lauf.json: Startseiten frei (PFLEGE_CRAWL), gezählte Abrufe, Seiten mit Grund (Nachtrag 3)", async () => {
+  it("lauf.json: Startseiten frei (PFLEGE_CRAWL), gezählte Abrufe, Seiten mit Grund (Nachtrag 3); lauf.json mit score und naehe (Nachtrag 4, M1)", async () => {
     const { run, remaining, runDir } = await pflege({ pages: PAGES });
     // Startseiten (url, Programmseite) ohne Budget, danach 30
     expect(remaining.slice(0, 2)).toEqual([Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY]);
@@ -300,6 +308,9 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
         kosten: 1,
         kandidat: true,
         grund: "5 künftige Daten",
+        // „Babymassage“: Zielgruppe +2; im Verzeichnis der Programmseite: Nähe +2
+        score: 4,
+        naehe: 2,
       },
     ]);
   });
@@ -425,6 +436,85 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     const { run } = await pflege({ pages: PAGES, clock: () => (t += 61 * 60_000) });
     expect(run.abort).toBe("zeit");
     expect(run.states.nuernberg?.gepflegt).toEqual([]);
+  });
+});
+
+/** Extraktor, der beim ersten Aufruf nichts findet und danach wie `fake` (Nachtrag 4, Schritt E) */
+const emptyFirst =
+  (times = 1) =>
+  (fake: Extractor): Extractor => {
+    let n = 0;
+    return async (input, signal) =>
+      n++ < times ? { outcome: { kind: "ok", events: [], model: "haiku" }, calls: [call] } : fake(input, signal);
+  };
+
+describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
+  it("Beweis: relevant über den zusammengezogenen Text (Nachtrag 4, D)", async () => {
+    // Wix zerlegt „Rückbildung“ in zwei Spans; sonst kein Kleinkindbezug auf der Seite
+    const wix = html(
+      "<h1>Musikgarten</h1><p><span>Rü</span><span>ckbildung</span> und Musikgarten 10:00 Uhr: 09.10., 16.10., 23.10.</p>",
+    );
+    const { run } = await pflege({ pages: { ...PAGES, [`${URL_C}?utm_source=newsletter#termine`]: wix } });
+    expect(run.rows[0]?.kandidaten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
+  });
+
+  it("lauf.json: Seite ohne Abruf (robots.txt) mit kosten 0 (Nachtrag 4, A, Runde 3 Minor 1)", async () => {
+    const gesperrt = `${HOME}/intern`;
+    const { runDir, run } = await pflege({
+      pages: { ...PAGES, [HOME]: `${PAGES[HOME]}<a href="${gesperrt}">Kurse intern</a>` },
+      blocked: [gesperrt],
+    });
+    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
+    expect(lauf.anbieter[0]?.seiten.find((s) => s.url === gesperrt)).toMatchObject({ ok: false, kosten: 0 });
+    expect(run.rows[0]).toMatchObject({ fetches: 1, gesperrt: [gesperrt] });
+  });
+
+  it("Schatten: erst nichts, dann ein neues Angebot → Ergebnis bleibt ohne-ertrag, zweiterVersuch anhaengen, zwei Aufrufe; ohne Ertrag beide Male: zweiterVersuch ohne-ertrag (Nachtrag 4, Schritt E)", async () => {
+    const once = await pflege({ pages: PAGES, extract: emptyFirst(1) });
+    expect(once.run.rows[0]?.kandidaten).toMatchObject([
+      { url: URL_C, ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
+    ]);
+    expect(once.run.calls).toHaveLength(2);
+    expect(once.run.append).toEqual([]);
+    expect(existsSync(join(once.runDir, "beweis", P, "0-2"))).toBe(true);
+    expect(once.run.report).toMatch(/zweiter Versuch: anhaengen/);
+    const twice = await pflege({ pages: PAGES, extract: emptyFirst(2) });
+    expect(twice.run.rows[0]?.kandidaten).toMatchObject([
+      { ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "ohne-ertrag" } },
+    ]);
+    expect(twice.run.calls).toHaveLength(2);
+    // mit Ertrag im ersten Versuch kein zweiter
+    const direct = await pflege({ pages: PAGES });
+    expect(direct.run.rows[0]?.kandidaten[0]?.zweiterVersuch).toBeUndefined();
+    expect(direct.run.calls).toHaveLength(1);
+  });
+
+  it("Schatten in anhaengen.json mit schatten: true und vollen Angeboten, nicht in wuerde-anhaengen.json; zweiterVersuch in lauf.json übersteht PflegeLauf.parse (Nachtrag 4, Schritt E, Runde 3 Major 2)", async () => {
+    const { runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1) });
+    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
+    expect(append).toMatchObject([
+      {
+        anbieter: P,
+        page: { url: URL_C },
+        schatten: true,
+        neu: [{ title: "Babymassage am Freitag", sessions: expect.any(Array) }],
+      },
+    ]);
+    expect(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8"))).toEqual([]);
+    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
+    expect(lauf.anbieter[0]?.kandidaten).toMatchObject([
+      { ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
+    ]);
+  });
+
+  it("PFLEGE_WIEDERHOLEN = true: das zweite Ergebnis zählt (Nachtrag 4, Schritt E)", async () => {
+    const { run, runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: true });
+    expect(run.rows[0]?.kandidaten).toMatchObject([
+      { ergebnis: "anhaengen", hinweise: ["erster Versuch: ohne-ertrag"], zweiterVersuch: { ergebnis: "anhaengen" } },
+    ]);
+    expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
+    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
+    expect(append.map((a) => a.schatten)).toEqual([undefined]);
   });
 });
 

@@ -700,6 +700,9 @@ describe("proveYield (E7.6)", () => {
       grund: "kein Baby- oder Kleinkindbezug im abgerufenen Text",
     });
   });
+  it("proveYield mit zerlegtem Wort (Plan 0049, Nachtrag 4, D)", () => {
+    expect(proveYield([offer()], id, "Kurs zur Rü\nckbildung", now).ok).toBe(true);
+  });
 });
 
 describe("Bericht und Commit-Text (E7.8 G4, E10)", () => {

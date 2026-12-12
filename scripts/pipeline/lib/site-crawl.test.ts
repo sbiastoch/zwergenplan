@@ -2,20 +2,25 @@ import { describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { extractPage } from "./html-extract.ts";
 import {
+  affinity,
   type CrawlFetch,
   candidatesOf,
   classifyPages,
   contactLinks,
   crawlScope,
   exploreSite,
+  findScope,
   futureDates,
   iframeLinks,
   inScope,
   isShared,
   kindOf,
+  linkScore,
   neverCandidate,
   neverVisit,
+  PFLEGE_CRAWL,
   pageSignals,
+  toddlerRef,
   umbrellaHosts,
   wantsBrowser,
 } from "./site-crawl.ts";
@@ -587,5 +592,239 @@ describe("candidatesOf: PDF ohne passenden Inhaltstyp (Arch-Review S3, Minor 3)"
         : { ok: false, url: u, reason: "HTTP 404", cost: 1 };
     const c = candidatesOf(await exploreSite(scope, fetchOne), scope, today);
     expect(c.map((x) => [x.url, x.kind])).toEqual([[url, "pdf"]]);
+  });
+});
+
+describe("Nachtrag 4: Rauschen und Zählung (A)", () => {
+  const page = (text: string, feeds: string[] = []) => ({ jsonLd: [], feeds, text, links: [], jsRendered: false });
+
+  it("nur iCal-Feeds kommen in die Warteschlange, RSS, Kommentarfeeds und `/kindermusical/feed/` nicht (Nachtrag 4, A)", async () => {
+    const p = anbieter("s", "https://s.de/", []);
+    const s = site({
+      "https://s.de/": `<html><head><link rel="alternate" type="application/rss+xml" href="/feed/"><link rel="alternate" type="application/rss+xml" href="/comments/feed/"><link rel="alternate" type="application/rss+xml" href="/kindermusical/feed/"><link rel="alternate" type="text/calendar" href="/termine.ics"></head><body></body></html>`,
+      "https://s.de/termine.ics": "",
+    });
+    await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    expect(s.log).toEqual(["https://s.de/", "https://s.de/termine.ics"]);
+    expect(pageSignals(page("Babys am 04.11.", ["https://s.de/kindermusical/feed/"]), today).reason).toBe(
+      "kein Terminsignal",
+    );
+    expect(pageSignals(page("Babys", ["https://s.de/events/feed/ical/"]), today).reason).toBe("iCal");
+  });
+
+  it("neverVisit: Segmente feed, comments, author und Query anmelden, login, redirect, replytocom; feedback, autorenlesung, ?anmeldung=offen, `/events/feed/ical/` und `/feed/termine.ics` nicht (Nachtrag 4, A)", () => {
+    for (const u of [
+      "https://s.de/feed/",
+      "https://s.de/kurse/feed",
+      "https://s.de/comments/feed/",
+      "https://s.de/author/anna/",
+      "https://s.de/kurs?anmelden",
+      "https://s.de/kurs?id=3&anmelden=1",
+      "https://s.de/x?login",
+      "https://s.de/x?redirect_to=%2Fkurse",
+      "https://s.de/x?redirect=1",
+      "https://s.de/blog/?replytocom=12",
+    ])
+      expect(neverVisit(u), u).toBe(true);
+    for (const u of [
+      "https://s.de/feedback",
+      "https://s.de/autorenlesung",
+      "https://s.de/kurse?anmeldung=offen",
+      "https://s.de/events/feed/ical/",
+      "https://s.de/feed/termine.ics",
+    ])
+      expect(neverVisit(u), u).toBe(false);
+  });
+
+  it("robots.txt-gesperrte Seite kostet 0 und verdrängt nichts (Nachtrag 4, A, wie Zoff)", async () => {
+    const p = anbieter("z", "https://z.de/", []);
+    const blocked = Array.from({ length: 35 }, (_, i) => `https://z.de/a${String(i).padStart(2, "0")}/kurs`);
+    const s = site({
+      "https://z.de/": html(
+        `${blocked.map((u) => `<a href="${u}">Kurs</a>`).join("")}<a href="https://z.de/zz/kurs">Kurs</a>`,
+      ),
+      "https://z.de/zz/kurs": html(""),
+    });
+    const r = await exploreSite(crawlScope(p, [p]), async (url) =>
+      blocked.includes(url)
+        ? { ok: false, url, reason: "robots.txt sperrt", cost: 0, gesperrt: true, ohneAbruf: true }
+        : s.fetchOne(url),
+    );
+    expect(r.pages.map((x) => x.url)).toContain("https://z.de/zz/kurs");
+    expect(r.fetches).toBe(1);
+    expect(r.gesperrt).toEqual(blocked);
+  });
+
+  it("Anmelde-Links mit Weiterleitung verdrängen das Ziel nicht (Nachtrag 4, A, wie FBS)", async () => {
+    const p = anbieter("f", "https://f.de/", []);
+    const forms = Array.from({ length: 11 }, (_, i) => `<a href="/k${i}/?anmelden">Kurs anmelden Termin</a>`).join("");
+    const pages: Record<string, string> = { "https://f.de/": html(`${forms}<a href="/ziel">Kurs Termine</a>`) };
+    pages["https://f.de/ziel"] = html("");
+    const s = site(pages);
+    const r = await exploreSite(crawlScope(p, [p]), async (url) => ({ ...(await s.fetchOne(url)), cost: 3 }), {
+      maxFetches: 10,
+      freeStarts: true,
+    });
+    expect(s.log).toEqual(["https://f.de/", "https://f.de/ziel"]);
+    expect(r.fetches).toBe(3);
+  });
+});
+
+describe("Nachtrag 4: Nähe, Termin im Linktext, Zielgruppe (B, C, G)", () => {
+  it("affinity direkt: +2, +2, +4, 0 bei fremdem Host", () => {
+    const scope = { starts: ["https://m.de/", "https://m.de/kurse/musikgarten-januar.html"], known: new Set<string>() };
+    expect(affinity("https://m.de/kurse/kleinkind.html", scope)).toBe(2);
+    expect(affinity("https://m.de/anderes/musikgarten-februar.html", scope)).toBe(2);
+    expect(affinity("https://m.de/kurse/musikgarten-februar.html", scope)).toBe(4);
+    expect(affinity("https://www.m.de/kurse/musikgarten-februar.html", scope)).toBe(4);
+    expect(affinity("https://fremd.de/kurse/musikgarten-februar.html", scope)).toBe(0);
+    // die Wurzel als Verzeichnis gibt nichts
+    expect(affinity("https://m.de/kontakt", scope)).toBe(0);
+  });
+
+  it("Geschwister im Verzeichnis einer Startseite vor fremden Ordnern (Nachtrag 4, B, wie Musication)", async () => {
+    const p = anbieter("m", "https://m.de/", [{ url: "https://m.de/angebot/musikgarten.html" }]);
+    const s = site({
+      "https://m.de/": html('<a href="/a/kurs">Kurs</a><a href="/angebot/fruehling.html">Frühling</a>'),
+      "https://m.de/angebot/musikgarten.html": html(""),
+      "https://m.de/a/kurs": html(""),
+      "https://m.de/angebot/fruehling.html": html(""),
+    });
+    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    expect(s.log.slice(2)).toEqual(["https://m.de/angebot/fruehling.html", "https://m.de/a/kurs"]);
+    expect(r.pages.find((x) => x.url === "https://m.de/angebot/fruehling.html")).toMatchObject({ score: 2, naehe: 2 });
+  });
+
+  it("gleicher Wortstamm des letzten Segments (Nachtrag 4, B, wie KuF: kindertheaterreihe_januar → _februar); Stamm unter 5 Zeichen, Stamm aus `STEM_STOP` (`kopie-von-…`) und Wurzel als Startseite geben nichts", () => {
+    const scope = {
+      starts: [
+        "https://k.de/",
+        "https://k.de/kindertheaterreihe_januar.html",
+        "https://k.de/x/kopie-von-baby",
+        "https://k.de/y/yoga-1",
+      ],
+      known: new Set<string>(),
+    };
+    expect(affinity("https://k.de/kindertheaterreihe_februar.html", scope)).toBe(2);
+    expect(affinity("https://k.de/z/kopie-von-kurs", scope)).toBe(0);
+    expect(affinity("https://k.de/z/yoga-2", scope)).toBe(0);
+    expect(affinity("https://k.de/irgendwas", scope)).toBe(0);
+  });
+
+  it("affinity 0 für Seiten aus `scope.known` (Nachtrag 4, B, Dachseite)", () => {
+    const scope = crawlScope(catalog[1] as Provider, catalog);
+    expect(affinity("https://www.nuernberg.de/internet/a/neu", scope)).toBe(2);
+    expect(affinity("https://www.nuernberg.de/internet/b/x", scope)).toBe(0);
+  });
+
+  it("Datum, Uhrzeit oder Monat und Jahr im Linktext +1, höchstens einmal (Nachtrag 4, C, wie Herzschlag)", () => {
+    const u = "https://h.de/herzzeit";
+    expect(linkScore(u, "HerzZeit", "pflege")).toBe(0);
+    expect(linkScore(u, "HerzZeit 12.01.–16.03.2027 · 14–15 Uhr", "pflege")).toBe(1);
+    expect(linkScore(u, "Programm im Februar 2027", "pflege")).toBe(2);
+    expect(linkScore(u, "um 9:30 Uhr", "pflege")).toBe(1);
+    // nur der Linktext, nicht der Pfad; mit `alle` nie
+    expect(linkScore("https://h.de/12.01./", "x", "pflege")).toBe(0);
+    expect(linkScore(u, "HerzZeit 12.01.", "alle")).toBe(0);
+  });
+
+  it("Zielgruppe vor Form: ‚Kindersport‘ vor 60 Erwachsenenkursen (Nachtrag 4, G, wie Post SV)", async () => {
+    const p = anbieter("ps", "https://ps.de/", []);
+    const adults = Array.from({ length: 60 }, (_, i) => `<a href="/a${String(i).padStart(2, "0")}">Kurs ${i}</a>`).join(
+      "",
+    );
+    const s = site({ "https://ps.de/": html(`${adults}<a href="/zz">Kindersport</a>`), "https://ps.de/zz": html("") });
+    await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    expect(s.log[1]).toBe("https://ps.de/zz");
+    expect(linkScore("https://ps.de/zz", "Kindersport", "alle")).toBe(0);
+  });
+
+  it("Altersangabe im Linktext zählt als Zielgruppe (Nachtrag 4, G, wie Herzschlag: ‚1,5-3 Jahre‘, ‚ab 6 Monaten‘)", () => {
+    expect(linkScore("https://h.de/nest", "BewegungsNest – 1,5-3 Jahre", "pflege")).toBe(2);
+    expect(linkScore("https://h.de/x", "ab 6 Monaten", "pflege")).toBe(2);
+    expect(linkScore("https://h.de/x", "0–12 Monate", "pflege")).toBe(2);
+    expect(linkScore("https://h.de/x", "BewegungsNest", "pflege")).toBe(0);
+  });
+
+  it("Zielgruppe zählt einmal: ‚Eltern-Kind-Krabbelgruppe für Familien‘ gibt +2, nicht +4 (Nachtrag 4, G)", () => {
+    expect(linkScore("https://h.de/x", "Eltern-Kind-Krabbelgruppe für Familien", "pflege")).toBe(2);
+    expect(linkScore("https://h.de/x", "Eltern-Kind-Krabbelgruppe für Familien", "alle")).toBe(3);
+    expect(linkScore("https://h.de/kurse", "Babykurs", "pflege")).toBe(3);
+  });
+
+  it('`rank: "alle"` ordnet wie vor Nachtrag 4 (Nachtrag 4, M2)', async () => {
+    // ohne Feeds und ohne `?anmelden`: A gilt auch im Modus alle (Review Runde 3, Minor 6)
+    const pages = {
+      "https://s.de/reihe/januar.html": html(
+        '<a href="/reihe/februar.html">Februar 2027</a><a href="/zzz/kurs">Kurs</a><a href="/b">Babys</a><a href="/a">Über</a>',
+      ),
+      "https://s.de/": html('<a href="/kurse/baby">Babykurse</a>'),
+    };
+    const scope = findScope("https://s.de/reihe/januar.html", []);
+    const alle = site(pages);
+    await exploreSite(scope, alle.fetchOne, { maxFetches: 20, freeStarts: false, rank: "alle" });
+    // wie vor Nachtrag 4: Wörter je +1, dann Tiefe, dann URL; keine Nähe, kein Termin im Linktext
+    expect(alle.log).toEqual([
+      "https://s.de/reihe/januar.html",
+      "https://s.de/",
+      "https://s.de/kurse/baby",
+      "https://s.de/b",
+      "https://s.de/zzz/kurs",
+      "https://s.de/a",
+      "https://s.de/reihe/februar.html",
+    ]);
+    const ohne = site(pages);
+    await exploreSite(scope, ohne.fetchOne, { maxFetches: 20, freeStarts: false });
+    expect(ohne.log).toEqual(alle.log);
+    const pflege = site(pages);
+    await exploreSite(scope, pflege.fetchOne, { ...PFLEGE_CRAWL, freeStarts: false, maxFetches: 20 });
+    expect(pflege.log.slice(2, 4)).toEqual(["https://s.de/kurse/baby", "https://s.de/reihe/februar.html"]);
+  });
+
+  it("A gilt auch im Modus alle (Feeds und `?anmelden` ausgelassen)", async () => {
+    const s = site({
+      "https://s.de/": `<html><head><link type="application/rss+xml" href="/feed/"></head><body><a href="/k?anmelden">Kurs anmelden</a><a href="/k">Kurs</a></body></html>`,
+      "https://s.de/k": html(""),
+    });
+    await exploreSite(findScope("https://s.de/", []), s.fetchOne, { maxFetches: 20, freeStarts: false, rank: "alle" });
+    expect(s.log).toEqual(["https://s.de/", "https://s.de/k"]);
+  });
+
+  it("CrawlPage trägt score und naehe, Startseiten nicht (Nachtrag 4, M1)", async () => {
+    const p = anbieter("s", "https://s.de/", [{ url: "https://s.de/kurse/a" }]);
+    const s = site({
+      "https://s.de/": html('<a href="/kurse/b">Babys</a>'),
+      "https://s.de/kurse/a": html(""),
+      "https://s.de/kurse/b": html(""),
+    });
+    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    const start = r.pages.find((x) => x.url === "https://s.de/");
+    expect(start && "score" in start).toBe(false);
+    expect(r.pages.find((x) => x.url === "https://s.de/kurse/b")).toMatchObject({ score: 5, naehe: 2 });
+  });
+});
+
+describe("Nachtrag 4: Wortumbrüche (D) und Uhrzeitspanne (H)", () => {
+  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
+
+  it("Wix-Text mit Umbruch im Wort ist relevant (Nachtrag 4, D, wie Happy Bellies)", () => {
+    expect(pageSignals(page("Rü\nckbildung am 04.11., 11.11. und 18.11."), today)).toMatchObject({ candidate: true });
+    expect(toddlerRef(page("Rü\nckbildung"))).toBe(true);
+    expect(toddlerRef(page("Yoga\nKurs"))).toBe(false);
+  });
+
+  it("2 künftige Daten und eine Uhrzeitspanne sind ein Signal (Nachtrag 4, H, wie Mutherstudio)", () => {
+    expect(pageSignals(page("Babymassage 20.01.27 – 17.03.27, 10:45 – 11:45 Uhr"), "2026-12-12")).toEqual({
+      candidate: true,
+      future: 2,
+      reason: "2 künftige Daten mit Uhrzeit",
+    });
+    expect(pageSignals(page("Babymassage 20.01.27 – 17.03.27"), "2026-12-12").reason).toBe("kein Terminsignal");
+    expect(pageSignals(page("Babymassage 20.01.27 – 17.03.27, 10–11 Uhr"), "2026-12-12").reason).toBe(
+      "kein Terminsignal",
+    );
+    expect(pageSignals(page("Yoga 20.01.27 – 17.03.27, 10:45 – 11:45 Uhr"), "2026-12-12").reason).toBe(
+      "2 künftige Daten mit Uhrzeit, ohne Kleinkindbezug",
+    );
   });
 });

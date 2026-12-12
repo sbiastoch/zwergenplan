@@ -495,8 +495,10 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
       // Seitenfinder im Modus `alle` (E4.1): Fund-URL und Startseite, auf geteilten Websites nur die Fund-URL
       const scope = findScope(find.url, catalog, umbrellaHosts(catalog));
+      // Rangfolge wie vor Plan 0049, Nachtrag 4 (B, C, G nur in der Pflege; erst nach einem Vergleichslauf hier)
       const crawl = await exploreSite(scope, o.deps.crawlFetch(scope, controller.signal), {
         maxFetches: MAX_FIND_FETCHES,
+        rank: "alle",
       });
       // abgebrochen: die Erkundung ist unvollständig, der Kandidat bleibt unbewertet
       if (controller.signal.aborted) return;

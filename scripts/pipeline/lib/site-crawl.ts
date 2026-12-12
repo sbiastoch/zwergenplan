@@ -7,7 +7,7 @@ import * as cheerio from "cheerio";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import type { PageExtract } from "./html-extract.ts";
-import { isRelevant } from "./relevance.ts";
+import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { hostOf, normalizeUrl, parseUrl, sameSite } from "./url.ts";
 
 /** Grenzen der Erkundung je Anbieter und Lauf (Ziel 4); Browser, PDF und Weiterleitungen zählen mit */
@@ -19,13 +19,18 @@ interface CrawlLimits {
    */
   freeStarts?: boolean;
   maxDepth?: number;
+  /**
+   * Rangfolge der Links (Plan 0049, Nachtrag 4): `pflege` mit Nähe zu den Seiten des Anbieters (B), Termin im Linktext
+   * (C) und Zielgruppe statt Einzelwörtern (G); `alle` (Standard, Entdecken) wie vor Nachtrag 4.
+   */
+  rank?: "pflege" | "alle";
 }
 /**
  * Pflege bekannter Anbieter (Plan 0049, Nachtrag 3; ADR 0033, Nachtrag 2): 30 Abrufe neben den Startseiten aus dem
  * Katalog (`url`, Wurzel, Programmseiten), deren Zahl der Eintrag begrenzt. Das Entdecken (Modus `alle`, Plan 0050)
  * hat eigene Grenzen (`MAX_FIND_FETCHES`, Startseiten zählen mit).
  */
-export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true };
+export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true, rank: "pflege" };
 const MAX_DEPTH = 2;
 /** Höchstens so viele Kandidaten je Anbieter in den Ertragsbeweis */
 const MAX_CANDIDATES = 5;
@@ -176,10 +181,25 @@ const IMAGE = /\.(jpe?g|png|gif|webp|svg|ico|bmp|tiff?)(\?|$)/i;
 /** Einzeltermin als `.ics`: Termin-ID im Pfad oder in der Query, der Feed selbst nicht */
 const SINGLE_ICS = /(\/\d{3,}[^/]*\.ics$|[?&](event|termin|id|ical_id|eventid)=[^&]+)/i;
 
-/** Nie besucht (E1): Impressum, Datenschutz, AGB, Warenkorb, Login, Shop, Presse, Jobs, Bilder */
+/**
+ * iCal-Feed (Plan 0049, Nachtrag 4, A): `.ics`, `webcal:` oder `ical` als eigenes Wort nach einem Trenner, also nicht
+ * „musical“ oder „classical“
+ */
+const ICAL_FEED = /\.ics(\?|$)|^webcal:|[/?&=._-]ical\b/i;
+/** RSS-, Kommentar- und Autorenseiten als ganzes Pfadsegment (WordPress); ein iCal-Feed unter `/feed/` bleibt */
+const FEED_SEGMENT = /(^|\/)(feed|comments|author)(\/|$)/i;
+/** Anmelde-, Login- und Antwort-Links öffnen ein Formular, nie eine Programmseite („?anmeldung=offen“ bleibt) */
+const FORM_QUERY = /[?&](anmelden|login|redirect(_to)?|replytocom)(=|&|$)/i;
+
+/**
+ * Nie besucht (E1): Impressum, Datenschutz, AGB, Warenkorb, Login, Shop, Presse, Jobs, Bilder; seit Nachtrag 4 (A)
+ * auch Feeds außer iCal, Kommentare, Autorenseiten und Anmelde-Links. Startseiten prüft der Aufrufer nicht.
+ */
 export function neverVisit(url: string, label = ""): boolean {
   const u = parseUrl(url);
   if (!u) return true;
+  if (FEED_SEGMENT.test(u.pathname) && !ICAL_FEED.test(url)) return true;
+  if (FORM_QUERY.test(u.search)) return true;
   return IMAGE.test(u.pathname) || EXCLUDED.test(u.pathname) || EXCLUDED.test(label.trim());
 }
 
@@ -203,22 +223,25 @@ export function neverCandidate(url: string, scope: CrawlScope): boolean {
   return /\.ics$/i.test(path) && SINGLE_ICS.test(`${path}${parseUrl(url)?.search ?? ""}`);
 }
 
-const WORDS = [
-  /kurs/i,
-  /termin/i,
-  /programm/i,
-  /stundenplan/i,
-  /kalender/i,
-  /veranstaltung/i,
-  /baby/i,
-  /eltern-?kind/i,
-  /krabbel/i,
-  /famili/i,
-  /anmeld/i,
+/** Form des Angebots, je +1 (beide Modi) */
+const FORMAT_WORDS = [/kurs/i, /termin/i, /programm/i, /stundenplan/i, /kalender/i, /veranstaltung/i, /anmeld/i];
+/** Zielgruppe als Einzelwörter, je +1 (nur `rank: "alle"`, wie vor Nachtrag 4) */
+const AUDIENCE_WORDS = [/baby/i, /eltern-?kind/i, /krabbel/i, /famili/i];
+/** Zielgruppe oder Altersangabe („1,5-3 Jahre“, „ab 6 Monaten“), einmal +2 (Nachtrag 4, G) */
+const AUDIENCE =
+  /kind|bab(y|ies)|krabbel|famili|zwerg|säugling|mama|papa|eltern|\d+([,.]\d+)?\s*(-|–|bis)\s*\d+([,.]\d+)?\s*(jahr|monat)|\bab\s*\d+([,.]\d+)?\s*(jahr|monat)/i;
+/** Termin im Linktext: Datum, Uhrzeit oder Monat und Jahr, einmal +1 (Nachtrag 4, C) */
+const LABEL_DATE = [
+  /\b\d{1,2}\.\d{1,2}\./,
+  /\b\d{1,2}([:.]\d{2})?\s*Uhr\b/i,
+  /(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+20\d\d/i,
 ];
 
-/** Wörter in Linktext und Pfad; mehr ist früher */
-const linkScore = (url: string, label: string): number => {
+/**
+ * Wörter in Linktext und Pfad; mehr ist früher. `pflege` (Nachtrag 4): Form je +1, Zielgruppe einmal +2, Termin im
+ * Linktext einmal +1; `alle`: alle Wörter je +1 wie vor Nachtrag 4.
+ */
+export function linkScore(url: string, label: string, rank: "pflege" | "alle" = "alle"): number {
   const path = parseUrl(url)?.pathname ?? "";
   let decoded = path;
   try {
@@ -227,8 +250,63 @@ const linkScore = (url: string, label: string): number => {
     // ungültige Prozentfolge oder Latin-1 („/f%FCr-babys“): roher Pfad (Arch-Review S1, M3)
   }
   const text = `${label} ${decoded}`;
-  return WORDS.filter((w) => w.test(text)).length;
+  const format = FORMAT_WORDS.filter((w) => w.test(text)).length;
+  if (rank === "alle") return format + AUDIENCE_WORDS.filter((w) => w.test(text)).length;
+  return format + (AUDIENCE.test(text) ? 2 : 0) + (LABEL_DATE.some((d) => d.test(label)) ? 1 : 0);
+}
+
+/** Wortstämme, die keine Nähe anzeigen: Baukasten-Kopien, Gattungsnamen (Nachtrag 4, B) */
+const STEM_STOP = new Set([
+  "index",
+  "kopie",
+  "seite",
+  "detail",
+  "default",
+  "start",
+  "home",
+  "page",
+  "artikel",
+  "beitrag",
+  "news",
+  "aktuelles",
+  "angebot",
+  "angebote",
+  "kurse",
+  "termine",
+  "veranstaltung",
+  "veranstaltungen",
+  "programm",
+  "content",
+]);
+
+const segmentsOf = (url: string) => (parseUrl(url)?.pathname ?? "").split("/").filter(Boolean);
+const stemOf = (segment: string | undefined) => {
+  const stem = segment?.toLowerCase().split(/[_\-.]/)[0] ?? "";
+  return stem.length >= 5 && !STEM_STOP.has(stem) ? stem : undefined;
 };
+
+/**
+ * Nähe zu den Startseiten des Anbieters auf demselben Host (Nachtrag 4, B): +2 im selben Verzeichnis (nicht die
+ * Wurzel), +2 mit demselben Wortstamm im letzten Segment; das Maximum über die Startseiten. 0 für Seiten des Katalogs.
+ */
+export function affinity(url: string, scope: Pick<CrawlScope, "starts" | "known">): number {
+  const n = normalizeUrl(url);
+  const host = hostOf(url);
+  if (!n || !host || scope.known.has(n)) return 0;
+  const segs = segmentsOf(url);
+  const dir = segs.slice(0, -1).join("/");
+  const stem = stemOf(segs.at(-1));
+  let best = 0;
+  for (const s of scope.starts) {
+    if (hostOf(s) !== host) continue;
+    const other = segmentsOf(s);
+    if (other.length === 0) continue;
+    const sameDir = dir !== "" && other.slice(0, -1).join("/") === dir;
+    const sameStem = stem !== undefined && stemOf(other.at(-1)) === stem;
+    best = Math.max(best, (sameDir ? 2 : 0) + (sameStem ? 2 : 0));
+  }
+  return best;
+}
 
 /** Links aus `iframe[src]`: eingebettete Buchungs-Widgets (`extractPage` liest sie nicht) */
 export function iframeLinks(html: string, base: string): string[] {
@@ -243,6 +321,16 @@ export function iframeLinks(html: string, base: string): string[] {
       }
     });
 }
+
+/** Uhrzeitspanne „10:45 – 11:45 Uhr“ (Nachtrag 4, H) */
+const TIME_RANGE = /\b\d{1,2}[:.]\d{2}\s*(-|–|bis)\s*\d{1,2}[:.]\d{2}\s*Uhr\b/;
+
+/**
+ * Kleinkindbezug einer Seite (Nachtrag 4, D): Seitentext mit zusammengezogenen Wortumbrüchen und JSON-LD. Dieselbe
+ * Regel für Signal, Beweis der Pflege und Messregel von Ziel 1.
+ */
+export const toddlerRef = (page: Pick<PageExtract, "text" | "jsonLd">): boolean =>
+  isRelevant(joinWordBreaks(page.text), ...page.jsonLd.map((e) => JSON.stringify(e)));
 
 // Adverbformen auch klein („dienstags, 9:30 bis 11:30 Uhr“; S1, Messung Ziel 1)
 const WEEKDAYS =
@@ -330,7 +418,7 @@ export interface PageSignals {
 
 /**
  * Programmseite? (E1) Ein Signal (iCal, JSON-LD mit künftigen Terminen, ≥ 3 künftige Daten, ≥ 2 Wochentag plus
- * Uhrzeit) **und** Kleinkindbezug (`isRelevant`).
+ * Uhrzeit, seit Nachtrag 4 auch ≥ 2 künftige Daten mit Uhrzeitspanne) **und** Kleinkindbezug (`toddlerRef`).
  */
 export function pageSignals(page: PageExtract, today: string): PageSignals {
   // ein Feed selbst (`text/calendar`): künftige DTSTART (Arch-Review S1, M5)
@@ -340,13 +428,13 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
       .filter((d) => d >= today),
   ).size;
   if (icsFuture > 0)
-    return isRelevant(page.text)
+    return toddlerRef(page)
       ? { candidate: true, future: icsFuture, reason: "iCal" }
       : { candidate: false, future: icsFuture, reason: "iCal, ohne Kleinkindbezug" };
   const future = futureDates(page.text, today);
   const jsonLdFuture = page.jsonLd.filter((e) => e.start && e.start.slice(0, 10) >= today).length;
   const weekly = [...page.text.matchAll(WEEKDAY_TIME)].length;
-  const signal = page.feeds.some((f) => /\.ics(\?|$)|webcal:|ical/i.test(f))
+  const signal = page.feeds.some((f) => ICAL_FEED.test(f))
     ? "iCal"
     : jsonLdFuture > 0
       ? "JSON-LD"
@@ -354,11 +442,12 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
         ? `${future} künftige Daten`
         : weekly >= 2
           ? `${weekly}× Wochentag mit Uhrzeit`
-          : undefined;
+          : future >= 2 && TIME_RANGE.test(page.text)
+            ? `${future} künftige Daten mit Uhrzeit`
+            : undefined;
   if (!signal) return { candidate: false, future, reason: "kein Terminsignal" };
   // Kleinkindbezug auch aus JSON-LD (Kursname wie „Babys ab 3 Monate“ steht oft nur dort; S1, Messung Ziel 1)
-  if (!isRelevant(page.text, ...page.jsonLd.map((e) => JSON.stringify(e))))
-    return { candidate: false, future, reason: `${signal}, ohne Kleinkindbezug` };
+  if (!toddlerRef(page)) return { candidate: false, future, reason: `${signal}, ohne Kleinkindbezug` };
   return { candidate: true, future: Math.max(future, jsonLdFuture), reason: signal };
 }
 
@@ -390,7 +479,18 @@ export type CrawlFetch =
       /** Abrufe, die dieser eine gekostet hat (Weiterleitungen, Browser) */
       cost: number;
     }
-  | { ok: false; url: string; reason: string; cost: number; gesperrt?: boolean };
+  | {
+      ok: false;
+      url: string;
+      reason: string;
+      cost: number;
+      gesperrt?: boolean;
+      /** nicht abgerufen (robots.txt sperrt oder ist unerreichbar, Vorprüfung): zählt nicht (Nachtrag 4, A) */
+      ohneAbruf?: true;
+    };
+
+/** Abrufe, die ein Ergebnis zählt: 0 ohne Abruf, sonst mindestens 1 (Nachtrag 4, A) */
+export const costOf = (r: CrawlFetch): number => (!r.ok && r.ohneAbruf ? 0 : Math.max(1, r.cost));
 
 interface CrawlPage {
   url: string;
@@ -400,6 +500,9 @@ interface CrawlPage {
   from?: string;
   /** Kontaktseite für die Ortsprüfung (Nachtrag 1), vor Tiefe 1 abgerufen; Kandidat nur außer Impressum & Co. */
   contact?: true;
+  /** Score in der Warteschlange und der Anteil der Nähe daran (Nachtrag 4, `lauf.json`); fehlt bei Start- und Kontaktseiten */
+  score?: number;
+  naehe?: number;
 }
 
 export interface CrawlResult {
@@ -416,6 +519,8 @@ interface Queued {
   url: string;
   depth: number;
   score: number;
+  /** Anteil der Nähe (B) an `score` */
+  naehe?: number;
   /** Plattform-Seite oder Iframe außerhalb des Bereichs: abrufen, nicht weiter */
   leaf: boolean;
   from?: string;
@@ -472,7 +577,7 @@ export async function exploreSite(
   fetchOne: (url: string, remaining: number) => Promise<CrawlFetch>,
   limits: CrawlLimits = PFLEGE_CRAWL,
 ): Promise<CrawlResult> {
-  const { maxFetches, freeStarts = false } = limits;
+  const { maxFetches, freeStarts = false, rank = "alle" } = limits;
   const maxDepth = limits.maxDepth ?? MAX_DEPTH;
   const visited = new Set<string>();
   const pages: CrawlPage[] = [];
@@ -487,14 +592,15 @@ export async function exploreSite(
     // eine freie Startseite bekommt kein Restbudget: ihr Browser fällt nie aus Budgetgründen weg
     const free = freeStarts && q.depth === 0;
     const result = await fetchOne(q.url, free ? Number.POSITIVE_INFINITY : maxFetches - fetches);
-    if (free) startFetches += Math.max(1, result.cost);
-    else fetches += Math.max(1, result.cost);
+    if (free) startFetches += costOf(result);
+    else fetches += costOf(result);
     pages.push({
       url: q.url,
       depth: q.depth,
       result,
       ...(q.from ? { from: q.from } : {}),
       ...(contact ? { contact: true as const } : {}),
+      ...(q.depth > 0 && !contact ? { score: q.score, ...(q.naehe === undefined ? {} : { naehe: q.naehe }) } : {}),
     });
     if (!result.ok) {
       if (result.gesperrt) gesperrt.push(q.url);
@@ -510,8 +616,10 @@ export async function exploreSite(
   const linksOf = (result: Extract<CrawlFetch, { ok: true }>, depth: number): Queued[] => {
     const links = [
       ...result.page.links,
-      // verlinkte Feeds sind selbst Kandidat (E1)
-      ...result.page.feeds.filter((f) => /^https?:/i.test(f)).map((url) => ({ url, label: "iCal-Kalender" })),
+      // verlinkte iCal-Feeds sind selbst Kandidat (E1); RSS nicht (Nachtrag 4, A)
+      ...result.page.feeds
+        .filter((f) => /^https?:/i.test(f) && ICAL_FEED.test(f))
+        .map((url) => ({ url, label: "iCal-Kalender" })),
       ...iframeLinks(result.html, result.finalUrl).map((url) => ({ url, label: "iframe" })),
     ];
     return links.flatMap((l) => {
@@ -521,7 +629,11 @@ export async function exploreSite(
       // ein Sprung auf eine Plattform nur von der eigenen Website
       const leaf = !own && isPlatform(l.url) && inScope(result.finalUrl, scope);
       if (!own && !leaf) return [];
-      return [{ url: l.url, depth: depth + 1, score: linkScore(l.url, l.label), leaf, from: result.finalUrl }];
+      const naehe = rank === "pflege" ? affinity(l.url, scope) : 0;
+      const score = linkScore(l.url, l.label, rank) + naehe;
+      return [
+        { url: l.url, depth: depth + 1, score, ...(rank === "pflege" ? { naehe } : {}), leaf, from: result.finalUrl },
+      ];
     });
   };
   // Links der Kontaktseiten (Tiefe 1) kommen mit den übrigen Links der Tiefe 1 in Tiefe 2 (Arch-Review N1, M1)

@@ -57,6 +57,13 @@ export const MAX_APPEND_PER_RUN = 20;
 export type TermineHintsModus = "anhaengen" | "bericht";
 export const TERMINE_HINTS: TermineHintsModus = "anhaengen";
 
+/**
+ * N3 (b) (Plan 0049, Nachtrag 3, Schritt E; Nachtrag 4): ein zweiter Beweis nach `ohne-ertrag`. Aus: Im Trockenlauf
+ * läuft er als Schatten und zählt nicht (`zweiterVersuch`, Einträge mit `schatten` in `anhaengen.json`); live läuft er
+ * nicht. An: Er läuft immer, und sein Ergebnis zählt. Entschieden nach der Abnahme D2.
+ */
+export const PFLEGE_WIEDERHOLEN: boolean = false;
+
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>
   u.klasse === "dauerhaft" &&
@@ -381,6 +388,8 @@ export interface ReportCandidate {
   grund?: string;
   neu: ReadonlyArray<{ title: string; first: string }>;
   hinweise: readonly string[];
+  /** zweiter Beweis nach `ohne-ertrag` (Nachtrag 4, Schritt E) */
+  zweiterVersuch?: { ergebnis: PflegeErgebnis; grund?: string };
 }
 
 export interface ReportRow {
@@ -493,7 +502,11 @@ export function pflegeReport(r: {
     for (const u of row.gesperrt) lines.push(`- robots.txt gesperrt: ${u}`);
     for (const h of row.hinweise ?? []) lines.push(`- ${clean(h, 300)}`);
     for (const k of row.kandidaten) {
-      const notes = [...(k.grund ? [clean(k.grund)] : []), ...k.hinweise].join("; ");
+      const notes = [
+        ...(k.grund ? [clean(k.grund)] : []),
+        ...k.hinweise,
+        ...(k.zweiterVersuch ? [`zweiter Versuch: ${k.zweiterVersuch.ergebnis}`] : []),
+      ].join("; ");
       lines.push(
         `- ${k.ergebnis}: ${k.url} (${k.kind}${k.browser ? ", Browser" : ""}, ${k.future} künftig)${notes ? ` – ${notes}` : ""}${first(k)}`,
       );
@@ -520,6 +533,9 @@ const LaufSeite = z.object({
   kosten: z.number(),
   kandidat: z.boolean(),
   grund: z.string(),
+  /** Score in der Warteschlange und der Anteil der Nähe (Nachtrag 4); fehlt bei Start- und Kontaktseiten */
+  score: z.number().optional(),
+  naehe: z.number().optional(),
 });
 export const PflegeLauf = z.object({
   datum: z.string(),
@@ -534,7 +550,15 @@ export const PflegeLauf = z.object({
       startAbrufe: z.number(),
       gesperrt: z.array(z.string()),
       fehler: z.string().optional(),
-      kandidaten: z.array(z.object({ url: z.string(), ergebnis: z.string(), grund: z.string().optional() })),
+      kandidaten: z.array(
+        z.object({
+          url: z.string(),
+          ergebnis: z.string(),
+          grund: z.string().optional(),
+          /** zweiter Beweis nach `ohne-ertrag` (Nachtrag 4, Schritt E) */
+          zweiterVersuch: z.object({ ergebnis: z.string(), grund: z.string().optional() }).optional(),
+        }),
+      ),
       seiten: z.array(LaufSeite),
     }),
   ),
@@ -543,10 +567,16 @@ export type PflegeLauf = z.infer<typeof PflegeLauf>;
 
 /**
  * `anhaengen.json` eines Pflegelaufs: je Seite, die angehängt würde, Anbieter, Katalogeintrag der Seite und die neuen
- * Angebote. Geschrieben von `io/pflege.ts`, gelesen von der Messung für Ziel 1 (Nachtrag 3, Schritt C).
+ * Angebote. Geschrieben von `io/pflege.ts`, gelesen von der Messung für Ziel 1 (Nachtrag 3, Schritt C). `schatten`:
+ * nur der zweite Versuch (Nachtrag 4, Schritt E) hätte angehängt; der Lauf hängt sie nicht an.
  */
 export const AnhaengenFile = z.array(
-  z.object({ anbieter: z.string(), page: z.object({ url: z.string() }), neu: z.array(Offer) }),
+  z.object({
+    anbieter: z.string(),
+    page: z.object({ url: z.string() }),
+    neu: z.array(Offer),
+    schatten: z.literal(true).optional(),
+  }),
 );
 export type AnhaengenFile = z.infer<typeof AnhaengenFile>;
 

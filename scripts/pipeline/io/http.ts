@@ -52,6 +52,7 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<void> {
         retries: 0,
         timeoutMs: 30_000,
         ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
+        ...(opts.signal ? { signal: opts.signal } : {}),
       });
       return { status: page.status, body: page.body };
     } catch (e) {
@@ -209,8 +210,15 @@ export async function resolvePageUrl(url: string, opts: Pick<RequestOptions, "fe
   return finalUrl;
 }
 
-/** robots.txt für eine einzelne Adresse (Browser: `page.url()` nach dem Laden, E8) */
-export const checkPageUrl = (url: string): Promise<void> => checkRobots(url, {});
+/**
+ * robots.txt für eine einzelne Adresse (Browser: `page.url()` nach dem Laden, E8; Vorprüfung des Seitenfinders, Plan
+ * 0049, Nachtrag 4, A). `fetchImpl` und `signal` gehen an den Abruf der robots.txt.
+ */
+export const checkPageUrl = (url: string, opts: Pick<RequestOptions, "fetchImpl" | "signal"> = {}): Promise<void> =>
+  checkRobots(url, opts);
+
+/** Ist die robots.txt des Origins in diesem Lauf schon geladen (auch „unerreichbar“)? Nach `setAbruf` nicht mehr */
+export const robotsCached = (origin: string): boolean => robots.has(origin);
 
 export function withParams(base: string, params: Record<string, string | number>): string {
   const url = new URL(base);

@@ -35,7 +35,7 @@ import {
 } from "./eval-discover.ts";
 import type { CallRecord } from "./extract.ts";
 import { matchCandidate } from "./match.ts";
-import { isRelevant } from "./relevance.ts";
+import { isRelevant, joinWordBreaks } from "./relevance.ts";
 import { costSection } from "./report.ts";
 import { ratio } from "./similar.ts";
 import { hostOf, normalizeUrl, parseUrl } from "./url.ts";
@@ -545,7 +545,8 @@ export function possibleDuplicate(
 
 /**
  * Ertragsbeweis (E7.6, N-D): mindestens ein gültiges Angebot des neuen Anbieters für 0–3 Jahre mit künftigem Termin
- * (nach dem Build, also schon geprüft) UND Baby- oder Kleinkindbezug im abgerufenen Text (`isRelevant`, Review M2).
+ * (nach dem Build, also schon geprüft) UND Baby- oder Kleinkindbezug im abgerufenen Text (`isRelevant`, Review M2; mit
+ * zusammengezogenen Wortumbrüchen, Plan 0049, Nachtrag 4, D).
  */
 export function proveYield(
   offers: readonly Offer[],
@@ -563,7 +564,9 @@ export function proveYield(
     })
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
   if (!next) return { ok: false, grund: "kein Angebot für 0–3 Jahre mit künftigem Termin" };
-  if (!isRelevant(text)) return { ok: false, grund: "kein Baby- oder Kleinkindbezug im abgerufenen Text" };
+  // Wortumbrüche aus Baukästen zusammengezogen (Plan 0049, Nachtrag 4, D)
+  if (!isRelevant(joinWordBreaks(text)))
+    return { ok: false, grund: "kein Baby- oder Kleinkindbezug im abgerufenen Text" };
   return { ok: true, ...next };
 }
 

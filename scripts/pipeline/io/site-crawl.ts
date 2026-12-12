@@ -9,7 +9,7 @@ import { type CrawlFetch, type CrawlScope, kindOf, wantsBrowser } from "../lib/s
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
 import { pdftotext, reasonOf } from "./fetch-inputs.ts";
-import { decodeBody, fetchBytes, RobotsError, robotsActive } from "./http.ts";
+import { checkPageUrl, decodeBody, fetchBytes, RobotsError, robotsActive, robotsCached } from "./http.ts";
 
 /** Abstand je Host (Ziel 4) */
 export const HOST_GAP_MS = 1000;
@@ -65,7 +65,8 @@ export interface CrawlDeps {
  * Ein Abruf der Erkundung (E1). Kosten: 1 je Abruf plus 1 je Weiterleitung plus 1 für den Browser; reicht das Restbudget
  * nicht für den Browser, fällt die Seite mit Grund weg (Arch-Review S1, M4). Weiterleitungen innerhalb eines Abrufs
  * lassen sich nicht vorab ablehnen; sie zählen danach. Startseiten aus dem Katalog bekommen `Infinity` (Plan 0049,
- * Nachtrag 3: sie zählen nicht).
+ * Nachtrag 3: sie zählen nicht). Vor dem Abruf prüft robots.txt die Adresse selbst (Nachtrag 4, A): gesperrt oder
+ * robots.txt unerreichbar heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
  */
 export function crawlFetcher(
   scope: CrawlScope,
@@ -80,9 +81,41 @@ export function crawlFetcher(
     ...(deps.retries === undefined ? {} : { retries: deps.retries }),
     ...(deps.signal ? { signal: deps.signal } : {}),
   };
+  const robotsOpts = {
+    ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
+    ...(deps.signal ? { signal: deps.signal } : {}),
+  };
+  /** Vorprüfung der Adresse (Nachtrag 4, A); ein anderer Fehler (ungültige Adresse) bleibt beim Abruf */
+  const precheck = async (url: string): Promise<CrawlFetch | undefined> => {
+    let origin: string;
+    try {
+      origin = new URL(url).origin;
+    } catch {
+      return undefined;
+    }
+    try {
+      const check = () => checkPageUrl(url, robotsOpts);
+      // geladen: aus dem Cache, ohne Abstand der Warteschlange; sonst lädt die Prüfung die robots.txt
+      await (robotsCached(origin) ? check() : deps.queue(url, check));
+      return undefined;
+    } catch (e) {
+      if (!(e instanceof RobotsError)) return undefined;
+      return {
+        ok: false,
+        url,
+        reason: reasonOf(e),
+        cost: 0,
+        ohneAbruf: true,
+        ...(e.klasse === "gesperrt" ? { gesperrt: true } : {}),
+      };
+    }
+  };
   return async (url, remaining = Number.POSITIVE_INFINITY) => {
     let cost = 0;
     // abgebrochen: ein Fehlschlag mit Kosten 1, damit die Erkundung ohne weitere Abrufe endet
+    if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
+    const pre = await precheck(url);
+    if (pre) return pre;
     if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
     try {
       const res = await deps.queue(url, () =>

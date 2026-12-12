@@ -30,6 +30,7 @@ import {
   markVerworfen,
   neighborIds,
   nextState,
+  PFLEGE_WIEDERHOLEN,
   type PflegeLauf,
   pflegeReport,
   programmeCommitMessage,
@@ -46,7 +47,7 @@ import {
   withCandidate,
 } from "../lib/pflege.ts";
 import { isV2, type ProviderRaw, type UnitState } from "../lib/raw.ts";
-import { isRelevant } from "../lib/relevance.ts";
+import { isRelevant, joinWordBreaks } from "../lib/relevance.ts";
 import { type PageTask, pageTask } from "../lib/select.ts";
 import {
   type Candidate,
@@ -55,6 +56,7 @@ import {
   type CrawlScope,
   candidatesOf,
   classifyPages,
+  costOf,
   crawlScope,
   exploreSite,
   kindOf,
@@ -119,6 +121,8 @@ export interface PflegeOptions {
   };
   /** N4 (Nachtrag 3), Standard `TERMINE_HINTS` */
   termineHints?: TermineHintsModus;
+  /** zweiter Beweis zählt (Nachtrag 4, Schritt E), Standard `PFLEGE_WIEDERHOLEN` */
+  wiederholen?: boolean;
   deps: PflegeDeps;
 }
 
@@ -187,6 +191,9 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const calls: CallRecord[] = [];
   const rows: ReportRow[] = [];
   const append: WouldAppend[] = [];
+  /** Seiten, die nur der zweite Versuch angehängt hätte (Schatten, Nachtrag 4, Schritt E) */
+  const schatten: WouldAppend[] = [];
+  const wiederholen = o.wiederholen ?? PFLEGE_WIEDERHOLEN;
   const angehaengt: AngehaengtFile = [];
   const gateErrors: string[] = [];
   const checked: Seite[] = [];
@@ -248,9 +255,12 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         tiefe: p.depth,
         start: p.depth === 0,
         ok: p.result.ok,
-        kosten: Math.max(1, p.result.cost),
+        // ohne Abruf (robots.txt) 0, sonst wie in der Erkundung (Nachtrag 4, A)
+        kosten: costOf(p.result),
         kandidat: verdicts[i]?.kandidat ?? false,
         grund: verdicts[i]?.grund ?? "",
+        ...(p.score === undefined ? {} : { score: p.score }),
+        ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
       })),
     );
     const nurBericht = reportOnly(provider, o.termineHints ?? TERMINE_HINTS);
@@ -297,29 +307,50 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         );
         break;
       }
-      const proof = await prove(o, {
-        provider: current,
-        catalog: catalog.map((p) => (p.id === id ? current : p)),
-        cand,
-        crawl,
-        comparison: comp,
-        beilagen,
-        n: n++,
-      }).catch(
-        (e: unknown): Proof => ({
-          page: { url: canonicalUrl(cand.url) ?? cand.url, kind: cand.kind, use: "termine" },
-          ergebnis: "fehler",
-          grund: `Ausnahme im Beweis: ${e instanceof Error ? e.message : String(e)}`,
-          neu: [],
-          hinweise: [],
-          calls: [],
-        }),
-      );
+      const attempt = (k: number, second: boolean) =>
+        prove(o, {
+          provider: current,
+          catalog: catalog.map((p) => (p.id === id ? current : p)),
+          cand,
+          crawl,
+          comparison: comp,
+          beilagen,
+          n: k,
+          second,
+        }).catch(
+          (e: unknown): Proof => ({
+            page: { url: canonicalUrl(cand.url) ?? cand.url, kind: cand.kind, use: "termine" },
+            ergebnis: "fehler",
+            grund: `Ausnahme im Beweis: ${e instanceof Error ? e.message : String(e)}`,
+            neu: [],
+            hinweise: [],
+            calls: [],
+          }),
+        );
+      const k = n++;
+      let proof = await attempt(k, false);
       calls.push(...proof.calls);
       if (proof.abort) {
         abort = proof.abort;
         break;
       }
+      // N3 (b): ein zweiter Beweis nach `ohne-ertrag`, Teil desselben Beweises (Ziel 4); im Trockenlauf als Schatten,
+      // live nur mit `wiederholen`, dann zählt er (Nachtrag 4, Schritt E). Beide Aufrufe zählen zu den Bremsen.
+      let zweiter: Proof | undefined;
+      if (proof.ergebnis === "ohne-ertrag" && (wiederholen || !o.live)) {
+        abort ??= stopNow();
+        if (abort) break;
+        zweiter = await attempt(k, true);
+        calls.push(...zweiter.calls);
+        if (zweiter.abort) {
+          abort = zweiter.abort;
+          break;
+        }
+      }
+      const first = proof;
+      if (zweiter && wiederholen) proof = zweiter;
+      else if (zweiter?.ergebnis === "anhaengen" && !nurBericht)
+        schatten.push({ anbieter: id, page: zweiter.page, neu: zweiter.neu });
       const url = proof.page.url;
       const seite: Seite = {
         url,
@@ -341,7 +372,15 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           title: x.title,
           first: x.sessions.find((s) => berlinIsoDate(s.start) >= o.today)?.start ?? x.sessions[0]?.start ?? "",
         })),
-        hinweise: proof.hinweise,
+        hinweise: zweiter && wiederholen ? [...proof.hinweise, `erster Versuch: ${first.ergebnis}`] : proof.hinweise,
+        ...(zweiter
+          ? {
+              zweiterVersuch: {
+                ergebnis: zweiter.ergebnis,
+                ...(zweiter.grund ? { grund: zweiter.grund } : {}),
+              },
+            }
+          : {}),
       };
       kandidaten.push(reported);
       if (proof.ergebnis === "anhaengen" && !nurBericht && proof.unit) {
@@ -468,8 +507,9 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     join(o.runDir, o.live ? "angehaengt.json" : "wuerde-anhaengen.json"),
     `${JSON.stringify(angehaengt, null, 2)}\n`,
   );
-  // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1)
-  writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(append satisfies AnhaengenFile, null, 2)}\n`);
+  // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1); dahinter der Schatten
+  const anhaengen: AnhaengenFile = [...append, ...schatten.map((s) => ({ ...s, schatten: true as const }))];
+  writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(anhaengen, null, 2)}\n`);
   const lauf: PflegeLauf = {
     datum: o.today,
     modell: o.modell,
@@ -486,6 +526,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         url: k.url,
         ergebnis: k.ergebnis,
         ...(k.grund ? { grund: k.grund } : {}),
+        ...(k.zweiterVersuch ? { zweiterVersuch: k.zweiterVersuch } : {}),
       })),
       seiten: pagesOf.get(row.id) ?? [],
     })),
@@ -561,6 +602,8 @@ async function prove(
     comparison: Readonly<Record<string, ProviderRaw>>;
     beilagen: () => Promise<Map<number, PageOutcome>>;
     n: number;
+    /** zweiter Versuch (Nachtrag 4, Schritt E): eigenes frisches Verzeichnis `<n>-2` */
+    second?: boolean;
   },
 ): Promise<Proof> {
   const { provider, cand } = c;
@@ -617,7 +660,7 @@ async function prove(
     hinweise.push(`Eingabe in Teilen (${unit.text.length} Zeichen)`);
 
   // frisch je Kandidat: ein früherer Beweis darf nicht als Vorstand gelten (B1)
-  const dir = join(o.runDir, "beweis", provider.id, String(c.n));
+  const dir = join(o.runDir, "beweis", provider.id, c.second ? `${c.n}-2` : String(c.n));
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const now = o.now();
@@ -659,7 +702,8 @@ async function prove(
   if (sim.errors.length > 0) return done("fehler", `Build: ${sim.errors.join("; ")}`, { calls: r.calls, hinweise });
   const v = judgeProof({
     ...sim,
-    relevant: isRelevant(unit?.text ?? text),
+    // Wortumbrüche aus Baukästen zusammengezogen (Nachtrag 4, D)
+    relevant: isRelevant(joinWordBreaks(unit?.text ?? text)),
     today: o.today,
     extracted: state.status === "ok",
   });

@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   BOT_UA,
+  checkPageUrl,
   fetchJson,
   fetchPage,
   ROBOTS_EXEMPT_HOSTS,
   RobotsError,
   resolvePageUrl,
+  robotsCached,
   setAbruf,
   UA,
 } from "./http.ts";
@@ -248,6 +250,38 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     await expect(fetchPage("https://a.example.net/kurse", { fetchImpl: f.impl })).resolves.toMatchObject({
       body: "Kurse",
     });
+  });
+
+  it("checkPageUrl reicht fetchImpl und signal an die robots.txt weiter (Nachtrag 4, M3)", async () => {
+    setAbruf("neu");
+    const seen: Array<{ url: string; signal: AbortSignal | null | undefined }> = [];
+    const impl = (async (input: string | URL | Request, init?: RequestInit) => {
+      seen.push({ url: String(input), signal: init?.signal });
+      return new Response("User-agent: *\nDisallow: /intern/\n", { status: 200 });
+      // Cast: das Fake deckt nur die genutzte Signatur ab
+    }) as typeof fetch;
+    const controller = new AbortController();
+    await expect(
+      checkPageUrl("https://c.example.net/intern/x", { fetchImpl: impl, signal: controller.signal }),
+    ).rejects.toMatchObject({
+      klasse: "gesperrt",
+    });
+    await expect(checkPageUrl("https://c.example.net/kurse", { fetchImpl: impl })).resolves.toBeUndefined();
+    expect(seen.map((s) => s.url)).toEqual(["https://c.example.net/robots.txt"]);
+    // das Signal des Aufrufers steckt im Signal des Abrufs (mit der Zeitgrenze verbunden)
+    controller.abort();
+    expect(seen[0]?.signal?.aborted).toBe(true);
+  });
+
+  it("robotsCached: nach dem ersten Abruf ja, nach setAbruf nein (Nachtrag 4, Minor 3)", async () => {
+    setAbruf("neu");
+    const f = fakeFetch({ "https://d.example.net/robots.txt": () => new Response("weg", { status: 503 }) });
+    expect(robotsCached("https://d.example.net")).toBe(false);
+    await checkPageUrl("https://d.example.net/kurse", { fetchImpl: f.impl }).catch(() => undefined);
+    // auch „unerreichbar“ steht im Cache
+    expect(robotsCached("https://d.example.net")).toBe(true);
+    setAbruf("neu");
+    expect(robotsCached("https://d.example.net")).toBe(false);
   });
 
   it("Nominatim und OpenHolidays ohne robots-Prüfung", async () => {
