@@ -1,6 +1,6 @@
 # Plan 0063 – Crawl-delay aus robots.txt einhalten
 
-Status: Entwurf
+Status: Review eingearbeitet
 Datum: 2026-12-12
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 1 (ein Abruf, robots.txt für jeden Seitenabruf). Dieser Plan ergänzt Punkt 1 um `Crawl-delay` (Nachtrag zum ADR, E7).
@@ -73,7 +73,7 @@ Die drei Hosts mit 60 s haben dieselbe Datei, sie stammen aus demselben CMS. Bei
 
 ## Ziel
 
-1. **Eingehalten.** Zwischen zwei Anfragen desselben Pipeline-Prozesses an einen Origin mit `Crawl-delay` liegt mindestens dieser Abstand, vom Ende der einen bis zum Beginn der nächsten. Das gilt für jede Anfrage: Seite, Weiterleitung, Wiederholung, Browser-Dokument und die robots.txt selbst. Nachgewiesen wird es mit Unit-Tests auf einer falschen Uhr und mit den Zeitstempeln im Bericht der Abnahme.
+1. **Eingehalten.** Zwischen zwei Anfragen desselben Pipeline-Prozesses an einen Host mit `Crawl-delay` liegt mindestens dieser Abstand, vom Ende der einen bis zum Beginn der nächsten. Das gilt für jede Anfrage: Seite, Weiterleitung, Wiederholung, Browser-Dokument und die robots.txt selbst. Nachgewiesen wird es mit Unit-Tests auf einer falschen Uhr und mit den Zeitstempeln im Bericht der Abnahme.
 2. **Kein stiller Ausfall.** Jede Seite, die wegen `Crawl-delay` nicht oder später abgerufen wird, steht mit Host, Wert und Folge im Bericht des Laufs. Im Nachtlauf steht eine nicht abgerufene Katalogseite außerdem im Wächter.
 3. **Budget hält.** Mit dem Katalog von heute bleibt der Nachtlauf unter 50 Minuten und die Pflege unter 120 Minuten. Der Nachtlauf wird höchstens um etwa 8 Minuten länger (`zoff-harmonie`, 1 + 8 Anfragen).
 
@@ -90,42 +90,47 @@ Die drei Hosts mit 60 s haben dieselbe Datei, sie stammen aus demselben CMS. Bei
 ### E1 – Welcher Abschnitt gilt, wie wird gelesen
 
 - `Crawl-delay` (Schlüssel ohne Rücksicht auf Groß- und Kleinschreibung) gilt aus **derselben Gruppe wie die Regeln**. Das ist die Gruppe mit `zwergenplan`, sonst `*`. Hat die eigene Gruppe keinen Wert, gilt keiner, auch wenn `*` einen hat; eine eigene Gruppe ersetzt `*` ganz (RFC 9309, 2.2.1).
-- Der Wert ist in Sekunden, auch mit Dezimalpunkt (`0.5`). Ungültiges (keine Zahl, negativ, leer) wird übergangen; 0 heißt kein Abstand. Gibt es mehrere Werte in den gewählten Gruppen, gilt der größte.
+- Der Wert ist in Sekunden und muss `/^\d+(\.\d+)?$/` erfüllen (`10`, `0.5`). Alles andere wird übergangen: leer, negativ, `1e3`, `0x10`, `Infinity`, `1,5`, `10s` (Review, Minor 1; `Number("")` wäre 0). 0 heißt kein Abstand. Gibt es mehrere Werte in den gewählten Gruppen, gilt der größte.
 - Eine `Crawl-delay`-Zeile vor jeder `User-agent`-Zeile gilt nicht, genau wie `Disallow` dort. Kein Host im Katalog hat eine solche Zeile.
 - RFC 9309 kennt `Crawl-delay` nicht. Wir lesen ihn wie Bing und Yandex: als Mindestabstand zwischen zwei Anfragen. Yandex misst vom Ende des Ladens bis zum Beginn der nächsten Anfrage; das ist die strengere Lesart, und wir übernehmen sie.
 - `parseRobots` liefert dazu `crawlDelayMs?: number`. `RobotsState` `regeln` trägt den Wert; `alles` (4xx) und `unerreichbar` haben keinen.
 
-### E2 – Abstand je Origin für jede Anfrage
+### E2 – Abstand je Host für jede Anfrage
 
-- **Wo:** in `scripts/pipeline/io/http.ts`, als Taktgeber je Origin (`hostPacer(clock)`, Aufbau wie `hostQueue(clock)`), Zustand des Prozesses wie der Cache der robots.txt. So gilt der Abstand für alle Läufe zugleich: Nachtlauf, Sammelkalender, Seitenfinder, Ertragsbeweise, Eval, `fetch-page`. Der Schlüssel ist der Origin, weil `Crawl-delay` zur robots.txt eines Origins gehört.
-- **Was zählt:** jede Anfrage über `fetchFollowing`, also jeder Sprung, jede Wiederholung von `fetchBytes` und auch die robots.txt selbst. Eine Anfrage endet, wenn ihr Body gelesen oder verworfen ist. Beim letzten Sprung liest `fetchFollowing` den Body dazu noch im Platz des Taktgebers.
-- **Wie:** Hat der Origin einen Abstand, laufen seine Anfragen nacheinander. Jede wartet bis `Ende der vorigen + Crawl-delay`. Ohne Abstand ändert sich nichts: Im Nachtlauf bleiben es 2 je Host, im Seitenfinder 1 je Sekunde. Den Takt merkt sich der Taktgeber für jede Anfrage, auch bevor der Wert bekannt ist. Die erste Seite nach der robots.txt wartet also schon.
+- **Wo:** in `scripts/pipeline/io/http.ts`, als Taktgeber (`hostPacer(clock)`, Aufbau wie `hostQueue(clock)`), ein Exemplar je Prozess wie der Cache der robots.txt. So gilt der Abstand für alle Läufe zugleich: Nachtlauf, Sammelkalender, Seitenfinder, Ertragsbeweise, Eval, `fetch-page`.
+- **Schlüssel ist der Host** (`URL.host`, ohne Schema), nicht der Origin. Der Wert kommt aus der robots.txt des Origins der Anfrage. So bekommt auch eine Weiterleitung von `http://` auf `https://` desselben Hosts den Abstand (Review, M4). Im Katalog nennt keiner der fünf Hosts eine `http://`-Adresse (geprüft 2026-12-12).
+- **Was zählt:** jede Anfrage über `fetchFollowing`, also jeder Sprung, jede Wiederholung von `fetchBytes` und auch die robots.txt selbst. Eine Anfrage endet, wenn ihr Body gelesen oder verworfen ist. Beim letzten Sprung liest `fetchFollowing` den Body deshalb selbst, noch im Platz des Taktgebers und unter dem Zeitlimit (`readBody`). `resolvePageUrl` liest ihn nicht (`readBody: false`, der Body wird verworfen; Review, M1).
+- **Reihenfolge je Sprung** (Review, M2): erst `checkRobots` (lädt die robots.txt bei Bedarf über `fetchFollowing` und liefert den Abstand), dann den Platz beim Taktgeber holen, dann die Anfrage. Wer einen Platz hält, lädt keine robots.txt; so kann sich nichts verklemmen.
+- **Wie:** Hat der Host einen Abstand, laufen seine Anfragen nacheinander. Ist eine Anfrage an der Reihe, wartet sie bis `Ende der vorigen + Crawl-delay`. Ohne Abstand ändert sich nichts: Im Nachtlauf bleiben es 2 je Host, im Seitenfinder 1 je Sekunde. Das Ende jeder Anfrage merkt sich der Taktgeber immer, auch bevor der Wert bekannt ist. Die erste Seite nach der robots.txt wartet also schon.
 - **Zusammenspiel mit 1/s:** Im Seitenfinder gilt `max(HOST_GAP_MS, Crawl-delay)`. `hostQueue` bleibt unverändert. Sie hält ihren Platz, während der Taktgeber in `fetchBytes` wartet; dadurch wartet ein zweiter Anbieter desselben Hosts mit.
-- **Zeitlimit:** Die Wartezeit zählt nicht gegen `timeoutMs`. Der Zeitgeber läuft nur während der Anfragen, über die Sprünge summiert. Ein Abbruch von außen (`signal`) beendet auch das Warten, ohne dass eine Anfrage hinausgeht.
-- **Browser:** `browserSession` holt vor `page.goto` einen Platz beim Taktgeber für das Ziel und gibt ihn nach `page.content()` zurück, über eine Funktion aus `io/http.ts` (etwa `withHostSlot(url, fn)`). Eine Browser-Seite auf einem Host mit Abstand kostet damit zwei Abstände (Auflösung und Dokument). Heute betrifft das keine Katalogseite; die einzige Browser-Seite bei `mutherstudio` (canva.com) ist `blocked`.
-- **Rückfall `alt`:** Ohne robots.txt gibt es keinen Wert, also keinen Abstand. Der Rückfall ist ohnehin zum Entfallen bestimmt (Plan 0048, S5).
+- **Uhr und Zeitlimit** (Review, M1): `Clock` (`now`, `sleep(ms, signal?)`, abbrechbar) zieht aus `scripts/pipeline/io/site-crawl.ts` in ein neues, neutrales Modul `scripts/pipeline/io/clock.ts`. `io/site-crawl.ts` importiert `io/http.ts`; läge die Uhr dort, entstünde ein Zyklus (`no-circular`). `http.ts` nutzt die Uhr für das Warten, die Wiederholungen und das Zeitlimit. Das Zeitlimit gilt **je Sprung** mit dem Rest des Budgets: `timeoutMs` minus der schon verbrauchten Zeit der Anfragen. Die Wartezeit zählt also nicht, das Lesen des Bodys schon. Ein Abbruch von außen (`signal`) beendet auch das Warten, ohne dass eine Anfrage hinausgeht.
+- **Uhr für Tests:** `setAbruf(abruf, clock = realClock)` setzt Cache, Taktgeber und Uhr zurück. Tests geben eine Uhr mit, deren `sleep` erst weiterläuft, wenn der Test die Zeit vorstellt.
+- **Browser:** `browserSession` holt vor `page.goto` einen Platz beim Taktgeber für das Ziel und gibt ihn nach `page.content()` zurück (`withHostSlot(url, fn)` aus `io/http.ts`). Eine Browser-Seite auf einem Host mit Abstand kostet damit zwei Abstände (Auflösung und Dokument). Heute betrifft das keine Katalogseite; die einzige Browser-Seite bei `mutherstudio` (canva.com) ist `blocked`. Für den Test bekommt `browserSession` Start des Browsers und Platz als ersetzbare Abhängigkeiten (`browserSession({ launch, slot })`, Standard Chromium und `withHostSlot`; Review, Minor 7).
+- **Rückfall `alt`:** Ohne robots.txt gibt es keinen Wert, also keinen Abstand. Das gilt auch für den ersten Durchgang von `pnpm pipeline fetch --abruf beide`; der zweite (`neu`) beginnt mit frischem Taktgeber (Review, Minor 6). Der Rückfall ist ohnehin zum Entfallen bestimmt (Plan 0048, S5).
 
 ### E3 – Obergrenzen
 
-Eine reine Entscheidung `paceDecision` in `scripts/pipeline/lib/robots.ts`. Eingaben: Abstand, Ende der vorigen Anfrage, jetzt, bisherige Wartezeit des Origins im Lauf. Ergebnis: warten (ms) oder ablehnen (Grund).
+Zwei reine Entscheidungen in `scripts/pipeline/lib/robots.ts`:
+- `delayRefusal(delayMs, maxDelayMs)`: Ist der Abstand zu groß, gibt sie den Grund zurück. Das wird vor dem Platz geprüft, ohne zu warten.
+- `paceDecision({ delayMs, lastEndMs, now, waitedMs, maxWaitMs })`: Sie läuft, wenn die Anfrage an der Reihe ist, und gibt „warten (ms)“ oder „ablehnen (Grund)“ zurück. Gezählt wird nur die Wartezeit, die wirklich anfällt; das Warten auf den Vorgänger zählt nicht doppelt (Review, Minor 2).
 
-- **`MAX_CRAWL_DELAY_S` = 120.** Ist der Abstand größer, geht nach der robots.txt im ganzen Lauf keine Anfrage mehr an den Origin. Begründung: Das Doppelte des größten Werts von heute. Bei `zoff-harmonie` wären das 8 × 120 s = 16 Minuten, und das passt noch in den Nachtlauf.
-- **`MAX_HOST_WAIT_MIN` = 15:** Wartezeit je Origin und Lauf in Summe. Würde eine Anfrage sie überschreiten, wird sie abgelehnt. Das bremst Fälle wie „viele Seiten mal mittlerer Abstand“, etwa 12 Seiten der FBS mit 100 s. Heute bleibt jeder Host darunter: höchstens 8 Minuten bei `zoff-harmonie` im Nachtlauf, 5 Minuten bei `mutherstudio` in der Pflege.
-- **Ablehnung** ist ein `RobotsError` der Klasse `gesperrt`. Der Grund lautet etwa „robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s“ bzw. „robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft“. Begründung für `gesperrt` statt `voruebergehend`: robots.txt verhindert den Abruf, und der Wächter meldet `gesperrt` sofort, nicht erst ab der zweiten Nacht (`scripts/pipeline/lib/watch.ts`). Die Einheit behält ihre Angebote wie bei jeder gesperrten Seite (`scripts/pipeline/lib/refresh.ts`; nur `dauerhaft` entfernt). Der Mensch entscheidet nach dem Skill (Abschnitt Wächter): `blocked` setzen, Seiten zusammenlegen oder einen Plan für Rotation (E5).
+- **`MAX_CRAWL_DELAY_S` = 120.** Ist der Abstand größer, geht nach der robots.txt im ganzen Lauf keine Anfrage mehr an den Host. Begründung: Das Doppelte des größten Werts von heute. Bei `zoff-harmonie` wären das 8 × 120 s = 16 Minuten, und das passt noch in den Nachtlauf. Die Ablehnung ist ein `RobotsError` der Klasse **`gesperrt`** mit dem Grund „robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s“: Die Website verlangt etwas, das ein Lauf nicht leisten kann, das ist eine Aussage über die Seite. Der Wächter meldet `gesperrt` sofort (`scripts/pipeline/lib/watch.ts`), und die Einheit behält ihre Angebote wie bei jeder gesperrten Seite (`scripts/pipeline/lib/refresh.ts`; nur `dauerhaft` entfernt).
+- **`MAX_HOST_WAIT_MIN` = 15:** Wartezeit je Host und Lauf in Summe. Würde eine Anfrage sie überschreiten, wird sie abgelehnt. Das bremst Fälle wie „viele Seiten mal mittlerer Abstand“, etwa 12 Seiten der FBS mit 100 s. Heute bleibt jeder Host darunter: höchstens 8 Minuten bei `zoff-harmonie` im Nachtlauf, 5 Minuten bei `mutherstudio` in der Pflege. Die Ablehnung ist ein `RobotsError` der Klasse **`voruebergehend`** mit dem Grund „robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft“ (Review, M3). Sie hängt am Lauf, nicht an der Seite: Im Entdecken gilt sie damit als technisch und macht einen Klärfall, sie verwirft nicht (`technicalFetch` in `scripts/pipeline/io/discover-proof.ts`; ADR 0033, Punkt 6). Im Nachtlauf meldet der Wächter sie ab der zweiten Nacht wie jeden Seitenfehler.
+- Der Mensch entscheidet nach dem Skill (Abschnitt Wächter): `blocked` setzen, Seiten zusammenlegen oder einen Plan für Rotation (E5).
 
 ### E4 – Seitenfinder: Hosts mit großem Abstand nicht erkunden
 
-- **`SEITENFINDER_MAX_DELAY_S` = 10.** Die Vorprüfung in `crawlFetcher` (`scripts/pipeline/io/site-crawl.ts`) kennt nach dem Laden der robots.txt auch den Abstand. Ist er größer, wird die Adresse nicht abgerufen: `ohneAbruf`, Kosten 0, mit `crawlDelayS` und dem Grund „Crawl-delay 60 s über der Grenze des Seitenfinders (10 s)“. Das ist derselbe Weg wie bei einer Sperre durch robots.txt (Plan 0049, Nachtrag 4, A).
+- **`SEITENFINDER_MAX_DELAY_S` = 10.** `RequestOptions.maxCrawlDelayMs` legt die Grenze für einen Abruf fest; `fetchFollowing` lehnt **vor jedem Sprung** ab, wenn der Abstand des Ziels sie übersteigt (`RobotsError` `gesperrt` mit `crawlDelayS`; Review, M4). Der Seitenfinder setzt sie für seine Abrufe. Die Vorprüfung in `crawlFetcher` (`scripts/pipeline/io/site-crawl.ts`) bekommt den Abstand von `checkPageUrl` zurück. Ist er zu groß, wird die Adresse nicht abgerufen: `ohneAbruf`, Kosten 0, mit `crawlDelayS` und dem Grund „robots.txt: Crawl-delay 60 s über der Grenze des Seitenfinders (10 s)“. Das ist derselbe Weg wie bei einer Sperre durch robots.txt (Plan 0049, Nachtrag 4, A). Führt erst eine Weiterleitung auf einen solchen Host, ist der erste Sprung schon abgerufen: Das Ergebnis ist dann ein Fehlschlag mit `crawlDelayS` und den Kosten der Sprünge, ohne `ohneAbruf`.
 - Damit wird ein Host mit 60 s gar nicht erkundet, weder in der Pflege noch im Entdecken. Seiten auf anderen Hosts im Bereich, etwa verlinkte Plattformen, werden weiter erkundet. Hosts mit 5 s und 10 s werden erkundet, mit Abstand. Das kostet in der Pflege etwa 5 Minuten (`mutherstudio`) und 2,5 Minuten (`die-familienbox`) mehr.
 - **Ertragsbeweis und Beilagen:** Sie sind Katalogseiten und werden mit Abstand abgerufen wie im Nachtlauf (E2, E3), nicht übersprungen.
 - **Entdecken:** Liegt die Fund-URL auf einem solchen Host, scheitert `findPages` mit dem Grund aus der Vorprüfung. Der Kandidat wird so zum Klärfall mit „Crawl-delay …“ als Grund und nicht verworfen (`klaer` in `scripts/pipeline/io/discover.ts`, Grund passt nicht auf `GONE`). Ein Mensch kann ihn per Skill aufnehmen.
 - **Pflege:** Ein Anbieter, dessen Startseiten alle übersprungen werden, gilt als gepflegt und bekommt im Bericht eine Zeile (E6). Die Reihenfolge (`careOrder`) bleibt unverändert, denn jeder Lauf kostet für ihn nur die robots.txt.
-- **Begründung der Grenze 10 s:** Sie hält die Pflege im Budget. Mit 60 s kämen drei Anbieter zu je mindestens 30 Minuten dazu, und die Pflege überschritte ihre 120 Minuten. Die Erkundung ist eine Suche nach Neuem; ein Ausfall für drei Anbieter ist sichtbar und kostet keine bekannten Angebote. Der Nachtlauf dagegen hält bekannte Angebote aktuell und hält den Abstand deshalb ganz ein.
+- **Begründung der Grenze 10 s:** Mit 60 s kämen drei Anbieter zu je mindestens 30 Minuten dazu. Die Pflege bricht am Budget geordnet ab (`stopNow` in `scripts/pipeline/io/pflege.ts`), die übrigen Anbieter rücken in den nächsten Lauf. Der Preis von 60 s wären also nicht kaputte Läufe, sondern etwa 90 Minuten weniger Pflege je Woche, für alle anderen Anbieter (Review, Minor 5). Die Erkundung ist eine Suche nach Neuem; ein Ausfall für drei Anbieter ist sichtbar und kostet keine bekannten Angebote. Der Nachtlauf dagegen hält bekannte Angebote aktuell und hält den Abstand deshalb ganz ein.
 
 ### E5 – Nachtlauf: mehrere Seiten eines Hosts
 
 - **Empfehlung: alle Katalogseiten in einer Nacht, nacheinander mit Abstand**, bis zu den Grenzen aus E3. Die Reihenfolge ist die des Katalogs (`runLimited` startet in Eingabereihenfolge). Heute heißt das: `zoff-harmonie` mit 1 + 8 Anfragen in etwa 8 Minuten, `kath-st-martin-nordstadt` in 2 Minuten, `kath-st-georg-ziegelstein` in 1 Minute, `mutherstudio` in 40 s, `die-familienbox` in 20 s. Die Hosts laufen parallel zueinander.
-- **Parallelität:** Wartet eine Seite beim Taktgeber, hält sie einen der 4 Plätze von `runLimited`. Bei `zoff-harmonie` sind das höchstens 2 Plätze für etwa 8 Minuten. Die übrigen 164 Seiten brauchten am 2026-12-12 mit 4 Plätzen 2,3 Minuten. Mit 2 Plätzen bleiben sie unter den 8 Minuten. Der Abruf dauert also etwa 8 bis 9 Minuten statt 2,3; die Abnahme misst es. Eine eigene Grenze je Host in `runLimited` bringt erst etwas, wenn mehrere Hosts mit Abstand viele Seiten haben (Risiken).
+- **Parallelität:** Wartet eine Seite beim Taktgeber, hält sie einen der 4 Plätze von `runLimited`. Bei `zoff-harmonie` sind das höchstens 2 Plätze für etwa 8 Minuten. Die übrigen 164 Seiten brauchten am 2026-12-12 mit 4 Plätzen 2,3 Minuten. Mit 2 Plätzen bleiben sie unter den 8 Minuten. Der Abruf dauert also etwa 8 bis 9 Minuten statt 2,3; die Abnahme misst es. Die Schätzung ist optimistisch: Stehen Seiten von `zoff-harmonie` und `kath-st-martin-nordstadt` gleichzeitig vorn, warten alle 4 Plätze, etwa 2 Minuten lang (Risiken; Review, Minor 4). Eine eigene Grenze je Host in `runLimited` bringt erst etwas, wenn mehrere Hosts mit Abstand viele Seiten haben (Risiken).
 - **Bei einem Wert über der Grenze** (etwa die vermeintlichen 60200 s): Die robots.txt wird gelesen, danach geht keine Anfrage mehr an den Host. Jede Seite des Hosts scheitert als `gesperrt` mit Grund (E3), im Wächter vom ersten Tag an, und behält ihre Angebote. Der Mensch entscheidet.
 - **Alternativen:**
   - **R1 – höchstens eine Seite je Nacht, Rotation nach Datum** (Seite `Tag mod n`, ohne Zustand). Sie hält einen Abstand bis etwa 24 Stunden ein, aber nur, solange kein anderer Lauf am selben Tag den Host abruft. Jede Seite wäre nur jede n-te Nacht frisch, und in den Nächten dazwischen bräuchte die Einheit einen neuen Status „verschoben“, der die Angebote ohne Fehler fortschreibt. Sonst meldete der Wächter jede Nacht `seite`. Das ist eine Änderung an `lib/refresh.ts`, an `data/raw` und am Wächter, also eine Schemaänderung, für einen Host, den es nicht gibt. **Zurückgestellt** nach `docs/ideas.md`: erst, wenn ein Host mit Abstand über 120 s eine Katalogseite hat, die zählt.
@@ -136,13 +141,13 @@ Eine reine Entscheidung `paceDecision` in `scripts/pipeline/lib/robots.ts`. Eing
 
 - **Statistik des Taktgebers je Origin mit Abstand:** Wert, Zahl der Anfragen, Wartezeit in Summe, abgelehnte Adressen. `io/http.ts` liefert sie als reine Daten (`crawlDelayStats()`).
 - **Nachtlauf und `fetch`:** `renderFetchMarkdown` (`scripts/pipeline/lib/fetch.ts`) bekommt einen Abschnitt „Crawl-delay“: eine Tabelle mit Host, Sekunden, Anfragen, gewartet und nicht abgerufen. Ohne Host mit Abstand steht dort „kein Host mit Crawl-delay“. Abgelehnte Seiten stehen außerdem wie jeder Fehler in „Anbieter mit Fehler“ und im Wächter (`gesperrt`).
-- **Pflege:** `ReportRow` und `lauf.json` (`scripts/pipeline/lib/pflege.ts`) bekommen `crawlDelay: { host, sekunden, urls }[]`, gefüllt aus den `ohneAbruf`-Ergebnissen mit `crawlDelayS` der Erkundung (`CrawlResult.crawlDelay` in `scripts/pipeline/lib/site-crawl.ts`, analog zu `gesperrt`). Der Bericht schreibt je Anbieter „- Crawl-delay 60 s (st-martin-nuernberg.de): nicht erkundet, 12 Adressen“ und oben eine Summe „Crawl-delay: 3 Anbieter nicht oder nur teilweise erkundet“. Die Statistik des Taktgebers steht am Ende des Berichts wie im Nachtlauf.
-- **Entdecken:** Klärfall mit Grund (E4); die Statistik steht am Ende des Berichts.
+- **Pflege:** `ReportRow` und `lauf.json` (`scripts/pipeline/lib/pflege.ts`) bekommen `crawlDelay` als Liste „<URL> (60 s)“, gefüllt aus den Ergebnissen mit `crawlDelayS` der Erkundung (`CrawlResult.crawlDelay` in `scripts/pipeline/lib/site-crawl.ts`, analog zu `gesperrt`). Im Schema von `lauf.json` ist das Feld optional, denn `pflege-ziel1` liest auch alte Läufe (Review, Minor 3). Der Bericht schreibt je Adresse „- Crawl-delay, nicht abgerufen: <URL> (60 s)“. Die Statistik des Taktgebers hängt `scripts/pipeline/cli.ts` an den Bericht und ans Job-Summary an. Die Änderungen in `lib/pflege.ts`, `io/pflege.ts` und `lib/pflege-stichprobe.ts` bleiben bei je wenigen Zeilen, weil Plan 0049, Nachtrag 6 dort parallel arbeitet.
+- **Entdecken:** Klärfall mit Grund (E4); die Statistik steht im Log und im Job-Summary.
 
 ### E7 – ADR und Doku
 
-- **Nachtrag zu ADR 0033, Punkt 1:** „robots.txt gilt für jeden Seitenabruf“ heißt auch `Crawl-delay`, nach E1 bis E4. Die Obergrenzen stehen dort mit Begründung. Eine neue Grenze ändert den Nachtrag.
-- `docs/architecture.md`: in der Zeile zu `scripts/pipeline/lib/` bei `robots` „`Crawl-delay` und `paceDecision`“; in der Zeile zu `scripts/pipeline/io/` bei `io/http.ts` „Taktgeber je Origin nach `Crawl-delay`“; im Abschnitt Entdecken und Pflege die Grenze des Seitenfinders.
+- **Nachtrag 3 zu ADR 0033, Punkt 1 und 6:** „robots.txt gilt für jeden Seitenabruf“ heißt auch `Crawl-delay`, nach E1 bis E4. Die Obergrenzen stehen dort mit Begründung und Fehlerklasse; zu Punkt 6: Eine erschöpfte Wartezeit ist technisch und verwirft keinen Kandidaten. Die Statuszeile des ADR nennt den Nachtrag (Review, Minor 10). Eine neue Grenze ändert den Nachtrag.
+- `docs/architecture.md`: in der Zeile zu `scripts/pipeline/lib/` bei `robots` „`Crawl-delay`, `delayRefusal`, `paceDecision`“; in der Zeile zu `scripts/pipeline/io/` bei `io/http.ts` „Taktgeber je Host nach `Crawl-delay`“ und das neue `io/clock.ts`; im Abschnitt Entdecken die Grenze des Seitenfinders.
 - Skill `.claude/skills/babyevents-nuernberg/SKILL.md`, Abschnitt Wächter, Befund `gesperrt`: Auch „Crawl-delay über der Obergrenze“ oder „Wartezeit je Host erschöpft“ kommt vor. Was dann zu tun ist: Seiten des Hosts zusammenlegen oder `blocked` setzen; ab mehreren solchen Fällen R1 planen.
 - Plan 0048, Nicht-Ziele: Verweis „`Crawl-delay`: Plan 0063“ (Doku-Zeile; der Plan selbst bleibt sonst unverändert).
 - `docs/ideas.md`: R1 (Rotation) und R3 (Abstand über Läufe).
@@ -151,19 +156,20 @@ Eine reine Entscheidung `paceDecision` in `scripts/pipeline/lib/robots.ts`. Eing
 
 | Datei | Änderung |
 |---|---|
-| `scripts/pipeline/lib/robots.ts` | `crawlDelayMs` in `parseRobots` und `RobotsState`; `paceDecision`; Konstanten `MAX_CRAWL_DELAY_S`, `MAX_HOST_WAIT_MIN` |
-| `scripts/pipeline/io/robots.ts` | `check` liefert bei `ok` auch `crawlDelayMs`; `delayOf(origin)` aus dem Cache |
-| `scripts/pipeline/io/http.ts` | `hostPacer(clock)`, ein Exemplar je Prozess; Takt je Sprung und Wiederholung in `fetchFollowing`; Zeitlimit ohne Wartezeit; Body des letzten Sprungs im Platz lesen; `withHostSlot` für den Browser; `crawlDelayStats()`; Ablehnung als `RobotsError` `gesperrt` |
-| `scripts/pipeline/io/browser.ts` | `page.goto` bis `page.content()` in `withHostSlot` |
-| `scripts/pipeline/io/site-crawl.ts` | Vorprüfung: Abstand über `SEITENFINDER_MAX_DELAY_S` heißt `ohneAbruf` mit `crawlDelayS` |
+| `scripts/pipeline/lib/robots.ts` | `crawlDelayMs` in `parseRobots`; `delayRefusal`, `paceDecision`, `renderCrawlDelay`; Typ `CrawlDelayStat`; Konstanten `MAX_CRAWL_DELAY_S`, `MAX_HOST_WAIT_MIN` |
+| `scripts/pipeline/io/clock.ts` (neu) | `Clock` mit abbrechbarem `sleep`, `realClock`; aus `io/site-crawl.ts` hierher |
+| `scripts/pipeline/io/robots.ts` | `check` liefert bei `ok` auch `crawlDelayMs` |
+| `scripts/pipeline/io/http.ts` | `hostPacer(clock)`; `setAbruf(abruf, clock)`; `checkRobots` und `checkPageUrl` geben den Abstand zurück (Review, Minor 9); Takt je Sprung und Wiederholung in `fetchFollowing`; Zeitlimit je Sprung über die Uhr; Body im Platz lesen (`readBody`); `maxCrawlDelayMs`; `withHostSlot` für den Browser; `crawlDelayStats()`; `RobotsError.crawlDelayS` |
+| `scripts/pipeline/io/browser.ts` | `page.goto` bis `page.content()` im Platz; `browserSession({ launch, slot })` |
+| `scripts/pipeline/io/site-crawl.ts` | Uhr aus `io/clock.ts`; Vorprüfung mit Abstand; `maxCrawlDelayMs` an `fetchBytes` |
 | `scripts/pipeline/lib/site-crawl.ts` | `CrawlFetch` um `crawlDelayS?`, `CrawlResult` um `crawlDelay`; `SEITENFINDER_MAX_DELAY_S` |
-| `scripts/pipeline/lib/pflege.ts` | `ReportRow`, `lauf.json` (Zod) und Bericht um `crawlDelay` |
+| `scripts/pipeline/lib/pflege.ts`, `scripts/pipeline/io/pflege.ts` | `crawlDelay` in `ReportRow`, `lauf.json` (optional) und Bericht |
 | `scripts/pipeline/lib/pflege-stichprobe.ts` | `recognizable`: eine wegen Crawl-delay nicht abgerufene Seite ist „nicht erkennbar“ (Berührungspunkt 0049) |
 | `scripts/pipeline/lib/fetch.ts` | Abschnitt „Crawl-delay“ in `renderFetchMarkdown` (Eingabe: Statistik als Daten) |
 | `scripts/pipeline/io/nightly.ts`, `scripts/pipeline/cli.ts` | Statistik an die Berichte von Nachtlauf, `fetch`, Pflege und Entdecken |
-| Doku | ADR 0033 (Nachtrag), `docs/architecture.md`, Skill, `docs/ideas.md`, Plan 0048 (ein Verweis) |
+| Doku | ADR 0033 (Nachtrag 3), `docs/architecture.md`, Skill, `docs/ideas.md`, Plan 0048 (ein Verweis) |
 
-Es gibt kein neues Modul, keine neue Abhängigkeit und keine Änderung an `src/domain/schema.ts` oder `data/`. `lauf.json` ist ein Artefakt der Pflege unter `runs/`, kein Datenvertrag. Wegen des ADR-Nachtrags und des Umfangs (über 200 Zeilen mit Tests) folgt `/arch-review`.
+Neu ist nur das kleine Modul `io/clock.ts`. Es gibt keine neue Abhängigkeit und keine Änderung an `src/domain/schema.ts` oder `data/`. `lauf.json` ist ein Artefakt der Pflege unter `runs/`, kein Datenvertrag. Wegen des ADR-Nachtrags und des Umfangs (über 200 Zeilen mit Tests) folgt `/arch-review`.
 
 ## Tests (test-first)
 
@@ -172,29 +178,29 @@ Reine Logik in `scripts/pipeline/lib/robots.test.ts`:
 2. Die echte Datei von `st-martin-nuernberg.de` als Fixture (endet mit `Crawl-Delay: 60` ohne Zeilenende) gibt 60 000 ms, nicht 60 200 000.
 3. Nur in fremden Gruppen (`dotbot` und `AhrefsBot` wie bei `hebammeeva.de`; die Gruppe mit `ClaudeBot` wie bei `rausgegangen.de`; `bingbot`) heißt das: kein Abstand.
 4. Eine eigene Gruppe `zwergenplan` ohne Wert schlägt `*` mit 60, also kein Abstand. Eine eigene Gruppe mit 5 schlägt `*` mit 60, also 5 s.
-5. `0.5` gibt 500 ms. `abc`, `-3` und ein leerer Wert werden übergangen. Mehrere Werte (auch über zusammengeführte Gruppen `*`) geben den größten. Eine Zeile vor dem ersten `User-agent` zählt nicht.
+5. `0.5` gibt 500 ms. `abc`, `-3`, ein leerer Wert, `1e3`, `0x10`, `Infinity`, `1,5` und `10s` werden übergangen. Mehrere Werte (auch über zusammengeführte Gruppen `*`) geben den größten. Eine Zeile vor dem ersten `User-agent` zählt nicht.
 6. `robotsFromResponse`: 4xx und 5xx tragen keinen Abstand.
-7. `paceDecision`: ohne Abstand 0; erste Anfrage 0; sonst `Ende + Abstand − jetzt` und nie negativ. Über `MAX_CRAWL_DELAY_S` wird abgelehnt, mit Wert und Grenze im Grund. Würde die Summe der Wartezeit `MAX_HOST_WAIT_MIN` überschreiten, wird abgelehnt; genau auf der Grenze nicht.
+7. `delayRefusal`: über `MAX_CRAWL_DELAY_S` bzw. der übergebenen Grenze ein Grund mit Wert und Grenze, darunter und genau darauf keiner. `paceDecision`: ohne Abstand 0; erste Anfrage 0; sonst `Ende + Abstand − jetzt` und nie negativ. Würde die Summe der Wartezeit `MAX_HOST_WAIT_MIN` überschreiten, wird abgelehnt; genau auf der Grenze nicht.
 
-Abruf in `scripts/pipeline/io/http.test.ts` (mit `fetchImpl` und falscher Uhr; der Taktgeber wird mit `hostPacer(clock)` gebaut wie `hostQueue` in den Tests von `io/site-crawl.ts`):
-8. robots.txt mit 60 s, dann zwei Seiten: Die erste Seite beginnt frühestens 60 s nach dem Ende der robots.txt, die zweite frühestens 60 s nach dem Ende der ersten. Zwei Abrufe parallel werden nacheinander ausgeführt.
+Abruf in `scripts/pipeline/io/http.test.ts` (mit `fetchImpl` und einer Uhr, die der Test von Hand vorstellt, über `setAbruf("neu", clock)`):
+8. robots.txt mit 60 s, noch nicht geladen, dann zwei Seiten **parallel**: Es verklemmt sich nichts. Die erste Seite beginnt frühestens 60 s nach dem Ende der robots.txt, die zweite frühestens 60 s nach dem Ende der ersten.
 9. Eine Weiterleitung auf denselben Origin wartet ebenso; eine auf einen fremden Origin nicht. Die Wiederholung nach 5xx wartet `max(2 s, Abstand)`.
-10. Die Wartezeit zählt nicht ins Zeitlimit: Mit `timeoutMs` 15 000 und 60 s Abstand gelingt der Abruf.
+10. Die Wartezeit zählt nicht ins Zeitlimit: Mit `timeoutMs` 15 000 und 60 s Abstand gelingt der Abruf. Ein Body, der hängt, reißt das Zeitlimit (Zeitüberschreitung); `resolvePageUrl` liest den Body nicht und kommt durch.
 11. Verschiedene Origins warten nicht aufeinander. Ein Origin ohne Abstand behält 2 parallele Abrufe.
-12. 120 s plus 1 heißt `RobotsError` `gesperrt`; `fetchImpl` wird für die Seite nicht aufgerufen. Die Ablehnung wegen erschöpfter Wartezeit trifft die erste Seite, die nicht mehr hineinpasst, die Seiten davor kommen durch.
+12. 121 s heißt `RobotsError` `gesperrt`; `fetchImpl` wird für die Seite nicht aufgerufen. Die Ablehnung wegen erschöpfter Wartezeit ist `voruebergehend` und trifft die erste Seite, die nicht mehr hineinpasst; die Seiten davor kommen durch. Mit `maxCrawlDelayMs` 10 000 lehnt auch eine Weiterleitung auf einen Host mit 60 s ab, mit `crawlDelayS` 60. Eine Weiterleitung von `http://` auf `https://` desselben Hosts wartet den Abstand.
 13. Abbruch per `signal` während des Wartens: sofortige Ablehnung, keine Anfrage.
 14. `crawlDelayStats()` zählt Anfragen, Wartezeit und Ablehnungen je Origin; ohne Abstand bleibt sie leer.
 
 Seitenfinder und Berichte:
-15. `scripts/pipeline/io/site-crawl.test.ts`: robots.txt mit 60 s heißt `ohneAbruf`, Kosten 0, `crawlDelayS` 60, kein Seitenabruf; mit 10 s wird abgerufen, im Abstand von 10 s.
+15. `scripts/pipeline/io/site-crawl.test.ts`: robots.txt mit 60 s heißt `ohneAbruf`, Kosten 0, `crawlDelayS` 60, kein Seitenabruf; mit 10 s wird abgerufen, im Abstand von 10 s. Eine Weiterleitung von einem Host ohne Abstand auf einen mit 60 s scheitert mit `crawlDelayS` 60, ohne Abruf des Ziels.
 16. `scripts/pipeline/lib/site-crawl.test.ts`: `exploreSite` sammelt die Adressen mit `crawlDelayS` in `crawlDelay` und erkundet andere Hosts des Bereichs weiter.
 17. `scripts/pipeline/lib/pflege.test.ts`: Zeile und Summe im Bericht, `lauf.json` parst mit `crawlDelay`.
 18. `scripts/pipeline/lib/pflege-stichprobe.test.ts`: Eine wegen Crawl-delay nicht abgerufene, gezogene Seite ist nicht erkennbar.
 19. `scripts/pipeline/lib/fetch.test.ts`: der Abschnitt „Crawl-delay“ mit und ohne Host.
-20. `scripts/pipeline/io/fetch-inputs.test.ts`: Eine abgelehnte Katalogseite wird `PageOutcome` mit `klasse: "gesperrt"` und lesbarem Grund.
-21. `scripts/pipeline/io/browser.test.ts`: `withHostSlot` umschließt `goto` (über eine austauschbare Funktion, ohne Chromium).
+20. `scripts/pipeline/io/fetch-inputs.test.ts`: Eine Katalogseite über der Obergrenze wird `PageOutcome` mit `klasse: "gesperrt"`, eine mit erschöpfter Wartezeit mit `klasse: "voruebergehend"`, beide mit lesbarem Grund. `scripts/pipeline/io/discover-proof.test.ts`: Erschöpfte Wartezeit und keine andere Seite mit Ertrag ist `technisch`, Obergrenze nicht (Review, M3).
+21. `scripts/pipeline/io/browser.test.ts`: `goto` und `content` laufen innerhalb des Platzes (`browserSession({ launch, slot })` mit falschem Browser, ohne Chromium).
 
-`pnpm verify` grün; E2E ist nicht betroffen (`node scripts/e2e-select.ts` meldet keine Specs).
+`pnpm verify` grün nach jedem der Schritte 1–4; nach der Änderung an `io/browser.ts` zeigt `node scripts/e2e-select.ts`, ob E2E betroffen ist (Review, Minor 8).
 
 ## Schritte
 
@@ -231,9 +237,34 @@ Plan 0049 wird hier nicht geändert. Wer ihn fortschreibt, sollte Folgendes wiss
 
 ## Risiken
 
-- **Längerer Nachtlauf.** Bis zu etwa 8 Minuten mehr Abruf. An Tagen mit vielen Neuextraktionen (Umstellung, Modellwechsel) rückt das Budget von 50 Minuten näher. Gegenmittel: Die Statistik zeigt die Wartezeit. Wird es eng, bekommt `runLimited` eine Grenze von 1 je Host mit Abstand, damit wartende Seiten keine Plätze blockieren.
+- **Wartende Seiten belegen Plätze.** `runLimited` (`scripts/pipeline/lib/fetch.ts`) vergibt einen Platz, bevor die Seite beim Taktgeber wartet. Stehen `zoff-harmonie` und `kath-st-martin-nordstadt` mit je 2 Seiten vorn, warten alle 4 Plätze bis zu 2 Minuten; die 8 Minuten aus E5 sind deshalb eine untere Schätzung.
+- **Längerer Nachtlauf.** Bis zu etwa 8 Minuten mehr Abruf, eher mehr (oben). An Tagen mit vielen Neuextraktionen (Umstellung, Modellwechsel) rückt das Budget von 50 Minuten näher. Gegenmittel: Die Statistik zeigt die Wartezeit. Wird es eng, bekommt `runLimited` eine Grenze von 1 je Host mit Abstand, damit wartende Seiten keine Plätze blockieren.
 - **Ein Host setzt den Wert hoch** (etwa auf 300 s). Seine Seiten sind dann sofort `gesperrt` im Wächter, die Angebote bleiben stehen. Das ist gewollt sichtbar, aber eine Nacht ohne frische Daten für diesen Anbieter.
 - **Gemeinsamer Server, getrennte Hosts.** Die drei Hosts mit 60 s laufen auf demselben CMS, vielleicht auf demselben Server. Der Abstand gilt je Origin, so wie robots.txt je Origin gilt. Drei parallele Anfragen an drei Hosts bleiben möglich. Das ist hinzunehmen.
 - **Body im Platz lesen** verlängert den Platz um die Übertragungszeit, bei großen PDFs um Sekunden. Das ist nur eine Folge der strengen Lesart, kein Fehler.
 - **Zeitlimit umgebaut.** Ein Fehler hier träfe jeden Abruf. Gegenmittel: Tests 9, 10 und 13, und `fetch` über den ganzen Katalog vor dem Live-Gang (Abnahme).
 - **Abstand über Läufe** fehlt (Nicht-Ziel). Ein `pnpm pipeline extract` von Hand direkt nach dem Nachtlauf hält den Abstand zum Nachtlauf nicht ein, nur innerhalb des eigenen Prozesses.
+
+## Review (unabhängig, 2026-12-12) – Verdict: Freigabe mit Änderungen
+
+Keine Blocker. Eingearbeitet wie folgt.
+
+**Major**
+- **M1 – Tests 10/13 prüfen mit der heutigen Uhr nichts; Body und Zeitlimit.** Übernommen. Die Uhr zieht nach `io/clock.ts`, `sleep` ist abbrechbar, das Zeitlimit gilt je Sprung über die Uhr mit dem Restbudget, der Body des letzten Sprungs wird im Platz und unter dem Zeitlimit gelesen, `resolvePageUrl` liest ihn nicht. Tests mit einer Uhr, die der Test vorstellt, und „Body hängt“ (E2, Test 10).
+- **M2 – Verklemmung durch die robots.txt; Injektion; Importzyklus.** Übernommen. Erst `checkRobots`, dann der Platz; Test 8 mit zwei parallelen Seiten bei ungeladener robots.txt. Injektion über `setAbruf(abruf, clock)`, das Cache, Taktgeber und Uhr zurücksetzt. Die Uhr liegt im neutralen `io/clock.ts` (E2).
+- **M3 – „Wartezeit erschöpft“ ist nicht `gesperrt`.** Übernommen. Nur „Abstand über 120 s“ ist `gesperrt`; „Wartezeit erschöpft“ ist `voruebergehend`, im Entdecken also technisch (Klärfall). Tests in `discover-proof.test.ts` und `fetch-inputs.test.ts`; der ADR-Nachtrag nennt Punkt 6 (E3, E7).
+- **M4 – Grenze des Seitenfinders nur in der Vorprüfung.** Übernommen. `maxCrawlDelayMs` je Abruf, `fetchFollowing` lehnt vor jedem Sprung ab. Teilweise anders als vorgeschlagen: Nach einer Weiterleitung ist das Ergebnis kein `ohneAbruf`, weil der erste Sprung schon hinausging; es trägt `crawlDelayS` und die Kosten. `http://` → `https://`: Im Katalog nennt keiner der fünf Hosts `http://`; damit es trotzdem gilt, ist der Schlüssel des Taktgebers der Host statt des Origins (E2, E4, Tests 12 und 15).
+
+**Minor**
+- 1 fester Ausdruck für den Wert: übernommen (E1, Test 5).
+- 2 Wartezeit erst zählen, wenn die Anfrage an der Reihe ist: übernommen (E3, Test 12).
+- 3 `crawlDelay` in `lauf.json` optional: übernommen (E6).
+- 4 wartende Seiten belegen Plätze: übernommen als Risiko und in E5. `runLimited` bleibt, bis die Messung es verlangt.
+- 5 Begründung von N1 über den geordneten Abbruch am Budget: übernommen (E4).
+- 6 `--abruf beide`: übernommen als Ausnahme (E2).
+- 7 ersetzbarer Browser für Test 21: übernommen (E2, Test 21).
+- 8 `pnpm verify` je Schritt, `e2e-select` nach `io/browser.ts`: übernommen (Tests).
+- 9 Rückgabe des Abstands aus `checkPageUrl`: übernommen (Dateien).
+- 10 Statuszeile von ADR 0033: übernommen (E7).
+
+Abgelehnt: nichts. Die offenen Nutzerentscheide N1–N4 gelten nach Empfehlung (der Nutzer folgt den Empfehlungen des Plans).
