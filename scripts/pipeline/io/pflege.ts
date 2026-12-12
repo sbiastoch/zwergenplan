@@ -373,6 +373,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           first: x.sessions.find((s) => berlinIsoDate(s.start) >= o.today)?.start ?? x.sessions[0]?.start ?? "",
         })),
         hinweise: proof === first ? proof.hinweise : [...proof.hinweise, `erster Versuch: ${first.ergebnis}`],
+        ...(proof.ueberschneidung ? { ueberschneidung: true as const } : {}),
         ...(zweiter
           ? {
               zweiterVersuch: {
@@ -584,6 +585,8 @@ interface Proof {
   unit?: UnitState;
   /** Rohdatei des Beweises relativ zu `runDir` (`angehaengt.json`, katalog-budget) */
   beweis?: string;
+  /** `deckungsgleich` wegen einer Überschneidung mit einem eigenen Angebot: nur berichten (Nachtrag 6, B) */
+  ueberschneidung?: true;
 }
 
 /**
@@ -716,5 +719,6 @@ async function prove(
     neu: v.neu,
     unit: state,
     beweis: relative(o.runDir, join(dir, `${provider.id}.json`)),
+    ...(v.ueberschneidung ? { ueberschneidung: true as const } : {}),
   });
 }

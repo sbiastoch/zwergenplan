@@ -14,8 +14,8 @@ import {
   coveredBy,
   judgeProof,
   neighborIds,
-  ortsHint,
   type PflegeLauf,
+  reportOnly,
   simulateNight,
   withCandidate,
 } from "./pflege.ts";
@@ -68,9 +68,12 @@ export const Stichprobe = z.object({
 });
 export type Stichprobe = z.infer<typeof Stichprobe>;
 
-/** Teilnehmer wie im Pflegelauf (ohne `coveredBy`, `skipCrawl`), ohne Orts-`hint`, mit mindestens zwei Terminseiten */
+/**
+ * Teilnehmer wie im Pflegelauf (ohne `coveredBy`, `skipCrawl`), ohne die, die die Pflege nur berichtet (`reportOnly`:
+ * Orts-`hint`, seit Schritt G auch Hinweis an einer Terminseite, Nachtrag 6), mit mindestens zwei Terminseiten
+ */
 function eligible(p: Provider): p is Anbieter {
-  if (p.role !== "anbieter" || p.coveredBy || p.skipCrawl || ortsHint(p)) return false;
+  if (p.role !== "anbieter" || p.coveredBy || p.skipCrawl || reportOnly(p)) return false;
   return unitsOf(p, { candidates: false, hadKandidaten: false }).length >= 2;
 }
 

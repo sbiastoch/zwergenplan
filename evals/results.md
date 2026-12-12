@@ -136,7 +136,7 @@ Trockenlauf 1, erste Hälfte (Lauf 48990142969):
   - Prüffall Grenze von K: leer, denn es gibt keine abgelehnten oder ruhenden Seiten.
   - Verdrängungen durch H2: 0, kein Kandidat hatte `regelmäßig mit Uhrzeit`.
 - **Mindestzahl:** bisher 6 geurteilt, davon 4 gewertet.
-- **Befund:** st-martin-nuernberg.de setzt `Crawl-Delay: 60200`, der Lauf rief dort 30 Seiten im Takt 1/s ab. Die Pipeline beachtet `Crawl-delay` nicht (Plan 0063).
+- **Befund:** st-martin-nuernberg.de setzt `Crawl-Delay: 60` (Sekunden), der Lauf rief dort 30 Seiten in etwa 86 s ab. Die Pipeline beachtet `Crawl-delay` nicht (Plan 0063). (Korrigiert nach dem Review von Nachtrag 6: Die frühere Angabe 60200 war ein Messfehler mit curl.)
 
 ## Extraktion
 

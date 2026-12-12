@@ -10,7 +10,7 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { haversineMeters } from "../../../src/domain/geo.ts";
-import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
+import { type Anbieter, Offer, type OffersFile, type Provider, type Session } from "../../../src/domain/schema.ts";
 import {
   addDays,
   berlinIsoDate,
@@ -22,7 +22,7 @@ import {
 import { buildFromState } from "./build-offers.ts";
 import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
 import { isV2, type ProviderRaw, type UnitState } from "./raw.ts";
-import { sameCoreTitle, similarTitle } from "./similar.ts";
+import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
 import { unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
 
@@ -51,11 +51,11 @@ export const MAX_APPEND_PER_RUN = 20;
 
 /**
  * N4 (Nachtrag 3): Anbieter mit einem `hint` an einer Terminseite werden angehängt, mit Vermerk im Commit und im
- * Issue, oder nur berichtet wie beim Orts-`hint`. Entschieden nach den Trockenläufen zu Ziel 2; bis dahin
- * „anhaengen“. Schritt G ist dann nur dieser Wert.
+ * Issue, oder nur berichtet wie beim Orts-`hint`. Entschieden nach Schritt F, Trockenlauf 1: N4 = 2 (Gugelrund,
+ * Rückbildung ohne Kind), also „bericht“ (Schritt G, Nachtrag 6).
  */
 export type TermineHintsModus = "anhaengen" | "bericht";
-export const TERMINE_HINTS: TermineHintsModus = "anhaengen";
+export const TERMINE_HINTS: TermineHintsModus = "bericht";
 
 /**
  * N3 (b) (Plan 0049, Nachtrag 3, Schritt E; Nachtrag 4): ein zweiter Beweis nach `ohne-ertrag`. Aus: Im Trockenlauf
@@ -192,8 +192,11 @@ export function simulateNight(o: {
 }
 
 const futureStarts = (o: Offer, today: string) => o.sessions.filter((s) => berlinIsoDate(s.start) >= today);
-/** Wochentag und Uhrzeit (Europe/Berlin), etwa „3 10:00“ */
-const slot = (start: string) => `${isoWeekday(berlinIsoDate(start))} ${berlinKey(start).slice(11, 16)}`;
+/**
+ * Wochentag und Uhrzeit (Europe/Berlin), etwa „3 1000“. `berlinKey` ist `20261216T1000`; bis Nachtrag 6 nahm der
+ * Ausschnitt nur die Minute, und „Mi 15:00“ galt als abgedeckt durch „Mi 9:00“ (Korrektur S).
+ */
+const slot = (start: string) => `${isoWeekday(berlinIsoDate(start))} ${berlinKey(start).slice(9)}`;
 
 /**
  * Abgedeckt (E2): ein Angebot aus `pool` mit ähnlichem Kerntitel (`sameCoreTitle` oder `similarTitle`) und gleichem
@@ -217,6 +220,49 @@ export function coveredBy(offer: Offer, pool: readonly Offer[], today: string): 
   });
 }
 
+const WEEKDAY_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] as const;
+const clock = (instant: string) => {
+  const k = berlinKey(instant);
+  return `${k.slice(9, 11)}:${k.slice(11, 13)}`;
+};
+/** „Di 10:00–12:00“ */
+const windowText = (s: Session) =>
+  `${WEEKDAY_SHORT[isoWeekday(berlinIsoDate(s.start)) - 1]} ${clock(s.start)}–${clock(s.end)}`;
+const within = (inner: Session, outer: Session) =>
+  Date.parse(outer.start) <= Date.parse(inner.start) && Date.parse(inner.end) <= Date.parse(outer.end);
+
+/** Erstes Terminpaar an einem gemeinsamen künftigen Tag, bei dem ein Zeitfenster das andere enthält */
+function containedPair(offer: Offer, other: Offer, today: string): [Session, Session] | undefined {
+  const theirs = new Map<string, Session[]>();
+  for (const s of futureStarts(other, today)) {
+    const day = berlinIsoDate(s.start);
+    theirs.set(day, [...(theirs.get(day) ?? []), s]);
+  }
+  for (const x of futureStarts(offer, today))
+    for (const y of theirs.get(berlinIsoDate(x.start)) ?? []) if (within(x, y) || within(y, x)) return [x, y];
+  return undefined;
+}
+
+/**
+ * Überschneidung (Nachtrag 6, B): ein Angebot aus `own`, das wahrscheinlich dieselbe Gruppe aus einer anderen Quelle
+ * ist, ohne sie abzudecken. Gleiche Kategorie, gleicher Ort (wenn beide einen haben), ähnlicher Titel wie in
+ * `coveredBy` ohne widersprechende Kennung, verträgliches Alter, und an einem gemeinsamen künftigen Tag enthält ein
+ * Zeitfenster das andere (ET „Di 10:30–11:30“ in der Website „Di 10:00–12:00“). Nur teilweise überlappende oder
+ * angrenzende Fenster sind Parallelgruppen im Takt und zählen nicht; die Kategorie trennt Kurse, deren Titel nur den
+ * Wochentag teilen (`similarTitle` zählt ihn als Schlüsselwort).
+ */
+export function overlapOf(offer: Offer, own: readonly Offer[], today: string): Offer | undefined {
+  return own.find(
+    (other) =>
+      other.category === offer.category &&
+      (offer.venueId === undefined || other.venueId === undefined || offer.venueId === other.venueId) &&
+      (sameCoreTitle(offer.title, other.title) || similarTitle(offer.title, other.title)) &&
+      !conflictingLabels(offer.title, other.title) &&
+      compatibleAge(offer.age, other.age) &&
+      containedPair(offer, other, today) !== undefined,
+  );
+}
+
 export interface Verdict {
   ergebnis: Extract<PflegeErgebnis, "anhaengen" | "deckungsgleich" | "fremder-anbieter" | "ohne-ertrag">;
   grund?: string;
@@ -224,6 +270,8 @@ export interface Verdict {
   neu: Offer[];
   /** beim Nachbarn abgedeckte Angebote */
   fremd: Array<{ offer: Offer; by: Offer }>;
+  /** `deckungsgleich` wegen einer Überschneidung mit einem eigenen Angebot (Nachtrag 6, B): nur berichten */
+  ueberschneidung?: true;
 }
 
 /**
@@ -256,10 +304,22 @@ export function judgeProof(o: {
     if (by) fremd.push({ offer: x, by });
     else neu.push(x);
   }
-  if (neu.length > 0)
-    return o.relevant
-      ? { ergebnis: "anhaengen", neu, fremd }
-      : { ergebnis: "ohne-ertrag", grund: "kein Kleinkindbezug im Text", neu: [], fremd };
+  if (neu.length > 0 && !o.relevant)
+    return { ergebnis: "ohne-ertrag", grund: "kein Kleinkindbezug im Text", neu: [], fremd };
+  // Nachtrag 6, B: eine Überschneidung hält die ganze Seite zurück, denn ein Anhang brächte alle ihre Angebote mit
+  for (const x of neu) {
+    const by = overlapOf(x, o.own, o.today);
+    const pair = by && containedPair(x, by, o.today);
+    if (by && pair)
+      return {
+        ergebnis: "deckungsgleich",
+        grund: `Überschneidung: „${clean(x.title, 80)}“ ${windowText(pair[0])} neben „${clean(by.title, 80)}“ ${windowText(pair[1])}, zweite Fassung? Von Hand prüfen`,
+        neu,
+        fremd,
+        ueberschneidung: true,
+      };
+  }
+  if (neu.length > 0) return { ergebnis: "anhaengen", neu, fremd };
   return { ergebnis: "fremder-anbieter", grund: `abgedeckt bei ${fremd[0]?.by.providerId}`, neu: [], fremd };
 }
 
@@ -392,6 +452,8 @@ export interface ReportCandidate {
   hinweise: readonly string[];
   /** zweiter Beweis nach `ohne-ertrag` (Nachtrag 4, Schritt E) */
   zweiterVersuch?: { ergebnis: PflegeErgebnis; grund?: string };
+  /** `deckungsgleich` wegen einer Überschneidung (Nachtrag 6, B): steht unter „Nur berichtet“ */
+  ueberschneidung?: true;
 }
 
 export interface ReportRow {
@@ -443,7 +505,7 @@ export function pflegeReport(r: {
   const done = r.angehaengt && new Set(r.angehaengt.map((a) => `${a.anbieter} ${a.url}`));
   const append = done ? proven.filter(({ row, k }) => done.has(`${row.id} ${k.url}`)) : proven;
   const notAppended = done ? proven.filter(({ row, k }) => !done.has(`${row.id} ${k.url}`)) : [];
-  const reported = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && row.nurBericht);
+  const reported = all.filter(({ row, k }) => k.ueberschneidung || (k.ergebnis === "anhaengen" && row.nurBericht));
   const count = (e: ReportErgebnis) => all.filter(({ k }) => k.ergebnis === e).length;
   const sum = (f: (row: ReportRow) => number) => r.rows.reduce((n, x) => n + f(x), 0);
   const ergebnisse: ReportErgebnis[] = [
@@ -489,7 +551,10 @@ export function pflegeReport(r: {
           "",
           `## Nur berichtet (${reported.length})`,
           "",
-          ...reported.map(({ row, k }) => `- ${row.id}: ${k.url} – ${row.nurBericht}${first(k)}`),
+          ...reported.map(
+            ({ row, k }) =>
+              `- ${row.id}: ${k.url} – ${clean((k.ueberschneidung ? k.grund : row.nurBericht) ?? "", 300)}${first(k)}`,
+          ),
         ]
       : []),
     "",
@@ -590,6 +655,56 @@ interface AppendedPage {
 }
 
 const PFLEGE_SUBJECT = /^data: Programmseite für (\S+) \((\d+)\)$/;
+/** Zustands-Commit der Pflege: nach dem Lauf (`pflegeStateMessage`) oder nach rotem Budget (`budgetStateMessage`) */
+const STATE_SUBJECT = /^data: Pflege \d{4}-\d{2}-\d{2} \(/;
+
+/** Seite, die die Pflege nicht anhängt, sondern einem Menschen nennt (Nachtrag 6, Review Major 2) */
+export interface Berichtet {
+  anbieter: string;
+  url: string;
+  grund: string;
+}
+
+/**
+ * Berichtete Seiten eines Laufs: Kandidaten mit Überschneidung (B) und Kandidaten mit `anhaengen` bei Anbietern, die
+ * nur berichtet werden (Orts-`hint`, Hinweis an einer Terminseite, G).
+ */
+export function berichteteSeiten(rows: readonly ReportRow[]): Berichtet[] {
+  return rows.flatMap((row) =>
+    row.kandidaten.flatMap((k): Berichtet[] => {
+      if (k.ueberschneidung) return [{ anbieter: row.id, url: k.url, grund: k.grund ?? "Überschneidung" }];
+      if (k.ergebnis === "anhaengen" && row.nurBericht)
+        return [{ anbieter: row.id, url: k.url, grund: row.nurBericht }];
+      return [];
+    }),
+  );
+}
+
+const BERICHTET_LINE = /^Berichtet: (\S+) (\S+) – (.+)$/;
+const oneToken = (t: string) => clean(t, 300).replace(/\s/g, "");
+
+/** Je Seite eine Zeile `Berichtet: <anbieter> <url> – <grund>`; fremder Text einzeilig, gekürzt, `@` entschärft */
+export const berichtetLines = (seiten: readonly Berichtet[]): string[] =>
+  seiten.map((b) => `Berichtet: ${oneToken(b.anbieter)} ${oneToken(b.url)} – ${clean(b.grund, 300)}`);
+
+/** Die `Berichtet:`-Zeilen eines Commit-Texts (Gegenstück zu `berichtetLines`) */
+export function parseBerichtet(text: string): Berichtet[] {
+  return text.split("\n").flatMap((l) => {
+    const m = BERICHTET_LINE.exec(l);
+    return m?.[1] && m[2] && m[3] ? [{ anbieter: m[1], url: m[2], grund: m[3] }] : [];
+  });
+}
+
+/** Text des Zustands-Commits eines Live-Laufs, mit den berichteten Seiten für das Issue */
+export function pflegeStateMessage(date: string, appended: number, berichtet: readonly Berichtet[]): string {
+  const extra = berichtet.length > 0 ? `, ${berichtet.length} nur berichtet` : "";
+  return [
+    `data: Pflege ${date} (${appended} Seiten angehängt${extra})`,
+    "",
+    ...(berichtet.length > 0 ? [...berichtetLines(berichtet), ""] : []),
+    "Plan 0049, E5 (pnpm pipeline pflege)",
+  ].join("\n");
+}
 const pageLine = (g: Programm) => `${g.url} (${g.kind}${g.render === "browser" ? ", Browser" : ""})`;
 
 /**
@@ -626,6 +741,9 @@ export function pflegeIssue(
   o: { repoUrl: string; date: string },
 ): { title: string; body: string } | undefined {
   let pages = 0;
+  const berichtet = commits.flatMap((c) =>
+    STATE_SUBJECT.test(c.message.split("\n")[0] ?? "") ? parseBerichtet(c.message) : [],
+  );
   const lines = commits.flatMap((c) => {
     const [subject = "", ...rest] = c.message.split("\n");
     const m = PFLEGE_SUBJECT.exec(subject);
@@ -641,13 +759,22 @@ export function pflegeIssue(
     }
     return out.length > 0 ? [...out, ...ersatz] : [];
   });
-  if (pages === 0) return undefined;
+  if (pages === 0 && berichtet.length === 0) return undefined;
+  const extra = berichtet.length > 0 ? `, ${berichtet.length} nur berichtet` : "";
   return {
-    title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
+    title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt${extra}`,
     body: [
       `Die Pflege bekannter Anbieter (Plan 0049) hat ${pages} ${pages === 1 ? "Programmseite" : "Programmseiten"} an den Katalog angehängt; die nächste Nacht extrahiert sie:`,
       "",
-      ...lines,
+      ...(lines.length > 0 ? lines : ["keine"]),
+      ...(berichtet.length > 0
+        ? [
+            "",
+            `Nur berichtet (von Hand prüfen; anhängen per Skill \`babyevents-nuernberg\` oder \`abgelehnt\` setzen, Plan 0049, Nachtrag 6):`,
+            "",
+            ...berichtet.map((b) => `- ${b.anbieter}: ${b.url} – ${b.grund}`),
+          ]
+        : []),
       "",
       "Falsch angehängt? `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
         '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`, ' +

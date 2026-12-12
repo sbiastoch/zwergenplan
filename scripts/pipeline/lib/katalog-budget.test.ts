@@ -74,4 +74,11 @@ describe("budgetStateMessage (Arch-Review S2, Minor 3)", () => {
     });
     expect(zwei.split("\n")[0]).toBe("data: Pflege 2026-10-06 (Build rot, 2 Seiten verworfen)");
   });
+
+  it("übernimmt die Berichtet-Zeilen des verworfenen Zustands-Commits (Nachtrag 6, Review Major 2)", () => {
+    const line = "Berichtet: a https://x.example/k – Überschneidung: „K“ Di 10:00–12:00";
+    const m = budgetStateMessage("2026-10-06", { ergebnis: "budget", grund: "g", seiten: [] }, [line]);
+    expect(m.split("\n")).toContain(line);
+    expect(m).toMatch(/Plan 0049, E3 \(pnpm pipeline katalog-budget\)$/);
+  });
 });

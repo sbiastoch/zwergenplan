@@ -12,7 +12,7 @@ import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
 import { AngehaengtFile } from "../lib/katalog-budget.ts";
-import { AnhaengenFile, PFLEGE_WIEDERHOLEN, PflegeLauf } from "../lib/pflege.ts";
+import { AnhaengenFile, berichteteSeiten, PFLEGE_WIEDERHOLEN, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
@@ -385,8 +385,12 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(run.report).toMatch(/## Nur berichtet \(1\)/);
   });
 
-  it("Hinweis einer Terminseite: würde anhängen, mit Vermerk für die Abnahme je Seite", async () => {
-    const { run } = await pflege({ pages: PAGES, catalog: withProgramme([], "nur Kurse mit Baby") });
+  it("Hinweis einer Terminseite im Modus anhaengen: würde anhängen, mit Vermerk für die Abnahme je Seite", async () => {
+    const { run } = await pflege({
+      pages: PAGES,
+      catalog: withProgramme([], "nur Kurse mit Baby"),
+      termineHints: "anhaengen",
+    });
     expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
     expect(run.rows[0]?.kandidaten[0]?.hinweise).toEqual([
       "Hinweise der Terminseiten gelten hier nicht: „nur Kurse mit Baby“",
@@ -751,11 +755,20 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
 
   it("N4 im Modus bericht (Schritt G): Anbieter mit Hinweis an einer Terminseite nur berichtet", async () => {
     const catalog = withProgramme([], "nur Kurse mit Baby");
-    const append = await pflege({ pages: PAGES, catalog });
+    const append = await pflege({ pages: PAGES, catalog, termineHints: "anhaengen" });
     expect(append.run.append.map((a) => a.page.url)).toEqual([URL_C]);
     const report = await pflege({ pages: PAGES, catalog, termineHints: "bericht" });
     expect(report.run.append).toEqual([]);
     expect(report.run.rows[0]?.nurBericht).toBe("Hinweis an einer Terminseite: Seite von Hand prüfen");
+  });
+
+  it("Standard TERMINE_HINTS: Anbieter mit Hinweis an einer Terminseite nur berichtet, als berichtete Seite (Nachtrag 6, G)", async () => {
+    const { run } = await pflege({ pages: PAGES, catalog: withProgramme([], "nur Kurse mit Baby") });
+    expect(run.append).toEqual([]);
+    expect(berichteteSeiten(run.rows)).toEqual([
+      { anbieter: P, url: URL_C, grund: "Hinweis an einer Terminseite: Seite von Hand prüfen" },
+    ]);
+    expect(run.report).toMatch(/## Nur berichtet \(1\)/);
   });
 });
 
@@ -850,5 +863,65 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     const wet = await pflege({ pages, catalog: list, participants: [k1.id, k2.id], raws: {}, live });
     expect(ergebnisse(wet.run)).toEqual(expected);
     expect(subjects()).toEqual([`data: Programmseite für ${k1.id} (1)`, "start"]);
+  });
+});
+
+describe("Nachtrag 6, B im Pflegelauf (Plan 0049)", () => {
+  // wie die Lutherkirche: Krabbeltreff Mi 10:00–11:30 im Bestand (URL_A), die neue Seite nennt Mi 9:30–12:00
+  const URL_K = `${HOME}/gruppen-und-kreise`;
+  const URL_K2 = `${URL_K}/kinder`;
+  const pages = {
+    [HOME]: html(`<a href="${URL_A}">Programm</a> <a href="${URL_K}">Gruppen und Kreise</a>`),
+    [URL_A]: KRABBEL,
+    [URL_K]: html(
+      `<h1>Gruppen und Kreise</h1><p>Krabbeltreff am Mittwoch für Babys 9:30 bis 12 Uhr: 07.10., 14.10., 21.10., 28.10.</p><a href="${URL_K2}">Kinder</a>`,
+    ),
+    [URL_K2]: html(
+      "<h1>Kinder</h1><p>Unser Krabbeltreff am Mittwoch für Babys, 9:30 bis 12 Uhr: 07.10., 14.10., 21.10., 28.10., 04.11.</p>",
+    ),
+  };
+  /** Krabbeltreff Mi 9:30–12:00 von der Seite der Eingabe, sonst wie der Fake-Extraktor */
+  const krabbel: (fake: Extractor) => Extractor = (fake) => async (input, signal) => {
+    if (!input.text.includes("Krabbeltreff am Mittwoch")) return fake(input, signal);
+    const src = input.allowedUrls[0] ?? URL_K;
+    const ev = event({
+      title: "Krabbeltreff am Mittwoch",
+      url: src,
+      sourceUrl: src,
+      schedule: {
+        kind: "weekly",
+        weekdays: ["WE"],
+        start: "09:30",
+        end: "12:00",
+        from: "2026-10-07",
+        until: "2026-11-25",
+        skipHolidays: false,
+      },
+    });
+    return { outcome: { kind: "ok", events: [ev], model: "haiku" }, calls: [call] };
+  };
+
+  it("Überschneidung: nur berichtet, nicht in wuerde-anhaengen.json, Zustand deckungsgleich; die Unterseite auch (Nachtrag 6, B)", async () => {
+    const { run, runDir } = await pflege({ pages, extract: krabbel });
+    expect(run.append).toEqual([]);
+    const k = run.rows[0]?.kandidaten ?? [];
+    expect(k.map((c) => [c.url, c.ergebnis, c.ueberschneidung])).toEqual([
+      // Reihenfolge nach künftigen Terminen: die Unterseite nennt einen mehr
+      [URL_K2, "deckungsgleich", true],
+      [URL_K, "deckungsgleich", true],
+    ]);
+    expect(k[0]?.grund).toMatch(
+      /^Überschneidung: „Krabbeltreff am Mittwoch“ Mi 09:30–12:00 neben „Offener Krabbeltreff“ Mi 10:00–11:30/,
+    );
+    expect(berichteteSeiten(run.rows).map((b) => b.url)).toEqual([URL_K2, URL_K]);
+    expect(run.report).toMatch(/## Würde anhängen \(0\)/);
+    expect(run.report).toMatch(/## Nur berichtet \(2\)/);
+    expect(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8"))).toEqual([]);
+    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
+    expect(lauf.anbieter[0]?.kandidaten.map((c) => c.grund?.slice(0, 15))).toEqual([
+      "Überschneidung:",
+      "Überschneidung:",
+    ]);
+    expect(run.states.nuernberg?.seiten.map((x) => x.ergebnis)).toEqual(["deckungsgleich", "deckungsgleich"]);
   });
 });

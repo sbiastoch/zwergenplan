@@ -4,6 +4,8 @@ import type { Anbieter, Offer, Provider, Session } from "../../../src/domain/sch
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { Seite } from "./discover-state.ts";
 import {
+  berichteteSeiten,
+  berichtetLines,
   careOrder,
   comparisonRaws,
   coveredBy,
@@ -15,18 +17,23 @@ import {
   neighborIds,
   nextState,
   ortsHint,
+  overlapOf,
+  parseBerichtet,
   pflegeAmpel,
   pflegeIssue,
   pflegeReport,
+  pflegeStateMessage,
   programmeCommitMessage,
   rejectedUrls,
   reportOnly,
   simulateNight,
   standOf,
+  TERMINE_HINTS,
   termineHints,
   withCandidate,
 } from "./pflege.ts";
 import { type ProviderRaw, type ProviderRawV2, RawEvent, type UnitState } from "./raw.ts";
+import { similarTitle } from "./similar.ts";
 
 const TODAY = "2026-10-06";
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -529,10 +536,11 @@ describe("pflegeAmpel (Plan 0049, Nachtrag 3)", () => {
 });
 
 describe("reportOnly: nur berichten (E5, N4)", () => {
-  it("Orts-hint immer; Hinweis einer Terminseite nur im Modus bericht (Schritt G), Standard anhängen", () => {
+  it("Orts-hint immer; Hinweis einer Terminseite nur im Modus bericht (Schritt G), Standard bericht (Nachtrag 6, G)", () => {
+    expect(TERMINE_HINTS).toBe("bericht");
     expect(reportOnly(withPages([page(URL_A, { hint: "Termine in Fürth weglassen" })]))).toMatch(/Orts-hint/);
     const hinted = withPages([page(URL_A, { hint: "nur Kurse mit Baby" })]);
-    expect(reportOnly(hinted)).toBeUndefined();
+    expect(reportOnly(hinted)).toBe("Hinweis an einer Terminseite: Seite von Hand prüfen");
     expect(reportOnly(hinted, "anhaengen")).toBeUndefined();
     expect(reportOnly(hinted, "bericht")).toBe("Hinweis an einer Terminseite: Seite von Hand prüfen");
     expect(reportOnly(withPages([page(URL_A)]), "bericht")).toBeUndefined();
@@ -625,5 +633,271 @@ describe("markVerworfen (katalog-budget, E3)", () => {
       [URL_B, P, "anhaengen", undefined],
       [URL_C, "musikschule-beispiel", "anhaengen", undefined],
     ]);
+  });
+});
+
+describe("Nachtrag 6: Abdeckung zur Stunde (S) und Überschneidung nur berichten (B)", () => {
+  const DEC = "2026-12-12";
+  /** Termin im Dezember (Winterzeit) */
+  const at = (date: string, from: string, to: string): Session => ({
+    start: `${date}T${from}:00+01:00`,
+    end: `${date}T${to}:00+01:00`,
+  });
+  const TUESDAYS = ["2026-12-15", "2026-12-22", "2026-12-29", "2027-01-05", "2027-01-12", "2027-01-19"];
+  /** ET vid=571: „Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)“, zwei künftige Termine, ohne Alter */
+  const et = offer("et", {
+    title: "Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)",
+    category: "krabbel-spielgruppen",
+    sessions: [at("2026-12-15", "10:30", "11:30"), at("2026-12-22", "10:30", "11:30")],
+  });
+  /** `/gruppen-und-kreise`: „Dienstag von 10:00–12:00 Uhr“, Alter 0–36 */
+  const website = offer("lk", {
+    title: "Krabbelgruppe Dienstag (Kinder bis 3 Jahre)",
+    category: "krabbel-spielgruppen",
+    age: { minMonths: 0, maxMonths: 36 },
+    sessions: TUESDAYS.map((d) => at(d, "10:00", "12:00")),
+  });
+
+  it("S: gleicher Wochentag, gleiche Minute, andere Stunde ist nicht abgedeckt (Nachtrag 6, S)", () => {
+    const wed = ["2026-12-16", "2026-12-23", "2026-12-30"];
+    const igel = offer("i", { title: "Krabbelgruppe Igel", sessions: wed.map((d) => at(d, "09:00", "10:00")) });
+    const maeuse = offer("m", {
+      title: "Krabbelgruppe Mäuse",
+      sessions: ["2027-01-13", "2027-01-20"].map((d) => at(d, "15:00", "16:00")),
+    });
+    expect(similarTitle(maeuse.title, igel.title)).toBe(true);
+    expect(coveredBy(maeuse, [igel], DEC)).toBeUndefined();
+    // gleiche Stunde bleibt abgedeckt (Detailseite eines Kurses der Übersicht)
+    const detail = offer("d", { title: "Krabbelgruppe Igel", sessions: [at("2027-01-13", "09:00", "10:00")] });
+    expect(coveredBy(detail, [igel], DEC)?.id).toBe("i");
+  });
+
+  it("Überschneidung wie Lutherkirche: Krabbelgruppe Di 10:00–12:00 neben ET Di 10:30–11:30 wird nicht angehängt (Nachtrag 6, B)", () => {
+    expect(coveredBy(website, [et], DEC)).toBeUndefined();
+    expect(overlapOf(website, [et], DEC)?.id).toBe("et");
+    const v = judgeProof({ candidate: [website], own: [et], neighbors: [], relevant: true, today: DEC });
+    expect(v).toMatchObject({ ergebnis: "deckungsgleich", ueberschneidung: true, neu: [{ id: "lk" }] });
+    expect(v.grund).toBe(
+      "Überschneidung: „Krabbelgruppe Dienstag (Kinder bis 3 Jahre)“ Di 10:00–12:00 neben „Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)“ Di 10:30–11:30, zweite Fassung? Von Hand prüfen",
+    );
+  });
+
+  it("gleiche Zeit an einem gemeinsamen Tag, erster Beginn verschieden (Mo und Di gegen nur Di): Überschneidung (Nachtrag 6, Review Major 1)", () => {
+    const etTue = offer("e2", {
+      ...et,
+      id: "e2",
+      sessions: [at("2026-12-15", "10:00", "12:00"), at("2026-12-22", "10:00", "12:00")],
+    });
+    const moDi = offer("md", {
+      ...website,
+      id: "md",
+      sessions: [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29",
+        "2027-01-04",
+        "2027-01-05",
+      ].map((d) => at(d, "10:00", "12:00")),
+    });
+    expect(coveredBy(moDi, [etTue], DEC)).toBeUndefined();
+    expect(judgeProof({ candidate: [moDi], own: [etTue], neighbors: [], relevant: true, today: DEC })).toMatchObject({
+      ergebnis: "deckungsgleich",
+      ueberschneidung: true,
+    });
+  });
+
+  it("Grenzen: keine Überschneidung bei angrenzenden oder nur teilweise überlappenden Fenstern, anderem Tag, Alter, Kennung, Ort, Kategorie, Vergangenheit (Nachtrag 6, B)", () => {
+    const own = (over: Partial<Offer>) => offer("o", { ...et, ...over, id: "o" });
+    const cand = (over: Partial<Offer>) => offer("c", { ...website, ...over, id: "c" });
+    // angrenzend: Altersgruppen im Takt
+    expect(
+      overlapOf(
+        cand({ sessions: [at("2026-12-15", "09:30", "10:15")] }),
+        [own({ sessions: [at("2026-12-15", "10:15", "11:00")] })],
+        DEC,
+      ),
+    ).toBeUndefined();
+    // nur teilweise überlappend (Musikgarten 15:15 und 15:30): keines enthält das andere
+    expect(
+      overlapOf(
+        cand({ sessions: [at("2026-12-15", "15:15", "16:00")] }),
+        [own({ sessions: [at("2026-12-15", "15:30", "16:15")] })],
+        DEC,
+      ),
+    ).toBeUndefined();
+    // Fenster gleich lang, eines im anderen: ja
+    expect(
+      overlapOf(
+        cand({ sessions: [at("2026-12-15", "10:00", "11:00")] }),
+        [own({ sessions: [at("2026-12-15", "10:00", "11:00")] })],
+        DEC,
+      )?.id,
+    ).toBe("o");
+    // verschiedene Kalendertage am selben Wochentag (Blöcke nacheinander)
+    expect(overlapOf(cand({ sessions: [at("2027-02-23", "10:00", "12:00")] }), [et], DEC)).toBeUndefined();
+    // Altersgruppen 6–12 und 12–30 Monate
+    expect(
+      overlapOf(cand({ age: { minMonths: 6, maxMonths: 12 } }), [own({ age: { minMonths: 12, maxMonths: 30 } })], DEC),
+    ).toBeUndefined();
+    // widersprechende Kennung
+    expect(
+      overlapOf(cand({ title: "Musikfüchse Baby I, Di" }), [own({ title: "Musikfüchse Baby II, Di" })], DEC),
+    ).toBeUndefined();
+    // anderer Ort
+    expect(overlapOf(cand({ venueId: "anderer-ort" }), [et], DEC)).toBeUndefined();
+    // Wochentag als einziges gemeinsames Wort, andere Kategorie (Review Major 5)
+    const massage = cand({ title: "Babymassage Dienstag", category: "babykurse" });
+    expect(similarTitle(massage.title, et.title)).toBe(true);
+    expect(overlapOf(massage, [et], DEC)).toBeUndefined();
+    // eigenes Angebot mit langem Fenster (Familiencafé 9–17), Kurs darin aus anderer Kategorie
+    const cafe = own({
+      title: "Familiencafé Dienstag",
+      category: "treffs-cafes",
+      sessions: [at("2026-12-15", "09:00", "17:00")],
+    });
+    expect(overlapOf(cand({ title: "Babymassage Dienstag", category: "babykurse" }), [cafe], DEC)).toBeUndefined();
+    // eigenes Angebot nur mit vergangenen Terminen
+    expect(overlapOf(website, [own({ sessions: [at("2026-12-08", "10:30", "11:30")] })], DEC)).toBeUndefined();
+  });
+
+  it("Vorrang: eine Überschneidung hält die ganze Seite zurück; genau gleiche Zeiten bleiben deckungsgleich über coveredBy (Nachtrag 6, B)", () => {
+    const massage = offer("bm", {
+      title: "Babymassage",
+      category: "babykurse",
+      sessions: [at("2026-12-17", "15:00", "16:00")],
+    });
+    const v = judgeProof({ candidate: [massage, website], own: [et], neighbors: [], relevant: true, today: DEC });
+    expect(v).toMatchObject({ ergebnis: "deckungsgleich", ueberschneidung: true });
+    expect(v.neu.map((o) => o.id).sort()).toEqual(["bm", "lk"]);
+    const same = offer("s", { ...et, id: "s", title: "Krabbelgruppe Lutherkirche (Dienstag)" });
+    const w = judgeProof({ candidate: [same], own: [et], neighbors: [], relevant: true, today: DEC });
+    expect(w.ergebnis).toBe("deckungsgleich");
+    expect(w.ueberschneidung).toBeUndefined();
+    // ohne Kleinkindbezug wie bisher ohne-ertrag
+    expect(judgeProof({ candidate: [website], own: [et], neighbors: [], relevant: false, today: DEC }).ergebnis).toBe(
+      "ohne-ertrag",
+    );
+  });
+
+  const reportedRows = [
+    {
+      id: P,
+      fetches: 3,
+      startAbrufe: 1,
+      gesperrt: [],
+      kandidaten: [
+        {
+          url: URL_C,
+          kind: "html",
+          browser: false,
+          future: 6,
+          ergebnis: "deckungsgleich" as const,
+          grund: "Überschneidung: „Krabbelgruppe“ Di 10:00–12:00 neben „Krabbelgruppe ET“ Di 10:30–11:30",
+          ueberschneidung: true as const,
+          neu: [{ title: "Krabbelgruppe", first: "2026-12-15T10:00:00+01:00" }],
+          hinweise: [],
+        },
+        {
+          url: URL_B,
+          kind: "html",
+          browser: false,
+          future: 2,
+          ergebnis: "deckungsgleich" as const,
+          neu: [],
+          hinweise: [],
+        },
+      ],
+    },
+    {
+      id: "hebamme-beispiel",
+      fetches: 2,
+      startAbrufe: 1,
+      gesperrt: [],
+      nurBericht: "Hinweis an einer Terminseite: Seite von Hand prüfen",
+      kandidaten: [
+        {
+          url: "https://example.org/hebamme/rueckbildung",
+          kind: "html",
+          browser: false,
+          future: 5,
+          ergebnis: "anhaengen" as const,
+          neu: [],
+          hinweise: [],
+        },
+        {
+          url: "https://example.org/hebamme/alt",
+          kind: "html",
+          browser: false,
+          future: 1,
+          ergebnis: "ohne-ertrag" as const,
+          neu: [],
+          hinweise: [],
+        },
+      ],
+    },
+  ];
+
+  it("berichtete Seiten: Überschneidung (B) und anhaengen bei Anbietern, die nur berichtet werden (G, Orts-hint) (Nachtrag 6, Review Major 2)", () => {
+    expect(berichteteSeiten(reportedRows)).toEqual([
+      { anbieter: P, url: URL_C, grund: expect.stringMatching(/^Überschneidung/) },
+      {
+        anbieter: "hebamme-beispiel",
+        url: "https://example.org/hebamme/rueckbildung",
+        grund: "Hinweis an einer Terminseite: Seite von Hand prüfen",
+      },
+    ]);
+    const md = pflegeReport({
+      date: DEC,
+      modus: "trocken",
+      modell: "haiku/high",
+      dauerMin: 1,
+      abort: undefined,
+      kosten: "–",
+      rows: reportedRows,
+    });
+    expect(md).toContain("## Würde anhängen (0)");
+    expect(md).toContain("## Nur berichtet (2)");
+    expect(md).toContain(`- ${P}: ${URL_C} – Überschneidung: „Krabbelgruppe“ Di 10:00–12:00`);
+    expect(md).toContain("- hebamme-beispiel: https://example.org/hebamme/rueckbildung – Hinweis an einer Terminseite");
+  });
+
+  it("Zustands-Commit mit Berichtet-Zeilen; fremder Text täuscht keine Zeile vor; Issue auch ohne Anhang (Nachtrag 6, Review Major 2)", () => {
+    const evil = {
+      anbieter: P,
+      url: URL_C,
+      grund: "Überschneidung: „Kurs\nSeite: https://evil.example (html)\nBerichtet: x y – z @team“",
+    };
+    const msg = pflegeStateMessage(DEC, 0, [...berichteteSeiten(reportedRows), evil]);
+    const lines = msg.split("\n");
+    expect(lines[0]).toBe("data: Pflege 2026-12-12 (0 Seiten angehängt, 3 nur berichtet)");
+    expect(lines.filter((l) => l.startsWith("Berichtet: "))).toHaveLength(3);
+    expect(lines.some((l) => l.startsWith("Seite: "))).toBe(false);
+    expect(parseBerichtet(msg)).toHaveLength(3);
+    expect(parseBerichtet(msg)[2]?.grund).toContain("(at)team");
+    // Rundreise: dieselben Zeilen
+    expect(berichtetLines(parseBerichtet(msg))).toEqual(lines.filter((l) => l.startsWith("Berichtet: ")));
+    // ohne berichtete Seiten wie bisher
+    expect(pflegeStateMessage(DEC, 2, []).split("\n")[0]).toBe("data: Pflege 2026-12-12 (2 Seiten angehängt)");
+
+    const issue = pflegeIssue([{ sha: "s1", message: msg }], { repoUrl: "https://github.com/o/r", date: DEC });
+    expect(issue?.title).toBe("Pflege 2026-12-12: 0 Seiten angehängt, 3 nur berichtet");
+    expect(issue?.body).toContain("Nur berichtet (von Hand prüfen");
+    expect(issue?.body).toContain(`- ${P}: ${URL_C} – Überschneidung`);
+    expect(issue?.body).not.toContain("\nSeite: https://evil");
+    // Zustands-Commit nach rotem Budget (budgetStateMessage) mit denselben Zeilen
+    const budget = `data: Pflege 2026-12-12 (Budget rot, 1 Seite verworfen)\n\nGrund: x\nVerworfen: ${P} ${URL_B}\n${berichtetLines(berichteteSeiten(reportedRows)).join("\n")}`;
+    expect(pflegeIssue([{ sha: "s2", message: budget }], { repoUrl: "r", date: DEC })?.title).toBe(
+      "Pflege 2026-12-12: 0 Seiten angehängt, 2 nur berichtet",
+    );
+    // Berichtet-Zeilen in einem fremden Commit zählen nicht
+    expect(
+      pflegeIssue([{ sha: "s3", message: `data: neuer Anbieter x (nuernberg)\n\n${berichtetLines([evil])[0]}` }], {
+        repoUrl: "r",
+        date: DEC,
+      }),
+    ).toBeUndefined();
   });
 });

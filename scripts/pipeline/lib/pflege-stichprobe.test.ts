@@ -124,6 +124,11 @@ const ortsHinweis = mk("orts-test", "orts.example", [
   page("https://orts.example/kurse", { hint: "nur Termine an der Hauptstraße" }),
   page("https://orts.example/treff"),
 ]);
+/** Hinweis an einer Terminseite: Seit Schritt G (Nachtrag 6) berichtet die Pflege nur, wiederfinden kann sie nichts */
+const terminHinweis = mk("hinweis-test", "hinweis.example", [
+  page("https://hinweis.example/kurse", { hint: "nur Kurse mit Baby; Rückbildung ist ohne Kind" }),
+  page("https://hinweis.example/treff"),
+]);
 const gedeckt = mk(
   "gedeckt-test",
   "gedeckt.example",
@@ -161,11 +166,22 @@ const druck = mk("druck-test", "druck.example", [
 ]);
 const course = event(druck.id, "https://druck.example/kurse", "Babymassage am Morgen");
 
-const catalog: Provider[] = [...providers, kinderhaus, einzeln, ortsHinweis, gedeckt, ausgelassen, mix, druck];
+const catalog: Provider[] = [
+  ...providers,
+  kinderhaus,
+  einzeln,
+  ortsHinweis,
+  terminHinweis,
+  gedeckt,
+  ausgelassen,
+  mix,
+  druck,
+];
 const raws: Record<string, ProviderRaw> = {
   [kinderhaus.id]: rawOf(kinderhaus),
   [einzeln.id]: rawOf(einzeln),
   [ortsHinweis.id]: rawOf(ortsHinweis),
+  [terminHinweis.id]: rawOf(terminHinweis),
   [gedeckt.id]: rawOf(gedeckt),
   [ausgelassen.id]: rawOf(ausgelassen),
   [mix.id]: rawOf(mix, {
@@ -203,6 +219,10 @@ describe("samplePool: erreichbare, nicht abgedeckte Seiten (Nachtrag 3, Schritt 
   it("ohne Orts-hint, ohne Anbieter mit weniger als zwei Terminseiten, ohne coveredBy und skipCrawl", () => {
     const ids = new Set(all.map((p) => p.anbieter));
     for (const p of [einzeln, ortsHinweis, gedeckt, ausgelassen]) expect(ids.has(p.id)).toBe(false);
+  });
+
+  it("ohne Anbieter, die die Pflege nur berichtet (reportOnly): auch Hinweis an einer Terminseite (Nachtrag 6, G; Review Major 3)", () => {
+    expect(new Set(all.map((p) => p.anbieter)).has(terminHinweis.id)).toBe(false);
   });
 
   it("Sammelkalender, Kontakt, blocked, request, Platzhalter, Fremdhost, url, Wurzel, dauerhaft fallen weg (M3)", () => {

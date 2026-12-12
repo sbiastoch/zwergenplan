@@ -195,7 +195,14 @@ import {
 } from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue } from "./lib/pflege.ts";
+import {
+  AnhaengenFile,
+  berichteteSeiten,
+  PflegeLauf,
+  pflegeAmpel,
+  pflegeIssue,
+  pflegeStateMessage,
+} from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -943,7 +950,8 @@ async function pflegeCmd() {
         commitRunState({
           git,
           root: ROOT,
-          message: `data: Pflege ${date} (${r.append.length} Seiten angehängt)\n\nPlan 0049, E5 (pnpm pipeline pflege)`,
+          // mit den berichteten Seiten fürs Issue (Plan 0049, Nachtrag 6)
+          message: pflegeStateMessage(date, r.append.length, berichteteSeiten(r.rows)),
           gate: discoverGates,
         });
       } catch (e) {
@@ -983,7 +991,7 @@ function katalogBudgetCmd() {
     },
     restate: (v) => restateVerworfen(join(ROOT, "data"), v),
     gate: discoverGates,
-    stateMessage: (v) => budgetStateMessage(today(), v),
+    stateMessage: (v, berichtet) => budgetStateMessage(today(), v, berichtet),
     nurMessen: values["nur-messen"],
     log: print,
   });
