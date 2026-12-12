@@ -74,7 +74,7 @@ Der Nutzer will vor allem, dass neue Angebote bekannter Anbieter zuverlässig au
 - **Plätze per Rezept:** Plan 0046, zurückgestellt.
 - **ID-Wechsel bei Umformulierung von Nacht zu Nacht** (103 in 12 Nächten, Plan 0047): E11 behandelt nur die Fälle, die bei einer Neuextraktion auftreten (kürzere oder längere Reihe, Formatwechsel). Andere Fälle werden nach S1 neu gemessen, dann folgt bei Bedarf ein eigener Plan.
 - **`checkedAt` je Event:** `checkedAt` wird je Einheit genauer (E6), mehr nicht.
-- **`Crawl-delay`:** später, wenn eine Website es verlangt.
+- **`Crawl-delay`:** später, wenn eine Website es verlangt. Seit 2026-12-12 Plan 0063 (`docs/plans/0063-crawl-delay.md`).
 
 ## Entscheidungen
 

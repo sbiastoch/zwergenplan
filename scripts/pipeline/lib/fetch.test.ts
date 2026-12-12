@@ -243,6 +243,17 @@ describe("renderFetchMarkdown", () => {
       renderFetchMarkdown({ date: "d", durationMs: 0, providers, adapters: {}, skipped: [], comparison: undefined }),
     ).toContain("kein Vorlauf");
   });
+
+  it("Abschnitt Crawl-delay nur mit Statistik, dann auch ohne Host (Plan 0063, Test 19)", () => {
+    const base = { date: "d", durationMs: 0, providers: {}, adapters: {}, skipped: [], comparison: undefined };
+    expect(renderFetchMarkdown(base)).not.toContain("## Crawl-delay");
+    expect(renderFetchMarkdown({ ...base, crawlDelay: [] })).toContain("## Crawl-delay\n\nkein Host mit Crawl-delay\n");
+    const md = renderFetchMarkdown({
+      ...base,
+      crawlDelay: [{ host: "zoff-harmonie.de", delayS: 60, requests: 9, waitedMs: 480_000, refused: [] }],
+    });
+    expect(md).toContain("| zoff-harmonie.de | 60 s | 9 | 8 Min. | 0 |");
+  });
 });
 
 describe("runLimited (Höflichkeit: 4 parallel, 2 je Host)", () => {

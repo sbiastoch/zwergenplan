@@ -527,7 +527,12 @@ export type CrawlFetch =
       gesperrt?: boolean;
       /** nicht abgerufen (robots.txt sperrt oder ist unerreichbar, Vorprüfung): zählt nicht (Nachtrag 4, A) */
       ohneAbruf?: true;
+      /** wegen `Crawl-delay` nicht abgerufen, der Wert in Sekunden (Plan 0063, E4) */
+      crawlDelayS?: number;
     };
+
+/** Höchster `Crawl-delay`, bei dem der Seitenfinder einen Host noch erkundet (Plan 0063, E4, N1) */
+export const SEITENFINDER_MAX_DELAY_S = 10;
 
 /** Abrufe, die ein Ergebnis zählt: 0 ohne Abruf, sonst mindestens 1 (Nachtrag 4, A) */
 export const costOf = (r: CrawlFetch): number => (!r.ok && r.ohneAbruf ? 0 : Math.max(1, r.cost));
@@ -553,6 +558,8 @@ export interface CrawlResult {
   startFetches: number;
   /** abgerufene Seiten, die robots.txt sperrt */
   gesperrt: string[];
+  /** wegen `Crawl-delay` nicht abgerufene Seiten als „<URL> (60 s)“; fehlt ohne solche (Plan 0063, E6) */
+  crawlDelay?: string[];
 }
 
 interface Queued {
@@ -622,9 +629,16 @@ export async function exploreSite(
   const visited = new Set<string>();
   const pages: CrawlPage[] = [];
   const gesperrt: string[] = [];
+  const crawlDelay: string[] = [];
   let fetches = 0;
   let startFetches = 0;
-  const done = (): CrawlResult => ({ pages, fetches, startFetches, gesperrt });
+  const done = (): CrawlResult => ({
+    pages,
+    fetches,
+    startFetches,
+    gesperrt,
+    ...(crawlDelay.length > 0 ? { crawlDelay } : {}),
+  });
   const visit = async (q: Queued, contact: boolean) => {
     const key = normalizeUrl(q.url);
     if (!key || visited.has(key)) return undefined;
@@ -644,6 +658,7 @@ export async function exploreSite(
     });
     if (!result.ok) {
       if (result.gesperrt) gesperrt.push(q.url);
+      if (result.crawlDelayS !== undefined) crawlDelay.push(`${q.url} (${result.crawlDelayS} s)`);
       return undefined;
     }
     if (result.finalUrl !== q.url) {

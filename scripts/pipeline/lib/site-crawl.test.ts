@@ -240,6 +240,21 @@ function site(pages: Record<string, string>) {
 const html = (body: string) => `<html><body>${body}</body></html>`;
 
 describe("exploreSite (Breitensuche)", () => {
+  it("wegen Crawl-delay nicht abgerufen: in crawlDelay, nicht in gesperrt, kostet nichts (Plan 0063, Test 16)", async () => {
+    const p = anbieter("s", "https://s.de/kurse", []);
+    const r = await exploreSite(crawlScope(p, [p]), async (url) => ({
+      ok: false,
+      url,
+      reason: "robots.txt: Crawl-delay 60 s über der Grenze 10 s",
+      cost: 0,
+      ohneAbruf: true,
+      crawlDelayS: 60,
+    }));
+    expect(r.crawlDelay).toEqual(["https://s.de/kurse (60 s)", "https://s.de/ (60 s)"]);
+    expect(r.gesperrt).toEqual([]);
+    expect(r.fetches + r.startFetches).toBe(0);
+  });
+
   it("Tiefe 2, Wörter vor Alphabet, nicht weiter als Tiefe 2", async () => {
     const p = anbieter("s", "https://s.de/", []);
     const s = site({

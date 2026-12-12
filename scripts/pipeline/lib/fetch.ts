@@ -7,6 +7,7 @@ import { extractPage } from "./html-extract.ts";
 import { parseIcal } from "./ical.ts";
 import { ICAL_HEADING, inputHash, normalizeWhitespace, orderFreeHash } from "./normalize.ts";
 import type { FailureClass } from "./raw.ts";
+import { type CrawlDelayStat, renderCrawlDelay } from "./robots.ts";
 import type { PageTask } from "./select.ts";
 
 /** Eingabe-Obergrenze je Anbieter (E3): darüber `fehler`, nie gekürzt. */
@@ -222,6 +223,8 @@ export function renderFetchMarkdown(input: {
   adapters: Readonly<Record<string, AdapterOutcome>>;
   skipped: ReadonlyArray<{ id: string; reason: string }>;
   comparison: Comparison | undefined;
+  /** Statistik des Taktgebers (`crawlDelayStats`); ohne Angabe kein Abschnitt (Plan 0063, E6) */
+  crawlDelay?: readonly CrawlDelayStat[];
 }): string {
   const entries = Object.entries(input.providers);
   const count = (s: ProviderFetch["status"]) => entries.filter(([, e]) => e.status === s).length;
@@ -285,6 +288,7 @@ export function renderFetchMarkdown(input: {
     out.push("", "## Anbieter mit Fehler", "");
     for (const [id, e] of failed) out.push(`- ${id} (${e.art ?? "?"}): ${e.reason ?? ""}`);
   }
+  if (input.crawlDelay) out.push("", renderCrawlDelay(input.crawlDelay).trimEnd());
   return `${out.join("\n")}\n`;
 }
 

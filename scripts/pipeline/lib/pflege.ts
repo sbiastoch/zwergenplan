@@ -470,6 +470,8 @@ export interface ReportRow {
   /** Abrufe der Startseiten aus dem Katalog, die nicht zählen (Nachtrag 3, N3 a) */
   startAbrufe: number;
   gesperrt: readonly string[];
+  /** wegen `Crawl-delay` nicht abgerufen, „<URL> (60 s)“ (Plan 0063, E6) */
+  crawlDelay?: readonly string[];
   kandidaten: readonly ReportCandidate[];
   /** Seiten, die seit zwei Tagen dauerhaft scheitern (Ersatz gesucht) */
   ersatzFuer?: readonly string[];
@@ -574,6 +576,7 @@ export function pflegeReport(r: {
     if (row.nurBericht) lines.push(`- nur berichtet: ${row.nurBericht}`);
     for (const u of row.ersatzFuer ?? []) lines.push(`- Ersatz für ${u} gesucht (dauerhaft seit zwei Tagen)`);
     for (const u of row.gesperrt) lines.push(`- robots.txt gesperrt: ${u}`);
+    for (const u of row.crawlDelay ?? []) lines.push(`- Crawl-delay, nicht abgerufen: ${u}`);
     for (const h of row.hinweise ?? []) lines.push(`- ${clean(h, 300)}`);
     for (const k of row.kandidaten) {
       const notes = [
@@ -623,6 +626,8 @@ export const PflegeLauf = z.object({
       fetches: z.number(),
       startAbrufe: z.number(),
       gesperrt: z.array(z.string()),
+      /** optional: `pflege-ziel1` liest auch Läufe von vor Plan 0063 (Review, Minor 3) */
+      crawlDelay: z.array(z.string()).optional(),
       fehler: z.string().optional(),
       kandidaten: z.array(
         z.object({

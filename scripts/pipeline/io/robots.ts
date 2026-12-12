@@ -5,7 +5,8 @@
 import { type RobotsState, robotsAllows, robotsFromResponse } from "../lib/robots.ts";
 
 type RobotsVerdict =
-  | { ok: true }
+  /** `crawlDelayMs`: Abstand aus der gewählten Gruppe (Plan 0063, E1) */
+  | { ok: true; crawlDelayMs?: number }
   /** `gesperrt`: robots.txt verbietet den Pfad; `voruebergehend`: robots.txt nicht erreichbar */
   | { ok: false; reason: string; klasse: "gesperrt" | "voruebergehend" };
 
@@ -49,7 +50,7 @@ export function robotsCache(): RobotsCache {
       if (s.kind === "unerreichbar") return { ok: false, reason: s.reason, klasse: "voruebergehend" };
       const path = `${u.pathname}${u.search}`;
       return robotsAllows(s.rules, path)
-        ? { ok: true }
+        ? { ok: true, ...(s.rules.crawlDelayMs === undefined ? {} : { crawlDelayMs: s.rules.crawlDelayMs }) }
         : { ok: false, reason: `robots.txt sperrt ${path}`, klasse: "gesperrt" };
     },
   };

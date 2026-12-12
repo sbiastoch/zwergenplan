@@ -40,7 +40,7 @@ import {
   writeResting,
 } from "./files.ts";
 import { loadFreeDays } from "./holidays.ts";
-import type { Abruf } from "./http.ts";
+import { type Abruf, crawlDelayStats } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
 import { refreshProvider } from "./refresh.ts";
 
@@ -123,6 +123,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       adapters: fetched.adapters,
       skipped: plan.skipped,
       comparison: undefined,
+      // Statistik des Taktgebers nach dem Abruf (Plan 0063, E6)
+      crawlDelay: crawlDelayStats(),
     }),
   );
 

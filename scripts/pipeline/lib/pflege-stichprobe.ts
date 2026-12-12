@@ -222,7 +222,9 @@ export function recognizable<T extends { url: string }>(
   return gezogen.map((g, i) => {
     const r = results[i];
     const paging = pagingOrForm(g.url) ?? (r?.ok ? pagingOrForm(r.finalUrl) : undefined);
-    return { ...g, erkennbar: !paging && (!r?.ok || toddlerRef(r.page)) };
+    // wegen Crawl-delay nicht abgerufen: Der Seitenfinder sieht die Seite nie (Plan 0063, Test 18)
+    const delayed = r?.ok === false && r.crawlDelayS !== undefined;
+    return { ...g, erkennbar: !paging && !delayed && (!r?.ok || toddlerRef(r.page)) };
   });
 }
 

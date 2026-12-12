@@ -51,7 +51,11 @@ const call = (id: string): CallRecord => ({
 
 /** Fehlerklasse wie im echten Abruf (Plan 0048, E8): 404/410 dauerhaft, robots.txt gesperrt, sonst vorübergehend */
 const klasseOf = (reason: string) =>
-  /HTTP 404|HTTP 410/.test(reason) ? "dauerhaft" : /robots\.txt sperrt/.test(reason) ? "gesperrt" : "voruebergehend";
+  /HTTP 404|HTTP 410/.test(reason)
+    ? "dauerhaft"
+    : /robots\.txt sperrt|über der Obergrenze/.test(reason)
+      ? "gesperrt"
+      : "voruebergehend";
 
 /**
  * Abruf ohne Netz: Seiten aus `fail` scheitern mit diesem Grund, die übrigen liefern Text mit Babybezug. Status, Grund
@@ -263,6 +267,26 @@ describe("proveEntry: Ertrag je Seite und Gründe", () => {
     expect(p.kind).toBe("ja");
     if (p.kind !== "ja") return;
     expect(p.ohne).toEqual([{ url: K1, grund: `nicht abrufbar: ${K1}: robots.txt sperrt /kurse` }]);
+  });
+
+  it("Crawl-delay: erschöpfte Wartezeit ist technisch, die Obergrenze nicht (Plan 0063, E3; Review, M3)", async () => {
+    const waited = await proveEntry(
+      entry,
+      ctx({
+        fetchInputs: fetchWith({ [K1]: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft" }),
+        extractor: extractor(() => false),
+      }),
+    );
+    expect(waited).toMatchObject({ kind: "nein", technisch: true });
+    const far = await proveEntry(
+      entry,
+      ctx({
+        fetchInputs: fetchWith({ [K1]: "robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s" }),
+        extractor: extractor(() => false),
+      }),
+    );
+    expect(far.kind).toBe("nein");
+    expect(far).not.toHaveProperty("technisch");
   });
 
   it("Seite gesperrt, die andere ohne Ertrag: nicht technisch (K1)", async () => {

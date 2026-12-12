@@ -19,6 +19,7 @@ import {
   nextState,
   ortsHint,
   overlapOf,
+  PflegeLauf,
   parseBerichtet,
   pflegeAmpel,
   pflegeIssue,
@@ -499,6 +500,7 @@ describe("pflegeReport (E5)", () => {
           fetches: 3,
           startAbrufe: 1,
           gesperrt: ["https://example.org/x"],
+          crawlDelay: ["https://langsam.example.org/ (60 s)"],
           kandidaten: [],
         },
       ],
@@ -512,6 +514,23 @@ describe("pflegeReport (E5)", () => {
     // fremder Text einzeilig und ohne Erwähnung
     expect(md).toContain("Babymassage (at)team am Freitag");
     expect(md).toContain("robots.txt gesperrt: https://example.org/x");
+    expect(md).toContain("- Crawl-delay, nicht abgerufen: https://langsam.example.org/ (60 s)");
+  });
+});
+
+describe("PflegeLauf: crawlDelay (Plan 0063, E6; Review, Minor 3)", () => {
+  const lauf = (anbieter: Record<string, unknown>) => ({
+    datum: "2026-12-16",
+    modell: "m",
+    dauerMin: 1,
+    kosten: { aufrufe: 0, usd: 0 },
+    anbieter: [{ id: "a", fetches: 0, startAbrufe: 0, gesperrt: [], kandidaten: [], seiten: [], ...anbieter }],
+  });
+  it("optional: alte Läufe ohne das Feld parsen, neue mit", () => {
+    expect(PflegeLauf.safeParse(lauf({})).success).toBe(true);
+    expect(PflegeLauf.parse(lauf({ crawlDelay: ["https://x.de/ (60 s)"] })).anbieter[0]?.crawlDelay).toEqual([
+      "https://x.de/ (60 s)",
+    ]);
   });
 });
 

@@ -1,6 +1,6 @@
 # Plan 0063 – Crawl-delay aus robots.txt einhalten
 
-Status: Review eingearbeitet
+Status: in Umsetzung (Schritte 1–5 umgesetzt auf dem Branch, `pnpm verify` grün; offen: `/arch-review`, Abnahme, live)
 Datum: 2026-12-12
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 1 (ein Abruf, robots.txt für jeden Seitenabruf). Dieser Plan ergänzt Punkt 1 um `Crawl-delay` (Nachtrag zum ADR, E7).
@@ -244,6 +244,18 @@ Plan 0049 wird hier nicht geändert. Wer ihn fortschreibt, sollte Folgendes wiss
 - **Body im Platz lesen** verlängert den Platz um die Übertragungszeit, bei großen PDFs um Sekunden. Das ist nur eine Folge der strengen Lesart, kein Fehler.
 - **Zeitlimit umgebaut.** Ein Fehler hier träfe jeden Abruf. Gegenmittel: Tests 9, 10 und 13, und `fetch` über den ganzen Katalog vor dem Live-Gang (Abnahme).
 - **Abstand über Läufe** fehlt (Nicht-Ziel). Ein `pnpm pipeline extract` von Hand direkt nach dem Nachtlauf hält den Abstand zum Nachtlauf nicht ein, nur innerhalb des eigenen Prozesses.
+
+## Umsetzung (2026-12-12)
+
+Schritte 1–5 umgesetzt, test-first, `pnpm verify` nach jedem Schritt grün. `node scripts/e2e-select.ts` nach der Änderung an `io/browser.ts`: keine Spec betroffen. Abweichungen vom Text oben:
+- **Neue Datei für Tests:** `scripts/pipeline/io/manual-clock.ts` (Uhr, die der Test vorstellt, und `drive`), genutzt von den Tests in `io/http.test.ts`, `io/site-crawl.test.ts` und `io/fetch-inputs.test.ts`. Produktivcode importiert sie nicht.
+- **`hostPacer`** ist nicht exportiert; Tests erreichen ihn nur über `setAbruf("neu", clock)` und `crawlDelayStats()`.
+- **`CrawlResult.crawlDelay`** fehlt, wenn keine Seite betroffen ist, wie `crawlDelay` in `ReportRow`. So ändern sich die Erwartungen der bestehenden Tests von Seitenfinder und Pflege nicht (Plan 0049, Nachtrag 6, arbeitet parallel in diesen Dateien).
+- **Pflege-Bericht:** eine Zeile je Adresse („- Crawl-delay, nicht abgerufen: <URL> (60 s)“), keine Summenzeile oben. Die Statistik hängt `cli.ts` an `report.md` und ans Job-Summary an.
+- **Entdecken:** Die Statistik steht am Ende des Berichts im Log und im Job-Summary.
+- **Nachtlauf:** Die Statistik steht im Abruf-Bericht (`runs/<tag>/fetch/report.md`), den `status` ins Job-Summary übernimmt.
+
+Offen: `/arch-review`, Abnahme (unten), Commit nach `main`, danach live vor der Pflege am 2026-12-16.
 
 ## Review (unabhängig, 2026-12-12) – Verdict: Freigabe mit Änderungen
 

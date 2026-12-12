@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
+import type { Clock } from "./clock.ts";
 import { robotsCached, setAbruf } from "./http.ts";
-import { type Clock, crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
+import { drive, manualClock } from "./manual-clock.ts";
+import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
 
 /** Fake-Uhr: `sleep` springt sofort vor, protokolliert die Zeitpunkte */
 function fakeClock(): Clock & { t: number } {
@@ -301,5 +303,84 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
     expect(r.pages[0]?.result.ok === false && r.pages[0].result.reason).toMatch(/^robots\.txt nicht erreichbar/);
     expect(r.gesperrt).toEqual([]);
     expect(r.startFetches).toBe(0);
+  });
+});
+
+describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
+  const browser = { render: async () => Promise.reject(new Error("kein Browser")) };
+  const robots = (txt: string) => () => new Response(txt, { status: 200, headers: { "content-type": "text/plain" } });
+
+  it("Abstand über 10 s: nicht erkundet, Kosten 0, crawlDelayS; andere Hosts des Bereichs weiter (Test 15, 16)", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = fakeFetch({
+      "https://langsam.de/robots.txt": robots("User-agent: *\nCrawl-Delay: 60"),
+      "https://langsam.de/": html('<a href="/kurse">Kurse</a>'),
+      "https://www.eversports.de/robots.txt": robots(""),
+      "https://www.eversports.de/w/s": html("Babykurs"),
+    });
+    const p = { ...provider("l", "https://langsam.de/"), programme: [{ url: "https://www.eversports.de/w/s" }] };
+    // Cast: Testfixtur wie `provider`
+    const scope = crawlScope(p as unknown as Provider, [p as unknown as Provider]);
+    const one = crawlFetcher(scope, { queue: hostQueue(m.clock), browser, fetchImpl: f.impl });
+    const r = await drive(m, exploreSite(scope, one));
+    expect(f.log).not.toContain("https://langsam.de/");
+    expect(f.log).toContain("https://www.eversports.de/w/s");
+    const slow = r.pages.find((x) => x.url === "https://langsam.de/")?.result;
+    expect(slow).toEqual({
+      ok: false,
+      url: "https://langsam.de/",
+      reason: "robots.txt: Crawl-delay 60 s über der Grenze 10 s",
+      cost: 0,
+      ohneAbruf: true,
+      crawlDelayS: 60,
+    });
+    expect(r.crawlDelay).toEqual(["https://langsam.de/ (60 s)"]);
+    expect(r.gesperrt).toEqual([]);
+  });
+
+  it("Abstand 10 s: erkundet, im Abstand von 10 s", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const at: Record<string, number> = {};
+    const f = fakeFetch({
+      "https://zehn.de/robots.txt": robots("User-agent: *\nCrawl-delay: 10\n"),
+      "https://zehn.de/": html('<a href="/kurse">Kurse</a>'),
+      "https://zehn.de/kurse": html("Babykurs"),
+    });
+    const timed = (async (input: string | URL | Request, init?: RequestInit) => {
+      at[String(input)] = m.now();
+      return f.impl(input, init);
+      // Cast: das Fake deckt nur die genutzte Signatur ab
+    }) as typeof fetch;
+    const p = provider("z", "https://zehn.de/");
+    const scope = crawlScope(p, [p]);
+    const r = await drive(
+      m,
+      exploreSite(scope, crawlFetcher(scope, { queue: hostQueue(m.clock), browser, fetchImpl: timed })),
+    );
+    expect(r.pages.map((x) => x.result.ok)).toEqual([true, true]);
+    expect(at).toEqual({
+      "https://zehn.de/robots.txt": 0,
+      "https://zehn.de/": 10_000,
+      "https://zehn.de/kurse": 20_000,
+    });
+    expect(r.crawlDelay).toBeUndefined();
+  });
+
+  it("Weiterleitung auf einen Host mit 60 s: Fehlschlag mit crawlDelayS und Kosten, ohne Abruf des Ziels", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = fakeFetch({
+      "https://s.de/robots.txt": robots(""),
+      "https://s.de/alt": () => new Response(null, { status: 301, headers: { location: "https://langsam.de/neu" } }),
+      "https://langsam.de/robots.txt": robots("User-agent: *\nCrawl-delay: 60\n"),
+    });
+    const p = provider("s", "https://s.de/");
+    const one = crawlFetcher(crawlScope(p, [p]), { queue: hostQueue(m.clock), browser, fetchImpl: f.impl });
+    const r = await drive(m, one("https://s.de/alt"));
+    expect(r).toMatchObject({ ok: false, crawlDelayS: 60, cost: 1 });
+    expect(r.ok === false && r.ohneAbruf).toBeFalsy();
+    expect(f.log).not.toContain("https://langsam.de/neu");
   });
 });

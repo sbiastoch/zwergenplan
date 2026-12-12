@@ -515,6 +515,23 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
     expect(got.map((g) => g.erkennbar)).toEqual([true, false, true, true]);
   });
 
+  it("recognizable: wegen Crawl-delay nicht abgerufen ist nicht erkennbar (Plan 0063, Test 18)", () => {
+    const got = recognizable(
+      [{ url: "a" }],
+      [
+        {
+          ok: false,
+          url: "a",
+          reason: "robots.txt: Crawl-delay 60 s über der Grenze 10 s",
+          cost: 0,
+          ohneAbruf: true,
+          crawlDelayS: 60,
+        },
+      ],
+    );
+    expect(got.map((g) => g.erkennbar)).toEqual([false]);
+  });
+
   it("recognizable: gezogene Blätter- oder Formularseite ist nicht erkennbar, Ursache genannt (Nachtrag 5)", () => {
     const ok = {
       ok: true as const,

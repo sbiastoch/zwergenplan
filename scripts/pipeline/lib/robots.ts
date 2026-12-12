@@ -1,6 +1,7 @@
 /**
- * robots.txt nach RFC 9309 (Plan 0048, E8), rein: Datei lesen, Regeln für unseren Token wählen, einen Pfad prüfen.
- * Den Abruf samt Cache je Origin (RFC 9309, 2.3) macht `io/robots.ts`.
+ * robots.txt nach RFC 9309 (Plan 0048, E8), rein: Datei lesen, Regeln für unseren Token wählen, einen Pfad prüfen;
+ * dazu `Crawl-delay` und die Entscheidungen des Taktgebers (Plan 0063). Den Abruf samt Cache je Origin (RFC 9309, 2.3)
+ * macht `io/robots.ts`, den Takt je Host `io/http.ts`.
  */
 
 /** Produkt-Token im User-Agent (`io/http.ts`, `BOT_UA`); eine Gruppe mit diesem Token ersetzt `*` */
@@ -19,7 +20,16 @@ interface Rule {
 }
 export interface RobotsRules {
   rules: readonly Rule[];
+  /** `Crawl-delay` der gewählten Gruppen in ms, der größte Wert; fehlt ohne gültigen Wert über 0 (Plan 0063, E1) */
+  crawlDelayMs?: number;
 }
+
+/** Abstand über dieser Grenze: kein Abruf mehr im Lauf, Fehlerklasse `gesperrt` (Plan 0063, E3) */
+export const MAX_CRAWL_DELAY_S = 120;
+/** Wartezeit je Host und Lauf in Summe; darüber `voruebergehend` (Plan 0063, E3; Review, M3) */
+export const MAX_HOST_WAIT_MIN = 15;
+/** Sekunden mit optionalem Dezimalteil; `Number` allein nähme auch „“, „1e3“, „0x10“ und „Infinity“ (Review, Minor 1) */
+const DELAY_VALUE = /^\d+(\.\d+)?$/;
 
 /** Prozent-Kodierung vergleichbar machen: Nicht-ASCII als UTF-8 kodiert, Hex-Ziffern groß (RFC 9309, 2.2.2) */
 function normalize(s: string): string {
@@ -65,8 +75,8 @@ function truncate(text: string): string {
  * folgende `User-agent`-Zeilen teilen sich eine Gruppe. Zeilen ohne Doppelpunkt (etwa HTML) zählen nicht.
  */
 export function parseRobots(text: string): RobotsRules {
-  const groups: { agents: string[]; rules: Rule[] }[] = [];
-  let current: { agents: string[]; rules: Rule[] } | undefined;
+  const groups: { agents: string[]; rules: Rule[]; delays: number[] }[] = [];
+  let current: { agents: string[]; rules: Rule[]; delays: number[] } | undefined;
   let lastWasAgent = false;
   for (const rawLine of truncate(text).split(/\r\n|\r|\n/)) {
     const line = rawLine.replace(/#.*$/, "").trim();
@@ -76,7 +86,7 @@ export function parseRobots(text: string): RobotsRules {
     const value = line.slice(colon + 1).trim();
     if (key === "user-agent") {
       if (!current || !lastWasAgent) {
-        current = { agents: [], rules: [] };
+        current = { agents: [], rules: [], delays: [] };
         groups.push(current);
       }
       // Produkt-Token ohne Version („zwergenplan/1.0“)
@@ -85,13 +95,18 @@ export function parseRobots(text: string): RobotsRules {
       continue;
     }
     lastWasAgent = false;
+    if (current && key === "crawl-delay") {
+      if (DELAY_VALUE.test(value)) current.delays.push(Math.round(Number(value) * 1000));
+      continue;
+    }
     if (!current || (key !== "allow" && key !== "disallow")) continue;
     // leeres Disallow (oder Allow) ist keine Regel
     if (value !== "") current.rules.push(toRule(key === "allow", value));
   }
   const own = groups.filter((g) => g.agents.includes(ROBOTS_TOKEN));
   const chosen = own.length > 0 ? own : groups.filter((g) => g.agents.includes("*"));
-  return { rules: chosen.flatMap((g) => g.rules) };
+  const delay = Math.max(0, ...chosen.flatMap((g) => g.delays));
+  return { rules: chosen.flatMap((g) => g.rules), ...(delay > 0 ? { crawlDelayMs: delay } : {}) };
 }
 
 /** Pfad samt Query, wie in der URL kodiert. Die längste passende Regel gilt, bei Gleichstand `Allow` (RFC 9309, 2.2.2) */
@@ -123,4 +138,66 @@ export function robotsFromResponse(status: number, body: string): RobotsState {
   if (status === 429 || status >= 500)
     return { kind: "unerreichbar", reason: `robots.txt nicht erreichbar (HTTP ${status})` };
   return { kind: "alles" };
+}
+
+const seconds = (ms: number) => `${Math.round(ms / 100) / 10} s`.replace(".", ",");
+
+/**
+ * Abstand zu groß für diesen Abruf (Plan 0063, E3, E4)? Grund, sonst `undefined`. Ohne Grenze gilt `MAX_CRAWL_DELAY_S`;
+ * der Seitenfinder übergibt seine kleinere.
+ */
+export function delayRefusal(delayMs: number | undefined, maxDelayMs = MAX_CRAWL_DELAY_S * 1000): string | undefined {
+  if (delayMs === undefined || delayMs <= maxDelayMs) return undefined;
+  const which = maxDelayMs === MAX_CRAWL_DELAY_S * 1000 ? "Obergrenze" : "Grenze";
+  return `robots.txt: Crawl-delay ${seconds(delayMs)} über der ${which} ${seconds(maxDelayMs)}`;
+}
+
+/**
+ * Eine Anfrage ist an der Reihe (Plan 0063, E3): warten bis `Ende der vorigen + Abstand`, oder ablehnen, wenn die
+ * Wartezeit des Hosts im Lauf damit `maxWaitMs` überschritte. Gezählt wird nur, was hier anfällt (Review, Minor 2).
+ */
+export function paceDecision(i: {
+  delayMs: number | undefined;
+  lastEndMs: number | undefined;
+  now: number;
+  waitedMs: number;
+  maxWaitMs?: number;
+}): { waitMs: number } | { refuse: string } {
+  if (i.delayMs === undefined || i.lastEndMs === undefined) return { waitMs: 0 };
+  const waitMs = Math.max(0, i.lastEndMs + i.delayMs - i.now);
+  const max = i.maxWaitMs ?? MAX_HOST_WAIT_MIN * 60_000;
+  if (waitMs > 0 && i.waitedMs + waitMs > max)
+    return {
+      refuse: `robots.txt: Crawl-delay ${seconds(i.delayMs)}, Wartezeit je Host (${Math.round(max / 60_000)} Min.) erschöpft`,
+    };
+  return { waitMs };
+}
+
+/** Statistik des Taktgebers je Host mit Abstand (`crawlDelayStats` in `io/http.ts`) */
+export interface CrawlDelayStat {
+  host: string;
+  delayS: number;
+  requests: number;
+  waitedMs: number;
+  refused: ReadonlyArray<{ url: string; reason: string }>;
+}
+
+/** Abschnitt „Crawl-delay“ für die Berichte von Nachtlauf, `fetch`, Pflege und Entdecken (Plan 0063, E6) */
+export function renderCrawlDelay(stats: readonly CrawlDelayStat[]): string {
+  if (stats.length === 0) return "## Crawl-delay\n\nkein Host mit Crawl-delay\n";
+  const min = (ms: number) => (ms / 60_000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
+  const rows = [...stats].sort((a, b) => a.host.localeCompare(b.host));
+  const refused = rows.flatMap((r) => r.refused);
+  return [
+    "## Crawl-delay",
+    "",
+    "| Host | Crawl-delay | Anfragen | gewartet | nicht abgerufen |",
+    "|---|---|---|---|---|",
+    ...rows.map(
+      (r) =>
+        `| ${r.host} | ${seconds(r.delayS * 1000)} | ${r.requests} | ${min(r.waitedMs)} Min. | ${r.refused.length} |`,
+    ),
+    ...(refused.length > 0 ? ["", ...refused.map((x) => `- ${x.url}: ${x.reason}`)] : []),
+    "",
+  ].join("\n");
 }

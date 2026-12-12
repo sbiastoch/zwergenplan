@@ -5,20 +5,16 @@
  */
 import { botWall } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
-import { type CrawlFetch, type CrawlScope, kindOf, wantsBrowser } from "../lib/site-crawl.ts";
+import { delayRefusal } from "../lib/robots.ts";
+import { type CrawlFetch, type CrawlScope, kindOf, SEITENFINDER_MAX_DELAY_S, wantsBrowser } from "../lib/site-crawl.ts";
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
+import { type Clock, realClock } from "./clock.ts";
 import { pdftotext, reasonOf } from "./fetch-inputs.ts";
 import { checkPageUrl, decodeBody, fetchBytes, RobotsError, robotsActive, robotsCached } from "./http.ts";
 
 /** Abstand je Host (Ziel 4) */
 export const HOST_GAP_MS = 1000;
-
-export interface Clock {
-  now(): number;
-  sleep(ms: number): Promise<void>;
-}
-const realClock: Clock = { now: () => Date.now(), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
 
 /** Warteschlange je Host: Aufrufe für denselben Host laufen nacheinander, mit `HOST_GAP_MS` Abstand */
 export function hostQueue(clock: Clock = realClock) {
@@ -75,7 +71,10 @@ export function crawlFetcher(
   // ADR 0033, Punkt 1: der Seitenfinder ruft nie ohne robots.txt ab (Arch-Review S1, m7)
   if (!robotsActive()) throw new Error('Seitenfinder nur mit setAbruf("neu") (robots.txt)');
   const pdfText = deps.pdfText ?? pdftotext;
+  // Hosts mit größerem Abstand nicht erkunden, auch nicht als Ziel einer Weiterleitung (Plan 0063, E4; Review, M4)
+  const maxCrawlDelayMs = SEITENFINDER_MAX_DELAY_S * 1000;
   const opts = {
+    maxCrawlDelayMs,
     ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
     ...(deps.timeoutMs === undefined ? {} : { timeoutMs: deps.timeoutMs }),
     ...(deps.retries === undefined ? {} : { retries: deps.retries }),
@@ -96,8 +95,10 @@ export function crawlFetcher(
     try {
       const check = () => checkPageUrl(url, robotsOpts);
       // geladen: aus dem Cache, ohne Abstand der Warteschlange; sonst lädt die Prüfung die robots.txt
-      await (robotsCached(origin) ? check() : deps.queue(url, check));
-      return undefined;
+      const delayMs = await (robotsCached(origin) ? check() : deps.queue(url, check));
+      const refusal = delayRefusal(delayMs, maxCrawlDelayMs);
+      if (refusal === undefined || delayMs === undefined) return undefined;
+      return { ok: false, url, reason: refusal, cost: 0, ohneAbruf: true, crawlDelayS: delayMs / 1000 };
     } catch (e) {
       if (!(e instanceof RobotsError)) return undefined;
       return {
@@ -179,7 +180,12 @@ export function crawlFetcher(
         reason: reasonOf(e),
         // gescheitert im Browser: HTTP-Abruf und Browser zählen (m5)
         cost: Math.max(1, cost),
-        ...(e instanceof RobotsError && e.klasse === "gesperrt" ? { gesperrt: true } : {}),
+        // Crawl-delay ist keine Sperre durch robots.txt, sondern ein eigener Grund (Plan 0063, E6)
+        ...(e instanceof RobotsError && e.crawlDelayS !== undefined
+          ? { crawlDelayS: e.crawlDelayS }
+          : e instanceof RobotsError && e.klasse === "gesperrt"
+            ? { gesperrt: true }
+            : {}),
       };
     }
   };

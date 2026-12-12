@@ -3,10 +3,10 @@
  * Playwright-Import (dependency-cruiser `playwright-only-in-pipeline-browser`). Der Browser startet erst beim
  * ersten Abruf; Links werden nie verfolgt, nur die angegebene Seite geladen.
  */
-import { type Browser, chromium } from "@playwright/test";
+import { type Browser, type BrowserContext, chromium } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
-import { checkPageUrl, RobotsError, resolvePageUrl, robotsActive, userAgent } from "./http.ts";
+import { checkPageUrl, RobotsError, resolvePageUrl, robotsActive, userAgent, withHostSlot } from "./http.ts";
 
 const GOTO_TIMEOUT_MS = 45_000;
 /**
@@ -30,7 +30,7 @@ async function resolveFirst(url: string): Promise<string> {
 }
 
 /** Nach dem Laden: Ist der Browser woanders gelandet, gilt robots.txt auch dort (Abweichung von E8, siehe S3) */
-export async function checkLanding(target: string, landed: string, check: (url: string) => Promise<void>) {
+export async function checkLanding(target: string, landed: string, check: (url: string) => Promise<unknown>) {
   if (landed !== target) await check(landed);
 }
 
@@ -40,10 +40,18 @@ export interface BrowserSession {
   close(): Promise<void>;
 }
 
-export function browserSession(): BrowserSession {
-  let browser: Promise<Browser> | undefined;
+/** Ersetzbar nur für Tests (Plan 0063, Test 21): Start des Browsers und Platz beim Taktgeber */
+interface BrowserDeps {
+  launch: () => Promise<Pick<Browser, "newContext" | "close">>;
+  slot: <T>(url: string, fn: () => Promise<T>) => Promise<T>;
+}
+
+export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession {
+  const launch = deps.launch ?? (() => chromium.launch());
+  const slot = deps.slot ?? withHostSlot;
+  let browser: ReturnType<BrowserDeps["launch"]> | undefined;
   const once = async (url: string): Promise<FetchedPage> => {
-    browser ??= chromium.launch();
+    browser ??= launch();
     // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: Mit robots.txt löst
     // `http.ts` die Kette vorher auf und prüft jede Station (Plan 0048, E8)
     const target = robotsActive() ? await resolveFirst(url) : url;
@@ -54,31 +62,35 @@ export function browserSession(): BrowserSession {
       timezoneId: "Europe/Berlin",
       userAgent: userAgent(),
     });
+    // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      const page = await context.newPage();
-      const res = await page.goto(target, { waitUntil: "domcontentloaded", timeout: GOTO_TIMEOUT_MS });
-      // Landet der Browser woanders (Weiterleitung per Skript, Cookie), gilt robots.txt auch dort. Abweichung vom
-      // Plan: nicht jede Abweichung ist ein Fehler, nur eine gesperrte. Geprüft wird nur das Dokument oben, nicht
-      // Iframes und XHR der Seite (Umfang in Plan 0048, S3; Arch-Review S3, m7)
-      if (robotsActive()) await checkLanding(target, page.url(), checkPageUrl);
-      const deadline = Date.now() + SETTLE_TIMEOUT_MS;
-      await page.waitForLoadState("networkidle", { timeout: SETTLE_TIMEOUT_MS }).catch(() => undefined);
-      let last = -1;
-      for (let stable = 0; stable < 2 && Date.now() < deadline; ) {
-        await page.waitForTimeout(SETTLE_TICK_MS);
-        const length = await page.evaluate(() => document.body?.innerText.length ?? 0);
-        stable = length === last ? stable + 1 : 0;
-        last = length;
-      }
-      return {
-        status: res?.status() ?? 0,
-        finalUrl: page.url(),
-        contentType: (await res?.headerValue("content-type")) ?? "text/html",
-        body: await page.content(),
-      };
+      return await slot(target, () => load(context, target));
     } finally {
       await context.close();
     }
+  };
+  const load = async (context: BrowserContext, target: string): Promise<FetchedPage> => {
+    const page = await context.newPage();
+    const res = await page.goto(target, { waitUntil: "domcontentloaded", timeout: GOTO_TIMEOUT_MS });
+    // Landet der Browser woanders (Weiterleitung per Skript, Cookie), gilt robots.txt auch dort. Abweichung vom
+    // Plan: nicht jede Abweichung ist ein Fehler, nur eine gesperrte. Geprüft wird nur das Dokument oben, nicht
+    // Iframes und XHR der Seite (Umfang in Plan 0048, S3; Arch-Review S3, m7)
+    if (robotsActive()) await checkLanding(target, page.url(), checkPageUrl);
+    const deadline = Date.now() + SETTLE_TIMEOUT_MS;
+    await page.waitForLoadState("networkidle", { timeout: SETTLE_TIMEOUT_MS }).catch(() => undefined);
+    let last = -1;
+    for (let stable = 0; stable < 2 && Date.now() < deadline; ) {
+      await page.waitForTimeout(SETTLE_TICK_MS);
+      const length = await page.evaluate(() => document.body?.innerText.length ?? 0);
+      stable = length === last ? stable + 1 : 0;
+      last = length;
+    }
+    return {
+      status: res?.status() ?? 0,
+      finalUrl: page.url(),
+      contentType: (await res?.headerValue("content-type")) ?? "text/html",
+      body: await page.content(),
+    };
   };
   return {
     async render(url) {

@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { parseRobots, ROBOTS_MAX_BYTES, robotsAllows, robotsFromResponse } from "./robots.ts";
+import {
+  delayRefusal,
+  MAX_CRAWL_DELAY_S,
+  MAX_HOST_WAIT_MIN,
+  paceDecision,
+  parseRobots,
+  ROBOTS_MAX_BYTES,
+  renderCrawlDelay,
+  robotsAllows,
+  robotsFromResponse,
+} from "./robots.ts";
 
 const allows = (txt: string, path: string) => robotsAllows(parseRobots(txt), path);
 
@@ -106,5 +116,104 @@ describe("robotsFromResponse (Plan 0048, E8)", () => {
       const r = robotsFromResponse(status, "");
       expect(r).toEqual({ kind: "unerreichbar", reason: `robots.txt nicht erreichbar (HTTP ${status})` });
     }
+  });
+});
+
+/** robots.txt von st-martin-nuernberg.de (abgerufen 2026-12-12, gekürzt): CRLF, endet ohne Zeilenende (Plan 0063) */
+const ST_MARTIN =
+  "User-Agent: Twitterbot\r\nAllow: /\r\n\r\nUser-agent: GPTBot\r\nDisallow: /\r\n\r\nUser-Agent: * \r\n" +
+  "Disallow: /*?mode=detail\r\nDisallow: /medien/ \r\nCrawl-Delay: 60";
+/** Vorlage eines Baukastens (hebammeeva.de, happy-bellies.de u. a.): Crawl-delay nur für zwei fremde Bots */
+const BAUKASTEN =
+  "User-agent: *\nAllow: /\nDisallow: *?lightbox=\n\n# Crawl delay for overly enthusiastic bots\n" +
+  "User-agent: dotbot\nCrawl-delay: 10\nUser-agent: AhrefsBot\nCrawl-delay: 10\n";
+const delayOf = (txt: string) => parseRobots(txt).crawlDelayMs;
+
+describe("Crawl-delay (Plan 0063, E1)", () => {
+  it("aus der Gruppe *, Schlüssel ohne Rücksicht auf Groß- und Kleinschreibung, CRLF", () => {
+    expect(delayOf("User-agent: *\nCrawl-delay: 10\n")).toBe(10_000);
+    expect(delayOf("User-agent: *\r\nCRAWL-DELAY: 5\r\n")).toBe(5_000);
+    expect(delayOf("User-agent: *\nDisallow: /x\n")).toBeUndefined();
+  });
+
+  it("echte Datei ohne Zeilenende am Schluss: 60 s, nicht 60200", () => {
+    expect(delayOf(ST_MARTIN)).toBe(60_000);
+    // die Regeln gelten weiter
+    expect(robotsAllows(parseRobots(ST_MARTIN), "/medien/heft.pdf")).toBe(false);
+  });
+
+  it("nur in fremden Gruppen: kein Abstand", () => {
+    expect(delayOf(BAUKASTEN)).toBeUndefined();
+    expect(delayOf("User-agent: bingbot\nCrawl-delay: 10\n\nUser-agent: *\nDisallow:\n")).toBeUndefined();
+    expect(delayOf("User-agent: dotbot\nUser-agent: ClaudeBot\nCrawl-delay: 10\nUser-agent: *\n")).toBeUndefined();
+  });
+
+  it("eine eigene Gruppe ersetzt * ganz, auch beim Abstand", () => {
+    expect(delayOf("User-agent: *\nCrawl-delay: 60\n\nUser-agent: zwergenplan\nDisallow: /intern/\n")).toBeUndefined();
+    expect(delayOf("User-agent: *\nCrawl-delay: 60\n\nUser-agent: zwergenplan\nCrawl-delay: 5\n")).toBe(5_000);
+  });
+
+  it("nur Zahlen nach /^\\d+(\\.\\d+)?$/; mehrere: der größte; vor jeder Gruppe zählt nichts", () => {
+    expect(delayOf("User-agent: *\nCrawl-delay: 0.5\n")).toBe(500);
+    for (const bad of ["abc", "-3", "", "1e3", "0x10", "Infinity", "1,5", "10s", "0"])
+      expect(delayOf(`User-agent: *\nCrawl-delay: ${bad}\n`), bad).toBeUndefined();
+    expect(delayOf("User-agent: *\nCrawl-delay: 5\nCrawl-delay: 20\n\nUser-agent: *\nCrawl-delay: 10\n")).toBe(20_000);
+    expect(delayOf("Crawl-delay: 30\nUser-agent: *\nDisallow: /x\n")).toBeUndefined();
+  });
+
+  it("robotsFromResponse: 2xx trägt den Abstand, 4xx und 5xx keinen", () => {
+    const r = robotsFromResponse(200, "User-agent: *\nCrawl-delay: 10\n");
+    expect(r.kind === "regeln" && r.rules.crawlDelayMs).toBe(10_000);
+    expect(robotsFromResponse(404, "User-agent: *\nCrawl-delay: 10\n")).toEqual({ kind: "alles" });
+  });
+});
+
+describe("delayRefusal und paceDecision (Plan 0063, E3)", () => {
+  it("delayRefusal: über der Grenze ein Grund mit Wert und Grenze, darauf und darunter keiner", () => {
+    expect(MAX_CRAWL_DELAY_S).toBe(120);
+    expect(delayRefusal(undefined)).toBeUndefined();
+    expect(delayRefusal(120_000)).toBeUndefined();
+    expect(delayRefusal(60_200_000)).toBe("robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s");
+    expect(delayRefusal(60_000, 10_000)).toBe("robots.txt: Crawl-delay 60 s über der Grenze 10 s");
+    expect(delayRefusal(10_000, 10_000)).toBeUndefined();
+  });
+
+  it("paceDecision: ohne Abstand und bei der ersten Anfrage 0, sonst Ende + Abstand − jetzt, nie negativ", () => {
+    const base = { now: 100_000, waitedMs: 0 };
+    expect(paceDecision({ ...base, delayMs: undefined, lastEndMs: 99_000 })).toEqual({ waitMs: 0 });
+    expect(paceDecision({ ...base, delayMs: 60_000, lastEndMs: undefined })).toEqual({ waitMs: 0 });
+    expect(paceDecision({ ...base, delayMs: 60_000, lastEndMs: 90_000 })).toEqual({ waitMs: 50_000 });
+    expect(paceDecision({ ...base, delayMs: 60_000, lastEndMs: 10_000 })).toEqual({ waitMs: 0 });
+  });
+
+  it("paceDecision: Wartezeit je Host erschöpft, genau auf der Grenze nicht", () => {
+    const max = MAX_HOST_WAIT_MIN * 60_000;
+    const at = { delayMs: 100_000, lastEndMs: 0, now: 0 };
+    expect(paceDecision({ ...at, waitedMs: max - 100_000 })).toEqual({ waitMs: 100_000 });
+    expect(paceDecision({ ...at, waitedMs: max - 99_999 })).toEqual({
+      refuse: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft",
+    });
+  });
+});
+
+describe("renderCrawlDelay (Plan 0063, E6)", () => {
+  it("Tabelle je Host, ohne Host ein Satz", () => {
+    expect(renderCrawlDelay([])).toBe("## Crawl-delay\n\nkein Host mit Crawl-delay\n");
+    const md = renderCrawlDelay([
+      { host: "zoff-harmonie.de", delayS: 60, requests: 9, waitedMs: 480_000, refused: [] },
+      {
+        host: "weit.example",
+        delayS: 60200,
+        requests: 1,
+        waitedMs: 0,
+        refused: [
+          { url: "https://weit.example/a", reason: "robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s" },
+        ],
+      },
+    ]);
+    expect(md).toContain("| Host | Crawl-delay | Anfragen | gewartet | nicht abgerufen |");
+    expect(md).toContain("| zoff-harmonie.de | 60 s | 9 | 8 Min. | 0 |");
+    expect(md).toContain("| weit.example | 60200 s | 1 | 0 Min. | 1 |");
+    expect(md).toContain("- https://weit.example/a: robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s");
   });
 });

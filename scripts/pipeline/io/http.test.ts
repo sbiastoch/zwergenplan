@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   BOT_UA,
   checkPageUrl,
+  crawlDelayStats,
   fetchJson,
   fetchPage,
   ROBOTS_EXEMPT_HOSTS,
@@ -11,7 +12,9 @@ import {
   robotsCached,
   setAbruf,
   UA,
+  withHostSlot,
 } from "./http.ts";
+import { drive, type Manual, manualClock, settle } from "./manual-clock.ts";
 
 /** Fake-Server: Antwort je URL; protokolliert URL, Methode, Body und `redirect` jedes Aufrufs */
 function fakeFetch(routes: Record<string, () => Response>) {
@@ -329,5 +332,224 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     expect(await resolvePageUrl("https://a.example.net/widget", { fetchImpl: f.impl })).toBe(
       "https://a.example.net/widget/neu",
     );
+  });
+});
+
+describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
+  afterEach(() => setAbruf("alt"));
+  const robotsTxt = (txt: string) => () =>
+    new Response(txt, { status: 200, headers: { "content-type": "text/plain" } });
+  /** wie fakeFetch, aber mit der Zeit jedes Abrufs */
+  function timedFetch(m: Manual, routes: Record<string, () => Response>) {
+    const log: Array<{ url: string; t: number }> = [];
+    const impl = (async (input: string | URL | Request) => {
+      const url = String(input);
+      log.push({ url, t: m.now() });
+      const route = routes[url];
+      if (!route) throw new Error(`unerwarteter Abruf ${url}`);
+      return route();
+      // Cast: das Fake deckt nur die genutzte Signatur ab
+    }) as typeof fetch;
+    return { impl, log, at: (url: string) => log.filter((l) => l.url === url).map((l) => l.t) };
+  }
+
+  it("robots.txt noch nicht geladen, zwei Seiten parallel: nichts verklemmt, je 60 s Abstand", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
+      "https://a.example.net/eins": ok("1"),
+      "https://a.example.net/zwei": ok("2"),
+    });
+    const both = Promise.all([
+      fetchPage("https://a.example.net/eins", { fetchImpl: f.impl }),
+      fetchPage("https://a.example.net/zwei", { fetchImpl: f.impl }),
+    ]);
+    expect((await drive(m, both)).map((p) => p.body)).toEqual(["1", "2"]);
+    expect(f.log.map((l) => [l.url.replace("https://a.example.net", ""), l.t])).toEqual([
+      ["/robots.txt", 0],
+      ["/eins", 60_000],
+      ["/zwei", 120_000],
+    ]);
+    expect(crawlDelayStats()).toEqual([
+      { host: "a.example.net", delayS: 60, requests: 3, waitedMs: 120_000, refused: [] },
+    ]);
+  });
+
+  it("Weiterleitung auf denselben Host wartet, auf einen fremden nicht; http → https desselben Hosts wartet", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
+      "http://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
+      "https://b.example.net/robots.txt": robotsTxt(""),
+      "https://a.example.net/alt": redirect(301, "/neu"),
+      "https://a.example.net/neu": redirect(302, "https://b.example.net/ziel"),
+      "https://b.example.net/ziel": ok("b"),
+      "http://a.example.net/x": redirect(301, "https://a.example.net/x"),
+      "https://a.example.net/x": ok("x"),
+    });
+    await drive(m, fetchPage("https://a.example.net/alt", { fetchImpl: f.impl }));
+    expect(f.at("https://a.example.net/neu")[0]).toBe(20_000);
+    // fremder Host: sofort nach dem Laden seiner robots.txt
+    expect(f.at("https://b.example.net/ziel")[0]).toBe(20_000);
+    await drive(m, fetchPage("http://a.example.net/x", { fetchImpl: f.impl }));
+    const [http] = f.at("http://a.example.net/x");
+    expect(f.at("https://a.example.net/x")[0]).toBe((http ?? 0) + 10_000);
+  });
+
+  it("Wiederholung nach 5xx wartet max(2 s, Abstand)", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    let n = 0;
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 30\n"),
+      "https://a.example.net/": () => (n++ === 0 ? new Response("weg", { status: 503 }) : ok("da")()),
+    });
+    await drive(m, fetchPage("https://a.example.net/", { fetchImpl: f.impl, retries: 1 }));
+    expect(f.at("https://a.example.net/")).toEqual([30_000, 60_000]);
+  });
+
+  it("die Wartezeit zählt nicht ins Zeitlimit; ein hängender Body reißt es, resolvePageUrl liest ihn nicht", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const hanging = () => new Response(new ReadableStream({ start() {} }), { status: 200 });
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
+      "https://a.example.net/kurse": ok("Kurse"),
+      "https://a.example.net/haengt": hanging,
+      "https://a.example.net/widget": hanging,
+    });
+    const page = await drive(m, fetchPage("https://a.example.net/kurse", { fetchImpl: f.impl, timeoutMs: 15_000 }));
+    expect(page.body).toBe("Kurse");
+    expect(f.at("https://a.example.net/kurse")).toEqual([60_000]);
+    const err = await drive(
+      m,
+      fetchPage("https://a.example.net/haengt", { fetchImpl: f.impl, timeoutMs: 15_000, retries: 0 }),
+    ).catch((e) => e);
+    expect(err).toMatchObject({ name: "TimeoutError" });
+    expect(m.now()).toBe(120_000 + 15_000);
+    await expect(drive(m, resolvePageUrl("https://a.example.net/widget", { fetchImpl: f.impl }))).resolves.toBe(
+      "https://a.example.net/widget",
+    );
+  });
+
+  it("verschiedene Hosts warten nicht aufeinander; ohne Abstand laufen Abrufe parallel", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
+      "https://b.example.net/robots.txt": robotsTxt("User-agent: *\nDisallow: /intern/\n"),
+      "https://a.example.net/1": ok("a"),
+      "https://b.example.net/1": ok("b1"),
+      "https://b.example.net/2": ok("b2"),
+    });
+    await drive(
+      m,
+      Promise.all(
+        ["https://a.example.net/1", "https://b.example.net/1", "https://b.example.net/2"].map((u) =>
+          fetchPage(u, { fetchImpl: f.impl }),
+        ),
+      ),
+    );
+    expect(f.at("https://b.example.net/1")).toEqual([0]);
+    expect(f.at("https://b.example.net/2")).toEqual([0]);
+    expect(f.at("https://a.example.net/1")).toEqual([60_000]);
+    expect(crawlDelayStats().map((s) => s.host)).toEqual(["a.example.net"]);
+  });
+
+  it("über 120 s: gesperrt ohne Abruf der Seite; erschöpfte Wartezeit: voruebergehend, die Seiten davor kommen durch", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const routes: Record<string, () => Response> = {
+      "https://weit.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 121\n"),
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 100\n"),
+    };
+    for (let i = 1; i <= 10; i++) routes[`https://a.example.net/${i}`] = ok(String(i));
+    const f = timedFetch(m, routes);
+    const far = await drive(m, fetchPage("https://weit.example.net/kurse", { fetchImpl: f.impl })).catch((e) => e);
+    expect(far).toBeInstanceOf(RobotsError);
+    expect(far).toMatchObject({
+      klasse: "gesperrt",
+      crawlDelayS: 121,
+      message: "robots.txt: Crawl-delay 121 s über der Obergrenze 120 s",
+    });
+    expect(f.log.map((l) => l.url)).toEqual(["https://weit.example.net/robots.txt"]);
+    const results = [];
+    for (let i = 1; i <= 10; i++)
+      results.push(await drive(m, fetchPage(`https://a.example.net/${i}`, { fetchImpl: f.impl })).catch((e) => e));
+    // 9 Seiten mit je 100 s Wartezeit = 15 Min.; die zehnte überschritte sie
+    expect(results.slice(0, 9).map((r) => r.body)).toEqual(["1", "2", "3", "4", "5", "6", "7", "8", "9"]);
+    expect(results[9]).toMatchObject({
+      klasse: "voruebergehend",
+      crawlDelayS: 100,
+      message: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft",
+    });
+    expect(f.at("https://a.example.net/10")).toEqual([]);
+    expect(crawlDelayStats().find((s) => s.host === "weit.example.net")?.refused).toHaveLength(1);
+  });
+
+  it("maxCrawlDelayMs: auch eine Weiterleitung auf einen Host über der Grenze wird abgelehnt", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt(""),
+      "https://langsam.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
+      "https://a.example.net/weiter": redirect(302, "https://langsam.example.net/kurse"),
+    });
+    const err = await drive(
+      m,
+      fetchPage("https://a.example.net/weiter", { fetchImpl: f.impl, maxCrawlDelayMs: 10_000 }),
+    ).catch((e) => e);
+    expect(err).toMatchObject({
+      klasse: "gesperrt",
+      crawlDelayS: 60,
+      message: "robots.txt: Crawl-delay 60 s über der Grenze 10 s",
+    });
+    expect(f.at("https://langsam.example.net/kurse")).toEqual([]);
+  });
+
+  it("Abbruch während des Wartens: sofort, ohne Anfrage", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
+      "https://a.example.net/kurse": ok("Kurse"),
+    });
+    const controller = new AbortController();
+    const p = fetchPage("https://a.example.net/kurse", { fetchImpl: f.impl, signal: controller.signal }).catch(
+      (e) => e,
+    );
+    await settle();
+    controller.abort();
+    const err = await p;
+    expect(err).toMatchObject({ name: "AbortError" });
+    expect(m.now()).toBe(0);
+    expect(f.at("https://a.example.net/kurse")).toEqual([]);
+  });
+
+  it("withHostSlot: fn läuft im Platz, mit Abstand zur vorigen Anfrage", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
+    });
+    await drive(m, checkPageUrl("https://a.example.net/x", { fetchImpl: f.impl }));
+    const at = await drive(
+      m,
+      withHostSlot("https://a.example.net/x", async () => m.now()),
+    );
+    expect(at).toBe(10_000);
+  });
+
+  it("checkPageUrl liefert den Abstand; ohne Crawl-delay und mit alt keinen, ohne Statistik", async () => {
+    setAbruf("neu");
+    const f = fakeFetch({
+      "https://c.example.net/robots.txt": () => new Response("User-agent: *\nCrawl-delay: 2.5\n"),
+    });
+    await expect(checkPageUrl("https://c.example.net/kurse", { fetchImpl: f.impl })).resolves.toBe(2500);
+    setAbruf("alt");
+    await expect(checkPageUrl("https://c.example.net/kurse", { fetchImpl: f.impl })).resolves.toBeUndefined();
+    expect(crawlDelayStats()).toEqual([]);
   });
 });

@@ -127,6 +127,8 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Ziel 1 mit Zustand messen** (Plan 0049, Nachtrag 5): zwei Läufe nacheinander mit Ruhezeiten (E4). „Grenze 5 Kandidaten“ löst sich live im Folgelauf, die Messung mit `--katalog` sieht das nicht.
 - **Zweite Fassungen aus dem Pool von Ziel 1** (Plan 0049, Nachtrag 5): Eine Seite, die weitgehend eine andere Katalogseite wiederholt (Eva Kauper `babymassage` neben `/kurse`), misst die Streuung von Haiku, nicht das Finden.
 - **Seitenfinder: Text-Hash im Zustand für K** (Plan 0049, Arch-Review N5-1, Minor 2): K vergleicht Texte nur innerhalb eines Laufs. Eine abgelehnte oder ruhende Seite, die der Lauf nicht abrief, belegt ihren Text nicht, und ihr Zwilling unter anderer Adresse kann Kandidat werden. Ein Hash des Seitentexts je abgelehnter oder ruhender Seite in `data/discover/<region>.json` schlösse das. Das ist eine Schemaänderung; erst, wenn Schritt F oder ein Live-Lauf einen solchen Fall zeigt.
+- **Crawl-delay: Rotation über Nächte** (Plan 0063, E5, R1): Hat ein Host über 120 s eine Katalogseite, die zählt, ruft der Nachtlauf je Nacht nur einen Teil seiner Seiten ab (Seite `Tag mod n`). Die übrigen Einheiten brauchen dann einen Status „verschoben“, der die Angebote ohne Fehler fortschreibt; das ist eine Schemaänderung an `data/raw` und am Wächter.
+- **Crawl-delay über Läufe hinweg** (Plan 0063, E5, R3): Zeitpunkt der letzten Anfrage je Host im Cache der Actions oder in `data/`, damit auch Nachtlauf, Pflege und Handabrufe den Abstand zueinander halten. Erst ab Werten in Stunden nötig.
 
 ## Offen aus abgeschlossenen Plänen
 

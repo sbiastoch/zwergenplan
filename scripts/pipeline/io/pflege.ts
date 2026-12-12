@@ -274,6 +274,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       fetches: crawl.fetches,
       startAbrufe: crawl.startFetches,
       gesperrt: crawl.gesperrt,
+      ...(crawl.crawlDelay ? { crawlDelay: crawl.crawlDelay } : {}),
       kandidaten: [],
       ...(isDurable ? { ersatzFuer } : {}),
       ...(nurBericht ? { nurBericht } : {}),
@@ -526,6 +527,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       fetches: row.fetches,
       startAbrufe: row.startAbrufe,
       gesperrt: [...row.gesperrt],
+      ...(row.crawlDelay ? { crawlDelay: [...row.crawlDelay] } : {}),
       ...(row.fehler ? { fehler: row.fehler } : {}),
       kandidaten: row.kandidaten.map((k) => ({
         url: k.url,

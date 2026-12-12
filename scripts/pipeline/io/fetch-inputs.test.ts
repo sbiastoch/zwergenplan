@@ -1,9 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
-import { planFetch } from "../lib/select.ts";
-import { fetchInputs, proofInput, unitInputs } from "./fetch-inputs.ts";
+import { type PageTask, planFetch } from "../lib/select.ts";
+import { fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
+import { setAbruf } from "./http.ts";
+import { drive, manualClock } from "./manual-clock.ts";
 import { hostQueue } from "./site-crawl.ts";
 
 const base = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
@@ -130,5 +132,40 @@ describe("fetchInputs mit Begrenzer je Host (Arch-Review S3, Minor 2)", () => {
     expect(most).toBe(1);
     expect(a.inputs[owner.id]?.status).toBe("ok");
     expect(b.inputs[owner.id]?.status).toBe("ok");
+  });
+});
+
+describe("fetchOutcome: Crawl-delay (Plan 0063, E3, Test 20)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setAbruf("alt");
+  });
+  const noBrowser = { render: async () => Promise.reject(new Error("kein Browser")) };
+  const task = (url: string): PageTask => ({ url, kind: "html" });
+
+  it("über der Obergrenze: gesperrt; Wartezeit erschöpft: voruebergehend, je mit Grund", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    vi.stubGlobal("fetch", async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url === "https://weit.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 60200\n");
+      if (url === "https://a.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 100\n");
+      return new Response("<html><body>Krabbelgruppe</body></html>", { headers: { "content-type": "text/html" } });
+    });
+    const far = await drive(m, fetchOutcome(task("https://weit.example.net/kurse"), noBrowser));
+    expect(far).toMatchObject({
+      ok: false,
+      klasse: "gesperrt",
+      reason: "robots.txt: Crawl-delay 60200 s über der Obergrenze 120 s",
+    });
+    const outcomes: PageOutcome[] = [];
+    for (let i = 1; i <= 10; i++)
+      outcomes.push(await drive(m, fetchOutcome(task(`https://a.example.net/${i}`), noBrowser)));
+    expect(outcomes.slice(0, 9).every((o) => o.ok)).toBe(true);
+    expect(outcomes[9]).toMatchObject({
+      ok: false,
+      klasse: "voruebergehend",
+      reason: "robots.txt: Crawl-delay 100 s, Wartezeit je Host (15 Min.) erschöpft",
+    });
   });
 });

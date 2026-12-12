@@ -165,7 +165,7 @@ import {
 import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
 import { fetchFeed, readCurrentTimetable, TIMETABLE_FILE, unzipFeed, writeTimetable } from "./io/gtfs.ts";
 import { loadFreeDays } from "./io/holidays.ts";
-import { fetchPage, robotsBlockedKnown, setAbruf } from "./io/http.ts";
+import { crawlDelayStats, fetchPage, robotsBlockedKnown, setAbruf } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
@@ -223,6 +223,7 @@ import { fillPlaceholders } from "./lib/placeholders.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
 import { assessRun, NightlyReport, nightlyCommitMessage, renderStatus, type StepOutcome } from "./lib/report.ts";
+import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
 import { crawlScope } from "./lib/site-crawl.ts";
 import { watchFindings, watchIssue } from "./lib/watch.ts";
@@ -338,6 +339,7 @@ async function fetchCmd() {
     adapters: result.adapters,
     skipped: plan.skipped,
     comparison: previous ? compareHashes(previous, result.providers) : undefined,
+    crawlDelay: crawlDelayStats(),
   });
   const full = `${report}${vergleich === "" ? "" : `\n${vergleich}`}`;
   writeFileSync(join(out, "report.md"), full);
@@ -671,7 +673,8 @@ async function discoverCmd() {
     }
   // G2-Fehler stehen schon im Bericht
   const extraRed = red.filter((x) => !(r.gateErrors ?? []).includes(x));
-  const md = `${renderDiscoverReport(r)}${extraRed.map((x) => `\n- **rot:** ${x}`).join("")}\n`;
+  // Statistik des Taktgebers (Plan 0063, E6)
+  const md = `${renderDiscoverReport(r)}${extraRed.map((x) => `\n- **rot:** ${x}`).join("")}\n\n${renderCrawlDelay(crawlDelayStats())}`;
   print(md);
   const summary = process.env["GITHUB_STEP_SUMMARY"];
   if (summary) appendFileSync(summary, md);
@@ -963,7 +966,11 @@ async function pflegeCmd() {
     // in Actions: Bericht ins Job-Summary, Ampel für den Job `ampel` (Plan 0049, Nachtrag 3, Schritt B)
     const summary = process.env["GITHUB_STEP_SUMMARY"];
     const extra = red.filter((x) => !r.gateErrors.includes(x)).map((x) => `- **rot:** ${x}\n`);
-    if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}`);
+    // Statistik des Taktgebers an Bericht und Job-Summary (Plan 0063, E6)
+    const crawlDelay = renderCrawlDelay(crawlDelayStats());
+    appendFileSync(join(runDir, "report.md"), `\n${crawlDelay}`);
+    print(crawlDelay);
+    if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}\n${crawlDelay}`);
     actionsOutput("ampel", red.length > 0 ? "rot" : pflegeAmpel(r.abort));
     // Seiten für katalog-budget: live angehängt, im Trockenlauf würde angehängt (--nur-messen, Arch-Review S2, M2)
     actionsOutput("seiten", String(r.append.length));
