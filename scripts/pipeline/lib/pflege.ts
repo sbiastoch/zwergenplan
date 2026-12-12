@@ -421,9 +421,17 @@ export function pflegeReport(r: {
   rows: readonly ReportRow[];
   /** Hinweise zum ganzen Lauf (G3) */
   hinweise?: readonly string[];
+  /**
+   * live: die wirklich angehängten Seiten. Bewiesene, aber nach einem Abbruch nicht committete stehen unter
+   * „Bewiesen, nicht angehängt“ (Arch-Review S2, Minor 2).
+   */
+  angehaengt?: ReadonlyArray<{ anbieter: string; url: string }>;
 }): string {
   const all = r.rows.flatMap((row) => row.kandidaten.map((k) => ({ row, k })));
-  const append = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && !row.nurBericht);
+  const proven = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && !row.nurBericht);
+  const done = r.angehaengt && new Set(r.angehaengt.map((a) => `${a.anbieter} ${a.url}`));
+  const append = done ? proven.filter(({ row, k }) => done.has(`${row.id} ${k.url}`)) : proven;
+  const notAppended = done ? proven.filter(({ row, k }) => !done.has(`${row.id} ${k.url}`)) : [];
   const reported = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && row.nurBericht);
   const count = (e: ReportErgebnis) => all.filter(({ k }) => k.ergebnis === e).length;
   const sum = (f: (row: ReportRow) => number) => r.rows.reduce((n, x) => n + f(x), 0);
@@ -457,6 +465,14 @@ export function pflegeReport(r: {
     ...(append.length === 0
       ? ["keine"]
       : append.map(({ row, k }) => `- ${row.id}: ${k.url} (${k.kind}${k.browser ? ", Browser" : ""})${first(k)}`)),
+    ...(notAppended.length > 0
+      ? [
+          "",
+          `## Bewiesen, nicht angehängt (${notAppended.length})`,
+          "",
+          ...notAppended.map(({ row, k }) => `- ${row.id}: ${k.url} (${k.kind}) – Lauf vorzeitig beendet${first(k)}`),
+        ]
+      : []),
     ...(reported.length > 0
       ? [
           "",

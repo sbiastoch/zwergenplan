@@ -67,15 +67,18 @@
  *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen
  *                                               MAX_CALLS (300), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
  *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei jedem vorzeitigen Ende und bei
- *                                               G1 rot), `run_dir=` und `angehaengt=` nach $GITHUB_OUTPUT; Exit 0 auch
- *                                               bei rot, Exit 1 bei G2.
- *   katalog-budget --lauf <runDir> [--basis <sha>]
+ *                                               G1 rot), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
+ *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf
+ *                                               wuerde-anhaengen.json für katalog-budget --nur-messen.
+ *   katalog-budget --lauf <runDir> [--basis <sha>] [--nur-messen]
  *                                               Größenbudget vor der Übergabe (Plan 0049, E3): misst in Worktrees den
  *                                               Stand vor dem Lauf (--basis, Standard $GITHUB_SHA) und HEAD samt den
- *                                               Einheiten aus <runDir>/angehaengt.json (data:build, vite build, size).
- *                                               Rot: Commits seit --basis verworfen, verworfene Seiten im Zustand und
- *                                               in <runDir>/budget-verworfen.json, nur der Zustands-Commit neu.
- *                                               `budget=gruen|rot` und `budget_grund=` nach $GITHUB_OUTPUT; Exit 0.
+ *                                               Einheiten aus <runDir>/angehaengt.json (nightly --build-only,
+ *                                               data:build, vite build, size). Rot: Commits seit --basis verworfen,
+ *                                               verworfene Seiten im Zustand und in <runDir>/budget-verworfen.json,
+ *                                               nur der Zustands-Commit neu. --nur-messen (Trockenlauf): Seiten aus
+ *                                               <runDir>/wuerde-anhaengen.json im Worktree angehängt, nichts
+ *                                               verworfen. `budget=gruen|rot` nach $GITHUB_OUTPUT; Exit 0.
  *   pflege-stichprobe --seed <n> [--anzahl 10] [--out <dir>]
  *                                               Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C): Pool der
  *                                               erreichbaren, nicht abgedeckten Terminseiten (Plattform-Seiten nur,
@@ -89,9 +92,10 @@
  *                                               Auswertung von Ziel 1 aus stichprobe.json, lauf.json und
  *                                               anhaengen.json nach <runDir>/ziel1.md und $GITHUB_STEP_SUMMARY, samt
  *                                               Zeile für evals/results.md. Misst nur: immer Exit 0.
- *   discover-publish RUN_DIR                    Commits des Entdeckens bzw. der Pflege nach main (pull --rebase,
- *                                               validate-data, push); schreibt RUN_DIR/issue.md, wenn ein Anbieter neu
- *                                               (E7.10) oder eine Seite angehängt ist (Plan 0049, E5).
+ *   discover-publish RUN_DIR [entdecken|pflege] Commits des Entdeckens bzw. der Pflege nach main (Pfade und G2 je
+ *                                               Lauf, pull --rebase, validate-data, push); schreibt RUN_DIR/issue.md,
+ *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
+ *                                               0049, E5).
  *   holidays FROM TO                            freie Tage (Ferien/Feiertage Bayern)
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
@@ -113,6 +117,7 @@ import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
 import { REGION_IDS, type RegionId } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, formatGermanDate, toBerlinIso } from "../../src/domain/time.ts";
+import { withoutGitEnv } from "../lib/git-env.ts";
 import { browserSession } from "./io/browser.ts";
 import {
   createDiscoverModel,
@@ -184,6 +189,7 @@ import {
   vgnSource,
 } from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
+import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue } from "./lib/pflege.ts";
 import {
   drawSample,
@@ -237,6 +243,7 @@ const { positionals, values } = parseArgs({
     stichprobe: { type: "string" },
     lauf: { type: "string" },
     basis: { type: "string" },
+    "nur-messen": { type: "boolean", default: false },
   },
 });
 const [command, ...args] = positionals;
@@ -451,12 +458,14 @@ async function buildOnly(date: string) {
   print(`✓ ${r.build.written}`);
 }
 
-/** Umgebung der Gates: ohne Modell-Token und ohne Push-Header (das Modell und git brauchen sie, Tests nicht) */
+/**
+ * Umgebung der Gates und der Schritte von katalog-budget: ohne Modell-Token, ohne GIT_* (Push-Header, und in einem
+ * Hook GIT_DIR/GIT_INDEX_FILE: ein Kind mit eigenem `cwd`, etwa im Worktree, arbeitete sonst auf dem Repo des Hooks;
+ * CLAUDE.md, git in Tests; Arch-Review S2, Minor 6)
+ */
 const gateEnv = () =>
   Object.fromEntries(
-    Object.entries(process.env).filter(
-      ([k]) => !k.startsWith("GIT_CONFIG_") && k !== "CLAUDE_CODE_OAUTH_TOKEN" && k !== "ANTHROPIC_API_KEY",
-    ),
+    Object.entries(withoutGitEnv()).filter(([k]) => k !== "CLAUDE_CODE_OAUTH_TOKEN" && k !== "ANTHROPIC_API_KEY"),
   );
 
 /** G1 (E7.8): `data:validate` und `check:fast` grün; sonst Fehler mit den letzten Zeilen der Ausgabe */
@@ -650,10 +659,17 @@ async function discoverCmd() {
 }
 
 /** Push der Commits des Entdeckens (E7.9) und Text des Issues (E7.10) nach RUN_DIR/issue.md */
-function discoverPublish(runDir: string) {
+function discoverPublish(runDir: string, laufArg: string | undefined) {
+  const lauf =
+    laufArg === undefined || laufArg === "entdecken"
+      ? "entdecken"
+      : laufArg === "pflege"
+        ? "pflege"
+        : fail(`unbekannter Lauf: ${laufArg}`);
   try {
     const r = publishDiscover({
       git,
+      lauf,
       validate: () =>
         execFileSync("node", ["scripts/validate-data.ts"], { cwd: ROOT, stdio: "inherit", env: gateEnv() }),
     });
@@ -927,7 +943,8 @@ async function pflegeCmd() {
     const extra = red.filter((x) => !r.gateErrors.includes(x)).map((x) => `- **rot:** ${x}\n`);
     if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}`);
     actionsOutput("ampel", red.length > 0 ? "rot" : pflegeAmpel(r.abort));
-    actionsOutput("angehaengt", String(dryRun ? 0 : r.append.length));
+    // Seiten für katalog-budget: live angehängt, im Trockenlauf würde angehängt (--nur-messen, Arch-Review S2, M2)
+    actionsOutput("seiten", String(r.append.length));
   } finally {
     await browser.close().catch(() => undefined);
   }
@@ -953,11 +970,12 @@ function katalogBudgetCmd() {
     },
     restate: (v) => restateVerworfen(join(ROOT, "data"), v),
     gate: discoverGates,
-    stateMessage: `data: Pflege ${today()} (Budget rot, Anhänge verworfen)\n\nPlan 0049, E3 (pnpm pipeline katalog-budget)`,
+    stateMessage: (v) => budgetStateMessage(today(), v),
+    nurMessen: values["nur-messen"],
     log: print,
   });
   const md = [
-    `## Budget (katalog-budget): ${r.ergebnis}`,
+    `## Budget (katalog-budget): ${r.ergebnis}${values["nur-messen"] ? " (nur gemessen, Trockenlauf)" : ""}`,
     "",
     `- ${r.grund.replaceAll("\n", " ")}`,
     ...r.verworfen.map((v) => `- verworfen: ${v.anbieter} ${v.url}`),
@@ -967,7 +985,6 @@ function katalogBudgetCmd() {
   const summary = process.env["GITHUB_STEP_SUMMARY"];
   if (summary) appendFileSync(summary, md);
   actionsOutput("budget", r.ergebnis === "gruen" ? "gruen" : "rot");
-  actionsOutput("budget_grund", r.grund.replaceAll("\n", " ").slice(0, 300));
 }
 
 /** Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C); die Logik liegt in lib/pflege-stichprobe.ts */
@@ -1089,7 +1106,7 @@ switch (command) {
     pflegeZiel1Cmd();
     break;
   case "discover-publish":
-    discoverPublish(need(args[0], "RUN_DIR"));
+    discoverPublish(need(args[0], "RUN_DIR"), args[1]);
     break;
   case "holidays":
     print(await loadFreeDays(need(args[0], "FROM"), need(args[1], "TO")));

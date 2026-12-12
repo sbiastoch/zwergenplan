@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
+import { budgetStateMessage } from "../lib/katalog-budget.ts";
 import type { ProviderRawV2, UnitState } from "../lib/raw.ts";
 import { type BudgetRunner, katalogBudget } from "./katalog-budget.ts";
 import { restateVerworfen } from "./pflege.ts";
@@ -69,12 +70,34 @@ function setup(o: { rot?: boolean } = {}) {
   write(repo.dir, "data/discover/nuernberg.json", json(state));
   write(repo.dir, "data/kosten.csv", "kopf\nzeile\n");
   repo.git("commit", "-qam", "data: Pflege 2026-10-06 (1 Seite angehängt)\n\nPlan 0049, E5");
+  writeProof(runDir, "angehaengt.json");
+  return { repo, runDir, base, git: (args: string[]) => repo.git(...args).trim() };
+}
+
+/** Beweis und Liste der Seiten (`angehaengt.json` bzw. `wuerde-anhaengen.json`) im Laufverzeichnis */
+function writeProof(runDir: string, file: string) {
   write(runDir, `beweis/${P}/0/${P}.json`, json(rawOf({ [`seite:${NEW}`]: unit("neu") })));
+  const page = { url: NEW, kind: "html", use: "termine" };
   write(
     runDir,
-    "angehaengt.json",
-    JSON.stringify([{ anbieter: P, url: NEW, einheit: `seite:${NEW}`, beweis: `beweis/${P}/0/${P}.json` }]),
+    file,
+    JSON.stringify([{ anbieter: P, url: NEW, einheit: `seite:${NEW}`, beweis: `beweis/${P}/0/${P}.json`, page }]),
   );
+}
+
+/** Trockenlauf: kein Commit seit dem Start, die Seiten stehen nur in `wuerde-anhaengen.json` */
+function dryRunSetup() {
+  const repo: TempRepo = tempRepo("zp-katalog-budget-trocken-");
+  const runDir = mkdtempSync(join(tmpdir(), "zp-katalog-budget-run-"));
+  cleanup.push(repo.remove, () => rmSync(runDir, { recursive: true, force: true }));
+  write(repo.dir, "data/providers.yaml", `- id: ${P}\n  programme:\n    - url: ${OLD}\n`);
+  write(repo.dir, "data/raw/familientreff-beispiel.json", json(rawOf({ [`seite:${OLD}`]: unit("alt") })));
+  mkdirSync(join(repo.dir, "node_modules"));
+  write(repo.dir, ".gitignore", "node_modules\n");
+  repo.git("add", "-A");
+  repo.git("commit", "-qm", "start");
+  writeProof(runDir, "wuerde-anhaengen.json");
+  const base = repo.git("rev-parse", "HEAD").trim();
   return { repo, runDir, base, git: (args: string[]) => repo.git(...args).trim() };
 }
 
@@ -82,11 +105,17 @@ function setup(o: { rot?: boolean } = {}) {
  * Fake-Runner: merkt sich die Schritte mit Verzeichnis. `size` ist rot, wenn die Rohdatei die Einheit `grossUnit`
  * enthält oder die Markierung `data/budget-rot` liegt; `failStep` macht einen anderen Schritt rot.
  */
-function runner(o: { grossUnit?: string; failStep?: string } = {}) {
+function runner(o: { grossUnit?: string; failStep?: string; failIn?: string; onStep?: (cwd: string) => void } = {}) {
   const steps: Array<{ args: string; cwd: string }> = [];
   const run: BudgetRunner = (_cmd, args, cwd) => {
     steps.push({ args: args.join(" "), cwd });
-    if (args.join(" ") === o.failStep) return { ok: false, output: "Transit-Gate rot\n" };
+    o.onStep?.(cwd);
+    if (args.join(" ") === o.failStep && (!o.failIn || cwd.endsWith(o.failIn)))
+      return {
+        ok: false,
+        output:
+          "Error: Transit-Gate rot\n    at main (file:///x/cli.ts:1:1)\n    at async run (node:internal/x:2:2)\nNode.js v24.0.0\n",
+      };
     if (args[0] !== "size") return { ok: true, output: "" };
     const raw = readFileSync(join(cwd, "data/raw/familientreff-beispiel.json"), "utf8");
     if (existsSync(join(cwd, "data/budget-rot"))) return { ok: false, output: "Daten (site.json): 260 kB > 250 kB\n" };
@@ -105,7 +134,7 @@ const budget = (s: ReturnType<typeof setup>, run: BudgetRunner, gate: () => void
     run,
     restate: (v) => restateVerworfen(join(s.repo.dir, "data"), v),
     gate,
-    stateMessage: "data: Pflege (Zustand)",
+    stateMessage: (v) => budgetStateMessage("2026-10-06", v),
   });
 const subjects = (s: ReturnType<typeof setup>) => s.git(["log", "--format=%s"]).split("\n");
 const stateOf = (s: ReturnType<typeof setup>): DiscoverState =>
@@ -117,7 +146,9 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     const { run, steps } = runner();
     const rawBefore = readFileSync(join(s.repo.dir, "data/raw/familientreff-beispiel.json"), "utf8");
     expect(budget(s, run)).toEqual({ ergebnis: "gruen", grund: "Budget mit den Anhängen grün", verworfen: [] });
+    // beide Stände mit demselben Neubau, sonst wären sie nicht vergleichbar (Arch-Review S2, Minor 4)
     expect(steps.map((x) => x.args)).toEqual([
+      "pipeline nightly --build-only",
       "data:build",
       "exec vite build",
       "size",
@@ -139,7 +170,9 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     const r = budget(s, run);
     expect(r).toMatchObject({ ergebnis: "budget", verworfen: [{ anbieter: P, url: NEW }] });
     expect(r.grund).toMatch(/^Budget: Daten \(site\.json\)/);
-    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (1 Seite angehängt)", "start"]);
+    // neuer Text: der alte sagte „angehängt“ (Arch-Review S2, Minor 3)
+    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (Budget rot, 1 Seite verworfen)", "start"]);
+    expect(s.git(["log", "-1", "--format=%B"])).toContain(`Verworfen: ${P} ${NEW}`);
     expect(s.git(["show", "--name-only", "--format=", "HEAD"]).split("\n").sort()).toEqual([
       "data/discover/nuernberg.json",
       "data/kosten.csv",
@@ -159,19 +192,57 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     const r = budget(s, run);
     expect(r.ergebnis).toBe("vorher-rot");
     expect(r.grund).toMatch(/^Budget vor dem Lauf rot \(size\)/);
-    expect(steps.map((x) => x.args)).not.toContain("pipeline nightly --build-only");
-    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (1 Seite angehängt)", "start"]);
+    expect(steps.map((x) => x.args)).toHaveLength(4);
+    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (Build rot, 1 Seite verworfen)", "start"]);
     expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "fehler" }]);
   });
 
   it("Build-Fehler ohne Größenbezug: fehler, nicht budget; verworfen", () => {
     const s = setup();
-    const { run } = runner({ failStep: "pipeline nightly --build-only" });
+    const { run } = runner({ failStep: "pipeline nightly --build-only", failIn: "nachher" });
     const r = budget(s, run);
     expect(r.ergebnis).toBe("fehler");
-    expect(r.grund).toMatch(/^Build mit den Anhängen rot \(pipeline nightly --build-only\): Transit-Gate rot/);
+    // Grund ohne Stapel und Node-Version (Smoke-Lauf: sonst nur „at …“)
+    expect(r.grund).toBe("Build mit den Anhängen rot (pipeline nightly --build-only): Error: Transit-Gate rot");
     expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "fehler" }]);
     expect(subjects(s)[1]).toBe("start");
+  });
+
+  it("Worktree, das sich nicht entfernen lässt: die übrigen gehen trotzdem, danach prune (Arch-Review S2, Minor 9)", () => {
+    const s = setup();
+    // der Runner löscht den Worktree; danach wirft er (Rohdatei fehlt), und `worktree remove` scheitert
+    const { run } = runner({ onStep: (cwd) => rmSync(cwd, { recursive: true, force: true }) });
+    expect(() => budget(s, run)).toThrow(/ENOENT/);
+    expect(s.git(["worktree", "list"]).split("\n")).toHaveLength(1);
+  });
+
+  it("nur messen (Trockenlauf, Arch-Review S2, M2): Seiten im Worktree angehängt, nichts verworfen oder committet", () => {
+    const s = dryRunSetup();
+    const seen: string[] = [];
+    const { run, steps } = runner({
+      grossUnit: `seite:${NEW}`,
+      onStep: (cwd) => {
+        if (cwd.endsWith("nachher")) seen.push(readFileSync(join(cwd, "data/providers.yaml"), "utf8"));
+      },
+    });
+    const r = katalogBudget({ ...budgetArgs(s, run), nurMessen: true });
+    expect(r).toMatchObject({ ergebnis: "budget", verworfen: [] });
+    expect(r.grund).toMatch(/^Budget: Daten \(site\.json\)/);
+    expect(steps.map((x) => x.args)).toHaveLength(8);
+    expect(seen[0]).toContain(`- url: ${NEW}\n      kind: html\n      use: termine`);
+    expect(subjects(s)).toEqual(["start"]);
+    expect(s.git(["status", "--porcelain"])).toBe("");
+    expect(existsSync(join(s.runDir, "budget-verworfen.json"))).toBe(false);
+    expect(readFileSync(join(s.repo.dir, "data/providers.yaml"), "utf8")).not.toContain(NEW);
+    expect(s.git(["worktree", "list"]).split("\n")).toHaveLength(1);
+  });
+
+  it("nur messen ohne Seiten: nichts zu messen", () => {
+    const s = dryRunSetup();
+    writeFileSync(join(s.runDir, "wuerde-anhaengen.json"), "[]");
+    const { run, steps } = runner();
+    expect(katalogBudget({ ...budgetArgs(s, run), nurMessen: true }).ergebnis).toBe("gruen");
+    expect(steps).toEqual([]);
   });
 
   it("ohne Commits seit dem Stand vor dem Lauf: nichts zu messen", () => {
@@ -182,7 +253,10 @@ describe("katalogBudget (Plan 0049, E3)", () => {
   });
 });
 
-const budgetArgs = (s: ReturnType<typeof setup>, run: BudgetRunner) => ({
+const budgetArgs = (
+  s: { git: (a: string[]) => string; repo: TempRepo; base: string; runDir: string },
+  run: BudgetRunner,
+) => ({
   git: s.git,
   root: s.repo.dir,
   base: s.base,
@@ -190,5 +264,5 @@ const budgetArgs = (s: ReturnType<typeof setup>, run: BudgetRunner) => ({
   run,
   restate: () => {},
   gate: () => {},
-  stateMessage: "x",
+  stateMessage: () => "x",
 });

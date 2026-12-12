@@ -16,6 +16,7 @@ import { appendCsvRow, type BrakeKind, type Brakes, brakeHit, costJsonl, summari
 import { DiscoverState, type PflegeErgebnis, type Seite } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
+import type { AngehaengtFile, Verworfen } from "../lib/katalog-budget.ts";
 import {
   type AnhaengenFile,
   careOrder,
@@ -67,7 +68,6 @@ import { canonicalUrl } from "../lib/url.ts";
 import { GateError } from "./discover-git.ts";
 import { proofInput } from "./fetch-inputs.ts";
 import { readRaw, writeJson } from "./files.ts";
-import type { AngehaengtFile, Verworfen } from "./katalog-budget.ts";
 import { refreshProvider } from "./refresh.ts";
 
 interface PflegeDeps {
@@ -166,10 +166,11 @@ export function pflegeArgsError(a: {
 export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const clock = o.clock ?? Date.now;
   const started = clock();
-  const comparison = comparisonRaws(o.raws, o.catalog, o.today);
+  // in beiden Modi nachgeführt (Arch-Review S2, Minor 1): Eine angehängte Seite gilt bei späteren Anbietern als
+  // bekannt, ihre Einheit steht im Vergleich (`fremder-anbieter`); so zeigt der Trockenlauf, was live entstünde
+  let comparison = comparisonRaws(o.raws, o.catalog, o.today);
   const rejected = rejectedUrls(Object.values(o.states).filter((s) => s !== undefined));
   const umbrellas = umbrellaHosts(o.catalog);
-  // live nachgeführt: eine angehängte Seite gilt bei späteren Anbietern als bekannt
   let catalog: readonly Provider[] = o.catalog;
   const byId = new Map(o.catalog.map((p) => [p.id, p] as const));
   const durable = new Map(
@@ -372,7 +373,6 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       );
       try {
         o.live.commit({ id, urls, message });
-        catalog = catalog.map((p) => (p.id === id ? current : p));
       } catch (e) {
         if (!(e instanceof GateError)) throw e;
         // zurückgenommen (commitProgrammePages): im nächsten Lauf wieder, nicht 8 Wochen Ruhe
@@ -380,17 +380,28 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         for (const m of mine) {
           m.seite.ergebnis = "fehler";
           m.seite.grund = e.message.slice(0, 300);
-          Object.assign(m.cand, { ergebnis: "fehler", grund: e.message });
+          m.cand.ergebnis = "fehler";
+          m.cand.grund = e.message;
         }
         mine.length = 0;
       }
     }
     // abgebrochen: live nichts committet, also auch nichts angehängt; der Trockenlauf nennt die Beweise trotzdem
     if (o.live && abort) mine.length = 0;
+    if (mine.length > 0) {
+      catalog = catalog.map((p) => (p.id === id ? current : p));
+      comparison = comp;
+    }
     for (const { proof } of mine) {
       append.push({ anbieter: id, page: proof.page, neu: proof.neu });
-      if (o.live && proof.beweis)
-        angehaengt.push({ anbieter: id, url: proof.page.url, einheit: unitIdOf(proof.page), beweis: proof.beweis });
+      if (proof.beweis)
+        angehaengt.push({
+          anbieter: id,
+          url: proof.page.url,
+          einheit: unitIdOf(proof.page),
+          beweis: proof.beweis,
+          page: { url: proof.page.url, kind: proof.page.kind, ...pick(proof.page), use: "termine" },
+        });
     }
     rows.push({ ...row, kandidaten, ...(notes.length > 0 ? { hinweise: notes } : {}) });
     if (abort) break;
@@ -424,6 +435,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     kosten: `${costs.total.calls} Aufrufe, ${costs.total.costUsd.toFixed(2)} $ (Schätzung zum API-Gegenwert)`,
     rows,
     hinweise: [...runNotes, ...gateErrors.map((e) => `**rot:** ${e}`)],
+    ...(o.live ? { angehaengt: append.map((a) => ({ anbieter: a.anbieter, url: a.page.url })) } : {}),
   });
   mkdirSync(o.runDir, { recursive: true });
   writeFileSync(join(o.runDir, "report.md"), report);
@@ -448,10 +460,14 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         changedProviders: new Set(append.map((a) => a.anbieter)).size,
       }),
     );
-    writeFileSync(join(o.runDir, "angehaengt.json"), `${JSON.stringify(angehaengt, null, 2)}\n`);
   } else
     for (const [regionId, s] of Object.entries(states))
       writeFileSync(join(o.runDir, `${regionId}.json`), `${JSON.stringify(s, null, 2)}\n`);
+  // für katalog-budget: live die angehängten Seiten, im Trockenlauf die, die angehängt würden (Arch-Review S2, M2)
+  writeFileSync(
+    join(o.runDir, o.live ? "angehaengt.json" : "wuerde-anhaengen.json"),
+    `${JSON.stringify(angehaengt, null, 2)}\n`,
+  );
   // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1)
   writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(append satisfies AnhaengenFile, null, 2)}\n`);
   const lauf: PflegeLauf = {
@@ -490,6 +506,9 @@ export function restateVerworfen(dataDir: string, v: Verworfen): void {
     writeJson(file, markVerworfen(state, v));
   }
 }
+
+/** `render` des Kandidaten, falls gesetzt (Katalogeintrag für `angehaengt.json`) */
+const pick = (page: Anbieter["programme"][number]) => (page.render ? { render: page.render } : {});
 
 /** Vergleichsstand des Anbieters mit der Einheit einer im Lauf angehängten Seite */
 function withUnit(raw: ProviderRaw | undefined, unitId: string, unit: UnitState): ProviderRaw {

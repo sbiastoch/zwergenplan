@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
-import { parse } from "yaml";
+import { parse, stringify } from "yaml";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
@@ -11,11 +11,11 @@ import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
+import { AngehaengtFile } from "../lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
-import { AngehaengtFile } from "./katalog-budget.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
 
 const scratch = mkdtempSync(join(tmpdir(), "zp-pflege-test-"));
@@ -268,6 +268,10 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(readFileSync(join(runDir, "kosten.jsonl"), "utf8")).toContain('"run":"pflege"');
     expect(run.states.nuernberg?.gepflegt).toEqual([{ anbieter: P, datum: TODAY }]);
     expect(run.states.nuernberg?.seiten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
+    // für katalog-budget --nur-messen (Arch-Review S2, M2)
+    const wuerde = AngehaengtFile.parse(JSON.parse(readFileSync(join(runDir, "wuerde-anhaengen.json"), "utf8")));
+    expect(wuerde.map((a) => [a.anbieter, a.page])).toEqual([[P, { url: URL_C, kind: "html", use: "termine" }]]);
+    expect(existsSync(join(runDir, "angehaengt.json"))).toBe(false);
   });
 
   it("lauf.json: Startseiten frei (PFLEGE_CRAWL), gezählte Abrufe, Seiten mit Grund (Nachtrag 3)", async () => {
@@ -441,11 +445,11 @@ afterEach(() => {
 });
 
 /** Arbeitskopie mit dem Fixture-Katalog in `data/providers.yaml`; Commit je Anbieter wie in `cli.ts` (G1 als Fake) */
-function liveRepo(gate: (id: string) => void = () => {}) {
+function liveRepo(gate: (id: string) => void = () => {}, yaml = FIXTURE_YAML) {
   const repo = tempRepo("zp-pflege-live-");
   repos.push(repo);
   mkdirSync(join(repo.dir, "data"), { recursive: true });
-  writeFileSync(join(repo.dir, "data/providers.yaml"), FIXTURE_YAML);
+  writeFileSync(join(repo.dir, "data/providers.yaml"), yaml);
   repo.git("add", "-A");
   repo.git("commit", "-qm", "start");
   const git = (args: string[]) => repo.git(...args).trim();
@@ -488,8 +492,15 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     // angehaengt.json für katalog-budget: Einheit und Rohdatei des Beweises
     const angehaengt = AngehaengtFile.parse(JSON.parse(readFileSync(join(runDir, "angehaengt.json"), "utf8")));
     expect(angehaengt).toEqual([
-      { anbieter: P, url: URL_C, einheit: `seite:${URL_C}`, beweis: `beweis/${P}/0/${P}.json` },
+      {
+        anbieter: P,
+        url: URL_C,
+        einheit: `seite:${URL_C}`,
+        beweis: `beweis/${P}/0/${P}.json`,
+        page: { url: URL_C, kind: "html", use: "termine" },
+      },
     ]);
+    expect(existsSync(join(runDir, "wuerde-anhaengen.json"))).toBe(false);
     expect(existsSync(join(runDir, angehaengt[0]?.beweis ?? "fehlt"))).toBe(true);
   });
 
@@ -520,6 +531,31 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     };
     await expect(pflege({ pages: PAGES, live: broken })).rejects.toThrow(/G2/);
     expect(new GateError("x")).toBeInstanceOf(Error);
+  });
+
+  it("Abbruch nach einem Beweis: nichts committet, der Bericht nennt die Seite nicht „Angehängt“ (Arch-Review S2, Minor 2)", async () => {
+    const { subjects } = liveRepo();
+    const neu2 = `${HOME}/neu2`;
+    // Zeit läuft ab, nachdem der erste Kandidat bewiesen ist (vor dem zweiten)
+    let ticks = 0;
+    const { run } = await pflege({
+      pages: {
+        [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Krabbelturnen</a>`),
+        [URL_A]: KRABBEL,
+        [URL_C]: MASSAGE,
+        [neu2]: course("Krabbelturnen"),
+      },
+      clock: () => (ticks++ < 3 ? 0 : 10 ** 12),
+      live: liveRepo().live,
+    });
+    expect(run.abort).toBe("zeit");
+    expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["anhaengen"]);
+    expect(run.append).toEqual([]);
+    expect(subjects()).toEqual(["start"]);
+    expect(run.report).toMatch(/## Angehängt \(0\)\n\nkeine/);
+    expect(run.report).toMatch(
+      /## Bewiesen, nicht angehängt \(1\)\n\n- familientreff-beispiel: https:\/\/example\.org\/familientreff\/neu /,
+    );
   });
 
   it("Ziel 3 als Durchlauf: erst deckungsgleich ohne Commit, dann 404 seit zwei Tagen → angehängt, Ersatz im Commit", async () => {
@@ -618,5 +654,34 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     });
     expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["anhaengen", "deckungsgleich"]);
     expect(run.append).toHaveLength(1);
+  });
+
+  it("Trockenlauf wie live: angehängte Seite bei späteren Anbietern bekannt, ihre Einheit im Vergleich (Arch-Review S2, Minor 1)", async () => {
+    // Klon 2 am selben Ort wie Klon 1; seine Website verlinkt die neue Seite von Klon 1 und eine eigene Fassung davon
+    const [k1, k2] = clones as [Anbieter, Anbieter];
+    const nah: Anbieter = { ...k2, venues: k2.venues.map((v, i) => ({ ...v, geo: k1.venues[i]?.geo ?? v.geo })) };
+    const fremd = `${k1.url}/babyschwimmen`;
+    const eigen = `${k2.url}/schwimmen`;
+    const pages = {
+      [k1.url]: html(`<a href="${fremd}">Babyschwimmen Kurs</a>`),
+      [`${k1.url}/programm`]: KRABBEL,
+      [fremd]: course("Babyschwimmen"),
+      [k2.url]: html(`<a href="${fremd}">Babyschwimmen Kurs</a> <a href="${eigen}">Schwimmen Kurs</a>`),
+      [`${k2.url}/programm`]: KRABBEL,
+      [eigen]: course("Babyschwimmen"),
+    };
+    const list = [...catalog, k1, nah];
+    const ergebnisse = (run: Awaited<ReturnType<typeof pflege>>["run"]) =>
+      run.rows.map((r) => [r.id, r.kandidaten.map((k) => `${k.url} ${k.ergebnis}`)]);
+    const expected = [
+      [k1.id, [`${fremd} anhaengen`]],
+      [k2.id, [`${eigen} fremder-anbieter`]],
+    ];
+    const dry = await pflege({ pages, catalog: list, participants: [k1.id, k2.id], raws: {} });
+    expect(ergebnisse(dry.run)).toEqual(expected);
+    const { live, subjects } = liveRepo(() => {}, stringify(list));
+    const wet = await pflege({ pages, catalog: list, participants: [k1.id, k2.id], raws: {}, live });
+    expect(ergebnisse(wet.run)).toEqual(expected);
+    expect(subjects()).toEqual([`data: Programmseite für ${k1.id} (1)`, "start"]);
   });
 });
