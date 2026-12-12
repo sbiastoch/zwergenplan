@@ -1,0 +1,3 @@
+# Zeitreihe der Läufe (Plan 0032, E8): Nachtlauf, Entdecken und Pflege hängen je eine Zeile ans Ende. Union statt
+# Konflikt, wenn ein Lauf auf einem älteren Stand lief und per `pull --rebase` nachholt (Arch-Review S2 zu Plan 0049, M1).
+data/kosten.csv merge=union

@@ -12,8 +12,11 @@ import { changedPaths, type Git, rebaseAndPush } from "./publish.ts";
 
 const CATALOG_PATH = "data/providers.yaml";
 const STATE_PATHS = ["data/discover", "data/kosten.csv"] as const;
-/** alles, was Commits des Entdeckens berühren dürfen */
-const DISCOVER_PATHS = [CATALOG_PATH, "data/raw", ...STATE_PATHS];
+/** alles, was Commits des Entdeckens bzw. der Pflege berühren dürfen; die Pflege schreibt nie nach `data/raw` */
+const PUBLISH_PATHS = {
+  entdecken: [CATALOG_PATH, "data/raw", ...STATE_PATHS],
+  pflege: [CATALOG_PATH, ...STATE_PATHS],
+} as const;
 
 /** G1 rot: der Anbieter wird nicht aufgenommen, der Lauf geht weiter. Jeder andere Fehler bricht den Lauf ab. */
 export class GateError extends Error {}
@@ -121,10 +124,15 @@ export interface PushedCommit {
 
 /**
  * Push der Commits des Laufs nach `main` (E7.9) wie der Nachtlauf (`rebaseAndPush`). Liefert die Commits nach dem
- * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push.
+ * Rebase (für das Issue mit Commit-Links, E7.10); ohne eigene Commits kein Push. Vorher prüft es die Pfade je `lauf`
+ * und G2 über alle Commits (Pflege: nur Anhänge an `programme`).
  */
-export function publishDiscover(o: { git: Git; validate: () => void }): { pushed: boolean; commits: PushedCommit[] } {
+export function publishDiscover(o: { git: Git; validate: () => void; lauf?: "entdecken" | "pflege" }): {
+  pushed: boolean;
+  commits: PushedCommit[];
+} {
   const { git } = o;
+  const lauf = o.lauf ?? "entdecken";
   if (git(["rev-parse", "--abbrev-ref", "HEAD"]) !== "main") throw new Error("publish nur auf main (ADR 0002)");
   onlyPaths(git, []);
   if (Number(git(["rev-list", "--count", "origin/main..HEAD"])) === 0) return { pushed: false, commits: [] };
@@ -135,9 +143,19 @@ export function publishDiscover(o: { git: Git; validate: () => void }): { pushed
   const touched = [...new Set(git(["log", "--name-only", "--format=", "origin/main..HEAD"]).split("\n"))].filter(
     Boolean,
   );
-  const foreign = touched.filter((p) => !within(p, DISCOVER_PATHS));
+  const foreign = touched.filter((p) => !within(p, PUBLISH_PATHS[lauf]));
   if (foreign.length > 0)
     throw new Error(`Commits des Entdeckens ändern fremde Pfade, nichts gepusht:\n  ${foreign.join("\n  ")}`);
+  // G2 noch einmal über alle Commits, mit dem Code dieses Jobs (Arch-Review S2, Minor 5): gegen den Stand, auf dem der
+  // Lauf aufbaut, nicht gegen ein inzwischen weiteres main
+  const base = git(["merge-base", "origin/main", "HEAD"]);
+  const d = catalogDiff(parse(git(["show", `${base}:${CATALOG_PATH}`])), parse(git(["show", `HEAD:${CATALOG_PATH}`])), {
+    allowProgrammeAppend: lauf === "pflege",
+  });
+  if (!d.ok)
+    throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, nichts gepusht:\n  ${d.errors.join("\n  ")}`);
+  if (lauf === "pflege" && d.added.length > 0)
+    throw new Error(`G2: Die Pflege nimmt keine Anbieter auf (${d.added.join(", ")}), nichts gepusht`);
   let commits: PushedCommit[] = [];
   rebaseAndPush(git, () => {
     // nach dem Rebase (FETCH_HEAD = origin/main) und vor dem Push: so tragen die Links die SHAs auf main

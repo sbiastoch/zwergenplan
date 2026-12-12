@@ -18,12 +18,13 @@ const CATALOG = "- id: alt\n  name: Alt\n  notes:\n    - erste\n";
 const WITH_NEW = `${CATALOG}- id: neu\n  name: Neu\n`;
 
 /** Entfernte Seite auf einem Parkzweig (Pushes nach main gehen), Arbeitskopie auf main; alles über `tempRepo()`. */
-function setup() {
+function setup(o: { catalog?: string; files?: Record<string, string> } = {}) {
   const origin = tempRepo("zp-discover-origin-");
   const work = tempRepo("zp-discover-work-");
   repos.push(origin, work);
-  write(origin.dir, "data/providers.yaml", CATALOG);
+  write(origin.dir, "data/providers.yaml", o.catalog ?? CATALOG);
   write(origin.dir, "data/kosten.csv", "kopf\n");
+  for (const [path, text] of Object.entries(o.files ?? {})) write(origin.dir, path, text);
   origin.git("add", "-A");
   origin.git("commit", "-qm", "start");
   origin.git("branch", "-M", "main");
@@ -101,10 +102,11 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
   });
 });
 
+const ANBIETER =
+  "- id: alt\n  role: anbieter\n  name: Alt\n  programme:\n    - url: https://example.org/a\n      kind: html\n      use: termine\n";
+const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n";
+
 describe("commitProgrammePages (Plan 0049, E3: G1, G2 mit Anhang, G4)", () => {
-  const ANBIETER =
-    "- id: alt\n  role: anbieter\n  name: Alt\n  programme:\n    - url: https://example.org/a\n      kind: html\n      use: termine\n";
-  const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n";
   const pflegeSetup = () => {
     const s = setup();
     write(s.work.dir, "data/providers.yaml", ANBIETER);
@@ -215,6 +217,51 @@ describe("publishDiscover (E7.9)", () => {
     work.git("commit", "-qm", "data: Entdecken");
     expect(() => publishDiscover({ git: run, validate: () => {} })).toThrow(/scripts\/boese\.ts/);
     expect(origin.git("rev-parse", "main").trim()).toBe(before);
+  });
+
+  it("Commit, der einen bestehenden Eintrag ändert: kein Push, auch wenn er an G2 im Lauf vorbeikam (Arch-Review S2, Minor 5)", () => {
+    const { origin, work, run } = setup();
+    const before = origin.git("rev-parse", "main").trim();
+    write(work.dir, "data/providers.yaml", CATALOG.replace("Alt", "Anders"));
+    work.git("commit", "-qam", "data: neuer Anbieter x (nuernberg)");
+    expect(() => publishDiscover({ git: run, validate: () => {} })).toThrow(/G2/);
+    expect(origin.git("rev-parse", "main").trim()).toBe(before);
+  });
+
+  it("Pflege: Anhänge gehen durch, ein neuer Eintrag oder data/raw nicht (Arch-Review S2, Minor 5)", () => {
+    const appended = `${ANBIETER}${PAGE}`;
+    const ok = setup({ catalog: ANBIETER });
+    write(ok.work.dir, "data/providers.yaml", appended);
+    ok.work.git("commit", "-qam", "data: Programmseite für alt (1)");
+    expect(publishDiscover({ git: ok.run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    // ohne lauf (Entdecken) ist ein Anhang eine Änderung an einem bestehenden Eintrag
+    const entdecken = setup({ catalog: ANBIETER });
+    write(entdecken.work.dir, "data/providers.yaml", appended);
+    entdecken.work.git("commit", "-qam", "data: Programmseite für alt (1)");
+    expect(() => publishDiscover({ git: entdecken.run, validate: () => {} })).toThrow(/G2/);
+    const neu = setup({ catalog: ANBIETER });
+    write(neu.work.dir, "data/providers.yaml", `${ANBIETER}- id: neu\n  name: Neu\n`);
+    neu.work.git("commit", "-qam", "data: Programmseite für alt (1)");
+    expect(() => publishDiscover({ git: neu.run, validate: () => {}, lauf: "pflege" })).toThrow(/neu/);
+    const raw = setup({ catalog: ANBIETER });
+    write(raw.work.dir, "data/raw/alt.json", "{}\n");
+    raw.work.git("add", "-A");
+    raw.work.git("commit", "-qm", "data: Pflege");
+    expect(() => publishDiscover({ git: raw.run, validate: () => {}, lauf: "pflege" })).toThrow(/data\/raw\/alt\.json/);
+  });
+
+  it("kosten.csv: Zeilen beider Seiten bleiben beim Rebase, ohne Konflikt (.gitattributes, Arch-Review S2, M1)", () => {
+    const attributes = readFileSync(new URL("../../../.gitattributes", import.meta.url), "utf8");
+    const { origin, work, run } = setup({ files: { ".gitattributes": attributes } });
+    // ein Daten-Lauf auf main hängt seine Zeile an, während die Pflege auf dem alten Stand lief
+    origin.git("checkout", "-q", "main");
+    write(origin.dir, "data/kosten.csv", "kopf\nnacht\n");
+    origin.git("commit", "-qam", "data: Nachtlauf");
+    origin.git("checkout", "-q", "parken");
+    write(work.dir, "data/kosten.csv", "kopf\npflege\n");
+    work.git("commit", "-qam", "data: Pflege 2026-10-06 (0 Seiten angehängt)");
+    expect(publishDiscover({ git: run, validate: () => {}, lauf: "pflege" }).pushed).toBe(true);
+    expect(origin.git("show", "main:data/kosten.csv")).toBe("kopf\nnacht\npflege\n");
   });
 
   it("ohne eigene Commits kein Push", () => {
