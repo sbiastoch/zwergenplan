@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`), Arch-Review D1 OK und eingearbeitet; D2 gemessen: 8/8, 6/8 (mit (b) 7/8), 4/8, 5/8, Gegenprobe 5 von 9, Ziel 1 nach Nachtrag 4 verfehlt; Nachtrag 5 vom 2026-12-12: N3 neu entschieden (Option C: Ziel 1 als Nutzenmaß, gepoolt ≥ 70 %; `PFLEGE_WIEDERHOLEN = true`; Korrekturen K, H2 und Blätter-/Formularausschluss nur im Modus `pflege`; Kontrolllauf Seed 49; Schritt F vervollständigt), Entwurf; nächstes: `/plan-review` von Nachtrag 5)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`), Arch-Review D1 OK und eingearbeitet; D2 gemessen: 8/8, 6/8 (mit (b) 7/8), 4/8, 5/8, Gegenprobe 5 von 9, Ziel 1 nach Nachtrag 4 verfehlt; Nachtrag 5 vom 2026-12-12: N3 neu entschieden (Option C: Ziel 1 als Nutzenmaß, gepoolt ≥ 70 %; `PFLEGE_WIEDERHOLEN = true`; Korrekturen K, H2 und Blätter-/Formularausschluss nur im Modus `pflege`; Kontrolllauf Seed 49; Schritt F vervollständigt), unabhängiges Review „Freigabe mit Änderungen“ eingearbeitet; nächstes: N5-1 (Umsetzung))
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1536,7 +1536,9 @@ Verworfen wurden: A (nur hinnehmen; Mütterzentrum und die regelmäßigen Treffs
 
 1. **Ziel 1 wird Nutzenmaß statt Gate.** Erreicht ist es mit einer **gepoolten Quote ≥ 70 %**: Summe der wiedergefundenen Seiten durch Summe der n über alle gültigen Läufe einer Abnahme, in der zählenden Wertung. Seit Punkt 2 ist das die Wertung mit dem zweiten Versuch. In `ziel1.md` steht sie dann schon unter „nach (a)“, denn ein zählender zweiter Versuch ist kein Schatten mehr.
    - **D2:** 24 von 32, also 75 % (nach (a) 72 %). Ziel 1 ist damit als Nutzenmaß erreicht.
-   - Die Messung bleibt: `pflege-ziel1` schreibt `ziel1.md` wie bisher, die Zeilen kommen nach `evals/results.md`, S4 berichtet Ziel 1. Die Zeile „Ziel 1 in diesem Lauf: erreicht | verfehlt“ (≥ 8 von n) und die Gegenprobe bleiben als Messwerte im Bericht. Der Code ändert sich dafür nicht; die gepoolte Quote ist die Summe der Zeilen.
+   - **Offen benannt** (Review Nachtrag 5, Major 5): Die 32 Seitenläufe von D2 liegen auf vier Code-Ständen (8d0aac3, 3a78d87, dbce604, bc00f6c). Unter `scripts/pipeline/` sind sie gleich (`git diff --stat`); zwischen Lauf 2 und 3 änderten sich nur Workflows (`discover.yml`, `nightly.yml`, `ci.yml`, Plan 0062), sonst `evals/pflege-ziel1-gemessen.json` und `data/`. Die Wertung mit (b) ist rückwirkend: In D2 lief der zweite Versuch nur als Schatten, gezählt wird er erst ab dieser Entscheidung. Beides ist hingenommen, weil der Schatten dasselbe Verfahren ist (Nachtrag 4, „Entscheid nach D2“) und die Quote auch nach (a) über 70 % liegt.
+   - **Folge der Schwelle** (Entscheid): Fällt eine spätere Messung von Ziel 1 gepoolt unter 70 %, ist das ein Befund vor N1 bzw. vor dem nächsten Ausbau, und die Änderung, die den Rückgang verursacht, wird zurückgenommen.
+   - Die Messung bleibt: `pflege-ziel1` schreibt `ziel1.md` wie bisher, die Zeilen kommen nach `evals/results.md`, S4 berichtet Ziel 1. Die Zeile „Ziel 1 in diesem Lauf“ (≥ 8 von n) und die Gegenprobe bleiben als Messwerte im Bericht. Im Code ändert sich dafür nur der Wortlaut: „Ziel 1 in diesem Lauf (Regel Nachtrag 4, nur Messwert): …“ (Review, offene Frage 3). Die gepoolte Quote ist die Summe der Zeilen.
    - Die Abnahme mit vier Läufen und Gegenprobe kommt erst mit einem größeren Pool zurück (`docs/ideas.md`, unten).
 2. **`PFLEGE_WIEDERHOLEN = true`** (N3 b), wie in Nachtrag 4, „Schritt E mit D1“ für den Fall vorgesehen, dass (b) hilft (+1 Treffer, Yoga). Kein Wechsel des Modells (M2). Kosten: 14–18 zweite Versuche je Messlauf, zusammen etwa 0,03 $.
 3. **Korrekturen K und H2** und der **Blätter- und Formularausschluss**, klein und test-first (unten). Sie ändern keine Rangfolge der Erkundung.
@@ -1544,7 +1546,7 @@ Verworfen wurden: A (nur hinnehmen; Mütterzentrum und die regelmäßigen Treffs
 5. **Kein neuer Viererlauf.** Die Korrekturen weisen Unit-Tests mit den echten Fällen nach, dazu ein Kontrolllauf Seed 49 (unten). Danach Schritt F.
 
 **Begründung der Schwelle** (CLAUDE.md verlangt sie schriftlich, wenn eine Schwelle sinkt; Ziel 1 ist ein Planziel, keine Architekturregel, also kein ADR; dieselbe Begründung steht im Commit der Umsetzung):
-- **Die Regel von Nachtrag 4 verlangte ungewollt 100 %.** „8 von 10“ war als Quote von 80 % gemeint. Mit „Schwelle bleibt absolut 8“ und n = 8 heißt es 8 von 8, viermal hintereinander, also 32 Seitenläufe ohne Fehlschlag. Ein Finder mit echten 90 % besteht das mit etwa 3 % Wahrscheinlichkeit (0,9^32), einer mit 95 % mit etwa 19 % (0,95^32).
+- **Die Regel von Nachtrag 4 war bewusst streng, ihre Folge unterschätzt.** „8 von 10“ stand ursprünglich für eine Quote von 80 %. Nachtrag 4 hielt die Schwelle absichtlich absolut bei 8 (Messregel, Begründung: „Die Regel senkt sie nicht“). Mit n = 8 heißt das aber 8 von 8, viermal hintereinander, also 32 Seitenläufe ohne Fehlschlag. Ein Finder mit echten 90 % besteht das mit etwa 3 % Wahrscheinlichkeit (0,9^32), einer mit 95 % mit etwa 19 % (0,95^32).
 - **Der Pool ist erschöpft und korreliert.** 14 Anbieter mit 29 Seiten, 24 davon gemessen, 5 frisch. 7 Anbieter haben nur eine Seite und kommen immer mit derselben. Mütterzentrum allein machte 3 der 9 Fehlschläge aus. Eine Gegenprobe gegen Überanpassung ist auf diesem Pool nicht mehr sauber zu fahren.
 - **80 % läge im Rauschen.** Bei 32 Seitenläufen reicht das 95-%-Intervall um die gemessenen 75 % (Wilson) von etwa 58 % bis 87 %. Eine Schwelle von 80 % entschiede also der Zufall der Ziehung, nicht der Finder.
 - **70 % hält den heutigen Stand fest.** Die Schwelle ist ohne K und H2 erfüllt (72 % bzw. 75 %). Sie fällt, sobald eine spätere Änderung zwei der heutigen 24 Treffer kostet (22 von 32 sind 69 %). Gegenüber dem Oktober (20–30 %) lohnt sich die Pflege damit klar.
@@ -1562,7 +1564,8 @@ Verworfen wurden: A (nur hinnehmen; Mütterzentrum und die regelmäßigen Treffs
 
 **K – gleicher Text heißt doppelt** (in `rankPages`, neben dem Vergleich per `normalizeUrl`).
 - Verglichen wird `page.text` nach `replace(/\s+/g, " ").trim()`, nur bei nicht leerem Text.
-- **Belegt** ist ein Text, wenn eine im Lauf erfolgreich abgerufene Seite aus `scope.known` (also eine Katalogseite) ihn hat. Ein Kandidat mit belegtem Text ist doppelt.
+- **Belegt** ist ein Text, wenn eine im Lauf erfolgreich abgerufene Seite ihn hat, die selbst nicht Kandidat werden darf, weil sie schon bekannt oder bewertet ist: eine Seite aus `scope.known` (Katalogseite) oder eine Seite, die `skip` herausnimmt (abgelehnt oder in Ruhe, `io/pflege.ts`). Ein Kandidat mit belegtem Text ist doppelt. Ohne die zweite Hälfte würde der Zwilling `/index.php/x.html` einer abgelehnten oder ruhenden Seite `/x.html` Kandidat, denn `skip` greift in `rankPages` vor dem Vergleich (Review Nachtrag 5, Major 1).
+- Die belegten Texte sammelt ein **Vorlauf über alle Seiten** des Laufs, bevor die Kandidaten bewertet werden. So belegt eine Katalogseite ihren Text auch, wenn sie erst nach dem Kandidaten abgerufen wurde.
 - Unter Kandidaten mit gleichem Text bleibt **der mit der kürzesten URL** (Zeichen der `finalUrl`), bei gleicher Länge der alphabetisch erste. So bleibt `/x.html`, nicht `/index.php/x.html`, unabhängig von der Reihenfolge der Erkundung.
 - Die übrigen bekommen den Grund `doppelt (gleicher Text wie <url>)`, zählen nicht zu den 5 Kandidaten und stehen so in `lauf.json`.
 - K wirkt vor der Grenze von 5 Kandidaten. Beim Mütterzentrum rückt `kurse-kopie` damit von Platz 6 auf Platz 4.
@@ -1580,10 +1583,11 @@ Verworfen wurden: A (nur hinnehmen; Mütterzentrum und die regelmäßigen Treffs
 - Umfang: etwa 10 Zeilen.
 
 **Blätter- und Formularausschluss** (Schutz für Ziel 2; neue reine Funktion `pagingOrForm(url): "Blätterseite" | "Formularseite" | undefined` in `lib/site-crawl.ts`, geprüft in `rankPages` direkt nach `neverCandidate`, für `p.url` und `finalUrl`).
-- **Blätterseite:** ein Query-Schlüssel `pageindex`, `page`, `seite`, `paged`, `pg`, `start` oder `offset` mit einer Zahl als Wert (`/[?&](pageindex|page|seite|paged|pg|start|offset)=\d+(&|$)/i`), oder ein Pfad, der auf `/page/<Zahl>` bzw. `/seite/<Zahl>` endet (`/\/(page|seite)\/\d+\/?$/i`). Fund: Zoff `?pageindex=14&component-id=…` in drei Läufen. Ein Startdatum als Zahl (`?start=20261201`) trifft die Regel auch; das ist ebenfalls ein wandernder Ausschnitt.
+- **Blätterseite:** ein Query-Schlüssel `pageindex`, `page`, `seite`, `paged` oder `pg` mit einer Zahl **≥ 2** als Wert, ein Query-Schlüssel `start` oder `offset` mit einer Zahl ≥ 1, oder ein Pfad, der auf `/page/<Zahl ≥ 2>` bzw. `/seite/<Zahl ≥ 2>` endet. Die erste Seite (`?page=1`, `?start=0`) ist die Liste selbst und bleibt Kandidat (Review Nachtrag 5, Minor). Fund: Zoff `?pageindex=14&component-id=…` in drei Läufen. Ein Startdatum als Zahl (`?start=20261201`) trifft die Regel auch; das ist ebenfalls ein wandernder Ausschnitt.
 - **Formularseite:** ein Query-Schlüssel, der `submit` enthält (`/[?&][^=&]*submit[^=&]*(=|&|$)/i`), oder als letztes Pfadsegment ohne Endung genau `anmeldung`, `kursanmeldung`, `onlineanmeldung` oder `anmeldeformular`. Funde: Post SV `/kursanmeldung/?Kurse_submit` (Lauf 51), FBS `/kursprogramm/anmeldung/` (Nachtrag 4, `ohne-ertrag`).
 - Solche Seiten werden **weiter besucht**, ihre Links weiter verfolgt (also kein Eintrag in `neverVisit`). Sie werden nur nie Kandidat; der Grund steht in `lauf.json`.
-- Nicht betroffen: `?page=kurse` (kein Zahlwert), `?id=14`, `?p=123` (WordPress-Beitrag), `?anmeldung=offen`, `/kurse-mit-anmeldung/`. Katalogseiten wie `…eventcalendar?…&page=2` (CVJM) sind ohnehin bekannt (`neverCandidate`) und bleiben im Pool von `pflege-stichprobe`.
+- Nicht betroffen: `?page=1`, `?page=kurse` (kein Zahlwert), `?id=14`, `?p=123` (WordPress-Beitrag), `?anmeldung=offen`, `/kurse-mit-anmeldung/`. Katalogseiten wie `…eventcalendar?…&page=2` (CVJM) sind ohnehin bekannt (`neverCandidate`) und bleiben im Pool von `pflege-stichprobe`.
+- **Messregel** (Review Nachtrag 5, Minor): Zieht `pflege-stichprobe` eine Blätter- oder Formularseite, kann der Finder sie nie anhängen. Sie gilt darum als „nicht erkennbar“ wie eine Seite ohne Kleinkindbezug (`recognizable` in `lib/pflege-stichprobe.ts` prüft `pagingOrForm` an der gezogenen URL). Der Pool selbst bleibt gleich.
 - Grund: Eine Blätterseite zeigt einen wandernden Ausschnitt einer Liste; die Liste selbst gehört an die erste Seite, Folgeseiten setzt ein Mensch (`follow`, Nicht-Ziele, Hinweis „Liste blättert“). Ein Formular ist keine Programmseite. Beides wären Fehlanhänge in Ziel 2.
 - Umfang: etwa 12 Zeilen.
 
@@ -1611,7 +1615,8 @@ Die echten Fälle stehen als gekürzte Texte und echte URLs im Test (Abrufe der 
 - K:
   - „gleicher Text heißt doppelt, die kürzere URL bleibt (Nachtrag 5, K, wie Mütterzentrum)“: die neun Seiten des Mütterzentrums aus `lauf.json` (Lauf 51), `…_omas.html` und `…_aktuell.html` je zweimal, einmal unter `/index.php/`, mit gleichem Text. `kurse-kopie.html` ist Kandidat, die beiden `/index.php/`-Fassungen haben den Grund `doppelt (gleicher Text wie …)`, höchstens 5 Kandidaten.
   - „die kürzere URL bleibt, auch wenn die längere zuerst besucht wurde (Nachtrag 5, K)“.
-  - „Text einer Katalogseite ist belegt: Kandidat mit diesem Text ist doppelt (Nachtrag 5, K)“.
+  - „Text einer Katalogseite ist belegt: Kandidat mit diesem Text ist doppelt, auch wenn die Katalogseite erst nach ihm abgerufen wurde (Nachtrag 5, K, Vorlauf)“.
+  - „Zwilling einer abgelehnten oder ruhenden Seite ist doppelt (Nachtrag 5, K, Review Major 1)“: `skip` nimmt `/x.html` heraus, `/index.php/x.html` mit gleichem Text hat den Grund `doppelt (gleicher Text wie /x.html)`.
   - „nur Leerraum verschieden ist gleich; ein Wort verschieden bleibt zwei Kandidaten (Nachtrag 5, K)“.
 - H2:
   - „regelmäßig mit Uhrzeit (Nachtrag 5, H2, wie famalie)“: „Immer mittwochs von 15:30 - 18:00 Uhr“ mit Eltern-Kind-Treff für Babys, und „Immer dienstags von 09:30 - 11:30 Uhr“ mit Krabbelgruppe, je ohne Datum: Kandidat, Grund `regelmäßig mit Uhrzeit`.
@@ -1621,14 +1626,17 @@ Die echten Fälle stehen als gekürzte Texte und echte URLs im Test (Abrufe der 
 - Blätter- und Formularausschluss:
   - „Blätterseite nie Kandidat, aber besucht und ihre Links verfolgt (Nachtrag 5, wie Zoff)“: `https://zoff-harmonie.de/seiten/aktuelles/kurse-und-veranstaltungen?pageindex=14&component-id=10eadc9a-fffa-4a85-a5c5-c1138d530500` mit Signal und Kleinkindbezug hat den Grund `Blätterseite`; eine von ihr verlinkte Seite wird besucht.
   - „Formularseite nie Kandidat (Nachtrag 5, wie Post SV)“: `https://post-sv.de/kursanmeldung/?Kurse_submit` und `/kursprogramm/anmeldung/` haben den Grund `Formularseite`.
-  - `pagingOrForm` direkt: `?page=2`, `?seite=3`, `?paged=2`, `?start=10`, `/page/2/` sind Blätterseiten; `?page=kurse`, `?id=14`, `?p=123`, `?anmeldung=offen`, `/kurse-mit-anmeldung/` sind nichts.
+  - `pagingOrForm` direkt: `?page=2`, `?seite=3`, `?paged=2`, `?start=10`, `/page/2/` sind Blätterseiten; `?page=1`, `?start=0`, `/page/1/`, `?page=kurse`, `?id=14`, `?p=123`, `?anmeldung=offen`, `/kurse-mit-anmeldung/` sind nichts.
   - Auch über `finalUrl`: Eine Weiterleitung auf eine Blätterseite ist Blätterseite.
 
 **`lib/site-crawl-alle.test.ts`:** „Modus alle unverändert (Nachtrag 5)“: eine Fake-Website mit den vier Fällen (zwei Seiten mit gleichem Text unter `/x.html` und `/index.php/x.html`, eine Blätterseite `?pageindex=14`, eine Formularseite `?Kurse_submit`, eine Seite mit „Immer mittwochs …“). Mit `findScope` und den Grenzen von `io/discover.ts` (`rank: "alle"`, `maxFetches: MAX_FIND_FETCHES`) besucht `exploreSite` alle in derselben Reihenfolge wie vor Nachtrag 5, und `findPages` gibt alle fünf weiter. `neverVisit` ist für die vier URLs `false`. Die erwartete Reihenfolge wird vor der Umsetzung auf dem heutigen Code festgehalten (test-first: grün vorher und nachher).
 
 **`io/nightly.test.ts`:** „Nachtlauf erreicht den Code der Pflege nicht (Nachtrag 5)“: die transitive Importhülle ab `scripts/pipeline/io/nightly.ts`, gebildet mit `importsOf` aus `scripts/lib/import-graph.ts` und `readFileSync` (ohne git), enthält weder `lib/site-crawl.ts` noch `lib/pflege.ts` noch `lib/pflege-stichprobe.ts` noch `io/pflege.ts`.
 
-**`lib/pflege-stichprobe.test.ts`:** „Pool unverändert: eine Katalog-Terminseite mit `?page=2` bleibt im Pool (Nachtrag 5)“, denn `neverCandidate` ändert sich nicht.
+**`lib/pflege-stichprobe.test.ts`:**
+- „Pool unverändert: eine Katalog-Terminseite mit `?page=2` bleibt im Pool (Nachtrag 5)“, denn `neverCandidate` ändert sich nicht.
+- „recognizable: gezogene Blätter- oder Formularseite ist nicht erkennbar (Nachtrag 5)“.
+- Die Tests mit der Zeile „Ziel 1 in diesem Lauf“ erwarten den Wortlaut „(Regel Nachtrag 4, nur Messwert)“.
 
 **`io/pflege.test.ts`:**
 - „Standard `PFLEGE_WIEDERHOLEN`: ohne Angabe zählt der zweite Versuch, kein Schatteneintrag (Nachtrag 5)“.
@@ -1639,8 +1647,10 @@ Die echten Fälle stehen als gekürzte Texte und echte URLs im Test (Abrufe der 
 
 - **N5-1 – Umsetzung:** test-first wie oben; `pnpm verify`. `pnpm e2e:local --affected` meldet keine Spec (nur Pipeline und Doku). Kein `/browser-review` (keine UI). Kein `/arch-review`: kein neues Modul, keine Abhängigkeit, kein Schema, unter 200 Zeilen. Die Hauptsession bringt den Commit nach `main`, die CI muss grün sein.
 - **N5-2 – Kontrolllauf Seed 49** (trocken, ohne `meiden`, auf dem Commit von N5-1 auf `main`): `gh workflow run discover.yml --ref main -f lauf=pflege -f modus=trocken -f stichprobe=49`, etwa 30 Minuten. Verfahrensregel zum Auslösen wie in Nachtrag 4 (nicht neben Nachtlauf oder Pflege; die Sperre aus Plan 0062 lehnt sonst ab).
+  - **Was er belegt** (Review Nachtrag 5, Minor): nur „nicht schlechter“ auf den Seiten von Seed 49. Seed 49 enthält weder Mütterzentrum noch famalie; die Wirkung von K und H2 belegen allein die Unit-Tests mit den echten Fällen.
   - **Bestanden** mit x = n bei n ≥ 8, also nicht schlechter als 8/8 aus D2, Lauf 1. Seed 49 zieht dieselben Seiten wie dort, solange sich der Pool nicht geändert hat; `neu` in `ziel1.md` zeigt es.
-  - Ein Fehlschlag mit „Beweis: deckungsgleich“ bei Eva Kauper `babymassage` ist die bekannte Streuung (#9) und keine Regression; das Ergebnis nennt ihn.
+  - **n < 8:** Der Lauf ist ungültig, wie in Nachtrag 4. Ersatz ist der nächste freie Seed ab 61 ohne `meiden`; das Ergebnis nennt ihn.
+  - **Bekannte Streuung, F startet** (Review, offene Frage 2, Empfehlung vorab): Liefert eine in D2 gefundene Seite im Kontrolllauf auch im zweiten Versuch keinen Ertrag (`ohne-ertrag` nach beiden Versuchen) oder ist sie wie Eva Kauper `babymassage` (#9) `deckungsgleich`, gilt das als Streuung von Haiku und nicht als Regression. Das Ergebnis nennt den Fall, und F startet.
   - Jeder andere Fehlschlag wird an `lauf.json` analysiert. Liegt die Ursache in K, H2 oder dem Ausschluss (Grund `doppelt (gleicher Text …)`, `Blätterseite`, `Formularseite`, oder ein neuer H2-Kandidat verdrängt das Ziel über „Grenze 5 Kandidaten“), wird die Korrektur nachgebessert und der Kontrolllauf wiederholt; F wartet. Liegt sie woanders, ist es ein Befund für den Nutzer, und F wartet auf seinen Entscheid.
   - Danach `gemessen.json` übernehmen wie in Nachtrag 4 (Biome, Commit), die Zeile nach `evals/results.md`.
   - Ziel 4 im selben Lauf aus `lauf.json` (höchstens 30 gezählte Abrufe samt Überziehen um Weiterleitungen, höchstens 5 Beweise; ein zweiter Versuch ist Teil desselben Beweises).
@@ -1660,14 +1670,18 @@ Ersetzt die Beschreibung in Nachtrag 3 und die Ergänzungen in Nachtrag 4; was d
 - **Urteil je Seite** (Nachtrag 3, „Abnahme je Seite“): Ein Agent bereitet es für jede Seite in `wuerde-anhaengen.json` vor.
   - Er ruft die Seite höflich ab (robots.txt, mindestens 1 s je Host) und vergleicht sie mit dem Katalogeintrag und `data/offers.json`.
   - Seine Tabelle hat je Seite: Anbieter, URL, Signalgrund (aus `lauf.json`), Versuch (erster oder zweiter, aus „erster Versuch: …“), die neuen Angebote (Titel, erster Termin), das vorgeschlagene Urteil, den Grund, `sid`-Parameter ja/nein (Arch-Review m11) und ob die Seite für N4 zählt.
-  - Urteile: **Programmseite des Anbieters** (zählt als richtig); **fremder Veranstalter**; **zweite Fassung** einer vorhandenen Seite oder eines anderen Anhangs im selben Lauf; **Blätter- oder Formularseite**; **kein Angebot für 0–3**; **anderes** mit Grund.
+  - Urteile: **Programmseite des Anbieters** (zählt als richtig); **fremder Veranstalter**; **zweite Fassung** einer vorhandenen Seite oder eines anderen Anhangs im selben Lauf; **Blätter- oder Formularseite**; **kein Angebot für 0–3**; **Angebot läuft nicht mehr oder veraltet** (Review Nachtrag 5, Major 4); **anderes** mit Grund. Alle außer dem ersten zählen als falsch.
+  - **Aktualität bei `regelmäßig mit Uhrzeit`** (H2): Der Agent prüft ausdrücklich, ob der Treff noch läuft. Hinweise auf alte Stände sind etwa ein Starttermin in der Vergangenheit (famalie `krabbelgruppe-gruene-zukunft`: „Starttermin 11.03.2025“), ein altes Jahr im Text oder ein Hinweis wie „pausiert“. Ohne Beleg für den heutigen Stand heißt das Urteil „veraltet“.
   - Eigens zu prüfen: BRK `auf-entdeckungsreise-mit-papa-1.html` neben `…-papa.html`, Mütterzentrum `interkulturelle-angebote.html` neben `kurse-kopie.html` (beide mit der Offenen Krabbelgruppe). Taucht eine Blätter- oder Formularseite auf, hat der Ausschluss eine Lücke; das ist ein Befund.
   - Der Nutzer bestätigt die Tabelle oder kehrt Grenzfälle um. Es zählt erst seine Bestätigung.
-- **Ziel 2 erreicht:** mindestens 90 % der Seiten unter „würde anhängen“ sind bestätigte Programmseiten des Anbieters, gemessen je Trockenlauf. Bei weniger als 10 Seiten heißt das: kein falscher Anhang. Das ist gewollt, denn ein falscher Anhang ist der teure Fehler (Begründung oben). Verfehlt der Lauf Ziel 2, folgt ein Nachtrag mit neuem Nutzerentscheid (N1).
+- **Ziel 2 erreicht:** mindestens 90 % der Seiten unter „würde anhängen“ sind bestätigte Programmseiten des Anbieters, gemessen je Trockenlauf. Bei weniger als 10 Seiten heißt das: kein falscher Anhang. Das ist gewollt, denn ein falscher Anhang ist der teure Fehler (Begründung oben).
+  - **Mindestzahl** (Review Nachtrag 5, Major 2): Über beide Trockenläufe zusammen braucht es mindestens 10 geurteilte Seiten. Sind es weniger, folgt ein weiterer Trockenlauf über alle Teilnehmer (ohne `only`), frühestens vier Wochen später, denn ein Trockenlauf schreibt keinen Zustand fort und fände sofort dieselben Seiten. Schon geurteilte URLs zählen nicht noch einmal (`normalizeUrl`). Reicht auch das nicht, entscheidet der Nutzer.
+  - **Vorrang beim Verfehlen** (Review, Major 3): Liegt ein falscher Anhang an einer Korrektur dieses Plans (H, H2, K oder dem Ausschluss), wird erst diese Korrektur zurückgenommen. Die Seiten, die nur durch sie unter „würde anhängen“ standen, fallen aus der Wertung, der Rest wird gewertet. Erreicht der Rest 90 %, gilt Ziel 2 mit dem Rückbau als erreicht. Sonst, und wenn die Zuordnung zu einer Korrektur unklar ist, folgt ein Nachtrag mit neuem Nutzerentscheid (N1).
 - **Ausgewiesen werden außerdem:**
   - die Quote je Signalgrund (Nachtrag 4, Minor 4). Für `… künftige Daten mit Uhrzeit` (H) und `regelmäßig mit Uhrzeit` (H2) gilt sie über beide Trockenläufe zusammen. Liegt sie unter 90 %, wird die Korrektur vor N1 zurückgenommen.
-  - die Anhänge erst im zweiten Versuch, getrennt, mit eigener Quote. Liegt sie unter 90 %, ist das ein Befund zu N3 (b) vor N1.
+  - die Anhänge erst im zweiten Versuch, getrennt, mit eigener Quote. Liegt sie unter 90 %, wird `PFLEGE_WIEDERHOLEN` vor N1 auf `false` zurückgesetzt, und diese Seiten fallen aus der Wertung (Vorrang oben; Review, Major 3).
   - die Seiten mit Signal, die K (`doppelt (gleicher Text …)`) oder der Ausschluss (`Blätterseite`, `Formularseite`) aus den Kandidaten nahm. Ein Mensch sieht nach, ob eine echte Programmseite darunter ist, die sonst fehlt; dann folgt ein Nachtrag.
+  - die Verdrängungen durch H2 (Review Nachtrag 5, Minor): Seiten mit „Grenze 5 Kandidaten“, die ohne die Kandidaten mit `regelmäßig mit Uhrzeit` unter den ersten 5 gewesen wären. Gezählt wird aus `lauf.json` (Grund und Reihenfolge der Kandidaten nach künftigen Terminen und URL).
   - die Zahl für N4 (Nachtrag 3), vom Nutzer bestätigt;
   - Ziel 4 aus `lauf.json` und das Ergebnis von `katalog-budget`.
 - **Ergebnis** in `evals/results.md`, neuer Abschnitt „Seitenfinder – Ziel 2, nur echte Programmseiten“:
@@ -1919,3 +1933,23 @@ Dritter unabhängiger Review: 2 Major, 8 Minor, kein Blocker. Alles ist übernom
 6. Der Test zu `rank: "alle"` nutzt Seiten ohne Feeds und `?anmelden`.
 7. Ein Schreibfehler von `gemessen.json` steht in der Zeile „Ziel 1 in diesem Lauf“, mit Exit 1. Die Datei ist im Format von Biome; beim Übernehmen läuft `biome format`.
 8. Ziel 4: Ein zweiter Versuch ist Teil desselben Beweises.
+
+## Review Nachtrag 5 (unabhängig) (2026-12-12) – Verdict: Freigabe mit Änderungen
+
+Kein Blocker. Alle Punkte sind in Nachtrag 5 eingearbeitet:
+- **Major 1 – Lücke in K:** `skip` (abgelehnt oder in Ruhe, `io/pflege.ts`) greift in `rankPages` vor dem Vergleich der Texte, also würde der Zwilling `/index.php/x.html` einer übersprungenen Seite Kandidat. Jetzt belegt auch der Text übersprungener Seiten. Die belegten Texte sammelt ein Vorlauf über alle Seiten, so zählt auch eine später abgerufene Katalogseite. Zwei Tests dazu.
+- **Major 2 – Mindestzahl für Ziel 2:** mindestens 10 geurteilte Seiten über beide Trockenläufe, sonst ein weiterer Trockenlauf (frühestens vier Wochen später) bzw. der Nutzer.
+- **Major 3 – Vorrang beim Verfehlen in F:** Erst wird die verursachende Korrektur (H, H2, K, Ausschluss) zurückgenommen, ihre Seiten fallen aus der Wertung, der Rest wird gewertet; im Zweifel folgt ein Nachtrag. Ist der zweite Versuch unter 90 % richtig, wird `PFLEGE_WIEDERHOLEN` vor N1 auf `false` zurückgesetzt.
+- **Major 4 – Kategorie „Angebot läuft nicht mehr oder veraltet“** (zählt als falsch). Bei `regelmäßig mit Uhrzeit` prüft der Agent ausdrücklich die Aktualität (famalie „Starttermin 11.03.2025“).
+- **Major 5 – Begründung der Schwelle:** jetzt „bewusst streng, Folge unterschätzt“ (passend zur Messregel von Nachtrag 4). Neu ist eine Folge der Schwelle: Fällt Ziel 1 gepoolt unter 70 %, ist das ein Befund, und die verursachende Änderung wird zurückgenommen. Das Pooling über vier Code-Stände und die rückwirkende Wertung mit (b) sind offen benannt.
+- **Minor:**
+  - Der Kontrolllauf belegt nur „nicht schlechter“, die Wirkung von K und H2 belegen die Unit-Tests.
+  - n < 8 im Kontrolllauf: ungültig, Ersatz-Seed ab 61.
+  - F zählt Verdrängungen durch H2 über die Grenze von 5 Kandidaten.
+  - `pagingOrForm` schließt nur Seitenwerte ≥ 2 aus (bei `start`/`offset` ≥ 1), mit einem Test für `?page=1`.
+  - Eine gezogene Blätter- oder Formularseite zählt in der Messung als „nicht erkennbar“.
+- **Offene Fragen, entschieden:**
+  1. Ziel 2 ≥ 90 % je Lauf, dazu die Mindestzahl.
+  2. Im Kontrolllauf ist eine in D2 gefundene Seite ohne Ertrag auch im zweiten Versuch Streuung, und F startet; sonst entscheidet der Nutzer.
+  3. Die Zeile in `ziel1.md` heißt „Ziel 1 in diesem Lauf (Regel Nachtrag 4, nur Messwert)“, die Tests werden nachgezogen.
+  4. BRK kommt nicht nach `abgestimmt`, famalie und `muetterzentrum-fuerth` schon.
