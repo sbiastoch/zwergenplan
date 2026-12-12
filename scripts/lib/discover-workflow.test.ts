@@ -62,6 +62,7 @@ const runModus = (env: Record<string, string>) => {
       INPUT_LAUF: "entdecken",
       INPUT_ONLY: "",
       INPUT_STICHPROBE: "",
+      INPUT_MEIDEN: "false",
       INPUT_BOOTSTRAP: "false",
       INPUT_TERMS: "",
       INPUT_EVAL: "false",
@@ -336,15 +337,40 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(steps[sample]).toMatchObject({
       id: "stichprobe",
       if: "needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe != ''",
-      env: { SEED: "${{ inputs.stichprobe }}" },
+      env: { SEED: "${{ inputs.stichprobe }}", MEIDEN: "${{ inputs.meiden }}" },
     });
-    expect(steps[sample]?.run).toBe('pnpm pipeline pflege-stichprobe --seed "$SEED"\n');
+    expect(steps[sample]?.run).toBe(
+      'args=(--seed "$SEED")\n[[ "$MEIDEN" == true ]] && args+=(--meiden)\npnpm pipeline pflege-stichprobe "${args[@]}"\n',
+    );
     // auch nach einer roten Pflege, sofern Stichprobe und Lauf ihre Verzeichnisse gemeldet haben
     expect(steps[score]).toMatchObject({
       if: "${{ !cancelled() && steps.stichprobe.outputs.dir != '' && steps.pflege.outputs.run_dir != '' }}",
       env: { DIR: "${{ steps.stichprobe.outputs.dir }}", RUN_DIR: "${{ steps.pflege.outputs.run_dir }}" },
     });
     expect(steps[score]?.run).toBe('pnpm pipeline pflege-ziel1 --stichprobe "$DIR" --lauf "$RUN_DIR"\n');
+  });
+
+  it("Eingabe meiden: Boolean, Standard false, nur mit stichprobe; gibt --meiden an pflege-stichprobe (Plan 0049, Nachtrag 4)", () => {
+    expect(inputs["meiden"]).toMatchObject({ type: "boolean", default: false });
+    const p = (env: Record<string, string>) => runModus({ INPUT_LAUF: "pflege", ...env }).status;
+    expect(p({ INPUT_STICHPROBE: "51", INPUT_MEIDEN: "true" })).toBe(0);
+    expect(p({ INPUT_MEIDEN: "true" })).toBe(1);
+    expect(runModus({ INPUT_MEIDEN: "true" }).status).toBe(1);
+    // im Zeitplan fehlt die Eingabe
+    expect(p({ INPUT_MEIDEN: "" })).toBe(0);
+    const sample = steps.find((s) => s.name === "Stichprobe (Ziel 1)");
+    const run = (meiden: string) => {
+      const bin = join(tmp, "bin-meiden");
+      mkdirSync(bin, { recursive: true });
+      writeFileSync(join(bin, "pnpm"), '#!/bin/sh\necho "$@"\n');
+      chmodSync(join(bin, "pnpm"), 0o755);
+      return spawnSync("bash", ["-e", "-c", sample?.run ?? "exit 99"], {
+        env: { PATH: `${bin}:${process.env["PATH"] ?? ""}`, SEED: "51", MEIDEN: meiden },
+        encoding: "utf8",
+      }).stdout.trim();
+    };
+    expect(run("true")).toBe("pipeline pflege-stichprobe --seed 51 --meiden");
+    expect(run("false")).toBe("pipeline pflege-stichprobe --seed 51");
   });
 
   it("Ampel nennt den Lauf", () => {

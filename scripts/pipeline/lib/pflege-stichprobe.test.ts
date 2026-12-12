@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
@@ -5,12 +6,20 @@ import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { AnhaengenFile, PflegeLauf } from "./pflege.ts";
 import {
   drawSample,
+  Gemessen,
+  gegenprobe,
   linkCheckStarts,
   linkedFrom,
+  markNeu,
+  measuredUrls,
+  mergeGemessen,
   type PoolPage,
+  recognizable,
   renderStichprobe,
+  Stichprobe,
   samplePool,
   scoreZiel1,
+  serializeGemessen,
 } from "./pflege-stichprobe.ts";
 import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import { normalizeUrl } from "./url.ts";
@@ -425,9 +434,122 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
   });
 
   it("Ergebniszeile für evals/results.md: Datum aus der Stichprobe, Abrufe gezählt (+ Startseiten)", () => {
-    expect(r.ergebnisZeile).toBe("| 2026-10-06 | 123456 | 49 | abc1234 | 2/10 | 4 | – | 123 (+ 18) | 23 Min. |");
+    expect(r.ergebnisZeile).toBe(
+      "| 2026-10-06 | 123456 | 49 | abc1234 | 2/10; mit (b) 2/10 | 4 | – | 123 (+ 18) | 23 Min. |",
+    );
     expect(r.markdown).toContain(r.ergebnisZeile);
-    expect(r.markdown).toContain("| fehlt | https://fehlt.example/kurse | nein | nicht gelaufen |");
+    expect(r.markdown).toContain("| fehlt | https://fehlt.example/kurse | – | nein | nein | nicht gelaufen |");
+  });
+
+  it("nicht erkennbar zählt nicht zu n; wiedergefunden trotz nicht erkennbar zählt (Nachtrag 4, Messregel)", () => {
+    const s = {
+      ...sample,
+      gezogen: sample.gezogen.map((g) =>
+        g.anbieter === "signal" || g.anbieter === "url" ? { ...g, erkennbar: false } : g,
+      ),
+    };
+    const m = scoreZiel1(s, lauf, append, "1");
+    const z = Object.fromEntries(m.zeilen.map((x) => [x.anbieter, x] as const));
+    expect(z["signal"]).toMatchObject({
+      zaehlt: false,
+      ursache: "nicht erkennbar (ohne Kleinkindbezug im eigenen Text)",
+    });
+    expect(z["url"]).toMatchObject({ zaehlt: true, wiedergefunden: true });
+    expect([m.treffer, m.n]).toEqual([2, 9]);
+    expect(m.markdown).toContain("# Ziel 1, Seed 49: 2 von 9 wiedergefunden (1 nicht erkennbar)");
+  });
+
+  it("n < 8 ist ungültig, nicht verfehlt", () => {
+    const few = { ...sample, gezogen: sample.gezogen.map((g, i) => (i < 3 ? { ...g, erkennbar: false } : g)) };
+    const m = scoreZiel1(few, lauf, [], "1");
+    expect(m.n).toBe(7);
+    expect(m.urteil).toBe("ungültig (n < 8)");
+    expect(m.markdown).toContain("Ziel 1 in diesem Lauf: ungültig (n < 8); mit (b): ungültig (n < 8)");
+    expect(r.urteil).toBe("verfehlt");
+    const all = scoreZiel1(
+      sample,
+      lauf,
+      sample.gezogen.map((g) => ({ anbieter: g.anbieter, page: { url: g.url }, neu: [] })),
+      "1",
+    );
+    expect(all.urteil).toBe("erreicht");
+  });
+
+  it("recognizable: gescheiterter Abruf gilt als erkennbar", () => {
+    const ok = (text: string) => ({
+      ok: true as const,
+      url: "u",
+      finalUrl: "u",
+      contentType: "text/html",
+      browser: false,
+      page: { jsonLd: [], feeds: [], text, links: [], jsRendered: false },
+      html: "",
+      cost: 1,
+    });
+    const got = recognizable(
+      [{ url: "a" }, { url: "b" }, { url: "c" }, { url: "d" }],
+      [ok("Rü\nckbildung"), ok("Yoga für alle"), { ok: false, url: "c", reason: "HTTP 404", cost: 1 }],
+    );
+    expect(got.map((g) => g.erkennbar)).toEqual([true, false, true, true]);
+  });
+
+  it("Ergebniszeile x/n (k nicht erkennbar)", () => {
+    const s = {
+      ...sample,
+      gezogen: sample.gezogen.map((g) => (g.anbieter === "signal" ? { ...g, erkennbar: false } : g)),
+    };
+    expect(scoreZiel1(s, lauf, append, "123456").ergebnisZeile).toContain("| 2/9 (1 nicht erkennbar); mit (b) 2/9 |");
+  });
+
+  it("stichprobe.json ohne erkennbar gilt als erkennbar", () => {
+    const old = { ...sample, gezogen: sample.gezogen.map((g) => ({ ...g, erwartet: [] })) };
+    const parsed = Stichprobe.parse(JSON.parse(JSON.stringify(old)));
+    expect(parsed.gezogen[0]?.erkennbar).toBeUndefined();
+    expect(scoreZiel1(parsed, lauf, append, "1").n).toBe(10);
+  });
+
+  it("Beweis erreicht: b von n, davon wiedergefunden y (Nachtrag 4, Minor 10)", () => {
+    const withProof: PflegeLauf = {
+      ...lauf,
+      anbieter: lauf.anbieter.map((x) =>
+        x.id === "url"
+          ? { ...x, kandidaten: [{ url: "https://url.example/kurse", ergebnis: "anhaengen" }] }
+          : x.id === "grenze"
+            ? { ...x, kandidaten: [{ url: "https://grenze.example/kurse", ergebnis: "ruhe" }] }
+            : x,
+      ),
+    };
+    expect(scoreZiel1(sample, withProof, append, "1").markdown).toContain(
+      "Beweis erreicht: 2 von 10; davon wiedergefunden 1",
+    );
+  });
+
+  it("Ziel 1 nach (a) und mit (b): zweiterVersuch anhaengen zählt nur in der zweiten Wertung (Nachtrag 4, Schritt E)", () => {
+    const shadow: AnhaengenFile = [
+      ...append,
+      { anbieter: "beweis", page: { url: "https://beweis.example/kurse" }, neu: [], schatten: true },
+    ];
+    const m = scoreZiel1(sample, lauf, shadow, "1");
+    const z = m.zeilen.find((x) => x.anbieter === "beweis");
+    expect(z).toMatchObject({ wiedergefunden: false, wiedergefundenMitB: true, ursache: "Beweis: ohne-ertrag" });
+    expect(m.treffer).toBe(2);
+    expect(m.ergebnisZeile).toContain("| 2/10; mit (b) 3/10 | 4 |");
+  });
+
+  it("Schatteneintrag mit anderer URL trifft nur über coversHalf, und nur mit (b) (Nachtrag 4, Schritt E, Runde 3 Major 2)", () => {
+    const other = (neu: Offer[]): AnhaengenFile => [
+      { anbieter: "weniger", page: { url: "https://weniger.example/druck" }, neu, schatten: true },
+    ];
+    const half = scoreZiel1(sample, lauf, other([A, B]), "1").zeilen.find((x) => x.anbieter === "weniger");
+    expect(half).toMatchObject({ wiedergefunden: false, wiedergefundenMitB: true });
+    const less = scoreZiel1(sample, lauf, other([A]), "1").zeilen.find((x) => x.anbieter === "weniger");
+    expect(less).toMatchObject({ wiedergefunden: false, wiedergefundenMitB: false });
+  });
+
+  it("Schreibfehler: ziel1.md nennt ihn in der Zeile Ziel 1 (Runde 3, Minor 7)", () => {
+    expect(r.render({ schreibfehler: "EACCES" })).toContain(
+      "Ziel 1 in diesem Lauf: verfehlt; mit (b): verfehlt; gemessen.json nicht geschrieben: EACCES",
+    );
   });
 
   it("stichprobe.md nennt Seed, Pool und je gezogene Seite das Erwartete", () => {
@@ -437,5 +559,176 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
     expect(md).toContain(
       "- url: https://url.example/kurse (4 erwartet: Babymassage, Krabbelgruppe, PEKiP, Musikgarten)",
     );
+  });
+});
+
+describe("meiden und gemessen.json (Plan 0049, Nachtrag 4)", () => {
+  const pool: PoolPage[] = ["a", "b", "c"].flatMap((id) =>
+    [1, 2].map((i) => ({ anbieter: id, url: `https://${id}.example/s${i}`, einheit: `seite:${id}${i}`, erwartet: [] })),
+  );
+  const file = (urls: string[], abgestimmt: string[] = []): Gemessen => ({
+    seiten: urls.map((url) => ({
+      anbieter: new URL(url).hostname.split(".")[0] ?? "",
+      url,
+      lauf: "1",
+      seed: 49,
+      neu: false,
+      wiedergefunden: false,
+    })),
+    abgestimmt,
+  });
+
+  it("meiden: gemiedene URLs kommen nur, wenn ein Anbieter keine andere Seite hat (Nachtrag 4, B1)", () => {
+    const before = drawSample(pool, 7, 3);
+    const avoid = measuredUrls(file(before.map((p) => p.url)));
+    const after = drawSample(pool, 7, 3, avoid);
+    expect(after.map((p) => p.anbieter)).toEqual(before.map((p) => p.anbieter));
+    expect(after.every((p) => !avoid.has(p.url))).toBe(true);
+    // ein Anbieter ohne andere Seite: dann doch eine gemiedene
+    const both = measuredUrls(file(["https://a.example/s1", "https://a.example/s2"]));
+    expect(drawSample(pool, 7, 3, both).find((p) => p.anbieter === "a")).toBeDefined();
+    // ohne meiden wie bisher
+    expect(drawSample(pool, 7, 3, new Set())).toEqual(before);
+  });
+
+  it("neu gegen die Datei im Repo, auch ohne meiden (Nachtrag 4, Minor 8)", () => {
+    const g = file(["https://www.a.example/s1/?utm_source=x"]);
+    expect(markNeu([{ url: "https://a.example/s1" }, { url: "https://a.example/s2" }], g).map((x) => x.neu)).toEqual([
+      false,
+      true,
+    ]);
+  });
+
+  /** Messlauf auf `p` mit Seed: gezogen, neu markiert, gewertet, fortgeschrieben (wie pflege-stichprobe + pflege-ziel1) */
+  const measure = (p: PoolPage[], seed: number, g: Gemessen, found: (url: string) => boolean, runId: string) => {
+    const gezogen = markNeu(drawSample(p, seed, 3, measuredUrls(g)), g);
+    const sample: Stichprobe = { seed, sha: "x", datum: TODAY, pool: { anbieter: 3, seiten: p.length }, gezogen };
+    const lauf: PflegeLauf = { datum: TODAY, modell: "m", dauerMin: 1, kosten: { aufrufe: 0, usd: 0 }, anbieter: [] };
+    const append: AnhaengenFile = gezogen
+      .filter((x) => found(x.url))
+      .map((x) => ({ anbieter: x.anbieter, page: { url: x.url }, neu: [] }));
+    const r = scoreZiel1(sample, lauf, append, runId);
+    return { gezogen, merged: mergeGemessen(g, sample, r.zeilen, runId) };
+  };
+
+  it("zwei verkettete Läufe: Lauf 3 schreibt gemessen.json, Lauf 4 meidet dessen Seiten, der Pool von Lauf 4 ist anders sortiert und um eine Seite verändert; keine Seite doppelt als neu, kumulierte Gegenprobe über beide, getrennt abgestimmt/sonst (Nachtrag 4, B1, M1)", () => {
+    const start = file([], ["a"]);
+    const run3 = measure(pool, 51, start, () => true, "r3");
+    expect(run3.gezogen.every((x) => x.neu)).toBe(true);
+    const pool4 = [...pool]
+      .reverse()
+      .concat({ anbieter: "c", url: "https://c.example/s3", einheit: "seite:c3", erwartet: [] });
+    const run4 = measure(pool4, 52, run3.merged, (u) => !u.includes("b.example"), "r4");
+    const urls = run4.merged.seiten.map((s) => normalizeUrl(s.url));
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(run4.merged.seiten.filter((s) => s.lauf === "r4").every((s) => s.neu)).toBe(true);
+    expect(run4.merged.seiten).toHaveLength(6);
+    const [a, b] = gegenprobe(run4.merged);
+    expect(a).toBe(
+      "Gegenprobe nach (a): 5 von 6 (abgestimmt 2/2, sonst 3/4); hält (mindestens 5); Befund: „sonst“ unter 80 %",
+    );
+    expect(b).toMatch(/^Gegenprobe mit \(b\): 5 von 6/);
+  });
+
+  it("gemessen.json: ohne Doppelte nach normalizeUrl, älterer Eintrag bleibt; Schema `Gemessen`", () => {
+    const g = file(["https://a.example/s1"]);
+    const sample: Stichprobe = {
+      seed: 52,
+      sha: "x",
+      datum: TODAY,
+      pool: { anbieter: 2, seiten: 2 },
+      gezogen: [
+        { anbieter: "a", url: "https://www.a.example/s1?utm_source=nl", einheit: "e", erwartet: [], erkennbar: true },
+        { anbieter: "b", url: "https://b.example/s1", einheit: "e", erwartet: [], erkennbar: false },
+      ],
+    };
+    const zeile = (anbieter: string) => ({
+      anbieter,
+      url: "",
+      wiedergefunden: true,
+      wiedergefundenMitB: true,
+      zaehlt: true,
+      bewiesen: true,
+    });
+    const merged = Gemessen.parse(mergeGemessen(g, sample, [zeile("a"), zeile("b")], "r9"));
+    expect(merged.seiten).toEqual([
+      g.seiten[0],
+      {
+        anbieter: "b",
+        url: "https://b.example/s1",
+        lauf: "r9",
+        seed: 52,
+        neu: true,
+        erkennbar: false,
+        wiedergefunden: true,
+        wiedergefundenMitB: true,
+      },
+    ]);
+  });
+
+  const repoText = readFileSync(new URL("../../../evals/pflege-ziel1-gemessen.json", import.meta.url), "utf8");
+
+  it("die Datei im Repo besteht das Schema, hat mindestens 15 Seiten, und die 15 analysierten URLs stehen mit `neu: false` darin", () => {
+    const g = Gemessen.parse(JSON.parse(repoText));
+    expect(g.seiten.length).toBeGreaterThanOrEqual(15);
+    const analysed = [
+      "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
+      "https://www.sanktmarkus-nuernberg.de/familiencafe/",
+      "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
+      "https://www.happy-bellies.de/kopie-von-laufamholz",
+      "https://www.hebammeeva.de/babymassage",
+      "https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html",
+      "https://musication.de/kinder-musik/musikgarten/",
+      "https://mutherstudio.com/mamababyyoga",
+      "https://studioherzschlag.de/angebot/herzzeit/",
+      "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
+      "https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby",
+      "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
+      "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+      "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
+      "https://studioherzschlag.de/angebot/bewegungsnest/",
+    ];
+    for (const url of analysed) expect(g.seiten.find((s) => s.url === url)?.neu, url).toBe(false);
+  });
+
+  it("gemessen.json ist im Format von Biome (Runde 3, Minor 7)", () => {
+    // die Datei im Repo besteht `biome check`; dieselbe Ausgabe schreibt pflege-ziel1
+    expect(serializeGemessen(Gemessen.parse(JSON.parse(repoText)))).toBe(repoText);
+  });
+
+  it("nicht erkennbare Seiten zählen nicht; unter 5 Seiten zählt sie noch nicht", () => {
+    const g: Gemessen = {
+      abgestimmt: [],
+      seiten: [
+        ...file([
+          "https://a.example/1",
+          "https://a.example/2",
+          "https://a.example/3",
+          "https://a.example/4",
+        ]).seiten.map((s) => ({ ...s, neu: true, wiedergefunden: true })),
+        { ...file(["https://b.example/1"]).seiten[0], neu: true, erkennbar: false } as Gemessen["seiten"][number],
+        { ...file(["https://c.example/1"]).seiten[0], neu: false } as Gemessen["seiten"][number],
+      ],
+    };
+    expect(gegenprobe(g)[0]).toBe(
+      "Gegenprobe nach (a): 4 von 4 (abgestimmt 0/0, sonst 4/4); zählt noch nicht (unter 5 Seiten)",
+    );
+  });
+
+  it("nach (a) und mit (b) getrennt; ohne wiedergefundenMitB gilt wiedergefunden (Runde 3, Major 2)", () => {
+    const urls = Array.from({ length: 5 }, (_, i) => `https://a.example/${i}`);
+    const g: Gemessen = {
+      abgestimmt: ["a"],
+      seiten: file(urls).seiten.map((s, i) => ({
+        ...s,
+        neu: true,
+        wiedergefunden: i < 3,
+        ...(i === 3 ? { wiedergefundenMitB: true } : {}),
+      })),
+    };
+    expect(gegenprobe(g)).toEqual([
+      "Gegenprobe nach (a): 3 von 5 (abgestimmt 3/5, sonst 0/0); hält nicht (mindestens 4)",
+      "Gegenprobe mit (b): 4 von 5 (abgestimmt 4/5, sonst 0/0); hält (mindestens 4)",
+    ]);
   });
 });

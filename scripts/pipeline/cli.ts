@@ -79,7 +79,7 @@
  *                                               nur der Zustands-Commit neu. --nur-messen (Trockenlauf): Seiten aus
  *                                               <runDir>/wuerde-anhaengen.json im Worktree angehängt, nichts
  *                                               verworfen. `budget=gruen|rot` nach $GITHUB_OUTPUT; Exit 0.
- *   pflege-stichprobe --seed <n> [--anzahl 10] [--out <dir>]
+ *   pflege-stichprobe --seed <n> [--anzahl 10] [--out <dir>] [--meiden]
  *                                               Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C): Pool der
  *                                               erreichbaren, nicht abgedeckten Terminseiten (Plattform-Seiten nur,
  *                                               wenn eine eigene Startseite sie verlinkt: die Startseiten werden dafür
@@ -87,11 +87,16 @@
  *                                               katalog.yaml (Kopie ohne die Seiten), stichprobe.json und
  *                                               stichprobe.md nach --out (Standard runs/<heute>/stichprobe-<seed>/);
  *                                               `katalog=`, `only=`, `dir=` nach $GITHUB_OUTPUT. Exit 1, wenn der Pool
- *                                               weniger als --anzahl Anbieter hat.
+ *                                               weniger als --anzahl Anbieter hat. Ruft jede gezogene Seite ab
+ *                                               (Messregel „nicht erkennbar“) und setzt `neu` gegen
+ *                                               evals/pflege-ziel1-gemessen.json; --meiden zieht bevorzugt Seiten, die
+ *                                               dort fehlen (Nachtrag 4).
  *   pflege-ziel1 --stichprobe <dir> --lauf <runDir>
  *                                               Auswertung von Ziel 1 aus stichprobe.json, lauf.json und
  *                                               anhaengen.json nach <runDir>/ziel1.md und $GITHUB_STEP_SUMMARY, samt
- *                                               Zeile für evals/results.md. Misst nur: immer Exit 0.
+ *                                               Zeile für evals/results.md und Gegenprobe; <runDir>/gemessen.json ist
+ *                                               evals/pflege-ziel1-gemessen.json mit den Seiten dieses Laufs (Nachtrag
+ *                                               4). Misst nur: Exit 0, außer gemessen.json ließ sich nicht schreiben.
  *   discover-publish RUN_DIR [entdecken|pflege] Commits des Entdeckens bzw. der Pflege nach main (Pfade und G2 je
  *                                               Lauf, pull --rebase, validate-data, push); schreibt RUN_DIR/issue.md,
  *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
@@ -193,12 +198,18 @@ import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue } from "./lib/pflege.ts";
 import {
   drawSample,
+  Gemessen,
   linkCheckStarts,
   linkedFrom,
+  markNeu,
+  measuredUrls,
+  mergeGemessen,
+  recognizable,
   renderStichprobe,
   Stichprobe,
   samplePool,
   scoreZiel1,
+  serializeGemessen,
 } from "./lib/pflege-stichprobe.ts";
 import { fillPlaceholders } from "./lib/placeholders.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
@@ -244,6 +255,7 @@ const { positionals, values } = parseArgs({
     lauf: { type: "string" },
     basis: { type: "string" },
     "nur-messen": { type: "boolean", default: false },
+    meiden: { type: "boolean", default: false },
   },
 });
 const [command, ...args] = positionals;
@@ -987,6 +999,10 @@ function katalogBudgetCmd() {
   actionsOutput("budget", r.ergebnis === "gruen" ? "gruen" : "rot");
 }
 
+/** Gemessene Seiten für Ziel 1 (Plan 0049, Nachtrag 4): `seiten` schreibt nur `pflege-ziel1` fort */
+const GEMESSEN_FILE = join(ROOT, "evals", "pflege-ziel1-gemessen.json");
+const readGemessen = (): Gemessen => Gemessen.parse(JSON.parse(readFileSync(GEMESSEN_FILE, "utf8")));
+
 /** Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C); die Logik liegt in lib/pflege-stichprobe.ts */
 async function pflegeStichprobeCmd() {
   const seed = Number(need(values.seed, "--seed"));
@@ -1002,27 +1018,40 @@ async function pflegeStichprobeCmd() {
   const queue = hostQueue();
   const browser = browserSession();
   const linked: Record<string, Set<string>> = {};
+  const gemessen = readGemessen();
+  const fetcherOf = (id: string) => {
+    const entry = catalog.find((p) => p.id === id);
+    return entry && crawlFetcher(crawlScope(entry, catalog), { queue, browser });
+  };
+  // der Browser bleibt über Ziehung und Abruf der gezogenen Seiten offen (Nachtrag 4, Review Minor 7)
+  let pool: ReturnType<typeof samplePool>;
+  let gezogen: Stichprobe["gezogen"];
   try {
     for (const [id, starts] of Object.entries(linkCheckStarts(catalog))) {
-      const entry = catalog.find((p) => p.id === id);
-      if (!entry) continue;
-      const fetchOne = crawlFetcher(crawlScope(entry, catalog), { queue, browser });
-      linked[id] = linkedFrom(await Promise.all(starts.map((u) => fetchOne(u))));
+      const fetchOne = fetcherOf(id);
+      if (fetchOne) linked[id] = linkedFrom(await Promise.all(starts.map((u) => fetchOne(u))));
     }
+    const { freeDaysSpan } = nightlyWindow(date);
+    pool = samplePool({
+      catalog,
+      raws: readRawDir(join(ROOT, "data", "raw")),
+      previous: readPreviousOffers(),
+      today: date,
+      freeDays: await loadFreeDays(freeDaysSpan.from, freeDaysSpan.to),
+      now: toBerlinIso(new Date()),
+      linked,
+    });
+    const drawn = drawSample(pool, seed, anzahl, values.meiden ? measuredUrls(gemessen) : new Set());
+    // Messregel „nicht erkennbar“: jede gezogene Seite einmal wie in der Erkundung abrufen
+    const results = [];
+    for (const g of drawn) {
+      const fetchOne = fetcherOf(g.anbieter);
+      results.push(fetchOne ? await fetchOne(g.url) : { ok: false as const, url: g.url, reason: "fehlt", cost: 0 });
+    }
+    gezogen = markNeu(recognizable(drawn, results), gemessen);
   } finally {
     await browser.close().catch(() => undefined);
   }
-  const { freeDaysSpan } = nightlyWindow(date);
-  const pool = samplePool({
-    catalog,
-    raws: readRawDir(join(ROOT, "data", "raw")),
-    previous: readPreviousOffers(),
-    today: date,
-    freeDays: await loadFreeDays(freeDaysSpan.from, freeDaysSpan.to),
-    now: toBerlinIso(new Date()),
-    linked,
-  });
-  const gezogen = drawSample(pool, seed, anzahl);
   const sample: Stichprobe = {
     seed,
     sha: process.env["GITHUB_SHA"]?.slice(0, 7) || git(["rev-parse", "--short=7", "HEAD"]),
@@ -1030,6 +1059,7 @@ async function pflegeStichprobeCmd() {
     pool: { anbieter: new Set(pool.map((p) => p.anbieter)).size, seiten: pool.length },
     gezogen,
     links: Object.fromEntries(Object.entries(linked).map(([id, set]) => [id, [...set].sort()])),
+    ...(values.meiden ? { gemieden: true, gemessen: gemessen.seiten.length } : {}),
   };
   mkdirSync(outDir, { recursive: true });
   const katalog = join(outDir, "katalog.yaml");
@@ -1040,7 +1070,8 @@ async function pflegeStichprobeCmd() {
   const summary = process.env["GITHUB_STEP_SUMMARY"];
   if (summary) appendFileSync(summary, md);
   print(
-    `Stichprobe Seed ${seed}: ${gezogen.length} von ${sample.pool.anbieter} Anbietern (${pool.length} Seiten); ${outDir}`,
+    `Stichprobe Seed ${seed}: ${gezogen.length} von ${sample.pool.anbieter} Anbietern (${pool.length} Seiten), ` +
+      `${gezogen.filter((g) => g.neu).length} neu, ${gezogen.filter((g) => !g.erkennbar).length} nicht erkennbar; ${outDir}`,
   );
   if (gezogen.length < anzahl) fail(`Pool zu klein: ${sample.pool.anbieter} Anbieter, ${anzahl} verlangt`);
   actionsOutput("katalog", katalog);
@@ -1048,23 +1079,36 @@ async function pflegeStichprobeCmd() {
   actionsOutput("dir", outDir);
 }
 
-/** Auswertung von Ziel 1 (Schritt C): misst nur, endet immer mit Exit 0 */
+/**
+ * Auswertung von Ziel 1 (Schritt C): misst nur und endet mit Exit 0, außer `gemessen.json` ließ sich nicht schreiben
+ * (Nachtrag 4, Review Runde 3, Minor 7): dann steht der Fehler in `ziel1.md`, und niemand übernimmt eine alte Datei.
+ */
 function pflegeZiel1Cmd() {
   const dir = resolve(need(values.stichprobe, "--stichprobe"));
   const runDir = resolve(need(values.lauf, "--lauf"));
   const summary = process.env["GITHUB_STEP_SUMMARY"];
   let md: string;
+  let schreibfehler: string | undefined;
   try {
     const read = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
+    const runId = process.env["GITHUB_RUN_ID"] ?? "lokal";
+    const sample = Stichprobe.parse(read(join(dir, "stichprobe.json")));
     const r = scoreZiel1(
-      Stichprobe.parse(read(join(dir, "stichprobe.json"))),
+      sample,
       PflegeLauf.parse(read(join(runDir, "lauf.json"))),
       AnhaengenFile.parse(read(join(runDir, "anhaengen.json"))),
-      process.env["GITHUB_RUN_ID"] ?? "lokal",
+      runId,
     );
-    md = r.markdown;
+    let gemessen: Gemessen | undefined;
+    try {
+      gemessen = mergeGemessen(readGemessen(), sample, r.zeilen, runId);
+      writeFileSync(join(runDir, "gemessen.json"), serializeGemessen(gemessen));
+    } catch (e) {
+      schreibfehler = (e instanceof Error ? e.message : String(e)).split("\n")[0] ?? "unbekannt";
+    }
+    md = r.render({ ...(gemessen ? { gemessen } : {}), ...(schreibfehler ? { schreibfehler } : {}) });
     writeFileSync(join(runDir, "ziel1.md"), md);
-    print(`Ziel 1: ${r.treffer} von ${r.zeilen.length} wiedergefunden; ${join(runDir, "ziel1.md")}`);
+    print(`Ziel 1: ${r.treffer} von ${r.n} wiedergefunden (${r.urteil}); ${join(runDir, "ziel1.md")}`);
   } catch (e) {
     // misst nur und endet grün, aber sichtbar: Annotation im Lauf und Text im Job-Summary
     const grund = e instanceof Error ? e.message : String(e);
@@ -1072,6 +1116,7 @@ function pflegeZiel1Cmd() {
     console.error(`::warning::Ziel 1 nicht auswertbar: ${grund.split("\n")[0]}`);
   }
   if (summary) appendFileSync(summary, md);
+  if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
 switch (command) {

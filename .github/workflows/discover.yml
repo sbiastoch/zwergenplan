@@ -48,6 +48,10 @@ on:
       stichprobe:
         description: "nur mit pflege, nicht mit only: Ziel 1 mit diesem Seed messen (Plan 0049, Nachtrag 3)"
         default: ""
+      meiden:
+        description: "nur mit stichprobe: schon gemessene Seiten meiden (evals/pflege-ziel1-gemessen.json, Plan 0049, Nachtrag 4)"
+        type: boolean
+        default: false
       bootstrap:
         description: "Bootstrap einer Region: G3-Grenze aus max_new statt 10"
         type: boolean
@@ -118,6 +122,7 @@ jobs:
           INPUT_LAUF: ${{ inputs.lauf }}
           INPUT_ONLY: ${{ inputs.only }}
           INPUT_STICHPROBE: ${{ inputs.stichprobe }}
+          INPUT_MEIDEN: ${{ inputs.meiden }}
           INPUT_BOOTSTRAP: ${{ inputs.bootstrap }}
           INPUT_TERMS: ${{ inputs.terms }}
           INPUT_MAX_CALLS: ${{ inputs.max_calls }}
@@ -175,6 +180,7 @@ jobs:
               fi
             done
           }
+          [[ "$INPUT_MEIDEN" != true || -n "$INPUT_STICHPROBE" ]] || fehler "meiden nur mit stichprobe"
           if [[ "$lauf" == pflege ]]; then
             # Suche, Region und Modell gehören zum Entdecken
             [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
@@ -319,8 +325,11 @@ jobs:
         if: needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe != ''
         env:
           SEED: ${{ inputs.stichprobe }}
+          MEIDEN: ${{ inputs.meiden }}
         run: |
-          pnpm pipeline pflege-stichprobe --seed "$SEED"
+          args=(--seed "$SEED")
+          [[ "$MEIDEN" == true ]] && args+=(--meiden)
+          pnpm pipeline pflege-stichprobe "${args[@]}"
       # Pflege bekannter Anbieter (Plan 0049, E5); Bremsen und Zeitbudget aus lib/cost.ts (PFLEGE_BRAKES,
       # PFLEGE_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
       - name: Pflege
@@ -348,7 +357,8 @@ jobs:
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")
           pnpm pipeline pflege "${args[@]}"
-      # misst nur und endet immer grün; Ergebnis in ziel1.md im Laufverzeichnis und im Job-Summary
+      # misst nur; Ergebnis in ziel1.md im Laufverzeichnis und im Job-Summary, dazu gemessen.json zum Übernehmen nach
+      # evals/ (Plan 0049, Nachtrag 4); rot nur, wenn gemessen.json sich nicht schreiben ließ
       - name: Ziel 1 auswerten
         if: ${{ !cancelled() && steps.stichprobe.outputs.dir != '' && steps.pflege.outputs.run_dir != '' }}
         env:
