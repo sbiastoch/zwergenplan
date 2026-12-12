@@ -65,6 +65,19 @@
  *                                               MAX_TOKENS (30 Mio.). In Actions: Bericht nach $GITHUB_STEP_SUMMARY,
  *                                               `ampel=` (rot bei jedem vorzeitigen Ende) und `run_dir=` nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot.
+ *   pflege-stichprobe --seed <n> [--anzahl 10] [--out <dir>]
+ *                                               Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C): Pool der
+ *                                               erreichbaren, nicht abgedeckten Terminseiten (Plattform-Seiten nur,
+ *                                               wenn eine eigene Startseite sie verlinkt: die Startseiten werden dafür
+ *                                               mit robots.txt abgerufen), je Anbieter eine Seite gezogen. Schreibt
+ *                                               katalog.yaml (Kopie ohne die Seiten), stichprobe.json und
+ *                                               stichprobe.md nach --out (Standard runs/<heute>/stichprobe-<seed>/);
+ *                                               `katalog=`, `only=`, `dir=` nach $GITHUB_OUTPUT. Exit 1, wenn der Pool
+ *                                               weniger als --anzahl Anbieter hat.
+ *   pflege-ziel1 --stichprobe <dir> --lauf <runDir>
+ *                                               Auswertung von Ziel 1 aus stichprobe.json, lauf.json und
+ *                                               anhaengen.json nach <runDir>/ziel1.md und $GITHUB_STEP_SUMMARY, samt
+ *                                               Zeile für evals/results.md. Misst nur: immer Exit 0.
  *   discover-publish RUN_DIR                    Commits des Entdeckens nach main (pull --rebase, validate-data,
  *                                               push); schreibt RUN_DIR/issue.md, wenn ein Anbieter neu ist (E7.10).
  *   holidays FROM TO                            freie Tage (Ferien/Feiertage Bayern)
@@ -134,6 +147,7 @@ import { publishNightly } from "./io/publish.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import type { Candidate } from "./lib/candidate.ts";
+import { removeProgrammePages } from "./lib/catalog-yaml.ts";
 import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BRAKES, PFLEGE_BUDGET_MIN, parseBrakes } from "./lib/cost.ts";
 import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
@@ -151,12 +165,22 @@ import {
   vgnSource,
 } from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
-import { pflegeAmpel } from "./lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf, pflegeAmpel } from "./lib/pflege.ts";
+import {
+  drawSample,
+  linkCheckStarts,
+  linkedFrom,
+  renderStichprobe,
+  Stichprobe,
+  samplePool,
+  scoreZiel1,
+} from "./lib/pflege-stichprobe.ts";
 import { fillPlaceholders } from "./lib/placeholders.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
 import { assessRun, NightlyReport, nightlyCommitMessage, renderStatus, type StepOutcome } from "./lib/report.ts";
 import { planFetch } from "./lib/select.ts";
+import { crawlScope } from "./lib/site-crawl.ts";
 import { watchFindings, watchIssue } from "./lib/watch.ts";
 
 const { positionals, values } = parseArgs({
@@ -189,6 +213,10 @@ const { positionals, values } = parseArgs({
     abruf: { type: "string" },
     katalog: { type: "string" },
     netz: { type: "string" },
+    seed: { type: "string" },
+    anzahl: { type: "string" },
+    stichprobe: { type: "string" },
+    lauf: { type: "string" },
   },
 });
 const [command, ...args] = positionals;
@@ -846,6 +874,91 @@ async function pflegeCmd() {
   }
 }
 
+/** Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C); die Logik liegt in lib/pflege-stichprobe.ts */
+async function pflegeStichprobeCmd() {
+  const seed = Number(need(values.seed, "--seed"));
+  if (!Number.isInteger(seed) || seed < 0) fail(`--seed: ganze Zahl erwartet, nicht ${values.seed}`);
+  const anzahl = Number(values.anzahl ?? "10");
+  if (!Number.isInteger(anzahl) || anzahl < 1) fail(`--anzahl: positive ganze Zahl erwartet, nicht ${values.anzahl}`);
+  const date = today();
+  const outDir = values.out ? resolve(values.out) : join(ROOT, "runs", date, `stichprobe-${seed}`);
+  const catalogFile = join(ROOT, "data", "providers.yaml");
+  const catalog = readCatalog(catalogFile);
+  // M4: Ist eine Plattform-Seite von einer eigenen Startseite verlinkt? data/raw hat keinen Seitentext, also abrufen,
+  // wie der Seitenfinder (robots.txt, Warteschlange je Host)
+  const queue = hostQueue();
+  const browser = browserSession();
+  const linked: Record<string, Set<string>> = {};
+  try {
+    for (const [id, starts] of Object.entries(linkCheckStarts(catalog))) {
+      const entry = catalog.find((p) => p.id === id);
+      if (!entry) continue;
+      const fetchOne = crawlFetcher(crawlScope(entry, catalog), { queue, browser });
+      linked[id] = linkedFrom(await Promise.all(starts.map((u) => fetchOne(u))));
+    }
+  } finally {
+    await browser.close().catch(() => undefined);
+  }
+  const { freeDaysSpan } = nightlyWindow(date);
+  const pool = samplePool({
+    catalog,
+    raws: readRawDir(join(ROOT, "data", "raw")),
+    previous: readPreviousOffers(),
+    today: date,
+    freeDays: await loadFreeDays(freeDaysSpan.from, freeDaysSpan.to),
+    now: toBerlinIso(new Date()),
+    linked,
+  });
+  const gezogen = drawSample(pool, seed, anzahl);
+  const sample: Stichprobe = {
+    seed,
+    sha: process.env["GITHUB_SHA"]?.slice(0, 7) || git(["rev-parse", "--short=7", "HEAD"]),
+    datum: date,
+    pool: { anbieter: new Set(pool.map((p) => p.anbieter)).size, seiten: pool.length },
+    gezogen,
+    links: Object.fromEntries(Object.entries(linked).map(([id, set]) => [id, [...set].sort()])),
+  };
+  mkdirSync(outDir, { recursive: true });
+  const katalog = join(outDir, "katalog.yaml");
+  writeFileSync(katalog, removeProgrammePages(readFileSync(catalogFile, "utf8"), gezogen));
+  writeFileSync(join(outDir, "stichprobe.json"), `${JSON.stringify(sample, null, 2)}\n`);
+  const md = renderStichprobe(sample);
+  writeFileSync(join(outDir, "stichprobe.md"), md);
+  const summary = process.env["GITHUB_STEP_SUMMARY"];
+  if (summary) appendFileSync(summary, md);
+  print(
+    `Stichprobe Seed ${seed}: ${gezogen.length} von ${sample.pool.anbieter} Anbietern (${pool.length} Seiten); ${outDir}`,
+  );
+  if (gezogen.length < anzahl) fail(`Pool zu klein: ${sample.pool.anbieter} Anbieter, ${anzahl} verlangt`);
+  actionsOutput("katalog", katalog);
+  actionsOutput("only", gezogen.map((g) => g.anbieter).join(","));
+  actionsOutput("dir", outDir);
+}
+
+/** Auswertung von Ziel 1 (Schritt C): misst nur, endet immer mit Exit 0 */
+function pflegeZiel1Cmd() {
+  const dir = resolve(need(values.stichprobe, "--stichprobe"));
+  const runDir = resolve(need(values.lauf, "--lauf"));
+  const summary = process.env["GITHUB_STEP_SUMMARY"];
+  let md: string;
+  try {
+    const read = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
+    const r = scoreZiel1(
+      Stichprobe.parse(read(join(dir, "stichprobe.json"))),
+      PflegeLauf.parse(read(join(runDir, "lauf.json"))),
+      AnhaengenFile.parse(read(join(runDir, "anhaengen.json"))),
+      process.env["GITHUB_RUN_ID"] ?? "lokal",
+    );
+    md = r.markdown;
+    writeFileSync(join(runDir, "ziel1.md"), md);
+    print(`Ziel 1: ${r.treffer} von ${r.zeilen.length} wiedergefunden; ${join(runDir, "ziel1.md")}`);
+  } catch (e) {
+    md = `# Ziel 1 nicht auswertbar\n\n${e instanceof Error ? e.message : String(e)}\n`;
+    console.error(`⚠ ${md.trim()}`);
+  }
+  if (summary) appendFileSync(summary, md);
+}
+
 switch (command) {
   case "fetch-page":
     await fetchPageCmd();
@@ -867,6 +980,12 @@ switch (command) {
     break;
   case "pflege":
     await pflegeCmd();
+    break;
+  case "pflege-stichprobe":
+    await pflegeStichprobeCmd();
+    break;
+  case "pflege-ziel1":
+    pflegeZiel1Cmd();
     break;
   case "discover-publish":
     discoverPublish(need(args[0], "RUN_DIR"));

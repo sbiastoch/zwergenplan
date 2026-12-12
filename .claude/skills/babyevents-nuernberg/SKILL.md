@@ -104,6 +104,16 @@ pnpm eval freeze <id> --kind html[,gross] [--trap ab-3-jahren]
 
 legt `evals/cases/<id>-<heute>/` aus einem frischen Abruf an. `expected.json` ist ein Entwurf aus dem Bestand: von Hand gegen `input.json` prüfen, Korrekturen in `NOTES.md` (Plan 0032, E9). Arten und Fallen nennt `scripts/pipeline/eval.ts`. Fertig, wenn `pnpm verify` grün ist (`io/eval.test.ts` prüft alle Fälle).
 
+**Pflege bekannter Anbieter, Trockenlauf** (Plan 0049, Nachtrag 3): sucht auf den Websites bekannter Anbieter Terminseiten, die der Katalog nicht kennt, und berichtet, was angehängt würde. Bis Plan 0049, S2 nur trocken; es ändert nichts an `data/`.
+
+```
+gh workflow run discover.yml -f lauf=pflege -f modus=trocken [-f only=a,b]    # 04:30–21:40 UTC, sonst abgelehnt
+gh workflow run discover.yml -f lauf=pflege -f modus=trocken -f stichprobe=49 # misst Ziel 1, Ergebnis in ziel1.md
+```
+
+- Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json` und `lauf.json`. Bei jedem vorzeitigen Ende ist die Ampel rot.
+- `stichprobe` zieht mit dem Seed 10 Anbieter, entfernt je eine Seite aus einer Kopie des Katalogs und prüft, ob die Pflege sie wiederfindet (`pnpm pipeline pflege-stichprobe`, `pflege-ziel1`). Die Zeile für `evals/results.md` steht in `ziel1.md`.
+
 **Entdecken-Eval** (Plan 0050, E6): misst, ob das Entdecken die 20 Anbieter der festen Stichprobe in `evals/discover.json` wiederfindet, etwa nach einer Änderung an Quellen, Suchbegriffen oder Prompts von `prompt/discover-*.md`.
 
 ```

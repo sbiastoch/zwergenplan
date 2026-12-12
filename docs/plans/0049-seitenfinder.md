@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritt A umgesetzt (Branch); nächstes: B `lauf=pflege` im Workflow, C Messwerkzeug, D Ziel 1 neu messen)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt (Branch); nächstes: `/arch-review` für B und C, D Ziel 1 neu messen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -987,6 +987,12 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 
   Den Ablauf über beide Befehle hinweg prüft der Workflow-Test (Reihenfolge, Bedingungen), nicht ein eigener Test der CLI.
 - `docs/architecture.md`, Zeile `scripts/pipeline/lib/`: `pflege-stichprobe` (Ziel-1-Messung, Plan 0049, Nachtrag 3).
+- **Umgesetzt (2026-12-12), Abweichungen:**
+  - Der Vergleich der URLs in `scoreZiel1` nimmt `normalizeUrl` statt `canonicalUrl`. Es streicht dieselben Parameter, dazu `www.` und den Schrägstrich am Ende. Eine Seite, die nach einer Weiterleitung nur darin abweicht, gilt so als wiedergefunden.
+  - Meldet der simulierte Nachtlauf Fehler (etwa einen ungültigen Katalogeintrag), kommt die Seite nicht in den Pool. Ist der Pool dadurch zu klein, endet `pflege-stichprobe` mit Exit 1, und `stichprobe.json` nennt die Größe des Pools.
+  - `linkCheckStarts` nennt die eigenen Startseiten der Anbieter mit Plattform-Seiten, `linkedFrom` sammelt daraus Links und `iframe`-Ziele. Beide sind rein, den Abruf macht `cli.ts`.
+  - Das Schema von `anhaengen.json` steht als `AnhaengenFile` in `lib/pflege.ts` neben `PflegeLauf`.
+  - **Pool am 2026-12-12** (lokal gezogen, Commit 592341c3): 14 Anbieter mit 29 Seiten, eine Plattform-Prüfung (die-familienbox). Seed 49 und Seed 50 teilen sich 6 der 10 Anbieter. Die zweite Messung ist damit nur zum Teil unabhängig. Das ist bei Schritt D festzuhalten; 8 von 10 in beiden Läufen bleibt die Schwelle.
 
 **Schritt D – Ziel 1 neu messen** (CI-Lauf, nach A–C auf einem Branch oder auf `main`).
 - Zwei Läufe von `discover.yml` per `workflow_dispatch`: `lauf=pflege`, `modus=trocken`, `stichprobe=49`, dann `stichprobe=50`. Je etwa 20–30 Minuten, unter 1 $.

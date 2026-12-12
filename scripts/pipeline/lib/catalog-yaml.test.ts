@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { appendEntries, removeEntries } from "./catalog-yaml.ts";
+import { parse } from "yaml";
+import { ProvidersFile } from "../../../src/domain/schema.ts";
+import { appendEntries, removeEntries, removeProgrammePages } from "./catalog-yaml.ts";
 
 const CATALOG = `# Kopf
 - id: a
@@ -33,5 +36,31 @@ describe("removeEntries (Entdecken-Eval, Plan 0032, E9)", () => {
   });
   it("unbekannte ID ist ein Fehler", () => {
     expect(() => removeEntries(CATALOG, ["gibts-nicht"])).toThrow(/gibts-nicht/);
+  });
+});
+
+describe("removeProgrammePages (Ziel 1, Plan 0049, Nachtrag 3, Schritt C)", () => {
+  const fixture = readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8");
+  const PAGE = "https://example.org/familientreff/programm";
+  const EXTRA = "https://example.org/familientreff/kurse";
+  // zweite Terminseite: Entfernen ergibt wieder genau die Fixture samt ihren Kommentaren
+  const two = fixture.replace(
+    `    - url: "${PAGE}"\n      kind: html\n      use: termine\n`,
+    `    - url: "${PAGE}"\n      kind: html\n      use: termine\n    - url: "${EXTRA}"\n      kind: html\n      use: termine\n`,
+  );
+
+  it("entfernt genau die Seite, Kommentare und alles andere bleiben, der Katalog bleibt gültig", () => {
+    expect(two).not.toBe(fixture);
+    expect(fixture).toMatch(/^# FIKTIVE/);
+    const out = removeProgrammePages(two, [{ anbieter: "familientreff-beispiel", url: EXTRA }]);
+    expect(out).toBe(fixture);
+    expect(ProvidersFile.safeParse(parse(out)).success).toBe(true);
+  });
+
+  it("unbekannter Anbieter oder unbekannte Seite ist ein Fehler", () => {
+    expect(() => removeProgrammePages(two, [{ anbieter: "gibts-nicht", url: EXTRA }])).toThrow(/gibts-nicht/);
+    expect(() => removeProgrammePages(two, [{ anbieter: "familientreff-beispiel", url: `${EXTRA}x` }])).toThrow(
+      /kursex/,
+    );
   });
 });

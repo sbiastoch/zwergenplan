@@ -254,6 +254,15 @@ jobs:
         with:
           path: ~/.cache/zwergenplan/geocode-v3.json
           key: geocode-${{ github.run_id }}
+      # Ziel 1 (Plan 0049, Nachtrag 3, Schritt C): Katalogkopie ohne je eine Seite von 10 Anbietern; die Pflege läuft
+      # dann mit --katalog und --only über genau diese
+      - name: Stichprobe (Ziel 1)
+        id: stichprobe
+        if: needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe != ''
+        env:
+          SEED: ${{ inputs.stichprobe }}
+        run: |
+          pnpm pipeline pflege-stichprobe --seed "$SEED"
       # Pflege bekannter Anbieter (Plan 0049, E5), bis S2 Teil B nur trocken; Bremsen und Zeitbudget aus lib/cost.ts
       # (PFLEGE_BRAKES, PFLEGE_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
       - name: Pflege
@@ -273,6 +282,14 @@ jobs:
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")
           pnpm pipeline pflege "${args[@]}"
+      # misst nur und endet immer grün; Ergebnis in ziel1.md im Laufverzeichnis und im Job-Summary
+      - name: Ziel 1 auswerten
+        if: ${{ !cancelled() && steps.stichprobe.outputs.dir != '' && steps.pflege.outputs.run_dir != '' }}
+        env:
+          DIR: ${{ steps.stichprobe.outputs.dir }}
+          RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
+        run: |
+          pnpm pipeline pflege-ziel1 --stichprobe "$DIR" --lauf "$RUN_DIR"
       - name: Commits sichern (live)
         id: bundle
         if: needs.modus.outputs.modus == 'live'

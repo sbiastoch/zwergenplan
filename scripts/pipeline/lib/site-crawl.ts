@@ -163,8 +163,8 @@ export function inScope(url: string, scope: CrawlScope): boolean {
   return scope.anchors.some((a) => !a.shared && sameSite(url, a.url));
 }
 
-/** Plattform-Seite außerhalb des Bereichs: ein Sprung von der eigenen Website, nicht weiter erkundet */
-const isPlatform = (url: string): boolean => {
+/** Plattform-Seite außerhalb des Bereichs: ein Sprung von der eigenen Website, nicht weiter erkundet (auch Ziel 1) */
+export const isPlatform = (url: string): boolean => {
   const h = hostOf(url);
   return h !== undefined && onPlatform(h) !== undefined;
 };

@@ -244,6 +244,26 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
     expect(pflege?.env?.["KATALOG"]).toBe("${{ steps.stichprobe.outputs.katalog }}");
   });
 
+  it("Ziel 1: Stichprobe vor der Pflege, Auswertung danach, beide nur mit stichprobe (Schritt C)", () => {
+    const at = (name: string) => steps.findIndex((s) => s.name === name);
+    const [sample, run, score] = [at("Stichprobe (Ziel 1)"), at("Pflege"), at("Ziel 1 auswerten")];
+    expect(sample).toBeGreaterThan(0);
+    expect(sample).toBeLessThan(run);
+    expect(score).toBeGreaterThan(run);
+    expect(steps[sample]).toMatchObject({
+      id: "stichprobe",
+      if: "needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe != ''",
+      env: { SEED: "${{ inputs.stichprobe }}" },
+    });
+    expect(steps[sample]?.run).toBe('pnpm pipeline pflege-stichprobe --seed "$SEED"\n');
+    // auch nach einer roten Pflege, sofern Stichprobe und Lauf ihre Verzeichnisse gemeldet haben
+    expect(steps[score]).toMatchObject({
+      if: "${{ !cancelled() && steps.stichprobe.outputs.dir != '' && steps.pflege.outputs.run_dir != '' }}",
+      env: { DIR: "${{ steps.stichprobe.outputs.dir }}", RUN_DIR: "${{ steps.pflege.outputs.run_dir }}" },
+    });
+    expect(steps[score]?.run).toBe('pnpm pipeline pflege-ziel1 --stichprobe "$DIR" --lauf "$RUN_DIR"\n');
+  });
+
   it("Rechte: nur veroeffentlichen schreibt, alle anderen erben contents: read", () => {
     expect(workflow.permissions).toEqual({ contents: "read" });
     for (const [id, job] of Object.entries(workflow.jobs)) {

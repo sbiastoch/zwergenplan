@@ -40,3 +40,28 @@ export function removeEntries(text: string, ids: readonly string[]): string {
   }
   return doc.toString({ lineWidth: 0 });
 }
+
+/**
+ * Entfernt Programmseiten (Anbieter und genaue `url`), ohne den Rest umzuformen. Nur für die Katalogkopie der Messung
+ * von Ziel 1 (Plan 0049, Nachtrag 3, Schritt C); `data/providers.yaml` ändert es nie. Unbekanntes ist ein Fehler.
+ */
+export function removeProgrammePages(text: string, removals: ReadonlyArray<{ anbieter: string; url: string }>): string {
+  const doc = parseDocument(text);
+  const root = doc.contents;
+  if (!isSeq(root)) throw new Error("Katalog ist keine Liste");
+  for (const { anbieter, url } of removals) {
+    const entry = root.items.find((item) => {
+      const key = isMap(item) ? item.get("id", true) : undefined;
+      return isScalar(key) && String(key.value) === anbieter;
+    });
+    const programme = isMap(entry) ? entry.get("programme", true) : undefined;
+    if (!isSeq(programme)) throw new Error(`${anbieter}: nicht im Katalog oder ohne programme`);
+    const index = programme.items.findIndex((g) => {
+      const u = isMap(g) ? g.get("url", true) : undefined;
+      return isScalar(u) && String(u.value) === url;
+    });
+    if (index < 0) throw new Error(`${anbieter}: keine Programmseite ${url}`);
+    programme.items.splice(index, 1);
+  }
+  return doc.toString({ lineWidth: 0 });
+}

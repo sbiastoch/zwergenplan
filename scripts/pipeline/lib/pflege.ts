@@ -10,7 +10,7 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { haversineMeters } from "../../../src/domain/geo.ts";
-import type { Anbieter, Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
+import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import {
   addDays,
   berlinIsoDate,
@@ -498,3 +498,12 @@ export const PflegeLauf = z.object({
   ),
 });
 export type PflegeLauf = z.infer<typeof PflegeLauf>;
+
+/**
+ * `anhaengen.json` eines Pflegelaufs: je Seite, die angehängt würde, Anbieter, Katalogeintrag der Seite und die neuen
+ * Angebote. Geschrieben von `io/pflege.ts`, gelesen von der Messung für Ziel 1 (Nachtrag 3, Schritt C).
+ */
+export const AnhaengenFile = z.array(
+  z.object({ anbieter: z.string(), page: z.object({ url: z.string() }), neu: z.array(Offer) }),
+);
+export type AnhaengenFile = z.infer<typeof AnhaengenFile>;
