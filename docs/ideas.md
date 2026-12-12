@@ -118,6 +118,9 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Geburtszeitraum als Schemafeld** (Plan 0053, verworfen für den Anfang): Regelmäßige Gruppen für einen Jahrgang („Miniclub: Kinder geb. 02-06/2026“) wachsen mit, ein festes `age` passt nicht. Ein Feld `birthCohort` am Angebot (Prüfung „Geburtsdatum im Zeitraum“) wäre exakt; braucht Schemaänderung, Export und Prompt.
 - **Leerzustand bei nur laufenden Kursen** (Plan 0053, Offen): Mit „Format: Kurs“ kann die Liste leer sein, obwohl gemerkte laufende Kurse auf der Merkliste stehen. Ein Hinweis darauf, falls es auffällt.
 - **Kleinkindbezug ab 3 Jahren** (Plan 0049, Nachtrag 4, Review Minor 9): `RELEVANT` (`scripts/pipeline/lib/relevance.ts`) trifft „ab 3 Jahren“ und „Familien mit Kindern jeden Alters“ nicht. Der Ertragsbeweis nimmt aber Angebote bis `minMonths` 36 an. So bleiben Programmseiten wie die Kindertheaterreihe der KuF oder ein offenes Familiencafé für Seitenfinder und Entdecken unsichtbar. Eine Erweiterung ändert auch die Sammelkalender-Adapter und braucht deshalb eine eigene Messung.
+- **Ziel 1 des Seitenfinders ohne Geschwister messen** (Plan 0049, Nachtrag 4, Review Runde 2, B1): Der Pool von Ziel 1 verlangt mindestens zwei Terminseiten. Die entfernte Seite ist darum fast immer Geschwister einer Startseite, und die Nähe (Korrektur B) wirkt günstiger als bei einem ganz neuen Bereich. Zwei Messungen könnten das zeigen:
+  - eine Gruppe von Anbietern mit genau einer Terminseite, die weder `url` noch Wurzel ist. Dafür braucht die Katalogkopie einen Weg ohne leere `programme`, denn das Schema verlangt mindestens eine Seite;
+  - „ohne B erreicht“ je Treffer, aus einer zweiten Rangfolge je Ebene ohne `affinity`.
 
 ## Offen aus abgeschlossenen Plänen
 

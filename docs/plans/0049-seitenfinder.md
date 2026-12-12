@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–E und G, Messregel „nicht erkennbar“ und Abnahme mit `meiden`; Review von Nachtrag 4 eingearbeitet; nächstes: zweiter `/plan-review` von Nachtrag 4, dann D1, `/arch-review` und D2)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 und 2, eingearbeitet; nächstes: dritter `/plan-review` von Nachtrag 4, dann D1, `/arch-review` und D2)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -60,7 +60,7 @@ Plan 0045, S3b wollte solche Seiten nur vorschlagen. Ein Vorschlag, den ein Mens
    - **Seit Nachtrag 4:**
      - Eine gezogene Seite ohne Kleinkindbezug im eigenen Text gilt als „nicht erkennbar“ und zählt nicht zu n.
      - Ein Lauf erreicht Ziel 1 mit mindestens 8 wiedergefunden bei n ≥ 8; mit n < 8 ist er ungültig.
-     - Abgenommen wird mit vier Läufen: Seed 49 und 50, dazu 51 und 52, die die schon gemessenen Seiten meiden.
+     - Abgenommen wird mit vier Läufen: Seed 49 und 50, dazu 51 und 52, die die schon gemessenen Seiten meiden (`evals/pflege-ziel1-gemessen.json`).
      - Dazu kommt die Gegenprobe: Mindestens 80 % der zuvor nie gezogenen, erkennbaren Seiten werden wiedergefunden. Einzelheiten in Nachtrag 4.
 2. **Nur echte Programmseiten.**
    - Jede angehängte Seite liefert im Ertragsbeweis mindestens ein Angebot, das der Anbieter nicht schon hat (E2).
@@ -1072,7 +1072,7 @@ Gebaut ohne die Messungen (Schritte D, F) und ohne N4. Was E3, E5 und die Tests 
 
 ### Nachtrag 4 (2026-12-12): Ziel 1 nach N3(a)
 
-**Anlass.** Schritt D hat Ziel 1 nach N3 (a) gemessen: Seed 49 ergab 2 von 10, Seed 50 3 von 10. Ziel 1 (≥ 8) ist verfehlt. Dieser Nachtrag nennt die Ursachen je Fehlschlag und legt die Korrekturen A–E und G fest. Die Analyse stützt sich auf die Artefakte beider Läufe (`ziel1.md`, `lauf.json`, `beweis/`). Dazu kommen je ein höflicher Abruf der Startseiten, Zielseiten und Signal-Seiten (1 s Abstand) und eine Simulation von `exploreSite` mit den echten Startseiten und den Kosten aus `lauf.json` (Repo unverändert). Die Simulation reproduziert Lauf 49: alle fünf Budget-Ziele verfehlt, FBS 31 Abrufe, Zoff 30.
+**Anlass.** Schritt D hat Ziel 1 nach N3 (a) gemessen: Seed 49 ergab 2 von 10, Seed 50 3 von 10. Ziel 1 (≥ 8) ist verfehlt. Dieser Nachtrag nennt die Ursachen je Fehlschlag und legt die Korrekturen A–D, G und H fest. Die Analyse stützt sich auf die Artefakte beider Läufe (`ziel1.md`, `lauf.json`, `beweis/`). Dazu kommen je ein höflicher Abruf der Startseiten, Zielseiten und Signal-Seiten (1 s Abstand) und eine Simulation von `exploreSite` mit den echten Startseiten und den Kosten aus `lauf.json` (Repo unverändert). Die Simulation reproduziert Lauf 49: alle fünf Budget-Ziele verfehlt, FBS 31 Abrufe, Zoff 30.
 
 **Ergebnis** (Haiku/`high`, Code `d81147b`, Pool 14 Anbieter mit 29 Seiten):
 
@@ -1099,7 +1099,7 @@ Ziel 4 hält in beiden Läufen in der Form, die dieser Nachtrag festschreibt: je
 | studio-herzschlag `/angebot/herzzeit/` | Budget | Linktext „HerzZeit … 12.01.–16.03.2027 · 14–15 Uhr“, Score 0, Platz 89 von 197. 13 WordPress-Kommentarfeeds (`…/feed/`) hatten über das Label „iCal-Kalender“ Score 1 | A, B, C |
 | zoff-harmonie `…/angebote-in-der-natur` | Budget | Score 1, Platz 49 von 88. 17 der 30 gezählten Abrufe waren `?mode=detail`-Seiten, die robots.txt sperrt; sie wurden nicht abgerufen, kosteten aber je 1 | A, B |
 | happy-bellies `kopie-von-laufamholz` | Signal: 20 künftige Daten, ohne Kleinkindbezug | Wix zerlegt „Rückbildung“ in zwei Spans; `textOf` (`lib/html-extract.ts`) verbindet Textknoten mit Zeilenumbruch, also steht „Rü\nckbildung“ im Text, und `isRelevant` trifft nicht | D |
-| mutherstudio `/mamababyyoga` | Signal: kein Terminsignal | „Mittwochs: 20.01.27 - 17.03.27 … Uhrzeit: 10:45 - 11:45 Uhr“: 2 künftige Daten (< 3), zwischen Wochentag und Uhrzeit stehen Ziffern (die Daten), also kein „Wochentag mit Uhrzeit“. `isRelevant` trifft | E |
+| mutherstudio `/mamababyyoga` | Signal: kein Terminsignal | „Mittwochs: 20.01.27 - 17.03.27 … Uhrzeit: 10:45 - 11:45 Uhr“: 2 künftige Daten (< 3), zwischen Wochentag und Uhrzeit stehen Ziffern (die Daten), also kein „Wochentag mit Uhrzeit“. `isRelevant` trifft | H |
 | ev-st-markus-gibitzenhof `/familiencafe/` | Signal: 2× Wochentag mit Uhrzeit, ohne Kleinkindbezug | Der Seitentext nennt „Café für Alle … Familien mit Kindern jeden Alters“; „Familiencafe“ steht nur im Katalog-Titel. `isRelevant` hat formal recht | „nicht erkennbar“ |
 
 **Seed 50.** Wiedergefunden: famalie `yoga-mama-baby`, Mütterzentrum `kurse-kopie.html`, Ohana `id=20290`. **Fünf der sieben Fehlschläge sind dieselben Seiten wie in Seed 49**, mit derselben Ursache: St. Markus, FBS, Happy Bellies, KuF und Mutherstudio. Sieben der 14 Anbieter im Pool haben genau eine Seite; werden sie gezogen, dann immer dieselbe. Neu sind zwei Fälle, beide „Budget“:
@@ -1129,12 +1129,12 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
 - Zielgruppe +2 und Altersangabe +1 zusätzlich: 11 / 39;
 - Zielgruppe +1: 88 / 28.
 
-**Kontrolle der wiedergefundenen Ziele** (Startseiten selbst abgerufen, Kosten heute → mit A–E und G): BRK PEKiP 5 → 5, Eva Kauper 5 → 5, famalie 11 → 13, Mütterzentrum 4 → 11, Ohana 10 → 11. Alle bleiben im Budget.
+**Kontrolle der wiedergefundenen Ziele** (Startseiten selbst abgerufen, Kosten heute → mit A–D, G und H): BRK PEKiP 5 → 5, Eva Kauper 5 → 5, famalie 11 → 13, Mütterzentrum 4 → 11, Ohana 10 → 11. Alle bleiben im Budget.
 
-**Erwartung nach A–E und G und der Messregel unten:**
+**Erwartung nach A–D, G und H und der Messregel unten:**
 - In beiden Seeds sind St. Markus und KuF nicht erkennbar, also n = 8.
 - Seed 49: erwartet 8 von 8. Seed 50: 3 plus FBS, Happy Bellies, Mutherstudio, Post SV und Herzschlag, also 8 von 8.
-- Beides gilt nur, wenn die Beweise der neu erreichten Seiten Ertrag bringen. Es gibt keine Reserve: Liefert Haiku in einem Beweis nichts, ist Ziel 1 verfehlt, und Schritt E (N3 b) folgt.
+- Beides gilt nur, wenn die Beweise der neu erreichten Seiten Ertrag bringen. Es gibt keine Reserve: Liefert Haiku in einem Beweis nichts, ist Ziel 1 nach (a) verfehlt. Ob die Wiederholung (N3 b) reicht, zeigt der Schatten von Schritt E im selben Lauf (unten).
 - Risiko „Grenze 5 Kandidaten“: B und G bringen mehr Geschwisterseiten mit Signal in die Erkundung. Kandidaten werden nach künftigen Terminen geordnet, und `herzzeit` hat nur 3. `scoreZiel1` meldet diesen Fall eigens.
 
 #### Korrekturen
@@ -1142,12 +1142,16 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
 **Ort.**
 - Alle Korrekturen liegen in `scripts/pipeline/lib/site-crawl.ts`, `scripts/pipeline/io/site-crawl.ts` und `scripts/pipeline/lib/relevance.ts` mit ihren Tests.
 - Dazu kommen:
-  - eine optionale Angabe in `checkPageUrl` (`io/http.ts`, A);
+  - eine optionale Angabe in `checkPageUrl` und die Abfrage `robotsCached(origin)` (`io/http.ts`, `io/robots.ts`; A);
+  - `rank: "alle"` in `io/discover.ts` (M2, unten);
   - je eine Zeile in `io/pflege.ts` und `lib/discover.ts` (D);
-  - die Messregel, `meiden` und die Berichtsfelder in `lib/pflege-stichprobe.ts`, `lib/pflege.ts` (`lauf.json`), `cli.ts` und `discover.yml`;
+  - der Schattenversuch von N3 (b) in `io/pflege.ts` (unten, „Schritt E mit D1“);
+  - die Messregel, `meiden` und die Berichtsfelder in `lib/pflege-stichprobe.ts`, `lib/pflege.ts` (`lauf.json`, `anhaengen.json`), `cli.ts` und `discover.yml`;
+  - `pflege-ziel1` schreibt `gemessen.json` (Abnahme, unten);
+  - die neue Datei `evals/pflege-ziel1-gemessen.json` (liegt schon im Repo, unten);
   - ein Vermerk in Plan 0050.
 - Kein neuer Abrufweg, keine neue Abhängigkeit, kein Schema des Datenvertrags.
-- ADR 0033, Punkt 4 ordnet „nach Linktext und Pfad“, Punkt 1 ruft gesperrte Seiten nicht ab; beides bleibt. Nachtrag 2 bekommt mit D1 einen Satz zum Überziehen (Ziel 4, oben).
+- ADR 0033, Punkt 4 ordnet „nach Linktext und Pfad“, Punkt 1 ruft gesperrte Seiten nicht ab; beides bleibt. Nachtrag 2 bekommt mit D1 zwei Sätze (Review Runde 2, Minor 5): Hinter „Alles Übrige zählt wie bisher“ kommt „außer Seiten, die robots.txt sperrt oder die wegen einer unerreichbaren robots.txt nicht abgerufen werden; sie zählen nicht (Punkt 1)“. Dazu kommt „Der Abruf, der das Budget erreicht, darf es um seine Weiterleitungen überziehen (höchstens 5)“. Die erste Regel gilt auch für das Entdecken.
 
 **Welcher Modus** (Koordinator zu Review M2):
 - A und D sind Fehlerkorrekturen und gelten für die Pflege und den Modus `alle` (Entdecken).
@@ -1157,7 +1161,7 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
   - mit `"alle"` rechnet `linkScore` wie heute (`WORDS` mit `baby`, `eltern-?kind`, `krabbel`, `famili`, ohne Nähe und ohne Termin im Linktext).
 - Für `alle` kommen B, C und G erst nach einem Vergleichslauf des Entdecken-Evals. Plan 0050 vermerkt das als offenen Punkt für S4/S5.
 - Die laufenden S3-Evals von Plan 0050 sind auf Commit `1f769b5b` gepinnt. Sie messen S3 also unabhängig davon, wann D1 landet.
-- E betrifft nur `pageSignals`, und `alle` nutzt keine Signale.
+- H betrifft nur `pageSignals`, und `alle` nutzt keine Signale.
 
 **A – Zähl- und Rauschfehler** (Bugfix, beide Modi).
 - **Nur iCal-Feeds einreihen.**
@@ -1166,7 +1170,7 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
   - Der alte Ausdruck traf auch „musical“, „medical“ und „classical“ (Review, Minor 2).
   - RSS-Feeds kommen nur noch über einen normalen Link in die Warteschlange, und dort sperrt sie `neverVisit`.
 - **`neverVisit`**, zusätzlich zu den bisherigen Ausschlüssen:
-  - Pfadsegment `feed`, `comments` oder `author` als ganzes Segment (`/(^|\/)(feed|comments|author)(\/|$)/i`). „feedback“ und „autorenlesung“ bleiben erlaubt.
+  - Pfadsegment `feed`, `comments` oder `author` als ganzes Segment (`/(^|\/)(feed|comments|author)(\/|$)/i`), **außer** die URL trifft `ICAL_FEED` (Review Runde 2, Minor 1). So bleiben `/events/feed/ical/` und `/feed/termine.ics` erlaubt, denn WordPress-Kalender (The Events Calendar) legen ihren iCal-Feed unter `/feed/`. „feedback“ und „autorenlesung“ bleiben ohnehin erlaubt.
   - Query-Schlüssel `anmelden`, `login`, `redirect`, `redirect_to` oder `replytocom` (`/[?&](anmelden|login|redirect(_to)?|replytocom)(=|&|$)/i`).
     - Solche Links öffnen ein Formular oder leiten zum Login, nie zu einer Programmseite.
     - „?anmeldung=offen“ bleibt erlaubt.
@@ -1177,12 +1181,16 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
   - Heute kostet sie 1: Der catch-Zweig in `io/site-crawl.ts` setzt `cost: Math.max(1, cost)`, und `visit` zählt `Math.max(1, result.cost)`.
   - **`io/http.ts`:** `checkPageUrl(url, opts: Pick<RequestOptions, "fetchImpl" | "signal"> = {})` reicht `opts` an `checkRobots` weiter, und `checkRobots` gibt `fetchImpl` und `signal` an den Abruf der robots.txt (Review, M3). Heute nimmt `checkPageUrl` keine Angaben (`checkRobots(url, {})`). Ein Test mit Fake-`fetchImpl` liefe sonst ins Netz. Der Browser ruft `checkPageUrl(url)` weiter ohne Angaben auf.
   - **`io/site-crawl.ts`, `crawlFetcher` – Vorprüfung:** Vor `fetchBytes` prüft `checkPageUrl(url, { fetchImpl, signal })` die Adresse selbst.
-    - Die erste Vorprüfung je Origin im `crawlFetcher` läuft in der Warteschlange je Host (`deps.queue`), denn sie kann die robots.txt laden.
-    - Danach ist die robots.txt für diesen Origin im Cache des Laufs (`io/robots.ts`, auch der Zustand „unerreichbar“), und die Vorprüfung läuft ohne Warteschlange.
-    - Ein Satz `robotsSeen` der geprüften Origins merkt sich das im `crawlFetcher`.
+    - Ob die robots.txt eines Origins schon geladen ist, fragt `crawlFetcher` mit der neuen Funktion `robotsCached(origin)` in `io/http.ts` ab. Sie liest den Cache des Laufs (`RobotsCache.has(origin)`, neu in `io/robots.ts`), auch den Zustand „unerreichbar“.
+    - Nicht geladen: Die Vorprüfung läuft in der Warteschlange je Host (`deps.queue`), denn sie lädt die robots.txt.
+    - Geladen: Die Vorprüfung läuft ohne Warteschlange, denn sie ruft nichts ab.
+    - Einen eigenen Satz der geprüften Origins führt `crawlFetcher` nicht. `setAbruf` setzt den Cache zurück (`io/http.ts`), und ein zweiter Satz liefe dann falsch (Review Runde 2, Minor 3).
     - Grund (Review, Minor 1): Die Warteschlange setzt nach jedem Aufruf den Abstand von 1 s (`last` im `finally`). Bei 264 Links wie bei Post SV kosteten gesperrte Seiten sonst Minuten ohne einen Abruf.
-  - **Ergebnis:** Eine `RobotsError` mit `klasse: "gesperrt"` aus der Vorprüfung ergibt `{ ok: false, gesperrt: true, cost: 0 }`, ohne Seitenabruf. Eine Sperre erst an einem Weiterleitungsziel (aus `fetchBytes`) kostet weiter `max(1, cost)`, denn da lief schon ein Abruf.
-  - **`lib/site-crawl.ts`, `visit`:** Ein Ergebnis `!ok && gesperrt` zählt mit `result.cost` (0), alles andere weiter mit `max(1, cost)`. Die Liste `gesperrt` bleibt, und `scoreZiel1` meldet „robots.txt“ wie bisher.
+  - **Ergebnis der Vorprüfung:** `CrawlFetch` bekommt für Fehlschläge das Feld `ohneAbruf?: true`.
+    - Eine `RobotsError` mit `klasse: "gesperrt"` ergibt `{ ok: false, gesperrt: true, ohneAbruf: true, cost: 0 }`, ohne Seitenabruf.
+    - Eine `RobotsError` mit `klasse: "voruebergehend"` (robots.txt unerreichbar) ergibt `{ ok: false, ohneAbruf: true, cost: 0 }` mit dem Grund aus der Vorprüfung (Review Runde 2, Minor 4). Auch hier wird die Seite nicht abgerufen. Der Abruf der robots.txt selbst zählt nach E1 nie.
+    - Eine Sperre erst an einem Weiterleitungsziel (aus `fetchBytes`) kostet weiter `max(1, cost)`, denn da lief schon ein Abruf.
+  - **`lib/site-crawl.ts`, `visit`:** Ein Ergebnis mit `ohneAbruf` zählt 0, alles andere weiter `max(1, cost)`. Die Liste `gesperrt` bleibt nur für `gesperrt`, und `scoreZiel1` meldet „robots.txt“ wie bisher. Eine Seite hinter einer unerreichbaren robots.txt meldet es als „Abruf: <grund>“.
   - Gesperrte Seiten zählen damit nicht zum Budget. Sie kosten aber Zeit, wenn auch keine Wartezeit. Eine Obergrenze je Anbieter braucht es nicht: Die Zahl ist durch die Links der besuchten Seiten begrenzt.
 
 **B – Nähe zu den Seiten des Anbieters** (nur `rank: "pflege"`). Neu ist die reine Funktion `affinity(url, scope)` in `lib/site-crawl.ts`. Der Score in `linksOf` ist `linkScore(url, label, rank) + affinity(url, scope)`.
@@ -1194,7 +1202,7 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
   - Beide zusammen geben +4. Eine Startseite ohne Pfadsegmente (Wurzel) trägt nichts bei.
 - **0 für bekannte Seiten:** `affinity` ist 0, wenn die URL in `scope.known` steht, also Seiten anderer Anbieter auf einer Dachseite und Katalogseiten (Review, Minor 3).
 - Grund: Programmseiten eines Anbieters liegen meist nebeneinander (Monatsseiten, Kursbereiche). Die Nähe wirkt unabhängig vom Wortschatz der Seite: „Musikgarten“ und „Programm im Februar 2027“ treffen kein Wort, liegen aber neben bekannten Seiten.
-- **Bekannte Schlagseite** (Review, M1): Der Pool von Ziel 1 verlangt mindestens zwei Terminseiten. Die entfernte Seite ist darum fast immer Geschwister einer Startseite, und Ziel 1 misst B günstiger, als es bei echten neuen Bereichen wirkt. Die Abnahme berichtet das eigens („ohne B erreicht“, Gruppe „Einzelseite“, unten).
+- **Bekannte Schlagseite** (Review, M1): Der Pool von Ziel 1 verlangt mindestens zwei Terminseiten. Die entfernte Seite ist darum fast immer Geschwister einer Startseite, und Ziel 1 misst B günstiger, als es bei echten neuen Bereichen wirkt. `lauf.json` trägt dafür je Seite `score` und `naehe` (unten). Eine Auswertung „ohne B erreicht“ und eine Gruppe von Anbietern mit nur einer Terminseite stehen in `docs/ideas.md` (Review Runde 2, B1).
 
 **C – Termin im Linktext: +1** (nur `rank: "pflege"`), in `linkScore`, höchstens einmal je Link. Zählt, wenn der Linktext (nicht der Pfad) eines davon enthält:
 - ein Datum `TT.MM.` (`/\b\d{1,2}\.\d{1,2}\./`);
@@ -1217,7 +1225,7 @@ Grund: Kalender- und Übersichtsseiten verlinken Kurse mit ihrem Termin („Herz
 - Geprüft an der Seite von Happy Bellies: Damit trifft `isRelevant`.
 - Eine bekannte Lücke von `RELEVANT` bleibt: „ab 3 Jahren“ und „Familien jeden Alters“ treffen nicht, obwohl der Beweis Angebote bis `minMonths` 36 annimmt. Das steht in `docs/ideas.md` (Review, Minor 9).
 
-**E – „Zeitraum mit Uhrzeit“ als Signal** in `pageSignals` (nur Pflege).
+**H – „Zeitraum mit Uhrzeit“ als Signal** in `pageSignals` (nur Pflege). Die Analyse nannte diese Korrektur „E“. Sie heißt hier H, damit sie nicht mit Schritt E (N3 b) verwechselt wird (Review Runde 2, Minor 2).
 - Neu ist `TIME_RANGE = /\b\d{1,2}[:.]\d{2}\s*(-|–|bis)\s*\d{1,2}[:.]\d{2}\s*Uhr\b/`.
 - Mindestens 2 künftige Daten und mindestens eine Uhrzeitspanne sind ein Signal mit dem Grund `${future} künftige Daten mit Uhrzeit`.
 - Geprüft wird nach „≥ 3 künftige Daten“ und „≥ 2× Wochentag mit Uhrzeit“, also nur, wenn beide fehlen. `isRelevant` gilt wie bei jedem Signal.
@@ -1225,7 +1233,7 @@ Grund: Kalender- und Übersichtsseiten verlinken Kurse mit ihrem Termin („Herz
 - **Risiko:** Schwache Kandidaten, auch die eigene `url` (sie ist Kandidat, `crawlScope`, S1, Teil 2), etwa eine Seite mit zwei Daten und Öffnungszeiten.
   - Der Beweis filtert sie (`ohne-ertrag`). In der Reihenfolge der Kandidaten (künftige Termine) steht sie mit 2 hinten.
   - Schritt F weist die Liste „würde anhängen“ nach Signalgrund aus, und die Abnahme je Seite (Ziel 2) nennt die Quote je Grund (Review, Minor 4).
-  - Liegt sie für „… künftige Daten mit Uhrzeit“ unter 90 %, wird E vor N1 zurückgenommen.
+  - Liegt sie für „… künftige Daten mit Uhrzeit“ unter 90 %, wird H vor N1 zurückgenommen.
 
 **G – Zielgruppe statt Einzelwörter** (aus Seed 50; nur `rank: "pflege"`), in `linkScore`.
 - Mit `"pflege"` behält `WORDS` nur die Wörter für die Form des Angebots, je +1 wie bisher: `kurs`, `termin`, `programm`, `stundenplan`, `kalender`, `veranstaltung`, `anmeld`.
@@ -1273,16 +1281,28 @@ Gilt für Ziel 1 ab der nächsten Messung.
 - Zeilen mit `erkennbar: false` und ohne Treffer bekommen die Ursache „nicht erkennbar (ohne Kleinkindbezug im eigenen Text)“ und `zaehlt: false`.
 - Titel von `ziel1.md`: „x von n wiedergefunden (k nicht erkennbar)“. Darunter steht die Zeile „Ziel 1 in diesem Lauf: erreicht | verfehlt | ungültig (n < 8)“.
 - **Beweis erreicht** (Review, Minor 10): eine Zeile „Beweis erreicht: b von n; davon wiedergefunden y“. b zählt die Seiten, die Kandidat waren und deren Beweis lief. Das trennt Fehlschläge der Erkundung (nicht Kandidat) von der Streuung von Haiku (`ohne-ertrag`).
-- **Ohne B erreicht** (Review, M1): je wiedergefundener Seite „ohne B: ja | nein“, aus `lauf.json` (unten). „Ja“ heißt: Auch nach `linkScore` allein lag die Seite unter den besuchten ihrer Tiefe. Die Summe steht im Titelblock.
 - Die Ergebniszeile schreibt `x/n` und, falls k > 0, „(k nicht erkennbar)“ in die Spalte „wiedergefunden“.
 
 **`lauf.json` je Seite** (`lib/pflege.ts`, `PflegeLauf`; Review, M1):
 - `score`: der Score, mit dem die Seite eingereiht wurde;
-- `naehe`: der Anteil von `affinity`;
-- `rang` und `rangOhneNaehe`: der Platz in ihrer Tiefe nach `cmp` mit und ohne `affinity`;
-- für Startseiten fehlen diese Felder.
+- `naehe`: der Anteil von `affinity` daran.
 
-`exploreSite` gibt sie in `CrawlPage` mit; `rangOhneNaehe` entsteht aus einer zweiten Sortierung derselben Ebene ohne zusätzliche Abrufe. „Ohne B erreicht“ ist `rangOhneNaehe` ≤ Zahl der besuchten Seiten dieser Tiefe. Das ist eine Schätzung, denn Weiterleitungen und Browser kosten unterschiedlich viel.
+`exploreSite` gibt beide aus dem Eintrag der Warteschlange in `CrawlPage` mit; für Startseiten fehlen sie. Mehr nicht: Eine Schätzung „ohne B erreicht“ bräuchte eine zweite Rangfolge je Ebene und Felder für nicht besuchte Seiten. Sie steht in `docs/ideas.md` (Entscheid des Koordinators zu Review Runde 2).
+
+**Schritt E mit D1, als Schatten** (Review Runde 2, Minor 11).
+- Der Nutzerentscheid N3 lässt (b) nur zu, wenn Ziel 1 nach (a) verfehlt bleibt. Die Erwartung oben hat keine Reserve, also ist das wahrscheinlich. Wird (b) erst danach gebaut, braucht es eine zweite Abnahme mit vier Läufen.
+- Darum kommt Schritt E schon mit D1, aber nur als **Schattenversuch** im Trockenlauf:
+  - In `prove` (`io/pflege.ts`) läuft bei `ohne-ertrag` und ohne Abbruch einmal ein zweiter Beweis. Er nutzt dasselbe Modell (Haiku, M2) in einem frischen Verzeichnis `beweis/<id>/<n>-2/`, wie in Nachtrag 3, Schritt E.
+  - Sein Ergebnis steht als `zweiterVersuch: { ergebnis, neu }` am Kandidaten in `lauf.json` und `anhaengen.json`. Das Ergebnis des Kandidaten bleibt das des ersten Versuchs.
+  - Beide Aufrufe zählen zu den Bremsen.
+  - Im Live-Pfad (S2, Teil B) läuft der zweite Versuch nur mit `PFLEGE_WIEDERHOLEN = true` (`lib/pflege.ts`, Standard `false`). Dann zählt sein Ergebnis.
+- `scoreZiel1` wertet jeden Lauf zweimal aus: „Ziel 1 nach (a)“ wie oben und „Ziel 1 mit (b)“. In der zweiten Wertung zählt `zweiterVersuch` mit Ergebnis `anhaengen` wie ein Anhang. `ziel1.md` und die Ergebniszeile nennen beide.
+- **Entscheid nach D2:**
+  - Erreicht die Abnahme Ziel 1 nach (a), bleibt `PFLEGE_WIEDERHOLEN` aus.
+  - Erreicht sie es erst mit (b), gilt (b) nach N3 als nötig, und `PFLEGE_WIEDERHOLEN` wird `true`, ohne neue Abnahme. Der Schatten ist dasselbe Verfahren wie der echte zweite Versuch: gleiches Modell, frisches Verzeichnis, gleicher Text.
+  - Verfehlt sie es auch mit (b), entscheidet der Nutzer neu.
+- Umfang: etwa 30 Zeilen in `prove` und `scoreZiel1`, dazu der Test aus Nachtrag 3, Schritt E, und einer für die zweite Wertung. Das ist klein genug für D1.
+- Schritt F (Ziel 2) urteilt über „würde anhängen“ und listet die Anhänge des Schattens getrennt, damit sie bei `PFLEGE_WIEDERHOLEN = true` schon geprüft sind.
 
 #### Abnahme (Schritt D2), mit Schutz gegen Überanpassung
 
@@ -1296,20 +1316,35 @@ Gilt für Ziel 1 ab der nächsten Messung.
 - Ein gemiedener Seed hätte bei der Neuberechnung sein eigenes `meiden` nicht.
 
 Darum:
-- **Analysemenge im Repo:** `evals/pflege-ziel1-gemessen.json` mit `{ seiten: [{ anbieter, url, lauf }], abgestimmt: string[] }`.
-  - Die Datei startet mit den 15 Seiten aus `gezogen` beider `stichprobe.json` der Läufe 48957356509 und 48957364636.
-  - Sie wird nie von Hand bearbeitet: Ergänzt wird sie nur aus dem Ergebnis eines Laufs (unten). Ein Zod-Schema `Gemessen` steht in `lib/pflege-stichprobe.ts`.
+- **Analysemenge im Repo:** `evals/pflege-ziel1-gemessen.json` (Schema `Gemessen` in `lib/pflege-stichprobe.ts`):
+  - `seiten[]` mit `{ anbieter, url, lauf, seed, neu, erkennbar?, wiedergefunden }`;
+  - `abgestimmt`: Liste der Anbieter-IDs, aus deren Fehlschlag eine Korrektur abgeleitet ist.
+- **Die Datei liegt schon im Repo** (Review Runde 2, M2). Die Artefakte der Läufe 48957356509 und 48957364636 verfallen nach 14 Tagen (`retention-days` in `discover.yml`, also um den 2026-12-26).
+  - Erzeugt wurde sie einmalig aus `gezogen` beider `stichprobe.json` und den Zeilen von `ziel1.md`: 15 Seiten, `neu: false`, `wiedergefunden` wie gemessen. `lauf` und `seed` sind die des ersten Laufs, der die Seite zog.
+  - `erkennbar` steht nur, wo die Analyse es geprüft hat: `false` bei St. Markus und KuF, `true` bei den übrigen 13.
+- **Gepflegt** wird sie so:
+  - `seiten` ergänzt nur `pflege-ziel1`, nie ein Mensch. Die erste Fassung ist die einmalige Ausnahme oben.
+  - `abgestimmt` pflegt ein Mensch, denn welche Korrektur aus welchem Fehlschlag folgt, ist ein Urteil der Analyse und steht in keinem Lauf. Jede Änderung nennt im Commit den Nachtrag, der die Korrektur ableitet. Heute stehen dort die neun Anbieter aus der Gegenprobe unten.
 - **`drawSample(pool, seed, n, meiden?: ReadonlySet<string>)`:**
-  - `meiden` sind normalisierte URLs (`normalizeUrl`).
+  - `meiden` sind normalisierte URLs (`normalizeUrl`) aus `seiten` der Datei.
   - Die Anbieter werden wie bisher mit dem Seed gemischt.
   - Je Anbieter wird aus den Seiten gezogen, die nicht in `meiden` stehen. Nur wenn er keine solche hat, wird aus allen gezogen.
-- **`pflege-stichprobe --meiden <datei>`** liest die Datei. `stichprobe.json` hält den Namen und die Zahl der gemiedenen Seiten fest, dazu je gezogener Seite `neu: boolean` (nicht in `meiden`).
-- **`pflege-ziel1`** schreibt neben `ziel1.md` die Datei `<runDir>/gemessen.json`: die gelesene Datei plus die gezogenen Seiten dieses Laufs mit seiner Run-ID, nach `normalizeUrl` ohne Doppelte.
-  - Wer die Abnahme fährt, übernimmt sie vor dem nächsten Lauf mit `meiden` nach `evals/pflege-ziel1-gemessen.json` und committet.
-  - Ein Lauf ohne `meiden` liest für `gemessen.json` die Datei im Repo.
-- **`discover.yml`:** neue Eingabe `meiden` (Boolean, Standard `false`), nur mit `stichprobe`. Sie gibt `--meiden evals/pflege-ziel1-gemessen.json` weiter. Damit hat der Workflow 14 Eingaben.
+- **`pflege-stichprobe`** liest die Datei im Repo immer, auch ohne `meiden` (Review Runde 2, Minor 8).
+  - Je gezogener Seite setzt es `neu` (nicht in der Datei).
+  - Mit `--meiden` zieht es zusätzlich bevorzugt solche Seiten.
+  - `stichprobe.json` hält fest, ob gemieden wurde, und die Zahl der Seiten in der Datei.
+- **`pflege-ziel1`** schreibt neben `ziel1.md` die Datei `<runDir>/gemessen.json`. Das ist die Datei aus dem Repo plus die gezogenen Seiten dieses Laufs mit Run-ID, Seed, `neu`, `erkennbar` und `wiedergefunden`, nach `normalizeUrl` ohne Doppelte.
+  - Steht eine URL schon da, bleibt der ältere Eintrag. Eine Seite wird also nie zweimal neu.
+- **Kumulierte Gegenprobe** (Review Runde 2, M1): Bei einem Lauf mit `meiden` wertet `pflege-ziel1` alle Einträge der fortgeschriebenen Datei mit `neu: true` und `erkennbar !== false` aus, also auch die früherer Läufe.
+  - Ausgabe in `ziel1.md`: „Gegenprobe: y von m (abgestimmt y₁/m₁, sonst y₂/m₂)“, getrennt nach `abgestimmt`.
+  - So ergibt der zweite Lauf mit `meiden` das Ergebnis über beide.
+- **Übernahme:** Wer die Abnahme fährt, kopiert `gemessen.json` vor dem nächsten Lauf nach `evals/pflege-ziel1-gemessen.json` und committet.
+  - Der Commit ist Stufe C: `pnpm verify` läuft (`check:fast`, etwa 7 s). Auf `main` folgt die volle CI mit Deploy, etwa 10 Minuten. Auf einem Branch läuft sie ohne Deploy (Review Runde 2, Minor 10).
+  - Lauf 4 startet erst auf dem Commit mit der übernommenen Datei. Er unterscheidet sich vom Code-Commit der Läufe 1–3 nur in dieser Datei. Das nennt das Ergebnis.
+  - Für die vier Läufe samt Übernahme sind etwa 2 Stunden einzuplanen.
+- **`discover.yml`:** neue Eingabe `meiden` (Boolean, Standard `false`), nur mit `stichprobe`. Sie gibt `--meiden` an `pflege-stichprobe` weiter. Damit hat der Workflow 14 Eingaben.
 
-**Läufe** (`lauf=pflege`, `modus=trocken`, nacheinander in der concurrency-Gruppe `daten`, auf dem Commit mit A–E, G und der Messregel):
+**Läufe** (`lauf=pflege`, `modus=trocken`, nacheinander in der concurrency-Gruppe `daten`, auf dem Commit mit A–D, G, H, der Messregel und dem Schatten von Schritt E):
 1. Seed 49, ohne `meiden`;
 2. Seed 50, ohne `meiden`;
 3. Seed 51 mit `meiden`; danach `gemessen.json` übernehmen und committen;
@@ -1317,27 +1352,22 @@ Darum:
 
 Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool vom 2026-12-12 sind höchstens 7 bzw. 5 Seiten neu, je nachdem, welche der 7 Anbieter mit mehreren Seiten der Seed zieht.
 
-**Zusätzlich berichtete Gruppe „Einzelseite“** (Review, M1). B wirkt bei Geschwistern; neue Bereiche ohne Geschwister misst der Pool sonst nicht.
-- `pflege-stichprobe` zieht im selben Lauf bis zu 5 weitere Anbieter mit **genau einer** Terminseite, die weder `url` noch Wurzel ist. Es gelten sonst dieselben Regeln (`samplePool(…, { einzeln: true })`, erreichbar, nicht abgedeckt).
-- Ihre Seite wird ebenso aus der Kopie entfernt. Startseiten sind dann nur `url` und Wurzel.
-- `ziel1.md` wertet die Gruppe getrennt aus („Einzelseite: x von m“). Sie zählt nicht zu n und hat keine Schwelle.
-
 **Ziel 1 erreicht** heißt:
 - alle vier gültigen Läufe ergeben mindestens 8 von n, mit n ≥ 8;
 - **und** die Gegenprobe hält: Von den erkennbaren Seiten mit `neu: true` aus den Läufen 3 und 4 sind mindestens 80 % wiedergefunden, aufgerundet.
   - Jede URL zählt einmal (`normalizeUrl`).
   - Das ist dieselbe Quote wie 8 von 10, gemessen nur an Seiten, aus denen keine Korrektur abgeleitet ist.
-  - Sind es weniger als 5 solche Seiten, zählt die Gegenprobe nicht. Dann kommt ein weiterer Lauf mit `meiden` dazu, Seed 53, danach 54 usw. bis 60.
+  - Sind es weniger als 5 solche Seiten, zählt die Gegenprobe noch nicht. Dann kommt ein weiterer Lauf mit `meiden` dazu, Seed 53, danach 54 usw. bis 60.
+  - Sind es auch nach Seed 60 weniger als 5, ist Ziel 1 **nicht abgenommen**, und der Nutzer entscheidet (Review Runde 2, Minor 7).
 - Die Gegenprobe steht getrennt nach zwei Gruppen (Review, M1):
   - „abgestimmt“: Anbieter, aus deren Fehlschlag in 49/50 eine Korrektur abgeleitet ist (St. Markus, FBS, Happy Bellies, KuF, Musication, Mutherstudio, Herzschlag, Zoff, Post SV);
   - „sonst“: alle übrigen.
 
   Mit dem Pool vom 2026-12-12 haben unter den 7 Anbietern mit mehreren Seiten vier eine abgestimmte Korrektur (Herzschlag, Zoff, Mutherstudio, Post SV) und drei nicht (BRK, Ohana, famalie). Alle 14 Anbieter des Pools kamen in 49 oder 50 vor; neue Anbieter bringt erst ein größerer Pool.
 - Die Schwelle gilt für beide Gruppen zusammen. Liegt „sonst“ bei mindestens 3 Seiten unter 80 %, ist das ein Befund für einen Nachtrag, auch wenn Ziel 1 erreicht ist.
-- `evals/pflege-ziel1-gemessen.json` führt dafür die Liste `abgestimmt` mit den IDs der neun genannten Anbieter.
-- Zusätzlich berichtet werden „ohne B erreicht“, „Beweis erreicht“ und die Gruppe „Einzelseite“. Ziel 4 gilt im selben Lauf wie bisher (`lauf.json`).
+- Zusätzlich berichtet werden „Beweis erreicht“ und „Ziel 1 mit (b)“ aus dem Schatten. Ziel 4 gilt im selben Lauf wie bisher (`lauf.json`).
 - Die Ziehung hängt am Datum (künftige Termine). Ändert sich der Pool bis zur Abnahme, ziehen auch 49 und 50 andere Seiten. Das ist hinzunehmen; über `neu` sieht man es.
-- **Nur wenn danach noch etwas verfehlt ist:** Schritt E (N3 b, eine Wiederholung mit Haiku bei `ohne-ertrag`), dann alle vier Läufe noch einmal. Die Läufe 3 und 4 meiden dann auch die Seiten der ersten Abnahme, also neue Seeds 55 und 56. Verfehlt es auch dann, entscheidet der Nutzer neu (N3).
+- **Danach** gilt der Entscheid aus „Schritt E mit D1“: Reicht erst (b), wird `PFLEGE_WIEDERHOLEN` gesetzt, ohne neue Abnahme. Verfehlt es auch mit (b), entscheidet der Nutzer neu (N3).
 
 #### Wirkung im Modus `alle` (Entdecken, Plan 0050, E4.1)
 
@@ -1351,14 +1381,14 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
   - Sie können dem Bewerten helfen: Geschwister der Fund-URL und Seiten für Kinder kämen nach vorn.
   - Ob sie es tun, zeigt erst ein Vergleichslauf des Entdecken-Evals mit `rank: "pflege"` gegen `"alle"`.
   - Plan 0050 vermerkt das für S4/S5.
-- **E gilt nicht** (keine Signale im Modus `alle`).
+- **H gilt nicht** (keine Signale im Modus `alle`).
 
 #### Tests (test-first; Namen mit „Nachtrag 4, <Buchstabe>“)
 
 **`lib/site-crawl.test.ts`:**
 - A:
   - „nur iCal-Feeds kommen in die Warteschlange, RSS, Kommentarfeeds und `/kindermusical/feed/` nicht (Nachtrag 4, A)“: Eine Seite mit `feeds` `/feed/`, `/comments/feed/`, `/kindermusical/feed/` und `/termine.ics` reiht nur die `.ics` ein; `pageSignals` wertet `/kindermusical/feed/` nicht als iCal.
-  - „neverVisit: Segmente feed, comments, author und Query anmelden, login, redirect, replytocom; feedback, autorenlesung und ?anmeldung=offen nicht (Nachtrag 4, A)“.
+  - „neverVisit: Segmente feed, comments, author und Query anmelden, login, redirect, replytocom; feedback, autorenlesung, ?anmeldung=offen, `/events/feed/ical/` und `/feed/termine.ics` nicht (Nachtrag 4, A)“.
   - „robots.txt-gesperrte Seite kostet 0 und verdrängt nichts (Nachtrag 4, A, wie Zoff)“: 35 gesperrte Links (`gesperrt: true`, Kosten 0) liegen im Alphabet vor dem Ziel. Das Ziel wird besucht; `fetches` zählt nur echte Abrufe, `gesperrt` nennt alle 35.
   - „Anmelde-Links mit Weiterleitung verdrängen das Ziel nicht (Nachtrag 4, A, wie FBS)“: 11 Links `…/?anmelden` (Score 3, Kosten 3) vor dem Ziel mit Score 2. Das Ziel wird besucht.
 - B:
@@ -1368,7 +1398,7 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
   - `affinity` direkt: +2, +2, +4, 0 bei fremdem Host.
 - C: „Datum, Uhrzeit oder Monat und Jahr im Linktext +1, höchstens einmal (Nachtrag 4, C, wie Herzschlag)“.
 - D: „Wix-Text mit Umbruch im Wort ist relevant (Nachtrag 4, D, wie Happy Bellies)“: `pageSignals` mit „Rü\nckbildung“ und 3 künftigen Daten ist Kandidat.
-- E: „2 künftige Daten und eine Uhrzeitspanne sind ein Signal (Nachtrag 4, E, wie Mutherstudio)“. Mit 2 Daten ohne Spanne heißt es „kein Terminsignal“; mit der Spanne „10–11 Uhr“ ohne Minuten gibt es kein Signal.
+- H: „2 künftige Daten und eine Uhrzeitspanne sind ein Signal (Nachtrag 4, H, wie Mutherstudio)“. Mit 2 Daten ohne Spanne heißt es „kein Terminsignal“; mit der Spanne „10–11 Uhr“ ohne Minuten gibt es kein Signal.
 - G:
   - „Zielgruppe vor Form: ‚Kindersport‘ vor 60 Erwachsenenkursen (Nachtrag 4, G, wie Post SV)“;
   - „Altersangabe im Linktext zählt als Zielgruppe (Nachtrag 4, G, wie Herzschlag: ‚1,5-3 Jahre‘, ‚ab 6 Monaten‘)“;
@@ -1376,20 +1406,25 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
 - M2:
   - „`rank: "alle"` ordnet wie vor Nachtrag 4 (Nachtrag 4, M2)“: Die Testseite aus „Tiefe 2, Wörter vor Alphabet“ und ein Fall mit Geschwistern der Fund-URL. Die Reihenfolge mit `findScope` und `{ maxFetches: 20, freeStarts: false, rank: "alle" }` ist gleich der heutigen.
   - „A gilt auch im Modus alle“ (Feeds und `?anmelden` ausgelassen).
-- M1: „CrawlPage trägt score, naehe, rang und rangOhneNaehe (Nachtrag 4, M1)“.
+- M1: „CrawlPage trägt score und naehe, Startseiten nicht (Nachtrag 4, M1)“.
 
 **`io/site-crawl.test.ts`:**
 - „gesperrt vor dem ersten Abruf: kein Seitenabruf, Kosten 0; gesperrt am Weiterleitungsziel: Kosten der Weiterleitung (Nachtrag 4, A)“, mit `fetchImpl` und einer robots.txt mit `Disallow`. `fetchImpl` sieht nur die robots.txt.
-- „20 gesperrte Seiten eines Hosts warten nicht (Nachtrag 4, A, Fake-Uhr)“: Mit `hostQueue(fakeClock)` und robots.txt im Cache vergeht für 20 gesperrte Seiten keine Wartezeit. Die erste Vorprüfung je Origin läuft über die Warteschlange.
+- „20 gesperrte Seiten eines Hosts warten nicht (Nachtrag 4, A, Fake-Uhr)“: Mit `hostQueue(fakeClock)` und robots.txt im Cache vergeht für 20 gesperrte Seiten keine Wartezeit. Die erste Vorprüfung je Origin läuft über die Warteschlange; nach `setAbruf` wieder (Cache leer).
+- „robots.txt unerreichbar: Seite nicht abgerufen, Kosten 0, Grund aus der Vorprüfung, nicht in `gesperrt` (Nachtrag 4, A, Minor 4)“.
 - Die bestehenden Tests ab „403 auf einem Plattform-Widget …“ bleiben grün, denn die Vorprüfung nutzt dasselbe `fetchImpl`.
 
-**`io/http.test.ts`:** „checkPageUrl reicht fetchImpl und signal an die robots.txt weiter (Nachtrag 4, M3)“.
+**`io/http.test.ts`:** „checkPageUrl reicht fetchImpl und signal an die robots.txt weiter (Nachtrag 4, M3)“; „robotsCached: nach dem ersten Abruf ja, nach setAbruf nein (Nachtrag 4, Minor 3)“.
 
 **`lib/relevance.test.ts`** (neu): „joinWordBreaks: Umbruch zwischen Kleinbuchstaben weg, Absatz und Großbuchstabe bleiben (Nachtrag 4, D)“. Dazu „isRelevant unverändert: ohne joinWordBreaks trifft ‚Rü\nckbildung‘ nicht“.
 
 **`lib/discover.test.ts`:** „proveYield mit zerlegtem Wort (Nachtrag 4, D)“.
 
-**`io/pflege.test.ts`:** „Beweis: relevant über den zusammengezogenen Text (Nachtrag 4, D)“; „lauf.json mit score, naehe, rang, rangOhneNaehe (Nachtrag 4, M1)“.
+**`io/pflege.test.ts`:**
+- „Beweis: relevant über den zusammengezogenen Text (Nachtrag 4, D)“;
+- „lauf.json mit score und naehe (Nachtrag 4, M1)“;
+- „Schatten: erst nichts, dann ein neues Angebot → Ergebnis bleibt ohne-ertrag, zweiterVersuch anhaengen, zwei Aufrufe; ohne Ertrag beide Male: zweiterVersuch ohne-ertrag (Nachtrag 4, Schritt E)“;
+- „PFLEGE_WIEDERHOLEN = true: das zweite Ergebnis zählt (Nachtrag 4, Schritt E)“.
 
 **`lib/pflege-stichprobe.test.ts`:**
 - Messregel:
@@ -1399,28 +1434,28 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
   - „Ergebniszeile x/n (k nicht erkennbar)“;
   - „stichprobe.json ohne erkennbar gilt als erkennbar“;
   - „Beweis erreicht: b von n, davon wiedergefunden y (Nachtrag 4, Minor 10)“;
-  - „ohne B erreicht aus rangOhneNaehe (Nachtrag 4, M1)“.
-- `meiden`:
-  - „meiden: gemiedene URLs kommen nur, wenn ein Anbieter keine andere Seite hat; `neu` je Seite (Nachtrag 4, B1)“;
-  - „bei verändertem Pool und kettenweisem meiden keine Seite doppelt als neu (Nachtrag 4, B1)“: Lauf 3 zieht, `gemessen.json` wächst, der Pool von Lauf 4 ist anders sortiert und um eine Seite verändert;
-  - „gemessen.json: ohne Doppelte nach normalizeUrl, mit Run-ID; Schema `Gemessen`“.
+  - „Ziel 1 nach (a) und mit (b): zweiterVersuch anhaengen zählt nur in der zweiten Wertung (Nachtrag 4, Schritt E)“.
+- `meiden` und `gemessen.json`:
+  - „meiden: gemiedene URLs kommen nur, wenn ein Anbieter keine andere Seite hat (Nachtrag 4, B1)“;
+  - „neu gegen die Datei im Repo, auch ohne meiden (Nachtrag 4, Minor 8)“;
+  - „zwei verkettete Läufe: Lauf 3 schreibt gemessen.json, Lauf 4 meidet dessen Seiten, der Pool von Lauf 4 ist anders sortiert und um eine Seite verändert; keine Seite doppelt als neu, kumulierte Gegenprobe über beide, getrennt abgestimmt/sonst (Nachtrag 4, B1, M1)“;
+  - „gemessen.json: ohne Doppelte nach normalizeUrl, älterer Eintrag bleibt; Schema `Gemessen`“;
+  - „die Datei im Repo besteht das Schema und nennt 15 Seiten“.
 - Gegenprobe:
-  - „Gegenprobe zählt jede URL einmal, getrennt nach Anbieter aus der Analyse und sonst; unter 5 Seiten zählt sie nicht“.
-- Gruppe „Einzelseite“:
-  - „samplePool einzeln: genau eine Terminseite, weder url noch Wurzel; nicht in n, eigene Zeile (Nachtrag 4, M1)“.
+  - „nicht erkennbare Seiten zählen nicht; unter 5 Seiten zählt sie noch nicht“.
 
-**`scripts/lib/discover-workflow.test.ts`:** Die Eingabe `meiden` ist Boolean mit Standard `false` und nur mit `stichprobe` erlaubt; ohne `stichprobe` wird sie abgelehnt. Sie gibt `--meiden evals/pflege-ziel1-gemessen.json` an `pflege-stichprobe` weiter. Der Workflow hat höchstens 25 Eingaben.
+**`scripts/lib/discover-workflow.test.ts`:** Die Eingabe `meiden` ist Boolean mit Standard `false` und nur mit `stichprobe` erlaubt; ohne `stichprobe` wird sie abgelehnt. Sie gibt `--meiden` an `pflege-stichprobe` weiter. Der Workflow hat höchstens 25 Eingaben.
 
 #### Schritte
 
-- **D1 – Korrekturen A–E und G, Messregel, `meiden`, Berichtsfelder:**
+- **D1 – Korrekturen A–D, G und H, Messregel, `meiden`, Berichtsfelder, Schatten von Schritt E:**
   - test-first, `pnpm verify`.
   - `discover.yml` liegt unter `.github/` und steht damit in `FULL` (`scripts/lib/e2e-map.ts`). Darum läuft `pnpm e2e:local --affected` (lokal `app` und `theme`). Kein `/browser-review`, keine UI.
   - `io/pflege.ts`, `cli.ts` und `discover.yml` ändert gleichzeitig die Überarbeitung von S2. Die Zeilen hier kommen nach deren Commit.
   - Mit Plan 0050 kommt der Vermerk zu B, C und G im Modus `alle` (M2). Mit ADR 0033, Nachtrag 2 kommt der Satz zum Überziehen (Ziel 4).
-- **`/arch-review` nach D1** (Review, Minor 11): Mit Messregel, `meiden`, Gruppe „Einzelseite“ und Berichtsfeldern sind es voraussichtlich mehr als 200 Zeilen ohne Tests.
-- **D2 – Abnahme** wie oben. Die Zeilen kommen nach `evals/results.md`, mit „Beweis erreicht“, „ohne B erreicht“, Gegenprobe und „Einzelseite“ als Bemerkung.
-- **E** nur nach D2 und wie dort beschrieben, dann **F** (Trockenlauf erste Hälfte) wie in Nachtrag 3. Dazu weist F die Liste „würde anhängen“ nach Signalgrund aus (Minor 4).
+- **`/arch-review` nach D1** (Review, Minor 11): Mit Messregel, `meiden`, Schatten und Berichtsfeldern sind es voraussichtlich mehr als 200 Zeilen ohne Tests.
+- **D2 – Abnahme** wie oben. Die Zeilen kommen nach `evals/results.md`, mit „Beweis erreicht“, „Ziel 1 mit (b)“ und der Gegenprobe als Bemerkung.
+- **E** ist mit D1 als Schatten gebaut; nach D2 gilt der Entscheid oben. Dann folgt **F** (Trockenlauf erste Hälfte) wie in Nachtrag 3. Dazu weist F die Liste „würde anhängen“ nach Signalgrund aus (Minor 4) und listet die Anhänge des Schattens getrennt.
 
 ## Nutzerentscheide (entschieden 2026-12-12, nach Empfehlung; Nachtrag 3)
 
@@ -1615,4 +1650,34 @@ Unabhängiger Review von Nachtrag 4: 1 Blocker, 3 Major, 11 Minor. Alles ist üb
 9. Die Lücke von `RELEVANT` („ab 3 Jahren“, „Familien jeden Alters“) steht in `docs/ideas.md`.
 10. `ziel1.md` nennt „Beweis erreicht: b von n“.
 11. `/arch-review` nach D1 ist eingeplant.
+
+## Review Nachtrag 4, Runde 2 (2026-12-12) – Verdict: Überarbeiten
+
+Zweiter unabhängiger Review der überarbeiteten Fassung: 1 Blocker, 2 Major, 11 Minor. Alles ist übernommen, nichts abgelehnt. Zu B1 und Minor 11 hat der Koordinator entschieden.
+
+**Blocker**
+- **B1** Die Gruppe „Einzelseite“ war nicht ausführbar. Die Kopie hätte `programme: []`, das Schema verlangt mindestens eine Seite, `pflege --katalog` liest über `ProvidersFile.parse`, und der ganze Lauf würfe. Dazu verlangt `eligible` mindestens zwei Einheiten, und die Ziehreihenfolge war offen. Entscheid: Die Gruppe ist gestrichen und steht in `docs/ideas.md`, denn sie hatte keine Schwelle. Ebenso steht „ohne B erreicht“ dort; es bräuchte eine zweite Rangfolge je Ebene, ist also nicht trivial. In `lauf.json` bleiben nur `score` und `naehe`. Damit entfällt Minor 9.
+
+**Major**
+- **M1** Die Gegenprobe hatte keinen Datenweg. Übernommen:
+  - `Gemessen.seiten[]` trägt `neu`, `erkennbar` und `wiedergefunden`.
+  - `pflege-ziel1` gibt bei Läufen mit `meiden` die kumulierte Gegenprobe aus, getrennt nach `abgestimmt` und „sonst“.
+  - Test über zwei verkettete Läufe.
+- **M2** Die Startdatei hing an verfallenden Artefakten und an Handarbeit. Übernommen:
+  - `evals/pflege-ziel1-gemessen.json` liegt jetzt im Repo, mit den 15 Seiten, einmalig erzeugt aus beiden `stichprobe.json` und `ziel1.md`.
+  - `abgestimmt` ist ausdrücklich von Hand gepflegt, mit Begründung.
+  - „Nie von Hand“ gilt nur für `seiten`.
+
+**Minor**
+1. `neverVisit` nimmt `feed` nicht aus, wenn die URL `ICAL_FEED` trifft; Testfälle `/events/feed/ical/` und `/feed/termine.ics`.
+2. Die Korrektur „Zeitraum mit Uhrzeit“ heißt jetzt H statt E, die Statuszeile sagt „A–D, G und H“. Wo Runde 1 oben „E“ für diese Korrektur sagt, ist H gemeint.
+3. `crawlFetcher` fragt `robotsCached(origin)` (neu in `io/http.ts` über `RobotsCache.has`) statt eines eigenen Satzes.
+4. Vorprüfung mit robots.txt unerreichbar: Die Seite wird nicht abgerufen und kostet 0 (`ohneAbruf`), mit Test.
+5. ADR 0033, Nachtrag 2 bekommt mit D1 beide Sätze: Gesperrte und nicht abgerufene Seiten zählen nicht, der letzte Abruf darf um seine Weiterleitungen überziehen.
+6. Die Liste „Ort“ nennt `io/discover.ts` (`rank: "alle"`), `io/robots.ts`, `gemessen.json` aus `pflege-ziel1` und die Datei im Repo.
+7. Ist die Gegenprobe nach Seed 60 unter 5 Seiten, ist Ziel 1 nicht abgenommen, und der Nutzer entscheidet.
+8. `neu` rechnet immer gegen die Datei im Repo, auch ohne `meiden`.
+9. Entfällt (siehe B1).
+10. Der Commit von `gemessen.json` zwischen Lauf 3 und 4 ist Stufe C (`pnpm verify`). Auf `main` folgt die volle CI; das ist in der Laufzeit der Abnahme eingeplant (etwa 2 Stunden).
+11. Schritt E kommt mit D1, aber als Schatten im Trockenlauf. Er hat etwa 30 Zeilen, und das ist klein. Die Abnahme wertet „nach (a)“ und „mit (b)“ im selben Lauf aus. Reicht erst (b), wird `PFLEGE_WIEDERHOLEN` ohne zweite Abnahme gesetzt. So bleibt der Nutzerentscheid N3 gewahrt: (b) gilt nur, wenn (a) nicht reicht.
 

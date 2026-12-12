@@ -1,0 +1,150 @@
+{
+  "seiten": [
+    {
+      "anbieter": "brk-familienzentrum",
+      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/prager-eltern-kind-programm-pekip.html",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": true
+    },
+    {
+      "anbieter": "ev-st-markus-gibitzenhof",
+      "url": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": false,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "fbs-nuernberg",
+      "url": "https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "happy-bellies",
+      "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "hebamme-eva-kauper-wunderwerk",
+      "url": "https://www.hebammeeva.de/babymassage",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": true
+    },
+    {
+      "anbieter": "kindertheaterreihe-kuf",
+      "url": "https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": false,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "musication-musikgarten",
+      "url": "https://musication.de/kinder-musik/musikgarten/",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "mutherstudio",
+      "url": "https://mutherstudio.com/mamababyyoga",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "studio-herzschlag",
+      "url": "https://studioherzschlag.de/angebot/herzzeit/",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "zoff-harmonie",
+      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/angebote-in-der-natur",
+      "lauf": "48957356509",
+      "seed": 49,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "famalie-fuerth-familienzentrum",
+      "url": "https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby",
+      "lauf": "48957364636",
+      "seed": 50,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": true
+    },
+    {
+      "anbieter": "muetterzentrum-fuerth",
+      "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
+      "lauf": "48957364636",
+      "seed": 50,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": true
+    },
+    {
+      "anbieter": "post-sv-nuernberg",
+      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
+      "lauf": "48957364636",
+      "seed": 50,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    },
+    {
+      "anbieter": "schwimmschule-ohana-nuernberg",
+      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
+      "lauf": "48957364636",
+      "seed": 50,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": true
+    },
+    {
+      "anbieter": "studio-herzschlag",
+      "url": "https://studioherzschlag.de/angebot/bewegungsnest/",
+      "lauf": "48957364636",
+      "seed": 50,
+      "neu": false,
+      "erkennbar": true,
+      "wiedergefunden": false
+    }
+  ],
+  "abgestimmt": [
+    "ev-st-markus-gibitzenhof",
+    "fbs-nuernberg",
+    "happy-bellies",
+    "kindertheaterreihe-kuf",
+    "musication-musikgarten",
+    "mutherstudio",
+    "post-sv-nuernberg",
+    "studio-herzschlag",
+    "zoff-harmonie"
+  ]
+}
