@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
-import { proofInput, unitInputs } from "./fetch-inputs.ts";
+import { planFetch } from "../lib/select.ts";
+import { fetchInputs, proofInput, unitInputs } from "./fetch-inputs.ts";
+import { hostQueue } from "./site-crawl.ts";
 
 const base = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
 if (base?.role !== "anbieter") throw new Error("Fixture fehlt");
@@ -97,5 +99,36 @@ describe("proofInput (Plan 0049, E2, M1)", () => {
 
   it("unbekannte Einheit: Fehler", () => {
     expect(() => proofInput(entry, "seite:https://example.org/fremd", new Map())).toThrow(/fehlt/);
+  });
+});
+
+describe("fetchInputs mit Begrenzer je Host (Arch-Review S3, Minor 2)", () => {
+  it("parallele Ertragsbeweise teilen die Warteschlange je Host: nie zwei Abrufe gleichzeitig beim selben Host", async () => {
+    let active = 0;
+    let most = 0;
+    const queued: string[] = [];
+    const real = hostQueue({ now: () => 0, sleep: async () => undefined });
+    const queue = <T>(url: string, fn: () => Promise<T>): Promise<T> => {
+      queued.push(url);
+      return real(url, fn);
+    };
+    const fetchOne = async (task: { url: string }): Promise<PageOutcome> => {
+      active++;
+      most = Math.max(most, active);
+      await new Promise((r) => setTimeout(r, 5));
+      active--;
+      return ok(task.url);
+    };
+    const plan = planFetch([owner], { today: "2026-10-11" });
+    const pages = plan.providers.flatMap((p) => p.pages).length;
+    const [a, b] = await Promise.all([
+      fetchInputs(plan, [owner], "2026-10-11", { queue, fetchOne }),
+      fetchInputs(plan, [owner], "2026-10-11", { queue, fetchOne }),
+    ]);
+    expect(pages).toBeGreaterThan(1);
+    expect(queued).toHaveLength(2 * pages);
+    expect(most).toBe(1);
+    expect(a.inputs[owner.id]?.status).toBe("ok");
+    expect(b.inputs[owner.id]?.status).toBe("ok");
   });
 });

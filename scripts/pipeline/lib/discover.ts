@@ -401,10 +401,7 @@ export function entryFromAssessment(
   const { programme, notes } = programmeOf(a.programme, allowed);
   if (!programme.some((g) => g.use === "termine"))
     return { ok: false, grund: "keine abrufbare Terminseite (use: termine)" };
-  const knownPages = new Map(
-    ctx.catalog.flatMap((p) => p.programme.flatMap((g) => normalizeUrl(g.url) ?? []).map((n) => [n, p.id] as const)),
-  );
-  const owner = programme.map((g) => knownPages.get(normalizeUrl(g.url) ?? "")).find(Boolean);
+  const owner = samePageOwner({ programme }, ctx.catalog);
   if (owner)
     return { ok: false, grund: `Dublette von ${owner}? (gleiche Programmseite)`, klaerfall: true, dublette: true };
   if (ctx.geos.length !== a.venues.length) return { ok: false, grund: "Orte ohne Koordinaten" };
@@ -510,6 +507,19 @@ export function entryFromAssessment(
   return checked.data.role === "anbieter"
     ? { ok: true, entry: checked.data, notes }
     : { ok: false, grund: "kein Anbieter" };
+}
+
+/**
+ * Dublette über die Programmseite (Plan 0050, E4.6): ID des Katalog-Anbieters, dem eine Seite des Eintrags schon gehört
+ * (Vergleichsform `normalizeUrl`). Auch bei der Aufnahme geprüft, denn parallel geprüfte Kandidaten und die zweite Runde
+ * wählen ihre Seiten nach dem Eintrag (Arch-Review S3, M1).
+ */
+export function samePageOwner(
+  entry: { programme: ReadonlyArray<{ url: string }> },
+  catalog: readonly Provider[],
+): string | undefined {
+  const mine = new Set(entry.programme.flatMap((g) => normalizeUrl(g.url) ?? []));
+  return catalog.find((p) => p.programme.some((g) => mine.has(normalizeUrl(g.url) ?? "")))?.id;
 }
 
 /** Umkreis, in dem ein Ort mit ähnlichem Anbieternamen eine mögliche Dublette ist (Plan 0050, E4.6) */

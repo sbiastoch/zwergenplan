@@ -91,6 +91,7 @@ import {
   createDiscoverModel,
   DISCOVER_BUDGET_MIN,
   DISCOVER_CONCURRENCY,
+  discoverArgsError,
   fetchAggregatorCandidates,
   readDiscoverStates,
   runDiscover,
@@ -467,6 +468,8 @@ async function discoverCmd() {
   const date = today();
   const dryRun = values["dry-run"];
   const isEval = values.eval;
+  const argError = discoverArgsError({ abruf: abrufValue });
+  if (argError) fail(argError);
   if (isEval && !dryRun) fail("--eval nur mit --dry-run (Entdecken-Eval)");
   // die Stichprobe enthält Fürther Anbieter: --eval läuft immer für Nürnberg und Fürth zusammen (Plan 0050, E6)
   if (isEval && values.region) fail("--eval läuft immer für Nürnberg und Fürth zusammen, ohne --region");
@@ -550,10 +553,12 @@ async function discoverCmd() {
     deps: {
       ...createDiscoverModel(),
       fetchPage,
-      crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
+      // wie vor S3 der Abruf fürs Bewerten: 15 s ohne Wiederholung, bis zu 20 Seiten je Kandidat (Minor 4)
+      crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
-      fetchInputs,
+      // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
+      fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue }),
       aggregatorCandidates: fetchAggregatorCandidates,
       freeDays: loadFreeDays,
     },

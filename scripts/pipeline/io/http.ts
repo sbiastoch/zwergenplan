@@ -103,6 +103,8 @@ interface RequestOptions {
   fetchImpl?: typeof fetch;
   /** `false`: ohne robots.txt (nur der Abruf der robots.txt selbst) */
   robots?: false;
+  /** Abbruch von außen (Seitenfinder des Entdeckens, Arch-Review S3, Minor 4); keine Wiederholung danach */
+  signal?: AbortSignal;
 }
 
 const BODY_HEADERS = new Set(["content-type", "content-length", "content-encoding", "content-language"]);
@@ -121,7 +123,8 @@ async function fetchFollowing(
 ): Promise<{ res: Response; finalUrl: string; redirects: number }> {
   const blocked = blockedUrl(url);
   if (blocked) throw new RedirectError(`Abruf abgelehnt (${blocked})`);
-  const signal = AbortSignal.timeout(opts.timeoutMs ?? 60_000);
+  const timeout = AbortSignal.timeout(opts.timeoutMs ?? 60_000);
+  const signal = opts.signal ? AbortSignal.any([timeout, opts.signal]) : timeout;
   const doFetch = opts.fetchImpl ?? fetch;
   // normalisiert und ohne Fragment wie `res.url` bisher (Arch-Review S4c, m1)
   const start = new URL(url);
@@ -167,14 +170,14 @@ export async function fetchBytes(
   for (let attempt = 0; ; attempt++) {
     try {
       const { res, finalUrl, redirects } = await fetchFollowing(url, opts);
-      if (res.status >= 500 && attempt < retries) {
+      if (res.status >= 500 && attempt < retries && !opts.signal?.aborted) {
         await sleep(2000 * (attempt + 1));
         continue;
       }
       const contentType = res.headers.get("content-type") ?? "";
       return { status: res.status, finalUrl, contentType, redirects, bytes: new Uint8Array(await res.arrayBuffer()) };
     } catch (e) {
-      if (e instanceof RedirectError || e instanceof RobotsError || attempt >= retries) throw e;
+      if (e instanceof RedirectError || e instanceof RobotsError || opts.signal?.aborted || attempt >= retries) throw e;
       await sleep(2000 * (attempt + 1));
     }
   }

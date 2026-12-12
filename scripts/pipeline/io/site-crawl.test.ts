@@ -172,4 +172,38 @@ describe("crawlFetcher", () => {
       finalUrl: "https://www.eversports.de/w/s?id=1",
     });
   });
+
+  it("Zeitgrenze, Wiederholungen und Abbruch als Option (Arch-Review S3, Minor 4)", async () => {
+    setAbruf("neu");
+    const signals: Array<AbortSignal | null | undefined> = [];
+    const log: string[] = [];
+    const impl = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input);
+      log.push(url);
+      signals.push(init?.signal);
+      if (url.endsWith("/robots.txt")) return new Response("", { status: 404 });
+      return new Response("kaputt", { status: 503, headers: { "content-type": "text/html" } });
+      // Cast: das Fake deckt nur die genutzte Signatur ab
+    }) as typeof fetch;
+    const p = provider("t", "https://t.example.net/");
+    const controller = new AbortController();
+    const fetchOne = crawlFetcher(crawlScope(p, [p]), {
+      queue: hostQueue(fakeClock()),
+      browser: browser([]),
+      fetchImpl: impl,
+      timeoutMs: 15_000,
+      retries: 0,
+      signal: controller.signal,
+    });
+    // ohne Wiederholung: ein Abruf der Seite trotz 503
+    expect(await fetchOne("https://t.example.net/kurse")).toMatchObject({ ok: false, reason: "HTTP 503" });
+    expect(log.filter((u) => u.endsWith("/kurse"))).toHaveLength(1);
+    const inFlight = signals.at(-1);
+    expect(inFlight?.aborted).toBe(false);
+    // abgebrochen: der laufende Abruf hört das Signal, kein weiterer Abruf
+    controller.abort();
+    expect(inFlight?.aborted).toBe(true);
+    expect(await fetchOne("https://t.example.net/mehr")).toMatchObject({ ok: false, reason: "abgebrochen" });
+    expect(log.filter((u) => u.endsWith("/mehr"))).toEqual([]);
+  });
 });

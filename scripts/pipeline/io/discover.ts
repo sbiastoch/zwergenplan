@@ -40,6 +40,7 @@ import {
   type RegionReport,
   renderDiscoverReport,
   reservedIds,
+  samePageOwner,
   searchMessage,
   searchResponseSchema,
 } from "../lib/discover.ts";
@@ -101,9 +102,9 @@ export interface DiscoverDeps {
   fetchPage(url: string, opts?: { timeoutMs?: number; retries?: number }): Promise<FetchedPage>;
   /**
    * Abruf des Seitenfinders (`crawlFetcher` aus `io/site-crawl.ts`: robots.txt, Warteschlange je Host, Browser, PDF
-   * über `pdftotext`), je Kandidat mit seinem Bereich (Plan 0050, E4.1)
+   * über `pdftotext`), je Kandidat mit seinem Bereich (Plan 0050, E4.1); `signal` bricht die Erkundung ab (Minor 4)
    */
-  crawlFetch(scope: CrawlScope): (url: string, remaining: number) => Promise<CrawlFetch>;
+  crawlFetch(scope: CrawlScope, signal: AbortSignal): (url: string, remaining: number) => Promise<CrawlFetch>;
   /**
    * Geocoder des Laufs (`createGeocoder`, Plan 0050, E5): `known` sind die Orte des Katalogs im Lauf (im Eval nach dem
    * Ausblenden), `orte` die Treffer aus `data/discover/`, auch im Trockenlauf gelesen
@@ -278,6 +279,14 @@ const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] 
 /** Geocoder gesperrt oder gedrosselt (Nominatim): Klärfall, nicht verwerfen; der Lauf fragt nicht weiter (E7.5) */
 const GEOCODER_BLOCKED = /HTTP (403|429)/;
 
+/**
+ * Fehler in den Argumenten des Entdeckens vor jedem Abruf: Der Seitenfinder ruft nur mit robots.txt ab (ADR 0033,
+ * Punkt 1); ohne diese Prüfung fiele `--abruf alt` erst je Kandidat auf (Arch-Review S3, Minor 5).
+ */
+export function discoverArgsError(a: { abruf: string }): string | undefined {
+  return a.abruf === "neu" ? undefined : "discover ruft nur mit robots.txt ab (--abruf neu, ADR 0033, Punkt 1)";
+}
+
 export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const started = performance.now();
   const elapsedMin = () => (performance.now() - started) / 60_000;
@@ -343,16 +352,23 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     keyParts: o.keyParts,
     deps: o.deps,
   });
-  /** seriell (E4.7): Eintrag samt IDs, Dublettenprüfung und Aufnahme laufen nacheinander */
+  /** Fehler eines parallelen Kandidaten (G2, fremde Änderungen): bricht den Lauf nach den laufenden ab */
+  let fatal: { error: unknown } | undefined;
+  /**
+   * seriell (E4.7): Eintrag samt IDs, Dublettenprüfung und Aufnahme laufen nacheinander. Ein Fehler darin gilt als
+   * `fatal`, bevor der nächste Schritt der Kette beginnt (Arch-Review S3, Minor 1)
+   */
   let chain: Promise<unknown> = Promise.resolve();
   const serial = <T>(fn: () => Promise<T>): Promise<T> => {
-    const r = chain.then(fn);
+    const r = chain.then(fn).catch((e: unknown) => {
+      fatal ??= { error: e };
+      controller.abort();
+      throw e;
+    });
     chain = r.catch(() => undefined);
     return r;
   };
   const concurrency = Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY);
-  /** Fehler eines parallelen Kandidaten (G2, fremde Änderungen): bricht den Lauf nach den laufenden ab */
-  let fatal: { error: unknown } | undefined;
   const regions: RegionReport[] = [];
   const states: DiscoverState[] = [];
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
@@ -447,6 +463,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     // Eintrag samt reservierten IDs, Dublettenprüfung und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
     /** IDs der Kandidaten zwischen Eintrag und Aufnahme (E4.3): belegt für alle anderen, frei nach dem Ausgang */
     const pending = new Map<Find, Anbieter>();
+    /** zuletzt erreichte Stufe je Kandidat, für den Klärfall eines vorzeitig beendeten Laufs (Arch-Review S3, Minor 7) */
+    const reached = new Map<Find, string>();
     /** bewertet mit stärkerem Modell nach ungültiger Antwort (E4.2): Haiku → Sonnet → Opus, bei Opus noch einmal Opus */
     const assessValid = async (find: Find, message: string) => {
       let a = await o.deps.assess(find, message, controller.signal);
@@ -483,7 +501,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
       // Seitenfinder im Modus `alle` (E4.1): Fund-URL und Startseite, auf geteilten Websites nur die Fund-URL
       const scope = findScope(find.url, catalog, umbrellaHosts(catalog));
-      const crawl = await exploreSite(scope, o.deps.crawlFetch(scope), { maxFetches: MAX_FIND_FETCHES });
+      const crawl = await exploreSite(scope, o.deps.crawlFetch(scope, controller.signal), {
+        maxFetches: MAX_FIND_FETCHES,
+      });
+      // abgebrochen: die Erkundung ist unvollständig, der Kandidat bleibt unbewertet
+      if (controller.signal.aborted) return;
       const found = findPages(crawl, scope);
       if (!found.ok) {
         // nur 404/410 sagen etwas über den Kandidaten; Netz, 5xx, Bot-Schutz und leere Seiten sind technisch (E5)
@@ -510,6 +532,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         reject(find, assessed.grund, true, "abgerufen");
         return;
       }
+      reached.set(find, "nach dem Bewerten");
 
       // 5. Geocodieren (4/min, Warteschlange in io/geocode.ts), Orte in bbox und Gebiet der Region
       // (entryFromAssessment). Ein Ausfall für einen Ort macht den ganzen Kandidaten zum Klärfall; „kein Treffer“
@@ -567,6 +590,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
         // 7. Ertragsbeweis je Seite (E4.4) über refreshProvider (genau ein Extraktionsweg, E1), eigenes Verzeichnis
         if (halted()) return;
+        reached.set(find, "im Ertragsbeweis");
         const dir = join(proofRaw, entry.id);
         let round: "runde-1" | "runde-2" = "runde-1";
         let proof = await proveEntry(entry, proofCtx(join(dir, "runde-1")));
@@ -627,9 +651,21 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           const final = await rebuildEntry(entry, proof.fetched, proofCtx(rawDir));
           calls.push(...final.calls);
           if (halt(final)) return;
+          // Ertrag war bewiesen: liefert der Neuaufbau keinen, liegt es an der Extraktion, nicht am Kandidaten
+          // (Arch-Review S3, M2a)
           if (final.kind === "nein") {
-            reject(find, `kein Ertrag nach dem Neuaufbau: ${final.grund}`, true, "orte");
+            klaer(find, `Neuaufbau ohne Ertrag: ${final.grund}`, "lauf", "orte");
             return;
+          }
+          // fällt beim Neuaufbau eine weitere Seite aus, entfällt sie ohne neuen Beweis; ihre Einheit bleibt in der
+          // Rohdatei verwaist, bis der Nachtlauf sie verwirft (Arch-Review S3, Minor 6)
+          if (final.ohne.length > 0) {
+            for (const x of final.ohne)
+              notes.push(`Seite ohne Ertrag nach dem Neuaufbau weggelassen: ${x.url} (${x.grund})`);
+            entry = withoutPages(
+              entry,
+              final.ohne.map((x) => x.url),
+            );
           }
           proof = final;
         }
@@ -637,8 +673,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
         // 8. seriell aufnehmen: Katalog, Rohdaten, im Modus live Commit (G1, G2, G4); vorher erneut Vorfilter,
         // Dublette und G3, denn parallel geprüfte Kandidaten können inzwischen aufgenommen sein
+        reached.set(find, "vor der Aufnahme");
         await serial(async () => {
+          // ein anderer Kandidat ist an einem Programmfehler gescheitert: nichts mehr aufnehmen (Arch-Review S3, Minor 1)
+          if (fatal) return;
           if (known()) return;
+          // gleiche Programmseite wie ein Anbieter im Katalog, auch einer, der parallel oder in der zweiten Runde dazu
+          // kam (Arch-Review S3, M1)
+          const owner = samePageOwner(entry, catalog);
+          if (owner) {
+            klaer(find, `Dublette von ${owner}? (gleiche Programmseite)`, "kandidat", "orte", true);
+            return;
+          }
           const late = possibleDuplicate(entry, catalog);
           if (late) {
             klaer(find, late, "kandidat", "orte", true);
@@ -721,9 +767,10 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
 
     // Quellen mit Fehlerserie meldet der Wächter des Nachtlaufs (Plan 0048, E10)
 
-    // vor dem Bewerten beendet (G3, Bremse, Zeit, Abbruch): Klärfall, der nicht am Kandidaten liegt (Plan 0050, E5)
+    // vorzeitig beendet (G3, Bremse, Zeit, Abbruch), mit der zuletzt erreichten Stufe: Klärfall, der nicht am Kandidaten liegt (Plan 0050, E5)
     for (const f of unassessed)
-      if (!o.dryRun) state = addKlaerfall(state, f, "Lauf vor dem Bewerten beendet", "lauf", o.today);
+      if (!o.dryRun)
+        state = addKlaerfall(state, f, `Lauf ${reached.get(f) ?? "vor dem Bewerten"} beendet`, "lauf", o.today);
 
     // erst nach allen Regionen geschrieben: ein Commit der nächsten Region erlaubt nur Katalog und Rohdaten
     // (Arch-Review S4, M2)

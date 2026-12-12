@@ -61,7 +61,7 @@ export type Proof =
       kind: "nein";
       grund: string;
       calls: CallRecord[];
-      /** Abruf gescheitert, keine Seite extrahiert: Klärfall (Plan 0050, E5) */
+      /** keine Seite mit Ertrag, mindestens eine technisch gescheitert (Abruf außer 404/410, Extraktion): Klärfall (E5) */
       technisch?: true;
       termine?: Termin[];
       ohne?: OhneErtrag[];
@@ -135,24 +135,35 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     if (state?.status === "fehler") return `Extraktion gescheitert: ${state.reason ?? "Fehler"}`;
     return "kein Angebot für 0–3 Jahre mit künftigem Termin";
   };
-  // keine Seite extrahiert, alle nicht abrufbar (außer 404/410): technisch, Klärfall
-  const termineUnits = input.units.filter((u) =>
-    entry.programme.some((g) => g.use === "termine" && unitIdOf(g) === u.id),
-  );
-  const technisch =
-    termineUnits.length > 0 && termineUnits.every((u) => u.status === "fehler" && !GONE.test(u.reason ?? ""));
-  // nur eine frische Extraktion zählt als Beweis
-  if (!raw || r.result !== "extrahiert")
-    return {
-      kind: "nein",
-      grund:
-        r.result === "leer"
-          ? "keine Eingabe"
-          : `Extraktion gescheitert: ${(raw && providerStatus(raw).reason) ?? r.result}`,
-      calls: r.calls,
-      ...(technisch ? { technisch: true as const } : {}),
-      ohne: entry.programme.filter((g) => g.use === "termine").map((g) => ({ url: g.url, grund: why(g.url) })),
-    };
+  // technisch gescheiterte Terminseiten: Abruf ohne 404/410 oder Extraktion im Fehler. Hat keine Seite Ertrag und
+  // scheiterte eine davon technisch, ist der Beweis technisch (Klärfall, keine Verwerfung; Arch-Review S3, M2b)
+  const termine = entry.programme.filter((g) => g.use === "termine");
+  const technical = termine.flatMap((g) => {
+    const id = unitIdOf(g);
+    const unit = input.units.find((u) => u.id === id);
+    const state = raw && isV2(raw) ? raw.units[id] : undefined;
+    // ein Abruffehler steht auch im Zustand der Einheit; dort zählt nur der Grund des Abrufs
+    const failed = unit?.status === "fehler" ? !GONE.test(unit.reason ?? "") : state?.status === "fehler";
+    return failed ? [g.url] : [];
+  });
+  const nein = (grund: string, extra: Pick<Extract<Proof, { kind: "nein" }>, "termine" | "ohne">): Proof =>
+    technical.length > 0
+      ? {
+          kind: "nein",
+          grund: `${grund} (technisch gescheitert: ${technical.map((u) => `${u} ${why(u)}`).join("; ")})`,
+          calls: r.calls,
+          technisch: true,
+          ...extra,
+        }
+      : { kind: "nein", grund, calls: r.calls, ...extra };
+  // nur eine frische Extraktion zählt als Beweis; einzelne Seiten im Fehler (`teilausfall`) fallen als ohne Ertrag weg
+  if (!raw || (r.result !== "extrahiert" && r.result !== "teilausfall"))
+    return nein(
+      r.result === "leer"
+        ? "keine Eingabe"
+        : `Extraktion gescheitert: ${(raw && providerStatus(raw).reason) ?? r.result}`,
+      { ohne: termine.map((g) => ({ url: g.url, grund: why(g.url) })) },
+    );
   const { batches, extracted, unitOf } = batchesFromRaw({ [entry.id]: raw }, [entry], {
     previous: undefined,
     horizon: ctx.horizon,
@@ -170,13 +181,22 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     extracted,
   });
   const offers = file?.offers ?? [];
-  const ohne = pageYield(entry, { offers, origins: report.origins, unitOf, now }).ohne.map((url) => ({
-    url,
-    grund: why(url),
-  }));
+  const pagesYield = pageYield(entry, { offers, origins: report.origins, unitOf, now });
+  const ohne = pagesYield.ohne.map((url) => ({ url, grund: why(url) }));
   const yielded = proveYield(offers, entry.id, input.text, now);
-  const termine = termineOf(offers, entry.id, entry);
-  return yielded.ok
-    ? { kind: "ja", first: yielded.first, start: yielded.start, calls: r.calls, termine, ohne, fetched: input }
-    : { kind: "nein", grund: yielded.grund, calls: r.calls, termine, ohne };
+  const found = termineOf(offers, entry.id, entry);
+  if (yielded.ok)
+    return {
+      kind: "ja",
+      first: yielded.first,
+      start: yielded.start,
+      calls: r.calls,
+      termine: found,
+      ohne,
+      fetched: input,
+    };
+  // eine Seite mit Ertrag, aber kein Beweis (kein Babybezug im Text): sagt etwas über den Kandidaten
+  return pagesYield.mit.length > 0
+    ? { kind: "nein", grund: yielded.grund, calls: r.calls, termine: found, ohne }
+    : nein(yielded.grund, { termine: found, ohne });
 }

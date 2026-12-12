@@ -17,7 +17,7 @@ import { addKlaerfall } from "../lib/klaerfall.ts";
 import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
-import { type DiscoverDeps, type DiscoverOptions, runDiscover, type StepReply } from "./discover.ts";
+import { type DiscoverDeps, type DiscoverOptions, discoverArgsError, runDiscover, type StepReply } from "./discover.ts";
 import { GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
@@ -1261,5 +1261,283 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
     expect(r.regions[0]?.adopted).toHaveLength(2);
     expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(2);
     expect(r.regions[0]?.hints.join()).toMatch(/G3: höchstens 2 neue Anbieter je Lauf, 4 Kandidaten nicht bewertet/);
+  });
+
+  describe("Arch-Review S3", () => {
+    const stateOf = (d: ReturnType<typeof tempData>) =>
+      DiscoverState.parse(JSON.parse(readFileSync(join(d.dataDir, "discover", "nuernberg.json"), "utf8")));
+    /** wartet, bis `n` Aufrufe angekommen sind (beide Kandidaten im Beweis, also beide eingetragen) */
+    const barrier = (n: number) => {
+      let arrived = 0;
+      let open: () => void = () => undefined;
+      const all = new Promise<void>((resolve) => {
+        open = resolve;
+      });
+      return async () => {
+        if (++arrived >= n) open();
+        await all;
+      };
+    };
+    const [A, B] = ["https://a.example.net/", "https://b.example.net/"] as const;
+    /** zwei Kandidaten mit verschiedenen Namen und Orten, Programmseiten nach `pages` */
+    const pair = (pages: Record<string, readonly string[]>): Fakes => {
+      const at = (name: string, host: string, street: string, urls: readonly string[]) => {
+        const a = withPages(name, urls);
+        return {
+          ...a,
+          eintrag: { ...a.eintrag, url: host, venues: [{ name: "Raum", address: `${street} 1, 90429 Nürnberg` }] },
+        };
+      };
+      return {
+        search: kandidaten({ name: "Krabbelzwerge Nord", url: A }, { name: "Spielkreis Süd", url: B }),
+        assess: {
+          [A]: at("Krabbelzwerge Nord", A, "Aweg", pages[A] ?? [`${A}kurse`]),
+          [B]: at("Spielkreis Süd", B, "Bweg", pages[B] ?? [`${B}kurse`]),
+        },
+        geocode: async (address) => ({
+          lat: address.startsWith("Aweg") ? 49.44 : 49.46,
+          lon: 11.06,
+          display: "x",
+          municipality: "Nürnberg",
+        }),
+      };
+    };
+
+    it("M1: parallel gleiche Programmseite unter anderem Namen: eine Aufnahme, ein Dubletten-Klärfall", async () => {
+      const SHARED = "https://kurs.example.net/kurse";
+      const f = pair({ [A]: [SHARED], [B]: [SHARED] });
+      const both = barrier(2);
+      const r = await run(tempData(), f, {
+        concurrency: 2,
+        deps: {
+          ...deps(f),
+          crawlFetch: crawlVia(async (url) => page(url, linking(SHARED))),
+          extractor: unitExtractor(async () => {
+            await both();
+            return true;
+          }),
+        },
+      });
+      const adopted = r.regions[0]?.adopted ?? [];
+      expect(adopted).toHaveLength(1);
+      expect(r.regions[0]?.klaerfaelle).toEqual([
+        expect.objectContaining({ grund: `Dublette von ${adopted[0]?.id}? (gleiche Programmseite)`, dublette: true }),
+      ]);
+    });
+
+    it("M1: die zweite Runde wählt eine Seite aus dem Katalog: Dubletten-Klärfall", async () => {
+      const owner = fixtureCatalog.find((p) => p.role === "anbieter" && p.programme.length > 0);
+      const CAT = owner?.programme[0]?.url ?? "";
+      const f = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }) };
+      const r = await run(tempData(), f, {
+        deps: {
+          ...deps(f),
+          crawlFetch: siteOf({ [SITE]: linking(KURSE, CAT) }),
+          extractor: unitExtractor((url) => url === CAT),
+          assess: async (find, message) => ({
+            output: withPages("Krabbelzwerge Gostenhof", [message.includes("## RÜCKMELDUNG") ? CAT : KURSE]),
+            call: call("assess", find.url),
+            abort: null,
+          }),
+        },
+      });
+      expect(r.regions[0]?.adopted).toEqual([]);
+      expect(r.regions[0]?.klaerfaelle).toEqual([
+        expect.objectContaining({ grund: `Dublette von ${owner?.id}? (gleiche Programmseite)`, dublette: true }),
+      ]);
+    });
+
+    it("M2a: Neuaufbau ohne Ertrag nach bewiesenem Ertrag: Klärfall am Lauf, keine Verwerfung", async () => {
+      const d = tempData();
+      const f = {
+        search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+        assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", [KURSE, KURSE2]) },
+      };
+      let first = true;
+      const r = await run(d, f, {
+        dryRun: false,
+        commit: () => undefined,
+        deps: {
+          ...deps(f),
+          crawlFetch: siteOf({ [SITE]: linking(KURSE, KURSE2) }),
+          extractor: unitExtractor((url) => {
+            if (url !== KURSE) return false;
+            const y = first;
+            first = false;
+            return y;
+          }),
+        },
+      });
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(r.regions[0]?.klaerfaelle[0]?.grund).toMatch(/^Neuaufbau ohne Ertrag: /);
+      expect(stateOf(d).zurueckgestellt).toEqual([]);
+      expect(stateOf(d).klaerfaelle).toEqual([expect.objectContaining({ url: SITE, anzahl: 0 })]);
+    });
+
+    it("M2b: eine Seite technisch gescheitert, die andere ohne Ertrag: Klärfall, keine zweite Runde", async () => {
+      const f = {
+        search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+        assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", [KURSE, KURSE2]) },
+      };
+      const base = deps(f);
+      let assessed = 0;
+      const r = await run(tempData(), f, {
+        deps: {
+          ...base,
+          crawlFetch: siteOf({ [SITE]: linking(KURSE, KURSE2) }),
+          extractor: unitExtractor(() => false),
+          assess: async (find, message, signal) => {
+            assessed++;
+            return base.assess(find, message, signal);
+          },
+          fetchInputs: async (plan, catalog) => {
+            const out = await fakeFetchInputs(plan, catalog);
+            for (const [id, input] of Object.entries(out.inputs)) {
+              const owner = catalog.find((c) => c.id === id);
+              if (owner?.role !== "anbieter") continue;
+              const outcomes: PageOutcome[] = input.pages.map((pg) =>
+                pg.url === KURSE
+                  ? { url: pg.url, art: "html", ok: false, reason: "HTTP 503", ms: 1, klasse: "voruebergehend" }
+                  : { url: pg.url, art: "html", ok: true, text: pg.text, ms: 1 },
+              );
+              out.inputs[id] = { ...input, ...unitInputs(owner, outcomes, []) };
+            }
+            return out;
+          },
+        },
+      });
+      expect(assessed).toBe(1);
+      expect(r.regions[0]?.rejected).toEqual([]);
+      expect(r.regions[0]?.klaerfaelle[0]?.grund).toMatch(
+        /technisch gescheitert: https:\/\/krabbelzwerge\.example\.net\/kurse /,
+      );
+    });
+
+    it("Minor 1: Commit wirft einen Programmfehler: kein weiterer Commit-Versuch, der Fehler kommt durch", async () => {
+      const f = pair({});
+      const both = barrier(2);
+      const commits: string[] = [];
+      await expect(
+        run(tempData(), f, {
+          concurrency: 2,
+          dryRun: false,
+          commit: (id) => {
+            commits.push(id);
+            throw new Error("kaputt");
+          },
+          deps: {
+            ...deps(f),
+            crawlFetch: crawlVia(async (url) => page(url, linking(`${new URL(url).origin}/kurse`))),
+            extractor: unitExtractor(async () => {
+              await both();
+              return true;
+            }),
+          },
+        }),
+      ).rejects.toThrow("kaputt");
+      expect(commits).toHaveLength(1);
+    });
+
+    it("Minor 6: Seite ohne Ertrag erst nach dem Neuaufbau: weggelassen ohne neuen Beweis, mit Hinweis", async () => {
+      const d = tempData();
+      const [K1, K2, K3] = [1, 2, 3].map((i) => `${SITE}kurs-${i}`) as [string, string, string];
+      const f = {
+        search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+        assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", [K1, K2, K3]) },
+      };
+      let k2 = 0;
+      const seen: string[] = [];
+      const r = await run(d, f, {
+        deps: {
+          ...deps(f),
+          crawlFetch: siteOf({ [SITE]: linking(K1, K2, K3) }),
+          extractor: unitExtractor((url) => url === K1 || (url === K2 && k2++ === 0), seen),
+        },
+      });
+      expect(r.regions[0]?.adopted).toHaveLength(1);
+      expect(r.regions[0]?.adopted[0]?.notes?.join("\n")).toMatch(
+        /Seite ohne Ertrag nach dem Neuaufbau weggelassen: https:\/\/krabbelzwerge\.example\.net\/kurs-2/,
+      );
+      const entry = ProvidersFile.parse(parse(readFileSync(join(d.runDir, "providers.yaml"), "utf8"))).find(
+        (p) => p.id === "krabbelzwerge-gostenhof",
+      );
+      expect(entry?.programme.map((g) => g.url)).toEqual([K1]);
+      // Runde 1 drei Seiten, Neuaufbau zwei, kein dritter Beweis
+      expect(seen).toHaveLength(5);
+    });
+
+    it("Minor 7: im Ertragsbeweis beendet: Klärfall nennt die Stufe", async () => {
+      const d = tempData();
+      const f = {
+        search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+        assess: { [SITE]: assessOk("Krabbelzwerge Gostenhof") },
+      };
+      const r = await run(d, f, {
+        dryRun: false,
+        commit: () => undefined,
+        deps: {
+          ...deps(f),
+          extractor: async (input) => ({
+            outcome: { kind: "abort", abort: "limit" },
+            calls: [call("extract", input.provider.id, "abort")],
+          }),
+        },
+      });
+      expect(r.abort).toBe("limit");
+      expect(stateOf(d).klaerfaelle).toEqual([
+        expect.objectContaining({ url: SITE, anzahl: 0, grund: "Lauf im Ertragsbeweis beendet" }),
+      ]);
+    });
+
+    it("Minor 8: zweite Runde verwirft, antwortet ungültig oder wählt keine abrufbare Seite", async () => {
+      const second: Array<[unknown, (r: Awaited<ReturnType<typeof run>>) => void]> = [
+        [
+          { entscheidung: "verwerfen", grund: "doch nichts für Babys" },
+          (r) => expect(r.regions[0]?.rejected[0]?.grund).toBe("zweite Runde: doch nichts für Babys"),
+        ],
+        [
+          { kaputt: true },
+          (r) =>
+            expect(r.regions[0]?.klaerfaelle[0]?.grund).toBe("zweite Runde: Bewertung ohne gültige Antwort (invalid)"),
+        ],
+        [
+          withPages("Krabbelzwerge Gostenhof", ["https://fremd.example.org/kurse"]),
+          (r) =>
+            expect(r.regions[0]?.rejected[0]?.grund).toBe("zweite Runde: keine abrufbare Terminseite (use: termine)"),
+        ],
+      ];
+      for (const [output, check] of second) {
+        const f = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }) };
+        const r = await run(tempData(), f, {
+          deps: {
+            ...deps(f),
+            crawlFetch: siteOf({ [SITE]: linking(KURSE) }),
+            extractor: unitExtractor(() => false),
+            assess: async (find, message) => ({
+              output: message.includes("## RÜCKMELDUNG") ? output : withPages("Krabbelzwerge Gostenhof", [KURSE]),
+              call: call("assess", find.url),
+              abort: null,
+            }),
+          },
+        });
+        check(r);
+        expect(r.regions[0]?.adopted).toEqual([]);
+      }
+    });
+
+    it("Minor 8: Startseite leer über runDiscover: Klärfall", async () => {
+      const f = { search: kandidaten({ name: "Krabbelzwerge", url: KURSE }) };
+      const r = await run(tempData(), f, {
+        deps: { ...deps(f), crawlFetch: siteOf({ [SITE]: "<html><body></body></html>" }) },
+      });
+      expect(r.regions[0]?.klaerfaelle[0]?.grund).toBe("Startseite leer");
+    });
+  });
+});
+
+describe("discoverArgsError (Arch-Review S3, Minor 5)", () => {
+  it("nur mit --abruf neu: der Seitenfinder braucht robots.txt", () => {
+    expect(discoverArgsError({ abruf: "neu" })).toBeUndefined();
+    expect(discoverArgsError({ abruf: "alt" })).toMatch(/--abruf neu/);
   });
 });

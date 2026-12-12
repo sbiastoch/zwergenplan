@@ -568,7 +568,7 @@ export function candidatesOf(
     // eine Kontaktseite bleibt Kandidat, wenn sie Programm zeigt („Kontaktgruppe Babys“); Impressum nie (M1)
     if (!p.result.ok || (p.contact && neverVisit(p.url))) continue;
     const url = p.result.finalUrl;
-    const kind = kindOf(p.result.contentType);
+    const kind = kindOf(p.result.contentType, url);
     if (!kind || neverCandidate(url, scope) || neverCandidate(p.url, scope)) continue;
     const s = pageSignals(p.result.page, today);
     if (!s.candidate || skip(url)) continue;

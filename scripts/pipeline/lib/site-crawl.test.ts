@@ -476,3 +476,32 @@ describe("contactLinks (Adresse für das Bewerten)", () => {
     ]);
   });
 });
+
+describe("candidatesOf: PDF ohne passenden Inhaltstyp (Arch-Review S3, Minor 3)", () => {
+  it("application/octet-stream mit .pdf in der URL ist ein PDF-Kandidat", async () => {
+    const url = "https://pdf.example.net/programm.pdf";
+    const p = anbieter("pdf", url, []);
+    const scope = crawlScope(p, [p]);
+    const fetchOne = async (u: string): Promise<CrawlFetch> =>
+      u === url
+        ? {
+            ok: true,
+            url: u,
+            finalUrl: u,
+            contentType: "application/octet-stream",
+            browser: false,
+            page: {
+              jsonLd: [],
+              feeds: [],
+              text: "Babyschwimmen am 04.11., 11.11. und 18.11.",
+              links: [],
+              jsRendered: false,
+            },
+            html: "",
+            cost: 1,
+          }
+        : { ok: false, url: u, reason: "HTTP 404", cost: 1 };
+    const c = candidatesOf(await exploreSite(scope, fetchOne), scope, today);
+    expect(c.map((x) => [x.url, x.kind])).toEqual([[url, "pdf"]]);
+  });
+});

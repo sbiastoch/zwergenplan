@@ -1,0 +1,240 @@
+/** Ertragsbeweis des Entdeckens je Seite (Plan 0050, E4.3–E4.5; Arch-Review S3, M2 und Minor 8) */
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
+import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import type { CallRecord, Extractor } from "../lib/extract.ts";
+import type { PageOutcome } from "../lib/fetch.ts";
+import { RawEvent } from "../lib/raw.ts";
+import type { FetchPlan } from "../lib/select.ts";
+import { type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
+import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
+
+const TODAY = "2026-10-11";
+const NOW = "2026-10-11T06:00:00+02:00";
+const K1 = "https://zwerge.example.net/kurse";
+const K2 = "https://zwerge.example.net/babykurse";
+
+const base = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
+if (base?.role !== "anbieter") throw new Error("Fixture fehlt");
+const entry: Anbieter = {
+  // ID und publicId der Fixture (der Build prüft publicId = shortId(id))
+  ...base,
+  url: "https://zwerge.example.net/",
+  programme: [
+    { url: K1, kind: "html", use: "termine" },
+    { url: K2, kind: "html", use: "termine" },
+  ],
+};
+
+const dirs: string[] = [];
+afterEach(() => {
+  for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+});
+
+const call = (id: string): CallRecord => ({
+  step: "extract",
+  providerId: id,
+  model: "haiku",
+  inputTokens: 100,
+  outputTokens: 10,
+  cacheReadTokens: 0,
+  cacheCreationTokens: 0,
+  webSearchRequests: 0,
+  turns: 1,
+  durationMs: 5,
+  costUsd: 0.01,
+  result: "ok",
+});
+
+/** Abruf ohne Netz: Seiten aus `fail` scheitern mit diesem Grund, die übrigen liefern Text mit Babybezug */
+const fetchWith =
+  (fail: Record<string, string> = {}) =>
+  async (plan: FetchPlan, catalog: readonly Provider[]): Promise<FetchResult> => {
+    const out: FetchResult = { providers: {}, texts: {}, adapters: {}, inputs: {} };
+    for (const p of plan.providers) {
+      const outcomes: PageOutcome[] = p.pages.map((t) => {
+        const reason = fail[t.url];
+        return reason === undefined
+          ? { url: t.url, art: "html", ok: true, text: "Krabbelgruppe mittwochs für Babys", ms: 1 }
+          : {
+              url: t.url,
+              art: "html",
+              ok: false,
+              reason,
+              ms: 1,
+              klasse: /HTTP 404|HTTP 410/.test(reason) ? "dauerhaft" : "voruebergehend",
+            };
+      });
+      const pages = outcomes.flatMap((o) => (o.ok ? [{ url: o.url, text: o.text }] : []));
+      const owner = catalog.find((c) => c.id === p.id);
+      if (owner?.role !== "anbieter") continue;
+      out.inputs[p.id] = {
+        via: p.via,
+        adapterIssues: {},
+        status: "ok",
+        pages,
+        candidates: [],
+        text: "## Seite 1\nKrabbelgruppe mittwochs für Babys",
+        allowedUrls: pages.map((pg) => pg.url),
+        ...unitInputs(owner, outcomes, []),
+      };
+    }
+    return out;
+  };
+
+/** Extraktor je Einheit: ein Treff, wenn `yields(url)`; „fehler“, wenn `broken(url)` */
+function extractor(yields: (url: string) => boolean, broken: (url: string) => boolean = () => false): Extractor {
+  let n = 0;
+  return async (input) => {
+    const url = input.unit?.replace(/^seite:/, "") ?? K1;
+    const i = n++;
+    if (broken(url)) return { outcome: { kind: "fehler", reason: "Modell kaputt" }, calls: [call(input.provider.id)] };
+    const events = yields(url)
+      ? [
+          RawEvent.parse({
+            providerId: input.provider.id,
+            venueId: input.provider.role === "anbieter" ? input.provider.venues[0]?.id : "",
+            title: ["Krabbelgruppe", "Babymassage", "Musikgarten"][i % 3],
+            summary: "Spielen für Babys.",
+            topics: ["krabbelgruppe"],
+            format: "regelmaessig",
+            registration: "ohne-anmeldung",
+            cost: "kostenlos",
+            url,
+            sourceUrl: url,
+            availability: { status: "ohne-anmeldung" },
+            schedule: {
+              kind: "weekly",
+              weekdays: [["MO", "TU", "WE"][i % 3]],
+              start: "10:00",
+              end: "11:30",
+              from: "2026-10-14",
+              until: "2026-12-16",
+              skipHolidays: false,
+            },
+          }),
+        ]
+      : [];
+    return { outcome: { kind: "ok", model: "haiku", events }, calls: [call(input.provider.id)] };
+  };
+}
+
+function ctx(deps: ProofContext["deps"]): ProofContext {
+  const root = mkdtempSync(join(tmpdir(), "zp-proof-"));
+  dirs.push(root);
+  return {
+    dir: join(root, "beweis"),
+    signal: new AbortController().signal,
+    freeDays: {},
+    horizon: { from: TODAY, to: "2027-04-11" },
+    today: TODAY,
+    now: () => NOW,
+    keyParts: { prompt: "Prompt", schema: "{}", model: "haiku" },
+    deps,
+  };
+}
+
+describe("proveEntry: Ertrag je Seite und Gründe", () => {
+  it("eine Seite mit Ertrag: ja; die andere ohne Ertrag mit Grund", async () => {
+    const p = await proveEntry(entry, ctx({ fetchInputs: fetchWith(), extractor: extractor((u) => u === K1) }));
+    expect(p).toMatchObject({ kind: "ja" });
+    if (p.kind !== "ja") return;
+    expect(p.ohne).toEqual([{ url: K2, grund: "kein Angebot für 0–3 Jahre mit künftigem Termin" }]);
+  });
+
+  it("Gründe: Abruffehler und gescheiterte Extraktion je Seite", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({
+        fetchInputs: fetchWith({ [K1]: "HTTP 503" }),
+        extractor: extractor(
+          () => false,
+          (u) => u === K2,
+        ),
+      }),
+    );
+    expect(p.kind).toBe("nein");
+    if (p.kind !== "nein") return;
+    const why = Object.fromEntries((p.ohne ?? []).map((x) => [x.url, x.grund]));
+    expect(why[K1]).toMatch(/^nicht abrufbar: .*HTTP 503/);
+    expect(why[K2]).toMatch(/^Extraktion gescheitert: .*Modell kaputt/);
+  });
+
+  it("technisch, wenn keine Seite Ertrag hat und eine Terminseite technisch scheiterte (M2b)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "HTTP 503" }), extractor: extractor(() => false) }),
+    );
+    expect(p).toMatchObject({ kind: "nein", technisch: true });
+    if (p.kind !== "nein") return;
+    expect(p.grund).toMatch(/technisch gescheitert: https:\/\/zwerge\.example\.net\/kurse nicht abrufbar: .*HTTP 503/);
+  });
+
+  it("gescheiterte Extraktion einer Seite ohne Ertrag der anderen: technisch", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({
+        fetchInputs: fetchWith(),
+        extractor: extractor(
+          () => false,
+          (u) => u === K1,
+        ),
+      }),
+    );
+    expect(p).toMatchObject({ kind: "nein", technisch: true });
+  });
+
+  it("404 einer Seite, die andere ohne Ertrag: nicht technisch (sagt etwas über den Kandidaten)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "HTTP 404" }), extractor: extractor(() => false) }),
+    );
+    expect(p.kind).toBe("nein");
+    expect(p).not.toHaveProperty("technisch");
+  });
+
+  it("technischer Fehler einer Seite, die andere mit Ertrag: ja", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "HTTP 503" }), extractor: extractor((u) => u === K2) }),
+    );
+    expect(p.kind).toBe("ja");
+  });
+
+  it("Abruf des ganzen Anbieters gescheitert: 404 nicht technisch, 503 technisch", async () => {
+    const failing =
+      (reason: string): ProofContext["deps"]["fetchInputs"] =>
+      async (plan, catalog) => {
+        const r = await fetchWith()(plan, catalog);
+        for (const [id, input] of Object.entries(r.inputs)) r.inputs[id] = { ...input, status: "fehler", reason };
+        return r;
+      };
+    const gone = await proveEntry(entry, ctx({ fetchInputs: failing("HTTP 404"), extractor: extractor(() => true) }));
+    expect(gone).toMatchObject({ kind: "nein", grund: "Programmseite nicht abrufbar: HTTP 404" });
+    expect(gone).not.toHaveProperty("technisch");
+    const down = await proveEntry(entry, ctx({ fetchInputs: failing("HTTP 503"), extractor: extractor(() => true) }));
+    expect(down).toMatchObject({ kind: "nein", technisch: true });
+  });
+});
+
+describe("rebuildEntry: Neuaufbau mit dem endgültigen Eintrag", () => {
+  it("nur die Einheiten des Eintrags; liefert die Seite beim Neuaufbau nichts mehr: nein", async () => {
+    let first = true;
+    const yields = (u: string) => {
+      if (u !== K1) return false;
+      const y = first;
+      first = false;
+      return y;
+    };
+    const deps = { fetchInputs: fetchWith(), extractor: extractor(yields) };
+    const p = await proveEntry(entry, ctx(deps));
+    expect(p.kind).toBe("ja");
+    if (p.kind !== "ja") return;
+    const only = { ...entry, programme: entry.programme.filter((g) => g.url === K1) };
+    const again = await rebuildEntry(only, p.fetched, ctx(deps));
+    expect(again.kind).toBe("nein");
+  });
+});

@@ -27,6 +27,7 @@ import {
   type RegionReport,
   renderDiscoverReport,
   reservedIds,
+  samePageOwner,
   searchMessage,
   searchResponseSchema,
 } from "./discover.ts";
@@ -629,6 +630,20 @@ describe("possibleDuplicate (Plan 0050, E4.6)", () => {
 
   it("ähnlicher Name, aber weit weg: keine Dublette", () => {
     expect(possibleDuplicate({ name: known.name, venues: [venue(at.lat + 0.05, at.lon)] }, catalog)).toBeUndefined();
+  });
+});
+
+describe("samePageOwner (Plan 0050, E4.6; Arch-Review S3, M1)", () => {
+  const known = catalog.find((p) => p.programme.length > 0);
+  const page = known?.programme[0]?.url ?? "";
+  it("eine Programmseite eines Katalog-Anbieters, auch mit anderer Schreibweise: dessen ID", () => {
+    const variant = page.endsWith("/") ? page.slice(0, -1) : `${page}/`;
+    expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }, { url: variant }] }, catalog)).toBe(
+      known?.id,
+    );
+  });
+  it("nur fremde Seiten: keine Dublette", () => {
+    expect(samePageOwner({ programme: [{ url: "https://neu.example.net/kurse" }] }, catalog)).toBeUndefined();
   });
 });
 

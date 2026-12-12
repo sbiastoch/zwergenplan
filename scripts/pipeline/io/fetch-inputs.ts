@@ -144,7 +144,25 @@ export interface FetchResult {
   inputs: Record<string, FetchedProvider>;
 }
 
-export async function fetchInputs(plan: FetchPlan, catalog: readonly Provider[], today: string): Promise<FetchResult> {
+/** Begrenzer je Host über mehrere Abrufe hinweg (`hostQueue` aus `io/site-crawl.ts`) */
+type PerHost = <T>(url: string, fn: () => Promise<T>) => Promise<T>;
+
+export interface FetchInputsOptions {
+  /**
+   * gemeinsame Warteschlange je Host: parallele Ertragsbeweise des Entdeckens und der Seitenfinder rufen einen Host
+   * nicht gleichzeitig ab (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
+   */
+  queue?: PerHost;
+  /** nur für Tests: statt `fetchOutcome` */
+  fetchOne?: (task: PageTask, browser: Pick<ReturnType<typeof browserSession>, "render">) => Promise<PageOutcome>;
+}
+
+export async function fetchInputs(
+  plan: FetchPlan,
+  catalog: readonly Provider[],
+  today: string,
+  opts: FetchInputsOptions = {},
+): Promise<FetchResult> {
   const { von, bis } = placeholderWindow(today);
   const adapters: Record<string, AdapterOutcome> = {};
   const byProvider = new Map<string, Candidate[]>();
@@ -174,7 +192,10 @@ export async function fetchInputs(plan: FetchPlan, catalog: readonly Provider[],
       tasks,
       LIMITS,
       (t) => hostOf(t.task.url),
-      ({ task }) => fetchOutcome(task, browser),
+      ({ task }) => {
+        const one = () => (opts.fetchOne ?? fetchOutcome)(task, browser);
+        return opts.queue ? opts.queue(task.url, one) : one();
+      },
     );
   } finally {
     // ein gescheiterter Browserstart kostet nur die Browser-Seiten, nicht den Lauf (Arch-Review S1.2, Minor 4)

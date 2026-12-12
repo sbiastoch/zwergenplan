@@ -54,6 +54,11 @@ export interface CrawlDeps {
   fetchImpl?: typeof fetch;
   /** nur für Tests: statt `pdftotext` */
   pdfText?: (bytes: Uint8Array) => Promise<string>;
+  /** je Abruf; ohne Angabe die Standards von `fetchBytes` (60 s, 2 Wiederholungen) */
+  timeoutMs?: number;
+  retries?: number;
+  /** Abbruch des Laufs: kein weiterer Abruf, laufende brechen ab (Arch-Review S3, Minor 4) */
+  signal?: AbortSignal;
 }
 
 /**
@@ -68,10 +73,20 @@ export function crawlFetcher(
   // ADR 0033, Punkt 1: der Seitenfinder ruft nie ohne robots.txt ab (Arch-Review S1, m7)
   if (!robotsActive()) throw new Error('Seitenfinder nur mit setAbruf("neu") (robots.txt)');
   const pdfText = deps.pdfText ?? pdftotext;
+  const opts = {
+    ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
+    ...(deps.timeoutMs === undefined ? {} : { timeoutMs: deps.timeoutMs }),
+    ...(deps.retries === undefined ? {} : { retries: deps.retries }),
+    ...(deps.signal ? { signal: deps.signal } : {}),
+  };
   return async (url, remaining = Number.POSITIVE_INFINITY) => {
     let cost = 0;
+    // abgebrochen: ein Fehlschlag mit Kosten 1, damit die Erkundung ohne weitere Abrufe endet
+    if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
     try {
-      const res = await deps.queue(url, () => fetchBytes(url, deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}));
+      const res = await deps.queue(url, () =>
+        deps.signal?.aborted ? Promise.reject(new Error("abgebrochen")) : fetchBytes(url, opts),
+      );
       cost = 1 + res.redirects;
       const kind = kindOf(res.contentType, res.finalUrl);
       if (res.status >= 400 && kind !== "html") return { ok: false, url, reason: `HTTP ${res.status}`, cost };
