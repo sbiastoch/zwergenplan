@@ -1,6 +1,6 @@
 # Plan 0063 – Crawl-delay aus robots.txt einhalten
 
-Status: in Umsetzung (Schritte 1–5 umgesetzt auf dem Branch, `/arch-review` eingearbeitet, `pnpm verify` grün; offen: Abnahme, live)
+Status: in Umsetzung (Schritte 1–5 umgesetzt, `/arch-review` eingearbeitet, live seit d82b66f; Abnahme Punkte 1 und 2 bestanden (Lauf 49029736994); offen: erster Nachtlauf danach, Punkt 3 dort mitgeprüft)
 Datum: 2026-12-12
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 1 (ein Abruf, robots.txt für jeden Seitenabruf). Dieser Plan ergänzt Punkt 1 um `Crawl-delay` (Nachtrag zum ADR, E7).
@@ -219,6 +219,14 @@ Seitenfinder und Berichte:
 - **Pflege, Trockenlauf**, `only=mutherstudio`: erkundet, Abstand ≥ 10 s zwischen den Abrufen in `lauf.json` bzw. in der Statistik; Dauer des Anbieters ≤ 8 Minuten.
 - **`pnpm pipeline fetch --only zoff-harmonie,kath-st-martin-nordstadt`** lokal: Der Abschnitt „Crawl-delay“ zeigt 9 bzw. 3 Anfragen (samt robots.txt) und eine Wartezeit von etwa 8 bzw. 2 Minuten. Keine Seite ist abgelehnt.
 - **Erster Nachtlauf danach:** Der Abruf dauert höchstens 10 Minuten, der Lauf bleibt grün im Budget, und der Abschnitt „Crawl-delay“ nennt die fünf Hosts. Der Wächter hat keinen neuen Befund `gesperrt` durch Crawl-delay.
+
+### Ergebnis der Abnahme (2026-12-12)
+
+- **Punkte 1 und 2** in einem Trockenlauf `only=kath-st-martin-nordstadt,mutherstudio` (Actions-Run 49029736994, Code d82b66f, 8 Minuten):
+  - `st-martin-nuernberg.de` (60 s): 1 Anfrage (robots.txt), 0 Minuten gewartet, 4 Startseiten nicht abgerufen, je mit Grund „robots.txt: Crawl-delay 60 s über der Grenze 10 s“; 0 Abrufe, 0 Kandidaten. Bestanden. Der Bericht schreibt „Crawl-delay, nicht abgerufen: <URL> (60 s)“ statt „nicht erkundet“ (Arch-Review, Minor 4).
+  - `mutherstudio.com` (10 s): erkundet, 30 Abrufe plus 8 Startseiten, 44 Anfragen samt robots.txt und Beweis, 6,5 Minuten gewartet; der ganze Lauf dauerte 8 Minuten. Bestanden.
+- **Punkt 3** (lokal `pnpm pipeline fetch --only zoff-harmonie,kath-st-martin-nordstadt`) entfällt: Der Abruf schriebe `data/raw/` im Arbeitsbaum. Dasselbe zeigt der Abschnitt „Crawl-delay“ des ersten Nachtlaufs (Punkt 4), der beide Hosts mit allen Katalogseiten abruft.
+- **Punkt 4** steht aus: erster Nachtlauf nach d82b66f.
 
 ## Berührungspunkte mit Plan 0049 (läuft parallel)
 
