@@ -44,24 +44,28 @@ export class RobotsError extends Error {
 
 async function checkRobots(url: string, opts: RequestOptions): Promise<void> {
   if (abruf !== "neu" || opts.robots === false || ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return;
-  const verdict = await robots.check(url, async (robotsUrl) => {
-    try {
-      // ohne Wiederholung: „nicht erreichbar“ gilt ohnehin für den ganzen Lauf (RFC 9309, 2.3.1.4; Arch-Review S3, m3)
-      const page = await fetchPage(robotsUrl, {
-        robots: false,
-        retries: 0,
-        timeoutMs: 30_000,
-        ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
-        ...(opts.signal ? { signal: opts.signal } : {}),
-      });
-      return { status: page.status, body: page.body };
-    } catch (e) {
-      // zu viele Sprünge oder ein Sprung nach innen: „unavailable“ wie 4xx, also alles erlaubt (RFC 9309, 2.3.1.2;
-      // m2); die Seite selbst prüft `blockedUrl` weiter
-      if (e instanceof RedirectError) return { status: 404, body: "" };
-      throw e;
-    }
-  });
+  const verdict = await robots.check(
+    url,
+    async (robotsUrl) => {
+      try {
+        // ohne Wiederholung: „nicht erreichbar“ gilt ohnehin für den ganzen Lauf (RFC 9309, 2.3.1.4; Arch-Review S3, m3)
+        const page = await fetchPage(robotsUrl, {
+          robots: false,
+          retries: 0,
+          timeoutMs: 30_000,
+          ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
+          ...(opts.signal ? { signal: opts.signal } : {}),
+        });
+        return { status: page.status, body: page.body };
+      } catch (e) {
+        // zu viele Sprünge oder ein Sprung nach innen: „unavailable“ wie 4xx, also alles erlaubt (RFC 9309, 2.3.1.2;
+        // m2); die Seite selbst prüft `blockedUrl` weiter
+        if (e instanceof RedirectError) return { status: 404, body: "" };
+        throw e;
+      }
+    },
+    opts.signal,
+  );
   if (!verdict.ok) throw new RobotsError(verdict.reason, verdict.klasse);
 }
 

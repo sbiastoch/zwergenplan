@@ -712,7 +712,9 @@ describe("Nachtrag 4: Nähe, Termin im Linktext, Zielgruppe (B, C, G)", () => {
   });
 
   it("affinity 0 für Seiten aus `scope.known` (Nachtrag 4, B, Dachseite)", () => {
-    const scope = crawlScope(catalog[1] as Provider, catalog);
+    const stadtA = catalog.find((p) => p.id === "stadt-a");
+    if (!stadtA) throw new Error("Fixture stadt-a fehlt");
+    const scope = crawlScope(stadtA, catalog);
     expect(affinity("https://www.nuernberg.de/internet/a/neu", scope)).toBe(2);
     expect(affinity("https://www.nuernberg.de/internet/b/x", scope)).toBe(0);
   });

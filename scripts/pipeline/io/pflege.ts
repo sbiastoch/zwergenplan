@@ -336,19 +336,19 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       }
       // N3 (b): ein zweiter Beweis nach `ohne-ertrag`, Teil desselben Beweises (Ziel 4); im Trockenlauf als Schatten,
       // live nur mit `wiederholen`, dann zählt er (Nachtrag 4, Schritt E). Beide Aufrufe zählen zu den Bremsen.
+      // Endet der Lauf davor oder darin, bleibt der erste Beweis verbucht; die nächste Runde verlässt die Schleife
+      // (Arch-Review D1, Minor 2)
       let zweiter: Proof | undefined;
       if (proof.ergebnis === "ohne-ertrag" && (wiederholen || !o.live)) {
         abort ??= stopNow();
-        if (abort) break;
-        zweiter = await attempt(k, true);
-        calls.push(...zweiter.calls);
-        if (zweiter.abort) {
-          abort = zweiter.abort;
-          break;
+        if (!abort) {
+          zweiter = await attempt(k, true);
+          calls.push(...zweiter.calls);
+          if (zweiter.abort) abort = zweiter.abort;
         }
       }
       const first = proof;
-      if (zweiter && wiederholen) proof = zweiter;
+      if (zweiter && wiederholen && !zweiter.abort) proof = zweiter;
       else if (zweiter?.ergebnis === "anhaengen" && !nurBericht)
         schatten.push({ anbieter: id, page: zweiter.page, neu: zweiter.neu });
       const url = proof.page.url;
@@ -372,7 +372,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           title: x.title,
           first: x.sessions.find((s) => berlinIsoDate(s.start) >= o.today)?.start ?? x.sessions[0]?.start ?? "",
         })),
-        hinweise: zweiter && wiederholen ? [...proof.hinweise, `erster Versuch: ${first.ergebnis}`] : proof.hinweise,
+        hinweise: proof === first ? proof.hinweise : [...proof.hinweise, `erster Versuch: ${first.ergebnis}`],
         ...(zweiter
           ? {
               zweiterVersuch: {

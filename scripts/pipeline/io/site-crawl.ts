@@ -115,8 +115,9 @@ export function crawlFetcher(
     // abgebrochen: ein Fehlschlag mit Kosten 1, damit die Erkundung ohne weitere Abrufe endet
     if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
     const pre = await precheck(url);
-    if (pre) return pre;
+    // abgebrochen während der Vorprüfung: kein „robots.txt nicht erreichbar“ (Arch-Review D1, Minor 1)
     if (deps.signal?.aborted) return { ok: false, url, reason: "abgebrochen", cost: 1 };
+    if (pre) return pre;
     try {
       const res = await deps.queue(url, () =>
         deps.signal?.aborted ? Promise.reject(new Error("abgebrochen")) : fetchBytes(url, opts),

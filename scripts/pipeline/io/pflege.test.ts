@@ -205,6 +205,7 @@ async function pflege(o: {
   /** statt des Fake-Extraktors, etwa mit wechselndem Ergebnis (Nachtrag 4, Schritt E) */
   extract?: (fake: Extractor) => Extractor;
   wiederholen?: boolean;
+  brakes?: { maxCalls: number; maxTokens: number };
 }) {
   const s = site(o.pages, o.blocked);
   const x = extractor();
@@ -222,7 +223,7 @@ async function pflege(o: {
     keyParts: { prompt: "P", schema: "{}", model: "haiku" },
     runDir,
     ignoreRest: o.ignoreRest ?? false,
-    brakes: { maxCalls: 100, maxTokens: 1_000_000 },
+    brakes: o.brakes ?? { maxCalls: 100, maxTokens: 1_000_000 },
     budgetMin: 120,
     ...(o.clock ? { clock: o.clock } : {}),
     signal: new AbortController().signal,
@@ -505,6 +506,40 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
     expect(lauf.anbieter[0]?.kandidaten).toMatchObject([
       { ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
     ]);
+  });
+
+  it("Bremse oder Abbruch vor bzw. im zweiten Versuch: der erste Beweis bleibt verbucht, dann endet der Lauf (Arch-Review D1, Minor 2)", async () => {
+    // Bremse nach dem ersten Aufruf: kein zweiter Versuch
+    const braked = await pflege({
+      pages: PAGES,
+      extract: emptyFirst(1),
+      brakes: { maxCalls: 1, maxTokens: 1_000_000 },
+    });
+    expect(braked.run.abort).toBe("aufrufe");
+    expect(braked.run.calls).toHaveLength(1);
+    expect(braked.run.rows[0]?.kandidaten).toEqual([expect.objectContaining({ url: URL_C, ergebnis: "ohne-ertrag" })]);
+    expect(braked.run.rows[0]?.kandidaten[0]?.zweiterVersuch).toBeUndefined();
+    // Abbruch des Modells im zweiten Versuch: verbucht als fehler, auch mit wiederholen zählt der erste
+    const abortSecond = (fake: Extractor): Extractor => {
+      let n = 0;
+      return async (input, signal) =>
+        n++ === 0
+          ? { outcome: { kind: "ok", events: [], model: "haiku" }, calls: [call] }
+          : n === 2
+            ? { outcome: { kind: "abort", abort: "limit" }, calls: [call] }
+            : fake(input, signal);
+    };
+    for (const wiederholen of [false, true]) {
+      const aborted = await pflege({ pages: PAGES, extract: abortSecond, wiederholen });
+      expect(aborted.run.abort).toBe("limit");
+      expect(aborted.run.rows[0]?.kandidaten).toEqual([
+        expect.objectContaining({
+          ergebnis: "ohne-ertrag",
+          zweiterVersuch: { ergebnis: "fehler", grund: "Abbruch (limit)" },
+        }),
+      ]);
+      expect(aborted.run.append).toEqual([]);
+    }
   });
 
   it("PFLEGE_WIEDERHOLEN = true: das zweite Ergebnis zählt (Nachtrag 4, Schritt E)", async () => {

@@ -706,8 +706,8 @@ describe("meiden und gemessen.json (Plan 0049, Nachtrag 4)", () => {
           "https://a.example/3",
           "https://a.example/4",
         ]).seiten.map((s) => ({ ...s, neu: true, wiedergefunden: true })),
-        { ...file(["https://b.example/1"]).seiten[0], neu: true, erkennbar: false } as Gemessen["seiten"][number],
-        { ...file(["https://c.example/1"]).seiten[0], neu: false } as Gemessen["seiten"][number],
+        ...file(["https://b.example/1"]).seiten.map((s) => ({ ...s, neu: true, erkennbar: false })),
+        ...file(["https://c.example/1"]).seiten.map((s) => ({ ...s, neu: false })),
       ],
     };
     expect(gegenprobe(g)[0]).toBe(

@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`); nächstes: `/arch-review` von D1, dann D2)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`), Arch-Review D1 OK und eingearbeitet; nächstes: D2)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1478,7 +1478,8 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
 
 Umgesetzt wie oben, test-first, auf dem Stand von S2 (Branch `plan-0049-n4`). Wo der Plan offen war oder die Umsetzung abweicht:
 - `costOf(result)` in `lib/site-crawl.ts` ist die eine Regel für 0 ohne Abruf, sonst `max(1, cost)`. `visit` und `kosten` in `lauf.json` nutzen sie.
-- Ist der Lauf während der Vorprüfung abgebrochen worden, endet der Abruf mit „abgebrochen“ wie vorher. Eine ungültige Adresse geht ohne Vorprüfung an den Abruf, der den Fehler meldet.
+- Ist der Lauf während der Vorprüfung abgebrochen worden, endet der Abruf mit „abgebrochen“ wie vorher, nicht mit „robots.txt nicht erreichbar“, und der abgebrochene Ladeversuch bleibt nicht im Cache der robots.txt (Arch-Review D1, Minor 1). Eine ungültige Adresse geht ohne Vorprüfung an den Abruf, der den Fehler meldet.
+- Endet der Lauf vor oder im zweiten Versuch (Bremse, Abbruch), bleibt der erste Beweis verbucht; ein abgebrochener zweiter Versuch steht als `fehler` unter `zweiterVersuch` und zählt auch mit `wiederholen` nicht (Arch-Review D1, Minor 2).
 - `score` und `naehe` fehlen auch bei den Kontaktseiten, denn die stehen nicht in der Rangfolge.
 - `runPflege` nimmt `wiederholen` (Standard `PFLEGE_WIEDERHOLEN`), damit der Test den echten zweiten Versuch prüfen kann. Zählt er, nennt der Kandidat „erster Versuch: …“ unter seinen Hinweisen. Der Bericht nennt je Kandidat „zweiter Versuch: …“.
 - „Beweis erreicht“ zählt Kandidaten mit einem Ergebnis außer `ruhe`.
@@ -1493,6 +1494,8 @@ Umgesetzt wie oben, test-first, auf dem Stand von S2 (Branch `plan-0049-n4`). Wo
 2. `-f lauf=pflege -f modus=trocken -f stichprobe=50`
 3. `-f lauf=pflege -f modus=trocken -f stichprobe=51 -f meiden=true`
 4. `-f lauf=pflege -f modus=trocken -f stichprobe=52 -f meiden=true`
+
+**Arch-Review D1 (2026-12-12) – Verdict: OK.** Kein Blocker, kein Major; vier Minor, alle behoben: Abbruch in der Vorprüfung, erster Beweis bei Ende vor dem zweiten Versuch, `docs/architecture.md` (Ziel 1, `meiden`, Gemessen-Datei), unbegründete Casts in Tests.
 
 ## Nutzerentscheide (entschieden 2026-12-12, nach Empfehlung; Nachtrag 3)
 

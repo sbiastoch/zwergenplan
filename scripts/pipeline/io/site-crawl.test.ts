@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
-import { setAbruf } from "./http.ts";
+import { robotsCached, setAbruf } from "./http.ts";
 import { type Clock, crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
 
 /** Fake-Uhr: `sleep` springt sofort vor, protokolliert die Zeitpunkte */
@@ -255,6 +255,33 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
     setAbruf("neu");
     await one("https://z.de/intern/x");
     expect(queued).toEqual(["https://z.de/intern/0", "https://z.de/intern/x"]);
+  });
+
+  it("Abbruch während der Vorprüfung: abgebrochen statt robots.txt unerreichbar, der Ladefehler bleibt nicht im Cache (Arch-Review D1, Minor 1)", async () => {
+    setAbruf("neu");
+    const controller = new AbortController();
+    const log: string[] = [];
+    const impl = (async (input: string | URL | Request) => {
+      log.push(String(input));
+      controller.abort();
+      throw new DOMException("This operation was aborted", "AbortError");
+      // Cast: das Fake deckt nur die genutzte Signatur ab
+    }) as typeof fetch;
+    const p = provider("a", "https://a.de/");
+    const one = crawlFetcher(crawlScope(p, [p]), {
+      queue: hostQueue(fakeClock()),
+      browser,
+      fetchImpl: impl,
+      signal: controller.signal,
+    });
+    expect(await one("https://a.de/kurse")).toEqual({
+      ok: false,
+      url: "https://a.de/kurse",
+      reason: "abgebrochen",
+      cost: 1,
+    });
+    expect(log).toEqual(["https://a.de/robots.txt"]);
+    expect(robotsCached("https://a.de")).toBe(false);
   });
 
   it("robots.txt unerreichbar: Seite nicht abgerufen, Kosten 0, Grund aus der Vorprüfung, nicht in `gesperrt` (Nachtrag 4, A, Minor 4)", async () => {

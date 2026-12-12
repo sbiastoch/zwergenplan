@@ -14,28 +14,34 @@ type FetchRobotsTxt = (url: string) => Promise<{ status: number; body: string }>
 const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] : String(e))?.slice(0, 120) ?? "";
 
 export interface RobotsCache {
-  check(url: string, fetchRobotsTxt: FetchRobotsTxt): Promise<RobotsVerdict>;
+  /** `signal`: abgebrochen heißt nicht „unerreichbar“; der Fehler geht weiter und bleibt nicht im Cache */
+  check(url: string, fetchRobotsTxt: FetchRobotsTxt, signal?: AbortSignal): Promise<RobotsVerdict>;
   /** robots.txt des Origins schon geladen oder im Laden, auch „unerreichbar“ (Plan 0049, Nachtrag 4, A) */
   has(origin: string): boolean;
 }
 
 export function robotsCache(): RobotsCache {
   const byOrigin = new Map<string, Promise<RobotsState>>();
-  const load = async (origin: string, fetchRobotsTxt: FetchRobotsTxt): Promise<RobotsState> => {
+  const load = async (origin: string, fetchRobotsTxt: FetchRobotsTxt, signal?: AbortSignal): Promise<RobotsState> => {
     try {
       const res = await fetchRobotsTxt(`${origin}/robots.txt`);
       return robotsFromResponse(res.status, res.body);
     } catch (e) {
+      // abgebrochen (Plan 0049, Nachtrag 4; Arch-Review D1, Minor 1): ein späterer Lauf lädt neu
+      if (signal?.aborted) {
+        byOrigin.delete(origin);
+        throw e;
+      }
       return { kind: "unerreichbar", reason: `robots.txt nicht erreichbar (${reasonOf(e)})` };
     }
   };
   return {
     has: (origin) => byOrigin.has(origin),
-    async check(url, fetchRobotsTxt) {
+    async check(url, fetchRobotsTxt, signal) {
       const u = new URL(url);
       let state = byOrigin.get(u.origin);
       if (!state) {
-        state = load(u.origin, fetchRobotsTxt);
+        state = load(u.origin, fetchRobotsTxt, signal);
         byOrigin.set(u.origin, state);
       }
       const s = await state;
