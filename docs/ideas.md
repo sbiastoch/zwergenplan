@@ -126,6 +126,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Ziel 1 des Seitenfinders mit größerem Pool wieder abnehmen** (Plan 0049, Nachtrag 5): vier Läufe mit Gegenprobe wie in Nachtrag 4, sobald mehr Anbieter mit mindestens zwei Seiten im Pool sind, etwa nach der nächsten Region. Heute sind es 14 Anbieter mit 29 Seiten, und davon sind 24 gemessen.
 - **Ziel 1 mit Zustand messen** (Plan 0049, Nachtrag 5): zwei Läufe nacheinander mit Ruhezeiten (E4). „Grenze 5 Kandidaten“ löst sich live im Folgelauf, die Messung mit `--katalog` sieht das nicht.
 - **Zweite Fassungen aus dem Pool von Ziel 1** (Plan 0049, Nachtrag 5): Eine Seite, die weitgehend eine andere Katalogseite wiederholt (Eva Kauper `babymassage` neben `/kurse`), misst die Streuung von Haiku, nicht das Finden.
+- **Seitenfinder: Text-Hash im Zustand für K** (Plan 0049, Arch-Review N5-1, Minor 2): K vergleicht Texte nur innerhalb eines Laufs. Eine abgelehnte oder ruhende Seite, die der Lauf nicht abrief, belegt ihren Text nicht, und ihr Zwilling unter anderer Adresse kann Kandidat werden. Ein Hash des Seitentexts je abgelehnter oder ruhender Seite in `data/discover/<region>.json` schlösse das. Das ist eine Schemaänderung; erst, wenn Schritt F oder ein Live-Lauf einen solchen Fall zeigt.
 
 ## Offen aus abgeschlossenen Plänen
 

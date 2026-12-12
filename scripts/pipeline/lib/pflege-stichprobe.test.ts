@@ -524,6 +524,80 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
     expect(z).toMatchObject({ zaehlt: false, ursache: "nicht erkennbar (Blätter- oder Formularseite)" });
   });
 
+  it("recognizable und Ursache folgen der Weiterleitung auf eine Blätterseite (Arch-Review N5-1, Minor 3)", () => {
+    const page = { jsonLd: [], feeds: [], text: "Krabbelgruppe für Babys", links: [], jsRendered: false };
+    const weiter = (finalUrl: string) => ({
+      ok: true as const,
+      url: "https://s.example/kurse",
+      finalUrl,
+      contentType: "text/html",
+      browser: false,
+      page,
+      html: "",
+      cost: 1,
+    });
+    const got = recognizable(
+      [{ url: "https://s.example/kurse" }, { url: "https://s.example/kurse" }],
+      [weiter("https://s.example/kurse?page=3"), weiter("https://s.example/kurse/")],
+    );
+    expect(got.map((g) => g.erkennbar)).toEqual([false, true]);
+    // in ziel1.md steht die Ursache auch, wenn nur lauf.json die Weiterleitung kennt
+    const s = {
+      ...sample,
+      gezogen: sample.gezogen.map((g) => (g.anbieter === "signal" ? { ...g, erkennbar: false } : g)),
+    };
+    const l = {
+      ...lauf,
+      anbieter: lauf.anbieter.map((a) =>
+        a.id === "signal"
+          ? row("signal", {
+              seiten: [
+                {
+                  ...seite("https://signal.example/kurse", false, "Blätterseite"),
+                  finalUrl: "https://signal.example/k?page=2",
+                },
+              ],
+            })
+          : a,
+      ),
+    };
+    expect(scoreZiel1(s, l, append, "1").zeilen.find((x) => x.anbieter === "signal")?.ursache).toBe(
+      "nicht erkennbar (Blätter- oder Formularseite)",
+    );
+  });
+
+  it("Ursache aus dem Ausschluss ohne Präfix ‚Signal:‘ (Arch-Review N5-1, Minor 3)", () => {
+    const cases = {
+      ...sample,
+      gezogen: [gezogen("blaettern", "https://b.example/kurse"), gezogen("zwilling", "https://z.example/x.html")],
+    };
+    const r3 = scoreZiel1(
+      cases,
+      {
+        ...lauf,
+        anbieter: [
+          row("blaettern", {
+            seiten: [
+              {
+                ...seite("https://b.example/kurse", false, "Blätterseite (Signal: 3 künftige Daten)"),
+                finalUrl: "https://b.example/kurse?page=2",
+              },
+            ],
+          }),
+          row("zwilling", {
+            seiten: [seite("https://z.example/x.html", false, "doppelt (gleicher Text wie https://z.example/y.html)")],
+          }),
+        ],
+      },
+      [],
+      "1",
+    );
+    expect(Object.fromEntries(r3.zeilen.map((z) => [z.anbieter, z.ursache]))).toEqual({
+      blaettern: "Blätterseite (Signal: 3 künftige Daten)",
+      zwilling: "doppelt (gleicher Text wie https://z.example/y.html)",
+    });
+  });
+
   it("Ergebniszeile x/n (k nicht erkennbar)", () => {
     const s = {
       ...sample,

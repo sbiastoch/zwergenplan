@@ -585,8 +585,9 @@ describe("Nachtrag 5 im Pflegelauf (Plan 0049)", () => {
     });
     const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
     const grund = new Map(lauf.anbieter[0]?.seiten.map((s) => [s.url, s.grund]));
-    expect(grund.get(blaetter)).toBe("Blätterseite");
-    expect(grund.get(formular)).toBe("Formularseite");
+    // mit Signal steht es im Grund (Arch-Review N5-1, M1)
+    expect(grund.get(blaetter)).toBe("Blätterseite (Signal: 5 künftige Daten)");
+    expect(grund.get(formular)).toBe("Formularseite (Signal: 5 künftige Daten)");
     // genannt wird die besuchte Adresse der verbleibenden Seite
     expect(grund.get(zwilling)).toBe(`doppelt (gleicher Text wie ${URL_C}?utm_source=newsletter#termine)`);
   });

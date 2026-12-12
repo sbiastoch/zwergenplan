@@ -756,13 +756,15 @@ function rankPages(
   const eligible: Array<{ index: number; candidate: Candidate; text: string }> = [];
   const seen = new Set<string>();
   // K (Nachtrag 5): Texte bekannter oder übersprungener Seiten sind belegt; Katalogseiten im Vorlauf über alle Seiten,
-  // damit auch eine später abgerufene ihren Text belegt
+  // damit auch eine später abgerufene ihren Text belegt. Belegt sind nur Texte, die dieser Lauf abrief: eine abgelehnte
+  // oder ruhende Seite, die er nicht besuchte, belegt nichts (Grenze, Arch-Review N5-1, Minor 2)
   const belegt = new Map<string, string>();
   for (const p of crawl.pages) {
     const known = (u: string) => scope.known.has(normalizeUrl(u) ?? u);
     if (p.result.ok && (known(p.url) || known(p.result.finalUrl))) {
       const key = textKey(p.result.page.text);
-      if (key && !belegt.has(key)) belegt.set(key, p.result.finalUrl);
+      // genannt wird die Adresse im Katalog, auch wenn sie auf den Zwilling weiterleitet (Arch-Review N5-1, Minor 1)
+      if (key && !belegt.has(key)) belegt.set(key, known(p.url) ? p.url : p.result.finalUrl);
     }
   }
   for (const [index, p] of crawl.pages.entries()) {
@@ -786,12 +788,13 @@ function rankPages(
       no("nie Kandidat");
       continue;
     }
+    // das Signal vor dem Ausschluss, damit `lauf.json` zeigt, welche Seite mit Signal er nahm (Arch-Review N5-1, M1)
+    const s = pageSignals(p.result.page, today);
     const paging = pagingOrForm(url) ?? pagingOrForm(p.url);
     if (paging) {
-      no(paging);
+      no(s.candidate ? `${paging} (Signal: ${s.reason})` : paging);
       continue;
     }
-    const s = pageSignals(p.result.page, today);
     if (!s.candidate) {
       no(s.reason);
       continue;
@@ -833,24 +836,26 @@ function rankPages(
 const textKey = (text: string): string => text.replace(/\s+/g, " ").trim();
 
 /**
- * K (Nachtrag 5): Kandidaten mit gleichem Text wie eine belegte Seite oder wie ein anderer Kandidat sind doppelt. Von
- * gleichen bleibt der mit der kürzesten URL (normalisiert), bei Gleichstand der alphabetisch erste, also `/x.html` vor
- * `/index.php/x.html`, gleich in welcher Reihenfolge die Erkundung sie fand.
+ * K (Nachtrag 5): Kandidaten mit gleichem Text wie eine belegte Seite oder wie ein anderer Kandidat sind doppelt. Ein
+ * belegter Text schließt jeden Kandidaten aus, auch unter derselben Adresse (Weiterleitung einer Katalogseite). Von
+ * gleichen Kandidaten bleibt der mit der kürzesten URL (normalisiert), bei Gleichstand der alphabetisch erste, also
+ * `/x.html` vor `/index.php/x.html`, gleich in welcher Reihenfolge die Erkundung sie fand.
  */
 function dedupeByText<E extends { index: number; text: string; candidate: Candidate }>(
   eligible: readonly E[],
   belegt: ReadonlyMap<string, string>,
   verdicts: PageVerdict[],
 ): E[] {
-  const len = (u: string) => (normalizeUrl(u) ?? u).length;
-  const keeper = new Map<string, string>(belegt);
+  const norm = (u: string) => normalizeUrl(u) ?? u;
+  const keeper = new Map<string, string>();
   const order = [...eligible].sort(
-    (a, b) => len(a.candidate.url) - len(b.candidate.url) || (a.candidate.url < b.candidate.url ? -1 : 1),
+    (a, b) =>
+      norm(a.candidate.url).length - norm(b.candidate.url).length || (a.candidate.url < b.candidate.url ? -1 : 1),
   );
-  for (const e of order) if (e.text && !keeper.has(e.text)) keeper.set(e.text, e.candidate.url);
+  for (const e of order) if (e.text && !belegt.has(e.text) && !keeper.has(e.text)) keeper.set(e.text, e.candidate.url);
   return eligible.filter((e) => {
-    const k = e.text ? keeper.get(e.text) : undefined;
-    if (k === undefined || k === e.candidate.url) return true;
+    const k = e.text ? (belegt.get(e.text) ?? keeper.get(e.text)) : undefined;
+    if (k === undefined || (!belegt.has(e.text) && norm(k) === norm(e.candidate.url))) return true;
     verdicts[e.index] = { kandidat: false, grund: `doppelt (gleicher Text wie ${k})` };
     return false;
   });

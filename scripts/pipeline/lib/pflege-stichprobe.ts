@@ -209,7 +209,8 @@ export function drawSample(
  * Messregel „nicht erkennbar“ (Nachtrag 4): je gezogener Seite, ob ihr eigener Text Kleinkindbezug hat (`toddlerRef`,
  * dieselbe Regel wie `pageSignals`). `results` gehört zu `gezogen` (gleiche Reihenfolge); ein gescheiterter Abruf gilt
  * als erkennbar, die Seite zählt dann mit und der Messlauf nennt ihre Ursache. Eine Blätter- oder Formularseite
- * (`pagingOrForm`) ist nie erkennbar, denn die Pflege macht sie nie zum Kandidaten (Nachtrag 5).
+ * (`pagingOrForm`, unter ihrer URL oder ihrem Ziel nach Weiterleitungen) ist nie erkennbar, denn die Pflege macht sie
+ * nie zum Kandidaten (Nachtrag 5; Arch-Review N5-1, Minor 3).
  */
 export function recognizable<T extends { url: string }>(
   gezogen: readonly T[],
@@ -217,7 +218,8 @@ export function recognizable<T extends { url: string }>(
 ): Array<T & { erkennbar: boolean }> {
   return gezogen.map((g, i) => {
     const r = results[i];
-    return { ...g, erkennbar: !pagingOrForm(g.url) && (!r?.ok || toddlerRef(r.page)) };
+    const paging = pagingOrForm(g.url) ?? (r?.ok ? pagingOrForm(r.finalUrl) : undefined);
+    return { ...g, erkennbar: !paging && (!r?.ok || toddlerRef(r.page)) };
   });
 }
 
@@ -352,12 +354,25 @@ function causeOf(url: string, row: PflegeLauf["anbieter"][number] | undefined): 
   // Kandidat ohne Beweis: Bremse, Zeitbudget oder Abbruch kam davor
   if (seite?.kandidat) return "Beweis nicht gelaufen";
   if (seite?.grund === "Grenze 5 Kandidaten") return seite.grund;
-  if (seite) return `Signal: ${seite.grund}`;
+  // der Ausschluss aus Nachtrag 5 ist kein Signal (Arch-Review N5-1, Minor 3)
+  if (seite) return EXCLUDED.test(seite.grund) ? seite.grund : `Signal: ${seite.grund}`;
   // eine Weiterleitung oder der Browser kann das Budget zuletzt überziehen
   return row.fetches >= PFLEGE_CRAWL.maxFetches ? "Budget" : "nicht erreicht";
 }
 
-/** Ziel 1 je Lauf (Nachtrag 4): mindestens 8 wiedergefunden bei n ≥ 8; mit n < 8 ungültig */
+/** Gründe aus `rankPages`, die kein Signal sind: Blätter-, Formularseite, gleicher Text (Nachtrag 5) */
+const EXCLUDED = /^(Blätterseite|Formularseite|doppelt)\b/;
+
+/** Blätter- oder Formularseite unter der URL oder dem Ziel, das `lauf.json` für sie nennt (Arch-Review N5-1, Minor 3) */
+function pagingOf(url: string, row: PflegeLauf["anbieter"][number] | undefined) {
+  const finalUrl = row?.seiten.find((s) => same(s.url, url))?.finalUrl;
+  return pagingOrForm(url) ?? (finalUrl ? pagingOrForm(finalUrl) : undefined);
+}
+
+/**
+ * Ziel 1 je Lauf nach der Regel aus Nachtrag 4: mindestens 8 wiedergefunden bei n ≥ 8; mit n < 8 ungültig. Seit
+ * Nachtrag 5 nur Messwert; das Maß ist die gepoolte Quote ≥ 70 % über alle Seitenläufe (Arch-Review N5-1, Minor 6).
+ */
 const ZIEL1_MIN = 8;
 const urteilOf = (x: number, n: number) =>
   n < ZIEL1_MIN ? `ungültig (n < ${ZIEL1_MIN})` : x >= ZIEL1_MIN ? "erreicht" : "verfehlt";
@@ -399,7 +414,7 @@ export function scoreZiel1(
     return {
       ...base,
       zaehlt: erkennbar,
-      ursache: erkennbar ? causeOf(g.url, row) : pagingOrForm(g.url) ? NICHT_ERKENNBAR_BLAETTERN : NICHT_ERKENNBAR,
+      ursache: erkennbar ? causeOf(g.url, row) : pagingOf(g.url, row) ? NICHT_ERKENNBAR_BLAETTERN : NICHT_ERKENNBAR,
     };
   });
   const counted = zeilen.filter((z) => z.zaehlt);

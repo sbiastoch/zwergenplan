@@ -299,6 +299,17 @@ module.exports = {
       to: { dependencyTypes: ["core"], path: "^(node:)?(fs|net|http|https|child_process|os|dgram|dns|tls)(/|$)" },
     },
     {
+      name: "nightly-not-pflege",
+      severity: "error",
+      comment:
+        "Der Nachtlauf erreicht den Code der Pflege nicht, auch nicht transitiv (Plan 0049, Nachtrag 5; Arch-Review N5-1, Minor 7): Korrekturen am Seitenfinder ändern nur den Modus pflege. Typ-Importe zählen mit.",
+      from: { path: "^scripts/pipeline/io/nightly\\.ts$" },
+      to: {
+        path: "^scripts/pipeline/(lib/site-crawl|lib/pflege[^/]*|io/pflege)\\.ts$",
+        reachable: true,
+      },
+    },
+    {
       name: "playwright-only-in-pipeline-browser",
       severity: "error",
       comment:

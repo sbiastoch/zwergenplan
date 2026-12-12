@@ -1033,7 +1033,11 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
     expect(s.log).toContain(ZOFF_PAGE);
     expect(s.log).toContain("https://zoff-harmonie.de/programm/krabbeln");
     const v = classifyPages(crawl, scope, T);
-    expect(v[crawl.pages.findIndex((x) => x.url === ZOFF_PAGE)]).toEqual({ kandidat: false, grund: "Blätterseite" });
+    // das Signal steht im Grund, damit Schritt F die ausgeschlossenen Seiten mit Signal zählen kann (Arch-Review N5-1, M1)
+    expect(v[crawl.pages.findIndex((x) => x.url === ZOFF_PAGE)]).toEqual({
+      kandidat: false,
+      grund: "Blätterseite (Signal: 3 künftige Daten)",
+    });
     expect(candidatesOf(crawl, scope, T).map((c) => c.url)).toEqual(["https://zoff-harmonie.de/programm/krabbeln"]);
   });
 
@@ -1046,8 +1050,41 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
       ["https://post-sv.de/kursprogramm/anmeldung/", text.replace("Kinder", "Baby")],
     ]);
     const by = verdicts(crawl, scope);
-    expect(by.get(POST_FORM)).toEqual({ kandidat: false, grund: "Formularseite" });
-    expect(by.get("https://post-sv.de/kursprogramm/anmeldung/")?.grund).toBe("Formularseite");
+    expect(by.get(POST_FORM)).toEqual({ kandidat: false, grund: "Formularseite (Signal: 3 künftige Daten)" });
+    expect(by.get("https://post-sv.de/kursprogramm/anmeldung/")?.grund).toBe(
+      "Formularseite (Signal: 3 künftige Daten)",
+    );
+    // ohne Signal nur die Art (Arch-Review N5-1, M1)
+    const leer = crawlOf([[POST_FORM, "Anmeldung zum Kurs"]]);
+    expect(verdicts(leer, scope).get(POST_FORM)?.grund).toBe("Formularseite");
+  });
+
+  it("Katalogseite, die auf den Kandidaten weiterleitet, belegt ihren Text (Arch-Review N5-1, Minor 1)", () => {
+    const p = anbieter("k", "https://k.de/", [{ url: "https://k.de/kurse.html" }]);
+    const scope = crawlScope(p, [p]);
+    const text = "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027";
+    const crawl = crawlOf([
+      ["https://k.de/kurse.html", text],
+      ["https://k.de/programm.html", text],
+    ]);
+    const first = crawl.pages[0];
+    if (first?.result.ok) first.result.finalUrl = "https://k.de/programm.html";
+    expect(verdicts(crawl, scope).get("https://k.de/programm.html")).toEqual({
+      kandidat: false,
+      grund: "doppelt (gleicher Text wie https://k.de/kurse.html)",
+    });
+    expect(candidatesOf(crawl, scope, T)).toEqual([]);
+  });
+
+  it("H2 mit ‚jede‘ und ‚vierzehntägig‘ (Arch-Review N5-1, Minor 4)", () => {
+    expect(pageSignals(page("Babytreff für Kleinkinder, jede Mi. 10:00 Uhr"), T).reason).toBe("regelmäßig mit Uhrzeit");
+    expect(pageSignals(page("Krabbelgruppe für Babys\nDonnerstag 16 Uhr, vierzehntägig"), T).reason).toBe(
+      "regelmäßig mit Uhrzeit",
+    );
+    // weiter Leerraum vor dem Wochentag ist kein Ausweis, auch nicht für das Ende von „schlimmer“
+    expect(pageSignals(page("Babytreff, nicht schlimmer        mittwochs 15:30 Uhr"), T).reason).toBe(
+      "kein Terminsignal",
+    );
   });
 
   it("pagingOrForm direkt, auch über die Weiterleitung (Nachtrag 5)", () => {
@@ -1058,9 +1095,20 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
       "https://s.de/blog/?paged=2",
       "https://s.de/kurse?start=10",
       "https://s.de/kurse/page/2/",
+      // Arch-Review N5-1, Minor 4
+      "https://s.de/kurse?pg=2",
+      "https://s.de/kurse?offset=20",
+      "https://s.de/kurse/seite/3/",
+      // ein Startdatum ist ebenfalls ein wandernder Ausschnitt (Nachtrag 5, Blätterseite)
+      "https://s.de/termine?start=20261201",
     ])
       expect(pagingOrForm(u), u).toBe("Blätterseite");
-    for (const u of [POST_FORM, "https://s.de/kursprogramm/anmeldung/", "https://s.de/onlineanmeldung.html"])
+    for (const u of [
+      POST_FORM,
+      "https://s.de/kursprogramm/anmeldung/",
+      "https://s.de/onlineanmeldung.html",
+      "https://s.de/kurse/anmeldeformular.html",
+    ])
       expect(pagingOrForm(u), u).toBe("Formularseite");
     for (const u of [
       "https://s.de/kurse?page=1",
@@ -1079,6 +1127,8 @@ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und
     const crawl = crawlOf([["https://s.de/kurse", "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027"]]);
     const first = crawl.pages[0];
     if (first?.result.ok) first.result.finalUrl = "https://s.de/kurse?page=3";
-    expect(classifyPages(crawl, scope, T)).toEqual([{ kandidat: false, grund: "Blätterseite" }]);
+    expect(classifyPages(crawl, scope, T)).toEqual([
+      { kandidat: false, grund: "Blätterseite (Signal: 3 künftige Daten)" },
+    ]);
   });
 });
