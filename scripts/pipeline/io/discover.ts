@@ -78,12 +78,6 @@ import type { loadFreeDays } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import { fetchSource } from "./sources.ts";
 
-/**
- * Zeitbudget des Entdeckens in Minuten (`RUN_BUDGET_MIN`); der Job hat 330 Minuten (Plan 0050, E8: der Geocoder
- * wartet nach der Policy 15 s je Anfrage, Qualität geht vor Laufzeit)
- */
-export const DISCOVER_BUDGET_MIN = 240;
-
 /** Kandidaten gleichzeitig (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
 export const DISCOVER_CONCURRENCY = 4;
 

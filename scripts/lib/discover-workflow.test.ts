@@ -4,36 +4,97 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
 
-/** `.github/workflows/discover.yml` (Plan 0050, E1, E5, E6, E8) */
-const workflow: {
-  on: { schedule?: unknown; workflow_dispatch: { inputs: Record<string, { default: string | boolean }> } };
+interface Step {
+  name?: string;
+  id?: string;
+  uses?: string;
+  if?: string;
+  run?: string;
+  with?: Record<string, string>;
+  env?: Record<string, string>;
+}
+interface Workflow {
+  on: {
+    schedule?: unknown;
+    workflow_dispatch: { inputs: Record<string, { default: string | boolean; type?: string; options?: string[] }> };
+  };
+  permissions?: Record<string, string>;
+  env: Record<string, string>;
   concurrency: { group: string };
   jobs: Record<
     string,
     {
+      name?: string;
       "timeout-minutes": unknown;
-      steps: Array<{
-        name?: string;
-        uses?: string;
-        if?: string;
-        run?: string;
-        with?: Record<string, string>;
-        env?: Record<string, string>;
-      }>;
+      permissions?: Record<string, string>;
+      outputs?: Record<string, string>;
+      steps: Step[];
     }
   >;
-} = parse(readFileSync(new URL("../../.github/workflows/discover.yml", import.meta.url), "utf8"));
+}
+const readWorkflow = (file: string): Workflow =>
+  parse(readFileSync(new URL(`../../.github/workflows/${file}`, import.meta.url), "utf8"));
+
+/** `.github/workflows/discover.yml` (Plan 0050, E1, E5, E6, E8; Plan 0049, Nachtrag 3, Schritt B) */
+const workflow = readWorkflow("discover.yml");
 const entdecken = workflow.jobs["entdecken"];
 const steps = entdecken?.steps ?? [];
+const modus = workflow.jobs["modus"]?.steps[0];
+const tmp = mkdtempSync(join(tmpdir(), "zp-discover-wf-"));
+afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+
+/** Skript des Jobs `modus` mit bash, wie in Actions; Exit-Code, Ausgabe und Fehlermeldung */
+const runModus = (env: Record<string, string>) => {
+  const out = join(tmp, "out");
+  writeFileSync(out, "");
+  const r = spawnSync("bash", ["-e", "-c", modus?.run ?? "exit 99"], {
+    env: {
+      PATH: process.env["PATH"] ?? "",
+      GITHUB_OUTPUT: out,
+      GITHUB_STEP_SUMMARY: join(tmp, "summary"),
+      EVENT: "workflow_dispatch",
+      INPUT_MODUS: "trocken",
+      INPUT_LAUF: "entdecken",
+      INPUT_ONLY: "",
+      INPUT_STICHPROBE: "",
+      INPUT_BOOTSTRAP: "false",
+      INPUT_TERMS: "",
+      INPUT_EVAL: "false",
+      INPUT_MODEL: "",
+      INPUT_EFFORT: "",
+      INPUT_REGION: "",
+      REF: "refs/heads/main",
+      BUDGET_ENTDECKEN: modus?.env?.["BUDGET_ENTDECKEN"] ?? "",
+      BUDGET_PFLEGE: modus?.env?.["BUDGET_PFLEGE"] ?? "",
+      // Montag und Mittag: Die Tests kippen nicht mit Wochentag oder Uhrzeit des Testlaufs
+      WOCHENTAG_UTC: "1",
+      JETZT_UTC: "12:00",
+      ...env,
+    },
+    encoding: "utf8",
+  });
+  return { status: r.status, stdout: r.stdout, output: readFileSync(out, "utf8") };
+};
+const outputOf = (env: Record<string, string>, name: string) =>
+  runModus(env)
+    .output.split("\n")
+    .find((l) => l.startsWith(`${name}=`))
+    ?.slice(name.length + 1);
 
 describe("discover.yml (Plan 0050, S1)", () => {
   it("kein Wochen-Cron mehr: bis S6 nur per workflow_dispatch (E1)", () => {
     expect(workflow.on.schedule).toBeUndefined();
   });
 
-  it("timeout-minutes höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
-    expect(entdecken?.["timeout-minutes"]).toBe(330);
+  it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
+    expect(entdecken?.["timeout-minutes"]).toBe("${{ fromJSON(needs.modus.outputs.timeout) }}");
+    expect(outputOf({}, "timeout")).toBe("330");
+    expect(outputOf({ INPUT_LAUF: "pflege" }, "timeout")).toBe("210");
+    expect(Number(modus?.env?.["BUDGET_ENTDECKEN"])).toBe(DISCOVER_BUDGET_MIN);
+    expect(Number(modus?.env?.["BUDGET_PFLEGE"])).toBe(PFLEGE_BUDGET_MIN);
+    expect(modus?.env?.["TIMEOUT_MIN"]).toBeUndefined();
   });
 
   it("Bremsen der Eingaben wie DISCOVER_BRAKES", () => {
@@ -48,7 +109,9 @@ describe("discover.yml (Plan 0050, S1)", () => {
     expect(restore).toBeGreaterThanOrEqual(0);
     expect(restore).toBeLessThan(run);
     expect(save).toBeGreaterThan(run);
-    expect(steps[save]?.if).toBe("always()");
+    expect(steps[restore]?.if).toBe("needs.modus.outputs.lauf == 'entdecken'");
+    expect(steps[run]?.if).toBe("needs.modus.outputs.lauf == 'entdecken'");
+    expect(steps[save]?.if).toBe("always() && needs.modus.outputs.lauf == 'entdecken'");
     for (const i of [restore, save]) {
       expect(steps[i]?.with).toMatchObject({
         path: "~/.cache/zwergenplan/geocode-v3.json",
@@ -61,43 +124,12 @@ describe("discover.yml (Plan 0050, S1)", () => {
 
 describe("discover.yml: Eval per workflow_dispatch (Plan 0050, S2)", () => {
   const inputs = workflow.on.workflow_dispatch.inputs;
-  const modus = workflow.jobs["modus"]?.steps[0];
-  const tmp = mkdtempSync(join(tmpdir(), "zp-discover-wf-"));
-  afterAll(() => rmSync(tmp, { recursive: true, force: true }));
-
-  /** Skript des Jobs `modus` mit bash, wie in Actions; Exit-Code und Ausgabe */
-  const runModus = (env: Record<string, string>) => {
-    const out = join(tmp, "out");
-    writeFileSync(out, "");
-    const r = spawnSync("bash", ["-e", "-c", modus?.run ?? "exit 99"], {
-      env: {
-        PATH: process.env["PATH"] ?? "",
-        GITHUB_OUTPUT: out,
-        GITHUB_STEP_SUMMARY: join(tmp, "summary"),
-        EVENT: "workflow_dispatch",
-        INPUT_MODUS: "trocken",
-        INPUT_EVAL: "false",
-        INPUT_MODEL: "",
-        INPUT_EFFORT: "",
-        INPUT_REGION: "",
-        REF: "refs/heads/main",
-        TIMEOUT_MIN: modus?.env?.["TIMEOUT_MIN"] ?? "",
-        ...env,
-      },
-      encoding: "utf8",
-    });
-    return { status: r.status, stdout: r.stdout, output: readFileSync(out, "utf8") };
-  };
 
   it("Eingaben eval, model, effort; concurrency-Gruppe aus inputs.eval", () => {
     expect(inputs["eval"]?.default).toBe(false);
     expect(inputs["model"]?.default).toBe("");
     expect(inputs["effort"]?.default).toBe("");
     expect(workflow.concurrency.group).toBe("${{ inputs.eval && 'entdecken-eval' || 'daten' }}");
-  });
-
-  it("Timeout im Job modus gleich timeout-minutes des Jobs entdecken", () => {
-    expect(Number(modus?.env?.["TIMEOUT_MIN"])).toBe(workflow.jobs["entdecken"]?.["timeout-minutes"]);
   });
 
   it("Start, dessen Job das Fenster 01:30–04:30 UTC schneiden könnte, wird abgelehnt", () => {
@@ -125,5 +157,107 @@ describe("discover.yml: Eval per workflow_dispatch (Plan 0050, S2)", () => {
     expect(run).toContain('[[ "$EVAL" == true ]] && args+=(--eval)');
     expect(run).toContain('[[ -n "$MODEL" ]] && args+=(--model "$MODEL")');
     expect(run).toContain('[[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")');
+  });
+});
+
+describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Schritt B)", () => {
+  const inputs = workflow.on.workflow_dispatch.inputs;
+  const pflege = steps.find((s) => s.name === "Pflege");
+  const pflegeAt = (jetzt: string) => runModus({ INPUT_LAUF: "pflege", JETZT_UTC: jetzt }).status;
+
+  it("Eingaben lauf, only, stichprobe; höchstens 25 Eingaben (GitHub seit 2025-12-04)", () => {
+    expect(inputs["lauf"]).toMatchObject({ type: "choice", options: ["entdecken", "pflege"], default: "entdecken" });
+    expect(inputs["only"]?.default).toBe("");
+    expect(inputs["stichprobe"]?.default).toBe("");
+    expect(inputs["katalog"]).toBeUndefined();
+    expect(Object.keys(inputs).length).toBeLessThanOrEqual(25);
+  });
+
+  it("modus gibt lauf aus; Standard entdecken", () => {
+    expect(outputOf({}, "lauf")).toBe("entdecken");
+    expect(outputOf({ INPUT_LAUF: "pflege" }, "lauf")).toBe("pflege");
+    expect(outputOf({ INPUT_LAUF: "" }, "lauf")).toBe("entdecken");
+    expect(workflow.jobs["modus"]?.outputs).toMatchObject({
+      lauf: "${{ steps.m.outputs.lauf }}",
+      timeout: "${{ steps.m.outputs.timeout }}",
+    });
+  });
+
+  it("Ablehnungen, je Fall einzeln", () => {
+    const p = (env: Record<string, string>) => runModus({ INPUT_LAUF: "pflege", ...env }).status;
+    expect(p({})).toBe(0);
+    expect(p({ INPUT_MODUS: "live" })).toBe(1);
+    expect(p({ INPUT_EVAL: "true" })).toBe(1);
+    expect(p({ INPUT_MODEL: "sonnet" })).toBe(1);
+    expect(p({ INPUT_EFFORT: "xhigh" })).toBe(1);
+    expect(p({ INPUT_BOOTSTRAP: "true" })).toBe(1);
+    expect(p({ INPUT_REGION: "fuerth" })).toBe(1);
+    expect(p({ INPUT_TERMS: "krabbel" })).toBe(1);
+    expect(p({ INPUT_ONLY: "a-1", INPUT_STICHPROBE: "49" })).toBe(1);
+    expect(p({ INPUT_ONLY: "familientreff-beispiel,musikschule-beispiel" })).toBe(0);
+    for (const only of ["A", "a b", "a,", ",a", "a;rm -rf /", "a,,b"]) expect(p({ INPUT_ONLY: only })).toBe(1);
+    expect(p({ INPUT_STICHPROBE: "49" })).toBe(0);
+    for (const seed of ["4.9", "-1", "x", "49 50"]) expect(p({ INPUT_STICHPROBE: seed })).toBe(1);
+    expect(runModus({ INPUT_ONLY: "a" }).status).toBe(1);
+    expect(runModus({ INPUT_STICHPROBE: "49" }).status).toBe(1);
+    expect(runModus({ INPUT_LAUF: "nacht" }).status).toBe(1);
+    expect(runModus({ INPUT_LAUF: "pflege", INPUT_MODUS: "live" }).stdout).toContain("::error::");
+  });
+
+  it("Pflege schneidet das Fenster des Nachtlaufs nicht: Start + 210 + 20 Min. (Review, Minor 7)", () => {
+    expect(pflegeAt("21:40")).toBe(0);
+    expect(pflegeAt("21:41")).toBe(1);
+    expect(pflegeAt("02:00")).toBe(1);
+    expect(pflegeAt("04:29")).toBe(1);
+    expect(pflegeAt("04:30")).toBe(0);
+  });
+
+  it("Job entdecken: Name, Ausgaben und Schritte nach lauf", () => {
+    expect(entdecken?.name).toBe(
+      "${{ needs.modus.outputs.lauf == 'pflege' && 'Pflege' || 'Entdecken' }} (${{ needs.modus.outputs.modus }})",
+    );
+    expect(entdecken?.outputs).toMatchObject({
+      ampel: "${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}",
+      run_dir: "${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}",
+    });
+    expect(pflege).toMatchObject({ id: "pflege", if: "needs.modus.outputs.lauf == 'pflege'" });
+  });
+
+  it("Pflege mit dem Modell des Nachtlaufs (M2); Entdecken setzt kein eigenes", () => {
+    const nightly = readWorkflow("nightly.yml").env;
+    for (const k of ["LLM_MODEL_EXTRACT", "LLM_MODEL_FALLBACK", "LLM_EFFORT_EXTRACT"]) {
+      expect(nightly[k]).toBeTruthy();
+      expect(pflege?.env?.[k]).toBe(nightly[k]);
+      expect(steps.find((s) => s.name === "Entdecken")?.env?.[k]).toBeUndefined();
+    }
+    expect(pflege?.env?.["CLAUDE_CODE_OAUTH_TOKEN"]).toBe("${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}");
+  });
+
+  it("Pflege ruft --dry-run --netz vgn auf, --only/--katalog nur wenn gesetzt, nie --abruf", () => {
+    const run = pflege?.run ?? "";
+    expect(run).toContain("args=(--dry-run --netz vgn)");
+    expect(run).toContain('[[ -n "$ONLY" ]] && args+=(--only "$ONLY")');
+    expect(run).toContain('[[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")');
+    expect(run).toContain('pnpm pipeline pflege "${args[@]}"');
+    expect(run).not.toContain("--abruf");
+    expect(pflege?.env?.["ONLY"]).toBe("${{ steps.stichprobe.outputs.only || inputs.only }}");
+    expect(pflege?.env?.["KATALOG"]).toBe("${{ steps.stichprobe.outputs.katalog }}");
+  });
+
+  it("Rechte: nur veroeffentlichen schreibt, alle anderen erben contents: read", () => {
+    expect(workflow.permissions).toEqual({ contents: "read" });
+    for (const [id, job] of Object.entries(workflow.jobs)) {
+      if (id === "veroeffentlichen") expect(job.permissions?.["contents"]).toBe("write");
+      else expect(job.permissions).toBeUndefined();
+    }
+  });
+
+  it("Artefakt nach lauf benannt, in entdecken und veroeffentlichen gleich", () => {
+    const name = "${{ needs.modus.outputs.lauf }}-${{ github.run_id }}";
+    expect(steps.find((s) => s.name === "Laufverzeichnis sichern")?.with?.["name"]).toBe(name);
+    const downloads = (workflow.jobs["veroeffentlichen"]?.steps ?? []).filter((s) =>
+      s.uses?.startsWith("actions/download-artifact@"),
+    );
+    expect(downloads.map((s) => s.with?.["name"])).toContain(name);
   });
 });

@@ -62,7 +62,9 @@
  *                                               Bis S2 nur mit --dry-run; nur mit --abruf neu (robots.txt). --katalog
  *                                               ersetzt data/providers.yaml (Messung Ziel 1) und ignoriert die
  *                                               Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen MAX_CALLS (300),
- *                                               MAX_TOKENS (30 Mio.).
+ *                                               MAX_TOKENS (30 Mio.). In Actions: Bericht nach $GITHUB_STEP_SUMMARY,
+ *                                               `ampel=` (rot bei jedem vorzeitigen Ende) und `run_dir=` nach
+ *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot.
  *   discover-publish RUN_DIR                    Commits des Entdeckens nach main (pull --rebase, validate-data,
  *                                               push); schreibt RUN_DIR/issue.md, wenn ein Anbieter neu ist (E7.10).
  *   holidays FROM TO                            freie Tage (Ferien/Feiertage Bayern)
@@ -89,7 +91,6 @@ import { berlinDate, berlinIsoDate, formatGermanDate, toBerlinIso } from "../../
 import { browserSession } from "./io/browser.ts";
 import {
   createDiscoverModel,
-  DISCOVER_BUDGET_MIN,
   DISCOVER_CONCURRENCY,
   discoverArgsError,
   fetchAggregatorCandidates,
@@ -133,7 +134,7 @@ import { publishNightly } from "./io/publish.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import type { Candidate } from "./lib/candidate.ts";
-import { DISCOVER_BRAKES, PFLEGE_BRAKES, PFLEGE_BUDGET_MIN, parseBrakes } from "./lib/cost.ts";
+import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BRAKES, PFLEGE_BUDGET_MIN, parseBrakes } from "./lib/cost.ts";
 import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
@@ -150,6 +151,7 @@ import {
   vgnSource,
 } from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
+import { pflegeAmpel } from "./lib/pflege.ts";
 import { fillPlaceholders } from "./lib/placeholders.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
@@ -835,6 +837,10 @@ async function pflegeCmd() {
       `Pflege ${date}: ${r.rows.length} Anbieter, ${r.append.length} Seiten würden angehängt` +
         `${r.abort ? `, vorzeitig beendet (${r.abort})` : ""}; Bericht ${join(runDir, "report.md")}`,
     );
+    // in Actions: Bericht ins Job-Summary, Ampel für den Job `ampel` (Plan 0049, Nachtrag 3, Schritt B)
+    const summary = process.env["GITHUB_STEP_SUMMARY"];
+    if (summary) appendFileSync(summary, r.report);
+    actionsOutput("ampel", pflegeAmpel(r.abort));
   } finally {
     await browser.close().catch(() => undefined);
   }

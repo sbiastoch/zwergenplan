@@ -111,8 +111,14 @@ export const DISCOVER_BRAKES: Brakes = { maxCalls: 1500, maxTokens: 150_000_000 
  * Doppelte des größten gemessenen vollständigen Laufs (ADR 0033, Punkt 7).
  */
 export const PFLEGE_BRAKES: Brakes = { maxCalls: 300, maxTokens: 30_000_000 };
-/** Zeitbudget der Pflege in Minuten (E5) */
+/** Zeitbudget der Pflege in Minuten (E5); der Job hat 90 Minuten mehr (`BUDGET_PFLEGE` in discover.yml) */
 export const PFLEGE_BUDGET_MIN = 120;
+/**
+ * Zeitbudget des Entdeckens in Minuten (`RUN_BUDGET_MIN`); der Job hat 90 Minuten mehr, 330 (Plan 0050, E8: der
+ * Geocoder wartet nach der Policy 15 s je Anfrage, Qualität geht vor Laufzeit). Hier neben `PFLEGE_BUDGET_MIN`, damit
+ * der Workflow-Test beide rein importiert (Plan 0049, Nachtrag 3, Schritt B).
+ */
+export const DISCOVER_BUDGET_MIN = 240;
 
 /**
  * Grenze des Richters im ID-Gate (Plan 0049, Nachtrag 2, B3, Review N2-2, M6): Opus, eigene Grenze neben

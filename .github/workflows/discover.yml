@@ -10,6 +10,10 @@
 #            main, CI per workflow_dispatch, genau ein Issue „Neue Anbieter <datum>“, wenn mindestens einer neu ist.
 #            Nur auf main.
 #
+# Mit `lauf=pflege` (Plan 0049, Nachtrag 3, Schritt B) läuft statt des Entdeckens die Pflege bekannter Anbieter,
+# bis Plan 0049, S2 Teil B nur trocken: `pnpm pipeline pflege --dry-run --netz vgn`, mit dem Modell des Nachtlaufs.
+# `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Schritt C).
+#
 # Wie nightly.yml: Der Job mit dem Modell hat nur `contents: read`, das Token zum Pushen setzt nur der Push-Schritt
 # (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse, Zeitbudget, G2, Push gescheitert.
 name: Entdecken
@@ -22,6 +26,17 @@ on:
         type: choice
         options: [trocken, live]
         default: trocken
+      lauf:
+        description: "entdecken | pflege (Plan 0049; pflege nur trocken)"
+        type: choice
+        options: [entdecken, pflege]
+        default: entdecken
+      only:
+        description: "nur mit pflege: nur diese Anbieter (Komma-Liste von IDs; leer = alle aus vgn)"
+        default: ""
+      stichprobe:
+        description: "nur mit pflege, nicht mit only: Ziel 1 mit diesem Seed messen (Plan 0049, Nachtrag 3)"
+        default: ""
       bootstrap:
         description: "Bootstrap einer Region: G3-Grenze aus max_new statt 10"
         type: boolean
@@ -80,58 +95,92 @@ jobs:
     timeout-minutes: 2
     outputs:
       modus: ${{ steps.m.outputs.modus }}
+      lauf: ${{ steps.m.outputs.lauf }}
+      timeout: ${{ steps.m.outputs.timeout }}
     steps:
       - id: m
         env:
           EVENT: ${{ github.event_name }}
           VAR_MODUS: ${{ vars.ENTDECKEN_MODUS }}
           INPUT_MODUS: ${{ inputs.modus }}
+          INPUT_LAUF: ${{ inputs.lauf }}
+          INPUT_ONLY: ${{ inputs.only }}
+          INPUT_STICHPROBE: ${{ inputs.stichprobe }}
+          INPUT_BOOTSTRAP: ${{ inputs.bootstrap }}
+          INPUT_TERMS: ${{ inputs.terms }}
           INPUT_EVAL: ${{ inputs.eval }}
           INPUT_MODEL: ${{ inputs.model }}
           INPUT_EFFORT: ${{ inputs.effort }}
           INPUT_REGION: ${{ inputs.region }}
           REF: ${{ github.ref }}
-          # timeout-minutes des Jobs entdecken (Test: discover-workflow.test.ts)
-          TIMEOUT_MIN: "330"
+          # Zeitbudgets in Minuten wie DISCOVER_BUDGET_MIN und PFLEGE_BUDGET_MIN (lib/cost.ts); der Job entdecken hat
+          # 90 Min. mehr für Ertragsbeweis, Abschluss und Einrichtung (Test: discover-workflow.test.ts)
+          BUDGET_ENTDECKEN: "240"
+          BUDGET_PFLEGE: "120"
         run: |
+          fehler() { echo "::error::$1"; exit 1; }
           if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-trocken}"; else modus="${INPUT_MODUS:-trocken}"; fi
-          case "$modus" in trocken|live) ;; *) echo "::error::unbekannter Modus: $modus"; exit 1 ;; esac
-          if [[ "$modus" == live && "$REF" != refs/heads/main ]]; then
-            echo "::error::Modus live nur auf main ($REF)"; exit 1
-          fi
-          if [[ "$INPUT_EVAL" == true ]]; then
-            [[ "$modus" == trocken ]] || { echo "::error::eval nur im Modus trocken"; exit 1; }
-            # vor der Einrichtung ablehnen statt erst in der CLI (Arch-Review S2, m5)
-            [[ -z "$INPUT_REGION" ]] || { echo "::error::eval läuft immer für Nürnberg und Fürth, ohne region"; exit 1; }
-            # Ein Eval läuft neben dem Nachtlauf (eigene concurrency-Gruppe) und darf dessen Fenster 01:30–04:30 UTC
-            # nicht schneiden, von Start bis Start + Timeout (Plan 0050, E6), dazu 20 Min. für Warteschlange und
-            # Einrichtung vor dem Job entdecken. JETZT_UTC nur für den Test.
+          case "$modus" in trocken|live) ;; *) fehler "unbekannter Modus: $modus" ;; esac
+          [[ "$modus" != live || "$REF" == refs/heads/main ]] || fehler "Modus live nur auf main ($REF)"
+          lauf="${INPUT_LAUF:-entdecken}"
+          case "$lauf" in
+            entdecken) budget="$BUDGET_ENTDECKEN" ;;
+            pflege) budget="$BUDGET_PFLEGE" ;;
+            *) fehler "unbekannter Lauf: $lauf" ;;
+          esac
+          timeout=$((budget + 90))
+          # Ein Eval (eigene concurrency-Gruppe) und eine Pflege (Gruppe daten, sie schöbe den Nachtlauf) dürfen das
+          # Fenster des Nachtlaufs 01:30–04:30 UTC nicht schneiden, von Start bis Start + Timeout (Plan 0050, E6), dazu
+          # 20 Min. für Warteschlange und Einrichtung vor dem Job entdecken. JETZT_UTC nur für den Test.
+          sperre() {
+            local jetzt start ende fenster
             jetzt="${JETZT_UTC:-$(date -u +%H:%M)}"
             start=$((10#${jetzt%:*} * 60 + 10#${jetzt#*:}))
-            ende=$((start + TIMEOUT_MIN + 20))
+            ende=$((start + timeout + 20))
             for fenster in 90 1530; do
               if (( start < fenster + 180 && ende > fenster )); then
-                echo "::error::Eval um $jetzt UTC schnitte den Nachtlauf (01:30–04:30 UTC, Job bis $TIMEOUT_MIN Min.)"
-                exit 1
+                fehler "$1 um $jetzt UTC schnitte den Nachtlauf (01:30–04:30 UTC, Job bis $timeout Min.)"
               fi
             done
-          elif [[ -n "$INPUT_MODEL$INPUT_EFFORT" ]]; then
-            echo "::error::model und effort nur mit eval"; exit 1
+          }
+          if [[ "$lauf" == pflege ]]; then
+            # bis Plan 0049, S2 Teil B nur trocken; Suche, Region und Modell gehören zum Entdecken
+            [[ "$modus" == trocken ]] || fehler "pflege nur im Modus trocken (live kommt mit Plan 0049, S2)"
+            [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
+            [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
+              || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz vgn)"
+            [[ -z "$INPUT_ONLY" || -z "$INPUT_STICHPROBE" ]] || fehler "stichprobe oder only, nicht beides"
+            re_only='^[a-z0-9-]+(,[a-z0-9-]+)*$'
+            [[ -z "$INPUT_ONLY" || "$INPUT_ONLY" =~ $re_only ]] || fehler "only: Komma-Liste von Anbieter-IDs erwartet"
+            re_seed='^[0-9]+$'
+            [[ -z "$INPUT_STICHPROBE" || "$INPUT_STICHPROBE" =~ $re_seed ]] || fehler "stichprobe: Ziffern erwartet"
+            sperre Pflege
+          else
+            [[ -z "$INPUT_ONLY$INPUT_STICHPROBE" ]] || fehler "only und stichprobe nur mit lauf=pflege"
+            if [[ "$INPUT_EVAL" == true ]]; then
+              [[ "$modus" == trocken ]] || fehler "eval nur im Modus trocken"
+              # vor der Einrichtung ablehnen statt erst in der CLI (Arch-Review S2, m5)
+              [[ -z "$INPUT_REGION" ]] || fehler "eval läuft immer für Nürnberg und Fürth, ohne region"
+              sperre Eval
+            elif [[ -n "$INPUT_MODEL$INPUT_EFFORT" ]]; then
+              fehler "model und effort nur mit eval"
+            fi
           fi
-          echo "modus=$modus" >> "$GITHUB_OUTPUT"
-          echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+          { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; } >> "$GITHUB_OUTPUT"
+          echo "Modus: **$modus**, Lauf: **$lauf** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Lauf mit Modell, nur Leserecht ─────────────────────────────────────────────────────────────────────────────
+  # Job-ID bleibt `entdecken`, auch für die Pflege: `veroeffentlichen` und `ampel` lesen seine Ausgaben
   entdecken:
-    name: Entdecken (${{ needs.modus.outputs.modus }})
+    name: ${{ needs.modus.outputs.lauf == 'pflege' && 'Pflege' || 'Entdecken' }} (${{ needs.modus.outputs.modus }})
     needs: modus
     runs-on: ubuntu-latest
-    # Zeitbudget 240 Min. (DISCOVER_BUDGET_MIN) plus Ertragsbeweis, Abschluss und Einrichtung; GitHub erlaubt 6 h
-    # (Plan 0050, E8). Ab S6 aus `timeout` (Plan 0049, E5).
-    timeout-minutes: 330
+    # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
+    # Plan 0050, E8), 210 für die Pflege (Plan 0049, E5)
+    timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}
     outputs:
-      ampel: ${{ steps.discover.outputs.ampel }}
-      run_dir: ${{ steps.discover.outputs.run_dir }}
+      ampel: ${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}
+      run_dir: ${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}
       commits: ${{ steps.bundle.outputs.commits }}
     steps:
       - uses: actions/checkout@v4
@@ -159,6 +208,7 @@ jobs:
       # Lauf-Cache des Geocoders über Läufe (Plan 0050, E5): Nominatim verlangt Caching; neuester Eintrag mit dem
       # Präfix (Schlüssel je Lauf eindeutig), GitHub verwirft ihn nach 7 Tagen ohne Zugriff
       - name: Geocoder-Cache laden
+        if: needs.modus.outputs.lauf == 'entdecken'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/zwergenplan/geocode-v3.json
@@ -166,6 +216,7 @@ jobs:
           restore-keys: geocode-
       - name: Entdecken
         id: discover
+        if: needs.modus.outputs.lauf == 'entdecken'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           MODUS: ${{ needs.modus.outputs.modus }}
@@ -198,11 +249,30 @@ jobs:
           [[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")
           pnpm pipeline discover "${args[@]}"
       - name: Geocoder-Cache sichern
-        if: always()
+        if: always() && needs.modus.outputs.lauf == 'entdecken'
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/zwergenplan/geocode-v3.json
           key: geocode-${{ github.run_id }}
+      # Pflege bekannter Anbieter (Plan 0049, E5), bis S2 Teil B nur trocken; Bremsen und Zeitbudget aus lib/cost.ts
+      # (PFLEGE_BRAKES, PFLEGE_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
+      - name: Pflege
+        id: pflege
+        if: needs.modus.outputs.lauf == 'pflege'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ONLY: ${{ steps.stichprobe.outputs.only || inputs.only }}
+          KATALOG: ${{ steps.stichprobe.outputs.katalog }}
+          # Modell wie nightly.yml (Plan 0049, M2): Ziel 2 misst, was live entstünde; überschreibt Opus von oben
+          LLM_MODEL_EXTRACT: haiku
+          LLM_MODEL_FALLBACK: haiku
+          LLM_EFFORT_EXTRACT: high
+        run: |
+          # Eingaben nur als Umgebung und gequotet; die IDs prüft die CLI gegen den Katalog
+          args=(--dry-run --netz vgn)
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")
+          pnpm pipeline pflege "${args[@]}"
       - name: Commits sichern (live)
         id: bundle
         if: needs.modus.outputs.modus == 'live'
@@ -216,7 +286,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           # Bericht, Antworten der Modelle, kosten.jsonl, im Trockenlauf Katalog, Zustand und Rohdaten
-          name: entdecken-${{ github.run_id }}
+          name: ${{ needs.modus.outputs.lauf }}-${{ github.run_id }}
           path: runs/
           retention-days: 14
       - name: Commits für veroeffentlichen
@@ -257,7 +327,7 @@ jobs:
           path: .
       - uses: actions/download-artifact@v4
         with:
-          name: entdecken-${{ github.run_id }}
+          name: ${{ needs.modus.outputs.lauf }}-${{ github.run_id }}
           path: runs/
       # Commits des Laufs auf main legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
       # prüfen, mit dem Code dieses Commits: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des
@@ -307,7 +377,7 @@ jobs:
           FILE: ${{ steps.publish.outputs.issue_file }}
         run: gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$FILE"
 
-  # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget, Fehler im Lauf oder beim Push ──────────────────────────────────
+  # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────────────
   ampel:
     name: Ampel
     needs: [modus, entdecken, veroeffentlichen]
