@@ -106,3 +106,21 @@ export function placeKey(address: string, venueName?: string): string {
   const name = venueName?.replace(/\s+/g, " ").trim();
   return name ? `${normalizeAddress(address).text} | ${name}` : normalizeAddress(address).text;
 }
+
+const HOUSE = /^(.*\S)\s+(\d+)\s*[a-zA-Z]?(?:\s*[-–/]\s*(\d+)\s*[a-zA-Z]?)?$/;
+
+/**
+ * Dieselbe Adresse: gleiche Straße, sich überschneidende Hausnummern („134/136“ enthält 134) und gleiche PLZ bzw.
+ * Stadt, wo beide sie nennen. Ohne Hausnummer nie. Für Ziel 4 im Eval: Geocoder und Katalog liegen für eine Adresse
+ * bis 161 m auseinander (Eval S3, B-1).
+ */
+export function sameStreetAddress(a: string, b: string): boolean {
+  const [x, y] = [normalizeAddress(a), normalizeAddress(b)];
+  const [hx, hy] = [HOUSE.exec(x.street ?? ""), HOUSE.exec(y.street ?? "")];
+  if (!hx || !hy || hx[1]?.toLowerCase() !== hy[1]?.toLowerCase()) return false;
+  const range = (h: RegExpExecArray) => [Number(h[2]), Math.max(Number(h[2]), Number(h[3] ?? h[2]))] as const;
+  const [[lx, ux], [ly, uy]] = [range(hx), range(hy)];
+  const differs = (p?: string, q?: string) => p !== undefined && q !== undefined && p.toLowerCase() !== q.toLowerCase();
+  const place = x.postcode && y.postcode ? x.postcode === y.postcode : !differs(x.city, y.city);
+  return lx <= uy && ly <= ux && place;
+}

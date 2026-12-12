@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeAddress } from "./address.ts";
+import { normalizeAddress, sameStreetAddress } from "./address.ts";
 
 describe("normalizeAddress", () => {
   it("entfernt Kommentare in Klammern und nennt Straße, PLZ und Ort", () => {
@@ -100,5 +100,33 @@ describe("normalizeAddress", () => {
     expect(normalizeAddress("Turnhalle Vordere Sterngasse 1, Nürnberg").streetCore).toBe("Vordere Sterngasse 1");
     expect(normalizeAddress("Pfarrsaal An der Alten Allee 4, Fürth").streetCore).toBe("An der Alten Allee 4");
     expect(normalizeAddress("Gemeindehaus Am Ring 3, Fürth").streetCore).toBe("Am Ring 3");
+  });
+});
+
+describe("sameStreetAddress", () => {
+  it("gleiche Straße mit überlappender Hausnummer, PLZ bzw. Ort gleich (Eval S3, B-1: musikfuechse Poppenreuth)", () => {
+    // Katalog und Geocoder des Laufs liegen 161 m auseinander
+    expect(sameStreetAddress("Poppenreuther Str. 134/136, 90765 Fürth", "Poppenreuther Straße 134, 90765 Fürth")).toBe(
+      true,
+    );
+    expect(sameStreetAddress("Hirschenstr. 27/29, 90762 Fürth", "Hirschenstraße 27/29, 90762 Fürth")).toBe(true);
+    expect(sameStreetAddress("Coubertinstraße 9-11, Fürth", "Coubertinstraße 10, 90768 Fürth")).toBe(true);
+    expect(
+      sameStreetAddress(
+        "Mutherstudio, Kraftshofer Hauptstraße 181, 90427 Nürnberg (Zugang Am Kressenstein)",
+        "Kraftshofer Hauptstraße 181, 90427 Nürnberg",
+      ),
+    ).toBe(true);
+  });
+
+  it("andere Straße, andere Hausnummer, andere PLZ oder ohne Hausnummer: nicht gleich", () => {
+    // post-sv: Hallenbad Ebensee und Theodor-Billroth-Schule liegen 236 m auseinander, sind aber zwei Orte
+    expect(sameStreetAddress("Ziegenstraße 110, 90482 Nürnberg", "Billrothstraße 16, Nürnberg")).toBe(false);
+    expect(sameStreetAddress("Poppenreuther Straße 140, 90765 Fürth", "Poppenreuther Straße 134, 90765 Fürth")).toBe(
+      false,
+    );
+    expect(sameStreetAddress("Hauptstraße 1, 90513 Zirndorf", "Hauptstraße 1, 90547 Stein")).toBe(false);
+    expect(sameStreetAddress("Hauptstraße 1, Zirndorf", "Hauptstraße 1, Stein")).toBe(false);
+    expect(sameStreetAddress("Kirchenplatz, 90762 Fürth", "Kirchenplatz, 90762 Fürth")).toBe(false);
   });
 });

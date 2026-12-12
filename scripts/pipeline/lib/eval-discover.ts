@@ -7,6 +7,7 @@ import { z } from "zod";
 import { haversineMeters } from "../../../src/domain/geo.ts";
 import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
 import { addDays, fromBerlinLocal } from "../../../src/domain/time.ts";
+import { sameStreetAddress } from "./address.ts";
 
 /** Trägerarten (Plan 0045, E7); kein Katalogfeld, von Hand je Anbieter zugeordnet */
 const TRAEGER_ARTEN = [
@@ -130,7 +131,11 @@ export interface EvalOutcome {
   ziel4?: false;
 }
 
-/** Ziel 4: Termine im Fenster heute bis +8 Wochen, Ort ≤ 100 m */
+/**
+ * Ziel 4: Termine im Fenster heute bis +8 Wochen, Ort ≤ 100 m oder gleiche Adresse. Ein größerer Radius reichte für
+ * musikfuechse (161 m bei gleicher Adresse), ordnete aber bei post-sv Hallenbad Ebensee und Billroth-Schule (236 m)
+ * einander zu (Eval S3, B-1)
+ */
 const YIELD_WEEKS = 8;
 const YIELD_RADIUS_M = 100;
 
@@ -148,6 +153,8 @@ export interface Termin {
   start: string;
   lat: number;
   lon: number;
+  /** Adresse des Orts laut Eintrag */
+  adresse?: string;
 }
 
 /** Termine eines Anbieters für 0–3 Jahre mit der Lage ihres Orts (wie `proveYield`: ohne Alter zählt) */
@@ -159,19 +166,24 @@ export function termineOf(
     age?: { minMonths: number } | undefined;
   }>,
   providerId: string,
-  entry: { venues: ReadonlyArray<{ id: string; geo: { lat: number; lon: number } }> },
+  entry: { venues: ReadonlyArray<{ id: string; address?: string; geo: { lat: number; lon: number } }> },
 ): Termin[] {
   return offers
     .filter((o) => o.providerId === providerId && forUnderThree(o))
     .flatMap((o) => {
-      const geo = entry.venues.find((v) => v.id === o.venueId)?.geo;
-      return geo ? o.sessions.map((s) => ({ start: s.start, lat: geo.lat, lon: geo.lon })) : [];
+      const v = entry.venues.find((x) => x.id === o.venueId);
+      const adresse = v?.address === undefined ? {} : { adresse: v.address };
+      return v ? o.sessions.map((s) => ({ start: s.start, lat: v.geo.lat, lon: v.geo.lon, ...adresse })) : [];
     });
 }
 
+const samePlace = (f: Termin, r: Termin): boolean =>
+  haversineMeters(f, r) <= YIELD_RADIUS_M ||
+  (f.adresse !== undefined && r.adresse !== undefined && sameStreetAddress(f.adresse, r.adresse));
+
 /**
  * Ziel 4: Termine der Referenz im Fenster `[from, to)`, je einer 1:1 einem gefundenen mit gleichem Beginn und Ort
- * ≤ 100 m zugeordnet. `treffer / referenz` ist so nie über 100 %.
+ * (`samePlace`) zugeordnet. `treffer / referenz` ist so nie über 100 %.
  */
 export function matchTermine(
   found: readonly Termin[],
@@ -184,9 +196,7 @@ export function matchTermine(
   const used = new Set<number>();
   let treffer = 0;
   for (const r of refs) {
-    const i = found.findIndex(
-      (f, j) => !used.has(j) && Date.parse(f.start) === Date.parse(r.start) && haversineMeters(f, r) <= YIELD_RADIUS_M,
-    );
+    const i = found.findIndex((f, j) => !used.has(j) && Date.parse(f.start) === Date.parse(r.start) && samePlace(f, r));
     if (i >= 0) {
       used.add(i);
       treffer++;

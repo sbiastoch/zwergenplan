@@ -112,11 +112,29 @@ describe("Auswertung des Entdecken-Evals (Plan 0050, E6)", () => {
     expect(matchTermine([], [], window)).toEqual({ treffer: 0, referenz: 0 });
   });
 
+  it("matchTermine: weiter als 100 m, aber gleiche Adresse trifft (Eval S3, B-1: musikfuechse Poppenreuth)", () => {
+    const start = "2026-12-15T15:00:00+01:00";
+    const ref = [
+      { start, lat: 49.48188, lon: 11.014656, adresse: "Poppenreuther Straße 134, 90765 Fürth" },
+      // post-sv: Theodor-Billroth-Schule
+      { start, lat: 49.464168, lon: 11.14028, adresse: "Billrothstraße 16, Nürnberg" },
+    ];
+    const found = [
+      // 161 m daneben, gleiche Adresse
+      { start, lat: 49.4824785, lon: 11.0126325, adresse: "Poppenreuther Str. 134/136, 90765 Fürth" },
+      // Hallenbad Ebensee, 236 m daneben: anderer Ort, trifft nicht
+      { start, lat: 49.4662689, lon: 11.1407473, adresse: "Ziegenstraße 110, 90482 Nürnberg" },
+    ];
+    expect(matchTermine(found, ref, window)).toEqual({ treffer: 1, referenz: 2 });
+    // ohne Adresse zählt nur der Abstand
+    expect(matchTermine([at(start, 49.4824785, 11.0126325)], [at(start, 49.48188, 11.014656)], window).treffer).toBe(0);
+  });
+
   it("termineOf: Termine eines Anbieters mit Lage des Orts, nur 0–3 Jahre", () => {
     const entry = {
       venues: [
         { id: "saal", geo: { lat: 49.45, lon: 11.07 } },
-        { id: "halle", geo: { lat: 49.46, lon: 11.08 } },
+        { id: "halle", address: "Hallenweg 1, Nürnberg", geo: { lat: 49.46, lon: 11.08 } },
       ],
     };
     const offer = (venueId: string, starts: string[], minMonths?: number) => ({
@@ -136,7 +154,10 @@ describe("Auswertung des Entdecken-Evals (Plan 0050, E6)", () => {
         "p",
         entry,
       ),
-    ).toEqual([at("2026-11-02T10:00:00+01:00"), at("2026-11-03T10:00:00+01:00", 49.46, 11.08)]);
+    ).toEqual([
+      at("2026-11-02T10:00:00+01:00"),
+      { ...at("2026-11-03T10:00:00+01:00", 49.46, 11.08), adresse: "Hallenweg 1, Nürnberg" },
+    ]);
   });
 
   it("kennzahlen: Stufen kumulativ, alt und neu getrennt, Ertrag gemittelt ohne Referenz 0 und ohne Ziel 4", () => {
