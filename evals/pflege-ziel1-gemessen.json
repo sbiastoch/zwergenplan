@@ -134,6 +134,46 @@
       "neu": false,
       "erkennbar": true,
       "wiedergefunden": false
+    },
+    {
+      "anbieter": "brk-familienzentrum",
+      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html",
+      "lauf": "48975024807",
+      "seed": 51,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": false,
+      "wiedergefundenMitB": false
+    },
+    {
+      "anbieter": "famalie-fuerth-familienzentrum",
+      "url": "https://www.bindungsorientierte-familienbegleitung.de/eltern-kind-treff",
+      "lauf": "48975024807",
+      "seed": 51,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": false,
+      "wiedergefundenMitB": false
+    },
+    {
+      "anbieter": "post-sv-nuernberg",
+      "url": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
+      "lauf": "48975024807",
+      "seed": 51,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": true,
+      "wiedergefundenMitB": true
+    },
+    {
+      "anbieter": "zoff-harmonie",
+      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/eltern-kind-gruppen",
+      "lauf": "48975024807",
+      "seed": 51,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": true,
+      "wiedergefundenMitB": true
     }
   ],
   "abgestimmt": [

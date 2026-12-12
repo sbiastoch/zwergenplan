@@ -71,6 +71,7 @@ Plan 0049, S1, E6: Katalogkopie, 10 Anbieter, je eine erreichbare, nicht abgedec
 | 2026-12-12 | 48957364636 | 50 | d81147b | 3/10 | 5 | – | 291 (+ 79) | 23 Min. |
 | 2026-12-12 | 48968874396 | 49 | 8d0aac3 | 8/8 (2 nicht erkennbar); mit (b) 8/8 | 8 | – | 276 (+ 85) | 27 Min. |
 | 2026-12-12 | 48971781389 | 50 | 3a78d87 | 6/8 (2 nicht erkennbar); mit (b) 7/8 | 8 | – | 290 (+ 79) | 30 Min. |
+| 2026-12-12 | 48975024807 | 51 | dbce604 | 4/8 (2 nicht erkennbar); mit (b) 4/8 | 9 | – | 276 (+ 70) | 31 Min. |
 
 Jeder Anbieter brauchte in jedem Lauf alle 20 Abrufe. Kosten 0,03–0,13 $ je Lauf (Schätzung zum API-Gegenwert). Fehlschläge: Budget 3, Haiku ohne Angebot 2, Signal 2 (Plan 0049, „S1, Teil 2“). Die Läufe A (5/10) und B (4/10) liegen zwischen den Korrekturen.
 
