@@ -1,10 +1,11 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { DISCOVER_BUDGET_MIN, PFLEGE_BUDGET_MIN } from "../pipeline/lib/cost.ts";
+import { type TempRepo, tempRepo } from "./temp-repo.ts";
 
 interface Step {
   name?: string;
@@ -90,9 +91,69 @@ const outputOf = (env: Record<string, string>, name: string) =>
     .find((l) => l.startsWith(`${name}=`))
     ?.slice(name.length + 1);
 
+/** Skript eines Schritts mit einem `pnpm`, das nur seine Argumente ausgibt; Rückgabe: die Argumente */
+const runWithFakePnpm = (script: string, env: Record<string, string>) => {
+  const bin = join(tmp, "bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "pnpm"), '#!/bin/sh\necho "$@"\n');
+  chmodSync(join(bin, "pnpm"), 0o755);
+  const r = spawnSync("bash", ["-e", "-c", script], {
+    env: { PATH: `${bin}:${process.env["PATH"] ?? ""}`, ...env },
+    encoding: "utf8",
+  });
+  return r.stdout.trim();
+};
+
+const repos: TempRepo[] = [];
+afterAll(() => {
+  for (const r of repos.splice(0)) r.remove();
+});
+
+/**
+ * Repo wie im Runner: Commit des Auslösens (GITHUB_SHA), `origin/main` als Ref; `then` legt Commits auf main.
+ * Skripte laufen darin mit bash ohne geerbte GIT_* und ohne globale git-Konfiguration.
+ */
+function runnerRepo() {
+  const repo = tempRepo("zp-discover-wf-repo-");
+  repos.push(repo);
+  const put = (path: string, text: string) => {
+    mkdirSync(join(repo.dir, path, ".."), { recursive: true });
+    writeFileSync(join(repo.dir, path), text);
+  };
+  put("data/providers.yaml", "- id: alt\n");
+  put("scripts/code.ts", "export {};\n");
+  repo.git("add", "-A");
+  repo.git("commit", "-qm", "start");
+  const sha = () => repo.git("rev-parse", "HEAD").trim();
+  const commit = (path: string, text: string) => {
+    put(path, text);
+    repo.git("add", "-A");
+    repo.git("commit", "-qm", `ändert ${path}`);
+    return sha();
+  };
+  const run = (script: string, env: Record<string, string>) => {
+    const out = join(repo.dir, "..", `${repo.dir.split("/").pop()}-out`);
+    writeFileSync(out, "");
+    const r = spawnSync("bash", ["-e", "-c", script], {
+      cwd: repo.dir,
+      env: {
+        PATH: process.env["PATH"] ?? "",
+        GIT_CONFIG_GLOBAL: "/dev/null",
+        GIT_CONFIG_NOSYSTEM: "1",
+        GITHUB_OUTPUT: out,
+        GITHUB_STEP_SUMMARY: join(tmp, "summary"),
+        ...env,
+      },
+      encoding: "utf8",
+    });
+    return { status: r.status, stdout: r.stdout, output: readFileSync(out, "utf8") };
+  };
+  return { repo, sha, commit, run };
+}
+
 describe("discover.yml (Plan 0050, S1)", () => {
   it("kein Cron fürs Entdecken: der einzige Zeitplan ist die Pflege (bis Plan 0050, S6)", () => {
-    expect(workflow.on.schedule).toEqual([{ cron: "30 4 * * 3" }]);
+    expect(workflow.on.schedule).toEqual([{ cron: "10 5 * * 3" }]);
   });
 
   it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
@@ -312,9 +373,9 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
 });
 
 describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, S2, Teil C)", () => {
-  const weekly = { EVENT: "schedule", SCHEDULE: "30 4 * * 3", JETZT_UTC: "04:30", WOCHENTAG_UTC: "3" };
+  const weekly = { EVENT: "schedule", SCHEDULE: "10 5 * * 3", JETZT_UTC: "05:10", WOCHENTAG_UTC: "3" };
 
-  it("Cron mittwochs 04:30 → lauf=pflege, Modus aus PFLEGE_MODUS (leer = trocken), live nur auf main", () => {
+  it("Cron mittwochs 05:10 → lauf=pflege, Modus aus PFLEGE_MODUS (leer = trocken), live nur auf main", () => {
     expect(outputOf(weekly, "lauf")).toBe("pflege");
     expect(outputOf(weekly, "modus")).toBe("trocken");
     expect(outputOf(weekly, "timeout")).toBe("210");
@@ -324,6 +385,7 @@ describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, 
     // die Eingaben fehlen im Zeitplan: lauf kommt aus dem Cron, nicht aus inputs
     expect(outputOf({ ...weekly, INPUT_LAUF: "", INPUT_MODUS: "" }, "lauf")).toBe("pflege");
     expect(runModus({ ...weekly, SCHEDULE: "0 3 * * 1" }).status).toBe(1);
+    expect(runModus({ ...weekly, SCHEDULE: "30 4 * * 3" }).status).toBe(1);
   });
 
   it("PFLEGE_MODUS gilt nur für die Pflege; ENTDECKEN_MODUS liest keiner mehr", () => {
@@ -334,37 +396,46 @@ describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, 
     expect(outputOf({ INPUT_LAUF: "pflege", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
   });
 
-  it("Eval-Sperre mit dem Pflegefenster mittwochs 04:30 + 210 Min., 20 Min. Vorlauf", () => {
+  it("Eval-Sperre mit dem Pflegefenster mittwochs 05:10 + 210 Min., 20 Min. Vorlauf", () => {
     const evalAt = (tag: string, jetzt: string) =>
       runModus({ INPUT_EVAL: "true", WOCHENTAG_UTC: tag, JETZT_UTC: jetzt }).status;
     // Dienstag wie jeder Tag: 04:30 bis 19:40
     expect(evalAt("2", "04:30")).toBe(0);
     expect(evalAt("2", "19:40")).toBe(0);
-    // Mittwoch erst nach dem Pflegefenster (08:00)
+    // Mittwoch erst nach dem Pflegefenster (08:40)
     expect(evalAt("3", "04:30")).toBe(1);
-    expect(evalAt("3", "07:59")).toBe(1);
-    expect(evalAt("3", "08:00")).toBe(0);
+    expect(evalAt("3", "08:39")).toBe(1);
+    expect(evalAt("3", "08:40")).toBe(0);
     expect(runModus({ INPUT_EVAL: "true", WOCHENTAG_UTC: "3", JETZT_UTC: "05:00" }).stdout).toContain("Pflege (Mi");
+    // ein Eval, das vor dem Fenster endet: 04:30 am Dienstag endet um 10:20, am Mittwoch schnitte es die Pflege
+    expect(evalAt("3", "02:00")).toBe(1);
     // Sonntag 19:40 endet Montag 01:30: Umlauf der Woche
     expect(evalAt("7", "19:40")).toBe(0);
     expect(evalAt("7", "19:41")).toBe(1);
     // die Pflege selbst prüft nur das Fenster des Nachtlaufs, auch mittwochs
     expect(runModus({ INPUT_LAUF: "pflege", WOCHENTAG_UTC: "3", JETZT_UTC: "04:30" }).status).toBe(0);
+    expect(runModus({ ...weekly }).status).toBe(0);
   });
 
-  it("Budgetschritt vor der Übergabe, nur für die Pflege live mit Anhängen, eigenes Zeitlimit 30", () => {
+  it("Budgetschritt vor der Übergabe, für die Pflege mit Seiten in beiden Modi, trocken nur messend (M2)", () => {
     const at = (name: string) => steps.findIndex((s) => s.name === name);
     const budget = steps[at("Budget (katalog-budget)")];
     expect(at("Budget (katalog-budget)")).toBeGreaterThan(at("Pflege"));
     expect(at("Budget (katalog-budget)")).toBeLessThan(at("Commits sichern (live)"));
     expect(budget).toMatchObject({ id: "budget", "timeout-minutes": 30 });
     expect(budget?.if?.replace(/\s+/g, " ").trim()).toBe(
-      "needs.modus.outputs.lauf == 'pflege' && needs.modus.outputs.modus == 'live' && " +
-        "steps.pflege.outputs.angehaengt != '' && steps.pflege.outputs.angehaengt != '0'",
+      "needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe == '' && " +
+        "steps.pflege.outputs.seiten != '' && steps.pflege.outputs.seiten != '0'",
     );
-    expect(budget?.run).toBe('pnpm pipeline katalog-budget --lauf "$RUN_DIR"\n');
-    expect(budget?.env?.["RUN_DIR"]).toBe("${{ steps.pflege.outputs.run_dir }}");
-    expect(budget?.env?.["LEFTHOOK"]).toBe("0");
+    expect(budget?.env).toMatchObject({
+      RUN_DIR: "${{ steps.pflege.outputs.run_dir }}",
+      MODUS: "${{ needs.modus.outputs.modus }}",
+      BASIS: "${{ steps.stand.outputs.basis || github.sha }}",
+      LEFTHOOK: "0",
+    });
+    const args = (MODUS: string) => runWithFakePnpm(budget?.run ?? "exit 99", { MODUS, RUN_DIR: "/r", BASIS: "b" });
+    expect(args("trocken")).toBe("pipeline katalog-budget --lauf /r --basis b --nur-messen");
+    expect(args("live")).toBe("pipeline katalog-budget --lauf /r --basis b");
     expect(entdecken?.outputs?.["budget"]).toBe("${{ steps.budget.outputs.budget }}");
     // Job-Zeitlimit deckt den Budgetschritt: 210 = 120 Budget + 90 > 30
     expect(Number(outputOf({ INPUT_LAUF: "pflege" }, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
@@ -394,14 +465,102 @@ describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, 
     expect(ampel({ AMPEL: "rot" })).toBe(1);
   });
 
-  it("veroeffentlichen: Bundle nur mit Datenpfaden; die Pflege committet nur Katalog, Zustand und Kosten", () => {
-    const check = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find(
-      (s) => s.name === "Commits des Laufs prüfen und übernehmen",
+  it("veroeffentlichen: discover-publish mit dem Lauf, Issue aus seinen Ausgaben", () => {
+    const publish = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find(
+      (s) => s.name === "discover-publish (Push nach main)",
     );
-    expect(check?.run).toContain(
-      "grep -vE '^$|^data/providers\\.yaml$|^data/raw/[a-z0-9-]+\\.json$|^data/discover/[a-z0-9-]+\\.json$|^data/kosten\\.csv$'",
-    );
+    expect(publish?.env?.["LAUF"]).toBe("${{ needs.modus.outputs.lauf }}");
+    expect(publish?.run).toContain('pnpm pipeline discover-publish "$RUN_DIR" "$LAUF"');
     const issue = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find((s) => s.name === "Issue");
     expect(issue?.run).toBe('gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$FILE"');
+  });
+});
+
+describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2, M1, Minor 5)", () => {
+  const stand = steps.find((s) => s.name === "Stand des Laufs (live)");
+  const check = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find(
+    (s) => s.name === "Commits des Laufs prüfen und übernehmen",
+  );
+
+  it("Schritt direkt nach dem Checkout, nur live; Bundle und Ausgabe nehmen seine Basis", () => {
+    expect(steps.findIndex((s) => s.name === "Stand des Laufs (live)")).toBe(1);
+    expect(stand).toMatchObject({ id: "stand", if: "needs.modus.outputs.modus == 'live'" });
+    expect(entdecken?.outputs?.["basis"]).toBe("${{ steps.stand.outputs.basis }}");
+    const bundle = steps.find((s) => s.name === "Commits sichern (live)");
+    expect(bundle?.env?.["BASIS"]).toBe("${{ steps.stand.outputs.basis }}");
+    expect(bundle?.run).toContain('git bundle create entdecken.bundle HEAD "^$BASIS"');
+    expect(bundle?.run).not.toContain("GITHUB_SHA");
+    expect(check?.env).toMatchObject({
+      LAUF: "${{ needs.modus.outputs.lauf }}",
+      BASIS: "${{ needs.entdecken.outputs.basis }}",
+    });
+  });
+
+  it("main wie beim Auslösen: Basis ist der Commit; um Daten weiter: auf main; neuer Code: Abbruch", () => {
+    const r = runnerRepo();
+    const start = r.sha();
+    r.repo.git("update-ref", "refs/remotes/origin/main", start);
+    expect(r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start }).output).toBe(`basis=${start}\n`);
+    // ein Nachtlauf kam dazwischen
+    const nacht = r.commit("data/kosten.csv", "kopf\nnacht\n");
+    r.repo.git("checkout", "-q", "--detach", start);
+    r.repo.git("update-ref", "refs/remotes/origin/main", nacht);
+    const data = r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start });
+    expect(data).toMatchObject({ status: 0, output: `basis=${nacht}\n` });
+    expect(r.sha()).toBe(nacht);
+    // neuer Code auf main
+    r.repo.git("checkout", "-q", "--detach", start);
+    const code = r.commit("scripts/code.ts", "export const x = 1;\n");
+    r.repo.git("checkout", "-q", "--detach", start);
+    r.repo.git("update-ref", "refs/remotes/origin/main", code);
+    const red = r.run(stand?.run ?? "exit 99", { GITHUB_SHA: start });
+    expect(red.status).toBe(1);
+    expect(red.stdout).toContain("main hat seit dem Auslösen neuen Code, Lauf neu starten: scripts/code.ts");
+    expect(red.output).toBe("");
+  });
+
+  /** Bundle mit einem Commit auf `basis`, der `path` ändert; Prüfschritt mit LAUF und BASIS */
+  const checkBundle = (o: { lauf: string; path: string; basis?: (r: ReturnType<typeof runnerRepo>) => string }) => {
+    const r = runnerRepo();
+    const start = r.sha();
+    const basis = o.basis?.(r) ?? start;
+    r.repo.git("checkout", "-q", "--detach", basis);
+    r.repo.git("update-ref", "refs/remotes/origin/main", basis);
+    r.commit(o.path, "neu\n");
+    r.repo.git("bundle", "create", "-q", join(r.repo.dir, "entdecken.bundle"), "HEAD", `^${basis}`);
+    r.repo.git("checkout", "-q", "--detach", start);
+    const res = r.run(check?.run ?? "exit 99", { GITHUB_SHA: start, LAUF: o.lauf, BASIS: basis, MAX_COMMITS: "100" });
+    return { ...res, onMain: existsSync(join(r.repo.dir, o.path)) };
+  };
+
+  it("Pfade je Lauf: die Pflege nie data/raw, das Entdecken schon; fremder Code nie", () => {
+    expect(checkBundle({ lauf: "pflege", path: "data/providers.yaml" })).toMatchObject({ status: 0, onMain: true });
+    expect(checkBundle({ lauf: "entdecken", path: "data/raw/neu.json" })).toMatchObject({ status: 0, onMain: true });
+    const raw = checkBundle({ lauf: "pflege", path: "data/raw/neu.json" });
+    expect(raw).toMatchObject({ status: 1, onMain: false });
+    expect(raw.stdout).toContain("Bundle ändert fremde Pfade: data/raw/neu.json");
+    expect(checkBundle({ lauf: "entdecken", path: "scripts/boese.ts" }).status).toBe(1);
+    expect(checkBundle({ lauf: "anders", path: "data/providers.yaml" }).status).toBe(1);
+  });
+
+  it("Basis: auf main, nur um Daten weiter als das Auslösen, sonst kein Checkout", () => {
+    // um einen Nachtlauf weiter: geht
+    const data = checkBundle({
+      lauf: "pflege",
+      path: "data/providers.yaml",
+      basis: (r) => r.commit("data/kosten.csv", "n\n"),
+    });
+    expect(data).toMatchObject({ status: 0, onMain: true });
+    const code = checkBundle({
+      lauf: "pflege",
+      path: "data/providers.yaml",
+      basis: (r) => r.commit("scripts/x.ts", "x\n"),
+    });
+    expect(code.status).toBe(1);
+    expect(code.stdout).toContain("Basis mit fremdem Code: scripts/x.ts");
+    const kaputt = runnerRepo();
+    const res = kaputt.run(check?.run ?? "exit 99", { GITHUB_SHA: kaputt.sha(), LAUF: "pflege", BASIS: "main" });
+    expect(res.status).toBe(1);
+    expect(res.stdout).toContain("Basis des Laufs fehlt oder ist keine Commit-ID");
   });
 });

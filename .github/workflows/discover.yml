@@ -11,20 +11,25 @@
 #            Nur auf main.
 #
 # Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege
-# --netz vgn`, mit dem Modell des Nachtlaufs, mittwochs 04:30 UTC per Zeitplan, Modus aus der Repo-Variable
+# --netz vgn`, mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan, Modus aus der Repo-Variable
 # PFLEGE_MODUS (leer = trocken). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2,
 # G3 3 je Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die
-# Anhänge. Issue „Pflege <datum>: n Seiten angehängt“. `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit
-# einem Seed (Nachtrag 3, Schritt C, nur trocken).
+# Anhänge, im Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“. `only` begrenzt
+# die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur trocken).
+#
+# Ein live-Lauf arbeitet auf dem Stand von main beim Start des Jobs (Schritt „Stand des Laufs“), nicht auf dem beim
+# Auslösen: Ein wartender Lauf käme sonst nach einem Daten-Lauf mit veraltetem Stand an (Arch-Review S2, M1).
 #
 # Wie nightly.yml: Der Job mit dem Modell hat nur `contents: read`, das Token zum Pushen setzt nur der Push-Schritt
-# (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse, Zeitbudget, G2, Push gescheitert.
+# (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse, Zeitbudget, G1 rot, G2, Budget rot (auch nur
+# gemessen), main mit neuem Code seit dem Auslösen, Push gescheitert.
 name: Entdecken
 
 on:
   schedule:
-    # Pflege bekannter Anbieter für vgn (Plan 0049, E5, N2): mittwochs 04:30 UTC, nach dem Fenster des Nachtlaufs
-    - cron: "30 4 * * 3"
+    # Pflege bekannter Anbieter für vgn (Plan 0049, E5, N2): mittwochs 05:10 UTC, 40 Min. nach dem Fenster des
+    # Nachtlaufs (Puffer für einen verspäteten Nachtlauf, Arch-Review S2, M1); nicht zur vollen Stunde
+    - cron: "10 5 * * 3"
   workflow_dispatch:
     inputs:
       modus:
@@ -132,7 +137,7 @@ jobs:
           if [[ "$EVENT" == schedule ]]; then
             # je Cron ein Lauf; PFLEGE_MODUS gilt nur für die Pflege (Plan 0049, E5)
             case "$SCHEDULE" in
-              "30 4 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-trocken}" ;;
+              "10 5 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-trocken}" ;;
               *) fehler "unbekannter Zeitplan: $SCHEDULE" ;;
             esac
           else
@@ -150,7 +155,7 @@ jobs:
           # Ein Eval (eigene concurrency-Gruppe) und eine Pflege (Gruppe daten, sie schöbe den Nachtlauf) dürfen das
           # Fenster des Nachtlaufs 01:30–04:30 UTC nicht schneiden, von Start bis Start + Timeout (Plan 0050, E6), dazu
           # 20 Min. für Warteschlange und Einrichtung vor dem Job entdecken. Ein Eval auch nicht das Pflegefenster
-          # mittwochs 04:30–08:00 UTC (Plan 0049, E5: 210 Min.). In Minuten der Woche, Montag 00:00 = 0; die zweite
+          # mittwochs 05:10–08:40 UTC (Plan 0049, E5: 210 Min.). In Minuten der Woche, Montag 00:00 = 0; die zweite
           # Woche deckt den Umlauf. JETZT_UTC und WOCHENTAG_UTC (1 = Montag) nur für den Test.
           sperre() {
             local jetzt tag start ende f b l name
@@ -161,7 +166,7 @@ jobs:
             local fenster=()
             for d in 0 1 2 3 4 5 6 7; do fenster+=("$((d * 1440 + 90)):180:Nachtlauf (01:30–04:30 UTC)"); done
             if [[ "$1" == Eval ]]; then
-              for w in 0 7; do fenster+=("$(((w + 2) * 1440 + 270)):210:Pflege (Mi 04:30–08:00 UTC)"); done
+              for w in 0 7; do fenster+=("$(((w + 2) * 1440 + 310)):210:Pflege (Mi 05:10–08:40 UTC)"); done
             fi
             for f in "${fenster[@]}"; do
               b="${f%%:*}"; f="${f#*:}"; l="${f%%:*}"; name="${f#*:}"
@@ -214,6 +219,7 @@ jobs:
       ampel: ${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}
       run_dir: ${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}
       commits: ${{ steps.bundle.outputs.commits }}
+      basis: ${{ steps.stand.outputs.basis }}
       budget: ${{ steps.budget.outputs.budget }}
     steps:
       - uses: actions/checkout@v4
@@ -221,6 +227,25 @@ jobs:
           persist-credentials: false
           # ganze Historie: das git-Bundle der Commits setzt den Commit des Laufs voraus
           fetch-depth: 0
+      # Ein wartender Lauf (concurrency `daten`) hat den Stand beim Auslösen. Ist main seither um Daten-Commits weiter
+      # (Nachtlauf, Entdecken), arbeitet der Lauf auf main; sonst kollidierten Katalog und Zustand beim Push. Neuer
+      # Code auf main: geordnet abbrechen, bevor das Modell läuft, denn veroeffentlichen prüft mit dem Code des
+      # Auslösens (Arch-Review S2, M1). `basis` ist der Stand, auf dem die Commits des Laufs aufbauen.
+      - name: Stand des Laufs (live)
+        id: stand
+        if: needs.modus.outputs.modus == 'live'
+        run: |
+          main="$(git rev-parse origin/main)"
+          if [[ "$main" != "$GITHUB_SHA" ]]; then
+            git merge-base --is-ancestor "$GITHUB_SHA" "$main" \
+              || { echo "::error::main enthält den Commit des Laufs nicht mehr"; exit 1; }
+            fremd="$(git diff --name-only "$GITHUB_SHA" "$main" | grep -v '^data/' || true)"
+            [[ -z "$fremd" ]] || { echo "::error::main hat seit dem Auslösen neuen Code, Lauf neu starten: $fremd"; exit 1; }
+            git checkout -q --detach "$main"
+            echo "Stand: main ist seit dem Auslösen um Daten-Commits weiter, der Lauf arbeitet auf ${main:0:7}" \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "basis=$main" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -331,30 +356,38 @@ jobs:
           RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
         run: |
           pnpm pipeline pflege-ziel1 --stichprobe "$DIR" --lauf "$RUN_DIR"
-      # Größenbudget mit den Anhängen (Plan 0049, E3), vor der Übergabe: misst in eigenen Worktrees, verwirft bei Rot
-      # die Anhang-Commits und legt nur den Zustands-Commit neu an; endet grün mit budget=rot, ampel wird rot
+      # Größenbudget mit den Anhängen (Plan 0049, E3), vor der Übergabe: misst in eigenen Worktrees, verwirft live bei
+      # Rot die Anhang-Commits und legt nur den Zustands-Commit neu an; im Trockenlauf misst es dieselben Seiten nur
+      # (Arch-Review S2, M2), so läuft es vor dem ersten Live-Lauf echt. Endet grün mit budget=rot, ampel wird rot.
+      # Nicht mit stichprobe: Deren Seiten fehlen nur in der Katalogkopie.
       - name: Budget (katalog-budget)
         id: budget
         if: >-
-          needs.modus.outputs.lauf == 'pflege' && needs.modus.outputs.modus == 'live'
-          && steps.pflege.outputs.angehaengt != '' && steps.pflege.outputs.angehaengt != '0'
+          needs.modus.outputs.lauf == 'pflege' && inputs.stichprobe == ''
+          && steps.pflege.outputs.seiten != '' && steps.pflege.outputs.seiten != '0'
         timeout-minutes: 30
         env:
           RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
+          MODUS: ${{ needs.modus.outputs.modus }}
+          BASIS: ${{ steps.stand.outputs.basis || github.sha }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           LEFTHOOK: "0"
         run: |
-          pnpm pipeline katalog-budget --lauf "$RUN_DIR"
+          args=(--lauf "$RUN_DIR" --basis "$BASIS")
+          [[ "$MODUS" == trocken ]] && args+=(--nur-messen)
+          pnpm pipeline katalog-budget "${args[@]}"
       - name: Commits sichern (live)
         id: bundle
         if: needs.modus.outputs.modus == 'live'
+        env:
+          BASIS: ${{ steps.stand.outputs.basis }}
         run: |
-          n="$(git rev-list --count "$GITHUB_SHA"..HEAD)"
+          n="$(git rev-list --count "$BASIS"..HEAD)"
           echo "commits=$n" >> "$GITHUB_OUTPUT"
-          if (( n > 0 )); then git bundle create entdecken.bundle HEAD "^$GITHUB_SHA"; fi
+          if (( n > 0 )); then git bundle create entdecken.bundle HEAD "^$BASIS"; fi
           echo "Commits des Laufs: $n" >> "$GITHUB_STEP_SUMMARY"
       - name: Laufverzeichnis sichern
         if: ${{ !cancelled() }}
@@ -405,27 +438,41 @@ jobs:
           name: ${{ needs.modus.outputs.lauf }}-${{ github.run_id }}
           path: runs/
       # Commits des Laufs auf main legen; `discover-publish` holt fremde Commits per `pull --rebase` nach. Vorher
-      # prüfen, mit dem Code dieses Commits: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des
-      # Entdeckens ändern, linear und höchstens so viele Commits wie G3 zulässt (sonst liefe fremder Code hier mit
-      # Schreib-Token; Arch-Review S4, B1).
+      # prüfen, mit dem Code dieses Commits: Das Bundle kommt aus dem Job mit dem Modell und darf nur Daten des Laufs
+      # ändern (die Pflege nie data/raw), linear und höchstens so viele Commits wie G3 zulässt (sonst liefe fremder
+      # Code hier mit Schreib-Token; Arch-Review S4, B1). Die Basis kommt aus demselben Job: Sie muss auf main liegen
+      # und sich vom Commit des Auslösens nur in data/ unterscheiden (Arch-Review S2, M1).
       - name: Commits des Laufs prüfen und übernehmen
         env:
           MAX_COMMITS: "100"
+          LAUF: ${{ needs.modus.outputs.lauf }}
+          BASIS: ${{ needs.entdecken.outputs.basis }}
         run: |
+          fehler() { echo "::error::$1"; exit 1; }
+          [[ "$BASIS" =~ ^[0-9a-f]{40}$ ]] || fehler "Basis des Laufs fehlt oder ist keine Commit-ID"
+          git merge-base --is-ancestor "$GITHUB_SHA" "$BASIS" || fehler "Basis baut nicht auf dem Auslösen auf"
+          git merge-base --is-ancestor "$BASIS" origin/main || fehler "Basis liegt nicht auf main"
+          fremd="$(git diff --name-only "$GITHUB_SHA" "$BASIS" | grep -v '^data/' || true)"
+          [[ -z "$fremd" ]] || fehler "Basis mit fremdem Code: $fremd"
           git fetch -q ./entdecken.bundle HEAD
           rm entdecken.bundle
-          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD || { echo "::error::Bundle baut nicht auf dem Lauf auf"; exit 1; }
-          [[ -z "$(git rev-list --merges "$GITHUB_SHA"..FETCH_HEAD)" ]] || { echo "::error::Merge-Commit im Bundle"; exit 1; }
-          n="$(git rev-list --count "$GITHUB_SHA"..FETCH_HEAD)"
-          (( n <= MAX_COMMITS )) || { echo "::error::$n Commits im Bundle"; exit 1; }
-          bad="$(git log --name-only --format= "$GITHUB_SHA"..FETCH_HEAD | sort -u \
-            | grep -vE '^$|^data/providers\.yaml$|^data/raw/[a-z0-9-]+\.json$|^data/discover/[a-z0-9-]+\.json$|^data/kosten\.csv$' || true)"
-          [[ -z "$bad" ]] || { echo "::error::Bundle ändert fremde Pfade: $bad"; exit 1; }
+          git merge-base --is-ancestor "$BASIS" FETCH_HEAD || fehler "Bundle baut nicht auf dem Lauf auf"
+          [[ -z "$(git rev-list --merges "$BASIS"..FETCH_HEAD)" ]] || fehler "Merge-Commit im Bundle"
+          n="$(git rev-list --count "$BASIS"..FETCH_HEAD)"
+          (( n <= MAX_COMMITS )) || fehler "$n Commits im Bundle"
+          case "$LAUF" in
+            pflege) erlaubt='^$|^data/providers\.yaml$|^data/discover/[a-z0-9-]+\.json$|^data/kosten\.csv$' ;;
+            entdecken) erlaubt='^$|^data/providers\.yaml$|^data/raw/[a-z0-9-]+\.json$|^data/discover/[a-z0-9-]+\.json$|^data/kosten\.csv$' ;;
+            *) fehler "unbekannter Lauf: $LAUF" ;;
+          esac
+          bad="$(git log --name-only --format= "$BASIS"..FETCH_HEAD | sort -u | grep -vE "$erlaubt" || true)"
+          [[ -z "$bad" ]] || fehler "Bundle ändert fremde Pfade: $bad"
           git checkout -q -B main FETCH_HEAD
       - name: discover-publish (Push nach main)
         id: publish
         env:
           RUN_DIR: ${{ needs.entdecken.outputs.run_dir }}
+          LAUF: ${{ needs.modus.outputs.lauf }}
           TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
@@ -438,7 +485,7 @@ jobs:
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          pnpm pipeline discover-publish "$RUN_DIR"
+          pnpm pipeline discover-publish "$RUN_DIR" "$LAUF"
       - name: CI auf main starten
         if: steps.publish.outputs.pushed == 'true'
         env:
