@@ -67,6 +67,171 @@
     "https://www.pfarrei-johannes-der-taeufer.de/termine/calendar/08/19/event/tx_cal_phpicalendar/krabbelgruppe-altenfurt-48/": {
       "urteil": "passend",
       "datum": "2026-10-29"
+    },
+    "https://st-johannes-oberasbach.de/2026/09/21/krabbelnest-st-johannes/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Krabbelnest 0–2 J., Oberasbach (Landkreis Fürth)"
+    },
+    "http://www.lorenz-oberasbach.de/miniclub": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Eltern-Kind-Treff 3 Mon.–2 J.; Ort St. Stephanus fehlt (Geocoder)"
+    },
+    "https://www.familienzentrum-zirndorf.de/": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://www.familienzentrum-zirndorf.de/krabbelgruppen": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://sofa-stein.de/index.html": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "wie die PEKiP-URL; Adresse im Eintrag nur „Stein“"
+    },
+    "https://bibertbad.de/babyschwimmen/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Babyschwimmen ab 4. Monat im Bad, Kursleitung Michaela Heckel"
+    },
+    "https://asv-veitsbronn-siegelsdorf.de/sportangebot/turnen/trainingsgruppen-turnen": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Alter auf der Seite nicht genannt"
+    },
+    "https://asvfuerth.de/index.php/eltern-kind-turnen/": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://www.tsv-stein-1875.de/sportarten/turnabteilung/eltern-kind-turnen/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "ab ca. 2 J., derzeit ausgebucht"
+    },
+    "https://www.tsv-stein-1875.de/sportarten/eltern-kind-turnen/": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://musikschule.zirndorf.de/unsere-angebote/unterrichtsangebote": {
+      "urteil": "passend",
+      "datum": "2026-12-12"
+    },
+    "https://www.vhs-sl-fuerth.de/kurssuche/kurs/Eltern-Kind-Turnen-I/26-7959": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Kursseite kurzlebig (in Lauf 2 HTTP 404)"
+    },
+    "https://www.sankt-paul.de/aktive-kirche-unsere-gruppen/kinder-jugend": {
+      "urteil": "passend",
+      "datum": "2026-12-12"
+    },
+    "https://www.ebw-fuerth.de/veranstaltungen-mitgliedseinrichtungen/fuerth-christuskirche": {
+      "urteil": "falsch",
+      "datum": "2026-12-12",
+      "notiz": "Dachverband: die Eltern-Kind-Gruppen leiten die Mitgliedsgemeinden; der Eintrag legt 12 Gruppen aus Fürth, Oberasbach, Stein, Zirndorf und Cadolzburg auf einen Ort (Stadeln) und doppelt St. Paul und St. Lorenz"
+    },
+    "https://www.pvnsws.de/bildung/trauergruppe/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Eltern-Kind-Gruppe St. Walburga Eibach; Termine in Stein landen am Ort Eibach, bei Aufnahme hint ergänzen"
+    },
+    "https://www.frankenracker.de/babymassage": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Waldspielgruppe am Mutherstudio (Ort Schiestlstraße wie mutherstudio, Seite waldspielracker): Gastanbieter, Doppelung mit mutherstudio prüfen"
+    },
+    "http://sibeliusbad.de/wg/bschw.php": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://www.kadiwo-evangelisch.de/angebote/gruppen-und-kreise/krabbelgruppen": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Krabbelgruppe Katzwang; Dietersdorf und Wolkersdorf gehören zu Schwabach und landen am Ort Katzwang, bei Aufnahme hint ergänzen"
+    },
+    "https://tsvburgfarrnbach.com/abteilungen/turnen/kinderturnen/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "1–4 J., Aufnahmestopp"
+    },
+    "https://www.tsv-wachendorf.de/gymnastik-fitness": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Cadolzburg-Wachendorf, 1½–3 J."
+    },
+    "https://www.tsv-cadolzburg.de/allgemein/eltern-kind-turnen/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Alter und Halle auf der Seite nicht genannt"
+    },
+    "https://tanzenmitbaby-fuerth.de/tanzen-sport-mit-baby/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "wie /preise-kurse/; Gastanbieterin bei Famalië und Bella & Familie"
+    },
+    "https://www.vhs-veitsbronn.de/kurse/junge-vhs/kurs/Babymassage-Beruehrung-mit-Respekt/262-7301-V": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Kurse in Seukendorf (Landkreis Fürth)"
+    },
+    "https://www.cvjm-zirndorf.de/gruppen/": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://www.kornburg.com/veranstaltungen-0": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Krabbelzwerge 0–30 Mon., Kornburg (Stadt Nürnberg)"
+    },
+    "https://st-matthaeus-n.de/": { "urteil": "passend", "datum": "2026-12-12" },
+    "https://home.tsv-katzwang.de/pages/abteilungen/turnen.php": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "2–4 J., Zeiten im Trainingsplan-PDF"
+    },
+    "https://christkoenig-fuerth.de/menu-2-christkoenig-fierth/06-gruppen-und-kreise-christkoenig/krabbelgruppe": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "wie sbfuerthwest.kirche-bamberg.de/…/krabbelgruppe (anderer Host): zwei Krabbelgruppen bis 12 bzw. 12–36 Mon., Friedrich-Ebert-Str. 5, Fürth"
+    },
+    "https://sofa-stein.de/angebote/kinderkurse/Eltern-Kind-Gruppen/uebersicht_eltern-kind-gruppen/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "wie die PEKiP-URL: Eltern-Kind-Gruppen, PEKiP und MamaBabyFit in Stein"
+    },
+    "https://www.lorenz-oberasbach.de/da-ist-was-los/familien": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "wie /miniclub: Eltern-Kind-Treff 3 Mon.–2 J., Krabbelgruppe St. Markus; Ort St. Stephanus fehlt (Geocoder)"
+    },
+    "https://www.tsv-altenberg.de/sportangebot/turnen": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Eltern-Kind-Turnen ab 2 J., Grundschule Altenberg, Oberasbach (Landkreis Fürth)"
+    },
+    "https://www.vhs-zirndorf.de/p/junge-vhs-familie/bewegung-645-CAT-KAT151": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Eltern-Kind-Turnen 2–4 bzw. 2–5 J., Zirndorf; Grenzfall Alter (bis 5) wie andere Eltern-Kind-Turnen im Katalog"
+    },
+    "https://www.zirndorf-evangelisch.de/gruppen-und-kreise/angebote-fuer-kinder-jugendliche-und-familien/turnen-fuer-kinder-ab-1": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Turnen für Kinder ab 1 (1–2 J.), Gemeindehaus Zirndorf; Elternbegleitung bei Aufnahme prüfen"
+    },
+    "https://www.veitsbronn-evangelisch.de/einladung-zur-krabbelgruppe": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Krabbelgruppe montags, Schelmengraben 21, Veitsbronn (Landkreis Fürth)"
+    },
+    "https://www.ebw-fuerth.de/veranstaltungen-mitgliedseinrichtungen/fuerth-st-paul": {
+      "urteil": "falsch",
+      "datum": "2026-12-12",
+      "notiz": "wie …/fuerth-christuskirche: Dachverband, die Gruppen leiten die Mitgliedsgemeinden; der Eintrag hat 20 Orte und doppelt im selben Lauf aufgenommene Gemeinden (St. Paul, St. Michael, St. Rochus, Veitsbronn, St. Lorenz/St. Markus)"
+    },
+    "https://www.tsvaltenfurt.de/blog/2023/09/07/kinderturnen-termine/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Eltern-Kind-Turnen 2–4 J. und Ballschule 2–3 J., Nürnberg-Altenfurt; Fund-URL ist ein Blogbeitrag von 2023, bei Aufnahme Programmseite prüfen"
+    },
+    "https://www.intercultura-nuernberg.de/familientreffen-auf-spanisch/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "spanischsprachige Krabbelgruppe 0–2 J. und Miniclub 2–5 J., Friesenstraße 19, Nürnberg"
+    },
+    "https://st-karl-nuernberg.de/gemeindeleben/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "Mutter-Kind-Gruppe etwa 0–2 J., freitags, Lindnerstraße 3, Nürnberg"
+    },
+    "https://st-matthaeus-n.de/veranstaltung/krabbelgruppe-am-dienstag-15-09-26/": {
+      "urteil": "passend",
+      "datum": "2026-12-12",
+      "notiz": "wie st-matthaeus-n.de/: Krabbelgruppe dienstags und donnerstags, Rollnerstraße 104, Nürnberg; Fund-URL ist ein Einzeltermin"
     }
   }
 }

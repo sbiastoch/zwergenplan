@@ -1,6 +1,6 @@
 # Plan 0050 – Entdecken: wenige gute Quellen, Seitenfinder, keine technischen Verluste
 
-Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 umgesetzt, Abnahme offen)
+Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; nächster Schritt S4)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`):
@@ -884,7 +884,86 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 - **N5 – bbox an das Gebiet anpassen.** Cadolzburg-West liegt außerhalb von `NUERNBERG_BBOX`, Stein-Süd außerhalb von `FUERTH_BBOX`.
   - **Entschieden 2026-12-12:** später in einem eigenen Plan, nicht hier. Eine bbox-Änderung braucht ein ADR. Die Absicht steht schon in Review 6, M6 und im Nachtrag 2026-10-30 zu ADR 0029. Eingetragen in `docs/ideas.md` (Aus Plan 0050, S2c: Westlichen Landkreis Fürth aufnehmen). `NUERNBERG_BBOX` bestimmt auch Standort, Kartenmitte, Fahrplanauszug und Wegzeit (ADR 0029, Punkt 1; ADR 0011).
   - Bis dahin werden solche Orte nach K3.1 als „außerhalb der Region“ weggelassen. Liegen alle Orte eines Kandidaten so, wird er verworfen (mit Wiedervorlage) statt Klärfall.
-- Die Urteile zu den Neuzugängen der S3-Läufe (ebw-fuerth „falsch“?, frankenracker und weitere) stehen in der Auswertung des Evals und sind unabhängig von diesem Nachtrag.
+- Die Urteile zu den Neuzugängen der S3-Läufe (ebw-fuerth „falsch“?, frankenracker und weitere) stehen in der Auswertung des Evals und sind unabhängig von diesem Nachtrag. Übernommen am 2026-12-12, siehe „S3 – Abnahme und Nachkorrektur“.
+
+### S3 – Abnahme und Nachkorrektur (2026-12-12)
+
+Zwei Abnahmeläufe in Actions, `discover.yml` mit `eval: true`, trocken, Opus high, Code `a8dd7e30` (K1–K6 auf `3f8d4f96`, dazu nur Nachtlauf-Daten): **A** 48999948835 und **B** 49009062837. Beide sind gültig (`budgetHit: false`, keine Bremse, kein Abbruch).
+
+Beide Nachkorrekturen sind Kleinänderungen (`node scripts/change-size.ts`), umgesetzt test-first in `d637d0b9` (Eval) und `3bcf87a6` (Gebiet Fürth). Die Zahlen unten sind an den vorhandenen Artefakten nachgemessen, ohne neuen Lauf.
+
+#### Bedingungen 1–8
+
+| # | Lauf A | Lauf B |
+|---|---|---|
+| 1 | erfüllt (1 Klärfall „nicht abrufbar“: Montessori, HTTP 429 auf allen Seiten; Vorlauf 11) | erfüllt (0; Vorlauf 9) |
+| 2 | erfüllt für zoff (10/10); tsv-1846 nicht gefunden, also auch kein Klärfall | erfüllt: zoff 10/10, tsv-1846 verworfen (kein Kleinkindbezug) |
+| 3 | im Lauf verfehlt (20/45), **nachgemessen erfüllt** (45/45) | wie A |
+| 4 | erfüllt: post-sv 34/62, Babyschwimmen-Seiten im Eintrag | erfüllt, wie A |
+| 5 | erfüllt: vhs-fuerth mit Ort Friedrich-Ebert-Straße 21 | erfüllt: mit „Turnhalle Friedrich-Ebert-Straße 21“ (K2) |
+| 6 | erfüllt | erfüllt; ein K4-Klärfall außerhalb der Stichprobe (vhs Südlicher Landkreis Fürth, B-2 unten) |
+| 7 | erfüllt: Bleisteiner verworfen, Kinderhaus nicht gefunden | erfüllt: beide verworfen, Kinderhaus „außerhalb“ |
+| 8 | erfüllt: ev-suedstadt mit Lichtenhof (12/12), pvnsws mit Stein, kadiwo mit `hint` (Schwabach) | erfüllt: ev-suedstadt, pvnsws; kadiwo nicht gefunden |
+
+K4.2 (`missingTowns`) schlug in keinem Lauf an, den Nutzen brachte K4.1. K4.2 wird nicht zurückgestuft, denn Bedingung 6 ist erfüllt.
+
+#### Nachkorrektur 1 – Eval ordnet Termine auch über die Adresse zu (B-1)
+
+- **Befund:** musikfuechse hatte Region Nürnberg, beide Orte und alle 45 Beginne. Der Poppenreuther Ort kam aber als „Poppenreuther Str. 134/136“ (49,48248/11,01263), der Katalog hat „Poppenreuther Straße 134“ (49,48188/11,01466), 161 m daneben. `matchTermine` ordnete nur bis 100 m zu: 20/45. Schon S2 und die Vorläufe hatten in Poppenreuth 0 Treffer.
+- **Korrektur:** Ein Termin trifft bei gleichem Beginn, wenn der Ort ≤ 100 m entfernt ist **oder** die Adresse gleich ist (`sameStreetAddress` in `lib/address.ts`): gleiche Straße, sich überschneidende Hausnummern, gleiche PLZ bzw. Stadt. `termineOf` gibt dazu die Adresse des Orts mit.
+- **Warum kein größerer Radius:** 250 m hätten Poppenreuth erfasst, aber bei post-sv Termine am Hallenbad Ebensee (Ziegenstraße 110) Referenzterminen an der Theodor-Billroth-Schule (Billrothstraße 16) zugeordnet. Die beiden liegen 236 m auseinander und sind zwei Orte. Der Radius bleibt deshalb 100 m.
+- **Test:** `address.test.ts` und `eval-discover.test.ts`, beide mit den echten Adressen und Koordinaten von musikfuechse und post-sv.
+- **Nachmessung** an den Artefakten beider Läufe, ohne neuen Lauf. Nachgebaut mit `batchesFromRaw`/`buildOffers` aus `referenz/` und `beweis/…/final`, alte und neue Regel nebeneinander. Es ändert sich nur musikfuechse: 20/45 → **45/45** in A und B. Bei musikfuechse stimmt der Nachbau mit dem Lauf überein (20/45). In den Vorläufen wäre es 0/45 → 25/45.
+
+#### Nachkorrektur 2 – Ortsteil als `city` in Fürth (B-3)
+
+- **Befund:** Nominatim liefert für Fürth-Unterfürberg `city: "Unterfürberg"` und `county: "Fürth"`. `municipalityOf` (`io/geocode.ts`) nimmt `city` als Gemeinde. „Unterfürberg“ ist nicht die Gemeinde Fürth, und „Fürth“ stand nicht in `territory.counties` (nur „Landkreis Fürth“). Der Ort galt deshalb als „außerhalb“.
+- **Folgen:** Heilig Geist Fürth (Max-Planck-Straße 15, Urteil „passend“ vom 2026-10-29) wurde in A, B und beiden Vorläufen verworfen und zurückgestellt. Damit war Ziel 5 verletzt. Ebenso fiel bei vhs-fuerth (B) „Zum Vogelsang 20“ weg, im Vorlauf 2 TV Fürth 1860 (Coubertinstraße 9–11).
+- **Korrektur:** Das Gebiet Fürth zählt den Kreis „Fürth“ der kreisfreien Stadt mit: `counties: ["Landkreis Fürth", "Fürth"]` (`src/domain/regions.ts`). Für Nominatim ist die kreisfreie Stadt ihr eigener Kreis, also liegt jeder Treffer mit diesem `county` in der Stadt Fürth, gleich welchen Ortsteil `city` nennt.
+  - Die Rangfolge der Gemeindefelder bleibt, denn `village` vor `city` bräche Kraftshof und Wachendorf (S2c).
+  - Der Geocoder-Cache braucht keinen neuen Stand. Er speichert `gemeinde` und `landkreis`, das Gebiet wird beim Lesen neu bewertet.
+  - Für Nürnberg liefert Nominatim kein `county`, dort ist kein solcher Fall bekannt.
+- **Test:** `regions.test.ts` mit dem echten Treffer (`Unterfürberg`/`Fürth`): drin für Fürth, draußen für Nürnberg.
+- Ein im Produktivlauf zurückgestellter Anbieter kommt nach Ablauf der Wiedervorlage von selbst wieder. In `data/discover/` ist Heilig Geist nicht zurückgestellt, die Eval-Läufe schreiben nicht ins Repo.
+
+#### Befund B-2 – vhs Südlicher Landkreis Fürth wird Klärfall „hint über 200 Zeichen“ (nicht behoben)
+
+- **Ursache:** Die vhs bietet Kurse an vielen Orten im Süden des Landkreises an. Nach K4.1 nennt das Bewerten alle Kursorte.
+  - Wahrscheinlich sind es die Orte in Roßtal. Im Orte-Cache von B stehen Grundschule, Mittelschule und Altes Rathaus Roßtal bei 49,39–49,40° N, also südlich der `FUERTH_BBOX` (49,40). Sie fallen als „außerhalb“ weg. Dazu kommen Orte ohne Geocoder-Treffer, im Vorlauf 1 etwa „Hans-Reif-Sportzentrum, Asbachhalle“.
+  - Der `hint` zählt jeden weggelassenen Ort mit Namen auf. Bei 7 Orten sind das über 200 Zeichen, also wird der Kandidat Klärfall (`lib/discover.ts`, `omittedHint`).
+  - Welche 7 Orte es waren, steht nicht im Artefakt, denn der Klärfall trägt keine Orte. Im Vorlauf 1 war die vhs aufgenommen, das Urteil lautet „passend“.
+- **Nicht klein und nicht eindeutig:** Es gibt zwei Wege. Der `hint` kann umgekehrt formuliert werden („nur Termine an …“), das ändert die Semantik der Extraktion. Oder die Grenze von 200 Zeichen wird anders gezogen. Beides braucht einen Test mit der Extraktion. Dazu gehört N5 (bbox an das Gebiet anpassen).
+- **Folge:** in S4 unter „Klärfälle“. Zusätzlich soll der Bericht beim Klärfall die weggelassenen Orte nennen. Bedingung 6 ist nicht betroffen, die vhs ist nicht in der Stichprobe.
+
+#### Ziele und Urteile
+
+- 39 neue Urteile je Fund-URL stehen in `evals/discover-urteile.json` (Datum 2026-12-12, vom Nutzer bestätigt). 27 stammen aus dem Vorschlag zu den Vorläufen (`urteile-neu.json` der Auswertung), 12 aus der Abnahme.
+  - „falsch“ ist das ebw-fuerth, für beide Fund-URLs: `…/fuerth-christuskirche` (Vorlauf 1) und `…/fuerth-st-paul` (B). Es ist ein Dachverband und doppelt die Mitgliedsgemeinden.
+  - Alle übrigen sind „passend“.
+- Damit ist jede Aufnahme von A und B beurteilt.
+
+| Ziel | Soll | S2 | Abnahme A / B | Mittel |
+|---|---|---|---|---|
+| 1 Gefunden | ≥ 90 % | 80 % | 14/20, 15/20 | 72,5 % |
+| 2 Wiedergefunden | ≥ 80 % | 72,5 % | 14/20, 14/20 | **70 %**, unter S2 |
+| 3 Falsch aufgenommen | 0 | 0 / 1 | 0 / 1 (ebw-fuerth) | 0,5, verfehlt in B |
+| 4 Ertrag | ≥ 80 % | 73 % | 84 % (12), 78 % (13), nachgemessen | **81 %**, erreicht |
+
+#### Nutzerentscheid N6 – S4 trotz Ziel 2 unter S2
+
+- **Entschieden 2026-12-12:** weiter mit S4. Die Nachmessung gilt als Abnahme von K1–K6, ohne neuen Lauf. Damit ist S3 abgenommen, und das Stoppkriterium ist nicht berührt.
+- **Begründung:** Wer gefunden wird, wird fast immer aufgenommen: 14 von 14 in A, 14 von 15 in B, und der eine ist tsv-1846, zu Recht verworfen. Alle Verluste gegenüber S2 liegen in der Stufe „Gefunden“. S4 bringt neue Quellen (Verzeichnisse, Namenssuche, Begriffsgruppen) genau dafür. K1–K6 haben keinen Anbieter gekostet.
+
+Analyse je verlorenem Anbieter (S2 fand alle 10 alten in beiden Läufen wieder, A und B je 9; neu wiedergefunden sind vhs-fuerth und zentrum-kobergerstrasse in A und B, kath-st-martin-nordstadt in B):
+
+| Anbieter | S2 L1/L2 | A | B | Stufe des Verlusts, Ursache |
+|---|---|---|---|---|
+| die-familienbox (alt) | wieder / wieder | nicht gefunden | nicht gefunden | **Gefunden.** Kein Kandidat mit Host `diefamilienbox.de`. Im Vorlauf 1 lieferte ihn „suche:Hebammenpraxis Kurse“, in B scheiterte genau diese Suche in beiden Regionen („ohne gültige Antwort“). In A lief sie, lieferte ihn aber nicht |
+| mutherstudio | wieder / nicht gefunden | nicht gefunden | nicht gefunden | **Gefunden.** Fehlt seit S2, Lauf 2, in jedem Lauf. Ohne die Namenssuche aus S4 nicht zu erwarten |
+| musikschule-fuerth | wieder / wieder | wieder (24/24) | nicht zugeordnet | **Gefunden/Zuordnung.** Kandidat „Musikschule Fürth e.V.“ auf `fuerth.de/…/musikschule/` wurde Klärfall „HTTP 403“. Andere Website und keine Orte, deshalb nicht zugeordnet |
+| tsv-1846-nuernberg | verworfen / verworfen | nicht gefunden | verworfen | wie S2: kein Kleinkindbezug im abrufbaren Text, das Programm liegt bei `kurabu.com` (robots.txt). Kein Verlust gegenüber S2 |
+
+Ein Teil der Lücke ist Varianz der Suche: Je Lauf blieben zwei Suchen ohne gültige Antwort. In S4 kommt daher auch eine Wiederholung bei `error` in Frage.
 
 ## Nutzerentscheide
 
