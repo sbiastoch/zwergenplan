@@ -476,7 +476,7 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
   });
 
   it("Schatten: erst nichts, dann ein neues Angebot → Ergebnis bleibt ohne-ertrag, zweiterVersuch anhaengen, zwei Aufrufe; ohne Ertrag beide Male: zweiterVersuch ohne-ertrag (Nachtrag 4, Schritt E)", async () => {
-    // Schatten nur mit wiederholen: false (seit Nachtrag 5 ist PFLEGE_WIEDERHOLEN an)
+    // Schatten mit wiederholen: false (ausdrücklich, unabhängig vom Standard PFLEGE_WIEDERHOLEN)
     const once = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: false });
     expect(once.run.rows[0]?.kandidaten).toMatchObject([
       { url: URL_C, ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
@@ -560,14 +560,15 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
 });
 
 describe("Nachtrag 5 im Pflegelauf (Plan 0049)", () => {
-  it("Standard PFLEGE_WIEDERHOLEN: ohne Angabe zählt der zweite Versuch, kein Schatteneintrag (Nachtrag 5)", async () => {
-    expect(PFLEGE_WIEDERHOLEN).toBe(true);
+  it("Standard PFLEGE_WIEDERHOLEN: ohne Angabe ist der zweite Versuch wieder Schatten und zählt nicht (Nachtrag 6, nach Schritt F)", async () => {
+    expect(PFLEGE_WIEDERHOLEN).toBe(false);
     const { run, runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1) });
     expect(run.rows[0]?.kandidaten).toMatchObject([
-      { url: URL_C, ergebnis: "anhaengen", hinweise: ["erster Versuch: ohne-ertrag"] },
+      { url: URL_C, ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
     ]);
+    expect(run.append).toEqual([]);
     const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
-    expect(append.map((a) => [a.page.url, a.schatten])).toEqual([[URL_C, undefined]]);
+    expect(append.map((a) => [a.page.url, a.schatten])).toEqual([[URL_C, true]]);
   });
 
   it("lauf.json nennt je Seite Blätterseite, Formularseite und doppelt (gleicher Text wie …) (Nachtrag 5)", async () => {

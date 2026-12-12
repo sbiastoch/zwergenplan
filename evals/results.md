@@ -101,6 +101,43 @@ Seit Plan 0049, Nachtrag 5 ist Ziel 1 ein Nutzenmaß und kein Gate mehr. Erreich
 
 Kontrolllauf N5-2 (Plan 0049, Nachtrag 5; Zeile 48986746321, Code mit K, H2 und Blätter-/Formularausschluss): Seed 49 zieht dieselben 8 erkennbaren Seiten wie Lauf 1 von D2 (`neu` überall „nein“) und findet alle 8, also nicht schlechter; bestanden. Ziel 4: höchstens 30 gezählte Abrufe und höchstens 5 Beweise je Anbieter, eingehalten. `evals/pflege-ziel1-gemessen.json` bleibt unverändert, denn der Lauf brachte keine neue Seite.
 
+## Seitenfinder – Ziel 2, nur echte Programmseiten
+
+Plan 0049, Nachtrag 5, Schritt F: Trockenlauf der Pflege für `vgn` in Actions (`discover.yml`, `lauf=pflege`, `modus=trocken`, `only=<Hälfte>`), Modell Haiku/`high`. Ein Agent bereitet das Urteil je Seite unter „würde anhängen“ vor (Abruf, Vergleich mit Katalog und `data/offers.json`), der Nutzer bestätigt. Soll: mindestens 90 % bestätigte Programmseiten je Trockenlauf, bei weniger als 10 Seiten kein falscher Anhang. Über beide Trockenläufe braucht es mindestens 10 geurteilte Seiten. Urteile: Programmseite des Anbieters (richtig); fremder Veranstalter, zweite Fassung, Blätter- oder Formularseite, kein Angebot für 0–3, veraltet, anderes (falsch).
+
+| Datum | Lauf | Hälfte | Code | Anbieter | würde anhängen | davon Programmseiten (bestätigt) | Quote | Quote je Signalgrund | davon zweiter Versuch | N4 | Ziel 4 | Budget |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-12 | 48990142969 | erste (33, bis `kath-st-martin-nordstadt`) | 3f8d4f96 | 33 | 6 | 3 | 50 %; ohne den zweiten Versuch 3/4 = 75 %, verfehlt | H (`künftige Daten mit Uhrzeit`) 1/1; H2 (`regelmäßig mit Uhrzeit`) –; `Wochentag mit Uhrzeit` 1/2; JSON-LD 0/2; `künftige Daten` 1/1 | 2, davon 0 Programmseiten (0 %) | 2 | höchstens 31 gezählte Abrufe (hebanne-schulz; Weiterleitung beim letzten Abruf), sonst ≤ 30; ≤ 5 Beweise je Anbieter; 886 (+ 152) | grün (nur gemessen) |
+
+Urteile bestätigt (Nutzer, 2026-12-12):
+
+| Anbieter | URL | Signalgrund | Versuch | Urteil | Grund |
+|---|---|---|---|---|---|
+| brk-familienzentrum | https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html | 2 künftige Daten mit Uhrzeit | erster | Programmseite | Eigener Kurs „Auf Entdeckungsreise mit Mama oder Papa“, ca. 1–2 J., Fr 11:00, ab 15.01.2027. Keine Kopie von `…-papa.html`, das ist die Väter-Gruppe am Mi 16:00. Nicht im Bestand. |
+| ev-lutherkirche-hasenbuck | https://www.lutherkirche-nuernberg.de/gruppen-und-kreise | 3× Wochentag mit Uhrzeit | erster | zweite Fassung | Übersicht mit Kurzfassung von `…/kinder-und-jugendliche`. Die Krabbelgruppe Di steht schon aus ET `vid=571` im Bestand („Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)“). Die Seite nennt 10:00, darum keine Abdeckung, und live gäbe es eine Dublette mit widersprüchlicher Uhrzeit (Plan 0049, Nachtrag 6). |
+| famalie-fuerth-familienzentrum | https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth | 3× Wochentag mit Uhrzeit | erster | Programmseite | FenKid-Gruppen (4–7, 10–16, ab 12 Monate), Famalië Amalienstr. 19, Block bis 17.12.2026. Nicht im Bestand. |
+| hebammenpraxis-gugelrund | https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs-2.html | JSON-LD | zweiter | kein Angebot für 0–3 | Rückbildung ohne Babybezug. Der Hinweis der Terminseite schließt Rückbildung aus (N4). |
+| hebammenpraxis-gugelrund | https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs-5.html | JSON-LD | zweiter | kein Angebot für 0–3 | Wie oben, Mi 13:00 ab 20.01.2027 (N4). |
+| hebanne-schulz | https://www.hebanne-schulz.de/rueckbildung/ | 9 künftige Daten | erster | Programmseite | Eigene Kurstabelle, Rückbildung mit Kind im Raum („Kinder können mitgebracht werden“), Familienbox. 5 künftige Blöcke, nicht im Bestand. |
+
+Trockenlauf 1, erste Hälfte (Lauf 48990142969):
+- **Liste und Ende:** Die Liste ist auf 3f8d4f96 nachgerechnet und gleich `only`. Kein vorzeitiges Ende, alle 33 gepflegt, 6 Anhänge (unter G3), also kein zweiter Lauf.
+- **Dauer und Aufrufe:** 72 Min. und 100 Aufrufe (0,14 $, Schätzung), erwartet waren ~100 Min. und ~170 von 300.
+- **Kandidaten:** 57 (anhaengen 6, deckungsgleich 16, ohne-ertrag 35). Einen zweiten Versuch bekamen 38, er änderte nur die 2 Gugelrund-Seiten zu `anhaengen`.
+- **Ergebnis:**
+  - Ziel 2 ist verfehlt.
+  - Der zweite Versuch liegt bei 0 %. Darum steht `PFLEGE_WIEDERHOLEN` seit Plan 0049, Nachtrag 6 wieder auf `false`, und die beiden Gugelrund-Seiten fallen aus der Wertung.
+  - Es bleiben 3 von 4. Der falsche Anhang (Lutherkirche) liegt an keiner Korrektur des Plans (H, H2, K, Ausschluss), sondern an der Abdeckung `coveredBy` (30 Minuten Abstand). Darum folgt ein Nachtrag mit Nutzerentscheid (N1, Plan 0049, Nachtrag 6).
+- **N4 = 2** (Gugelrund, Rückbildung ohne Kind, nur im zweiten Versuch). Das Ergebnis steht damit fest: nur berichten, Schritt G. Dann wird auch hebanne-schulz (`termineHints`) live nur berichtet.
+- **K und Ausschluss:**
+  - K nahm 5 Seiten, alle Zwillinge von Startseiten bzw. von `index.html`-Adressen. Keine fehlende Programmseite ist darunter, das Signal steht nicht in `lauf.json`.
+  - Der Ausschluss nahm 1 Seite mit Signal: fbs `/kursprogramm/anmeldung/`, AGB, das Signal kommt aus den Bürozeiten. Das ist richtig.
+  - Ohne Signal nahm er 2 Blätterseiten (`page=`) und 2 Formularseiten. Über `seite`/`pg` gab es keine.
+  - Prüffall Grenze von K: leer, denn es gibt keine abgelehnten oder ruhenden Seiten.
+  - Verdrängungen durch H2: 0, kein Kandidat hatte `regelmäßig mit Uhrzeit`.
+- **Mindestzahl:** bisher 6 geurteilt, davon 4 gewertet.
+- **Befund:** st-martin-nuernberg.de setzt `Crawl-Delay: 60200`, der Lauf rief dort 30 Seiten im Takt 1/s ab. Die Pipeline beachtet `Crawl-delay` nicht (Plan 0063).
+
 ## Extraktion
 
 Eine Zeile je Lauf von `pnpm eval` über alle Fälle in `evals/cases/`. Bewertet wird nach dem Expandieren mit der Build-Funktion des Nachtlaufs. Neue Zeilen hängt `pnpm eval` ans Dateiende; diese Tabelle bleibt deshalb die letzte.

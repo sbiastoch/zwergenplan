@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`), Arch-Review D1 OK und eingearbeitet; D2 gemessen: 8/8, 6/8 (mit (b) 7/8), 4/8, 5/8, Gegenprobe 5 von 9, Ziel 1 nach Nachtrag 4 verfehlt; Nachtrag 5 vom 2026-12-12: N3 neu entschieden (Option C: Ziel 1 als Nutzenmaß, gepoolt ≥ 70 %; `PFLEGE_WIEDERHOLEN = true`; Korrekturen K, H2 und Blätter-/Formularausschluss nur im Modus `pflege`; Kontrolllauf Seed 49; Schritt F vervollständigt), unabhängiges Review „Freigabe mit Änderungen“ eingearbeitet; N5-1 umgesetzt, Arch-Review N5-1 „Freigabe mit Änderungen“ eingearbeitet, auf `main` seit 93f812e; N5-2 Kontrolllauf Seed 49 bestanden (8/8, Lauf 48986746321); nächstes: N5-3 Schritt F)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 umgesetzt (Branch `plan-0049-n4`), Arch-Review D1 OK und eingearbeitet; D2 gemessen: 8/8, 6/8 (mit (b) 7/8), 4/8, 5/8, Gegenprobe 5 von 9, Ziel 1 nach Nachtrag 4 verfehlt; Nachtrag 5 vom 2026-12-12: N3 neu entschieden (Option C: Ziel 1 als Nutzenmaß, gepoolt ≥ 70 %; `PFLEGE_WIEDERHOLEN = true`; Korrekturen K, H2 und Blätter-/Formularausschluss nur im Modus `pflege`; Kontrolllauf Seed 49; Schritt F vervollständigt), unabhängiges Review „Freigabe mit Änderungen“ eingearbeitet; N5-1 umgesetzt, Arch-Review N5-1 „Freigabe mit Änderungen“ eingearbeitet, auf `main` seit 93f812e; N5-2 Kontrolllauf Seed 49 bestanden (8/8, Lauf 48986746321); N5-3 Schritt F, Trockenlauf 1 (Lauf 48990142969) vom Nutzer bestätigt: Ziel 2 verfehlt (3 von 4 nach Rückbau, falsch: Lutherkirche, zweite Fassung), zweiter Versuch 0 von 2, darum `PFLEGE_WIEDERHOLEN = false`, N4 = 2 (Schritt G folgt); Nachtrag 6 vom 2026-12-12: Ursache der Dublette, Befund `slot`, N1 neu mit Empfehlung B (Überschneidung nur berichten), Entwurf; nächstes: Review Nachtrag 6, Nutzerentscheid N1, Plan 0063 (`Crawl-delay`) vor N1 live)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1703,11 +1703,191 @@ Ersetzt die Beschreibung in Nachtrag 3 und die Ergänzungen in Nachtrag 4; was d
   - eine Zeile je Trockenlauf: Datum, Lauf (Run-ID, bei Teilung beide), Hälfte, Code, Anbieter, würde anhängen, davon Programmseiten (bestätigt), Quote, Quote je Signalgrund, davon zweiter Versuch, N4, Ziel 4, Budget;
   - darunter je Seite: Anbieter, URL, Signalgrund, Versuch, Urteil, Grund.
 
+### Nachtrag 6 (2026-12-12): Ergebnis von Schritt F, Trockenlauf 1, und N1 neu
+
+**Anlass.** Trockenlauf 1 (erste Hälfte) hat Ziel 2 verfehlt. Der falsche Anhang liegt an keiner Korrektur dieses Plans, also folgt nach „Vorrang beim Verfehlen“ (Schritt F) ein Nachtrag mit neuem Nutzerentscheid N1. Dieser Nachtrag hält das Ergebnis fest, die Folgen nach den Regeln von Schritt F, die Ursache der Dublette am Code und die Optionen für N1 mit Empfehlung. Umgesetzt ist davon nur der Rückbau von `PFLEGE_WIEDERHOLEN`, den Schritt F ohne neuen Entscheid vorschreibt. Die Korrektur für N1 kommt erst nach dem Review dieses Nachtrags und dem Nutzerentscheid.
+
+#### Ergebnis F, Trockenlauf 1
+
+- **Lauf** 48990142969 (`discover.yml`, `lauf=pflege`, `modus=trocken`, `only` = erste Hälfte), Code 3f8d4f96, Haiku/`high`. 33 Anbieter, alle gepflegt, kein vorzeitiges Ende, 72 Minuten, 100 Aufrufe (erwartet waren etwa 100 Minuten und 170 Aufrufe). Die Liste ist auf 3f8d4f96 nachgerechnet und gleich `only`.
+- **Würde anhängen:** 6 Seiten bei 5 Anbietern. Die Urteile hat der Nutzer am 2026-12-12 bestätigt. Er hat dabei entschieden, dass Lutherkirche `gruppen-und-kreise` falsch ist (zweite Fassung), und alle übrigen vorgeschlagenen Urteile übernommen. Tabelle und Gründe stehen in `evals/results.md`, „Seitenfinder – Ziel 2, nur echte Programmseiten“.
+
+  | Anbieter | Seite | Signal | Versuch | Urteil |
+  |---|---|---|---|---|
+  | brk-familienzentrum | `…/auf-entdeckungsreise-mit-papa-1.html` | 2 künftige Daten mit Uhrzeit (H) | erster | Programmseite |
+  | ev-lutherkirche-hasenbuck | `/gruppen-und-kreise` | 3× Wochentag mit Uhrzeit | erster | **zweite Fassung** |
+  | famalie-fuerth-familienzentrum | `…/fenkid-kurse-fuerth` | 3× Wochentag mit Uhrzeit | erster | Programmseite |
+  | hebammenpraxis-gugelrund | `…/rueckbildungsgymnastikkurs-2.html` | JSON-LD | **zweiter** | kein Angebot für 0–3 |
+  | hebammenpraxis-gugelrund | `…/rueckbildungsgymnastikkurs-5.html` | JSON-LD | **zweiter** | kein Angebot für 0–3 |
+  | hebanne-schulz | `/rueckbildung/` | 9 künftige Daten | erster | Programmseite |
+
+- **Folgen nach den Regeln von Schritt F:**
+  1. **Gesamt** 3 von 6, also 50 %.
+  2. **Zweiter Versuch, getrennt:** 0 von 2 (beide Gugelrund). Die Regel sagt: unter 90 % wird `PFLEGE_WIEDERHOLEN` vor N1 auf `false` zurückgesetzt, und diese Seiten fallen aus der Wertung. Das ist mit diesem Nachtrag umgesetzt (`lib/pflege.ts`, Kommentar mit Grund; der Test „Standard `PFLEGE_WIEDERHOLEN`“ in `io/pflege.test.ts` erwartet jetzt den Schatten). Folge: Im Trockenlauf läuft der zweite Versuch wieder als Schatten, live gar nicht.
+  3. **Wertung nach Vorrang:** 3 von 4, also 75 %. Bei weniger als 10 Seiten heißt Ziel 2 „kein falscher Anhang“. **Ziel 2 ist in Trockenlauf 1 verfehlt**, allein durch die Lutherkirche.
+  4. Die Lutherkirche hat das Signal `3× Wochentag mit Uhrzeit`. Das gab es schon vor H, H2, K und dem Ausschluss. Der Fehler liegt in der Abdeckung (unten), also an keiner Korrektur dieses Plans. Nach Schritt F folgt deshalb ein Nachtrag mit neuem Nutzerentscheid N1, nämlich dieser.
+  5. **Quote je Signalgrund:** H 1/1 und H2 ohne Seite (gilt über beide Trockenläufe zusammen), `Wochentag mit Uhrzeit` 1/2, JSON-LD 0/2 (nur zweiter Versuch), `künftige Daten` 1/1. Eine Rücknahme von H oder H2 folgt daraus nicht.
+  6. **Mindestzahl:** 6 Seiten geurteilt, davon 4 gewertet (unten, „Mindestzahl“).
+- **Ziel 1 nach dem Rückbau:** Seit Nachtrag 5 zählt die Wertung mit dem zweiten Versuch. Ohne ihn gilt wieder (a). D2 liegt nach (a) gepoolt bei 23 von 32, also 72 %, der Kontrolllauf N5-2 bei 8 von 8. Ziel 1 bleibt als Nutzenmaß erreicht (≥ 70 %). `pflege-ziel1` muss dafür nicht geändert werden: Ohne zählenden zweiten Versuch steht (b) wieder als Schatten unter „mit (b)“.
+- **Übrige Ausweise** (Einzelheiten in `evals/results.md`): K nahm 5 Seiten, alle Zwillinge von Startseiten bzw. `index.html`-Adressen, keine fehlende Programmseite darunter. Der Ausschluss nahm 1 Seite mit Signal (FBS `/kursprogramm/anmeldung/`, richtig) und 4 ohne Signal. Über `seite`/`pg` gab es keine Blätterseite. Prüffall Grenze von K und Verdrängungen durch H2: je 0. Ziel 4 ist eingehalten: höchstens 31 gezählte Abrufe (hebanne-schulz, Weiterleitung beim letzten Abruf), höchstens 5 Beweise. `katalog-budget` ist grün (nur gemessen).
+
+#### N4 – Zahl und Folge
+
+**N4 = 2** (Gugelrund, Rückbildung ohne Kind). Der Hinweis der Terminseite `home.html#kurse` schließt genau das aus („nur Kurse mit Baby …; Geburtsvorbereitung und Rückbildung sind ohne Kind“). Der Nutzer hat die Zahl mit der Tabelle bestätigt.
+
+**Zählen Seiten aus dem zweiten Versuch für N4?** Ja, nach dem Wortlaut und nach dem Zweck.
+- **Wortlaut** (Nachtrag 3, N4): Zu zählen ist „jede Seite unter ‚würde anhängen‘ bei einem Anbieter mit `termineHints`, unter deren neuen Angeboten mindestens eines ist, das ein `hint` einer Terminseite ausschlösse“. Beide Seiten standen in diesem Lauf unter „würde anhängen“, denn der zweite Versuch zählte.
+- Die Regel „fallen aus der Wertung“ (Vorrang, Schritt F) gilt für die Quote von Ziel 2: „der Rest wird gewertet“. Von N4 spricht sie nicht.
+- „Zeigt schon der erste Trockenlauf einen solchen Anhang, steht das Ergebnis fest.“
+- **Zweck:** N4 misst, ob der Beweis die Hinweise der Terminseiten verletzt. Eine neue Seite trägt deren `hint` nicht, sonst wäre N4 unnötig. Das hängt nicht am Versuch: Der zweite Versuch ist dasselbe Verfahren mit demselben Modell. Ohne zweiten Versuch kann ein erster Versuch in einer späteren Woche dasselbe liefern, denn genau diese Streuung von Haiku hat den zweiten Versuch hier anders ausgehen lassen.
+
+**Folge:** Anbieter mit `termineHints` werden live nur berichtet. Das ist Schritt G, also `TERMINE_HINTS = "bericht"` in `lib/pflege.ts`. Schritt G kommt „nach dem Trockenlauf, der das zeigt (spätestens dem über die zweite Hälfte in S2) und vor S3“. Empfohlen ist, ihn mit N6-1 vor S2 umzusetzen. Dann zeigt „würde anhängen“ in S2 schon, was live angehängt würde. Folge für die erste Hälfte: hebanne-schulz (richtig) und 8 weitere Teilnehmer mit `termineHints` würden live nur berichtet.
+
+#### Warum die Dublette nicht erkannt wurde
+
+- **Bestand:** In `data/offers.json` steht „Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)“ (`210wwkjq`) aus der Katalogseite `https://www.evangelische-termine.de/ical?vid=571` des Anbieters, mit den künftigen Terminen Di 15.12. und Di 22.12., je 10:30–11:30. Diese Termine bildet der Vergleichsstand als `own` ab.
+- **Kandidat:** Der Beweis von `/gruppen-und-kreise` lieferte „Krabbelgruppe Dienstag (Kinder bis 3 Jahre)“ mit `weekly` Di 10:00 (die Seite sagt „Dienstag von 10:00–12:00 Uhr“), 38 Termine ab 15.12.2026. Ort `ev-lutherkirche-hasenbuck`, Alter 0–36, Format `regelmaessig`.
+- **Zwei Stellen hätten die Dublette erkennen können. An beiden fällt eine Abweichung von 30 Minuten durch:**
+  1. **Build** (`buildFromState` in `lib/pflege.ts` → `mergeParts` in `lib/split.ts`): Ein Event entfällt als Zwilling eines früheren Teils nur bei gleichem `shape`. Das ist `[venueId, format, age, occ[0].start, occ[0].end, weekdays]`. Beginn 10:00 gegen 10:30 und Ende 12:00 gegen 11:30 unterscheiden sich, also bleibt das Angebot, und der Kandidat hat ein eigenes Angebot.
+  2. **Abdeckung** (`judgeProof` → `coveredBy(x, own, today)` in `lib/pflege.ts`):
+     - Der Titeltest besteht: `similarTitle` ist wahr, weil beide Titel das Schlüsselwort „dienstag“ haben. `keywords` filtert nur `GENERIC`, und ein Wochentag zählt ausdrücklich als Schlüsselwort (Kopfkommentar von `lib/similar.ts`). `sameCoreTitle` ist falsch, denn der Kandidat hat kein Kernwort.
+     - Alle drei Zeitkriterien scheitern. Erstens ist der erste künftige Beginn verschieden (15.12. 10:00 gegen 15.12. 10:30). Zweitens stimmen 0 von 38 künftigen Beginnzeiten überein (verlangt sind 50 %). Drittens ist der Slot verschieden. `slot()` soll Wochentag und Uhrzeit vergleichen (Kommentar: „etwa „3 10:00““), vergleicht aber nur Wochentag und **Minute**: „2 00“ gegen „2 30“ (Befund unten). Auch mit Stunde („2 10:00“ gegen „2 10:30“) hätte es nicht gegriffen.
+     - Darum ist das Angebot `neu`, und das Ergebnis lautet `anhaengen`.
+  - Nachgerechnet mit den echten Funktionen auf dem Stand dieses Nachtrags: `coveredBy` ergibt `undefined`. Mit 10:30 statt 10:00 im Kandidaten ergibt es das ET-Angebot, wegen des Befunds aber auch mit 11:30, 16:30 oder 08:30.
+- **Zwei Quellen widersprechen sich** in der Uhrzeit: ET sagt 10:30–11:30, die Website 10:00–12:00. Welche stimmt, weiß die Pipeline nicht. Live stünden beide Karten in der App, mit widersprüchlicher Uhrzeit.
+- **Nebenbefund zu `kinder-und-jugendliche`:** Diese Unterseite war „deckungsgleich (mit bestehenden Seiten vereinigt)“, aber nicht wegen ET. Der Lauf führt den Vergleichsstand mit den Anhängen nach (S2, Teil B). Ihr Event („Krabbelgruppe (dienstags, 10–12 Uhr)“, Di 10:00, gleicher Ort, Alter und Format) hatte denselben `shape` wie der eben vermerkte Anhang `gruppen-und-kreise` und entfiel in `mergeParts`. Gegen ET allein wäre auch diese Seite angehängt worden.
+- **Grenze der Lehre:** Die Abdeckung soll echte Parallelgruppen nicht verdecken. Dass zwei Quellen desselben Anbieters dieselbe Gruppe mit verschiedener Uhrzeit führen, deckt sie nicht ab. Der Fall ist bei Gemeinden mit ET-Seite neben der eigenen Website zu erwarten: 9 der 66 Teilnehmer haben eine ET-Seite in `programme` (Stand 3f8d4f96).
+
+**Befund: `slot()` vergleicht nur die Minute** (nicht Ursache der Dublette, aber derselbe Vergleich).
+- `slot` in `lib/pflege.ts` ist `` `${isoWeekday(berlinIsoDate(start))} ${berlinKey(start).slice(11, 16)}` ``. `berlinKey` liefert aber `20261215T1030` (13 Zeichen, `src/domain/time.ts`). Der Ausschnitt ab Stelle 11 ist darum nur die Minute „30“.
+- Folge: Das dritte Kriterium von `coveredBy` gilt schon bei gleichem Wochentag und gleicher Minute der Stunde. „Krabbelgruppe Mäuse Mi 15:00“ gilt so als abgedeckt durch „Krabbelgruppe Igel Mi 9:00“ (nachgerechnet).
+- `coveredBy` ist dadurch seit S1 (342062f8) großzügiger als beschrieben, und zwar an drei Stellen:
+  - **Eigene Angebote:** Eine echte neue Parallelgruppe zu einer anderen Stunde wird still `deckungsgleich`. Das kostet Ziel 1.
+  - **Nachbarn:** Ein neues Angebot kann fälschlich `fremder-anbieter` werden.
+  - **Messung von Ziel 1:** `pflege-stichprobe` zählt eine Seite als gefunden, wenn die neuen Angebote die erwarteten abdecken. Diese Zählung ist großzügiger als gemeint.
+- Am Bestand (`data/offers.json` auf a8dd7e30) treffen 120 Paare verschiedener Angebote desselben Anbieters bei 12 Anbietern diesen Fall: ähnlicher Titel, gleicher Wochentag und gleiche Minute, aber andere Stunde. Ein Beispiel ist studio-herzschlag „MusikZauber für 1–2 Jahre, Mi 09:00“ neben „… 6–15 Monate, Mi 10:00“.
+- Der Nachtlauf erreicht `lib/pflege.ts` nicht. Die App ist also nicht betroffen.
+- Die Tests von `coveredBy` prüfen „andere Zeit“ nur mit anderem Wochentag (2026-11-12, Donnerstag), deshalb fiel der Fehler nicht auf.
+- **Korrektur S** gehört zu N6-1 (unten). `slot` nimmt `berlinKey(start).slice(9)` („1030“), wie `stable-ids.ts` und `src/domain/agenda.ts`.
+
+#### N1 neu – Optionen
+
+- **A – Abdeckung lockern.** `coveredBy` bekommt ein viertes Kriterium: gleicher Wochentag und Beginn höchstens 60 Minuten auseinander. Dann wäre die Lutherkirche still `deckungsgleich`.
+  - Dagegen spricht dreierlei. Erstens dient `coveredBy` auch dem Nachbarvergleich (`fremder-anbieter`) und der Messung von Ziel 1 (`pflege-stichprobe`, „gefunden“). Beide würden großzügiger, und Ziel 1 wäre nicht mehr mit D2 vergleichbar.
+  - Zweitens ist der Titeltest locker: „Krabbelgruppe Mäuse“ und „Krabbelgruppe Igel“ gelten über `ratio` als ähnlich. Parallelgruppen im Stundentakt sind häufig. Am Bestand (a8dd7e30) haben 100 Paare verschiedener Angebote desselben Anbieters einen ähnlichen Titel, denselben Ort und denselben Wochentag mit Beginn 1 bis 60 Minuten auseinander, überwiegend echte Altersgruppen hintereinander (Musikgarten, Musikfüchse Baby I/II, Babyschwimmen 9 und 10 Uhr). Eine echte neue Parallelgruppe würde **still** verdeckt, und niemand sähe es.
+  - Drittens verlöre die App die Wochenregel über den ET-Horizont hinaus nicht, denn ET liefert nachts weiter. Den Konflikt der Uhrzeit sähe aber kein Mensch.
+- **B – Überschneidung nur berichten (Empfehlung).** Ein neues Angebot, das ein eigenes Angebot des Anbieters zeitlich überschneidet, ohne es abzudecken, wird nicht angehängt. Die Seite steht unter „Nur berichtet“ im Bericht und im Issue und ruht wie `deckungsgleich`. Ein Mensch entscheidet: anhängen per Skill, `abgelehnt` setzen oder die Uhrzeit im Katalog klären.
+  - Dafür spricht: Ein falscher Anhang ist der teure Fehler. B verhindert ihn, ohne etwas still zu verdecken, denn eine echte neue Parallelgruppe steht im Issue.
+  - B ändert `coveredBy` nicht, Nachbarvergleich und Messung von Ziel 1 bleiben also gleich. (S ändert `coveredBy`, aber als Fehlerbehebung, unabhängig von der Wahl.)
+  - B wirkt auch auf zweite Fassungen eines Anhangs im selben Lauf nicht anders als heute, denn dort greift schon `mergeParts`.
+- **C – dauerhaft Trockenlauf** (die Alternative aus N1, Nachtrag 3). Dann gibt es nur Vorschläge im Issue, wie Plan 0045, S3b. Das ist sicher, aber ohne Automatik, und das Ziel des Plans entfiele. Bleibt der Rückfall, wenn B in S2 nicht trägt.
+- **D – A mit der Bedingung von B, aber still** (`deckungsgleich` ohne Bericht). Das spart Zeilen im Issue. Eine echte Parallelgruppe, die B trifft (Gegenprobe unten: Ohana, Musikgarten), wäre dann aber verdeckt. Nicht empfohlen.
+
+**Empfehlung: B**, dazu die Korrektur S (Befund oben) und Schritt G (`TERMINE_HINTS = "bericht"`) im selben Schritt N6-1. Trockenlauf 1 bleibt als „verfehlt“ in `evals/results.md` stehen und wird nicht umgedeutet. N1 wird so neu gefasst (Nutzerentscheid):
+- Live geht es, wenn vier Dinge gelten. Erstens trägt B den echten Fall (Unit-Test mit Lutherkirche, unten). Zweitens erreicht Trockenlauf 2 (S2, zweite Hälfte, mit S, B und G) Ziel 2 **ohne weitere Korrektur**. Drittens ist die Mindestzahl erreicht. Viertens ist Plan 0063 (`Crawl-delay`) live.
+- Gegen Überanpassung steht Trockenlauf 2: B ist für einen einzigen Fall gebaut. Trägt es in S2 nicht, oder zeigt S2 einen neuen falschen Anhang, folgt C oder ein weiterer Nachtrag.
+- Das Übrige bleibt wie in N1: die ersten zwei Live-Läufe prüft ein Mensch Seite für Seite, zurückgenommen wird per Revert und `abgelehnt`.
+
+#### Umsetzung der Empfehlung (N6-1, nach Review und Entscheid; test-first)
+
+**Grenze:** `lib/pflege.ts`, `io/pflege.ts` und die Zeile des Zustands-Commits in `cli.ts`, samt Tests (dazu ein Satz in der Doku, unten). Keine neue Datei außer Tests. Kein neues Ergebnis in `PflegeErgebnis`, also keine Änderung am Zustand in `data/discover/`. `lauf.json` bleibt im Schema gleich. Der Nachtlauf erreicht beide Dateien nicht (Regel `nightly-not-pflege`).
+
+- **Korrektur S:** `slot` mit `berlinKey(start).slice(9)`, Kommentar „Wochentag und Uhrzeit, etwa „3 1000““. Sie kommt zuerst, denn `overlapOf` baut auf denselben Zeitbegriff.
+- **`overlapOf(offer, own, today): Offer | undefined`** (rein, `lib/pflege.ts`, neben `coveredBy`). Gesucht ist ein Angebot aus `own`, das alle Bedingungen erfüllt:
+  - gleicher Titeltest wie `coveredBy` (`sameCoreTitle` oder `similarTitle`), ohne widersprechende Kennung (`conflictingLabels`, „Baby I“ / „Baby II“);
+  - verträgliches Alter (`compatibleAge`: eine Seite ohne Angabe, oder ein Bereich liegt im anderen);
+  - gleicher Ort, wenn beide einen `venueId` haben;
+  - an einem **gemeinsamen künftigen Kalendertag** (Europe/Berlin) **überschneiden sich die Zeitfenster** (`start` bis `end`), bei verschiedenem Beginn. Zwei Fenster, die nur aneinandergrenzen (9:30–10:15 und 10:15–11:00), überschneiden sich nicht.
+  - **Grund für das Zeitfenster statt eines Abstands:** Parallelgruppen im Stundentakt sind häufig (Option A). Zwei Gruppen derselben Reihe zur selben Zeit am selben Ort sind selten, zwei Quellen für dieselbe Gruppe dagegen nicht. Der echte Fall: 10:00–12:00 enthält 10:30–11:30.
+  - **Grund für den Kalendertag:** Kurse in Blöcken nacheinander („Start 21.02.“ und „Start 02.05.“) überschneiden sich so nicht. ET führt nur die nächsten Wochen, gemeinsame Tage gibt es mit einer Wochenregel trotzdem.
+  - **Gegenprobe am Bestand** (`data/offers.json` auf a8dd7e30, 386 Angebote; Paare verschiedener Angebote desselben Anbieters mit ähnlichem Titel und gleichem Ort an einem gemeinsamen künftigen Tag): Von 160 Paaren erfüllen 9 die Bedingung. Das sind Musikgarten (Mi 15:15 und 15:30, Do 15:45 und 16:15, je 18–36 Monate), Ohana Babyschwimmen (Sa 9:30 und 10:15; 10:15 und Maxis 11:00), FBS (zwei Vorträge in der FamilienOase), Kobielski (Babymassage Mo 10:00 und Mama Fitness Mo 9:30) und Wassermäuse (Eltern-Kind- und Kleinkinderschwimmen). Die meisten sind echte Parallelgruppen. Wäre eine davon neu, stünde sie im Issue statt in der App. Das ist der erwartete Preis von B: wenige Fälle, und sichtbar.
+- **`judgeProof`:** Für jedes Angebot in `neu` wird nach den Nachbarn `overlapOf(x, o.own, o.today)` geprüft.
+  - Überschneidet mindestens eines, lautet das Ergebnis `deckungsgleich`, mit dem Grund „Überschneidung: „<neu>“ <Tag> <Uhrzeit> neben „<eigenes>“ <Tag> <Uhrzeit>, zweite Fassung? Von Hand prüfen“ (gekürzt wie andere Gründe). `neu` bleibt im Verdict erhalten, damit der Bericht die Titel nennt. Das Verdict bekommt das Feld `ueberschneidung: true`.
+  - Es gilt die ganze Seite, denn ein Anhang brächte alle ihre Angebote mit, also auch die Dublette.
+  - Ohne Kleinkindbezug bleibt es bei `ohne-ertrag` wie heute.
+- **`io/pflege.ts`:** Den Kandidaten mit `ueberschneidung` vermerkt `ReportCandidate` mit dem Feld `nurBericht` (Text wie der Grund). Er kommt nicht nach `mine`, nicht in den Vergleichsstand des Laufs und nicht nach `wuerde-anhaengen.json` bzw. `angehaengt.json`. Im Zustand steht er als `deckungsgleich` mit Ruhezeit und `stand`. Ändert sich der Vergleichsstand (etwa die Uhrzeit bei ET), wird er neu bewiesen.
+- **`pflegeReport`:** Unter „Nur berichtet“ stehen auch Kandidaten mit `nurBericht`, mit ihrem Grund und den neuen Angeboten. Der Zähler „deckungsgleich“ in der Kopfzeile bleibt, wie er ist.
+- **Berichtete Seiten erreichen einen Menschen** (Lücke, die heute schon den Orts-`hint` betrifft und mit G und B wichtiger wird):
+  - Heute stehen Seiten unter „Nur berichtet“ nur im Job-Summary und in `report.md` des Artefakts. Das Issue baut `pflegeIssue` allein aus den Commits der Anhänge (`data: Programmseite für …`), und es entsteht nur mit mindestens einem Anhang. B verlässt sich aber darauf, dass ein Mensch die Überschneidung sieht.
+  - Ergänzung: Der Zustands-Commit des Live-Laufs (`commitRunState`, Betreff `data: Pflege <datum> (<n> Seiten angehängt)`) führt im Text je berichteter Seite eine Zeile `Berichtet: <anbieter> <url> – <grund>`. `pflegeIssue` liest auch diesen Commit. Das Issue entsteht, wenn es Anhänge **oder** berichtete Seiten gibt, mit dem Titel „Pflege <datum>: n Seiten angehängt, m nur berichtet“ und einem Abschnitt „Nur berichtet (von Hand prüfen)“.
+  - So braucht der Job „Veröffentlichen“ keine neue Datei. Er läuft live ohnehin, denn einen Zustands-Commit gibt es in jedem Live-Lauf.
+  - Fremder Text wird wie im Commit-Text gekürzt und entschärft (`clean`, `@`).
+- **Schritt G:** `TERMINE_HINTS = "bericht"`, Kommentar „Entschieden nach Schritt F, Trockenlauf 1: N4 = 2 (Nachtrag 6)“. Der Test mit dem Standard wird umgestellt, der Test mit `"anhaengen"` übergibt den Wert ausdrücklich.
+- **Doku:** `docs/architecture.md`, Zeile `scripts/pipeline/lib/`, Teil `pflege`: „Überschneidung mit einem eigenen Angebot (gemeinsamer Tag, überlappendes Zeitfenster) nur berichten (Nachtrag 6)“. Der Skill `babyevents-nuernberg` bekommt im Abschnitt zum Issue „Pflege“ einen Satz zum Umgang mit „Überschneidung“.
+- **Umfang:** etwa 70 Zeilen Code (S 1, `overlapOf` und `judgeProof` etwa 30, `io/pflege.ts` und Bericht etwa 15, Issue etwa 20, G 1).
+
+**Tests** (Namen mit „Nachtrag 6, <Kürzel>“):
+- `lib/pflege.test.ts`, **echter Fall:** „Überschneidung wie Lutherkirche: Krabbelgruppe Di 10:00 neben ET Di 10:30 wird nicht angehängt (Nachtrag 6, B)“.
+  - Kandidat „Krabbelgruppe Dienstag (Kinder bis 3 Jahre)“, wöchentlich Di 10:00–12:00 ab 15.12.2026, Ort `ev-lutherkirche-hasenbuck`.
+  - `own`: „Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)“, 15.12. und 22.12.2026 10:30–11:30, gleicher Ort, `today` 2026-12-12.
+  - Erwartet: `coveredBy` ergibt `undefined` (festgehalten, damit Ziel 1 und Nachbarn gleich bleiben), `overlapOf` ergibt das ET-Angebot, und `judgeProof` ergibt `deckungsgleich` mit `ueberschneidung` und dem Grund „Überschneidung …“.
+- `lib/pflege.test.ts`, **S:** „gleicher Wochentag, gleiche Minute, andere Stunde: nicht abgedeckt (Nachtrag 6, S)“: „Krabbelgruppe Mäuse“ Mi 15:00 gegen „Krabbelgruppe Igel“ Mi 9:00 ergibt `undefined` (heute das andere Angebot). Der bestehende Test „Detailseite … gleicher Wochentag und gleiche Uhrzeit“ bleibt grün.
+- `lib/pflege.test.ts`, **Grenzen von `overlapOf`:**
+  - Fenster grenzen nur aneinander (Di 9:30–10:15 und Di 10:15–11:00): keine Überschneidung, wie Musikfüchse oder Altersgruppen im Takt;
+  - Fenster überschneiden sich um eine Minute: Überschneidung;
+  - verschiedene Kalendertage am selben Wochentag (Block ab 21.02. gegen Block ab 02.05.): keine;
+  - Alter 6–12 gegen 12–30 Monate zur selben Zeit: keine (`compatibleAge`);
+  - „Musikfüchse Baby I“ gegen „Musikfüchse Baby II“, überlappend: keine (`conflictingLabels`);
+  - anderer Ort, wenn beide einen haben: keine;
+  - fremder Titel („Babymassage“ neben „Krabbelgruppe Lutherkirche Hasenbuck“) zur gleichen Zeit: keine;
+  - eigenes Angebot nur mit vergangenen Terminen: keine.
+- `lib/pflege.test.ts`, **Vorrang:** Eine Seite mit zwei neuen Angeboten, von denen eines überschneidet, ergibt als ganze Seite `deckungsgleich` mit `ueberschneidung`. Genau gleiche Zeiten bleiben `deckungsgleich` über `coveredBy`, ohne `ueberschneidung`.
+- `io/pflege.test.ts`, **im Lauf:** „Überschneidung: nur berichtet, nicht in `wuerde-anhaengen.json`, Zustand `deckungsgleich` (Nachtrag 6, B)“.
+  - Fake-Anbieter mit einer iCal-Terminseite (Di 10:30) und einer Kandidatenseite „Dienstag von 10:00–12:00 Uhr“ samt einer verlinkten Unterseite mit derselben Gruppe.
+  - Erwartet: Beide Kandidaten stehen unter „Nur berichtet“, denn ohne Anhang bleibt der Vergleichsstand gleich, und auch die Unterseite überschneidet ET. `wuerde-anhaengen.json` ist leer, `lauf.json` nennt den Grund „Überschneidung …“, und der Zustand führt beide als `deckungsgleich`.
+  - Live: kein Commit, kein Eintrag in `angehaengt.json`.
+- `io/pflege.test.ts`, **Schritt G:** „Standard `TERMINE_HINTS`: Anbieter mit `hint` an einer Terminseite nur berichtet (Nachtrag 6, G)“.
+- `lib/pflege.test.ts`, **Issue:** „Issue auch ohne Anhang, wenn Seiten nur berichtet sind; Abschnitt ‚Nur berichtet‘ mit Grund (Nachtrag 6, B)“; „ohne Anhang und ohne berichtete Seite kein Issue“ (wie heute); die Betreffe schließen sich mit `newProvidersIssue` weiter aus.
+
+**Risiken von B:**
+- **Echte neue Angebote werden nicht angehängt.** Betroffen ist eine Parallelgruppe desselben Anbieters mit ähnlichem Titel und verträglichem Alter, die zur selben Zeit am selben Ort läuft (Gegenprobe: 9 von 160 Paaren im Bestand). Sie steht dann im Issue, nicht in der App, bis ein Mensch sie anhängt. Das kostet Ziel 1, nicht Ziel 2.
+  - Abhilfe: S2 urteilt die berichteten Seiten mit (unten).
+  - Ist mehr als die Hälfte der Überschneidungen dort eine echte neue Programmseite, ist B zu breit, und es folgt ein Nachtrag (etwa `sameCoreTitle` statt `similarTitle`).
+- **Ziel 1 ändert sich zweifach.** Erstens gilt eine entfernte Messseite, deren Angebote ein verbliebenes eigenes Angebot überschneiden, nicht mehr als wiedergefunden. Zweitens macht S die Abdeckung strenger. Das hilft dem Finden (keine stille Abdeckung zu anderer Stunde), macht aber die Zählung „gefunden“ in `pflege-stichprobe` strenger. Abhilfe: Kontrolllauf Seed 49 nach N6-1 (N6-2), bestanden mit 8 von 8 wie N5-2. Fällt er darunter, wird die Ursache an `lauf.json` und `ziel1.md` getrennt nach S und B ausgewiesen, und der Nutzer entscheidet.
+- **S bringt mehr Kandidaten zum Anhängen.** Seiten, die bisher still zu anderer Stunde abgedeckt waren, kommen unter „würde anhängen“. Das sind in der Regel echte neue Angebote. S2 urteilt sie wie alle anderen.
+- **Issue wird länger.** Berichtete Seiten ruhen 8 Wochen wie `deckungsgleich` und kommen nicht jede Woche wieder.
+- **Der Widerspruch der Uhrzeit bleibt im Bestand.** B löst ihn nicht, es macht ihn sichtbar. Welche Quelle gilt, klärt der Mensch über den Katalog (`hint` an der ET-Seite oder Anhang der Website samt `abgelehnt` für die ET-Seite).
+
+#### Messung in Trockenlauf 2 und Mindestzahl
+
+- **Trockenlauf 2** (S2): die zweite Hälfte der Liste von 3f8d4f96 (33 Teilnehmer ab dem ersten nach `kath-st-martin-nordstadt`) plus die Teilnehmer, die seither dazukamen. Er läuft wie in Schritt F, auf dem Commit von N6-1 auf `main`, nach N6-2.
+- **Gewertet wird**, was in der Konfiguration des Live-Gangs unter „würde anhängen“ steht: `PFLEGE_WIEDERHOLEN = false`, `TERMINE_HINTS = "bericht"`, S und B.
+- **Zusätzlich urteilt der Agent die Seiten unter „Nur berichtet“**, getrennt und ohne Wertung für Ziel 2:
+  - bei „Überschneidung“ entweder „zweite Fassung“ (B hat recht) oder „Programmseite“ (B kostet);
+  - bei „Hinweis an einer Terminseite“ die Zahl für N4 wie bisher.
+- **Schatten des zweiten Versuchs:** nur gezählt, nicht geurteilt.
+- **Mindestzahl** (Schritt F: mindestens 10 geurteilte Seiten über beide Trockenläufe):
+  - Gezählt werden die **gewerteten** Seiten jedes Laufs, nach den Regeln, mit denen er lief. Seiten, die nach Vorrang aus der Wertung fallen, zählen nicht, denn sie stünden mit dem Rückbau gar nicht unter „würde anhängen“. Seiten unter „Nur berichtet“ zählen nicht, denn sie gehen nicht live.
+  - Trockenlauf 1 bringt **4** (BRK, Lutherkirche, famalie, hebanne-schulz). Dass Lutherkirche mit B und hebanne-schulz mit G heute nur berichtet würden, ändert daran nichts: Geurteilt wurde, was der Finder und der Beweis vorschlugen. Es fehlen mindestens 6.
+  - Die erste Hälfte brachte 6 Seiten. Nach B, G und dem Rückbau stünden davon nur 2 unter „würde anhängen“ (BRK, famalie), dazu, was S von den 16 Seiten `deckungsgleich` freigibt (nicht nachgerechnet). S2 bringt also wahrscheinlich weniger als 6.
+  - Dann folgt nach Schritt F ein **Trockenlauf über alle Teilnehmer ohne `only`**, frühestens vier Wochen nach S2. Schon geurteilte URLs zählen nicht noch einmal (`normalizeUrl`). Sein Ziel 2 gilt wie in S2.
+  - Reicht auch das nicht für 10, entscheidet der Nutzer.
+  - Live geht es erst danach. Das verschiebt N1 voraussichtlich in den Januar 2027. Das ist hingenommen, weil Ziel 2 das Gate ist.
+- **Zeile in `evals/results.md`** wie in Schritt F, dazu eine Spalte „nur berichtet (davon Überschneidung, davon Programmseiten)“.
+
+#### Befund: `Crawl-delay` (nicht Teil dieses Plans)
+
+st-martin-nuernberg.de setzt `Crawl-Delay: 60200` (Sekunden). Der Lauf rief dort 30 Seiten im Takt 1/s ab. Die Pipeline beachtet `Crawl-delay` nicht. Plan 0048 hat das gestrichen („später, wenn eine Website es verlangt“), und diese Website verlangt es jetzt, auch wenn der Wert offensichtlich unsinnig ist. Das löst ein eigener Plan, **Plan 0063** (wird parallel geschrieben). Er ist **Voraussetzung vor N1 live**. Ob S2 vorher laufen darf, ist eine offene Frage (unten).
+
+#### Schritte
+
+- **N6-0** (mit diesem Nachtrag, umgesetzt): `PFLEGE_WIEDERHOLEN = false` samt Test; `evals/results.md`, Abschnitt „Seitenfinder – Ziel 2“ mit den bestätigten Urteilen.
+- **N6-1:** `/plan-review` dieses Nachtrags, dann der Nutzerentscheid N1. Danach die Umsetzung S, B und G test-first, `pnpm verify`. E2E entfällt, denn es ist nur Pipeline. `/arch-review` ist nach CLAUDE.md nicht nötig: kein neues Modul, keine Abhängigkeit, kein Schema, weniger als 200 Zeilen. Die CI auf `main` muss grün sein.
+- **N6-2:** Kontrolllauf Seed 49 wie N5-2, bestanden mit 8 von 8.
+- **N6-3:** Trockenlauf 2 (S2) wie oben, Urteil, Bestätigung durch den Nutzer, Zeile in `evals/results.md`.
+- **N6-4**, falls die Mindestzahl fehlt: Trockenlauf über alle, frühestens vier Wochen nach N6-3.
+- **Danach** N1 nach der neuen Fassung, Plan 0063 live, dann S3.
+
+**Offene Fragen an den Nutzer:**
+1. N1: B wie empfohlen (mit S und G), oder A, C? S ist ein Fehler und kommt in jedem Fall.
+2. Mindestzahl: Zählen nur gewertete Seiten (Empfehlung, Trockenlauf 1 bringt 4) oder alle geurteilten (6)?
+3. Darf S2 vor Plan 0063 laufen? Empfehlung: nein, wenn Plan 0063 in wenigen Tagen live ist. Sonst ja, mit einer Liste der Hosts mit `Crawl-delay` aus den robots.txt des Laufs für Plan 0063.
+
 ## Nutzerentscheide (entschieden 2026-12-12, nach Empfehlung; Nachtrag 3)
 
-- **N1 – Live ohne Abnahme je Seite.** Voraussetzung: Ziel 2 in beiden Trockenläufen erreicht. Empfehlung: dann live; Rücknahme per Revert und `abgelehnt`; die ersten zwei Live-Läufe prüft ein Mensch nachträglich. Alternative: dauerhaft Trockenlauf mit Vorschlägen im Issue (wie Plan 0045, S3b). **Entschieden: Empfehlung** (Nachtrag 3).
+- **N1 – Live ohne Abnahme je Seite.** Voraussetzung: Ziel 2 in beiden Trockenläufen erreicht. Empfehlung: dann live; Rücknahme per Revert und `abgelehnt`; die ersten zwei Live-Läufe prüft ein Mensch nachträglich. Alternative: dauerhaft Trockenlauf mit Vorschlägen im Issue (wie Plan 0045, S3b). **Entschieden: Empfehlung** (Nachtrag 3). **Neu zu entscheiden nach Trockenlauf 1** (Ziel 2 verfehlt): Optionen und Empfehlung in Nachtrag 6.
 - **N3 – Ziel 1 verfehlt (6 von 10).** Die Lücken liegen am Budget von 20 Abrufen (3) und an der Streuung von Haiku (2). Optionen: (a) Budget je Anbieter auf 30 und Startseiten aus dem Katalog nicht mitzählen; (b) im Beweis bei „ohne Ertrag“ einmal wiederholen (Haiku schwankt), oder Sonnet nur für den Beweis (weicht von M2 ab: dann misst der Beweis nicht mehr, was nachts entsteht); (c) Ziel 1 auf ≥ 6 senken. Empfehlung: (a), danach neu messen; (b) nur als Wiederholung mit Haiku. **Entschieden: Empfehlung**; (b) nur, wenn Ziel 1 nach (a) verfehlt bleibt (Nachtrag 3, Schritte A–E). **Neu entschieden nach D2 (Nachtrag 5), nach Empfehlung: Option C.** Ziel 1 wird Nutzenmaß (gepoolt ≥ 70 %), `PFLEGE_WIEDERHOLEN = true`, dazu die Korrekturen K und H2 und der Blätter- und Formularausschluss. Gate für den Live-Gang ist Ziel 2.
-- **N4 – Anbieter mit Hinweis an einer Terminseite.** Live nur berichten (wie Orts-`hint`) oder anhängen mit Vermerk und Abnahme? Empfehlung: nach dem Trockenlauf zu Ziel 2 entscheiden, mit der Zahl der falschen Anhänge aus diesem Grund. **Entschieden: Empfehlung**, mit der Regel aus Nachtrag 3 (mindestens ein falscher Anhang → nur berichten).
+- **N4 – Anbieter mit Hinweis an einer Terminseite.** Live nur berichten (wie Orts-`hint`) oder anhängen mit Vermerk und Abnahme? Empfehlung: nach dem Trockenlauf zu Ziel 2 entscheiden, mit der Zahl der falschen Anhänge aus diesem Grund. **Entschieden: Empfehlung**, mit der Regel aus Nachtrag 3 (mindestens ein falscher Anhang → nur berichten). **Ergebnis nach Trockenlauf 1: N4 = 2, nur berichten** (Schritt G, Nachtrag 6).
 - **N2 – Takt.** Empfehlung: wöchentlich je Netz, ausgefallene Seiten zuerst (ADR 0033, Punkt 4). Alternative: zusätzlich täglich nach dem Nachtlauf mit `--only` für neue Fälle `dauerhaft`, für schnelleren Ersatz. **Entschieden: Empfehlung**, mittwochs 04:30 UTC für `vgn` (E5), kein täglicher Lauf.
 
 ## Kosten
@@ -1722,7 +1902,7 @@ Nach Nutzervorgabe kein Kriterium. Ein Pflegelauf ruft je Anbieter höchstens 30
   - Sammelkalender-Hosts ausgeschlossen;
   - Präzision in zwei Trockenläufen vor dem Live-Gang;
   - Revert und `abgelehnt`.
-- **Zweite Fassung einer vorhandenen Seite.** Abhilfe: das lockere Kriterium `covered`; Vergleich auch gegen vorübergehend ausgefallene Einheiten und `kandidaten`; simulierter Nachtlauf mit `mergeParts`.
+- **Zweite Fassung einer vorhandenen Seite.** Abhilfe: das lockere Kriterium `covered`; Vergleich auch gegen vorübergehend ausgefallene Einheiten und `kandidaten`; simulierter Nachtlauf mit `mergeParts`. Zwei Quellen mit verschiedener Uhrzeit derselben Gruppe deckt das nicht (Trockenlauf 1, Lutherkirche); Abhilfe nach Nachtrag 6 (Entwurf): Überschneidung nur berichten.
 - **Termine am falschen Ort.** Abhilfe nach Nachtrag 2: Eval-Falle `fremder-ort` (C), falls nötig „weglassen und melden“ (D); Anbieter mit Orts-`hint` nur berichten; Abnahme je Seite (Ziel 2).
 - **Ein Anhang extrahiert den ganzen Anbieter neu** (Plan 0048, E3 nach Nachtrag 1: Der Auszug jeder Einheit nennt alle Seiten des Anbieters). Jede Neuextraktion kann IDs kosten (Plan 0048, S0: 87–96 % gehalten zwischen zwei Läufen desselben Modells). Abhilfe: das ID-Gate (Nachtrag 2, B), denn ein Anhang ändert den Auszug und damit die Fassung der übrigen Einheiten.
 - **Ersatz kommt zu spät.** Abhilfe: Ruhezeit hängt an `stand`, Gruppe 1 der Reihenfolge, Durchlauf-Test.
