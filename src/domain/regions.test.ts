@@ -95,6 +95,15 @@ describe("Gebiet je Region (Plan 0050, S2c)", () => {
     expect(territoryStatus(t, { municipality: "Nürnberg" })).toBe("draussen");
   });
 
+  it("Fürth: Ortsteil als `city` zählt über den Kreis der kreisfreien Stadt (Eval S3, B-3: Heilig Geist)", () => {
+    // Nominatim zu „Max-Planck-Straße 15, 90766 Fürth“: city „Unterfürberg“, county „Fürth“
+    const t = REGIONS.fuerth.territory;
+    expect(territoryStatus(t, { municipality: "Unterfürberg", county: "Fürth" })).toBe("drin");
+    expect(territoryStatus(REGIONS.nuernberg.territory, { municipality: "Unterfürberg", county: "Fürth" })).toBe(
+      "draussen",
+    );
+  });
+
   it("ohne Gemeinde und Kreis: unbekannt", () => {
     expect(territoryStatus(REGIONS.nuernberg.territory, {})).toBe("unbekannt");
     expect(territoryStatus(REGIONS.fuerth.territory, { municipality: null })).toBe("unbekannt");

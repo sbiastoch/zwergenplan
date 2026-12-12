@@ -33,7 +33,10 @@ export interface Territory {
   label: string;
   /** Gemeinde = `city ?? town ?? municipality ?? village`, `municipality` nicht als Verwaltungsgemeinschaft („(VGem)“) */
   municipalities: readonly string[];
-  /** `county`; Nominatim liefert bei Nürnberg keins, bei der Stadt Fürth „Fürth“, beim Landkreis „Landkreis Fürth“ */
+  /**
+   * `county`; Nominatim liefert bei Nürnberg keins, bei der Stadt Fürth „Fürth“, beim Landkreis „Landkreis Fürth“.
+   * Eine kreisfreie Stadt steht mit hier: Nominatim nennt Ortsteile auch als `city` („Unterfürberg“, Eval S3, B-3)
+   */
   counties?: readonly string[];
 }
 
@@ -76,7 +79,7 @@ export const REGIONS: Record<RegionId, Region> = {
       label:
         "Stadt Fürth und angrenzender Landkreis Fürth (Zirndorf, Oberasbach, Stein, Cadolzburg, Veitsbronn, Seukendorf)",
       municipalities: ["Fürth"],
-      counties: ["Landkreis Fürth"],
+      counties: ["Landkreis Fürth", "Fürth"],
     },
   },
   // 526 606 Einwohner am 31.12.2023, Fortschreibung auf Basis Zensus 2022: Bayerisches Landesamt für Statistik,
