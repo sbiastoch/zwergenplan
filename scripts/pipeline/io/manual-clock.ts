@@ -1,5 +1,5 @@
 /**
- * Nur für Tests (Plan 0063): eine Uhr, die der Test vorstellt, für `setAbruf("neu", clock)` und `hostQueue(clock)`.
+ * Nur für Tests (Plan 0063): eine Uhr, die der Test vorstellt, für `setAbruf("neu", clock)` und die Uhr des Seitenfinders.
  */
 import type { Clock } from "./clock.ts";
 
@@ -18,16 +18,21 @@ export function manualClock() {
           reject(signal.reason);
           return;
         }
-        const s = { at: t + ms, done: resolve };
-        sleepers.push(s);
-        signal?.addEventListener(
-          "abort",
-          () => {
-            sleepers.splice(sleepers.indexOf(s), 1);
-            reject(signal.reason);
+        const onAbort = () => {
+          const i = sleepers.indexOf(s);
+          if (i >= 0) sleepers.splice(i, 1);
+          reject(signal?.reason);
+        };
+        // beim Ende den Listener lösen, sonst sammelt ein langes Signal (Lauf-Abbruch) einen je Schlaf
+        const s = {
+          at: t + ms,
+          done: () => {
+            signal?.removeEventListener("abort", onAbort);
+            resolve();
           },
-          { once: true },
-        );
+        };
+        sleepers.push(s);
+        signal?.addEventListener("abort", onAbort, { once: true });
       }),
   };
   const advance = () => {

@@ -854,6 +854,22 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(gone.regions[0]?.klaerfaelle).toEqual([]);
   });
 
+  it("Fund-URL auf einem Host mit Crawl-delay über 10 s: Klärfall, nicht verworfen (Plan 0063, E4; Arch-Review Minor 8)", async () => {
+    const reason = "robots.txt: Crawl-delay 60 s über der Grenze 10 s";
+    // wie die Vorprüfung in `crawlFetcher`: ohne Abruf, Kosten 0
+    const slow: DiscoverDeps["crawlFetch"] = () => async (url) => ({
+      ok: false,
+      url,
+      reason,
+      cost: 0,
+      ohneAbruf: true,
+      crawlDelayS: 60,
+    });
+    const r = await run(tempData(), {}, { deps: { ...deps(one()), crawlFetch: slow } });
+    expect(r.regions[0]?.rejected).toEqual([]);
+    expect(r.regions[0]?.klaerfaelle[0]?.grund).toContain(reason);
+  });
+
   it("mögliche Dublette (ähnlicher Name, Ort ≤ 100 m): Klärfall, nicht aufgenommen", async () => {
     const twin = fixtureCatalog.find((p) => p.role === "anbieter" && p.venues.length > 0);
     if (twin?.role !== "anbieter") throw new Error("Fixture ohne Anbieter mit Ort");

@@ -2,6 +2,7 @@
  * HTTP für die Pipeline: User-Agent, robots.txt (Schalter `abruf`), Abstand je Host nach `Crawl-delay` (Plan 0063),
  * Timeout, Zeichensatz-Erkennung, 2 Wiederholungen bei Netz-/5xx-Fehlern.
  */
+import { AsyncLocalStorage } from "node:async_hooks";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { blockedUrl, nextHop } from "../lib/redirect.ts";
 import { type CrawlDelayStat, delayRefusal, paceDecision } from "../lib/robots.ts";
@@ -60,14 +61,35 @@ export class RobotsError extends Error {
 /** Schlüssel des Taktgebers: der Host ohne Schema, damit auch `http:` → `https:` den Abstand hält (Review, M4) */
 const hostKey = (url: string): string => new URL(url).host;
 
+/** Wartet, bis `p` erledigt ist; bricht `signal` ab, endet das Warten sofort (Arch-Review Minor 5) */
+async function untilOrAborted(p: Promise<void>, signal: AbortSignal | undefined): Promise<void> {
+  if (!signal) return p;
+  signal.throwIfAborted();
+  let onAbort = () => {};
+  const aborted = new Promise<never>((_, reject) => {
+    onAbort = () => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+  try {
+    await Promise.race([p, aborted]);
+  } finally {
+    signal.removeEventListener("abort", onAbort);
+  }
+}
+
 /**
  * Taktgeber je Host (Plan 0063, E2): Hat der Host einen Abstand, laufen seine Anfragen nacheinander, und jede wartet,
  * wenn sie an der Reihe ist, bis `Ende der vorigen + Abstand` (`paceDecision`). Ohne Abstand nur das Ende merken. Das
- * Ende jeder Anfrage zählt, auch der robots.txt, bevor ihr Wert bekannt ist.
+ * Ende jeder Anfrage zählt, auch der robots.txt, bevor ihr Wert bekannt ist. Einen einmal bekannten Abstand hält der
+ * Host auch für Anfragen ohne eigenen Wert, etwa die robots.txt eines zweiten Origins (`http:` neben `https:`; Arch-
+ * Review Minor 1). Eine Anfrage im eigenen Platz des Hosts (robots.txt beim Landen des Browsers, `withHostSlot`) läuft
+ * sofort, sonst wartete sie auf sich selbst.
  */
 function hostPacer(c: Clock) {
   const tail = new Map<string, Promise<void>>();
   const lastEnd = new Map<string, number>();
+  const known = new Map<string, number>();
+  const inSlot = new AsyncLocalStorage<string>();
   const requests = new Map<string, number>();
   const stats = new Map<
     string,
@@ -92,9 +114,11 @@ function hostPacer(c: Clock) {
     refuse(url: string, delayMs: number, reason: string): void {
       statOf(hostKey(url), delayMs).refused.push({ url, reason });
     },
-    async run<T>(url: string, delayMs: number | undefined, signal: AbortSignal | undefined, fn: () => Promise<T>) {
+    async run<T>(url: string, own: number | undefined, signal: AbortSignal | undefined, fn: () => Promise<T>) {
       const host = hostKey(url);
-      if (!delayMs) return timed(host, fn);
+      if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
+      const delayMs = own ?? known.get(host);
+      if (!delayMs || inSlot.getStore() === host) return timed(host, fn);
       const prev = tail.get(host) ?? Promise.resolve();
       let release = () => {};
       const mine = new Promise<void>((r) => {
@@ -105,8 +129,7 @@ function hostPacer(c: Clock) {
         prev.then(() => mine),
       );
       try {
-        await prev;
-        signal?.throwIfAborted();
+        await untilOrAborted(prev, signal);
         const st = statOf(host, delayMs);
         const d = paceDecision({ delayMs, lastEndMs: lastEnd.get(host), now: c.now(), waitedMs: st.waitedMs });
         if ("refuse" in d) {
@@ -118,7 +141,7 @@ function hostPacer(c: Clock) {
           await c.sleep(d.waitMs, signal);
           st.waitedMs += d.waitMs;
         }
-        return await timed(host, fn);
+        return await inSlot.run(host, () => timed(host, fn));
       } finally {
         release();
       }
@@ -172,12 +195,19 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
  */
 async function admit(url: string, opts: RequestOptions): Promise<number | undefined> {
   const delayMs = await checkRobots(url, opts);
-  const refusal = delayRefusal(delayMs, opts.maxCrawlDelayMs);
-  if (refusal && delayMs !== undefined) {
-    pacer.refuse(url, delayMs, refusal);
-    throw new RobotsError(refusal, "gesperrt", delayMs / 1000);
-  }
+  const refusal = crawlDelayRefusal(url, delayMs, opts.maxCrawlDelayMs);
+  if (refusal && delayMs !== undefined) throw new RobotsError(refusal, "gesperrt", delayMs / 1000);
   return delayMs;
+}
+
+/**
+ * Grund, wenn der Abstand über der Grenze liegt (`delayRefusal`), und dann in der Statistik vermerkt; auch für die
+ * Vorprüfung des Seitenfinders, die ohne Abruf ablehnt (Plan 0063, E4, E6; Arch-Review Minor 4)
+ */
+export function crawlDelayRefusal(url: string, delayMs: number | undefined, maxDelayMs?: number): string | undefined {
+  const refusal = delayRefusal(delayMs, maxDelayMs);
+  if (refusal && delayMs !== undefined) pacer.refuse(url, delayMs, refusal);
+  return refusal;
 }
 
 /** Zeitgrenze über die Uhr; `clear` beendet sie (Plan 0063, E2: je Sprung mit dem Restbudget; Review, M1) */

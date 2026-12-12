@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
 import type { Clock } from "./clock.ts";
-import { robotsCached, setAbruf } from "./http.ts";
+import { crawlDelayStats, robotsCached, setAbruf } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
 
@@ -337,6 +337,17 @@ describe("crawlFetcher: Crawl-delay (Plan 0063, E4)", () => {
     });
     expect(r.crawlDelay).toEqual(["https://langsam.de/ (60 s)"]);
     expect(r.gesperrt).toEqual([]);
+    // die Ablehnung der Vorprüfung steht auch in der Statistik des Laufs (Arch-Review Minor 4)
+    expect(crawlDelayStats()).toEqual([
+      {
+        host: "langsam.de",
+        delayS: 60,
+        // nur die robots.txt
+        requests: 1,
+        waitedMs: 0,
+        refused: [{ url: "https://langsam.de/", reason: "robots.txt: Crawl-delay 60 s über der Grenze 10 s" }],
+      },
+    ]);
   });
 
   it("Abstand 10 s: erkundet, im Abstand von 10 s", async () => {

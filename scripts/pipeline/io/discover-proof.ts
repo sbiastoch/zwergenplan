@@ -86,11 +86,15 @@ const technicalFetch = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =
  * PDF oder eine unerreichbare robots.txt sind zwar `voruebergehend`, blieben aber oft dauerhaft kaputt im Katalog und
  * fallen deshalb weg. Die Klasse kennt diese Unterscheidung nicht, und sie im Abruf einzuführen änderte den Nachtlauf;
  * daher entscheidet hier der Grund (`reasonOf` in `io/fetch-inputs.ts`, „HTTP 503 für …“, „fetch failed (ECONNRESET)“).
+ * Eine erschöpfte Wartezeit je Host (`Crawl-delay`, `paceDecision` in `lib/robots.ts`) liegt am Lauf, nicht an der
+ * Seite: Sie bleibt im Eintrag (Plan 0063, Arch-Review M-1). Ausgeschlossen sind nur Sperre und unerreichbare robots.txt.
  */
 const RETRYABLE =
-  /\bHTTP (?:429|5\d\d)\b|Zeitüberschreitung|fetch failed|\b(?:ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|UND_ERR_\w+)\b/;
+  /\bHTTP (?:429|5\d\d)\b|Zeitüberschreitung|fetch failed|\b(?:ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|UND_ERR_\w+)\b|Wartezeit je Host \([^)]*\) erschöpft/;
 const retryable = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
-  technicalFetch(unit) && !/robots\.txt/.test(unit.reason ?? "") && RETRYABLE.test(unit.reason ?? "");
+  technicalFetch(unit) &&
+  !/robots\.txt (?:sperrt|nicht erreichbar)/.test(unit.reason ?? "") &&
+  RETRYABLE.test(unit.reason ?? "");
 
 /**
  * Ertragsbeweis (E7.6): Abruf nach dem Eintrag, dann `proveFetched`. Der Gesamtstatus des Abrufs ist `fehler`, sobald

@@ -310,6 +310,14 @@ module.exports = {
       },
     },
     {
+      name: "pipeline-manual-clock-tests-only",
+      severity: "error",
+      comment:
+        "Die vorstellbare Uhr ist nur für Tests (Plan 0063, Arch-Review Minor 3): Produktivcode nutzt realClock aus io/clock.ts.",
+      from: { path: "^scripts/", pathNot: "\\.test\\.ts$" },
+      to: { path: "^scripts/pipeline/io/manual-clock\\.ts$" },
+    },
+    {
       name: "playwright-only-in-pipeline-browser",
       severity: "error",
       comment:

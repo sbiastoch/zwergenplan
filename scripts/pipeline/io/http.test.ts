@@ -394,8 +394,11 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     // fremder Host: sofort nach dem Laden seiner robots.txt
     expect(f.at("https://b.example.net/ziel")[0]).toBe(20_000);
     await drive(m, fetchPage("http://a.example.net/x", { fetchImpl: f.impl }));
+    // auch die robots.txt des zweiten Origins hält den bekannten Abstand des Hosts (Arch-Review Minor 1)
+    expect(f.at("http://a.example.net/robots.txt")).toEqual([30_000]);
     const [http] = f.at("http://a.example.net/x");
-    expect(f.at("https://a.example.net/x")[0]).toBe((http ?? 0) + 10_000);
+    expect(http).toBe(40_000);
+    expect(f.at("https://a.example.net/x")[0]).toBe(50_000);
   });
 
   it("Wiederholung nach 5xx wartet max(2 s, Abstand)", async () => {
@@ -526,6 +529,50 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     expect(err).toMatchObject({ name: "AbortError" });
     expect(m.now()).toBe(0);
     expect(f.at("https://a.example.net/kurse")).toEqual([]);
+  });
+
+  it("Abbruch in der Schlange: sofort, auch wenn die Anfrage davor noch wartet (Arch-Review Minor 5)", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
+      "https://a.example.net/eins": ok("1"),
+      "https://a.example.net/zwei": ok("2"),
+    });
+    const first = fetchPage("https://a.example.net/eins", { fetchImpl: f.impl });
+    const controller = new AbortController();
+    let second: unknown;
+    fetchPage("https://a.example.net/zwei", { fetchImpl: f.impl, signal: controller.signal }).then(
+      (v) => {
+        second = v;
+      },
+      (e) => {
+        second = e;
+      },
+    );
+    await settle();
+    controller.abort();
+    await settle();
+    expect(second).toMatchObject({ name: "AbortError" });
+    expect(m.now()).toBe(0);
+    expect((await drive(m, first)).body).toBe("1");
+    expect(f.at("https://a.example.net/zwei")).toEqual([]);
+  });
+
+  it("withHostSlot: robots.txt eines zweiten Origins im eigenen Platz verklemmt nicht (Arch-Review Minor 1)", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = timedFetch(m, {
+      "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
+      "http://a.example.net/robots.txt": robotsTxt(""),
+    });
+    await drive(m, checkPageUrl("https://a.example.net/x", { fetchImpl: f.impl }));
+    // wie `checkLanding` im Browser: gelandet auf http, robots.txt dort noch nicht geladen
+    await drive(
+      m,
+      withHostSlot("https://a.example.net/x", () => checkPageUrl("http://a.example.net/y", { fetchImpl: f.impl })),
+    );
+    expect(f.at("http://a.example.net/robots.txt")).toEqual([10_000]);
   });
 
   it("withHostSlot: fn läuft im Platz, mit Abstand zur vorigen Anfrage", async () => {

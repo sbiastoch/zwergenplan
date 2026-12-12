@@ -1,22 +1,33 @@
 /**
  * Abruf des Seitenfinders (Plan 0049, E1): über `io/http.ts` mit robots.txt (der Aufrufer setzt `setAbruf("neu")`),
- * eine Warteschlange je Host über den ganzen Lauf (höchstens ein Abruf je Sekunde, auch über Anbieter hinweg), Browser
+ * eine Warteschlange je Host über den ganzen Lauf (Abstand max(1 s, `Crawl-delay`), auch über Anbieter hinweg; Plan
+ * 0063), Browser
  * bei `jsRendered` oder Bot-Schutz auf Plattformen, PDF über `pdftotext`. Die Auswahl steht in `lib/site-crawl.ts`.
  */
 import { botWall } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
-import { delayRefusal } from "../lib/robots.ts";
 import { type CrawlFetch, type CrawlScope, kindOf, SEITENFINDER_MAX_DELAY_S, wantsBrowser } from "../lib/site-crawl.ts";
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
 import { type Clock, realClock } from "./clock.ts";
 import { pdftotext, reasonOf } from "./fetch-inputs.ts";
-import { checkPageUrl, decodeBody, fetchBytes, RobotsError, robotsActive, robotsCached } from "./http.ts";
+import {
+  checkPageUrl,
+  crawlDelayRefusal,
+  decodeBody,
+  fetchBytes,
+  RobotsError,
+  robotsActive,
+  robotsCached,
+} from "./http.ts";
 
-/** Abstand je Host (Ziel 4) */
+/** Mindestabstand je Host (Ziel 4); einen größeren `Crawl-delay` hält der Taktgeber in `io/http.ts` (Plan 0063, E2) */
 export const HOST_GAP_MS = 1000;
 
-/** Warteschlange je Host: Aufrufe für denselben Host laufen nacheinander, mit `HOST_GAP_MS` Abstand */
+/**
+ * Warteschlange je Host: Aufrufe für denselben Host laufen nacheinander, mit mindestens `HOST_GAP_MS` Abstand; mit
+ * `Crawl-delay` wartet der Abruf darin zusätzlich beim Taktgeber, zusammen also max(1 s, `Crawl-delay`)
+ */
 export function hostQueue(clock: Clock = realClock) {
   const tail = new Map<string, Promise<unknown>>();
   const last = new Map<string, number>();
@@ -96,7 +107,7 @@ export function crawlFetcher(
       const check = () => checkPageUrl(url, robotsOpts);
       // geladen: aus dem Cache, ohne Abstand der Warteschlange; sonst lädt die Prüfung die robots.txt
       const delayMs = await (robotsCached(origin) ? check() : deps.queue(url, check));
-      const refusal = delayRefusal(delayMs, maxCrawlDelayMs);
+      const refusal = crawlDelayRefusal(url, delayMs, maxCrawlDelayMs);
       if (refusal === undefined || delayMs === undefined) return undefined;
       return { ok: false, url, reason: refusal, cost: 0, ohneAbruf: true, crawlDelayS: delayMs / 1000 };
     } catch (e) {

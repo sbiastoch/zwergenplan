@@ -231,6 +231,9 @@ describe("proveEntry: Ertrag je Seite und Gründe", () => {
     ["Bot-Schutz (Cloudflare)", false],
     ["leeres PDF", false],
     ["robots.txt nicht erreichbar (HTTP 503)", false],
+    ["robots.txt sperrt /kurse", false],
+    // Plan 0063, Arch-Review M-1: die Wartezeit liegt am Lauf, nicht an der Seite
+    ["robots.txt: Crawl-delay 60 s, Wartezeit je Host (15 Min.) erschöpft", true],
   ])(
     "Abruffehler „%s“ einer Seite, die andere mit Ertrag: behalten = %s (Arch-Review 3, Minor 1)",
     async (reason, kept) => {
