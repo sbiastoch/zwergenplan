@@ -400,6 +400,11 @@ test.describe("Liste im Ausschnitt und Statusleiste (Plan 0059, Nachtrag 1)", ()
     expect(await token()).toBe("transparent");
     // Erst das System-Schema wechseln (die App setzt data-theme dabei neu), dann die Wahl nachstellen
     await page.emulateMedia({ colorScheme: "dark" });
+    // Der Effekt von useTheme auf das change-Ereignis läuft nach dem Rendern; ohne Warten löschte er in WebKit das
+    // unten gesetzte data-theme="light" wieder (CI rot 2026-12-12)
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 0)))),
+    );
     await page.evaluate(() => document.documentElement.removeAttribute("data-theme"));
     expect(await token()).toBe("transparent");
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
