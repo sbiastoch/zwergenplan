@@ -15,6 +15,7 @@ import type { DiscoverState, PflegeErgebnis, Seite } from "../lib/discover-state
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import {
+  type AnhaengenFile,
   careOrder,
   comparisonRaws,
   durableUnitIds,
@@ -321,7 +322,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   writeFileSync(join(o.runDir, "kosten.jsonl"), costJsonl(calls, { run: "pflege", date: o.today }));
   for (const [regionId, s] of Object.entries(states))
     writeFileSync(join(o.runDir, `${regionId}.json`), `${JSON.stringify(s, null, 2)}\n`);
-  writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(append, null, 2)}\n`);
+  // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1)
+  writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(append satisfies AnhaengenFile, null, 2)}\n`);
   const lauf: PflegeLauf = {
     datum: o.today,
     modell: o.modell,

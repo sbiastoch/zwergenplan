@@ -240,8 +240,8 @@ S5 misst für Suche, Namenssuche und Bewerten Modell **und** Effort, je zwei gü
 
 ### E8 – Grenzen, Budget im Lauf, G3
 
-- **Bremsen:** `DISCOVER_BRAKES` (`scripts/pipeline/lib/cost.ts`) und `DISCOVER_BUDGET_MIN` (`scripts/pipeline/io/discover.ts`).
-  - Ab S1: 1500 Aufrufe, 150 Mio. Tokens, 240 Min. Dazu setzt S1 `timeout-minutes` des Jobs `entdecken` direkt auf 330. Ab S6 kommt der Wert aus `timeout` (Plan 0049, E5: Budget + 90).
+- **Bremsen:** `DISCOVER_BRAKES` und `DISCOVER_BUDGET_MIN`, beide in `scripts/pipeline/lib/cost.ts` (dorthin gezogen mit Plan 0049, Nachtrag 3, Schritt B).
+  - Ab S1: 1500 Aufrufe, 150 Mio. Tokens, 240 Min. S1 setzte `timeout-minutes` des Jobs `entdecken` direkt auf 330. Seit Plan 0049, Nachtrag 3, Schritt B kommt der Wert aus der Ausgabe `timeout` des Jobs `modus` (Budget + 90: 330 fürs Entdecken, 210 für die Pflege).
   - Die Obergrenze ist ein Job von 330 Minuten; GitHub erlaubt höchstens 6 Stunden. S6 setzt die Bremsen auf das Doppelte des größten gemessenen Laufs, aber nie über diese Grenze.
   - Reicht die Zeit für `vgn` (zwei Regionen) nicht, bekommt jede Region einen eigenen Job.
   - Die `workflow_dispatch`-Standards ziehen mit.

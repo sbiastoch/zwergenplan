@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt (Branch); nächstes: `/arch-review` für B und C, D Ziel 1 neu messen)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); nächstes: D Ziel 1 neu messen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1169,3 +1169,14 @@ Unabhängiger Review von Nachtrag 3 und ADR 0033, Nachtrag 2. Kein Blocker. Alle
 - 11 ADR 0033, Punkt 4 verweist auf Nachtrag 2; dort ist `use: info` genannt (ruft der Nachtlauf nicht ab, bleibt aber freie Startseite, weil der Katalogeintrag ihre Zahl begrenzt). „Kosten“ und „Risiken“ nennen 30.
 
 Entscheide des Koordinators zu den offenen Fragen aus Nachtrag 3: Ampel rot bei jedem vorzeitigen Ende, auch am Zeitbudget; „mindestens die Hälfte abgedeckt“ gilt.
+
+## Arch-Review A–C (2026-12-12) – Verdict: OK
+
+Keine Blocker, keine Major. Alle sechs Minors sind eingearbeitet:
+
+1. `anhaengen.json`: `io/pflege.ts` schreibt mit `satisfies AnhaengenFile`, der Test zu `lauf.json` liest die Datei mit dem Schema. `pflege-ziel1` meldet einen Lesefehler als Annotation `::warning::` und endet weiter mit Exit 0.
+2. `causeOf` sucht die Seite über `url` oder `finalUrl` und den Kandidaten über das Ziel der Weiterleitung. Neue Ursachen: „Erkundung: <fehler>“, „Abruf: <grund>“ und „Beweis nicht gelaufen“. Ein überzogenes Budget (mehr als 30 Abrufe) zählt als „Budget“. Jeder Fall hat einen Test.
+3. `samplePool` nimmt die Regel für Startseiten aus `crawlScope(...).starts`, ohne Kopien von `hasPlaceholder` und `rootOf`; dazu ein Test mit Platzhalter-Seite.
+4. `discover.yml` lehnt `lauf=pflege` mit abweichendem `max_calls`, `max_tokens` oder `max_new` ab. Die Zeile der Ampel nennt den Lauf.
+5. `WOCHENTAG_UTC` ist aus dem Workflow-Test entfernt.
+6. Plan 0050 nennt `DISCOVER_BUDGET_MIN` in `lib/cost.ts` und `timeout` aus dem Job `modus`.

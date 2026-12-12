@@ -108,6 +108,9 @@ jobs:
           INPUT_STICHPROBE: ${{ inputs.stichprobe }}
           INPUT_BOOTSTRAP: ${{ inputs.bootstrap }}
           INPUT_TERMS: ${{ inputs.terms }}
+          INPUT_MAX_CALLS: ${{ inputs.max_calls }}
+          INPUT_MAX_TOKENS: ${{ inputs.max_tokens }}
+          INPUT_MAX_NEW: ${{ inputs.max_new }}
           INPUT_EVAL: ${{ inputs.eval }}
           INPUT_MODEL: ${{ inputs.model }}
           INPUT_EFFORT: ${{ inputs.effort }}
@@ -149,6 +152,10 @@ jobs:
             [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
             [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
               || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz vgn)"
+            # Bremsen und G3 des Entdeckens: die Pflege nimmt PFLEGE_BRAKES; abweichend lieber ablehnen als übergehen
+            # (Standardwerte wie die Eingaben oben, Test: discover-workflow.test.ts)
+            [[ "${INPUT_MAX_CALLS:-1500}" == 1500 && "${INPUT_MAX_TOKENS:-150000000}" == 150000000 \
+              && "${INPUT_MAX_NEW:-30}" == 30 ]] || fehler "max_calls, max_tokens und max_new gelten nur fürs Entdecken"
             [[ -z "$INPUT_ONLY" || -z "$INPUT_STICHPROBE" ]] || fehler "stichprobe oder only, nicht beides"
             re_only='^[a-z0-9-]+(,[a-z0-9-]+)*$'
             [[ -z "$INPUT_ONLY" || "$INPUT_ONLY" =~ $re_only ]] || fehler "only: Komma-Liste von Anbieter-IDs erwartet"
@@ -404,12 +411,13 @@ jobs:
     steps:
       - env:
           MODUS: ${{ needs.modus.outputs.modus }}
+          ART: ${{ needs.modus.outputs.lauf }}
           AMPEL: ${{ needs.entdecken.outputs.ampel }}
           LAUF: ${{ needs.entdecken.result }}
           PUSH: ${{ needs.veroeffentlichen.result }}
           COMMITS: ${{ needs.entdecken.outputs.commits }}
         run: |
-          echo "Ampel ${AMPEL:-unbekannt}, Entdecken ${LAUF}, Veröffentlichen ${PUSH} (Modus ${MODUS})" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Ampel ${AMPEL:-unbekannt}, Lauf ${ART:-entdecken} ${LAUF}, Veröffentlichen ${PUSH} (Modus ${MODUS})" | tee -a "$GITHUB_STEP_SUMMARY"
           rot=0
           [[ "$AMPEL" == rot || -z "$AMPEL" ]] && rot=1
           [[ "$LAUF" != success ]] && rot=1

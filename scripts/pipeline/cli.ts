@@ -953,8 +953,10 @@ function pflegeZiel1Cmd() {
     writeFileSync(join(runDir, "ziel1.md"), md);
     print(`Ziel 1: ${r.treffer} von ${r.zeilen.length} wiedergefunden; ${join(runDir, "ziel1.md")}`);
   } catch (e) {
-    md = `# Ziel 1 nicht auswertbar\n\n${e instanceof Error ? e.message : String(e)}\n`;
-    console.error(`⚠ ${md.trim()}`);
+    // misst nur und endet grün, aber sichtbar: Annotation im Lauf und Text im Job-Summary
+    const grund = e instanceof Error ? e.message : String(e);
+    md = `# Ziel 1 nicht auswertbar\n\n${grund}\n`;
+    console.error(`::warning::Ziel 1 nicht auswertbar: ${grund.split("\n")[0]}`);
   }
   if (summary) appendFileSync(summary, md);
 }

@@ -28,9 +28,7 @@ import {
   PFLEGE_CRAWL,
 } from "./site-crawl.ts";
 import { unitIdOf, unitsOf } from "./units.ts";
-import { normalizeUrl, parseUrl } from "./url.ts";
-
-type Programm = Anbieter["programme"][number];
+import { normalizeUrl } from "./url.ts";
 
 /** Eine Seite im Pool: Anbieter, URL aus dem Katalog, Einheit in `data/raw` und die Angebote, die sie allein liefert */
 export interface PoolPage {
@@ -52,24 +50,32 @@ export const Stichprobe = z.object({
 });
 export type Stichprobe = z.infer<typeof Stichprobe>;
 
-const hasPlaceholder = (url: string) => /\{(von|bis)\}/.test(url);
-const rootOf = (url: string) => {
-  const u = parseUrl(url);
-  return u ? `${u.origin}/` : undefined;
-};
-
 /** Teilnehmer wie im Pflegelauf (ohne `coveredBy`, `skipCrawl`), ohne Orts-`hint`, mit mindestens zwei Terminseiten */
 function eligible(p: Provider): p is Anbieter {
   if (p.role !== "anbieter" || p.coveredBy || p.skipCrawl || ortsHint(p)) return false;
   return unitsOf(p, { candidates: false, hadKandidaten: false }).length >= 2;
 }
 
-/** Terminseite, die abgerufen wird und weder `url` noch Wurzel des Eintrags ist (sonst bliebe sie Startseite, M3) */
-function measurable(p: Anbieter, g: Programm): boolean {
-  if (g.use !== "termine" || g.blocked || g.request || hasPlaceholder(g.url)) return false;
-  const n = normalizeUrl(g.url);
-  const root = rootOf(p.url);
-  return n !== undefined && n !== normalizeUrl(p.url) && (root === undefined || n !== normalizeUrl(root));
+/** Eintrag ohne die Seite `index` und der Katalog dazu, so wie der Messlauf sie sieht (M2) */
+function without(p: Anbieter, index: number, catalog: readonly Provider[]) {
+  const entry: Anbieter = { ...p, programme: p.programme.filter((_, j) => j !== index) };
+  return { entry, catalog: catalog.map((x) => (x.id === p.id ? entry : x)) };
+}
+
+const startSet = (p: Anbieter, catalog: readonly Provider[]) =>
+  new Set(crawlScope(p, catalog).starts.flatMap((u) => normalizeUrl(u) ?? []));
+
+/**
+ * Messbar ist eine Terminseite, die der Seitenfinder mit ihr als Startseite abruft (`crawlScope`: ohne `blocked`,
+ * `request` und Platzhalter) und die ohne sie keine Startseite mehr ist. `url` und Wurzel bleiben Startseite und würden
+ * ohne Suche wiedergefunden (M3); die Regel dafür kennt allein `crawlScope` (Arch-Review A–C, Minor 3).
+ */
+function measurable(p: Anbieter, index: number, catalog: readonly Provider[]): boolean {
+  const g = p.programme[index];
+  const n = g && normalizeUrl(g.url);
+  if (!g || !n || g.use !== "termine" || !startSet(p, catalog).has(n)) return false;
+  const rest = without(p, index, catalog);
+  return !startSet(rest.entry, rest.catalog).has(n);
 }
 
 /**
@@ -94,12 +100,11 @@ export function samplePool(o: {
     const raw = o.raws[p.id];
     const units = raw && isV2(raw) ? raw.units : {};
     for (const [i, g] of p.programme.entries()) {
-      if (!measurable(p, g)) continue;
+      if (!measurable(p, i, o.catalog)) continue;
       const einheit = unitIdOf(g);
       const state = units[einheit];
       if (!state || state.klasse === "dauerhaft") continue;
-      const entry: Anbieter = { ...p, programme: p.programme.filter((_, j) => j !== i) };
-      const catalog = o.catalog.map((x) => (x.id === p.id ? entry : x));
+      const { entry, catalog } = without(p, i, o.catalog);
       const scope = crawlScope(entry, catalog);
       const n = normalizeUrl(g.url) ?? "";
       const reachable = inScope(g.url, scope) || (isPlatform(g.url) && (o.linked[p.id]?.has(n) ?? false));
@@ -132,7 +137,7 @@ export function samplePool(o: {
 export function linkCheckStarts(catalog: readonly Provider[]): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const p of catalog) {
-    if (!eligible(p) || !p.programme.some((g) => measurable(p, g) && isPlatform(g.url))) continue;
+    if (!eligible(p) || !p.programme.some((g, i) => isPlatform(g.url) && measurable(p, i, catalog))) continue;
     const entry: Anbieter = { ...p, programme: p.programme.filter((g) => !isPlatform(g.url)) };
     out[p.id] = crawlScope(entry, catalog).starts.filter((u) => !isPlatform(u));
   }
@@ -188,15 +193,24 @@ const same = (a: string | undefined, b: string) => a !== undefined && normalizeU
 const coversHalf = (neu: readonly Offer[], erwartet: readonly Offer[], today: string) =>
   erwartet.length > 0 && erwartet.filter((e) => coveredBy(e, neu, today)).length * 2 >= erwartet.length;
 
-/** Ursache eines Fehlschlags aus `lauf.json`, in fester Reihenfolge (Schritt C) */
+/**
+ * Ursache eines Fehlschlags aus `lauf.json`, in fester Reihenfolge (Schritt C; Arch-Review A–C, Minor 2). Die Seite
+ * steht unter ihrer URL oder ihrem Ziel nach Weiterleitungen, der Kandidat unter dem Ziel (`rankPages`).
+ */
 function causeOf(url: string, row: PflegeLauf["anbieter"][number] | undefined): string {
   if (!row) return "nicht gelaufen";
-  const kandidat = row.kandidaten.find((k) => same(k.url, url));
-  if (kandidat) return `Beweis: ${kandidat.ergebnis}`;
-  if (row.gesperrt.some((u) => same(u, url))) return "robots.txt";
+  if (row.fehler) return `Erkundung: ${row.fehler}`;
   const seite = row.seiten.find((s) => same(s.url, url) || same(s.finalUrl, url));
+  const target = seite ? (seite.finalUrl ?? seite.url) : url;
+  const kandidat = row.kandidaten.find((k) => same(k.url, target) || same(k.url, url));
+  if (kandidat) return `Beweis: ${kandidat.ergebnis}`;
+  if (row.gesperrt.some((u) => same(u, url) || same(u, target))) return "robots.txt";
+  if (seite && !seite.ok) return `Abruf: ${seite.grund}`;
+  // Kandidat ohne Beweis: Bremse, Zeitbudget oder Abbruch kam davor
+  if (seite?.kandidat) return "Beweis nicht gelaufen";
   if (seite?.grund === "Grenze 5 Kandidaten") return seite.grund;
   if (seite) return `Signal: ${seite.grund}`;
+  // eine Weiterleitung oder der Browser kann das Budget zuletzt überziehen
   return row.fetches >= PFLEGE_CRAWL.maxFetches ? "Budget" : "nicht erreicht";
 }
 

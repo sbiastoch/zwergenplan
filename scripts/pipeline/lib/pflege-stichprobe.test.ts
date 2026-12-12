@@ -142,6 +142,7 @@ const mix = mk("mix-test", "mix.example", [
   page("https://mix.example/verein"),
   page("https://mix.example/"),
   page("https://mix.example/alt"),
+  page("https://mix.example/kalender?von={von}&bis={bis}"),
   page(KIKUDOO),
 ]);
 const druck = mk("druck-test", "druck.example", [
@@ -195,7 +196,7 @@ describe("samplePool: erreichbare, nicht abgedeckte Seiten (Nachtrag 3, Schritt 
     for (const p of [einzeln, ortsHinweis, gedeckt, ausgelassen]) expect(ids.has(p.id)).toBe(false);
   });
 
-  it("Sammelkalender, Kontakt, blocked, request, Fremdhost, url, Wurzel, dauerhaft fallen weg (M3)", () => {
+  it("Sammelkalender, Kontakt, blocked, request, Platzhalter, Fremdhost, url, Wurzel, dauerhaft fallen weg (M3)", () => {
     expect(urls(all.filter((p) => p.anbieter === mix.id))).toEqual([
       "mix-test https://mix.example/gruppen",
       "mix-test https://mix.example/kurse",
@@ -373,6 +374,54 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
     expect(by["budget"]?.ursache).toBe("Budget");
     expect(by["offen"]?.ursache).toBe("nicht erreicht");
     expect(by["fehlt"]?.ursache).toBe("nicht gelaufen");
+  });
+
+  it("Weiterleitung, Abruffehler, Kandidat ohne Beweis, Budget überzogen, Fehler der Erkundung (Arch-Review A–C, Minor 2)", () => {
+    const zu = "https://zu.example/kurse";
+    const ziel = "https://zu.example/programm/kurse";
+    const cases = {
+      ...sample,
+      gezogen: [
+        gezogen("weiter", zu),
+        gezogen("weiter-signal", "https://ws.example/kurse"),
+        gezogen("abruf", "https://abruf.example/kurse"),
+        gezogen("ohne-beweis", "https://ob.example/kurse"),
+        gezogen("ueberzogen", "https://ue.example/kurse"),
+        gezogen("kaputt", "https://kaputt.example/kurse"),
+      ],
+    };
+    const redirected = { ...seite(zu, true, "5 künftige Daten"), finalUrl: ziel };
+    const r2 = scoreZiel1(
+      cases,
+      {
+        ...lauf,
+        anbieter: [
+          // Kandidaten tragen die URL nach der Weiterleitung (finalUrl)
+          row("weiter", { seiten: [redirected], kandidaten: [{ url: ziel, ergebnis: "deckungsgleich" }] }),
+          row("weiter-signal", {
+            seiten: [
+              { ...seite("https://ws.example/kurse", false, "kein Terminsignal"), finalUrl: "https://ws.example/k" },
+            ],
+          }),
+          row("abruf", { seiten: [{ ...seite("https://abruf.example/kurse", false, "HTTP 404"), ok: false }] }),
+          // Kandidat, aber kein Beweis (Bremse oder Zeitbudget davor)
+          row("ohne-beweis", { seiten: [seite("https://ob.example/kurse", true, "3 künftige Daten")] }),
+          // eine Weiterleitung zuletzt überzieht das Budget
+          row("ueberzogen", { fetches: 31 }),
+          row("kaputt", { fetches: 0, startAbrufe: 0, fehler: "DNS-Fehler" }),
+        ],
+      },
+      [],
+      "1",
+    );
+    expect(Object.fromEntries(r2.zeilen.map((z) => [z.anbieter, z.ursache]))).toEqual({
+      weiter: "Beweis: deckungsgleich",
+      "weiter-signal": "Signal: kein Terminsignal",
+      abruf: "Abruf: HTTP 404",
+      "ohne-beweis": "Beweis nicht gelaufen",
+      ueberzogen: "Budget",
+      kaputt: "Erkundung: DNS-Fehler",
+    });
   });
 
   it("Ergebniszeile für evals/results.md: Datum aus der Stichprobe, Abrufe gezählt (+ Startseiten)", () => {

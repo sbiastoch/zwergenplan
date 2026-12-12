@@ -68,8 +68,10 @@ const runModus = (env: Record<string, string>) => {
       REF: "refs/heads/main",
       BUDGET_ENTDECKEN: modus?.env?.["BUDGET_ENTDECKEN"] ?? "",
       BUDGET_PFLEGE: modus?.env?.["BUDGET_PFLEGE"] ?? "",
-      // Montag und Mittag: Die Tests kippen nicht mit Wochentag oder Uhrzeit des Testlaufs
-      WOCHENTAG_UTC: "1",
+      INPUT_MAX_CALLS: String(workflow.on.workflow_dispatch.inputs["max_calls"]?.default ?? ""),
+      INPUT_MAX_TOKENS: String(workflow.on.workflow_dispatch.inputs["max_tokens"]?.default ?? ""),
+      INPUT_MAX_NEW: String(workflow.on.workflow_dispatch.inputs["max_new"]?.default ?? ""),
+      // Mittag: Die Tests kippen nicht mit der Uhrzeit des Testlaufs
       JETZT_UTC: "12:00",
       ...env,
     },
@@ -193,6 +195,11 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
     expect(p({ INPUT_BOOTSTRAP: "true" })).toBe(1);
     expect(p({ INPUT_REGION: "fuerth" })).toBe(1);
     expect(p({ INPUT_TERMS: "krabbel" })).toBe(1);
+    // Bremsen und G3 des Entdeckens gelten nicht für die Pflege: abweichend abgelehnt statt still übergangen
+    expect(p({ INPUT_MAX_CALLS: "2000" })).toBe(1);
+    expect(p({ INPUT_MAX_TOKENS: "1" })).toBe(1);
+    expect(p({ INPUT_MAX_NEW: "5" })).toBe(1);
+    expect(runModus({ INPUT_MAX_CALLS: "2000" }).status).toBe(0);
     expect(p({ INPUT_ONLY: "a-1", INPUT_STICHPROBE: "49" })).toBe(1);
     expect(p({ INPUT_ONLY: "familientreff-beispiel,musikschule-beispiel" })).toBe(0);
     for (const only of ["A", "a b", "a,", ",a", "a;rm -rf /", "a,,b"]) expect(p({ INPUT_ONLY: only })).toBe(1);
@@ -262,6 +269,13 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
       env: { DIR: "${{ steps.stichprobe.outputs.dir }}", RUN_DIR: "${{ steps.pflege.outputs.run_dir }}" },
     });
     expect(steps[score]?.run).toBe('pnpm pipeline pflege-ziel1 --stichprobe "$DIR" --lauf "$RUN_DIR"\n');
+  });
+
+  it("Ampel nennt den Lauf", () => {
+    const step = workflow.jobs["ampel"]?.steps[0];
+    expect(step?.env?.["ART"]).toBe("${{ needs.modus.outputs.lauf }}");
+    expect(step?.run).toContain("Lauf ${ART:-entdecken} ${LAUF}");
+    expect(step?.run).not.toContain("Entdecken ${LAUF}");
   });
 
   it("Rechte: nur veroeffentlichen schreibt, alle anderen erben contents: read", () => {

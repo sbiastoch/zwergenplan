@@ -8,7 +8,7 @@ import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
-import { PflegeLauf } from "../lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
@@ -239,6 +239,11 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(lauf).toMatchObject({ datum: TODAY, modell: "haiku/high", kosten: { aufrufe: 1 } });
     expect(lauf.anbieter[0]).toMatchObject({ id: P, fetches: 1, startAbrufe: 2 });
     expect(lauf.anbieter[0]?.kandidaten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
+    // anhaengen.json liest die Messung von Ziel 1 mit demselben Schema (Arch-Review A–C, Minor 1)
+    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
+    expect(append.map((a) => [a.anbieter, a.page.url, a.neu.map((o) => o.title)])).toEqual([
+      [P, URL_C, ["Babymassage am Freitag"]],
+    ]);
     expect(lauf.anbieter[0]?.seiten).toEqual([
       { url: HOME, tiefe: 0, start: true, ok: true, kosten: 1, kandidat: false, grund: "kein Terminsignal" },
       { url: URL_A, tiefe: 0, start: true, ok: true, kosten: 1, kandidat: false, grund: "nie Kandidat" },
