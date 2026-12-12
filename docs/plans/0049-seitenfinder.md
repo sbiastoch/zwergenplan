@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 und 2, eingearbeitet; nächstes: dritter `/plan-review` von Nachtrag 4, dann D1, `/arch-review` und D2)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–D, G und H, Messregel „nicht erkennbar“, Abnahme mit `meiden` und Schritt E als Schatten; Reviews von Nachtrag 4, Runden 1 bis 3, eingearbeitet, Nachtrag 4 freigegeben; D1 in Umsetzung (Branch `plan-0049-n4`), danach `/arch-review` und D2)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -61,7 +61,7 @@ Plan 0045, S3b wollte solche Seiten nur vorschlagen. Ein Vorschlag, den ein Mens
      - Eine gezogene Seite ohne Kleinkindbezug im eigenen Text gilt als „nicht erkennbar“ und zählt nicht zu n.
      - Ein Lauf erreicht Ziel 1 mit mindestens 8 wiedergefunden bei n ≥ 8; mit n < 8 ist er ungültig.
      - Abgenommen wird mit vier Läufen: Seed 49 und 50, dazu 51 und 52, die die schon gemessenen Seiten meiden (`evals/pflege-ziel1-gemessen.json`).
-     - Dazu kommt die Gegenprobe: Mindestens 80 % der zuvor nie gezogenen, erkennbaren Seiten werden wiedergefunden. Einzelheiten in Nachtrag 4.
+     - Dazu kommt die Gegenprobe: Mindestens 80 % der zuvor nie gezogenen, erkennbaren Seiten aus allen Läufen der Abnahme werden wiedergefunden. Einzelheiten in Nachtrag 4.
 2. **Nur echte Programmseiten.**
    - Jede angehängte Seite liefert im Ertragsbeweis mindestens ein Angebot, das der Anbieter nicht schon hat (E2).
    - **Vor dem Live-Gang:** In zwei Trockenläufen (S1, S2) prüft ein Mensch jede Seite der Liste „würde anhängen“. Mindestens 90 % müssen Programmseiten des Anbieters sein, nicht eines fremden Veranstalters, und keine zweite Fassung einer vorhandenen Seite. Das ist Vorbedingung für N1.
@@ -71,7 +71,7 @@ Plan 0045, S3b wollte solche Seiten nur vorschlagen. Ein Vorschlag, den ein Mens
    - Für einen Anbieter, dessen Seite seit mindestens zwei Kalendertagen `dauerhaft` scheitert (`klasseSince`, `berlinIsoDate`), findet der nächste Pflegelauf die Ersatzseite, wenn die Website eine hat.
    - Das gilt auch, wenn die Ersatzseite vorher schon als `deckungsgleich` geprüft war.
    - Nachgewiesen mit einem Durchlauf-Test (Relaunch wie bei `die-familienbox`) und im Bericht des ersten Live-Laufs.
-4. **Höflich.** Je Anbieter und Lauf höchstens 20 Abrufe in der Erkundung und 5 Ertragsbeweise. Seit Nachtrag 3 (N3 a): höchstens 30 Abrufe, Startseiten aus dem Katalog nicht mitgezählt. Der Abruf, der das Budget erreicht, darf es um seine Weiterleitungen überziehen (höchstens `MAX_REDIRECTS`, 5), denn sie lassen sich nicht vorab ablehnen; den Browser begrenzt das Restbudget (Nachtrag 4). Von robots.txt gesperrte Seiten werden nicht abgerufen und zählen nicht (Nachtrag 4, A). robots.txt nach Plan 0048. Höchstens ein Abruf je Sekunde und Host, auch über Anbieter hinweg.
+4. **Höflich.** Je Anbieter und Lauf höchstens 20 Abrufe in der Erkundung und 5 Ertragsbeweise; ein zweiter Versuch (Nachtrag 4, Schritt E) ist Teil desselben Beweises. Seit Nachtrag 3 (N3 a): höchstens 30 Abrufe, Startseiten aus dem Katalog nicht mitgezählt. Der Abruf, der das Budget erreicht, darf es um seine Weiterleitungen überziehen (höchstens `MAX_REDIRECTS`, 5), denn sie lassen sich nicht vorab ablehnen; den Browser begrenzt das Restbudget (Nachtrag 4). Von robots.txt gesperrte Seiten werden nicht abgerufen und zählen nicht (Nachtrag 4, A). robots.txt nach Plan 0048. Höchstens ein Abruf je Sekunde und Host, auch über Anbieter hinweg.
 
 ## Nicht-Ziele
 
@@ -1190,7 +1190,7 @@ Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV un
     - Eine `RobotsError` mit `klasse: "gesperrt"` ergibt `{ ok: false, gesperrt: true, ohneAbruf: true, cost: 0 }`, ohne Seitenabruf.
     - Eine `RobotsError` mit `klasse: "voruebergehend"` (robots.txt unerreichbar) ergibt `{ ok: false, ohneAbruf: true, cost: 0 }` mit dem Grund aus der Vorprüfung (Review Runde 2, Minor 4). Auch hier wird die Seite nicht abgerufen. Der Abruf der robots.txt selbst zählt nach E1 nie.
     - Eine Sperre erst an einem Weiterleitungsziel (aus `fetchBytes`) kostet weiter `max(1, cost)`, denn da lief schon ein Abruf.
-  - **`lib/site-crawl.ts`, `visit`:** Ein Ergebnis mit `ohneAbruf` zählt 0, alles andere weiter `max(1, cost)`. Die Liste `gesperrt` bleibt nur für `gesperrt`, und `scoreZiel1` meldet „robots.txt“ wie bisher. Eine Seite hinter einer unerreichbaren robots.txt meldet es als „Abruf: <grund>“.
+  - **`lib/site-crawl.ts`, `visit`:** Ein Ergebnis mit `ohneAbruf` zählt 0, alles andere weiter `max(1, cost)`. Dasselbe gilt für `kosten` je Seite in `lauf.json` (`io/pflege.ts`, heute `Math.max(1, p.result.cost)`; Review Runde 3, Minor 1). Die Liste `gesperrt` bleibt nur für `gesperrt`, und `scoreZiel1` meldet „robots.txt“ wie bisher. Eine Seite hinter einer unerreichbaren robots.txt meldet es als „Abruf: <grund>“.
   - Gesperrte Seiten zählen damit nicht zum Budget. Sie kosten aber Zeit, wenn auch keine Wartezeit. Eine Obergrenze je Anbieter braucht es nicht: Die Zahl ist durch die Links der besuchten Seiten begrenzt.
 
 **B – Nähe zu den Seiten des Anbieters** (nur `rank: "pflege"`). Neu ist die reine Funktion `affinity(url, scope)` in `lib/site-crawl.ts`. Der Score in `linksOf` ist `linkScore(url, label, rank) + affinity(url, scope)`.
@@ -1293,10 +1293,15 @@ Gilt für Ziel 1 ab der nächsten Messung.
 - Der Nutzerentscheid N3 lässt (b) nur zu, wenn Ziel 1 nach (a) verfehlt bleibt. Die Erwartung oben hat keine Reserve, also ist das wahrscheinlich. Wird (b) erst danach gebaut, braucht es eine zweite Abnahme mit vier Läufen.
 - Darum kommt Schritt E schon mit D1, aber nur als **Schattenversuch** im Trockenlauf:
   - In `prove` (`io/pflege.ts`) läuft bei `ohne-ertrag` und ohne Abbruch einmal ein zweiter Beweis. Er nutzt dasselbe Modell (Haiku, M2) in einem frischen Verzeichnis `beweis/<id>/<n>-2/`, wie in Nachtrag 3, Schritt E.
-  - Sein Ergebnis steht als `zweiterVersuch: { ergebnis, neu }` am Kandidaten in `lauf.json` und `anhaengen.json`. Das Ergebnis des Kandidaten bleibt das des ersten Versuchs.
+  - Das Ergebnis des Kandidaten bleibt das des ersten Versuchs. Den zweiten Versuch halten zwei Dateien fest (Review Runde 3, Major 2):
+    - `lauf.json`: Der Kandidat bekommt `zweiterVersuch: { ergebnis, grund? }` (`PflegeLauf.kandidaten`, Schema in `lib/pflege.ts`; unbekannte Felder fielen beim Lesen weg, darum steht das Feld im Schema). Daraus nennt `causeOf` die Ursache „mit (b)“.
+    - `anhaengen.json`: Ergibt der zweite Versuch `anhaengen`, steht die Seite dort als eigener Eintrag mit `schatten: true` und den vollen neuen Angeboten (`neu: Offer[]`, wie die Einträge des ersten Versuchs). `AnhaengenFile` bekommt dafür `schatten: z.literal(true).optional()`. Nur so kann `coversHalf` auch in der zweiten Wertung die Hälfte des Erwarteten prüfen; `lauf.json` hält nur Titel und ersten Termin.
+    - Schatteneinträge zählen nicht zu „würde anhängen“, nicht zu `wuerde-anhaengen.json` und nicht zu den G3-Grenzen.
   - Beide Aufrufe zählen zu den Bremsen.
   - Im Live-Pfad (S2, Teil B) läuft der zweite Versuch nur mit `PFLEGE_WIEDERHOLEN = true` (`lib/pflege.ts`, Standard `false`). Dann zählt sein Ergebnis.
-- `scoreZiel1` wertet jeden Lauf zweimal aus: „Ziel 1 nach (a)“ wie oben und „Ziel 1 mit (b)“. In der zweiten Wertung zählt `zweiterVersuch` mit Ergebnis `anhaengen` wie ein Anhang. `ziel1.md` und die Ergebniszeile nennen beide.
+- `scoreZiel1` wertet jeden Lauf zweimal aus: „Ziel 1 nach (a)“ wie oben und „Ziel 1 mit (b)“.
+  - Die erste Wertung liest nur Einträge ohne `schatten`, die zweite alle. Ein Schatteneintrag trifft also wie ein Anhang, über die URL oder über `coversHalf`.
+  - `ziel1.md` und die Ergebniszeile nennen beide, ebenso die Gegenprobe (unten).
 - **Entscheid nach D2:**
   - Erreicht die Abnahme Ziel 1 nach (a), bleibt `PFLEGE_WIEDERHOLEN` aus.
   - Erreicht sie es erst mit (b), gilt (b) nach N3 als nötig, und `PFLEGE_WIEDERHOLEN` wird `true`, ohne neue Abnahme. Der Schatten ist dasselbe Verfahren wie der echte zweite Versuch: gleiches Modell, frisches Verzeichnis, gleicher Text.
@@ -1333,15 +1338,17 @@ Darum:
   - Je gezogener Seite setzt es `neu` (nicht in der Datei).
   - Mit `--meiden` zieht es zusätzlich bevorzugt solche Seiten.
   - `stichprobe.json` hält fest, ob gemieden wurde, und die Zahl der Seiten in der Datei.
-- **`pflege-ziel1`** schreibt neben `ziel1.md` die Datei `<runDir>/gemessen.json`. Das ist die Datei aus dem Repo plus die gezogenen Seiten dieses Laufs mit Run-ID, Seed, `neu`, `erkennbar` und `wiedergefunden`, nach `normalizeUrl` ohne Doppelte.
+- **`pflege-ziel1`** schreibt neben `ziel1.md` die Datei `<runDir>/gemessen.json`. Das ist die Datei aus dem Repo plus die gezogenen Seiten dieses Laufs mit Run-ID, Seed, `neu`, `erkennbar`, `wiedergefunden` (nach (a)) und `wiedergefundenMitB` (mit dem Schatten, Review Runde 3, Major 2), nach `normalizeUrl` ohne Doppelte.
   - Steht eine URL schon da, bleibt der ältere Eintrag. Eine Seite wird also nie zweimal neu.
-- **Kumulierte Gegenprobe** (Review Runde 2, M1): Bei einem Lauf mit `meiden` wertet `pflege-ziel1` alle Einträge der fortgeschriebenen Datei mit `neu: true` und `erkennbar !== false` aus, also auch die früherer Läufe.
-  - Ausgabe in `ziel1.md`: „Gegenprobe: y von m (abgestimmt y₁/m₁, sonst y₂/m₂)“, getrennt nach `abgestimmt`.
-  - So ergibt der zweite Lauf mit `meiden` das Ergebnis über beide.
-- **Übernahme:** Wer die Abnahme fährt, kopiert `gemessen.json` vor dem nächsten Lauf nach `evals/pflege-ziel1-gemessen.json` und committet.
+  - Die Datei ist im Format von Biome geschrieben (`JSON.stringify(…, null, 2)` und Zeilenende; der Test vergleicht mit `biome format`). Zur Sicherheit läuft beim Übernehmen `pnpm exec biome format --write` über die Datei (Review Runde 3, Minor 7).
+  - Scheitert das Schreiben, schreibt `pflege-ziel1` `ziel1.md` trotzdem. Die Zeile „Ziel 1 in diesem Lauf: …“ endet dann mit „; gemessen.json nicht geschrieben: <Fehler>“, und der Befehl endet mit Exit 1, damit niemand eine alte Datei übernimmt (Review Runde 3, Minor 7).
+- **Kumulierte Gegenprobe** (Review Runde 2, M1; Runde 3, Minor 2): Nach jedem Lauf wertet `pflege-ziel1` alle Einträge der fortgeschriebenen Datei mit `neu: true` und `erkennbar !== false` aus, also auch die früherer Läufe, mit oder ohne `meiden`.
+  - Ausgabe in `ziel1.md`: „Gegenprobe nach (a): y von m (abgestimmt y₁/m₁, sonst y₂/m₂)“ und darunter dieselbe Zeile „mit (b)“ über `wiedergefundenMitB` (fehlt das Feld, gilt `wiedergefunden`).
+  - So ergibt der letzte Lauf das Ergebnis über alle.
+- **Übernahme nach jedem Lauf** (Review Runde 3, Minor 2), auch nach einem ungültigen: Wer die Abnahme fährt, kopiert `gemessen.json` vor dem nächsten Lauf nach `evals/pflege-ziel1-gemessen.json`, formatiert sie mit Biome und committet. So zählt jede je gezogene Seite einmal, und keine wird in einem späteren Lauf wieder neu.
   - Der Commit ist Stufe C: `pnpm verify` läuft (`check:fast`, etwa 7 s). Auf `main` folgt die volle CI mit Deploy, etwa 10 Minuten. Auf einem Branch läuft sie ohne Deploy (Review Runde 2, Minor 10).
-  - Lauf 4 startet erst auf dem Commit mit der übernommenen Datei. Er unterscheidet sich vom Code-Commit der Läufe 1–3 nur in dieser Datei. Das nennt das Ergebnis.
-  - Für die vier Läufe samt Übernahme sind etwa 2 Stunden einzuplanen.
+  - Jeder Lauf startet erst auf dem Commit mit der übernommenen Datei des vorigen. Im Code unterscheiden sich diese Commits vom Code-Commit des ersten Laufs nur in dieser Datei (Review Runde 3, Minor 3). Unter `data/` können Nachtläufe dazwischen liegen. Darum nennt das Ergebnis je Lauf den Commit und den Datenstand, also den letzten Commit unter `data/` (`git log -1 --format=%h <commit> -- data/`).
+  - Für die vier Läufe samt Übernahmen sind etwa 2,5 Stunden einzuplanen.
 - **`discover.yml`:** neue Eingabe `meiden` (Boolean, Standard `false`), nur mit `stichprobe`. Sie gibt `--meiden` an `pflege-stichprobe` weiter. Damit hat der Workflow 14 Eingaben.
 
 **Läufe** (`lauf=pflege`, `modus=trocken`, nacheinander in der concurrency-Gruppe `daten`, auf dem Commit mit A–D, G, H, der Messregel und dem Schatten von Schritt E):
@@ -1350,11 +1357,15 @@ Darum:
 3. Seed 51 mit `meiden`; danach `gemessen.json` übernehmen und committen;
 4. Seed 52 mit `meiden`.
 
+Nach jedem Lauf wird `gemessen.json` übernommen (oben).
+
+**Verfahrensregel zum Auslösen** (Review Runde 3, Minor 4): Die Gruppe `daten` hält nur einen wartenden Lauf; ein zweiter wartender ersetzt ihn, und ein wartender Lauf arbeitet auf dem Stand seines Auslösens. Darum wird jeder Lauf erst ausgelöst, wenn der vorige beendet und seine Datei übernommen ist. Ausgelöst wird auch nicht kurz vor dem Nachtlauf (01:30 UTC) oder der Pflege (mittwochs 05:10 UTC): Ein Messlauf läuft gut 20 Minuten, und schneidet er das Fenster, lehnt `modus` ihn ab, oder er schiebt den Nachtlauf.
+
 Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool vom 2026-12-12 sind höchstens 7 bzw. 5 Seiten neu, je nachdem, welche der 7 Anbieter mit mehreren Seiten der Seed zieht.
 
 **Ziel 1 erreicht** heißt:
 - alle vier gültigen Läufe ergeben mindestens 8 von n, mit n ≥ 8;
-- **und** die Gegenprobe hält: Von den erkennbaren Seiten mit `neu: true` aus den Läufen 3 und 4 sind mindestens 80 % wiedergefunden, aufgerundet.
+- **und** die Gegenprobe hält: Von den erkennbaren Seiten mit `neu: true` aus allen Läufen der Abnahme (auch 1 und 2, falls der Pool sich änderte; Review Runde 3, Minor 2) sind mindestens 80 % wiedergefunden, aufgerundet. Maßgeblich ist die Wertung nach (a); die Wertung mit (b) gilt nur für den Entscheid aus „Schritt E mit D1“.
   - Jede URL zählt einmal (`normalizeUrl`).
   - Das ist dieselbe Quote wie 8 von 10, gemessen nur an Seiten, aus denen keine Korrektur abgeleitet ist.
   - Sind es weniger als 5 solche Seiten, zählt die Gegenprobe noch nicht. Dann kommt ein weiterer Lauf mit `meiden` dazu, Seed 53, danach 54 usw. bis 60.
@@ -1367,6 +1378,7 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
 - Die Schwelle gilt für beide Gruppen zusammen. Liegt „sonst“ bei mindestens 3 Seiten unter 80 %, ist das ein Befund für einen Nachtrag, auch wenn Ziel 1 erreicht ist.
 - Zusätzlich berichtet werden „Beweis erreicht“ und „Ziel 1 mit (b)“ aus dem Schatten. Ziel 4 gilt im selben Lauf wie bisher (`lauf.json`).
 - Die Ziehung hängt am Datum (künftige Termine). Ändert sich der Pool bis zur Abnahme, ziehen auch 49 und 50 andere Seiten. Das ist hinzunehmen; über `neu` sieht man es.
+- Lauf 1 und 2 prüfen außerdem, ob die analysierten Seiten aus 49 und 50 wiederkommen (Regression). Ist einer davon ungültig, zieht sein Ersatz ab Seed 61 andere Seiten. Das Ergebnis vermerkt dann „Regression nicht geprüft, Nutzer entscheidet“ (Review Runde 3, Minor 5).
 - **Danach** gilt der Entscheid aus „Schritt E mit D1“: Reicht erst (b), wird `PFLEGE_WIEDERHOLEN` gesetzt, ohne neue Abnahme. Verfehlt es auch mit (b), entscheidet der Nutzer neu (N3).
 
 #### Wirkung im Modus `alle` (Entdecken, Plan 0050, E4.1)
@@ -1404,7 +1416,7 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
   - „Altersangabe im Linktext zählt als Zielgruppe (Nachtrag 4, G, wie Herzschlag: ‚1,5-3 Jahre‘, ‚ab 6 Monaten‘)“;
   - „Zielgruppe zählt einmal: ‚Eltern-Kind-Krabbelgruppe für Familien‘ gibt +2, nicht +4 (Nachtrag 4, G)“.
 - M2:
-  - „`rank: "alle"` ordnet wie vor Nachtrag 4 (Nachtrag 4, M2)“: Die Testseite aus „Tiefe 2, Wörter vor Alphabet“ und ein Fall mit Geschwistern der Fund-URL. Die Reihenfolge mit `findScope` und `{ maxFetches: 20, freeStarts: false, rank: "alle" }` ist gleich der heutigen.
+  - „`rank: "alle"` ordnet wie vor Nachtrag 4 (Nachtrag 4, M2)“: Die Testseite aus „Tiefe 2, Wörter vor Alphabet“ und ein Fall mit Geschwistern der Fund-URL. Die Testseiten haben keine Feeds und keine Links mit `?anmelden` o. ä., denn A gilt auch im Modus `alle`. Nur dann ist die Reihenfolge mit `findScope` und `{ maxFetches: 20, freeStarts: false, rank: "alle" }` gleich der heutigen (Review Runde 3, Minor 6).
   - „A gilt auch im Modus alle“ (Feeds und `?anmelden` ausgelassen).
 - M1: „CrawlPage trägt score und naehe, Startseiten nicht (Nachtrag 4, M1)“.
 
@@ -1424,7 +1436,9 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
 - „Beweis: relevant über den zusammengezogenen Text (Nachtrag 4, D)“;
 - „lauf.json mit score und naehe (Nachtrag 4, M1)“;
 - „Schatten: erst nichts, dann ein neues Angebot → Ergebnis bleibt ohne-ertrag, zweiterVersuch anhaengen, zwei Aufrufe; ohne Ertrag beide Male: zweiterVersuch ohne-ertrag (Nachtrag 4, Schritt E)“;
-- „PFLEGE_WIEDERHOLEN = true: das zweite Ergebnis zählt (Nachtrag 4, Schritt E)“.
+- „PFLEGE_WIEDERHOLEN = true: das zweite Ergebnis zählt (Nachtrag 4, Schritt E)“;
+- „Schatten in anhaengen.json mit schatten: true und vollen Angeboten, nicht in wuerde-anhaengen.json; zweiterVersuch in lauf.json übersteht PflegeLauf.parse (Nachtrag 4, Schritt E, Runde 3 Major 2)“;
+- „lauf.json: Seite ohne Abruf (robots.txt) mit kosten 0 (Nachtrag 4, A, Runde 3 Minor 1)“.
 
 **`lib/pflege-stichprobe.test.ts`:**
 - Messregel:
@@ -1434,15 +1448,18 @@ Lauf 4 meidet damit die tatsächlich in Lauf 3 gezogenen Seiten. Nach dem Pool v
   - „Ergebniszeile x/n (k nicht erkennbar)“;
   - „stichprobe.json ohne erkennbar gilt als erkennbar“;
   - „Beweis erreicht: b von n, davon wiedergefunden y (Nachtrag 4, Minor 10)“;
-  - „Ziel 1 nach (a) und mit (b): zweiterVersuch anhaengen zählt nur in der zweiten Wertung (Nachtrag 4, Schritt E)“.
+  - „Ziel 1 nach (a) und mit (b): zweiterVersuch anhaengen zählt nur in der zweiten Wertung (Nachtrag 4, Schritt E)“;
+  - „Schatteneintrag mit anderer URL trifft nur über coversHalf, und nur mit (b) (Nachtrag 4, Schritt E, Runde 3 Major 2)“.
 - `meiden` und `gemessen.json`:
   - „meiden: gemiedene URLs kommen nur, wenn ein Anbieter keine andere Seite hat (Nachtrag 4, B1)“;
   - „neu gegen die Datei im Repo, auch ohne meiden (Nachtrag 4, Minor 8)“;
   - „zwei verkettete Läufe: Lauf 3 schreibt gemessen.json, Lauf 4 meidet dessen Seiten, der Pool von Lauf 4 ist anders sortiert und um eine Seite verändert; keine Seite doppelt als neu, kumulierte Gegenprobe über beide, getrennt abgestimmt/sonst (Nachtrag 4, B1, M1)“;
   - „gemessen.json: ohne Doppelte nach normalizeUrl, älterer Eintrag bleibt; Schema `Gemessen`“;
-  - „die Datei im Repo besteht das Schema und nennt 15 Seiten“.
+  - „die Datei im Repo besteht das Schema, hat mindestens 15 Seiten, und die 15 analysierten URLs stehen mit `neu: false` darin“ (keine feste Zahl, denn nach jedem Lauf kommen Seiten dazu; Review Runde 3, Major 1);
+  - „gemessen.json ist im Format von Biome“ und „Schreibfehler: ziel1.md nennt ihn in der Zeile Ziel 1, Exit 1 (Runde 3, Minor 7)“.
 - Gegenprobe:
-  - „nicht erkennbare Seiten zählen nicht; unter 5 Seiten zählt sie noch nicht“.
+  - „nicht erkennbare Seiten zählen nicht; unter 5 Seiten zählt sie noch nicht“;
+  - „nach (a) und mit (b) getrennt; ohne wiedergefundenMitB gilt wiedergefunden (Runde 3, Major 2)“.
 
 **`scripts/lib/discover-workflow.test.ts`:** Die Eingabe `meiden` ist Boolean mit Standard `false` und nur mit `stichprobe` erlaubt; ohne `stichprobe` wird sie abgelehnt. Sie gibt `--meiden` an `pflege-stichprobe` weiter. Der Workflow hat höchstens 25 Eingaben.
 
@@ -1681,3 +1698,24 @@ Zweiter unabhängiger Review der überarbeiteten Fassung: 1 Blocker, 2 Major, 11
 10. Der Commit von `gemessen.json` zwischen Lauf 3 und 4 ist Stufe C (`pnpm verify`). Auf `main` folgt die volle CI; das ist in der Laufzeit der Abnahme eingeplant (etwa 2 Stunden).
 11. Schritt E kommt mit D1, aber als Schatten im Trockenlauf. Er hat etwa 30 Zeilen, und das ist klein. Die Abnahme wertet „nach (a)“ und „mit (b)“ im selben Lauf aus. Reicht erst (b), wird `PFLEGE_WIEDERHOLEN` ohne zweite Abnahme gesetzt. So bleibt der Nutzerentscheid N3 gewahrt: (b) gilt nur, wenn (a) nicht reicht.
 
+## Review Nachtrag 4, Runde 3 (2026-12-12) – Verdict: Freigabe mit Änderungen
+
+Dritter unabhängiger Review: 2 Major, 8 Minor, kein Blocker. Alles ist übernommen, nichts abgelehnt. Damit ist Nachtrag 4 freigegeben, D1 ist in Umsetzung.
+
+**Major**
+- **M1** Der Test „die Datei im Repo nennt 15 Seiten“ wäre nach der ersten Übernahme rot geworden. Übernommen: Schema gültig, mindestens 15 Seiten, die 15 analysierten URLs mit `neu: false`.
+- **M2** Die Wertung mit (b) hatte keinen vollständigen Datenweg: `coversHalf` braucht volle Angebote, `lauf.json` hält nur Titel und ersten Termin, und `anhaengen.json` nur Anhänge des ersten Versuchs. Übernommen:
+  - Ein zweiter Versuch mit `anhaengen` steht in `anhaengen.json` als Eintrag mit `schatten: true` und `neu: Offer[]`.
+  - `PflegeLauf.kandidaten` bekommt `zweiterVersuch: { ergebnis, grund? }` im Schema.
+  - `Gemessen.seiten[]` bekommt `wiedergefundenMitB?`, und die Gegenprobe steht nach (a) und mit (b).
+  - Test: Ein Schatteneintrag mit anderer URL trifft nur über `coversHalf`.
+
+**Minor**
+1. `kosten` je Seite in `lauf.json` ist für `ohneAbruf` 0, mit Test.
+2. `gemessen.json` wird nach jedem Lauf übernommen, auch nach einem ungültigen. Die Gegenprobe zählt alle Seiten mit `neu: true`.
+3. „Im Code nur in dieser Datei“; das Ergebnis nennt je Lauf Commit und Datenstand.
+4. Verfahrensregel: Jeder Lauf wird erst nach dem Ende des vorigen ausgelöst und nicht kurz vor Nachtlauf oder Pflege.
+5. Ist Lauf 1 oder 2 ungültig, prüft der Ersatz keine Regression: „Regression nicht geprüft, Nutzer entscheidet“.
+6. Der Test zu `rank: "alle"` nutzt Seiten ohne Feeds und `?anmelden`.
+7. Ein Schreibfehler von `gemessen.json` steht in der Zeile „Ziel 1 in diesem Lauf“, mit Exit 1. Die Datei ist im Format von Biome; beim Übernehmen läuft `biome format`.
+8. Ziel 4: Ein zweiter Versuch ist Teil desselben Beweises.
