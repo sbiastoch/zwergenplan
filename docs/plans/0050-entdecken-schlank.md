@@ -679,7 +679,9 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
    - Gesperrte Links fallen vor dem Bewerten aus der Linkliste der Seiten und damit aus `allowedUrls` (`withoutLinks` in `lib/discover-pages.ts`). Der Bericht nennt ihre Zahl als Hinweis.
    - Links auf nie besuchte Hosts prüft erst der Beweis, über Punkt 2 und die zweite Runde.
    - **Reihenfolge (Review 8, Minor):** Welche robots.txt schon geladen ist, hängt davon ab, welche der bis zu 4 parallelen Kandidaten ihre Erkundung schon beendet haben. Ein Link auf eine Plattform, die erst ein späterer Kandidat besucht, geht beim früheren noch ins Bewerten. Das ändert das Ergebnis nicht, nur den Weg: Punkt 2 und die zweite Runde fangen ihn. Läufe mit denselben Kandidaten können sich dadurch in der Zahl der Hinweise „von robots.txt gesperrt“ unterscheiden.
-4. **Vorübergehende Fehler streichen keine Seite (Review 8, M3):** Scheitert der Abruf einer Terminseite mit Klasse `voruebergehend` (429, 503, Netz) und hat eine andere Seite Ertrag, bleibt sie im Eintrag. Der Bericht vermerkt „Seite vorübergehend nicht abrufbar, behalten“, und der Nachtlauf versucht sie wieder. Gestrichen wird eine Seite nur bei `dauerhaft`, `gesperrt` oder wenn sie nach der Extraktion keinen Ertrag hat (`Proof.behalten` neben `ohne`).
+4. **Vorübergehende Fehler streichen keine Seite (Review 8, M3):** Scheitert der Abruf einer Terminseite mit HTTP 429, 5xx, Zeitüberschreitung oder einem Netzfehler und hat eine andere Seite Ertrag, bleibt sie im Eintrag. Der Bericht vermerkt „Seite vorübergehend nicht abrufbar, behalten“, und der Nachtlauf versucht sie wieder (`Proof.behalten` neben `ohne`).
+   - Gestrichen wird wie bisher bei `dauerhaft`, `gesperrt`, ohne Ertrag nach der Extraktion und bei den übrigen `voruebergehend`-Fehlern: 401/403, Bot-Schutz, leeres PDF, unerreichbare robots.txt (Arch-Review 3, Minor 1). Solche Seiten blieben sonst oft dauerhaft kaputt im Katalog.
+   - Die Fehlerklasse unterscheidet das nicht. Eine Unterklasse im Abruf änderte den Nachtlauf (Grenzen), deshalb entscheidet der Grund (`RETRYABLE` in `io/discover-proof.ts`, Texte aus `reasonOf`).
 
 **Mehrkosten (Review 8, Minor):** Punkt 1 lässt die etwa 10 Kandidaten je Lauf, die bisher am ersten gescheiterten Seitenabruf endeten, bis zur Extraktion laufen. Bei etwa 3 Seiten je Kandidat und $0,06 je Extraktionsaufruf (S3: $16,5 für 270 Aufrufe) sind das etwa $2 je Lauf, mit zweiter Runde und Neuaufbau bis $5.
 
@@ -690,6 +692,7 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
   - Alle Seiten 404 oder gesperrt: `nein` ohne `technisch`, mit `ohne` je Seite.
   - Alle 503: technisch.
   - 503 einer Seite, die andere mit Ertrag: `ja`, `ohne` leer, die Seite steht in `behalten`. 404 statt 503: die Seite steht in `ohne`.
+  - Je Grund: 429, 502, Zeitüberschreitung und „fetch failed (ECONNRESET)“ behalten; 403, Bot-Schutz, leeres PDF und „robots.txt nicht erreichbar (HTTP 503)“ gestrichen.
 - `http.test.ts`: `robotsBlockedKnown` meldet eine gesperrte URL eines geladenen Origins und fragt einen fremden Origin nicht an (der fremde Origin steht danach nicht im robots-Cache, `robotsCached`).
 - `discover-pages.test.ts`: `withoutLinks` entfernt die gesperrten Links.
 - `discover.test.ts`: Ein gesperrter Link steht weder in der Nachricht ans Bewerten noch in den erlaubten Programmseiten. Ein Totalausfall aus „gesperrt“ führt in die zweite Runde. Eine Seite mit 503 bleibt im aufgenommenen Eintrag, mit Hinweis.
@@ -771,16 +774,17 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 1. **Prompt** `discover-assess.md`, `venues`: „**jeder** Ort, an dem laut den Seiten Termine stattfinden, je Kursort ein Eintrag, auch Orte außerhalb des Gebiets (die prüft der Code und lässt sie weg)“. So bekommen Orte außerhalb den bestehenden `hint` „Termine an … weglassen“, statt am ersten Ort zu landen.
 2. **Prüfung der Terminseiten gegen die Orte** (`missingTowns` in `lib/discover-pages.ts`, rein):
    - Aus dem Text der erkundeten Terminseiten (`use: termine`, Text aus der Erkundung) kommen alle „PLZ Ort“ **im Adress-Kontext** (Review 8, M1):
-     - am Zeilenanfang, nach einem Komma oder nach „Straße Nr“; davor keine Ziffer, kein „-“, kein „/“ (Kurs- und Telefonnummern);
+     - nach einem Komma oder nach „Straße Nr“ (auch in der Vorzeile); am Zeilenanfang nur mit Komma nach dem Ort („90547 Stein, Hirseweg 7“), sonst wäre „91301 Babyschwimmen“ als eigene Zeile ein Ort (Arch-Review 3, Minor 2); davor keine Ziffer, kein „-“, kein „/“ (Kurs- und Telefonnummern);
      - PLZ 90000–91999 (Nürnberg, Fürth und Umland bis Schwabach, Erlangen und Bad Windsheim). Ein Termin weiter weg ist kein Fall für K4: Den Ort nimmt das Bewerten nach Punkt 1 selbst auf, und der Geocoder lässt ihn als „außerhalb“ weg;
      - der Ort ist ein Wort mit großem Anfangs- und sonst kleinen Buchstaben („PEKiP“ nicht), optional „Bad“, „St.“ oder „Sankt“ davor, Teile mit Bindestrich;
      - danach endet die Angabe (Zeilenende oder Satzzeichen), „91234 Babymassage für Neugeborene“ zählt also nicht.
      - Eine Gemeindeliste gibt es im Repo nicht. Sie wäre neue Pflege für denselben Zweck; die Regeln oben schließen die Fälle aus dem Review aus.
-   - Ein Ort fehlt, wenn weder eine Adresse des Bewertens noch die Gemeinde eines behaltenen Geocoder-Treffers seine PLZ oder seinen Namen enthält (Review 8, M2). Verglichen wird auf ganze Wörter („Fürther Straße 3, Nürnberg“ enthält Fürth nicht) und der Teil vor dem Bindestrich („Nürnberg-Eibach“ → „Nürnberg“). Ein Katalog-Ort zählt für die Stadt seiner Region. So streicht der `hint` nie die Termine am eigenen Ort, nur weil dessen Adresse die Stadt nicht nennt.
+   - Ein Ort fehlt, wenn weder eine Adresse des Bewertens noch Gemeinde, Stadtteil oder Adresse (`display`, mit PLZ) eines behaltenen Geocoder-Treffers seine PLZ oder seinen Namen enthält (Review 8, M2; Arch-Review 3, Minor 3: „90453 Katzwang“, PLZ fehlt in der Adresse des Bewertens). ä/ö/ü/ß gelten wie ae/oe/ue/ss („Nuernberg“, „Rosstal“). Verglichen wird auf ganze Wörter („Fürther Straße 3, Nürnberg“ enthält Fürth nicht) und der Teil vor dem Bindestrich („Nürnberg-Eibach“ → „Nürnberg“). Ein Katalog-Ort zählt für die Stadt seiner Region. So streicht der `hint` nie die Termine am eigenen Ort, nur weil dessen Adresse die Stadt nicht nennt.
    - Fehlende Orte gehen in den `hint` der Terminseiten: „Termine an <weggelassene Orte>, Orten in Stein weglassen (Ort nicht im Eintrag)“, dazu ein Hinweis im Bericht.
    - Wird der `hint` länger als 200 Zeichen, entsteht wie bisher ein Klärfall.
    - Lieber fehlen Termine als dass sie am falschen Ort stehen. Ein Ort derselben Stadt (GAG Lichtenhof) fällt so nicht auf; dafür ist Punkt 1 da.
    - Eine Geschäftsstelle im Seitenfuß mit anderer Stadt erzeugt einen überflüssigen, harmlosen `hint`.
+   - **Restpunkt (Arch-Review 3):** In der zweiten Runde übernimmt `replaceProgramme` den `hint` der ersten, ohne `missingTowns` für die neuen Terminseiten. K4 deckt Runde 2 also nicht ab. Kein Fix in diesem Nachtrag; kommt beim Archivieren nach `docs/ideas.md`, falls das Eval es nicht vorher braucht.
 
 **Tests:**
 - `discover-pages.test.ts`:
@@ -1119,3 +1123,16 @@ Selbst geprüft nach `.claude/agents/arch-reviewer.md`, weil in dieser Session k
 - **Minor, `docs/architecture.md` (Entdecken) nicht an K3 angeglichen.** Behoben: Region des Eintrags, `missingTowns`, behaltene Seiten und robots.txt im Ertragsbeweis.
 - **Minor, `prompt/discover-assess.md`, Regel „aufnehmen“, widersprach K3.2.** Behoben: Die Nachricht nennt „Weitere Regionen“, und ein Ort im Gebiet irgendeiner Region genügt (K3.2, letzter Punkt).
 - **Minor, SKILL.md: Wortlaut des `hint` passte nicht zum Code.** Angeglichen an „Termine an … weglassen (Ort nicht im Eintrag)“, samt Hinweis auf Städte nach K4.
+
+## Arch-Review 3 (unabhängig, 2026-12-12, Re-Review zu `f64f7652`) – Verdict: OK, drei Minors eingearbeitet
+
+`arch-reviewer`, Runde 2, von der Haupt-Session gestartet. Alle drei Minors sind test-first behoben.
+
+- **Minor 1, K1.4 behielt jede Seite mit `voruebergehend`,** also auch 401/403, Bot-Schutz, leeres PDF und eine unerreichbare robots.txt (`io/discover-proof.ts`). Eine dauerhaft kaputte Seite käme mit Hinweis in den Katalog und verschwände nie.
+  - Behoben: Behalten wird nur bei 429, 5xx, Zeitüberschreitung oder Netzfehler (`RETRYABLE`, nach dem Grund, weil eine Unterklasse den Nachtlauf änderte), alles andere wird gestrichen.
+  - Tests je Grund; Plan K1.4 und `docs/architecture.md` sind angeglichen.
+- **Minor 2, `PLZ_TOWN` am Zeilenanfang:** „91301 Babyschwimmen“ als eigene Zeile oder mit „:“ galt als Ort. Behoben: Am Zeilenanfang zählt „PLZ Ort“ nur mit Komma danach. Nach „Straße Nr“ in der Vorzeile greift die Regel davor. Negativ- und Positivtests.
+- **Minor 3, eigene Stadt als fehlend:** Das geschah bei fehlender PLZ in der Adresse des Bewertens, bei Schreibweisen wie „Nuernberg“/„Rosstal“ oder wenn nur der Stadtteil genannt war („90453 Katzwang“).
+  - Behoben: `words` gleicht ä/ö/ü/ß mit ae/oe/ue/ss ab, und `known` nimmt Stadtteil und `display` (Adresse mit PLZ aus Nominatim, neues Feld `VenueGeo.display`) der behaltenen Treffer hinzu.
+  - Tests in `discover-pages.test.ts` und `lib/discover.test.ts`.
+- **Notiz:** `replaceProgramme` übernimmt in der zweiten Runde den alten `hint` ohne `missingTowns` der neuen Terminseiten. Das steht als Restpunkt unter K4.2, kein Fix jetzt.

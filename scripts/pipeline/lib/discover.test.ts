@@ -688,6 +688,20 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
         expect(r.notes.join()).not.toMatch(/Städte ohne Ort/);
       });
 
+      it("Stadtteil und Adresse des Treffers zählen: „90453 Katzwang“ ohne hint (Arch-Review 3, Minor 3)", () => {
+        const kirche = { ...assessed, venues: [{ name: "Gemeindehaus", address: "Gemeindehaus" }] };
+        const geo = { lat: 49.37, lon: 11.05, municipality: "Nürnberg", district: "Katzwang" };
+        for (const g of [geo, { ...geo, district: undefined, display: "Kirchweg 1, 90453 Nürnberg" }]) {
+          const r = entryFromAssessment(kirche, {
+            ...ctx,
+            geos: [g],
+            pageTexts: new Map([[normalizeUrl(termin) ?? termin, "Pfarrsaal, 90453 Katzwang"]]),
+          });
+          if (!r.ok) throw new Error(r.grund);
+          expect(r.entry.programme.find((x) => x.url === termin)?.hint).toBeUndefined();
+        }
+      });
+
       it("zu viele Städte: hint über 200 Zeichen, Klärfall", () => {
         const towns = Array.from(
           { length: 12 },

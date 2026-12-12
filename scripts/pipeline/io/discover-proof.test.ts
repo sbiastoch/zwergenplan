@@ -218,6 +218,32 @@ describe("proveEntry: Ertrag je Seite und Gründe", () => {
     expect(p.behalten).toEqual([{ url: K1, grund: `nicht abrufbar: ${K1}: HTTP 503` }]);
   });
 
+  it.each([
+    ["HTTP 429", true],
+    ["HTTP 502", true],
+    ["Zeitüberschreitung", true],
+    ["fetch failed (ECONNRESET)", true],
+    ["HTTP 403", false],
+    ["Bot-Schutz (Cloudflare)", false],
+    ["leeres PDF", false],
+    ["robots.txt nicht erreichbar (HTTP 503)", false],
+  ])(
+    "Abruffehler „%s“ einer Seite, die andere mit Ertrag: behalten = %s (Arch-Review 3, Minor 1)",
+    async (reason, kept) => {
+      const p = await proveEntry(
+        entry,
+        ctx({ fetchInputs: fetchWith({ [K1]: reason }), extractor: extractor((u) => u === K2) }),
+      );
+      expect(p.kind).toBe("ja");
+      if (p.kind !== "ja") return;
+      const one = [{ url: K1, grund: `nicht abrufbar: ${K1}: ${reason}` }];
+      // behalten nur, was der Nachtlauf beim nächsten Mal wahrscheinlich abruft; 401/403, leeres PDF und eine
+      // unerreichbare robots.txt blieben sonst dauerhaft kaputt im Katalog
+      expect(p.behalten).toEqual(kept ? one : []);
+      expect(p.ohne).toEqual(kept ? [] : one);
+    },
+  );
+
   it("404 einer Seite, die andere mit Ertrag: Seite gestrichen, nicht behalten", async () => {
     const p = await proveEntry(
       entry,

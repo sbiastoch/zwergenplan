@@ -46,7 +46,7 @@ interface OhneErtrag {
 export type Proof =
   /**
    * `termine`: alle gebauten Termine für 0–3 mit Lage, für den Ertrag im Eval (Plan 0050, E6); `ohne`: Terminseiten
-   * ohne Ertrag, die wegfallen (E4.4); `behalten`: Terminseiten, deren Abruf vorübergehend scheiterte (429, 503, Netz):
+   * ohne Ertrag, die wegfallen (E4.4); `behalten`: Terminseiten, deren Abruf vorübergehend scheiterte (429, 5xx, Netz):
    * sie bleiben im Eintrag, der Nachtlauf versucht sie wieder (S3-Korrekturen, Review 8, M3); `fetched`: der Abruf,
    * für den Neuaufbau ohne neuen Abruf
    */
@@ -79,6 +79,18 @@ export type Proof =
  */
 const technicalFetch = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
   unit.klasse === undefined ? !GONE.test(unit.reason ?? "") : unit.klasse === "voruebergehend";
+
+/**
+ * Abruffehler, den der Nachtlauf beim nächsten Mal wahrscheinlich übersteht: 429, 5xx, Zeitüberschreitung, Netz
+ * (Arch-Review 3, Minor 1). Nur so eine Seite bleibt trotz Fehler im Eintrag (K1.4). 401/403, Bot-Schutz, ein leeres
+ * PDF oder eine unerreichbare robots.txt sind zwar `voruebergehend`, blieben aber oft dauerhaft kaputt im Katalog und
+ * fallen deshalb weg. Die Klasse kennt diese Unterscheidung nicht, und sie im Abruf einzuführen änderte den Nachtlauf;
+ * daher entscheidet hier der Grund (`reasonOf` in `io/fetch-inputs.ts`, „HTTP 503 für …“, „fetch failed (ECONNRESET)“).
+ */
+const RETRYABLE =
+  /\bHTTP (?:429|5\d\d)\b|Zeitüberschreitung|fetch failed|\b(?:ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|UND_ERR_\w+)\b/;
+const retryable = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
+  technicalFetch(unit) && !/robots\.txt/.test(unit.reason ?? "") && RETRYABLE.test(unit.reason ?? "");
 
 /**
  * Ertragsbeweis (E7.6): Abruf nach dem Eintrag, dann `proveFetched`. Der Gesamtstatus des Abrufs ist `fehler`, sobald
@@ -248,7 +260,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   // vorübergehend gescheiterter Abruf: kein Befund über die Seite, sie bleibt (Review 8, M3)
   const temporary = (url: string): boolean => {
     const unit = input.units.find((u) => u.id === unitIdOf({ url }));
-    return unit?.status === "fehler" && technicalFetch(unit);
+    return unit?.status === "fehler" && retryable(unit);
   };
   const ohne = pagesYield.ohne.filter((u) => !temporary(u)).map((url) => ({ url, grund: why(url) }));
   const behalten = pagesYield.ohne.filter(temporary).map((url) => ({ url, grund: why(url) }));

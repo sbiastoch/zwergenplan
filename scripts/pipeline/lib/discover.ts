@@ -363,6 +363,8 @@ export interface VenueGeo {
   county?: string | undefined;
   /** Treffer aus dem Katalog: gilt nur in dieser Region, ohne Gemeinde-Prüfung */
   catalogRegion?: RegionId | undefined;
+  /** Adresse des Treffers („Straße Nr, PLZ Ort“), für den Abgleich der Städte der Terminseiten (K4) */
+  display?: string | undefined;
 }
 
 /** Ort in der Region: in der bbox und im Gebiet (Gemeinde, Kreis) bzw. Katalog-Ort derselben Region (Plan 0050, S2c) */
@@ -490,12 +492,16 @@ export function entryFromAssessment(
   // ein Katalog-Ort gilt für die Stadt seiner Region; Review 8, M2)
   const towns = missingTowns(
     termineTexts,
-    located.map((x) => ({
-      address: x.v.address,
-      municipality: inside.some((i) => i.v === x.v)
-        ? (x.g?.municipality ?? (x.g?.catalogRegion ? REGIONS[x.g.catalogRegion].name : undefined))
-        : undefined,
-    })),
+    located.map((x) =>
+      inside.some((i) => i.v === x.v)
+        ? {
+            address: x.v.address,
+            municipality: x.g?.municipality ?? (x.g?.catalogRegion ? REGIONS[x.g.catalogRegion].name : undefined),
+            district: x.g?.district,
+            display: x.g?.display,
+          }
+        : { address: x.v.address },
+    ),
   );
   if (towns.length > 0) notes.push(`Terminseiten nennen Städte ohne Ort im Eintrag: ${towns.join(", ")}`);
   const omitted = [

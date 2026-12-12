@@ -258,6 +258,32 @@ describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korre
     ).toEqual([]);
   });
 
+  it("Zeilenanfang nur mit Komma nach dem Ort oder Straße mit Nummer davor (Arch-Review 3, Minor 2)", () => {
+    const nbg = at("Musterweg 1, 90402 Nürnberg");
+    expect(missingTowns(["Kurse\n91301 Babyschwimmen\n91302 Babymassage:\nKurse:\n91303 Krabbelgruppe."], nbg)).toEqual(
+      [],
+    );
+    expect(missingTowns(["Gemeindehaus\n90547 Stein, Hirseweg 7"], nbg)).toEqual(["Stein"]);
+    expect(missingTowns(["Hirseweg 7\n90547 Stein"], nbg)).toEqual(["Stein"]);
+  });
+
+  it("Umlaute und ß gleich ae/oe/ue/ss: „Nuernberg“, „Rosstal“ (Arch-Review 3, Minor 3)", () => {
+    expect(missingTowns(["Pfarrsaal, 90402 Nürnberg"], at("Musterweg 1, Nuernberg"))).toEqual([]);
+    expect(missingTowns(["Turnhalle, 90574 Roßtal"], at("Schulweg 2, Rosstal"))).toEqual([]);
+  });
+
+  it("Stadtteil und Adresse des Treffers zählen: „90453 Katzwang“ (Arch-Review 3, Minor 3)", () => {
+    const text = ["Pfarrsaal, 90453 Katzwang"];
+    expect(missingTowns(text, [{ address: "Kirchweg 1", municipality: "Nürnberg", district: "Katzwang" }])).toEqual([]);
+    // die PLZ steht nur in der Adresse aus Nominatim, nicht in der des Bewertens
+    expect(
+      missingTowns(text, [
+        { address: "Gemeindehaus", municipality: "Nürnberg", display: "Kirchweg 1, 90453 Nürnberg" },
+      ]),
+    ).toEqual([]);
+    expect(missingTowns(text, [{ address: "Gemeindehaus", municipality: "Nürnberg" }])).toEqual(["Katzwang"]);
+  });
+
   it("PLZ außerhalb von 90000–91999 zählt nicht", () => {
     expect(missingTowns(["Messe, 80331 München"], at("Musterweg 1, 90402 Nürnberg"))).toEqual([]);
   });

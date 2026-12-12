@@ -114,40 +114,56 @@ export function withoutLinks(pages: readonly FindPage[], blocked: ReadonlySet<st
 }
 
 /**
- * „PLZ Ort“ nur im Adress-Kontext (Review 8, M1): am Zeilenanfang, nach einem Komma oder nach „Straße Nr“; davor keine
- * Ziffer, kein „-“ und kein „/“ (Kurs- und Telefonnummern). Der Ort ist ein Wort mit großem Anfangs- und sonst kleinen
- * Buchstaben („PEKiP“ nicht), optional „Bad“, „St.“ oder „Sankt“ davor und Teile mit Bindestrich, und danach endet die
- * Angabe (Zeilenende oder Satzzeichen; „91234 Babymassage für …“ nicht). PLZ nur 90000–91999: Nürnberg, Fürth und ihr
+ * „PLZ Ort“ nur im Adress-Kontext (Review 8, M1): nach einem Komma, nach „Straße Nr“ (auch in der Vorzeile) oder am
+ * Zeilenanfang, dort aber nur mit Komma nach dem Ort („90547 Stein, Hirseweg 7“; „91301 Babyschwimmen“ allein nicht,
+ * Arch-Review 3, Minor 2); davor keine Ziffer, kein „-“ und kein „/“ (Kurs- und Telefonnummern). Der Ort ist ein
+ * Wort mit großem Anfangs- und sonst kleinen Buchstaben („PEKiP“ nicht), optional „Bad“, „St.“ oder „Sankt“ davor und
+ * Teile mit Bindestrich, und danach endet die Angabe (Zeilenende oder Satzzeichen; „91234 Babymassage für …“ nicht). PLZ nur 90000–91999: Nürnberg, Fürth und ihr
  * Umland bis Schwabach, Erlangen und Bad Windsheim. Ein Termin weiter weg ist kein Fall für K4: Solche Orte nimmt das
  * Bewerten selbst auf (Prompt), und der Geocoder lässt sie als „außerhalb“ weg. Eine Gemeindeliste gibt es im Repo nicht;
  * sie wäre neue Pflege für denselben Zweck.
  */
 const PLZ_TOWN =
-  /(?:^|,|(?<=\p{L}\.?[ \t][1-9]\d{0,3}[a-z]?\s))[ \t]*(9[01]\d{3})[ \t]+((?:(?:Bad|St\.|Sankt)[ \t]+)?\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)*)(?=[ \t]*(?:$|[,;.:()]))/gmu;
+  /(?:,|(?<=\p{L}\.?[ \t][1-9]\d{0,3}[a-z]?\s)|(^))[ \t]*(9[01]\d{3})[ \t]+((?:(?:Bad|St\.|Sankt)[ \t]+)?\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)*)(?=[ \t]*(?:$|[,;.:()]))/gmu;
 
-/** Wörter in Kleinschrift, mit Leerzeichen gerahmt, für den Vergleich ganzer Wörter („Fürther“ ist nicht „Fürth“) */
+/**
+ * Wörter in Kleinschrift, mit Leerzeichen gerahmt, für den Vergleich ganzer Wörter („Fürther“ ist nicht „Fürth“);
+ * ä/ö/ü/ß wie ae/oe/ue/ss („Nuernberg“, „Rosstal“; Arch-Review 3, Minor 3)
+ */
 const words = (s: string): string =>
   ` ${s
     .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
     .split(/[^\p{L}\d]+/u)
     .filter(Boolean)
     .join(" ")} `;
 
 /**
  * Städte auf den Terminseiten ohne Ort im Eintrag (Plan 0050, S3-Korrekturen, K4): jede „PLZ Ort“ der Texte, deren PLZ
- * und Stadt (Teil vor dem Bindestrich) weder in einer Adresse des Bewertens noch als Gemeinde eines Geocoder-Treffers
- * steht, verglichen auf ganze Wörter (Review 8, M2). Die Extraktion legt Termine an fremden Orten sonst an den ersten
+ * und Stadt (Teil vor dem Bindestrich) weder in einer Adresse des Bewertens noch als Gemeinde, Stadtteil oder Adresse
+ * (`display`, mit PLZ) eines Geocoder-Treffers steht, verglichen auf ganze Wörter (Review 8, M2; Arch-Review 3, Minor 3). Die Extraktion legt Termine an fremden Orten sonst an den ersten
  * Ort (`prompt/extract.md`, „Hauptort“). Jede Stadt einmal, in der Reihenfolge der Texte.
  */
 export function missingTowns(
   texts: readonly string[],
-  places: ReadonlyArray<{ address: string; municipality?: string | null | undefined }>,
+  places: ReadonlyArray<{
+    address: string;
+    municipality?: string | null | undefined;
+    district?: string | undefined;
+    display?: string | undefined;
+  }>,
 ): string[] {
-  const known = places.flatMap((p) => [words(p.address), ...(p.municipality ? [words(p.municipality)] : [])]);
+  const known = places.flatMap((p) =>
+    [p.address, p.municipality, p.district, p.display].flatMap((x) => (x ? [words(x)] : [])),
+  );
   const out: string[] = [];
   for (const text of texts)
     for (const m of text.matchAll(PLZ_TOWN)) {
-      const [, plz = "", town = ""] = m;
+      const [, lineStart, plz = "", town = ""] = m;
+      if (lineStart !== undefined && !/^[ \t]*,/.test(text.slice(m.index + m[0].length))) continue;
       const city = town.split("-")[0] ?? town;
       if (out.includes(city)) continue;
       if (known.some((k) => k.includes(` ${plz} `) || k.includes(words(city)))) continue;
