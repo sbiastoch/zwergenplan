@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AngehaengtFile, budgetStateMessage, mergeProofUnit } from "./katalog-budget.ts";
+import { berichtetLines, parseBerichtet } from "./pflege.ts";
 import type { ProviderRawV1, UnitState } from "./raw.ts";
 
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -76,9 +77,11 @@ describe("budgetStateMessage (Arch-Review S2, Minor 3)", () => {
   });
 
   it("übernimmt die Berichtet-Zeilen des verworfenen Zustands-Commits (Nachtrag 6, Review Major 2)", () => {
-    const line = "Berichtet: a https://x.example/k – Überschneidung: „K“ Di 10:00–12:00";
-    const m = budgetStateMessage("2026-10-06", { ergebnis: "budget", grund: "g", seiten: [] }, [line]);
-    expect(m.split("\n")).toContain(line);
+    const b = { anbieter: "a", url: "https://x.example/k", grund: "Überschneidung: „K“ Di 10:00–12:00" };
+    const m = budgetStateMessage("2026-10-06", { ergebnis: "budget", grund: "g", seiten: [] }, [b]);
+    expect(m.split("\n")).toContain(berichtetLines([b])[0]);
+    // gleich formatiert wie der Zustands-Commit des Laufs (Arch-Review N6-1, Minor 5)
+    expect(parseBerichtet(m)).toEqual([b]);
     expect(m).toMatch(/Plan 0049, E3 \(pnpm pipeline katalog-budget\)$/);
   });
 });

@@ -770,6 +770,26 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
     ]);
     expect(run.report).toMatch(/## Nur berichtet \(1\)/);
   });
+
+  it("nur berichtete Seite (G) ruht im nächsten Lauf ohne neuen Beweis und ohne neue Berichtszeile (Nachtrag 6, Arch-Review N6-1, Major 1)", async () => {
+    const catalog = withProgramme([], "nur Kurse mit Baby");
+    const first = await pflege({ pages: PAGES, catalog });
+    expect(first.run.states.nuernberg?.seiten.map((x) => [x.url, x.ergebnis])).toEqual([[URL_C, "anhaengen"]]);
+    const state = first.run.states.nuernberg;
+    const again = await pflege({ pages: PAGES, catalog, ...(state ? { state } : {}), today: "2026-10-13" });
+    expect(again.seen).toHaveLength(0);
+    expect(again.run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["ruhe"]);
+    expect(berichteteSeiten(again.run.rows)).toEqual([]);
+    // im Modus anhaengen ist der Anbieter nicht mehr nur berichtet: `anhaengen` ruht dann nicht
+    const freed = await pflege({
+      pages: PAGES,
+      catalog,
+      ...(state ? { state } : {}),
+      today: "2026-10-13",
+      termineHints: "anhaengen",
+    });
+    expect(freed.run.append.map((a) => a.page.url)).toEqual([URL_C]);
+  });
 });
 
 describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
@@ -923,5 +943,15 @@ describe("Nachtrag 6, B im Pflegelauf (Plan 0049)", () => {
       "Überschneidung:",
     ]);
     expect(run.states.nuernberg?.seiten.map((x) => x.ergebnis)).toEqual(["deckungsgleich", "deckungsgleich"]);
+  });
+
+  it("live: Überschneidung ohne Commit, angehaengt.json leer (Nachtrag 6, B, Arch-Review N6-1, Minor 4)", async () => {
+    const { live, subjects, catalogNow } = liveRepo();
+    const { run, runDir } = await pflege({ pages, extract: krabbel, live });
+    expect(subjects()).toEqual(["start"]);
+    expect(run.append).toEqual([]);
+    expect(programmeOf(catalogNow(), P)).toEqual([URL_A]);
+    expect(JSON.parse(readFileSync(join(runDir, "angehaengt.json"), "utf8"))).toEqual([]);
+    expect(berichteteSeiten(run.rows).map((b) => b.url)).toEqual([URL_K2, URL_K]);
   });
 });

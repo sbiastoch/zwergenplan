@@ -383,9 +383,16 @@ export function careOrder(
 /**
  * Ruht der Kandidat (E4)? 8 Wochen nach einem Ergebnis mit Ruhezeit, außer der Stand hat sich geändert oder der
  * Anbieter steht in Gruppe 1 (Ersatz nach einem Relaunch, Ziel 3). `fehler` kommt im nächsten Lauf wieder.
+ * `anhaengen` ruht nur, wenn der Anbieter jetzt nur berichtet wird (`nurBericht`, Orts-`hint` oder G): Die Seite ist
+ * berichtet, nicht angehängt, und käme sonst jede Woche mit neuem Beweis wieder (Nachtrag 6, Arch-Review N6-1,
+ * Major 1). Sonst bleibt `anhaengen` ohne Ruhe, denn nach einem Abbruch live steht die Seite nicht im Katalog.
  */
-export function inRest(seite: Seite | undefined, o: { stand: string; durable: boolean; today: string }): boolean {
-  if (!seite || o.durable || seite.stand !== o.stand || !RESTING.has(seite.ergebnis)) return false;
+export function inRest(
+  seite: Seite | undefined,
+  o: { stand: string; durable: boolean; today: string; nurBericht?: boolean },
+): boolean {
+  if (!seite || o.durable || seite.stand !== o.stand) return false;
+  if (!RESTING.has(seite.ergebnis) && !(o.nurBericht && seite.ergebnis === "anhaengen")) return false;
   return daysBetween(seite.geprueft, o.today) < REST_DAYS;
 }
 
@@ -695,6 +702,14 @@ export function parseBerichtet(text: string): Berichtet[] {
   });
 }
 
+/**
+ * Die berichteten Seiten aus Commit-Texten, nur aus Zustands-Commits der Pflege (`pflegeStateMessage`,
+ * `budgetStateMessage`), in Reihenfolge; fürs Issue und für den Zustands-Commit nach rotem Budget (Arch-Review N6-1,
+ * Minor 1)
+ */
+export const berichtetAusCommits = (messages: readonly string[]): Berichtet[] =>
+  messages.flatMap((m) => (STATE_SUBJECT.test(m.split("\n")[0] ?? "") ? parseBerichtet(m) : []));
+
 /** Text des Zustands-Commits eines Live-Laufs, mit den berichteten Seiten für das Issue */
 export function pflegeStateMessage(date: string, appended: number, berichtet: readonly Berichtet[]): string {
   const extra = berichtet.length > 0 ? `, ${berichtet.length} nur berichtet` : "";
@@ -741,9 +756,7 @@ export function pflegeIssue(
   o: { repoUrl: string; date: string },
 ): { title: string; body: string } | undefined {
   let pages = 0;
-  const berichtet = commits.flatMap((c) =>
-    STATE_SUBJECT.test(c.message.split("\n")[0] ?? "") ? parseBerichtet(c.message) : [],
-  );
+  const berichtet = berichtetAusCommits(commits.map((c) => c.message));
   const lines = commits.flatMap((c) => {
     const [subject = "", ...rest] = c.message.split("\n");
     const m = PFLEGE_SUBJECT.exec(subject);
@@ -764,23 +777,35 @@ export function pflegeIssue(
   return {
     title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt${extra}`,
     body: [
-      `Die Pflege bekannter Anbieter (Plan 0049) hat ${pages} ${pages === 1 ? "Programmseite" : "Programmseiten"} an den Katalog angehängt; die nächste Nacht extrahiert sie:`,
-      "",
-      ...(lines.length > 0 ? lines : ["keine"]),
+      // nur berichtet: keine Einleitung „0 angehängt“ und kein Revert-Hinweis (Arch-Review N6-1, Minor 3)
+      ...(pages > 0
+        ? [
+            `Die Pflege bekannter Anbieter (Plan 0049) hat ${pages} ${pages === 1 ? "Programmseite" : "Programmseiten"} an den Katalog angehängt; die nächste Nacht extrahiert sie:`,
+            "",
+            ...lines,
+            "",
+          ]
+        : ["Die Pflege bekannter Anbieter (Plan 0049) hat keine Seite angehängt.", ""]),
       ...(berichtet.length > 0
         ? [
-            "",
             `Nur berichtet (von Hand prüfen; anhängen per Skill \`babyevents-nuernberg\` oder \`abgelehnt\` setzen, Plan 0049, Nachtrag 6):`,
             "",
-            ...berichtet.map((b) => `- ${b.anbieter}: ${b.url} – ${b.grund}`),
+            // geparst aus dem Commit-Text: noch einmal entschärft (Arch-Review N6-1, Major 2)
+            ...berichtet.map((b) => `- ${oneToken(b.anbieter)}: ${oneToken(b.url)} – ${clean(b.grund, 300)}`),
+            "",
           ]
         : []),
-      "",
-      "Falsch angehängt? `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
-        '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`, ' +
-        "sonst hängt die nächste Pflege sie wieder an. Lief seit dem Commit ein Nachtlauf, danach " +
-        "`pnpm pipeline nightly --build-only`, damit ihre Angebote aus `data/offers.json` verschwinden.",
-    ].join("\n"),
+      ...(pages > 0
+        ? [
+            "Falsch angehängt? `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
+              '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`, ' +
+              "sonst hängt die nächste Pflege sie wieder an. Lief seit dem Commit ein Nachtlauf, danach " +
+              "`pnpm pipeline nightly --build-only`, damit ihre Angebote aus `data/offers.json` verschwinden.",
+          ]
+        : []),
+    ]
+      .join("\n")
+      .trimEnd(),
   };
 }
 

@@ -222,10 +222,15 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const stand = standOf(provider, o.raws[id], o.today);
     const isDurable = (durable.get(id)?.length ?? 0) > 0;
     const prior = new Map((region?.seiten ?? []).filter((s) => s.anbieter === id).map((s) => [seiteKey(s.url), s]));
+    // vor `skip`: Seiten nur berichteter Anbieter ruhen auch mit `anhaengen` (Nachtrag 6, Arch-Review N6-1, Major 1)
+    const nurBericht = reportOnly(provider, o.termineHints ?? TERMINE_HINTS);
     const resting = new Set<string>();
     const skip = (url: string) => {
       if (rejected(url)) return true;
-      if (o.ignoreRest || !inRest(prior.get(seiteKey(url)), { stand, durable: isDurable, today: o.today }))
+      if (
+        o.ignoreRest ||
+        !inRest(prior.get(seiteKey(url)), { stand, durable: isDurable, today: o.today, nurBericht: !!nurBericht })
+      )
         return false;
       resting.add(url);
       return true;
@@ -263,7 +268,6 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         ...(p.naehe === undefined ? {} : { naehe: p.naehe }),
       })),
     );
-    const nurBericht = reportOnly(provider, o.termineHints ?? TERMINE_HINTS);
     const ersatzFuer = (durable.get(id) ?? []).map((u) => u.replace(/^seite:/, ""));
     const row: ReportRow = {
       id,

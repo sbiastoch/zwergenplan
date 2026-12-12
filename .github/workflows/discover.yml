@@ -14,8 +14,9 @@
 # --netz vgn`, mit dem Modell des Nachtlaufs, mittwochs 05:10 UTC per Zeitplan, Modus aus der Repo-Variable
 # PFLEGE_MODUS (leer = trocken). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2,
 # G3 3 je Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die
-# Anhänge, im Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt“. `only` begrenzt
-# die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur trocken).
+# Anhänge, im Trockenlauf misst es nur (--nur-messen). Issue „Pflege <datum>: n Seiten angehängt[, m nur berichtet]“
+# (Nachtrag 6). `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Nachtrag 3, Schritt C, nur
+# trocken).
 #
 # Ein live-Lauf arbeitet auf dem Stand von main beim Start des Jobs (Schritt „Stand des Laufs“), nicht auf dem beim
 # Auslösen: Ein wartender Lauf käme sonst nach einem Daten-Lauf mit veraltetem Stand an (Arch-Review S2, M1).

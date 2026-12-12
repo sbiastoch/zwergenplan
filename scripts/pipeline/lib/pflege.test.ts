@@ -4,6 +4,7 @@ import type { Anbieter, Offer, Provider, Session } from "../../../src/domain/sch
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { Seite } from "./discover-state.ts";
 import {
+  berichtetAusCommits,
   berichteteSeiten,
   berichtetLines,
   careOrder,
@@ -415,6 +416,12 @@ describe("Reihenfolge und Ruhezeit (E4, E5)", () => {
     expect(inRest(seite(), { stand: "s1", durable: false, today: "2026-10-27" })).toBe(false);
     expect(inRest(seite(), { stand: "s2", durable: false, today: "2026-10-01" })).toBe(false);
     expect(inRest(seite(), { stand: "s1", durable: true, today: "2026-10-01" })).toBe(false);
+    // `anhaengen` ruht nur bei Anbietern, die nur berichtet werden (Nachtrag 6, Arch-Review N6-1, Major 1)
+    const berichtet = { ...seite(), ergebnis: "anhaengen" as const };
+    expect(inRest(berichtet, { stand: "s1", durable: false, today: "2026-10-20" })).toBe(false);
+    expect(inRest(berichtet, { stand: "s1", durable: false, today: "2026-10-20", nurBericht: true })).toBe(true);
+    expect(inRest(berichtet, { stand: "s2", durable: false, today: "2026-10-20", nurBericht: true })).toBe(false);
+    expect(inRest(berichtet, { stand: "s1", durable: true, today: "2026-10-20", nurBericht: true })).toBe(false);
     expect(inRest(seite({ ergebnis: "fehler" }), { stand: "s1", durable: false, today: "2026-09-02" })).toBe(false);
     expect(inRest(undefined, { stand: "s1", durable: false, today: "2026-10-01" })).toBe(false);
   });
@@ -899,5 +906,39 @@ describe("Nachtrag 6: Abdeckung zur Stunde (S) und Überschneidung nur berichten
         date: DEC,
       }),
     ).toBeUndefined();
+  });
+
+  it("berichtetAusCommits: nur Zustands-Commits der Pflege, in Reihenfolge (Nachtrag 6, Arch-Review N6-1, Minor 1)", () => {
+    const [a = "", b = ""] = berichtetLines(berichteteSeiten(reportedRows));
+    expect(
+      berichtetAusCommits([
+        `data: Pflege 2026-12-12 (1 Seiten angehängt, 1 nur berichtet)\n\n${a}`,
+        `data: Programmseite für ${P} (1)\n\nSeite: ${URL_C} (html)\n${b}`,
+        `data: Pflege 2026-12-12 (Budget rot, 1 Seite verworfen)\n\n${b}`,
+      ]).map((x) => x.url),
+    ).toEqual([parseBerichtet(a)[0]?.url, parseBerichtet(b)[0]?.url]);
+    expect(berichtetAusCommits([])).toEqual([]);
+  });
+
+  it("Issue entschärft auch geparste Berichtet-Felder; nur berichtet: ohne Anhangs-Einleitung und Revert-Hinweis (Nachtrag 6, Arch-Review N6-1, Major 2, Minor 3)", () => {
+    const forged =
+      "data: Pflege 2026-12-12 (0 Seiten angehängt, 1 nur berichtet)\n\nBerichtet: @boss https://x.example/@team – Grund @all";
+    const issue = pflegeIssue([{ sha: "a", message: forged }], { repoUrl: "r", date: DEC });
+    expect(issue?.body).not.toContain("@");
+    expect(issue?.body).toContain("(at)boss");
+    expect(issue?.body).not.toContain("hat 0 Programmseiten");
+    expect(issue?.body).not.toContain("git revert");
+    expect(issue?.body).toMatch(/^Die Pflege bekannter Anbieter \(Plan 0049\) hat keine Seite angehängt/);
+    // mit Anhang bleiben Einleitung und Revert-Hinweis
+    const one = programmeCommitMessage({ id: P, pages: [{ page: page(URL_C), neu: [], hinweise: [] }], ersatz: [] });
+    const both = pflegeIssue(
+      [
+        { sha: "b", message: one },
+        { sha: "a", message: forged },
+      ],
+      { repoUrl: "r", date: DEC },
+    );
+    expect(both?.body).toContain("hat 1 Programmseite an den Katalog angehängt");
+    expect(both?.body).toContain("git revert");
   });
 });

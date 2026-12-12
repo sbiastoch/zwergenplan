@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import { KEBAB_ID_PATTERN } from "../../../src/domain/ids.ts";
+import { type Berichtet, berichtetLines } from "./pflege.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
 
 /** Relativer Pfad ohne `..`: `beweis` wird an das Laufverzeichnis gehängt */
@@ -61,14 +62,14 @@ export function mergeProofUnit(old: ProviderRaw | undefined, einheit: string, un
  * `Berichtet:`-Zeilen der verworfenen Commits (`berichtetLines`), damit das Issue sie weiter nennt (Plan 0049,
  * Nachtrag 6).
  */
-export function budgetStateMessage(date: string, v: Verworfen, berichtet: readonly string[] = []): string {
+export function budgetStateMessage(date: string, v: Verworfen, berichtet: readonly Berichtet[] = []): string {
   const n = v.seiten.length;
   return [
     `data: Pflege ${date} (${v.ergebnis === "budget" ? "Budget" : "Build"} rot, ${n} ${n === 1 ? "Seite" : "Seiten"} verworfen)`,
     "",
     `Grund: ${v.grund.replaceAll("\n", " ").slice(0, 300)}`,
     ...v.seiten.map((s) => `Verworfen: ${s.anbieter} ${s.url}`),
-    ...berichtet,
+    ...berichtetLines(berichtet),
     "",
     "Plan 0049, E3 (pnpm pipeline katalog-budget)",
   ].join("\n");

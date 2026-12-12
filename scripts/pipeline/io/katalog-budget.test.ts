@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { budgetStateMessage } from "../lib/katalog-budget.ts";
+import { berichtetAusCommits } from "../lib/pflege.ts";
 import type { ProviderRawV2, UnitState } from "../lib/raw.ts";
 import { type BudgetRunner, katalogBudget } from "./katalog-budget.ts";
 import { restateVerworfen } from "./pflege.ts";
@@ -140,7 +141,8 @@ const budget = (s: ReturnType<typeof setup>, run: BudgetRunner, gate: () => void
     run,
     restate: (v) => restateVerworfen(join(s.repo.dir, "data"), v),
     gate,
-    stateMessage: (v, berichtet) => budgetStateMessage("2026-10-06", v, berichtet),
+    // wie cli.ts: die Texte der verworfenen Commits, daraus die berichteten Seiten (Arch-Review N6-1, Minor 2)
+    stateMessage: (v, dropped) => budgetStateMessage("2026-10-06", v, berichtetAusCommits(dropped)),
   });
 const subjects = (s: ReturnType<typeof setup>) => s.git(["log", "--format=%s"]).split("\n");
 const stateOf = (s: ReturnType<typeof setup>): DiscoverState =>

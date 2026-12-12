@@ -18,7 +18,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { AngehaengtFile, mergeProofUnit, type Verworfen } from "../lib/katalog-budget.ts";
-import { berichtetLines, parseBerichtet } from "../lib/pflege.ts";
 import { isV2, ProviderRaw } from "../lib/raw.ts";
 import { commitRunState } from "./discover-git.ts";
 import type { Git } from "./publish.ts";
@@ -94,8 +93,11 @@ export function katalogBudget(o: {
   run: BudgetRunner;
   restate: (v: Verworfen) => void;
   gate: () => void;
-  /** Text des neuen Zustands-Commits (`budgetStateMessage`) mit den `Berichtet:`-Zeilen der verworfenen Commits */
-  stateMessage: (v: Verworfen, berichtet: readonly string[]) => string;
+  /**
+   * Text des neuen Zustands-Commits (`budgetStateMessage`). `dropped` sind die Texte der verworfenen Commits; was
+   * daraus übernommen wird (die berichteten Seiten der Pflege), entscheidet der Aufrufer (Arch-Review N6-1, Minor 2)
+   */
+  stateMessage: (v: Verworfen, dropped: readonly string[]) => string;
   /** Trockenlauf: Seiten aus `wuerde-anhaengen.json`, nur messen */
   nurMessen?: boolean;
   log?: (line: string) => void;
@@ -148,9 +150,13 @@ export function katalogBudget(o: {
   }
   if (result.ergebnis === "gruen" || o.nurMessen) return { ...result, verworfen: [] };
 
-  // verwerfen: Branch zurück, Zustand aus dem alten HEAD, Seiten vermerkt, Zustands-Commit neu; berichtete Seiten
-  // des alten Zustands-Commits bleiben fürs Issue (Plan 0049, Nachtrag 6, Review Major 2)
-  const berichtet = berichtetLines(parseBerichtet(o.git(["log", "--format=%B", `${o.base}..${head}`])));
+  // verwerfen: Branch zurück, Zustand aus dem alten HEAD, Seiten vermerkt, Zustands-Commit neu; die Texte der
+  // verworfenen Commits gehen an `stateMessage` (berichtete Seiten fürs Issue, Plan 0049, Nachtrag 6)
+  const dropped = o
+    .git(["log", "--format=%B%x00", `${o.base}..${head}`])
+    .split("\0")
+    .map((m) => m.trim())
+    .filter((m) => m.length > 0);
   o.git(["reset", "-q", "--hard", o.base]);
   const present = STATE_PATHS.filter((p) => o.git(["ls-tree", "--name-only", head, p]) !== "");
   if (present.length > 0) o.git(["checkout", "-q", head, "--", ...present]);
@@ -162,6 +168,6 @@ export function katalogBudget(o: {
   };
   o.restate(v);
   writeFileSync(join(o.runDir, "budget-verworfen.json"), `${JSON.stringify(v, null, 2)}\n`);
-  commitRunState({ git: o.git, root: o.root, message: o.stateMessage(v, berichtet), gate: o.gate });
+  commitRunState({ git: o.git, root: o.root, message: o.stateMessage(v, dropped), gate: o.gate });
   return { ...result, verworfen };
 }

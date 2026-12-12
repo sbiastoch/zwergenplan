@@ -197,6 +197,7 @@ import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import {
   AnhaengenFile,
+  berichtetAusCommits,
   berichteteSeiten,
   PflegeLauf,
   pflegeAmpel,
@@ -991,7 +992,7 @@ function katalogBudgetCmd() {
     },
     restate: (v) => restateVerworfen(join(ROOT, "data"), v),
     gate: discoverGates,
-    stateMessage: (v, berichtet) => budgetStateMessage(today(), v, berichtet),
+    stateMessage: (v, dropped) => budgetStateMessage(today(), v, berichtetAusCommits(dropped)),
     nurMessen: values["nur-messen"],
     log: print,
   });
