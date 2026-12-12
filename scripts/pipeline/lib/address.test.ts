@@ -72,4 +72,15 @@ describe("normalizeAddress", () => {
   it("Text nach dem Ort fällt weg, Leerraum wird vereinheitlicht", () => {
     expect(normalizeAddress("  Am  Plärrer 1 , 90443 Nürnberg, Hinterhaus ").text).toBe("Am Plärrer 1, 90443 Nürnberg");
   });
+
+  it("Gebäudezusatz nach der Hausnummer fällt weg (Plan 0050, S2-Befund: zentrum-kobergerstrasse)", () => {
+    expect(normalizeAddress("Kobergerstraße 79 Rückgebäude, 90408 Nürnberg")).toMatchObject({
+      text: "Kobergerstraße 79, 90408 Nürnberg",
+      street: "Kobergerstraße 79",
+    });
+    expect(normalizeAddress("Fürther Str. 12 im Hinterhaus, 90429 Nürnberg").text).toBe(
+      "Fürther Straße 12, 90429 Nürnberg",
+    );
+    expect(normalizeAddress("Rückgebäude, Kobergerstraße 79, 90408 Nürnberg").street).toBe("Kobergerstraße 79");
+  });
 });

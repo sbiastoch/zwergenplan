@@ -2,7 +2,8 @@
  * Adressen aus Modellantworten vereinheitlichen (Plan 0050, E5), vor Geocoder und Cache-Schlüssel. Rein.
  *
  * Entfernt Klammern, vereinheitlicht „Str.“ zu „Straße“, ergänzt das Leerzeichen vor der Hausnummer und zerlegt in
- * Name (Teile vor der Straße), Straße, PLZ und Ort. Text nach dem Ort (Etage, Hinterhaus) fällt weg.
+ * Name (Teile vor der Straße), Straße, PLZ und Ort. Text nach dem Ort (Etage) und Gebäudezusätze (Rückgebäude,
+ * Hinterhaus) fallen weg.
  */
 export interface Address {
   /** „Straße Nr, PLZ Ort“, ohne Straße „Name, Ort“ */
@@ -19,9 +20,13 @@ export interface Address {
 const STREET = /[A-Za-zÄÖÜäöüß.]\s\d+\s*[a-zA-Z]?(\s*[-–/]\s*\d+\s*[a-zA-Z]?)?$/;
 const STREET_NAME = /(?:^|\s)(\p{Lu}[\p{L}-]*(?:straße|weg|gasse|platz|ring|allee|damm|ufer|steig|pfad|anger))$/u;
 const POSTCODE_CITY = /^(\d{5})\s+(.+)$/;
+/** Gebäudezusatz („Kobergerstraße 79 Rückgebäude“): Nominatim findet die Adresse sonst nicht (Plan 0050, S2-Befund) */
+const BUILDING =
+  /\s*\b(?:im\s+|in\s+der\s+)?(?:Rückgebäude|Hinterhaus|Hinterhof|Seitenflügel|Seitengebäude|Vorderhaus)\b/giu;
 
 function cleanPart(part: string): string {
   return part
+    .replace(BUILDING, "")
     .replace(/(s)tr(?:\.|aße|asse)?\s*(?=\d)/gi, (_, s: string) => `${s}traße `)
     .replace(/\b(S)tr\.(?=\s|$)/g, "$1traße")
     .replace(/(s)tr\.(?=\s|$)/g, "$1traße")
