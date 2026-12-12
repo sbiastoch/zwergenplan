@@ -1,6 +1,6 @@
 # Plan 0050 – Entdecken: wenige gute Quellen, Seitenfinder, keine technischen Verluste
 
-Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 wartet auf Plan 0049, S1)
+Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval offen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`):
@@ -283,6 +283,7 @@ Der Abschnitt nennt, was beim Füllen Düsseldorfs half (Plan 0042).
 | `scripts/pipeline/lib/klaerfall.ts` (neu) | Klärfälle im Zustand: anlegen, beenden, aussetzen, Quelle `klaerfall` (eigenes Modul, `lib/discover.ts` hat schon 850 Zeilen) | S1 |
 | `scripts/pipeline/lib/html-extract.ts` | `title` und `headings` in `PageExtract` (Text unverändert) | S4 |
 | `scripts/pipeline/io/discover.ts`, `scripts/pipeline/lib/discover.ts` | Orte mit `hint`, Klärfälle samt Quelle `klaerfall`, Dublette als Klärfall (S1); Eval, Kennzahlen, Ertrag (S2); Seitenfinder, ID-Reservierung, Ertrag je Seite, zweite Runde, `partChars`, Parallelität (S3); Quellen, Namenssuche, Portaltreffer, Zeit je Region (S4) | S1–S4 |
+| `scripts/pipeline/lib/discover-pages.ts` (neu), `scripts/pipeline/io/discover-proof.ts` (neu), `scripts/pipeline/lib/site-crawl.ts` (Modus `alle`: `findScope`, `findPages`) | Seitenformat, Ertrag je Seite, zweite Runde (rein); Ertragsbeweis und Neuaufbau der Rohdatei (eigene Module, `lib/discover.ts` hat über 1000 Zeilen) | S3 |
 | `scripts/pipeline/io/llm.ts` | `tools: "search"` | S4 |
 | `scripts/pipeline/lib/watch.ts`, `scripts/pipeline/cli.ts` (`status --waechter`) | Art `klaerfall`, `subject`, Zustände als Eingabe | S2b |
 | `scripts/pipeline/prompt/discover-assess.md`, `discover-search.md`; `discover-resolve.md` (neu) | „Name, Ort“; Seitenformat; Portaltreffer; Namenssuche | S1, S3, S4 |
@@ -602,6 +603,31 @@ Die Gemeinde ist deshalb `city ?? town ?? municipality ?? village`. Die Reihenfo
 - `watchFindings` nimmt `discover` (die Zustände aller Regionen; `readDiscoverStates` in `io/discover.ts`). Gemeldet wird ab `anzahl` ≥ 2 (`KLAERFALL_MIN_COUNT`), auch während `aussetzenBis`; offen ist der Fall trotzdem.
 - `watchKey` liefert für `klaerfall` `klaerfall#<hash8 von normalizeUrl(url)>`. Der Job `waechter` in `nightly.yml` bleibt unverändert, der Zeichensatz des Markers passt.
 - Geprüft per Unit-Test (`lib/watch.test.ts`); die Abnahme folgt mit dem ersten Live-Lauf (S6).
+
+### S3 – Umsetzung (2026-12-12)
+
+Entscheidungen, die E4 offenließ, und Abweichungen:
+
+- **Ort des Modus `alle`:** `lib/site-crawl.ts` mit `findScope` (Bereich ab Fund-URL und Wurzel, auf geteilten Websites nur die Fund-URL) und `findPages` (alle Seiten mit Text). Die Grenze ist ein Parameter von `exploreSite` (`maxFetches`): im Modus `alle` `MAX_FIND_FETCHES` = 20, Fund-URL, Wurzel und Kontaktseiten zählen mit. Das Budget der Pflege (Plan 0049, N3) ist davon getrennt.
+- **Abruf:** `DiscoverDeps.crawlFetch(scope)` wie in der Pflege (`crawlFetcher`: robots.txt, Warteschlange je Host, Browser bei `jsRendered`, PDF über `pdftotext`). Damit entfallen `contactLinks` im Entdecken, `fetchPdfText` und `isPdf`; ein PDF als `application/octet-stream` erkennt `kindOf` an der Endung. Verzeichnisseiten holt weiter `fetchPage`.
+- **Leere Seiten:** Scheitert der Abruf der Fund-URL, gilt S1 (404/410 verwerfen, sonst Klärfall). Fund-Seite oder Wurzel mit leerem Text: Klärfall „Fund-Seite leer“ bzw. „Startseite leer“. Eine Wurzel mit Abruffehler, leere Nebenseiten und Nebenseiten, die aus dem Bereich weiterleiten, fallen still weg.
+- **Nachricht:** Jede Seite als `## SEITE: <URL>` in der Reihenfolge der Erkundung, je höchstens 15 000 Zeichen, zusammen höchstens 150 000; danach folgende Seiten mit Hinweis „[… n weitere Seiten ausgelassen]“. Eine gemeinsame Linkliste aller Seiten, dedupliziert, höchstens 300 Links. Erlaubt als Programmseite sind die Fund-URL, alle Seiten und alle ihre Links (`allowedUrlsOfPages`).
+- **Stärkeres Modell:** genau ein zweiter Aufruf nach ungültiger Antwort (`error`, `truncated`, ungültiges Schema): `strongerModel` (Haiku → Sonnet → Opus, Opus → Opus, nach Familie im Namen). Danach Klärfall wie bisher.
+- **ID-Reservierung:** Ohne eigenes Modul. Der serielle Schritt baut den Eintrag mit `entryFromAssessment(…, taken)`; `taken` sind die Einträge der laufenden Kandidaten. Ihre Katalog-ID, `publicId` und Orts-IDs gelten als belegt, ihre Seiten aber nicht als bekannt. Jeder Ausgang außer der Aufnahme gibt die Reservierung frei.
+- **Ertrag je Seite:** Eine Terminseite hat Ertrag, wenn im Build des Beweises ein Angebot für 0–3 mit künftigem Termin aus ihrer Einheit stammt (`pageYield` über `origins` und `unitOf`). Legen sich zwei Seiten zu einem Angebot zusammen, zählt es nur bei einer. Seiten ohne Ertrag, auch nicht abrufbare, fallen aus dem Eintrag; Grund und URL stehen als Hinweis im Bericht und im Commit-Text.
+- **Abweichung: Rohdatei.** Ohne gestrichene Seite wird die Rohdatei des Beweises kopiert. Sonst baut `rebuildEntry` sie mit dem endgültigen Eintrag in einem frischen Verzeichnis aus demselben Abruf neu. E4.3 nahm an, gleiche Schlüssel bräuchten keinen Modellaufruf. Der Auszug im Schlüssel (`catalogExcerpt`) nennt aber alle Seiten; fehlt eine, ändert sich jeder Schlüssel. Der Neuaufbau extrahiert deshalb die übrigen Seiten neu und kostet höchstens einen zweiten Beweis. Liefert er keinen Ertrag, wird der Kandidat verworfen („kein Ertrag nach dem Neuaufbau“).
+- **Zweite Runde:** nur, wenn der Beweis bis zur Extraktion kam und nicht nur technisch scheiterte. Die Rückmeldung (`## RÜCKMELDUNG`) nennt jede Seite ohne Ertrag mit Grund. Die neue Antwort ersetzt nur `programme` (`replaceProgramme`); Name, Orte und IDs der ersten Runde bleiben, es wird nicht noch einmal geocodiert. Ergebnis „verwerfen“ wird verworfen, ungültig ein Klärfall, ohne Ertrag verworfen mit „kein Ertrag nach der zweiten Runde“. Ein Abruffehler des ganzen Anbieters (404/410 bzw. Klärfall) bekommt keine zweite Runde.
+- **Abweichung: `partChars`.** Der zweite Beweis mit `partChars: 4500` (E4.4) entfällt auf `main`, denn `partChars` gibt es nur auf `plan-0039` (Plan 0042), wie in Plan 0049, M4. Eine abgeschnittene Seite ist auf `main` eine Seite ohne Ertrag (Grund „Extraktion gescheitert: …“). Der zweite Beweis kommt mit dem Rebase von `plan-0039`.
+- **Parallel:** `DISCOVER_CONCURRENCY` (Umgebung, Standard 4) Kandidaten je Region gleichzeitig; die Regionen bleiben nacheinander.
+  - Parallel laufen Erkundung, Bewerten, Ertragsbeweis und Neuaufbau, je Kandidat und Runde in `runs/…/discover/beweis/<id>/runde-1|runde-2|final/`.
+  - Seriell laufen der Geocoder (eigene Warteschlange, 15 s) und eine Kette `serial` für Eintrag samt IDs, Dublettenprüfung und Aufnahme. Bei der Aufnahme prüft die Kette Vorfilter, Dublette und G3 erneut.
+  - Ein neuer Kandidat startet nur, solange Aufnahmen plus laufende Kandidaten unter G3 liegen.
+  - `limit` oder Abbruch ruft `controller.abort()`; Antworten danach zählen nicht, die Kandidaten bleiben „nicht bewertet“.
+  - Ein Fehler beim Commit (G2) bricht nach den laufenden Kandidaten ab.
+  - Bericht und Hinweise stehen in der Reihenfolge der Ausgänge, nicht des Vorfilters.
+- **Adressen:** `normalizeAddress` entfernt Gebäudezusätze („Rückgebäude“, „Hinterhaus“, „Hinterhof“, „Seitenflügel“, „Seitengebäude“, „Vorderhaus“; S2 – Befunde, zentrum-kobergerstrasse).
+- **Nicht in S3:** G3 25 je Region und der Deckel für Lauf-Klärfälle (S6), Zeit je Region (S4), Kennzahl „zweite Runde“ in der Tabelle je Stufe (die zweite Runde steht als Hinweis am Eintrag).
+- **Prüfung:** `pnpm verify`; E2E entfällt (nur Pipeline, `node scripts/e2e-select.ts`). Das Eval (zwei Läufe) läuft in Actions: `discover.yml` per `workflow_dispatch` mit `eval: true`, `modus: trocken`, ohne `region`, `model`/`effort` leer (Opus high). Der Workflow braucht dafür keine Änderung.
 
 ## Nutzerentscheide
 
