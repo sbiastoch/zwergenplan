@@ -73,6 +73,7 @@ Plan 0049, S1, E6: Katalogkopie, 10 Anbieter, je eine erreichbare, nicht abgedec
 | 2026-12-12 | 48971781389 | 50 | 3a78d87 | 6/8 (2 nicht erkennbar); mit (b) 7/8 | 8 | – | 290 (+ 79) | 30 Min. |
 | 2026-12-12 | 48975024807 | 51 | dbce604 | 4/8 (2 nicht erkennbar); mit (b) 4/8 | 9 | – | 276 (+ 70) | 31 Min. |
 | 2026-12-12 | 48978627325 | 52 | bc00f6c | 5/8 (2 nicht erkennbar); mit (b) 5/8 | 7 | – | 277 (+ 64) | 27 Min. |
+| 2026-12-12 | 48986746321 | 49 | 93f812e | 8/8 (2 nicht erkennbar); mit (b) 8/8 | 8 | – | 276 (+ 85) | 26 Min. |
 
 Jeder Anbieter brauchte in jedem Lauf alle 20 Abrufe. Kosten 0,03–0,13 $ je Lauf (Schätzung zum API-Gegenwert). Fehlschläge: Budget 3, Haiku ohne Angebot 2, Signal 2 (Plan 0049, „S1, Teil 2“). Die Läufe A (5/10) und B (4/10) liegen zwischen den Korrekturen.
 
@@ -86,6 +87,8 @@ Abnahme D2 (Plan 0049, Nachtrag 4; die vier Zeilen ab Lauf 48968874396): In alle
 - Eva Kauper `babymassage`: deckungsgleich, ein Grenzfall.
 
 Seit Plan 0049, Nachtrag 5 ist Ziel 1 ein Nutzenmaß und kein Gate mehr. Erreicht ist es mit einer gepoolten Quote von mindestens 70 % über die Läufe einer Abnahme, in der zählenden Wertung; D2 erreicht es mit 75 %. Die Zelle „wiedergefunden“ und die Zeile „Ziel 1 in diesem Lauf“ in `ziel1.md` (≥ 8 von n) bleiben Messwerte.
+
+Kontrolllauf N5-2 (Plan 0049, Nachtrag 5; Zeile 48986746321, Code mit K, H2 und Blätter-/Formularausschluss): Seed 49 zieht dieselben 8 erkennbaren Seiten wie Lauf 1 von D2 (`neu` überall „nein“) und findet alle 8, also nicht schlechter; bestanden. Ziel 4: höchstens 30 gezählte Abrufe und höchstens 5 Beweise je Anbieter, eingehalten. `evals/pflege-ziel1-gemessen.json` bleibt unverändert, denn der Lauf brachte keine neue Seite.
 
 ## Extraktion
 
