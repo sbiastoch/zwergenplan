@@ -223,6 +223,30 @@ export function neverCandidate(url: string, scope: CrawlScope): boolean {
   return /\.ics$/i.test(path) && SINGLE_ICS.test(`${path}${parseUrl(url)?.search ?? ""}`);
 }
 
+const PAGE_KEY = /^(pageindex|page|seite|paged|pg)$/i;
+const OFFSET_KEY = /^(start|offset)$/i;
+const PAGE_PATH = /\/(page|seite)\/(\d+)\/?$/i;
+const FORM_SEGMENT = /^(anmeldung|kursanmeldung|onlineanmeldung|anmeldeformular)$/i;
+
+/**
+ * Blätter- oder Formularseite (Plan 0049, Nachtrag 5): in der Pflege nie Kandidat, besucht wird sie weiter. Blättern
+ * heißt ab der zweiten Seite (`?page=2`, `?pageindex=14`, `?start=10`, `/page/2/`); die erste ist die Liste selbst.
+ * Formular heißt ein Absende-Parameter (`?Kurse_submit`) oder eine reine Anmeldeseite als letztes Segment.
+ */
+export function pagingOrForm(url: string): "Blätterseite" | "Formularseite" | undefined {
+  const u = parseUrl(url);
+  if (!u) return undefined;
+  const params = [...u.searchParams];
+  if (params.some(([k]) => /submit/i.test(k))) return "Formularseite";
+  const last = (u.pathname.split("/").filter(Boolean).at(-1) ?? "").replace(/\.[a-z0-9]+$/i, "");
+  if (FORM_SEGMENT.test(last)) return "Formularseite";
+  const page = (k: string, v: string) =>
+    /^\d+$/.test(v) && ((PAGE_KEY.test(k) && Number(v) >= 2) || (OFFSET_KEY.test(k) && Number(v) >= 1));
+  const path = PAGE_PATH.exec(u.pathname);
+  if (params.some(([k, v]) => page(k, v)) || (path && Number(path[2]) >= 2)) return "Blätterseite";
+  return undefined;
+}
+
 /** Form des Angebots, je +1 (beide Modi) */
 const FORMAT_WORDS = [/kurs/i, /termin/i, /programm/i, /stundenplan/i, /kalender/i, /veranstaltung/i, /anmeld/i];
 /** Zielgruppe als Einzelwörter, je +1 (nur `rank: "alle"`, wie vor Nachtrag 4) */
@@ -341,6 +365,18 @@ const WEEKDAY_TIME = new RegExp(
   `\\b${WEEKDAYS}s?\\b\\.?[^\\d]{0,25}?(ab\\s*)?\\d{1,2}([:.]\\d{2})?\\s*(-|–|bis)?\\s*\\d{0,2}[:.]?\\d{0,2}\\s*Uhr`,
   "g",
 );
+/** „immer“, „jeden“, „jede“ direkt vor dem Wochentag (Nachtrag 5, H2; „schlimmer“ zählt nicht) */
+const REGULAR_BEFORE = /(?:^|[^\p{L}])(?:immer|jeden|jede)\s{1,3}$/iu;
+/** „wöchentlich“, „14-tägig“ direkt hinter der Uhrzeit (Nachtrag 5, H2: „Mittwoch 15 - 17 Uhr, wöchentlich“) */
+const REGULAR_AFTER = /^\s*[,;–-]?\s*(?:wöchentlich|14-tägig|vierzehntägig)/i;
+/** Ein Treffer von `WEEKDAY_TIME`, der als regelmäßig ausgewiesen ist (Nachtrag 5, H2) */
+const regular = (text: string, m: RegExpMatchArray): boolean => {
+  const start = m.index ?? 0;
+  const end = start + m[0].length;
+  return (
+    REGULAR_BEFORE.test(text.slice(Math.max(0, start - 13), start)) || REGULAR_AFTER.test(text.slice(end, end + 20))
+  );
+};
 const DATE = /\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?!\d)/g;
 /** Ein Datum mehr als so viele Monate voraus gilt als vergangen (Archiv mit Jahr ohne Angabe) */
 const FUTURE_MONTHS = 10;
@@ -418,7 +454,8 @@ export interface PageSignals {
 
 /**
  * Programmseite? (E1) Ein Signal (iCal, JSON-LD mit künftigen Terminen, ≥ 3 künftige Daten, ≥ 2 Wochentag plus
- * Uhrzeit, seit Nachtrag 4 auch ≥ 2 künftige Daten mit Uhrzeitspanne) **und** Kleinkindbezug (`toddlerRef`).
+ * Uhrzeit, seit Nachtrag 4 auch ≥ 2 künftige Daten mit Uhrzeitspanne, seit Nachtrag 5 auch eine Zeile Wochentag mit
+ * Uhrzeit, die als regelmäßig ausgewiesen ist) **und** Kleinkindbezug (`toddlerRef`). Nur die Pflege nutzt Signale.
  */
 export function pageSignals(page: PageExtract, today: string): PageSignals {
   // ein Feed selbst (`text/calendar`): künftige DTSTART (Arch-Review S1, M5)
@@ -433,7 +470,8 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
       : { candidate: false, future: icsFuture, reason: "iCal, ohne Kleinkindbezug" };
   const future = futureDates(page.text, today);
   const jsonLdFuture = page.jsonLd.filter((e) => e.start && e.start.slice(0, 10) >= today).length;
-  const weekly = [...page.text.matchAll(WEEKDAY_TIME)].length;
+  const weeklyMatches = [...page.text.matchAll(WEEKDAY_TIME)];
+  const weekly = weeklyMatches.length;
   const signal = page.feeds.some((f) => ICAL_FEED.test(f))
     ? "iCal"
     : jsonLdFuture > 0
@@ -444,7 +482,9 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
           ? `${weekly}× Wochentag mit Uhrzeit`
           : future >= 2 && TIME_RANGE.test(page.text)
             ? `${future} künftige Daten mit Uhrzeit`
-            : undefined;
+            : weeklyMatches.some((m) => regular(page.text, m))
+              ? "regelmäßig mit Uhrzeit"
+              : undefined;
   if (!signal) return { candidate: false, future, reason: "kein Terminsignal" };
   // Kleinkindbezug auch aus JSON-LD (Kursname wie „Babys ab 3 Monate“ steht oft nur dort; S1, Messung Ziel 1)
   if (!toddlerRef(page)) return { candidate: false, future, reason: `${signal}, ohne Kleinkindbezug` };
@@ -713,8 +753,18 @@ function rankPages(
   skip: (url: string) => boolean,
 ): { verdicts: PageVerdict[]; chosen: Candidate[] } {
   const verdicts: PageVerdict[] = [];
-  const eligible: Array<{ index: number; candidate: Candidate }> = [];
+  const eligible: Array<{ index: number; candidate: Candidate; text: string }> = [];
   const seen = new Set<string>();
+  // K (Nachtrag 5): Texte bekannter oder übersprungener Seiten sind belegt; Katalogseiten im Vorlauf über alle Seiten,
+  // damit auch eine später abgerufene ihren Text belegt
+  const belegt = new Map<string, string>();
+  for (const p of crawl.pages) {
+    const known = (u: string) => scope.known.has(normalizeUrl(u) ?? u);
+    if (p.result.ok && (known(p.url) || known(p.result.finalUrl))) {
+      const key = textKey(p.result.page.text);
+      if (key && !belegt.has(key)) belegt.set(key, p.result.finalUrl);
+    }
+  }
   for (const [index, p] of crawl.pages.entries()) {
     const no = (grund: string) => verdicts.push({ kandidat: false, grund });
     if (!p.result.ok) {
@@ -736,12 +786,19 @@ function rankPages(
       no("nie Kandidat");
       continue;
     }
+    const paging = pagingOrForm(url) ?? pagingOrForm(p.url);
+    if (paging) {
+      no(paging);
+      continue;
+    }
     const s = pageSignals(p.result.page, today);
     if (!s.candidate) {
       no(s.reason);
       continue;
     }
+    const text = textKey(p.result.page.text);
     if (skip(url)) {
+      if (text && !belegt.has(text)) belegt.set(text, url);
       no("abgelehnt oder in Ruhe");
       continue;
     }
@@ -752,9 +809,13 @@ function rankPages(
     }
     seen.add(n);
     verdicts.push({ kandidat: false, grund: s.reason });
-    eligible.push({ index, candidate: { url, kind, browser: p.result.browser, future: s.future, reason: s.reason } });
+    eligible.push({
+      index,
+      text,
+      candidate: { url, kind, browser: p.result.browser, future: s.future, reason: s.reason },
+    });
   }
-  const ranked = [...eligible].sort(
+  const ranked = dedupeByText(eligible, belegt, verdicts).sort(
     (a, b) =>
       b.candidate.future - a.candidate.future ||
       (a.candidate.url < b.candidate.url ? -1 : a.candidate.url > b.candidate.url ? 1 : 0),
@@ -766,6 +827,33 @@ function rankPages(
     else v.grund = `Grenze ${MAX_CANDIDATES} Kandidaten`;
   }
   return { verdicts, chosen: ranked.slice(0, MAX_CANDIDATES).map((e) => e.candidate) };
+}
+
+/** Seitentext für den Vergleich in K (Nachtrag 5): Leerraum zusammengefasst; leerer Text vergleicht nie */
+const textKey = (text: string): string => text.replace(/\s+/g, " ").trim();
+
+/**
+ * K (Nachtrag 5): Kandidaten mit gleichem Text wie eine belegte Seite oder wie ein anderer Kandidat sind doppelt. Von
+ * gleichen bleibt der mit der kürzesten URL (normalisiert), bei Gleichstand der alphabetisch erste, also `/x.html` vor
+ * `/index.php/x.html`, gleich in welcher Reihenfolge die Erkundung sie fand.
+ */
+function dedupeByText<E extends { index: number; text: string; candidate: Candidate }>(
+  eligible: readonly E[],
+  belegt: ReadonlyMap<string, string>,
+  verdicts: PageVerdict[],
+): E[] {
+  const len = (u: string) => (normalizeUrl(u) ?? u).length;
+  const keeper = new Map<string, string>(belegt);
+  const order = [...eligible].sort(
+    (a, b) => len(a.candidate.url) - len(b.candidate.url) || (a.candidate.url < b.candidate.url ? -1 : 1),
+  );
+  for (const e of order) if (e.text && !keeper.has(e.text)) keeper.set(e.text, e.candidate.url);
+  return eligible.filter((e) => {
+    const k = e.text ? keeper.get(e.text) : undefined;
+    if (k === undefined || k === e.candidate.url) return true;
+    verdicts[e.index] = { kandidat: false, grund: `doppelt (gleicher Text wie ${k})` };
+    return false;
+  });
 }
 
 /** Die Kandidaten aus `classifyPages`, nach künftigen Terminen, dann URL */

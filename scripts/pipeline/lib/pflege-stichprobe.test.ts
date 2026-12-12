@@ -464,7 +464,9 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
     const m = scoreZiel1(few, lauf, [], "1");
     expect(m.n).toBe(7);
     expect(m.urteil).toBe("ungültig (n < 8)");
-    expect(m.markdown).toContain("Ziel 1 in diesem Lauf: ungültig (n < 8); mit (b): ungültig (n < 8)");
+    expect(m.markdown).toContain(
+      "Ziel 1 in diesem Lauf (Regel Nachtrag 4, nur Messwert): ungültig (n < 8); mit (b): ungültig (n < 8)",
+    );
     expect(r.urteil).toBe("verfehlt");
     const all = scoreZiel1(
       sample,
@@ -491,6 +493,35 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       [ok("Rü\nckbildung"), ok("Yoga für alle"), { ok: false, url: "c", reason: "HTTP 404", cost: 1 }],
     );
     expect(got.map((g) => g.erkennbar)).toEqual([true, false, true, true]);
+  });
+
+  it("recognizable: gezogene Blätter- oder Formularseite ist nicht erkennbar, Ursache genannt (Nachtrag 5)", () => {
+    const ok = {
+      ok: true as const,
+      url: "u",
+      finalUrl: "u",
+      contentType: "text/html",
+      browser: false,
+      page: { jsonLd: [], feeds: [], text: "Krabbelgruppe für Babys", links: [], jsRendered: false },
+      html: "",
+      cost: 1,
+    };
+    const got = recognizable(
+      [
+        { url: "https://s.example/kurse?page=2" },
+        { url: "https://s.example/kursanmeldung/?Kurse_submit" },
+        { url: "https://s.example/kurse?page=1" },
+      ],
+      [ok, { ok: false, url: "u", reason: "HTTP 404", cost: 1 }, ok],
+    );
+    expect(got.map((g) => g.erkennbar)).toEqual([false, false, true]);
+    const blaetter = "https://signal.example/kurse?page=2";
+    const s = {
+      ...sample,
+      gezogen: sample.gezogen.map((g) => (g.anbieter === "signal" ? { ...g, url: blaetter, erkennbar: false } : g)),
+    };
+    const z = scoreZiel1(s, lauf, append, "1").zeilen.find((x) => x.anbieter === "signal");
+    expect(z).toMatchObject({ zaehlt: false, ursache: "nicht erkennbar (Blätter- oder Formularseite)" });
   });
 
   it("Ergebniszeile x/n (k nicht erkennbar)", () => {
@@ -548,7 +579,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
 
   it("Schreibfehler: ziel1.md nennt ihn in der Zeile Ziel 1 (Runde 3, Minor 7)", () => {
     expect(r.render({ schreibfehler: "EACCES" })).toContain(
-      "Ziel 1 in diesem Lauf: verfehlt; mit (b): verfehlt; gemessen.json nicht geschrieben: EACCES",
+      "Ziel 1 in diesem Lauf (Regel Nachtrag 4, nur Messwert): verfehlt; mit (b): verfehlt; gemessen.json nicht geschrieben: EACCES",
     );
   });
 
@@ -729,6 +760,28 @@ describe("meiden und gemessen.json (Plan 0049, Nachtrag 4)", () => {
     expect(gegenprobe(g)).toEqual([
       "Gegenprobe nach (a): 3 von 5 (abgestimmt 3/5, sonst 0/0); hält nicht (mindestens 4)",
       "Gegenprobe mit (b): 4 von 5 (abgestimmt 4/5, sonst 0/0); hält (mindestens 4)",
+    ]);
+  });
+});
+
+describe("Pool und Nachtrag 5 (Plan 0049)", () => {
+  it("Pool unverändert: eine Katalog-Terminseite mit ?page=2 bleibt im Pool (Nachtrag 5)", () => {
+    const blaettern = mk("blaettern-test", "blaettern.example", [
+      page("https://blaettern.example/kalender?cat=familien"),
+      page("https://blaettern.example/kalender?cat=familien&page=2"),
+    ]);
+    const got = samplePool({
+      catalog: [...providers, blaettern],
+      raws: { [blaettern.id]: rawOf(blaettern) },
+      previous: undefined,
+      today: TODAY,
+      freeDays: {},
+      now: NOW,
+      linked: {},
+    });
+    expect(urls(got.filter((p) => p.anbieter === blaettern.id))).toEqual([
+      "blaettern-test https://blaettern.example/kalender?cat=familien",
+      "blaettern-test https://blaettern.example/kalender?cat=familien&page=2",
     ]);
   });
 });

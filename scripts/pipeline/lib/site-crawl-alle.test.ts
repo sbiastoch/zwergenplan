@@ -2,7 +2,15 @@
 import { describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { extractPage } from "./html-extract.ts";
-import { type CrawlFetch, exploreSite, findPages, findScope, kindOf, MAX_FIND_FETCHES } from "./site-crawl.ts";
+import {
+  type CrawlFetch,
+  exploreSite,
+  findPages,
+  findScope,
+  kindOf,
+  MAX_FIND_FETCHES,
+  neverVisit,
+} from "./site-crawl.ts";
 
 const anbieter = (id: string, url: string, programme: string[]): Provider =>
   ({
@@ -161,5 +169,54 @@ describe("kindOf mit URL", () => {
     expect(kindOf("application/octet-stream", "https://a.example.net/flyer.PDF")).toBe("pdf");
     expect(kindOf("application/octet-stream", "https://a.example.net/flyer")).toBe("html");
     expect(kindOf("text/html; charset=utf-8", "https://a.example.net/kurse.pdf")).toBe("html");
+  });
+});
+
+/** Reihenfolge der Erkundung im Modus `alle`, festgehalten auf dem Stand vor Nachtrag 5 (f5ac2e4d) */
+const ORDER_ALLE = [
+  "https://s.de/kurse",
+  "https://s.de/",
+  "https://s.de/kursanmeldung/?Kurse_submit",
+  "https://s.de/seiten/kurse-und-veranstaltungen?pageindex=14&component-id=10eadc9a",
+  "https://s.de/eltern-kind-treff",
+  "https://s.de/index.php/omas.html",
+  "https://s.de/omas.html",
+];
+
+describe("Modus alle unverändert (Plan 0049, Nachtrag 5)", () => {
+  it("gleiche Texte, Blätter- und Formularseiten und regelmäßige Zeile: besucht und weitergegeben wie vorher (Nachtrag 5)", async () => {
+    const zoff = "https://s.de/seiten/kurse-und-veranstaltungen?pageindex=14&component-id=10eadc9a";
+    const form = "https://s.de/kursanmeldung/?Kurse_submit";
+    const same = "<p>Krabbelgruppe für Babys: 14.01.2027, 21.01.2027 und 28.01.2027</p>";
+    const links = [
+      ["/index.php/omas.html", "Omas"],
+      ["/omas.html", "Omas"],
+      [zoff.replace("https://s.de", "").replaceAll("&", "&amp;"), "Seite 14"],
+      [form.replace("https://s.de", ""), "Kursanmeldung"],
+      ["/eltern-kind-treff", "Eltern-Kind-Treff"],
+    ]
+      .map(([u, l]) => `<a href="${u}">${l}</a>`)
+      .join("");
+    const pages: Record<string, string> = {
+      "https://s.de/kurse": html(`<p>Kurse</p>${links}`),
+      "https://s.de/": html("<p>Start</p>"),
+      "https://s.de/index.php/omas.html": html(same),
+      "https://s.de/omas.html": html(same),
+      [zoff]: html(same.replace("Krabbelgruppe", "Babykurs")),
+      [form]: html("<p>Anmeldung zum Babykurs</p>"),
+      "https://s.de/eltern-kind-treff": html(
+        "<p>Eltern-Kind-Treff für Babys</p><p>Immer mittwochs von 15:30 - 18:00 Uhr</p>",
+      ),
+    };
+    const s = site(pages);
+    const scope = findScope("https://s.de/kurse", []);
+    // dieselben Grenzen wie `io/discover.ts`
+    const crawl = await exploreSite(scope, s.fetchOne, { maxFetches: MAX_FIND_FETCHES, rank: "alle" });
+    // festgehalten auf dem Stand vor Nachtrag 5
+    expect(s.log).toEqual(ORDER_ALLE);
+    const r = findPages(crawl, scope);
+    expect(r.ok && r.pages.map((p) => p.url)).toEqual(ORDER_ALLE);
+    for (const u of [zoff, form, "https://s.de/index.php/omas.html", "https://s.de/eltern-kind-treff"])
+      expect(neverVisit(u)).toBe(false);
   });
 });

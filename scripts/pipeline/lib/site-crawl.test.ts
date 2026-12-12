@@ -20,6 +20,7 @@ import {
   neverVisit,
   PFLEGE_CRAWL,
   pageSignals,
+  pagingOrForm,
   toddlerRef,
   umbrellaHosts,
   wantsBrowser,
@@ -828,5 +829,256 @@ describe("Nachtrag 4: Wortumbrüche (D) und Uhrzeitspanne (H)", () => {
     expect(pageSignals(page("Yoga 20.01.27 – 17.03.27, 10:45 – 11:45 Uhr"), "2026-12-12").reason).toBe(
       "2 künftige Daten mit Uhrzeit, ohne Kleinkindbezug",
     );
+  });
+});
+
+/** Gekürzte echte Texte und URLs vom 2026-12-12 (Abrufe der Analyse zu Plan 0049, Nachtrag 5) */
+const MZ = "https://www.muetterzentrum-fuerth.de";
+/** Mütterzentrum Fürth `kurse-kopie.html` („Offene Treffs“), gekürzt */
+const MZ_TREFFS =
+  "Offene Treffs\nDas Familiencafé des Mütterzentrums Fürth ist von Montag bis Freitag in der Zeit von 9.00 - 13.30 Uhr " +
+  "bewirtschaftet.\nJeden Freitag in der Zeit von 10.00-12.30 Uhr ist das Spielzimmer geöffnet.\nTermin: Fr. 10.00 - 12.30 Uhr, " +
+  "wöchentlich\nOffene Krabbelgruppe für Babys und Kleinkinder\nMittwoch 15 - 17 Uhr, wöchentlich\nTermin: immer Donnerstag " +
+  "16.00 – 17.30 Uhr, 14-tägig ab dem 18.1.2024";
+const famalie = "https://www.bindungsorientierte-familienbegleitung.de";
+/** famalie `eltern-kind-treff` und `krabbelgruppe-gruene-zukunft`, gekürzt */
+const FAM_TREFF =
+  "Offener Eltern-Kind-Treff\nFür Eltern mit Babys und Kleinkindern\nJeden Mittwoch ohne Voranmeldung\nImmer mittwochs von 15:30 - 18:00 Uhr";
+const FAM_KRABBEL =
+  "Krabbelgruppe Grüne Zukunft\nFür Eltern mit Babys\nImmer dienstags von 09:30 - 11:30 Uhr\nStarttermin 11.03.2025";
+const ZOFF_PAGE =
+  "https://zoff-harmonie.de/seiten/aktuelles/kurse-und-veranstaltungen?pageindex=14&component-id=10eadc9a-fffa-4a85-a5c5-c1138d530500";
+const POST_FORM = "https://post-sv.de/kursanmeldung/?Kurse_submit";
+
+describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und Formularseiten", () => {
+  const T = "2026-12-12";
+  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
+  /** Ergebnis der Erkundung aus URL → Text, in dieser Reihenfolge (ohne Abruf) */
+  const crawlOf = (pages: ReadonlyArray<readonly [string, string]>, start?: string) => ({
+    pages: pages.map(([url, text]) => ({
+      url,
+      depth: url === start ? 0 : 1,
+      result: {
+        ok: true as const,
+        url,
+        finalUrl: url,
+        contentType: "text/html",
+        browser: false,
+        page: extractPage(html(`<p>${text.replaceAll("\n", "<br>")}</p>`), url),
+        html: "",
+        cost: 1,
+      },
+    })),
+    fetches: pages.length,
+    startFetches: 0,
+    gesperrt: [],
+  });
+  const verdicts = (
+    crawl: ReturnType<typeof crawlOf>,
+    scope: ReturnType<typeof crawlScope>,
+    skip?: (u: string) => boolean,
+  ) => {
+    const v = classifyPages(crawl, scope, T, skip);
+    return new Map(crawl.pages.map((x, i) => [x.url, v[i]]));
+  };
+
+  it("gleicher Text heißt doppelt, die kürzere URL bleibt (Nachtrag 5, K, wie Mütterzentrum)", () => {
+    const p = anbieter("muetterzentrum-fuerth", `${MZ}/`, [{ url: `${MZ}/kurse.html` }]);
+    const scope = crawlScope(p, [p]);
+    const omas = "Großeltern-Café für Familien mit Babys: 14.01.2027, 11.02.2027, 11.03.2027";
+    const aktuell = "Aktuelles für Familien mit Babys\nMontag 9:00 Uhr Stillcafé\nDienstag 10:00 Uhr Babytreff";
+    const weekly2 = (what: string) => `${what} für Eltern mit Babys\nMontag 9:00 Uhr\nDienstag 10:00 Uhr`;
+    const crawl = crawlOf([
+      [`${MZ}/lernen-fuer-kinder.html`, weekly2("Lernen")],
+      [`${MZ}/mehrgenerationenhaus_muetterzentrum_fuerth_aktuell.html`, aktuell],
+      [`${MZ}/mehrgenerationenhaus_muetterzentrum_fuerth_omas.html`, omas],
+      [`${MZ}/kurse-kopie.html`, MZ_TREFFS],
+      [`${MZ}/fuer-erwachsene.html`, weekly2("Kurse")],
+      [`${MZ}/interkulturelle-angebote.html`, weekly2("Interkulturell")],
+      [`${MZ}/mehrgenerationenhaus_muetterzentrum_fuerth_krabbelmusik.html`, weekly2("Krabbelmusik")],
+      [`${MZ}/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_aktuell.html`, aktuell],
+      [`${MZ}/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_omas.html`, omas],
+    ]);
+    const by = verdicts(crawl, scope);
+    expect(by.get(`${MZ}/kurse-kopie.html`)?.kandidat).toBe(true);
+    expect(by.get(`${MZ}/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_omas.html`)).toEqual({
+      kandidat: false,
+      grund: `doppelt (gleicher Text wie ${MZ}/mehrgenerationenhaus_muetterzentrum_fuerth_omas.html)`,
+    });
+    expect(by.get(`${MZ}/index.php/mehrgenerationenhaus_muetterzentrum_fuerth_aktuell.html`)?.grund).toBe(
+      `doppelt (gleicher Text wie ${MZ}/mehrgenerationenhaus_muetterzentrum_fuerth_aktuell.html)`,
+    );
+    const chosen = candidatesOf(crawl, scope, T).map((c) => c.url);
+    expect(chosen).toHaveLength(5);
+    expect(chosen).toContain(`${MZ}/kurse-kopie.html`);
+    expect(chosen.some((u) => u.includes("/index.php/"))).toBe(false);
+  });
+
+  it("die kürzere URL bleibt, auch wenn die längere zuerst besucht wurde (Nachtrag 5, K)", () => {
+    const p = anbieter("k", "https://k.de/", []);
+    const scope = crawlScope(p, [p]);
+    const text = "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027";
+    const crawl = crawlOf([
+      ["https://k.de/index.php/kurs.html", text],
+      ["https://k.de/kurs.html", text],
+    ]);
+    expect(candidatesOf(crawl, scope, T).map((c) => c.url)).toEqual(["https://k.de/kurs.html"]);
+    expect(verdicts(crawl, scope).get("https://k.de/index.php/kurs.html")?.grund).toBe(
+      "doppelt (gleicher Text wie https://k.de/kurs.html)",
+    );
+  });
+
+  it("Text einer Katalogseite ist belegt, auch wenn sie erst nach dem Kandidaten abgerufen wurde (Nachtrag 5, K, Vorlauf)", () => {
+    const p = anbieter("k", "https://k.de/", [{ url: "https://k.de/kurse.html" }]);
+    const scope = crawlScope(p, [p]);
+    const text = "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027";
+    const crawl = crawlOf([
+      ["https://k.de/index.php/kurse.html", text],
+      ["https://k.de/kurse.html", text],
+    ]);
+    const by = verdicts(crawl, scope);
+    expect(by.get("https://k.de/kurse.html")?.grund).toBe("nie Kandidat");
+    expect(by.get("https://k.de/index.php/kurse.html")).toEqual({
+      kandidat: false,
+      grund: "doppelt (gleicher Text wie https://k.de/kurse.html)",
+    });
+    expect(candidatesOf(crawl, scope, T)).toEqual([]);
+  });
+
+  it("Zwilling einer abgelehnten oder ruhenden Seite ist doppelt (Nachtrag 5, K, Review Major 1)", () => {
+    const p = anbieter("k", "https://k.de/", []);
+    const scope = crawlScope(p, [p]);
+    const text = "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027";
+    const crawl = crawlOf([
+      ["https://k.de/x.html", text],
+      ["https://k.de/index.php/x.html", text],
+    ]);
+    const skip = (u: string) => u === "https://k.de/x.html";
+    const by = verdicts(crawl, scope, skip);
+    expect(by.get("https://k.de/x.html")?.grund).toBe("abgelehnt oder in Ruhe");
+    expect(by.get("https://k.de/index.php/x.html")?.grund).toBe("doppelt (gleicher Text wie https://k.de/x.html)");
+    expect(candidatesOf(crawl, scope, T, skip)).toEqual([]);
+  });
+
+  it("nur Leerraum verschieden ist gleich; ein Wort verschieden bleibt zwei Kandidaten (Nachtrag 5, K)", () => {
+    const p = anbieter("k", "https://k.de/", []);
+    const scope = crawlScope(p, [p]);
+    const text = "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027";
+    const same = crawlOf([
+      ["https://k.de/a.html", text],
+      ["https://k.de/b.html", text.replaceAll(" ", "  ")],
+    ]);
+    expect(candidatesOf(same, scope, T).map((c) => c.url)).toEqual(["https://k.de/a.html"]);
+    const other = crawlOf([
+      ["https://k.de/a.html", text],
+      ["https://k.de/b.html", text.replace("Babykurs", "Babyschwimmen")],
+    ]);
+    expect(candidatesOf(other, scope, T)).toHaveLength(2);
+  });
+
+  it("regelmäßig mit Uhrzeit (Nachtrag 5, H2, wie famalie)", () => {
+    expect(pageSignals(page(FAM_TREFF), T)).toEqual({ candidate: true, future: 0, reason: "regelmäßig mit Uhrzeit" });
+    expect(pageSignals(page(FAM_KRABBEL), T)).toEqual({
+      candidate: true,
+      future: 0,
+      reason: "regelmäßig mit Uhrzeit",
+    });
+    // dieselbe Seite als Kandidat über classifyPages (`famalie-fuerth-familienzentrum`)
+    const p = anbieter("famalie-fuerth-familienzentrum", `${famalie}/`, []);
+    const scope = crawlScope(p, [p]);
+    const crawl = crawlOf([[`${famalie}/eltern-kind-treff`, FAM_TREFF]]);
+    expect(candidatesOf(crawl, scope, T).map((c) => c.reason)).toEqual(["regelmäßig mit Uhrzeit"]);
+  });
+
+  it("‚…, wöchentlich‘ dahinter (Nachtrag 5, H2, wie Mütterzentrum)", () => {
+    expect(pageSignals(page("Offene Krabbelgruppe für Babys\nMittwoch 15 - 17 Uhr, wöchentlich"), T).reason).toBe(
+      "regelmäßig mit Uhrzeit",
+    );
+    expect(pageSignals(page("Krabbelgruppe für Babys\nDonnerstag 16.00 – 17.30 Uhr 14-tägig"), T).reason).toBe(
+      "regelmäßig mit Uhrzeit",
+    );
+  });
+
+  it("kein Signal ohne Ausweis oder ohne Uhrzeit (Nachtrag 5, H2)", () => {
+    expect(pageSignals(page("Offene Krabbelgruppe für Babys\nMittwoch 15 - 17 Uhr"), T).reason).toBe(
+      "kein Terminsignal",
+    );
+    expect(pageSignals(page("Eltern-Kind-Treff für Babys\nJeden Mittwoch ohne Voranmeldung"), T).reason).toBe(
+      "kein Terminsignal",
+    );
+    expect(pageSignals(page("Babytreff, immer gern gesehen: mittwochs 15:30 Uhr"), T).reason).toBe("kein Terminsignal");
+    // „schlimmer“ ist kein „immer“
+    expect(pageSignals(page("Babytreff, nicht schlimmer mittwochs 15:30 Uhr"), T).reason).toBe("kein Terminsignal");
+  });
+
+  it("ohne Kleinkindbezug und mit zwei Zeilen (Nachtrag 5, H2)", () => {
+    expect(pageSignals(page("Yoga für Erwachsene\nImmer mittwochs von 15:30 - 18:00 Uhr"), T).reason).toBe(
+      "regelmäßig mit Uhrzeit, ohne Kleinkindbezug",
+    );
+    expect(pageSignals(page("Krabbelgruppe Di 9:30 Uhr und immer Do 10 Uhr"), T).reason).toBe(
+      "2× Wochentag mit Uhrzeit",
+    );
+  });
+
+  it("Blätterseite nie Kandidat, aber besucht und ihre Links verfolgt (Nachtrag 5, wie Zoff)", async () => {
+    const p = anbieter("zoff-harmonie", "https://zoff-harmonie.de/", []);
+    const scope = crawlScope(p, [p]);
+    const termine = "<p>Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027</p>";
+    const s = site({
+      "https://zoff-harmonie.de/": html(`<a href="${ZOFF_PAGE.replaceAll("&", "&amp;")}">Kurse Seite 14</a>`),
+      [ZOFF_PAGE]: html(`${termine}<a href="/programm/krabbeln">Krabbeln</a>`),
+      "https://zoff-harmonie.de/programm/krabbeln": html(termine.replace("Babykurs", "Krabbelgruppe")),
+    });
+    const crawl = await exploreSite(scope, s.fetchOne);
+    expect(s.log).toContain(ZOFF_PAGE);
+    expect(s.log).toContain("https://zoff-harmonie.de/programm/krabbeln");
+    const v = classifyPages(crawl, scope, T);
+    expect(v[crawl.pages.findIndex((x) => x.url === ZOFF_PAGE)]).toEqual({ kandidat: false, grund: "Blätterseite" });
+    expect(candidatesOf(crawl, scope, T).map((c) => c.url)).toEqual(["https://zoff-harmonie.de/programm/krabbeln"]);
+  });
+
+  it("Formularseite nie Kandidat (Nachtrag 5, wie Post SV)", () => {
+    const p = anbieter("post-sv-nuernberg", "https://post-sv.de/", []);
+    const scope = crawlScope(p, [p]);
+    const text = "Kinderschwimmen für Babys am 14.01.2027, 21.01.2027 und 28.01.2027";
+    const crawl = crawlOf([
+      [POST_FORM, text],
+      ["https://post-sv.de/kursprogramm/anmeldung/", text.replace("Kinder", "Baby")],
+    ]);
+    const by = verdicts(crawl, scope);
+    expect(by.get(POST_FORM)).toEqual({ kandidat: false, grund: "Formularseite" });
+    expect(by.get("https://post-sv.de/kursprogramm/anmeldung/")?.grund).toBe("Formularseite");
+  });
+
+  it("pagingOrForm direkt, auch über die Weiterleitung (Nachtrag 5)", () => {
+    for (const u of [
+      ZOFF_PAGE,
+      "https://s.de/kurse?page=2",
+      "https://s.de/kurse?seite=3",
+      "https://s.de/blog/?paged=2",
+      "https://s.de/kurse?start=10",
+      "https://s.de/kurse/page/2/",
+    ])
+      expect(pagingOrForm(u), u).toBe("Blätterseite");
+    for (const u of [POST_FORM, "https://s.de/kursprogramm/anmeldung/", "https://s.de/onlineanmeldung.html"])
+      expect(pagingOrForm(u), u).toBe("Formularseite");
+    for (const u of [
+      "https://s.de/kurse?page=1",
+      "https://s.de/kurse?start=0",
+      "https://s.de/kurse/page/1/",
+      "https://s.de/kurse?page=kurse",
+      "https://s.de/kurse?id=14",
+      "https://s.de/?p=123",
+      "https://s.de/kurse?anmeldung=offen",
+      "https://s.de/kurse-mit-anmeldung/",
+    ])
+      expect(pagingOrForm(u), u).toBeUndefined();
+    // Weiterleitung auf eine Blätterseite
+    const p = anbieter("s", "https://s.de/", []);
+    const scope = crawlScope(p, [p]);
+    const crawl = crawlOf([["https://s.de/kurse", "Babykurs am 14.01.2027, 21.01.2027 und 28.01.2027"]]);
+    const first = crawl.pages[0];
+    if (first?.result.ok) first.result.finalUrl = "https://s.de/kurse?page=3";
+    expect(classifyPages(crawl, scope, T)).toEqual([{ kandidat: false, grund: "Blätterseite" }]);
   });
 });

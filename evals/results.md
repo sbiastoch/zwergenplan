@@ -78,6 +78,15 @@ Jeder Anbieter brauchte in jedem Lauf alle 20 Abrufe. Kosten 0,03–0,13 $ je La
 
 Seit Plan 0049, Nachtrag 3 (Zeilen ab 2026-12-12): Lauf in Actions (`discover.yml`, `lauf=pflege`, `stichprobe=<Seed>`), Stichprobe aus `pnpm pipeline pflege-stichprobe`, Zeile aus `ziel1.md`. Gezogen wird nicht mehr `url` oder Wurzel eines Eintrags, Abrufe stehen als „gezählt (+ Startseiten)“, Budget 30 ohne Startseiten. Pool am 2026-12-12: 14 Anbieter mit 29 Seiten; Seed 49 und 50 teilen sich 6 Anbieter und 5 Seiten. Fehlschläge 49: Budget 5 (Rangfolge: Anmelde-Links, RSS als iCal, gesperrte Seiten kosteten 1, keine Nähe zu den eigenen Seiten), Signal 3 (Wix-Umbruch im Wort, Einzelkurs mit zwei Daten, St. Markus ohne Kleinkindbezug). Fehlschläge 50: dieselben 5 Seiten wie in 49, dazu Budget 2 (Post SV, Herzschlag: Zielgruppe zählt nicht). Analyse und Korrekturen: Plan 0049, Nachtrag 4.
 
+Abnahme D2 (Plan 0049, Nachtrag 4; die vier Zeilen ab Lauf 48968874396): In allen vier Läufen waren St. Markus und KuF nicht erkennbar, also n = 8. „Beweis erreicht“: 8, 7, 4 und 5 von 8. Gegenprobe nach dem letzten Lauf: 5 von 9 (abgestimmt 3/4, sonst 2/5), hält nicht. Gepoolt sind es 23 von 32 Seitenläufen nach (a), also 72 %, und 24 von 32 mit (b), also 75 %. Fehlschläge:
+- Mütterzentrum `kurse-kopie` 3×, Grenze 5 Kandidaten: Die Seiten unter `/index.php/` haben denselben Text.
+- famalie 2×, kein Terminsignal: nur eine Zeile „Immer mittwochs …“; dazu einmal Yoga ohne Ertrag, das der zweite Versuch fand.
+- Mutherstudio `waldspielracker`: Budget, nur ein Link „MEHR INFOS“.
+- BRK: nur ein künftiges Datum.
+- Eva Kauper `babymassage`: deckungsgleich, ein Grenzfall.
+
+Seit Plan 0049, Nachtrag 5 ist Ziel 1 ein Nutzenmaß und kein Gate mehr. Erreicht ist es mit einer gepoolten Quote von mindestens 70 % über die Läufe einer Abnahme, in der zählenden Wertung; D2 erreicht es mit 75 %. Die Zelle „wiedergefunden“ und die Zeile „Ziel 1 in diesem Lauf“ in `ziel1.md` (≥ 8 von n) bleiben Messwerte.
+
 ## Extraktion
 
 Eine Zeile je Lauf von `pnpm eval` über alle Fälle in `evals/cases/`. Bewertet wird nach dem Expandieren mit der Build-Funktion des Nachtlaufs. Neue Zeilen hängt `pnpm eval` ans Dateiende; diese Tabelle bleibt deshalb die letzte.

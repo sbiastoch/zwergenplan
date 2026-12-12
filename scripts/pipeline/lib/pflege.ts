@@ -60,9 +60,10 @@ export const TERMINE_HINTS: TermineHintsModus = "anhaengen";
 /**
  * N3 (b) (Plan 0049, Nachtrag 3, Schritt E; Nachtrag 4): ein zweiter Beweis nach `ohne-ertrag`. Aus: Im Trockenlauf
  * läuft er als Schatten und zählt nicht (`zweiterVersuch`, Einträge mit `schatten` in `anhaengen.json`); live läuft er
- * nicht. An: Er läuft immer, und sein Ergebnis zählt. Entschieden nach der Abnahme D2.
+ * nicht. An: Er läuft immer, und sein Ergebnis zählt. Entschieden nach der Abnahme D2: an (Nachtrag 5; zurück auf
+ * `false`, wenn Schritt F die Anhänge aus dem zweiten Versuch unter 90 % richtig findet).
  */
-export const PFLEGE_WIEDERHOLEN: boolean = false;
+export const PFLEGE_WIEDERHOLEN: boolean = true;
 
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>

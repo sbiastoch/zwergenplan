@@ -28,6 +28,7 @@ import {
   isPlatform,
   neverCandidate,
   PFLEGE_CRAWL,
+  pagingOrForm,
   toddlerRef,
 } from "./site-crawl.ts";
 import { unitIdOf, unitsOf } from "./units.ts";
@@ -207,7 +208,8 @@ export function drawSample(
 /**
  * Messregel „nicht erkennbar“ (Nachtrag 4): je gezogener Seite, ob ihr eigener Text Kleinkindbezug hat (`toddlerRef`,
  * dieselbe Regel wie `pageSignals`). `results` gehört zu `gezogen` (gleiche Reihenfolge); ein gescheiterter Abruf gilt
- * als erkennbar, die Seite zählt dann mit und der Messlauf nennt ihre Ursache.
+ * als erkennbar, die Seite zählt dann mit und der Messlauf nennt ihre Ursache. Eine Blätter- oder Formularseite
+ * (`pagingOrForm`) ist nie erkennbar, denn die Pflege macht sie nie zum Kandidaten (Nachtrag 5).
  */
 export function recognizable<T extends { url: string }>(
   gezogen: readonly T[],
@@ -215,7 +217,7 @@ export function recognizable<T extends { url: string }>(
 ): Array<T & { erkennbar: boolean }> {
   return gezogen.map((g, i) => {
     const r = results[i];
-    return { ...g, erkennbar: !r?.ok || toddlerRef(r.page) };
+    return { ...g, erkennbar: !pagingOrForm(g.url) && (!r?.ok || toddlerRef(r.page)) };
   });
 }
 
@@ -360,6 +362,8 @@ const ZIEL1_MIN = 8;
 const urteilOf = (x: number, n: number) =>
   n < ZIEL1_MIN ? `ungültig (n < ${ZIEL1_MIN})` : x >= ZIEL1_MIN ? "erreicht" : "verfehlt";
 const NICHT_ERKENNBAR = "nicht erkennbar (ohne Kleinkindbezug im eigenen Text)";
+/** Blätter- oder Formularseite: der Finder hängt sie nie an (Nachtrag 5) */
+const NICHT_ERKENNBAR_BLAETTERN = "nicht erkennbar (Blätter- oder Formularseite)";
 
 /**
  * Auswertung eines Messlaufs: Wiedergefunden ist eine gezogene Seite, wenn unter „würde anhängen“ desselben Anbieters
@@ -392,7 +396,11 @@ export function scoreZiel1(
     const erkennbar = g.erkennbar !== false;
     const base = { anbieter: g.anbieter, url: g.url, wiedergefunden, wiedergefundenMitB, bewiesen };
     if (wiedergefunden) return { ...base, zaehlt: true };
-    return { ...base, zaehlt: erkennbar, ursache: erkennbar ? causeOf(g.url, row) : NICHT_ERKENNBAR };
+    return {
+      ...base,
+      zaehlt: erkennbar,
+      ursache: erkennbar ? causeOf(g.url, row) : pagingOrForm(g.url) ? NICHT_ERKENNBAR_BLAETTERN : NICHT_ERKENNBAR,
+    };
   });
   const counted = zeilen.filter((z) => z.zaehlt);
   const treffer = counted.filter((z) => z.wiedergefunden).length;
@@ -414,7 +422,7 @@ export function scoreZiel1(
     [
       `# Ziel 1, Seed ${sample.seed}: ${treffer} von ${n} wiedergefunden${kText}`,
       "",
-      `Ziel 1 in diesem Lauf: ${urteil}; mit (b): ${urteilB}${o.schreibfehler ? `; gemessen.json nicht geschrieben: ${o.schreibfehler}` : ""}`,
+      `Ziel 1 in diesem Lauf (Regel Nachtrag 4, nur Messwert): ${urteil}; mit (b): ${urteilB}${o.schreibfehler ? `; gemessen.json nicht geschrieben: ${o.schreibfehler}` : ""}`,
       "",
       `Stichprobe vom ${sample.datum} (Code ${sample.sha}), Pool ${sample.pool.anbieter} Anbieter mit ${sample.pool.seiten} Seiten${sample.gemieden ? `, gemieden ${sample.gemessen ?? 0} gemessene Seiten` : ""}; Lauf ${runId}${lauf.abort ? `, vorzeitig beendet (${lauf.abort})` : ""}.`,
       "",

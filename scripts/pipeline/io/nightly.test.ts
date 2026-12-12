@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
 import { validateDataset } from "../../../src/domain/dataset.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
+import { importsOf } from "../../lib/import-graph.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
@@ -1636,5 +1637,29 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(j.seen).toEqual([]);
     expect(r.idGate).toBeUndefined();
     expect(Object.keys(idsByTitle(dirsOf)).sort()).toEqual(renamed.map((e) => e.title).sort());
+  });
+});
+
+describe("Nachtlauf und Pflege (Plan 0049, Nachtrag 5)", () => {
+  it("Nachtlauf erreicht den Code der Pflege nicht (Nachtrag 5)", () => {
+    // transitive Hülle der relativen Importe ab io/nightly.ts, ohne git: Änderungen an Signalen und Rangfolge der
+    // Pflege (lib/site-crawl.ts, lib/pflege*.ts, io/pflege.ts) können den Nachtlauf so nicht ändern
+    const root = new URL("../../../", import.meta.url);
+    const hull = new Set<string>(["scripts/pipeline/io/nightly.ts"]);
+    const queue = [...hull];
+    for (let file = queue.pop(); file !== undefined; file = queue.pop())
+      for (const dep of importsOf(file, readFileSync(new URL(file, root), "utf8")))
+        if (!hull.has(dep)) {
+          hull.add(dep);
+          queue.push(dep);
+        }
+    expect(hull.size).toBeGreaterThan(20);
+    for (const f of [
+      "scripts/pipeline/lib/site-crawl.ts",
+      "scripts/pipeline/lib/pflege.ts",
+      "scripts/pipeline/lib/pflege-stichprobe.ts",
+      "scripts/pipeline/io/pflege.ts",
+    ])
+      expect(hull.has(f), f).toBe(false);
   });
 });

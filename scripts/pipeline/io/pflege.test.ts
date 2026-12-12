@@ -12,7 +12,7 @@ import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
 import { AngehaengtFile } from "../lib/katalog-budget.ts";
-import { AnhaengenFile, PflegeLauf } from "../lib/pflege.ts";
+import { AnhaengenFile, PFLEGE_WIEDERHOLEN, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
@@ -47,6 +47,11 @@ const html = (body: string) => `<html><body>${body}</body></html>`;
 const MASSAGE = html(
   "<h1>Babymassage</h1><p>Babymassage für Babys freitags 15:00 Uhr: 09.10., 16.10., 23.10., 30.10., 06.11.</p>",
 );
+/**
+ * Andere Fassung der Babymassage mit eigenem Text: Seiten mit gleichem Text wären seit Nachtrag 5 (K) „doppelt“ und
+ * kämen nicht bis zum Beweis
+ */
+const MASSAGE_2 = MASSAGE.replace("<h1>Babymassage</h1>", "<h1>Babymassage, zweite Fassung</h1>");
 const KRABBEL = html(
   "<h1>Krabbeltreff</h1><p>Offener Krabbeltreff für Babys mittwochs 10:00 Uhr: 07.10., 14.10., 21.10.</p>",
 );
@@ -326,7 +331,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
         [URL_A]: KRABBEL,
         [plaetze]: html("<p>freie Plätze</p>"),
         [URL_C]: MASSAGE,
-        [neu2]: MASSAGE,
+        [neu2]: MASSAGE_2,
       },
     });
     expect(run.rows[0]?.kandidaten).toHaveLength(2);
@@ -334,7 +339,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
   });
 
   it("Ziel 3 als Durchlauf: erst deckungsgleich, dann 404 der alten Seite seit zwei Tagen → würde anhängen", async () => {
-    const pages = { ...PAGES, [URL_A]: MASSAGE };
+    const pages = { ...PAGES, [URL_A]: MASSAGE_2 };
     const first = await pflege({ pages, raws: { [P]: raw({ [A]: unit([massage(URL_A)]) }) } });
     expect(first.run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["deckungsgleich"]);
     const state = first.run.states.nuernberg;
@@ -352,7 +357,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
   });
 
   it("Ruhezeit hält im nächsten Lauf (ohne Modellaufruf), --katalog ignoriert sie", async () => {
-    const pages = { ...PAGES, [URL_A]: MASSAGE };
+    const pages = { ...PAGES, [URL_A]: MASSAGE_2 };
     const raws = { [P]: raw({ [A]: unit([massage(URL_A)]) }) };
     const first = await pflege({ pages, raws });
     const state = first.run.states.nuernberg;
@@ -471,7 +476,8 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
   });
 
   it("Schatten: erst nichts, dann ein neues Angebot → Ergebnis bleibt ohne-ertrag, zweiterVersuch anhaengen, zwei Aufrufe; ohne Ertrag beide Male: zweiterVersuch ohne-ertrag (Nachtrag 4, Schritt E)", async () => {
-    const once = await pflege({ pages: PAGES, extract: emptyFirst(1) });
+    // Schatten nur mit wiederholen: false (seit Nachtrag 5 ist PFLEGE_WIEDERHOLEN an)
+    const once = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: false });
     expect(once.run.rows[0]?.kandidaten).toMatchObject([
       { url: URL_C, ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "anhaengen" } },
     ]);
@@ -479,7 +485,7 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
     expect(once.run.append).toEqual([]);
     expect(existsSync(join(once.runDir, "beweis", P, "0-2"))).toBe(true);
     expect(once.run.report).toMatch(/zweiter Versuch: anhaengen/);
-    const twice = await pflege({ pages: PAGES, extract: emptyFirst(2) });
+    const twice = await pflege({ pages: PAGES, extract: emptyFirst(2), wiederholen: false });
     expect(twice.run.rows[0]?.kandidaten).toMatchObject([
       { ergebnis: "ohne-ertrag", zweiterVersuch: { ergebnis: "ohne-ertrag" } },
     ]);
@@ -491,7 +497,7 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
   });
 
   it("Schatten in anhaengen.json mit schatten: true und vollen Angeboten, nicht in wuerde-anhaengen.json; zweiterVersuch in lauf.json übersteht PflegeLauf.parse (Nachtrag 4, Schritt E, Runde 3 Major 2)", async () => {
-    const { runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1) });
+    const { runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1), wiederholen: false });
     const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
     expect(append).toMatchObject([
       {
@@ -550,6 +556,39 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
     expect(run.append.map((a) => a.page.url)).toEqual([URL_C]);
     const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
     expect(append.map((a) => a.schatten)).toEqual([undefined]);
+  });
+});
+
+describe("Nachtrag 5 im Pflegelauf (Plan 0049)", () => {
+  it("Standard PFLEGE_WIEDERHOLEN: ohne Angabe zählt der zweite Versuch, kein Schatteneintrag (Nachtrag 5)", async () => {
+    expect(PFLEGE_WIEDERHOLEN).toBe(true);
+    const { run, runDir } = await pflege({ pages: PAGES, extract: emptyFirst(1) });
+    expect(run.rows[0]?.kandidaten).toMatchObject([
+      { url: URL_C, ergebnis: "anhaengen", hinweise: ["erster Versuch: ohne-ertrag"] },
+    ]);
+    const append = AnhaengenFile.parse(JSON.parse(readFileSync(join(runDir, "anhaengen.json"), "utf8")));
+    expect(append.map((a) => [a.page.url, a.schatten])).toEqual([[URL_C, undefined]]);
+  });
+
+  it("lauf.json nennt je Seite Blätterseite, Formularseite und doppelt (gleicher Text wie …) (Nachtrag 5)", async () => {
+    const blaetter = `${HOME}/kurse?page=2`;
+    const formular = `${HOME}/kursanmeldung/?Kurse_submit`;
+    const zwilling = `${HOME}/index.php/neu`;
+    const { runDir } = await pflege({
+      pages: {
+        ...PAGES,
+        [HOME]: `${PAGES[HOME]}<a href="${blaetter}">Kurse Seite 2</a><a href="${formular}">Anmeldung</a><a href="${zwilling}">Babymassage</a>`,
+        [blaetter]: MASSAGE.replace("Babymassage für", "Babymassage (Seite 2) für"),
+        [formular]: MASSAGE.replace("Babymassage für", "Babymassage (Anmeldung) für"),
+        [zwilling]: MASSAGE,
+      },
+    });
+    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
+    const grund = new Map(lauf.anbieter[0]?.seiten.map((s) => [s.url, s.grund]));
+    expect(grund.get(blaetter)).toBe("Blätterseite");
+    expect(grund.get(formular)).toBe("Formularseite");
+    // genannt wird die besuchte Adresse der verbleibenden Seite
+    expect(grund.get(zwilling)).toBe(`doppelt (gleicher Text wie ${URL_C}?utm_source=newsletter#termine)`);
   });
 });
 
@@ -685,7 +724,7 @@ describe("runPflege live (Plan 0049, S2): Anhängen mit G1–G4", () => {
 
   it("Ziel 3 als Durchlauf: erst deckungsgleich ohne Commit, dann 404 seit zwei Tagen → angehängt, Ersatz im Commit", async () => {
     const { live, subjects, repo, catalogNow } = liveRepo();
-    const pages = { ...PAGES, [URL_A]: MASSAGE };
+    const pages = { ...PAGES, [URL_A]: MASSAGE_2 };
     const first = await pflege({ pages, raws: { [P]: raw({ [A]: unit([massage(URL_A)]) }) }, live });
     expect(first.run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["deckungsgleich"]);
     expect(subjects()).toEqual(["start"]);
@@ -774,7 +813,7 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
         [HOME]: html(`<a href="${URL_C}">Babymassage</a> <a href="${neu2}">Babymassage Druckansicht</a>`),
         [URL_A]: KRABBEL,
         [URL_C]: MASSAGE,
-        [neu2]: MASSAGE,
+        [neu2]: MASSAGE_2,
       },
     });
     expect(run.rows[0]?.kandidaten.map((k) => k.ergebnis)).toEqual(["anhaengen", "deckungsgleich"]);
@@ -793,7 +832,8 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
       [fremd]: course("Babyschwimmen"),
       [k2.url]: html(`<a href="${fremd}">Babyschwimmen Kurs</a> <a href="${eigen}">Schwimmen Kurs</a>`),
       [`${k2.url}/programm`]: KRABBEL,
-      [eigen]: course("Babyschwimmen"),
+      // eigener Text, sonst wäre die Seite seit Nachtrag 5 (K) „doppelt“ zur angehängten Seite von Klon 1
+      [eigen]: course("Babyschwimmen").replace("<h1>Babyschwimmen</h1>", "<h1>Babyschwimmen bei Klon 2</h1>"),
     };
     const list = [...catalog, k1, nah];
     const ergebnisse = (run: Awaited<ReturnType<typeof pflege>>["run"]) =>
