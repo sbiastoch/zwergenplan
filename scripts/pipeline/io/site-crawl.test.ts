@@ -141,8 +141,9 @@ describe("crawlFetcher", () => {
       crawlFetcher(scope, { queue: hostQueue(fakeClock()), browser: browser(calls), fetchImpl: f.impl }),
     );
     expect(calls).toEqual(["https://www.eversports.de/w/s"]);
-    // Startseite 1, Widget 1 + Browser 1, Weiterleitung 1 + 1
-    expect(r.fetches).toBe(5);
+    // Startseite 1 (frei, Nachtrag 3), Widget 1 + Browser 1, Weiterleitung 1 + 1
+    expect(r.startFetches).toBe(1);
+    expect(r.fetches).toBe(4);
     expect(r.pages.find((x) => x.url === "https://www.eversports.de/w/s")?.result).toMatchObject({
       ok: true,
       browser: true,

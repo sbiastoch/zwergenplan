@@ -10,8 +10,22 @@ import type { PageExtract } from "./html-extract.ts";
 import { isRelevant } from "./relevance.ts";
 import { hostOf, normalizeUrl, parseUrl, sameSite } from "./url.ts";
 
-/** Höchstens so viele Abrufe je Anbieter und Lauf, Startseiten, Browser, PDF und Weiterleitungen eingeschlossen (Ziel 4) */
-const MAX_FETCHES = 20;
+/** Grenzen der Erkundung je Anbieter und Lauf (Ziel 4); Browser, PDF und Weiterleitungen zählen mit */
+interface CrawlLimits {
+  maxFetches: number;
+  /**
+   * Abrufe der Startseiten aus dem Katalog zählen nicht zu `maxFetches` (Plan 0049, Nachtrag 3, N3 a). Standard nein:
+   * Der Modus `alle` des Entdeckens zählt Fund-URL und Wurzel gegen seine `MAX_FIND_FETCHES` (Plan 0050, E4.1).
+   */
+  freeStarts?: boolean;
+  maxDepth?: number;
+}
+/**
+ * Pflege bekannter Anbieter (Plan 0049, Nachtrag 3; ADR 0033, Nachtrag 2): 30 Abrufe neben den Startseiten aus dem
+ * Katalog (`url`, Wurzel, Programmseiten), deren Zahl der Eintrag begrenzt. Das Entdecken (Modus `alle`, Plan 0050)
+ * hat eigene Grenzen (`MAX_FIND_FETCHES`, Startseiten zählen mit).
+ */
+export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true };
 const MAX_DEPTH = 2;
 /** Höchstens so viele Kandidaten je Anbieter in den Ertragsbeweis */
 const MAX_CANDIDATES = 5;
@@ -390,7 +404,10 @@ interface CrawlPage {
 
 export interface CrawlResult {
   pages: CrawlPage[];
+  /** gezählte Abrufe (gegen `maxFetches`) */
   fetches: number;
+  /** Abrufe der Startseiten, die mit `freeStarts` nicht zählen; sonst 0 */
+  startFetches: number;
   /** abgerufene Seiten, die robots.txt sperrt */
   gesperrt: string[];
 }
@@ -445,7 +462,7 @@ const cmp = (a: Queued, b: Queued) =>
 
 /**
  * Breitensuche (E1): Startseiten zuerst (Tiefe 0), dann je Tiefe nach Wörtern, Tiefe und URL; höchstens
- * `MAX_FETCHES` Abrufe und Tiefe `MAX_DEPTH`. Plattform-Links und Iframes der eigenen Website außerhalb des Bereichs
+ * `limits.maxFetches` Abrufe (mit `freeStarts` ohne die Startseiten) und Tiefe `MAX_DEPTH`. Plattform-Links und Iframes der eigenen Website außerhalb des Bereichs
  * werden abgerufen, aber nicht erkundet. Nach Tiefe 0 kommen höchstens zwei Kontaktseiten der Startseiten im Bereich
  * (Ortsprüfung, Nachtrag 1), auch Impressum trotz `neverVisit`, innerhalb des Budgets.
  */
@@ -453,20 +470,25 @@ export async function exploreSite(
   scope: CrawlScope,
   /** `remaining`: Restbudget; ein Abruf, der mehr kosten würde (Browser), lässt den teuren Teil aus (M4) */
   fetchOne: (url: string, remaining: number) => Promise<CrawlFetch>,
-  limits: { maxFetches?: number; maxDepth?: number } = {},
+  limits: CrawlLimits = PFLEGE_CRAWL,
 ): Promise<CrawlResult> {
-  const maxFetches = limits.maxFetches ?? MAX_FETCHES;
+  const { maxFetches, freeStarts = false } = limits;
   const maxDepth = limits.maxDepth ?? MAX_DEPTH;
   const visited = new Set<string>();
   const pages: CrawlPage[] = [];
   const gesperrt: string[] = [];
   let fetches = 0;
+  let startFetches = 0;
+  const done = (): CrawlResult => ({ pages, fetches, startFetches, gesperrt });
   const visit = async (q: Queued, contact: boolean) => {
     const key = normalizeUrl(q.url);
     if (!key || visited.has(key)) return undefined;
     visited.add(key);
-    const result = await fetchOne(q.url, maxFetches - fetches);
-    fetches += Math.max(1, result.cost);
+    // eine freie Startseite bekommt kein Restbudget: ihr Browser fällt nie aus Budgetgründen weg
+    const free = freeStarts && q.depth === 0;
+    const result = await fetchOne(q.url, free ? Number.POSITIVE_INFINITY : maxFetches - fetches);
+    if (free) startFetches += Math.max(1, result.cost);
+    else fetches += Math.max(1, result.cost);
     pages.push({
       url: q.url,
       depth: q.depth,
@@ -508,7 +530,7 @@ export async function exploreSite(
   for (let depth = 0; depth <= maxDepth && level.length + carry.length > 0; depth++) {
     const next: Queued[] = depth === 1 ? carry : [];
     for (const q of depth === 0 ? level : [...level].sort(cmp)) {
-      if (fetches >= maxFetches) return { pages, fetches, gesperrt };
+      if (fetches >= maxFetches && !(freeStarts && depth === 0)) return done();
       const result = await visit(q, false);
       if (!result || q.leaf || depth === maxDepth) continue;
       next.push(...linksOf(result, depth));
@@ -526,7 +548,7 @@ export async function exploreSite(
         const n = normalizeUrl(c.url) ?? c.url;
         if (seen.has(n) || seen.size >= MAX_CONTACT_PAGES) continue;
         seen.add(n);
-        if (fetches >= maxFetches) return { pages, fetches, gesperrt };
+        if (fetches >= maxFetches) return done();
         const result = await visit({ url: c.url, depth: 1, score: 0, leaf: false, from: c.from }, true);
         if (result && maxDepth > 1) carry.push(...linksOf(result, 1));
       }
@@ -541,7 +563,7 @@ export async function exploreSite(
     level = [...best.values()];
     if (depth >= 1) carry = [];
   }
-  return { pages, fetches, gesperrt };
+  return done();
 }
 
 export interface Candidate {
@@ -552,32 +574,96 @@ export interface Candidate {
   reason: string;
 }
 
+/** Ob eine abgerufene Seite Kandidat ist, und warum (nicht); Grundlage von `lauf.json` (Plan 0049, Nachtrag 3) */
+export interface PageVerdict {
+  kandidat: boolean;
+  grund: string;
+}
+
 /**
- * Kandidaten (E1): Signale, nicht im Katalog, kein Sammelkalender; höchstens 5, nach künftigen Terminen, dann URL.
- * `skip` (Pflege: abgelehnt oder in Ruhe, E4) nimmt eine Seite vor der Grenze heraus, sonst verdrängten ruhende Seiten
- * neue auf Dauer.
+ * Kandidaten (E1) mit Grund je Seite, in der Reihenfolge von `crawl.pages`: Signale, nicht im Katalog, kein
+ * Sammelkalender; höchstens 5, nach künftigen Terminen, dann URL. `skip` (Pflege: abgelehnt oder in Ruhe, E4) nimmt
+ * eine Seite vor der Grenze heraus, sonst verdrängten ruhende Seiten neue auf Dauer.
  */
+export function classifyPages(
+  crawl: CrawlResult,
+  scope: CrawlScope,
+  today: string,
+  skip: (url: string) => boolean = () => false,
+): PageVerdict[] {
+  return rankPages(crawl, scope, today, skip).verdicts;
+}
+
+function rankPages(
+  crawl: CrawlResult,
+  scope: CrawlScope,
+  today: string,
+  skip: (url: string) => boolean,
+): { verdicts: PageVerdict[]; chosen: Candidate[] } {
+  const verdicts: PageVerdict[] = [];
+  const eligible: Array<{ index: number; candidate: Candidate }> = [];
+  const seen = new Set<string>();
+  for (const [index, p] of crawl.pages.entries()) {
+    const no = (grund: string) => verdicts.push({ kandidat: false, grund });
+    if (!p.result.ok) {
+      no(p.result.reason);
+      continue;
+    }
+    // eine Kontaktseite bleibt Kandidat, wenn sie Programm zeigt („Kontaktgruppe Babys“); Impressum nie (M1)
+    if (p.contact && neverVisit(p.url)) {
+      no("Kontaktseite");
+      continue;
+    }
+    const url = p.result.finalUrl;
+    const kind = kindOf(p.result.contentType, url);
+    if (!kind) {
+      no(`Art ${p.result.contentType || "unbekannt"}`);
+      continue;
+    }
+    if (neverCandidate(url, scope) || neverCandidate(p.url, scope)) {
+      no("nie Kandidat");
+      continue;
+    }
+    const s = pageSignals(p.result.page, today);
+    if (!s.candidate) {
+      no(s.reason);
+      continue;
+    }
+    if (skip(url)) {
+      no("abgelehnt oder in Ruhe");
+      continue;
+    }
+    const n = normalizeUrl(url) ?? url;
+    if (seen.has(n)) {
+      no("doppelt");
+      continue;
+    }
+    seen.add(n);
+    verdicts.push({ kandidat: false, grund: s.reason });
+    eligible.push({ index, candidate: { url, kind, browser: p.result.browser, future: s.future, reason: s.reason } });
+  }
+  const ranked = [...eligible].sort(
+    (a, b) =>
+      b.candidate.future - a.candidate.future ||
+      (a.candidate.url < b.candidate.url ? -1 : a.candidate.url > b.candidate.url ? 1 : 0),
+  );
+  for (const [rank, { index }] of ranked.entries()) {
+    const v = verdicts[index];
+    if (!v) continue;
+    if (rank < MAX_CANDIDATES) v.kandidat = true;
+    else v.grund = `Grenze ${MAX_CANDIDATES} Kandidaten`;
+  }
+  return { verdicts, chosen: ranked.slice(0, MAX_CANDIDATES).map((e) => e.candidate) };
+}
+
+/** Die Kandidaten aus `classifyPages`, nach künftigen Terminen, dann URL */
 export function candidatesOf(
   crawl: CrawlResult,
   scope: CrawlScope,
   today: string,
   skip: (url: string) => boolean = () => false,
 ): Candidate[] {
-  const out = new Map<string, Candidate>();
-  for (const p of crawl.pages) {
-    // eine Kontaktseite bleibt Kandidat, wenn sie Programm zeigt („Kontaktgruppe Babys“); Impressum nie (M1)
-    if (!p.result.ok || (p.contact && neverVisit(p.url))) continue;
-    const url = p.result.finalUrl;
-    const kind = kindOf(p.result.contentType, url);
-    if (!kind || neverCandidate(url, scope) || neverCandidate(p.url, scope)) continue;
-    const s = pageSignals(p.result.page, today);
-    if (!s.candidate || skip(url)) continue;
-    const n = normalizeUrl(url) ?? url;
-    if (!out.has(n)) out.set(n, { url, kind, browser: p.result.browser, future: s.future, reason: s.reason });
-  }
-  return [...out.values()]
-    .sort((a, b) => b.future - a.future || (a.url < b.url ? -1 : a.url > b.url ? 1 : 0))
-    .slice(0, MAX_CANDIDATES);
+  return rankPages(crawl, scope, today, skip).chosen;
 }
 
 /** Browser nötig? (E1) bei `jsRendered`, sonst bei 403/Bot-Schutz auf einer Plattform oder einem Browser-Host */

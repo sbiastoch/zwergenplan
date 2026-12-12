@@ -8,6 +8,7 @@
  * Zuordnung der IDs.
  */
 import { createHash } from "node:crypto";
+import { z } from "zod";
 import { haversineMeters } from "../../../src/domain/geo.ts";
 import type { Anbieter, Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import {
@@ -364,7 +365,10 @@ export interface ReportCandidate {
 
 export interface ReportRow {
   id: string;
+  /** gezählte Abrufe der Erkundung (höchstens 30, Nachtrag 3) */
   fetches: number;
+  /** Abrufe der Startseiten aus dem Katalog, die nicht zählen (Nachtrag 3, N3 a) */
+  startAbrufe: number;
   gesperrt: readonly string[];
   kandidaten: readonly ReportCandidate[];
   /** Seiten, die seit zwei Tagen dauerhaft scheitern (Ersatz gesucht) */
@@ -381,6 +385,9 @@ function clean(s: string, max = 120): string {
   return t.length <= max ? t : `${t.slice(0, max - 1)}…`;
 }
 
+/** „n Abrufe (+ m Startseiten)“: Startseiten aus dem Katalog zählen nicht zum Budget (Nachtrag 3) */
+const abrufe = (counted: number, starts: number) => `${counted} Abrufe (+ ${starts} Startseiten)`;
+
 /** Bericht des Pflegelaufs (E5): je Anbieter Seiten, Kandidaten und Ergebnis, Hinweise, die Liste „würde anhängen“, Summen */
 export function pflegeReport(r: {
   date: string;
@@ -395,6 +402,7 @@ export function pflegeReport(r: {
   const append = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && !row.nurBericht);
   const reported = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && row.nurBericht);
   const count = (e: ReportErgebnis) => all.filter(({ k }) => k.ergebnis === e).length;
+  const sum = (f: (row: ReportRow) => number) => r.rows.reduce((n, x) => n + f(x), 0);
   const ergebnisse: ReportErgebnis[] = [
     "anhaengen",
     "deckungsgleich",
@@ -411,7 +419,10 @@ export function pflegeReport(r: {
   const lines = [
     `# Pflege ${r.date} (${r.modus})`,
     "",
-    `- Modell ${r.modell}; ${r.rows.length} Anbieter, ${r.rows.reduce((n, x) => n + x.fetches, 0)} Abrufe, ${r.dauerMin} Min.`,
+    `- Modell ${r.modell}; ${r.rows.length} Anbieter, ${abrufe(
+      sum((x) => x.fetches),
+      sum((x) => x.startAbrufe),
+    )}, ${r.dauerMin} Min.`,
     `- Kandidaten ${all.length}: ${ergebnisse.map((e) => `${e} ${count(e)}`).join(", ")}`,
     `- Kosten: ${r.kosten}`,
     ...(r.abort ? [`- **Vorzeitig beendet:** ${r.abort}`] : []),
@@ -434,7 +445,7 @@ export function pflegeReport(r: {
     "",
   ];
   for (const row of r.rows) {
-    lines.push(`### ${row.id}: ${row.fetches} Abrufe, ${row.kandidaten.length} Kandidaten`, "");
+    lines.push(`### ${row.id}: ${abrufe(row.fetches, row.startAbrufe)}, ${row.kandidaten.length} Kandidaten`, "");
     if (row.fehler) lines.push(`- Fehler: ${clean(row.fehler)}`);
     if (row.nurBericht) lines.push(`- nur berichtet: ${row.nurBericht}`);
     for (const u of row.ersatzFuer ?? []) lines.push(`- Ersatz für ${u} gesucht (dauerhaft seit zwei Tagen)`);
@@ -449,3 +460,41 @@ export function pflegeReport(r: {
   }
   return `${lines.join("\n").trimEnd()}\n`;
 }
+
+/** Ampel des Pflegelaufs (Nachtrag 3): rot bei jedem vorzeitigen Ende (Abbruch, Limit, Zeitbudget, Bremse), wie beim Entdecken */
+export const pflegeAmpel = (abort: string | undefined): "rot" | "gruen" => (abort ? "rot" : "gruen");
+
+/**
+ * `lauf.json` eines Pflegelaufs (Nachtrag 3): je Anbieter die Zeile des Berichts und die abgerufenen Seiten mit Grund,
+ * warum sie Kandidat sind oder nicht. Rohdaten für Ziel 1 (`lib/pflege-stichprobe.ts`) und Ziel 4. Geschrieben von
+ * `io/pflege.ts`, gelesen mit diesem Schema; unbekannte Felder fallen beim Lesen weg.
+ */
+const LaufSeite = z.object({
+  url: z.string(),
+  finalUrl: z.string().optional(),
+  tiefe: z.number().int(),
+  start: z.boolean(),
+  ok: z.boolean(),
+  kosten: z.number(),
+  kandidat: z.boolean(),
+  grund: z.string(),
+});
+export const PflegeLauf = z.object({
+  datum: z.string(),
+  modell: z.string(),
+  dauerMin: z.number(),
+  abort: z.string().optional(),
+  kosten: z.object({ aufrufe: z.number(), usd: z.number() }),
+  anbieter: z.array(
+    z.object({
+      id: z.string(),
+      fetches: z.number(),
+      startAbrufe: z.number(),
+      gesperrt: z.array(z.string()),
+      fehler: z.string().optional(),
+      kandidaten: z.array(z.object({ url: z.string(), ergebnis: z.string(), grund: z.string().optional() })),
+      seiten: z.array(LaufSeite),
+    }),
+  ),
+});
+export type PflegeLauf = z.infer<typeof PflegeLauf>;

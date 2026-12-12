@@ -24,6 +24,7 @@ import {
   neighborIds,
   nextState,
   ortsHint,
+  type PflegeLauf,
   pflegeReport,
   type ReportCandidate,
   type ReportRow,
@@ -43,9 +44,11 @@ import {
   type CrawlResult,
   type CrawlScope,
   candidatesOf,
+  classifyPages,
   crawlScope,
   exploreSite,
   kindOf,
+  PFLEGE_CRAWL,
   pageSignals,
   umbrellaHosts,
 } from "../lib/site-crawl.ts";
@@ -158,6 +161,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const checked: Seite[] = [];
   const cared: string[] = [];
   const seen = new Map<string, Set<string>>();
+  const pagesOf = new Map<string, PflegeLauf["anbieter"][number]["seiten"]>();
   let abort: Stop | undefined;
   const stopNow = (): Stop | undefined => {
     if (o.signal.aborted) return "abgebrochen";
@@ -185,15 +189,37 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     const scope = crawlScope(provider, o.catalog, umbrellas);
     let crawl: CrawlResult;
     try {
-      crawl = await exploreSite(scope, o.deps.crawlFetch(scope));
+      crawl = await exploreSite(scope, o.deps.crawlFetch(scope), PFLEGE_CRAWL);
     } catch (e) {
-      rows.push({ id, fetches: 0, gesperrt: [], kandidaten: [], fehler: e instanceof Error ? e.message : String(e) });
+      rows.push({
+        id,
+        fetches: 0,
+        startAbrufe: 0,
+        gesperrt: [],
+        kandidaten: [],
+        fehler: e instanceof Error ? e.message : String(e),
+      });
       continue;
     }
     const candidates = candidatesOf(crawl, scope, o.today, skip);
+    const verdicts = classifyPages(crawl, scope, o.today, skip);
+    pagesOf.set(
+      id,
+      crawl.pages.map((p, i) => ({
+        url: p.url,
+        ...(p.result.ok && p.result.finalUrl !== p.url ? { finalUrl: p.result.finalUrl } : {}),
+        tiefe: p.depth,
+        start: p.depth === 0,
+        ok: p.result.ok,
+        kosten: Math.max(1, p.result.cost),
+        kandidat: verdicts[i]?.kandidat ?? false,
+        grund: verdicts[i]?.grund ?? "",
+      })),
+    );
     const row: ReportRow = {
       id,
       fetches: crawl.fetches,
+      startAbrufe: crawl.startFetches,
       gesperrt: crawl.gesperrt,
       kandidaten: [],
       ...(isDurable ? { ersatzFuer: (durable.get(id) ?? []).map((u) => u.replace(/^seite:/, "")) } : {}),
@@ -280,11 +306,12 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     });
   }
   const costs = summarizeCosts(calls, { cached: 0 });
+  const dauerMin = Math.round((clock() - started) / 60_000);
   const report = pflegeReport({
     date: o.today,
     modus: "trocken",
     modell: o.modell,
-    dauerMin: Math.round((clock() - started) / 60_000),
+    dauerMin,
     abort,
     kosten: `${costs.total.calls} Aufrufe, ${costs.total.costUsd.toFixed(2)} $ (Schätzung zum API-Gegenwert)`,
     rows,
@@ -295,6 +322,27 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   for (const [regionId, s] of Object.entries(states))
     writeFileSync(join(o.runDir, `${regionId}.json`), `${JSON.stringify(s, null, 2)}\n`);
   writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(append, null, 2)}\n`);
+  const lauf: PflegeLauf = {
+    datum: o.today,
+    modell: o.modell,
+    dauerMin,
+    ...(abort ? { abort } : {}),
+    kosten: { aufrufe: costs.total.calls, usd: costs.total.costUsd },
+    anbieter: rows.map((row) => ({
+      id: row.id,
+      fetches: row.fetches,
+      startAbrufe: row.startAbrufe,
+      gesperrt: [...row.gesperrt],
+      ...(row.fehler ? { fehler: row.fehler } : {}),
+      kandidaten: row.kandidaten.map((k) => ({
+        url: k.url,
+        ergebnis: k.ergebnis,
+        ...(k.grund ? { grund: k.grund } : {}),
+      })),
+      seiten: pagesOf.get(row.id) ?? [],
+    })),
+  };
+  writeFileSync(join(o.runDir, "lauf.json"), `${JSON.stringify(lauf, null, 2)}\n`);
   return { rows, states, calls, append, report, ...(abort ? { abort } : {}) };
 }
 

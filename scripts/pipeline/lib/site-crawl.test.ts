@@ -4,6 +4,7 @@ import { extractPage } from "./html-extract.ts";
 import {
   type CrawlFetch,
   candidatesOf,
+  classifyPages,
   contactLinks,
   crawlScope,
   exploreSite,
@@ -243,7 +244,8 @@ describe("exploreSite (Breitensuche)", () => {
     });
     const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
     expect(s.log).toEqual(["https://s.de/", "https://s.de/kurse", "https://s.de/a", "https://s.de/kurse/baby"]);
-    expect(r.fetches).toBe(4);
+    expect(r.fetches).toBe(3);
+    expect(r.startFetches).toBe(1);
   });
 
   it("Link mit ungültiger Prozentfolge bricht nicht ab (M3)", async () => {
@@ -267,18 +269,62 @@ describe("exploreSite (Breitensuche)", () => {
       remaining.push(r);
       return s.fetchOne(url);
     });
-    expect(remaining.slice(0, 3)).toEqual([20, 19, 18]);
+    // Startseiten aus dem Katalog zählen nicht (Nachtrag 3, N3 a): sie bekommen kein Budget mit
+    expect(remaining[0]).toBe(Number.POSITIVE_INFINITY);
+    expect(remaining.slice(1, 4)).toEqual([30, 29, 28]);
     expect(remaining.at(-1)).toBe(1);
   });
 
-  it("höchstens 20 Abrufe samt Startseiten", async () => {
+  it("höchstens 30 Abrufe ohne Startseiten (Nachtrag 3, N3 a)", async () => {
+    const programme = Array.from({ length: 13 }, (_, i) => ({ url: `https://s.de/p${i}` }));
+    const p = anbieter("s", "https://s.de/", programme);
+    const pages: Record<string, string> = {};
+    for (const u of ["https://s.de/", ...programme.map((g) => g.url)])
+      pages[u] = html(
+        Array.from({ length: 40 }, (_, i) => `<a href="${u.replace(/\/$/, "")}/k${i}">Kurs ${i}</a>`).join(""),
+      );
+    const s = site(pages);
+    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    expect(r.startFetches).toBe(14);
+    expect(r.fetches).toBe(30);
+    expect(s.log).toHaveLength(44);
+  });
+
+  it("wie die FBS: 13 Startseiten, Tiefe 2 wird trotzdem erreicht", async () => {
+    const programme = Array.from({ length: 13 }, (_, i) => ({ url: `https://f.de/p${i}` }));
+    const p = anbieter("f", "https://f.de/", programme);
+    const links = Array.from({ length: 10 }, (_, i) => `<a href="/k${i}">Kurs ${i}</a>`).join("");
+    const pages: Record<string, string> = { "https://f.de/": html(`<a href="/a">Angebote</a>${links}`) };
+    for (const g of programme) pages[g.url] = html("");
+    for (let i = 0; i < 10; i++) pages[`https://f.de/k${i}`] = html("");
+    pages["https://f.de/a"] = html('<a href="/kursprogramm">Kursprogramm</a>');
+    pages["https://f.de/kursprogramm"] = html("");
+    const s = site(pages);
+    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    expect(s.log).toContain("https://f.de/kursprogramm");
+    expect(r.fetches).toBe(12);
+    // mit dem alten Budget (20 samt Startseiten) blieben nach 14 Startseiten nur 6 Abrufe für Tiefe 1
+    const old = await exploreSite(crawlScope(p, [p]), site(pages).fetchOne, { maxFetches: 20, freeStarts: false });
+    expect(old.pages.map((x) => x.url)).not.toContain("https://f.de/kursprogramm");
+  });
+
+  it("Browser auf einer Startseite zählt nicht, in Tiefe 1 doppelt (wie Wix)", async () => {
+    const p = anbieter("w", "https://w.de/", []);
+    const s = site({ "https://w.de/": html('<a href="/kurse">Kurse</a>'), "https://w.de/kurse": html("") });
+    const r = await exploreSite(crawlScope(p, [p]), async (url) => ({ ...(await s.fetchOne(url)), cost: 2 }));
+    expect(r.startFetches).toBe(2);
+    expect(r.fetches).toBe(2);
+  });
+
+  it("ohne freie Startseiten: höchstens 20 samt Startseiten (Modus alle, Plan 0050)", async () => {
     const p = anbieter("s", "https://s.de/", []);
     const links = Array.from({ length: 40 }, (_, i) => `<a href="/k${i}">Kurs ${i}</a>`).join("");
     const pages: Record<string, string> = { "https://s.de/": html(links) };
     for (let i = 0; i < 40; i++) pages[`https://s.de/k${i}`] = html("");
     const s = site(pages);
-    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne);
+    const r = await exploreSite(crawlScope(p, [p]), s.fetchOne, { maxFetches: 20, freeStarts: false });
     expect(r.fetches).toBe(20);
+    expect(r.startFetches).toBe(0);
     expect(s.log).toHaveLength(20);
   });
 
@@ -353,6 +399,43 @@ describe("exploreSite (Breitensuche)", () => {
   });
 });
 
+describe("classifyPages (Plan 0049, Nachtrag 3, lauf.json)", () => {
+  it("Grund je Seite: Abruf, Kontaktseite, nie Kandidat, Signal, Ruhe, Grenze 5", async () => {
+    const p = anbieter("sh", "https://sh.de/", [{ url: "https://sh.de/bekannt" }]);
+    const kurs = (i: number) =>
+      html(
+        `<p>Babyschwimmen: ${Array.from({ length: 3 + i }, (_, d) => `${String(d + 1).padStart(2, "0")}.12.`).join(", ")}</p>`,
+      );
+    const pages: Record<string, string> = {
+      "https://sh.de/": html(
+        `${Array.from({ length: 7 }, (_, i) => `<a href="/kurs-${i}">Babyschwimmen ${i}</a>`).join("")}<a href="/impressum">Impressum</a><a href="/weg">Kurse weg</a>`,
+      ),
+      "https://sh.de/bekannt": kurs(9),
+      "https://sh.de/impressum": kurs(9),
+    };
+    for (let i = 0; i < 7; i++) pages[`https://sh.de/kurs-${i}`] = kurs(i);
+    const scope = crawlScope(p, [p]);
+    const crawl = await exploreSite(scope, site(pages).fetchOne);
+    const v = classifyPages(crawl, scope, today, (u) => u === "https://sh.de/kurs-6");
+    const by = new Map(crawl.pages.map((x, i) => [x.url, v[i]]));
+    expect(v).toHaveLength(crawl.pages.length);
+    expect(by.get("https://sh.de/")).toEqual({ kandidat: false, grund: "kein Terminsignal" });
+    expect(by.get("https://sh.de/bekannt")).toEqual({ kandidat: false, grund: "nie Kandidat" });
+    expect(by.get("https://sh.de/impressum")).toEqual({ kandidat: false, grund: "Kontaktseite" });
+    expect(by.get("https://sh.de/weg")).toEqual({ kandidat: false, grund: "HTTP 404" });
+    expect(by.get("https://sh.de/kurs-6")).toEqual({ kandidat: false, grund: "abgelehnt oder in Ruhe" });
+    expect(by.get("https://sh.de/kurs-5")).toEqual({ kandidat: true, grund: "8 künftige Daten" });
+    expect(by.get("https://sh.de/kurs-0")).toEqual({ kandidat: false, grund: "Grenze 5 Kandidaten" });
+    // dieselbe Auswahl wie candidatesOf
+    const chosen = crawl.pages.filter((_, i) => v[i]?.kandidat).map((x) => x.url);
+    expect(chosen.sort()).toEqual(
+      candidatesOf(crawl, scope, today, (u) => u === "https://sh.de/kurs-6")
+        .map((c) => c.url)
+        .sort(),
+    );
+  });
+});
+
 describe("wantsBrowser", () => {
   const scope = crawlScope(own, catalog);
   it("bei jsRendered; bei 403 nur auf Plattformen oder Browser-Hosts", () => {
@@ -369,7 +452,7 @@ describe("wantsBrowser", () => {
 });
 
 describe("Kontaktseiten (Nachtrag 1, bleibt mit Nachtrag 2)", () => {
-  it("nach Tiefe 0 und vor Tiefe 1, höchstens zwei, Impressum trotz neverVisit, zählen zu den 20, nie Kandidat", async () => {
+  it("nach Tiefe 0 und vor Tiefe 1, höchstens zwei, Impressum trotz neverVisit, zählen zu den 30, nie Kandidat", async () => {
     const p = anbieter("s", "https://s.de/", []);
     const s = site({
       "https://s.de/": html(
@@ -387,7 +470,8 @@ describe("Kontaktseiten (Nachtrag 1, bleibt mit Nachtrag 2)", () => {
       "https://s.de/kontakt",
       "https://s.de/anfahrt",
     ]);
-    expect(crawl.fetches).toBe(4);
+    expect(crawl.fetches).toBe(3);
+    expect(crawl.startFetches).toBe(1);
     expect(candidatesOf(crawl, scope, today).map((c) => c.url)).toEqual(["https://s.de/kurse"]);
   });
 

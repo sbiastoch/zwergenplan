@@ -8,6 +8,7 @@ import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
+import { PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
@@ -48,10 +49,12 @@ const KRABBEL = html(
 /** Fake-Website: URL → HTML; Abrufe werden mitgeschrieben */
 function site(pages: Record<string, string>) {
   const log: string[] = [];
+  const remaining: number[] = [];
   const crawlFetch =
     () =>
-    async (url: string): Promise<CrawlFetch> => {
+    async (url: string, left: number): Promise<CrawlFetch> => {
       log.push(url);
+      remaining.push(left);
       const body = pages[url];
       if (body === undefined) return { ok: false, url, reason: "HTTP 404", cost: 1 };
       return {
@@ -65,7 +68,7 @@ function site(pages: Record<string, string>) {
         cost: 1,
       };
     };
-  return { log, crawlFetch };
+  return { log, remaining, crawlFetch };
 }
 
 const event = (over: Partial<RawEvent> = {}): RawEvent =>
@@ -190,7 +193,7 @@ async function pflege(o: {
       extractor: x.fn,
     },
   });
-  return { run, crawled: s.log, seen: x.seen, tasks, runDir };
+  return { run, crawled: s.log, remaining: s.remaining, seen: x.seen, tasks, runDir };
 }
 
 const PAGES = {
@@ -224,6 +227,31 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
     expect(readFileSync(join(runDir, "kosten.jsonl"), "utf8")).toContain('"run":"pflege"');
     expect(run.states.nuernberg?.gepflegt).toEqual([{ anbieter: P, datum: TODAY }]);
     expect(run.states.nuernberg?.seiten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
+  });
+
+  it("lauf.json: Startseiten frei (PFLEGE_CRAWL), gezählte Abrufe, Seiten mit Grund (Nachtrag 3)", async () => {
+    const { run, remaining, runDir } = await pflege({ pages: PAGES });
+    // Startseiten (url, Programmseite) ohne Budget, danach 30
+    expect(remaining.slice(0, 2)).toEqual([Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY]);
+    expect(remaining[2]).toBe(30);
+    expect(run.rows[0]).toMatchObject({ fetches: 1, startAbrufe: 2 });
+    const lauf = PflegeLauf.parse(JSON.parse(readFileSync(join(runDir, "lauf.json"), "utf8")));
+    expect(lauf).toMatchObject({ datum: TODAY, modell: "haiku/high", kosten: { aufrufe: 1 } });
+    expect(lauf.anbieter[0]).toMatchObject({ id: P, fetches: 1, startAbrufe: 2 });
+    expect(lauf.anbieter[0]?.kandidaten).toMatchObject([{ url: URL_C, ergebnis: "anhaengen" }]);
+    expect(lauf.anbieter[0]?.seiten).toEqual([
+      { url: HOME, tiefe: 0, start: true, ok: true, kosten: 1, kandidat: false, grund: "kein Terminsignal" },
+      { url: URL_A, tiefe: 0, start: true, ok: true, kosten: 1, kandidat: false, grund: "nie Kandidat" },
+      {
+        url: `${URL_C}?utm_source=newsletter#termine`,
+        tiefe: 1,
+        start: false,
+        ok: true,
+        kosten: 1,
+        kandidat: true,
+        grund: "5 künftige Daten",
+      },
+    ]);
   });
 
   it("Beilage einmal je Anbieter, auch bei zwei Kandidaten (M5)", async () => {

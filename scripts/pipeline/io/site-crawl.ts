@@ -64,7 +64,8 @@ export interface CrawlDeps {
 /**
  * Ein Abruf der Erkundung (E1). Kosten: 1 je Abruf plus 1 je Weiterleitung plus 1 für den Browser; reicht das Restbudget
  * nicht für den Browser, fällt die Seite mit Grund weg (Arch-Review S1, M4). Weiterleitungen innerhalb eines Abrufs
- * lassen sich nicht vorab ablehnen; sie zählen danach.
+ * lassen sich nicht vorab ablehnen; sie zählen danach. Startseiten aus dem Katalog bekommen `Infinity` (Plan 0049,
+ * Nachtrag 3: sie zählen nicht).
  */
 export function crawlFetcher(
   scope: CrawlScope,

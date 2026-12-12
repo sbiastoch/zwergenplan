@@ -14,6 +14,7 @@ import {
   neighborIds,
   nextState,
   ortsHint,
+  pflegeAmpel,
   pflegeReport,
   rejectedUrls,
   simulateNight,
@@ -458,6 +459,7 @@ describe("pflegeReport (E5)", () => {
         {
           id: P,
           fetches: 7,
+          startAbrufe: 14,
           gesperrt: [],
           ersatzFuer: [URL_B],
           nurBericht: undefined,
@@ -474,16 +476,31 @@ describe("pflegeReport (E5)", () => {
             { url: URL_A, kind: "html", browser: false, future: 3, ergebnis: "ruhe", neu: [], hinweise: [] },
           ],
         },
-        { id: "musikschule-beispiel", fetches: 3, gesperrt: ["https://example.org/x"], kandidaten: [] },
+        {
+          id: "musikschule-beispiel",
+          fetches: 3,
+          startAbrufe: 1,
+          gesperrt: ["https://example.org/x"],
+          kandidaten: [],
+        },
       ],
     });
     expect(md).toContain("# Pflege 2026-10-06 (trocken)");
-    expect(md).toContain(`${P}: 7 Abrufe, 2 Kandidaten`);
+    expect(md).toContain(`${P}: 7 Abrufe (+ 14 Startseiten), 2 Kandidaten`);
+    expect(md).toContain("2 Anbieter, 10 Abrufe (+ 15 Startseiten), 3 Min.");
     expect(md).toContain("Ersatz für https://example.org/familientreff/kurse");
     expect(md).toContain("Liste blättert");
     expect(md).toMatch(/## Würde anhängen \(1\)/);
     // fremder Text einzeilig und ohne Erwähnung
     expect(md).toContain("Babymassage (at)team am Freitag");
     expect(md).toContain("robots.txt gesperrt: https://example.org/x");
+  });
+});
+
+describe("pflegeAmpel (Plan 0049, Nachtrag 3)", () => {
+  it("rot bei jedem vorzeitigen Ende, auch am Zeitbudget; sonst grün", () => {
+    expect(pflegeAmpel(undefined)).toBe("gruen");
+    for (const abort of ["zeit", "abgebrochen", "auth", "limit", "aufrufe", "tokens"])
+      expect(pflegeAmpel(abort)).toBe("rot");
   });
 });
