@@ -1,6 +1,6 @@
 ---
 name: babyevents-nuernberg
-description: Datenpflege des Zwergenplans – Berichte von Nachtlauf und Entdecken sichten, falsch aufgenommene Anbieter zurücknehmen, den Anbieterkatalog data/providers.yaml von Hand pflegen, Eval-Fälle anlegen, das Modell wechseln, eine Region starten, den Fahrplan erneuern. Nutzen bei „Daten prüfen“, „Nachtlauf rot“, „Issue Neue Anbieter“, „Anbieter falsch aufgenommen“, „Modell wechseln“ und bei Pflege des Katalogs. Termine holt der Nachtlauf in GitHub Actions selbst. Fragen wie „was machen wir nächste Woche mit dem Baby“ beantwortet die Website (https://zwergenplan.app/) bzw. data/offers.json.
+description: Datenpflege des Zwergenplans – Berichte von Nachtlauf und Entdecken sichten, falsch aufgenommene Anbieter zurücknehmen, den Anbieterkatalog data/providers.yaml von Hand pflegen, Eval-Fälle anlegen, das Modell wechseln, eine Region starten, den Fahrplan erneuern. Nutzen bei „Daten prüfen“, „Nachtlauf rot“, „Issue Neue Anbieter“, „Issue Pflege“, „Anbieter falsch aufgenommen“, „Seite falsch angehängt“, „Modell wechseln“ und bei Pflege des Katalogs. Termine holt der Nachtlauf in GitHub Actions selbst. Fragen wie „was machen wir nächste Woche mit dem Baby“ beantwortet die Website (https://zwergenplan.app/) bzw. data/offers.json.
 ---
 
 # Zwergenplan-Daten pflegen
@@ -8,7 +8,8 @@ description: Datenpflege des Zwergenplans – Berichte von Nachtlauf und Entdeck
 Die Daten aktualisieren sich selbst (Plan 0032, ADR 0026):
 
 - **Nachtlauf** (`.github/workflows/nightly.yml`, täglich): ruft alle Seiten des Katalogs ab, extrahiert geänderte Anbieter mit dem Modell und schreibt `data/raw/<id>.json`, `data/offers.json`, `data/ruhend.json` (ruhende Angebote: fehlt ein Angebot einige Nächte, behält es bei der Rückkehr ID und `listedAt`, 56 Tage lang; ADR 0044) und `data/kosten.csv` auf `main`.
-- **Entdecken** (`.github/workflows/discover.yml`, seit Plan 0050, S1 nur per `workflow_dispatch`; Monatslauf ab S6): sucht neue Anbieter je Region und nimmt einen auf, wenn er mindestens ein Angebot für 0–3 Jahre liefert. Es schreibt `data/providers.yaml` (nur neue Einträge), `data/raw/<id>.json` und `data/discover/<region>.json`. Im Modus `trocken` (Repo-Variable `ENTDECKEN_MODUS` leer) steht das Ergebnis nur im Bericht.
+- **Entdecken** (`.github/workflows/discover.yml`, seit Plan 0050, S1 nur per `workflow_dispatch`; Monatslauf ab S6): sucht neue Anbieter je Region und nimmt einen auf, wenn er mindestens ein Angebot für 0–3 Jahre liefert. Es schreibt `data/providers.yaml` (nur neue Einträge), `data/raw/<id>.json` und `data/discover/<region>.json`. Im Modus `trocken` (Standard der Eingabe `modus`) steht das Ergebnis nur im Bericht.
+- **Pflege bekannter Anbieter** (derselbe Workflow mit `lauf=pflege`, mittwochs 04:30 UTC für Nürnberg und Fürth; Plan 0049): sucht auf den Websites der Katalog-Anbieter Terminseiten, die der Katalog nicht kennt. Live (Repo-Variable `PFLEGE_MODUS=live`) hängt sie eine Seite an `programme` an, wenn ihr Ertragsbeweis ein Angebot liefert, das der Anbieter noch nicht hat: ein Commit `data: Programmseite für <id> (<n>)` je Anbieter, höchstens 3 Seiten je Anbieter und 20 je Lauf. Die nächste Nacht extrahiert die neue Seite. Leer oder `trocken`: nur Bericht.
 
 Dieser Skill ist der **Wartungsleitfaden** dafür. Er ruft dieselben Befehle wie die Workflows; Übersicht im Kopf von `scripts/pipeline/cli.ts` und `scripts/pipeline/eval.ts`. `data/offers.json`, `data/ruhend.json`, `data/raw/` und `data/discover/` werden nie von Hand bearbeitet, mit einer Ausnahme: `abgelehnt` in `data/discover/<region>.json`. Der Datenvertrag ist `src/domain/schema.ts` (Katalog exportiert nach `schema/providers.schema.json`).
 
@@ -23,7 +24,7 @@ gh run download <id> -n <artefakt>       # runs/<datum>/ mit nightly.json, statu
 pnpm pipeline status runs/<datum>        # Bericht aus einem heruntergeladenen oder lokalen Lauf
 ```
 
-Entdecken genauso mit `--workflow discover.yml`. Nach einem Lauf im Modus `live` mit neuen Anbietern gibt es genau ein Issue „Neue Anbieter <datum>“ mit Commit-Links und Fund-URLs (`gh issue list --search "Neue Anbieter"`).
+Entdecken und Pflege genauso mit `--workflow discover.yml`. Nach einem Lauf im Modus `live` mit neuen Anbietern gibt es genau ein Issue „Neue Anbieter <datum>“ mit Commit-Links und Fund-URLs (`gh issue list --search "Neue Anbieter"`), nach einer Pflege mit Anhängen ein Issue „Pflege <datum>: n Seiten angehängt“ (`gh issue list --search "Pflege"`).
 
 **Wächter-Issue** (Plan 0048, E10; `gh issue list --label waechter --state all`): Der Nachtlauf im Modus `live` hält genau ein Issue mit allen offenen Befunden aktuell und schließt es, wenn nichts offen ist. Ein neuer Befund kommt zusätzlich als Kommentar. Arten: `seite` (Seite oder Beilage scheitert die zweite Nacht), `anbieter` (alle Seiten), `entfernt` (14 Tage 404/410, Angebote weg), `gesperrt` (robots.txt), `einbruch` (zurückgehalten), `leer` (keine künftigen Angebote mehr, 14 Tage lang gemeldet), `umstellung` (Rohdatei noch V1), `ids` (eine Einheit vom ID-Gate gehalten, mit den IDs; Abschnitt „Wächter: IDs gehalten“), `klaerfall` (Klärfall des Entdeckens aus `data/discover/<region>.json` ab dem zweiten Lauf, mit Name, Region, Grund und Fund-URL; Plan 0050, S2b). Jede Zeile wird wie die Punkte unten eingeordnet; im Trockenlauf steht derselbe Text unter „Wächter“ in `status.md`.
 
@@ -34,6 +35,8 @@ Worauf achten:
 - **Zurückgehaltene Einbrüche** (`pending`): Die alte Zahl Angebote bleibt, bis die Seite wieder mehr liefert oder der Katalog angepasst ist. Prüfen, ob der Anbieter wirklich weniger anbietet.
 - **Kategorie** (Plan 0037): „Kategorie aus Themen abgeleitet: N“ ist ein Übergang (E5) und sinkt mit jeder Neu-Extraktion auf 0. „Kategorie passt zu keinem Thema“ über 5 % der neuen Events heißt: Eval-Fall anlegen und den Prompt schärfen, nicht den Code ändern. Seit ADR 0043 (2026-10-31) wählt das Modell weiter aus zwölf Kategorien, `CategoryField` faltet sie auf sieben; Bericht, Evals und `data/offers.json` sehen nur die sieben. Die Eval-Spalte `category` zählt seitdem gefaltet.
 - **Neue Anbieter** (Issue oder „Würde aufnehmen“ im Trockenlauf): Name, Fund-URL und erstes Angebot gegen die Website prüfen. Passt einer nicht, Abschnitt 2.
+- **Angehängte Seiten** (Issue „Pflege …“ oder „Würde anhängen“ im Trockenlauf): Je Seite prüfen, ob sie eine Programmseite dieses Anbieters ist (nicht eines fremden Veranstalters) und keine zweite Fassung einer Seite im Katalog (Druckansicht, Teaser, `sid`-Parameter). Steht „Hinweise der Terminseiten gelten hier nicht“ dabei, gilt der `hint` der übrigen Seiten für die neue nicht: von Hand übertragen (Abschnitt 3), wenn er passt. „Ersatz für“ nennt Seiten, die dauerhaft scheitern; ihren `hint` übernehmen, die alte Seite entfernen. Eine falsche Seite: Abschnitt 2, „Falsch angehängte Seite“.
+- **Budget rot** (Schritt „Budget (katalog-budget)“, Ampel rot): Mit den Anhängen reißt der Build ein Größenbudget (`.size-limit.json`); der Lauf hat die Anhänge verworfen, sie ruhen 8 Wochen (`budget` in `seiten`). War das Budget schon vor dem Lauf rot oder scheiterte der Build anders, kommen sie im nächsten Lauf wieder. Das Budget ist dann eine Entscheidung für einen Plan, keine Katalogpflege.
 
 Fertig, wenn jede rote Zeile und jeder neue Anbieter eingeordnet ist: in Ordnung, zurückgenommen (2) oder als Katalogpflege umgesetzt (3).
 
@@ -70,6 +73,19 @@ Fertig, wenn der Revert, der Neubau und der Eintrag in `abgelehnt` auf `main` si
 
 Geprüfte und bewusst nicht aufgenommene Anbieter ohne Rücknahme stehen in `references/excluded.md`. Findet das Entdecken einen davon, gehört er zusätzlich in `abgelehnt`.
 
+**Falsch angehängte Seite** (Pflege, Plan 0049, E4): Jede angehängte Seite steht in einem Commit `data: Programmseite für <id> (<n>)`, der nur `data/providers.yaml` ändert.
+
+1. `git revert <sha>` dieses Commits. Hat er mehrere Seiten angehängt und ist nur eine falsch, statt des Reverts nur diese Seite aus `programme` löschen.
+2. In `data/discover/<region>.json` (Region des Anbieters) unter `abgelehnt` eintragen, sonst hängt die nächste Pflege sie wieder an:
+   ```json
+   { "url": "<Seite>", "anbieter": "<Katalog-ID>", "grund": "<warum>", "datum": "<heute>" }
+   ```
+   `anbieter`, nicht `id`: `id` hieße „Anbieter zurückgenommen“ und machte `pnpm data:validate` rot. Die URL sperrt in allen Regionen, auch im Entdecken.
+3. Lief seit dem Commit ein Nachtlauf, stehen Angebote der Seite in `data/offers.json` und `data/raw/<id>.json`: `pnpm pipeline nightly --build-only` wie oben (Schritt 3). Sonst entfällt das.
+4. `pnpm data:validate`, dann Commit und Push wie in `CLAUDE.md`.
+
+Fertig, wenn Revert, Eintrag in `abgelehnt` und gegebenenfalls der Neubau auf `main` sind und CI grün ist.
+
 **Klärfälle** (Plan 0050, E5): Ein Kandidat, den ein technischer Grund (Netz, Bot-Schutz, Geocoder ohne Treffer, ungültige Antwort, Laufende) oder eine mögliche Dublette aufhält, steht im Bericht unter „Klärfälle“ und im Modus live in `klaerfaelle` des Zustands. Jeder Lauf prüft ihn erneut; ab drei Klärfällen am Kandidaten pausiert er 35 Tage. Ein Mensch beendet ihn, indem er den Anbieter von Hand aufnimmt (unten, „Neuer Anbieter von Hand“; bei einem Ort ohne Treffer den Ort nachtragen und den `hint` „Termine an … weglassen“ entfernen) oder ihn in `abgelehnt` einträgt. `klaerfaelle` selbst wird nie von Hand bearbeitet.
 
 ## 3. Katalog von Hand pflegen
@@ -104,14 +120,16 @@ pnpm eval freeze <id> --kind html[,gross] [--trap ab-3-jahren]
 
 legt `evals/cases/<id>-<heute>/` aus einem frischen Abruf an. `expected.json` ist ein Entwurf aus dem Bestand: von Hand gegen `input.json` prüfen, Korrekturen in `NOTES.md` (Plan 0032, E9). Arten und Fallen nennt `scripts/pipeline/eval.ts`. Fertig, wenn `pnpm verify` grün ist (`io/eval.test.ts` prüft alle Fälle).
 
-**Pflege bekannter Anbieter, Trockenlauf** (Plan 0049, Nachtrag 3): sucht auf den Websites bekannter Anbieter Terminseiten, die der Katalog nicht kennt, und berichtet, was angehängt würde. Bis Plan 0049, S2 nur trocken; es ändert nichts an `data/`.
+**Pflege bekannter Anbieter von Hand** (Plan 0049): Der Zeitplan läuft mittwochs; ein Lauf von Hand geht so. Im Modus `trocken` berichtet er nur, was angehängt würde, und ändert nichts an `data/`. `live` nur auf `main`, mit Anhängen wie im Zeitplan.
 
 ```
 gh workflow run discover.yml -f lauf=pflege -f modus=trocken [-f only=a,b]    # 04:30–21:40 UTC, sonst abgelehnt
 gh workflow run discover.yml -f lauf=pflege -f modus=trocken -f stichprobe=49 # misst Ziel 1, Ergebnis in ziel1.md
+gh workflow run discover.yml -f lauf=pflege -f modus=live [-f only=a,b]       # nur auf main
 ```
 
-- Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json` und `lauf.json`. Bei jedem vorzeitigen Ende ist die Ampel rot.
+- Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json` und `lauf.json`, live dazu `angehaengt.json` und bei rotem Budget `budget-verworfen.json`. Bei jedem vorzeitigen Ende, bei G1 rot an einem Anbieter und bei rotem Budget ist die Ampel rot.
+- Live schalten bzw. zurück: `gh variable set PFLEGE_MODUS --body live` bzw. `--body trocken` (Repo-Variable; leer heißt `trocken`).
 - `stichprobe` zieht mit dem Seed 10 Anbieter, entfernt je eine Seite aus einer Kopie des Katalogs und prüft, ob die Pflege sie wiederfindet (`pnpm pipeline pflege-stichprobe`, `pflege-ziel1`). Die Zeile für `evals/results.md` steht in `ziel1.md`.
 
 **Entdecken-Eval** (Plan 0050, E6): misst, ob das Entdecken die 20 Anbieter der festen Stichprobe in `evals/discover.json` wiederfindet, etwa nach einer Änderung an Quellen, Suchbegriffen oder Prompts von `prompt/discover-*.md`.

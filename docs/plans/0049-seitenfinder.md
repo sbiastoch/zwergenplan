@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); nächstes: D Ziel 1 neu messen)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt (Branch `plan-0049-s2`, ohne Arch-Review); nächstes: D Ziel 1 neu messen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1015,6 +1015,46 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 **Schritt G – nur wenn N4 „nur berichten“ ergibt,** nach dem Trockenlauf, der das zeigt (spätestens dem über die zweite Hälfte in S2) und vor S3: `runPflege` setzt `nurBericht` auch für Anbieter mit `termineHints` („Hinweis an einer Terminseite: Seite von Hand prüfen“), mit Test in `lib/pflege.test.ts` bzw. `io/pflege.test.ts`.
 
 **Danach** folgen S2, Teile B und C (Anhängen, `katalog-budget`, Cron mit `PFLEGE_MODUS`, Pflegefenster der Eval-Sperre), der Trockenlauf über die zweite Hälfte (Ziel 2, Lauf 2), N4 und gegebenenfalls Schritt G, dann N1 und S3 wie im Plan.
+
+#### S2, Teile B und C – Umsetzung (2026-12-12)
+
+Gebaut ohne die Messungen (Schritte D, F) und ohne N4. Was E3, E5 und die Tests offenlassen, ist hier entschieden; **Abweichung** markiert, was vom Text oben abweicht.
+
+- **Live-Pfad in `runPflege`:** Option `live: { catalogFile, dataDir, commit }`. Fehlt sie, bleibt alles wie im Trockenlauf.
+  - Nach den Beweisen eines Anbieters schreibt der Lauf seine Anhänge mit `appendProgramme` in den Katalog und ruft `commit`. Das ist `commitProgrammePages` (`io/discover-git.ts`): nur `data/providers.yaml` geändert, G2 mit `allowProgrammeAppend` und genau diesen Anhängen (`appended`), dann G1, dann ein Commit (G4).
+  - **G1 rot:** Der Katalog wird zurückgesetzt, die Seiten bekommen in `seiten` das Ergebnis `fehler` mit Grund „G1 rot: …“ und kommen im nächsten Lauf wieder. Der Lauf geht weiter, die Ampel wird rot (wie beim Entdecken). G2 oder eine fremde Änderung bricht den Lauf ab (Exit 1).
+  - Der Lauf führt den Katalog und den Vergleichsstand im Speicher nach (in beiden Modi): Eine angehängte Seite gilt bei späteren Anbietern als bekannt, und eine zweite Fassung derselben Termine im selben Lauf ist `deckungsgleich` statt ein zweiter Anhang.
+  - Zustand je Region nach `data/discover/<region>.json`, eine Zeile `pflege` in `data/kosten.csv` (Region `vgn` bzw. die Region von `--region`, `geaenderte_anbieter` = Anbieter mit Commit). Den Zustands-Commit macht `cli.ts` mit `commitRunState`, Betreff `data: Pflege <datum> (<n> Seiten angehängt)`.
+  - Vor dem Lauf prüft `cli.ts` G1 auf dem Ausgangsstand wie das Entdecken; ist er rot, endet es mit Exit 1.
+  - `pflegeArgsError` erlaubt den Lauf ohne `--dry-run`; `--katalog` bleibt nur im Trockenlauf, `--abruf` nur `neu`.
+- **G3 in beiden Modi:** Je Anbieter höchstens 3 Anhänge. Weitere Kandidaten werden nicht bewiesen und kommen im nächsten Lauf wieder; der Bericht vermerkt „G3“. Je Lauf höchstens 20: Danach endet der Lauf ohne Abbruch, die übrigen Anbieter gelten als nicht gepflegt und stehen im nächsten Lauf vorn. So zeigt „würde anhängen“ im Trockenlauf dasselbe wie live.
+- **Commit-Text (G4)**, rein in `lib/pflege.ts` (`programmeCommitMessage`):
+  - Betreff `data: Programmseite für <id> (<n>)`;
+  - je Seite `Seite: <url> (<kind>[, Browser])` und je neuem Angebot `Neu: „<titel>“ ab <datum>`;
+  - die Hinweise des Beweises (`Hinweis: …`), darunter der Vermerk „Hinweise der Terminseiten gelten hier nicht: …“ (N4);
+  - hat der Anbieter Seiten mit `dauerhaft` seit zwei Tagen, je Seite `Ersatz für <url>` und ihr `hint`. Welche Seite die neue ersetzt, weiß der Lauf nicht; er nennt alle ausgefallenen.
+
+  Fremder Text ist einzeilig, gekürzt, `@` entschärft.
+- **Issue „Pflege <datum>: n Seiten angehängt“** (`pflegeIssue`) liegt in `lib/pflege.ts` neben dem Commit-Text, nicht in `lib/discover.ts` (**Abweichung** von der Tabelle „Dateien“): Muster des Betreffs und Leser stehen so beisammen. `discover-publish` nimmt `newProvidersIssue(…) ?? pflegeIssue(…)`; die Betreffe schließen sich aus. Der Schritt im Workflow heißt nun „Issue“. Am Ende steht der Weg zurück: Revert, `abgelehnt` mit `url`, `anbieter`, `grund` und `datum`, nach einem Nachtlauf `pnpm pipeline nightly --build-only`.
+- **N4 einstellbar:** `TERMINE_HINTS` in `lib/pflege.ts`, bis zum Entscheid `"anhaengen"` (Vermerk im Commit und im Issue, Abnahme je Seite). Mit `"bericht"` werden Anbieter mit `termineHints` nur berichtet wie beim Orts-`hint`. Schritt G ist dann nur noch dieser Wert; beide Fälle haben einen Test.
+- **`angehaengt.json`** im Laufverzeichnis, nur live: je angehängter Seite `{anbieter, url, einheit, beweis}`; `beweis` ist die Rohdatei des Beweises relativ zum Laufverzeichnis. Das Format ist lauf-neutral. Fehlt die Datei, misst `katalog-budget` nur den Stand von HEAD: Beim Entdecken stehen die Rohdateien schon im Commit (Plan 0050, S6).
+- **`katalog-budget --lauf <dir> [--basis <sha>]`** (`io/katalog-budget.ts`, Standard für `--basis` ist `GITHUB_SHA`):
+  - Worktrees unter einem Temp-Verzeichnis, `node_modules` verlinkt, Runner austauschbar, am Ende entfernt.
+  - Stand vor dem Lauf: `data:build`, `vite build`, `size`. Mit den Anhängen zuerst die Einheiten aus `angehaengt.json` in `data/raw` des Worktrees, dann `pipeline nightly --build-only` und dieselben drei Schritte.
+  - **Ergebnis:** `gruen`; `budget`, wenn nur `size` mit den Anhängen rot ist; `vorher-rot`, wenn der Stand vor dem Lauf schon rot ist; `fehler` bei jedem anderen roten Schritt.
+  - Bei jedem Ergebnis außer `gruen` werden die Anhänge verworfen (**Abweichung**: E3 verwirft nur bei `budget`). Ein Build-Fehler mit den Anhängen ließe sonst die CI auf `main` rot werden. Nur `budget` gibt 8 Wochen Ruhe; `vorher-rot` und `fehler` setzen `fehler`, die Seiten kommen im nächsten Lauf wieder.
+  - Verwerfen heißt: Der Branch geht auf `--basis` zurück. Dann kommen `data/discover` und `data/kosten.csv` aus dem alten HEAD, `restate` setzt die verworfenen Seiten in `seiten` um (Pflege: `markVerworfen` in `lib/pflege.ts`), und nach G1 entsteht ein neuer Zustands-Commit mit dem alten Text.
+  - `budget-verworfen.json` hat die Form `{ergebnis, grund, seiten: [{anbieter, url}]}`.
+  - Ausgaben: `budget=gruen|rot` und `budget_grund`. Bericht ins Job-Summary, Exit 0 auch bei Rot; Exit 1 nur bei falschen Argumenten oder Programmfehlern.
+- **Workflow:**
+  - `on.schedule` mit `30 4 * * 3` (Mittwoch, `vgn`). Der Zweig für den Zeitplan ordnet den Cron einem Lauf zu (`pflege`); ein unbekannter Cron ist ein Fehler. Der Modus kommt aus `PFLEGE_MODUS`, leer heißt `trocken`; `live` gibt es wie bisher nur auf `main`.
+  - `ENTDECKEN_MODUS` entfällt (**Abweichung** von E5). Ohne Cron für das Entdecken las es keiner, und Plan 0050, S6 ersetzt es durch `ENTDECKEN_NETZE`.
+  - `pflege` mit `live` ist erlaubt, `stichprobe` mit `live` nicht.
+  - **Eval-Sperre** in Minuten der Woche (`WOCHENTAG_UTC` nur für den Test): Nachtlauf täglich 01:30–04:30, dazu für das Eval das Pflegefenster Mittwoch 04:30 bis 08:00 (210 Min.), jeweils mit 20 Minuten Vorlauf. Ein Eval startet mittwochs also erst ab 08:00.
+  - Schritt „Pflege“: `--dry-run` nur im Modus `trocken`; Identität von git und `LEFTHOOK: "0"` wie beim Entdecken; Ausgabe `angehaengt`.
+  - Schritt **„Budget (katalog-budget)“** mit `timeout-minutes: 30`: nur bei `pflege`, `live` und `angehaengt` ≥ 1, vor „Commits sichern (live)“. Der Job `entdecken` gibt `budget` aus, `ampel` wird bei `budget=rot` rot.
+- **Ziel 3 als Durchlauf live** (`io/pflege.test.ts`): Katalog aus `tests/fixtures/providers.yaml` in einem `tempRepo()`; erst `deckungsgleich`, dann die alte Seite zwei Tage 404, dann ein Commit `data: Programmseite für …` mit nur `data/providers.yaml`.
+- **Doku:** Skill (Abschnitte 1, 2, Pflege), `docs/architecture.md`. **Offen:** die Zeile in `CLAUDE.md`, „Daten“ („`pflege` hängt Programmseiten an“); sie kommt mit S3, sobald live (Hauptsession).
 
 **Risiken:**
 - Mehr Last auf Websites mit vielen Katalogseiten. Die FBS hat 13 Startseiten und damit bis zu 43 Abrufe in der Woche. Die Programmseiten mit `termine` und `verfuegbarkeit` ruft der Nachtlauf ohnehin täglich ab; dazu kommen nur `url`, Wurzel und Seiten mit `use: info`. Abhilfe bleiben 1/s je Host, robots.txt und die Ruhezeiten.
