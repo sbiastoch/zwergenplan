@@ -5,11 +5,13 @@ import {
   ASSESS_TOTAL_CHARS,
   allowedUrlsOfPages,
   assessPagesMessage,
+  missingTowns,
   pageYield,
   programmeOf,
   regionLine,
   replaceProgramme,
   strongerModel,
+  withoutLinks,
   withoutPages,
 } from "./discover-pages.ts";
 import { normalizeUrl } from "./url.ts";
@@ -181,5 +183,48 @@ describe("Ertrag je Seite (E4.4)", () => {
       mit: ["https://k.example.net/a"],
       ohne: ["https://k.example.net/b", "https://k.example.net/c"],
     });
+  });
+});
+
+describe("Gesperrte Links vor dem Bewerten (Plan 0050, S3-Korrekturen, K1)", () => {
+  it("withoutLinks entfernt die gesperrten Links aus Seiten und erlaubten Programmseiten", () => {
+    const pages = [
+      page("https://k.example.net/", "Start", [
+        { label: "Programm", url: "https://k.example.net/medien/programm.pdf" },
+        { label: "Kurse", url: "https://k.example.net/kurse" },
+      ]),
+    ];
+    const kept = withoutLinks(pages, new Set(["https://k.example.net/medien/programm.pdf"]));
+    expect(kept[0]?.links.map((l) => l.url)).toEqual(["https://k.example.net/kurse"]);
+    expect(allowedUrlsOfPages(find, kept)).not.toContain("https://k.example.net/medien/programm.pdf");
+    expect(assessPagesMessage(find, kept, "nuernberg")).not.toContain("programm.pdf");
+    // ohne Sperre unverändert
+    expect(withoutLinks(pages, new Set())).toEqual(pages);
+  });
+});
+
+describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korrekturen, K4)", () => {
+  it("eine Stadt ohne Ort im Eintrag fehlt; die Stadt eines Orts nicht", () => {
+    expect(
+      missingTowns(
+        ["Krabbelgruppe Eibach, Gemeindehaus, 90451 Nürnberg. Außerdem in Stein: Hirseweg 7, 90547 Stein"],
+        ["Eibacher Hauptstraße 1, 90451 Nürnberg"],
+      ),
+    ).toEqual(["Stein"]);
+  });
+
+  it("Stadtteil mit Bindestrich und Ort ohne PLZ zählen als vorhanden", () => {
+    expect(
+      missingTowns(["Treff in 90451 Nürnberg-Eibach und 90762 Fürth"], ["Turnhalle, Nürnberg", "Bad, 90762 Fürth"]),
+    ).toEqual([]);
+  });
+
+  it("„Bad“ und „St.“ samt Folgewort; jede Stadt nur einmal, in der Reihenfolge der Seiten", () => {
+    expect(
+      missingTowns(
+        ["Kurs in 91438 Bad Windsheim", "91126 Schwabach, 91126 Schwabach, 97199 St. Ochsenfurt"],
+        ["Musterweg 1, 90402 Nürnberg"],
+      ),
+    ).toEqual(["Bad Windsheim", "Schwabach", "St. Ochsenfurt"]);
   });
 });

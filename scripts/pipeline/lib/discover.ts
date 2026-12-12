@@ -11,7 +11,13 @@ import { z } from "zod";
 import { validateDataset } from "../../../src/domain/dataset.ts";
 import { haversineMeters, inBounds } from "../../../src/domain/geo.ts";
 import { nextPublicId, SHORT_ID_PATTERN, slug } from "../../../src/domain/ids.ts";
-import { REGIONS, type RegionId, type TerritoryStatus, territoryStatus } from "../../../src/domain/regions.ts";
+import {
+  REGION_IDS,
+  REGIONS,
+  type RegionId,
+  type TerritoryStatus,
+  territoryStatus,
+} from "../../../src/domain/regions.ts";
 import { type Anbieter, type Offer, type Provider, Provider as ProviderSchema } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { normalizeAddress } from "./address.ts";
@@ -19,7 +25,7 @@ import type { Candidate } from "./candidate.ts";
 import { catalogDiff } from "./catalog-diff.ts";
 import { removeEntries } from "./catalog-yaml.ts";
 import { summarizeCosts } from "./cost.ts";
-import { programmeOf, regionLine } from "./discover-pages.ts";
+import { missingTowns, programmeOf, regionLine } from "./discover-pages.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { searchQuery } from "./discover-terms.ts";
 import {
@@ -368,6 +374,32 @@ function venueStatus(g: VenueGeo, region: RegionId): TerritoryStatus {
 }
 
 /**
+ * Region des Eintrags (Plan 0050, S3-Korrekturen, K3; Nutzerentscheid N4, Empfehlung A): Ein Ort liegt *in unserem
+ * Gebiet*, wenn er für irgendeine Region `drin` ist. Je Region R bleiben die Orte unseres Gebiets in der bbox von R; R
+ * kommt in Frage, wenn mindestens einer davon für R selbst `drin` ist. Gewählt wird die Region mit den meisten
+ * behaltenen Orten, bei Gleichstand die des Laufs, dann `REGION_IDS`. Kommt keine in Frage, gilt die des Laufs ohne
+ * behaltene Orte (die Regeln für außerhalb, ohne Treffer und unbekannt greifen dann). So bekommt musikfuechse,
+ * unter Fürth gefunden, die Region Nürnberg mit Kraftshof und Poppenreuth (wie der Handeintrag). Das Schema bleibt
+ * erfüllt: alle behaltenen Orte liegen in der bbox der gewählten Region.
+ */
+function entryRegion(
+  geos: ReadonlyArray<VenueGeo | null>,
+  current: RegionId,
+): { region: RegionId; keep: ReadonlySet<number> } {
+  const ours = geos.map((g) => g !== null && REGION_IDS.some((r) => venueStatus(g, r) === "drin"));
+  let best: { region: RegionId; keep: Set<number> } | undefined;
+  for (const r of [current, ...REGION_IDS.filter((x) => x !== current)]) {
+    const keep = new Set(geos.flatMap((g, i) => (g !== null && ours[i] && inBounds(g, REGIONS[r].bbox) ? [i] : [])));
+    const own = [...keep].some((i) => {
+      const g = geos[i];
+      return g !== null && g !== undefined && venueStatus(g, r) === "drin";
+    });
+    if (own && (!best || keep.size > best.keep.size)) best = { region: r, keep };
+  }
+  return best ?? { region: current, keep: new Set() };
+}
+
+/**
  * Katalogeintrag aus der Bewertung (E7.4, E7.7). IDs, `publicId`, Region, `verified` und Notiz setzt der Code.
  * Programmseiten nur, wenn ihre URL auf der abgerufenen Seite steht (Schutz vor Prompt-Injection: der Abruf folgt
  * keiner vom Modell erfundenen Adresse). Die Orte kommen mit Koordinaten aus dem Geocoder (`geos`, gleiche Reihenfolge;
@@ -395,6 +427,11 @@ export function entryFromAssessment(
     today: string;
     geos: ReadonlyArray<VenueGeo | null>;
     allowedUrls: readonly string[];
+    /**
+     * Text der erkundeten Seiten je `normalizeUrl` (S3-Korrekturen, K4): Städte auf den Terminseiten ohne Ort im
+     * Eintrag gehen in den `hint`
+     */
+    pageTexts?: ReadonlyMap<string, string>;
   },
 ): { ok: true; entry: Anbieter; notes: string[] } | { ok: false; grund: string; klaerfall?: true; dublette?: true } {
   const allowed = new Set(ctx.allowedUrls.flatMap((u) => normalizeUrl(u) ?? []));
@@ -407,18 +444,21 @@ export function entryFromAssessment(
   if (ctx.geos.length !== a.venues.length) return { ok: false, grund: "Orte ohne Koordinaten" };
   // Orte außerhalb der Region fallen weg (Nutzerentscheid 2026-10-11, wie „musikfuechse nur Nürnberg“), ebenso Orte
   // ohne Treffer (Plan 0050, E5) oder mit unbekannter Gemeinde (S2c); verworfen wird nur, wenn alle außerhalb liegen
-  const located = a.venues.map((v, i) => ({ v, g: ctx.geos[i] ?? null }));
-  const status = (g: VenueGeo | null) => (g ? venueStatus(g, ctx.region) : "kein-treffer");
-  const inside = located.flatMap((x) => (x.g && status(x.g) === "drin" ? [{ v: x.v, g: x.g }] : []));
-  const outside = located.filter((x) => status(x.g) === "draussen");
-  const unknown = located.filter((x) => status(x.g) === "unbekannt");
+  // Region des Eintrags: auch Orte im Gebiet einer anderen Region, wenn sie in der bbox liegen (K3, N4)
+  const { region, keep } = entryRegion(ctx.geos, ctx.region);
+  const located = a.venues.map((v, i) => ({ v, g: ctx.geos[i] ?? null, i }));
+  const status = (x: (typeof located)[number]) =>
+    x.g === null ? "kein-treffer" : keep.has(x.i) ? "drin" : venueStatus(x.g, region);
+  const inside = located.flatMap((x) => (x.g && status(x) === "drin" ? [{ v: x.v, g: x.g }] : []));
+  const outside = located.filter((x) => status(x) === "draussen");
+  const unknown = located.filter((x) => status(x) === "unbekannt");
   const missing = located.filter((x) => x.g === null);
   const where = (x: (typeof located)[number]) =>
     `${x.v.address}${x.g?.municipality && !x.g.catalogRegion ? ` (${x.g.municipality})` : ""}`;
   if (inside.length === 0 && missing.length === 0 && unknown.length === 0)
     return {
       ok: false,
-      grund: `kein Ort in der Region ${REGIONS[ctx.region].name} (außerhalb: ${outside.map(where).join("; ")})`,
+      grund: `kein Ort in der Region ${REGIONS[region].name} (außerhalb: ${outside.map(where).join("; ")})`,
     };
   if (inside.length === 0)
     return {
@@ -432,10 +472,29 @@ export function entryFromAssessment(
         .join(", "),
       klaerfall: true,
     };
+  if (region !== ctx.region)
+    notes.push(
+      `Region ${REGIONS[region].name} statt ${REGIONS[ctx.region].name} (Orte in der bbox von ${REGIONS[region].name}: ${inside.map((x) => x.v.name).join(", ")})`,
+    );
+  for (const x of located)
+    if (keep.has(x.i) && x.g && venueStatus(x.g, region) !== "drin")
+      notes.push(`Ort im Gebiet einer anderen Region behalten: ${x.v.name}, ${where(x)}`);
   for (const x of outside) notes.push(`Ort außerhalb der Region weggelassen: ${x.v.name}, ${where(x)}`);
   for (const x of missing) notes.push(`Ort ohne Treffer im Geocoder weggelassen: ${x.v.name}, ${x.v.address}`);
   for (const x of unknown) notes.push(`Ort mit unbekannter Gemeinde weggelassen: ${x.v.name}, ${x.v.address}`);
-  const omitted = located.filter((x) => !inside.some((i) => i.v === x.v)).map((x) => x.v.name);
+  // Städte auf den Terminseiten ohne Ort im Eintrag (K4): ihre Termine landeten sonst am ersten Ort
+  const termineTexts = programme
+    .filter((g) => g.use === "termine")
+    .flatMap((g) => ctx.pageTexts?.get(normalizeUrl(g.url) ?? g.url) ?? []);
+  const towns = missingTowns(
+    termineTexts,
+    a.venues.map((v) => v.address),
+  );
+  if (towns.length > 0) notes.push(`Terminseiten nennen Städte ohne Ort im Eintrag: ${towns.join(", ")}`);
+  const omitted = [
+    ...located.filter((x) => !inside.some((i) => i.v === x.v)).map((x) => x.v.name),
+    ...towns.map((t) => `Orten in ${t}`),
+  ];
   // nennt nur die weggelassenen Orte, sonst landeten deren Termine am ersten Ort (prompt/extract.md, „Hauptort“)
   const omittedHint =
     omitted.length > 0
@@ -472,7 +531,7 @@ export function entryFromAssessment(
     id,
     publicId: nextPublicId(id, usedPublic),
     role: "anbieter" as const,
-    region: ctx.region,
+    region,
     name: a.name,
     url: homepage,
     ...(a.age ? { age: a.age } : {}),
@@ -590,10 +649,13 @@ export interface RegionReport {
   finds: number;
   dropped: Array<{ find: Find; grund: string; bekannt?: true }>;
   adopted: Adopted[];
-  /** `stufe`: die letzte bestandene (Plan 0050, E6); ohne Angabe gilt „vorfilter“ */
-  rejected: Array<{ find: Find; grund: string; stufe?: Stufe }>;
+  /**
+   * `stufe`: die letzte bestandene (Plan 0050, E6); ohne Angabe gilt „vorfilter“. `orte`: Lage der Orte, sobald der
+   * Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
+   */
+  rejected: Array<{ find: Find; grund: string; stufe?: Stufe; orte?: Adopted["orte"] }>;
   /** aufgehalten aus technischem Grund oder als mögliche Dublette (Plan 0050, E5) */
-  klaerfaelle: Array<{ find: Find; grund: string; stufe?: Stufe; dublette?: true }>;
+  klaerfaelle: Array<{ find: Find; grund: string; stufe?: Stufe; dublette?: true; orte?: Adopted["orte"] }>;
   /** nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch) */
   unassessed?: Find[];
   hints: string[];
@@ -672,20 +734,36 @@ function matchScore(a: Adopted, p: Provider): number {
   const n = normalizeUrl(a.find.url);
   if (n && urlsOf(p).some((u) => normalizeUrl(u) === n)) return 3;
   if (adoptedMatches(a, p)) return 2;
-  const place =
+  if (!samePlace(a.orte, p)) return 0;
+  if (sameHost(a.find, p)) return 2;
+  return similarName(a.name, p.name) ? 1 : 0;
+}
+
+/** Ein Ort ≤ 100 m oder mit gleicher normalisierter Adresse wie ein Ort des Anbieters (`matchScore`, K6) */
+function samePlace(orte: Adopted["orte"], p: Provider): boolean {
+  return (
     p.role === "anbieter" &&
-    (a.orte ?? []).some((g) =>
+    (orte ?? []).some((g) =>
       p.venues.some(
         (v) =>
           haversineMeters(v.geo, g) <= DUPLICATE_RADIUS_M ||
           (g.adresse !== undefined && normalizeAddress(g.adresse).text === normalizeAddress(v.address).text),
       ),
-    );
-  if (!place) return 0;
-  const host = hostOf(a.find.url);
-  if (host !== undefined && urlsOf(p).some((u) => hostOf(u) === host)) return 2;
-  return similarName(a.name, p.name) ? 1 : 0;
+    )
+  );
 }
+
+const sameHost = (find: Find, p: Provider): boolean => {
+  const host = hostOf(find.url);
+  return host !== undefined && urlsOf(p).some((u) => hostOf(u) === host);
+};
+
+/**
+ * Verwerfung oder Klärfall passt zum Anbieter: wie `matchesProvider`, dazu gleicher Host und gleicher Ort, sobald der
+ * Eintrag gebaut war („Volkshochschule Fürth“ gegen „vhs Fürth“; S3-Korrekturen, K6)
+ */
+const outcomeMatches = (x: { find: Find; orte?: Adopted["orte"] }, p: Provider): boolean =>
+  matchesProvider(x.find, p) || (sameHost(x.find, p) && samePlace(x.orte, p));
 
 const quelleArt = (f: Find) => f.quelle.split(":")[0] ?? f.quelle;
 
@@ -723,7 +801,7 @@ export function hiddenEval(
     const touched: Array<{ find: Find; stufe: Stufe }> = [
       ...(a ? [{ find: a.find, stufe: "beweis" as const }] : []),
       ...[...rejected, ...klaerfaelle]
-        .filter((x) => matchesProvider(x.find, p))
+        .filter((x) => outcomeMatches(x, p))
         .map((x) => ({ find: x.find, stufe: x.stufe ?? ("vorfilter" as const) })),
       ...unassessed.filter((f) => matchesProvider(f, p)).map((find) => ({ find, stufe: "vorfilter" as const })),
       ...dropped.filter((x) => matchesProvider(x.find, p)).map((x) => ({ find: x.find, stufe: "gefunden" as const })),
@@ -741,9 +819,9 @@ export function hiddenEval(
       ...(p.role === "anbieter" && p.coveredBy !== undefined ? { ziel4: false as const } : {}),
     };
     if (a) return { ...base, ergebnis: "aufgenommen", url: a.find.url, adoptedId: a.id };
-    const r = rejected.find((x) => matchesProvider(x.find, p));
+    const r = rejected.find((x) => outcomeMatches(x, p));
     if (r) return { ...base, ergebnis: "verworfen", url: r.find.url, grund: r.grund };
-    const k = klaerfaelle.find((x) => matchesProvider(x.find, p));
+    const k = klaerfaelle.find((x) => outcomeMatches(x, p));
     if (k) return { ...base, ergebnis: "klärfall", url: k.find.url, grund: k.grund };
     const u = unassessed.find((x) => matchesProvider(x, p));
     if (u)

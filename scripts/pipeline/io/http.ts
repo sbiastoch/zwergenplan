@@ -224,6 +224,30 @@ export const checkPageUrl = (url: string, opts: Pick<RequestOptions, "fetchImpl"
 /** Ist die robots.txt des Origins in diesem Lauf schon geladen (auch „unerreichbar“)? Nach `setAbruf` nicht mehr */
 export const robotsCached = (origin: string): boolean => robots.has(origin);
 
+/**
+ * URLs, die robots.txt sperrt, nur für Origins, deren robots.txt dieser Lauf schon geladen hat: ohne einen Abruf
+ * (Entdecken, gesperrte Links vor dem Bewerten; Plan 0050, S3-Korrekturen, K1). „Nicht erreichbar“ sperrt hier nicht.
+ */
+export async function robotsBlockedKnown(urls: readonly string[]): Promise<Set<string>> {
+  const out = new Set<string>();
+  if (abruf !== "neu") return out;
+  for (const url of urls) {
+    let origin: string;
+    try {
+      origin = new URL(url).origin;
+    } catch {
+      continue;
+    }
+    if (!robots.has(origin)) continue;
+    try {
+      await checkRobots(url, {});
+    } catch (e) {
+      if (e instanceof RobotsError && e.klasse === "gesperrt") out.add(url);
+    }
+  }
+  return out;
+}
+
 export function withParams(base: string, params: Record<string, string | number>): string {
   const url = new URL(base);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));

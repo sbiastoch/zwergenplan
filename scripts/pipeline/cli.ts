@@ -165,7 +165,7 @@ import {
 import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
 import { fetchFeed, readCurrentTimetable, TIMETABLE_FILE, unzipFeed, writeTimetable } from "./io/gtfs.ts";
 import { loadFreeDays } from "./io/holidays.ts";
-import { fetchPage, setAbruf } from "./io/http.ts";
+import { fetchPage, robotsBlockedKnown, setAbruf } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
@@ -626,6 +626,7 @@ async function discoverCmd() {
       fetchPage,
       // wie vor S3 der Abruf fürs Bewerten: 15 s ohne Wiederholung, bis zu 20 Seiten je Kandidat (Minor 4)
       crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
+      robotsBlocked: robotsBlockedKnown,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)

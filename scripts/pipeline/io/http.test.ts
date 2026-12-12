@@ -7,6 +7,7 @@ import {
   ROBOTS_EXEMPT_HOSTS,
   RobotsError,
   resolvePageUrl,
+  robotsBlockedKnown,
   robotsCached,
   setAbruf,
   UA,
@@ -282,6 +283,25 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     expect(robotsCached("https://d.example.net")).toBe(true);
     setAbruf("neu");
     expect(robotsCached("https://d.example.net")).toBe(false);
+  });
+
+  it("robotsBlockedKnown: gesperrte URLs geladener Origins, fremde Origins ohne Abruf (Plan 0050, S3-Korrekturen, K1)", async () => {
+    setAbruf("neu");
+    const f = fakeFetch({
+      "https://e.example.net/robots.txt": () => new Response("User-agent: *\nDisallow: /medien/\n", { status: 200 }),
+    });
+    await checkPageUrl("https://e.example.net/", { fetchImpl: f.impl });
+    const blocked = await robotsBlockedKnown([
+      "https://e.example.net/medien/programm.pdf",
+      "https://e.example.net/kurse",
+      "https://fremd.example.org/medien/x.pdf",
+      "kein-link",
+    ]);
+    expect([...blocked]).toEqual(["https://e.example.net/medien/programm.pdf"]);
+    // nur die robots.txt des ersten Abrufs, keine für den fremden Origin
+    expect(f.log.map((l) => l.url)).toEqual(["https://e.example.net/robots.txt"]);
+    setAbruf("alt");
+    expect((await robotsBlockedKnown(["https://e.example.net/medien/programm.pdf"])).size).toBe(0);
   });
 
   it("Nominatim und OpenHolidays ohne robots-Prüfung", async () => {

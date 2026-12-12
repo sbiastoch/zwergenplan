@@ -9,11 +9,11 @@ import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { toBerlinIso } from "../../../src/domain/time.ts";
 import { batchesFromRaw, buildOffers } from "../lib/build-offers.ts";
 import { proveYield } from "../lib/discover.ts";
-import { pageYield } from "../lib/discover-pages.ts";
+import { pageYield, yieldsFor } from "../lib/discover-pages.ts";
 import { type Termin, termineOf } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { isV2, providerStatus } from "../lib/raw.ts";
-import type { FetchedProvider } from "../lib/refresh.ts";
+import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
@@ -69,18 +69,49 @@ export type Proof =
   | { kind: "abort"; abort: "auth" | "limit"; calls: CallRecord[] }
   | { kind: "abgebrochen"; calls: CallRecord[] };
 
-/** Ertragsbeweis (E7.6): Abruf nach dem Eintrag, dann `proveFetched` */
+/**
+ * Abruffehler einer Einheit technisch? 404/410 (`dauerhaft`) und robots.txt (`gesperrt`) sagen etwas über die Seite,
+ * alles andere (Netz, 5xx, Bot-Schutz, „Eingabe zu groß“, ohne Klasse) ist technisch (Plan 0050, S3-Korrekturen, K1).
+ * Ohne Klasse entscheidet der Grund (`GONE`).
+ */
+const technicalFetch = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
+  unit.klasse === undefined ? !GONE.test(unit.reason ?? "") : unit.klasse === "voruebergehend";
+
+/**
+ * Ertragsbeweis (E7.6): Abruf nach dem Eintrag, dann `proveFetched`. Der Gesamtstatus des Abrufs ist `fehler`, sobald
+ * eine Seite scheitert (`assembleProvider`); er zählt deshalb nicht. Abgebrochen wird nur, wenn keine Terminseite
+ * abrufbar war, sonst läuft der Beweis mit den übrigen Einheiten (S3-Korrekturen, K1).
+ */
 export async function proveEntry(entry: Anbieter, ctx: ProofContext): Promise<Proof> {
   const fetched = await ctx.deps.fetchInputs(planFetch([entry], { today: ctx.today }), [entry], ctx.today);
   const input = fetched.inputs[entry.id];
-  if (input?.status !== "ok")
+  if (!input) return { kind: "nein", grund: "Programmseite nicht abrufbar: kein Abruf", calls: [], technisch: true };
+  const termine = entry.programme.filter((g) => g.use === "termine");
+  const unitOfPage = (g: { url: string }) => input.units.find((u) => u.id === unitIdOf(g));
+  if (!termine.some((g) => unitOfPage(g)?.status === "ok")) {
+    const failed = termine.flatMap((g) => {
+      const u = unitOfPage(g);
+      return u?.status === "fehler" ? [{ g, u }] : [];
+    });
+    // ohne gescheiterte Seite: nichts abgerufen (leer), das sagt nichts über den Kandidaten
+    const technical = failed.length === 0 || failed.some((f) => technicalFetch(f.u));
     return {
       kind: "nein",
-      grund: `Programmseite nicht abrufbar: ${input?.reason ?? input?.status ?? "kein Abruf"}`,
+      grund: `Programmseite nicht abrufbar: ${
+        // der Grund der Einheit beginnt mit ihrer URL (`assembleProvider`)
+        failed.map((f) => f.u.reason ?? `${f.g.url}: Fehler`).join("; ") || (input.reason ?? input.status)
+      }`,
       calls: [],
-      ...(GONE.test(input?.reason ?? "") ? {} : { technisch: true as const }),
+      ohne: failed.map((f) => ({ url: f.g.url, grund: `nicht abrufbar: ${f.u.reason ?? "Fehler"}` })),
+      ...(technical ? { technisch: true as const } : {}),
     };
-  return proveFetched(entry, input, ctx);
+  }
+  // Text für den Babybezug (`proveYield`): nur die gelungenen Einheiten; der Gesamttext ist bei `fehler` leer
+  const text = input.units
+    .filter((u) => u.status === "ok")
+    .map((u) => u.text)
+    .join("\n\n");
+  return proveFetched(entry, { ...input, text }, ctx);
 }
 
 /**
@@ -142,8 +173,8 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     const id = unitIdOf(g);
     const unit = input.units.find((u) => u.id === id);
     const state = raw && isV2(raw) ? raw.units[id] : undefined;
-    // ein Abruffehler steht auch im Zustand der Einheit; dort zählt nur der Grund des Abrufs
-    const failed = unit?.status === "fehler" ? !GONE.test(unit.reason ?? "") : state?.status === "fehler";
+    // ein Abruffehler steht auch im Zustand der Einheit; dort zählt nur seine Klasse (K1)
+    const failed = unit?.status === "fehler" ? technicalFetch(unit) : state?.status === "fehler";
     return failed ? [g.url] : [];
   });
   const nein = (grund: string, extra: Pick<Extract<Proof, { kind: "nein" }>, "termine" | "ohne">): Proof =>
@@ -181,7 +212,36 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     extracted,
   });
   const offers = file?.offers ?? [];
-  const pagesYield = pageYield(entry, { offers, origins: report.origins, unitOf, now });
+  const merged = pageYield(entry, { offers, origins: report.origins, unitOf, now });
+  // Legt der Build das Angebot einer Seite mit dem einer anderen zusammen, zählt es nur bei einer. Bringt die Seite
+  // allein ein Angebot, hat sie trotzdem Ertrag und bleibt (S3-Korrekturen, K5: post-sv, Babyschwimmen)
+  const solo = (url: string): boolean => {
+    if (!isV2(raw)) return false;
+    const unit = raw.units[unitIdOf({ url })];
+    if (!unit || unit.events.length === 0) return false;
+    const alone = batchesFromRaw({ [entry.id]: { ...raw, units: { [unitIdOf({ url })]: unit } } }, [entry], {
+      previous: undefined,
+      horizon: ctx.horizon,
+      freeDays: ctx.freeDays,
+    });
+    const built = buildOffers({
+      batches: alone.batches,
+      providers: [entry],
+      previous: undefined,
+      freeDays: ctx.freeDays,
+      horizon: ctx.horizon,
+      generatedAt: now,
+      sources: {},
+      perProviderStatus: true,
+      extracted: alone.extracted,
+    });
+    return (built.file?.offers ?? []).some((o) => yieldsFor(o, entry.id, now));
+  };
+  const rescued = merged.ohne.filter(solo);
+  const pagesYield = {
+    mit: [...merged.mit, ...rescued],
+    ohne: merged.ohne.filter((u) => !rescued.includes(u)),
+  };
   const ohne = pagesYield.ohne.map((url) => ({ url, grund: why(url) }));
   const yielded = proveYield(offers, entry.id, input.text, now);
   const found = termineOf(offers, entry.id, entry);

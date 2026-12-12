@@ -125,6 +125,22 @@ describe("Stufen (Plan 0050, E5)", () => {
     expect(r).toMatchObject({ kind: "treffer", stufe: 2 });
   });
 
+  it("Ortstyp vor der Straße: Stufe 2 fragt nach der vollen Straße einmal ohne ihn (S3-Korrekturen, K2)", async () => {
+    const fuerth = { road: "Friedrich-Ebert-Straße", house_number: "21", postcode: "90766", city: "Fürth" };
+    const f = fake((p) =>
+      p.get("street") === "Friedrich-Ebert-Straße 21" && p.get("city") === "Fürth"
+        ? [{ lat: "49.4630", lon: "10.9890", display_name: "x", address: { ...fuerth, county: "Fürth" } }]
+        : [],
+    );
+    const r = await geocoder(f).geocode("Turnhalle Friedrich-Ebert-Straße 21, Fürth", { region: "fuerth" });
+    expect(r).toMatchObject({ kind: "treffer", stufe: 2, geo: { municipality: "Fürth" } });
+    expect(f.calls.map((c) => c.params.get("street") ?? c.params.get("q"))).toEqual([
+      "Turnhalle Friedrich-Ebert-Straße 21, Fürth",
+      "Turnhalle Friedrich-Ebert-Straße 21",
+      "Friedrich-Ebert-Straße 21",
+    ]);
+  });
+
   it("Stufe 3: benannter Ort nur mit erlaubter Kategorie, ohne road „Name, PLZ Ort“", async () => {
     const f = fake((p) => {
       if (!p.get("q")?.startsWith("Ritterbad")) return [];
@@ -221,6 +237,48 @@ describe("Stufen (Plan 0050, E5)", () => {
         geo: { municipality: "Erlangen", county: "Erlangen" },
       });
       expect(f.calls.length).toBeGreaterThan(1);
+    });
+  });
+
+  describe("Treffer außerhalb der bbox der Region (S3-Korrekturen, K3)", () => {
+    const fq = { region: "fuerth" as const };
+    it("in der bbox einer anderen Region (Kraftshof für Fürth): Treffer mit Gemeinde, nicht „kein Treffer“", async () => {
+      const f = fake((p) =>
+        p.has("q") && p.get("q")?.startsWith("Kraftshofer")
+          ? [{ lat: "49.5124", lon: "11.0470", display_name: "x", address: street("Kraftshofer Hauptstraße", "181") }]
+          : [],
+      );
+      const r = await geocoder(f).geocode("Kraftshofer Hauptstraße 181, 90427 Nürnberg", fq);
+      expect(r).toMatchObject({ kind: "treffer", geo: { municipality: "Nürnberg" } });
+    });
+
+    it("im Gebiet, aber außerhalb aller bboxen (Cadolzburg-West): Treffer", async () => {
+      const f = fake((p) =>
+        p.has("q")
+          ? [
+              {
+                lat: "49.4570",
+                lon: "10.8476",
+                display_name: "x",
+                address: { road: "Jahnstraße", house_number: "5", town: "Cadolzburg", county: "Landkreis Fürth" },
+              },
+            ]
+          : [],
+      );
+      const r = await geocoder(f).geocode("Jahnstraße 5, Cadolzburg", fq);
+      expect(r).toMatchObject({ kind: "treffer", geo: { municipality: "Cadolzburg", county: "Landkreis Fürth" } });
+    });
+
+    it("weder in einer bbox noch im Gebiet (Fürth im Odenwald): kein Treffer", async () => {
+      const f = fake(() => [
+        {
+          lat: "49.6500",
+          lon: "8.8200",
+          display_name: "x",
+          address: { road: "Hauptstraße", city: "Fürth", county: "Kreis Bergstraße" },
+        },
+      ]);
+      expect(await geocoder(f).geocode("Hauptstraße 3, Fürth", fq)).toEqual({ kind: "kein-treffer" });
     });
   });
 
@@ -384,6 +442,21 @@ describe("Policy: Rate und Caches", () => {
     expect(f.calls).toHaveLength(n);
     await geocoder(f, { cacheDir, today: "2026-12-05" }).geocode("Nirgendweg 1, Nürnberg", q);
     expect(f.calls.length).toBeGreaterThan(n);
+  });
+
+  it("„kein Treffer“ aus einem früheren Stand des Verfahrens gilt nicht (S3-Korrekturen, K2)", async () => {
+    const cacheDir = tempDir();
+    writeFileSync(
+      join(cacheDir, "geocode-v3.json"),
+      JSON.stringify({ nuernberg: { "Nirgendweg 1, Nürnberg": { kein: "2026-10-28" } } }),
+    );
+    const f = fake(() => []);
+    await geocoder(f, { cacheDir }).geocode("Nirgendweg 1, Nürnberg", q);
+    expect(f.calls.length).toBeGreaterThan(0);
+    // der neue Eintrag trägt den Stand und gilt im nächsten Lauf
+    const f2 = fake(() => []);
+    await geocoder(f2, { cacheDir }).geocode("Nirgendweg 1, Nürnberg", q);
+    expect(f2.calls).toHaveLength(0);
   });
 
   it("ungültige Einträge im Lauf-Cache werden verworfen; geocode.json wird nicht gelesen", async () => {

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
-import type { PageOutcome } from "../lib/fetch.ts";
+import { assembleProvider, type PageOutcome } from "../lib/fetch.ts";
 import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import { type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
@@ -49,7 +49,15 @@ const call = (id: string): CallRecord => ({
   result: "ok",
 });
 
-/** Abruf ohne Netz: Seiten aus `fail` scheitern mit diesem Grund, die übrigen liefern Text mit Babybezug */
+/** Fehlerklasse wie im echten Abruf (Plan 0048, E8): 404/410 dauerhaft, robots.txt gesperrt, sonst vorübergehend */
+const klasseOf = (reason: string) =>
+  /HTTP 404|HTTP 410/.test(reason) ? "dauerhaft" : /robots\.txt sperrt/.test(reason) ? "gesperrt" : "voruebergehend";
+
+/**
+ * Abruf ohne Netz: Seiten aus `fail` scheitern mit diesem Grund, die übrigen liefern Text mit Babybezug. Status, Grund
+ * und Text baut `assembleProvider` wie im echten `fetchInputs`: scheitert eine Seite, ist der Gesamtstatus `fehler` und
+ * der Text leer (Plan 0050, S3-Korrekturen, K1; vorher verdeckte ein fester Status „ok“ den Fehler).
+ */
 const fetchWith =
   (fail: Record<string, string> = {}) =>
   async (plan: FetchPlan, catalog: readonly Provider[]): Promise<FetchResult> => {
@@ -59,25 +67,20 @@ const fetchWith =
         const reason = fail[t.url];
         return reason === undefined
           ? { url: t.url, art: "html", ok: true, text: "Krabbelgruppe mittwochs für Babys", ms: 1 }
-          : {
-              url: t.url,
-              art: "html",
-              ok: false,
-              reason,
-              ms: 1,
-              klasse: /HTTP 404|HTTP 410/.test(reason) ? "dauerhaft" : "voruebergehend",
-            };
+          : { url: t.url, art: "html", ok: false, reason, ms: 1, klasse: klasseOf(reason) };
       });
       const pages = outcomes.flatMap((o) => (o.ok ? [{ url: o.url, text: o.text }] : []));
       const owner = catalog.find((c) => c.id === p.id);
       if (owner?.role !== "anbieter") continue;
+      const all = assembleProvider({ pages: outcomes, candidates: [] });
       out.inputs[p.id] = {
         via: p.via,
         adapterIssues: {},
-        status: "ok",
+        status: all.entry.status,
+        ...(all.entry.reason ? { reason: all.entry.reason } : {}),
         pages,
         candidates: [],
-        text: "## Seite 1\nKrabbelgruppe mittwochs für Babys",
+        text: all.text,
         allowedUrls: pages.map((pg) => pg.url),
         ...unitInputs(owner, outcomes, []),
       };
@@ -85,12 +88,19 @@ const fetchWith =
     return out;
   };
 
-/** Extraktor je Einheit: ein Treff, wenn `yields(url)`; „fehler“, wenn `broken(url)` */
-function extractor(yields: (url: string) => boolean, broken: (url: string) => boolean = () => false): Extractor {
+/**
+ * Extraktor je Einheit: ein Treff, wenn `yields(url)`; „fehler“, wenn `broken(url)`. `same`: jede Seite liefert
+ * dasselbe Angebot (der Build legt es zusammen, K5)
+ */
+function extractor(
+  yields: (url: string) => boolean,
+  broken: (url: string) => boolean = () => false,
+  same = false,
+): Extractor {
   let n = 0;
   return async (input) => {
     const url = input.unit?.replace(/^seite:/, "") ?? K1;
-    const i = n++;
+    const i = same ? 0 : n++;
     if (broken(url)) return { outcome: { kind: "fehler", reason: "Modell kaputt" }, calls: [call(input.provider.id)] };
     const events = yields(url)
       ? [
@@ -204,19 +214,67 @@ describe("proveEntry: Ertrag je Seite und Gründe", () => {
     expect(p.kind).toBe("ja");
   });
 
-  it("Abruf des ganzen Anbieters gescheitert: 404 nicht technisch, 503 technisch", async () => {
-    const failing =
-      (reason: string): ProofContext["deps"]["fetchInputs"] =>
-      async (plan, catalog) => {
-        const r = await fetchWith()(plan, catalog);
-        for (const [id, input] of Object.entries(r.inputs)) r.inputs[id] = { ...input, status: "fehler", reason };
-        return r;
-      };
-    const gone = await proveEntry(entry, ctx({ fetchInputs: failing("HTTP 404"), extractor: extractor(() => true) }));
-    expect(gone).toMatchObject({ kind: "nein", grund: "Programmseite nicht abrufbar: HTTP 404" });
-    expect(gone).not.toHaveProperty("technisch");
-    const down = await proveEntry(entry, ctx({ fetchInputs: failing("HTTP 503"), extractor: extractor(() => true) }));
-    expect(down).toMatchObject({ kind: "nein", technisch: true });
+  it("Seite von robots.txt gesperrt, die andere mit Ertrag: ja (K1)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "robots.txt sperrt /kurse" }), extractor: extractor((u) => u === K2) }),
+    );
+    expect(p.kind).toBe("ja");
+    if (p.kind !== "ja") return;
+    expect(p.ohne).toEqual([{ url: K1, grund: `nicht abrufbar: ${K1}: robots.txt sperrt /kurse` }]);
+  });
+
+  it("Seite gesperrt, die andere ohne Ertrag: nicht technisch (K1)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "robots.txt sperrt /kurse" }), extractor: extractor(() => false) }),
+    );
+    expect(p.kind).toBe("nein");
+    expect(p).not.toHaveProperty("technisch");
+  });
+
+  it("alle Seiten weg oder gesperrt: nein ohne technisch, mit Grund je Seite (K1)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({
+        fetchInputs: fetchWith({ [K1]: "HTTP 404", [K2]: "robots.txt sperrt /babykurse" }),
+        extractor: extractor(() => true),
+      }),
+    );
+    expect(p).toMatchObject({ kind: "nein" });
+    expect(p).not.toHaveProperty("technisch");
+    if (p.kind !== "nein") return;
+    expect(p.grund).toBe(`Programmseite nicht abrufbar: ${K1}: HTTP 404; ${K2}: robots.txt sperrt /babykurse`);
+    expect(p.ohne).toEqual([
+      { url: K1, grund: `nicht abrufbar: ${K1}: HTTP 404` },
+      { url: K2, grund: `nicht abrufbar: ${K2}: robots.txt sperrt /babykurse` },
+    ]);
+    expect(p.calls).toEqual([]);
+  });
+
+  it("alle Seiten mit 503: technisch (K1)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "HTTP 503", [K2]: "HTTP 503" }), extractor: extractor(() => true) }),
+    );
+    expect(p).toMatchObject({ kind: "nein", technisch: true });
+  });
+
+  it("zwei Seiten mit demselben Angebot: beide behalten (K5)", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({
+        fetchInputs: fetchWith(),
+        extractor: extractor(
+          () => true,
+          () => false,
+          true,
+        ),
+      }),
+    );
+    expect(p.kind).toBe("ja");
+    if (p.kind !== "ja") return;
+    expect(p.ohne).toEqual([]);
   });
 });
 

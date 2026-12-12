@@ -219,6 +219,7 @@ function deps(f: Fakes): DiscoverDeps {
     }),
     fetchPage: async (url) => page(url, HOME),
     crawlFetch: crawlVia(async (url) => page(url, HOME)),
+    robotsBlocked: async () => new Set(),
     geocoder: fakeGeocoder(f.geocode),
     extractor: fakeExtractor(f.empty),
     fetchInputs: fakeFetchInputs,
@@ -432,19 +433,22 @@ describe("runDiscover (Plan 0032, E7)", () => {
     const r = await run(d, fakes, { regions: ["fuerth", "nuernberg"], deps: { ...deps(fakes), crawlFetch } });
     const [fue, nbg] = r.regions;
     expect(fue?.region).toBe("fuerth");
-    expect(fue?.adopted.map((a) => a.id)).toEqual(["kleeblatt-fuerth"]);
-    expect(fue?.rejected).toEqual([
-      {
-        find: expect.objectContaining({ url: MOE }),
-        grund: expect.stringMatching(/^kein Ort in der Region Fürth/),
-        stufe: "aufnehmen",
-      },
+    // der Nürnberger Fund im Fürther Lauf bekommt die Region Nürnberg (S3-Korrekturen, K3; vorher verworfen und in
+    // Nürnberg ein zweites Mal bewertet)
+    expect(fue?.adopted.map((a) => [a.id, a.region])).toEqual([
+      ["kleeblatt-fuerth", "fuerth"],
+      ["moegelzwerge", "nuernberg"],
     ]);
+    expect(fue?.rejected).toEqual([]);
     expect(fue?.dropped.map((x) => x.grund)).toEqual(["abgelehnt: Werbung"]);
-    // Nürnberg: Fürther Fund steht schon im Katalog, Mögeldorf wird im selben Lauf hier aufgenommen (Review G3)
+    // Nürnberg: beide Funde stehen schon im Katalog
     expect(nbg?.region).toBe("nuernberg");
-    expect(nbg?.adopted.map((a) => a.id)).toEqual(["moegelzwerge"]);
-    expect(nbg?.dropped.map((x) => x.grund)).toEqual([expect.stringMatching(/Katalog/), "abgelehnt: Werbung"]);
+    expect(nbg?.adopted).toEqual([]);
+    expect(nbg?.dropped.map((x) => x.grund)).toEqual([
+      expect.stringMatching(/Katalog/),
+      expect.stringMatching(/Katalog/),
+      "abgelehnt: Werbung",
+    ]);
     const catalog = parse(readFileSync(join(d.runDir, "providers.yaml"), "utf8")) as Array<{
       id: string;
       region: string;
@@ -454,7 +458,7 @@ describe("runDiscover (Plan 0032, E7)", () => {
       ["moegelzwerge", "nuernberg"],
     ]);
     const state = DiscoverState.parse(JSON.parse(readFileSync(join(d.runDir, "fuerth.json"), "utf8")));
-    expect(state.zurueckgestellt.map((z) => z.url)).toEqual([MOE]);
+    expect(state.zurueckgestellt).toEqual([]);
   });
 
   it("Trockenlauf: würde aufnehmen, verwirft mit Grund, schreibt nichts nach data/", async () => {
@@ -941,19 +945,36 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(state.klaerfaelle).toEqual([]);
   });
 
-  it("Programmseite im Ertragsbeweis: 404 verworfen mit Wiedervorlage, 503 Klärfall", async () => {
+  it("Programmseite im Ertragsbeweis: 404 nach der zweiten Runde verworfen mit Wiedervorlage, 503 Klärfall", async () => {
+    // jede Programmseite scheitert mit `reason`, wie im echten Abruf je Einheit und mit Fehlerklasse (K1)
     const failing =
       (reason: string): DiscoverDeps["fetchInputs"] =>
       async (plan, catalog) => {
         const r = await fakeFetchInputs(plan, catalog);
-        for (const [id, input] of Object.entries(r.inputs)) r.inputs[id] = { ...input, status: "fehler", reason };
+        for (const [id, input] of Object.entries(r.inputs)) {
+          const owner = catalog.find((c) => c.id === id);
+          if (owner?.role !== "anbieter") continue;
+          const klasse = /HTTP 404/.test(reason) ? "dauerhaft" : "voruebergehend";
+          const outcomes: PageOutcome[] = plan.providers
+            .flatMap((p) => (p.id === id ? p.pages : []))
+            .map((t) => ({ url: t.url, art: "html", ok: false, reason, ms: 1, klasse }));
+          r.inputs[id] = {
+            ...input,
+            status: "fehler",
+            reason: `${KURSE}: ${reason}`,
+            text: "",
+            ...unitInputs(owner, outcomes, []),
+          };
+        }
         return r;
       };
     const gone = tempData();
-    const r404 = await run(gone, {}, { ...live, deps: { ...deps(one()), fetchInputs: failing(`${KURSE}: HTTP 404`) } });
-    expect(r404.regions[0]?.rejected[0]?.grund).toBe(`Programmseite nicht abrufbar: ${KURSE}: HTTP 404`);
+    const r404 = await run(gone, {}, { ...live, deps: { ...deps(one()), fetchInputs: failing("HTTP 404") } });
+    expect(r404.regions[0]?.rejected[0]?.grund).toBe(
+      `kein Ertrag nach der zweiten Runde: Programmseite nicht abrufbar: ${KURSE}: HTTP 404`,
+    );
     expect(stateOf(gone).zurueckgestellt[0]?.url).toBe(SITE);
-    const r503 = await run(tempData(), {}, { deps: { ...deps(one()), fetchInputs: failing(`${KURSE}: HTTP 503`) } });
+    const r503 = await run(tempData(), {}, { deps: { ...deps(one()), fetchInputs: failing("HTTP 503") } });
     expect(r503.regions[0]?.klaerfaelle[0]?.grund).toBe(`Programmseite nicht abrufbar: ${KURSE}: HTTP 503`);
   });
 });
@@ -1119,6 +1140,58 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
     expect(r.regions[0]?.adopted[0]?.notes?.join()).toMatch(/zweite Runde/);
     const catalogText = readFileSync(join(d.runDir, "providers.yaml"), "utf8");
     expect(catalogText).toMatch(/babykurse/);
+  });
+
+  it("K1: gesperrter Link nicht im Bewerten; alle Terminseiten gesperrt → zweite Runde nimmt auf", async () => {
+    const PDF = `${SITE}medien/programm.pdf`;
+    const messages: string[] = [];
+    const f = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }) };
+    const base = deps(f);
+    const r = await run(tempData(), f, {
+      deps: {
+        ...base,
+        // die Erkundung ruft die gesperrte Seite nicht ab (Vorprüfung, Plan 0049, Nachtrag 4, A)
+        crawlFetch: (scope, signal) => {
+          const one = siteOf({ [SITE]: linking(KURSE, KURSE2, PDF) })(scope, signal);
+          return async (url, remaining) =>
+            url === PDF
+              ? { ok: false, url, reason: "robots.txt sperrt /medien/", cost: 0, gesperrt: true, ohneAbruf: true }
+              : one(url, remaining);
+        },
+        robotsBlocked: async (urls) => new Set(urls.filter((u) => u === PDF)),
+        extractor: unitExtractor((url) => url === KURSE2),
+        assess: async (find, message) => {
+          messages.push(message);
+          const second = message.includes("## RÜCKMELDUNG");
+          return {
+            output: withPages("Krabbelzwerge Gostenhof", [second ? KURSE2 : KURSE]),
+            call: call("assess", find.url),
+            abort: null,
+          };
+        },
+        // der Beweis findet KURSE gesperrt (robots.txt eines Hosts, den die Erkundung nicht kannte)
+        fetchInputs: async (plan, catalog) => {
+          const out = await fakeFetchInputs(plan, catalog);
+          for (const [id, input] of Object.entries(out.inputs)) {
+            const owner = catalog.find((c) => c.id === id);
+            if (owner?.role !== "anbieter") continue;
+            const outcomes: PageOutcome[] = input.pages.map((pg) =>
+              pg.url === KURSE
+                ? { url: pg.url, art: "html", ok: false, reason: "robots.txt sperrt /kurse", ms: 1, klasse: "gesperrt" }
+                : { url: pg.url, art: "html", ok: true, text: pg.text, ms: 1 },
+            );
+            out.inputs[id] = { ...input, status: "fehler", text: "", ...unitInputs(owner, outcomes, []) };
+          }
+          return out;
+        },
+      },
+    });
+    expect(messages[0]).not.toContain("programm.pdf");
+    expect(messages[0]).toContain(KURSE2);
+    expect(messages).toHaveLength(2);
+    expect(messages[1]).toMatch(/kurse lieferte keine Termine \(nicht abrufbar: .*robots\.txt sperrt/);
+    expect(r.regions[0]?.adopted).toHaveLength(1);
+    expect(r.regions[0]?.hints.join()).toMatch(/1 Link von robots\.txt gesperrt/);
   });
 
   it("ungültige Antwort → einmal das stärkere Modell; zweimal ungültig → Klärfall", async () => {
@@ -1411,6 +1484,8 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       expect(r.regions[0]?.klaerfaelle[0]?.grund).toMatch(
         /technisch gescheitert: https:\/\/krabbelzwerge\.example\.net\/kurse /,
       );
+      // Lage der Orte für die Zuordnung im Eval (S3-Korrekturen, K6)
+      expect(r.regions[0]?.klaerfaelle[0]?.orte).toEqual([expect.objectContaining({ lat: 49.449, lon: 11.06 })]);
     });
 
     it("Minor 1: Commit wirft einen Programmfehler: kein weiterer Commit-Versuch, der Fehler kommt durch", async () => {

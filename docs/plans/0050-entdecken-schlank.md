@@ -1,6 +1,6 @@
 # Plan 0050 – Entdecken: wenige gute Quellen, Seitenfinder, keine technischen Verluste
 
-Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 in Umsetzung)
+Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 umgesetzt, Abnahme offen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`):
@@ -671,7 +671,7 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
    - `text` für `proveYield` ist dann die Verbindung der Texte der gelungenen Einheiten, wie in `rebuildEntry`.
 2. **Technisch oder nicht entscheidet die Fehlerklasse der Einheit** (`FetchedUnit.klasse`, Plan 0048, E8), nicht der Text des Grunds:
    - `dauerhaft` (404/410) und `gesperrt` (robots.txt) sagen etwas über die Seite und sind **nicht technisch**.
-   - `voruebergehend` und ein Fehler ohne Klasse (etwa „Eingabe zu groß“, Extraktion) sind technisch.
+   - `voruebergehend` und ein Fehler ohne Klasse (etwa „Eingabe zu groß“, Extraktion) sind technisch. Ohne Klasse gilt ein 404/410 im Grund (`GONE`) wie bisher als nicht technisch.
    - Beim Totalausfall gilt dasselbe. Der Beweis liefert dann `ohne` für jede Terminseite mit ihrem Grund, damit die zweite Runde eine Rückmeldung hat.
    - **Änderung gegenüber S3 – Umsetzung:** Ein Totalausfall aus nicht technischem Grund bekommt eine zweite Runde. Sind danach wieder alle Seiten gesperrt oder weg, wird verworfen („kein Ertrag nach der zweiten Runde“). Das zieht „robots.txt sperrt alle Programmseiten → verworfen“ (E5, bisher ab S4) nach vorn.
 3. **Gesperrte Links gar nicht erst anbieten:** `DiscoverDeps.robotsBlocked(urls)` liefert die URLs, die robots.txt sperrt, aber nur für Origins, deren robots.txt der Lauf schon geladen hat (`robotsBlockedKnown` in `io/http.ts`, ohne Abruf).
@@ -703,13 +703,14 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 - Stufe 2 fragt nach einem Fehlschlag mit der vollen Straße einmal mit `streetCore`. Das kostet höchstens eine Anfrage mehr und nur nach zwei Fehlschlägen.
 - So wird „Untere Turnstraße 5“ mit der vollen Straße zuerst gefragt und nur im Fehlerfall als „Turnstraße 5“.
 - `text`, `name` und damit der Cache-Schlüssel (`placeKey`) bleiben gleich. „Turnhalle“ wird kein Name für Stufe 3, sonst fände „Turnhalle, Fürth“ irgendeine Sporthalle.
-- **„Kein Treffer“ aus der Zeit vor der Korrektur gilt nicht:** Im Lauf-Cache (`geocode-v3.json`, 30 Tage) zählt ein `kein` nur ab `MISSES_SINCE` = 2026-12-13. Sonst bliebe die Turnhalle bis Januar ohne Treffer. Treffer und `orte` bleiben gültig.
+- **„Kein Treffer“ aus der Zeit vor der Korrektur gilt nicht:** Im Lauf-Cache (`geocode-v3.json`, 30 Tage) trägt ein `kein` jetzt `stand: 2` (`MISS_STAND`). Ein `kein` ohne diesen Stand wird neu angefragt. Sonst bliebe die Turnhalle bis Januar ohne Treffer. Treffer und `orte` bleiben gültig.
+  - Umgesetzt mit Stand statt Stichtag: Ein Datum hinge an der Uhr des Laufs, der Stand am Code. Eine spätere Korrektur der Suche erhöht `MISS_STAND`.
 
 **Tests:**
 - `address.test.ts`: die drei Beispiele.
 - `geocode.test.ts`, mit `fetchImpl`:
   - Stufe 1 leer, Stufe 2 mit voller Straße leer, Stufe 2 mit `streetCore` trifft; die Parameter der dritten Anfrage werden geprüft.
-  - Ein `kein` vom 2026-12-12 im Lauf-Cache wird neu angefragt, eines vom 2026-12-13 nicht.
+  - Ein `kein` ohne Stand im Lauf-Cache wird neu angefragt, eines mit `stand: 2` nicht.
 
 #### K3 – Orte außerhalb der bbox und Zuordnung zur anderen Region (U4)
 
@@ -721,8 +722,8 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 - ADR 0029, Punkt 2 („gehört zur Region des Laufs“) und S2c („Zuordnung zur anderen Region“ nach `docs/ideas.md`) lassen das offen.
 
 **Korrektur.**
-1. **Geocoder:** Findet eine Stufe keinen Treffer in bbox und Gebiet, merkt `pick` sich als `outside` den ersten Treffer, der in der bbox irgendeiner Region liegt (`REGION_IDS`) oder laut Gemeinde bzw. Kreis im Gebiet der angefragten Region.
-   - Fürth im Odenwald zählt nicht: außerhalb aller bboxen, fremder Kreis. Er bleibt „kein Treffer“.
+1. **Geocoder:** Findet eine Stufe keinen Treffer in bbox und Gebiet, merkt `pick` sich als `outside` den ersten Treffer, der in der bbox irgendeiner Region liegt (`REGION_IDS`) oder laut Kreis im Gebiet der angefragten Region.
+   - Außerhalb aller bboxen zählt nur der Kreis, nicht die Gemeinde: Fürth im Odenwald heißt als Gemeinde auch „Fürth“, liegt aber im Kreis Bergstraße. Er bleibt „kein Treffer“.
    - Nach allen Stufen gilt `outside` wie bisher. Beim Aufnehmen entscheidet `venueStatus`.
    - Cadolzburg-West und Stein-Süd werden so „außerhalb der Region“, wie es die bbox nach ADR 0029, Punkt 1 vorsieht: Ort mit Hinweis weg; liegen alle Orte draußen, wird verworfen statt Klärfall. Ob die bbox wächst, ist N5.
 2. **Region des Eintrags** (`entryRegion` in `lib/discover.ts`, rein; Nutzerentscheid N4, Empfehlung umgesetzt):
@@ -825,6 +826,16 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
   - Erwartung: Ziel 2 und 4 mindestens auf S2-Niveau (72,5 % bzw. 73 %), Ziel 3 = 0.
   - Ziel 1 (≥ 90 %) ist ohne die Namenssuche aus S4 nicht zu erwarten: melanchthon, st-martin, staatstheater und mutherstudio fehlen in jedem Lauf.
   - Verfehlen die Läufe die Ziele, folgt S4 wie geplant. Verfehlen sie eine der Bedingungen 1–5, ist das ein Befund zu K1–K6 und kommt vor S4.
+
+#### Umsetzung (2026-12-12)
+
+- K1–K6 umgesetzt wie oben, test-first; `pnpm verify` grün, `node scripts/e2e-select.ts` meldet keine Spec.
+- Prompt `discover-assess.md` (K4.1), ADR 0029 mit Nachtrag „Region des Eintrags“ und der Skill `babyevents-nuernberg` (Abschnitt Regionen) sind nachgezogen.
+- `lib/site-crawl.ts`, `io/site-crawl.ts`, `lib/pflege*.ts`, `io/pflege.ts` und der Nachtlauf sind unverändert. `io/http.ts` hat nur die neue Lesefunktion `robotsBlockedKnown`.
+- Geänderte Tests im Ablauf (`io/discover.test.ts`):
+  - „zwei Regionen“: Der Nürnberger Fund im Fürther Lauf wird dort mit Region Nürnberg aufgenommen (N4), statt verworfen und in Nürnberg aufgenommen.
+  - „Programmseite im Ertragsbeweis“: Der Fake lässt die Einheiten scheitern, nicht nur den Gesamtstatus. 404 führt in die zweite Runde und wird danach verworfen, 503 bleibt Klärfall.
+- Arch-Review siehe unten; Abnahme offen (zwei Eval-Läufe, Bedingungen 1–6).
 
 #### Nutzerentscheide
 
@@ -1025,3 +1036,15 @@ Ein Subagent `plan-reviewer` war in dieser Sitzung nicht verfügbar. Der Review 
 - **Minor 2, `robotsBlockedKnown` prüft nur geladene Origins.** Ein gesperrter Link auf einen nie besuchten Host geht weiter ins Bewerten. Das fängt K1.2 samt zweiter Runde. Übernommen als Satz in K1.3 (steht dort).
 - **Minor 3, Doku.** Der Nachtrag zu ADR 0029, Punkt 2 (K3.2, N4) gehört in denselben Commit wie der Code. Übernommen.
 - **Minor 4, zweite Runde nach Totalausfall.** Sie kostet einen Bewertungsaufruf mehr je gesperrtem Kandidaten. Bei 9–11 solcher Fälle je Lauf sind das etwa $3. Hingenommen.
+
+## Arch-Review (2026-12-12, S3-Korrekturen K1–K6) – Verdict: OK nach Nacharbeit
+
+Selbst geprüft nach `.claude/agents/arch-reviewer.md`, weil in dieser Session kein Agent-Werkzeug verfügbar ist. Grundlage waren der Diff gegen `b065ba22`, `docs/architecture.md`, ADR 0029, 0033 und 0048 sowie `.dependency-cruiser.cjs`.
+
+- **Schichten:** Die neue Logik ist rein und liegt in `lib/` (`entryRegion`, `missingTowns`, `withoutLinks`, `streetCoreOf`, `samePlace`). Abrufe und Cache stehen in `io/`. `lib/discover.ts` liest `REGION_IDS` aus `src/domain/regions.ts`; das ist erlaubt, und `pnpm arch` ist grün.
+- **Grenzen zu Pflege und Nachtlauf:** Per `grep` geprüft. `io/geocode.ts` und `lib/address.ts` importieren nur `cli.ts` und das Entdecken. `io/pflege.ts` und `io/site-crawl.ts` nutzen von `io/http.ts` nur bestehende Funktionen. `robotsBlockedKnown` ruft nichts ab (nur Origins im Cache, Test ohne `fetchImpl`-Aufruf) und meldet nichts in Zählern.
+- **Invarianten:** Schema, IDs und Zeiten sind unverändert. `entry.region` erfüllt die bbox-Regel des Schemas, weil `entryRegion` nur Orte in der bbox der gewählten Region behält; Test „Region des Eintrags“. Der Lauf-Cache bleibt lesbar: `stand` ist optional, ein alter Eintrag ohne Stand wird neu angefragt.
+- **Backpressure:** Jede neue Funktion hat einen Unit-Test. Es gibt keine Casts, kein `biome-ignore` und kein `skip`. knip meldete den unnötigen Export `entryRegion`; der Export ist entfernt.
+- **Major, Drift (behoben):** `.claude/skills/babyevents-nuernberg/SKILL.md`, Abschnitt Regionen, sagte „gehört zur Region des Laufs“ und „`region` auf die Region, deren Gebiet alle Orte enthält“. Neu formuliert nach dem ADR-Nachtrag.
+- **Minor, Doku (behoben):** K1.2 im Plan sagte „ohne Klasse technisch“. Der Code wertet ohne Klasse wie bisher `GONE` aus (Kommentar an `technicalFetch`). Der Plan ist angeglichen.
+- **Minor, offen für die Abnahme:** Ein `outside`-Treffer außerhalb der bbox der angefragten Region steht jetzt im Lauf-Cache und in `orte` der Region. Das ist harmlos, denn `venueStatus` und `entryRegion` prüfen bbox und Gebiet beim Aufnehmen erneut. Es kann aber die Zahl der „außerhalb“-Hinweise im Bericht erhöhen. Das wird an den Eval-Berichten beobachtet und ist kein Code-Befund.

@@ -29,7 +29,7 @@ Status: angenommen (2026-10-12), mit Plan 0036. **Ändert** ADR 0011, Punkt 2 un
 
 - Die Wegzeit-Tabelle wächst von 556 auf 747 Zeilen (51,8 kB gzip von 64 kB).
 - Das Entdecken braucht je Woche etwa doppelt so viel Zeit und Geld; reißt das Zeitbudget, fehlt der zweite Teil (Nürnberg) bis zur nächsten Woche.
-- Ein Fürther Anbieter mit einem Ort außerhalb der Fürther bbox verliert diesen beim Aufnehmen. Die Abhilfe hier ist überholt, siehe Nachtrag 2026-10-30: `region` kommt nur auf die Region, deren Gebiet alle Orte enthält. Bisher hieß es: Katalogpflege, `region` auf `nuernberg`, Ort ergänzen und den `hint` „… weglassen (außerhalb der Region)“ an den Terminseiten entfernen bzw. anpassen.
+- Ein Fürther Anbieter mit einem Ort außerhalb der Fürther bbox verliert diesen beim Aufnehmen. Die Abhilfe hier ist überholt, siehe Nachtrag 2026-10-30: `region` kommt nur auf die Region, deren Gebiet alle Orte enthält. Diese Regel ersetzt der Nachtrag 2026-12-12 (Region des Eintrags). Bisher hieß es: Katalogpflege, `region` auf `nuernberg`, Ort ergänzen und den `hint` „… weglassen (außerhalb der Region)“ an den Terminseiten entfernen bzw. anpassen.
 - Eine weitere Region braucht: Eintrag in `regions.ts` (mit `kreis`, Reihenfolge), Stadtteile, Prüfung des Zugangshalt-Gates; außerhalb Bayerns oder des VGN zusätzlich Ferienland und Fahrplan (`docs/ideas.md`).
 
 ## Nachtrag (2026-10-30, Plan 0050, S2c): Gebiet nach Gemeinde
@@ -47,3 +47,16 @@ Anlass war die vhs Erlangen. Sie lag in der bbox von Nürnberg und wurde in eine
 Die bboxen bleiben, wie sie sind. Der Westen des Landkreises Fürth (Langenzenn, Wilhermsdorf, Roßtal) liegt außerhalb von `FUERTH_BBOX` und fällt weiter weg. Eine größere bbox wäre eine neue Änderung an diesem Punkt.
 
 Das Schema prüft weiter nur die bbox.
+
+## Nachtrag (2026-12-12, Plan 0050, S3-Korrekturen K3): Region des Eintrags
+
+Punkt 2 („gehört zur Region des Laufs“) gilt nicht mehr wörtlich. Das Entdecken bestimmt die Region eines neuen Eintrags aus seinen Orten (`entryRegion` in `scripts/pipeline/lib/discover.ts`, Nutzerentscheid N4, Variante A):
+
+- Ein Ort ist in unserem Gebiet, wenn er für irgendeine Region in bbox und Gebiet liegt.
+- Für jede Region zählen die Orte in unserem Gebiet, die in ihrer bbox liegen. Mindestens einer davon muss im Gebiet dieser Region selbst liegen.
+- Gewählt wird die Region mit den meisten solchen Orten. Bei Gleichstand gewinnt die Region des Laufs, dann die Reihenfolge von `REGION_IDS`.
+- Passt keine Region, gelten die bisherigen Regeln des Laufs: Liegen alle Orte draußen, wird verworfen, sonst entsteht ein Klärfall.
+
+Damit kann ein Eintrag Orte aus dem Gebiet einer anderen Region behalten. Das Schema bleibt erfüllt, denn alle Orte liegen in der bbox der gewählten Region. Die Regel des Nachtrags 2026-10-30 („`region` nur auf die Region, deren Gebiet alle Orte enthält“) ist damit für das Entdecken ersetzt.
+
+Anlass war musikfuechse: Katalog-Region Nürnberg, Orte in Kraftshof (Nürnberg) und Poppenreuth (Fürth). Der Fürther Lauf fand den Anbieter zuerst und ließ Kraftshof weg, Ertrag 0/45. Die Alternative „Region nach Sitz neu bestimmen“ hatte damit eine sichtbare Folge.

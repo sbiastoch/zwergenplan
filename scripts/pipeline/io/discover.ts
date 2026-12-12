@@ -49,6 +49,7 @@ import {
   assessPagesMessage,
   replaceProgramme,
   strongerModel,
+  withoutLinks,
   withoutPages,
 } from "../lib/discover-pages.ts";
 import { DiscoverState, emptyState, type Ort } from "../lib/discover-state.ts";
@@ -67,7 +68,7 @@ import {
   MAX_FIND_FETCHES,
   umbrellaHosts,
 } from "../lib/site-crawl.ts";
-import { hostOf } from "../lib/url.ts";
+import { hostOf, normalizeUrl } from "../lib/url.ts";
 import { GateError } from "./discover-git.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import { effortOf } from "./extract.ts";
@@ -99,6 +100,11 @@ export interface DiscoverDeps {
    * über `pdftotext`), je Kandidat mit seinem Bereich (Plan 0050, E4.1); `signal` bricht die Erkundung ab (Minor 4)
    */
   crawlFetch(scope: CrawlScope, signal: AbortSignal): (url: string, remaining: number) => Promise<CrawlFetch>;
+  /**
+   * URLs, die robots.txt sperrt, nur für schon geladene robots.txt (`robotsBlockedKnown` aus `io/http.ts`, ohne Abruf):
+   * gesperrte Links kommen nicht ins Bewerten (Plan 0050, S3-Korrekturen, K1)
+   */
+  robotsBlocked(urls: readonly string[]): Promise<ReadonlySet<string>>;
   /**
    * Geocoder des Laufs (`createGeocoder`, Plan 0050, E5): `known` sind die Orte des Katalogs im Lauf (im Eval nach dem
    * Ausblenden), `orte` die Treffer aus `data/discover/`, auch im Trockenlauf gelesen
@@ -385,14 +391,22 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     regions.push(report);
     /** verworfen; mit `persist` Wiedervorlage nach 8 Wochen, und ein offener Klärfall endet */
     // `stufe`: die letzte bestandene, für die Kennzahlen des Evals (Plan 0050, E6)
-    const reject = (find: Find, grund: string, persist: boolean, stufe: Stufe) => {
-      report.rejected.push({ find, grund, stufe });
+    // `orte`: Lage der Orte, sobald der Eintrag gebaut war (Zuordnung im Eval, S3-Korrekturen, K6)
+    const reject = (find: Find, grund: string, persist: boolean, stufe: Stufe, orte?: Adopted["orte"]) => {
+      report.rejected.push({ find, grund, stufe, ...(orte ? { orte } : {}) });
       log(`  ✗ ${find.name} (${find.url}): ${grund}`);
       if (persist) state = endKlaerfall(postpone(state, find, grund, o.today), find.url);
     };
     /** Klärfall (Plan 0050, E5): ohne Wiedervorlage; im Trockenlauf nur im Bericht */
-    const klaer = (find: Find, grund: string, art: KlaerfallArt, stufe: Stufe, dublette?: true) => {
-      report.klaerfaelle.push({ find, grund, stufe, ...(dublette ? { dublette } : {}) });
+    const klaer = (
+      find: Find,
+      grund: string,
+      art: KlaerfallArt,
+      stufe: Stufe,
+      dublette?: true,
+      orte?: Adopted["orte"],
+    ) => {
+      report.klaerfaelle.push({ find, grund, stufe, ...(dublette ? { dublette } : {}), ...(orte ? { orte } : {}) });
       log(`  ? ${find.name} (${find.url}): ${grund}`);
       if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
     };
@@ -509,8 +523,16 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         else klaer(find, found.grund, "kandidat", "vorfilter");
         return;
       }
-      const pages = found.pages;
+      // Links, die robots.txt sperrt, gar nicht erst anbieten (K1); nur bekannte robots.txt, ohne Abruf
+      const blocked = await o.deps.robotsBlocked(allowedUrlsOfPages(find, found.pages));
+      const pages = withoutLinks(found.pages, blocked);
+      if (blocked.size > 0)
+        report.hints.push(
+          `${find.name}: ${blocked.size} ${blocked.size === 1 ? "Link" : "Links"} von robots.txt gesperrt, nicht im Bewerten`,
+        );
       const allowedUrls = allowedUrlsOfPages(find, pages);
+      // Text je Seite für die Prüfung der Städte auf den Terminseiten (K4)
+      const pageTexts = new Map(pages.map((p) => [normalizeUrl(p.url) ?? p.url, p.text] as const));
       if (halted()) return;
       const a = await assessValid(find, assessPagesMessage(find, pages, region));
       if (a.abort) {
@@ -565,6 +587,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           today: o.today,
           geos,
           allowedUrls,
+          pageTexts,
         });
         // mögliche Dublette (E4.6): ähnlicher Name und Ort ≤ 100 m, auch gegen Aufnahmen dieses Laufs
         const t = b.ok ? possibleDuplicate(b.entry, catalog) : undefined;
@@ -576,8 +599,9 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         else reject(find, built.grund, true, "aufnehmen");
         return;
       }
+      const orte = built.entry.venues.map((v) => ({ lat: v.geo.lat, lon: v.geo.lon, adresse: v.address }));
       if (twin) {
-        klaer(find, twin, "kandidat", "orte", true);
+        klaer(find, twin, "kandidat", "orte", true, orte);
         return;
       }
       try {
@@ -592,8 +616,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         let proof = await proveEntry(entry, proofCtx(join(dir, "runde-1")));
         calls.push(...proof.calls);
         if (halt(proof)) return;
-        // zweite Runde (E4.5): keine Seite mit Ertrag, der Beweis kam bis zur Extraktion und nicht nur technisch
-        // gescheitert (ein Abruffehler des ganzen Anbieters hat keine Seiten für die Rückmeldung)
+        // zweite Runde (E4.5): keine Seite mit Ertrag und nicht technisch gescheitert; dazu zählt, dass alle Terminseiten
+        // weg (404/410) oder von robots.txt gesperrt sind (S3-Korrekturen, K1)
         if (proof.kind === "nein" && !proof.technisch && (proof.ohne?.length ?? 0) > 0) {
           if (halted()) return;
           const rueckmeldung = proof.ohne ?? [];
@@ -604,16 +628,23 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           }
           if (controller.signal.aborted) return;
           if (b.assessed.kind === "ungueltig") {
-            klaer(find, `zweite Runde: Bewertung ohne gültige Antwort (${b.result})`, "kandidat", "orte");
+            klaer(
+              find,
+              `zweite Runde: Bewertung ohne gültige Antwort (${b.result})`,
+              "kandidat",
+              "orte",
+              undefined,
+              orte,
+            );
             return;
           }
           if (b.assessed.kind === "verwerfen") {
-            reject(find, `zweite Runde: ${b.assessed.grund}`, true, "orte");
+            reject(find, `zweite Runde: ${b.assessed.grund}`, true, "orte", orte);
             return;
           }
           const second = replaceProgramme(entry, b.assessed.entry.programme, allowedUrls);
           if (!second.ok) {
-            reject(find, `zweite Runde: ${second.grund}`, true, "orte");
+            reject(find, `zweite Runde: ${second.grund}`, true, "orte", orte);
             return;
           }
           entry = second.entry;
@@ -624,14 +655,14 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           calls.push(...proof.calls);
           if (halt(proof)) return;
           if (proof.kind === "nein") {
-            if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte");
-            else reject(find, `kein Ertrag nach der zweiten Runde: ${proof.grund}`, true, "orte");
+            if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", undefined, orte);
+            else reject(find, `kein Ertrag nach der zweiten Runde: ${proof.grund}`, true, "orte", orte);
             return;
           }
         }
         if (proof.kind === "nein") {
-          if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte");
-          else reject(find, proof.grund, true, "orte");
+          if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte", undefined, orte);
+          else reject(find, proof.grund, true, "orte", orte);
           return;
         }
         // Seiten ohne Ertrag fallen aus dem Eintrag; die Rohdatei entsteht neu mit dem endgültigen Eintrag (E4.3)
@@ -650,7 +681,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           // Ertrag war bewiesen: liefert der Neuaufbau keinen, liegt es an der Extraktion, nicht am Kandidaten
           // (Arch-Review S3, M2a)
           if (final.kind === "nein") {
-            klaer(find, `Neuaufbau ohne Ertrag: ${final.grund}`, "lauf", "orte");
+            klaer(find, `Neuaufbau ohne Ertrag: ${final.grund}`, "lauf", "orte", undefined, orte);
             return;
           }
           // fällt beim Neuaufbau eine weitere Seite aus, entfällt sie ohne neuen Beweis; ihre Einheit bleibt in der
@@ -678,12 +709,12 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           // kam (Arch-Review S3, M1)
           const owner = samePageOwner(entry, catalog);
           if (owner) {
-            klaer(find, `Dublette von ${owner}? (gleiche Programmseite)`, "kandidat", "orte", true);
+            klaer(find, `Dublette von ${owner}? (gleiche Programmseite)`, "kandidat", "orte", true, orte);
             return;
           }
           const late = possibleDuplicate(entry, catalog);
           if (late) {
-            klaer(find, late, "kandidat", "orte", true);
+            klaer(find, late, "kandidat", "orte", true, orte);
             return;
           }
           if (report.adopted.length >= maxNew) return;
@@ -691,7 +722,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           const adopted: Adopted = {
             id: entry.id,
             name: entry.name,
-            region,
+            // die Region des Eintrags, nicht unbedingt die des Laufs (S3-Korrekturen, K3)
+            region: entry.region,
             find,
             grund: assessed.grund,
             first: { title: ok.first.title, start: ok.start, url: ok.first.url },

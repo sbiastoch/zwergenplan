@@ -83,4 +83,17 @@ describe("normalizeAddress", () => {
     );
     expect(normalizeAddress("Rückgebäude, Kobergerstraße 79, 90408 Nürnberg").street).toBe("Kobergerstraße 79");
   });
+
+  it("Ortstyp vor der Straße: streetCore ohne ihn, Text und Name unverändert (S3-Korrekturen, K2)", () => {
+    expect(normalizeAddress("Turnhalle Friedrich-Ebert-Straße 21, Fürth")).toEqual({
+      text: "Turnhalle Friedrich-Ebert-Straße 21, Fürth",
+      street: "Turnhalle Friedrich-Ebert-Straße 21",
+      streetCore: "Friedrich-Ebert-Straße 21",
+      city: "Fürth",
+    });
+    expect(normalizeAddress("Turnhalle Fürther Straße 3, Nürnberg").streetCore).toBe("Fürther Straße 3");
+    expect(normalizeAddress("Fürther Straße 12a, 90429 Nürnberg")).not.toHaveProperty("streetCore");
+    expect(normalizeAddress("Am Plärrer 1, 90443 Nürnberg")).not.toHaveProperty("streetCore");
+    expect(normalizeAddress("Untere Turnstraße 5, Nürnberg").streetCore).toBe("Turnstraße 5");
+  });
 });

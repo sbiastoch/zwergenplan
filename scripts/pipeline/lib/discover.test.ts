@@ -604,6 +604,86 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
       expect(r).not.toHaveProperty("klaerfall");
     });
 
+    describe("Region des Eintrags (S3-Korrekturen, K3; N4)", () => {
+      // Katalog musikfuechse: Kraftshof (Nürnberg, außerhalb der Fürther bbox) und Poppenreuth (Fürth)
+      const kraftshof = { lat: 49.512, lon: 11.047, municipality: "Nürnberg" };
+      const poppenreuth = { lat: 49.4819, lon: 11.0147, municipality: "Fürth", county: "Fürth" };
+      const two = {
+        ...assessed,
+        venues: [
+          { name: "Mutherstudio", address: "Kraftshofer Hauptstraße 181, 90427 Nürnberg" },
+          { name: "Pfarrscheune", address: "Poppenreuther Straße 134, 90765 Fürth" },
+        ],
+      };
+
+      it("unter Fürth gefunden, Orte in Nürnberg und Fürth: Region Nürnberg mit beiden Orten", () => {
+        const r = entryFromAssessment(two, { ...ctx, region: "fuerth", geos: [kraftshof, poppenreuth] });
+        if (!r.ok) throw new Error(r.grund);
+        expect(r.entry.region).toBe("nuernberg");
+        expect(r.entry.venues.map((v) => v.name)).toEqual(["Mutherstudio", "Pfarrscheune"]);
+        expect(r.entry.programme.some((g) => g.hint)).toBe(false);
+        expect(r.notes).toContain(
+          "Region Nürnberg statt Fürth (Orte in der bbox von Nürnberg: Mutherstudio, Pfarrscheune)",
+        );
+      });
+
+      it("unter Nürnberg gefunden, Orte nur in Fürth: Region Fürth", () => {
+        const one = { ...assessed, venues: [two.venues[1] ?? assessed.venues[0]] };
+        const r = entryFromAssessment(one as AssessEntry, { ...ctx, geos: [poppenreuth] });
+        if (!r.ok) throw new Error(r.grund);
+        expect(r.entry.region).toBe("fuerth");
+      });
+
+      it("Nürnberg bleibt bei Gleichstand die Region des Laufs; Erlangen zählt nirgends", () => {
+        const erlangen = { lat: 49.596, lon: 11.004, municipality: "Erlangen", county: "Erlangen" };
+        const r = entryFromAssessment(two, { ...ctx, geos: [kraftshof, poppenreuth] });
+        if (!r.ok) throw new Error(r.grund);
+        expect(r.entry.region).toBe("nuernberg");
+        expect(r.entry.venues).toHaveLength(2);
+        const vhs = { ...assessed, venues: [{ name: "vhs", address: "Friedrichstraße 19, 91054 Erlangen" }] };
+        expect(entryFromAssessment(vhs, { ...ctx, region: "fuerth", geos: [erlangen] })).toMatchObject({
+          ok: false,
+          grund: expect.stringMatching(/^kein Ort in der Region Fürth/),
+        });
+      });
+
+      it("Landkreis Fürth außerhalb aller bboxen (Cadolzburg-West): außerhalb der Region, verworfen", () => {
+        const west = { lat: 49.457, lon: 10.8476, municipality: "Cadolzburg", county: "Landkreis Fürth" };
+        const r = entryFromAssessment(assessed, { ...ctx, region: "fuerth", geos: [west] });
+        expect(r).toMatchObject({ ok: false, grund: expect.stringMatching(/^kein Ort in der Region Fürth/) });
+        expect(r).not.toHaveProperty("klaerfall");
+      });
+    });
+
+    describe("Städte der Terminseiten ohne Ort (S3-Korrekturen, K4)", () => {
+      const termin = "https://krabbelzwerge.example.net/kurse";
+      it("die fehlende Stadt geht in den hint der Terminseiten und in die Hinweise", () => {
+        const r = entryFromAssessment(assessed, {
+          ...ctx,
+          pageTexts: new Map([
+            [normalizeUrl(termin) ?? termin, "Dienstags in 90429 Nürnberg, donnerstags in 91126 Schwabach"],
+          ]),
+        });
+        if (!r.ok) throw new Error(r.grund);
+        expect(r.entry.programme.find((g) => g.url === termin)?.hint).toBe(
+          "Termine an Orten in Schwabach weglassen (Ort nicht im Eintrag)",
+        );
+        expect(r.notes).toContain(`Terminseiten nennen Städte ohne Ort im Eintrag: Schwabach`);
+      });
+
+      it("zu viele Städte: hint über 200 Zeichen, Klärfall", () => {
+        const towns = Array.from(
+          { length: 12 },
+          (_, i) => `9${1000 + i} Ortschaftsname${String.fromCharCode(65 + i)}hausen`,
+        );
+        const r = entryFromAssessment(assessed, {
+          ...ctx,
+          pageTexts: new Map([[normalizeUrl(termin) ?? termin, towns.join(", ")]]),
+        });
+        expect(r).toMatchObject({ ok: false, klaerfall: true });
+      });
+    });
+
     it("Fürth: Ort im Landkreis (Seukendorf) bleibt", () => {
       const seukendorf = { lat: 49.488, lon: 10.88, municipality: "Seukendorf", county: "Landkreis Fürth" };
       const r = entryFromAssessment(assessed, { ...ctx, region: "fuerth", geos: [seukendorf] });
@@ -954,6 +1034,36 @@ describe("Entdecken-Eval: ausgeblendete Anbieter (Plan 0032, E9)", () => {
         ["stadtbibliothek-beispiel", "aufgenommen", "stadtbuecherei"],
       ]);
       expect(e.extra.map((a) => a.id)).toEqual(["andere"]);
+    });
+
+    it("Klärfall mit anderem Namen: gleicher Host und gleicher Ort ordnen zu, anderer Ort nicht (S3-Korrekturen, K6)", () => {
+      const bib = catalog.filter((p) => p.id === "stadtbibliothek-beispiel");
+      const klaer = (url: string, lat: number, adresse: string) => ({
+        find: find({ name: "Kinderbücherei gGmbH", url }),
+        grund: "Programmseite nicht abrufbar",
+        stufe: "orte" as const,
+        orte: [{ lat, lon: 11.0812, adresse }],
+      });
+      const at = hiddenEval(bib, [
+        report({
+          adopted: [],
+          rejected: [],
+          dropped: [],
+          unassessed: [],
+          klaerfaelle: [klaer("https://example.org/kinderbuecherei", 49.4525, "Lesegasse 3, 90403 Nürnberg")],
+        }),
+      ]);
+      expect(at.outcomes.map((o) => [o.id, o.ergebnis])).toEqual([["stadtbibliothek-beispiel", "klärfall"]]);
+      const elsewhere = hiddenEval(bib, [
+        report({
+          adopted: [],
+          rejected: [],
+          dropped: [],
+          unassessed: [],
+          klaerfaelle: [klaer("https://example.org/kinderbuecherei", 49.47, "Nordring 1, 90409 Nürnberg")],
+        }),
+      ]);
+      expect(elsewhere.outcomes.map((o) => o.ergebnis)).toEqual(["nicht gefunden"]);
     });
 
     it("Bericht: Kennzahlen je Stufe, falsch und unbeurteilt, Gültigkeit und Zeile für results.md", () => {

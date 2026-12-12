@@ -101,7 +101,15 @@ const Hit = z.object({
 type Hit = z.infer<typeof Hit>;
 
 /** Ein Eintrag des Lauf-Caches; ungültige verwirft das Lesen einzeln */
-const CacheEntry = z.union([z.strictObject({ treffer: Ort }), z.strictObject({ kein: z.iso.date() })]);
+/**
+ * Stand des Verfahrens für „kein Treffer“ (S3-Korrekturen, K2, K3): Ein `kein` aus einem früheren Stand (ohne `stand`)
+ * gilt nicht, sonst blieben Adressen, die das Verfahren jetzt findet, bis zu 30 Tage ohne Treffer. Treffer bleiben.
+ */
+const MISS_STAND = 2;
+const CacheEntry = z.union([
+  z.strictObject({ treffer: Ort }),
+  z.strictObject({ kein: z.iso.date(), stand: z.number().int().optional() }),
+]);
 type CacheEntry = z.infer<typeof CacheEntry>;
 type RunCache = Partial<Record<string, Record<string, CacheEntry>>>;
 
@@ -209,16 +217,22 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     // „Nürnberg-Eibach“: Nominatim kennt nur die Stadt als `city`
     const structuredCity = city.startsWith(`${regionName}-`) ? regionName : city;
     const inRegion = (h: Hit) => inBounds(h, bbox);
+    const status = (h: Hit) =>
+      territoryStatus(territory, { municipality: municipalityOf(h), county: h.address?.["county"] });
     // Plan 0050, S2c: je Stufe gilt der erste Treffer im Gebiet (unbekannte Gemeinde zählt dazu). Liegt einer nur in der
-    // bbox (Erlangen für Nürnberg), läuft die nächste Stufe; gilt erst, wenn keine einen im Gebiet findet
+    // bbox (Erlangen für Nürnberg), läuft die nächste Stufe; gilt erst, wenn keine einen im Gebiet findet.
+    // S3-Korrekturen, K3: ebenso ein Treffer außerhalb der bbox, der in der bbox einer anderen Region (Kraftshof für
+    // Fürth) oder in einem Kreis des Gebiets liegt (Cadolzburg-West); über Region und Verbleib entscheidet das Aufnehmen.
+    // Außerhalb aller bboxen zählt nur der Kreis, nicht der Gemeindename: Fürth im Odenwald heißt auch „Fürth“, liegt
+    // aber im Kreis Bergstraße und bleibt „kein Treffer“
     let outside: Ort | undefined;
+    const nearby = (h: Hit) =>
+      REGION_IDS.some((r) => inBounds(h, REGIONS[r].bbox)) ||
+      territory.counties?.includes(h.address?.["county"] ?? "") === true;
     const pick = (hits: Hit[], stufe: 1 | 2 | 3, fallback: string): Ort | undefined => {
-      const inBox = hits.filter(inRegion);
-      const hit = inBox.find(
-        (h) =>
-          territoryStatus(territory, { municipality: municipalityOf(h), county: h.address?.["county"] }) !== "draussen",
-      );
-      if (!hit && inBox[0]) outside ??= toOrt(inBox[0], stufe, o.today, fallback);
+      const hit = hits.find((h) => inRegion(h) && status(h) !== "draussen");
+      const near = hits.find((h) => inRegion(h)) ?? hits.find(nearby);
+      if (!hit && near) outside ??= toOrt(near, stufe, o.today, fallback);
       return hit && toOrt(hit, stufe, o.today, fallback);
     };
     const asked = new Set<string>();
@@ -230,9 +244,10 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
 
     const one = pick(await freeText(a.city ? a.text : `${a.text}, ${regionName}`, () => true), 1, a.text);
     if (one) return one;
-    // auch ein Straßenname ohne Hausnummer aus dem Namen (Turnhalle am Fürreuthweg, Prüffall djk-eibach)
-    const street = a.street ?? a.streetName;
-    if (street) {
+    // auch ein Straßenname ohne Hausnummer aus dem Namen (Turnhalle am Fürreuthweg, Prüffall djk-eibach); nach einem
+    // Fehlschlag einmal ohne vorangestellten Ortstyp („Turnhalle Friedrich-Ebert-Straße 21“, S3-Korrekturen, K2)
+    for (const street of [a.street ?? a.streetName, a.streetCore]) {
+      if (!street) continue;
       const params = {
         street,
         city: structuredCity,
@@ -273,7 +288,8 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
       found[q.region] = { ...found[q.region], [key]: cached.treffer };
       return { kind: "treffer", stufe: cached.treffer.stufe, geo: toGeo(cached.treffer) };
     }
-    if (cached && "kein" in cached && fresh(cached.kein, o.today, MISS_DAYS)) return { kind: "kein-treffer" };
+    if (cached && "kein" in cached && cached.stand === MISS_STAND && fresh(cached.kein, o.today, MISS_DAYS))
+      return { kind: "kein-treffer" };
 
     let ort: Ort | undefined;
     try {
@@ -283,7 +299,10 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     }
     if (ort) found[q.region] = { ...found[q.region], [key]: ort };
     else misses.add(`${q.region}|${key}`);
-    runCache[q.region] = { ...runCache[q.region], [key]: ort ? { treffer: ort } : { kein: o.today } };
+    runCache[q.region] = {
+      ...runCache[q.region],
+      [key]: ort ? { treffer: ort } : { kein: o.today, stand: MISS_STAND },
+    };
     writeCache(CACHE_FILE, runCache, dir);
     return ort ? { kind: "treffer", stufe: ort.stufe, geo: toGeo(ort) } : { kind: "kein-treffer" };
   }

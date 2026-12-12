@@ -94,6 +94,37 @@ export const allowedUrlsOfPages = (find: Pick<FindLike, "url">, pages: readonly 
   ...pages.flatMap((p) => [p.url, ...p.links.map((l) => l.url)]),
 ];
 
+/**
+ * Seiten ohne die Links, die robots.txt sperrt (`blocked`, Plan 0050, S3-Korrekturen, K1): Sie kommen weder in die
+ * Nachricht ans Bewerten noch in die erlaubten Programmseiten. Die Seiten selbst sind abgerufen, also nicht gesperrt.
+ */
+export function withoutLinks(pages: readonly FindPage[], blocked: ReadonlySet<string>): FindPage[] {
+  if (blocked.size === 0) return [...pages];
+  return pages.map((p) => ({ ...p, links: p.links.filter((l) => !blocked.has(l.url)) }));
+}
+
+/** „90547 Stein“, „91438 Bad Windsheim“, „90451 Nürnberg-Eibach“ */
+const PLZ_TOWN = /\b(\d{5})\s+((?:(?:Bad|St\.|Sankt)\s+)?\p{Lu}[\p{L}]+(?:-\p{Lu}[\p{L}]+)*)/gu;
+
+/**
+ * Städte auf den Terminseiten ohne Ort im Eintrag (Plan 0050, S3-Korrekturen, K4): jede „PLZ Ort“ der Texte, deren PLZ
+ * und Stadt (Teil vor dem Bindestrich) in keiner Adresse des Bewertens steht. Die Extraktion legt Termine an fremden
+ * Orten sonst an den ersten Ort (`prompt/extract.md`, „Hauptort“). Jede Stadt einmal, in der Reihenfolge der Texte.
+ */
+export function missingTowns(texts: readonly string[], addresses: readonly string[]): string[] {
+  const known = addresses.map((a) => a.toLowerCase());
+  const out: string[] = [];
+  for (const text of texts)
+    for (const m of text.matchAll(PLZ_TOWN)) {
+      const [, plz = "", town = ""] = m;
+      const city = town.split("-")[0] ?? town;
+      if (out.includes(city)) continue;
+      if (known.some((a) => a.includes(plz) || a.includes(city.toLowerCase()))) continue;
+      out.push(city);
+    }
+  return out;
+}
+
 /** Nächststärkeres Modell nach einer ungültigen Antwort (E4.2): Haiku → Sonnet → Opus; bei Opus noch einmal Opus */
 export function strongerModel(model: string): string {
   if (/haiku/i.test(model)) return "sonnet";
@@ -164,6 +195,12 @@ export function withoutPages(entry: Anbieter, urls: readonly string[]): Anbieter
   return { ...entry, programme: entry.programme.filter((g) => g.use !== "termine" || !drop.has(g.url)) };
 }
 
+/** Angebot mit Ertrag (E4.4): des Anbieters, für 0–3, mit künftigem Termin */
+export const yieldsFor = (o: Offer, providerId: string, now: string): boolean => {
+  const t = Date.parse(now);
+  return o.providerId === providerId && forUnderThree(o) && o.sessions.some((s) => Date.parse(s.start) >= t);
+};
+
 /**
  * Ertrag je Seite (E4.4): Eine Terminseite hat Ertrag, wenn der Build des Beweises aus ihrer Einheit (`seite:<URL>`,
  * Ursprung über `origins` und `unitOf`) mindestens ein Angebot für 0–3 mit künftigem Termin hat. Legen sich zwei
@@ -178,10 +215,9 @@ export function pageYield(
     now: string;
   },
 ): { mit: string[]; ohne: string[] } {
-  const t = Date.parse(build.now);
   const units = new Set(
     build.offers
-      .filter((o) => o.providerId === entry.id && forUnderThree(o) && o.sessions.some((s) => Date.parse(s.start) >= t))
+      .filter((o) => yieldsFor(o, entry.id, build.now))
       .flatMap((o) => {
         const batch = build.origins[o.id];
         const unit = batch === undefined ? undefined : build.unitOf[batch];
