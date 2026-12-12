@@ -45,6 +45,18 @@ const RESTING: ReadonlySet<PflegeErgebnis> = new Set([
 
 type Programm = Anbieter["programme"][number];
 
+/** G3 (E3): höchstens so viele angehängte Seiten je Anbieter und je Lauf */
+export const MAX_APPEND_PER_PROVIDER = 3;
+export const MAX_APPEND_PER_RUN = 20;
+
+/**
+ * N4 (Nachtrag 3): Anbieter mit einem `hint` an einer Terminseite werden angehängt, mit Vermerk im Commit und im
+ * Issue, oder nur berichtet wie beim Orts-`hint`. Entschieden nach den Trockenläufen zu Ziel 2; bis dahin
+ * „anhaengen“. Schritt G ist dann nur dieser Wert.
+ */
+export type TermineHintsModus = "anhaengen" | "bericht";
+export const TERMINE_HINTS: TermineHintsModus = "anhaengen";
+
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>
   u.klasse === "dauerhaft" &&
@@ -266,6 +278,14 @@ export const termineHints = (provider: Anbieter): string[] => [
   ...new Set(provider.programme.flatMap((g) => (g.use === "termine" && g.hint ? [g.hint] : []))),
 ];
 
+/** Grund, warum die Pflege einen Anbieter nur berichtet und nichts anhängt (E5, N4), sonst `undefined` */
+export function reportOnly(provider: Anbieter, termine: TermineHintsModus = TERMINE_HINTS): string | undefined {
+  if (ortsHint(provider)) return "Orts-hint an einer Terminseite: Ort von Hand prüfen";
+  if (termine === "bericht" && termineHints(provider).length > 0)
+    return "Hinweis an einer Terminseite: Seite von Hand prüfen";
+  return undefined;
+}
+
 const FOLLOW_LABEL = /^\s*(weiter\b|nächste\b|naechste\b|mehr termine|ältere\b|›|»|>)/i;
 const FOLLOW_URL = /[?&](page|seite|p|pg)=2\b|\/(page|seite)\/2\b/i;
 /** Hinweis „Liste blättert“ (Nicht-Ziele): ein Folgelink auf der Kandidatenseite; `follow` selbst erst mit Plan 0042 */
@@ -377,6 +397,8 @@ export interface ReportRow {
   nurBericht?: string | undefined;
   /** Fehler der Erkundung selbst */
   fehler?: string;
+  /** weitere Hinweise zum Anbieter (G3, G1 rot) */
+  hinweise?: readonly string[];
 }
 
 /** Fremder Text im Bericht: einzeilig, `@` entschärft (Webtext soll im Issue niemanden erwähnen), gekürzt */
@@ -397,6 +419,8 @@ export function pflegeReport(r: {
   abort: string | undefined;
   kosten: string;
   rows: readonly ReportRow[];
+  /** Hinweise zum ganzen Lauf (G3) */
+  hinweise?: readonly string[];
 }): string {
   const all = r.rows.flatMap((row) => row.kandidaten.map((k) => ({ row, k })));
   const append = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && !row.nurBericht);
@@ -426,6 +450,7 @@ export function pflegeReport(r: {
     `- Kandidaten ${all.length}: ${ergebnisse.map((e) => `${e} ${count(e)}`).join(", ")}`,
     `- Kosten: ${r.kosten}`,
     ...(r.abort ? [`- **Vorzeitig beendet:** ${r.abort}`] : []),
+    ...(r.hinweise ?? []).map((h) => `- ${h}`),
     "",
     `## ${r.modus === "trocken" ? "Würde anhängen" : "Angehängt"} (${append.length})`,
     "",
@@ -450,6 +475,7 @@ export function pflegeReport(r: {
     if (row.nurBericht) lines.push(`- nur berichtet: ${row.nurBericht}`);
     for (const u of row.ersatzFuer ?? []) lines.push(`- Ersatz für ${u} gesucht (dauerhaft seit zwei Tagen)`);
     for (const u of row.gesperrt) lines.push(`- robots.txt gesperrt: ${u}`);
+    for (const h of row.hinweise ?? []) lines.push(`- ${clean(h, 300)}`);
     for (const k of row.kandidaten) {
       const notes = [...(k.grund ? [clean(k.grund)] : []), ...k.hinweise].join("; ");
       lines.push(
@@ -507,3 +533,99 @@ export const AnhaengenFile = z.array(
   z.object({ anbieter: z.string(), page: z.object({ url: z.string() }), neu: z.array(Offer) }),
 );
 export type AnhaengenFile = z.infer<typeof AnhaengenFile>;
+
+/** Angehängte Seite eines Anbieters für Commit-Text und Issue (G4) */
+interface AppendedPage {
+  page: Programm;
+  neu: ReadonlyArray<{ title: string; first: string }>;
+  hinweise: readonly string[];
+}
+
+const PFLEGE_SUBJECT = /^data: Programmseite für (\S+) \((\d+)\)$/;
+const pageLine = (g: Programm) => `${g.url} (${g.kind}${g.render === "browser" ? ", Browser" : ""})`;
+
+/**
+ * Commit-Text (G4, E3): Betreff `data: Programmseite für <id> (<n>)`, je Seite URL und Art, neue Angebote mit erstem
+ * Termin und die Hinweise des Beweises (darunter der Vermerk zu den Hinweisen der Terminseiten, N4). Hat der Anbieter
+ * Seiten, die seit zwei Tagen dauerhaft scheitern, nennt er jede mit ihrem `hint` („Ersatz für“), damit ein Mensch den
+ * Hinweis übernehmen kann. Fremder Text ist einzeilig, gekürzt, `@` entschärft.
+ */
+export function programmeCommitMessage(o: {
+  id: string;
+  pages: readonly AppendedPage[];
+  ersatz: ReadonlyArray<{ url: string; hint?: string | undefined }>;
+}): string {
+  return [
+    `data: Programmseite für ${o.id} (${o.pages.length})`,
+    "",
+    ...o.pages.flatMap((p) => [
+      `Seite: ${pageLine(p.page)}`,
+      ...p.neu.map((n) => `Neu: „${clean(n.title, 80)}“ ab ${formatGermanDate(berlinIsoDate(n.first))}`),
+      ...p.hinweise.map((h) => `Hinweis: ${clean(h, 200)}`),
+    ]),
+    ...o.ersatz.map((e) => `Ersatz für: ${e.url}${e.hint ? ` (hint: ${clean(e.hint, 200)})` : ""}`),
+    "",
+    "Plan 0049, E3 (pnpm pipeline pflege)",
+  ].join("\n");
+}
+
+/**
+ * Text des Issues „Pflege <datum>: n Seiten angehängt“ (E5) aus den gepushten Commits, wie `newProvidersIssue`: je
+ * Seite Commit-Link, Anbieter, URL und darunter neue Angebote, Hinweise und Ersatz. Ohne Anhang `undefined`.
+ */
+export function pflegeIssue(
+  commits: ReadonlyArray<{ sha: string; message: string }>,
+  o: { repoUrl: string; date: string },
+): { title: string; body: string } | undefined {
+  let pages = 0;
+  const lines = commits.flatMap((c) => {
+    const [subject = "", ...rest] = c.message.split("\n");
+    const m = PFLEGE_SUBJECT.exec(subject);
+    if (!m) return [];
+    const link = `[${m[1]}](${o.repoUrl}/commit/${c.sha})`;
+    const out: string[] = [];
+    const ersatz = rest.filter((l) => l.startsWith("Ersatz für: ")).map((l) => `  - ${clean(l, 300)}`);
+    for (const l of rest) {
+      if (l.startsWith("Seite: ")) {
+        pages++;
+        out.push(`- ${link}: ${clean(l.slice("Seite: ".length), 300)}`);
+      } else if (/^(Neu|Hinweis): /.test(l) && out.length > 0) out.push(`  - ${clean(l, 300)}`);
+    }
+    return out.length > 0 ? [...out, ...ersatz] : [];
+  });
+  if (pages === 0) return undefined;
+  return {
+    title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
+    body: [
+      `Die Pflege bekannter Anbieter (Plan 0049) hat ${pages} ${pages === 1 ? "Programmseite" : "Programmseiten"} an den Katalog angehängt; die nächste Nacht extrahiert sie:`,
+      "",
+      ...lines,
+      "",
+      "Falsch angehängt? `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
+        '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`, ' +
+        "sonst hängt die nächste Pflege sie wieder an. Lief seit dem Commit ein Nachtlauf, danach " +
+        "`pnpm pipeline nightly --build-only`, damit ihre Angebote aus `data/offers.json` verschwinden.",
+    ].join("\n"),
+  };
+}
+
+/**
+ * Nach `katalog-budget` verworfene Anhänge (E3) im Zustand: `budget` mit 8 Wochen Ruhe, `fehler` für den nächsten
+ * Lauf (Budget schon vor dem Lauf rot oder Build-Fehler). Datum und `stand` bleiben.
+ */
+export function markVerworfen<S extends { seiten: Seite[] }>(
+  state: S,
+  o: {
+    seiten: ReadonlyArray<{ anbieter: string; url: string }>;
+    ergebnis: Extract<PflegeErgebnis, "budget" | "fehler">;
+    grund: string;
+  },
+): S {
+  const dropped = new Set(o.seiten.map((x) => `${x.anbieter} ${keyOf(x.url)}`));
+  return {
+    ...state,
+    seiten: state.seiten.map((x) =>
+      dropped.has(`${x.anbieter} ${keyOf(x.url)}`) ? { ...x, ergebnis: o.ergebnis, grund: o.grund.slice(0, 300) } : x,
+    ),
+  };
+}

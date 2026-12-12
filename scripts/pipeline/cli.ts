@@ -54,17 +54,28 @@
  *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
- *   pflege [--region <id> | --netz vgn] [--only a,b] --dry-run [--katalog <datei>] [--run-dir <pfad>]
+ *   pflege [--region <id> | --netz vgn] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
  *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, bis zu 5
  *                                               Kandidatenseiten je Anbieter per Ertragsbeweis prüfen (Modell wie der
- *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht, Zustand und
- *                                               Liste „würde anhängen“ nach runs/<heute>/pflege/; nichts nach data/.
- *                                               Bis S2 nur mit --dry-run; nur mit --abruf neu (robots.txt). --katalog
- *                                               ersetzt data/providers.yaml (Messung Ziel 1) und ignoriert die
- *                                               Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen MAX_CALLS (300),
- *                                               MAX_TOKENS (30 Mio.). In Actions: Bericht nach $GITHUB_STEP_SUMMARY,
- *                                               `ampel=` (rot bei jedem vorzeitigen Ende) und `run_dir=` nach
- *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot.
+ *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
+ *                                               runs/<heute>/pflege/. --dry-run: Zustand und Liste „würde anhängen“ nur
+ *                                               dorthin, nichts nach data/. Ohne: je Anbieter bis zu 3 Seiten an
+ *                                               programme anhängen (höchstens 20 je Lauf), ein Commit je Anbieter nach
+ *                                               G1/G2 (S2), am Ende Zustand und kosten.csv als Commit; angehaengt.json
+ *                                               für katalog-budget. Nur mit --abruf neu (robots.txt). --katalog
+ *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
+ *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen
+ *                                               MAX_CALLS (300), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
+ *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei jedem vorzeitigen Ende und bei
+ *                                               G1 rot), `run_dir=` und `angehaengt=` nach $GITHUB_OUTPUT; Exit 0 auch
+ *                                               bei rot, Exit 1 bei G2.
+ *   katalog-budget --lauf <runDir> [--basis <sha>]
+ *                                               Größenbudget vor der Übergabe (Plan 0049, E3): misst in Worktrees den
+ *                                               Stand vor dem Lauf (--basis, Standard $GITHUB_SHA) und HEAD samt den
+ *                                               Einheiten aus <runDir>/angehaengt.json (data:build, vite build, size).
+ *                                               Rot: Commits seit --basis verworfen, verworfene Seiten im Zustand und
+ *                                               in <runDir>/budget-verworfen.json, nur der Zustands-Commit neu.
+ *                                               `budget=gruen|rot` und `budget_grund=` nach $GITHUB_OUTPUT; Exit 0.
  *   pflege-stichprobe --seed <n> [--anzahl 10] [--out <dir>]
  *                                               Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C): Pool der
  *                                               erreichbaren, nicht abgedeckten Terminseiten (Plattform-Seiten nur,
@@ -78,8 +89,9 @@
  *                                               Auswertung von Ziel 1 aus stichprobe.json, lauf.json und
  *                                               anhaengen.json nach <runDir>/ziel1.md und $GITHUB_STEP_SUMMARY, samt
  *                                               Zeile für evals/results.md. Misst nur: immer Exit 0.
- *   discover-publish RUN_DIR                    Commits des Entdeckens nach main (pull --rebase, validate-data,
- *                                               push); schreibt RUN_DIR/issue.md, wenn ein Anbieter neu ist (E7.10).
+ *   discover-publish RUN_DIR                    Commits des Entdeckens bzw. der Pflege nach main (pull --rebase,
+ *                                               validate-data, push); schreibt RUN_DIR/issue.md, wenn ein Anbieter neu
+ *                                               (E7.10) oder eine Seite angehängt ist (Plan 0049, E5).
  *   holidays FROM TO                            freie Tage (Ferien/Feiertage Bayern)
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
@@ -93,7 +105,7 @@
  *   oepnv [--force]                             Fahrplanauszug data/oepnv/fahrplan.json aus dem VGN-Feed
  *                                               (Cache + bedingter GET; unverändert → nichts tun, Plan 0009)
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -110,7 +122,13 @@ import {
   readDiscoverStates,
   runDiscover,
 } from "./io/discover.ts";
-import { commitNewProvider, commitRunState, GateError, publishDiscover } from "./io/discover-git.ts";
+import {
+  commitNewProvider,
+  commitProgrammePages,
+  commitRunState,
+  GateError,
+  publishDiscover,
+} from "./io/discover-git.ts";
 import {
   type CallRecord,
   createExtractor,
@@ -139,10 +157,11 @@ import { fetchFeed, readCurrentTimetable, TIMETABLE_FILE, unzipFeed, writeTimeta
 import { loadFreeDays } from "./io/holidays.ts";
 import { fetchPage, setAbruf } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
+import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
 import { EFFORTS } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly } from "./io/nightly.ts";
-import { pflegeArgsError, runPflege } from "./io/pflege.ts";
+import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
@@ -165,7 +184,7 @@ import {
   vgnSource,
 } from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
-import { AnhaengenFile, PflegeLauf, pflegeAmpel } from "./lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue } from "./lib/pflege.ts";
 import {
   drawSample,
   linkCheckStarts,
@@ -217,6 +236,7 @@ const { positionals, values } = parseArgs({
     anzahl: { type: "string" },
     stichprobe: { type: "string" },
     lauf: { type: "string" },
+    basis: { type: "string" },
   },
 });
 const [command, ...args] = positionals;
@@ -639,7 +659,9 @@ function discoverPublish(runDir: string) {
     });
     actionsOutput("pushed", String(r.pushed));
     const repoUrl = `${process.env["GITHUB_SERVER_URL"] ?? "https://github.com"}/${process.env["GITHUB_REPOSITORY"] ?? ""}`;
-    const issue = newProvidersIssue(r.commits, { repoUrl, date: today() });
+    // Entdecken oder Pflege: die Betreffe schließen sich aus (Plan 0049, S2)
+    const issue =
+      newProvidersIssue(r.commits, { repoUrl, date: today() }) ?? pflegeIssue(r.commits, { repoUrl, date: today() });
     if (issue) {
       const file = join(runDir, "issue.md");
       writeFileSync(file, `${issue.body}\n`);
@@ -795,7 +817,10 @@ async function oepnv() {
   );
 }
 
-/** Pflege bekannter Anbieter (Plan 0049, E5), bis S2 nur als Trockenlauf. Exit 1 nur bei falschen Argumenten. */
+/**
+ * Pflege bekannter Anbieter (Plan 0049, E5). Exit 1 nur bei falschen Argumenten, G1 schon vor dem Lauf rot oder G2;
+ * Abbruch, Bremse, Zeitbudget und G1 rot an einem Anbieter enden geordnet (Ampel rot).
+ */
 async function pflegeCmd() {
   const date = today();
   const dryRun = values["dry-run"];
@@ -835,6 +860,13 @@ async function pflegeCmd() {
   const controller = new AbortController();
   process.once("SIGINT", () => controller.abort());
   process.once("SIGTERM", () => controller.abort());
+  // live: G1 erst auf dem Ausgangsstand, sonst würde jeder Anhang still zurückgenommen (wie das Entdecken)
+  if (!dryRun)
+    try {
+      discoverGates();
+    } catch (e) {
+      fail(`G1 schon vor dem Lauf rot, nichts angehängt: ${(e as Error).message}`);
+    }
   const queue = hostQueue();
   const browser = browserSession();
   try {
@@ -855,6 +887,17 @@ async function pflegeCmd() {
       signal: controller.signal,
       log: print,
       modell: `${model}/${effort || "Standard"}`,
+      ...(dryRun
+        ? {}
+        : {
+            live: {
+              catalogFile: join(ROOT, "data", "providers.yaml"),
+              dataDir: join(ROOT, "data"),
+              netz: values.region ?? values.netz ?? "vgn",
+              commit: (c: { id: string; urls: string[]; message: string }) =>
+                commitProgrammePages({ git, root: ROOT, ...c, gate: discoverGates }),
+            },
+          }),
       deps: {
         crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
@@ -862,16 +905,69 @@ async function pflegeCmd() {
       },
     });
     print(
-      `Pflege ${date}: ${r.rows.length} Anbieter, ${r.append.length} Seiten würden angehängt` +
+      `Pflege ${date}: ${r.rows.length} Anbieter, ${r.append.length} Seiten ${dryRun ? "würden angehängt" : "angehängt"}` +
         `${r.abort ? `, vorzeitig beendet (${r.abort})` : ""}; Bericht ${join(runDir, "report.md")}`,
     );
+    const red = [...r.gateErrors];
+    if (!dryRun)
+      try {
+        commitRunState({
+          git,
+          root: ROOT,
+          message: `data: Pflege ${date} (${r.append.length} Seiten angehängt)\n\nPlan 0049, E5 (pnpm pipeline pflege)`,
+          gate: discoverGates,
+        });
+      } catch (e) {
+        // die geprüften Anhang-Commits gehen trotzdem ins Bundle (wie beim Entdecken)
+        if (!(e instanceof GateError)) throw e;
+        red.push(`Zustand und Kosten nicht committet: ${e.message}`);
+      }
     // in Actions: Bericht ins Job-Summary, Ampel für den Job `ampel` (Plan 0049, Nachtrag 3, Schritt B)
     const summary = process.env["GITHUB_STEP_SUMMARY"];
-    if (summary) appendFileSync(summary, r.report);
-    actionsOutput("ampel", pflegeAmpel(r.abort));
+    const extra = red.filter((x) => !r.gateErrors.includes(x)).map((x) => `- **rot:** ${x}\n`);
+    if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}`);
+    actionsOutput("ampel", red.length > 0 ? "rot" : pflegeAmpel(r.abort));
+    actionsOutput("angehaengt", String(dryRun ? 0 : r.append.length));
   } finally {
     await browser.close().catch(() => undefined);
   }
+}
+
+/**
+ * Größenbudget vor der Übergabe (Plan 0049, E3): misst in Worktrees, verwirft bei Rot die Commits seit --basis.
+ * Exit 0 auch bei Rot (Ausgabe `budget=rot`, der Job `ampel` wird rot); Exit 1 nur bei Argument- oder Programmfehlern.
+ */
+function katalogBudgetCmd() {
+  const runDir = resolve(need(values.lauf, "--lauf"));
+  const base = need(values.basis ?? process.env["GITHUB_SHA"], "--basis (oder GITHUB_SHA)");
+  const r = katalogBudget({
+    git,
+    root: ROOT,
+    base,
+    runDir,
+    run: (cmd, cmdArgs, cwd) => {
+      const p = spawnSync(cmd, [...cmdArgs], { cwd, env: gateEnv(), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+      const output = `${p.stdout ?? ""}${p.stderr ?? ""}`;
+      if (p.status !== 0) console.error(output);
+      return { ok: p.status === 0, output };
+    },
+    restate: (v) => restateVerworfen(join(ROOT, "data"), v),
+    gate: discoverGates,
+    stateMessage: `data: Pflege ${today()} (Budget rot, Anhänge verworfen)\n\nPlan 0049, E3 (pnpm pipeline katalog-budget)`,
+    log: print,
+  });
+  const md = [
+    `## Budget (katalog-budget): ${r.ergebnis}`,
+    "",
+    `- ${r.grund.replaceAll("\n", " ")}`,
+    ...r.verworfen.map((v) => `- verworfen: ${v.anbieter} ${v.url}`),
+    "",
+  ].join("\n");
+  print(md);
+  const summary = process.env["GITHUB_STEP_SUMMARY"];
+  if (summary) appendFileSync(summary, md);
+  actionsOutput("budget", r.ergebnis === "gruen" ? "gruen" : "rot");
+  actionsOutput("budget_grund", r.grund.replaceAll("\n", " ").slice(0, 300));
 }
 
 /** Stichprobe für Ziel 1 (Plan 0049, Nachtrag 3, Schritt C); die Logik liegt in lib/pflege-stichprobe.ts */
@@ -982,6 +1078,9 @@ switch (command) {
     break;
   case "pflege":
     await pflegeCmd();
+    break;
+  case "katalog-budget":
+    katalogBudgetCmd();
     break;
   case "pflege-stichprobe":
     await pflegeStichprobeCmd();

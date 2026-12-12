@@ -11,12 +11,16 @@ import {
   inRest,
   judgeProof,
   listPages,
+  markVerworfen,
   neighborIds,
   nextState,
   ortsHint,
   pflegeAmpel,
+  pflegeIssue,
   pflegeReport,
+  programmeCommitMessage,
   rejectedUrls,
+  reportOnly,
   simulateNight,
   standOf,
   termineHints,
@@ -497,10 +501,129 @@ describe("pflegeReport (E5)", () => {
   });
 });
 
+describe("pflegeReport live (S2)", () => {
+  it("Überschrift „Angehängt“, Hinweise je Anbieter und je Lauf (G3)", () => {
+    const md = pflegeReport({
+      date: TODAY,
+      modus: "live",
+      modell: "haiku/high",
+      dauerMin: 1,
+      abort: undefined,
+      kosten: "–",
+      hinweise: ["G3: höchstens 20 Seiten je Lauf erreicht, übrige Anbieter im nächsten Lauf"],
+      rows: [{ id: P, fetches: 1, startAbrufe: 1, gesperrt: [], kandidaten: [], hinweise: ["G3: höchstens 3 Seiten"] }],
+    });
+    expect(md).toContain("# Pflege 2026-10-06 (live)");
+    expect(md).toContain("## Angehängt (0)");
+    expect(md).toContain("- G3: höchstens 20 Seiten je Lauf erreicht");
+    expect(md).toContain("- G3: höchstens 3 Seiten");
+  });
+});
+
 describe("pflegeAmpel (Plan 0049, Nachtrag 3)", () => {
   it("rot bei jedem vorzeitigen Ende, auch am Zeitbudget; sonst grün", () => {
     expect(pflegeAmpel(undefined)).toBe("gruen");
     for (const abort of ["zeit", "abgebrochen", "auth", "limit", "aufrufe", "tokens"])
       expect(pflegeAmpel(abort)).toBe("rot");
+  });
+});
+
+describe("reportOnly: nur berichten (E5, N4)", () => {
+  it("Orts-hint immer; Hinweis einer Terminseite nur im Modus bericht (Schritt G), Standard anhängen", () => {
+    expect(reportOnly(withPages([page(URL_A, { hint: "Termine in Fürth weglassen" })]))).toMatch(/Orts-hint/);
+    const hinted = withPages([page(URL_A, { hint: "nur Kurse mit Baby" })]);
+    expect(reportOnly(hinted)).toBeUndefined();
+    expect(reportOnly(hinted, "anhaengen")).toBeUndefined();
+    expect(reportOnly(hinted, "bericht")).toBe("Hinweis an einer Terminseite: Seite von Hand prüfen");
+    expect(reportOnly(withPages([page(URL_A)]), "bericht")).toBeUndefined();
+  });
+});
+
+describe("Commit-Text und Issue „Pflege“ (E3, E5, G4)", () => {
+  const message = programmeCommitMessage({
+    id: P,
+    pages: [
+      {
+        page: page(URL_C, { render: "browser" }),
+        neu: [{ title: "Babymassage @team\nam Freitag", first: "2026-10-09T15:00:00+02:00" }],
+        hinweise: ["Hinweise der Terminseiten gelten hier nicht: „nur mit Baby“"],
+      },
+      { page: page(`${URL_C}.ics`, { kind: "ical" }), neu: [], hinweise: [] },
+    ],
+    ersatz: [{ url: URL_B, hint: "nur Kurse am Vormittag" }, { url: URL_A }],
+  });
+
+  it("Betreff mit Anbieter und Zahl, je Seite URL, Art, neue Angebote, Hinweise; Ersatz mit hint", () => {
+    expect(message.split("\n")).toEqual([
+      `data: Programmseite für ${P} (2)`,
+      "",
+      `Seite: ${URL_C} (html, Browser)`,
+      "Neu: „Babymassage (at)team am Freitag“ ab 09.10.2026",
+      "Hinweis: Hinweise der Terminseiten gelten hier nicht: „nur mit Baby“",
+      `Seite: ${URL_C}.ics (ical)`,
+      `Ersatz für: ${URL_B} (hint: nur Kurse am Vormittag)`,
+      `Ersatz für: ${URL_A}`,
+      "",
+      "Plan 0049, E3 (pnpm pipeline pflege)",
+    ]);
+  });
+
+  it("Issue aus den Commits: nur Pflege-Commits, Links, Weg zurück; ohne Anhang kein Issue", () => {
+    const issue = pflegeIssue(
+      [
+        { sha: "abc", message },
+        { sha: "def", message: "data: Pflege 2026-10-06 (2 Seiten angehängt)\n\nPlan 0049" },
+        { sha: "fff", message: "data: neuer Anbieter x (nuernberg)\n\nName: X" },
+      ],
+      { repoUrl: "https://github.com/o/r", date: TODAY },
+    );
+    expect(issue?.title).toBe("Pflege 2026-10-06: 2 Seiten angehängt");
+    expect(issue?.body).toContain(`- [${P}](https://github.com/o/r/commit/abc): ${URL_C} (html, Browser)`);
+    expect(issue?.body).toContain("  - Neu: „Babymassage (at)team am Freitag“ ab 09.10.2026");
+    expect(issue?.body).toContain("  - Hinweis: Hinweise der Terminseiten gelten hier nicht");
+    expect(issue?.body).toContain(`  - Ersatz für: ${URL_B} (hint: nur Kurse am Vormittag)`);
+    expect(issue?.body).toContain(`- [${P}](https://github.com/o/r/commit/abc): ${URL_C}.ics (ical)`);
+    expect(issue?.body).toMatch(/git revert.*abgelehnt.*"anbieter".*nightly --build-only/s);
+    expect(issue?.body).not.toContain("neuer Anbieter");
+    expect(
+      pflegeIssue([{ sha: "def", message: "data: Pflege 2026-10-06 (0 Seiten angehängt)" }], {
+        repoUrl: "r",
+        date: TODAY,
+      }),
+    ).toBeUndefined();
+    const one = programmeCommitMessage({ id: P, pages: [{ page: page(URL_C), neu: [], hinweise: [] }], ersatz: [] });
+    expect(pflegeIssue([{ sha: "a", message: one }], { repoUrl: "r", date: TODAY })?.title).toBe(
+      "Pflege 2026-10-06: 1 Seite angehängt",
+    );
+  });
+
+  it("Webtext im Issue: Zeilenumbruch und @ auch dann entschärft, wenn der Commit-Text sie trüge", () => {
+    const forged = `data: Programmseite für ${P} (1)\n\nSeite: ${URL_C} (html)\nNeu: „x @boss“ ab 09.10.2026`;
+    const body = pflegeIssue([{ sha: "a", message: forged }], { repoUrl: "r", date: TODAY })?.body ?? "";
+    expect(body).toContain("„x (at)boss“");
+    expect(body).not.toContain("@");
+  });
+});
+
+describe("markVerworfen (katalog-budget, E3)", () => {
+  it("setzt die verworfenen Seiten des Anbieters auf budget oder fehler, andere bleiben", () => {
+    const seite = (url: string, anbieter = P): Seite => ({
+      url,
+      anbieter,
+      geprueft: TODAY,
+      ergebnis: "anhaengen",
+      stand: "s",
+    });
+    const state = { seiten: [seite(URL_C), seite(URL_B), seite(URL_C, "musikschule-beispiel")] };
+    const out = markVerworfen(state, {
+      seiten: [{ anbieter: P, url: `${URL_C}?utm_source=x` }],
+      ergebnis: "budget",
+      grund: "Budget: Daten (site.json) über 250 kB",
+    });
+    expect(out.seiten.map((x) => [x.url, x.anbieter, x.ergebnis, x.grund])).toEqual([
+      [URL_C, P, "budget", "Budget: Daten (site.json) über 250 kB"],
+      [URL_B, P, "anhaengen", undefined],
+      [URL_C, "musikschule-beispiel", "anhaengen", undefined],
+    ]);
   });
 });

@@ -1,17 +1,19 @@
 /**
- * Pflegelauf bekannter Anbieter (Plan 0049, E5), Trockenlauf (S1): je Anbieter die Website erkunden
- * (`lib/site-crawl.ts`), bis zu 5 Kandidaten per Ertragsbeweis prüfen (E2) und das Ergebnis berichten. Der Beweis
- * extrahiert nur die Einheit des Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter
- * `runs/<datum>/pflege/beweis/` (B1) und schreibt nie nach `data/`. Anhängen, G1–G4 und Commit kommen mit S2.
+ * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), bis zu 5
+ * Kandidaten per Ertragsbeweis prüfen (E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
+ * Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
+ * nach `data/raw`. Live (S2) hängt der Lauf die Seiten je Anbieter an `programme` an (G3) und committet sie über
+ * `live.commit` (G1, G2, G4); Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
  * Die reine Logik steht in `lib/pflege.ts`.
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
 import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
-import { type BrakeKind, type Brakes, brakeHit, costJsonl, summarizeCosts } from "../lib/cost.ts";
-import type { DiscoverState, PflegeErgebnis, Seite } from "../lib/discover-state.ts";
+import { appendProgramme } from "../lib/catalog-yaml.ts";
+import { appendCsvRow, type BrakeKind, type Brakes, brakeHit, costJsonl, summarizeCosts } from "../lib/cost.ts";
+import { DiscoverState, type PflegeErgebnis, type Seite } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import {
@@ -22,21 +24,27 @@ import {
   inRest,
   judgeProof,
   listPages,
+  MAX_APPEND_PER_PROVIDER,
+  MAX_APPEND_PER_RUN,
+  markVerworfen,
   neighborIds,
   nextState,
-  ortsHint,
   type PflegeLauf,
   pflegeReport,
+  programmeCommitMessage,
   type ReportCandidate,
   type ReportRow,
   rejectedUrls,
+  reportOnly,
   seiteKey,
   simulateNight,
   standOf,
+  TERMINE_HINTS,
+  type TermineHintsModus,
   termineHints,
   withCandidate,
 } from "../lib/pflege.ts";
-import type { ProviderRaw } from "../lib/raw.ts";
+import { isV2, type ProviderRaw, type UnitState } from "../lib/raw.ts";
 import { isRelevant } from "../lib/relevance.ts";
 import { type PageTask, pageTask } from "../lib/select.ts";
 import {
@@ -56,8 +64,10 @@ import {
 import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
 import { unitIdOf } from "../lib/units.ts";
 import { canonicalUrl } from "../lib/url.ts";
+import { GateError } from "./discover-git.ts";
 import { proofInput } from "./fetch-inputs.ts";
-import { readRaw } from "./files.ts";
+import { readRaw, writeJson } from "./files.ts";
+import type { AngehaengtFile, Verworfen } from "./katalog-budget.ts";
 import { refreshProvider } from "./refresh.ts";
 
 interface PflegeDeps {
@@ -96,10 +106,23 @@ export interface PflegeOptions {
   signal: AbortSignal;
   log: (line: string) => void;
   modell: string;
+  /**
+   * Live (S2): Katalog `data/providers.yaml`, Verzeichnis `data/` für Zustand und `kosten.csv`, Netz bzw. Region für
+   * `kosten.csv` und der Commit je Anbieter (`commitProgrammePages`: G2, G1, G4; G1 rot wirft `GateError`).
+   * Ohne: Trockenlauf, nichts außerhalb von `runDir`.
+   */
+  live?: {
+    catalogFile: string;
+    dataDir: string;
+    netz: string;
+    commit: (c: { id: string; urls: string[]; message: string }) => void;
+  };
+  /** N4 (Nachtrag 3), Standard `TERMINE_HINTS` */
+  termineHints?: TermineHintsModus;
   deps: PflegeDeps;
 }
 
-/** Seite, die ein Live-Lauf anhängen würde (S2: `appendProgramme`) */
+/** Seite, die der Lauf anhängt (live) bzw. anhängen würde (Trockenlauf) */
 interface WouldAppend {
   anbieter: string;
   page: Anbieter["programme"][number];
@@ -111,7 +134,10 @@ export interface PflegeRun {
   /** nächster Zustand je Region (Trockenlauf: nur nach `runDir`) */
   states: Partial<Record<RegionId, DiscoverState>>;
   calls: CallRecord[];
+  /** live: angehängt und committet; Trockenlauf: würde angehängt */
   append: WouldAppend[];
+  /** G1 rot je Anbieter (live): Anhang zurückgenommen, der Lauf ging weiter */
+  gateErrors: string[];
   abort?: "auth" | "limit" | "zeit" | "abgebrochen" | BrakeKind;
   report: string;
 }
@@ -120,7 +146,7 @@ type Stop = NonNullable<PflegeRun["abort"]>;
 
 /**
  * Argumente von `pipeline pflege` (E5, E6, M3): nur mit robots.txt (`--abruf neu`, ADR 0033, Punkt 1), `--katalog` nur
- * im Trockenlauf; bis S2 gibt es nur den Trockenlauf. Fehlertext oder undefined.
+ * im Trockenlauf. Fehlertext oder undefined.
  */
 export function pflegeArgsError(a: {
   dryRun: boolean;
@@ -129,14 +155,13 @@ export function pflegeArgsError(a: {
 }): string | undefined {
   if (a.abruf !== "neu") return "pflege ruft nur mit robots.txt ab (--abruf neu, ADR 0033, Punkt 1)";
   if (a.katalog !== undefined && !a.dryRun) return "--katalog nur mit --dry-run (E6)";
-  if (!a.dryRun) return "pflege ohne --dry-run kommt mit Plan 0049, S2 (Anhängen); bis dahin nur --dry-run";
   return undefined;
 }
 
 /**
- * Pflegelauf (E5) über `participants` in der Reihenfolge `careOrder`, bis Zeitbudget, Bremse oder ein Abbruch des
- * Modells greift; ein angefangener Anbieter zählt dann nicht als gepflegt. Schreibt Bericht, Zustand je Region und
- * `kosten.jsonl` nach `runDir`.
+ * Pflegelauf (E5) über `participants` in der Reihenfolge `careOrder`, bis Zeitbudget, Bremse, ein Abbruch des
+ * Modells oder G3 greift; ein angefangener Anbieter zählt bei einem Abbruch nicht als gepflegt. Schreibt Bericht,
+ * Zustand je Region und `kosten.jsonl` nach `runDir`, live den Zustand nach `data/discover/`.
  */
 export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const clock = o.clock ?? Date.now;
@@ -144,6 +169,8 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const comparison = comparisonRaws(o.raws, o.catalog, o.today);
   const rejected = rejectedUrls(Object.values(o.states).filter((s) => s !== undefined));
   const umbrellas = umbrellaHosts(o.catalog);
+  // live nachgeführt: eine angehängte Seite gilt bei späteren Anbietern als bekannt
+  let catalog: readonly Provider[] = o.catalog;
   const byId = new Map(o.catalog.map((p) => [p.id, p] as const));
   const durable = new Map(
     o.participants.flatMap((id) => {
@@ -159,10 +186,13 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const calls: CallRecord[] = [];
   const rows: ReportRow[] = [];
   const append: WouldAppend[] = [];
+  const angehaengt: AngehaengtFile = [];
+  const gateErrors: string[] = [];
   const checked: Seite[] = [];
   const cared: string[] = [];
   const seen = new Map<string, Set<string>>();
   const pagesOf = new Map<string, PflegeLauf["anbieter"][number]["seiten"]>();
+  const runNotes: string[] = [];
   let abort: Stop | undefined;
   const stopNow = (): Stop | undefined => {
     if (o.signal.aborted) return "abgebrochen";
@@ -173,6 +203,11 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   for (const id of order) {
     abort ??= stopNow();
     if (abort) break;
+    // G3 je Lauf (E3): die übrigen Anbieter gelten nicht als gepflegt und stehen im nächsten Lauf vorn
+    if (append.length >= MAX_APPEND_PER_RUN) {
+      runNotes.push(`G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf erreicht, übrige Anbieter im nächsten Lauf`);
+      break;
+    }
     const provider = byId.get(id);
     if (provider?.role !== "anbieter") continue;
     const region = o.states[provider.region];
@@ -187,7 +222,7 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       resting.add(url);
       return true;
     };
-    const scope = crawlScope(provider, o.catalog, umbrellas);
+    const scope = crawlScope(provider, catalog, umbrellas);
     let crawl: CrawlResult;
     try {
       crawl = await exploreSite(scope, o.deps.crawlFetch(scope), PFLEGE_CRAWL);
@@ -217,14 +252,16 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         grund: verdicts[i]?.grund ?? "",
       })),
     );
+    const nurBericht = reportOnly(provider, o.termineHints ?? TERMINE_HINTS);
+    const ersatzFuer = (durable.get(id) ?? []).map((u) => u.replace(/^seite:/, ""));
     const row: ReportRow = {
       id,
       fetches: crawl.fetches,
       startAbrufe: crawl.startFetches,
       gesperrt: crawl.gesperrt,
       kandidaten: [],
-      ...(isDurable ? { ersatzFuer: (durable.get(id) ?? []).map((u) => u.replace(/^seite:/, "")) } : {}),
-      ...(ortsHint(provider) ? { nurBericht: "Orts-hint an einer Terminseite: Ort von Hand prüfen" } : {}),
+      ...(isDurable ? { ersatzFuer } : {}),
+      ...(nurBericht ? { nurBericht } : {}),
     };
     const kandidaten: ReportCandidate[] = [...resting].map((url) => {
       const r = crawl.pages.find((p) => p.result.ok && p.result.finalUrl === url)?.result;
@@ -240,11 +277,34 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       };
     });
     const beilagen = beilagenOf(o, provider);
+    // G3 je Anbieter und Rest je Lauf
+    const cap = Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length);
+    const notes: string[] = [];
+    // Eintrag und Vergleichsstand mit den Anhängen dieses Laufs: eine zweite Fassung ist dann deckungsgleich
+    let current: Anbieter = provider;
+    let comp = comparison;
+    const mine: Array<{ proof: Proof; cand: ReportCandidate; seite: Seite }> = [];
     let n = 0;
-    for (const cand of candidates) {
+    for (const [ci, cand] of candidates.entries()) {
       abort ??= stopNow();
       if (abort) break;
-      const proof = await prove(o, { provider, cand, crawl, comparison, beilagen, n: n++ }).catch(
+      if (!nurBericht && mine.length >= cap) {
+        notes.push(
+          cap < MAX_APPEND_PER_PROVIDER
+            ? `G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf, ${candidates.length - ci} Kandidaten im nächsten Lauf`
+            : `G3: höchstens ${MAX_APPEND_PER_PROVIDER} Seiten je Anbieter, ${candidates.length - ci} Kandidaten im nächsten Lauf`,
+        );
+        break;
+      }
+      const proof = await prove(o, {
+        provider: current,
+        catalog: catalog.map((p) => (p.id === id ? current : p)),
+        cand,
+        crawl,
+        comparison: comp,
+        beilagen,
+        n: n++,
+      }).catch(
         (e: unknown): Proof => ({
           page: { url: canonicalUrl(cand.url) ?? cand.url, kind: cand.kind, use: "termine" },
           ergebnis: "fehler",
@@ -260,15 +320,16 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
         break;
       }
       const url = proof.page.url;
-      checked.push({
+      const seite: Seite = {
         url,
         anbieter: id,
         geprueft: o.today,
         ergebnis: proof.ergebnis,
         ...(proof.grund ? { grund: proof.grund.slice(0, 300) } : {}),
         stand,
-      });
-      kandidaten.push({
+      };
+      checked.push(seite);
+      const reported: ReportCandidate = {
         url,
         kind: cand.kind,
         browser: cand.browser,
@@ -280,12 +341,58 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
           first: x.sessions.find((s) => berlinIsoDate(s.start) >= o.today)?.start ?? x.sessions[0]?.start ?? "",
         })),
         hinweise: proof.hinweise,
-      });
-      if (proof.ergebnis === "anhaengen" && !row.nurBericht)
-        append.push({ anbieter: id, page: proof.page, neu: proof.neu });
+      };
+      kandidaten.push(reported);
+      if (proof.ergebnis === "anhaengen" && !nurBericht && proof.unit) {
+        mine.push({ proof, cand: reported, seite });
+        current = withCandidate(current, proof.page);
+        comp = { ...comp, [id]: withUnit(comp[id], unitIdOf(proof.page), proof.unit) };
+      }
       o.log(`  ${id}: ${proof.ergebnis} ${url}${proof.grund ? ` (${proof.grund})` : ""}`);
     }
-    rows.push({ ...row, kandidaten });
+    if (o.live && mine.length > 0 && !abort) {
+      const ersatz = ersatzFuer.map((url) => {
+        const hint = provider.programme.find((g) => unitIdOf(g) === `seite:${url}`)?.hint;
+        return { url, ...(hint ? { hint } : {}) };
+      });
+      const message = programmeCommitMessage({
+        id,
+        pages: mine.map(({ proof, cand }) => ({ page: proof.page, neu: cand.neu, hinweise: cand.hinweise })),
+        ersatz,
+      });
+      const urls = mine.map(({ proof }) => proof.page.url);
+      const text = readFileSync(o.live.catalogFile, "utf8");
+      writeFileSync(
+        o.live.catalogFile,
+        appendProgramme(
+          text,
+          id,
+          mine.map(({ proof }) => proof.page),
+        ),
+      );
+      try {
+        o.live.commit({ id, urls, message });
+        catalog = catalog.map((p) => (p.id === id ? current : p));
+      } catch (e) {
+        if (!(e instanceof GateError)) throw e;
+        // zurückgenommen (commitProgrammePages): im nächsten Lauf wieder, nicht 8 Wochen Ruhe
+        gateErrors.push(`${id}: ${e.message}`);
+        for (const m of mine) {
+          m.seite.ergebnis = "fehler";
+          m.seite.grund = e.message.slice(0, 300);
+          Object.assign(m.cand, { ergebnis: "fehler", grund: e.message });
+        }
+        mine.length = 0;
+      }
+    }
+    // abgebrochen: live nichts committet, also auch nichts angehängt; der Trockenlauf nennt die Beweise trotzdem
+    if (o.live && abort) mine.length = 0;
+    for (const { proof } of mine) {
+      append.push({ anbieter: id, page: proof.page, neu: proof.neu });
+      if (o.live && proof.beweis)
+        angehaengt.push({ anbieter: id, url: proof.page.url, einheit: unitIdOf(proof.page), beweis: proof.beweis });
+    }
+    rows.push({ ...row, kandidaten, ...(notes.length > 0 ? { hinweise: notes } : {}) });
     if (abort) break;
     cared.push(id);
     seen.set(id, new Set([...candidates.map((c) => c.url), ...resting]));
@@ -310,18 +417,41 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   const dauerMin = Math.round((clock() - started) / 60_000);
   const report = pflegeReport({
     date: o.today,
-    modus: "trocken",
+    modus: o.live ? "live" : "trocken",
     modell: o.modell,
     dauerMin,
     abort,
     kosten: `${costs.total.calls} Aufrufe, ${costs.total.costUsd.toFixed(2)} $ (Schätzung zum API-Gegenwert)`,
     rows,
+    hinweise: [...runNotes, ...gateErrors.map((e) => `**rot:** ${e}`)],
   });
   mkdirSync(o.runDir, { recursive: true });
   writeFileSync(join(o.runDir, "report.md"), report);
   writeFileSync(join(o.runDir, "kosten.jsonl"), costJsonl(calls, { run: "pflege", date: o.today }));
-  for (const [regionId, s] of Object.entries(states))
-    writeFileSync(join(o.runDir, `${regionId}.json`), `${JSON.stringify(s, null, 2)}\n`);
+  if (o.live) {
+    // Zustand live in der Datei der Region (E4), Zeitreihe in kosten.csv; committet von `cli.ts` (commitRunState)
+    for (const [regionId, s] of Object.entries(states))
+      writeJson(join(o.live.dataDir, "discover", `${regionId}.json`), s);
+    const csvFile = join(o.live.dataDir, "kosten.csv");
+    writeFileSync(
+      csvFile,
+      appendCsvRow(existsSync(csvFile) ? readFileSync(csvFile, "utf8") : undefined, {
+        date: o.today,
+        run: "pflege",
+        region: o.live.netz,
+        calls: costs.total.calls,
+        tokensIn: costs.total.tokensIn,
+        tokensOut: costs.total.tokensOut,
+        usd: costs.total.costUsd,
+        abort: abort ?? "",
+        newProviders: 0,
+        changedProviders: new Set(append.map((a) => a.anbieter)).size,
+      }),
+    );
+    writeFileSync(join(o.runDir, "angehaengt.json"), `${JSON.stringify(angehaengt, null, 2)}\n`);
+  } else
+    for (const [regionId, s] of Object.entries(states))
+      writeFileSync(join(o.runDir, `${regionId}.json`), `${JSON.stringify(s, null, 2)}\n`);
   // dieselbe Form, die `pflege-ziel1` mit `AnhaengenFile` liest (Arch-Review A–C, Minor 1)
   writeFileSync(join(o.runDir, "anhaengen.json"), `${JSON.stringify(append satisfies AnhaengenFile, null, 2)}\n`);
   const lauf: PflegeLauf = {
@@ -345,7 +475,26 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
     })),
   };
   writeFileSync(join(o.runDir, "lauf.json"), `${JSON.stringify(lauf, null, 2)}\n`);
-  return { rows, states, calls, append, report, ...(abort ? { abort } : {}) };
+  return { rows, states, calls, append, gateErrors, report, ...(abort ? { abort } : {}) };
+}
+
+/**
+ * Nach rotem `katalog-budget` (E3): die verworfenen Seiten in den Zuständen unter `<dataDir>/discover` vermerken,
+ * `budget` mit 8 Wochen Ruhe, sonst `fehler`. Danach legt `katalogBudget` den Zustands-Commit neu an.
+ */
+export function restateVerworfen(dataDir: string, v: Verworfen): void {
+  for (const region of REGION_IDS) {
+    const file = join(dataDir, "discover", `${region}.json`);
+    if (!existsSync(file)) continue;
+    const state = DiscoverState.parse(JSON.parse(readFileSync(file, "utf8")));
+    writeJson(file, markVerworfen(state, v));
+  }
+}
+
+/** Vergleichsstand des Anbieters mit der Einheit einer im Lauf angehängten Seite */
+function withUnit(raw: ProviderRaw | undefined, unitId: string, unit: UnitState): ProviderRaw {
+  const units = raw && isV2(raw) ? raw.units : {};
+  return { version: 2, units: { ...units, [unitId]: unit } };
 }
 
 /** Beilagen (`use: verfuegbarkeit`) eines Anbieters: einmal je Anbieter abgerufen, von allen Kandidaten geteilt (M5) */
@@ -371,6 +520,10 @@ interface Proof {
   hinweise: string[];
   calls: CallRecord[];
   abort?: Stop;
+  /** Zustand der Einheit bei `anhaengen` (Vergleich für weitere Kandidaten im Lauf) */
+  unit?: UnitState;
+  /** Rohdatei des Beweises relativ zu `runDir` (`angehaengt.json`, katalog-budget) */
+  beweis?: string;
 }
 
 /**
@@ -382,6 +535,8 @@ async function prove(
   o: PflegeOptions,
   c: {
     provider: Anbieter;
+    /** Katalog mit `provider` samt den Anhängen des Laufs */
+    catalog: readonly Provider[];
     cand: Candidate;
     crawl: CrawlResult;
     comparison: Readonly<Record<string, ProviderRaw>>;
@@ -469,10 +624,10 @@ async function prove(
       calls: r.calls,
       hinweise,
     });
-  const neighbors = neighborIds(provider, o.catalog);
+  const neighbors = neighborIds(provider, c.catalog);
   const sim = simulateNight({
     comparison: c.comparison,
-    catalog: o.catalog,
+    catalog: c.catalog,
     entry,
     unitId,
     unit: state,
@@ -492,5 +647,11 @@ async function prove(
   const hints = v.ergebnis === "anhaengen" ? termineHints(provider) : [];
   if (hints.length > 0)
     hinweise.push(`Hinweise der Terminseiten gelten hier nicht: ${hints.map((h) => `„${h}“`).join(" / ")}`);
-  return done(v.ergebnis, v.grund, { calls: r.calls, hinweise, neu: v.neu });
+  return done(v.ergebnis, v.grund, {
+    calls: r.calls,
+    hinweise,
+    neu: v.neu,
+    unit: state,
+    beweis: relative(o.runDir, join(dir, `${provider.id}.json`)),
+  });
 }

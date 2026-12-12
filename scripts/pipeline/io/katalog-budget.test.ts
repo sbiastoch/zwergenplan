@@ -1,0 +1,194 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
+import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
+import type { ProviderRawV2, UnitState } from "../lib/raw.ts";
+import { type BudgetRunner, katalogBudget } from "./katalog-budget.ts";
+import { restateVerworfen } from "./pflege.ts";
+
+const P = "familientreff-beispiel";
+const OLD = "https://example.org/familientreff/programm";
+const NEW = "https://example.org/familientreff/neu";
+const NOW = "2026-10-06T03:00:00+02:00";
+
+const cleanup: Array<() => void> = [];
+afterEach(() => {
+  for (const f of cleanup.splice(0)) f();
+});
+
+const write = (dir: string, path: string, text: string) => {
+  mkdirSync(join(dir, path, ".."), { recursive: true });
+  writeFileSync(join(dir, path), text);
+};
+const unit = (title: string): UnitState => ({
+  events: [],
+  inputHash: title,
+  model: "haiku",
+  status: "keine-termine",
+  checkedAt: NOW,
+  changedAt: NOW,
+});
+const rawOf = (units: Record<string, UnitState>): ProviderRawV2 => ({ version: 2, units });
+const json = (v: unknown) => `${JSON.stringify(v, null, 1)}\n`;
+const seite = (ergebnis: "anhaengen" | "deckungsgleich") => ({
+  url: NEW,
+  anbieter: P,
+  geprueft: "2026-10-06",
+  ergebnis,
+  stand: "s",
+});
+
+/**
+ * Lauf wie in Actions: Commit `start` (= GITHUB_SHA), ein Anhang-Commit, ein Zustands-Commit; Laufverzeichnis mit
+ * `angehaengt.json` und dem Beweis. `rot` legt eine Markierung in den Stand vor dem Lauf.
+ */
+function setup(o: { rot?: boolean } = {}) {
+  const repo: TempRepo = tempRepo("zp-katalog-budget-");
+  const runDir = mkdtempSync(join(tmpdir(), "zp-katalog-budget-run-"));
+  cleanup.push(repo.remove, () => rmSync(runDir, { recursive: true, force: true }));
+  write(repo.dir, "data/providers.yaml", `- id: ${P}\n  programme:\n    - url: ${OLD}\n`);
+  write(repo.dir, "data/raw/familientreff-beispiel.json", json(rawOf({ [`seite:${OLD}`]: unit("alt") })));
+  write(repo.dir, "data/discover/nuernberg.json", json(emptyState("nuernberg")));
+  write(repo.dir, "data/kosten.csv", "kopf\n");
+  // node_modules verlinkt der Befehl in jeden Worktree
+  mkdirSync(join(repo.dir, "node_modules"));
+  write(repo.dir, ".gitignore", "node_modules\n");
+  if (o.rot) write(repo.dir, "data/budget-rot", "x\n");
+  repo.git("add", "-A");
+  repo.git("commit", "-qm", "start");
+  const base = repo.git("rev-parse", "HEAD").trim();
+  write(repo.dir, "data/providers.yaml", `- id: ${P}\n  programme:\n    - url: ${OLD}\n    - url: ${NEW}\n`);
+  repo.git("commit", "-qam", `data: Programmseite für ${P} (1)`);
+  const state: DiscoverState = {
+    ...emptyState("nuernberg"),
+    seiten: [seite("anhaengen")],
+    gepflegt: [{ anbieter: P, datum: "2026-10-06" }],
+  };
+  write(repo.dir, "data/discover/nuernberg.json", json(state));
+  write(repo.dir, "data/kosten.csv", "kopf\nzeile\n");
+  repo.git("commit", "-qam", "data: Pflege 2026-10-06 (1 Seite angehängt)\n\nPlan 0049, E5");
+  write(runDir, `beweis/${P}/0/${P}.json`, json(rawOf({ [`seite:${NEW}`]: unit("neu") })));
+  write(
+    runDir,
+    "angehaengt.json",
+    JSON.stringify([{ anbieter: P, url: NEW, einheit: `seite:${NEW}`, beweis: `beweis/${P}/0/${P}.json` }]),
+  );
+  return { repo, runDir, base, git: (args: string[]) => repo.git(...args).trim() };
+}
+
+/**
+ * Fake-Runner: merkt sich die Schritte mit Verzeichnis. `size` ist rot, wenn die Rohdatei die Einheit `grossUnit`
+ * enthält oder die Markierung `data/budget-rot` liegt; `failStep` macht einen anderen Schritt rot.
+ */
+function runner(o: { grossUnit?: string; failStep?: string } = {}) {
+  const steps: Array<{ args: string; cwd: string }> = [];
+  const run: BudgetRunner = (_cmd, args, cwd) => {
+    steps.push({ args: args.join(" "), cwd });
+    if (args.join(" ") === o.failStep) return { ok: false, output: "Transit-Gate rot\n" };
+    if (args[0] !== "size") return { ok: true, output: "" };
+    const raw = readFileSync(join(cwd, "data/raw/familientreff-beispiel.json"), "utf8");
+    if (existsSync(join(cwd, "data/budget-rot"))) return { ok: false, output: "Daten (site.json): 260 kB > 250 kB\n" };
+    if (o.grossUnit && raw.includes(o.grossUnit)) return { ok: false, output: "Daten (site.json): 251 kB > 250 kB\n" };
+    return { ok: true, output: "" };
+  };
+  return { run, steps };
+}
+
+const budget = (s: ReturnType<typeof setup>, run: BudgetRunner, gate: () => void = () => {}) =>
+  katalogBudget({
+    git: s.git,
+    root: s.repo.dir,
+    base: s.base,
+    runDir: s.runDir,
+    run,
+    restate: (v) => restateVerworfen(join(s.repo.dir, "data"), v),
+    gate,
+    stateMessage: "data: Pflege (Zustand)",
+  });
+const subjects = (s: ReturnType<typeof setup>) => s.git(["log", "--format=%s"]).split("\n");
+const stateOf = (s: ReturnType<typeof setup>): DiscoverState =>
+  JSON.parse(readFileSync(join(s.repo.dir, "data/discover/nuernberg.json"), "utf8"));
+
+describe("katalogBudget (Plan 0049, E3)", () => {
+  it("grün: misst in eigenen Worktrees, data/ des Arbeitsbaums bleibt unberührt, Commits bleiben", () => {
+    const s = setup();
+    const { run, steps } = runner();
+    const rawBefore = readFileSync(join(s.repo.dir, "data/raw/familientreff-beispiel.json"), "utf8");
+    expect(budget(s, run)).toEqual({ ergebnis: "gruen", grund: "Budget mit den Anhängen grün", verworfen: [] });
+    expect(steps.map((x) => x.args)).toEqual([
+      "data:build",
+      "exec vite build",
+      "size",
+      "pipeline nightly --build-only",
+      "data:build",
+      "exec vite build",
+      "size",
+    ]);
+    expect(steps.every((x) => !x.cwd.startsWith(s.repo.dir))).toBe(true);
+    expect(readFileSync(join(s.repo.dir, "data/raw/familientreff-beispiel.json"), "utf8")).toBe(rawBefore);
+    expect(s.git(["status", "--porcelain"])).toBe("");
+    expect(s.git(["worktree", "list"]).split("\n")).toHaveLength(1);
+    expect(subjects(s)[0]).toBe("data: Pflege 2026-10-06 (1 Seite angehängt)");
+  });
+
+  it("erst die Einheit der angehängten Seite reißt das Budget: Anhang verworfen, nur der Zustands-Commit bleibt", () => {
+    const s = setup();
+    const { run } = runner({ grossUnit: `seite:${NEW}` });
+    const r = budget(s, run);
+    expect(r).toMatchObject({ ergebnis: "budget", verworfen: [{ anbieter: P, url: NEW }] });
+    expect(r.grund).toMatch(/^Budget: Daten \(site\.json\)/);
+    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (1 Seite angehängt)", "start"]);
+    expect(s.git(["show", "--name-only", "--format=", "HEAD"]).split("\n").sort()).toEqual([
+      "data/discover/nuernberg.json",
+      "data/kosten.csv",
+    ]);
+    expect(readFileSync(join(s.repo.dir, "data/providers.yaml"), "utf8")).not.toContain(NEW);
+    expect(readFileSync(join(s.repo.dir, "data/kosten.csv"), "utf8")).toBe("kopf\nzeile\n");
+    expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "budget", grund: r.grund }]);
+    expect(stateOf(s).gepflegt).toEqual([{ anbieter: P, datum: "2026-10-06" }]);
+    const verworfen = JSON.parse(readFileSync(join(s.runDir, "budget-verworfen.json"), "utf8"));
+    expect(verworfen).toEqual({ ergebnis: "budget", grund: r.grund, seiten: [{ anbieter: P, url: NEW }] });
+    expect(s.git(["status", "--porcelain"])).toBe("");
+  });
+
+  it("Stand vor dem Lauf rot: nichts angehängt, Seiten fehler für den nächsten Lauf, kein zweiter Build", () => {
+    const s = setup({ rot: true });
+    const { run, steps } = runner();
+    const r = budget(s, run);
+    expect(r.ergebnis).toBe("vorher-rot");
+    expect(r.grund).toMatch(/^Budget vor dem Lauf rot \(size\)/);
+    expect(steps.map((x) => x.args)).not.toContain("pipeline nightly --build-only");
+    expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (1 Seite angehängt)", "start"]);
+    expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "fehler" }]);
+  });
+
+  it("Build-Fehler ohne Größenbezug: fehler, nicht budget; verworfen", () => {
+    const s = setup();
+    const { run } = runner({ failStep: "pipeline nightly --build-only" });
+    const r = budget(s, run);
+    expect(r.ergebnis).toBe("fehler");
+    expect(r.grund).toMatch(/^Build mit den Anhängen rot \(pipeline nightly --build-only\): Transit-Gate rot/);
+    expect(stateOf(s).seiten).toMatchObject([{ url: NEW, ergebnis: "fehler" }]);
+    expect(subjects(s)[1]).toBe("start");
+  });
+
+  it("ohne Commits seit dem Stand vor dem Lauf: nichts zu messen", () => {
+    const s = setup();
+    const { run, steps } = runner();
+    expect(katalogBudget({ ...budgetArgs(s, run), base: s.git(["rev-parse", "HEAD"]) }).ergebnis).toBe("gruen");
+    expect(steps).toEqual([]);
+  });
+});
+
+const budgetArgs = (s: ReturnType<typeof setup>, run: BudgetRunner) => ({
+  git: s.git,
+  root: s.repo.dir,
+  base: s.base,
+  runDir: s.runDir,
+  run,
+  restate: () => {},
+  gate: () => {},
+  stateMessage: "x",
+});
