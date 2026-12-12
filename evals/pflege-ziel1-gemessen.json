@@ -174,6 +174,56 @@
       "erkennbar": true,
       "wiedergefunden": true,
       "wiedergefundenMitB": true
+    },
+    {
+      "anbieter": "brk-familienzentrum",
+      "url": "https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html",
+      "lauf": "48978627325",
+      "seed": 52,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": true,
+      "wiedergefundenMitB": true
+    },
+    {
+      "anbieter": "famalie-fuerth-familienzentrum",
+      "url": "https://www.bindungsorientierte-familienbegleitung.de/krabbelgruppe-gruene-zukunft",
+      "lauf": "48978627325",
+      "seed": 52,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": false,
+      "wiedergefundenMitB": false
+    },
+    {
+      "anbieter": "mutherstudio",
+      "url": "https://mutherstudio.com/waldspielracker",
+      "lauf": "48978627325",
+      "seed": 52,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": false,
+      "wiedergefundenMitB": false
+    },
+    {
+      "anbieter": "schwimmschule-ohana-nuernberg",
+      "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
+      "lauf": "48978627325",
+      "seed": 52,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": true,
+      "wiedergefundenMitB": true
+    },
+    {
+      "anbieter": "zoff-harmonie",
+      "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote",
+      "lauf": "48978627325",
+      "seed": 52,
+      "neu": true,
+      "erkennbar": true,
+      "wiedergefunden": true,
+      "wiedergefundenMitB": true
     }
   ],
   "abgestimmt": [
