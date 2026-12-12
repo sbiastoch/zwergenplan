@@ -11,13 +11,14 @@ interface Step {
   id?: string;
   uses?: string;
   if?: string;
+  "timeout-minutes"?: number;
   run?: string;
   with?: Record<string, string>;
   env?: Record<string, string>;
 }
 interface Workflow {
   on: {
-    schedule?: unknown;
+    schedule?: Array<{ cron: string }>;
     workflow_dispatch: { inputs: Record<string, { default: string | boolean; type?: string; options?: string[] }> };
   };
   permissions?: Record<string, string>;
@@ -28,6 +29,7 @@ interface Workflow {
     {
       name?: string;
       "timeout-minutes": unknown;
+      if?: string;
       permissions?: Record<string, string>;
       outputs?: Record<string, string>;
       steps: Step[];
@@ -37,7 +39,7 @@ interface Workflow {
 const readWorkflow = (file: string): Workflow =>
   parse(readFileSync(new URL(`../../.github/workflows/${file}`, import.meta.url), "utf8"));
 
-/** `.github/workflows/discover.yml` (Plan 0050, E1, E5, E6, E8; Plan 0049, Nachtrag 3, Schritt B) */
+/** `.github/workflows/discover.yml` (Plan 0050, E1, E5, E6, E8; Plan 0049, E3, E5, Nachtrag 3) */
 const workflow = readWorkflow("discover.yml");
 const entdecken = workflow.jobs["entdecken"];
 const steps = entdecken?.steps ?? [];
@@ -66,13 +68,16 @@ const runModus = (env: Record<string, string>) => {
       INPUT_EFFORT: "",
       INPUT_REGION: "",
       REF: "refs/heads/main",
+      SCHEDULE: "",
+      VAR_PFLEGE_MODUS: "",
       BUDGET_ENTDECKEN: modus?.env?.["BUDGET_ENTDECKEN"] ?? "",
       BUDGET_PFLEGE: modus?.env?.["BUDGET_PFLEGE"] ?? "",
       INPUT_MAX_CALLS: String(workflow.on.workflow_dispatch.inputs["max_calls"]?.default ?? ""),
       INPUT_MAX_TOKENS: String(workflow.on.workflow_dispatch.inputs["max_tokens"]?.default ?? ""),
       INPUT_MAX_NEW: String(workflow.on.workflow_dispatch.inputs["max_new"]?.default ?? ""),
-      // Mittag: Die Tests kippen nicht mit der Uhrzeit des Testlaufs
+      // Montagmittag: Die Tests kippen nicht mit Uhrzeit und Wochentag des Testlaufs
       JETZT_UTC: "12:00",
+      WOCHENTAG_UTC: "1",
       ...env,
     },
     encoding: "utf8",
@@ -86,8 +91,8 @@ const outputOf = (env: Record<string, string>, name: string) =>
     ?.slice(name.length + 1);
 
 describe("discover.yml (Plan 0050, S1)", () => {
-  it("kein Wochen-Cron mehr: bis S6 nur per workflow_dispatch (E1)", () => {
-    expect(workflow.on.schedule).toBeUndefined();
+  it("kein Cron fürs Entdecken: der einzige Zeitplan ist die Pflege (bis Plan 0050, S6)", () => {
+    expect(workflow.on.schedule).toEqual([{ cron: "30 4 * * 3" }]);
   });
 
   it("timeout-minutes aus dem Job modus, höchstens 330 (GitHub erlaubt 6 Stunden, E8)", () => {
@@ -162,7 +167,7 @@ describe("discover.yml: Eval per workflow_dispatch (Plan 0050, S2)", () => {
   });
 });
 
-describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Schritt B)", () => {
+describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () => {
   const inputs = workflow.on.workflow_dispatch.inputs;
   const pflege = steps.find((s) => s.name === "Pflege");
   const pflegeAt = (jetzt: string) => runModus({ INPUT_LAUF: "pflege", JETZT_UTC: jetzt }).status;
@@ -188,7 +193,11 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
   it("Ablehnungen, je Fall einzeln", () => {
     const p = (env: Record<string, string>) => runModus({ INPUT_LAUF: "pflege", ...env }).status;
     expect(p({})).toBe(0);
-    expect(p({ INPUT_MODUS: "live" })).toBe(1);
+    // live seit S2, wie jeder Lauf live nur auf main; die Stichprobe misst nur trocken (Katalogkopie)
+    expect(p({ INPUT_MODUS: "live" })).toBe(0);
+    expect(p({ INPUT_MODUS: "live", REF: "refs/heads/plan-0049" })).toBe(1);
+    expect(p({ INPUT_MODUS: "live", INPUT_STICHPROBE: "49" })).toBe(1);
+    expect(p({ INPUT_MODUS: "live", INPUT_ONLY: "familientreff-beispiel" })).toBe(0);
     expect(p({ INPUT_EVAL: "true" })).toBe(1);
     expect(p({ INPUT_MODEL: "sonnet" })).toBe(1);
     expect(p({ INPUT_EFFORT: "xhigh" })).toBe(1);
@@ -208,7 +217,9 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
     expect(runModus({ INPUT_ONLY: "a" }).status).toBe(1);
     expect(runModus({ INPUT_STICHPROBE: "49" }).status).toBe(1);
     expect(runModus({ INPUT_LAUF: "nacht" }).status).toBe(1);
-    expect(runModus({ INPUT_LAUF: "pflege", INPUT_MODUS: "live" }).stdout).toContain("::error::");
+    expect(runModus({ INPUT_LAUF: "pflege", INPUT_STICHPROBE: "1", INPUT_MODUS: "live" }).stdout).toContain(
+      "::error::",
+    );
   });
 
   it("Pflege schneidet das Fenster des Nachtlaufs nicht: Start + 210 + 20 Min. (Review, Minor 7)", () => {
@@ -240,9 +251,13 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
     expect(pflege?.env?.["CLAUDE_CODE_OAUTH_TOKEN"]).toBe("${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}");
   });
 
-  it("Pflege ruft --dry-run --netz vgn auf, --only/--katalog nur wenn gesetzt, nie --abruf", () => {
+  it("Pflege ruft --netz vgn auf, --dry-run nur trocken, --only/--katalog nur wenn gesetzt, nie --abruf", () => {
     const run = pflege?.run ?? "";
-    expect(run).toContain("args=(--dry-run --netz vgn)");
+    expect(run).toContain("args=(--netz vgn)");
+    expect(run).toContain('[[ "$MODUS" == trocken ]] && args+=(--dry-run)');
+    expect(pflege?.env?.["MODUS"]).toBe("${{ needs.modus.outputs.modus }}");
+    // Commits live wie beim Entdecken: Identität, ohne lefthook (G1 läuft im Lauf)
+    expect(pflege?.env).toMatchObject({ GIT_AUTHOR_NAME: "github-actions[bot]", LEFTHOOK: "0" });
     expect(run).toContain('[[ -n "$ONLY" ]] && args+=(--only "$ONLY")');
     expect(run).toContain('[[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")');
     expect(run).toContain('pnpm pipeline pflege "${args[@]}"');
@@ -293,5 +308,100 @@ describe("discover.yml: lauf=pflege, nur Trockenlauf (Plan 0049, Nachtrag 3, Sch
       s.uses?.startsWith("actions/download-artifact@"),
     );
     expect(downloads.map((s) => s.with?.["name"])).toContain(name);
+  });
+});
+
+describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, S2, Teil C)", () => {
+  const weekly = { EVENT: "schedule", SCHEDULE: "30 4 * * 3", JETZT_UTC: "04:30", WOCHENTAG_UTC: "3" };
+
+  it("Cron mittwochs 04:30 → lauf=pflege, Modus aus PFLEGE_MODUS (leer = trocken), live nur auf main", () => {
+    expect(outputOf(weekly, "lauf")).toBe("pflege");
+    expect(outputOf(weekly, "modus")).toBe("trocken");
+    expect(outputOf(weekly, "timeout")).toBe("210");
+    expect(outputOf({ ...weekly, VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("live");
+    expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "live", REF: "refs/heads/x" }).status).toBe(1);
+    expect(runModus({ ...weekly, VAR_PFLEGE_MODUS: "laut" }).status).toBe(1);
+    // die Eingaben fehlen im Zeitplan: lauf kommt aus dem Cron, nicht aus inputs
+    expect(outputOf({ ...weekly, INPUT_LAUF: "", INPUT_MODUS: "" }, "lauf")).toBe("pflege");
+    expect(runModus({ ...weekly, SCHEDULE: "0 3 * * 1" }).status).toBe(1);
+  });
+
+  it("PFLEGE_MODUS gilt nur für die Pflege; ENTDECKEN_MODUS liest keiner mehr", () => {
+    const env = modus?.env ?? {};
+    expect(env["VAR_PFLEGE_MODUS"]).toBe("${{ vars.PFLEGE_MODUS }}");
+    expect(Object.values(env).join(" ")).not.toContain("ENTDECKEN_MODUS");
+    expect(outputOf({ INPUT_LAUF: "entdecken", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
+    expect(outputOf({ INPUT_LAUF: "pflege", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
+  });
+
+  it("Eval-Sperre mit dem Pflegefenster mittwochs 04:30 + 210 Min., 20 Min. Vorlauf", () => {
+    const evalAt = (tag: string, jetzt: string) =>
+      runModus({ INPUT_EVAL: "true", WOCHENTAG_UTC: tag, JETZT_UTC: jetzt }).status;
+    // Dienstag wie jeder Tag: 04:30 bis 19:40
+    expect(evalAt("2", "04:30")).toBe(0);
+    expect(evalAt("2", "19:40")).toBe(0);
+    // Mittwoch erst nach dem Pflegefenster (08:00)
+    expect(evalAt("3", "04:30")).toBe(1);
+    expect(evalAt("3", "07:59")).toBe(1);
+    expect(evalAt("3", "08:00")).toBe(0);
+    expect(runModus({ INPUT_EVAL: "true", WOCHENTAG_UTC: "3", JETZT_UTC: "05:00" }).stdout).toContain("Pflege (Mi");
+    // Sonntag 19:40 endet Montag 01:30: Umlauf der Woche
+    expect(evalAt("7", "19:40")).toBe(0);
+    expect(evalAt("7", "19:41")).toBe(1);
+    // die Pflege selbst prüft nur das Fenster des Nachtlaufs, auch mittwochs
+    expect(runModus({ INPUT_LAUF: "pflege", WOCHENTAG_UTC: "3", JETZT_UTC: "04:30" }).status).toBe(0);
+  });
+
+  it("Budgetschritt vor der Übergabe, nur für die Pflege live mit Anhängen, eigenes Zeitlimit 30", () => {
+    const at = (name: string) => steps.findIndex((s) => s.name === name);
+    const budget = steps[at("Budget (katalog-budget)")];
+    expect(at("Budget (katalog-budget)")).toBeGreaterThan(at("Pflege"));
+    expect(at("Budget (katalog-budget)")).toBeLessThan(at("Commits sichern (live)"));
+    expect(budget).toMatchObject({ id: "budget", "timeout-minutes": 30 });
+    expect(budget?.if?.replace(/\s+/g, " ").trim()).toBe(
+      "needs.modus.outputs.lauf == 'pflege' && needs.modus.outputs.modus == 'live' && " +
+        "steps.pflege.outputs.angehaengt != '' && steps.pflege.outputs.angehaengt != '0'",
+    );
+    expect(budget?.run).toBe('pnpm pipeline katalog-budget --lauf "$RUN_DIR"\n');
+    expect(budget?.env?.["RUN_DIR"]).toBe("${{ steps.pflege.outputs.run_dir }}");
+    expect(budget?.env?.["LEFTHOOK"]).toBe("0");
+    expect(entdecken?.outputs?.["budget"]).toBe("${{ steps.budget.outputs.budget }}");
+    // Job-Zeitlimit deckt den Budgetschritt: 210 = 120 Budget + 90 > 30
+    expect(Number(outputOf({ INPUT_LAUF: "pflege" }, "timeout")) - PFLEGE_BUDGET_MIN).toBeGreaterThan(30);
+  });
+
+  it("ampel liest budget und wird bei budget=rot rot", () => {
+    const step = workflow.jobs["ampel"]?.steps[0];
+    expect(step?.env?.["BUDGET"]).toBe("${{ needs.entdecken.outputs.budget }}");
+    const ampel = (env: Record<string, string>) =>
+      spawnSync("bash", ["-e", "-c", step?.run ?? "exit 99"], {
+        env: {
+          PATH: process.env["PATH"] ?? "",
+          GITHUB_STEP_SUMMARY: join(tmp, "ampel"),
+          MODUS: "live",
+          ART: "pflege",
+          AMPEL: "gruen",
+          LAUF: "success",
+          PUSH: "success",
+          COMMITS: "1",
+          BUDGET: "",
+          ...env,
+        },
+      }).status;
+    expect(ampel({})).toBe(0);
+    expect(ampel({ BUDGET: "gruen" })).toBe(0);
+    expect(ampel({ BUDGET: "rot" })).toBe(1);
+    expect(ampel({ AMPEL: "rot" })).toBe(1);
+  });
+
+  it("veroeffentlichen: Bundle nur mit Datenpfaden; die Pflege committet nur Katalog, Zustand und Kosten", () => {
+    const check = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find(
+      (s) => s.name === "Commits des Laufs prüfen und übernehmen",
+    );
+    expect(check?.run).toContain(
+      "grep -vE '^$|^data/providers\\.yaml$|^data/raw/[a-z0-9-]+\\.json$|^data/discover/[a-z0-9-]+\\.json$|^data/kosten\\.csv$'",
+    );
+    const issue = (workflow.jobs["veroeffentlichen"]?.steps ?? []).find((s) => s.name === "Issue");
+    expect(issue?.run).toBe('gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$FILE"');
   });
 });

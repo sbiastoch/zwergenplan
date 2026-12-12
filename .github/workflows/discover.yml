@@ -1,5 +1,5 @@
-# Entdecken neuer Anbieter (Plan 0032, E7) je Region aus REGION_IDS, nur per workflow_dispatch: Die Wochen-Crons sind
-# mit Plan 0050, S1 entfallen; die Monats-Crons kommen mit S6. Zwei Modi:
+# Entdecken neuer Anbieter (Plan 0032, E7) je Region aus REGION_IDS, per workflow_dispatch: Die Wochen-Crons sind mit
+# Plan 0050, S1 entfallen; die Monats-Crons kommen mit S6. Der einzige Zeitplan ist die Pflege (unten). Zwei Modi:
 #
 #   trocken  `pnpm pipeline discover --dry-run`: alle Schritte echt (Websuche, Bewerten, Ertragsbeweis), Bericht
 #            „würde aufnehmen“/„verworfen“ im Job-Summary, Artefakt runs/. Kein Commit, kein Issue. Stufe 4 läuft zwei
@@ -10,15 +10,21 @@
 #            main, CI per workflow_dispatch, genau ein Issue „Neue Anbieter <datum>“, wenn mindestens einer neu ist.
 #            Nur auf main.
 #
-# Mit `lauf=pflege` (Plan 0049, Nachtrag 3, Schritt B) läuft statt des Entdeckens die Pflege bekannter Anbieter,
-# bis Plan 0049, S2 Teil B nur trocken: `pnpm pipeline pflege --dry-run --netz vgn`, mit dem Modell des Nachtlaufs.
-# `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit einem Seed (Schritt C).
+# Mit `lauf=pflege` (Plan 0049, E5) läuft statt des Entdeckens die Pflege bekannter Anbieter: `pnpm pipeline pflege
+# --netz vgn`, mit dem Modell des Nachtlaufs, mittwochs 04:30 UTC per Zeitplan, Modus aus der Repo-Variable
+# PFLEGE_MODUS (leer = trocken). Live hängt sie je Anbieter Programmseiten an (ein Commit je Anbieter nach G1/G2,
+# G3 3 je Anbieter, 20 je Lauf); vor der Übergabe misst `katalog-budget` das Größenbudget und verwirft bei Rot die
+# Anhänge. Issue „Pflege <datum>: n Seiten angehängt“. `only` begrenzt die Anbieter, `stichprobe` misst Ziel 1 mit
+# einem Seed (Nachtrag 3, Schritt C, nur trocken).
 #
 # Wie nightly.yml: Der Job mit dem Modell hat nur `contents: read`, das Token zum Pushen setzt nur der Push-Schritt
 # (persist-credentials: false). Rot: Abbruch (Auth, Limit), Bremse, Zeitbudget, G2, Push gescheitert.
 name: Entdecken
 
 on:
+  schedule:
+    # Pflege bekannter Anbieter für vgn (Plan 0049, E5, N2): mittwochs 04:30 UTC, nach dem Fenster des Nachtlaufs
+    - cron: "30 4 * * 3"
   workflow_dispatch:
     inputs:
       modus:
@@ -27,7 +33,7 @@ on:
         options: [trocken, live]
         default: trocken
       lauf:
-        description: "entdecken | pflege (Plan 0049; pflege nur trocken)"
+        description: "entdecken | pflege (Plan 0049)"
         type: choice
         options: [entdecken, pflege]
         default: entdecken
@@ -101,7 +107,8 @@ jobs:
       - id: m
         env:
           EVENT: ${{ github.event_name }}
-          VAR_MODUS: ${{ vars.ENTDECKEN_MODUS }}
+          SCHEDULE: ${{ github.event.schedule }}
+          VAR_PFLEGE_MODUS: ${{ vars.PFLEGE_MODUS }}
           INPUT_MODUS: ${{ inputs.modus }}
           INPUT_LAUF: ${{ inputs.lauf }}
           INPUT_ONLY: ${{ inputs.only }}
@@ -122,10 +129,18 @@ jobs:
           BUDGET_PFLEGE: "120"
         run: |
           fehler() { echo "::error::$1"; exit 1; }
-          if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-trocken}"; else modus="${INPUT_MODUS:-trocken}"; fi
+          if [[ "$EVENT" == schedule ]]; then
+            # je Cron ein Lauf; PFLEGE_MODUS gilt nur für die Pflege (Plan 0049, E5)
+            case "$SCHEDULE" in
+              "30 4 * * 3") lauf=pflege; modus="${VAR_PFLEGE_MODUS:-trocken}" ;;
+              *) fehler "unbekannter Zeitplan: $SCHEDULE" ;;
+            esac
+          else
+            modus="${INPUT_MODUS:-trocken}"
+            lauf="${INPUT_LAUF:-entdecken}"
+          fi
           case "$modus" in trocken|live) ;; *) fehler "unbekannter Modus: $modus" ;; esac
           [[ "$modus" != live || "$REF" == refs/heads/main ]] || fehler "Modus live nur auf main ($REF)"
-          lauf="${INPUT_LAUF:-entdecken}"
           case "$lauf" in
             entdecken) budget="$BUDGET_ENTDECKEN" ;;
             pflege) budget="$BUDGET_PFLEGE" ;;
@@ -134,21 +149,29 @@ jobs:
           timeout=$((budget + 90))
           # Ein Eval (eigene concurrency-Gruppe) und eine Pflege (Gruppe daten, sie schöbe den Nachtlauf) dürfen das
           # Fenster des Nachtlaufs 01:30–04:30 UTC nicht schneiden, von Start bis Start + Timeout (Plan 0050, E6), dazu
-          # 20 Min. für Warteschlange und Einrichtung vor dem Job entdecken. JETZT_UTC nur für den Test.
+          # 20 Min. für Warteschlange und Einrichtung vor dem Job entdecken. Ein Eval auch nicht das Pflegefenster
+          # mittwochs 04:30–08:00 UTC (Plan 0049, E5: 210 Min.). In Minuten der Woche, Montag 00:00 = 0; die zweite
+          # Woche deckt den Umlauf. JETZT_UTC und WOCHENTAG_UTC (1 = Montag) nur für den Test.
           sperre() {
-            local jetzt start ende fenster
+            local jetzt tag start ende f b l name
             jetzt="${JETZT_UTC:-$(date -u +%H:%M)}"
-            start=$((10#${jetzt%:*} * 60 + 10#${jetzt#*:}))
+            tag="${WOCHENTAG_UTC:-$(date -u +%u)}"
+            start=$(((tag - 1) * 1440 + 10#${jetzt%:*} * 60 + 10#${jetzt#*:}))
             ende=$((start + timeout + 20))
-            for fenster in 90 1530; do
-              if (( start < fenster + 180 && ende > fenster )); then
-                fehler "$1 um $jetzt UTC schnitte den Nachtlauf (01:30–04:30 UTC, Job bis $timeout Min.)"
+            local fenster=()
+            for d in 0 1 2 3 4 5 6 7; do fenster+=("$((d * 1440 + 90)):180:Nachtlauf (01:30–04:30 UTC)"); done
+            if [[ "$1" == Eval ]]; then
+              for w in 0 7; do fenster+=("$(((w + 2) * 1440 + 270)):210:Pflege (Mi 04:30–08:00 UTC)"); done
+            fi
+            for f in "${fenster[@]}"; do
+              b="${f%%:*}"; f="${f#*:}"; l="${f%%:*}"; name="${f#*:}"
+              if (( start < b + l && ende > b )); then
+                fehler "$1 um $jetzt UTC schnitte $name, Job bis $timeout Min."
               fi
             done
           }
           if [[ "$lauf" == pflege ]]; then
-            # bis Plan 0049, S2 Teil B nur trocken; Suche, Region und Modell gehören zum Entdecken
-            [[ "$modus" == trocken ]] || fehler "pflege nur im Modus trocken (live kommt mit Plan 0049, S2)"
+            # Suche, Region und Modell gehören zum Entdecken
             [[ "$INPUT_EVAL" != true && "$INPUT_BOOTSTRAP" != true ]] || fehler "pflege ohne eval und bootstrap"
             [[ -z "$INPUT_MODEL$INPUT_EFFORT$INPUT_REGION$INPUT_TERMS" ]] \
               || fehler "pflege ohne model, effort, region und terms (Modell wie der Nachtlauf, Netz vgn)"
@@ -157,6 +180,8 @@ jobs:
             [[ "${INPUT_MAX_CALLS:-1500}" == 1500 && "${INPUT_MAX_TOKENS:-150000000}" == 150000000 \
               && "${INPUT_MAX_NEW:-30}" == 30 ]] || fehler "max_calls, max_tokens und max_new gelten nur fürs Entdecken"
             [[ -z "$INPUT_ONLY" || -z "$INPUT_STICHPROBE" ]] || fehler "stichprobe oder only, nicht beides"
+            # die Stichprobe misst an einer Katalogkopie (--katalog), das geht nur trocken
+            [[ -z "$INPUT_STICHPROBE" || "$modus" == trocken ]] || fehler "stichprobe nur im Modus trocken"
             re_only='^[a-z0-9-]+(,[a-z0-9-]+)*$'
             [[ -z "$INPUT_ONLY" || "$INPUT_ONLY" =~ $re_only ]] || fehler "only: Komma-Liste von Anbieter-IDs erwartet"
             re_seed='^[0-9]+$'
@@ -189,6 +214,7 @@ jobs:
       ampel: ${{ steps.discover.outputs.ampel || steps.pflege.outputs.ampel }}
       run_dir: ${{ steps.discover.outputs.run_dir || steps.pflege.outputs.run_dir }}
       commits: ${{ steps.bundle.outputs.commits }}
+      budget: ${{ steps.budget.outputs.budget }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -270,22 +296,30 @@ jobs:
           SEED: ${{ inputs.stichprobe }}
         run: |
           pnpm pipeline pflege-stichprobe --seed "$SEED"
-      # Pflege bekannter Anbieter (Plan 0049, E5), bis S2 Teil B nur trocken; Bremsen und Zeitbudget aus lib/cost.ts
-      # (PFLEGE_BRAKES, PFLEGE_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
+      # Pflege bekannter Anbieter (Plan 0049, E5); Bremsen und Zeitbudget aus lib/cost.ts (PFLEGE_BRAKES,
+      # PFLEGE_BUDGET_MIN), max_calls und max_tokens gelten nur fürs Entdecken
       - name: Pflege
         id: pflege
         if: needs.modus.outputs.lauf == 'pflege'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MODUS: ${{ needs.modus.outputs.modus }}
           ONLY: ${{ steps.stichprobe.outputs.only || inputs.only }}
           KATALOG: ${{ steps.stichprobe.outputs.katalog }}
           # Modell wie nightly.yml (Plan 0049, M2): Ziel 2 misst, was live entstünde; überschreibt Opus von oben
           LLM_MODEL_EXTRACT: haiku
           LLM_MODEL_FALLBACK: haiku
           LLM_EFFORT_EXTRACT: high
+          # live: Commits nur lokal im Runner (G4), gepusht in veroeffentlichen; G1 läuft im Lauf selbst
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          LEFTHOOK: "0"
         run: |
           # Eingaben nur als Umgebung und gequotet; die IDs prüft die CLI gegen den Katalog
-          args=(--dry-run --netz vgn)
+          args=(--netz vgn)
+          [[ "$MODUS" == trocken ]] && args+=(--dry-run)
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$KATALOG" ]] && args+=(--katalog "$KATALOG")
           pnpm pipeline pflege "${args[@]}"
@@ -297,6 +331,23 @@ jobs:
           RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
         run: |
           pnpm pipeline pflege-ziel1 --stichprobe "$DIR" --lauf "$RUN_DIR"
+      # Größenbudget mit den Anhängen (Plan 0049, E3), vor der Übergabe: misst in eigenen Worktrees, verwirft bei Rot
+      # die Anhang-Commits und legt nur den Zustands-Commit neu an; endet grün mit budget=rot, ampel wird rot
+      - name: Budget (katalog-budget)
+        id: budget
+        if: >-
+          needs.modus.outputs.lauf == 'pflege' && needs.modus.outputs.modus == 'live'
+          && steps.pflege.outputs.angehaengt != '' && steps.pflege.outputs.angehaengt != '0'
+        timeout-minutes: 30
+        env:
+          RUN_DIR: ${{ steps.pflege.outputs.run_dir }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          LEFTHOOK: "0"
+        run: |
+          pnpm pipeline katalog-budget --lauf "$RUN_DIR"
       - name: Commits sichern (live)
         id: bundle
         if: needs.modus.outputs.modus == 'live'
@@ -393,7 +444,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run ci.yml --ref main --repo "$GITHUB_REPOSITORY"
-      - name: Issue „Neue Anbieter“
+      # „Neue Anbieter <datum>“ (Entdecken) bzw. „Pflege <datum>: n Seiten angehängt“, Text aus den Commits
+      - name: Issue
         if: steps.publish.outputs.issue_file != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -401,7 +453,7 @@ jobs:
           FILE: ${{ steps.publish.outputs.issue_file }}
         run: gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$FILE"
 
-  # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────────────
+  # ── Ampel: rot bei Abbruch, Bremse, Zeitbudget, Budget, Fehler im Lauf oder beim Push (Entdecken und Pflege) ──────
   ampel:
     name: Ampel
     needs: [modus, entdecken, veroeffentlichen]
@@ -416,10 +468,12 @@ jobs:
           LAUF: ${{ needs.entdecken.result }}
           PUSH: ${{ needs.veroeffentlichen.result }}
           COMMITS: ${{ needs.entdecken.outputs.commits }}
+          BUDGET: ${{ needs.entdecken.outputs.budget }}
         run: |
-          echo "Ampel ${AMPEL:-unbekannt}, Lauf ${ART:-entdecken} ${LAUF}, Veröffentlichen ${PUSH} (Modus ${MODUS})" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Ampel ${AMPEL:-unbekannt}, Lauf ${ART:-entdecken} ${LAUF}, Budget ${BUDGET:-nicht gemessen}, Veröffentlichen ${PUSH} (Modus ${MODUS})" | tee -a "$GITHUB_STEP_SUMMARY"
           rot=0
           [[ "$AMPEL" == rot || -z "$AMPEL" ]] && rot=1
+          [[ "$BUDGET" == rot ]] && rot=1
           [[ "$LAUF" != success ]] && rot=1
           [[ "$MODUS" == live && "$COMMITS" != 0 && "$PUSH" != success ]] && rot=1
           exit "$rot"
