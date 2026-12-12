@@ -1,6 +1,6 @@
 # Plan 0049 – Seitenfinder: Programmseiten finden, zuerst für bekannte Anbieter
 
-Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); nächstes: D Ziel 1 neu messen)
+Status: in Umsetzung (S0 gemessen; Nachtrag 2 A, B live, C gemessen, D entfällt; S1 Pflegelauf im Trockenlauf live seit d67c8ae, Ziel 1 gemessen: 6 von 10 statt 8; Nachtrag 3 vom 2026-12-12: N1–N4 nach Empfehlung entschieden, Review eingearbeitet, Schritte A, B und C umgesetzt, Arch-Review OK und eingearbeitet (Branch); S2 Teile B und C umgesetzt, Arch-Review eingearbeitet (Branch `plan-0049-s2`); D gemessen: Seed 49 2 von 10, Seed 50 3 von 10; Nachtrag 4 vom 2026-12-12: Ursachen, Korrekturen A–G, Messregel „nicht erkennbar“ und Abnahme mit `meiden`, Entwurf; nächstes: `/plan-review` von Nachtrag 4, dann D1 und D2)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 4 (ein Seitenfinder), Punkt 1 (ein Abruf), Punkt 5 (Issue je Lauf neben dem Wächter). Dieser Plan baut das Modul und die **Pflege bekannter Anbieter**. Den Modus `alle` für das Entdecken legt er fest (E1), gebaut wird er mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`), S3.
@@ -1064,6 +1064,207 @@ Gebaut ohne die Messungen (Schritte D, F) und ohne N4. Was E3, E5 und die Tests 
 **Risiken:**
 - Mehr Last auf Websites mit vielen Katalogseiten. Die FBS hat 13 Startseiten und damit bis zu 43 Abrufe in der Woche. Die Programmseiten mit `termine` und `verfuegbarkeit` ruft der Nachtlauf ohnehin täglich ab; dazu kommen nur `url`, Wurzel und Seiten mit `use: info`. Abhilfe bleiben 1/s je Host, robots.txt und die Ruhezeiten.
 - Ein Messwerkzeug im Repo veraltet. Abhilfe: Es nutzt dieselben reinen Funktionen wie der Lauf (`simulateNight`, `judgeProof`, `coveredBy`), und seine Tests laufen in `check:fast`.
+
+### Nachtrag 4 (2026-12-12): Ziel 1 nach N3(a)
+
+**Anlass.** Schritt D hat Ziel 1 nach N3 (a) gemessen: Seed 49 ergab 2 von 10, Seed 50 3 von 10. Ziel 1 (≥ 8) ist verfehlt. Dieser Nachtrag nennt die Ursachen je Fehlschlag und legt die Korrekturen A–G fest. Die Analyse stützt sich auf die Artefakte beider Läufe (`ziel1.md`, `lauf.json`, `beweis/`). Dazu kommen je ein höflicher Abruf der Startseiten, Zielseiten und Signal-Seiten (1 s Abstand) und eine Simulation von `exploreSite` mit den echten Startseiten und den Kosten aus `lauf.json` (Repo unverändert). Die Simulation reproduziert Lauf 49: alle fünf Budget-Ziele verfehlt, FBS 31 Abrufe, Zoff 30.
+
+**Ergebnis** (Haiku/`high`, Code `d81147b`, Pool 14 Anbieter mit 29 Seiten):
+
+| Seed | Lauf | wiedergefunden | würde anhängen | Abrufe (+ Startseiten) | Dauer | Kosten |
+|---|---|---|---|---|---|---|
+| 49 | 48957356509 | 2/10 | 2 | 277 (+ 86) | 22 Min. | 0,03 $ |
+| 50 | 48957364636 | 3/10 | 5 | 291 (+ 79) | 23 Min. | 0,04 $ |
+
+Ziel 4 hält in beiden Läufen: je Anbieter höchstens 30 gezählte Abrufe (FBS 31, der letzte Abruf hatte drei Weiterleitungen; Überzug per Design, E1) und höchstens 5 Beweise.
+
+**Keine Regression von N3 (a), sondern eine strengere Messung.**
+- Budget und freie Startseiten wirken wie in Schritt A festgelegt (`startAbrufe` und `fetches` je Anbieter in `lauf.json` stimmen mit der Simulation überein).
+- Im Oktober waren 3 der 10 gezogenen Seiten `url` oder Wurzel des Eintrags. Sie blieben Startseite und wurden ohne Suche wiedergefunden; Schritt C schließt sie seither aus (Review, M3). Ohne sie lag Oktober A2/B2 bei etwa 3 von 7, nicht bei 6 von 10.
+- Alle fünf Budget-Ziele aus Seed 49 sind **in Tiefe 1 direkt von Startseiten verlinkt**. Tiefe 2 erreicht außer Happy Bellies niemand. Mehr Tiefe, `sitemap.xml` oder ein größeres Budget sind also nicht der Hebel. Das Budget geht an Rauschen, das die Reihenfolge (`cmp`: Wörter, Tiefe, URL alphabetisch) nach vorn zieht. Mit freien Startseiten wird die Front in Tiefe 1 nur größer (FBS: 151 Links aus 13 Startseiten), und die Rangfolge entscheidet allein.
+- Die Ursachen bestanden schon im Oktober. Damals verdeckten sie das kleinere Budget und die mitgezählten Startseiten.
+
+**Ursachen je Fehlschlag, Seed 49.** „Ursache laut `ziel1.md`“ ist die Ausgabe von `scoreZiel1`; „eigentlich“ ist das Ergebnis der Analyse.
+
+| Anbieter | Ursache laut `ziel1.md` | eigentlich | Korrektur |
+|---|---|---|---|
+| fbs-nuernberg `/kursprogramm/kreativ-musik/` | Budget | 11 Links `…/?anmelden` (Score 3: „Anmelden“, `veranstaltung`, `baby`) leiten zum Login und kosten je 3 Abrufe (33). Das Ziel steht mit Score 2 auf Platz 34 von 151 in Tiefe 1, 52 Abrufe bis dorthin | A |
+| kindertheaterreihe-kuf `kindertheaterreihe_februar.html` | Budget | Linktext „Programm im Februar 2027“ (Score 1), Platz 20 von 346. Geschwister der Startseite `kindertheaterreihe_januar.html` haben keinen Vorrang. Dazu fällt die Seite am Kleinkindbezug durch (nur „Ab 3 Jahren“, „Ab 4 Jahren“) | B; danach „nicht erkennbar“ |
+| musication-musikgarten `/kinder-musik/musikgarten/` | Budget | Linktext „Musikgarten“, Score 0, Platz 40 von 66; zwei RSS-Feeds (`/feed/`, `/comments/feed/`) liefen als „iCal-Kalender“ vor | A, B |
+| studio-herzschlag `/angebot/herzzeit/` | Budget | Linktext „HerzZeit … 12.01.–16.03.2027 · 14–15 Uhr“, Score 0, Platz 89 von 197. 13 WordPress-Kommentarfeeds (`…/feed/`) hatten über das Label „iCal-Kalender“ Score 1 | A, B, C |
+| zoff-harmonie `…/angebote-in-der-natur` | Budget | Score 1, Platz 49 von 88. 17 der 30 gezählten Abrufe waren `?mode=detail`-Seiten, die robots.txt sperrt; sie wurden nicht abgerufen, kosteten aber je 1 | A, B |
+| happy-bellies `kopie-von-laufamholz` | Signal: 20 künftige Daten, ohne Kleinkindbezug | Wix zerlegt „Rückbildung“ in zwei Spans; `textOf` (`lib/html-extract.ts`) verbindet Textknoten mit Zeilenumbruch, also steht „Rü\nckbildung“ im Text, und `isRelevant` trifft nicht | D |
+| mutherstudio `/mamababyyoga` | Signal: kein Terminsignal | „Mittwochs: 20.01.27 - 17.03.27 … Uhrzeit: 10:45 - 11:45 Uhr“: 2 künftige Daten (< 3), zwischen Wochentag und Uhrzeit stehen Ziffern (die Daten), also kein „Wochentag mit Uhrzeit“. `isRelevant` trifft | E |
+| ev-st-markus-gibitzenhof `/familiencafe/` | Signal: 2× Wochentag mit Uhrzeit, ohne Kleinkindbezug | Der Seitentext nennt „Café für Alle … Familien mit Kindern jeden Alters“; „Familiencafe“ steht nur im Katalog-Titel. `isRelevant` hat formal recht | „nicht erkennbar“ |
+
+**Seed 50.** Wiedergefunden: famalie `yoga-mama-baby`, Mütterzentrum `kurse-kopie.html`, Ohana `id=20290`. **Fünf der sieben Fehlschläge sind dieselben Seiten wie in Seed 49**, mit derselben Ursache: St. Markus, FBS, Happy Bellies, KuF und Mutherstudio. Sieben der 14 Anbieter im Pool haben genau eine Seite; werden sie gezogen, dann immer dieselbe. Neu sind zwei Fälle, beide „Budget“:
+
+| Anbieter | Ursache laut `ziel1.md` | eigentlich | Korrektur |
+|---|---|---|---|
+| post-sv-nuernberg `/sport/postis-kinderwelt/postis-kindersport/` | Budget | Sportverein, 264 Links in Tiefe 1. Etwa 60 Erwachsenenkurse (`/fitness/fortlaufende-kurse/…`) haben über `kurs` Score 1 und stehen alphabetisch vor `/sport/…`. Das Ziel („Postis Kindersport“) hat Score 0, „Kinder“ steht nicht in `WORDS`. Platz 225, auch mit A–C | G |
+| studio-herzschlag `/angebot/bewegungsnest/` | Budget | Linktext „BewegungsNest – 1,5-3 Jahre“, Score 0, Platz 80. Mit B bekommt jede Seite unter `/angebot/` +2, denn dort liegen die Startseiten. Davor bleiben die Kurse mit „baby“, „krabbel“ oder „famili“ und die Archivseiten `kursart-*` (`kurs`). Die Altersangabe im Linktext zählt nicht. Mit A–C Platz 42, 44 Abrufe | G |
+
+Beide Zielseiten sind Kandidaten, wenn sie besucht werden (eigener Abruf): Bewegungsnest mit „11 künftige Daten“, Postis Kindersport mit „2× Wochentag mit Uhrzeit“, beide mit Kleinkindbezug.
+
+**N3 (b) hätte keinem Fehlschlag geholfen:** Keine Zielseite war Kandidat, für keine lief ein Beweis. Die Kandidaten mit `ohne-ertrag` waren fremde Seiten (FBS `/`, `/kursprogramm/anmeldung/`, Musication `/feed/`, `/faq/`). (b) lohnt erst, wenn die Ziele den Beweis erreichen.
+
+**Simulation** (Kosten bis zum Ziel, Budget 30, Seeds 49 und 50):
+
+| Variante | fbs | kuf | musication | herzschlag (49) | zoff | post-sv (50) | herzschlag (50) |
+|---|---|---|---|---|---|---|---|
+| heute | 52 | 32 | 49 | 90 | 49 | 235 | 83 |
+| A | **11** | 32 | 44 | 77 | 34 | 234 | 70 |
+| A + B | **10** | **2** | **5** | 47 | **9** | 234 | 44 |
+| A + B + C | **10** | **2** | **5** | **25** | **9** | 234 | 44 |
+| A + B + C + G | **10** | **2** | **5** | **9** | **4** | **11** | **23** |
+
+Fett heißt: im Budget. Für Seed 50 wurden die fünf Startseiten von Post SV und die neue Startseite `herzzeit` von Herzschlag selbst abgerufen. Verworfene Varianten von G, als Kosten bis Post SV / Herzschlag (50):
+- nur „kind“ +1: 88 / 47;
+- nur Altersangabe im Linktext +1: 234 / 22;
+- Zielgruppe +2 und Altersangabe +1 zusätzlich: 11 / 39;
+- Zielgruppe +1: 88 / 28.
+
+**Gegenprobe der wiedergefundenen Ziele** (Startseiten selbst abgerufen, Kosten heute → mit A–G): BRK PEKiP 5 → 5, Eva Kauper 5 → 5, famalie 11 → 13, Mütterzentrum 4 → 11, Ohana 10 → 11. Alle bleiben im Budget.
+
+**Erwartung nach A–G und der Messregel unten:**
+- In beiden Seeds sind St. Markus und KuF nicht erkennbar, also n = 8.
+- Seed 49: erwartet 8 von 8. Seed 50: 3 plus FBS, Happy Bellies, Mutherstudio, Post SV und Herzschlag, also 8 von 8.
+- Beides gilt nur, wenn die Beweise der neu erreichten Seiten Ertrag bringen. Es gibt keine Reserve: Liefert Haiku in einem Beweis nichts, ist Ziel 1 verfehlt, und Schritt E (N3 b) folgt.
+- Risiko „Grenze 5 Kandidaten“: B und G bringen mehr Geschwisterseiten mit Signal in die Erkundung. Kandidaten werden nach künftigen Terminen geordnet, und `herzzeit` hat nur 3. `scoreZiel1` meldet diesen Fall eigens.
+
+#### Korrekturen
+
+Alle liegen in `scripts/pipeline/lib/site-crawl.ts`, `scripts/pipeline/io/site-crawl.ts` und `scripts/pipeline/lib/relevance.ts` mit ihren Tests. Dazu kommen je eine Zeile in `io/pflege.ts` und `lib/discover.ts` (D) sowie die Messregel und `meiden` (Abnahme) in `lib/pflege-stichprobe.ts`, `cli.ts` und `discover.yml`. Kein neuer Abrufweg, keine neue Abhängigkeit, kein Schema. ADR 0033 bleibt unverändert: Punkt 4 ordnet „nach Linktext und Pfad“, Punkt 1 ruft gesperrte Seiten nicht ab.
+
+**A – Zähl- und Rauschfehler** (Bugfix).
+- **Nur iCal-Feeds einreihen.** `linksOf` in `exploreSite` reiht heute alle `page.feeds` mit dem Label „iCal-Kalender“ ein. `extractPage` sammelt dort aber auch RSS (`<link type=…rss…>`, `/feed\b/`), und das Label trifft `/kalender/i` aus `WORDS`. Neu ist die Konstante `ICAL_FEED = /\.ics(\?|$)|webcal:|ical/i`. Sie gilt in `linksOf` (nur passende Feeds kommen in die Warteschlange) und in `pageSignals` (ersetzt den gleichen Ausdruck dort). RSS-Feeds kommen nur noch über einen normalen Link in die Warteschlange, und dort sperrt sie `neverVisit`.
+- **`neverVisit`**, zusätzlich zu den bisherigen Ausschlüssen:
+  - Pfadsegment `feed`, `comments` oder `author` (ganzes Segment: `/(^|\/)(feed|comments|author)(\/|$)/i`). „feedback“ und „autorenlesung“ bleiben erlaubt;
+  - Query-Schlüssel `anmelden`, `login`, `redirect`, `redirect_to` oder `replytocom` (`/[?&](anmelden|login|redirect(_to)?|replytocom)(=|&|$)/i`). Solche Links öffnen ein Formular oder leiten zum Login, nie eine Programmseite. „?anmeldung=offen“ bleibt erlaubt. `replytocom` ist der Antwort-Link unter WordPress-Kommentaren, also dasselbe Rauschen.
+  - Startseiten prüft `neverVisit` wie bisher nicht.
+- **Gesperrte Seiten kosten 0.** ADR 0033, Punkt 1: „Eine gesperrte Seite wird nicht abgerufen“. Sie ist also kein Abruf im Sinn von Ziel 4. Heute kostet sie 1: der catch-Zweig in `io/site-crawl.ts` setzt `cost: Math.max(1, cost)`, und `visit` zählt `Math.max(1, result.cost)`.
+  - `io/site-crawl.ts`, `crawlFetcher`: Im selben Platz der Warteschlange prüft zuerst `checkPageUrl(url)` (`io/http.ts`, exportiert) die robots.txt der Adresse selbst, dann folgt `fetchBytes`. Eine `RobotsError` mit `klasse: "gesperrt"` aus dieser Vorprüfung ergibt `{ ok: false, gesperrt: true, cost: 0 }`. Eine Sperre erst an einem Weiterleitungsziel (aus `fetchBytes`) kostet weiter `max(1, cost)`, denn da lief schon ein Abruf. Die robots.txt ist je Lauf zwischengespeichert, die Vorprüfung ruft also nichts zusätzlich ab.
+  - `lib/site-crawl.ts`, `visit`: Ein Ergebnis `!ok && gesperrt` zählt mit `result.cost` (0), alles andere weiter mit `max(1, cost)`. Die Liste `gesperrt` bleibt, und `scoreZiel1` meldet „robots.txt“ wie bisher.
+  - Eine Prüfung vor dem Einreihen ginge nur asynchron in `linksOf` und brächte nichts dazu: Die gesperrte Seite kostet schon mit dieser Korrektur nichts.
+
+**B – Nähe zu den Seiten des Anbieters** im Score (ADR 0033, Punkt 4: „nach Linktext und Pfad“). Neu ist die reine Funktion `affinity(url, scope)` in `lib/site-crawl.ts`. Im Score in `linksOf` kommt sie zu `linkScore` hinzu: `score = linkScore(url, label) + affinity(url, scope)`. Über alle Startseiten `s` in `scope.starts` mit demselben Host wie `url` gilt das Maximum aus:
+- **+2 gleiches Verzeichnis:** Die Pfadsegmente von `url` ohne das letzte sind gleich denen von `s` ohne das letzte, und dieses Verzeichnis ist nicht die Wurzel. Mit der Wurzel als Verzeichnis bekäme jede Seite erster Ebene den Bonus.
+- **+2 gleicher Wortstamm:** Das letzte Pfadsegment beider, klein geschrieben, wird an `_`, `-` oder `.` getrennt. Der erste Teil ist der Stamm; er hat mindestens 5 Zeichen und ist gleich (`kindertheaterreihe_januar.html` und `kindertheaterreihe_februar.html`).
+- Beide zusammen geben +4. Eine Startseite ohne Pfadsegmente (Wurzel) trägt nichts bei.
+
+Grund: Programmseiten eines Anbieters liegen meist nebeneinander (Monatsseiten, Kursbereiche). Die Nähe wirkt unabhängig vom Wortschatz der Seite: „Musikgarten“ und „Programm im Februar 2027“ treffen kein Wort, liegen aber neben bekannten Seiten.
+
+**C – Termin im Linktext: +1** in `linkScore`, höchstens einmal je Link. Zählt, wenn der Linktext (nicht der Pfad) eines davon enthält:
+- ein Datum `TT.MM.` (`/\b\d{1,2}\.\d{1,2}\./`);
+- eine Uhrzeit `H Uhr`, `HH:MM Uhr` (`/\b\d{1,2}([:.]\d{2})?\s*Uhr\b/i`);
+- Monat und Jahr (`/(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+20\d\d/i`).
+
+Grund: Kalender- und Übersichtsseiten verlinken Kurse mit ihrem Termin („HerzZeit … 12.01.–16.03.2027 · 14–15 Uhr“, „Programm im Februar 2027“). Navigation hat keinen.
+
+**D – Zeilenumbruch in Wörtern** (Fehler der Textgewinnung, nicht der Regeln). `textOf` (`lib/html-extract.ts`) verbindet Textknoten mit `\n`. Zerlegt ein Baukasten ein Wort in mehrere Spans (Wix: „Rü“ + „ckbildung“), steht ein Umbruch mitten im Wort.
+- Neu in `lib/relevance.ts`: `joinWordBreaks(text) = text.replace(/(?<=\p{Ll})\n(?=\p{Ll})/gu, "")`. Ein einzelner Umbruch zwischen zwei Kleinbuchstaben wird entfernt. Absätze (`\n\n`) und Umbrüche vor Großbuchstaben bleiben.
+- Angewandt wird es auf den Seitentext vor jedem `isRelevant` des Seitenfinders und der Ertragsbeweise:
+  - `pageSignals` (beide Aufrufe);
+  - der Beweis der Pflege (`relevant` in `io/pflege.ts`);
+  - `proveYield` im Entdecken (`lib/discover.ts`);
+  - die Messregel unten.
+- Unverändert bleiben `RELEVANT` und `isRelevant` selbst und damit die Sammelkalender-Adapter (`stadt-vk`, `frankenkids`, `evtermine`). Sie prüfen Felder aus APIs, nicht `textOf`. Auch `textOf` bleibt: Eine Änderung dort änderte den Text jeder Seite im Nachtlauf und damit deren Inhalts-Hash, und alle Seiten würden neu extrahiert.
+- Das Zusammenziehen fügt nur Treffer hinzu: `RELEVANT` hat zwischen zwei Buchstaben kein `\s`, das ein Umbruch erfüllen könnte (`eltern[- ]kind` trifft „eltern\nkind“ weder vorher noch nachher).
+- Geprüft an der Seite von Happy Bellies: Damit trifft `isRelevant`.
+
+**E – „Zeitraum mit Uhrzeit“ als Signal** in `pageSignals`. Neu ist `TIME_RANGE = /\b\d{1,2}[:.]\d{2}\s*(-|–|bis)\s*\d{1,2}[:.]\d{2}\s*Uhr\b/`. Mindestens 2 künftige Daten und mindestens eine Uhrzeitspanne sind ein Signal mit dem Grund `${future} künftige Daten mit Uhrzeit`. Geprüft wird nach „≥ 3 künftige Daten“ und „≥ 2× Wochentag mit Uhrzeit“, also nur, wenn beide fehlen. `isRelevant` gilt wie bei jedem Signal.
+- Grund: Eine Einzelkurs-Seite nennt Beginn, Ende und die Uhrzeit („20.01.27 – 17.03.27, 10:45 – 11:45 Uhr“), also zwei Daten und keine Liste.
+- Risiko: Eine Seite mit zwei Daten und Öffnungszeiten wird Kandidat. Der Beweis filtert sie (`ohne-ertrag`). In der Reihenfolge der Kandidaten (künftige Termine) steht sie mit 2 hinten.
+
+**G – Zielgruppe statt Einzelwörter** (aus Seed 50) in `linkScore`.
+- `WORDS` behält nur die Wörter für die Form des Angebots, je +1 wie bisher: `kurs`, `termin`, `programm`, `stundenplan`, `kalender`, `veranstaltung`, `anmeld`.
+- Die Zielgruppe zählt **einmal +2** über Linktext und Pfad, mit `AUDIENCE = /kind|bab(y|ies)|krabbel|famili|zwerg|säugling|mama|papa|eltern|<Alter>/i`. Sie ersetzt die bisherigen Einzelwörter `baby`, `eltern-?kind`, `krabbel` und `famili` mit je +1.
+- `<Alter>` ist eine Altersangabe: `\d+([,.]\d+)?\s*(-|–|bis)\s*\d+([,.]\d+)?\s*(jahr|monat)` („1,5-3 Jahre“, „0–12 Monate“) oder `\bab\s*\d+([,.]\d+)?\s*(jahr|monat)` („ab 6 Monaten“).
+- **Grund:**
+  - Bei einem Sportverein oder einer Familienbildungsstätte steht „Kurs“ in fast jedem Link. Dann entscheidet die Zielgruppe, nicht die Form. Für Kleinkinder ist auch „Kinder“ ein Hinweis.
+  - Mit je +1 je Wort häuften Seiten wie „Eltern-Kind-Krabbelgruppe für Familien“ bis zu 4 Punkte an. Die Seite eines einzelnen Kurses mit Altersangabe („BewegungsNest – 1,5-3 Jahre“) bekam 0.
+  - +2 statt +1, weil eine Zielgruppe mit +1 nur mit `kurs` gleichzieht. Dann entschiede wieder das Alphabet (Post SV: 88 statt 11).
+- **Risiko:** „kind“ trifft auch „Kindergarten“ oder „Kinderbetreuung“. Das ist hinzunehmen: Bei Anbietern für Kleinkinder sind das eher nahe Seiten als Rauschen, und den Kandidaten entscheiden weiter Signal und Beweis.
+
+**Nicht umgesetzt: F (`isRelevant` als Rang statt Filter).** Die Analyse hatte vorgeschlagen, Seiten mit Signal ohne Kleinkindbezug auf freie Plätze der 5 Beweise zu lassen. Das widerspräche S1, Teil 2 („`isRelevant` … bleibt hier unverändert“), kostete Beweise und gefährdete Ziel 2. Es hülfe auch nicht: `judgeProof` verlangt `relevant` über denselben Text (E2), also würde eine solche Seite nie angehängt.
+
+**Messregel „nicht erkennbar“** (für Ziel 1, ab der nächsten Messung).
+- Eine gezogene Seite, die schon auf ihrem eigenen Text den unveränderten Kleinkindbezug nicht hat, kann der Seitenfinder nach E1 und E2 nicht anhängen. Gemeint ist `isRelevant(joinWordBreaks(text), …jsonLd)`, wie in `pageSignals`. Das gilt auch bei bestem Rang, denn Signal und Beweis prüfen beide den Kleinkindbezug. Ihr Fehlschlag sagt also nichts über das Finden. Seed 49 und Seed 50 haben je zwei solche Seiten (St. Markus, KuF).
+- **Regel:** Solche Seiten stehen in `ziel1.md` getrennt als „nicht erkennbar“ und zählen nicht zu n. n ist die Zahl der übrigen gezogenen Seiten. Wird eine nicht erkennbare Seite doch wiedergefunden, zählt sie als Treffer und zu n.
+- **Ein Lauf erreicht Ziel 1** mit mindestens 8 wiedergefunden bei n ≥ 8. Ist n < 8, ist der Lauf **ungültig**, nicht verfehlt. Dann misst der nächste unbenutzte Seed an seiner Stelle, mit demselben `meiden` (Abnahme unten), und das Ergebnis nennt den Ersatz.
+- **Begründung:**
+  - Die Schwelle bleibt absolut 8. Die Regel senkt sie nicht, sie trennt nur die Ursache. Bei k ≤ 2 nicht erkennbaren Seiten heißt „8 wiedergefunden“ dasselbe, ob die k Seiten als Fehlschlag zählen oder nicht.
+  - Wie bei der Plattform-Regel aus Review M4 misst die Regel, was das Verfahren nach dem Plan leisten soll. Sie nimmt nichts hinaus, was der Plan finden will.
+  - Die Seiten aus dem Pool zu nehmen (wie M4) wäre schwächer: Ihre Plätze gingen an andere Seiten, und bis zu zwei Fehlschläge des Findens blieben folgenlos.
+  - n ≥ 8 verhindert, dass ein Seed mit vielen solchen Seiten die Messung auf wenige Fälle verkürzt.
+- **Bestimmt** in `pflege-stichprobe`:
+  - `cli.ts` ruft nach `drawSample` jede gezogene Seite einmal über `crawlFetcher` ab (robots.txt, Warteschlange je Host, Browser wie in der Erkundung), wie schon die Startseiten für M4.
+  - Neu und rein in `lib/pflege-stichprobe.ts`: `recognizable(results)` setzt je gezogener Seite `erkennbar` mit derselben Prüfung wie `pageSignals`. Dafür exportiert `lib/site-crawl.ts` die Hilfe `toddlerRef(page)` (`isRelevant(joinWordBreaks(page.text), …page.jsonLd)`), die auch `pageSignals` nutzt; es gibt also nur eine Regel. Ein gescheiterter Abruf gilt als erkennbar: Er zählt mit, und der Messlauf nennt dann seine Ursache.
+  - `Stichprobe.gezogen[]` bekommt `erkennbar: z.boolean().optional()`. Ältere Dateien ohne das Feld gelten als erkennbar.
+  - `stichprobe.md` vermerkt „nicht erkennbar“ je Seite.
+- **Ausgewertet** in `scoreZiel1`:
+  - Zeilen mit `erkennbar: false` und ohne Treffer bekommen die Ursache „nicht erkennbar (ohne Kleinkindbezug im eigenen Text)“ und `zaehlt: false`.
+  - Titel von `ziel1.md`: „x von n wiedergefunden (k nicht erkennbar)“, dazu eine Zeile „Ziel 1 in diesem Lauf: erreicht | verfehlt | ungültig (n < 8)“ und, mit `meiden`, „neu: y von m erkennbaren wiedergefunden“ für die Gegenprobe.
+  - Die Ergebniszeile schreibt `x/n` und, falls k > 0, „(k nicht erkennbar)“ in die Spalte „wiedergefunden“.
+
+**Abnahme (Schritt D2), mit Schutz gegen Überanpassung.**
+- Die Korrekturen stammen aus den Fehlschlägen von Seed 49 und 50. Die Abnahme misst deshalb mit diesen beiden **und** mit zwei frischen Seeds, 51 und 52.
+- **Frische Seeds allein prüfen kaum Neues.** Seed 51 und 52 wurden lokal mit dem Pool vom 2026-12-12 gezogen (`pnpm pipeline pflege-stichprobe --seed 51|52`). 16 ihrer 20 Seiten waren schon in 49 oder 50 gezogen. Neu wären nur 4: BRK `experimente-fuer-gross-und-klein` und `auf-entdeckungsreise-mit-papa`, famalie `krabbelgruppe-gruene-zukunft`, Post SV `kleinkindschwimmen`. Von den 29 Seiten des Pools kamen 15 in 49 oder 50 vor. Die übrigen 14 liegen bei den 7 Anbietern mit mehreren Seiten (BRK, Herzschlag, Ohana, Zoff, famalie, Mutherstudio, Post SV).
+- **Darum ziehen 51 und 52 mit „meiden“:**
+  - Neu ist `drawSample(pool, seed, n, meiden?)` mit `meiden: readonly number[]`. Es berechnet zuerst die Ziehungen dieser Seeds auf demselben Pool (`drawSample(pool, m, n)`, rein, ohne Dateien). Die Anbieter werden wie bisher mit dem Seed gemischt. Je Anbieter wird aus den Seiten gezogen, die in keiner gemiedenen Ziehung vorkamen; nur wenn er keine solche hat, aus allen.
+  - `pflege-stichprobe` bekommt `--meiden <seed,…>`. `stichprobe.json` hält `meiden` fest und je gezogener Seite `neu: boolean` (in keiner gemiedenen Ziehung).
+  - `discover.yml` bekommt die Eingabe `meiden`. Sie gilt nur mit `stichprobe` und hat das Format `^\d+(,\d+)*$`. Damit hat der Workflow 14 Eingaben.
+  - Läufe: 51 mit `meiden=49,50`, 52 mit `meiden=49,50,51`. Nach dem Pool vom 2026-12-12 ergibt das höchstens 7 bzw. 5 Seiten, die in keiner früheren Messung vorkamen, je nachdem, welche der 7 Anbieter mit mehreren Seiten der Seed zieht.
+- **Ziel 1 erreicht** heißt:
+  - alle vier gültigen Läufe (49, 50, 51 mit `meiden`, 52 mit `meiden`) ergeben mindestens 8 von n, mit n ≥ 8;
+  - **und** von den erkennbaren Seiten mit `neu: true` aus 51 und 52 zusammen sind mindestens 80 % wiedergefunden, aufgerundet (Gegenprobe; bei 10 Seiten also 8). Das ist dieselbe Quote wie 8 von 10, gemessen nur an Seiten, aus denen keine Korrektur abgeleitet ist. Sind es weniger als 5 solche Seiten, zählt die Gegenprobe nicht, und ein weiterer Lauf (53 mit `meiden=49,50,51,52`) kommt dazu.
+- Läufe: `discover.yml`, `lauf=pflege`, `modus=trocken`, nacheinander (concurrency-Gruppe `daten`), auf dem Commit mit A–G und der Messregel.
+- Die Ziehung hängt am Datum (künftige Termine). Ändert sich der Pool bis zur Abnahme, ziehen auch 49 und 50 andere Seiten. Das ist hinzunehmen, die Läufe sind dann unabhängiger. Das Ergebnis nennt die Zahl der Seiten mit `neu: true`.
+- Ziel 4 gilt im selben Lauf wie bisher (`lauf.json`).
+- **Nur wenn danach noch etwas verfehlt ist:** Schritt E (N3 b, eine Wiederholung mit Haiku bei `ohne-ertrag`), dann alle vier Läufe noch einmal. Verfehlt es auch dann, entscheidet der Nutzer neu (N3).
+
+**Wirkung im Modus `alle` (Entdecken, Plan 0050, E4.1).** `exploreSite` ist dieselbe; `findPages` gibt alle Seiten ans Bewerten und nutzt `pageSignals` nicht.
+- **A gilt:** keine RSS- und Kommentarfeeds, keine Anmelde- und Login-Links mehr unter den 20 Seiten. Gesperrte Seiten kosten nichts. Mehr echte Seiten im Budget.
+- **B gilt** mit den Startseiten des Modus: Fund-URL und Wurzel. Die Wurzel trägt nichts bei, die Fund-URL auf einer Unterseite gibt ihren Geschwistern Vorrang (`/kurse/babyschwimmen` → `/kurse/*`). Das hilft dem Bewerten, das Programmseiten neben der Fund-Seite braucht.
+- **C und G gelten** ebenso. G zieht im Bewerten Seiten für Kinder und Familien vor die übrigen Kurse eines Sportvereins oder einer Bildungsstätte; das ist dort gewollt.
+- **D gilt** über `proveYield`: Ein Kandidat auf Wix mit zerlegten Wörtern fällt nicht mehr fälschlich mit „kein Baby- oder Kleinkindbezug im abgerufenen Text“ durch.
+- **E gilt nicht** (keine Signale im Modus `alle`).
+- Gemessen wird die Wirkung mit dem nächsten Entdecken-Eval (Plan 0050, E6). Eine eigene Messung braucht es nicht, denn A–C und G ordnen nur um und sparen Abrufe. Das Bewerten sieht weiter höchstens 20 Seiten.
+
+**Tests** (test-first; Namen mit „Nachtrag 4, <Buchstabe>“):
+- `lib/site-crawl.test.ts`:
+  - A: „nur iCal-Feeds kommen in die Warteschlange, RSS und Kommentarfeeds nicht (Nachtrag 4, A)“: Eine Seite mit `feeds` `/feed/`, `/comments/feed/` und `/termine.ics` reiht nur die `.ics` ein.
+  - A: „neverVisit: Segmente feed, comments, author und Query anmelden, login, redirect, replytocom; feedback, autorenlesung und ?anmeldung=offen nicht (Nachtrag 4, A)“.
+  - A: „robots.txt-gesperrte Seite kostet 0 und verdrängt nichts (Nachtrag 4, A, wie Zoff)“: 35 gesperrte Links (`gesperrt: true`, Kosten 0) vor dem Ziel im Alphabet. Das Ziel wird besucht; `fetches` zählt nur echte Abrufe, `gesperrt` nennt alle 35.
+  - A: „Anmelde-Links mit Weiterleitung verdrängen das Ziel nicht (Nachtrag 4, A, wie FBS)“: 11 Links `…/?anmelden` (Score 3, Kosten 3) vor dem Ziel mit Score 2. Das Ziel wird besucht.
+  - B: „Geschwister im Verzeichnis einer Startseite vor fremden Ordnern (Nachtrag 4, B, wie Musication)“.
+  - B: „gleicher Wortstamm des letzten Segments (Nachtrag 4, B, wie KuF: kindertheaterreihe_januar → _februar); Stamm unter 5 Zeichen und Wurzel als Startseite geben nichts“.
+  - B: `affinity` direkt: +2, +2, +4, 0 bei fremdem Host.
+  - C: „Datum, Uhrzeit oder Monat und Jahr im Linktext +1, höchstens einmal (Nachtrag 4, C, wie Herzschlag)“.
+  - D: „Wix-Text mit Umbruch im Wort ist relevant (Nachtrag 4, D, wie Happy Bellies)“: `pageSignals` mit „Rü\nckbildung“ und 3 künftigen Daten ist Kandidat.
+  - E: „2 künftige Daten und eine Uhrzeitspanne sind ein Signal (Nachtrag 4, E, wie Mutherstudio)“; mit 2 Daten ohne Spanne „kein Terminsignal“; mit Spanne „10–11 Uhr“ ohne Minuten keins.
+  - Modus `alle`: „Geschwister der Fund-URL zuerst (Nachtrag 4, B im Modus alle)“ mit `findScope` und `{ maxFetches: 20, freeStarts: false }`.
+- `io/site-crawl.test.ts`: „gesperrt vor dem ersten Abruf: kein Seitenabruf, Kosten 0; gesperrt am Weiterleitungsziel: Kosten der Weiterleitung (Nachtrag 4, A)“, mit `fetchImpl` und einer robots.txt mit `Disallow`.
+- `lib/relevance.test.ts` (neu, wenn es ihn nicht gibt): „joinWordBreaks: Umbruch zwischen Kleinbuchstaben weg, Absatz und Großbuchstabe bleiben (Nachtrag 4, D)“, dazu „isRelevant unverändert: ohne joinWordBreaks trifft ‚Rü\nckbildung‘ nicht“.
+- `lib/discover.test.ts`: „proveYield mit zerlegtem Wort (Nachtrag 4, D)“.
+- `io/pflege.test.ts`: „Beweis: relevant über den zusammengezogenen Text (Nachtrag 4, D)“.
+- `lib/pflege-stichprobe.test.ts`:
+  - „nicht erkennbar zählt nicht zu n; wiedergefunden trotz nicht erkennbar zählt (Nachtrag 4, Messregel)“;
+  - „n < 8 ist ungültig, nicht verfehlt“;
+  - „recognizable: gescheiterter Abruf gilt als erkennbar“;
+  - „Ergebniszeile x/n (k nicht erkennbar)“;
+  - „stichprobe.json ohne erkennbar gilt als erkennbar“.
+- `lib/site-crawl.test.ts`, G:
+  - „Zielgruppe vor Form: ‚Kindersport‘ vor 60 Erwachsenenkursen (Nachtrag 4, G, wie Post SV)“;
+  - „Altersangabe im Linktext zählt als Zielgruppe (Nachtrag 4, G, wie Herzschlag: ‚1,5-3 Jahre‘, ‚ab 6 Monaten‘)“;
+  - „Zielgruppe zählt einmal: ‚Eltern-Kind-Krabbelgruppe für Familien‘ gibt +2, nicht +4 (Nachtrag 4, G)“.
+- `lib/pflege-stichprobe.test.ts`, Gegenprobe: „meiden: Seiten aus den Ziehungen der gemiedenen Seeds kommen nur, wenn ein Anbieter keine andere hat (Nachtrag 4, D2)“; „meiden über denselben Pool ist reproduzierbar, unabhängig von der Reihenfolge“; „gemiedene Seeds berechnet, keine Dateien“.
+- `scripts/lib/discover-workflow.test.ts`: Eingabe `meiden` nur mit `stichprobe`, Format `^\d+(,\d+)*$`, wird als `--meiden` an `pflege-stichprobe` gegeben; abgelehnt ohne `stichprobe` und bei falschem Format.
+
+**Schritte.**
+- **D1 – Korrekturen A–G, Messregel und `meiden`:** test-first, `pnpm verify`. Weil `discover.yml` unter `.github/` in `FULL` steht (`scripts/lib/e2e-map.ts`), läuft `pnpm e2e:local --affected` (lokal `app` und `theme`); kein `/browser-review`, keine UI. `/arch-review` ist nicht nötig: kein neues Modul, keine Abhängigkeit, kein Schema des Datenvertrags (optionale Felder `erkennbar`, `neu` und `meiden` in `stichprobe.json`, einer Datei unter `runs/`), voraussichtlich unter 200 Zeilen ohne Tests. `io/pflege.ts`, `cli.ts` und `discover.yml` ändert gleichzeitig die Überarbeitung von S2; die Zeilen hier sind klein und kommen nach deren Commit.
+- **D2 – Abnahme** wie oben, vier Seeds. Die Zeilen kommen nach `evals/results.md`.
+- **E** nur nach D2 und wie dort beschrieben, dann **F** (Trockenlauf erste Hälfte) wie in Nachtrag 3.
 
 ## Nutzerentscheide (entschieden 2026-12-12, nach Empfehlung; Nachtrag 3)
 

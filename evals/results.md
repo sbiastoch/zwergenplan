@@ -56,7 +56,7 @@ Beleg für Plan 0049, Nachtrag 2, Schritt C (m6): Steht ein Live-Angebot an eine
 
 **Nebenbefund für die Katalogpflege:** Ohana Burgfarrnbach (Physio Aktiv, Hintere Straße 112, 90768 Fürth) liegt in der Region Fürth und hat Baby-, Mini- und Maxi-Kurse. Die Adresse ist dieselbe wie beim Ort `hebammen-wunderwerk` („Zentrum für Therapie & Training“). Kandidat für einen zweiten Ohana-Ort.
 
-## Seitenfinder – Ziel 1, Wiederfinden (2026-10-31)
+## Seitenfinder – Ziel 1, Wiederfinden
 
 Plan 0049, S1, E6: Katalogkopie, 10 Anbieter, je eine erreichbare, nicht abgedeckte Seite entfernt, `pnpm pipeline pflege --dry-run --katalog <kopie> --only <10>`, Modell Haiku/`high`, Modus trocken. Soll ≥ 8 von 10.
 
@@ -65,8 +65,12 @@ Plan 0049, S1, E6: Katalogkopie, 10 Anbieter, je eine erreichbare, nicht abgedec
 | 2026-10-31 | 1 | 49 | 342062f | 2/10 | 3 | – | 200 | 13 Min. |
 | 2026-10-31 | A2 | 49 | 50589d5 | 6/10 | 9 | – | 200 | 19 Min. |
 | 2026-10-31 | B2 | 50 | 50589d5 | 6/10 | 8 | – | 200 | 21 Min. |
+| 2026-12-12 | 48957356509 | 49 | d81147b | 2/10 | 2 | – | 277 (+ 86) | 22 Min. |
+| 2026-12-12 | 48957364636 | 50 | d81147b | 3/10 | 5 | – | 291 (+ 79) | 23 Min. |
 
 Jeder Anbieter brauchte in jedem Lauf alle 20 Abrufe. Kosten 0,03–0,13 $ je Lauf (Schätzung zum API-Gegenwert). Fehlschläge: Budget 3, Haiku ohne Angebot 2, Signal 2 (Plan 0049, „S1, Teil 2“). Die Läufe A (5/10) und B (4/10) liegen zwischen den Korrekturen.
+
+Seit Plan 0049, Nachtrag 3 (Zeilen ab 2026-12-12): Lauf in Actions (`discover.yml`, `lauf=pflege`, `stichprobe=<Seed>`), Stichprobe aus `pnpm pipeline pflege-stichprobe`, Zeile aus `ziel1.md`. Gezogen wird nicht mehr `url` oder Wurzel eines Eintrags, Abrufe stehen als „gezählt (+ Startseiten)“, Budget 30 ohne Startseiten. Pool am 2026-12-12: 14 Anbieter mit 29 Seiten; Seed 49 und 50 teilen sich 6 Anbieter und 5 Seiten. Fehlschläge 49: Budget 5 (Rangfolge: Anmelde-Links, RSS als iCal, gesperrte Seiten kosteten 1, keine Nähe zu den eigenen Seiten), Signal 3 (Wix-Umbruch im Wort, Einzelkurs mit zwei Daten, St. Markus ohne Kleinkindbezug). Fehlschläge 50: dieselben 5 Seiten wie in 49, dazu Budget 2 (Post SV, Herzschlag: Zielgruppe zählt nicht). Analyse und Korrekturen: Plan 0049, Nachtrag 4.
 
 ## Extraktion
 
