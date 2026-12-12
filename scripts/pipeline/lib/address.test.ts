@@ -94,6 +94,11 @@ describe("normalizeAddress", () => {
     expect(normalizeAddress("Turnhalle Fürther Straße 3, Nürnberg").streetCore).toBe("Fürther Straße 3");
     expect(normalizeAddress("Fürther Straße 12a, 90429 Nürnberg")).not.toHaveProperty("streetCore");
     expect(normalizeAddress("Am Plärrer 1, 90443 Nürnberg")).not.toHaveProperty("streetCore");
-    expect(normalizeAddress("Untere Turnstraße 5, Nürnberg").streetCore).toBe("Turnstraße 5");
+    // Wörter, die zum Straßennamen gehören, bleiben dran (Review 8, Minor; zoff-harmonie: Vordere Sterngasse)
+    expect(normalizeAddress("Untere Turnstraße 5, Nürnberg")).not.toHaveProperty("streetCore");
+    expect(normalizeAddress("Vordere Sterngasse 1, 90402 Nürnberg")).not.toHaveProperty("streetCore");
+    expect(normalizeAddress("Turnhalle Vordere Sterngasse 1, Nürnberg").streetCore).toBe("Vordere Sterngasse 1");
+    expect(normalizeAddress("Pfarrsaal An der Alten Allee 4, Fürth").streetCore).toBe("An der Alten Allee 4");
+    expect(normalizeAddress("Gemeindehaus Am Ring 3, Fürth").streetCore).toBe("Am Ring 3");
   });
 });

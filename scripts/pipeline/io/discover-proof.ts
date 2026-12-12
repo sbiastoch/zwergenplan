@@ -46,7 +46,9 @@ interface OhneErtrag {
 export type Proof =
   /**
    * `termine`: alle gebauten Termine für 0–3 mit Lage, für den Ertrag im Eval (Plan 0050, E6); `ohne`: Terminseiten
-   * ohne Ertrag (E4.4); `fetched`: der Abruf, für den Neuaufbau ohne neuen Abruf
+   * ohne Ertrag, die wegfallen (E4.4); `behalten`: Terminseiten, deren Abruf vorübergehend scheiterte (429, 503, Netz):
+   * sie bleiben im Eintrag, der Nachtlauf versucht sie wieder (S3-Korrekturen, Review 8, M3); `fetched`: der Abruf,
+   * für den Neuaufbau ohne neuen Abruf
    */
   | {
       kind: "ja";
@@ -55,6 +57,7 @@ export type Proof =
       calls: CallRecord[];
       termine: Termin[];
       ohne: OhneErtrag[];
+      behalten: OhneErtrag[];
       fetched: FetchedProvider;
     }
   | {
@@ -242,7 +245,13 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     mit: [...merged.mit, ...rescued],
     ohne: merged.ohne.filter((u) => !rescued.includes(u)),
   };
-  const ohne = pagesYield.ohne.map((url) => ({ url, grund: why(url) }));
+  // vorübergehend gescheiterter Abruf: kein Befund über die Seite, sie bleibt (Review 8, M3)
+  const temporary = (url: string): boolean => {
+    const unit = input.units.find((u) => u.id === unitIdOf({ url }));
+    return unit?.status === "fehler" && technicalFetch(unit);
+  };
+  const ohne = pagesYield.ohne.filter((u) => !temporary(u)).map((url) => ({ url, grund: why(url) }));
+  const behalten = pagesYield.ohne.filter(temporary).map((url) => ({ url, grund: why(url) }));
   const yielded = proveYield(offers, entry.id, input.text, now);
   const found = termineOf(offers, entry.id, entry);
   if (yielded.ok)
@@ -253,6 +262,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
       calls: r.calls,
       termine: found,
       ohne,
+      behalten,
       fetched: input,
     };
   // eine Seite mit Ertrag, aber kein Beweis (kein Babybezug im Text): sagt etwas über den Kandidaten

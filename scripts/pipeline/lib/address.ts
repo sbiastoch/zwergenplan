@@ -28,17 +28,25 @@ const POSTCODE_CITY = /^(\d{5})\s+(.+)$/;
 const STREET_SUFFIX = /(?:straße|weg|gasse|platz|ring|allee|damm|ufer|steig|pfad|anger)$/iu;
 /** Endung als eigenes Wort („Fürther Straße“): der Straßenname beginnt ein Wort davor */
 const STREET_ALONE = /^(?:Straße|Weg|Gasse|Platz|Ring|Allee|Damm|Ufer|Steig|Pfad|Anger)$/u;
+/**
+ * Wörter, die vor dem Straßennamen zu ihm gehören („Vordere Sterngasse“, „An der Alten Allee“): Sie bleiben dran,
+ * sonst fände Stufe 2 eine andere Straße (Plan 0050, Review 8, Minor)
+ */
+const STREET_PREFIX =
+  /^(?:(?:Vorder|Hinter|Ober|Unter|Mittler|Alt|Neu|Groß|Klein|Äußer|Inner|Hoh)e[nrs]?|Am|An|Auf|Im|In|Zum|Zur|Beim?|Hinterm|Unterm|Überm|Vorm|der|die|den|dem|St\.|Sankt)$/u;
 
 /**
  * Straße ab ihrem Namen: das letzte Wort vor der Hausnummer mit Straßen-Endung, bei allein stehender Endung („Fürther
- * Straße“) das Wort davor. `undefined`, wenn nichts davorsteht.
+ * Straße“) das Wort davor, samt Wörtern wie „Vordere“ oder „An der“ (`STREET_PREFIX`). `undefined`, wenn nichts
+ * davorsteht.
  */
 function streetCoreOf(street: string): string | undefined {
   const words = street.split(" ");
   const nr = words.findIndex((w) => /^\d/.test(w));
   const j = words.slice(0, nr < 0 ? words.length : nr).findLastIndex((w) => STREET_SUFFIX.test(w));
   if (j < 0) return undefined;
-  const start = STREET_ALONE.test(words[j] ?? "") ? j - 1 : j;
+  let start = STREET_ALONE.test(words[j] ?? "") ? j - 1 : j;
+  while (start > 0 && STREET_PREFIX.test(words[start - 1] ?? "")) start--;
   return start > 0 ? words.slice(start).join(" ") : undefined;
 }
 

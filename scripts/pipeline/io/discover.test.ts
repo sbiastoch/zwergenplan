@@ -1067,6 +1067,39 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
     expect(messages[0]).not.toMatch(/## SEITE: https:\/\/krabbelzwerge\.example\.net\/kurse/);
   });
 
+  it("vorübergehend nicht abrufbare Seite bleibt im Eintrag, mit Hinweis (Review 8, M3)", async () => {
+    const d = tempData();
+    const f = {
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", [KURSE, KURSE2]) },
+    };
+    const base = deps(f);
+    const r = await run(d, f, {
+      deps: {
+        ...base,
+        crawlFetch: siteOf({ [SITE]: linking(KURSE, KURSE2) }),
+        fetchInputs: async (plan, catalog, today) => {
+          const out = await base.fetchInputs(plan, catalog, today);
+          for (const input of Object.values(out.inputs))
+            input.units = input.units.map((u) =>
+              u.id === `seite:${KURSE2}`
+                ? { ...u, status: "fehler", reason: `${KURSE2}: HTTP 503`, klasse: "voruebergehend", text: "" }
+                : u,
+            );
+          return out;
+        },
+      },
+    });
+    expect(r.regions[0]?.adopted.map((a) => a.id)).toEqual(["krabbelzwerge-gostenhof"]);
+    expect(r.regions[0]?.adopted[0]?.notes?.join("\n")).toMatch(
+      /Seite vorübergehend nicht abrufbar, behalten: https:\/\/krabbelzwerge\.example\.net\/babykurse/,
+    );
+    const entry = ProvidersFile.parse(parse(readFileSync(join(d.runDir, "providers.yaml"), "utf8"))).find(
+      (p) => p.id === "krabbelzwerge-gostenhof",
+    );
+    expect(entry?.programme.map((g) => g.url)).toEqual([KURSE, KURSE2]);
+  });
+
   it("Seite ohne Ertrag fällt aus dem Eintrag; die Rohdatei entsteht neu ohne ihre Einheit", async () => {
     const d = tempData();
     const f = {

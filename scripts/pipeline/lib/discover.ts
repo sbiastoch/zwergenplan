@@ -486,9 +486,16 @@ export function entryFromAssessment(
   const termineTexts = programme
     .filter((g) => g.use === "termine")
     .flatMap((g) => ctx.pageTexts?.get(normalizeUrl(g.url) ?? g.url) ?? []);
+  // verglichen mit den Adressen aller Orte und der Gemeinde der behaltenen (die Adresse nennt die Stadt nicht immer;
+  // ein Katalog-Ort gilt für die Stadt seiner Region; Review 8, M2)
   const towns = missingTowns(
     termineTexts,
-    a.venues.map((v) => v.address),
+    located.map((x) => ({
+      address: x.v.address,
+      municipality: inside.some((i) => i.v === x.v)
+        ? (x.g?.municipality ?? (x.g?.catalogRegion ? REGIONS[x.g.catalogRegion].name : undefined))
+        : undefined,
+    })),
   );
   if (towns.length > 0) notes.push(`Terminseiten nennen Städte ohne Ort im Eintrag: ${towns.join(", ")}`);
   const omitted = [

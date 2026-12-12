@@ -4,7 +4,7 @@
  * Seite und Programmseiten der zweiten Runde. Eigenes Modul, weil `lib/discover.ts` schon über 1000 Zeilen hat; es
  * importiert nichts aus `lib/discover.ts` (kein Zyklus).
  */
-import { REGIONS, type RegionId } from "../../../src/domain/regions.ts";
+import { REGION_IDS, REGIONS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { forUnderThree } from "./eval-discover.ts";
 import type { FindPage } from "./site-crawl.ts";
@@ -20,6 +20,15 @@ const ASSESS_MAX_LINKS = 300;
 /** „Region: Nürnberg (Gebiet: Stadt Nürnberg)“: Region mit Gebiet für die Nachrichten ans Modell (Plan 0050, S2c) */
 export const regionLine = (region: RegionId): string =>
   `Region: ${REGIONS[region].name} (Gebiet: ${REGIONS[region].territory.label})`;
+
+/**
+ * „Weitere Regionen: Fürth (Gebiet: …)“: Ein Ort im Gebiet einer anderen Region zählt beim Aufnehmen auch, der Eintrag
+ * bekommt dann deren Region (S3-Korrekturen, K3.2; ADR 0029, Nachtrag 2026-12-12)
+ */
+const otherRegionsLine = (region: RegionId): string =>
+  `Weitere Regionen: ${REGION_IDS.filter((r) => r !== region)
+    .map((r) => `${REGIONS[r].name} (Gebiet: ${REGIONS[r].territory.label})`)
+    .join("; ")}`;
 
 /** Kandidat, wie `Find` in `lib/discover.ts` (strukturell, sonst entstünde ein Zyklus) */
 interface FindLike {
@@ -71,6 +80,7 @@ export function assessPagesMessage(
     .map((l) => `${l.label.replace(/\s+/g, " ").slice(0, 80)} -> ${l.url}`);
   return [
     regionLine(region),
+    otherRegionsLine(region),
     `Kandidat: ${find.name} (gefunden über ${find.quelle}: ${find.warum})`,
     `Abgerufene Seiten: ${pages.length} (Fund-Seite zuerst)`,
     ...sections,
@@ -103,23 +113,44 @@ export function withoutLinks(pages: readonly FindPage[], blocked: ReadonlySet<st
   return pages.map((p) => ({ ...p, links: p.links.filter((l) => !blocked.has(l.url)) }));
 }
 
-/** „90547 Stein“, „91438 Bad Windsheim“, „90451 Nürnberg-Eibach“ */
-const PLZ_TOWN = /\b(\d{5})\s+((?:(?:Bad|St\.|Sankt)\s+)?\p{Lu}[\p{L}]+(?:-\p{Lu}[\p{L}]+)*)/gu;
+/**
+ * „PLZ Ort“ nur im Adress-Kontext (Review 8, M1): am Zeilenanfang, nach einem Komma oder nach „Straße Nr“; davor keine
+ * Ziffer, kein „-“ und kein „/“ (Kurs- und Telefonnummern). Der Ort ist ein Wort mit großem Anfangs- und sonst kleinen
+ * Buchstaben („PEKiP“ nicht), optional „Bad“, „St.“ oder „Sankt“ davor und Teile mit Bindestrich, und danach endet die
+ * Angabe (Zeilenende oder Satzzeichen; „91234 Babymassage für …“ nicht). PLZ nur 90000–91999: Nürnberg, Fürth und ihr
+ * Umland bis Schwabach, Erlangen und Bad Windsheim. Ein Termin weiter weg ist kein Fall für K4: Solche Orte nimmt das
+ * Bewerten selbst auf (Prompt), und der Geocoder lässt sie als „außerhalb“ weg. Eine Gemeindeliste gibt es im Repo nicht;
+ * sie wäre neue Pflege für denselben Zweck.
+ */
+const PLZ_TOWN =
+  /(?:^|,|(?<=\p{L}\.?[ \t][1-9]\d{0,3}[a-z]?\s))[ \t]*(9[01]\d{3})[ \t]+((?:(?:Bad|St\.|Sankt)[ \t]+)?\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)*)(?=[ \t]*(?:$|[,;.:()]))/gmu;
+
+/** Wörter in Kleinschrift, mit Leerzeichen gerahmt, für den Vergleich ganzer Wörter („Fürther“ ist nicht „Fürth“) */
+const words = (s: string): string =>
+  ` ${s
+    .toLowerCase()
+    .split(/[^\p{L}\d]+/u)
+    .filter(Boolean)
+    .join(" ")} `;
 
 /**
  * Städte auf den Terminseiten ohne Ort im Eintrag (Plan 0050, S3-Korrekturen, K4): jede „PLZ Ort“ der Texte, deren PLZ
- * und Stadt (Teil vor dem Bindestrich) in keiner Adresse des Bewertens steht. Die Extraktion legt Termine an fremden
- * Orten sonst an den ersten Ort (`prompt/extract.md`, „Hauptort“). Jede Stadt einmal, in der Reihenfolge der Texte.
+ * und Stadt (Teil vor dem Bindestrich) weder in einer Adresse des Bewertens noch als Gemeinde eines Geocoder-Treffers
+ * steht, verglichen auf ganze Wörter (Review 8, M2). Die Extraktion legt Termine an fremden Orten sonst an den ersten
+ * Ort (`prompt/extract.md`, „Hauptort“). Jede Stadt einmal, in der Reihenfolge der Texte.
  */
-export function missingTowns(texts: readonly string[], addresses: readonly string[]): string[] {
-  const known = addresses.map((a) => a.toLowerCase());
+export function missingTowns(
+  texts: readonly string[],
+  places: ReadonlyArray<{ address: string; municipality?: string | null | undefined }>,
+): string[] {
+  const known = places.flatMap((p) => [words(p.address), ...(p.municipality ? [words(p.municipality)] : [])]);
   const out: string[] = [];
   for (const text of texts)
     for (const m of text.matchAll(PLZ_TOWN)) {
       const [, plz = "", town = ""] = m;
       const city = town.split("-")[0] ?? town;
       if (out.includes(city)) continue;
-      if (known.some((a) => a.includes(plz) || a.includes(city.toLowerCase()))) continue;
+      if (known.some((k) => k.includes(` ${plz} `) || k.includes(words(city)))) continue;
       out.push(city);
     }
   return out;

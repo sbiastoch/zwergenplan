@@ -222,13 +222,17 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     // Plan 0050, S2c: je Stufe gilt der erste Treffer im Gebiet (unbekannte Gemeinde zählt dazu). Liegt einer nur in der
     // bbox (Erlangen für Nürnberg), läuft die nächste Stufe; gilt erst, wenn keine einen im Gebiet findet.
     // S3-Korrekturen, K3: ebenso ein Treffer außerhalb der bbox, der in der bbox einer anderen Region (Kraftshof für
-    // Fürth) oder in einem Kreis des Gebiets liegt (Cadolzburg-West); über Region und Verbleib entscheidet das Aufnehmen.
+    // Fürth) oder in einem Kreis des Gebiets einer Region liegt (Cadolzburg-West); über Region und Verbleib entscheidet das Aufnehmen.
     // Außerhalb aller bboxen zählt nur der Kreis, nicht der Gemeindename: Fürth im Odenwald heißt auch „Fürth“, liegt
     // aber im Kreis Bergstraße und bleibt „kein Treffer“
     let outside: Ort | undefined;
+    // Kreis im Gebiet irgendeiner Region, nicht nur der angefragten: Cadolzburg-West ist im Nürnberger Lauf ebenso
+    // „außerhalb“ wie im Fürther (Review 8, Minor)
     const nearby = (h: Hit) =>
-      REGION_IDS.some((r) => inBounds(h, REGIONS[r].bbox)) ||
-      territory.counties?.includes(h.address?.["county"] ?? "") === true;
+      REGION_IDS.some(
+        (r) =>
+          inBounds(h, REGIONS[r].bbox) || REGIONS[r].territory.counties?.includes(h.address?.["county"] ?? "") === true,
+      );
     const pick = (hits: Hit[], stufe: 1 | 2 | 3, fallback: string): Ort | undefined => {
       const hit = hits.find((h) => inRegion(h) && status(h) !== "draussen");
       const near = hits.find((h) => inRegion(h)) ?? hits.find(nearby);

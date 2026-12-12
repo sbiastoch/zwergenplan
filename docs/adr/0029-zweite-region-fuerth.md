@@ -57,6 +57,6 @@ Punkt 2 („gehört zur Region des Laufs“) gilt nicht mehr wörtlich. Das Entd
 - Gewählt wird die Region mit den meisten solchen Orten. Bei Gleichstand gewinnt die Region des Laufs, dann die Reihenfolge von `REGION_IDS`.
 - Passt keine Region, gelten die bisherigen Regeln des Laufs: Liegen alle Orte draußen, wird verworfen, sonst entsteht ein Klärfall.
 
-Damit kann ein Eintrag Orte aus dem Gebiet einer anderen Region behalten. Das Schema bleibt erfüllt, denn alle Orte liegen in der bbox der gewählten Region. Die Regel des Nachtrags 2026-10-30 („`region` nur auf die Region, deren Gebiet alle Orte enthält“) ist damit für das Entdecken ersetzt.
+Die Nachricht ans Bewerten nennt dazu die übrigen Regionen mit ihrem Gebiet, und ein Ort in irgendeinem davon genügt zum Aufnehmen. Damit kann ein Eintrag Orte aus dem Gebiet einer anderen Region behalten. Das Schema bleibt erfüllt, denn alle Orte liegen in der bbox der gewählten Region. Die Regel des Nachtrags 2026-10-30 („`region` nur auf die Region, deren Gebiet alle Orte enthält“) ist damit für das Entdecken ersetzt.
 
 Anlass war musikfuechse: Katalog-Region Nürnberg, Orte in Kraftshof (Nürnberg) und Poppenreuth (Fürth). Der Fürther Lauf fand den Anbieter zuerst und ließ Kraftshof weg, Ertrag 0/45. Die Alternative „Region nach Sitz neu bestimmen“ hatte damit eine sichtbare Folge.

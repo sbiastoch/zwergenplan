@@ -628,8 +628,11 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
       });
 
       it("unter Nürnberg gefunden, Orte nur in Fürth: Region Fürth", () => {
-        const one = { ...assessed, venues: [two.venues[1] ?? assessed.venues[0]] };
-        const r = entryFromAssessment(one as AssessEntry, { ...ctx, geos: [poppenreuth] });
+        const one = {
+          ...assessed,
+          venues: [{ name: "Pfarrscheune", address: "Poppenreuther Straße 134, 90765 Fürth" }],
+        };
+        const r = entryFromAssessment(one, { ...ctx, geos: [poppenreuth] });
         if (!r.ok) throw new Error(r.grund);
         expect(r.entry.region).toBe("fuerth");
       });
@@ -661,7 +664,10 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
         const r = entryFromAssessment(assessed, {
           ...ctx,
           pageTexts: new Map([
-            [normalizeUrl(termin) ?? termin, "Dienstags in 90429 Nürnberg, donnerstags in 91126 Schwabach"],
+            [
+              normalizeUrl(termin) ?? termin,
+              "Dienstags: Gemeindehaus, 90429 Nürnberg\nDonnerstags: Pfarrsaal, 91126 Schwabach",
+            ],
           ]),
         });
         if (!r.ok) throw new Error(r.grund);
@@ -671,10 +677,21 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
         expect(r.notes).toContain(`Terminseiten nennen Städte ohne Ort im Eintrag: Schwabach`);
       });
 
+      it("Adresse ohne Stadt: die Gemeinde des Treffers zählt, kein hint (Review 8, M2)", () => {
+        const ohneStadt = { ...assessed, venues: [{ name: "Gemeindehaus", address: "Gemeindehaus St. Paul" }] };
+        const r = entryFromAssessment(ohneStadt, {
+          ...ctx,
+          pageTexts: new Map([[normalizeUrl(termin) ?? termin, "Gemeindehaus St. Paul, 90429 Nürnberg"]]),
+        });
+        if (!r.ok) throw new Error(r.grund);
+        expect(r.entry.programme.find((g) => g.url === termin)?.hint).toBeUndefined();
+        expect(r.notes.join()).not.toMatch(/Städte ohne Ort/);
+      });
+
       it("zu viele Städte: hint über 200 Zeichen, Klärfall", () => {
         const towns = Array.from(
           { length: 12 },
-          (_, i) => `9${1000 + i} Ortschaftsname${String.fromCharCode(65 + i)}hausen`,
+          (_, i) => `9${1000 + i} Ortschaftsname${String.fromCharCode(97 + i)}hausen`,
         );
         const r = entryFromAssessment(assessed, {
           ...ctx,

@@ -206,12 +206,27 @@ describe("proveEntry: Ertrag je Seite und Gründe", () => {
     expect(p).not.toHaveProperty("technisch");
   });
 
-  it("technischer Fehler einer Seite, die andere mit Ertrag: ja", async () => {
+  it("technischer Fehler einer Seite, die andere mit Ertrag: ja, die Seite bleibt im Eintrag (Review 8, M3)", async () => {
     const p = await proveEntry(
       entry,
       ctx({ fetchInputs: fetchWith({ [K1]: "HTTP 503" }), extractor: extractor((u) => u === K2) }),
     );
     expect(p.kind).toBe("ja");
+    if (p.kind !== "ja") return;
+    // vorübergehend (429/503): nicht streichen, nur vermerken; der Nachtlauf versucht es wieder
+    expect(p.ohne).toEqual([]);
+    expect(p.behalten).toEqual([{ url: K1, grund: `nicht abrufbar: ${K1}: HTTP 503` }]);
+  });
+
+  it("404 einer Seite, die andere mit Ertrag: Seite gestrichen, nicht behalten", async () => {
+    const p = await proveEntry(
+      entry,
+      ctx({ fetchInputs: fetchWith({ [K1]: "HTTP 404" }), extractor: extractor((u) => u === K2) }),
+    );
+    expect(p.kind).toBe("ja");
+    if (p.kind !== "ja") return;
+    expect(p.ohne).toEqual([{ url: K1, grund: `nicht abrufbar: ${K1}: HTTP 404` }]);
+    expect(p.behalten).toEqual([]);
   });
 
   it("Seite von robots.txt gesperrt, die andere mit Ertrag: ja (K1)", async () => {

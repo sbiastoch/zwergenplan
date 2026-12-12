@@ -667,6 +667,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
         }
         // Seiten ohne Ertrag fallen aus dem Eintrag; die Rohdatei entsteht neu mit dem endgültigen Eintrag (E4.3)
         let rawDir = join(dir, round);
+        for (const x of proof.behalten)
+          notes.push(`Seite vorübergehend nicht abrufbar, behalten: ${x.url} (${x.grund})`);
         if (proof.ohne.length > 0) {
           for (const x of proof.ohne) notes.push(`Seite ohne Ertrag weggelassen: ${x.url} (${x.grund})`);
           entry = withoutPages(

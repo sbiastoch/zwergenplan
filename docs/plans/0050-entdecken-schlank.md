@@ -678,6 +678,10 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
    - Die Erkundung hat die robots.txt der Website und der besuchten Plattformen geladen.
    - Gesperrte Links fallen vor dem Bewerten aus der Linkliste der Seiten und damit aus `allowedUrls` (`withoutLinks` in `lib/discover-pages.ts`). Der Bericht nennt ihre Zahl als Hinweis.
    - Links auf nie besuchte Hosts prüft erst der Beweis, über Punkt 2 und die zweite Runde.
+   - **Reihenfolge (Review 8, Minor):** Welche robots.txt schon geladen ist, hängt davon ab, welche der bis zu 4 parallelen Kandidaten ihre Erkundung schon beendet haben. Ein Link auf eine Plattform, die erst ein späterer Kandidat besucht, geht beim früheren noch ins Bewerten. Das ändert das Ergebnis nicht, nur den Weg: Punkt 2 und die zweite Runde fangen ihn. Läufe mit denselben Kandidaten können sich dadurch in der Zahl der Hinweise „von robots.txt gesperrt“ unterscheiden.
+4. **Vorübergehende Fehler streichen keine Seite (Review 8, M3):** Scheitert der Abruf einer Terminseite mit Klasse `voruebergehend` (429, 503, Netz) und hat eine andere Seite Ertrag, bleibt sie im Eintrag. Der Bericht vermerkt „Seite vorübergehend nicht abrufbar, behalten“, und der Nachtlauf versucht sie wieder. Gestrichen wird eine Seite nur bei `dauerhaft`, `gesperrt` oder wenn sie nach der Extraktion keinen Ertrag hat (`Proof.behalten` neben `ohne`).
+
+**Mehrkosten (Review 8, Minor):** Punkt 1 lässt die etwa 10 Kandidaten je Lauf, die bisher am ersten gescheiterten Seitenabruf endeten, bis zur Extraktion laufen. Bei etwa 3 Seiten je Kandidat und $0,06 je Extraktionsaufruf (S3: $16,5 für 270 Aufrufe) sind das etwa $2 je Lauf, mit zweiter Runde und Neuaufbau bis $5.
 
 **Tests (test-first):**
 - `discover-proof.test.ts`: Der Fake baut Status, Grund und Text mit dem echten `assembleProvider` und `unitInputs`. Damit werden die heutigen Tests „Gründe“, „technisch …“ und „technischer Fehler einer Seite, die andere mit Ertrag: ja“ ohne die Korrektur rot. Neu:
@@ -685,9 +689,10 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
   - Eine Seite gesperrt, die andere ohne Ertrag: nicht technisch.
   - Alle Seiten 404 oder gesperrt: `nein` ohne `technisch`, mit `ohne` je Seite.
   - Alle 503: technisch.
-- `http.test.ts`: `robotsBlockedKnown` meldet eine gesperrte URL eines geladenen Origins und fragt einen fremden Origin nicht an (kein Aufruf von `fetchImpl`).
+  - 503 einer Seite, die andere mit Ertrag: `ja`, `ohne` leer, die Seite steht in `behalten`. 404 statt 503: die Seite steht in `ohne`.
+- `http.test.ts`: `robotsBlockedKnown` meldet eine gesperrte URL eines geladenen Origins und fragt einen fremden Origin nicht an (der fremde Origin steht danach nicht im robots-Cache, `robotsCached`).
 - `discover-pages.test.ts`: `withoutLinks` entfernt die gesperrten Links.
-- `discover.test.ts`: Ein gesperrter Link steht weder in der Nachricht ans Bewerten noch in den erlaubten Programmseiten. Ein Totalausfall aus „gesperrt“ führt in die zweite Runde.
+- `discover.test.ts`: Ein gesperrter Link steht weder in der Nachricht ans Bewerten noch in den erlaubten Programmseiten. Ein Totalausfall aus „gesperrt“ führt in die zweite Runde. Eine Seite mit 503 bleibt im aufgenommenen Eintrag, mit Hinweis.
 
 #### K2 – Ortstyp vor der Straße (U2)
 
@@ -700,14 +705,14 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 **Korrektur.**
 - `Address.streetCore` heißt: die Straße ohne vorangestellte Wörter, falls welche vor dem Straßennamen stehen. Der Straßenname ist das letzte Wort mit Endung `straße|weg|gasse|platz|ring|allee|damm|ufer|steig|pfad|anger` bzw. das Wort davor, wenn die Endung allein steht („Fürther Straße“).
   - Beispiele: „Turnhalle Friedrich-Ebert-Straße 21“ → „Friedrich-Ebert-Straße 21“; „Turnhalle Fürther Straße 3“ → „Fürther Straße 3“; „Fürther Straße 12a“ → keiner.
+  - Wörter, die zum Straßennamen gehören, bleiben dran (Review 8, Minor): „Vordere/Hintere/Obere/Untere/Alte/Neue/Große/Kleine …“ samt Beugung, „Am“, „An“, „Auf“, „Im“, „In“, „Zum“, „Zur“, „Beim“, Artikel und „St.“ (`STREET_PREFIX`). „Vordere Sterngasse 1“ (zoff-harmonie) und „Untere Turnstraße 5“ haben keinen `streetCore`; „Turnhalle Vordere Sterngasse 1“ ergibt „Vordere Sterngasse 1“.
 - Stufe 2 fragt nach einem Fehlschlag mit der vollen Straße einmal mit `streetCore`. Das kostet höchstens eine Anfrage mehr und nur nach zwei Fehlschlägen.
-- So wird „Untere Turnstraße 5“ mit der vollen Straße zuerst gefragt und nur im Fehlerfall als „Turnstraße 5“.
 - `text`, `name` und damit der Cache-Schlüssel (`placeKey`) bleiben gleich. „Turnhalle“ wird kein Name für Stufe 3, sonst fände „Turnhalle, Fürth“ irgendeine Sporthalle.
 - **„Kein Treffer“ aus der Zeit vor der Korrektur gilt nicht:** Im Lauf-Cache (`geocode-v3.json`, 30 Tage) trägt ein `kein` jetzt `stand: 2` (`MISS_STAND`). Ein `kein` ohne diesen Stand wird neu angefragt. Sonst bliebe die Turnhalle bis Januar ohne Treffer. Treffer und `orte` bleiben gültig.
   - Umgesetzt mit Stand statt Stichtag: Ein Datum hinge an der Uhr des Laufs, der Stand am Code. Eine spätere Korrektur der Suche erhöht `MISS_STAND`.
 
 **Tests:**
-- `address.test.ts`: die drei Beispiele.
+- `address.test.ts`: die drei Beispiele, dazu „Untere Turnstraße 5“ und „Vordere Sterngasse 1“ ohne `streetCore`, „Turnhalle Vordere Sterngasse 1“, „An der Alten Allee 4“ und „Am Ring 3“ mit vollem Namen.
 - `geocode.test.ts`, mit `fetchImpl`:
   - Stufe 1 leer, Stufe 2 mit voller Straße leer, Stufe 2 mit `streetCore` trifft; die Parameter der dritten Anfrage werden geprüft.
   - Ein `kein` ohne Stand im Lauf-Cache wird neu angefragt, eines mit `stand: 2` nicht.
@@ -722,7 +727,8 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 - ADR 0029, Punkt 2 („gehört zur Region des Laufs“) und S2c („Zuordnung zur anderen Region“ nach `docs/ideas.md`) lassen das offen.
 
 **Korrektur.**
-1. **Geocoder:** Findet eine Stufe keinen Treffer in bbox und Gebiet, merkt `pick` sich als `outside` den ersten Treffer, der in der bbox irgendeiner Region liegt (`REGION_IDS`) oder laut Kreis im Gebiet der angefragten Region.
+1. **Geocoder:** Findet eine Stufe keinen Treffer in bbox und Gebiet, merkt `pick` sich als `outside` den ersten Treffer, der in der bbox irgendeiner Region liegt (`REGION_IDS`) oder laut Kreis im Gebiet irgendeiner Region.
+   - Irgendeiner, nicht nur der angefragten (Review 8, Minor): Sonst bliebe Cadolzburg-West im Nürnberger Lauf „kein Treffer“ und machte einen Klärfall, im Fürther Lauf aber „außerhalb“.
    - Außerhalb aller bboxen zählt nur der Kreis, nicht die Gemeinde: Fürth im Odenwald heißt als Gemeinde auch „Fürth“, liegt aber im Kreis Bergstraße. Er bleibt „kein Treffer“.
    - Nach allen Stufen gilt `outside` wie bisher. Beim Aufnehmen entscheidet `venueStatus`.
    - Cadolzburg-West und Stein-Süd werden so „außerhalb der Region“, wie es die bbox nach ADR 0029, Punkt 1 vorsieht: Ort mit Hinweis weg; liegen alle Orte draußen, wird verworfen statt Klärfall. Ob die bbox wächst, ist N5.
@@ -736,11 +742,12 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
    - `entry.region` und `Adopted.region` tragen die gewählte Region. Der Bericht vermerkt „Region Nürnberg statt Fürth (Orte: …)“.
    - Der Vorfilter der späteren Region erkennt den Anbieter als bekannt, denn der Katalog des Laufs enthält ihn.
    - ADR 0029 bekommt einen Nachtrag zu Punkt 2. Die Alternative „Region nach Sitz neu bestimmen“ hatte keine sichtbare Folge; jetzt gibt es eine (musikfuechse 0/45).
+   - Das Bewerten erfährt davon: Die Nachricht nennt nach der Region des Laufs die übrigen („Weitere Regionen: …“), und `discover-assess.md` lässt einen Ort im Gebiet irgendeiner dieser Regionen genügen (Arch-Review 2, Minor). Sonst verwürfe das Modell den Nürnberger Fund im Fürther Lauf, bevor `entryRegion` greift.
 
 **Tests:**
 - `geocode.test.ts`:
   - Ein Treffer nur außerhalb der Fürther bbox, aber in der Nürnberger, wird `outside` und Treffer.
-  - Ein Treffer in Cadolzburg-West (Landkreis Fürth, außerhalb aller bboxen) ebenso.
+  - Ein Treffer in Cadolzburg-West (Landkreis Fürth, außerhalb aller bboxen) ebenso, im Fürther wie im Nürnberger Lauf.
   - Ein Treffer im Odenwald bleibt „kein Treffer“.
 - `discover.test.ts` (lib):
   - Unter Fürth mit Kraftshof (Nürnberg) und Poppenreuth (Fürth) ergibt sich Region Nürnberg mit beiden Orten.
@@ -763,8 +770,13 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 **Korrektur.**
 1. **Prompt** `discover-assess.md`, `venues`: „**jeder** Ort, an dem laut den Seiten Termine stattfinden, je Kursort ein Eintrag, auch Orte außerhalb des Gebiets (die prüft der Code und lässt sie weg)“. So bekommen Orte außerhalb den bestehenden `hint` „Termine an … weglassen“, statt am ersten Ort zu landen.
 2. **Prüfung der Terminseiten gegen die Orte** (`missingTowns` in `lib/discover-pages.ts`, rein):
-   - Aus dem Text der erkundeten Terminseiten (`use: termine`, Text aus der Erkundung) kommen alle „PLZ Ort“ (fünf Ziffern, dann ein Ortsname; „Bad“ oder „St.“ samt Folgewort).
-   - Ein Ort fehlt, wenn keine Adresse des Bewertens seine PLZ oder seinen Namen enthält. Verglichen wird der Teil vor dem Bindestrich („Nürnberg-Eibach“ → „Nürnberg“).
+   - Aus dem Text der erkundeten Terminseiten (`use: termine`, Text aus der Erkundung) kommen alle „PLZ Ort“ **im Adress-Kontext** (Review 8, M1):
+     - am Zeilenanfang, nach einem Komma oder nach „Straße Nr“; davor keine Ziffer, kein „-“, kein „/“ (Kurs- und Telefonnummern);
+     - PLZ 90000–91999 (Nürnberg, Fürth und Umland bis Schwabach, Erlangen und Bad Windsheim). Ein Termin weiter weg ist kein Fall für K4: Den Ort nimmt das Bewerten nach Punkt 1 selbst auf, und der Geocoder lässt ihn als „außerhalb“ weg;
+     - der Ort ist ein Wort mit großem Anfangs- und sonst kleinen Buchstaben („PEKiP“ nicht), optional „Bad“, „St.“ oder „Sankt“ davor, Teile mit Bindestrich;
+     - danach endet die Angabe (Zeilenende oder Satzzeichen), „91234 Babymassage für Neugeborene“ zählt also nicht.
+     - Eine Gemeindeliste gibt es im Repo nicht. Sie wäre neue Pflege für denselben Zweck; die Regeln oben schließen die Fälle aus dem Review aus.
+   - Ein Ort fehlt, wenn weder eine Adresse des Bewertens noch die Gemeinde eines behaltenen Geocoder-Treffers seine PLZ oder seinen Namen enthält (Review 8, M2). Verglichen wird auf ganze Wörter („Fürther Straße 3, Nürnberg“ enthält Fürth nicht) und der Teil vor dem Bindestrich („Nürnberg-Eibach“ → „Nürnberg“). Ein Katalog-Ort zählt für die Stadt seiner Region. So streicht der `hint` nie die Termine am eigenen Ort, nur weil dessen Adresse die Stadt nicht nennt.
    - Fehlende Orte gehen in den `hint` der Terminseiten: „Termine an <weggelassene Orte>, Orten in Stein weglassen (Ort nicht im Eintrag)“, dazu ein Hinweis im Bericht.
    - Wird der `hint` länger als 200 Zeichen, entsteht wie bisher ein Klärfall.
    - Lieber fehlen Termine als dass sie am falschen Ort stehen. Ein Ort derselben Stadt (GAG Lichtenhof) fällt so nicht auf; dafür ist Punkt 1 da.
@@ -775,7 +787,9 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
   - `missingTowns` findet „90547 Stein“ neben einem Ort in „90451 Nürnberg“.
   - „90451 Nürnberg-Eibach“ gilt bei einem Ort in Nürnberg als vorhanden.
   - „91438 Bad Windsheim“ ergibt „Bad Windsheim“.
-- `discover.test.ts` (lib): Der `hint` nennt die fehlende Stadt, und ein `hint` über 200 Zeichen ergibt einen Klärfall.
+  - Negativ (Review 8, M1): Kursnummer („Kurs-Nr. 90123 PEKiP“, „Kurs 90123 Babymassage“, „241-90127“), Telefon („Tel. 0911 90125“, „0911/90126“), „90124 PEKiP-Gruppe“, „91234 Babymassage für …“ und eine PLZ außerhalb von 90000–91999 ergeben nichts.
+  - „Fürther Straße 3, Nürnberg“ macht Fürth nicht bekannt; die Gemeinde eines Treffers zählt auch ohne Stadt in der Adresse (M2).
+- `discover.test.ts` (lib): Der `hint` nennt die fehlende Stadt, und ein `hint` über 200 Zeichen ergibt einen Klärfall. Eine Adresse ohne Stadt mit Treffer in Nürnberg und „…, 90429 Nürnberg“ auf der Terminseite ergibt keinen `hint`.
 
 #### K5 – Zusammengelegte Seiten werden gestrichen (U5)
 
@@ -801,6 +815,8 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 - Verwerfungen und Klärfälle nach dem Bau des Eintrags tragen `orte` wie `Adopted`.
 - `hiddenEval` ordnet sie zusätzlich über gleichen Host plus gleichen Ort zu. Gleicher Ort heißt ≤ 100 m oder gleiche normalisierte Adresse, dieselbe Regel wie in `matchScore` (gemeinsame Hilfsfunktion `samePlace`).
 
+- **Bruch in der Zeitreihe (Review 8, Minor):** Die neue Zuordnung kann Ziel 1 gegenüber S2 heben, ohne dass das Entdecken mehr findet. S2 hätte so ebenfalls mehr gezählt (vhs-fuerth). Der Vergleich von Ziel 1 mit S2 gilt deshalb nur mit diesem Vorbehalt; Ziel 2 und 4 zählen nur Aufnahmen und sind nicht betroffen.
+
 **Test** in `discover.test.ts` (lib): Ein Klärfall mit anderem Namen, gleichem Host und gleicher Adresse wird dem Anbieter zugeordnet. Ein Klärfall mit gleichem Host und anderem Ort wird es nicht.
 
 #### Nicht hier
@@ -816,16 +832,22 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
   - `/arch-review`, weil der Umfang über 200 Zeilen liegt.
   - Commit auf dem Branch, kein Push aus diesem Schritt (die Haupt-Session pusht und startet die Evals).
 - **Abnahme:** zwei neue gültige Eval-Läufe in Actions (`discover.yml`, `eval: true`, `modus: trocken`, Opus high), gemessen gegen die Ziele 1–4.
-  - Die Korrektur gilt als wirksam, wenn beide Läufe Folgendes zeigen:
-    1. kein Klärfall „Programmseite nicht abrufbar“ wegen robots.txt oder 404 einer einzelnen Seite;
-    2. zoff-harmonie und tsv-1846-nuernberg verworfen oder aufgenommen, nicht Klärfall;
-    3. musikfuechse mit Region Nürnberg und Ertrag > 0;
-    4. post-sv-nuernberg ≥ 34/62;
-    5. vhs-fuerth gefunden und mit Ort;
-    6. kein Anbieter der Stichprobe wird allein durch K4 Klärfall (Review 7, M1).
+  - Die Korrektur gilt als wirksam, wenn beide Läufe Folgendes zeigen (geschärft nach Review 8, M4):
+    1. kein Klärfall „Programmseite nicht abrufbar“ wegen robots.txt oder 404 einer einzelnen Seite (K1);
+    2. zoff-harmonie **aufgenommen**; tsv-1846-nuernberg verworfen oder aufgenommen, nicht Klärfall (K1);
+    3. musikfuechse mit Region Nürnberg, beiden Orten und Ertrag ≥ 50 % gegen die Referenz (K3.2);
+    4. post-sv-nuernberg ≥ 34/62, und die Babyschwimmen-Seiten (`babyschwimmen/`, `detailansicht/…`) bleiben im Eintrag, ohne „Seite ohne Ertrag weggelassen“ (K5);
+    5. vhs-fuerth gefunden und mit Ort (K2, K6);
+    6. kein Anbieter der Stichprobe wird allein durch K4 Klärfall (Review 7, M1);
+    7. Kinderhaus Cadolzburg und Hebamme Bleisteiner verworfen oder mit Ort „außerhalb der Region“ weggelassen, nicht Klärfall (K3.1);
+    8. Nutzen von K4: ev-suedstadt, pvnsws und kadiwo haben, soweit gefunden, einen zusätzlichen Ort oder einen `hint` mit der fremden Stadt (Lichtenhof, Stein, Schwabach).
   - Erwartung: Ziel 2 und 4 mindestens auf S2-Niveau (72,5 % bzw. 73 %), Ziel 3 = 0.
-  - Ziel 1 (≥ 90 %) ist ohne die Namenssuche aus S4 nicht zu erwarten: melanchthon, st-martin, staatstheater und mutherstudio fehlen in jedem Lauf.
-  - Verfehlen die Läufe die Ziele, folgt S4 wie geplant. Verfehlen sie eine der Bedingungen 1–5, ist das ein Befund zu K1–K6 und kommt vor S4.
+  - Ziel 1 (≥ 90 %) ist ohne die Namenssuche aus S4 nicht zu erwarten: melanchthon, st-martin, staatstheater und mutherstudio fehlen in jedem Lauf. Zum Vergleich mit S2 siehe den Bruch unter K6.
+  - **Verfehlen (Review 8, M5):**
+    - Verfehlt ein Lauf eine der Bedingungen 1–8, ist das ein Befund zu K1–K6 und kommt vor S4. Verfehlt er Bedingung 6, wird K4.2 vor S4 zum Hinweis ohne `hint` zurückgestuft (Review 7, M1).
+    - Liegt das Mittel von Ziel 2 oder 4 unter S2, folgt vor S4 eine Analyse je verlorenem Anbieter und ein Nutzerentscheid.
+    - Erfüllen die Läufe 1–8, verfehlen aber die Ziele, folgt S4 wie geplant.
+    - **Stoppkriterium:** Verfehlt auch die zweite Abnahme nach dieser (also nach einer weiteren Korrekturrunde) die Bedingungen, ist Halt. Ein dritter Korrekturzyklus beginnt nur mit Nutzerentscheid.
 
 #### Umsetzung (2026-12-12)
 
@@ -835,17 +857,28 @@ Klärfälle 32 und 23, davon 11 und 9 mit „Programmseite nicht abrufbar“. Ko
 - Geänderte Tests im Ablauf (`io/discover.test.ts`):
   - „zwei Regionen“: Der Nürnberger Fund im Fürther Lauf wird dort mit Region Nürnberg aufgenommen (N4), statt verworfen und in Nürnberg aufgenommen.
   - „Programmseite im Ertragsbeweis“: Der Fake lässt die Einheiten scheitern, nicht nur den Gesamtstatus. 404 führt in die zweite Runde und wird danach verworfen, 503 bleibt Klärfall.
-- Arch-Review siehe unten; Abnahme offen (zwei Eval-Läufe, Bedingungen 1–6).
+- Arch-Review siehe unten; Abnahme offen (zwei Eval-Läufe, Bedingungen 1–8).
+- **Nacharbeit nach Review 8 und Arch-Review 2 (2026-12-12):**
+  - K4.2: `PLZ_TOWN` nur im Adress-Kontext und für PLZ 90000–91999; `missingTowns` vergleicht auf ganze Wörter und mit der Gemeinde der behaltenen Treffer.
+  - K1.4: Vorübergehend gescheiterte Seiten bleiben (`Proof.behalten`).
+  - K2: `STREET_PREFIX`.
+  - K3.1: Kreise aller Regionen.
+  - K3.2: „Weitere Regionen“ in der Nachricht und im Prompt.
+  - Tests: Test zu `robotsBlockedKnown` mit `robotsCached`; Cast in `lib/discover.test.ts` entfernt.
+  - Doku: `docs/architecture.md` (Entdecken) und der Skill (`hint`-Wortlaut) angeglichen; N5 steht in `docs/ideas.md`.
 
 #### Nutzerentscheide
 
-- **N4 – Orte anderer Regionen im Eintrag** (K3.2). Empfehlung und umgesetzt: A.
+- **N4 – Orte anderer Regionen im Eintrag** (K3.2). **Entschieden 2026-12-12: A** (der Nutzer folgt den Empfehlungen, vorab erklärt).
   - **A:** Ein Eintrag behält Orte aus dem Gebiet einer anderen Region, wenn sie in seiner bbox liegen, und bekommt die Region mit den meisten solchen Orten (so wie musikfuechse im Katalog).
   - **B:** Nur umhängen. Jeder Eintrag hat nur Orte im Gebiet seiner Region; musikfuechse bliebe ohne Kraftshof oder ohne Poppenreuth.
   - **C:** wie S2c, also ohne Umhängen.
   - A weicht von S2c ab („`region` kommt nur auf die Region, deren Gebiet alle Orte enthält“, ADR 0029, Nachtrag 2026-10-30) und bekommt einen Nachtrag in ADR 0029. B oder C wären eine Änderung an `entryRegion` und ihren Tests.
+  - **Folgen (Review 8, M6):**
+    - Die Fürther bbox liegt ganz in der Nürnberger (ADR 0029, Punkt 1). Ein gemischter Eintrag mit Orten in beiden Gebieten kommt deshalb praktisch immer nach Nürnberg; nach Fürth geht nur, wer mehr Orte in der Fürther bbox als in der Nürnberger hat, also keinen außerhalb der Fürther bbox.
+    - `region` erreicht die Website nicht (ADR 0029, Punkt 2). Folgen hat die Wahl nur für G3 (gezählt bei der Region des Laufs, Review 7, M2), für `zurueckgestellt` (beim Lauf, der verwirft) und für die Zuordnung im Eval.
 - **N5 – bbox an das Gebiet anpassen.** Cadolzburg-West liegt außerhalb von `NUERNBERG_BBOX`, Stein-Süd außerhalb von `FUERTH_BBOX`.
-  - Empfehlung: in einem eigenen Plan, nicht hier. `NUERNBERG_BBOX` bestimmt auch Standort, Kartenmitte, Fahrplanauszug und Wegzeit (ADR 0029, Punkt 1; ADR 0011).
+  - **Entschieden 2026-12-12:** später in einem eigenen Plan, nicht hier. Eine bbox-Änderung braucht ein ADR. Die Absicht steht schon in Review 6, M6 und im Nachtrag 2026-10-30 zu ADR 0029. Eingetragen in `docs/ideas.md` (Aus Plan 0050, S2c: Westlichen Landkreis Fürth aufnehmen). `NUERNBERG_BBOX` bestimmt auch Standort, Kartenmitte, Fahrplanauszug und Wegzeit (ADR 0029, Punkt 1; ADR 0011).
   - Bis dahin werden solche Orte nach K3.1 als „außerhalb der Region“ weggelassen. Liegen alle Orte eines Kandidaten so, wird er verworfen (mit Wiedervorlage) statt Klärfall.
 - Die Urteile zu den Neuzugängen der S3-Läufe (ebw-fuerth „falsch“?, frankenracker und weitere) stehen in der Auswertung des Evals und sind unabhängig von diesem Nachtrag.
 
@@ -1023,7 +1056,7 @@ Kein Blocker. Übernommen sind alle Majors:
 
 Den Minor „Kandidaten mit Fürther Orten unter Nürnberg“ habe ich geprüft: sofa-stein und swimmerfirst kamen in den Läufen 1 und 2 über die Region Fürth. Die Umhängung in die andere Region kommt nach `docs/ideas.md`.
 
-## Review 7 (2026-12-12, Nachtrag „S3 – Korrekturen nach dem Eval“) – Verdict: Freigabe mit Änderungen
+## Review 7 (Selbst-Review, 2026-12-12, Nachtrag „S3 – Korrekturen nach dem Eval“) – Verdict: Freigabe mit Änderungen
 
 Ein Subagent `plan-reviewer` war in dieser Sitzung nicht verfügbar. Der Review ist deshalb ein Selbstreview nach der Checkliste von `.claude/agents/plan-reviewer.md`, belegt an Code und Artefakten. Kein Blocker.
 
@@ -1037,14 +1070,52 @@ Ein Subagent `plan-reviewer` war in dieser Sitzung nicht verfügbar. Der Review 
 - **Minor 3, Doku.** Der Nachtrag zu ADR 0029, Punkt 2 (K3.2, N4) gehört in denselben Commit wie der Code. Übernommen.
 - **Minor 4, zweite Runde nach Totalausfall.** Sie kostet einen Bewertungsaufruf mehr je gesperrtem Kandidaten. Bei 9–11 solcher Fälle je Lauf sind das etwa $3. Hingenommen.
 
-## Arch-Review (2026-12-12, S3-Korrekturen K1–K6) – Verdict: OK nach Nacharbeit
+## Arch-Review (Selbst-Review, 2026-12-12, S3-Korrekturen K1–K6) – Verdict: OK nach Nacharbeit
 
 Selbst geprüft nach `.claude/agents/arch-reviewer.md`, weil in dieser Session kein Agent-Werkzeug verfügbar ist. Grundlage waren der Diff gegen `b065ba22`, `docs/architecture.md`, ADR 0029, 0033 und 0048 sowie `.dependency-cruiser.cjs`.
 
 - **Schichten:** Die neue Logik ist rein und liegt in `lib/` (`entryRegion`, `missingTowns`, `withoutLinks`, `streetCoreOf`, `samePlace`). Abrufe und Cache stehen in `io/`. `lib/discover.ts` liest `REGION_IDS` aus `src/domain/regions.ts`; das ist erlaubt, und `pnpm arch` ist grün.
 - **Grenzen zu Pflege und Nachtlauf:** Per `grep` geprüft. `io/geocode.ts` und `lib/address.ts` importieren nur `cli.ts` und das Entdecken. `io/pflege.ts` und `io/site-crawl.ts` nutzen von `io/http.ts` nur bestehende Funktionen. `robotsBlockedKnown` ruft nichts ab (nur Origins im Cache, Test ohne `fetchImpl`-Aufruf) und meldet nichts in Zählern.
 - **Invarianten:** Schema, IDs und Zeiten sind unverändert. `entry.region` erfüllt die bbox-Regel des Schemas, weil `entryRegion` nur Orte in der bbox der gewählten Region behält; Test „Region des Eintrags“. Der Lauf-Cache bleibt lesbar: `stand` ist optional, ein alter Eintrag ohne Stand wird neu angefragt.
-- **Backpressure:** Jede neue Funktion hat einen Unit-Test. Es gibt keine Casts, kein `biome-ignore` und kein `skip`. knip meldete den unnötigen Export `entryRegion`; der Export ist entfernt.
+- **Backpressure:** Jede neue Funktion hat einen Unit-Test. Kein `biome-ignore` und kein `skip`. Die Aussage „keine Casts“ war falsch: `one as AssessEntry` in `lib/discover.test.ts` fand erst Arch-Review 2. knip meldete den unnötigen Export `entryRegion`; der Export ist entfernt.
 - **Major, Drift (behoben):** `.claude/skills/babyevents-nuernberg/SKILL.md`, Abschnitt Regionen, sagte „gehört zur Region des Laufs“ und „`region` auf die Region, deren Gebiet alle Orte enthält“. Neu formuliert nach dem ADR-Nachtrag.
 - **Minor, Doku (behoben):** K1.2 im Plan sagte „ohne Klasse technisch“. Der Code wertet ohne Klasse wie bisher `GONE` aus (Kommentar an `technicalFetch`). Der Plan ist angeglichen.
 - **Minor, offen für die Abnahme:** Ein `outside`-Treffer außerhalb der bbox der angefragten Region steht jetzt im Lauf-Cache und in `orte` der Region. Das ist harmlos, denn `venueStatus` und `entryRegion` prüfen bbox und Gebiet beim Aufnehmen erneut. Es kann aber die Zahl der „außerhalb“-Hinweise im Bericht erhöhen. Das wird an den Eval-Berichten beobachtet und ist kein Code-Befund.
+
+## Review 8 (unabhängig, 2026-12-12, Nachtrag „S3 – Korrekturen nach dem Eval“ samt Code) – Verdict: Freigabe mit Änderungen
+
+`plan-reviewer`, von der Haupt-Session gestartet. Kein Blocker. Alle Punkte sind eingearbeitet, test-first. Die Entscheide N4 und N5 hat der Nutzer vorab getroffen: Er folgt den Empfehlungen.
+
+- **M1, `PLZ_TOWN` nimmt Kurs- und Telefonnummern als „PLZ Ort“** (`lib/discover-pages.ts`). Folge wäre ein `hint` „Termine an Orten in PEKiP weglassen“ im Katalog. Übernommen in K4.2:
+  - nur im Adress-Kontext, PLZ 90000–91999, Ortsform und Satzende;
+  - Negativtests für Kursnummer, Telefon und Kursname.
+  - Eine Gemeindeliste gibt es im Repo nicht und wurde nicht eingeführt (Begründung in K4.2).
+- **M2, `missingTowns` nur gegen den Adresstext.** Fehlt die Stadt in der Adresse, galt die eigene als fehlend, und der `hint` strich alle Termine. Außerdem machte der Teilstring „Fürther Straße …, Nürnberg“ Fürth bekannt. Übernommen: Vergleich auch mit der Gemeinde der behaltenen Treffer und auf ganze Wörter, samt Tests.
+- **M3, K1 strich vorübergehend gescheiterte Seiten.** Übernommen als K1.4 (`Proof.behalten`, Hinweis im Bericht), samt Tests in `discover-proof.test.ts` und `io/discover.test.ts`.
+- **M4, Abnahme schärfen.** Übernommen als Bedingungen 2, 3, 4, 7 und 8:
+  - zoff-harmonie aufgenommen;
+  - musikfuechse ≥ 50 %;
+  - post-sv-Seiten bleiben;
+  - Prüfpunkt K3.1;
+  - Prüfpunkt Nutzen K4.
+- **M5, Verfehlen.** Übernommen unter „Verfehlen“:
+  - Bedingungen 1–8 samt Zurückstufung von K4.2;
+  - Analyse je verlorenem Anbieter, wenn Ziel 2 oder 4 unter S2 liegt;
+  - Stoppkriterium nach der zweiten verfehlten Abnahme.
+- **M6, Folgen von N4.** Übernommen in N4 („Folgen“). N4 = A entschieden.
+- **Minor, `streetCoreOf` trennt „Vordere“ u. ä. ab.** Übernommen in K2 (`STREET_PREFIX`), Test mit „Vordere Sterngasse 1“.
+- **Minor, Reihenfolge der robots-Kenntnis.** Übernommen als Hinweis in K1.3.
+- **Minor, K3.1-Asymmetrie** (Nürnberger Lauf: Treffer im West-Landkreis Fürth bleibt „kein Treffer“). Behoben: Kreise aller Regionen, Test im Nürnberger Lauf.
+- **Minor, K6 hebt Ziel 1 gegenüber S2.** Übernommen als Bruch unter K6 und in der Abnahme.
+- **Minor, Mehrkosten K1.1.** Übernommen als Schätzung unter K1 (etwa $2 je Lauf, bis $5).
+
+## Arch-Review 2 (unabhängig, 2026-12-12, S3-Korrekturen K1–K6) – Verdict: Nacharbeit nötig → eingearbeitet
+
+`arch-reviewer`, von der Haupt-Session gestartet.
+
+- **Major, `PLZ_TOWN`.** Derselbe Befund wie Review 8, M1, dort eingearbeitet.
+- **Minor, `io/http.test.ts`: Test zahnlos.** `robotsBlockedKnown` ruft ohne `fetchImpl` ab, das Log des Fakes hätte einen Abruf des fremden Origins nicht gesehen. Behoben: `expect(robotsCached("https://fremd.example.org")).toBe(false)`. Nach einem Abruf stünde er im Cache, auch als „unerreichbar“.
+- **Minor, `lib/discover.test.ts`: Cast `one as AssessEntry` ohne Begründung.** Entfernt, der Ort steht jetzt direkt im Test.
+- **Minor, `docs/architecture.md` (Entdecken) nicht an K3 angeglichen.** Behoben: Region des Eintrags, `missingTowns`, behaltene Seiten und robots.txt im Ertragsbeweis.
+- **Minor, `prompt/discover-assess.md`, Regel „aufnehmen“, widersprach K3.2.** Behoben: Die Nachricht nennt „Weitere Regionen“, und ein Ort im Gebiet irgendeiner Region genügt (K3.2, letzter Punkt).
+- **Minor, SKILL.md: Wortlaut des `hint` passte nicht zum Code.** Angeglichen an „Termine an … weglassen (Ort nicht im Eintrag)“, samt Hinweis auf Städte nach K4.

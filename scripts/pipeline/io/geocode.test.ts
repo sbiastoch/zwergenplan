@@ -267,6 +267,10 @@ describe("Stufen (Plan 0050, E5)", () => {
       );
       const r = await geocoder(f).geocode("Jahnstraße 5, Cadolzburg", fq);
       expect(r).toMatchObject({ kind: "treffer", geo: { municipality: "Cadolzburg", county: "Landkreis Fürth" } });
+      // ebenso im Nürnberger Lauf: Kreis im Gebiet irgendeiner Region (Review 8, Minor, Symmetrie); das Aufnehmen lässt
+      // ihn dann als „außerhalb“ weg statt als „kein Treffer“
+      const n = await geocoder(f).geocode("Jahnstraße 5, Cadolzburg", q);
+      expect(n).toMatchObject({ kind: "treffer", geo: { municipality: "Cadolzburg", county: "Landkreis Fürth" } });
     });
 
     it("weder in einer bbox noch im Gebiet (Fürth im Odenwald): kein Treffer", async () => {

@@ -298,8 +298,11 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
       "kein-link",
     ]);
     expect([...blocked]).toEqual(["https://e.example.net/medien/programm.pdf"]);
-    // nur die robots.txt des ersten Abrufs, keine für den fremden Origin
+    // nur die robots.txt des ersten Abrufs, keine für den fremden Origin: `robotsBlockedKnown` ruft ohne `fetchImpl`
+    // ab, das Log sähe einen Abruf nicht; nach einem Abruf stünde der Origin aber im Cache, auch als „unerreichbar“
+    // (Arch-Review 2, Minor)
     expect(f.log.map((l) => l.url)).toEqual(["https://e.example.net/robots.txt"]);
+    expect(robotsCached("https://fremd.example.org")).toBe(false);
     setAbruf("alt");
     expect((await robotsBlockedKnown(["https://e.example.net/medien/programm.pdf"])).size).toBe(0);
   });
