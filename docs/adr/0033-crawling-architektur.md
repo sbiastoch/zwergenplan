@@ -1,6 +1,6 @@
 # ADR 0033 – Crawling-Architektur: die Programmseite als Einheit
 
-Status: angenommen (2026-10-26), Nachtrag 1 am selben Tag nach der Messung in Plan 0048, S0 (Abschnitt „Nachtrag 1“). Nutzerentscheid nach dem Gesamt-Review der Pläne 0045–0047 („Beginne mit dem Neuschnitt“). Umsetzung: Punkte 1, 2, 3, 5, 7 und 8 mit Plan 0048 (`docs/plans/0048-nachtlauf-seite-als-einheit.md`), Punkt 4 mit Plan 0049 (`docs/plans/0049-seitenfinder.md`: Modul und Pflege bekannter Anbieter) und Plan 0050 (Einsatz im Entdecken), Punkt 6 mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`). Ein Punkt gilt, sobald sein Plan live ist; bis dahin gilt ADR 0026. **Ändert** ADR 0026, Punkte 1–5 (Abschnitt „Änderungen an ADR 0026“). Baut auf ADR 0022 und ADR 0031 (stabile IDs) und ADR 0025 (Katalog) auf. Ersetzt die Reservierungen ADR 0033, 0034 und 0036 der Pläne 0045 bis 0047; die Nummer 0034 bleibt frei, 0035 bleibt für Plan 0044 reserviert. Konsequenz „ID-Bruch beim Modellwechsel“ zurückgenommen durch ADR 0041 (2026-10-31).
+Status: angenommen (2026-10-26), Nachtrag 1 am selben Tag nach der Messung in Plan 0048, S0 (Abschnitt „Nachtrag 1“). Nachtrag 2 am 2026-12-12 (Plan 0049, Nachtrag 3, N3): Punkt 4, Abrufe der Pflege. Nutzerentscheid nach dem Gesamt-Review der Pläne 0045–0047 („Beginne mit dem Neuschnitt“). Umsetzung: Punkte 1, 2, 3, 5, 7 und 8 mit Plan 0048 (`docs/plans/0048-nachtlauf-seite-als-einheit.md`), Punkt 4 mit Plan 0049 (`docs/plans/0049-seitenfinder.md`: Modul und Pflege bekannter Anbieter) und Plan 0050 (Einsatz im Entdecken), Punkt 6 mit Plan 0050 (`docs/plans/0050-entdecken-schlank.md`). Ein Punkt gilt, sobald sein Plan live ist; bis dahin gilt ADR 0026. **Ändert** ADR 0026, Punkte 1–5 (Abschnitt „Änderungen an ADR 0026“). Baut auf ADR 0022 und ADR 0031 (stabile IDs) und ADR 0025 (Katalog) auf. Ersetzt die Reservierungen ADR 0033, 0034 und 0036 der Pläne 0045 bis 0047; die Nummer 0034 bleibt frei, 0035 bleibt für Plan 0044 reserviert. Konsequenz „ID-Bruch beim Modellwechsel“ zurückgenommen durch ADR 0041 (2026-10-31).
 
 ## Kontext
 
@@ -187,3 +187,22 @@ Die Messung in Plan 0048, S0 (Opus, je zwei Läufe, Einheit gegen Anbieter) änd
 - **Punkt 2, Auszug:** Mit nur den eigenen Seiten im Auszug verlor `studio-herzschlag` 12 von 43 Angeboten, weil das Modell nicht sah, dass der Katalog die Seiten externer Kursleitungen diesem Anbieter zuordnet. Der Auszug nennt deshalb alle Seiten des Anbieters (ohne `info` und `blocked`), die Hinweise aber nur der eigenen. Folge: Eine neue oder gestrichene Seite extrahiert den ganzen Anbieter neu; das wird hingenommen (Plan 0049, „Risiken“).
 - **Punkt 2, Dubletten:** Je Einheit entstanden 19–26 % Dubletten statt 12–14 %, weil zwei Seiten dasselbe Angebot verschieden fassen (`kurs` und `regelmaessig`, `einmalig` und `regelmaessig`). Ein **Abgleich zwischen Einheiten** (Plan 0048, E12) legt sie vor `mergeParts` zusammen: gleicher Ort und Kerntitel, verträgliches Alter, mindestens 80 % der Termine des kleineren im größeren; es bleibt die Fassung, die besser zum Vorstand passt. Das ist eine zweite Regel neben dem einen Prädikat aus ADR 0031, Punkt 1, und bewusst auf Events **verschiedener Einheiten desselben Anbieters** beschränkt: Dort ist dieselbe Quelle sicher, und die Messung zeigte keine falsche Zusammenführung in der geprüften Stichprobe. Für Dubletten innerhalb einer Einheit und zwischen Quellen gilt ADR 0031 unverändert.
 - **Punkt 8:** Der gemeinsame Zeitraum hielt +0 bzw. +1 IDs und entfällt; der Formatwechsel hielt +2 bzw. +1 IDs ohne falsche Übernahme und kommt. Ziel 6 (≥ 95 %) erreichte schon die heutige Zuordnung (96,6–96,8 %).
+
+## Nachtrag 2 (2026-12-12, Plan 0049, Nachtrag 3, N3): Abrufe der Pflege
+
+Punkt 4 begrenzt den Seitenfinder auf „höchstens 20 Seiten derselben Website“. Der Pflegelauf im Trockenlauf (Plan 0049, S1) verfehlte damit Ziel 1, das Wiederfinden entfernter Seiten: 6 von 10 statt 8, in beiden Stichproben. In drei Fällen lag es am Budget, und jeder Anbieter verbrauchte in jedem Lauf alle 20 Abrufe:
+- Die FBS hat 13 Startseiten aus dem Katalog, für die Erkundung blieben 7.
+- Eine Website auf Wix braucht für jede Seite den Browser, und der zählt doppelt.
+
+Der Nutzer hat am 2026-12-12 nach der Empfehlung des Plans entschieden (N3 a).
+
+**Punkt 4 gilt für die Pflege bekannter Anbieter so:**
+- Höchstens 30 Abrufe je Anbieter und Lauf.
+- Nicht mit zählen die Startseiten aus dem Katalog: `url` des Eintrags, die Wurzel ihrer Website und die abrufbaren Programmseiten. Das gilt samt ihren Weiterleitungen und ihrem Browser-Abruf. Ihre Zahl begrenzt der Katalogeintrag, die Programmseiten ruft der Nachtlauf ohnehin ab.
+- Alles Übrige zählt wie bisher, auch Kontaktseiten, Plattform-Sprünge, PDF, Browser und Weiterleitungen.
+
+**Für das Entdecken** (Modus `alle`, Punkt 6, Plan 0050, E4.1) bleibt es bei 20 Seiten samt Fund-URL und Startseite. Die Grenze ist ein Parameter je Modus. Zeigt Plan 0050, S3 dort dasselbe Budgetproblem, ändert ein weiterer Nachtrag sie.
+
+**Unverändert bleiben:** höchstens 5 Ertragsbeweise je Anbieter und Lauf, robots.txt nach Punkt 1, ein Abruf je Sekunde und Host über den ganzen Lauf, Tiefe 2, der wöchentliche Takt und die Ruhezeiten geprüfter Kandidaten.
+
+**Folge:** Eine Website mit vielen Katalogseiten bekommt bis zu 30 Abrufe mehr als ihre Startseiten, etwa 43 bei der FBS, einmal in der Woche. Das ist hingenommen, weil Ziel (b) („neue Angebote bekannter Anbieter tauchen zuverlässig auf“) vor Kosten steht und der Abstand je Host gleich bleibt. Reicht Ziel 1 auch mit 30 nicht, entscheidet Plan 0049 über eine Wiederholung des Beweises (N3 b), nicht über ein größeres Budget.
