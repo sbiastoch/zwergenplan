@@ -54,7 +54,8 @@ Plan 0045, S3b wollte solche Seiten nur vorschlagen. Ein Vorschlag, den ein Mens
    - Gezogen wird unter Anbietern mit mindestens zwei Seiten, ohne Orts-`hint` (E5), und nur unter Seiten, die **erreichbar** und **nicht abgedeckt** sind:
      - erreichbar heißt: auf der eigenen Website oder von ihr direkt verlinkt bzw. eingebettet; nicht `follow`, kein Sammelkalender mit Adapter;
      - nicht abgedeckt heißt: Die übrigen Seiten liefern ihre Angebote nicht schon (Kriterium aus E2).
-   - Der Pflegelauf im Trockenlauf hängt bei mindestens 8 davon die entfernte Seite oder eine mit denselben Angeboten wieder an.
+   - Der Pflegelauf im Trockenlauf hängt bei mindestens 8 davon die entfernte Seite oder eine mit denselben Angeboten wieder an. „Dieselben Angebote“ heißt seit Nachtrag 3: Die neuen Angebote der angehängten Seite decken mindestens die Hälfte der Angebote ab, die die entfernte Seite neu beiträgt (`coveredBy`); Begründung dort.
+   - Seit Nachtrag 3 wird nicht gezogen, wenn die Seite `url` des Eintrags oder die Wurzel seiner Website ist (sie bliebe Startseite), und eine Plattform-Seite nur, wenn eine eigene Startseite sie verlinkt oder einbettet.
    - Gemessen mit `--katalog <kopie>` (E6).
 2. **Nur echte Programmseiten.**
    - Jede angehängte Seite liefert im Ertragsbeweis mindestens ein Angebot, das der Anbieter nicht schon hat (E2).
@@ -843,13 +844,20 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 
 **Anlass.** Seit 2026-10-31 ruht der Plan an N3. Der Nutzer hat am 2026-12-12 entschieden, alle offenen Nutzerentscheide nach ihrer Empfehlung zu lösen und den Plan fertigzustellen. Lokal gibt es kein Token für das Modell (`CLAUDE_CODE_OAUTH_TOKEN`). Darum laufen die Messung von Ziel 1 und der Trockenlauf aus S1 in Actions. Das braucht den Workflow-Teil von S2 vor dem Rest von S1 (Schritt B unten).
 
+**Begriffe.** S2 zerfällt in drei Teile:
+- **Teil A** ist Schritt B unten: `lauf=pflege` im Workflow, nur Trockenlauf.
+- **Teil B** ist E3 ohne Budget: `appendProgramme`, G2-Option, G1/G3/G4, ein Commit je Anbieter, Issue „Pflege …“, Live-Pfad in `io/pflege.ts`.
+- **Teil C** ist der Rest: `katalog-budget`, Budgetschritt im Workflow, Cron mit `PFLEGE_MODUS`, das Pflegefenster in der Eval-Sperre und die Veröffentlichung live.
+
+„N1“ bis „N4“ meinen hier die Nutzerentscheide dieses Plans, nicht N1 von Plan 0048 (robots.txt, Standard `neu`; live seit Plan 0048, S3).
+
 **Entscheide** (2026-12-12, je nach Empfehlung):
 - **N3 – Ziel 1:** (a) Das Budget der Erkundung wird 30 Abrufe je Anbieter. Startseiten aus dem Katalog zählen nicht mit (Schritt A). Danach wird Ziel 1 neu gemessen (Schritte C, D). (b) kommt nur, wenn Ziel 1 danach noch verfehlt ist, und nur als eine Wiederholung des Beweises mit Haiku bei `ohne-ertrag` (Schritt E). Sonnet für den Beweis gibt es nicht (M2), Ziel 1 bleibt ≥ 8. Ist es auch nach (b) verfehlt, entscheidet der Nutzer neu; (c) ist nicht empfohlen.
 - **N1 – Live:** Live geht es, sobald beide Trockenläufe Ziel 2 (≥ 90 %) erreichen. Dann setzt der Nutzer `PFLEGE_MODUS=live` (S3). Zurückgenommen wird per Revert und `abgelehnt`. Die ersten zwei Live-Läufe prüft ein Mensch Seite für Seite (Ziel 2). Verfehlt ein Trockenlauf Ziel 2, folgt ein Nachtrag mit neuem Nutzerentscheid.
-- **N2 – Takt:** wöchentlich je Netz, ausgefallene Seiten zuerst (`careOrder`, Gruppe 1). Für `vgn` ist das mittwochs um 04:30 UTC, wie in E5. Einen zusätzlichen täglichen Lauf gibt es nicht. Der Cron kommt mit S2, Teil C (Budgetschritt), nicht schon mit Schritt B.
+- **N2 – Takt:** wöchentlich je Netz, ausgefallene Seiten zuerst (`careOrder`, Gruppe 1). Für `vgn` ist das mittwochs um 04:30 UTC, wie in E5. Einen zusätzlichen täglichen Lauf gibt es nicht. Der Cron kommt mit S2, Teil C (Budgetschritt), nicht schon mit Schritt B; mit ihm kommt auch das Pflegefenster in der Eval-Sperre.
 - **N4 – Hinweise der Terminseiten:** Entschieden wird nach den Trockenläufen zu Ziel 2, und zwar nach dieser Regel:
   - Zu zählen sind die falschen Anhänge aus diesem Grund. Das ist jede Seite unter „würde anhängen“ bei einem Anbieter mit `termineHints`, unter deren neuen Angeboten mindestens eines ist, das ein `hint` einer Terminseite ausschlösse. Beispiele: Rückbildung ohne Kind bei Gugelrund, Fürther Kurse am Nürnberger Ort bei Ohana.
-  - Ist es in beiden Trockenläufen zusammen mindestens einer, werden diese Anbieter live **nur berichtet**, wie beim Orts-`hint`. Das baut Schritt G.
+  - Ist es in beiden Trockenläufen zusammen mindestens einer, werden diese Anbieter live **nur berichtet**, wie beim Orts-`hint`. Das baut Schritt G, vor S3.
   - Sonst wird angehängt, mit Vermerk „Hinweise der Terminseiten gelten hier nicht: …“ im Commit-Text und im Issue. Dazu kommt die Abnahme je Seite in den ersten zwei Live-Läufen (N1).
   - Zeigt schon der erste Trockenlauf einen solchen Anhang, steht das Ergebnis fest.
 
@@ -859,16 +867,17 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 
 **Abweichungen von S1/S2:**
 - Der Trockenlauf über die erste Hälfte (S1) läuft in Actions, nicht lokal. Er nutzt Schritt B und `only` (Schritt F).
-- Neu sind die Eingaben `only`, `katalog` und `stichprobe` von `discover.yml` sowie die Befehle `pflege-stichprobe` und `pflege-ziel1` (Schritte B, C). Sie ersetzen das Wegwerf-Skript und die Katalogkopien vom Oktober; die lagen nie im Repo.
+- Neu sind die Eingaben `lauf`, `only` und `stichprobe` von `discover.yml` sowie die Befehle `pflege-stichprobe` und `pflege-ziel1` (Schritte B, C). Sie ersetzen das Wegwerf-Skript und die Katalogkopien vom Oktober; die lagen nie im Repo. Eine Eingabe `katalog` gibt es nicht (Review, Minor 6, nicht gebraucht): Die Kopie entsteht im Lauf aus `stichprobe`, `--katalog` der CLI bleibt.
+- **Ziel 1, „eine mit denselben Angeboten“** heißt: eine angehängte Seite desselben Anbieters, deren neue Angebote mindestens die Hälfte der erwarteten neuen Angebote der entfernten Seite abdecken (`coveredBy`). Erwartet sind die Angebote, die die entfernte Seite heute neu beiträgt (Schritt C). Grund für die Hälfte und nicht alle: Haiku fasst dieselbe Seite von Lauf zu Lauf verschieden (Nachtrag 2, C; „S1, Teil 2“), und eine zweite Fassung derselben Kurse (Druckansicht, Übersicht statt Detailseiten) liefert oft nur einen Teil. Weniger als die Hälfte hieße, die Seite hat nur nebenbei etwas mit der entfernten gemeinsam.
 - Weiter hält Ziel 4 (Nachtrag zu ADR 0033, Punkt 4):
-  - **Je Anbieter und Lauf höchstens 30 Abrufe** in der Erkundung. Abrufe der Startseiten aus dem Katalog zählen nicht mit, auch nicht ihre Weiterleitungen und ihr Browser-Abruf. Startseiten sind `url`, die Wurzel ihrer Website und die abrufbaren Programmseiten (E1). Ihre Zahl begrenzt der Katalogeintrag.
+  - **Je Anbieter und Lauf höchstens 30 Abrufe** in der Erkundung. Abrufe der Startseiten aus dem Katalog zählen nicht mit, auch nicht ihre Weiterleitungen und ihr Browser-Abruf. Startseiten sind `url`, die Wurzel ihrer Website und die abrufbaren Programmseiten (E1), auch solche mit `use: info`. Ihre Zahl begrenzt der Katalogeintrag.
   - Es bleibt bei höchstens 5 Ertragsbeweisen, robots.txt und einem Abruf je Sekunde und Host.
   - Wo E1, „Tests“ und „Risiken“ von „20 Abrufen“ sprechen, gilt für die Pflege das hier.
   - Der Modus `alle` (Entdecken, Plan 0050, E4.1) bleibt bei 20 Seiten samt Fund-URL und Startseite. Die Grenze ist ein Parameter je Modus.
 
-**Schritt A – Budget 30, Startseiten frei** (N3 a; test-first; `pnpm verify`; E2E entfällt, `--affected` meldet keine Spec).
+**Schritt A – Budget 30, Startseiten frei** (N3 a; test-first; `pnpm verify`; E2E entfällt, nur Pipeline, `--affected` meldet keine Spec).
 - `scripts/pipeline/lib/site-crawl.ts`:
-  - `MAX_FETCHES` entfällt. Neu ist `export interface CrawlLimits { maxFetches: number; freeStarts: boolean; maxDepth?: number }` mit `export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true }`.
+  - `MAX_FETCHES` entfällt. Neu ist `interface CrawlLimits { maxFetches: number; freeStarts: boolean; maxDepth?: number }` (nicht exportiert, sonst meldet knip einen ungenutzten Export) mit `export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true }`.
   - `exploreSite(scope, fetchOne, limits: CrawlLimits = PFLEGE_CRAWL)`. Den Modus `alle` baut Plan 0050, S3 mit eigenen Grenzen (`{ maxFetches: 20, freeStarts: false }`).
   - Mit `freeStarts` zählt der Abruf einer Seite aus `scope.starts` (Tiefe 0) nicht zu `fetches`, gleich ob mit Weiterleitungen oder Browser. Er geht in das neue Feld `CrawlResult.startFetches`, die Summe von `max(1, cost)` der Startseiten. `fetchOne` bekommt für eine Startseite `remaining = Infinity`; ein Browser fällt dort also nie aus Budgetgründen weg.
   - Die Prüfung `fetches >= maxFetches` entfällt in Tiefe 0. Kontaktseiten und alle Seiten ab Tiefe 1 zählen wie bisher, Browser doppelt.
@@ -887,37 +896,36 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
   - Kontaktseiten zählen zu den 30 (der bestehende Test „zählen zu den 20“ wird umbenannt und angepasst).
   - `{ maxFetches: 20, freeStarts: false }` ergibt das alte Verhalten: höchstens 20 samt Startseiten.
 
-  In `lib/pflege.test.ts` prüft der Berichtstest „(+ m Startseiten)“. In `io/pflege.test.ts` prüft ein Test, dass der Lauf `PFLEGE_CRAWL` übergibt; das ist am Restbudget des Fake-Abrufs zu sehen.
+  In `io/site-crawl.test.ts` erwartet „403 auf einem Plattform-Widget …“ heute `fetches` 5 samt Startseite; mit den Standardgrenzen sind es 4 und `startFetches` 1. In `lib/pflege.test.ts` prüft der Berichtstest „(+ m Startseiten)“. In `io/pflege.test.ts` prüft ein Test, dass der Lauf `PFLEGE_CRAWL` übergibt; das ist am Restbudget des Fake-Abrufs zu sehen.
 
-**Schritt B – `discover.yml` mit `lauf=pflege`, nur Trockenlauf** (Teil von S2/E5, vorgezogen; `pnpm verify`; E2E entfällt; kein `/browser-review`).
+**Schritt B – `discover.yml` mit `lauf=pflege`, nur Trockenlauf** (S2, Teil A, vorgezogen; `pnpm verify`; `pnpm e2e:local --affected`, denn `.github/` steht in `FULL` von `scripts/lib/e2e-map.ts`: lokal laufen `app` und `theme`, die CI fährt die volle Suite; kein `/browser-review`, keine UI).
 - **Eingaben** (`workflow_dispatch`):
   - `lauf`: Auswahl `entdecken` oder `pflege`, Standard `entdecken`;
   - `only`: Komma-Liste von Anbieter-IDs, nur mit `pflege`;
-  - `katalog`: Pfad einer Katalogkopie im Repo, nur mit `pflege`. Es ist immer ein Trockenlauf, die CLI lehnt sonst ohnehin ab;
-  - `stichprobe`: ein Seed (Ziffern), nur mit `pflege`, nicht zusammen mit `only` oder `katalog` (Schritt C).
+  - `stichprobe`: ein Seed (Ziffern), nur mit `pflege`, nicht zusammen mit `only` (Schritt C).
 
-  Damit hat der Workflow 14 Eingaben. GitHub erlaubte früher höchstens 10, nach unserem Stand heute 25. Die erste Ausführung von Schritt B in Actions prüft das. Der Workflow-Test verlangt höchstens 25. Gilt doch 10, ersetzt eine Eingabe `pflege` (etwa `only=…;katalog=…;stichprobe=…`) die drei neuen, und ein Nachtrag hält das fest.
+  Damit hat der Workflow 13 Eingaben; GitHub erlaubt seit 2025-12-04 bis zu 25. Der Workflow-Test verlangt höchstens 25.
 - **Job `modus`** gibt zusätzlich `lauf` und `timeout` aus.
-  - Die Umgebung `TIMEOUT_MIN` entfällt. Neu sind `BUDGET_ENTDECKEN: "240"` und `BUDGET_PFLEGE: "120"` sowie `INPUT_LAUF`, `INPUT_ONLY`, `INPUT_KATALOG`, `INPUT_STICHPROBE`, `INPUT_BOOTSTRAP` und `INPUT_TERMS`.
+  - Die Umgebung `TIMEOUT_MIN` entfällt. Neu sind `BUDGET_ENTDECKEN: "240"` und `BUDGET_PFLEGE: "120"` sowie `INPUT_LAUF`, `INPUT_ONLY`, `INPUT_STICHPROBE`, `INPUT_BOOTSTRAP` und `INPUT_TERMS`.
   - `timeout` ist Budget plus 90, also 330 bzw. 210. Ein Eval rechnet mit dem `timeout` von `entdecken`.
   - Den Zweig für `schedule` gibt es nicht. Er kommt mit dem Cron (S2, Teil C) und liest dann für `pflege` `PFLEGE_MODUS`.
   - **Abgelehnt** wird (`::error::`, Exit 1):
     - `pflege` mit `live` (bis S2, Teil B);
     - `pflege` mit `eval`, `model`, `effort`, `bootstrap`, `region` oder `terms`;
-    - `stichprobe` zusammen mit `only` oder `katalog`;
-    - `entdecken` mit `only`, `katalog` oder `stichprobe`;
+    - `stichprobe` zusammen mit `only`;
+    - `entdecken` mit `only` oder `stichprobe`;
     - `only`, das nicht auf `^[a-z0-9-]+(,[a-z0-9-]+)*$` passt;
-    - `katalog`, das nicht auf `^[A-Za-z0-9][A-Za-z0-9._/-]*\.ya?ml$` passt oder ein Segment `..` hat;
     - `stichprobe`, das keine Ziffernfolge ist;
-    - ein unbekannter `lauf`.
-  - **Eval-Sperre mit Pflegefenster** (E5): Mittwochs (`date -u +%u` = 3, für den Test `WOCHENTAG_UTC`) wird ein Eval abgelehnt, wenn `start < 270 + 210` und `ende > 270`, also im Fenster 04:30 bis 08:00 UTC. Ein Eval vom Dienstagabend endet spätestens um 01:30 UTC (Nachtlauf-Sperre) und braucht keine Prüfung über Mitternacht; ein Kommentar sagt das.
+    - ein unbekannter `lauf`;
+    - **eine Pflege, deren Job das Fenster des Nachtlaufs schneiden könnte** (Review, Minor 7): Sie teilt mit ihm die concurrency-Gruppe `daten`, ein langer Pflegelauf am Abend schöbe den Nachtlauf. Geprüft wird wie beim Eval, von Start bis Start + `timeout` + 20 Minuten gegen 01:30–04:30 UTC. Erlaubt sind also Starts von 04:30 bis 21:40 UTC; der spätere Cron um 04:30 liegt darin.
+  - Die Eval-Sperre rechnet mit dem `timeout` von `entdecken` (330). Das Pflegefenster am Mittwoch kommt erst mit dem Cron (S2, Teil C), dort wie beim Nachtlauf mit 20 Minuten Vorlauf (Review, Minor 8).
 - **Job `entdecken`:**
   - `name` nach `lauf`;
   - `timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}`;
   - Ausgabe `ampel` aus `steps.discover.outputs.ampel || steps.pflege.outputs.ampel`, `run_dir` ebenso.
   - Die Schritte „Geocoder-Cache laden/sichern“ und „Entdecken“ laufen nur bei `lauf == 'entdecken'`; der Sicherungsschritt hat `always() && …`.
   - Neuer Schritt **„Pflege“** (`id: pflege`, nur bei `lauf == 'pflege'`):
-    - Umgebung: `CLAUDE_CODE_OAUTH_TOKEN`, `ONLY`, `KATALOG` (aus `steps.stichprobe.outputs.katalog || inputs.katalog`, `ONLY` ebenso);
+    - Umgebung: `CLAUDE_CODE_OAUTH_TOKEN`, `ONLY` (aus `steps.stichprobe.outputs.only || inputs.only`), `KATALOG` (aus `steps.stichprobe.outputs.katalog`);
     - **Modell wie `nightly.yml`** (M2): `LLM_MODEL_EXTRACT: haiku`, `LLM_MODEL_FALLBACK: haiku`, `LLM_EFFORT_EXTRACT: high` auf Schrittebene. Sie überschreiben die Opus-Werte der Workflow-Ebene, die für das Entdecken bleiben.
     - Lauf: `args=(--dry-run --netz vgn)`, dazu `--only "$ONLY"` und `--katalog "$KATALOG"` nur, wenn gesetzt; `pnpm pipeline pflege "${args[@]}"`. `max_calls` und `max_tokens` gelten nur fürs Entdecken. Die Pflege nimmt `PFLEGE_BRAKES` und `PFLEGE_BUDGET_MIN` aus `lib/cost.ts`.
   - Schritte „Stichprobe (Ziel 1)“ vor „Pflege“ und „Ziel 1 auswerten“ danach (`!cancelled()`), beide nur mit `stichprobe` (Schritt C).
@@ -925,39 +933,41 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 - **`pipeline pflege`** (`cli.ts`):
   - schreibt den Bericht nach `$GITHUB_STEP_SUMMARY`;
   - gibt `ampel` aus, über die neue reine Funktion `pflegeAmpel(abort)` in `lib/pflege.ts`: `rot` bei jedem vorzeitigen Ende (Abbruch, Limit, Zeitbudget, Bremse), sonst `gruen`. Das ist wie beim Entdecken; der Bericht nennt den Grund.
-  - `runPflege` schreibt zusätzlich `lauf.json` mit `{datum, modell, dauerMin, abort?, kosten: {aufrufe, usd}, anbieter: [ReportRow mit seiten: {url, finalUrl?, tiefe, start, ok, kosten, grund?}[]]}`. Diese Rohdaten zur Erkundung braucht Schritt C, und sie belegen Ziel 4.
+  - `runPflege` schreibt zusätzlich `lauf.json` mit `{datum, modell, dauerMin, abort?, kosten: {aufrufe, usd}, anbieter: [ReportRow mit seiten: {url, finalUrl?, tiefe, start, ok, kosten, kandidat, grund}[]]}`. `grund` sagt, warum eine Seite Kandidat ist oder nicht: Fehler des Abrufs, „Kontaktseite“, „nie Kandidat“, „abgelehnt oder in Ruhe“, der Grund aus `pageSignals` (etwa „kein Terminsignal“, „… ohne Kleinkindbezug“) oder „Grenze 5 Kandidaten“ (`MAX_CANDIDATES`). Das liefert die neue reine Funktion `classifyPages(crawl, scope, today, skip)` in `lib/site-crawl.ts`, auf der `candidatesOf` aufsetzt. Diese Rohdaten zur Erkundung braucht Schritt C, und sie belegen Ziel 4.
 - `DISCOVER_BUDGET_MIN` zieht von `io/discover.ts` nach `lib/cost.ts` zu `PFLEGE_BUDGET_MIN`, damit der Workflow-Test beide rein importiert.
 - **Tests** in `scripts/lib/discover-workflow.test.ts`; das Hilfsskript `runModus` setzt standardmäßig `WOCHENTAG_UTC=1`, damit die Tests mittwochs nicht kippen:
-  - Eingaben `lauf` (Auswahl, Standard `entdecken`), `only`, `katalog`, `stichprobe` (Standard leer); höchstens 25 Eingaben;
+  - Eingaben `lauf` (Auswahl, Standard `entdecken`), `only`, `stichprobe` (Standard leer); höchstens 25 Eingaben;
   - `timeout=330` für `entdecken` und `timeout=210` für `pflege` in der Ausgabe von `modus`; `BUDGET_*` gleich `DISCOVER_BUDGET_MIN` bzw. `PFLEGE_BUDGET_MIN`; `timeout-minutes` des Jobs ist der `fromJSON`-Ausdruck; kein `timeout` über 330;
-  - jede Ablehnung oben einzeln;
-  - Eval-Sperre: Mittwoch 04:30, 05:00 und 07:59 abgelehnt, 08:00 erlaubt; Dienstag 05:00 erlaubt; die bisherigen Fälle des Nachtlaufs unverändert;
+  - jede Ablehnung oben einzeln; Pflege um 21:40 erlaubt, um 21:41 und 02:00 abgelehnt, um 04:30 erlaubt;
+  - die bisherigen Fälle der Eval-Sperre unverändert;
   - Schritt „Pflege“: `LLM_MODEL_EXTRACT`, `LLM_MODEL_FALLBACK` und `LLM_EFFORT_EXTRACT` gleich der Workflow-Umgebung von `nightly.yml` (beide Dateien geparst); „Entdecken“ setzt sie nicht selbst;
-  - „Pflege“ ruft `--dry-run --netz vgn` auf und gibt `--only`/`--katalog` nur bei gesetzter Eingabe weiter, nie `--abruf`;
+  - „Pflege“ ruft `--dry-run --netz vgn` auf und gibt `--only`/`--katalog` nur weiter, wenn gesetzt, nie `--abruf`;
   - `if:` der Schritte „Entdecken“, „Pflege“ und der Geocoder-Schritte nach `lauf`; Stichprobe vor und Auswertung nach „Pflege“;
   - Rechte je Job: nur `veroeffentlichen` hat Schreibrechte, `entdecken` erbt `contents: read`;
   - Artefaktname mit `lauf`, in `entdecken` und `veroeffentlichen` gleich.
-- `lib/pflege.test.ts`: `pflegeAmpel`. `io/pflege.test.ts`: `lauf.json` mit Startseiten, gezählten Abrufen und besuchten Seiten.
+- `lib/pflege.test.ts`: `pflegeAmpel`. `lib/site-crawl.test.ts`: `classifyPages` je Grund, darunter „Grenze 5 Kandidaten“ für den sechsten. `io/pflege.test.ts`: `lauf.json` mit Startseiten, gezählten Abrufen und besuchten Seiten samt Grund.
 
 **Schritt C – Messwerkzeug für Ziel 1** (committet, reproduzierbar; test-first; `/arch-review` für das neue Modul zusammen mit Schritt B).
 - **Neu: `scripts/pipeline/lib/pflege-stichprobe.ts`**, rein. Es nutzt `seededRandom` aus `lib/eval-discover.ts`.
-  - `samplePool({catalog, raws, previous, today, freeDays, now})`: Teilnehmer wie im Pflegelauf für `vgn` (`role: anbieter`, ohne `coveredBy` und `skipCrawl`), ohne `ortsHint`, mit mindestens zwei Terminseiten. Je Anbieter sind das die Seiten, die in Frage kommen:
-    - `use: termine`, ohne `blocked`, `request` und Platzhalter;
-    - **erreichbar**: `sameSite(url, provider.url)` oder auf einer Plattform aus `SHARED_HOSTS` (ein Sprung; `isPlatform` aus `lib/site-crawl.ts` wird dafür exportiert). Ob die eigene Website die Plattform-Seite wirklich verlinkt, misst erst der Lauf (Ursache „nicht erreicht“);
-    - nicht `neverCandidate` laut `crawlScope` (Sammelkalender);
+  - `samplePool({catalog, raws, previous, today, freeDays, now, linked})`: Teilnehmer wie im Pflegelauf für `vgn` (`role: anbieter`, ohne `coveredBy` und `skipCrawl`), ohne `ortsHint`, mit mindestens zwei Terminseiten. Je Seite gilt: Eintrag und Katalog **ohne diese Seite** (`katalogOhneSeite`) ergeben den Bereich `scope = crawlScope(eintragOhneSeite, katalogOhneSeite)`, so wie ihn der Messlauf sieht. In Frage kommt eine Seite, wenn sie
+    - `use: termine` hat, ohne `blocked`, `request` und Platzhalter;
+    - **nicht** `url` des Eintrags oder die Wurzel von dessen Website ist (normalisiert). Sie bliebe sonst Startseite und würde ohne jede Suche wiedergefunden; im Oktober waren das 3 von 10 (Review, M3);
+    - **erreichbar** ist: `inScope(url, scope)`, oder auf einer Plattform (`isPlatform`, dafür exportiert) und von einer eigenen Startseite verlinkt oder per `iframe` eingebettet. Das sagt `linked`, eine Menge normalisierter URLs je Anbieter (Review, M4). `data/raw` speichert keinen Seitentext. Darum ruft `pflege-stichprobe` für Anbieter mit Plattform-Seiten deren eigene Startseiten einmal über `crawlFetcher` ab (robots.txt, 1/s je Host) und sammelt Links und `iframeLinks`. `stichprobe.json` hält das Ergebnis fest;
+    - nicht `neverCandidate(url, scope)` ist (Sammelkalender, Gottesdienst/Kontakt, Einzeltermin). Mit dem Bereich aus dem vollen Katalog wäre jede eigene Programmseite „bekannt“ und damit nie Kandidat (Review, M2);
     - die Einheit in `data/raw` ist nicht `dauerhaft` und hat künftige Events;
     - **nicht abgedeckt**: `simulateNight` mit `comparison = comparisonRaws(raws, katalogOhneSeite, today)`, der Einheit aus `data/raw` als Kandidat und `judgeProof` (`relevant: true`, die Seite steht ja im Katalog) ergeben `anhaengen`. Die `neu`-Angebote daraus sind das **Erwartete**.
   - `drawSample(pool, seed, n = 10)`: Anbieter nach ID sortiert, mit dem Seed gemischt, die ersten `n`. Je Anbieter eine Seite, mit demselben Zufall gezogen. Das Ergebnis hängt nicht von der Reihenfolge des Pools ab.
-  - `removeProgrammePages(text, removals)`: entfernt die gezogenen Seiten aus dem YAML-Text (`parseDocument`), alles andere bleibt.
-  - `scoreZiel1(sample, lauf, append)` mit `lauf` aus `lauf.json` und `append` aus `anhaengen.json`. **Wiedergefunden** ist eine Seite, wenn unter „würde anhängen“ desselben Anbieters ihre kanonische URL (`canonicalUrl`) steht oder eine Seite, deren `neu` mindestens die Hälfte des Erwarteten abdeckt (`coveredBy`). Sonst nennt es die **Ursache**, in dieser Reihenfolge:
+  - `removeProgrammePages(text, removals)` in `lib/catalog-yaml.ts` neben `removeEntries` (auch nur für Trockenläufe): entfernt die gezogenen Seiten aus dem YAML-Text (`parseDocument`), alles andere bleibt.
+  - `scoreZiel1(sample, lauf, append)` mit `lauf` aus `lauf.json` und `append` aus `anhaengen.json`. **Wiedergefunden** ist eine Seite, wenn unter „würde anhängen“ desselben Anbieters ihre kanonische URL (`canonicalUrl`) steht oder eine Seite, deren `neu` mindestens die Hälfte des Erwarteten abdeckt (`coveredBy`, Ziel 1 oben). Sonst nennt es die **Ursache**, in dieser Reihenfolge:
     - „Beweis: <ergebnis>“, wenn die Seite Kandidat war (`ohne-ertrag` heißt Modell);
     - „robots.txt“;
-    - „Signal“: besucht, aber kein Kandidat;
+    - „Grenze 5 Kandidaten“: Signal da, aber andere Seiten hatten mehr künftige Termine;
+    - „Signal: <grund>“: besucht, aber kein Kandidat (Grund aus `lauf.json`);
     - „Budget“: nicht besucht, 30 Abrufe verbraucht;
     - „nicht erreicht“: nicht besucht, Budget übrig;
     - „nicht gelaufen“: Abbruch vor dem Anbieter.
 
-    Zurück kommen die Zeilen und die fertige Zeile für `evals/results.md`, „Seitenfinder – Ziel 1“: Datum, Lauf (Run-ID), Seed, Code (SHA), wiedergefunden x/10, würde anhängen, von Hand bestätigt „–“, Abrufe „gezählt (+ Startseiten)“, Dauer.
+    Zurück kommen die Zeilen und die fertige Zeile für `evals/results.md`, „Seitenfinder – Ziel 1“: Datum, Lauf (Run-ID), Seed, Code (SHA), wiedergefunden x/10, würde anhängen, von Hand bestätigt „–“, Abrufe „gezählt (+ Startseiten)“, Dauer. Das Datum kommt aus `stichprobe.json`, nicht aus der Uhr der Auswertung (Review, Minor 4).
 - **Befehle** in `cli.ts` (Dateien und Netz dort):
   - `pnpm pipeline pflege-stichprobe --seed <n> [--anzahl 10] [--out <dir>]`. Standard für `--out` ist `runs/<heute>/stichprobe-<seed>/`. Es liest Katalog, `data/raw`, `data/offers.json` und die Ferien (`loadFreeDays`) und schreibt in `--out`:
     - `katalog.yaml` (Kopie ohne die gezogenen Seiten);
@@ -968,7 +978,7 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
   - `pnpm pipeline pflege-ziel1 --stichprobe <dir> --lauf <runDir>` schreibt `<runDir>/ziel1.md`, hängt es an `$GITHUB_STEP_SUMMARY` an und endet immer mit Exit 0. Es misst nur und sperrt nichts.
 - **Reproduzierbar:** Die Stichprobe hängt nur am Commit (Katalog, `data/raw`, `data/offers.json`), am Datum (künftige Termine) und am Seed. Die gezogene Kopie und die Liste liegen im Artefakt.
 - **Tests** in `lib/pflege-stichprobe.test.ts`:
-  - Pool ohne Orts-`hint`, ohne Anbieter mit weniger als zwei Terminseiten, ohne `coveredBy`/`skipCrawl`, ohne Sammelkalender-, `blocked`-, `request`- und Fremdhost-Seiten, ohne abgedeckte Seite (eine Druckansicht derselben Kurse) und ohne `dauerhaft`;
+  - eine eigene Terminseite des Anbieters ist im Pool (M2); Pool ohne Orts-`hint`, ohne Anbieter mit weniger als zwei Terminseiten, ohne `coveredBy`/`skipCrawl`, ohne Sammelkalender-, `blocked`-, `request`- und Fremdhost-Seiten, ohne `url` und Wurzel (M3), ohne abgedeckte Seite (eine Druckansicht derselben Kurse) und ohne `dauerhaft`; eine Plattform-Seite nur, wenn `linked` sie nennt (M4);
   - gleicher Seed gibt dieselbe Stichprobe, unabhängig von der Reihenfolge; anderer Seed gibt eine andere; eine Seite je Anbieter;
   - `removeProgrammePages` entfernt genau die Seite, Kommentare bleiben, und das Ergebnis besteht die Katalogprüfung;
   - Treffer über die URL (mit `utm_*`) und über die Angebote (die Hälfte abgedeckt, eine weniger nicht);
@@ -993,15 +1003,15 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 
 **Schritt F – Trockenlauf erste Hälfte in Actions** (S1, Ziel 2, Lauf 1; nach D).
 - `discover.yml`, `lauf=pflege`, `modus=trocken`, `only=<erste Hälfte>`. Die erste Hälfte sind die Teilnehmer von `vgn` des Commits, nach ID sortiert, aufgerundet halbiert. Die Liste kommt in das Ergebnis dieses Schritts.
-- Erreicht der Lauf `PFLEGE_BUDGET_MIN`, wird die Hälfte geteilt.
+- Endet der Lauf vorzeitig, an `PFLEGE_BUDGET_MIN` oder an einer Bremse (`PFLEGE_BRAKES`, 300 Aufrufe), wird die Hälfte geteilt und der Rest in einem zweiten Lauf geprüft (Review, Minor 10).
 - Dann die Abnahme je Seite (Ziel 2, ≥ 90 %), mit der Zahl für N4 und Ziel 4 aus `lauf.json`. Die Urteile kommen nach `evals/results.md`, „Seitenfinder“.
 
-**Schritt G – nur wenn N4 „nur berichten“ ergibt:** `runPflege` setzt `nurBericht` auch für Anbieter mit `termineHints` („Hinweis an einer Terminseite: Seite von Hand prüfen“), mit Test in `lib/pflege.test.ts` bzw. `io/pflege.test.ts`.
+**Schritt G – nur wenn N4 „nur berichten“ ergibt,** nach dem Trockenlauf, der das zeigt (spätestens dem über die zweite Hälfte in S2) und vor S3: `runPflege` setzt `nurBericht` auch für Anbieter mit `termineHints` („Hinweis an einer Terminseite: Seite von Hand prüfen“), mit Test in `lib/pflege.test.ts` bzw. `io/pflege.test.ts`.
 
-**Danach** folgen S2, Teile B und C (Anhängen, `katalog-budget`, Cron mit `PFLEGE_MODUS`), der Trockenlauf über die zweite Hälfte (Ziel 2, Lauf 2), N1 und S3 wie im Plan.
+**Danach** folgen S2, Teile B und C (Anhängen, `katalog-budget`, Cron mit `PFLEGE_MODUS`, Pflegefenster der Eval-Sperre), der Trockenlauf über die zweite Hälfte (Ziel 2, Lauf 2), N4 und gegebenenfalls Schritt G, dann N1 und S3 wie im Plan.
 
 **Risiken:**
-- Mehr Last auf Websites mit vielen Katalogseiten. Die FBS hat 13 Startseiten und damit bis zu 43 Abrufe in der Woche. Die Startseiten ruft der Nachtlauf ohnehin täglich ab; neu sind nur `url` und Wurzel. Abhilfe bleiben 1/s je Host, robots.txt und die Ruhezeiten.
+- Mehr Last auf Websites mit vielen Katalogseiten. Die FBS hat 13 Startseiten und damit bis zu 43 Abrufe in der Woche. Die Programmseiten mit `termine` und `verfuegbarkeit` ruft der Nachtlauf ohnehin täglich ab; dazu kommen nur `url`, Wurzel und Seiten mit `use: info`. Abhilfe bleiben 1/s je Host, robots.txt und die Ruhezeiten.
 - Ein Messwerkzeug im Repo veraltet. Abhilfe: Es nutzt dieselben reinen Funktionen wie der Lauf (`simulateNight`, `judgeProof`, `coveredBy`), und seine Tests laufen in `check:fast`.
 
 ## Nutzerentscheide (entschieden 2026-12-12, nach Empfehlung; Nachtrag 3)
@@ -1013,7 +1023,7 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
 
 ## Kosten
 
-Nach Nutzervorgabe kein Kriterium. Ein Pflegelauf ruft je Anbieter höchstens 20 Seiten ab und extrahiert höchstens 5 Kandidaten. Danach ruhen geprüfte Kandidaten bis zu 8 Wochen.
+Nach Nutzervorgabe kein Kriterium. Ein Pflegelauf ruft je Anbieter höchstens 30 Seiten ab, dazu seine Startseiten aus dem Katalog (Nachtrag 3), und extrahiert höchstens 5 Kandidaten. Danach ruhen geprüfte Kandidaten bis zu 8 Wochen.
 
 ## Risiken
 
@@ -1028,7 +1038,7 @@ Nach Nutzervorgabe kein Kriterium. Ein Pflegelauf ruft je Anbieter höchstens 20
 - **Ein Anhang extrahiert den ganzen Anbieter neu** (Plan 0048, E3 nach Nachtrag 1: Der Auszug jeder Einheit nennt alle Seiten des Anbieters). Jede Neuextraktion kann IDs kosten (Plan 0048, S0: 87–96 % gehalten zwischen zwei Läufen desselben Modells). Abhilfe: das ID-Gate (Nachtrag 2, B), denn ein Anhang ändert den Auszug und damit die Fassung der übrigen Einheiten.
 - **Ersatz kommt zu spät.** Abhilfe: Ruhezeit hängt an `stand`, Gruppe 1 der Reihenfolge, Durchlauf-Test.
 - **Veraltete Seite bleibt neben der neuen.** Abhilfe: Der Wächter meldet die alte; nach 14 Tagen `dauerhaft` entfallen ihre Events (Plan 0048, E5).
-- **Last auf fremden Websites.** Abhilfe: 20 Abrufe je Anbieter, 1/s je Host über den Lauf, robots.txt, wöchentlich, Ruhezeiten.
+- **Last auf fremden Websites.** Abhilfe: 30 Abrufe je Anbieter neben den Startseiten (Nachtrag 3), 1/s je Host über den Lauf, robots.txt, wöchentlich, Ruhezeiten.
 - **G2 lockerer.** Abhilfe: nur im Pflegelauf, nur Anhängen am Ende von `programme` gecrawlter Anbieter, genau vier Schlüssel, Diff-Prüfung gegen die eigenen Anhänge, ein Commit je Anbieter.
 - **Größenbudgets.** Abhilfe: `katalog-budget` mit den Einheiten der Anhänge; `vrr` erst nach Plan 0044.
 
@@ -1128,3 +1138,28 @@ Vierter, unabhängiger Review, angeregt durch Review 3: Abgleich mit dem Code na
 - **M6** Simulierter Nachtlauf über `batchesFromRaw` mit `previous`; Angebote des Kandidaten aus seinem Batch.
 
 **Minor**, übernommen: `DiscoverState` heute; abgelehnte URL sperrt auch im Entdecken (gewollt); altes Format entfällt (82 von 82 V2); `discover-workflow.test.ts` besteht; `on.schedule` neu, `PFLEGE_MODUS` im Zeitplan-Zweig, Eval-Sperre mit Pflegefenster; `--netz`/`vrr` wie Plan 0050; Plan 0044 nur reserviert; `lib/watch.ts` und `lib/klaerfall.ts` beim Umzug nach `lib/url.ts`; `dauerhaft` erst ab zwei Tagen; was zu den 20 Abrufen zählt; `budget-verworfen.json` lauf-neutral; rohes HTML für die Ortsprüfung.
+
+## Review (2026-12-12) – Verdict: Freigabe mit Änderungen
+
+Unabhängiger Review von Nachtrag 3 und ADR 0033, Nachtrag 2. Kein Blocker. Alles übernommen:
+
+**Major**
+- **M1** Schritt B ändert `.github/`, das steht in `FULL` (`scripts/lib/e2e-map.ts`): `pnpm e2e:local --affected` (lokal `app` und `theme`), die CI fährt die volle Suite.
+- **M2** `neverCandidate` mit dem Bereich aus dem vollen Katalog schloss jede eigene Programmseite aus (sie steht in `known`): Bereich aus Eintrag und Katalog ohne die Seite; Test „eigene Terminseite ist im Pool“.
+- **M3** Eine gezogene `url` oder Wurzel bliebe Startseite und würde ohne Suche wiedergefunden: ausgeschlossen, auch in Ziel 1; Test.
+- **M4** Plattform-Seiten galten ohne Prüfung als erreichbar: nur, wenn eine eigene Startseite sie verlinkt oder einbettet. Weil `data/raw` keinen Seitentext speichert, ruft `pflege-stichprobe` die eigenen Startseiten dafür ab; das Ergebnis steht in `stichprobe.json`. Test.
+
+**Minor**
+- 1 Der Test in `io/site-crawl.test.ts` mit `fetches` 5 ist in Schritt A genannt (4 plus `startFetches` 1).
+- 2 `lauf.json` hat je Seite `kandidat` und `grund` (`classifyPages`), neue Ursache „Grenze 5 Kandidaten“.
+- 3 „Dieselben Angebote“ mit der Hälfte steht in Ziel 1, mit Begründung in Nachtrag 3.
+- 4 `pflege-ziel1` nimmt das Datum aus `stichprobe.json`.
+- 5 `CrawlLimits` wird nicht exportiert (knip).
+- 6 Die Eingabe `katalog` entfällt, ebenso der Notfall-Absatz zur Zahl der Eingaben (GitHub erlaubt seit 2025-12-04 bis zu 25).
+- 7 Eine Pflege, die das Fenster des Nachtlaufs schneiden könnte, lehnt `modus` ab (gleiche concurrency-Gruppe).
+- 8 Das Pflegefenster der Eval-Sperre kommt erst mit dem Cron (S2, Teil C), mit 20 Minuten Vorlauf.
+- 9 S2, Teile A bis C sind definiert, N1 ist von Plan 0048, N1 abgegrenzt, Schritt G zeitlich eingeordnet.
+- 10 Schritt F teilt auch nach einer Bremse.
+- 11 ADR 0033, Punkt 4 verweist auf Nachtrag 2; dort ist `use: info` genannt (ruft der Nachtlauf nicht ab, bleibt aber freie Startseite, weil der Katalogeintrag ihre Zahl begrenzt). „Kosten“ und „Risiken“ nennen 30.
+
+Entscheide des Koordinators zu den offenen Fragen aus Nachtrag 3: Ampel rot bei jedem vorzeitigen Ende, auch am Zeitbudget; „mindestens die Hälfte abgedeckt“ gilt.

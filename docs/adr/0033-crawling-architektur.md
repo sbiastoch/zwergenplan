@@ -73,7 +73,7 @@ Eine Rohdatei im alten Format (vor der Umstellung) ist selbst ein Befund. Ein zw
 
 ### 4. Ein Seitenfinder für neue und bekannte Anbieter
 
-Ein Modul erkundet eine Website im Code: höchstens 20 Seiten derselben Website, Tiefe 2, nach Linktext und Pfad geordnet, mit iCal-, PDF- und Buchungssystem-Erkennung, robots.txt nach Punkt 1. Seiten auf Buchungsplattformen, die die eigene Website verlinkt, zählen mit, aber nur diesen einen Sprung weit. Das Ergebnis sind Kandidaten für Programmseiten. Ein Modell darf auswählen und lesen, aber keine Links verfolgen.
+Ein Modul erkundet eine Website im Code: höchstens 20 Seiten derselben Website (für die Pflege 30 ohne die Startseiten aus dem Katalog, Nachtrag 2), Tiefe 2, nach Linktext und Pfad geordnet, mit iCal-, PDF- und Buchungssystem-Erkennung, robots.txt nach Punkt 1. Seiten auf Buchungsplattformen, die die eigene Website verlinkt, zählen mit, aber nur diesen einen Sprung weit. Das Ergebnis sind Kandidaten für Programmseiten. Ein Modell darf auswählen und lesen, aber keine Links verfolgen.
 
 Eine Kandidatenseite zählt nur mit **Ertragsbeweis**: Sie wird als eigene Einheit extrahiert (Punkt 2) und liefert ein gültiges Angebot.
 
@@ -198,7 +198,7 @@ Der Nutzer hat am 2026-12-12 nach der Empfehlung des Plans entschieden (N3 a).
 
 **Punkt 4 gilt für die Pflege bekannter Anbieter so:**
 - Höchstens 30 Abrufe je Anbieter und Lauf.
-- Nicht mit zählen die Startseiten aus dem Katalog: `url` des Eintrags, die Wurzel ihrer Website und die abrufbaren Programmseiten. Das gilt samt ihren Weiterleitungen und ihrem Browser-Abruf. Ihre Zahl begrenzt der Katalogeintrag, die Programmseiten ruft der Nachtlauf ohnehin ab.
+- Nicht mit zählen die Startseiten aus dem Katalog: `url` des Eintrags, die Wurzel ihrer Website und die abrufbaren Programmseiten, auch die mit `use: info`. Das gilt samt ihren Weiterleitungen und ihrem Browser-Abruf. Ihre Zahl begrenzt der Katalogeintrag. Die Seiten mit `termine` und `verfuegbarkeit` ruft der Nachtlauf ohnehin täglich ab; neu sind nur `url`, Wurzel und `info`-Seiten.
 - Alles Übrige zählt wie bisher, auch Kontaktseiten, Plattform-Sprünge, PDF, Browser und Weiterleitungen.
 
 **Für das Entdecken** (Modus `alle`, Punkt 6, Plan 0050, E4.1) bleibt es bei 20 Seiten samt Fund-URL und Startseite. Die Grenze ist ein Parameter je Modus. Zeigt Plan 0050, S3 dort dasselbe Budgetproblem, ändert ein weiterer Nachtrag sie.
