@@ -37,6 +37,24 @@ async function holdWebfontForever(page: Page) {
   await page.route("**/assets/*.woff2", () => {});
 }
 
+/** Ist Bricolage geladen? Zurückgehalten (holdWebfontForever) wartet die Prüfung höchstens 1,5 s. */
+async function webfontLoaded(page: Page): Promise<boolean> {
+  return page.evaluate(async () => {
+    // Status der Faces statt fonts.check(): WebKit meldet bei noch ladender Schrift `true`.
+    const loaded = () =>
+      [...document.fonts].some(
+        (f) => f.family.replaceAll('"', "") === "Bricolage Grotesque Variable" && f.status === "loaded",
+      );
+    if (loaded()) return true;
+    // Nur im Webfont-Zustand lädt sie; zurückgehalten bliebe load() hängen, deshalb mit Frist.
+    await Promise.race([
+      document.fonts.load('800 22px "Bricolage Grotesque Variable"'),
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
+    return loaded();
+  });
+}
+
 const HEADER_WIDTHS = [320, 360, 365, 370, 384, 390, 412, 420];
 const LABELS = [
   { label: "Alter?", birthDate: undefined },
@@ -54,21 +72,7 @@ for (const font of ["Webfont", "Fallback-Schrift"] as const) {
         await page.getByRole("button", { name: "Fertig" }).click();
       }
       await expect(page.getByRole("button", { name: `Kind und Einstellungen, Alter ${label}` })).toBeVisible();
-      const webfont = await page.evaluate(async () => {
-        // Status der Faces statt fonts.check(): WebKit meldet bei noch ladender Schrift `true`.
-        const loaded = () =>
-          [...document.fonts].some(
-            (f) => f.family.replaceAll('"', "") === "Bricolage Grotesque Variable" && f.status === "loaded",
-          );
-        if (loaded()) return true;
-        // Nur im Webfont-Zustand lädt sie; zurückgehalten bliebe load() hängen, deshalb mit Frist.
-        await Promise.race([
-          document.fonts.load('800 22px "Bricolage Grotesque Variable"'),
-          new Promise((resolve) => setTimeout(resolve, 1500)),
-        ]);
-        return loaded();
-      });
-      expect(webfont, "Schriftzustand").toBe(font === "Webfont");
+      expect(await webfontLoaded(page), "Schriftzustand").toBe(font === "Webfont");
 
       for (const width of HEADER_WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
@@ -101,6 +105,37 @@ for (const font of ["Webfont", "Fallback-Schrift"] as const) {
       }
     });
   }
+}
+
+/**
+ * Kachel-Kopfzeile (CI Dezember 2026): Pille und Uhrzeit haben je einen festen, in em bemessenen Platz (card.css,
+ * tokens.css). Ob beide in eine Zeile passen, hängt dann nur an Kategorie und Kachelbreite, und der Schrift-Swap
+ * kippt die Zeile nicht. Rot, wenn ein Text breiter als sein Platz ist: Der feste Platz misst sich an einer leeren
+ * Kopie des Elements (Breite = min-width), gedrehte Pille per offsetWidth.
+ */
+for (const font of ["Webfont", "Fallback-Schrift"] as const) {
+  test(`Kachel-Kopfzeile: Pille und Zeit passen in ihren festen Platz (${font})`, async ({ page }) => {
+    if (font === "Fallback-Schrift") await holdWebfontForever(page);
+    await ready(page);
+    expect(await webfontLoaded(page), "Schriftzustand").toBe(font === "Webfont");
+    for (const width of [360, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      const m = await page.evaluate(() => {
+        const items = [...document.querySelectorAll<HTMLElement>(".card-top > .pill, .card-top > .when")];
+        const over = items.flatMap((el) => {
+          const empty = el.cloneNode(true) as HTMLElement;
+          for (const node of [...empty.childNodes]) if (node.nodeType === Node.TEXT_NODE) node.remove();
+          el.after(empty);
+          const room = empty.offsetWidth;
+          empty.remove();
+          return el.offsetWidth > room + 0.5 ? [`„${el.textContent}“ ${el.offsetWidth} px, Platz ${room} px`] : [];
+        });
+        return { count: items.length, over };
+      });
+      expect(m.count, `${width} px: Pillen und Zeiten gefunden`).toBeGreaterThan(4);
+      expect(m.over, `${width} px, ${font}: Text breiter als sein fester Platz`).toEqual([]);
+    }
+  });
 }
 
 /** Ränder der Tab-Leiste, von `main` und der ersten Kachel im Viewport */

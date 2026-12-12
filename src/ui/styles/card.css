@@ -92,6 +92,11 @@
     font-size: 0.8125rem;
     font-weight: 800;
     transform: rotate(-1.5deg);
+    /* Feste Breite je Kategorie (--pill-text in tokens.css), Rest mittig: Ob Pille und Zeit in eine Zeile passen,
+       hängt so an Kategorie und Kachelbreite, nicht an der Schrift. Sonst kippt der Swap die Kopfzeile, wo beide
+       knapp passen. 38 px = Form 15 + Abstand 5 + Innenabstand 15 + Rand 3. */
+    justify-content: center;
+    min-width: min(calc(var(--pill-text, 0px) + 38px), 100%);
   }
   .pill .mini {
     width: 15px;
@@ -105,12 +110,19 @@
     }
     .pill {
       padding-left: 10px;
+      /* ohne Form: Innenabstand 20 + Rand 3 */
+      min-width: min(calc(var(--pill-text, 0px) + 23px), 100%);
     }
   }
   .when {
     font-weight: 800;
     font-size: 0.9375rem;
     letter-spacing: -0.01em;
+    /* Fester Platz für jede Uhrzeit „H:MM–HH:MM Uhr“ wie bei der Pille: Bricolage setzt Ziffern proportional, die
+       Fallbacks tabellarisch (bis ±5 %, Plan 0007, Paket C). Ohne beide festen Plätze kippte der Swap die Kopfzeile
+       (CLS 0,11 mit echten Daten bei 412 px, Dezember 2026). Breiteste Zeit 8,5 em (Roboto) plus Reserve; der leere
+       Rest rechts ist unsichtbar. Längere Zeiten (Datum auf der Merkliste) laufen wie bisher. */
+    min-width: min(8.75em, 100%);
   }
   .ctitle {
     margin: 0 47px 0 0;

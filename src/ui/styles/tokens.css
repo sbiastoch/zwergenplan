@@ -377,24 +377,37 @@
   }
 }
 
+/*
+ * Je Kategorie Farbe (--k) und Breite ihres Etiketts in der Pille (--pill-text, card.css): breiteste Schrift (Bricolage
+ * und die Fallbacks Arial, DejaVu, Roboto, gemessen in Chromium) plus 2,5 %, auf 0,05 em aufgerundet. So bricht die
+ * Kachel-Kopfzeile beim Schrift-Swap nicht anders um. Ändert sich ein Etikett in CATEGORY_LABELS, neu messen;
+ * layout.spec.ts meldet ein Etikett, das breiter als sein Platz ist.
+ */
 .k-babykurse {
   --k: #ff8cc0;
+  --pill-text: 10.25em;
 }
 .k-krabbel-spielgruppen {
   --k: #ffb13b;
+  --pill-text: 12.5em;
 }
 .k-treffs-cafes {
   --k: #b99cff;
+  --pill-text: 7.25em;
 }
 .k-bewegung {
   --k: #2ec4b6;
+  --pill-text: 11.05em;
 }
 .k-wasser {
   --k: #5cb8ff;
+  --pill-text: 3.9em;
 }
 .k-musik {
   --k: #ff7070;
+  --pill-text: 7.9em;
 }
 .k-buehne {
   --k: #ee8bfa;
+  --pill-text: 8.15em;
 }
