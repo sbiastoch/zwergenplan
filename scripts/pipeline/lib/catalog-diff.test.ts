@@ -6,17 +6,17 @@ const b = { id: "b", name: "B", notes: ["x"] };
 
 describe("catalogDiff (Plan 0032, E7 G2)", () => {
   it("unverändert: ok, nichts neu", () => {
-    expect(catalogDiff([a, b], [a, b])).toEqual({ ok: true, added: [] });
+    expect(catalogDiff([a, b], [a, b])).toEqual({ ok: true, added: [], appended: [] });
   });
 
   it("neue Einträge am Ende: ok mit ihren IDs", () => {
     const c = { id: "c", name: "C" };
     const d = { id: "d", name: "D" };
-    expect(catalogDiff([a, b], [a, b, c, d])).toEqual({ ok: true, added: ["c", "d"] });
+    expect(catalogDiff([a, b], [a, b, c, d])).toEqual({ ok: true, added: ["c", "d"], appended: [] });
   });
 
   it("Schlüsselreihenfolge zählt nicht, Werte schon", () => {
-    expect(catalogDiff([a], [{ name: "A", venues: a.venues, id: "a" }])).toEqual({ ok: true, added: [] });
+    expect(catalogDiff([a], [{ name: "A", venues: a.venues, id: "a" }])).toEqual({ ok: true, added: [], appended: [] });
   });
 
   it("geändertes Feld eines bestehenden Eintrags bricht ab", () => {
@@ -57,5 +57,78 @@ describe("catalogDiff (Plan 0032, E7 G2)", () => {
   it("kein Array: bricht ab", () => {
     expect(catalogDiff([a], { a }).ok).toBe(false);
     expect(catalogDiff(null, [a]).ok).toBe(false);
+  });
+});
+
+describe("catalogDiff mit allowProgrammeAppend (Plan 0049, E3: nur der Pflegelauf)", () => {
+  const page = (url: string) => ({ url, kind: "html", use: "termine" });
+  const p = {
+    id: "p",
+    role: "anbieter",
+    name: "P",
+    programme: [{ url: "https://example.org/a", kind: "html", use: "termine", hint: "nur mit Baby" }],
+  };
+  const q = { id: "q", role: "anbieter", name: "Q", programme: [page("https://example.org/q")] };
+  const allow = { allowProgrammeAppend: true };
+  const withPages = (e: typeof p | typeof q, ...extra: object[]) => ({ ...e, programme: [...e.programme, ...extra] });
+
+  it("Anhang am Ende von programme: ok, appended nennt Anbieter und URLs", () => {
+    const after = [
+      withPages(p, page("https://example.org/b"), { ...page("https://example.org/c"), render: "browser" }),
+      q,
+    ];
+    expect(catalogDiff([p, q], after, allow)).toEqual({
+      ok: true,
+      added: [],
+      appended: [{ id: "p", urls: ["https://example.org/b", "https://example.org/c"] }],
+    });
+  });
+
+  it("ohne die Option ist jeder Anhang ein Fehler (Entdecken, dryRunCatalogIssues)", () => {
+    const r = catalogDiff([p], [withPages(p, page("https://example.org/b"))]);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.join()).toMatch(/p: geändert/);
+  });
+
+  it("Fehler auch mit Option: Änderung, Umsortierung, Entfernen einer Seite, Änderung neben dem Anhang", () => {
+    const b = page("https://example.org/b");
+    const changed = { ...p, programme: [{ ...p.programme[0], hint: "anders" }, b] };
+    const reordered = { ...p, programme: [b, ...p.programme] };
+    const removed = { ...p, programme: [b] };
+    const renamed = { ...withPages(p, b), name: "P neu" };
+    for (const e of [changed, reordered, removed, renamed]) expect(catalogDiff([p], [e], allow).ok).toBe(false);
+  });
+
+  it("Fehler mit Option: Anhang mit hint, request oder fremdem Schlüssel, ohne use: termine", () => {
+    const base = page("https://example.org/b");
+    for (const extra of [
+      { ...base, hint: "x" },
+      { ...base, request: { method: "GET" } },
+      { ...base, blocked: "robots.txt" },
+      { ...base, use: "verfuegbarkeit" },
+      { url: "https://example.org/b", use: "termine" },
+    ]) {
+      const r = catalogDiff([p], [withPages(p, extra)], allow);
+      expect(r.ok, JSON.stringify(extra)).toBe(false);
+      if (!r.ok) expect(r.errors.join()).toMatch(/p: Anhang/);
+    }
+  });
+
+  it("Fehler mit Option: Anhang an Verzeichnis, coveredBy oder skipCrawl", () => {
+    const b = page("https://example.org/b");
+    for (const e of [
+      { ...p, role: "verzeichnis" },
+      { ...p, coveredBy: "q" },
+      { ...p, skipCrawl: "ruht" },
+    ]) {
+      const r = catalogDiff([e], [withPages(e as typeof p, b)], allow);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errors.join()).toMatch(/p: Anhang nur an gecrawlte Anbieter/);
+    }
+  });
+
+  it("neue Einträge am Ende bleiben mit Option erlaubt und stehen in added", () => {
+    const c = { id: "c", name: "C" };
+    expect(catalogDiff([p], [p, c], allow)).toEqual({ ok: true, added: ["c"], appended: [] });
   });
 });

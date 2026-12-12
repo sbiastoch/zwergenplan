@@ -1,7 +1,8 @@
 /**
  * git des Entdeckens (Plan 0032, E7.8–E7.9): ein Commit je neuem Anbieter (G4) nach G2 (nur neue Katalogeinträge)
  * und G1 (`data:validate`, `check:fast`, als `gate` übergeben), ein Commit für Zustand und Kosten am Ende, Push nach
- * `main` im Job mit Schreibrecht. Getestet nur mit `tempRepo()` (CLAUDE.md, git in Tests).
+ * `main` im Job mit Schreibrecht. Der Pflegelauf (Plan 0049, E3) nutzt denselben Weg mit einem Commit je Anbieter,
+ * dessen `programme` neue Seiten bekommt. Getestet nur mit `tempRepo()` (CLAUDE.md, git in Tests).
  */
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -25,11 +26,20 @@ function onlyPaths(git: Git, allowed: readonly string[]): void {
     throw new Error(`Änderungen außerhalb der Daten des Entdeckens, nichts committet:\n  ${foreign.join("\n  ")}`);
 }
 
-/** G2: Der Katalog im Arbeitsbaum hat gegenüber HEAD genau die erwarteten neuen Einträge und sonst keine Änderung. */
-function checkCatalog(git: Git, root: string, expected: readonly string[]): void {
+/**
+ * G2: Der Katalog im Arbeitsbaum hat gegenüber HEAD genau die erwarteten neuen Einträge und sonst keine Änderung;
+ * mit `appended` (Pflegelauf) genau diese angehängten Programmseiten.
+ */
+function checkCatalog(
+  git: Git,
+  root: string,
+  expected: readonly string[],
+  appended?: { id: string; urls: readonly string[] },
+): void {
   const d = catalogDiff(
     parse(git(["show", `HEAD:${CATALOG_PATH}`])),
     parse(readFileSync(join(root, CATALOG_PATH), "utf8")),
+    { allowProgrammeAppend: appended !== undefined },
   );
   if (!d.ok)
     throw new Error(`G2: Änderung an bestehenden Katalogeinträgen, Lauf abgebrochen:\n  ${d.errors.join("\n  ")}`);
@@ -37,6 +47,10 @@ function checkCatalog(git: Git, root: string, expected: readonly string[]): void
     throw new Error(
       `G2: neue Katalogeinträge ${d.added.join(", ") || "keine"}, erwartet ${expected.join(", ") || "keine"}`,
     );
+  const want = appended ? [`${appended.id}: ${appended.urls.join(" ")}`] : [];
+  const got = d.appended.map((a) => `${a.id}: ${a.urls.join(" ")}`);
+  if (got.join("\n") !== want.join("\n"))
+    throw new Error(`G2: angehängt ${got.join("; ") || "nichts"}, erwartet ${want.join("; ") || "nichts"}`);
 }
 
 /**
@@ -57,6 +71,31 @@ export function commitNewProvider(o: { git: Git; root: string; id: string; messa
     throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
   }
   o.git(["add", "--", CATALOG_PATH, raw]);
+  o.git(["commit", "-q", "-m", o.message]);
+}
+
+/**
+ * G4 des Pflegelaufs (Plan 0049, E3): Commit der an `programme` von `id` angehängten Seiten `urls`, nur
+ * `data/providers.yaml`. Scheitert G1, wird der Katalog zurückgesetzt und `GateError` geworfen; G2 und fremde
+ * Änderungen werfen einen gewöhnlichen Fehler (Abbruch).
+ */
+export function commitProgrammePages(o: {
+  git: Git;
+  root: string;
+  id: string;
+  urls: readonly string[];
+  message: string;
+  gate: () => void;
+}): void {
+  onlyPaths(o.git, [CATALOG_PATH]);
+  checkCatalog(o.git, o.root, [], { id: o.id, urls: o.urls });
+  try {
+    o.gate();
+  } catch (e) {
+    o.git(["checkout", "-q", "HEAD", "--", CATALOG_PATH]);
+    throw new GateError(`G1 rot: ${(e as Error).message.split("\n")[0]}`);
+  }
+  o.git(["add", "--", CATALOG_PATH]);
   o.git(["commit", "-q", "-m", o.message]);
 }
 

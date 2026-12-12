@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { ProvidersFile } from "../../../src/domain/schema.ts";
-import { appendEntries, removeEntries, removeProgrammePages } from "./catalog-yaml.ts";
+import { appendEntries, appendProgramme, removeEntries, removeProgrammePages } from "./catalog-yaml.ts";
 
 const CATALOG = `# Kopf
 - id: a
@@ -23,6 +23,37 @@ describe("appendEntries", () => {
     expect(out).toContain("  notes:\n    - neu\n");
     expect(out).toContain("topics: [ x, y ]");
     expect(out).toContain("geo: { lat: 1, lon: 2 }");
+  });
+});
+
+describe("appendProgramme (Pflegelauf, Plan 0049, E3)", () => {
+  const fixture = readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8");
+  const PAGE = "https://example.org/familientreff/programm";
+  const NEW = "https://example.org/familientreff/neu";
+
+  it("hängt am Ende von programme an; Kommentare und Formatierung der übrigen Einträge bleiben", () => {
+    const out = appendProgramme(fixture, "familientreff-beispiel", [
+      { url: NEW, kind: "html", use: "termine" },
+      { url: `${NEW}.ics`, kind: "ical", render: "browser", use: "termine" },
+    ]);
+    expect(out).toContain(
+      `    - url: "${PAGE}"\n      kind: html\n      use: termine\n    - url: ${NEW}\n      kind: html\n      use: termine\n` +
+        `    - url: ${NEW}.ics\n      kind: ical\n      render: browser\n      use: termine\n  availability:`,
+    );
+    // nur die sieben neuen Zeilen dazu, keine andere geändert
+    const lines = out.split("\n");
+    lines.splice(lines.indexOf(`    - url: ${NEW}`), 7);
+    expect(lines.join("\n")).toBe(fixture);
+    expect(ProvidersFile.safeParse(parse(out)).success).toBe(true);
+  });
+
+  it("unbekannter Anbieter oder Eintrag ohne programme ist ein Fehler", () => {
+    expect(() => appendProgramme(fixture, "gibts-nicht", [{ url: NEW, kind: "html", use: "termine" }])).toThrow(
+      /gibts-nicht/,
+    );
+    expect(() =>
+      appendProgramme("- id: a\n  role: verzeichnis\n", "a", [{ url: NEW, kind: "html", use: "termine" }]),
+    ).toThrow(/programme/);
   });
 });
 

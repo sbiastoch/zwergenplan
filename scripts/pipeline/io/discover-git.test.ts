@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
-import { commitNewProvider, commitRunState, GateError, publishDiscover } from "./discover-git.ts";
+import { commitNewProvider, commitProgrammePages, commitRunState, GateError, publishDiscover } from "./discover-git.ts";
 
 const repos: TempRepo[] = [];
 afterEach(() => {
@@ -98,6 +98,67 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
     expect(() => commitNewProvider({ git: run, root: work.dir, id: "neu", message: "x", gate: () => {} })).toThrow(
       /data\/offers\.json/,
     );
+  });
+});
+
+describe("commitProgrammePages (Plan 0049, E3: G1, G2 mit Anhang, G4)", () => {
+  const ANBIETER =
+    "- id: alt\n  role: anbieter\n  name: Alt\n  programme:\n    - url: https://example.org/a\n      kind: html\n      use: termine\n";
+  const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n";
+  const pflegeSetup = () => {
+    const s = setup();
+    write(s.work.dir, "data/providers.yaml", ANBIETER);
+    s.work.git("commit", "-qam", "anbieter");
+    return s;
+  };
+  const commit = (s: ReturnType<typeof setup>, urls: string[], gate: () => void = () => {}) =>
+    commitProgrammePages({
+      git: s.run,
+      root: s.work.dir,
+      id: "alt",
+      urls,
+      message: "data: Programmseite für alt (1)",
+      gate,
+    });
+
+  it("committet nur data/providers.yaml mit dem Text", () => {
+    const s = pflegeSetup();
+    write(s.work.dir, "data/providers.yaml", `${ANBIETER}${PAGE}`);
+    commit(s, ["https://example.org/b"]);
+    expect(subjects(s.work)[0]).toBe("data: Programmseite für alt (1)");
+    expect(s.work.git("show", "--name-only", "--format=", "HEAD").trim()).toBe("data/providers.yaml");
+  });
+
+  it("G2: andere Anhänge als erwartet, eine Änderung daneben oder ein neuer Eintrag brechen ab, ohne Commit", () => {
+    for (const text of [
+      `${ANBIETER}${PAGE}`,
+      `${ANBIETER.replace("Alt", "Alt neu")}${PAGE}`,
+      `${ANBIETER}${PAGE}- id: neu\n  name: Neu\n`,
+    ]) {
+      const s = pflegeSetup();
+      write(s.work.dir, "data/providers.yaml", text);
+      const urls = text === `${ANBIETER}${PAGE}` ? ["https://example.org/c"] : ["https://example.org/b"];
+      expect(() => commit(s, urls)).toThrow(/G2/);
+      expect(subjects(s.work)[0]).toBe("anbieter");
+    }
+  });
+
+  it("G1 rot: Katalog zurückgesetzt, GateError, kein Commit", () => {
+    const s = pflegeSetup();
+    write(s.work.dir, "data/providers.yaml", `${ANBIETER}${PAGE}`);
+    const gate = () => {
+      throw new Error("data:validate rot\nDetails");
+    };
+    expect(() => commit(s, ["https://example.org/b"], gate)).toThrow(GateError);
+    expect(readFileSync(join(s.work.dir, "data/providers.yaml"), "utf8")).toBe(ANBIETER);
+    expect(subjects(s.work)[0]).toBe("anbieter");
+  });
+
+  it("fremde Änderung, auch unter data/raw, bricht ab", () => {
+    const s = pflegeSetup();
+    write(s.work.dir, "data/providers.yaml", `${ANBIETER}${PAGE}`);
+    write(s.work.dir, "data/raw/alt.json", "{}\n");
+    expect(() => commit(s, ["https://example.org/b"])).toThrow(/data\/raw\/alt\.json/);
   });
 });
 
