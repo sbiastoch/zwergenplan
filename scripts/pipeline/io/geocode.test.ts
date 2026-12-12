@@ -278,6 +278,17 @@ describe("Policy: Rate und Caches", () => {
     expect(g.stats().waitMs).toBeGreaterThan(0);
   });
 
+  it("Abstand ≥ 15 s auch bei parallelen Kandidaten (Plan 0050, E4.7)", async () => {
+    const f = fake(() => []);
+    const g = geocoder(f);
+    await Promise.all(
+      ["A-Weg 1, Nürnberg", "B-Weg 2, Nürnberg", "C-Weg 3, Nürnberg", "D-Weg 4, Nürnberg"].map((a) => g.geocode(a, q)),
+    );
+    const at = f.calls.map((c) => c.at);
+    expect(at.length).toBeGreaterThanOrEqual(4);
+    for (let i = 1; i < at.length; i++) expect((at[i] ?? 0) - (at[i - 1] ?? 0)).toBeGreaterThanOrEqual(MIN_GAP_MS);
+  });
+
   it("Adresse eines Katalog-Orts: keine Anfrage", async () => {
     const f = fake(() => []);
     const known = new Map([

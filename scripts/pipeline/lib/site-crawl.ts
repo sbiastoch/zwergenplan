@@ -348,10 +348,14 @@ export function pageSignals(page: PageExtract, today: string): PageSignals {
   return { candidate: true, future: Math.max(future, jsonLdFuture), reason: signal };
 }
 
-/** Art des Kandidaten aus dem Content-Type; JSON ist kein Kandidat */
-export function kindOf(contentType: string): "html" | "ical" | "pdf" | undefined {
+/**
+ * Art des Kandidaten aus dem Content-Type; JSON ist kein Kandidat. Ein PDF als `application/octet-stream` erkennt die
+ * Endung `.pdf` (Flyer im Entdecken, wie `isPdf` vor Plan 0050, S3).
+ */
+export function kindOf(contentType: string, url = ""): "html" | "ical" | "pdf" | undefined {
   if (/text\/calendar/i.test(contentType)) return "ical";
   if (/application\/pdf/i.test(contentType)) return "pdf";
+  if (/application\/octet-stream/i.test(contentType) && /\.pdf$/i.test(parseUrl(url)?.pathname ?? "")) return "pdf";
   if (/json/i.test(contentType)) return undefined;
   return "html";
 }
@@ -586,4 +590,71 @@ export function wantsBrowser(
   if (r.status !== 403 && !r.botWall) return false;
   const h = hostOf(r.url);
   return h !== undefined && (isPlatform(r.url) || scope.browserHosts.has(h));
+}
+
+/** Modus `alle` (Plan 0050, E4.1): höchstens so viele Abrufe je Kandidat, Startseiten und Kontaktseiten eingeschlossen */
+export const MAX_FIND_FETCHES = 20;
+
+/**
+ * Bereich im Modus `alle` (Plan 0049, E1; Plan 0050, E4.1): Startseiten sind die Fund-URL und die Wurzel ihrer Website,
+ * auf einer geteilten Website (`isShared`) nur die Fund-URL; sonst erkundete er etwa ganz `nuernberg.de`. Katalogseiten
+ * und Sammelkalender schließt der Modus nicht aus: Er liefert alle Seiten fürs Bewerten, keine Kandidaten.
+ */
+export function findScope(url: string, catalog: Catalog, umbrellas = umbrellaHosts(catalog)): CrawlScope {
+  const shared = isShared(url, umbrellas);
+  const root = shared ? undefined : rootOf(url);
+  const starts = root && normalizeUrl(root) !== normalizeUrl(url) ? [url, root] : [url];
+  const browserHosts = new Set(
+    catalog.flatMap((p) => p.programme.flatMap((g) => (g.render === "browser" ? (hostOf(g.url) ?? []) : []))),
+  );
+  return {
+    providerId: url,
+    starts,
+    anchors: starts.map((u) => ({ url: u, shared })),
+    known: new Set(),
+    aggregatorPrefixes: [],
+    browserHosts,
+    umbrellas,
+  };
+}
+
+/** Seite fürs Bewerten (Modus `alle`) */
+export interface FindPage {
+  url: string;
+  text: string;
+  links: ReadonlyArray<{ label: string; url: string }>;
+  /** im Browser gerendert: `render: browser` für eine Programmseite von hier */
+  browser: boolean;
+}
+
+/**
+ * Ergebnis des Modus `alle` (Plan 0050, E4.1): alle abgerufenen Seiten mit Text in der Reihenfolge der Erkundung,
+ * Kontaktseiten eingeschlossen. Scheitert der Abruf der Fund-URL, kommt ihr Grund zurück (404/410 verwirft, alles
+ * andere ist ein Klärfall). Bleiben Fund-Seite oder Startseite (Wurzel) leer, ist das ein Klärfall; leere oder
+ * gescheiterte Nebenseiten fallen still weg, auch eine gescheiterte Wurzel und Nebenseiten, die aus dem Bereich
+ * hinaus weiterleiten.
+ */
+export function findPages(
+  crawl: CrawlResult,
+  scope: CrawlScope,
+): { ok: true; pages: FindPage[] } | { ok: false; grund: string } {
+  const [fund, root] = scope.starts;
+  const first = crawl.pages.find((p) => p.url === fund);
+  if (!first) return { ok: false, grund: "Fund-Seite nicht abgerufen" };
+  if (!first.result.ok) return { ok: false, grund: `Seite nicht abrufbar: ${first.result.reason}` };
+  if (first.result.page.text.trim() === "") return { ok: false, grund: "Fund-Seite leer" };
+  const start = root === undefined ? undefined : crawl.pages.find((p) => p.url === root);
+  if (start?.result.ok && start.result.page.text.trim() === "") return { ok: false, grund: "Startseite leer" };
+  const seen = new Set<string>();
+  const pages = crawl.pages.flatMap((p): FindPage[] => {
+    const r = p.result;
+    if (!r.ok || r.page.text.trim() === "") return [];
+    // eine Weiterleitung aus dem Bereich heraus (Nebenseite) bringt fremden Text (wie `contactLinks` vor S3, m1)
+    if (!scope.starts.includes(p.url) && inScope(p.url, scope) && !inScope(r.finalUrl, scope)) return [];
+    const n = normalizeUrl(r.finalUrl) ?? r.finalUrl;
+    if (seen.has(n)) return [];
+    seen.add(n);
+    return [{ url: r.finalUrl, text: r.page.text, links: r.page.links, browser: r.browser }];
+  });
+  return { ok: true, pages };
 }

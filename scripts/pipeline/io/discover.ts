@@ -7,14 +7,14 @@
  * `--dry-run`: alle Schritte echt, aber Katalog, Zustand, Rohdaten und `kosten.csv` nur nach `runs/<datum>/discover/`,
  * kein Commit, kein Issue. Die reine Logik liegt in `lib/discover.ts`.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { REGION_IDS, REGIONS, type RegionId } from "../../../src/domain/regions.ts";
-import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
-import { addMonths, toBerlinIso } from "../../../src/domain/time.ts";
-import { batchesFromRaw, buildOffers, HORIZON_MONTHS } from "../lib/build-offers.ts";
+import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
+import { addMonths } from "../../../src/domain/time.ts";
+import { HORIZON_MONTHS } from "../lib/build-offers.ts";
 import type { Candidate } from "../lib/candidate.ts";
 import { appendEntries } from "../lib/catalog-yaml.ts";
 import { appendCsvRow, type BrakeKind, type Brakes, brakeHit, costJsonl, summarizeCosts } from "../lib/cost.ts";
@@ -22,52 +22,59 @@ import {
   type Adopted,
   abortOf,
   aggregatorFinds,
-  allowedUrlsOf,
-  assessMessage,
   assessResponseSchema,
   type DiscoverReport,
   directoryFinds,
   dryRunCatalogIssues,
   entryFromAssessment,
-  type FetchedFind,
   type Find,
   findsFromSearch,
   type HiddenEval,
   hiddenEval,
   hideProviders,
-  isPdf,
   newProviderCommitMessage,
   parseAssessment,
   possibleDuplicate,
   postpone,
   prefilter,
-  proveYield,
   type RegionReport,
   renderDiscoverReport,
   reservedIds,
   searchMessage,
   searchResponseSchema,
 } from "../lib/discover.ts";
+import {
+  allowedUrlsOfPages,
+  assessPagesMessage,
+  replaceProgramme,
+  strongerModel,
+  withoutPages,
+} from "../lib/discover-pages.ts";
 import { DiscoverState, emptyState, type Ort } from "../lib/discover-state.ts";
-import { matchTermine, type Stufe, type Termin, termineOf, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
+import { matchTermine, type Stufe, type Termin, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
-import { botWall } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
 import { addKlaerfall, endKlaerfall, type KlaerfallArt, klaerfallFinds } from "../lib/klaerfall.ts";
 import { anbieterVids } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
-import { providerStatus } from "../lib/raw.ts";
-import { planFetch } from "../lib/select.ts";
-import { contactLinks } from "../lib/site-crawl.ts";
-import { hostOf, sameSite } from "../lib/url.ts";
+import {
+  type CrawlFetch,
+  type CrawlScope,
+  exploreSite,
+  findPages,
+  findScope,
+  MAX_FIND_FETCHES,
+  umbrellaHosts,
+} from "../lib/site-crawl.ts";
+import { hostOf } from "../lib/url.ts";
 import { GateError } from "./discover-git.ts";
+import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
-import { readCatalog, readJson, readRaw, writeJson } from "./files.ts";
+import { readCatalog, readJson, writeJson } from "./files.ts";
 import { type Geocoder, type GeoResult, knownPlaces } from "./geocode.ts";
 import type { loadFreeDays } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
-import { refreshProvider } from "./refresh.ts";
 import { fetchSource } from "./sources.ts";
 
 /**
@@ -75,6 +82,9 @@ import { fetchSource } from "./sources.ts";
  * wartet nach der Policy 15 s je Anfrage, Qualität geht vor Laufzeit)
  */
 export const DISCOVER_BUDGET_MIN = 240;
+
+/** Kandidaten gleichzeitig (Plan 0050, E4.7), Umgebung `DISCOVER_CONCURRENCY` */
+export const DISCOVER_CONCURRENCY = 4;
 
 /** Ergebnis eines Modellschritts des Entdeckens */
 export interface StepReply {
@@ -86,10 +96,14 @@ export interface StepReply {
 /** Was der Lauf von außen braucht; Tests ersetzen alles mit Netz, Modell oder Geocoder. */
 export interface DiscoverDeps {
   search(term: string, region: RegionId, signal: AbortSignal): Promise<StepReply>;
-  assess(find: Find, message: string, signal: AbortSignal): Promise<StepReply>;
+  /** `model`: stärkeres Modell nach ungültiger Antwort (Plan 0050, E4.2); ohne Angabe das des Laufs */
+  assess(find: Find, message: string, signal: AbortSignal, model?: string): Promise<StepReply>;
   fetchPage(url: string, opts?: { timeoutMs?: number; retries?: number }): Promise<FetchedPage>;
-  /** Text eines PDF über `pdftotext` wie im Abruf des Nachtlaufs (`io/fetch-inputs.ts`) */
-  fetchPdfText(url: string): Promise<string>;
+  /**
+   * Abruf des Seitenfinders (`crawlFetcher` aus `io/site-crawl.ts`: robots.txt, Warteschlange je Host, Browser, PDF
+   * über `pdftotext`), je Kandidat mit seinem Bereich (Plan 0050, E4.1)
+   */
+  crawlFetch(scope: CrawlScope): (url: string, remaining: number) => Promise<CrawlFetch>;
   /**
    * Geocoder des Laufs (`createGeocoder`, Plan 0050, E5): `known` sind die Orte des Katalogs im Lauf (im Eval nach dem
    * Ausblenden), `orte` die Treffer aus `data/discover/`, auch im Trockenlauf gelesen
@@ -145,6 +159,8 @@ export interface DiscoverOptions {
   eval?: { ids: readonly string[]; alt?: readonly string[]; urteile?: Urteile };
   /** Modell und Effort je Schritt für den Bericht */
   modelle?: string;
+  /** Kandidaten gleichzeitig in Erkundung, Bewerten und Ertragsbeweis (Plan 0050, E4.7); Standard `DISCOVER_CONCURRENCY` */
+  concurrency?: number;
 }
 
 const SEARCH_PROMPT = fileURLToPath(new URL("../prompt/discover-search.md", import.meta.url));
@@ -164,8 +180,13 @@ export function createDiscoverModel(
   const model = opts.model ?? process.env["LLM_MODEL_DISCOVER"] ?? "haiku";
   const effort = opts.effort ?? effortOf(process.env, "LLM_EFFORT_DISCOVER");
   const llmOpts: LlmOptions = { ...(opts.bin ? { bin: opts.bin } : {}), ...(opts.env ? { env: opts.env } : {}) };
-  const step = async (kind: "search" | "assess", id: string, call: Omit<LlmCall, "model">): Promise<StepReply> => {
-    const reply = await callLlm({ ...call, model, ...(effort ? { effort } : {}) }, llmOpts);
+  const step = async (
+    kind: "search" | "assess",
+    id: string,
+    call: Omit<LlmCall, "model">,
+    use: string = model,
+  ): Promise<StepReply> => {
+    const reply = await callLlm({ ...call, model: use, ...(effort ? { effort } : {}) }, llmOpts);
     // unter dontAsk meldet die CLI trotz abgelehnter Websuche Erfolg (S1.1): dann zählt die Antwort nicht
     const denied = reply.permissionDenials.length > 0;
     const result: CallRecord["result"] = reply.abort
@@ -181,7 +202,7 @@ export function createDiscoverModel(
       call: {
         step: kind,
         providerId: id,
-        model,
+        model: use,
         inputTokens: reply.usage.inputTokens,
         outputTokens: reply.usage.outputTokens,
         cacheReadTokens: reply.usage.cacheReadTokens,
@@ -204,15 +225,20 @@ export function createDiscoverModel(
         maxTurns: SEARCH_MAX_TURNS,
         signal,
       }),
-    assess: (find, message, signal) =>
-      step("assess", hostOf(find.url) ?? find.url, {
-        systemPromptFile: ASSESS_PROMPT,
-        user: message,
-        tools: "none",
-        schema: assessResponseSchema(),
-        maxTurns: ASSESS_MAX_TURNS,
-        signal,
-      }),
+    assess: (find, message, signal, stronger) =>
+      step(
+        "assess",
+        hostOf(find.url) ?? find.url,
+        {
+          systemPromptFile: ASSESS_PROMPT,
+          user: message,
+          tools: "none",
+          schema: assessResponseSchema(),
+          maxTurns: ASSESS_MAX_TURNS,
+          signal,
+        },
+        stronger ?? model,
+      ),
   };
 }
 
@@ -251,9 +277,6 @@ const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] 
 
 /** Geocoder gesperrt oder gedrosselt (Nominatim): Klärfall, nicht verwerfen; der Lauf fragt nicht weiter (E7.5) */
 const GEOCODER_BLOCKED = /HTTP (403|429)/;
-/** Seite weg: der einzige Abruffehler, der etwas über den Kandidaten sagt (Plan 0050, E5) */
-// nicht verankert: der Grund des Ertragsbeweises beginnt mit der URL (`lib/fetch.ts`, Arch-Review S1, M1)
-const GONE = /\bHTTP (404|410)\b/;
 
 export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const started = performance.now();
@@ -310,6 +333,26 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   });
   const freeDays = await o.deps.freeDays(addMonths(o.today, -12), addMonths(o.today, 24));
   const horizon = { from: o.today, to: addMonths(o.today, HORIZON_MONTHS) };
+  const proofCtx = (dir: string): ProofContext => ({
+    dir,
+    signal: controller.signal,
+    freeDays,
+    horizon,
+    today: o.today,
+    now: o.now,
+    keyParts: o.keyParts,
+    deps: o.deps,
+  });
+  /** seriell (E4.7): Eintrag samt IDs, Dublettenprüfung und Aufnahme laufen nacheinander */
+  let chain: Promise<unknown> = Promise.resolve();
+  const serial = <T>(fn: () => Promise<T>): Promise<T> => {
+    const r = chain.then(fn);
+    chain = r.catch(() => undefined);
+    return r;
+  };
+  const concurrency = Math.max(1, o.concurrency ?? DISCOVER_CONCURRENCY);
+  /** Fehler eines parallelen Kandidaten (G2, fremde Änderungen): bricht den Lauf nach den laufenden ab */
+  let fatal: { error: unknown } | undefined;
   const regions: RegionReport[] = [];
   const states: DiscoverState[] = [];
   const csvRows: Array<{ region: RegionId; calls: CallRecord[]; adopted: number }> = [];
@@ -400,184 +443,281 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       `${regionName}: ${finds.length} Kandidaten, ${keep.length} nach dem Vorfilter, ${calls.length} Modellaufrufe bisher`,
     );
 
-    // 4.–7. je Kandidat: bewerten, geocodieren, Ertragsbeweis, IDs
-    let open = keep.length;
-    for (const find of keep) {
-      if (report.adopted.length >= maxNew) {
-        report.hints.push(`G3: höchstens ${maxNew} neue Anbieter je Lauf, ${open} Kandidaten nicht bewertet`);
-        break;
+    // 4.–8. je Kandidat (Plan 0050, E4.7): parallel Erkundung, Bewerten und Ertragsbeweis; seriell (`serial`)
+    // Eintrag samt reservierten IDs, Dublettenprüfung und Aufnahme. Der Geocoder hat seine eigene Warteschlange (15 s).
+    /** IDs der Kandidaten zwischen Eintrag und Aufnahme (E4.3): belegt für alle anderen, frei nach dem Ausgang */
+    const pending = new Map<Find, Anbieter>();
+    /** bewertet mit stärkerem Modell nach ungültiger Antwort (E4.2): Haiku → Sonnet → Opus, bei Opus noch einmal Opus */
+    const assessValid = async (find: Find, message: string) => {
+      let a = await o.deps.assess(find, message, controller.signal);
+      calls.push(a.call);
+      let assessed = a.call.result === "ok" ? parseAssessment(a.output) : { kind: "ungueltig" as const };
+      if (!a.abort && assessed.kind === "ungueltig" && !controller.signal.aborted) {
+        if (a.call.result === "ok") a.call.result = "invalid";
+        a = await o.deps.assess(find, message, controller.signal, strongerModel(a.call.model));
+        calls.push(a.call);
+        assessed = a.call.result === "ok" ? parseAssessment(a.output) : { kind: "ungueltig" as const };
       }
-      if (halted()) {
-        report.hints.push(`${open} Kandidaten nicht bewertet (Lauf vorzeitig beendet)`);
-        break;
-      }
-      open--;
+      if (!a.abort && assessed.kind === "ungueltig" && a.call.result === "ok") a.call.result = "invalid";
+      return { assessed, abort: a.abort, result: a.call.result };
+    };
+    /**
+     * Abbruch eines Beweises oder des Laufs: `true`, wenn der Kandidat ohne Ausgang endet (nicht bewertet). Bei `false`
+     * ist der Beweis sicher weder `abort` noch `abgebrochen` (darauf verlässt sich die Verengung).
+     */
+    const halt = (p: Proof): p is Extract<Proof, { kind: "abort" | "abgebrochen" }> => {
+      if (p.kind === "abort") stop(p.abort);
+      return p.kind === "abort" || p.kind === "abgebrochen" || controller.signal.aborted;
+    };
+
+    const check = async (find: Find): Promise<void> => {
       // ein früher in diesem Lauf aufgenommener Anbieter kann denselben Kandidaten schon abdecken
-      const again = prefilter([find], { catalog, state, abgelehnt, today: o.today });
-      if (again.keep.length === 0) {
+      const known = (): boolean => {
+        const again = prefilter([find], { catalog, state, abgelehnt, today: o.today });
+        if (again.keep.length > 0) return false;
         report.dropped.push(...again.dropped);
         for (const d of again.dropped) if (d.bekannt) state = endKlaerfall(state, d.find.url);
-        continue;
-      }
+        return true;
+      };
+      if (known()) return;
 
-      let page: FetchedPage;
-      let fetchedFind: FetchedFind;
-      try {
-        page = await o.deps.fetchPage(find.url);
-        if (page.status >= 400) throw new Error(`HTTP ${page.status}`);
-        if (isPdf(page.contentType, page.finalUrl)) {
-          // PDF wie im Abruf des Nachtlaufs über pdftotext (Nutzerentscheid nach dem Trockenlauf); ohne Links
-          const text = await o.deps.fetchPdfText(page.finalUrl);
-          if (text.trim() === "") throw new Error("leeres PDF");
-          fetchedFind = { finalUrl: page.finalUrl, text, links: [] };
-        } else {
-          const extracted = extractPage(page.body, page.finalUrl);
-          const wall = botWall(extracted.text);
-          if (wall) throw new Error(wall);
-          fetchedFind = { finalUrl: page.finalUrl, text: extracted.text, links: extracted.links };
-        }
-      } catch (e) {
+      // Seitenfinder im Modus `alle` (E4.1): Fund-URL und Startseite, auf geteilten Websites nur die Fund-URL
+      const scope = findScope(find.url, catalog, umbrellaHosts(catalog));
+      const crawl = await exploreSite(scope, o.deps.crawlFetch(scope), { maxFetches: MAX_FIND_FETCHES });
+      const found = findPages(crawl, scope);
+      if (!found.ok) {
         // nur 404/410 sagen etwas über den Kandidaten; Netz, 5xx, Bot-Schutz und leere Seiten sind technisch (E5)
-        const reason = reasonOf(e);
-        if (GONE.test(reason)) reject(find, `Seite nicht abrufbar: ${reason}`, true, "vorfilter");
-        else klaer(find, `Seite nicht abrufbar: ${reason}`, "kandidat", "vorfilter");
-        continue;
+        if (GONE.test(found.grund)) reject(find, found.grund, true, "vorfilter");
+        else klaer(find, found.grund, "kandidat", "vorfilter");
+        return;
       }
-      // Kontakt- oder Adressseiten derselben Website (Nutzerentscheid Option A); ein Fehler kostet nur diese Seite
-      const extra: Array<{ url: string; text: string }> = [];
-      for (const url of contactLinks(fetchedFind)) {
-        try {
-          // kurz und ohne Wiederholung: Zusatzseiten dürfen das Zeitbudget nicht fressen (Arch-Review S4b, m3)
-          const p = await o.deps.fetchPage(url, { timeoutMs: 15_000, retries: 0 });
-          // eine Weiterleitung darf weder die Website verlassen noch auf eine interne Adresse zeigen (m1)
-          if (p.status >= 400 || !sameSite(p.finalUrl, page.finalUrl)) continue;
-          const text = extractPage(p.body, p.finalUrl).text;
-          if (text && !botWall(text)) extra.push({ url: p.finalUrl, text });
-        } catch {
-          // ohne diese Seite bewerten
-        }
-      }
-      const a = await o.deps.assess(find, assessMessage(find, fetchedFind, region, extra), controller.signal);
-      calls.push(a.call);
+      const pages = found.pages;
+      const allowedUrls = allowedUrlsOfPages(find, pages);
+      if (halted()) return;
+      const a = await assessValid(find, assessPagesMessage(find, pages, region));
       if (a.abort) {
         stop(a.abort);
-        break;
+        return;
       }
-      const assessed = a.call.result === "ok" ? parseAssessment(a.output) : { kind: "ungueltig" as const };
+      // ein anderer Kandidat hat den Lauf abgebrochen: diese Antwort zählt nicht, der Kandidat bleibt unbewertet
+      if (controller.signal.aborted) return;
+      const assessed = a.assessed;
       if (assessed.kind === "ungueltig") {
-        if (a.call.result === "ok") a.call.result = "invalid";
-        klaer(find, `Bewertung ohne gültige Antwort (${a.call.result})`, "kandidat", "abgerufen");
-        continue;
+        klaer(find, `Bewertung ohne gültige Antwort (${a.result})`, "kandidat", "abgerufen");
+        return;
       }
       if (assessed.kind === "verwerfen") {
         reject(find, assessed.grund, true, "abgerufen");
-        continue;
+        return;
       }
 
-      // 5. Geocodieren (4/min in io/geocode.ts), Orte in der bbox der Region (entryFromAssessment). Ein Ausfall für
-      // einen Ort macht den ganzen Kandidaten zum Klärfall; „kein Treffer“ kostet nur den Ort (Plan 0050, E5)
-      if (geocoderBlocked) {
-        klaer(find, "Geocoder gesperrt", "lauf", "aufnehmen");
-        continue;
-      }
+      // 5. Geocodieren (4/min, Warteschlange in io/geocode.ts), Orte in bbox und Gebiet der Region
+      // (entryFromAssessment). Ein Ausfall für einen Ort macht den ganzen Kandidaten zum Klärfall; „kein Treffer“
+      // kostet nur den Ort (Plan 0050, E5)
       const geos: Array<GeoResult | null> = [];
       let outage: string | undefined;
       for (const v of assessed.entry.venues) {
+        if (geocoderBlocked) {
+          outage = "Geocoder gesperrt";
+          break;
+        }
         const g = await geocoder.geocode(v.address, { region, venueName: v.name });
         if (g.kind === "ausfall") {
-          outage = g.grund;
+          outage = `Geocoder-Ausfall: ${reasonOf(g.grund)}`;
           if (GEOCODER_BLOCKED.test(g.grund)) geocoderBlocked = true;
           break;
         }
         geos.push(g.kind === "treffer" ? g.geo : null);
       }
       if (outage !== undefined) {
-        klaer(find, `Geocoder-Ausfall: ${reasonOf(outage)}`, "lauf", "aufnehmen");
-        continue;
+        klaer(find, outage, "lauf", "aufnehmen");
+        return;
       }
-      const built = entryFromAssessment(assessed.entry, {
-        find,
-        grund: assessed.grund,
-        region,
-        catalog,
-        reserved,
-        today: o.today,
-        geos,
-        allowedUrls: allowedUrlsOf(find, fetchedFind),
+
+      // 6. seriell: Eintrag mit reservierten IDs (E4.3) und Dublettenprüfung gegen den laufenden Katalog
+      const { built, twin } = await serial(async () => {
+        const b = entryFromAssessment(assessed.entry, {
+          find,
+          grund: assessed.grund,
+          region,
+          catalog,
+          reserved,
+          taken: [...pending.values()],
+          today: o.today,
+          geos,
+          allowedUrls,
+        });
+        // mögliche Dublette (E4.6): ähnlicher Name und Ort ≤ 100 m, auch gegen Aufnahmen dieses Laufs
+        const t = b.ok ? possibleDuplicate(b.entry, catalog) : undefined;
+        if (b.ok && !t) pending.set(find, b.entry);
+        return { built: b, twin: t };
       });
       if (!built.ok) {
         if (built.klaerfall) klaer(find, built.grund, "kandidat", "aufnehmen", built.dublette);
         else reject(find, built.grund, true, "aufnehmen");
-        continue;
+        return;
       }
-      const entry = built.entry;
-      // mögliche Dublette (E4.6): ähnlicher Name und Ort ≤ 100 m, auch gegen Aufnahmen dieses Laufs
-      const twin = possibleDuplicate(entry, catalog);
       if (twin) {
         klaer(find, twin, "kandidat", "orte", true);
-        continue;
+        return;
       }
-      report.hints.push(...built.notes.map((n) => `${entry.id}: ${n}`));
+      try {
+        let entry = built.entry;
+        const notes = [...built.notes];
 
-      // 6. Ertragsbeweis über refreshProvider (genau ein Extraktionsweg, E1)
-      if (halted()) {
-        report.hints.push(`${open + 1} Kandidaten nicht bewertet (Lauf vorzeitig beendet)`);
-        break;
-      }
-      const proof = await proveEntry(o, entry, { proofRaw, controller, freeDays, horizon });
-      calls.push(...proof.calls);
-      if (proof.kind === "abort") {
-        stop(proof.abort);
-        break;
-      }
-      if (proof.kind === "abgebrochen") break;
-      if (proof.kind === "nein") {
-        if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte");
-        else reject(find, proof.grund, true, "orte");
-        continue;
-      }
-
-      // 7./8. aufnehmen: Katalog, Rohdaten, im Modus live Commit (G1, G2, G4)
-      const adopted: Adopted = {
-        id: entry.id,
-        name: entry.name,
-        region,
-        find,
-        grund: assessed.grund,
-        first: { title: proof.first.title, start: proof.start, url: proof.first.url },
-        ...(built.notes.length > 0 ? { notes: built.notes } : {}),
-        orte: entry.venues.map((v) => ({ lat: v.geo.lat, lon: v.geo.lon, adresse: v.address })),
-      };
-      const nextText = appendEntries(catalogText, [entry]);
-      mkdirSync(dirname(outCatalog), { recursive: true });
-      writeFileSync(outCatalog, nextText);
-      mkdirSync(outRaw, { recursive: true });
-      copyFileSync(join(proofRaw, `${entry.id}.json`), join(outRaw, `${entry.id}.json`));
-      if (o.commit) {
-        try {
-          o.commit(entry.id, newProviderCommitMessage(adopted));
-        } catch (e) {
-          if (e instanceof GateError) {
-            reject(find, e.message, false, "beweis");
-            continue;
+        // 7. Ertragsbeweis je Seite (E4.4) über refreshProvider (genau ein Extraktionsweg, E1), eigenes Verzeichnis
+        if (halted()) return;
+        const dir = join(proofRaw, entry.id);
+        let round: "runde-1" | "runde-2" = "runde-1";
+        let proof = await proveEntry(entry, proofCtx(join(dir, "runde-1")));
+        calls.push(...proof.calls);
+        if (halt(proof)) return;
+        // zweite Runde (E4.5): keine Seite mit Ertrag, der Beweis kam bis zur Extraktion und nicht nur technisch
+        // gescheitert (ein Abruffehler des ganzen Anbieters hat keine Seiten für die Rückmeldung)
+        if (proof.kind === "nein" && !proof.technisch && (proof.ohne?.length ?? 0) > 0) {
+          if (halted()) return;
+          const rueckmeldung = proof.ohne ?? [];
+          const b = await assessValid(find, assessPagesMessage(find, pages, region, rueckmeldung));
+          if (b.abort) {
+            stop(b.abort);
+            return;
           }
-          throw e;
+          if (controller.signal.aborted) return;
+          if (b.assessed.kind === "ungueltig") {
+            klaer(find, `zweite Runde: Bewertung ohne gültige Antwort (${b.result})`, "kandidat", "orte");
+            return;
+          }
+          if (b.assessed.kind === "verwerfen") {
+            reject(find, `zweite Runde: ${b.assessed.grund}`, true, "orte");
+            return;
+          }
+          const second = replaceProgramme(entry, b.assessed.entry.programme, allowedUrls);
+          if (!second.ok) {
+            reject(find, `zweite Runde: ${second.grund}`, true, "orte");
+            return;
+          }
+          entry = second.entry;
+          notes.push(...second.notes, "zweite Runde: Seiten nach Rückmeldung neu gewählt");
+          if (halted()) return;
+          round = "runde-2";
+          proof = await proveEntry(entry, proofCtx(join(dir, round)));
+          calls.push(...proof.calls);
+          if (halt(proof)) return;
+          if (proof.kind === "nein") {
+            if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte");
+            else reject(find, `kein Ertrag nach der zweiten Runde: ${proof.grund}`, true, "orte");
+            return;
+          }
         }
-      }
-      catalogText = nextText;
-      catalog = [...catalog, entry];
-      state = endKlaerfall(state, find.url);
-      report.adopted.push(adopted);
-      if (o.eval) adoptedTermine.set(entry.id, proof.termine);
-      log(`  ✓ ${entry.id} (${find.url}): ${adopted.first.title}`);
-    }
+        if (proof.kind === "nein") {
+          if (proof.technisch) klaer(find, proof.grund, "kandidat", "orte");
+          else reject(find, proof.grund, true, "orte");
+          return;
+        }
+        // Seiten ohne Ertrag fallen aus dem Eintrag; die Rohdatei entsteht neu mit dem endgültigen Eintrag (E4.3)
+        let rawDir = join(dir, round);
+        if (proof.ohne.length > 0) {
+          for (const x of proof.ohne) notes.push(`Seite ohne Ertrag weggelassen: ${x.url} (${x.grund})`);
+          entry = withoutPages(
+            entry,
+            proof.ohne.map((x) => x.url),
+          );
+          if (halted()) return;
+          rawDir = join(dir, "final");
+          const final = await rebuildEntry(entry, proof.fetched, proofCtx(rawDir));
+          calls.push(...final.calls);
+          if (halt(final)) return;
+          if (final.kind === "nein") {
+            reject(find, `kein Ertrag nach dem Neuaufbau: ${final.grund}`, true, "orte");
+            return;
+          }
+          proof = final;
+        }
+        const ok = proof;
 
+        // 8. seriell aufnehmen: Katalog, Rohdaten, im Modus live Commit (G1, G2, G4); vorher erneut Vorfilter,
+        // Dublette und G3, denn parallel geprüfte Kandidaten können inzwischen aufgenommen sein
+        await serial(async () => {
+          if (known()) return;
+          const late = possibleDuplicate(entry, catalog);
+          if (late) {
+            klaer(find, late, "kandidat", "orte", true);
+            return;
+          }
+          if (report.adopted.length >= maxNew) return;
+          report.hints.push(...notes.map((n) => `${entry.id}: ${n}`));
+          const adopted: Adopted = {
+            id: entry.id,
+            name: entry.name,
+            region,
+            find,
+            grund: assessed.grund,
+            first: { title: ok.first.title, start: ok.start, url: ok.first.url },
+            ...(notes.length > 0 ? { notes } : {}),
+            orte: entry.venues.map((v) => ({ lat: v.geo.lat, lon: v.geo.lon, adresse: v.address })),
+          };
+          const nextText = appendEntries(catalogText, [entry]);
+          mkdirSync(dirname(outCatalog), { recursive: true });
+          writeFileSync(outCatalog, nextText);
+          mkdirSync(outRaw, { recursive: true });
+          copyFileSync(join(rawDir, `${entry.id}.json`), join(outRaw, `${entry.id}.json`));
+          if (o.commit) {
+            try {
+              o.commit(entry.id, newProviderCommitMessage(adopted));
+            } catch (e) {
+              if (e instanceof GateError) {
+                reject(find, e.message, false, "beweis");
+                return;
+              }
+              throw e;
+            }
+          }
+          catalogText = nextText;
+          catalog = [...catalog, entry];
+          state = endKlaerfall(state, find.url);
+          report.adopted.push(adopted);
+          if (o.eval) adoptedTermine.set(entry.id, ok.termine);
+          log(`  ✓ ${entry.id} (${find.url}): ${adopted.first.title}`);
+        });
+      } finally {
+        pending.delete(find);
+      }
+    };
+
+    // Kandidaten in der Reihenfolge des Vorfilters, höchstens `concurrency` gleichzeitig; G3 zählt laufende mit, damit
+    // nie mehr als G3 aufgenommen werden und kein Beweis umsonst läuft
+    const running = new Set<Promise<void>>();
+    let next = 0;
+    while (next < keep.length && !fatal && !halted() && report.adopted.length < maxNew) {
+      if (running.size >= concurrency || report.adopted.length + running.size >= maxNew) {
+        await Promise.race(running);
+        continue;
+      }
+      const find = keep[next++];
+      if (!find) break;
+      const p: Promise<void> = check(find)
+        .catch((e: unknown) => {
+          fatal ??= { error: e };
+          controller.abort();
+        })
+        .finally(() => running.delete(p));
+      running.add(p);
+    }
+    await Promise.all(running);
+    if (fatal) throw fatal.error;
     // nach dem Vorfilter übrig, aber nicht bewertet (G3, Bremse, Zeitbudget, Abbruch): für das Entdecken-Eval
     const handled = new Set(
       [...report.adopted, ...report.rejected, ...report.klaerfaelle, ...report.dropped].map((x) => x.find),
     );
     const unassessed = keep.filter((f) => !handled.has(f));
-    if (unassessed.length > 0) report.unassessed = unassessed;
+    if (unassessed.length > 0) {
+      report.unassessed = unassessed;
+      report.hints.push(
+        report.adopted.length >= maxNew
+          ? `G3: höchstens ${maxNew} neue Anbieter je Lauf, ${unassessed.length} Kandidaten nicht bewertet`
+          : `${unassessed.length} Kandidaten nicht bewertet (Lauf vorzeitig beendet)`,
+      );
+    }
 
     // Quellen mit Fehlerserie meldet der Wächter des Nachtlaufs (Plan 0048, E10)
 
@@ -618,7 +758,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       const p = hidden.find((x) => x.id === outcome.id);
       if (outcome.adoptedId === undefined || outcome.ziel4 === false || p?.role !== "anbieter") continue;
       if (halted()) break;
-      const ref = await proveEntry(o, p, { proofRaw: join(o.runDir, "referenz"), controller, freeDays, horizon });
+      const ref = await proveEntry(p, proofCtx(join(o.runDir, "referenz", p.id)));
       calls.push(...ref.calls);
       if (ref.kind === "abort") {
         stop(ref.abort);
@@ -678,93 +818,4 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   writeJson(join(o.runDir, "report.json"), report);
   writeFileSync(join(o.runDir, "report.md"), renderDiscoverReport(report));
   return report;
-}
-
-type Proof =
-  /** `termine`: alle gebauten Termine für 0–3 mit Lage, für den Ertrag im Eval (Plan 0050, E6) */
-  | { kind: "ja"; first: Offer; start: string; calls: CallRecord[]; termine: Termin[] }
-  | {
-      kind: "nein";
-      grund: string;
-      calls: CallRecord[];
-      /** Abruf gescheitert: Klärfall (Plan 0050, E5) */
-      technisch?: true;
-      termine?: Termin[];
-    }
-  | { kind: "abort"; abort: "auth" | "limit"; calls: CallRecord[] }
-  | { kind: "abgebrochen"; calls: CallRecord[] };
-
-/**
- * Ertragsbeweis (E7.6): Abruf nach dem neuen Eintrag (E3), `refreshProvider` wie im Nachtlauf (Zustand nach
- * `proofRaw`), Build-Probelauf nur dieses Anbieters, dann `proveYield` auf den gebauten Angeboten.
- */
-async function proveEntry(
-  o: DiscoverOptions,
-  entry: Anbieter,
-  ctx: {
-    proofRaw: string;
-    controller: AbortController;
-    freeDays: Record<string, string>;
-    horizon: { from: string; to: string };
-  },
-): Promise<Proof> {
-  const fetched = await o.deps.fetchInputs(planFetch([entry], { today: o.today }), [entry], o.today);
-  const input = fetched.inputs[entry.id];
-  if (input?.status !== "ok")
-    return {
-      kind: "nein",
-      grund: `Programmseite nicht abrufbar: ${input?.reason ?? input?.status ?? "kein Abruf"}`,
-      calls: [],
-      ...(GONE.test(input?.reason ?? "") ? {} : { technisch: true as const }),
-    };
-  const now = o.now?.() ?? toBerlinIso(new Date());
-  // frisch für jeden Kandidaten: ein früher verworfener Kandidat mit derselben ID (oder ein früherer Lauf am selben
-  // Tag) darf nicht als Vorstand gelten, sonst wären dessen Events der Beweis (Arch-Review S4, M1)
-  rmSync(join(ctx.proofRaw, `${entry.id}.json`), { force: true });
-  const r = await refreshProvider({
-    provider: entry,
-    fetched: input,
-    extractor: o.deps.extractor,
-    signal: ctx.controller.signal,
-    keyParts: o.keyParts,
-    freeDays: ctx.freeDays,
-    today: o.today,
-    now,
-    rawDir: ctx.proofRaw,
-    outDir: ctx.proofRaw,
-  });
-  if (r.kind === "abort") return { kind: "abort", abort: r.abort, calls: r.calls };
-  if (r.kind === "abgebrochen") return { kind: "abgebrochen", calls: r.calls };
-  const raw = readRaw(ctx.proofRaw, entry.id);
-  // nur eine frische Extraktion zählt als Beweis
-  if (!raw || r.result !== "extrahiert")
-    return {
-      kind: "nein",
-      grund:
-        r.result === "leer"
-          ? "keine Eingabe"
-          : `Extraktion gescheitert: ${(raw && providerStatus(raw).reason) ?? r.result}`,
-      calls: r.calls,
-    };
-  const { batches, extracted } = batchesFromRaw({ [entry.id]: raw }, [entry], {
-    previous: undefined,
-    horizon: ctx.horizon,
-    freeDays: ctx.freeDays,
-  });
-  const { file } = buildOffers({
-    batches,
-    providers: [entry],
-    previous: undefined,
-    freeDays: ctx.freeDays,
-    horizon: ctx.horizon,
-    generatedAt: now,
-    sources: {},
-    perProviderStatus: true,
-    extracted,
-  });
-  const yielded = proveYield(file?.offers ?? [], entry.id, input.text, now);
-  const termine = termineOf(file?.offers ?? [], entry.id, entry);
-  return yielded.ok
-    ? { kind: "ja", first: yielded.first, start: yielded.start, calls: r.calls, termine }
-    : { kind: "nein", grund: yielded.grund, calls: r.calls, termine };
 }

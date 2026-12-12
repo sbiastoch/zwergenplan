@@ -8,8 +8,6 @@ import {
   type Adopted,
   type AssessEntry,
   aggregatorFinds,
-  allowedUrlsOf,
-  assessMessage,
   assessResponseSchema,
   catalogId,
   directoryFinds,
@@ -19,7 +17,6 @@ import {
   findsFromSearch,
   hiddenEval,
   hideProviders,
-  isPdf,
   newProviderCommitMessage,
   newProvidersIssue,
   parseAssessment,
@@ -249,14 +246,6 @@ describe("directoryFinds (E7.1)", () => {
   });
 });
 
-describe("isPdf", () => {
-  it("am Content-Type oder an der Endung .pdf", () => {
-    expect(isPdf("application/pdf", "https://a.example.net/x")).toBe(true);
-    expect(isPdf("application/octet-stream", "https://a.example.net/flyer.PDF?v=2")).toBe(true);
-    expect(isPdf("text/html; charset=utf-8", "https://a.example.net/kurse")).toBe(false);
-  });
-});
-
 describe("sameSite", () => {
   it("gleicher Host oder Subdomain, nicht Nachbarn beim selben Hoster, nie intern", () => {
     expect(sameSite("https://www.a.example.net/x", "https://a.example.net/")).toBe(true);
@@ -288,12 +277,6 @@ describe("dryRunCatalogIssues (G1/G2 im Trockenlauf)", () => {
 });
 
 describe("Nachrichten an das Modell", () => {
-  it("Bewerten bekommt weitere Seiten (Kontakt) als eigene Abschnitte", () => {
-    const m = assessMessage(find(), { finalUrl: "https://k.example.net/", text: "Kurse", links: [] }, "nuernberg", [
-      { url: "https://k.example.net/kontakt", text: "Kernstraße 3, 90429 Nürnberg" },
-    ]);
-    expect(m).toMatch(/## WEITERE SEITE: https:\/\/k\.example\.net\/kontakt\nKernstraße 3/);
-  });
   it("Suche nennt Begriff mit Region und das Gebiet (Plan 0050, S2c)", () => {
     expect(searchMessage("PEKiP", "nuernberg")).toBe(
       "Suchbegriff: PEKiP Nürnberg\nRegion: Nürnberg (Gebiet: Stadt Nürnberg)",
@@ -301,18 +284,6 @@ describe("Nachrichten an das Modell", () => {
     expect(searchMessage("PEKiP", "fuerth")).toMatch(
       /^Suchbegriff: PEKiP Fürth\nRegion: Fürth \(Gebiet: Stadt Fürth und /,
     );
-  });
-  it("Bewerten: Text gekürzt, Links mit Ziel; erlaubt sind Fund-URL, Seite und Links", () => {
-    const page = {
-      finalUrl: "https://k.example.net/",
-      text: "x".repeat(40_000),
-      links: [{ label: "Kurse", url: "https://k.example.net/kurse" }],
-    };
-    const m = assessMessage(find(), page, "nuernberg");
-    expect(m).toMatch(/^Region: Nürnberg \(Gebiet: Stadt Nürnberg\)\n/);
-    expect(m).toMatch(/\[… gekürzt\]/);
-    expect(m).toMatch(/Kurse -> https:\/\/k\.example\.net\/kurse/);
-    expect(allowedUrlsOf(find(), page)).toEqual([find().url, "https://k.example.net/", "https://k.example.net/kurse"]);
   });
 });
 
@@ -457,6 +428,35 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
     expect(r.entry.id).toBe("krabbelzwerge-gostenhof-2");
     expect(r.entry.publicId).toBe(shortId("krabbelzwerge-gostenhof-2", 1));
     expect(r.entry.venues[0]?.id).toBe("krabbelzwerge-gostenhof-2");
+  });
+
+  it("IDs parallel geprüfter Kandidaten (taken) gelten als belegt, ihre Seiten nicht als bekannt (Plan 0050, E4.3)", () => {
+    const first = entryFromAssessment(assessed, ctx);
+    if (!first.ok) throw new Error(first.grund);
+    const second = entryFromAssessment(assessed, { ...ctx, taken: [first.entry] });
+    if (!second.ok) throw new Error(second.grund);
+    expect(second.entry.id).toBe("krabbelzwerge-gostenhof-2");
+    expect(second.entry.publicId).not.toBe(first.entry.publicId);
+    expect(second.entry.venues[0]?.id).toBe("krabbelzwerge-gostenhof-2");
+  });
+
+  it("bis zu 20 Programmseiten und 20 Orte (Plan 0050, E4.2)", () => {
+    const many = {
+      entscheidung: "aufnehmen",
+      grund: "g",
+      eintrag: {
+        ...assessed,
+        programme: Array.from({ length: 20 }, (_, i) => ({
+          url: `https://k.example.net/${i}`,
+          kind: "html",
+          use: "termine",
+        })),
+        venues: Array.from({ length: 20 }, (_, i) => ({ name: `Ort ${i}`, address: `Weg ${i + 1}, 90429 Nürnberg` })),
+      },
+    };
+    expect(parseAssessment(many).kind).toBe("aufnehmen");
+    const tooMany = { ...many, eintrag: { ...many.eintrag, venues: [...many.eintrag.venues, ...many.eintrag.venues] } };
+    expect(parseAssessment(tooMany).kind).toBe("ungueltig");
   });
 
   it("zweiter Ort bekommt eine eigene, freie Orts-ID", () => {

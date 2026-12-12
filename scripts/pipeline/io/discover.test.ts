@@ -11,9 +11,12 @@ import { type Find, postpone } from "../lib/discover.ts";
 import { DiscoverState, emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
+import { botWall } from "../lib/fetch.ts";
+import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
 import { addKlaerfall } from "../lib/klaerfall.ts";
 import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
+import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { type DiscoverDeps, type DiscoverOptions, runDiscover, type StepReply } from "./discover.ts";
 import { GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
@@ -60,6 +63,37 @@ const call = (step: CallRecord["step"], id: string, result: CallRecord["result"]
 });
 
 const page = (url: string, body: string) => ({ status: 200, finalUrl: url, contentType: "text/html", body });
+
+/**
+ * Fake des Seitenfinder-Abrufs (`crawlFetcher`) aus einer Seite je URL: ab 400 und Bot-Schutz gescheitert, PDF über
+ * `pdfText`, sonst `extractPage`
+ */
+function crawlVia(
+  fetchPage: (url: string) => Promise<FetchedPage>,
+  pdfText: (url: string) => Promise<string> = async () => "",
+): DiscoverDeps["crawlFetch"] {
+  return () =>
+    async (url): Promise<CrawlFetch> => {
+      const p = await fetchPage(url);
+      if (p.status >= 400) return { ok: false, url, reason: `HTTP ${p.status}`, cost: 1 };
+      const base = {
+        ok: true as const,
+        url,
+        finalUrl: p.finalUrl,
+        contentType: p.contentType,
+        browser: false,
+        cost: 1,
+      };
+      if (/pdf/.test(p.contentType)) {
+        const text = await pdfText(p.finalUrl);
+        return { ...base, page: { jsonLd: [], feeds: [], text, links: [], jsRendered: false }, html: "" };
+      }
+      const extracted = extractPage(p.body, p.finalUrl);
+      const wall = botWall(extracted.text);
+      if (wall) return { ok: false, url, reason: wall, cost: 1 };
+      return { ...base, page: extracted, html: p.body };
+    };
+}
 const HOME = `<html><body><h1>Krabbelzwerge</h1><p>Krabbelgruppe für Babys und Kleinkinder</p><a href="${KURSE}">Kurse</a></body></html>`;
 
 const assessOk = (name: string, address = "Kernstraße 3, 90429 Nürnberg") => ({
@@ -184,9 +218,7 @@ function deps(f: Fakes): DiscoverDeps {
       abort: null,
     }),
     fetchPage: async (url) => page(url, HOME),
-    fetchPdfText: async () => {
-      throw new Error("kein PDF erwartet");
-    },
+    crawlFetch: crawlVia(async (url) => page(url, HOME)),
     geocoder: fakeGeocoder(f.geocode),
     extractor: fakeExtractor(f.empty),
     fetchInputs: fakeFetchInputs,
@@ -229,8 +261,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
       {
         deps: {
           ...base,
-          fetchPage: async (url) => ({ ...page(url, "%PDF-1.4 Binärdaten"), contentType: "application/pdf" }),
-          fetchPdfText: async (url) => (url === flyer ? "Krabbelgruppe dienstags, Kernstraße 3" : ""),
+          crawlFetch: crawlVia(
+            async (url) =>
+              url === flyer ? { ...page(url, "%PDF-1.4 Binärdaten"), contentType: "application/pdf" } : page(url, HOME),
+            async (url) => (url === flyer ? "Krabbelgruppe dienstags, Kernstraße 3" : ""),
+          ),
           assess: async (find, message, signal) => {
             messages.push(message);
             return base.assess(find, message, signal);
@@ -238,7 +273,9 @@ describe("runDiscover (Plan 0032, E7)", () => {
         },
       },
     );
-    expect(messages[0]).toMatch(/## TEXT\nKrabbelgruppe dienstags, Kernstraße 3/);
+    expect(messages[0]).toMatch(
+      /## SEITE: https:\/\/flyer\.example\.net\/programm\.pdf\nKrabbelgruppe dienstags, Kernstraße 3/,
+    );
     expect(messages[0]).not.toMatch(/%PDF/);
   });
 
@@ -253,12 +290,12 @@ describe("runDiscover (Plan 0032, E7)", () => {
       {
         deps: {
           ...base,
-          fetchPage: async (url) => {
+          crawlFetch: crawlVia(async (url) => {
             fetched.push(url);
             return url.endsWith("/kontakt")
               ? page(url, "<html><body><p>Kernstraße 3, 90429 Nürnberg</p></body></html>")
               : page(url, `${HOME.replace("</body>", `<a href="${SITE}kontakt">Kontakt</a></body>`)}`);
-          },
+          }),
           assess: async (find, message, signal) => {
             messages.push(message);
             return base.assess(find, message, signal);
@@ -266,9 +303,9 @@ describe("runDiscover (Plan 0032, E7)", () => {
         },
       },
     );
-    expect(fetched).toEqual([SITE, `${SITE}kontakt`]);
+    expect(fetched).toEqual([SITE, `${SITE}kontakt`, KURSE]);
     expect(messages).toHaveLength(1);
-    expect(messages[0]).toMatch(/## WEITERE SEITE: https:\/\/krabbelzwerge\.example\.net\/kontakt\nKernstraße 3/);
+    expect(messages[0]).toMatch(/## SEITE: https:\/\/krabbelzwerge\.example\.net\/kontakt\nKernstraße 3/);
   });
 
   it("Kontaktseite mit Fehler oder Weiterleitung auf eine andere Website: Bewerten ohne sie, Lauf geht weiter", async () => {
@@ -285,11 +322,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
       {
         deps: {
           ...base,
-          fetchPage: async (url) => {
+          crawlFetch: crawlVia(async (url) => {
             if (url.endsWith("/kontakt")) return { ...page(url, "weg"), status: 404 };
             if (url.endsWith("/anfahrt")) return page("https://fremd.example.org/anfahrt", "<p>Fremdstraße 1</p>");
             return page(url, HOME.replace("</body>", `${links}</body>`));
-          },
+          }),
           assess: async (find, message, signal) => {
             messages.push(message);
             return base.assess(find, message, signal);
@@ -297,11 +334,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
         },
       },
     );
-    expect(messages[0]).not.toMatch(/WEITERE SEITE/);
+    expect(messages[0]).not.toMatch(/## SEITE: \S*(kontakt|anfahrt)|Fremdstraße/);
     expect(r.regions[0]?.adopted).toHaveLength(1);
   });
 
-  it("eine nur auf der Kontaktseite verlinkte Adresse wird keine Programmseite", async () => {
+  it("eine Adresse, die keine erkundete Seite verlinkt, wird keine Programmseite (Plan 0050, E4.2)", async () => {
     const d = tempData();
     const fremd = "https://krabbelzwerge.example.net/termine-fremd";
     const withFremd = assessOk("Krabbelzwerge Gostenhof");
@@ -316,10 +353,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
       {
         deps: {
           ...base,
-          fetchPage: async (url) =>
-            url.endsWith("/kontakt")
-              ? page(url, `<p>Kernstraße 3, 90429 Nürnberg</p><a href="${fremd}">Termine</a>`)
+          crawlFetch: crawlVia(async (url) =>
+            url === fremd
+              ? page(url, "<p>Fremde Termine</p>")
               : page(url, HOME.replace("</body>", `<a href="${SITE}kontakt">Kontakt</a></body>`)),
+          ),
         },
       },
     );
@@ -388,9 +426,10 @@ describe("runDiscover (Plan 0032, E7)", () => {
           : { lat: 49.46, lon: 11.13, display: "x", district: "Mögeldorf", municipality: "Nürnberg" },
     } satisfies Fakes;
     // jede Fund-Seite verlinkt ihre Kursseite (Programmseiten nur aus den Links der Fund-Seite)
-    const fetchPage: DiscoverDeps["fetchPage"] = async (url) =>
-      page(url, `<html><body><p>Krabbelgruppe für Babys</p><a href="${new URL("kurse", url)}">Kurse</a></body></html>`);
-    const r = await run(d, fakes, { regions: ["fuerth", "nuernberg"], deps: { ...deps(fakes), fetchPage } });
+    const crawlFetch = crawlVia(async (url) =>
+      page(url, `<html><body><p>Krabbelgruppe für Babys</p><a href="${new URL("kurse", url)}">Kurse</a></body></html>`),
+    );
+    const r = await run(d, fakes, { regions: ["fuerth", "nuernberg"], deps: { ...deps(fakes), crawlFetch } });
     const [fue, nbg] = r.regions;
     expect(fue?.region).toBe("fuerth");
     expect(fue?.adopted.map((a) => a.id)).toEqual(["kleeblatt-fuerth"]);
@@ -495,7 +534,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
       empty: ["krabbelzwerge-gostenhof"],
     });
     expect(r.regions[0]?.adopted).toEqual([]);
-    expect(r.regions[0]?.rejected[0]?.grund).toBe("kein Angebot für 0–3 Jahre mit künftigem Termin");
+    // zweite Runde (Plan 0050, E4.5): auch die neue Auswahl liefert nichts
+    expect(r.regions[0]?.rejected[0]?.grund).toBe(
+      "kein Ertrag nach der zweiten Runde: kein Angebot für 0–3 Jahre mit künftigem Termin",
+    );
+    expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(2);
     expect(existsSync(join(d.runDir, "providers.yaml"))).toBe(false);
     const state = DiscoverState.parse(JSON.parse(readFileSync(join(d.runDir, "nuernberg.json"), "utf8")));
     expect(state.zurueckgestellt[0]).toMatchObject({ url: SITE, wiedervorlage: "2026-12-06" });
@@ -661,8 +704,9 @@ describe("runDiscover (Plan 0032, E7)", () => {
         deps: {
           ...base,
           geocoder: fakeGeocoder(async () => tvGeo, seen),
-          fetchPage: async (url) =>
+          crawlFetch: crawlVia(async (url) =>
             page(url, url === turnverein ? `<p>Eltern-Kind-Turnen</p><a href="${tvKurse}">Kurse</a>` : HOME),
+          ),
         },
       },
     );
@@ -674,10 +718,11 @@ describe("runDiscover (Plan 0032, E7)", () => {
     ]);
     // Mittwochs 14.10. bis 2.12.: acht Termine im Fenster bis +8 Wochen, alle am selben Ort
     expect(r.hidden?.outcomes[1]?.ertrag).toEqual({ treffer: 8, referenz: 8 });
-    expect(existsSync(join(d.runDir, "referenz", "turnverein-beispiel.json"))).toBe(true);
+    const refFile = join(d.runDir, "referenz", "turnverein-beispiel", "turnverein-beispiel.json");
+    expect(existsSync(refFile)).toBe(true);
     expect(readFileSync(rawFile, "utf8")).toBe(rawBefore);
     const proof: { units: Record<string, { partsHash?: string; held?: unknown }> } = JSON.parse(
-      readFileSync(join(d.runDir, "referenz", "turnverein-beispiel.json"), "utf8"),
+      readFileSync(refFile, "utf8"),
     );
     const proofUnits = Object.values(proof.units);
     expect(Object.keys(proof.units)).not.toContain("seite:https://example.org/alt");
@@ -798,9 +843,9 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
 
   it("Netz, 5xx und Bot-Schutz: Klärfall; 404: verworfen mit Wiedervorlage", async () => {
     const status = (code: number) => async (url: string) => ({ ...page(url, HOME), status: code });
-    const down = await run(tempData(), {}, { deps: { ...deps(one()), fetchPage: status(503) } });
+    const down = await run(tempData(), {}, { deps: { ...deps(one()), crawlFetch: crawlVia(status(503)) } });
     expect(down.regions[0]?.klaerfaelle[0]?.grund).toBe("Seite nicht abrufbar: HTTP 503");
-    const gone = await run(tempData(), {}, { deps: { ...deps(one()), fetchPage: status(404) } });
+    const gone = await run(tempData(), {}, { deps: { ...deps(one()), crawlFetch: crawlVia(status(404)) } });
     expect(gone.regions[0]?.rejected[0]?.grund).toBe("Seite nicht abrufbar: HTTP 404");
     expect(gone.regions[0]?.klaerfaelle).toEqual([]);
   });
@@ -910,5 +955,311 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     expect(stateOf(gone).zurueckgestellt[0]?.url).toBe(SITE);
     const r503 = await run(tempData(), {}, { deps: { ...deps(one()), fetchInputs: failing(`${KURSE}: HTTP 503`) } });
     expect(r503.regions[0]?.klaerfaelle[0]?.grund).toBe(`Programmseite nicht abrufbar: ${KURSE}: HTTP 503`);
+  });
+});
+
+describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Plan 0050, S3)", () => {
+  const KURSE2 = `${SITE}babykurse`;
+  const TITLES = ["Krabbelgruppe", "Babymassage", "Musikgarten", "Babyschwimmen"];
+  const DAYS = ["MO", "TU", "WE", "TH", "FR"];
+
+  /** Extraktor je Einheit: ein Treff mit der Seite als Quelle, wenn `yields(url)`; `seen` hält die Einheiten */
+  function unitExtractor(yields: (url: string) => boolean | Promise<boolean>, seen: string[] = []): Extractor {
+    let n = 0;
+    return async (input) => {
+      const url = input.unit?.replace(/^seite:/, "") ?? KURSE;
+      seen.push(url);
+      const i = n++;
+      const events = (await yields(url))
+        ? [
+            RawEvent.parse({
+              providerId: input.provider.id,
+              venueId: input.provider.role === "anbieter" ? input.provider.venues[0]?.id : "",
+              title: TITLES[i % TITLES.length],
+              summary: "Spielen für Babys.",
+              topics: ["krabbelgruppe"],
+              format: "regelmaessig",
+              registration: "ohne-anmeldung",
+              cost: "kostenlos",
+              url,
+              sourceUrl: url,
+              availability: { status: "ohne-anmeldung" },
+              schedule: {
+                kind: "weekly",
+                weekdays: [DAYS[i % DAYS.length]],
+                start: "10:00",
+                end: "11:30",
+                from: "2026-10-14",
+                until: "2026-12-16",
+                skipHolidays: false,
+              },
+            }),
+          ]
+        : [];
+      return { outcome: { kind: "ok", model: "haiku", events }, calls: [call("extract", input.provider.id)] };
+    };
+  }
+  /** Website mit Seiten je URL, sonst HOME; `log` hält die Abrufe */
+  const siteOf = (pages: Record<string, string>, log: string[] = []) =>
+    crawlVia(async (url) => {
+      log.push(url);
+      return page(url, pages[url] ?? HOME);
+    });
+  const withPages = (name: string, urls: readonly string[]) => {
+    const a = assessOk(name);
+    return {
+      ...a,
+      eintrag: { ...a.eintrag, programme: urls.map((url) => ({ url, kind: "html", use: "termine" })) },
+    };
+  };
+  const linking = (...urls: string[]) =>
+    `<html><body><p>Krabbelgruppe für Babys</p>${urls.map((u) => `<a href="${u}">Kurse</a>`).join("")}</body></html>`;
+
+  it("Fund auf einer geteilten Website: der Seitenfinder startet nicht an der Wurzel", async () => {
+    const fund = "https://www.eversports.de/s/krabbelzwerge";
+    const log: string[] = [];
+    const f = { search: kandidaten({ name: "Krabbelzwerge", url: fund }) };
+    await run(tempData(), f, { deps: { ...deps(f), crawlFetch: siteOf({}, log) } });
+    expect(log[0]).toBe(fund);
+    expect(log).not.toContain("https://www.eversports.de/");
+  });
+
+  it("Fund-Seite leer → Klärfall; leere Nebenseite fällt still weg", async () => {
+    const f = { search: kandidaten({ name: "Krabbelzwerge", url: SITE }) };
+    const empty = await run(tempData(), f, {
+      deps: { ...deps(f), crawlFetch: siteOf({ [SITE]: "<html><body></body></html>" }) },
+    });
+    expect(empty.regions[0]?.klaerfaelle[0]?.grund).toBe("Fund-Seite leer");
+    const messages: string[] = [];
+    const base = deps(f);
+    await run(tempData(), f, {
+      deps: {
+        ...base,
+        crawlFetch: siteOf({ [KURSE]: "<html><body></body></html>" }),
+        assess: async (find, message, signal) => {
+          messages.push(message);
+          return base.assess(find, message, signal);
+        },
+      },
+    });
+    expect(messages[0]).toMatch(/## SEITE: https:\/\/krabbelzwerge\.example\.net\/\n/);
+    expect(messages[0]).not.toMatch(/## SEITE: https:\/\/krabbelzwerge\.example\.net\/kurse/);
+  });
+
+  it("Seite ohne Ertrag fällt aus dem Eintrag; die Rohdatei entsteht neu ohne ihre Einheit", async () => {
+    const d = tempData();
+    const f = {
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", [KURSE, KURSE2]) },
+    };
+    const r = await run(d, f, {
+      deps: {
+        ...deps(f),
+        crawlFetch: siteOf({ [SITE]: linking(KURSE, KURSE2) }),
+        extractor: unitExtractor((url) => url === KURSE),
+      },
+    });
+    expect(r.regions[0]?.adopted.map((a) => a.id)).toEqual(["krabbelzwerge-gostenhof"]);
+    expect(r.regions[0]?.hints.join("\n")).toMatch(
+      /Seite ohne Ertrag weggelassen: https:\/\/krabbelzwerge\.example\.net\/babykurse/,
+    );
+    const entry = ProvidersFile.parse(parse(readFileSync(join(d.runDir, "providers.yaml"), "utf8"))).find(
+      (p) => p.id === "krabbelzwerge-gostenhof",
+    );
+    expect(entry?.programme.map((g) => g.url)).toEqual([KURSE]);
+    const raw: { units: Record<string, unknown> } = JSON.parse(
+      readFileSync(join(d.runDir, "raw", "krabbelzwerge-gostenhof.json"), "utf8"),
+    );
+    expect(Object.keys(raw.units)).toEqual([`seite:${KURSE}`]);
+    expect(r.regions[0]?.adopted[0]?.notes?.join()).toMatch(/Seite ohne Ertrag weggelassen/);
+  });
+
+  it("alle 20 vorgeschlagenen Seiten gehen in den Beweis", async () => {
+    const urls = Array.from({ length: 20 }, (_, i) => `${SITE}kurs-${i}`);
+    const seen: string[] = [];
+    const f = {
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: withPages("Krabbelzwerge Gostenhof", urls) },
+    };
+    const r = await run(tempData(), f, {
+      deps: {
+        ...deps(f),
+        crawlFetch: siteOf({ [SITE]: linking(...urls) }),
+        extractor: unitExtractor((url) => url === urls[0], seen),
+      },
+    });
+    expect(new Set(seen)).toEqual(new Set(urls));
+    expect(r.regions[0]?.adopted).toHaveLength(1);
+  });
+
+  it("zweite Runde: Rückmeldung nennt die Seite ohne Termine, die neue Auswahl wird aufgenommen", async () => {
+    const d = tempData();
+    const messages: string[] = [];
+    const f = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }) };
+    const base = deps(f);
+    const r = await run(d, f, {
+      deps: {
+        ...base,
+        crawlFetch: siteOf({ [SITE]: linking(KURSE, KURSE2) }),
+        extractor: unitExtractor((url) => url === KURSE2),
+        assess: async (find, message) => {
+          messages.push(message);
+          const second = message.includes("## RÜCKMELDUNG");
+          return {
+            output: withPages("Krabbelzwerge Gostenhof", [second ? KURSE2 : KURSE]),
+            call: call("assess", find.url),
+            abort: null,
+          };
+        },
+      },
+    });
+    expect(messages).toHaveLength(2);
+    expect(messages[1]).toMatch(/- https:\/\/krabbelzwerge\.example\.net\/kurse lieferte keine Termine/);
+    expect(r.regions[0]?.adopted).toHaveLength(1);
+    expect(r.regions[0]?.adopted[0]?.notes?.join()).toMatch(/zweite Runde/);
+    const catalogText = readFileSync(join(d.runDir, "providers.yaml"), "utf8");
+    expect(catalogText).toMatch(/babykurse/);
+  });
+
+  it("ungültige Antwort → einmal das stärkere Modell; zweimal ungültig → Klärfall", async () => {
+    const f = { search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }) };
+    const models: Array<string | undefined> = [];
+    const assess =
+      (validFor: string | undefined): DiscoverDeps["assess"] =>
+      async (find, _message, _signal, model) => {
+        models.push(model);
+        return {
+          output: model === validFor ? assessOk("Krabbelzwerge Gostenhof") : { kaputt: true },
+          call: call("assess", find.url),
+          abort: null,
+        };
+      };
+    const ok = await run(tempData(), f, { deps: { ...deps(f), assess: assess("sonnet") } });
+    expect(models).toEqual([undefined, "sonnet"]);
+    expect(ok.regions[0]?.adopted).toHaveLength(1);
+    models.length = 0;
+    const bad = await run(tempData(), f, { deps: { ...deps(f), assess: assess("nie") } });
+    expect(models).toEqual([undefined, "sonnet"]);
+    expect(bad.regions[0]?.klaerfaelle[0]?.grund).toBe("Bewertung ohne gültige Antwort (invalid)");
+  });
+
+  it("IDs vor dem Beweis reserviert: parallel gleiche Namen bekommen verschiedene IDs, eine Verwerfung gibt sie frei", async () => {
+    const d = tempData();
+    const hosts = ["a", "b", "c"].map((h) => `https://${h}.example.net/`);
+    const [A, B, C] = hosts as [string, string, string];
+    let releaseB: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      releaseB = resolve;
+    });
+    const assessFor = (host: string, street: string) => {
+      const a = withPages("Krabbelzwerge", [`${host}kurse`]);
+      return {
+        ...a,
+        eintrag: { ...a.eintrag, url: host, venues: [{ name: "Raum", address: `${street} 1, 90429 Nürnberg` }] },
+      };
+    };
+    const f: Fakes = {
+      search: kandidaten(
+        { name: "Krabbelzwerge", url: A },
+        { name: "Krabbelzwerge", url: B },
+        { name: "Krabbelzwerge", url: C },
+      ),
+      assess: { [A]: assessFor(A, "Aweg"), [B]: assessFor(B, "Bweg"), [C]: assessFor(C, "Cweg") },
+      // weit auseinander: keine mögliche Dublette
+      geocode: async (address) => {
+        if (address.startsWith("Cweg")) releaseB();
+        const lat = address.startsWith("Aweg") ? 49.44 : address.startsWith("Bweg") ? 49.45 : 49.46;
+        return { lat, lon: 11.06, display: "x", municipality: "Nürnberg" };
+      },
+    };
+    const crawl = crawlVia(async (url) => page(url, linking(`${new URL(url).origin}/kurse`)));
+    const r = await run(d, f, {
+      concurrency: 2,
+      deps: {
+        ...deps(f),
+        crawlFetch: crawl,
+        // A ohne Ertrag (verworfen, gibt seine ID frei); B hält seine ID, bis C seinen Eintrag hat
+        extractor: unitExtractor(async (url) => {
+          if (url.startsWith(A)) return false;
+          if (url.startsWith(B)) await gate;
+          return true;
+        }),
+      },
+    });
+    const adopted = r.regions[0]?.adopted ?? [];
+    expect(adopted.map((a) => a.find.url).sort()).toEqual([B, C]);
+    expect(adopted.map((a) => a.id).sort()).toEqual(["krabbelzwerge", "krabbelzwerge-2"]);
+    expect(r.regions[0]?.rejected.map((x) => x.find.url)).toEqual([A]);
+    // der Beweis nutzt die reservierte ID: Rohdatei und Events tragen sie
+    for (const a of adopted) {
+      const raw: { units: Record<string, { events: Array<{ providerId: string }> }> } = JSON.parse(
+        readFileSync(join(d.runDir, "raw", `${a.id}.json`), "utf8"),
+      );
+      expect(Object.values(raw.units).flatMap((u) => u.events.map((e) => e.providerId))).toEqual([a.id]);
+    }
+  });
+
+  it("limit in einem von vier parallelen Aufrufen stoppt alle", async () => {
+    const urls = ["a", "b", "c", "d"].map((h) => `https://${h}.example.net/`);
+    const f: Fakes = { search: kandidaten(...urls.map((url) => ({ name: `Zwerge ${url}`, url }))) };
+    let started = 0;
+    let allStarted: () => void = () => undefined;
+    const four = new Promise<void>((resolve) => {
+      allStarted = resolve;
+    });
+    const r = await run(tempData(), f, {
+      concurrency: 4,
+      deps: {
+        ...deps(f),
+        assess: async (find, _message, signal) => {
+          if (++started === 4) allStarted();
+          if (find.url === urls[0]) {
+            await four;
+            return { output: null, call: call("assess", find.url, "abort"), abort: "limit" };
+          }
+          await new Promise<void>((resolve) => signal.addEventListener("abort", () => resolve()));
+          return { output: null, call: call("assess", find.url, "abort"), abort: null };
+        },
+      },
+    });
+    expect(r.abort).toBe("limit");
+    expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(4);
+    expect(r.regions[0]?.adopted).toEqual([]);
+    expect(r.regions[0]?.klaerfaelle).toEqual([]);
+    expect(r.regions[0]?.unassessed).toHaveLength(4);
+  });
+
+  it("G3 mit vier parallelen Kandidaten: nie mehr als G3 Aufnahmen", async () => {
+    const urls = ["a", "b", "c", "d", "e", "f"].map((h) => `https://${h}.example.net/`);
+    const f: Fakes = {
+      search: kandidaten(...urls.map((url, i) => ({ name: `Zwerge Nummer ${i}`, url }))),
+      assess: Object.fromEntries(
+        urls.map((url, i) => {
+          const a = assessOk(`Zwerge Nummer ${i}`, `Weg ${i + 1}, 90429 Nürnberg`);
+          return [
+            url,
+            { ...a, eintrag: { ...a.eintrag, url, programme: [{ url: `${url}kurse`, kind: "html", use: "termine" }] } },
+          ];
+        }),
+      ),
+      geocode: async (address) => ({
+        lat: 49.4 + Number(address.split(" ")[1]?.replace(",", "")) / 100,
+        lon: 11.06,
+        display: "x",
+        municipality: "Nürnberg",
+      }),
+    };
+    const r = await run(tempData(), f, {
+      maxNew: 2,
+      concurrency: 4,
+      deps: {
+        ...deps(f),
+        crawlFetch: crawlVia(async (url) => page(url, linking(`${new URL(url).origin}/kurse`))),
+        extractor: unitExtractor(() => true),
+      },
+    });
+    expect(r.regions[0]?.adopted).toHaveLength(2);
+    expect(r.calls.filter((c) => c.step === "assess")).toHaveLength(2);
+    expect(r.regions[0]?.hints.join()).toMatch(/G3: höchstens 2 neue Anbieter je Lauf, 4 Kandidaten nicht bewertet/);
   });
 });

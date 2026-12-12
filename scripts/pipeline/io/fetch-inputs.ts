@@ -71,9 +71,6 @@ async function fetchPdf(url: string): Promise<{ text: string; finalUrl: string }
   return { text, finalUrl: res.finalUrl };
 }
 
-/** Text eines PDF (Entdecken, `DiscoverDeps.fetchPdfText`) */
-export const fetchPdfText = async (url: string): Promise<string> => (await fetchPdf(url)).text;
-
 /** Bot-Schutz zählt als Fehler (vor dem HTTP-Status, damit der Grund lesbar ist). */
 function checked(status: number, text: string): string {
   const wall = botWall(text);

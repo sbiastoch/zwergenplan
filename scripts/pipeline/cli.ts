@@ -90,6 +90,7 @@ import { browserSession } from "./io/browser.ts";
 import {
   createDiscoverModel,
   DISCOVER_BUDGET_MIN,
+  DISCOVER_CONCURRENCY,
   fetchAggregatorCandidates,
   readDiscoverStates,
   runDiscover,
@@ -105,7 +106,7 @@ import {
   extractModelOf,
   modelKey,
 } from "./io/extract.ts";
-import { fetchInputs, fetchOutcome, fetchPdfText } from "./io/fetch-inputs.ts";
+import { fetchInputs, fetchOutcome } from "./io/fetch-inputs.ts";
 import {
   DISCOVER_EVAL,
   DISCOVER_URTEILE,
@@ -517,8 +518,15 @@ async function discoverCmd() {
   const modelle =
     `Suche/Bewerten ${step(process.env["LLM_MODEL_DISCOVER"] ?? "haiku", process.env["LLM_EFFORT_DISCOVER"])}, ` +
     `Beweis ${step(model, effort)} (Fallback ${process.env["LLM_MODEL_FALLBACK"] ?? "sonnet"})`;
+  const concurrency = Number(process.env["DISCOVER_CONCURRENCY"] || DISCOVER_CONCURRENCY);
+  if (!(Number.isInteger(concurrency) && concurrency > 0))
+    fail(`DISCOVER_CONCURRENCY ungültig: ${process.env["DISCOVER_CONCURRENCY"]}`);
+  // Seitenfinder (Plan 0050, E4.1): eine Warteschlange je Host über den ganzen Lauf, Browser bei Bedarf
+  const queue = hostQueue();
+  const browser = browserSession();
   const r = await runDiscover({
     regions,
+    concurrency,
     dataDir: join(ROOT, "data"),
     runDir,
     today: date,
@@ -542,10 +550,10 @@ async function discoverCmd() {
     deps: {
       ...createDiscoverModel(),
       fetchPage,
+      crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       fetchInputs,
-      fetchPdfText,
       aggregatorCandidates: fetchAggregatorCandidates,
       freeDays: loadFreeDays,
     },
@@ -555,7 +563,7 @@ async function discoverCmd() {
           commit: (id: string, message: string) =>
             commitNewProvider({ git, root: ROOT, id, message, gate: discoverGates }),
         }),
-  });
+  }).finally(() => browser.close().catch(() => undefined));
   const added = r.regions.reduce((n, x) => n + x.adopted.length, 0);
   const red: string[] = [];
   if (abortOf(r)) red.push(`vorzeitig beendet (${abortOf(r)})`);

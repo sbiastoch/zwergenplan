@@ -19,6 +19,7 @@ import type { Candidate } from "./candidate.ts";
 import { catalogDiff } from "./catalog-diff.ts";
 import { removeEntries } from "./catalog-yaml.ts";
 import { summarizeCosts } from "./cost.ts";
+import { programmeOf, regionLine } from "./discover-pages.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { searchQuery } from "./discover-terms.ts";
 import {
@@ -244,58 +245,9 @@ export function directoryFinds(dir: Provider, links: ReadonlyArray<{ label: stri
   return [...out.values()];
 }
 
-/** „Nürnberg (Gebiet: Stadt Nürnberg)“: Region mit Gebiet für die Nachrichten ans Modell (Plan 0050, S2c) */
-const regionLine = (region: RegionId) => `Region: ${REGIONS[region].name} (Gebiet: ${REGIONS[region].territory.label})`;
-
 /** Nachricht an die Websuche (E7.2); die Suchanfrage nennt nur den Namen */
 export const searchMessage = (term: string, region: RegionId): string =>
   `Suchbegriff: ${searchQuery(term, REGIONS[region].name)}\n${regionLine(region)}`;
-
-/** Text der abgerufenen Seite fürs Bewerten (der Abruf kürzt nur hier, das Bewerten braucht nicht alles) */
-const ASSESS_MAX_CHARS = 30_000;
-const ASSESS_MAX_LINKS = 200;
-
-/** PDF am Content-Type oder an der Endung: beim Bewerten über `pdftotext` lesen, nicht als HTML */
-export const isPdf = (contentType: string, url: string): boolean =>
-  /application\/pdf/i.test(contentType) || /\.pdf$/i.test(parseUrl(url)?.pathname ?? "");
-
-/** Seite eines Kandidaten nach dem Abruf (`extractPage`) */
-export interface FetchedFind {
-  finalUrl: string;
-  text: string;
-  links: ReadonlyArray<{ label: string; url: string }>;
-}
-
-/** Zeichen je Kontaktseite (`contactLinks`, `lib/site-crawl.ts`) im Bewerten */
-const CONTACT_MAX_CHARS = 8_000;
-
-/** Nachricht ans Bewerten (E7.4): Region, Kandidat, Text und Links der abgerufenen Seite, weitere Seiten (Kontakt) */
-export function assessMessage(
-  find: Find,
-  page: FetchedFind,
-  region: RegionId,
-  extra: ReadonlyArray<{ url: string; text: string }> = [],
-): string {
-  const links = page.links
-    .filter((l) => parseUrl(l.url))
-    .slice(0, ASSESS_MAX_LINKS)
-    .map((l) => `${l.label.replace(/\s+/g, " ").slice(0, 80)} -> ${l.url}`);
-  return [
-    regionLine(region),
-    `Kandidat: ${find.name} (gefunden über ${find.quelle}: ${find.warum})`,
-    `Abgerufene Seite: ${page.finalUrl}`,
-    `## TEXT\n${page.text.slice(0, ASSESS_MAX_CHARS)}${page.text.length > ASSESS_MAX_CHARS ? "\n[… gekürzt]" : ""}`,
-    ...extra.map((x) => `## WEITERE SEITE: ${x.url}\n${x.text.slice(0, CONTACT_MAX_CHARS)}`),
-    `## LINKS\n${links.join("\n")}`,
-  ].join("\n\n");
-}
-
-/** Erlaubte Programmseiten eines Kandidaten: Fund-URL, abgerufene Seite und ihre Links */
-export const allowedUrlsOf = (find: Find, page: FetchedFind): string[] => [
-  find.url,
-  page.finalUrl,
-  ...page.links.map((l) => l.url),
-];
 
 /** Antwort der Websuche (E7.2) */
 const SearchResponse = z.strictObject({
@@ -338,11 +290,12 @@ const AssessEntrySchema = z.strictObject({
         use: z.enum(["termine", "verfuegbarkeit", "info"]),
       }),
     )
-    .max(8),
+    // alle vorgeschlagenen Seiten gehen in den Beweis, höchstens 20 (Plan 0050, E4.2, E4.4)
+    .max(20),
   venues: z
     .array(z.strictObject({ name: z.string().min(1), address: z.string().min(5) }))
     .min(1)
-    .max(5),
+    .max(20),
   availability: z.enum(["ja", "teilweise", "nein", "unbekannt"]),
 });
 export type AssessEntry = z.infer<typeof AssessEntrySchema>;
@@ -434,19 +387,18 @@ export function entryFromAssessment(
     catalog: readonly Provider[];
     /** zurückgenommene Katalog-IDs und publicIds (`reservedIds`), gelten als belegt */
     reserved?: { ids: ReadonlySet<string>; publicIds: ReadonlySet<string> };
+    /**
+     * Einträge parallel geprüfter Kandidaten mit reservierten IDs (Plan 0050, E4.3): Katalog-ID, `publicId` und
+     * Orts-IDs gelten als belegt, sonst nichts (keine Dublette, keine bekannte Seite)
+     */
+    taken?: readonly Anbieter[];
     today: string;
     geos: ReadonlyArray<VenueGeo | null>;
     allowedUrls: readonly string[];
   },
 ): { ok: true; entry: Anbieter; notes: string[] } | { ok: false; grund: string; klaerfall?: true; dublette?: true } {
   const allowed = new Set(ctx.allowedUrls.flatMap((u) => normalizeUrl(u) ?? []));
-  const notes: string[] = [];
-  const programme = a.programme.filter((g) => {
-    const n = normalizeUrl(g.url);
-    if (n && allowed.has(n)) return true;
-    notes.push(`Programmseite nicht auf der abgerufenen Seite verlinkt: ${g.url}`);
-    return false;
-  });
+  const { programme, notes } = programmeOf(a.programme, allowed);
   if (!programme.some((g) => g.use === "termine"))
     return { ok: false, grund: "keine abrufbare Terminseite (use: termine)" };
   const knownPages = new Map(
@@ -500,15 +452,16 @@ export function entryFromAssessment(
     };
 
   const reservedIds = ctx.reserved?.ids ?? new Set<string>();
-  const id = catalogId(a.name, ctx.catalog, reservedIds);
+  const idCatalog = [...ctx.catalog, ...(ctx.taken ?? [])];
+  const id = catalogId(a.name, idCatalog, reservedIds);
   const usedPublic = new Set([
-    ...ctx.catalog.flatMap((p) => (p.role === "anbieter" ? [p.publicId] : [])),
+    ...idCatalog.flatMap((p) => (p.role === "anbieter" ? [p.publicId] : [])),
     ...(ctx.reserved?.publicIds ?? []),
   ]);
   // Orts-IDs zurückgenommener Anbieter: belegt ist nur deren Basis-ID (Orts-IDs sind intern, `offerKey` trägt die
   // Anbieter-ID; Arch-Review S4b, m6)
   const usedVenues = new Set([
-    ...ctx.catalog.flatMap((p) => (p.role === "anbieter" ? p.venues.map((v) => v.id) : [])),
+    ...idCatalog.flatMap((p) => (p.role === "anbieter" ? p.venues.map((v) => v.id) : [])),
     ...reservedIds,
   ]);
   const venueId = () => {

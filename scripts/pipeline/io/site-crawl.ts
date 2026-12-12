@@ -73,7 +73,7 @@ export function crawlFetcher(
     try {
       const res = await deps.queue(url, () => fetchBytes(url, deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}));
       cost = 1 + res.redirects;
-      const kind = kindOf(res.contentType);
+      const kind = kindOf(res.contentType, res.finalUrl);
       if (res.status >= 400 && kind !== "html") return { ok: false, url, reason: `HTTP ${res.status}`, cost };
       if (kind === "pdf" || kind === "ical") {
         const text = kind === "pdf" ? await pdfText(res.bytes) : decodeBody(res.bytes, res.contentType);

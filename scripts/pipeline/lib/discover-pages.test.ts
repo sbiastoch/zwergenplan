@@ -1,0 +1,185 @@
+import { describe, expect, it } from "vitest";
+import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
+import {
+  ASSESS_PAGE_CHARS,
+  ASSESS_TOTAL_CHARS,
+  allowedUrlsOfPages,
+  assessPagesMessage,
+  pageYield,
+  programmeOf,
+  regionLine,
+  replaceProgramme,
+  strongerModel,
+  withoutPages,
+} from "./discover-pages.ts";
+import { normalizeUrl } from "./url.ts";
+
+const find = { name: "Krabbelzwerge", url: "https://k.example.net/", warum: "Krabbelgruppe", quelle: "suche:PEKiP" };
+const page = (url: string, text: string, links: Array<{ label: string; url: string }> = []) => ({
+  url,
+  text,
+  links,
+  browser: false,
+});
+
+describe("Nachricht ans Bewerten mit allen Seiten (Plan 0050, E4.2)", () => {
+  it("jede Seite als ## SEITE, eine gemeinsame Linkliste ohne Dubletten, Region mit Gebiet", () => {
+    const m = assessPagesMessage(
+      find,
+      [
+        page("https://k.example.net/", "Start", [{ label: "Kurse", url: "https://k.example.net/kurse" }]),
+        page("https://k.example.net/kontakt", "Kernstraße 3, 90429 Nürnberg", [
+          { label: "Kurse", url: "https://k.example.net/kurse" },
+          { label: "Termine", url: "https://k.example.net/termine" },
+        ]),
+      ],
+      "nuernberg",
+    );
+    expect(m).toMatch(/^Region: Nürnberg \(Gebiet: Stadt Nürnberg\)\n/);
+    expect(m).toMatch(/## SEITE: https:\/\/k\.example\.net\/\nStart/);
+    expect(m).toMatch(/## SEITE: https:\/\/k\.example\.net\/kontakt\nKernstraße 3/);
+    expect(m.match(/Kurse -> https:\/\/k\.example\.net\/kurse/g)).toHaveLength(1);
+    expect(m).toMatch(/Termine -> https:\/\/k\.example\.net\/termine/);
+    expect(m).not.toMatch(/RÜCKMELDUNG/);
+  });
+
+  it("je Seite höchstens 15 000 Zeichen, zusammen höchstens 150 000; übrige Seiten mit Hinweis ausgelassen", () => {
+    const pages = Array.from({ length: 12 }, (_, i) => page(`https://k.example.net/s${i}`, "x".repeat(20_000)));
+    const m = assessPagesMessage(find, pages, "nuernberg");
+    const texts = [...m.matchAll(/## SEITE: \S+\n(x*)/g)].map((x) => x[1]?.length ?? 0);
+    expect(texts).toHaveLength(10);
+    expect(Math.max(...texts)).toBe(ASSESS_PAGE_CHARS);
+    expect(texts.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(ASSESS_TOTAL_CHARS);
+    expect(m).toMatch(/\[… gekürzt\]/);
+    expect(m).toMatch(/2 weitere Seiten ausgelassen/);
+  });
+
+  it("zweite Runde: Rückmeldung nennt die Seiten ohne Termine", () => {
+    const m = assessPagesMessage(find, [page("https://k.example.net/", "Start")], "nuernberg", [
+      { url: "https://k.example.net/kurse", grund: "keine Termine" },
+    ]);
+    expect(m).toMatch(
+      /## RÜCKMELDUNG\n.*\n- https:\/\/k\.example\.net\/kurse lieferte keine Termine \(keine Termine\)/,
+    );
+  });
+
+  it("erlaubt sind Fund-URL, alle Seiten und alle ihre Links", () => {
+    expect(
+      allowedUrlsOfPages(find, [
+        page("https://k.example.net/start", "", [{ label: "a", url: "https://k.example.net/a" }]),
+        page("https://k.example.net/b", "", [{ label: "c", url: "https://k.example.net/c" }]),
+      ]),
+    ).toEqual([
+      find.url,
+      "https://k.example.net/start",
+      "https://k.example.net/a",
+      "https://k.example.net/b",
+      "https://k.example.net/c",
+    ]);
+  });
+
+  it("regionLine nennt das Gebiet", () => {
+    expect(regionLine("fuerth")).toMatch(/^Region: Fürth \(Gebiet: Stadt Fürth und /);
+  });
+});
+
+describe("Stärkeres Modell bei ungültiger Antwort (E4.2)", () => {
+  it("Haiku → Sonnet → Opus, bei Opus wieder Opus; volle IDs nach Familie", () => {
+    expect(strongerModel("haiku")).toBe("sonnet");
+    expect(strongerModel("sonnet")).toBe("opus");
+    expect(strongerModel("opus")).toBe("opus");
+    expect(strongerModel("claude-haiku-4-5")).toBe("sonnet");
+    expect(strongerModel("unbekannt")).toBe("opus");
+  });
+});
+
+const entry = (programme: Anbieter["programme"]): Anbieter =>
+  ({
+    id: "krabbelzwerge",
+    publicId: "k7x",
+    role: "anbieter",
+    region: "nuernberg",
+    name: "Krabbelzwerge",
+    url: "https://k.example.net/",
+    programme,
+    availability: { shown: "unbekannt" },
+    verified: "2026-10-11",
+    venues: [{ id: "krabbelzwerge", name: "Raum", address: "Kernstraße 3, 90429 Nürnberg", geo: { lat: 1, lon: 2 } }],
+    // Cast: nur die Felder, die die Funktionen lesen
+  }) as unknown as Anbieter;
+const termine = (url: string, hint?: string) => ({
+  url,
+  kind: "html" as const,
+  use: "termine" as const,
+  ...(hint ? { hint } : {}),
+});
+
+describe("Programmseiten aus der Antwort", () => {
+  it("programmeOf: nur erlaubte URLs, sonst Hinweis", () => {
+    const r = programmeOf(
+      [termine("https://k.example.net/kurse"), termine("https://boese.example.org/x")],
+      new Set([normalizeUrl("https://k.example.net/kurse") ?? ""]),
+    );
+    expect(r.programme.map((g) => g.url)).toEqual(["https://k.example.net/kurse"]);
+    expect(r.notes).toEqual(["Programmseite nicht auf der abgerufenen Seite verlinkt: https://boese.example.org/x"]);
+  });
+
+  it("replaceProgramme (zweite Runde): neue Seiten, Name, Orte und IDs bleiben, hint wandert mit", () => {
+    const e = entry([termine("https://k.example.net/a", "Termine an X weglassen (Ort nicht im Eintrag)")]);
+    const r = replaceProgramme(e, [termine("https://k.example.net/b")], ["https://k.example.net/b"]);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.entry.id).toBe("krabbelzwerge");
+    expect(r.entry.venues).toEqual(e.venues);
+    expect(r.entry.programme).toEqual([
+      termine("https://k.example.net/b", "Termine an X weglassen (Ort nicht im Eintrag)"),
+    ]);
+    expect(
+      replaceProgramme(e, [{ ...termine("https://k.example.net/b"), use: "info" }], ["https://k.example.net/b"]),
+    ).toEqual({ ok: false, grund: "keine abrufbare Terminseite (use: termine)" });
+  });
+
+  it("withoutPages streicht nur die genannten Terminseiten", () => {
+    const e = entry([
+      termine("https://k.example.net/a"),
+      termine("https://k.example.net/b"),
+      { url: "https://k.example.net/plaetze", kind: "html", use: "verfuegbarkeit" },
+    ]);
+    expect(withoutPages(e, ["https://k.example.net/a"]).programme.map((g) => g.url)).toEqual([
+      "https://k.example.net/b",
+      "https://k.example.net/plaetze",
+    ]);
+  });
+});
+
+describe("Ertrag je Seite (E4.4)", () => {
+  const offer = (id: string, start: string, age?: { minMonths: number; maxMonths: number }): Offer =>
+    // Cast: nur die Felder, die `pageYield` liest
+    ({ id, providerId: "krabbelzwerge", sessions: [{ start }], ...(age ? { age } : {}) }) as unknown as Offer;
+
+  it("eine Seite hat Ertrag mit einem Angebot 0–3 mit künftigem Termin aus ihrer Einheit", () => {
+    const e = entry([
+      termine("https://k.example.net/a"),
+      termine("https://k.example.net/b"),
+      termine("https://k.example.net/c"),
+    ]);
+    const r = pageYield(e, {
+      offers: [
+        offer("o1", "2026-10-14T10:00:00+02:00"),
+        offer("o2", "2026-10-01T10:00:00+02:00"),
+        offer("o3", "2026-10-15T10:00:00+02:00", { minMonths: 48, maxMonths: 72 }),
+      ],
+      origins: { o1: "krabbelzwerge#00", o2: "krabbelzwerge#01", o3: "krabbelzwerge#02" },
+      unitOf: {
+        "krabbelzwerge#00": "seite:https://k.example.net/a",
+        "krabbelzwerge#01": "seite:https://k.example.net/b",
+        "krabbelzwerge#02": "seite:https://k.example.net/c",
+      },
+      now: "2026-10-11T06:00:00+02:00",
+    });
+    expect(r).toEqual({
+      mit: ["https://k.example.net/a"],
+      ohne: ["https://k.example.net/b", "https://k.example.net/c"],
+    });
+  });
+});
