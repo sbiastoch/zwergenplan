@@ -6,11 +6,10 @@
     {
      "providerId": "babykonzert-nuernberg",
      "venueId": "babykonzert-nuernberg",
-     "title": "Weihnachts-Babykonzert Klassik auf der Krabbeldecke (13.12., 11 und 13 Uhr)",
-     "summary": "Weihnachtliches Live-Klassikkonzert für Babys und ihre Eltern im Marmorsaal des Presseclubs. Der Termin um 11 Uhr ist ausverkauft, es gibt einen Zusatztermin um 13 Uhr. Babys und Kinder zahlen keinen Eintritt; Gutscheingäste reservieren vorab per Mail.",
+     "title": "Weihnachts-Babykonzert: Live-Klassik für Babys im Marmorsaal",
+     "summary": "Besinnliche und fröhliche Weihnachts-Klassik live für Babys und Kleinkinder, die Eltern hören mit. Babys und Kinder zahlen keinen Eintritt. Gutscheingäste reservieren vorher per E-Mail.",
      "topics": [
-      "konzert",
-      "musik"
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -24,26 +23,23 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "11 Uhr ausverkauft; Karten für den Zusatztermin 13 Uhr über Eventim Light prüfen"
+      "note": "Karten über Eventim Light; Verfügbarkeit auf der Ticketseite prüfen"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
         "start": "2026-12-13T11:00"
-       },
-       {
-        "start": "2026-12-13T13:00"
        }
       ]
      }
     }
    ],
-   "inputHash": "c2fff420755cc33681c4fe40c07c690aeb29d1d222fa34ddbfb27fb6dc18cf9f",
+   "inputHash": "23d74726682edf8fe4d136fdd5a3c36e8576318e8639e8f0e6602414f64316c6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-11T18:00:37+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-12T17:30:37+01:00",
+   "changedAt": "2026-12-12T17:30:37+01:00",
    "partsHash": "8abd2e55503a2b34a97db6ffb15b33b62b86a626e4b1b07e6f24d61ad1794298"
   }
  }
