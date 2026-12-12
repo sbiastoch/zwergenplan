@@ -91,7 +91,7 @@ Ein Lauf hat vier Phasen:
 - **Ab S6** gibt es zwei Monats-Crons: `30 8 1 * *` für `vgn` und `30 8 2 * *` für `vrr`, Letzterer erst mit Plan 0044.
   - Der Job `modus` (Plan 0049, E5) setzt dafür `lauf=entdecken`.
   - Ein fester Tag des Monats ist nötig, weil GitHub Tag und Wochentag mit „oder“ verknüpft.
-  - Um 08:30 UTC ist der Pflegelauf vom Mittwoch oder Donnerstag (ab 04:30, höchstens 210 Min. nach Plan 0049, E5) vorbei, und ein wartender Lauf in der Gruppe `daten` wird nicht verdrängt.
+  - Um 08:30 UTC ist der Pflegelauf vom Mittwoch oder Donnerstag (ab 04:30, höchstens 210 Min. nach Plan 0049, E5) vorbei, und ein wartender Lauf in der Gruppe `daten` wird nicht verdrängt. (Ersetzt durch Plan 0062, E1/E2.)
   - Die Wochentage aus ADR 0032, Punkt 8 entfallen (ADR 0033).
 - **Live je Netz:** Die Repo-Variable `ENTDECKEN_NETZE` (etwa `vgn`) ersetzt `ENTDECKEN_MODUS`. Sie nennt die Netze, deren Zeitplan-Läufe live sind; leer heißt alles trocken. Auf `main` gibt es vor Plan 0039 keine Netze: Dort ist `vgn` der einzige gültige Wert und meint die Regionen von `REGION_IDS` (Nürnberg, Fürth); `plan-0039` ersetzt das beim Rebase durch `NETWORK_IDS`. `workflow_dispatch` behält die Eingabe `modus`. Der Job `modus` setzt das um; ein Workflow-Test prüft es.
 
@@ -225,7 +225,7 @@ Ein Lauf hat vier Phasen:
 - **Zuordnung 1:1** (`hiddenEval`): gleiche URL vor gleicher Website (`sameSite` der Startseite, nicht auf geteilten Websites nach Plan 0049, E1) vor Ortsnähe (100 m, `similarName`). Je Anbieter zählt die beste Zuordnung; weitere Aufnahmen desselben Anbieters sind falsch.
 - **Ertrag** (Ziel 4): Für jeden wiedergefundenen Anbieter läuft im selben Lauf der Ertragsbeweis seines Handeintrags als Referenz (`runs/<datum>/discover/referenz/`). Die Termine werden 1:1 über Ort (≤ 100 m) und Beginn zugeordnet, im Fenster heute bis +8 Wochen.
 - **Kennzahlen je Stufe** in Bericht und `evals/results.md`: gefunden je Quelle, aufgelöst, nach Vorfilter, bewertet „aufnehmen“, Orte aufgelöst, Ertragsbeweis (erste/zweite Runde), wiedergefunden, Klärfälle, Dubletten, Gültigkeit des Laufs; alte und neue Fälle getrennt. Die Tabelle „Entdecken“ bekommt die Spalten; alte Zeilen erhalten „–“.
-- **Ort der Läufe:** lokal oder per `workflow_dispatch` mit Eingabe `eval: true` (nur Trockenlauf). Die `concurrency`-Gruppe kommt aus einem Ausdruck über `inputs.eval` (`daten` oder `entdecken-eval`); ein Workflow-Test prüft das. Ein Eval darf den Nachtlauf (01:30–04:30 UTC) und, sobald Plan 0049, S2 live ist, den Pflegelauf (Mi/Do ab 04:30, höchstens 210 Min.) nicht schneiden: Der Job `modus` lehnt den Start ab, wenn Start plus `timeout` in eines dieser Fenster fällt.
+- **Ort der Läufe:** lokal oder per `workflow_dispatch` mit Eingabe `eval: true` (nur Trockenlauf). Die `concurrency`-Gruppe kommt aus einem Ausdruck über `inputs.eval` (`daten` oder `entdecken-eval`); ein Workflow-Test prüft das. Ein Eval darf den Nachtlauf (01:30–04:30 UTC) und, sobald Plan 0049, S2 live ist, den Pflegelauf (Mi/Do ab 04:30, höchstens 210 Min.) nicht schneiden: Der Job `modus` lehnt den Start ab, wenn Start plus `timeout` in eines dieser Fenster fällt. **Ersetzt durch Plan 0062, E2** (Sperre nach dem Zustand des Nachtlaufs, da GitHub Zeitpläne Stunden zu spät startet).
 
 ### E7 – Modell
 
@@ -438,7 +438,7 @@ Jeder Schritt mit `pnpm verify` und `pnpm e2e:local --affected`, bei Daten mit `
   - Der Job `modus` lehnt ab:
     - `eval` im Modus live,
     - `model`/`effort` ohne `eval`,
-    - einen Start, bei dem Start plus 330 Minuten das Fenster 01:30–04:30 UTC schneidet.
+    - einen Start, bei dem Start plus 330 Minuten das Fenster 01:30–04:30 UTC schneidet. (Ersetzt durch Plan 0062, E1/E2.)
   - Der Test führt dieses Skript mit bash aus.
   - Das Fenster des Pflegelaufs kommt mit Plan 0049, S2 dazu.
 - **Arch-Review S2 (2026-10-29):** kein Blocker.

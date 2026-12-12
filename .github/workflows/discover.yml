@@ -27,8 +27,9 @@ name: Entdecken
 
 on:
   schedule:
-    # Pflege bekannter Anbieter für vgn (Plan 0049, E5, N2): mittwochs 05:10 UTC, 40 Min. nach dem Fenster des
-    # Nachtlaufs (Puffer für einen verspäteten Nachtlauf, Arch-Review S2, M1); nicht zur vollen Stunde
+    # Pflege bekannter Anbieter für vgn (Plan 0049, E5, N2): mittwochs 05:10 UTC, nach dem Cron des Nachtlaufs
+    # (01:30); nicht zur vollen Stunde. GitHub startet Zeitpläne Stunden zu spät; den Abstand zum Nachtlauf hält
+    # nicht die Uhrzeit, sondern der Job `modus` (Plan 0062). Termin auch in TERMIN_PFLEGE unten.
     - cron: "10 5 * * 3"
   workflow_dispatch:
     inputs:
@@ -85,11 +86,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  # gemeinsam mit nightly.yml (E6); ein verworfener wartender Lauf ist hinnehmbar. Ein Eval schreibt nichts und
-  # wartet nicht auf die Daten-Läufe; dass er den Nachtlauf nicht schneidet, prüft der Job `modus` (Plan 0050, E6).
-  group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
-  cancel-in-progress: false
+# Keine concurrency am Workflow (Plan 0062, E1): Die Gruppe hängt am Job `entdecken`, damit `modus` den Zustand des
+# Nachtlaufs prüft, bevor der Lauf in die Gruppe kommt. GitHub hält je Gruppe nur einen wartenden Lauf; ein neu
+# eingereihter verdrängt ihn. Am Workflow käme die Prüfung zu spät.
 
 env:
   # gepinnt wie nightly.yml; Update nur mit Eval-Lauf und llm.test.ts (R7)
@@ -108,6 +107,9 @@ jobs:
     name: Modus
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    # liest nur die Läufe von nightly.yml und discover.yml (Plan 0062, E2)
+    permissions:
+      actions: read
     outputs:
       modus: ${{ steps.m.outputs.modus }}
       lauf: ${{ steps.m.outputs.lauf }}
@@ -133,6 +135,9 @@ jobs:
           INPUT_EFFORT: ${{ inputs.effort }}
           INPUT_REGION: ${{ inputs.region }}
           REF: ${{ github.ref }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
           # Zeitbudgets in Minuten wie DISCOVER_BUDGET_MIN und PFLEGE_BUDGET_MIN (lib/cost.ts); der Job entdecken hat
           # 90 Min. mehr für Ertragsbeweis, Abschluss und Einrichtung (Test: discover-workflow.test.ts)
           BUDGET_ENTDECKEN: "240"
@@ -157,28 +162,79 @@ jobs:
             *) fehler "unbekannter Lauf: $lauf" ;;
           esac
           timeout=$((budget + 90))
-          # Ein Eval (eigene concurrency-Gruppe) und eine Pflege (Gruppe daten, sie schöbe den Nachtlauf) dürfen das
-          # Fenster des Nachtlaufs 01:30–04:30 UTC nicht schneiden, von Start bis Start + Timeout (Plan 0050, E6), dazu
-          # 20 Min. für Warteschlange und Einrichtung vor dem Job entdecken. Ein Eval auch nicht das Pflegefenster
-          # mittwochs 05:10–08:40 UTC (Plan 0049, E5: 210 Min.). In Minuten der Woche, Montag 00:00 = 0; die zweite
-          # Woche deckt den Umlauf. JETZT_UTC und WOCHENTAG_UTC (1 = Montag) nur für den Test.
-          sperre() {
-            local jetzt tag start ende f b l name
-            jetzt="${JETZT_UTC:-$(date -u +%H:%M)}"
-            tag="${WOCHENTAG_UTC:-$(date -u +%u)}"
-            start=$(((tag - 1) * 1440 + 10#${jetzt%:*} * 60 + 10#${jetzt#*:}))
-            ende=$((start + timeout + 20))
-            local fenster=()
-            for d in 0 1 2 3 4 5 6 7; do fenster+=("$((d * 1440 + 90)):180:Nachtlauf (01:30–04:30 UTC)"); done
-            if [[ "$1" == Eval ]]; then
-              for w in 0 7; do fenster+=("$(((w + 2) * 1440 + 310)):210:Pflege (Mi 05:10–08:40 UTC)"); done
-            fi
-            for f in "${fenster[@]}"; do
-              b="${f%%:*}"; f="${f#*:}"; l="${f%%:*}"; name="${f#*:}"
-              if (( start < b + l && ende > b )); then
-                fehler "$1 um $jetzt UTC schnitte $name, Job bis $timeout Min."
-              fi
+          # Sperre nach dem Zustand statt nach der Uhrzeit (Plan 0062, E2), für Zeitplan und Hand gleich. GitHub hält
+          # je Gruppe einen laufenden und einen wartenden Lauf; ein neu eingereihter verdrängt den wartenden.
+          #   Daten-Lauf (Gruppe daten): abgewiesen, wenn ein Nachtlauf wartet (D1), denn entdecken verdrängte ihn,
+          #     und wenn ein anderer Lauf von Entdecken aktiv ist (D2): Die Gruppe hält nur entdecken, ein zweiter
+          #     Lauf begänne vor dem Push des ersten auf altem Stand. Läuft der Nachtlauf, wartet entdecken hinter
+          #     ihm; kommt er später, wartet er hinter entdecken. Beides verdrängt nichts.
+          #   Eval (eigene Gruppe, läuft daneben und teilte das Kontingent, Plan 0050, E6): abgewiesen bei aktivem
+          #     Nachtlauf (V1) oder anderem aktivem Lauf von Entdecken (V2) und solange der fällige Nachtlauf (V3)
+          #     oder die fällige Pflege (V4, bis 24 Std. nach dem Termin) als Zeitplan-Lauf nicht kam.
+          # Termine wie die Crons (Test: discover-workflow.test.ts); JETZT_UTC nur für den Test.
+          TERMIN_NACHT="01:30"
+          TERMIN_PFLEGE="05:10"
+          zustand() {
+            local nacht entd jetzt heute t p w n l treffer grund zuletzt
+            nacht="$(gh api "repos/$REPO/actions/workflows/nightly.yml/runs?per_page=30")" \
+              || fehler "Zustand des Nachtlaufs nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+            entd="$(gh api "repos/$REPO/actions/workflows/discover.yml/runs?per_page=30")" \
+              || fehler "Läufe von Entdecken nicht lesbar (gh api), $1 abgewiesen; später neu starten"
+            for l in "$nacht" "$entd"; do
+              jq -e '.workflow_runs | type == "array"' >/dev/null 2>&1 <<<"$l" \
+                || fehler "Antwort von gh api ohne workflow_runs, $1 abgewiesen; später neu starten"
             done
+            jetzt="$(date -u -d "${JETZT_UTC:-now}" +%s)"
+            heute="$(date -u -d "@$jetzt" +%F)"
+            # jq-Fehler (etwa ein Feld null) weisen mit Grund ab, nicht stumm über set -e (Arch-Review m1)
+            zuletzt="$(jq -r '.workflow_runs[0] // empty | "\(.id) vom \(.created_at) (\(.status))"' <<<"$nacht")" \
+              || fehler "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
+            if [[ "$1" != Eval ]]; then
+              treffer="$(jq -r '[.workflow_runs[] | select(.status == "pending" or .status == "waiting"
+                or .status == "requested")][0] // empty | "\(.id) (\(.status))"' <<<"$nacht")" \
+                || fehler "Läufe des Nachtlaufs nicht auswertbar, $1 abgewiesen"
+              grund="$1 abgewiesen: Der Nachtlauf $treffer wartet auf die Gruppe daten, $1 würde ihn verdrängen"
+              [[ -z "$treffer" ]] || fehler "$grund (GitHub hält nur einen wartenden Lauf). Nach dem Nachtlauf neu starten."
+            else
+              treffer="$(jq -r '[.workflow_runs[] | select(.status != "completed")][0] // empty
+                | "\(.id) (\(.status))"' <<<"$nacht")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
+              [[ -z "$treffer" ]] || fehler "Eval abgewiesen: Nachtlauf $treffer ist aktiv; beide teilten das Kontingent."
+            fi
+            # D2 und V2: höchstens ein Lauf von Entdecken zugleich, außer dem eigenen
+            treffer="$(jq -r --argjson self "$RUN_ID" '[.workflow_runs[] | select(.status != "completed"
+              and .id != $self)][0] // empty | "\(.id) (\(.status))"' <<<"$entd")" \
+              || fehler "Läufe von Entdecken nicht auswertbar, $1 abgewiesen"
+            grund="$1 abgewiesen: Lauf $treffer von Entdecken (Pflege, Entdecken oder Eval) ist aktiv"
+            [[ -z "$treffer" ]] || fehler "$grund; nach seinem Ende neu starten."
+            if [[ "$1" != Eval ]]; then
+              echo "Zustand: kein wartender Nachtlauf; zuletzt ${zuletzt:-keiner}" >> "$GITHUB_STEP_SUMMARY"
+              return
+            fi
+            # Zeitplan-Läufe eines Workflows seit dem Termin $2 (Epoch-Sekunden)
+            seit() { jq --argjson t "$2" '[.workflow_runs[] | select(.event == "schedule"
+              and (.created_at | fromdateiso8601) >= $t)] | length' <<<"$1"; }
+            t="$(date -u -d "$heute $TERMIN_NACHT" +%s)"
+            (( t <= jetzt )) || t=$((t - 86400))
+            grund="Eval abgewiesen: Der Nachtlauf zum Termin $(date -u -d "@$t" '+%F %H:%M') UTC kam noch nicht"
+            grund+=" (GitHub startet Zeitpläne Stunden zu spät) und liefe neben dem Eval. Nach dem Nachtlauf neu starten."
+            n="$(seit "$nacht" "$t")" || fehler "Läufe des Nachtlaufs nicht auswertbar, Eval abgewiesen"
+            [[ "$n" != 0 ]] || fehler "$grund"
+            # letzter Mittwoch (Tag 3) zum Termin der Pflege
+            w="$(date -u -d "@$jetzt" +%u)"
+            p=$(( $(date -u -d "$heute $TERMIN_PFLEGE" +%s) - (w + 4) % 7 * 86400 ))
+            (( p <= jetzt )) || p=$((p - 7 * 86400))
+            n="$(seit "$entd" "$p")" || fehler "Läufe von Entdecken nicht auswertbar, Eval abgewiesen"
+            if (( jetzt - p < 86400 )) && [[ "$n" == 0 ]]; then
+              grund="Eval abgewiesen: Die Pflege zum Termin $(date -u -d "@$p" '+%F %H:%M') UTC kam noch nicht"
+              fehler "$grund und liefe neben dem Eval. Nach der Pflege neu starten."
+            fi
+            echo "Zustand: kein aktiver Lauf; Nachtlauf zuletzt $zuletzt" >> "$GITHUB_STEP_SUMMARY"
+            # keine Sperre (Plan 0062, R1): reicht das Eval über den nächsten Termin, nur warnen
+            if (( jetzt + (timeout + 20) * 60 > t + 86400 )); then
+              grund="Eval läuft womöglich über den nächsten Nachtlauf ($(date -u -d "@$((t + 86400))" '+%F %H:%M') UTC)"
+              echo "::warning::$grund; kommt er pünktlich, teilen beide das Kontingent"
+              echo "Warnung: $grund" >> "$GITHUB_STEP_SUMMARY"
+            fi
           }
           [[ "$INPUT_MEIDEN" != true || -n "$INPUT_STICHPROBE" ]] || fehler "meiden nur mit stichprobe"
           if [[ "$lauf" == pflege ]]; then
@@ -197,16 +253,18 @@ jobs:
             [[ -z "$INPUT_ONLY" || "$INPUT_ONLY" =~ $re_only ]] || fehler "only: Komma-Liste von Anbieter-IDs erwartet"
             re_seed='^[0-9]+$'
             [[ -z "$INPUT_STICHPROBE" || "$INPUT_STICHPROBE" =~ $re_seed ]] || fehler "stichprobe: Ziffern erwartet"
-            sperre Pflege
+            zustand Pflege
           else
             [[ -z "$INPUT_ONLY$INPUT_STICHPROBE" ]] || fehler "only und stichprobe nur mit lauf=pflege"
             if [[ "$INPUT_EVAL" == true ]]; then
               [[ "$modus" == trocken ]] || fehler "eval nur im Modus trocken"
               # vor der Einrichtung ablehnen statt erst in der CLI (Arch-Review S2, m5)
               [[ -z "$INPUT_REGION" ]] || fehler "eval läuft immer für Nürnberg und Fürth, ohne region"
-              sperre Eval
+              zustand Eval
             elif [[ -n "$INPUT_MODEL$INPUT_EFFORT" ]]; then
               fehler "model und effort nur mit eval"
+            else
+              zustand Entdecken
             fi
           fi
           { echo "modus=$modus"; echo "lauf=$lauf"; echo "timeout=$timeout"; } >> "$GITHUB_OUTPUT"
@@ -218,6 +276,14 @@ jobs:
     name: ${{ needs.modus.outputs.lauf == 'pflege' && 'Pflege' || 'Entdecken' }} (${{ needs.modus.outputs.modus }})
     needs: modus
     runs-on: ubuntu-latest
+    # gemeinsam mit nightly.yml (Plan 0032, E6), am Job statt am Workflow (Plan 0062, E1); ein verdrängter wartender
+    # Job ist hinnehmbar (ampel wird rot). Ein Eval schreibt nichts und hat eine eigene Gruppe. Dass nie zwei Läufe
+    # von Entdecken zugleich laufen und keiner einen wartenden Nachtlauf verdrängt, prüft `modus`.
+    # veroeffentlichen bleibt ohne Gruppe: beim Ende von entdecken eingereiht, verdrängte es einen wartenden
+    # Nachtlauf; neben dem Nachtlauf schadet es nicht (pull --rebase, kosten.csv mit merge=union).
+    concurrency:
+      group: ${{ inputs.eval && 'entdecken-eval' || 'daten' }}
+      cancel-in-progress: false
     # Zeitbudget plus 90 Min. für Ertragsbeweis, Abschluss und Einrichtung: 330 fürs Entdecken (GitHub erlaubt 6 h,
     # Plan 0050, E8), 210 für die Pflege (Plan 0049, E5)
     timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}

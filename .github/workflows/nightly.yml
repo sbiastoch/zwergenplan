@@ -53,7 +53,9 @@ permissions:
   contents: read
 
 concurrency:
-  # gemeinsam mit discover.yml (Stufe 4); ein verworfener wartender Lauf ist hinnehmbar (E6)
+  # gemeinsam mit dem Job `entdecken` von discover.yml (Stufe 4; dort am Job, Plan 0062, E1); ein verworfener
+  # wartender Lauf ist hinnehmbar (E6). Dass kein Lauf von Entdecken einen wartenden Nachtlauf verdrängt, prüft
+  # dort der Job `modus`.
   group: daten
   cancel-in-progress: false
 

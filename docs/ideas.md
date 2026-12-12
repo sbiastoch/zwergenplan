@@ -30,6 +30,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **React Compiler**, sobald es Komponenten mit spürbaren Re-Render-Kosten gibt.
 - **Wächter: Anbieter verliert über Nacht ≥ 50 % seiner Angebote** → Hinweis im Bericht (Plan 0061, Nicht-Ziel): Wolf Pack Yoga, vhs Fürth und die Familienbox verloren nächteweise Angebote. Die Ruhe (ADR 0044) hält ihre IDs, die Ursache liegt in Abruf und Extraktion.
 - **Ruhende Angebote in der App zeigen** (Plan 0061, Nicht-Ziel): „pausiert“ statt „gibt es nicht mehr“ für Merklisten-Einträge, deren ID in `data/ruhend.json` steht.
+- **E2E-Shards von chromium neu verteilen** (Plan 0062, Arch-Review m4): chromium 2/4 ist in allen 6 gemessenen Läufen der langsamste Shard (15,7–20 Min., die anderen 12–16,5). Das deutet auf eine schiefe Aufteilung hin. Außerdem ist zu klären, warum die Suite seit 2026-10 von rund 9 auf 13–19 Min. je Shard gewachsen ist. Das Zeitlimit von 40 Min. verdeckt beides.
 - **Architektur-Review in CI** über `anthropics/claude-code-action`. Braucht einen API-Key und kostet pro Lauf.
 - **Erinnerung „Anmeldung öffnet“** als eigener ICS-Termin.
 - **Einstieg in laufende Kurse**: Seit Plan 0053 (E1) fehlen Kurse mit Anmeldung ab ihrem ersten Termin in „Entdecken“. Ob ein Quereinstieg möglich ist, wissen die Daten nicht – dafür bräuchte das Schema ein Feld.

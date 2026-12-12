@@ -922,8 +922,8 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
     - `only`, das nicht auf `^[a-z0-9-]+(,[a-z0-9-]+)*$` passt;
     - `stichprobe`, das keine Ziffernfolge ist;
     - ein unbekannter `lauf`;
-    - **eine Pflege, deren Job das Fenster des Nachtlaufs schneiden könnte** (Review, Minor 7): Sie teilt mit ihm die concurrency-Gruppe `daten`, ein langer Pflegelauf am Abend schöbe den Nachtlauf. Geprüft wird wie beim Eval, von Start bis Start + `timeout` + 20 Minuten gegen 01:30–04:30 UTC. Erlaubt sind also Starts von 04:30 bis 21:40 UTC; der spätere Cron um 04:30 liegt darin.
-  - Die Eval-Sperre rechnet mit dem `timeout` von `entdecken` (330). Das Pflegefenster am Mittwoch kommt erst mit dem Cron (S2, Teil C), dort wie beim Nachtlauf mit 20 Minuten Vorlauf (Review, Minor 8).
+    - **eine Pflege, deren Job das Fenster des Nachtlaufs schneiden könnte** (Review, Minor 7): Sie teilt mit ihm die concurrency-Gruppe `daten`, ein langer Pflegelauf am Abend schöbe den Nachtlauf. Geprüft wird wie beim Eval, von Start bis Start + `timeout` + 20 Minuten gegen 01:30–04:30 UTC. Erlaubt sind also Starts von 04:30 bis 21:40 UTC; der spätere Cron um 04:30 liegt darin. **Ersetzt durch Plan 0062, E2** (Sperre nach dem Zustand des Nachtlaufs, da GitHub Zeitpläne Stunden zu spät startet).
+  - Die Eval-Sperre rechnet mit dem `timeout` von `entdecken` (330). Das Pflegefenster am Mittwoch kommt erst mit dem Cron (S2, Teil C), dort wie beim Nachtlauf mit 20 Minuten Vorlauf (Review, Minor 8). (Ersetzt durch Plan 0062, E2.)
 - **Job `entdecken`:**
   - `name` nach `lauf`;
   - `timeout-minutes: ${{ fromJSON(needs.modus.outputs.timeout) }}`;
@@ -940,10 +940,10 @@ Die Liste „würde anhängen“ der Läufe ist noch nicht von Hand geprüft (Zi
   - gibt `ampel` aus, über die neue reine Funktion `pflegeAmpel(abort)` in `lib/pflege.ts`: `rot` bei jedem vorzeitigen Ende (Abbruch, Limit, Zeitbudget, Bremse), sonst `gruen`. Das ist wie beim Entdecken; der Bericht nennt den Grund.
   - `runPflege` schreibt zusätzlich `lauf.json` mit `{datum, modell, dauerMin, abort?, kosten: {aufrufe, usd}, anbieter: [ReportRow mit seiten: {url, finalUrl?, tiefe, start, ok, kosten, kandidat, grund}[]]}`. `grund` sagt, warum eine Seite Kandidat ist oder nicht: Fehler des Abrufs, „Kontaktseite“, „nie Kandidat“, „abgelehnt oder in Ruhe“, der Grund aus `pageSignals` (etwa „kein Terminsignal“, „… ohne Kleinkindbezug“) oder „Grenze 5 Kandidaten“ (`MAX_CANDIDATES`). Das liefert die neue reine Funktion `classifyPages(crawl, scope, today, skip)` in `lib/site-crawl.ts`, auf der `candidatesOf` aufsetzt. Diese Rohdaten zur Erkundung braucht Schritt C, und sie belegen Ziel 4.
 - `DISCOVER_BUDGET_MIN` zieht von `io/discover.ts` nach `lib/cost.ts` zu `PFLEGE_BUDGET_MIN`, damit der Workflow-Test beide rein importiert.
-- **Tests** in `scripts/lib/discover-workflow.test.ts`; das Hilfsskript `runModus` setzt standardmäßig `WOCHENTAG_UTC=1`, damit die Tests mittwochs nicht kippen:
+- **Tests** in `scripts/lib/discover-workflow.test.ts`; das Hilfsskript `runModus` setzt standardmäßig `WOCHENTAG_UTC=1`, damit die Tests mittwochs nicht kippen: (Ersetzt durch Plan 0062, E1/E2.)
   - Eingaben `lauf` (Auswahl, Standard `entdecken`), `only`, `stichprobe` (Standard leer); höchstens 25 Eingaben;
   - `timeout=330` für `entdecken` und `timeout=210` für `pflege` in der Ausgabe von `modus`; `BUDGET_*` gleich `DISCOVER_BUDGET_MIN` bzw. `PFLEGE_BUDGET_MIN`; `timeout-minutes` des Jobs ist der `fromJSON`-Ausdruck; kein `timeout` über 330;
-  - jede Ablehnung oben einzeln; Pflege um 21:40 erlaubt, um 21:41 und 02:00 abgelehnt, um 04:30 erlaubt;
+  - jede Ablehnung oben einzeln; Pflege um 21:40 erlaubt, um 21:41 und 02:00 abgelehnt, um 04:30 erlaubt; (Ersetzt durch Plan 0062, E2.)
   - die bisherigen Fälle der Eval-Sperre unverändert;
   - Schritt „Pflege“: `LLM_MODEL_EXTRACT`, `LLM_MODEL_FALLBACK` und `LLM_EFFORT_EXTRACT` gleich der Workflow-Umgebung von `nightly.yml` (beide Dateien geparst); „Entdecken“ setzt sie nicht selbst;
   - „Pflege“ ruft `--dry-run --netz vgn` auf und gibt `--only`/`--katalog` nur weiter, wenn gesetzt, nie `--abruf`;
@@ -1053,10 +1053,10 @@ Gebaut ohne die Messungen (Schritte D, F) und ohne N4. Was E3, E5 und die Tests 
   - `budget-verworfen.json` hat die Form `{ergebnis, grund, seiten: [{anbieter, url}]}`.
   - Ausgabe: `budget=gruen|rot`. Bericht ins Job-Summary, Exit 0 auch bei Rot; Exit 1 nur bei falschen Argumenten oder Programmfehlern.
 - **Workflow:**
-  - `on.schedule` mit `10 5 * * 3` (Mittwoch, `vgn`; 40 Minuten Puffer nach dem Fenster des Nachtlaufs und nicht zur vollen Stunde). Der Zweig für den Zeitplan ordnet den Cron einem Lauf zu (`pflege`); ein unbekannter Cron ist ein Fehler. Der Modus kommt aus `PFLEGE_MODUS`, leer heißt `trocken`; `live` gibt es wie bisher nur auf `main`.
+  - `on.schedule` mit `10 5 * * 3` (Mittwoch, `vgn`; 40 Minuten Puffer nach dem Fenster des Nachtlaufs und nicht zur vollen Stunde). Der Zweig für den Zeitplan ordnet den Cron einem Lauf zu (`pflege`); ein unbekannter Cron ist ein Fehler. Der Modus kommt aus `PFLEGE_MODUS`, leer heißt `trocken`; `live` gibt es wie bisher nur auf `main`. (Ersetzt durch Plan 0062, E1/E2.)
   - `ENTDECKEN_MODUS` entfällt (**Abweichung** von E5). Ohne Cron für das Entdecken las es keiner, und Plan 0050, S6 ersetzt es durch `ENTDECKEN_NETZE`.
   - `pflege` mit `live` ist erlaubt, `stichprobe` mit `live` nicht.
-  - **Eval-Sperre** in Minuten der Woche (`WOCHENTAG_UTC` nur für den Test): Nachtlauf täglich 01:30–04:30, dazu für das Eval das Pflegefenster Mittwoch 05:10 bis 08:40 (210 Min.), jeweils mit 20 Minuten Vorlauf. Ein Eval startet mittwochs also erst ab 08:40.
+  - **Eval-Sperre** in Minuten der Woche (`WOCHENTAG_UTC` nur für den Test): Nachtlauf täglich 01:30–04:30, dazu für das Eval das Pflegefenster Mittwoch 05:10 bis 08:40 (210 Min.), jeweils mit 20 Minuten Vorlauf. Ein Eval startet mittwochs also erst ab 08:40. **Ersetzt durch Plan 0062, E2** (Sperre nach dem Zustand des Nachtlaufs, da GitHub Zeitpläne Stunden zu spät startet).
   - Schritt „Pflege“: `--dry-run` nur im Modus `trocken`; Identität von git und `LEFTHOOK: "0"` wie beim Entdecken; Ausgabe `seiten` (Seiten für das Budget, in beiden Modi).
   - Schritt **„Budget (katalog-budget)“** mit `timeout-minutes: 30`: bei `pflege` ohne `stichprobe` und `seiten` ≥ 1, in beiden Modi, trocken mit `--nur-messen`; vor „Commits sichern (live)“. Der Job `entdecken` gibt `budget` aus, `ampel` wird bei `budget=rot` rot, auch im Trockenlauf.
   - **Stand des Laufs** (live, direkt nach dem Checkout): Ein wartender Lauf hat den Stand beim Auslösen. Ist `origin/main` seither nur in `data/` weiter, arbeitet der Lauf darauf; neuer Code bricht ab, bevor das Modell läuft. Die Ausgabe `basis` nehmen Bundle, Budget und `veroeffentlichen`. Dort muss sie eine Commit-ID auf main sein, die sich vom Auslösen nur in `data/` unterscheidet; die erlaubten Pfade des Bundles hängen vom Lauf ab (Pflege ohne `data/raw`). `discover-publish <dir> <lauf>` prüft G2 noch einmal über alle Commits gegen die gemeinsame Basis mit main (Pflege: nur Anhänge, keine neuen Einträge).
@@ -1639,8 +1639,8 @@ Unabhängiger Review von Nachtrag 3 und ADR 0033, Nachtrag 2. Kein Blocker. Alle
 - 4 `pflege-ziel1` nimmt das Datum aus `stichprobe.json`.
 - 5 `CrawlLimits` wird nicht exportiert (knip).
 - 6 Die Eingabe `katalog` entfällt, ebenso der Notfall-Absatz zur Zahl der Eingaben (GitHub erlaubt seit 2025-12-04 bis zu 25).
-- 7 Eine Pflege, die das Fenster des Nachtlaufs schneiden könnte, lehnt `modus` ab (gleiche concurrency-Gruppe).
-- 8 Das Pflegefenster der Eval-Sperre kommt erst mit dem Cron (S2, Teil C), mit 20 Minuten Vorlauf.
+- 7 Eine Pflege, die das Fenster des Nachtlaufs schneiden könnte, lehnt `modus` ab (gleiche concurrency-Gruppe). (Ersetzt durch Plan 0062, E2.)
+- 8 Das Pflegefenster der Eval-Sperre kommt erst mit dem Cron (S2, Teil C), mit 20 Minuten Vorlauf. (Ersetzt durch Plan 0062, E2.)
 - 9 S2, Teile A bis C sind definiert, N1 ist von Plan 0048, N1 abgegrenzt, Schritt G zeitlich eingeordnet.
 - 10 Schritt F teilt auch nach einer Bremse.
 - 11 ADR 0033, Punkt 4 verweist auf Nachtrag 2; dort ist `use: info` genannt (ruft der Nachtlauf nicht ab, bleibt aber freie Startseite, weil der Katalogeintrag ihre Zahl begrenzt). „Kosten“ und „Risiken“ nennen 30.

@@ -94,9 +94,10 @@ jobs:
     needs: scope
     if: needs.scope.outputs.full == 'true' && (github.ref == 'refs/heads/main' || needs.scope.outputs.e2e == 'full' || needs.scope.outputs.devices == 'true')
     runs-on: ubuntu-latest
-    # Schutz gegen Hänger, kein Qualitäts-Gate: doppelter längster Job (6,2 Min.), aufgerundet (Plan 0013, E5),
-    # plus Puffer für Wiederholungen der Browser-Installation (.github/install-browsers.sh).
-    timeout-minutes: 20
+    # Schutz gegen Hänger, kein Qualitäts-Gate: doppelter längster Job, aufgerundet (Plan 0013, E5). Stand 2026-12-12
+    # (Plan 0062, E3): 35 grüne Shards aus 6 Läufen auf main 11,9–19,3 Min., längster chromium 2/4 mit 19,3; im Lauf
+    # 48316206201 riss chromium 2/4 das alte Limit von 20 Min. 2 × 19,3 = 38,6, also 40.
+    timeout-minutes: 40
     strategy:
       fail-fast: false # alle Fehler eines Laufs auf einmal sehen; gates sperrt den Deploy trotzdem
       matrix:

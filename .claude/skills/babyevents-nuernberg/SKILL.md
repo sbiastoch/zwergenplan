@@ -123,11 +123,12 @@ legt `evals/cases/<id>-<heute>/` aus einem frischen Abruf an. `expected.json` is
 **Pflege bekannter Anbieter von Hand** (Plan 0049): Der Zeitplan läuft mittwochs; ein Lauf von Hand geht so. Im Modus `trocken` berichtet er nur, was angehängt würde, und ändert nichts an `data/`. `live` nur auf `main`, mit Anhängen wie im Zeitplan.
 
 ```
-gh workflow run discover.yml -f lauf=pflege -f modus=trocken [-f only=a,b]    # 04:30–21:40 UTC, sonst abgelehnt
+gh workflow run discover.yml -f lauf=pflege -f modus=trocken [-f only=a,b]    # abgelehnt, solange ein Nachtlauf wartet oder Entdecken läuft
 gh workflow run discover.yml -f lauf=pflege -f modus=trocken -f stichprobe=49 # misst Ziel 1, Ergebnis in ziel1.md
 gh workflow run discover.yml -f lauf=pflege -f modus=live [-f only=a,b]       # nur auf main
 ```
 
+- **Sperre** (Plan 0062): GitHub startet Zeitpläne derzeit Stunden zu spät, deshalb zählt der Zustand und nicht die Uhrzeit. Pflege und Entdecken (Gruppe `daten`, von Hand wie im Zeitplan) lehnt der Job `modus` ab, solange ein Nachtlauf auf die Gruppe wartet; ein neuer Lauf verdrängte ihn sonst, denn GitHub hält je Gruppe nur einen wartenden. Ebenso, solange ein anderer Lauf von Entdecken (auch ein Eval) aktiv ist. Läuft der Nachtlauf, wartet der Lauf hinter ihm; kommt er später, wartet er hinter dem Lauf. Abgelehnt heißt: rot mit Grund im Log, nach dem Nachtlauf neu starten.
 - Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json` und `lauf.json`, live dazu `angehaengt.json` und bei rotem Budget `budget-verworfen.json`, trocken `wuerde-anhaengen.json`. Das Budget misst auch im Trockenlauf (nur gemessen, nichts verworfen). Bei jedem vorzeitigen Ende, bei G1 rot an einem Anbieter und bei rotem Budget ist die Ampel rot. Bricht ein live-Lauf mit „main hat seit dem Auslösen neuen Code“ ab, hat er nichts getan: neu starten.
 - Live schalten bzw. zurück: `gh variable set PFLEGE_MODUS --body live` bzw. `--body trocken` (Repo-Variable; leer heißt `trocken`).
 - `stichprobe` zieht mit dem Seed 10 Anbieter, entfernt je eine Seite aus einer Kopie des Katalogs und prüft, ob die Pflege sie wiederfindet (`pnpm pipeline pflege-stichprobe`, `pflege-ziel1`). Die Zeile für `evals/results.md` steht in `ziel1.md`.
@@ -136,9 +137,10 @@ gh workflow run discover.yml -f lauf=pflege -f modus=live [-f only=a,b]       # 
 
 ```
 pnpm pipeline discover --dry-run --eval [--run-dir …] [--model sonnet --effort high]
-gh workflow run discover.yml -f eval=true [-f model=sonnet -f effort=high]    # in Actions, nie im Fenster 01:30–04:30 UTC, mittwochs nicht 05:10–08:40
+gh workflow run discover.yml -f eval=true [-f model=sonnet -f effort=high]    # in Actions, erst nach dem Nachtlauf des Tages
 ```
 
+- **Sperre** (Plan 0062): Ein Eval teilt mit den anderen Läufen das Kontingent. `modus` lehnt es ab, solange ein Nachtlauf oder ein anderer Lauf von Entdecken aktiv ist, der Nachtlauf zum Termin 01:30 UTC des Tages noch nicht kam (vor 01:30 der von gestern) oder mittwochs ab 05:10 UTC die Pflege noch nicht kam (bis 24 Std. danach). Ein Nachtlauf von Hand zählt dafür nicht. Startet GitHub wieder pünktlich, das Eval spätestens 19:40 UTC starten (5,5 Std. bis zum nächsten Nachtlauf); das prüft `modus` nicht mehr.
 - Läuft immer für Nürnberg und Fürth zusammen (kein `--region`), ohne zurückgestellte, Klärfälle und G3, je Lauf in einem eigenen Verzeichnis `runs/<heute>/discover[-2, -3 …]`. Modell: Opus high für Suche, Bewerten und Ertragsbeweis, soweit `LLM_*` oder `--model`/`--effort` nichts anderes setzen.
 - Der Bericht `report.md` zeigt die Kennzahlen je Stufe (alt/neu getrennt), gefunden je Quelle, je Anbieter Ausgang, Stufe und Ertrag gegen den Ertragsbeweis seines Handeintrags (Ziel 4), ob der Lauf gültig ist (keine Bremse, kein Zeitbudget, kein Abbruch) und fertig die Zeile für `evals/results.md`.
 - **Urteile:** Aufnahmen ohne Gegenstück in der Stichprobe („Zusätzlich aufgenommen“, Urteil offen) beurteilt ein Mensch einmal je URL in `evals/discover-urteile.json` (`passend`, `falsch` oder `dublette`, mit `datum`); spätere Läufe übernehmen das Urteil. Eine zweite Aufnahme desselben Anbieters zählt immer als falsch.

@@ -24,13 +24,14 @@ interface Workflow {
   };
   permissions?: Record<string, string>;
   env: Record<string, string>;
-  concurrency: { group: string };
+  concurrency?: { group: string };
   jobs: Record<
     string,
     {
       name?: string;
       "timeout-minutes": unknown;
       if?: string;
+      concurrency?: { group: string; "cancel-in-progress": boolean };
       permissions?: Record<string, string>;
       outputs?: Record<string, string>;
       steps: Step[];
@@ -48,15 +49,47 @@ const modus = workflow.jobs["modus"]?.steps[0];
 const tmp = mkdtempSync(join(tmpdir(), "zp-discover-wf-"));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
+/** Lauf einer Liste von `gh api …/runs` (Plan 0062): nur die Felder, die `modus` liest */
+interface Run {
+  id: number;
+  event: string;
+  status: string;
+  created_at: string;
+}
+const runs = (...list: Run[]) => JSON.stringify({ total_count: list.length, workflow_runs: list });
+/** Standardlage: Montag 2026-12-14 12:00 UTC, der Nachtlauf von heute fertig, von Entdecken nur der eigene Lauf */
+const JETZT = "2026-12-14T12:00:00Z";
+const SELF = 4711;
+const nachtFertig: Run = { id: 900, event: "schedule", status: "completed", created_at: "2026-12-14T08:00:00Z" };
+const eigenerLauf: Run = { id: SELF, event: "workflow_dispatch", status: "in_progress", created_at: JETZT };
+
+/** `gh` im PATH von runModus: gibt je Workflow die Liste aus FAKE_NIGHTLY bzw. FAKE_DISCOVER aus */
+const ghBin = join(tmp, "gh-bin");
+mkdirSync(ghBin, { recursive: true });
+writeFileSync(
+  join(ghBin, "gh"),
+  `#!/bin/sh
+[ -n "$FAKE_GH_FAIL" ] && { echo "HTTP 502" >&2; exit 1; }
+case "$*" in
+  *"repos/$REPO/actions/workflows/nightly.yml/runs"*) printf '%s' "$FAKE_NIGHTLY" ;;
+  *"repos/$REPO/actions/workflows/discover.yml/runs"*) printf '%s' "$FAKE_DISCOVER" ;;
+  *) echo "unerwartet: $*" >&2; exit 2 ;;
+esac
+`,
+);
+chmodSync(join(ghBin, "gh"), 0o755);
+
 /** Skript des Jobs `modus` mit bash, wie in Actions; Exit-Code, Ausgabe und Fehlermeldung */
 const runModus = (env: Record<string, string>) => {
   const out = join(tmp, "out");
+  const summary = join(tmp, "summary-modus");
   writeFileSync(out, "");
+  writeFileSync(summary, "");
   const r = spawnSync("bash", ["-e", "-c", modus?.run ?? "exit 99"], {
     env: {
-      PATH: process.env["PATH"] ?? "",
+      PATH: `${ghBin}:${process.env["PATH"] ?? ""}`,
       GITHUB_OUTPUT: out,
-      GITHUB_STEP_SUMMARY: join(tmp, "summary"),
+      GITHUB_STEP_SUMMARY: summary,
       EVENT: "workflow_dispatch",
       INPUT_MODUS: "trocken",
       INPUT_LAUF: "entdecken",
@@ -77,14 +110,24 @@ const runModus = (env: Record<string, string>) => {
       INPUT_MAX_CALLS: String(workflow.on.workflow_dispatch.inputs["max_calls"]?.default ?? ""),
       INPUT_MAX_TOKENS: String(workflow.on.workflow_dispatch.inputs["max_tokens"]?.default ?? ""),
       INPUT_MAX_NEW: String(workflow.on.workflow_dispatch.inputs["max_new"]?.default ?? ""),
-      // Montagmittag: Die Tests kippen nicht mit Uhrzeit und Wochentag des Testlaufs
-      JETZT_UTC: "12:00",
-      WOCHENTAG_UTC: "1",
+      REPO: "beispiel/zwergenplan",
+      RUN_ID: String(SELF),
+      GH_TOKEN: "unbenutzt",
+      // feste Zeit und Lage: Die Tests kippen nicht mit Uhrzeit und Wochentag des Testlaufs
+      JETZT_UTC: JETZT,
+      FAKE_NIGHTLY: runs(nachtFertig),
+      FAKE_DISCOVER: runs(eigenerLauf),
       ...env,
     },
     encoding: "utf8",
   });
-  return { status: r.status, stdout: r.stdout, output: readFileSync(out, "utf8") };
+  return {
+    status: r.status,
+    stdout: r.stdout,
+    stderr: r.stderr,
+    output: readFileSync(out, "utf8"),
+    summary: readFileSync(summary, "utf8"),
+  };
 };
 const outputOf = (env: Record<string, string>, name: string) =>
   runModus(env)
@@ -194,31 +237,18 @@ describe("discover.yml (Plan 0050, S1)", () => {
 describe("discover.yml: Eval per workflow_dispatch (Plan 0050, S2)", () => {
   const inputs = workflow.on.workflow_dispatch.inputs;
 
-  it("Eingaben eval, model, effort; concurrency-Gruppe aus inputs.eval", () => {
+  it("Eingaben eval, model, effort", () => {
     expect(inputs["eval"]?.default).toBe(false);
     expect(inputs["model"]?.default).toBe("");
     expect(inputs["effort"]?.default).toBe("");
-    expect(workflow.concurrency.group).toBe("${{ inputs.eval && 'entdecken-eval' || 'daten' }}");
   });
 
-  it("Start, dessen Job das Fenster 01:30–04:30 UTC schneiden könnte, wird abgelehnt", () => {
-    const at = (jetzt: string) => runModus({ INPUT_EVAL: "true", JETZT_UTC: jetzt }).status;
-    expect(at("05:00")).toBe(0);
-    // 19:40 + 20 Min. Einrichtung + 330 Min. = 01:30: endet genau am Fenster
-    expect(at("19:40")).toBe(0);
-    expect(at("19:41")).toBe(1);
-    expect(at("02:00")).toBe(1);
-    expect(at("04:29")).toBe(1);
-    expect(at("04:30")).toBe(0);
-    expect(runModus({ INPUT_EVAL: "true", JETZT_UTC: "05:00" }).output).toContain("modus=trocken");
-  });
-
-  it("eval nur trocken, model und effort nur mit eval; ohne eval keine Zeitprüfung", () => {
-    expect(runModus({ INPUT_EVAL: "true", INPUT_MODUS: "live", JETZT_UTC: "12:00" }).status).toBe(1);
+  it("eval nur trocken, model und effort nur mit eval", () => {
+    expect(runModus({ INPUT_EVAL: "true", INPUT_MODUS: "live" }).status).toBe(1);
     expect(runModus({ INPUT_MODEL: "sonnet" }).status).toBe(1);
-    expect(runModus({ INPUT_EVAL: "true", INPUT_REGION: "fuerth", JETZT_UTC: "12:00" }).status).toBe(1);
-    expect(runModus({ INPUT_EVAL: "true", INPUT_EFFORT: "xhigh", JETZT_UTC: "12:00" }).status).toBe(0);
-    expect(runModus({ JETZT_UTC: "02:00" }).status).toBe(0);
+    expect(runModus({ INPUT_EVAL: "true", INPUT_REGION: "fuerth" }).status).toBe(1);
+    expect(runModus({ INPUT_EVAL: "true", INPUT_EFFORT: "xhigh" }).status).toBe(0);
+    expect(runModus({ INPUT_EVAL: "true" }).output).toContain("modus=trocken");
   });
 
   it("Lauf gibt --eval, --model und --effort nur bei gesetzter Eingabe weiter", () => {
@@ -232,7 +262,6 @@ describe("discover.yml: Eval per workflow_dispatch (Plan 0050, S2)", () => {
 describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () => {
   const inputs = workflow.on.workflow_dispatch.inputs;
   const pflege = steps.find((s) => s.name === "Pflege");
-  const pflegeAt = (jetzt: string) => runModus({ INPUT_LAUF: "pflege", JETZT_UTC: jetzt }).status;
 
   it("Eingaben lauf, only, stichprobe; höchstens 25 Eingaben (GitHub seit 2025-12-04)", () => {
     expect(inputs["lauf"]).toMatchObject({ type: "choice", options: ["entdecken", "pflege"], default: "entdecken" });
@@ -282,14 +311,6 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(runModus({ INPUT_LAUF: "pflege", INPUT_STICHPROBE: "1", INPUT_MODUS: "live" }).stdout).toContain(
       "::error::",
     );
-  });
-
-  it("Pflege schneidet das Fenster des Nachtlaufs nicht: Start + 210 + 20 Min. (Review, Minor 7)", () => {
-    expect(pflegeAt("21:40")).toBe(0);
-    expect(pflegeAt("21:41")).toBe(1);
-    expect(pflegeAt("02:00")).toBe(1);
-    expect(pflegeAt("04:29")).toBe(1);
-    expect(pflegeAt("04:30")).toBe(0);
   });
 
   it("Job entdecken: Name, Ausgaben und Schritte nach lauf", () => {
@@ -380,10 +401,11 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
     expect(step?.run).not.toContain("Entdecken ${LAUF}");
   });
 
-  it("Rechte: nur veroeffentlichen schreibt, alle anderen erben contents: read", () => {
+  it("Rechte: nur veroeffentlichen schreibt, modus liest Läufe (Plan 0062), alle anderen erben contents: read", () => {
     expect(workflow.permissions).toEqual({ contents: "read" });
     for (const [id, job] of Object.entries(workflow.jobs)) {
       if (id === "veroeffentlichen") expect(job.permissions?.["contents"]).toBe("write");
+      else if (id === "modus") expect(job.permissions).toEqual({ actions: "read" });
       else expect(job.permissions).toBeUndefined();
     }
   });
@@ -398,8 +420,8 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
   });
 });
 
-describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, S2, Teil C)", () => {
-  const weekly = { EVENT: "schedule", SCHEDULE: "10 5 * * 3", JETZT_UTC: "05:10", WOCHENTAG_UTC: "3" };
+describe("discover.yml: Zeitplan und Budget der Pflege (Plan 0049, S2, Teil C)", () => {
+  const weekly = { EVENT: "schedule", SCHEDULE: "10 5 * * 3", JETZT_UTC: "2026-12-16T15:10:00Z" };
 
   it("Cron mittwochs 05:10 → lauf=pflege, Modus aus PFLEGE_MODUS (leer = trocken), live nur auf main", () => {
     expect(outputOf(weekly, "lauf")).toBe("pflege");
@@ -420,27 +442,6 @@ describe("discover.yml: Zeitplan, Budget und Eval-Sperre der Pflege (Plan 0049, 
     expect(Object.values(env).join(" ")).not.toContain("ENTDECKEN_MODUS");
     expect(outputOf({ INPUT_LAUF: "entdecken", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
     expect(outputOf({ INPUT_LAUF: "pflege", VAR_PFLEGE_MODUS: "live" }, "modus")).toBe("trocken");
-  });
-
-  it("Eval-Sperre mit dem Pflegefenster mittwochs 05:10 + 210 Min., 20 Min. Vorlauf", () => {
-    const evalAt = (tag: string, jetzt: string) =>
-      runModus({ INPUT_EVAL: "true", WOCHENTAG_UTC: tag, JETZT_UTC: jetzt }).status;
-    // Dienstag wie jeder Tag: 04:30 bis 19:40
-    expect(evalAt("2", "04:30")).toBe(0);
-    expect(evalAt("2", "19:40")).toBe(0);
-    // Mittwoch erst nach dem Pflegefenster (08:40)
-    expect(evalAt("3", "04:30")).toBe(1);
-    expect(evalAt("3", "08:39")).toBe(1);
-    expect(evalAt("3", "08:40")).toBe(0);
-    expect(runModus({ INPUT_EVAL: "true", WOCHENTAG_UTC: "3", JETZT_UTC: "05:00" }).stdout).toContain("Pflege (Mi");
-    // ein Eval, das vor dem Fenster endet: 04:30 am Dienstag endet um 10:20, am Mittwoch schnitte es die Pflege
-    expect(evalAt("3", "02:00")).toBe(1);
-    // Sonntag 19:40 endet Montag 01:30: Umlauf der Woche
-    expect(evalAt("7", "19:40")).toBe(0);
-    expect(evalAt("7", "19:41")).toBe(1);
-    // die Pflege selbst prüft nur das Fenster des Nachtlaufs, auch mittwochs
-    expect(runModus({ INPUT_LAUF: "pflege", WOCHENTAG_UTC: "3", JETZT_UTC: "04:30" }).status).toBe(0);
-    expect(runModus({ ...weekly }).status).toBe(0);
   });
 
   it("Budgetschritt vor der Übergabe, für die Pflege mit Seiten in beiden Modi, trocken nur messend (M2)", () => {
@@ -588,5 +589,186 @@ describe("discover.yml: Stand des Laufs und Prüfung des Bundles (Arch-Review S2
     const res = kaputt.run(check?.run ?? "exit 99", { GITHUB_SHA: kaputt.sha(), LAUF: "pflege", BASIS: "main" });
     expect(res.status).toBe(1);
     expect(res.stdout).toContain("Basis des Laufs fehlt oder ist keine Commit-ID");
+  });
+});
+
+describe("discover.yml: Sperre nach dem Zustand des Nachtlaufs (Plan 0062)", () => {
+  const nacht = (status: string, extra: Partial<Run> = {}): Run => ({
+    id: 901,
+    event: "schedule",
+    status,
+    created_at: "2026-12-14T11:00:00Z",
+    ...extra,
+  });
+  const pflege = { INPUT_LAUF: "pflege" };
+  const evalLauf = { INPUT_EVAL: "true" };
+  const weekly = { EVENT: "schedule", SCHEDULE: "10 5 * * 3", JETZT_UTC: "2026-12-16T15:10:00Z" };
+
+  it("Gruppe am Job entdecken statt am Workflow; modus liest nur Läufe (E1)", () => {
+    expect(workflow.concurrency).toBeUndefined();
+    expect(entdecken?.concurrency).toEqual({
+      group: "${{ inputs.eval && 'entdecken-eval' || 'daten' }}",
+      "cancel-in-progress": false,
+    });
+    // veroeffentlichen ohne Gruppe: eingereiht beim Ende von entdecken verdrängte es einen wartenden Nachtlauf
+    for (const job of ["modus", "veroeffentlichen", "ampel"]) expect(workflow.jobs[job]?.concurrency).toBeUndefined();
+    expect(workflow.jobs["modus"]?.permissions).toEqual({ actions: "read" });
+    expect(modus?.env).toMatchObject({
+      GH_TOKEN: "${{ github.token }}",
+      REPO: "${{ github.repository }}",
+      RUN_ID: "${{ github.run_id }}",
+    });
+  });
+
+  it("Termine im Skript wie die Crons von nightly.yml und der Pflege", () => {
+    const nightly = readWorkflow("nightly.yml");
+    expect(nightly.on.schedule?.map((s) => s.cron)).toEqual(["30 1 * * *"]);
+    expect(nightly.concurrency?.group).toBe("daten");
+    expect(workflow.on.schedule?.map((s) => s.cron)).toEqual(["10 5 * * 3"]);
+    expect(modus?.run).toContain('TERMIN_NACHT="01:30"');
+    expect(modus?.run).toContain('TERMIN_PFLEGE="05:10"');
+  });
+
+  it("D1: Daten-Lauf abgewiesen, wenn ein Nachtlauf auf die Gruppe wartet", () => {
+    for (const art of [{}, pflege, weekly]) {
+      for (const status of ["pending", "waiting", "requested"]) {
+        const r = runModus({ ...art, FAKE_NIGHTLY: runs(nacht(status), nachtFertig) });
+        expect(r.status).toBe(1);
+        expect(r.stdout).toContain("::error::");
+        expect(r.stdout).toContain("901");
+        expect(r.output).toBe("");
+      }
+    }
+  });
+
+  it("D1: laufender Nachtlauf und offener Nachtlauf weisen keinen Daten-Lauf ab", () => {
+    for (const art of [{}, pflege, weekly]) {
+      for (const status of ["queued", "in_progress"]) {
+        expect(runModus({ ...art, FAKE_NIGHTLY: runs(nacht(status), nachtFertig) }).status).toBe(0);
+      }
+      // heute noch kein Nachtlauf: er wartet höchstens hinter der Pflege
+      expect(runModus({ ...art, FAKE_NIGHTLY: runs() }).status).toBe(0);
+    }
+    // früher abgewiesen: Pflege um 22:00 und 02:00 UTC
+    expect(runModus({ ...weekly, JETZT_UTC: "2026-12-16T22:00:00Z" }).status).toBe(0);
+    expect(runModus({ ...weekly, JETZT_UTC: "2026-12-17T02:00:00Z" }).status).toBe(0);
+  });
+
+  it("D2: Daten-Lauf abgewiesen, solange ein anderer Lauf von Entdecken aktiv ist (Arch-Review 2, M1)", () => {
+    for (const art of [{}, pflege, weekly]) {
+      for (const status of ["pending", "queued", "in_progress"]) {
+        const anderer: Run = { id: 78, event: "workflow_dispatch", status, created_at: JETZT };
+        const r = runModus({ ...art, FAKE_DISCOVER: runs(eigenerLauf, anderer) });
+        expect(r.status).toBe(1);
+        expect(r.stdout).toContain("78");
+      }
+      const fertig: Run = { id: 78, event: "workflow_dispatch", status: "completed", created_at: JETZT };
+      expect(runModus({ ...art, FAKE_DISCOVER: runs(eigenerLauf, fertig) }).status).toBe(0);
+    }
+  });
+
+  it("Zeile Zustand im Job-Summary nennt den letzten Nachtlauf", () => {
+    expect(runModus(pflege).summary).toContain(
+      "Zustand: kein wartender Nachtlauf; zuletzt 900 vom 2026-12-14T08:00:00Z",
+    );
+    expect(runModus(evalLauf).summary).toContain("Zustand: kein aktiver Lauf; Nachtlauf zuletzt 900");
+  });
+
+  it("Eval über den nächsten Termin 01:30: nur Warnung, keine Sperre (R1)", () => {
+    const spaet = runModus({ ...evalLauf, JETZT_UTC: "2026-12-14T22:00:00Z" });
+    expect(spaet.status).toBe(0);
+    expect(spaet.stdout).toContain("::warning::");
+    expect(spaet.summary).toContain("Warnung:");
+    // 12:00 + 350 Min. endet vor 01:30
+    expect(runModus(evalLauf).stdout).not.toContain("::warning::");
+  });
+
+  it("V1: Eval abgewiesen bei jedem aktiven Nachtlauf", () => {
+    for (const status of ["pending", "waiting", "requested", "queued", "in_progress"]) {
+      const r = runModus({ ...evalLauf, FAKE_NIGHTLY: runs(nacht(status), nachtFertig) });
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("901");
+    }
+    expect(runModus(evalLauf).status).toBe(0);
+  });
+
+  it("V2: Eval abgewiesen bei einem anderen aktiven Lauf von Entdecken, nicht beim eigenen", () => {
+    const anderer = (status: string): Run => ({
+      id: 77,
+      event: "schedule",
+      status,
+      created_at: "2026-12-14T10:00:00Z",
+    });
+    for (const status of ["pending", "queued", "in_progress"]) {
+      const r = runModus({ ...evalLauf, FAKE_DISCOVER: runs(eigenerLauf, anderer(status)) });
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("77");
+    }
+    expect(runModus({ ...evalLauf, FAKE_DISCOVER: runs(eigenerLauf, anderer("completed")) }).status).toBe(0);
+  });
+
+  it("V3: Eval abgewiesen, solange der fällige Nachtlauf nicht kam; vor 01:30 gilt gestern", () => {
+    const offen = runModus({ ...evalLauf, FAKE_NIGHTLY: runs({ ...nachtFertig, created_at: "2026-12-13T09:00:00Z" }) });
+    expect(offen.status).toBe(1);
+    expect(offen.stdout).toContain("01:30");
+    // ein Nachtlauf von Hand zählt nicht: der verspätete Zeitplan-Lauf kann noch kommen
+    const vonHand: Run = { ...nachtFertig, event: "workflow_dispatch" };
+    expect(runModus({ ...evalLauf, FAKE_NIGHTLY: runs(vonHand) }).status).toBe(1);
+    expect(runModus({ ...evalLauf, FAKE_NIGHTLY: runs(nachtFertig) }).status).toBe(0);
+    // 00:30 UTC: fällig ist der von gestern 01:30, er kam gestern um 08:00
+    const nachMitternacht = { ...evalLauf, JETZT_UTC: "2026-12-15T00:30:00Z" };
+    expect(runModus({ ...nachMitternacht, FAKE_NIGHTLY: runs(nachtFertig) }).status).toBe(0);
+    // genau 01:30: fällig ist der von heute
+    expect(runModus({ ...nachMitternacht, JETZT_UTC: "2026-12-15T01:30:00Z" }).status).toBe(1);
+    // früher abgewiesen: Eval um 22:00 UTC
+    expect(runModus({ ...evalLauf, JETZT_UTC: "2026-12-14T22:00:00Z" }).status).toBe(0);
+  });
+
+  it("V4: Eval abgewiesen, solange die fällige Pflege (Mi 05:10) nicht kam, höchstens 24 Std.", () => {
+    const nachtMi: Run = { ...nachtFertig, created_at: "2026-12-16T03:00:00Z" };
+    const nachtDo: Run = { ...nachtFertig, created_at: "2026-12-17T03:00:00Z" };
+    const pflegeLauf: Run = { id: 55, event: "schedule", status: "completed", created_at: "2026-12-16T05:40:00Z" };
+    const at = (jetzt: string, nachtLauf: Run, ...entdecken: Run[]) =>
+      runModus({ ...evalLauf, JETZT_UTC: jetzt, FAKE_NIGHTLY: runs(nachtLauf), FAKE_DISCOVER: runs(...entdecken) });
+    const offen = at("2026-12-16T06:00:00Z", nachtMi, eigenerLauf);
+    expect(offen.status).toBe(1);
+    expect(offen.stdout).toContain("Pflege");
+    expect(at("2026-12-16T06:00:00Z", nachtMi, eigenerLauf, pflegeLauf).status).toBe(0);
+    // vor dem Termin und mehr als 24 Std. danach
+    expect(at("2026-12-16T04:00:00Z", nachtMi, eigenerLauf).status).toBe(0);
+    expect(at("2026-12-17T06:00:00Z", nachtDo, eigenerLauf).status).toBe(0);
+    // die Pflege selbst prüft keine fällige Pflege
+    expect(runModus({ ...pflege, JETZT_UTC: "2026-12-16T06:00:00Z", FAKE_NIGHTLY: runs(nachtMi) }).status).toBe(0);
+  });
+
+  it("Abruf gescheitert: abgewiesen, Daten-Lauf wie Eval", () => {
+    for (const art of [{}, pflege, weekly, evalLauf]) {
+      const r = runModus({ ...art, FAKE_GH_FAIL: "1" });
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("::error::");
+    }
+  });
+
+  it("created_at nicht lesbar: Eval abgewiesen mit Meldung (Review m1)", () => {
+    const kaputt = JSON.stringify({ workflow_runs: [{ ...nachtFertig, created_at: null }] });
+    const r = runModus({ ...evalLauf, FAKE_NIGHTLY: kaputt });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("nicht auswertbar");
+    // Lauf ohne Feld status: gilt fürs Eval als aktiv und weist mit Grund ab
+    const ohneStatus = JSON.stringify({ workflow_runs: [{ id: 5 }] });
+    expect(runModus({ ...evalLauf, FAKE_NIGHTLY: ohneStatus }).stdout).toContain("Nachtlauf 5 (null) ist aktiv");
+  });
+
+  it("Antwort ohne workflow_runs: abgewiesen mit Meldung", () => {
+    for (const art of [{}, evalLauf]) {
+      const r = runModus({ ...art, FAKE_NIGHTLY: "{}" });
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("ohne workflow_runs");
+    }
+  });
+
+  it("Eingabefehler vor dem Abruf: kein gh-Aufruf nötig", () => {
+    const r = runModus({ INPUT_MODEL: "sonnet", FAKE_GH_FAIL: "1" });
+    expect(r.stdout).toContain("model und effort nur mit eval");
   });
 });
