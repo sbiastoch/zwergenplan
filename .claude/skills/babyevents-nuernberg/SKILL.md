@@ -9,7 +9,7 @@ Die Daten aktualisieren sich selbst (Plan 0032, ADR 0026):
 
 - **Nachtlauf** (`.github/workflows/nightly.yml`, täglich): ruft alle Seiten des Katalogs ab, extrahiert geänderte Anbieter mit dem Modell und schreibt `data/raw/<id>.json`, `data/offers.json`, `data/ruhend.json` (ruhende Angebote: fehlt ein Angebot einige Nächte, behält es bei der Rückkehr ID und `listedAt`, 56 Tage lang; ADR 0044) und `data/kosten.csv` auf `main`.
 - **Entdecken** (`.github/workflows/discover.yml`, seit Plan 0050, S1 nur per `workflow_dispatch`; Monatslauf ab S6): sucht neue Anbieter je Region und nimmt einen auf, wenn er mindestens ein Angebot für 0–3 Jahre liefert. Es schreibt `data/providers.yaml` (nur neue Einträge), `data/raw/<id>.json` und `data/discover/<region>.json`. Im Modus `trocken` (Standard der Eingabe `modus`) steht das Ergebnis nur im Bericht.
-- **Pflege bekannter Anbieter** (derselbe Workflow mit `lauf=pflege`, mittwochs 04:30 UTC für Nürnberg und Fürth; Plan 0049): sucht auf den Websites der Katalog-Anbieter Terminseiten, die der Katalog nicht kennt. Live (Repo-Variable `PFLEGE_MODUS=live`) hängt sie eine Seite an `programme` an, wenn ihr Ertragsbeweis ein Angebot liefert, das der Anbieter noch nicht hat: ein Commit `data: Programmseite für <id> (<n>)` je Anbieter, höchstens 3 Seiten je Anbieter und 20 je Lauf. Die nächste Nacht extrahiert die neue Seite. Leer oder `trocken`: nur Bericht.
+- **Pflege bekannter Anbieter** (derselbe Workflow mit `lauf=pflege`, mittwochs 05:10 UTC für Nürnberg und Fürth; Plan 0049): sucht auf den Websites der Katalog-Anbieter Terminseiten, die der Katalog nicht kennt. Live (Repo-Variable `PFLEGE_MODUS=live`) hängt sie eine Seite an `programme` an, wenn ihr Ertragsbeweis ein Angebot liefert, das der Anbieter noch nicht hat: ein Commit `data: Programmseite für <id> (<n>)` je Anbieter, höchstens 3 Seiten je Anbieter und 20 je Lauf. Die nächste Nacht extrahiert die neue Seite. Leer oder `trocken`: nur Bericht.
 
 Dieser Skill ist der **Wartungsleitfaden** dafür. Er ruft dieselben Befehle wie die Workflows; Übersicht im Kopf von `scripts/pipeline/cli.ts` und `scripts/pipeline/eval.ts`. `data/offers.json`, `data/ruhend.json`, `data/raw/` und `data/discover/` werden nie von Hand bearbeitet, mit einer Ausnahme: `abgelehnt` in `data/discover/<region>.json`. Der Datenvertrag ist `src/domain/schema.ts` (Katalog exportiert nach `schema/providers.schema.json`).
 
@@ -36,7 +36,7 @@ Worauf achten:
 - **Kategorie** (Plan 0037): „Kategorie aus Themen abgeleitet: N“ ist ein Übergang (E5) und sinkt mit jeder Neu-Extraktion auf 0. „Kategorie passt zu keinem Thema“ über 5 % der neuen Events heißt: Eval-Fall anlegen und den Prompt schärfen, nicht den Code ändern. Seit ADR 0043 (2026-10-31) wählt das Modell weiter aus zwölf Kategorien, `CategoryField` faltet sie auf sieben; Bericht, Evals und `data/offers.json` sehen nur die sieben. Die Eval-Spalte `category` zählt seitdem gefaltet.
 - **Neue Anbieter** (Issue oder „Würde aufnehmen“ im Trockenlauf): Name, Fund-URL und erstes Angebot gegen die Website prüfen. Passt einer nicht, Abschnitt 2.
 - **Angehängte Seiten** (Issue „Pflege …“ oder „Würde anhängen“ im Trockenlauf): Je Seite prüfen, ob sie eine Programmseite dieses Anbieters ist (nicht eines fremden Veranstalters) und keine zweite Fassung einer Seite im Katalog (Druckansicht, Teaser, `sid`-Parameter). Steht „Hinweise der Terminseiten gelten hier nicht“ dabei, gilt der `hint` der übrigen Seiten für die neue nicht: von Hand übertragen (Abschnitt 3), wenn er passt. „Ersatz für“ nennt Seiten, die dauerhaft scheitern; ihren `hint` übernehmen, die alte Seite entfernen. Eine falsche Seite: Abschnitt 2, „Falsch angehängte Seite“.
-- **Budget rot** (Schritt „Budget (katalog-budget)“, Ampel rot): Mit den Anhängen reißt der Build ein Größenbudget (`.size-limit.json`); der Lauf hat die Anhänge verworfen, sie ruhen 8 Wochen (`budget` in `seiten`). War das Budget schon vor dem Lauf rot oder scheiterte der Build anders, kommen sie im nächsten Lauf wieder. Das Budget ist dann eine Entscheidung für einen Plan, keine Katalogpflege.
+- **Budget rot** (Schritt „Budget (katalog-budget)“, Ampel rot): Mit den Anhängen reißt der Build ein Größenbudget (`.size-limit.json`); im Trockenlauf nur gemessen, live hat der Lauf die Anhänge verworfen (Zustands-Commit „Budget rot, n Seiten verworfen“), sie ruhen 8 Wochen (`budget` in `seiten`). War das Budget schon vor dem Lauf rot oder scheiterte der Build anders, kommen sie im nächsten Lauf wieder. Das Budget ist dann eine Entscheidung für einen Plan, keine Katalogpflege.
 
 Fertig, wenn jede rote Zeile und jeder neue Anbieter eingeordnet ist: in Ordnung, zurückgenommen (2) oder als Katalogpflege umgesetzt (3).
 
@@ -128,7 +128,7 @@ gh workflow run discover.yml -f lauf=pflege -f modus=trocken -f stichprobe=49 # 
 gh workflow run discover.yml -f lauf=pflege -f modus=live [-f only=a,b]       # nur auf main
 ```
 
-- Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json` und `lauf.json`, live dazu `angehaengt.json` und bei rotem Budget `budget-verworfen.json`. Bei jedem vorzeitigen Ende, bei G1 rot an einem Anbieter und bei rotem Budget ist die Ampel rot.
+- Modell wie der Nachtlauf (Haiku high). Bericht im Job-Summary, im Artefakt `pflege-<run_id>` `report.md`, `anhaengen.json` und `lauf.json`, live dazu `angehaengt.json` und bei rotem Budget `budget-verworfen.json`, trocken `wuerde-anhaengen.json`. Das Budget misst auch im Trockenlauf (nur gemessen, nichts verworfen). Bei jedem vorzeitigen Ende, bei G1 rot an einem Anbieter und bei rotem Budget ist die Ampel rot. Bricht ein live-Lauf mit „main hat seit dem Auslösen neuen Code“ ab, hat er nichts getan: neu starten.
 - Live schalten bzw. zurück: `gh variable set PFLEGE_MODUS --body live` bzw. `--body trocken` (Repo-Variable; leer heißt `trocken`).
 - `stichprobe` zieht mit dem Seed 10 Anbieter, entfernt je eine Seite aus einer Kopie des Katalogs und prüft, ob die Pflege sie wiederfindet (`pnpm pipeline pflege-stichprobe`, `pflege-ziel1`). Die Zeile für `evals/results.md` steht in `ziel1.md`.
 
@@ -136,7 +136,7 @@ gh workflow run discover.yml -f lauf=pflege -f modus=live [-f only=a,b]       # 
 
 ```
 pnpm pipeline discover --dry-run --eval [--run-dir …] [--model sonnet --effort high]
-gh workflow run discover.yml -f eval=true [-f model=sonnet -f effort=high]    # in Actions, nie im Fenster 01:30–04:30 UTC
+gh workflow run discover.yml -f eval=true [-f model=sonnet -f effort=high]    # in Actions, nie im Fenster 01:30–04:30 UTC, mittwochs nicht 05:10–08:40
 ```
 
 - Läuft immer für Nürnberg und Fürth zusammen (kein `--region`), ohne zurückgestellte, Klärfälle und G3, je Lauf in einem eigenen Verzeichnis `runs/<heute>/discover[-2, -3 …]`. Modell: Opus high für Suche, Bewerten und Ertragsbeweis, soweit `LLM_*` oder `--model`/`--effort` nichts anderes setzen.
