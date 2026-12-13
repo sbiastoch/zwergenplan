@@ -139,6 +139,7 @@ import {
   GateError,
   publishDiscover,
 } from "./io/discover-git.ts";
+import { fetchPlatformSource } from "./io/discover-sources.ts";
 import {
   type CallRecord,
   createExtractor,
@@ -642,6 +643,7 @@ async function discoverCmd() {
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue }),
       aggregatorCandidates: fetchAggregatorCandidates,
+      sourceFinds: (use, region) => fetchPlatformSource(use, region),
       freeDays: loadFreeDays,
     },
     ...(dryRun

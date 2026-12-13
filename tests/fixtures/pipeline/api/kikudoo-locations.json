@@ -1,0 +1,348 @@
+{
+ "results": [
+  {
+   "id": "Aa1",
+   "name": "Krabbelwerkstatt Lina",
+   "slug": "krabbelwerkstatt-lina",
+   "background_color": "#000000",
+   "sub_title": "Kurse für Eltern mit Baby",
+   "external": null,
+   "relevance": 10000.5,
+   "since_days": 900,
+   "logo": "https://cdn.kikudoo.example/logo/small",
+   "image": "https://cdn.kikudoo.example/bild/normal",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    },
+    {
+     "color": "#371a94",
+     "name": "Kinder",
+     "id": 2
+    }
+   ],
+   "description": "Fiktiver Anbieter für Tests ...",
+   "distance": 6.1,
+   "lat": 49.4725,
+   "lng": 10.9906,
+   "course_count": 12,
+   "online_course_count": 0,
+   "model_name": "Provider"
+  },
+  {
+   "age_max": 12,
+   "age_min": 2,
+   "end_date": "2027-02-03T10:00:00+01:00",
+   "flexible_events": false,
+   "flexible_location": false,
+   "group": "",
+   "id": "Cc1",
+   "is_bookable": true,
+   "name": "Babymassage am Morgen",
+   "participant_count": 8,
+   "price_from": 9000,
+   "price_to": 9000,
+   "short_description": "Fiktiver Kurs für Tests.",
+   "start_date": "2026-12-02T09:00:00+01:00",
+   "start_dates": [
+    "2026-12-02T09:00:00+01:00"
+   ],
+   "sub_title": "",
+   "url": "fingerspiel-mia/courses/Cc1",
+   "relevance": 200,
+   "hearts_count": 3,
+   "model_name": "Course",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    }
+   ],
+   "location_type": null,
+   "location_description": null,
+   "distance": 5.0,
+   "lat": 49.4659,
+   "lng": 10.9599,
+   "events": [],
+   "provider": {
+    "name": "Fingerspiel Mia",
+    "logo": "https://cdn.kikudoo.example/logo/small",
+    "id": "XCc1",
+    "slug": "fingerspiel-mia"
+   },
+   "address": {
+    "lng": 10.9599,
+    "city": "Fürth",
+    "street": "Musterweg 5",
+    "postal_code": "90762",
+    "lat": 49.4659
+   }
+  },
+  {
+   "age_max": 12,
+   "age_min": 1,
+   "end_date": "2027-02-03T10:00:00+01:00",
+   "flexible_events": false,
+   "flexible_location": false,
+   "group": "",
+   "id": "Cc2",
+   "is_bookable": true,
+   "name": "PEKiP ab 6 Wochen",
+   "participant_count": 8,
+   "price_from": 9000,
+   "price_to": 9000,
+   "short_description": "Fiktiver Kurs für Tests.",
+   "start_date": "2026-12-02T09:00:00+01:00",
+   "start_dates": [
+    "2026-12-02T09:00:00+01:00"
+   ],
+   "sub_title": "",
+   "url": "krabbelwerkstatt-lina/courses/Cc2",
+   "relevance": 200,
+   "hearts_count": 3,
+   "model_name": "Course",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    }
+   ],
+   "location_type": null,
+   "location_description": null,
+   "distance": 5.0,
+   "lat": 49.4697,
+   "lng": 10.9977,
+   "events": [],
+   "provider": {
+    "name": "Krabbelwerkstatt Lina",
+    "logo": "https://cdn.kikudoo.example/logo/small",
+    "id": "XCc2",
+    "slug": "krabbelwerkstatt-lina"
+   },
+   "address": {
+    "lng": 10.9977,
+    "city": "Fürth",
+    "street": "Beispielstraße 58",
+    "postal_code": "90762",
+    "lat": 49.4697
+   }
+  },
+  {
+   "age_max": 36,
+   "age_min": 0,
+   "end_date": "2027-02-03T10:00:00+01:00",
+   "flexible_events": false,
+   "flexible_location": false,
+   "group": "",
+   "id": "Cc3",
+   "is_bookable": true,
+   "name": "Erste Hilfe am Kleinkind",
+   "participant_count": 8,
+   "price_from": 9000,
+   "price_to": 9000,
+   "short_description": "Fiktiver Kurs für Tests.",
+   "start_date": "2026-12-02T09:00:00+01:00",
+   "start_dates": [
+    "2026-12-02T09:00:00+01:00"
+   ],
+   "sub_title": "",
+   "url": "erste-hilfe-kompakt/courses/Cc3",
+   "relevance": 200,
+   "hearts_count": 3,
+   "model_name": "Course",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    }
+   ],
+   "location_type": null,
+   "location_description": null,
+   "distance": 5.0,
+   "lat": 49.7012,
+   "lng": 11.0021,
+   "events": [],
+   "provider": {
+    "name": "Erste Hilfe Kompakt",
+    "logo": "https://cdn.kikudoo.example/logo/small",
+    "id": "XCc3",
+    "slug": "erste-hilfe-kompakt"
+   },
+   "address": {
+    "lng": 11.0021,
+    "city": "Baiersdorf",
+    "street": "Probeweg 1",
+    "postal_code": "91083",
+    "lat": 49.7012
+   }
+  },
+  {
+   "age_max": 24,
+   "age_min": 6,
+   "end_date": "2027-02-03T10:00:00+01:00",
+   "flexible_events": false,
+   "flexible_location": false,
+   "group": "",
+   "id": "Cc4",
+   "is_bookable": true,
+   "name": "Fingerspiele",
+   "participant_count": 8,
+   "price_from": 9000,
+   "price_to": 9000,
+   "short_description": "Fiktiver Kurs für Tests.",
+   "start_date": "2026-12-02T09:00:00+01:00",
+   "start_dates": [
+    "2026-12-02T09:00:00+01:00"
+   ],
+   "sub_title": "",
+   "url": "../boese/courses/Cc4",
+   "relevance": 200,
+   "hearts_count": 3,
+   "model_name": "Course",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    }
+   ],
+   "location_type": null,
+   "location_description": null,
+   "distance": 5.0,
+   "lat": 49.45,
+   "lng": 11.07,
+   "events": [],
+   "provider": {
+    "name": "Ohne gültigen Pfad",
+    "logo": "https://cdn.kikudoo.example/logo/small",
+    "id": "XCc4",
+    "slug": "../boese"
+   },
+   "address": {
+    "lng": 11.07,
+    "city": "Nürnberg",
+    "street": "Testgasse 2",
+    "postal_code": "90402",
+    "lat": 49.45
+   }
+  },
+  {
+   "id": "Bb2",
+   "name": "Babyzeit Sonnenstrahl",
+   "slug": "babyzeit-sonnenstrahl",
+   "background_color": "#000000",
+   "sub_title": "Kurse für Eltern mit Baby",
+   "external": null,
+   "relevance": 10000.5,
+   "since_days": 900,
+   "logo": "https://cdn.kikudoo.example/logo/small",
+   "image": "https://cdn.kikudoo.example/bild/normal",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    },
+    {
+     "color": "#371a94",
+     "name": "Kinder",
+     "id": 2
+    }
+   ],
+   "description": "Fiktiver Anbieter für Tests ...",
+   "distance": 3.1,
+   "lat": 49.4489,
+   "lng": 11.0589,
+   "course_count": 3,
+   "online_course_count": 0,
+   "model_name": "Provider"
+  },
+  {
+   "id": "Dd3",
+   "name": "Klangwiese",
+   "slug": "klangwiese",
+   "background_color": "#000000",
+   "sub_title": "Kurse für Eltern mit Baby",
+   "external": null,
+   "relevance": 10000.5,
+   "since_days": 900,
+   "logo": "https://cdn.kikudoo.example/logo/small",
+   "image": "https://cdn.kikudoo.example/bild/normal",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    },
+    {
+     "color": "#371a94",
+     "name": "Kinder",
+     "id": 2
+    }
+   ],
+   "description": "Fiktiver Anbieter für Tests ...",
+   "distance": 6.2,
+   "lat": 49.4771,
+   "lng": 10.9887,
+   "course_count": 0,
+   "online_course_count": 0,
+   "model_name": "Provider"
+  },
+  {
+   "id": "Ee4",
+   "name": "Tragezeit Süd",
+   "slug": "tragezeit-sued",
+   "background_color": "#000000",
+   "sub_title": "Kurse für Eltern mit Baby",
+   "external": null,
+   "relevance": 10000.5,
+   "since_days": 900,
+   "logo": "https://cdn.kikudoo.example/logo/small",
+   "image": "https://cdn.kikudoo.example/bild/normal",
+   "categories": [
+    {
+     "color": "#371a94",
+     "name": "Baby",
+     "id": 1
+    },
+    {
+     "color": "#371a94",
+     "name": "Kinder",
+     "id": 2
+    }
+   ],
+   "description": "Fiktiver Anbieter für Tests ...",
+   "distance": 25.0,
+   "lat": 49.25,
+   "lng": 11.08,
+   "course_count": 4,
+   "online_course_count": 0,
+   "model_name": "Provider"
+  }
+ ],
+ "term": "*",
+ "locations": true,
+ "count": 8,
+ "bounds": {
+  "from": {
+   "lng": 10.9599,
+   "lat": 49.25
+  },
+  "to": {
+   "lng": 11.08,
+   "lat": 49.7012
+  }
+ },
+ "center": {
+  "lat": 49.475,
+  "lng": 11.075
+ },
+ "radius": 26,
+ "spaces": [],
+ "franchise": null
+}

@@ -1,0 +1,263 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Id": 1001,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Krabbelgruppe Montag",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Familienzentrum Sonnenblume",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.2201",
+   "AdGeoLng": "6.7893",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Familienzentrum Sonnenblume",
+   "AnbieterUrl": "https://www.familienzentrum-sonnenblume.example.net/",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "Trägerverein Rhein",
+   "TraegerUrl": "https://traegerverein-rhein.example.net/",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "0 bis 1 Jahre",
+    "1 bis 3 Jahre"
+   ],
+   "anbieter_name": "Familienzentrum Sonnenblume",
+   "angebot_name": "Krabbelgruppe Montag"
+  },
+  {
+   "Id": 1002,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Babymassage",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Familienzentrum Sonnenblume",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.2201",
+   "AdGeoLng": "6.7893",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Familienzentrum Sonnenblume",
+   "AnbieterUrl": "https://www.familienzentrum-sonnenblume.example.net",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "Trägerverein Rhein",
+   "TraegerUrl": "https://traegerverein-rhein.example.net/",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "0 bis 1 Jahre"
+   ],
+   "anbieter_name": "Familienzentrum Sonnenblume",
+   "angebot_name": "Babymassage"
+  },
+  {
+   "Id": 1003,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Elterncafé",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Elterntreff Nord",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.2601",
+   "AdGeoLng": "6.7802",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Elterntreff Nord",
+   "AnbieterUrl": "",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "Elternschule am Rhein",
+   "TraegerUrl": "https://elternschule-rhein.example.net/kurse",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "1 bis 3 Jahre",
+    "3 bis 6 Jahre"
+   ],
+   "anbieter_name": "Elterntreff Nord",
+   "angebot_name": "Elterncafé"
+  },
+  {
+   "Id": 1004,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Beratung für alle",
+   "AngebotForm": "Beratung",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Beratungsstelle Mitte",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.2201",
+   "AdGeoLng": "6.7893",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Beratungsstelle Mitte",
+   "AnbieterUrl": "https://beratung-mitte.example.net/",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "Trägerverein Rhein",
+   "TraegerUrl": "https://traegerverein-rhein.example.net/",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "altersunabhängig"
+   ],
+   "anbieter_name": "Beratungsstelle Mitte",
+   "angebot_name": "Beratung für alle"
+  },
+  {
+   "Id": 1005,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Kinderturnen 3–6",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Turnverein Beispiel",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.2301",
+   "AdGeoLng": "6.8001",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Turnverein Beispiel",
+   "AnbieterUrl": "https://tv-beispiel.example.net/",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "",
+   "TraegerUrl": "",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "3 bis 6 Jahre"
+   ],
+   "anbieter_name": "Turnverein Beispiel",
+   "angebot_name": "Kinderturnen 3–6"
+  },
+  {
+   "Id": 1006,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Spielgruppe ohne Website",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Spielgruppe Wiese",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.2401",
+   "AdGeoLng": "6.7701",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Spielgruppe Wiese",
+   "AnbieterUrl": null,
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "Kirchengemeinde Wiese",
+   "TraegerUrl": null,
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "0 bis 1 Jahre",
+    "1 bis 3 Jahre"
+   ],
+   "anbieter_name": "Spielgruppe Wiese",
+   "angebot_name": "Spielgruppe ohne Website"
+  },
+  {
+   "Id": 1007,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Babyschwimmen Nachbarstadt",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Schwimmschule Fern",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": "51.4501",
+   "AdGeoLng": "7.0101",
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Schwimmschule Fern",
+   "AnbieterUrl": "https://schwimmschule-fern.example.net/",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "",
+   "TraegerUrl": "",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "0 bis 1 Jahre",
+    "1 bis 3 Jahre"
+   ],
+   "anbieter_name": "Schwimmschule Fern",
+   "angebot_name": "Babyschwimmen Nachbarstadt"
+  },
+  {
+   "Id": 1008,
+   "FhiAnbieterId": 100,
+   "FhiEinrichtungId": 39,
+   "AngebotName": " Musikgarten",
+   "AngebotForm": "Kurs",
+   "MassnahmeArt": null,
+   "AngebotUrl": "",
+   "Beschreibung": "<p>Fiktives Angebot für Tests.</p>",
+   "AdBezeichnung": "Musikschule Klangfarbe",
+   "AdPlz": "40210",
+   "AdOrt": "Düsseldorf",
+   "AdStr": "Musterstraße 1",
+   "AdGeoLat": null,
+   "AdGeoLng": null,
+   "Ablaufdatum": "30.12.2026",
+   "Fortlaufend": false,
+   "AnbieterName": "Musikschule Klangfarbe",
+   "AnbieterUrl": "www.musikschule-klangfarbe.example.net/kurse",
+   "AnbieterOrt": "Düsseldorf",
+   "TraegerName": "",
+   "TraegerUrl": "",
+   "TraegerArt": "Freier Träger",
+   "alter": [
+    "0 bis 1 Jahre",
+    "1 bis 3 Jahre"
+   ],
+   "anbieter_name": "Musikschule Klangfarbe",
+   "angebot_name": "Musikgarten"
+  }
+ ],
+ "totalcount": 8,
+ "kategories": {
+  "1430": {
+   "anzahl_angebote": 3
+  }
+ },
+ "map": [
+  {
+   "type": "Feature",
+   "properties": {
+    "objekt": "<h5><a href=\"/fhiangebot/details/id/1001\"> Krabbelgruppe Montag</a></h5>"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7893,
+     51.2201
+    ]
+   }
+  }
+ ]
+}

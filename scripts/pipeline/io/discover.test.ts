@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { Provider } from "../../../src/domain/schema.ts";
@@ -17,7 +18,14 @@ import { addKlaerfall } from "../lib/klaerfall.ts";
 import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
-import { type DiscoverDeps, type DiscoverOptions, discoverArgsError, runDiscover, type StepReply } from "./discover.ts";
+import {
+  createDiscoverModel,
+  type DiscoverDeps,
+  type DiscoverOptions,
+  discoverArgsError,
+  runDiscover,
+  type StepReply,
+} from "./discover.ts";
 import { GateError } from "./discover-git.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import type { GeoOutcome, GeoResult } from "./geocode.ts";
@@ -180,6 +188,8 @@ interface Fakes {
   /** je Adresse: Treffer, `null` = kein Treffer, Wurf = Ausfall */
   geocode?: (address: string) => Promise<GeoResult | null>;
   empty?: string[];
+  /** Plattform-Quellen (`fetchPlatformSource`); Standard: keine Funde */
+  sources?: DiscoverDeps["sourceFinds"];
 }
 
 const GOSTENHOF: GeoResult = { lat: 49.449, lon: 11.06, display: "x", district: "Gostenhof", municipality: "Nürnberg" };
@@ -224,6 +234,7 @@ function deps(f: Fakes): DiscoverDeps {
     extractor: fakeExtractor(f.empty),
     fetchInputs: fakeFetchInputs,
     aggregatorCandidates: async () => [],
+    sourceFinds: f.sources ?? (async () => ({ finds: [], hints: [] })),
     freeDays: async () => ({}),
   };
 }
@@ -1656,6 +1667,91 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
       });
       expect(r.regions[0]?.klaerfaelle[0]?.grund).toBe("Startseite leer");
     });
+  });
+});
+
+describe("Quellen (Plan 0050, S4)", () => {
+  const LINA = "https://www.kikudoo.com/krabbelwerkstatt-lina";
+
+  it("Funde einer Plattform-Quelle werden Kandidaten mit ihrer Quelle, ihre Warnungen Hinweise", async () => {
+    const seen: string[] = [];
+    const r = await run(tempData(), {
+      sources: async (use, region) => {
+        seen.push(`${use.quelle}:${region}`);
+        return {
+          finds: [
+            { name: "Krabbelwerkstatt Lina", url: LINA, warum: "Profil auf kikudoo, 3 Kurse", quelle: "kikudoo" },
+          ],
+          hints: ["kikudoo: 8 von 200 Treffern geliefert, Seitengrenze? Funde fehlen vielleicht"],
+        };
+      },
+      assess: { [LINA]: assessOk("Krabbelwerkstatt Lina") },
+    });
+    expect(seen).toEqual(["kikudoo:nuernberg"]);
+    expect(r.regions[0]?.adopted.map((a) => [a.find.url, a.find.quelle])).toEqual([[LINA, "kikudoo"]]);
+    expect(r.regions[0]?.hints).toContain(
+      "kikudoo: 8 von 200 Treffern geliefert, Seitengrenze? Funde fehlen vielleicht",
+    );
+  });
+
+  it("die Quelle kikudoo fällt aus → die übrigen laufen, der Bericht nennt sie", async () => {
+    const r = await run(tempData(), {
+      sources: async () => {
+        throw new Error("HTTP 503 für https://api.kikudoo.com/api/search/locations/");
+      },
+      search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
+      assess: { [SITE]: assessOk("Krabbelzwerge Gostenhof") },
+    });
+    expect(r.regions[0]?.hints).toContain(
+      "Quelle kikudoo nicht abrufbar: HTTP 503 für https://api.kikudoo.com/api/search/locations/",
+    );
+    expect(r.regions[0]?.adopted.map((a) => a.find.url)).toEqual([SITE]);
+  });
+
+  it("Fund auf einer Dachseite mit ähnlichem Namen: kein Hinweis, der Vorfilter erkennt ihn als bekannt", async () => {
+    const d = tempData();
+    const known = "https://example.org/turnverein/eltern-kind";
+    const assessed: string[] = [];
+    const f: Fakes = {
+      sources: async () => ({
+        finds: [{ name: "Turnverein Beispiel", url: known, warum: "x", quelle: "kikudoo" }],
+        hints: [],
+      }),
+    };
+    // example.org trägt mehrere Katalog-Anbieter (Dachseite): `knownAsHints` lässt den Fund durch, der Vorfilter nicht
+    const r = await run(d, f, {
+      deps: {
+        ...deps(f),
+        assess: async (find, message, signal) => {
+          assessed.push(find.url);
+          return deps(f).assess(find, message, signal);
+        },
+      },
+    });
+    expect(assessed).toEqual([]);
+    expect(r.regions[0]?.dropped.map((x) => x.grund)).toEqual(["Host und Name wie turnverein-beispiel"]);
+  });
+});
+
+describe("Websuche nur mit Suche (Plan 0050, E3)", () => {
+  it("createDiscoverModel: Suche mit WebSearch ohne WebFetch, Bewerten ohne Werkzeuge", async () => {
+    const scratch = mkdtempSync(join(tmpdir(), "zp-discover-llm-"));
+    dirs.push(scratch);
+    const bin = fileURLToPath(new URL("fake-claude.mjs", FIXTURES));
+    const env = { PATH: process.env["PATH"] ?? "" };
+    const model = createDiscoverModel({ bin, env, model: "haiku" });
+    const signal = new AbortController().signal;
+    // die Fake-CLI liest ihre Steuerzeile aus stdin (`FAKE <modus> <protokoll>`)
+    const record = (n: string) => join(scratch, `${n}.json`);
+    await model.search(`Krabbelgruppe\nFAKE ok ${record("suche")}`, "nuernberg", signal);
+    await model.assess(find("x", SITE), `FAKE ok ${record("bewerten")}`, signal);
+    const args = (n: string): string[] => JSON.parse(readFileSync(record(n), "utf8")).args;
+    const tools = (a: string[]) => a.slice(a.indexOf("--tools"), a.indexOf("--tools") + 4);
+    expect(tools(args("suche"))).toEqual(["--tools", "WebSearch", "--allowedTools", "WebSearch"]);
+    expect(args("suche").join(" ")).not.toContain("WebFetch");
+    expect(
+      args("bewerten").slice(args("bewerten").indexOf("--tools"), args("bewerten").indexOf("--tools") + 2),
+    ).toEqual(["--tools", ""]);
   });
 });
 

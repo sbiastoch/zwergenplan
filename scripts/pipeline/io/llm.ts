@@ -23,7 +23,11 @@ export interface LlmCall {
   systemPromptFile: string;
   /** Eingabe über stdin */
   user: string;
-  tools: "none" | "web";
+  /**
+   * `search`: nur `WebSearch`; jede genannte URL ruft danach unser Code mit User-Agent und robots.txt ab (Plan 0050,
+   * E3; ADR 0033, Punkt 1). `web` gibt zusätzlich `WebFetch` frei und hat keinen Aufrufer mehr.
+   */
+  tools: "none" | "search" | "web";
   /** JSON Schema der Antwort; die CLI erzwingt es (`structured_output`) */
   schema: object;
   maxTurns: number;
@@ -89,11 +93,9 @@ type CliOutput = z.infer<typeof CliOutput>;
 
 /** Argumentliste nach E2; `--json-schema` nimmt den Text, keinen Pfad (S1.1). */
 function llmArgs(call: Omit<LlmCall, "signal" | "user">): string[] {
-  const tools =
-    call.tools === "web"
-      ? // --tools macht verfügbar, erst --allowedTools erlaubt unter dontAsk (S1.1)
-        ["--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch"]
-      : ["--tools", ""];
+  // --tools macht verfügbar, erst --allowedTools erlaubt unter dontAsk (S1.1)
+  const allowed = { none: "", search: "WebSearch", web: "WebSearch,WebFetch" }[call.tools];
+  const tools = allowed ? ["--tools", allowed, "--allowedTools", allowed] : ["--tools", ""];
   return [
     "-p",
     "--model",

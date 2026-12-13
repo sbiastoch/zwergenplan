@@ -90,6 +90,13 @@ describe("callLlm (Fake-CLI)", () => {
     ]);
   });
 
+  it("nur Suche (Plan 0050, E3): WebSearch ohne WebFetch, Seiten ruft unser Code ab", async () => {
+    const { seen } = await run("ok", CI_ENV, { tools: "search" });
+    const i = seen?.args.indexOf("--tools") ?? -1;
+    expect(seen?.args.slice(i, i + 4)).toEqual(["--tools", "WebSearch", "--allowedTools", "WebSearch"]);
+    expect(seen?.args.join(" ")).not.toContain("WebFetch");
+  });
+
   it("frisches, leeres Arbeitsverzeichnis und leeres HOME außerhalb des Checkouts, danach entfernt", async () => {
     const { seen } = await run("ok");
     expect(seen?.cwd.startsWith(ROOT)).toBe(false);

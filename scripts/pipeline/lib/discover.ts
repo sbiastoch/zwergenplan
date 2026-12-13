@@ -69,7 +69,7 @@ export interface Find {
 const urlsOf = (p: Provider): string[] => [p.url, ...p.programme.map((g) => g.url)];
 
 /** gleicher oder ähnlicher Name (einer enthält den anderen, oder Ähnlichkeit ≥ NAME_RATIO) */
-function similarName(a: string, b: string): boolean {
+export function similarName(a: string, b: string): boolean {
   // Katalognamen tragen Zusätze („Die FamilienBox – Das 'Dorf' für Familien“): verglichen wird auch der Kopf vor
   // Gedankenstrich, Klammer oder Doppelpunkt, nur Buchstaben und Ziffern (Trockenlauf 2026-10-11)
   const forms = (s: string) => {

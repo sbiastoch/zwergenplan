@@ -1,6 +1,6 @@
 # Plan 0050 – Entdecken: wenige gute Quellen, Seitenfinder, keine technischen Verluste
 
-Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; nächster Schritt S4)
+Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; S4 Teil 1 (`navigator`, `kikudoo`, `tools: "search"`) umgesetzt am 2026-12-13, `/arch-review` und Eval-Lauf offen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`):
@@ -964,6 +964,60 @@ Analyse je verlorenem Anbieter (S2 fand alle 10 alten in beiden Läufen wieder, 
 | tsv-1846-nuernberg | verworfen / verworfen | nicht gefunden | verworfen | wie S2: kein Kleinkindbezug im abrufbaren Text, das Programm liegt bei `kurabu.com` (robots.txt). Kein Verlust gegenüber S2 |
 
 Ein Teil der Lücke ist Varianz der Suche: Je Lauf blieben zwei Suchen ohne gültige Antwort. In S4 kommt daher auch eine Wiederholung bei `error` in Frage.
+
+### S4 – Umsetzung, Teil 1: `navigator`, `kikudoo` und `tools: "search"` (2026-12-13)
+
+**Umsetzungsreife.** E2 und E3 legen Tabelle, Ablage, Abrufweg, Ausfall, Seitengrenze und Tests fest. Offen waren nur Einzelheiten der Endpunkte. Sie sind unten nach Empfehlung entschieden, wie in „S3 – Umsetzung“. Es gibt keinen Blocker, deshalb keinen eigenen Umsetzungsplan.
+
+**Abrufe am 2026-12-13** (von Hand, je Host mindestens 2 s Abstand, User-Agent ohne Kontaktdaten; 7 Abrufe bei kikudoo, 3 beim Navigator, dazu die robots.txt):
+- robots.txt von `api.kikudoo.com`, `www.kikudoo.com`, `kikudoo.com`, `www.fruehehilfen-online.nrw.de` und `www.guterstart.nrw.de`: jeweils `User-agent: *` mit leerem `Disallow`, kein `Crawl-delay`. Nichts ist gesperrt.
+- Die Fixtures `tests/fixtures/pipeline/api/kikudoo-locations.json` und `navigator-searchredesign.json` haben den Aufbau dieser Antworten, mit fiktiven Namen, Adressen und Websites.
+
+**kikudoo** (`lib/sources/discover/kikudoo.ts`):
+- Endpunkt `api.kikudoo.com/api/search/locations/` mit `lat`, `lng`, `radius` (km) und `age_groups=baby,child,parents`. Die Antwort mischt Anbieter (`Provider`: Name, Slug, Lage, `course_count`) und Kurse (`Course`: Anbieter mit Slug, Lage, Adresse).
+- Die API nennt keine eigene Website. Fund-URL ist deshalb das Profil `https://www.kikudoo.com/<slug>`. `kikudoo.com` steht schon in `SHARED_HOSTS` (`lib/site-crawl.ts`), der Seitenfinder bleibt unter dem Profil-Pfad. Die Profilseite braucht JavaScript; das übernimmt der Browser des Seitenfinders (`jsRendered`).
+- **Keine Seitengrenze.** S0 sah 50 Treffer. Heute sind es 50 bei 12 km, 88 bei 26 km und 213 bei 60 km; `page`, `limit` und `per_page` wirken nicht.
+  - Entscheid: ein Abruf je Region, ein Kreis um die Mitte der bbox mit dem Radius bis zur fernsten Ecke (Nürnberg 26 km, Fürth 12 km), danach die Region über die bbox.
+  - Statt „genau so viele wie die Seitengrenze“ warnt der Bericht, wenn `count` mehr Treffer nennt als geliefert.
+- Ein Anbieter zählt, wenn er selbst oder einer seiner Kurse in der bbox liegt. Ein Profil ohne Kurse (`course_count` 0 und kein Kurs in der Antwort) zeigt keine Termine und ist kein Kandidat (E3).
+- Kein Altersfilter über `age_groups` hinaus: Die Einheit von `age_min`/`age_max` ist nicht belegt (vermutlich Monate). Das Bewerten entscheidet.
+- Bei 26 km waren es 23 Anbieter, keiner davon im Katalog und keiner in der Stichprobe. kikudoo bringt also Neuzugänge, hebt Ziel 1 aber nicht.
+
+**Navigator** (`lib/sources/discover/navigator.ts`):
+- `fhiangebot/searchredesign?einrichtungId=<n>&limit=3000` liefert JSON. Düsseldorf hatte am 2026-12-13 2509 Angebote, `limit` wirkt.
+- Fund: je Angebot für 0–3 („0 bis 1 Jahre“ oder „1 bis 3 Jahre“ in `alter`; „altersunabhängig“ zählt nicht) die Website des Anbieters, ohne sie die des Trägers. Jede Website kommt einmal, mit der Zahl ihrer Angebote. Eine Lage außerhalb der bbox fällt weg, ein Angebot ohne Lage bleibt. Eine URL ohne Schema bekommt `https://`.
+- Die Seitengrenze warnt, wenn weniger Angebote als `totalcount` kommen oder so viele wie `limit`.
+- **Abweichung:** Die Anbieterliste `fhianbieter/public` ist seit der neuen Oberfläche eine HTML-Seite, die ihre Einträge per Skript nachlädt. Ohne Browser enthält sie keine Namen, deshalb fehlt sie. Ob sie Anbieter ohne Angebot im Fenster bringt, zeigt erst das Düsseldorfer Eval auf `plan-0039`; dann wird ihr Endpunkt gesucht.
+- Auf `main` liegen nur Parser und Abruf. Der Eintrag `duesseldorf` mit `{ quelle: "navigator", params: { einrichtungId: 39 } }` kommt als Commit auf `plan-0039` (Voraussetzungen).
+
+**Tabelle und Lauf:**
+- `DISCOVER_SOURCES` (`lib/discover-sources.ts`, Schema `SourceUse` je Quelle) nennt auch `klaerfall`, `sammelkalender` und `linkliste`; der Lauf fragt alle drei über `usesSource` ab. Nürnberg und Fürth haben diese drei und `kikudoo`.
+- Reihenfolge im Lauf: Klärfälle, Sammelkalender, Verzeichnisse, Plattformen, Websuche. Die Plattformen holt `DiscoverDeps.sourceFinds` (`io/discover-sources.ts`, `fetchPlatformSource`). Ein Ausfall wird Hinweis „Quelle <quelle> nicht abrufbar: …“, die übrigen Quellen laufen weiter.
+- **Bekannte Website** (`knownAsHints`, wie `aggregatorFinds`): gleicher Host wie ein Katalog-Anbieter und ähnlicher Name (`similarName`). Eine neue Unterseite wird Hinweis „<id>: neue Programmseite? …“, Startseite und bekannte Seiten fallen still weg. Ein anderer Name auf derselben Website und jeder Fund auf einer geteilten Website (Plattform, Dachseite) bleiben Kandidaten, nach dem Grundsatz „lieber Dublette als verschluckter Anbieter“.
+- Ein in Fürth verworfener kikudoo-Fund wird in Nürnberg noch einmal bewertet, denn `zurueckgestellt` gilt je Region. Das ist bei der Websuche genauso.
+- **Höflichkeit:** ein Abruf je Quelle und Region über `fetchJson` aus `io/http.ts` (User-Agent der Pipeline, robots.txt, `Crawl-delay`). Zwischen den Abrufen der zwei Regionen liegt die ganze Prüfung der ersten, ein eigener Abstand ist nicht nötig.
+
+**`tools: "search"`** (E3): `io/llm.ts` kennt `none`, `search` (nur `WebSearch`) und `web`. Die Websuche nutzt `search`, und `discover-search.md` sagt, dass das Modell keine Seiten abrufen kann. `web` hat keinen Aufrufer mehr. Es entfällt, wenn der Eval-Lauf unten keine Einbuße der Websuche zeigt.
+
+**Nicht in Teil 1:**
+- Namenssuche, Portaltreffer, `title` und `headings` in `extractPage`, Stufe „aufgelöst“;
+- Begriffsgruppen samt `SEARCH_MAX_TURNS` 30, `max(25)` und `--terms`;
+- Zeit je Region, Klärfälle aus robots.txt, Befund B-2, U7;
+- Wiederholung der Suche bei `error`.
+
+**Prüfung:**
+- `pnpm verify` grün.
+- E2E: Die neuen Fixtures unter `tests/fixtures/` lösen die volle Auswahl aus. Lokal lief `pnpm e2e:local --affected` (`app`, `theme`): 36 bestanden. Den Rest fährt die CI auf `main`.
+- `node scripts/change-size.ts`: keine Kleinänderung (neue Dateien). Ohne Tests und Fixtures sind es etwa 400 Zeilen, also folgt `/arch-review`.
+
+**Nächster Eval-Lauf (Teil 1).** `discover.yml` per `workflow_dispatch` mit `eval: true`, `modus: trocken`, ohne `region`, `model` und `effort` leer (Opus high), auf dem Commit dieses Teils. Ein Lauf, wie S4 es je Teilschritt vorsieht. Er misst:
+1. die Ziele 1–4 gegen die Abnahme A/B (Mittel 72,5 %, 70 %, 0,5 falsch, 81 %);
+2. „gefunden je Quelle“ mit `kikudoo`: erwartet sind Funde, aber kein Anbieter der Stichprobe;
+3. die Wirkung von `tools: "search"`: Funde je Suchbegriff und Suchen „ohne gültige Antwort“ gegen A/B. Ziel 1 darf nicht unter A/B fallen; fällt es, ist das ein Befund zu E3 vor Teil 2;
+4. die Neuzugänge aus kikudoo: Jede neue Aufnahme braucht ein Urteil in `evals/discover-urteile.json` (Ziel 3);
+5. die Hinweise: kein „Quelle kikudoo nicht abrufbar“ und keine Warnung zur Seitengrenze.
+
+Die Kosten liegen etwa bei A/B ($51, 95 Minuten), dazu kommen bis zu 23 Kandidaten aus kikudoo je Region.
 
 ## Nutzerentscheide
 

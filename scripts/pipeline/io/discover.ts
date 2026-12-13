@@ -1,5 +1,5 @@
 /**
- * `pnpm pipeline discover` (Plan 0032, E7): je Region Kandidaten sammeln (Sammelkalender, Verzeichnisse, Websuche),
+ * `pnpm pipeline discover` (Plan 0032, E7): je Region Kandidaten sammeln (Quellen nach `DISCOVER_SOURCES`, Websuche),
  * vorfiltern, bewerten, geocodieren, Ertragsbeweis über `refreshProvider` (derselbe Extraktionsweg wie der Nachtlauf,
  * E1), IDs vergeben und im Modus live je Anbieter committen (G1, G2, G3, G4). Zustand `data/discover/<region>.json`,
  * Kosten nach `runs/<datum>/discover/kosten.jsonl` und eine Zeile je Region nach `data/kosten.csv`.
@@ -52,6 +52,7 @@ import {
   withoutLinks,
   withoutPages,
 } from "../lib/discover-pages.ts";
+import { DISCOVER_SOURCES, isPlatform, knownAsHints, type PlatformUse, usesSource } from "../lib/discover-sources.ts";
 import { DiscoverState, emptyState, type Ort } from "../lib/discover-state.ts";
 import { matchTermine, type Stufe, type Termin, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
@@ -71,6 +72,7 @@ import {
 import { hostOf, normalizeUrl } from "../lib/url.ts";
 import { GateError } from "./discover-git.ts";
 import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
+import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import { readCatalog, readJson, writeJson } from "./files.ts";
@@ -121,6 +123,8 @@ export interface DiscoverDeps {
     aggregators: readonly Provider[],
     today: string,
   ): Promise<Candidate[]>;
+  /** Plattform-Quelle der Region (`fetchPlatformSource` aus `io/discover-sources.ts`, Plan 0050, E2); wirft bei Ausfall */
+  sourceFinds(use: PlatformUse, region: RegionId): Promise<PlatformResult>;
   freeDays: typeof loadFreeDays;
 }
 
@@ -166,7 +170,7 @@ export interface DiscoverOptions {
 
 const SEARCH_PROMPT = fileURLToPath(new URL("../prompt/discover-search.md", import.meta.url));
 const ASSESS_PROMPT = fileURLToPath(new URL("../prompt/discover-assess.md", import.meta.url));
-/** Websuche: mehrere Suchen und Seitenabrufe plus Abschluss über StructuredOutput (S1.1: mindestens 8) */
+/** Websuche: mehrere Suchen plus Abschluss über StructuredOutput (S1.1: mindestens 8); Seiten ruft der Code ab */
 const SEARCH_MAX_TURNS = 10;
 /** Bewerten ohne Werkzeuge: Antwort plus Abschluss (S1.1: mindestens 3) */
 const ASSESS_MAX_TURNS = 3;
@@ -221,7 +225,8 @@ export function createDiscoverModel(
       step("search", `suche:${term}`, {
         systemPromptFile: SEARCH_PROMPT,
         user: searchMessage(term, region),
-        tools: "web",
+        // nur WebSearch: jede URL ruft danach der Seitenfinder mit robots.txt ab (Plan 0050, E3; ADR 0033, Punkt 1)
+        tools: "search",
         schema: searchResponseSchema(),
         maxTurns: SEARCH_MAX_TURNS,
         signal,
@@ -411,25 +416,27 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       if (!o.dryRun) state = addKlaerfall(state, find, grund, art, o.today);
     };
 
-    // 1. Kandidaten aus Sammelkalendern und Verzeichnissen (Code)
+    // 1. Kandidaten aus den Quellen der Region (Code, `DISCOVER_SOURCES`, Plan 0050, E2)
     const inRegion = catalog.filter((p) => p.region === region);
     // offene Klärfälle zuerst: sie hängen nicht davon ab, dass die Websuche sie wieder liefert (Quelle `klaerfall`)
-    const finds: Find[] = [...klaerfallFinds(state, o.today)];
-    try {
-      const fromAggregators = aggregatorFinds(
-        await o.deps.aggregatorCandidates(
+    const finds: Find[] = usesSource(region, "klaerfall") ? [...klaerfallFinds(state, o.today)] : [];
+    if (usesSource(region, "sammelkalender"))
+      try {
+        const fromAggregators = aggregatorFinds(
+          await o.deps.aggregatorCandidates(
+            catalog,
+            inRegion.filter((p) => p.role === "aggregator"),
+            o.today,
+          ),
           catalog,
-          inRegion.filter((p) => p.role === "aggregator"),
-          o.today,
-        ),
-        catalog,
-      );
-      finds.push(...fromAggregators.finds);
-      report.hints.push(...fromAggregators.hints);
-    } catch (e) {
-      report.hints.push(`Sammelkalender nicht abrufbar: ${reasonOf(e)}`);
-    }
-    for (const dir of inRegion.filter((p) => p.role === "verzeichnis"))
+        );
+        finds.push(...fromAggregators.finds);
+        report.hints.push(...fromAggregators.hints);
+      } catch (e) {
+        report.hints.push(`Sammelkalender nicht abrufbar: ${reasonOf(e)}`);
+      }
+    const directories = usesSource(region, "linkliste") ? inRegion.filter((p) => p.role === "verzeichnis") : [];
+    for (const dir of directories)
       for (const g of dir.programme.filter((x) => x.kind === "html" && !x.render && x.use !== "info" && !x.blocked)) {
         try {
           const page = await o.deps.fetchPage(g.url);
@@ -439,8 +446,18 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           report.hints.push(`Verzeichnis ${dir.id} (${g.url}) nicht abrufbar: ${reasonOf(e)}`);
         }
       }
+    // Plattformen (navigator, kikudoo): ein Ausfall kostet nur ihre Funde, der Bericht nennt ihn (E2)
+    for (const use of DISCOVER_SOURCES[region].filter(isPlatform))
+      try {
+        const r = await o.deps.sourceFinds(use, region);
+        const known = knownAsHints(r.finds, catalog);
+        finds.push(...known.finds);
+        report.hints.push(...r.hints, ...known.hints);
+      } catch (e) {
+        report.hints.push(`Quelle ${use.quelle} nicht abrufbar: ${reasonOf(e)}`);
+      }
 
-    // 2. Websuche (Modell, tools: web), ein Aufruf je Suchbegriff
+    // 2. Websuche (Modell, nur WebSearch), ein Aufruf je Suchbegriff
     for (const term of o.terms) {
       if (halted()) break;
       const r = await o.deps.search(term, region, controller.signal);
