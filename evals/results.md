@@ -101,6 +101,8 @@ Seit Plan 0049, Nachtrag 5 ist Ziel 1 ein Nutzenmaß und kein Gate mehr. Erreich
 
 Kontrolllauf N5-2 (Plan 0049, Nachtrag 5; Zeile 48986746321, Code mit K, H2 und Blätter-/Formularausschluss): Seed 49 zieht dieselben 8 erkennbaren Seiten wie Lauf 1 von D2 (`neu` überall „nein“) und findet alle 8, also nicht schlechter; bestanden. Ziel 4: höchstens 30 gezählte Abrufe und höchstens 5 Beweise je Anbieter, eingehalten. `evals/pflege-ziel1-gemessen.json` bleibt unverändert, denn der Lauf brachte keine neue Seite.
 
+Kontrolllauf N6-2 (Plan 0049, Nachtrag 6; Lauf 49030888993, Code mit S, B und G, Seed 49 auf dem neuen Pool von 21 Seiten): 5 von 7 erkennbaren Seiten gefunden (71 %). Ziel 1 bleibt als Nutzenmaß erreicht (gepoolt ≥ 70 %). Verfehlt: mutherstudio (Budget, 10 s `Crawl-delay`), happy-bellies (nicht erreicht). Befund: zoff-harmonie steht als „nicht erkennbar (ohne Kleinkindbezug)“, die wahre Ursache ist aber der Host über 10 s `Crawl-delay` (Plan 0063), den der Seitenfinder überspringt. Der Ursachentext ist ungenau (offen).
+
 ## Seitenfinder – Ziel 2, nur echte Programmseiten
 
 Plan 0049, Nachtrag 5, Schritt F: Trockenlauf der Pflege für `vgn` in Actions (`discover.yml`, `lauf=pflege`, `modus=trocken`, `only=<Hälfte>`), Modell Haiku/`high`. Ein Agent bereitet das Urteil je Seite unter „würde anhängen“ vor (Abruf, Vergleich mit Katalog und `data/offers.json`), der Nutzer bestätigt. Soll: mindestens 90 % bestätigte Programmseiten je Trockenlauf, bei weniger als 10 Seiten kein falscher Anhang. Über beide Trockenläufe braucht es mindestens 10 geurteilte Seiten. Urteile: Programmseite des Anbieters (richtig); fremder Veranstalter, zweite Fassung, Blätter- oder Formularseite, kein Angebot für 0–3, veraltet, anderes (falsch).
@@ -137,6 +139,54 @@ Trockenlauf 1, erste Hälfte (Lauf 48990142969):
   - Verdrängungen durch H2: 0, kein Kandidat hatte `regelmäßig mit Uhrzeit`.
 - **Mindestzahl:** bisher 6 geurteilt, davon 4 gewertet.
 - **Befund:** st-martin-nuernberg.de setzt `Crawl-Delay: 60` (Sekunden), der Lauf rief dort 30 Seiten in etwa 86 s ab. Die Pipeline beachtet `Crawl-delay` nicht (Plan 0063). (Korrigiert nach dem Review von Nachtrag 6: Die frühere Angabe 60200 war ein Messfehler mit curl.)
+
+Trockenlauf 2 (S2, Plan 0049, Nachtrag 6), mit der Spalte „nur berichtet (davon Überschneidung, davon Programmseiten)“:
+
+| Datum | Lauf | Hälfte | Code | Anbieter | würde anhängen | davon Programmseiten (bestätigt) | Quote | Quote je Signalgrund | davon zweiter Versuch | N4 | Ziel 4 | Budget | nur berichtet (davon Überschneidung, davon Programmseiten) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-12/13 | 49034543686 (55, Ende am Zeitbudget) + 49088060189 (`only`, 11) | alle (66, S2) | 15b67b53 | 66 | 7, davon 5 neu gewertet (2 schon in TL1: BRK, famalie) | 1 | 1/5 = 20 %, verfehlt; mit den TL1-Seiten 3/7 | H –, gepoolt 1/1; H2 –, gepoolt kein Kandidat; `künftige Daten` 0/3; `Wochentag mit Uhrzeit` 1/2 | 0 (Schatten: 61 zweite Versuche, 2 hätten zu `anhaengen` gewechselt, beide bei Anbietern mit `termineHints`) | 1 (Gugelrund `-6`, nur berichtet; gepoolt 3) | A: höchstens 33 gezählte Abrufe (Ohana, Weiterleitungen beim letzten Abruf), sonst ≤ 31; B: ≤ 30; ≤ 5 Beweise | A grün (nur gemessen), B nicht gemessen (0 Anhänge) | 4 (2 Überschneidung, davon 0 Programmseiten; 2 mit G: Gugelrund `-6` kein Angebot für 0–3, hebanne-schulz schon in TL1) |
+
+Urteile bestätigt (Nutzer, 2026-12-13):
+
+| Anbieter | URL | Signalgrund | Versuch | Urteil | Grund |
+|---|---|---|---|---|---|
+| ev-langwasser-miniclubs | http://www.evangelisch-in-langwasser.de/files/download/Gemeindebrief2026/EiL2612f%20web.pdf | 36 künftige Daten | erster | zweite Fassung | Gemeindebrief Dez./Jan. mit beiden MiniClubs aus dem Bestand (Passionskirche Do 9–10:30, Bonhoeffer Mo 15–17). Das „neue“ Mo 13–16 am 11./25.01. ist ein Lesefehler, die Zeit gehört zur HandarbeitsGruppe (S. 12). Nur durch S freigegeben, mit dem alten `slot()` wäre die Seite deckungsgleich gewesen. |
+| ev-suedstadt-krabbelgruppen | https://www.evangelischimsueden-nuernberg.de/ | 11 künftige Daten | erster | zweite Fassung | Startseite mit ET-Slider. „Di 9 Uhr Eltern-Kind-Gruppe“ ist laut ET (`ID=8289397`, `vid=559`) die Gruppe der Christuskirche Steinbühl, Di 9–11, schon im Bestand (`qez45y1h`). Der Beweis setzte den Ort Gustav-Adolf-Gedächtniskirche ohne Endzeit, darum griffen weder Abdeckung noch B. |
+| muetterzentrum-fuerth | https://www.muetterzentrum-fuerth.de/interkulturelle-angebote.html | 2× Wochentag mit Uhrzeit | erster | zweite Fassung (Grenzfall) | Mehrsprachige Fassung der Offenen Krabbelgruppe, die auch auf der Katalogseite `kurse-kopie.html` steht (dort Mi 15–17, hier Mi ab 14:30). Im Bestand fehlt die Gruppe, weil der Nachtlauf sie aus `kurse-kopie.html` nicht zieht. |
+| musikschule-fuerth | https://www.musikschule-fuerth.de/unterricht/eltern-kind-kurse/?type=2026 | 7 künftige Daten | erster | zweite Fassung | Markdown-Fassung der Katalogseite (`rel="alternate" type="text/markdown"`), K griff wegen des anderen Texts nicht. Neu sind nur die Maxis, beim Kursbeginn 3–4 J., also auch kein Angebot für 0–3. |
+| post-sv-nuernberg | https://post-sv.de/sport/ballsport/postis-ballschule/ | 2× Wochentag mit Uhrzeit | erster | Programmseite | Eigene Seite „Postis Ballschule“ mit 5 Bambini-Gruppen (2–4 J. mit Eltern), nicht im Bestand. Gr. 3 (Gretel-Bergmann-Schule, Langwasser) steht ohne Katalogort beim Hallenbad Ebensee. |
+
+Nicht neu gewertet (schon in Trockenlauf 1 bestätigt, `normalizeUrl` gleich): brk-familienzentrum `…/auf-entdeckungsreise-mit-papa-1.html`, famalie-fuerth-familienzentrum `…/fenkid-kurse-fuerth`.
+
+Nur berichtet (ohne Wertung für Ziel 2):
+
+| Anbieter | URL | Grund | Urteil |
+|---|---|---|---|
+| ev-lutherkirche-hasenbuck | https://www.lutherkirche-nuernberg.de/gruppen-und-kreise | Überschneidung (Di 10–12 neben ET Di 10:30–11:30) | zweite Fassung, B hat recht (in TL1 als Anhang geurteilt) |
+| ev-lutherkirche-hasenbuck | https://www.lutherkirche-nuernberg.de/gruppen-und-kreise/kinder-und-jugendliche | Überschneidung (wie oben) | zweite Fassung, B hat recht |
+| hebammenpraxis-gugelrund | https://www.gugelrund.de/kurse-2/rueckbildungsgymnastikkurs-6.html | Hinweis an einer Terminseite (G) | kein Angebot für 0–3, zählt für N4 |
+| hebanne-schulz | https://www.hebanne-schulz.de/rueckbildung/ | Hinweis an einer Terminseite (G) | Programmseite (TL1), zählt nicht für N4 |
+
+Trockenlauf 2 (Läufe 49034543686 und 49088060189):
+- **Liste und Ende:** Die Liste ist auf 15b67b53 nachgerechnet (66). Lauf A endete am Zeitbudget nach 55 (`abort: zeit`, Ampel deshalb rot), Lauf B pflegte mit `only` die übrigen 11. Alle 66 sind gepflegt.
+- **Dauer und Aufrufe:** 120 + 16 Min., 143 + 16 Aufrufe (0,26 $, Schätzung). Je Anbieter sind das etwa 2,2 Min. wie in TL1. Für 66 reicht das Zeitbudget von 120 Min. nicht. Live ist das hingenommen, denn die Reihenfolge nach dem letzten Pflegedatum lässt keinen verhungern.
+- **Kandidaten:** A 81 (anhaengen 9, davon 2 nur berichtet mit G; deckungsgleich 16, davon 2 Überschneidung; ohne-ertrag 56), B 11 (deckungsgleich 6, ohne-ertrag 5).
+- **Ergebnis:**
+  - Ziel 2 ist verfehlt: 1 von 5, mit 4 falschen Anhängen. Keiner liegt an H, H2, K oder dem Ausschluss. Einer (Langwasser) kam erst durch die Korrektur S, die als Fehlerbehebung bleibt. Wie es weitergeht, entscheidet der Nutzer (Plan 0049, „Zwischenstand nach Trockenlauf 2“).
+  - B hat bei beiden Überschneidungen recht. Drei der vier falschen Anhänge sind aber zweite Fassungen, die B nicht trifft. Die Ursachen sind ein Lesefehler mit Teilüberlappung, ein falscher Ort ohne Endzeit und eine Lücke im Bestand. Dazu kommt eine Markdown-Kopie über `rel="alternate"`, die K nicht erkennt.
+- **N4 = 1** (Gugelrund Rückbildung, nur berichtet). G hält die Seite zurück, gepoolt sind es 3.
+- **K und Ausschluss:**
+  - K nahm 7 Seiten (Startseiten-Zwillinge, `index.php`-Adressen, PDF mit Cache-Parameter, doppelter Query-String, Subdomain-Kopie), keine fehlende Programmseite darunter.
+  - Der Ausschluss nahm 3 Seiten mit Signal:
+    - fbs `/kursprogramm/anmeldung/`, richtig;
+    - post-sv `/kursanmeldung/?Kurse_submit`, die Kurssuche des Vereins, ihre 0–3-Kurse stehen schon im Bestand;
+    - Bär `kurssuche?start=75`, Blätterseite mit Babyschwimmen Sa an zwei Orten, die der Katalog nicht kennt. Das ist ein Befund für den Katalog.
+  - Ohne Signal nahm der Ausschluss 4 Blätterseiten (`page=`, `start=`) und 5 Formularseiten. Über `seite`/`pg` gab es keine.
+  - Prüffall Grenze von K: leer.
+  - Verdrängungen durch H2: 0, kein Kandidat hatte `regelmäßig mit Uhrzeit`.
+- **Mindestzahl:** 4 (TL1) + 5 (S2) = 9 gewertet, also fehlt 1. N6-4 frühestens ab 2027-01-10, sofern der neue Nachtrag ihn vorsieht.
+- **Crawl-delay (Plan 0063):** Über der Grenze von 10 s lagen st-martin-nuernberg.de, aktuelles-und-medien.stadtkirche-nuernberg.de und zoff-harmonie.de, je 60 s. Sie wurden nicht abgerufen, und 3 Anbieter hatten 0 Abrufe. mutherstudio.com (10 s) kostete 7,9 Min. Wartezeit, diefamilienbox.de (5 s) 1,7 Min.
+- **Befund Höflichkeit:** musikschule-fuerth.de (9) und bindungsorientierte-familienbegleitung.de (4) antworteten mit HTTP 429.
 
 ## Extraktion
 

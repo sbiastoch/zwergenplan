@@ -1,6 +1,6 @@
 # Plan 0050 – Entdecken: wenige gute Quellen, Seitenfinder, keine technischen Verluste
 
-Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; S4 Teil 1 (`navigator`, `kikudoo`, `tools: "search"`) umgesetzt am 2026-12-13, `/arch-review` eingearbeitet, Eval-Lauf offen)
+Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; S4 Teil 1 (`navigator`, `kikudoo`, `tools: "search"`) umgesetzt am 2026-12-13, `/arch-review` eingearbeitet, live seit 99903d2; Eval-Lauf offen, wartet auf einen geplanten Nachtlauf bzw. Plan 0064)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`):
@@ -1024,6 +1024,8 @@ Ein Teil der Lücke ist Varianz der Suche: Je Lauf blieben zwei Suchen ohne gül
 6. der Anteil der kikudoo-Funde mit Klärfall „Fund-Seite leer“: Ziel 0. Ist er größer, rendert der Seitenfinder die Profile nicht im Browser; das ist ein Befund vor Teil 2.
 
 Die Kosten liegen etwa bei A/B ($51, 95 Minuten), dazu kommen bis zu 23 Kandidaten aus kikudoo je Region.
+
+**Zwischenstand (2026-12-13).** S4 Teil 1 ist live seit 99903d2. Der Eval-Lauf oben ist noch nicht gestartet. Die Sperre aus Plan 0062 lehnt einen Eval ab, solange der geplante Nachtlauf zum Termin 01:30 UTC nicht als `schedule`-Lauf gekommen ist. Seit dem 2026-12-12, 15:56 UTC kam keiner. Plan 0064 soll das lösen, er liegt als Plan vor. Der Eval startet, sobald die Sperre ihn zulässt: nach dem nächsten geplanten Nachtlauf oder mit Plan 0064 nach einem Nachtlauf von Hand. Danach folgen die Urteile zu den neuen kikudoo-Funden, der Rest von S4 (Namenssuche, Begriffsgruppen, bei Bedarf kidsgo, Klärfälle zu robots.txt, zwei Abschlussläufe), dann S5 bis S7.
 
 ## Nutzerentscheide
 
