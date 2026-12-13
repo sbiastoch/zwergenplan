@@ -6,9 +6,10 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein (FreiRaum)",
-     "summary": "Offener Vormittagstreff im FreiRaum der Markuskirche für Familien mit Kindern. Einfach vorbeikommen, keine Anmeldung nötig; Termine montags 9–11 Uhr.",
+     "title": "Offene Tür für Groß und Klein (montags)",
+     "summary": "Offener Treff für Familien mit Kindern aller Altersstufen im FreiRaum der Markuskirche, ohne Anmeldung. Montags 9–11 Uhr, Einstieg jederzeit möglich.",
      "topics": [
+      "eltern-kind-gruppe",
       "elterntreff"
      ],
      "format": "regelmaessig",
@@ -16,41 +17,25 @@
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8275183.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
+     "category": "krabbel-spielgruppen",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, keine Anmeldung"
+      "note": "Offener Treff, einfach vorbeikommen"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-14T09:00",
-        "end": "2026-12-14T11:00"
-       },
-       {
-        "start": "2026-12-21T09:00",
-        "end": "2026-12-21T11:00"
-       },
-       {
-        "start": "2027-01-11T09:00",
-        "end": "2027-01-11T11:00"
-       },
-       {
-        "start": "2027-01-18T09:00",
-        "end": "2027-01-18T11:00"
-       },
-       {
-        "start": "2027-01-25T09:00",
-        "end": "2027-01-25T11:00"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:00",
+      "end": "11:00",
+      "from": "2026-12-14",
+      "skipHolidays": true
      }
     }
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-13": "c183777716888a284520311a950abca033909498169433e77c06d84961b936a8",
     "2026-12-14": "71e85c456bb369c19aa542f392afd45e687e0526b1b1bb42d5029526312a0c94",
     "2026-12-15": "8e6377072a13f087b5353b4f96486a2860bdc54ca13051e72c89503e3f04c967",
     "2026-12-16": "4c34c0446d6a9bc9b6c0eb7c5307fdf8679afa87b3a82298a4f324a6f0f3bc9b",
@@ -200,8 +185,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
-   "changedAt": "2026-12-11T18:00:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -209,11 +194,10 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Café für Alle – offenes Familiencafe (dienstags)",
-     "summary": "Offenes Café für Familien und alle Interessierten im FreiRaum der Markuskirche, bei gutem Wetter draußen vor der Kirche. Kaffee und Kuchen gegen Spende, Kinder dürfen spielen, gelegentlich gibt es Basteln oder Bilderbuchkino. Einfach vorbeikommen. Die Seite nennt widersprüchlich 14–17 Uhr und 15–18 Uhr.",
+     "title": "Café für Alle (Familien mit Kindern, dienstags)",
+     "summary": "Offener Treff für Familien mit Kindern jeden Alters bei Kaffee und Kuchen gegen Spende, ab und zu mit Basteln und Bilderbuchkino. Bei schönem Wetter draußen, sonst im FreiRaum. Die Seite nennt widersprüchliche Zeiten (14–17 Uhr bzw. 15–18 Uhr).",
      "topics": [
-      "elterncafe",
-      "elterntreff"
+      "elterncafe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -224,7 +208,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Einfach vorbeikommen; Fragen an Lisa Betz, platzfueralle@n-gibitzenhof.de"
+      "note": "Offener Treff, einfach vorbeikommen"
      },
      "schedule": {
       "kind": "weekly",
@@ -238,19 +222,19 @@
      }
     }
    ],
-   "inputHash": "e237e1245f80a157cbe222417246cf541c0ca972ef6178e54ab6c78ef1180e6a",
+   "inputHash": "e3f4e555659f435a932a2714f51d5a6cc468cb146a6cb1528e2036629452a7b6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
-   "changedAt": "2026-12-11T18:00:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familien-kinder/": {
    "events": [],
-   "inputHash": "bd3cfb76beeee46af31a1770ff6b4273db25cd285a875a09c66f190092279aca",
+   "inputHash": "b6059f4a4109b9af8a1da4d94191337a25a73b6930f80bddde4920df94305150",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -312,7 +296,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "sources": [
     "evtermine"

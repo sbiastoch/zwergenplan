@@ -6,20 +6,25 @@
     {
      "providerId": "ev-lutherkirche-hasenbuck",
      "venueId": "ev-lutherkirche-hasenbuck",
-     "title": "Krabbelgruppe Lutherkirche Hasenbuck (Dienstag 10:30)",
-     "summary": "Treffen für Krabbelkinder im Keller des Pfarramts (Zugang vom Garten). Der Kalender nennt die Termine 15. und 22.12.2026; Anmeldung und Kosten bitte beim Pfarramt erfragen.",
+     "title": "Krabbelgruppe Lutherkirche Hasenbuck",
+     "summary": "Krabbelgruppe für Kleinkinder mit Eltern, dienstags im Pfarramt-Keller (Zugang vom Garten). Im Kalender stehen nur die Termine 15.12. und 22.12.; zu Anmeldung, Kosten und Plätzen fehlen Angaben, bitte im Pfarramt erfragen.",
      "topics": [
-      "krabbelgruppe"
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8146750.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=571",
      "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung; beim Pfarramt Lutherkirche nachfragen."
+      "note": "Keine Angabe zu Plätzen oder Anmeldung; beim Pfarramt Lutherkirche erfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -38,7 +43,6 @@
    ],
    "inputHash": "a0108ccb4f8fe493aff87dbcab8df70cdbb41277343519898856532532a985f6",
    "dated": {
-    "2026-12-13": "ffdf6a80826e306c793b6de4f09943eccd448a0d96c796b08a85498533ffdbc8",
     "2026-12-15": "d522839e87e16f1d0c44288f7bc00e832971f85981ce3ec37a30abe896eaee40",
     "2026-12-16": "aac5c4e2eaa44ed5b381b4032219994f8d6b780289ffa14321d575a958dab1d8",
     "2026-12-17": "3f4d3d3a7982da7de5b2ba137b3eeca11e45568ce3bd4465e8c853d1e24d98e1",
@@ -66,8 +70,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "4997115d57eea8441ea456e2b3761ec206a77bdc46a1b3ec23688c24be8d9b27"
   },
   "kandidaten": {
@@ -116,7 +120,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"

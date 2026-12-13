@@ -6,11 +6,11 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe dienstags (3 Monate–3 Jahre)",
-     "summary": "Treffen für Eltern mit Babys und Kleinkindern im Haus der Begegnung in Fischbach. Im Kalender steht der Termin am 15.12.2026; weitere Termine und Anmeldung bitte bei der Gemeinde erfragen.",
+     "title": "Mutter-Kind-Gruppe (3 Monate–3 Jahre) – Dienstag, 15.12.26",
+     "summary": "Treffen für Eltern mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung in Fischbach. Kosten und Anmeldung stehen im Kalender nicht; bei der Gemeinde nachfragen.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "krabbelgruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung und Kosten laut Kalender nicht angegeben; bei der Gemeinde erfragen."
+      "note": "Keine Angabe zur Anmeldung; bei der Gemeinde nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -39,11 +39,11 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe donnerstags (3 Monate–3 Jahre)",
-     "summary": "Treffen für Eltern mit Babys und Kleinkindern im Haus der Begegnung in Fischbach. Im Kalender steht der Termin am 17.12.2026; weitere Termine und Anmeldung bitte bei der Gemeinde erfragen.",
+     "title": "Mutter-Kind-Gruppe (3 Monate–3 Jahre) – Donnerstag, 17.12.26",
+     "summary": "Treffen für Eltern mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung in Fischbach. Kosten und Anmeldung stehen im Kalender nicht; bei der Gemeinde nachfragen.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "krabbelgruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -57,7 +57,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung und Kosten laut Kalender nicht angegeben; bei der Gemeinde erfragen."
+      "note": "Keine Angabe zur Anmeldung; bei der Gemeinde nachfragen."
      },
      "schedule": {
       "kind": "dates",
@@ -72,7 +72,7 @@
    ],
    "inputHash": "0d786924c6f71bec5dc879f39c8ed104c247624126309ab6770b95fd7b007770",
    "dated": {
-    "2026-12-13": "17c611b15c6e8c52449de5ef306e5e060f49855799f6815ef0e103a8c42a5d6b",
+    "2026-12-13": "ebb459430cebc74641da2440e49952fa704c7ffc8d8c291578a7867ded5b00c3",
     "2026-12-14": "67783402986ecb314ddec998a4ece3191cfd9862cadb21446a2da0d8db635f65",
     "2026-12-15": "82ba76a96a9def2bfe1e8b5d1bbac77805c39f1b06cb974934cbc39e4336406a",
     "2026-12-16": "17e05f644b7e26122f48aed58d00683419f65656577ed4b1219cf793e56b293b",
@@ -125,8 +125,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
-   "changedAt": "2026-12-12T17:30:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "d7bdfa5dfc673ef24ea44d79155ceb596d1cdbc06557d29dc3f2f911053987ba"
   },
   "kandidaten": {
@@ -264,7 +264,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-12T17:30:37+01:00",
+   "checkedAt": "2026-12-13T16:01:10+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
    "sources": [
     "evtermine"
