@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { haversineMeters } from "../../../../../src/domain/geo.ts";
 import { REGIONS } from "../../../../../src/domain/regions.ts";
+import { extractPage } from "../../html-extract.ts";
+import { findScope, wantsBrowser } from "../../site-crawl.ts";
 import { KikudooResponse, kikudooFinds, kikudooQuery } from "./kikudoo.ts";
 
 /** Aufbau wie die Antwort vom 2026-12-13 (26 km um Nürnberg), Namen fiktiv */
-const snapshot = (): unknown =>
+const snapshot = (): Record<string, unknown> =>
   JSON.parse(
     readFileSync(new URL("../../../../../tests/fixtures/pipeline/api/kikudoo-locations.json", import.meta.url), "utf8"),
   );
@@ -67,9 +69,48 @@ describe("kikudoo (Plan 0050, E2)", () => {
 
   it("Seitengrenze: weniger Treffer als `count` gibt eine Warnung, sonst keine", () => {
     expect(kikudooFinds(response, REGIONS.nuernberg.bbox).warnings).toEqual([]);
-    const cut = KikudooResponse.parse({ ...(snapshot() as object), count: 200 });
+    const cut = KikudooResponse.parse({ ...snapshot(), count: 200 });
     expect(kikudooFinds(cut, REGIONS.nuernberg.bbox).warnings).toEqual([
       "kikudoo: 8 von 200 Treffern geliefert, Seitengrenze? Funde fehlen vielleicht",
     ]);
+  });
+
+  it("ohne `count`: keine Warnung; Treffer je Antwort für die Zeile im Bericht", () => {
+    const { count: _, ...rest } = snapshot();
+    const r = kikudooFinds(KikudooResponse.parse(rest), REGIONS.nuernberg.bbox);
+    expect(r.warnings).toEqual([]);
+    expect(r.treffer).toBe(8);
+  });
+
+  it("Aufbau geändert: Treffer da, aber keiner verwertbar → Warnung statt stiller null Funde (Arch-Review S4, M1)", () => {
+    const drift = KikudooResponse.parse({
+      results: [
+        { model_name: "Anbieter", titel: "Neu", lat: 49.45, lng: 11.07 },
+        { model_name: "Course", name: "Kurs", lat: 49.45, lng: 11.07 },
+      ],
+      count: 2,
+    });
+    expect(kikudooFinds(drift, REGIONS.nuernberg.bbox)).toEqual({
+      finds: [],
+      treffer: 2,
+      warnings: ["kikudoo: 2 Treffer, keiner verwertbar – Aufbau der Antwort geändert?"],
+    });
+    // leere Antwort ist kein Formatfehler
+    expect(kikudooFinds(KikudooResponse.parse({ results: [], count: 0 }), REGIONS.nuernberg.bbox).warnings).toEqual([]);
+  });
+
+  it("Profilseite ohne Browser: nur Cookie-Hinweis, als JavaScript-Seite erkannt, der Seitenfinder nimmt den Browser (Arch-Review S4, M2)", () => {
+    const url = "https://www.kikudoo.com/krabbelwerkstatt-lina";
+    const html = readFileSync(
+      new URL("../../../../../tests/fixtures/pipeline/html/kikudoo-profil.html", import.meta.url),
+      "utf8",
+    );
+    const page = extractPage(html, url);
+    expect(page.text).toMatch(/Cookies/);
+    expect(page.text.length).toBeLessThan(500);
+    expect(page.jsRendered).toBe(true);
+    expect(wantsBrowser({ status: 200, jsRendered: page.jsRendered, botWall: false, url }, findScope(url, []))).toBe(
+      true,
+    );
   });
 });

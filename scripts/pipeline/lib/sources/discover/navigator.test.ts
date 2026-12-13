@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { NAVIGATOR_LIMIT, NavigatorResponse, navigatorFinds, navigatorUrl } from "./navigator.ts";
 
 /** Aufbau wie die Antwort vom 2026-12-13 (`einrichtungId=39`, Düsseldorf), Namen und Adressen fiktiv */
-const snapshot = (): unknown =>
+const snapshot = (): Record<string, unknown> =>
   JSON.parse(
     readFileSync(
       new URL("../../../../../tests/fixtures/pipeline/api/navigator-searchredesign.json", import.meta.url),
@@ -55,9 +55,56 @@ describe("Familien-Navigator (Plan 0050, E2)", () => {
 
   it("Seitengrenze: weniger Angebote als `totalcount` oder so viele wie die Grenze geben eine Warnung", () => {
     expect(navigatorFinds(response, { einrichtungId: 39, bbox: BBOX }).warnings).toEqual([]);
-    const cut = NavigatorResponse.parse({ ...(snapshot() as object), totalcount: 4000 });
+    const cut = NavigatorResponse.parse({ ...snapshot(), totalcount: 4000 });
     expect(navigatorFinds(cut, { einrichtungId: 39, bbox: BBOX }).warnings).toEqual([
       "navigator:39: 8 von 4000 Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht",
     ]);
+  });
+
+  const U3 = ["0 bis 1 Jahre"];
+  const one = (over: Record<string, unknown>) => NavigatorResponse.parse({ data: [{ alter: U3, ...over }] });
+  const ctx = { einrichtungId: 39, bbox: BBOX };
+
+  it("Seitengrenze: so viele Angebote wie `limit` geben eine Warnung, auch ohne `totalcount`", () => {
+    const full = NavigatorResponse.parse({
+      data: Array.from({ length: NAVIGATOR_LIMIT }, () => ({ alter: ["3 bis 6 Jahre"], AnbieterName: "X" })),
+    });
+    expect(navigatorFinds(full, ctx).warnings).toEqual([
+      `navigator:39: ${NAVIGATOR_LIMIT} von ${NAVIGATOR_LIMIT} Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht`,
+    ]);
+  });
+
+  it("Aufbau geändert: Angebote da, aber keines mit Alter und Namen → Warnung (Arch-Review S4, M1)", () => {
+    const drift = NavigatorResponse.parse({ data: [{ age: ["0-1"], provider: "Neu" }], totalcount: 1 });
+    expect(navigatorFinds(drift, ctx)).toEqual({
+      finds: [],
+      treffer: 1,
+      warnings: ["navigator:39: 1 Angebote, keines verwertbar – Aufbau der Antwort geändert?"],
+    });
+  });
+
+  it("Website und Name gehören zusammen: Anbieter-URL ohne Anbieternamen nimmt den Träger (Arch-Review S4, Minor 2)", () => {
+    const r = navigatorFinds(
+      one({
+        AnbieterName: "",
+        AnbieterUrl: "https://kita-sonne.example.net/",
+        TraegerName: "Trägerverein Rhein",
+        TraegerUrl: "https://traegerverein-rhein.example.net/",
+      }),
+      ctx,
+    );
+    expect(r.finds.map((f) => [f.name, f.url])).toEqual([
+      ["Trägerverein Rhein", "https://traegerverein-rhein.example.net/"],
+    ]);
+    // ohne Träger-Website: kein Fund unter fremdem Namen
+    expect(
+      navigatorFinds(one({ AnbieterName: "", AnbieterUrl: "https://kita-sonne.example.net/", TraegerName: "T" }), ctx)
+        .finds,
+    ).toEqual([]);
+  });
+
+  it("eine Website braucht einen Host mit Punkt", () => {
+    expect(navigatorFinds(one({ AnbieterName: "A", AnbieterUrl: "keine Angabe" }), ctx).finds).toEqual([]);
+    expect(navigatorFinds(one({ AnbieterName: "A", AnbieterUrl: "siehe-flyer" }), ctx).finds).toEqual([]);
   });
 });

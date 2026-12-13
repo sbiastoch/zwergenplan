@@ -57,12 +57,20 @@ export function kikudooQuery(bbox: BBox): string {
 const inBox = (r: { lat?: number | null | undefined; lng?: number | null | undefined }, bbox: BBox) =>
   typeof r.lat === "number" && typeof r.lng === "number" && inBounds({ lat: r.lat, lon: r.lng }, bbox);
 
-/** Kandidaten der Region in der Reihenfolge der Antwort, je Profil einmal */
-export function kikudooFinds(response: KikudooResponse, bbox: BBox): { finds: Find[]; warnings: string[] } {
+/**
+ * Kandidaten der Region in der Reihenfolge der Antwort, je Profil einmal; `treffer` für die Zeile im Bericht. Hat die
+ * Antwort Treffer, aber keinen mit Anbieter und Lage, warnt sie: Der Aufbau hat sich wohl geändert, und null Funde
+ * wären sonst still (Arch-Review S4, M1).
+ */
+export function kikudooFinds(
+  response: KikudooResponse,
+  bbox: BBox,
+): { finds: Find[]; treffer: number; warnings: string[] } {
   const seen = new Map<
     string,
     { name: string; courses?: number; course?: string; city?: string | undefined; inside: boolean }
   >();
+  let usable = 0;
   for (const r of response.results) {
     const ref =
       r.model_name === "Provider" && r.slug && r.name
@@ -71,6 +79,7 @@ export function kikudooFinds(response: KikudooResponse, bbox: BBox): { finds: Fi
           ? r.provider
           : undefined;
     if (!ref || !SLUG.test(ref.slug)) continue;
+    if (typeof r.lat === "number" && typeof r.lng === "number") usable++;
     const entry = seen.get(ref.slug) ?? { name: ref.name.trim(), inside: false };
     if (r.model_name === "Provider") entry.courses = r.course_count ?? 0;
     else if (inBox(r, bbox) && entry.course === undefined) {
@@ -90,10 +99,15 @@ export function kikudooFinds(response: KikudooResponse, bbox: BBox): { finds: Fi
         : `Profil auf kikudoo, Kurs „${e.course}“${e.city ? ` in ${e.city}` : ""}`;
     return [{ name: e.name.slice(0, 160), url: `${PROFILE}${slug}`, warum: warum.slice(0, 400), quelle: "kikudoo" }];
   });
-  const count = response.count ?? response.results.length;
-  const warnings =
-    response.results.length < count
-      ? [`kikudoo: ${response.results.length} von ${count} Treffern geliefert, Seitengrenze? Funde fehlen vielleicht`]
-      : [];
-  return { finds, warnings };
+  const treffer = response.results.length;
+  const count = response.count ?? treffer;
+  const warnings = [
+    ...(treffer < count
+      ? [`kikudoo: ${treffer} von ${count} Treffern geliefert, Seitengrenze? Funde fehlen vielleicht`]
+      : []),
+    ...(treffer > 0 && usable === 0
+      ? [`kikudoo: ${treffer} Treffer, keiner verwertbar – Aufbau der Antwort geändert?`]
+      : []),
+  ];
+  return { finds, treffer, warnings };
 }

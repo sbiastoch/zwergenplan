@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { REGION_IDS } from "../../../src/domain/regions.ts";
-import { type Provider, ProvidersFile } from "../../../src/domain/schema.ts";
+import { type Anbieter, type Provider, ProvidersFile } from "../../../src/domain/schema.ts";
 import type { Find } from "./discover.ts";
-import { DISCOVER_SOURCES, isPlatform, knownAsHints, SourceUse, usesSource } from "./discover-sources.ts";
+import { DISCOVER_SOURCES, isPlatformUse, knownAsHints, SourceUse, usesSource } from "./discover-sources.ts";
 
 const fixtureCatalog: Provider[] = ProvidersFile.parse(
   parse(readFileSync(new URL("../../../tests/fixtures/providers.yaml", import.meta.url), "utf8")),
@@ -32,19 +32,21 @@ describe("Quellen je Region (Plan 0050, E2)", () => {
       for (const q of ["klaerfall", "sammelkalender", "linkliste", "kikudoo"] as const)
         expect(usesSource(region, q)).toBe(true);
       expect(usesSource(region, "navigator")).toBe(false);
-      expect(DISCOVER_SOURCES[region].filter(isPlatform).map((u) => u.quelle)).toEqual(["kikudoo"]);
+      expect(DISCOVER_SOURCES[region].filter(isPlatformUse).map((u) => u.quelle)).toEqual(["kikudoo"]);
     }
   });
 });
 
 describe("knownAsHints (E2: Funde bekannter Websites werden Hinweise)", () => {
-  const own: Provider = {
-    ...(fixtureCatalog[0] as Provider),
+  const base = fixtureCatalog.find((p): p is Anbieter => p.role === "anbieter");
+  if (!base) throw new Error("Fixture-Katalog ohne Anbieter");
+  const own: Anbieter = {
+    ...base,
     id: "krabbel-eigen",
     name: "Krabbelwerkstatt Lina",
     url: "https://krabbelwerkstatt-lina.example.net/",
     programme: [{ url: "https://krabbelwerkstatt-lina.example.net/kurse", kind: "html", use: "termine" }],
-  } as Provider;
+  };
   const catalog = [...fixtureCatalog, own];
   const f = (name: string, url: string): Find => ({ name, url, warum: "x", quelle: "navigator:39" });
 

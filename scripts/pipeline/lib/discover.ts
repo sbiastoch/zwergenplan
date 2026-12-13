@@ -58,7 +58,10 @@ const MAX_DIRECTORY_FINDS = 30;
 const FOREIGN_HOSTS =
   /(^|\.)(facebook\.com|instagram\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|tiktok\.com|linkedin\.com|xing\.com|pinterest\.\w+|whatsapp\.com|google\.\w+|goo\.gl|apple\.com|wikipedia\.org|openstreetmap\.org)$/;
 
-/** Ein Kandidat: Name, Fund-URL, Begründung und Herkunft (`suche:<begriff>`, `sammelkalender:<adapter>`, `verzeichnis:<id>`) */
+/**
+ * Ein Kandidat: Name, Fund-URL, Begründung und Herkunft (`suche:<begriff>`, `sammelkalender:<adapter>`,
+ * `verzeichnis:<id>`, `klaerfall`, `kikudoo`, `navigator:<einrichtungId>`; Plan 0050, E2)
+ */
 export interface Find {
   name: string;
   url: string;

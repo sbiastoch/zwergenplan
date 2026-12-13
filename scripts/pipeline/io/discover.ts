@@ -52,7 +52,13 @@ import {
   withoutLinks,
   withoutPages,
 } from "../lib/discover-pages.ts";
-import { DISCOVER_SOURCES, isPlatform, knownAsHints, type PlatformUse, usesSource } from "../lib/discover-sources.ts";
+import {
+  DISCOVER_SOURCES,
+  isPlatformUse,
+  knownAsHints,
+  type PlatformUse,
+  usesSource,
+} from "../lib/discover-sources.ts";
 import { DiscoverState, emptyState, type Ort } from "../lib/discover-state.ts";
 import { matchTermine, type Stufe, type Termin, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
@@ -123,8 +129,11 @@ export interface DiscoverDeps {
     aggregators: readonly Provider[],
     today: string,
   ): Promise<Candidate[]>;
-  /** Plattform-Quelle der Region (`fetchPlatformSource` aus `io/discover-sources.ts`, Plan 0050, E2); wirft bei Ausfall */
-  sourceFinds(use: PlatformUse, region: RegionId): Promise<PlatformResult>;
+  /**
+   * Plattform-Quelle der Region (`fetchPlatformSource` aus `io/discover-sources.ts`, Plan 0050, E2); wirft bei Ausfall.
+   * `signal` bricht den Abruf ab (Arch-Review S4, Minor 7)
+   */
+  sourceFinds(use: PlatformUse, region: RegionId, signal: AbortSignal): Promise<PlatformResult>;
   freeDays: typeof loadFreeDays;
 }
 
@@ -446,13 +455,20 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
           report.hints.push(`Verzeichnis ${dir.id} (${g.url}) nicht abrufbar: ${reasonOf(e)}`);
         }
       }
-    // Plattformen (navigator, kikudoo): ein Ausfall kostet nur ihre Funde, der Bericht nennt ihn (E2)
-    for (const use of DISCOVER_SOURCES[region].filter(isPlatform))
+    // Plattformen (navigator, kikudoo): ein Ausfall kostet nur ihre Funde, der Bericht nennt ihn (E2); je Quelle immer
+    // eine Zeile mit Treffern, Funden und Kandidaten, damit null Funde nie still bleiben (Arch-Review S4, M1)
+    for (const use of DISCOVER_SOURCES[region].filter(isPlatformUse))
       try {
-        const r = await o.deps.sourceFinds(use, region);
+        const r = await o.deps.sourceFinds(use, region, controller.signal);
         const known = knownAsHints(r.finds, catalog);
         finds.push(...known.finds);
-        report.hints.push(...r.hints, ...known.hints);
+        const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+        report.hints.push(
+          `Quelle ${use.quelle}: ${n(r.treffer, "Treffer", "Treffer")}, ${n(r.finds.length, "Fund", "Funde")}, ` +
+            n(known.finds.length, "Kandidat", "Kandidaten"),
+          ...r.hints,
+          ...known.hints,
+        );
       } catch (e) {
         report.hints.push(`Quelle ${use.quelle} nicht abrufbar: ${reasonOf(e)}`);
       }

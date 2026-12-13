@@ -102,7 +102,7 @@ Den Text erzeugt eine reine Funktion aus dem Zustand. Ein eigener Job mit nur `i
 ### 6. Entdecken findet Anbieter, nicht Seiten
 
 Das Entdecken liefert Kandidaten für neue **Anbieter**:
-- aus Quellen mit Angebotsbezug je Region, als Tabelle im Code neben `src/domain/regions.ts`, ohne eigenes Datenformat;
+- aus Quellen mit Angebotsbezug je Region, als Tabelle im Code neben `src/domain/regions.ts`, ohne eigenes Datenformat (`DISCOVER_SOURCES` in `scripts/pipeline/lib/discover-sources.ts`, Plan 0050, S4);
 - aus der Namenssuche für Portal- und Listentreffer ohne eigene Website;
 - aus der Websuche.
 

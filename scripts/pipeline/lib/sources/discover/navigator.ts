@@ -40,12 +40,12 @@ export type NavigatorResponse = z.infer<typeof NavigatorResponse>;
 export const navigatorUrl = (einrichtungId: number): string =>
   `${API}?einrichtungId=${einrichtungId}&limit=${NAVIGATOR_LIMIT}`;
 
-/** Adresse aus dem Formular; ohne Schema („www.…“) mit `https://` */
+/** Adresse aus dem Formular; ohne Schema („www.…“) mit `https://`; der Host braucht einen Punkt („siehe Flyer“ nicht) */
 function website(raw: string | null | undefined): string | undefined {
   const s = raw?.trim();
   if (!s) return undefined;
   const url = /^https?:\/\//i.test(s) ? s : `https://${s}`;
-  return parseUrl(url) ? url : undefined;
+  return parseUrl(url)?.hostname.includes(".") ? url : undefined;
 }
 
 const coord = (v: string | number | null | undefined): number | undefined => {
@@ -53,28 +53,38 @@ const coord = (v: string | number | null | undefined): number | undefined => {
   return Number.isFinite(n) ? n : undefined;
 };
 
-/** Kandidaten aus den Angeboten für 0–3, in der Reihenfolge der Antwort */
+/**
+ * Kandidaten aus den Angeboten für 0–3, in der Reihenfolge der Antwort; `treffer` für die Zeile im Bericht. Website und
+ * Name kommen immer vom selben (Anbieter oder Träger): Ein Träger-Name an der Anbieter-Website täuschte sonst
+ * `knownAsHints` und die Zuordnung im Eval (Arch-Review S4, Minor 2). Hat die Antwort Angebote, aber keines mit Alter
+ * und Namen, warnt sie, statt still null Funde zu liefern (M1).
+ */
 export function navigatorFinds(
   response: NavigatorResponse,
   ctx: { einrichtungId: number; bbox: BBox },
-): { finds: Find[]; warnings: string[] } {
+): { finds: Find[]; treffer: number; warnings: string[] } {
   const quelle = `navigator:${ctx.einrichtungId}`;
   const byUrl = new Map<string, { name: string; url: string; count: number; first: string }>();
+  let usable = 0;
   for (const a of response.data) {
+    const anbieterName = a.AnbieterName?.trim() || undefined;
+    const traegerName = a.TraegerName?.trim() || undefined;
+    if (a.alter.length > 0 && (anbieterName || traegerName)) usable++;
     if (!a.alter.some((x) => UNDER_THREE.has(x.trim()))) continue;
     const lat = coord(a.AdGeoLat);
     const lon = coord(a.AdGeoLng);
     if (lat !== undefined && lon !== undefined && !inBounds({ lat, lon }, ctx.bbox)) continue;
     const anbieter = website(a.AnbieterUrl);
     const traeger = website(a.TraegerUrl);
-    const pick = anbieter
-      ? { url: anbieter, name: a.AnbieterName ?? a.TraegerName }
-      : traeger
-        ? { url: traeger, name: a.TraegerName ?? a.AnbieterName }
-        : undefined;
-    const name = pick?.name?.trim();
+    const pick =
+      anbieter && anbieterName
+        ? { url: anbieter, name: anbieterName }
+        : traeger && traegerName
+          ? { url: traeger, name: traegerName }
+          : undefined;
     const key = pick ? normalizeUrl(pick.url) : undefined;
-    if (!pick || !name || !key) continue;
+    if (!pick || !key) continue;
+    const { name } = pick;
     const seen = byUrl.get(key);
     if (seen) seen.count++;
     else byUrl.set(key, { name, url: pick.url, count: 1, first: (a.AngebotName ?? "").trim() });
@@ -89,10 +99,15 @@ export function navigatorFinds(
       quelle,
     }),
   );
-  const total = response.totalcount ?? response.data.length;
-  const warnings =
-    response.data.length < total || response.data.length >= NAVIGATOR_LIMIT
-      ? [`${quelle}: ${response.data.length} von ${total} Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht`]
-      : [];
-  return { finds, warnings };
+  const treffer = response.data.length;
+  const total = response.totalcount ?? treffer;
+  const warnings = [
+    ...(treffer < total || treffer >= NAVIGATOR_LIMIT
+      ? [`${quelle}: ${treffer} von ${total} Angeboten geliefert, Seitengrenze? Funde fehlen vielleicht`]
+      : []),
+    ...(treffer > 0 && usable === 0
+      ? [`${quelle}: ${treffer} Angebote, keines verwertbar – Aufbau der Antwort geändert?`]
+      : []),
+  ];
+  return { finds, treffer, warnings };
 }

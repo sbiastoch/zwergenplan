@@ -11,40 +11,45 @@ import { KikudooResponse, kikudooFinds, kikudooQuery } from "../lib/sources/disc
 import { NavigatorResponse, navigatorFinds, navigatorUrl } from "../lib/sources/discover/navigator.ts";
 import { fetchJson } from "./http.ts";
 
-/** Funde einer Quelle und Hinweise (Seitengrenze) */
+/** Funde einer Quelle, Zahl der Einträge der Antwort und Hinweise (Seitengrenze, geänderter Aufbau) */
 export interface PlatformResult {
   finds: Find[];
+  treffer: number;
   hints: string[];
 }
+
+type Opts = { fetchImpl?: typeof fetch; signal?: AbortSignal };
 
 /** Antwort des Navigators ist groß (Düsseldorf etwa 10 MB) */
 const NAVIGATOR_TIMEOUT_MS = 120_000;
 
-async function json(url: string, opts: { fetchImpl?: typeof fetch; timeoutMs?: number }): Promise<unknown> {
+async function json(url: string, opts: Opts & { timeoutMs?: number }): Promise<unknown> {
   const body = await fetchJson(url, opts);
   if (body === undefined) throw new Error(`HTTP 404 für ${url}`);
   return body;
 }
 
-/** Schemafehler in einer Zeile (Zod sonst über Dutzende Zeilen) */
+/** Schemafehler in einer Zeile mit Pfad und Grund des ersten Fehlers (Zod sonst über Dutzende Zeilen) */
 function parsed<T>(schema: z.ZodType<T>, v: unknown): T {
   const r = schema.safeParse(v);
-  if (!r.success) throw new Error("Antwort passt nicht zum erwarteten Aufbau");
-  return r.data;
+  if (r.success) return r.data;
+  const issue = r.error.issues[0];
+  const where = issue?.path.length ? issue.path.join(".") : "Wurzel";
+  throw new Error(`Antwort passt nicht zum erwarteten Aufbau (${where}: ${issue?.message ?? "?"})`.slice(0, 200));
 }
 
 export async function fetchPlatformSource(
   use: PlatformUse,
   region: RegionId,
-  opts: { fetchImpl?: typeof fetch } = {},
+  opts: Opts = {},
 ): Promise<PlatformResult> {
   const { bbox } = REGIONS[region];
   if (use.quelle === "kikudoo") {
     const r = kikudooFinds(parsed(KikudooResponse, await json(kikudooQuery(bbox), opts)), bbox);
-    return { finds: r.finds, hints: r.warnings };
+    return { finds: r.finds, treffer: r.treffer, hints: r.warnings };
   }
   const { einrichtungId } = use.params;
   const body = await json(navigatorUrl(einrichtungId), { ...opts, timeoutMs: NAVIGATOR_TIMEOUT_MS });
   const r = navigatorFinds(parsed(NavigatorResponse, body), { einrichtungId, bbox });
-  return { finds: r.finds, hints: r.warnings };
+  return { finds: r.finds, treffer: r.treffer, hints: r.warnings };
 }

@@ -1,6 +1,6 @@
 # Plan 0050 – Entdecken: wenige gute Quellen, Seitenfinder, keine technischen Verluste
 
-Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; S4 Teil 1 (`navigator`, `kikudoo`, `tools: "search"`) umgesetzt am 2026-12-13, `/arch-review` und Eval-Lauf offen)
+Status: in Umsetzung (S0–S2c live, S2b umgesetzt; Ausgangswert gemessen; S3 umgesetzt, Eval verfehlt alle Ziele; S3-Korrekturen K1–K6 abgenommen nach Nutzerentscheid N6 vom 2026-12-12; S4 Teil 1 (`navigator`, `kikudoo`, `tools: "search"`) umgesetzt am 2026-12-13, `/arch-review` eingearbeitet, Eval-Lauf offen)
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`):
@@ -975,10 +975,13 @@ Ein Teil der Lücke ist Varianz der Suche: Je Lauf blieben zwei Suchen ohne gül
 
 **kikudoo** (`lib/sources/discover/kikudoo.ts`):
 - Endpunkt `api.kikudoo.com/api/search/locations/` mit `lat`, `lng`, `radius` (km) und `age_groups=baby,child,parents`. Die Antwort mischt Anbieter (`Provider`: Name, Slug, Lage, `course_count`) und Kurse (`Course`: Anbieter mit Slug, Lage, Adresse).
-- Die API nennt keine eigene Website. Fund-URL ist deshalb das Profil `https://www.kikudoo.com/<slug>`. `kikudoo.com` steht schon in `SHARED_HOSTS` (`lib/site-crawl.ts`), der Seitenfinder bleibt unter dem Profil-Pfad. Die Profilseite braucht JavaScript; das übernimmt der Browser des Seitenfinders (`jsRendered`).
-- **Keine Seitengrenze.** S0 sah 50 Treffer. Heute sind es 50 bei 12 km, 88 bei 26 km und 213 bei 60 km; `page`, `limit` und `per_page` wirken nicht.
+- Die API nennt keine eigene Website. Fund-URL ist deshalb das Profil `https://www.kikudoo.com/<slug>`. `kikudoo.com` steht schon in `SHARED_HOSTS` (`lib/site-crawl.ts`), der Seitenfinder bleibt unter dem Profil-Pfad.
+  - Die Profilseite braucht JavaScript. Belegt am 2026-12-13 an einem Profil: Statisch liefert sie 267 Zeichen Cookie-Text bei 8 Skripten, `extractPage` meldet `jsRendered`, `wantsBrowser` ist wahr (Test mit der anonymisierten Fixture `tests/fixtures/pipeline/html/kikudoo-profil.html`). Im Browser (Chromium, ein Abruf) zeigt dieselbe Seite 5663 Zeichen mit Kursen und Bewertungen.
+  - Die Schwelle „mehr als 5 Skripte“ ist knapp. Verliert die Seite Skripte, käme sie leer ins Bewerten; das fängt der Eval-Punkt 6 unten.
+- **Keine Seitengrenze erkennbar.** S0 sah 50 Treffer. Heute sind es 50 bei 12 km, 88 bei 26 km und 213 bei 60 km; `page`, `limit` und `per_page` wirken nicht.
   - Entscheid: ein Abruf je Region, ein Kreis um die Mitte der bbox mit dem Radius bis zur fernsten Ecke (Nürnberg 26 km, Fürth 12 km), danach die Region über die bbox.
-  - Statt „genau so viele wie die Seitengrenze“ warnt der Bericht, wenn `count` mehr Treffer nennt als geliefert.
+  - Statt „genau so viele wie die Seitengrenze“ warnt der Bericht, wenn `count` mehr Treffer nennt als geliefert. Fehlt `count`, gibt es keine Warnung.
+  - Hat die Antwort Einträge, aber keinen verwertbaren (unbekannter `model_name`, kein Slug, keine Lage), warnt der Bericht „kikudoo: N Treffer, keiner verwertbar – Aufbau der Antwort geändert?“. Der Navigator warnt ebenso.
 - Ein Anbieter zählt, wenn er selbst oder einer seiner Kurse in der bbox liegt. Ein Profil ohne Kurse (`course_count` 0 und kein Kurs in der Antwort) zeigt keine Termine und ist kein Kandidat (E3).
 - Kein Altersfilter über `age_groups` hinaus: Die Einheit von `age_min`/`age_max` ist nicht belegt (vermutlich Monate). Das Bewerten entscheidet.
 - Bei 26 km waren es 23 Anbieter, keiner davon im Katalog und keiner in der Stichprobe. kikudoo bringt also Neuzugänge, hebt Ziel 1 aber nicht.
@@ -992,8 +995,10 @@ Ein Teil der Lücke ist Varianz der Suche: Je Lauf blieben zwei Suchen ohne gül
 
 **Tabelle und Lauf:**
 - `DISCOVER_SOURCES` (`lib/discover-sources.ts`, Schema `SourceUse` je Quelle) nennt auch `klaerfall`, `sammelkalender` und `linkliste`; der Lauf fragt alle drei über `usesSource` ab. Nürnberg und Fürth haben diese drei und `kikudoo`.
-- Reihenfolge im Lauf: Klärfälle, Sammelkalender, Verzeichnisse, Plattformen, Websuche. Die Plattformen holt `DiscoverDeps.sourceFinds` (`io/discover-sources.ts`, `fetchPlatformSource`). Ein Ausfall wird Hinweis „Quelle <quelle> nicht abrufbar: …“, die übrigen Quellen laufen weiter.
+- Reihenfolge im Lauf: Klärfälle, Sammelkalender, Verzeichnisse, Plattformen, Websuche. Die Plattformen holt `DiscoverDeps.sourceFinds` (`io/discover-sources.ts`, `fetchPlatformSource`, mit dem Abbruchsignal des Laufs). Ein Ausfall wird Hinweis „Quelle <quelle> nicht abrufbar: …“ (bei falschem Aufbau mit Pfad und Grund des ersten Zod-Fehlers), die übrigen Quellen laufen weiter.
+- Je Plattform steht immer eine Zeile im Bericht, etwa „Quelle kikudoo: 88 Treffer, 23 Funde, 20 Kandidaten“ (Treffer der Antwort, Funde in der Region, Kandidaten nach `knownAsHints`). Null Funde bleiben so nie still.
 - **Bekannte Website** (`knownAsHints`, wie `aggregatorFinds`): gleicher Host wie ein Katalog-Anbieter und ähnlicher Name (`similarName`). Eine neue Unterseite wird Hinweis „<id>: neue Programmseite? …“, Startseite und bekannte Seiten fallen still weg. Ein anderer Name auf derselben Website und jeder Fund auf einer geteilten Website (Plattform, Dachseite) bleiben Kandidaten, nach dem Grundsatz „lieber Dublette als verschluckter Anbieter“.
+- **Name und URL gehören zusammen** (Navigator): Die Website des Anbieters gilt nur mit dem Namen des Anbieters, sonst gilt das Paar des Trägers. Eine Anbieter-URL mit dem Namen des Trägers kann es so nicht geben. Ein Host ohne Punkt („keine Angabe“) ist keine Website.
 - Ein in Fürth verworfener kikudoo-Fund wird in Nürnberg noch einmal bewertet, denn `zurueckgestellt` gilt je Region. Das ist bei der Websuche genauso.
 - **Höflichkeit:** ein Abruf je Quelle und Region über `fetchJson` aus `io/http.ts` (User-Agent der Pipeline, robots.txt, `Crawl-delay`). Zwischen den Abrufen der zwei Regionen liegt die ganze Prüfung der ersten, ein eigener Abstand ist nicht nötig.
 
@@ -1015,7 +1020,8 @@ Ein Teil der Lücke ist Varianz der Suche: Je Lauf blieben zwei Suchen ohne gül
 2. „gefunden je Quelle“ mit `kikudoo`: erwartet sind Funde, aber kein Anbieter der Stichprobe;
 3. die Wirkung von `tools: "search"`: Funde je Suchbegriff und Suchen „ohne gültige Antwort“ gegen A/B. Ziel 1 darf nicht unter A/B fallen; fällt es, ist das ein Befund zu E3 vor Teil 2;
 4. die Neuzugänge aus kikudoo: Jede neue Aufnahme braucht ein Urteil in `evals/discover-urteile.json` (Ziel 3);
-5. die Hinweise: kein „Quelle kikudoo nicht abrufbar“ und keine Warnung zur Seitengrenze.
+5. die Hinweise: kein „Quelle kikudoo nicht abrufbar“, keine Warnung zur Seitengrenze oder zum Aufbau, und je Region eine Zeile „Quelle kikudoo: …“ mit mehr als 0 Funden;
+6. der Anteil der kikudoo-Funde mit Klärfall „Fund-Seite leer“: Ziel 0. Ist er größer, rendert der Seitenfinder die Profile nicht im Browser; das ist ein Befund vor Teil 2.
 
 Die Kosten liegen etwa bei A/B ($51, 95 Minuten), dazu kommen bis zu 23 Kandidaten aus kikudoo je Region.
 
@@ -1269,3 +1275,20 @@ Selbst geprüft nach `.claude/agents/arch-reviewer.md`, weil in dieser Session k
   - Behoben: `words` gleicht ä/ö/ü/ß mit ae/oe/ue/ss ab, und `known` nimmt Stadtteil und `display` (Adresse mit PLZ aus Nominatim, neues Feld `VenueGeo.display`) der behaltenen Treffer hinzu.
   - Tests in `discover-pages.test.ts` und `lib/discover.test.ts`.
 - **Notiz:** `replaceProgramme` übernimmt in der zweiten Runde den alten `hint` ohne `missingTowns` der neuen Terminseiten. Das steht als Restpunkt unter K4.2, kein Fix jetzt.
+
+## Arch-Review S4 Teil 1 (unabhängig, 2026-12-13, zu `43e13bd1`) – Verdict: OK mit Änderungen → eingearbeitet
+
+`arch-reviewer`, von der Haupt-Session gestartet. Kein Blocker. Alle Punkte sind test-first eingearbeitet, keiner ist abgelehnt.
+
+- **Major 1, stilles Versagen bei geändertem Aufbau:** Übernommen. Navigator und kikudoo geben `treffer` zurück und warnen, wenn Einträge da sind, aber keiner verwertbar ist. Der Lauf schreibt je Plattform immer „Quelle <quelle>: N Treffer, M Funde, K Kandidaten“. Tests in `navigator.test.ts`, `kikudoo.test.ts` und `io/discover.test.ts`.
+- **Major 2, Browser für das kikudoo-Profil unbelegt:** Übernommen, belegt statt erzwungen. Ein Profil wurde höflich abgerufen: statisch 267 Zeichen bei 8 Skripten, im Browser 5663 Zeichen. Die anonymisierte statische Fassung liegt als `tests/fixtures/pipeline/html/kikudoo-profil.html`; ein Test zeigt `jsRendered` und `wantsBrowser`. Eval-Punkt 6 (Anteil „Fund-Seite leer“ = 0) fängt eine Drift der Skript-Schwelle.
+- **Minor 1, Zod-Pfad in der Meldung:** Übernommen, Pfad und Grund des ersten Fehlers, auf 200 Zeichen gekürzt.
+- **Minor 2, `website()` und Namenspaar:** Übernommen. Der Host braucht einen Punkt, leere Namen fallen mit `||` durch, und URL und Name kommen immer vom selben Paar (Anbieter oder Träger). Damit kann `knownAsHints` nicht über einen fremden Namen getäuscht werden.
+- **Minor 3, Namensgleichheit `isPlatform`:** Übernommen, jetzt `isPlatformUse`.
+- **Minor 4, Doku von `Find.quelle`:** Übernommen, nennt `klaerfall`, `kikudoo` und `navigator:<einrichtungId>`.
+- **Minor 5, `as Provider` ohne Grund:** Übernommen, ersetzt durch einen Typwächter auf `Anbieter`.
+- **Minor 6, Testlücken:** Übernommen: Grenze `data.length >= NAVIGATOR_LIMIT`, kikudoo ohne `count`, `fetchPlatformSource` bei 404 und 503 (drei Versuche), `knownAsHints` im Lauf.
+- **Minor 7, Abbruchsignal:** Übernommen, `sourceFinds(use, region, signal)` bekommt `controller.signal` und reicht es an `fetchJson`.
+- **Minor 8, ADR 0033 Punkt 6:** Übernommen, eine Zeile nennt `DISCOVER_SOURCES` in `scripts/pipeline/lib/discover-sources.ts`.
+
+Prüfung der Nacharbeit: `pnpm verify` grün; `pnpm e2e:local --affected` (`app`, `theme`, wegen der neuen Fixture volle Auswahl) 36 bestanden; `node scripts/change-size.ts`: keine Kleinänderung (ADR 0033 auf der Sperrliste), gedeckt durch diesen Plan und den Review.

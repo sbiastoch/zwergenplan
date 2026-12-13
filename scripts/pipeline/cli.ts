@@ -643,7 +643,7 @@ async function discoverCmd() {
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue }),
       aggregatorCandidates: fetchAggregatorCandidates,
-      sourceFinds: (use, region) => fetchPlatformSource(use, region),
+      sourceFinds: (use, region, signal) => fetchPlatformSource(use, region, { signal }),
       freeDays: loadFreeDays,
     },
     ...(dryRun

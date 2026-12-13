@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import { kikudooQuery } from "../lib/sources/discover/kikudoo.ts";
 import { navigatorUrl } from "../lib/sources/discover/navigator.ts";
+import type { Clock } from "./clock.ts";
 import { fetchPlatformSource } from "./discover-sources.ts";
 import { BOT_UA, setAbruf } from "./http.ts";
 
@@ -72,6 +73,30 @@ describe("fetchPlatformSource (Plan 0050, E2)", () => {
     const bad = fakeFetch({ [robots]: text("User-agent: *\nDisallow:\n"), [api]: json('{"data": "kaputt"}') });
     await expect(
       fetchPlatformSource({ quelle: "navigator", params: { einrichtungId: 39 } }, "nuernberg", { fetchImpl: bad.impl }),
-    ).rejects.toThrow("Antwort passt nicht zum erwarteten Aufbau");
+    ).rejects.toThrow("Antwort passt nicht zum erwarteten Aufbau (data: ");
+  });
+
+  it("404 und 5xx: Fehler mit Status, 5xx erst nach den Wiederholungen", async () => {
+    // Wiederholungspausen (2 s, 4 s) ohne echtes Warten; Zeitgrenzen (≥ 10 s) laufen bis zum Abbruch nie ab
+    const instant: Clock = {
+      now: () => Date.now(),
+      sleep: (ms, signal) =>
+        ms < 10_000
+          ? Promise.resolve()
+          : new Promise((_, reject) => signal?.addEventListener("abort", () => reject(signal.reason))),
+    };
+    const api = kikudooQuery(REGIONS.nuernberg.bbox);
+    const robots = { "https://api.kikudoo.com/robots.txt": text("User-agent: *\nDisallow:\n") };
+    setAbruf("neu", instant);
+    const gone = fakeFetch({ ...robots, [api]: text("weg", 404) });
+    await expect(fetchPlatformSource({ quelle: "kikudoo" }, "nuernberg", { fetchImpl: gone.impl })).rejects.toThrow(
+      "HTTP 404",
+    );
+    setAbruf("neu", instant);
+    const down = fakeFetch({ ...robots, [api]: text("kaputt", 503) });
+    await expect(fetchPlatformSource({ quelle: "kikudoo" }, "nuernberg", { fetchImpl: down.impl })).rejects.toThrow(
+      "HTTP 503",
+    );
+    expect(down.log.filter((l) => l.url === api)).toHaveLength(3);
   });
 });

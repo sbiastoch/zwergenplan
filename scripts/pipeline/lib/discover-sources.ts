@@ -36,7 +36,8 @@ export const DISCOVER_SOURCES: Readonly<Record<RegionId, readonly SourceUse[]>> 
   nuernberg: [...BASE, { quelle: "kikudoo" }],
 };
 
-export const isPlatform = (u: SourceUse): u is PlatformUse => u.quelle === "navigator" || u.quelle === "kikudoo";
+/** Plattform-Quelle (eigener Abruf); nicht `isPlatform` aus `lib/site-crawl.ts` (Plattform-Host einer URL) */
+export const isPlatformUse = (u: SourceUse): u is PlatformUse => u.quelle === "navigator" || u.quelle === "kikudoo";
 
 export const usesSource = (region: RegionId, quelle: Quelle): boolean =>
   DISCOVER_SOURCES[region].some((u) => u.quelle === quelle);

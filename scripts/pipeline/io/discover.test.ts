@@ -234,7 +234,7 @@ function deps(f: Fakes): DiscoverDeps {
     extractor: fakeExtractor(f.empty),
     fetchInputs: fakeFetchInputs,
     aggregatorCandidates: async () => [],
-    sourceFinds: f.sources ?? (async () => ({ finds: [], hints: [] })),
+    sourceFinds: f.sources ?? (async () => ({ finds: [], treffer: 0, hints: [] })),
     freeDays: async () => ({}),
   };
 }
@@ -1676,18 +1676,21 @@ describe("Quellen (Plan 0050, S4)", () => {
   it("Funde einer Plattform-Quelle werden Kandidaten mit ihrer Quelle, ihre Warnungen Hinweise", async () => {
     const seen: string[] = [];
     const r = await run(tempData(), {
-      sources: async (use, region) => {
-        seen.push(`${use.quelle}:${region}`);
+      sources: async (use, region, signal) => {
+        seen.push(`${use.quelle}:${region}:${signal instanceof AbortSignal}`);
         return {
           finds: [
             { name: "Krabbelwerkstatt Lina", url: LINA, warum: "Profil auf kikudoo, 3 Kurse", quelle: "kikudoo" },
           ],
+          treffer: 8,
           hints: ["kikudoo: 8 von 200 Treffern geliefert, Seitengrenze? Funde fehlen vielleicht"],
         };
       },
       assess: { [LINA]: assessOk("Krabbelwerkstatt Lina") },
     });
-    expect(seen).toEqual(["kikudoo:nuernberg"]);
+    expect(seen).toEqual(["kikudoo:nuernberg:true"]);
+    // je Plattform-Quelle immer eine Zeile, auch ohne Funde (Arch-Review S4, M1)
+    expect(r.regions[0]?.hints).toContain("Quelle kikudoo: 8 Treffer, 1 Fund, 1 Kandidat");
     expect(r.regions[0]?.adopted.map((a) => [a.find.url, a.find.quelle])).toEqual([[LINA, "kikudoo"]]);
     expect(r.regions[0]?.hints).toContain(
       "kikudoo: 8 von 200 Treffern geliefert, Seitengrenze? Funde fehlen vielleicht",
@@ -1715,6 +1718,7 @@ describe("Quellen (Plan 0050, S4)", () => {
     const f: Fakes = {
       sources: async () => ({
         finds: [{ name: "Turnverein Beispiel", url: known, warum: "x", quelle: "kikudoo" }],
+        treffer: 1,
         hints: [],
       }),
     };
@@ -1730,6 +1734,57 @@ describe("Quellen (Plan 0050, S4)", () => {
     });
     expect(assessed).toEqual([]);
     expect(r.regions[0]?.dropped.map((x) => x.grund)).toEqual(["Host und Name wie turnverein-beispiel"]);
+  });
+});
+
+describe("Quellen: bekannte Website im Lauf (Arch-Review S4, Minor 6)", () => {
+  it("Fund auf der eigenen Website eines Katalog-Anbieters mit ähnlichem Namen: Hinweis, kein Kandidat", async () => {
+    const d = tempData();
+    const file = join(d.dataDir, "providers.yaml");
+    const lina = [
+      "- id: krabbelwerkstatt-lina",
+      "  publicId: zz9kq2ab",
+      "  role: anbieter",
+      "  region: nuernberg",
+      '  name: "Krabbelwerkstatt Lina"',
+      '  url: "https://krabbelwerkstatt-lina.example.net/"',
+      "  venues:",
+      "    - id: krabbelwerkstatt-lina-raum",
+      '      name: "Krabbelwerkstatt Lina"',
+      '      address: "Kernstraße 3, 90429 Nürnberg"',
+      "      district: Gostenhof",
+      "      geo: { lat: 49.449, lon: 11.06 }",
+      "  age: { minMonths: 0, maxMonths: 36 }",
+      "  programme:",
+      '    - url: "https://krabbelwerkstatt-lina.example.net/kurse"',
+      "      kind: html",
+      "      use: termine",
+      "  availability: { shown: nein }",
+      "  verified: 2026-10-04",
+      "",
+    ].join("\n");
+    writeFileSync(file, `${readFileSync(file, "utf8")}${lina}`);
+    const page = "https://www.krabbelwerkstatt-lina.example.net/babykurse";
+    const assessed: string[] = [];
+    const f: Fakes = {
+      sources: async () => ({
+        finds: [{ name: "Krabbelwerkstatt Lina e.V.", url: page, warum: "x", quelle: "navigator:39" }],
+        treffer: 1,
+        hints: [],
+      }),
+    };
+    const r = await run(d, f, {
+      deps: {
+        ...deps(f),
+        assess: async (find, message, signal) => {
+          assessed.push(find.url);
+          return deps(f).assess(find, message, signal);
+        },
+      },
+    });
+    expect(assessed).toEqual([]);
+    expect(r.regions[0]?.hints).toContain(`krabbelwerkstatt-lina: neue Programmseite? ${page} (aus navigator:39)`);
+    expect(r.regions[0]?.hints).toContain("Quelle kikudoo: 1 Treffer, 1 Fund, 0 Kandidaten");
   });
 });
 
