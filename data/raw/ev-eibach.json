@@ -281,7 +281,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "fba2a6efe99605faf2d92f3badbfe71942e1dd98593fb6249346c6ccbd4b1fc1"
   },
@@ -326,7 +326,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "sources": [
     "evtermine"

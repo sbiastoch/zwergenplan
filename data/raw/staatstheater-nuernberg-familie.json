@@ -70,7 +70,7 @@
    "checkedAt": "2026-10-28T08:14:30+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
    "pending": {
-    "inputHash": "ff545e6dd79f882f68cc23fe522ae32fca3c7b0e767457c88540b6e6656b4f4e",
+    "inputHash": "1e50bf885fab9e8b81fb6a2fa555761c149d251e659da60787440ae8ae4c5940",
     "model": "haiku",
     "events": []
    },
@@ -92,7 +92,7 @@
    "inputHash": "b87a6bd0f36958973f7103cd82460c57ec7dd67228a0ae092ec9ae52845fdccc",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "0f480c78bfd0dba598297cfacf6fb3e4c58ad7d92531c1e477facc8971bdc162"
   },
@@ -101,7 +101,7 @@
    "inputHash": "93a046dd1890bf7ca280c6a5f6ad2b08fe803b78091f232d076d4c09f80280ac",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "sources": [
     "stadt-vk"

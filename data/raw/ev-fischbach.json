@@ -6,11 +6,10 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe (3 Monate–3 Jahre) – Dienstag, 15.12.26",
-     "summary": "Treffen für Eltern mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung in Fischbach. Kosten und Anmeldung stehen im Kalender nicht; bei der Gemeinde nachfragen.",
+     "title": "Mutter-Kind-Gruppe, Dienstag (3 Monate–3 Jahre)",
+     "summary": "Treffen für Mütter mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung. Erfasst ist der Termin am 15.12.2026; weitere Termine stehen in der Quelle nicht. Anmeldung und Kosten sind nicht angegeben.",
      "topics": [
-      "eltern-kind-gruppe",
-      "krabbelgruppe"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -24,7 +23,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung; bei der Gemeinde nachfragen."
+      "note": "Keine Angaben zu Plätzen oder Anmeldung; Rückfragen über fischbach-evangelisch.de"
      },
      "schedule": {
       "kind": "dates",
@@ -39,11 +38,10 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe (3 Monate–3 Jahre) – Donnerstag, 17.12.26",
-     "summary": "Treffen für Eltern mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung in Fischbach. Kosten und Anmeldung stehen im Kalender nicht; bei der Gemeinde nachfragen.",
+     "title": "Mutter-Kind-Gruppe, Donnerstag (3 Monate–3 Jahre)",
+     "summary": "Treffen für Mütter mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung. Erfasst ist der Termin am 17.12.2026; weitere Termine stehen in der Quelle nicht. Anmeldung und Kosten sind nicht angegeben.",
      "topics": [
-      "eltern-kind-gruppe",
-      "krabbelgruppe"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -57,7 +55,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung; bei der Gemeinde nachfragen."
+      "note": "Keine Angaben zu Plätzen oder Anmeldung; Rückfragen über fischbach-evangelisch.de"
      },
      "schedule": {
       "kind": "dates",
@@ -72,8 +70,6 @@
    ],
    "inputHash": "0d786924c6f71bec5dc879f39c8ed104c247624126309ab6770b95fd7b007770",
    "dated": {
-    "2026-12-13": "ebb459430cebc74641da2440e49952fa704c7ffc8d8c291578a7867ded5b00c3",
-    "2026-12-14": "67783402986ecb314ddec998a4ece3191cfd9862cadb21446a2da0d8db635f65",
     "2026-12-15": "82ba76a96a9def2bfe1e8b5d1bbac77805c39f1b06cb974934cbc39e4336406a",
     "2026-12-16": "17e05f644b7e26122f48aed58d00683419f65656577ed4b1219cf793e56b293b",
     "2026-12-17": "68c5c75cc6b3fe5ed740c4e9e4ee0da51dab6ee454a41295c203df751d2ad908",
@@ -125,8 +121,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
-   "changedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "d7bdfa5dfc673ef24ea44d79155ceb596d1cdbc06557d29dc3f2f911053987ba"
   },
   "kandidaten": {
@@ -134,55 +130,22 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe Montag 14:30 Uhr",
-     "summary": "Gemeinsames Singen und Bewegen zur Musik, dazu Austausch für Mütter und Väter über Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; vorher beim Veranstalter nachfragen.",
+     "title": "Mutter-Kind-Gruppe, Di 15.12., 9:30–11:30",
+     "summary": "Eltern-Kind-Gruppe im Haus der Begegnung mit Austausch über den Erziehungsalltag, Anregungen zu Ernährung, Sprache und Motorik sowie gemeinsamem Singen und Spielen. Anmeldung, Kosten und Plätze sind in der Quelle nicht angegeben; bitte beim Veranstalter nachfragen.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "elterntreff",
+      "singen"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8135841",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8135841",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109428",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109428",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platz- oder Anmeldeangabe in der Quelle; beim Veranstalter nachfragen."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-14T14:30",
-        "end": "2026-12-14T16:30"
-       },
-       {
-        "start": "2026-12-21T14:30",
-        "end": "2026-12-21T16:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-fischbach",
-     "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe Dienstag 9:30 Uhr",
-     "summary": "Gemeinsames Singen und Bewegen zur Musik, dazu Austausch für Mütter und Väter über Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; vorher beim Veranstalter nachfragen.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8135841",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8135841",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platz- oder Anmeldeangabe in der Quelle; beim Veranstalter nachfragen."
+      "note": "Keine Angabe zu Plätzen; Anfrage beim Veranstalter (Auferstehungskirche Fischbach)."
      },
      "schedule": {
       "kind": "dates",
@@ -198,21 +161,22 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe Donnerstag 9:30 Uhr",
-     "summary": "Gemeinsames Singen und Bewegen zur Musik, dazu Austausch für Mütter und Väter über Erziehungsfragen. Anmeldung und Kosten sind in der Quelle nicht angegeben; vorher beim Veranstalter nachfragen.",
+     "title": "Mutter-Kind-Gruppe, Do 17.12., 9:30–10:30",
+     "summary": "Eltern-Kind-Gruppe im Haus der Begegnung mit Austausch über den Erziehungsalltag, Anregungen zu Ernährung, Sprache und Motorik sowie gemeinsamem Singen und Spielen. Anmeldung, Kosten und Plätze sind in der Quelle nicht angegeben; bitte beim Veranstalter nachfragen.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "elterntreff",
+      "singen"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8135841",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8135841",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109428",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109428",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platz- oder Anmeldeangabe in der Quelle; beim Veranstalter nachfragen."
+      "note": "Keine Angabe zu Plätzen; Anfrage beim Veranstalter (Auferstehungskirche Fischbach)."
      },
      "schedule": {
       "kind": "dates",
@@ -228,20 +192,51 @@
     {
      "providerId": "ev-fischbach",
      "venueId": "ev-fischbach",
-     "title": "Kleinkindergottesdienst an Heiligabend 15:00 Uhr",
-     "summary": "Gottesdienst für die Kleinsten mit ihren Familien in der Marienkirche (Fischbacher Hauptstr. 180). Eine Anmeldung ist in der Quelle nicht genannt; Kosten sind nicht angegeben.",
+     "title": "Mutter-Kind-Gruppe, Mo 21.12., 14:30–16:30",
+     "summary": "Eltern-Kind-Gruppe im Haus der Begegnung mit Austausch über den Erziehungsalltag, Anregungen zu Ernährung, Sprache und Motorik sowie gemeinsamem Singen und Spielen. Anmeldung, Kosten und Plätze sind in der Quelle nicht angegeben; bitte beim Veranstalter nachfragen.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff",
+      "singen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109428",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109428",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Angabe zu Plätzen; Anfrage beim Veranstalter (Auferstehungskirche Fischbach)."
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-21T14:30",
+        "end": "2026-12-21T16:30"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-fischbach",
+     "venueId": "ev-fischbach",
+     "title": "Kleinkindergottesdienst (Heiligabend, Marienkirche)",
+     "summary": "Gottesdienst für Kleinkinder mit ihren Familien am Heiligabend um 15 Uhr in der Marienkirche, Fischbacher Hauptstr. 180. Altersangabe, Kosten und Anmeldung sind in der Quelle nicht angegeben; bitte beim Veranstalter nachfragen.",
      "topics": [
       "krabbelgottesdienst"
      ],
      "format": "einmalig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
      "url": "https://www.evangelische-termine.de/detail-bt?ID=8306868",
      "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8306868",
      "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platz- oder Anmeldeangabe in der Quelle."
+      "note": "Keine Anmeldeangabe in der Quelle; Anfrage beim Veranstalter (Auferstehungskirche Fischbach)."
      },
      "schedule": {
       "kind": "dates",
@@ -256,16 +251,15 @@
    ],
    "inputHash": "9d7eb439e80d9d3b7b3080f4f0c7704342c974b22af5176356a82c2b6b215b0f",
    "dated": {
-    "2026-12-14": "7fdb81598c65718d45cb2c80ddc9acdf5dec9a9d5d54399c62118540a730aebc",
-    "2026-12-15": "a3a444204d269b34b2265776c07510e179d89c8611e0f169c147e4194d737a10",
-    "2026-12-17": "203478789b45ef2aa9e4f2f4b7aa3194fecfb0b21c9ba16f3762b1340acbec88",
-    "2026-12-21": "3e3c9dcf1b617ce96b9fcaee242a37e97d17d0e667d8ffa33e5db47794c88cca",
+    "2026-12-15": "6b07888f8eec2b91f976098d320034d19ccf40dc18f0e88c8692b2f12b2055bf",
+    "2026-12-17": "5fdd73feb446509de244df55ebd25e967812d6468414dc57c7e4bc126baef9eb",
+    "2026-12-21": "bf40e2f081f3c4a24006072d73065ea9aeedb344fd3c96e0f5396fbe58ef5bab",
     "2026-12-24": "183af034b0d2375872455d40733b0d849c45e238cbba3f1e589a8ff567046977"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
-   "changedAt": "2026-12-10T16:50:55+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "changedAt": "2026-12-14T17:20:02+01:00",
    "sources": [
     "evtermine"
    ],

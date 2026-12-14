@@ -6,11 +6,10 @@
     {
      "providerId": "ev-melanchthon-ziegelstein",
      "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe für Eltern mit Kindern von 0 bis 3 Jahren",
-     "summary": "Regelmäßige Eltern-Kind-Gruppe im Gemeindehaus Ziegelstein, dienstags 9:30–11 Uhr. Die Quelle nennt weder Anmeldung noch Kosten; bitte bei der Gemeinde nachfragen.",
+     "title": "Eltern-Kind-Gruppe für Eltern mit Kindern von 0 bis 3 Jahren (dienstags)",
+     "summary": "Offene Eltern-Kind-Gruppe im Gemeindehaus der Melanchthonkirche, dienstags 9:30–11:00 Uhr, außerhalb der Schulferien. Der Kalender nennt weder Kosten noch Anmeldung; vorher bei der Gemeinde nachfragen.",
      "topics": [
-      "eltern-kind-gruppe",
-      "krabbelgruppe"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -24,7 +23,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angaben zur Anmeldung auf der Seite; bei der Gemeinde nachfragen."
+      "note": "Keine Platzangabe im Kalender; Anmeldung bzw. Kosten bei der Gemeinde erfragen"
      },
      "schedule": {
       "kind": "dates",
@@ -124,6 +123,10 @@
        {
         "start": "2027-07-13T09:30",
         "end": "2027-07-13T11:00"
+       },
+       {
+        "start": "2027-07-20T09:30",
+        "end": "2027-07-20T11:00"
        }
       ]
      }
@@ -131,16 +134,15 @@
     {
      "providerId": "ev-melanchthon-ziegelstein",
      "venueId": "ev-melanchthon-ziegelstein",
-     "title": "Eltern-Kind-Gruppe 0–3 Jahre (dienstags, 9:30–11 Uhr)",
-     "summary": "Treff für Eltern mit Kindern von 0 bis 3 Jahren im Gemeindehaus der Melanchthonkirche Ziegelstein, dienstags 9:30–11 Uhr. Die Quelle nennt weder Kosten noch Anmeldung; Nachfrage beim Veranstalter empfohlen.",
+     "title": "Eltern-Kind-Gruppe für Kinder von 0 bis 3 Jahren",
+     "summary": "Treffen für Eltern mit ihren Kindern von 0 bis 3 Jahren im Gemeindehaus Ziegelstein. Der Kalender nennt bisher nur den Termin am 27.07.2027; weitere Termine und Anmeldung bitte auf der Detailseite prüfen.",
      "topics": [
-      "eltern-kind-gruppe",
-      "elterntreff"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8300939.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8300940.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=574",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -149,15 +151,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage beim Veranstalter (Gemeindehaus Gumbinner Straße 12)."
+      "note": "Keine Angabe zur Anmeldung im Kalender; Details auf der Detailseite prüfen."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2027-07-20T09:30",
-        "end": "2027-07-20T11:00"
-       },
        {
         "start": "2027-07-27T09:30",
         "end": "2027-07-27T11:00"
@@ -168,7 +166,7 @@
    ],
    "inputHash": "e7e200d6e8a22eb245aeae6783534cf554ac015a072d78fc5f8e45aa693359d3",
    "dated": {
-    "2026-12-14": "31353f873866584c78fdad609a1ac9854f0dcc5b117d993449ae738e557cea6f",
+    "2026-12-14": "c68355af5880708c7a659f64f2b792dbf73bfa0c83be9686da440dbdc11aef5e",
     "2026-12-15": "1bf45fcf38c84066f29d675677986197e10d7ee9d70b3609be54d536576b5526",
     "2026-12-16": "1a5c5a66d489d3b04f422dbd5db1ec685b3e48201657a3f8ac3ff53fb52837dd",
     "2026-12-20": "c2a0c1c75da8c7d8d839f0aae7d42ea387793d28d4bb5f6a4196b040969f0f7e",
@@ -254,8 +252,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
-   "changedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "7a588f5684743d34f43b434b2b4bca9b975902153d2249675e9a712e6c1c9142"
   },
   "kandidaten": {
@@ -426,7 +424,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "sources": [
     "evtermine"

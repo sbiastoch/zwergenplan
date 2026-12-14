@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -215,14 +215,14 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren (mittwochs)",
-     "summary": "Krabbelgruppe im TabeaHaus zum Kennenlernen und zum Austausch unter Müttern über verschiedene Themen. Im Horizont sind nur der 16. und 23. Dezember eingetragen; ob es danach weitergeht, steht nicht im Kalender. Platzangabe fehlt.",
+     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren",
+     "summary": "Treffen zum Kennenlernen und Austauschen für Mütter mit Kleinkindern. Im Kalender stehen die Termine am 16.12. und 23.12.2026, jeweils 14:30–17:00 Uhr.",
      "topics": [
       "krabbelgruppe",
-      "elterntreff"
+      "muetter"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8125926.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
@@ -232,8 +232,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage bei der Kirchengemeinde St. Johannis"
+      "status": "ohne-anmeldung",
+      "note": "Keine Platzangabe im Kalendereintrag; Anmeldung nicht genannt"
      },
      "schedule": {
       "kind": "dates",
@@ -251,23 +251,21 @@
     },
     {
      "providerId": "ev-st-johannis",
-     "venueId": "ev-st-johannis",
+     "venueId": "ev-st-johannis-evang-familienzentrum",
      "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Vormittag)",
-     "summary": "Treffen im TabeaHaus zum Spielen und zum Austausch für Eltern mit Säuglingen und Kleinkindern. Im Horizont ist nur der 17. Dezember von 9:30 bis 11:30 Uhr eingetragen; Wiederholungen stehen nicht im Kalender. Platzangabe fehlt.",
+     "summary": "Spiel- und Austauschgruppe für Eltern mit Säuglingen und Kleinkindern am Vormittag. Im Kalender steht der Termin am 17.12.2026, 09:30–11:30 Uhr.",
      "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe",
-      "elterntreff"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8126129.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe in der Quelle; Anfrage bei der Kirchengemeinde St. Johannis"
+      "note": "Keine Platzangabe im Kalendereintrag; Auskunft bei der Gemeinde"
      },
      "schedule": {
       "kind": "dates",
@@ -282,8 +280,8 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Kirche Kunterbunt Mini – Krabbelgottesdienst",
-     "summary": "Kurzer Gottesdienst der Reihe Kirche Kunterbunt Mini für die Kleinsten im TabeaHaus. Der Kalender nennt im Horizont nur den 20. Dezember; Einstieg ohne Anmeldung.",
+     "title": "Kirche Kunterbunt Mini (Krabbelgottesdienst)",
+     "summary": "Gottesdienst für die Kleinsten mit ihren Eltern im TabeaHaus. Im Kalender steht der Termin am 20.12.2026, 10:30–11:30 Uhr; weitere Termine sind dort nicht aufgeführt.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -294,8 +292,8 @@
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Gottesdienst, keine Anmeldung nötig"
+      "status": "unbekannt",
+      "note": "Keine Anmeldung oder Platzangabe im Kalendereintrag"
      },
      "schedule": {
       "kind": "dates",
@@ -310,7 +308,6 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-12-13": "1d40809d3b5f3401444e1ae0bf47a24c7ec3085f9cccdb4da0a2aa47d7dc4383",
     "2026-12-14": "1a65124b65a5eb8b47897e35e44187568d5e936538cecc6872cea822ddc30f6d",
     "2026-12-15": "e6a3d6b9afafeae3c353f7dee356a921fc498065677474c276e5a0548b675756",
     "2026-12-16": "c578b57ae2685a630aa85357e1366f3649e9ee1514faacfef08ed9186b6f85ed",
@@ -323,9 +320,10 @@
     "2026-12-24": "34c4936158869b29056758c0dadc18aeafb908ac2384b7bc53246e8449fc97b9",
     "2026-12-25": "8092e3a01c5ec57ec22825b401485b0308c1798acc342a3ec4dfceac9a3d22ac",
     "2026-12-26": "b8a4cd24481b42361fe8c6935e7d0b4207d3098eec17a1d72986eb40b45c53d6",
+    "2026-12-27": "1319dad5bf761ccfed0e0f2e803ff8a9ed53a6d62635dbf828efa0141447c344",
     "2026-12-31": "139d4b3264b79e6f3f1bfcd5211aa16c8d70c3c18ae7ef52a70d09ac740f5390",
     "2027-01-01": "7a652467e4c4b3182a98efe7e04a571b91fe351bf69332e5e29d4fc93c1513ec",
-    "2027-01-03": "c52275c75313b6e15b985d4235d84eb6ec6f3078075caf9343227365300d38de",
+    "2027-01-03": "821a73ccbf94b5278657c5aee2444fb6d7207811e8735ffa09491a9d7e316bf4",
     "2027-01-06": "9aabdbc7a572ff43fdab4b8f7c77c928e914a28803acfe11589e2a4017d98753",
     "2027-01-10": "dfdc360f2fda4b4372756ab2edc8306f012449637eb5d44eb23f640aac2cc002",
     "2027-01-17": "4f86c6db86d23e7e67111b27308069195371fa7cbea69c2f3cc9583dbe3878e9",
@@ -336,8 +334,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
-   "changedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
   "kandidaten": {
@@ -419,7 +417,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
    "sources": [
     "evtermine"

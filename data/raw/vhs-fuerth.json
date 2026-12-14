@@ -6,8 +6,8 @@
     {
      "providerId": "vhs-fuerth",
      "venueId": "vhs-fuerth",
-     "title": "Eltern-Kind-Turnen (1½–2½ Jahre), Mittwoch 17:00",
-     "summary": "Wöchentlich neu gestalteter Parcours zum freien Turnen; Eltern machen aktiv mit und helfen beim Auf- und Abbau. Der Kurs startete am 23.09.2026; Einstieg und Restlaufzeit bitte bei der vhs erfragen.",
+     "title": "Eltern-Kind-Turnen 1½–2½ Jahre (mittwochs)",
+     "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 1½ bis 2½ Jahren, Eltern machen aktiv mit. Laut Seite Start am 23.09.2026; eine Fortführung im Winter ist nicht ausdrücklich ausgewiesen.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -15,7 +15,6 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "82,50 €",
      "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "category": "bewegung",
@@ -25,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Kursnummer 16301; Anmeldung über die Kursdetails bei der vhs"
+      "note": "Anmeldung über „In den Warenkorb“ auf der Seite; Platzangabe fehlt"
      },
      "schedule": {
       "kind": "weekly",
@@ -33,15 +32,15 @@
        "WE"
       ],
       "start": "17:00",
-      "from": "2026-11-18",
-      "skipHolidays": true
+      "from": "2026-12-16",
+      "skipHolidays": false
      }
     },
     {
      "providerId": "vhs-fuerth",
      "venueId": "vhs-fuerth",
-     "title": "Eltern-Kind-Turnen (2–3 Jahre), Donnerstag 17:00",
-     "summary": "Wöchentlich neu gestalteter Parcours zum freien Turnen; Eltern machen aktiv mit und helfen beim Auf- und Abbau. Der Kurs startete am 24.09.2026 in der Dr.-G.-Schickedanz-Mittelschule; Einstieg und Restlaufzeit bitte bei der vhs erfragen.",
+     "title": "Eltern-Kind-Turnen 2–3 Jahre (donnerstags)",
+     "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 2 bis 3 Jahren, Eltern machen aktiv mit. Laut Seite Start am 24.09.2026; eine Fortführung im Winter ist nicht ausdrücklich ausgewiesen.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -49,7 +48,6 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "82,50 €",
      "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "category": "bewegung",
@@ -59,7 +57,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Kursnummer 16303; Anmeldung über die Kursdetails bei der vhs"
+      "note": "Anmeldung über „In den Warenkorb“ auf der Seite; Platzangabe fehlt"
      },
      "schedule": {
       "kind": "weekly",
@@ -67,21 +65,16 @@
        "TH"
       ],
       "start": "17:00",
-      "from": "2026-11-19",
-      "skipHolidays": true
+      "from": "2026-12-17",
+      "skipHolidays": false
      }
     }
    ],
-   "inputHash": "2bc3db68d0ecc0e28d218d0205fe9ec2faf6e3646a0edd65d78ad420765ffe95",
+   "inputHash": "0c19d5e655ca8b4e4fc1dceae2839e0bbd7244cb8217cb1d503e109b8eb2dd74",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-11-17T10:40:21+01:00",
-   "changedAt": "2026-11-17T10:40:21+01:00",
-   "pending": {
-    "inputHash": "aa1675e3e56175679883d6fa05b8c51466a42257325e26a0a2a361359a525c04",
-    "model": "haiku",
-    "events": []
-   },
+   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "8fd0058c52704137f372e4f013cbf285b5bc4a9b3ecb6ed11aa233d5f3af097d"
   }
  }

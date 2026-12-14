@@ -6,26 +6,25 @@
     {
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "Musikspielerei Babys & Minis, 14–24 Monate, Mo 9:15 (ab 11.01.2027)",
-     "summary": "Musikalisches Spiel mit Rhythmus, Singen und Improvisation für Kinder ab etwa 14 Monaten. Abo mit monatlicher Zahlung, Kündigung zum Monatsende möglich.",
+     "title": "MUSIKSPIELEREI für Babys & Minis (14–24 Mon.), Montag 9:15",
+     "summary": "Gemeinsames Musikspiel für Eltern und Kinder ab 14 Monaten, 45 Minuten pro Woche. Kursbeginn laut Kursplan 11.01.2027. Buchung als Abo mit monatlicher Zahlung, Warteliste bei belegtem Kurs möglich.",
      "topics": [
-      "musik",
-      "singen"
+      "musik"
      ],
-     "format": "regelmaessig",
+     "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "154 €",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "babykurse",
+     "category": "musik",
      "age": {
       "minMonths": 14,
       "maxMonths": 24
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
+      "note": "Buchung über den Kursplan auf der Website; Verfügbarkeit steht nicht im Text."
      },
      "schedule": {
       "kind": "weekly",
@@ -41,61 +40,25 @@
     {
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "Musikspielerei Babys & Minis, 9–13 Monate, Mo 10:15 (ab 11.01.2027)",
-     "summary": "Musikalisches Spiel mit Rhythmus, Singen und Improvisation für Kinder von 9 bis 13 Monaten. Abo mit monatlicher Zahlung, Kündigung zum Monatsende möglich.",
+     "title": "MUSIKSPIELEREI für Babys (4–8 Mon.), Montag 11:15",
+     "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 4 Monaten, 45 Minuten pro Woche. Kursbeginn laut Kursplan 11.01.2027. Buchung als Abo mit monatlicher Zahlung, Warteliste bei belegtem Kurs möglich.",
      "topics": [
-      "musik",
-      "singen"
+      "musik"
      ],
-     "format": "regelmaessig",
+     "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "154 €",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 9,
-      "maxMonths": 13
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "10:15",
-      "end": "11:00",
-      "from": "2027-01-11",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "institut-zukunftsmusik-evi-reich",
-     "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "Musikspielerei Babys, 4–8 Monate, Mo 11:15 (ab 11.01.2027)",
-     "summary": "Musikalisches Spiel mit Rhythmus, Singen und Improvisation für Babys von 4 bis 8 Monaten. Abo mit monatlicher Zahlung, Kündigung zum Monatsende möglich.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "154 €",
-     "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "babykurse",
+     "category": "musik",
      "age": {
       "minMonths": 4,
       "maxMonths": 8
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
+      "note": "Buchung über den Kursplan auf der Website; Verfügbarkeit steht nicht im Text."
      },
      "schedule": {
       "kind": "weekly",
@@ -111,116 +74,44 @@
     {
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "Musikspielerei Babys & Minis, 14–24 Monate, Fr 9:30 (ab 25.09.2026)",
-     "summary": "Laufender Musikkurs für Kinder ab etwa 14 Monaten, freitags. Gebucht wird als Abo mit monatlicher Zahlung über den Kursplan.",
+     "title": "MUSIKSPIELEREI für Babys (9–13 Mon.), Freitag 10:15",
+     "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 9 Monaten, 45 Minuten pro Woche. Die Website nennt als Kursbeginn den 11.01.2027, einen Montag; der Freitagstermin ist beim Anbieter zu bestätigen. Abo mit monatlicher Zahlung.",
      "topics": [
-      "musik",
-      "singen"
+      "musik"
      ],
-     "format": "regelmaessig",
+     "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "154 €",
      "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 14,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "09:30",
-      "end": "10:15",
-      "from": "2026-11-20",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "institut-zukunftsmusik-evi-reich",
-     "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "Musikspielerei Babys & Minis, 9–13 Monate, Fr 10:30 (ab 25.09.2026)",
-     "summary": "Laufender Musikkurs für Kinder von 9 bis 13 Monaten, freitags. Gebucht wird als Abo mit monatlicher Zahlung über den Kursplan.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "154 €",
-     "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "babykurse",
+     "category": "musik",
      "age": {
       "minMonths": 9,
       "maxMonths": 13
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
+      "note": "Buchung über den Kursplan auf der Website; Verfügbarkeit steht nicht im Text."
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
        "FR"
       ],
-      "start": "10:30",
-      "end": "11:15",
-      "from": "2026-11-20",
+      "start": "10:15",
+      "end": "11:00",
+      "from": "2027-01-15",
       "skipHolidays": false
      }
     },
     {
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "Musikspielerei Babys, 4–8 Monate, Fr 11:30 (ab 25.09.2026)",
-     "summary": "Laufender Musikkurs für Babys von 4 bis 8 Monaten, freitags. Gebucht wird als Abo mit monatlicher Zahlung über den Kursplan.",
+     "title": "MUSIKSPIEL für Minis (1,5–3 J.), Dienstag 15 Uhr",
+     "summary": "Musikspiel für Kinder ab 1,5 Jahren mit Eltern, wöchentlich 45 Minuten. Laufende Gruppe, Einstieg auf Anfrage. Buchung als Abo mit monatlicher Zahlung, jederzeit zum Ende des Folgemonats kündbar.",
      "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "154 €",
-     "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 4,
-      "maxMonths": 8
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "11:30",
-      "end": "12:15",
-      "from": "2026-11-20",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "institut-zukunftsmusik-evi-reich",
-     "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "MUSIKSPIEL für Minis, 1,5–3 Jahre, Di 15:00",
-     "summary": "Musikspiel für Kinder von 1,5 bis 3 Jahren, dienstags 15:00–15:45. Buchung als Abo über den Kursplan.",
-     "topics": [
-      "musik",
-      "singen"
+      "musik"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -234,7 +125,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
+      "note": "Anmeldung über den Kursplan oder auf Anfrage beim Anbieter."
      },
      "schedule": {
       "kind": "weekly",
@@ -243,18 +134,17 @@
       ],
       "start": "15:00",
       "end": "15:45",
-      "from": "2026-11-24",
+      "from": "2026-12-15",
       "skipHolidays": false
      }
     },
     {
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "MUSIKSPIEL für Minis, 1,5–3 Jahre, Mi 15:30",
-     "summary": "Musikspiel für Kinder von 1,5 bis 3 Jahren, mittwochs 15:30–16:15. Buchung als Abo über den Kursplan.",
+     "title": "MUSIKSPIEL für Minis (1,5–3 J.), Mittwoch 15:30 Uhr",
+     "summary": "Musikspiel für Kinder ab 1,5 Jahren mit Eltern, wöchentlich 45 Minuten. Laufende Gruppe, Einstieg auf Anfrage. Buchung als Abo mit monatlicher Zahlung, jederzeit zum Ende des Folgemonats kündbar.",
      "topics": [
-      "musik",
-      "singen"
+      "musik"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -268,7 +158,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
+      "note": "Anmeldung über den Kursplan oder auf Anfrage beim Anbieter."
      },
      "schedule": {
       "kind": "weekly",
@@ -277,18 +167,17 @@
       ],
       "start": "15:30",
       "end": "16:15",
-      "from": "2026-11-25",
+      "from": "2026-12-16",
       "skipHolidays": false
      }
     },
     {
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
-     "title": "MUSIKSPIEL für Minis, 1,5–3 Jahre, Mi 16:30 (neue Gruppe)",
-     "summary": "Neue Gruppe für Kinder von 1,5 bis 3 Jahren, mittwochs 16:30–17:15. Start laut Anbieter im November 2026; der genaue Tag fehlt, bitte beim Anbieter erfragen.",
+     "title": "MUSIKSPIEL für Minis (1,5–3 J.), Mittwoch 16:30 (neue Gruppe)",
+     "summary": "Neue Musikspiel-Gruppe für Kinder ab 1,5 Jahren mit Eltern, gestartet im November 2026, wöchentlich 45 Minuten. Einstieg auf Anfrage. Buchung als Abo mit monatlicher Zahlung.",
      "topics": [
-      "musik",
-      "singen"
+      "musik"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -302,7 +191,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung im Kursplan per Klick auf den Kurs; bei ausgebuchten Kursen Warteliste möglich"
+      "note": "Anmeldung über den Kursplan oder auf Anfrage beim Anbieter."
      },
      "schedule": {
       "kind": "weekly",
@@ -311,16 +200,16 @@
       ],
       "start": "16:30",
       "end": "17:15",
-      "from": "2026-11-25",
+      "from": "2026-12-16",
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "02d854c6f38532d5bcf609ac8ade373799dd04fbea36ecc003acc3f06e25df28",
+   "inputHash": "2452ca2196f6c638aaf11ede49562d2c999b0cff2b447cca93220570fb59e7e3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-13T16:01:10+01:00",
-   "changedAt": "2026-11-20T10:02:41+01:00",
+   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "9188baceac7897968d494123643d2055b02fb8308ab7ac6dcccea21639144b60"
   }
  }
