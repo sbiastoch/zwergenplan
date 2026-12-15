@@ -6,8 +6,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk-2",
-     "title": "Babymassage (5 Termine ab 11.01.2027, montags)",
-     "summary": "Sanfte Massage für Babys und Eltern zur Entspannung und Vertrauensbildung. Fünf Termine montags 12–13 Uhr in Cadolzburg.",
+     "title": "Babymassage (Mo ab 11.01.2027)",
+     "summary": "Fünf Termine montags von 12 bis 13 Uhr in der Hebammenpraxis in Cadolzburg. Eltern lernen, ihr Baby zu massieren, um es zu beruhigen und Vertrauen zu stärken.",
      "topics": [
       "babymassage"
      ],
@@ -19,7 +19,7 @@
      "category": "babykurse",
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -36,99 +36,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk-2",
-     "title": "Yoga mit Baby (freitags, 20.11.–18.12.2026)",
-     "summary": "Kräftigende Yogaübungen auf der Matte mit Baby, fünf Einheiten freitags 10:30–11:30 Uhr in Cadolzburg. Der Kurs läuft bereits; ob später noch eingestiegen werden kann, steht nicht auf der Seite.",
-     "topics": [
-      "yoga-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.hebammen-wunderwerk.de/kurse",
-     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
-     "category": "bewegung",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "10:30",
-      "end": "11:30",
-      "from": "2026-11-20",
-      "count": 5,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "hebammen-wunderwerk",
-     "venueId": "hebammen-wunderwerk-2",
-     "title": "Yoga mit Baby (freitags 10:30 Uhr, ab 15.01.2027)",
-     "summary": "Kräftigende Yogaübungen auf der Matte mit Baby, sieben Einheiten freitags 10:30–11:30 Uhr in Cadolzburg.",
-     "topics": [
-      "yoga-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.hebammen-wunderwerk.de/kurse",
-     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
-     "category": "bewegung",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "10:30",
-      "end": "11:30",
-      "from": "2027-01-15",
-      "count": 7,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "hebammen-wunderwerk",
-     "venueId": "hebammen-wunderwerk-2",
-     "title": "Mama Fit mit Baby (freitags 9:15 Uhr, ab 15.01.2027)",
-     "summary": "Sanftes Training nach der Geburt, bei dem Mama und Baby dabei sind. Sieben Einheiten freitags 9:15–10:15 Uhr in Cadolzburg.",
-     "topics": [
-      "fitness-mit-baby",
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.hebammen-wunderwerk.de/kurse",
-     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
-     "category": "bewegung",
-     "availability": {
-      "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "09:15",
-      "end": "10:15",
-      "from": "2027-01-15",
-      "count": 7,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "hebammen-wunderwerk",
-     "venueId": "hebammen-wunderwerk-2",
-     "title": "FenKid Midi 4.–9. Lebensmonat (montags 9:15 Uhr)",
-     "summary": "Baby- und Kleinkinderkurs, bei dem die Kleinen im freien Spiel die Umgebung entdecken. Sieben Einheiten montags 9:15–10:15 Uhr in Cadolzburg, ab 11.01.2027.",
+     "title": "FenKid Midi (4.–9. Lebensmonat, Mo 9:15)",
+     "summary": "Sieben Treffen montags von 9:15 bis 10:15 Uhr in Cadolzburg für Babys im 4. bis 9. Lebensmonat. Die Kinder erkunden im freien Spiel ihre Umgebung, Eltern begleiten sie.",
      "topics": [
       "fenkid"
      ],
@@ -144,7 +53,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -161,8 +70,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk-2",
-     "title": "FenKid Maxi ab 9. Lebensmonat (montags 10:30 Uhr)",
-     "summary": "Baby- und Kleinkinderkurs ab neun Monaten, bei dem die Kinder im freien Spiel auf Entdeckungsreise gehen. Sieben Einheiten montags 10:30–11:30 Uhr in Cadolzburg, ab 11.01.2027.",
+     "title": "FenKid Maxi (ab 9. Lebensmonat, Fr 10:30)",
+     "summary": "Sieben Treffen freitags von 10:30 bis 11:30 Uhr in Cadolzburg für Kinder ab dem 9. Lebensmonat. Im freien Spiel entdecken die Kleinen ihre Umgebung, Eltern begleiten sie.",
      "topics": [
       "fenkid"
      ],
@@ -178,16 +87,47 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
-       "MO"
+       "FR"
       ],
       "start": "10:30",
       "end": "11:30",
-      "from": "2027-01-11",
+      "from": "2027-01-15",
+      "count": 7,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "hebammen-wunderwerk",
+     "venueId": "hebammen-wunderwerk-2",
+     "title": "Mama Fit mit Baby (Fr 9:15, ab 15.01.2027)",
+     "summary": "Sieben Einheiten freitags von 9:15 bis 10:15 Uhr in Cadolzburg. Sanfte Übungen bringen den Körper nach der Geburt wieder in Schwung, das Baby ist dabei.",
+     "topics": [
+      "fitness-mit-baby",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.hebammen-wunderwerk.de/kurse",
+     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-15",
       "count": 7,
       "skipHolidays": false
      }
@@ -195,8 +135,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk",
-     "title": "Babyschwimmen Fürth, Freitag 9 Uhr (ab 15.01.2027)",
-     "summary": "Babyschwimmen ab dem 4. Lebensmonat im Zentrum für Therapie & Training in Fürth. Acht Termine freitags 9–10 Uhr, Start 15.01.2027.",
+     "title": "Babyschwimmen ab 4. Monat, Fr 9:00 (Start 15.01.2027)",
+     "summary": "Acht Termine freitags von 9 bis 10 Uhr im Zentrum für Therapie & Training in Fürth, für Babys ab dem 4. Monat.",
      "topics": [
       "babyschwimmen"
      ],
@@ -212,7 +152,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -229,8 +169,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk",
-     "title": "Babyschwimmen Fürth, Freitag 9 Uhr (ab 05.03.2027)",
-     "summary": "Babyschwimmen ab dem 4. Lebensmonat im Zentrum für Therapie & Training in Fürth. Acht Termine freitags 9–10 Uhr, Start 05.03.2027.",
+     "title": "Babyschwimmen ab 4. Monat, Fr 10:00 (Start 15.01.2027)",
+     "summary": "Acht Termine freitags von 10 bis 11 Uhr in Fürth, für Babys ab dem 4. Monat. Die Quelle nennt für diesen Termin das Jahr 2026; angenommen wurde 2027, passend zum Wochentag.",
      "topics": [
       "babyschwimmen"
      ],
@@ -246,7 +186,41 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-15",
+      "count": 8,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "hebammen-wunderwerk",
+     "venueId": "hebammen-wunderwerk",
+     "title": "Babyschwimmen ab 4. Monat, Fr 9:00 (Start 05.03.2027)",
+     "summary": "Acht Termine freitags von 9 bis 10 Uhr im Zentrum für Therapie & Training in Fürth, für Babys ab dem 4. Monat.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.hebammen-wunderwerk.de/kurse",
+     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
+     "category": "wasser",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -263,8 +237,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk",
-     "title": "Babyschwimmen Fürth, Freitag 10 Uhr (ab 05.03.2027)",
-     "summary": "Babyschwimmen ab dem 4. Lebensmonat im Zentrum für Therapie & Training in Fürth. Acht Termine freitags 10–11 Uhr, Start 05.03.2027.",
+     "title": "Babyschwimmen ab 4. Monat, Fr 10:00 (Start 05.03.2027)",
+     "summary": "Acht Termine freitags von 10 bis 11 Uhr im Zentrum für Therapie & Training in Fürth, für Babys ab dem 4. Monat.",
      "topics": [
       "babyschwimmen"
      ],
@@ -280,7 +254,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -297,8 +271,8 @@
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk",
-     "title": "Babyschwimmen Fürth, Freitag 9 Uhr (laufend ab 14.11.2026)",
-     "summary": "Babyschwimmen ab dem 4. Lebensmonat in Fürth, sechs Termine freitags 9–10 Uhr. Der Kurs läuft bereits; ob später noch eingestiegen werden kann, steht nicht auf der Seite.",
+     "title": "Babyschwimmen ab 4. Lebensmonat, Fr 9:00 (30.04.–18.06.2027)",
+     "summary": "Sechs Einheiten freitags von 9 bis 10 Uhr im Zentrum für Therapie & Training in Fürth, zwischen 30.04. und 18.06.2027, für Babys ab dem 4. Lebensmonat.",
      "topics": [
       "babyschwimmen"
      ],
@@ -314,7 +288,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -323,16 +297,16 @@
       ],
       "start": "09:00",
       "end": "10:00",
-      "from": "2026-11-14",
-      "count": 6,
+      "from": "2027-04-30",
+      "until": "2027-06-18",
       "skipHolidays": false
      }
     },
     {
      "providerId": "hebammen-wunderwerk",
      "venueId": "hebammen-wunderwerk",
-     "title": "Babyschwimmen Fürth, Freitag 10 Uhr (laufend ab 14.11.2026)",
-     "summary": "Babyschwimmen ab dem 4. Lebensmonat in Fürth, sechs Termine freitags 10–11 Uhr. Der Kurs läuft bereits; ob später noch eingestiegen werden kann, steht nicht auf der Seite.",
+     "title": "Babyschwimmen ab 4. Lebensmonat, Fr 10:00 (30.04.–18.06.2027)",
+     "summary": "Sechs Einheiten freitags von 10 bis 11 Uhr im Zentrum für Therapie & Training in Fürth, zwischen 30.04. und 18.06.2027, für Babys ab dem 4. Lebensmonat.",
      "topics": [
       "babyschwimmen"
      ],
@@ -348,7 +322,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Anmeldebutton aktiv; Platzzahl nicht angegeben"
+      "note": "Anmeldung über die Seite; Platzzahl nicht angegeben"
      },
      "schedule": {
       "kind": "weekly",
@@ -357,17 +331,17 @@
       ],
       "start": "10:00",
       "end": "11:00",
-      "from": "2026-11-14",
-      "count": 6,
+      "from": "2027-04-30",
+      "until": "2027-06-18",
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "9982f9f539aa36de89669ff89aa583ef0b2c1ced867b8afd73b6bd284ccf9f0b",
+   "inputHash": "ac6eb36dfa8eefd8a3c5d38cd2fa29f3ff1c72624f55895644847f442f3d8974",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-11-26T10:59:44+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "68ad7d606da338882486ba63ed92e007c979650488d15abdd5ba2c814b4376a6"
   }
  }

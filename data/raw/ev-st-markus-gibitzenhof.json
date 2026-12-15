@@ -6,11 +6,11 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein (offener Familientreff)",
-     "summary": "Offener Vormittagstreff für Familien mit kleinen Kindern im FreiRaum der Markuskirche. Keine Anmeldung nötig, einfach vorbeikommen. Termine in diesem Abschnitt: 21.12.2026, 11.01., 18.01. und 25.01.2027.",
+     "title": "Offene Tür für Groß und Klein (Montagvormittag)",
+     "summary": "Offener Treff für Familien im FreiRaum der Markuskirche, montags 9–11 Uhr. Einfach vorbeikommen, keine Anmeldung nötig.",
      "topics": [
-      "elterntreff",
-      "eltern-kind-gruppe"
+      "eltern-kind-gruppe",
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -18,13 +18,9 @@
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8275184.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
      "category": "treffs-cafes",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 72
-     },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offener Treff, keine Anmeldung nötig"
+      "note": "offener Treff, keine Anmeldung"
      },
      "schedule": {
       "kind": "dates",
@@ -51,7 +47,6 @@
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-15": "8e6377072a13f087b5353b4f96486a2860bdc54ca13051e72c89503e3f04c967",
     "2026-12-16": "4c34c0446d6a9bc9b6c0eb7c5307fdf8679afa87b3a82298a4f324a6f0f3bc9b",
     "2026-12-17": "735f9bc8670520c5bb86919a676ebe84628e55f10d2f2fd4372000c307b07894",
     "2026-12-18": "380430b0dd5db1c4d9337d96715a04629c47832e418c9e21cedf5f0aeb2c07bb",
@@ -80,7 +75,7 @@
     "2027-01-21": "22694da4dc1e4ecff0ecc845f7807cdf39c77ac10d8ed33cf765cf329e8d7747",
     "2027-01-22": "5a7f9f09d003751f4594954e6c55dfce3b1dcf18b4c25815f6ffb68bd0d66c4e",
     "2027-01-24": "6abcdd7e686ce8554e450c84eeaa4f1930f70d8832df557cb115c7a3ee95166c",
-    "2027-01-25": "94e0632c7c82449621f61841c002851ffb5c120af73d8fa9aae49d71de529a97",
+    "2027-01-25": "437a02e484365b9745811c3c8fd1bc88aefb4adbbf131a01a1a5d5856ad22e61",
     "2027-01-26": "0ec6b747c41a21c765bcbddd1b1cae855426a413946ee48d746fab155ec52bbd",
     "2027-01-27": "e2b000fc63c284a9ff437f1d52e4c67b8587575b88df503d5490a9b1f8641ae7",
     "2027-01-28": "412b897e9b2846f14cf06009158089de5c9b02dabad331f116583225ce18f450",
@@ -95,6 +90,7 @@
     "2027-02-10": "9af5aa1e0a85f8907a669f33ee0d4ea474035f946852bbd554ea9935a24d93e7",
     "2027-02-12": "09a3f2c0cd41a3d0347f57f1201cbaf74eec1c64b2bb033edcb0ed6ed20db130",
     "2027-02-14": "0efee5508d712b386dcc02c8042e7366ac8fefcc925228f0cf45ca192b2c398f",
+    "2027-02-15": "991688f098c1a36189f38acd4e4946bbe85237f7e64678bfbfc487b4e138a130",
     "2027-02-16": "9ceaa4ff30c32e10d28fcbdaee099a545dd09ee02b1c5b0cf7e6d3513da31e24",
     "2027-02-17": "a5725e7a6b92dabd2a2044847290591fe45b35770dfefea7d5a5f36bd4ff877a",
     "2027-02-18": "eaf2f7114138eadbe7ca929442e9b04c5d585b4c7415325520d08024a01966a7",
@@ -111,7 +107,7 @@
     "2027-03-09": "1f2bf28cd4fdd47486287bca4b84a9b3d70bea4b210dab2b4fc88b802a9d51cc",
     "2027-03-10": "23a942e1735f69ba120b729f1ef56a1cba6591cc11db6d607eb8a462c539c3c0",
     "2027-03-11": "be15185323d54b14805e149a28332e65e77207c527dca452532010ac8952ae50",
-    "2027-03-16": "6e0f3b628485d8e8fba1833efabb369d9f4985f437fb215c37de97576460acdd",
+    "2027-03-16": "c2e89cf09ae6c81026cdc8fd468ea99cb4487e38cb37bb4d853cbb5bdbd69b82",
     "2027-03-17": "ac742b69bedbbb63dbf9dbe29bcc4ba0feaa7818f437fad11118278a99073260",
     "2027-03-18": "25e837e98e69750a2382b872b53b9539b548c6680886add0316f2da3dabf2bcb",
     "2027-03-21": "457f2c163962454041de1af9d5bed7edf828e4556cdce1d1df548548d0c84a1f",
@@ -123,6 +119,7 @@
     "2027-04-15": "37681bc07987b5bbef2780b17efb17f8e2031f6c467a70b1d7e8c0df2e1ed168",
     "2027-04-20": "56a1c72fe347d737a5ac1667e3e737f3047f9dc88c6dfcaa41511a40c37c348a",
     "2027-04-22": "88096aa5f9d90d8ee018ae8e0f618b84f9002006df1b9676da5132ac42b36ead",
+    "2027-04-26": "c1c0fae39508675a489c7fe3038686c3b64d923d91e47479e9c19e64a5c46ca1",
     "2027-04-27": "39031e5b15c960297b897c3880eaf139fb1f8886fe87461cca3fb65fb51a598e",
     "2027-04-28": "ce99d52d08d72530d377c3506075b94e8a28dbef7cb8407ad72ab8b4035b7898",
     "2027-04-29": "5df69bfef5c398ee82600d53dab8fa7a05699c695520c566a0f8d7d0fd4734b8",
@@ -136,6 +133,7 @@
     "2027-05-26": "81ca2ef70318c70570b07a99ec81071842778fd20b270497acf2f925507d2eff",
     "2027-06-01": "3c154af02499d11e0d9b795c90632710c9d69ec5ea45e6182e3e5b7d6aaf8390",
     "2027-06-03": "0737a474e6ff5203f2b5f4be335b7dc866e41635b2a621b7ac0c700416a658a5",
+    "2027-06-07": "5e60c97fd506e6ca80bf22a76745026c4fe5c708627e81b1b94b4cab5684f249",
     "2027-06-08": "f93949bc8855e71e3d79e1a39f1499682432954eb5383de37f3d87935dacf736",
     "2027-06-09": "b69f377d5e1d6c75425a6ad3cfc1f2a77ae97a2d6c019bea4140ac69119a569e",
     "2027-06-10": "c0452c8cc6eee9a77887a4c40a50ac2e574f48d38316420c13fde8b98af5a941",
@@ -146,7 +144,7 @@
     "2027-06-24": "cf7585518d55fce5b3b817a07c0c5ab5f255ac319d63904ed6f0e7e65bc7331d",
     "2027-06-29": "357ece4688a8bb4e5591f14364dd35ed499537cbd7a9cf79848c1ab9dc55a5d2",
     "2027-07-01": "4d2d613c3c017c903b6dc8df628fce28f8fc56e2789ae563eba66d3398d748b1",
-    "2027-07-06": "db1eba72aa840fcbad76280d588f0408c0305ec827f97de1a3236043300895a8",
+    "2027-07-06": "d9007ac99fcc44ebde67729551a66c3331d028f793e3abb3ff77806460895987",
     "2027-07-07": "2220b402860411f7f570a4e6ff2b10ca3117d7e2f76d51d9e7f2b73841aba83e",
     "2027-07-08": "2549c088f30798d41468bef0cca262e9232b977b3429a341e35c3bb90fbac9db",
     "2027-07-13": "bcbeb25641d8f36924f5bb6b6820c65ab6e4a5945589c63de21e8a00d7d8d0d8",
@@ -199,8 +197,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -239,7 +237,7 @@
    "inputHash": "e3f4e555659f435a932a2714f51d5a6cc468cb146a6cb1528e2036629452a7b6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -248,7 +246,7 @@
    "inputHash": "b6059f4a4109b9af8a1da4d94191337a25a73b6930f80bddde4920df94305150",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -306,7 +304,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "sources": [
     "evtermine"

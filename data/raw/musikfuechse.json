@@ -678,7 +678,7 @@
    "inputHash": "9c3f3a0f7773720f86cbb5adf1c4baba5cb399cb6fc10c802ea644d63fef26be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "934c3dd4db5beb92773e1e4b19222db4464586cc4e901262f24f1cbc915a47e3"
   },
@@ -687,8 +687,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse",
-     "title": "Musikfüchse-Musikzwerge I (Mo, Kraftshof, Feb.–Apr. 2027)",
-     "summary": "Musik- und Bewegungskurs für Kleinkinder ab ca. 18 Monaten zusammen mit einer Bezugsperson, mit einfachen Instrumenten und Liedern. 8 Termine à 45 Minuten im Mutherstudio Kraftshof. Anmeldung über „Kurs buchen“.",
+     "title": "Musikzwerge I – Mo 15:30, Kraftshof (Feb.–Apr. 2027)",
+     "summary": "Musizieren mit Klanghölzern, Rasseln und Trommeln sowie Singen für Kleinkinder mit einer Bezugsperson. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -706,7 +706,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“"
+      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "dates",
@@ -749,8 +749,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I (Di 15:30, Poppenreuth, Feb.–Apr. 2027)",
-     "summary": "Musik- und Bewegungskurs für Kleinkinder ab ca. 18 Monaten mit einer Bezugsperson, mit Liedern und einfachen Instrumenten. 8 Termine à 45 Minuten in der Pfarrscheune Poppenreuth. Anmeldung über „Kurs buchen“.",
+     "title": "Musikfüchse I – Di 15:30, Poppenreuth (Feb.–Apr. 2027)",
+     "summary": "Singen, Musizieren mit einfachen Instrumenten und Nachahmungsspiele für Kleinkinder mit einer Begleitperson. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -768,7 +768,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“"
+      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "dates",
@@ -811,8 +811,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II (Di 16:30, Poppenreuth, Feb.–Apr. 2027)",
-     "summary": "Kurs für Kinder ab ca. 18 Monaten bis ca. 4,5 Jahren, also auch für Geschwisterkinder. Musizieren mit einfachen Instrumenten und Nachmachspiele, 8 Termine à 45 Minuten in Poppenreuth. Anmeldung über „Kurs buchen“.",
+     "title": "Musikfüchse I & II – Di 16:30, Poppenreuth (Feb.–Apr. 2027)",
+     "summary": "Musikkurs für Kleinkinder ab ca. 18 Monaten, auch für Geschwisterkinder bis ca. 4,5 Jahre, gemeinsam mit einer Begleitperson. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -830,7 +830,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“"
+      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "dates",
@@ -873,8 +873,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I (Do 15:30, Poppenreuth, Feb.–Apr. 2027)",
-     "summary": "Musik- und Liederkurs für Kinder ab ca. 18 Monaten bis ca. 4,5 Jahren mit Bezugsperson. 8 Termine à 45 Minuten in der Pfarrscheune Poppenreuth; die Seite nennt in der Überschrift 16:30 Uhr, in den Terminen 15:30 Uhr. Anmeldung über „Kurs buchen“.",
+     "title": "Musikfüchse I – Do 15:30, Poppenreuth (Feb.–Apr. 2027)",
+     "summary": "Singen, Musizieren mit einfachen Instrumenten und Nachahmungsspiele für Kleinkinder mit einer Begleitperson, bis ca. 4,5 Jahre. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -892,7 +892,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“"
+      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
      },
      "schedule": {
       "kind": "dates",
@@ -935,8 +935,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse",
-     "title": "Musikfüchse-Musikzwerge I (Mo, Kraftshof, Nov. 2026–Jan. 2027)",
-     "summary": "Laufender Musikzwerge-Kurs für Kinder ab ca. 18 Monaten im Mutherstudio Kraftshof, 45 Minuten pro Termin. Der Kurs ist laut Seite ausgebucht; ein späterer Einstieg ist nicht vorgesehen.",
+     "title": "Musikzwerge I – Mo 15:30, Kraftshof (Nov. 2026–Jan. 2027)",
+     "summary": "Musizieren und Singen mit Kleinkindern und einer Bezugsperson. Der Kurs ist bereits ausgebucht; die Termine ab Dezember 2026 sind hier aufgeführt. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -954,7 +954,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Auf der Kursliste als AUSGEBUCHT markiert"
+      "note": "Kurs ausgebucht"
      },
      "schedule": {
       "kind": "dates",
@@ -997,8 +997,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I (Di 15:30, Poppenreuth, Nov. 2026–Jan. 2027)",
-     "summary": "Laufender Musikfüchse-I-Kurs für Kinder ab ca. 18 Monaten in der Pfarrscheune Poppenreuth, 45 Minuten pro Termin. Der Kurs ist laut Seite ausgebucht.",
+     "title": "Musikfüchse I – Di 15:30, Poppenreuth (Nov. 2026–Jan. 2027)",
+     "summary": "Singen und Musizieren mit einfachen Instrumenten für Kleinkinder mit einer Begleitperson. Der Kurs ist bereits ausgebucht; die Termine ab Dezember 2026 sind hier aufgeführt. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -1016,7 +1016,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Auf der Kursliste als AUSGEBUCHT markiert"
+      "note": "Kurs ausgebucht"
      },
      "schedule": {
       "kind": "dates",
@@ -1059,8 +1059,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II (Di 16:30, Poppenreuth, Nov. 2026–Jan. 2027)",
-     "summary": "Laufender Kurs für Kinder ab ca. 18 Monaten bis ca. 4,5 Jahren, auch für Geschwisterkinder geeignet. 45 Minuten pro Termin in Poppenreuth. Der Kurs ist laut Seite ausgebucht.",
+     "title": "Musikfüchse I & II – Di 16:30, Poppenreuth (Nov. 2026–Jan. 2027)",
+     "summary": "Musikkurs für Kleinkinder ab ca. 18 Monaten, auch für Geschwister bis ca. 4,5 Jahre, mit einer Begleitperson. Der Kurs ist bereits ausgebucht. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -1078,7 +1078,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Auf der Kursliste als AUSGEBUCHT markiert"
+      "note": "Kurs ausgebucht"
      },
      "schedule": {
       "kind": "dates",
@@ -1121,8 +1121,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II (Do 16:30, Poppenreuth, Nov. 2026–Feb. 2027)",
-     "summary": "Laufender Kurs für Kinder ab ca. 18 Monaten bis ca. 4,5 Jahren, 45 Minuten pro Termin in der Pfarrscheune Poppenreuth. Der Kurs ist laut Seite ausgebucht.",
+     "title": "Musikfüchse I & II – Do 16:30, Poppenreuth (Nov. 2026–Feb. 2027)",
+     "summary": "Musikkurs für Kleinkinder ab ca. 18 Monaten, auch für Geschwister bis ca. 4,5 Jahre, mit einer Begleitperson. Der Kurs ist bereits ausgebucht. 8 Termine à 45 Minuten.",
      "topics": [
       "musik",
       "singen"
@@ -1140,7 +1140,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Auf der Kursliste als AUSGEBUCHT markiert"
+      "note": "Kurs ausgebucht"
      },
      "schedule": {
       "kind": "dates",
@@ -1181,11 +1181,11 @@
      }
     }
    ],
-   "inputHash": "42c3cd3fba748a0e1477db76cb7d9cd25a3f2d3e0dbc53984e7b1867887272f3",
+   "inputHash": "d629c8486ce5bff62cdf2c9668fd3f39659ada0f1355894446a3910ac2af8bab",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-06T10:21:06+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "a421d1863f17b57b26765135d9398706a483182ee29173eaf1b1c4cfbae5c5a5"
   },
   "seite:https://musikfuechse.com/workshops/": {
@@ -1193,7 +1193,7 @@
    "inputHash": "4c498328f03f4de5035acf3ef6791d26e003cb7003609ef262ac4b2749deb878",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "73ff7c6dd89368375a1bb91128658250c43613d8d77b62b2ab845b8798eb97d6"
   }

@@ -6,8 +6,8 @@
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach-waldkrabbelgruppe-bogen-an-der",
-     "title": "Waldkrabbelgruppe Eibach (donnerstags 10 Uhr)",
-     "summary": "Eltern-Kind-Gruppe im Faberwald, donnerstags 10–11 Uhr, Treffpunkt Bogen an der Weiherbrücke. Findet außer in den Schulferien und bei fast jedem Wetter statt.",
+     "title": "Waldkrabbelgruppe im Faberpark (Eltern mit Kleinkindern)",
+     "summary": "Eltern-Kind-Gruppe im Wald, donnerstags 10–11 Uhr, bei fast jedem Wetter. In den Schulferien ist keine Gruppe. Treffpunkt ist der Bogen an der Weiherbrücke im Faberpark.",
      "topics": [
       "waldgruppe",
       "eltern-kind-gruppe"
@@ -19,8 +19,8 @@
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
      "category": "bewegung",
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Offene Gruppe, keine Anmeldung genannt"
+      "status": "unbekannt",
+      "note": "Keine Anmeldeangabe in der Quelle; Auskunft bei der Gemeinde Eibach."
      },
      "schedule": {
       "kind": "weekly",
@@ -37,10 +37,11 @@
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
      "title": "Rhythmik mit Eltern und Kindern (1–3 Jahre)",
-     "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils im Kleinen Saal des Gemeindehauses Eibach. Monatlich am dritten Freitag.",
+     "summary": "Lieder, Reime und Spiele für Kleinkinder in Begleitung eines Elternteils im Kleinen Saal des Gemeindehauses Eibach. Im Kalender stehen die Termine 18.12.2026 und 15.01.2027.",
      "topics": [
       "musik",
-      "singen"
+      "singen",
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -54,23 +55,27 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung in der Quelle; Auskunft über die Kirchengemeinde"
+      "note": "Keine Anmeldeangabe in der Quelle; Auskunft bei der Gemeinde Eibach."
      },
      "schedule": {
-      "kind": "monthly",
-      "nth": 3,
-      "weekday": "FR",
-      "start": "09:30",
-      "end": "10:30",
-      "from": "2026-12-18",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-18T09:30",
+        "end": "2026-12-18T10:30"
+       },
+       {
+        "start": "2027-01-15T09:30",
+        "end": "2027-01-15T10:30"
+       }
+      ]
      }
     },
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
-     "title": "Mini-Gottesdienst: Lucia (Kinder 0–3 mit Geschwistern)",
-     "summary": "Kurzer Gottesdienst für Kinder von 0 bis 3 Jahren mit Geschwistern in der Johanneskirche. Einmaliger Termin am 17.12.2026, ohne Anmeldung.",
+     "title": "Mini-Gottesdienst „Lucia“ (0–3 Jahre mit Geschwistern)",
+     "summary": "Kurzer Gottesdienst für Kinder von 0 bis 3 Jahren mit ihren Geschwistern in der Johanneskirche. Eine Anmeldung ist in der Quelle nicht genannt.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -85,8 +90,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Gottesdienst ohne Anmeldung"
+      "status": "unbekannt",
+      "note": "Keine Anmeldeangabe in der Quelle."
      },
      "schedule": {
       "kind": "dates",
@@ -101,8 +106,8 @@
     {
      "providerId": "ev-eibach",
      "venueId": "ev-eibach",
-     "title": "Waldkrabbelgruppe im Faberpark (donnerstags)",
-     "summary": "Regelmäßige Eltern-Kind-Gruppe im Wald, donnerstags 10–11 Uhr, außer in Schulferien. Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke im Faberpark; bei fast jedem Wetter.",
+     "title": "Waldkrabbelgruppe im Faberpark (Do 10–11 Uhr)",
+     "summary": "Eltern-Kind-Gruppe im Wald des Faberparks, donnerstags 10–11 Uhr, außer in Schulferien und bei fast jedem Wetter. Treffpunkt laut Beschreibung am Bogen an der Weiherbrücke; Einstieg jederzeit möglich.",
      "topics": [
       "waldgruppe",
       "eltern-kind-gruppe"
@@ -113,9 +118,13 @@
      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8333430.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=569",
      "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
      "availability": {
-      "status": "unbekannt",
-      "note": "Im Kalendereintrag steht keine Anmeldeangabe; Rückfrage beim Veranstalter."
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung nötig laut Angebot; Treffpunkt: Bogen an der Weiherbrücke im Faberpark."
      },
      "schedule": {
       "kind": "weekly",
@@ -131,8 +140,6 @@
    ],
    "inputHash": "0e82dc602ad5f902758163a29689aad3a66dcd1920d7ba797a7ba71d5f956701",
    "dated": {
-    "2026-12-14": "cf6f1d803a6a606e7b49849b0aceb3ae3109e50e1aae9d02967469717950a7a4",
-    "2026-12-15": "4434bb8adc827b3f880d704c263db18a039b64ddc0616e81a87ff365f4d50f13",
     "2026-12-16": "586da4dafeca1c44b5345eb4ac9b00ca92b9352fea8c5d8a5f83956c6c00e892",
     "2026-12-17": "3f3559b59b48a0a00eeb8d036149c439798f4421bd9902003b35d2a538a3c1c3",
     "2026-12-18": "30858836a4ffe7d17598c2cfd126d8b3d41ee60a372c8ed89433128ea69e6ece",
@@ -281,8 +288,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "fba2a6efe99605faf2d92f3badbfe71942e1dd98593fb6249346c6ccbd4b1fc1"
   },
   "kandidaten": {
@@ -326,7 +333,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-11-28T10:18:30+01:00",
    "sources": [
     "evtermine"

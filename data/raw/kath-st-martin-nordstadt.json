@@ -2,45 +2,12 @@
  "version": 2,
  "units": {
   "seite:https://st-martin-nuernberg.de/gottesdienste/kindergottesdienste": {
-   "events": [
-    {
-     "providerId": "kath-st-martin-nordstadt",
-     "venueId": "kath-st-martin-nordstadt",
-     "title": "Kleinkindergottesdienst im Pfarrsaal (Kinder 0–8 mit Eltern)",
-     "summary": "Kindgerechter Gottesdienst im Pfarrsaal mit Singen, Gebet, einer biblischen Geschichte und oft Basteln. Im Horizont ist noch der Termin am 13.12.2026; einfach vorbeikommen, keine Anmeldung nötig.",
-     "topics": [
-      "krabbelgottesdienst"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://st-martin-nuernberg.de/gottesdienste/kindergottesdienste",
-     "sourceUrl": "https://st-martin-nuernberg.de/gottesdienste/kindergottesdienste",
-     "category": "treffs-cafes",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 96
-     },
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Einfach vorbeikommen, keine Anmeldung nötig"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-13T10:30",
-        "end": "2026-12-13T11:00"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "7bbe49055391106f61ef39bab34929a32e88ad5d2a16343c8ed635f0f2279dec",
+   "events": [],
+   "inputHash": "b0b7f14e1ec6db68f8cdd4ff66c72ec549274ca02b567c6a160af3a187f535a2",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-14T17:20:02+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
   },
@@ -49,8 +16,8 @@
     {
      "providerId": "kath-st-martin-nordstadt",
      "venueId": "kath-st-martin-nordstadt",
-     "title": "Kleinkindergottesdienst (0–8 Jahre)",
-     "summary": "Gottesdienst für Kinder von 0 bis 8 Jahren im Pfarrzentrum St. Martin, Sonntag 10:30–11:00 Uhr. Die Terminseite nennt nur diesen einen Termin; weitere Termine bitte beim Pfarrbüro erfragen.",
+     "title": "Kleinkindergottesdienst (0 bis 8 Jahre)",
+     "summary": "Gottesdienst für kleine Kinder mit ihren Familien im Pfarrzentrum St. Martin. Am 10.01.2027 um 10:30 Uhr; keine Anmeldung angegeben.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -66,7 +33,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Anmeldung auf der Seite genannt; Pfarrbüro: 0911 9909 8871"
+      "note": "Keine Anmeldung genannt; bei Fragen Pfarrbüro, Tel. 0911 9909 8871"
      },
      "schedule": {
       "kind": "dates",
@@ -79,11 +46,11 @@
      }
     }
    ],
-   "inputHash": "7820dd0544470c1928bc5d3c85a35660422ef120285b5acd9a51c772f4f8fe2e",
+   "inputHash": "ff8c6a38ac59a68eba32fe57d4d9e1c3f88cc277e918b3d53312f6c17e91c113",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-13T16:01:10+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
   }
  }

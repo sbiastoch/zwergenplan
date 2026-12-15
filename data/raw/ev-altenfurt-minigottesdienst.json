@@ -6,46 +6,44 @@
     {
      "providerId": "ev-altenfurt-minigottesdienst",
      "venueId": "ev-altenfurt-minigottesdienst",
-     "title": "Eltern-Kind-Krabbelgruppe Altenfurt (dienstags 9:30)",
-     "summary": "Offene Krabbelgruppe der Christuskirche Altenfurt mit Singen, Spielen, Fingerspielen und Bilderbüchern. Auch Kinder, die schon die Krippe besuchen, sind willkommen. Eltern tauschen sich aus und erhalten Anregungen zu Erziehungsthemen. Keine Anmeldung im Eintrag genannt.",
+     "title": "Krabbelgruppe Altenfurt (Eltern-Kind-Gruppe)",
+     "summary": "Eltern-Kind-Gruppe mit Singen, Spielen, Fingerspielen und Bilderbüchern, dazu Austausch für Eltern über den Alltag. Auch Kinder, die schon die Krippe besuchen, sind willkommen. Kosten und Anmeldung stehen im Eintrag nicht; bitte beim Veranstalter nachfragen.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe",
+      "singen",
       "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8290613",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8290613",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8290614",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8290614",
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Im Kalendereintrag ist keine Anmeldung oder Platzangabe genannt; bei der Christuskirche Altenfurt nachfragen."
+      "note": "Im Eintrag keine Angabe zur Anmeldung; Veranstalter fragen."
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "interval": 1,
-      "start": "09:30",
-      "end": "10:30",
-      "from": "2026-12-15",
-      "skipHolidays": true
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-22T09:30",
+        "end": "2026-12-22T10:30"
+       }
+      ]
      },
      "via": "evtermine"
     }
    ],
    "inputHash": "8630eb7322bdadf670b7b1e6bc3856686638ced50b00020d0598aa0d09ec2252",
    "dated": {
-    "2026-12-15": "d044e4439b94aaf78f92d9bf4dd4b5a498fe33a0c444178dda28f1fefc30e327",
-    "2026-12-22": "32506d9985240151b3669862d0937fa4495282dfcb4639aa9c7523a011e04d69"
+    "2026-12-22": "46413c024807bcd1b2a96f8930f827181f5a2778d96a83721186edc0c79b7118"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "sources": [
     "evtermine"
    ],

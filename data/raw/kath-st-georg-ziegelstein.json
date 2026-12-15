@@ -7,7 +7,7 @@
      "providerId": "kath-st-georg-ziegelstein",
      "venueId": "kath-st-georg-ziegelstein",
      "title": "Kleinkindergottesdienst St. Georg (So 20.12.)",
-     "summary": "Gottesdienst für die Kleinsten im Pfarrsaal St. Georg, Eltern sind dabei. Angekündigt ist nur der Termin am Sonntag, 20.12., 10:30 Uhr.",
+     "summary": "Gottesdienst für Kleinkinder im Pfarrsaal St. Georg, am Sonntag 20.12. um 10.30 Uhr. Die Seite nennt weder Altersgrenze noch Anmeldung, die Angaben dazu bitte vorab erfragen.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -19,7 +19,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Angaben zu Plätzen; keine Anmeldung genannt."
+      "note": "Keine Angabe zur Anmeldung auf der Seite"
      },
      "schedule": {
       "kind": "dates",
@@ -31,11 +31,11 @@
      }
     }
    ],
-   "inputHash": "f23db4e00d5cb45e2b3a7205d7c9ded74cd1221bb75b259e1329911a675ef495",
+   "inputHash": "2875ecabcd80e1126eb5f8713949c548043add230aaf1b3fcd811d35cacf8c75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "3f9123c1f7cc42a865ffba25d851e443c0148030b844b8b413892c2233278c0f"
   }
  }

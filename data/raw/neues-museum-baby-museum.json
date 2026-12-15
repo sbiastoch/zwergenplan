@@ -6,11 +6,10 @@
     {
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
-     "title": "Baby & Museum – Führung für Erwachsene mit Babys",
-     "summary": "Kurzführung für Erwachsene mit Babys durch das Neue Museum, Themen wechseln monatlich (Kunst, Architektur, Design). Füttern und Wickeln sind eingeplant; danach Kaffee und Austausch. Kinderwagen und Trage sind erlaubt.",
+     "title": "Baby & Museum: Führung für Erwachsene mit Babys",
+     "summary": "Kurzführung (60 Min.) für Erwachsene mit Babys durch das Neue Museum, die Themen wechseln monatlich. Wickel- und Fütterpausen sind eingeplant, danach gibt es Kaffee und Austausch. Kinderwagen und Tragen sind erlaubt.",
      "topics": [
-      "museum",
-      "elterntreff"
+      "museum"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -19,13 +18,9 @@
      "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "category": "buehne",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 12
-     },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets über den go~mus-Shop (nmn-tickets.de) je Termin; Restkontingent steht nur dort, nicht auf der Programmseite."
+      "note": "Tickets je Termin über den go~mus-Shop (nmn-tickets.de); Restkontingent dort sichtbar, auf der Programmseite nicht."
      },
      "schedule": {
       "kind": "dates",
@@ -58,21 +53,54 @@
      }
     }
    ],
-   "inputHash": "749dc77cd53b517113387080b33f1e05dbadb40f426208d37829c76b26b28b65",
+   "inputHash": "1bd115775572f6f43651f1cdbf7ecf052484acf0fa3bd3b3db841f5877247aa4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
-   "events": [],
-   "inputHash": "89bfa50cdfcb60f205d839636249b2df032759a9357fa718ad72c339e98e7b42",
+   "events": [
+    {
+     "providerId": "neues-museum-baby-museum",
+     "venueId": "neues-museum-baby-museum",
+     "title": "Lesestunde für Klein und Groß (ab 2 Jahren)",
+     "summary": "Schauspielerin Mara Wengel liest und spielt mit Kindern ab 2 Jahren in der Ausstellung DOUBLE UP! Geschichten aus einer Kinderbuch-Welt zum Mitmachen. Erwachsene zahlen zusätzlich Eintritt.",
+     "topics": [
+      "vorlesen",
+      "museum"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "3 € pro Person zzgl. Eintritt für Erwachsene",
+     "url": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm",
+     "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm",
+     "category": "buehne",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Tickets über den go~mus-Shop (Ticket-Button am Termin); Platzzahl ist auf der Seite nicht zu sehen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-29T14:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "7f8b7925457e707fc2738751f1f2400687ac553b3424158b890ff61c79442a7c",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-11-28T10:18:30+01:00",
-   "emptySince": "2026-11-28T10:18:30+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "kandidaten": {
@@ -158,7 +186,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

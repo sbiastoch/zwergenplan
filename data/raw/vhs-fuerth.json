@@ -75,6 +75,11 @@
    "status": "ok",
    "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
+   "pending": {
+    "inputHash": "50a471a1d7f3402a1328db67a517ca116817074a23d861e87dc2e614a43bd2f3",
+    "model": "haiku",
+    "events": []
+   },
    "partsHash": "8fd0058c52704137f372e4f013cbf285b5bc4a9b3ecb6ed11aa233d5f3af097d"
   }
  }

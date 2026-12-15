@@ -5,9 +5,13 @@
    "events": [],
    "inputHash": "d7b9a2987e7b46b3ccb1c60bb73919898ac1d845d751e9135e667eb8753f7693",
    "model": "haiku",
-   "status": "keine-termine",
+   "status": "fehler",
+   "reason": "https://mutherstudio.com/baby-and-kinderkurse-12-36-monate: HTTP 403",
    "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
+   "failingSince": "2026-12-15T21:55:19+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-15T21:55:19+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
   "seite:https://mutherstudio.com/mamababyyoga": {
@@ -46,9 +50,13 @@
    ],
    "inputHash": "a9112440d647e8141dd03b029c100ae537afdd9bcca1b71eb6177bd49319b9b5",
    "model": "haiku",
-   "status": "ok",
+   "status": "fehler",
+   "reason": "https://mutherstudio.com/mamababyyoga: HTTP 403",
    "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-11-23T10:37:03+01:00",
+   "failingSince": "2026-12-15T21:55:19+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-15T21:55:19+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
   "seite:https://mutherstudio.com/body-mind-and-kids": {
@@ -93,9 +101,13 @@
    ],
    "inputHash": "c6b5d287c3231c80c300fe016de14678527a62d83f6dd92e045b229ec3e64869",
    "model": "haiku",
-   "status": "ok",
+   "status": "fehler",
+   "reason": "https://mutherstudio.com/body-mind-and-kids: HTTP 403",
    "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
+   "failingSince": "2026-12-15T21:55:19+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-15T21:55:19+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
   "seite:https://mutherstudio.com/waldspielracker": {
@@ -199,9 +211,13 @@
    ],
    "inputHash": "37b44d11ea58720fd790ab0b60dfc5f72085576a54ac7790bcc51a937d436937",
    "model": "haiku",
-   "status": "ok",
+   "status": "fehler",
+   "reason": "https://mutherstudio.com/waldspielracker: HTTP 403",
    "checkedAt": "2026-12-14T17:20:02+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
+   "failingSince": "2026-12-15T21:55:19+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-15T21:55:19+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
   },
   "seite:https://mutherstudio.thrivecart.com/mama-mini--mental-health-6x-mittwochs/": {
@@ -209,7 +225,7 @@
    "inputHash": "07c82d826f5abe57ef62a462b1db4985a978a3f219ad258ab0dfba78c46dbc09",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
    "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"

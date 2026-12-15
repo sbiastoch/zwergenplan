@@ -112,7 +112,7 @@
    "inputHash": "d66ca3edeb1bc888bf317329463bab5162ed0b0648c41c5a94e0cfcea61a2bcb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
   },
@@ -121,7 +121,7 @@
    "inputHash": "a5146f897af6ad99ced0f9acd2b22c02610d2791a546746910bee8cf06137ee8",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-11-14T08:57:02+01:00",
    "emptySince": "2026-10-29T08:35:39+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
@@ -131,7 +131,7 @@
    "inputHash": "5943e8cf395004ba4aba63124356e1ec8d60bbf836e9780e3906e3206caa649b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "13e11626f398ad0eb8b2b71ca8d7333aaa60a870ccb39fd46ab27533654651d2"
   },
@@ -141,7 +141,7 @@
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Midis – Elterncafé mit Babys (6–12 Monate)",
-     "summary": "Offenes Elterncafé für Eltern mit Babys von 6 bis 12 Monaten: Austausch mit anderen Eltern und altersgerechte Entdeckungsmöglichkeiten für die Kleinen. Ohne Anmeldung, nicht in den Schulferien.",
+     "summary": "Offener Elterntreff für Eltern mit Babys und Kleinkindern im Alter von 6 bis 12 Monaten: Austausch mit anderen Eltern und altersgerechte Entdeckungsangebote für die Kleinen. Ohne Anmeldung, in den Schulferien findet kein Treff statt.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -163,14 +163,6 @@
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-01T15:00",
-        "end": "2026-12-01T16:15"
-       },
-       {
-        "start": "2026-12-08T15:00",
-        "end": "2026-12-08T16:15"
-       },
        {
         "start": "2026-12-15T15:00",
         "end": "2026-12-15T16:15"
@@ -194,6 +186,26 @@
        {
         "start": "2027-02-02T15:00",
         "end": "2027-02-02T16:15"
+       },
+       {
+        "start": "2027-02-16T15:00",
+        "end": "2027-02-16T16:15"
+       },
+       {
+        "start": "2027-02-23T15:00",
+        "end": "2027-02-23T16:15"
+       },
+       {
+        "start": "2027-03-02T15:00",
+        "end": "2027-03-02T16:15"
+       },
+       {
+        "start": "2027-03-09T15:00",
+        "end": "2027-03-09T16:15"
+       },
+       {
+        "start": "2027-03-16T15:00",
+        "end": "2027-03-16T16:15"
        }
       ]
      },
@@ -203,10 +215,9 @@
      "providerId": "zentrum-kobergerstrasse",
      "venueId": "zentrum-kobergerstrasse",
      "title": "Koberger Minis – offener Eltern-Treff mit Babys (1–6 Monate)",
-     "summary": "Offener Donnerstagstreff für Eltern mit Babys von 1 bis 6 Monaten: Austausch unter frischgebackenen Eltern und erste Kontakte der Babys zu Gleichaltrigen. Ohne Anmeldung, nicht in den Schulferien.",
+     "summary": "Offener Treff donnerstags für Eltern mit Babys von 1 bis 6 Monaten: Kennenlernen und Austausch, außerdem erste Kontakte der Babys zu Gleichaltrigen. Ohne Anmeldung, in den Schulferien findet kein Treff statt.",
      "topics": [
-      "elterntreff",
-      "elterncafe"
+      "elterntreff"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -226,14 +237,6 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2026-12-03T10:30",
-        "end": "2026-12-03T11:45"
-       },
-       {
-        "start": "2026-12-10T10:30",
-        "end": "2026-12-10T11:45"
-       },
-       {
         "start": "2026-12-17T10:30",
         "end": "2026-12-17T11:45"
        },
@@ -252,6 +255,26 @@
        {
         "start": "2027-02-04T10:30",
         "end": "2027-02-04T11:45"
+       },
+       {
+        "start": "2027-02-18T10:30",
+        "end": "2027-02-18T11:45"
+       },
+       {
+        "start": "2027-02-25T10:30",
+        "end": "2027-02-25T11:45"
+       },
+       {
+        "start": "2027-03-04T10:30",
+        "end": "2027-03-04T11:45"
+       },
+       {
+        "start": "2027-03-11T10:30",
+        "end": "2027-03-11T11:45"
+       },
+       {
+        "start": "2027-03-18T10:30",
+        "end": "2027-03-18T11:45"
        }
       ]
      },
@@ -270,12 +293,22 @@
     "2027-01-26": "9046dd1d109c68f1f1a4728efc7a41feacdf34b3d745d0064d81be4aab02c0e3",
     "2027-01-28": "44fceeb40a33c759042e6ffa03c09c2a669033234865add22f452f34f594efcd",
     "2027-02-02": "b2acf6e9c531ab4a40af5651b9da81d61ea286d6041df6a53c19cc86e708d31f",
-    "2027-02-04": "d7d60d9ab62720be95706e903679a9661ac7ad64e5364e88f43ccda32d43db9c"
+    "2027-02-04": "d7d60d9ab62720be95706e903679a9661ac7ad64e5364e88f43ccda32d43db9c",
+    "2027-02-16": "38c83311823f90e3ca05f5287539d0ec31f56d9af97f1860f0addb9e35a220eb",
+    "2027-02-18": "7acb35b0d79bba61b1e0fb4c832a0529e3c9dd63d400e4b511a8d7f28c346ad8",
+    "2027-02-23": "ba78d4f91506656490b0c3fc009ca9337cc85c92590344a1c348ca3768d28970",
+    "2027-02-25": "4ecb734b9898e08d4ceb0ff7962d87d4be9172d796cc37117808eb7eaa83bdba",
+    "2027-03-02": "cc2d64c9503978c2c957e27a9ae261ba7880b28e020f0cffdad000439f4ffc41",
+    "2027-03-04": "8fac766dafa1d694cce7109957b1d0244c3d273446f1771e97a0759c63ad318b",
+    "2027-03-09": "eb97715018f1a229152397eed4b6c5717a97d036d3ce75abaa161d6212c4da7b",
+    "2027-03-11": "76d9e7fcb242176b2ce29990df755b885ffc536b8be7201c1c9c1c009febbda7",
+    "2027-03-16": "f6a8d2b5e66b655b31cbde6737f99a687d5d9ceeba629f4655614b2a04fe3eb4",
+    "2027-03-18": "62f05bc031e8bfbc813cc78851d330a86f85f27250b69725267e932195610648"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "changedAt": "2026-12-15T21:55:19+01:00",
    "sources": [
     "frankenkids"
    ],
