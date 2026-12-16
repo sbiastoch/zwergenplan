@@ -6,15 +6,15 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "PEKiP Do, Babys 6–9 Mon. (geb. Mai–Juli 2026)",
-     "summary": "PEKiP-Kurs mit Bewegungs-, Spiel- und Sinnesanregungen für Babys im ersten Lebensjahr, dazu Austausch und Einzelberatung für Eltern. 8 Termine donnerstags, 09:30–11:00 Uhr. Kursleitung extern, Buchung über das Formular des Studios.",
+     "title": "PEKiP® Plus Do 6–9 Monate (Geb. Mai–Juli 2026)",
+     "summary": "PEKiP-Kurs mit Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr, Einzelberatung und Austausch für Eltern. 8 Termine à 90 Minuten. Angebot eines externen Partners, die Rechnung stellt er aus. Derzeit ausgebucht.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "150 €",
+     "price": "150 € (8 Termine)",
      "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "category": "babykurse",
@@ -23,8 +23,8 @@
       "maxMonths": 9
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über das Buchungsformular des Studios"
+      "status": "ausgebucht",
+      "note": "Kurs ausgebucht"
      },
      "schedule": {
       "kind": "weekly",
@@ -41,15 +41,15 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "PEKiP Do, Babys 3–5 Mon. (geb. Okt.–Nov. 2026)",
-     "summary": "PEKiP-Kurs mit sanften Anregungen und viel Nähe für Babys im ersten Lebensjahr, dazu Austausch und Einzelberatung für Eltern. 8 Termine donnerstags, 09:30–11:00 Uhr. Kursleitung extern, Buchung über das Formular des Studios.",
+     "title": "PEKiP® Plus Do 3–5 Monate (Geb. Okt.–Nov. 2026)",
+     "summary": "PEKiP-Kurs mit sanften Anregungen und viel Nähe für Babys im ersten halben Jahr, Einzelberatung und Austausch für Eltern. 8 Termine à 90 Minuten. Angebot eines externen Partners, die Rechnung stellt er aus.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "150 €",
+     "price": "150 € (8 Termine)",
      "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "category": "babykurse",
@@ -59,7 +59,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über das Buchungsformular des Studios"
+      "note": "Keine Platzangabe; Anmeldung über das Buchungsformular der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -76,15 +76,15 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "PEKiP Fr, Babys 4–6 Mon. (geb. Juli–Aug. 2026)",
-     "summary": "PEKiP-Kurs mit Bewegungs-, Spiel- und Sinnesanregungen für Babys im ersten Lebensjahr, dazu Austausch und Einzelberatung für Eltern. 8 Termine freitags, 09:30–11:00 Uhr. Laut Terminliste ausgebucht.",
+     "title": "PEKiP® Plus Fr 4–6 Monate (Geb. Juli–Aug. 2026)",
+     "summary": "PEKiP-Kurs mit Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr, Einzelberatung und Austausch für Eltern. 8 Termine à 90 Minuten. Angebot eines externen Partners, die Rechnung stellt er aus. Derzeit ausgebucht.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "150 €",
+     "price": "150 € (8 Termine)",
      "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "category": "babykurse",
@@ -94,7 +94,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Ausgebucht laut Terminliste"
+      "note": "Kurs ausgebucht"
      },
      "schedule": {
       "kind": "weekly",
@@ -111,15 +111,15 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "PEKiP Fr, Babys 6–9 Mon. (geb. Juli–Aug. 2026)",
-     "summary": "PEKiP-Kurs mit Bewegungs-, Spiel- und Sinnesanregungen für Babys im ersten Lebensjahr, dazu Austausch und Einzelberatung für Eltern. 8 Termine freitags, 09:30–11:00 Uhr. Kursleitung extern, Buchung über das Formular des Studios.",
+     "title": "PEKiP® Plus Fr 6–9 Monate (Geb. Juli–Aug. 2026)",
+     "summary": "PEKiP-Kurs mit Bewegung, Spiel und Entdecken für Babys im ersten Lebensjahr, Einzelberatung und Austausch für Eltern. 8 Termine à 90 Minuten. Angebot eines externen Partners, die Rechnung stellt er aus.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "150 €",
+     "price": "150 € (8 Termine)",
      "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
      "category": "babykurse",
@@ -129,7 +129,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über das Buchungsformular des Studios"
+      "note": "Keine Platzangabe; Anmeldung über das Buchungsformular der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -142,13 +142,48 @@
       "count": 8,
       "skipHolidays": false
      }
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "PEKiP® Plus Do 4–7 Monate, 11:15 Uhr",
+     "summary": "PEKiP-Kurs für Babys von 4 bis 7 Monaten mit Spiel- und Bewegungsanregungen, Einzelberatung und Austausch für Eltern. 8 Termine à 90 Minuten. Angebot eines externen Partners, die Rechnung stellt er aus.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "150 € (8 Termine)",
+     "url": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
+     "sourceUrl": "https://studioherzschlag.de/angebot/pekip-prager-eltern-kind-programm/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Anmeldung über das Buchungsformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:15",
+      "end": "12:45",
+      "from": "2027-02-04",
+      "count": 8,
+      "skipHolidays": false
+     }
     }
    ],
-   "inputHash": "c9b9e44ddfb84970b70871a8aabddec868990ec648cb23c5fd5e4ce2141b0f50",
+   "inputHash": "340423238981ec6761cdb8963ce9b830b5e4ccd8a0f67822be7eedff7affa1d7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "seite:https://mamalea-familienbegleitung.de/musikzauber/": {
@@ -405,7 +440,7 @@
    "inputHash": "0bd74d66f79fbe1a62c9f8b8500f7ac241b72bf3d5497468b9d260fdec2a7dac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -414,7 +449,7 @@
    "inputHash": "8d68f2e4abbf48ee0ea4acedf677bb229b4f93f2830a26a5b21f11482ee015a1",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -423,7 +458,7 @@
    "inputHash": "d9772f4c83b4da1f73fa770816b140e4b657498a039f356011950f270567a3c7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
@@ -433,7 +468,7 @@
    "inputHash": "a5bab81c86a8ede99d56cf9fb3de248cb442486ab7f518ba976e4f2aad8861fd",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1459,7 +1494,7 @@
    "inputHash": "7cae72c438fb3734ea66bf06701df59c3721260c58570e17aec2e5a485700bfc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "partsHash": "9db45cc5a1d2c9375b1f1575385c64979b5743bda545f07e340e1eaf70618558"
   },
@@ -1468,8 +1503,8 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "Babymassage + Babyyoga, Dienstag 9–10 Uhr (ab 6 Wochen bis 4 Monate)",
-     "summary": "Sanfte indische Babymassage, Babyyoga und kleine Achtsamkeitsübungen für Eltern und Baby, mit Austausch unter Eltern (max. 6 Familien). Externer Partnerkurs: Buchung über das Formular, die Rechnung kommt vom Anbieter.",
+     "title": "Babymassage + Babyyoga (Babys ab 6 Wochen bis 4 Monate)",
+     "summary": "Sanfte indische Babymassage und Babyyoga mit Achtsamkeitsübungen für Eltern, Austausch mit anderen Eltern inklusive. Maximal 6 Teilnehmende mit Kind; Massageöl wird gestellt. Angebot eines externen Partners, Buchung über das Formular der Seite.",
      "topics": [
       "babymassage",
       "yoga-mit-baby"
@@ -1477,7 +1512,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "69 € (4 Termine)",
+     "price": "69 €",
      "url": "https://studioherzschlag.de/angebot/babymassage/",
      "sourceUrl": "https://studioherzschlag.de/angebot/babymassage/",
      "category": "babykurse",
@@ -1487,53 +1522,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Buchung über das Formular auf der Seite; Warteliste oder Fragen über das Anfrageformular"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-24T09:00",
-        "end": "2026-11-24T10:00"
-       },
-       {
-        "start": "2026-12-01T09:00",
-        "end": "2026-12-01T10:00"
-       },
-       {
-        "start": "2026-12-08T09:00",
-        "end": "2026-12-08T10:00"
-       },
-       {
-        "start": "2026-12-15T09:00",
-        "end": "2026-12-15T10:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Babymassage + Babyyoga, Donnerstag 11:15–12:15 Uhr (ab 6 Wochen bis 4 Monate)",
-     "summary": "Sanfte indische Babymassage, Babyyoga und kleine Achtsamkeitsübungen für Eltern und Baby, mit Austausch unter Eltern (max. 6 Familien). Drei aufeinanderfolgende Blöcke à 4 Termine; externer Partnerkurs mit Buchung über das Formular.",
-     "topics": [
-      "babymassage",
-      "yoga-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "69 € pro Block (4 Termine)",
-     "url": "https://studioherzschlag.de/angebot/babymassage/",
-     "sourceUrl": "https://studioherzschlag.de/angebot/babymassage/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 1,
-      "maxMonths": 4
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über das Formular auf der Seite; Warteliste oder Fragen über das Anfrageformular"
+      "note": "Anmeldung über das Buchungsformular auf der Seite; keine Platzangabe sichtbar"
      },
      "schedule": {
       "kind": "dates",
@@ -1553,48 +1542,16 @@
        {
         "start": "2027-01-28T11:15",
         "end": "2027-01-28T12:15"
-       },
-       {
-        "start": "2027-02-04T11:15",
-        "end": "2027-02-04T12:15"
-       },
-       {
-        "start": "2027-02-11T11:15",
-        "end": "2027-02-11T12:15"
-       },
-       {
-        "start": "2027-02-18T11:15",
-        "end": "2027-02-18T12:15"
-       },
-       {
-        "start": "2027-02-25T11:15",
-        "end": "2027-02-25T12:15"
-       },
-       {
-        "start": "2027-03-04T11:15",
-        "end": "2027-03-04T12:15"
-       },
-       {
-        "start": "2027-03-11T11:15",
-        "end": "2027-03-11T12:15"
-       },
-       {
-        "start": "2027-03-18T11:15",
-        "end": "2027-03-18T12:15"
-       },
-       {
-        "start": "2027-03-25T11:15",
-        "end": "2027-03-25T12:15"
        }
       ]
      }
     }
    ],
-   "inputHash": "ae43a482b8a7c2340593978ccef3747d49e7f7f6d2e6d78e7576c7651d39c5ca",
+   "inputHash": "8e193f047fcfb5d62b8ea266adcc8a166d4c2e4c729a358d52f590d6b755f2aa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
-   "changedAt": "2026-12-03T00:14:21+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "seite:https://studioherzschlag.de/angebot/bewegungsnest/": {
@@ -1789,7 +1746,7 @@
    "inputHash": "c46416e97aac67e6dbe581e426f553f80bb743dbfcab5778bdfc3ce243a224ca",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1834,7 +1791,7 @@
    "inputHash": "29dbe7c11a9d8a4aa0cd6f9ddeb3efbd959e44a35844e0067c41f0d6da0c57a5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1843,7 +1800,7 @@
    "inputHash": "f9ab9a296928f5e3ef07765dd0bed3f72b4efd583c3263765e24441890bee6f5",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1852,7 +1809,7 @@
    "inputHash": "fa8cc42b5d681b1e6a86b0ac81d69d7847776722221a9683816f8bc953f61de7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1922,7 +1879,7 @@
    "inputHash": "c87f0532f82b7e8da35561dfa902908c84fc3777b7da03a2dec2635a81da8442",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1931,7 +1888,7 @@
    "inputHash": "fa6b4729072fa03883f43b834b9e52c7aa454e035043a25948dd665b99beea32",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1940,7 +1897,7 @@
    "inputHash": "551113c08b19e6567e2772d2aaaded2de9d98ea922fa04b78839dec8851dcf7a",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1949,43 +1906,200 @@
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
-     "title": "Babyzeichensprache-Kurs für Babys (9–18 Monate)",
-     "summary": "Gebärden lernen mit Liedern, Reimen und Alltagsspielen für Babys von 9 bis 18 Monaten. Vor Kursbeginn gibt es einen 2-stündigen Grundlagen-Workshop für Eltern. Anmeldung erforderlich; 8 Termine bis Februar 2027.",
+     "title": "Spiel-Café für Familien mit Kleinkindern",
+     "summary": "Offener Spieltreff im 80 m² großen Bewegungsraum mit Klettern, Rutschen und Schaukeln, für Kleinkinder mit Begleitung. Erwachsene zahlen 9 € inkl. Getränke; vorab anmelden.",
      "topics": [
-      "babysignal"
+      "elterncafe",
+      "spielplatz-indoor"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.frankenkids.de/veranstaltungen/babyzeichensprache-kurs-fuer-babys-9-18-monate/",
-     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/babyzeichensprache-kurs-fuer-babys-9-18-monate/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 9,
-      "maxMonths": 18
-     },
+     "price": "Erwachsene 9 € (inkl. Getränke)",
+     "url": "https://www.frankenkids.de/veranstaltungen/spiel-cafe-fuer-familien-mit-kleinkindern/2027-01-11/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/spiel-cafe-fuer-familien-mit-kleinkindern/2027-01-11/",
+     "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung erforderlich; keine Platzangabe in der Quelle"
+      "note": "Keine Platzangabe; vorab anmelden"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2026-11-30T09:00",
-        "end": "2026-11-30T10:00"
+        "start": "2027-01-11T10:00",
+        "end": "2027-01-11T12:30"
+       },
+       {
+        "start": "2027-01-18T10:00",
+        "end": "2027-01-18T12:30"
+       },
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T12:30"
        }
       ]
+     },
+     "via": "frankenkids"
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Krabbel-Café für Eltern mit Babys",
+     "summary": "Offener Treff für Eltern mit Babys bis etwa zum ersten Geburtstag: die Kleinen erkunden Bällebad und Spielzeug, Eltern haben Zeit zum Austausch. Erwachsene zahlen 6 € inkl. Getränke; vorab anmelden.",
+     "topics": [
+      "elterncafe",
+      "krabbelgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Erwachsene 6 € (inkl. Getränke)",
+     "url": "https://www.frankenkids.de/veranstaltungen/krabbel-cafe-fuer-eltern-mit-babys/2027-01-12/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/krabbel-cafe-fuer-eltern-mit-babys/2027-01-12/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; vorab anmelden"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T14:00",
+        "end": "2027-01-12T15:30"
+       },
+       {
+        "start": "2027-01-19T14:00",
+        "end": "2027-01-19T15:30"
+       },
+       {
+        "start": "2027-01-26T14:00",
+        "end": "2027-01-26T15:30"
+       }
+      ]
+     },
+     "via": "frankenkids"
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Yoga mit Baby mit Aerial-Einheit (Dienstag)",
+     "summary": "Yoga und Entspannung, während das Baby in der Nähe bleibt; in dieser Stunde lernt ihr das Aerial-Tuch kennen. Sieben Dienstage bis 16. März 2027.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.frankenkids.de/veranstaltungen/yoga-mit-baby-und-einer-aerial-einheit/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/yoga-mit-baby-und-einer-aerial-einheit/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Anmeldung beim Anbieter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:15",
+      "end": "11:15",
+      "from": "2027-02-02",
+      "count": 7,
+      "skipHolidays": false
+     },
+     "via": "frankenkids"
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Kleinkindturnen und Tanz für 16–30 Monate (Freitag)",
+     "summary": "Klettern, Balancieren, Hüpfen und Rhythmusspiele in kleinen Parcours, gemeinsam mit einer Bezugsperson. Sieben Freitage bis 19. März 2027.",
+     "topics": [
+      "eltern-kind-turnen",
+      "tanz"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.frankenkids.de/veranstaltungen/kleinkindturnen-und-tanz-fuer-16-30-monate/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/kleinkindturnen-und-tanz-fuer-16-30-monate/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 16,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Anmeldung beim Anbieter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:15",
+      "end": "11:15",
+      "from": "2027-02-05",
+      "count": 7,
+      "skipHolidays": false
+     },
+     "via": "frankenkids"
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Pilates und Fitness mit Kleinkind (Donnerstag)",
+     "summary": "Körpermitte trainieren mit Pilates und Fitnessübungen an kleinen Geräten und im Aerial-Tuch, während das Kleinkind dabei ist. Fünf Donnerstage bis 18. März 2027.",
+     "topics": [
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.frankenkids.de/veranstaltungen/pilates-und-fitness-mit-kleinkind/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/pilates-und-fitness-mit-kleinkind/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Anmeldung beim Anbieter"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-02-18",
+      "count": 5,
+      "skipHolidays": false
      },
      "via": "frankenkids"
     }
    ],
    "inputHash": "9a68ab9ecefeadd39374f386f726b6cb5de17d870ef612af218e81ceb983bee6",
+   "dated": {
+    "2027-01-11": "e5f4309b02c86a190b802f436e8c325f6251bdef05dcc7bae7d4e8a273eac06d",
+    "2027-01-12": "9e1b1fa0a3289912f457df0ebc3aa3d89b7991422672a4b0f24c1069f53e2247",
+    "2027-01-18": "cb66a7509fe7c198fd4847117d8c838c28e19bc1c0da84928407fd8ae9c64930",
+    "2027-01-19": "cc854a5f582b3fe073b9bf194691d40d9464b4e1a655873a7aac8618c31b9cb3",
+    "2027-01-25": "b8016ba35158b857e295a730b0d6b71a3cc0d9ce90e9d9f4bd69925a5c17d84c",
+    "2027-01-26": "24fc7038e8581457b9be57fb39136c0054eb46a8c24d22c826003161610d7056",
+    "2027-02-02": "d75295819eb94c459f71b5fbec19f927e801cc8738e5a9f6e182a58657d86fa8",
+    "2027-02-05": "f9c85de8409b1a99dcee9e68fcf831a20e14c1e9b2192d60c61398e59cf00583",
+    "2027-02-18": "bf7b63ec89780c8d756e5d57064d8e0baf67b51d43d170c0990340882b241cc6"
+   },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "emptySince": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "changedAt": "2026-12-16T13:55:34+01:00",
    "sources": [
     "frankenkids"
    ],

@@ -6,10 +6,9 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein (Montagvormittag)",
-     "summary": "Offener Treff für Familien im FreiRaum der Markuskirche, montags 9–11 Uhr. Einfach vorbeikommen, keine Anmeldung nötig.",
+     "title": "Offene Tür für Groß und Klein (Markuskirche, Montag)",
+     "summary": "Offener Treff im FreiRaum der Markuskirche für Groß und Klein, ohne Anmeldung. Einstieg jederzeit möglich; in dieser Auswertung stehen die Termine von Dezember bis Januar.",
      "topics": [
-      "eltern-kind-gruppe",
       "elterntreff"
      ],
      "format": "regelmaessig",
@@ -20,7 +19,7 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "offener Treff, keine Anmeldung"
+      "note": "offener Treff, keine Plätze"
      },
      "schedule": {
       "kind": "dates",
@@ -43,11 +42,72 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "ev-st-markus-gibitzenhof",
+     "venueId": "ev-st-markus-gibitzenhof",
+     "title": "Café für Alle (Helmut-Herold-Platz, Dienstag)",
+     "summary": "Offenes Café im Freien auf dem Helmut-Herold-Platz vor der Markuskirche, ohne Anmeldung. Am 19.01. gibt es ab 14:30 Uhr ein Bilderbuchkino, am 26.01. eine Theateraufführung des Kindergartens; am 29.12. und 05.01. fällt das Café aus.",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8053915.html",
+     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "offener Treff, keine Plätze"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-22T15:00",
+        "end": "2026-12-22T17:00"
+       },
+       {
+        "start": "2027-01-12T15:00",
+        "end": "2027-01-12T17:00"
+       },
+       {
+        "start": "2027-01-19T14:30",
+        "end": "2027-01-19T17:00"
+       },
+       {
+        "start": "2027-01-26T15:00",
+        "end": "2027-01-26T17:00"
+       },
+       {
+        "start": "2027-02-02T15:00",
+        "end": "2027-02-02T17:00"
+       },
+       {
+        "start": "2027-02-16T15:00",
+        "end": "2027-02-16T17:00"
+       },
+       {
+        "start": "2027-02-23T15:00",
+        "end": "2027-02-23T17:00"
+       },
+       {
+        "start": "2027-03-02T15:00",
+        "end": "2027-03-02T17:00"
+       },
+       {
+        "start": "2027-03-09T15:00",
+        "end": "2027-03-09T17:00"
+       }
+      ]
+     }
     }
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-16": "4c34c0446d6a9bc9b6c0eb7c5307fdf8679afa87b3a82298a4f324a6f0f3bc9b",
+    "2026-12-16": "b43f58ddf2b38d62214b3059e8fb2b61dcdb8221925e11e8e528e78b362081ce",
     "2026-12-17": "735f9bc8670520c5bb86919a676ebe84628e55f10d2f2fd4372000c307b07894",
     "2026-12-18": "380430b0dd5db1c4d9337d96715a04629c47832e418c9e21cedf5f0aeb2c07bb",
     "2026-12-20": "aaae1a264217b6bf16ec2cb115ae09f96ca85794d4f9ae03ccb921e9088ebbd8",
@@ -197,8 +257,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -237,7 +297,7 @@
    "inputHash": "e3f4e555659f435a932a2714f51d5a6cc468cb146a6cb1528e2036629452a7b6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -246,7 +306,7 @@
    "inputHash": "b6059f4a4109b9af8a1da4d94191337a25a73b6930f80bddde4920df94305150",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -304,7 +364,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "sources": [
     "evtermine"

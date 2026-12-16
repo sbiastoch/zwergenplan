@@ -6,24 +6,24 @@
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Kurs dienstags 9:30 (Babys geb. Apr.–Juni 2026)",
-     "summary": "Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr sowie Austausch mit anderen Eltern. Wöchentlich dienstags von Mitte Januar bis Mitte März 2027. Platzangabe und Preis stehen auf der Detailseite.",
+     "title": "PEKiP-Gruppe Di 9:30 (Babys geb. April–Juni 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch mit anderen Eltern. Dienstags 9:30–11:00 vom 19.01. bis 16.03.2027. Preis steht nicht in der Liste; Anmeldung über die Detailseite.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "category": "babykurse",
      "age": {
-      "minMonths": 7,
+      "minMonths": 6,
       "maxMonths": 9
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe auf der Detailseite; Anmeldung über das Online-Formular"
+      "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite"
      },
      "schedule": {
       "kind": "weekly",
@@ -31,32 +31,33 @@
        "TU"
       ],
       "start": "09:30",
+      "end": "11:00",
       "from": "2027-01-19",
       "until": "2027-03-16",
-      "skipHolidays": true
+      "skipHolidays": false
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Kurs dienstags 11:30 (Babys geb. Aug.–Okt. 2026)",
-     "summary": "Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr sowie Austausch mit anderen Eltern. Wöchentlich dienstags von Mitte Januar bis Mitte März 2027. Platzangabe und Preis stehen auf der Detailseite.",
+     "title": "PEKiP-Gruppe Di 11:30 (Babys geb. August–Oktober 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch mit anderen Eltern. Dienstags 11:30–13:00 vom 19.01. bis 16.03.2027. Preis steht nicht in der Liste; Anmeldung über die Detailseite.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "category": "babykurse",
      "age": {
-      "minMonths": 3,
+      "minMonths": 2,
       "maxMonths": 5
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe auf der Detailseite; Anmeldung über das Online-Formular"
+      "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite"
      },
      "schedule": {
       "kind": "weekly",
@@ -64,32 +65,33 @@
        "TU"
       ],
       "start": "11:30",
+      "end": "13:00",
       "from": "2027-01-19",
       "until": "2027-03-16",
-      "skipHolidays": true
+      "skipHolidays": false
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
-     "title": "PEKiP-Kurs donnerstags 14:00 (Babys geb. Sept.–Nov. 2026)",
-     "summary": "Spiel- und Bewegungsanregungen für Babys im ersten Lebensjahr sowie Austausch mit anderen Eltern. Wöchentlich donnerstags von Ende Januar bis Mitte März 2027. Platzangabe und Preis stehen auf der Detailseite.",
+     "title": "PEKiP-Gruppe Do 14:00 (Babys geb. September–November 2026)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr, dazu Austausch mit anderen Eltern. Donnerstags 14:00–15:30 vom 21.01. bis 18.03.2027. Preis steht nicht in der Liste; Anmeldung über die Detailseite.",
      "topics": [
       "pekip"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "category": "babykurse",
      "age": {
-      "minMonths": 2,
+      "minMonths": 1,
       "maxMonths": 4
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe auf der Detailseite; Anmeldung über das Online-Formular"
+      "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite"
      },
      "schedule": {
       "kind": "weekly",
@@ -97,16 +99,17 @@
        "TH"
       ],
       "start": "14:00",
+      "end": "15:30",
       "from": "2027-01-21",
       "until": "2027-03-18",
-      "skipHolidays": true
+      "skipHolidays": false
      }
     },
     {
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
      "title": "Musikalische Entdeckungsreise (Kinder 1–2 Jahre)",
-     "summary": "Gemeinsames Singen, Tanzen und Musizieren für Kinder von 1 bis 2 Jahren mit einem Elternteil. Donnerstags vormittags von Ende Januar bis Mitte März 2027. Platzangabe und Preis stehen auf der Detailseite.",
+     "summary": "Gemeinsames Singen, Tanzen und Musizieren für Eltern mit Kindern von 1 bis 2 Jahren. Donnerstags 9:30–10:30 vom 28.01. bis 18.03.2027. Preis und Platzzahl stehen nicht in der Liste.",
      "topics": [
       "musik",
       "singen"
@@ -114,7 +117,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "url": "https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/musikalische-angebote",
      "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
      "category": "musik",
      "age": {
@@ -123,7 +126,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Platzangabe auf der Detailseite; Anmeldung über das Online-Formular"
+      "note": "Platzangabe nicht in der Liste; Anmeldung über die Detailseite"
      },
      "schedule": {
       "kind": "weekly",
@@ -131,17 +134,18 @@
        "TH"
       ],
       "start": "09:30",
+      "end": "10:30",
       "from": "2027-01-28",
       "until": "2027-03-18",
-      "skipHolidays": true
+      "skipHolidays": false
      }
     }
    ],
-   "inputHash": "c44907848e920437e626ccc18b5d46821cd932aa48399eef7ffefbd8e5ddae1d",
+   "inputHash": "1238eed7c4b07d621c691bc7ad677efe73c7335eabc2f41c99490c57c4b59307",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip": {
@@ -252,7 +256,7 @@
    "inputHash": "10beb221786647764e68d9a059ae3d47072399657747e6d9782c2485c7c8d754",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -261,7 +265,7 @@
    "inputHash": "aaf75946209787fe99f2188ce3fa449d62e5b3db081e8e6b62de64224bf06304",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -372,7 +376,7 @@
    "inputHash": "fcd34f2c771f38454dc3ba16763fe37c4cf965bbf9b1df55ffa47ad2427c75ac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -417,7 +421,7 @@
    "inputHash": "833aa536eec4a5c26b4df52d372828b8375b201bc4baa612c563f5eb6665adba",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -493,7 +497,7 @@
    "inputHash": "879df303a8dc6c088cfea7a9d590ad09947e192991d1c41ad3e081d9a55d6631",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -605,7 +609,7 @@
    "inputHash": "199b9dc77084fae7aeafa418747daaba15c32c5bfde8c2e97cd456c8a1a00e3f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -614,7 +618,7 @@
    "inputHash": "681fd8b34fe0f34879b98fbd07d929c340f65c312d3e490b542ec67a8a693a7e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -623,7 +627,7 @@
    "inputHash": "fae2a67cf63b71b4279877b0a8ce0c70497d3495fe79bf505b7f50d0e9b2b937",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "stadt-vk"

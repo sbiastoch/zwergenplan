@@ -75,7 +75,7 @@
    "inputHash": "b4f8666250751c3ce6a4bb064f50dd67ad6959794b8fbe30cc38f3520b00393a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "8fdc3a8a582919153c413399f039f64479ccfa6fed10791255713e99ba7f3951"
   },
@@ -175,65 +175,21 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8fdc3a8a582919153c413399f039f64479ccfa6fed10791255713e99ba7f3951"
   },
   "kandidaten": {
-   "events": [
-    {
-     "providerId": "ev-suedstadt-krabbelgruppen",
-     "venueId": "ev-suedstadt-krabbelgruppen-christuskirche-steinbuehl",
-     "title": "Eltern-Kind-Gruppe, Christuskirche Steinbühl",
-     "summary": "Regelmäßige Eltern-Kind-Gruppe der Gemeinde im Gemeindesaal der Christuskirche Steinbühl, dienstags um 9 Uhr. Bekannte Termine: 15. und 22.12.2026. Platzangaben fehlen; Infos und Anmeldung über die Gemeinde.",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8289397",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8289397",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Kontakt über die Gemeinde (Christuskirche Steinbühl)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-15T09:00"
-       },
-       {
-        "start": "2026-12-22T09:00"
-       }
-      ]
-     },
-     "via": "evtermine"
-    }
-   ],
+   "events": [],
    "inputHash": "894a8cdafbf52c2aa0388a6a7b87933b61e9d738d571165ff0a59a375765cea3",
    "dated": {
-    "2026-12-15": "c2d0bd457d46c1ec8b74ad5bea4509e3c75e5f9885c119c7a0950eb33da29725",
-    "2026-12-22": "efe3705af02776430e22267312392be6a0d6c90717532d1cdb0201309885d0e6"
+    "2026-12-22": "5e85411503cfb92da14dd6efa50dfda3f6679ccfff36912bfe4161d9bb24dd3d"
    },
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
-   "pending": {
-    "inputHash": "894a8cdafbf52c2aa0388a6a7b87933b61e9d738d571165ff0a59a375765cea3",
-    "dated": {
-     "2026-12-22": "5e85411503cfb92da14dd6efa50dfda3f6679ccfff36912bfe4161d9bb24dd3d"
-    },
-    "model": "haiku",
-    "events": []
-   },
+   "status": "keine-termine",
+   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "changedAt": "2026-12-16T13:55:34+01:00",
+   "emptySince": "2026-12-16T13:55:34+01:00",
    "sources": [
     "evtermine"
    ],
