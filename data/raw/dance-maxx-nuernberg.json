@@ -6,8 +6,8 @@
     {
      "providerId": "dance-maxx-nuernberg",
      "venueId": "dance-maxx-nuernberg",
-     "title": "fitdankbaby® MAXI (Mittwoch 09:30)",
-     "summary": "Fitnessangebot mit Baby, mittwochs 09:30–10:30 im Tanzstudio am Kornmarkt. Anmeldung über den Nimbuscloud-Login oder per Kontakt; eine kostenlose Probestunde ist buchbar.",
+     "title": "fitdankbaby® MAXI – Mittwoch 09:30 Uhr",
+     "summary": "Fitnessstunde für Mütter und Väter mit ihrem Baby im Tanzstudio, die die Bindung spielerisch stärkt. Anmeldung über den Anbieter; eine kostenlose Probestunde wird angeboten.",
      "topics": [
       "fitness-mit-baby"
      ],
@@ -19,7 +19,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine öffentliche Platzanzeige. Anmeldung über den Nimbuscloud-Login oder per Kontakt; Probestunde über Calendly."
+      "note": "Keine öffentliche Platzanzeige. Anmeldung über Kundenlogin (Nimbuscloud) oder Kontakt zum Studio."
      },
      "schedule": {
       "kind": "weekly",
@@ -28,15 +28,15 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-12-16",
+      "from": "2026-12-23",
       "skipHolidays": true
      }
     },
     {
      "providerId": "dance-maxx-nuernberg",
      "venueId": "dance-maxx-nuernberg",
-     "title": "fitdankbaby® MINI (Mittwoch 10:45)",
-     "summary": "Fitnessangebot mit Baby, mittwochs 10:45–11:45 im Tanzstudio am Kornmarkt. Anmeldung über den Nimbuscloud-Login oder per Kontakt; eine kostenlose Probestunde ist buchbar.",
+     "title": "fitdankbaby® MINI – Mittwoch 10:45 Uhr",
+     "summary": "Fitnessstunde für Mütter und Väter mit ihrem Baby im Tanzstudio, die die Bindung spielerisch stärkt. Anmeldung über den Anbieter; eine kostenlose Probestunde wird angeboten.",
      "topics": [
       "fitness-mit-baby"
      ],
@@ -48,7 +48,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine öffentliche Platzanzeige. Anmeldung über den Nimbuscloud-Login oder per Kontakt; Probestunde über Calendly."
+      "note": "Keine öffentliche Platzanzeige. Anmeldung über Kundenlogin (Nimbuscloud) oder Kontakt zum Studio."
      },
      "schedule": {
       "kind": "weekly",
@@ -57,15 +57,15 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-12-16",
+      "from": "2026-12-23",
       "skipHolidays": true
      }
     },
     {
      "providerId": "dance-maxx-nuernberg",
      "venueId": "dance-maxx-nuernberg",
-     "title": "Eltern-Kind Tanz (Donnerstag 15:40)",
-     "summary": "Gemeinsames Tanzen für Eltern und Kind, donnerstags 15:40–16:25 im Tanzstudio am Kornmarkt. Anmeldung über den Nimbuscloud-Login oder per Kontakt.",
+     "title": "Eltern-Kind Tanz – Donnerstag 15:40 Uhr",
+     "summary": "Gemeinsames Tanzen von Kind und Erwachsenem zu Musik im Tanzstudio. Anmeldung über den Anbieter oder den Kursplan.",
      "topics": [
       "tanz",
       "eltern-kind-gruppe"
@@ -78,7 +78,7 @@
      "category": "bewegung",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine öffentliche Platzanzeige. Anmeldung über den Nimbuscloud-Login oder per Kontakt."
+      "note": "Keine öffentliche Platzanzeige. Anmeldung über Kontakt zum Studio."
      },
      "schedule": {
       "kind": "weekly",
@@ -92,37 +92,37 @@
      }
     }
    ],
-   "inputHash": "6c68b74c1f4b92493ab02e64d32b4d559c07362147a8e0acd553a80611792eee",
+   "inputHash": "c4e54d9a362058d71eb559847a2b3c9d04e686c7ed8e09ac178b883d7cf1d787",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
-   "changedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "changedAt": "2026-12-17T08:48:05+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
   "seite:https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/": {
    "events": [],
-   "inputHash": "8c65b8dcf950cc3f52adcf10f1e260b2770d2267c21c41df4fe6fa649abdd573",
+   "inputHash": "b55ba4f19af62dd28e0d3d17db7b30ed629e9cf31e5bf54c0b3332031b9d115b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
   "seite:https://www.dance-maxx.de/kursplan/eltern-kind-tanz/": {
    "events": [],
-   "inputHash": "e60b5aff2656d18ce6113b2268cd26ff4304f1aa8759dbd0d12a1ff111595d1e",
+   "inputHash": "f075949d36a13ad2dc1fdf0340a3757cf6c3b3c7c5b63df4c4dfbe72ff9b9dfe",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   },
   "seite:https://dance-maxx.de/kursplan/fit-dank-baby-maxi/": {
    "events": [],
-   "inputHash": "c251e5ffb23fb220bec833b173f729980d5bd5db66ec94db56706138d849373b",
+   "inputHash": "8adcf6f97a0c0021f2fe90c64c6404fc8ee8ba78f4391e79ed33a9d4cb60a862",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
   }
@@ -130,7 +130,7 @@
  "beilagen": {
   "seite:https://calendly.com/dance-maxx-info/kostenlose-probestunde-fitdankbaby-in-nurnberg": {
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00"
+   "checkedAt": "2026-12-17T08:48:05+01:00"
   }
  }
 }

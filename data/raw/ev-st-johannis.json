@@ -206,7 +206,7 @@
    "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-11-20T10:02:41+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -468,7 +468,6 @@
    ],
    "inputHash": "4db80008ccb6d7489adb771a1cd005a997de3b2c66fce9bbc3b1ffd291e3db4a",
    "dated": {
-    "2026-12-16": "7cf3e08dda4d8343e7b2d0532ca1163484efa525d53494249e9ef52c8fb53eb8",
     "2026-12-17": "a1c0b71e69d93a7cef6baec0ef856d49660a6142405fe54c08d81b7c2244aaa0",
     "2026-12-18": "cf32c9d0d18d660475012cc0b8032480a7762bf18dbd4b152f601cefd73aa264",
     "2026-12-20": "015f78479cfa8e432d86771b561c0f4b37a220d32eb42e7e3f5a248674ccad30",
@@ -640,7 +639,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
@@ -649,49 +648,12 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren (Mi nachmittags)",
-     "summary": "Treffen für Eltern mit Kindern von 1 bis 3 Jahren im TabeaHaus, mittwochs von 14:30 bis 17:00 Uhr. Eingetragen sind nur die Termine am 16. und 23.12.; Anmeldung und Platzlage bitte bei der Kirchengemeinde erfragen.",
-     "topics": [
-      "krabbelgruppe",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "url": "http://www.st-johannis-nuernberg.de",
-     "sourceUrl": "http://www.st-johannis-nuernberg.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe im Eintrag; bei der Kirchengemeinde nachfragen."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-16T14:30",
-        "end": "2026-12-16T17:00"
-       },
-       {
-        "start": "2026-12-23T14:30",
-        "end": "2026-12-23T17:00"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
-    {
-     "providerId": "ev-st-johannis",
-     "venueId": "ev-st-johannis",
-     "title": "Eltern-Kind-Gruppe für Säuglinge & Kleinkinder (Do vormittags)",
-     "summary": "Eltern mit Säuglingen und Kleinkindern treffen sich donnerstags vormittags zum Austausch, Spielen, Singen und Basteln im TabeaHaus. Über Weihnachten findet kein Treff statt; Anmeldung bitte bei der Kirchengemeinde erfragen.",
+     "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Do-Vormittag)",
+     "summary": "Vormittagsgruppe im TabeaHaus mit Spielen, Liedern und Reimen für Säuglinge und Kleinkinder; Eltern tauschen sich aus. Donnerstags 9:30–11:30 Uhr.",
      "topics": [
       "eltern-kind-gruppe",
-      "elterntreff"
+      "elterntreff",
+      "singen"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -701,7 +663,7 @@
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Eintrag; bei der Kirchengemeinde nachfragen."
+      "note": "Keine Platzangabe; Anfrage bei der Kirchengemeinde"
      },
      "schedule": {
       "kind": "dates",
@@ -837,11 +799,46 @@
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Säuglinge (Mo vormittags)",
-     "summary": "Eltern mit ihren Babys und Kleinstkindern treffen sich montags vormittags zu Austausch und gemeinsamem Spiel im TabeaHaus. Anmeldung bitte bei der Kirchengemeinde erfragen.",
+     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren",
+     "summary": "Treff für Mütter und Eltern mit Kindern von 1 bis 3 Jahren im TabeaHaus, zum Kennenlernen und Austausch. Bekannt ist nur der Termin am 23.12.2026; weitere Termine beim Anbieter erfragen.",
      "topics": [
       "krabbelgruppe",
-      "eltern-kind-gruppe"
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "url": "http://www.st-johannis-nuernberg.de",
+     "sourceUrl": "http://www.st-johannis-nuernberg.de",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Anfrage bei der Kirchengemeinde"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-23T14:30",
+        "end": "2026-12-23T17:00"
+       }
+      ]
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-st-johannis",
+     "venueId": "ev-st-johannis",
+     "title": "Mutter-Kind-Gruppe für Säuglinge und Kleinstkinder (Mo-Vormittag)",
+     "summary": "Vormittagsgruppe montags im TabeaHaus für Mütter und Eltern mit Säuglingen und Kleinstkindern: spielen, singen und Austausch. Montags 10–13 Uhr.",
+     "topics": [
+      "krabbelgruppe",
+      "elterntreff",
+      "singen"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
@@ -851,7 +848,7 @@
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Eintrag; bei der Kirchengemeinde nachfragen."
+      "note": "Keine Platzangabe; Anfrage bei der Kirchengemeinde"
      },
      "schedule": {
       "kind": "dates",
@@ -979,9 +976,8 @@
    ],
    "inputHash": "2107585a269fc2ebb86d53d358d672e272e259d5a2b1ad4b99fd90ea6873a9ba",
    "dated": {
-    "2026-12-16": "fec6a1896550b306cc5dd85b0372c6dc4d963a0a7531969ee4b32f45df07d21a",
     "2026-12-17": "c53f1b2c6f25dd5f4222dda265a27cc482be60fe9ccc11b8462faa0e93bb328c",
-    "2026-12-23": "733453934e385cbabd77826bdd3b6c03da7176f44258c9caf018c6efedb694da",
+    "2026-12-23": "317607ee9996ef02d30603cff560dfc384f430e3e19d3819f9a0baf1f1a12780",
     "2027-01-07": "8b8121d3f54e5cd1b4d1149f08d9a8062c9612b60ff98258d01414ae2b075167",
     "2027-01-11": "7df5bd7ffd94e96b803360e1bb5842d4d62972c28b9065cf096bea6034d2622b",
     "2027-01-12": "790be7b8cc2e101cbad7252ac66702f0e95c669313bae4f2a21e3998680a6bbf",
@@ -1073,8 +1069,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
-   "changedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "changedAt": "2026-12-17T08:48:05+01:00",
    "sources": [
     "evtermine"
    ],

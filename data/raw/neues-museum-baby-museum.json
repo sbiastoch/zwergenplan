@@ -56,7 +56,7 @@
    "inputHash": "1bd115775572f6f43651f1cdbf7ecf052484acf0fa3bd3b3db841f5877247aa4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
@@ -66,7 +66,7 @@
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
      "title": "Lesestunde für Klein und Groß (ab 2 Jahren)",
-     "summary": "Schauspielerin Mara Wengel liest und spielt mit Kindern ab 2 Jahren in der Ausstellung DOUBLE UP! Geschichten aus einer Kinderbuch-Welt zum Mitmachen. Erwachsene zahlen zusätzlich Eintritt.",
+     "summary": "Eine Schauspielerin liest und spielt Geschichten aus einem Kinderbuch-Wunderland in der Ausstellung DOUBLE UP! vor. Kinder ab 2 Jahren machen aktiv mit, Eltern kommen mit. Dauer 30–45 Min.; Erwachsene zahlen zusätzlich Museumseintritt.",
      "topics": [
       "vorlesen",
       "museum"
@@ -84,7 +84,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets über den go~mus-Shop (Ticket-Button am Termin); Platzzahl ist auf der Seite nicht zu sehen"
+      "note": "Tickets über den go~mus-Shop (nmn-tickets.de); Kontingent dort nicht auf der Programmseite sichtbar"
      },
      "schedule": {
       "kind": "dates",
@@ -96,11 +96,11 @@
      }
     }
    ],
-   "inputHash": "7f8b7925457e707fc2738751f1f2400687ac553b3424158b890ff61c79442a7c",
+   "inputHash": "02b458c63d3d6bcad7765734a86916a1486e9359d8197c4e12363b41d73c717a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "changedAt": "2026-12-17T08:48:05+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "kandidaten": {
@@ -186,7 +186,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
+   "checkedAt": "2026-12-17T08:48:05+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"
