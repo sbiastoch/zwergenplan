@@ -41,7 +41,7 @@
    "inputHash": "6a716c0a5a875da5857ffb7c5d18445f5a991848ea4aaed6386350d946b903c6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "partsHash": "f1ffeccaeeb1caca965d9eb8005c30dba92183ec292df8bacd70319e29fbd01c"
   },
@@ -151,7 +151,6 @@
    ],
    "inputHash": "fea4d2e45168a93803dd204edfa7a651d799184d3d18d2418917a5a3e676bd55",
    "dated": {
-    "2026-12-17": "ed1ba0e21e6adba8d0d33c84cdec37f8677e9927bac3b99632132a6d82076286",
     "2026-12-18": "1dc8f39a5df8595619cca908a3b1c0709d79561006f12231434b099f562c3b7d",
     "2026-12-21": "8b794deb228621f0888392a4afef474fb924451ff22ab58b7cc5258f1289de59",
     "2026-12-22": "3ecbba6293e3e68c067e6d5320ad9d8019c068dcf66197be3b0f9197fed3a749",
@@ -259,7 +258,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "c25088f3bc444367c5ff4fef08df8eb68bdc3b19e8c10e56c7f87453ed56cbb2"
   },
@@ -268,16 +267,16 @@
     {
      "providerId": "cvjm-gostenhof-miniclub",
      "venueId": "cvjm-gostenhof-miniclub",
-     "title": "Mini-Club für Kinder von 18 Monaten bis 3 Jahren",
-     "summary": "Dienstagvormittags Kniereiter, Fingerspiele und Bewegungslieder mit Eltern, danach Freispielzeit und Austausch bei Kaffee. Termine außerhalb der Schulferien. Infos bei Alexandra Gußner, 0151/56071708.",
+     "title": "Mini-Club für Kinder von 18 Monaten bis 3 Jahren mit Eltern",
+     "summary": "Eltern und Kinder lernen dienstags gemeinsam Kniereiter, Fingerspiele und Bewegungslieder, danach Freispiel und Kaffee. Termine laufen nicht in den Schulferien. Auskunft und Anmeldung bei Alexandra Gußner.",
      "topics": [
       "eltern-kind-gruppe",
-      "spielgruppe"
+      "singen"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder/mini-club",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.frankenkids.de/veranstaltungen/mini-club-kniereiter-bewegungslieder/",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/mini-club-kniereiter-bewegungslieder/",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -286,7 +285,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Infos und Anfrage bei Alexandra Gußner, 0151/56071708."
+      "note": "Keine Platzanzeige. Auskunft und Anmeldung bei Alexandra Gußner, Telefon 0151/56071708."
      },
      "schedule": {
       "kind": "dates",
@@ -390,18 +389,18 @@
     "2027-01-19": "3d4d363765fe43cbeb30c8db7ba578fbd5f803c48b28c63b8be5c1a76b0c9b85",
     "2027-01-25": "127fa812ef9714b7c82420e9fa9e6fc948ba2f6b42ab09156a1459e7421a0828",
     "2027-01-26": "0a18adb16d6984f14a275d1f16c45abc3ce1a3e20f483c16f8f144b773cf2324",
-    "2027-02-01": "513a281cdfdd55c5881e52f432416208b9d010144b1d87baf6244266245a877c",
-    "2027-02-02": "5c82bb310971e771b04b417e5021dec9960def97b1d4c9502997a92e102716f0",
-    "2027-02-15": "fcf10d8de17cb5a17320dbd7561e9cbde10467731f595c02aa71a21b1c8814be",
-    "2027-02-16": "1e68e650b6e877f22f595126717673687bf499c1b4d7af249fd93176c2bf6d92",
-    "2027-02-22": "a204910c542c57d711a1f69f065587cb548c478510b306b6d5b5890d6acc46b4",
-    "2027-02-23": "7a7a78227405cda716117dcee7e883b1a7201e4a47a4c1b56622d75051cd2206",
-    "2027-03-01": "a539e4fdb64387a86afb7cd73159cae5752f9c546742f188dab1c40e6b94ea7c",
-    "2027-03-02": "d1188c468645cb5d3584deace18123174bdb8be674a4f47d68011180f98bb366",
-    "2027-03-08": "8ec4c55da1795365af67a476b5f84b3df70225cddc343de0546279b009186d45",
-    "2027-03-09": "bf879673ce2c079d2d973adc27c89adfc913e9e10e61cf132ca792c4a727abf4",
-    "2027-03-15": "c7eb758208d8243323de902da01a3d044f2d18e09c059da5867d22dfe07e0cf0",
-    "2027-03-16": "b7206a9032b59f5769abfd887edcc0d1bf61b5f8896ad5216a0891bf59cac202",
+    "2027-02-01": "fdec16a1f9ae5ef4781db633548caf2081fcd9f75defa1f853f22af8667f8536",
+    "2027-02-02": "be8ff33d9087dd50b9512a52a4b083257edd47aba0b7c41c302e5b593001fc78",
+    "2027-02-15": "8fcc6388011e81d71cc160b7abf31f849a382ea383a61f6530017b8d0a719454",
+    "2027-02-16": "1994d800fbbc4892e096605fe29892adf2b5c9ca805f6f1eff099a7fa8cdf5f0",
+    "2027-02-22": "0413447a97ef62c28e429aede6b6b3e767f2d47e88c9ef265b3d58acc47e1f47",
+    "2027-02-23": "57759cc3c3508bd4abd30e76419e98606163e34cba7a7ebcc404884d5e3a1813",
+    "2027-03-01": "eb3c6a7673b3940b36372cdfd9f2f63e252ea9b026130aee2dea90639cedd1b2",
+    "2027-03-02": "45c5f3851822d128baccb46c6c000226c1839f7c310f400a37e3a1a460211921",
+    "2027-03-08": "7a25b78f615f1dc60dd7c186fe134a376c420ab139e26ab014ebfbac3a1bf403",
+    "2027-03-09": "908466cc18eb5b916aa8e97d9cd99f93d663c0a7e7f317bdad23e0977b73362b",
+    "2027-03-15": "1273a33636fad5e38182322df9d71aa99c8bac28b116a83062f11fb09e9e8267",
+    "2027-03-16": "8f46f8c5a9ab0442a24f1fd5524abf51c7b2491b3704cedefb3a9cffdbcbe419",
     "2027-04-05": "280049ee0b4f63ed077b3e0bb226318d082d98707df530fdf36b954be064beef",
     "2027-04-06": "c7ff8a7e813fcffd0388ef4996fa38ed46dba64cdb8835df59965fc971c4182a",
     "2027-04-12": "b838a013e04340d046e6692cdb55ba7a4119ac350b431c0cad6d20bdabe9bcf8",
@@ -427,8 +426,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "changedAt": "2026-12-18T08:09:44+01:00",
    "sources": [
     "evtermine",
     "frankenkids"

@@ -6,7 +6,7 @@
    "inputHash": "b0b7f14e1ec6db68f8cdd4ff66c72ec549274ca02b567c6a160af3a187f535a2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-14T17:20:02+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
@@ -16,8 +16,8 @@
     {
      "providerId": "kath-st-martin-nordstadt",
      "venueId": "kath-st-martin-nordstadt",
-     "title": "Kleinkindergottesdienst (0 bis 8 Jahre)",
-     "summary": "Gottesdienst für kleine Kinder mit ihren Familien im Pfarrzentrum St. Martin. Am 10.01.2027 um 10:30 Uhr; keine Anmeldung angegeben.",
+     "title": "Kleinkindergottesdienst St. Martin (Kinder 0–8 Jahre)",
+     "summary": "Gottesdienst für Kleinkinder und Familien im Pfarrzentrum St. Martin, am 10. Januar 2027 von 10:30 bis 11:00 Uhr. Die Seite nennt keine Anmeldung; das Pfarrbüro ist unter 0911 9909 8871 erreichbar.",
      "topics": [
       "krabbelgottesdienst"
      ],
@@ -33,7 +33,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Anmeldung genannt; bei Fragen Pfarrbüro, Tel. 0911 9909 8871"
+      "note": "Keine Platzangabe auf der Seite; bei Fragen Pfarrbüro unter 0911 9909 8871 anrufen."
      },
      "schedule": {
       "kind": "dates",
@@ -46,11 +46,11 @@
      }
     }
    ],
-   "inputHash": "ff8c6a38ac59a68eba32fe57d4d9e1c3f88cc277e918b3d53312f6c17e91c113",
+   "inputHash": "52b4a880ac4f9fab14c1842af2bd0bdad9f476ae519b3f725f5ec7a572c7df75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "changedAt": "2026-12-18T08:09:44+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
   }
  }

@@ -82,8 +82,9 @@
    "inputHash": "340697a2cc931cfe297d1aebda10ef695ad9fc9f914877f7a6f8b11f8c67b271",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-10-28T08:14:30+01:00",
+   "emptySince": "2026-12-18T08:09:44+01:00",
    "partsHash": "1538a1345b41710bc1066230a7f9c5a9558ac1723ac8ad5efa4afbc498136360"
   },
   "kandidaten": {
@@ -154,7 +155,6 @@
    ],
    "inputHash": "a0399adf348028fd154843e489dd7f6db34b970c52dbde94810fd6e5da5bbf02",
    "dated": {
-    "2026-12-17": "87a47ff89e56c9a3406d5d569cc7c4c570954cc4f3432a4a70e9bec0a2aa967b",
     "2027-01-21": "63ef174695dcbad4283fe12bcbf92ce0a545811393aa9cd061c86cb9f3931694",
     "2027-02-18": "04f7edeece67f46303a1fb85ef1ceea3b04447ae55eee4340b5dfdf229f02e18",
     "2027-02-19": "069757513617a936859dd865723c8695e7305400b1582d6f2bcf6cd2bbdff653",
@@ -169,7 +169,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-05T10:40:38+01:00",
    "sources": [
     "stadt-vk"

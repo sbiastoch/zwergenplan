@@ -42,80 +42,18 @@
    "inputHash": "78925f6c2d605001d14b3c68b4053f32b915b0a8b715570c452549711e179d15",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-17T08:48:05+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
-   "events": [
-    {
-     "providerId": "cvjm-nuernberg-wuselwelt",
-     "venueId": "cvjm-nuernberg-wuselwelt",
-     "title": "Wuselwelt – offene Bewegungs- und Spielzeit (0–3 Jahre)",
-     "summary": "Offene Bewegungs- und Spielzeit in der Turnhalle im CVJM-Haus (2. UG, Kornmarkt 6). Einfach vorbeikommen, keine Anmeldung nötig. Weitere Termine bitte auf der Programmseite prüfen.",
-     "topics": [
-      "bewegung",
-      "spielplatz-indoor"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
-     "sourceUrl": "https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Offenes Angebot ohne Anmeldung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-18T09:30",
-        "end": "2026-12-18T10:15"
-       },
-       {
-        "start": "2027-01-15T09:30",
-        "end": "2027-01-15T10:15"
-       },
-       {
-        "start": "2027-01-22T09:30",
-        "end": "2027-01-22T10:15"
-       },
-       {
-        "start": "2027-01-29T09:30",
-        "end": "2027-01-29T10:15"
-       },
-       {
-        "start": "2027-02-05T09:30",
-        "end": "2027-02-05T10:15"
-       },
-       {
-        "start": "2027-02-19T09:30",
-        "end": "2027-02-19T10:15"
-       },
-       {
-        "start": "2027-02-26T09:30",
-        "end": "2027-02-26T10:15"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "290bc555a0e2150d10a0bd128dd86d600e95b0538300042b1b265a70b4476ead",
+   "events": [],
+   "inputHash": "dad71a2ebf159f31aa17056b3a03ea3b6c27c3db55a81491c659c2adb34da71f",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-16T13:55:34+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
-   "pending": {
-    "inputHash": "dad71a2ebf159f31aa17056b3a03ea3b6c27c3db55a81491c659c2adb34da71f",
-    "model": "haiku",
-    "events": []
-   },
+   "status": "keine-termine",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "changedAt": "2026-12-18T08:09:44+01:00",
+   "emptySince": "2026-12-18T08:09:44+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
@@ -123,7 +61,7 @@
    "inputHash": "18b9ce78dbf898a5dfef3448c8c83e8a3025d8f4a8f942bc6462e64fa4866eeb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "emptySince": "2026-11-24T12:31:01+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -133,7 +71,7 @@
    "inputHash": "0a8af1810b321048ee606094f2cee3cf84393a55a9f2f800407339d8e5f1b200",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -205,7 +143,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
    "sources": [
     "frankenkids"

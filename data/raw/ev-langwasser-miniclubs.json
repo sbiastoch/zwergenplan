@@ -166,7 +166,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -327,7 +327,6 @@
    ],
    "inputHash": "65acb1193277cc55ced981affa2dcf8c05d2a94de948b400998a3d4465db67d3",
    "dated": {
-    "2026-12-17": "5860ada823f56e9dd130fa91b83c49aa3ceef6fc690514e56cdddd82cd83674a",
     "2026-12-20": "b9a80c4df1e9d45ed4fce9d0f1735bf0ae6c45a7f50ec2cd2d4e1ef9b261a62a",
     "2026-12-21": "6de8b03b8e0749b7eb35ca887cac0af210c2272670cfc00415db60b7d73ad013",
     "2026-12-23": "49466318a761ecb8cd769f1ce5efa693ab1c058d13ebd24fd9c9978281538bfd",
@@ -600,7 +599,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-13T16:01:10+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -640,7 +639,7 @@
    "inputHash": "109a72f1a39bef22740f66a490b8961c6868405cf63eb9c79bd89f51618bafa5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -681,7 +680,7 @@
    "inputHash": "514b8310743c6612ac0c4fc82a665bbce136aa7d2605a36c3f1c1ec1595ee752",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
@@ -689,18 +688,18 @@
    "events": [
     {
      "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
-     "title": "MiniClub Passionskirche (Do 9:00–10:30 Uhr)",
-     "summary": "Eltern-Kind-Gruppe mit gemeinsamem Spiel, ersten Liedern und Reimen sowie Austausch für Eltern. Die Termine liegen nicht an jedem Donnerstag; die Liste im Kalender ist maßgeblich.",
+     "venueId": "ev-langwasser-miniclubs",
+     "title": "MiniClub (Eltern-Kind-Gruppe) montags 15–17 Uhr",
+     "summary": "Eltern-Kind-Gruppe im Gemeindezentrum Blaues Sofa: gemeinsames Spiel, erste Lieder und Reime, Austausch unter Eltern. Anmeldung und Preis stehen nicht im Kalender, bitte vorab bei der Gemeinde erfragen.",
      "topics": [
       "eltern-kind-gruppe",
       "spielgruppe"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8009824",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8009824",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelisch-in-langwasser.de",
+     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -708,15 +707,46 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Rückfrage bei der Gemeinde (evangelisch-in-langwasser.de)."
+      "note": "Keine Platzangabe; Auskunft bei der Gemeinde (Dietrich-Bonhoeffer-Kirche)."
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:00",
+      "end": "17:00",
+      "from": "2026-12-21",
+      "skipHolidays": true
+     },
+     "via": "evtermine"
+    },
+    {
+     "providerId": "ev-langwasser-miniclubs",
+     "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
+     "title": "Mini-Club, donnerstags 9–10:30 Uhr (Passionskirche)",
+     "summary": "Eltern-Kind-Gruppe im Bühnenraum des Gemeindehauses: gemeinsames Spiel, erste Lieder und Reime, Kontakt zu Gleichaltrigen. Anmeldung und Preis stehen nicht im Kalender, bitte vorab bei der Gemeinde erfragen.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8009827",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8009827",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Auskunft bei der Gemeinde (Passionskirche)."
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-17T09:00",
-        "end": "2026-12-17T10:30"
-       },
        {
         "start": "2027-01-07T09:00",
         "end": "2027-01-07T10:30"
@@ -872,90 +902,54 @@
       ]
      },
      "via": "evtermine"
-    },
-    {
-     "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs",
-     "title": "MiniClub Dietrich-Bonhoeffer-Kirche (Mo 15:00–17:00 Uhr)",
-     "summary": "Eltern-Kind-Gruppe mit Spiel für Kleinkinder, Liedern und Reimen sowie Austausch für Eltern aus dem Stadtteil. Im Kalender ist nur der Termin am 21.12.2026 eingetragen; die Wochenzeit stammt aus dem Katalog.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.evangelisch-in-langwasser.de",
-     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Rückfrage bei der Gemeinde (evangelisch-in-langwasser.de)."
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "15:00",
-      "end": "17:00",
-      "from": "2026-12-21",
-      "skipHolidays": true
-     },
-     "via": "evtermine"
     }
    ],
    "inputHash": "6f986df1dae2b4e4a05686667a4f52adb4c1faa34770a470fa535f36669437eb",
    "dated": {
-    "2026-12-17": "643e489578369397f132f545d16399213abe8fa56a9a84823a141595b89f9028",
     "2026-12-21": "e881b51f76a8e534a61ca27325b6e05e19fe3f604b6f66d34b1b79f3627f725f",
-    "2027-01-07": "47d0d6bca9ca534babd68a66f0c3306a23048397a9b58f72779c5b796caac2da",
-    "2027-01-14": "3b63375bc859e47e687ddef7d6abc86c9dafb38c3baeed74226a8b6f5b301d83",
-    "2027-01-21": "8345f4b06b85f1441194560e427e6ca4cf9a324ed434511c3f6d65489ee47122",
-    "2027-01-28": "e3ab49394a092e8ec00107e1eaf0f965161e0454052fa874db7c727b4b2b86cd",
-    "2027-02-04": "3a99fcd5c5929f064df5c32a79b9c49e8e485d0a99281cd08478490e0fbf78bd",
-    "2027-02-11": "659dd0dd9744321527be6374bc31b7cf9b0aa7dd06a51a98083f057ba059d941",
-    "2027-02-18": "6f6aa7ebe858bd661ceaa223aa354eb344ab3245b171a73b1a144df54f3d3f6a",
-    "2027-02-25": "509ebff14c1bd15aaa3cbe960964f3e87ef4dde73b76b2b1f356b106a6fccfeb",
-    "2027-03-04": "52008834a67a4c35f2a69867977b439a2cc21d6571d92d00cffad8c103944217",
-    "2027-03-11": "edeb1276d95213ca3bd7b693bfd4fe0b3a1fa7126c4458375fafb55008b967be",
-    "2027-03-18": "dde2706a3a47f89d4dd4b6d5490ea1b8fee50f57df0f0b090ecfc7a8693d6657",
-    "2027-03-25": "a7a217a8320952b03caa37ea8c39e80eeb7304a3416b66b42638ea0e05180abe",
-    "2027-04-01": "b171e2240795753fe03a462dc06900dd24d57eb529e3986e9061dd150d8a664a",
-    "2027-04-08": "e915c7671c63c2f3356c6367307695e5f5810a63d48dffe7feebf9f916d60628",
-    "2027-04-15": "b0a158331221d42acc7cb45c568b42dec520d7bafdb816caa843c114bc9aeeba",
-    "2027-04-22": "d9729ea56c19cccbcd782a5b6a6c44d226175641bd7ca6b548acd1471d01ae7a",
-    "2027-04-29": "b9b49e1249e40530b32d75a75b183c407070dbe1aaf60296fa1867e859b7bba4",
-    "2027-05-06": "a5e9f5b8054b27435eaa590ab58a1d09854e1935a05c160e571abbecae4d9508",
-    "2027-05-13": "b2c00f6d95446b4e24f272d7f8b4f63d0de87bd5ffba2512a6f52106f5a41e59",
-    "2027-06-03": "87519dfc16b8647c96017ba73fefb92df33e16c8fefa13e5b2063216a4cf3ea2",
-    "2027-06-10": "f3f0d8a2af984632fa5734a6ac0261fbd84fa106db94951f64f2bf1baf669b00",
-    "2027-06-17": "60f22ce056f39e47199259fc2faa57dc39b4769de1f81fd94a76e3d12a53044f",
-    "2027-06-24": "9066cd82c89b74324306a87761d7f42a53d88e71fad4e6c5b9c1d2fb76a314af",
-    "2027-07-01": "d02e51d8434029563834adacbc53d2492ba19ed4273e7041b70a7a7982b0ba0c",
-    "2027-09-16": "825963fe1713c153556e77d0654a30e8abb0d8b0b7d98d27f712a6a3e4b4bf9a",
-    "2027-09-23": "6de03c72c1d814acf6484aaaccca53087e67cf53de4182033e2b578be715bede",
-    "2027-09-30": "1d95f4b3878591d15a2e4cb21f8778ac4cdc29a44b02ae43c33d792f662ac050",
-    "2027-10-07": "5ebbf9b7f5c96b4f2219c90f0850a3c938f27fa96ae7cf948b19753e9261b091",
-    "2027-10-14": "1a245e4f37fa61b8a4d2239c6f756c83cc1a26704824d1aed6360dd241f3f529",
-    "2027-10-21": "0398090e1bf8ca6041087f2fb619de0e0fdf3d08aff6886af50983bf02423526",
-    "2027-10-28": "2b1850a54a83289b6a5f535e7a2cfb5caaed9cab8459113b5cec3c50a2a70e63",
-    "2027-11-11": "771cbe20e27ca8c25c939efdc1f35dcb57aab1494e496598c82778794a3bf425",
-    "2027-11-18": "3b1136896b5f5415d9ace06a704e9117ae292e35f3e9dc954e2cde6578d49791",
-    "2027-11-25": "f6713539b24b4838fc3f4dbab026ca5103c1b71bbf30626650fea0ff9c768def",
-    "2027-12-02": "1586c72d265d873f0e91a1218034daaa30e24714a20dd6d24af28d3da2cfde13",
-    "2027-12-09": "23372cf01772031f1e179e59586f83720544c6b85ca883c41d11f5a08fe87233",
-    "2027-12-16": "951ac51d4545361419b697aa3a32b69e1040093afb29eede34920963804200df",
-    "2027-12-23": "34c5606f5afd2ac0b0d37b92800f4af29a5ce86a39301e957f321badaa41b03d"
+    "2027-01-07": "847b25d0525a75bc087984ea58dc1bf8211af1753bddd64012fb40837a138ce7",
+    "2027-01-14": "50401b6d6bfc286b9bfe4a26744bb8b4afdeeb9f3ad08ccc92d64b3541ab40b5",
+    "2027-01-21": "bc1ce1e4c5fcfee500c4e6b7f76544255a1cdf6c4b0784853d2a0772b24a7d12",
+    "2027-01-28": "d640c180bcb8d71576e27ffda753872668bdec84c5060c68ce5b81ee5e17a39c",
+    "2027-02-04": "6af8307e70501cadb5a2d5bc28dfa971cea11ee92649d116f1726128d95dd08e",
+    "2027-02-11": "f5e3f674dd08542c6ec2664cd9d0942d8706403cd30b7b8544bd731681aeb83f",
+    "2027-02-18": "a6f8f605786eb9073ce5435e0175cba8cbd23cf876be67ad721298c0d1ef8a58",
+    "2027-02-25": "da085c659cdc99a885f245885b21db3078f1c1aaf853d243b5d89d16b5931e63",
+    "2027-03-04": "dc88de3138d9f8b92aaa2f96b60b9a5f12b1aec1b07776a027567882c10d9ace",
+    "2027-03-11": "759083b41b7eeac02b72207d42e0cfcc4fe8396540697e3cf52bbab1d7a9cb45",
+    "2027-03-18": "208ad1ebf511e48197dff1e06907c259391c963307b963c96868830ed4cbbe0b",
+    "2027-03-25": "8c6f1f81e1bb12f8e40c00bc22b10f96b3b19d9440e4e6f36ae6069ebb5a8932",
+    "2027-04-01": "6a210df103ac5131145e81ed6ba907abfa83a0755f4da8d0b33826564ff377fd",
+    "2027-04-08": "27e250f79b3317905e23ed1d928b2750fb746410b18b028599b5c2919de9bf15",
+    "2027-04-15": "03a5d4a0e054e3da324e19e97b78beda4fcc084d4d82539fef658fb30c729751",
+    "2027-04-22": "5a21f75df715e1c7b288d861efcd989230fac6c89d5cfea727ccfc369edb036a",
+    "2027-04-29": "c7df40400b95764c83c40ec18a95a18395d2efd1d17d81e4dbd2100b8d9a46d9",
+    "2027-05-06": "d2bdddbcf0fe739e041b356633dd5827895250663c02f6a624c37cdb809ed3f4",
+    "2027-05-13": "46b93d42fa2263ff80302097cc045aaa3884a348f6e4255287684fd40b310e9d",
+    "2027-06-03": "3e30fc60949eb887e9ee7d2e296774dfb7470a7ab441d310cc7c40f43a4ce7e3",
+    "2027-06-10": "9663cb92ce4a870acb5de13c80aded23743a48735e1a26872f2bd6aa37e6ed87",
+    "2027-06-17": "c66952bb0b03c8d999bf693d670dae864e0e6ac3caea38907ab9c18e9fcb17cd",
+    "2027-06-24": "de4a999b76764b4da0795d29a8f545bc03cee86a092d63e9407c4512857f942f",
+    "2027-07-01": "f39feda68c576d4e99f9c9c398b4eb088eb19d5bc449a69d2663f11024b34be5",
+    "2027-09-16": "6dcc989f444eca0cd5c742f8c4eebd64a897bb09d91077fcf99724ed29a157a0",
+    "2027-09-23": "1620094d7497a80b8afd448554f86133e59fd7c911c6d0427bf9cf328092a948",
+    "2027-09-30": "b8831c42908678d05631511a84227005f126d854d3d23bd1f77a7e45324d4f3d",
+    "2027-10-07": "8280e51371c70ef24a52c2677f8a401de7f604988f4efdc10671446440f8cb6f",
+    "2027-10-14": "31368a3c2ff34718e17445fc4d945db11484c42f0803251b15d95cd479d741c9",
+    "2027-10-21": "34ab6b54d3bfbb9ddfd68ddbca369cf554c3909254ad1d72f4e28c69f8771f5d",
+    "2027-10-28": "7a480a832713bbfe4562c95109afa9c561fd0ff62e7674650b9367794b788c18",
+    "2027-11-11": "05851a544a7cf4e79beeecf013d24a2625c8e9ebec8c50858f74945ea8878d06",
+    "2027-11-18": "b863ab03864bd66a4b194fb7b15e352d48360bf50bc4c0022d00b41df6238118",
+    "2027-11-25": "7ca5d4be79562493f1cab37e8d1fb01d65e26b94a8c634c120994841aeda7216",
+    "2027-12-02": "7acec1e3a2456513fa74de1dc00a0aa523b8ad50589477b1905c00c290d9d5b1",
+    "2027-12-09": "f262e554608b0b8b92360bc8dec8819313b86e1c2bf9cc532c70f2e366c6e3e9",
+    "2027-12-16": "e1a5d6e5fbf0e0aee920568cac7d5a9061fbb042fe20eb94d32b03ffe28f19aa",
+    "2027-12-23": "8c61b471ce41f8bbe7809837574610fc4d4abb5c0046453375df3c932d6b6348"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-17T08:48:05+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "changedAt": "2026-12-18T08:09:44+01:00",
    "sources": [
     "evtermine"
    ],
