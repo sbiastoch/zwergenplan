@@ -56,7 +56,7 @@
    "inputHash": "1bd115775572f6f43651f1cdbf7ecf052484acf0fa3bd3b3db841f5877247aa4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
@@ -99,7 +99,7 @@
    "inputHash": "1426ad73966f5412ffddbfb21808bc27daef109f85ae569e525d3142af5fabde",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
@@ -186,7 +186,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

@@ -6,8 +6,8 @@
     {
      "providerId": "cvjm-nuernberg-wuselwelt",
      "venueId": "cvjm-nuernberg-wuselwelt",
-     "title": "Wuselwelt – Freispiel-Bewegungszeit für Kinder 0–3 mit Eltern",
-     "summary": "Offenes Freispiel in der Turnhalle des CVJM für Kinder bis 3 Jahre mit Eltern oder Bezugsperson, danach Austausch der Erwachsenen. Kostenlos, ohne Anmeldung, in den Ferien keine Termine. Hallenschuhe oder ABS-Socken mitbringen.",
+     "title": "Wuselwelt – Freispiel in der Turnhalle für Kinder 0–3 mit Eltern",
+     "summary": "Freitags können Kinder bis 3 Jahre mit Eltern oder Bezugsperson die Turnhalle im CVJM-Haus zum freien Spielen nutzen, Erwachsene tauschen sich aus. Kostenlos, ohne Anmeldung; Hallenschuhe oder ABS-Socken mitbringen. In den Ferien findet kein Termin statt.",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig, einfach vorbeikommen. Kontakt: wuselwelt@cvjm-nuernberg.de"
+      "note": "Offenes Angebot, einfach vorbeikommen. Kontakt: wuselwelt@cvjm-nuernberg.de"
      },
      "schedule": {
       "kind": "weekly",
@@ -34,44 +34,44 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-12-18",
+      "from": "2027-01-15",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "78925f6c2d605001d14b3c68b4053f32b915b0a8b715570c452549711e179d15",
+   "inputHash": "662fd36a60d28592f01120da9df7eea041001f82ad4870f85e31cbeb2bd7050b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
-   "changedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "changedAt": "2026-12-19T07:56:58+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
    "events": [],
-   "inputHash": "dad71a2ebf159f31aa17056b3a03ea3b6c27c3db55a81491c659c2adb34da71f",
+   "inputHash": "fce26d9f54c16ac0d3763c5ad3314f83bb614013eb3f898ebb4e1dc3c7270732",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
    "events": [],
-   "inputHash": "18b9ce78dbf898a5dfef3448c8c83e8a3025d8f4a8f942bc6462e64fa4866eeb",
+   "inputHash": "94b87064aff0428b1eb1ea915b1209c7ab60b753e27b15437981afc76c6317f5",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-11-24T12:31:01+01:00",
    "emptySince": "2026-11-24T12:31:01+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cats_as_string=kinder;familien;": {
    "events": [],
-   "inputHash": "0a8af1810b321048ee606094f2cee3cf84393a55a9f2f800407339d8e5f1b200",
+   "inputHash": "4c8e6972b6d7820fe4dc1d79c27ec0f9754e1a5a0e971a0e5d1239e9948758b2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -145,6 +145,22 @@
    "status": "ok",
    "checkedAt": "2026-12-18T08:09:44+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
+   "pending": {
+    "inputHash": "9014d4bb27ab7dbb3157a73c8dd388cfde0e579cdb5bcae0a8ad63e084098ab1",
+    "dated": {
+     "2027-01-15": "ebfe88b867d0f5a277471a20f901165fd16c0047ae22e2658aef669979a8879c",
+     "2027-01-22": "9245e986509c6405c0eb9682b1223f39c012a0479ce5a7952686643b4ba37f2f",
+     "2027-01-29": "a5406f5d14df2dc0f9202cc37245663e9312bc66f4fcad2be9464b08ea061083",
+     "2027-02-05": "c427f788c71e290b62544e08c5c84cb5c14ca21e811e598eaf00d212953a8eef",
+     "2027-02-19": "a1655fd2f9dce8e87390700d621ab94ffe56801670d3f2ade5c1b63d24848989",
+     "2027-02-26": "960caa3b5f9ce138a6cbd5e61e34f1fb66c2150840d520957d9cc228ce90f04c",
+     "2027-03-05": "25c88af89394b7de509c6a1181bc4b50ec6dc949943b1e989c393a295ccf5ecd",
+     "2027-03-12": "dcb47ec78e288c57d9888483a6970fd758367bf9f0f45ec782a78e8260c201a0",
+     "2027-03-19": "828fa7faa73032a8aa582f6a4de87db674967245eb8ca7f7b36f6e517069ba70"
+    },
+    "model": "haiku",
+    "events": []
+   },
    "sources": [
     "frankenkids"
    ],

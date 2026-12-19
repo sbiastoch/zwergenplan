@@ -79,16 +79,16 @@
    "inputHash": "227d4a1765ba2da6d4b724d27d32127af04098171d7de90c255fdd8b2dfb6a33",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "159ed93d0c00e8cf48580e9e3ed297a9c837e7328224ec8a037d9ce33b01c06b"
   },
   "seite:https://www.nuernberg.de/internet/nh_gostenhof/veranstaltungen.html": {
    "events": [],
-   "inputHash": "8332b41b64e08540ba04bf00316241f359e17c827bca2e7269bc76403f8acd56",
+   "inputHash": "1a2d884eab4ff5b0e6ba58a640e61fe0eb0c522845029706b66f6624befdd250",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
   },
@@ -97,7 +97,7 @@
    "inputHash": "949396e157a75012e38091ce184e1d2a4d27185d11c12d15b1df8fc0ddb9e318",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
   }

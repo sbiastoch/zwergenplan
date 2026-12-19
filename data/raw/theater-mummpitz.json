@@ -6,151 +6,10 @@
     {
      "providerId": "theater-mummpitz",
      "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder: Brummen und Summen mit dem Kontrabass",
-     "summary": "Konzert für Kinder ohne Altersgrenze, am Sonntagvormittag. Der einzige Termin im Spielplan ist ausverkauft.",
+     "title": "Jazz für Kinder (ohne Altersgrenze)",
+     "summary": "Jazzkonzert für Kinder, das Eltern und Kinder gemeinsam im Publikum erleben. Im Spielplan stehen fünf Termine von Januar bis Mai 2027, alle ausverkauft.",
      "topics": [
-      "konzert",
-      "musik"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.theater-mummpitz.de/spielplan/",
-     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Ausverkauft"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-20T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "theater-mummpitz",
-     "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder: Die Oboe auf Reisen",
-     "summary": "Konzert für Kinder ohne Altersgrenze, am Sonntagvormittag. Der Termin ist ausverkauft.",
-     "topics": [
-      "konzert",
-      "musik"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.theater-mummpitz.de/spielplan/",
-     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Ausverkauft"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-24T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "theater-mummpitz",
-     "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder: Pfeif drauf! Die Blockflötenfamilie stellt sich vor",
-     "summary": "Konzert für Kinder ohne Altersgrenze, am Sonntagvormittag. Der Termin ist ausverkauft.",
-     "topics": [
-      "konzert",
-      "musik"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.theater-mummpitz.de/spielplan/",
-     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Ausverkauft"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-21T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "theater-mummpitz",
-     "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder: Klingende und singende Violine",
-     "summary": "Konzert für Kinder ohne Altersgrenze, am Sonntagvormittag. Der Termin ist ausverkauft.",
-     "topics": [
-      "konzert",
-      "musik"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.theater-mummpitz.de/spielplan/",
-     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Ausverkauft"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-03-14T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "theater-mummpitz",
-     "venueId": "theater-mummpitz",
-     "title": "Klassik für Kinder: Vorhang auf für die Überraschung",
-     "summary": "Konzert für Kinder ohne Altersgrenze, am Sonntagvormittag. Der Termin ist ausverkauft.",
-     "topics": [
-      "konzert",
-      "musik"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.theater-mummpitz.de/spielplan/",
-     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
-     "category": "buehne",
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Ausverkauft"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-04-25T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "theater-mummpitz",
-     "venueId": "theater-mummpitz",
-     "title": "Jazz für Kinder (Sonntagsvorstellungen, ohne Altersgrenze)",
-     "summary": "Jazz-Konzert für Kinder ohne Altersgrenze, jeweils sonntags um 11 Uhr. Alle fünf Termine im Spielplan sind ausverkauft.",
-     "topics": [
-      "konzert",
-      "musik"
+      "konzert"
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
@@ -160,7 +19,7 @@
      "category": "buehne",
      "availability": {
       "status": "ausgebucht",
-      "note": "Alle Termine ausverkauft"
+      "note": "Alle Termine im Spielplan ausverkauft; Tickets über Reservix"
      },
      "schedule": {
       "kind": "dates",
@@ -182,13 +41,148 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Brummen und Summen mit dem Kontrabass",
+     "summary": "Klassikkonzert für Kinder ohne Altersgrenze, mit Kontrabass, bei dem Eltern und Kinder gemeinsam zuhören. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft laut Spielplan"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-20T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Die Oboe auf Reisen",
+     "summary": "Klassikkonzert für Kinder ohne Altersgrenze, in dem eine Oboe auf Reisen geht. Eltern und Kinder hören gemeinsam zu. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft laut Spielplan"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-24T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Pfeif drauf! Die Blockflötenfamilie",
+     "summary": "Klassikkonzert für Kinder ohne Altersgrenze, das die Blockflötenfamilie vorstellt. Eltern und Kinder hören gemeinsam zu. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft laut Spielplan"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-21T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Klingende und singende Violine",
+     "summary": "Klassikkonzert für Kinder ohne Altersgrenze mit der Violine, die klingt und singt. Eltern und Kinder hören gemeinsam zu. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft laut Spielplan"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-14T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "theater-mummpitz",
+     "venueId": "theater-mummpitz",
+     "title": "Klassik für Kinder: Vorhang auf für die Überraschung",
+     "summary": "Klassikkonzert für Kinder ohne Altersgrenze mit einer Überraschung am Ende des Vorhangs. Eltern und Kinder hören gemeinsam zu. Der Termin ist ausverkauft.",
+     "topics": [
+      "konzert"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.theater-mummpitz.de/stuecke/klassik-fuer-kinder-o-a/",
+     "sourceUrl": "https://www.theater-mummpitz.de/spielplan/",
+     "category": "buehne",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausverkauft laut Spielplan"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-25T11:00"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "ca0a8b6e23fb2f10f3cdbd563dbc8c385600e4ffdd79a40b2c16a4675ca23cf0",
+   "inputHash": "667df29f85cca8de4be54c3bafb0764d559680045f7515aa77c8b2ac564697b2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "changedAt": "2026-12-19T07:56:58+01:00",
    "partsHash": "35534a05e45ec78c75433e4af4b6d7dfa3f5816cd79353a2c1c234fa0573313c"
   },
   "seite:https://www.theater-mummpitz.de/stuecke/jazz-fuer-kinder/": {
@@ -238,7 +232,7 @@
    "inputHash": "6de7f9b446f772e5c66a45dca53aa5917c6143c8f0e2af67950a7a778c87624f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-12-07T11:24:07+01:00",
    "partsHash": "67db435ae95f168364699da3314de5713a2fef4255efe206593843bd57c6c72e"
   },
@@ -294,7 +288,7 @@
    "inputHash": "0aefe8228423e85c9fd71f56ed62ee0d4f302c4647bef2582756d9258128dc7f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-11-30T11:25:28+01:00",
    "partsHash": "67db435ae95f168364699da3314de5713a2fef4255efe206593843bd57c6c72e"
   },
@@ -308,7 +302,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-19T07:56:58+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids",
