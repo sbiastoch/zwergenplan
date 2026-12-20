@@ -6,8 +6,8 @@
     {
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
-     "title": "Baby & Museum: Führung für Erwachsene mit Babys",
-     "summary": "Kurzführung (60 Min.) für Erwachsene mit Babys durch das Neue Museum, die Themen wechseln monatlich. Wickel- und Fütterpausen sind eingeplant, danach gibt es Kaffee und Austausch. Kinderwagen und Tragen sind erlaubt.",
+     "title": "Baby & Museum: Kunst und Architektur mit Baby erleben",
+     "summary": "Kurzführung für Erwachsene mit Babys durchs Museum, mit Pausen zum Füttern und Wickeln. Danach Kaffee und Austausch. Kinderwagen und Trage sind erlaubt. Themen wechseln monatlich.",
      "topics": [
       "museum"
      ],
@@ -18,9 +18,13 @@
      "url": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "sourceUrl": "https://www.nmn.de/de/programm/veranstaltungen/fuehrungen/kinder-und-familien/baby-museum.htm",
      "category": "buehne",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets je Termin über den go~mus-Shop (nmn-tickets.de); Restkontingent dort sichtbar, auf der Programmseite nicht."
+      "note": "Tickets über den Ticket-Button je Termin im go~mus-Shop buchen; Platzangaben sind auf der Programmseite nicht sichtbar."
      },
      "schedule": {
       "kind": "dates",
@@ -53,11 +57,11 @@
      }
     }
    ],
-   "inputHash": "1bd115775572f6f43651f1cdbf7ecf052484acf0fa3bd3b3db841f5877247aa4",
+   "inputHash": "9597ab5b42b405718b6b7fc987911194615ff5b6cef51d0407129e48a2d151ff",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "changedAt": "2026-12-20T08:04:57+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
@@ -66,7 +70,7 @@
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
      "title": "Lesestunde für Klein und Groß (ab 2 Jahren)",
-     "summary": "Eine Schauspielerin liest und spielt Geschichten aus einem Wunderland-Kinderbuch in der Ausstellung DOUBLE UP!. Kinder ab 2 Jahren machen mit, Dauer etwa 30–45 Min. Erwachsene zahlen zusätzlich Eintritt.",
+     "summary": "Eine Schauspielerin erzählt und spielt Geschichten aus einem Kinderbuch in der Ausstellung DOUBLE UP!, die Kinder machen aktiv mit. Erwachsene brauchen zusätzlich einen Museumseintritt.",
      "topics": [
       "vorlesen",
       "museum"
@@ -84,7 +88,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets über den go~mus-Shop des Museums; Platzangabe ist dort sichtbar, auf der Programmseite nicht."
+      "note": "Tickets über den Ticket-Button der Seite (go~mus-Shop); Restplätze sind nur dort sichtbar."
      },
      "schedule": {
       "kind": "dates",
@@ -96,11 +100,11 @@
      }
     }
    ],
-   "inputHash": "1426ad73966f5412ffddbfb21808bc27daef109f85ae569e525d3142af5fabde",
+   "inputHash": "bec707f65064796bd0cf99a4762e5699edebd00d9da885e3298e28d612a3dd12",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "changedAt": "2026-12-20T08:04:57+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "kandidaten": {
@@ -186,7 +190,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

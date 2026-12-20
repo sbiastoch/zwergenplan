@@ -6,8 +6,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Babyschwimmen (3–12 Mon.), Kursstart 21.02.2027",
-     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten im Langwasser Bad, gemeinsam mit einer Begleitperson. Der Kurs ist voll, es gibt eine Warteliste.",
+     "title": "Babyschwimmen (3–12 Mon.), Start So. 21.02.2027",
+     "summary": "Babyschwimmen für Kinder von 3 bis 12 Monaten im Langwasser Bad. Der Kurs ist voll; Anmeldung nur über die Warteliste.",
      "topics": [
       "babyschwimmen"
      ],
@@ -23,7 +23,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "Kurs voll, 3 Personen auf der Warteliste (Anmeldung über Kursorganizer)"
+      "note": "0 Plätze frei, 3 Personen auf der Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -37,70 +37,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Babyschwimmen (3–12 Mon.), Kursstart 02.05.2027",
-     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten im Langwasser Bad, gemeinsam mit einer Begleitperson. Kursbeginn am 02.05.2027, noch Plätze frei.",
-     "topics": [
-      "babyschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-     "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "frei",
-      "note": "9 Plätze frei (Anmeldung über Kursorganizer)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-05-02T13:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "schwimmschule-wassermaeuse-nuernberg",
-     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Babyschwimmen 2 (ab 8 Mon.), Kursstart 22.02.2027",
-     "summary": "Babyschwimmen für Babys ab 8 Monaten in der Boxdorfer Werkstatt, gemeinsam mit einer Begleitperson. Kursbeginn am 22.02.2027, alle 10 Plätze sind noch frei.",
-     "topics": [
-      "babyschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-     "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
-     "age": {
-      "minMonths": 8,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei",
-      "note": "10 Plätze frei (Anmeldung über Kursorganizer)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-22T16:20"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "schwimmschule-wassermaeuse-nuernberg",
-     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Kursstart 12.01.2027",
-     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren in der Boxdorfer Werkstatt. Kursbeginn am 12.01.2027, noch 5 Plätze frei.",
+     "title": "Kleinkinderschwimmen (ab 15 Mon.), Start So. 21.02.2027",
+     "summary": "Schwimmen für Kleinkinder ab 15 Monaten im Langwasser Bad. Der Kurs ist ausgebucht, eine Warteliste gibt es nicht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -111,18 +49,18 @@
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
      "age": {
-      "minMonths": 30,
+      "minMonths": 15,
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "5 Plätze frei (Anmeldung über Kursorganizer)"
+      "status": "ausgebucht",
+      "note": "Kurs voll, keine Warteliste"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-12T16:20"
+        "start": "2027-02-21T14:15"
        }
       ]
      }
@@ -130,8 +68,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Kursstart 21.02.2027",
-     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren im Langwasser Bad. Kursbeginn am 21.02.2027, ausgebucht und ohne Warteliste.",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Start So. 21.02.2027",
+     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren im Langwasser Bad. Der Kurs ist ausgebucht, eine Warteliste gibt es nicht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -147,7 +85,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "ausgebucht, keine Warteliste (Anmeldung über Kursorganizer)"
+      "note": "Kurs voll, keine Warteliste"
      },
      "schedule": {
       "kind": "dates",
@@ -161,8 +99,39 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Kursstart 02.05.2027",
-     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren im Langwasser Bad. Kursbeginn am 02.05.2027, nur noch 1 Platz frei.",
+     "title": "Babyschwimmen (3–12 Mon.), Start So. 02.05.2027",
+     "summary": "Babyschwimmen für Kinder von 3 bis 12 Monaten im Langwasser Bad. Es sind noch 9 Plätze frei.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "9 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-02T13:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Start So. 02.05.2027",
+     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren im Langwasser Bad. Nur noch 1 Platz frei.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -178,7 +147,7 @@
      },
      "availability": {
       "status": "wenige",
-      "note": "1 Platz frei (Anmeldung über Kursorganizer)"
+      "note": "1 Platz frei"
      },
      "schedule": {
       "kind": "dates",
@@ -188,13 +157,106 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
+     "title": "Babyschwimmen 2 (ab 8 Mon.), Start Mo. 22.02.2027",
+     "summary": "Babyschwimmen für Babys ab 8 Monaten in der Boxdorfer Werkstatt. Alle 10 Plätze sind frei.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "10 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-22T16:20"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
+     "title": "Kleinkinderschwimmen (ab 15 Mon.), Start Mo. 24.05.2027",
+     "summary": "Schwimmen für Kleinkinder ab 15 Monaten in der Boxdorfer Werkstatt. Alle 10 Plätze sind frei.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 15,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "10 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-24T16:20"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Start Di. 12.01.2027",
+     "summary": "Eltern-Kind-Schwimmen für Kinder ab 2,5 Jahren in der Boxdorfer Werkstatt. Noch 5 Plätze frei.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "5 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T16:20"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "7e27430d8ea025676e6d62c09b8b1a94e397d617972a9b20f9440b5ba2302566",
+   "inputHash": "ef03b9a22c57661dc2f5e77e01ac2ac6df980468a7a5f35056ec1024d05f4210",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
-   "changedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "changedAt": "2026-12-20T08:04:57+01:00",
    "partsHash": "e214e5f818d739a00baad01c33c44a169546b2e788677037cad30c1990911103"
   }
  }

@@ -144,7 +144,7 @@
    "inputHash": "1238eed7c4b07d621c691bc7ad677efe73c7335eabc2f41c99490c57c4b59307",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -256,16 +256,16 @@
    "inputHash": "10beb221786647764e68d9a059ae3d47072399657747e6d9782c2485c7c8d754",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-12-14T17:20:02+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/fenkid": {
    "events": [],
-   "inputHash": "3935793a26bc28fe1f6cfc56c8e02dfcb50192030893add9f8ab770caf4f71b9",
+   "inputHash": "aaf75946209787fe99f2188ce3fa449d62e5b3db081e8e6b62de64224bf06304",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -376,7 +376,7 @@
    "inputHash": "fcd34f2c771f38454dc3ba16763fe37c4cf965bbf9b1df55ffa47ad2427c75ac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -386,7 +386,7 @@
      "providerId": "zoff-harmonie",
      "venueId": "zoff-harmonie",
      "title": "Musikalische Entdeckungsreise (Kinder 1–2 Jahre)",
-     "summary": "Gemeinsames Singen, Tanzen und Musizieren für Eltern und Kinder von 1 bis 2 Jahren, mit Klängen und allen Sinnen erkunden. Termine am 28.01.2027 (9:30 Uhr) und 18.03.2027 (10:30 Uhr); Anmeldung erforderlich.",
+     "summary": "Gemeinsam singen, tanzen und musizieren, Klänge entdecken für Eltern mit Kindern von 1 bis 2 Jahren. Anmeldung über das Formular auf der Seite; Platzangaben stehen dort nicht.",
      "topics": [
       "musik",
       "singen"
@@ -403,7 +403,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über die Detailseite; Kontakt: Telefon 0911/ 24449-493 oder zoff-harmonie@stadtkirche-nuernberg.de"
+      "note": "Anmeldung über das Online-Formular der Seite; keine Platzangabe"
      },
      "schedule": {
       "kind": "dates",
@@ -418,11 +418,11 @@
      }
     }
    ],
-   "inputHash": "833aa536eec4a5c26b4df52d372828b8375b201bc4baa612c563f5eb6665adba",
+   "inputHash": "f20b49662e559be70f9af3ecb4584de88e60107187cefdbb4da74340a724f536",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "changedAt": "2026-12-20T08:04:57+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/papa---ich-angebote": {
@@ -497,7 +497,7 @@
    "inputHash": "879df303a8dc6c088cfea7a9d590ad09947e192991d1c41ad3e081d9a55d6631",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -609,7 +609,7 @@
    "inputHash": "199b9dc77084fae7aeafa418747daaba15c32c5bfde8c2e97cd456c8a1a00e3f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -618,7 +618,7 @@
    "inputHash": "681fd8b34fe0f34879b98fbd07d929c340f65c312d3e490b542ec67a8a693a7e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "6cdbe7eb53eee6ceee9d37716466b9751d7a61ba9156745cd8cfcad12318239b"
   },
@@ -627,7 +627,7 @@
    "inputHash": "fae2a67cf63b71b4279877b0a8ce0c70497d3495fe79bf505b7f50d0e9b2b937",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-20T08:04:57+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "stadt-vk"
