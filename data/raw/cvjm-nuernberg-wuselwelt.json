@@ -6,8 +6,8 @@
     {
      "providerId": "cvjm-nuernberg-wuselwelt",
      "venueId": "cvjm-nuernberg-wuselwelt",
-     "title": "Wuselwelt – Freispiel in der Turnhalle für Kinder 0–3 mit Eltern",
-     "summary": "Freitags können Kinder bis 3 Jahre mit Eltern oder Bezugsperson die Turnhalle im CVJM-Haus zum freien Spielen nutzen, Erwachsene tauschen sich aus. Kostenlos, ohne Anmeldung; Hallenschuhe oder ABS-Socken mitbringen. In den Ferien findet kein Termin statt.",
+     "title": "Wuselwelt – offenes Bewegungsspiel für Kinder 0–3 mit Eltern",
+     "summary": "Freispielzeit in der Turnhalle des CVJM für Kinder bis 3 Jahre mit Eltern oder Bezugsperson, jeden Freitag außer in den Ferien. Hallenschuhe oder ABS-Socken mitbringen; keine Anmeldung nötig.",
      "topics": [
       "bewegung",
       "spielplatz-indoor"
@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Offenes Angebot, einfach vorbeikommen. Kontakt: wuselwelt@cvjm-nuernberg.de"
+      "note": "Offenes Angebot ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -39,39 +39,100 @@
      }
     }
    ],
-   "inputHash": "662fd36a60d28592f01120da9df7eea041001f82ad4870f85e31cbeb2bd7050b",
+   "inputHash": "d8e367d9fd3cac8e20af5ebf1ec9477bd851cc037e2e42bd4f2d29a4a0fa8173",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
-   "changedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "changedAt": "2026-12-21T08:52:02+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
    "events": [],
-   "inputHash": "fce26d9f54c16ac0d3763c5ad3314f83bb614013eb3f898ebb4e1dc3c7270732",
+   "inputHash": "b4958825ced0e2ce8cf7afa5f63dd7845da93006f86974faeb64d7fc07c7a7cb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
-   "events": [],
-   "inputHash": "94b87064aff0428b1eb1ea915b1209c7ab60b753e27b15437981afc76c6317f5",
+   "events": [
+    {
+     "providerId": "cvjm-nuernberg-wuselwelt",
+     "venueId": "cvjm-nuernberg-wuselwelt",
+     "title": "Wuselwelt – offene Bewegungs- und Spielzeit für Kinder 0–3 Jahre",
+     "summary": "Offene Bewegungs- und Spielzeit in der Turnhalle des CVJM (2. UG) für Kinder bis 3 Jahre mit Begleitung. Einfach ohne Anmeldung vorbeikommen. Die Kosten stehen auf der Quelle nicht; bitte vorher erfragen.",
+     "topics": [
+      "bewegung",
+      "spielplatz-indoor"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.cvjm-nuernberg.de/website/de/v/nuernberg/programm/familien/bewegungsangebote",
+     "sourceUrl": "https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offenes Angebot, keine Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-19T09:30",
+        "end": "2027-03-19T10:15"
+       },
+       {
+        "start": "2027-04-09T09:30",
+        "end": "2027-04-09T10:15"
+       },
+       {
+        "start": "2027-04-16T09:30",
+        "end": "2027-04-16T10:15"
+       },
+       {
+        "start": "2027-04-23T09:30",
+        "end": "2027-04-23T10:15"
+       },
+       {
+        "start": "2027-04-30T09:30",
+        "end": "2027-04-30T10:15"
+       },
+       {
+        "start": "2027-05-07T09:30",
+        "end": "2027-05-07T10:15"
+       },
+       {
+        "start": "2027-05-14T09:30",
+        "end": "2027-05-14T10:15"
+       },
+       {
+        "start": "2027-06-04T09:30",
+        "end": "2027-06-04T10:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "5101e315b91de6554ef028c4b9ad4c0b859070a7dd3bcb9edcf64324d212022f",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
-   "changedAt": "2026-11-24T12:31:01+01:00",
-   "emptySince": "2026-11-24T12:31:01+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "changedAt": "2026-12-21T08:52:02+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cats_as_string=kinder;familien;": {
    "events": [],
-   "inputHash": "4c8e6972b6d7820fe4dc1d79c27ec0f9754e1a5a0e971a0e5d1239e9948758b2",
+   "inputHash": "e7cd839597416244438af391cacda19db3625fc01b6c088f83034acb281bd1b7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -92,7 +153,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
    "changedAt": "2026-12-20T08:04:57+01:00",
    "emptySince": "2026-12-20T08:04:57+01:00",
    "sources": [

@@ -59,7 +59,7 @@
    "inputHash": "7fc1f66a773d03d2e0d8e5ece5506ba44deabd6e487559d382e8e9b2b8ae6512",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
    "changedAt": "2026-11-18T10:00:22+01:00",
    "partsHash": "b4b0a862fe96b93dd924928258b6e93282a3a51a7e54c0e92704be9626cb4922"
   },
@@ -68,65 +68,8 @@
     {
      "providerId": "hebanne-schulz",
      "venueId": "hebanne-schulz",
-     "title": "Bindung durch Berührung (Babymassage, Nov.–Dez. 2026)",
-     "summary": "Kurs für Eltern mit Babys von 6 Wochen bis 5 Monaten: sanfte Körperberührungen und Körpersignale des Babys besser verstehen, höchstens 6 Eltern-Kind-Paare. Montags 11–12:15 Uhr, letzter Termin im Horizont am 21.12.2026. Derzeit ausgebucht.",
-     "topics": [
-      "babymassage"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "105,00 €",
-     "url": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
-     "sourceUrl": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 1,
-      "maxMonths": 5
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "8 von 8 Plätzen belegt"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-09T11:00",
-        "end": "2026-11-09T12:15"
-       },
-       {
-        "start": "2026-11-16T11:00",
-        "end": "2026-11-16T12:15"
-       },
-       {
-        "start": "2026-11-23T11:00",
-        "end": "2026-11-23T12:15"
-       },
-       {
-        "start": "2026-11-30T11:00",
-        "end": "2026-11-30T12:15"
-       },
-       {
-        "start": "2026-12-07T11:00",
-        "end": "2026-12-07T12:15"
-       },
-       {
-        "start": "2026-12-14T11:00",
-        "end": "2026-12-14T12:15"
-       },
-       {
-        "start": "2026-12-21T11:00",
-        "end": "2026-12-21T12:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "hebanne-schulz",
-     "venueId": "hebanne-schulz",
-     "title": "Bindung durch Berührung (Babymassage, Jan.–Feb. 2027)",
-     "summary": "Kurs für Eltern mit Babys von 6 Wochen bis 5 Monaten: sanfte Körperberührungen und Körpersignale des Babys besser verstehen, höchstens 6 Eltern-Kind-Paare. Montags 11–12:15 Uhr in der FamilienBox, 6 Termine vom 11.01. bis 15.02.2027. Noch Plätze frei.",
+     "title": "Bindung durch Berührung – Achtsame Babymassage (6 Wochen bis 5 Monate)",
+     "summary": "Kurs für Eltern und Säuglinge zwischen 6 Wochen und 5 Monaten: Babymassage mit leichten Berührungen und Beobachten der Körpersignale des Babys. Max. 6 Eltern-Kind-Paare, sechs Termine montags 11:00–12:15 Uhr in der FamilienBox.",
      "topics": [
       "babymassage"
      ],
@@ -143,7 +86,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "0 von 8 Plätzen belegt, Anmeldung über „Hier Anmelden“"
+      "note": "0 von 8 Plätzen belegt"
      },
      "schedule": {
       "kind": "dates",
@@ -176,11 +119,11 @@
      }
     }
    ],
-   "inputHash": "dce2bb9c7904df12210eac39eb9e75b20a04bb0b85072be94a9370b601535c49",
+   "inputHash": "86af57c77d736c203bb7b23d1e182ea19757710de4cd844727618333a839e95a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-20T08:04:57+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "changedAt": "2026-12-21T08:52:02+01:00",
    "partsHash": "d8717483da7d0e7e9e62d902115f896177698f46075b90c70c6c08baa18fd088"
   }
  }
