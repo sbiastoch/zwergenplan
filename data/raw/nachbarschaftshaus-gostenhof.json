@@ -79,25 +79,25 @@
    "inputHash": "227d4a1765ba2da6d4b724d27d32127af04098171d7de90c255fdd8b2dfb6a33",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
    "partsHash": "159ed93d0c00e8cf48580e9e3ed297a9c837e7328224ec8a037d9ce33b01c06b"
   },
   "seite:https://www.nuernberg.de/internet/nh_gostenhof/veranstaltungen.html": {
    "events": [],
-   "inputHash": "0f7c8bf54cd4fb116b9c4c27cb7c3a39111cf3c6d11af44f13598033994a4e3c",
+   "inputHash": "7933df5a74832a9a562b54f884b3fea86022330b3664b772b91e4c1a83ca352b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
   },
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28veranstalterID%20%3D%3D%20412%29%20OR%20%28ortID%20%3D%3D%2028%29&AUSGABEFELDER=TITEL,UNTERTITEL,DATUM,ORT&MAX_LIMIT=200&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}": {
    "events": [],
-   "inputHash": "72510fd94e664711060a8c18e4a5606ea1ade5754b873a7e1b363423e4be3191",
+   "inputHash": "94ad435e2de5710fced281b84c7b4eaefdb78f02158e850685a1cc6d5724a929",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
   }

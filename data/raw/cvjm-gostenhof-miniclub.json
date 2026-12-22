@@ -41,7 +41,7 @@
    "inputHash": "6a716c0a5a875da5857ffb7c5d18445f5a991848ea4aaed6386350d946b903c6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "partsHash": "f1ffeccaeeb1caca965d9eb8005c30dba92183ec292df8bacd70319e29fbd01c"
   },
@@ -151,7 +151,6 @@
    ],
    "inputHash": "fea4d2e45168a93803dd204edfa7a651d799184d3d18d2418917a5a3e676bd55",
    "dated": {
-    "2026-12-21": "8b794deb228621f0888392a4afef474fb924451ff22ab58b7cc5258f1289de59",
     "2026-12-22": "3ecbba6293e3e68c067e6d5320ad9d8019c068dcf66197be3b0f9197fed3a749",
     "2026-12-24": "dea3249cd511617ca781e814911371842cd245cd698b03ae19ca8ab388aa06cd",
     "2026-12-31": "56ab0da1e241f838766ed014286003b1371dd45f1bcee435e764653b83077b8d",
@@ -257,7 +256,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "partsHash": "c25088f3bc444367c5ff4fef08df8eb68bdc3b19e8c10e56c7f87453ed56cbb2"
   },
@@ -266,16 +265,16 @@
     {
      "providerId": "cvjm-gostenhof-miniclub",
      "venueId": "cvjm-gostenhof-miniclub",
-     "title": "Mini-Club für Kinder von 18 Monaten bis 3 Jahren mit Eltern",
-     "summary": "Eltern und Kinder lernen dienstags gemeinsam Kniereiter, Fingerspiele und Bewegungslieder, danach Freispiel und Kaffee. Termine laufen nicht in den Schulferien. Auskunft und Anmeldung bei Alexandra Gußner.",
+     "title": "Mini-Club: Kniereiter und Bewegungslieder (18 Monate–3 Jahre)",
+     "summary": "Dienstags lernen Eltern und Kinder Kniereiter, Fingerspiele und Bewegungslieder, dazu Freispielzeit und Kaffee. Nicht in den Schulferien. Anfragen: Alexandra Gußner, 0151/56071708.",
      "topics": [
       "eltern-kind-gruppe",
       "singen"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.frankenkids.de/veranstaltungen/mini-club-kniereiter-bewegungslieder/",
+     "cost": "kostenlos",
+     "url": "https://www.cvjm-nuernberg-gostenhof.de/website/de/v/gostenhof/gruppen/kinder/mini-club",
      "sourceUrl": "https://www.frankenkids.de/veranstaltungen/mini-club-kniereiter-bewegungslieder/",
      "category": "krabbel-spielgruppen",
      "age": {
@@ -284,149 +283,69 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Auskunft und Anmeldung bei Alexandra Gußner, Telefon 0151/56071708."
+      "note": "Keine Platzanzeige. Anfrage bei Alexandra Gußner, 0151/56071708."
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-22T10:00",
-        "end": "2026-12-22T11:30"
-       },
-       {
-        "start": "2027-01-12T10:00",
-        "end": "2027-01-12T11:30"
-       },
-       {
-        "start": "2027-01-19T10:00",
-        "end": "2027-01-19T11:30"
-       },
-       {
-        "start": "2027-01-26T10:00",
-        "end": "2027-01-26T11:30"
-       },
-       {
-        "start": "2027-02-02T10:00",
-        "end": "2027-02-02T11:30"
-       },
-       {
-        "start": "2027-02-16T10:00",
-        "end": "2027-02-16T11:30"
-       },
-       {
-        "start": "2027-02-23T10:00",
-        "end": "2027-02-23T11:30"
-       },
-       {
-        "start": "2027-03-02T10:00",
-        "end": "2027-03-02T11:30"
-       },
-       {
-        "start": "2027-03-09T10:00",
-        "end": "2027-03-09T11:30"
-       },
-       {
-        "start": "2027-03-16T10:00",
-        "end": "2027-03-16T11:30"
-       },
-       {
-        "start": "2027-04-06T10:00",
-        "end": "2027-04-06T11:30"
-       },
-       {
-        "start": "2027-04-13T10:00",
-        "end": "2027-04-13T11:30"
-       },
-       {
-        "start": "2027-04-20T10:00",
-        "end": "2027-04-20T11:30"
-       },
-       {
-        "start": "2027-04-27T10:00",
-        "end": "2027-04-27T11:30"
-       },
-       {
-        "start": "2027-05-04T10:00",
-        "end": "2027-05-04T11:30"
-       },
-       {
-        "start": "2027-05-11T10:00",
-        "end": "2027-05-11T11:30"
-       },
-       {
-        "start": "2027-06-01T10:00",
-        "end": "2027-06-01T11:30"
-       },
-       {
-        "start": "2027-06-08T10:00",
-        "end": "2027-06-08T11:30"
-       },
-       {
-        "start": "2027-06-15T10:00",
-        "end": "2027-06-15T11:30"
-       },
-       {
-        "start": "2027-06-22T10:00",
-        "end": "2027-06-22T11:30"
-       },
-       {
-        "start": "2027-06-29T10:00",
-        "end": "2027-06-29T11:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2026-12-22",
+      "skipHolidays": true
      },
      "via": "frankenkids"
     }
    ],
    "inputHash": "b2f015530a27b6680925b396c4fac3c2860637aec1c82ce6b3cd7040f08c71ea",
    "dated": {
-    "2026-12-21": "0bb93829443168ee86180184ae4c3b868e5c04274d276a54c6cc9fb70f187796",
     "2026-12-22": "b371c127f4f811079cf6e9a2c59b796ba35426c64bae43b0ee4de5c6befbdfec",
-    "2027-01-11": "693220375ef9ef35f91b813cf516569e54040cadb97a4425b6107f32208f01b4",
+    "2027-01-11": "9b1eab2f40b141d376496f3ebe6d53943af435e7d71d9fcd720ca8cfb65fffc2",
     "2027-01-12": "784f24268e87c98e7d2a20500d7f9f386ac1ac9c8ae44ad2bdaf7259421a9d23",
-    "2027-01-18": "b481faa2dc72a48f5e279485e9f56ad009d4c7a50d838bfa81f6ce255767252a",
+    "2027-01-18": "893c9c14c1097a0dfe67a3ba76e8c1454e80fcce881ac9da908c62d85dc72a6d",
     "2027-01-19": "3d4d363765fe43cbeb30c8db7ba578fbd5f803c48b28c63b8be5c1a76b0c9b85",
-    "2027-01-25": "127fa812ef9714b7c82420e9fa9e6fc948ba2f6b42ab09156a1459e7421a0828",
+    "2027-01-25": "b0a8ca55a4ca5e80646ee2c4fd33eb387c21a8b422955fbd0b1b73e8ecac2474",
     "2027-01-26": "0a18adb16d6984f14a275d1f16c45abc3ce1a3e20f483c16f8f144b773cf2324",
-    "2027-02-01": "fdec16a1f9ae5ef4781db633548caf2081fcd9f75defa1f853f22af8667f8536",
+    "2027-02-01": "eac4a0d8215d8212e49a9a06cb04956688b7090dc83119a55adf0800b7783a59",
     "2027-02-02": "be8ff33d9087dd50b9512a52a4b083257edd47aba0b7c41c302e5b593001fc78",
-    "2027-02-15": "8fcc6388011e81d71cc160b7abf31f849a382ea383a61f6530017b8d0a719454",
+    "2027-02-15": "f8a079f7771ad0bdc011d839d9c14d77856815935936071757b9af03239a5b40",
     "2027-02-16": "1994d800fbbc4892e096605fe29892adf2b5c9ca805f6f1eff099a7fa8cdf5f0",
-    "2027-02-22": "0413447a97ef62c28e429aede6b6b3e767f2d47e88c9ef265b3d58acc47e1f47",
+    "2027-02-22": "e1d4753dc36e46dc4d3bdbf8a2dea9ff3a34c2edf4a3397ff7227de4764467ee",
     "2027-02-23": "57759cc3c3508bd4abd30e76419e98606163e34cba7a7ebcc404884d5e3a1813",
-    "2027-03-01": "eb3c6a7673b3940b36372cdfd9f2f63e252ea9b026130aee2dea90639cedd1b2",
+    "2027-03-01": "e1cc8e10faf87640d5de4c1bc7cce343b08318940916900610c297be2e2a2fc6",
     "2027-03-02": "45c5f3851822d128baccb46c6c000226c1839f7c310f400a37e3a1a460211921",
-    "2027-03-08": "7a25b78f615f1dc60dd7c186fe134a376c420ab139e26ab014ebfbac3a1bf403",
+    "2027-03-08": "7f08857140a782f4a7f64757c8ac966ee87b032c839ced7fd06d3e2a557a69a0",
     "2027-03-09": "908466cc18eb5b916aa8e97d9cd99f93d663c0a7e7f317bdad23e0977b73362b",
-    "2027-03-15": "1273a33636fad5e38182322df9d71aa99c8bac28b116a83062f11fb09e9e8267",
+    "2027-03-15": "2b11f4f69473f28a0449cd326a641c3e88913dad64170a3bd207da8a188d5a1f",
     "2027-03-16": "8f46f8c5a9ab0442a24f1fd5524abf51c7b2491b3704cedefb3a9cffdbcbe419",
-    "2027-04-05": "280049ee0b4f63ed077b3e0bb226318d082d98707df530fdf36b954be064beef",
+    "2027-04-05": "c53fcdd645c96597ada378be90ab5cf2908a636f5e52aeda038dc17645aef47a",
     "2027-04-06": "c7ff8a7e813fcffd0388ef4996fa38ed46dba64cdb8835df59965fc971c4182a",
-    "2027-04-12": "b838a013e04340d046e6692cdb55ba7a4119ac350b431c0cad6d20bdabe9bcf8",
+    "2027-04-12": "c2d647bef9391dc06f03f8b477abb0213ae81563a759a4c960335e16fd53bae8",
     "2027-04-13": "6379209881cdcffd914b0d2437d4c7db9343ad769832458237166da3e78b9262",
-    "2027-04-19": "b956d8ee9ae4dc5a1c82e7fbdca886aec5283cfe65ed1822b204cda795cdcd82",
+    "2027-04-19": "753e6cc173400d9ac24be8f101c9f8e72575767af43a989a34ee9ab6d8e1a2bf",
     "2027-04-20": "9a5b194b6cb484ad3383016cca3c9196e0724096409cf88d808c0dd61901f62c",
-    "2027-04-26": "62a3a22ad5267482db31d7411512c00d05f9fcabe1cb932c0fe448f645bc01ca",
+    "2027-04-26": "ef5426b50ecff9e03638009e99664eb8f7207864fc47254a80abce4647499c20",
     "2027-04-27": "c5c1e914a8a630ca6e7d8e192e05eedd2729e50f63b2d37f2661b2fd27e8236c",
-    "2027-05-03": "ec917556c48af3657f1bfefce5dfc5b24aecaacfae229875f6d35c8ccc98854c",
+    "2027-05-03": "7ce405015f0a1c908c58181bd7a5daaeb4ae38006d01720094f607d592e2b699",
     "2027-05-04": "4545701267285e6fbe75db3c4d234772ef47fb6f8883ccda86df932367041ea2",
-    "2027-05-10": "c832dbe5aad9df35adc7d917f4a7aac1d84259a67d5fd15b82756e74f6a12442",
+    "2027-05-10": "e4b4ebe0ab336626606604c9c93b71e03b0681f6cbbaf6a508ce76ea1345407a",
     "2027-05-11": "f5b5c78168260ce6ae1a714930a37af8f4fa6e7d4615cd9f77e62133a8c69ce9",
-    "2027-05-31": "4928c327e212903abdb11f9b9eb83de768f65ae763b87ef8afc13be13a302c69",
+    "2027-05-31": "accc970c60c9500c2cad4d1d4794ff21f0086e2334e1ab843e43424e2eb33256",
     "2027-06-01": "2fd575ab88e413f88b9cc0a10d460f5a5847c4bcfe15358747d281798d5f4e2e",
-    "2027-06-07": "82fed96595ef7646ed79b67d67b62f1f908d1e16314c12394947af1328d95e99",
+    "2027-06-07": "0d43318f8e420800487fcaea4713dbb3449dbad1ddd9c932b77021a5ce6b77d8",
     "2027-06-08": "72942b5f8bb635cc395cd602995290a41db77881b5ceec88b89b59ec4d84598f",
-    "2027-06-14": "2acac6d6c331139217ac5fc8ea5961ae39fbf36649f140e4152aff763563ba3a",
+    "2027-06-14": "5279be69237bce170e08b25266a0de67f436159cd0511e6a31d390eef28d0da3",
     "2027-06-15": "ed19c85a5811839ff7e73f09844de7757c9bb34ede36525ec3d44801b43c4ec2",
-    "2027-06-21": "cf8b649e587da2fc37b40dc898f5abe9840292952613db97ade785856f5fee67",
+    "2027-06-21": "a760d8d8a3735ceed4b6aade799dee277ebad5ba300b9b177d397bbac093f15a",
     "2027-06-22": "1ca99f130060015476e12036b04dbacffd4214483f4936e92aeb76dcc6252ebd",
-    "2027-06-28": "05014407cb00afb440025718446ba774825216dfcdfd7c7fc8484eff6e079119",
+    "2027-06-28": "5c867c47690b15a372e7b5ed5e625b16c1034c778e1b406ff5d8ad5ac01d4ddf",
     "2027-06-29": "dea13adffe3a0475dc5902f80a60fc278ceed42e4df4ff76ebad8d32923e3e95"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "sources": [
     "evtermine",
     "frankenkids"

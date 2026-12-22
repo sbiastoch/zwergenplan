@@ -6,8 +6,8 @@
     {
      "providerId": "stadtteilhaus-fisch",
      "venueId": "stadtteilhaus-fisch",
-     "title": "Familien-Café (montags, 15:30–17 Uhr)",
-     "summary": "Offener Treff für Eltern, Großeltern und Väter mit Kleinkindern zum gemeinsamen Spielen und Austausch. Keine Anmeldung nötig, Einstieg jederzeit möglich.",
+     "title": "Familien-Café (montags, offener Treff)",
+     "summary": "Offener Treff für Eltern mit Kleinkindern, Väter und Großeltern sind willkommen. Die Kinder spielen, die Erwachsenen tauschen sich aus. Einfach vorbeikommen, keine Anmeldung nötig.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -19,8 +19,7 @@
      "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig"
+      "status": "ohne-anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -29,54 +28,23 @@
       ],
       "start": "15:30",
       "end": "17:00",
-      "from": "2026-11-16",
+      "from": "2026-12-28",
       "skipHolidays": true
      }
     },
     {
      "providerId": "stadtteilhaus-fisch",
      "venueId": "stadtteilhaus-fisch",
-     "title": "Mini-FiSche Krabbelgruppe Dienstag (9–11 Uhr)",
-     "summary": "Krabbelgruppe für Eltern oder Großeltern mit ganz kleinen Kindern, die noch nicht in Krippe oder Kita sind. Spielen und Austausch im Spielzimmer, bei gutem Wetter im Spielgarten.",
+     "title": "Mini-FiSche Krabbelgruppe (Mittwoch, 9–11 Uhr)",
+     "summary": "Krabbelgruppe für Eltern oder Großeltern mit ganz kleinen Kindern vor Krippe oder Kita, mit Spielzimmer und bei gutem Wetter Spielgarten. Die Gruppe kostet 12 Euro im Monat; freie Plätze bitte im Haus erfragen.",
      "topics": [
       "krabbelgruppe",
-      "spielgruppe"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "12 € im Monat",
-     "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
-     "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Freie Plätze im Stadtteilhaus FiSch erfragen"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:00",
-      "end": "11:00",
-      "from": "2026-11-17",
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "stadtteilhaus-fisch",
-     "venueId": "stadtteilhaus-fisch",
-     "title": "Mini-FiSche Krabbelgruppe Mittwoch (9–11 Uhr)",
-     "summary": "Krabbelgruppe für Eltern oder Großeltern mit ganz kleinen Kindern, die noch nicht in Krippe oder Kita sind. Spielen und Austausch im Spielzimmer, bei gutem Wetter im Spielgarten.",
-     "topics": [
-      "krabbelgruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "12 € im Monat",
+     "price": "12 Euro im Monat",
      "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "category": "krabbel-spielgruppen",
@@ -91,23 +59,23 @@
       ],
       "start": "09:00",
       "end": "11:00",
-      "from": "2026-11-18",
+      "from": "2026-12-23",
       "skipHolidays": true
      }
     },
     {
      "providerId": "stadtteilhaus-fisch",
      "venueId": "stadtteilhaus-fisch",
-     "title": "Mini-FiSche Krabbelgruppe Freitag (9–11 Uhr)",
-     "summary": "Krabbelgruppe für Eltern oder Großeltern mit ganz kleinen Kindern, die noch nicht in Krippe oder Kita sind. Spielen und Austausch im Spielzimmer, bei gutem Wetter im Spielgarten.",
+     "title": "Mini-FiSche Krabbelgruppe (Freitag, 9–11 Uhr)",
+     "summary": "Zweite Mini-FiSche-Krabbelgruppe für Eltern oder Großeltern mit ganz kleinen Kindern vor Krippe oder Kita, mit Spielzimmer und bei gutem Wetter Spielgarten. Die Gruppe kostet 12 Euro im Monat; freie Plätze bitte im Haus erfragen.",
      "topics": [
       "krabbelgruppe",
-      "spielgruppe"
+      "eltern-kind-gruppe"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "12 € im Monat",
+     "price": "12 Euro im Monat",
      "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "category": "krabbel-spielgruppen",
@@ -122,23 +90,23 @@
       ],
       "start": "09:00",
       "end": "11:00",
-      "from": "2026-11-13",
+      "from": "2027-01-08",
       "skipHolidays": true
      }
     },
     {
      "providerId": "stadtteilhaus-fisch",
      "venueId": "stadtteilhaus-fisch",
-     "title": "Vater-Kind-Frühstück (Samstag, 9–12 Uhr)",
-     "summary": "Gemeinsames Frühstücksbuffet und Spielen für Väter mit ihren Kindern. Im Sommer im FiSchgarten, sonst im Toberaum. Anmeldung im Stadtteilhaus nötig.",
+     "title": "Vater-Kind-Frühstück (samstags, 9–12 Uhr)",
+     "summary": "Treffpunkt für Väter mit ihren Kindern: gemeinsam spielen, frühstücken und andere Väter kennenlernen. Im Sommer im Garten, sonst im Toberaum. Anmeldung im Stadtteilhaus FiSch.",
      "topics": [
-      "vaeter",
-      "elterntreff"
+      "elterntreff",
+      "vaeter"
      ],
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "price": "8 € pro Vater, 4 € pro Kind (ab 5 Jahren)",
+     "price": "10 Euro pro Vater (inkl. Frühstücksbuffet)",
      "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "category": "treffs-cafes",
@@ -150,12 +118,20 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2026-11-21T09:00",
-        "end": "2026-11-21T12:00"
+        "start": "2027-01-09T09:00",
+        "end": "2027-01-09T12:00"
        },
        {
-        "start": "2026-12-19T09:00",
-        "end": "2026-12-19T12:00"
+        "start": "2027-03-20T09:00",
+        "end": "2027-03-20T12:00"
+       },
+       {
+        "start": "2027-05-08T09:00",
+        "end": "2027-05-08T12:00"
+       },
+       {
+        "start": "2027-07-01T09:00",
+        "end": "2027-07-01T12:00"
        }
       ]
      }
@@ -163,8 +139,8 @@
     {
      "providerId": "stadtteilhaus-fisch",
      "venueId": "stadtteilhaus-fisch-turnhalle-wahlerschule",
-     "title": "Vater-Kind: Die offene Turnhalle (Freitag, 18–20 Uhr)",
-     "summary": "Offene Hallenzeit für Väter mit Kindern zum Toben, Ballspielen und Turnen. Es gibt keine Übungsleitung, die Familien gestalten die Zeit selbst. Kostenlos.",
+     "title": "Vater-Kind: Die offene Turnhalle (freitags 18–20 Uhr)",
+     "summary": "Selbst gestaltete Hallenzeit für Väter mit Kindern im Winterhalbjahr: Toben, Ballspiele oder Turnen nach eigenen Ideen, ohne Übungsleitung. Das Angebot ist kostenlos.",
      "topics": [
       "bewegung",
       "vaeter"
@@ -172,20 +148,17 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
+     "price": "kostenlos",
      "url": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "sourceUrl": "https://www.nuernberg.de/internet/asd_fisch/elterntreffs.html",
      "category": "bewegung",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung angegeben"
+      "note": "Offene Turnhalle, keine Anmeldung genannt"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-11-13T18:00",
-        "end": "2026-11-13T20:00"
-       },
        {
         "start": "2027-01-29T18:00",
         "end": "2027-01-29T20:00"
@@ -202,11 +175,11 @@
      }
     }
    ],
-   "inputHash": "cd53c2e84a8ff4df23386258235c2b9bac573d57e868ed1bb763f19f14ea3dde",
+   "inputHash": "8d4600ccb14fa11964ed2dfeff7c2b0e56b1a362772481be81a46f55694f119b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-11-11T09:09:51+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "partsHash": "8b8e42d23b5cf9d82f9bdc2ab3d7202bd704e69a782d29cf8856ea8c6fc1608b"
   },
   "seite:https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf": {
@@ -443,7 +416,7 @@
    "inputHash": "0145b1c0f06a3e71483a50ccef88189526c4b687610c24d27526a92fd696c1b3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "partsHash": "8b8e42d23b5cf9d82f9bdc2ab3d7202bd704e69a782d29cf8856ea8c6fc1608b"
   }

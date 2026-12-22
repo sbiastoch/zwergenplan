@@ -7,7 +7,7 @@
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
      "title": "Offene Tür für Groß und Klein",
-     "summary": "Offener Treff für Familien mit Kindern im FreiRaum der Markuskirche, montags am Vormittag. Einfach vorbeikommen, keine Anmeldung nötig.",
+     "summary": "Offener Treff für Familien mit Kindern jeden Alters im FreiRaum der Markuskirche. Einfach vorbeikommen, keine Anmeldung nötig.",
      "topics": [
       "elterntreff",
       "eltern-kind-gruppe"
@@ -15,7 +15,7 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8275184.html",
+     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8286333.html",
      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
      "category": "treffs-cafes",
      "availability": {
@@ -25,10 +25,6 @@
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-21T09:00",
-        "end": "2026-12-21T11:00"
-       },
        {
         "start": "2027-01-11T09:00",
         "end": "2027-01-11T11:00"
@@ -43,82 +39,17 @@
        }
       ]
      }
-    },
-    {
-     "providerId": "ev-st-markus-gibitzenhof",
-     "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Café für Alle (Familiencafé vor der Markuskirche)",
-     "summary": "Offenes Café für Familien auf dem Helmut-Herold-Platz vor der Markuskirche, dienstags am Nachmittag. Am 19.01. Bilderbuchkino, am 26.01. Theateraufführung des Kindergartens. Ohne Anmeldung; an Weihnachten und Neujahr ausgefallen.",
-     "topics": [
-      "elterncafe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
-     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=586",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "offener Treff, keine Anmeldung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-22T15:00",
-        "end": "2026-12-22T17:00"
-       },
-       {
-        "start": "2027-01-12T15:00",
-        "end": "2027-01-12T17:00"
-       },
-       {
-        "start": "2027-01-19T14:30",
-        "end": "2027-01-19T17:00"
-       },
-       {
-        "start": "2027-01-26T15:00",
-        "end": "2027-01-26T17:00"
-       },
-       {
-        "start": "2027-02-02T15:00",
-        "end": "2027-02-02T17:00"
-       },
-       {
-        "start": "2027-02-16T15:00",
-        "end": "2027-02-16T17:00"
-       },
-       {
-        "start": "2027-02-23T15:00",
-        "end": "2027-02-23T17:00"
-       },
-       {
-        "start": "2027-03-02T15:00",
-        "end": "2027-03-02T17:00"
-       },
-       {
-        "start": "2027-03-09T15:00",
-        "end": "2027-03-09T17:00"
-       },
-       {
-        "start": "2027-03-16T15:00",
-        "end": "2027-03-16T17:00"
-       }
-      ]
-     }
     }
    ],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-21": "e847e0687b0489cc6e966ee21b06c0521b43b1763f294948d90e5a5e178dcdd7",
     "2026-12-22": "205c0cc280210e3fe0d7c7d15302b3671e53cc449c215f5401fa937f319d3a0e",
     "2026-12-23": "6d77e2ea9d365f3379312acdf4c562538d8fbc1dff1a6391a133916fc7922cf8",
     "2026-12-24": "b326beecb4bf22308e898e83cf32354b814c56f6db1fa072e3c5d67e661e6bc8",
     "2026-12-25": "e36b1aa5eb55d28f32b78aae2abb017dd0828632acd6e023fb0a39bc83764200",
     "2026-12-26": "859393f4800d10347cd4351a7ae0b61f832894dbe513aa859ff626e059e20a86",
     "2026-12-29": "660b13791e3a230e42a9bf358a388e96239c8162a5545f02d801c4462e2ef75b",
-    "2027-01-01": "20314120b903fed3a657377d3e61ea686fa4a7834524f3035c4b0eb9c44ba16b",
+    "2027-01-01": "3efab34e243fc54049c02c7efe455a8df8f6ecf3589d3003cb7bc7362094781a",
     "2027-01-03": "a2745a750efc73ffc554e1a2c1a0eae7b0ffae32f15cd088f25dc76d516f43f1",
     "2027-01-05": "aae80790fc7497333227689dcc1d8a78bf68ba6f3bcf63920d65ea23f80b5f21",
     "2027-01-07": "d29aca74bc2e5561dd0fb827655146944f7be081cb766f5c6841a417e975826d",
@@ -128,8 +59,8 @@
     "2027-01-12": "b2be72896939205c00dd4ec3a74f2d5926f971e80e131c07a10cb807ee5ef95a",
     "2027-01-13": "bf0d99645508e51a50683d528efb1ee44a892e8a16034a9e78dfd71febb1774f",
     "2027-01-14": "67fa99b195e0fccc67f6bc325fee1870abe2e2d2269d2b42341fca7547b2a399",
-    "2027-01-15": "68e0f64d6933bd5c83f8c27784fb6248297d8385762ca3111a50b17077769021",
-    "2027-01-18": "309b4597e18c59b1cc91819e3dcef0c9f6bda3a827a793916319b9178d8b0986",
+    "2027-01-15": "1663658406b72a0d2109b46fbe1299bece8d612973bd0a6532a4094e36276cdd",
+    "2027-01-18": "f5e583e4510a499e12efef10c7cede19dd8e54a808cdb9a4f25d536c92405e8f",
     "2027-01-19": "52f6d5a1520ec28b1d6b8f4c21ae9c04d152a6ce1032f198b094a21f7f924fe8",
     "2027-01-20": "bc82a5a7dd35bb25461a853c0f38da929c058f33c13aec962c81e3bd7704397f",
     "2027-01-21": "22694da4dc1e4ecff0ecc845f7807cdf39c77ac10d8ed33cf765cf329e8d7747",
@@ -164,13 +95,17 @@
     "2027-03-02": "e699895a1b83d885ea5c3cb3e4c40fdf7495d700583c3ff2bb0fa8a3a5c34cff",
     "2027-03-03": "13d9b5e43f048d9f2f325a02f0521fe1edbfecee0530c3d4941a170c12dc1e81",
     "2027-03-04": "1c7951968784d5c57979a1c5942f0979833df73f3b8b7500f63779d351401b3b",
+    "2027-03-05": "105c429f7838a050e2ed7b1dedb53e51296f70d6877bb61c6f9360bb9804c4ab",
     "2027-03-09": "1f2bf28cd4fdd47486287bca4b84a9b3d70bea4b210dab2b4fc88b802a9d51cc",
     "2027-03-10": "23a942e1735f69ba120b729f1ef56a1cba6591cc11db6d607eb8a462c539c3c0",
     "2027-03-11": "be15185323d54b14805e149a28332e65e77207c527dca452532010ac8952ae50",
+    "2027-03-12": "978bfe3edb22a33658d3f72080f0dceebd65fcfe5e2b93e1aa72a6f798a50a17",
     "2027-03-16": "c2e89cf09ae6c81026cdc8fd468ea99cb4487e38cb37bb4d853cbb5bdbd69b82",
     "2027-03-17": "ac742b69bedbbb63dbf9dbe29bcc4ba0feaa7818f437fad11118278a99073260",
     "2027-03-18": "25e837e98e69750a2382b872b53b9539b548c6680886add0316f2da3dabf2bcb",
+    "2027-03-19": "ddc018375991e2ab0500c84f8022ac75d124e58c15a5b7001c23f9a3e8b5bb8d",
     "2027-03-21": "457f2c163962454041de1af9d5bed7edf828e4556cdce1d1df548548d0c84a1f",
+    "2027-03-26": "054e2ff4f0ea748cd2373e0f54db7605f489e93d9355792c4a9987da78e165df",
     "2027-04-02": "18bd88b83e8f10278b015e81fc827ce33306dfd14e9addde6b8f64f4d3a417cb",
     "2027-04-06": "e02b478de3b58940b1db361334369be8ba5f470866f24ff4f835344c5d9721ba",
     "2027-04-08": "e7bddeaf0bfbd254949efdac7ced73dcdd131a3a457cba5a9f29519ad4f9faf0",
@@ -257,8 +192,8 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-12-19T07:56:58+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familiencafe/": {
@@ -298,7 +233,7 @@
    "inputHash": "0537baeec791643b0e752252af3dc906c405f69f2e0f7ed44f6f39f341555362",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -307,7 +242,7 @@
    "inputHash": "e73ac015bcc04c6d92b3e110f31cccbd97b1aa742c7fa957ca8b64e35f79ec35",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -316,8 +251,8 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Offene Tür für Groß und Klein – Spielzeit & Café",
-     "summary": "Offener Vormittagstreff der Gemeinde St. Markus: Spielzeit mit dem Kleinkind, dazu Kaffee und Gesellschaft. Einfach vorbeikommen, Anmeldung entfällt.",
+     "title": "Offene Tür für Groß und Klein (Markuskirche)",
+     "summary": "Offener Vormittagstreff zum Spielen mit dem Kleinkind, bei Kaffee und Gesellschaft. Einfach vorbeikommen, eine Anmeldung ist nicht nötig.",
      "topics": [
       "elterntreff",
       "elterncafe"
@@ -325,20 +260,16 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8275184",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8275184",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8286333",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8286333",
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "offener Treff, keine Plätze"
+      "note": "Offener Treff, einfach vorbeikommen"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-21T09:00",
-        "end": "2026-12-21T11:00"
-       },
        {
         "start": "2027-01-11T09:00",
         "end": "2027-01-11T11:00"
@@ -358,15 +289,14 @@
    ],
    "inputHash": "f9ea0e425d4417eab8d3936b51459581f40e8f4e8112f3228d94159ca084b7a8",
    "dated": {
-    "2026-12-21": "fa003109b7b54b560677f98d262c353578b431e37157855f3e785799d1ce7187",
-    "2027-01-11": "e2e5865f770ceb5957e96f50947d2ea34b621b7b71da62b4004821a5c1354294",
-    "2027-01-18": "e494075b4ac0ecf5c0d3f1a0d99d3f0855e921ef7c2b856671ecac108f469292",
-    "2027-01-25": "e25b6dbe5cbe9e6247b6b0db0c255b1fd8bcc61c2508f6ecfaa522a8d0a8502c"
+    "2027-01-11": "5175da7c20b4a10136b17a9cc27351fa95bb26513918067b11ca53a105c665ae",
+    "2027-01-18": "61337deb95f53363f5ffe13cd0508be5a435f7b66912ee60eacfc3380a795957",
+    "2027-01-25": "dadcc6bcb94734b39686541d1468997888a5ca20d034b292d42d43607e643802"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "sources": [
     "evtermine"
    ],

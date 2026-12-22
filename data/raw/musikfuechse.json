@@ -678,7 +678,7 @@
    "inputHash": "9c3f3a0f7773720f86cbb5adf1c4baba5cb399cb6fc10c802ea644d63fef26be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "partsHash": "934c3dd4db5beb92773e1e4b19222db4464586cc4e901262f24f1cbc915a47e3"
   },
@@ -687,8 +687,70 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse",
-     "title": "Musikzwerge I – Mo 15:30, Kraftshof (Feb.–Apr. 2027)",
-     "summary": "Musizieren mit Klanghölzern, Rasseln und Trommeln sowie Singen für Kleinkinder mit einer Bezugsperson. 8 Termine à 45 Minuten.",
+     "title": "Musikzwerge I, Mo 15:30, Kraftshof – Start Nov. 2026",
+     "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 3 Jahren: Singen, Bewegungs- und Instrumentalspiele gemeinsam mit einer Begleitperson, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "120 €",
+     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Kurs als AUSGEBUCHT markiert"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-23T15:30",
+        "end": "2026-11-23T16:15"
+       },
+       {
+        "start": "2026-11-30T15:30",
+        "end": "2026-11-30T16:15"
+       },
+       {
+        "start": "2026-12-07T15:30",
+        "end": "2026-12-07T16:15"
+       },
+       {
+        "start": "2026-12-14T15:30",
+        "end": "2026-12-14T16:15"
+       },
+       {
+        "start": "2026-12-21T15:30",
+        "end": "2026-12-21T16:15"
+       },
+       {
+        "start": "2027-01-11T15:30",
+        "end": "2027-01-11T16:15"
+       },
+       {
+        "start": "2027-01-18T15:30",
+        "end": "2027-01-18T16:15"
+       },
+       {
+        "start": "2027-01-25T15:30",
+        "end": "2027-01-25T16:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "musikfuechse",
+     "venueId": "musikfuechse",
+     "title": "Musikzwerge I, Mo 15:30, Kraftshof – Start Feb. 2027",
+     "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 3 Jahren: Singen, Bewegungs- und Instrumentalspiele gemeinsam mit einer Begleitperson, 45 Minuten pro Termin. Acht Termine ab 15. Februar 2027.",
      "topics": [
       "musik",
       "singen"
@@ -706,7 +768,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
+      "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“"
      },
      "schedule": {
       "kind": "dates",
@@ -749,194 +811,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I – Di 15:30, Poppenreuth (Feb.–Apr. 2027)",
-     "summary": "Singen, Musizieren mit einfachen Instrumenten und Nachahmungsspiele für Kleinkinder mit einer Begleitperson. 8 Termine à 45 Minuten.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "120 €",
-     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
-     "age": {
-      "minMonths": 18,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-16T15:30",
-        "end": "2027-02-16T16:15"
-       },
-       {
-        "start": "2027-02-23T15:30",
-        "end": "2027-02-23T16:15"
-       },
-       {
-        "start": "2027-03-02T15:30",
-        "end": "2027-03-02T16:15"
-       },
-       {
-        "start": "2027-03-09T15:30",
-        "end": "2027-03-09T16:15"
-       },
-       {
-        "start": "2027-03-16T15:30",
-        "end": "2027-03-16T16:15"
-       },
-       {
-        "start": "2027-04-06T15:30",
-        "end": "2027-04-06T16:15"
-       },
-       {
-        "start": "2027-04-13T15:30",
-        "end": "2027-04-13T16:15"
-       },
-       {
-        "start": "2027-04-20T15:30",
-        "end": "2027-04-20T16:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "musikfuechse",
-     "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II – Di 16:30, Poppenreuth (Feb.–Apr. 2027)",
-     "summary": "Musikkurs für Kleinkinder ab ca. 18 Monaten, auch für Geschwisterkinder bis ca. 4,5 Jahre, gemeinsam mit einer Begleitperson. 8 Termine à 45 Minuten.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "120 €",
-     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
-     "age": {
-      "minMonths": 18,
-      "maxMonths": 54
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-16T16:30",
-        "end": "2027-02-16T17:15"
-       },
-       {
-        "start": "2027-02-23T16:30",
-        "end": "2027-02-23T17:15"
-       },
-       {
-        "start": "2027-03-02T16:30",
-        "end": "2027-03-02T17:15"
-       },
-       {
-        "start": "2027-03-09T16:30",
-        "end": "2027-03-09T17:15"
-       },
-       {
-        "start": "2027-03-16T16:30",
-        "end": "2027-03-16T17:15"
-       },
-       {
-        "start": "2027-04-06T16:30",
-        "end": "2027-04-06T17:15"
-       },
-       {
-        "start": "2027-04-13T16:30",
-        "end": "2027-04-13T17:15"
-       },
-       {
-        "start": "2027-04-20T16:30",
-        "end": "2027-04-20T17:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "musikfuechse",
-     "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I – Do 15:30, Poppenreuth (Feb.–Apr. 2027)",
-     "summary": "Singen, Musizieren mit einfachen Instrumenten und Nachahmungsspiele für Kleinkinder mit einer Begleitperson, bis ca. 4,5 Jahre. 8 Termine à 45 Minuten.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "120 €",
-     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
-     "age": {
-      "minMonths": 18,
-      "maxMonths": 54
-     },
-     "availability": {
-      "status": "frei",
-      "note": "Nicht als ausgebucht markiert; Anmeldung über „Kurs buchen“, keine Platzzahl angegeben"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-18T15:30",
-        "end": "2027-02-18T16:15"
-       },
-       {
-        "start": "2027-02-25T15:30",
-        "end": "2027-02-25T16:15"
-       },
-       {
-        "start": "2027-03-04T15:30",
-        "end": "2027-03-04T16:15"
-       },
-       {
-        "start": "2027-03-11T15:30",
-        "end": "2027-03-11T16:15"
-       },
-       {
-        "start": "2027-03-18T15:30",
-        "end": "2027-03-18T16:15"
-       },
-       {
-        "start": "2027-04-08T15:30",
-        "end": "2027-04-08T16:15"
-       },
-       {
-        "start": "2027-04-15T15:30",
-        "end": "2027-04-15T16:15"
-       },
-       {
-        "start": "2027-04-22T15:30",
-        "end": "2027-04-22T16:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "musikfuechse",
-     "venueId": "musikfuechse",
-     "title": "Musikzwerge I – Mo 15:30, Kraftshof (Nov. 2026–Jan. 2027)",
-     "summary": "Musizieren und Singen mit Kleinkindern und einer Bezugsperson. Der Kurs ist bereits ausgebucht; die Termine ab Dezember 2026 sind hier aufgeführt. 8 Termine à 45 Minuten.",
+     "title": "Musikfüchse I, Di 15:30, Poppenreuth – Start Nov. 2026",
+     "summary": "Musikgarten für Kleinkinder ab ca. 18 Monaten mit Singen, Echospielen und einfachen Instrumenten, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
      "topics": [
       "musik",
       "singen"
@@ -954,69 +830,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-23T15:30",
-        "end": "2026-11-23T16:15"
-       },
-       {
-        "start": "2026-11-30T15:30",
-        "end": "2026-11-30T16:15"
-       },
-       {
-        "start": "2026-12-07T15:30",
-        "end": "2026-12-07T16:15"
-       },
-       {
-        "start": "2026-12-14T15:30",
-        "end": "2026-12-14T16:15"
-       },
-       {
-        "start": "2026-12-21T15:30",
-        "end": "2026-12-21T16:15"
-       },
-       {
-        "start": "2027-01-11T15:30",
-        "end": "2027-01-11T16:15"
-       },
-       {
-        "start": "2027-01-18T15:30",
-        "end": "2027-01-18T16:15"
-       },
-       {
-        "start": "2027-01-25T15:30",
-        "end": "2027-01-25T16:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "musikfuechse",
-     "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I – Di 15:30, Poppenreuth (Nov. 2026–Jan. 2027)",
-     "summary": "Singen und Musizieren mit einfachen Instrumenten für Kleinkinder mit einer Begleitperson. Der Kurs ist bereits ausgebucht; die Termine ab Dezember 2026 sind hier aufgeführt. 8 Termine à 45 Minuten.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "120 €",
-     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
-     "category": "musik",
-     "age": {
-      "minMonths": 18,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Kurs ausgebucht"
+      "note": "Kurs als AUSGEBUCHT markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -1059,8 +873,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II – Di 16:30, Poppenreuth (Nov. 2026–Jan. 2027)",
-     "summary": "Musikkurs für Kleinkinder ab ca. 18 Monaten, auch für Geschwister bis ca. 4,5 Jahre, mit einer Begleitperson. Der Kurs ist bereits ausgebucht. 8 Termine à 45 Minuten.",
+     "title": "Musikfüchse I & II, Di 16:30, Poppenreuth – Start Nov. 2026",
+     "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
      "topics": [
       "musik",
       "singen"
@@ -1078,7 +892,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht"
+      "note": "Kurs als AUSGEBUCHT markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -1121,8 +935,8 @@
     {
      "providerId": "musikfuechse",
      "venueId": "musikfuechse-poppenreuth",
-     "title": "Musikfüchse I & II – Do 16:30, Poppenreuth (Nov. 2026–Feb. 2027)",
-     "summary": "Musikkurs für Kleinkinder ab ca. 18 Monaten, auch für Geschwister bis ca. 4,5 Jahre, mit einer Begleitperson. Der Kurs ist bereits ausgebucht. 8 Termine à 45 Minuten.",
+     "title": "Musikfüchse I & II, Do 16:30, Poppenreuth – Start Nov. 2026",
+     "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Der Kurs ist ausgebucht.",
      "topics": [
       "musik",
       "singen"
@@ -1140,7 +954,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Kurs ausgebucht"
+      "note": "Kurs als AUSGEBUCHT markiert"
      },
      "schedule": {
       "kind": "dates",
@@ -1179,13 +993,199 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "musikfuechse",
+     "venueId": "musikfuechse-poppenreuth",
+     "title": "Musikfüchse I, Di 15:30, Poppenreuth – Start Feb. 2027",
+     "summary": "Musikgarten für Kleinkinder ab ca. 18 Monaten mit Singen, Echospielen und einfachen Instrumenten, 45 Minuten pro Termin. Acht Termine ab 16. Februar 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "120 €",
+     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T15:30",
+        "end": "2027-02-16T16:15"
+       },
+       {
+        "start": "2027-02-23T15:30",
+        "end": "2027-02-23T16:15"
+       },
+       {
+        "start": "2027-03-02T15:30",
+        "end": "2027-03-02T16:15"
+       },
+       {
+        "start": "2027-03-09T15:30",
+        "end": "2027-03-09T16:15"
+       },
+       {
+        "start": "2027-03-16T15:30",
+        "end": "2027-03-16T16:15"
+       },
+       {
+        "start": "2027-04-06T15:30",
+        "end": "2027-04-06T16:15"
+       },
+       {
+        "start": "2027-04-13T15:30",
+        "end": "2027-04-13T16:15"
+       },
+       {
+        "start": "2027-04-20T15:30",
+        "end": "2027-04-20T16:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "musikfuechse",
+     "venueId": "musikfuechse-poppenreuth",
+     "title": "Musikfüchse I & II, Di 16:30, Poppenreuth – Start Feb. 2027",
+     "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Acht Termine ab 16. Februar 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "120 €",
+     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 54
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T16:30",
+        "end": "2027-02-16T17:15"
+       },
+       {
+        "start": "2027-02-23T16:30",
+        "end": "2027-02-23T17:15"
+       },
+       {
+        "start": "2027-03-02T16:30",
+        "end": "2027-03-02T17:15"
+       },
+       {
+        "start": "2027-03-09T16:30",
+        "end": "2027-03-09T17:15"
+       },
+       {
+        "start": "2027-03-16T16:30",
+        "end": "2027-03-16T17:15"
+       },
+       {
+        "start": "2027-04-06T16:30",
+        "end": "2027-04-06T17:15"
+       },
+       {
+        "start": "2027-04-13T16:30",
+        "end": "2027-04-13T17:15"
+       },
+       {
+        "start": "2027-04-20T16:30",
+        "end": "2027-04-20T17:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "musikfuechse",
+     "venueId": "musikfuechse-poppenreuth",
+     "title": "Musikfüchse I & II, Do 15:30, Poppenreuth – Start Feb. 2027",
+     "summary": "Musikgarten für Kinder von ca. 18 Monaten bis 4,5 Jahren, auch für Geschwister geeignet: Singen, Nachahmungsspiele und Musizieren mit einfachen Instrumenten, 45 Minuten pro Termin. Acht Termine ab 18. Februar 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "120 €",
+     "url": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "sourceUrl": "https://musikfuechse.com/musikfuechse-fuer-kleinkinder/",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 54
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Keine Ausgebucht-Markierung; Platzzahl nicht angegeben, Anmeldung über „Kurs buchen“"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-18T15:30",
+        "end": "2027-02-18T16:15"
+       },
+       {
+        "start": "2027-02-25T15:30",
+        "end": "2027-02-25T16:15"
+       },
+       {
+        "start": "2027-03-04T15:30",
+        "end": "2027-03-04T16:15"
+       },
+       {
+        "start": "2027-03-11T15:30",
+        "end": "2027-03-11T16:15"
+       },
+       {
+        "start": "2027-03-18T15:30",
+        "end": "2027-03-18T16:15"
+       },
+       {
+        "start": "2027-04-08T15:30",
+        "end": "2027-04-08T16:15"
+       },
+       {
+        "start": "2027-04-15T15:30",
+        "end": "2027-04-15T16:15"
+       },
+       {
+        "start": "2027-04-22T15:30",
+        "end": "2027-04-22T16:15"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "d629c8486ce5bff62cdf2c9668fd3f39659ada0f1355894446a3910ac2af8bab",
+   "inputHash": "4fbd83eea61d7d9ae144ffb4b7c86cbdbe35ce4d84424370e2466aa5a2942625",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "partsHash": "a421d1863f17b57b26765135d9398706a483182ee29173eaf1b1c4cfbae5c5a5"
   },
   "seite:https://musikfuechse.com/workshops/": {
@@ -1193,7 +1193,7 @@
    "inputHash": "4c498328f03f4de5035acf3ef6791d26e003cb7003609ef262ac4b2749deb878",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "73ff7c6dd89368375a1bb91128658250c43613d8d77b62b2ab845b8798eb97d6"
   }

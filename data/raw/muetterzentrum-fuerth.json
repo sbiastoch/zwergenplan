@@ -2,74 +2,12 @@
  "version": 2,
  "units": {
   "seite:https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html": {
-   "events": [
-    {
-     "providerId": "muetterzentrum-fuerth",
-     "venueId": "muetterzentrum-fuerth",
-     "title": "Beikost-Einführung für Babys ab ca. 4 Monaten (montags)",
-     "summary": "Kurs für Mütter und Väter mit Babys ab ca. 4 Monaten zum Start der Beikost: welche Lebensmittel passen, was zu beachten ist, dazu praktische Breizubereitung. Das Baby darf mitgebracht werden. Anmeldung ist verpflichtend.",
-     "topics": [
-      "beikost"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "15 € je Termin; für Mitglieder ermäßigt",
-     "url": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html",
-     "sourceUrl": "https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 4,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung verpflichtend: Mütterzentrum, Telefon 0911/77 27 99"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-03-16T13:00",
-        "end": "2026-03-16T15:30"
-       },
-       {
-        "start": "2026-04-13T13:00",
-        "end": "2026-04-13T15:30"
-       },
-       {
-        "start": "2026-05-18T13:00",
-        "end": "2026-05-18T15:30"
-       },
-       {
-        "start": "2026-06-29T13:00",
-        "end": "2026-06-29T15:30"
-       },
-       {
-        "start": "2026-07-20T13:00",
-        "end": "2026-07-20T15:30"
-       },
-       {
-        "start": "2026-08-31T13:00",
-        "end": "2026-08-31T15:30"
-       },
-       {
-        "start": "2026-10-12T13:00",
-        "end": "2026-10-12T15:30"
-       },
-       {
-        "start": "2026-12-14T13:00",
-        "end": "2026-12-14T15:30"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "c00c5a37b4c039f337bf87e54450823daa5348d419a72c7b740bb85ed86e594f",
+   "events": [],
+   "inputHash": "f2a791eeae9b09dc46a2cadead524e0e6e5d7f88f1243b1552522b492c37cb4b",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "partsHash": "4931ecef9e2fb9aa7c07b2fdafd616783679a6259b5aeae4fc2db97c260300b2"
   },
@@ -78,8 +16,8 @@
     {
      "providerId": "muetterzentrum-fuerth",
      "venueId": "muetterzentrum-fuerth",
-     "title": "Offenes Familiencafé (Mo–Fr 9–13:30 Uhr)",
-     "summary": "Offener Treff im Café des Mütterzentrums mit Kaffee, Frühstück und Austausch, ohne Verzehrzwang. Einstieg jederzeit, keine Anmeldung nötig. Ab 13:30 Uhr bis 16 Uhr ohne Betreuung geöffnet. Angaben zum Mindestalter fehlen.",
+     "title": "Offenes Familiencafé (Mütterzentrum Fürth)",
+     "summary": "Offenes Café des Hauses zum Frühstücken und Austauschen, ohne Verzehrzwang. Einfach vorbeikommen. Café-Betreuung bis 13:30 Uhr, danach ohne Betreuung bis 16 Uhr.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -87,34 +25,64 @@
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
+     "price": "Kein Verzehrzwang",
      "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
      "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
      "category": "treffs-cafes",
      "availability": {
       "status": "ohne-anmeldung",
-      "note": "Einfach vorbeikommen, keine Anmeldung"
+      "note": "Ohne Anmeldung, einfach vorbeikommen"
      },
      "schedule": {
       "kind": "weekly",
       "weekdays": [
-       "MO",
        "TU",
        "WE",
-       "TH",
        "FR"
       ],
       "start": "09:00",
       "end": "13:30",
-      "from": "2026-12-01",
+      "from": "2026-12-22",
+      "skipHolidays": true
+     }
+    },
+    {
+     "providerId": "muetterzentrum-fuerth",
+     "venueId": "muetterzentrum-fuerth",
+     "title": "Offene Krabbelgruppe (Mütterzentrum Fürth)",
+     "summary": "Offene Spielgruppe für Kinder mit Eltern oder Großeltern, mit Ausflügen, gemeinsamen Spielen und Bastelaktionen. Ohne Anmeldung. Die Seite nennt Geburtsjahr 2022, daher das passende Alter vorab erfragen.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "4 € Unkostenbeitrag, Mitglieder kostenfrei",
+     "url": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
+     "sourceUrl": "https://www.muetterzentrum-fuerth.de/kurse-kopie.html",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Keine Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "17:00",
+      "from": "2026-12-23",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "0337c6e5d20e12a1c94e42b7883cf23c377fd7eb15a494a820bfeeb2074eec39",
+   "inputHash": "392bd144f616a4f77c7b4f8973e3931a71b3d269098e174707d8c42d86aebfe8",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-21T08:52:02+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
+   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "changedAt": "2026-12-22T08:58:50+01:00",
    "partsHash": "4931ecef9e2fb9aa7c07b2fdafd616783679a6259b5aeae4fc2db97c260300b2"
   }
  }
