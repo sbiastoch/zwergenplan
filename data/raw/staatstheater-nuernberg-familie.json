@@ -72,7 +72,7 @@
    "changedAt": "2026-10-28T08:14:30+01:00",
    "failingSince": "2026-12-18T08:09:44+01:00",
    "pending": {
-    "inputHash": "a269817c380a417dbe4fed5bc28639f4c710241847b64930408aacd3bf714ec0",
+    "inputHash": "d0a32dabb409f92da1add427b403e7c28eaf9a8f15bd49ecc61adf6c8624f9c4",
     "model": "haiku",
     "events": []
    },
@@ -93,10 +93,10 @@
   },
   "seite:https://staatstheater-nuernberg.de/spielplan-26-27/kinder-im-gluck-opa-otti-eierkuchen/14-04-2027/0930": {
    "events": [],
-   "inputHash": "c5740af71b8818af98a2fc8c590cc8aa4966f59c3762400654cfad9290036018",
+   "inputHash": "0a55c85af381ace661e72b678d2c8e15b06f8c3de187bb5ab6eb0363a7fbb4a3",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "checkedAt": "2026-12-23T08:51:15+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "0f480c78bfd0dba598297cfacf6fb3e4c58ad7d92531c1e477facc8971bdc162"
   },
@@ -105,7 +105,7 @@
    "inputHash": "93a046dd1890bf7ca280c6a5f6ad2b08fe803b78091f232d076d4c09f80280ac",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "checkedAt": "2026-12-23T08:51:15+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "sources": [
     "stadt-vk"

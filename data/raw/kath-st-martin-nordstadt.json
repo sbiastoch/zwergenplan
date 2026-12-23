@@ -6,7 +6,7 @@
    "inputHash": "b0b7f14e1ec6db68f8cdd4ff66c72ec549274ca02b567c6a160af3a187f535a2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "checkedAt": "2026-12-23T08:51:15+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-14T17:20:02+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
@@ -16,12 +16,12 @@
     {
      "providerId": "kath-st-martin-nordstadt",
      "venueId": "kath-st-martin-nordstadt",
-     "title": "Kleinkindergottesdienst St. Martin (0–8 Jahre)",
-     "summary": "Kurzer Gottesdienst für die Kleinsten mit ihren Familien im Pfarrzentrum St. Martin. Keine Anmeldung nötig; auf der Terminseite steht bislang nur der Termin am 10. Januar 2027.",
+     "title": "Kleinkindergottesdienst (Kinder 0–8 Jahre)",
+     "summary": "Gottesdienst in kindgerechter Form für Kleinkinder bis 8 Jahre im Pfarrzentrum St. Martin. Nächster genannter Termin: Sonntag, 10. Januar 2027, 10:30–11:00 Uhr. Eine Anmeldung wird nicht genannt; Rückfragen beim Pfarrbüro.",
      "topics": [
       "krabbelgottesdienst"
      ],
-     "format": "einmalig",
+     "format": "regelmaessig",
      "registration": "ohne-anmeldung",
      "cost": "kostenlos",
      "url": "https://st-martin-nuernberg.de/aktuelles/termine",
@@ -32,8 +32,8 @@
       "maxMonths": 96
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung angegeben; Rückfragen an das Pfarrbüro, Tel. 0911 9909 8871"
+      "status": "unbekannt",
+      "note": "Keine Anmeldung genannt; Rückfragen an das Pfarrbüro, Tel. 0911 9909 8871"
      },
      "schedule": {
       "kind": "dates",
@@ -46,11 +46,11 @@
      }
     }
    ],
-   "inputHash": "ac121c47918521d74aff66490d5a201a277aca7a093b5512813c2555add820d3",
+   "inputHash": "a1330ba89963fc9427cfc1f6248cb9411a634024475f22c17550f520984d7afc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
-   "changedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "changedAt": "2026-12-23T08:51:15+01:00",
    "partsHash": "626cdf4007a3c4e8fe4aae351b146175841c8cce06c0836cccbcfa6b528685e9"
   }
  }

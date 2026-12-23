@@ -2,21 +2,60 @@
  "version": 2,
  "units": {
   "seite:https://www.sv-johannis07.de/eltern-kind-turnen": {
-   "events": [],
-   "inputHash": "118b3fa9a117bb105c27f1b38cb8629d5176d6215e9c4171238e2fda0698b4c0",
+   "events": [
+    {
+     "providerId": "sv-johannis-07",
+     "venueId": "sv-johannis-07",
+     "title": "Eltern-Kind-Turnen 2–3 Jahre, montags 16:00",
+     "summary": "Spielturnen mit Bewegungslandschaft, Springen und Balancieren, dazu Begrüßungs- und Abschiedslied. Nur online im Kursshop buchbar, Buchung ab 03.01.2027 um 18:00 Uhr, keine Warteliste.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "96,00 € (10 Einheiten à 9,00 € plus 3,00 € Versicherung Kind und 3,00 € Versicherung Elternteil)",
+     "url": "https://www.sv-johannis07.de/eltern-kind-turnen",
+     "sourceUrl": "https://www.sv-johannis07.de/eltern-kind-turnen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Nur Online-Buchung im Kursshop ab 03.01.2027, 18:00 Uhr. Die Seite nennt 3 freie Plätze, die Anzeige ist aber nicht prüfbar. Anmeldung per Mail oder Telefon nicht möglich."
+     },
+     "registrationWindow": {
+      "opens": "2027-01-03T18:00"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-11",
+      "count": 10,
+      "skipHolidays": true
+     }
+    }
+   ],
+   "inputHash": "7d01de16c6eaebbbf809b3bc26c19b93ab690a2fc4ba3842b792d9b0bbc4d89a",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
-   "changedAt": "2026-12-10T16:50:55+01:00",
-   "emptySince": "2026-12-10T16:50:55+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "changedAt": "2026-12-23T08:51:15+01:00",
    "partsHash": "e7e87374b993bfadda5a96e476a21c603f1349fa0b1dfdb94ac6ca8888fe38e7"
   },
   "seite:https://shop.sv-johannis07.de/de/courses/": {
    "events": [],
-   "inputHash": "a926cdf432c69dc116508f2bcce5d61ca27a545d4bf2e8e5f86e81363691a806",
+   "inputHash": "99dd5edf4675e07ae5ad90e9e133ba88fd92eb1fc8895ac9e92fb936eac0e71c",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "checkedAt": "2026-12-23T08:51:15+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "e7e87374b993bfadda5a96e476a21c603f1349fa0b1dfdb94ac6ca8888fe38e7"
   }
