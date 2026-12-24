@@ -39,13 +39,11 @@
     }
    ],
    "inputHash": "c699e5e4090d59e2d3e979ccb582d46f048a0737eeabe0eed156587d19b7cde7",
-   "dated": {
-    "2026-12-23": "9a07a0ab7fe5ed0e31bf7effd6d784560c5ef859d18679a35831296149e4a944"
-   },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-17T08:48:05+01:00",
+   "emptySince": "2026-12-24T08:54:44+01:00",
    "sources": [
     "evtermine"
    ],

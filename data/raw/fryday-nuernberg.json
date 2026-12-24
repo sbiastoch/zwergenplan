@@ -5,11 +5,9 @@
    "events": [],
    "inputHash": "f4617b16076a63773a1eb65d4c8ac96105c44d9adf0e669c7f12447a7502bb42",
    "model": "ohne-eingabe",
-   "status": "fehler",
-   "reason": "frankenkids: HTTP 403 für https://www.frankenkids.de/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2028-01-01+23%3A59&per_page=50&tags=nuernberg&page=1",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-23T08:51:15+01:00",
    "sources": [],
    "partsHash": "fc450be9ef03dda1156b95dad4b10bfe94f9947d9d9eb1a5c2486d4641f01c80"
   }

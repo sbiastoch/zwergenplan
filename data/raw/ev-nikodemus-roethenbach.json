@@ -6,8 +6,8 @@
     {
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
-     "title": "Krabbelgruppe bis 3 Jahre (Vormittag)",
-     "summary": "Vormittagstreffen für Eltern mit Kleinkindern bis 3 Jahre zum Austausch und für gemeinsame Aktionen. Kontakt und Anmeldung über Diakonin Marion Hanek.",
+     "title": "Krabbelgruppe bis 3 Jahre (Nikodemuskirche)",
+     "summary": "Vormittagstreffen für Eltern mit Kleinkindern bis 3 Jahre zum Austausch und für gemeinsame Aktionen. Interesse und Anmeldung bei Diakonin Marion Hanek; im Kalender steht ein Termin am 13.01.2027.",
      "topics": [
       "krabbelgruppe",
       "eltern-kind-gruppe"
@@ -15,8 +15,8 @@
      "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8107487",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8107487",
+     "url": "https://www.evangelische-termine.de/detail-bt?ID=8107488",
+     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8107488",
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 0,
@@ -24,15 +24,11 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung bzw. Anfrage bei Diakonin Marion Hanek"
+      "note": "Anfrage bei Diakonin Marion Hanek (Kontakt über Gemeinde Nikodemuskirche)"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
-       {
-        "start": "2026-12-23T09:00",
-        "end": "2026-12-23T10:30"
-       },
        {
         "start": "2027-01-13T09:00",
         "end": "2027-01-13T10:30"
@@ -45,7 +41,7 @@
      "providerId": "ev-nikodemus-roethenbach",
      "venueId": "ev-nikodemus-roethenbach",
      "title": "Café Niko – Das Familiencafé",
-     "summary": "Offenes Familiencafé mit Kaffee und Kuchen, bei dem Jung und Alt ins Gespräch kommen. Für die Kinder liegen Spielsachen bereit.",
+     "summary": "Offenes Familiencafé mit Kaffee und Kuchen zum Austausch für Eltern, Großeltern und Kinder; für die Kleinen stehen Spielsachen bereit. Ohne Anmeldung, einfach vorbeikommen.",
      "topics": [
       "elterncafe",
       "elterntreff"
@@ -57,8 +53,7 @@
      "sourceUrl": "https://www.pfar-rer.de",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung in der Quelle genannt; Termine freitags 14:30–16:30"
+      "status": "ohne-anmeldung"
      },
      "schedule": {
       "kind": "dates",
@@ -82,16 +77,15 @@
    ],
    "inputHash": "ff24f096f9a19b357ee4a1b36e0e85d8bf60cb0515ad70f8c8a46c37e7b5ab31",
    "dated": {
-    "2026-12-23": "6520051b495f3234b7e9f151aa4504641f82543775972220a2d8cebb360a9023",
-    "2027-01-13": "c86975b91a5888685c3123f00ea10493b3f0652b09bdb01a9510a1644a1d8512",
+    "2027-01-13": "c2c0c267c7a19ac207b3324e63fa69ab8d76100720c4bd100aefabe026b90666",
     "2027-01-22": "743e2af9b07f64c4f52852c6e7d39765b0c8e4da60fb97cd17c144c91f9a96f1",
     "2027-03-12": "9a0948d3a6057f516c1b1c1f63548fc5f0ef81d16ae6c9609fc03266281573bf",
     "2027-04-30": "c824f0ef07d936d45d4859716a89b3768c85430f2de46a7f9ba99b789d7e76b2"
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
-   "changedAt": "2026-12-17T08:48:05+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
+   "changedAt": "2026-12-24T08:54:44+01:00",
    "sources": [
     "evtermine"
    ],

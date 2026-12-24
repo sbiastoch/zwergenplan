@@ -182,7 +182,7 @@
    "inputHash": "340423238981ec6761cdb8963ce9b830b5e4ccd8a0f67822be7eedff7affa1d7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -440,7 +440,7 @@
    "inputHash": "0bd74d66f79fbe1a62c9f8b8500f7ac241b72bf3d5497468b9d260fdec2a7dac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -449,7 +449,7 @@
    "inputHash": "8d68f2e4abbf48ee0ea4acedf677bb229b4f93f2830a26a5b21f11482ee015a1",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -458,7 +458,7 @@
    "inputHash": "d9772f4c83b4da1f73fa770816b140e4b657498a039f356011950f270567a3c7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
@@ -468,7 +468,7 @@
    "inputHash": "a5bab81c86a8ede99d56cf9fb3de248cb442486ab7f518ba976e4f2aad8861fd",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1494,7 +1494,7 @@
    "inputHash": "7cae72c438fb3734ea66bf06701df59c3721260c58570e17aec2e5a485700bfc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "partsHash": "9db45cc5a1d2c9375b1f1575385c64979b5743bda545f07e340e1eaf70618558"
   },
@@ -1550,7 +1550,7 @@
    "inputHash": "8e193f047fcfb5d62b8ea266adcc8a166d4c2e4c729a358d52f590d6b755f2aa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1746,7 +1746,7 @@
    "inputHash": "c46416e97aac67e6dbe581e426f553f80bb743dbfcab5778bdfc3ce243a224ca",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1791,7 +1791,7 @@
    "inputHash": "29dbe7c11a9d8a4aa0cd6f9ddeb3efbd959e44a35844e0067c41f0d6da0c57a5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1800,7 +1800,7 @@
    "inputHash": "f9ab9a296928f5e3ef07765dd0bed3f72b4efd583c3263765e24441890bee6f5",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1809,7 +1809,7 @@
    "inputHash": "fa8cc42b5d681b1e6a86b0ac81d69d7847776722221a9683816f8bc953f61de7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1879,7 +1879,7 @@
    "inputHash": "c87f0532f82b7e8da35561dfa902908c84fc3777b7da03a2dec2635a81da8442",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-11T18:00:37+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1888,7 +1888,7 @@
    "inputHash": "fa6b4729072fa03883f43b834b9e52c7aa454e035043a25948dd665b99beea32",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
@@ -1896,9 +1896,13 @@
    "events": [],
    "inputHash": "551113c08b19e6567e2772d2aaaded2de9d98ea922fa04b78839dec8851dcf7a",
    "model": "haiku",
-   "status": "keine-termine",
+   "status": "fehler",
+   "reason": "https://studioherzschlag.de/angebot/eltern-kind-turnen/: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
    "checkedAt": "2026-12-23T08:51:15+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
+   "failingSince": "2026-12-24T08:54:44+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-24T08:54:44+01:00",
    "partsHash": "5f1c94e10615799396ad96aee98c62e3d42fc7fe6e55a3bd4bc6b5277fb11a4a"
   },
   "kandidaten": {
@@ -2132,11 +2136,9 @@
     "2027-07-03": "1a20680c2f1df8e329cbd61d872ed4be2f3116bc763affc61a0a524d4d65dea9"
    },
    "model": "haiku",
-   "status": "fehler",
-   "reason": "frankenkids: HTTP 403 für https://www.frankenkids.de/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2028-01-01+23%3A59&per_page=50&tags=nuernberg&page=1",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
-   "failingSince": "2026-12-23T08:51:15+01:00",
    "sources": [
     "frankenkids"
    ],

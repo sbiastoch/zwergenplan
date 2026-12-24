@@ -42,7 +42,7 @@
    "inputHash": "d8e367d9fd3cac8e20af5ebf1ec9477bd851cc037e2e42bd4f2d29a4a0fa8173",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
@@ -51,7 +51,7 @@
    "inputHash": "b4958825ced0e2ce8cf7afa5f63dd7845da93006f86974faeb64d7fc07c7a7cb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -123,7 +123,7 @@
    "inputHash": "5101e315b91de6554ef028c4b9ad4c0b859070a7dd3bcb9edcf64324d212022f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
   },
@@ -132,7 +132,7 @@
    "inputHash": "e7cd839597416244438af391cacda19db3625fc01b6c088f83034acb281bd1b7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
    "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
@@ -152,11 +152,9 @@
     "2027-03-19": "828fa7faa73032a8aa582f6a4de87db674967245eb8ca7f7b36f6e517069ba70"
    },
    "model": "haiku",
-   "status": "fehler",
-   "reason": "frankenkids: HTTP 403 für https://www.frankenkids.de/wp-json/tribe/events/v1/events?start_date=2026-12-01&end_date=2028-01-01+23%3A59&per_page=50&tags=nuernberg&page=1",
-   "checkedAt": "2026-12-22T08:58:50+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-12-20T08:04:57+01:00",
-   "failingSince": "2026-12-23T08:51:15+01:00",
    "emptySince": "2026-12-20T08:04:57+01:00",
    "sources": [
     "frankenkids"

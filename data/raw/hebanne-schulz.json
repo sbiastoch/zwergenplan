@@ -59,7 +59,7 @@
    "inputHash": "7fc1f66a773d03d2e0d8e5ece5506ba44deabd6e487559d382e8e9b2b8ae6512",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
    "changedAt": "2026-11-18T10:00:22+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
    "partsHash": "b4b0a862fe96b93dd924928258b6e93282a3a51a7e54c0e92704be9626cb4922"
@@ -69,8 +69,8 @@
     {
      "providerId": "hebanne-schulz",
      "venueId": "hebanne-schulz",
-     "title": "Bindung durch Berührung – Achtsame Babymassage (6 Wochen bis 5 Monate)",
-     "summary": "Kurs für Eltern und Säuglinge zwischen 6 Wochen und 5 Monaten: Babymassage mit leichten Berührungen und Beobachten der Körpersignale des Babys. Max. 6 Eltern-Kind-Paare, sechs Termine montags 11:00–12:15 Uhr in der FamilienBox.",
+     "title": "Achtsame Babymassage „Bindung durch Berührung“ (Babys 6 Wochen–5 Monate)",
+     "summary": "Sechs Montagstreffen für Eltern mit Säuglingen von 6 Wochen bis 5 Monaten: Berührungen zur Förderung von Wohlbefinden und Bindung, Austausch zu Schreien, Schlafen und Stillen. Höchstens 6 Eltern-Kind-Paare, 8 Plätze, bisher keine Anmeldung.",
      "topics": [
       "babymassage"
      ],
@@ -82,49 +82,31 @@
      "sourceUrl": "https://www.hebanne-schulz.de/bindung-durch-beruehrung/",
      "category": "babykurse",
      "age": {
-      "minMonths": 1,
+      "minMonths": 0,
       "maxMonths": 5
      },
      "availability": {
       "status": "frei",
-      "note": "0 von 8 Plätzen belegt"
+      "note": "0 von 8 Plätzen belegt, Anmeldung über die Detailseite"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-11T11:00",
-        "end": "2027-01-11T12:15"
-       },
-       {
-        "start": "2027-01-18T11:00",
-        "end": "2027-01-18T12:15"
-       },
-       {
-        "start": "2027-01-25T11:00",
-        "end": "2027-01-25T12:15"
-       },
-       {
-        "start": "2027-02-01T11:00",
-        "end": "2027-02-01T12:15"
-       },
-       {
-        "start": "2027-02-08T11:00",
-        "end": "2027-02-08T12:15"
-       },
-       {
-        "start": "2027-02-15T11:00",
-        "end": "2027-02-15T12:15"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "11:15",
+      "end": "12:30",
+      "from": "2027-01-11",
+      "count": 6,
+      "skipHolidays": false
      }
     }
    ],
-   "inputHash": "86af57c77d736c203bb7b23d1e182ea19757710de4cd844727618333a839e95a",
+   "inputHash": "ec578b78f19079312f4171a165cb79ff5d3ac0f63834b01d5b04754a6f5c5663",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-23T08:51:15+01:00",
-   "changedAt": "2026-12-21T08:52:02+01:00",
+   "checkedAt": "2026-12-24T08:54:44+01:00",
+   "changedAt": "2026-12-24T08:54:44+01:00",
    "partsHash": "d8717483da7d0e7e9e62d902115f896177698f46075b90c70c6c08baa18fd088"
   }
  }
