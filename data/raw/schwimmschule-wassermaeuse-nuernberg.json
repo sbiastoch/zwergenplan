@@ -6,8 +6,8 @@
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Babyschwimmen (3–12 Mon.), Start 21.02.2027",
-     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten. Kursbeginn 21.02.2027. Alle Plätze sind vergeben, auf der Warteliste stehen 3 Personen.",
+     "title": "Babyschwimmen 3–12 Monate, So 13:30 (Start 29.11.2026)",
+     "summary": "Schwimmen mit Baby für Kinder von 3 bis 12 Monaten mit einem Elternteil. Der Kurs läuft bereits; derzeit gibt es nur eine Warteliste.",
      "topics": [
       "babyschwimmen"
      ],
@@ -23,22 +23,151 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "0 freie Plätze, 3 auf der Warteliste"
+      "note": "0 Plätze frei, 3 auf der Warteliste"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-21T13:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "13:30",
+      "from": "2026-12-27",
+      "skipHolidays": false
      }
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Babyschwimmen (3–12 Mon.), Start 02.05.2027",
-     "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten. Kursbeginn 02.05.2027, derzeit sind noch 9 Plätze frei.",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), So 14:15 (Start 29.11.2026)",
+     "summary": "Gemeinsames Schwimmen für Kinder ab 2,5 Jahren mit einem Elternteil. Der Kurs läuft bereits; derzeit gibt es nur eine Warteliste.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "0 Plätze frei, 2 auf der Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "14:15",
+      "from": "2026-12-27",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Babyschwimmen 3–12 Monate, So 13:30 (Start 21.02.2027)",
+     "summary": "Schwimmen mit Baby für Kinder von 3 bis 12 Monaten mit einem Elternteil, sonntags. Derzeit nur Warteliste.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "0 Plätze frei, 3 auf der Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "13:30",
+      "from": "2027-02-21",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Kleinkinderschwimmen (ab 15 Monate), So 14:15 (Start 21.02.2027)",
+     "summary": "Schwimmen für Kleinkinder ab 15 Monaten mit einem Elternteil, sonntags. Derzeit ausgebucht.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 15,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "0 Plätze frei, keine Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "14:15",
+      "from": "2027-02-21",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), So 15:00 (Start 21.02.2027)",
+     "summary": "Gemeinsames Schwimmen für Kinder ab 2,5 Jahren mit einem Elternteil, sonntags. Derzeit ausgebucht.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "0 Plätze frei, keine Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "15:00",
+      "from": "2027-02-21",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg",
+     "title": "Babyschwimmen 3–12 Monate, So 13:30 (Start 02.05.2027)",
+     "summary": "Schwimmen mit Baby für Kinder von 3 bis 12 Monaten mit einem Elternteil, sonntags. Noch 9 Plätze frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -57,50 +186,20 @@
       "note": "9 Plätze frei"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-05-02T13:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "13:30",
+      "from": "2027-05-02",
+      "skipHolidays": false
      }
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Kleinkinderschwimmen (ab 15 Mon.), Start 21.02.2027",
-     "summary": "Schwimmkurs für Kleinkinder ab 15 Monaten. Kursbeginn 21.02.2027, derzeit ausgebucht und ohne Warteliste.",
-     "topics": [
-      "kleinkindschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-     "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
-     "age": {
-      "minMonths": 15,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "0 freie Plätze, keine Warteliste"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-21T14:15"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "schwimmschule-wassermaeuse-nuernberg",
-     "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Start 21.02.2027",
-     "summary": "Schwimmkurs für Kinder ab 2,5 Jahren mit einem Elternteil. Kursbeginn 21.02.2027, derzeit ausgebucht und ohne Warteliste.",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), So 15:45 (Start 02.05.2027)",
+     "summary": "Gemeinsames Schwimmen für Kinder ab 2,5 Jahren mit einem Elternteil, sonntags. Derzeit ausgebucht.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -116,55 +215,25 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "0 freie Plätze, keine Warteliste"
+      "note": "0 Plätze frei, keine Warteliste"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-21T15:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "schwimmschule-wassermaeuse-nuernberg",
-     "venueId": "schwimmschule-wassermaeuse-nuernberg",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Start 02.05.2027",
-     "summary": "Schwimmkurs für Kinder ab 2,5 Jahren mit einem Elternteil. Kursbeginn 02.05.2027, derzeit ausgebucht und ohne Warteliste.",
-     "topics": [
-      "kleinkindschwimmen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
-     "sourceUrl": "https://api.kursorganizer.com/graphql",
-     "category": "wasser",
-     "age": {
-      "minMonths": 30,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "0 freie Plätze, keine Warteliste"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-05-02T15:45"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "15:45",
+      "from": "2027-05-02",
+      "skipHolidays": false
      }
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Start 12.01.2027",
-     "summary": "Schwimmkurs für Kinder ab 2,5 Jahren mit einem Elternteil. Kursbeginn 12.01.2027, derzeit sind noch 5 Plätze frei.",
+     "title": "Babyschwimmen 3–12 Monate, Mo 16:20 (Start 07.12.2026)",
+     "summary": "Babyschwimmen für Kinder von 3 bis 12 Monaten mit einem Elternteil, montags. Der Kurs läuft bereits; derzeit ausgebucht.",
      "topics": [
-      "kleinkindschwimmen"
+      "babyschwimmen"
      ],
      "format": "kurs",
      "registration": "mit-anmeldung",
@@ -173,27 +242,28 @@
      "sourceUrl": "https://api.kursorganizer.com/graphql",
      "category": "wasser",
      "age": {
-      "minMonths": 30,
-      "maxMonths": 36
+      "minMonths": 3,
+      "maxMonths": 12
      },
      "availability": {
-      "status": "frei",
-      "note": "5 Plätze frei"
+      "status": "ausgebucht",
+      "note": "0 Plätze frei, keine Warteliste"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-12T16:20"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:20",
+      "from": "2026-12-28",
+      "skipHolidays": false
      }
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Babyschwimmen 2 (ab 8 Mon.), Start 22.02.2027",
-     "summary": "Babyschwimmen für Babys ab 8 Monaten. Kursbeginn 22.02.2027, derzeit sind noch 9 Plätze frei.",
+     "title": "Babyschwimmen 2 (ab 8 Monate), Mo 16:20 (Start 22.02.2027)",
+     "summary": "Babyschwimmen für Babys ab 8 Monaten mit einem Elternteil, montags. Noch 9 Plätze frei.",
      "topics": [
       "babyschwimmen"
      ],
@@ -212,19 +282,52 @@
       "note": "9 Plätze frei"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-22T16:20"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:20",
+      "from": "2027-02-22",
+      "skipHolidays": false
      }
     },
     {
      "providerId": "schwimmschule-wassermaeuse-nuernberg",
      "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
-     "title": "Kleinkinderschwimmen (ab 15 Mon.), Start 24.05.2027",
-     "summary": "Schwimmkurs für Kleinkinder ab 15 Monaten. Kursbeginn 24.05.2027, derzeit sind noch 10 Plätze frei.",
+     "title": "Eltern-Kind-Schwimmen 1 (ab 2,5 J.), Di 16:20 (Start 12.01.2027)",
+     "summary": "Gemeinsames Schwimmen für Kinder ab 2,5 Jahren mit einem Elternteil, dienstags. Noch 5 Plätze frei.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
+     "sourceUrl": "https://api.kursorganizer.com/graphql",
+     "category": "wasser",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "5 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:20",
+      "from": "2027-01-12",
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "schwimmschule-wassermaeuse-nuernberg",
+     "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
+     "title": "Kleinkinderschwimmen (ab 15 Monate), Mo 16:20 (Start 24.05.2027)",
+     "summary": "Schwimmen für Kleinkinder ab 15 Monaten mit einem Elternteil, montags. Noch 10 Plätze frei.",
      "topics": [
       "kleinkindschwimmen"
      ],
@@ -243,20 +346,21 @@
       "note": "10 Plätze frei"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-05-24T16:20"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:20",
+      "from": "2027-05-24",
+      "skipHolidays": false
      }
     }
    ],
-   "inputHash": "e82a37cd31f9e061b4fd85438e196c2e3e9072126ce9a00a2c47e20f2e0088d6",
+   "inputHash": "24191e9dc40134453eb9b138c7b5b5d0585712307dfa5a707b9bc5231cf89ce4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-24T08:54:44+01:00",
-   "changedAt": "2026-12-24T08:54:44+01:00",
+   "checkedAt": "2026-12-25T09:06:56+01:00",
+   "changedAt": "2026-12-25T09:06:56+01:00",
    "partsHash": "e214e5f818d739a00baad01c33c44a169546b2e788677037cad30c1990911103"
   }
  }

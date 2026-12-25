@@ -178,7 +178,7 @@
    "inputHash": "8d4600ccb14fa11964ed2dfeff7c2b0e56b1a362772481be81a46f55694f119b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-24T08:54:44+01:00",
+   "checkedAt": "2026-12-25T09:06:56+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "partsHash": "8b8e42d23b5cf9d82f9bdc2ab3d7202bd704e69a782d29cf8856ea8c6fc1608b"
   },
@@ -416,7 +416,7 @@
    "inputHash": "0145b1c0f06a3e71483a50ccef88189526c4b687610c24d27526a92fd696c1b3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-24T08:54:44+01:00",
+   "checkedAt": "2026-12-25T09:06:56+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "partsHash": "8b8e42d23b5cf9d82f9bdc2ab3d7202bd704e69a782d29cf8856ea8c6fc1608b"
   }
