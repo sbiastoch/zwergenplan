@@ -11,7 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { REGION_IDS, REGIONS, type RegionId } from "../../../src/domain/regions.ts";
+import { REGIONS, type RegionId } from "../../../src/domain/regions.ts";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { addMonths } from "../../../src/domain/time.ts";
 import { HORIZON_MONTHS } from "../lib/build-offers.ts";
@@ -59,7 +59,7 @@ import {
   type PlatformUse,
   usesSource,
 } from "../lib/discover-sources.ts";
-import { DiscoverState, emptyState, type Ort } from "../lib/discover-state.ts";
+import type { DiscoverState, Ort } from "../lib/discover-state.ts";
 import { matchTermine, type Stufe, type Termin, type Urteile, yieldWindow } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { extractPage, type FetchedPage } from "../lib/html-extract.ts";
@@ -81,7 +81,7 @@ import { GONE, type Proof, type ProofContext, proveEntry, rebuildEntry } from ".
 import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
-import { readCatalog, readJson, writeJson } from "./files.ts";
+import { readCatalog, readDiscoverState, readDiscoverStates, writeJson } from "./files.ts";
 import { type Geocoder, type GeoResult, knownPlaces } from "./geocode.ts";
 import type { loadFreeDays } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
@@ -279,15 +279,6 @@ export async function fetchAggregatorCandidates(
   });
 }
 
-/** Zustand einer Region lesen (fehlt die Datei: leer) */
-function readState(dataDir: string, region: RegionId): DiscoverState {
-  const file = join(dataDir, "discover", `${region}.json`);
-  return existsSync(file) ? DiscoverState.parse(readJson(file)) : emptyState(region);
-}
-
-/** Zustände aller Regionen, für den Wächter (Plan 0050, S2b) */
-export const readDiscoverStates = (dataDir: string): DiscoverState[] => REGION_IDS.map((r) => readState(dataDir, r));
-
 const reasonOf = (e: unknown) => (e instanceof Error ? e.message.split("\n")[0] : String(e))?.slice(0, 200) ?? "";
 
 /** Geocoder gesperrt oder gedrosselt (Nominatim): Klärfall, nicht verwerfen; der Lauf fragt nicht weiter (E7.5) */
@@ -390,7 +381,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   for (const region of o.regions) {
     const regionName = REGIONS[region].name;
     const callsBefore = calls.length;
-    let state = readState(o.dataDir, region);
+    let state = readDiscoverState(o.dataDir, region);
     // Eval: jeder Kandidat wird neu geprüft, offene Klärfälle sind keine Quelle (Plan 0050, E6)
     if (o.eval) state = { ...state, zurueckgestellt: [], klaerfaelle: [] };
     const report: RegionReport = {

@@ -9,7 +9,9 @@ import { describe, expect, it } from "vitest";
 import type { Offer, OffersFile } from "../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../src/domain/time.ts";
 import { frozenNight } from "./frozen-night.ts";
+import { isV2, type ProviderRaw } from "./lib/raw.ts";
 import type { RestingFile } from "./lib/resting.ts";
+import { listedOffers } from "./lib/running-courses.ts";
 
 /** Eingabe des Laufs, einmal gelesen und geprüft für beide Fälle */
 const night = frozenNight("id-continuity");
@@ -21,11 +23,9 @@ const night = frozenNight("id-continuity");
 const BUILD_TIMEOUT_MS = 30_000;
 const HINT = "gewollt? Fixture neu einfrieren und im Commit begründen (Plan 0049, Nachtrag 2, B7)";
 
-function build(previous: OffersFile, resting: RestingFile): Offer[] {
-  const { offers, errors } = night.build(previous, resting);
-  expect(errors).toEqual([]);
-  return offers;
-}
+/** ohne die Regel für laufende Kurse: Sie hielte einen Kurs im Bestand, dessen ID die Zuordnung verliert (Plan 0068, E2) */
+const build = (previous: OffersFile, resting: RestingFile): Offer[] =>
+  night.build(previous, resting, { keepRunning: false }).offers;
 
 const future = (o: Offer) => o.sessions.some((s) => berlinIsoDate(s.start) >= night.today);
 
@@ -56,6 +56,46 @@ describe("ID-Kontinuität des Build-Codes (Plan 0049, Nachtrag 2, B7)", () => {
       const expected = night.after.offers.filter((o) => kept.has(o.id) && future(o));
       const missing = lost(expected, build(night.before, night.restingBefore));
       expect(missing, `${missing.length} IDs mit künftigem Termin verloren – ${HINT}`).toEqual([]);
+    },
+    BUILD_TIMEOUT_MS,
+  );
+});
+
+describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E2 und E3)", () => {
+  /** jeder Anbieter antwortet, aber keine Seite nennt etwas */
+  const silent = Object.fromEntries(
+    Object.entries(night.raws).map(([id, raw]): [string, ProviderRaw] => [
+      id,
+      isV2(raw)
+        ? { ...raw, units: Object.fromEntries(Object.entries(raw.units).map(([u, s]) => [u, { ...s, events: [] }])) }
+        : { ...raw, events: [] },
+    ]),
+  );
+
+  it(
+    "eine Nacht ohne ein Wort von den Seiten: laufende Kurse bleiben, und danach ist alles wie zuvor",
+    () => {
+      const first = night.build(night.before, night.restingBefore);
+      // an dem, was auf einer Seite steht, ändert die Regel nichts
+      expect(listedOffers(first.offers)).toEqual(build(night.before, night.restingBefore));
+
+      const quiet = night.build(first.file, first.resting, { raws: silent });
+      expect(quiet.offers.length).toBeGreaterThan(20);
+      const known = new Map(first.offers.map((o) => [o.id, o] as const));
+      expect(quiet.offers).toEqual(quiet.offers.map((o) => ({ ...known.get(o.id), unlistedSince: night.generatedAt })));
+
+      const back = night.build(quiet.file, quiet.resting);
+      const again = new Map(back.offers.map((o) => [o.id, o] as const));
+      expect(quiet.offers.map((o) => again.get(o.id))).toEqual(quiet.offers.map((o) => known.get(o.id)));
+    },
+    2 * BUILD_TIMEOUT_MS,
+  );
+
+  it(
+    "derselbe Build noch einmal auf sein Ergebnis ändert nichts",
+    () => {
+      const first = night.build(night.before, night.restingBefore);
+      expect(night.build(first.file, first.resting).offers).toEqual(first.offers);
     },
     BUILD_TIMEOUT_MS,
   );

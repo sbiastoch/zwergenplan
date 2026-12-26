@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
-import { type Offer, OffersFile, type Provider } from "../../../src/domain/schema.ts";
+import { OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { fallbackCategory } from "../../../src/domain/topics.ts";
 import {
   type BuildInput,
   batchesFromRaw,
+  buildFromState,
   buildOffers,
   type Candidate,
   dropSameSourceDuplicates,
@@ -15,6 +16,7 @@ import {
 import { ProviderRaw, RawBatch, RawEvent } from "./raw.ts";
 import type { RestingFile } from "./resting.ts";
 import { checkIdContinuity, type Draft, SAME_SOURCE_SESSIONS } from "./stable-ids.ts";
+import { asRead, type ReadOffer } from "./wording.ts";
 
 const { providers: fixtureProviders } = loadFixtures();
 const aggregator: Provider = {
@@ -788,12 +790,9 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
       derivedCategory: false,
     };
   };
-  const none: Offer[] = [];
-  const asOld = (c: Candidate, id: string, listedAt?: string): Offer => ({
-    id,
-    ...c.offer,
-    ...(listedAt === undefined ? {} : { listedAt }),
-  });
+  const none: ReadOffer[] = [];
+  const asOld = (c: Candidate, id: string, listedAt?: string): ReadOffer =>
+    asRead({ id, ...c.offer, ...(listedAt === undefined ? {} : { listedAt }) });
 
   it("5) gleiche Quelle, gleicher Kerntitel, gleiche Termine → das frühere bleibt, Themen vereinigt", () => {
     const a = { ...cand(0, { age: { minMonths: 0, maxMonths: 12 } }), derivedCategory: true };
@@ -940,7 +939,7 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
     it("zwei Vorgänger: älteres `listedAt`, ein fehlendes gilt als älter, dann die kleinere ID", () => {
       const a = long(0);
       const b = short(1);
-      const run = (pa: Offer, pb: Offer) =>
+      const run = (pa: ReadOffer, pb: ReadOffer) =>
         dropSameSourceDuplicates([a, b], [pa, pb], FROM).kept.map((c) => [c.order, c.keepId]);
       expect(
         run(asOld(a, "aaaaaaaa", "2026-11-12T06:00:00+01:00"), asOld(b, "bbbbbbbb", "2026-10-01T06:00:00+02:00")),
@@ -1056,7 +1055,10 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
     );
     expect(report.errors).toEqual([]);
     const offers = file?.offers ?? [];
-    expect(offers.map((o) => [o.id, o.title])).toEqual([["aaaaaaaa", "PEKiP-Gruppe (Babys geb. Jan.–März)"]]);
+    // gezeigt wird weiter der Titel des Vorstands, gelesen wurde der neue (Plan 0068, E3)
+    expect(offers.map((o) => [o.id, o.title, o.readTitle])).toEqual([
+      ["aaaaaaaa", "PEKiP Fr 9:30 (geb. Jan.–März)", "PEKiP-Gruppe (Babys geb. Jan.–März)"],
+    ]);
     expect(report.notes).toContain(
       "turnverein-beispiel#1 „PEKiP Fr 9:30 Uhr (geb. Jan.–März)“: Dublette von turnverein-beispiel#0 „PEKiP-Gruppe (Babys geb. Jan.–März)“ (gleiche Quelle, gleiche Termine) – entfällt",
     );
@@ -1100,7 +1102,8 @@ describe("listedAt: zuerst im Zwergenplan (Plan 0043, E1)", () => {
     const first = build([ev()]);
     expect(first.offers[0]?.listedAt).toBe("2026-10-05T06:00:00+02:00");
     const second = again(first, [ev({ title: "Offener Krabbeltreff (neu)" }), ev({ title: "Zwergentreff" })]);
-    const byTitle = new Map(second.offers.map((o) => [o.title, o]));
+    // „(neu)“ ist nur eine andere Formulierung: Gezeigt bleibt der alte Titel (Plan 0068, E3)
+    const byTitle = new Map(second.offers.map((o) => [o.readTitle ?? o.title, o]));
     expect(byTitle.get("Offener Krabbeltreff (neu)")?.id).toBe(first.offers[0]?.id);
     expect(byTitle.get("Offener Krabbeltreff (neu)")?.listedAt).toBe("2026-10-05T06:00:00+02:00");
     expect(byTitle.get("Zwergentreff")?.listedAt).toBe(LATER);
@@ -1298,6 +1301,189 @@ describe("Ruhe: Rückkehr nach einer Lücke (Plan 0061, E2)", () => {
   });
 });
 
+describe("Der Bestand erinnert sich (Plan 0068)", () => {
+  const ID = "familientreff-beispiel";
+  type Built = { file: OffersFile; resting: RestingFile; notes: string[] };
+  /** eine Nacht auf dem Stand der vorigen, mit der Regel für laufende Kurse */
+  const night = (day: string, events: unknown[], before?: Built, over: Partial<BuildInput> = {}): Built => {
+    const generatedAt = `${day}T06:00:00+02:00`;
+    const out = buildOffers(
+      base({
+        batches: [batch(ID, events, { [ID]: ok })],
+        generatedAt,
+        horizon: { from: day, to: "2027-02-05" },
+        previous: before?.file,
+        resting: before?.resting ?? { generatedAt, entries: [] },
+        keepRunning: { raws: {}, rejected: [] },
+        ...over,
+      }),
+    );
+    expect(out.report.errors).toEqual([]);
+    if (!out.file || !out.resting) throw new Error("kein Ergebnis");
+    return { file: out.file, resting: out.resting, notes: out.report.notes };
+  };
+  const dates = (days: string[]) => ({
+    kind: "dates",
+    dates: days.map((d) => ({ start: `${d}T10:00`, end: `${d}T11:00` })),
+  });
+  const DAYS = ["2026-10-06", "2026-10-13", "2026-10-20", "2026-10-27"];
+  /** Kurs mit Anmeldung, dienstags ab dem 06.10., jeder Termin einzeln genannt */
+  const course = (over: Record<string, unknown> = {}) =>
+    ev({
+      title: "Babymassage am Dienstag",
+      topics: ["babymassage"],
+      format: "kurs",
+      registration: "mit-anmeldung",
+      cost: "kostenpflichtig",
+      schedule: dates(DAYS),
+      ...over,
+    });
+  const starts = (n: Built, id: string | undefined) =>
+    n.file.offers.find((o) => o.id === id)?.sessions.map((s) => s.start.slice(0, 10));
+
+  it("ein laufender Kurs verschwindet von der Seite, bleibt und kommt mit anderem Titel zurück: gleiche ID, alle Termine, gezeigter Titel", () => {
+    const first = night("2026-10-07", [course()]);
+    const [listed] = first.file.offers;
+    expect(listed).toMatchObject({ title: "Babymassage am Dienstag", endKnown: true });
+
+    const gone = night("2026-10-14", [], first);
+    expect(gone.file.offers).toEqual([{ ...listed, unlistedSince: "2026-10-14T06:00:00+02:00" }]);
+    expect(gone.resting.entries).toEqual([]);
+    expect(gone.notes).toContain(`Laufende Kurse bleiben, obwohl keine Seite sie mehr nennt: ${listed?.id}`);
+    const still = night("2026-10-15", [], gone);
+    expect(still.file.offers).toEqual(gone.file.offers);
+
+    // die Seite nennt ihn wieder, aber nur noch den letzten Termin
+    const back = night(
+      "2026-10-21",
+      [course({ title: "Babymassage (Di 10 Uhr)", schedule: dates(["2026-10-27"]) })],
+      still,
+    );
+    expect(back.file.offers).toHaveLength(1);
+    expect(back.file.offers[0]).toMatchObject({
+      id: listed?.id,
+      title: "Babymassage am Dienstag",
+      readTitle: "Babymassage (Di 10 Uhr)",
+      listedAt: listed?.listedAt,
+    });
+    expect(back.file.offers[0]).not.toHaveProperty("unlistedSince");
+    expect(starts(back, listed?.id)).toEqual(DAYS);
+
+    // nach dem letzten Termin entfällt er wie jeder abgelaufene Kurs
+    expect(night("2026-10-27", [], back).file.offers.map((o) => o.id)).toEqual([listed?.id]);
+    expect(night("2026-10-28", [], back).file.offers).toEqual([]);
+  });
+
+  it("ein fremdes Angebot zur selben Zeit am selben Ort erbt die ID eines behaltenen Kurses nicht", () => {
+    const first = night("2026-10-07", [course()]);
+    const gone = night("2026-10-14", [], first);
+    const id = first.file.offers[0]?.id;
+    const garden = course({ title: "Musikgarten", topics: ["musik"], schedule: dates(DAYS.slice(2)) });
+    const next = night("2026-10-15", [garden], gone);
+    expect(next.file.offers.map((o) => [o.title, o.id === id, o.unlistedSince !== undefined]).sort()).toEqual([
+      ["Babymassage am Dienstag", true, true],
+      ["Musikgarten", false, false],
+    ]);
+  });
+
+  it("ohne `keepRunning` (ID-Gate, Seitenfinder) geht er wie bisher und ruht", () => {
+    const first = night("2026-10-07", [course()]);
+    const gone = night("2026-10-14", [], first, { keepRunning: undefined });
+    expect(gone.file.offers).toEqual([]);
+    expect(gone.resting.entries.map((e) => e.id)).toEqual([first.file.offers[0]?.id]);
+    // so war es auch vor der Regel: Er kommt aus der Ruhe zurück und bleibt dann
+    const back = night("2026-10-15", [course({ schedule: dates(DAYS.slice(2)) })], gone);
+    expect(back.file.offers.map((o) => o.id)).toEqual([first.file.offers[0]?.id]);
+    expect(back.resting.entries).toEqual([]);
+  });
+
+  describe("eine ID fällt erst nach dem letzten Termin weg, auch wenn zwei Lesungen dasselbe Angebot sind", () => {
+    const TWIN = "Babymassage, dienstags 10 Uhr";
+    /** Vorstand mit demselben Kurs unter zwei IDs */
+    const twins = (): Built => {
+      const once = (title: string, id: string) => {
+        const [offer] = night("2026-10-07", [course({ title })]).file.offers;
+        if (!offer) throw new Error("kein Angebot");
+        return { ...offer, id };
+      };
+      const first = night("2026-10-07", [course()]);
+      const offers = [once("Babymassage am Dienstag", "aaaaaaaa"), once(TWIN, "bbbbbbbb")];
+      return { ...first, file: { ...first.file, offers } };
+    };
+    const state = (n: Built) => n.file.offers.map((o) => [o.id, o.unlistedSince !== undefined]).sort();
+
+    it("die neue Lesung nennt ihn einmal (ADR 0031, Punkt 3)", () => {
+      expect(state(night("2026-10-14", [course()], twins()))).toEqual([
+        ["aaaaaaaa", false],
+        ["bbbbbbbb", true],
+      ]);
+      expect(state(night("2026-10-14", [course()], twins(), { keepRunning: undefined }))).toEqual([
+        ["aaaaaaaa", false],
+      ]);
+    });
+
+    it("sie nennt ihn zweimal, und die Dublettenregel verwirft eine Fassung (ADR 0044, Punkt 3)", () => {
+      const both = [course(), course({ title: TWIN })];
+      const next = night("2026-10-14", both, twins());
+      expect(next.notes.some((n) => n.includes("gleiche Quelle, gleiche Termine"))).toBe(true);
+      expect(state(next)).toEqual([
+        ["aaaaaaaa", false],
+        ["bbbbbbbb", true],
+      ]);
+      // in der nächsten Nacht ist nichts anders
+      expect(state(night("2026-10-15", both, next))).toEqual(state(next));
+    });
+  });
+
+  it.each<[string, Record<string, unknown>, boolean | undefined]>([
+    ["Einzeltermine", dates(DAYS), true],
+    ["Enddatum", { ...ev().schedule, weekdays: ["TU"], from: DAYS[0], until: "2026-11-17" }, true],
+    ["Anzahl", { ...ev().schedule, weekdays: ["TU"], from: DAYS[0], until: undefined, count: 6 }, true],
+    ["kein Ende genannt", { ...ev().schedule, weekdays: ["TU"], from: DAYS[0], until: undefined }, false],
+  ])("endKnown nur bei Kursen – %s", (_, schedule, known) => {
+    const endKnown = (over: Record<string, unknown>) => {
+      const [offer] = night("2026-10-07", [course({ schedule, ...over })]).file.offers;
+      if (!offer) throw new Error("kein Angebot");
+      return offer.endKnown;
+    };
+    expect(endKnown({})).toBe(known);
+    expect(endKnown({ format: "regelmaessig" })).toBeUndefined();
+  });
+
+  it("endKnown beim Vereinigen: nur bekannt, wenn beide Fassungen das Ende nennen", () => {
+    const open = { ...ev().schedule, weekdays: ["TU"], start: "10:00", end: "11:00", from: DAYS[0], until: undefined };
+    const until = { ...open, until: "2026-11-24" };
+    const merged = (a: unknown, b: unknown) =>
+      night("2026-10-07", [course({ schedule: a }), course({ schedule: b })]).file.offers;
+    for (const pair of [
+      [dates(DAYS), open],
+      [open, dates(DAYS)],
+    ]) {
+      const [offer, ...rest] = merged(pair[0], pair[1]);
+      expect(rest).toEqual([]);
+      expect(offer?.endKnown).toBe(false);
+    }
+    const [both] = merged(dates(DAYS), until);
+    expect(both?.endKnown).toBe(true);
+    expect(both?.sessions.at(-1)?.start.slice(0, 10)).toBe("2026-11-24");
+  });
+
+  it("nach einer neuen Fassung gilt einmal ihr Wortlaut, danach hält er wieder (E3)", () => {
+    const titles = (n: Built) => n.file.offers.map((o) => [o.title, o.readTitle]);
+    const first = night("2026-10-07", [course()]);
+    const second = night("2026-10-08", [course({ title: "Babymassage für Anfänger" })], first);
+    expect(titles(second)).toEqual([["Babymassage am Dienstag", "Babymassage für Anfänger"]]);
+    const fresh = night("2026-10-09", [course({ title: "Babymassage: der Grundkurs" })], second, {
+      freshBatches: new Set([ID]),
+    });
+    expect(titles(fresh)).toEqual([["Babymassage: der Grundkurs", undefined]]);
+    expect(titles(night("2026-10-10", [course({ title: "Babymassage" })], fresh))).toEqual([
+      ["Babymassage: der Grundkurs", "Babymassage"],
+    ]);
+    expect(new Set([first, second, fresh].map((n) => n.file.offers[0]?.id)).size).toBe(1);
+  });
+});
+
 describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
   const ID = "familientreff-beispiel";
   const PAGE = "https://example.org/familientreff/programm";
@@ -1329,7 +1515,7 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     ProviderRaw.parse({ version: 2, units: Object.fromEntries(Object.entries(units)) });
   const build = (raw: ProviderRaw, n: number, previous?: OffersFile) => {
     const catalog = catalogWith(n);
-    const r = batchesFromRaw({ [ID]: raw }, catalog, { ...MATCH, previous: previous?.offers });
+    const r = batchesFromRaw({ [ID]: raw }, catalog, { ...MATCH, previous: previous?.offers.map(asRead) });
     const out = buildOffers(
       base({ providers: catalog, batches: r.batches, perProviderStatus: true, extracted: r.extracted, previous }),
     );
@@ -1381,6 +1567,35 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
       Array.from({ length: 11 }, (_, k) => `${ID}#${String(k).padStart(2, "0")}`),
     );
     expect(file?.offers.find((o) => o.title === "Treff 7")?.availability.checkedAt).toBe("2026-10-05T05:07:00+02:00");
+  });
+
+  it("abgelehnte Seite: ihre Lesung entfällt sofort, die einer nur gestrichenen bleibt (Plan 0068, E2)", () => {
+    const raws = {
+      [ID]: v2({ [`seite:${url(0)}`]: unit([ev()]), [`seite:${url(1)}`]: unit([ev({ title: "Falscher Verein" })]) }),
+    };
+    const run = (pages: number, ...rejected: Array<{ anbieter: string; url: string }>) => {
+      const r = buildFromState({
+        raws,
+        catalog: catalogWith(pages),
+        previous: undefined,
+        today: "2026-10-05",
+        freeDays: {},
+        generatedAt: "2026-10-05T06:00:00+02:00",
+        sources: {},
+        rejected,
+      });
+      expect(r.report.errors).toEqual([]);
+      return { titles: r.file?.offers.map((o) => o.title).sort(), notes: r.notes };
+    };
+    const refused = { anbieter: ID, url: url(1) };
+    // nur gestrichen: Die Lesung überbrückt, bis die neue Adresse gelesen ist
+    expect(run(1).titles).toEqual(["Falscher Verein", "Offener Krabbeltreff"]);
+    const r = run(1, refused);
+    expect(r.titles).toEqual(["Offener Krabbeltreff"]);
+    expect(r.notes).toContain(`data/raw/${ID}.json: seite:${url(1)} ist abgelehnt – entfällt`);
+    expect(run(1, { ...refused, anbieter: "anderer-anbieter" }).titles).toHaveLength(2);
+    // steht sie wieder im Katalog, gilt der Katalog
+    expect(run(2, refused).titles).toHaveLength(2);
   });
 
   it("Einheit im Fehler: ihre alten Events bleiben, neue der anderen kommen, keine ID fehlt", () => {

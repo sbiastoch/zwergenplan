@@ -4,12 +4,13 @@
  * `mergeParts` gegeneinander abgeglichen werden.
  */
 import { createHash } from "node:crypto";
-import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
+import type { Anbieter } from "../../../src/domain/schema.ts";
 import type { Candidate } from "./candidate.ts";
 import { fillPlaceholders } from "./placeholders.ts";
 import { expansionWindow, type RawEvent } from "./raw.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
+import type { ReadOffer } from "./wording.ts";
 
 type Programme = Anbieter["programme"][number];
 
@@ -24,6 +25,9 @@ export function unitIdOf(g: Pick<Programme, "url" | "request">): string {
   const body = g.request ? `#${createHash("sha256").update(g.request.body).digest("hex").slice(0, 8)}` : "";
   return `seite:${g.url}${body}`;
 }
+
+/** Adresse der Vorlage zu einer Kennung */
+export const unitUrlOf = (unit: string): string => unit.replace(/^seite:/, "");
 
 /**
  * Doppelte Kennungen der Seiten eines Anbieters (`data:validate`, E1): Zwei Einträge mit derselben Vorlage (und
@@ -95,8 +99,8 @@ export interface UnitEvents {
 }
 
 export interface MatchWindow {
-  /** Vorstand (`data/offers.json`); fehlt im Eval, dann entscheidet nur die Zahl der Termine */
-  previous?: readonly Offer[] | undefined;
+  /** Vorstand (`data/offers.json`) mit gelesenen Titeln; fehlt im Eval, dann entscheidet nur die Zahl der Termine */
+  previous?: readonly ReadOffer[] | undefined;
   horizon: { from: string; to: string };
   freeDays: ExpandWindow["freeDays"];
 }

@@ -133,6 +133,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       generatedAt: o.generatedAt,
       sources: o.sources,
       ...(o.resting ? { resting: o.resting } : {}),
+      // sonst sähe ein Verlust durch eine neue Fassung wie das normale Ende eines Kurses aus (Plan 0068, E2)
+      keepRunning: false,
     });
   const b = build(heldBack(o.prev, o.next, gated));
   // Ohne gültigen Stand (b) gibt es keinen Vergleich: alle gated Einheiten halten (nächste Nacht erneut). Der Build

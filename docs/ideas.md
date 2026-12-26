@@ -15,6 +15,11 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Bestandsnutzer auf die Glocke hinweisen** (Plan 0054, U1): Gemerkte Anbieter sind seit Plan 0054 Abos und schneiden die Wochen-Nachricht zu. Ein einmaliger Hinweis in der App (oder eine Nachricht an Familie und Freunde) erklärt das.
 - **Sheet „Neu seit der letzten Wochen-Nachricht“** (≈ 0,1 kB Start-JS: Flag `neu`, Lazy-Einstieg in `App`): erst mit freiem Start-Budget, etwa nach „Merkliste als Lazy-Chunk“ (Plan 0017, Nutzerentscheidung 4).
 - **Abgleich und Spiegeln beim App-Start** statt beim Öffnen des Kind-Sheets (0,09–0,11 kB Start-JS, gemessen): ein woanders gewählter Startpunkt wirkte dann sofort in der Nachricht (Plan 0017, E9).
+- **Kurse, die vor dem Beginn verschwinden** (Plan 0068, Nicht-Ziel): Von 127 Kursen mit Beginn in den nächsten 14 Tagen verschwanden 29 vorher von der Seite und kamen nicht wieder. Ausgebucht oder abgesagt, das sagt die Seite meist nicht. Auf der Merkliste könnte „Der Anbieter nennt diesen Kurs nicht mehr“ stehen, statt dass der Eintrag wegfällt.
+- **Geburtszeitraum als eigenes Feld** (Plan 0068, E3): Bei regelmäßigen Gruppen für einen Jahrgang („geb. 04–06/2026“) steht nur ein Alter im Bestand, und das stimmt nach wenigen Wochen nicht mehr. Als eigenes Feld ließe sich das Alter am Termin rechnen wie bei Kursen (`cohortAge`).
+- **Zwei bestätigte Programmseiten aufnehmen** (Plan 0068, E5; Urteile in `evals/results.md`):
+  - `post-sv-nuernberg`: `https://post-sv.de/sport/ballsport/postis-ballschule/`, sobald der Ort Gretel-Bergmann-Schule (Langwasser) mit geprüfter Adresse im Katalog steht.
+  - `famalie-fuerth-familienzentrum`: `https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth`, sobald dort ein neuer Kursblock steht.
 - **Englische Oberfläche**: Die Texte liegen zentral, damit das billig wird.
 - **Live-Routing-APIs** für echte Wegzeiten. Vorrang hat die statische Wegzeit-Tabelle aus VGN-GTFS (ADR 0005, ADR 0011).
 - **Echtzeit der Öffis** (GTFS-Realtime: Verspätungen, Baustellen-Umleitungen), Tarife, Barrierefreiheit (Aufzüge), Kinderwagen-Plätze (Plan 0009, Nicht-Ziele).

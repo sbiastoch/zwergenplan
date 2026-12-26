@@ -6,7 +6,7 @@ import type { GeoPoint } from "./geo.ts";
 import type { Offer, OffersFile, Provider, Venue } from "./schema.ts";
 
 /** `providerId` ist hier die `publicId` des Anbieters, nicht die Katalog-ID (ADR 0022); `venueId` bleibt intern. */
-export interface SiteOffer extends Offer {
+export interface SiteOffer extends Omit<Offer, "readTitle" | "endKnown" | "unlistedSince"> {
   providerName: string;
   venue: Pick<Venue, "name" | "address" | "district" | "geo">;
 }
@@ -74,7 +74,8 @@ export function venueAddress(name: string, address: string): string {
 
 export function toSiteData(providers: readonly Provider[], file: OffersFile): SiteData {
   const byId = new Map(providers.map((p) => [p.id, p]));
-  const offers = file.offers.map((offer): SiteOffer => {
+  // Felder der Pipeline (Plan 0068, E1)
+  const offers = file.offers.map(({ readTitle: _r, endKnown: _e, unlistedSince: _u, ...offer }): SiteOffer => {
     const provider = byId.get(offer.providerId);
     const venue = provider?.role === "anbieter" ? provider.venues.find((v) => v.id === offer.venueId) : undefined;
     if (provider?.role !== "anbieter" || !venue) throw new Error(`Ungeprüfte Daten: ${offer.id}`);

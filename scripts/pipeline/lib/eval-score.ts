@@ -12,7 +12,9 @@ import { buildOffers, HORIZON_MONTHS } from "./build-offers.ts";
 import { Candidate, type Source } from "./candidate.ts";
 import type { CallRecord } from "./extract.ts";
 import type { RawEvent } from "./raw.ts";
+import { listedOffers } from "./running-courses.ts";
 import { similarTitle } from "./similar.ts";
+import { asRead } from "./wording.ts";
 
 /** Art eines Falls (E9): Abrufart, Sammelkalender-Kandidaten, große Eingabe, keine Termine. */
 export const CASE_KINDS = [
@@ -102,27 +104,32 @@ const inWindow = (start: string, w: Window) => {
   return day >= w.from && day <= w.to;
 };
 
-/** Angebote (Bestand oder Build) → Vergleichsform; nur Termine im Fenster, Angebote ohne solche entfallen. */
+/**
+ * Angebote (Bestand oder Build) → Vergleichsform; nur Termine im Fenster, Angebote ohne solche entfallen. Maßstab ist,
+ * was die Seite nennt: ohne behaltene Kurse und mit dem gelesenen Titel (ADR 0046).
+ */
 export function toEvalOffers(offers: readonly Offer[], window: Window): EvalOffer[] {
-  return offers.flatMap((o) => {
-    const starts = o.sessions.map((s) => s.start).filter((s) => inWindow(s, window));
-    if (starts.length === 0) return [];
-    return [
-      {
-        ...(o.id ? { id: o.id } : {}),
-        title: o.title,
-        venueId: o.venueId,
-        format: o.format,
-        registration: o.registration,
-        cost: o.cost,
-        // Übergang Plan 0037 (E10): Rückfall für Bestände ohne category (`pnpm eval freeze`); entfällt in Stufe C
-        category: o.category ?? fallbackCategory(o.topics),
-        topics: o.topics,
-        availability: { status: o.availability.status },
-        starts,
-      },
-    ];
-  });
+  return listedOffers(offers)
+    .map(asRead)
+    .flatMap((o) => {
+      const starts = o.sessions.map((s) => s.start).filter((s) => inWindow(s, window));
+      if (starts.length === 0) return [];
+      return [
+        {
+          ...(o.id ? { id: o.id } : {}),
+          title: o.title,
+          venueId: o.venueId,
+          format: o.format,
+          registration: o.registration,
+          cost: o.cost,
+          // Übergang Plan 0037 (E10): Rückfall für Bestände ohne category (`pnpm eval freeze`); entfällt in Stufe C
+          category: o.category ?? fallbackCategory(o.topics),
+          topics: o.topics,
+          availability: { status: o.availability.status },
+          starts,
+        },
+      ];
+    });
 }
 
 /**

@@ -93,6 +93,15 @@ export function birthCohort(title: string): BirthCohort | undefined {
 }
 
 /**
+ * Nennen zwei Titel denselben Geburtszeitraum (Plan 0068, E3)? `undefined`, wenn nicht beide einen nennen. Zum Vergleich
+ * genügt auch eine offene Angabe („geb. ab 11/2025“).
+ */
+export function sameCohort(a: string, b: string): boolean | undefined {
+  const [x, y] = [a, b].map((t) => birthCohort(t.replace(/\b(geb(?:\.|oren))\s+ab\s+/i, "$1 ")));
+  return x && y ? x.from === y.from && x.to === y.to : undefined;
+}
+
+/**
  * Alter am Termin `at` in vollendeten Monaten: `minMonths` für ein Kind vom letzten Tag des letzten Monats (nicht unter
  * 0), `maxMonths` für eines vom 1. des ersten Monats. Liegt der Termin vor dem Geburtszeitraum, `undefined`.
  */

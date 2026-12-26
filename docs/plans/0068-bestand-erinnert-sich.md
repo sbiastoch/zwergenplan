@@ -1,6 +1,6 @@
 # Plan 0068 – Der Bestand erinnert sich: laufende Kurse, Wortlaut, Sprünge
 
-Status: Review eingearbeitet
+Status: in Umsetzung (Schritte 1 bis 6 umgesetzt, Branch `claude/dazzling-bell-3clsu6`)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkte 2 bis 7. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 4 (laufende Kurse bleiben bis zum letzten Termin), Nr. 5 (ein einmal formulierter Titel darf bleiben) und Nr. 6 (vier geprüfte Programmseiten aufnehmen, der Seitenfinder schlägt nur vor).
@@ -25,7 +25,7 @@ Gemessen mit `pnpm pipeline nachspielen` über dieselben Nächte. Die letzte Spa
 | davon ganz verschwunden | 43 | 0 |
 | davon unter anderer ID weitergeführt | 26 | 4 |
 | Kurse ohne Seite in der letzten Nacht, davon auch unter anderer ID | – | 14, keiner |
-| Neue Titel | 5.769 von 21.588 (27 %) | 323 von 21.588 (1,5 %) |
+| Neue Titel | 5.769 von 21.588 (27 %) | 327 von 21.588 (1,5 %) |
 | Zu Unrecht festgehaltene Titel (von Hand geprüft, siehe „Messungen“) | – | 0 |
 | Verlorene IDs | 137 | 137 |
 | Falsch „neu“ (Samstage) | 58 von 268 | 58 von 268 |
@@ -102,8 +102,8 @@ Neu in `scripts/pipeline/lib/wording.ts`: `keepWording(gelesen, gezeigt, fenster
    - **Geburtszeitraum:** Nennen beide Titel einen, ist es derselbe (`sameCohort`, neu in `scripts/pipeline/lib/cohort.ts`). Auch eine offene Angabe zählt („geb. ab 11/2025“).
 2. **Fehlt das Alter,** bleibt das alte. Ausnahme sind regelmäßige Gruppen für einen Geburtszeitraum, denn ihr Alter wandert mit der Zeit. **Fehlt der Preis oder nennt er dieselben Beträge,** bleibt der alte Preis samt Schreibweise, aber nur bei gleichem `cost`.
 3. **Titel, Kategorie und Themen bleiben,** wenn alles zutrifft:
-   - Wochentage und Anfangszeiten der Termine ab morgen sind gleich. Endzeiten zählen nicht.
-   - Was der gezeigte Titel nennt, stimmt noch: ein Betrag aus dem Preis, ein Alter, ein Geburtszeitraum, ein Datum oder eine Anzahl. Datum und Anzahl gelten als unverändert, wenn alle Termine im gemeinsamen Fenster gleich sind. Beim Geburtszeitraum genügt, dass der neue Titel ihn ebenso nennt.
+   - Wochentage und Anfangszeiten der Termine ab morgen sind gleich. Kommt danach keiner mehr, zählt der von heute.
+   - Was der gezeigte Titel nennt, stimmt noch: ein Betrag, „kostenlos“, ein Alter, ein Geburtszeitraum, eine Zeitspanne (dann zählt auch das Ende), ein Datum oder eine Anzahl. Datum und Anzahl gelten als unverändert, wenn alle Termine im gemeinsamen Fenster gleich sind. Beim Geburtszeitraum genügt, dass der neue Titel ihn ebenso nennt.
    - Die Titel nennen keine verschiedenen Gruppen („I“ gegen „I & II“; `conflictingGroups`, neu in `similar.ts`, herausgelöst aus `conflictingLabels`).
    - Keiner der beiden Titel nennt die Belegung („2 freie Plätze“, „ausgebucht“).
 4. Weicht der gehaltene Titel vom gelesenen ab, steht der gelesene in `readTitle`.
@@ -245,3 +245,13 @@ Ein neuer Reviewer, kein Blocker, 6 Major, 7 Minor.
 Minor, alle übernommen: `origin/main` vor dem Trockenlauf hereinholen und die Gruppe `daten` beachten; Abnahme der ersten Nacht ohne die drei Anbieter aus E5; `ReadOffer` als echter eigener Typ; E3 genauer bei Endzeiten und neuer Fassung; Kurse, die vor dem Beginn verschwinden, als Nicht-Ziel; die Grenze bei Weiterleitungen; Reihenfolge nach Plan 0067 und der Absatz in `docs/architecture.md`.
 
 **Nach dem Review ergänzt:** der Geburtszeitraum in E3 und die Zählung der Sprünge ohne behaltene Kurse. Beides sind Funde beim Nachprüfen der Titel und der Sprünge von Hand.
+
+## Arch-Review (2026-12-26)
+
+Kein Blocker, 2 Major, 6 Minor, alle behoben.
+
+- **Major 1:** Ein gehaltener Titel konnte ein falsches Alter oder einen falschen Preis nennen. Die Muster kannten „4. Lebensmonat“, „1½–2½ Jahre“, „ab 6 Wochen“, „für Kinder 0–3“, „kostenlos“ und „12,50 €“ nicht. Betroffen waren 12 von 355 Titeln im Bestand.
+- **Major 2:** Für die Bedingung zur Gruppe fehlte ein Test.
+- **Minor:** Nennt der Titel eine Zeitspanne, zählt jetzt auch das Ende (53 Titel). Am Tag des letzten Termins zählt der Termin von heute. Eine abgelehnte Seite mit `{von}` und `{bis}` beendet auch ihre laufenden Kurse. `pnpm eval freeze` nimmt keine behaltenen Kurse und den gelesenen Titel. Architektur und Skill sagen durchgehend, dass der Seitenfinder nur vorschlägt. Der Test für Ortsnamen prüft jetzt etwas.
+
+Noch einmal über alle 57 Nächte nachgespielt: vier Titelwechsel mehr (327 statt 323), alle anderen Zahlen unverändert. Die Angaben je Nacht unter „Messungen“ stammen aus dem Lauf davor.

@@ -16,6 +16,7 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { importsOf } from "../../lib/import-graph.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
+import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import type { Judge, JudgeInput, JudgeResult, Verdict } from "../lib/judge.ts";
@@ -660,6 +661,7 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
         catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
         discover: [],
         today,
+        jumps: undefined,
         rawPages: undefined,
         measurement: { state: "gruen" },
       })
@@ -800,6 +802,68 @@ describe("runBuildOnly (nightly --build-only, Arch-Review S5, M1)", () => {
     expect(ids(after.offers)).toEqual(ids(before.offers));
     // kein Modell, keine Kostenzeile über die des Nachtlaufs hinaus
     expect(readFileSync(join(dirsOf.dataDir, "kosten.csv"), "utf8").trimEnd().split("\n")).toHaveLength(2);
+  });
+});
+
+describe("runBuildOnly: eine falsch angehängte Seite loswerden (Skill babyevents-nuernberg; Plan 0068, E2)", () => {
+  const ID = "familientreff-beispiel";
+  const WRONG = "https://example.org/familientreff/anderer-verein";
+  /** Katalog mit oder ohne die falsche Seite */
+  function setPages(dataDir: string, extra: string[]) {
+    const file = join(dataDir, "providers.yaml");
+    const entries = parse(readFileSync(file, "utf8")) as Array<{ id: string; programme: Array<{ url: string }> }>;
+    for (const p of entries.filter((x) => x.id === ID))
+      p.programme = [
+        ...p.programme.filter((g) => g.url !== WRONG),
+        ...extra.map((url) => ({ url, kind: "html", use: "termine" })),
+      ];
+    writeFileSync(file, stringify(entries));
+  }
+  const wrong = RawEvent.parse({
+    ...treff,
+    title: "Turnen im falschen Verein",
+    format: "kurs",
+    registration: "mit-anmeldung",
+    cost: "kostenpflichtig",
+    sourceUrl: WRONG,
+    // läuft schon und nennt sein Ende: Ohne Ablehnung bliebe er auf der Merkliste
+    schedule: { ...treff.schedule, weekdays: ["FR"], from: "2026-09-25", until: "2026-11-27" },
+  });
+
+  it("gestrichen und abgelehnt: weg, samt laufendem Kurs; nur gestrichen: bleibt", async () => {
+    const dirsOf = tempData();
+    setPages(dirsOf.dataDir, [WRONG]);
+    const extractor: Extractor = async (input) => ({
+      outcome: { kind: "ok", events: input.unit === `seite:${WRONG}` ? [wrong] : treffs, model: "haiku" },
+      calls: [],
+    });
+    await runNightly({ ...options(dirsOf, extractor), only: [ID], forceMigrate: [ID] });
+    const offersFile = join(dirsOf.dataDir, "offers.json");
+    const hasWrong = () => readPreviousOffers(offersFile)?.offers.some((o) => o.title === wrong.title);
+    const buildOnly = () =>
+      runBuildOnly({ dataDir: dirsOf.dataDir, today: TODAY, now: NOW, freeDays: async () => ({}) });
+    expect(hasWrong()).toBe(true);
+
+    setPages(dirsOf.dataDir, []);
+    await buildOnly();
+    expect(hasWrong()).toBe(true);
+
+    mkdirSync(join(dirsOf.dataDir, "discover"));
+    const state = {
+      ...emptyState("nuernberg"),
+      abgelehnt: [{ anbieter: ID, url: WRONG, grund: "gehört einem anderen Verein", datum: TODAY }],
+    };
+    writeFileSync(join(dirsOf.dataDir, "discover", "nuernberg.json"), JSON.stringify(state));
+    const r = await buildOnly();
+    expect(r.build.errors).toEqual([]);
+    expect(r.build.notes).toContain(`data/raw/${ID}.json: seite:${WRONG} ist abgelehnt – entfällt`);
+    expect(hasWrong()).toBe(false);
+
+    // unlesbar: keine Seite gilt als abgelehnt, und der Lauf sagt es
+    writeFileSync(join(dirsOf.dataDir, "discover", "nuernberg.json"), "{kaputt");
+    const broken = await buildOnly();
+    expect(broken.build.notes.some((n) => n.startsWith("data/discover unlesbar, keine Seite abgelehnt"))).toBe(true);
+    expect(broken.build.written).toBeDefined();
   });
 });
 
@@ -1005,6 +1069,103 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(rawUnit(dirsOf)?.events.some((e) => e.keepIds)).toBe(false);
   });
 
+  describe("laufender Kurs, den die neue Fassung nicht mehr nennt (Plan 0068, E2)", () => {
+    const running = RawEvent.parse({
+      ...treff,
+      title: "Babymassage 9",
+      format: "kurs",
+      registration: "mit-anmeldung",
+      cost: "kostenpflichtig",
+      schedule: { ...treff.schedule, weekdays: ["FR"], from: "2026-09-25", until: "2026-11-27" },
+    });
+    /** Nacht 0 mit den Treffs und dem Kurs; die neue Fassung nennt danach nur noch die Treffs */
+    async function withCourse() {
+      const dirsOf = tempData();
+      const { extractor } = unitExtractor(() => [...treffs, running]);
+      await runNightly({ ...options(dirsOf, extractor), only, forceMigrate: only });
+      const id = idsByTitle(dirsOf)[running.title];
+      if (id === undefined) throw new Error("Kurs fehlt");
+      const course = () => readPreviousOffers(join(dirsOf.dataDir, "offers.json"))?.offers.find((o) => o.id === id);
+      expect(course()?.unlistedSince).toBeUndefined();
+      return { dirsOf, id, course };
+    }
+
+    it.each(["fehlerhaft", "entfallen"] as const)(
+      "Der Verlust geht vor den Richter, obwohl die Regel ihn hielte; %s: Der Kurs bleibt bis zum letzten Termin (ADR 0041, Punkt 4)",
+      async (kind) => {
+        const { dirsOf, id, course } = await withCourse();
+        const j = fakeJudge(all(kind));
+        const { r } = await gateNight(dirsOf, { judge: j.judge, events: () => treffs });
+        expect(j.seen[0]?.lost.map((l) => l.id)).toEqual([id]);
+        expect(r.idGate?.[0]?.ids.map((x) => [x.id, x.kind])).toEqual([[id, kind]]);
+        expect(course()?.unlistedSince).toBe(NOW());
+      },
+    );
+
+    it("Ein Mensch nimmt den Verlust hin: Der Kurs bleibt ebenfalls (ADR 0041, Punkt 7)", async () => {
+      const { dirsOf, id, course } = await withCourse();
+      const { r } = await gateNight(dirsOf, { judge: fakeJudge(all("unklar")).judge, events: () => treffs });
+      expect(r.idGate?.[0]).toMatchObject({ outcome: "gehalten", held: "unklar" });
+      expect(course()?.unlistedSince).toBeUndefined();
+      const accepted = () => ({ grund: "Kurs geprüft" });
+      const next = await gateNight(dirsOf, {
+        events: () => treffs,
+        judge: fakeJudge(all("unklar")).judge,
+        extra: { accepted },
+      });
+      expect(next.r.idGate?.[0]).toMatchObject({ outcome: "hingenommen", ids: [expect.objectContaining({ id })] });
+      expect(course()?.unlistedSince).toBe(NOW());
+    });
+  });
+
+  it("neue Fassung: einmal ihr Wortlaut; bei gleicher Fassung hält der gezeigte, auch wenn die Seite sich ändert (Plan 0068, E3)", async () => {
+    const { dirsOf, ids } = await baseline();
+    const reworded = (title: string) => treffs.map((e, k) => ({ ...e, title: `${title} ${k + 1}` }));
+    const judge = fakeJudge(all("unklar")).judge;
+    await gateNight(dirsOf, {
+      judge,
+      keyParts: KEY_PARTS,
+      text: (url) => `Programm ${url} geändert`,
+      events: () => reworded("Krabbeltreff, offen für alle"),
+    });
+    expect(idsByTitle(dirsOf)).toEqual(ids);
+    await gateNight(dirsOf, {
+      judge,
+      text: (url) => `Programm ${url} geändert`,
+      events: () => reworded("Krabbeltreff mit Spielzeit"),
+    });
+    const fresh = Object.fromEntries(
+      Object.entries(ids).map(([t, id]) => [t.replace("Offener Krabbeltreff", "Krabbeltreff mit Spielzeit"), id]),
+    );
+    expect(idsByTitle(dirsOf)).toEqual(fresh);
+    await gateNight(dirsOf, {
+      judge,
+      text: (url) => `Programm ${url} noch einmal geändert`,
+      events: () => reworded("Krabbeltreff am Mittwoch"),
+    });
+    expect(idsByTitle(dirsOf)).toEqual(fresh);
+  });
+
+  it("Sprung nach oben steht mit beiden Zahlen im Bericht (Plan 0068, E4)", async () => {
+    const { dirsOf } = await baseline();
+    const days = ["MO", "TU", "WE", "TH", "FR", "SA"];
+    const many = treffs.map((e) => RawEvent.parse({ ...e, schedule: { ...e.schedule, weekdays: days } }));
+    const { r } = await gateNight(dirsOf, {
+      keyParts: KEY_PARTS,
+      text: (url) => `Programm ${url} geändert`,
+      events: () => many,
+    });
+    const [jump, ...rest] = r.build.jumps ?? [];
+    expect(rest).toEqual([]);
+    // drei Treffs, elf Wochen, einer oder sechs Tage je Woche
+    expect(jump).toEqual({ provider: PROVIDER, before: 33, after: 183 });
+    const report = JSON.parse(readFileSync(join(dirsOf.runDir, "nightly.json"), "utf8"));
+    expect(report.build.jumps).toEqual([jump]);
+    // ohne Vorstand gibt es nichts zu vergleichen, ohne Sprung ist die Liste leer
+    const again = await gateNight(dirsOf, { keyParts: KEY_PARTS, text: (url) => `Programm ${url} geändert` });
+    expect(again.r.build.jumps).toEqual([]);
+  });
+
   it("Richter unklar: Einheit gehalten, IDs bleiben, Wächter ids; zweite Nacht gleiche Eingabe ohne Extraktion und Richter", async () => {
     const { dirsOf, ids } = await baseline();
     const before = rawUnit(dirsOf);
@@ -1024,6 +1185,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
       discover: [],
       today: TODAY,
+      jumps: r.build.jumps,
       rawPages: r.rawPages,
       measurement: { state: "gruen" },
     }).filter((f) => f.subject === PROVIDER);

@@ -16,6 +16,7 @@ import { offerKey, shortId } from "../../../src/domain/ids.ts";
 import type { Offer, OffersFile, Provider, Session } from "../../../src/domain/schema.ts";
 import { berlinDate, berlinKey } from "../../../src/domain/time.ts";
 import { compatibleAge, conflictingLabels, ratio, sameCoreTitle, similarTitle } from "./similar.ts";
+import type { ReadOffer } from "./wording.ts";
 
 export type Draft = Omit<Offer, "id">;
 /** Was der Vergleich zweier Fassungen braucht: auch ein ruhender Eintrag hat das (Plan 0061, E2) */
@@ -180,6 +181,14 @@ export function unionSessions(...lists: ReadonlyArray<readonly Session[]>): Sess
   return [...byStart.entries()].sort(([a], [b]) => a - b).map(([, s]) => s);
 }
 
+/** Kursfortschreibung: nur wirklich vergangene Termine (vor `from`), nie abgesagte künftige (ADR 0022, Review m2) */
+export function withPastSessions(old: Comparable, next: Draft, from: string): Session[] {
+  if (old.format !== "kurs" || next.format !== "kurs") return next.sessions;
+  const past = old.sessions.filter((s) => berlinDay(s.start) < from);
+  const merged = unionSessions(past, next.sessions);
+  return merged.length > next.sessions.length ? merged : next.sessions;
+}
+
 interface Side<T extends Comparable = Draft> {
   offer: T;
   /** Beginn auf die Minute, nur Termine im Vergleichsfenster */
@@ -264,8 +273,8 @@ export function assignIds(input: {
   keepIds?: ReadonlyArray<string | undefined>;
   /** Herkunft des Erbes je Entwurf (Plan 0061, E1.3): `dublette` aus der Dublettenregel, sonst der Richter */
   keepVia?: ReadonlyArray<"dublette" | undefined>;
-  /** data/offers.json vor dem Lauf (fehlt beim ersten Lauf) */
-  previous: OffersFile | undefined;
+  /** data/offers.json vor dem Lauf (fehlt beim ersten Lauf), mit gelesenen Titeln (Plan 0068, E1) */
+  previous: (Pick<OffersFile, "horizon"> & { offers: readonly ReadOffer[] }) | undefined;
   /** Katalog, für vorhandene Orte */
   providers: readonly Provider[];
   /** Datenhorizont des Laufs (Berliner Daten) */
@@ -685,16 +694,9 @@ export function assignIds(input: {
     const p = at(P, pi);
     const stage = stageOf.get(di) ?? 0;
     counts[stage] = (counts[stage] ?? 0) + 1;
-    let sessions = d.sessions;
-    if (p.offer.format === "kurs" && d.format === "kurs") {
-      // Kursfortschreibung: nur wirklich vergangene Termine (vor horizon.from), nie abgesagte künftige (Review m2)
-      const past = p.offer.sessions.filter((s) => berlinDay(s.start) < from);
-      const merged = unionSessions(past, d.sessions);
-      if (merged.length > d.sessions.length) {
-        sessions = merged;
-        notes.push(`${p.id}: Kurs fortgeschrieben (${merged.length - d.sessions.length} vergangene Termine)`);
-      }
-    }
+    const sessions = withPastSessions(p.offer, d, from);
+    if (sessions.length > d.sessions.length)
+      notes.push(`${p.id}: Kurs fortgeschrieben (${sessions.length - d.sessions.length} vergangene Termine)`);
     if (stage === 3)
       notes.push(
         `IDs: geerbt ${p.id} „${p.offer.title}“ → „${d.title}“ (${at(D, di).via === "dublette" ? "Dublette" : "Richter"})`,

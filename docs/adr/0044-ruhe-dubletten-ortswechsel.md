@@ -1,6 +1,6 @@
 # ADR 0044 – Dubletten gleicher Quelle im gemeinsamen Fenster, Ortswechsel, ruhende Angebote
 
-Status: **angenommen** (2026-11-18, mit Plan 0061), Nutzerentscheide N1 und N2 vom 2026-11-18.
+Status: **angenommen** (2026-11-18, mit Plan 0061), Nutzerentscheide N1 und N2 vom 2026-11-18. Punkt 3 geändert durch ADR 0046 (2026-12-26, Plan 0068): Die ID einer verworfenen Fassung, die ein begonnener Kurs mit bekanntem Ende ist, bleibt bis zum letzten Termin; Punkt 6 gilt auch für Kurse, die keine Seite mehr nennt.
 
 - **Ändert** ADR 0031 (Dubletten gleicher Quelle, Zwillinge): gleiche Termine im gemeinsamen Fenster statt Jaccard über alle Termine, Titel ohne Kernwort, die ältere Fassung bleibt.
 - **Ergänzt** ADR 0022, Punkt 3 (Stufen der Zuordnung) um Stufe 2b (Ortswechsel) und Durchgang 2 gegen die ruhenden Angebote; Punkt 2 („belegt“ sind Vorstand, Ausgabe und Ruhe); Punkt 4 (Rückkehr über den Schlüssel auch aus der Ruhe); den Nachtrag zu Plan 0043 (Vorgänger für `listedAt` auch aus der Ruhe).

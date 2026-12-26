@@ -1,7 +1,7 @@
 /**
  * Wächter des Nachtlaufs (Plan 0048, E10; ADR 0033, Punkt 5), reine Logik: Befunde aus dem Zustand `data/raw` nach dem
- * Lauf, dazu das Archiv der Rohseiten aus dem Bericht (ADR 0026, Nachtrag) und die letzte Messung der CI (ADR 0045), und
- * der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen) macht der Job `waechter` in
+ * Lauf, dazu Sprünge nach oben (ADR 0046) und das Archiv der Rohseiten (ADR 0026, Nachtrag) aus dem Bericht und die
+ * letzte Messung der CI (ADR 0045), und der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen) macht der Job `waechter` in
  * `.github/workflows/nightly.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
  */
 import { createHash } from "node:crypto";
@@ -22,6 +22,7 @@ type WatchKind =
   | "anbieter"
   | "umstellung"
   | "klaerfall"
+  | "sprung"
   | "rohseiten"
   | "messung"
   | "ungemessen";
@@ -160,19 +161,32 @@ function measurementFindings(m: Measurement): WatchFinding[] {
 }
 
 /**
+ * Viel mehr Termine als am Vortag (Plan 0068, E4). Sie erscheinen trotzdem; ob sie stimmen, sieht nur ein Mensch auf der
+ * Seite des Anbieters. Der Befund steht eine Nacht da, danach ist der höhere Stand der Vorstand.
+ */
+const jumpFindings = (jumps: NightlyReport["build"]["jumps"]): WatchFinding[] =>
+  (jumps ?? []).map((j) => ({
+    subject: j.provider,
+    kind: "sprung",
+    reason: `${j.before} → ${j.after} künftige Termine: neues Programm oder erfunden?`,
+  }));
+
+/**
  * Befunde des Wächters (E10) aus dem ganzen Zustand nach dem Lauf, nicht nur aus den Anbietern des Laufs (ein Lauf mit
  * `only` sähe sonst eine Teilmenge und schlösse das Issue falsch; Arch-Review S2, M1). Gezählt werden die Anbieter
  * des Katalogs, die der Nachtlauf abruft (`role: anbieter`, ohne `skipCrawl`). `today` ist das Datum des Laufs.
  * Scheitern alle Einheiten seit mindestens einem Tag, steht eine Zeile `anbieter` statt einer je Seite. Dazu kommen
- * die Klärfälle des Entdeckens aus `discover` (`data/discover/*.json`, Plan 0050, S2b), ein fehlendes Archiv der
- * Rohseiten und die letzte Messung der CI. Das Archiv betrifft nur diese Nacht und steht deshalb nicht im Zustand, sondern
- * im Bericht; die Messung holt der Workflow.
+ * die Klärfälle des Entdeckens aus `discover` (`data/discover/*.json`, Plan 0050, S2b), Sprünge nach oben, ein fehlendes
+ * Archiv der Rohseiten und die letzte Messung der CI. Sprünge und Archiv betreffen nur diese Nacht und stehen deshalb
+ * nicht im Zustand, sondern im Bericht; die Messung holt der Workflow.
  */
 export function watchFindings(i: {
   raws: Readonly<Record<string, ProviderRaw>>;
   catalog: ReadonlyArray<{ id: string; role: string; skipCrawl?: unknown }>;
   discover: DiscoverStates;
   today: string;
+  /** Sprünge nach oben aus dem Bericht des Laufs (Plan 0068, E4). Pflicht, damit es niemand vergisst */
+  jumps: NightlyReport["build"]["jumps"] | undefined;
   /** Archiv der Rohseiten aus dem Bericht des Laufs; gemeldet wird nur ein Fehler (Plan 0066, E3). Pflicht, damit es niemand vergisst */
   rawPages: NightlyReport["rawPages"] | undefined;
   /** Letzte Messung der CI (Plan 0067, E5). Pflicht, damit es niemand vergisst */
@@ -204,7 +218,7 @@ export function watchFindings(i: {
     out.push(...beilageFindings(providerId, raw, i.today));
     out.push(...emptyFinding(providerId, Object.values(raw.units), i.today));
   }
-  out.push(...klaerfallFindings(i.discover));
+  out.push(...klaerfallFindings(i.discover), ...jumpFindings(i.jumps));
   if (i.rawPages && "error" in i.rawPages)
     out.push({ subject: "nachtlauf", kind: "rohseiten", reason: `kein Archiv: ${i.rawPages.error}` });
   out.push(...measurementFindings(i.measurement));

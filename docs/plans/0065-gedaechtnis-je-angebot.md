@@ -293,7 +293,7 @@ Der Build ist reine Rechnung: Aus den gespeicherten Lesungen jeder Nacht (Git-Hi
 
 | In 57 Nächten | heutiger Code | mit Stufe 1 |
 |---|---|---|
-| Titelwechsel | 5.769 | 323 |
+| Titelwechsel | 5.769 | 327 |
 | Wechsel bei Kategorie und Themen | 1.782 | 88 |
 | Wechsel beim Preis | 2.037 | 284 |
 | Wechsel beim Alter | 569 | 154 |

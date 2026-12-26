@@ -14,6 +14,7 @@ import {
   unitIdOf,
   unitsOf,
 } from "./units.ts";
+import { asRead, type ReadOffer } from "./wording.ts";
 
 const page = (url: string, over: Partial<Anbieter["programme"][number]> = {}): Anbieter["programme"][number] => ({
   url,
@@ -209,24 +210,26 @@ function ev(title: string, format: RawEvent["format"], schedule: RawEvent["sched
   });
 }
 const unit = (id: string, events: RawEvent[], failed = false): UnitEvents => ({ id, failed, events });
-const offer = (title: string, format: Offer["format"], days: string[], id = "aaaaaaaa"): Offer =>
-  OfferSchema.parse({
-    id,
-    providerId: "fam",
-    venueId: "fam",
-    title,
-    summary: "Für Babys.",
-    category: "babykurse",
-    topics: ["pekip"],
-    format,
-    registration: "mit-anmeldung",
-    cost: "kostenpflichtig",
-    sessions: days.map((d) => ({ start: `${d}T10:00:00+01:00`, end: `${d}T11:00:00+01:00` })),
-    availability: { status: "unbekannt", checkedAt: "2026-10-26T05:00:00+01:00" },
-    url: "https://example.org/a",
-    sourceUrl: "https://example.org/a",
-  });
-const run = (units: UnitEvents[], previous?: Offer[]) => matchUnits(units, { previous, horizon: W, freeDays: {} });
+const offer = (title: string, format: Offer["format"], days: string[], id = "aaaaaaaa"): ReadOffer =>
+  asRead(
+    OfferSchema.parse({
+      id,
+      providerId: "fam",
+      venueId: "fam",
+      title,
+      summary: "Für Babys.",
+      category: "babykurse",
+      topics: ["pekip"],
+      format,
+      registration: "mit-anmeldung",
+      cost: "kostenpflichtig",
+      sessions: days.map((d) => ({ start: `${d}T10:00:00+01:00`, end: `${d}T11:00:00+01:00` })),
+      availability: { status: "unbekannt", checkedAt: "2026-10-26T05:00:00+01:00" },
+      url: "https://example.org/a",
+      sourceUrl: "https://example.org/a",
+    }),
+  );
+const run = (units: UnitEvents[], previous?: ReadOffer[]) => matchUnits(units, { previous, horizon: W, freeDays: {} });
 const titles = (r: ReturnType<typeof run>) => r.units.map((u) => u.events.map((e) => `${e.title}/${e.format}`));
 
 describe("matchUnits (E12)", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
-import type { Offer, OffersFile, Session } from "../../../src/domain/schema.ts";
+import type { Session } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import {
   assignIds,
@@ -14,6 +14,7 @@ import {
   SAME_SOURCE_SESSIONS,
   sameOfferTwice,
 } from "./stable-ids.ts";
+import { asRead, type ReadOffer } from "./wording.ts";
 
 const { providers, file: fixtures } = loadFixtures();
 const HORIZON = { from: "2026-10-05", to: "2027-02-05" };
@@ -50,20 +51,18 @@ const draft = (over: Partial<Draft> = {}): Draft => ({
   sourceUrl: "https://example.org/turnverein",
   ...over,
 });
-const old = (id: string, over: Partial<Draft> = {}): Offer => ({ id, ...draft(over) });
-const prev = (offers: Offer[], horizon = HORIZON): OffersFile => ({
-  generatedAt: "2026-10-05T06:00:00+02:00",
-  horizon,
-  offers,
-});
-const run = (drafts: Draft[], previous: OffersFile | undefined, horizon = HORIZON) =>
+type Previous = Parameters<typeof assignIds>[0]["previous"];
+const old = (id: string, over: Partial<Draft> = {}): ReadOffer => asRead({ id, ...draft(over) });
+const prev = (offers: ReadOffer[], horizon = HORIZON): NonNullable<Previous> => ({ horizon, offers });
+const run = (drafts: Draft[], previous: Previous, horizon = HORIZON) =>
   assignIds({ drafts, previous, providers, horizon });
 const idOf = (r: ReturnType<typeof run>, title: string) => r.offers.find((o) => o.title === title)?.id;
 
 describe("assignIds – Stufe 0", () => {
   it("unveränderter Bestand behält alle IDs", () => {
     const drafts = fixtures.offers.map(({ id: _id, ...d }) => d);
-    const r = assignIds({ drafts, previous: fixtures, providers, horizon: fixtures.horizon });
+    const previous = prev(fixtures.offers.map(asRead), fixtures.horizon);
+    const r = assignIds({ drafts, previous, providers, horizon: fixtures.horizon });
     expect(r.offers.map((o) => o.id).sort()).toEqual(fixtures.offers.map((o) => o.id).sort());
     expect(r.notes[0]).toBe(
       `IDs: ${fixtures.offers.length} gleicher Schlüssel, 0 gleiche Termine, 0 ähnlicher Titel, 0 neu, 0 weggefallen`,
@@ -312,7 +311,7 @@ describe("assignIds – Teilung und neue IDs", () => {
 
 describe("checkIdContinuity", () => {
   it("meldet eine ID, die den Anbieter wechselt", () => {
-    const before = prev([old("aaaaaaaa")]);
+    const before = { generatedAt: "2026-10-05T06:00:00+02:00", horizon: HORIZON, offers: [old("aaaaaaaa")] };
     expect(checkIdContinuity(before, [old("aaaaaaaa")])).toEqual([]);
     expect(checkIdContinuity(before, [old("aaaaaaaa", { providerId: "familientreff-beispiel" })])).toEqual([
       "ID aaaaaaaa wechselt den Anbieter: turnverein-beispiel → familientreff-beispiel (Fehler in der Zuordnung)",
@@ -945,7 +944,7 @@ describe("assignIds – Stufe 2b streng wie eine Dublette (Arch-Review M1, m2)",
 });
 
 describe("assignIds – Erbe des Richters (Plan 0049, Nachtrag 2, B3; ADR 0041)", () => {
-  const withKeep = (drafts: Draft[], keepIds: Array<string | undefined>, previous: OffersFile) =>
+  const withKeep = (drafts: Draft[], keepIds: Array<string | undefined>, previous: Previous) =>
     assignIds({ drafts, keepIds, previous, providers, horizon: HORIZON });
 
   it("ein umbenanntes Angebot ohne Treffer in den Stufen erbt die alte ID", () => {
@@ -1020,7 +1019,7 @@ describe("assignIds – Durchgang 2 gegen die Ruhe (Plan 0061, E2)", () => {
       starts: d.sessions.map((s) => s.start).filter((s) => s.slice(0, 10) <= horizonTo),
     };
   };
-  const runR = (drafts: Draft[], resting: RestingSide[], previous: OffersFile | undefined = prev([])) =>
+  const runR = (drafts: Draft[], resting: RestingSide[], previous: Previous = prev([])) =>
     assignIds({ drafts, previous, providers, horizon: HORIZON, resting });
 
   it("B2: umformuliert nach der Lücke – Stufe 1 trifft die ruhende ID, mit Notiz und Zählung", () => {

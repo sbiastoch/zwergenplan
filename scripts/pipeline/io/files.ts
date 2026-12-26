@@ -4,14 +4,17 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
 import {
   type OffersFile,
   OffersFile as OffersFileSchema,
   type Provider,
   ProvidersFile,
 } from "../../../src/domain/schema.ts";
+import { DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { IdAcceptance, ProviderRaw } from "../lib/raw.ts";
 import { parseResting, type RestingFile } from "../lib/resting.ts";
+import type { RejectedPage } from "../lib/running-courses.ts";
 
 export const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const CATALOG = join(ROOT, "data/providers.yaml");
@@ -60,6 +63,35 @@ export function readIdAcceptanceOrWarn(dataDir: string, warn: (message: string) 
   } catch (e) {
     warn((e as Error).message);
     return [];
+  }
+}
+
+/** Zustand des Entdeckens einer Region (fehlt die Datei: leer) */
+export function readDiscoverState(dataDir: string, region: RegionId): DiscoverState {
+  const file = join(dataDir, "discover", `${region}.json`);
+  return existsSync(file) ? DiscoverState.parse(readJson(file)) : emptyState(region);
+}
+
+/** Zustände aller Regionen, für Entdecken, Pflege und Wächter (Plan 0050, S2b) */
+export const readDiscoverStates = (dataDir: string): DiscoverState[] =>
+  REGION_IDS.map((r) => readDiscoverState(dataDir, r));
+
+/**
+ * Programmseiten, die ein Mensch abgelehnt hat (`abgelehnt` mit `anbieter`, Plan 0049, E4), für den Build (Plan 0068,
+ * E2). Eine kaputte Datei bricht den Lauf nicht ab: Dann gilt keine Seite als abgelehnt, und rot wird `data:validate`.
+ */
+export function readRejectedPages(dataDir: string): { rejected: RejectedPage[]; warning?: string } {
+  try {
+    return {
+      rejected: readDiscoverStates(dataDir).flatMap((s) =>
+        s.abgelehnt.flatMap(({ anbieter, url }) =>
+          anbieter === undefined || url === undefined ? [] : [{ anbieter, url }],
+        ),
+      ),
+    };
+  } catch (e) {
+    const why = e instanceof Error ? e.message : String(e);
+    return { rejected: [], warning: `data/discover unlesbar, keine Seite abgelehnt: ${why}` };
   }
 }
 

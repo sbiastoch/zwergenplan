@@ -1,8 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { readIdAcceptance, readIdAcceptanceOrWarn, readResting, writeResting } from "./files.ts";
+import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
+import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
+import { readIdAcceptance, readIdAcceptanceOrWarn, readRejectedPages, readResting, writeResting } from "./files.ts";
 
 describe("readIdAcceptance (ADR 0041, Punkt 7)", () => {
   const dirs: string[] = [];
@@ -42,6 +44,54 @@ describe("readIdAcceptance (ADR 0041, Punkt 7)", () => {
     const yaml = "- anbieter: familientreff-beispiel\n  grund: Kurs neu zugeschnitten\n  datum: 2026-11-02\n";
     expect(readIdAcceptanceOrWarn(dataDir(yaml), (m) => warnings.push(m))).toHaveLength(1);
     expect(warnings).toHaveLength(1);
+  });
+});
+
+describe("readRejectedPages (Plan 0068, E2)", () => {
+  const dirs: string[] = [];
+  afterEach(() => {
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
+  const dataDir = (files: Record<string, string>) => {
+    const dir = mkdtempSync(join(tmpdir(), "zp-abgelehnt-"));
+    dirs.push(dir);
+    mkdirSync(join(dir, "discover"));
+    for (const [name, content] of Object.entries(files)) writeFileSync(join(dir, "discover", name), content);
+    return dir;
+  };
+  const page = (anbieter: string) => ({
+    anbieter,
+    url: `https://example.org/${anbieter}`,
+    grund: "falsch",
+    datum: "2026-12-01",
+  });
+  const state = (region: RegionId, abgelehnt: DiscoverState["abgelehnt"]) =>
+    JSON.stringify({ ...emptyState(region), abgelehnt });
+
+  it("liest abgelehnte Seiten aller Regionen, keine abgelehnten Anbieter, Hosts oder Funde", () => {
+    const [first, second] = REGION_IDS;
+    const dir = dataDir({
+      [`${first}.json`]: state(first, [
+        page("anbieter-a"),
+        { url: "https://example.org/fund", grund: "kein Angebot", datum: "2026-12-01" },
+        { host: "vermittler.example.org", grund: "Vermittler", datum: "2026-12-01" },
+        { id: "alter-anbieter", grund: "zurückgenommen", datum: "2026-12-01" },
+      ]),
+      [`${second}.json`]: state(second, [page("anbieter-b")]),
+    });
+    expect(readRejectedPages(dir)).toEqual({
+      rejected: ["anbieter-a", "anbieter-b"].map((anbieter) => ({ anbieter, url: `https://example.org/${anbieter}` })),
+    });
+  });
+
+  it("ohne Dateien nichts; eine kaputte bricht den Nachtlauf nicht ab, sondern meldet sich", () => {
+    expect(readRejectedPages(dataDir({}))).toEqual({ rejected: [] });
+    const [first, second] = REGION_IDS;
+    const broken = readRejectedPages(
+      dataDir({ [`${first}.json`]: state(first, [page("anbieter-a")]), [`${second}.json`]: "{kaputt" }),
+    );
+    expect(broken.rejected).toEqual([]);
+    expect(broken.warning).toMatch(/^data\/discover unlesbar, keine Seite abgelehnt: /);
   });
 });
 

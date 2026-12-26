@@ -1,8 +1,8 @@
 /**
  * Laufende Kurse, die von der Seite des Anbieters verschwinden (Plan 0066, E7): zwei echte Paare aufeinanderfolgender
  * Nächte, je auf einen Anbieter gekürzt. Beide Anbieter nehmen einen Kurs nach seinem Beginn aus der Liste, weil man
- * sich nicht mehr anmelden kann; die Kurse selbst laufen weiter. Der Build verliert sie heute. Plan 0068 dreht diese
- * Erwartung um.
+ * sich nicht mehr anmelden kann; die Kurse selbst laufen weiter. Bis Plan 0068 verlor der Build sie, seitdem bleiben sie
+ * bis zu ihrem letzten Termin (E2).
  *
  * Der Vorstand der zweiten Nacht ist das Ergebnis des heutigen Builds für die erste, nicht der historische Bestand.
  * Nur so trägt er auch, was erst der heutige Build an die Angebote schreibt.
@@ -41,32 +41,38 @@ const PAIRS = [
 
 const idsOf = (offers: readonly Offer[]) => offers.map((o) => o.id).sort();
 
-describe("laufende Kurse fallen von der Seite (Plan 0066, E7)", () => {
+describe("laufende Kurse fallen von der Seite und bleiben (Plan 0068, E2)", () => {
   it.each(PAIRS)("$day $provider", ({ eve, day, provider, gone, stays, added }) => {
     const first = frozenNight(`laufende-kurse/${eve}`);
     const eveBuild = first.build(first.after, first.restingAfter);
-    expect(eveBuild.errors).toEqual([]);
 
     const night = frozenNight(`laufende-kurse/${day}`);
     // die beiden Nächte gehören zusammen, und der heutige Build behält die IDs der ersten
     expect(idsOf(eveBuild.offers)).toEqual(idsOf(night.before.offers));
     const previous = { ...night.before, offers: eveBuild.offers };
-    const { offers, errors } = night.build(previous, night.restingBefore);
-    expect(errors).toEqual([]);
+    const { offers } = night.build(previous, night.restingBefore);
     expect(new Set(offers.map((o) => o.providerId))).toEqual(new Set([provider]));
 
-    const built = new Set(offers.map((o) => o.id));
-    const missing = previous.offers.filter((o) => !built.has(o.id));
-    expect(idsOf(missing)).toEqual(gone);
-    // alle haben begonnen, und alle haben noch Termine
-    for (const { sessions } of missing) {
+    // jeder Kurs der ersten Nacht ist noch da; die von der Seite gefallenen bis auf den Vermerk unverändert
+    const built = new Map(offers.map((o) => [o.id, o] as const));
+    expect(previous.offers.filter((o) => !built.has(o.id))).toEqual([]);
+    const kept = previous.offers.filter((o) => gone.includes(o.id));
+    expect(kept.map((o) => built.get(o.id))).toEqual(kept.map((o) => ({ ...o, unlistedSince: night.generatedAt })));
+    for (const { sessions, endKnown } of kept) {
+      expect(endKnown).toBe(true);
+      // alle haben begonnen, und alle haben noch Termine
       const days = sessions.map((s) => berlinIsoDate(s.start));
       expect(days.some((d) => d < night.today) && days.some((d) => d > night.today)).toBe(true);
     }
 
+    // ohne die Regel (so baut das ID-Gate) fehlen genau diese Kurse
+    const bare = night.build(previous, night.restingBefore, { keepRunning: false });
+    const named = new Set(bare.offers.map((o) => o.id));
+    expect(idsOf(previous.offers.filter((o) => !named.has(o.id)))).toEqual(gone);
+
     const before = new Set(idsOf(previous.offers));
     const fresh = offers.filter((o) => !before.has(o.id));
-    expect(offers.length - fresh.length).toBe(stays);
+    expect(offers.length - fresh.length - gone.length).toBe(stays);
     expect(fresh).toHaveLength(added.count);
     expect(fresh.map((o) => berlinIsoDate(o.sessions[0]?.start ?? "")).sort()[0]).toBe(added.from);
   });

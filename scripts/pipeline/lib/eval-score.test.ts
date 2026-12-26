@@ -115,6 +115,30 @@ describe("toEvalOffers", () => {
     ]);
   });
 
+  it("Maßstab ist die Seite: ohne behaltene Kurse und mit dem gelesenen Titel (ADR 0046)", () => {
+    const listed: Offer = {
+      id: "dddddddd",
+      providerId: treff.id,
+      venueId: VENUE,
+      title: "Babymassage (dienstags)",
+      readTitle: "Kurs Babymassage",
+      summary: "x",
+      category: "babykurse",
+      topics: ["babymassage"],
+      format: "kurs",
+      registration: "mit-anmeldung",
+      cost: "kostenpflichtig",
+      endKnown: true,
+      availability: { status: "frei", checkedAt: "2026-10-04T10:00:00+02:00" },
+      url: "https://example.org/d",
+      sourceUrl: "https://example.org/d",
+      sessions: [{ start: "2026-10-13T10:00:00+02:00", end: "2026-10-13T11:00:00+02:00" }],
+    };
+    const kept: Offer = { ...listed, id: "eeeeeeee", unlistedSince: "2026-10-11T03:00:00+02:00" };
+    const got = toEvalOffers([listed, kept], { from: "2026-10-11", to: "2027-02-04" });
+    expect(got.map((o) => [o.id, o.title])).toEqual([["dddddddd", "Kurs Babymassage"]]);
+  });
+
   it("übernimmt category aus dem Angebot (Plan 0037, E10)", () => {
     const o = {
       id: "cccccccc",

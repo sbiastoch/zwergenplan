@@ -249,6 +249,21 @@ export const OfferFields = z.strictObject({
    * fehlt bei Angeboten, die vor Plan 0043 schon da waren
    */
   listedAt: Instant.optional(),
+  /**
+   * Nur für die Pipeline (Plan 0068, E1), nicht in den Daten der Website: zuletzt gelesener Titel, wenn `title`
+   * festgehalten ist. Fehlt er, ist `title` der gelesene.
+   */
+  readTitle: z.string().min(1).max(140).optional(),
+  /**
+   * Nur für die Pipeline (Plan 0068, E1), nur bei Kursen: Nennt die Quelle das Ende (Einzeltermine, Enddatum oder
+   * Anzahl)? Fehlt bei Ständen vor Plan 0068.
+   */
+  endKnown: z.boolean().optional(),
+  /**
+   * Nur für die Pipeline (Plan 0068, E1): seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt
+   * nur für die Merkliste. Verschwindet, sobald eine Seite ihn wieder nennt.
+   */
+  unlistedSince: Instant.optional(),
 });
 
 export const Offer = OfferFields.refine((o) => categoriesOf(o.topics).length > 0, {

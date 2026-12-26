@@ -146,7 +146,6 @@ import {
   DISCOVER_CONCURRENCY,
   discoverArgsError,
   fetchAggregatorCandidates,
-  readDiscoverStates,
   runDiscover,
 } from "./io/discover.ts";
 import {
@@ -174,6 +173,7 @@ import {
   git,
   ROOT,
   readCatalog,
+  readDiscoverStates,
   readIdAcceptanceOrWarn,
   readJson,
   readPreviousOffers,
@@ -848,6 +848,7 @@ async function status() {
       catalog: readCatalog(),
       discover,
       today: report.date,
+      jumps: report.build.jumps,
       rawPages: report.rawPages,
       measurement: measurementOf(values.messung),
     });

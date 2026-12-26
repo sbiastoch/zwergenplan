@@ -229,6 +229,23 @@ describe("renderStatus (E10)", () => {
     expect(line(undefined)).toBeUndefined();
   });
 
+  it("Sprung nach oben in einer Zeile mit beiden Zahlen; ohne Sprung und in alten Berichten nichts (Plan 0068, E4)", () => {
+    const line = (build: Partial<NightlyReport["build"]>) => {
+      const base = report();
+      const r = NightlyReport.parse({ ...base, build: { ...base.build, ...build } });
+      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })
+        .split("\n")
+        .find((l) => l.includes("Sprung"));
+    };
+    const jumps = [
+      { provider: "a", before: 8, after: 1481 },
+      { provider: "b", before: 60, after: 180 },
+    ];
+    expect(line({ jumps })).toBe("- Sprung nach oben, künftige Termine: a 8 → 1.481, b 60 → 180");
+    expect(line({ jumps: [] })).toBeUndefined();
+    expect(line({})).toBeUndefined();
+  });
+
   it("gescheitertes Hochladen ist ein Fehler, einer vom Schreiben bleibt stehen (Plan 0066, E3)", () => {
     const written = { pages: 3, bytes: 9 };
     const uploaded = (rawPages: NightlyReport["rawPages"], upload: Parameters<typeof withRawPagesUpload>[1]) =>

@@ -1,0 +1,86 @@
+/**
+ * Laufende Kurse behalten (Plan 0068, E2; Plan 0065, Stufe 1), rein: Viele Anbieter nehmen einen Kurs von der Seite,
+ * sobald er begonnen hat. Wer ihn auf der Merkliste hat, verlöre ihn mitten im Kurs. Ein begonnener Kurs mit Anmeldung,
+ * dessen Ende die Quelle genannt hat, bleibt deshalb bis zu seinem letzten Termin im Bestand, auch wenn ihn keine Seite
+ * mehr nennt. Sichtbar ist er nur auf der Merkliste und per Link, denn „Entdecken“ zeigt keine begonnenen Kurse
+ * (`discoverable`, Plan 0053). Deshalb stört auch nicht, wenn derselbe Kurs daneben unter einer neuen ID steht.
+ */
+import type { Offer, Provider } from "../../../src/domain/schema.ts";
+import { berlinIsoDate } from "../../../src/domain/time.ts";
+import { isV2, type ProviderRaw } from "./raw.ts";
+import { unitIdOf } from "./units.ts";
+import { samePage } from "./url.ts";
+
+/** Programmseite, die ein Mensch abgelehnt hat (`abgelehnt` in `data/discover/<region>.json`, Plan 0049, E4) */
+export interface RejectedPage {
+  /** Katalog-ID */
+  anbieter: string;
+  url: string;
+}
+
+/**
+ * Angebote, die im Lauf davor auf einer Seite standen. Nur sie sind Vorgänger in Abgleich, Dublettenregel und Zuordnung;
+ * ein behaltener Kurs zählt dort wie ein ruhendes Angebot (ADR 0044). So ändert das Behalten an keiner ID etwas.
+ */
+export const listedOffers = (offers: readonly Offer[]): Offer[] => offers.filter((o) => o.unlistedSince === undefined);
+
+/** Begonnener Kurs mit Anmeldung und bekanntem Ende, dessen letzter Termin noch kommt */
+function isRunningCourse(offer: Offer, from: string): boolean {
+  const [first] = offer.sessions;
+  const last = offer.sessions.at(-1);
+  return (
+    offer.format === "kurs" &&
+    offer.registration === "mit-anmeldung" &&
+    offer.endKnown === true &&
+    first !== undefined &&
+    last !== undefined &&
+    berlinIsoDate(first.start) <= from &&
+    berlinIsoDate(last.start) >= from
+  );
+}
+
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Trifft eine ausgefüllte Adresse die Vorlage aus dem Katalog (`{von}`, `{bis}`)? */
+const fills = (template: string, url: string) =>
+  new RegExp(
+    `^${template
+      .split(/\{(?:von|bis)\}/)
+      .map(literal)
+      .join("\\d{4}-\\d{2}-\\d{2}")}$`,
+  ).test(url);
+
+const pageRejected = (offer: Offer, rejected: readonly RejectedPage[]) =>
+  rejected.some(
+    (r) => r.anbieter === offer.providerId && (samePage(r.url, offer.sourceUrl) || fills(r.url, offer.sourceUrl)),
+  );
+
+/** Kommt das Angebot von einer Seite, die als entfernt gilt (ADR 0033, Punkt 3: 14 Tage dauerhaft weg)? */
+const pageRemoved = (offer: Offer, provider: Provider, raw: ProviderRaw | undefined) =>
+  raw !== undefined &&
+  isV2(raw) &&
+  provider.programme.some((g) => raw.units[unitIdOf(g)]?.removedAt !== undefined && fills(g.url, offer.sourceUrl));
+
+/**
+ * Laufende Kurse des Vorstands, die in `next` fehlen und bleiben, mit dem Lauf, seit dem sie fehlen. Es gehen: Anbieter
+ * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt.
+ */
+export function runningCoursesToKeep(o: {
+  previous: readonly Offer[];
+  next: readonly Offer[];
+  providers: readonly Provider[];
+  raws: Readonly<Record<string, ProviderRaw>>;
+  rejected: readonly RejectedPage[];
+  from: string;
+  generatedAt: string;
+}): Offer[] {
+  const have = new Set(o.next.map((x) => x.id));
+  const byId = new Map(o.providers.map((p) => [p.id, p] as const));
+  return o.previous
+    .filter((old) => {
+      if (have.has(old.id) || !isRunningCourse(old, o.from)) return false;
+      const provider = byId.get(old.providerId);
+      if (provider?.role !== "anbieter" || !provider.venues.some((v) => v.id === old.venueId)) return false;
+      return !pageRejected(old, o.rejected) && !pageRemoved(old, provider, o.raws[old.providerId]);
+    })
+    .map((old) => ({ ...old, unlistedSince: old.unlistedSince ?? o.generatedAt }));
+}

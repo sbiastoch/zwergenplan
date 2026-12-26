@@ -17,6 +17,7 @@ import { isGated, mergeUnitStates } from "./refresh.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import type { InputLayout } from "./split.ts";
+import { asRead } from "./wording.ts";
 
 /** Anbieter → Einheiten mit neuer Fassung */
 export type GatedUnits = ReadonlyMap<string, ReadonlySet<string>>;
@@ -138,7 +139,8 @@ export function judgeInputOf(o: {
 }): JudgeInput {
   const lostIds = new Set(o.lost.map((x) => x.id));
   const kept = new Set((o.previous?.offers ?? []).map((x) => x.id).filter((id) => !lostIds.has(id)));
-  const keepers = o.a.offers.filter((x) => x.providerId === o.excerpt.id && kept.has(x.id));
+  // verglichen wird mit gelesenen Titeln, nicht mit festgehaltenen (Plan 0068, E1)
+  const keepers = o.a.offers.filter((x) => x.providerId === o.excerpt.id && kept.has(x.id)).map(asRead);
   const fresh: FreshEvent[] = o.events.map((event, index) => {
     const starts = eventStarts(event, o.window);
     const times = new Set(starts.map((s) => Date.parse(s)));
@@ -147,7 +149,7 @@ export function judgeInputOf(o: {
     );
     return { index, event, starts, taken };
   });
-  const lost: LostOffer[] = o.lost.map((x) => ({
+  const lost: LostOffer[] = o.lost.map(asRead).map((x) => ({
     id: x.id,
     title: x.title,
     venueId: x.venueId,

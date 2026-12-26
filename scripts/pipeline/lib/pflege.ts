@@ -25,6 +25,7 @@ import { isV2, type ProviderRaw, type UnitState } from "./raw.ts";
 import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
 import { unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
+import { asRead } from "./wording.ts";
 
 /** Eine Einheit fällt aus dem Vergleichsstand, wenn sie seit so vielen Kalendertagen `dauerhaft` scheitert (E2, Ziel 3) */
 const DURABLE_MIN_DAYS = 2;
@@ -172,6 +173,8 @@ export function simulateNight(o: {
       freeDays: o.freeDays,
       generatedAt: o.now,
       sources: {},
+      // Ein Kurs, den keine Seite mehr nennt, gilt hier nicht als vorhanden: Eine Seite, die ihn noch nennt, hat Ertrag
+      keepRunning: false,
     });
   const before = build({ ...others, [id]: { version: 2, units } }, o.catalog);
   const after = build(
@@ -182,9 +185,10 @@ export function simulateNight(o: {
     const batch = after.report.origins[x.id];
     return batch !== undefined && batch.startsWith(`${id}#`) && after.unitOf[batch] === o.unitId;
   };
-  const existing = before.file?.offers ?? [];
+  // verglichen wird mit gelesenen Titeln: ein festgehaltener verdeckte, was die Seite heute nennt (Plan 0068, E1)
+  const existing = (before.file?.offers ?? []).map(asRead);
   return {
-    candidate: (after.file?.offers ?? []).filter((x) => x.providerId === id && isCandidate(x)),
+    candidate: (after.file?.offers ?? []).filter((x) => x.providerId === id && isCandidate(x)).map(asRead),
     own: existing.filter((x) => x.providerId === id),
     neighbors: existing.filter((x) => x.providerId !== id),
     errors: [...before.report.errors, ...after.report.errors],

@@ -91,16 +91,28 @@ export function coreWords(title: string): string[] {
   return words(title).filter(isCore);
 }
 
-/** Widersprechende Gruppenkennung („Gruppe A“ / „Gruppe B“) oder widersprechender Zeitraum („Juni–Aug.“ / „Mai–Juli“). */
-export function conflictingLabels(a: string, b: string): boolean {
+const KIND = new Set(["krabbelgruppe", "miniclub", "club", "gruppe", "treff"]);
+
+/** Angebotsarten im Titel. Für Kernwörter sind sie Füllwörter; ohne Kernwort sagen nur sie, was stattfindet. */
+export function kindWords(title: string): string[] {
+  return words(title).filter((w) => KIND.has(w));
+}
+
+/** Widersprechende Gruppenkennung („Gruppe A“ / „Gruppe B“, „I“ / „I & II“) */
+export function conflictingGroups(a: string, b: string): boolean {
   const labels = (t: string) => new Set([...t.matchAll(GROUP_LABEL)].map((m) => m[1]));
+  return differ(labels(a), labels(b));
+}
+
+/** Widersprechende Gruppenkennung oder widersprechender Zeitraum („Juni–Aug.“ / „Mai–Juli“). */
+export function conflictingLabels(a: string, b: string): boolean {
   const periods = (t: string) =>
     new Set(
       words(t)
         .filter((w) => PERIOD.test(w))
         .map((w) => w.slice(0, 3)),
     );
-  return differ(labels(a), labels(b)) || differ(periods(a), periods(b));
+  return conflictingGroups(a, b) || differ(periods(a), periods(b));
 }
 
 /** Wochentagskürzel, für die Tokenfolge eines Titels ohne Kernwort (Plan 0061, E1.2). */

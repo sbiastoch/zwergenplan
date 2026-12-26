@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { birthCohort, cohortAge } from "./cohort.ts";
+import { birthCohort, cohortAge, sameCohort } from "./cohort.ts";
 
 describe("birthCohort (Plan 0053, E3)", () => {
   it.each([
@@ -45,6 +45,23 @@ describe("birthCohort (Plan 0053, E3)", () => {
     "Kurs für Babys ab Mai 2026",
   ])("kein Geburtszeitraum: %s", (title) => {
     expect(birthCohort(title)).toBeUndefined();
+  });
+});
+
+describe("sameCohort (Plan 0068, E3)", () => {
+  it.each([
+    ["Miniclub für Kinder geb. 09/2025–01/2026 (Freitag)", "Miniclub Fr: Kinder geb. ab 11/2025", false],
+    ["Miniclub geb. 09/2025–01/2026", "Miniclub geb. 09/2025–03/2026", false],
+    ["Miniclub geb. 04/2024–07/2024", "Miniclub Mo: Kinder geb. 04–07/2024", true],
+    ["PEKiP (Babys geb. Juli–Aug. 2026)", "PEKiP-Gruppe Babys Juli/Aug. 2026, Mi", true],
+    // dieselbe unvollständige Angabe, jede Nacht anders gelesen
+    ["Miniclub: Kinder geb. 11/2025–/2026 (Fr 10:00)", "Miniclub Fr: Kinder geb. ab 11/2025", true],
+    ["Miniclub Fr: Kinder geb. ab 11/2025", "Miniclub: Kinder geb. 11/2025 bis 2026", true],
+    // nur einer nennt einen
+    ["Miniclub (Freitag)", "Miniclub geb. 09/2025–01/2026", undefined],
+    ["Miniclub geb. 09/2025–01/2026", "Miniclub (Freitag)", undefined],
+  ])("„%s“ und „%s“: %s", (a, b, expected) => {
+    expect(sameCohort(a, b)).toBe(expected);
   });
 });
 

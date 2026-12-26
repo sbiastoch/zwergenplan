@@ -11,6 +11,7 @@ import { z } from "zod";
 import { type Offer, OfferFields, type OffersFile } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
 import { keyOf } from "./stable-ids.ts";
+import { asRead } from "./wording.ts";
 
 /** Ruhezeit in Berliner Kalendertagen (Nutzerentscheid N2 zu Plan 0061) */
 export const RESTING_DAYS = 56;
@@ -61,13 +62,17 @@ export function parseResting(value: unknown): { file: RestingFile } | { error: s
     : { error: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") };
 }
 
-/** Ruht ein Angebot ab `today`: seine Beginne ab heute bis `horizonTo`; ohne einen keiner. */
-function toEntry(
-  offer: Offer,
+/**
+ * Ruht ein Angebot ab `today`: seine Beginne ab heute bis `horizonTo`; ohne einen keiner. Auch ein laufender Kurs, den
+ * keine Seite mehr nennt, geht so in die Zuordnung ein (Plan 0068, E2).
+ */
+export function restingEntry(
+  published: Offer,
   generatedAt: string,
   today: string,
   previousHorizonTo: string,
 ): RestingEntry | undefined {
+  const offer = asRead(published);
   const cap = addDays(today, RESTING_SPAN_DAYS);
   const horizonTo = previousHorizonTo < cap ? previousHorizonTo : cap;
   const starts = offer.sessions
@@ -111,7 +116,7 @@ export function updateResting(o: {
   const entries: RestingEntry[] = [];
   for (const offer of o.previous?.offers ?? []) {
     if (out.has(offer.id) || !o.previous) continue;
-    const entry = toEntry(offer, o.generatedAt, today, o.previous.horizon.to);
+    const entry = restingEntry(offer, o.generatedAt, today, o.previous.horizon.to);
     if (entry) entries.push(entry);
   }
   for (const e of o.resting?.entries ?? []) {

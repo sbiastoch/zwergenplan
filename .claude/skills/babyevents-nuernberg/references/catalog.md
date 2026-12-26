@@ -48,6 +48,8 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 |---|---|
 | tote oder umgezogene URL | `programme`-Eintrag korrigieren |
 | neues Buchungssystem | `availability.system` und `availability.how` anpassen |
+| Seite hat ausgedient, war aber richtig | `programme`-Eintrag löschen, ohne `abgelehnt`. Begonnene Kurse mit Anmeldung und bekanntem Ende bleiben bis zum letzten Termin auf der Merkliste (ADR 0046) |
+| Seite gehörte nie zum Anbieter | `programme`-Eintrag löschen und die Seite in `abgelehnt` eintragen (SKILL.md, „Falsch angehängte Seite“); dann verschwinden auch ihre laufenden Kurse |
 | Schließung | Eintrag löschen, mit `id` und `publicId` in `abgelehnt` eintragen (SKILL.md, Abschnitt 2) und mit Grund in `references/excluded.md` vermerken; dann `pnpm pipeline nightly --build-only` (Angebote und `data/raw/<id>.json` fallen weg) vor `pnpm data:validate` |
 | neuer Veranstalter, mehrfach in Sammelkalendern | findet das Entdecken selbst; sonst von Hand als `anbieter` aufnehmen (SKILL.md, Abschnitt 3) |
 

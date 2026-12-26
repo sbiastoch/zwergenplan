@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { icsContextFor, icsForSeries } from "./ics.ts";
 import { SHORT_ID_PATTERN } from "./ids.ts";
-import { Venue } from "./schema.ts";
+import { OffersFile, Venue } from "./schema.ts";
 import { MIN_ADDRESS, type SiteProvider, toProviderDirectory, toSiteData, venueAddress } from "./site-data.ts";
 import { fixtureKey, loadFixtures } from "./test-fixtures.ts";
 import { berlinDate, berlinKey, parseIsoDate, toIcsUtc } from "./time.ts";
@@ -19,6 +19,15 @@ describe("toSiteData", () => {
       district: "Altstadt",
       geo: { lat: 49.4521, lon: 11.0767 },
     });
+  });
+
+  it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1)", () => {
+    const [first, ...rest] = file.offers;
+    if (!first) throw new Error("Fixture");
+    const internal = { readTitle: "Heute gelesen", endKnown: true, unlistedSince: file.generatedAt };
+    const stored = OffersFile.parse({ ...file, offers: [{ ...first, ...internal }, ...rest] });
+    expect(stored.offers[0]).toMatchObject(internal);
+    expect(toSiteData(providers, stored)).toEqual(site);
   });
 
   it("sortiert chronologisch nach erstem Termin", () => {

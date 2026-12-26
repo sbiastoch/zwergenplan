@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { EXTRACT_CATEGORIES } from "../../../src/domain/topics.ts";
 import { EXTRACT_KEY_PARTS } from "../io/extract.ts";
+import { promptHash } from "./eval-score.ts";
 import {
   checkExtraction,
   type ExtractContext,
@@ -180,6 +181,13 @@ describe("extractResponseSchema", () => {
       hash,
       "Antwortschema geändert → volle Neu-Extraktion (Plan 0037, E3); nur mit höherer Bremse und bewusst anpassen.",
     ).toBe("ab413b808c90");
+  });
+
+  it("Hash über Prompt und Antwortschema ist festgehalten: Nur eine gewollte neue Fassung ändert ihn (Plan 0068)", () => {
+    expect(
+      promptHash(EXTRACT_KEY_PARTS),
+      "Neue Fassung: Jede Seite wird neu gelesen, und das ID-Gate prüft jede (ADR 0041). Nur gewollt anpassen, nach einem Lauf von `pnpm pipeline eval` (evals/results.md nennt den Hash je Lauf).",
+    ).toBe("7b31b918b80b");
   });
 
   it("ohne $schema (die CLI lehnt Draft 2020-12 als Meta-Schema ab)", () => {

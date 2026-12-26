@@ -41,6 +41,9 @@ export function normalizeUrl(url: string): string | undefined {
   return `${bareHost(u)}${path}${params.length > 0 ? `?${params.join("&")}` : ""}`;
 }
 
+/** Dieselbe Seite: gleiche Vergleichsform (`normalizeUrl`); eine ungültige URL ist nur sich selbst gleich */
+export const samePage = (a: string, b: string): boolean => (normalizeUrl(a) ?? a) === (normalizeUrl(b) ?? b);
+
 /**
  * Dieselbe Website: gleicher Host oder einer ist Subdomain des anderen (`www.`, `info.`). Strenger als „letzte zwei
  * Teile“, damit zwei Seiten beim selben Baukasten-Hoster (`*.jimdofree.com`) nicht als eine gelten (Arch-Review S4b,

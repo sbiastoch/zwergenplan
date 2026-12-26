@@ -30,16 +30,27 @@ export function frozenNight(name: string) {
   };
   return {
     today,
+    generatedAt,
+    raws: input.raws,
     /** Vorstand und Ergebnis des Laufs */
     before: json(OffersFile, "offers-before.json.gz"),
     after: json(OffersFile, "offers.json.gz"),
     /** Ruhe vor und nach dem Lauf (Plan 0061, E2; Arch-Review E2, m4); bis zum ersten Lauf mit Ruhe leer */
     restingBefore: json(RestingFile, "ruhend.json.gz"),
     restingAfter: json(RestingFile, "ruhend-after.json.gz"),
-    /** Derselbe Lauf mit dem heutigen Build, mit derselben Funktion wie der Nachtlauf */
-    build(previous: OffersFile, resting: RestingFile): { offers: Offer[]; errors: string[] } {
-      const { file, report } = buildFromState({ ...input, previous, resting });
-      return { offers: file?.offers ?? [], errors: report.errors };
+    /**
+     * Derselbe Lauf mit dem heutigen Build, mit derselben Funktion wie der Nachtlauf, auf Wunsch mit anderen Lesungen.
+     * `keepRunning: false` baut wie das ID-Gate, ohne laufende Kurse, die keine Seite mehr nennt (Plan 0068, E2).
+     * Scheitert der Build, wirft er mit den Gründen.
+     */
+    build(
+      previous: OffersFile,
+      resting: RestingFile,
+      options: { keepRunning?: false; raws?: Readonly<Record<string, ProviderRaw>> } = {},
+    ): { file: OffersFile; offers: Offer[]; resting: RestingFile } {
+      const built = buildFromState({ ...input, previous, resting, ...options });
+      if (!built.file || !built.resting) throw new Error(`Build gescheitert: ${built.report.errors.join("; ")}`);
+      return { file: built.file, offers: built.file.offers, resting: built.resting };
     },
   };
 }

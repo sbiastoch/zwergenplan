@@ -23,7 +23,10 @@ import {
 } from "../lib/cost.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited } from "../lib/fetch.ts";
+import { gatedUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
+import { sessionJumps } from "../lib/jumps.ts";
+import type { ProviderRaw } from "../lib/raw.ts";
 import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
@@ -32,6 +35,7 @@ import {
   readCatalog,
   readPreviousOffers,
   readRawDir,
+  readRejectedPages,
   readResting,
   removeRaw,
   writeJson,
@@ -285,6 +289,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     today: o.today,
     now: () => generatedAt,
     sources,
+    before,
     ...(o.dryRun ? { dryRun: { overlayDir: outDir, target: join(o.runDir, "offers.json") } } : {}),
     freeDays: async () => freeDays,
   });
@@ -334,6 +339,8 @@ async function buildFromRaw(o: {
   today: string;
   now: () => string;
   sources: BuildInput["sources"];
+  /** Zustand vor dem Lauf: Einheiten mit neuer Fassung bekommen einmal ihren neuen Wortlaut (Plan 0068, E3) */
+  before?: Readonly<Record<string, ProviderRaw>>;
   /** Trockenlauf: Zustand dieses Laufs aus `overlayDir` überlagert data/raw, offers.json nach `target` */
   dryRun?: { overlayDir: string; target: string };
   freeDays?: typeof loadFreeDays;
@@ -351,6 +358,7 @@ async function buildFromRaw(o: {
 
   const raws = { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(o.dryRun.overlayDir) : {}) };
   const span = nightlyWindow(o.today).freeDaysSpan;
+  const refused = readRejectedPages(o.dataDir);
   const { file, report, notes, resting } = buildFromState({
     raws,
     catalog: o.catalog,
@@ -360,6 +368,9 @@ async function buildFromRaw(o: {
     freeDays: await (o.freeDays ?? loadFreeDays)(span.from, span.to),
     generatedAt: o.now(),
     sources: o.sources,
+    rejected: refused.rejected,
+    // nach dem Gate gelesen: Eine gehaltene Einheit steht hier mit ihrer alten Fassung
+    newVersion: gatedUnits(o.before ?? {}, raws),
   });
   let written: string | undefined;
   if (file) {
@@ -374,9 +385,15 @@ async function buildFromRaw(o: {
       offers: report.offers,
       sessions: report.sessions,
       errors: report.errors,
-      notes: [...(o.resting.warning ? [`Ruhe: ${o.resting.warning}`] : []), ...notes, ...report.notes],
+      notes: [
+        ...(o.resting.warning ? [`Ruhe: ${o.resting.warning}`] : []),
+        ...(refused.warning ? [refused.warning] : []),
+        ...notes,
+        ...report.notes,
+      ],
       ...(written ? { written } : {}),
       derivedCategories: report.derivedCategories,
+      ...(file && o.previous ? { jumps: sessionJumps(o.previous.offers, file.offers, o.today) } : {}),
     },
   };
 }

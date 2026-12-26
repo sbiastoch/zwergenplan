@@ -131,6 +131,8 @@ export const NightlyReport = z.object({
     written: z.string().optional(),
     /** Angebote mit aus den Themen abgeleiteter Kategorie (Übergang Plan 0037, E5); fehlt in älteren Berichten */
     derivedCategories: z.number().optional(),
+    /** Anbieter mit einem Sprung nach oben, künftige Termine davor und danach (Plan 0068, E4) */
+    jumps: z.array(z.object({ provider: z.string(), before: z.number(), after: z.number() })).optional(),
   }),
   /** Vorstand `data/offers.json` vor dem Lauf; fehlt ohne Vorstand */
   previous: z.object({ offers: z.number(), sessions: z.number() }).optional(),
@@ -360,6 +362,10 @@ export function rawPagesLine(r: NonNullable<NightlyReport["rawPages"]>): string 
   return `Rohseiten: ${de(r.pages)} Seiten, verschlüsselt ${megabytes} MB`;
 }
 
+/** Anbieter mit viel mehr Terminen als am Vortag (Plan 0068, E4) */
+const jumpsLine = (jumps: NonNullable<NightlyReport["build"]["jumps"]>) =>
+  `Sprung nach oben, künftige Termine: ${jumps.map((j) => `${j.provider} ${de(j.before)} → ${de(j.after)}`).join(", ")}`;
+
 /** Markdown für `pnpm pipeline status` und `$GITHUB_STEP_SUMMARY` (E10). */
 export function renderStatus(s: StatusInput): string {
   const r = s.report;
@@ -378,6 +384,7 @@ export function renderStatus(s: StatusInput): string {
         .map(([k, n]) => `${k} ${n}`)
         .join(", "),
     ...(r.rawPages ? [`- ${rawPagesLine(r.rawPages)}`] : []),
+    ...(r.build.jumps?.length ? [`- ${jumpsLine(r.build.jumps)}`] : []),
     "",
     ...gapLines(r),
     "| | Vorstand | neu | Differenz |",

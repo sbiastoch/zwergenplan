@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { addDays, addMonths, fromBerlinLocal } from "../../../src/domain/time.ts";
-import { type ProviderRaw, RawEvent } from "./raw.ts";
+import { isV2, type ProviderRaw, RawEvent } from "./raw.ts";
 import {
   type HistoryNight,
+  heldTitles,
   lostIds,
   type Night,
   newTitles,
@@ -13,6 +14,7 @@ import {
   replayNights,
   replayReport,
   runningCourses,
+  unlisted,
   wronglyNew,
 } from "./replay.ts";
 
@@ -145,6 +147,65 @@ describe("Messgrößen (Plan 0066, E6)", () => {
     expect(openEnded([night("2026-11-08", open, open), last])).toEqual({ courses: 1, sessions: 31 });
     expect(openEnded([])).toEqual({ courses: 0, sessions: 0 });
   });
+
+  it("ohne Beleg: Sagt das Angebot selbst, ob sein Ende bekannt ist, zählt nicht die Länge (Plan 0068, E1)", () => {
+    const long = weekly("2026-11-02", 33);
+    const nights = [
+      night(
+        "2026-11-09",
+        offer("lang-belegt", { sessions: long, endKnown: true }),
+        offer("kurz-offen", { endKnown: false }),
+        offer("lang-ohne-feld", { sessions: long }),
+      ),
+    ];
+    // zwei vom kurzen, 31 vom langen ohne Feld
+    expect(openEnded(nights)).toEqual({ courses: 2, sessions: 33 });
+  });
+
+  it("Kurse ohne Seite: nur in der letzten Nacht, doppelt bei gleichen Terminen desselben Anbieters (Plan 0068, E2)", () => {
+    const kept = (id: string, over: Partial<Offer> = {}) =>
+      offer(id, { unlistedSince: "2026-11-08T03:00:00+01:00", ...over });
+    const last = night(
+      "2026-11-09",
+      kept("allein", { sessions: weekly("2026-11-03", 4) }),
+      kept("doppelt"),
+      kept("nur-behalten", { sessions: weekly("2026-11-05", 4) }),
+      kept("auch-nur-behalten", { sessions: weekly("2026-11-05", 4) }),
+      offer("neu"),
+      offer("fremd", { providerId: "anderer", sessions: weekly("2026-11-03", 4) }),
+    );
+    const got = unlisted([night("2026-11-08", kept("gestern")), last]);
+    expect(got.courses.map((c) => c.id)).toEqual(["allein", "doppelt", "nur-behalten", "auch-nur-behalten"]);
+    expect(ids(got.twice)).toEqual(["2026-11-09 doppelt"]);
+    expect(unlisted([])).toEqual({ courses: [], twice: [] });
+  });
+
+  it("ein behaltener Kurs verdeckt weder den Wechsel seiner ID noch ein falsches „neu“ (Plan 0068, E2)", () => {
+    const before = offer("alt", { sessions: weekly("2026-11-02", 5) });
+    const kept = { ...before, unlistedSince: "2026-11-07T03:00:00+01:00" };
+    // die neue Lesung nennt nur die künftigen Termine: ein Kurs, der noch nicht begonnen hat, also „neu“
+    const other = offer("anders", { title: "Neuer Titel", sessions: weekly("2026-11-09", 4) });
+    const report = replayReport({
+      real: [night("2026-10-31", before), night("2026-11-07", kept, other)],
+      played: [night("2026-10-31", before), night("2026-11-07", before)],
+      failed: [],
+    });
+    expect(ids(report.real.lostIds)).toEqual(["2026-11-07 alt"]);
+    expect(report.real.wronglyNew).toMatchObject({ reported: 1, known: [{ id: "anders" }] });
+    expect(report.played.lostIds).toEqual([]);
+    expect(report.real.unlisted).toMatchObject({ courses: [{ id: "alt" }], twice: [{ id: "alt" }] });
+  });
+
+  it("festgehaltene Titel: nur in der letzten Nacht, mit denen, die im Kern anders lauten (Plan 0068, E3)", () => {
+    const reworded = offer("a", { title: "Babymassage am Montag", readTitle: "Babymassage (montags)" });
+    const other = offer("b", { title: "Klassik für Kinder: Peter und der Wolf", readTitle: "Konzert für Kinder" });
+    const nights = [night("2026-11-08", other, other), night("2026-11-09", reworded, other, offer("c"))];
+    expect(heldTitles(nights)).toEqual({
+      held: 2,
+      differ: [{ day: "2026-11-09", providerId: P, id: "b", title: other.title, read: "Konzert für Kinder" }],
+    });
+    expect(heldTitles([])).toEqual({ held: 0, differ: [] });
+  });
 });
 
 /** wöchentlicher Treff am Mittwoch */
@@ -226,6 +287,31 @@ describe("replayNights: Kette durch den echten Build (Plan 0066, E5)", () => {
     expect(r.ids).toEqual(["2026-11-03 aaaaaaaa", "2026-11-04 ", "2026-11-05 aaaaaaaa"]);
   });
 
+  it("neue Fassung: Der Wortlaut hält nur bei gleicher Fassung, wie im Nachtlauf (Plan 0068, E3)", () => {
+    /** dieselbe Nacht mit anderem Schlüssel (geänderte Seite) und der genannten Fassung */
+    const version = (n: HistoryNight, inputHash: string, partsHash: string): HistoryNight => ({
+      ...n,
+      raws: Object.fromEntries(
+        Object.entries(n.raws).map(([id, raw]) => {
+          if (!isV2(raw)) throw new Error("V2 erwartet");
+          const units = Object.entries(raw.units).map(([u, state]) => [u, { ...state, inputHash, partsHash }]);
+          return [id, { ...raw, units: Object.fromEntries(units) }];
+        }),
+      ),
+    });
+    const reworded = [event({ title: "Krabbeltreff, offen" })];
+    const nights = (second: string) => [
+      version(history("2026-11-03", [event()], [treff("aaaaaaaa")]), "h1", "f1"),
+      version(history("2026-11-04", reworded, [treff("bbbbbbbb")]), "h2", second),
+    ];
+    const titles = (second: string) =>
+      played(nights(second))
+        .played.at(-1)
+        ?.offers.map((o) => o.title);
+    expect(titles("f1")).toEqual(["Offener Krabbeltreff"]);
+    expect(titles("f2")).toEqual(["Krabbeltreff, offen"]);
+  });
+
   it("scheitert der Build, steht die Nacht mit Grund da, und es geht mit dem letzten Stand weiter", () => {
     const contradiction = [event(), event({ cost: "kostenpflichtig" })];
     const nights = [
@@ -254,6 +340,8 @@ describe("replayNights: Kette durch den echten Build (Plan 0066, E5)", () => {
     const text = renderReplay(report);
     expect(text).toContain("| Laufende Kurse bis zum letzten Termin | 0 von 1 (0 %) | 0 von 0 |");
     expect(text).toContain("| Neue Titel | 1 von 1 (100 %) | 0 von 2 (0 %) |");
+    expect(text).toContain("| Kurse ohne Seite in der letzten Nacht, davon auch unter anderer ID | 0, 0 | 0, 0 |");
+    expect(text).toContain("| Festgehaltene Titel in der letzten Nacht, davon im Kern anders | 0, 0 | 0, 0 |");
     expect(text).toContain("Jeder Build gelang.");
     expect(report.real.runningCourses.gone).toEqual([
       { day: "2026-11-10", providerId: P, id: "weg", title: "Angebot weg" },

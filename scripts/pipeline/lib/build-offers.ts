@@ -18,7 +18,8 @@ import {
   type RawEvent,
   rawExtracted,
 } from "./raw.ts";
-import { type RestingEntry, type RestingFile, updateResting } from "./resting.ts";
+import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
+import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
 import { expandSchedule } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import { mergeParts } from "./split.ts";
@@ -31,8 +32,11 @@ import {
   sharedWindow,
   unionSessions,
   windowKey,
+  withPastSessions,
 } from "./stable-ids.ts";
-import { KANDIDATEN, type MatchWindow, matchUnits, unitsOf } from "./units.ts";
+import { KANDIDATEN, type MatchWindow, matchUnits, unitsOf, unitUrlOf } from "./units.ts";
+import { samePage } from "./url.ts";
+import { asRead, keepWording, placeNames, type ReadOffer } from "./wording.ts";
 
 export interface BuildInput {
   /** Rohdateien; die Reihenfolge der Namen bestimmt, wer bei Vereinigungen gewinnt */
@@ -63,6 +67,13 @@ export interface BuildInput {
    * Ruhe gibt `buildOffers` die fortgeschriebene zurück; fehlt sie, verhält es sich wie vor Plan 0061.
    */
   resting?: RestingFile | undefined;
+  /**
+   * Laufende Kurse behalten (Plan 0068, E2): der Zustand je Anbieter, für entfernte Seiten, und die abgelehnten Seiten.
+   * Fehlt es, bleibt keiner (Vergleichsbuilds von ID-Gate und Pflege).
+   */
+  keepRunning?: { raws: Readonly<Record<string, ProviderRaw>>; rejected: readonly RejectedPage[] } | undefined;
+  /** Batches aus Einheiten mit neuer Fassung: Ihre Angebote behalten den Wortlaut nicht (Plan 0068, E3) */
+  freshBatches?: ReadonlySet<string> | undefined;
 }
 
 /** Datenhorizont von `data/offers.json` im Nachtlauf: heute + 12 Monate (Plan 0032, E5; ADR 0003 bisher 4). */
@@ -80,6 +91,7 @@ export function batchesFromRaw(
   raws: Readonly<Record<string, ProviderRaw>>,
   providers: readonly Provider[],
   window: MatchWindow,
+  rejected: readonly RejectedPage[] = [],
 ): {
   batches: BuildInput["batches"];
   extracted: Set<string>;
@@ -123,11 +135,18 @@ export function batchesFromRaw(
     const orphans = Object.keys(raw.units)
       .filter((u) => u !== KANDIDATEN && !order.has(u))
       .sort();
+    // Eine verwaiste Einheit zählt weiter, bis die neue Seite gelesen ist. Eine abgelehnte Seite hat keine Nachfolgerin:
+    // Ihre Lesung entfällt sofort, auch bei `--build-only` (Plan 0068, E2)
+    const refused = new Set(
+      orphans.filter((u) => rejected.some((r) => r.anbieter === id && samePage(r.url, unitUrlOf(u)))),
+    );
+    for (const u of refused) notes.push(`data/raw/${id}.json: ${u} ist abgelehnt – entfällt`);
     const indexOf = (unit: string) =>
       unit === KANDIDATEN
         ? p.programme.length + orphans.length
         : (order.get(unit) ?? p.programme.length + orphans.indexOf(unit));
     const units = Object.entries(raw.units)
+      .filter(([unit]) => !refused.has(unit))
       .sort(([a], [b]) => indexOf(a) - indexOf(b) || a.localeCompare(b))
       .map(([unit, u]) => ({ id: unit, failed: u.status === "fehler", events: u.events.filter(own), state: u }));
     const matched = matchUnits(units, window);
@@ -181,6 +200,12 @@ export function buildFromState(o: {
   sources: BuildInput["sources"];
   /** ruhende Angebote (Plan 0061, E2): Nachtlauf, `--build-only` und alle Builds des ID-Gates */
   resting?: RestingFile | undefined;
+  /** abgelehnte Programmseiten (Plan 0068, E2): Ihre Lesung zählt nicht mehr, und ihre laufenden Kurse gehen */
+  rejected?: readonly RejectedPage[];
+  /** `false` in Vergleichsbuilds (ID-Gate, Pflege): Dort zählt nur, was die Seiten nennen (Plan 0068, E2) */
+  keepRunning?: false;
+  /** Einheiten mit neuer Fassung (`gatedUnits`): Dort gilt der neue Wortlaut (Plan 0068, E3) */
+  newVersion?: ReadonlyMap<string, ReadonlySet<string>>;
 }): {
   file?: OffersFile;
   report: BuildReport;
@@ -189,12 +214,23 @@ export function buildFromState(o: {
   resting?: RestingFile;
 } {
   const { horizon } = nightlyWindow(o.today);
-  // vor `buildOffers`: Abgleich und Vereinigung der Einheiten brauchen die freien Tage (Plan 0048, E6)
-  const { batches, extracted, notes, unitOf } = batchesFromRaw(o.raws, o.catalog, {
-    previous: o.previous?.offers,
-    horizon,
-    freeDays: o.freeDays,
+  // steht eine abgelehnte Seite wieder im Katalog, gilt der Katalog
+  const rejected = (o.rejected ?? []).filter((r) => {
+    const p = o.catalog.find((x) => x.id === r.anbieter);
+    return !(p?.role === "anbieter" && p.programme.some((g) => samePage(g.url, r.url)));
   });
+  // vor `buildOffers`: Abgleich und Vereinigung der Einheiten brauchen die freien Tage (Plan 0048, E6)
+  const { batches, extracted, notes, unitOf } = batchesFromRaw(
+    o.raws,
+    o.catalog,
+    { previous: listedOffers(o.previous?.offers ?? []).map(asRead), horizon, freeDays: o.freeDays },
+    rejected,
+  );
+  const freshBatches = new Set(
+    Object.entries(unitOf).flatMap(([name, unit]) =>
+      o.newVersion?.get(name.slice(0, name.lastIndexOf("#")))?.has(unit) ? [name] : [],
+    ),
+  );
   const built = buildOffers({
     batches,
     providers: o.catalog,
@@ -206,6 +242,8 @@ export function buildFromState(o: {
     perProviderStatus: true,
     extracted,
     ...(o.resting ? { resting: o.resting } : {}),
+    ...(o.keepRunning === false ? {} : { keepRunning: { raws: o.raws, rejected } }),
+    freshBatches,
   });
   return { ...built, notes, unitOf };
 }
@@ -398,10 +436,16 @@ function fromRaw(e: RawEvent, checkedAt: string, input: BuildInput, label: strin
     url: e.url,
     sourceUrl: e.sourceUrl,
   };
+  const { schedule } = e;
+  // nur bei Kursen: Nennt die Quelle das Ende? Einzeltermine, Enddatum oder Anzahl (Plan 0068, E1)
+  const endKnown =
+    e.format === "kurs"
+      ? { endKnown: schedule.kind === "dates" || schedule.until !== undefined || schedule.count !== undefined }
+      : {};
   // Einzeltermine je Termin, sonst am ersten Termin (ein Kurs passt zum Alter bei Beginn, ADR 0007)
   return e.format === "einmalig"
     ? young.map((s) => ({ ...base, ...capped(s), sessions: [s] }))
-    : [{ ...base, ...capped(first), sessions: young }];
+    : [{ ...base, ...capped(first), sessions: young, ...endKnown }];
 }
 
 /**
@@ -434,6 +478,15 @@ function predecessorOf(
   return first && { offer: first, byKey: false };
 }
 
+/**
+ * Termine einer zweiten Fassung dazu. Das Ende eines Kurses ist dann nur bekannt, wenn beide es nennen, sonst gälte
+ * eine bis zum Horizont fortgeschriebene Reihe als belegt (Plan 0068, E1).
+ */
+function withSessions(offer: Draft, other: Draft, sessions: Draft["sessions"]): Draft {
+  const union = { ...offer, sessions: unionSessions(offer.sessions, sessions) };
+  return offer.endKnown === undefined ? union : { ...union, endKnown: offer.endKnown && other.endKnown !== false };
+}
+
 const placeOf = (o: Draft) => `${o.providerId}|${o.venueId}|${o.format}`;
 /** Älteres `listedAt` zuerst, ein fehlendes gilt als älter (Bestand vor Plan 0043); dann die kleinere ID */
 const olderFirst = (a: Offer, b: Offer) => listedTime(a) - listedTime(b) || a.id.localeCompare(b.id);
@@ -456,7 +509,7 @@ function listedTime(o: Offer): number {
  */
 export function dropSameSourceDuplicates(
   candidates: readonly Candidate[],
-  previous: readonly Offer[],
+  previous: readonly ReadOffer[],
   from: string,
 ): { kept: Candidate[]; notes: string[] } {
   const notes: string[] = [];
@@ -495,9 +548,8 @@ export function dropSameSourceDuplicates(
       {
         ...high.c,
         offer: {
-          ...high.c.offer,
+          ...withSessions(high.c.offer, low.offer, outside),
           topics: unionTopics(high.c.offer.topics, low.offer.topics),
-          sessions: unionSessions(high.c.offer.sessions, outside),
         },
       },
       mergeKeep(high.c, low, notes),
@@ -643,8 +695,18 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     });
   }
 
-  // 2. Die Kursfortschreibung hängt an der Zuordnung (Schritt 5, ADR 0022)
-  const previous = input.previous?.offers ?? [];
+  // 2. Die Kursfortschreibung hängt an der Zuordnung (Schritt 5, ADR 0022). Vorgänger sind die Angebote, die zuletzt auf
+  // einer Seite standen, mit gelesenem Titel; behaltene Kurse zählen wie ruhende Angebote (Plan 0068, E2)
+  const shown = input.previous?.offers ?? [];
+  const shownById = new Map(shown.map((o) => [o.id, o] as const));
+  const previous = listedOffers(shown).map(asRead);
+  const resting = [
+    ...(input.resting?.entries ?? []).filter((e) => !shownById.has(e.id)),
+    ...shown.flatMap((o) => {
+      if (o.unlistedSince === undefined || !input.previous) return [];
+      return restingEntry(o, o.unlistedSince, input.horizon.from, input.previous.horizon.to) ?? [];
+    }),
+  ];
 
   // 3. Gleicher Fensterschlüssel (Plan 0015 E14, m3): Rang, dann Vereinigung (regelmäßig) bzw. Dublette (Kurs/Einzeltermin)
   const byKey = new Map<string, Candidate[]>();
@@ -665,7 +727,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
       } else if (offer.format !== "regelmaessig") {
-        offer = { ...offer, sessions: unionSessions(offer.sessions, other.offer.sessions) };
+        offer = withSessions(offer, other.offer, other.offer.sessions);
         notes.push(`${other.label}: gleicher Schlüssel wie ${best.label} – Termine zusammengeführt`);
       } else if (offer.title !== other.offer.title) {
         report.errors.push(
@@ -710,20 +772,32 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     drafts: deduped.kept.map((c) => c.offer),
     keepIds: deduped.kept.map((c) => c.keepId ?? undefined),
     keepVia: deduped.kept.map((c) => (c.keepId ? c.keepVia : undefined)),
-    previous: input.previous,
+    previous: input.previous && { horizon: input.previous.horizon, offers: previous },
     providers: input.providers,
     horizon: input.horizon,
-    ...(input.resting ? { resting: input.resting.entries } : {}),
+    resting,
   });
   assigned.offers.forEach((o, i) => {
     const c = deduped.kept[assigned.sources[i] ?? -1];
     if (c) report.origins[o.id] = c.batch;
   });
-  const previousById = new Map(previous.map((o) => [o.id, o] as const));
-  const restingById = new Map((input.resting?.entries ?? []).map((e) => [e.id, e] as const));
-  const offers = assigned.offers.map((o) =>
-    courseCohortAge(withListedAt(o, previousById.get(o.id), restingById.get(o.id), input)),
-  );
+  const restingById = new Map(resting.map((e) => [e.id, e] as const));
+  const wording = {
+    from: input.horizon.from,
+    sharedTo:
+      input.previous && input.previous.horizon.to < input.horizon.to ? input.previous.horizon.to : input.horizon.to,
+  };
+  const names = placeNames(input.providers);
+  const offers = assigned.offers.map((o) => {
+    const old = shownById.get(o.id);
+    // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
+    const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from) } : o;
+    const read = courseCohortAge(withListedAt(back, old, restingById.get(o.id), input));
+    // nach einer neuen Fassung gilt einmal ihr Wortlaut (Plan 0068, E3)
+    const fresh = input.freshBatches?.has(report.origins[o.id] ?? "") === true;
+    if (old === undefined || fresh) return read;
+    return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() });
+  });
   notes.push(...assigned.notes);
   for (const c of deduped.kept) if (c.derivedCategory) countDerived(c.offer.providerId);
   // 6. braucht IDs, deshalb nach der Zuordnung
@@ -750,7 +824,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   };
   const ids = new Set(offers.map((o) => o.id));
   const cutoff = Date.parse(input.generatedAt) - DAY_MS;
-  for (const old of previous) {
+  for (const old of shown) {
     const reason = carryReason(old.providerId);
     if (reason === undefined || ids.has(old.id)) continue;
     const owner = providerById.get(old.providerId);
@@ -765,6 +839,21 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     offers.push({ ...old, category: old.category ?? fallbackCategory(old.topics), sessions });
     ids.add(old.id);
     notes.push(`${old.id}: aus dem Altbestand übernommen (${reason}, Stand ${old.availability.checkedAt})`);
+  }
+
+  // 7b. Laufende Kurse, die keine Seite mehr nennt (Plan 0068, E2)
+  if (input.keepRunning) {
+    const stay = runningCoursesToKeep({
+      previous: shown,
+      next: offers,
+      providers: input.providers,
+      ...input.keepRunning,
+      from: input.horizon.from,
+      generatedAt: input.generatedAt,
+    });
+    offers.push(...stay);
+    if (stay.length > 0)
+      notes.push(`Laufende Kurse bleiben, obwohl keine Seite sie mehr nennt: ${stay.map((o) => o.id).join(", ")}`);
   }
 
   for (const [providerId, n] of [...derived].sort(([a], [b]) => a.localeCompare(b))) {
@@ -785,12 +874,15 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   if (report.errors.length > 0) return { report };
   // Ruhe fortschreiben (Plan 0061, E2): nur mit `file`, damit offers.json und ruhend.json zusammenpassen
   if (input.resting === undefined) return { file, report };
-  const resting = updateResting({
-    previous: input.previous,
-    resting: input.resting,
-    next: offers,
-    generatedAt: input.generatedAt,
-    horizon: input.horizon,
-  });
-  return { file, report, resting };
+  return {
+    file,
+    report,
+    resting: updateResting({
+      previous: input.previous,
+      resting: input.resting,
+      next: offers,
+      generatedAt: input.generatedAt,
+      horizon: input.horizon,
+    }),
+  };
 }

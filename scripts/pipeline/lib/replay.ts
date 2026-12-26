@@ -12,8 +12,11 @@ import { newOfferIds } from "../../../src/domain/news.ts";
 import type { Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, daysBetween, fromBerlinLocal, isoWeekday } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
+import { gatedUnits } from "./id-gate.ts";
 import type { ProviderRaw } from "./raw.ts";
 import type { RestingFile } from "./resting.ts";
+import { listedOffers } from "./running-courses.ts";
+import { sameCoreTitle } from "./similar.ts";
 
 /** Stand eines Nachtlaufs aus der Historie: seine Lesungen, sein Katalog, sein Ergebnis */
 export interface HistoryNight {
@@ -47,6 +50,7 @@ export interface Replay {
 export function replayNights(nights: Iterable<HistoryNight>, freeDays: Readonly<Record<string, string>>): Replay {
   const out: Replay = { real: [], played: [], failed: [] };
   let state: { file: OffersFile; resting: RestingFile } | undefined;
+  let before: HistoryNight["raws"] = {};
   for (const { commit, raws, catalog, offers: file, resting } of nights) {
     const day = file.horizon.from;
     out.real.push({ day, offers: file.offers });
@@ -63,10 +67,12 @@ export function replayNights(nights: Iterable<HistoryNight>, freeDays: Readonly<
         generatedAt: file.generatedAt,
         sources: {},
         resting: state.resting,
+        newVersion: gatedUnits(before, raws),
       });
       if (built.file) state = { file: built.file, resting: built.resting ?? state.resting };
       else out.failed.push({ day, commit, reason: built.report.errors.slice(0, 2).join("; ") });
     }
+    before = raws;
     out.played.push({ day, offers: state.file.offers });
   }
   return out;
@@ -75,7 +81,7 @@ export function replayNights(nights: Iterable<HistoryNight>, freeDays: Readonly<
 /** Anteil gemeinsamer Startzeiten, ab dem zwei Angebote „dieselben Termine“ haben */
 const SAME_DATES = 0.8;
 /**
- * Bis zum Feld „Ende bekannt“ (Plan 0065, Stufe 1): Der Build schreibt eine Regel ohne Ende bis zum Horizont fort. Am
+ * Für Stände ohne `endKnown` (vor Plan 0068): Der Build schreibt eine Regel ohne Ende bis zum Horizont fort. Am
  * Bestand vom 2026-12-26 trennt die Grenze genau: 15 Kurse liegen darüber, und keine ihrer Regeln nennt ein Ende; die
  * übrigen 180 liegen darunter, und jeder hat eins (Plan 0066, E6).
  */
@@ -98,6 +104,7 @@ function span(o: Offer): { first: string; last: string } | undefined {
 }
 
 function endKnown(o: Offer): boolean {
+  if (o.endKnown !== undefined) return o.endKnown;
   const s = span(o);
   return s !== undefined && daysBetween(s.first, s.last) <= MAX_KNOWN_SPAN_DAYS;
 }
@@ -154,6 +161,10 @@ export function runningCourses(nights: readonly Night[]): RunningCourses {
   }
   return out;
 }
+
+/** nur, was in dieser Nacht auf einer Seite stand: Ein behaltener Kurs soll keinen Wechsel seiner ID verdecken */
+const listed = (nights: readonly Night[]): Night[] =>
+  nights.map((n) => ({ day: n.day, offers: listedOffers(n.offers) }));
 
 const byId = (n: Night): ReadonlyMap<string, Offer> => new Map(n.offers.map((o) => [o.id, o] as const));
 
@@ -239,12 +250,39 @@ export function openEnded(nights: readonly Night[]): { courses: number; sessions
   return { courses: open.length, sessions: open.reduce((n, o) => n + futureStarts(o, end.day).size, 0) };
 }
 
+/** Behaltene Kurse der letzten Nacht (Plan 0068, E2) und die davon, deren Termine auch unter einer anderen ID stehen */
+export function unlisted(nights: readonly Night[]): { courses: Case[]; twice: Case[] } {
+  const end = nights.at(-1);
+  if (!end) return { courses: [], twice: [] };
+  const present = listedOffers(end.offers);
+  const courses = end.offers.filter((o) => o.unlistedSince !== undefined);
+  const twice = courses.filter((c) => {
+    const rest = futureStarts(c, end.day);
+    return present.some((o) => o.providerId === c.providerId && sameDates(rest, futureStarts(o, end.day), "smaller"));
+  });
+  return { courses: courses.map((o) => caseOf(end.day, o)), twice: twice.map((o) => caseOf(end.day, o)) };
+}
+
+/** Festgehaltene Titel der letzten Nacht (E3) und die davon, deren gelesener Titel im Kern anders lautet */
+export function heldTitles(nights: readonly Night[]): { held: number; differ: Array<Case & { read: string }> } {
+  const end = nights.at(-1);
+  const held = (end?.offers ?? []).flatMap((o) => (o.readTitle === undefined ? [] : [{ o, read: o.readTitle }]));
+  return {
+    held: held.length,
+    differ: held
+      .filter(({ o, read }) => !sameCoreTitle(o.title, read))
+      .map(({ o, read }) => ({ ...caseOf(end?.day ?? "", o), read })),
+  };
+}
+
 const measure = (nights: readonly Night[]) => ({
   offers: nights.at(-1)?.offers.length ?? 0,
   runningCourses: runningCourses(nights),
-  newTitles: newTitles(nights),
-  lostIds: lostIds(nights),
-  wronglyNew: wronglyNew(nights),
+  unlisted: unlisted(nights),
+  newTitles: newTitles(listed(nights)),
+  heldTitles: heldTitles(nights),
+  lostIds: lostIds(listed(nights)),
+  wronglyNew: wronglyNew(listed(nights)),
   openEnded: openEnded(nights),
 });
 
@@ -277,7 +315,15 @@ export function renderReplay(r: ReplayReport): string {
       share(c.stayed, c.stayed + c.gone.length + c.otherId.length),
     ),
     row("davon ganz verschwunden", (m) => de(m.runningCourses.gone.length)),
+    row(
+      "Kurse ohne Seite in der letzten Nacht, davon auch unter anderer ID",
+      ({ unlisted: u }) => `${de(u.courses.length)}, ${de(u.twice.length)}`,
+    ),
     row("Neue Titel", (m) => share(m.newTitles.changed, m.newTitles.kept)),
+    row(
+      "Festgehaltene Titel in der letzten Nacht, davon im Kern anders",
+      ({ heldTitles: h }) => `${de(h.held)}, ${de(h.differ.length)}`,
+    ),
     row("Verlorene IDs", (m) => de(m.lostIds.length)),
     row("Falsch „neu“ (Samstage)", (m) => share(m.wronglyNew.known.length, m.wronglyNew.reported)),
     row("Kurstermine ohne Beleg", ({ openEnded: o }) => `${de(o.sessions)} in ${de(o.courses)} Kursen`),

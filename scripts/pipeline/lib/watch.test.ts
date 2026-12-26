@@ -51,8 +51,8 @@ const v2 = (units: Record<string, UnitState>, beilagen?: ProviderRawV2["beilagen
   ...(beilagen ? { beilagen } : {}),
 });
 const catalogOf = (raws: Record<string, ProviderRaw>) => Object.keys(raws).map((id) => ({ id, role: "anbieter" }));
-/** Lage ohne Befunde außerhalb des Zustands: Archiv unbekannt (Lauf ohne `--rohseiten`), letzte Messung der CI grün */
-const quiet = { rawPages: undefined, measurement: { state: "gruen" } } as const;
+/** Lage ohne Befunde außerhalb des Zustands: kein Sprung, Archiv unbekannt (Lauf ohne `--rohseiten`), letzte Messung der CI grün */
+const quiet = { jumps: undefined, rawPages: undefined, measurement: { state: "gruen" } } as const;
 const find = (raws: Record<string, ProviderRaw>) =>
   watchFindings({ raws, catalog: catalogOf(raws), discover: [], today, ...quiet });
 
@@ -71,6 +71,20 @@ describe("watchFindings (Plan 0048, E10)", () => {
       { subject: "nachtlauf", kind: "rohseiten", reason: "kein Archiv: ENOSPC: no space left on device" },
     ]);
     expect(watchIssue(findings, today)).toContain("<!-- waechter: nachtlauf:rohseiten -->");
+  });
+
+  it("sprung je Anbieter mit beiden Zahlen, im Marker mit seiner Kennung (Plan 0068, E4)", () => {
+    const jumps = [{ provider: "schwimmschule-beispiel", before: 8, after: 481 }];
+    const findings = watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, jumps });
+    expect(findings).toEqual([
+      {
+        subject: "schwimmschule-beispiel",
+        kind: "sprung",
+        reason: "8 → 481 künftige Termine: neues Programm oder erfunden?",
+      },
+    ]);
+    expect(watchIssue(findings, today)).toContain("<!-- waechter: schwimmschule-beispiel:sprung -->");
+    expect(watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, jumps: [] })).toEqual([]);
   });
 
   describe("letzte Messung der CI (Plan 0067, E5)", () => {
