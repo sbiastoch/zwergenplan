@@ -1,6 +1,6 @@
 # Plan 0068 – Der Bestand erinnert sich: laufende Kurse, Wortlaut, Sprünge
 
-Status: in Umsetzung (Schritte 1 bis 6 umgesetzt, Branch `claude/dazzling-bell-3clsu6`)
+Status: in Umsetzung (Schritte 1 bis 7 umgesetzt, Branch `claude/dazzling-bell-3clsu6`; offen: Freigabe des Nutzers, dann Schritte 8 und 9)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkte 2 bis 7. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 4 (laufende Kurse bleiben bis zum letzten Termin), Nr. 5 (ein einmal formulierter Titel darf bleiben) und Nr. 6 (vier geprüfte Programmseiten aufnehmen, der Seitenfinder schlägt nur vor).
@@ -202,7 +202,7 @@ Jeder Schritt endet mit `pnpm verify`, bei Änderungen in `scripts/pipeline/lib/
 ## Abnahme
 
 - `nachspielen` zeigt die Zahlen aus „Ziele“. Weicht eine ab, wird der Grund hier notiert.
-- Der Trockenlauf bringt bei den Wassermäusen genau die Termine aus `lessons`. Dort wird auch der Befund `sprung` erwartet (heute 8 Termine, dann bis zu 86). Keine ID mit künftigem Termin geht ungeklärt verloren.
+- Der Trockenlauf bringt bei den Wassermäusen genau die Termine aus `lessons`. Dort wird auch der Befund `sprung` erwartet (heute 8 Termine, dann bis zu 86). Keine ID mit künftigem Termin geht ungeklärt verloren. **Erfüllt**, siehe „Trockenlauf“.
 - Nach der ersten Nacht auf `main`: `data:validate` grün; der ID-Vergleich aus E5 noch einmal; höchstens 4 % neue Titel (`nachspielen --seit <Vortag>`), ohne die drei Anbieter aus E5, deren Seiten neu gelesen werden (17 von rund 360 Angeboten).
 - Nach vier Wochen (Plan 0065): kein begonnener Kurs mit bekanntem Ende vorzeitig weg, im Mittel höchstens 2 % neue Titel je Nacht.
 
@@ -255,3 +255,13 @@ Kein Blocker, 2 Major, 6 Minor, alle behoben.
 - **Minor:** Nennt der Titel eine Zeitspanne, zählt jetzt auch das Ende (53 Titel). Am Tag des letzten Termins zählt der Termin von heute. Eine abgelehnte Seite mit `{von}` und `{bis}` beendet auch ihre laufenden Kurse. `pnpm eval freeze` nimmt keine behaltenen Kurse und den gelesenen Titel. Architektur und Skill sagen durchgehend, dass der Seitenfinder nur vorschlägt. Der Test für Ortsnamen prüft jetzt etwas.
 
 Noch einmal über alle 57 Nächte nachgespielt: vier Titelwechsel mehr (327 statt 323), alle anderen Zahlen unverändert. Die Angaben je Nacht unter „Messungen“ stammen aus dem Lauf davor.
+
+## Trockenlauf (2026-12-26)
+
+Lauf `51977129989` auf dem Branch mit den drei Anbietern aus E5, verglichen mit `data/offers.json` auf `main`:
+
+- **Keine ID mit künftigem Termin verloren**, elf neue Angebote. Der Richter wurde nicht gebraucht.
+- **Wassermäuse:** 8 → 86 künftige Termine, elf Kurse. Jeder Kurs hat genau die Termine aus `lessons`. Der Befund `sprung` steht im Bericht und im Issue-Text.
+- **BRK-Familienzentrum:** 53 → 62 künftige Termine, drei neue Angebote. Als Fehler bleibt nur die Seite, die seit dem 15.12. mit 404 antwortet.
+- **Hebanne Schulz:** 6 → 44 künftige Termine, fünf Rückbildungskurse, bei denen die Babys im Raum dabei sind.
+- 17 Titel wechselten, alle bei diesen drei Anbietern. Das ist die neue Fassung ihrer Seiten (E3, neue Fassung setzt einmal den neuen Wortlaut).
