@@ -10,6 +10,7 @@ import {
   nightlyCommitMessage,
   parseCommitLog,
   renderStatus,
+  withRawPagesUpload,
 } from "./report.ts";
 
 const NOW = new Date("2026-10-12T03:00:00+02:00");
@@ -212,6 +213,32 @@ describe("renderStatus (E10)", () => {
     expect(md).toContain("Live-Stand: aktuell (abc1234)");
     expect(md).toContain("<details><summary>Abruf</summary>");
     expect(md).toContain("# Abruf 2026-10-12");
+  });
+
+  it("Archiv der Rohseiten: Zahl und Größe, sonst der Fehler in einer Zeile; ohne Archiv nichts (Plan 0066, E3)", () => {
+    const line = (rawPages: NightlyReport["rawPages"]) => {
+      const r = report({ ...(rawPages ? { rawPages } : {}) });
+      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })
+        .split("\n")
+        .find((l) => l.includes("Rohseiten"));
+    };
+    expect(line({ pages: 1243, bytes: 4_061_234 })).toBe("- Rohseiten: 1.243 Seiten, verschlüsselt 4,1 MB");
+    expect(line({ error: "ENOSPC: kein Platz\nzweite Zeile" })).toBe(
+      "- Rohseiten: nicht aufgehoben (ENOSPC: kein Platz zweite Zeile)",
+    );
+    expect(line(undefined)).toBeUndefined();
+  });
+
+  it("gescheitertes Hochladen ist ein Fehler, einer vom Schreiben bleibt stehen (Plan 0066, E3)", () => {
+    const written = { pages: 3, bytes: 9 };
+    const uploaded = (rawPages: NightlyReport["rawPages"], upload: Parameters<typeof withRawPagesUpload>[1]) =>
+      withRawPagesUpload(report({ ...(rawPages ? { rawPages } : {}) }), upload).rawPages;
+    expect(uploaded(written, "success")).toEqual(written);
+    expect(uploaded(written, undefined)).toEqual(written);
+    expect(uploaded(written, "failure")).toEqual({ error: "Hochladen: failure" });
+    expect(uploaded(undefined, "skipped")).toEqual({ error: "Hochladen: skipped" });
+    // ohne Datei scheitert auch das Hochladen; die Ursache steht im ersten Fehler
+    expect(uploaded({ error: "ENOSPC" }, "failure")).toEqual({ error: "ENOSPC" });
   });
 
   it("ohne Bericht nur die Ampel", () => {

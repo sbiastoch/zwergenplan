@@ -43,7 +43,7 @@ ADR 0005 legte fest, dass die Wegzeit aus einer statischen GTFS-Matrix entsteht:
 7. **Filter in Minuten.** `wegzeit=20|30|45` ersetzt `umkreis=2|5|10` (km). Die Grenze wirkt nur, wenn die Wegzeit verfügbar ist.
 8. **„Haltestelle wählen“ entfällt** als Startpunkt-Quelle (ADR 0005, Fallback ohne GPS). Stadtteil, Standort und Kartenmitte decken das ab, eine Liste mit 570 Halten wäre schlecht bedienbar.
 9. **Startgebiet ist das Stadtgebiet Nürnberg.** Liegt der Startpunkt außerhalb, ist also kein Halt des Stadtgebiets in 800 m, gilt die Luftlinie mit dem Hinweis „außerhalb des Stadtgebiets“.
-10. **Neue devDependency `fflate`** (MIT, ohne Abhängigkeiten), nur in `scripts/pipeline/io` zum Entpacken.
+10. **Neue devDependency `fflate`** (MIT, ohne Abhängigkeiten), nur in `scripts/pipeline/io` zum Entpacken. **Ergänzt durch Plan 0066 (2026-12-26): auch zum Packen**, Nachtrag unten.
 
 ## Alternativen
 
@@ -70,3 +70,6 @@ ADR 0005 legte fest, dass die Wegzeit aus einer statischen GTFS-Matrix entsteht:
 
 Nutzerentscheid vom 2026-10-27: „Wähle auch Größenbudgets, die Sinn ergeben und nicht unmotiviert eng bemessen sind“. Die Umstellung des Nachtlaufs (Plan 0048) brachte Angebote an 7 weiteren Orten (netto, 82 → 89; 9 Orte neu); die Tabelle maß 65,06 kB gzip und riss das Budget von 64 kB, sodass kein Daten-Commit mehr ausgeliefert wurde. Neu gilt `Wegzeit-Daten` 120 kB: Platz für etwa 165 Orte, das 1,5-Fache aller 110 Orte des Katalogs (78,4 kB). Gegen Formatwachstum prüft `data:build` mit echten Daten höchstens 1,15 Byte gzip je Zelle im Feld `minutes` (gemessen 0,92). Ein Smoke-Test misst den Start mit gespeichertem Stadtteil und `?wegzeit=` mit echten Daten: LCP 2 112 ms (Gate 2 500 ms), die Tabelle ist gedrosselt erst nach 2 705 ms da. Die Größe verschiebt also, wann die gefilterte Liste erscheint (≈ 5 ms je Ort), nicht das LCP; das wird hingenommen (`docs/ideas.md`).
 
+## Nachtrag (2026-12-26, Plan 0066): `fflate` auch zum Packen
+
+Punkt 10 erlaubt `fflate` in `scripts/pipeline/io` zum Entpacken des Feeds. Das Archiv der Rohseiten (`io/raw-pages.ts`, ADR 0026, Nachtrag) packt damit auch. Der Ort bleibt derselbe, eine neue Abhängigkeit kommt nicht dazu.

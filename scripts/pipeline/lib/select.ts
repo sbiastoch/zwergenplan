@@ -4,6 +4,7 @@
  */
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { fillPlaceholders } from "./placeholders.ts";
+import { unitIdOf } from "./units.ts";
 
 /** Wie ein Katalog-Eintrag abgerufen wird (ADR 0025, Punkt 7 und 8). */
 type CrawlRole =
@@ -34,7 +35,8 @@ interface ProviderPlan {
   /** `seiten`: eigene Programmseiten (und zugeordnete Kandidaten); `kandidaten`: nur Kandidaten der Sammelkalender */
   via: "seiten" | "kandidaten";
   reason?: string;
-  pages: PageTask[];
+  /** mit der Kennung der Seite (`unitIdOf`), an der das Archiv der Rohseiten sie über Nächte findet (Plan 0066, E1) */
+  pages: Array<PageTask & { unit: string }>;
 }
 
 export interface FetchPlan {
@@ -72,7 +74,7 @@ export function planFetch(catalog: readonly Provider[], opts: { today: string; o
     else if (role.kind === "seiten" && p.role === "anbieter") {
       const pages = p.programme
         .filter((g) => g.use !== "info" && g.blocked === undefined)
-        .map((g) => pageTask(g, opts.today));
+        .map((g) => ({ ...pageTask(g, opts.today), unit: unitIdOf(g) }));
       plan.providers.push({ id: p.id, via: "seiten", pages });
     }
   }

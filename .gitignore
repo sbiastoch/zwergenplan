@@ -22,6 +22,11 @@ e2e/.artifacts/
 .claude/settings.local.json
 # Skill-Läufe / Altlasten
 runs/
+# Archiv der abgerufenen Seiten (Plan 0066): Seiten fremder Anbieter, nie committen. Private Schlüssel auch nicht
+/rohseiten/
+*.zpr
+*.pem
+!/scripts/pipeline/rohseiten.pub.pem
 __pycache__/
 # Agenten-Worktrees (eigene Checkouts mit eigener Konfiguration)
 .claude/worktrees/

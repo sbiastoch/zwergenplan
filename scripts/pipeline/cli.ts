@@ -8,6 +8,13 @@
  *                                               hashes.json und report.md; --compare = hashes.json der Vornacht.
  *                                               Kein Modell, nichts nach data/. --abruf beide ruft alles zweimal ab
  *                                               (alt, dann neu) und vergleicht (Plan 0048, S3); Hashes aus neu.
+ *   --rohseiten DATEI                           für `fetch` und `nightly` (Plan 0066, E3): jede Programmseite ungekürzt
+ *                                               (bei `render: browser` das gerenderte Dokument), verschlüsselt nach
+ *                                               DATEI. Ein Fehler dabei steht im Bericht und beendet den Lauf nicht.
+ *                                               Bei --abruf beide nur `neu`.
+ *   rohseiten DATEI --schluessel PRIVAT.PEM --out DIR
+ *                                               Archiv entschlüsseln und nach DIR auspacken (außerhalb des Repos, muss
+ *                                               leer sein): je Seite eine Datei, dazu index.json (Plan 0066, E4).
  *   --abruf alt|neu                             für jeden Befehl mit Abruf (Plan 0048, E8): neu (Standard seit N1) mit
  *                                               User-Agent zwergenplan und robots.txt, alt (Rückfall) mit Browser-UA.
  *   extract ID [--from DIR]                     Probe der Extraktion eines Anbieters mit dem Modell (Plan 0032, E4):
@@ -28,10 +35,11 @@
  *                                               Modell, ohne Bericht und kosten.csv; entfernt data/raw/<id>.json von
  *                                               Anbietern, die nicht mehr im Katalog stehen. Nach der Rücknahme eines
  *                                               Anbieters vor `pnpm data:validate`. Freie Tage aus dem Cache, sonst Netz.
- *   status [RUN_DIR] [--gates X] [--push X] [--report-only] [--waechter]
+ *   status [RUN_DIR] [--gates X] [--push X] [--rohseiten-upload X] [--report-only] [--waechter]
  *                                               Bericht des Nachtlaufs (E10) aus RUN_DIR/nightly.json (Standard
  *                                               runs/<heute>): Ampel nach E6, Fehler, Einbrüche, Kosten, Live-Stand.
- *                                               --gates/--push: Ausgang der Workflow-Schritte. Schreibt auch nach
+ *                                               --gates/--push/--rohseiten-upload: Ausgang der Workflow-Schritte
+ *                                               (der letzte: Archiv der Rohseiten, Plan 0066, E3). Schreibt auch nach
  *                                               $GITHUB_STEP_SUMMARY und `ampel=` nach $GITHUB_OUTPUT. Exit 1 bei
  *                                               rot, außer mit --report-only. --waechter: Befunde des Wächters
  *                                               (Plan 0048, E10) nach RUN_DIR/waechter.md (leer: nichts offen) und
@@ -174,6 +182,7 @@ import { EFFORTS } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly } from "./io/nightly.ts";
 import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
+import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import type { Candidate } from "./lib/candidate.ts";
@@ -223,7 +232,15 @@ import {
 import { fillPlaceholders } from "./lib/placeholders.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
-import { assessRun, NightlyReport, nightlyCommitMessage, renderStatus, type StepOutcome } from "./lib/report.ts";
+import {
+  assessRun,
+  NightlyReport,
+  nightlyCommitMessage,
+  rawPagesLine,
+  renderStatus,
+  type StepOutcome,
+  withRawPagesUpload,
+} from "./lib/report.ts";
 import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
 import { crawlScope } from "./lib/site-crawl.ts";
@@ -266,6 +283,9 @@ const { positionals, values } = parseArgs({
     basis: { type: "string" },
     "nur-messen": { type: "boolean", default: false },
     meiden: { type: "boolean", default: false },
+    rohseiten: { type: "string" },
+    "rohseiten-upload": { type: "string" },
+    schluessel: { type: "string" },
   },
 });
 const [command, ...args] = positionals;
@@ -326,7 +346,11 @@ async function fetchCmd() {
     setAbruf("neu");
     print("Abruf neu (User-Agent zwergenplan, robots.txt) zum Vergleich");
   }
-  const result = await fetchInputs(plan, catalog, date);
+  const kept: RawPage[] = [];
+  const result = await fetchInputs(plan, catalog, date, values.rohseiten ? { keep: (page) => kept.push(page) } : {});
+  const rawPages = values.rohseiten
+    ? saveRawPages(kept, { file: resolve(values.rohseiten), fetchedAt: toBerlinIso(new Date()) })
+    : undefined;
   const vergleich = alt
     ? renderAbrufVergleich(compareAbruf(alt.providers, result.providers), { alt: alt.adapters, neu: result.adapters })
     : "";
@@ -342,7 +366,7 @@ async function fetchCmd() {
     comparison: previous ? compareHashes(previous, result.providers) : undefined,
     crawlDelay: crawlDelayStats(),
   });
-  const full = `${report}${vergleich === "" ? "" : `\n${vergleich}`}`;
+  const full = [report, vergleich, rawPages ? `- ${rawPagesLine(rawPages)}\n` : ""].filter((x) => x !== "").join("\n");
   writeFileSync(join(out, "report.md"), full);
   print(full);
   print(`✓ ${out}`);
@@ -407,6 +431,18 @@ async function extractCmd(id: string) {
   print(`✓ ${join(outDir, `${id}.json`)}`);
 }
 
+/** Archiv der Rohseiten zurückholen (Plan 0066, E4) */
+function rohseitenCmd(file: string) {
+  // ohne Standard: Die Seiten gehören fremden Anbietern und nicht ins Repo
+  const out = need(values.out, "--out");
+  try {
+    const pages = extractRawPages({ file, privateKey: need(values.schluessel, "--schluessel"), out });
+    print(`✓ ${pages} Seiten nach ${out}`);
+  } catch (e) {
+    fail((e as Error).message);
+  }
+}
+
 /** Schreibt `name=value` nach $GITHUB_OUTPUT, wenn der Lauf in Actions steckt. */
 function actionsOutput(name: string, value: string): void {
   const file = process.env["GITHUB_OUTPUT"];
@@ -448,6 +484,7 @@ async function nightly() {
     ...(umstellen ? { forceMigrate: umstellen } : {}),
     // Abrufart gehört zur Fassung des ID-Gates (Arch-Review 2, M2); `beide` gibt es nur bei fetch
     abruf: abrufValue === "neu" ? "neu" : "alt",
+    ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),
     budgetMin,
     brakes: brakes.brakes,
     dataDir: join(ROOT, "data"),
@@ -746,7 +783,8 @@ function readNightly(runDir: string): {
 /** Bericht des Nachtlaufs (E10) mit Ampel nach E6. */
 async function status() {
   const runDir = args[0] || join(ROOT, "runs", today());
-  const { report, raws, all } = readNightly(runDir);
+  const { report: stored, raws, all } = readNightly(runDir);
+  const report = stored && withRawPagesUpload(stored, stepOutcome(values["rohseiten-upload"], "--rohseiten-upload"));
   const live = await liveStatus();
   const gates = stepOutcome(values.gates, "--gates");
   const push = stepOutcome(values.push, "--push");
@@ -769,7 +807,13 @@ async function status() {
     // ganzer Zustand, nicht nur die Anbieter des Laufs: ein Lauf mit `only` schlösse das Issue sonst falsch (M1);
     // dazu die Klärfälle des Entdeckens (Plan 0050, S2b)
     const discover = readDiscoverStates(join(ROOT, "data"));
-    const findings = watchFindings({ raws: all, catalog: readCatalog(), discover, today: report.date });
+    const findings = watchFindings({
+      raws: all,
+      catalog: readCatalog(),
+      discover,
+      today: report.date,
+      rawPages: report.rawPages,
+    });
     const text = watchIssue(findings, report.date);
     writeFileSync(join(runDir, "waechter.md"), text);
     md += `\n## Wächter (Plan 0048, E10)\n\n${text === "" ? "Nichts offen." : text.replace(/\n*<!-- waechter:.*$/s, "")}\n`;
@@ -1144,6 +1188,9 @@ switch (command) {
     break;
   case "fetch":
     await fetchCmd();
+    break;
+  case "rohseiten":
+    rohseitenCmd(need(args[0], "DATEI"));
     break;
   case "extract":
     await extractCmd(need(args[0], "Anbieter-ID"));

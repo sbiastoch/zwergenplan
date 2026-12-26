@@ -1,6 +1,6 @@
 # ADR 0026 – Daten automatisch: Nachtlauf und Entdecken in GitHub Actions über `claude -p`
 
-Status: angenommen (2026-10-11), mit Plan 0032, Stufe 5; Nachtlauf live seit 7bd84f2. Ersetzt ADR 0016. Weicht ab von ADR 0002, 0003, 0004 und 0006, ändert den Vergabeweg der IDs aus ADR 0022 und weicht ab von `docs/architecture.md` („Ein Datenvertrag“, Schichten); ADR 0011 Nr. 4 bleibt unverändert (Abschnitt „Abweichungen“). Baut auf ADR 0022 (stabile IDs) und ADR 0025 (ausführbarer, regionsfähiger Katalog) auf. Details, Messungen und Begründungen in Plan 0032. Präzisiert durch ADR 0041 (ID-Gate: Neuextraktion nach Wechsel von Prompt, Schema oder Modell übernimmt erst nach dem Gate, 2026-10-31).
+Status: angenommen (2026-10-11), mit Plan 0032, Stufe 5; Nachtlauf live seit 7bd84f2. Ersetzt ADR 0016. Weicht ab von ADR 0002, 0003, 0004 und 0006, ändert den Vergabeweg der IDs aus ADR 0022 und weicht ab von `docs/architecture.md` („Ein Datenvertrag“, Schichten); ADR 0011 Nr. 4 bleibt unverändert (Abschnitt „Abweichungen“). Baut auf ADR 0022 (stabile IDs) und ADR 0025 (ausführbarer, regionsfähiger Katalog) auf. Details, Messungen und Begründungen in Plan 0032. Präzisiert durch ADR 0041 (ID-Gate: Neuextraktion nach Wechsel von Prompt, Schema oder Modell übernimmt erst nach dem Gate, 2026-10-31). Nachtrag vom 2026-12-26 (Plan 0066): Der Nachtlauf hebt die abgerufenen Seiten 90 Tage verschlüsselt auf.
 
 ## Kontext
 
@@ -46,3 +46,14 @@ Status: angenommen (2026-10-11), mit Plan 0032, Stufe 5; Nachtlauf live seit 7bd
 - Eine CLI-Version, die Ausgabeformat oder Optionen ändert, bricht `llm.test.ts` (Fake-Binary) oder den Eval-Lauf, bevor sie in den Nachtlauf kommt.
 - Ein falsch aufgenommener Anbieter wird per `git revert` zurückgenommen und in `abgelehnt` eingetragen.
 - Mit der Annahme (Plan 0032, Stufe 5) ist ADR 0016 „ersetzt durch ADR 0026“; ADR 0002, 0003, 0004 und 0006 verweisen in ihrer Statuszeile hierher, `docs/architecture.md`, `CLAUDE.md` (Datenfluss, IDs auch über `pipeline nightly` und `pipeline discover`) und der Skill `babyevents-nuernberg` (Wartungsleitfaden statt Lauf mit Subagenten) sind nachgezogen.
+
+## Nachtrag (2026-12-26, Plan 0066): Rohseiten 90 Tage aufheben
+
+Der Nutzer hat am 2026-12-26 entschieden, dass der Nachtlauf jede abgerufene Programmseite 90 Tage verschlüsselt aufhebt. Bis dahin blieb nur der gekürzte Text, 14 Tage lang. Links, Kursnummern und Verfügbarkeiten fehlen darin, und eine neue Eingabe des Modells ließ sich nicht an vergangenen Nächten prüfen.
+
+- **Was:** jede Antwort einer Programmseite, ungekürzt, auch mit Fehlerstatus. Bei `render: browser` ist das das gerenderte Dokument. Die Sammelkalender nicht, ihre Kandidaten stehen schon im Artefakt des Laufs.
+- **Warum verschlüsselt:** Das Repo ist öffentlich, und seine Artefakte kann jeder angemeldete Nutzer laden. Die Seiten stehen zwar offen im Netz, dieses Projekt verbreitet sie aber nicht weiter.
+- **Schlüsselpaar statt Secret:** Der öffentliche Schlüssel liegt im Repo (`scripts/pipeline/rohseiten.pub.pem`), der private nur beim Nutzer. Der Nachtlauf kann so verschlüsseln, aber nichts lesen, und kein Schritt des Jobs hält ein weiteres Geheimnis. Geht der private Schlüssel verloren, sind höchstens 90 Tage verloren. Ein neues Paar entsteht mit zwei Befehlen (Kopf von `io/raw-pages.ts`).
+- **Ein Fehler dabei hält die Daten nie auf.** Er steht im Bericht und als Befund `rohseiten` im Wächter-Issue. Das ergänzt ADR 0033, Punkt 5: Dieser Befund betrifft nur eine Nacht und kommt aus dem Bericht des Laufs, nicht aus dem gespeicherten Zustand.
+
+Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso.

@@ -8,6 +8,8 @@
 #            Push) und CI per workflow_dispatch (ein Push mit GITHUB_TOKEN startet sonst keine CI). Nur auf main.
 #            Erst einschalten, wenn ADR 0026 (Abweichung von ADR 0002: Push aus Actions) mindestens vorgeschlagen ist.
 #
+# Alle drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, Plan 0066).
+#
 # Der Job mit dem Modell hat nur `contents: read`; Schreibrecht und Token hat allein der Job `veroeffentlichen`, und
 # dort nur der Schritt, der pusht (persist-credentials: false). Rot nach E6: Gates rot, Push gescheitert, Ampel rot
 # (mehr als 20 % fehler, Abbruch, Bremse, Zeitbudget, Live-Stand mehr als einen Tag hinter main), siehe
@@ -95,7 +97,7 @@ jobs:
           echo "modus=$modus" >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
 
-  # ── messen (S1.2, unverändert) ─────────────────────────────────────────────────────────────────────────────────
+  # ── messen (S1.2; dazu die Rohseiten, Plan 0066) ───────────────────────────────────────────────────────────────
   fetch:
     name: Abruf und Hashes (S1.2)
     needs: modus
@@ -133,12 +135,30 @@ jobs:
         env:
           OUT: runs/${{ steps.datum.outputs.datum }}/fetch
           ABRUF: ${{ inputs.abruf || 'neu' }}
-        run: pnpm pipeline fetch --out "$OUT" --compare .cache/nightly-prev/hashes.json --abruf "$ABRUF"
+        run: pnpm pipeline fetch --out "$OUT" --compare .cache/nightly-prev/hashes.json --abruf "$ABRUF" --rohseiten rohseiten/seiten.zpr
+      # Jede Programmseite ungekürzt und verschlüsselt (Plan 0066): lesbar nur mit dem privaten Schlüssel zu
+      # scripts/pipeline/rohseiten.pub.pem. Nicht komprimieren, der Inhalt ist schon gepackt. `always()`, weil nach dem
+      # Zeitlimit eines Jobs nur solche Schritte noch laufen; das eigene Limit hält einen hängenden Upload kurz.
+      - name: Rohseiten sichern
+        id: rohseiten
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: rohseiten-${{ github.run_id }}
+          path: rohseiten/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
       - name: Bericht
         if: always()
         env:
           OUT: runs/${{ steps.datum.outputs.datum }}/fetch
-        run: cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY" || echo "kein Bericht" >> "$GITHUB_STEP_SUMMARY"
+          ROHSEITEN: ${{ steps.rohseiten.outcome }}
+        run: |
+          cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY" || echo "kein Bericht" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$ROHSEITEN" == success ]] || echo "Rohseiten: **kein Archiv**, Hochladen: ${ROHSEITEN:-ohne Ergebnis}" >> "$GITHUB_STEP_SUMMARY"
       # mit abruf alt wäre die Vornacht ein anderer Abruf; die nächste Nacht (neu) meldete Scheinänderungen (S3, m8)
       - name: Hashes für die nächste Nacht
         if: inputs.abruf != 'alt'
@@ -218,7 +238,21 @@ jobs:
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$UMSTELLEN" ]] && args+=(--umstellen "$UMSTELLEN")
           # `beide` nur im Modus messen; die CLI lehnt es hier ab (Plan 0048, E8)
-          pnpm pipeline nightly "${args[@]}" --abruf "$ABRUF"
+          pnpm pipeline nightly "${args[@]}" --abruf "$ABRUF" --rohseiten rohseiten/seiten.zpr
+      # wie im Job `fetch`. Scheitert oder hängt nur das Hochladen, darf der Job nicht rot werden: `veroeffentlichen` hielte
+      # sonst die Daten der Nacht zurück. Bericht und Wächter melden es (Plan 0066, E3)
+      - name: Rohseiten sichern
+        id: rohseiten
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: rohseiten-${{ github.run_id }}
+          path: rohseiten/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
       - name: Gates (data:validate, check:fast)
         id: gates
         run: pnpm data:validate && pnpm check:fast
@@ -228,7 +262,8 @@ jobs:
         env:
           RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
           GATES: ${{ steps.gates.outcome }}
-        run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --report-only --waechter
+          ROHSEITEN: ${{ steps.rohseiten.outcome }}
+        run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --rohseiten-upload "$ROHSEITEN" --report-only --waechter
       # Text des Wächter-Issues (Plan 0048, E10); leer heißt nichts offen. Der Job `waechter` hat keinen Checkout.
       - name: Wächter sichern
         if: ${{ !cancelled() }}

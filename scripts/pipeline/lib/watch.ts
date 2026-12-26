@@ -1,6 +1,6 @@
 /**
  * Wächter des Nachtlaufs (Plan 0048, E10; ADR 0033, Punkt 5), reine Logik: Befunde aus dem Zustand `data/raw` nach dem
- * Lauf und der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen) macht der Job `waechter` in
+ * Lauf, dazu das Archiv der Rohseiten aus dem Bericht (ADR 0026, Nachtrag), und der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen) macht der Job `waechter` in
  * `.github/workflows/nightly.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
  */
 import { createHash } from "node:crypto";
@@ -8,6 +8,7 @@ import { REGIONS } from "../../../src/domain/regions.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
+import type { NightlyReport } from "./report.ts";
 import { hostOf, normalizeUrl } from "./url.ts";
 
 type WatchKind =
@@ -19,10 +20,11 @@ type WatchKind =
   | "leer"
   | "anbieter"
   | "umstellung"
-  | "klaerfall";
+  | "klaerfall"
+  | "rohseiten";
 
 export interface WatchFinding {
-  /** Katalog-ID, beim Klärfall dessen Name (Plan 0050, S2b) */
+  /** Katalog-ID, beim Klärfall dessen Name (Plan 0050, S2b), beim Archiv der Rohseiten `nachtlauf` (Plan 0066, E3) */
   subject: string;
   kind: WatchKind;
   /** Kennung der Einheit oder Beilage (`seite:<URL>`, `kandidaten`) bei Befunden einer Seite, Fund-URL beim Klärfall */
@@ -121,13 +123,16 @@ function klaerfallFindings(states: DiscoverStates): WatchFinding[] {
  * `only` sähe sonst eine Teilmenge und schlösse das Issue falsch; Arch-Review S2, M1). Gezählt werden die Anbieter
  * des Katalogs, die der Nachtlauf abruft (`role: anbieter`, ohne `skipCrawl`). `today` ist das Datum des Laufs.
  * Scheitern alle Einheiten seit mindestens einem Tag, steht eine Zeile `anbieter` statt einer je Seite. Dazu kommen
- * die Klärfälle des Entdeckens aus `discover` (`data/discover/*.json`, Plan 0050, S2b).
+ * die Klärfälle des Entdeckens aus `discover` (`data/discover/*.json`, Plan 0050, S2b) und ein fehlendes Archiv der
+ * Rohseiten. Das betrifft nur diese Nacht und steht deshalb nicht im Zustand, sondern im Bericht.
  */
 export function watchFindings(i: {
   raws: Readonly<Record<string, ProviderRaw>>;
   catalog: ReadonlyArray<{ id: string; role: string; skipCrawl?: unknown }>;
   discover: DiscoverStates;
   today: string;
+  /** Archiv der Rohseiten aus dem Bericht des Laufs; gemeldet wird nur ein Fehler (Plan 0066, E3). Pflicht, damit es niemand vergisst */
+  rawPages: NightlyReport["rawPages"] | undefined;
 }): WatchFinding[] {
   const crawled = new Set(i.catalog.filter((p) => p.role === "anbieter" && p.skipCrawl === undefined).map((p) => p.id));
   const out: WatchFinding[] = [];
@@ -156,6 +161,8 @@ export function watchFindings(i: {
     out.push(...emptyFinding(providerId, Object.values(raw.units), i.today));
   }
   out.push(...klaerfallFindings(i.discover));
+  if (i.rawPages && "error" in i.rawPages)
+    out.push({ subject: "nachtlauf", kind: "rohseiten", reason: `kein Archiv: ${i.rawPages.error}` });
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   return out.sort((a, b) => cmp(a.subject, b.subject) || cmp(a.kind, b.kind) || cmp(a.page ?? "", b.page ?? ""));
 }

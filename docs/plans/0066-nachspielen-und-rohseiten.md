@@ -1,6 +1,6 @@
 # Plan 0066 – Rohseiten aufheben, Nächte nachspielen
 
-Status: Review eingearbeitet
+Status: in Umsetzung (Teil A)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 0. Dieser Plan setzt sie um. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 1: Ganze Seiten dürfen 90 Tage verschlüsselt als Artefakt liegen.
@@ -72,16 +72,17 @@ Geschützt werden öffentlich abrufbare Seiten davor, dass dieses Repo sie weite
 - Geschrieben wird **direkt nach dem Abruf,** nicht am Ende des Laufs. So liegt das Archiv auch dann vor, wenn später das Modell oder der Build scheitert.
 - **Ein Fehler kostet nur das Archiv.** Der Abruf sammelt die Antworten nur in einer Liste. Gepackt und geschrieben wird danach in einer Funktion, die nie wirft. Der Schritt zum Hochladen bekommt `continue-on-error: true`, sonst wäre der Job rot und `veroeffentlichen` hielte die Daten der Nacht zurück.
 - **Ein Ausfall bleibt nicht unbemerkt.** `nightly.json` bekommt `rawPages` mit Zahl der Seiten und Größe oder dem Fehler. Der Bericht nennt beides in einer Zeile. Einen Fehler meldet auch der Wächter (neue Art `rohseiten` in `scripts/pipeline/lib/watch.ts`), denn das Issue liest der Nutzer.
-- **Das gilt auch für das Hochladen.** Der Schritt steht vor „Bericht“, bekommt eine `id` und `if-no-files-found: error`. Sein `outcome` geht wie bei `--gates` an `pipeline status` (`--rohseiten-upload`). Alles außer `success` steht als Fehler in Bericht und Issue.
-- `.github/workflows/nightly.yml` übergibt in den Jobs `fetch` und `nachtlauf` einen Pfad unter `rohseiten/` (nicht unter `runs/`, denn das wird als eigenes Artefakt hochgeladen) und lädt ihn als `rohseiten-<run_id>` hoch: 90 Tage, `compression-level: 0`, auch bei rotem Lauf. `rohseiten/` kommt in `.gitignore`.
+- **Das gilt auch für das Hochladen.** Der Schritt steht vor „Bericht“, bekommt eine `id` und `if-no-files-found: error`. Sein `outcome` geht wie bei `--gates` an `pipeline status` (`--rohseiten-upload`). Alles außer `success` steht als Fehler in Bericht und Issue. Im Job `fetch` (Modus `messen`) nennt es der Bericht.
+- **Ein hängender Upload** endet nach 5 Minuten. Der Schritt läuft mit `always()`: Nach dem Zeitlimit eines Jobs überspringt GitHub Schritte mit `failure()` und alle ohne Bedingung, die mit `always()` laufen noch (abgelesen an vier Shards der CI, die ihr Limit rissen).
+- `.github/workflows/nightly.yml` übergibt in den Jobs `fetch` und `nachtlauf` einen Pfad unter `rohseiten/` (nicht unter `runs/`, denn das wird als eigenes Artefakt hochgeladen) und lädt ihn als `rohseiten-<run_id>` hoch: 90 Tage, `compression-level: 0`, auch bei rotem Lauf. `rohseiten/`, `*.zpr` und `*.pem` (außer dem öffentlichen Schlüssel) kommen in `.gitignore`.
 
 ### E4 – Zurückholen
 
 ```
-rohseiten <datei> --schluessel <privat.pem> [--out DIR]
+rohseiten <datei> --schluessel <privat.pem> --out DIR
 ```
 
-entschlüsselt, entpackt nach DIR (Standard `runs/<heute>/rohseiten/`, muss leer sein) und nennt die Zahl der Seiten. Dateinamen aus dem Archiv werden gegen das eigene Muster geprüft, ein anderer Name bricht ab.
+entschlüsselt, entpackt nach DIR (muss leer sein) und nennt die Zahl der Seiten. Einen Standard für DIR gibt es nicht, denn die Seiten gehören nicht ins Repo (E2). Dateinamen aus dem Archiv werden gegen das eigene Muster geprüft, ein anderer Name bricht ab.
 
 ### E5 – Nachspielen
 
@@ -151,12 +152,12 @@ Jeder Schritt endet mit `pnpm verify`. Schritt 1 bis 3 ändern `scripts/pipeline
 ## Tests
 
 - **Archiv** (`io/raw-pages.test.ts`): packen und entpacken mit Umlauten, Bytes und leerem Inhalt; verschlüsseln und entschlüsseln hin und zurück; falscher Schlüssel, verändertes Byte, abgeschnittene Datei und fremder Dateiname werfen; der öffentliche Schlüssel im Repo ist RSA mit 4096 Bit. Die Testschlüssel haben 2048 Bit und entstehen beim Laden der Datei, also außerhalb des Zeitlimits eines Tests.
-- **Abruf** (`io/fetch-inputs.test.ts`): `keep` bekommt Anbieter, Kennung, Adresse, Art und den ungekürzten Inhalt, auch bei Status 403; ohne `keep` läuft alles wie bisher.
+- **Abruf** (`io/fetch-inputs.test.ts`): `keep` bekommt Anbieter, Kennung, Adresse, Art und den ungekürzten Inhalt, auch bei Status 403, dazu je ein Fall für eine Browser-Seite und ein PDF; ohne `keep` läuft alles wie bisher.
 - **Ganzer Weg** (ebenda), je für HTML, JSON und Kalender: abrufen, packen, verschlüsseln, zurückholen. `programmeText` macht aus der zurückgeholten Seite genau den Text des Abrufs.
 - **Kennung** (`lib/select.test.ts`): In zwei Monaten hat eine Seite mit `{von}` zwei Adressen, aber dieselbe Kennung.
 - **Nachtlauf** (`io/nightly.test.ts`): Das Archiv liegt vor, obwohl der Build scheitert. Lässt sich die Datei nicht schreiben, läuft die Nacht normal zu Ende, und der Bericht nennt den Fehler.
 - **Bericht und Wächter** (`lib/report.test.ts`, `lib/watch.test.ts`): Zeile mit Zahl und Größe, Zeile mit Fehler, Befund nur bei Fehler, gescheitertes Hochladen als Fehler. `watchFindings` verlangt `rawPages` als Pflichtfeld, das `undefined` sein darf. Vergisst `status()` es, scheitert die Typprüfung.
-- **Workflow** (`scripts/lib/nightly-workflow.test.ts`): beide Jobs geben `--rohseiten` mit und laden das Archiv mit 90 Tagen und `continue-on-error` hoch, auch bei rotem Lauf. Der Pfad liegt nicht unter `runs/`. Im Job `nachtlauf` steht das Hochladen vor „Bericht“, und der bekommt das Ergebnis.
+- **Workflow** (`scripts/lib/nightly-workflow.test.ts`): beide Jobs geben `--rohseiten` mit und laden das Archiv mit 90 Tagen, `always()`, `continue-on-error` und eigenem Zeitlimit hoch. Der Pfad liegt nicht unter `runs/`. Das Hochladen trägt die `id`, steht vor „Bericht“, und der bekommt das Ergebnis.
 - **Messgrößen** (`lib/replay.test.ts`), an erfundenen Angeboten: je Größe ein Fall, der zählt, und einer, der es nicht tut. Dazu ein Kurs mit unbekanntem Ende und zwei Läufe am selben Tag.
 - **Kette** (`lib/replay.test.ts`), drei Nächte durch den echten Build: Eine ID kommt aus dem eigenen Ergebnis der Vornacht und nicht aus der Historie, ein Angebot kehrt aus der Ruhe mit alter ID zurück, und nach einer Nacht ohne gültigen Build geht es mit dem letzten Stand weiter.
 - **Historie** (`io/history.test.ts`): Temp-Repo mit drei Commits, einer davon kein Nachtlauf. Richtige Reihenfolge, Zeitraum einschließlich des letzten Tages auch bei einer Commit-Zeit mit Offset, Rohdaten je Commit, fehlende Ruhe, verständlicher Abbruch bei einem flachen Klon und bei einem Stand, den das Schema ablehnt.

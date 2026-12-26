@@ -42,6 +42,7 @@ import {
 import { loadFreeDays } from "./holidays.ts";
 import { type Abruf, crawlDelayStats } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
+import { type RawPage, saveRawPages } from "./raw-pages.ts";
 import { refreshProvider } from "./refresh.ts";
 
 /** Zeitbudget des Laufs in Minuten (E6, `RUN_BUDGET_MIN`) */
@@ -86,6 +87,8 @@ export interface NightlyOptions {
    * M2). Ohne Angabe die des Nachtlaufs (`neu`).
    */
   abruf?: Abruf;
+  /** Datei für das verschlüsselte Archiv der abgerufenen Seiten (Plan 0066, E3); ohne: nichts gesammelt */
+  rawPagesFile?: string;
   /** für Tests: Abruf und Ferien ohne Netz */
   fetch?: typeof fetchInputs;
   freeDays?: typeof loadFreeDays;
@@ -108,8 +111,11 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const plan = planFetch(catalog, { today: o.today, ...(o.only ? { only: o.only } : {}) });
   // erst hier geladen: fetch-inputs zieht Playwright nach, das Tests mit Fake-Abruf nicht brauchen
   const fetchAll = o.fetch ?? (await import("./fetch-inputs.ts")).fetchInputs;
-  const fetched = await fetchAll(plan, catalog, o.today);
+  const kept: RawPage[] = [];
+  const fetched = await fetchAll(plan, catalog, o.today, o.rawPagesFile ? { keep: (page) => kept.push(page) } : {});
   const fetchedAt = o.now();
+  // gleich nach dem Abruf: Das Archiv liegt so auch vor, wenn später das Modell oder der Build scheitert (Plan 0066, E3)
+  const rawPages = o.rawPagesFile ? saveRawPages(kept, { file: o.rawPagesFile, fetchedAt }) : undefined;
   const inputDir = join(o.runDir, "fetch");
   mkdirSync(inputDir, { recursive: true });
   for (const [id, text] of Object.entries(fetched.texts)) writeFileSync(join(inputDir, `${id}.txt`), `${text}\n`);
@@ -300,6 +306,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     adapters: fetched.adapters,
     build,
     ...(idGate ? { idGate } : {}),
+    ...(rawPages ? { rawPages } : {}),
     ...(previous
       ? {
           previous: {

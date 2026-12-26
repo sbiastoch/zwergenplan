@@ -21,7 +21,7 @@ import type { PageOutcome } from "../lib/fetch.ts";
 import type { Judge, JudgeInput, JudgeResult, Verdict } from "../lib/judge.ts";
 import { isV2, type ProviderRaw, providerStatus, RawEvent } from "../lib/raw.ts";
 import { RestingFile } from "../lib/resting.ts";
-import type { FetchPlan } from "../lib/select.ts";
+import { type FetchPlan, planFetch } from "../lib/select.ts";
 import { watchFindings } from "../lib/watch.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import { readCatalog, readPreviousOffers, readRaw, readRawDir } from "./files.ts";
@@ -499,6 +499,62 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
   });
 });
 
+describe("runNightly: Archiv der Rohseiten (Plan 0066, E3)", () => {
+  /** Abruf wie `fakeFetch`, der dazu je Seite eine Antwort an `keep` gibt */
+  const keeping: NonNullable<Parameters<typeof runNightly>[0]["fetch"]> = async (plan, catalog, _today, opts) => {
+    for (const p of plan.providers)
+      for (const t of p.pages)
+        opts?.keep?.({
+          provider: p.id,
+          unit: t.unit,
+          url: t.url,
+          art: "html",
+          status: 200,
+          finalUrl: t.url,
+          body: "x",
+        });
+    return fakeFetch()(plan, catalog);
+  };
+  const reportOf = (runDir: string): unknown => JSON.parse(readFileSync(join(runDir, "nightly.json"), "utf8"));
+
+  it("liegt auch dann vor, wenn der Build scheitert; Zahl und Größe stehen im Bericht", async () => {
+    const dirsOf = tempData();
+    const rawPagesFile = join(dirsOf.dataDir, "..", "rohseiten", "seiten.zpr");
+    buildHook.fail = () => true;
+    const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch: keeping, rawPagesFile });
+    expect(r.build.written).toBeUndefined();
+    const sealed = readFileSync(rawPagesFile);
+    expect(sealed.subarray(0, 4).toString()).toBe("ZPR1");
+    const pages = planFetch(readCatalog(join(dirsOf.dataDir, "providers.yaml")), { today: TODAY }).providers.flatMap(
+      (p) => p.pages,
+    ).length;
+    expect(pages).toBeGreaterThan(1);
+    expect(r.rawPages).toEqual({ pages, bytes: sealed.byteLength });
+    expect(reportOf(dirsOf.runDir)).toMatchObject({ rawPages: r.rawPages });
+  });
+
+  it("lässt sich die Datei nicht schreiben, läuft die Nacht normal zu Ende und nennt den Fehler", async () => {
+    const dirsOf = tempData();
+    const rawPagesFile = join(dirsOf.dataDir, "offers.json", "seiten.zpr");
+    const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch: keeping, rawPagesFile });
+    expect(r.build.written).toBe(join(dirsOf.dataDir, "offers.json"));
+    expect(r.rawPages).toEqual({ error: expect.stringMatching(/ENOTDIR|EEXIST/) });
+    expect(reportOf(dirsOf.runDir)).toMatchObject({ rawPages: r.rawPages });
+  });
+
+  it("ohne Datei wird nichts gesammelt und nichts berichtet", async () => {
+    const dirsOf = tempData();
+    let asked = false;
+    const fetch: typeof keeping = async (plan, catalog, _today, opts) => {
+      asked = opts?.keep !== undefined;
+      return fakeFetch()(plan, catalog);
+    };
+    const r = await runNightly({ ...options(dirsOf, fakeExtractor().extractor), fetch });
+    expect(asked).toBe(false);
+    expect(r).not.toHaveProperty("rawPages");
+  });
+});
+
 describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", () => {
   const A = "https://example.org/familientreff/programm";
   const B = "https://example.org/familientreff/kurse";
@@ -604,6 +660,7 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
         catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
         discover: [],
         today,
+        rawPages: undefined,
       })
         .filter((f) => f.subject === "familientreff-beispiel")
         .map((f) => `${f.kind} ${f.page ?? ""}`);
@@ -966,6 +1023,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       catalog: readCatalog(join(dirsOf.dataDir, "providers.yaml")),
       discover: [],
       today: TODAY,
+      rawPages: r.rawPages,
     }).filter((f) => f.subject === PROVIDER);
     expect(findings.map((f) => f.kind)).toContain("ids");
 

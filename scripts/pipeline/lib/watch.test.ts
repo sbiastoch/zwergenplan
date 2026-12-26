@@ -44,11 +44,23 @@ const v2 = (units: Record<string, UnitState>, beilagen?: ProviderRawV2["beilagen
 });
 const catalogOf = (raws: Record<string, ProviderRaw>) => Object.keys(raws).map((id) => ({ id, role: "anbieter" }));
 const find = (raws: Record<string, ProviderRaw>) =>
-  watchFindings({ raws, catalog: catalogOf(raws), discover: [], today });
+  watchFindings({ raws, catalog: catalogOf(raws), discover: [], today, rawPages: undefined });
 
 describe("watchFindings (Plan 0048, E10)", () => {
   it("nichts offen → keine Befunde", () => {
     expect(find({ a: v2({ [A]: ok(), [B]: ok() }) })).toEqual([]);
+  });
+
+  it("rohseiten nur, wenn das Archiv nicht geschrieben wurde (Plan 0066, E3)", () => {
+    const withPages = (rawPages: Parameters<typeof watchFindings>[0]["rawPages"]) =>
+      watchFindings({ raws: {}, catalog: [], discover: [], today, rawPages });
+    expect(withPages(undefined)).toEqual([]);
+    expect(withPages({ pages: 243, bytes: 4_000_000 })).toEqual([]);
+    const findings = withPages({ error: "ENOSPC: no space left on device" });
+    expect(findings).toEqual([
+      { subject: "nachtlauf", kind: "rohseiten", reason: "kein Archiv: ENOSPC: no space left on device" },
+    ]);
+    expect(watchIssue(findings, today)).toContain("<!-- waechter: nachtlauf:rohseiten -->");
   });
 
   it("seite erst ab dem zweiten Kalendertag, auch bei Bot-Schutz", () => {
@@ -216,7 +228,8 @@ describe("watchFindings (Plan 0048, E10)", () => {
       { id: "b", role: "anbieter", skipCrawl: { reason: "ruht", since: "2026-10-01" } },
       { id: "c", role: "aggregator" },
     ];
-    expect(watchFindings({ raws, catalog, discover: [], today }).map((f) => f.subject)).toEqual(["a"]);
+    const r = watchFindings({ raws, catalog, discover: [], today, rawPages: undefined });
+    expect(r.map((f) => f.subject)).toEqual(["a"]);
   });
 
   it("sortiert nach Anbieter, Art und Seite", () => {
@@ -242,7 +255,7 @@ describe("Klärfälle im Wächter (Plan 0050, S2b)", () => {
     ...over,
   });
   const withStates = (discover: Pick<DiscoverState, "region" | "klaerfaelle">[]) =>
-    watchFindings({ raws: {}, catalog: [], discover, today });
+    watchFindings({ raws: {}, catalog: [], discover, today, rawPages: undefined });
 
   it("meldet einen Klärfall ab anzahl 2 mit Name, Region, Grund und Fund-URL", () => {
     const r = withStates([
@@ -284,6 +297,7 @@ describe("Klärfälle im Wächter (Plan 0050, S2b)", () => {
       catalog: [{ id: "a", role: "anbieter" }],
       discover: [{ region: "fuerth", klaerfaelle: [k()] }],
       today,
+      rawPages: undefined,
     });
     expect(r.map((f) => `${f.subject}:${f.kind}`)).toEqual(["Familienzentrum Beispiel:klaerfall", "a:seite"]);
   });

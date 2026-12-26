@@ -136,6 +136,8 @@ export const NightlyReport = z.object({
   previous: z.object({ offers: z.number(), sessions: z.number() }).optional(),
   /** ID-Gate (ADR 0041); fehlt, wenn keine Einheit eine ID verloren hätte */
   idGate: z.array(IdGateEntry).optional(),
+  /** Archiv der Rohseiten (Plan 0066, E3): Zahl der Seiten und Größe oder der Fehler; fehlt ohne `--rohseiten` */
+  rawPages: z.union([z.object({ pages: z.number(), bytes: z.number() }), z.object({ error: z.string() })]).optional(),
 });
 export type NightlyReport = z.infer<typeof NightlyReport>;
 
@@ -341,6 +343,23 @@ function gapLines(r: NightlyReport): string[] {
   return [`- Lücken gegen die Vornacht (E13): ${all.length} Einheiten, ${closed} im zweiten Versuch geschlossen`, ""];
 }
 
+/**
+ * Bericht mit dem Ausgang des Hochladens (Plan 0066, E3): Ein Archiv, das kein Artefakt wurde, fehlt genauso wie eines,
+ * das nie geschrieben wurde. Ein Fehler vom Schreiben bleibt stehen, er nennt die Ursache.
+ */
+export function withRawPagesUpload(r: NightlyReport, upload: StepOutcome | undefined): NightlyReport {
+  if (upload === undefined || upload === "success") return r;
+  if (r.rawPages && "error" in r.rawPages) return r;
+  return { ...r, rawPages: { error: `Hochladen: ${upload}` } };
+}
+
+/** Archiv der Rohseiten (Plan 0066, E3) */
+export function rawPagesLine(r: NonNullable<NightlyReport["rawPages"]>): string {
+  if ("error" in r) return `Rohseiten: nicht aufgehoben (${cell(r.error)})`;
+  const megabytes = (r.bytes / 1_000_000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
+  return `Rohseiten: ${de(r.pages)} Seiten, verschlüsselt ${megabytes} MB`;
+}
+
 /** Markdown für `pnpm pipeline status` und `$GITHUB_STEP_SUMMARY` (E10). */
 export function renderStatus(s: StatusInput): string {
   const r = s.report;
@@ -358,6 +377,7 @@ export function renderStatus(s: StatusInput): string {
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([k, n]) => `${k} ${n}`)
         .join(", "),
+    ...(r.rawPages ? [`- ${rawPagesLine(r.rawPages)}`] : []),
     "",
     ...gapLines(r),
     "| | Vorstand | neu | Differenz |",

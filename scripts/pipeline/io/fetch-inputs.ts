@@ -25,6 +25,7 @@ import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
 import { fetchBytes, fetchPage, RobotsError } from "./http.ts";
+import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
 
 const LIMITS = { total: 4, perKey: 2 };
@@ -62,9 +63,13 @@ class HttpError extends Error {
   }
 }
 
+/** Bekommt jede Antwort, bevor sie geprüft und gekürzt wird, auch Fehlerstatus und Sperrseiten (Plan 0066, E1) */
+type Keep = (answer: Pick<RawPage, "status" | "finalUrl" | "body">) => void;
+
 /** PDF abrufen und über `pdftotext` lesen; HTTP ≥ 400 und leeres PDF sind Fehler. Auch fürs Bewerten (Entdecken). */
-async function fetchPdf(url: string): Promise<{ text: string; finalUrl: string }> {
+async function fetchPdf(url: string, keep: Keep): Promise<{ text: string; finalUrl: string }> {
   const res = await fetchBytes(url);
+  keep({ status: res.status, finalUrl: res.finalUrl, body: res.bytes });
   if (res.status >= 400) throw new HttpError(res.status, `HTTP ${res.status}`);
   const text = await pdftotext(res.bytes);
   if (text.trim() === "") throw new Error("leeres PDF");
@@ -83,12 +88,14 @@ function checked(status: number, text: string): string {
 async function fetchTask(
   task: PageTask,
   browser: Pick<ReturnType<typeof browserSession>, "render">,
+  keep: Keep,
 ): Promise<{ text: string; finalUrl: string }> {
   if (task.render === "browser") {
     const page = await browser.render(task.url);
+    keep(page);
     return { text: checked(page.status, programmeText("html", page.body, page.finalUrl)), finalUrl: page.finalUrl };
   }
-  if (task.kind === "pdf") return fetchPdf(task.url);
+  if (task.kind === "pdf") return fetchPdf(task.url, keep);
   const headers =
     task.kind === "json-api"
       ? {
@@ -98,6 +105,7 @@ async function fetchTask(
         }
       : {};
   const page = await fetchPage(task.url, { headers, ...(task.request ? { post: task.request.body } : {}) });
+  keep(page);
   return { text: checked(page.status, programmeText(task.kind, page.body, page.finalUrl)), finalUrl: page.finalUrl };
 }
 
@@ -108,11 +116,12 @@ async function fetchTask(
 export async function fetchOutcome(
   task: PageTask,
   browser: Pick<ReturnType<typeof browserSession>, "render">,
+  keep: Keep = () => undefined,
 ): Promise<PageOutcome> {
   const started = performance.now();
   const ms = () => Math.round(performance.now() - started);
   try {
-    const { text, finalUrl } = await fetchTask(task, browser);
+    const { text, finalUrl } = await fetchTask(task, browser, keep);
     return {
       url: task.url,
       art: artOf(task),
@@ -153,8 +162,10 @@ export interface FetchInputsOptions {
    * nicht gleichzeitig ab (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
    */
   queue?: PerHost;
+  /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
+  keep?: (page: RawPage) => void;
   /** nur für Tests: statt `fetchOutcome` */
-  fetchOne?: (task: PageTask, browser: Pick<ReturnType<typeof browserSession>, "render">) => Promise<PageOutcome>;
+  fetchOne?: typeof fetchOutcome;
 }
 
 export async function fetchInputs(
@@ -192,8 +203,16 @@ export async function fetchInputs(
       tasks,
       LIMITS,
       (t) => hostOf(t.task.url),
-      ({ task }) => {
-        const one = () => (opts.fetchOne ?? fetchOutcome)(task, browser);
+      ({ provider, task }) => {
+        const { keep } = opts;
+        const one = () =>
+          (opts.fetchOne ?? fetchOutcome)(
+            task,
+            browser,
+            keep &&
+              (({ status, finalUrl, body }) =>
+                keep({ provider, unit: task.unit, url: task.url, art: artOf(task), status, finalUrl, body })),
+          );
         return opts.queue ? opts.queue(task.url, one) : one();
       },
     );

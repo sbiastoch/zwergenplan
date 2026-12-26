@@ -1,11 +1,14 @@
+import { generateKeyPairSync } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import type { PageOutcome } from "../lib/fetch.ts";
+import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
+import { unitIdOf } from "../lib/units.ts";
 import { fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
 import { setAbruf } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
+import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
 import { hostQueue } from "./site-crawl.ts";
 
 const base = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
@@ -132,6 +135,133 @@ describe("fetchInputs mit Begrenzer je Host (Arch-Review S3, Minor 2)", () => {
     expect(most).toBe(1);
     expect(a.inputs[owner.id]?.status).toBe("ok");
     expect(b.inputs[owner.id]?.status).toBe("ok");
+  });
+});
+
+/** beim Laden der Datei erzeugt, nicht unter dem Zeitlimit des Tests; 2048 Bit genügen hier */
+const keys = generateKeyPairSync("rsa", {
+  modulusLength: 2048,
+  publicKeyEncoding: { type: "spki", format: "pem" },
+  privateKeyEncoding: { type: "pkcs8", format: "pem" },
+});
+
+describe("fetchInputs mit keep (Plan 0066, E1)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setAbruf("alt");
+  });
+  const KURSE = "https://example.org/kurse?von={von}";
+  const API = "https://api.example/graphql";
+  const FEED = "https://example.org/termine.ics";
+  const catalog: Anbieter[] = [
+    {
+      ...base,
+      programme: [
+        { url: KURSE, kind: "html", use: "termine" },
+        {
+          url: API,
+          kind: "json-api",
+          use: "termine",
+          request: { method: "POST", headers: {}, body: '{"ab":"{von}"}' },
+        },
+        { url: FEED, kind: "ical", use: "termine" },
+        { url: B, kind: "html", use: "termine" },
+        { url: A, kind: "html", use: "termine" },
+      ],
+    },
+  ];
+  const HTML = '<html><head><script>x</script></head><body><a data-id="7" href="/k/7">Krabbelgruppe</a></body></html>';
+  const JSON_BODY = '{"data":[{"id":7,"titel":"Rückbildung"}]}';
+  const ICS = [
+    "BEGIN:VCALENDAR",
+    "BEGIN:VEVENT",
+    "UID:7@example.org",
+    "DTSTART;TZID=Europe/Berlin:20261020T100000",
+    "SUMMARY:Krabbelgruppe für Väter",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+  const answers = () =>
+    vi.stubGlobal("fetch", async (input: string | URL | Request) => {
+      const url = String(input);
+      const html = { headers: { "content-type": "text/html; charset=utf-8" } };
+      if (url.startsWith("https://example.org/kurse")) return new Response(HTML, html);
+      if (url === API) return new Response(JSON_BODY, { headers: { "content-type": "application/json" } });
+      if (url === FEED) return new Response(ICS, { headers: { "content-type": "text/calendar; charset=utf-8" } });
+      if (url === B) return new Response("<html><body>Zugriff verweigert</body></html>", { status: 403, ...html });
+      throw new TypeError("fetch failed");
+    });
+  /** Abruf mit vorgestellter Uhr: Die Seite ohne Antwort wird zweimal wiederholt, mit Pausen */
+  const run = (opts: Parameters<typeof fetchInputs>[3]) => {
+    const m = manualClock();
+    setAbruf("alt", m.clock);
+    answers();
+    return drive(m, fetchInputs(planFetch(catalog, { today: "2026-10-11" }), catalog, "2026-10-11", opts));
+  };
+
+  it("jede Antwort ungekürzt mit Anbieter, Kennung, Adresse und Art, auch bei 403; ohne Antwort nichts", async () => {
+    const kept: RawPage[] = [];
+    await run({ keep: (page) => kept.push(page) });
+    const [kurse, api, feed, b, ...rest] =
+      catalog[0]?.programme.map((g) => kept.find((k) => k.unit === unitIdOf(g))) ?? [];
+    expect(kurse).toEqual({
+      provider: base.id,
+      unit: `seite:${KURSE}`,
+      url: "https://example.org/kurse?von=2026-10-01",
+      art: "html",
+      status: 200,
+      finalUrl: "https://example.org/kurse?von=2026-10-01",
+      body: HTML,
+    });
+    expect(api).toMatchObject({ url: API, art: "json-api", status: 200, body: JSON_BODY });
+    expect(api?.unit).toMatch(/#[0-9a-f]{8}$/);
+    expect(feed).toMatchObject({ url: FEED, art: "ical", status: 200, body: ICS });
+    expect(b).toMatchObject({ url: B, status: 403, body: expect.stringContaining("verweigert") });
+    expect(rest).toEqual([undefined]);
+    expect(kept).toHaveLength(4);
+  });
+
+  it("Browser-Seite: das gerenderte Dokument, auch bei 403 (Arch-Review Teil A, 1)", async () => {
+    const keep = vi.fn();
+    const answer = { status: 403, finalUrl: `${A}/`, body: "<html><body>Zugriff verweigert</body></html>" };
+    const browser = { render: async () => ({ ...answer, contentType: "text/html" }) };
+    const r = await fetchOutcome({ url: A, kind: "html", render: "browser" }, browser, keep);
+    expect(keep.mock.calls).toEqual([[expect.objectContaining(answer)]]);
+    expect(r).toMatchObject({ ok: false, reason: "HTTP 403" });
+  });
+
+  it("PDF: die Bytes, bevor `pdftotext` sie liest, auch bei 404 (Arch-Review Teil A, 1)", async () => {
+    setAbruf("alt");
+    const bytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x00, 0xff]);
+    vi.stubGlobal("fetch", async () => new Response(bytes, { status: 404 }));
+    const keep = vi.fn();
+    const url = "https://example.org/programm.pdf";
+    const noBrowser = { render: async () => Promise.reject(new Error("kein Browser")) };
+    const r = await fetchOutcome({ url, kind: "pdf" }, noBrowser, keep);
+    expect(keep.mock.calls).toEqual([[{ status: 404, finalUrl: url, body: bytes }]]);
+    expect(r).toMatchObject({ ok: false, reason: "HTTP 404" });
+  });
+
+  it("ganzer Weg: gepackt, verschlüsselt und zurückgeholt ergibt jede Seite wieder den Text des Abrufs", async () => {
+    const kept: RawPage[] = [];
+    const r = await run({ keep: (page) => kept.push(page) });
+    const sealed = sealArchive(packPages(kept, "2026-10-11T03:00:00+02:00"), keys.publicKey);
+    const { index, files } = unpackPages(openArchive(sealed, keys.privateKey));
+    const restored = (catalog[0]?.programme ?? []).flatMap((g) => {
+      const page = index.pages.find((p) => p.unit === unitIdOf(g) && p.status < 400);
+      return page ? [programmeText(g.kind, new TextDecoder().decode(files.get(page.file)), page.finalUrl)] : [];
+    });
+    expect(restored).toHaveLength(3);
+    expect(restored).toEqual(r.inputs[base.id]?.pages.map((p) => p.text));
+    expect(restored.join("\n")).toMatch(/Krabbelgruppe.*Rückbildung.*Väter/s);
+  });
+
+  it("ohne keep dasselbe Ergebnis", async () => {
+    const withKeep = await run({ keep: () => undefined });
+    const without = await run({});
+    expect(without.texts).toEqual(withKeep.texts);
+    expect(without.inputs).toEqual(withKeep.inputs);
   });
 });
 

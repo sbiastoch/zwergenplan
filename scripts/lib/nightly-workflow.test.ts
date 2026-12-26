@@ -20,6 +20,7 @@ const workflow: {
       needs?: string[];
       permissions?: Record<string, string>;
       steps: Array<{
+        id?: string;
         name?: string;
         if?: string;
         uses?: string;
@@ -27,6 +28,7 @@ const workflow: {
         env?: Record<string, string>;
         with?: Record<string, string>;
         "continue-on-error"?: unknown;
+        "timeout-minutes"?: unknown;
       }>;
     }
   >;
@@ -87,6 +89,51 @@ describe("nightly.yml (Plan 0048, E7)", () => {
 
   it("Richter des ID-Gates: Opus high (ADR 0041, Punkt 4)", () => {
     expect(workflow.env).toMatchObject({ LLM_MODEL_JUDGE: "opus", LLM_EFFORT_JUDGE: "high" });
+  });
+
+  /** der Schritt, der das Archiv der Rohseiten hochlädt; -1, wenn es ihn im Job nicht gibt */
+  const rawPagesUpload = (job: string) =>
+    (workflow.jobs[job]?.steps ?? []).findIndex((s) => s.with?.["name"] === "rohseiten-${{ github.run_id }}");
+
+  it("beide Jobs heben die Rohseiten auf: 90 Tage, auch nach einem Zeitlimit, und ein Fehler oder Hänger dabei hält nichts auf (Plan 0066, E3)", () => {
+    for (const [job, run] of [
+      ["fetch", "Abruf"],
+      ["nachtlauf", "Nachtlauf"],
+    ] as const) {
+      const steps = workflow.jobs[job]?.steps ?? [];
+      const command = steps.findIndex((s) => s.name === run);
+      const upload = rawPagesUpload(job);
+      expect(command, job).toBeGreaterThanOrEqual(0);
+      expect(upload, job).toBeGreaterThan(command);
+      expect(steps[upload]).toMatchObject({
+        if: "always()",
+        "continue-on-error": true,
+        "timeout-minutes": 5,
+        with: { "retention-days": 90, "compression-level": 0, "if-no-files-found": "error" },
+      });
+      const path = steps[upload]?.with?.["path"] ?? "";
+      expect(steps[command]?.run).toContain(` --rohseiten ${path}`);
+      // unter runs/ läge das Archiv auch im Artefakt des Laufs
+      expect(path).toBe("rohseiten/");
+    }
+  });
+
+  it("scheitert das Hochladen der Rohseiten, erfährt es der Bericht beider Jobs (Plan 0066, E3)", () => {
+    for (const [job, use] of [
+      ["fetch", '[[ "$ROHSEITEN" == success ]] || echo'],
+      ["nachtlauf", '--rohseiten-upload "$ROHSEITEN"'],
+    ] as const) {
+      const steps = workflow.jobs[job]?.steps ?? [];
+      const upload = rawPagesUpload(job);
+      const report = steps.findIndex((s) => s.name === "Bericht");
+      expect(upload, job).toBeGreaterThanOrEqual(0);
+      expect(upload, job).toBeLessThan(report);
+      // ohne diese `id` wäre das Ergebnis leer, und der Bericht nennte ein Archiv, das es nicht gibt
+      expect(steps[upload]?.id, job).toBe("rohseiten");
+      // `outcome`, nicht `conclusion`: Die ist mit continue-on-error immer success
+      expect(steps[report]?.env?.["ROHSEITEN"], job).toBe("${{ steps.rohseiten.outcome }}");
+      expect(steps[report]?.run, job).toContain(use);
+    }
   });
 
   it("der Job mit dem Modell hat kein Schreibrecht", () => {

@@ -47,20 +47,38 @@ describe("planFetch (Plan 0032, E3; ADR 0025, Punkt 7)", () => {
     ...catalog.filter((p) => p.role !== "anbieter"),
   ];
 
-  it("ruft nur termine/verfuegbarkeit ohne blocked ab, füllt {von}/{bis}, folgt keinen Links", () => {
+  it("in zwei Monaten wandert die Adresse einer Seite mit {von}, ihre Kennung bleibt (Plan 0066, E1)", () => {
+    const pagesOn = (day: string) =>
+      planFetch(crawl, { today: day }).providers.find((p) => p.id === "mit-allem")?.pages ?? fail();
+    const [october, november] = [pagesOn("2026-10-11"), pagesOn("2026-11-11")];
+    expect(november[0]?.url).not.toBe(october[0]?.url);
+    expect(november.map((p) => p.unit)).toEqual(october.map((p) => p.unit));
+  });
+
+  it("ruft nur termine/verfuegbarkeit ohne blocked ab, füllt {von}/{bis}, folgt keinen Links; unit ist die Vorlage", () => {
     const plan = planFetch(crawl, { today });
     const p = plan.providers.find((x) => x.id === "mit-allem") ?? fail();
     expect(p.via).toBe("seiten");
     expect(p.pages).toEqual([
-      { url: "https://a.example/termine?von=2026-10-01&bis=2027-11-01", kind: "html" },
-      { url: "https://a.example/plaetze", kind: "html", render: "browser" },
+      {
+        url: "https://a.example/termine?von=2026-10-01&bis=2027-11-01",
+        kind: "html",
+        unit: "seite:https://a.example/termine?von={von}&bis={bis}",
+      },
+      {
+        url: "https://a.example/plaetze",
+        kind: "html",
+        render: "browser",
+        unit: "seite:https://a.example/plaetze",
+      },
       {
         url: "https://api.example/graphql",
         kind: "json-api",
         request: { method: "POST", headers: { "x-a": "1" }, body: '{"from":"2026-10-01","to":"2027-11-01"}' },
+        unit: expect.stringMatching(/^seite:https:\/\/api\.example\/graphql#[0-9a-f]{8}$/),
       },
-      { url: "https://a.example/flyer.pdf", kind: "pdf" },
-      { url: "https://a.example/feed.ics", kind: "ical" },
+      { url: "https://a.example/flyer.pdf", kind: "pdf", unit: "seite:https://a.example/flyer.pdf" },
+      { url: "https://a.example/feed.ics", kind: "ical", unit: "seite:https://a.example/feed.ics" },
     ]);
   });
 
