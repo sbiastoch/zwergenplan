@@ -663,17 +663,21 @@
     - url: https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/
       kind: html
       use: termine
+      reader: fbs
     - url: https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/
       kind: html
       use: termine
+      reader: fbs
       hint: enthält auch reine Schwangeren-/Elternabende (filtern)
     - url: https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/
       kind: html
       use: termine
+      reader: fbs
       hint: viel 3+ (filtern)
     - url: https://www.fbs-nuernberg.de/kursprogramm/einzelveranstaltungen/
       kind: html
       use: termine
+      reader: fbs
     - url: https://www.fbs-nuernberg.de/begegnung/familienoase/
       kind: html
       use: termine
@@ -686,30 +690,30 @@
       kind: html
       use: termine
       hint: "Offener Treff ohne Termintabelle: Wochenregel ausrollen, bayerische Schulferien ausnehmen"
-    - url: https://www.fbs-nuernberg.de/begegnung/milchzeit/
-      kind: html
-      use: termine
-      hint: "Offener Treff ohne Termintabelle: Wochenregel ausrollen, bayerische Schulferien ausnehmen"
     - url: https://www.fbs-nuernberg.de/begegnung/
       kind: html
       use: info
     - url: https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer
       kind: html
       use: termine
+      reader: fbs
     - url: https://www.fbs-nuernberg.de/?s=MilchZeit
       kind: html
       use: termine
+      reader: fbs
     - url: https://www.fbs-nuernberg.de/?s=FamilienOase
       kind: html
       use: termine
+      reader: fbs
     - url: https://www.fbs-nuernberg.de/?s=BewegungsOase
       kind: html
       use: termine
+      reader: fbs
   availability:
     shown: ja
     how: "Ampel je Kurs in Liste UND Detailseite (/veranstaltung/<slug>/): HTML <span class='ampel green' title='Anmelden (Frei)'>, 'ampel yellow' (Restplätze frei), 'ampel red' (Veranstaltung belegt - Anmeldung auf Warteliste), 'ampel blue' (Online-Anmeldung nicht möglich). Im Text nur bei belegt: 'Kurs belegt – Sie können sich anmelden und werden auf eine Warteliste gesetzt.' – Ampel daher aus Roh-HTML (title-Attribut) lesen, nicht aus Text"
     system: WordPress mit eigener Kursverwaltung (Anmeldung über ?anmelden, 'Mein Konto'); kein Event-JSON-API gefunden
-  verified: 2026-10-04
+  verified: 2026-12-26
   notes:
     - Größter Anbieter im Bereich. Laufende Kurse erlauben oft Quereinstieg (anteilige Gebühr). Offene Treffs sind wöchentlich ohne Termintabelle – Skill sollte Wochenregel ausrollen und bayerische Schulferien ausnehmen. Café Lichtblick/Frische Brise/Auszeit sind keine 0-3-Eltern-Kind-Angebote.
     - FBS ist auch Kursanbieter (Eltern-Kind-Kurse, PEKiP) – Kurse ggf. in anderer Datei; hier nur die offenen Treffs. Krabbelkäfer und MilchZeit direkt hintereinander kombinierbar. Café 'Frische Brise' existiert nicht mehr (aufgegangen in Familien-/BewegungsOase).
@@ -724,7 +728,7 @@
     - "[fbs-nuernberg.de/begegnung/familienoase] Offener Treff 0-4 J., jeden Mi 15:30-17:00, ohne Anmeldung, 3 €/Kind, nicht in Schulferien (keine Einzeltermine – Regel ausrollen)"
     - "[fbs-nuernberg.de/begegnung/bewegungsoase] Offener Bewegungstreff 1-4 J., jeden Mo 15:30-17:00, ohne Anmeldung, 3 €/Kind, nicht in Schulferien"
     - "[fbs-nuernberg.de/begegnung/krabbelkaefer] Krabbelkäfer – 1000 Tage wellcome: Mi 10:00-11:30, kostenlos, ohne Anmeldung, nicht in Schulferien"
-    - "[fbs-nuernberg.de/begegnung/milchzeit] MilchZeit (Stilltreff mit Baby) 14-tägig Mi 9-10, 3 €; Einzeltermine stehen als Kurs SCHW 0517 in der Kursliste"
+    - "[fbs-nuernberg.de/begegnung/milchzeit] MilchZeit (Stilltreff mit Baby) Mi 9-10, 3 €: nennt nur „14-tägig“, die Termine stehen als Kurs SCHW 0517 in der Kursliste. Deshalb keine Programmseite (`abgelehnt` in data/discover/nuernberg.json)"
     - "[fbs-nuernberg.de/begegnung] Übersicht aller offenen Treffs; Unterseiten krabbelkaefer/, milchzeit/, familienoase/, bewegungsoase/"
     - "[fbs-nuernberg.de?s=Krabbelkäfer] Suchergebnis listet ALLE Einzeltermine des Semesters (z. B. 'Mittwoch, 07.10.2026, von 10.00-11.30 Uhr'); analog ?s=MilchZeit, ?s=FamilienOase, ?s=BewegungsOase"
   venues:
@@ -748,6 +752,11 @@
       name: Wald-Angebot Steinbrüchlein
       address: Am Steinbrüchlein, 90455 Nürnberg
       geo: { lat: 49.388781, lon: 11.110957 }
+    - id: fbs-nuernberg-lichtenreuth
+      name: Kinder- und Jugendbüro Lichtenreuth
+      address: Lorenz-Hagen-Straße 17, 90461 Nürnberg
+      district: Lichtenreuth
+      geo: { lat: 49.422118, lon: 11.095197 }
 - id: hebammen-johannis
   publicId: dvcyzrmr
   role: anbieter
