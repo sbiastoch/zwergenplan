@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
-import { OffersFile, type Provider } from "../../../src/domain/schema.ts";
+import { type Offer, OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { fallbackCategory } from "../../../src/domain/topics.ts";
 import {
@@ -1746,6 +1746,38 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     expect(run(1, { ...refused, anbieter: "anderer-anbieter" }).titles).toHaveLength(2);
     // steht sie wieder im Katalog, gilt der Katalog
     expect(run(2, refused).titles).toHaveLength(2);
+  });
+
+  it("Seite mit festem Leser: Es gilt immer der gelesene Wortlaut, auf den übrigen Seiten der gezeigte (Plan 0069, E4)", () => {
+    const night = (previous: OffersFile | undefined, category: Offer["category"]) => {
+      const catalog = catalogWith(2).map((p) =>
+        p.id === ID && p.role === "anbieter"
+          ? { ...p, programme: p.programme.map((g, i) => (i === 0 ? { ...g, reader: "fbs" as const } : g)) }
+          : p,
+      );
+      const at = (weekday: "MO" | "TH") => ({ ...ev().schedule, weekdays: [weekday] });
+      const r = buildFromState({
+        raws: {
+          [ID]: v2({
+            [`seite:${url(0)}`]: unit([ev({ title: "Turnen", category, schedule: at("MO") })]),
+            [`seite:${url(1)}`]: unit([ev({ title: "Singen", category, schedule: at("TH") })]),
+          }),
+        },
+        catalog,
+        previous,
+        today: "2026-10-05",
+        freeDays: {},
+        generatedAt: "2026-10-05T06:00:00+02:00",
+        sources: {},
+      });
+      expect(r.report.errors).toEqual([]);
+      return r.file;
+    };
+    const second = night(night(undefined, "musik"), "bewegung");
+    expect(Object.fromEntries(second?.offers.map((o) => [o.title, o.category]) ?? [])).toEqual({
+      Turnen: "bewegung",
+      Singen: "musik",
+    });
   });
 
   it("Einheit im Fehler: ihre alten Events bleiben, neue der anderen kommen, keine ID fehlt", () => {

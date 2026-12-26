@@ -73,6 +73,11 @@ env:
   # Grenzen in JUDGE_BRAKES und JUDGE_BUDGET_MIN (lib/cost.ts). Nicht Teil des Cache-Schlüssels.
   LLM_MODEL_JUDGE: opus
   LLM_EFFORT_JUDGE: high
+  # Frage zu Kurstexten auf Seiten mit festem Leser (ADR 0047), je Text einmal: Opus, denn die Antwort gilt für die
+  # Laufzeit des Kurses, und neu sind nur wenige Texte im Monat. Teil der Fassung der Antworten: Ein Wechsel fragt
+  # einmal alle Texte neu, nur von Hand berichtigte Antworten in data/raw (`texts`) bleiben.
+  LLM_MODEL_DESCRIBE: opus
+  LLM_EFFORT_DESCRIBE: high
 
 jobs:
   modus:

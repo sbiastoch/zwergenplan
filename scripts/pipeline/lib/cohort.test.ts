@@ -24,6 +24,10 @@ describe("birthCohort (Plan 0053, E3)", () => {
     ["PEKiP-Gruppe Babys Dez./Jan. 2027", "2026-12", "2027-01"],
     ["PEKiP Geburtsmonate Juni–Aug. 2026, Do 11:15 (ab 29.10.)", "2026-06", "2026-08"],
     ["PEKiP Babys geb. Juli/Aug. 2026", "2026-07", "2026-08"],
+    // „Anfang“, „Mitte“ und „Ende“ zählen für den Zeitraum nicht (Plan 0069, E6)
+    ["PEKiP-Gruppe (Babys geb. Mitte Jan.–Mitte Apr. 2026), Di 11:00", "2026-01", "2026-04"],
+    ["PEKiP geb. Ende November 2025 bis Anfang Februar 2026", "2025-11", "2026-02"],
+    ["PEKiP geb. Mitte Mai 2026", "2026-05", "2026-05"],
   ])("%s", (title, from, to) => {
     expect(birthCohort(title)).toEqual({ from, to });
   });
@@ -57,6 +61,11 @@ describe("sameCohort (Plan 0068, E3)", () => {
     // dieselbe unvollständige Angabe, jede Nacht anders gelesen
     ["Miniclub: Kinder geb. 11/2025–/2026 (Fr 10:00)", "Miniclub Fr: Kinder geb. ab 11/2025", true],
     ["Miniclub Fr: Kinder geb. ab 11/2025", "Miniclub: Kinder geb. 11/2025 bis 2026", true],
+    // „Mitte“ fehlt in einer Lesung: Das Modell kürzt; ein anderer Zusatz ist ein anderer Zeitraum (Plan 0069, E6)
+    ["PEKiP (Babys geb. Mitte Jan.–Mitte Apr. 2026)", "PEKiP (Babys geb. Jan.–Apr. 2026)", true],
+    ["PEKiP (Babys geb. Mitte Jan.–Mitte Apr. 2026)", "PEKiP geb. mitte Januar bis Apr. 2026", true],
+    ["PEKiP (Babys geb. Mitte Jan.–Mitte Apr. 2026)", "PEKiP (Babys geb. Ende Jan.–Mitte Apr. 2026)", false],
+    ["PEKiP (Babys geb. Mitte Jan.–Mitte Apr. 2026)", "PEKiP (Babys geb. Mitte Jan.–Ende Apr. 2026)", false],
     // nur einer nennt einen
     ["Miniclub (Freitag)", "Miniclub geb. 09/2025–01/2026", undefined],
     ["Miniclub geb. 09/2025–01/2026", "Miniclub (Freitag)", undefined],

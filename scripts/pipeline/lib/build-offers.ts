@@ -35,7 +35,7 @@ import {
   windowKey,
   withPastSessions,
 } from "./stable-ids.ts";
-import { KANDIDATEN, type MatchWindow, matchUnits, unitsOf, unitUrlOf } from "./units.ts";
+import { KANDIDATEN, type MatchWindow, matchUnits, unitIdOf, unitsOf, unitUrlOf } from "./units.ts";
 import { samePage } from "./url.ts";
 import { asRead, keepWording, placeNames, type ReadOffer } from "./wording.ts";
 
@@ -227,10 +227,20 @@ export function buildFromState(o: {
     { previous: listedOffers(o.previous?.offers ?? []).map(asRead), horizon, freeDays: o.freeDays },
     rejected,
   );
-  const freshBatches = new Set(
-    Object.entries(unitOf).flatMap(([name, unit]) =>
-      o.newVersion?.get(name.slice(0, name.lastIndexOf("#")))?.has(unit) ? [name] : [],
+  // Bei einem festen Leser kommt der Wortlaut aus gespeicherten Antworten. Er ist von selbst fest, und eine berichtigte
+  // Antwort gilt sofort (Plan 0069, E4 und E14).
+  const readerUnits = new Map(
+    o.catalog.flatMap((p) =>
+      p.role === "anbieter"
+        ? [[p.id, new Set(p.programme.flatMap((g) => (g.reader === undefined ? [] : [unitIdOf(g)])))] as const]
+        : [],
     ),
+  );
+  const freshBatches = new Set(
+    Object.entries(unitOf).flatMap(([name, unit]) => {
+      const provider = name.slice(0, name.lastIndexOf("#"));
+      return o.newVersion?.get(provider)?.has(unit) || readerUnits.get(provider)?.has(unit) ? [name] : [];
+    }),
   );
   const built = buildOffers({
     batches,

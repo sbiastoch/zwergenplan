@@ -927,6 +927,33 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "problems": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "problem": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "title",
+                        "problem"
+                      ],
+                      "additionalProperties": false
+                    }
                   }
                 },
                 "required": [
@@ -1418,6 +1445,33 @@
                       "additionalProperties": false
                     }
                   },
+                  "problems": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "problem": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "title",
+                        "problem"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
                   "since": {
                     "type": "string",
                     "format": "date-time",
@@ -1447,6 +1501,33 @@
                   "lost"
                 ],
                 "additionalProperties": false
+              },
+              "problems": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "problem": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "title",
+                    "problem"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
@@ -1503,6 +1584,174 @@
             "required": [
               "status",
               "checkedAt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "texts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "withChild": {
+                        "type": "string",
+                        "const": "nein"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "withChild"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "withChild": {
+                        "type": "string",
+                        "enum": [
+                          "ja",
+                          "unklar"
+                        ]
+                      },
+                      "under3": {
+                        "type": "string",
+                        "enum": [
+                          "ja",
+                          "nein",
+                          "unklar"
+                        ]
+                      },
+                      "ageQuote": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 320
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "babykurse",
+                          "krabbel-spielgruppen",
+                          "treffs-cafes",
+                          "bewegung",
+                          "wasser",
+                          "musik",
+                          "buehne"
+                        ]
+                      },
+                      "topics": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "pekip",
+                            "fenkid",
+                            "babymassage",
+                            "babysignal",
+                            "musik",
+                            "singen",
+                            "krabbelgruppe",
+                            "spielgruppe",
+                            "eltern-kind-gruppe",
+                            "eltern-kind-turnen",
+                            "bewegung",
+                            "fitness-mit-baby",
+                            "yoga-mit-baby",
+                            "rueckbildung",
+                            "spielplatz-indoor",
+                            "tanz",
+                            "waldgruppe",
+                            "tiere-natur",
+                            "kreativ",
+                            "elterncafe",
+                            "stillcafe",
+                            "elterntreff",
+                            "krabbelgottesdienst",
+                            "vaeter",
+                            "muetter",
+                            "mehrsprachig",
+                            "beratung",
+                            "hebamme",
+                            "erste-hilfe",
+                            "beikost",
+                            "babyschwimmen",
+                            "kleinkindschwimmen",
+                            "bibliothek",
+                            "vorlesen",
+                            "museum",
+                            "kino",
+                            "konzert",
+                            "theater"
+                          ]
+                        }
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "withChild",
+                      "under3",
+                      "title",
+                      "summary",
+                      "category",
+                      "topics"
+                    ]
+                  }
+                ]
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "until": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "courses": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              }
+            },
+            "required": [
+              "answer",
+              "model",
+              "question",
+              "at",
+              "until",
+              "courses"
             ],
             "additionalProperties": false
           }
@@ -2424,6 +2673,33 @@
                   "sourceUrl",
                   "availability",
                   "schedule"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "problems": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "problem": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "key",
+                  "title",
+                  "problem"
                 ],
                 "additionalProperties": false
               }

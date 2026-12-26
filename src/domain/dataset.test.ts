@@ -300,6 +300,22 @@ describe("validateDataset", () => {
     expect(errorsOf(mutate((_o, p) => fn(p)))).toContain(expected);
   });
 
+  // Ein fester Leser bekommt das HTML der Terminseite (Plan 0069, E1)
+  it.each([
+    ["Infoseite", { use: "info" }],
+    ["Seite aus dem Browser", { render: "browser" }],
+    ["POST-Anfrage", { request: { method: "POST", body: "{}" } }],
+    ["PDF", { kind: "pdf" }],
+  ])("Katalog 0069: reader an: %s → Fehler", (_name, over) => {
+    const errors = errorsOf(mutate((_o, p) => Object.assign(prog(p, 0), { reader: "fbs", ...over })));
+    expect(errors).toContain("programme.0.reader: reader nur an einer Terminseite");
+  });
+
+  it("Katalog 0069: reader an einer Terminseite ist gültig, ein unbekannter Leser nicht", () => {
+    expect(errorsOf(mutate((_o, p) => Object.assign(prog(p, 0), { reader: "fbs" })))).toBe("");
+    expect(errorsOf(mutate((_o, p) => Object.assign(prog(p, 0), { reader: "vhs" })))).toContain("reader");
+  });
+
   it("Katalog 0031: skipCrawl setzt die Terminseiten-Regel begründet aus (Nutzerentscheid)", () => {
     const r = mutate((_o, p) => {
       Object.assign(prog(p, 0), { use: "info" });

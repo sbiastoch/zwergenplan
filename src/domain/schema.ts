@@ -87,6 +87,8 @@ const Programme = z.strictObject({
   render: z.literal("browser").optional(),
   /** Wozu die Seite dient: nur `termine` und `verfuegbarkeit` gehen in Abruf und Prompt */
   use: z.enum(["termine", "verfuegbarkeit", "info"]),
+  /** Kursliste mit festem Aufbau: Code liest sie statt des Modells (ADR 0047, `scripts/pipeline/lib/readers.ts`) */
+  reader: z.enum(["fbs"]).optional(),
   request: z
     .strictObject({
       method: z.literal("POST"),
@@ -177,6 +179,15 @@ export const Provider = z.discriminatedUnion("role", [
           message: "braucht eine Terminseite (use: termine) ohne blocked, sonst skipCrawl mit Grund",
           path: ["programme"],
         });
+      p.programme.forEach((g, i) => {
+        const plain = g.kind === "html" && g.use === "termine" && !g.render && !g.request;
+        if (g.reader && !plain)
+          ctx.addIssue({
+            code: "custom",
+            message: "reader nur an einer Terminseite (use: termine) mit kind: html, ohne render und request",
+            path: ["programme", i, "reader"],
+          });
+      });
       const { bbox } = REGIONS[p.region];
       p.venues.forEach((v, i) => {
         if (!inBounds(v.geo, bbox))

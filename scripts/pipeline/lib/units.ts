@@ -46,6 +46,8 @@ export interface UnitDef {
   id: string;
   /** Index der eigenen Seite in `programme`; fehlt bei `kandidaten` */
   own?: number;
+  /** fester Leser der eigenen Seite (Plan 0069, E1) */
+  reader?: Programme["reader"];
   /** Indizes der Beilagen (`use: verfuegbarkeit`) in `programme` */
   beilagen: number[];
 }
@@ -61,7 +63,9 @@ export function unitsOf(p: Anbieter, opts: { candidates: boolean; hadKandidaten:
   if (p.coveredBy || p.skipCrawl) return [kandidaten];
   const beilagen = p.programme.flatMap((g, i) => (active(g) && g.use === "verfuegbarkeit" ? [i] : []));
   const pages = p.programme.flatMap((g, i): UnitDef[] =>
-    active(g) && g.use === "termine" ? [{ id: unitIdOf(g), own: i, beilagen }] : [],
+    active(g) && g.use === "termine"
+      ? [{ id: unitIdOf(g), own: i, beilagen, ...(g.reader ? { reader: g.reader } : {}) }]
+      : [],
   );
   return opts.candidates || opts.hadKandidaten ? [...pages, kandidaten] : pages;
 }
@@ -70,13 +74,14 @@ export function unitsOf(p: Anbieter, opts: { candidates: boolean; hadKandidaten:
  * Katalogauszug einer Einheit für Schlüssel und Nachricht (E3, Nachtrag 1): der Eintrag ohne `notes`; `programme` nennt
  * alle Seiten außer `use: info` und `blocked`, `hint` aber nur bei den Seiten der Einheit (eigene Seite und Beilagen),
  * bei `kandidaten` bei keiner. So extrahiert eine geänderte `hint` nur ihre Einheit neu; eine neue oder gestrichene
- * Seite ändert den Auszug aller Einheiten (bewusst, Review 3, M3).
+ * Seite ändert den Auszug aller Einheiten (bewusst, Review 3, M3). `reader` fehlt bei allen: Ob eine Seite einen festen
+ * Leser hat, geht die anderen nichts an, und im Schlüssel der eigenen steht seine Version (Plan 0069, E1).
  * Kein gültiger Katalogeintrag: Bei `coveredBy` kann `programme` leer sein. Geprüft wird gegen den vollen Eintrag.
  */
 export function unitExcerpt(p: Anbieter, unit: UnitDef): Anbieter {
   const own = new Set([...(unit.own === undefined ? [] : [unit.own]), ...unit.beilagen]);
   const { notes: _notes, ...rest } = p;
-  const programme = p.programme.flatMap((g, i) => {
+  const programme = p.programme.flatMap(({ reader: _reader, ...g }, i) => {
     if (!active(g)) return [];
     if (own.has(i) || g.hint === undefined) return [g];
     const { hint: _hint, ...withoutHint } = g;

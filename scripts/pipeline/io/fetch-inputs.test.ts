@@ -1,9 +1,12 @@
 import { generateKeyPairSync } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import { readFbsCourses } from "../lib/fbs-reader.ts";
 import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
+import { coursesOf, renderCourses } from "../lib/source-course.ts";
 import { unitIdOf } from "../lib/units.ts";
 import { fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
 import { setAbruf } from "./http.ts";
@@ -262,6 +265,51 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
     const without = await run({});
     expect(without.texts).toEqual(withKeep.texts);
     expect(without.inputs).toEqual(withKeep.inputs);
+  });
+});
+
+describe("fetchInputs mit festem Leser (Plan 0069, E4)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setAbruf("alt");
+  });
+  const LIST = readFileSync(
+    new URL("../../../tests/fixtures/pipeline/html/fbs-kursliste.html", import.meta.url),
+    "utf8",
+  );
+  const catalog: Anbieter[] = [{ ...base, programme: [{ url: A, kind: "html", use: "termine", reader: "fbs" }] }];
+  const run = async (body: string, status = 200) => {
+    const m = manualClock();
+    setAbruf("alt", m.clock);
+    vi.stubGlobal("fetch", async () => new Response(body, { status, headers: { "content-type": "text/html" } }));
+    const kept: RawPage[] = [];
+    const keep = (page: RawPage) => kept.push(page);
+    const { inputs } = await drive(
+      m,
+      fetchInputs(planFetch(catalog, { today: "2026-12-27" }), catalog, "2026-12-27", { keep }),
+    );
+    return { unit: inputs[base.id]?.units[0], kept };
+  };
+
+  it("die Einheit bekommt die Kurse statt des Seitentexts, das Archiv die ganze Seite", async () => {
+    const { unit, kept } = await run(LIST);
+    expect(unit).toMatchObject({ status: "ok", pages: [{ url: A, text: renderCourses(readFbsCourses(LIST)) }] });
+    expect(coursesOf(unit?.pages[0]?.text ?? "")).toHaveLength(7);
+    expect(kept.map((k) => k.body)).toEqual([LIST]);
+  });
+
+  it("fremder Aufbau: Die Seite gilt als nicht abgerufen, der Grund steht dabei", async () => {
+    const { unit, kept } = await run(LIST.replace("<span>Kursnr.</span>", ""));
+    expect(unit).toMatchObject({ status: "fehler", reason: expect.stringContaining("Listenkopf fehlt") });
+    expect(kept).toHaveLength(1);
+  });
+
+  it("Status und Bot-Schutz zuerst, wie bei jeder Seite", async () => {
+    expect((await run(LIST, 404)).unit).toMatchObject({
+      status: "fehler",
+      klasse: "dauerhaft",
+      reason: expect.stringContaining("HTTP 404"),
+    });
   });
 });
 

@@ -4,9 +4,12 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import { BY_HAND } from "../lib/answers.ts";
+import { type CourseReading, readCourseUnit } from "../lib/course-unit.ts";
 import type { CallRecord, ExtractInput, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import { isV2, type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
+import { type CourseAnswer, renderCourses, type SourceCourse } from "../lib/source-course.ts";
 import { readRaw, writeRaw } from "./files.ts";
 import { refreshProvider } from "./refresh.ts";
 
@@ -603,5 +606,189 @@ describe("refreshProvider: Lücke je Einheit → zweiter Versuch (Plan 0048, E13
     const { r } = await run({ extractor }, { mayRetry: () => true, fetched: fetchedWith([unit(0), kand]) }, prev);
     expect(r.calls).toHaveLength(2);
     expect(r.kind === "done" && r.gaps).toBeUndefined();
+  });
+});
+
+describe("refreshProvider: Seiten mit festem Leser (Plan 0069, E4 und E5)", () => {
+  const base = providerWith(3);
+  /** zwei Kurslisten und eine gewöhnliche Seite */
+  const mixed: Anbieter = {
+    ...base,
+    programme: base.programme.map((g, k) => (k < 2 ? { ...g, reader: "fbs" as const } : g)),
+  };
+  const place = base.venues[0]?.address ?? "";
+  const course = (key: string, over: Partial<SourceCourse> = {}): SourceCourse => ({
+    key,
+    series: key,
+    title: `Turnen ${key}`,
+    subtitles: ["1 – 3 Jahre"],
+    text: "Eltern und Kinder turnen.",
+    online: false,
+    place,
+    dates: [{ start: "2026-11-02T09:30", end: "2026-11-02T10:30" }],
+    cost: "kostenpflichtig",
+    price: "42,00 €",
+    registration: "mit-anmeldung",
+    availability: { status: "frei" },
+    url: "https://example.org/veranstaltung/turnen/",
+    ...over,
+  });
+  const list = (k: number, courses: SourceCourse[]) =>
+    unit(k, { pages: [{ url: pageUrl(k), text: renderCourses(courses) }], text: renderCourses(courses) });
+  const ANSWER: CourseAnswer = {
+    withChild: "ja",
+    under3: "ja",
+    title: "Turnen",
+    summary: "Eltern und Kinder turnen.",
+    category: "bewegung",
+    topics: ["eltern-kind-turnen"],
+  };
+  /** Liest wie der Nachtlauf; `refuse` nennt Kurse, zu deren Text das Modell keine gültige Antwort gibt */
+  const readingWith = ({ version = "v1", ...o }: { refuse?: string[]; abort?: "limit"; version?: string } = {}) => {
+    const asked: string[] = [];
+    const reading: CourseReading = {
+      keyParts: { prompt: `Frage ${version}`, schema: "{}", model: "haiku" },
+      version,
+      read: (input, signal) =>
+        readCourseUnit({
+          ...input,
+          version,
+          model: "haiku",
+          signal,
+          describe: async ({ items }) => {
+            asked.push(...items.map((i) => i.course.key));
+            const good = items.filter((i) => !o.refuse?.includes(i.course.key));
+            const answers = new Map(good.map((i) => [i.key, ANSWER] as const));
+            const calls = items.length > 0 ? [call("describe", "haiku")] : [];
+            if (o.abort) return { outcome: { kind: "abort", abort: o.abort }, answers, calls };
+            const missing = items.length > good.length;
+            return { outcome: missing ? { kind: "fehler", reason: "ohne Antwort" } : { kind: "ok" }, answers, calls };
+          },
+        }),
+    };
+    return { reading, asked };
+  };
+  const extracting = () => fake(ok(4, "haiku"), ok(4, "sonnet"));
+  const keysOf = (u: UnitState | undefined) => u?.events.map((e) => e.sourceKey);
+  const textsOf = (r: ProviderRaw | undefined) => Object.values((r && isV2(r) ? r.texts : undefined) ?? {});
+  /** eine Nacht mit nur einer Kursliste */
+  const night = (courses: SourceCourse[], prev: ProviderRaw | undefined, o: Parameters<typeof readingWith>[0] = {}) => {
+    const { reading, asked } = readingWith(o);
+    const f = extracting();
+    const single = { ...mixed, programme: mixed.programme.slice(0, 1) };
+    const opts = { provider: single, fetched: fetchedWith([list(0, courses)]), reading, mayRetry: () => true };
+    return run(f, opts, prev).then((r) => ({ ...r, asked, extracted: f.seen.length }));
+  };
+  const EMPTY: ProviderRaw = { version: 2, units: {} };
+
+  it("Code liest die Listen und fragt je Text einmal, die übrige Seite geht an den Extraktor", async () => {
+    const f = extracting();
+    const { reading, asked } = readingWith();
+    const units = [list(0, [course("A 1"), course("A 2")]), list(1, [course("A 2"), course("A 3")]), unit(2)];
+    const { r, raw, u } = await run(f, { provider: mixed, fetched: fetchedWith(units), reading }, EMPTY);
+    expect(r).toMatchObject({ kind: "done", result: "extrahiert" });
+    expect(f.seen.map((i) => i.unit)).toEqual([unitId(2)]);
+    expect(asked).toEqual(["A 1", "A 2", "A 3"]);
+    expect([0, 1, 2].map((k) => u(k)?.model)).toEqual(["fbs-1", "fbs-1", "haiku"]);
+    expect([keysOf(u(0)), keysOf(u(1))]).toEqual([
+      ["A 1", "A 2"],
+      ["A 2", "A 3"],
+    ]);
+    expect(textsOf(raw)).toHaveLength(3);
+    expect(r.calls.map((c) => [c.step, c.unit])).toEqual([
+      ["describe", unitId(0)],
+      ["describe", unitId(1)],
+      ["extract", unitId(2)],
+    ]);
+  });
+
+  it("gleiche Liste: unverändert. Andere Ampel: neue Events ohne Aufruf", async () => {
+    const first = await night([course("A 1")], EMPTY);
+    const same = await night([course("A 1")], first.raw);
+    expect(same.r).toMatchObject({ result: "unveraendert", called: false });
+    expect(textsOf(same.raw)).toEqual(textsOf(first.raw));
+    const full = await night([course("A 1", { availability: { status: "ausgebucht" } })], same.raw);
+    expect(full.asked).toEqual([]);
+    expect(full.r).toMatchObject({ result: "extrahiert", called: false, calls: [] });
+    expect(full.u()?.events[0]?.availability.status).toBe("ausgebucht");
+  });
+
+  it("eine von Hand berichtigte Antwort gilt in der nächsten Nacht, auch wenn die Liste gleich ist (E14)", async () => {
+    const { raw } = await night([course("A 1")], EMPTY);
+    if (!raw || !isV2(raw)) throw new Error("keine Rohdatei");
+    const entries = Object.entries(raw.texts ?? {});
+    const answer = { ...ANSWER, summary: "Berichtigt." };
+    const texts = Object.fromEntries(entries.map(([key, t]) => [key, { ...t, answer, question: BY_HAND }]));
+    const next = await night([course("A 1")], { ...raw, texts });
+    expect(next.r).toMatchObject({ result: "extrahiert", called: false });
+    expect(next.u()?.events[0]?.summary).toBe("Berichtigt.");
+  });
+
+  it("fehlt eine Antwort, gilt der Rest, und die nächste Nacht fragt bei gleicher Liste nur danach", async () => {
+    const courses = [course("A 1"), course("A 2")];
+    const first = await night(courses, EMPTY, { refuse: ["A 2"] });
+    expect(keysOf(first.u())).toEqual(["A 1"]);
+    expect(first.r).toMatchObject({ kind: "done", result: "extrahiert", warnings: ["ohne Antwort"] });
+    const second = await night(courses, first.raw);
+    expect(second.asked).toEqual(["A 2"]);
+    expect(keysOf(second.u())).toEqual(["A 1", "A 2"]);
+    expect(textsOf(second.raw)).toHaveLength(2);
+  });
+
+  it("Nacht der Umstellung: Fehlt eine Antwort, bleibt der alte Stand ganz, und die anderen sind gespeichert", async () => {
+    const before: ProviderRaw = { version: 2, units: { [unitId(0)]: state(2) } };
+    const r = await night([course("A 1"), course("A 2")], before, { refuse: ["A 2"] });
+    expect(r.u()).toMatchObject({
+      status: "fehler",
+      reason: "ohne Antwort",
+      events: state(2).events,
+      inputHash: "alt",
+    });
+    expect(textsOf(r.raw)).toHaveLength(1);
+  });
+
+  it("Limit mitten in den Fragen: Der Lauf endet, die Einheit bleibt, was beantwortet ist, steht in der Datei", async () => {
+    const first = await night([course("A 1")], EMPTY);
+    const courses = [course("A 1"), course("A 2"), course("A 3")];
+    const r = await night(courses, first.raw, { abort: "limit", refuse: ["A 3"] });
+    expect(r.r).toMatchObject({ kind: "abort", abort: "limit" });
+    expect(r.u()).toEqual(first.u());
+    expect(textsOf(r.raw)).toHaveLength(2);
+    expect((await night(courses, r.raw)).asked).toEqual(["A 3"]);
+  });
+
+  it("Limit nach einer neuen Fassung der Frage: Die ersetzten Antworten stehen in der Datei, die übrigen alten auch", async () => {
+    const courses = [course("A 1"), course("A 2")];
+    const first = await night(courses, EMPTY);
+    const r = await night(courses, first.raw, { version: "v2", abort: "limit", refuse: ["A 2"] });
+    expect(r.asked).toEqual(["A 1", "A 2"]);
+    expect(textsOf(r.raw).map((t) => t.question)).toEqual(["v2", "v1"]);
+    expect((await night(courses, r.raw, { version: "v2" })).asked).toEqual(["A 2"]);
+  });
+
+  it("Einbruch: zurückgehalten ohne zweiten Versuch, dieselbe Liste gäbe dieselben Events", async () => {
+    const courses = [1, 2, 3, 4].map((k) => course(`A ${k}`));
+    const first = await night(courses, EMPTY);
+    const r = await night(courses.slice(0, 1), first.raw);
+    expect(r.r).toMatchObject({ result: "einbruch", calls: [] });
+    expect(r.u()?.pending?.events).toHaveLength(1);
+    expect(r.extracted).toBe(0);
+  });
+
+  it("ein Kurs weniger ist keine Lücke, die einen zweiten Versuch kostet", async () => {
+    const first = await night([course("A 1"), course("A 2")], EMPTY);
+    const r = await night([course("A 2")], first.raw);
+    expect(r.r).toMatchObject({ result: "extrahiert", calls: [] });
+    expect(r.r).not.toHaveProperty("gaps");
+    expect(r.extracted).toBe(0);
+  });
+
+  it("hat der Aufrufer keinen Leser, bleibt der alte Stand mit Grund; der Extraktor bekommt die Liste nie", async () => {
+    const f = extracting();
+    const { r, u } = await run(f, { provider: mixed, fetched: fetchedWith([list(0, [course("A 1")])]) });
+    expect(u()).toMatchObject({ status: "fehler", reason: "Seite mit Leser fbs-1: Dieser Lauf hat keinen" });
+    expect(u()?.events).toEqual(state(4).events);
+    expect(f.seen).toEqual([]);
+    expect(r.calls).toEqual([]);
   });
 });

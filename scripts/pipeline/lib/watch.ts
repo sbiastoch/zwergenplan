@@ -1,8 +1,8 @@
 /**
  * Wächter des Nachtlaufs (Plan 0048, E10; ADR 0033, Punkt 5), reine Logik: Befunde aus dem Zustand `data/raw` nach dem
  * Lauf, dazu Sprünge nach oben (ADR 0046) und das Archiv der Rohseiten (ADR 0026, Nachtrag) aus dem Bericht und die
- * letzte Messung der CI (ADR 0045), und der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen) macht der Job `waechter` in
- * `.github/workflows/nightly.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
+ * letzte Messung der CI (ADR 0045), und der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen)
+ * macht der Job `waechter` in `.github/workflows/nightly.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
  */
 import { createHash } from "node:crypto";
 import { REGIONS } from "../../../src/domain/regions.ts";
@@ -23,6 +23,7 @@ type WatchKind =
   | "umstellung"
   | "klaerfall"
   | "sprung"
+  | "kurs"
   | "rohseiten"
   | "messung"
   | "ungemessen";
@@ -34,7 +35,10 @@ export interface WatchFinding {
    */
   subject: string;
   kind: WatchKind;
-  /** Kennung der Einheit oder Beilage (`seite:<URL>`, `kandidaten`) bei Befunden einer Seite, Fund-URL beim Klärfall */
+  /**
+   * Kennung der Einheit oder Beilage (`seite:<URL>`, `kandidaten`) bei Befunden einer Seite, Fund-URL beim Klärfall,
+   * Nummer des Anbieters bei `kurs`
+   */
   page?: string | undefined;
   reason: string;
   /** Zeitpunkt, seit dem der Befund gilt */
@@ -117,6 +121,20 @@ function emptyFinding(providerId: string, units: readonly UnitState[], today: st
 }
 
 /**
+ * Offene Kurse aus Seiten mit festem Leser (Plan 0069, E8), je Nummer einer: Ein Kurs steht oft auf mehreren Seiten. Die
+ * Nummer steht im Marker, der Befund endet also mit seinem Kurs.
+ */
+function courseFindings(providerId: string, units: readonly UnitState[]): WatchFinding[] {
+  const byKey = new Map(units.flatMap((u) => u.problems ?? []).map((c) => [c.key, c] as const));
+  return [...byKey.values()].map((c) => ({
+    subject: providerId,
+    kind: "kurs",
+    page: c.key,
+    reason: `${c.problem} („${c.title}“)`,
+  }));
+}
+
+/**
  * Ab so vielen Läufen in Folge steht ein Klärfall im Issue, wie eine Seite ab der zweiten Nacht: Sonst flutete ein
  * Monatslauf mit neuen Quellen das Issue mit Fällen, die sich im nächsten Lauf von selbst klären (Plan 0050, S2b)
  */
@@ -177,8 +195,8 @@ const jumpFindings = (jumps: NightlyReport["build"]["jumps"]): WatchFinding[] =>
  * des Katalogs, die der Nachtlauf abruft (`role: anbieter`, ohne `skipCrawl`). `today` ist das Datum des Laufs.
  * Scheitern alle Einheiten seit mindestens einem Tag, steht eine Zeile `anbieter` statt einer je Seite. Dazu kommen
  * die Klärfälle des Entdeckens aus `discover` (`data/discover/*.json`, Plan 0050, S2b), Sprünge nach oben, ein fehlendes
- * Archiv der Rohseiten und die letzte Messung der CI. Sprünge und Archiv betreffen nur diese Nacht und stehen deshalb
- * nicht im Zustand, sondern im Bericht; die Messung holt der Workflow.
+ * Archiv der Rohseiten und die letzte Messung der CI. Sprünge und Archiv bestimmt jede Nacht neu; sie stehen deshalb
+ * nicht im Zustand, sondern im Bericht. Die Messung holt der Workflow.
  */
 export function watchFindings(i: {
   raws: Readonly<Record<string, ProviderRaw>>;
@@ -217,6 +235,7 @@ export function watchFindings(i: {
     out.push(...pages.filter((f) => !(allFailing && f.kind === "seite")));
     out.push(...beilageFindings(providerId, raw, i.today));
     out.push(...emptyFinding(providerId, Object.values(raw.units), i.today));
+    out.push(...courseFindings(providerId, Object.values(raw.units)));
   }
   out.push(...klaerfallFindings(i.discover), ...jumpFindings(i.jumps));
   if (i.rawPages && "error" in i.rawPages)
@@ -229,8 +248,8 @@ export function watchFindings(i: {
 const hash8 = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 8);
 
 /**
- * Schlüssel im Marker: Anbieter-ID, bei Befunden einer Seite `<id>#<SHA-256 der Kennung, 8 Hex-Zeichen>`. Ein
- * Klärfall hat keine Katalog-ID und ein Name passt nicht in den Zeichensatz: `klaerfall#<hash8 der normalisierten URL>`
+ * Schlüssel im Marker: Anbieter-ID, bei Befunden einer Seite oder eines Kurses `<id>#<SHA-256 der Kennung, 8 Hex-Zeichen>`.
+ * Ein Klärfall hat keine Katalog-ID und ein Name passt nicht in den Zeichensatz: `klaerfall#<hash8 der normalisierten URL>`
  */
 export function watchKey(f: WatchFinding): string {
   if (f.kind === "klaerfall") return `klaerfall#${hash8(normalizeUrl(f.page ?? "") ?? f.page ?? "")}`;
@@ -271,6 +290,15 @@ function line(f: WatchFinding): string {
 const IDS_HINT =
   "Zu `ids` (ID-Gate, ADR 0041): hinnehmen: Eintrag in data/id-hinnehmen.yaml (Anbieter, Grund, Datum); oder Zuordnung verbessern. Bis dahin zeigt die Einheit ihren alten Stand.";
 
+/** Was bei `kurs` zu tun ist (ADR 0047; Skill babyevents-nuernberg, „Wächter: Kurs offen“) */
+const COURSE_HINT = [
+  "Zu `kurs` (fester Leser, ADR 0047): Ein bekannter Kurs bleibt vorerst stehen, ein neuer erscheint noch nicht.",
+  "Beginnt der Grund mit „Antwort“, zeigt `pnpm pipeline antwort <Anbieter> '<Nummer>'` sie an.",
+  "Stimmt sie, bestätigt `'{}'` dahinter das, und der Kurs geht.",
+  `Soll er erscheinen, gehören seine Angaben dahinter: \`'{"withChild":"ja","under3":"ja","title":"Kinderturnen","summary":"Eltern und Kinder turnen.","category":"bewegung","topics":["eltern-kind-turnen"]}'\`.`,
+  "Fehlt die Antwort noch, fragt die nächste Nacht von selbst. Bei jedem anderen Grund auf der Seite nachsehen.",
+].join(" ");
+
 /**
  * Text des Wächter-Issues (E10) als Liste; leer ohne Befunde. Letzte Zeile ein Marker mit den Paaren `schlüssel:art`,
  * an dem der Job neue Befunde erkennt. Gesamt unter 60 000 Zeichen: Der Marker trägt alle Paare, die Liste wird bei
@@ -289,6 +317,7 @@ export function watchIssue(findings: readonly WatchFinding[], today: string): st
     `Befunde des Wächters vom ${formatGermanDate(today)} (Plan 0048, E10). Den Text schreibt der Nachtlauf; das Issue schließt sich, wenn nichts mehr offen ist.`,
     "",
     ...(findings.some((f) => f.kind === "ids") ? [IDS_HINT, ""] : []),
+    ...(findings.some((f) => f.kind === "kurs") ? [COURSE_HINT, ""] : []),
   ];
   // Platz für die Zeile „… und N weitere“, die Leerzeile und den Marker
   const budget = MAX_TOTAL - 1 - marker.length - head.join("\n").length - 2 * MAX_LINE;

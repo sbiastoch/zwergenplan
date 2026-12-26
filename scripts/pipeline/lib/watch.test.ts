@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { checkAnswer, type StoredAnswer } from "./answers.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { type ProviderRaw, type ProviderRawV1, type ProviderRawV2, RawEvent, type UnitState } from "./raw.ts";
 import {
@@ -85,6 +86,41 @@ describe("watchFindings (Plan 0048, E10)", () => {
     ]);
     expect(watchIssue(findings, today)).toContain("<!-- waechter: schwimmschule-beispiel:sprung -->");
     expect(watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, jumps: [] })).toEqual([]);
+  });
+
+  it("kurs je Nummer mit Grund und Kursname, auch von mehreren Seiten nur einmal (Plan 0069, E8)", () => {
+    const course = { key: "KREA 0101 a", title: "Krabbelmusik", problem: "drei Alter" };
+    const other = { ...course, key: "KREA 0102 a", problem: "kein Ort des Katalogs" };
+    const down = failing("2026-10-27T03:00:00+01:00", { problems: [other] });
+    const findings = find({ a: v2({ [A]: ok({ problems: [other, course] }), [B]: down }) });
+    expect(findings).toEqual([
+      { subject: "a", kind: "kurs", page: "KREA 0101 a", reason: "drei Alter („Krabbelmusik“)" },
+      { subject: "a", kind: "kurs", page: "KREA 0102 a", reason: "kein Ort des Katalogs („Krabbelmusik“)" },
+    ]);
+    const issue = watchIssue(findings, today);
+    expect(issue).toContain("- `a` · kurs · `KREA 0101 a` · `drei Alter („Krabbelmusik“)`");
+    const hint = "`pnpm pipeline antwort <Anbieter> '<Nummer>'`";
+    expect(issue).toContain(hint);
+    expect(watchIssue([{ subject: "a", kind: "leer", reason: "keine künftigen Angebote" }], today)).not.toContain(hint);
+    const keys = ["KREA 0101 a", "KREA 0102 a"].map((k) => `a#${hash8(k)}:kurs`);
+    expect(issue.match(WATCH_MARKER)?.[1]).toBe(keys.join(","));
+  });
+
+  it("der Hinweis zu kurs nennt einen Befehl, der aus einem nein ein ja macht (Plan 0069, E14)", () => {
+    const issue = watchIssue([{ subject: "a", kind: "kurs", page: "A 1", reason: "Antwort …" }], today);
+    const [, example = ""] = /'(\{"withChild":"ja".*?\})'/.exec(issue) ?? [];
+    const refused: StoredAnswer = {
+      answer: { withChild: "nein", reason: "Vortrag" },
+      model: "opus",
+      question: "v1",
+      at: "2026-10-28T03:30:00+01:00",
+      until: "2026-12-01",
+      courses: ["A 1"],
+    };
+    expect(checkAnswer(refused, JSON.parse(example), refused.at).answer).toMatchObject({
+      withChild: "ja",
+      under3: "ja",
+    });
   });
 
   describe("letzte Messung der CI (Plan 0067, E5)", () => {

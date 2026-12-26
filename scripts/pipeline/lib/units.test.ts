@@ -113,6 +113,14 @@ describe("unitsOf (E1)", () => {
     ]);
   });
 
+  it("nennt den festen Leser der eigenen Seite (Plan 0069, E1)", () => {
+    const withReader = anbieter([page("https://example.org/a"), page("https://example.org/liste", { reader: "fbs" })]);
+    expect(unitsOf(withReader, { candidates: false, hadKandidaten: false })).toEqual([
+      { id: "seite:https://example.org/a", own: 0, beilagen: [] },
+      { id: "seite:https://example.org/liste", own: 1, beilagen: [], reader: "fbs" },
+    ]);
+  });
+
   it("kandidaten zuletzt, wenn es Kandidaten gibt oder der Vorzustand sie hatte", () => {
     for (const opts of [
       { candidates: true, hadKandidaten: false },
@@ -172,6 +180,14 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
     expect(unitExcerpt(changed, b)).not.toEqual(unitExcerpt(p, b));
     const more = anbieter([...programme, page("https://example.org/c")]);
     expect(unitExcerpt(more, a)).not.toEqual(unitExcerpt(p, a));
+  });
+
+  it("ein fester Leser ändert keinen Auszug, auch nicht den der eigenen Seite (Plan 0069, E1)", () => {
+    const withReader = anbieter(programme.map((g) => (g.url.endsWith("/a") ? { ...g, reader: "fbs" as const } : g)));
+    for (const unit of [a, b, kand]) {
+      if (!unit) throw new Error("Einheiten fehlen");
+      expect(unitExcerpt(withReader, unit)).toEqual(unitExcerpt(p, unit));
+    }
   });
 });
 

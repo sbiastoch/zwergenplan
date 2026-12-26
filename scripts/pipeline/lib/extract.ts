@@ -8,7 +8,7 @@ import { CategoryField, type Provider } from "../../../src/domain/schema.ts";
 import { fromBerlinLocal } from "../../../src/domain/time.ts";
 import { buildOffers } from "./build-offers.ts";
 import { type Candidate, Candidate as CandidateSchema } from "./candidate.ts";
-import { type RawContext, RawEvent, validateRaw } from "./raw.ts";
+import { type CourseProblem, type RawContext, RawEvent, validateRaw } from "./raw.ts";
 import { mergeParts } from "./split.ts";
 
 export interface ExtractInput {
@@ -39,9 +39,10 @@ export interface ExtractInput {
 
 /**
  * Schritte eines Modellaufrufs: `search`/`assess` Websuche und Bewerten des Entdeckens (Plan 0032, E7/E8), `judge`
- * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`).
+ * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`), `describe`
+ * die Frage zu einem Kurstext (Plan 0069, E5).
  */
-export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge"] as const;
+export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge", "describe"] as const;
 
 export interface CallRecord {
   step: (typeof CALL_STEPS)[number];
@@ -63,8 +64,11 @@ export interface CallRecord {
 }
 
 export type ExtractOutcome =
-  /** `warnings`: Hinweise aus `validateRaw` (etwa „Kurs ist schon vorbei – entfällt“), nur wenn es welche gibt */
-  | { kind: "ok"; events: RawEvent[]; model: string; warnings?: string[] }
+  /**
+   * `warnings`: Hinweise aus `validateRaw` (etwa „Kurs ist schon vorbei – entfällt“); `problems`: offene Kurse einer Seite
+   * mit festem Leser (Plan 0069, E8). Beides nur, wenn es welche gibt
+   */
+  | { kind: "ok"; events: RawEvent[]; model: string; warnings?: string[]; problems?: CourseProblem[] }
   | { kind: "fehler"; reason: string }
   | { kind: "abort"; abort: "auth" | "limit" };
 
@@ -83,6 +87,8 @@ export interface ExtractKeyParts {
   prompt: string;
   schema: string;
   model: string;
+  /** Version des festen Lesers (Plan 0069, E4); fehlt bei allen übrigen Einheiten, ihr Schlüssel bleibt so gleich */
+  reader?: string;
 }
 
 /**

@@ -32,7 +32,9 @@ const MONTHS: Record<string, number> = {
   dez: 12,
 };
 
-const NAME = String.raw`([a-zäöü]{3,9})\.?`;
+/** „Mitte Januar“: Der Zusatz zählt für den Zeitraum nicht, im Titel bleibt er stehen (Plan 0069, E6) */
+const PART = String.raw`(?:(Anfang|Mitte|Ende)\s+)?`;
+const NAME = String.raw`${PART}([a-zäöü]{3,9})\.?`;
 const NUM = String.raw`(\d{1,2})`;
 const YEAR = String.raw`(20\d\d)`;
 const DASH = String.raw`\s*(?:[-–—]|bis)\s*`;
@@ -72,7 +74,7 @@ function cohort(
 export function birthCohort(title: string): BirthCohort | undefined {
   const named = BY_NAME.exec(title);
   if (named) {
-    const [, n1 = "", y1, n2, y2 = ""] = named;
+    const [, , n1 = "", y1, , n2, y2 = ""] = named;
     const m1 = monthOfName(n1);
     const m2 = n2 === undefined ? undefined : monthOfName(n2);
     if (m1 === undefined || (n2 !== undefined && m2 === undefined)) return undefined;
@@ -92,13 +94,42 @@ export function birthCohort(title: string): BirthCohort | undefined {
   return undefined;
 }
 
+/** Monatsnamen in der Kurzform der Titel */
+const SHORT = ["Jan.", "Feb.", "März", "April", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
+
+/** „Anfang“, „Mitte“ oder „Ende“ vor dem ersten und dem letzten Monat */
+function partsOf(text: string): [first: string | undefined, last: string | undefined] {
+  const [, first, , , last] = BY_NAME.exec(text) ?? [];
+  return [first, last];
+}
+
+/** Kurzform des Geburtszeitraums für einen Titel („geb. Sept.–Nov. 2026“); `undefined`, wenn der Text keinen nennt */
+export function cohortLabel(text: string): string | undefined {
+  const cohort = birthCohort(text);
+  if (cohort === undefined) return undefined;
+  const [part1, part2] = partsOf(text);
+  const month = (ym: string, part: string | undefined) => {
+    const name = SHORT[Number(ym.slice(5)) - 1];
+    return part === undefined ? `${name}` : `${part} ${name}`;
+  };
+  const [y1, y2] = [cohort.from.slice(0, 4), cohort.to.slice(0, 4)];
+  // „Anfang Mai bis Ende Mai“ nennt denselben Monat zweimal
+  if (cohort.from === cohort.to && (part2 === undefined || part1 === part2))
+    return `geb. ${month(cohort.from, part1)} ${y1}`;
+  return `geb. ${month(cohort.from, part1)}${y1 === y2 ? "" : ` ${y1}`}–${month(cohort.to, part2)} ${y2}`;
+}
+
 /**
  * Nennen zwei Titel denselben Geburtszeitraum (Plan 0068, E3)? `undefined`, wenn nicht beide einen nennen. Zum Vergleich
- * genügt auch eine offene Angabe („geb. ab 11/2025“).
+ * genügt auch eine offene Angabe („geb. ab 11/2025“). Fehlt einem „Mitte“ vor dem Monat, ist es derselbe; steht dort
+ * „Ende“, nicht.
  */
 export function sameCohort(a: string, b: string): boolean | undefined {
   const [x, y] = [a, b].map((t) => birthCohort(t.replace(/\b(geb(?:\.|oren))\s+ab\s+/i, "$1 ")));
-  return x && y ? x.from === y.from && x.to === y.to : undefined;
+  if (!x || !y) return undefined;
+  const others = partsOf(b);
+  const agree = partsOf(a).every((p, i) => !p || !others[i] || p.toLowerCase() === others[i].toLowerCase());
+  return x.from === y.from && x.to === y.to && agree;
 }
 
 /**

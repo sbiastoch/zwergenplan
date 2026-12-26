@@ -28,6 +28,13 @@
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
  *                                               Eval aller eingefrorenen Fälle: `pnpm eval` (scripts/pipeline/eval.ts, E9).
+ *   antwort ID NUMMER ['JSON'] | antwort ID --aus DATEI
+ *                                               Antwort zum Text eines Kurses auf einer Seite mit festem Leser (Plan
+ *                                               0069, E14; ADR 0047), aus data/raw/<id>.json: ansehen, mit '{}' als
+ *                                               geprüft vermerken oder mit '{"category":"musik"}' berichtigen. Steht dort
+ *                                               „nein“ und der Kurs soll doch erscheinen, braucht es withChild, under3,
+ *                                               title, summary, category und topics. --aus: alle Antworten eines
+ *                                               durchgesehenen Trockenlaufs (seine raw/<id>.json) als geprüft übernehmen.
  *   nightly [--only a,b] [--dry-run] [--umstellen a,b]
  *                                               Nachtlauf (Plan 0032, E5/E6; Plan 0048): Abruf, je Seite refresh (data/raw),
  *                                               build aus data/raw nach data/offers.json, Zeile in data/kosten.csv;
@@ -141,6 +148,7 @@ import { REGION_IDS, type RegionId } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, formatGermanDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { browserSession } from "./io/browser.ts";
+import { createCourseReading } from "./io/describe.ts";
 import {
   createDiscoverModel,
   DISCOVER_CONCURRENCY,
@@ -171,14 +179,17 @@ import {
   DISCOVER_EVAL,
   DISCOVER_URTEILE,
   git,
+  RAW_DIR,
   ROOT,
   readCatalog,
   readDiscoverStates,
   readIdAcceptanceOrWarn,
   readJson,
   readPreviousOffers,
+  readRaw,
   readRawDir,
   writeJson,
+  writeRaw,
 } from "./io/files.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
 import { fetchFeed, readCurrentTimetable, TIMETABLE_FILE, unzipFeed, writeTimetable } from "./io/gtfs.ts";
@@ -194,6 +205,7 @@ import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
+import { answerOfCourse, checkAnswer, takeAnswers } from "./lib/answers.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import type { Candidate } from "./lib/candidate.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
@@ -240,7 +252,7 @@ import {
   serializeGemessen,
 } from "./lib/pflege-stichprobe.ts";
 import { fillPlaceholders } from "./lib/placeholders.ts";
-import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
+import { acceptanceFor, isV2, ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
@@ -253,14 +265,16 @@ import {
   withRawPagesUpload,
 } from "./lib/report.ts";
 import { renderCrawlDelay } from "./lib/robots.ts";
-import { planFetch } from "./lib/select.ts";
+import { planFetch, withoutReader } from "./lib/select.ts";
 import { crawlScope } from "./lib/site-crawl.ts";
+import { COURSES_HEADING } from "./lib/source-course.ts";
 import { measurementOf, watchFindings, watchIssue } from "./lib/watch.ts";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     from: { type: "string" },
+    aus: { type: "string" },
     only: { type: "string" },
     links: { type: "boolean", default: false },
     "max-chars": { type: "string", default: "60000" },
@@ -403,7 +417,9 @@ async function extractCmd(id: string) {
     | undefined;
   if (!dir) {
     dir = join(outDir, "input");
-    const fetched = await fetchInputs(planFetch(catalog, { today: date, only: [id] }), catalog, date);
+    // gemessen wird der Extraktor: der Seitentext, auch wo der Nachtlauf einen festen Leser hat (Plan 0069, E13)
+    const plan = planFetch(catalog.map(withoutReader), { today: date, only: [id] });
+    const fetched = await fetchInputs(plan, catalog, date);
     mkdirSync(dir, { recursive: true });
     for (const [pid, text] of Object.entries(fetched.texts)) writeFileSync(join(dir, `${pid}.txt`), `${text}\n`);
     writeJson(join(dir, "hashes.json"), fetched.providers);
@@ -416,6 +432,10 @@ async function extractCmd(id: string) {
   if (entry?.status !== "ok" || !existsSync(textFile))
     fail(`${id}: keine Eingabe in ${dir} (${entry?.status ?? "fehlt"}${entry?.reason ? `: ${entry.reason}` : ""})`);
   const text = readFileSync(textFile, "utf8").trimEnd();
+  if (text.split("\n").includes(COURSES_HEADING))
+    fail(
+      `${id}: ${textFile} enthält eine Kursliste aus einem festen Leser. Ohne --from ruft die Probe den Seitentext ab`,
+    );
   const { candidates, allowedUrls, pageUrls } = fresh ?? {
     ...inputsFromFetch(text, entry),
     pageUrls: entry.pages.flatMap((p) => (p.ok ? [p.url] : [])),
@@ -443,6 +463,30 @@ async function extractCmd(id: string) {
       `${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   print(`✓ ${join(outDir, `${id}.json`)}`);
+}
+
+/** Antwort zu einem Kurstext ansehen, bestätigen oder berichtigen (Plan 0069, E14) */
+function antwortCmd(id: string) {
+  const v2 = (raw: ProviderRaw | undefined, what: string) => (raw && isV2(raw) ? raw : fail(`${what}: keine Rohdaten`));
+  const raw = v2(readRaw(RAW_DIR, id), id);
+  const texts = raw.texts ?? {};
+  try {
+    if (values.aus) {
+      const from = v2(ProviderRaw.parse(readJson(values.aus)), values.aus).texts ?? {};
+      const next = takeAnswers(texts, from);
+      writeRaw(RAW_DIR, id, { ...raw, texts: next });
+      print(`✓ ${Object.keys(from).length} Antworten als geprüft übernommen, jetzt ${Object.keys(next).length}`);
+      return;
+    }
+    const { key, stored } = answerOfCourse(texts, need(args[1], "Kursnummer"));
+    if (args[2] === undefined) return print(stored);
+    const next = checkAnswer(stored, JSON.parse(args[2]), toBerlinIso(new Date()));
+    writeRaw(RAW_DIR, id, { ...raw, texts: { ...texts, [key]: next } });
+    print(next);
+    print("✓ geprüft; gilt ab dem nächsten Nachtlauf");
+  } catch (e) {
+    fail((e as Error).message);
+  }
 }
 
 /** Archiv der Rohseiten zurückholen (Plan 0066, E4) */
@@ -512,6 +556,8 @@ async function nightly() {
   const r = await runNightly({
     extractor: createExtractor({ model }),
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
+    // Seiten mit festem Leser (Plan 0069): Code liest, das Modell aus LLM_MODEL_DESCRIBE (Standard opus) nur den Text
+    reading: createCourseReading(),
     // immer, auch bei gleichem Fallback-Modell (Plan 0048, E5)
     strongRetry: true,
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
@@ -1235,6 +1281,9 @@ switch (command) {
     break;
   case "extract":
     await extractCmd(need(args[0], "Anbieter-ID"));
+    break;
+  case "antwort":
+    antwortCmd(need(args[0], "Anbieter-ID"));
     break;
   case "nightly":
     await nightly();

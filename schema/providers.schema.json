@@ -65,6 +65,12 @@
                     "info"
                   ]
                 },
+                "reader": {
+                  "type": "string",
+                  "enum": [
+                    "fbs"
+                  ]
+                },
                 "request": {
                   "type": "object",
                   "properties": {
@@ -336,6 +342,12 @@
                     "info"
                   ]
                 },
+                "reader": {
+                  "type": "string",
+                  "enum": [
+                    "fbs"
+                  ]
+                },
                 "request": {
                   "type": "object",
                   "properties": {
@@ -512,6 +524,12 @@
                     "termine",
                     "verfuegbarkeit",
                     "info"
+                  ]
+                },
+                "reader": {
+                  "type": "string",
+                  "enum": [
+                    "fbs"
                   ]
                 },
                 "request": {

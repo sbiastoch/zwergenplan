@@ -53,11 +53,16 @@ const fallbackModelOf = (env: NodeJS.ProcessEnv): string => env["LLM_MODEL_FALLB
 
 /**
  * Effort eines Schritts aus der Umgebung: Extraktion `LLM_EFFORT_EXTRACT`, Entdecken `LLM_EFFORT_DISCOVER`, Richter
- * `LLM_EFFORT_JUDGE` (Plan 0049, Nachtrag 2, B3); leer oder fehlend heißt Standard der CLI.
+ * `LLM_EFFORT_JUDGE` (Plan 0049, Nachtrag 2, B3), Frage zu Kurstexten `LLM_EFFORT_DESCRIBE` (Plan 0069, E12); leer oder
+ * fehlend heißt Standard der CLI.
  */
 export function effortOf(
   env: NodeJS.ProcessEnv,
-  name: "LLM_EFFORT_EXTRACT" | "LLM_EFFORT_DISCOVER" | "LLM_EFFORT_JUDGE" = "LLM_EFFORT_EXTRACT",
+  name:
+    | "LLM_EFFORT_EXTRACT"
+    | "LLM_EFFORT_DISCOVER"
+    | "LLM_EFFORT_JUDGE"
+    | "LLM_EFFORT_DESCRIBE" = "LLM_EFFORT_EXTRACT",
 ): Effort | undefined {
   const raw = env[name];
   if (!raw) return undefined;

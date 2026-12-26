@@ -153,6 +153,8 @@ interface KeyParts {
   prompt: string;
   schema: string;
   model: string;
+  /** nur bei Seiten mit festem Leser (Plan 0069, E4) */
+  reader?: string;
 }
 
 /** Überschrift des Seitentexts eines iCal-Feeds (`programmeText` in lib/fetch.ts), dahinter die Termine als JSON. */

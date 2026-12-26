@@ -318,6 +318,100 @@ describe("refresh: Regeln aus Plan 0032, E5", () => {
   });
 });
 
+describe("Einbruch bei einer Seite mit festem Leser (Plan 0069, E4)", () => {
+  const keyParts = { ...KEY_PARTS, reader: "fbs-1" };
+  const read = (n: number): ExtractOutcome => ({ kind: "ok", events: events(n, "N"), model: "fbs-1" });
+  const other = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Andere Ampel" }] });
+
+  it("gilt, sobald die nächste Nacht wieder einbricht, auch wenn sich eine Ampel geändert hat", () => {
+    const first = run(ctx({ fetched: changed, keyParts }), read(1));
+    expect(first).toMatchObject({ result: "einbruch", next: { events: raw().events } });
+    const second = run(ctx({ prev: nextOf(first), fetched: other, keyParts }), read(1));
+    expect(second).toMatchObject({ result: "extrahiert", next: { model: "fbs-1", events: events(1, "N") } });
+    expect(nextOf(second).pending).toBeUndefined();
+  });
+
+  it("die Liste erholt sich dazwischen: Der nächste Einbruch zählt neu", () => {
+    const first = nextOf(run(ctx({ fetched: changed, keyParts }), read(1)));
+    const recovered = nextOf(run(ctx({ prev: first, fetched: other, keyParts }), read(4)));
+    expect(run(ctx({ prev: recovered, fetched: changed, keyParts }), read(1))).toMatchObject({ result: "einbruch" });
+  });
+
+  it("der Einbruch einer Extraktion bestätigt ihn nicht", () => {
+    const byModel = nextOf(run(ctx({ fetched: changed }), ok(events(1, "N"))));
+    expect(byModel.pending).toBeDefined();
+    expect(run(ctx({ prev: byModel, fetched: other, keyParts }), read(1))).toMatchObject({ result: "einbruch" });
+  });
+});
+
+describe("offene Kurse gehen mit ihren Events (Plan 0069, E8)", () => {
+  const problems = [{ key: "A 1", title: "Turnen", problem: "Der Ort fehlt" }];
+  const reading = (evs: RawEvent[]): ExtractOutcome => ({ kind: "ok", events: evs, model: "fbs-1", problems });
+  const read = () => nextOf(run(ctx({ fetched: changed }), reading(events(4))));
+  const down = fetched({ status: "fehler", reason: "HTTP 503", pages: [], text: "" });
+
+  it("stehen im Zustand, bis die Seite ohne sie gelesen ist, auch bei gleicher Seite und Ausfall", () => {
+    const first = read();
+    expect(first.problems).toEqual(problems);
+    expect(nextOf(run(ctx({ prev: first, fetched: changed }))).problems).toEqual(problems);
+    expect(nextOf(run(ctx({ prev: first, fetched: down }))).problems).toEqual(problems);
+    expect(nextOf(run(ctx({ prev: first }), ok(events(4))))).not.toHaveProperty("problems");
+  });
+
+  it("warten mit einem zurückgehaltenen Einbruch und mit einem gehaltenen Ergebnis", () => {
+    const collapse = nextOf(run(ctx({ fetched: changed }), reading(events(1))));
+    expect([collapse.problems, collapse.pending?.problems]).toEqual([undefined, problems]);
+    expect(nextOf(run(ctx({ prev: collapse, fetched: changed }))).problems).toEqual(problems);
+    const held = holdUnit(raw(), read(), { since: NOW, reason: "unklar", lost: ["abc12345"] });
+    expect([held.problems, UnitState.parse(held).held?.problems]).toEqual([undefined, problems]);
+    expect(nextOf(run(ctx({ prev: held, fetched: changed, acceptHeld: true }))).problems).toEqual(problems);
+  });
+
+  it("enden mit einer entfernten Seite", () => {
+    const gone = { ...down, klasse: "dauerhaft" as const };
+    const later = { today: "2026-10-27", now: "2026-10-27T03:00:00+01:00" };
+    const removed = nextOf(
+      run(ctx({ prev: nextOf(run(ctx({ prev: read(), fetched: gone }))), fetched: gone, ...later })),
+    );
+    expect(removed.removedAt).toBeDefined();
+    expect(removed).not.toHaveProperty("problems");
+  });
+});
+
+describe("Seite mit festem Leser: jede Nacht neu gelesen (Plan 0069, E4)", () => {
+  const keyParts = { ...KEY_PARTS, reader: "fbs-1" };
+  const read = (evs: RawEvent[]): ExtractOutcome => ({ kind: "ok", events: evs, model: "fbs-1" });
+  const prev = nextOf(run(ctx({ fetched: changed, keyParts }), read(events(4))));
+  const TOMORROW = { today: "2026-10-13", now: "2026-10-13T03:00:00+02:00" };
+  const next = (over: Parameters<typeof ctx>[0] = {}) =>
+    ctx({ prev, fetched: changed, keyParts, ...TOMORROW, ...over });
+
+  it("gleiche Seite, gleiche Events: unverändert, wie bei jeder anderen Seite", () => {
+    expect(planRefresh(next()).kind).toBe("extract");
+    const same = run(next(), read(events(4)));
+    expect(same).toMatchObject({ result: "unveraendert", next: { ...prev, checkedAt: TOMORROW.now } });
+  });
+
+  it("gleiche Seite, andere Events, etwa nach einer berichtigten Antwort: Sie gelten sofort, ohne ID-Gate", () => {
+    const other = run(next(), read([...events(3), ev("Treff 4", { summary: "Berichtigt." })]));
+    expect(other).toMatchObject({ result: "extrahiert", next: { changedAt: TOMORROW.now } });
+    expect(isGated(prev, nextOf(other))).toBe(false);
+  });
+
+  it("ein zurückgehaltener Einbruch und ein vom ID-Gate gehaltenes Ergebnis zur selben Seite gehen vor", () => {
+    const { inputHash } = prev;
+    const pending = raw({ inputHash: "alt", pending: { inputHash: inputHash ?? "", model: "fbs-1", events: [] } });
+    expect(run(next({ prev: pending }))).toMatchObject({ called: false, result: "pending-uebernommen" });
+    const held = holdUnit(raw(), prev, { since: NOW, reason: "unklar", lost: ["abc12345"] });
+    expect(run(next({ prev: held }))).toMatchObject({ called: false, result: "gehalten" });
+  });
+
+  it("eine gescheiterte Seite bleibt gescheitert", () => {
+    const down = fetched({ status: "fehler", reason: "HTTP 503", pages: [], text: "" });
+    expect(run(next({ fetched: down }))).toMatchObject({ called: false, result: "ausgefallen" });
+  });
+});
+
 describe("refresh: vergangene Termine ändern den Schlüssel nicht (Plan 0032, Kostenhebel)", () => {
   const FEED = "https://example.org/familientreff/termine.ics";
   const termin = (day: string, summary = "Babymassage") => ({
@@ -850,6 +944,16 @@ describe("ID-Gate: Fassung und Halten (Plan 0049, Nachtrag 2, B1/B4)", () => {
     expect(isGated(prev, nextOf(run(ctx({ prev, keyParts: NEW_PROMPT, fetched: changed }), ok(renamed))))).toBe(true);
     const legacy = raw();
     expect(isGated(legacy, nextOf(run(ctx({ prev: legacy, fetched: changed }), ok(renamed))))).toBe(true);
+  });
+
+  it("die Version des Lesers gehört zu Schlüssel und Fassung (Plan 0069, E4)", () => {
+    const [none, one, two] = [KEY_PARTS, { ...KEY_PARTS, reader: "fbs-1" }, { ...KEY_PARTS, reader: "fbs-2" }].map(
+      (parts) => fullKey(fetched(), parts),
+    );
+    expect(new Set([none?.hash, one?.hash, two?.hash]).size).toBe(3);
+    expect(new Set([none?.parts, one?.parts, two?.parts]).size).toBe(3);
+    // Einheiten ohne Leser: bitgleich wie vor Plan 0069, sonst läse eine Nacht alle Seiten neu
+    expect([none?.hash.slice(0, 16), none?.parts?.slice(0, 16)]).toEqual(["fb8c0c6481bc63e3", "ca49fc414517ea72"]);
   });
 
   it("andere Abrufart ist eine andere Fassung: gleicher Schlüssel, anderes partsHash, also gated (Arch-Review 2, M2)", () => {
