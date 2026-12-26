@@ -1,6 +1,6 @@
 # ADR 0004 – Backpressure statt menschlichem Review
 
-Status: angenommen (2026-10-04). Backpressure der automatischen Datenpipeline (Validierung je Anbieter, Einbruchschutz, Gates vor dem Push, Vergleich gegen den deployten Stand; Eval nur als Messung) regelt ADR 0026.
+Status: angenommen (2026-10-04). Backpressure der automatischen Datenpipeline (Validierung je Anbieter, Einbruchschutz, Gates vor dem Push, Vergleich gegen den deployten Stand; Eval nur als Messung) regelt ADR 0026. Für reine Datenstände geändert durch ADR 0045 (Nachtrag 2026-12-26).
 
 ## Kontext
 Agenten arbeiten autonom, und es gibt kein PR-Review. Qualität muss deshalb aus Prüfungen kommen, die schnell und ohne Ermessen rot werden.
@@ -47,3 +47,7 @@ ADR 0021, Teil A, ergänzt diese Entscheidung (Plan 0027, Etappen 1 bis 5). Kein
 - **Sichtprüfung:** `/browser-review` läuft lokal vor dem Commit, nach dem Deploy nur als Kurzcheck auf der Live-URL.
 - **Browser:** Die volle Suite fährt die CI nur noch auf `main` vor dem Deploy, auf anderen Branches nur die aus dem Diff gewählten Specs.
 - Kleinänderungen brauchen kein Plan-Dokument. Kein Gate wird schwächer.
+
+## Nachtrag (2026-12-26): Reine Datenstände, ADR 0045
+
+Unterscheidet sich ein Stand auf `main` vom Live-Stand nur in Daten und Doku, läuft die Fixture-Suite nicht, und die Zeilen „Web-Vitals“ (in „Browser“) und „Bundle“ melden nur, statt den Deploy zu sperren. `check` und der Smoke-Test mit echten Daten sperren weiter. Für Code gilt die Tabelle unverändert.

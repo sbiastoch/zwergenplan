@@ -303,7 +303,7 @@ export const NO_E2E: readonly RegExp[] = [
   ...TEST_ONLY.map((p) => new RegExp(`^${p.replaceAll(".", "\\.")}$`)),
 ];
 
-/** Smoke-Specs laufen im Projekt mit echten Daten (Job smoke, testMatch `/smoke\.spec\.ts/`). */
+/** Smoke-Specs laufen im Projekt mit echten Daten (Jobs smoke und vitals, testMatch `/smoke\.spec\.ts/`). */
 export const SMOKE_SPECS: readonly string[] = ["e2e/smoke.spec.ts", "e2e/font-swap.smoke.spec.ts"];
 
 /** Module unter src/ui/ und src/sw/, die keine Spec außer app.spec nennt, mit Begründung (B6.3). */

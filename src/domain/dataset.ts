@@ -9,8 +9,13 @@ import { vidsIn } from "./vid.ts";
 export interface DatasetSummary {
   offers: number;
   providers: number;
+  /** Anbieter mit mindestens einem Angebot */
+  activeProviders: number;
   generatedAt: string;
 }
+
+/** Live-Stand zum Vergleich; einer von vor Plan 0067 nennt `activeProviders` noch nicht */
+export type DeployedSummary = Pick<DatasetSummary, "offers"> & Partial<DatasetSummary>;
 
 export type ValidationResult =
   | { ok: true; providers: Provider[]; offers: OffersFile; summary: DatasetSummary }
@@ -113,25 +118,36 @@ export function validateDataset(rawProviders: unknown, rawOffers: unknown): Vali
     ok: true,
     providers,
     offers: file,
-    summary: { offers: file.offers.length, providers: providers.length, generatedAt: file.generatedAt },
+    summary: {
+      offers: file.offers.length,
+      providers: providers.length,
+      activeProviders: new Set(file.offers.map((o) => o.providerId)).size,
+      generatedAt: file.generatedAt,
+    },
   };
 }
 
 /**
  * Schutz vor kaputten Pipeline-Läufen (ADR 0002): Vergleich mit dem zuletzt DEPLOYTEN Stand.
  * Ein leerer Bestand ist ein Fehler (außer bei Fixtures, die keinen echten Datenstand darstellen).
+ * Die Zahl der Angebote allein genügt nicht: Acht von 64 Anbietern halten die Hälfte davon, der Wegfall aller übrigen
+ * fiele nicht auf (Plan 0067, Arch-Review M1).
  */
 export function checkPlausibility(
   current: DatasetSummary,
-  deployed: DatasetSummary | undefined,
+  deployed: DeployedSummary | undefined,
   opts: { fixture: boolean; now: Date },
 ): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
   if (current.offers === 0 && !opts.fixture)
     errors.push("Keine Angebote – ein leerer Datenstand wird nie veröffentlicht");
-  if (deployed && deployed.offers > 0 && current.offers < deployed.offers * 0.5) {
-    errors.push(`Angebote eingebrochen: ${deployed.offers} → ${current.offers} (> 50 %)`);
+  const counts = [
+    ["Angebote", current.offers, deployed?.offers],
+    ["Anbieter mit Angeboten", current.activeProviders, deployed?.activeProviders],
+  ] as const;
+  for (const [what, count, live] of counts) {
+    if (live !== undefined && count < live * 0.5) errors.push(`${what} eingebrochen: ${live} → ${count} (> 50 %)`);
   }
   const ageDays = (opts.now.getTime() - Date.parse(current.generatedAt)) / DAY_MS;
   if (!opts.fixture && ageDays > 14) warnings.push(`Datenstand ist ${Math.floor(ageDays)} Tage alt`);

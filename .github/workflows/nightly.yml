@@ -79,8 +79,12 @@ jobs:
     name: Modus
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    permissions:
+      actions: read # Läufe von ci.yml, für „Letzte Messung der CI“
     outputs:
       modus: ${{ steps.m.outputs.modus }}
+      # keine Antwort heißt nicht „grün“: Der Wächter meldet dann `ungemessen` (Plan 0067, E5)
+      messung: ${{ steps.messung.outputs.messung || 'unbekannt' }}
     steps:
       - id: m
         env:
@@ -96,6 +100,28 @@ jobs:
           fi
           echo "modus=$modus" >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+      # Ein reiner Datenstand geht auch mit roter Messung live (ADR 0045). Damit der Befund nicht untergeht, trägt ihn der
+      # Wächter ins Issue. Hier nur die Abfrage, mit eigenem Leserecht; der Job mit dem Modell bekommt nur das Ergebnis:
+      # `gruen` oder die Nummer des Laufs. Es zählt der neueste Lauf auf main, in dem der Job wirklich lief. Pull Requests
+      # nicht: Der Branch eines Forks kann main heißen. Ein Fehler oder Hänger hält die Nacht nicht auf.
+      - name: Letzte Messung der CI
+        id: messung
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: "Messungen (Ladezeit, Layout, Größe)" # Name des Jobs `vitals` in ci.yml, ein Test vergleicht beide
+        run: |
+          laeufe="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=20" --jq '.workflow_runs[] | select(.event != "pull_request") | .id')"
+          for lauf in $laeufe; do
+            ergebnis="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$lauf/jobs?per_page=100" --jq '.jobs[] | select(.name == env.JOB and (.steps | length) > 0) | .conclusion')"
+            [[ -n "$ergebnis" ]] || continue
+            if [[ "$ergebnis" == success ]]; then messung=gruen; else messung="$lauf"; fi
+            echo "messung=$messung" >> "$GITHUB_OUTPUT"
+            echo "Letzte Messung der CI: **$messung** (Lauf $lauf)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          done
+          echo "::warning::keine Messung in den letzten 20 Läufen von ci.yml auf main"
 
   # ── messen (S1.2; dazu die Rohseiten, Plan 0066) ───────────────────────────────────────────────────────────────
   fetch:
@@ -263,7 +289,8 @@ jobs:
           RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
           GATES: ${{ steps.gates.outcome }}
           ROHSEITEN: ${{ steps.rohseiten.outcome }}
-        run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --rohseiten-upload "$ROHSEITEN" --report-only --waechter
+          MESSUNG: ${{ needs.modus.outputs.messung }}
+        run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --rohseiten-upload "$ROHSEITEN" --messung "$MESSUNG" --report-only --waechter
       # Text des Wächter-Issues (Plan 0048, E10); leer heißt nichts offen. Der Job `waechter` hat keinen Checkout.
       - name: Wächter sichern
         if: ${{ !cancelled() }}

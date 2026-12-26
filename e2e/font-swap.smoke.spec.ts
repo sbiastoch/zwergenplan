@@ -10,6 +10,7 @@
  * - Noto darf auf CI fehlen: Das Ubuntu-Image bringt nur Noto Color Emoji mit, nicht Noto Sans.
  * - Lokal wird übersprungen, was die Maschine nicht hat, mit Begründung im Skip.
  * Jeder Messwert landet zusätzlich in test-results/font-swap-werte.txt (CI gibt die Datei im Log aus).
+ * Alle Tests hier tragen das Etikett `@vitals` (Plan 0067, E3): Sie laufen im Job `vitals` und halten Daten nicht auf.
  */
 import { appendFileSync, mkdirSync } from "node:fs";
 import { expect, test } from "./fixtures.ts";
@@ -34,7 +35,10 @@ for (const viewport of [
   test.describe(`${viewport.width} px`, () => {
     test.use({ viewport });
     for (const fallback of ["Arial", "Roboto", "Noto", "DejaVu"] as const) {
-      test(`Schrift-Swap verschiebt nichts (${fallback}, ${viewport.width} px)`, async ({ page, browserName }) => {
+      test(`Schrift-Swap verschiebt nichts (${fallback}, ${viewport.width} px)`, { tag: "@vitals" }, async ({
+        page,
+        browserName,
+      }) => {
         test.skip(browserName !== "chromium", "Fallback-Faces sind für Chromium gemessen");
         const meta = await dataMeta(page);
         test.skip(meta.offers === 0, "keine Daten");

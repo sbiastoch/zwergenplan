@@ -42,7 +42,7 @@
  *                                               Modell, ohne Bericht und kosten.csv; entfernt data/raw/<id>.json von
  *                                               Anbietern, die nicht mehr im Katalog stehen. Nach der Rücknahme eines
  *                                               Anbieters vor `pnpm data:validate`. Freie Tage aus dem Cache, sonst Netz.
- *   status [RUN_DIR] [--gates X] [--push X] [--rohseiten-upload X] [--report-only] [--waechter]
+ *   status [RUN_DIR] [--gates X] [--push X] [--rohseiten-upload X] [--report-only] [--waechter [--messung X]]
  *                                               Bericht des Nachtlaufs (E10) aus RUN_DIR/nightly.json (Standard
  *                                               runs/<heute>): Ampel nach E6, Fehler, Einbrüche, Kosten, Live-Stand.
  *                                               --gates/--push/--rohseiten-upload: Ausgang der Workflow-Schritte
@@ -50,7 +50,9 @@
  *                                               $GITHUB_STEP_SUMMARY und `ampel=` nach $GITHUB_OUTPUT. Exit 1 bei
  *                                               rot, außer mit --report-only. --waechter: Befunde des Wächters
  *                                               (Plan 0048, E10) nach RUN_DIR/waechter.md (leer: nichts offen) und
- *                                               in den Bericht; nur mit nightly.json.
+ *                                               in den Bericht; nur mit nightly.json. --messung: letzte Messung der CI
+ *                                               auf main (Plan 0067, E5), `gruen` oder die Nummer des roten Laufs;
+ *                                               alles andere, auch leer oder ohne Option, meldet er als `ungemessen`.
  *   discover [--region <id>] [--bootstrap] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
  *            [--model <name>] [--effort <stufe>]
  *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region aus REGION_IDS:
@@ -124,8 +126,8 @@
  *                                               Katalog und Caches; --aufzeichnen schreibt die Antworten für die
  *                                               Unit-Tests nach geocode-aufnahmen.json. Exit 1 bei Abweichung.
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
- *                                               nur data/raw, data/offers.json, data/kosten.csv, Commit-Text mit
- *                                               Kurzbericht, `pull --rebase` vor dem Push.
+ *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
+ *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
  *   oepnv [--force]                             Fahrplanauszug data/oepnv/fahrplan.json aus dem VGN-Feed
  *                                               (Cache + bedingter GET; unverändert → nichts tun, Plan 0009)
  */
@@ -253,7 +255,7 @@ import {
 import { renderCrawlDelay } from "./lib/robots.ts";
 import { planFetch } from "./lib/select.ts";
 import { crawlScope } from "./lib/site-crawl.ts";
-import { watchFindings, watchIssue } from "./lib/watch.ts";
+import { measurementOf, watchFindings, watchIssue } from "./lib/watch.ts";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -294,6 +296,7 @@ const { positionals, values } = parseArgs({
     meiden: { type: "boolean", default: false },
     rohseiten: { type: "string" },
     "rohseiten-upload": { type: "string" },
+    messung: { type: "string" },
     schluessel: { type: "string" },
     seit: { type: "string" },
     bis: { type: "string" },
@@ -846,6 +849,7 @@ async function status() {
       discover,
       today: report.date,
       rawPages: report.rawPages,
+      measurement: measurementOf(values.messung),
     });
     const text = watchIssue(findings, report.date);
     writeFileSync(join(runDir, "waechter.md"), text);

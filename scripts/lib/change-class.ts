@@ -22,6 +22,24 @@ export function isDocPath(path: string): boolean {
   return DOC_PATHS.some((re) => re.test(path));
 }
 
+/**
+ * Datendateien (Plan 0067, E1; ADR 0045): reine Eingaben, die der Nachtlauf, das Entdecken, die Pflege oder ein Mensch im
+ * Katalog schreibt. Ein Stand auf `main`, der seit dem Live-Stand nur solche Dateien und Doku ändert, geht ohne die
+ * Fixture-Suite live (ci-scope.ts). Alles andere unter `data/` gilt als Code, auch `data/oepnv/` und jede neue Datei.
+ * Der Job `gates` prüft dieselben Pfade noch einmal mit einem eigenen Muster in ci.yml. Lokal ändert die Liste nichts:
+ * `classify` kennt nur Doku.
+ */
+const DATA_PATHS: readonly RegExp[] = [
+  /^data\/(?:offers|ruhend)\.json$/,
+  /^data\/(?:raw|discover)\/[^/]+\.json$/,
+  /^data\/kosten\.csv$/,
+  /^data\/(?:providers|id-hinnehmen)\.yaml$/,
+];
+
+export function isDataPath(path: string): boolean {
+  return DATA_PATHS.some((re) => re.test(path));
+}
+
 /** Stufe für eine Liste geänderter Pfade; `reason` nennt den ersten Pfad, der Stufe C auslöst. */
 export function classify(paths: readonly string[]): { tier: Tier; reason?: string } {
   const reason = paths.find((p) => !isDocPath(p));

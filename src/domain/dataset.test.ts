@@ -21,7 +21,12 @@ describe("validateDataset", () => {
     const r = mutate(() => {});
     expect(errorsOf(r)).toBe("");
     // 7 Katalog-Einträge: 6 Anbieter (einer ohne Angebote) und ein Sammelkalender (Plan 0010, E6)
-    expect(r.ok && r.summary).toEqual({ offers: 9, providers: 7, generatedAt: "2026-10-05T06:00:00+02:00" });
+    expect(r.ok && r.summary).toEqual({
+      offers: 9,
+      providers: 7,
+      activeProviders: 5,
+      generatedAt: "2026-10-05T06:00:00+02:00",
+    });
   });
 
   it.each([
@@ -381,7 +386,7 @@ describe("validateDataset", () => {
 
 describe("checkPlausibility", () => {
   const now = new Date("2026-10-05T12:00:00+02:00");
-  const summary = { offers: 40, providers: 10, generatedAt: "2026-10-05T06:00:00+02:00" };
+  const summary = { offers: 40, providers: 10, activeProviders: 8, generatedAt: "2026-10-05T06:00:00+02:00" };
 
   it("lässt normale Schwankung durch", () => {
     expect(checkPlausibility(summary, { ...summary, offers: 60 }, { fixture: false, now })).toEqual({
@@ -393,6 +398,16 @@ describe("checkPlausibility", () => {
     expect(checkPlausibility({ ...summary, offers: 10 }, summary, { fixture: false, now }).errors[0]).toContain(
       "eingebrochen",
     );
+  });
+  it("stoppt auch den Wegfall der meisten Anbieter, wenn wenige große die Zahl der Angebote halten", () => {
+    const few = { ...summary, offers: 38, activeProviders: 3 };
+    expect(checkPlausibility(few, summary, { fixture: false, now }).errors).toEqual([
+      "Anbieter mit Angeboten eingebrochen: 8 → 3 (> 50 %)",
+    ]);
+    expect(checkPlausibility({ ...few, activeProviders: 4 }, summary, { fixture: false, now }).errors).toEqual([]);
+    // ein Live-Stand von vor Plan 0067 nennt die Zahl nicht
+    const { activeProviders: _, ...before } = summary;
+    expect(checkPlausibility(few, before, { fixture: false, now }).errors).toEqual([]);
   });
   it("erlaubt leeren Bestand nur bei Fixtures", () => {
     const empty = { ...summary, offers: 0 };

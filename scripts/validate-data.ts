@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { SITE_URL } from "../site.config.ts";
-import { checkPlausibility, type DatasetSummary } from "../src/domain/dataset.ts";
+import { checkPlausibility, type DeployedSummary } from "../src/domain/dataset.ts";
 import { berlinIsoDate } from "../src/domain/time.ts";
 import { dataSource, loadDataset, loadTimetable, ROOT, TIMETABLE_REQUIRED, timetableIssues } from "./lib/load-data.ts";
 import { EXTRACT_KEY_PARTS } from "./pipeline/io/extract.ts";
@@ -25,11 +25,11 @@ if (!result.ok) {
   process.exit(1);
 }
 
-let deployed: DatasetSummary | undefined;
+let deployed: DeployedSummary | undefined;
 if (process.argv.includes("--against-deployed")) {
   try {
     const res = await fetch(`${SITE_URL}data/meta.json`, { cache: "no-store" });
-    if (res.ok) deployed = (await res.json()) as DatasetSummary;
+    if (res.ok) deployed = (await res.json()) as DeployedSummary;
     else console.log(`::warning::Kein deployter Stand unter ${SITE_URL} (HTTP ${res.status}), Plausibilität entfällt.`);
   } catch (e) {
     // Netzfehler sollen nicht jeden Deploy blockieren – aber sichtbar sein.

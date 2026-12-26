@@ -1,6 +1,6 @@
 # ADR 0012 – Startbudget, Rolldown-Workaround und Stack
 
-Status: angenommen (2026-10-05), Nutzerentscheidung: Option (a) mit Workaround. Betrifft Plan 0010 (E7, E8) und `.size-limit.json`. ADR 0001 (Stack) bleibt unverändert. **Geändert am 2026-10-06 durch Plan 0019 (E9): Budget `JS (initial)` 100 kB statt 92 kB, Nutzerentscheidung** (Nachtrag unten). Seit Plan 0033 101 kB, seit Plan 0036 102 kB, seit Plan 0043 150 kB (Nachträge unten). Die unten zitierte Regel „Kategorien nie gespeichert“ ist teilweise abgelöst durch ADR 0030 (mit Plan 0037): Die Hauptkategorie `category` wird gespeichert.
+Status: angenommen (2026-10-05), Nutzerentscheidung: Option (a) mit Workaround. Betrifft Plan 0010 (E7, E8) und `.size-limit.json`. ADR 0001 (Stack) bleibt unverändert. **Geändert am 2026-10-06 durch Plan 0019 (E9): Budget `JS (initial)` 100 kB statt 92 kB, Nutzerentscheidung** (Nachtrag unten). Seit Plan 0033 101 kB, seit Plan 0036 102 kB, seit Plan 0043 150 kB (Nachträge unten). Die unten zitierte Regel „Kategorien nie gespeichert“ ist teilweise abgelöst durch ADR 0030 (mit Plan 0037): Die Hauptkategorie `category` wird gespeichert. Bei reinen Datenständen melden Budgets, LCP, CLS und Schrift-Swap nur (ADR 0045, Nachtrag 2026-12-26).
 
 ## Kontext
 
@@ -208,3 +208,6 @@ Weitere Kandidaten außerhalb der Tabelle in E8 haben nichts gebracht: Minifier-
 - **Nutzerentscheid (2026-10-29), wörtlich: „Setze eine sinnvolle Grenze mit reichlich Puffer“.** `.size-limit.json` setzt `Service Worker` auf 12 kB, rund 3 kB Luft. Das ersetzt die Stufe 9,5 kB aus dem Nachtrag zu Plan 0043. Die Begründung steht hier und im Commit, weil die JSON-Datei keinen Kommentar tragen kann.
 - **Plan 0054** (Anbieter-Abos im Zuschnitt, ADR 0037) bringt den Service Worker auf etwa 9,10 kB, innerhalb der 12 kB. Die dort zugesagte Anhebung auf 9,5 kB (Nutzerentscheid U3) entfällt damit.
 
+## Nachtrag (2026-12-26): Messungen bei reinen Datenständen, ADR 0045
+
+Über Ladezeit und Bedienbarkeit wachen LCP, CLS und Schrift-Swap weiter, und die Budgets aus `.size-limit.json` gelten weiter. Bei einem Stand, der sich vom Live-Stand nur in Daten und Doku unterscheidet, halten sie den Deploy nicht mehr auf, sondern stehen am nächsten Morgen im Wächter-Issue. Für Code sperren sie wie bisher. Gemessen wird seitdem im Job „Messungen (Ladezeit, Layout, Größe)“; der Job „Smoke (Deploy-Build) & Budgets“ heißt „Smoke (Deploy-Build)“.

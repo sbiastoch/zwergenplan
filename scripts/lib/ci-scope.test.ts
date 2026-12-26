@@ -1,7 +1,17 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { decideE2e, decideScope, type E2eIo, type ScopeEvent, type ScopeIo, scopeOutputs } from "./ci-scope.ts";
+import {
+  decideE2e,
+  decideScope,
+  type E2eIo,
+  type E2eScope,
+  e2eFor,
+  type Scope,
+  type ScopeEvent,
+  type ScopeIo,
+  scopeOutputs,
+} from "./ci-scope.ts";
 import type { Selection } from "./e2e-select.ts";
 
 /**
@@ -13,8 +23,12 @@ const LIVE = "3f57669a0e1b2c3d4e5f60718293a4b5c6d7e8f9";
 const HEAD = "a666dbe0123456789abcdef0123456789abcdef0";
 const BEFORE = "821018d0123456789abcdef0123456789abcdef0";
 const DOCS = ["docs/ideas.md", "CLAUDE.md"];
+/** was eine Nacht ändert (Plan 0067, E1) */
+const DATA = ["data/kosten.csv", "data/offers.json", "data/raw/fbs-nuernberg.json"];
 
 const mainPush: ScopeEvent = { event: "push", ref: "refs/heads/main", sha: HEAD, before: BEFORE };
+/** so startet der Nachtlauf die CI: Ein Push mit GITHUB_TOKEN löst keine aus */
+const mainDispatch: ScopeEvent = { event: "workflow_dispatch", ref: "refs/heads/main", sha: HEAD, before: "" };
 const branchPush: ScopeEvent = { event: "push", ref: "refs/heads/harness-0027-e7", sha: HEAD, before: BEFORE };
 
 interface Fake {
@@ -69,7 +83,7 @@ describe("main: Vergleich mit dem live ausgelieferten Commit (Deployments-API)",
   it("Code-Commit, der nie live war (wartender Lauf abgebrochen), liegt im Diff → full=true", async () => {
     const { io } = fake({ api: liveApi(), changed: ["src/domain/format.ts", ...DOCS] });
     const scope = await decideScope(mainPush, io);
-    expect(scope).toEqual({ full: true, reason: expect.stringContaining("src/domain/format.ts") });
+    expect(scope).toEqual({ full: true, data: false, reason: expect.stringContaining("src/domain/format.ts") });
   });
 
   it("gleicher Stand wie live (leerer Diff) → full=false", async () => {
@@ -143,6 +157,64 @@ describe("main: Vergleich mit dem live ausgelieferten Commit (Deployments-API)",
   });
 });
 
+/** Datenweg (Plan 0067, E2): jede Zeile der Tabelle dort, dazu die Fälle, in denen der Vergleich nicht gelingt. */
+describe("main: Datenweg (Plan 0067, E2)", () => {
+  it.each([
+    ["push", mainPush],
+    ["workflow_dispatch", mainDispatch],
+  ])("%s, seit dem Live-Stand nur Daten → full=true, data=true", async (_, event) => {
+    const { io, calls, gitCalls } = fake({ api: liveApi(), changed: DATA });
+    const scope = await decideScope(event, io);
+    expect(scope).toEqual({
+      full: true,
+      data: true,
+      reason: expect.stringMatching(/^nur Daten seit live 3f57669 \(3 /),
+    });
+    expect(calls).toHaveLength(2);
+    expect(gitCalls).toEqual([`ancestor ${LIVE} ${HEAD}`, `diff ${LIVE} ${HEAD}`]);
+  });
+
+  it.each([
+    ["push", mainPush],
+    ["workflow_dispatch", mainDispatch],
+  ])("%s, Daten und Doku → Datenweg", async (_, event) => {
+    const { io } = fake({ api: liveApi(), changed: [...DOCS, ...DATA] });
+    expect(await decideScope(event, io)).toMatchObject({ full: true, data: true });
+  });
+
+  it.each([
+    ["Code zwischen zwei Datenständen, der nie live ging", "src/domain/format.ts"],
+    ["Fahrplanauszug", "data/oepnv/fahrplan.json"],
+    ["neue Datei unter data/", "data/neu.json"],
+    ["Workflow", ".github/workflows/ci.yml"],
+    ["Fixture", "tests/fixtures/offers.json"],
+  ])("%s → volle Suite und nennt den Pfad", async (_, path) => {
+    for (const event of [mainPush, mainDispatch]) {
+      const { io } = fake({ api: liveApi(), changed: [...DATA, path, ...DOCS] });
+      expect(await decideScope(event, io)).toEqual({ full: true, data: false, reason: expect.stringContaining(path) });
+    }
+  });
+
+  // ADR 0021, Nr. 8: der Weg, denselben Stand noch einmal auszuliefern
+  it.each([
+    ["nur Doku", DOCS],
+    ["nichts", []],
+  ])("workflow_dispatch, %s → volle Suite, nicht der Doku-Pfad", async (_, changed) => {
+    const { io } = fake({ api: liveApi(), changed });
+    expect(await decideScope(mainDispatch, io)).toMatchObject({ full: true, data: false });
+  });
+
+  it.each([
+    ["Live-Commit kein Vorfahre", () => fake({ api: liveApi(), changed: DATA, ancestor: false })],
+    ["API nicht erreichbar", () => fake({ api: {}, changed: DATA })],
+    ["letzter Deploy nicht gelungen", () => fake({ api: liveApi(LIVE, "in_progress", "failure"), changed: DATA })],
+    ["git wirft", () => fake({ api: liveApi(), changed: () => throwing("fatal: bad object") })],
+  ])("%s → volle Suite, nie der Datenweg", async (_, make) => {
+    for (const event of [mainPush, mainDispatch])
+      expect(await decideScope(event, make().io)).toMatchObject({ full: true, data: false });
+  });
+});
+
 describe("andere Branches: grüner Push-Lauf des Vorgängers auf derselben Ref", () => {
   const runs = (...list: unknown[]) => JSON.stringify({ total_count: list.length, workflow_runs: list });
   const green = { head_sha: BEFORE, head_branch: "harness-0027-e7", event: "push", conclusion: "success" };
@@ -195,8 +267,15 @@ describe("andere Branches: grüner Push-Lauf des Vorgängers auf derselben Ref",
     const { io, calls } = fake({ changed: ["docs/ideas.md", "src/ui/Detail.tsx"] });
     expect(await decideScope(branchPush, io)).toEqual({
       full: true,
+      data: false,
       reason: expect.stringContaining("src/ui/Detail.tsx"),
     });
+    expect(calls).toEqual([]);
+  });
+
+  it("nur Daten → full=true ohne Datenweg: Ausgeliefert wird von main, hier wählt die E2E-Auswahl", async () => {
+    const { io, calls } = fake({ changed: DATA });
+    expect(await decideScope(branchPush, io)).toMatchObject({ full: true, data: false });
     expect(calls).toEqual([]);
   });
 
@@ -221,12 +300,15 @@ describe("andere Branches: grüner Push-Lauf des Vorgängers auf derselben Ref",
 describe("andere Ereignisse und Eingaben", () => {
   it.each([
     ["pull_request", { ...branchPush, event: "pull_request" }],
-    ["workflow_dispatch", { ...mainPush, event: "workflow_dispatch" }],
+    // der Branch eines Forks kann main heißen; die Ref ist dann trotzdem refs/pull/…
+    ["pull_request mit Ref main", { ...mainPush, event: "pull_request" }],
+    ["workflow_dispatch außerhalb von main", { ...mainDispatch, ref: "refs/heads/harness-0027-e7" }],
     ["Tag statt Branch", { ...branchPush, ref: "refs/tags/v1" }],
     ["SHA des Laufs ungültig", { ...mainPush, sha: "HEAD" }],
-  ])("%s → full=true, ohne Git und API", async (_, event) => {
-    const { io, calls, gitCalls } = fake({ api: liveApi() });
-    expect((await decideScope(event, io)).full).toBe(true);
+    ["SHA eines gestarteten Laufs ungültig", { ...mainDispatch, sha: "HEAD" }],
+  ])("%s → full=true ohne Datenweg, ohne Git und API", async (_, event) => {
+    const { io, calls, gitCalls } = fake({ api: liveApi(), changed: DATA });
+    expect(await decideScope(event, io)).toMatchObject({ full: true, data: false });
     expect([...calls, ...gitCalls]).toEqual([]);
   });
 
@@ -238,7 +320,11 @@ describe("andere Ereignisse und Eingaben", () => {
         },
       },
     });
-    expect(await decideScope(mainPush, io)).toEqual({ full: true, reason: expect.stringContaining("kaputt") });
+    expect(await decideScope(mainPush, io)).toEqual({
+      full: true,
+      data: false,
+      reason: expect.stringContaining("kaputt"),
+    });
   });
 });
 
@@ -341,28 +427,67 @@ describe("decideE2e (Plan 0029, B5)", () => {
   );
 });
 
-describe("scopeOutputs: alle Ausgaben in einem Schreibvorgang (Review 2, m4)", () => {
-  it("ein String mit allen fünf Schlüsseln", () => {
-    expect(
-      scopeOutputs(
-        { full: true, reason: "x" },
-        { e2e: "select", specs: ["e2e/app.spec.ts", "e2e/karte.spec.ts"], devices: true, smoke: false, reason: "y" },
-      ),
-    ).toBe("full=true\ne2e=select\nspecs=e2e/app.spec.ts e2e/karte.spec.ts\ndevices=true\nsmoke=false\n");
+describe("e2eFor: E2E-Umfang zum Ergebnis von scope", () => {
+  const io: E2eIo = {
+    mergeBase: () => throwing("git wird hier nicht gebraucht"),
+    changedPaths: () => throwing("git wird hier nicht gebraucht"),
+    select: () => throwing("keine Auswahl"),
+  };
+
+  it("Datenweg (Plan 0067, E2): nur der Smoke-Test mit echten Daten, keine Fixture-Suite", () => {
+    expect(e2eFor({ full: true, data: true, reason: "x" }, mainPush, io)).toMatchObject({
+      e2e: "none",
+      specs: [],
+      devices: false,
+      smoke: true,
+    });
   });
 
-  it("scripts/ci-scope.ts schreibt genau einmal nach $GITHUB_OUTPUT", () => {
+  it("Doku-Pfad: Ausgaben wie bei der vollen Suite, die Jobs überspringt ci.yml über full", () => {
+    expect(e2eFor({ full: false, data: false, reason: "x" }, mainPush, io)).toMatchObject({
+      e2e: "full",
+      specs: [],
+      devices: true,
+      smoke: true,
+    });
+  });
+
+  it("sonst entscheidet decideE2e", () => {
+    const scope: Scope = { full: true, data: false, reason: "x" };
+    expect(e2eFor(scope, mainPush, io)).toEqual(decideE2e(mainPush, io));
+    expect(e2eFor(scope, branchPush, io)).toEqual(decideE2e(branchPush, io));
+  });
+});
+
+describe("scopeOutputs: alle Ausgaben in einem Schreibvorgang (Review 2, m4)", () => {
+  const e2e: E2eScope = {
+    e2e: "select",
+    specs: ["e2e/app.spec.ts", "e2e/karte.spec.ts"],
+    devices: true,
+    smoke: false,
+    reason: "y",
+  };
+
+  it("ein String mit allen sechs Schlüsseln", () => {
+    expect(scopeOutputs({ full: true, data: false, reason: "x" }, e2e)).toBe(
+      "full=true\ndata=false\ne2e=select\nspecs=e2e/app.spec.ts e2e/karte.spec.ts\ndevices=true\nsmoke=false\n",
+    );
+    expect(scopeOutputs({ full: true, data: true, reason: "x" }, e2e)).toContain("\ndata=true\n");
+  });
+
+  it("scripts/ci-scope.ts schreibt genau einmal nach $GITHUB_OUTPUT und nennt data= im Hinweis Umfang", () => {
     const cli = readFileSync(fileURLToPath(new URL("../ci-scope.ts", import.meta.url)), "utf8");
     expect(cli.match(/appendFileSync\(/g)).toHaveLength(1);
     expect(cli).toContain("appendFileSync(output, scopeOutputs(");
+    expect(cli).toContain("::notice title=Umfang::full=${scope.full} data=${scope.data} – ");
   });
 });
 
 /**
- * Kanarienvogel der Garantie (ADR 0023, Nr. 7): die Bedingungen in ci.yml als Textabgleich. Auf main ist die
- * Spec-Liste leer, der Job e2e läuft auf main immer, deploy verlangt e2e == full (Review 2, M2).
+ * Kanarienvogel der Garantie (ADR 0023, Nr. 7; ADR 0045): die Bedingungen in ci.yml als Textabgleich. Auf main ist die
+ * Spec-Liste leer, der Job e2e läuft auf main bei jedem Stand mit Code, deploy verlangt e2e == full oder den Datenweg.
  */
-describe("ci.yml: Bedingungen von scope, e2e, smoke, gates und deploy (Plan 0029, B5)", () => {
+describe("ci.yml: Bedingungen von scope, e2e, smoke, vitals, gates und deploy (Plan 0029, B5; Plan 0067, E4)", () => {
   const yml = readFileSync(fileURLToPath(new URL("../../.github/workflows/ci.yml", import.meta.url)), "utf8");
   const job = (name: string) => {
     const start = yml.indexOf(`\n  ${name}:\n`);
@@ -375,19 +500,20 @@ describe("ci.yml: Bedingungen von scope, e2e, smoke, gates und deploy (Plan 0029
   /** Ausdruck von GitHub Actions, `${{ … }}` */
   const gh = (expression: string) => `\${{ ${expression} }}`;
 
-  it("scope: Rückfallwerte für jede Ausgabe (Review B2)", () => {
+  it("scope: Rückfallwerte für jede Ausgabe, ohne Ausgabe läuft die volle Suite (Review B2)", () => {
     const scope = job("scope");
     expect(scope).toContain(`full: ${gh("steps.scope.outputs.full || 'true'")}`);
+    expect(scope).toContain(`data: ${gh("steps.scope.outputs.data || 'false'")}`);
     expect(scope).toContain(`e2e: ${gh("steps.scope.outputs.e2e || 'full'")}`);
     expect(scope).toContain(`specs: ${gh("steps.scope.outputs.specs || ''")}`);
     expect(scope).toContain(`devices: ${gh("steps.scope.outputs.devices || 'true'")}`);
     expect(scope).toContain(`smoke: ${gh("steps.scope.outputs.smoke || 'true'")}`);
   });
 
-  it("e2e: auf main immer, auf Branches nur mit Geräte-Specs; SPECS über env, auf main leer", () => {
+  it("e2e: auf main immer außer im Datenweg, auf Branches nur mit Geräte-Specs; SPECS über env, auf main leer", () => {
     const e2e = job("e2e");
     expect(e2e).toContain(
-      `if: needs.scope.outputs.full == 'true' && (${SELECT} || needs.scope.outputs.devices == 'true')`,
+      `if: needs.scope.outputs.data != 'true' && needs.scope.outputs.full == 'true' && (${SELECT} || needs.scope.outputs.devices == 'true')\n`,
     );
     expect(e2e).toContain(
       `SPECS: ${gh("needs.scope.outputs.e2e == 'select' && github.ref != 'refs/heads/main' && needs.scope.outputs.specs || ''")}`,
@@ -399,25 +525,63 @@ describe("ci.yml: Bedingungen von scope, e2e, smoke, gates und deploy (Plan 0029
     expect(e2e).not.toMatch(/run:[^\n]*outputs\.specs/);
   });
 
-  it("smoke: Smoke-Schritt nur bei Bedarf, Schrift-Swap mit always() unter derselben Bedingung (Review 2, m1)", () => {
+  it("smoke: läuft bei full immer, der Smoke-Schritt nur bei Bedarf und ohne die Messungen (Plan 0067, E3)", () => {
     const smoke = job("smoke");
     expect(smoke).toContain("if: needs.scope.outputs.full == 'true'\n");
     const when = `${SELECT} || needs.scope.outputs.smoke == 'true'`;
-    expect(smoke).toContain(`- name: Smoke mit echten Daten\n        if: ${when}\n`);
-    expect(smoke).toContain(`if: always() && (${when})`);
+    expect(smoke).toContain(
+      `- name: Smoke mit echten Daten\n        if: ${when}\n        run: pnpm exec playwright test --grep-invert @vitals\n`,
+    );
+    expect(smoke).toContain("PW_SUITE: smoke");
+    // Messwerte und Größen meldet vitals; hier hielten sie die Daten auf
+    expect(smoke).not.toContain("pnpm size");
+    expect(smoke).toContain("uses: actions/upload-pages-artifact@v3");
   });
 
-  it("gates: Entscheidung über scripts/ci-gates.ts mit allen Eingaben", () => {
+  it("vitals: misst auf main immer, auf Branches bei jeder Auswahl; pnpm size auch nach roter Messung (E3, E4)", () => {
+    const vitals = job("vitals");
+    expect(vitals).toContain("if: needs.scope.outputs.full == 'true'\n");
+    const when = "github.ref == 'refs/heads/main' || needs.scope.outputs.e2e != 'none'";
+    expect(vitals).toContain(`if: ${when}\n        run: pnpm exec playwright test --grep @vitals\n`);
+    expect(vitals).toContain("PW_SUITE: smoke");
+    expect(vitals).toContain(`if: always() && (${when})\n        run: cat test-results/font-swap-werte.txt`);
+    expect(vitals).toContain(`if: ${gh("!cancelled()")}\n        run: pnpm size\n`);
+    expect(vitals).toContain("name: playwright-report-vitals\n");
+    expect(vitals).not.toContain("upload-pages-artifact");
+    // rot bleibt rot: ein grüner Lauf versteckte den Befund (E4)
+    expect(yml).not.toMatch(/^ {4}continue-on-error:/m);
+  });
+
+  it("gates: läuft immer, Entscheidung über scripts/ci-gates.ts mit allen Eingaben", () => {
     const gates = job("gates");
+    expect(gates).toContain("needs: [scope, check, e2e, smoke, vitals]\n");
+    expect(gates).toContain(`if: ${gh("!cancelled()")}\n`);
     expect(gates).toContain("run: node scripts/ci-gates.ts");
-    for (const key of ["REF", "FULL", "E2E_MODE", "DEVICES", "SMOKE_MODE", "R_SCOPE", "R_CHECK", "R_E2E", "R_SMOKE"]) {
-      expect(gates).toContain(`${key}: `);
+    for (const [key, value] of [
+      ["REF", "github.ref"],
+      ["FULL", "needs.scope.outputs.full"],
+      ["DATA", "needs.scope.outputs.data"],
+      ["E2E_MODE", "needs.scope.outputs.e2e"],
+      ["DEVICES", "needs.scope.outputs.devices"],
+      ["SMOKE_MODE", "needs.scope.outputs.smoke"],
+      ["R_SCOPE", "needs.scope.result"],
+      ["R_CHECK", "needs.check.result"],
+      ["R_E2E", "needs.e2e.result"],
+      ["R_SMOKE", "needs.smoke.result"],
+      ["R_VITALS", "needs.vitals.result"],
+    ] as const) {
+      expect(gates).toContain(`${key}: ${gh(value)}\n`);
     }
   });
 
-  it("deploy: nur auf main, voll geprüft und mit e2e == full", () => {
+  // Ohne Statusfunktion übersprang GitHub den Job, sobald ein Job der Kette übersprungen oder rot ist, im Datenweg also
+  // immer (Probe P1 vom 2026-12-26: gleiche Lage, nur die Bedingung mit `!cancelled()` lief)
+  it("deploy: nur auf main, nach grünem gates und nur nach der vollen Suite oder im Datenweg", () => {
     expect(job("deploy")).toContain(
-      "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && needs.scope.outputs.e2e == 'full'",
+      `if: ${gh(
+        "!cancelled() && needs.scope.result == 'success' && needs.gates.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && (needs.scope.outputs.e2e == 'full' || needs.scope.outputs.data == 'true')",
+      )}\n`,
     );
+    expect(job("deploy")).toContain("needs: [gates, scope]\n");
   });
 });

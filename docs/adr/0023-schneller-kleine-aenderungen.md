@@ -1,6 +1,6 @@
 # ADR 0023 – Zeremonie nach Größe, E2E nach Diff
 
-Status: **angenommen** (2026-10-09). Teil A ist umgesetzt mit Plan 0029, Teil A. Teil B ist umgesetzt mit Plan 0029, Teil B, abgenommen in CI am 2026-10-09 (Plan 0029, Ergebnis). Dieses ADR ändert ADR 0004 (Sichtprüfung „nach Deploy“, „volle Suite auf jedem Branch“) und hebt in ADR 0021 den Verworfen-Punkt „automatische Auswahl von E2E-Specs“ auf.
+Status: **angenommen** (2026-10-09). Teil A ist umgesetzt mit Plan 0029, Teil A. Teil B ist umgesetzt mit Plan 0029, Teil B, abgenommen in CI am 2026-10-09 (Plan 0029, Ergebnis). Dieses ADR ändert ADR 0004 (Sichtprüfung „nach Deploy“, „volle Suite auf jedem Branch“) und hebt in ADR 0021 den Verworfen-Punkt „automatische Auswahl von E2E-Specs“ auf. Nr. 6 und 7 geändert durch ADR 0045 (Nachtrag 2026-12-26).
 
 ## Kontext
 
@@ -45,3 +45,8 @@ Der Nutzer hat am 2026-10-08 entschieden: „Die volle suite nur bevor es live g
 - **Preis:** Ein Fehler, den die Auswahl übersieht, zeigt sich erst auf `main` und kostet dann einen weiteren Lauf von etwa 10 min.
 - Ein grüner Push-Lauf auf einem Branch bedeutet nicht mehr „voll geprüft“. Das betrifft den Doku-Pfad aus ADR 0021, Nr. 8 auf Branches. Auf `main` gilt weiterhin der live ausgelieferte, voll geprüfte Commit als Basis.
 - Wer direkt auf `main` arbeitet, gewinnt in der CI nichts. Er spart lokal die Spec-Wahl von Hand und die Wartezeit für die Sichtprüfung.
+
+## Nachtrag (2026-12-26): ADR 0045
+
+- **Nr. 6:** Der Smoke-Job ist geteilt. Die Messungen (LCP, CLS, Schrift-Swap) laufen auf einem Branch, sobald die Auswahl irgendeine Spec nennt, nicht nur bei gewählten Smoke-Specs.
+- **Nr. 7** gilt für jeden Stand mit Code. Unterscheidet sich ein Stand auf `main` vom Live-Stand nur in Daten und Doku, läuft die Fixture-Suite nicht. An die Stelle der drei Sicherungen treten dort die Entscheidung von `scope`, die eigene Prüfung in `gates` und die Bedingung von `deploy`.

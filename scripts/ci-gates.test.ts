@@ -7,6 +7,7 @@ const SCRIPT = fileURLToPath(new URL("./ci-gates.ts", import.meta.url));
 const GREEN = {
   REF: "refs/heads/main",
   FULL: "true",
+  DATA: "false",
   E2E_MODE: "full",
   DEVICES: "true",
   SMOKE_MODE: "true",
@@ -14,6 +15,7 @@ const GREEN = {
   R_CHECK: "success",
   R_E2E: "success",
   R_SMOKE: "success",
+  R_VITALS: "success",
 };
 
 function run(env: Record<string, string>) {
@@ -29,6 +31,20 @@ describe("ci-gates.ts als Prozess", () => {
     const r = run(GREEN);
     expect(r.code).toBe(0);
     expect(r.stdout).toContain("alle Gates grün");
+    expect(r.stdout).not.toContain("::warning");
+  });
+
+  it("Datenweg mit roter Messung → Exit 0 mit ::warning (Plan 0067, E4)", () => {
+    const data = { ...GREEN, DATA: "true", E2E_MODE: "none", DEVICES: "false", R_E2E: "skipped" };
+    const r = run({ ...data, R_VITALS: "failure" });
+    expect(r.code).toBe(0);
+    expect(r.stdout).toContain("::warning title=Messungen::");
+    expect(run({ ...data, R_VITALS: "skipped" }).code).toBe(1);
+  });
+
+  it("jedes Ergebnis aus der Umgebung zählt: ein rotes macht den Lauf mit Code rot", () => {
+    for (const key of ["R_SCOPE", "R_CHECK", "R_E2E", "R_SMOKE", "R_VITALS"])
+      expect(run({ ...GREEN, [key]: "failure" }).code, key).toBe(1);
   });
 
   it("main mit Auswahl → Exit 1 mit ::error::", () => {

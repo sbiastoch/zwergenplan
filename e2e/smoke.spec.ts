@@ -1,6 +1,10 @@
 /**
  * Deploy-Build mit echten Daten. Die Uhr steht auf `generatedAt` des Datenstands (nicht auf der Echtzeit):
  * Ein alter Datenstand ist laut ADR 0002 nur eine Warnung und darf Code-Commits nicht rot machen.
+ *
+ * Tests, die Ladezeit oder Layoutsprünge messen, tragen das Etikett `@vitals` (Plan 0067, E3). Die CI fährt sie in einem
+ * eigenen Job, der einen reinen Datenstand nicht aufhält. Alles andere hier sperrt auch ihn: Ein Test ohne Etikett darf
+ * deshalb nur scheitern, wenn die Seite mit diesen Daten nicht geht, nicht an einer Zahl, die mit dem Bestand schwankt.
  */
 import { existsSync, readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
@@ -148,7 +152,7 @@ test("lange Listen werden schrittweise gezeigt (Plan 0003, E8)", async ({ page }
   await expect.poll(() => cards.count()).toBeGreaterThan(first);
 });
 
-test("LCP und CLS bleiben mit echten Daten im Budget", async ({ page, browserName }) => {
+test("LCP und CLS bleiben mit echten Daten im Budget", { tag: "@vitals" }, async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "CDP-Drosselung und LCP-API gibt es nur in Chromium");
   const meta = await dataMeta(page);
   test.skip(meta.offers === 0, "keine Daten");
@@ -164,16 +168,34 @@ test("LCP und CLS bleiben mit echten Daten im Budget", async ({ page, browserNam
   expect(cls, `CLS\n${detail}`).toBeLessThan(0.05);
 });
 
-test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im Budget (Plan 0051)", async ({
+/** Start mit gemerktem Stadtteil: `?wegzeit=20` filtert dann nach der echten Tabelle wegzeit.json (Plan 0051) */
+const rememberHome = (page: Page) =>
+  page.addInitScript(() => localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof"));
+
+test("gespeicherter Stadtteil und ?wegzeit= zeigen die gefilterte Liste mit echten Daten (Plan 0067, E3)", async ({
   page,
-  browserName,
 }) => {
+  const meta = await dataMeta(page);
+  test.skip(meta.offers === 0, "keine Daten");
+  await rememberHome(page);
+  await page.clock.setFixedTime(new Date(meta.generatedAt));
+  await page.goto("./?wegzeit=20");
+  const dists = page.getByTestId("offer").locator(".meta .dist");
+  await expect(dists.first()).toHaveText(/^\d+ Min\.$/);
+  const minutes = (await dists.allInnerTexts()).map((text) => Number(/^(\d+) Min\.$/.exec(text)?.[1] ?? Number.NaN));
+  expect(minutes.length).toBeGreaterThan(0);
+  expect(Math.max(...minutes), "weiteste Wegzeit in der gefilterten Liste").toBeLessThanOrEqual(20);
+});
+
+test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im Budget (Plan 0051)", {
+  tag: "@vitals",
+}, async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "CDP-Drosselung und LCP-API gibt es nur in Chromium");
   const meta = await dataMeta(page);
   test.skip(meta.offers === 0, "keine Daten");
   // Die gefilterte Liste wartet hier auf wegzeit.json, das LCP nicht: Der Test bindet die Größe der Tabelle nicht,
   // die `[perf]`-Zeile dient der Beobachtung (Plan 0051, Review 2, M3)
-  await page.addInitScript(() => localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof"));
+  await rememberHome(page);
   await throttleMobile(page);
   await observeVitals(page);
   await page.clock.setFixedTime(new Date(meta.generatedAt));
@@ -205,7 +227,7 @@ test.describe("mit Service Worker (Plan 0011)", () => {
   // Notausgang (README): ohne Service Worker gibt es keinen zweiten Besuch über ihn
   test.skip(process.env["ZWERGENPLAN_SW"] === "aus", "Notausgang aktiv: Build ohne Service Worker (README)");
 
-  test("LCP und CLS beim ersten und zweiten Besuch im Budget", async ({ page, browserName }) => {
+  test("LCP und CLS beim ersten und zweiten Besuch im Budget", { tag: "@vitals" }, async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "CDP-Drosselung und LCP-API gibt es nur in Chromium");
     const meta = await dataMeta(page);
     test.skip(meta.offers === 0, "keine Daten");
@@ -245,7 +267,7 @@ test.describe("Karte mit echten Daten (Plan 0005)", () => {
   test("Karte ist bereit, Liste darunter gefüllt, kein Test-Haken im Deploy-Build", async ({ page }) => {
     await openMap(page);
     // unter der Karte die Angebotsliste im Ausschnitt, in Schritten (Plan 0056, E5)
-    expect(await page.getByTestId("offer").count()).toBeGreaterThanOrEqual(20);
+    expect(await page.getByTestId("offer").count()).toBeGreaterThan(0);
     // __zpMap gibt es nur im E2E-Build (__E2E__, Plan 0005 E13)
     expect(await page.evaluate(() => "__zpMap" in window)).toBe(false);
     // Ortsnamen aus Daten dürfen umbrechen: Prüfung 5 nur mit Fixtures (Plan 0007, E10).
@@ -280,7 +302,7 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
     await mapSettled(page);
   }
 
-  test("mehr als 50 aktive Zeilen, alle Anbieter ohne Termine blass am Ende", async ({ page }) => {
+  test("aktive Zeilen zuerst, alle Anbieter ohne Termine blass am Ende", async ({ page }) => {
     await openProviders(page);
     const res = await page.request.get("./data/anbieter.json");
     const directory: unknown = await res.json();
@@ -295,11 +317,15 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
       .locator(".place")
       .evaluateAll((rows) => rows.map((r) => r.classList.contains("idle")));
     const active = states.filter((idle) => !idle).length;
-    expect(active, "aktive Anbieter").toBeGreaterThan(50);
+    // Keine feste Zahl: Sie schwankt mit dem Bestand (73 am 2026-10-31, 64 am 2026-12-26). Fällt mehr als die Hälfte der
+    // Anbieter weg, hält das `data:validate --against-deployed` auf (Plan 0067, E3)
+    expect(active, "aktive Anbieter").toBeGreaterThan(0);
     // Ohne Filter und Suche ist jeder Katalog-Anbieter genau eine Zeile; die blassen (ohne Termine) folgen den aktiven.
     expect(states.length, "Zeilen = Anbieter im Katalog").toBe(total);
-    expect(states.indexOf(true), "erste blasse Zeile nach allen aktiven").toBe(active);
-    await expect(list(page).locator(".place.idle").first()).toContainText("Gerade keine Termine im Plan");
+    if (active < total) {
+      expect(states.indexOf(true), "erste blasse Zeile nach allen aktiven").toBe(active);
+      await expect(list(page).locator(".place.idle").first()).toContainText("Gerade keine Termine im Plan");
+    }
     // Namen aus Daten dürfen umbrechen: Prüfung 5 nur mit Fixtures (Plan 0007, E10).
     await expectMobileUx(page, { buttons: false });
   });
@@ -318,7 +344,7 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
     const lines = await list(page).locator(".place:not(.idle) span").allInnerTexts();
     const counts = lines.map((line) => Number(/^(?:\d+ von )?(\d+) Angebot/.exec(line)?.[1] ?? 0));
     const most = Math.max(...counts);
-    expect(most, "Spitzenreiter").toBeGreaterThan(10);
+    expect(most, "Spitzenreiter").toBeGreaterThan(0);
     await list(page).locator(".place:not(.idle)").nth(counts.indexOf(most)).click();
     const sheet = page.getByRole("dialog", { name: "Anbieter" });
     await expect(sheet.getByRole("heading", { level: 3, name: `Kommende Angebote (${most})` })).toBeVisible();

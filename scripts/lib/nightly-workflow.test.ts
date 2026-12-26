@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -17,8 +17,9 @@ const workflow: {
       "timeout-minutes": unknown;
       "continue-on-error"?: unknown;
       if?: string;
-      needs?: string[];
+      needs?: string | string[];
       permissions?: Record<string, string>;
+      outputs?: Record<string, string>;
       steps: Array<{
         id?: string;
         name?: string;
@@ -276,5 +277,138 @@ exit 0
     expect(calls(run({ state: "OPEN", body: text("a:leer") }, forged))).toEqual([
       "gh issue edit 7 --repo o/r --body-file waechter/waechter.md",
     ]);
+  });
+});
+
+/** Kette von der Messung in ci.yml bis zum Wächter (Plan 0067, E5) */
+describe("nightly.yml: letzte Messung der CI", () => {
+  const modus = workflow.jobs["modus"];
+  const messung = modus?.steps.find((s) => s.name === "Letzte Messung der CI");
+  const ci: { jobs: Record<string, { name?: string }> } = parse(
+    readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"),
+  );
+
+  it("Ausgabe von modus mit Rückfallwert, Umgebung und Option des Berichts", () => {
+    expect(messung?.id).toBe("messung");
+    // keine Antwort heißt nicht „grün“: Sonst schlösse der Wächter das Issue, obwohl niemand nachgesehen hat
+    expect(modus?.outputs?.["messung"]).toBe("${{ steps.messung.outputs.messung || 'unbekannt' }}");
+    expect(nachtlauf?.needs).toBe("modus");
+    const report = nachtlauf?.steps.find((s) => s.name === "Bericht");
+    expect(report?.env?.["MESSUNG"]).toBe("${{ needs.modus.outputs.messung }}");
+    expect(report?.run).toMatch(/^pnpm pipeline status .* --messung "\$MESSUNG" .*--waechter$/);
+  });
+
+  it("nur Leserecht auf Läufe, kurzes Zeitlimit, ein Fehler hält die Nacht nicht auf", () => {
+    // ohne modus läuft keine Nacht, und der Job hat nur zwei Minuten
+    expect(modus?.permissions).toEqual({ actions: "read" });
+    expect(modus?.["timeout-minutes"]).toBe(2);
+    expect(messung).toMatchObject({ "timeout-minutes": 1, "continue-on-error": true });
+    expect(modus?.steps[0]?.id).toBe("m");
+  });
+
+  it("sucht den Job unter dem Namen, den er in ci.yml hat", () => {
+    expect(messung?.env?.["JOB"]).toBe(ci.jobs["vitals"]?.name);
+  });
+
+  /** Nachgebautes `gh`: protokolliert die Adresse und wendet `--jq` mit dem echten jq auf die Antwort an */
+  const GH = `#!/usr/bin/env bash
+echo "$2" >> "$SIM/gh.log"
+[[ "$1" == api && "$3" == --jq ]] || exit 3
+case "$2" in
+  */workflows/ci.yml/runs\\?*) datei="$SIM/runs.json" ;;
+  */actions/runs/*/jobs*) datei="\${2#*/actions/runs/}"; datei="$SIM/jobs-\${datei%%/*}.json" ;;
+  *) exit 3 ;;
+esac
+[[ -f "$datei" ]] || { echo "HTTP 500" >&2; exit 1; }
+jq -r "$4" "$datei"
+`;
+  const dirs: string[] = [];
+  afterEach(() => {
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
+  interface Run {
+    id: number;
+    event?: string;
+    /** Ergebnis und Zahl der Schritte des Jobs „Messungen“; ohne Angabe gibt es den Job in diesem Lauf nicht */
+    vitals?: [conclusion: string, steps: number];
+  }
+  /** führt den Schritt gegen diese Läufe aus (neuester zuerst); `undefined`: Die Abfrage scheitert */
+  function run(runs: Run[] | undefined, broken: number[] = []) {
+    const dir = mkdtempSync(join(tmpdir(), "messung-"));
+    dirs.push(dir);
+    writeFileSync(join(dir, "gh"), GH);
+    chmodSync(join(dir, "gh"), 0o755);
+    for (const f of ["gh.log", "output", "summary"]) writeFileSync(join(dir, f), "");
+    if (runs) {
+      const list = runs.map(({ id, event = "push" }) => ({ id, event }));
+      writeFileSync(join(dir, "runs.json"), JSON.stringify({ workflow_runs: list }));
+    }
+    for (const r of runs ?? []) {
+      if (broken.includes(r.id)) continue;
+      const jobs = [
+        { name: "Smoke (Deploy-Build)", conclusion: "success", steps: [{}] },
+        ...(r.vitals
+          ? [{ name: messung?.env?.["JOB"], conclusion: r.vitals[0], steps: Array.from({ length: r.vitals[1] }) }]
+          : []),
+      ];
+      writeFileSync(join(dir, `jobs-${r.id}.json`), JSON.stringify({ jobs }));
+    }
+    const r = spawnSync("bash", ["-e", "-c", messung?.run ?? "exit 9"], {
+      cwd: dir,
+      env: {
+        PATH: `${dir}:${process.env["PATH"] ?? ""}`,
+        SIM: dir,
+        JOB: messung?.env?.["JOB"] ?? "",
+        GITHUB_REPOSITORY: "o/r",
+        GITHUB_OUTPUT: join(dir, "output"),
+        GITHUB_STEP_SUMMARY: join(dir, "summary"),
+      },
+      encoding: "utf8",
+    });
+    return {
+      status: r.status,
+      output: readFileSync(join(dir, "output"), "utf8"),
+      log: readFileSync(join(dir, "gh.log"), "utf8").trim().split("\n"),
+    };
+  }
+
+  it("grün → gruen; gefragt wird nach den letzten 20 abgeschlossenen Läufen auf main", () => {
+    const r = run([{ id: 5, vitals: ["success", 9] }]);
+    expect(r).toMatchObject({ status: 0, output: "messung=gruen\n" });
+    expect(r.log).toEqual([
+      "repos/o/r/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=20",
+      "repos/o/r/actions/runs/5/jobs?per_page=100",
+    ]);
+  });
+
+  it.each([
+    ["rot", "failure"],
+    ["am Zeitlimit", "cancelled"],
+  ])("%s → Nummer des Laufs", (_, conclusion) => {
+    expect(run([{ id: 48835567432, vitals: [conclusion, 7] }]).output).toBe("messung=48835567432\n");
+  });
+
+  it("überspringt Läufe ohne den Job, mit übersprungenem Job (Doku-Pfad) und aus Pull Requests", () => {
+    const r = run([
+      { id: 9, event: "pull_request", vitals: ["failure", 7] },
+      { id: 8 },
+      { id: 7, vitals: ["skipped", 0] },
+      { id: 6, event: "workflow_dispatch", vitals: ["failure", 7] },
+      { id: 5, vitals: ["success", 9] },
+    ]);
+    expect(r.output).toBe("messung=6\n");
+    expect(r.log.filter((l) => l.includes("/runs/9/"))).toEqual([]);
+  });
+
+  it.each<[string, Run[] | undefined, number[]]>([
+    ["Abfrage der Läufe scheitert", undefined, []],
+    ["Abfrage der Jobs scheitert", [{ id: 5, vitals: ["success", 9] }], [5]],
+    ["kein Lauf", [], []],
+    ["kein Lauf mit Messung", [{ id: 5 }, { id: 4 }], []],
+  ])("%s → keine Ausgabe, es gilt der Rückfallwert unbekannt", (_, runs, broken) => {
+    const r = run(runs, broken);
+    expect(r.output).toBe("");
+    // gefragt hat der Schritt trotzdem
+    expect(r.log[0]).toContain("/workflows/ci.yml/runs?");
   });
 });

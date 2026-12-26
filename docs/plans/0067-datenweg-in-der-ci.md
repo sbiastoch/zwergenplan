@@ -1,6 +1,6 @@
 # Plan 0067 – Eigener Weg für Daten in der CI
 
-Status: Review eingearbeitet
+Status: in Umsetzung (Code und Doku fertig, Arch-Review eingearbeitet, `main` offen)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkt 1. Der Nutzer hat die Entscheidungen 2 und 3 dort am 2026-12-26 angenommen: Reine Datenstände gehen ohne die Fixture-Suite live, und Layoutsprünge, Ladezeit und Dateigröße halten sie nicht auf.
@@ -71,7 +71,8 @@ Alles andere unter `data/` gilt als Code, auch `data/oepnv/` und jede Datei, die
 - `vitals` heißt „Messungen (Ladezeit, Layout, Größe)“. Er baut selbst, misst, gibt die Werte des Schrift-Swaps aus und prüft mit `pnpm size` die Dateigrößen. Dieser letzte Schritt läuft mit `if: ${{ !cancelled() }}`, sonst fiele er nach einer roten Messung aus. Der Job bekommt ein eigenes Zeitlimit (15 Min. wie `smoke`) und ein Artefakt mit eigenem Namen.
 - `smoke` heißt „Smoke (Deploy-Build)“ und behält Build, Funktionstests und Pages-Artefakt.
 - **Eine Prüfung wandert mit:** Nur der Test mit gespeichertem Stadtteil und `?wegzeit=20` zeigt heute, dass die gefilterte Liste mit echten Daten erscheint. Dafür kommt ein eigener Test ohne Drosselung nach `e2e/smoke.spec.ts`, der sperrt. Dass der zweite Besuch über den Service Worker läuft, prüft auch `e2e/pwa.spec.ts` (Test 2 und Test 6) mit jedem Code, der live geht.
-- **Eine feste Zahl fällt weg.** Der Smoke-Test „mehr als 50 aktive Zeilen“ zählt Anbieter mit Terminen. Das waren am 2026-10-31 noch 73, am 2026-12-26 sind es 64. Schrumpft der Bestand weiter, hielte er die Daten auf, obwohl nichts kaputt ist. Künftig verlangt er mindestens eine aktive Zeile vor den blassen. Vor einem Einbruch des Bestands schützt `data:validate --against-deployed` im Job `check` (ADR 0002).
+- **Feste Zahlen fallen weg.** Der Smoke-Test „mehr als 50 aktive Zeilen“ zählt Anbieter mit Terminen. Das waren am 2026-10-31 noch 73, am 2026-12-26 sind es 64. Schrumpft der Bestand weiter, hielte er die Daten auf, obwohl nichts kaputt ist. Künftig verlangt er mindestens eine aktive Zeile vor den blassen. Ebenso die Liste unter der Karte (bisher 20 Angebote) und der Anbieter mit den meisten Angeboten (bisher mehr als 10).
+- **Dafür vergleicht `data:validate --against-deployed` mehr** (Job `check`, ADR 0002): Bisher war nur ein Einbruch der Angebote um mehr als die Hälfte rot. Acht von 64 Anbietern halten aber die Hälfte der Angebote, der Wegfall aller übrigen fiele nicht auf. `meta.json` nennt deshalb auch die Zahl der Anbieter mit Angeboten (`activeProviders`), und für sie gilt dieselbe Grenze. Der erste Stand danach hat noch keinen Vergleichswert.
 
 Ein Test in `scripts/lib/` liest beide Spec-Dateien und prüft beide Richtungen: Das Etikett tragen genau die elf Messungen, und jeder Test, der `readVitals` oder `measureSwap` aufruft, trägt es. Sonst verlöre ein Funktionstest still seine Sperre, oder eine neue Messung hielte wieder Daten auf.
 
@@ -158,10 +159,10 @@ Jeder Schritt endet mit `pnpm verify`.
 
 ## Abnahme
 
-- P1 wie erwartet.
-- `playwright test --list` mit `PW_SUITE=smoke`: 28 Tests (heute 27), davon 11 mit `--grep @vitals` und 17 mit `--grep-invert @vitals`.
+- P1 wie erwartet. **Erfüllt am 2026-12-26** (Lauf 51964948839): `scope` grün, ein Job übersprungen (0 Schritte), einer rot, einer am Zeitlimit (`cancelled`), der Knoten mit `!cancelled()` grün. Von den beiden `deploy` lief nur der mit Statusfunktion, der ohne wurde übersprungen.
+- `playwright test --list` mit `PW_SUITE=smoke`: 28 Tests (heute 27), davon 11 mit `--grep @vitals` und 17 mit `--grep-invert @vitals`. **Erfüllt.**
 - Auf dem Branch: CI grün, der Job „Messungen“ läuft mit. Ein Trockenlauf des Nachtlaufs vom Branch meldet `ungemessen`, denn auf `main` gibt es den Job noch nicht.
-- **Rückblick:** Für alle 28 Stände ergibt `decideScope` mit dem damaligen Live-Commit den Datenweg, und keiner scheiterte an einem Test, der danach noch sperrt. Die Läufe:
+- **Rückblick:** Für alle 28 Stände ergibt `decideScope` mit dem damaligen Live-Commit den Datenweg, und keiner scheiterte an einem Test, der danach noch sperrt. **Erfüllt:** 28 von 28 mit `data=true`. Rot waren nur Tests mit dem Etikett `@vitals`, `pnpm size` und die Fixture-Suite. Lauf 45388926160 hatte beides, eine rote Messung und einen roten Test der Fixture-Suite. Die Läufe:
   - Messung oder Dateigröße: 38253957319, 40474257812, 41797748680, 42353685979, 42589194919, 43575000862, 44061344579, 44887847903, 45005340590, 45152047864, 45388926160, 45597168322, 45981687455, 46402749326, 46714072707, 47507470742, 47803207737, 48061684729, 48835567432.
   - nur Fixture-Suite: 40283131599, 40651222801, 43189169105, 44274340918, 44437743902, 44498673499, 48316206201, 49126875508, 50757620870.
 - Auf `main`: Der Push dieses Plans fährt die volle Suite. Der erste Datenstand danach geht ohne Fixture-Suite live, `commit` in `data/meta.json` ist der Datencommit. Der Nachtlauf danach meldet das echte Ergebnis der Messung.
@@ -171,8 +172,8 @@ Jeder Schritt endet mit `pnpm verify`.
 - **Ein Datenstand löst einen Fehler im Code aus, den nur die Fixture-Suite fände.** Die Fixture-Suite nutzt aber gar keine echten Daten. Was mit echten Daten bricht, fände sie auch heute nicht.
 - **Die Positivliste nimmt etwas auf, das den Build steuert.** Alle Einträge sind reine Eingaben. Das Schema prüft sie in `check`, und jeder neue Eintrag ist eine Codeänderung, die selbst durch die volle Suite geht und an zwei Stellen stehen muss.
 - **Eine Seite ruckelt, bis jemand den Fehler behebt.** Das ist der Preis der Entscheidung 3.
-- **Kommt Code auf `main`, während eine Messung rot ist, bleiben auch die Daten wieder stehen,** bis der Fehler behoben ist, denn ihr Vergleich mit dem Live-Stand enthält dann Code. Plan 0065 hat eine eigene Regel dafür verworfen. Wer Code nach `main` bringt, sieht vorher ins Wächter-Issue, und jeder Branch mit Code misst mit (E4). Das steht auch im ADR und in `CLAUDE.md`.
-- **Nach einem gescheiterten `deploy` läuft wieder die volle Suite,** denn dann steht der Live-Stand nicht sicher fest. Ist zugleich eine Messung rot, bleiben die Daten stehen. Ausweg: nur den Job `deploy` jenes Laufs wiederholen. „Re-run failed jobs“ hilft in diesem Fall nicht, denn es wiederholt auch `gates`, und dessen zweite Prüfung findet keinen gültigen Live-Stand. Das steht im ADR.
+- **Kommt Code auf `main`, während eine Messung rot ist, bleiben auch die Daten wieder stehen,** bis der Fehler behoben ist, denn ihr Vergleich mit dem Live-Stand enthält dann Code. Plan 0065 hat eine eigene Regel dafür verworfen. Wer Code nach `main` bringt, sieht deshalb vorher im neuesten CI-Lauf auf `main` nach, in dem „Messungen“ lief, denn das Wächter-Issue kennt den Befund erst nach der nächsten Nacht. Jeder Branch mit Code misst mit (E4). Das steht auch im ADR und in `CLAUDE.md`.
+- **Nach einem gescheiterten `deploy` läuft wieder die volle Suite,** denn dann steht der Live-Stand nicht sicher fest. Ist zugleich eine Messung rot, bleiben die Daten stehen. Ausweg: nur den Job `deploy` jenes Laufs wiederholen, am selben Tag (das Artefakt der Seite lebt einen Tag) und nur, solange nichts Neueres live ist. „Re-run failed jobs“ hilft in diesem Fall nicht, denn es wiederholt auch `gates`, und dessen zweite Prüfung findet keinen gültigen Live-Stand. Das steht im ADR.
 
 ## Review (2026-12-26) – Verdict: Überarbeiten → eingearbeitet
 
@@ -194,4 +195,10 @@ Kein Blocker. Alle Befunde sind am Code geprüft und übernommen:
 - **Major 1** Ein Test über getrackte Dateien hätte bei einer neuen Datendatei `main` und danach den Nachtlauf rot gemacht. Geprüft werden jetzt die Schreiblisten der Läufe (E1).
 - **Major 2** Die Kette bis zum Wächter ist Pflichtfeld, „leer“ zählt als unbekannt, „unbekannt“ und „rot“ haben eigene Marker, ein Test hält die ganze Kette fest (E5).
 - **Minor** Branches mit Code messen mit (E4). Gescheiterter `deploy` steht unter „Risiken“. Die zweite Prüfung trennt die Ausgänge von `git` und `grep`, Rechte und Token sind genannt. Das Etikett wird in beide Richtungen geprüft. ADR 0012, `docs/architecture.md` und beide Stellen in `CLAUDE.md` sind genannt, samt der Regel, wann ein Datenstand fertig ist. Probe P1 hat sechs Jobs und `on: push`. Reihenfolge zu Plan 0064.
-- **Minor 6** *Abweichung:* Die Zahl „mehr als 50 aktive Zeilen“ wird nicht aus den Daten abgeleitet, sondern entfällt. Vor einem Einbruch schützt schon der Vergleich mit dem Live-Stand.
+- **Minor 6** *Abweichung:* Die Zahl „mehr als 50 aktive Zeilen“ wird nicht aus den Daten abgeleitet, sondern entfällt. Vor einem Einbruch schützt der Vergleich mit dem Live-Stand (seit dem Arch-Review auch für die Zahl der Anbieter).
+
+## Arch-Review (2026-12-26) – kein Blocker, 2 Major, 6 Minor → alle eingearbeitet
+
+- **Major 1** Der gelockerte Smoke-Test hatte keine tragende Ersatzsicherung: Der Vergleich mit dem Live-Stand zählte nur Angebote. Er zählt jetzt auch die Anbieter mit Angeboten (E3).
+- **Major 2** „Vorher ins Wächter-Issue sehen“ half am ersten Tag nicht, denn die CI misst einen Datenstand erst nach seinem Nachtlauf. Die Regel nennt jetzt den neuesten CI-Lauf.
+- **Minor** Der Befund `messung` behauptet keine gerissene Grenze mehr, wenn der Job selbst scheiterte. Weitere feste Zahlen im Smoke-Test entfallen. ADR 0045 spricht von zwei unabhängigen Prüfungen statt drei und nennt ADR 0021, Nr. 8 und ADR 0023, Nr. 6. Die Grenzen beim Wiederholen von `deploy` stehen dabei; dass das Artefakt einen Tag lebt, ist an unseren Läufen nachgesehen. Dazu vier Kommentare und zweimal `data/ruhend.json`.

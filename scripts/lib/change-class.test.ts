@@ -1,7 +1,8 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { classify, isDocPath } from "./change-class.ts";
+import { NIGHTLY_PATHS } from "../pipeline/io/publish.ts";
+import { classify, isDataPath, isDocPath } from "./change-class.ts";
 import { withoutGitEnv } from "./git-env.ts";
 
 /** eigenes Zeitlimit für den Biome-Kindprozess (CLAUDE.md, Stolperfallen: CPU-gebundene Tests über 1 s) */
@@ -43,6 +44,72 @@ describe("isDocPath: Positivliste der Doku (Plan 0027, E1)", () => {
     "",
   ])("%s ist keine Doku", (path) => {
     expect(isDocPath(path)).toBe(false);
+  });
+});
+
+describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
+  it.each([
+    "data/offers.json",
+    "data/ruhend.json",
+    "data/raw/fbs-nuernberg.json",
+    "data/discover/nuernberg.json",
+    "data/kosten.csv",
+    "data/providers.yaml",
+    "data/id-hinnehmen.yaml",
+  ])("%s zählt als Daten", (path) => {
+    expect(isDataPath(path)).toBe(true);
+    // zwei getrennte Listen: Daten sind keine Doku, lokal gilt für sie weiter Stufe C
+    expect(isDocPath(path)).toBe(false);
+    expect(classify([path]).tier).toBe("C");
+  });
+
+  it.each([
+    // eigener Weg über den Skill (ADR 0011), kein Lauf schreibt sie
+    "data/oepnv/fahrplan.json",
+    // was es heute nicht gibt, gilt als Code
+    "data/neu.json",
+    "data/raw/unter/ordner.json",
+    "data/raw/x.ts",
+    "data/raw.json",
+    "data/kosten.csv.bak",
+    "data/providers.yml",
+    "src/data/offers.json",
+    "tests/fixtures/offers.json",
+    "data/",
+    "",
+  ])("%s zählt nicht als Daten", (path) => {
+    expect(isDataPath(path)).toBe(false);
+  });
+
+  // Schriebe ein Lauf einen Pfad, der hier fehlt, führe jeder solche Stand wieder die volle Suite, und es fiele niemandem
+  // auf. Geprüft werden die Schreiblisten der Läufe, nicht die getrackten Dateien: Sonst machte eine neue Datendatei
+  // erst main und dann den Nachtlauf rot, denn der fährt dieselben Tests (Review 2, Major 1).
+  it("jeder Pfad, den der Nachtlauf veröffentlichen darf, zählt als Daten", () => {
+    expect(NIGHTLY_PATHS.length).toBeGreaterThan(0);
+    for (const path of NIGHTLY_PATHS) {
+      // Verzeichnisse stehen in der Liste ohne Endung
+      const file = path.includes(".") ? path : `${path}/ein-anbieter.json`;
+      expect(isDataPath(file), file).toBe(true);
+    }
+  });
+
+  it("jeder Pfad, den Entdecken und Pflege veröffentlichen dürfen, zählt als Daten", () => {
+    const yml = readFileSync(new URL("../../.github/workflows/discover.yml", import.meta.url), "utf8");
+    const lists = [...yml.matchAll(/^ +(pflege|entdecken)\) erlaubt='([^']+)' ;;$/gm)];
+    expect(lists.map((m) => m[1])).toEqual(["pflege", "entdecken"]);
+    for (const [, run, list = ""] of lists) {
+      const patterns = list.split("|").filter((p) => p !== "^$");
+      expect(patterns.length, run).toBeGreaterThan(0);
+      for (const pattern of patterns) {
+        const file = pattern
+          .replace(/^\^|\$$/g, "")
+          .replaceAll("[a-z0-9-]+", "fbs-nuernberg")
+          .replaceAll("\\.", ".");
+        // das Beispiel passt wirklich auf das Muster des Workflows
+        expect(new RegExp(pattern).test(file), `${pattern} ${file}`).toBe(true);
+        expect(isDataPath(file), file).toBe(true);
+      }
+    }
   });
 });
 

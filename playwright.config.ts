@@ -31,7 +31,8 @@ for (const project of deviceProjects) {
 // Echte Daten gegen den Deploy-Build. Läuft allein und seriell, sonst misst der LCP-Check mit 4× gedrosselter CPU
 // die Konkurrenz paralleler Worker statt der Seite (Plan 0003, E8). workers: 1 hält auch smoke.spec.ts und
 // font-swap.smoke.spec.ts auseinander. Lokal (ohne PW_SUITE) läuft es über dependencies nach allen Geräten,
-// in CI im eigenen Job über PW_SUITE=smoke (Plan 0013). Einzeln lokal: PW_SUITE=smoke pnpm e2e (unter der Sperre).
+// in CI über PW_SUITE=smoke in zwei Jobs, `smoke` und `vitals` (Plan 0013, Plan 0067). Einzeln lokal: PW_SUITE=smoke
+// pnpm e2e (unter der Sperre).
 const smokeProject: Project = {
   name: "smoke-echte-daten",
   testMatch: /smoke\.spec\.ts/,

@@ -22,6 +22,9 @@ jobs:
   # Diff seit merge-base origin/main erreicht (e2e=select mit specs, devices, smoke; oder e2e=none). Auf main, bei
   # Pull Requests und workflow_dispatch e2e=full. Die Garantie hängt an drei Stellen unabhängig von scope: SPECS ist
   # auf main leer, gates verlangt auf main e2e=full (scripts/lib/ci-gates.ts), deploy ebenfalls.
+  # Datenweg (Plan 0067; ADR 0045): data=true nur auf main, wenn seit dem Live-Stand nur Daten (und Doku) dazukamen. Dann
+  # entfällt e2e, vitals meldet nur, und an die Stelle der drei Sicherungen treten scope, die eigene Prüfung in gates und
+  # die Bedingung von deploy.
   scope:
     name: Umfang (Doku-Pfad)
     runs-on: ubuntu-latest
@@ -33,6 +36,7 @@ jobs:
     outputs:
       # Fehlt die Ausgabe (Skript abgestürzt), gilt full=true und die volle Suite (Review B2).
       full: ${{ steps.scope.outputs.full || 'true' }}
+      data: ${{ steps.scope.outputs.data || 'false' }}
       e2e: ${{ steps.scope.outputs.e2e || 'full' }}
       specs: ${{ steps.scope.outputs.specs || '' }}
       devices: ${{ steps.scope.outputs.devices || 'true' }}
@@ -87,12 +91,12 @@ jobs:
   # langsamster Job chromium 2/4 (pixel-7) mit 8,8 Min. – immer noch unter dem Timeout von 15 Min.
   # Auswahl (Plan 0029, B5): Die Matrix bleibt statisch, Playwright shardet nach dem Spec-Filter, ein leerer Shard
   # endet grün, weil nur bei gesetzter Auswahl ${SPECS:+--pass-with-no-tests} dazukommt; die volle Suite auf main
-  # bleibt ohne diese Option, ein leerer Lauf wäre dort rot (Arch-Review M1). Auf main läuft der Job immer, auf
-  # Branches nur mit Geräte-Specs.
+  # bleibt ohne diese Option, ein leerer Lauf wäre dort rot (Arch-Review M1). Auf main läuft der Job bei jedem Stand mit
+  # Code, auf Branches nur mit Geräte-Specs. Im Datenweg entfällt er: Er nutzt Fixtures, echte Daten sieht er nicht.
   e2e:
     name: E2E ${{ matrix.engine }} ${{ matrix.shard }}/${{ matrix.total }}
     needs: scope
-    if: needs.scope.outputs.full == 'true' && (github.ref == 'refs/heads/main' || needs.scope.outputs.e2e == 'full' || needs.scope.outputs.devices == 'true')
+    if: needs.scope.outputs.data != 'true' && needs.scope.outputs.full == 'true' && (github.ref == 'refs/heads/main' || needs.scope.outputs.e2e == 'full' || needs.scope.outputs.devices == 'true')
     runs-on: ubuntu-latest
     # Schutz gegen Hänger, kein Qualitäts-Gate: doppelter längster Job, aufgerundet (Plan 0013, E5). Stand 2026-12-12
     # (Plan 0062, E3): 35 grüne Shards aus 6 Läufen auf main 11,9–19,3 Min., längster chromium 2/4 mit 19,3; im Lauf
@@ -139,10 +143,11 @@ jobs:
           retention-days: 7
 
   # Smoke mit echten Daten gegen genau den Build, der deployt wird, allein auf seinem Runner (Plan 0003 E8, Plan 0013).
-  # Der Job läuft bei full immer (Deploy-Build, Budgets, Pages-Artefakt), der Smoke-Schritt auf Branches nur, wenn die
-  # Auswahl Smoke-Specs nennt (Plan 0029, B5).
+  # Der Job läuft bei full immer (Deploy-Build, Pages-Artefakt), der Smoke-Schritt auf Branches nur, wenn die Auswahl
+  # Smoke-Specs nennt (Plan 0029, B5). Er prüft, ob die Seite mit den echten Daten geht. Was misst, trägt das Etikett
+  # @vitals und läuft im Job vitals (Plan 0067, E3); ein Test hält beides fest (scripts/lib/ci-workflow.test.ts).
   smoke:
-    name: Smoke (Deploy-Build) & Budgets
+    name: Smoke (Deploy-Build)
     needs: scope
     if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-latest
@@ -164,16 +169,10 @@ jobs:
         run: pnpm build
       - name: Smoke mit echten Daten
         if: github.ref == 'refs/heads/main' || needs.scope.outputs.e2e == 'full' || needs.scope.outputs.smoke == 'true'
-        run: pnpm exec playwright test
+        run: pnpm exec playwright test --grep-invert @vitals
         env:
           CI: "true"
           PW_SUITE: smoke
-      # always(): Die Werte zählen gerade dann, wenn der Smoke rot ist (Review 2, m1)
-      - name: Schrift-Swap je Fallback (Plan 0007, B6)
-        if: always() && (github.ref == 'refs/heads/main' || needs.scope.outputs.e2e == 'full' || needs.scope.outputs.smoke == 'true')
-        run: cat test-results/font-swap-werte.txt || echo "keine Swap-Werte"
-      - name: Bundle-Budgets
-        run: pnpm size
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -186,19 +185,71 @@ jobs:
         with:
           path: dist
 
+  # Messungen mit echten Daten am eigenen Build, allein auf dem Runner (Plan 0067, E3): LCP, CLS und Schrift-Swap
+  # (Etikett @vitals), dazu die Dateigrößen. Bei Code sperrt der Job den Deploy wie jedes Gate. Im Datenweg meldet er
+  # nur: gates lässt ihn rot sein, und der nächste Nachtlauf trägt es ins Wächter-Issue (nightly.yml, „Letzte Messung
+  # der CI“ sucht diesen Job über seinen Namen). Kein continue-on-error, der Befund stünde sonst in einem grünen Lauf.
+  # Auf Branches misst er bei jeder Auswahl, auch wenn sie keine Smoke-Specs nennt: Eine langsamere Oberfläche fiele
+  # sonst erst auf main auf und hielte dort auch die Daten auf.
+  vitals:
+    name: Messungen (Ladezeit, Layout, Größe)
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    # wie smoke: Schutz gegen Hänger, samt Puffer für die Browser-Installation
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright-Browser
+        timeout-minutes: 9
+        run: .github/install-browsers.sh chromium
+      - name: Deploy-Build
+        run: pnpm build
+      - name: Ladezeit, Layoutsprünge und Schrift-Swap
+        if: github.ref == 'refs/heads/main' || needs.scope.outputs.e2e != 'none'
+        run: pnpm exec playwright test --grep @vitals
+        env:
+          CI: "true"
+          PW_SUITE: smoke
+      # always(): Die Werte zählen gerade dann, wenn die Messung rot ist (Review 2, m1)
+      - name: Schrift-Swap je Fallback (Plan 0007, B6)
+        if: always() && (github.ref == 'refs/heads/main' || needs.scope.outputs.e2e != 'none')
+        run: cat test-results/font-swap-werte.txt || echo "keine Swap-Werte"
+      # auch nach roter Messung, sonst fehlte dieser Befund
+      - name: Bundle-Budgets
+        if: ${{ !cancelled() }}
+        run: pnpm size
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-vitals
+          path: playwright-report/
+          retention-days: 7
+
   # Der eine Knoten für „alles grün“, auch auf Branches. Läuft auch, wenn ein Prüf-Job rot oder übersprungen ist
-  # (Doku-Pfad, keine Geräte-Specs), und prüft die Ergebnisse selbst. Die Regeln stehen rein in
-  # scripts/lib/ci-gates.ts mit Tabellentest (Plan 0029, B5): scope und check immer success; Doku-Pfad ohne E2E und
-  # Smoke; auf main e2e=full und E2E und Smoke success; auf Branches E2E übersprungen nur ohne Geräte-Specs.
+  # (Doku-Pfad, keine Geräte-Specs, Datenweg), und prüft die Ergebnisse selbst. Die Regeln stehen rein in
+  # scripts/lib/ci-gates.ts mit Tabellentest (Plan 0029, B5): scope und check immer success; Doku-Pfad ohne E2E, Smoke
+  # und Messungen; auf main e2e=full und alles success; im Datenweg nur Smoke success, Messungen gelaufen (Plan 0067,
+  # E4); auf Branches E2E übersprungen nur ohne Geräte-Specs.
   gates:
     name: Alle Gates grün
-    needs: [scope, check, e2e, smoke]
+    needs: [scope, check, e2e, smoke, vitals]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    permissions:
+      contents: read
+      deployments: read # nur für den Schritt „Datenweg“
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0 # Vorfahre und Diff bis zum live ausgelieferten Commit (Datenweg)
           persist-credentials: false
       # Ohne pnpm install: ci-gates.ts braucht nur Node-Builtins (ci-scope-builtins-only).
       - uses: actions/setup-node@v4
@@ -209,6 +260,7 @@ jobs:
         env:
           REF: ${{ github.ref }}
           FULL: ${{ needs.scope.outputs.full }}
+          DATA: ${{ needs.scope.outputs.data }}
           E2E_MODE: ${{ needs.scope.outputs.e2e }}
           DEVICES: ${{ needs.scope.outputs.devices }}
           SMOKE_MODE: ${{ needs.scope.outputs.smoke }}
@@ -216,13 +268,46 @@ jobs:
           R_CHECK: ${{ needs.check.result }}
           R_E2E: ${{ needs.e2e.result }}
           R_SMOKE: ${{ needs.smoke.result }}
+          R_VITALS: ${{ needs.vitals.result }}
+      # Zweite Prüfung, unabhängig von scope und seinem Code (Plan 0067, E4; ADR 0045): Ein Fehler in der Positivliste
+      # lieferte sonst ungeprüften Code aus. Eigenes Muster, eigener Abruf des Live-Commits. Das schließt auch „Re-run
+      # failed jobs“ auf einem älteren Lauf aus, der sonst einen alten Stand über den neueren legte. Jeder Fehler ist rot.
+      # Muster und scripts/lib/change-class.ts gleicht scripts/lib/ci-workflow.test.ts ab.
+      - name: "Datenweg: seit dem Live-Stand wirklich nur Daten und Doku"
+        if: needs.scope.outputs.data == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ERLAUBT: '^(?:data/(?:offers|ruhend)\.json|data/(?:raw|discover)/[^/]+\.json|data/kosten\.csv|data/(?:providers|id-hinnehmen)\.yaml|docs/(?!design/).+\.md|[^/]+\.md|\.claude/skills/.+\.md|\.claude/agents/[^/]+\.md)$'
+        run: |
+          fehler() { echo "::error::Datenweg: $1"; exit 1; }
+          api="repos/$GITHUB_REPOSITORY/deployments"
+          neuestes="$(gh api "$api?environment=github-pages&per_page=10" --jq 'max_by(.id) | "\(.id) \(.sha)"')" || fehler "Deployments nicht abrufbar"
+          read -r id live <<< "$neuestes"
+          [[ "$id" =~ ^[0-9]+$ && "$live" =~ ^[0-9a-f]{40}$ ]] || fehler "kein gültiges Deployment: $neuestes"
+          status="$(gh api "$api/$id/statuses?per_page=100" --jq 'max_by(.id).state')" || fehler "Status von Deployment $id nicht abrufbar"
+          [[ "$status" == success ]] || fehler "letztes Deployment $id ist $status"
+          git merge-base --is-ancestor "$live" "$GITHUB_SHA" || fehler "Live-Stand $live ist kein Vorfahre dieses Commits"
+          pfade="$RUNNER_TEMP/datenweg-pfade.txt"
+          # Umlaute unverändert; Namen mit Anführungszeichen oder Zeilenumbruch setzt git in Anführungszeichen, sie passen nie
+          git -c core.quotePath=false diff --name-only --no-renames "$live" "$GITHUB_SHA" > "$pfade" || fehler "git diff gescheitert"
+          # grep: 0 heißt fremder Pfad, 1 keiner, alles andere ein Fehler (etwa ein kaputtes Muster)
+          ausgang=0
+          fremd="$(LC_ALL=C grep -vP -- "$ERLAUBT" "$pfade")" || ausgang=$?
+          case "$ausgang" in
+            0) fehler "nicht nur Daten seit $live: $fremd" ;;
+            1) echo "Seit $live nur Daten und Doku ($(wc -l < "$pfade") Dateien)" ;;
+            *) fehler "grep endete mit $ausgang" ;;
+          esac
 
   deploy:
     name: Deploy (GitHub Pages)
     needs: [gates, scope]
-    # Doku-Pfad deployt nicht: Live bleibt der zuletzt voll geprüfte Stand (Plan 0027, E10). Ausgeliefert wird nur
-    # nach der vollen Suite (e2e=full), zusätzlich zu gates (Plan 0029, B5; ADR 0023, Nr. 7).
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && needs.scope.outputs.e2e == 'full'
+    # Doku-Pfad deployt nicht: Live bleibt der zuletzt geprüfte Stand (Plan 0027, E10). Ausgeliefert wird nur nach der
+    # vollen Suite (e2e=full), zusätzlich zu gates (Plan 0029, B5; ADR 0023, Nr. 7), oder im Datenweg (Plan 0067, E4).
+    # !cancelled() muss dabei sein: Ohne Statusfunktion überspringt GitHub den Job, sobald irgendein Job der Kette rot oder
+    # übersprungen ist, im Datenweg also immer (Probe P1, 2026-12-26). Dafür stehen die Ergebnisse von scope und gates
+    # ausdrücklich in der Bedingung.
+    if: ${{ !cancelled() && needs.scope.result == 'success' && needs.gates.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.scope.outputs.full == 'true' && (needs.scope.outputs.e2e == 'full' || needs.scope.outputs.data == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

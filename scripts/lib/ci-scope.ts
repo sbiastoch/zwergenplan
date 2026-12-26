@@ -2,18 +2,25 @@
  * Entscheidung des CI-Jobs `scope` (Plan 0027, E10; ADR 0021, Teil B), rein: Git und GitHub-API kommen als
  * Eingaben (`ScopeIo`). `full=false` heißt: Seit einem voll grün geprüften Stand kamen nur Dateien der
  * Doku-Positivliste dazu (change-class.ts). Dann fährt die CI nur `check`, ohne E2E, Smoke und Deploy.
+ * `data=true` (Datenweg, Plan 0067, E2; ADR 0045) heißt: Seit dem Live-Stand kamen nur Daten dazu, höchstens mit Doku.
+ * Dann entfällt die Fixture-Suite, und die Messungen melden nur.
  *
  * - `main`: Vergleich mit dem **live ausgelieferten** Commit, nicht mit dem Vorgänger. Ein wartender Code-Lauf,
- *   den ein Doku-Commit abbricht, war nie live; sein Diff landet so im Vergleich (Review B2).
+ *   den ein Doku-Commit abbricht, war nie live; sein Diff landet so im Vergleich (Review B2). Das trägt auch den
+ *   Datenweg: Live ist entweder ein voll geprüfter Stand oder einer, der sich von einem solchen nur in Daten
+ *   unterscheidet.
+ * - `main` per `workflow_dispatch` (so startet der Nachtlauf die CI): derselbe Vergleich, aber nie der Doku-Pfad. Ohne
+ *   Datenänderung läuft die volle Suite, damit sich derselbe Stand noch einmal ausliefern lässt (ADR 0021, Nr. 8).
  * - andere Branches: Vergleich mit `before`, wenn es dafür einen grünen Push-Lauf von ci.yml auf derselben Ref gibt.
- * - alles andere (neuer Branch, pull_request, workflow_dispatch, Tag) und jede Unsicherheit oder Ausnahme:
- *   `full=true`. Ein Fehler hier führt nie zu Rot, nur zu mehr Prüfung (Review 2, Minor 2).
+ *   Den Datenweg gibt es dort nicht.
+ * - alles andere (neuer Branch, pull_request, workflow_dispatch auf einem Branch, Tag) und jede Unsicherheit oder
+ *   Ausnahme: `full=true`, `data=false`. Ein Fehler hier führt nie zu Rot, nur zu mehr Prüfung (Review 2, Minor 2).
  *
  * Höchstens zwei API-Abfragen je Lauf (E13): auf `main` Deployments und die Statuses des neuesten, auf Branches
  * die Läufe von `before`. Deshalb zählt auf `main` nur das neueste Deployment: Ist sein letzter Status nicht
  * `success` (Deploy läuft, gescheitert oder abgelöst), gilt `full=true`, statt ältere Deployments abzufragen.
  */
-import { classify } from "./change-class.ts";
+import { classify, isDataPath, isDocPath } from "./change-class.ts";
 import type { Selection } from "./e2e-select.ts";
 
 export interface ScopeEvent {
@@ -41,6 +48,8 @@ export interface ScopeIo {
 
 export interface Scope {
   full: boolean;
+  /** Datenweg (Plan 0067), nur zusammen mit `full` und nur auf `main` */
+  data: boolean;
   /** Grund für das Log des Laufs */
   reason: string;
 }
@@ -52,7 +61,7 @@ const WORKFLOW = "ci.yml";
 const FULL_SHA = /^[0-9a-f]{40}$/;
 const NULL_SHA = /^0{40}$/;
 
-const full = (reason: string): Scope => ({ full: true, reason });
+const full = (reason: string): Scope => ({ full: true, data: false, reason });
 const short = (sha: string) => sha.slice(0, 7);
 
 /** Entscheidet `full`; wirft nie. Jede Ausnahme ergibt `full=true` mit dem Grund. */
@@ -65,20 +74,23 @@ export async function decideScope(event: ScopeEvent, io: ScopeIo): Promise<Scope
 }
 
 async function decide({ event, ref, sha, before }: ScopeEvent, io: ScopeIo): Promise<Scope> {
-  if (event !== "push") return full(`Ereignis ${event || "unbekannt"}`);
+  const onMain = ref === MAIN_REF;
+  if (event !== "push" && !(event === "workflow_dispatch" && onMain)) return full(`Ereignis ${event || "unbekannt"}`);
   if (!FULL_SHA.test(sha)) return full(`SHA des Laufs ungültig: ${sha}`);
   if (!ref.startsWith(BRANCH_PREFIX)) return full(`kein Branch: ${ref}`);
 
-  if (ref === MAIN_REF) {
+  if (onMain) {
     const live = await liveCommit(io);
     if (typeof live !== "string") return live;
-    return docsOnlySince(live, sha, `live ${short(live)}`, io);
+    const scope = scopeSince(live, sha, `live ${short(live)}`, io);
+    return scope.full || event === "push" ? scope : full(`${scope.reason}, von Hand gestartet`);
   }
 
   if (!FULL_SHA.test(before) || NULL_SHA.test(before)) return full("neuer Branch oder kein Vorgänger");
   // Git zuerst: kostet keine API-Abfrage und entscheidet die meisten Läufe.
-  const diff = docsOnlySince(before, sha, `Vorgänger ${short(before)}`, io);
-  if (diff.full) return diff;
+  const diff = scopeSince(before, sha, `Vorgänger ${short(before)}`, io);
+  // Datenweg nur auf main: Ausgeliefert wird nur von dort, auf Branches wählt decideE2e für Daten nur den Smoke-Test
+  if (diff.full) return full(diff.reason);
   const branch = ref.slice(BRANCH_PREFIX.length);
   const green = await greenPushRun(io, before, branch);
   return green ? diff : full(`kein grüner Push-Lauf für ${short(before)} auf ${branch}`);
@@ -112,13 +124,16 @@ async function greenPushRun(io: ScopeIo, before: string, branch: string): Promis
   );
 }
 
-function docsOnlySince(from: string, to: string, label: string, io: ScopeIo): Scope {
+/** Was zwischen zwei Commits dazukam: nur Doku, nur Daten (höchstens mit Doku) oder mindestens eine andere Datei */
+function scopeSince(from: string, to: string, label: string, io: ScopeIo): Scope {
   if (!io.isAncestor(from, to)) return full(`${label} ist kein Vorfahre von ${short(to)}`);
   const paths = io.changedPaths(from, to);
-  const { tier, reason } = classify(paths);
-  return tier === "0"
-    ? { full: false, reason: `nur Doku seit ${label} (${paths.length} Dateien)` }
-    : full(`${reason} geändert seit ${label}`);
+  if (classify(paths).tier === "0")
+    return { full: false, data: false, reason: `nur Doku seit ${label} (${paths.length} Dateien)` };
+  const code = paths.find((p) => !isDocPath(p) && !isDataPath(p));
+  return code === undefined
+    ? { full: true, data: true, reason: `nur Daten seit ${label} (${paths.length} Dateien)` }
+    : full(`${code} geändert seit ${label}`);
 }
 
 /** Eintrag mit der höchsten numerischen `id`, unabhängig von der Sortierung der Antwort. */
@@ -204,10 +219,19 @@ export function decideE2e({ event, ref, sha }: ScopeEvent, io: E2eIo): E2eScope 
   }
 }
 
+/** Umfang der E2E-Suite zum Ergebnis von `decideScope`: Doku-Pfad und Datenweg stehen fest, sonst entscheidet der Diff. */
+export function e2eFor(scope: Scope, event: ScopeEvent, io: E2eIo): E2eScope {
+  if (!scope.full) return fullE2e("Doku-Pfad, kein E2E");
+  if (!scope.data) return decideE2e(event, io);
+  // ci.yml fährt auf main den Smoke-Test und die Messungen ohnehin; `gates` verlangt hier e2e=none (ci-gates.ts)
+  return { e2e: "none", specs: [], devices: false, smoke: true, reason: "Datenweg, keine Fixture-Suite" };
+}
+
 /** Alle Ausgaben für $GITHUB_OUTPUT in einem String, damit sie in einem Schreibvorgang landen (Review 2, m4). */
 export function scopeOutputs(scope: Scope, e2e: E2eScope): string {
   return [
     `full=${scope.full}`,
+    `data=${scope.data}`,
     `e2e=${e2e.e2e}`,
     `specs=${e2e.specs.join(" ")}`,
     `devices=${e2e.devices}`,

@@ -9,7 +9,8 @@
 /** git im Projekt; wirft bei Exit-Code ≠ 0 (wie `execFileSync`) */
 export type Git = (args: string[]) => string;
 
-const NIGHTLY_PATHS = ["data/raw", "data/offers.json", "data/ruhend.json", "data/kosten.csv"] as const;
+/** Was `publish` committen darf; ein Test hält die Datenpfade der CI dagegen (scripts/lib/change-class.ts, Plan 0067) */
+export const NIGHTLY_PATHS = ["data/raw", "data/offers.json", "data/ruhend.json", "data/kosten.csv"] as const;
 
 const inNightlyPaths = (path: string) => NIGHTLY_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 

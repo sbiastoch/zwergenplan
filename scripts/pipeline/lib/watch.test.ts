@@ -2,7 +2,15 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { DiscoverState } from "./discover-state.ts";
 import { type ProviderRaw, type ProviderRawV1, type ProviderRawV2, RawEvent, type UnitState } from "./raw.ts";
-import { WATCH_MARKER, type WatchFinding, watchFindings, watchIssue, watchKey } from "./watch.ts";
+import {
+  type Measurement,
+  measurementOf,
+  WATCH_MARKER,
+  type WatchFinding,
+  watchFindings,
+  watchIssue,
+  watchKey,
+} from "./watch.ts";
 
 const today = "2026-10-27";
 const A = "seite:https://example.org/familientreff/programm";
@@ -43,8 +51,10 @@ const v2 = (units: Record<string, UnitState>, beilagen?: ProviderRawV2["beilagen
   ...(beilagen ? { beilagen } : {}),
 });
 const catalogOf = (raws: Record<string, ProviderRaw>) => Object.keys(raws).map((id) => ({ id, role: "anbieter" }));
+/** Lage ohne Befunde außerhalb des Zustands: Archiv unbekannt (Lauf ohne `--rohseiten`), letzte Messung der CI grün */
+const quiet = { rawPages: undefined, measurement: { state: "gruen" } } as const;
 const find = (raws: Record<string, ProviderRaw>) =>
-  watchFindings({ raws, catalog: catalogOf(raws), discover: [], today, rawPages: undefined });
+  watchFindings({ raws, catalog: catalogOf(raws), discover: [], today, ...quiet });
 
 describe("watchFindings (Plan 0048, E10)", () => {
   it("nichts offen → keine Befunde", () => {
@@ -53,7 +63,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
 
   it("rohseiten nur, wenn das Archiv nicht geschrieben wurde (Plan 0066, E3)", () => {
     const withPages = (rawPages: Parameters<typeof watchFindings>[0]["rawPages"]) =>
-      watchFindings({ raws: {}, catalog: [], discover: [], today, rawPages });
+      watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, rawPages });
     expect(withPages(undefined)).toEqual([]);
     expect(withPages({ pages: 243, bytes: 4_000_000 })).toEqual([]);
     const findings = withPages({ error: "ENOSPC: no space left on device" });
@@ -61,6 +71,42 @@ describe("watchFindings (Plan 0048, E10)", () => {
       { subject: "nachtlauf", kind: "rohseiten", reason: "kein Archiv: ENOSPC: no space left on device" },
     ]);
     expect(watchIssue(findings, today)).toContain("<!-- waechter: nachtlauf:rohseiten -->");
+  });
+
+  describe("letzte Messung der CI (Plan 0067, E5)", () => {
+    const measured = (measurement: Measurement) =>
+      watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, measurement });
+    const marker = (m: Measurement) => watchIssue(measured(m), today).split("\n").at(-1);
+
+    it("grün → kein Befund, rot → messung mit der Nummer des Laufs", () => {
+      expect(measured({ state: "gruen" })).toEqual([]);
+      const findings = measured({ state: "rot", run: "48835567432" });
+      expect(findings).toEqual([
+        { subject: "website", kind: "messung", reason: expect.stringContaining("Lauf 48835567432") },
+      ]);
+      // die Zeile im Issue ist nicht abgeschnitten
+      expect(watchIssue(findings, today)).not.toContain("…");
+    });
+
+    // sonst schlösse der Wächter das Issue mit „Nichts offen“, obwohl niemand nachgesehen hat
+    it("unbekannt ist nicht grün → ungemessen", () => {
+      const findings = measured({ state: "unbekannt" });
+      expect(findings).toEqual([{ subject: "website", kind: "ungemessen", reason: expect.any(String) }]);
+      expect(watchIssue(findings, today)).not.toContain("…");
+    });
+
+    it("jede Nacht derselbe Marker, solange es rot bleibt; aus unbekannt wird mit rot ein neues Paar", () => {
+      expect(marker({ state: "rot", run: "1" })).toBe("<!-- waechter: website:messung -->");
+      expect(marker({ state: "rot", run: "2" })).toBe(marker({ state: "rot", run: "1" }));
+      expect(marker({ state: "unbekannt" })).toBe("<!-- waechter: website:ungemessen -->");
+    });
+
+    it("liest die Option --messung: fehlend, leer und unlesbar heißen unbekannt", () => {
+      expect(measurementOf("gruen")).toEqual({ state: "gruen" });
+      expect(measurementOf("48835567432")).toEqual({ state: "rot", run: "48835567432" });
+      for (const value of [undefined, "", " ", "unbekannt", "success", "GRUEN", "12x", "-3", "1.5"])
+        expect(measurementOf(value), String(value)).toEqual({ state: "unbekannt" });
+    });
   });
 
   it("seite erst ab dem zweiten Kalendertag, auch bei Bot-Schutz", () => {
@@ -228,7 +274,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
       { id: "b", role: "anbieter", skipCrawl: { reason: "ruht", since: "2026-10-01" } },
       { id: "c", role: "aggregator" },
     ];
-    const r = watchFindings({ raws, catalog, discover: [], today, rawPages: undefined });
+    const r = watchFindings({ raws, catalog, discover: [], today, ...quiet });
     expect(r.map((f) => f.subject)).toEqual(["a"]);
   });
 
@@ -255,7 +301,7 @@ describe("Klärfälle im Wächter (Plan 0050, S2b)", () => {
     ...over,
   });
   const withStates = (discover: Pick<DiscoverState, "region" | "klaerfaelle">[]) =>
-    watchFindings({ raws: {}, catalog: [], discover, today, rawPages: undefined });
+    watchFindings({ raws: {}, catalog: [], discover, today, ...quiet });
 
   it("meldet einen Klärfall ab anzahl 2 mit Name, Region, Grund und Fund-URL", () => {
     const r = withStates([
@@ -297,7 +343,7 @@ describe("Klärfälle im Wächter (Plan 0050, S2b)", () => {
       catalog: [{ id: "a", role: "anbieter" }],
       discover: [{ region: "fuerth", klaerfaelle: [k()] }],
       today,
-      rawPages: undefined,
+      ...quiet,
     });
     expect(r.map((f) => `${f.subject}:${f.kind}`)).toEqual(["Familienzentrum Beispiel:klaerfall", "a:seite"]);
   });

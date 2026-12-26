@@ -1,6 +1,7 @@
 /**
  * CI-Job `scope` (Plan 0027, E10; ADR 0021, Teil B): Muss dieser Lauf voll prüfen (`full=true`), oder kamen seit einem
- * voll grün geprüften Stand nur Doku-Dateien dazu (`full=false`, nur `check`, kein E2E, kein Deploy)?
+ * voll grün geprüften Stand nur Doku-Dateien dazu (`full=false`, nur `check`, kein E2E, kein Deploy)? Kamen auf `main`
+ * seit dem Live-Stand nur Daten dazu, gilt der Datenweg (`data=true`, Plan 0067): Deploy ohne die Fixture-Suite.
  * Dazu die E2E-Auswahl (Plan 0029, B5; ADR 0023): auf einem Branch außer `main` nur die Specs, die der Diff erreicht
  * (`e2e=select` mit `specs`, `devices`, `smoke`, oder `e2e=none`), sonst `e2e=full`.
  * Die Entscheidung liegt rein in lib/ci-scope.ts, Git in lib/ci-scope-git.ts, die Auswahl in lib/e2e-select.ts;
@@ -15,15 +16,7 @@
  */
 import { appendFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import {
-  decideE2e,
-  decideScope,
-  type E2eIo,
-  type E2eScope,
-  type Scope,
-  type ScopeIo,
-  scopeOutputs,
-} from "./lib/ci-scope.ts";
+import { decideScope, type E2eIo, e2eFor, type Scope, type ScopeIo, scopeOutputs } from "./lib/ci-scope.ts";
 import { scopeGit } from "./lib/ci-scope-git.ts";
 import { E2E_MAP } from "./lib/e2e-map.ts";
 import { selectSpecs } from "./lib/e2e-select.ts";
@@ -73,10 +66,10 @@ try {
   scope = await decideScope(event, io);
 } catch (error) {
   // decideScope wirft nicht; nur zur Sicherheit, falls sich das je ändert
-  scope = { full: true, reason: `Ausnahme: ${error instanceof Error ? error.message : String(error)}` };
+  scope = { full: true, data: false, reason: `Ausnahme: ${error instanceof Error ? error.message : String(error)}` };
 }
 
-// E2E nach Diff nur bei vollem Lauf: Beim Doku-Pfad laufen E2E und Smoke ohnehin nicht.
+// E2E nach Diff nur bei vollem Lauf mit Code: Doku-Pfad und Datenweg stehen fest.
 const e2eIo: E2eIo = {
   ...git,
   select(changed) {
@@ -85,12 +78,10 @@ const e2eIo: E2eIo = {
     return selectSpecs(changed, readGraph(ROOT, files), E2E_MAP, specFiles);
   },
 };
-const e2e: E2eScope = scope.full
-  ? decideE2e(event, e2eIo)
-  : { e2e: "full", specs: [], devices: true, smoke: true, reason: "Doku-Pfad, kein E2E" };
+const e2e = e2eFor(scope, event, e2eIo);
 
 // Als Hinweis in der Zusammenfassung des Laufs sichtbar (K9)
-console.log(`::notice title=Umfang::full=${scope.full} – ${scope.reason}`);
+console.log(`::notice title=Umfang::full=${scope.full} data=${scope.data} – ${scope.reason}`);
 const specList = e2e.specs.length > 0 ? ` – ${e2e.specs.join(" ")}` : "";
 console.log(
   `::notice title=E2E-Auswahl::e2e=${e2e.e2e} devices=${e2e.devices} smoke=${e2e.smoke} – ${e2e.reason}${specList}`,

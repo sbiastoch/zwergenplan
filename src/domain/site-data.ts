@@ -45,6 +45,7 @@ export interface ProviderDirectoryData {
 export interface SiteMeta {
   offers: number;
   providers: number;
+  activeProviders: number;
   generatedAt: string;
   commit: string;
 }

@@ -1,6 +1,6 @@
 # Plan 0066 – Rohseiten aufheben, Nächte nachspielen
 
-Status: in Umsetzung (Teil A und B fertig, Probelauf und Abnahme offen)
+Status: in Umsetzung (Teil A und B fertig und abgenommen, offen sind Schlüsselübergabe und `main`)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 0. Dieser Plan setzt sie um. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 1: Ganze Seiten dürfen 90 Tage verschlüsselt als Artefakt liegen.
@@ -167,7 +167,9 @@ Jeder Schritt endet mit `pnpm verify`. Schritt 1 bis 3 ändern `scripts/pipeline
 
 ## Abnahme
 
-- **Rohseiten:** Das Archiv des Probelaufs `messen` lässt sich mit dem privaten Schlüssel öffnen. Für jede gelungene Seite hat der Text, den `programmeText` (bei PDF `pdftotext`) aus ihr macht, nach derselben Bereinigung des Leerraums genau die Länge, die `hashes.json` desselben Laufs nennt (`pages[].chars`). Hat der Anbieter eine `fetch/<anbieter>.txt`, steht der Text auch wörtlich darin. Die Datei fehlt, wenn eine seiner Seiten scheiterte. Vertreten sind HTML, JSON, Browser-Seiten und PDF. Größe und Zahl der Seiten kommen in diesen Plan. Der Lauf `trocken` hat das zweite Artefakt und die Zeile im Bericht.
+- **Rohseiten:** Das Archiv des Probelaufs `messen` lässt sich mit dem privaten Schlüssel öffnen. Für jede gelungene Seite hat der Text, den `programmeText` (bei PDF `pdftotext`) aus ihr macht, genau die Länge, die `hashes.json` desselben Laufs nennt (`pages[].chars`, gemessen vor der Bereinigung des Leerraums). Hat der Anbieter eine `fetch/<anbieter>.txt`, steht der Text nach dieser Bereinigung auch wörtlich darin. Die Datei fehlt, wenn eine seiner Seiten scheiterte. Vertreten sind HTML, JSON, Browser-Seiten und PDF. Der Lauf `trocken` hat das zweite Artefakt und die Zeile im Bericht.
+
+  **Erfüllt am 2026-12-26.** Lauf 51964324900 (`messen`, alle Anbieter): 170 Seiten von 65 Anbietern, ausgepackt 38 MB, verschlüsselt 12,1 MB. Von den 17 übrigen bekommen 16 ihre Termine nur aus den Sammelkalendern, bei einem antwortete die einzige Seite nicht. Von 169 gelungenen Seiten (129 HTML, 22 Browser, 10 Kalender, 4 JSON, 4 PDF) stimmen 168 genau. Die eine Abweichung ist ein PDF mit 4 Zeichen Unterschied: Der Runner hat `pdftotext` 26.01, die Prüfmaschine 24.02, und beide lesen einen Schmuckbuchstaben verschieden. Die eine Seite mit HTTP 404 liegt ebenfalls im Archiv, zwei Adressen haben gar nicht geantwortet. Lauf 51965799491 (`trocken`, `only=hebanne-schulz`): Archiv mit 2 Seiten, lesbar, Zeile im Bericht, nichts veröffentlicht.
 - **Nachspielen,** jeweils bis zum 2026-12-26 mit 355 Angeboten in beiden Reihen. Alle Werte sind getroffen (2026-12-26, 57 Nächte in 46 s, kein gescheiterter Build):
 
 | | Historie | Nachspiel |

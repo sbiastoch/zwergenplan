@@ -661,6 +661,7 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
         discover: [],
         today,
         rawPages: undefined,
+        measurement: { state: "gruen" },
       })
         .filter((f) => f.subject === "familientreff-beispiel")
         .map((f) => `${f.kind} ${f.page ?? ""}`);
@@ -1024,6 +1025,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       discover: [],
       today: TODAY,
       rawPages: r.rawPages,
+      measurement: { state: "gruen" },
     }).filter((f) => f.subject === PROVIDER);
     expect(findings.map((f) => f.kind)).toContain("ids");
 
