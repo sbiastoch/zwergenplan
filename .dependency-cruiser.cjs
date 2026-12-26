@@ -318,6 +318,14 @@ module.exports = {
       to: { path: "^scripts/pipeline/io/manual-clock\\.ts$" },
     },
     {
+      name: "pipeline-frozen-night-tests-only",
+      severity: "error",
+      comment:
+        "Eingefrorene Nächte sind nur für Tests (Plan 0066, E7): Der Nachtlauf baut aus data/, nie aus einer Fixture.",
+      from: { path: "^scripts/", pathNot: "\\.test\\.ts$" },
+      to: { path: "^scripts/pipeline/frozen-night\\.ts$" },
+    },
+    {
       name: "playwright-only-in-pipeline-browser",
       severity: "error",
       comment:
@@ -389,7 +397,7 @@ module.exports = {
       name: "push-domain-not-in-start",
       severity: "error",
       comment:
-        "Domäne der Wochen-Nachricht (Plan 0017, E9): news.ts nutzen nur Service Worker und CI. Aus dem übrigen src/ landete sie im Start-Bundle. Such-Abos und stored-origin.ts gibt es seit Plan 0054, Nachtrag A (ADR 0042) nicht mehr. scripts/ bleibt frei; Tests ausgenommen.",
+        "Domäne der Wochen-Nachricht (Plan 0017, E9): news.ts nutzt im Bundle nur der Service Worker, unter scripts/ die CI und das Nachspielen (Plan 0066). Aus dem übrigen src/ landete sie im Start-Bundle. Such-Abos und stored-origin.ts gibt es seit Plan 0054, Nachtrag A (ADR 0042) nicht mehr. scripts/ bleibt frei; Tests ausgenommen.",
       from: {
         path: "^src/",
         pathNot: ["^src/sw/", "^src/ui/app-extras/", "^src/domain/news\\.ts$", "\\.test\\.ts$"],

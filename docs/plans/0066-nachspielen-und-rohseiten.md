@@ -1,6 +1,6 @@
 # Plan 0066 – Rohseiten aufheben, Nächte nachspielen
 
-Status: in Umsetzung (Teil A)
+Status: in Umsetzung (Teil A und B fertig, Probelauf und Abnahme offen)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 0. Dieser Plan setzt sie um. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 1: Ganze Seiten dürfen 90 Tage verschlüsselt als Artefakt liegen.
@@ -98,7 +98,7 @@ nachspielen [--seit <Zeitpunkt>] [--bis <Zeitpunkt>] [--out DIR]
 - **Die Ruhe beginnt mit der der ersten Nacht,** vor dem 2026-11-19 leer, denn bis dahin gab es `data/ruhend.json` nicht. Ganz ohne Eingabe gäbe `buildFromState` keine zurück, und sie fehlte in jeder Nacht. `readResting` (`scripts/pipeline/io/files.ts`) macht es im Nachtlauf genauso.
 - **Freie Tage** kommen aus `loadFreeDays` (Cache, sonst Netz). Sonst gibt es keinen Abruf und kein Modell, und nichts wird nach `data/` geschrieben.
 - **Scheitert ein Build,** steht die Nacht mit Grund in der Ausgabe, und es geht mit dem letzten Stand weiter.
-- **Liest das heutige Schema eine alte Nacht nicht,** bricht der Befehl ab und nennt Commit, Datei und Feld. Wer ein Feld streicht (Stufe 3 von Plan 0065 streicht vielleicht `topics`), ergänzt in `io/history.ts` die Umformung alter Stände oder setzt den Standard von `--seit` hoch. Neue Felder sind ohnehin optional, denn der Nachtlauf liest den Stand der Vornacht.
+- **Liest das heutige Schema eine alte Nacht nicht,** bricht der Befehl ab und nennt Commit, Datei und Feld. Wer ein Feld streicht (Stufe 3 von Plan 0065 streicht vielleicht `topics`), schreibt eine Umformung alter Stände in `scripts/pipeline/lib/`, die `io/history.ts` und `frozen-night.ts` nutzen, oder setzt den Standard von `--seit` hoch. Die Testfälle aus E7 brauchen sie in jedem Fall, denn auch sie enthalten alte Lesungen. Neue Felder sind ohnehin optional, denn der Nachtlauf liest den Stand der Vornacht.
 - **Ausgabe:** eine Tabelle auf der Konsole und `nachspielen.json` mit den Einzelfällen in DIR (Standard `runs/<heute>/nachspielen/`).
 
 Aufteilung nach den Regeln in `docs/architecture.md`: `scripts/pipeline/io/history.ts` liest git (über `withoutGitEnv`) und liefert die Nächte als Generator. `scripts/pipeline/lib/replay.ts` ist rein und enthält Nachspielen, Messgrößen und Tabelle.
@@ -117,14 +117,16 @@ Alle rechnen auf einer Folge von Nächten mit Datum und Angeboten. So gelten fü
 
 **Bekanntes Ende:** Die Historie kennt kein Feld dafür. Bis Stufe 1 gilt ein Ende als unbekannt, wenn zwischen erstem und letztem Termin mehr als 200 Tage liegen, denn der Build schreibt Regeln ohne Ende bis zum Horizont fort. Am Bestand vom 26.12. trennt das genau: 15 Kurse liegen über 200 Tage, und bei keinem nennt die gelesene Regel ein Ende. Die übrigen 180 liegen darunter, und bei allen steht eins (Einzeltermine, Enddatum oder Anzahl). Stufe 1 bringt das Feld, danach hat es Vorrang.
 
-### E7 – Zwei echte Nächte als Testfälle
+### E7 – Zwei echte Nachtpaare als Testfälle
 
-- 2026-11-15: `schwimmschule-ohana-nuernberg` nimmt vier Kurse am Tag nach dem ersten Termin von der Seite.
-- 2026-12-10: `musication-musikgarten` ersetzt acht laufende Kurse durch den Block ab Februar.
+- 2026-11-14 und 2026-11-15: `schwimmschule-ohana-nuernberg` nimmt vier Kurse am Tag nach dem ersten Termin von der Seite.
+- 2026-12-09 und 2026-12-10: `musication-musikgarten` ersetzt acht laufende Kurse durch den Block ab Februar.
 
-Eingefroren wird mit `scripts/pipeline/freeze-id-continuity.ts`, das dafür drei Argumente bekommt: `--commit <sha>`, `--only <anbieter,…>` und `--out <ordner>`. Ohne Argumente tut es dasselbe wie heute. Mit `--only` enthält die Fixture nur diese Anbieter, das sind wenige Kilobyte je Nacht. Ziel ist `scripts/pipeline/fixtures/laufende-kurse/<datum>/`. Alles stammt aus der Git-Historie dieses Repos und ist damit schon öffentlich.
+Eingefroren wird mit `scripts/pipeline/freeze-id-continuity.ts`, das dafür drei Argumente bekommt: `--commit <sha>`, `--only <anbieter,…>` und `--out <ordner>`. Ohne Argumente tut es dasselbe wie heute. Mit `--only` enthält die Fixture nur diese Anbieter, das sind wenige Kilobyte je Nacht. Ziel ist `scripts/pipeline/fixtures/laufende-kurse/<datum>/`, ein Ordner je Nacht. Alles stammt aus der Git-Historie dieses Repos und ist damit schon öffentlich.
 
 Das Einlesen steht heute in `scripts/pipeline/id-continuity.test.ts`. Es wandert nach `scripts/pipeline/frozen-night.ts` und dient beiden Tests.
+
+**Eingefroren sind beide Nächte jedes Paars.** Der Test baut erst die frühere und nimmt ihr Ergebnis als Vorstand der späteren. Mit dem historischen Vorstand fehlten Felder, die erst Stufe 1 an die Angebote schreibt, und ihre Regel könnte im Test nicht greifen (Befund aus dem Review von Plan 0068).
 
 Der neue Test `scripts/pipeline/running-courses.test.ts` hält zunächst fest, was heute passiert: Der Build gelingt ohne Fehler, die neuen Angebote des Anbieters sind da (bei `musication-musikgarten` der Block ab Februar), und die vier und die acht Kurse fehlen. Stufe 1 dreht die letzte Erwartung um. So ist belegt, dass die Regel genau diese Fälle ändert.
 
@@ -140,7 +142,7 @@ Jeder Schritt endet mit `pnpm verify`. Schritt 1 bis 3 ändern `scripts/pipeline
 **Teil B – Nachspielen**
 
 2. `lib/replay.ts` mit Tests an einem erfundenen Beispiel, dann `io/history.ts` mit Test in einem `tempRepo()`, dann der Befehl. Vergleich mit den Zahlen aus Plan 0065.
-3. `frozen-night.ts`, Argumente für das Einfrieren, zwei Fixtures, `running-courses.test.ts`.
+3. `frozen-night.ts`, Argumente für das Einfrieren, vier Fixtures, `running-courses.test.ts`.
 4. `docs/architecture.md`: `replay` in der Zeile `scripts/pipeline/lib/`, `io/history.ts` samt `scripts/lib/git-env.ts` und `frozen-night.ts` in der Zeile darunter. `/arch-review`, Push, CI.
 5. Freigabe des Nutzers, `main`, nächste Nacht prüfen.
 
@@ -166,18 +168,22 @@ Jeder Schritt endet mit `pnpm verify`. Schritt 1 bis 3 ändern `scripts/pipeline
 ## Abnahme
 
 - **Rohseiten:** Das Archiv des Probelaufs `messen` lässt sich mit dem privaten Schlüssel öffnen. Für jede gelungene Seite hat der Text, den `programmeText` (bei PDF `pdftotext`) aus ihr macht, nach derselben Bereinigung des Leerraums genau die Länge, die `hashes.json` desselben Laufs nennt (`pages[].chars`). Hat der Anbieter eine `fetch/<anbieter>.txt`, steht der Text auch wörtlich darin. Die Datei fehlt, wenn eine seiner Seiten scheiterte. Vertreten sind HTML, JSON, Browser-Seiten und PDF. Größe und Zahl der Seiten kommen in diesen Plan. Der Lauf `trocken` hat das zweite Artefakt und die Zeile im Bericht.
-- **Nachspielen,** jeweils bis zum 2026-12-26 mit 355 Angeboten in beiden Reihen:
+- **Nachspielen,** jeweils bis zum 2026-12-26 mit 355 Angeboten in beiden Reihen. Alle Werte sind getroffen (2026-12-26, 57 Nächte in 46 s, kein gescheiterter Build):
 
 | | Historie | Nachspiel |
 |---|---|---|
-| Laufende Kurse bis zum letzten Termin | 58 von 125 | 58 |
+| Laufende Kurse bis zum letzten Termin | 60 von 128 | 60 von 129 |
 | davon ganz verschwunden | 43 | 43 |
 | Neue Titel | 5.751 von 21.713 (26 %) | 5.769 von 21.588 |
 | Verlorene IDs | 158 | 137 |
 | Falsch „neu“ | 70 von 294 (24 %) | 58 von 268 (22 %) |
 | Kurstermine ohne Beleg | 710 in 15 Kursen | 710 in 15 Kursen |
 
-Weicht eine Zahl ab, wird erst die Ursache gesucht und hier notiert. Der Sollwert ändert sich nur mit diesem Grund.
+Weicht eine Zahl ab, wird erst die Ursache gesucht und hier notiert. Der Sollwert ändert sich nur mit diesem Grund. Bisher gab es einen Fall:
+
+- **Laufende Kurse** standen hier und in Plan 0065 mit 58 von 125. Die alte Messung zählte einen Kurs als „unter anderer ID“, sobald ihn das Modell bei gleicher ID als Regeltermin oder ohne Anmeldung las (Arch-Review Teil B). Jetzt zählt er, wenn seine ID verschwindet oder er zu Ende ist. So sind drei Kurse mehr erfasst; die 43 verschwundenen sind dieselben.
+
+Eine Grenze des Nachspiels: Ein vom Richter vergebenes Erbe (`keepIds` in `data/raw`) nennt eine ID aus der echten Kette. Hat das Nachspiel dort eine andere, ignoriert es das Erbe und zählt eine verlorene ID zu viel. In den 57 Nächten gibt es kein solches Erbe.
 
 ## Risiken
 

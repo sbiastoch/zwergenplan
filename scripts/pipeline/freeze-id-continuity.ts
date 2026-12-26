@@ -1,8 +1,10 @@
 /**
- * Fixture der ID-Kontinuität einfrieren (Plan 0049, Nachtrag 2, B7). Aufruf: `node scripts/pipeline/freeze-id-continuity.ts`
+ * Eine Nacht als Testfall einfrieren (Plan 0049, Nachtrag 2, B7; Plan 0066, E7). Aufruf:
+ * `node scripts/pipeline/freeze-id-continuity.ts [--commit <sha>] [--only <anbieter,…>] [--out <ordner>]`
  *
  * Quelle ist der letzte Nachtlauf, also der letzte Commit, der `data/offers.json` änderte (aus git, nicht aus dem
- * Arbeitsbaum, damit Eingabe und Ergebnis zusammenpassen). Nach `scripts/pipeline/fixtures/id-continuity/`:
+ * Arbeitsbaum, damit Eingabe und Ergebnis zusammenpassen), mit `--commit` der letzte bis zu diesem Commit. Nach
+ * `scripts/pipeline/fixtures/id-continuity/` oder `--out`:
  * - `raw.json.gz`: `data/raw/*.json` dieses Commits, je Anbieter-ID;
  * - `providers.yaml.gz`: `data/providers.yaml` dieses Commits;
  * - `offers.json.gz`: `data/offers.json` dieses Commits, das Ergebnis des Laufs;
@@ -13,27 +15,39 @@
  * - `meta.json`: `today` und `generatedAt` des Laufs (`horizon.from`, `generatedAt` aus seinem Ergebnis), der Commit.
  * So baut der Test den Lauf mit demselben Stichtag nach, und ein erneutes Einfrieren ohne neuen Lauf ändert nichts.
  * gzip (Stufe 9, ohne Zeitstempel im Kopf) hält die rund 3,7 MB im Repo bei rund 0,4 MB und die Bytes reproduzierbar.
+ * Mit `--only` stehen überall nur diese Anbieter, das sind wenige Kilobyte; `--out` ist dann Pflicht. Gelesen wird mit
+ * `frozen-night.ts`.
  *
  * Nicht nach jedem Nachtlauf nötig. Neu einfrieren, wenn eine Änderung am Build-Code IDs gewollt kostet (Begründung
- * im Commit) oder wenn sich das Format von `data/raw` ändert und die Fixture nicht mehr einliest.
+ * im Commit) oder wenn sich das Format von `data/raw` ändert und die Fixture nicht mehr einliest. Das zweite hilft nur
+ * mit einer Nacht im neuen Format: Die Lesungen kommen unverändert aus git.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
-import { OffersFile } from "../../src/domain/schema.ts";
+import { parse, stringify } from "yaml";
+import { OffersFile, ProvidersFile } from "../../src/domain/schema.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { ROOT } from "./io/files.ts";
 import { loadFreeDays } from "./io/holidays.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
+import { RestingFile } from "./lib/resting.ts";
 
-const OUT = join(ROOT, "scripts/pipeline/fixtures/id-continuity");
+const { values } = parseArgs({
+  options: { commit: { type: "string" }, only: { type: "string" }, out: { type: "string" } },
+});
+const only = values.only?.split(",");
+// sonst stünden in der Fixture des ID-Gates nur noch diese Anbieter, und `id-continuity.test.ts` bliebe grün
+if (only && values.out === undefined) throw new Error("--only braucht --out");
+const OUT = values.out === undefined ? join(ROOT, "scripts/pipeline/fixtures/id-continuity") : resolve(values.out);
 // offers.json ist größer als der Standardpuffer von execFileSync (1 MB); eigenes `cwd`, also ohne geerbte GIT_*
 // (CLAUDE.md, „git in Tests“): Aus einem Hook gestartet läse es sonst das Repo des Hooks statt ROOT
 const run = (...args: string[]) =>
   execFileSync("git", args, { cwd: ROOT, env: withoutGitEnv(), encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
 
-const commit = run("log", "-1", "--format=%h", "--", "data/offers.json").trim();
+const commit = run("log", "-1", "--format=%h", values.commit ?? "HEAD", "--", "data/offers.json").trim();
 const show = (rev: string, path: string) => run("show", `${rev}:${path}`);
 const offers = show(commit, "data/offers.json");
 const after = OffersFile.parse(JSON.parse(offers));
@@ -45,8 +59,12 @@ const raws: Record<string, unknown> = {};
 for (const f of run("ls-tree", "--name-only", `${commit}:data/raw`)
   .split("\n")
   .filter((n) => n.endsWith(".json"))
-  .sort())
-  raws[f.slice(0, -".json".length)] = JSON.parse(show(commit, `data/raw/${f}`));
+  .sort()) {
+  const id = f.slice(0, -".json".length);
+  if (!only || only.includes(id)) raws[id] = JSON.parse(show(commit, `data/raw/${f}`));
+}
+const unknown = only?.filter((id) => !(id in raws)) ?? [];
+if (unknown.length > 0) throw new Error(`--only: ohne Lesung in ${commit}: ${unknown.join(", ")}`);
 
 /** `data/ruhend.json` eines Commits, sonst die leere Ruhe (Plan 0061, E2) */
 function restingAt(rev: string): string {
@@ -56,6 +74,22 @@ function restingAt(rev: string): string {
     : JSON.stringify({ generatedAt: after.generatedAt, entries: [] });
 }
 
+// Auf die gewählten Anbieter gekürzt; ohne `--only` bleibt der Text aus git, wie er ist
+const shorten = <T extends { providerId: string }>(rows: readonly T[]) =>
+  rows.filter((r) => only?.includes(r.providerId));
+const offersOf = (text: string) => {
+  if (!only) return text;
+  const file = OffersFile.parse(JSON.parse(text));
+  return JSON.stringify({ ...file, offers: shorten(file.offers) });
+};
+const restingOf = (text: string) => {
+  if (!only) return text;
+  const file = RestingFile.parse(JSON.parse(text));
+  return JSON.stringify({ ...file, entries: shorten(file.entries) });
+};
+const catalogOf = (text: string) =>
+  only ? stringify(ProvidersFile.parse(parse(text)).filter((p) => only.includes(p.id))) : text;
+
 const gz = (name: string, text: string) => {
   const bytes = gzipSync(text, { level: 9 });
   writeFileSync(join(OUT, name), bytes);
@@ -64,12 +98,12 @@ const gz = (name: string, text: string) => {
 mkdirSync(OUT, { recursive: true });
 const sizes = {
   "raw.json.gz": gz("raw.json.gz", JSON.stringify(raws)),
-  "providers.yaml.gz": gz("providers.yaml.gz", show(commit, "data/providers.yaml")),
-  "offers.json.gz": gz("offers.json.gz", offers),
-  "offers-before.json.gz": gz("offers-before.json.gz", show(`${commit}^`, "data/offers.json")),
+  "providers.yaml.gz": gz("providers.yaml.gz", catalogOf(show(commit, "data/providers.yaml"))),
+  "offers.json.gz": gz("offers.json.gz", offersOf(offers)),
+  "offers-before.json.gz": gz("offers-before.json.gz", offersOf(show(`${commit}^`, "data/offers.json"))),
   "free-days.json.gz": gz("free-days.json.gz", JSON.stringify(freeDays)),
-  "ruhend.json.gz": gz("ruhend.json.gz", restingAt(`${commit}^`)),
-  "ruhend-after.json.gz": gz("ruhend-after.json.gz", restingAt(commit)),
+  "ruhend.json.gz": gz("ruhend.json.gz", restingOf(restingAt(`${commit}^`))),
+  "ruhend-after.json.gz": gz("ruhend-after.json.gz", restingOf(restingAt(commit))),
 };
 const meta = { today, generatedAt: after.generatedAt, commit };
 // Einrückung wie Biome, das scripts/ prüft

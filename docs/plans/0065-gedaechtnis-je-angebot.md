@@ -277,7 +277,7 @@ Kein Fall wartet unbegrenzt, und keiner braucht einen Menschen, damit der Bestan
 | Messgröße | heute | Ziel |
 |---|---|---|
 | Datenstände, die live gehen | 54 von 82, seit 12.12. 13 von 15 | 95 % |
-| Laufende Kurse, die bis zum letzten Termin bleiben | 58 von 125 | alle mit bekanntem Ende |
+| Laufende Kurse, die bis zum letzten Termin bleiben | 60 von 128 (berichtigt in Plan 0066) | alle mit bekanntem Ende |
 | Angebote mit neuem Titel je Nacht | 26 % | höchstens 2 % |
 | Unveränderte Angebote mit anderen Angaben (11 Seitenwechsel, reine Ergänzungen zählen nicht) | 19 von 113 | höchstens 3 |
 | Verlorene IDs bei weiterlaufendem Angebot | etwa 20 je Woche | höchstens 3 je Woche |

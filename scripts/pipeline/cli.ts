@@ -15,6 +15,13 @@
  *   rohseiten DATEI --schluessel PRIVAT.PEM --out DIR
  *                                               Archiv entschlüsseln und nach DIR auspacken (außerhalb des Repos, muss
  *                                               leer sein): je Seite eine Datei, dazu index.json (Plan 0066, E4).
+ *   nachspielen [--seit Z] [--bis Z] [--out DIR]
+ *                                               Nachtläufe aus der Git-Historie mit dem heutigen Build noch einmal bauen,
+ *                                               jede Nacht auf dem Ergebnis der vorigen, und fünf Messgrößen gegen den
+ *                                               committeten Bestand stellen (Plan 0066, E5). Zeiten in UTC, ein Anfang
+ *                                               genügt (2026-12-01), beide einschließlich. Tabelle auf der Konsole,
+ *                                               Einzelfälle in DIR/nachspielen.json (Standard runs/<heute>/nachspielen/).
+ *                                               Kein Modell, kein Abruf außer den Ferien, nichts nach data/.
  *   --abruf alt|neu                             für jeden Befehl mit Abruf (Plan 0048, E8): neu (Standard seit N1) mit
  *                                               User-Agent zwergenplan und robots.txt, alt (Rückfall) mit Browser-UA.
  *   extract ID [--from DIR]                     Probe der Extraktion eines Anbieters mit dem Modell (Plan 0032, E4):
@@ -173,6 +180,7 @@ import {
 } from "./io/files.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
 import { fetchFeed, readCurrentTimetable, TIMETABLE_FILE, unzipFeed, writeTimetable } from "./io/gtfs.ts";
+import { nightCommits, readNights } from "./io/history.ts";
 import { loadFreeDays } from "./io/holidays.ts";
 import { crawlDelayStats, fetchPage, robotsBlockedKnown, setAbruf } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
@@ -232,6 +240,7 @@ import {
 import { fillPlaceholders } from "./lib/placeholders.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
+import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
   assessRun,
   NightlyReport,
@@ -286,6 +295,8 @@ const { positionals, values } = parseArgs({
     rohseiten: { type: "string" },
     "rohseiten-upload": { type: "string" },
     schluessel: { type: "string" },
+    seit: { type: "string" },
+    bis: { type: "string" },
   },
 });
 const [command, ...args] = positionals;
@@ -438,6 +449,28 @@ function rohseitenCmd(file: string) {
   try {
     const pages = extractRawPages({ file, privateKey: need(values.schluessel, "--schluessel"), out });
     print(`✓ ${pages} Seiten nach ${out}`);
+  } catch (e) {
+    fail((e as Error).message);
+  }
+}
+
+/** Am 2026-10-31 gab es zwei Läufe; die Zahlen in Plan 0065 beginnen mit dem zweiten (Plan 0066, E5) */
+const REPLAY_SINCE = "2026-10-31T10";
+
+/** Vergangene Nächte mit dem heutigen Build nachspielen (Plan 0066, E5) */
+async function nachspielenCmd() {
+  try {
+    const commits = nightCommits({ since: values.seit ?? REPLAY_SINCE, until: values.bis });
+    const [first] = commits;
+    const last = commits.at(-1);
+    if (!first || !last || first === last) fail("weniger als zwei Nachtläufe im Zeitraum");
+    const span = (at: string) => nightlyWindow(berlinIsoDate(at)).freeDaysSpan;
+    const freeDays = await loadFreeDays(span(first.at).from, span(last.at).to);
+    const report = replayReport(replayNights(readNights(commits), freeDays));
+    const file = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "nachspielen.json");
+    writeJson(file, report);
+    print(renderReplay(report));
+    print(`✓ ${file}`);
   } catch (e) {
     fail((e as Error).message);
   }
@@ -1191,6 +1224,9 @@ switch (command) {
     break;
   case "rohseiten":
     rohseitenCmd(need(args[0], "DATEI"));
+    break;
+  case "nachspielen":
+    await nachspielenCmd();
     break;
   case "extract":
     await extractCmd(need(args[0], "Anbieter-ID"));

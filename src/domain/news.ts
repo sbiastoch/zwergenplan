@@ -1,7 +1,7 @@
 /**
  * Die Wochen-Nachricht auf dem Gerät (Plan 0017, E3, E4; Plan 0043, E2, E3): was „neu“ heißt und der zugeschnittene
- * Text nach Anbieter-Abos und Alter. Rein, `now` kommt immer von außen. Nur der Service Worker und die CI nutzen es
- * (`push-domain-not-in-start`).
+ * Text nach Anbieter-Abos und Alter. Rein, `now` kommt immer von außen. Im Bundle nutzt es nur der Service Worker
+ * (`push-domain-not-in-start`), unter `scripts/` die CI und das Nachspielen (Plan 0066).
  */
 import { ageInMonths, sessionFit, startFitsAge } from "./age.ts";
 import { nextSession, startedCourse } from "./agenda.ts";
