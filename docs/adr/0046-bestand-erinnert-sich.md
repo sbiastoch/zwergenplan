@@ -1,6 +1,6 @@
 # ADR 0046 – Der Bestand erinnert sich: laufende Kurse, Wortlaut, Sprünge
 
-Status: **angenommen** (2026-12-26, mit Plan 0068), Nutzerentscheide 4, 5 und 6 zu Plan 0065 vom 2026-12-26.
+Status: **angenommen** (2026-12-26, mit Plan 0068), Nutzerentscheide 4, 5 und 6 zu Plan 0065 vom 2026-12-26. Ergänzt durch ADR 0047 (2026-12-26, Plan 0069): Ein behaltener Kurs mit Nummer des Anbieters verlinkt auf die Liste, denn seine eigene Seite verschwindet mit dem Eintrag (Punkt 2). Auf Seiten mit festem Leser gilt immer der gelesene Wortlaut, weil er dort je Kurstext feststeht (Punkt 5).
 
 - **Ändert** ADR 0022: Ein Angebot kann stehen bleiben, obwohl keine Seite es mehr nennt, und Titel, Kategorie, Themen, Alter und Preis sind kein reines Ergebnis der letzten Lesung mehr.
 - **Ändert** ADR 0031 (Punkt 3), ADR 0041 (Punkte 4 und 7) und ADR 0044 (Punkt 3): Die ID eines begonnenen Kurses mit bekanntem Ende bleibt bis zum letzten Termin.

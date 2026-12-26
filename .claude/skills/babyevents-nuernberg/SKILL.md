@@ -11,7 +11,7 @@ Die Daten aktualisieren sich selbst (Plan 0032, ADR 0026):
 - **Entdecken** (`.github/workflows/discover.yml`, seit Plan 0050, S1 nur per `workflow_dispatch`; Monatslauf ab S6): sucht neue Anbieter je Region und nimmt einen auf, wenn er mindestens ein Angebot für 0–3 Jahre liefert. Es schreibt `data/providers.yaml` (nur neue Einträge), `data/raw/<id>.json` und `data/discover/<region>.json`. Im Modus `trocken` (Standard der Eingabe `modus`) steht das Ergebnis nur im Bericht.
 - **Pflege bekannter Anbieter** (derselbe Workflow mit `lauf=pflege`, mittwochs 05:10 UTC für Nürnberg und Fürth; Plan 0049): sucht auf den Websites der Katalog-Anbieter Terminseiten, die der Katalog nicht kennt, und prüft, ob eine Seite ein Angebot liefert, das der Anbieter noch nicht hat. Sie schlägt nur vor (ADR 0046, Punkt 8): Die Seiten stehen im Bericht unter „Würde anhängen“, und du nimmst sie von Hand in den Katalog auf (Abschnitt 3). Die Repo-Variable `PFLEGE_MODUS` bleibt leer oder `trocken`.
 
-Dieser Skill ist der **Wartungsleitfaden** dafür. Er ruft dieselben Befehle wie die Workflows; Übersicht im Kopf von `scripts/pipeline/cli.ts` und `scripts/pipeline/eval.ts`. `data/offers.json`, `data/ruhend.json`, `data/raw/` und `data/discover/` werden nie von Hand bearbeitet, mit einer Ausnahme: `abgelehnt` in `data/discover/<region>.json`. Der Datenvertrag ist `src/domain/schema.ts` (Katalog exportiert nach `schema/providers.schema.json`).
+Dieser Skill ist der **Wartungsleitfaden** dafür. Er ruft dieselben Befehle wie die Workflows; Übersicht im Kopf von `scripts/pipeline/cli.ts` und `scripts/pipeline/eval.ts`. `data/offers.json`, `data/ruhend.json`, `data/raw/` und `data/discover/` werden nie von Hand bearbeitet, mit zwei Ausnahmen: `abgelehnt` in `data/discover/<region>.json` und Antworten zu Kurstexten mit `pnpm pipeline antwort` (Abschnitt „Wächter: Kurs offen“). Der Datenvertrag ist `src/domain/schema.ts` (Katalog exportiert nach `schema/providers.schema.json`).
 
 Läufe mit Modell kosten Geld bzw. Abo-Kontingent. Lokal nutzen sie den Login des Entwicklers (`io/llm.ts`). Vor einem Lauf ohne `--only` oder `--terms` kurz sagen, was er etwa kostet (Nachtlauf voll ≈ $0,60, Entdecken voll ≈ $0,80–1,00).
 
@@ -28,7 +28,7 @@ pnpm pipeline status runs/<datum>        # Bericht aus einem heruntergeladenen o
 
 Entdecken und Pflege genauso mit `--workflow discover.yml`. Nach einem Lauf im Modus `live` mit neuen Anbietern gibt es genau ein Issue „Neue Anbieter <datum>“ mit Commit-Links und Fund-URLs (`gh issue list --search "Neue Anbieter"`). Die Pflege schlägt nur vor und legt kein Issue an, bis Stufe 5 von Plan 0065 die Vorschläge dort zeigt (ADR 0046, Punkt 8).
 
-**Wächter-Issue** (Plan 0048, E10; `gh issue list --label waechter --state all`): Der Nachtlauf im Modus `live` hält genau ein Issue mit allen offenen Befunden aktuell und schließt es, wenn nichts offen ist. Ein neuer Befund kommt zusätzlich als Kommentar. Arten: `seite` (Seite oder Beilage scheitert die zweite Nacht), `anbieter` (alle Seiten), `entfernt` (14 Tage 404/410, Angebote weg), `gesperrt` (robots.txt), `einbruch` (zurückgehalten), `leer` (keine künftigen Angebote mehr, 14 Tage lang gemeldet), `umstellung` (Rohdatei noch V1), `ids` (eine Einheit vom ID-Gate gehalten, mit den IDs; Abschnitt „Wächter: IDs gehalten“), `klaerfall` (Klärfall des Entdeckens aus `data/discover/<region>.json` ab dem zweiten Lauf, mit Name, Region, Grund und Fund-URL; Plan 0050, S2b), `rohseiten` (das Archiv der abgerufenen Seiten wurde nicht geschrieben oder nicht hochgeladen; die Daten der Nacht sind davon nicht betroffen, Plan 0066), `messung` (der Job „Messungen“ des neuesten CI-Laufs auf `main` war nicht grün; die Zeile nennt den Lauf, ADR 0045), `ungemessen` (das Ergebnis dieser Messung ließ sich nicht feststellen), `sprung` (ein Anbieter hat plötzlich mindestens doppelt so viele künftige Termine und mindestens 50 mehr; ADR 0046). Jede Zeile wird wie die Punkte unten eingeordnet; im Trockenlauf steht derselbe Text unter „Wächter“ in `status.md`.
+**Wächter-Issue** (Plan 0048, E10; `gh issue list --label waechter --state all`): Der Nachtlauf im Modus `live` hält genau ein Issue mit allen offenen Befunden aktuell und schließt es, wenn nichts offen ist. Ein neuer Befund kommt zusätzlich als Kommentar. Arten: `seite` (Seite oder Beilage scheitert die zweite Nacht), `anbieter` (alle Seiten), `entfernt` (14 Tage 404/410, Angebote weg), `gesperrt` (robots.txt), `einbruch` (zurückgehalten), `leer` (keine künftigen Angebote mehr, 14 Tage lang gemeldet), `umstellung` (Rohdatei noch V1), `ids` (eine Einheit vom ID-Gate gehalten, mit den IDs; Abschnitt „Wächter: IDs gehalten“), `kurs` (ein Kurs aus einem festen Leser mit Widerspruch oder mit einer Antwort zum Nachsehen; Abschnitt „Wächter: Kurs offen“), `klaerfall` (Klärfall des Entdeckens aus `data/discover/<region>.json` ab dem zweiten Lauf, mit Name, Region, Grund und Fund-URL; Plan 0050, S2b), `rohseiten` (das Archiv der abgerufenen Seiten wurde nicht geschrieben oder nicht hochgeladen; die Daten der Nacht sind davon nicht betroffen, Plan 0066), `messung` (der Job „Messungen“ des neuesten CI-Laufs auf `main` war nicht grün; die Zeile nennt den Lauf, ADR 0045), `ungemessen` (das Ergebnis dieser Messung ließ sich nicht feststellen), `sprung` (ein Anbieter hat plötzlich mindestens doppelt so viele künftige Termine und mindestens 50 mehr; ADR 0046). Jede Zeile wird wie die Punkte unten eingeordnet; im Trockenlauf steht derselbe Text unter „Wächter“ in `status.md`.
 
 Worauf achten:
 - **Ampel rot**: Gates, Push, Build, Abbruch (`auth`, `limit`), Bremse, Zeitbudget, mehr als 20 % der Anbieter mit Fehler oder Live-Stand ab 20 Std. hinter `main` (Plan 0032, „Stufe 3 – Umsetzung“). Ein Abbruch oder eine Bremse lässt nur Anbieter offen; die nächste Nacht holt sie nach.
@@ -60,6 +60,39 @@ Befund `ids` (ADR 0041, Punkt 6): Eine neue Fassung der Pipeline (Prompt, Schema
      ```
 
      Der Eintrag wirkt auf jedes `held` des Anbieters, das spätestens an `datum` entstand, also auf **alle** gehaltenen Seiten des Anbieters, nicht nur auf die geprüfte: Vor dem Eintrag jede gehaltene Seite des Anbieters im Wächter-Issue ansehen. Kommt später ein neuer Verlust dazu, beginnt das Halten neu, und es braucht einen neuen Eintrag. Der nächste Nachtlauf übernimmt dann `held.events` ohne Richter; die Verluste stehen mit dem Grund im Bericht und im Commit-Text. Ein späterer neuer Verlust braucht einen neuen Eintrag. `pnpm data:validate` prüft Format und Katalog-ID. Erledigte Einträge dürfen stehen bleiben.
+
+### Wächter: Kurs offen
+
+Befund `kurs` (ADR 0047): Seiten mit `reader` im Katalog (heute die Kurslisten der Familien-Bildungsstätte) liest Code. Das Modell beantwortet je Kurstext nur, was in keiner Spalte steht: mit Kind, unter 3, Name, Kurztext, Kategorie. Die Zeile nennt Nummer, Name und Grund. Bis zur Klärung bleibt ein bekannter Kurs, wie er war, und ein neuer erscheint nicht.
+
+| Grund | was zu tun ist |
+|---|---|
+| „Antwort zum neuen Kurstext: …“ | Der Text hat sich geändert, und das Modell meint jetzt, der Kurs sei nicht mehr mit Kind oder nicht für unter 3. Auf der Seite nachsehen, dann bestätigen (der Kurs geht) oder berichtigen (er bleibt). |
+| „Antwort ‚ohne Kind‘, aber der Name nennt ein Alter“ | Ein neuer Kurs, wahrscheinlich falsch beurteilt. Nachsehen, dann bestätigen oder berichtigen. |
+| „Der Ort steht nicht im Katalog: …“ | Den Ort im Katalog ergänzen (Abschnitt 3). |
+| „Zum Kurstext fehlt noch die Antwort des Modells“ | Nichts. Die nächste Nacht fragt noch einmal; bleibt der Befund, im Bericht nach dem Fehler des Aufrufs sehen. |
+| „Unter EKBE 0801 steht schon ein Treff mit anderem Namen oder Ort …“ | Nichts. Er erscheint, sobald der andere vorbei ist. |
+| „8 Termine angekündigt, 7 lesbar“, falscher Wochentag, Gebühr, Ampel, Link auf eine andere Website | Ein Fehler auf der Seite. Er endet, sobald ihn der Anbieter berichtigt. Trifft er viele Kurse, hat sich der Aufbau der Seite geändert: `scripts/pipeline/lib/fbs-reader.ts` anpassen und die Version in `readers.ts` erhöhen. |
+
+Antworten ansehen und prüfen (der Buchstabe des Halbjahrs darf fehlen, wenn die Nummer eindeutig bleibt):
+
+```
+pnpm pipeline antwort fbs-nuernberg 'EKBE 0801 c'                            # zeigt die Antwort
+pnpm pipeline antwort fbs-nuernberg 'EKBE 0801 c' '{}'                       # bestätigt sie
+pnpm pipeline antwort fbs-nuernberg 'EKBE 0801 c' '{"category":"bewegung"}'  # berichtigt einzelne Felder
+```
+
+Aus „ohne Kind“ wird „mit Kind“ nur mit allen Angaben, denn zu einem `nein` gibt es noch keinen Namen und keine Kategorie:
+
+```
+pnpm pipeline antwort fbs-nuernberg 'EKBE 0801 c' '{"withChild":"ja","under3":"ja","title":"Kinderturnen","summary":"Eltern und Kinder turnen.","category":"bewegung","topics":["eltern-kind-turnen"]}'
+```
+
+`title` besteht aus Wörtern des Kursnamens, ohne Alter und Uhrzeit; beides ergänzt der Code. `summary` sind eigene Worte.
+
+Eine geprüfte Antwort gilt für ihren Text immer, auch wenn sich Prompt oder Modell ändern. Der Befehl schreibt `texts` in `data/raw/fbs-nuernberg.json`: vorher `git pull`, danach `pnpm data:validate`, Commit und Push wie in `CLAUDE.md`. Die nächste Nacht rechnet damit. Häuft sich ein Fehler, den Prompt ändern (`scripts/pipeline/prompt/describe.md`, Abschnitt 5).
+
+**Der Leser scheitert** (Befund `seite` mit „Kursliste: …“ oder „Widerspruch in 12 von 68 Kursen …“): Die Website hat ihren Aufbau geändert. Der alte Stand bleibt, freie Plätze und neue Kurse fehlen. Bis der Leser angepasst ist, hilft es, `reader` an der Seite im Katalog zu löschen: Dann liest sie wieder das Modell, und das ID-Gate prüft den Wechsel.
 
 ## 2. Falsch aufgenommenen Anbieter zurücknehmen
 
@@ -155,7 +188,7 @@ gh workflow run discover.yml -f eval=true [-f model=sonnet -f effort=high]    # 
 3. Entscheidet der Nutzer für den Wechsel, setzt ein Commit `LLM_MODEL_EXTRACT`, `LLM_EFFORT_EXTRACT` (und bei Bedarf `LLM_MODEL_FALLBACK`) in der `env` des Workflows; Nachtlauf und Entdecken dürfen verschieden sein (heute Haiku high und Opus high, Plan 0048, Nachtrag 4; `scripts/lib/nightly-workflow.test.ts` hält die Werte fest). Ohne Wert gilt Haiku mit Sonnet als Fallback und der Effort der CLI. Vor dem Wechsel ein Trockenlauf auf dem Branch (`modus=trocken`, großzügige Grenzen) mit Vergleich von `offers.json` gegen `main` (Angebote je Anbieter, gehaltene IDs). Modell und Effort sind Teil des Cache-Schlüssels: Die erste Nacht danach extrahiert alles neu (N3), übernommen wird aber erst nach dem ID-Gate (ADR 0041). Dafür einmal `gh workflow run nightly.yml -f modus=live` mit höheren Grenzen (`max_calls`, `max_tokens`, `budget_min`, `timeout`; Werte im Plan des Wechsels) statt der normalen Bremse. `max_tokens` zählt Opus-gleichwertige Tokens (Haiku 0,2, Sonnet 0,6 je Token; Plan 0048, Nachtrag 5).
 4. Suche und Bewerten beim Entdecken wählen `LLM_MODEL_DISCOVER` (Standard Haiku) und `LLM_EFFORT_DISCOVER` (leer: Effort der CLI), unabhängig davon; heute Opus high in `discover.yml`.
 
-Ein neuer Prompt oder ein neues Antwortschema braucht ebenfalls eine Zeile in `evals/results.md`; sonst warnt `pnpm data:validate` in der CI. Ändert der Prompt die Antwort für alle Anbieter (etwa ein neues Feld), gilt wie beim Modellwechsel: einmal mit `max_tokens=5000000`.
+Ein neuer Prompt oder ein neues Antwortschema braucht ebenfalls eine Zeile in `evals/results.md`; sonst warnt `pnpm data:validate` in der CI. Das gilt für die Extraktion. Für die Frage zu Kurstexten (`scripts/pipeline/prompt/describe.md`, Modell `LLM_MODEL_DESCRIBE`) gibt es kein Eval: Ihr Soll sind die von Hand geprüften Antworten in `data/raw/fbs-nuernberg.json` (`"question": "hand"`), zu denen auch nach einem Wechsel nicht neu gefragt wird. Ändert der Prompt die Antwort für alle Anbieter (etwa ein neues Feld), gilt wie beim Modellwechsel: einmal mit `max_tokens=5000000`.
 
 Modell, Prompt und Schema prüft die Fixture der ID-Kontinuität nicht, denn sie friert die Ausgabe der Extraktion ein. Sie hält nur den Build-Code (`id-continuity.test.ts`, Plan 0049, Nachtrag 2, B7). Wird der Test nach einer Änderung am Build rot und ist der ID-Verlust gewollt, `node scripts/pipeline/freeze-id-continuity.ts` ausführen (friert den letzten Nachtlauf neu ein) und den Verlust im Commit begründen. Neu einfrieren ist auch nötig, wenn das Format von `data/raw` wechselt.
 

@@ -1,6 +1,6 @@
 # Plan 0065 – Datenpipeline: ein Gedächtnis je Angebot statt Neulesen je Seite
 
-Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068)
+Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068; Stufe 2: Plan 0069 und danach Plan 0070)
 Datum: 2026-12-26
 
 Dieses Dokument ist eine Analyse mit Architekturvorschlag. Es ändert keinen Code. Jede Stufe aus „Weg dorthin“ bekommt vor der Umsetzung einen eigenen Plan.
@@ -446,7 +446,7 @@ Abnahme nach vier Wochen: mindestens 95 % der Datenstände live, kein begonnener
 
 ### Stufe 2 – Die größten Quellen zuerst
 
-1. **Fester Leser für die Familien-Bildungsstätte.** Code liest Kursnummer, Termine, Ort, Preis und Belegung. Das Modell schreibt Titel, Kurztext und Kategorie, einmal je Kurs.
+1. **Fester Leser für die Familien-Bildungsstätte.** Code liest Kursnummer, Termine, Ort, Preis und Belegung. Das Modell schreibt Titel, Kurztext und Kategorie, einmal je Kurs. **Ausgearbeitet in Plan 0069.** Er weicht in zwölf Punkten ab, die Tabelle dort nennt sie mit Grund.
    - Die Kursnummer wird der erste Schlüssel. Damit kommen das vierte Feld und die Regeln aus „Wann ist es dasselbe Angebot?“.
    - Der Leser ersetzt acht der zwölf Terminseiten, die vier Kurslisten und die vier Suchseiten. Die vier eigenen Seiten der offenen Treffs nennen nur eine Wochenregel und bleiben beim Modell.
    - Steht ein Treff auch in der Kursliste (gleicher Ort, Wochentag und Beginn, ähnlicher Titel), wird daraus ein Angebot: bis zum letzten Listentermin mit den Terminen der Liste, danach mit der Wochenregel. Bei `Krabbelkäfer` und `FamilienOase` stimmen beide heute in allen 12 Terminen überein. Aus der doppelten `MilchZeit` wird eine mit fünf Terminen und dem Hinweis.

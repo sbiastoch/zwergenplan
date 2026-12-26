@@ -1,6 +1,6 @@
 # ADR 0030 – Eine Kategorie je Angebot, gewählt von der Extraktion und gespeichert
 
-Status: angenommen (2026-10-12), mit Plan 0037, Stufe A (Schritt A5): Ab dann wird `category` gespeichert. **Geändert durch ADR 0042**: Such-Abos (Punkt 2) entfallen. **Geändert durch ADR 0043**: sieben statt zwölf Kategorien (Punkt 1), gefaltet im Datenvertrag. **Löst teilweise ab:** ADR 0003, Punkt „Themen und Kategorien“ (Kategorien nur abgeleitet), und die Invariante „Abgeleitete Werte wie Kategorien werden berechnet, nie gespeichert“ (`docs/architecture.md`, zitiert in ADR 0012). **Ersetzt** Plan 0014, E1–E3 (Etikett folgt dem Filter). **Ergänzt** ADR 0024, Punkt 3 (Kategorien eines Anbieters aus den Hauptkategorien seiner kommenden Angebote).
+Status: angenommen (2026-10-12), mit Plan 0037, Stufe A (Schritt A5): Ab dann wird `category` gespeichert. **Geändert durch ADR 0042**: Such-Abos (Punkt 2) entfallen. **Geändert durch ADR 0043**: sieben statt zwölf Kategorien (Punkt 1), gefaltet im Datenvertrag. **Geändert durch ADR 0047** (2026-12-26, Plan 0069): Für Seiten mit festem Leser steht die Regel in `scripts/pipeline/prompt/describe.md`, und eine falsche Antwort wird dort einzeln berichtigt. **Löst teilweise ab:** ADR 0003, Punkt „Themen und Kategorien“ (Kategorien nur abgeleitet), und die Invariante „Abgeleitete Werte wie Kategorien werden berechnet, nie gespeichert“ (`docs/architecture.md`, zitiert in ADR 0012). **Ersetzt** Plan 0014, E1–E3 (Etikett folgt dem Filter). **Ergänzt** ADR 0024, Punkt 3 (Kategorien eines Anbieters aus den Hauptkategorien seiner kommenden Angebote).
 
 ## Kontext
 
@@ -28,6 +28,6 @@ Status: angenommen (2026-10-12), mit Plan 0037, Stufe A (Schritt A5): Ab dann wi
 
 - Ein Wechsel von Prompt und Antwortschema extrahiert einmal alle Anbieter neu (Plan 0032, E4, N3): etwa $0,65 API-Gegenwert, mit einmal höherer Token-Bremse in einer Nacht.
 - Nebenfilter werden kleiner: Ein Angebot erscheint nur noch unter seiner Hauptkategorie. Bestehende Such-Abos und Links mit `kat=` bleiben gültig, ihre Treffer ändern sich ohne Hinweis.
-- Eine falsche Hauptkategorie wird über Prompt und Eval korrigiert, nie in den Daten. Die Evals bewerten `category` exakt.
+- Eine falsche Hauptkategorie wird über Prompt und Eval korrigiert, nie in den Daten. Ausnahme seit ADR 0047 sind Antworten zu Kurstexten (`pnpm pipeline antwort`), denn sie stehen bis zu einem Jahr. Die Evals bewerten `category` exakt.
 - `site.json` wächst um rund 25 Bytes je Angebot.
 - `TOPIC_CATEGORIES` dient nach Stufe C nur noch der Themenregel und der Warnung.

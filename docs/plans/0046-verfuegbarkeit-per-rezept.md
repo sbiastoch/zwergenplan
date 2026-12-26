@@ -7,6 +7,8 @@ Datum: 2026-10-25
 
 **Neuschnitt (2026-10-26):** ADR 0033 (`docs/adr/0033-crawling-architektur.md`) ordnet die Crawling-Architektur neu. Die Programmseite wird die Einheit der Extraktion (Plan 0048, `docs/plans/0048-nachtlauf-seite-als-einheit.md`); damit hätte ein Rezept seine Einheit, und `live`/`recipes` gehörten an die Einheit statt an den Anbieter. Die Reservierung ADR 0034 entfällt. Wird dieser Plan wieder aufgenommen, muss er auf Plan 0048 aufsetzen und neu reviewt werden. Die Bezüge auf Plan 0045 und Plan 0047 zeigen auf deren Archiv-Fassungen.
 
+**Familien-Bildungsstätte erledigt (2026-12-26, Plan 0069, ADR 0047):** Ihre Kurslisten liest ein fester Leser im Code, samt Ampel und jede Nacht. Das Systemrezept `fbs` dieses Plans entfällt. Für Kufer, Hebamio, Kursorganizer und JSON-LD ist derselbe Weg näher als ein Rezept: Kursnummer und freie Plätze kommen mit dem Zwischenformat aus `scripts/pipeline/lib/source-course.ts`.
+
 Bezug:
 - Plan 0045 (`docs/plans/archiv/0045-entdecken-vollstaendig.md`, ersetzt durch Plan 0050), E1: vier Arten von Läufen; dieser Plan baut Stufe D (Verfügbarkeit) und bereitet Stufe C (Kurse seltener) vor.
 - ADR 0026, Punkt 1 (Nachtlauf täglich), Punkt 2 (ein Extraktionsweg; Modellaufruf nur bei geändertem Hash; Rohdaten nur über `refreshProvider`), Punkt 4 (Zustand und Einbruchschutz), Punkt 5 (Rechte), Nachtrag zu `follow`; ADR 0022 und ADR 0031 (stabile IDs); ADR 0025 (Katalog).

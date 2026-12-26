@@ -1,6 +1,6 @@
 # ADR 0043 – Sieben Kategorien, gefaltet im Datenvertrag
 
-Status: **angenommen** (2026-10-31, mit Plan 0037, Nachtrag A), Nutzerentscheid vom 2026-10-31.
+Status: **angenommen** (2026-10-31, mit Plan 0037, Nachtrag A), Nutzerentscheid vom 2026-10-31. Ergänzt durch ADR 0047 (2026-12-26, Plan 0069): Die Frage zu Kurstexten (`scripts/pipeline/prompt/describe.md`) wählt gleich aus den sieben Kategorien. Die zwölf gelten nur noch für die Extraktion.
 
 - **Ändert** ADR 0030, Punkt 1: `category` hat einen von **sieben** Werten, nicht zwölf. Das Modell wählt in der Extraktion weiter aus zwölf, der Datenvertrag faltet.
 - **Ändert** ADR 0003, Punkt „Themen und Kategorien“: `TOPIC_CATEGORIES` zeigt auf die sieben.
