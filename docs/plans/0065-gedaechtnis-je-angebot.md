@@ -265,7 +265,7 @@ Kein Fall wartet unbegrenzt, und keiner braucht einen Menschen, damit der Bestan
 ### Auslieferung
 
 - **Eigener Weg für Daten:** Kamen seit dem Live-Stand nur Daten und Doku dazu, laufen der ganze Job `check` samt Vergleich mit dem Live-Stand, Build und Smoke-Test mit echten Daten, dann der Deploy. Die Fixture-Suite entfällt, weil derselbe Code sie schon bestanden hat.
-  - Daten sind `data/offers.json`, `data/ruhend.json`, `data/raw/`, `data/discover/`, `data/kosten.csv`, `data/providers.yaml` und `data/id-hinnehmen.yaml`. Der Fahrplan (`data/oepnv/`) zählt nicht dazu.
+  - Daten sind `data/offers.json`, `data/ruhend.json`, `data/raw/`, `data/discover/`, `data/kosten.csv`, `data/providers.yaml` und `data/id-hinnehmen.yaml`, ab Stufe 3 auch die Korrekturdatei. Der Fahrplan (`data/oepnv/`) zählt nicht dazu.
   - Ein `workflow_dispatch` ohne jeden Unterschied zum Live-Stand fährt wie heute die volle Suite. So bleibt er der Weg, denselben Stand noch einmal auszuliefern (ADR 0021, Nr. 8).
 - Auf Branches wählt die CI für reine Datenänderungen heute schon nur den Smoke-Test. Auf `main` erzwingen fünf Stellen die volle Suite: der Start per `workflow_dispatch` und der Zweig für `main` in `scripts/lib/ci-scope.ts`, die Regel in `scripts/lib/ci-gates.ts` und in `.github/workflows/ci.yml` die Bedingungen des E2E-Jobs und des Deploys.
 - **Layoutsprünge, Ladezeit und Dateigröße** werden mit echten Daten weiter gemessen, aber in einem eigenen Job. Heute laufen sie im selben Job wie die Funktionstests und sperren mit ihnen den Deploy. Bei reinen Datenständen hält ein Fehler dort die Daten nicht auf. Der nächste Nachtlauf liest das Ergebnis (Recht `actions: read`) und nimmt es in das Wächter-Issue auf, so bleibt es bei einem Issue (ADR 0033, Punkt 5). Dass der Build lädt und sich bedienen lässt, bleibt eine Sperre.
@@ -459,7 +459,7 @@ Abnahme nach vier Wochen: mindestens 95 % der Datenstände live, kein begonnener
 2. **Kurse ohne Ende,** heute 15 bei sechs Anbietern:
    - Verlinkt die Seite eine Detailseite, ruft die Pipeline sie je Kurs einmal ab, bei der Einführung einmal für alle. Das Muster der Links steht im Katalog (neues Feld in `src/domain/schema.ts`). Erlaubt sind dieselbe Website und das bekannte Buchungssystem, nach robots.txt. Scheitert der Abruf, bleibt der alte Stand, und die nächste Nacht versucht es erneut.
    - Was danach unbelegt ist, entfällt. Die App zeigt „weitere Termine beim Anbieter“. Dafür kommt das Feld „Termine unvollständig“ dazu.
-   - Eine Funktion in `src/domain` entscheidet damit für alle Stellen, dass weder eine Zahl noch ein Ende erscheint: Kachel, Detail, Vorschauseite, der Knopf „Alle 3 Kurstermine“, die Kalendertitel „(1/3)“ und der Schnellfilter „Endet bald“. Der Hinweis ist im Detail ein Link zur Anbieterseite. Geprüft wird mit `/browser-review` (320 px, 200 % Text, dunkel) und den E2E-Specs `app`, `detail`, `merkliste-liste` und `teilen`.
+   - Eine Funktion in `src/domain` entscheidet damit für alle Stellen, dass weder eine Zahl noch ein Ende erscheint: Kachel, Detail, Vorschauseite, der Knopf „Alle 3 Kurstermine“, die Kalendertitel „(1/3)“ und der Schnellfilter „Endet bald“. Der Hinweis ist im Detail ein Link zur Anbieterseite. Geprüft wird mit Unit-Tests (die Funktion, die Kalenderdatei, der Schnellfilter), mit `/browser-review` (320 px, 200 % Text, dunkel) und den E2E-Specs `app`, `detail`, `merkliste-liste` und `teilen`.
    - Bis Stufe 3 erkennt der Build solche Kurse am Feld `format`. Einzelne, die das Modell als offene Gruppe einstuft, rutschen noch durch.
 
 Tests: der Leser an einem gekürzten Schnappschuss in `tests/fixtures/pipeline/`; die Tabelle „Wann ist es dasselbe Angebot?“ Zeile für Zeile; der Detailabruf mit erlaubter und mit fremder Adresse; `MilchZeit` als Fall für Liste gegen Regel.
@@ -510,13 +510,13 @@ Was von einem ADR abweicht, bekommt in seiner Stufe ein neues oder einen Nachtra
 - **Stufe 1:**
   - Datenweg und Messungen, die nur melden: ADR 0002, 0004, 0021 (Nr. 10) und 0023
   - laufende Kurse: ADR 0033, 0041 und 0044
-  - Wortlaut und Felder am Angebot: ADR 0022, dazu die Invariante „Ein Datenvertrag“ in `docs/architecture.md`, denn „Ende bekannt“ ist abgeleitet und wird trotzdem gespeichert
+  - Wortlaut und Felder am Angebot: ADR 0022, dazu die Invariante „Ein Datenvertrag“ in `docs/architecture.md`, denn „Ende bekannt“ ist abgeleitet und wird trotzdem gespeichert, und ein Alter bleibt stehen, auch wenn die Quelle es nicht mehr nennt
   - Seitenfinder schlägt nur vor: ADR 0033, Punkt 4, und ein Nachtrag in Plan 0049
 - **Stufe 2:** Schlüssel, fester Leser, Detailseite, nur belegte Kurstermine, Vorrang zwischen Seiten: ADR 0022, 0026, 0031, 0033, 0041 und 0044 (Punkt 6)
 - **Stufe 3:** Angebot als Einheit des Bestands, „unbekannt“, Korrekturdatei, erneutes Fragen bei gleicher Seite: ADR 0026 (Punkt 2), 0033 und 0041
 - **Stufe 5:** leere Seiten monatlich neu lesen: ADR 0026, Punkt 2
 
-Jede Stufe zieht `docs/architecture.md` nach, Stufe 1 und 3 auch `CLAUDE.md` (Weg zum Deploy, Liste der von Hand gepflegten Dateien).
+Jede Stufe zieht `docs/architecture.md` nach, Stufe 1 und 3 auch `CLAUDE.md` (Weg zum Deploy, Liste der von Hand gepflegten Dateien), Stufe 3 dazu den Skill `babyevents-nuernberg`.
 
 ## Risiken
 
