@@ -564,11 +564,14 @@
     - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html
       kind: html
       use: termine
+    - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html
+      kind: html
+      use: termine
   availability:
     shown: nein
     how: Keine Platzanzeige; Anmeldung nur per Telefon (0911/5301-280) oder E-Mail, Anmeldeschluss 14 Tage vor Kursbeginn
     system: keins (Typo3-Seiten des BRK, statischer Text)
-  verified: 2026-10-04
+  verified: 2026-12-26
   notes:
     - Hausanschrift Sulzbacher Str. 42, Kurse aber in Nunnenbeckstr. 43 (~500 m östlich Laufertorgraben). Termine nur als Fließtext auf Einzelseiten, keine Event-Struktur. PEKiP 140 €/10 Einheiten. 'Väter im Zentrum' und 'Fit fürs Baby' sind ohne Kind (nicht aufnehmen).
     - Termine stehen auch im frankenkids-Kalender (z.B. PEKiP). Evtl. Überschneidung mit Familienbildungs-Recherche.
@@ -579,6 +582,8 @@
     - "[kvnuernberg-stadt.brk.de/…/experimente-fuer-gross-und-klein.html] 'Singen mit dem Baby' (4-18 Mon.) – URL-Slug irreführend"
     - "[kvnuernberg-stadt.brk.de/…/miniclub-fuer-kinder-von-12-24-monaten.html] 'Musik Club international' – mehrsprachige Lieder + Babyzeichen, 6-18 Mon. (URL-Slug irreführend)"
     - "[kvnuernberg-stadt.brk.de/…/auf-entdeckungsreise-mit-papa.html] Vater-Kind-Spielgruppe 10-24 Mon., Mi 16:00-17:30, 6er-Blöcke"
+    - "[kvnuernberg-stadt.brk.de/…/auf-entdeckungsreise-mit-papa-1.html] 'Auf Entdeckungsreise mit Mama oder Papa', Eltern-Kind-Gruppe 1-2 J., freitags 11:00-12:30, 7er-Block (URL-Slug irreführend)"
+    - "2026-12-26: miniclub-fuer-kinder-von-12-24-monaten.html seit 15.12. HTTP 404, entfällt nach 14 Tagen von selbst"
   venues:
     - id: brk-familienzentrum
       name: BRK Familienzentrum – Kreisverband Nürnberg-Stadt (Familienstützpunkt)
@@ -794,15 +799,19 @@
     - url: https://www.hebanne-schulz.de/bindung-durch-beruehrung/
       kind: html
       use: termine
+    - url: https://www.hebanne-schulz.de/rueckbildung/
+      kind: html
+      use: termine
   availability:
     shown: ja
     how: Detailseiten zeigen die Teilnehmerzahl X/Y
     system: keins
-  verified: 2026-10-04
+  verified: 2026-12-26
   notes:
     - Achtsame Babymassage Mo 09.11.-21.12.2026 11:00-12:15 (85 €); Beikosteinführung 14.10.2026; Trageworkshop 13.10.2026. Alle Kurse finden in der FamilienBox statt (siehe die-familienbox).
     - Babymassage laut Detailseite 105 €
     - "[hebanne-schulz.de/bindung-durch-beruehrung/] Detailseite Achtsame Babymassage"
+    - "[hebanne-schulz.de/rueckbildung/] Rückbildungskurse mittwochs, Kinder dürfen mit; je Kurs Zeitraum und Teilnehmerzahl (X / 10)"
   venues:
     - id: hebanne-schulz
       name: HebAnne – Hebamme Anne Schulz
@@ -2444,8 +2453,8 @@
         headers:
           Origin: https://app.wassermaeuse.kursorganizer.com
           x-application-type: end-user-app
-        body: '{"query":"query { coursesWithPaginationPublic(filters:{city:\"Nürnberg\"}, options:{limit:200,offset:0}) { total items { id startDateTime freePlaces maxAttendees waitListCount location { name } courseType { name } } } }"}'
-      hint: startDateTime ist UTC; nur Baby- und Eltern-Kind-Kurse (courseType.name), Ort aus location.name
+        body: '{"query":"query { coursesWithPaginationPublic(filters:{city:\"Nürnberg\", courseTypeIds:[\"30b59552-3a6d-4eb4-a4f5-ee7cfe951cff\",\"35fc9f49-9347-4ee4-a3cb-ee8ae5830903\",\"8aa2dc7a-e2e4-438b-b2b2-bdda6912d4f2\",\"a0a68895-1cb0-4f6b-a337-e11ef6ba77dd\",\"ac0c3b04-2c64-4dff-bcc3-9848f02529c7\",\"761ab061-5cfb-4f9e-a82e-83039736ccbb\"]}, options:{limit:200,offset:0}) { total items { id startDateTime freePlaces maxAttendees waitListCount location { name } courseType { name } lessons { startDateTime endDateTime } } } }"}'
+      hint: Zeiten UTC; Einzeltermine in lessons (laufende Kurse mit allen künftigen Terminen übernehmen); Kurstitel aus courseType.name, Ort aus location.name, Plätze aus freePlaces und waitListCount
     - url: https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/
       kind: html
       use: info
@@ -2453,7 +2462,7 @@
     shown: ja
     how: "Kursorganizer: freie Plätze bzw. Warteliste je Kurs (API freePlaces/waitListCount)"
     system: Kursorganizer
-  verified: 2026-10-04
+  verified: 2026-12-26
   notes:
     - "Altersstufen: Babyschwimmen 1 ab 3 Mon., Babyschwimmen 2 ab 8 Mon., Kleinkinderschwimmen ab 15 Mon., Eltern-Kind-Schwimmen 1 ab 2,5 J. Monatliche Kursgebühr. Babykurse Langwasser im Sept-Block ausgebucht (Warteliste). Fürth-Standort (Schwimmwelt) ist nicht Nürnberg."
     - "Anmeldestart: Kurse werden standortweise freigeschaltet; Vormerkung mit E-Mail-Benachrichtigung bei Freischaltung (https://www.schwimmschule-wassermaeuse.de/kurs-vormerken/)"
@@ -2463,6 +2472,7 @@
     - Boxdorfer Werkstatt jetzt auch Babyschwimmen 2 (ab 8 Mon.). Neue Orte Klinikum Nürnberg-Süd und Zentrum für Hörgeschädigte/Bertha-von-Suttner (Maximilianstraße) nur mit Kursen ab 4 J.; Adresse des Orts „Nürnberg West“ prüfen
     - "[schwimmschule-wassermaeuse.de/kurssuche-] Kurssuche als Kursorganizer-iFrame (app.wassermaeuse.kursorganizer.com), Filter Standort"
     - "[api.kursorganizer.com/graphql] Wie Nübad-Flipper, aber Origin: https://app.wassermaeuse.kursorganizer.com; bundesweite Kurse (>1000) -> nach location.name filtern ('Nürnberg Langwasser Bad', 'Boxdorfer Werkstatt'); Kursnamen 'Babyschwimmen ( 3 - 12 Mon. )', 'Babyschwimmen 1 (ab 3 Mon.)', 'Eltern-Kind-Schwimmen 1 (ab 2,5 Jahren)'"
+    - "[api.kursorganizer.com/graphql] 2026-12-26: Abfrage auf die sechs Kursarten unter 3 in Nürnberg eingegrenzt (courseTypeIds, IDs aus courseType { id name } ohne Filter): Babyschwimmen (3-12 Mon.) 30b59552…, Babyschwimmen 1 35fc9f49…, Babyschwimmen 2 8aa2dc7a…, Kleinkinderschwimmen a0a68895…, Eltern-Kind-Schwimmen 1 ac0c3b04…, Eltern-Kind-Schwimmen (2,5-4 J.) 761ab061…. Eine neue Kursart fehlt, bis ihre ID hier dazukommt"
     - "[schwimmschule-wassermaeuse.de/standorte/] Standortübersicht mit Kursarten je Bad"
   venues:
     - id: schwimmschule-wassermaeuse-nuernberg
