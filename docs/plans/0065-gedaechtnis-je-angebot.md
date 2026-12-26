@@ -1,6 +1,6 @@
 # Plan 0065 – Datenpipeline: ein Gedächtnis je Angebot statt Neulesen je Seite
 
-Status: Review eingearbeitet
+Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066)
 Datum: 2026-12-26
 
 Dieses Dokument ist eine Analyse mit Architekturvorschlag. Es ändert keinen Code. Jede Stufe aus „Weg dorthin“ bekommt vor der Umsetzung einen eigenen Plan.
@@ -416,7 +416,7 @@ Umgesetzt ist dieser Plan, wenn Stufe 3 abgenommen ist. Was dann von den Stufen 
 ### Stufe 0 – Testmaterial und Nachspielen
 
 1. **Nachspielen als Werkzeug,** ein neuer Befehl der Pipeline (`scripts/pipeline/cli.ts`). Er baut alle Nächte aus der Git-Historie nach und gibt die Messgrößen aus „Woran sich Erfolg misst“ aus. Der Prototyp dafür läuft. Jede spätere Regel zeigt erst dort ihre Wirkung, dann geht sie live. Ein Gate ist der Befehl nicht, denn die CI holt nur den letzten Commit. Dafür werden zwei Nachtpaare eingefroren, in denen laufende Kurse verschwanden (14./15.11. und 9./10.12.), nach dem Muster von `scripts/pipeline/id-continuity.test.ts`.
-2. **Rohseiten aufheben.** Heute bleiben nur bereinigte Texte, und die verfallen nach 14 Tagen. Künftig hebt der Nachtlauf auch die Antworten der Server auf (HTML, JSON, Kalender; gepackt etwa 4 MB je Nacht), 90 Tage lang. Nur so lassen sich Links auf Detailseiten und Schlüssel in HTML-Attributen vorab prüfen. Artefakte eines öffentlichen Repos kann jeder mit GitHub-Konto laden, deshalb werden ganze Seiten verschlüsselt, mit einem Schlüssel aus den Actions-Secrets. Der Schlüssel muss zusätzlich woanders liegen, denn aus den Secrets lässt er sich nicht wieder auslesen.
+2. **Rohseiten aufheben.** Heute bleiben nur bereinigte Texte, und die verfallen nach 14 Tagen. Künftig hebt der Nachtlauf auch die Antworten der Server auf (HTML, JSON, Kalender; gepackt etwa 4 MB je Nacht), 90 Tage lang. Nur so lassen sich Links auf Detailseiten und Schlüssel in HTML-Attributen vorab prüfen. Artefakte eines öffentlichen Repos kann jeder mit GitHub-Konto laden, deshalb werden ganze Seiten verschlüsselt. Statt eines Schlüssels aus den Actions-Secrets nimmt Plan 0066 (E2) ein Schlüsselpaar: Der Nachtlauf kann damit nur verschlüsseln, lesen kann nur, wer den privaten Schlüssel hat.
 
 Tests: Messgrößen an einem kleinen erfundenen Beispiel, Ver- und Entschlüsselung hin und zurück.
 
@@ -529,6 +529,8 @@ Jede Stufe zieht `docs/architecture.md` nach, Stufe 1 und 3 auch `CLAUDE.md` (We
 
 ## Entscheidungen des Nutzers
 
+**Alle angenommen (2026-12-26):** „Alle Vorschläge akzeptiert. Setze den Plan vollständig um, außer du musst pausieren für wichtige Entscheidungen, die ich treffen soll.“ Vor dem ersten Push auf `main` fragt die Umsetzung trotzdem nach.
+
 Vor Stufe 0:
 
 1. **Dürfen ganze Seiten 90 Tage verschlüsselt als Artefakt liegen?** Empfehlung: ja. Ohne sie lassen sich Detailseiten (Stufe 2) und Schlüssel in Links (Stufe 3) nur im Betrieb erproben. Die bereinigten Texte liegen schon heute 14 Tage lang dort, unverschlüsselt.
@@ -561,7 +563,7 @@ Nachrangig, jetzt nicht zu entscheiden:
 - **Bestand und Neulesungen:** alle 84 Fassungen von `data/offers.json` und `data/raw/` aus der Git-Historie, verglichen von Nacht zu Nacht. „Neu gelesen“ heißt: anderer `inputHash` bei gleicher Fassung. Vergangene Termine und der mitwandernde Beginn einer laufenden Regel zählen nicht als Unterschied.
 - **Nachspielen:** `buildFromState` (`scripts/pipeline/lib/build-offers.ts`) mit den Rohdaten, dem Katalog und dem Datum jeder Nacht; der Vorstand ist jeweils das eigene Ergebnis der Nacht davor. Ohne neue Regeln kommt am Ende derselbe Bestand von 355 Angeboten heraus wie in Wirklichkeit.
 - **Verlorene IDs:** Eine ID gilt als verloren, wenn sie trotz künftiger Termine verschwindet und ein neues Angebot desselben Anbieters mindestens 80 % derselben Startzeiten hat. Verlegte Kurse sind darin nicht enthalten.
-- **Falsch „neu“:** `newOfferIds` der App auf die acht Samstage vom 2026-11-07 bis 2026-12-26 angewendet, dieselbe Regel wie bei den verlorenen IDs.
+- **Falsch „neu“:** `newOfferIds` der App auf die acht Samstage vom 2026-11-07 bis 2026-12-26 angewendet. Als bekannt zählt ein Angebot, wenn ein verschwundenes desselben Anbieters zu 80 % dieselben Startzeiten hat, gemessen am größeren der beiden Angebote. Mit der Regel der verlorenen IDs (80 % des kleineren) wären es 30 %.
 - **Laufende Kurse:** `format` „kurs“, mit Anmeldung, Zeitraum höchstens 200 Tage. Ob das Ende bekannt ist, kam im Nachspielen einmal aus der gelesenen Regel und einmal aus dem Abstand zum Horizont. Beide stimmten in allen 74 Fällen überein. Ob die Seite einen verschwundenen Kurs noch nennt, habe ich im ersten aufgehobenen Text nach dem Verlust nachgesehen. Nur für drei Kurse ist das die Nacht des Verlusts selbst, auch dort fehlten sie.
 - **Elf Seitenwechsel:** Termine nur bis zum gemeinsamen Horizont verglichen, sonst zählte der täglich wachsende Horizont als Änderung.
 - **Schlüssel:** je Anbieter am HTML vom 2026-12-26 von Hand geprüft (107 Seiten, je ein Abruf). Dass sie gleich bleiben, zeigen die Texte der 15 Nächte bei der Familien-Bildungsstätte, `musikfuechse`, `nuebad-flipper`, den Wassermäusen und zehn Kirchenkalendern. Für Links in HTML-Seiten ist es noch offen.
