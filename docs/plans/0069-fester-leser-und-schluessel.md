@@ -269,6 +269,8 @@ In `matchUnits` (`scripts/pipeline/lib/units.ts`), vor dem heutigen Vergleich:
 2. **Zwei Angebote mit verschiedenen Nummern** passen nie zusammen (`keysSeparate`).
 3. **Ein offener Treff in der Liste und auf seiner eigenen Seite** (`FamilienOase`, `Krabbelkäfer`, `BewegungsOase`): Dass es derselbe ist, erkennt schon der heutige Vergleich. Titel und Link kommen von der eigenen Seite, die Nummer aus der Liste. Bei den Terminen gilt die Liste bis zu ihrem letzten Termin, danach die Wochenregel der eigenen Seite. Bisher zählten die Termine beider Quellen zusammen; ein in der Liste gestrichener oder verlegter Termin wäre dann trotzdem stehen geblieben. Das gilt auch in einer Nacht, in der eine der beiden Seiten nicht antwortet; sonst wechselten Titel und Link für eine Nacht.
 
+Alle übrigen Paare vergleicht `matchUnits` wie bisher, aber ohne den Anteil der Termine, die der Vorstand kennt. Das Arch-Review von Schritt A hat gezeigt, dass dieser Anteil an der Zeitzone der Maschine hing. Richtig gerechnet verlöre er mehr IDs als ohne (ADR 0033, Nachtrag 7, mit den Zahlen aus dem Nachspiel).
+
 ### E12 – Opus beantwortet die Frage
 
 `LLM_MODEL_DESCRIBE: opus` und `LLM_EFFORT_DESCRIBE: high` in `.github/workflows/nightly.yml`; ohne die Variable gilt im Code ebenfalls Opus. Plan 0065 sah Haiku vor. Für alle 49 Texte kostet Opus einmalig etwa 0,50 $ mehr, danach fällt jede zweite Nacht ein Text an. Dafür steht jede Antwort bis zu einem Jahr.

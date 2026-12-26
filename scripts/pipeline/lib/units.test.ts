@@ -256,6 +256,21 @@ describe("matchUnits (E12)", () => {
     expect(titles(r)).toEqual([[], ["Babykonzert/einmalig"]]);
   });
 
+  it("kennt der Vorstand keines der Formate, zählen mehr künftige Termine, gleich welche Zeiten dort stehen", () => {
+    const units = [
+      unit("seite:a", [ev("Krabbeln", "kurs", weekly("2026-11-02", 7))]),
+      unit("seite:b", [ev("Krabbeln", "einmalig", dates(MONDAYS.slice(0, 5)))]),
+    ];
+    // Vorher zählten gemeinsame Termine, verglichen aber Ortszeit mit Zeitpunkten: je nach Zeitzone der Maschine traf
+    // dabei ein Angebot zu einer anderen Stunde
+    for (let hour = 0; hour < 24; hour++) {
+      const time = `T${String(hour).padStart(2, "0")}:00:00+01:00`;
+      const old = offer("Krabbeln", "regelmaessig", MONDAYS.slice(0, 5));
+      const sessions = old.sessions.map((s) => ({ ...s, start: s.start.replace("T10:00:00+01:00", time) }));
+      expect(titles(run(units, [{ ...old, sessions }])), time).toEqual([["Krabbeln/kurs"], []]);
+    }
+  });
+
   it("ohne Vorstand: die Fassung mit mehr künftigen Terminen, bei Gleichstand die frühere", () => {
     const more = run([
       unit("seite:a", [ev("Krabbeln", "kurs", weekly("2026-11-02", 5))]),

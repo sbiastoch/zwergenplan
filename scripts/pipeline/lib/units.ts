@@ -119,10 +119,11 @@ export interface MatchWindow {
  *
  * Reihenfolge: zuerst Einheiten mit `ok`, dann solche im Fehler, jeweils in der übergebenen (Katalog-)Reihenfolge; das
  * Ergebnis kommt in derselben Reihenfolge zurück, die `mergeParts` braucht (E6). Jedes Event wird gegen die bisher
- * behaltenen Events früherer Einheiten geprüft, der erste Treffer ist sein Zwilling. Es bleibt die Fassung mit der
- * höheren `passung` (Anteil der künftigen Termine in Angeboten des Vorstands mit ähnlichem Titel, + 0,5 bei gleichem
- * Format dort), dann die mit mehr künftigen Terminen, dann die frühere. Ein Event einer Einheit im Fehler gewinnt nie
- * gegen eines einer Einheit mit `ok`. Bei einem offenen Treff aus Liste und eigener Seite gilt stattdessen `meetingOf`.
+ * behaltenen Events früherer Einheiten geprüft, der erste Treffer ist sein Zwilling. Es bleibt die Fassung, deren Format
+ * ein ähnliches Angebot im Vorstand hat, dann die mit mehr künftigen Terminen, dann die frühere. Wie viele ihrer Termine
+ * der Vorstand kennt, zählt nicht: Eine kurze Kursliste schlüge sonst die eigene Seite eines Treffs (ADR 0033,
+ * Nachtrag 7). Ein Event einer Einheit im Fehler gewinnt nie gegen eines einer Einheit mit `ok`. Bei einem offenen Treff
+ * aus Liste und eigener Seite gilt stattdessen `meetingOf`.
  */
 export function matchUnits(
   units: readonly UnitEvents[],
@@ -134,18 +135,17 @@ export function matchUnits(
   const starts = (e: RawEvent) =>
     new Set(
       datesOf(e)
-        .filter((o) => o.start.slice(0, 10) >= w.horizon.from)
-        .map((o) => Date.parse(o.start)),
+        .map((o) => o.start)
+        .filter((start) => start.slice(0, 10) >= w.horizon.from),
     );
-  const passung = (e: RawEvent, s: ReadonlySet<number>) => {
-    const olds = (w.previous ?? []).filter(
-      (o) => o.providerId === e.providerId && o.venueId === e.venueId && similarTitle(o.title, e.title),
+  const knownFormat = (e: RawEvent) =>
+    (w.previous ?? []).some(
+      (o) =>
+        o.format === e.format &&
+        o.providerId === e.providerId &&
+        o.venueId === e.venueId &&
+        similarTitle(o.title, e.title),
     );
-    const known = new Set(olds.flatMap((o) => o.sessions.map((q) => Date.parse(q.start))));
-    let both = 0;
-    for (const v of s) if (known.has(v)) both++;
-    return (s.size === 0 ? 0 : both / s.size) + (olds.some((o) => o.format === e.format) ? 0.5 : 0);
-  };
   const sameShape = (a: RawEvent, b: RawEvent) =>
     a.format === b.format &&
     JSON.stringify(a.age ?? null) === JSON.stringify(b.age ?? null) &&
@@ -157,7 +157,8 @@ export function matchUnits(
     sourceKey: string | undefined;
     /** Termine aus beiden Fassungen eines offenen Treffs (`meetingOf`) */
     schedule?: RawEvent["schedule"] | undefined;
-    s: Set<number>;
+    /** künftige Beginne, Ortszeit */
+    s: Set<string>;
     unit: number;
     failed: boolean;
   }
@@ -166,7 +167,7 @@ export function matchUnits(
   /** Schlüssel → Einheit, die ihn zuerst nennt */
   const firstUnit = new Map<string, number>();
   const notes: string[] = [];
-  const label = (k: { e: RawEvent; s: ReadonlySet<number> }) => `„${k.e.title}“ (${k.e.format}, ${k.s.size} Termine)`;
+  const label = (k: { e: RawEvent; s: ReadonlySet<string> }) => `„${k.e.title}“ (${k.e.format}, ${k.s.size} Termine)`;
 
   ordered.forEach((u, ui) => {
     if (u.id === KANDIDATEN) return;
@@ -196,10 +197,8 @@ export function matchUnits(
       const me: Kept = { e, sourceKey: e.sourceKey ?? twin?.sourceKey, s, unit: ui, failed: u.failed };
       if (twin) {
         const meeting = meetingOf(e, twin.e, datesOf);
-        const [a, b] = [passung(e, s), passung(twin.e, twin.s)];
-        const wins = meeting
-          ? meeting.page === e
-          : !(u.failed && !twin.failed) && (a > b || (a === b && s.size > twin.s.size));
+        const [a, b] = [knownFormat(e), knownFormat(twin.e)];
+        const wins = meeting ? meeting.page === e : !(u.failed && !twin.failed) && (a === b ? s.size > twin.s.size : a);
         const [loser, winner] = wins ? [twin, me] : [me, twin];
         dropped.add(loser.e);
         winner.sourceKey = me.sourceKey;
