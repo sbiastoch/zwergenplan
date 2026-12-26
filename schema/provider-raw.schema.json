@@ -122,6 +122,11 @@
                       "type": "string",
                       "format": "uri"
                     },
+                    "sourceKey": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
                     "category": {
                       "type": "string",
                       "enum": [
@@ -607,6 +612,11 @@
                           "type": "string",
                           "format": "uri"
                         },
+                        "sourceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
                         "category": {
                           "type": "string",
                           "enum": [
@@ -1091,6 +1101,11 @@
                         "sourceUrl": {
                           "type": "string",
                           "format": "uri"
+                        },
+                        "sourceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
                         },
                         "category": {
                           "type": "string",
@@ -1607,6 +1622,11 @@
                 "type": "string",
                 "format": "uri"
               },
+              "sourceKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
               "category": {
                 "type": "string",
                 "enum": [
@@ -2091,6 +2111,11 @@
                   "sourceUrl": {
                     "type": "string",
                     "format": "uri"
+                  },
+                  "sourceKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
                   },
                   "category": {
                     "type": "string",

@@ -1,9 +1,9 @@
 /**
  * Stabile Angebots-IDs (ADR 0022, Plan 0015 E13–E17): Die ID ist gespeichert, nicht abgeleitet. `assignIds` ordnet
  * die Entwürfe eines Laufs dem Vorstand (data/offers.json vor dem Lauf) zu und übernimmt dessen IDs (Durchgang 1: Erbe,
- * Stufe 0, 1, 2, 2b). Die übrigen Entwürfe prüft Durchgang 2 gegen die ruhenden Angebote (`data/ruhend.json`, Plan 0061,
- * E2; ADR 0044); nur Entwürfe ohne Partner bekommen eine neue ID, die keine ruhende belegt. Rein und deterministisch:
- * gleiche Eingabe, gleicher Vorstand und gleiche Ruhe ergeben dieselben IDs.
+ * Schlüssel des Anbieters, Stufe 0, 1, 2, 2b). Die übrigen Entwürfe prüft Durchgang 2 gegen die ruhenden Angebote
+ * (`data/ruhend.json`, Plan 0061, E2; ADR 0044); nur Entwürfe ohne Partner bekommen eine neue ID, die keine ruhende
+ * belegt. Rein und deterministisch: gleiche Eingabe, gleicher Vorstand und gleiche Ruhe ergeben dieselben IDs.
  *
  * Lieber eine neue ID als eine vertauschte: Eine neue ID ist der Zustand vor ADR 0022, eine falsche Zuordnung ließe
  * einen alten Link still auf ein fremdes Angebot zeigen. Deshalb verlangen Stufe 1 und 2 Eindeutigkeit.
@@ -20,7 +20,7 @@ import type { ReadOffer } from "./wording.ts";
 
 export type Draft = Omit<Offer, "id">;
 /** Was der Vergleich zweier Fassungen braucht: auch ein ruhender Eintrag hat das (Plan 0061, E2) */
-export type Comparable = Pick<Draft, "providerId" | "venueId" | "title" | "format" | "age" | "sessions">;
+export type Comparable = Pick<Draft, "providerId" | "venueId" | "title" | "format" | "age" | "sessions" | "sourceKey">;
 
 /**
  * Ruhendes Angebot für Durchgang 2 der Zuordnung (Plan 0061, E2). Strukturgleich mit `RestingEntry` aus
@@ -34,9 +34,12 @@ export interface RestingSide {
   title: string;
   format: Draft["format"];
   age?: Draft["age"];
+  sourceKey?: string | undefined;
   restingSince: string;
   horizonTo: string;
   starts: readonly string[];
+  /** Hatte es schon begonnen, als es verschwand? `starts` nennt nur Beginne ab damals und sagt es nicht. */
+  begun?: boolean | undefined;
 }
 
 export interface IdAssignment {
@@ -107,6 +110,31 @@ function jaccard<T>(a: ReadonlySet<T>, b: ReadonlySet<T>): number {
 /** Beginn auf die Minute: der Vergleichswert der Terminreihen. */
 const minuteOf = (s: Session) => Math.floor(Date.parse(s.start) / 60_000);
 
+interface Keyed {
+  sourceKey?: string | undefined;
+}
+
+/**
+ * Trennen die Schlüssel des Anbieters zwei Angebote (Plan 0069, E10)? Zwei Nummern sind zwei Angebote, auch bei
+ * gleichem Titel, Ort und gleichen Terminen. Fehlt eine, sagt die andere nichts. Gilt nur innerhalb eines Anbieters.
+ */
+export const keysSeparate = (a: Keyed, b: Keyed): boolean =>
+  a.sourceKey !== undefined && b.sourceKey !== undefined && a.sourceKey !== b.sourceKey;
+
+/**
+ * Meint derselbe Schlüssel noch dasselbe Angebot (Plan 0069, E10)? Nein bei einer neu vergebenen Nummer (anderer
+ * Kerntitel und kein gemeinsamer Beginn; der Ort sagt nichts, die meisten Kurse einer Quelle haben denselben, und
+ * `similarTitle` ließe die gleiche Klammer „(1–3 Jahre, Di 9:30)“ gelten) und beim Folgekurs (der alte hat begonnen,
+ * alle neuen Termine liegen nach seinem letzten). Vor seinem Beginn verschoben bleibt ein Kurs dasselbe Angebot.
+ */
+function sameUnderKey(old: Comparable, next: Comparable, begun: boolean): boolean {
+  const known = new Set(old.sessions.map(minuteOf));
+  const starts = next.sessions.map(minuteOf);
+  if (starts.some((m) => known.has(m))) return true;
+  if (next.format !== "regelmaessig" && begun && Math.min(...starts) > Math.max(...known)) return false;
+  return sameCoreTitle(old.title, next.title);
+}
+
 /**
  * Mindestverhältnis der kleineren zur größeren Fassung im gemeinsamen Fenster (Plan 0061, E1.1; ADR 0004): Eine
  * Fassung ohne Ferienwochen (Familienbox 37 in 51, 0,73) ist dasselbe Angebot, eine, die nur jeden dritten Termin
@@ -160,13 +188,15 @@ function sameSessions(a: Comparable, b: Comparable, from: string): boolean {
 }
 
 /**
- * Ein Angebot in zwei Fassungen (Plan 0038, E1; ADR 0031; Plan 0061, E1): gleicher Anbieter, Ort und Format,
- * verträgliches Alter, gleicher Kerntitel und gleiche Termine im gemeinsamen Fenster ab `from` (`sameSessions`;
- * vergangene Kurstermine nennt nicht jede Fassung). Gilt gleich für Dubletten im Build und Zwillinge.
+ * Ein Angebot in zwei Fassungen (Plan 0038, E1; ADR 0031; Plan 0061, E1): gleicher Anbieter, Ort und Format, nicht
+ * durch den Schlüssel des Anbieters getrennt (Plan 0069, E10), verträgliches Alter, gleicher Kerntitel und gleiche
+ * Termine im gemeinsamen Fenster ab `from` (`sameSessions`; vergangene Kurstermine nennt nicht jede Fassung). Gilt
+ * gleich für Dubletten im Build und Zwillinge.
  */
 export function sameOfferTwice(a: Comparable, b: Comparable, from: string): boolean {
   return (
     a.providerId === b.providerId &&
+    !keysSeparate(a, b) &&
     a.venueId === b.venueId &&
     a.format === b.format &&
     compatibleAge(a.age, b.age) &&
@@ -181,10 +211,16 @@ export function unionSessions(...lists: ReadonlyArray<readonly Session[]>): Sess
   return [...byStart.entries()].sort(([a], [b]) => a - b).map(([, s]) => s);
 }
 
-/** Kursfortschreibung: nur wirklich vergangene Termine (vor `from`), nie abgesagte künftige (ADR 0022, Review m2) */
+/**
+ * Kursfortschreibung: nur wirklich vergangene Termine (vor `from`), nie abgesagte künftige (ADR 0022, Review m2). Trägt
+ * der Kurs eine Nummer, nennt ihn die Quelle als Ganzes: Ergänzt wird dann nur, was vor ihrem ersten Termin liegt
+ * (Plan 0069, E10); ein verlegter Termin stünde sonst zweimal da, sobald er vorbei ist.
+ */
 export function withPastSessions(old: Comparable, next: Draft, from: string): Session[] {
   if (old.format !== "kurs" || next.format !== "kurs") return next.sessions;
-  const past = old.sessions.filter((s) => berlinDay(s.start) < from);
+  const [first] = next.sessions;
+  const named = (s: Session) => next.sourceKey !== undefined && first !== undefined && minuteOf(s) >= minuteOf(first);
+  const past = old.sessions.filter((s) => berlinDay(s.start) < from && !named(s));
   const merged = unionSessions(past, next.sessions);
   return merged.length > next.sessions.length ? merged : next.sessions;
 }
@@ -223,6 +259,7 @@ function restingDraft(e: RestingSide): Comparable {
     title: e.title,
     format: e.format,
     ...(e.age ? { age: e.age } : {}),
+    ...(e.sourceKey ? { sourceKey: e.sourceKey } : {}),
     sessions: e.starts.map((start) => ({ start, end: start })),
   };
 }
@@ -293,7 +330,8 @@ export function assignIds(input: {
   const drafts = input.drafts
     .map((d, i) => ({ d, key: keyOf(d), keep: input.keepIds?.[i], via: input.keepVia?.[i], index: i }))
     .sort((a, b) => a.key.localeCompare(b.key) || JSON.stringify(a.d).localeCompare(JSON.stringify(b.d)));
-  const P = olds.map((p) => ({ ...side(p, from, to), id: p.id, window: windowKey(p, from) }));
+  const begunBefore = (o: Comparable) => o.sessions.some((s) => berlinDay(s.start) < from);
+  const P = olds.map((p) => ({ ...side(p, from, to), id: p.id, window: windowKey(p, from), begun: begunBefore(p) }));
   const D = drafts.map(({ d, key, keep, via, index }) => ({
     ...side(d, from, to),
     key,
@@ -307,9 +345,9 @@ export function assignIds(input: {
   const partnerOfOld = new Map<number, number>();
   /**
    * 0–2: Stufen nach ADR 0022; 3: Erbe des Richters (ADR 0041) oder aus der Dublettenregel (Plan 0061, E1.3);
-   * 4: Stufe 2b, Ortswechsel (Plan 0061, E3)
+   * 4: Stufe 2b, Ortswechsel (Plan 0061, E3); 5: Schlüssel des Anbieters (Plan 0069, E10)
    */
-  type Stage = 0 | 1 | 2 | 3 | 4;
+  type Stage = 0 | 1 | 2 | 3 | 4 | 5;
   const stageOf = new Map<number, Stage>();
   const match = (pi: number, di: number, stage: Stage) => {
     partnerOfDraft.set(di, pi);
@@ -318,6 +356,9 @@ export function assignIds(input: {
   };
   const free = <T>(list: readonly T[], taken: ReadonlyMap<number, number>) =>
     list.flatMap((_, i) => (taken.has(i) ? [] : [i]));
+  /** Entwurf → ID aus der Ruhe, die er über den Schlüssel des Anbieters trifft: für alle übrigen Stufen vergeben */
+  const restOfDraft = new Map<number, string>();
+  const openDrafts = () => free(D, partnerOfDraft).filter((di) => !restOfDraft.has(di));
 
   // Zwillinge (ADR 0031, Punkt 3). Verbraucht ist ein alter Zwilling, dessen Partner in irgendeiner Stufe zugeordnet ist,
   // auch in Stufe 0. Er fällt aus allen weiteren Durchgängen; sonst träfe er später eine Schwestergruppe, sobald sein
@@ -355,6 +396,55 @@ export function assignIds(input: {
     else match(pi, di, 3);
   }
 
+  // Schlüssel des Anbieters (Plan 0069, E10; ADR 0047): vor allen Stufen, Vorstand und Ruhe zusammen. Er zählt nur,
+  // wenn ihn unter den Entwürfen des Anbieters genau einer trägt; deshalb kann ein altes Angebot nie zwei Entwürfe
+  // treffen. Von mehreren alten gewinnt das mit den meisten gemeinsamen Beginnzeiten, dann eines, das auf einer Seite
+  // stand, dann die kleinere ID.
+  const restSides = [...(input.resting ?? [])]
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .filter((e) => !pinIndex.has(e.id))
+    .map((e) => {
+      const offer = restingDraft(e);
+      return { e, offer, begun: e.begun === true || begunBefore(offer) };
+    });
+  const providerKey = (o: Comparable) => (o.sourceKey === undefined ? undefined : `${o.providerId}|${o.sourceKey}`);
+  const carriers = groupBy(
+    D.map((_, i) => i),
+    (i) => providerKey(at(D, i).offer),
+  );
+  for (const [key, ds] of carriers) {
+    const di = at(ds, 0);
+    if (key === undefined || ds.length !== 1 || partnerOfDraft.has(di)) continue;
+    const d = at(D, di).offer;
+    const starts = new Set(d.sessions.map(minuteOf));
+    const common = (o: Comparable) => o.sessions.filter((s) => starts.has(minuteOf(s))).length;
+    const fits = (old: { offer: Comparable; begun: boolean }) =>
+      providerKey(old.offer) === key && sameUnderKey(old.offer, d, old.begun);
+    // die Sortierung ist stabil: bei Gleichstand zuerst der Vorstand, darin die kleinere ID
+    const [best] = [
+      ...P.flatMap((p, pi) => (!partnerOfOld.has(pi) && fits(p) ? [{ n: common(p.offer), pi, id: p.id }] : [])),
+      ...restSides.flatMap((r) => (fits(r) ? [{ n: common(r.offer), pi: undefined, id: r.e.id }] : [])),
+    ].sort((a, b) => b.n - a.n);
+    if (best?.pi !== undefined) match(best.pi, di, 5);
+    else if (best) restOfDraft.set(di, best.id);
+  }
+  /**
+   * Erlauben die Schlüssel, dass eine andere Stufe beide zusammenbringt? Bei gleichem Schlüssel gilt sein Urteil auch
+   * hier. Bei verschiedenen nur, wenn der Anbieter die Nummer geändert hat: Die alte ist weg, und Ort, Titel und
+   * mindestens 80 % der Termine passen. Trennen sie nicht (`keysSeparate`), entscheiden die Stufen wie bisher.
+   */
+  const keysAllow = (old: Side<Comparable> & { begun: boolean }, next: Side<Comparable>): boolean => {
+    const [a, b] = [old.offer, next.offer];
+    if (a.sourceKey !== undefined && a.sourceKey === b.sourceKey) return sameUnderKey(a, b, old.begun);
+    if (!keysSeparate(a, b)) return true;
+    return (
+      !carriers.has(providerKey(a)) &&
+      a.venueId === b.venueId &&
+      sameCoreTitle(a.title, b.title) &&
+      jaccard(old.minutes, next.minutes) >= SAME_SESSIONS
+    );
+  };
+
   // Stufe 0: gleicher Fensterschlüssel, nur bei genau einem Paar. Fensterschlüssel statt `offerKey`: Ein laufender
   // Kurs, dessen Quelle die vergangenen Termine nicht mehr nennt, hat einen anderen ersten Termin (wie Dubletten, m3).
   const oldsByKey = groupBy(
@@ -369,15 +459,16 @@ export function assignIds(input: {
     const ps = oldsByKey.get(key) ?? [];
     if (ds.length !== 1 || ps.length !== 1) continue;
     const [pi, di] = [at(ps, 0), at(ds, 0)];
-    // ein Erbe hat Vorrang
-    if (!partnerOfOld.has(pi) && !partnerOfDraft.has(di)) match(pi, di, 0);
+    // Erbe und Anbieterschlüssel haben Vorrang
+    if (partnerOfOld.has(pi) || partnerOfDraft.has(di) || restOfDraft.has(di)) continue;
+    if (keysAllow(at(P, pi), at(D, di))) match(pi, di, 0);
   }
 
   const sameProvider = (pi: number, di: number) => P[pi]?.offer.providerId === D[di]?.offer.providerId;
   const stage1 = (pi: number, di: number) => {
     const p = at(P, pi);
     const d = at(D, di);
-    if (!sameProvider(pi, di)) return 0;
+    if (!sameProvider(pi, di) || !keysAllow(p, d)) return 0;
     if (p.offer.venueId !== d.offer.venueId && venues.has(p.offer.venueId)) return 0;
     const t = jaccard(p.minutes, d.minutes);
     if (t < SAME_SESSIONS) return 0;
@@ -407,6 +498,7 @@ export function assignIds(input: {
         : SWITCHABLE.has(p.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst;
     return (
       sameProvider(pi, di) &&
+      keysAllow(p, d) &&
       p.offer.venueId === d.offer.venueId &&
       format &&
       similarTitle(p.offer.title, d.offer.title) &&
@@ -429,7 +521,7 @@ export function assignIds(input: {
   for (let changed = true; changed; ) {
     changed = false;
     const pairs = openOlds().flatMap((pi) =>
-      free(D, partnerOfDraft).flatMap((di) => {
+      openDrafts().flatMap((di) => {
         const t = stage1(pi, di);
         return t > 0 ? [{ pi, di, t }] : [];
       }),
@@ -452,7 +544,7 @@ export function assignIds(input: {
   }
   for (const pi of openOlds()) {
     const conflict = stage1Conflicts.get(pi);
-    const ds = free(D, partnerOfDraft).filter((di) => stage1(pi, di) > 0);
+    const ds = openDrafts().filter((di) => stage1(pi, di) > 0);
     for (const di of ds) unsure.add(di);
     if (ds.length > 0 || conflict !== undefined) unsureOld.add(pi);
     if (conflict !== undefined) notes.push(conflict);
@@ -467,7 +559,7 @@ export function assignIds(input: {
   // (ADR 0031). Erst alle Vorschläge, dann anwenden: So hängt nichts von der Reihenfolge der Schleife ab. Zwillinge mit
   // Konflikt aus Stufe 1 bleiben außen vor: Welcher Entwurf das andere Angebot ist, entschiede Stufe 2 nur schwächer.
   const olds2 = openOlds().filter((pi) => !stage1Conflicts.has(pi));
-  const drafts2 = free(D, partnerOfDraft);
+  const drafts2 = openDrafts();
   const proposals: Array<{ pi: number; di: number }> = [];
   for (const pi of olds2) {
     const ds = byClock(
@@ -518,6 +610,7 @@ export function assignIds(input: {
       (SWITCHABLE.has(p.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst);
     return (
       sameProvider(pi, di) &&
+      keysAllow(p, d) &&
       p.offer.venueId !== d.offer.venueId &&
       format &&
       compatibleAge(p.offer.age, d.offer.age) &&
@@ -526,7 +619,7 @@ export function assignIds(input: {
     );
   };
   const olds2b = openOlds().filter((pi) => !stage1Conflicts.has(pi) && !unsureOld.has(pi));
-  const drafts2b = free(D, partnerOfDraft).filter((di) => !unsure.has(di));
+  const drafts2b = openDrafts().filter((di) => !unsure.has(di));
   const proposals2b: Array<{ pi: number; di: number }> = [];
   for (const pi of olds2b) {
     const ds = drafts2b.filter((di) => moved(pi, di));
@@ -538,29 +631,35 @@ export function assignIds(input: {
   for (const { pi, di } of proposals2b) if (!conflicts2b.some((c) => c.pi === pi)) match(pi, di, 4);
 
   // Durchgang 2 (Plan 0061, E2; ADR 0044): Stufe 0, 1 und 2 sowie die Rückkehr über den Schlüssel für die noch freien
-  // Entwürfe gegen die ruhenden Angebote, ohne Stufe 2b. Nicht dabei sind mehrdeutige Entwürfe aus Durchgang 1 und
-  // ruhende Einträge, die eine verworfene Dublette eines zugeordneten Angebots sind (sie kehrten sonst als zweite
-  // Fassung zurück). Rivalen im Titel-Widerspruch sind alle Vorstandsangebote und alle ruhenden Einträge. Das
-  // Vergleichsfenster endet je Eintrag bei seinem `horizonTo` (Review M1); keine Kursfortschreibung (Review B3).
+  // Entwürfe gegen die ruhenden Angebote, ohne Stufe 2b; dazu, was der Anbieterschlüssel oben traf. Nicht dabei sind
+  // mehrdeutige Entwürfe aus Durchgang 1 und ruhende Einträge, die eine verworfene Dublette eines zugeordneten Angebots
+  // sind (sie kehrten sonst als zweite Fassung zurück). Rivalen im Titel-Widerspruch sind alle Vorstandsangebote und
+  // alle ruhenden Einträge. Das Vergleichsfenster endet je Eintrag bei seinem `horizonTo` (Review M1); keine
+  // Kursfortschreibung (Review B3).
   const assignedDrafts = [...partnerOfDraft.keys()].map((di) => at(D, di).offer);
-  const R = [...(input.resting ?? [])]
-    .sort((a, b) => a.id.localeCompare(b.id))
-    .filter((e) => !pinIndex.has(e.id))
-    .map((e) => ({ e, offer: restingDraft(e) }))
-    .filter(({ offer }) => !assignedDrafts.some((d) => sameOfferTwice(d, offer, from)))
-    .map(({ e, offer }) => {
+  const byProviderKey = new Set(restOfDraft.values());
+  const R = restSides
+    .filter(({ e, offer }) => byProviderKey.has(e.id) || !assignedDrafts.some((d) => sameOfferTwice(d, offer, from)))
+    .map(({ e, offer, begun }) => {
       const restTo = e.horizonTo < input.horizon.to ? e.horizonTo : input.horizon.to;
-      return { ...side(offer, from, restTo), e, to: restTo, window: windowKey(offer, from) };
+      return { ...side(offer, from, restTo), e, to: restTo, window: windowKey(offer, from), begun };
     });
   const partnerOfDraftR = new Map<number, number>();
   const partnerOfRest = new Map<number, number>();
-  const restStageOf = new Map<number, "0" | "1" | "2" | "Schlüssel">();
-  const matchRest = (ri: number, di: number, stage: "0" | "1" | "2" | "Schlüssel") => {
+  type RestStage = "Stufe 0" | "Stufe 1" | "Stufe 2" | "Schlüssel" | "Anbieterschlüssel";
+  const restStageOf = new Map<number, RestStage>();
+  const matchRest = (ri: number, di: number, stage: RestStage) => {
     partnerOfDraftR.set(di, ri);
     partnerOfRest.set(ri, di);
     restStageOf.set(di, stage);
   };
-  const players = () => free(D, partnerOfDraft).filter((di) => !unsure.has(di) && !partnerOfDraftR.has(di));
+  for (const [di, id] of restOfDraft)
+    matchRest(
+      R.findIndex((r) => r.e.id === id),
+      di,
+      "Anbieterschlüssel",
+    );
+  const players = () => openDrafts().filter((di) => !unsure.has(di) && !partnerOfDraftR.has(di));
   const openRest = () => R.flatMap((_, ri) => (partnerOfRest.has(ri) ? [] : [ri]));
   const pairSides = new Map<string, Side>();
   /** Entwurf im Vergleichsfenster des ruhenden Eintrags */
@@ -573,6 +672,7 @@ export function assignIds(input: {
     return made;
   };
   const sameRestProvider = (ri: number, di: number) => R[ri]?.offer.providerId === D[di]?.offer.providerId;
+  const restKeysAllow = (ri: number, di: number) => !partnerOfRest.has(ri) && keysAllow(at(R, ri), draftFor(ri, di));
 
   // Eindeutig heißt unter allen Entwürfen und allen ruhenden Einträgen, nicht nur unter den Teilnehmern
   // (Arch-Review E2, m1): Ein mehrdeutiger Entwurf oder eine verworfene Dublette mit gleichem Schlüssel macht ihn unsicher
@@ -588,13 +688,14 @@ export function assignIds(input: {
   for (const di of players()) {
     const key = at(D, di).window;
     const ri = R.findIndex((r) => r.window === key);
-    if (ri >= 0 && unique(draftWindows, key) && unique(restWindows, key)) matchRest(ri, di, "0");
+    if (ri >= 0 && unique(draftWindows, key) && unique(restWindows, key) && restKeysAllow(ri, di))
+      matchRest(ri, di, "Stufe 0");
   }
 
   // Stufe 1 gegen die Ruhe: gleiche Termine, ähnlicher Titel, verträgliches Alter, strikt bester Partner für beide
   // Seiten
   const restStage1 = (ri: number, di: number) => {
-    if (!sameRestProvider(ri, di)) return 0;
+    if (!sameRestProvider(ri, di) || !restKeysAllow(ri, di)) return 0;
     const r = at(R, ri);
     const d = draftFor(ri, di);
     if (r.offer.venueId !== d.offer.venueId && venues.has(r.offer.venueId)) return 0;
@@ -615,7 +716,7 @@ export function assignIds(input: {
     );
     for (const w of pairs)
       if (pairs.filter((q) => (q.ri === w.ri) !== (q.di === w.di)).every((q) => q.t < w.t)) {
-        matchRest(w.ri, w.di, "1");
+        matchRest(w.ri, w.di, "Stufe 1");
         changed = true;
       }
   }
@@ -623,7 +724,7 @@ export function assignIds(input: {
   // Stufe 2 gegen die Ruhe: wie Stufe 2, aber mit gleichem Kerntitel und verträglichem Alter, nur als einziger
   // Kandidat auf beiden Seiten (ohne Zwillinge)
   const restStage2 = (ri: number, di: number) => {
-    if (!sameRestProvider(ri, di)) return false;
+    if (!sameRestProvider(ri, di) || !restKeysAllow(ri, di)) return false;
     const r = at(R, ri);
     const d = draftFor(ri, di);
     const sameFirst = r.first !== undefined && r.first === d.first;
@@ -657,14 +758,14 @@ export function assignIds(input: {
     );
     if (back.length === 1 && back[0] === ri) restProposals.push({ ri, di });
   }
-  for (const { ri, di } of restProposals) matchRest(ri, di, "2");
+  for (const { ri, di } of restProposals) matchRest(ri, di, "Stufe 2");
 
   // Rückkehr über den Schlüssel (Review m3; Arch-Review m5): heute über `shortId(key, seed)`, jetzt ohne die Gefahr
   // eines anderen Seeds, weil neue IDs ruhende meiden. Nur bei einem Schlüssel, der auf beiden Seiten eindeutig ist.
   for (const di of players()) {
     const key = at(D, di).key;
     const ri = R.findIndex((r) => r.e.key === key);
-    if (ri >= 0 && !partnerOfRest.has(ri) && unique(draftKeys, key) && unique(restKeys, key))
+    if (ri >= 0 && restKeysAllow(ri, di) && unique(draftKeys, key) && unique(restKeys, key))
       matchRest(ri, di, "Schlüssel");
   }
 
@@ -672,15 +773,14 @@ export function assignIds(input: {
   const occupied = new Set([...olds.map((p) => p.id), ...(input.resting ?? []).map((e) => e.id)]);
   const offers: Offer[] = [];
   const sources: number[] = [];
-  const counts = [0, 0, 0, 0, 0];
+  const counts = [0, 0, 0, 0, 0, 0];
   const fresh: number[] = [];
   D.forEach(({ offer: d }, di) => {
     const ri = partnerOfDraftR.get(di);
     if (ri !== undefined) {
       const { e } = at(R, ri);
-      const stage = restStageOf.get(di) ?? "0";
       notes.push(
-        `IDs: aus der Ruhe ${e.id} „${e.title}“ → „${d.title}“ (${stage === "Schlüssel" ? stage : `Stufe ${stage}`}, ruhte seit ${berlinDay(e.restingSince)})`,
+        `IDs: aus der Ruhe ${e.id} „${e.title}“ → „${d.title}“ (${restStageOf.get(di)}, ruhte seit ${berlinDay(e.restingSince)})`,
       );
       offers.push({ id: e.id, ...d });
       sources.push(at(D, di).index);
@@ -705,7 +805,11 @@ export function assignIds(input: {
       notes.push(
         `IDs: Stufe 2b (Ortswechsel) ${p.id} „${p.offer.title}“ @${p.offer.venueId} → „${d.title}“ @${d.venueId}`,
       );
-    else if (stage > 0) notes.push(`IDs: Stufe ${stage} ${p.id} „${p.offer.title}“ → „${d.title}“`);
+    else if (stage === 5) {
+      // nur, was Stufe 0 nicht auch getroffen hätte: Sonst stünde jede Nacht jeder Kurs mit Nummer im Bericht
+      if (p.window !== at(D, di).window)
+        notes.push(`IDs: Anbieterschlüssel ${d.sourceKey}: ${p.id} „${p.offer.title}“ → „${d.title}“`);
+    } else if (stage > 0) notes.push(`IDs: Stufe ${stage} ${p.id} „${p.offer.title}“ → „${d.title}“`);
     offers.push({ id: p.id, ...d, sessions });
     sources.push(at(D, di).index);
   });
@@ -746,7 +850,7 @@ export function assignIds(input: {
     notes.push(`IDs: ${id} – ${n} neu, ${g} weggefallen`);
   }
   notes.unshift(
-    `IDs: ${counts[0]} gleicher Schlüssel, ${counts[1]} gleiche Termine, ${counts[2]} ähnlicher Titel, ${counts[4] ? `${counts[4]} Ortswechsel, ` : ""}${counts[3] ? `${counts[3]} geerbt, ` : ""}${partnerOfDraftR.size ? `${partnerOfDraftR.size} aus der Ruhe, ` : ""}${fresh.length} neu, ${free(P, partnerOfOld).length} weggefallen`,
+    `IDs: ${counts[5] ? `${counts[5]} gleicher Anbieterschlüssel, ` : ""}${counts[0]} gleicher Schlüssel, ${counts[1]} gleiche Termine, ${counts[2]} ähnlicher Titel, ${counts[4] ? `${counts[4]} Ortswechsel, ` : ""}${counts[3] ? `${counts[3]} geerbt, ` : ""}${partnerOfDraftR.size ? `${partnerOfDraftR.size} aus der Ruhe, ` : ""}${fresh.length} neu, ${free(P, partnerOfOld).length} weggefallen`,
   );
   return { offers, sources, notes };
 }

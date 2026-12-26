@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import { addDays } from "../../../src/domain/time.ts";
 import { parseResting, RESTING_DAYS, RESTING_SPAN_DAYS, type RestingFile, updateResting } from "./resting.ts";
 import { keyOf } from "./stable-ids.ts";
 
@@ -43,6 +44,63 @@ const run = (today: string, previous: OffersFile | undefined, resting: RestingFi
   });
 
 describe("updateResting (Plan 0061, E2)", () => {
+  it("der Schlüssel des Anbieters ruht mit (Plan 0069, E9)", () => {
+    const r = run(
+      "2026-11-04",
+      offersFile([offer("aaaaaaaa", { sourceKey: "EKP 0826 a" }), offer("bbbbbbbb")]),
+      undefined,
+      [],
+    );
+    expect(r.entries.map((e) => e.sourceKey)).toEqual(["EKP 0826 a", undefined]);
+    expect(parseResting(JSON.parse(JSON.stringify(r)))).toEqual({ file: r });
+  });
+
+  it("mit Schlüssel ruht auch mit, ob das Angebot schon begonnen hatte: `starts` sagt es nicht mehr", () => {
+    const begun = { sessions: wednesdays("2026-10-28", 10) };
+    const r = run(
+      "2026-11-04",
+      offersFile([
+        offer("aaaaaaaa", { sourceKey: "A 1", ...begun }),
+        offer("bbbbbbbb", { sourceKey: "A 2" }),
+        offer("cccccccc", begun),
+      ]),
+      undefined,
+      [],
+    );
+    expect(r.entries.map((e) => [e.id, e.begun])).toEqual([
+      ["aaaaaaaa", true],
+      ["bbbbbbbb", undefined],
+      ["cccccccc", undefined],
+    ]);
+    expect(parseResting(JSON.parse(JSON.stringify(r)))).toEqual({ file: r });
+  });
+
+  it("ein offener Treff mit Nummer ruht auch ohne künftigen Termin, alles andere nicht (Plan 0069, E9)", () => {
+    const over = { sessions: wednesdays("2026-10-07", 4) };
+    const r = run(
+      "2026-11-04",
+      offersFile([
+        offer("aaaaaaaa", { sourceKey: "SCHW 0517", ...over }),
+        offer("bbbbbbbb", over),
+        offer("cccccccc", { sourceKey: "EKP 0826 a", format: "kurs", ...over }),
+      ]),
+      undefined,
+      [],
+    );
+    expect(r.entries.map((e) => [e.id, e.starts])).toEqual([["aaaaaaaa", []]]);
+    expect(parseResting(JSON.parse(JSON.stringify(r)))).toEqual({ file: r });
+    // und nur er darf in der Datei ohne Beginn stehen
+    const [meeting] = r.entries;
+    for (const over of [{ format: "kurs" }, { sourceKey: undefined }]) {
+      const read = parseResting({ ...r, entries: [{ ...meeting, ...over }] });
+      expect("error" in read && read.error).toBe("entries.0.starts: leer nur bei einem offenen Treff mit Nummer");
+    }
+    // er bleibt bis zum Ende der Ruhezeit
+    const until = (days: number) => run(addDays("2026-11-04", days), undefined, r, []).entries.map((e) => e.id);
+    expect(until(RESTING_DAYS)).toEqual(["aaaaaaaa"]);
+    expect(until(RESTING_DAYS + 1)).toEqual([]);
+  });
+
   it("ein Angebot aus dem Vorstand, das in der Ausgabe fehlt, ruht mit seinen Feldern ab heute", () => {
     const b = offer("bbbbbbbb", { age: { minMonths: 6, maxMonths: 12 }, sessions: wednesdays("2026-10-28", 10) });
     const r = run("2026-11-04", offersFile([offer("aaaaaaaa"), b]), undefined, [offer("aaaaaaaa")]);

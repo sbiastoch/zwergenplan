@@ -21,10 +21,15 @@ describe("toSiteData", () => {
     });
   });
 
-  it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1)", () => {
+  it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1; Plan 0069, E9)", () => {
     const [first, ...rest] = file.offers;
     if (!first) throw new Error("Fixture");
-    const internal = { readTitle: "Heute gelesen", endKnown: true, unlistedSince: file.generatedAt };
+    const internal = {
+      readTitle: "Heute gelesen",
+      endKnown: true,
+      unlistedSince: file.generatedAt,
+      sourceKey: "EKP 0826 a",
+    };
     const stored = OffersFile.parse({ ...file, offers: [{ ...first, ...internal }, ...rest] });
     expect(stored.offers[0]).toMatchObject(internal);
     expect(toSiteData(providers, stored)).toEqual(site);

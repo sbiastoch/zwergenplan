@@ -264,6 +264,11 @@ export const OfferFields = z.strictObject({
    * nur für die Merkliste. Verschwindet, sobald eine Seite ihn wieder nennt.
    */
   unlistedSince: Instant.optional(),
+  /**
+   * Nur für die Pipeline (Plan 0069, E9): Schlüssel des Anbieters für dieses Angebot, etwa die Kursnummer. Gilt nur
+   * innerhalb des Anbieters. Setzt nur Code, nie das Modell.
+   */
+  sourceKey: z.string().min(1).max(60).optional(),
 });
 
 export const Offer = OfferFields.refine((o) => categoriesOf(o.topics).length > 0, {

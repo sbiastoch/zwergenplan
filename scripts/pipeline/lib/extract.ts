@@ -90,7 +90,9 @@ export interface ExtractKeyParts {
  * Pflicht (Plan 0037, E3): Das Schema ist Teil des Cache-Schlüssels und ändert sich nur in Stufe A.
  */
 const ExtractResponse = z.strictObject({
-  events: z.array(RawEvent.omit({ providerId: true, via: true, keepIds: true }).extend({ category: CategoryField })),
+  events: z.array(
+    RawEvent.omit({ providerId: true, via: true, keepIds: true, sourceKey: true }).extend({ category: CategoryField }),
+  ),
 });
 
 /**
@@ -128,7 +130,11 @@ export type Checked = { ok: true; events: RawEvent[]; warnings: string[] } | { o
 /** Nur die äußere Form; die Felder prüft `validateRaw`. */
 const Outer = z.object({ events: z.array(z.looseObject({})) });
 const CODE_FIELDS = ["providerId", "via"] as const;
+/** Setzt ein fester Leser oder das ID-Gate, nie das Modell: Beide entscheiden vor allem anderen über die ID */
+const ID_FIELDS = ["sourceKey", "keepIds"] as const;
 const label = (i: number, e: Record<string, unknown>) => `events.${i} („${String(e["title"] ?? "?")}“)`;
+const setByCode = (i: number, e: Record<string, unknown>, fields: readonly string[]) =>
+  fields.filter((f) => f in e).map((f) => `${label(i, e)}: ${f} setzt der Code, nicht die Antwort`);
 
 /**
  * Build-Probelauf (E4): die Events mit `buildOffers` probehalber zu Angeboten dieses einen Anbieters machen, ohne
@@ -170,7 +176,7 @@ export function checkExtraction(output: unknown, ctx: ExtractContext): Checked {
   const allowed = new Set(ctx.allowedUrls.map(urlKey));
   const viaByUrl = new Map(ctx.candidates.map((c) => [urlKey(c.detailUrl), c.source] as const));
   events.forEach((e, i) => {
-    for (const f of CODE_FIELDS) if (f in e) errors.push(`${label(i, e)}: ${f} setzt der Code, nicht die Antwort`);
+    errors.push(...setByCode(i, e, CODE_FIELDS));
     // Übergang Plan 0037 (E3): `RawEvent.category` ist optional (alte Stände); entfällt in Stufe C
     if (!("category" in e)) errors.push(`${label(i, e)}.category fehlt`);
     const url = e["sourceUrl"];
@@ -315,6 +321,13 @@ export function callRecordOf(
   };
 }
 
+/** Antwort eines Modells: `checkExtraction`, dazu keine der `ID_FIELDS` (das Antwortschema der CLI nennt sie nicht) */
+function checkAnswer(output: unknown, ctx: ExtractContext): Checked {
+  const events = Outer.safeParse(output).data?.events ?? [];
+  const errors = events.flatMap((e, i) => setByCode(i, e, ID_FIELDS));
+  return errors.length > 0 ? { ok: false, errors } : checkExtraction(output, ctx);
+}
+
 const MAX_FEEDBACK_LINES = 30;
 
 function repairMessage(user: string, output: unknown, errors: readonly string[]): string {
@@ -340,7 +353,7 @@ export async function runExtraction(p: {
   const attempt = async (step: CallRecord["step"], model: string, user: string) => {
     const reply = await p.call(model, user);
     const checked =
-      reply.abort || reply.truncated || reply.output == null ? undefined : checkExtraction(reply.output, p.ctx);
+      reply.abort || reply.truncated || reply.output == null ? undefined : checkAnswer(reply.output, p.ctx);
     const result: CallRecord["result"] = reply.abort
       ? "abort"
       : reply.truncated

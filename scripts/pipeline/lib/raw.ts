@@ -27,6 +27,7 @@ export const RawEvent = OfferFields.pick({
   price: true,
   url: true,
   sourceUrl: true,
+  sourceKey: true,
 }).extend({
   /**
    * Hauptkategorie (ADR 0030). Steht bewusst hier und nicht im `pick`: Wird `OfferFields.category` in Stufe B Pflicht,

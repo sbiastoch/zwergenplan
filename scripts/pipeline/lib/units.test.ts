@@ -329,6 +329,95 @@ describe("matchUnits (E12)", () => {
     ).toEqual([["PEKiP/kurs"], ["PEKiP/regelmaessig"]]);
   });
 
+  it("gleiche Nummer auf zwei Seiten: Es bleibt das Event der ersten, ein Hinweis je Seite (Plan 0069, E11)", () => {
+    const course = (sourceKey: string, title: string) => ev(title, "kurs", dates(MONDAYS), { sourceKey });
+    const list = unit("seite:a", [course("A 1", "PEKiP"), course("A 2", "PEKiP"), course("A 3", "Babymassage")]);
+    const search = unit("seite:b", [
+      course("A 2", "PEKiP am Montag"),
+      course("A 1", "Umbenannt"),
+      course("A 4", "PEKiP"),
+    ]);
+    const r = run([list, search, unit(KANDIDATEN, [course("A 1", "PEKiP")])]);
+    expect(r.units.map((u) => u.events.map((e) => `${e.sourceKey} ${e.title}`))).toEqual([
+      ["A 1 PEKiP", "A 2 PEKiP", "A 3 Babymassage"],
+      ["A 4 PEKiP"],
+      // die Sammelkalender ordnet weiter der Build nach Rang
+      ["A 1 PEKiP"],
+    ]);
+    expect(r.notes).toEqual(["seite:b: 2 Angebote entfallen, gleiche Nummer auf einer anderen Seite"]);
+    // eine Seite im Fehler verdrängt nie die frische Fassung
+    const failed = run([unit("seite:a", [course("A 1", "Alt")], true), unit("seite:b", [course("A 1", "Neu")])]);
+    expect(titles(failed)).toEqual([["Neu/kurs"], []]);
+  });
+
+  it("verschiedene Nummern sind nie Zwillinge, auch bei gleichem Titel und gleichen Terminen (Plan 0069, E11)", () => {
+    for (const format of ["kurs", "regelmaessig"] as const) {
+      const pair = run([
+        unit("seite:a", [ev("PEKiP", format, dates(MONDAYS), { sourceKey: "A 1" })]),
+        unit("seite:b", [ev("PEKiP", "regelmaessig", weekly("2026-11-02", 7), { sourceKey: "A 2" })]),
+      ]);
+      expect(titles(pair)).toEqual([[`PEKiP/${format}`], ["PEKiP/regelmaessig"]]);
+    }
+    // Ein Event ohne Nummer übernimmt die seines Zwillings und nimmt danach kein zweites mehr auf
+    const course = (sourceKey: string) => ev("PEKiP", "kurs", dates(MONDAYS), { sourceKey });
+    const open = run([
+      unit("seite:a", [ev("PEKiP", "regelmaessig", weekly("2026-11-02", 7))]),
+      unit("seite:b", [course("A 1"), course("A 2")]),
+    ]);
+    expect(open.units.map((u) => u.events.map((e) => `${e.sourceKey}/${e.format}`))).toEqual([
+      ["A 1/regelmaessig"],
+      ["A 2/kurs"],
+    ]);
+  });
+
+  it("offener Treff: bis zum letzten Termin der Kursliste gilt sie, danach die Wochenregel (Plan 0069, E11)", () => {
+    const at = (d: string) => ({ start: `${d}T10:00`, end: `${d}T11:00` });
+    // die Liste lässt den 09.11. aus und endet am 30.11.
+    const listed = [...MONDAYS.slice(0, 1), ...MONDAYS.slice(2, 5)];
+    const list = (over: Partial<RawEvent> = {}, failed = false) =>
+      unit("seite:liste", [ev("PEKiP", "regelmaessig", dates(listed), { sourceKey: "A 1", ...over })], failed);
+    const page = { url: "https://example.org/treff", sourceUrl: "https://example.org/treff" };
+    const own = (failed = false) =>
+      unit("seite:treff", [ev("PEKiP-Treff", "regelmaessig", weekly("2026-11-02", 7), page)], failed);
+    const joined = {
+      sourceKey: "A 1",
+      title: "PEKiP-Treff",
+      ...page,
+      schedule: { kind: "dates", dates: [...listed, ...MONDAYS.slice(5)].map(at) },
+    };
+    // Titel und Link immer von der eigenen Seite: gleich, welche Fassung im Vorstand steht, welche Seite zuerst kommt
+    // und ob eine von beiden in dieser Nacht nicht antwortet
+    for (const known of [offer("PEKiP", "regelmaessig", listed), offer("PEKiP-Treff", "regelmaessig", MONDAYS)])
+      for (const units of [
+        [list(), own()],
+        [own(), list()],
+        [list(), own(true)],
+        [own(), list({}, true)],
+      ]) {
+        const [event, ...more] = run(units, [known]).units.flatMap((u) => u.events);
+        expect(event, known.title).toMatchObject(joined);
+        expect(more).toEqual([]);
+      }
+    // eine dritte Seite ohne Nummer ändert Nummer und Termine nicht, auch wenn ihre Fassung bleibt
+    const third = unit("seite:suche", [ev("PEKiP am Montag", "kurs", weekly("2026-11-02", 7))]);
+    const [event, ...more] = run([list(), own(), third], [offer("PEKiP am Montag", "kurs", MONDAYS)]).units.flatMap(
+      (u) => u.events,
+    );
+    expect(event).toMatchObject({ title: "PEKiP am Montag", sourceKey: "A 1", schedule: joined.schedule });
+    expect(more).toEqual([]);
+    // am letzten Tag der Liste gilt ihre Uhrzeit, nicht zusätzlich die der Regel
+    const early = { start: "2026-11-30T09:45", end: "2026-11-30T10:45" };
+    const moved = { kind: "dates" as const, dates: [...MONDAYS.slice(0, 4).map(at), early] };
+    expect(run([list({ schedule: moved }), own()]).units.flatMap((u) => u.events)).toMatchObject([
+      { schedule: { kind: "dates", dates: [...moved.dates, ...MONDAYS.slice(5).map(at)] } },
+    ]);
+    // ein Kurs endet mit seinem letzten Termin in der Liste, ein Treff ohne Nummer behält die Fassung wie bisher
+    const course = run([list({ format: "kurs" }), own()]).units.flatMap((u) => u.events);
+    expect(course.map((e) => e.schedule.kind)).toEqual(["weekly"]);
+    const plain = run([unit("seite:liste", [ev("PEKiP", "regelmaessig", dates(listed))]), own()]);
+    expect(plain.units.flatMap((u) => u.events).map((e) => e.schedule.kind)).toEqual(["weekly"]);
+  });
+
   it("weniger als 80 % gemeinsame künftige Termine: beide bleiben", () => {
     const r = run([
       unit("seite:a", [ev("PEKiP", "kurs", dates(MONDAYS.slice(0, 5)))]),

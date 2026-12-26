@@ -28,6 +28,7 @@ import {
   checkIdContinuity,
   compareOffers,
   type Draft,
+  keysSeparate,
   sameOfferTwice,
   sharedWindow,
   unionSessions,
@@ -435,6 +436,7 @@ function fromRaw(e: RawEvent, checkedAt: string, input: BuildInput, label: strin
     availability: { ...e.availability, checkedAt },
     url: e.url,
     sourceUrl: e.sourceUrl,
+    ...(e.sourceKey === undefined ? {} : { sourceKey: e.sourceKey }),
   };
   const { schedule } = e;
   // nur bei Kursen: Nennt die Quelle das Ende? Einzeltermine, Enddatum oder Anzahl (Plan 0068, E1)
@@ -461,8 +463,9 @@ function courseCohortAge(offer: Offer): Offer {
 
 /**
  * Vorgänger eines Kandidaten im Vorstand (Plan 0061, E1.3): das eine Vorstandsangebot mit gleichem Fensterschlüssel,
- * sonst das eine, mit dem er `sameOfferTwice` ist. Sind alle Treffer untereinander Zwillinge (ADR 0031), der nach der
- * Rangfolge erste (älteres `listedAt`, dann kleinere ID). Sonst keiner.
+ * sonst das eine, mit dem er `sameOfferTwice` ist, nie eines mit anderem Schlüssel des Anbieters (Plan 0069, E10).
+ * Sind alle Treffer untereinander Zwillinge (ADR 0031), der nach der Rangfolge erste (älteres `listedAt`, dann kleinere
+ * ID). Sonst keiner.
  */
 function predecessorOf(
   c: Candidate,
@@ -470,7 +473,7 @@ function predecessorOf(
   byPlace: ReadonlyMap<string, readonly Offer[]>,
   from: string,
 ): { offer: Offer; byKey: boolean } | undefined {
-  const byKey = byWindow.get(windowKey(c.offer, from)) ?? [];
+  const byKey = (byWindow.get(windowKey(c.offer, from)) ?? []).filter((p) => !keysSeparate(p, c.offer));
   if (byKey.length === 1 && byKey[0]) return { offer: byKey[0], byKey: true };
   const hits = (byPlace.get(placeOf(c.offer)) ?? []).filter((p) => sameOfferTwice(p, c.offer, from));
   const twins = hits.every((a) => hits.every((b) => a === b || sameOfferTwice(a, b, from)));
@@ -485,6 +488,27 @@ function predecessorOf(
 function withSessions(offer: Draft, other: Draft, sessions: Draft["sessions"]): Draft {
   const union = { ...offer, sessions: unionSessions(offer.sessions, sessions) };
   return offer.endKnown === undefined ? union : { ...union, endKnown: offer.endKnown && other.endKnown !== false };
+}
+
+/** Schlüssel des Anbieters für ein Angebot aus zwei Fassungen: Es genügt, wenn eine ihn nennt (Plan 0069, E10). */
+const keyOfEither = (a: Draft, b: Draft): { sourceKey?: string } => {
+  const sourceKey = a.sourceKey ?? b.sourceKey;
+  return sourceKey === undefined ? {} : { sourceKey };
+};
+
+/**
+ * Kandidaten mit gleichem Fensterschlüssel, getrennt nach dem Schlüssel des Anbieters (Plan 0069, E10): Zwei Nummern
+ * sind zwei Angebote. Ein Kandidat ohne Nummer gehört zur ersten Gruppe. Die Nummern eines Sammelkalenders sind andere als
+ * die des Anbieters; dessen Dubletten entfernt danach Schritt 4 nach Rang.
+ */
+function splitBySourceKey(sorted: readonly Candidate[]): Array<[Candidate, ...Candidate[]]> {
+  const groups: Array<[Candidate, ...Candidate[]]> = [];
+  for (const c of sorted) {
+    const own = groups.find((g) => !g.some((x) => keysSeparate(x.offer, c.offer)));
+    if (own) own.push(c);
+    else groups.push([c]);
+  }
+  return groups;
 }
 
 const placeOf = (o: Draft) => `${o.providerId}|${o.venueId}|${o.format}`;
@@ -549,6 +573,7 @@ export function dropSameSourceDuplicates(
         ...high.c,
         offer: {
           ...withSessions(high.c.offer, low.offer, outside),
+          ...keyOfEither(high.c.offer, low.offer),
           topics: unionTopics(high.c.offer.topics, low.offer.topics),
         },
       },
@@ -566,9 +591,12 @@ export function dropSameSourceDuplicates(
     if (pred) claim(pred.id);
     if (typeof c.keepId === "string" && c.keepId !== pred?.id) claim(c.keepId);
   }
-  for (const s of survivors)
-    if (s.absorbed && s.pred && s.c.keepId === undefined && claims.get(s.pred.id) === 1)
-      s.c = { ...s.c, keepId: s.pred.id, keepVia: "dublette" };
+  for (const s of survivors) {
+    if (!s.absorbed || !s.pred || s.c.keepId !== undefined || claims.get(s.pred.id) !== 1) continue;
+    // Die Nummer kann erst mit der Dublette gekommen sein; trägt der Vorgänger eine andere, entscheidet die Zuordnung
+    if (keysSeparate(s.pred, s.c.offer)) continue;
+    s.c = { ...s.c, keepId: s.pred.id, keepVia: "dublette" };
+  }
   return { kept: survivors.sort((a, b) => a.index - b.index).map(({ c }) => c), notes };
 }
 
@@ -598,6 +626,8 @@ export function isNewRun(
 
 /**
  * `listedAt` hängt an der ID (ADR 0022): vom Vorgänger übernommen, auch „fehlt“; neu oder neuer Durchgang: jetzt.
+ * Unter derselben Nummer des Anbieters gibt es keinen neuen Durchgang: Der Folgekurs bekommt eine eigene ID, und was
+ * die ID behält, ist nur verschoben (Plan 0069, E10).
  * Vorgänger ist das Angebot im Vorstand, sonst der ruhende Eintrag mit dieser ID; dessen Termine reichen bis zu seinem
  * `horizonTo` (Plan 0061, E2; Review M1).
  */
@@ -622,8 +652,9 @@ function withListedAt(
   const since = before && "since" in before ? before.since : undefined;
   const next =
     since === undefined ? offer : { ...offer, sessions: offer.sessions.filter((s) => berlinDay(s.start) >= since) };
-  if (before === undefined || (before.horizonTo !== undefined && isNewRun(before.offer, next, before.horizonTo)))
-    return { ...offer, listedAt: input.generatedAt };
+  const sameNumber = offer.sourceKey !== undefined && offer.sourceKey === (previous ?? resting)?.sourceKey;
+  const newRun = !sameNumber && before?.horizonTo !== undefined && isNewRun(before.offer, next, before.horizonTo);
+  if (before === undefined || newRun) return { ...offer, listedAt: input.generatedAt };
   return before.listedAt === undefined ? offer : { ...offer, listedAt: before.listedAt };
 }
 
@@ -708,22 +739,28 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     }),
   ];
 
-  // 3. Gleicher Fensterschlüssel (Plan 0015 E14, m3): Rang, dann Vereinigung (regelmäßig) bzw. Dublette (Kurs/Einzeltermin)
+  // 3. Gleicher Fensterschlüssel (Plan 0015 E14, m3): Rang, dann Vereinigung (regelmäßig) bzw. Dublette (Kurs oder
+  // Einzeltermin), getrennt nach dem Schlüssel des Anbieters (Plan 0069, E10)
   const byKey = new Map<string, Candidate[]>();
   for (const c of candidates) {
     const key = windowKey(c.offer, input.horizon.from);
     byKey.set(key, [...(byKey.get(key) ?? []), c]);
   }
   const merged: Candidate[] = [];
-  for (const [key, group] of byKey) {
-    const sorted = [...group].sort((a, b) => a.rank - b.rank || a.order - b.order);
-    const [best, ...rest] = sorted as [Candidate, ...Candidate[]];
+  const groups = [...byKey].flatMap(([key, group]) =>
+    splitBySourceKey([...group].sort((a, b) => a.rank - b.rank || a.order - b.order)).map((g) => [key, g] as const),
+  );
+  for (const [key, [best, ...rest]] of groups) {
     let offer = best.offer;
     let keep = best;
     for (const other of rest) {
       keep = withKeep(keep, mergeKeep(keep, other, notes));
       // `category` bleibt die von `best`: ranghöhere Quelle, bei gleichem Rang das frühere Event (Plan 0037, E6)
-      offer = { ...offer, topics: unionTopics(offer.topics, other.offer.topics) };
+      offer = {
+        ...offer,
+        ...(other.rank === best.rank ? keyOfEither(offer, other.offer) : {}),
+        topics: unionTopics(offer.topics, other.offer.topics),
+      };
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
       } else if (offer.format !== "regelmaessig") {

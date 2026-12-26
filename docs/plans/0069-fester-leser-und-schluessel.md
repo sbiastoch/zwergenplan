@@ -1,6 +1,6 @@
 # Plan 0069 – Fester Leser für die Familien-Bildungsstätte, Zuordnung nach Kursnummer
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 2, Punkt 1. Der Nutzer hat ihn angenommen (2026-12-26). Punkt 2 („Kurse ohne Ende“) kommt mit Plan 0070.
@@ -267,7 +267,7 @@ In `matchUnits` (`scripts/pipeline/lib/units.ts`), vor dem heutigen Vergleich:
 
 1. **Gleiche Nummer auf zwei Seiten:** Es bleibt das Event der ersten Seite in der Reihenfolge des Katalogs, Seiten mit frischem Abruf zuerst.
 2. **Zwei Angebote mit verschiedenen Nummern** passen nie zusammen (`keysSeparate`).
-3. **Ein offener Treff in der Liste und auf seiner eigenen Seite** (`FamilienOase`, `Krabbelkäfer`, `BewegungsOase`): Dass es derselbe ist, erkennt schon der heutige Vergleich. Titel und Link kommen von der eigenen Seite, die Nummer aus der Liste. Bei den Terminen gilt die Liste bis zu ihrem letzten Termin, danach die Wochenregel der eigenen Seite. Bisher zählten die Termine beider Quellen zusammen; ein in der Liste gestrichener oder verlegter Termin wäre dann trotzdem stehen geblieben.
+3. **Ein offener Treff in der Liste und auf seiner eigenen Seite** (`FamilienOase`, `Krabbelkäfer`, `BewegungsOase`): Dass es derselbe ist, erkennt schon der heutige Vergleich. Titel und Link kommen von der eigenen Seite, die Nummer aus der Liste. Bei den Terminen gilt die Liste bis zu ihrem letzten Termin, danach die Wochenregel der eigenen Seite. Bisher zählten die Termine beider Quellen zusammen; ein in der Liste gestrichener oder verlegter Termin wäre dann trotzdem stehen geblieben. Das gilt auch in einer Nacht, in der eine der beiden Seiten nicht antwortet; sonst wechselten Titel und Link für eine Nacht.
 
 ### E12 – Opus beantwortet die Frage
 
@@ -336,12 +336,12 @@ Zwei Commits für den Code, damit jeder für sich geprüft werden kann. Jeder en
 
 **ADR 0047 „Fester Leser und Schlüssel des Anbieters“** hält fest: wann Code statt Modell liest, wo das Modell noch gefragt wird, dass ein bekannter Kurs nur mit der Quelle oder mit einer geprüften Antwort geht (E8), die Nummer der offenen Treffs (E7), die Tabelle aus E10 und den Befehl aus E14. Nachträge:
 
-- 0022: neue erste Stufe der Zuordnung; der Schlüssel ist Teil des Bestands; offene Treffs stehen unter der Nummer ohne Halbjahr; vergangene Termine bei Kursen mit Schlüssel.
+- 0022: neue erste Stufe der Zuordnung; der Schlüssel ist Teil des Bestands; offene Treffs stehen unter der Nummer ohne Halbjahr; vergangene Termine bei Kursen mit Schlüssel. Ein verschobener Kurs mit derselben Nummer ist nicht „neu“.
 - 0025: neues Feld `reader` an der Programmseite.
 - 0026: Für Seiten mit Leser entstehen Events aus Code, das Modell beantwortet nur die Frage aus E5. In `data/raw/` ändert allein `pipeline antwort` etwas von Hand, und nur Antworten.
 - 0030: Für diese Seiten steht die Regel für die Kategorie in `scripts/pipeline/prompt/describe.md`, und eine falsche Antwort lässt sich einzeln berichtigen.
 - 0031: Zwei Angebote mit verschiedenen Nummern sind nie Dubletten. Beim offenen Treff in Liste und eigener Seite gelten die Termine der Liste bis zu ihrem letzten.
-- 0033: Eine Seite kann einen Leser haben; sie entsteht jede Nacht neu; ihr Einbruch gilt in der zweiten Nacht; offene Kurse stehen im Wächter-Issue (Art `kurs`).
+- 0033 (auch zu Nachtrag 1, Abgleich zwischen den Seiten): Zuerst entscheidet die Nummer, beim offenen Treff kommen Titel und Link von der eigenen Seite. Eine Seite kann einen Leser haben; sie entsteht jede Nacht neu; ihr Einbruch gilt in der zweiten Nacht; offene Kurse stehen im Wächter-Issue (Art `kurs`).
 - 0041: Die Version des Lesers gehört zur Fassung; der Richter bekommt die Kursliste als Material.
 - 0043: Die Frage zu Kurstexten wählt gleich aus den sieben Kategorien; die zwölf gelten nur noch für die Extraktion.
 - 0044: Ruhende Angebote tragen den Schlüssel und ob sie begonnen hatten; eine Verschiebung findet auch sie; ein offener Treff mit Schlüssel ruht auch ohne künftigen Termin.

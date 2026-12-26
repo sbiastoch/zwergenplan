@@ -77,6 +77,13 @@ describe("runningCoursesToKeep (Plan 0068, E2)", () => {
     expect(listedOffers([course(), ...previous])).toEqual([course()]);
   });
 
+  it("ein Kurs mit Nummer des Anbieters verlinkt dann auf die Liste, seine eigene Seite gibt es nicht mehr", () => {
+    const numbered = course({ sourceKey: "A 1" });
+    expect(numbered.url).not.toBe(numbered.sourceUrl);
+    const [stay] = keep({}, { previous: [numbered] });
+    expect(stay).toEqual({ ...numbered, url: numbered.sourceUrl, unlistedSince: NOW });
+  });
+
   it.each<[string, string[], boolean]>([
     ["erster Termin heute", ["2026-11-10", "2026-11-17"], true],
     ["erster Termin morgen: noch nicht begonnen", ["2026-11-11", "2026-11-17"], false],

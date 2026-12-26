@@ -62,7 +62,8 @@ const pageRemoved = (offer: Offer, provider: Provider, raw: ProviderRaw | undefi
 
 /**
  * Laufende Kurse des Vorstands, die in `next` fehlen und bleiben, mit dem Lauf, seit dem sie fehlen. Es gehen: Anbieter
- * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt.
+ * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt. Ein Kurs mit Nummer des Anbieters
+ * verlinkt ab dann auf die Liste: Mit dem Eintrag dort verschwindet auch seine eigene Seite (Plan 0069, E9).
  */
 export function runningCoursesToKeep(o: {
   previous: readonly Offer[];
@@ -82,5 +83,9 @@ export function runningCoursesToKeep(o: {
       if (provider?.role !== "anbieter" || !provider.venues.some((v) => v.id === old.venueId)) return false;
       return !pageRejected(old, o.rejected) && !pageRemoved(old, provider, o.raws[old.providerId]);
     })
-    .map((old) => ({ ...old, unlistedSince: old.unlistedSince ?? o.generatedAt }));
+    .map((old) => ({
+      ...old,
+      ...(old.sourceKey === undefined ? {} : { url: old.sourceUrl }),
+      unlistedSince: old.unlistedSince ?? o.generatedAt,
+    }));
 }
