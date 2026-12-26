@@ -1,6 +1,6 @@
 # Plan 0066 – Rohseiten aufheben, Nächte nachspielen
 
-Status: in Umsetzung (Teil A und B fertig und abgenommen, offen sind Schlüsselübergabe und `main`)
+Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `211ccf62`; offen ist die Prüfung der ersten Nacht)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 0. Dieser Plan setzt sie um. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 1: Ganze Seiten dürfen 90 Tage verschlüsselt als Artefakt liegen.
@@ -57,6 +57,8 @@ Plan 0065 sah einen Schlüssel aus den Actions-Secrets vor. **Dieser Plan nimmt 
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out rohseiten.key.pem
 openssl pkey -in rohseiten.key.pem -pubout -out scripts/pipeline/rohseiten.pub.pem
 ```
+
+**Nachtrag (2026-12-26):** Der Nutzer hat die Datei bekommen und `main` freigegeben. Er möchte den privaten Schlüssel zusätzlich bei GitHub ablegen. Das geht als Actions-Secret `ROHSEITEN_KEY` (Settings → Secrets and variables → Actions); anlegen muss er es selbst, denn die Session kommt an Secrets nicht heran. Bisher benutzt es kein Workflow. GitHub zeigt ein Secret nie wieder an, lesen kann es danach nur ein Job. Die Datei muss der Nutzer deshalb trotzdem aufheben.
 
 **Spätere Sessions** (Stufen 2 und 3) bekommen den Schlüssel, indem der Nutzer die Datei anhängt. Sie legen ihn und die entpackten Seiten außerhalb des Arbeitsverzeichnisses ab. Wer das nicht will, entpackt selbst mit dem Befehl aus E4.
 

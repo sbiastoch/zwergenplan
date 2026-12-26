@@ -1,6 +1,6 @@
 # Plan 0068 – Der Bestand erinnert sich: laufende Kurse, Wortlaut, Sprünge
 
-Status: in Umsetzung (Schritte 1 bis 7 umgesetzt, Branch `claude/dazzling-bell-3clsu6`; offen: Freigabe des Nutzers, dann Schritte 8 und 9)
+Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `421b57dd`; offen ist Schritt 9, die erste Nacht)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkte 2 bis 7. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 4 (laufende Kurse bleiben bis zum letzten Termin), Nr. 5 (ein einmal formulierter Titel darf bleiben) und Nr. 6 (vier geprüfte Programmseiten aufnehmen, der Seitenfinder schlägt nur vor).

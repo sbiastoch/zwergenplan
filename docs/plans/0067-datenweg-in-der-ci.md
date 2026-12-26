@@ -1,6 +1,6 @@
 # Plan 0067 – Eigener Weg für Daten in der CI
 
-Status: in Umsetzung (Code und Doku fertig, Arch-Review eingearbeitet, `main` offen)
+Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `211ccf62`; offen ist der erste Datenstand)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkt 1. Der Nutzer hat die Entscheidungen 2 und 3 dort am 2026-12-26 angenommen: Reine Datenstände gehen ohne die Fixture-Suite live, und Layoutsprünge, Ladezeit und Dateigröße halten sie nicht auf.

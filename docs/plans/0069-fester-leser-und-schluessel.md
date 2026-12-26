@@ -1,6 +1,6 @@
 # Plan 0069 – Fester Leser für die Familien-Bildungsstätte, Zuordnung nach Kursnummer
 
-Status: in Umsetzung
+Status: in Umsetzung (Schritte A bis C seit 2026-12-26 auf `main`, Commit `1d2396cb`; D geprüft, E läuft)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 2, Punkt 1. Der Nutzer hat ihn angenommen (2026-12-26). Punkt 2 („Kurse ohne Ende“) kommt mit Plan 0070.
@@ -332,6 +332,7 @@ Zwei Commits für den Code, damit jeder für sich geprüft werden kann. Jeder en
 - **D – Prüfung vor dem Katalog:**
   - Leser auf allen Rohseiten. Sie liegen verschlüsselt als Artefakt `rohseiten-<lauf>` jedes Laufs mit `modus=messen` oder `live` (Plan 0066); zum Lesen braucht es den privaten Schlüssel des Nutzers. Bisher gibt es eine Nacht, jede weitere kommt dazu.
   - Zuordnung über 16 Nächte mit dem fertigen Code. Von den älteren gibt es keine Rohseiten, nur die Seitentexte aus den Artefakten `nachtlauf-<lauf>` (14 Tage aufbewahrt, 12. bis 26.12. gesichert) und den Eval-Fall `evals/cases/fbs-nuernberg-2026-10-31`. Ein Hilfsskript außerhalb des Repos macht aus dem Text `SourceCourse`-Zeilen. Es findet jede Angabe unter ihrer Beschriftung („Kurs-Nr.:“, „Veranstaltungsort:“, „Gebühren:“, „Termine: 8x“), die Ampel am Text „Anmelden (Frei)“ usw. Nur die Adresse des Kurses fehlt dort und bekommt einen festen Wert. Seitentexte sind fremde Inhalte und kommen nicht ins Repo.
+  - **Ergebnis (2026-12-26),** mit dem Code von `main`: Der Leser findet auf den acht Seiten 136 Blöcke mit 93 Nummern, keine fehlt, keine widerspricht sich, und jeder Kurs hat einen Ort im Katalog. 16 Dezembernächte: 0 verlorene IDs, ein neuer Titel, 0 von 3 falsch neu. Die Nächte seit dem 31.10.: 0 verlorene IDs, fünf neue Titel. Umstellungsnacht mit dem ID-Gate: Es fehlt nur `5zbyczv7`.
 - **E – Katalog** (E1): `origin/main` holen, Commit, `pnpm e2e:local --affected --smoke`, Push auf den Branch, CI. Dann der Weg aus E14 mit zwei Trockenläufen (`modus=trocken`, `only=fbs-nuernberg`), jeweils erst, wenn der Nachtlauf des Tages fertig ist und in der Gruppe `daten` nichts läuft oder wartet. IDs vergleichen, jede geänderte Nummer ansehen. Die Zahlen des zweiten Trockenlaufs stehen im Commit der Umstellung (ADR 0041, Punkt 9).
 - **F – Zweiter Teil nach `main`:** Katalog und Antworten in einem Push, auch dafür darf in der Gruppe `daten` nichts laufen oder warten. Die erste Nacht prüfen (Abnahme), danach `/browser-review live` mit den neuen Titeln und Links, auch bei 320 px und dunkel. Der Nutzer hat `main` am 26.12. freigegeben.
 
