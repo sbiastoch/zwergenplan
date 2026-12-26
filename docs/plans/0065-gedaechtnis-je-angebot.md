@@ -1,6 +1,6 @@
 # Plan 0065 – Datenpipeline: ein Gedächtnis je Angebot statt Neulesen je Seite
 
-Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066)
+Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068)
 Datum: 2026-12-26
 
 Dieses Dokument ist eine Analyse mit Architekturvorschlag. Es ändert keinen Code. Jede Stufe aus „Weg dorthin“ bekommt vor der Umsetzung einen eigenen Plan.
@@ -20,7 +20,7 @@ Der Nutzer am 2026-12-26: „Wir haben immer wieder Probleme mit unserer Datenpi
 - **Ballung:** Die Familien-Bildungsstätte stellt 17 % der Angebote, aber 78 % der verlorenen IDs.
 - **Vorschlag:** Das Angebot wird zur Einheit des Bestands. Es behält Schlüssel, ID und Titel, und jeder Termin braucht einen Beleg von der Seite. Das geht in den vorhandenen Dateien, ohne neuen Speicher. Daten gehen getrennt vom Code live.
 - **Reihenfolge:** zuerst Testmaterial sichern, dann Regeln im Build und ein eigener Weg für Daten, dann ein fester Leser für die Familien-Bildungsstätte, dann Schlüssel und Belege für alle Seiten. Ob das Modell zusätzlich den Bestand sehen soll, entscheidet danach eine Messung.
-- **Nachgespielt an 57 echten Nächten:** Mit den Regeln der ersten Stufe gäbe es 96 % weniger Titelwechsel, und keiner der 43 laufenden Kurse wäre vorzeitig verschwunden.
+- **Nachgespielt an 57 echten Nächten:** Mit den Regeln der ersten Stufe gäbe es 94 % weniger Titelwechsel, und keiner der 43 laufenden Kurse wäre vorzeitig verschwunden.
 - **Decision Models** lösen die Hauptprobleme nicht. Übernommen wird ihr Muster: geschlossene Frage, Option „unklar“, feste Regel für Zweifel. Am ehesten passt ein solches Modell zur Auswahl der Links im Seitenfinder, zuerst als Versuch.
 
 ## So läuft es heute
@@ -192,13 +192,13 @@ Kein neuer Speicher, nur zusätzliche Felder:
 | Gelesene Angebote | `data/raw` | dazu Schlüssel, kurze Belege, Ende und Ferienpause (je mit „unbekannt“) |
 | Offene Fälle | `data/raw`, je Seite | dazu die strittigen Angaben mit Datum |
 | Urteil „für unter 3?“ je Kursnummer | fehlt | `data/raw`, auch ein Nein |
-| Veröffentlichtes Angebot | `data/offers.json` | dazu drei optionale Felder nur für die Pipeline: zuletzt gelesener Titel, „Ende bekannt“, Schlüssel. Ab Stufe 2 eines für die Website: „Termine unvollständig“. |
+| Veröffentlichtes Angebot | `data/offers.json` | dazu vier optionale Felder nur für die Pipeline: zuletzt gelesener Titel, „Ende bekannt“, seit wann keine Seite den Kurs mehr nennt, Schlüssel. Ab Stufe 2 eines für die Website: „Termine unvollständig“. |
 | Laufende Kurse, die die Seite nicht mehr nennt | fehlen | bleiben in `data/offers.json` |
 | Ruhende Angebote | `data/ruhend.json` | gelesener statt festgehaltener Titel, dazu der Schlüssel |
 | Muster der Links zu Detailseiten | fehlt | `data/providers.yaml`, ab Stufe 2 |
 | Korrekturen von Hand | fehlen | eigene kleine Datei nach dem Muster von `data/id-hinnehmen.yaml` |
 
-- Die drei Felder der Pipeline stehen am Angebot, weil IDs erst im letzten Schritt des Nachtlaufs entstehen und danach niemand mehr nach `data/raw` schreibt. Die ersten zwei kommen mit Stufe 1, der Schlüssel mit Stufe 2.
+- Die vier Felder der Pipeline stehen am Angebot, weil IDs erst im letzten Schritt des Nachtlaufs entstehen und danach niemand mehr nach `data/raw` schreibt. Die ersten drei kommen mit Stufe 1, der Schlüssel mit Stufe 2.
 - Auf die Website gehören sie nicht. `toSiteData` (`src/domain/site-data.ts`) übernimmt heute jedes Feld und muss sie ausdrücklich weglassen.
 - Wer eine Regel zurücknimmt, schaltet sie ab und lässt die Felder im Schema. Es ist strikt, ohne sie wäre `data/offers.json` ungültig.
 - „Ende bekannt“ kommt aus der gelesenen Regel (Einzeltermine, Enddatum oder Anzahl), nicht aus dem Abstand zum Horizont.
@@ -255,10 +255,9 @@ Kein Fall wartet unbegrenzt, und keiner braucht einen Menschen, damit der Bestan
 | Sprung nach oben: Ein Anbieter hat mindestens doppelt so viele künftige Termine und 50 mehr. | Die Termine erscheinen, der Fall steht im Issue. | Ab Stufe 3 erscheint kein Termin ohne Beleg. |
 | Deutlich weniger Angebote | Einbruchschutz wie heute. | Wie heute. |
 
-- Ein laufender Kurs entfällt trotzdem,
-  - wenn der Richter ihn `fehlerhaft` nennt oder ein Mensch den Verlust hinnimmt (ADR 0041, Punkte 4 und 7),
-  - wenn seine Seite seit 14 Tagen weg ist (ADR 0033, Punkt 3) oder Anbieter oder Ort aus dem Katalog fallen,
-  - wenn sein Nachfolger schon da ist: ein Angebot am selben Ort mit ähnlichem Titel und mindestens 80 % gleichen künftigen Terminen.
+- Ein laufender Kurs entfällt trotzdem, wenn seine Seite seit 14 Tagen weg ist (ADR 0033, Punkt 3), wenn ein Mensch sie abgelehnt hat (`data/discover/`) oder wenn Anbieter oder Ort aus dem Katalog fallen.
+  - Hier standen zuerst drei weitere Ausnahmen: das Urteil `fehlerhaft`, ein hingenommener Verlust und ein Nachfolger. Plan 0068 (E2) lässt sie weg. Der Richter trennt `fehlerhaft` und `entfallen` nicht verlässlich, und ein vermeintlicher Nachfolger nähme dem Nutzer den gemerkten Eintrag.
+  - Für die Zuordnung zählt ein behaltener Kurs wie ein ruhendes Angebot. So bleiben alle anderen IDs, wie sie sind.
 - Das ID-Gate vergleicht seine beiden Builds ohne die Regel für laufende Kurse, sonst verdeckte sie echte Verluste.
 - Ein Sprung nach oben kam in 57 Nächten zehnmal vor: viermal mit den erfundenen Terminen der Wassermäuse, zweimal mit neuen Kursprogrammen, viermal mit neuen Wochenregeln. Ihn anzuhalten träfe also auch echte Termine.
 
@@ -278,7 +277,7 @@ Kein Fall wartet unbegrenzt, und keiner braucht einen Menschen, damit der Bestan
 |---|---|---|
 | Datenstände, die live gehen | 54 von 82, seit 12.12. 13 von 15 | 95 % |
 | Laufende Kurse, die bis zum letzten Termin bleiben | 60 von 128 (berichtigt in Plan 0066) | alle mit bekanntem Ende |
-| Angebote mit neuem Titel je Nacht | 26 % | höchstens 2 % |
+| Angebote mit neuem Titel je Nacht | 26 % | im Mittel höchstens 2 % |
 | Unveränderte Angebote mit anderen Angaben (11 Seitenwechsel, reine Ergänzungen zählen nicht) | 19 von 113 | höchstens 3 |
 | Verlorene IDs bei weiterlaufendem Angebot | etwa 20 je Woche | höchstens 3 je Woche |
 | Als „neu“ gemeldete Angebote, die es schon gab | 24 % | unter 5 % |
@@ -290,21 +289,21 @@ Fünf der sieben Messgrößen rechnet das Nachspielen (Stufe 0) aus der Git-Hist
 
 ### 57 Nächte nachgespielt
 
-Der Build ist reine Rechnung: Aus den gespeicherten Lesungen jeder Nacht (Git-Historie) entsteht ohne Modell wieder ein Bestand. So lässt sich jede Regel in unter einer Minute an allen Nächten prüfen. Gerechnet wurde mit dem heutigen Code, einmal ohne und einmal mit den Regeln aus Stufe 1.
+Der Build ist reine Rechnung: Aus den gespeicherten Lesungen jeder Nacht (Git-Historie) entsteht ohne Modell wieder ein Bestand. So lässt sich jede Regel in unter einer Minute an allen Nächten prüfen. Gerechnet wurde mit dem heutigen Code, einmal ohne und einmal mit den Regeln aus Stufe 1 (Fassung aus Plan 0068).
 
 | In 57 Nächten | heutiger Code | mit Stufe 1 |
 |---|---|---|
-| Titelwechsel | 5.769 | 255 |
-| Wechsel bei Kategorie und Themen | 1.782 | 76 |
-| Wechsel beim Preis | 2.037 | 225 |
-| Wechsel beim Alter | 569 | 99 |
+| Titelwechsel | 5.769 | 323 |
+| Wechsel bei Kategorie und Themen | 1.782 | 88 |
+| Wechsel beim Preis | 2.037 | 284 |
+| Wechsel beim Alter | 569 | 154 |
 | Laufende Kurse, die vorzeitig verschwinden | 43 | 0 |
 | Verlorene IDs | 137 | 137 |
 
-- An den IDs ändert Stufe 1 nichts. Dafür braucht es die Schlüssel.
+- An den IDs ändert Stufe 1 nichts, das ist Nacht für Nacht verglichen (Plan 0068). Dafür braucht es die Schlüssel.
 - **Drei Ideen fielen beim Nachspielen durch:**
   - Den Kurztext sofort mit festzuhalten: 49 von 355 Kurztexten nennen freie Plätze oder „ausgebucht“, das wäre schnell veraltet. Das geht erst, wenn der Prompt solche Angaben dort verbietet (Stufe 3).
-  - Angebote über den festgehaltenen Titel zuzuordnen: Das kostet 27 IDs mehr. Zugeordnet wird deshalb über den zuletzt gelesenen Titel.
+  - Angebote über den festgehaltenen Titel zuzuordnen: Das kostet 6 IDs mehr. Zugeordnet wird deshalb über den zuletzt gelesenen Titel.
   - Zwei Nächte zu warten, bevor ein Angebot entfällt: Von 151 kamen nur 13 in dieser Zeit zurück.
 
 ### Sagt das Modell „unbekannt“, wenn es darf?
@@ -321,13 +320,13 @@ Elf echte Seitenwechsel vom Dezember, 126 bekannte Angebote, davon 113 unveränd
 
 | | heute | mit den Regeln aus Stufe 1 | dazu Stufe 3 | Abgleich, zwei Durchgänge |
 |---|---|---|---|---|
-| Unveränderte Angebote unverändert gelassen (von 113) | 62 | 100 | 105 | 111 und 109 |
+| Unveränderte Angebote unverändert gelassen (von 113) | 62 | 99 | 104 | 111 und 109 |
 | Neue Angebote als neu gemeldet (von 8) | 8 | 8 | 8 | 6 und 6 |
 | Zu viel als neu gemeldet | 6 | 6 | offen | 3 und 1 |
 
 Die beiden mittleren Spalten sind nachgerechnet.
 
-- **Einfache Regeln kommen fast so weit wie der Abgleich.** Von den 8 übrigen Änderungen sind 7 einmalige Ergänzungen, etwa ein nachgetragener Preis.
+- **Einfache Regeln kommen fast so weit wie der Abgleich.** Von den 9 übrigen Änderungen sind 8 einmalige Ergänzungen, etwa ein nachgetragenes Alter.
 - Der Abgleich erkannte alle 11 echten Änderungen, übersah aber je Durchgang zwei neue Angebote. Meist schlug das Modell den Folgekurs dem bestehenden Kurs zu.
 
 Daraus folgt die Reihenfolge der Stufen: erst festhalten und belegen, dann messen, dann über den Abgleich entscheiden.
@@ -407,8 +406,8 @@ Umgesetzt ist dieser Plan, wenn Stufe 3 abgenommen ist. Was dann von den Stufen 
 |---|---|---|---|
 | 28 liegen gebliebene Datenstände | alle | | |
 | 43 verschwundene laufende Kurse | alle | | |
-| 5.769 Titelwechsel (nachgespielt) | 5.514 | | |
-| 51 grundlos geänderte Angebote (von 113) | 38 | | 5 |
+| 5.769 Titelwechsel (nachgespielt) | 5.446 | | |
+| 51 grundlos geänderte Angebote (von 113) | 37 | | 5 |
 | 4 Nächte mit erfundenen Terminen (Wassermäuse) | alle | | |
 | 158 verlorene IDs | | bis zu 123 | bis zu 18 |
 | 710 unbelegte Kurstermine | | alle | |
@@ -429,26 +428,26 @@ Beides wirkt ab der ersten Nacht nach der Umstellung. Die 15 vorhandenen Nächte
 Kein Punkt ändert Prompt, Antwortschema oder Modell. Punkt 2 erweitert den Datenvertrag. Punkt 3 und 7 ändern den Katalog, deshalb werden die Seiten dieser Anbieter einmal neu gelesen.
 
 1. **Weg für Daten in der CI** wie unter „Auslieferung“. Tests: `scripts/lib/ci-scope.test.ts` und `scripts/lib/ci-gates.test.ts`, darin die Liste der Datenpfade und der leere Unterschied.
-2. **Zwei Felder am Angebot:** zuletzt gelesener Titel und „Ende bekannt“. Auch die Ruhe merkt sich dann den gelesenen Titel (`scripts/pipeline/lib/resting.ts`). Tests: beides, und dass die Felder in den Daten der Website fehlen.
+2. **Drei Felder am Angebot:** zuletzt gelesener Titel, „Ende bekannt“ und seit wann keine Seite den Kurs mehr nennt. Auch die Ruhe merkt sich dann den gelesenen Titel (`scripts/pipeline/lib/resting.ts`). Tests: alle drei, und dass die Felder in den Daten der Website fehlen.
 3. **`lessons` abfragen** bei `schwimmschule-wassermaeuse-nuernberg`. Die geänderte Abfrage gilt als neue Seite (`unitIdOf` in `scripts/pipeline/lib/units.ts`) und läuft damit am ID-Gate vorbei. Deshalb werden die IDs vorher und nachher im Schattenlauf verglichen. Das kommt vor Punkt 4, denn bisher ist dort je Kurs nur der erste Termin bekannt.
-4. **Laufende Kurse behalten** nach der Regel unter „Was mit offenen Fällen geschieht“. Der Ort dafür ist Schritt 7 in `scripts/pipeline/lib/build-offers.ts`, die Übernahme aus dem Vorstand. Für gelesene Anbieter ist er heute gesperrt, weil ein Angebot mit neuer ID sonst doppelt erschiene. Die Sperre fällt nur für laufende Kurse, und davor steht die Suche nach einem Nachfolger. Tests in `scripts/pipeline/lib/build-offers.test.ts`: die Regel, jede Ausnahme und keine Dublette.
+4. **Laufende Kurse behalten** nach der Regel unter „Was mit offenen Fällen geschieht“. Der Ort dafür ist Schritt 7 in `scripts/pipeline/lib/build-offers.ts`, die Übernahme aus dem Vorstand. Für gelesene Anbieter ist er heute gesperrt, weil ein Angebot mit neuer ID sonst doppelt erschiene. Die Sperre fällt nur für laufende Kurse. Ein doppelter Eintrag stört kaum, denn begonnene Kurse zeigt nur die Merkliste (Plan 0068, E2). Tests: die Regel und jede Ausnahme.
 5. **Wortlaut festhalten:**
-   - Titel, Kategorie und Themen bleiben, wenn Wochentage, Uhrzeiten und Ort gleich sind und der neue Titel ähnlich ist (`scripts/pipeline/lib/similar.ts`). Sie bleiben nicht, wenn der alte Titel ein Datum, eine Anzahl, einen Preis, ein Alter oder einen Geburtszeitraum nennt, der sich geändert hat, oder wenn ein Titel die Belegung nennt.
-   - Fehlen in der neuen Lesung Alter oder Preis, bleibt die alte Angabe. Ein Preis mit denselben Beträgen behält seine Schreibweise. Das Alter aus einem Geburtszeitraum rechnet der Build weiter aus dem gelesenen Titel.
+   - Titel, Kategorie und Themen bleiben, wenn Wochentage, Anfangszeiten und Ort gleich sind und der neue Titel dasselbe meint (Kernwörter in `scripts/pipeline/lib/similar.ts`). Sie bleiben nicht, wenn der alte Titel ein Datum, eine Anzahl, einen Preis, ein Alter, einen Geburtszeitraum oder eine Gruppe nennt, die sich geändert hat, oder wenn ein Titel die Belegung nennt.
+   - Fehlen in der neuen Lesung Alter oder Preis, bleibt die alte Angabe. Ausnahme ist das Alter einer regelmäßigen Gruppe für einen Geburtszeitraum, denn es wandert mit der Zeit. Ein Preis mit denselben Beträgen behält seine Schreibweise. Das Alter aus einem Geburtszeitraum rechnet der Build weiter aus dem gelesenen Titel.
    - Nach einer neuen Fassung wird einmal neu formuliert, damit Korrekturen nach ADR 0030 ankommen. Dafür bekommt der Build die Einheiten mit neuer Fassung (`gatedUnits` in `scripts/pipeline/lib/id-gate.ts`).
-   - Tests: je Regel einer in `scripts/pipeline/lib/build-offers.test.ts`.
+   - Tests: je Bedingung einer (Plan 0068).
 6. **Sprung nach oben melden,** je Anbieter und im Wächter-Issue. Die heutige Prüfung (`checkPlausibility` in `src/domain/dataset.ts`) zählt nur Angebote im ganzen Bestand, da fallen 300 erfundene Termine nicht auf. Test: `scripts/pipeline/lib/watch.test.ts`.
 7. **Bestätigte Programmseiten aufnehmen** (Adressen in `evals/results.md`, Urteile vom 12. und 13.12.), mit demselben ID-Vergleich, denn eine neue Seite liest den ganzen Anbieter neu:
    - sofort: `brk-familienzentrum` und `hebanne-schulz`;
    - `post-sv-nuernberg`, sobald der Ort im Katalog steht;
    - `famalie-fuerth-familienzentrum`, sobald dort ein neuer Kursblock steht. Der letzte endete am 17.12.
 
-Abnahme nach vier Wochen: mindestens 95 % der Datenstände live, kein begonnener Kurs mit bekanntem Ende vorzeitig weg, höchstens 2 % neue Titel je Nacht.
+Abnahme nach vier Wochen: mindestens 95 % der Datenstände live, kein begonnener Kurs mit bekanntem Ende vorzeitig weg, im Mittel höchstens 2 % neue Titel je Nacht.
 
 ### Stufe 2 – Die größten Quellen zuerst
 
 1. **Fester Leser für die Familien-Bildungsstätte.** Code liest Kursnummer, Termine, Ort, Preis und Belegung. Das Modell schreibt Titel, Kurztext und Kategorie, einmal je Kurs.
-   - Die Kursnummer wird der erste Schlüssel. Damit kommen das dritte Feld und die Regeln aus „Wann ist es dasselbe Angebot?“.
+   - Die Kursnummer wird der erste Schlüssel. Damit kommen das vierte Feld und die Regeln aus „Wann ist es dasselbe Angebot?“.
    - Der Leser ersetzt acht der zwölf Terminseiten, die vier Kurslisten und die vier Suchseiten. Die vier eigenen Seiten der offenen Treffs nennen nur eine Wochenregel und bleiben beim Modell.
    - Steht ein Treff auch in der Kursliste (gleicher Ort, Wochentag und Beginn, ähnlicher Titel), wird daraus ein Angebot: bis zum letzten Listentermin mit den Terminen der Liste, danach mit der Wochenregel. Bei `Krabbelkäfer` und `FamilienOase` stimmen beide heute in allen 12 Terminen überein. Aus der doppelten `MilchZeit` wird eine mit fünf Terminen und dem Hinweis.
    - **ID-Gate:** Die Version des Lesers wird Teil der Fassung (`fassung` in `scripts/pipeline/lib/normalize.ts`), abgesichert durch einen Test wie `scripts/pipeline/lib/input-epoch.test.ts`. Sonst liefe jede spätere Änderung am Leser am Gate vorbei.
@@ -460,6 +459,7 @@ Abnahme nach vier Wochen: mindestens 95 % der Datenstände live, kein begonnener
    - Verlinkt die Seite eine Detailseite, ruft die Pipeline sie je Kurs einmal ab, bei der Einführung einmal für alle. Das Muster der Links steht im Katalog (neues Feld in `src/domain/schema.ts`). Erlaubt sind dieselbe Website und das bekannte Buchungssystem, nach robots.txt. Scheitert der Abruf, bleibt der alte Stand, und die nächste Nacht versucht es erneut.
    - Was danach unbelegt ist, entfällt. Die App zeigt „weitere Termine beim Anbieter“. Dafür kommt das Feld „Termine unvollständig“ dazu.
    - Eine Funktion in `src/domain` entscheidet damit für alle Stellen, dass weder eine Zahl noch ein Ende erscheint: Kachel, Detail, Vorschauseite, der Knopf „Alle 3 Kurstermine“, die Kalendertitel „(1/3)“ und der Schnellfilter „Endet bald“. Der Hinweis ist im Detail ein Link zur Anbieterseite. Geprüft wird mit Unit-Tests (die Funktion, die Kalenderdatei, der Schnellfilter), mit `/browser-review` (320 px, 200 % Text, dunkel) und den E2E-Specs `app`, `detail`, `merkliste-liste` und `teilen`.
+   - Dazu kommt ein Hinweis für Kurse, die keine Seite mehr nennt („Der Anbieter nennt diesen Kurs nicht mehr“).
    - Bis Stufe 3 erkennt der Build solche Kurse am Feld `format`. Einzelne, die das Modell als offene Gruppe einstuft, rutschen noch durch.
 
 Tests: der Leser an einem gekürzten Schnappschuss in `tests/fixtures/pipeline/`; die Tabelle „Wann ist es dasselbe Angebot?“ Zeile für Zeile; der Detailabruf mit erlaubter und mit fremder Adresse; `MilchZeit` als Fall für Liste gegen Regel.
@@ -509,7 +509,7 @@ Was von einem ADR abweicht, bekommt in seiner Stufe ein neues oder einen Nachtra
 
 - **Stufe 1:**
   - Datenweg und Messungen, die nur melden: ADR 0002, 0004, 0021 (Nr. 10) und 0023
-  - laufende Kurse: ADR 0033, 0041 und 0044
+  - laufende Kurse: ADR 0031, 0033, 0041 und 0044
   - Wortlaut und Felder am Angebot: ADR 0022, dazu die Invariante „Ein Datenvertrag“ in `docs/architecture.md`, denn „Ende bekannt“ ist abgeleitet und wird trotzdem gespeichert, und ein Alter bleibt stehen, auch wenn die Quelle es nicht mehr nennt
   - Seitenfinder schlägt nur vor: ADR 0033, Punkt 4, und ein Nachtrag in Plan 0049
 - **Stufe 2:** Schlüssel, fester Leser, Detailseite, nur belegte Kurstermine, Vorrang zwischen Seiten: ADR 0022, 0026, 0031, 0033, 0041 und 0044 (Punkt 6)
@@ -525,7 +525,7 @@ Jede Stufe zieht `docs/architecture.md` nach, Stufe 1 und 3 auch `CLAUDE.md` (We
 - **Festhalten hält auch Lesefehler fest.** Ein falscher Titel bleibt, bis sich der Kurs oder die Fassung ändert. Ab Stufe 3 hilft die Korrekturdatei.
 - **Die Website der Familien-Bildungsstätte wird umgebaut.** Dann schlägt die Selbstkontrolle an, und 17 % der Angebote stehen still, bis der Leser angepasst ist oder das Modell übernimmt.
 - **Ein Datenstand bricht das Layout.** Die Messung meldet es nach dem Deploy, und bis zur Reparatur ruckelt die Seite.
-- **Zwei parallele Kurse zur selben Zeit** könnten verwechselt werden. Dagegen steht die Titelprüfung, ohne sie zählt kein Nachfolger.
+- **Zwei parallele Kurse zur selben Zeit** könnten verwechselt werden. Dagegen steht die Titelprüfung.
 
 ## Entscheidungen des Nutzers
 
