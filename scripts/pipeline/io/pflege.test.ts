@@ -15,6 +15,7 @@ import { AngehaengtFile } from "../lib/katalog-budget.ts";
 import { AnhaengenFile, berichteteSeiten, PFLEGE_WIEDERHOLEN, PflegeLauf } from "../lib/pflege.ts";
 import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
+import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
 import { pflegeArgsError, runPflege } from "./pflege.ts";
 
@@ -147,13 +148,13 @@ const course = (name: keyof typeof COURSES) =>
 
 /**
  * Fake-Extraktor: Babymassage bzw. die Kurse aus `COURSES`, wenn der Text sie nennt, für Anbieter und ersten Ort der
- * Eingabe; `sourceUrl` ist die erste erlaubte URL
+ * Eingabe; `sourceUrl` ist die erste gelesene Seite
  */
 function extractor() {
   const seen: ExtractInput[] = [];
   const fn: Extractor = async (input) => {
     seen.push(input);
-    const src = input.allowedUrls[0] ?? URL_C;
+    const src = input.pageUrls[0] ?? URL_C;
     const p = input.provider;
     const own = { providerId: p.id, venueId: p.role === "anbieter" ? (p.venues[0]?.id ?? VENUE) : VENUE };
     const events = input.text.includes("Babymassage") ? [massage(src, own)] : [];
@@ -177,7 +178,7 @@ function extractor() {
             },
           }),
         );
-    return { outcome: { kind: "ok", events, model: "haiku" }, calls: [call] };
+    return { outcome: okOutcome(events), calls: [call] };
   };
   return { fn, seen };
 }
@@ -268,7 +269,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
       },
     ]);
     // Kennung im Beweis gleich der URL im Anhang (ohne utm_* und Fragment)
-    expect(seen.map((s) => s.unit)).toEqual([`seite:${URL_C}`]);
+    expect(seen.map(unitOfInput)).toEqual([`seite:${URL_C}`]);
     // Auszug nennt alle Seiten des Anbieters samt Kandidat (M1)
     const excerpt = seen[0]?.excerpt;
     expect(excerpt?.role === "anbieter" ? excerpt.programme.map((g) => g.url) : undefined).toEqual([URL_A, URL_C]);
@@ -409,7 +410,7 @@ describe("runPflege, Trockenlauf (Plan 0049, S1)", () => {
         [`${URL_C}?sid=2`]: MASSAGE,
       },
     });
-    expect(seen.map((s) => s.unit)).toEqual([`seite:${URL_C}`]);
+    expect(seen.map(unitOfInput)).toEqual([`seite:${URL_C}`]);
     expect(run.rows[0]?.kandidaten.map((k) => k.url)).toEqual([URL_C]);
   });
 
@@ -454,8 +455,7 @@ const emptyFirst =
   (times = 1) =>
   (fake: Extractor): Extractor => {
     let n = 0;
-    return async (input, signal) =>
-      n++ < times ? { outcome: { kind: "ok", events: [], model: "haiku" }, calls: [call] } : fake(input, signal);
+    return async (input, signal) => (n++ < times ? { outcome: okOutcome([]), calls: [call] } : fake(input, signal));
   };
 
 describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
@@ -534,7 +534,7 @@ describe("Nachtrag 4 im Pflegelauf (Plan 0049)", () => {
       let n = 0;
       return async (input, signal) =>
         n++ === 0
-          ? { outcome: { kind: "ok", events: [], model: "haiku" }, calls: [call] }
+          ? { outcome: okOutcome([]), calls: [call] }
           : n === 2
             ? { outcome: { kind: "abort", abort: "limit" }, calls: [call] }
             : fake(input, signal);
@@ -903,7 +903,7 @@ describe("Nachtrag 6, B im Pflegelauf (Plan 0049)", () => {
   /** Krabbeltreff Mi 9:30–12:00 von der Seite der Eingabe, sonst wie der Fake-Extraktor */
   const krabbel: (fake: Extractor) => Extractor = (fake) => async (input, signal) => {
     if (!input.text.includes("Krabbeltreff am Mittwoch")) return fake(input, signal);
-    const src = input.allowedUrls[0] ?? URL_K;
+    const src = input.pageUrls[0] ?? URL_K;
     const ev = event({
       title: "Krabbeltreff am Mittwoch",
       url: src,
@@ -918,7 +918,7 @@ describe("Nachtrag 6, B im Pflegelauf (Plan 0049)", () => {
         skipHolidays: false,
       },
     });
-    return { outcome: { kind: "ok", events: [ev], model: "haiku" }, calls: [call] };
+    return { outcome: okOutcome([ev]), calls: [call] };
   };
 
   it("Überschneidung: nur berichtet, nicht in wuerde-anhaengen.json, Zustand deckungsgleich; die Unterseite auch (Nachtrag 6, B)", async () => {

@@ -1,0 +1,198 @@
+{
+ "basis": "von Hand gebaut (synthetisch), siehe NOTES.md",
+ "window": {
+  "from": "2026-12-21",
+  "to": "2027-03-31"
+ },
+ "offers": [
+  {
+   "id": "49pa6qci",
+   "title": "Babytreff",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "regelmaessig",
+   "registration": "ohne-anmeldung",
+   "cost": "kostenlos",
+   "category": "treffs-cafes",
+   "topics": [
+    "elterntreff",
+    "hebamme"
+   ],
+   "availability": {
+    "status": "ohne-anmeldung"
+   },
+   "starts": [
+    "2026-12-22T09:30:00+01:00",
+    "2027-01-12T09:30:00+01:00",
+    "2027-01-19T09:30:00+01:00",
+    "2027-01-26T09:30:00+01:00",
+    "2027-02-02T09:30:00+01:00",
+    "2027-02-16T09:30:00+01:00",
+    "2027-02-23T09:30:00+01:00",
+    "2027-03-02T09:30:00+01:00",
+    "2027-03-09T09:30:00+01:00",
+    "2027-03-16T09:30:00+01:00"
+   ]
+  },
+  {
+   "id": "eai7gfm6",
+   "title": "Eltern-Kind-Café",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "regelmaessig",
+   "registration": "ohne-anmeldung",
+   "cost": "kostenpflichtig",
+   "category": "treffs-cafes",
+   "topics": [
+    "elterncafe"
+   ],
+   "availability": {
+    "status": "ohne-anmeldung"
+   },
+   "starts": [
+    "2027-01-15T09:30:00+01:00",
+    "2027-01-22T09:30:00+01:00",
+    "2027-01-29T09:30:00+01:00",
+    "2027-02-05T09:30:00+01:00",
+    "2027-02-19T09:30:00+01:00",
+    "2027-02-26T09:30:00+01:00",
+    "2027-03-05T09:30:00+01:00",
+    "2027-03-12T09:30:00+01:00",
+    "2027-03-19T09:30:00+01:00"
+   ]
+  },
+  {
+   "id": "i01773xr",
+   "title": "Fasching für die Kleinsten",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "einmalig",
+   "registration": "ohne-anmeldung",
+   "cost": "kostenpflichtig",
+   "category": "musik",
+   "topics": [
+    "musik"
+   ],
+   "availability": {
+    "status": "ohne-anmeldung"
+   },
+   "starts": [
+    "2027-02-05T15:00:00+01:00"
+   ]
+  },
+  {
+   "id": "c1wnsbp7",
+   "title": "Frühstück für Familien mit Babys",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "einmalig",
+   "registration": "mit-anmeldung",
+   "cost": "kostenpflichtig",
+   "category": "treffs-cafes",
+   "topics": [
+    "elterncafe"
+   ],
+   "availability": {
+    "status": "unbekannt"
+   },
+   "starts": [
+    "2027-01-24T10:00:00+01:00"
+   ]
+  },
+  {
+   "id": "mgleyo3g",
+   "title": "Krabbelgruppe Igel",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "regelmaessig",
+   "registration": "ohne-anmeldung",
+   "cost": "kostenlos",
+   "category": "krabbel-spielgruppen",
+   "topics": [
+    "krabbelgruppe"
+   ],
+   "availability": {
+    "status": "ohne-anmeldung"
+   },
+   "starts": [
+    "2026-12-21T09:30:00+01:00",
+    "2027-01-11T09:30:00+01:00",
+    "2027-01-18T09:30:00+01:00",
+    "2027-01-25T09:30:00+01:00",
+    "2027-02-01T09:30:00+01:00",
+    "2027-02-15T09:30:00+01:00",
+    "2027-02-22T09:30:00+01:00",
+    "2027-03-01T09:30:00+01:00",
+    "2027-03-08T09:30:00+01:00",
+    "2027-03-15T09:30:00+01:00"
+   ]
+  },
+  {
+   "id": "v7q7bxfo",
+   "title": "Papazeit",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "regelmaessig",
+   "registration": "ohne-anmeldung",
+   "cost": "kostenlos",
+   "category": "treffs-cafes",
+   "topics": [
+    "vaeter",
+    "elterntreff"
+   ],
+   "availability": {
+    "status": "ohne-anmeldung"
+   },
+   "starts": [
+    "2027-01-14T09:00:00+01:00",
+    "2027-01-21T09:00:00+01:00",
+    "2027-01-28T09:00:00+01:00",
+    "2027-02-04T09:00:00+01:00",
+    "2027-02-18T09:00:00+01:00",
+    "2027-02-25T09:00:00+01:00",
+    "2027-03-04T09:00:00+01:00",
+    "2027-03-11T09:00:00+01:00",
+    "2027-03-18T09:00:00+01:00"
+   ]
+  },
+  {
+   "id": "tj13gfrh",
+   "title": "Singen mit den Kleinsten",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "regelmaessig",
+   "registration": "ohne-anmeldung",
+   "cost": "kostenlos",
+   "category": "musik",
+   "topics": [
+    "singen"
+   ],
+   "availability": {
+    "status": "ohne-anmeldung"
+   },
+   "starts": [
+    "2026-12-23T10:00:00+01:00",
+    "2027-01-13T10:00:00+01:00",
+    "2027-01-20T10:00:00+01:00",
+    "2027-01-27T10:00:00+01:00"
+   ]
+  },
+  {
+   "id": "k3w9yd2m",
+   "title": "Yoga mit Baby",
+   "venueId": "familientreffpunkt-beispiel",
+   "format": "kurs",
+   "registration": "mit-anmeldung",
+   "cost": "kostenpflichtig",
+   "category": "bewegung",
+   "topics": [
+    "yoga-mit-baby"
+   ],
+   "availability": {
+    "status": "unbekannt"
+   },
+   "starts": [
+    "2027-02-02T10:15:00+01:00",
+    "2027-02-09T10:15:00+01:00",
+    "2027-02-16T10:15:00+01:00",
+    "2027-02-23T10:15:00+01:00",
+    "2027-03-02T10:15:00+01:00",
+    "2027-03-09T10:15:00+01:00",
+    "2027-03-16T10:15:00+01:00"
+   ]
+  }
+ ]
+}

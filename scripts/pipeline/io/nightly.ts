@@ -21,10 +21,10 @@ import {
   NIGHT_BRAKES,
   summarizeCosts,
 } from "../lib/cost.ts";
-import { type Attached, withAttached } from "../lib/details.ts";
+import { type DetailPages, withDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited } from "../lib/fetch.ts";
-import { gatedUnits } from "../lib/id-gate.ts";
+import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
 import type { ProviderRaw } from "../lib/raw.ts";
@@ -80,16 +80,18 @@ export interface NightlyOptions {
   strongRetry?: boolean;
   /** Anbieter, deren Umstellung auf V2 erzwungen wird (Plan 0048, E7, `--umstellen` nach Prüfung) */
   forceMigrate?: readonly string[];
+  /** Anbieter, deren Seiten ganz neu gelesen werden, auch unverändert (`--neu-lesen`, Plan 0071, E10) */
+  reread?: readonly string[];
   /**
    * ID-Gate (ADR 0041; Plan 0049, Nachtrag 2): mit Richter an. `pipeline nightly` setzt ihn; ohne (Tests älterer
-   * Regeln) übernimmt der Lauf neue Fassungen wie vor dem Gate.
+   * Regeln) übernimmt der Lauf jedes Ergebnis wie vor dem Gate.
    */
   judge?: Judge;
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;
   /**
-   * Abrufart des Laufs (`--abruf`, `setAbruf`): geht in die Fassung des ID-Gates, nicht in den Schlüssel (Arch-Review 2,
-   * M2). Ohne Angabe die des Nachtlaufs (`neu`).
+   * Abrufart des Laufs (`--abruf`, `setAbruf`): Teil der Fassung, die das ID-Gate vergleicht (Arch-Review 2, M2). Ohne
+   * Angabe die des Nachtlaufs (`neu`).
    */
   abruf?: Abruf;
   /** Datei für das verschlüsselte Archiv der abgerufenen Seiten (Plan 0066, E3); ohne: nichts gesammelt */
@@ -111,7 +113,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const byId = new Map(catalog.map((p) => [p.id, p] as const));
   const previous = readPreviousOffers(join(o.dataDir, "offers.json"));
   const brakes = o.brakes ?? NIGHT_BRAKES;
-  // Zustand vor dem Lauf für das ID-Gate: Vergleich der Fassungen und Stand (b)
+  // Zustand vor dem Lauf für das ID-Gate: was gated ist, und Stand (b)
   const before = o.judge ? readRawDir(rawDir) : {};
 
   const plan = planFetch(catalog, { today: o.today, ...(o.only ? { only: o.only } : {}) });
@@ -153,13 +155,14 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   let brake: BrakeKind | undefined;
   let cached = 0;
   const units: NonNullable<NightlyReport["units"]> = {};
-  const attached: Record<string, Record<string, Attached>> = {};
+  const readings: NonNullable<NightlyReport["readings"]> = {};
+  const details: Record<string, Record<string, DetailPages>> = {};
   const migrations: Record<string, string> = {};
-  const gaps: NonNullable<NightlyReport["gaps"]> = {};
   const span = nightlyWindow(o.today).freeDaysSpan;
   // vor den Einheiten geladen: `hasFuture` (E5) braucht sie, der Build danach dieselben
   const freeDays = await (o.freeDays ?? loadFreeDays)(span.from, span.to);
   const force = new Set(o.forceMigrate ?? []);
+  const reread = new Set(o.reread ?? []);
   const work = plan.providers.flatMap((p) => {
     const provider = byId.get(p.id);
     const input = fetched.inputs[p.id];
@@ -203,6 +206,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           mayContinue: mayGo,
           ...(o.strongRetry ? { mayRetry: mayGo } : {}),
           forceMigrate: force.has(provider.id),
+          reread: reread.has(provider.id),
           ...(o.accepted ? { acceptHeld: (since: string) => o.accepted?.(provider.id, since) !== undefined } : {}),
           ...(o.abruf ? { abruf: o.abruf } : {}),
           freeDays,
@@ -215,9 +219,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         if (r.kind === "done") {
           results[provider.id] = r.result;
           units[provider.id] = r.units;
-          if (r.attached) attached[provider.id] = r.attached;
+          readings[provider.id] = r.readings;
+          if (r.details) details[provider.id] = r.details;
           if (r.migration) migrations[provider.id] = r.migration;
-          if (r.gaps) gaps[provider.id] = r.gaps;
           // verwaiste Einheiten (geänderte URL) entfallen mit Hinweis (E6; Arch-Review 2 und 3, m1)
           const notes = [
             ...(r.warnings ?? []),
@@ -226,13 +230,11 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           if (notes.length > 0) warnings[provider.id] = notes;
           if (!r.called && r.result !== "ausgefallen") cached++;
         } else if (r.kind === "abort") {
-          if (r.gaps) gaps[provider.id] = r.gaps;
           if (r.warnings) warnings[provider.id] = r.warnings;
           results[provider.id] = "abort";
           abort ??= r.abort;
           controller.abort();
         } else {
-          if (r.gaps) gaps[provider.id] = r.gaps;
           if (r.warnings) warnings[provider.id] = r.warnings;
           results[provider.id] = "abgebrochen";
         }
@@ -282,7 +284,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       freeDays,
       sources,
       inputs: Object.fromEntries(
-        Object.entries(fetched.inputs).map(([id, input]) => [id, withAttached(input, attached[id])]),
+        Object.entries(fetched.inputs).map(([id, input]) => [id, withDetails(input, details[id])]),
       ),
       judge: o.judge,
       signal: judgeSignal,
@@ -313,8 +315,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     durationMs: Math.round(performance.now() - started),
     results,
     units,
+    readings,
     ...(Object.keys(migrations).length > 0 ? { migrations } : {}),
-    ...(Object.keys(gaps).length > 0 ? { gaps } : {}),
     calls,
     warnings,
     cached,
@@ -353,7 +355,7 @@ async function buildFromRaw(o: {
   today: string;
   now: () => string;
   sources: BuildInput["sources"];
-  /** Zustand vor dem Lauf: Einheiten mit neuer Fassung bekommen einmal ihren neuen Wortlaut (Plan 0068, E3) */
+  /** Zustand vor dem Lauf: Wo der Lauf die ganze Seite neu las, gilt einmal ihr neuer Wortlaut (Plan 0068, E3) */
   before?: Readonly<Record<string, ProviderRaw>>;
   /** Trockenlauf: Zustand dieses Laufs aus `overlayDir` überlagert data/raw, offers.json nach `target` */
   dryRun?: { overlayDir: string; target: string };
@@ -383,8 +385,8 @@ async function buildFromRaw(o: {
     generatedAt: o.now(),
     sources: o.sources,
     rejected: refused.rejected,
-    // nach dem Gate gelesen: Eine gehaltene Einheit steht hier mit ihrer alten Fassung
-    newVersion: gatedUnits(o.before ?? {}, raws),
+    // nach dem Gate gelesen: Eine gehaltene Einheit steht hier mit ihrem alten Stand
+    newVersion: rereadUnits(o.before ?? {}, raws),
   });
   let written: string | undefined;
   if (file) {

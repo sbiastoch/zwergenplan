@@ -502,6 +502,74 @@
                       "minLength": 1
                     }
                   },
+                  "read": {
+                    "type": "object",
+                    "properties": {
+                      "whole": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      "excerpt": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "lines": {
+                        "type": "string",
+                        "pattern": "^(?:[A-Za-z0-9_-]{6})*$"
+                      },
+                      "days": {
+                        "type": "string"
+                      },
+                      "at": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "other": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "enum": [
+                            "ab-3",
+                            "ohne-kind",
+                            "vorbei",
+                            "abgesagt",
+                            "fremd",
+                            "kein-kinderangebot",
+                            "ohne-termin"
+                          ]
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "details": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "additionalProperties": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "doubts": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "whole",
+                      "excerpt",
+                      "lines",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
                   "model": {
                     "type": "string",
                     "minLength": 1
@@ -968,6 +1036,74 @@
                   ]
                 }
               },
+              "read": {
+                "type": "object",
+                "properties": {
+                  "whole": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "lines": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9_-]{6})*$"
+                  },
+                  "days": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "other": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "enum": [
+                        "ab-3",
+                        "ohne-kind",
+                        "vorbei",
+                        "abgesagt",
+                        "fremd",
+                        "kein-kinderangebot",
+                        "ohne-termin"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "details": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "doubts": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "whole",
+                  "excerpt",
+                  "lines",
+                  "at"
+                ],
+                "additionalProperties": false
+              },
               "partsHash": {
                 "type": "string",
                 "minLength": 1
@@ -990,6 +1126,74 @@
                       "type": "string",
                       "minLength": 1
                     }
+                  },
+                  "read": {
+                    "type": "object",
+                    "properties": {
+                      "whole": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      "excerpt": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "lines": {
+                        "type": "string",
+                        "pattern": "^(?:[A-Za-z0-9_-]{6})*$"
+                      },
+                      "days": {
+                        "type": "string"
+                      },
+                      "at": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "other": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "enum": [
+                            "ab-3",
+                            "ohne-kind",
+                            "vorbei",
+                            "abgesagt",
+                            "fremd",
+                            "kein-kinderangebot",
+                            "ohne-termin"
+                          ]
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "details": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "additionalProperties": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "doubts": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "whole",
+                      "excerpt",
+                      "lines",
+                      "at"
+                    ],
+                    "additionalProperties": false
                   },
                   "model": {
                     "type": "string",
@@ -2017,6 +2221,74 @@
                 "type": "string",
                 "minLength": 1
               }
+            },
+            "read": {
+              "type": "object",
+              "properties": {
+                "whole": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lines": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_-]{6})*$"
+                },
+                "days": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "other": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "ab-3",
+                      "ohne-kind",
+                      "vorbei",
+                      "abgesagt",
+                      "fremd",
+                      "kein-kinderangebot",
+                      "ohne-termin"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "details": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "doubts": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "whole",
+                "excerpt",
+                "lines",
+                "at"
+              ],
+              "additionalProperties": false
             },
             "model": {
               "type": "string",

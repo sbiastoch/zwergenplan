@@ -73,7 +73,7 @@ export interface BuildInput {
    * Fehlt es, bleibt keiner (Vergleichsbuilds von ID-Gate und Pflege).
    */
   keepRunning?: { raws: Readonly<Record<string, ProviderRaw>>; rejected: readonly RejectedPage[] } | undefined;
-  /** Batches aus Einheiten mit neuer Fassung: Ihre Angebote behalten den Wortlaut nicht (Plan 0068, E3) */
+  /** Batches aus Einheiten, die dieser Lauf ganz neu las: Ihre Angebote behalten den Wortlaut nicht (Plan 0068, E3) */
   freshBatches?: ReadonlySet<string> | undefined;
 }
 
@@ -205,7 +205,7 @@ export function buildFromState(o: {
   rejected?: readonly RejectedPage[];
   /** `false` in Vergleichsbuilds (ID-Gate, Pflege): Dort zählt nur, was die Seiten nennen (Plan 0068, E2) */
   keepRunning?: false;
-  /** Einheiten mit neuer Fassung (`gatedUnits`): Dort gilt der neue Wortlaut (Plan 0068, E3) */
+  /** Einheiten, deren Seite der Lauf ganz neu las (`rereadUnits`): Dort gilt der neue Wortlaut (Plan 0068, E3) */
   newVersion?: ReadonlyMap<string, ReadonlySet<string>>;
 }): {
   file?: OffersFile;
@@ -722,8 +722,8 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   }
   const merged: Candidate[] = [];
   for (const [key, group] of byKey) {
-    const sorted = [...group].sort((a, b) => a.rank - b.rank || a.order - b.order);
-    const [best, ...rest] = sorted as [Candidate, ...Candidate[]];
+    const [best, ...rest] = [...group].sort((a, b) => a.rank - b.rank || a.order - b.order);
+    if (!best) continue;
     let offer = best.offer;
     let keep = best;
     for (const other of rest) {
@@ -799,7 +799,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
     const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from) } : o;
     const read = courseCohortAge(withListedAt(back, old, restingById.get(o.id), input));
-    // nach einer neuen Fassung gilt einmal ihr Wortlaut (Plan 0068, E3)
+    // nach einer ganzen Lesung gilt einmal ihr Wortlaut (Plan 0068, E3; Plan 0071, E10)
     const fresh = input.freshBatches?.has(report.origins[o.id] ?? "") === true;
     if (old === undefined || fresh) return read;
     return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() });

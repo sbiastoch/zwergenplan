@@ -11,7 +11,8 @@
  */
 import { z } from "zod";
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { type CallRecord, callRecordOf, type ModelReply, messageExcerpt } from "./extract.ts";
+import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
+import { messageExcerpt } from "./message.ts";
 import type { RawEvent } from "./raw.ts";
 import { type InputLayout, splitInput } from "./split.ts";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
+import { type ExpandWindow, expandSchedule, fitCount, Schedule, withStatedSpan } from "./schedule.ts";
 
 const WINDOW: ExpandWindow = {
   to: "2026-12-31",
@@ -170,5 +170,113 @@ describe("expandSchedule", () => {
         skipHolidays: false,
       }),
     ).toThrow("until");
+  });
+});
+
+/** Herbst- und Weihnachtsferien 2026/27 mit ihren Feiertagen, dazu ein Feiertag außerhalb der Ferien */
+const FREE: Record<string, string> = {
+  ...Object.fromEntries(["02", "03", "04", "05", "06"].map((d) => [`2026-11-${d}`, "Herbstferien"])),
+  ...Object.fromEntries(["24", "28", "29", "30", "31"].map((d) => [`2026-12-${d}`, "Weihnachtsferien"])),
+  ...Object.fromEntries(["04", "05", "07", "08"].map((d) => [`2027-01-${d}`, "Weihnachtsferien"])),
+  "2026-12-25": "1. Weihnachtsfeiertag",
+  "2027-01-01": "Neujahr",
+  "2027-01-06": "Heilige Drei Könige",
+  "2027-03-26": "Karfreitag",
+  "2027-05-06": "Christi Himmelfahrt",
+};
+const weekly = (over: object) =>
+  Schedule.parse({
+    kind: "weekly",
+    weekdays: ["WE"],
+    start: "10:00",
+    from: "2026-10-21",
+    skipHolidays: false,
+    ...over,
+  });
+
+describe("withStatedSpan: Der Kurs geht so lange, wie es dasteht", () => {
+  const friday = (over = {}) => weekly({ weekdays: ["FR"], from: "2026-11-20", count: 7, ...over });
+  const span = (s: Schedule, text: string) => withStatedSpan(s, text, FREE);
+
+  it("ergänzt das Ende, wenn das Modell nur die Anzahl nennt", () => {
+    const text = "20.11.–22.01. · Fr 11:30–12:30 Uhr · 7 Einheiten";
+    expect(span(friday(), text)).toEqual(friday({ until: "2027-01-22" }));
+    // Läuft er schon und nennt es den nächsten Termin als Beginn, zählt die Anzahl trotzdem ab dem ersten
+    expect(span(friday({ from: "2027-01-08" }), text)).toEqual(friday({ until: "2027-01-22" }));
+  });
+
+  it("nur wenn die Anzahl in den Zeitraum passt", () => {
+    // Zehn Freitage, davon drei in den Weihnachtsferien
+    for (const count of [7, 8, 9, 10])
+      expect(span(friday({ count }), "20.11.–22.01.")).toEqual(friday({ count, until: "2027-01-22" }));
+    for (const count of [6, 11]) {
+      const s = friday({ count });
+      expect(span(s, "20.11.–22.01."), `${count} Termine`).toBe(s);
+    }
+    // Das Quartal endet an einem Donnerstag, der Kurs an einem Montag davor
+    const mondays = weekly({ weekdays: ["MO"], from: "2026-10-05", count: 11 });
+    expect(span(mondays, "Mo 05.10.–31.12.2026, 11 Termine")).toEqual({ ...mondays, until: "2026-12-31" });
+    // „und“ heißt: Er geht nach der Pause weiter
+    const two = friday({ from: "2026-10-09", count: 14 });
+    expect(span(two, "Fr 09.10.–18.12. und 15.01.–05.02., 14 Termine")).toBe(two);
+    const monday = weekly({ weekdays: ["MO"], from: "2027-01-11", count: 8 });
+    expect(span(monday, "Winterblock 11.01.–26.03.2027\nMo 9:00 PEKiP, 8 Treffen")).toBe(monday);
+    // Was die Seite ausnimmt, fehlt zusätzlich
+    const pause = { count: 6, except: ["2026-12-04"] };
+    expect(span(friday(pause), "20.11.–22.01.")).toEqual(friday({ ...pause, until: "2027-01-22" }));
+  });
+
+  it("lässt alles andere, wie es ist", () => {
+    const dates = Schedule.parse({ kind: "dates", dates: [{ start: "2026-11-20T10:00" }] });
+    for (const s of [dates, friday({ until: "2027-01-15" }), friday({ count: undefined })])
+      expect(span(s, "20.11.–22.01.")).toBe(s);
+    const open = friday();
+    expect(span(open, "ab 20.11., 7 Einheiten")).toBe(open);
+  });
+});
+
+describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
+  it("die Anzahl zeigt, ob die Ferien ausfallen, und bleibt an der Regel", () => {
+    const until = "2027-01-20";
+    // Mittwochs vom 21.10. bis 20.01.: 14 Wochen, davon drei in den Ferien
+    for (const skipHolidays of [true, false]) {
+      expect(fitCount(weekly({ until, count: 14, skipHolidays }), FREE)).toEqual(weekly({ until, count: 14 }));
+      const paused = weekly({ until, count: 11, skipHolidays: true });
+      expect(fitCount(weekly({ until, count: 11, skipHolidays }), FREE)).toEqual(paused);
+    }
+  });
+
+  it("Ausnahmen der Seite zählen mit", () => {
+    const s = { until: "2026-11-25", except: ["2026-10-28"] };
+    expect(fitCount(weekly({ ...s, count: 4 }), FREE)).toEqual(weekly({ ...s, count: 4, skipHolidays: true }));
+    expect(fitCount(weekly({ ...s, count: 5 }), FREE)).toEqual(weekly({ ...s, count: 5 }));
+  });
+
+  it("der genannte letzte Tag findet statt, auch wenn die Anzahl ohne ihn aufginge", () => {
+    const s = { from: "2026-10-14", until: "2026-11-04" };
+    expect(fitCount(weekly({ ...s, count: 3 }), FREE)).toEqual(weekly(s));
+    // Fällt das genannte Ende auf einen anderen Wochentag, zählt nur die Anzahl
+    const friday = weekly({ ...s, until: "2026-11-06", count: 3 });
+    expect(fitCount(friday, FREE)).toMatchObject({ skipHolidays: true, count: 3 });
+  });
+
+  it("geht es mit keiner Lesart auf, gilt das Ende", () => {
+    for (const count of [12, 13])
+      for (const skipHolidays of [true, false]) {
+        const s = { until: "2027-01-20", skipHolidays };
+        expect(fitCount(weekly({ ...s, count }), FREE)).toEqual(weekly(s));
+      }
+  });
+
+  it("hat der Zeitraum für die Anzahl keinen Platz oder zu viel, bleibt sie stehen: Es gilt, was zuerst erreicht ist", () => {
+    for (const count of [3, 9]) {
+      const s = weekly({ until: "2026-11-25", count });
+      expect(fitCount(s, FREE)).toEqual(s);
+    }
+  });
+
+  it("ohne Ende, ohne Anzahl und bei einzelnen Tagen bleibt alles", () => {
+    const dates = Schedule.parse({ kind: "dates", dates: [{ start: "2026-10-21T10:00" }] });
+    for (const s of [weekly({ count: 5 }), weekly({ until: "2026-11-25" }), dates]) expect(fitCount(s, FREE)).toBe(s);
   });
 });

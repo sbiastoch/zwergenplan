@@ -52,7 +52,7 @@ describe("unitIdOf (E1)", () => {
 });
 
 describe("caseUnits (Eval je Einheit)", () => {
-  it("erlaubte URLs je Einheit wie im Nachtlauf: eigene Seiten, Kandidaten getrennt, Weiterleitungsziele für alle", () => {
+  it("je Einheit ihre eigenen Seiten, neu nummeriert; Kandidaten getrennt", () => {
     const p = anbieter([page("https://example.org/a"), page("https://example.org/b")]);
     const cand = {
       source: "stadt-vk" as const,
@@ -72,17 +72,11 @@ describe("caseUnits (Eval je Einheit)", () => {
       text: `## Seite 1: https://example.org/a (html)\nA\n\n## Seite 2: https://example.org/b (html)\nB\n\n## Kandidaten (1)\n${JSON.stringify(cand)}`,
       pageUrls: ["https://example.org/a", "https://example.org/b"],
       candidates: [cand],
-      allowedUrls: [
-        "https://example.org/a",
-        "https://example.org/b",
-        "https://example.org/a/neu",
-        "https://stadt.de/1",
-      ],
     });
-    expect(units.map((u) => [u.def.id, u.allowedUrls])).toEqual([
-      ["seite:https://example.org/a", ["https://example.org/a", "https://example.org/a/neu"]],
-      ["seite:https://example.org/b", ["https://example.org/b", "https://example.org/a/neu"]],
-      ["kandidaten", ["https://stadt.de/1", "https://example.org/a/neu"]],
+    expect(units.map((u) => [u.def.id, u.pageUrls, u.candidates.length])).toEqual([
+      ["seite:https://example.org/a", ["https://example.org/a"], 0],
+      ["seite:https://example.org/b", ["https://example.org/b"], 0],
+      ["kandidaten", [], 1],
     ]);
     expect(units[1]?.text).toBe("## Seite 1: https://example.org/b (html)\nB");
   });

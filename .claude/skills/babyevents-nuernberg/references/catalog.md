@@ -26,8 +26,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 | `url` | darf `{von}`/`{bis}` enthalten (Monatsanfang bis +13 Monate); `pipeline fetch-page` setzt sie ein. Keine Platzhalter in URLs von Sammelkalendern mit `adapter` |
 | `kind` | Format: `html`, `pdf`, `ical`, `json-api` |
 | `render: browser` | Seite braucht JavaScript (früher `kind: js`); Eversports-Widgets mit 403 per Skript gehören hierher |
-| `reader` | fester Leser aus dem Code statt des Modells (ADR 0047), heute nur `fbs`; nur mit `kind: html` und `use: termine`, ohne `render` und `request`. Der `hint` bleibt stehen: Wer die Zeile löscht, stellt die Seite zurück aufs Modell. |
-| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf liest die passenden Links mit, höchstens 20. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Nur mit `kind: html` und `use: termine`, ohne `reader`, auf derselben Website. |
+| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf holt die passenden Links jede Nacht mit, höchstens 20 je Seite, und merkt, wenn sich eine Kursseite ändert. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Nur mit `kind: html` und `use: termine`, auf derselben Website. |
 | `use` | `termine` (Abruf und Prompt), `verfuegbarkeit` (nur Plätze), `info` (Linkhub, Erklärseite, Spiegelseite; nicht abgerufen) |
 | `request` | POST mit JSON-Body (Kursorganizer-GraphQL); vor dem Eintragen einmal per `curl` prüfen |
 | `blocked` | `{ reason, since }`, nur mit Abrufbeleg auch im Browser (Login, Bot-Schutz) |
@@ -43,7 +42,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 - Der Hauptort hat die Anbieter-ID als `id`, weitere Orte `<anbieter>-<slug>`. IDs sind dauerhaft und stecken im Zuordnungsschlüssel der Angebots-IDs (ADR 0022). Wird ein Ort umbenannt, bleibt die `id`.
 - Ein neuer Ort braucht Koordinaten: `pnpm pipeline geocode "Straße Nr, PLZ Nürnberg" --region nuernberg` liefert `lat`, `lon`, `district` und die Stufe (Standard-Region `nuernberg`; ein Ort ohne Postadresse mit `--venue "Ritterbad"`). Nominatim erlaubt höchstens 4 Anfragen pro Minute: zwischen zwei Aufrufen 15 s warten; Treffer sind gecacht. Nie gleichzeitig mit einem Entdecken-Lauf in Actions oder einem lokalen Eval.
 - `venues[].hint` (höchstens 200 Zeichen, ohne Datum) sagt dem Crawler, was an diesem Ort stattfindet („Babymassage freitags, Krabbelgruppen“). Ist die Koordinate nur ungefähr (Park, Straßenmitte), steht das in `notes`.
-- Ein neuer Ort braucht einen `venues`-Eintrag; der nächste Nachtlauf ordnet die Termine zu, weil der geänderte Katalogauszug den Eingabe-Hash ändert.
+- Ein neuer Ort braucht einen `venues`-Eintrag; der nächste Nachtlauf ordnet die Termine zu, denn ein geänderter Katalogauszug lässt die Seiten ganz neu lesen.
 
 ## Änderungen an Quellen umsetzen
 

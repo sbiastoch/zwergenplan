@@ -43,8 +43,20 @@ const provider: Anbieter = {
   verified: "2026-12-01",
 };
 
-/** Antwort des Modells zum einzigen Kurs der Liste; ohne `until` kennt es sein Ende nicht */
-const course = (until?: string, from = "2027-01-15") => ({
+/** Zeile der Liste, in der der einzige Kurs steht; 1 und 2 sind Überschriften, 3 steuert den Ersatz des Modells */
+const LINES = "5";
+const schedule = (until?: string, from = "2027-01-15") => ({
+  kind: "weekly",
+  weekdays: ["FR"],
+  start: "10:00",
+  end: "10:45",
+  from,
+  ...(until ? { until } : {}),
+  skipHolidays: true,
+});
+/** Antworten des Modells: Der Kurs ist neu, er ist noch derselbe, er hat andere Termine. Ohne `until` ist kein Ende bekannt */
+const course = (until?: string, from?: string) => ({
+  lines: LINES,
   venueId: "bad",
   title: "Babyschwimmen",
   summary: "Wassergewöhnung für Babys mit einem Elternteil.",
@@ -54,18 +66,14 @@ const course = (until?: string, from = "2027-01-15") => ({
   registration: "mit-anmeldung",
   cost: "kostenpflichtig",
   url: `${DETAIL}1`,
-  sourceUrl: until ? `${DETAIL}1` : LIST,
   availability: { status: "frei" },
-  schedule: {
-    kind: "weekly",
-    weekdays: ["FR"],
-    start: "10:00",
-    end: "10:45",
-    from,
-    ...(until ? { until } : {}),
-    skipHolidays: true,
-  },
+  schedule: schedule(until, from),
 });
+const isNew = (until?: string, from?: string) => ({ known: [], events: [course(until, from)], other: [] });
+const reply = (known: object) => ({ known: [{ key: "K1", lines: LINES, ...known }], events: [], other: [] });
+const same = reply({ state: "gleich" });
+const changed = (until?: string, from?: string) =>
+  reply({ state: "geaendert", changes: { schedule: schedule(until, from) } });
 const PERIOD = "Der Kurs läuft vom 15.01.2027 bis zum 12.02.2027.";
 const DAYS = ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05", "2027-02-12"];
 
@@ -83,7 +91,7 @@ function stock() {
   const dataDir = join(root, "data");
   mkdirSync(dataDir);
   writeFileSync(join(dataDir, "providers.yaml"), stringify([provider]));
-  const [call, reply] = [join(root, "call.json"), join(root, "reply.json")];
+  const [call, answer] = [join(root, "call.json"), join(root, "answer.json")];
   const extractor = createExtractor({
     model: "haiku",
     fallbackModel: "haiku",
@@ -92,9 +100,9 @@ function stock() {
     freeDays: async () => ({}),
   });
 
-  /** `detail`: Text der Detailseite oder der Status, mit dem sie ausfällt */
-  return async (today: string, o: { hint?: string; detail: string | number; answer: object }) => {
-    writeFileSync(reply, JSON.stringify({ events: [o.answer] }));
+  /** `detail`: Text der Detailseite oder der Status, mit dem sie ausfällt; `reread`: `--neu-lesen` */
+  return async (today: string, o: { hint?: string; detail: string | number; answer: object; reread?: boolean }) => {
+    writeFileSync(answer, JSON.stringify(o.answer));
     rmSync(call, { force: true });
     const m = manualClock();
     setAbruf("alt", m.clock);
@@ -102,7 +110,7 @@ function stock() {
     vi.stubGlobal("fetch", async (url: unknown) => {
       if (String(url) === LIST)
         return html(
-          `<p>FAKE reply ${call} ${reply}</p><p>${o.hint ?? "Kurse im Winter"}</p>
+          `<p>FAKE reply ${call} ${answer}</p><p>${o.hint ?? "Kurse im Winter"}</p>
            <a href="/kurs?id=1">Babyschwimmen, freitags 10:00 bis 10:45 Uhr, ab 15.01.2027</a>`,
         );
       return typeof o.detail === "number" ? new Response("", { status: o.detail }) : html(`<p>${o.detail}</p>`);
@@ -116,6 +124,7 @@ function stock() {
         keyParts: { prompt: "Prompt", schema: "{}", model: "haiku" },
         judge: () => Promise.reject(new Error("Hier gibt es nichts zu urteilen")),
         budgetMin: 50,
+        ...(o.reread ? { reread: [provider.id] } : {}),
         today,
         now: () => `${today}T03:30:00+01:00`,
         freeDays: async () => ({}),
@@ -143,53 +152,68 @@ function stock() {
 describe("Terminseite mit Detailseiten über mehrere Nächte (Plan 0070)", () => {
   it("das Ende von der Detailseite bleibt, auch wenn sie gestört ist, und danach wird wieder gelesen", async () => {
     const night = stock();
-    const first = await night("2026-12-27", { detail: PERIOD, answer: course("2027-02-12") });
+    const first = await night("2026-12-27", { detail: PERIOD, answer: isNew("2027-02-12") });
     expect(first.input).toContain(`## Seite 2: ${DETAIL}1 (html)\n## TEXT\n${PERIOD}`);
     expect(first.days).toEqual(DAYS);
     expect(first.offer).toMatchObject({ endKnown: true, url: `${DETAIL}1`, sourceUrl: LIST });
 
     // unveränderte Liste: kein Aufruf
-    const same = await night("2026-12-28", { detail: PERIOD, answer: course() });
-    expect([same.input, same.known]).toEqual([undefined, first.known]);
+    const quiet = await night("2026-12-28", { detail: PERIOD, answer: same });
+    expect([quiet.input, quiet.known]).toEqual([undefined, first.known]);
 
     // die Liste ändert sich in der Nacht, in der die Detailseite ausfällt
     const hint = "Kurse im Winter, noch freie Plätze";
-    const down = await night("2026-12-29", { hint, detail: 503, answer: course() });
+    const down = await night("2026-12-29", { hint, detail: 503, answer: changed() });
     expect(down.input).not.toContain("## Seite 2");
     expect([down.days, down.known]).toEqual([DAYS, first.known]);
     expect(down.failing?.reason).toBe(`Detailseite ${DETAIL}1 fehlt (HTTP 503)`);
     // bleibt sie gestört, ist es dieselbe Eingabe: kein Aufruf, und der Wächter weiß, seit wann
-    const still = await night("2026-12-30", { hint, detail: 503, answer: course() });
+    const still = await night("2026-12-30", { hint, detail: 503, answer: changed() });
     expect([still.input, still.days, still.known]).toEqual([undefined, DAYS, first.known]);
     expect(still.failing).toEqual(down.failing);
 
-    const back = await night("2026-12-31", { hint, detail: PERIOD, answer: course("2027-02-12") });
+    const back = await night("2026-12-31", { hint, detail: PERIOD, answer: same });
     expect(back.input).toContain("## Seite 2");
     expect([back.days, back.known, back.failing]).toEqual([DAYS, first.known, undefined]);
-    expect((await night("2027-01-01", { hint, detail: PERIOD, answer: course() })).input).toBeUndefined();
+    expect((await night("2027-01-01", { hint, detail: PERIOD, answer: same })).input).toBeUndefined();
+  });
+
+  it("ändert sich nur die Detailseite, fragt der Lauf nach ihrem Kurs", async () => {
+    const night = stock();
+    const first = await night("2026-12-27", { detail: PERIOD, answer: isNew("2027-02-12") });
+    const longer = "Der Kurs läuft vom 15.01.2027 bis zum 19.02.2027.";
+    const next = await night("2026-12-28", { detail: longer, answer: changed("2027-02-19") });
+    expect(next.input).toContain("Lesung: Folgelesung");
+    expect(next.input).toMatch(/^K1 .*Babyschwimmen/m);
+    expect(next.input).toContain(longer);
+    expect([next.days, next.known]).toEqual([[...DAYS, "2027-02-19"], first.known]);
+    expect((await night("2026-12-29", { detail: longer, answer: same })).input).toBeUndefined();
   });
 
   it("ohne bekanntes Ende steht nur der belegte Beginn da; kommt es dazu, ist der Kurs nicht „neu“", async () => {
     const night = stock();
-    const first = await night("2026-12-27", { detail: 404, answer: course() });
+    const first = await night("2026-12-27", { detail: 404, answer: isNew() });
     expect(first.days).toEqual(["2027-01-15"]);
     expect(first.offer?.endKnown).toBe(false);
     expect(first.failing?.reason).toBe("Kurs ohne Ende trotz Detailseiten: „Babyschwimmen“");
     const hint = "Jetzt mit Kursbeschreibung";
-    const later = await night("2027-01-14", { hint, detail: PERIOD, answer: course("2027-02-12") });
+    const later = await night("2027-01-14", { hint, detail: PERIOD, answer: changed("2027-02-12") });
     expect(later.days).toEqual(DAYS);
     expect(later.offer?.endKnown).toBe(true);
     expect([later.known, later.failing]).toEqual([first.known, undefined]);
   });
 
-  it("läuft er schon und nennt das Modell den nächsten Termin, wird daraus keine Wochengruppe", async () => {
+  it("läuft er schon und nennt ihn das Modell mit dem nächsten Termin neu, wird daraus keine Wochengruppe", async () => {
     const night = stock();
-    const first = await night("2026-12-27", { detail: 404, answer: course() });
-    const answer = course(undefined, "2027-01-20");
-    const running = await night("2027-01-20", { hint: "Der Kurs läuft", detail: 404, answer });
-    expect(running.input).toBeDefined();
-    expect(running.events).toEqual(first.events);
+    const first = await night("2026-12-27", { detail: 404, answer: isNew() });
+    expect(first.offer).toBeDefined();
     // nach dem einzigen belegten Termin steht er nicht mehr im Zwergenplan (Plan 0065, Entscheidung 7)
-    expect(running.offer).toBeUndefined();
+    const answer = isNew(undefined, "2027-01-20");
+    const running = await night("2027-01-20", { hint: "Der Kurs läuft", detail: 404, answer });
+    expect([running.events, running.offer]).toEqual([[], undefined]);
+    // auch wenn nichts mehr an ihn erinnert und die ganze Seite neu gelesen wird
+    const again = await night("2027-01-21", { hint: "Kurse im Frühjahr", detail: 404, answer, reread: true });
+    expect(again.input).toContain("Lesung: ganze Seite");
+    expect([again.events, again.offer]).toEqual([[], undefined]);
   });
 });

@@ -1,0 +1,235 @@
+import { describe, expect, it } from "vitest";
+import {
+  inStatedSpan,
+  isDayHeading,
+  namesClock,
+  namesDay,
+  saysUnscheduled,
+  statedClocks,
+  statedDays,
+  statedSpan,
+  statedWeekdays,
+} from "./text-dates.ts";
+
+describe("statedDays", () => {
+  it.each([
+    ["Startdatum 15.01.2027", "2027-01-15"],
+    ["Startdatum 15.01.27", "2027-01-15"],
+    ["am 5.1. um 10 Uhr", "01-05"],
+    ["Vom 15. 01. 2027", "2027-01-15"],
+    ["Vom 15. 01.", "01-15"],
+    ["ab dem 11. JANUAR 2027", "2027-01-11"],
+    ["Mittwoch · 23. September 2026", "2026-09-23"],
+    ['"startDate": "2027-01-15T10:45:00+01:00"', "2027-01-15"],
+    ['"DTSTART": "20270115T104500"', "2027-01-15"],
+  ])("liest „%s“", (text, day) => {
+    expect([...statedDays(text)]).toEqual([day]);
+  });
+
+  it.each([
+    ["11., 18. und 25. Januar", ["01-11", "01-18", "01-25"]],
+    ["11., 18. und 25. Januar 2027", ["2027-01-11", "2027-01-18", "2027-01-25"]],
+    ["11./18./25.01.", ["01-11", "01-18", "01-25"]],
+    ["5.1., 12. und 19.1.", ["01-05", "01-12", "01-19"]],
+    ["vom 11. bis 25. Januar 2027", ["2027-01-11", "2027-01-25"]],
+    ["11./18.01. 10 Uhr", ["01-11", "01-18"]],
+    // der zweite Teil ist hier ein Monat, kein Tag
+    ["01.11. – 17.12.", ["11-01", "12-17"]],
+    ["15. 11. – 17. 12.", ["11-15", "12-17"]],
+    ["22.09-24.11.2026", ["09-22", "2026-11-24"]],
+  ])("Aufzählung „%s“", (text, days) => {
+    expect([...statedDays(text)].sort()).toEqual(days);
+  });
+
+  it.each([
+    "10.45 Uhr",
+    "Tel. 0911 1501270",
+    "Kursnummer 16301",
+    "Seite 3 von 12",
+    "32.01.2027",
+    "15.13.",
+    "1., 2. und 3. Termin",
+    "9. – 11.30 Uhr",
+    "12.50 - 15.10 €",
+  ])("„%s“ ist kein Datum", (text) => {
+    expect([...statedDays(text)]).toEqual([]);
+  });
+
+  it("die Uhr einer Seite, erkennbar an den Sekunden, belegt keinen Beginn", () => {
+    expect([...statedDays("Stand 26.12.26 08:47:33")]).toEqual([]);
+    expect([...statedDays("Stand 26.12.2026, 8:47:33 Uhr")]).toEqual([]);
+    expect([...statedDays("Fr. 15.01.2027 10:45")]).toEqual(["2027-01-15"]);
+  });
+});
+
+describe("inStatedSpan", () => {
+  it.each([
+    ["Fr 08.01. - 05.02.27", "2027-01-15"],
+    ["08.01.2027 – 05.02.2027", "2027-02-05"],
+    ["vom 11. bis 25. Januar 2027", "2027-01-18"],
+    ["ab 7. Dezember bis zum Montag, 1. Februar", "2027-01-04"],
+    ["16.11. – 12.01.", "2026-12-28"],
+  ])("„%s“ schließt den %s ein", (text, day) => expect(inStatedSpan(text, day)).toBe(true));
+
+  it.each([
+    ["Fr 08.01. - 05.02.27", "2027-02-12"],
+    ["08.01., 05.02.", "2027-01-15"],
+    ["am 11. ab 9. – 11.30 Uhr", "2027-01-10"],
+    ["16.11. – 12.01.", "2027-02-01"],
+    ["", "2027-01-15"],
+  ])("„%s“ sagt nichts über den %s", (text, day) => expect(inStatedSpan(text, day)).toBe(false));
+});
+
+describe("statedSpan", () => {
+  it.each([
+    ["20.11.–22.01. · Fr 11:30–12:30 Uhr · 7 Einheiten", "2026-11-20", "2027-01-22"],
+    ["Freitag 30.04.2027 - 18.06.2027", "2027-04-30", "2027-06-18"],
+    ["MI 13.01.27 - 24.02.27 (6x)", "2027-01-13", "2027-02-24"],
+    ["vom 11. bis 25. Januar 2027", "2027-01-11", "2027-01-25"],
+    // Dem Anfang fehlt der zweite Punkt
+    ["22.09-24.11.2026", "2026-09-22", "2026-11-24"],
+    ["12.01-16.03.2027", "2027-01-12", "2027-03-16"],
+    // dieselbe Spanne zweimal ist kein Widerspruch
+    ["13.01.27 - 24.02.27, noch einmal 13.01. – 24.02.", "2027-01-13", "2027-02-24"],
+    // der andere Kurs beginnt an einem anderen Tag
+    ["18.09.–06.11. und 20.11.–22.01.", "2026-11-20", "2027-01-22"],
+    ["Start 20.11., Kursdauer 20.11.–22.01.", "2026-11-20", "2027-01-22"],
+    // JSON-LD
+    ['"start": "2027-03-20T00:00:00+01:00",\n"end": "2027-05-22",', "2027-03-20", "2027-05-22"],
+  ])("„%s“ ab %s endet am %s", (text, from, until) => expect(statedSpan(text, from)).toEqual({ from, until }));
+
+  it.each(["2026-11-27", "2026-12-31", "2027-01-08", "2027-01-22"])(
+    "läuft der Kurs schon, ist es auch für den %s sein Zeitraum",
+    (day) => {
+      const span = { from: "2026-11-20", until: "2027-01-22" };
+      expect(statedSpan("20.11.–22.01. · Fr 11:30 Uhr", day)).toEqual(span);
+      expect(statedSpan("18.09.–06.11. und 20.11.–22.01.", day)).toEqual(span);
+    },
+  );
+
+  it.each([
+    ["20.11.–22.01.", "2027-01-29"],
+    ["ab 20.11., 7 Einheiten", "2026-11-20"],
+    ["13.01.–24.02. oder 13.01.–17.02.", "2027-01-13"],
+    ["13.01.–24.02. oder 20.01.–24.02.", "2027-02-03"],
+    // Der Tag steht für sich da: ein eigener Beginn im größeren Zeitraum
+    ["Winterblock 11.01.–26.03., PEKiP ab 18.01.", "2027-01-18"],
+    ["01.02.–30.02.", "2027-02-01"],
+    ["", "2027-01-15"],
+  ])("„%s“ nennt keinen für den %s", (text, day) => expect(statedSpan(text, day)).toBeUndefined());
+});
+
+describe("namesDay", () => {
+  it.each([
+    "Montag",
+    "immer montags",
+    "Dienstagnachmittag",
+    "Mittwochs von 9 bis 10 Uhr",
+    "Sonnabend",
+    "Mo–Fr",
+    "Mo. + Mi.",
+    "Di, 9:30",
+    "Do 14.01.",
+    "Kinderturnen Mi",
+    "MO",
+    "DI 9:30",
+    "15.01.2027",
+    "Mo 2027-01-11 10:00–13:00",
+    '"DTSTART": "20270115T104500"',
+  ])("ja: „%s“", (text) => expect(namesDay(text)).toBe(true));
+
+  it.each([
+    "so geht es weiter",
+    "die Gruppe",
+    "Do it yourself",
+    "So schön war es",
+    "SO GEHT ES WEITER",
+    "Freitagskreis e. V.",
+    "Kursnummer 16301",
+    "9.50 €",
+    "",
+  ])("nein: „%s“", (text) => expect(namesDay(text)).toBe(false));
+
+  it("liest ein Kürzel am Ende jeder Zeile", () => {
+    expect(namesDay("Kinderturnen Mi\nfür Eltern")).toBe(true);
+  });
+});
+
+describe("namesClock", () => {
+  it.each([
+    "9:30",
+    "von 09:30–11:00",
+    "9 Uhr",
+    "9.30 Uhr",
+    "9–11 Uhr",
+    "9.30 bis 11 Uhr",
+    "17Uhr - 18Uhr",
+    "9.30 - 10.30",
+    "Workshop\n14.00\nFr 29.01.2027",
+    '"start": "2027-01-15T10:45:00+01:00"',
+    '"DTSTART": "20270115T104500"',
+  ])("ja: „%s“", (text) => expect(namesClock(text)).toBe(true));
+
+  it.each([
+    "9.50 €",
+    "14.00 € pro Termin",
+    "15.01.2027",
+    "11.10. – 12.12.",
+    "2,30:1",
+    "Kapitel 12:75",
+    "8 Termine",
+    "",
+  ])("nein: „%s“", (text) => expect(namesClock(text)).toBe(false));
+});
+
+describe("isDayHeading", () => {
+  it.each(["Montag", "Unsere Gruppen am Dienstag", "MO", "Di", "Mi:"])("ja: „%s“", (line) =>
+    expect(isDayHeading(line)).toBe(true),
+  );
+  it.each(["Montag, 9 Uhr", "MO 9:30", "Mo und Mi", "Die Gruppe trifft sich in der Schulzeit immer montags bei uns"])(
+    "nein: „%s“",
+    (line) => expect(isDayHeading(line)).toBe(false),
+  );
+});
+
+describe("saysUnscheduled", () => {
+  it.each([
+    "Die genauen Termine stehen noch nicht fest.",
+    "-> Termin ist in Planung!",
+    "Kurs pausiert aktuell",
+    "Termin wird noch bekannt gegeben",
+    "Weitere Termine folgen",
+    "Coming soon",
+  ])("„%s“ ist ein Vorbehalt", (line) => expect(saysUnscheduled(line)).toBe(true));
+  it.each(["In den Ferien pausiert die Gruppe", "montags 9 Uhr", "Infos im Büro", "Die Termine stehen fest"])(
+    "„%s“ ist keiner",
+    (line) => expect(saysUnscheduled(line)).toBe(false),
+  );
+});
+
+describe("statedClocks", () => {
+  it.each([
+    ["9:30 bis 11.00 Uhr", "09:30, 11:00"],
+    ["von 9 bis 10.30 Uhr", "09:00, 10:30"],
+    ["9-10:30", "09:00, 10:30"],
+    ["10h, 14 Uhr", "10:00, 14:00"],
+    ["3:15 pm and 9 a.m.", "03:15, 09:00, 15:15"],
+    ["20270115T104500", "10:45"],
+    ["Kursnummer 16301, 2. Stock", ""],
+  ])("„%s“ → %s", (text, clocks) => expect([...statedClocks(text)].sort().join(", ")).toBe(clocks));
+});
+
+describe("statedWeekdays", () => {
+  const days = (text: string) => [...statedWeekdays(text, "2026-12-26")].sort().join("");
+  it.each([
+    ["montags und Donnerstagvormittag", "14"],
+    ["MO 9:00, Mi. 10:00", "13"],
+    ["Mo–Mi, Sonnabend", "1236"],
+    ["Montag bis Freitag", "12345"],
+    ["täglich außer im August", "1234567"],
+    ["Start 12.01.2027", "2"],
+    // ohne Jahr: der 12. Januar 2026 und der von 2027
+    ["Start 12.01.", "12"],
+    ["so geht es in die Pause", ""],
+  ])("„%s“ → %s", (text, expected) => expect(days(text)).toBe(expected));
+});

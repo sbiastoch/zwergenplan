@@ -5,8 +5,8 @@ import { afterAll, describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { CallRecord, ExtractInput, ExtractOutcome, Extractor } from "../lib/extract.ts";
+import { type FetchedProvider, type FetchedUnit, MAX_INPUT_CHARS } from "../lib/fetch.ts";
 import { isV2, type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
-import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
 import { readRaw, writeRaw } from "./files.ts";
 import { refreshProvider } from "./refresh.ts";
 
@@ -59,7 +59,6 @@ const unit = (k: number, over: Partial<FetchedUnit> = {}): FetchedUnit => ({
   pages: [{ url: pageUrl(k), text: `Neues Programm ${k}` }],
   candidates: [],
   text: `## Seite 1: ${pageUrl(k)} (html)\nNeues Programm ${k}`,
-  allowedUrls: [pageUrl(k)],
   ...over,
 });
 const fetchedWith = (units: FetchedUnit[]): FetchedProvider => ({
@@ -67,7 +66,6 @@ const fetchedWith = (units: FetchedUnit[]): FetchedProvider => ({
   text: units.map((u) => u.text).join("\n\n"),
   pages: units.flatMap((u) => u.pages),
   candidates: [],
-  allowedUrls: units.flatMap((u) => u.allowedUrls),
   via: "seiten",
   adapterIssues: {},
   units,
@@ -134,11 +132,14 @@ async function run(
   return { r, raw, u: (k = 0) => (raw && isV2(raw) ? raw.units[unitId(k)] : undefined) };
 }
 
-const ok = (count: number, model: string, prefix?: string): ExtractOutcome => ({
+/** Antwort zur Seite: Alle Angebote stehen in ihrer einzigen Zeile */
+const answer = (evs: RawEvent[], model: string): ExtractOutcome => ({
   kind: "ok",
-  events: events(count, prefix),
+  events: evs,
+  at: evs.map(() => "2"),
   model,
 });
+const ok = (count: number, model: string, prefix?: string) => answer(events(count, prefix), model);
 
 describe("refreshProvider: Einbruch → ein Versuch mit dem Fallback-Modell (Plan 0032)", () => {
   it("Einbruch mit Haiku, voll mit dem Fallback-Modell: übernommen, beide Aufrufe gezählt, mit Einheit", async () => {
@@ -241,13 +242,34 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     units: { [unitId(0)]: state(2), [unitId(1)]: state(2), [unitId(2)]: state(2) },
   };
 
-  it("Nachricht mit Auszug der Einheit und Kennung; Prüfung gegen den vollen Eintrag", async () => {
+  it("Text und Auszug der Einheit, geprüft wird gegen den vollen Eintrag; ihre Aufrufe tragen die Kennung", async () => {
     const f = fake(ok(2, "haiku"), ok(2, "sonnet"));
-    await run(f, { provider: three, fetched: fetchedWith([unit(0), unit(1), unit(2)]) }, prev3);
-    expect(f.seen.map((i) => i.unit)).toEqual([unitId(0), unitId(1), unitId(2)]);
+    const { r } = await run(f, { provider: three, fetched: fetchedWith([unit(0), unit(1), unit(2)]) }, prev3);
+    expect(f.seen.map((i) => i.pageUrls)).toEqual([[pageUrl(0)], [pageUrl(1)], [pageUrl(2)]]);
+    expect(r.calls.map((c) => c.unit)).toEqual([unitId(0), unitId(1), unitId(2)]);
     expect(f.seen[0]?.provider).toBe(three);
     expect(f.seen[0]?.excerpt?.programme).toHaveLength(3);
     expect(f.seen[0]?.text).toContain("Neues Programm 0");
+  });
+
+  it("zweite Nacht: unveränderte Seite ohne Aufruf, geänderte als Folgelesung, mit `reread` alles neu (Plan 0071)", async () => {
+    const f = fake(ok(2, "haiku"), ok(2, "sonnet"));
+    const { raw } = await run(f, {}, { version: 2, units: {} });
+    expect(f.seen[0]?.known).toEqual({ events: [], asked: new Set() });
+    const quiet = await run(f, {}, raw);
+    expect(quiet.r).toMatchObject({ kind: "done", result: "unveraendert", called: false });
+    expect(quiet.r).toMatchObject({ readings: { [unitId(0)]: { fresh: 0, kept: 2, gone: 0 } } });
+
+    const more = unit(0, { text: `${unit(0).text}\nNeu: freitags 9 Uhr` });
+    const follow = await run(f, { fetched: fetchedWith([more]) }, raw);
+    expect(follow.r).toMatchObject({ readings: { [unitId(0)]: { kind: "folge", fresh: 1 } } });
+    expect(f.seen).toHaveLength(2);
+    expect(f.seen[1]?.known?.events).toEqual(events(2));
+    expect([...(f.seen[1]?.known?.since?.comparison.fresh ?? [])]).toEqual([3]);
+
+    await run(f, { reread: true }, raw);
+    expect(f.seen).toHaveLength(3);
+    expect(f.seen[2]?.known).toEqual({ events: events(2), asked: new Set([0, 1]) });
   });
 
   it("Abrufart des Laufs geht in partsHash, nicht in inputHash; ohne Angabe wie neu (Arch-Review 2, M2)", async () => {
@@ -343,7 +365,6 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
         pages: [],
         candidates: [],
         text: "",
-        allowedUrls: [],
       };
       const { r, raw } = await run(
         fake(ok(6, "haiku"), ok(6, "sonnet")),
@@ -476,7 +497,6 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
       pages: [],
       candidates: [],
       text: "",
-      allowedUrls: [],
     };
     const none = await run(fake(ok(4, "haiku"), ok(4, "sonnet")), { fetched: fetchedWith([unit(0), empty]) });
     expect(none.raw && isV2(none.raw) && Object.keys(none.raw.units)).toEqual([unitId(0)]);
@@ -491,213 +511,147 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
   });
 });
 
-describe("refreshProvider: Lücke je Einheit → zweiter Versuch (Plan 0048, E13)", () => {
-  const plus = (o: ExtractOutcome, extra: RawEvent[]): ExtractOutcome =>
-    o.kind === "ok" ? { ...o, events: [...o.events, ...extra] } : o;
-  const neu = () =>
-    RawEvent.parse({ ...ev("Babymassage"), schedule: { ...ev("x").schedule, weekdays: ["TU"], start: "09:00" } });
-  const gapOf = (r: Awaited<ReturnType<typeof run>>["r"]) => (r.kind === "done" ? r.gaps?.[unitId(0)] : undefined);
-
-  it("ein Kurs der Vornacht fehlt: zweiter Aufruf mit strong; die vollständige Antwort gilt", async () => {
-    const f = fake(ok(3, "opus"), ok(4, "opus"), { normal: "opus", strong: "opus" });
-    const { r, u } = await run(f);
-    expect(f.seen.map((i) => i.strong ?? false)).toEqual([false, true]);
-    expect(u()?.events).toHaveLength(4);
-    expect(gapOf(r)).toEqual({ before: 1, after: 0, chosen: "second" });
-    expect(r.kind === "done" && r.warnings?.join("\n")).toContain(
-      `${unitId(0)}: Lücke, 1 Angebote der Vornacht fehlten („Treff 4“); zweiter Versuch: 0 fehlen, gilt`,
-    );
-  });
-
-  it("keine Lücke: kein zweiter Aufruf, kein Eintrag in gaps", async () => {
-    const f = fake(ok(4, "opus"), ok(4, "opus"));
-    const { r } = await run(f);
-    expect(f.seen).toHaveLength(1);
-    expect(r.kind === "done" && r.gaps).toBeUndefined();
-  });
-
-  it("Gleichstand: die erste Antwort gilt", async () => {
-    const f = fake(ok(3, "haiku"), ok(3, "sonnet"));
-    const { r, u } = await run(f);
-    expect(f.seen).toHaveLength(2);
-    expect(u()?.model).toBe("haiku");
-    expect(gapOf(r)).toEqual({ before: 1, after: 1, chosen: "first" });
-  });
-
-  it("die zweite findet den alten Kurs, verliert aber den neuen der ersten: zählt mit (Gleichstand → erste)", async () => {
-    const f = fake(plus(ok(3, "haiku"), [neu()]), ok(4, "sonnet"));
-    const { r, u } = await run(f);
-    expect(u()?.model).toBe("haiku");
-    expect(u()?.events.map((e) => e.title)).toContain("Babymassage");
-    expect(r.kind === "done" && r.warnings?.join("\n")).toContain("zweiter Versuch: 0 fehlen, gilt der erste");
-    expect(gapOf(r)).toEqual({ before: 1, after: 1, chosen: "first" });
-  });
-
-  it("erste Antwort ist ein Einbruch: nur der Einbruchpfad, keine Lückenprüfung", async () => {
-    const f = fake(ok(1, "haiku"), ok(3, "sonnet"));
-    const { r } = await run(f);
-    expect(f.seen).toHaveLength(2);
-    expect(r.kind === "done" && r.gaps).toBeUndefined();
-  });
-
-  it("zweiter Versuch mit Fehler oder Ausnahme: die erste Antwort gilt, mit Hinweis", async () => {
-    const failing = fake(ok(3, "haiku"), { kind: "fehler", reason: "kaputt" });
-    const a = await run(failing);
-    expect(a.u()?.events).toHaveLength(3);
-    expect(a.r.kind === "done" && a.r.warnings?.join("\n")).toContain("zweiter Versuch gescheitert (kaputt)");
-    expect(gapOf(a.r)).toEqual({ before: 1 });
-
-    const throwing: Extractor = async (input) => {
-      if (input.strong) throw new Error("Netz weg");
-      return { outcome: ok(3, "haiku"), calls: [call("extract", "haiku")] };
-    };
-    const b = await run({ extractor: throwing });
-    expect(b.u()?.events).toHaveLength(3);
-    expect(b.r.kind === "done" && b.r.warnings?.join("\n")).toContain("zweiter Versuch gescheitert (Netz weg)");
-  });
-
-  it("abort im zweiten Versuch: die erste Antwort ist geschrieben, dann geht abort durch", async () => {
-    const f = fake(ok(3, "haiku"), { kind: "abort", abort: "limit" });
-    const { r, u } = await run(f);
-    expect(r).toMatchObject({ kind: "abort", abort: "limit" });
-    expect(u()?.events).toHaveLength(3);
-    expect(u()?.inputHash).not.toBe("alt");
-  });
-
-  it("Abbruch während des zweiten Versuchs: die erste Antwort ist geschrieben, dann abgebrochen", async () => {
-    const ctrl = new AbortController();
-    const extractor: Extractor = async (input) => {
-      if (input.strong) {
-        ctrl.abort();
-        return { outcome: { kind: "fehler", reason: "abgebrochen" }, calls: [] };
-      }
-      return { outcome: ok(3, "haiku"), calls: [call("extract", "haiku")] };
-    };
-    const { r, u } = await run({ extractor }, { mayRetry: () => true, signal: ctrl.signal });
-    expect(r.kind).toBe("abgebrochen");
-    expect(u()?.events).toHaveLength(3);
-  });
-
-  it("Bremse verweigert den zweiten Versuch: erste Antwort, Hinweis", async () => {
-    const f = fake(ok(3, "haiku"), ok(4, "sonnet"));
-    const { r, u } = await run(f, { mayRetry: () => false });
-    expect(f.seen).toHaveLength(1);
-    expect(u()?.events).toHaveLength(3);
-    expect(r.kind === "done" && r.warnings?.join("\n")).toContain("kein zweiter Versuch (Bremse oder Zeitbudget)");
-  });
-
-  it("Einheit kandidaten: keine Lückenprüfung", async () => {
-    const kand: FetchedUnit = {
-      id: "kandidaten",
-      status: "ok",
-      pages: [],
-      candidates: [],
-      text: "Kandidaten",
-      allowedUrls: [],
-    };
-    const extractor: Extractor = async (input) => ({
-      outcome: input.unit === "kandidaten" ? ok(3, "haiku") : ok(4, "haiku"),
-      calls: [call(input.strong ? "fallback" : "extract", "haiku")],
-    });
-    const prev: ProviderRaw = { version: 2, units: { [unitId(0)]: state(4), kandidaten: state(4) } };
-    const { r } = await run({ extractor }, { mayRetry: () => true, fetched: fetchedWith([unit(0), kand]) }, prev);
-    expect(r.calls).toHaveLength(2);
-    expect(r.kind === "done" && r.gaps).toBeUndefined();
-  });
-});
-describe("refreshProvider: Detailseiten (Plan 0070, E2)", () => {
+describe("refreshProvider: Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
   const DETAIL = "https://example.org/kurs?id=1";
-  const withDetails = (over: Partial<FetchedUnit> = {}) => fetchedWith([unit(0, { details: [DETAIL], ...over })]);
-  const fetching = (answer: "ok" | "voruebergehend" = "ok") => {
+  const TEXT = "Vom 15.01.2027 bis zum 09.04.2027";
+  const linked = (over: Partial<FetchedUnit> = {}) => fetchedWith([unit(0, { details: [DETAIL], ...over })]);
+  /** `answer`: Text der Detailseite oder die Klasse, mit der sie ausfällt */
+  const fetching = (answer: { text: string } | "voruebergehend" | "dauerhaft" = { text: TEXT }) => {
     const asked: string[][] = [];
     const fetchDetail: NonNullable<Parameters<typeof refreshProvider>[0]["fetchDetail"]> = async (u, url) => {
       asked.push([u, url]);
       const page = { url, art: "html", ms: 1 } as const;
-      return answer === "ok"
-        ? { ...page, ok: true, text: "Vom 15.01.2027 bis zum 09.04.2027" }
-        : { ...page, ok: false, reason: "HTTP 503", klasse: answer };
+      return typeof answer === "string"
+        ? { ...page, ok: false, reason: answer === "dauerhaft" ? "HTTP 404" : "HTTP 503", klasse: answer }
+        : { ...page, ok: true, text: answer.text };
     };
     return { fetchDetail, asked };
   };
+  const next = { now: "2026-10-13T03:00:00+02:00", today: "2026-10-13" };
 
-  it("wird die Einheit gelesen, kommen sie mit; ist nichts neu, holt sie niemand", async () => {
+  it("holt sie jede Nacht einmal; ohne Neues bleibt es ohne Aufruf, sonst sieht das Modell sie wieder", async () => {
     const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
     const { fetchDetail, asked } = fetching();
-    const { raw } = await run(f, { fetched: withDetails(), fetchDetail });
-    expect(f.seen[0]?.attached).toContain("Vom 15.01.2027 bis zum 09.04.2027");
-    expect(asked).toEqual([[unitId(0), DETAIL]]);
-    const { r } = await run(f, { fetched: withDetails(), fetchDetail }, raw);
-    expect(r).toMatchObject({ kind: "done", result: "unveraendert" });
-    expect(asked).toHaveLength(1);
+    const first = await run(f, { fetched: linked(), fetchDetail });
+    expect(f.seen[0]?.attached).toContain(TEXT);
+    const second = await run(f, { fetched: linked(), fetchDetail, ...next }, first.raw);
+    expect(second.r).toMatchObject({ kind: "done", result: "unveraendert", called: false });
+    expect(asked).toEqual([
+      [unitId(0), DETAIL],
+      [unitId(0), DETAIL],
+    ]);
+    const full = fetching({ text: `${TEXT}, ausgebucht` }).fetchDetail;
+    await run(f, { fetched: linked(), fetchDetail: full, ...next }, second.raw);
+    expect(f.seen).toHaveLength(2);
+    expect(f.seen[1]?.attached).toContain("ausgebucht");
   });
 
   it("der zweite Versuch nach einem Einbruch liest dieselben Seiten", async () => {
     const f = fake(ok(1, "haiku"), ok(4, "sonnet"));
     const { fetchDetail, asked } = fetching();
-    const { r } = await run(f, { fetched: withDetails(), fetchDetail, mayRetry: () => true });
+    const { r } = await run(f, { fetched: linked(), fetchDetail, mayRetry: () => true });
     expect(r).toMatchObject({ kind: "done", result: "extrahiert" });
     expect(f.seen.map((i) => i.attached !== undefined)).toEqual([true, true]);
     expect(asked).toHaveLength(1);
   });
 
-  it("fällt eine aus, gilt die Terminseite, bis alle da sind, ohne neuen Aufruf, solange dieselben fehlen", async () => {
+  it("fällt eine aus, gilt die Terminseite; der Bericht nennt sie, und der Wächter weiß, seit wann", async () => {
     const f = fake(ok(4, "haiku", "Neu"), ok(4, "sonnet"));
-    const down = { fetched: withDetails(), fetchDetail: fetching("voruebergehend").fetchDetail };
+    const down = { fetched: linked(), fetchDetail: fetching("voruebergehend").fetchDetail };
     const reason = `Detailseite ${DETAIL} fehlt (HTTP 503)`;
     const first = await run(f, down);
+    expect(f.seen[0]).not.toHaveProperty("attached");
     expect(first.u()).toMatchObject({ status: "ok", events: [{ title: "Neu 1" }, {}, {}, {}] });
     expect(first.u()?.detailsFailing).toEqual({ reason, since: "2026-10-12T03:00:00+02:00" });
     expect(first.r).toMatchObject({ warnings: [reason] });
 
-    const second = await run(f, { ...down, now: "2026-10-13T03:00:00+02:00", today: "2026-10-13" }, first.raw);
+    const second = await run(f, { ...down, ...next }, first.raw);
     expect(second.r).toMatchObject({ kind: "done", result: "unveraendert", called: false });
-    expect(f.seen).toHaveLength(1);
     // Beginn der Störung bleibt: Der Wächter meldet sie ab der zweiten Nacht
     expect(second.u()?.detailsFailing).toEqual(first.u()?.detailsFailing);
 
-    const third = await run(f, { fetched: withDetails(), fetchDetail: fetching().fetchDetail }, second.raw);
+    // Sie ist wieder da und gehört zu keinem Angebot: Der Lauf liest die Seite noch einmal ganz, danach ist Ruhe
+    const third = await run(f, { fetched: linked(), fetchDetail: fetching().fetchDetail }, second.raw);
     expect(f.seen).toHaveLength(2);
+    expect(f.seen[1]?.known?.since).toBeUndefined();
     expect(third.u()).not.toHaveProperty("detailsFailing");
-    await run(f, { fetched: withDetails(), fetchDetail: fetching().fetchDetail }, third.raw);
+    await run(f, { fetched: linked(), fetchDetail: fetching().fetchDetail }, third.raw);
     expect(f.seen).toHaveLength(2);
   });
 
-  it("ein Einbruch ohne eine Detailseite wird nie ungeprüft übernommen", async () => {
-    const f = fake(ok(1, "haiku"), ok(1, "sonnet"));
-    const down = { fetched: withDetails(), fetchDetail: fetching("voruebergehend").fetchDetail };
-    const first = await run(f, down);
-    expect(first.r).toMatchObject({ result: "einbruch" });
-    expect(first.u()?.pending?.events).toHaveLength(1);
-    const second = await run(f, down, first.raw);
-    expect(second.r).toMatchObject({ result: "einbruch" });
-    expect(second.u()?.events).toHaveLength(4);
-    expect(f.seen).toHaveLength(2);
+  it("passt alles zusammen nicht in eine Eingabe, scheitert die Lesung, statt zu kürzen", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    const { fetchDetail } = fetching({ text: "x".repeat(MAX_INPUT_CHARS) });
+    const { r, u } = await run(f, { fetched: linked(), fetchDetail });
+    expect(f.seen).toEqual([]);
+    expect(r).toMatchObject({ kind: "done", result: "fehler", calls: [] });
+    expect(u()).toMatchObject({ reason: "Eingabe mit Detailseiten zu groß", events: [{}, {}, {}, {}] });
+  });
+
+  it("bricht der Lauf dabei ab, bleibt die Einheit, wie sie war", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    const controller = new AbortController();
+    const fetchDetail = async (_: string, url: string) => {
+      controller.abort();
+      return { url, art: "html", ms: 1, ok: true, text: TEXT } as const;
+    };
+    const { r, u } = await run(f, { fetched: linked(), fetchDetail, signal: controller.signal });
+    expect(f.seen).toEqual([]);
+    expect(r.kind).toBe("abgebrochen");
+    expect(u()).toEqual(state(4));
+  });
+
+  it("bricht er zwischen zwei Detailseiten ab, bleibt auch ihre Störung stehen", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    const fetched = linked({ details: [DETAIL, `${DETAIL}2`] });
+    const { raw } = await run(f, { fetched, fetchDetail: fetching("voruebergehend").fetchDetail });
+    expect(raw && isV2(raw) && raw.units[unitId(0)]?.detailsFailing).toBeDefined();
+    const controller = new AbortController();
+    const { fetchDetail, asked } = fetching();
+    const stopped = await run(
+      f,
+      {
+        fetched,
+        fetchDetail: (u, url) => {
+          controller.abort();
+          return fetchDetail(u, url);
+        },
+        signal: controller.signal,
+        ...next,
+      },
+      raw,
+    );
+    expect(asked).toEqual([[unitId(0), DETAIL]]);
+    expect(stopped.r.kind).toBe("abgebrochen");
+    expect(stopped.raw).toEqual(raw);
   });
 
   it("nennt die Seite keine Detailseite mehr, bleibt ein Kurs ohne Ende nicht unbemerkt", async () => {
     const evs = events(4).map((e) => ({ ...e, openEnd: true as const }));
-    const f = fake({ kind: "ok", events: evs, model: "haiku" }, ok(4, "sonnet"));
+    const f = fake(answer(evs, "haiku"), ok(4, "sonnet"));
     const { fetchDetail, asked } = fetching();
-    const { u } = await run(f, { fetched: withDetails({ details: [] }), fetchDetail });
+    const { u } = await run(f, { fetched: linked({ details: [] }), fetchDetail });
     expect(asked).toEqual([]);
     expect(u()?.detailsFailing?.reason).toMatch(/^Kurs ohne Ende trotz Detailseiten: „.+“ – und 3 weitere$/);
     // ohne `detail` im Katalog ist es keiner Meldung wert
     expect((await run(f, { fetchDetail })).u()).not.toHaveProperty("detailsFailing");
   });
 
-  it("gibt je Einheit weiter, was das Modell mit der Terminseite las, und dem Modell die letzte Lesung", async () => {
+  it("gibt je Einheit weiter, was dabei war, auch in Nächten ohne Lesung, und dem Modell das Bekannte", async () => {
     const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
-    const { r } = await run(f, { fetched: withDetails(), fetchDetail: fetching().fetchDetail });
-    const pages = [{ url: DETAIL, text: "Vom 15.01.2027 bis zum 09.04.2027" }];
-    expect(r).toMatchObject({ attached: { [unitId(0)]: { text: f.seen[0]?.attached, pages } } });
-    expect(f.seen[0]?.previous).toEqual(events(4));
+    const { r, raw } = await run(f, { fetched: linked(), fetchDetail: fetching().fetchDetail });
+    const details = { [unitId(0)]: { text: f.seen[0]?.attached, pages: [{ url: DETAIL, text: TEXT }] } };
+    expect(r).toMatchObject({ details });
+    expect(f.seen[0]?.known?.events).toEqual(events(4));
+    const quiet = await run(f, { fetched: linked(), fetchDetail: fetching().fetchDetail, ...next }, raw);
+    expect(quiet.r).toMatchObject({ called: false, details });
     const { r: without } = await run(f);
-    expect(without).not.toHaveProperty("attached");
+    expect(without).not.toHaveProperty("details");
   });
 
   it("ohne Abruf (Entdecken, Pflege) bleibt es bei der Terminseite", async () => {
     const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
-    await run(f, { fetched: withDetails() });
+    await run(f, { fetched: linked() });
     expect(f.seen).toHaveLength(1);
     expect(f.seen[0]).not.toHaveProperty("attached");
   });

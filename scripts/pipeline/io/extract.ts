@@ -1,13 +1,16 @@
 /**
- * Extraktion eines Anbieters mit dem Modell (Plan 0032, E4): Prompt `prompt/extract.md`, Antwortschema aus Zod,
- * Aufruf über `io/llm.ts`, Prüfung und Ablauf in `lib/extract.ts`. Die Typen stehen in `lib/extract.ts` (reine Logik
- * darf `io/` nicht importieren) und werden hier für die Aufrufer weitergereicht.
+ * Lesung einer Einheit mit dem Modell (Plan 0032, E4): Prompt `prompt/extract.md`, Antwortschema aus Zod, Aufruf über
+ * `io/llm.ts`, Ablauf in `lib/run-reading.ts`. Die Typen stehen in `lib/extract.ts` (reine Logik darf `io/` nicht
+ * importieren) und werden hier für die Aufrufer weitergereicht.
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { addMonths } from "../../../src/domain/time.ts";
-import { type Extractor, extractMessage, extractResponseSchema, runExtractionInParts } from "../lib/extract.ts";
-import { PART_MAX_CHARS, splitInput } from "../lib/split.ts";
+import { answerSchema } from "../lib/answer.ts";
+import type { Extractor } from "../lib/extract.ts";
+import { linesOf } from "../lib/passages.ts";
+import { runReading } from "../lib/run-reading.ts";
+import { PART_MAX_CHARS } from "../lib/split.ts";
 import { loadFreeDays } from "./holidays.ts";
 import { callLlm, EFFORTS, type Effort, type LlmOptions } from "./llm.ts";
 
@@ -20,9 +23,9 @@ export type {
 } from "../lib/extract.ts";
 
 const PROMPT_FILE = fileURLToPath(new URL("../prompt/extract.md", import.meta.url));
-const SCHEMA = extractResponseSchema();
+const SCHEMA = answerSchema();
 
-/** Inhalte, die der Cache-Schlüssel (`inputHash`, E4) mitnimmt: Prompt und Antwortschema als Text. */
+/** Teile der Fassung (`partsHashOf`), die im Code stehen: Prompt und Antwortschema als Text */
 export const EXTRACT_KEY_PARTS: { prompt: string; schema: string } = {
   prompt: readFileSync(PROMPT_FILE, "utf8"),
   schema: JSON.stringify(SCHEMA),
@@ -30,8 +33,8 @@ export const EXTRACT_KEY_PARTS: { prompt: string; schema: string } = {
 
 /**
  * Ohne Werkzeuge zählt der Abschluss über StructuredOutput mit (S1.1: mindestens 3). Nicht mehr: Bei abgeschnittener
- * Ausgabe setzt die CLI selbst bis zu dieser Zahl fort, jede Fortsetzung kostet die ganze Eingabe und 32 000
- * Ausgabe-Tokens (fbs-nuernberg mit 4: 128 000 Tokens, $1,03, 8,6 Min., trotzdem abgeschnitten).
+ * Ausgabe setzt die CLI selbst bis zu dieser Zahl fort, und jede Fortsetzung kostet noch einmal die ganze Eingabe und
+ * das ganze Nachdenken.
  */
 const MAX_TURNS = 3;
 
@@ -40,7 +43,7 @@ export interface ExtractorOptions {
   /** gilt für Haupt- und Fallback-Modell, Standard `LLM_EFFORT_EXTRACT` (Plan 0048, Nachtrag 2) */
   effort?: Effort;
   fallbackModel?: string;
-  /** Schwelle für das Aufteilen der Eingabe (`splitInput`), Standard `PART_MAX_CHARS` */
+  /** Schwelle für das Aufteilen der Eingabe (`splitRows`), Standard `PART_MAX_CHARS` */
   partMaxChars?: number;
   /** für Tests: Fake-CLI und ihre Umgebung (`callLlm`), Ferien ohne Netz */
   bin?: string;
@@ -66,7 +69,7 @@ export function effortOf(
   return effort;
 }
 
-/** Modellteil des Cache-Schlüssels: Ohne Effort bleibt er, wie er war; ein Wechsel extrahiert einmal alles neu. */
+/** Modellteil der Fassung; ohne Effort bleibt er, wie er war */
 export const modelKey = (model: string, effort: Effort | undefined): string => (effort ? `${model}/${effort}` : model);
 
 /**
@@ -96,38 +99,21 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
   };
 
   return async (input, signal) => {
-    const withDetails = (text: string) => (input.attached ? `${text}\n\n${input.attached}` : text);
-    const ctx = {
+    const r = await runReading({
       provider: input.provider,
-      allowedUrls: input.allowedUrls,
-      candidates: input.candidates,
+      excerpt: input.excerpt ?? input.provider,
+      reading: {
+        lines: linesOf(input.text),
+        layout: { pageUrls: input.pageUrls, candidates: input.candidates },
+        ...(input.known ?? { events: [], asked: new Set() }),
+      },
+      details: input.attached,
       // Datenhorizont heute + 12 Monate (E5)
       horizon: { from: input.today, to: addMonths(input.today, 12) },
       freeDays: await freeDaysFor(input.today),
-      text: withDetails(input.text),
-      ...(input.previous ? { previous: input.previous } : {}),
-    };
-    // Große Anbieter in Teilen (lib/split.ts); der Cache-Schlüssel bleibt der des ganzen Anbieters
-    const { parts: texts, notes } = splitInput(input.text, partMaxChars, {
-      pageUrls: input.pageUrls,
-      candidates: input.candidates.length,
-    });
-    const users = texts.map((text, i) =>
-      extractMessage({
-        provider: input.excerpt ?? input.provider,
-        text: withDetails(text),
-        ctx,
-        ...(input.unit ? { unit: input.unit } : {}),
-        ...(texts.length > 1 ? { part: { index: i + 1, count: texts.length } } : {}),
-      }),
-    );
-    const r = await runExtractionInParts({
-      providerId: input.provider.id,
+      maxChars: partMaxChars,
       model: input.strong ? fallbackModel : model,
       fallbackModel,
-      users,
-      splitNotes: notes,
-      ctx,
       signal,
       call: (m, user) =>
         callLlm(

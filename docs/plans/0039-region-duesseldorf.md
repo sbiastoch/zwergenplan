@@ -223,6 +223,8 @@ duesseldorf: { name: "Düsseldorf", bbox: DUESSELDORF_BBOX, population: 619_000,
 
 ### E10 – Extraktions-Prompt regionsneutral
 
+**Überholt (2026-12-27):** Seit Plan 0071 nennt die Anleitung keinen Ort mehr, und die Region steht in der Nachricht ans Modell (ADR 0049, Punkt 8). Platzhalter und einmalige Neuextraktion entfallen; der folgende Text gilt nicht mehr.
+
 - `scripts/pipeline/prompt/extract.md` bekommt den Platzhalter `{region}` (Name der Region des Anbieters):
   - Z. 3 „eines Anbieters aus {region} und Umgebung“.
   - Z. 130 Hebamio: „nur Kurse mit Kursort in {region} und Umgebung“.

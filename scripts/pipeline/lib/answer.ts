@@ -1,0 +1,127 @@
+/**
+ * Antwort des Modells auf eine Lesung (Plan 0071, E6), rein: das Schema und was daran formal stimmen muss. Das Modell
+ * nennt zu allem die Zeilen; was sich aus ihnen ablesen lässt, setzt der Code (`lib/source-fields.ts`).
+ */
+import { z } from "zod";
+import { CATEGORIES } from "../../../src/domain/topics.ts";
+import { numbersIn, parseRanges } from "./lines.ts";
+import { OtherReason, RawEvent } from "./raw.ts";
+import { indexOf, keyOf } from "./reading.ts";
+
+const Lines = z.string().regex(/^\d+(?:-\d+)?(?:, ?\d+(?:-\d+)?)*$/, "Zeilen erwartet, etwa „12, 31-58“");
+
+/** Angaben zu einem Angebot; Anbieter, Herkunft, `openEnd` und `keepIds` setzt der Code */
+const Fields = RawEvent.omit({ providerId: true, sourceUrl: true, via: true, keepIds: true, openEnd: true }).extend({
+  category: z.enum(CATEGORIES),
+});
+type Fields = z.infer<typeof Fields>;
+
+/** Nur die Angaben, die jetzt anders sind; `null` heißt: steht nicht mehr da */
+const Changes = Fields.partial().extend({
+  price: Fields.shape.price.nullable(),
+  age: Fields.shape.age.nullable(),
+  registrationWindow: Fields.shape.registrationWindow.nullable(),
+});
+export type Changes = z.infer<typeof Changes>;
+
+const Key = z.string().regex(/^K[1-9]\d*$/);
+const Answer = z.strictObject({
+  known: z.array(
+    z.discriminatedUnion("state", [
+      z.strictObject({ key: Key, state: z.literal("gleich"), lines: Lines }),
+      z.strictObject({ key: Key, state: z.literal("geaendert"), lines: Lines, changes: Changes }),
+      z.strictObject({ key: Key, state: z.literal("weg") }),
+    ]),
+  ),
+  events: z.array(Fields.extend({ lines: Lines })),
+  other: z.array(z.strictObject({ lines: Lines, reason: OtherReason })),
+});
+
+/**
+ * JSON Schema der Antwort für `--json-schema`, aus Zod abgeleitet wie `schema/*.json` (`scripts/export-schema.ts`).
+ * Ohne `$schema`: Die CLI (2.1.296) kennt den Draft 2020-12 nicht als Meta-Schema und bricht sonst ab.
+ */
+export function answerSchema(): object {
+  const { $schema: _, ...schema } = z.toJSONSchema(Answer, { io: "input", unrepresentable: "any" });
+  return schema;
+}
+
+/** Was ein Aufruf zu sehen bekam */
+export interface Shown {
+  /** Nummern der Zeilen dieses Teils */
+  numbers: ReadonlySet<number>;
+  /** Titel aller bekannten Angebote, K1 zuerst */
+  titles: readonly string[];
+  /** Angebote, zu denen eine Antwort kommen muss (Index) */
+  required: ReadonlySet<number>;
+}
+
+export type KnownReply =
+  | { state: "gleich" | "geaendert"; lines: readonly number[]; changes: Changes }
+  | { state: "weg" };
+
+export interface ReadAnswer {
+  /** je bekanntem Angebot (Index) */
+  known: ReadonlyMap<number, KnownReply>;
+  events: ReadonlyArray<{ fields: Fields; lines: readonly number[] }>;
+  /** Zeilen, die zu keinem Angebot gehören */
+  reasons: ReadonlyMap<number, OtherReason>;
+}
+
+/** So heißt ein Eintrag in den Meldungen ans Modell und im Bericht */
+export const knownLabel = (index: number, titles: readonly string[]): string =>
+  `${keyOf(index)} („${titles[index] ?? "?"}“)`;
+export const newLabel = (index: number, title: string): string => `events.${index} („${title}“)`;
+
+/** Formale Prüfung: Schema, Kürzel und Zeilen, die es gibt, und eine Antwort zu jedem Angebot, das sie braucht */
+export function readAnswer(
+  output: unknown,
+  shown: Shown,
+): { ok: true; answer: ReadAnswer } | { ok: false; errors: string[] } {
+  const parsed = Answer.safeParse(output);
+  if (!parsed.success) return { ok: false, errors: parsed.error.issues.map((i) => issueLine(i, output)) };
+  const errors: string[] = [];
+  const linesOf = (label: string, text: string): number[] => {
+    const numbers = numbersIn(parseRanges(text) ?? []);
+    const missing = numbers.find((n) => !shown.numbers.has(n));
+    if (numbers.length === 0) errors.push(`${label}.lines: ${text} ist kein Zeilenbereich`);
+    if (missing !== undefined) errors.push(`${label}.lines: Zeile ${missing} gibt es hier nicht`);
+    return numbers;
+  };
+
+  const known = new Map<number, KnownReply>();
+  for (const reply of parsed.data.known) {
+    const index = indexOf(reply.key);
+    const label = knownLabel(index, shown.titles);
+    if (shown.titles[index] === undefined) errors.push(`known: ${reply.key} gibt es nicht`);
+    else if (known.has(index)) errors.push(`${label} steht zweimal unter known`);
+    else if (reply.state === "weg") known.set(index, { state: "weg" });
+    else {
+      const changes = reply.state === "geaendert" ? reply.changes : {};
+      known.set(index, { state: reply.state, lines: linesOf(label, reply.lines), changes });
+    }
+  }
+  for (const index of shown.required)
+    if (!known.has(index)) errors.push(`${knownLabel(index, shown.titles)}: Antwort unter known fehlt`);
+
+  const events = parsed.data.events.map(({ lines, ...fields }, i) => ({
+    fields,
+    lines: linesOf(newLabel(i, fields.title), lines),
+  }));
+  const reasons = new Map(
+    parsed.data.other.flatMap(({ lines, reason }, i) => linesOf(`other.${i}`, lines).map((n) => [n, reason] as const)),
+  );
+  return errors.length > 0 ? { ok: false, errors } : { ok: true, answer: { known, events, reasons } };
+}
+
+/** Meldung mit Pfad und Titel, damit das Modell den Eintrag wiederfindet */
+function issueLine({ path, message }: z.core.$ZodIssue, output: unknown): string {
+  const [list, index, ...rest] = path;
+  const entry = list === undefined || index === undefined ? undefined : at(at(output, list), index);
+  const name = at(entry, "title") ?? at(entry, "key");
+  const where = [list, index].filter((x) => x !== undefined).join(".");
+  return `${where || "Antwort"}${name === undefined ? "" : ` („${String(name)}“)`}${rest.map((r) => `.${String(r)}`).join("")}: ${message}`;
+}
+
+const at = (value: unknown, key: PropertyKey): unknown =>
+  typeof value === "object" && value !== null ? Reflect.get(value, key) : undefined;

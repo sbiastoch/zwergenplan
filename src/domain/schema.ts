@@ -96,8 +96,8 @@ const Programme = z.strictObject({
   /** Wozu die Seite dient: nur `termine` und `verfuegbarkeit` gehen in Abruf und Prompt */
   use: z.enum(["termine", "verfuegbarkeit", "info"]),
   /**
-   * Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (ADR 0048). Die Pipeline liest die
-   * verlinkten Seiten mit, wenn sie diese neu liest: Dort stehen Ende, Zahl der Termine und Preis.
+   * Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (ADR 0048). Die Pipeline holt die
+   * verlinkten Seiten jede Nacht mit (ADR 0049): Dort stehen Ende, Zahl der Termine und Preis.
    */
   detail: z.url().optional(),
   request: z

@@ -1,13 +1,16 @@
 /**
- * Detailseiten mitlesen (Plan 0070, E1 und E2), rein. Manche Terminseite nennt nur den Beginn ihrer Kurse; Ende, Zahl der
- * Termine und Preis stehen einen Klick weiter. Das Katalogfeld `detail` nennt den Anfang dieser Adressen. Liest der Lauf
- * die Terminseite neu, holt er die verlinkten Seiten und gibt sie demselben Aufruf mit: Oft stehen Wochentag und
- * Uhrzeit nur auf der Liste und das Ende nur auf der Detailseite. Ändert sich nur eine Detailseite, merkt das niemand.
+ * Detailseiten mitlesen (Plan 0070, E1 und E2; Plan 0071, E14), rein. Manche Terminseite nennt nur den Beginn ihrer
+ * Kurse; Ende, Zahl der Termine und Preis stehen einen Klick weiter. Das Katalogfeld `detail` nennt den Anfang dieser
+ * Adressen. Der Lauf holt sie jede Nacht mit der Terminseite: Ändert sich eine, fragt er nach ihrem Kurs, auch wenn die
+ * Liste dieselbe ist. Das Modell bekommt sie bei jeder Lesung zu sehen, denn oft stehen Wochentag und Uhrzeit nur auf der
+ * Liste und das Ende nur auf der Detailseite. Fundstellen nennt es nur auf der Terminseite.
  */
-import type { Extractor } from "./extract.ts";
-import { MAX_INPUT_CHARS, type PageOutcome, pageSection } from "./fetch.ts";
+import { createHash } from "node:crypto";
+import { type FetchedProvider, type FetchedUnit, type PageOutcome, pageSection } from "./fetch.ts";
 import { extractPage } from "./html-extract.ts";
-import type { FetchedProvider, FetchedUnit } from "./refresh.ts";
+import { linesOf } from "./passages.ts";
+import type { RawEvent } from "./raw.ts";
+import { namesClock, namesDay } from "./text-dates.ts";
 import { samePage } from "./url.ts";
 
 /** Obergrenze je Terminseite; bei der Einführung hatte die längste Liste neun */
@@ -18,12 +21,10 @@ export const MAX_DETAILS = 20;
  */
 export const MAX_DETAILS_MS = 120_000;
 
-/** Steht vor den Detailseiten, damit aus Liste und Detailseite ein Event wird; im Prompt gälte er als neue Fassung für alle */
+/** Steht vor den Detailseiten, damit aus Liste und Detailseite ein Angebot wird */
 const INTRO = [
   "Die folgenden Seiten beschreiben Kurse von Seite 1 genauer. Erfasse jeden Kurs einmal.",
-  "Termine, Ende und Preis gelten so, wie sie auf seiner Detailseite stehen; `url` ist die Adresse der Detailseite.",
-  // Die Detailseite holt der Lauf nicht jede Nacht. Eine Platzzahl von dort stünde sonst mit dem Datum von heute da
-  "Ob noch Plätze frei sind, gilt nur nach Seite 1.",
+  "Termine, Ende, Preis und freie Plätze gelten so, wie sie auf seiner Detailseite stehen; `url` ist die Adresse der Detailseite.",
 ].join(" ");
 
 /** Verlinkte Adressen, die mit `detail` beginnen: ohne Fragment, jede einmal, in der Reihenfolge der Seite */
@@ -32,25 +33,24 @@ export function detailLinks(html: string, finalUrl: string, detail: string): str
   return [...new Set(urls)].filter((u) => u.startsWith(detail) && !samePage(u, finalUrl));
 }
 
-/** Was das Modell außer der Terminseite liest: der Text, wie er in der Eingabe steht, und seine Seiten */
-export interface Attached {
+/** Die Detailseiten einer Terminseite, wie sie heute aussehen */
+export interface DetailPages {
+  /** wie sie hinter der Terminseite in der Eingabe stehen; leer, wenn keine da ist */
   text: string;
   pages: FetchedUnit["pages"];
+  /** nur heute nicht da: gestört, leer oder nicht mehr geholt */
+  missing: readonly string[];
+  /** über der Obergrenze: Was mit ihnen ist, weiß dieser Lauf nicht */
+  skipped: readonly string[];
+  /** Hinweise für den Bericht */
+  notes: readonly string[];
+  /** was davon der Wächter meldet */
+  problems: readonly string[];
 }
 
-/** `allowed`: Adressen samt Redirect-Zielen; `missing`: nur heute nicht da; `problems`: was der Wächter meldet */
-type Loaded =
-  | { attached?: Attached; allowed: string[]; missing: string[]; notes: string[]; problems: string[] }
-  | { failed: string };
-
-export interface DetailPages {
-  /** Extraktor der Terminseite, der ihre Detailseiten mitgibt */
-  extractor: Extractor;
-  /** gestörte und leere Detailseiten; holt alle, wenn es noch niemand tat */
-  missing: (signal: AbortSignal) => Promise<readonly string[]>;
-  /** was geholt ist, für den Richter des ID-Gates */
-  attached: () => Attached | undefined;
-}
+/** Die Detailseite, die ein Angebot verlinkt, aus dem gemeinsamen Text; `undefined`, wenn sie heute fehlt */
+export const detailOf = (text: string, url: string): string | undefined =>
+  text.split(/^(?=## Seite \d+: )/m).find((section) => section.split(" ", 4)[3] === url);
 
 const tooLate = (url: string): PageOutcome => ({
   url,
@@ -61,99 +61,114 @@ const tooLate = (url: string): PageOutcome => ({
   ms: 0,
 });
 
-/**
- * Detailseiten einer Terminseite. Geholt wird erst, wenn die Einheit gelesen werden soll, und nur einmal: Ein zweiter
- * Versuch (Einbruch, Lücke) liest dieselben Seiten. Fehlt eine Detailseite, gelten die übrigen, mit Hinweis; ist sie nur
- * gestört oder leer, gehört ihre Adresse zum Schlüssel (`RefreshContext.missing`), und sobald sie wieder da ist, liest
- * der Lauf neu. Herkunft der Events bleibt die Terminseite: Nur sie steht im Katalog, und an ihr hängen Gate und
- * Wächter. Bleibt trotz `detail` ein Kurs ohne Ende, meldet es der Wächter: Vielleicht heißen die Adressen inzwischen
- * anders.
- */
-export function withDetails(
-  extractor: Extractor,
-  unit: Pick<FetchedUnit, "pages" | "text">,
+/** Holt die Detailseiten; fehlt eine, gelten die übrigen. `undefined`, wenn der Lauf dabei abbricht */
+export async function loadDetails(
+  unit: Pick<FetchedUnit, "pages">,
   urls: readonly string[],
   fetchDetail: (url: string) => Promise<PageOutcome>,
-): DetailPages {
-  const load = async (signal: AbortSignal): Promise<Loaded> => {
-    const sections: string[] = [];
-    const pages: Array<{ url: string; text: string }> = [];
-    const allowed: string[] = [];
-    const missing: string[] = [];
-    const problems: string[] = [];
-    let spentMs = 0;
-    const over = urls.length - MAX_DETAILS;
-    const notes = over > 0 ? [`${over} von ${urls.length} Detailseiten nicht gelesen (höchstens ${MAX_DETAILS})`] : [];
-    for (const url of urls.slice(0, MAX_DETAILS)) {
-      if (signal.aborted) return { failed: "Lauf abgebrochen vor den Detailseiten" };
-      const page = spentMs < MAX_DETAILS_MS ? await fetchDetail(url) : tooLate(url);
-      spentMs += page.ms;
-      if (page.ok && page.text.trim() !== "") {
-        sections.push(pageSection(unit.pages.length + 1 + sections.length, page));
-        pages.push({ url: page.url, text: page.text });
-        allowed.push(page.url, ...(page.finalUrl ? [page.finalUrl] : []));
-        continue;
-      }
-      const { reason, klasse } = page.ok ? { reason: "leer", klasse: "voruebergehend" } : page;
-      const note = `Detailseite ${url} fehlt (${reason})`;
-      notes.push(note);
-      if (klasse !== "dauerhaft") problems.push(note);
-      if (klasse === "voruebergehend") missing.push(url);
+  signal: AbortSignal,
+): Promise<DetailPages | undefined> {
+  const sections: string[] = [];
+  const pages: Array<{ url: string; text: string }> = [];
+  const missing: string[] = [];
+  const problems: string[] = [];
+  const skipped = urls.slice(MAX_DETAILS);
+  const notes =
+    skipped.length > 0
+      ? [`${skipped.length} von ${urls.length} Detailseiten nicht gelesen (höchstens ${MAX_DETAILS})`]
+      : [];
+  let spentMs = 0;
+  for (const url of urls.slice(0, MAX_DETAILS)) {
+    if (signal.aborted) return undefined;
+    const page = spentMs < MAX_DETAILS_MS ? await fetchDetail(url) : tooLate(url);
+    spentMs += page.ms;
+    if (page.ok && page.text.trim() !== "") {
+      sections.push(pageSection(unit.pages.length + 1 + sections.length, page));
+      pages.push({ url: page.url, text: page.text });
+      continue;
     }
-    const text = sections.length > 0 ? [INTRO, ...sections].join("\n\n") : "";
-    if (text && unit.text.length + text.length > MAX_INPUT_CHARS) return { failed: "Eingabe mit Detailseiten zu groß" };
-    return { ...(text ? { attached: { text, pages } } : {}), allowed, missing, notes, problems };
-  };
-  let loading: Promise<Loaded> | undefined;
-  let attached: Attached | undefined;
-  const once = async (signal: AbortSignal): Promise<Loaded> => {
-    loading ??= load(signal);
-    const details = await loading;
-    if (!("failed" in details)) attached = details.attached;
-    return details;
-  };
-  const wrapped: Extractor = async (input, signal) => {
-    const details = await once(signal);
-    if ("failed" in details) return { outcome: { kind: "fehler", reason: details.failed }, calls: [] };
-    const { allowed, notes } = details;
-    const allowedUrls = [...input.allowedUrls, ...allowed];
-    const r = await extractor({ ...input, allowedUrls, ...(attached ? { attached: attached.text } : {}) }, signal);
-    if (r.outcome.kind !== "ok") return r;
-    const [list] = input.pageUrls;
-    const events = r.outcome.events.map((e) =>
-      list !== undefined && allowed.some((u) => samePage(u, e.sourceUrl)) ? { ...e, sourceUrl: list } : e,
-    );
-    const warnings = [...notes, ...(r.outcome.warnings ?? [])];
-    const open = events.flatMap((e) => (e.openEnd ? [`Kurs ohne Ende trotz Detailseiten: „${e.title}“`] : []));
-    const [first, ...more] = [...details.problems, ...open];
-    const detailsFailing = more.length > 0 ? `${first} – und ${more.length} weitere` : first;
-    const outcome = {
-      ...r.outcome,
-      events,
-      ...(warnings.length > 0 ? { warnings } : {}),
-      ...(detailsFailing ? { detailsFailing } : {}),
-    };
-    return { ...r, outcome };
-  };
-  return {
-    extractor: wrapped,
-    missing: async (signal) => {
-      const details = await once(signal);
-      return "failed" in details ? [] : details.missing;
-    },
-    attached: () => attached,
-  };
+    const { reason, klasse } = page.ok ? { reason: "leer", klasse: "voruebergehend" } : page;
+    const note = `Detailseite ${url} fehlt (${reason})`;
+    notes.push(note);
+    if (klasse !== "dauerhaft") problems.push(note);
+    if (klasse === "voruebergehend") missing.push(url);
+  }
+  const text = sections.length > 0 ? [INTRO, ...sections].join("\n\n") : "";
+  return { text, pages, missing, skipped, notes, problems };
+}
+
+/** Prüfsumme je Adresse; `FEHLT`, wenn die Lesung ohne die Seite auskommen musste */
+export type DetailKeys = Readonly<Record<string, string>>;
+const FEHLT = "fehlt";
+
+type Linked = Pick<RawEvent, "url">;
+const linking = (events: readonly Linked[], url: string) => events.filter((e) => e.url === url).length;
+
+/** Gehört die Seite zu keinem Angebot, zählt nur, wo ein Tag oder eine Uhrzeit steht: Plätze ändern sich jede Nacht */
+function keyOf(text: string, owned: boolean): string {
+  const lines = linesOf(text).filter((l) => owned || namesDay(l.text) || namesClock(l.text));
+  const keys = lines.map((l) => l.key).join("");
+  return createHash("sha256").update(keys).digest("base64url").slice(0, 8);
+}
+
+/**
+ * Was eine Lesung von den Detailseiten sah. Fehlte eine, bleibt ihr alter Eintrag, solange ihre Angebote unverändert
+ * dastehen (`stood`); wurde eines ohne sie gelesen, fragt der Lauf wieder nach ihm, sobald sie da ist.
+ */
+export function detailKeys(
+  { pages, missing, skipped }: DetailPages,
+  events: readonly Linked[],
+  before: { keys: DetailKeys; stood: readonly Linked[] } | undefined,
+): DetailKeys {
+  return Object.fromEntries([
+    ...pages.map(({ url, text }) => [url, keyOf(text, linking(events, url) > 0)]),
+    ...[...missing, ...skipped].map((url) => {
+      const old = before && linking(events, url) === linking(before.stood, url) ? before.keys[url] : undefined;
+      return [url, old ?? FEHLT];
+    }),
+  ]);
+}
+
+export interface DetailNews {
+  /** Angebote (Index), deren Detailseite sich geändert hat oder nicht mehr verlinkt ist */
+  recheck: ReadonlySet<number>;
+  /** Eine Seite hat sich geändert, die zu keinem Angebot gehört: Welche Stelle der Liste sie meint, weiß niemand */
+  unowned: boolean;
+  /** Seiten, die die letzte Lesung nicht kannte */
+  added: boolean;
+}
+
+/** Was sich auf den Detailseiten seit einer Lesung getan hat; fehlt heute eine, gilt sie als unverändert */
+export function detailNews(before: DetailKeys, today: DetailPages, events: readonly Linked[]): DetailNews {
+  const texts = new Map(today.pages.map((p) => [p.url, p.text]));
+  const unknown = new Set([...today.missing, ...today.skipped]);
+  const recheck = new Set<number>();
+  let unowned = false;
+  for (const [url, key] of Object.entries(before)) {
+    const text = texts.get(url);
+    const owners = events.flatMap((e, i) => (e.url === url ? [i] : []));
+    if (unknown.has(url) || (text !== undefined && keyOf(text, owners.length > 0) === key)) continue;
+    for (const i of owners) recheck.add(i);
+    unowned ||= owners.length === 0 && text !== undefined;
+  }
+  return { recheck, unowned, added: today.pages.some((p) => before[p.url] === undefined) };
+}
+
+/** Ein Angebot, dessen Detailseite es nicht mehr gibt, verlinkt die Terminseite */
+export function withoutGone(events: readonly RawEvent[], before: DetailKeys, today: DetailPages): RawEvent[] {
+  const there = new Set([...today.pages.map((p) => p.url), ...today.missing, ...today.skipped]);
+  return events.map((e) => (before[e.url] === undefined || there.has(e.url) ? e : { ...e, url: e.sourceUrl }));
 }
 
 /** Der Abruf mit den Detailseiten: Der Richter des ID-Gates soll dieselben Seiten sehen wie das Modell (ADR 0041) */
-export function withAttached(
+export function withDetails(
   fetched: FetchedProvider,
-  attached: Readonly<Record<string, Attached>> | undefined,
+  details: Readonly<Record<string, DetailPages>> | undefined,
 ): FetchedProvider {
-  if (!attached) return fetched;
+  if (!details) return fetched;
   const units = fetched.units.map((u) => {
-    const more = attached[u.id];
-    return more ? { ...u, text: `${u.text}\n\n${more.text}`, pages: [...u.pages, ...more.pages] } : u;
+    const more = details[u.id];
+    return more?.text ? { ...u, text: `${u.text}\n\n${more.text}`, pages: [...u.pages, ...more.pages] } : u;
   });
   return { ...fetched, units };
 }

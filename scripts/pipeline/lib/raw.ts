@@ -10,6 +10,7 @@ import { CategoryField, OfferFields, type Provider, ProviderAge } from "../../..
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
+import { PACKED_KEYS, parseRanges, unpackKeys } from "./lines.ts";
 import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
 
 /** Zeitpunkt mit Offset, wie `Session.start` (CLAUDE.md, Stolperfallen) */
@@ -30,8 +31,7 @@ export const RawEvent = OfferFields.pick({
 }).extend({
   /**
    * Hauptkategorie (ADR 0030). Steht bewusst hier und nicht im `pick`: Wird `OfferFields.category` in Stufe B Pflicht,
-   * bleibt sie im Rohformat optional, und Antwortschema samt Cache-Schlüssel bleiben gleich (Plan 0037, E1, E3).
-   * Optional bis Stufe C, weil alte Stände in `data/raw` sie nicht haben.
+   * bleibt sie im Rohformat optional (Plan 0037, E1, E3), denn alte Stände in `data/raw` haben sie nicht.
    */
   category: CategoryField.optional(),
   /** Alter laut Quelle; die Pipeline kappt auf 0–36 Monate */
@@ -46,7 +46,7 @@ export const RawEvent = OfferFields.pick({
   /**
    * ID-Erbe (Plan 0049, Nachtrag 2, B3): je Beginn (ISO mit Offset, wie `Session.start`) die alte ID, die das Angebot
    * dieses Termins behält, weil der Richter es als dasselbe erkannt hat. Setzt der Code, nie das Modell: Das
-   * Antwortschema lässt das Feld weg (`ExtractResponse`), sonst könnte das Modell IDs vergeben.
+   * Antwortschema (`lib/answer.ts`) lässt das Feld weg, sonst könnte das Modell IDs vergeben.
    */
   keepIds: z.record(Instant, z.string().min(1)).optional(),
   /**
@@ -79,40 +79,95 @@ export const RawBatch = z.strictObject({
 });
 export type RawBatch = z.infer<typeof RawBatch>;
 
-const DatedKey = z.record(z.iso.date(), z.string().min(1));
+/** Warum eine Zeile mit Tag oder Uhrzeit zu keinem Angebot gehört (Plan 0071, E6) */
+export const OTHER_REASONS = [
+  "ab-3",
+  "ohne-kind",
+  "vorbei",
+  "abgesagt",
+  "fremd",
+  "kein-kinderangebot",
+  "ohne-termin",
+] as const;
+export const OtherReason = z.enum(OTHER_REASONS);
+export type OtherReason = z.infer<typeof OtherReason>;
 
-const Pending = z.strictObject({
-  inputHash: z.string().min(1),
-  dated: DatedKey.optional(),
-  model: z.string().min(1),
-  events: z.array(RawEvent),
-});
+const Ranges = z.string().refine((s) => parseRanges(s) !== undefined, "Zeilenbereiche erwartet, etwa „12,31-58“");
 
 /**
- * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): eine neue Fassung hätte IDs gekostet. `unklar`: Der
- * Richter konnte nicht zuordnen, die Einheit bleibt beim alten Stand, bis sich der Schlüssel wieder ändert oder ein
- * Mensch hinnimmt. `grenze`: Richter nicht gelaufen (Bremse, Zeit, Fehler); die nächste Nacht richtet erneut.
+ * Was die letzte Lesung auf der Seite gesehen hat (Plan 0071, E3): Prüfsummen statt Text, denn das Repo ist öffentlich.
+ * Der nächste Lauf vergleicht damit und behält, was sich nicht geändert hat.
  */
-const Held = Pending.extend({
-  since: Instant,
-  reason: z.enum(["unklar", "grenze"]),
-  /** IDs, die verloren gingen */
-  lost: z.array(z.string().min(1)),
-});
+export const Read = z
+  .strictObject({
+    /** letzte ganze Lesung; an ihrem Wechsel erkennt das ID-Gate, was es prüfen muss (ADR 0041) */
+    whole: Instant,
+    /** Prüfsumme des Katalogauszugs, den das Modell sah (`catalogExcerpt`) */
+    excerpt: z.string().min(1),
+    /** Prüfsummen aller Zeilen (`packKeys`) */
+    lines: z.string().regex(PACKED_KEYS),
+    /** Zeilen, die nur einen Wochentag nennen (`dayHeadings`): Rutscht ein Angebot unter einen anderen, fällt es auf */
+    days: Ranges.optional(),
+    /** Fundstelle je Event, in der Reihenfolge von `events` */
+    at: z.array(Ranges),
+    /** Zeilen ohne Angebot, je Grund */
+    other: z.partialRecord(OtherReason, Ranges).optional(),
+    /** Prüfsummen der Detailseiten je Adresse (`detailKeys`) */
+    details: z.record(z.url(), z.string().min(1)).optional(),
+    /** Zahl der Einwände (`complaintsOf`), die trotz Nachbesserung offen blieben, seit der letzten ganzen Lesung */
+    doubts: z.int().positive().optional(),
+  })
+  .superRefine((r, ctx) => {
+    const count = unpackKeys(r.lines).length;
+    const all = [r.days ?? "", ...r.at, ...Object.values(r.other ?? {})];
+    const beyond = all.find((s) => (parseRanges(s)?.at(-1)?.[1] ?? 0) > count);
+    if (beyond !== undefined)
+      ctx.addIssue({ code: "custom", message: `Fundstelle ${beyond} liegt hinter Zeile ${count}`, path: ["at"] });
+  });
+export type Read = z.infer<typeof Read>;
+
+/** Zu jedem Event gehört eine Fundstelle */
+function readRules(r: { events: readonly unknown[]; read?: Read | undefined }, ctx: z.RefinementCtx): void {
+  if (r.read && r.read.at.length !== r.events.length)
+    ctx.addIssue({ code: "custom", message: "read.at braucht je Event eine Fundstelle", path: ["read", "at"] });
+}
+
+const DatedKey = z.record(z.iso.date(), z.string().min(1));
+
+const pendingFields = {
+  inputHash: z.string().min(1),
+  dated: DatedKey.optional(),
+  read: Read.optional(),
+  model: z.string().min(1),
+  events: z.array(RawEvent),
+};
+const Pending = z.strictObject(pendingFields).superRefine(readRules);
+
+/**
+ * Vom ID-Gate gehaltenes Ergebnis (Plan 0049, Nachtrag 2, B4): Es hätte IDs gekostet. `unklar`: Der Richter konnte nicht
+ * zuordnen, die Einheit bleibt beim alten Stand, bis sich die Seite wieder ändert oder ein Mensch hinnimmt. `grenze`:
+ * Richter nicht gelaufen (Bremse, Zeit, Fehler); die nächste Nacht richtet erneut.
+ */
+const Held = z
+  .strictObject({
+    ...pendingFields,
+    since: Instant,
+    reason: z.enum(["unklar", "grenze"]),
+    /** IDs, die verloren gingen */
+    lost: z.array(z.string().min(1)),
+  })
+  .superRefine(readRules);
 
 /** Felder, die Anbieter (V1) und Einheit (V2) gemeinsam haben, mit denselben Regeln (Plan 0032, E5). */
 const stateFields = {
   /** zuletzt übernommene Events; `via` setzt der Code (E4) */
   events: z.array(RawEvent),
   /**
-   * Schlüssel der Eingabe, aus der `events` stammen (`extractKey`, E4). Fehlt, solange nie extrahiert wurde (erster
+   * Kennung der Lesung, aus der `events` stammen (Plan 0071, E3). Fehlt, solange die Einheit nie gelesen wurde (erster
    * Lauf mit Fehler oder zurückgehaltenem Einbruch, entfernte Seite); dann gilt für `build` der Vorstand.
    */
   inputHash: z.string().min(1).optional(),
-  /**
-   * Datierte Bestandteile der Eingabe (`ExtractKey.dated`): je letztem Tag ab dem Lauf ein Hash. Verglichen wird nur
-   * ab heute, so ändern vergangene Termine den Schlüssel nicht (Plan 0032, Kostenhebel). Nur mit `inputHash`.
-   */
+  /** Bis Plan 0071: datierte Teile der Eingabe. Schreibt niemand mehr; bleibt für `pipeline nachspielen` */
   dated: DatedKey.optional(),
   /** Modell, das `events` geliefert hat (bei Fallback das Fallback-Modell) */
   model: z.string().min(1).optional(),
@@ -125,7 +180,7 @@ const stateFields = {
   changedAt: Instant.optional(),
   /** erster Lauf der aktuellen Fehlerserie */
   failingSince: Instant.optional(),
-  /** zurückgehaltener Einbruch (E5): wird übernommen, wenn die nächste Nacht dieselbe Eingabe liefert */
+  /** zurückgehaltener Einbruch (E5): gilt, sobald die Seite wieder so aussieht oder noch einmal einbricht (ADR 0049) */
   pending: Pending.optional(),
 };
 
@@ -210,27 +265,29 @@ export const UnitState = z
     removedAt: Instant.optional(),
     /** Sammelkalender, die Kandidaten beigetragen haben; nur bei der Einheit `kandidaten` */
     sources: z.array(z.enum(SOURCES)).optional(),
+    /** Was die letzte Lesung gesehen hat; fehlt bei Ständen von vor Plan 0071, dann liest der nächste Lauf alles */
+    read: Read.optional(),
     /**
-     * Fassung der Pipeline, aus der `events` stammen (`ExtractKey.parts`: Katalogauszug, Prompt, Schema, Modell,
-     * `INPUT_EPOCH`; Plan 0049, Nachtrag 2, B1). Fehlt bei Ständen vor dem ID-Gate; dann zählt jede Übernahme als
-     * neue Fassung.
+     * Fassung, mit der die letzte Lesung entstand (`partsHashOf`): Ein Ergebnis mit einer anderen prüft das ID-Gate. Bei
+     * Ständen von vor Plan 0071 steckt auch der Katalogauszug darin
      */
     partsHash: z.string().min(1).optional(),
     held: Held.optional(),
     /**
-     * Was an den Detailseiten der letzten Lesung nicht stimmte (Plan 0070, E2), nur für den Wächter: eine war gestört oder
-     * gesperrt, oder ein Kurs blieb ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
+     * Was an den Detailseiten nicht stimmt (Plan 0070, E2), nur für den Wächter: Eine ist gestört oder gesperrt, oder ein
+     * Kurs bleibt ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
      */
     detailsFailing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
   })
   .superRefine((r, ctx) => {
     stateRules(r, ctx);
     klasseRules(r, ctx);
-    if (r.inputHash === undefined && [r.partsHash, r.held, r.detailsFailing].some((x) => x !== undefined))
+    readRules(r, ctx);
+    if (r.inputHash === undefined && [r.read, r.partsHash, r.held, r.detailsFailing].some((x) => x !== undefined))
       ctx.addIssue({
         code: "custom",
-        message: "partsHash, held und detailsFailing nur mit inputHash",
-        path: ["partsHash"],
+        message: "read, partsHash, held und detailsFailing nur mit inputHash",
+        path: ["inputHash"],
       });
     if (r.removedAt !== undefined && (r.status !== "fehler" || r.inputHash !== undefined || r.events.length > 0))
       ctx.addIssue({
@@ -349,6 +406,8 @@ export interface RawContext {
   expected?: readonly string[];
   horizon: { from: string; to: string };
   freeDays: ExpandWindow["freeDays"];
+  /** So heißt ein Event in den Meldungen; Standard ist sein Platz in der Liste mit Titel */
+  nameOf?: (index: number) => string;
 }
 
 export type RawValidation =
@@ -365,8 +424,6 @@ export function expansionWindow(event: Pick<RawEvent, "format" | "schedule">, ho
 
 /** Text der Warnung „category passt zu keinem Thema“; der Nachtlauf-Bericht zählt sie (Plan 0037, E2) */
 export const CATEGORY_CONFLICT = "passt zu keinem Thema";
-
-const where = (i: number, e: { title?: unknown }) => `events.${i} („${String(e.title ?? "?")}“)`;
 
 /** Schema + Katalog-Referenzen + Vollständigkeit + Termin-Probelauf. Meldungen nennen Pfad und Feld. */
 export function validateRaw(input: unknown, ctx: RawContext): RawValidation {
@@ -385,6 +442,7 @@ export function validateRaw(input: unknown, ctx: RawContext): RawValidation {
   }
   const batch = parsed.data;
   const errors: string[] = [];
+  const where = (i: number, e: RawEvent) => ctx.nameOf?.(i) ?? `events.${i} („${e.title}“)`;
   const byId = new Map(ctx.providers.map((p) => [p.id, p] as const));
 
   for (const id of ctx.expected ?? []) if (!batch.providers[id]) errors.push(`providers: Status für ${id} fehlt`);

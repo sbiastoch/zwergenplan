@@ -28,15 +28,17 @@
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
  *                                               Eval aller eingefrorenen Fälle: `pnpm eval` (scripts/pipeline/eval.ts, E9).
- *   nightly [--only a,b] [--dry-run] [--umstellen a,b]
+ *   nightly [--only a,b] [--dry-run] [--neu-lesen a,b|alle] [--umstellen a,b]
  *                                               Nachtlauf (Plan 0032, E5/E6; Plan 0048): Abruf, je Seite refresh (data/raw),
  *                                               build aus data/raw nach data/offers.json, Zeile in data/kosten.csv;
  *                                               Bericht runs/<heute>/nightly.json, Kosten runs/<heute>/kosten.jsonl.
  *                                               --dry-run schreibt raw/, offers.json und kosten.csv nach
  *                                               runs/<heute>/. Zeitbudget RUN_BUDGET_MIN (Standard 50), Bremsen
  *                                               MAX_CALLS (150) und MAX_TOKENS (3 Mio., Opus-Gegenwert) (E8). Rot nur, wenn der
- *                                               Build scheitert; die Ampel rechnet `status`. --umstellen stellt diese
- *                                               Anbieter auch bei Einbruch oder gescheiterter Seite auf V2 um (E7).
+ *                                               Build scheitert; die Ampel rechnet `status`. --neu-lesen liest die
+ *                                               Seiten dieser Anbieter ganz neu, auch unveränderte (Plan 0071, E10).
+ *                                               --umstellen stellt diese Anbieter auch bei Einbruch oder
+ *                                               gescheiterter Seite auf V2 um (Plan 0048, E7).
  *   nightly --build-only                        Nur Neubau von data/offers.json aus data/raw und Katalog (gleicher
  *                                               Build, Horizont und ID-Abgleich wie der Nachtlauf), ohne Abruf, ohne
  *                                               Modell, ohne Bericht und kosten.csv; entfernt data/raw/<id>.json von
@@ -195,14 +197,12 @@ import { publishNightly } from "./io/publish.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
-import type { Candidate } from "./lib/candidate.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
 import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BRAKES, PFLEGE_BUDGET_MIN, parseBrakes } from "./lib/cost.ts";
 import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
-import { inputsFromFetch } from "./lib/extract.ts";
 import { compareAbruf, compareHashes, HashesFile, renderAbrufVergleich, renderFetchMarkdown } from "./lib/fetch.ts";
 import {
   extractTimetable,
@@ -281,6 +281,7 @@ const { positionals, values } = parseArgs({
     effort: { type: "string" },
     "build-only": { type: "boolean", default: false },
     umstellen: { type: "string" },
+    "neu-lesen": { type: "string" },
     venue: { type: "string" },
     faelle: { type: "boolean", default: false },
     aufzeichnen: { type: "boolean", default: false },
@@ -397,33 +398,24 @@ async function extractCmd(id: string) {
   const provider = catalog.find((p) => p.id === id) ?? fail(`${id}: unbekannter Anbieter`);
   const outDir = join(ROOT, "runs", date, "extract");
   let dir = values.from;
-  // frisch abgerufen: Kandidaten und erlaubte URLs direkt aus dem Abruf wie im Nachtlauf (samt Redirect-Zielen)
-  let fresh:
-    | { candidates: readonly Candidate[]; allowedUrls: readonly string[]; pageUrls: readonly string[] }
-    | undefined;
   if (!dir) {
     dir = join(outDir, "input");
     const fetched = await fetchInputs(planFetch(catalog, { today: date, only: [id] }), catalog, date);
     mkdirSync(dir, { recursive: true });
     for (const [pid, text] of Object.entries(fetched.texts)) writeFileSync(join(dir, `${pid}.txt`), `${text}\n`);
     writeJson(join(dir, "hashes.json"), fetched.providers);
-    const own = fetched.inputs[id];
-    if (own)
-      fresh = { candidates: own.candidates, allowedUrls: own.allowedUrls, pageUrls: own.pages.map((p) => p.url) };
   }
   const entry = HashesFile.parse(readJson(join(dir, "hashes.json")))[id];
   const textFile = join(dir, `${id}.txt`);
   if (entry?.status !== "ok" || !existsSync(textFile))
     fail(`${id}: keine Eingabe in ${dir} (${entry?.status ?? "fehlt"}${entry?.reason ? `: ${entry.reason}` : ""})`);
   const text = readFileSync(textFile, "utf8").trimEnd();
-  const { candidates, allowedUrls, pageUrls } = fresh ?? {
-    ...inputsFromFetch(text, entry),
-    pageUrls: entry.pages.flatMap((p) => (p.ok ? [p.url] : [])),
-  };
+  const { candidates } = entry;
+  const pageUrls = entry.pages.flatMap((p) => (p.ok ? [p.url] : []));
   const controller = new AbortController();
   process.once("SIGINT", () => controller.abort());
   const started = performance.now();
-  const input: ExtractInput = { provider, text, pageUrls, candidates, allowedUrls, today: date };
+  const input: ExtractInput = { provider, text, pageUrls, candidates, today: date };
   const result: ExtractResult = await createExtractor()(input, controller.signal);
   const hash = promptHash(EXTRACT_KEY_PARTS);
   writeJson(join(outDir, `${id}.json`), { providerId: id, date, chars: text.length, promptHash: hash, ...result });
@@ -436,7 +428,7 @@ async function extractCmd(id: string) {
         : `✗ Abbruch: ${o.abort}`;
   print(headline(result.outcome));
   print(
-    `Eingabe ${text.length.toLocaleString("de-DE")} Zeichen, ${candidates.length} Kandidaten; ${result.calls.length} Aufrufe ` +
+    `Eingabe ${text.length.toLocaleString("de-DE")} Zeichen, ${candidates} Kandidaten; ${result.calls.length} Aufrufe ` +
       `(${result.calls.map((c) => `${c.step}/${c.model}: ${c.result}`).join(", ")}); ` +
       `Tokens ein ${sum((c) => c.inputTokens)} + Cache ${sum((c) => c.cacheReadTokens)}/${sum((c) => c.cacheCreationTokens)}, ` +
       `aus ${sum((c) => c.outputTokens)}; Schätzung $${sum((c) => c.costUsd ?? 0).toFixed(4)}; ` +
@@ -500,11 +492,17 @@ async function nightly() {
   const brakes = parseBrakes(process.env);
   if (!brakes.ok) fail(brakes.error);
   const dryRun = values["dry-run"];
+  const known = new Set(readCatalog().map((p) => p.id));
+  const providersOf = (option: "umstellen" | "neu-lesen") => {
+    const ids = values[option]?.split(",").filter(Boolean);
+    const unknown = ids?.find((id) => !known.has(id));
+    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
+    return ids;
+  };
   // nach Prüfung erzwungene Umstellung einzelner Anbieter (Plan 0048, E7); Daten schreibt nur der Workflow
-  const umstellen = values.umstellen?.split(",").filter(Boolean);
-  for (const id of umstellen ?? [])
-    if (!readCatalog().some((p) => p.id === id)) fail(`--umstellen: unbekannter Anbieter ${id}`);
-  // Modell und Effort gehören in den Cache-Schlüssel (N3): ein Wechsel extrahiert einmal alles neu
+  const umstellen = providersOf("umstellen");
+  const reread = values["neu-lesen"] === "alle" ? [...known] : providersOf("neu-lesen");
+  // Modell und Effort gehören in die Fassung (N3): Nach einem Wechsel prüft das ID-Gate, was neu gelesen wird
   const { model, effort } = extractModelOf(process.env);
   const acceptance = readIdAcceptanceOrWarn(join(ROOT, "data"), (m) =>
     print(`::warning::Hinnehmen-Datei unlesbar, nichts hingenommen: ${m}`),
@@ -518,6 +516,7 @@ async function nightly() {
     judge: createJudge(),
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
     ...(umstellen ? { forceMigrate: umstellen } : {}),
+    ...(reread ? { reread } : {}),
     // Abrufart gehört zur Fassung des ID-Gates (Arch-Review 2, M2); `beide` gibt es nur bei fetch
     abruf: abrufValue === "neu" ? "neu" : "alt",
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),

@@ -3,10 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
+import { REGIONS } from "../../../src/domain/regions.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { EXTRACT_CATEGORIES } from "../../../src/domain/topics.ts";
-import { RawEvent } from "../lib/raw.ts";
+import { CATEGORIES } from "../../../src/domain/topics.ts";
+import { newOffer, rawEvent, TEST_PAGE } from "../lib/test-events.ts";
 import { createExtractor, EXTRACT_KEY_PARTS, effortOf, extractModelOf, modelKey } from "./extract.ts";
+import { readCatalog } from "./files.ts";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const BIN = join(ROOT, "tests/fixtures/fake-claude.mjs");
@@ -17,36 +19,13 @@ const { providers } = loadFixtures();
 const provider = providers.find((p) => p.id === "familientreff-beispiel");
 if (!provider) throw new Error("Fixture familientreff-beispiel fehlt");
 
-const PAGE = "https://example.org/familientreff/programm";
-const event = (title: string, weekday: string) => ({
-  venueId: "familientreff-beispiel-haus",
-  title,
-  summary: "Spielen und Austausch für Familien mit Babys.",
-  category: "krabbel-spielgruppen",
-  topics: ["krabbelgruppe"],
-  format: "regelmaessig",
-  registration: "ohne-anmeldung",
-  cost: "kostenlos",
-  url: PAGE,
-  sourceUrl: PAGE,
-  availability: { status: "ohne-anmeldung" },
-  schedule: {
-    kind: "weekly",
-    weekdays: [weekday],
-    start: "10:00",
-    end: "11:30",
-    from: "2026-10-07",
-    skipHolidays: true,
-  },
-});
-
 let n = 0;
 /** Steuerzeile für die Fake-CLI: Antwort aus einer Datei, Protokoll des Aufrufs in einer zweiten. */
-function control(events: unknown[]) {
+function control(events: unknown[], known: unknown[] = []) {
   const id = n++;
   const reply = join(scratch, `reply-${id}.json`);
   const record = join(scratch, `call-${id}.json`);
-  writeFileSync(reply, JSON.stringify({ events }));
+  writeFileSync(reply, JSON.stringify({ known, events, other: [] }));
   return {
     line: `FAKE reply ${record} ${reply}`,
     seen: () => JSON.parse(readFileSync(record, "utf8")) as { args: string[]; stdin: string },
@@ -66,14 +45,25 @@ const extractor = (partMaxChars?: number, effort?: "high") =>
 const input = (text: string) => ({
   provider,
   text,
-  pageUrls: [PAGE, `${PAGE}/2`],
-  candidates: [],
-  allowedUrls: [PAGE, `${PAGE}/2`],
+  pageUrls: [TEST_PAGE, `${TEST_PAGE}/2`],
+  candidates: 0,
   today: "2026-10-05",
 });
+const weeklyFrom = (from: string) => ({
+  kind: "weekly" as const,
+  weekdays: ["FR" as const],
+  start: "10:00",
+  end: "11:00",
+  from,
+  skipHolidays: true,
+});
+/** Terminseite: In Zeile 3 steht der Kurs, darunter die Steuerzeile */
+const page = (control: string, text = "Krabbeltreff, mittwochs 10:00 bis 11:30 Uhr") =>
+  `## Seite 1: ${TEST_PAGE} (html)\n## TEXT\n${text}\n${control}`;
+const signal = new AbortController().signal;
 
-describe("Prompt (Plan 0037, E8)", () => {
-  it("die Kategorietabelle unter category nennt genau die 12 IDs aus EXTRACT_CATEGORIES, jede einmal (Plan 0037, Nachtrag A: Prompt unverändert)", () => {
+describe("Prompt", () => {
+  it("die Kategorietabelle nennt genau die sieben Kategorien der App, jede einmal (Plan 0037, E8; Plan 0071, E6)", () => {
     const lines = EXTRACT_KEY_PARTS.prompt.split("\n").map((l) => l.trim());
     const head = lines.findIndex((l) => /^\|\s*`category`\s*\|/.test(l));
     expect(head, "Tabellenkopf „| `category` | … |“ fehlt im Prompt").toBeGreaterThanOrEqual(0);
@@ -83,20 +73,26 @@ describe("Prompt (Plan 0037, E8)", () => {
       if (!m?.[1]) break;
       rows.push(m[1]);
     }
-    expect([...rows].sort()).toEqual([...EXTRACT_CATEGORIES].sort());
-    expect(rows).toHaveLength(EXTRACT_CATEGORIES.length);
+    expect([...rows].sort()).toEqual([...CATEGORIES].sort());
+    expect(rows).toHaveLength(CATEGORIES.length);
+  });
+
+  it("er gilt für jede Stadt: Weder Ort noch Region noch ein Anbieter kommen vor (Plan 0071, E12)", () => {
+    const cities = Object.values(REGIONS).flatMap(({ name, territory }) => [name, ...territory.municipalities]);
+    const providers = readCatalog().flatMap((p) => [p.id, p.name, new URL(p.url).hostname.replace("www.", "")]);
+    const prompt = EXTRACT_KEY_PARTS.prompt.toLowerCase();
+    for (const words of [cities, providers]) {
+      expect(words).not.toEqual([]);
+      expect(words.filter((word) => prompt.includes(word.toLowerCase()))).toEqual([]);
+    }
   });
 });
 
 describe("createExtractor (Fake-CLI)", () => {
-  it("ein Aufruf mit Prompt-Datei und Schema, Events mit providerId, Aufruf mit Verbrauch", async () => {
-    const c = control([event("Krabbeltreff", "WE")]);
-    const r = await extractor()(input(`## Seite 1: ${PAGE} (html)\n## TEXT\n${c.line}`), new AbortController().signal);
-    expect(r.outcome).toMatchObject({
-      kind: "ok",
-      model: "haiku",
-      events: [{ title: "Krabbeltreff", providerId: provider.id }],
-    });
+  it("ein Aufruf mit Prompt-Datei und Schema, Angebote mit Fundstelle, Aufruf mit Verbrauch", async () => {
+    const c = control([newOffer("Krabbeltreff", "3")]);
+    const r = await extractor()(input(page(c.line)), signal);
+    expect(r.outcome).toEqual({ kind: "ok", model: "haiku", events: [rawEvent("Krabbeltreff")], at: ["3"], other: {} });
     expect(r.calls).toEqual([
       expect.objectContaining({ step: "extract", model: "haiku", result: "ok", costUsd: 0.0015, turns: 2 }),
     ]);
@@ -105,12 +101,20 @@ describe("createExtractor (Fake-CLI)", () => {
     expect(seen.args[seen.args.indexOf("--system-prompt-file") + 1]).toMatch(/scripts\/pipeline\/prompt\/extract\.md$/);
     expect(JSON.parse(seen.args[seen.args.indexOf("--json-schema") + 1] ?? "")).toHaveProperty("properties.events");
     expect(seen.stdin).toMatch(/^Heute: 2026-10-05\nHorizont: 2026-10-05 bis 2027-10-05\n/);
+    expect(seen.stdin).toContain("\n3| Krabbeltreff, mittwochs 10:00 bis 11:30 Uhr\n");
+  });
+
+  it("was die letzte Lesung kennt, geht mit; die Antwort dazu zählt", async () => {
+    const c = control([], [{ key: "K1", state: "geaendert", lines: "3", changes: { price: "5 €" } }]);
+    const known = { events: [rawEvent("Krabbeltreff")], asked: new Set([0]) };
+    const r = await extractor()({ ...input(page(c.line)), known }, signal);
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [rawEvent("Krabbeltreff", { price: "5 €" })] });
+    expect(c.seen().stdin).toMatch(/\n## Bekannte Angebote\nK1 \{[^\n]*"title":"Krabbeltreff"/);
   });
 
   it("strong: nur das Fallback-Modell, Aufrufe heißen fallback (Plan 0032, Einbruch → …)", async () => {
-    const c = control([event("Krabbeltreff", "WE")]);
-    const text = `## Seite 1: ${PAGE} (html)\n## TEXT\n${c.line}`;
-    const r = await extractor()({ ...input(text), strong: true }, new AbortController().signal);
+    const c = control([newOffer("Krabbeltreff", "3")]);
+    const r = await extractor()({ ...input(page(c.line)), strong: true }, signal);
     expect(r.outcome).toMatchObject({ kind: "ok", model: "sonnet" });
     expect(r.calls.map((x) => [x.step, x.model])).toEqual([["fallback", "sonnet"]]);
     const seen = c.seen();
@@ -118,9 +122,8 @@ describe("createExtractor (Fake-CLI)", () => {
   });
 
   it("Effort gilt für Haupt- und Fallback-Modell", async () => {
-    const c = control([event("Krabbeltreff", "WE")]);
-    const text = `## Seite 1: ${PAGE} (html)\n## TEXT\n${c.line}`;
-    await extractor(undefined, "high")({ ...input(text), strong: true }, new AbortController().signal);
+    const c = control([newOffer("Krabbeltreff", "3")]);
+    await extractor(undefined, "high")({ ...input(page(c.line)), strong: true }, signal);
     const seen = c.seen();
     expect(seen.args.slice(seen.args.indexOf("--model"), seen.args.indexOf("--model") + 4)).toEqual([
       "--model",
@@ -130,75 +133,50 @@ describe("createExtractor (Fake-CLI)", () => {
     ]);
   });
 
-  it("über der Schwelle: ein Aufruf je Seite, Events vereinigt", async () => {
-    const a = control([event("Krabbeltreff", "WE")]);
-    const b = control([event("Babymassage", "TH")]);
+  /** zwei Seiten, jede für sich ein Teil; Angebote in Zeile 2 und 6 */
+  const twoParts = (a: string, b: string) => {
     const pad = "x".repeat(300);
-    const text = [`## Seite 1: ${PAGE} (html)`, a.line, pad, `## Seite 2: ${PAGE}/2 (html)`, b.line, pad].join("\n");
-    const r = await extractor(500)(input(text), new AbortController().signal);
-    expect(r.outcome.kind === "ok" && r.outcome.events.map((e) => e.title)).toEqual(["Krabbeltreff", "Babymassage"]);
+    return [
+      ...[`## Seite 1: ${TEST_PAGE} (html)`, "Krabbeltreff, mittwochs 10 Uhr", a, pad],
+      ...[`## Seite 2: ${TEST_PAGE}/2 (html)`, "Babymassage, mittwochs 10 Uhr", b, pad],
+    ].join("\n");
+  };
+
+  it("über der Schwelle: ein Aufruf je Seite, Angebote vereinigt, Zeilen der ganzen Eingabe", async () => {
+    const [a, b] = [control([newOffer("Krabbeltreff", "2")]), control([newOffer("Babymassage", "6")])];
+    const r = await extractor(500)(input(twoParts(a.line, b.line)), signal);
+    expect(r.outcome).toMatchObject({
+      events: [
+        { title: "Krabbeltreff", sourceUrl: TEST_PAGE },
+        { title: "Babymassage", sourceUrl: `${TEST_PAGE}/2` },
+      ],
+      at: ["2", "6"],
+    });
     expect(r.calls.map((c) => c.part)).toEqual(["1/2", "2/2"]);
     expect(a.seen().stdin).toContain("Teil 1 von 2: ");
     expect(b.seen().stdin).toContain("Teil 2 von 2: ");
     expect(b.seen().stdin).not.toContain("Krabbeltreff");
   });
-});
 
-describe("createExtractor mit Detailseiten (Plan 0070, E2)", () => {
-  const signal = new AbortController().signal;
-  const DETAIL = "https://example.org/kurs?id=1";
-  const attached = `## Seite 3: ${DETAIL} (html)\nVom 15.01.2027 bis zum 09.04.2027`;
-  const course = {
-    ...event("Babymassage", "FR"),
-    format: "kurs",
-    sourceUrl: DETAIL,
-    schedule: {
-      kind: "weekly",
-      weekdays: ["FR"],
-      start: "10:00",
-      end: "11:00",
-      from: "2027-01-15",
-      skipHolidays: true,
-    },
-  };
-
-  it("jeder Teil bekommt sie mit, geteilt wird nur die Liste", async () => {
-    const [a, b] = [control([event("Krabbeltreff", "WE")]), control([event("Babymassage", "TH")])];
-    const pad = "x".repeat(300);
-    const text = [`## Seite 1: ${PAGE} (html)`, a.line, pad, `## Seite 2: ${PAGE}/2 (html)`, b.line, pad].join("\n");
-    const r = await extractor(500)({ ...input(text), attached }, signal);
+  it("Detailseiten: Jeder Teil bekommt sie mit, geteilt wird nur die Liste (Plan 0070, E2)", async () => {
+    const [a, b] = [control([newOffer("Krabbeltreff", "2")]), control([newOffer("Babymassage", "6")])];
+    const attached = "## Seite 3: https://example.org/kurs?id=1 (html)\nVom 15.01.2027 bis zum 09.04.2027";
+    const r = await extractor(500)({ ...input(twoParts(a.line, b.line)), attached }, signal);
     expect(r.calls.map((c) => c.part)).toEqual(["1/2", "2/2"]);
     for (const c of [a, b])
       expect(c.seen().stdin).toMatch(/x{300}\n\n## Seite 3: .*\nVom 15\.01\.2027 bis zum 09\.04\.2027/);
   });
 
-  it("ein Beginn auf der Detailseite ist belegt, ohne sie gilt der Kurs als regelmäßig", async () => {
-    const c = control([course]);
-    const text = `## Seite 1: ${PAGE} (html)\n${c.line}`;
-    const allowedUrls = [PAGE, DETAIL];
+  it("ein Beginn auf der Detailseite ist belegt, ohne sie gilt der Kurs als regelmäßig (Plan 0070, E2)", async () => {
+    const schedule = weeklyFrom("2027-01-15");
+    const c = control([newOffer("Babymassage", "3", { format: "kurs", schedule })]);
+    const text = page(c.line, "Babymassage, freitags 10 bis 11 Uhr");
     const formats = async (over: object) => {
-      const r = await extractor()({ ...input(text), allowedUrls, ...over }, signal);
+      const r = await extractor()({ ...input(text), ...over }, signal);
       return r.outcome.kind === "ok" ? r.outcome.events.map((e) => e.format) : r.outcome;
     };
-    expect(await formats({ attached })).toEqual(["kurs"]);
+    expect(await formats({ attached: "Vom 15.01.2027 bis zum 09.04.2027" })).toEqual(["kurs"]);
     expect(await formats({})).toEqual(["regelmaessig"]);
-  });
-
-  it("die Adresse der Detailseite ist als Herkunft nur erlaubt, wenn sie gelesen wurde", async () => {
-    const c = control([course]);
-    const text = `## Seite 1: ${PAGE} (html)\n${c.line}`;
-    const r = await extractor()({ ...input(text), attached }, signal);
-    expect(r.outcome).toMatchObject({ kind: "fehler", reason: expect.stringContaining("keine abgerufene Seite") });
-  });
-
-  it("kennt die letzte Lesung das Ende, bleiben ihre Termine", async () => {
-    const c = control([{ ...course, sourceUrl: PAGE }]);
-    const text = `## Seite 1: ${PAGE} (html)\nab 15.01.2027\n${c.line}`;
-    const schedule = { ...course.schedule, until: "2027-04-09" };
-    const previous = [RawEvent.parse({ ...course, sourceUrl: PAGE, providerId: provider.id, schedule })];
-    const r = await extractor()({ ...input(text), previous }, signal);
-    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ format: "kurs", schedule }] });
-    expect(r.outcome).toMatchObject({ warnings: [expect.stringContaining("die letzte Lesung")] });
   });
 });
 

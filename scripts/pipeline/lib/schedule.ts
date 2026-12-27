@@ -7,8 +7,10 @@
 import { z } from "zod";
 import { addDays, daysInMonth, isoWeekday, parseIsoDate } from "../../../src/domain/time.ts";
 import { LocalDateTime, type Occurrence } from "./candidate.ts";
+import { statedSpan } from "./text-dates.ts";
 
-const WEEKDAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
+/** Montag zuerst, wie `isoWeekday` minus eins */
+export const WEEKDAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
 const Weekday = z.enum(WEEKDAYS);
 const LocalDate = z.iso.date();
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "HH:MM erwartet");
@@ -125,4 +127,46 @@ export function expandSchedule(schedule: Schedule, window: ExpandWindow): Occurr
     if (schedule.count !== undefined && out.length >= schedule.count) break;
   }
   return out;
+}
+
+type FreeDays = ExpandWindow["freeDays"];
+type Rule = Exclude<Schedule, { kind: "dates" }>;
+const daysOf = (rule: Rule, to: string, freeDays: FreeDays) =>
+  expandSchedule(rule, { to, freeDays }).map((o) => o.start.slice(0, 10));
+
+/** Passt die Anzahl in den Zeitraum? Am kürzesten ist der Kurs, wenn alle Ferientage ausfallen, am längsten ohne Ausfall */
+function hasRoom({ count, ...rule }: Rule, until: string, freeDays: FreeDays): boolean {
+  const length = (skipHolidays: boolean) => daysOf({ ...rule, skipHolidays }, until, freeDays).length;
+  return count !== undefined && length(true) <= count && count <= length(false);
+}
+
+/**
+ * Ein Kurs mit Anzahl geht so lange, wie es dasteht („20.11.–22.01., 7 Einheiten“); das Modell lässt sein Ende oft weg.
+ * Passt die Anzahl nicht in den Zeitraum, meint er etwas anderes („Winterblock 11.01.–26.03.“) oder nur einen Teil.
+ */
+export function withStatedSpan(s: Schedule, text: string, freeDays: FreeDays): Schedule {
+  if (s.kind === "dates" || s.until !== undefined) return s;
+  const span = statedSpan(text, s.from);
+  const spanned = { ...s, ...span };
+  return span && hasRoom(spanned, span.until, freeDays) ? spanned : s;
+}
+
+/**
+ * Nennt die Quelle Anfang, Ende und Anzahl („30.04. – 18.06.2027, 6 Einheiten“), verrät die Anzahl, ob die Ferien
+ * ausfallen: Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Am ersten und am letzten Tag findet der Kurs
+ * statt, auch in den Schulferien. Geht es mit keiner Lesart auf, gilt das Ende; so auch, wenn das Modell die Anzahl
+ * nur aus Anfang und Ende errechnet hat. Passt sie gar nicht in den Zeitraum, gilt, was zuerst erreicht ist.
+ */
+export function fitCount(s: Schedule, freeDays: FreeDays): Schedule {
+  if (s.kind === "dates" || s.until === undefined || s.count === undefined) return s;
+  const { until } = s;
+  const { count, ...rule } = s;
+  const open: Rule = { ...rule, skipHolidays: false };
+  const sure = daysOf(open, until, freeDays).filter((d) => d === s.from || d === until);
+  const fit = [open, { ...rule, skipHolidays: true }].find((variant) => {
+    const days = daysOf(variant, until, freeDays);
+    return days.length === count && sure.every((d) => days.includes(d));
+  });
+  if (fit) return { ...fit, count };
+  return hasRoom(s, until, freeDays) ? rule : s;
 }

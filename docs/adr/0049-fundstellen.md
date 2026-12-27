@@ -1,0 +1,49 @@
+# ADR 0049 – Fundstellen statt Sondercode je Website
+
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen.
+
+- **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
+- **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
+- **Ändert** ADR 0033, Punkt 2: Den Cache-Schlüssel je Einheit löst die gemerkte Lesung ab. Der zweite Einbruch hintereinander gilt auch dann, wenn sich die Seite dazwischen geändert hat.
+- **Ändert** ADR 0041, Punkte 1, 2 und 9: Das Gate prüft jede ganze Lesung einer Einheit mit Vorstand und das erste Ergebnis einer neuen Fassung (unten, Punkt 6). Die beiden Ergänzungen aus ADR 0048 zu den Punkten 2 und 6 entfallen: Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` legt der Lauf auch eine Seite mit Detailseiten ohne neue Lesung wieder vor.
+- **Ändert** ADR 0043, Punkt 3: Das Modell wählt gleich aus den sieben Kategorien. `CategoryField` faltet weiter, damit alte Stände lesbar bleiben.
+- **Ändert** ADR 0046: Den Wortlaut setzt nur eine ganze Lesung neu, keine Folgelesung (Punkt 6). „Formuliere wie gestern“ war dort verworfen. Das galt, solange das Modell jede Nacht alles neu schrieb. Jetzt entscheidet Code, was gleich bleibt.
+- **Ändert** ADR 0032, Punkt 9: Die Anleitung bekommt keinen Platzhalter `{region}` (unten, Punkt 8).
+- **Ändert** ADR 0048, Punkte 1 bis 3: Detailseiten holt der Lauf jede Nacht (unten, Punkt 7). Die Regel für den belegten Beginn gilt auch für Kurse, zu denen statt des Endes nur eine Anzahl dasteht.
+
+## Kontext
+
+Der feste Leser aus ADR 0047 brachte gut 5.000 Zeilen Code und Tests für einen von 82 Anbietern. Im Katalog stehen rund 45 verschiedene Buchungssysteme, und nur fünf davon nutzt mehr als ein Anbieter. Jede neue Stadt brauchte eigene Leser, und jeder Umbau einer Website legte einen lahm.
+
+Das Problem dahinter ist allgemein. Änderte sich auf einer Seite eine Zeile, las das Modell die ganze Seite neu und formulierte alles neu. In 1.182 von 1.190 Fällen kam dabei etwas anderes heraus: andere Titel, andere Termine, andere IDs, obwohl sich am Angebot nichts geändert hatte.
+
+## Entscheidung
+
+1. **Kein Code für eine einzelne Website.** Eigenen Code gibt es nur für Formate, die viele Anbieter teilen: iCal, JSON-LD, `evangelische-termine.de`. Was eine Website besonders macht, steht in ihrem Katalogeintrag (`hint`, `availability.how`, `detail`). Zwei alte Adapter bleiben als Ausnahme, bis sie ausfallen: `stadt-vk.ts` und `frankenkids.ts` unter `scripts/pipeline/lib/sources/` lesen je einen Veranstaltungskalender mit vielen Anbietern. Eine neue Stadt bekommt keinen.
+2. **Zu jedem Angebot gehört seine Fundstelle:** die Zeilen der Seite, aus denen es gelesen wurde (`read` in `data/raw/<anbieter>.json`). Gespeichert sind Prüfsummen, kein Text, denn das Repo ist öffentlich und der Text gehört dem Anbieter.
+3. **Was unverändert dasteht, bleibt wörtlich im Bestand.** Das entscheidet Code (`compare` in `scripts/pipeline/lib/passages.ts`), ohne Modell und ohne Wissen über den Anbieter. Ist von einem Angebot keine Zeile mehr da und nennt keine neue Zeile einen Tag oder eine Uhrzeit, entfällt es ebenso ohne Modell. Nur neue und geänderte Zeilen gehen ans Modell, mit ihrer Umgebung und den Angeboten, die sie betreffen. Das ist eine **Folgelesung**, im Unterschied zur **ganzen Lesung** einer Seite.
+4. **Schweigen heißt nie „weg“.** Zu jedem Angebot, nach dem gefragt wird, braucht es eine Antwort. Jede Zeile mit einem Tag oder einer Uhrzeit gehört zu einem Angebot, oder das Modell nennt einen von sieben festen Gründen. Eine fehlende Angabe ist keiner.
+5. **Code prüft, und Code setzt, was in den Zeilen steht.** Tage, Beginn, Preis und Ort müssen zur Fundstelle passen, und bei einem neuen Angebot muss dort stehen, dass ein Kind dabei ist. Was nicht passt, geht einmal zurück; was danach offen bleibt, zählt der Bericht. Termine aus Kalendern liest Code aus den Zeilen, ebenso Seite und Link. Ein Kurs mit Anzahl endet, wo es dasteht, wenn sie in den genannten Zeitraum passt, und sie verrät, was ausfällt (`withStatedSpan` und `fitCount` in `scripts/pipeline/lib/schedule.ts`). Ohne Rückfrage entfällt, was erst ab 3 Jahren gilt oder an einer Anschrift stattfindet, die der Katalog nicht kennt (`unknownPlace` in `scripts/pipeline/lib/place-evidence.ts`); der Bericht nennt es.
+6. **Ganz gelesen wird eine Seite nur aus einem Grund:** Es gibt noch keine Lesung, ihr Katalogauszug hat sich geändert, auf einer Detailseite steht etwas Neues, das zu keinem bekannten Kurs gehört, oder ein Mensch verlangt es (`pnpm pipeline nightly --neu-lesen <ids|alle>`, im Workflow `neu_lesen`). Das ID-Gate prüft jede ganze Lesung einer Einheit mit Vorstand, dazu das erste Ergebnis einer neuen Fassung und jedes gehaltene, das wieder vorliegt. Eine gewöhnliche Folgelesung prüft es nicht, wie bisher eine geänderte Seite.
+7. **Auch Detailseiten zählen, und zwar jede Nacht.** Der Lauf holt sie immer mit ihrer Liste (`scripts/pipeline/lib/details.ts`) und merkt sich je Adresse eine Prüfsumme. Ändert sich eine, fragt er nach dem Kurs, der auf sie verlinkt, und nur nach ihm. Fehlt eine, bleibt ihr Kurs, wie er war. So fällt auch ein verlegter Termin auf, den die Liste nicht nennt.
+8. **Die Anleitung nennt keinen Ort und keinen Anbieter,** auch nicht über einen Platzhalter. Die Region steht in der Nachricht, alles Übrige im Katalog. So hat jede Stadt dieselbe Fassung.
+
+## Alternativen
+
+- **Ein fester Leser je Website** (ADR 0047). Verworfen: Er liest eine Seite fehlerfrei, wächst aber mit jeder Stadt.
+- **Ein Leser je Buchungssystem.** Verworfen: Fast jedes System kommt nur einmal vor.
+- **Das Modell schreibt je Website eine Leseregel, Code führt sie aus.** Verworfen: Das ist wieder Sondercode, den niemand prüft und der bei jedem Umbau bricht.
+- **Immer die ganze Seite lesen und die bekannten Angebote mitgeben.** Verworfen: Im Versuch änderte das Modell 2 bis 4 von 113 unveränderten Angeboten und übersah 2 von 8 neuen.
+- **Zitate statt Zeilennummern.** Verworfen: Dann stünde fremder Text im öffentlichen Repo, und ein Zitat trifft oft mehrere Stellen.
+- **Begründungen in freien Worten,** warum eine Zeile kein Angebot ist. Verworfen: Das Modell ließ damit Angebote weg, denen nur der Preis fehlte.
+
+## Konsequenzen
+
+- **Ein Weg für alle Seiten und Städte.** Eine neue Website kostet einen Katalogeintrag. Was je Stadt trotzdem von Hand bleibt, steht in Plan 0071.
+- **Ein Fehler der ersten Lesung bleibt,** bis sich die Seite an dieser Stelle ändert oder jemand sie neu lesen lässt. Deshalb wird die Umstellung von Hand verglichen, und deshalb liest später eine Kontrolllesung jede Seite einmal im Monat noch einmal, ohne den Bestand zu kennen (Plan 0071, E11).
+- **Eine bessere Anleitung wirkt nicht von selbst.** Wer sie ändert, entscheidet, welche Seiten neu gelesen werden.
+- **Der erste Lauf liest jede Einheit einmal ganz,** rund 250 Aufrufe, alle unter dem ID-Gate.
+- **Detailseiten kosten jede Nacht einen Abruf,** höchstens 20 je Liste und zwei Minuten lang. Zurzeit nennen drei Anbieter `detail`.
+- **`data/raw/` wächst** für diese Stadt um etwa 290 KB Prüfsummen. Ändert sich eine Seite, ändert sich in der Zeichenkette nur das passende Stück.
+- **Das Modell braucht mehr Platz je Antwort** (64.000 statt 32.000 Token, das Nachdenken zählt mit).
+- **Zurücknehmen nur durch Abschalten, nie durch einen Revert.** Kennt das Schema `read` nicht mehr, sind die Rohdaten ungültig, und der Nachtlauf bricht ab.

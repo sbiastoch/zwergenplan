@@ -1,11 +1,12 @@
 /**
  * Eval der Extraktion (Plan 0032, E9): eingefrorene Fälle aus `evals/cases/` mit demselben Extraktor wie der
  * Nachtlauf (`createExtractor`) bewerten, Details nach `runs/eval-<datum>-<modell>/`, eine Zeile in
- * `evals/results.md`. Dazu `freezeCase`: einen Fall aus einem frischen Abruf anlegen. Bewertung: `lib/eval-score.ts`.
+ * `evals/results.md`. Dazu `freezeCase`: Vorlage für einen Fall aus einem frischen Abruf. Bewertung: `lib/eval-score.ts`.
  */
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { addMonths } from "../../../src/domain/time.ts";
+import type { Anbieter } from "../../../src/domain/schema.ts";
+import { addMonths, fromBerlinLocal } from "../../../src/domain/time.ts";
 import {
   type CaseResult,
   EvalExpected,
@@ -19,15 +20,19 @@ import {
   type Window,
 } from "../lib/eval-score.ts";
 import type { CallRecord, ExtractOutcome, Extractor } from "../lib/extract.ts";
-import type { RawEvent } from "../lib/raw.ts";
+import { isV2, type RawEvent, type UnitState } from "../lib/raw.ts";
+import { applyOutcome, excerptHash, planRefresh, type RefreshContext } from "../lib/refresh.ts";
 import { planFetch } from "../lib/select.ts";
 import { mergeParts } from "../lib/split.ts";
 import { caseUnits, matchUnits, unitExcerpt } from "../lib/units.ts";
+import { EXTRACT_KEY_PARTS } from "./extract.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
-import { ROOT, readCatalog, readJson, readPreviousOffers, writeJson } from "./files.ts";
+import { RAW_DIR, ROOT, readCatalog, readJson, readPreviousOffers, readRaw, writeJson } from "./files.ts";
 import { loadFreeDays } from "./holidays.ts";
 
 const CASES_DIR = join(ROOT, "evals/cases");
+/** Echte Seitentexte gehören nicht ins öffentliche Repo; `runs/` steht in `.gitignore` */
+const TEMPLATES_DIR = join(ROOT, "runs/eval-vorlagen");
 const RESULTS_FILE = join(ROOT, "evals/results.md");
 
 export interface LoadedCase {
@@ -70,10 +75,14 @@ function freeDaysLoader(): (today: string) => Promise<Record<string, string>> {
   };
 }
 
+type Ok = Extract<ExtractOutcome, { kind: "ok" }>;
+/** Antwort zu einem Fall über alle seine Einheiten; Fundstellen gibt es nur je Einheit */
+type CaseAnswer = Pick<Ok, "kind" | "events" | "model" | "warnings"> | Exclude<ExtractOutcome, Ok>;
+
 export interface CaseRun extends CaseResult {
   /** Grund bei `fehler`, Meldungen eines gescheiterten Builds */
   reason?: string;
-  answer: ExtractOutcome;
+  answer: CaseAnswer;
   predicted: ReturnType<typeof predictOffers>["offers"];
 }
 
@@ -117,47 +126,71 @@ export async function runEval(o: {
   return abort ? { results, abort } : { results };
 }
 
+/** Beide Nächte eines Falls haben denselben Katalog, auch wenn das Modell inzwischen andere Felder daraus sieht */
+const sameCatalog = (prev: UnitState | undefined, excerpt: Anbieter): UnitState | undefined =>
+  prev?.read ? { ...prev, read: { ...prev.read, excerpt: excerptHash(excerpt) } } : prev;
+
+/** Die Einheiten eines Falls, wie der Nachtlauf sie an diesem Tag sähe */
+export function contextsOf({ name, input }: LoadedCase, freeDays: Record<string, string>): RefreshContext[] {
+  const { catalog, today, before } = input;
+  if (catalog.role !== "anbieter") throw new Error(`${name}: Katalogeintrag ist kein Anbieter`);
+  return caseUnits({ ...input, catalog }).map(({ def, text, pageUrls, candidates }) => {
+    const excerpt = unitExcerpt(catalog, def);
+    return {
+      provider: catalog,
+      excerpt,
+      unit: { id: def.id, status: "ok", pages: pageUrls.map((url) => ({ url, text: "" })), candidates, text },
+      fetched: { via: "seiten", adapterIssues: {} },
+      prev: sameCatalog(before?.[def.id], excerpt),
+      keyParts: { ...EXTRACT_KEY_PARTS, model: "eval" },
+      today,
+      now: fromBerlinLocal(`${today}T04:00`),
+      freeDays,
+    };
+  });
+}
+
 /**
- * Ein Fall je Einheit wie im Nachtlauf (Plan 0048, E6): je Einheit der Extraktor mit ihrem Auszug, dann Abgleich
- * zwischen den Einheiten ohne Vorstand (`matchUnits`) und Vereinigung (`mergeParts`). Ein Abbruch stoppt sofort; eine
- * Einheit mit Fehler macht den Fall zum Fehler (der Nachtlauf behielte ihren alten Stand, den das Eval nicht hat).
+ * Ein Fall je Einheit wie im Nachtlauf (Plan 0048, E6): je Einheit die Regel (`planRefresh`), nach ihr der Extraktor,
+ * dann Abgleich zwischen den Einheiten ohne Vorstand (`matchUnits`) und Vereinigung (`mergeParts`). Ein Abbruch stoppt
+ * sofort; eine Einheit mit Fehler oder Einbruch macht den Fall zum Fehler (der Nachtlauf behielte ihren alten Stand).
  */
 async function extractUnits(
   c: LoadedCase,
   extractor: Extractor,
   signal: AbortSignal,
   freeDays: Record<string, string>,
-): Promise<{ answer: ExtractOutcome; calls: CallRecord[] }> {
-  const { input } = c;
-  const catalog = input.catalog;
-  if (catalog.role !== "anbieter") throw new Error(`${c.name}: Katalogeintrag ist kein Anbieter`);
+): Promise<{ answer: CaseAnswer; calls: CallRecord[] }> {
+  const { today } = c.input;
   const calls: CallRecord[] = [];
   const parts: Array<{ id: string; failed: boolean; events: RawEvent[] }> = [];
   const warnings: string[] = [];
   const models = new Set<string>();
-  for (const u of caseUnits({ ...input, catalog })) {
-    const r = await extractor(
-      {
-        provider: catalog,
-        excerpt: unitExcerpt(catalog, u.def),
-        unit: u.def.id,
-        text: u.text,
-        candidates: u.candidates,
-        allowedUrls: u.allowedUrls,
-        pageUrls: u.pageUrls,
-        today: input.today,
-      },
+  for (const ctx of contextsOf(c, freeDays)) {
+    const { provider, excerpt, unit } = ctx;
+    const { id, text } = unit;
+    const plan = planRefresh(ctx);
+    if (plan.kind === "keep") {
+      parts.push({ id, failed: false, events: plan.next.events });
+      continue;
+    }
+    const pageUrls = unit.pages.map((p) => p.url);
+    const { outcome, calls: own } = await extractor(
+      { provider, excerpt, text, candidates: unit.candidates.length, pageUrls, today, known: plan.known },
       signal,
     );
-    calls.push(...r.calls.map((call) => ({ ...call, unit: u.def.id })));
-    if (r.outcome.kind === "abort") return { answer: r.outcome, calls };
-    if (r.outcome.kind === "fehler")
-      return { answer: { kind: "fehler", reason: `${u.def.id}: ${r.outcome.reason}` }, calls };
-    parts.push({ id: u.def.id, failed: false, events: r.outcome.events });
-    warnings.push(...(r.outcome.warnings ?? []));
-    models.add(r.outcome.model);
+    calls.push(...own.map((call) => ({ ...call, unit: id })));
+    const applied = applyOutcome(ctx, plan, outcome);
+    if (applied.kind === "abort") return { answer: applied, calls };
+    if (applied.result !== "extrahiert")
+      return { answer: { kind: "fehler", reason: `${id}: ${applied.next.reason ?? applied.result}` }, calls };
+    parts.push({ id, failed: false, events: applied.next.events });
+    if (outcome.kind === "ok") {
+      warnings.push(...(outcome.warnings ?? []));
+      models.add(outcome.model);
+    }
   }
-  const horizon = { from: input.today, to: addMonths(input.today, 12) };
+  const horizon = { from: today, to: addMonths(today, 12) };
   const matched = matchUnits(parts, { horizon, freeDays });
   const merged = mergeParts(
     matched.units.map((u) => u.events),
@@ -176,7 +209,7 @@ async function extractUnits(
 
 function scoreRun(
   c: LoadedCase,
-  answer: Exclude<ExtractOutcome, { kind: "abort" }>,
+  answer: Exclude<CaseAnswer, { kind: "abort" }>,
   calls: CaseResult["calls"],
   freeDays: Record<string, string>,
   window: Window,
@@ -229,9 +262,10 @@ export function writeEval(
 }
 
 /**
- * Neuer Fall aus einem frischen Abruf (wie der Nachtlauf, `fetchInputs`) und dem Bestand `data/offers.json` als
- * Entwurf für `expected.json`. Das Fenster endet am Horizont des Bestands, höchstens heute + 12 Monate.
- * `expected.json` ist danach von Hand gegen den Text zu prüfen (Korrekturen in NOTES.md).
+ * Vorlage für einen Fall aus einem frischen Abruf (wie der Nachtlauf, `fetchInputs`) und dem Bestand `data/offers.json`
+ * als Entwurf für `expected.json`. Sie bleibt lokal, denn sie enthält den Text einer fremden Seite: In `evals/cases/`
+ * kommt ein erfundener Fall mit demselben Aufbau. Das Fenster endet am Horizont des Bestands, höchstens heute + 12
+ * Monate. Die Art `folgelesung` nimmt den Stand der letzten Nacht aus `data/raw` mit.
  */
 export async function freezeCase(o: {
   providerId: string;
@@ -242,11 +276,13 @@ export async function freezeCase(o: {
   dir?: string;
 }): Promise<string> {
   const name = `${o.providerId}-${o.today}`;
-  const caseDir = join(o.dir ?? CASES_DIR, name);
+  const caseDir = join(o.dir ?? TEMPLATES_DIR, name);
   if (existsSync(caseDir) && !o.force) throw new Error(`${caseDir} gibt es schon (überschreiben mit --force)`);
   const catalog = readCatalog();
   const provider = catalog.find((p) => p.id === o.providerId);
   if (!provider) throw new Error(`${o.providerId}: unbekannter Anbieter`);
+  const raw = o.kinds.includes("folgelesung") ? readRaw(RAW_DIR, o.providerId) : undefined;
+  const before = raw && isV2(raw) ? raw.units : undefined;
   const fetched = await fetchInputs(planFetch(catalog, { today: o.today, only: [o.providerId] }), catalog, o.today);
   const f = fetched.inputs[o.providerId];
   if (f?.status !== "ok")
@@ -261,8 +297,8 @@ export async function freezeCase(o: {
     today: o.today,
     text: f.text,
     candidates: f.candidates,
-    allowedUrls: f.allowedUrls,
     pageUrls: f.pages.map((p) => p.url),
+    ...(before ? { before } : {}),
   });
   const previous = readPreviousOffers();
   const max = addMonths(o.today, 12);

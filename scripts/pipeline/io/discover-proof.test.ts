@@ -9,6 +9,7 @@ import type { CallRecord, Extractor } from "../lib/extract.ts";
 import { assembleProvider, type PageOutcome } from "../lib/fetch.ts";
 import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
+import { okOutcome } from "../lib/test-events.ts";
 import { type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 
@@ -85,7 +86,6 @@ const fetchWith =
         pages,
         candidates: [],
         text: all.text,
-        allowedUrls: pages.map((pg) => pg.url),
         ...unitInputs(owner, outcomes, []),
       };
     }
@@ -103,7 +103,7 @@ function extractor(
 ): Extractor {
   let n = 0;
   return async (input) => {
-    const url = input.unit?.replace(/^seite:/, "") ?? K1;
+    const url = input.pageUrls[0] ?? K1;
     const i = same ? 0 : n++;
     if (broken(url)) return { outcome: { kind: "fehler", reason: "Modell kaputt" }, calls: [call(input.provider.id)] };
     const events = yields(url)
@@ -132,7 +132,7 @@ function extractor(
           }),
         ]
       : [];
-    return { outcome: { kind: "ok", model: "haiku", events }, calls: [call(input.provider.id)] };
+    return { outcome: okOutcome(events), calls: [call(input.provider.id)] };
   };
 }
 

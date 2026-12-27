@@ -246,6 +246,40 @@ describe("renderStatus (E10)", () => {
     expect(line({})).toBeUndefined();
   });
 
+  it("offene Einwände gegen gelesene Angebote, über alle Seiten (Plan 0071, E7)", () => {
+    const line = (...doubts: ReadonlyArray<number | undefined>) => {
+      const units = doubts.map((n, i) => {
+        const reading = { fresh: 0, kept: 1, gone: 0, ...(n ? { doubts: n } : {}) };
+        return [`seite:${i}`, reading] as const;
+      });
+      const r = report({ readings: { a: Object.fromEntries(units) } });
+      const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} });
+      return md.split("\n").find((l) => l.includes("Gelesen"));
+    };
+    expect(line(2, undefined, 1)).toMatch(/0 entfallen; 3 Einwände offen auf 2 Seiten$/);
+    expect(line(1)).toMatch(/; 1 Einwand offen auf 1 Seite$/);
+    expect(line(undefined)).toMatch(/0 entfallen$/);
+  });
+
+  it("Lesungen in einer Zeile, auch im Commit-Text; in alten Berichten nichts (Plan 0071, E13)", () => {
+    const line = (readings: NightlyReport["readings"]) => {
+      const r = report({ ...(readings ? { readings } : {}) });
+      const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} });
+      return [md, nightlyCommitMessage(r, {})].map((text) => text.split("\n").find((l) => l.includes("Gelesen")));
+    };
+    const text =
+      "Gelesen: 1 Seite ganz, 2 Folgelesungen mit 1.003 neuen Zeilen; ohne Modell 14 Angebote unverändert, 3 entfallen";
+    const readings: NightlyReport["readings"] = {
+      a: {
+        "seite:1": { kind: "ganz", fresh: 0, kept: 0, gone: 0 },
+        "seite:2": { kind: "folge", fresh: 1000, kept: 4, gone: 1 },
+      },
+      b: { "seite:3": { kind: "folge", fresh: 3, kept: 0, gone: 0 }, "seite:4": { fresh: 0, kept: 10, gone: 2 } },
+    };
+    expect(line(readings)).toEqual([`- ${text}`, text]);
+    expect(line(undefined)).toEqual([undefined, undefined]);
+  });
+
   it("gescheitertes Hochladen ist ein Fehler, einer vom Schreiben bleibt stehen (Plan 0066, E3)", () => {
     const written = { pages: 3, bytes: 9 };
     const uploaded = (rawPages: NightlyReport["rawPages"], upload: Parameters<typeof withRawPagesUpload>[1]) =>
@@ -464,22 +498,5 @@ describe("Bericht je Einheit (Plan 0048, E10)", () => {
     const msg = nightlyCommitMessage(report({ results: { a: "teilausfall" } }), { a: v2 });
     expect(msg).toContain("Fehler: a (seite:https://a.de/1: HTTP 404)");
     expect(msg).toContain("teilausfall 1");
-  });
-});
-
-describe("Lücken je Einheit (Plan 0048, E13)", () => {
-  it("ein Bericht ohne gaps wird weiter gelesen", () => {
-    expect(NightlyReport.parse(report()).gaps).toBeUndefined();
-  });
-
-  it("renderStatus zählt die Einheiten mit Lücke und wie viele der zweite Versuch schloss", () => {
-    const r = report({
-      gaps: {
-        a: { "seite:https://a.de/1": { before: 2, after: 0, chosen: "second" }, "seite:https://a.de/2": { before: 1 } },
-        b: { "seite:https://b.de": { before: 1, after: 1, chosen: "first" } },
-      },
-    });
-    const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} });
-    expect(md).toContain("- Lücken gegen die Vornacht (E13): 3 Einheiten, 1 im zweiten Versuch geschlossen");
   });
 });

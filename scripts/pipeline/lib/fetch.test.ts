@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import type { Candidate } from "./candidate.ts";
 import {
   adapterFailureFor,
   assembleProvider,
@@ -30,8 +31,10 @@ describe("programmeText", () => {
     expect(text).not.toContain("## LINKS");
   });
 
-  it("ical: VEVENTs als JSON; json-api: eingerückt; pdf: wie geliefert", () => {
-    expect(programmeText("ical", fixture("api/evtermine-vid124.ics"), "https://x")).toMatch(/^## ICAL\n\[/);
+  it("ical: Reihen mit Terminzeilen; json-api: eingerückt; pdf: wie geliefert", () => {
+    expect(programmeText("ical", fixture("api/evtermine-vid124.ics"), "https://x")).toMatch(
+      /^## ICAL\n\{[^\n]+\}\n(?:Mo|Di|Mi|Do|Fr|Sa|So) \d{4}-\d{2}-\d{2} /,
+    );
     expect(programmeText("json-api", '{"a":[1,2]}', "https://x")).toBe('{\n "a": [\n  1,\n  2\n ]\n}');
     expect(programmeText("json-api", "kein json", "https://x")).toBe("kein json");
     expect(programmeText("pdf", "Seite 1", "https://x")).toBe("Seite 1");
@@ -84,6 +87,12 @@ describe("botWall", () => {
     );
     expect(botWall("## TEXT\nKrabbelgruppe dienstags, Performance und Sicherheit sind uns wichtig")).toBeUndefined();
   });
+
+  it("erkennt die Warteseite eines Webhosters (Treffpunkt, 2026-12-18 und 2026-12-23)", () => {
+    expect(botWall("## TEXT\nEinen Moment bitte …\nBitte warten Sie, während Ihre Anfrage geprüft wird …")).toBe(
+      "Bot-Schutz (Imunify360)",
+    );
+  });
 });
 
 const page = (url: string, text: string, art: "html" | "browser" | "pdf" = "html") => ({
@@ -94,26 +103,39 @@ const page = (url: string, text: string, art: "html" | "browser" | "pdf" = "html
   ms: 10,
 });
 
+const candidate: Candidate = {
+  source: "evtermine",
+  sourceId: "1",
+  title: "Babymassage",
+  description: "",
+  detailUrl: "https://termine.example.org/1",
+  cancelled: false,
+  soldOut: false,
+  waitlist: false,
+  weekly: false,
+  occurrences: [{ start: "2026-10-20T10:00", end: "2026-10-20T11:00" }],
+};
+
 describe("assembleProvider (Plan 0032, E3)", () => {
   it("ok: Hash, Zeichen, normalisierter Eingabetext mit Seiten und Kandidaten", () => {
     const r = assembleProvider({
       pages: [page("https://a.de/1", "Kurs A\nStand: 11.10.2026 03:12")],
-      candidates: [{ title: "Babymassage" }],
+      candidates: [candidate],
     });
     expect(r.entry.status).toBe("ok");
     expect(r.entry.inputHash).toMatch(/^[0-9a-f]{64}$/);
     expect(r.entry.candidates).toBe(1);
     expect(r.text).toContain("## Seite 1: https://a.de/1 (html)\nKurs A\nStand: 11.10.2026 03:12");
-    expect(r.text).toContain('## Kandidaten (1)\n{"title":"Babymassage"}');
+    expect(r.text).toMatch(/\n## Kandidaten \(1\)\n\{[^\n]*"title":"Babymassage"[^\n]*\}\nDi 2026-10-20 10:00–11:00$/);
     expect(r.entry.chars).toBeGreaterThan(20);
     const later = assembleProvider({
       pages: [page("https://a.de/1", "Kurs A\nStand: 12.10.2026 04:00")],
-      candidates: [{ title: "Babymassage" }],
+      candidates: [candidate],
     });
     expect(later.entry.inputHash).toBe(r.entry.inputHash);
   });
 
-  it("Redirect-Ziel steht im Eintrag (erlaubte sourceUrl für extract --from), nicht im Hash", () => {
+  it("Redirect-Ziel steht im Eintrag, nicht im Hash", () => {
     const moved = { ...page("https://a.de/1", "Kurs A"), finalUrl: "https://a.de/neu" };
     const r = assembleProvider({ pages: [moved], candidates: [] });
     expect(r.entry.pages[0]).toMatchObject({ url: "https://a.de/1", finalUrl: "https://a.de/neu" });

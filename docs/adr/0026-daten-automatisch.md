@@ -1,6 +1,6 @@
 # ADR 0026 – Daten automatisch: Nachtlauf und Entdecken in GitHub Actions über `claude -p`
 
-Status: angenommen (2026-10-11), mit Plan 0032, Stufe 5; Nachtlauf live seit 7bd84f2. Ersetzt ADR 0016. Weicht ab von ADR 0002, 0003, 0004 und 0006, ändert den Vergabeweg der IDs aus ADR 0022 und weicht ab von `docs/architecture.md` („Ein Datenvertrag“, Schichten); ADR 0011 Nr. 4 bleibt unverändert (Abschnitt „Abweichungen“). Baut auf ADR 0022 (stabile IDs) und ADR 0025 (ausführbarer, regionsfähiger Katalog) auf. Details, Messungen und Begründungen in Plan 0032. Präzisiert durch ADR 0041 (ID-Gate: Neuextraktion nach Wechsel von Prompt, Schema oder Modell übernimmt erst nach dem Gate, 2026-10-31). Nachtrag vom 2026-12-26 (Plan 0066): Der Nachtlauf hebt die abgerufenen Seiten 90 Tage verschlüsselt auf. Nachtrag vom 2026-12-26 (Plan 0069, ADR 0047): Seiten mit festem Leser liest Code, und Antworten zu Kurstexten lassen sich von Hand berichtigen. Nachtrag vom 2026-12-26 (Plan 0070, ADR 0048): Der Nachtlauf folgt Links zu Detailseiten, die der Katalog mit `detail` nennt.
+Status: angenommen (2026-10-11), mit Plan 0032, Stufe 5; Nachtlauf live seit 7bd84f2. Ersetzt ADR 0016. Weicht ab von ADR 0002, 0003, 0004 und 0006, ändert den Vergabeweg der IDs aus ADR 0022 und weicht ab von `docs/architecture.md` („Ein Datenvertrag“, Schichten); ADR 0011 Nr. 4 bleibt unverändert (Abschnitt „Abweichungen“). Baut auf ADR 0022 (stabile IDs) und ADR 0025 (ausführbarer, regionsfähiger Katalog) auf. Details, Messungen und Begründungen in Plan 0032. Präzisiert durch ADR 0041 (ID-Gate: Neuextraktion nach Wechsel von Prompt, Schema oder Modell übernimmt erst nach dem Gate, 2026-10-31). Nachtrag vom 2026-12-26 (Plan 0066): Der Nachtlauf hebt die abgerufenen Seiten 90 Tage verschlüsselt auf. Nachtrag vom 2026-12-26 (Plan 0070, ADR 0048): Der Nachtlauf folgt Links zu Detailseiten, die der Katalog mit `detail` nennt. Geändert durch ADR 0049 (2026-12-27, Plan 0071): Punkt 2, das Modell liest nur, was auf einer Seite neu ist (Nachtrag unten).
 
 ## Kontext
 
@@ -58,11 +58,12 @@ Der Nutzer hat am 2026-12-26 entschieden, dass der Nachtlauf jede abgerufene Pro
 
 Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso.
 
-## Nachtrag (2026-12-26, Plan 0069, ADR 0047): Seiten mit festem Leser
-
-- **Zu Punkt 2 (ein Extraktionsweg):** Nennt der Katalog für eine Seite einen Leser, entstehen ihre Events aus Code. Das Modell beantwortet dort nur eine feste Frage je Kurstext, nicht mehr als einmal. Rohdaten erzeugt weiter allein `refreshProvider`, und der Aufruf geht weiter nur durch `scripts/pipeline/io/llm.ts`.
-- **Zu Punkt 4 (Zustand im Repo):** `data/raw/<providerId>.json` hält zusätzlich diese Antworten (`texts`) und je Seite die offenen Kurse (`problems`). Von Hand ändert dort nur `pnpm pipeline antwort` etwas, und nur Antworten. Alles andere in `data/raw/` bleibt tabu.
-
 ## Nachtrag (2026-12-26, Plan 0070, ADR 0048): Detailseiten
 
 **Zu Punkt 2 („Links werden nie verfolgt“):** Neben dem Entdecken gibt es jetzt eine zweite Ausnahme. Nennt eine Terminseite im Katalog `detail`, holt der Nachtlauf die passenden Links dieser Seite, höchstens 20, einen Schritt weit und nur, wenn er die Seite neu liest. Die Texte gehen in demselben Aufruf ans Modell. Auch diese Seiten liegen 90 Tage im verschlüsselten Archiv (Nachtrag zu Plan 0066).
+
+## Nachtrag (2026-12-27, Plan 0071, ADR 0049): Gelesen wird, was neu ist
+
+- **Zu Punkt 2:** Der Eingabe-Hash entscheidet nicht mehr, ob das Modell gerufen wird. Verglichen werden die Zeilen der Seite mit denen der letzten Lesung. Steht nichts Neues da, gibt es keinen Aufruf, sonst sieht das Modell das Neue mit seiner Umgebung.
+- **Zu den Konsequenzen („extrahiert einmal alles neu“):** Ein Wechsel von Prompt, Schema oder Modell liest nichts mehr von selbst neu. Das entscheidet ein Mensch (`pnpm pipeline nightly --neu-lesen`).
+- **Zum Nachtrag „Detailseiten“:** Der Lauf holt sie jede Nacht mit ihrer Liste, nicht nur, wenn er die Liste neu liest.

@@ -5,8 +5,10 @@ import { afterAll, describe, expect, it } from "vitest";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { CASE_KINDS, TRAPS } from "../lib/eval-score.ts";
-import type { CallRecord, Extractor } from "../lib/extract.ts";
-import { loadCases, runEval, writeEval } from "./eval.ts";
+import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
+import { applyOutcome, planRefresh } from "../lib/refresh.ts";
+import { okOutcome, unitOfInput } from "../lib/test-events.ts";
+import { contextsOf, type LoadedCase, loadCases, runEval, writeEval } from "./eval.ts";
 
 const tmpDirs: string[] = [];
 afterAll(() => {
@@ -34,7 +36,6 @@ function caseDir(): string {
       today: "2026-10-11",
       text: `## Seite 1: ${PAGE} (html)\n## TEXT\nKrabbeltreff mittwochs 10 Uhr`,
       candidates: [],
-      allowedUrls: [PAGE],
       pageUrls: [PAGE],
     };
     const offers = starts.length
@@ -108,7 +109,7 @@ describe("Eval-Lauf", () => {
     const extractor: Extractor = async (input) => {
       seen.push(input.provider.id);
       return input.text && seen.length === 1
-        ? { outcome: { kind: "ok", events: [krabbeltreff], model: "fake" }, calls: [call("ok")] }
+        ? { outcome: okOutcome([krabbeltreff], "fake"), calls: [call("ok")] }
         : { outcome: { kind: "fehler", reason: "ungültig" }, calls: [call("invalid"), call("invalid")] };
     };
     const run = await runEval({
@@ -186,6 +187,69 @@ describe("evals/cases", () => {
       }
     }
   });
+
+  it("ein Fall über zwei Nächte bringt den Stand der ersten mit, und das Modell liest nur noch, was neu ist", async () => {
+    const twoNights = cases.filter((c) => c.input.kinds.includes("folgelesung"));
+    const seen: boolean[] = [];
+    const run = await runEval({
+      cases: twoNights,
+      extractor: async ({ known }) => {
+        seen.push(known?.since !== undefined);
+        return { outcome: { kind: "fehler", reason: "nicht gelesen" }, calls: [] };
+      },
+      signal: new AbortController().signal,
+      concurrency: 1,
+      freeDaysFor: async () => ({}),
+    });
+    expect(run.results).toHaveLength(twoNights.length);
+    expect(seen).toEqual(twoNights.map(() => true));
+  });
+});
+
+describe("Eval über zwei Nächte (Plan 0071)", () => {
+  const TREFF = ["Mittwoch", "10.00 Uhr", "Krabbeltreff für Babys", "Bis bald!"];
+  const textOf = (rows: readonly string[]) => [`## Seite 1: ${PAGE} (html)`, "## TEXT", ...rows].join("\n");
+  /** Fall `a` aus `caseDir` mit dem Text `now`; die Nacht davor las den Krabbeltreff aus dem Text `before` */
+  const secondNight = (before: readonly string[], now: readonly string[]): LoadedCase => {
+    const [a] = loadCases(["a-2026-10-11"], caseDir());
+    const [ctx] = a ? contextsOf({ ...a, input: { ...a.input, text: textOf(before) } }, {}) : [];
+    if (!a || !ctx) throw new Error("Fall fehlt");
+    const plan = planRefresh(ctx);
+    if (plan.kind !== "extract") throw new Error("die erste Nacht muss lesen");
+    const read = applyOutcome(ctx, plan, { ...okOutcome([krabbeltreff], "fake"), at: ["3-5"] });
+    if (read.kind !== "write") throw new Error("die erste Nacht muss gelingen");
+    return { ...a, input: { ...a.input, text: textOf(now), before: { [ctx.unit.id]: read.next } } };
+  };
+  const evaluate = async (c: LoadedCase) => {
+    const seen: ExtractInput[] = [];
+    const run = await runEval({
+      cases: [c],
+      extractor: async (input) => {
+        seen.push(input);
+        return { outcome: okOutcome([{ ...krabbeltreff, availability: { status: "frei" } }], "fake"), calls: [] };
+      },
+      signal: new AbortController().signal,
+      concurrency: 1,
+      freeDaysFor: async () => ({}),
+    });
+    return { seen, result: run.results[0] };
+  };
+
+  it("hat sich nichts geändert, gilt der Stand der ersten Nacht ohne Aufruf", async () => {
+    const { seen, result } = await evaluate(secondNight(TREFF, TREFF));
+    expect(seen).toEqual([]);
+    expect(result?.outcome).toBe("ok");
+    expect(result?.score.sessions).toEqual({ expected: 2, predicted: 2, matched: 2 });
+    expect(result?.predicted[0]?.availability.status).toBe("ohne-anmeldung");
+  });
+
+  it("sonst liest das Modell nach und kennt den Stand", async () => {
+    const now = ["Mittwoch", "10.00 Uhr", "Krabbeltreff für Babys, noch Plätze frei", "Bis bald!"];
+    const { seen, result } = await evaluate(secondNight(TREFF, now));
+    expect(seen.map((i) => i.known?.events.map((e) => e.title))).toEqual([["Krabbeltreff"]]);
+    expect([...(seen[0]?.known?.since?.comparison.fresh ?? [])]).toEqual([5]);
+    expect(result?.predicted[0]?.availability.status).toBe("frei");
+  });
 });
 
 describe("Eval je Einheit (Plan 0048, E6)", () => {
@@ -219,7 +283,6 @@ describe("Eval je Einheit (Plan 0048, E6)", () => {
       today: "2026-10-11",
       text,
       candidates: [],
-      allowedUrls: [PAGE, B, PLAETZE],
       pageUrls: [PAGE, B, PLAETZE],
     };
     const expected = {
@@ -241,12 +304,13 @@ describe("Eval je Einheit (Plan 0048, E6)", () => {
     };
     writeFileSync(join(dir, "x-2026-10-11", "input.json"), JSON.stringify(input));
     writeFileSync(join(dir, "x-2026-10-11", "expected.json"), JSON.stringify(expected));
-    const seen: Array<{ unit: string | undefined; text: string; hints: number }> = [];
+    const seen: Array<{ unit: string; text: string; hints: number }> = [];
     const extractor: Extractor = async (i) => {
-      seen.push({ unit: i.unit, text: i.text, hints: i.excerpt?.programme.length ?? 0 });
+      const unit = unitOfInput(i);
+      seen.push({ unit, text: i.text, hints: i.excerpt?.programme.length ?? 0 });
       // Seite B fasst denselben Treff als Kurs: Zwilling mit anderem Format
-      const event = i.unit === `seite:${B}` ? { ...krabbeltreff, format: "kurs" as const, sourceUrl: B } : krabbeltreff;
-      return { outcome: { kind: "ok", events: [event], model: "fake" }, calls: [call("ok")] };
+      const event = unit === `seite:${B}` ? { ...krabbeltreff, format: "kurs" as const, sourceUrl: B } : krabbeltreff;
+      return { outcome: okOutcome([event], "fake"), calls: [call("ok")] };
     };
     const run = await runEval({
       cases: loadCases(undefined, dir),

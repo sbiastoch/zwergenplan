@@ -15,6 +15,7 @@ const REFRESH_RESULTS = [
   "pending-uebernommen",
   "gehalten",
   "gehalten-uebernommen",
+  "entfallen",
   "ausgefallen",
   "entfernt",
   "extrahiert",
@@ -93,24 +94,25 @@ export const IdGateEntry = z.object({
 });
 export type IdGateEntry = z.infer<typeof IdGateEntry>;
 
+/** `UnitReading` (lib/refresh.ts) in `nightly.json` */
+const UnitReadingSchema = z.object({
+  kind: z.enum(["ganz", "folge"]).optional(),
+  fresh: z.number(),
+  kept: z.number(),
+  gone: z.number(),
+  doubts: z.number().optional(),
+});
+
 export const NightlyReport = z.object({
   date: z.string(),
   durationMs: z.number(),
   results: z.record(z.string(), ProviderState),
   /** Ergebnis je Einheit (Plan 0048, E5); fehlt in älteren Berichten */
   units: z.record(z.string(), z.record(z.string(), z.string())).optional(),
+  /** je Einheit, was zu lesen war (`UnitReading`, Plan 0071, E13); fehlt in älteren Berichten */
+  readings: z.record(z.string(), z.record(z.string(), UnitReadingSchema)).optional(),
   /** Anbieter mit ausstehender Umstellung und Grund (E7); fehlt in älteren Berichten */
   migrations: z.record(z.string(), z.string()).optional(),
-  /** Einheiten mit Lücke gegen den Vorzustand je Anbieter (Plan 0048, E13); fehlt in älteren Berichten */
-  gaps: z
-    .record(
-      z.string(),
-      z.record(
-        z.string(),
-        z.object({ before: z.number(), after: z.number().optional(), chosen: z.enum(["first", "second"]).optional() }),
-      ),
-    )
-    .optional(),
   calls: z.array(CallRecordSchema),
   /** Hinweise der Prüfung je Anbieter mit neuer Antwort (`validateRaw`, Teile), nur Anbieter mit Hinweisen */
   warnings: z.record(z.string(), z.array(z.string())),
@@ -150,6 +152,7 @@ const CHANGED: ReadonlySet<ProviderState> = new Set<ProviderState>([
   "extrahiert",
   "pending-uebernommen",
   "gehalten-uebernommen",
+  "entfallen",
 ]);
 const UNDONE: ReadonlySet<ProviderState> = new Set<ProviderState>(["offen", "abgebrochen", "abort"]);
 const MAX_FAILED_SHARE = 0.2;
@@ -337,14 +340,6 @@ export interface StatusInput {
   fetchReport?: string;
 }
 
-/** Zeile zu den Lücken (E13), leer ohne Lücken; die Zahl ist eine Obergrenze echter Lücken (Titelwechsel zählen mit). */
-function gapLines(r: NightlyReport): string[] {
-  const all = Object.values(r.gaps ?? {}).flatMap((u) => Object.values(u));
-  if (all.length === 0) return [];
-  const closed = all.filter((g) => g.chosen === "second" && g.after === 0).length;
-  return [`- Lücken gegen die Vornacht (E13): ${all.length} Einheiten, ${closed} im zweiten Versuch geschlossen`, ""];
-}
-
 /**
  * Bericht mit dem Ausgang des Hochladens (Plan 0066, E3): Ein Archiv, das kein Artefakt wurde, fehlt genauso wie eines,
  * das nie geschrieben wurde. Ein Fehler vom Schreiben bleibt stehen, er nennt die Ursache.
@@ -360,6 +355,24 @@ export function rawPagesLine(r: NonNullable<NightlyReport["rawPages"]>): string 
   if ("error" in r) return `Rohseiten: nicht aufgehoben (${cell(r.error)})`;
   const megabytes = (r.bytes / 1_000_000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
   return `Rohseiten: ${de(r.pages)} Seiten, verschlüsselt ${megabytes} MB`;
+}
+
+/** Was das Modell lesen musste und was ohne es feststand (Plan 0071, E13) */
+function readingLine(readings: NonNullable<NightlyReport["readings"]>): string {
+  const all = Object.values(readings).flatMap((units) => Object.values(units));
+  const sum = (key: "fresh" | "kept" | "gone") => de(all.reduce((n, r) => n + r[key], 0));
+  const whole = all.filter((r) => r.kind === "ganz").length;
+  const follow = all.filter((r) => r.kind === "folge").length;
+  const open = all.flatMap((r) => r.doubts ?? []);
+  const doubts = open.reduce((n, d) => n + d, 0);
+  return (
+    `Gelesen: ${de(whole)} ${whole === 1 ? "Seite" : "Seiten"} ganz, ` +
+    `${de(follow)} ${follow === 1 ? "Folgelesung" : "Folgelesungen"} mit ${sum("fresh")} neuen Zeilen; ` +
+    `ohne Modell ${sum("kept")} Angebote unverändert, ${sum("gone")} entfallen` +
+    (doubts > 0
+      ? `; ${de(doubts)} ${doubts === 1 ? "Einwand" : "Einwände"} offen auf ${de(open.length)} ${open.length === 1 ? "Seite" : "Seiten"}`
+      : "")
+  );
 }
 
 /** Anbieter mit viel mehr Terminen als am Vortag (Plan 0068, E4) */
@@ -383,10 +396,10 @@ export function renderStatus(s: StatusInput): string {
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([k, n]) => `${k} ${n}`)
         .join(", "),
+    ...(r.readings ? [`- ${readingLine(r.readings)}`] : []),
     ...(r.rawPages ? [`- ${rawPagesLine(r.rawPages)}`] : []),
     ...(r.build.jumps?.length ? [`- ${jumpsLine(r.build.jumps)}`] : []),
     "",
-    ...gapLines(r),
     "| | Vorstand | neu | Differenz |",
     "|---|---|---|---|",
   );
@@ -465,6 +478,7 @@ export function nightlyCommitMessage(r: NightlyReport, raws: Readonly<Record<str
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}`,
   ];
+  if (r.readings) lines.push(readingLine(r.readings));
   if (failing.length > 0) lines.push(`Fehler: ${failing.join(", ")}`);
   lines.push(...categoryLines(r, raws));
   if (r.idGate && r.idGate.length > 0) lines.push(...idGateLines(r.idGate));

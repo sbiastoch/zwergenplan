@@ -1,0 +1,392 @@
+import { describe, expect, it } from "vitest";
+import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import type { ModelReply } from "./extract.ts";
+import type { RawEvent } from "./raw.ts";
+import type { Reading } from "./reading.ts";
+import { type ReadRequest, runReading } from "./run-reading.ts";
+import { firstReading, followUp, newOffer, rawEvent, TEST_PAGE } from "./test-events.ts";
+
+const provider = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
+if (!provider) throw new Error("Fixture familientreff-beispiel fehlt");
+
+const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
+const PAGE = [...HEAD, "PEKiP", "mittwochs 10 bis 11.30 Uhr", "Bis bald!"];
+const reply = (over: Partial<ModelReply>): ModelReply => ({
+  output: null,
+  usage: { inputTokens: 10, outputTokens: 5, cacheReadTokens: 1, cacheCreationTokens: 2, webSearchRequests: 0 },
+  costUsd: 0.01,
+  turns: 2,
+  durationMs: 100,
+  abort: null,
+  truncated: false,
+  error: null,
+  ...over,
+});
+type NewOffer = ReturnType<typeof newOffer>;
+const says = (events: readonly NewOffer[], known: readonly object[] = [], other: readonly object[] = []): ModelReply =>
+  reply({ output: { known, events, other } });
+
+const ok = says([newOffer("PEKiP", "3-4")]);
+/** formal richtig, aber Zeile 4 mit Tag und Uhrzeit bleibt offen */
+const incomplete = says([]);
+const invalid = says([newOffer("PEKiP", "3-9")]);
+const truncated = reply({ truncated: true });
+
+/** Fake-Aufrufer: liefert die Antworten der Reihe nach und merkt sich Modell und Nachricht */
+function fake(...replies: ModelReply[]) {
+  const seen: Array<{ model: string; user: string }> = [];
+  return {
+    seen,
+    call: async (model: string, user: string) => {
+      seen.push({ model, user });
+      const next = replies.shift();
+      if (!next) throw new Error("kein weiterer Aufruf erwartet");
+      return next;
+    },
+  };
+}
+const read = (f: ReturnType<typeof fake>, over: Partial<ReadRequest> = {}) =>
+  runReading({
+    provider,
+    excerpt: provider,
+    reading: firstReading(PAGE),
+    horizon: { from: "2026-10-05", to: "2027-10-05" },
+    freeDays: {},
+    maxChars: 25_000,
+    model: "haiku",
+    fallbackModel: "sonnet",
+    call: f.call,
+    ...over,
+  });
+const steps = (r: Awaited<ReturnType<typeof read>>) => r.calls.map((c) => [c.step, c.model, c.result]);
+
+describe("runReading: eine Antwort", () => {
+  it("gültig im ersten Versuch: ein Aufruf; Fundstelle und Gründe gehen mit", async () => {
+    const f = fake(says([newOffer("PEKiP", "3-4")], [], [{ lines: "5", reason: "kein-kinderangebot" }]));
+    const r = await read(f);
+    expect(r.outcome).toEqual({
+      kind: "ok",
+      events: [rawEvent("PEKiP")],
+      at: ["3-4"],
+      other: { "kein-kinderangebot": "5" },
+      model: "haiku",
+    });
+    expect(r.calls).toEqual([
+      {
+        step: "extract",
+        providerId: provider.id,
+        model: "haiku",
+        inputTokens: 10,
+        outputTokens: 5,
+        cacheReadTokens: 1,
+        cacheCreationTokens: 2,
+        webSearchRequests: 0,
+        turns: 2,
+        durationMs: 100,
+        costUsd: 0.01,
+        result: "ok",
+      },
+    ]);
+  });
+
+  it("ungültig → eine Nachbesserung mit den Meldungen und der vorigen Antwort", async () => {
+    const f = fake(invalid, ok);
+    const r = await read(f);
+    expect(r.outcome).toMatchObject({ kind: "ok", model: "haiku" });
+    expect(steps(r)).toEqual([
+      ["extract", "haiku", "invalid"],
+      ["extract", "haiku", "ok"],
+    ]);
+    const [first, second] = f.seen;
+    expect(second?.user.startsWith(`${first?.user}\n\n## Korrektur\n`)).toBe(true);
+    expect(second?.user).toContain("- events.0 („PEKiP“).lines: Zeile 6 gibt es hier nicht");
+    expect(second?.user).toContain('"lines":"3-9"');
+  });
+
+  it("gültig, aber mit Einwänden: eine Nachbesserung; es zählt die Antwort mit weniger Einwänden", async () => {
+    const f = fake(incomplete, ok);
+    const better = await read(f);
+    expect(better.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }] });
+    expect(better.outcome).not.toHaveProperty("warnings");
+    expect(f.seen[1]?.user).toContain("- Zeile 4 („mittwochs 10 bis 11.30 Uhr“): Tag oder Uhrzeit, aber weder");
+
+    // Die zweite belegt weder Tag noch Uhrzeit und lässt Zeile 4 weiter offen
+    const worse = await read(fake(incomplete, says([newOffer("PEKiP", "3")])));
+    expect(worse.outcome).toMatchObject({ kind: "ok", events: [] });
+    expect(worse.outcome).toMatchObject({ warnings: [expect.stringMatching(/^Zeile 4 /)] });
+  });
+
+  it("scheitert die Nachbesserung, gilt die erste gültige Antwort", async () => {
+    for (const second of [invalid, truncated, reply({ error: "Zeitüberschreitung" })]) {
+      const r = await read(fake(incomplete, second));
+      expect(r.outcome).toMatchObject({ kind: "ok", events: [], model: "haiku" });
+      expect(r.calls).toHaveLength(2);
+    }
+  });
+
+  it("zweimal ungültig → ein Versuch mit dem Fallback-Modell, frische Eingabe", async () => {
+    const f = fake(invalid, invalid, ok);
+    const r = await read(f);
+    expect(r.outcome).toMatchObject({ kind: "ok", model: "sonnet" });
+    expect(steps(r).at(-1)).toEqual(["fallback", "sonnet", "ok"]);
+    expect(f.seen[2]?.user).toBe(f.seen[0]?.user);
+  });
+
+  it("auch das Fallback-Modell ungültig → Fehler mit den Meldungen", async () => {
+    const r = await read(fake(invalid, invalid, invalid));
+    expect(r.outcome).toEqual({
+      kind: "fehler",
+      reason: "ungültig nach Wiederholung: events.0 („PEKiP“).lines: Zeile 6 gibt es hier nicht",
+    });
+  });
+
+  it("technischer Fehler → ohne Nachbesserung zum Fallback-Modell", async () => {
+    const r = await read(fake(reply({ error: "keine JSON-Ausgabe der CLI" }), ok));
+    expect(r.outcome).toMatchObject({ kind: "ok", model: "sonnet" });
+    expect(steps(r).map(([, , result]) => result)).toEqual(["error", "ok"]);
+    const both = await read(fake(reply({ error: "a" }), reply({ error: "Zeitüberschreitung" })));
+    expect(both.outcome).toEqual({ kind: "fehler", reason: "Fehler (sonnet): Zeitüberschreitung" });
+  });
+
+  it("abgeschnitten → Fehler ohne Nachbesserung und ohne Fallback", async () => {
+    const r = await read(fake(truncated));
+    expect(r.outcome).toEqual({ kind: "fehler", reason: "Ausgabe abgeschnitten (haiku)" });
+    expect(steps(r)).toEqual([["extract", "haiku", "truncated"]]);
+    expect((await read(fake(invalid, truncated))).outcome.kind).toBe("fehler");
+  });
+
+  it("Anmeldung oder Limit beendet sofort, auch nach einer gültigen Antwort", async () => {
+    const auth = await read(fake(reply({ abort: "auth" })));
+    expect(auth.outcome).toEqual({ kind: "abort", abort: "auth" });
+    expect(steps(auth)).toEqual([["extract", "haiku", "abort"]]);
+    expect((await read(fake(incomplete, reply({ abort: "limit" })))).outcome).toEqual({
+      kind: "abort",
+      abort: "limit",
+    });
+    expect((await read(fake(invalid, invalid, reply({ abort: "limit" })))).outcome.kind).toBe("abort");
+  });
+
+  it("ist das Fallback-Modell dasselbe, gibt es keinen dritten Aufruf", async () => {
+    const r = await read(fake(invalid, invalid), { fallbackModel: "haiku" });
+    expect(r.outcome.kind).toBe("fehler");
+    expect(r.calls).toHaveLength(2);
+  });
+});
+
+describe("runReading: Der Ort eines Angebots", () => {
+  it("fehlt er im Katalog, entfällt das Angebot, und der Bericht nennt ihn; das Modell kann nichts dafür", async () => {
+    const page = [...PAGE.slice(0, 4), "Geleitsgasse 4, 90762 Fürth", "Bis bald!"];
+    const r = await read(fake(says([newOffer("PEKiP", "3-5")])), { reading: firstReading(page) });
+    expect(r.outcome).toMatchObject({
+      kind: "ok",
+      events: [],
+      warnings: ["events.0 („PEKiP“): Postleitzahl 90762 gehört zu keinem Ort im Katalog, entfällt"],
+    });
+  });
+
+  it("stimmt die Straße und nur die Postleitzahl nicht, bleibt es, und der Bericht nennt sie", async () => {
+    const street = provider.role === "anbieter" ? provider.venues[0]?.address.split(",")[0] : undefined;
+    const page = [...PAGE.slice(0, 4), `${street}, 90762 Fürth`, "Bis bald!"];
+    const r = await read(fake(says([newOffer("PEKiP", "3-5")])), { reading: firstReading(page) });
+    expect(r.outcome).toMatchObject({
+      kind: "ok",
+      events: [{ title: "PEKiP" }],
+      warnings: ["Postleitzahl 90762 gehört zu keinem Ort im Katalog: „PEKiP“"],
+    });
+  });
+});
+
+describe("runReading: Folgelesung", () => {
+  const known = [{ event: rawEvent("PEKiP"), at: [[3, 4]] as const }];
+
+  it("zu einem offenen Angebot muss eine Antwort kommen", async () => {
+    const now = PAGE.map((l) => (l.startsWith("mittwochs") ? "mittwochs 9 bis 10.30 Uhr" : l));
+    const schedule = { ...rawEvent("PEKiP").schedule, start: "09:00", end: "10:30" };
+    const answered = says([], [{ key: "K1", state: "geaendert", lines: "3-4", changes: { schedule } }]);
+    const f = fake(says([]), answered);
+    const r = await read(f, { reading: followUp(PAGE, now, known) });
+    expect(f.seen[0]?.user).toContain("Lesung: Folgelesung");
+    expect(f.seen[1]?.user).toContain("- K1 („PEKiP“): Antwort unter known fehlt");
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP", schedule: { start: "09:00" } }] });
+  });
+
+  it("weg heißt weg, und der Bericht nennt es", async () => {
+    const now = [...HEAD, "Babymassage", "mittwochs 10 Uhr", "Bis bald!"];
+    const gone = says([newOffer("Babymassage", "3-4")], [{ key: "K1", state: "weg" }]);
+    const r = await read(fake(gone), { reading: followUp(PAGE, now, known) });
+    expect(r.outcome).toMatchObject({
+      kind: "ok",
+      events: [{ title: "Babymassage" }],
+      warnings: ["K1 („PEKiP“): weg"],
+    });
+  });
+});
+
+describe("runReading: Ein bekanntes Angebot steht noch da, das Modell ordnet es anders ein", () => {
+  const known = { ...firstReading(PAGE), events: [rawEvent("PEKiP")], asked: new Set([0]) };
+  const foreign = says([], [{ key: "K1", state: "weg" }], [{ lines: "3-4", reason: "fremd" }]);
+  const stays =
+    "K1 („PEKiP“): steht noch in Zeile 4 („mittwochs 10 bis 11.30 Uhr“) und ist nicht weg; dass es dazugehört, ist schon entschieden";
+
+  it("die Antwort geht einmal zurück", async () => {
+    const f = fake(foreign, says([], [{ key: "K1", state: "gleich", lines: "3-4" }]));
+    const r = await read(f, { reading: known });
+    expect(f.seen[1]?.user).toContain(`- ${stays}`);
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }] });
+  });
+
+  it("bleibt das Modell dabei, fällt es weg, und der Bericht nennt den Widerspruch", async () => {
+    const r = await read(fake(foreign, foreign), { reading: known });
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [], doubts: 1, warnings: [stays, "K1 („PEKiP“): weg"] });
+    const settled = await read(fake(foreign, says([], [{ key: "K1", state: "gleich", lines: "3-4" }])), {
+      reading: known,
+    });
+    expect(settled.outcome).not.toHaveProperty("doubts");
+  });
+});
+
+describe("runReading: große Seite in Teilen", () => {
+  const SECOND = "https://example.org/familientreff/kurse";
+  const LONG = "Wir freuen uns auf Euch und Eure Kinder in unseren Räumen.";
+  const pages = [
+    [`## Seite 1: ${TEST_PAGE} (html)`, "PEKiP", "mittwochs 10 bis 11.30 Uhr", LONG, LONG],
+    [`## Seite 2: ${SECOND} (html)`, "Babymassage", "freitags 9 Uhr", LONG, LONG],
+  ];
+  const lines = pages.flat();
+  const reading = (over: Partial<Reading> = {}): Reading => ({
+    ...firstReading(lines),
+    layout: { pageUrls: [TEST_PAGE, SECOND], candidates: 0 },
+    ...over,
+  });
+  const friday: Partial<RawEvent> = {
+    schedule: { kind: "weekly", weekdays: ["FR"], start: "09:00", from: "2026-10-09", skipHolidays: true },
+  };
+  const first = says([newOffer("PEKiP", "2-3")]);
+  const second = says([newOffer("Babymassage", "7-8", friday)]);
+  const parts = { maxChars: 300, reading: reading() };
+
+  it("je Teil ein Ablauf; die Angebote kommen zusammen, jedes mit seiner Seite", async () => {
+    const f = fake(first, says([newOffer("Babymassage", "7-20", friday)]), second);
+    const r = await read(f, parts);
+    expect(r.calls.map((c) => [c.part, c.result])).toEqual([
+      ["1/2", "ok"],
+      ["2/2", "invalid"],
+      ["2/2", "ok"],
+    ]);
+    expect(f.seen[0]?.user).toContain("Teil 1 von 2: ");
+    expect(f.seen[0]?.user).not.toContain("Babymassage");
+    expect(r.outcome).toMatchObject({
+      kind: "ok",
+      at: ["2-3", "7-8"],
+      events: [
+        { title: "PEKiP", sourceUrl: TEST_PAGE },
+        { title: "Babymassage", sourceUrl: SECOND },
+      ],
+    });
+  });
+
+  it("Modell je Teil verschieden → beide im Ergebnis; Einwände nennen den Teil", async () => {
+    const r = await read(fake(incomplete, incomplete, invalid, invalid, second), parts);
+    expect(r.outcome).toMatchObject({
+      kind: "ok",
+      model: "haiku+sonnet",
+      warnings: [expect.stringMatching(/^Teil 1\/2: Zeile 3 /)],
+    });
+  });
+
+  it("scheitert ein Teil, scheitert die Lesung, und die übrigen Teile laufen nicht", async () => {
+    const f = fake(truncated);
+    const r = await read(f, parts);
+    expect(r.outcome).toEqual({ kind: "fehler", reason: "Teil 1/2: Ausgabe abgeschnitten (haiku)" });
+    expect(f.seen).toHaveLength(1);
+    expect((await read(fake(first, reply({ abort: "limit" })), parts)).outcome.kind).toBe("abort");
+  });
+
+  it("ein abgebrochener Lauf beginnt keinen weiteren Teil", async () => {
+    const controller = new AbortController();
+    const f = fake(first);
+    const call = async (model: string, user: string) => {
+      controller.abort();
+      return f.call(model, user);
+    };
+    const r = await read(f, { ...parts, call, signal: controller.signal });
+    expect(r.outcome).toEqual({ kind: "fehler", reason: "Lauf abgebrochen vor Teil 2" });
+  });
+
+  describe("bekannte Angebote", () => {
+    const events = [rawEvent("PEKiP"), rawEvent("Babymassage", { ...friday, sourceUrl: SECOND })];
+    const known = { ...parts, reading: reading({ events, asked: new Set([0, 1]) }) };
+    const same = (key: string, at: string) => ({ key, state: "gleich", lines: at });
+
+    it("jedes antwortet dort, wo es steht; dann ist keine Nachfrage nötig", async () => {
+      const f = fake(says([], [same("K1", "2-3")]), says([], [same("K2", "7-8")]));
+      const r = await read(f, known);
+      expect(f.seen[0]?.user).toContain("beantwortest du nur die, die in diesem Teil stehen");
+      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-3", "7-8"] });
+      expect(r.calls).toHaveLength(2);
+    });
+
+    it("fehlt eines, fragt ein zweiter Durchgang in den übrigen Zeilen nach ihm", async () => {
+      const silent = says([], [], [{ lines: "7-8", reason: "fremd" }]);
+      const f = fake(says([], [same("K1", "2-5")]), silent, says([], [same("K2", "7-8")]));
+      const r = await read(f, known);
+      const { user = "" } = f.seen[2] ?? {};
+      expect(user).toContain("Lesung: Nachfrage");
+      expect(user).toMatch(/## Bekannte Angebote\nK2 \{[^\n]*"title":"Babymassage"/);
+      expect(user).not.toMatch(/\nK1 \{/);
+      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-5", "7-8"] });
+      expect(r.outcome).not.toHaveProperty("warnings");
+    });
+
+    it("steht es dort noch da, geht auch ein weg der Nachfrage einmal zurück", async () => {
+      const silent = says([], [], [{ lines: "7-8", reason: "fremd" }]);
+      const gone = says([], [{ key: "K2", state: "weg" }]);
+      const f = fake(says([], [same("K1", "2-5")]), silent, gone, says([], [same("K2", "7-8")]));
+      const r = await read(f, known);
+      expect(f.seen[3]?.user).toContain("- K2 („Babymassage“): steht noch in Zeile 8");
+      expect(r.outcome).toMatchObject({ kind: "ok", events });
+    });
+
+    it("findet es auch die Nachfrage nicht, ist es weg", async () => {
+      const silent = says([], [], [{ lines: "8", reason: "fremd" }]);
+      const f = fake(says([], [same("K1", "2-5")]), silent, says([], [{ key: "K2", state: "weg" }]));
+      const r = await read(f, known);
+      expect(r.outcome).toMatchObject({
+        kind: "ok",
+        events: [{ title: "PEKiP" }],
+        other: { fremd: "8" },
+        warnings: ["K2 („Babymassage“): weg"],
+      });
+    });
+
+    it("was erst zusammen auffällt, macht die Lesung ungültig", async () => {
+      const renamed = (key: string, lines: string, more = {}) =>
+        says([], [{ key, state: "geaendert", lines, changes: { title: "Babykurs", ...more } }]);
+      const f = fake(renamed("K1", "2-3"), renamed("K2", "7-8", { cost: "kostenpflichtig", price: "9 €" }));
+      const r = await read(f, known);
+      expect(r.calls.map((c) => c.result)).toEqual(["ok", "ok"]);
+      expect(r.outcome).toMatchObject({ kind: "fehler", reason: expect.stringMatching(/^zusammen ungültig: /) });
+    });
+
+    it("gehört schon jede Zeile zu einem Angebot, gibt es nichts mehr zu fragen", async () => {
+      const f = fake(says([], [same("K1", "2-5")]), says([newOffer("Babymassage neu", "7-10", friday)]));
+      const r = await read(f, known);
+      expect(r.calls).toHaveLength(2);
+      expect(r.outcome).toMatchObject({ kind: "ok", warnings: ["K2 („Babymassage“): weg"] });
+    });
+  });
+
+  it("Teile, in denen sich nichts geändert hat, gehen nicht ans Modell", async () => {
+    const now = lines.map((l) => (l === "freitags 9 Uhr" ? "freitags 9.30 Uhr" : l));
+    const base = followUp(lines, now, [
+      { event: rawEvent("PEKiP"), at: [[2, 3]] },
+      { event: rawEvent("Babymassage", friday), at: [[7, 8]] },
+    ]);
+    const schedule = { ...rawEvent("Babymassage", friday).schedule, start: "09:30" };
+    const f = fake(says([], [{ key: "K2", state: "geaendert", lines: "7-8", changes: { schedule } }]));
+    const r = await read(f, { ...parts, reading: { ...base, layout: parts.reading.layout } });
+    expect(r.calls).toHaveLength(1);
+    expect(r.calls[0]).not.toHaveProperty("part");
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }, { schedule: { start: "09:30" } }] });
+  });
+});

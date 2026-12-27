@@ -8,8 +8,9 @@
  *       Konfiguration des Nachtlaufs. Modell Standard LLM_MODEL_EXTRACT bzw. haiku, Effort Standard
  *       LLM_EFFORT_EXTRACT bzw. der der CLI (Plan 0048, Nachtrag 2).
  *   freeze ID --kind html[,gross] [--trap ab-3-jahren] [--force]
- *       Fall evals/cases/<ID>-<heute>/ aus einem frischen Abruf anlegen; expected.json als Entwurf aus dem Bestand,
- *       danach von Hand gegen input.json prüfen (Korrekturen in NOTES.md).
+ *       Vorlage runs/eval-vorlagen/<ID>-<heute>/ aus einem frischen Abruf, expected.json als Entwurf aus dem Bestand.
+ *       Der Text gehört dem Anbieter und bleibt lokal; in evals/cases/ kommt ein erfundener Fall mit demselben Aufbau.
+ *       Mit der Art `folgelesung` kommt der Stand aus data/raw als erste Nacht mit (`before`, Plan 0071, E13).
  */
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -57,7 +58,7 @@ async function freeze(id: string) {
     traps: list(values.trap, TRAPS, "--trap"),
     force: values.force,
   });
-  print(`✓ ${dir} – expected.json ist ein Entwurf aus dem Bestand: von Hand gegen input.json prüfen`);
+  print(`✓ ${dir} – nur eine Vorlage: Der Text gehört dem Anbieter. In evals/cases/ kommt ein erfundener Fall.`);
 }
 
 function line(r: CaseRun): string {

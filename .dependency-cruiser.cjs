@@ -318,6 +318,13 @@ module.exports = {
       to: { path: "^scripts/pipeline/io/manual-clock\\.ts$" },
     },
     {
+      name: "pipeline-test-events-tests-only",
+      severity: "error",
+      comment: "Die erfundenen Angebote und Seiten sind nur für Tests (Plan 0071, Arch-Review, Punkt 7).",
+      from: { path: "^scripts/", pathNot: "\\.test\\.ts$" },
+      to: { path: "^scripts/pipeline/lib/test-events\\.ts$" },
+    },
+    {
       name: "pipeline-frozen-night-tests-only",
       severity: "error",
       comment:

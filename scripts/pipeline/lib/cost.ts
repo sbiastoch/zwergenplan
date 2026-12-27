@@ -122,8 +122,8 @@ export const DISCOVER_BUDGET_MIN = 240;
 
 /**
  * Grenze des Richters im ID-Gate (Plan 0049, Nachtrag 2, B3, Review N2-2, M6): Opus, eigene Grenze neben
- * `NIGHT_BRAKES`, damit eine Nacht mit neuer Fassung (Modellwechsel: jede Einheit mit Verlust geht zum Richter) die
- * Bremse des Nachtlaufs nicht reißt und die Extraktion der übrigen Anbieter nicht anhält. 60 Aufrufe decken die
+ * `NIGHT_BRAKES`, damit eine Nacht mit vielen ganzen Lesungen (jede Einheit mit Verlust geht zum Richter) die Bremse
+ * des Nachtlaufs nicht reißt und die Extraktion der übrigen Anbieter nicht anhält. 60 Aufrufe decken die
  * erste Nacht nach B nicht ganz; der Rest wird mit Grund `grenze` gehalten und in den Folgenächten gerichtet.
  */
 export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };

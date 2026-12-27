@@ -8,10 +8,11 @@
 import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import type { CallRecord } from "../lib/extract.ts";
+import type { FetchedProvider } from "../lib/fetch.ts";
 import { gatedUnits, heldBack, judgeInputOf, type UnitLoss, unitLosses, withKeepIds } from "../lib/id-gate.ts";
 import { decide, type Judge, type Verdict } from "../lib/judge.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
-import { type FetchedProvider, holdUnit } from "../lib/refresh.ts";
+import { holdUnit, isGated } from "../lib/refresh.ts";
 import type { IdGateEntry } from "../lib/report.ts";
 import type { RestingFile } from "../lib/resting.ts";
 import { type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
@@ -73,7 +74,7 @@ export async function runIdGate(o: IdGateOptions): Promise<IdGateResult> {
       return out;
     } catch {
       // auch das Halten scheitert (Arch-Review 2, m2): die gated Einheiten auf den Vorstand zurück, ohne `held`. Die
-      // nächste Nacht sieht dieselbe neue Fassung und richtet erneut; keine ID geht verloren
+      // nächste Nacht beginnt wieder beim alten Stand; keine ID geht verloren
       return revertAll(o, calls, why);
     }
   }
@@ -88,9 +89,10 @@ function revertAll(o: IdGateOptions, calls: CallRecord[], why: string): IdGateRe
     if (!p || !isV2(p) || !isV2(n)) continue;
     // ohne `gatedUnits` (das selbst geworfen haben kann): jede Einheit mit neuem Ergebnis, eine Obermenge der gated
     const units = new Set(
-      Object.keys(n.units).filter((u) => {
+      Object.entries(n.units).flatMap(([u, after]) => {
         const before = p.units[u];
-        return before?.inputHash !== undefined && n.units[u]?.inputHash !== before.inputHash;
+        const isNew = isGated(before, after) || after.inputHash !== before?.inputHash;
+        return before?.inputHash !== undefined && isNew ? [u] : [];
       }),
     );
     if (units.size > 0) gated.set(id, units);
@@ -133,7 +135,7 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       generatedAt: o.generatedAt,
       sources: o.sources,
       ...(o.resting ? { resting: o.resting } : {}),
-      // sonst sähe ein Verlust durch eine neue Fassung wie das normale Ende eines Kurses aus (Plan 0068, E2)
+      // sonst sähe ein Verlust durch unsere Lesung wie das normale Ende eines Kurses aus (Plan 0068, E2)
       keepRunning: false,
     });
   const b = build(heldBack(o.prev, o.next, gated));
@@ -187,7 +189,7 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       });
     };
     if (loss.crossUnit) {
-      hold("unklar", undefined, "Verlust über eine Einheit ohne neue Fassung (vereinigt), kein Urteil möglich");
+      hold("unklar", undefined, "Verlust über eine andere Einheit (vereinigt), kein Urteil möglich");
       continue;
     }
     if (!a.file) {
@@ -336,7 +338,7 @@ function holdAfterCheck(
   if (!prevRaw || !isV2(prevRaw) || !raw || !isV2(raw) || !fresh || !isV2(fresh))
     inconsistent(`${loss.providerId} ohne Zustand V2`);
   const prevUnit = prevRaw.units[unit];
-  // das Ergebnis der neuen Fassung ohne `keepIds`: Das Erbe gilt nur mit dem Urteil, das hier nicht trug
+  // das neue Ergebnis ohne `keepIds`: Das Erbe gilt nur mit dem Urteil, das hier nicht trug
   const nextUnit = fresh.units[unit];
   if (!prevUnit || !nextUnit || nextUnit.inputHash === undefined || nextUnit.model === undefined)
     inconsistent(`${loss.providerId} ${unit} ohne alten oder neuen Stand`);

@@ -1,0 +1,298 @@
+import { describe, expect, it } from "vitest";
+import { type Answered, complaintsOf } from "./complaints.ts";
+import type { Placed } from "./compose.ts";
+import type { OtherReason, RawEvent } from "./raw.ts";
+import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
+import { viewOf } from "./view.ts";
+
+const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
+const offer = (
+  title: string,
+  lines: readonly number[],
+  over: Partial<RawEvent> = {},
+  answer: Placed["answer"] = "bekannt",
+): Placed => ({
+  event: rawEvent(title, over),
+  lines,
+  label: `events.0 („${title}“)`,
+  answer,
+});
+const dates = (...days: string[]): Partial<RawEvent> => ({
+  schedule: { kind: "dates", dates: days.map((d) => ({ start: `${d}T10:00` })) },
+});
+
+/** Einwände zu einer Seite (ohne die beiden Kopfzeilen), von der alles gelesen wurde; Zeile 3 ist die erste */
+function complaints(
+  page: readonly string[],
+  offers: readonly Placed[] = [],
+  reasons: Record<number, OtherReason> = {},
+  over: Partial<Answered> = {},
+) {
+  const reading = firstReading([...HEAD, ...page]);
+  return complaintsOf({
+    offers,
+    gone: [],
+    reasons: new Map(Object.entries(reasons).map(([n, r]) => [Number(n), r])),
+    rows: viewOf(reading),
+    page: reading.lines,
+    details: "",
+    venues: [],
+    today: "2026-10-05",
+    ...over,
+  });
+}
+
+describe("complaintsOf: Titel", () => {
+  it("nennt er einen Tag, der nicht in den Zeilen steht, geht er zurück", () => {
+    const page = ["Yoga mit Baby", "mittwochs 10 Uhr"];
+    const yoga = (title: string, over = {}) => ({ ...offer(title, [3, 4]), ...over });
+    expect(complaints(page, [yoga("Yoga mit Baby (ab 14.10.2026, 9 Uhr)")])).toEqual([
+      "events.0 („Yoga mit Baby (ab 14.10.2026, 9 Uhr)“): sein Titel nennt 2026-10-14, 09:00, seine Zeilen nicht",
+    ]);
+    // Zu Unverändertem fragt niemand noch einmal
+    expect(complaints(page, [yoga("Yoga mit Baby (ab 14.10.2026)", { answer: undefined })])).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Zeilen ohne Erklärung", () => {
+  const page = ["PEKiP", "mittwochs 10 Uhr", "Stillcafé", "freitags", "von 9 bis 11 Uhr", "Über uns"];
+
+  it("Tag oder Uhrzeit gehört zu einem Angebot oder hat einen Grund; Zeilen beisammen sind ein Einwand", () => {
+    expect(complaints(page, [offer("PEKiP", [3, 4])])).toEqual([
+      "Zeilen 6-7 („freitags“): Tag oder Uhrzeit, aber weder in lines eines Angebots noch unter other",
+    ]);
+    expect(complaints(page, [offer("PEKiP", [3, 4])], { 6: "ohne-kind", 7: "ohne-kind" })).toEqual([]);
+  });
+
+  it("eine erklärte Zeile dazwischen trennt zwei Stellen", () => {
+    expect(complaints(["montags 9 Uhr", "Büro", "dienstags 9 Uhr"], [], { 4: "kein-kinderangebot" })).toHaveLength(2);
+    expect(complaints(["montags 9 Uhr", "Büro", "dienstags 9 Uhr"])).toHaveLength(1);
+  });
+
+  it("Zeilen, die nur zum Verständnis dastehen, zählen nicht", () => {
+    const rows = viewOf(firstReading([...HEAD, ...page])).map((r) => ({ ...r, hot: r.n !== 6 && r.n !== 7 }));
+    expect(complaints(page, [offer("PEKiP", [3, 4])], {}, { rows })).toEqual([]);
+  });
+
+  it("Datum in der Überschrift eines Abschnitts zählt nicht", () => {
+    expect(complaints([`## Seite 2: https://example.org/termine-2026-10-12 (html)`, "Willkommen"])).toEqual([]);
+  });
+
+  it("ein Grund am Kopf einer Reihe gilt für alle ihre Termine", () => {
+    const series = ['{"SUMMARY":"Seniorenkreis"}', "Mo 2026-10-12 14:00–16:00", "Mo 2026-10-19 14:00–16:00"];
+    const next = ['{"SUMMARY":"Krabbelgruppe"}', "Mi 2026-10-14 10:00–11:30"];
+    expect(complaints([...series, ...next], [], { 3: "ohne-kind" })).toEqual([
+      "Zeile 7 („Mi 2026-10-14 10:00–11:30“): Tag oder Uhrzeit, aber weder in lines eines Angebots noch unter other",
+    ]);
+  });
+});
+
+describe("complaintsOf: Fundstelle belegt das Angebot nicht", () => {
+  it("ohne Tag oder ohne Uhrzeit", () => {
+    const page = ["PEKiP", "Ein Kurs für Babys", "mittwochs 10 Uhr"];
+    const other = { 5: "fremd" } as const;
+    expect(complaints(page, [offer("PEKiP", [3, 4])], other)).toEqual([
+      "events.0 („PEKiP“): seine Zeilen nennen keinen Wochentag und kein Datum und keine Uhrzeit",
+    ]);
+    expect(complaints(page, [offer("PEKiP", [3, 4, 5])])).toEqual([]);
+    expect(complaints(page, [offer("PEKiP", [3, 4])], other, { details: "mittwochs von 10 bis 11 Uhr" })).toEqual([]);
+  });
+
+  it("einzelne Tage, die dort nicht stehen", () => {
+    const page = ["PEKiP 10 Uhr", "14.10., 21.10. und 28.10.2026"];
+    const invented = offer("PEKiP", [3, 4], dates("2026-10-14", "2026-10-21", "2026-11-04"));
+    expect(complaints(page, [invented])).toEqual(["events.0 („PEKiP“): seine Zeilen nennen nicht den 2026-11-04"]);
+    expect(complaints(page, [invented], {}, { details: "Ersatztermin: 4.11." })).toEqual([]);
+  });
+
+  it("Tage vor heute und Tage in einem genannten Zeitraum sind belegt", () => {
+    const span = offer("PEKiP", [3], dates("2026-09-30", "2026-10-14", "2026-10-21", "2026-10-28"));
+    expect(complaints(["PEKiP, Mi 14.10. – 28.10.26, 10 Uhr"], [span])).toEqual([]);
+  });
+
+  it("was unverändert dasteht, wird nicht noch einmal geprüft", () => {
+    expect(complaints(["PEKiP", "Ein Kurs für Babys"], [{ ...offer("PEKiP", [3, 4]), answer: undefined }])).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Gründe, die der Text widerlegt", () => {
+  it("vorbei, aber der Tag kommt erst noch", () => {
+    expect(complaints(["Fr 16.10.2026 10 Uhr", "Fr 2.10.2026 10 Uhr"], [], { 3: "vorbei", 4: "vorbei" })).toEqual([
+      "Zeile 3 („Fr 16.10.2026 10 Uhr“): vorbei, aber der 2026-10-16 kommt erst noch",
+    ]);
+    // ohne Jahr bleibt offen, welches gemeint ist
+    expect(complaints(["Fr 16.10. 10 Uhr"], [], { 3: "vorbei" })).toEqual([]);
+  });
+
+  it("kein Kinderangebot, aber die Zeile nennt eines", () => {
+    expect(complaints(["Babymassage, Mo 9 Uhr"], [], { 3: "kein-kinderangebot" })).toEqual([
+      "Zeile 3 („Babymassage, Mo 9 Uhr“): kein-kinderangebot, aber die Zeile nennt etwas für kleine Kinder",
+    ]);
+    expect(complaints(["Babymassage, Mo 9 Uhr"], [], { 3: "fremd" })).toEqual([]);
+    expect(complaints(["So 2027-10-31 09:15–10:15"], [], { 3: "kein-kinderangebot" })).toEqual([]);
+    expect(complaints(["Rückbildung, Mo 9 Uhr"], [], { 3: "kein-kinderangebot" })).toEqual([]);
+    expect(complaints(["Rückbildung mit Baby, Mo 9 Uhr"], [], { 3: "kein-kinderangebot" })).toHaveLength(1);
+  });
+
+  it("ohne Termin: Auch wo Tag und Uhrzeit stehen, kann der Start noch in Planung sein", () => {
+    const page = ["Yoga mit Baby", "mittwochs 17.30 Uhr", "Start in Planung"];
+    expect(complaints(page, [], { 4: "ohne-termin" })).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Ein Termin über mehrere Tage", () => {
+  const PAGE = ["Musik für Babys", "Do, 8.10.2026, 10 Uhr", "–", "Do, 26.11.2026, 11 Uhr"];
+  const spanning = (end: string): Partial<RawEvent> => ({
+    schedule: { kind: "dates", dates: [{ start: "2026-10-08T10:00", end }] },
+  });
+
+  it("ist meist der erste und der letzte Tag einer Reihe", () => {
+    expect(complaints(PAGE, [offer("Musik", [3, 4, 5, 6], spanning("2026-11-26T11:00"))])).toEqual([
+      "events.0 („Musik“): der Termin vom 2026-10-08 endet erst am 2026-11-26; nennt die Quelle nur den ersten und den letzten Tag einer Reihe, ist es eine Wochenregel mit from und until",
+    ]);
+    const night = spanning("2026-10-09T01:00");
+    expect(complaints(PAGE, [offer("Lesenacht", [3, 4, 5, 6], night)])).toHaveLength(1);
+    expect(complaints(PAGE, [offer("Musik", [3, 4, 5, 6], spanning("2026-10-08T11:00"))])).toEqual([]);
+  });
+
+  it("was unverändert dasteht, wird nicht noch einmal geprüft", () => {
+    const unchanged = { ...offer("Musik", [3, 4, 5, 6], spanning("2026-11-26T11:00")), answer: undefined };
+    expect(complaints(PAGE, [unchanged])).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Ist ein Kind dabei?", () => {
+  const PAGE = ["Kurse mit Baby", "Rückbildung", "mittwochs 10 bis 11 Uhr", "6 Wochen nach der Geburt"];
+  const read = (lines: readonly number[], answer: "neu" | "bekannt" = "neu") =>
+    complaints(PAGE, [offer("Rückbildung", lines, {}, answer)]);
+
+  it("nennt die Fundstelle eines neuen Angebots keines, fragt der Lauf nach", () => {
+    expect(read([4, 5, 6])).toEqual([
+      "events.0 („Rückbildung“): seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)",
+    ]);
+    expect(read([3, 4, 5, 6])).toEqual([]);
+  });
+
+  it("bei einem bekannten ist es schon entschieden", () => {
+    expect(read([4, 5, 6], "bekannt")).toEqual([]);
+  });
+
+  it("die eigene Detailseite zählt mit, die eines anderen Kurses nicht", () => {
+    const [own, other] = ["https://example.org/kurs?id=1", "https://example.org/kurs?id=2"];
+    const details = [
+      `## Seite 2: ${own} (html)`,
+      "## TEXT",
+      "Bitte Babydecke mitbringen",
+      "",
+      `## Seite 3: ${other} (html)`,
+      "## TEXT",
+      "Nur für dich",
+    ].join("\n");
+    const linked = (url: string) =>
+      complaints(PAGE, [offer("Rückbildung", [4, 5, 6], { url }, "neu")], {}, { details });
+    expect(linked(own)).toEqual([]);
+    expect(linked(other)).toHaveLength(1);
+  });
+});
+
+describe("complaintsOf: Stehen die Termine schon fest?", () => {
+  const PAGE = ["Eltern-Kind-Turnen", "montags 16 Uhr", "Die genauen Termine stehen noch nicht fest.", "Infos", "Büro"];
+  const said = (page: readonly string[], over: Partial<RawEvent> = {}) =>
+    complaints(page, [offer("Eltern-Kind-Turnen", [3, 4], { ...rule, ...over })]);
+  const rule: Partial<RawEvent> = {
+    schedule: { kind: "weekly", weekdays: ["MO"], start: "16:00", from: "2026-10-05", skipHolidays: true },
+  };
+
+  it("eine Wochenregel neben einem solchen Satz ist vielleicht erfunden", () => {
+    expect(said(PAGE)).toEqual([
+      "events.0 („Eltern-Kind-Turnen“): Zeile 5 („Die genauen Termine stehen noch nicht fest.“) spricht gegen seine Termine; stimmt das, gehört es nicht dazu (ohne-termin)",
+    ]);
+  });
+
+  it("einzelne Tage prüft der Text selbst, und weiter weg geht es um etwas anderes", () => {
+    expect(said(["Turnen für Kinder", "Mo 12.10. 10 Uhr", "in Planung!"], dates("2026-10-12"))).toEqual([]);
+    expect(said([...PAGE.slice(0, 2), "Infos", "Büro", "Yoga", "in Planung!"])).toEqual([]);
+  });
+
+  it("dann ist ein bekanntes Angebot auch zu Recht weg", () => {
+    const gone = [{ label: "K1 („Eltern-Kind-Turnen“)", event: rawEvent("Eltern-Kind-Turnen", rule) }];
+    const about = (page: readonly string[]) =>
+      complaints(page, [], { 3: "ohne-termin", 4: "ohne-termin" }, { gone }).filter((c) => c.startsWith("K1"));
+    expect(about(PAGE)).toEqual([]);
+    expect(about(PAGE.filter((l) => !l.includes("fest")))).toHaveLength(1);
+  });
+});
+
+describe("complaintsOf: Stimmt der Ort?", () => {
+  const venues = [
+    { id: "haus", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" },
+    { id: "wald", address: "Schiestlstraße, 90427 Nürnberg (Kraftshof)" },
+  ];
+  it("die Fundstelle nennt einen anderen Ort des Anbieters", () => {
+    const page = ["Waldspielgruppe für Kinder", "mittwochs 10 Uhr", "Treffpunkt: Spielplatz Schiestlstr. Kraftshof"];
+    const at = (venueId: string) =>
+      complaints(page, [offer("Waldspielgruppe", [3, 4, 5], { venueId })], {}, { venues });
+    expect(at("haus")).toEqual(["events.0 („Waldspielgruppe“): seine Zeilen nennen den Ort wald, nicht haus"]);
+    expect(at("wald")).toEqual([]);
+  });
+});
+
+describe("complaintsOf: weg gemeldet, steht aber noch da", () => {
+  const PAGE = [
+    "Unsere Partner",
+    "*MusikZauber (6–15 Mon.) 07.10.–16.12.",
+    "Mi 10:00–10:45 Uhr",
+    "*TanzMäuse, Fr 9:30 Uhr",
+    "PEKiP",
+    "montags 9 Uhr",
+  ];
+  const gone = (title: string, over: Partial<RawEvent> = {}) => ({
+    label: `K1 („${title}“)`,
+    event: rawEvent(title, over),
+  });
+  const RULE = { kind: "weekly", from: "2026-10-07", skipHolidays: true } as const;
+  const musik = gone("MusikZauber Mi 10:00", { schedule: { ...RULE, weekdays: ["WE"], start: "10:00" } });
+  const others = (reason: OtherReason) => Object.fromEntries([4, 5, 6, 7, 8].map((n) => [n, reason]));
+  const about = (missing: Answered["gone"], reason: OtherReason) =>
+    complaints(PAGE, [], others(reason), { gone: missing }).filter((c) => c.startsWith("K1"));
+
+  it("Titelwort, Wochentag und Beginn stehen beisammen unter einem Grund, der nur die Einordnung betrifft", () => {
+    expect(about([musik], "fremd")).toEqual([
+      "K1 („MusikZauber Mi 10:00“): steht noch in Zeile 5 („Mi 10:00–10:45 Uhr“) und ist nicht weg; dass es dazugehört, ist schon entschieden",
+    ]);
+    expect(about([musik], "ohne-termin")).toHaveLength(1);
+  });
+
+  it("auch einzelne Termine zählen über Wochentag und Beginn", () => {
+    const listed = gone("MusikZauber", { schedule: { kind: "dates", dates: [{ start: "2026-10-14T10:00" }] } });
+    expect(about([listed], "fremd")).toHaveLength(1);
+  });
+
+  it("abgesagt, vorbei und erst ab 3 Jahren sind Gründe, warum ein Angebot verschwindet", () => {
+    for (const reason of ["abgesagt", "vorbei", "ab-3"] as const) expect(about([musik], reason), reason).toEqual([]);
+  });
+
+  it("ein einzelnes Titelwort ist oft nur der Ort", () => {
+    const page = ["Oper für Große", "Opernhaus", "Mi 10 Uhr"];
+    const tour = gone("Familienführung im Opernhaus", musik.event);
+    const said = complaints(page, [], { 3: "fremd", 4: "fremd", 5: "fremd" }, { gone: [tour] });
+    expect(said.filter((c) => c.startsWith("K1"))).toEqual([]);
+  });
+
+  it("ein anderer Name, Wochentag oder Beginn ist ein anderes Angebot", () => {
+    const at = (weekday: "WE" | "FR", start: string) => ({ schedule: { ...RULE, weekdays: [weekday], start } });
+    expect(about([gone("KlangKiste", at("WE", "10:00"))], "fremd")).toEqual([]);
+    expect(about([gone("MusikZauber", at("FR", "10:00"))], "fremd")).toEqual([]);
+    expect(about([gone("MusikZauber", at("WE", "11:00"))], "fremd")).toEqual([]);
+  });
+
+  it("ohne unterscheidendes Wort im Titel zählt die Art der Gruppe", () => {
+    const page = ["Krabbelgruppe, Mi 10 Uhr", "Stillcafé, Do 10 Uhr"];
+    const group = (weekday: "WE" | "TH") =>
+      gone("Krabbelgruppe", { schedule: { ...RULE, weekdays: [weekday], start: "10:00" } });
+    const said = (weekday: "WE" | "TH") =>
+      complaints(page, [], { 3: "fremd", 4: "ab-3" }, { gone: [group(weekday)] }).filter((c) => c.startsWith("K1"));
+    expect(said("WE")).toHaveLength(1);
+    expect(said("TH")).toEqual([]);
+  });
+});

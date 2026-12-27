@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { unstated, unstatedInTitle } from "./evidence.ts";
+import type { RawEvent } from "./raw.ts";
+
+const TODAY = "2026-12-26";
+const weekly = (over: object = {}): RawEvent["schedule"] => ({
+  kind: "weekly",
+  weekdays: ["TU"],
+  start: "09:30",
+  end: "11:00",
+  from: "2027-01-12",
+  skipHolidays: true,
+  ...over,
+});
+const dates = (...starts: string[]): RawEvent["schedule"] => ({
+  kind: "dates",
+  dates: starts.map((start) => ({ start })),
+});
+const check = (text: string, schedule: RawEvent["schedule"], price?: string) =>
+  unstated({ schedule, ...(price === undefined ? {} : { price }) }, text, TODAY);
+
+describe("unstated: Wochenregel", () => {
+  it("Wochentag und Beginn stehen da, in der Schreibweise der Seite", () => {
+    for (const text of ["Dienstag, 9.30 bis 11 Uhr", "DI\n9:30-11:00", "Di. 09:30 Uhr", "Mo–Fr 9:30"])
+      expect(check(text, weekly()), text).toEqual([]);
+  });
+
+  it("falscher Wochentag, falscher Beginn", () => {
+    expect(check("Mittwoch, 9.30 Uhr", weekly())).toEqual(["keinen Dienstag"]);
+    expect(check("Dienstag, 10 bis 11 Uhr", weekly())).toEqual(["keinen Beginn um 09:30"]);
+    expect(check("Di und Do 9:30", weekly({ weekdays: ["TU", "WE"] }))).toEqual(["keinen Mittwoch"]);
+  });
+
+  it("ohne Tag oder Uhrzeit bleibt es bei einem Hinweis", () => {
+    expect(check("PEKiP für Babys", weekly())).toEqual(["keinen Wochentag und kein Datum", "keine Uhrzeit"]);
+  });
+
+  it("ein Kurs mit Anzahl braucht seinen Beginn, einer mit Ende das eine oder das andere", () => {
+    const text = "8x dienstags ab 12.01., 9.30 Uhr";
+    expect(check(text, weekly({ count: 8 }))).toEqual([]);
+    expect(check("alle 3 Monate dienstags 9.30 Uhr", weekly({ count: 1 }))).toEqual(["nicht den 2027-01-12"]);
+    const until = weekly({ until: "2027-03-16" });
+    expect(check("dienstags 9.30 Uhr, 12.01.-16.03.2027", until)).toEqual([]);
+    expect(check("dienstags 9.30 Uhr, noch bis 16. März", until)).toEqual([]);
+    expect(check("dienstags 9.30 Uhr", until)).toEqual(["nicht den 2027-01-12"]);
+  });
+
+  it("ohne Anzahl und Ende sagt `from` nur, ab wann gezählt wird", () => {
+    expect(check("dienstags 9.30 Uhr", weekly({ from: "2026-12-29" }))).toEqual([]);
+  });
+
+  it("eine Regel ohne Ende, aber die Seite zählt nur vergangene Tage auf: Die Reihe ist nicht fortzusetzen", () => {
+    const list = "dienstags 9.30 Uhr\n6. Oktober 2026\n3. November 2026\n1. Dezember 2026";
+    expect(check(list, weekly())).toEqual(["nur vergangene Tage, zuletzt den 2026-12-01"]);
+    expect(check(`${list}\n12. Januar 2027`, weekly())).toEqual([]);
+    expect(check(list, weekly({ until: "2026-12-01" }))).toEqual([]);
+    // Ein Stand oder ein Gründungstag ist keine Terminliste, und ohne Jahr bleibt offen, welcher Tag gemeint ist
+    expect(check("dienstags 9.30 Uhr, seit 1.10.2019, Stand 3.11.2026", weekly())).toEqual([]);
+    expect(check("dienstags 9.30 Uhr: 6.10., 3.11., 1.12.", weekly())).toEqual([]);
+  });
+
+  it("Monatsregel: der Wochentag", () => {
+    const monthly = { kind: "monthly" as const, nth: 1 as const, weekday: "WE" as const, start: "09:30" };
+    const rule: RawEvent["schedule"] = { ...monthly, from: "2027-01-06", skipHolidays: true };
+    expect(check("jeden ersten Mittwoch, 9.30 Uhr", rule)).toEqual([]);
+    expect(check("jeden ersten Montag, 9.30 Uhr", rule)).toEqual(["keinen Mittwoch"]);
+  });
+});
+
+describe("unstated: einzelne Termine", () => {
+  it("jeder Tag nach heute und jeder Beginn", () => {
+    const text = "Termine: 12.1., 19.1. jeweils 9.30 Uhr";
+    expect(check(text, dates("2026-12-01T10:00", `${TODAY}T10:00`, "2027-01-12T09:30", "2027-01-19T09:30"))).toEqual(
+      [],
+    );
+    expect(check(text, dates("2027-01-12T09:30", "2027-01-26T10:00"))).toEqual([
+      "nicht den 2027-01-26",
+      "keinen Beginn um 10:00",
+    ]);
+  });
+
+  it("Zeiten in UTC zählen als Berliner Zeit, im Winter wie im Sommer", () => {
+    const text = '"startDateTime": "2027-01-12T15:20:49.033Z", "next": "2027-05-02T11:30:00.000Z"';
+    expect(check(text, dates("2027-01-12T16:20", "2027-05-02T13:30"))).toEqual([]);
+    expect(check(text, dates("2027-01-12T15:20"))).toEqual(["keinen Beginn um 15:20"]);
+  });
+});
+
+describe("unstated: Preis", () => {
+  const text = "dienstags 9.30 Uhr, Gebühr 95,00 Euro";
+  it("jeder Betrag steht da, gleich wie er geschrieben ist", () => {
+    expect(check(text, weekly(), "95 €")).toEqual([]);
+    expect(check(text, weekly(), "95,- (10 Termine)")).toEqual([]);
+    expect(check(text, weekly(), "102 €")).toEqual(["keinen Preis von 102 €"]);
+  });
+
+  it("ohne Betrag gibt es nichts zu prüfen", () => {
+    expect(check(text, weekly(), "auf Anfrage")).toEqual([]);
+    expect(check(text, weekly())).toEqual([]);
+  });
+});
+
+describe("unstatedInTitle: Tage und Uhrzeiten im Titel stehen auch in den Zeilen", () => {
+  const check = (title: string, text: string) => unstatedInTitle(title, text, TODAY);
+  const text = "Yoga mit Baby\nFreitags\n09:15 Uhr - 10:15 Uhr (5 Einheiten)";
+
+  it("hat die Seite einen Kurs durch den nächsten ersetzt, fallen die alten Angaben auf", () => {
+    expect(check("Yoga mit Baby (freitags, 20.11.–18.12.2026)", text)).toEqual(["20.11.", "2026-12-18"]);
+    expect(check("Yoga mit Baby, Fr 10:30", text)).toEqual(["10:30"]);
+    expect(check("Yoga mit Baby (donnerstags 9 Uhr)", text)).toEqual(["Donnerstag", "09:00"]);
+    expect(check("Yoga mit Baby, freitags 9:15–10:15 Uhr", text)).toEqual([]);
+  });
+
+  it("gleich ist, wie die Seite sie schreibt", () => {
+    expect(check("Babys, Sa 9:30 (ab 23.01.2027)", '"name": "NDE-23.01.-9.30", "start": "2027-01-23T00:00"')).toEqual(
+      [],
+    );
+    expect(check("PEKiP Di, 12.01.–16.03.2027", "Dienstag, 12. Januar - 16.März 2027")).toEqual([]);
+    expect(check("Familiengottesdienst (13.12.)", "Sonntag,\n13.\nDezember 2026")).toEqual([]);
+    expect(check("PEKiP ab 15.01.", "Freitag 08.01. – 05.02.27")).toEqual([]);
+    // Nur wo beide ein Jahr nennen, muss es dasselbe sein
+    expect(check("PEKiP ab 15.01.2027", "Freitag 15.01.")).toEqual([]);
+    expect(check("PEKiP ab 15.01.2026", "Freitag 15.01.2027")).toEqual(["2026-01-15"]);
+  });
+
+  it("Alter und Anzahl sind keine Uhrzeiten, und ohne Angabe gibt es nichts zu prüfen", () => {
+    for (const title of ["Turnen (2–3 Jahre)", "Babys ca. 6–12 Monate, 10 Termine", "Offener Treff"])
+      expect(check(title, "mittwochs"), title).toEqual([]);
+  });
+});

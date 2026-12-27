@@ -18,6 +18,7 @@ import { addKlaerfall } from "../lib/klaerfall.ts";
 import { RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
+import { okOutcome } from "../lib/test-events.ts";
 import {
   createDiscoverModel,
   type DiscoverDeps,
@@ -137,7 +138,6 @@ const fakeFetchInputs = async (plan: FetchPlan, catalog: readonly Provider[]): P
       pages,
       candidates: [],
       text: "## Seite 1\nKrabbelgruppe mittwochs für Babys",
-      allowedUrls: pages.map((pg) => pg.url),
       ...unitInputs(owner, outcomes, []),
     };
   }
@@ -147,10 +147,8 @@ const fakeFetchInputs = async (plan: FetchPlan, catalog: readonly Provider[]): P
 /** Fake-Extraktor: ein regelmäßiger Treff am ersten Ort des Eintrags, ohne Events für `leer` */
 function fakeExtractor(empty: readonly string[] = []): Extractor {
   return async (input) => ({
-    outcome: {
-      kind: "ok",
-      model: "haiku",
-      events: empty.includes(input.provider.id)
+    outcome: okOutcome(
+      empty.includes(input.provider.id)
         ? []
         : [
             RawEvent.parse({
@@ -176,7 +174,7 @@ function fakeExtractor(empty: readonly string[] = []): Extractor {
               },
             }),
           ],
-    },
+    ),
     calls: [call("extract", input.provider.id)],
   });
 }
@@ -1015,7 +1013,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
   function unitExtractor(yields: (url: string) => boolean | Promise<boolean>, seen: string[] = []): Extractor {
     let n = 0;
     return async (input) => {
-      const url = input.unit?.replace(/^seite:/, "") ?? KURSE;
+      const url = input.pageUrls[0] ?? KURSE;
       seen.push(url);
       const i = n++;
       const events = (await yields(url))
@@ -1044,7 +1042,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
             }),
           ]
         : [];
-      return { outcome: { kind: "ok", model: "haiku", events }, calls: [call("extract", input.provider.id)] };
+      return { outcome: okOutcome(events), calls: [call("extract", input.provider.id)] };
     };
   }
   /** Website mit Seiten je URL, sonst HOME; `log` hält die Abrufe */

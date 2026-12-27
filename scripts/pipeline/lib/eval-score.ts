@@ -11,12 +11,15 @@ import { categoriesOf, fallbackCategory } from "../../../src/domain/topics.ts";
 import { buildOffers, HORIZON_MONTHS } from "./build-offers.ts";
 import { Candidate, type Source } from "./candidate.ts";
 import type { CallRecord } from "./extract.ts";
-import type { RawEvent } from "./raw.ts";
+import { type RawEvent, UnitState } from "./raw.ts";
 import { listedOffers } from "./running-courses.ts";
 import { similarTitle } from "./similar.ts";
 import { asRead } from "./wording.ts";
 
-/** Art eines Falls (E9): Abrufart, Sammelkalender-Kandidaten, große Eingabe, keine Termine. */
+/**
+ * Art eines Falls (E9): Abrufart, Sammelkalender-Kandidaten, große Eingabe, keine Termine. `folgelesung` (Plan 0071):
+ * Die Seite wurde schon einmal gelesen, das Modell sieht, was sich geändert hat.
+ */
 export const CASE_KINDS = [
   "html",
   "browser",
@@ -26,6 +29,7 @@ export const CASE_KINDS = [
   "kandidaten",
   "gross",
   "keine-termine",
+  "folgelesung",
 ] as const;
 /**
  * Fallen (E9): Die richtige Antwort lässt diese Angebote weg. `fremder-ort` (Plan 0049, Nachtrag 2, C): Angebote an
@@ -53,9 +57,10 @@ export const EvalInput = z.strictObject({
   today: IsoDate,
   text: z.string(),
   candidates: z.array(Candidate),
-  allowedUrls: z.array(z.string()),
   /** URLs der Seiten in Abrufreihenfolge: nur ihre Kopfzeilen sind Schnittstellen beim Aufteilen (`lib/split.ts`) */
   pageUrls: z.array(z.string()),
+  /** Zustand der Einheiten nach der Nacht davor, wie in `data/raw`: Damit wird der Fall eine Folgelesung (Plan 0071) */
+  before: z.record(z.string(), UnitState).optional(),
 });
 export type EvalInput = z.infer<typeof EvalInput>;
 

@@ -52,6 +52,54 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(step?.run).toContain('[[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]]');
   });
 
+  it("neu_lesen wird geprüft und weitergegeben (Plan 0071, E10)", () => {
+    expect(workflow.on.workflow_dispatch.inputs["neu_lesen"]?.default).toBe("");
+    expect(step?.env).toMatchObject({ NEU_LESEN: "${{ inputs.neu_lesen }}" });
+    expect(step?.run).toContain('[[ "$NEU_LESEN" =~ ^[a-z0-9,-]*$ ]]');
+    expect(step?.run).toContain('args+=(--neu-lesen "$NEU_LESEN")');
+  });
+
+  it("stand: Daten eines früheren Laufs als Ausgangspunkt, nur im Trockenlauf und vor dem Nachtlauf (Plan 0071, E13)", () => {
+    expect(workflow.on.workflow_dispatch.inputs["stand"]?.default).toBe("");
+    const modus = workflow.jobs["modus"]?.steps ?? [];
+    expect(modus.find((s) => s.id === "m")?.env).toMatchObject({ STAND: "${{ inputs.stand }}" });
+    // Leserecht auf fremde Läufe hat nur der Job `modus`; der Job mit dem Modell nimmt das Artefakt dieses Laufs
+    const [fetched, kept] = ["actions/download-artifact", "actions/upload-artifact"].map((use) =>
+      modus.find((s) => s.uses?.startsWith(use)),
+    );
+    expect(fetched).toMatchObject({
+      if: "inputs.stand != ''",
+      with: { name: "daten-${{ inputs.stand }}", "run-id": "${{ inputs.stand }}", path: "stand/" },
+    });
+    expect(kept).toMatchObject({
+      if: "inputs.stand != ''",
+      with: { name: "stand", path: "stand/", "if-no-files-found": "error" },
+    });
+    const steps = nachtlauf?.steps ?? [];
+    const load = steps.findIndex((s) => s.uses?.startsWith("actions/download-artifact"));
+    expect(steps[load]).toMatchObject({ if: "inputs.stand != ''", with: { name: "stand", path: "data/" } });
+    expect(load).toBeLessThan(steps.findIndex((s) => s.name === "Nachtlauf"));
+    expect(nachtlauf?.permissions).toBeUndefined();
+  });
+
+  /** Führt den Schritt „Modus“ aus, wie Actions es täte */
+  const modusOf = (env: Record<string, string>) => {
+    const script = workflow.jobs["modus"]?.steps.find((s) => s.id === "m")?.run ?? "";
+    const r = spawnSync("bash", ["-e", "-c", script], {
+      encoding: "utf8",
+      env: { PATH: process.env["PATH"] ?? "", GITHUB_OUTPUT: "/dev/null", GITHUB_STEP_SUMMARY: "/dev/null", ...env },
+    });
+    return { ok: r.status === 0, text: r.stdout };
+  };
+
+  it("stand gibt es nur bei trocken, und nur als Nummer eines Laufs", () => {
+    const base = { EVENT: "workflow_dispatch", REF: "refs/heads/main", VAR_MODUS: "" };
+    expect(modusOf({ ...base, INPUT_MODUS: "trocken", STAND: "52029825408" }).ok).toBe(true);
+    expect(modusOf({ ...base, INPUT_MODUS: "live", STAND: "" }).ok).toBe(true);
+    expect(modusOf({ ...base, INPUT_MODUS: "live", STAND: "52029825408" }).text).toContain("nur im Trockenlauf");
+    expect(modusOf({ ...base, INPUT_MODUS: "trocken", STAND: "../x" }).text).toContain("Nummer eines Laufs");
+  });
+
   it("abruf als Auswahl, beim Zeitplan neu (N1), an nightly und fetch weitergegeben (Plan 0048, E8)", () => {
     expect(workflow.on.workflow_dispatch.inputs["abruf"]).toMatchObject({
       options: ["neu", "alt", "beide"],

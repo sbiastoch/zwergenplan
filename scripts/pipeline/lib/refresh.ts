@@ -1,73 +1,49 @@
 /**
- * Zustand je Einheit und Schutz des Bestands (Plan 0032, E5; Plan 0048, E5), rein. Entscheidet nur:
- * 1. `planRefresh`: Braucht die Einheit einen Modellaufruf, oder steht der neue Zustand schon fest?
- * 2. `applyOutcome`: neuer Zustand aus altem Zustand und Ergebnis der Extraktion.
+ * Zustand je Einheit und Schutz des Bestands (Plan 0032, E5; Plan 0048, E5; Plan 0071, E9), rein. Entscheidet nur:
+ * 1. `planRefresh`: Steht der neue Zustand schon fest, oder braucht es das Modell, und wofür?
+ * 2. `applyOutcome`: neuer Zustand aus altem Zustand und Ergebnis der Lesung.
  * 3. `summarize` und `migrate`: Ergebnis je Anbieter und Umstellung vom alten Format (E7).
- * Abrufen, Extrahieren und Schreiben liegen in `io/refresh.ts`.
+ * Abrufen, Lesen und Schreiben liegen in `io/refresh.ts`.
  *
- * Grundsatz: `inputHash` (mit `dated`) ist immer der Schlüssel der Eingabe, aus der `events` stammen. Ein Fehler speichert den
- * neuen Schlüssel also nie; die nächste Nacht versucht es erneut, statt den Fehler zu cachen.
+ * Grundsatz: `read` beschreibt immer die Seite, aus der `events` stammen. Ein Fehler lässt beide stehen; die nächste Nacht
+ * versucht es erneut, statt den Fehler zu cachen.
  */
 import { createHash } from "node:crypto";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
 import type { Candidate, Source } from "./candidate.ts";
+import { linksOf } from "./compose.ts";
+import { type DetailPages, detailKeys, detailNews, withoutGone } from "./details.ts";
 import type { CallRecord, ExtractKeyParts, ExtractOutcome } from "./extract.ts";
-import { catalogExcerpt, datedFrom, type ExtractKey, extractKey, sameKey } from "./normalize.ts";
-import { expansionWindow, type FailureClass, type ProviderRawV2, type RawEvent, type UnitState } from "./raw.ts";
-import { type ExpandWindow, expandSchedule } from "./schedule.ts";
-import { similarTitle } from "./similar.ts";
+import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
+import { formatRanges, packKeys, parseRanges, toRanges, unpackKeys } from "./lines.ts";
+import { catalogExcerpt } from "./message.ts";
+import { partsHashOf } from "./normalize.ts";
+import {
+  type Comparison,
+  carryReasons,
+  compare,
+  dayHeadings,
+  isOpen,
+  type Line,
+  linesOf,
+  type OfferState,
+  pastDateKeys,
+} from "./passages.ts";
+import type { FailureClass, ProviderRawV2, RawEvent, Read, UnitState } from "./raw.ts";
+import { hasFuture, type Known, reasonsFrom, reasonsTo } from "./reading.ts";
+import type { ExpandWindow } from "./schedule.ts";
+import { sourceFields } from "./source-fields.ts";
+import type { InputLayout } from "./split.ts";
 import { KANDIDATEN } from "./units.ts";
-
-/** Ergebnis des Abrufs einer Einheit (`io/fetch-inputs.ts`, Plan 0048, E2). */
-export interface FetchedUnit {
-  /** Kennung (`lib/units.ts`) */
-  id: string;
-  /** `leer`: weder Seiten noch Kandidaten (etwa `kandidaten` ohne Treffer); `fehler`: eigene Seite oder Adapter */
-  status: "ok" | "leer" | "fehler";
-  reason?: string;
-  /** nur bei `fehler` aus dem Abruf der eigenen Seite (E8) */
-  klasse?: FailureClass;
-  /** abgerufene Seiten wie abgerufen (eigene Seite, dann Beilagen); normalisiert wird im Schlüssel */
-  pages: ReadonlyArray<{ url: string; text: string }>;
-  candidates: readonly Candidate[];
-  /** Eingabetext fürs Modell */
-  text: string;
-  /** erlaubte `sourceUrl` (E4): Seiten, Redirect-Ziele, Kandidaten */
-  allowedUrls: readonly string[];
-  /** verlinkte Detailseiten der eigenen Seite (Plan 0070, E1); kein Teil des Schlüssels */
-  details?: readonly string[];
-}
-
-/** Ergebnis des Abrufs eines Anbieters: Einheiten, Beilagen und was auf Anbieterebene bleibt (E2). */
-export interface FetchedProvider {
-  /** Gesamtstatus des Abrufs wie früher (Bericht `hashes.json`, Ertragsbeweis des Entdeckens) */
-  status: "ok" | "leer" | "fehler";
-  reason?: string;
-  /** Eingabetext aller Seiten und Kandidaten (Ertragsbeweis: Babybezug im Text; Probe `pipeline extract`) */
-  text: string;
-  /** Gesamtsicht für Probe und `eval freeze`: alle abgerufenen Seiten, Kandidaten und erlaubten URLs */
-  pages: ReadonlyArray<{ url: string; text: string }>;
-  candidates: readonly Candidate[];
-  allowedUrls: readonly string[];
-  /** `seiten`: eigene Programmseiten (Kandidaten ergänzen); `kandidaten`: nur Kandidaten (`coveredBy`, `skipCrawl`) */
-  via: "seiten" | "kandidaten";
-  /** Adapter des Sammelkalenders aus `coveredBy` */
-  ownAdapter?: Source;
-  /** Sammelkalender dieses Laufs mit Ausfall oder Teilausfall (Warnungen), mit Grund */
-  adapterIssues: Partial<Record<Source, string>>;
-  units: readonly FetchedUnit[];
-  /** Abruf der Beilagen (`use: verfuegbarkeit`) je Kennung */
-  beilagen: Readonly<Record<string, { ok: true } | { ok: false; reason: string; klasse: FailureClass }>>;
-}
 
 export interface RefreshContext {
   provider: Anbieter;
-  /** Katalogauszug der Einheit (`unitExcerpt`): geht in den Schlüssel */
+  /** Katalogauszug der Einheit (`unitExcerpt`): Ändert er sich, liest der Lauf die Seite neu */
   excerpt: Anbieter;
   unit: FetchedUnit;
-  /** Detailseiten, die heute gestört sind (Plan 0070, E2); bekannt erst, wenn die Einheit gelesen werden soll */
-  missing?: readonly string[];
+  /** ihre Detailseiten von heute; fehlt, wenn der Katalog keine nennt */
+  details?: DetailPages;
   fetched: Pick<FetchedProvider, "via" | "ownAdapter" | "adapterIssues">;
   /** Zustand der Einheit aus der Vornacht, fehlt bei einer neuen Einheit */
   prev: UnitState | undefined;
@@ -82,17 +58,19 @@ export interface RefreshContext {
    */
   prevSources?: readonly Source[];
   keyParts: ExtractKeyParts;
-  /** YYYY-MM-DD, Europe/Berlin: Stichtag für die datierten Bestandteile des Schlüssels */
+  /** YYYY-MM-DD, Europe/Berlin */
   today: string;
   /** Abrufzeit mit Offset */
   now: string;
   /** freie Tage für `hasFuture` */
   freeDays: ExpandWindow["freeDays"];
+  /** Die ganze Seite neu lesen, auch wenn sich nichts geändert hat (`--neu-lesen`, Plan 0071, E10) */
+  reread?: boolean;
   /** ID-Gate (Plan 0049, Nachtrag 2, B5): ein gehaltenes Ergebnis übernehmen, `data/id-hinnehmen.yaml` */
   acceptHeld?: boolean;
   /**
-   * Abrufart des Laufs (`--abruf`, `io/http.ts`): Teil der Fassung, nicht des Schlüssels (Arch-Review 2, M2). Ohne
-   * Angabe gilt die des Nachtlaufs (`FASSUNG_STANDARD`).
+   * Abrufart des Laufs (`--abruf`, `io/http.ts`): Teil der Fassung (Arch-Review 2, M2). Ohne Angabe gilt die des
+   * Nachtlaufs (`partsHashOf`).
    */
   abruf?: "alt" | "neu";
 }
@@ -101,10 +79,12 @@ export interface RefreshContext {
 export type RefreshResult =
   | "unveraendert"
   | "pending-uebernommen"
-  /** ID-Gate (Plan 0049, Nachtrag 2): alter Stand bleibt, Ergebnis der neuen Fassung liegt in `held` */
+  /** ID-Gate (Plan 0049, Nachtrag 2): alter Stand bleibt, das neue Ergebnis liegt in `held` */
   | "gehalten"
   /** ID-Gate: gehaltenes Ergebnis erneut vorgelegt (Grenze in der Vornacht) oder vom Menschen hingenommen */
   | "gehalten-uebernommen"
+  /** Angebote stehen nicht mehr da, und es kam nichts Neues dazu: Das entscheidet Code (Plan 0071, E9) */
+  | "entfallen"
   | "ausgefallen"
   | "entfernt"
   | "extrahiert"
@@ -114,11 +94,20 @@ export type RefreshResult =
 
 export type RefreshPlan =
   | { kind: "keep"; next: UnitState; result: RefreshResult }
-  | { kind: "extract"; key: ExtractKey };
+  | { kind: "extract"; page: Page; known: Known };
 
 export type RefreshApplied =
   | { kind: "write"; next: UnitState; result: RefreshResult }
   | { kind: "abort"; abort: "auth" | "limit" };
+
+/** Die Seite von heute: womit der Lauf vergleicht und was er speichert */
+interface Page {
+  lines: readonly Line[];
+  layout: InputLayout;
+  /** Prüfsumme des Katalogauszugs */
+  excerpt: string;
+  details?: DetailPages;
+}
 
 /** `model` eines Zustands aus leerer Eingabe: kein Aufruf, also kein Modell. */
 export const NO_INPUT_MODEL = "ohne-eingabe";
@@ -133,27 +122,20 @@ const REMOVED_AFTER_DAYS = 14;
 
 const statusOf = (events: readonly RawEvent[]): "ok" | "keine-termine" => (events.length > 0 ? "ok" : "keine-termine");
 
-/**
- * Schlüssel der Eingabe dieses Laufs (E4) mit dem Auszug der Einheit (Plan 0048, E3). Fehlen Detailseiten nur heute,
- * gehören sie dazu, auch zur Fassung (Plan 0070, E2): Fehlen morgen dieselben, gilt das Ergebnis ohne neuen Aufruf
- * weiter. Kommt eine wieder, liest der Lauf neu, und das ID-Gate prüft.
- */
-function keyOf(ctx: RefreshContext): ExtractKey {
-  const key = extractKey(
-    { pages: ctx.unit.pages, candidates: ctx.unit.candidates },
-    { ...ctx.keyParts, catalog: catalogExcerpt(ctx.excerpt) },
-    { today: ctx.today, ...(ctx.abruf ? { fassung: { abruf: ctx.abruf } } : {}) },
-  );
-  if (!ctx.missing?.length) return key;
-  const without = `-ohne-${createHash("sha256").update(ctx.missing.join("\n")).digest("hex").slice(0, 8)}`;
-  return { ...key, hash: key.hash + without, parts: key.parts + without };
-}
+const digest = (text: string, length: number) => createHash("sha256").update(text).digest("hex").slice(0, length);
 
-/** Schlüssel zum Speichern: `dated` nur ab heute und nur, wenn es datierte Bestandteile gibt. */
-function stored(key: { inputHash: string; dated?: Record<string, string> | undefined }, today: string) {
-  const dated = datedFrom(key.dated ?? {}, today);
-  return { inputHash: key.inputHash, ...(Object.keys(dated).length > 0 ? { dated } : {}) };
-}
+/** Prüfsumme des Katalogauszugs (`read.excerpt`) */
+export const excerptHash = (excerpt: Anbieter): string => digest(catalogExcerpt(excerpt), 16);
+
+const pageOf = ({ unit, excerpt, details }: RefreshContext): Page => ({
+  lines: linesOf(unit.text),
+  layout: { pageUrls: unit.pages.map((p) => p.url), candidates: unit.candidates.length },
+  excerpt: excerptHash(excerpt),
+  ...(details ? { details } : {}),
+});
+
+/** Fassung, mit der dieser Lauf liest. Eine neue liest nichts von selbst neu, aber das ID-Gate prüft ihre Ergebnisse */
+const partsOf = ({ keyParts, abruf }: RefreshContext) => partsHashOf(keyParts, abruf);
 
 /** Sammelkalender, die zur Eingabe beigetragen haben; gespeichert nur bei `kandidaten`. */
 const sourcesOf = (candidates: readonly Candidate[]): Source[] => [...new Set(candidates.map((c) => c.source))].sort();
@@ -178,66 +160,6 @@ export function offerUnits(offers: readonly Offer[], providerId: string): number
 }
 
 /**
- * Hat eines der Events einen Termin ab `today` (E5, `emptySince`)? Anders als `eventUnits` über `expandSchedule`: Eine
- * Regel mit abgelaufenem `until` oder erschöpftem `count` zählt nicht.
- */
-export function hasFuture(events: readonly RawEvent[], today: string, freeDays: ExpandWindow["freeDays"]): boolean {
-  const to = addDays(today, 400);
-  return events.some((e) =>
-    expandSchedule(e.schedule, { to: expansionWindow(e, to), freeDays, from: today }).some(
-      (o) => (o.end ?? o.start).slice(0, 10) >= today,
-    ),
-  );
-}
-
-/**
- * Lücke gegen den Vorzustand (Plan 0048, E13): Events aus `reference` mit künftigem Beginn, die keine Fassung in `fresh`
- * deckt. Gedeckt heißt gleicher Ort, ähnlicher Titel und ein gemeinsamer künftiger Beginn. Zugeordnet wird je Beginn:
- * Jeder Zeitpunkt eines neuen Events deckt höchstens ein altes. So brauchen zwei parallele Kurse zur selben Zeit zwei
- * neue Fassungen, eine Regel, die mehrere alte Einzeltermine bündelt, deckt aber alle.
- */
-export function missingFromPrevious(
-  fresh: readonly RawEvent[],
-  reference: readonly RawEvent[],
-  w: { today: string; freeDays: ExpandWindow["freeDays"] },
-): RawEvent[] {
-  const to = addDays(w.today, 400);
-  const starts = (e: RawEvent) =>
-    expandSchedule(e.schedule, { to: expansionWindow(e, to), freeDays: w.freeDays, from: w.today })
-      .filter((o) => (o.end ?? o.start).slice(0, 10) >= w.today)
-      .map((o) => Date.parse(o.start));
-  const open = fresh.map((e) => ({ e, slots: new Set(starts(e)) }));
-  return reference.filter((old) => {
-    const own = starts(old);
-    if (own.length === 0) return false;
-    for (const f of open) {
-      if (f.e.venueId !== old.venueId || !similarTitle(f.e.title, old.title)) continue;
-      const hit = own.filter((s) => f.slots.has(s));
-      if (hit.length === 0) continue;
-      for (const s of hit) f.slots.delete(s);
-      return false;
-    }
-    return true;
-  });
-}
-
-/**
- * Welche von zwei Antworten gilt nach einem zweiten Versuch wegen einer Lücke (E13, Review 2, M3)? Jede wird gegen den
- * Vorzustand plus die neuen Events der anderen Antwort gezählt (neu = von der Vornacht nicht gedeckt): So verliert eine
- * Antwort, die einen alten Kurs wiederfindet, dafür aber einen neu gefundenen weglässt. Bei Gleichstand die erste.
- */
-export function pickGapAnswer(
-  first: readonly RawEvent[],
-  second: readonly RawEvent[],
-  prev: readonly RawEvent[],
-  w: { today: string; freeDays: ExpandWindow["freeDays"] },
-): "first" | "second" {
-  const score = (own: readonly RawEvent[], other: readonly RawEvent[]) =>
-    missingFromPrevious(own, [...prev, ...missingFromPrevious(prev, other, w)], w).length;
-  return score(second, first) < score(first, second) ? "second" : "first";
-}
-
-/**
  * Ausfall eines Sammelkalenders, der zur Einheit `kandidaten` beiträgt (E5: „Adapter ausgefallen, auch teilweise“).
  * Relevant sind der eigene Adapter (`coveredBy`), die Quellen der Vornacht (`sources`) und die dieses Laufs. Ohne
  * fehlende Kandidaten bemerkte das sonst niemand: Ihre Angebote fielen weg und bekämen bei der Rückkehr neue IDs
@@ -256,19 +178,6 @@ function adapterFailure(ctx: RefreshContext): string | undefined {
     .sort(([a], [b]) => a.localeCompare(b))
     .find(([s]) => any || relevant.has(s));
   return hit ? `${hit[0]}: ${hit[1]}` : undefined;
-}
-
-/**
- * `via` setzt der Code (E4): die Quelle des Kandidaten, dessen `detailUrl` die `sourceUrl` des Events ist; sonst
- * keine. Nur `sourceUrl` (Herkunft), nicht `url`: Ein Sammelkalender verlinkt oft die Seite des Anbieters.
- */
-export function assignVia(events: readonly RawEvent[], candidates: readonly Candidate[]): RawEvent[] {
-  const byUrl = new Map<string, Source>();
-  for (const c of candidates) if (!byUrl.has(c.detailUrl)) byUrl.set(c.detailUrl, c.source);
-  return events.map(({ via: _model, keepIds: _keep, ...e }) => {
-    const via = byUrl.get(e.sourceUrl);
-    return via ? { ...e, via } : e;
-  });
 }
 
 /**
@@ -298,8 +207,8 @@ function failed(ctx: RefreshContext, reason: string, klasse?: FailureClass): Uni
 }
 
 /**
- * Entfernte Seite (E5): eigene Seite seit mindestens 14 Kalendertagen `dauerhaft`. Events und Schlüssel fallen weg;
- * kehrt die Seite zurück, wird sie neu extrahiert, auch mit unverändertem Inhalt.
+ * Entfernte Seite (E5): eigene Seite seit mindestens 14 Kalendertagen `dauerhaft`. Events und Lesung fallen weg; kehrt
+ * die Seite zurück, wird sie neu gelesen, auch mit unverändertem Inhalt.
  */
 function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
   if (next.klasse !== "dauerhaft" || next.klasseSince === undefined) return undefined;
@@ -314,6 +223,7 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
     partsHash: _ph,
     held: _hd,
     detailsFailing: _df,
+    read: _r,
     ...rest
   } = next;
   return {
@@ -324,35 +234,76 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
   };
 }
 
-type Reading = Pick<NonNullable<UnitState["pending"]>, "model" | "events">;
-/** Was eine Einheit geliefert hat: Events und ihr Modell */
-const readingOf = ({ model, events }: Reading): Reading => ({ events, model });
+/**
+ * Der Zustand mit dem Befund von heute zu den Detailseiten; seit wann, bleibt stehen (Plan 0070, E2). Bleibt trotz
+ * `detail` ein Kurs ohne Ende, meldet es der Wächter: Vielleicht heißen die Adressen inzwischen anders.
+ */
+function withFailing(
+  { prev, now, details }: RefreshContext,
+  { detailsFailing: _old, ...state }: UnitState,
+  events: readonly RawEvent[] = state.events,
+): UnitState {
+  const open = events.flatMap((e) => (e.openEnd ? [`Kurs ohne Ende trotz Detailseiten: „${e.title}“`] : []));
+  const [first, ...more] = details ? [...details.problems, ...open] : [];
+  if (!first) return state;
+  const reason = more.length > 0 ? `${first} – und ${more.length} weitere` : first;
+  return { ...state, detailsFailing: { reason, since: prev?.detailsFailing?.since ?? now } };
+}
 
-type Details = Pick<Extract<ExtractOutcome, { kind: "ok" }>, "detailsFailing">;
+/** Ergebnis einer Lesung, wie es im Zustand, in `pending` und in `held` steht */
+type Result = NonNullable<UnitState["pending"]>;
 
-/** Befund zu den Detailseiten dieser Lesung; seit wann, bleibt stehen (Plan 0070, E2) */
-const failingOf = ({ prev, now }: RefreshContext, reason: string | undefined): UnitState["detailsFailing"] =>
-  reason === undefined ? undefined : { reason, since: prev?.detailsFailing?.since ?? now };
-/** Er löst den alten auch dann ab, wenn die Lesung zurückgehalten ist: Fehlende Detailseiten sind oft der Grund */
-const withFailing = ({ detailsFailing: _old, ...state }: UnitState, failing: UnitState["detailsFailing"]): UnitState =>
-  failing ? { ...state, detailsFailing: failing } : state;
+/** Worauf eine Folgelesung aufbaut; fehlt bei einer ganzen Lesung */
+interface Base {
+  read: Read;
+  /** Angebote, die unverändert dastehen */
+  stood: readonly RawEvent[];
+}
 
-/** Übernahme neuer Events: Status aus den Events, Fehlerserie, Klasse und pending enden. */
-function adopted(ctx: RefreshContext, key: ExtractKey, reading: Reading & Details): UnitState {
+function resultOf(
+  { now }: RefreshContext,
+  page: Page,
+  r: Pick<Result, "events" | "model"> & Pick<Read, "at" | "other" | "doubts">,
+  base?: Base,
+): Result {
+  const { excerpt } = page;
+  const lines = packKeys(page.lines.map((l) => l.key));
+  const days = formatRanges(dayHeadings(page.lines));
+  const seen = base && { keys: base.read.details ?? {}, stood: base.stood };
+  const details = page.details && detailKeys(page.details, r.events, seen);
+  const doubts = (base?.read.doubts ?? 0) + (r.doubts ?? 0);
+  return {
+    events: r.events,
+    model: r.model,
+    inputHash: digest(JSON.stringify([excerpt, details, lines]), 64),
+    read: {
+      whole: base?.read.whole ?? now,
+      excerpt,
+      ...(details && Object.keys(details).length > 0 ? { details } : {}),
+      lines,
+      ...(days ? { days } : {}),
+      at: r.at,
+      ...(r.other && Object.keys(r.other).length > 0 ? { other: r.other } : {}),
+      ...(doubts > 0 ? { doubts } : {}),
+    },
+  };
+}
+
+/** Übernahme eines Ergebnisses: Status aus den Events, Fehlerserie, Klasse und pending enden. */
+function adopted(ctx: RefreshContext, result: Result): UnitState {
   const { prev, now } = ctx;
-  const { events } = reading;
+  const { events } = result;
   const same = prev?.changedAt !== undefined && JSON.stringify(prev.events) === JSON.stringify(events);
   const next: UnitState = {
-    ...readingOf(reading),
-    ...stored({ inputHash: key.hash, dated: key.dated }, ctx.today),
+    ...result,
     status: statusOf(events),
     checkedAt: now,
     changedAt: same && prev?.changedAt ? prev.changedAt : now,
     ...(prev?.emptySince ? { emptySince: prev.emptySince } : {}),
     ...withSources(ctx),
-    partsHash: key.parts,
+    partsHash: partsOf(ctx),
   };
-  return withFailing(next, failingOf(ctx, reading.detailsFailing));
+  return withFailing(ctx, next);
 }
 
 /**
@@ -370,14 +321,87 @@ function keep(ctx: RefreshContext, next: UnitState, result: RefreshResult): Refr
   return { kind: "keep", next: withEmptySince(ctx, next), result };
 }
 
+type Stand = Pick<UnitState, "events" | "read">;
+
 /**
- * Detailseiten holt erst der Extraktor. Was zu einem alten Ergebnis gehört, fehlt also heute, und der Richter des
- * ID-Gates sähe nur die Liste: Solche Einheiten lesen neu, statt `pending` oder `held` vorzulegen (Plan 0070, E2)
+ * Die Seite von heute gegen eine frühere Lesung; `undefined`, wenn der Lauf die ganze Seite lesen muss: Der Stand ist von
+ * vor Plan 0071, der Katalogauszug ist ein anderer, oder auf einer Detailseite steht etwas Neues, und niemand weiß, zu
+ * welcher Stelle der Liste es gehört.
  */
-const hasDetails = (unit: FetchedUnit) => (unit.details?.length ?? 0) > 0;
+function comparisonWith({ events, read }: Stand, page: Page, ctx: RefreshContext): Comparison | undefined {
+  if (!read || read.excerpt !== page.excerpt) return undefined;
+  const news = page.details && detailNews(read.details ?? {}, page.details, events);
+  const isOver = (i: number) => !hasFuture(events.slice(i, i + 1), ctx.today, ctx.freeDays);
+  // Bei einem abgelaufenen Kurs steht dort vielleicht der nächste
+  if (news && (news.unowned || [...news.recheck].some(isOver))) return undefined;
+  const at = read.at.map((ranges) => parseRanges(ranges) ?? []);
+  const days = parseRanges(read.days ?? "") ?? [];
+  const past = pastDateKeys(events, ctx.today);
+  const comparison = compare({ old: unpackKeys(read.lines), days, at }, page.lines, past, news?.recheck);
+  return news?.added && !isOpen(comparison) ? undefined : comparison;
+}
+
+/** Was noch so dasteht, wörtlich; nur die Links einer Kalenderreihe rücken mit ihren Terminen weiter */
+function standing(events: readonly RawEvent[], { states }: Comparison, page: Page) {
+  const source = sourceFields(page);
+  return events.flatMap(({ via: _old, ...event }, i) => {
+    const state = states[i];
+    if (state?.kind !== "unveraendert") return [];
+    return [{ event: { ...event, ...linksOf(event.url, state.lines, source) }, lines: state.lines }];
+  });
+}
+
+/** Die Angebote einer früheren Lesung, wenn die Seite noch so dasteht wie damals */
+function sameAs(stand: Stand | undefined, page: Page, ctx: RefreshContext): RawEvent[] | undefined {
+  const comparison = stand && comparisonWith(stand, page, ctx);
+  if (!comparison || comparison.fresh.size > 0) return undefined;
+  const same = standing(stand.events, comparison, page);
+  return same.length === stand.events.length ? same.map((s) => s.event) : undefined;
+}
+
+/** Was die letzte Lesung weiß; ohne `since` liest das Modell die ganze Seite */
+function knownOf(ctx: RefreshContext, page: Page, comparison?: Comparison): Known {
+  const { events, read } = ctx.prev ?? { events: [] };
+  const isAsked = (event: RawEvent, i: number) =>
+    (!comparison || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);
+  const asked = new Set(events.flatMap((event, i) => (isAsked(event, i) ? [i] : [])));
+  if (!read || !comparison) return { events, asked };
+  const before = { old: unpackKeys(read.lines), reasons: reasonsFrom(read.other) };
+  return { events, asked, since: { comparison, reasons: carryReasons(before, page.lines, comparison) } };
+}
+
+/** Die letzte Lesung, wenn die neue nur ihre Änderungen betraf */
+function baseOf({ prev }: RefreshContext, { events, since }: Known): Base | undefined {
+  if (!since || !prev?.read) return undefined;
+  return { read: prev.read, stood: events.filter((_, i) => since.comparison.states[i]?.kind === "unveraendert") };
+}
+
+/** Steht das Ergebnis schon fest, weil die Seite so dasteht wie bei einer früheren Lesung? */
+function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan | undefined {
+  const { held, pending } = prev;
+  const heldEvents = held && sameAs(held, page, ctx);
+  if (heldEvents) {
+    // nach `unklar` kein neuer Aufruf; nach `grenze` oder beim Hinnehmen wieder vorlegen
+    const { since: _s, reason, lost: _l, ...result } = held;
+    if (ctx.acceptHeld || reason === "grenze")
+      return keep(ctx, adopted(ctx, { ...result, events: heldEvents }), "gehalten-uebernommen");
+    return keep(ctx, withFailing(ctx, prev, heldEvents), "gehalten");
+  }
+  const events = sameAs(prev, page, ctx);
+  if (events) {
+    // Alte Events bestätigt: Fehlerserie, zurückgehaltene und gehaltene Ergebnisse sind hinfällig
+    const { reason: _r, failingSince: _f, pending: _p, klasse: _k, klasseSince: _s, held: _h, ...rest } = prev;
+    const next = { ...rest, events, status: statusOf(events), checkedAt: ctx.now };
+    return keep(ctx, withFailing(ctx, next), "unveraendert");
+  }
+  const pendingEvents = sameAs(pending, page, ctx);
+  if (pending && pendingEvents)
+    return keep(ctx, adopted(ctx, { ...pending, events: pendingEvents }), "pending-uebernommen");
+  return undefined;
+}
 
 export function planRefresh(ctx: RefreshContext): RefreshPlan {
-  const { prev, unit, now } = ctx;
+  const { prev, unit } = ctx;
   if (unit.status === "fehler") {
     const next = failed(ctx, unit.reason ?? "Abruf fehlgeschlagen", unit.klasse ?? "voruebergehend");
     const gone = removed(ctx, next);
@@ -385,53 +409,67 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
   }
   const down = adapterFailure(ctx);
   if (down) return keep(ctx, failed(ctx, down), "ausgefallen");
-  const key = keyOf(ctx);
-  if (prev?.inputHash !== undefined && sameKey(prev, key, ctx.today)) {
-    // Seite unverändert (bis auf Vergangenes): alte Events bestätigt; ein offenes pending zu einer anderen Eingabe ist
-    // hinfällig; `dated` verliert die vergangenen Tage
-    const {
-      reason: _r,
-      failingSince: _f,
-      pending: _p,
-      dated: _d,
-      klasse: _k,
-      klasseSince: _s,
-      inputHash,
-      held: _h,
-      ...rest
-    } = prev;
-    // gleicher Schlüssel heißt gleiche Fassung: `partsHash` wird nachgetragen; ein `held` ist hinfällig (Fassung zurück)
-    const next = {
-      ...rest,
-      ...stored({ inputHash, dated: prev.dated }, ctx.today),
-      status: statusOf(prev.events),
-      partsHash: key.parts,
-    };
-    return keep(ctx, { ...next, checkedAt: now }, "unveraendert");
-  }
-  const held = prev?.held;
-  if (prev && held && sameKey(held, key, ctx.today)) {
-    // dieselbe Eingabe wie beim Halten: nach `unklar` kein neuer Aufruf; nach `grenze` oder beim Hinnehmen wieder vorlegen
-    if (ctx.acceptHeld || (held.reason === "grenze" && !hasDetails(unit)))
-      return keep(ctx, withFailing(adopted(ctx, key, held), prev.detailsFailing), "gehalten-uebernommen");
-    if (held.reason === "unklar") return keep(ctx, prev, "gehalten");
-    return { kind: "extract", key };
-  }
-  if (prev?.pending && !hasDetails(unit) && sameKey(prev.pending, key, ctx.today))
-    return keep(ctx, adopted(ctx, key, prev.pending), "pending-uebernommen");
-  if (unit.status === "leer") {
-    // keine Eingabe, kein Aufruf: bewertet wie eine leere Antwort (der Einbruchschutz gilt auch hier)
-    const r = adopt(ctx, key, { model: NO_INPUT_MODEL, events: [] });
-    return keep(ctx, r.next, r.result === "extrahiert" ? "leer" : r.result);
-  }
-  return { kind: "extract", key };
+  const page = pageOf(ctx);
+  const plan = prev && !ctx.reread ? settled(ctx, prev, page) : undefined;
+  if (plan) return plan;
+
+  const comparison = prev && !ctx.reread ? comparisonWith(prev, page, ctx) : undefined;
+  const known = knownOf(ctx, page, comparison);
+  const nothingNew = known.since !== undefined && comparison?.fresh.size === 0 && known.asked.size === 0;
+  if (unit.status !== "leer" && !nothingNew) return { kind: "extract", page, known };
+
+  // Es kam nichts dazu: Was noch dasteht, bleibt, der Rest ist weg. Das entscheidet Code, auch hier mit Einbruchschutz
+  const rest = comparison ? standing(known.events, comparison, page) : [];
+  const other = known.since && reasonsTo(known.since.reasons);
+  const read = {
+    events: rest.map((r) => r.event),
+    at: rest.map((r) => formatRanges(toRanges(r.lines))),
+    ...(other ? { other } : {}),
+    model: prev?.model ?? NO_INPUT_MODEL,
+  };
+  const r = adopt(ctx, resultOf(ctx, page, read, baseOf(ctx, known)));
+  const gone = known.events.filter((_, i) => comparison?.states[i]?.kind !== "unveraendert");
+  const quiet = hasFuture(gone, ctx.today, ctx.freeDays) ? "entfallen" : "unveraendert";
+  return keep(ctx, r.next, r.result === "einbruch" ? "einbruch" : unit.status === "leer" ? "leer" : quiet);
 }
 
-export function applyOutcome(ctx: RefreshContext, key: ExtractKey, outcome: ExtractOutcome): RefreshApplied {
+/** Was eine Nacht an einer Einheit zu lesen hatte, für den Bericht (Plan 0071, E13) */
+export interface UnitReading {
+  /** ganze Seite oder Folgelesung; fehlt, wenn es ohne Modell ging */
+  kind?: "ganz" | "folge";
+  /** neue Zeilen einer Folgelesung */
+  fresh: number;
+  /** Angebote, die ohne Modell blieben, weil ihre Stelle unverändert ist */
+  kept: number;
+  /** Angebote, die ohne Modell entfielen, weil ihre Stelle fehlt */
+  gone: number;
+  /** Einwände, die an der Einheit offen sind (`Read`), gleich aus welcher Nacht */
+  doubts?: number | undefined;
+}
+
+export function readingOf(plan: RefreshPlan, prev: UnitState | undefined): UnitReading {
+  if (plan.kind === "keep") {
+    const kept = plan.result === "unveraendert" || plan.result === "entfallen" ? plan.next.events.length : 0;
+    return { fresh: 0, kept, gone: plan.result === "entfallen" ? (prev?.events.length ?? 0) - kept : 0 };
+  }
+  const comparison = plan.known.since?.comparison;
+  if (!comparison) return { kind: "ganz", fresh: 0, kept: 0, gone: 0 };
+  const count = (kind: OfferState["kind"]) => comparison.states.filter((s) => s.kind === kind).length;
+  return { kind: "folge", fresh: comparison.fresh.size, kept: count("unveraendert"), gone: count("weg") };
+}
+
+export function applyOutcome(
+  ctx: RefreshContext,
+  { page, known }: Extract<RefreshPlan, { kind: "extract" }>,
+  outcome: ExtractOutcome,
+): RefreshApplied {
   if (outcome.kind === "abort") return { kind: "abort", abort: outcome.abort };
   if (outcome.kind === "fehler")
     return { kind: "write", next: withEmptySince(ctx, failed(ctx, outcome.reason)), result: "fehler" };
-  const r = adopt(ctx, key, { ...outcome, events: assignVia(outcome.events, ctx.unit.candidates) });
+  const events = page.details
+    ? withoutGone(outcome.events, ctx.prev?.read?.details ?? {}, page.details)
+    : outcome.events;
+  const r = adopt(ctx, resultOf(ctx, page, { ...outcome, events }, baseOf(ctx, known)));
   return { kind: "write", next: withEmptySince(ctx, r.next), result: r.result };
 }
 
@@ -469,38 +507,30 @@ export function afterStrongRetry(ctx: RefreshContext, second: RefreshApplied): R
 const isCollapse = (old: number, fresh: number) =>
   (old >= COLLAPSE_MIN_OLD && fresh < old / 2) || (old >= 1 && fresh === 0);
 
-/** Neue Events übernehmen oder als Einbruch zurückhalten (E5). */
-function adopt(
-  ctx: RefreshContext,
-  key: ExtractKey,
-  reading: Parameters<typeof adopted>[2],
-): { next: UnitState; result: "extrahiert" | "einbruch" } {
+/**
+ * Ergebnis übernehmen oder als Einbruch zurückhalten (E5). Der zweite Einbruch in Folge zählt, auch wenn die Seite
+ * inzwischen anders aussieht: Manche ändert sich jede Nacht, und ihr Bestand bliebe sonst für immer stehen (Plan 0071,
+ * E9). Fehlen heute Detailseiten, kann das der Grund sein; dann zählt er nicht.
+ */
+function adopt(ctx: RefreshContext, result: Result): { next: UnitState; result: "extrahiert" | "einbruch" } {
   const { prev, now } = ctx;
   const old = prev?.inputHash !== undefined ? eventUnits(prev.events, ctx.today) : (ctx.baseline ?? 0);
-  const fresh = eventUnits(reading.events, ctx.today);
-  // Mit Detailseiten zählt der zweite Einbruch bei gleicher Eingabe (`hasDetails`), solange alle da sind
-  const again =
-    prev?.pending !== undefined &&
-    hasDetails(ctx.unit) &&
-    !ctx.missing?.length &&
-    sameKey(prev.pending, key, ctx.today);
-  if (isCollapse(old, fresh) && !again) {
-    const pending = { ...stored({ inputHash: key.hash, dated: key.dated }, ctx.today), ...readingOf(reading) };
-    const next: UnitState =
-      prev?.inputHash !== undefined
-        ? { ...withFailing(prev, failingOf(ctx, reading.detailsFailing)), pending }
-        : {
-            events: [],
-            status: "fehler",
-            reason: `Einbruch zurückgehalten (${old} → ${fresh} Angebote), Vorstand bleibt`,
-            checkedAt: prev?.checkedAt ?? now,
-            failingSince: prev?.failingSince ?? now,
-            ...withSources(ctx),
-            pending,
-          };
-    return { next, result: "einbruch" };
-  }
-  return { next: adopted(ctx, key, reading), result: "extrahiert" };
+  const fresh = eventUnits(result.events, ctx.today);
+  const again = prev?.pending !== undefined && !ctx.details?.missing.length;
+  if (!isCollapse(old, fresh) || again) return { next: adopted(ctx, result), result: "extrahiert" };
+  const next: UnitState =
+    prev?.inputHash !== undefined
+      ? { ...withFailing(ctx, prev, result.events), pending: result }
+      : {
+          events: [],
+          status: "fehler",
+          reason: `Einbruch zurückgehalten (${old} → ${fresh} Angebote), Vorstand bleibt`,
+          checkedAt: prev?.checkedAt ?? now,
+          failingSince: prev?.failingSince ?? now,
+          ...withSources(ctx),
+          pending: result,
+        };
+  return { next, result: "einbruch" };
 }
 
 /** Ergebnis je Anbieter aus den Ergebnissen seiner Einheiten (Bericht, Ampel; Plan 0048, E10). */
@@ -525,6 +555,7 @@ export function summarize(results: readonly (RefreshResult | "offen")[]): Provid
     "pending-uebernommen",
     "gehalten-uebernommen",
     "gehalten",
+    "entfallen",
     "leer",
   ] as const)
     if (results.includes(r)) return r;
@@ -551,22 +582,31 @@ export function migrate(input: {
   return { ok: true };
 }
 
-/**
- * ID-Gate (Plan 0049, Nachtrag 2, B1): Übernimmt die Einheit ein Ergebnis einer anderen Fassung der Pipeline, als aus der
- * ihr Vorstand stammt? Nur dann kann eine Verbesserung der Pipeline IDs kosten. Ohne Vorstand (neue Einheit) oder ohne
- * neue Übernahme (unverändert, Ausfall, zurückgehaltener Einbruch) nicht; ein fehlendes `partsHash` im Vorstand zählt
- * als andere Fassung. Eine geänderte Seite hebt das Gate nicht auf: Sonst ginge der Verlust in der nächsten Nacht mit
- * einer Zeile Platzstand doch durch (Review N2, B1).
- */
-export function isGated(prev: UnitState | undefined, next: UnitState): boolean {
+/** Stände von vor Plan 0071 haben keine Lesung; dort gilt der Schlüssel der Eingabe (nur noch `pipeline nachspielen`) */
+const sameKey = (prev: UnitState, next: UnitState) =>
+  next.inputHash === prev.inputHash && JSON.stringify(next.dated) === JSON.stringify(prev.dated);
+
+/** Hat der Lauf die ganze Seite neu gelesen? Dann gilt einmal auch ihr Wortlaut neu (ADR 0046, Punkt 6) */
+export function isReread(prev: UnitState | undefined, next: UnitState): boolean {
   if (prev?.inputHash === undefined || next.inputHash === undefined) return false;
-  if (next.inputHash === prev.inputHash && JSON.stringify(next.dated) === JSON.stringify(prev.dated)) return false;
-  return next.partsHash !== prev.partsHash;
+  if (next.read) return next.read.whole !== prev.read?.whole;
+  return !sameKey(prev, next) && next.partsHash !== prev.partsHash;
 }
 
 /**
- * Halten (B4): Die Einheit behält den alten Stand samt `partsHash`; das Ergebnis der neuen Fassung liegt in `held`,
- * damit es die nächste Nacht ohne Aufruf erneut vorlegen (`grenze`) oder ein Mensch übernehmen kann.
+ * ID-Gate (Plan 0049, Nachtrag 2, B1; Plan 0071, E10): Kann es an uns liegen, wenn Angebote fehlen? Ja nach einer ganzen
+ * Lesung, mit einer neuen Fassung und bei einem gehaltenen Ergebnis, das wieder vorliegt. Sonst hat sich nur die Seite
+ * geändert. Ohne Vorstand (neue Einheit) gibt es nichts zu verlieren.
+ */
+export function isGated(prev: UnitState | undefined, next: UnitState): boolean {
+  if (prev?.inputHash === undefined || next.inputHash === undefined) return false;
+  if (isReread(prev, next)) return true;
+  return next.read !== undefined && (next.partsHash !== prev.partsHash || next.inputHash === prev.held?.inputHash);
+}
+
+/**
+ * Halten (B4): Die Einheit behält den alten Stand samt `partsHash`; das neue Ergebnis liegt in `held`, damit es die
+ * nächste Nacht ohne Aufruf erneut vorlegen (`grenze`) oder ein Mensch übernehmen kann.
  */
 export function holdUnit(
   prev: UnitState,
@@ -575,11 +615,13 @@ export function holdUnit(
 ): UnitState {
   if (candidate.inputHash === undefined || candidate.model === undefined)
     throw new Error("holdUnit: Kandidat ohne inputHash/model");
+  const { detailsFailing: _old, ...rest } = prev;
   return {
-    ...withFailing(prev, candidate.detailsFailing),
+    ...rest,
+    ...(candidate.detailsFailing ? { detailsFailing: candidate.detailsFailing } : {}),
     held: {
       inputHash: candidate.inputHash,
-      ...(candidate.dated ? { dated: candidate.dated } : {}),
+      ...(candidate.read ? { read: candidate.read } : {}),
       model: candidate.model,
       events: candidate.events,
       // Beginn des Haltens bleibt nur, solange keine neue verlorene ID dazukommt: Ein Hinnehmen-Eintrag ab diesem

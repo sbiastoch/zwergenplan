@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RawEvent } from "./raw.ts";
-import { mergeParts, splitInput } from "./split.ts";
+import { mergeParts, splitInput, splitRows } from "./split.ts";
 
 const header = (n: number, kind = "html") => `## Seite ${n}: https://example.org/s${n} (${kind})`;
 const filler = (n: number, chars: number) => `Text ${n} ${"x".repeat(Math.max(0, chars - 8))}`;
@@ -131,16 +131,33 @@ describe("splitInput", () => {
     expect(split([...pages, big].join("\n"), 600)).toEqual([pages[0], pages[1], big]);
   });
 
-  it("Kandidaten über der Schwelle: zeilenweise, je Teil mit eigener Zahl", () => {
-    const rows = Array.from({ length: 6 }, (_, i) => JSON.stringify({ title: `k${i}`, pad: "p".repeat(80) }));
-    const text = [`${header(1)}\n## TEXT\nkurz`, `## Kandidaten (6)`, ...rows].join("\n");
-    const parts = split(text, 320);
-    const heads = lines(parts).filter((l) => l.startsWith("## Kandidaten"));
-    const counts = heads.map((h) => Number(/\((\d+)\)/.exec(h)?.[1]));
-    expect(counts.reduce((a, b) => a + b, 0)).toBe(6);
-    expect(heads.length).toBeGreaterThan(1);
-    expect(content(parts)).toEqual(["## TEXT", "kurz", ...rows]);
-    for (const p of parts) expect(p.length).toBeLessThanOrEqual(320);
+  it("Kandidaten über der Schwelle: jeder bleibt mit seinen Terminen beisammen, jeder Teil nennt die Kopfzeile", () => {
+    const series = Array.from({ length: 6 }, (_, i) => [
+      JSON.stringify({ title: `k${i}`, pad: "p".repeat(80) }),
+      "Mo 2027-01-11 10:00–11:00",
+      "Mo 2027-01-18 10:00–11:00",
+    ]);
+    const text = [`${header(1)}\n## TEXT\nkurz`, `## Kandidaten (6)`, ...series.flat()].join("\n");
+    const parts = split(text, 360);
+    expect(content(parts)).toEqual(["## TEXT", "kurz", ...series.flat()]);
+    expect(parts).toHaveLength(4);
+    for (const p of parts.slice(1)) {
+      expect(p.length).toBeLessThanOrEqual(360);
+      expect(p).toContain("## Kandidaten (6)\n{");
+      expect(p.endsWith("01-18 10:00–11:00")).toBe(true);
+    }
+  });
+
+  it("Kalender über der Schwelle: Schnitt nur vor einer Reihe, auch wenn sie allein darüber liegt", () => {
+    const days = (n: number) => Array.from({ length: n }, (_, i) => `Mo 2027-01-${10 + i} 10:00–11:00`);
+    const series = [3, 3, 14, 3].map((n, i) => [`{"SUMMARY":"Gruppe ${i}"}`, ...days(n)]);
+    const r = splitInput([header(1, "ical"), "## ICAL", ...series.flat()].join("\n"), 300, {
+      pageUrls: URLS,
+      candidates: 0,
+    });
+    expect(content(r.parts)).toEqual(["## ICAL", ...series.flat()]);
+    expect(r.parts.map((p) => p.match(/Gruppe \d/g))).toEqual([["Gruppe 0", "Gruppe 1"], ["Gruppe 2"], ["Gruppe 3"]]);
+    expect(r.notes).toEqual([]);
   });
 
   it("nur der letzte Kandidaten-Abschnitt zählt als solcher (Seitentext kann einen fälschen)", () => {
@@ -205,6 +222,25 @@ describe("splitInput", () => {
     const long = "y".repeat(500);
     const parts = split(`${header(1)}\n## TEXT\nkurz\n${long}`, 200);
     expect(parts.some((p) => p.includes(long))).toBe(true);
+  });
+});
+
+describe("splitRows", () => {
+  it("zählt nur, was in der Nachricht steht, und schneidet nach dem ganzen Text", () => {
+    const rows = [header(1), "## TEXT", ...Array.from({ length: 12 }, (_, i) => course(i + 1)).flat()].map(
+      (text, i) => ({ n: i + 1, text, ...(text.startsWith("Beschreibung") ? {} : { shown: text }) }),
+    );
+    const { parts, notes } = splitRows(rows, 1500, { pageUrls: URLS, candidates: 0 });
+    // zwölf Kurse mit je 215 Zeichen, die nicht dastehen: zwei Teile statt vier
+    expect(parts).toHaveLength(2);
+    expect(notes).toEqual([]);
+    for (const part of parts) {
+      expect(part[0]?.n).toBe(1);
+      expect(part.at(-1)?.text).toBe("Angebot drucken »");
+    }
+    expect(parts.flat().map((r) => r.n)).toEqual(
+      [...rows.slice(0, rows.length).map((r) => r.n)].toSpliced(parts[0]?.length ?? 0, 0, 1),
+    );
   });
 });
 
@@ -283,6 +319,31 @@ describe("mergeParts", () => {
     ]);
     expect(r.events).toHaveLength(5);
     expect(r.notes).toEqual([]);
+  });
+
+  it("ein Vortrag auf zwei Seiten: Liegt ein Alter im anderen, ist es einer; Kurse müssen gleich alt sein", () => {
+    const aged = (title: string, maxMonths: number, format: RawEvent["format"], minMonths = 0) => ({
+      ...ev(title, "2027-01-27", format),
+      age: { minMonths, maxMonths },
+    });
+    const talk = aged("Impulsvortrag Regeln & Grenzen", 36, "einmalig");
+    const twice = merge([[talk], [aged("Vortrag „Regeln und Grenzen im Familienalltag“", 48, "einmalig")]]);
+    expect(twice.events).toEqual([talk]);
+    expect(merge([[talk], [aged("Vortrag „Regeln und Grenzen“", 48, "einmalig", 12)]]).events).toHaveLength(2);
+    // Ein gemeinsames Wort genügt dann nicht: Am selben Vormittag laufen zwei Workshops
+    const workshops = [
+      aged("Workshop Babytragen", 12, "einmalig"),
+      aged("Workshop Beikost", 12, "einmalig", 4),
+    ] as const;
+    expect(merge([[workshops[0]], [workshops[1]]]).events).toEqual(workshops);
+    const jazz = [
+      aged("Jazz für Kinder (Konzert ohne Altersgrenze)", 36, "einmalig"),
+      ev("Jazz für Kinder", "2027-01-27", "einmalig"),
+    ];
+    expect(merge([jazz.slice(0, 1), jazz.slice(1)]).events).toHaveLength(1);
+    expect(merge([[aged("Babymassage am Morgen", 6, "kurs")], [aged("Babymassage", 12, "kurs")]]).events).toHaveLength(
+      2,
+    );
   });
 
   it("vergangene Termine zählen nicht für den ersten Termin von Nicht-Kursen", () => {

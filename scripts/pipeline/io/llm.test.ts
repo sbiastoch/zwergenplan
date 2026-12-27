@@ -116,7 +116,7 @@ describe("callLlm (Fake-CLI)", () => {
       "PATH",
     ]);
     expect(seen?.env["CLAUDE_CODE_OAUTH_TOKEN"]).toBe("tok");
-    expect(seen?.env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"]).toBe("32000");
+    expect(seen?.env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"]).toBe("64000");
   });
 
   it("ANTHROPIC_API_KEY wird nur durchgereicht, wenn gesetzt (N-H)", async () => {

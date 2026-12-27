@@ -45,6 +45,12 @@ on:
       umstellen:
         description: "Umstellung auf V2 erzwingen, nach Prüfung (Plan 0048, E7; Komma-Liste)"
         default: ""
+      neu_lesen:
+        description: "Seiten dieser Anbieter ganz neu lesen, auch unveränderte (Plan 0071, E10; Komma-Liste oder alle)"
+        default: ""
+      stand:
+        description: "nur trocken: auf dem Ergebnis dieses früheren Laufs aufsetzen (Plan 0071, E13; Nummer des Laufs)"
+        default: ""
       abruf:
         description: "Abruf (Plan 0048, E8): neu (User-Agent zwergenplan, robots.txt; Standard) | alt (Rückfall) | beide (nur messen)"
         type: choice
@@ -65,12 +71,12 @@ env:
   # gepinnt wie spike-cli.yml (S1.1); Update nur mit Eval-Lauf und llm.test.ts (R7)
   CLI_VERSION: "2.1.296"
   # Modell der Extraktion (Plan 0048, Nachtrag 4): Haiku mit Effort high, auch der zweite Versuch nach einem
-  # Einbruch oder einer Lücke. Teil des Cache-Schlüssels: Ein Wechsel extrahiert einmal alles neu (Skill, Abschnitt 5).
+  # Einbruch. Ein Wechsel liest von selbst nichts neu (ADR 0049; Skill, Abschnitt 5).
   LLM_MODEL_EXTRACT: haiku
   LLM_MODEL_FALLBACK: haiku
   LLM_EFFORT_EXTRACT: high
-  # Richter des ID-Gates (ADR 0041, Punkt 4): Opus, nur bei neuer Fassung und nur für Einheiten mit ID-Verlust;
-  # Grenzen in JUDGE_BRAKES und JUDGE_BUDGET_MIN (lib/cost.ts). Nicht Teil des Cache-Schlüssels.
+  # Richter des ID-Gates (ADR 0041, Punkt 4): Opus, nur nach einer ganzen Lesung oder bei neuer Fassung und
+  # nur für Einheiten mit ID-Verlust; Grenzen in JUDGE_BRAKES und JUDGE_BUDGET_MIN (lib/cost.ts).
   LLM_MODEL_JUDGE: opus
   LLM_EFFORT_JUDGE: high
 
@@ -80,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
-      actions: read # Läufe von ci.yml, für „Letzte Messung der CI“
+      actions: read # Läufe von ci.yml für „Letzte Messung der CI“, Artefakt eines früheren Laufs (`stand`)
     outputs:
       modus: ${{ steps.m.outputs.modus }}
       # keine Antwort heißt nicht „grün“: Der Wächter meldet dann `ungemessen` (Plan 0067, E5)
@@ -91,6 +97,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           VAR_MODUS: ${{ vars.NACHTLAUF_MODUS }}
           INPUT_MODUS: ${{ inputs.modus }}
+          STAND: ${{ inputs.stand }}
           REF: ${{ github.ref }}
         run: |
           if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-messen}"; else modus="${INPUT_MODUS:-trocken}"; fi
@@ -98,8 +105,30 @@ jobs:
           if [[ "$modus" == live && "$REF" != refs/heads/main ]]; then
             echo "::error::Modus live nur auf main ($REF)"; exit 1
           fi
+          if [[ -n "$STAND" ]]; then
+            [[ "$STAND" =~ ^[0-9]+$ ]] || { echo "::error::stand muss die Nummer eines Laufs sein"; exit 1; }
+            [[ "$modus" == trocken ]] || { echo "::error::stand gibt es nur im Trockenlauf"; exit 1; }
+          fi
           echo "modus=$modus" >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+      # Zweite Nacht prüfen, bevor die erste live ist (Plan 0071, E13): Die Daten des früheren Laufs gehen als Artefakt
+      # dieses Laufs weiter, denn der Job mit dem Modell darf andere Läufe nicht lesen
+      - name: Früheren Stand holen
+        if: inputs.stand != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: daten-${{ inputs.stand }}
+          run-id: ${{ inputs.stand }}
+          github-token: ${{ github.token }}
+          path: stand/
+      - name: Früheren Stand weitergeben
+        if: inputs.stand != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stand
+          path: stand/
+          retention-days: 14
+          if-no-files-found: error
       # Ein reiner Datenstand geht auch mit roter Messung live (ADR 0045). Damit der Befund nicht untergeht, trägt ihn der
       # Wächter ins Issue. Hier nur die Abfrage, mit eigenem Leserecht; der Job mit dem Modell bekommt nur das Ergebnis:
       # `gruen` oder die Nummer des Laufs. Es zählt der neueste Lauf auf main, in dem der Job wirklich lief. Pull Requests
@@ -238,6 +267,13 @@ jobs:
         run: |
           npm i -g "@anthropic-ai/claude-code@${CLI_VERSION}"
           echo "CLI: $(claude --version)" >> "$GITHUB_STEP_SUMMARY"
+      # data/raw, offers.json, ruhend.json und kosten.csv des früheren Laufs statt der eingecheckten (Plan 0071, E13)
+      - name: Früheren Stand einspielen
+        if: inputs.stand != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: stand
+          path: data/
       # `pipeline oepnv` entfällt: data/oepnv/fahrplan.json liegt im Repo, Gates und Build brauchen keinen neuen
       # Auszug (veraltet → nur Warnung in data:validate); der Fahrplan bleibt Handarbeit über den Skill.
       - name: Nachtlauf
@@ -249,11 +285,13 @@ jobs:
           RUN_BUDGET_MIN: ${{ inputs.budget_min }}
           ONLY: ${{ inputs.only }}
           UMSTELLEN: ${{ inputs.umstellen }}
+          NEU_LESEN: ${{ inputs.neu_lesen }}
           TIMEOUT: ${{ inputs.timeout || '90' }}
           ABRUF: ${{ inputs.abruf || 'neu' }}
         run: |
           [[ "$ONLY" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::only enthält unerlaubte Zeichen"; exit 1; }
           [[ "$UMSTELLEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::umstellen enthält unerlaubte Zeichen"; exit 1; }
+          [[ "$NEU_LESEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::neu_lesen enthält unerlaubte Zeichen"; exit 1; }
           [[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::budget_min und timeout müssen Zahlen sein"; exit 1; }
           # Zeitbudget mindestens 40 Minuten unter dem Job-Limit: laufende Einheiten (bis zu zwei Aufrufe à 15 Min.),
           # Build, Gates, Bericht und Upload brauchen ihre Zeit; ein Timeout verwirft den ganzen Lauf (E7, Review 4 M1)
@@ -263,6 +301,7 @@ jobs:
           args=()
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
           [[ -n "$UMSTELLEN" ]] && args+=(--umstellen "$UMSTELLEN")
+          [[ -n "$NEU_LESEN" ]] && args+=(--neu-lesen "$NEU_LESEN")
           # `beide` nur im Modus messen; die CLI lehnt es hier ab (Plan 0048, E8)
           pnpm pipeline nightly "${args[@]}" --abruf "$ABRUF" --rohseiten rohseiten/seiten.zpr
       # wie im Job `fetch`. Scheitert oder hängt nur das Hochladen, darf der Job nicht rot werden: `veroeffentlichen` hielte

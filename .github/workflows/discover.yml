@@ -95,8 +95,8 @@ env:
   # gepinnt wie nightly.yml; Update nur mit Eval-Lauf und llm.test.ts (R7)
   CLI_VERSION: "2.1.296"
   # Modell beim Entdecken (Plan 0048, Nachtrag 4): Opus mit Effort high für Ertragsbeweis, Suche und Bewerten.
-  # Der Ertragsbeweis schreibt den Zustand mit Schlüssel opus/high; der Nachtlauf (haiku/high) extrahiert einen neu
-  # aufgenommenen Anbieter deshalb in der folgenden Nacht einmal neu.
+  # Der Ertragsbeweis schreibt auch die Lesung mit; der Nachtlauf (haiku/high) liest danach nur, was auf den Seiten neu
+  # ist (ADR 0049).
   LLM_MODEL_EXTRACT: opus
   LLM_MODEL_FALLBACK: opus
   LLM_EFFORT_EXTRACT: high

@@ -1,0 +1,108 @@
+/**
+ * Belege (Plan 0071, E7), rein: Tage, Beginn und Preis eines Angebots müssen in dem Text stehen, auf den es sich beruft.
+ * Gemessen an 691 Fundstellen aus 15 Nächten und 82 Anbietern: 8 Einwände, 5 davon berechtigt, 3 wegen Schreibweisen wie
+ * „930-11.00“. Das Alter prüft hier niemand: Dafür gibt es zu viele Schreibweisen („geb. Juli–Sept. 2026“).
+ */
+import { weekdayName } from "../../../src/domain/labels.ts";
+import type { RawEvent } from "./raw.ts";
+import { WEEKDAYS } from "./schedule.ts";
+import {
+  inBerlinTime,
+  inStatedSpan,
+  namesClock,
+  namesDay,
+  statedClocks,
+  statedDays,
+  statedWeekdays,
+} from "./text-dates.ts";
+
+/** Ab so vielen Tagen mit Jahr ist es eine Terminliste und kein „seit 2019“ oder „Stand 3.11.2026“ */
+const LISTED = 3;
+
+/** Beträge, also Zahlen mit Euro; „(8 Termine)“ hinter dem Preis zählt das Modell manchmal selbst */
+const AMOUNT = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euro\b|eur\b|,\s?[-–])/gi;
+const NUMBER = /\d+(?:[.,]\d{1,2})?/g;
+const amountOf = (number: string) => Number(number.replace(",", "."));
+
+/**
+ * Die Tage, die dastehen müssen: jeder einzelne ab morgen, denn den heutigen streicht manche Seite schon; von einer
+ * Wochenregel nur der Anfang oder das Ende
+ */
+function daysOf(s: RawEvent["schedule"], today: string): { each: string[]; oneOf: string[] } {
+  if (s.kind === "dates")
+    return { each: [...new Set(s.dates.map((d) => d.start.slice(0, 10)))].filter((d) => d > today), oneOf: [] };
+  // Ohne Ende setzt der Prompt „ab heute“ ein, und zu Kursen ohne Ende entscheidet `evidencedPart`
+  return { each: [], oneOf: s.until ? [s.from, s.until] : s.count ? [s.from] : [] };
+}
+
+/** Was das Angebot sagt, sein Text aber nicht: Satzteile nach „seine Zeilen nennen …“ */
+export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string, today: string): string[] {
+  const { schedule: s, price = "" } = e;
+  const text = inBerlinTime(source);
+  const out: string[] = [];
+
+  if (!namesDay(text)) out.push("keinen Wochentag und kein Datum");
+  else {
+    const stated = statedDays(text);
+    const isStated = (day: string) => stated.has(day) || stated.has(day.slice(5)) || inStatedSpan(text, day);
+    const { each, oneOf } = daysOf(s, today);
+    const missing = [...each.filter((d) => !isStated(d)), ...(oneOf.some(isStated) ? [] : oneOf.slice(0, 1))];
+    if (missing.length > 0) out.push(`nicht den ${missing.join(", ")}`);
+    // Zählt die Seite die Termine auf und sind alle vorbei, setzt eine Regel ohne Ende die Reihe nur fort
+    const listed = [...stated].filter((d) => d.length === 10).sort();
+    const last = listed.at(-1) ?? "";
+    if (s.kind !== "dates" && !s.until && !s.count && listed.length >= LISTED && last < today)
+      out.push(`nur vergangene Tage, zuletzt den ${last}`);
+    const weekdays = statedWeekdays(text, today);
+    const wanted = s.kind === "weekly" ? s.weekdays : s.kind === "monthly" ? [s.weekday] : [];
+    const other = wanted.map((w) => WEEKDAYS.indexOf(w) + 1).filter((n) => !weekdays.has(n));
+    out.push(...other.map((n) => `keinen ${weekdayName(n)}`));
+  }
+
+  if (!namesClock(text)) out.push("keine Uhrzeit");
+  else {
+    const clocks = statedClocks(text);
+    const starts =
+      s.kind === "dates"
+        ? s.dates.filter((d) => d.start.slice(0, 10) > today).map((d) => d.start.slice(11))
+        : [s.start];
+    const other = [...new Set(starts)].filter((clock) => !clocks.has(clock));
+    if (other.length > 0) out.push(`keinen Beginn um ${other.join(", ")}`);
+  }
+
+  const numbers = new Set([...text.matchAll(NUMBER)].map(([n]) => amountOf(n)));
+  const amounts = [...price.matchAll(AMOUNT)].flatMap(([, n = ""]) => (numbers.has(amountOf(n)) ? [] : [n]));
+  if (amounts.length > 0) out.push(`keinen Preis von ${amounts.join(", ")} €`);
+  return out;
+}
+
+/** Uhrzeiten, die im Titel eindeutig welche sind; „2–6 Monate“ und „20.11.“ sind keine */
+const TITLE_CLOCK = /(?<![\d.:])\d{1,2}(?::\d{2}(?!\d)|(?:\.\d{2})?(?=\s*Uhr))/gu;
+const TITLE_DAY = /\d{1,2}\.\s*(?:\d{1,2}\.|\p{L}+)(?:\s*\d{2,4})?/gu;
+
+/**
+ * Tage, Wochentage und Uhrzeiten, die der Titel nennt, sein Text aber nicht. Ersetzt eine Seite einen Kurs durch den
+ * nächsten, ändert das Modell manchmal nur die Termine, und im Titel stünden weiter die alten. (Gemessen an 1.081
+ * Fundstellen, 584 Titel mit Uhrzeit und 162 mit Tag: fünf Einwände, zwei berechtigt; bei dreien steht der Tag woanders
+ * auf der Seite.)
+ */
+export function unstatedInTitle(title: string, source: string, today: string): string[] {
+  const text = inBerlinTime(source);
+  const stated = statedDays(text);
+  const undated = (day: string) => day.slice(-5);
+  const undatedStated = new Set([...stated].map(undated));
+  // Fehlt das Jahr im Titel oder auf der Seite, zählen Tag und Monat
+  const isStated = (day: string) =>
+    (day.length === 5 ? undatedStated.has(day) : stated.has(day) || stated.has(undated(day))) ||
+    inStatedSpan(text, `${today.slice(0, 5)}${undated(day)}`);
+  const days = [...statedDays(title)].filter((d) => !isStated(d));
+  const weekdays = statedWeekdays(text, today);
+  const names = [...statedWeekdays(title.replace(TITLE_DAY, " "), today)].filter((n) => !weekdays.has(n));
+  const clocks = statedClocks(text);
+  const times = [...title.matchAll(TITLE_CLOCK)].flatMap(([clock]) => [...statedClocks(`${clock} Uhr`)]);
+  return [
+    ...days.map((d) => (d.length === 5 ? `${d.slice(3)}.${d.slice(0, 2)}.` : d)),
+    ...names.map(weekdayName),
+    ...new Set(times.filter((clock) => !clocks.has(clock))),
+  ];
+}

@@ -1,6 +1,6 @@
 # ADR 0025 – Katalog crawlbar und regionsfähig
 
-Status: angenommen (2026-10-10), mit Plan 0031. Ergänzt ADR 0003 (Geo-Prüfung je Region statt fester bbox), ADR 0006 (Katalogformat) und ADR 0024 (`notes` ist Protokoll; `adapter` wird für `aggregator` Pflicht). **Ergänzt durch ADR 0029 (Plan 0036):** zweite Region Fürth, Feld `kreis`, Reihenfolge des Entdeckens (Nachtrag unten). **Ergänzt durch ADR 0047 (2026-12-26, Plan 0069):** Feld `reader` an der Programmseite (Nachtrag unten). **Ergänzt durch ADR 0048 (2026-12-26, Plan 0070):** Feld `detail` an der Programmseite (Nachtrag unten).
+Status: angenommen (2026-10-10), mit Plan 0031. Ergänzt ADR 0003 (Geo-Prüfung je Region statt fester bbox), ADR 0006 (Katalogformat) und ADR 0024 (`notes` ist Protokoll; `adapter` wird für `aggregator` Pflicht). **Ergänzt durch ADR 0029 (Plan 0036):** zweite Region Fürth, Feld `kreis`, Reihenfolge des Entdeckens (Nachtrag unten). **Ergänzt durch ADR 0048 (2026-12-26, Plan 0070):** Feld `detail` an der Programmseite (Nachtrag unten).
 
 ## Kontext
 
@@ -44,10 +44,6 @@ Status: angenommen (2026-10-10), mit Plan 0031. Ergänzt ADR 0003 (Geo-Prüfung 
 - Mit Fürth kommt das Feld `kreis` (Startgebiet der Wegzeit); Ferienland und Kamera kommen weiter nicht, weil nichts sie liest. `REGION_IDS` legt jetzt auch die Reihenfolge des Entdeckens fest (spezifischere Region zuerst).
 - Die Stadtwahl bleibt auch mit zwei Regionen ungespeichert (ADR 0029, Punkt 5).
 
-## Nachtrag (2026-12-26, Plan 0069, ADR 0047): `reader`
-
-Eine Programmseite kann einen festen Leser nennen (`reader`, heute nur `fbs`). Dann liest sie Code statt des Modells. Erlaubt ist das nur bei `kind: html` und `use: termine`, ohne `render` und ohne `request`. Der `hint` bleibt stehen: Fällt der Leser aus, stellt eine gelöschte Zeile die Seite zurück aufs Modell. Der Auszug für die anderen Seiten des Anbieters nennt das Feld nicht.
-
 ## Nachtrag (2026-12-26, Plan 0070, ADR 0048): `detail`
 
-Eine Terminseite kann mit `detail` den Anfang der Adressen nennen, unter denen sie ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`). Der Nachtlauf liest dann die verlinkten Seiten mit. Erlaubt ist das nur bei `kind: html` und `use: termine`, ohne `reader`, auf derselben Website und mit Pfad oder Query; die bloße Startseite träfe jeden Link. Der Auszug für die anderen Seiten des Anbieters nennt das Feld nicht, eine Änderung liest also nur diese eine Seite neu.
+Eine Terminseite kann mit `detail` den Anfang der Adressen nennen, unter denen sie ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`). Der Nachtlauf liest dann die verlinkten Seiten mit. Erlaubt ist das nur bei `kind: html` und `use: termine`, auf derselben Website und mit Pfad oder Query; die bloße Startseite träfe jeden Link. Der Auszug für die anderen Seiten des Anbieters nennt das Feld nicht, eine Änderung liest also nur diese eine Seite neu.

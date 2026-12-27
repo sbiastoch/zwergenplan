@@ -1,0 +1,789 @@
+{
+  "kinds": [
+    "html",
+    "folgelesung"
+  ],
+  "traps": [
+    "ab-3-jahren",
+    "eltern-ohne-kind"
+  ],
+  "synthetic": true,
+  "origin": "von Hand gebaut am 2026-12-27 (fiktiver Anbieter, Plan 0071)",
+  "providerId": "kinderhaus-beispiel",
+  "catalog": {
+    "id": "kinderhaus-beispiel",
+    "publicId": "ep6a2uyk",
+    "role": "anbieter",
+    "region": "nuernberg",
+    "name": "Kinderhaus Beispiel (fiktiv)",
+    "url": "https://example.org/kinderhaus",
+    "programme": [
+      {
+        "url": "https://example.org/kinderhaus/kurse",
+        "kind": "html",
+        "use": "termine"
+      }
+    ],
+    "availability": {
+      "shown": "ja",
+      "how": "Platzangabe je Kurs"
+    },
+    "verified": "2026-12-21",
+    "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+    },
+    "venues": [
+      {
+        "id": "kinderhaus-beispiel",
+        "name": "Kinderhaus Beispiel (fiktiv)",
+        "address": "Ahornweg 4, 90402 Nürnberg",
+        "district": "Altstadt",
+        "geo": {
+          "lat": 49.4521,
+          "lon": 11.0767
+        }
+      }
+    ]
+  },
+  "today": "2026-12-21",
+  "text": "## Seite 1: https://example.org/kinderhaus/kurse (html)\n## TEXT\nZum Inhalt springen\nKinderhaus Beispiel\nStartseite\nKurse\nÜber uns\nKontakt\nKursprogramm Januar bis April 2027\nStand: 21.12.2026\nVom 23.12.2026 bis 06.01.2027 ist unser Büro geschlossen. Anmelden können Sie sich trotzdem.\nAlle Kurse brauchen eine Anmeldung. Die Gebühr gilt für den ganzen Kurs.\nKurs KH 101\nPEKiP – für Babys, geboren Juni bis August 2026\nWir spielen im warmen Raum, die Babys sind nackt. Eltern lernen Anregungen für jede Entwicklungsstufe kennen.\nMontag, 9.00–10.30 Uhr, 10 Termine\n11.01.2027, 18.01.2027, 25.01.2027, 01.02.2027, 15.02.2027, 22.02.2027, 01.03.2027, 08.03.2027, 15.03.2027, 22.03.2027\nLeitung: Anna Beispiel\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 98 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 103\nBabymassage – für Babys ab 6 Wochen bis 6 Monate\nSanfte Griffe gegen Bauchweh und für ruhigen Schlaf. Bitte ein Handtuch mitbringen.\nDienstag, 9.30–10.30 Uhr, 5 Termine\n12.01.2027, 19.01.2027, 26.01.2027, 02.02.2027, 09.02.2027\nLeitung: Berta Muster\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 55 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 105\nMusik für die Kleinsten – für Kinder von 18 Monaten bis 3 Jahren mit einem Elternteil\nLieder, Kniereiter und erste Instrumente. Ältere Geschwister bitte vorher anmelden.\nMittwoch, 10.00–10.45 Uhr, 8 Termine\n13.01.2027, 20.01.2027, 27.01.2027, 03.02.2027, 17.02.2027, 24.02.2027, 03.03.2027, 10.03.2027\nLeitung: Carla Klang\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 72 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 106\nEltern-Kind-Turnen – für Kinder von 1 bis 3 Jahren\nKlettern, balancieren, rutschen: Wir bauen jede Woche eine neue Bewegungslandschaft.\nDonnerstag, 16.00–17.00 Uhr, 10 Termine\n14.01.2027, 21.01.2027, 28.01.2027, 04.02.2027, 18.02.2027, 25.02.2027, 04.03.2027, 11.03.2027, 18.03.2027, 25.03.2027\nLeitung: Dora Sprung\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 65 €\nNur noch wenige Plätze\nZur Anmeldung\nKurs KH 107\nBabyschwimmen – für Babys von 4 bis 12 Monaten\nDas Wasser ist 32 Grad warm. Im Preis ist der Eintritt für ein Elternteil enthalten.\nFreitag, 14.00–14.45 Uhr, 8 Termine\n15.01.2027, 22.01.2027, 29.01.2027, 05.02.2027, 19.02.2027, 26.02.2027, 05.03.2027, 12.03.2027\nLeitung: Emil Welle\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 112 €\nAusgebucht, Warteliste möglich\nZur Anmeldung\nKurs KH 108\nRückbildung am Abend – für Mütter, bitte ohne Baby\nBeckenboden, Rücken und Haltung. Die Kurse der Krankenkassen erstatten wir nicht.\nDienstag, 19.30–20.45 Uhr, 8 Termine\n12.01.2027, 19.01.2027, 26.01.2027, 02.02.2027, 16.02.2027, 23.02.2027, 02.03.2027, 09.03.2027\nLeitung: Fatma Kraft\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 95 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 109\nSpielgruppe Wichtel – für Kinder von 12 bis 24 Monaten\nFreies Spiel, ein gemeinsames Frühstück und zum Abschluss ein Lied im Kreis.\nDonnerstag, 9.30–11.00 Uhr, 8 Termine\n14.01.2027, 21.01.2027, 28.01.2027, 04.02.2027, 18.02.2027, 25.02.2027, 04.03.2027, 11.03.2027\nLeitung: Gerda Garten\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 60 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 110\nSpielgruppe Zwerge – für Kinder von 8 bis 14 Monaten\nKrabbeln, greifen, staunen. Die Eltern tauschen sich bei einer Tasse Tee aus.\nDonnerstag, 11.00–12.00 Uhr, 7 Termine\n14.01.2027, 21.01.2027, 04.02.2027, 18.02.2027, 25.02.2027, 04.03.2027, 11.03.2027\nLeitung: Gerda Garten\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 60 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 111\nTrageberatung in der Gruppe – für Eltern mit Baby bis 12 Monate\nTücher und Tragehilfen zum Ausprobieren. Das Baby kommt mit.\nSamstag, 10.00–12.00 Uhr, 1 Termin\n30.01.2027\nLeitung: Hanna Tuch\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 25 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 112\nBeikost für Einsteiger – für Eltern, Babys sind willkommen\nDer erste Brei: Was, wann und wie viel? Mit Kochbeispielen und Kostproben.\nSamstag, 14.00–16.00 Uhr, 1 Termin\n06.02.2027\nLeitung: Ina Brei\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 18 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 113\nKunst mit Kleinkindern – für Kinder von 18 Monaten bis 3 Jahren\nMit Fingerfarben, Kleister und großen Bögen Papier. Kleidung, die schmutzig werden darf.\nMittwoch, 15.30–16.30 Uhr, 4 Termine\n17.02.2027, 24.02.2027, 03.03.2027, 10.03.2027\nLeitung: Jana Farbe\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 40 €\nDer Kurs fällt leider aus.\nZur Anmeldung\nKurs KH 114\nErste Hilfe am Kleinkind – für Eltern, ohne Kinder\nWiederbelebung, Fieberkrampf, Verschlucken. Mit Übungen an der Puppe.\nSamstag, 9.00–13.00 Uhr, 1 Termin\n06.03.2027\nLeitung: Karl Retter\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 45 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 115\nOsterbasteln für die Kleinsten – für Kinder ab 18 Monaten bis 3 Jahre mit Begleitung\nWir drucken mit Kartoffeln und kleben bunte Eier.\nFreitag, 15.00–16.30 Uhr, 1 Termin\n19.03.2027\nLeitung: Jana Farbe\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 8 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 116\nBabyzeichen – für Babys von 6 bis 14 Monaten\nSich verständigen, bevor die ersten Worte kommen: mit Liedern, Reimen und Handzeichen.\nDienstag, 11.00–11.45 Uhr, 6 Termine\n19.01.2027, 26.01.2027, 02.02.2027, 16.02.2027, 23.02.2027, 02.03.2027\nLeitung: Lena Hand\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 58 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 117\nKinderyoga – für Kinder von 4 bis 6 Jahren\nWir werden Katze, Baum und Berg.\nDienstag, 15.00–15.45 Uhr, 6 Termine\n19.01.2027, 26.01.2027, 02.02.2027, 16.02.2027, 23.02.2027, 02.03.2027\nLeitung: Mia Stille\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 52 €\nNoch Plätze frei\nZur Anmeldung\nKurs KH 102\nPEKiP – für Babys, geboren März bis Mai 2026\nWir spielen im warmen Raum, die Babys sind nackt. Eltern lernen Anregungen für jede Entwicklungsstufe kennen.\nMontag, 11.00–12.30 Uhr, 10 Termine\n11.01.2027, 18.01.2027, 25.01.2027, 01.02.2027, 15.02.2027, 22.02.2027, 01.03.2027, 08.03.2027, 15.03.2027, 22.03.2027\nLeitung: Anna Beispiel\nKinderhaus Beispiel, Ahornweg 4, 90402 Nürnberg\nGebühr: 98 €\nNur noch wenige Plätze\nZur Anmeldung\nFragen? Rufen Sie uns an: 0911 0000000, montags bis donnerstags 9 bis 12 Uhr.\nNewsletter abonnieren\nImpressum\nDatenschutz",
+  "candidates": [],
+  "pageUrls": [
+    "https://example.org/kinderhaus/kurse"
+  ],
+  "before": {
+    "seite:https://example.org/kinderhaus/kurse": {
+      "events": [
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "PEKiP – Babys geb. Juni–August 2026, Montag 9:00 Uhr",
+          "summary": "Spielerische Bewegungs- und Entwicklungsanregungen für Babys im warmen Raum, dazu Austausch für Eltern.",
+          "topics": [
+            "pekip"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "98 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "babykurse",
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-11T09:00",
+                "end": "2027-01-11T10:30"
+              },
+              {
+                "start": "2027-01-18T09:00",
+                "end": "2027-01-18T10:30"
+              },
+              {
+                "start": "2027-01-25T09:00",
+                "end": "2027-01-25T10:30"
+              },
+              {
+                "start": "2027-02-01T09:00",
+                "end": "2027-02-01T10:30"
+              },
+              {
+                "start": "2027-02-15T09:00",
+                "end": "2027-02-15T10:30"
+              },
+              {
+                "start": "2027-02-22T09:00",
+                "end": "2027-02-22T10:30"
+              },
+              {
+                "start": "2027-03-01T09:00",
+                "end": "2027-03-01T10:30"
+              },
+              {
+                "start": "2027-03-08T09:00",
+                "end": "2027-03-08T10:30"
+              },
+              {
+                "start": "2027-03-15T09:00",
+                "end": "2027-03-15T10:30"
+              },
+              {
+                "start": "2027-03-22T09:00",
+                "end": "2027-03-22T10:30"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "PEKiP – Babys geb. März–Mai 2026, Montag 11:00 Uhr",
+          "summary": "Bewegungs- und Spielangebot für Babys im warmen Raum, Anregungen für Eltern zu jeder Entwicklungsstufe.",
+          "topics": [
+            "pekip"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "98 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "babykurse",
+          "availability": {
+            "status": "wenige",
+            "note": "Nur noch wenige Plätze"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-11T11:00",
+                "end": "2027-01-11T12:30"
+              },
+              {
+                "start": "2027-01-18T11:00",
+                "end": "2027-01-18T12:30"
+              },
+              {
+                "start": "2027-01-25T11:00",
+                "end": "2027-01-25T12:30"
+              },
+              {
+                "start": "2027-02-01T11:00",
+                "end": "2027-02-01T12:30"
+              },
+              {
+                "start": "2027-02-15T11:00",
+                "end": "2027-02-15T12:30"
+              },
+              {
+                "start": "2027-02-22T11:00",
+                "end": "2027-02-22T12:30"
+              },
+              {
+                "start": "2027-03-01T11:00",
+                "end": "2027-03-01T12:30"
+              },
+              {
+                "start": "2027-03-08T11:00",
+                "end": "2027-03-08T12:30"
+              },
+              {
+                "start": "2027-03-15T11:00",
+                "end": "2027-03-15T12:30"
+              },
+              {
+                "start": "2027-03-22T11:00",
+                "end": "2027-03-22T12:30"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Babymassage (6 Wochen–6 Monate), Dienstag 9:30 Uhr",
+          "summary": "Sanfte Massagegriffe gegen Bauchweh und für ruhigen Schlaf. Bitte ein Handtuch mitbringen.",
+          "topics": [
+            "babymassage"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "55 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "babykurse",
+          "age": {
+            "minMonths": 1,
+            "maxMonths": 6
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-12T09:30",
+                "end": "2027-01-12T10:30"
+              },
+              {
+                "start": "2027-01-19T09:30",
+                "end": "2027-01-19T10:30"
+              },
+              {
+                "start": "2027-01-26T09:30",
+                "end": "2027-01-26T10:30"
+              },
+              {
+                "start": "2027-02-02T09:30",
+                "end": "2027-02-02T10:30"
+              },
+              {
+                "start": "2027-02-09T09:30",
+                "end": "2027-02-09T10:30"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Musik für die Kleinsten (6–18 Monate), Mittwoch 9:00 Uhr",
+          "summary": "Lieder, Kniereiter und erste Instrumente gemeinsam mit einem Elternteil. Ältere Geschwister bitte vorher anmelden.",
+          "topics": [
+            "musik",
+            "singen"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "72 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "musik",
+          "age": {
+            "minMonths": 6,
+            "maxMonths": 18
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-13T09:00",
+                "end": "2027-01-13T09:45"
+              },
+              {
+                "start": "2027-01-20T09:00",
+                "end": "2027-01-20T09:45"
+              },
+              {
+                "start": "2027-01-27T09:00",
+                "end": "2027-01-27T09:45"
+              },
+              {
+                "start": "2027-02-03T09:00",
+                "end": "2027-02-03T09:45"
+              },
+              {
+                "start": "2027-02-17T09:00",
+                "end": "2027-02-17T09:45"
+              },
+              {
+                "start": "2027-02-24T09:00",
+                "end": "2027-02-24T09:45"
+              },
+              {
+                "start": "2027-03-03T09:00",
+                "end": "2027-03-03T09:45"
+              },
+              {
+                "start": "2027-03-10T09:00",
+                "end": "2027-03-10T09:45"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Musik für die Kleinsten (18 Monate–3 Jahre), Mittwoch 10:00 Uhr",
+          "summary": "Lieder, Kniereiter und erste Instrumente gemeinsam mit einem Elternteil. Ältere Geschwister bitte vorher anmelden.",
+          "topics": [
+            "musik",
+            "singen"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "72 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "musik",
+          "age": {
+            "minMonths": 18,
+            "maxMonths": 36
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-13T10:00",
+                "end": "2027-01-13T10:45"
+              },
+              {
+                "start": "2027-01-20T10:00",
+                "end": "2027-01-20T10:45"
+              },
+              {
+                "start": "2027-01-27T10:00",
+                "end": "2027-01-27T10:45"
+              },
+              {
+                "start": "2027-02-03T10:00",
+                "end": "2027-02-03T10:45"
+              },
+              {
+                "start": "2027-02-17T10:00",
+                "end": "2027-02-17T10:45"
+              },
+              {
+                "start": "2027-02-24T10:00",
+                "end": "2027-02-24T10:45"
+              },
+              {
+                "start": "2027-03-03T10:00",
+                "end": "2027-03-03T10:45"
+              },
+              {
+                "start": "2027-03-10T10:00",
+                "end": "2027-03-10T10:45"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Eltern-Kind-Turnen (1–3 Jahre), Donnerstag 16:00 Uhr",
+          "summary": "Klettern, Balancieren und Rutschen an einer Bewegungslandschaft, die jede Woche neu aufgebaut wird.",
+          "topics": [
+            "eltern-kind-turnen",
+            "bewegung"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "65 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "bewegung",
+          "age": {
+            "minMonths": 12,
+            "maxMonths": 36
+          },
+          "availability": {
+            "status": "wenige",
+            "note": "Nur noch wenige Plätze"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-14T16:00",
+                "end": "2027-01-14T17:00"
+              },
+              {
+                "start": "2027-01-21T16:00",
+                "end": "2027-01-21T17:00"
+              },
+              {
+                "start": "2027-01-28T16:00",
+                "end": "2027-01-28T17:00"
+              },
+              {
+                "start": "2027-02-04T16:00",
+                "end": "2027-02-04T17:00"
+              },
+              {
+                "start": "2027-02-18T16:00",
+                "end": "2027-02-18T17:00"
+              },
+              {
+                "start": "2027-02-25T16:00",
+                "end": "2027-02-25T17:00"
+              },
+              {
+                "start": "2027-03-04T16:00",
+                "end": "2027-03-04T17:00"
+              },
+              {
+                "start": "2027-03-11T16:00",
+                "end": "2027-03-11T17:00"
+              },
+              {
+                "start": "2027-03-18T16:00",
+                "end": "2027-03-18T17:00"
+              },
+              {
+                "start": "2027-03-25T16:00",
+                "end": "2027-03-25T17:00"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Babyschwimmen (4–12 Monate), Freitag 14:00 Uhr",
+          "summary": "Babyschwimmen im 32 Grad warmen Wasser; im Preis ist der Eintritt für ein Elternteil enthalten.",
+          "topics": [
+            "babyschwimmen"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "112 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "wasser",
+          "age": {
+            "minMonths": 4,
+            "maxMonths": 12
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-15T14:00",
+                "end": "2027-01-15T14:45"
+              },
+              {
+                "start": "2027-01-22T14:00",
+                "end": "2027-01-22T14:45"
+              },
+              {
+                "start": "2027-01-29T14:00",
+                "end": "2027-01-29T14:45"
+              },
+              {
+                "start": "2027-02-05T14:00",
+                "end": "2027-02-05T14:45"
+              },
+              {
+                "start": "2027-02-19T14:00",
+                "end": "2027-02-19T14:45"
+              },
+              {
+                "start": "2027-02-26T14:00",
+                "end": "2027-02-26T14:45"
+              },
+              {
+                "start": "2027-03-05T14:00",
+                "end": "2027-03-05T14:45"
+              },
+              {
+                "start": "2027-03-12T14:00",
+                "end": "2027-03-12T14:45"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Spielgruppe Wichtel (12–24 Monate), Donnerstag 9:00 Uhr",
+          "summary": "Freies Spiel, ein gemeinsames Frühstück und zum Abschluss ein Lied im Kreis.",
+          "topics": [
+            "spielgruppe",
+            "eltern-kind-gruppe"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "60 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "krabbel-spielgruppen",
+          "age": {
+            "minMonths": 12,
+            "maxMonths": 24
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-14T09:00",
+                "end": "2027-01-14T10:30"
+              },
+              {
+                "start": "2027-01-21T09:00",
+                "end": "2027-01-21T10:30"
+              },
+              {
+                "start": "2027-01-28T09:00",
+                "end": "2027-01-28T10:30"
+              },
+              {
+                "start": "2027-02-04T09:00",
+                "end": "2027-02-04T10:30"
+              },
+              {
+                "start": "2027-02-18T09:00",
+                "end": "2027-02-18T10:30"
+              },
+              {
+                "start": "2027-02-25T09:00",
+                "end": "2027-02-25T10:30"
+              },
+              {
+                "start": "2027-03-04T09:00",
+                "end": "2027-03-04T10:30"
+              },
+              {
+                "start": "2027-03-11T09:00",
+                "end": "2027-03-11T10:30"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Spielgruppe Zwerge (8–14 Monate), Donnerstag 11:00 Uhr",
+          "summary": "Krabbeln und Greifen, die Eltern tauschen sich bei einer Tasse Tee aus.",
+          "topics": [
+            "krabbelgruppe",
+            "eltern-kind-gruppe"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "60 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "krabbel-spielgruppen",
+          "age": {
+            "minMonths": 8,
+            "maxMonths": 14
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-14T11:00",
+                "end": "2027-01-14T12:00"
+              },
+              {
+                "start": "2027-01-21T11:00",
+                "end": "2027-01-21T12:00"
+              },
+              {
+                "start": "2027-01-28T11:00",
+                "end": "2027-01-28T12:00"
+              },
+              {
+                "start": "2027-02-04T11:00",
+                "end": "2027-02-04T12:00"
+              },
+              {
+                "start": "2027-02-18T11:00",
+                "end": "2027-02-18T12:00"
+              },
+              {
+                "start": "2027-02-25T11:00",
+                "end": "2027-02-25T12:00"
+              },
+              {
+                "start": "2027-03-04T11:00",
+                "end": "2027-03-04T12:00"
+              },
+              {
+                "start": "2027-03-11T11:00",
+                "end": "2027-03-11T12:00"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Trageberatung in der Gruppe (bis 12 Monate), Sa 23.01.2027",
+          "summary": "Tragetücher und Tragehilfen ausprobieren; das Baby kommt mit. Einzeltermin.",
+          "topics": [
+            "beratung"
+          ],
+          "format": "einmalig",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "25 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "babykurse",
+          "age": {
+            "minMonths": 0,
+            "maxMonths": 12
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-01-23T10:00",
+                "end": "2027-01-23T12:00"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Beikost für Einsteiger, Samstag 06.02.2027",
+          "summary": "Einstieg in die Beikost: was, wann und wie viel, mit Kochbeispielen und Kostproben. Babys sind willkommen. Einzeltermin.",
+          "topics": [
+            "beikost"
+          ],
+          "format": "einmalig",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "18 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "babykurse",
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-02-06T14:00",
+                "end": "2027-02-06T16:00"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Kunst mit Kleinkindern (18 Monate–3 Jahre), Mittwoch 15:30 Uhr",
+          "summary": "Malen mit Fingerfarben, Kleister und großen Papierbögen; Kleidung, die schmutzig werden darf.",
+          "topics": [
+            "kreativ"
+          ],
+          "format": "kurs",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "40 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "buehne",
+          "age": {
+            "minMonths": 18,
+            "maxMonths": 36
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-02-17T15:30",
+                "end": "2027-02-17T16:30"
+              },
+              {
+                "start": "2027-02-24T15:30",
+                "end": "2027-02-24T16:30"
+              },
+              {
+                "start": "2027-03-03T15:30",
+                "end": "2027-03-03T16:30"
+              },
+              {
+                "start": "2027-03-10T15:30",
+                "end": "2027-03-10T16:30"
+              }
+            ]
+          }
+        },
+        {
+          "providerId": "kinderhaus-beispiel",
+          "venueId": "kinderhaus-beispiel",
+          "title": "Osterbasteln für die Kleinsten (18 Monate–3 Jahre), Fr 19.03.2027",
+          "summary": "Drucken mit Kartoffeln und Basteln bunter Ostereier. Die Kinder kommen mit einer Begleitperson.",
+          "topics": [
+            "kreativ"
+          ],
+          "format": "einmalig",
+          "registration": "mit-anmeldung",
+          "cost": "kostenpflichtig",
+          "price": "8 €",
+          "url": "https://example.org/kinderhaus/kurse",
+          "sourceUrl": "https://example.org/kinderhaus/kurse",
+          "category": "buehne",
+          "age": {
+            "minMonths": 18,
+            "maxMonths": 36
+          },
+          "availability": {
+            "status": "frei",
+            "note": "Noch Plätze frei"
+          },
+          "schedule": {
+            "kind": "dates",
+            "dates": [
+              {
+                "start": "2027-03-19T15:00",
+                "end": "2027-03-19T16:30"
+              }
+            ]
+          }
+        }
+      ],
+      "inputHash": "9b2f629b3d27c0e334fc93b27931cd11cdaa0c6e6e451ea2520eae486218d639",
+      "model": "haiku",
+      "status": "ok",
+      "checkedAt": "2026-12-20T04:00:00+01:00",
+      "changedAt": "2026-12-20T04:00:00+01:00",
+      "read": {
+        "whole": "2026-12-20T04:00:00+01:00",
+        "excerpt": "b5d3f285ef3a71c1",
+        "lines": "EhJLldwB7KFTAiP9SDW8-v0i4E0kxSnKknuyt977-cMl7s-d-N-gJheKaPVrqOzspIdR82LU3dwpT8KJBmAwWMGBWXyfnGrh1DZBGp7KBwczxhr68eR8MU5-eXfZjrTs_jMoq-xOoQKJBmAwTPTx3ayfnGrh1DZBGp7KBwczxhr68eCBmsXWeXfZjru26i42SsbGqiazcW8_l3PRo2mha_7QkLM3bI7KBwczsQ6jb_R8MU5-eXfZjrLUYhCvMtK2dm2GVGTV_fvozoI5p5OGRLe80E7KBwcz34Sho0R8MU5-eXfZjrIyYm4UE22j9X2GVGTVdcK-DyI5p5OGRLe80E7KBwcz34Sho0R8MU5-eXfZjruDFupUO5oxdvScivSR1FSPwYMyx3-0mZyQPd7KBwcza87ArwCBmsXWeXfZjrF6QTdp1NRIHAs0cW3qltHqskspH8ZOe_RFDk7KBwcz8zqVu6R8MU5-eXfZjrjE5TVPgeSZXFfZSF_Y0TzhXLwjm2DBlFRnDG7KBwcz9hcXv-R8MU5-eXfZjrN_7ZA0WZ5rl8dnXRVxfiDEmF9Z5OF2gctlrI7KBwczY-V67-R8MU5-eXfZjr0s-NAls5FSltkIdWNgzCoRsK9Z5OF2gctlrI7KBwczY-V67-R8MU5-eXfZjrNKLgFJfl6WXYLS87iB8xkqE_Px8RIsdlJdZQ7KBwczKOYQCCR8MU5-eXfZjrVg0kGhfI5Tfgr5_rQJlso0A7a-Prevf430mL7KBwczncsH2eR8MU5-eXfZjrRB5Evi0AbeLwPnjP3kmixLHvh5Lj4oZk5LYR7KBwczlifTMkR8MU5-eXfZjr48wOwpCvMxMtu6NhC21jJVuJU3vbfE_3d-6t7KBwczKfjJwoR8MU5-eXfZjrJfzJ9uMJjYbBWYUk_9tAo6ja2ROSyhZk5LYR7KBwczvM71WJR8MU5-eXfZjrH6yDWyrBb-smuKYFGS9iT88N",
+        "at": [
+          "12-21",
+          "22-31",
+          "32-41",
+          "42-51",
+          "52-61",
+          "62-71",
+          "72-81",
+          "92-101",
+          "102-111",
+          "112-121",
+          "122-131",
+          "132-141",
+          "152-161"
+        ],
+        "other": {
+          "ohne-kind": "82-91,142-151",
+          "kein-kinderangebot": "10,162"
+        }
+      },
+      "partsHash": "ba62e786b79397da4b9e636b7a2ff1b38d812d59128e4c05c198221fc0fde87e"
+    }
+  }
+}

@@ -12,8 +12,8 @@ import { proveYield } from "../lib/discover.ts";
 import { pageYield, yieldsFor } from "../lib/discover-pages.ts";
 import { type Termin, termineOf } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
+import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
 import { isV2, providerStatus } from "../lib/raw.ts";
-import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
@@ -135,8 +135,8 @@ export async function proveEntry(entry: Anbieter, ctx: ProofContext): Promise<Pr
 
 /**
  * Neuaufbau der Rohdatei mit dem endgültigen Eintrag (E4.3): derselbe Abruf, nur die Einheiten des Eintrags, in ein
- * frisches Verzeichnis. Der Auszug im Schlüssel nennt alle Seiten (`catalogExcerpt`): Fehlt eine Seite, extrahiert er
- * die übrigen neu (Abweichung, Plan 0050, S3 – Umsetzung).
+ * frisches Verzeichnis. Der Katalogauszug nennt alle Seiten (`catalogExcerpt`): Fehlt eine, werden die übrigen neu
+ * gelesen (Abweichung, Plan 0050, S3 – Umsetzung).
  */
 export function rebuildEntry(entry: Anbieter, fetched: FetchedProvider, ctx: ProofContext): Promise<Proof> {
   const ids = new Set(entry.programme.map(unitIdOf));
@@ -149,7 +149,6 @@ export function rebuildEntry(entry: Anbieter, fetched: FetchedProvider, ctx: Pro
       units,
       pages,
       text: units.map((u) => u.text).join("\n\n"),
-      allowedUrls: units.flatMap((u) => u.allowedUrls),
     },
     ctx,
   );

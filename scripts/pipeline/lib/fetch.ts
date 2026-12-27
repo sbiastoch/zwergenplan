@@ -3,12 +3,14 @@
  * Vergleich mit der Vornacht, Bericht. Das Abrufen selbst liegt in io/fetch-inputs.ts und io/browser.ts.
  */
 import { z } from "zod";
+import type { Candidate, Source } from "./candidate.ts";
 import { extractPage } from "./html-extract.ts";
 import { parseIcal } from "./ical.ts";
 import { ICAL_HEADING, inputHash, normalizeWhitespace, orderFreeHash } from "./normalize.ts";
 import type { FailureClass } from "./raw.ts";
 import { type CrawlDelayStat, renderCrawlDelay } from "./robots.ts";
 import type { PageTask } from "./select.ts";
+import { candidateSeries, icalSeries } from "./series.ts";
 
 /** Eingabe-Obergrenze je Anbieter (E3): darüber `fehler`, nie gekürzt. */
 export const MAX_INPUT_CHARS = 350_000;
@@ -29,6 +31,10 @@ const BOT_WALLS: ReadonlyArray<{ name: string; pattern: RegExp }> = [
     pattern:
       /Sicherheitsüberprüfung wird durchgeführt|Just a moment\.\.\.|Checking your browser|challenges\.cloudflare\.com/,
   },
+  {
+    name: "Imunify360",
+    pattern: /Bitte warten Sie, während Ihre Anfrage geprüft wird|Please wait while your request is being verified/,
+  },
 ];
 export function botWall(text: string): string | undefined {
   if (text.length > 5000) return undefined;
@@ -45,7 +51,7 @@ export function programmeText(kind: PageTask["kind"], body: string, finalUrl: st
       return `${jsonLd}## TEXT\n${page.text}`;
     }
     case "ical":
-      return `${ICAL_HEADING}${JSON.stringify(parseIcal(body), null, 1)}`;
+      return `${ICAL_HEADING}${icalSeries(parseIcal(body))}`;
     case "json-api":
       try {
         return JSON.stringify(JSON.parse(body), null, 1);
@@ -63,7 +69,7 @@ const PageResult = z.object({
   ok: z.boolean(),
   reason: z.string().optional(),
   chars: z.number().optional(),
-  /** Ziel nach Redirects, falls anders: erlaubte `sourceUrl` auch für `pipeline extract --from` (E4) */
+  /** Ziel nach Redirects, falls anders */
   finalUrl: z.string().optional(),
   ms: z.number(),
   /** Fehlerklasse (Plan 0048, E8); für den Vergleich der Abrufe in S3 */
@@ -90,12 +96,51 @@ export type HashesFile = z.infer<typeof HashesFile>;
 
 export type PageOutcome =
   /**
-   * `finalUrl`: Ziel nach Redirects, falls anders (erlaubte `sourceUrl`, Plan 0032, E4); `details`: verlinkte
-   * Detailseiten, nur mit `detail` im Katalog (Plan 0070, E1)
+   * `finalUrl`: Ziel nach Redirects, falls anders; `details`: verlinkte Detailseiten, nur mit `detail` im Katalog
+   * (Plan 0070, E1)
    */
   | { url: string; art: Art; ok: true; text: string; ms: number; finalUrl?: string; details?: string[] }
   /** `klasse` (Plan 0048, E8) setzt der Abruf dort, wo der Fehler entsteht; den Grundtext parst niemand */
   | { url: string; art: Art; ok: false; reason: string; ms: number; klasse: FailureClass };
+
+/** Ergebnis des Abrufs einer Einheit (`io/fetch-inputs.ts`, Plan 0048, E2). */
+export interface FetchedUnit {
+  /** Kennung (`lib/units.ts`) */
+  id: string;
+  /** `leer`: weder Seiten noch Kandidaten (etwa `kandidaten` ohne Treffer); `fehler`: eigene Seite oder Adapter */
+  status: "ok" | "leer" | "fehler";
+  reason?: string;
+  /** nur bei `fehler` aus dem Abruf der eigenen Seite (E8) */
+  klasse?: FailureClass;
+  /** abgerufene Seiten wie abgerufen (eigene Seite, dann Beilagen) */
+  pages: ReadonlyArray<{ url: string; text: string }>;
+  candidates: readonly Candidate[];
+  /** Eingabetext fürs Modell */
+  text: string;
+  /** Adressen der verlinkten Detailseiten (Plan 0070, E1) */
+  details?: readonly string[];
+}
+
+/** Ergebnis des Abrufs eines Anbieters: Einheiten, Beilagen und was auf Anbieterebene bleibt (E2). */
+export interface FetchedProvider {
+  /** Gesamtstatus des Abrufs wie früher (Bericht `hashes.json`, Ertragsbeweis des Entdeckens) */
+  status: "ok" | "leer" | "fehler";
+  reason?: string;
+  /** Eingabetext aller Seiten und Kandidaten (Ertragsbeweis: Babybezug im Text; Probe `pipeline extract`) */
+  text: string;
+  /** Gesamtsicht für Probe und `eval freeze`: alle abgerufenen Seiten und Kandidaten */
+  pages: ReadonlyArray<{ url: string; text: string }>;
+  candidates: readonly Candidate[];
+  /** `seiten`: eigene Programmseiten (Kandidaten ergänzen); `kandidaten`: nur Kandidaten (`coveredBy`, `skipCrawl`) */
+  via: "seiten" | "kandidaten";
+  /** Adapter des Sammelkalenders aus `coveredBy` */
+  ownAdapter?: Source;
+  /** Sammelkalender dieses Laufs mit Ausfall oder Teilausfall (Warnungen), mit Grund */
+  adapterIssues: Partial<Record<Source, string>>;
+  units: readonly FetchedUnit[];
+  /** Abruf der Beilagen (`use: verfuegbarkeit`) je Kennung */
+  beilagen: Readonly<Record<string, { ok: true } | { ok: false; reason: string; klasse: FailureClass }>>;
+}
 
 /** Fehlerklasse aus dem HTTP-Status (E8): 404 und 410 sind dauerhaft, alles andere vorübergehend. */
 export const failureClassOf = (status: number | undefined): FailureClass =>
@@ -110,7 +155,7 @@ export const pageSection = (n: number, p: { url: string; art: Art; text: string 
 /** Eingabe eines Anbieters: normalisierter Text aller Seiten plus Kandidaten, Hash und Status (E3). */
 export function assembleProvider(input: {
   pages: readonly PageOutcome[];
-  candidates: readonly unknown[];
+  candidates: readonly Candidate[];
   /** Ausfall des Sammelkalenders, über den der Anbieter seine Termine bekommt */
   adapterFailure?: string;
 }): { entry: ProviderFetch; text: string } {
@@ -136,7 +181,7 @@ export function assembleProvider(input: {
   const doc = [
     ...fetched.map((p, i) => pageSection(i + 1, p)),
     ...(input.candidates.length > 0
-      ? [`## Kandidaten (${input.candidates.length})\n${input.candidates.map((c) => JSON.stringify(c)).join("\n")}`]
+      ? [`## Kandidaten (${input.candidates.length})\n${input.candidates.map(candidateSeries).join("\n")}`]
       : []),
   ].join("\n\n");
   if (doc.length > MAX_INPUT_CHARS)

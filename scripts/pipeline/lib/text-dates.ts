@@ -1,4 +1,9 @@
-/** Deutsche Datumsangaben im Seitentext, gemeinsam für den Seitenfinder und den Beginn von Kursen (Plan 0070, E3), rein. */
+/**
+ * Deutsche Angaben von Tag und Uhrzeit im Seitentext, rein: für den Seitenfinder, den Beginn von Kursen (Plan 0070, E3)
+ * und die Fundstellen (Plan 0071).
+ */
+
+import { isIsoDate, isoWeekday, toBerlinIso } from "../../../src/domain/time.ts";
 
 export interface TextDate {
   day: number;
@@ -55,4 +60,189 @@ export function textDates(text: string): TextDate[] {
   ].flatMap(({ day, month, year }) =>
     day >= 1 && day <= 31 && month >= 1 && month <= 12 ? [{ day, month, ...(year ? { year } : {}) }] : [],
   );
+}
+
+/** `2027-01-15`, auch in einem Zeitpunkt, und `20270115T…` aus iCal */
+const ISO_DAY = /\b(20\d{2})(?:-(\d{2})-(\d{2})|(\d{2})(\d{2})T)/g;
+/** „15. 01. 2027“; diese und die folgenden Formen zählt der Seitenfinder nicht, seine Schwellen sind ohne sie gemessen */
+const SPACED = /\b(\d{1,2})\.\s(\d{1,2})\.(?!\d)(?:\s(\d{4})\b)?/g;
+/** „22.09-24.11.2026“: Vor dem Ende des Zeitraums fehlt dem Anfang manchmal der zweite Punkt */
+const SPAN_START = /(?<![\d.])(\d{1,2})\.(\d{1,2})(?=\s*[-–]\s*\d{1,2}\.\d{1,2}\.\d{2,4}\b)/g;
+/**
+ * „11., 18. und 25. Januar“, „11./18.01.“: Tage, deren Monat erst am Ende der Aufzählung steht. Folgt die Zahl selbst
+ * auf einen Tag, ist sie ein Monat („01.11. – 17.12.“)
+ */
+const LISTED =
+  /(?<!\d\.\s?)\b((?:\d{1,2}\.\s*(?:[,/&+–-]|und|u\.|bis)\s*)+)(\d{1,2}\.\s*[\p{L}\d]+\.?(?:\s*\d{2,4}\b)?)/gu;
+/** Uhr der Seite, erkennbar an den Sekunden („26.12.26 08:47:33“): Sie nennt jeden Tag den heutigen */
+const PAGE_CLOCK = /\b\d{1,2}\.\d{1,2}\.\d{2,4},?\s+\d{1,2}:\d{2}:\d{2}\b/g;
+
+const pad = (n: number | string) => String(n).padStart(2, "0");
+const dayOf = (year: string | undefined, month: number, day: number) =>
+  `${year ? `${year.length === 2 ? "20" : ""}${year}-` : ""}${pad(month)}-${pad(day)}`;
+
+/** Alle Tage, die der Text nennt: `JJJJ-MM-TT`, ohne Jahr `MM-TT`; auf Kursseiten steht es oft nicht dabei */
+export function statedDays(source: string): Set<string> {
+  const text = source.replace(PAGE_CLOCK, " ");
+  return new Set([
+    ...textDates(text).map(({ year, month, day }) => dayOf(year, month, day)),
+    ...[...text.matchAll(SPACED)].map((m) => dayOf(m[3], Number(m[2]), Number(m[1]))),
+    ...[...text.matchAll(SPAN_START)].map((m) => dayOf(undefined, Number(m[2]), Number(m[1]))),
+    ...[...text.matchAll(ISO_DAY)].map((m) => dayOf(m[1], Number(m[2] ?? m[4]), Number(m[3] ?? m[5]))),
+    ...[...text.matchAll(LISTED)].flatMap(([, days = "", last = ""]) =>
+      [...statedDays(last)].flatMap((d) => (days.match(/\d+/g) ?? []).map((n) => `${d.slice(0, -2)}${pad(n)}`)),
+    ),
+  ]);
+}
+
+/** Ein Tag in einem Zeitraum, auch ohne Monat („vom 11. bis 25. Januar“) */
+const SPAN_DAY = String.raw`\d{1,2}\.(?:\s?(?:\d{1,2}\.|[a-zä]{3,9}\.?))?(?:\s?(?:\d{4}|\d{2}))?(?!\d)`;
+const SPAN = new RegExp(
+  String.raw`(${SPAN_DAY})\s*(?:[-–—]|bis(?:\s+zum)?)\s*(?:\p{L}+[.,]?\s+){0,2}(${SPAN_DAY})`,
+  "giu",
+);
+
+/** Eine Veranstaltung im JSON-LD der Seite: `"start": "2027-03-20T00:00:00+01:00", "end": "2027-05-22"` */
+const DATA_SPAN = /"start": "(\d{4})-(\d{2})-(\d{2})[^"]*",\s*"end": "(\d{4})-(\d{2})-(\d{2})/g;
+/** Schreibt Zeiträume einheitlich: aus Datenfeldern, und am Anfang mit dem fehlenden Punkt */
+const punctuated = (text: string) => text.replace(SPAN_START, "$&.").replace(DATA_SPAN, "$3.$2.$1 – $6.$5.$4 ");
+/** Zeiträume, von denen der Text Anfang und Ende nennt, ohne Jahr (`MM-TT`), denn das steht oft nur am Ende */
+const statedSpans = (text: string) =>
+  [...punctuated(text).matchAll(SPAN)].flatMap(([, first = "", last = ""]) => {
+    const to = [...statedDays(last)][0]?.slice(-5);
+    if (!to) return [];
+    return [
+      { from: [...statedDays(first)][0]?.slice(-5) ?? `${to.slice(0, 3)}${pad(Number.parseInt(first, 10))}`, to },
+    ];
+  });
+
+/** Auch über Neujahr */
+const covers = ({ from, to }: { from: string; to: string }, own: string) =>
+  from <= to ? from <= own && own <= to : from <= own || own <= to;
+
+/** Liegt der Tag (`JJJJ-MM-TT`) in einem Zeitraum, von dem der Text nur Anfang und Ende nennt („Fr 08.01. – 05.02.27“)? */
+export const inStatedSpan = (text: string, day: string): boolean =>
+  statedSpans(text).some((span) => covers(span, day.slice(5)));
+
+/**
+ * Zeitraum, der an diesem Tag beginnt („20.11. – 22.01.“). Beginnt dort keiner, und der Tag steht auch nicht für sich da,
+ * ist es der, in dem er liegt: Zu einem laufenden Kurs gibt das Modell manchmal den nächsten Termin an. Kommen zwei
+ * infrage, bleibt es offen
+ */
+export function statedSpan(text: string, day: string): { from: string; until: string } | undefined {
+  const own = day.slice(5);
+  const spans = statedSpans(text);
+  const alone = statedDays(punctuated(text).replace(SPAN, " "));
+  const starting = spans.filter((s) => s.from === own);
+  const fitting =
+    starting.length > 0 || alone.has(day) || alone.has(own) ? starting : spans.filter((s) => covers(s, own));
+  const [span] = fitting;
+  if (!span || fitting.some((s) => s.from !== span.from || s.to !== span.to)) return undefined;
+  const year = Number(day.slice(0, 4));
+  const from = `${year - (span.from > own ? 1 : 0)}-${span.from}`;
+  const until = `${year + (span.to < own ? 1 : 0)}-${span.to}`;
+  return isIsoDate(from) && isIsoDate(until) ? { from, until } : undefined;
+}
+
+/** Ausgeschrieben, auch „montags“ und „Dienstagnachmittag“ */
+const WEEKDAY =
+  /(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|sonnabend)(?:s|e|en)?(?:(?:vor|nach)mittags?|abends?)?(?!\p{L})/iu;
+/** Kürzel („Di“, im Stundenplan auch „DI“) nur, wo eines stehen kann: „so“ und „Do it yourself“ sind keine Tage */
+const WEEKDAY_SHORT = /(?<!\p{L})(?:Mo|Di|Mi|Do|Fr|Sa|So|MO|DI|MI|DO|FR|SA|SO)(?:[.,:]|\s*[-–+&/|]|\s+\d|$)/mu;
+const CLOCK = new RegExp(
+  [
+    // 9:30, auch in einem Zeitpunkt
+    /(?<![\d.,:])(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)|T\d{2}:?\d{2}/,
+    // 9 Uhr, 9.30 Uhr, 9 bis 10 Uhr
+    /(?<![\d.])\d{1,2}(?:[.:]\d{2})?\s*(?:(?:[-–]|bis)\s*\d{1,2}(?:[.:]\d{2})?\s*)?uhr\b/,
+    // 9.30 nur als Spanne oder allein auf der Zeile, sonst ist es ein Preis oder ein Datum
+    /(?<![\d.])\d{1,2}\.[0-5]\d\s*[-–]\s*\d{1,2}\.[0-5]\d(?![\d.])|^\s*\d{1,2}\.[0-5]\d\s*$/,
+  ]
+    .map((r) => r.source)
+    .join("|"),
+  "imu",
+);
+
+/** Nennt der Text einen Wochentag oder ein Datum? */
+export const namesDay = (text: string): boolean =>
+  WEEKDAY.test(text) || WEEKDAY_SHORT.test(text) || statedDays(text).size > 0;
+/** Nennt der Text eine Uhrzeit? */
+export const namesClock = (text: string): boolean => CLOCK.test(text);
+
+/**
+ * Kurze Zeile, die außer Wörtern nur einen Wochentag nennt, oder ein Kürzel allein auf der Zeile: Als Überschrift gilt
+ * sie oft für viele Zeilen darunter
+ */
+const DAY_HEADING =
+  /^(?:(?=.{1,40}$)\D*(?<!\p{L})(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)s?(?!\p{L})\D*|(?:mo|di|mi|do|fr|sa|so)[.:]?)$/iu;
+export const isDayHeading = (line: string): boolean => DAY_HEADING.test(line);
+
+const UNSCHEDULED =
+  /noch nicht fest|in planung|pausier|(?:termine?|infos?) (?:folg|wird noch|werden noch)|demnächst|stehen noch aus|coming (?:up )?soon/iu;
+/** Stehen die Termine noch nicht fest, oder ruht das Angebot? „In den Ferien pausiert die Gruppe“ sagt etwas anderes */
+export const saysUnscheduled = (line: string): boolean => UNSCHEDULED.test(line) && !/ferien/iu.test(line);
+
+const UTC_INSTANT = /\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z\b/g;
+/** Zeitpunkte in UTC (`2027-01-12T15:20:00Z`) als Berliner Zeit */
+export const inBerlinTime = (text: string): string =>
+  text.replace(UTC_INSTANT, (instant) => toBerlinIso(new Date(instant)).slice(0, 16));
+
+const FULL_HOURS = /(?<![\d.:])(\d{1,2})(?=\s*(?:uhr|h)\b|\s*(?:[-–—]|bis)\s*\d)/gi;
+const TWELVE_HOURS = /(?<![\d.:])(\d{1,2})(?:[.:](\d{2}))?\s*([ap])\.?m\b/gi;
+/**
+ * Alle Uhrzeiten, die der Text nennen könnte (`HH:MM`), großzügig gelesen: Damit wird nur widerlegt, was nirgends steht.
+ * „9.30“ zählt immer, „9“ vor „Uhr“ und als Anfang einer Spanne („9-10:30“).
+ */
+export function statedClocks(text: string): Set<string> {
+  const clocks: Array<[hour: number, minute: number]> = [
+    ...[...text.matchAll(/(?<!\d)(\d{1,2})[.:](\d{2})(?!\d)|T(\d{2})(\d{2})/g)].map((m): [number, number] => [
+      Number(m[1] ?? m[3]),
+      Number(m[2] ?? m[4]),
+    ]),
+    ...[...text.matchAll(FULL_HOURS)].map((m): [number, number] => [Number(m[1]), 0]),
+    ...[...text.matchAll(TWELVE_HOURS)].map((m): [number, number] => [
+      (Number(m[1]) % 12) + (m[3]?.toLowerCase() === "p" ? 12 : 0),
+      Number(m[2] ?? 0),
+    ]),
+  ];
+  return new Set(clocks.map(([hour, minute]) => `${pad(hour)}:${pad(minute)}`));
+}
+
+const WEEKDAY_NAMES = [
+  ["Mo", "montag"],
+  ["Di", "dienstag"],
+  ["Mi", "mittwoch"],
+  ["Do", "donnerstag"],
+  ["Fr", "freitag"],
+  ["Sa", "samstag|sonnabend"],
+  ["So", "sonntag"],
+].map(([short = "", long = ""]) => ({
+  short: new RegExp(String.raw`(?<!\p{L})(?:${short}|${short.toUpperCase()})(?!\p{L})`, "u"),
+  long: new RegExp(String.raw`(?<!\p{L})(?:${long})`, "iu"),
+}));
+const WEEKDAY_SPAN =
+  /(?<!\p{L})((?:mo|di|mi|do|fr|sa|so)\p{L}*)\.?\s*(?:[-–—]|bis)\s*((?:mo|di|mi|do|fr|sa|so)\p{L}*)/giu;
+const DAILY = /(?<!\p{L})(?:täglich|werktags|wochentags|jeden tag)(?!\p{L})/iu;
+
+/**
+ * Alle Wochentage, die der Text nennt (1 = Montag), ebenso großzügig: ausgeschrieben, als Kürzel, in „Mo–Fr“ und über
+ * ein Datum. Steht dessen Jahr nicht dabei, zählen dieses und das nächste.
+ */
+export function statedWeekdays(text: string, today: string): Set<number> {
+  if (DAILY.test(text)) return new Set([1, 2, 3, 4, 5, 6, 7]);
+  const numberOf = (name: string) => {
+    const short = name.slice(0, 1).toUpperCase() + name.slice(1, 2).toLowerCase();
+    return WEEKDAY_NAMES.findIndex((day) => day.short.test(short)) + 1;
+  };
+  const spans = [...text.matchAll(WEEKDAY_SPAN)].flatMap(([, first = "", last = ""]) => {
+    const from = numberOf(first);
+    return Array.from({ length: Math.max(0, numberOf(last) - from + 1) }, (_, i) => from + i);
+  });
+  const year = Number(today.slice(0, 4));
+  const days = [...statedDays(text)].flatMap((d) => (d.length === 10 ? [d] : [`${year}-${d}`, `${year + 1}-${d}`]));
+  return new Set([
+    ...WEEKDAY_NAMES.flatMap(({ short, long }, i) => (short.test(text) || long.test(text) ? [i + 1] : [])),
+    ...spans,
+    ...days.filter(isIsoDate).map(isoWeekday),
+  ]);
 }

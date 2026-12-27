@@ -1,6 +1,6 @@
 # ADR 0047 – Fester Leser und Schlüssel des Anbieters
 
-Status: **zurückgenommen** (2026-12-27, Plan 0071, E1). Kein Anbieter hat den Leser je genutzt: Der Code lag einen Tag auf `main`, ohne Eintrag im Katalog. Dateien und Befehle, die hier stehen, gibt es nicht mehr. Der Text bleibt als Begründung, warum eigener Code je Website nicht trägt.
+Status: **ersetzt durch ADR 0049** (2026-12-27, Plan 0071). Kein Anbieter hat den Leser je genutzt: Der Code lag einen Tag auf `main`, ohne Eintrag im Katalog. Dateien und Befehle, die hier stehen, gibt es nicht mehr. Der Text bleibt als Begründung, warum eigener Code je Website nicht trägt.
 
 - **Ergänzt** ADR 0022, Punkt 3: Vor den bisherigen Stufen der Zuordnung entscheidet der Schlüssel des Anbieters. **Ändert** dessen Nachtrag zu `listedAt`: Unter derselben Nummer gibt es keinen neuen Kursdurchgang.
 - **Ergänzt** ADR 0025: Eine Programmseite im Katalog kann einen `reader` nennen.

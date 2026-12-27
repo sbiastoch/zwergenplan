@@ -13,6 +13,8 @@ import {
   artOf,
   assembleProvider,
   botWall,
+  type FetchedProvider,
+  type FetchedUnit,
   failureClassOf,
   type HashesFile,
   type PageOutcome,
@@ -21,7 +23,6 @@ import {
 } from "../lib/fetch.ts";
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
-import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
@@ -267,7 +268,6 @@ export async function fetchInputs(
       text: own.text,
       pages: pages.flatMap((pg) => (pg.ok ? [{ url: pg.url, text: pg.text }] : [])),
       candidates,
-      allowedUrls: allowedOf(pages, candidates),
       via: p.via,
       ...(cover?.role === "aggregator" ? { ownAdapter: cover.adapter } : {}),
       adapterIssues,
@@ -276,13 +276,6 @@ export async function fetchInputs(
   }
   return { providers, texts, adapters, inputs };
 }
-
-const allowedOf = (pages: readonly PageOutcome[], candidates: readonly Candidate[]) => [
-  ...new Set([
-    ...pages.flatMap((pg) => (pg.ok ? [pg.url, ...(pg.finalUrl ? [pg.finalUrl] : [])] : [])),
-    ...candidates.flatMap((c) => [c.detailUrl, ...(c.ticketUrl ? [c.ticketUrl] : [])]),
-  ]),
-];
 
 /**
  * Einheiten und Beilagen eines Anbieters aus seinen Abrufen (Plan 0048, E1, E2). `pages` steht in der Reihenfolge von
@@ -326,7 +319,6 @@ export function unitInputs(
           pages: [],
           candidates,
           text: r.text,
-          allowedUrls: allowedOf([], candidates),
         },
       ];
     }
@@ -348,7 +340,6 @@ export function unitInputs(
         pages: fetched,
         candidates: [],
         text: r.text,
-        allowedUrls: allowedOf(used, []),
         ...(own.ok && own.details ? { details: own.details } : {}),
       },
     ];
@@ -390,7 +381,6 @@ export function proofInput(
     text: unit.text,
     pages: unit.pages,
     candidates: [],
-    allowedUrls: unit.allowedUrls,
     via: "seiten",
     adapterIssues: {},
     units: [unit],

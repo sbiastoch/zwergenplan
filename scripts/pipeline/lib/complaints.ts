@@ -1,0 +1,165 @@
+/**
+ * Einwände gegen eine Antwort, die der Form nach stimmt (Plan 0071, E7), rein: Sie vergleichen, was das Modell sagt, mit
+ * den Zeilen, auf die es sich beruft. Das Modell bekommt sie einmal zurück; was dann noch offen ist, steht im Bericht.
+ */
+import { isoWeekday } from "../../../src/domain/time.ts";
+import type { Placed } from "./compose.ts";
+import { detailOf } from "./details.ts";
+import { unstated, unstatedInTitle } from "./evidence.ts";
+import { formatRanges, toRanges } from "./lines.ts";
+import { isSection } from "./passages.ts";
+import { otherPlaces, type Venue } from "./place-evidence.ts";
+import type { OtherReason, RawEvent } from "./raw.ts";
+import { isRelevant, mentionsChild } from "./relevance.ts";
+import { WEEKDAYS } from "./schedule.ts";
+import { isSeriesHead, parseDateLine } from "./series.ts";
+import { coreWords, kindWords } from "./similar.ts";
+import { namesClock, namesDay, saysUnscheduled, statedClocks, statedDays, statedWeekdays } from "./text-dates.ts";
+import type { Row } from "./view.ts";
+
+const quote = (text: string) => `„${text.length > 80 ? `${text.slice(0, 79)}…` : text}“`;
+/** Nennt die Zeile kleine Kinder? „2027-10-31“ läse der Filter als „0–3“, und Rückbildung gibt es auch ohne Baby */
+const namesChildren = (text: string) => isRelevant(text.replace(/\d+-\d+-\d+|rückbildung/giu, " "));
+const whereOf = (rows: readonly Row[]) =>
+  `${rows.length > 1 ? "Zeilen" : "Zeile"} ${formatRanges(toRanges(rows.map((r) => r.n)))} (${quote(rows[0]?.text ?? "")})`;
+
+/** Erster und letzter Tag eines Termins */
+const daysOf = ({ start, end = start }: { start: string; end?: string | undefined }): [string, string] => [
+  start.slice(0, 10),
+  end.slice(0, 10),
+];
+
+/** Zeilen mit Tag oder Uhrzeit, zu denen die Antwort nichts sagt, benachbarte beisammen */
+function unexplained(rows: readonly Row[], explained: (n: number) => boolean, reasons: ReadonlyMap<number, unknown>) {
+  const out: Row[][] = [];
+  let open: Row[] = [];
+  let seriesHasReason = false;
+  for (const row of rows) {
+    if (isSeriesHead(row.text)) seriesHasReason = reasons.has(row.n);
+    // Ein Grund am Kopf einer Reihe gilt für alle ihre Termine
+    if (explained(row.n) || (seriesHasReason && parseDateLine(row.text))) open = [];
+    else if (row.hot && !isSection(row.text) && (namesDay(row.text) || namesClock(row.text))) {
+      if (open.length === 0) out.push(open);
+      open.push(row);
+    }
+  }
+  return out;
+}
+
+/** Gründe, die nur einordnen; „abgesagt“, „vorbei“ und „ab-3“ sagen, warum ein Angebot verschwindet */
+const SORTING: ReadonlySet<OtherReason | undefined> = new Set([
+  "fremd",
+  "kein-kinderangebot",
+  "ohne-kind",
+  "ohne-termin",
+]);
+/** So weit stehen Name, Tag und Uhrzeit eines Angebots höchstens auseinander */
+const ENTRY = 5;
+
+/** Wochentag und Uhrzeit seiner Termine */
+const slotsOf = ({ schedule: s }: Pick<RawEvent, "schedule">) =>
+  s.kind === "dates"
+    ? s.dates.map((d) => ({ weekday: isoWeekday(d.start.slice(0, 10)), clock: d.start.slice(11) }))
+    : (s.kind === "weekly" ? s.weekdays : [s.weekday]).map((w) => ({
+        weekday: WEEKDAYS.indexOf(w) + 1,
+        clock: s.start,
+      }));
+
+/**
+ * Zeile mit seiner Uhrzeit, bei der auch sein Wochentag und mehr als die Hälfte der Wörter seines Titels stehen; eines
+ * allein ist oft der Ort („Führung im Opernhaus“). Nennt die Zeile selbst keinen Wochentag, zählt die nächste, die es tut;
+ * in einer Liste gehört der übernächste schon zum Nachbarn. (Gemessen an 1.595 Angeboten: 80 % erkannt, 5 verwechselt.)
+ */
+function stillAt(event: Pick<RawEvent, "schedule" | "title">, rows: readonly Row[], today: string): Row | undefined {
+  const core = coreWords(event.title);
+  const names = [...new Set(core.length > 0 ? core : kindWords(event.title))];
+  const slots = slotsOf(event);
+  return rows.find((row) => {
+    const clocks = statedClocks(row.text);
+    if (!slots.some((slot) => clocks.has(slot.clock))) return false;
+    const distance = (r: Row) => Math.abs(r.n - row.n);
+    const near = rows.filter((r) => distance(r) <= ENTRY).sort((a, b) => distance(a) - distance(b));
+    const weekdays = near.map((r) => statedWeekdays(r.text, today)).find((days) => days.size > 0);
+    const text = near.map((r) => r.text.toLowerCase()).join("\n");
+    return (
+      slots.some((slot) => clocks.has(slot.clock) && weekdays?.has(slot.weekday)) &&
+      names.filter((word) => text.includes(word)).length > names.length / 2
+    );
+  });
+}
+
+/** So nah steht „Termine folgen“ bei dem Angebot, das es meint; weiter weg geht es um den Nachbarn */
+const REMARK = 2;
+const unscheduledAt = (lines: readonly number[], page: Answered["page"]): Row | undefined =>
+  [...new Set(lines.flatMap((n) => Array.from({ length: 2 * REMARK + 1 }, (_, i) => n - REMARK + i)))]
+    .map((n) => ({ n, text: page[n - 1]?.text ?? "", hot: true }))
+    .find((row) => saysUnscheduled(row.text));
+
+export interface Answered {
+  /** der Stand, den die Antwort ergibt */
+  offers: readonly Placed[];
+  /** gefragte Angebote, die sie nicht wiederfindet */
+  gone: ReadonlyArray<Pick<Placed, "event" | "label">>;
+  reasons: ReadonlyMap<number, OtherReason>;
+  /** Zeilen, die dieser Aufruf zeigte */
+  rows: readonly Row[];
+  /** ganze Seite, Zeile 1 zuerst */
+  page: readonly { text: string }[];
+  /** Text der Detailseiten: Auch sie belegen Tage und Uhrzeiten */
+  details: string;
+  /** Orte des Anbieters */
+  venues: readonly Venue[];
+  /** YYYY-MM-DD in Berlin */
+  today: string;
+}
+
+export function complaintsOf({ offers, gone, reasons, rows, page, details, venues, today }: Answered): string[] {
+  const owned = new Set(offers.flatMap((o) => o.lines));
+  const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
+    (open) => `${whereOf(open)}: Tag oder Uhrzeit, aber weder in lines eines Angebots noch unter other`,
+  );
+
+  for (const { label, lines, event, answer } of offers) {
+    if (!answer) continue;
+    const text = [...lines.map((n) => page[n - 1]?.text ?? ""), detailOf(details, event.url) ?? details].join("\n");
+    const missing = unstated(event, text, today);
+    if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
+    const outdated = unstatedInTitle(event.title, text, today);
+    if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);
+    if (answer === "neu" && !mentionsChild(text))
+      out.push(
+        `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
+      );
+    const places = otherPlaces(text, event.venueId, venues);
+    if (places.length > 0)
+      out.push(`${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}`);
+    const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page);
+    if (remark)
+      out.push(
+        `${label}: ${whereOf([remark])} spricht gegen seine Termine; stimmt das, gehört es nicht dazu (ohne-termin)`,
+      );
+    const { schedule: s } = event;
+    const [from, to] = s.kind === "dates" ? (s.dates.map(daysOf).find(([a, b]) => a !== b) ?? []) : [];
+    if (to)
+      out.push(
+        `${label}: der Termin vom ${from} endet erst am ${to}; nennt die Quelle nur den ersten und den letzten Tag einer Reihe, ist es eine Wochenregel mit from und until`,
+      );
+  }
+
+  // Ob ein bekanntes Angebot dazugehört, ist schon entschieden; das Modell ordnet es sonst von Lesung zu Lesung anders ein
+  const sorted = rows.filter((r) => r.hot && SORTING.has(reasons.get(r.n)));
+  for (const { label, event } of gone) {
+    const at = stillAt(event, sorted, today);
+    if (at && !unscheduledAt([at.n], page))
+      out.push(`${label}: steht noch in ${whereOf([at])} und ist nicht weg; dass es dazugehört, ist schon entschieden`);
+  }
+
+  for (const row of rows) {
+    const reason = row.hot ? reasons.get(row.n) : undefined;
+    const future = [...statedDays(row.text)].find((d) => d.length === 10 && d >= today);
+    if (reason === "vorbei" && future) out.push(`${whereOf([row])}: ${reason}, aber der ${future} kommt erst noch`);
+    if (reason === "kein-kinderangebot" && namesChildren(row.text))
+      out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);
+  }
+  return out;
+}

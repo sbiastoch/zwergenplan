@@ -1,0 +1,288 @@
+{
+  "basis": "von Hand gebaut (synthetisch), siehe NOTES.md",
+  "window": {
+    "from": "2026-12-21",
+    "to": "2027-04-30"
+  },
+  "offers": [
+    {
+      "id": "ck7pny1x",
+      "title": "Babymassage",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "babykurse",
+      "topics": [
+        "babymassage"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-12T09:30:00+01:00",
+        "2027-01-19T09:30:00+01:00",
+        "2027-01-26T09:30:00+01:00",
+        "2027-02-02T09:30:00+01:00",
+        "2027-02-09T09:30:00+01:00"
+      ]
+    },
+    {
+      "id": "jrc5oo17",
+      "title": "Babyschwimmen",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "wasser",
+      "topics": [
+        "babyschwimmen"
+      ],
+      "availability": {
+        "status": "warteliste"
+      },
+      "starts": [
+        "2027-01-15T14:00:00+01:00",
+        "2027-01-22T14:00:00+01:00",
+        "2027-01-29T14:00:00+01:00",
+        "2027-02-05T14:00:00+01:00",
+        "2027-02-19T14:00:00+01:00",
+        "2027-02-26T14:00:00+01:00",
+        "2027-03-05T14:00:00+01:00",
+        "2027-03-12T14:00:00+01:00"
+      ]
+    },
+    {
+      "id": "yjc98yaj",
+      "title": "Babyzeichen",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "babykurse",
+      "topics": [
+        "babysignal"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-19T11:00:00+01:00",
+        "2027-01-26T11:00:00+01:00",
+        "2027-02-02T11:00:00+01:00",
+        "2027-02-16T11:00:00+01:00",
+        "2027-02-23T11:00:00+01:00",
+        "2027-03-02T11:00:00+01:00"
+      ]
+    },
+    {
+      "id": "jyqpqt3k",
+      "title": "Beikost für Einsteiger",
+      "venueId": "kinderhaus-beispiel",
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "babykurse",
+      "topics": [
+        "beikost"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-02-06T14:00:00+01:00"
+      ]
+    },
+    {
+      "id": "a433w20a",
+      "title": "Eltern-Kind-Turnen",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen"
+      ],
+      "availability": {
+        "status": "wenige"
+      },
+      "starts": [
+        "2027-01-14T16:00:00+01:00",
+        "2027-01-21T16:00:00+01:00",
+        "2027-01-28T16:00:00+01:00",
+        "2027-02-04T16:00:00+01:00",
+        "2027-02-18T16:00:00+01:00",
+        "2027-02-25T16:00:00+01:00",
+        "2027-03-04T16:00:00+01:00",
+        "2027-03-11T16:00:00+01:00",
+        "2027-03-18T16:00:00+01:00",
+        "2027-03-25T16:00:00+01:00"
+      ]
+    },
+    {
+      "id": "iuhede7j",
+      "title": "Musik für die Kleinsten (18 Monate bis 3 Jahre)",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "musik",
+      "topics": [
+        "musik"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-13T10:00:00+01:00",
+        "2027-01-20T10:00:00+01:00",
+        "2027-01-27T10:00:00+01:00",
+        "2027-02-03T10:00:00+01:00",
+        "2027-02-17T10:00:00+01:00",
+        "2027-02-24T10:00:00+01:00",
+        "2027-03-03T10:00:00+01:00",
+        "2027-03-10T10:00:00+01:00"
+      ]
+    },
+    {
+      "id": "f7c0d31l",
+      "title": "Osterbasteln für die Kleinsten",
+      "venueId": "kinderhaus-beispiel",
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "buehne",
+      "topics": [
+        "kreativ"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-03-19T15:00:00+01:00"
+      ]
+    },
+    {
+      "id": "kf26m85j",
+      "title": "PEKiP (geboren Juni bis August 2026)",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "babykurse",
+      "topics": [
+        "pekip"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-11T09:00:00+01:00",
+        "2027-01-18T09:00:00+01:00",
+        "2027-01-25T09:00:00+01:00",
+        "2027-02-01T09:00:00+01:00",
+        "2027-02-15T09:00:00+01:00",
+        "2027-02-22T09:00:00+01:00",
+        "2027-03-01T09:00:00+01:00",
+        "2027-03-08T09:00:00+01:00",
+        "2027-03-15T09:00:00+01:00",
+        "2027-03-22T09:00:00+01:00"
+      ]
+    },
+    {
+      "id": "4vhc7is3",
+      "title": "PEKiP (geboren März bis Mai 2026)",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "babykurse",
+      "topics": [
+        "pekip"
+      ],
+      "availability": {
+        "status": "wenige"
+      },
+      "starts": [
+        "2027-01-11T11:00:00+01:00",
+        "2027-01-18T11:00:00+01:00",
+        "2027-01-25T11:00:00+01:00",
+        "2027-02-01T11:00:00+01:00",
+        "2027-02-15T11:00:00+01:00",
+        "2027-02-22T11:00:00+01:00",
+        "2027-03-01T11:00:00+01:00",
+        "2027-03-08T11:00:00+01:00",
+        "2027-03-15T11:00:00+01:00",
+        "2027-03-22T11:00:00+01:00"
+      ]
+    },
+    {
+      "id": "5ntq01zf",
+      "title": "Spielgruppe Wichtel",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "spielgruppe"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-14T09:30:00+01:00",
+        "2027-01-21T09:30:00+01:00",
+        "2027-01-28T09:30:00+01:00",
+        "2027-02-04T09:30:00+01:00",
+        "2027-02-18T09:30:00+01:00",
+        "2027-02-25T09:30:00+01:00",
+        "2027-03-04T09:30:00+01:00",
+        "2027-03-11T09:30:00+01:00"
+      ]
+    },
+    {
+      "id": "dts5kl06",
+      "title": "Spielgruppe Zwerge",
+      "venueId": "kinderhaus-beispiel",
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "krabbel-spielgruppen",
+      "topics": [
+        "krabbelgruppe"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-14T11:00:00+01:00",
+        "2027-01-21T11:00:00+01:00",
+        "2027-02-04T11:00:00+01:00",
+        "2027-02-18T11:00:00+01:00",
+        "2027-02-25T11:00:00+01:00",
+        "2027-03-04T11:00:00+01:00",
+        "2027-03-11T11:00:00+01:00"
+      ]
+    },
+    {
+      "id": "zrt7yg5t",
+      "title": "Trageberatung in der Gruppe",
+      "venueId": "kinderhaus-beispiel",
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "category": "babykurse",
+      "topics": [
+        "beratung"
+      ],
+      "availability": {
+        "status": "frei"
+      },
+      "starts": [
+        "2027-01-30T10:00:00+01:00"
+      ]
+    }
+  ]
+}

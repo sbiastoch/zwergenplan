@@ -1,10 +1,10 @@
 # ADR 0048 – Kurse zeigen nur belegte Termine
 
-Status: **angenommen** (2026-12-26, mit Plan 0070), Nutzerentscheide 7 und 8 zu Plan 0065 vom 2026-12-26.
+Status: **angenommen** (2026-12-26, mit Plan 0070), Nutzerentscheide 7 und 8 zu Plan 0065 vom 2026-12-26. Geändert durch ADR 0049 (2026-12-27, Plan 0071): Der Lauf holt die Detailseiten jede Nacht und fragt nur nach dem Kurs, dessen Seite sich geändert hat; fehlt eine, bleibt ihr Kurs, wie er war. Freie Plätze gelten jetzt auch nach der Detailseite (Punkte 1 und 2, dazu die verworfene Alternative „Alle Detailseiten jede Nacht holen“). Die Regel gilt auch für Kurse, zu denen statt des Endes nur eine Anzahl dasteht, und nennen die eigenen Zeilen eines laufenden Kurses einen vergangenen Tag mit dem passenden Wochentag, ist das sein Beginn (Punkt 3). Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` oder einem Einbruch wird nichts neu gelesen (Punkt 2 und die Ergänzung zu ADR 0041). Von den Konsequenzen gelten deshalb zwei nicht mehr: „Ändert sich nur eine Detailseite“ und „Fällt eine Detailseite aus und kommt sie wieder“.
 
 - **Ändert** ADR 0026, Punkt 2, und ADR 0033: Der Nachtlauf verfolgt Links jetzt in einem Fall (Punkt 1).
 - **Ergänzt** ADR 0025: Eine Programmseite im Katalog kann mit `detail` nennen, wo ihre Kurse einzeln stehen.
-- **Ändert** ADR 0022, Nachtrag „Schlüssel des Anbieters“: Vergangene Termine kommen nur aus einem Vorstand, dessen Ende bekannt war (Punkt 5).
+- **Ändert** ADR 0022, Nachtrag „vergangene Termine“: Vergangene Termine kommen nur aus einem Vorstand, dessen Ende bekannt war (Punkt 5).
 - **Ergänzt** ADR 0041: Der Richter bekommt die Detailseiten (Punkt 4). Nach `grenze` und nach einem Einbruch wird eine Seite mit Detailseiten neu gelesen, statt ihr altes Ergebnis noch einmal vorzulegen (Punkt 6). Welche Detailseiten gerade fehlen, gehört zur Fassung (Punkt 2).
 - **Ergänzt** ADR 0031 und ADR 0044, je Punkt 1: Kennt eine Fassung eines Kurses nur den Beginn, zählt der gemeinsame Beginn (Punkt 5).
 - **Ändert** ADR 0046, Punkt 1: Nennt eine von zwei Seiten das Ende, ist es bekannt. Die Website bekommt `endKnown` und `unlistedSince` (Punkt 6).

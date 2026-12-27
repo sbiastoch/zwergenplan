@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { RawEvent } from "./raw.ts";
-import { evidencedPart, statedDays } from "./stated-start.ts";
+import { evidencedPart as evidenced } from "./stated-start.ts";
 
+/** Ohne eigene Zeilen: Nur die Seite und die letzte Lesung belegen etwas */
+const evidencedPart = (e: Parameters<typeof evidenced>[0], page: Parameters<typeof evidenced>[1], own = "") =>
+  evidenced(e, page, own);
 const freeDays = { "2027-02-10": "Winterferien" };
 const weekly = (over: Partial<Extract<RawEvent["schedule"], { kind: "weekly" }>> = {}): RawEvent["schedule"] => ({
   kind: "weekly",
@@ -33,55 +36,6 @@ const onlyStart = (start: string) => ({ schedule: { kind: "dates", dates: [{ sta
 const known12 = (over: Partial<Extract<RawEvent["schedule"], { kind: "weekly" }>>) =>
   course(weekly({ from: "2026-12-04", ...over })) as RawEvent;
 
-describe("statedDays", () => {
-  it.each([
-    ["Startdatum 15.01.2027", "2027-01-15"],
-    ["Startdatum 15.01.27", "2027-01-15"],
-    ["am 5.1. um 10 Uhr", "01-05"],
-    ["Vom 15. 01. 2027", "2027-01-15"],
-    ["Vom 15. 01.", "01-15"],
-    ["ab dem 11. JANUAR 2027", "2027-01-11"],
-    ["Mittwoch · 23. September 2026", "2026-09-23"],
-    ['"startDate": "2027-01-15T10:45:00+01:00"', "2027-01-15"],
-    ['"DTSTART": "20270115T104500"', "2027-01-15"],
-  ])("liest „%s“", (text, day) => {
-    expect([...statedDays(text)]).toEqual([day]);
-  });
-
-  it.each([
-    ["11., 18. und 25. Januar", ["01-11", "01-18", "01-25"]],
-    ["11., 18. und 25. Januar 2027", ["2027-01-11", "2027-01-18", "2027-01-25"]],
-    ["11./18./25.01.", ["01-11", "01-18", "01-25"]],
-    ["5.1., 12. und 19.1.", ["01-05", "01-12", "01-19"]],
-    ["vom 11. bis 25. Januar 2027", ["2027-01-11", "2027-01-25"]],
-    ["11./18.01. 10 Uhr", ["01-11", "01-18"]],
-    // der zweite Teil ist hier ein Monat, kein Tag
-    ["01.11. – 17.12.", ["11-01", "12-17"]],
-    ["15. 11. – 17. 12.", ["11-15", "12-17"]],
-  ])("Aufzählung „%s“", (text, days) => {
-    expect([...statedDays(text)].sort()).toEqual(days);
-  });
-
-  it.each([
-    "10.45 Uhr",
-    "Tel. 0911 1501270",
-    "Kursnummer 16301",
-    "Seite 3 von 12",
-    "32.01.2027",
-    "15.13.",
-    "1., 2. und 3. Termin",
-    "9. – 11.30 Uhr",
-  ])("„%s“ ist kein Datum", (text) => {
-    expect([...statedDays(text)]).toEqual([]);
-  });
-
-  it("die Uhr einer Seite, erkennbar an den Sekunden, belegt keinen Beginn", () => {
-    expect([...statedDays("Stand 26.12.26 08:47:33")]).toEqual([]);
-    expect([...statedDays("Stand 26.12.2026, 8:47:33 Uhr")]).toEqual([]);
-    expect([...statedDays("Fr. 15.01.2027 10:45")]).toEqual(["2027-01-15"]);
-  });
-});
-
 describe("evidencedPart", () => {
   it("steht der erste Termin mit Tag und Monat im Text, bleibt nur er", () => {
     const r = evidencedPart(course(weekly({ end: "11:15" })), page("Freitag 15.01. 10:45 – 11:15"));
@@ -102,8 +56,23 @@ describe("evidencedPart", () => {
     const text = "freitags 10:45";
     expect(part(text, weekly(), "regelmaessig")).toBeUndefined();
     expect(part(text, weekly({ until: "2027-04-09" }))).toBeUndefined();
-    expect(part(text, weekly({ count: 10 }))).toBeUndefined();
+    expect(part("freitags 10:45, ab 15.01., 10 Termine", weekly({ count: 10 }))).toBeUndefined();
     expect(part(text, { kind: "dates", dates: [{ start: "2027-01-15T10:45" }] })).toBeUndefined();
+  });
+
+  it("nennt die Seite nur eine Anzahl und keinen Beginn, sind die Termine erfunden: Wochengruppe ohne Anzahl", () => {
+    const r = evidencedPart(course(weekly({ count: 5 })), page("freitags 10:45 Uhr (5 Einheiten)"));
+    expect(r?.fields).toEqual({ ...GROUP, schedule: weekly() });
+    expect(r?.note).toMatch(/Beginn steht nicht auf der Seite/);
+    // Ein Zeitraum, der den ersten Termin einschließt, belegt ihn
+    expect(part("8.1. bis 26.2.27, freitags 10:45, 5 Termine", weekly({ count: 5 }))).toBeUndefined();
+    // Der Beginn eines anderen Tags tut es nicht
+    expect(part("Kurse ab 11.01.27, freitags 10:45", weekly({ count: 5, from: "2027-01-22" }))).toMatchObject(GROUP);
+  });
+
+  it("beginnt die Regel vor dem ersten Termin, genügt eins von beiden im Text", () => {
+    const early = weekly({ count: 5, from: "2027-01-11" });
+    expect(part("ab Montag, 11.01.27: freitags 10:45, 5 Termine", early)).toBeUndefined();
   });
 
   it("es zählt der erste Termin, nicht das genannte Datum davor", () => {
@@ -156,6 +125,12 @@ describe("evidencedPart", () => {
       expect(r?.fields).toEqual({ schedule });
     });
 
+    it("nennt die Seite nur noch die Anzahl, gelten ebenso die Termine der letzten Lesung", () => {
+      const schedule = weekly({ from: "2026-12-04", count: 8 });
+      const now = course(weekly({ from: "2026-12-26", count: 8 }));
+      expect(with_([known({ schedule })], now, "freitags 10:45, 8 Termine")?.fields).toEqual({ schedule });
+    });
+
     it("einzelne Termine sind auch ein Ende", () => {
       const schedule = {
         kind: "dates" as const,
@@ -195,6 +170,32 @@ describe("evidencedPart", () => {
       // vorbei: Es zählen nur Termine ab heute
       const over = known({ schedule: weekly({ from: "2026-10-02", until: "2026-12-18" }) });
       expect(with_([over], course(weekly({ from: "2026-10-02" })), "freitags")?.fields).toEqual(GROUP);
+    });
+  });
+
+  describe("er läuft schon, und seine eigenen Zeilen nennen den Beginn", () => {
+    const running = course(weekly({ from: "2026-12-26", end: "11:30" }));
+    const began = (own: string, e = running) => evidencedPart(e, page(own), own)?.fields;
+    const since = (day: string) => ({
+      schedule: { kind: "dates", dates: [{ start: `${day}T10:45`, end: `${day}T11:30` }] },
+      openEnd: true,
+    });
+
+    it("dann ist nur der belegt, auch wenn das Modell heute einsetzt", () => {
+      expect(began("Fr. 25.09.2026, 10:45 Uhr")).toEqual(since("2026-09-25"));
+      // ohne Jahr ist der letzte gemeint
+      expect(began("Start 25.09., freitags 10:45")).toEqual(since("2026-09-25"));
+      expect(began("Termine: 2.10., 9.10. und 25.9.")).toEqual(since("2026-09-25"));
+    });
+
+    it("ein anderer Wochentag oder ein Datum anderer Angebote belegt ihn nicht", () => {
+      expect(began("freitags 10:45, Stand 24.09.2026")).toEqual(GROUP);
+      expect(evidencedPart(running, page("Babymassage ab 25.09.2026"), "freitags 10:45")?.fields).toEqual(GROUP);
+    });
+
+    it("ein Beginn, der noch kommt, geht vor", () => {
+      const next = course(weekly({ from: "2027-01-15", end: "11:30" }));
+      expect(began("Herbst: ab 25.09.2026, Winter: ab 15.01.2027", next)).toEqual(since("2027-01-15"));
     });
   });
 

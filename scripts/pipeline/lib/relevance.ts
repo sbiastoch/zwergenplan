@@ -4,6 +4,15 @@
 const RELEVANT =
   /bab(y|ies)|krabbel|kleinkind|eltern[- ]kind|kinderwagen|still(caf|treff|gruppe)|pekip|zwerge|allerkleinsten|ab\s*(0|1|2)\s*(jahr|j\.|\+)|ab\s*\d+\s*monat|0\s*[-–bis]+\s*3|u3|mutter[- ]kind|vater[- ]kind|papa[- ]kind|miniclub|musikzwerge|säugling|fenkid|babymassage|rückbildung|fingerspiel|wiegenl|mini[- ]?(club|gruppe|konzert)|familiencaf|elterncaf|spielgruppe/i;
 
+/**
+ * Woran zu erkennen ist, dass ein kleines Kind dabei ist, noch großzügiger als `RELEVANT`: Fehlt jedes dieser Wörter, ist
+ * es vielleicht ein Kurs für Eltern allein. „Mütter“ und „nach der Geburt“ reichen nicht. (Gemessen an 641 Fundstellen
+ * aus 15 Nächten: 39 ohne ein solches Wort; ein Drittel davon waren solche Kurse, bei den übrigen fehlte die Überschrift.)
+ */
+const CHILD =
+  /bab(?:y|ies)|(?<!schul|grundschul|vorschul)kind|kids|krabb|mini(?:s(?!\p{L})|club|gruppe|-|\b)|zwerg|säugling|kleinst|pekip|fenkid|pikler|still(?:en|caf|treff|gruppe)|spielgruppe|famili|elterncaf|\d+\s*(?:(?:[-–]|bis)\s*\d+\s*)?(?:monat|mte|mon\b|jahr|j\.)|geb(?:oren|\.)|musikgarten|knirps|wichtel|zumbini|lebensjahr|u3\b/iu;
+export const mentionsChild = (text: string): boolean => CHILD.test(text);
+
 export function isRelevant(...texts: Array<string | null | undefined>): boolean {
   return RELEVANT.test(texts.filter(Boolean).join(" "));
 }

@@ -60,8 +60,12 @@ export interface LlmResult {
   error: string | null;
 }
 
-/** Feste Obergrenze der Ausgabe je Aufruf (E2); darüber meldet die CLI das Abschneiden. */
-const MAX_OUTPUT_TOKENS = "32000";
+/**
+ * Obergrenze der Ausgabe je Antwort, Nachdenken eingeschlossen (E2). Reicht sie nicht, setzt die CLI fort und fängt mit
+ * dem Nachdenken von vorn an: Ein dichter Stundenplan mit 23 bekannten Angeboten braucht 36 000 bis 42 000 Tokens. Mit
+ * 32 000 kostete er 122 000 und 128 000 und wurde einmal trotzdem abgeschnitten (Plan 0071).
+ */
+const MAX_OUTPUT_TOKENS = "64000";
 /** Ein hängender Aufruf darf den Lauf nicht blockieren; der größte Anbieter braucht mit Haiku wenige Minuten. */
 const TIMEOUT_MS = 15 * 60_000;
 

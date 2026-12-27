@@ -4,28 +4,26 @@
  * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion.
  */
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { type Attached, type DetailPages, withDetails } from "../lib/details.ts";
-import type { CallRecord, ExtractInput, ExtractKeyParts, ExtractOutcome, Extractor } from "../lib/extract.ts";
-import type { PageOutcome } from "../lib/fetch.ts";
+import { type DetailPages, loadDetails } from "../lib/details.ts";
+import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
+import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import {
   afterStrongRetry,
   applyOutcome,
   eventUnits,
-  type FetchedProvider,
   migrate,
-  missingFromPrevious,
   needsStrongRetry,
   type ProviderResult,
-  pickGapAnswer,
   planRefresh,
   type RefreshApplied,
   type RefreshContext,
   type RefreshResult,
+  readingOf,
   summarize,
+  type UnitReading,
   unconfirmedCollapse,
 } from "../lib/refresh.ts";
-import type { NightlyReport } from "../lib/report.ts";
 import type { ExpandWindow } from "../lib/schedule.ts";
 import { KANDIDATEN, type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
 import { RAW_DIR, readRaw, writeRaw } from "./files.ts";
@@ -53,6 +51,8 @@ export interface RefreshOptions {
   prevOfferCount?: number;
   /** Umstellung auch bei Einbruch oder gescheiterter Einheit (E7, `--umstellen` nach Prüfung) */
   forceMigrate?: boolean;
+  /** Jede Einheit ganz neu lesen (`--neu-lesen`, Plan 0071, E10) */
+  reread?: boolean;
   /** freie Tage (`hasFuture`, E5) */
   freeDays: ExpandWindow["freeDays"];
   /** YYYY-MM-DD, Europe/Berlin */
@@ -71,9 +71,6 @@ export interface RefreshOptions {
 
 type UnitResult = RefreshResult | "offen";
 
-/** Lücke einer Einheit (Plan 0048, E13), Form wie in `nightly.json` */
-type UnitGap = NonNullable<NightlyReport["gaps"]>[string][string];
-
 export type RefreshOutcome =
   /**
    * `units`: Ergebnis je Einheit; `warnings`: Hinweise der Prüfung zu neuen Antworten (`validateRaw`), nur wenn es
@@ -84,76 +81,66 @@ export type RefreshOutcome =
       kind: "done";
       result: ProviderResult;
       units: Record<string, UnitResult>;
+      /** je Einheit, was zu lesen war (Plan 0071, E13) */
+      readings: Record<string, UnitReading>;
       called: boolean;
       calls: CallRecord[];
       warnings?: string[];
       migration?: string;
       dropped?: string[];
-      /** Einheiten mit Lücke gegen den Vorzustand (E13) */
-      gaps?: Record<string, UnitGap>;
-      /** je Einheit die Detailseiten, die das Modell mitlas (Plan 0070, E2) */
-      attached?: Record<string, Attached>;
+      /** je Einheit ihre Detailseiten von heute (Plan 0070, E2) */
+      details?: Record<string, DetailPages>;
     }
   /**
-   * Auth oder Limit (E2): fertige Einheiten sind geschrieben, die übrigen unverändert; der Lauf endet geordnet. `gaps` und
-   * `warnings` der fertigen Einheiten gehen mit (E13: Abbruch im zweiten Versuch, Arch-Review m4)
+   * Auth oder Limit (E2): fertige Einheiten sind geschrieben, die übrigen unverändert; der Lauf endet geordnet. `warnings`
+   * der fertigen Einheiten gehen mit (Arch-Review m4)
    */
-  | { kind: "abort"; abort: "auth" | "limit"; calls: CallRecord[]; gaps?: Record<string, UnitGap>; warnings?: string[] }
+  | { kind: "abort"; abort: "auth" | "limit"; calls: CallRecord[]; warnings?: string[] }
   /** Lauf wurde während eines Aufrufs abgebrochen: fertige Einheiten sind geschrieben, die übrigen unverändert */
-  | { kind: "abgebrochen"; calls: CallRecord[]; gaps?: Record<string, UnitGap>; warnings?: string[] };
+  | { kind: "abgebrochen"; calls: CallRecord[]; warnings?: string[] };
 
 type UnitRun =
   | {
       kind: "done";
       next: UnitState;
       result: RefreshResult;
+      reading: UnitReading;
       called: boolean;
       warnings?: string[];
-      gap?: UnitGap;
-      /** Abbruch während des zweiten Versuchs wegen einer Lücke: die erste Antwort gilt, danach endet der Lauf (E13) */
-      stop?: { kind: "abort"; abort: "auth" | "limit" } | { kind: "abgebrochen" };
     }
   | { kind: "abort"; abort: "auth" | "limit" }
   | { kind: "abgebrochen" };
 
-type GapWindow = Parameters<typeof missingFromPrevious>[2];
+const TOO_LARGE: Awaited<ReturnType<Extractor>> = {
+  outcome: { kind: "fehler", reason: "Eingabe mit Detailseiten zu groß" },
+  calls: [],
+};
 
-/**
- * Eine Einheit nach E5: Plan, Extraktion, bei Einbruch ein zweiter Versuch, sonst bei einer Lücke gegen den Vorzustand
- * (E13). Aufrufe landen in `calls`.
- */
-async function refreshUnit(
-  o: RefreshOptions,
-  known: RefreshContext,
-  calls: CallRecord[],
-  details?: DetailPages,
-): Promise<UnitRun> {
-  let ctx = known;
-  let plan = planRefresh(ctx);
-  if (plan.kind === "extract" && details) {
-    // Mit denselben fehlenden Detailseiten wie in der Vornacht steht das Ergebnis schon fest (Plan 0070, E2)
-    ctx = { ...ctx, missing: await details.missing(o.signal) };
-    plan = planRefresh(ctx);
-  }
-  if (plan.kind === "keep") return { kind: "done", next: plan.next, result: plan.result, called: false };
+/** Eine Einheit nach E5: Plan, Lesung, bei Einbruch ein zweiter Versuch. Aufrufe landen in `calls`. */
+async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRecord[]): Promise<UnitRun> {
+  const { unit, details } = ctx;
+  const plan = planRefresh(ctx);
+  const reading = readingOf(plan, ctx.prev);
+  if (plan.kind === "keep") return { kind: "done", next: plan.next, result: plan.result, reading, called: false };
   if (o.signal.aborted) return { kind: "abgebrochen" };
   const input: ExtractInput = {
     provider: o.provider,
     excerpt: ctx.excerpt,
-    unit: ctx.unit.id,
-    text: ctx.unit.text,
-    pageUrls: ctx.unit.pages.map((p) => p.url),
-    candidates: ctx.unit.candidates,
-    allowedUrls: ctx.unit.allowedUrls,
+    text: unit.text,
+    pageUrls: unit.pages.map((p) => p.url),
+    ...(details?.text ? { attached: details.text } : {}),
+    candidates: unit.candidates.length,
     today: o.today,
-    ...(ctx.prev ? { previous: ctx.prev.events } : {}),
+    known: plan.known,
   };
-  const tag = (cs: readonly CallRecord[]) => cs.map((c) => ({ ...c, unit: ctx.unit.id }));
-  const { outcome, calls: first } = await o.extractor(input, o.signal);
+  const tag = (cs: readonly CallRecord[]) => cs.map((c) => ({ ...c, unit: unit.id }));
+  // Zu groß heißt gescheitert, nie gekürzt
+  const fits = unit.text.length + (details?.text.length ?? 0) <= MAX_INPUT_CHARS;
+  const { outcome, calls: first } = fits ? await o.extractor(input, o.signal) : TOO_LARGE;
   calls.push(...tag(first));
   // Ein fertiges Ergebnis zählt auch nach dem Abbruch; ein Fehler durch den Abbruch nicht
   if (outcome.kind === "fehler" && o.signal.aborted) return { kind: "abgebrochen" };
-  let applied: RefreshApplied = applyOutcome(ctx, plan.key, outcome);
+  let applied: RefreshApplied = applyOutcome(ctx, plan, outcome);
   let final = outcome;
   if (o.mayRetry && needsStrongRetry(applied, first)) {
     if (o.signal.aborted) return { kind: "abgebrochen" };
@@ -169,95 +156,19 @@ async function refreshUnit(
       }
       calls.push(...tag(retry.calls));
       if (retry.outcome.kind === "fehler" && o.signal.aborted) return { kind: "abgebrochen" };
-      applied = afterStrongRetry(ctx, applyOutcome(ctx, plan.key, retry.outcome));
+      applied = afterStrongRetry(ctx, applyOutcome(ctx, plan, retry.outcome));
       final = retry.outcome;
     }
   }
   if (applied.kind === "abort") return { kind: "abort", abort: applied.abort };
-  // nach einem zweiten Versuch wegen Einbruchs keine Lückenprüfung (E13: Einbruch vor Lücke, kein dritter Aufruf)
-  const gap =
-    final === outcome
-      ? await gapRetry(o, ctx, { input, key: plan.key, applied, first: outcome, tag }, calls)
-      : undefined;
-  if (gap) ({ applied, final } = gap);
-  if (applied.kind === "abort") return { kind: "abort", abort: applied.abort };
-  const warnings = [...(final.kind === "ok" ? (final.warnings ?? []) : []), ...(gap?.note ? [gap.note] : [])];
+  const warnings = final.kind === "ok" ? [...(details?.notes ?? []), ...(final.warnings ?? [])] : [];
   return {
     kind: "done",
     next: applied.next,
     result: applied.result,
+    reading,
     called: true,
     ...(warnings.length > 0 ? { warnings } : {}),
-    ...(gap ? { gap: gap.gap } : {}),
-    ...(gap?.stop ? { stop: gap.stop } : {}),
-  };
-}
-
-/**
- * Zweiter Versuch bei einer Lücke (Plan 0048, E13): nur nach `extrahiert`, mit Vorzustand, nicht für `kandidaten` und
- * nur mit `mayRetry` (Entdecken: nie). Welche Antwort gilt, entscheidet `pickGapAnswer` (`lib/refresh.ts`).
- * Scheitert der zweite Versuch, gilt die erste; ein Abbruch schreibt die erste und endet danach.
- */
-async function gapRetry(
-  o: RefreshOptions,
-  ctx: RefreshContext,
-  run: {
-    input: ExtractInput;
-    key: Parameters<typeof applyOutcome>[1];
-    applied: RefreshApplied;
-    first: ExtractOutcome;
-    tag: (cs: readonly CallRecord[]) => CallRecord[];
-  },
-  calls: CallRecord[],
-): Promise<
-  | {
-      applied: RefreshApplied;
-      final: ExtractOutcome;
-      gap: UnitGap;
-      note: string;
-      stop?: NonNullable<Extract<UnitRun, { kind: "done" }>["stop"]>;
-    }
-  | undefined
-> {
-  const { first, applied } = run;
-  const prev = ctx.prev;
-  if (!o.mayRetry || ctx.unit.id === KANDIDATEN || prev?.inputHash === undefined) return undefined;
-  if (first.kind !== "ok" || applied.kind !== "write" || applied.result !== "extrahiert") return undefined;
-  const w: GapWindow = { today: o.today, freeDays: o.freeDays };
-  const missing = missingFromPrevious(first.events, prev.events, w);
-  if (missing.length === 0) return undefined;
-  const head = `${ctx.unit.id}: Lücke, ${missing.length} Angebote der Vornacht fehlten (${missing.map((e) => `„${e.title}“`).join(", ")})`;
-  const keepFirst = (why: string, stop?: { kind: "abort"; abort: "auth" | "limit" } | { kind: "abgebrochen" }) => ({
-    applied,
-    final: first,
-    gap: { before: missing.length },
-    note: `${head}; ${why}`,
-    ...(stop ? { stop } : {}),
-  });
-  if (!o.mayRetry(calls)) return keepFirst("kein zweiter Versuch (Bremse oder Zeitbudget)");
-  if (o.signal.aborted) return keepFirst("kein zweiter Versuch (Abbruch)", { kind: "abgebrochen" });
-  let second: Awaited<ReturnType<Extractor>>;
-  try {
-    second = await o.extractor({ ...run.input, strong: true }, o.signal);
-  } catch (e) {
-    if (o.signal.aborted) return keepFirst("zweiter Versuch abgebrochen", { kind: "abgebrochen" });
-    second = { outcome: { kind: "fehler", reason: e instanceof Error ? e.message : String(e) }, calls: [] };
-  }
-  calls.push(...run.tag(second.calls));
-  const out = second.outcome;
-  if (out.kind === "abort") return keepFirst("zweiter Versuch abgebrochen", { kind: "abort", abort: out.abort });
-  if (out.kind === "fehler") {
-    if (o.signal.aborted) return keepFirst("zweiter Versuch abgebrochen", { kind: "abgebrochen" });
-    return keepFirst(`zweiter Versuch gescheitert (${out.reason})`);
-  }
-  const chosen = pickGapAnswer(first.events, out.events, prev.events, w);
-  const fromSecond = missingFromPrevious(out.events, prev.events, w).length;
-  const after = chosen === "second" ? fromSecond : missing.length;
-  return {
-    applied: chosen === "second" ? applyOutcome(ctx, run.key, out) : applied,
-    final: chosen === "second" ? out : first,
-    gap: { before: missing.length, after, chosen },
-    note: `${head}; zweiter Versuch: ${fromSecond} fehlen, gilt ${chosen === "second" ? "der zweite" : "der erste"}`,
   };
 }
 
@@ -309,9 +220,9 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const calls: CallRecord[] = [];
   const next: Record<string, UnitState> = {};
   const results: Record<string, UnitResult> = {};
+  const readings: Record<string, UnitReading> = {};
   const warnings: string[] = [];
-  const gaps: Record<string, UnitGap> = {};
-  const attached: Record<string, Attached> = {};
+  const details: Record<string, DetailPages> = {};
   let called = false;
   let stop: { kind: "abort"; abort: "auth" | "limit" } | { kind: "abgebrochen" } | undefined;
   for (const unit of units) {
@@ -335,16 +246,19 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       now: o.now,
       freeDays: o.freeDays,
       ...(prev?.held && o.acceptHeld?.(prev.held.since) ? { acceptHeld: true } : {}),
+      ...(o.reread ? { reread: true } : {}),
       ...(o.abruf ? { abruf: o.abruf } : {}),
     };
     const { fetchDetail } = o;
-    const details =
+    const linked =
       unit.details && fetchDetail
-        ? withDetails(o.extractor, unit, unit.details, (url) => fetchDetail(unit.id, url))
+        ? await loadDetails(unit, unit.details, (url) => fetchDetail(unit.id, url), o.signal)
         : undefined;
-    const r = await refreshUnit(details ? { ...o, extractor: details.extractor } : o, ctx, calls, details);
-    const more = details?.attached();
-    if (more) attached[unit.id] = more;
+    if (linked) details[unit.id] = linked;
+    // Bricht der Lauf beim Holen der Detailseiten ab, fehlen welche, und die Regel hielte ihre Störung für behoben
+    const r: UnitRun = o.signal.aborted
+      ? { kind: "abgebrochen" }
+      : await refreshUnit(o, linked ? { ...ctx, details: linked } : ctx, calls);
     if (r.kind !== "done") {
       stop = r;
       if (prev) next[unit.id] = prev;
@@ -353,12 +267,11 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
     }
     next[unit.id] = r.next;
     results[unit.id] = r.result;
+    const doubts = r.next.read?.doubts;
+    readings[unit.id] = { ...r.reading, ...(doubts ? { doubts } : {}) };
     called ||= r.called;
     warnings.push(...(r.warnings ?? []));
-    if (r.gap) gaps[unit.id] = r.gap;
-    if (r.stop) stop = r.stop;
   }
-  const withGaps = Object.keys(gaps).length > 0 ? { gaps } : {};
 
   // entfernte Seiten zählen als erledigt, sonst blieben verwaiste Einheiten für immer (Arch-Review m2)
   const done = units.every((u) => next[u.id]?.inputHash !== undefined || next[u.id]?.removedAt !== undefined);
@@ -382,7 +295,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   if (legacy !== undefined) {
     // Umstellung (E7): nur ganz oder mit `--umstellen`; sonst bleibt die V1-Datei unverändert (bzw. es gibt keine)
     const m = migrate({ old: legacy, units: unitList, today: o.today });
-    if (stop) return { ...stop, calls, ...withGaps, ...(warnings.length > 0 ? { warnings } : {}) };
+    if (stop) return { ...stop, calls, ...(warnings.length > 0 ? { warnings } : {}) };
     // eine offene Einheit (Zeitbudget, Bremse) hat keinen Stand: auch `--umstellen` schreibt dann nicht, sonst fielen
     // ihre alten Angebote samt IDs weg (Arch-Review M2)
     const open = unitList.some((u) => u.result === "offen");
@@ -394,24 +307,24 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
         kind: "done",
         result: visible ? summary : "umstellung-ausstehend",
         units: results,
+        readings,
         called,
         calls,
         migration: m.ok ? "Lauf vorzeitig beendet" : m.reason,
         ...(warnings.length > 0 ? { warnings } : {}),
-        ...withGaps,
       };
     write();
   } else if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0) write();
-  if (stop) return { ...stop, calls, ...withGaps, ...(warnings.length > 0 ? { warnings } : {}) };
+  if (stop) return { ...stop, calls, ...(warnings.length > 0 ? { warnings } : {}) };
   return {
     kind: "done",
     result: summarize(unitList.map((u) => u.result)),
     units: results,
+    readings,
     called,
     calls,
     ...(warnings.length > 0 ? { warnings } : {}),
     ...(dropped.length > 0 ? { dropped } : {}),
-    ...withGaps,
-    ...(Object.keys(attached).length > 0 ? { attached } : {}),
+    ...(Object.keys(details).length > 0 ? { details } : {}),
   };
 }

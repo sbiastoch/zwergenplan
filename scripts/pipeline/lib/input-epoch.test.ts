@@ -2,18 +2,19 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { Candidate } from "./candidate.ts";
 import { assembleProvider, type PageOutcome, programmeText } from "./fetch.ts";
-import { extractKey, INPUT_EPOCH, normalizeText } from "./normalize.ts";
+import { lineKeys, packKeys } from "./lines.ts";
+import { INPUT_EPOCH } from "./normalize.ts";
 
 /**
- * Pin-Test der Eingabe-Epoche (Plan 0049, Nachtrag 2, B1): Ändert sich der Code, der den Eingabetext erzeugt, ändert
- * sich jeder Cache-Schlüssel, und die Neuextraktion liefe am ID-Gate vorbei, wenn die Fassung (`partsHash`) gleich
- * bliebe. Rot heißt: `INPUT_EPOCH` in `lib/normalize.ts` erhöhen und unten Epoche und Werte neu eintragen.
+ * Pin-Test der Eingabe-Epoche (Plan 0049, Nachtrag 2, B1; Plan 0071, E3): Ändert sich der Code, der den Eingabetext oder
+ * die Prüfsummen seiner Zeilen erzeugt, sieht jede Seite neu aus, ohne dass sich eine geändert hat. Bliebe die Fassung
+ * (`partsHash`) gleich, liefen diese Lesungen am ID-Gate vorbei. Rot heißt: `INPUT_EPOCH` in `lib/normalize.ts` erhöhen
+ * und unten Epoche und Werte neu eintragen.
  *
  * Gepinnt ist die ganze Kette einer eingefrorenen Einheit (Arch-Review B, M1): Seitentext je Art (`programmeText` für
  * HTML, iCal und PDF), Zusammensetzung des Einheitentexts (`assembleProvider`: Seitenköpfe, Kandidaten-Abschnitt,
- * Leerraum) und der Schlüssel selbst (`extractKey`: Grundhash samt `ORDER_FREE_KEY`, reihenfolgefreier Hash, `dated`).
- * Die Abrufart (`--abruf alt|neu`) liegt davor und ist hier nicht pinbar; sie geht als eigener Bestandteil in die
- * Fassung ein (`fassung` von `extractKey`, Arch-Review 2, M2), nicht in den Schlüssel.
+ * Leerraum) und die Prüfsummen (`lineKeys`). Die Abrufart (`--abruf alt|neu`) liegt davor und ist hier nicht pinbar; sie
+ * geht als eigener Bestandteil in die Fassung ein (Arch-Review 2, M2).
  */
 const PAGES: ReadonlyArray<{ kind: "html" | "ical" | "pdf"; url: string; body: string }> = [
   {
@@ -39,7 +40,7 @@ const PAGES: ReadonlyArray<{ kind: "html" | "ical" | "pdf"; url: string; body: s
     ].join("\r\n"),
   },
   {
-    // zweiter Feed: Serie (bleibt im Grundhash), vergangener ganztägiger Termin (zählt nicht), UTC-Zeit, die in Berlin schon der nächste Tag ist
+    // zweiter Feed: Serienregel, ganztägiger Termin, UTC-Zeit, die in Berlin schon der nächste Tag ist
     kind: "ical",
     url: "https://fz.example.org/treff.ics",
     body: [
@@ -71,7 +72,7 @@ const PAGES: ReadonlyArray<{ kind: "html" | "ical" | "pdf"; url: string; body: s
   },
 ];
 
-/** aus einem Sammelkalender: ein vergangener und ein künftiger Termin */
+/** aus einem Sammelkalender, mit zwei Terminen */
 const CANDIDATES: readonly Candidate[] = [
   {
     source: "evtermine",
@@ -89,43 +90,17 @@ const CANDIDATES: readonly Candidate[] = [
   },
 ];
 
-const PARTS = { catalog: '{"id":"fz"}', prompt: "Prompt", schema: "Schema", model: "modell@medium" };
-const TODAY = "2026-10-31";
-
 const sha16 = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
 
 const outcomes = (): PageOutcome[] =>
   PAGES.map((p) => ({ url: p.url, art: p.kind, ok: true, text: programmeText(p.kind, p.body, p.url), ms: 0 }));
 
-const PINNED = {
-  epoch: 1,
-  text: "84af6424a08059a2",
-  unitText: "f6dedee9926ba036",
-  hash: "99e742097eaebbcf",
-  orderFree: "7db108397cc7a691",
-  // 25.10. (Kandidat) und 20.10. (Feed) liegen vor `TODAY`, die Serie hat keinen Tag
-  dated: { "2026-11-04": "13421ea3bca2a841", "2026-11-08": "896689c9f34ff880", "2026-11-12": "7dd671b67a5d4b40" },
-};
+const PINNED = { epoch: 2, text: "9571bd76fddbef75", lines: 35, keys: "e7ab00bafeccb3bc" };
 
 describe("INPUT_EPOCH (Pin)", () => {
-  it("Eingabetext und Schlüssel einer eingefrorenen Einheit sind unverändert, sonst Epoche erhöhen", () => {
-    const pages = outcomes().flatMap((o) => (o.ok ? [{ url: o.url, text: o.text }] : []));
-    const input = { pages, candidates: CANDIDATES };
-    const key = extractKey(input, PARTS, { today: TODAY });
-    const orderFree = extractKey(input, PARTS, { today: TODAY, orderFree: true });
-    expect({
-      epoch: INPUT_EPOCH,
-      // erster Pin (B1): Seitentext der HTML-Seite und des ersten Feeds
-      text: sha16(
-        PAGES.slice(0, 2)
-          .map((p) => normalizeText(programmeText(p.kind, p.body, p.url)))
-          .join("\n---\n"),
-      ),
-      // Eingabetext der Einheit, wie ihn das Modell sieht (Seitenköpfe, Kandidaten-Abschnitt)
-      unitText: sha16(assembleProvider({ pages: outcomes(), candidates: CANDIDATES }).text),
-      hash: key.hash.slice(0, 16),
-      orderFree: orderFree.hash.slice(0, 16),
-      dated: Object.fromEntries(Object.entries(key.dated).map(([day, h]) => [day, h.slice(0, 16)])),
-    }).toEqual(PINNED);
+  it("Eingabetext und Prüfsummen einer eingefrorenen Einheit sind unverändert, sonst Epoche erhöhen", () => {
+    const { text } = assembleProvider({ pages: outcomes(), candidates: CANDIDATES });
+    const keys = lineKeys(text.split("\n"));
+    expect({ epoch: INPUT_EPOCH, text: sha16(text), lines: keys.length, keys: sha16(packKeys(keys)) }).toEqual(PINNED);
   });
 });

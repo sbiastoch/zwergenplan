@@ -1,512 +1,432 @@
 import { describe, expect, it } from "vitest";
-import type { Anbieter, OffersFile } from "../../../src/domain/schema.ts";
+import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { addDays } from "../../../src/domain/time.ts";
 import type { Candidate } from "./candidate.ts";
+import type { DetailPages } from "./details.ts";
 import type { CallRecord, ExtractOutcome } from "./extract.ts";
-import { catalogExcerpt, extractKey, ICAL_HEADING } from "./normalize.ts";
-import { RawEvent, UnitState } from "./raw.ts";
+import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
+import { type RawEvent, UnitState } from "./raw.ts";
+import { hasFuture } from "./reading.ts";
 import {
   afterStrongRetry,
   applyOutcome,
-  assignVia,
-  type FetchedProvider,
-  type FetchedUnit,
-  hasFuture,
   holdUnit,
   isGated,
+  isReread,
   mergeUnitStates,
   migrate,
-  missingFromPrevious,
   NO_INPUT_MODEL,
   needsStrongRetry,
   offerUnits,
-  pickGapAnswer,
   planRefresh,
   type RefreshContext,
+  readingOf,
   summarize,
   unconfirmedCollapse,
 } from "./refresh.ts";
+import { candidateSeries, icalSeries } from "./series.ts";
+import { rawEvent, TEST_PAGE } from "./test-events.ts";
 import { KANDIDATEN } from "./units.ts";
 
-const { providers } = loadFixtures();
+const { providers, file } = loadFixtures();
 const provider: Anbieter = (() => {
   const p = providers.find((x) => x.id === "familientreff-beispiel");
   if (p?.role !== "anbieter") throw new Error("Fixture familientreff-beispiel fehlt");
   return p;
 })();
-const PAGE_UNIT = "seite:https://example.org/familientreff/programm";
+const PAGE_UNIT = `seite:${TEST_PAGE}`;
 const KEY_PARTS = { prompt: "Prompt v1", schema: "{}", model: "haiku" };
-const NOW = "2026-10-12T03:00:00+02:00";
+const NEW_PROMPT = { ...KEY_PARTS, prompt: "Prompt v2" };
 const TODAY = "2026-10-12";
+const NOW = "2026-10-12T03:00:00+02:00";
 const YESTERDAY = "2026-10-11T03:00:00+02:00";
 const LAST_WEEK = "2026-10-05T03:00:00+02:00";
-
-const ev = (title: string, over: Partial<RawEvent> = {}): RawEvent =>
-  RawEvent.parse({
-    providerId: "familientreff-beispiel",
-    venueId: "familientreff-beispiel-haus",
-    title,
-    summary: "Spielen und Austausch für Familien mit Babys.",
-    topics: ["krabbelgruppe"],
-    format: "regelmaessig",
-    registration: "ohne-anmeldung",
-    cost: "kostenlos",
-    url: "https://example.org/familientreff/krabbeltreff",
-    sourceUrl: "https://example.org/familientreff/programm",
-    availability: { status: "ohne-anmeldung" },
-    schedule: {
-      kind: "weekly",
-      weekdays: ["WE"],
-      start: "10:00",
-      end: "11:30",
-      from: "2026-10-07",
-      skipHolidays: true,
-    },
-    ...over,
-  });
-const events = (n: number, prefix = "Treff") => Array.from({ length: n }, (_, i) => ev(`${prefix} ${i + 1}`));
+const TOMORROW = { today: "2026-10-13", now: "2026-10-13T03:00:00+02:00" };
 
 /** Abruf einer Einheit samt der Felder des Anbieters, die die Regel braucht (Sammelkalender) */
 type Fetched = FetchedUnit &
   Pick<FetchedProvider, "via" | "adapterIssues"> & { ownAdapter?: FetchedProvider["ownAdapter"] };
-const fetched = (over: Partial<Fetched> = {}): Fetched => ({
+/** Seite mit diesen Zeilen; Zeile 3 ist die erste davon */
+const fetched = (lines: readonly string[], over: Partial<Fetched> = {}): Fetched => ({
   id: PAGE_UNIT,
   status: "ok",
-  pages: [{ url: "https://example.org/familientreff/programm", text: "Krabbeltreff mittwochs 10 Uhr" }],
+  pages: [{ url: TEST_PAGE, text: lines.join("\n") }],
   candidates: [],
-  text: "## Seite 1\nKrabbeltreff mittwochs 10 Uhr",
-  allowedUrls: ["https://example.org/familientreff/programm"],
+  text: [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT", ...lines].join("\n"),
   via: "seiten",
   adapterIssues: {},
   ...over,
 });
-const keyOf = (f: FetchedUnit, model = KEY_PARTS.model) =>
-  extractKey(
-    { pages: f.pages, candidates: f.candidates },
-    { ...KEY_PARTS, model, catalog: catalogExcerpt(provider) },
-    { today: TODAY },
-  ).hash;
 
-const raw = (over: Partial<UnitState> = {}): UnitState =>
-  UnitState.parse({
-    events: events(4),
-    inputHash: keyOf(fetched()),
-    model: "haiku",
-    status: "ok",
-    checkedAt: YESTERDAY,
-    changedAt: LAST_WEEK,
-    ...over,
-  });
+const names = (n: number, prefix = "Treff") => Array.from({ length: n }, (_, i) => `${prefix} ${i + 1}`);
+/** je Titel zwei Zeilen, darunter der Fuß der Seite */
+const linesFor = (titles: readonly string[], time = "mittwochs 10 bis 11.30 Uhr") => [
+  ...titles.flatMap((t) => [t, time]),
+  "Bis bald!",
+];
+const page = (titles: readonly string[], over: Partial<Fetched> = {}) => fetched(linesFor(titles), over);
+const events = (titles: readonly string[]) => titles.map((t) => rawEvent(t));
+const four = page(names(4));
+/** Neues Programm: keine Zeile von `four` außer dem Fuß */
+const changed = fetched(linesFor(names(4, "Neu"), "dienstags 9 Uhr"));
 
-/** Kontext einer Einheit; `fetched` ist der Abruf der Einheit, `baseline` die Prüfmenge einer neuen Einheit */
-const ctx = ({
-  fetched: f = fetched(),
-  ...over
-}: Partial<Omit<RefreshContext, "unit" | "fetched">> & { fetched?: Fetched } = {}): RefreshContext => ({
+/** Kontext einer Einheit; `fetched` ist ihr Abruf, ohne `prev` gilt der Stand von gestern (`raw`) */
+type Over = Partial<Omit<RefreshContext, "unit" | "fetched">> & { fetched?: Fetched };
+const ctx = ({ fetched: f = four, ...over }: Over = {}): RefreshContext => ({
   provider,
   excerpt: provider,
   unit: f,
   fetched: { via: f.via, adapterIssues: f.adapterIssues, ...(f.ownAdapter ? { ownAdapter: f.ownAdapter } : {}) },
-  prev: raw(),
   keyParts: KEY_PARTS,
   today: TODAY,
   now: NOW,
   freeDays: {},
   ...over,
+  prev: "prev" in over ? over.prev : raw(),
 });
-const changed = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Neues Programm" }] });
-const ok = (evs: RawEvent[], model = "haiku"): ExtractOutcome => ({ kind: "ok", events: evs, model });
 
-/** Plan → (Extraktion) → neuer Zustand; das Ergebnis ist immer schema-gültig. */
+type Ok = Extract<ExtractOutcome, { kind: "ok" }>;
+/** Antwort zur Seite `f`: Jedes Angebot steht unter seinem Titel und in der Zeile danach */
+const ok = (f: FetchedUnit, evs: readonly RawEvent[], over: Partial<Ok> = {}): Ok => {
+  const lines = f.text.split("\n");
+  const at = evs.map((e) => {
+    const n = lines.indexOf(e.title) + 1;
+    return n > 0 ? `${n}-${n + 1}` : "3-4";
+  });
+  return { kind: "ok", events: [...evs], at, model: "haiku", ...over };
+};
+
+/** Plan → (Lesung) → neuer Zustand; das Ergebnis ist immer schema-gültig. */
 function run(c: RefreshContext, outcome?: ExtractOutcome) {
   const plan = planRefresh(c);
   if (plan.kind === "keep") return { called: false, ...plan };
   if (!outcome) throw new Error("Test erwartet keinen Aufruf");
-  const r = applyOutcome(c, plan.key, outcome);
-  return { called: true, ...r };
+  return { called: true, ...applyOutcome(c, plan, outcome) };
 }
 const nextOf = (r: ReturnType<typeof run>) => {
   if (r.kind === "abort") throw new Error("abort unerwartet");
   return UnitState.parse(r.next);
 };
+const planOf = (c: RefreshContext) => {
+  const plan = planRefresh(c);
+  if (plan.kind !== "extract") throw new Error("Lesung erwartet");
+  return plan;
+};
+/** Stand nach einer ganzen Lesung von `f` letzte Woche, gestern bestätigt */
+function raw(f: Fetched = four, evs = events(names(4)), over: Partial<UnitState> = {}): UnitState {
+  const at = { today: "2026-10-05", now: LAST_WEEK };
+  const next = nextOf(run(ctx({ prev: undefined, fetched: f, ...at }), ok(f, evs)));
+  return UnitState.parse({ ...next, checkedAt: YESTERDAY, ...over });
+}
 
-describe("refresh: Regeln aus Plan 0032, E5", () => {
-  it("Hash gleich, kein pending: alte Events, kein Aufruf, checkedAt auf Abrufzeit", () => {
+describe("planRefresh: die Seite sagt dasselbe wie bei der letzten Lesung", () => {
+  it("nichts geändert: alte Events und Lesung, kein Aufruf, nur checkedAt ist neu", () => {
     const r = run(ctx());
-    expect(r.called).toBe(false);
-    expect(r.kind).toBe("keep");
-    const next = nextOf(r);
-    expect(next.events).toEqual(raw().events);
-    expect(next.checkedAt).toBe(NOW);
-    expect(next.changedAt).toBe(LAST_WEEK);
-    expect(r.kind === "keep" && r.result).toBe("unveraendert");
+    expect(r).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(r)).toEqual({ ...raw(), checkedAt: NOW });
+    expect(nextOf(r).changedAt).toBe(LAST_WEEK);
   });
 
-  it("Hash gleich nach einem Ausfall: Status wieder ok, failingSince und reason gelöscht", () => {
-    const prev = raw({ status: "fehler", reason: "HTTP 503", failingSince: YESTERDAY });
+  it("nach einem Ausfall: Status wieder ok, failingSince und reason gelöscht", () => {
+    const prev = { ...raw(), status: "fehler" as const, reason: "HTTP 503", failingSince: YESTERDAY };
     const next = nextOf(run(ctx({ prev })));
     expect(next.status).toBe("ok");
     expect(next.failingSince).toBeUndefined();
     expect(next.reason).toBeUndefined();
   });
 
-  it("Hash gleich, pending mit diesem Hash: pending wird ohne Modellaufruf übernommen", () => {
-    const prev = raw({ pending: { inputHash: keyOf(changed), model: "haiku", events: events(1, "Neu") } });
-    const r = run(ctx({ prev, fetched: changed }));
-    expect(r.called).toBe(false);
-    expect(r.kind === "keep" && r.result).toBe("pending-uebernommen");
+  it("andere Reihenfolge oder eine Zeile weniger, die niemandem gehört: kein Aufruf", () => {
+    const moved = page(["Treff 3", "Treff 1", "Treff 4", "Treff 2"]);
+    expect(run(ctx({ fetched: moved }))).toMatchObject({ called: false, result: "unveraendert" });
+    const shorter = fetched(linesFor(names(4)).slice(0, -1));
+    expect(run(ctx({ fetched: shorter }))).toMatchObject({ called: false, result: "unveraendert" });
+  });
+
+  it("neue Fassung (Prompt, Schema, Modell): liest von selbst nichts neu", () => {
+    for (const keyParts of [NEW_PROMPT, { ...KEY_PARTS, model: "sonnet" }])
+      expect(run(ctx({ keyParts }))).toMatchObject({ called: false, result: "unveraendert" });
+  });
+
+  it("ein Angebot steht nicht mehr da, sonst ist nichts neu: Das entscheidet Code", () => {
+    const shorter = page(["Treff 1", "Treff 3", "Treff 4"]);
+    const r = run(ctx({ fetched: shorter }));
+    expect(r).toMatchObject({ called: false, result: "entfallen" });
     const next = nextOf(r);
-    expect(next.events.map((e) => e.title)).toEqual(["Neu 1"]);
-    expect(next.inputHash).toBe(keyOf(changed));
-    expect(next.pending).toBeUndefined();
+    expect(next.events.map((e) => e.title)).toEqual(["Treff 1", "Treff 3", "Treff 4"]);
+    // die Lesung beschreibt jetzt die Seite von heute, damit sie morgen wieder stimmt
+    expect(next.read?.at).toEqual(["3-4", "5-6", "7-8"]);
+    expect(next.read?.whole).toBe(raw().read?.whole);
     expect(next.changedAt).toBe(NOW);
-    expect(next.checkedAt).toBe(NOW);
+    const later = run(ctx({ prev: next, fetched: shorter, ...TOMORROW }));
+    expect(later).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(later).read).toEqual(next.read);
   });
 
-  it("Seite zurück auf den alten Stand bei offenem pending: alte Events, pending verworfen", () => {
-    const prev = raw({ pending: { inputHash: keyOf(changed), model: "haiku", events: events(1, "Neu") } });
-    const next = nextOf(run(ctx({ prev })));
-    expect(next.events).toEqual(raw().events);
-    expect(next.pending).toBeUndefined();
+  it("auch dabei gilt der Einbruchschutz: erst die zweite Nacht zählt", () => {
+    const one = page(["Treff 2"]);
+    const first = run(ctx({ fetched: one }));
+    expect(first).toMatchObject({ called: false, result: "einbruch" });
+    expect(nextOf(first).events).toHaveLength(4);
+    const second = run(ctx({ prev: nextOf(first), fetched: one, ...TOMORROW }));
+    expect(second).toMatchObject({ called: false, result: "pending-uebernommen" });
+    expect(nextOf(second).events.map((e) => e.title)).toEqual(["Treff 2"]);
+  });
+});
+
+describe("planRefresh: was das Modell gefragt wird", () => {
+  it("eine neue Zeile irgendwo: Folgelesung, zu Unverändertem ist keine Antwort nötig", () => {
+    const { known } = planOf(ctx({ fetched: fetched([...linesFor(names(4)), "Neu: Babymassage, freitags 9 Uhr"]) }));
+    expect(known.events).toHaveLength(4);
+    expect([...known.asked]).toEqual([]);
+    expect([...(known.since?.comparison.fresh ?? [])]).toEqual([12]);
   });
 
-  it("Seite oder Adapter ausgefallen (auch teilweise): alte Events, fehler mit Grund, failingSince gesetzt", () => {
-    const r = run(ctx({ fetched: fetched({ status: "fehler", reason: "https://x: HTTP 404" }) }));
-    expect(r.called).toBe(false);
-    expect(r.kind === "keep" && r.result).toBe("ausgefallen");
-    const next = nextOf(r);
-    expect(next.events).toEqual(raw().events);
-    expect(next).toMatchObject({ status: "fehler", reason: "https://x: HTTP 404", failingSince: NOW });
-    expect(next.checkedAt).toBe(YESTERDAY); // nicht bestätigt
-    expect(next.inputHash).toBe(raw().inputHash);
+  it("eine geänderte Zeile öffnet das Angebot, zu dem sie gehörte, und das direkt daneben", () => {
+    const lines = linesFor(names(4)).map((l, i) => (i === 3 ? "mittwochs 9 bis 10.30 Uhr" : l));
+    expect([...planOf(ctx({ fetched: fetched(lines) })).known.asked]).toEqual([1, 2]);
   });
 
-  it("Ausfall in Folge: failingSince bleibt der Beginn der Serie", () => {
-    const prev = raw({ status: "fehler", reason: "alt", failingSince: LAST_WEEK });
-    const next = nextOf(run(ctx({ prev, fetched: fetched({ status: "fehler", reason: "neu" }) })));
-    expect(next).toMatchObject({ reason: "neu", failingSince: LAST_WEEK });
+  it("Gründe der letzten Lesung gehen mit, wo die Zeile noch steht", () => {
+    const f = fetched([...linesFor(names(2)), "Seniorenkreis montags 14 Uhr"]);
+    const at = { prev: undefined, fetched: f };
+    const prev = nextOf(run(ctx(at), ok(f, events(names(2)), { other: { "ohne-kind": "8" } })));
+    expect(prev.read?.other).toEqual({ "ohne-kind": "8" });
+    const later = fetched(["Neu: freitags 9 Uhr", ...linesFor(names(2)), "Seniorenkreis montags 14 Uhr"]);
+    expect([...(planOf(ctx({ prev, fetched: later })).known.since?.reasons ?? [])]).toEqual([[9, "ohne-kind"]]);
   });
 
-  it("Ausfall ohne Raw-Datei: fehler ohne Events und ohne inputHash (build nimmt den Vorstand)", () => {
-    const next = nextOf(run(ctx({ prev: undefined, fetched: fetched({ status: "fehler", reason: "Bot-Schutz" }) })));
-    expect(next).toMatchObject({ events: [], status: "fehler", reason: "Bot-Schutz", failingSince: NOW });
-    expect(next.inputHash).toBeUndefined();
+  it("ganze Lesung: neuer Katalogauszug, `--neu-lesen`, Stand ohne Lesung; Bekanntes geht mit", () => {
+    const { read: _r, ...before } = raw();
+    for (const over of [
+      { excerpt: { ...provider, name: "Anderer Name" } },
+      { reread: true },
+      { prev: UnitState.parse(before) },
+    ]) {
+      const { known } = planOf(ctx(over));
+      expect(known.since).toBeUndefined();
+      expect([...known.asked]).toEqual([0, 1, 2, 3]);
+    }
+    expect(planOf(ctx({ prev: undefined })).known).toEqual({ events: [], asked: new Set() });
   });
 
-  it("Antwort nach Wiederholung und Fallback ungültig oder abgeschnitten: alte Events, fehler, alter Hash", () => {
-    const r = run(ctx({ fetched: changed }), { kind: "fehler", reason: "Antwort abgeschnitten" });
-    expect(r.called).toBe(true);
-    expect(r.kind === "write" && r.result).toBe("fehler");
-    const next = nextOf(r);
-    expect(next.events).toEqual(raw().events);
-    expect(next).toMatchObject({ status: "fehler", reason: "Antwort abgeschnitten", failingSince: NOW });
-    // alter Hash: die nächste Nacht versucht es erneut, statt den Fehler zu cachen
-    expect(next.inputHash).toBe(raw().inputHash);
-    expect(planRefresh(ctx({ prev: next, fetched: changed })).kind).toBe("extract");
+  it("ein neuer Katalogauszug macht auch gehaltene und zurückgehaltene Ergebnisse hinfällig", () => {
+    const excerpt = { ...provider, name: "Anderer Name" };
+    const candidate = nextOf(run(ctx({ reread: true }), ok(four, [rawEvent("Treff 1")])));
+    const held = UnitState.parse(holdUnit(raw(), candidate, { since: NOW, reason: "unklar", lost: ["abc12345"] }));
+    const pending = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
+    expect(run(ctx({ prev: held }))).toMatchObject({ called: false, result: "gehalten" });
+    expect(run(ctx({ prev: pending, fetched: changed }))).toMatchObject({ result: "pending-uebernommen" });
+    for (const over of [{ prev: held }, { prev: pending, fetched: changed }]) {
+      const { known } = planOf(ctx({ ...over, excerpt }));
+      expect(known.since).toBeUndefined();
+      expect(known.events).toEqual(raw().events);
+    }
   });
 
-  it("Einbruch: alt ≥ 3, neu leer → alte Events bleiben, neue als pending mit ihrem Hash", () => {
-    const r = run(ctx({ fetched: changed }), ok([]));
-    expect(r.kind === "write" && r.result).toBe("einbruch");
-    const next = nextOf(r);
-    expect(next.events).toEqual(raw().events);
-    expect(next.pending).toEqual({ inputHash: keyOf(changed), model: "haiku", events: [] });
-    expect(next.inputHash).toBe(raw().inputHash);
-    expect(next.status).toBe("ok");
-    expect(next.checkedAt).toBe(YESTERDAY);
-  });
-
-  it("Einbruch: neu < Hälfte von alt; genau die Hälfte und alt < 3 sind kein Einbruch", () => {
-    const six = raw({ events: events(6) });
-    expect(nextOf(run(ctx({ prev: six, fetched: changed }), ok(events(2, "N")))).pending).toBeDefined();
-    expect(nextOf(run(ctx({ prev: six, fetched: changed }), ok(events(3, "N")))).pending).toBeUndefined();
-    const two = raw({ events: events(2) });
-    expect(nextOf(run(ctx({ prev: two, fetched: changed }), ok(events(1, "N")))).pending).toBeUndefined();
-  });
-
-  it("Einbruch zählt wie offers.json: Einzeltermine je Datum, sonst je Event", () => {
-    const dates = (n: number) =>
-      Array.from({ length: n }, (_, i) => ({ start: `2026-11-${String(i + 10).padStart(2, "0")}T15:00` }));
-    const kino = (n: number) => ev("Babykino", { format: "einmalig", schedule: { kind: "dates", dates: dates(n) } });
-    // ein Event mit 6 Terminen = 6 Angebote; neu 2 Termine → Einbruch
-    expect(
-      nextOf(run(ctx({ prev: raw({ events: [kino(6)] }), fetched: changed }), ok([kino(2)]))).pending,
-    ).toBeDefined();
-    expect(
-      nextOf(run(ctx({ prev: raw({ events: [kino(6)] }), fetched: changed }), ok([kino(3)]))).pending,
-    ).toBeUndefined();
-    // neue Einheit: 6 Einzeltermin-Angebote verwaister Einheiten gegen ein Event mit 5 Terminen → kein Einbruch
-    const first = nextOf(run(ctx({ prev: undefined, baseline: 6, fetched: changed }), ok([kino(5)])));
-    expect(first.status).toBe("ok");
-  });
-
-  it("neue Einheit nach geänderter URL: alt = künftige Angebote der verwaisten Einheiten (Plan 0048, E1)", () => {
-    const r = run(ctx({ prev: undefined, baseline: 8, fetched: changed }), ok(events(3, "N")));
-    expect(r.kind === "write" && r.result).toBe("einbruch");
-    const next = nextOf(r);
-    // ohne Vorzustand gibt es keine alten Events: fehler ohne inputHash; die verwaisten Einheiten bleiben im Build
-    expect(next).toMatchObject({ events: [], status: "fehler", failingSince: NOW });
-    expect(next.reason).toContain("Einbruch");
-    expect(next.inputHash).toBeUndefined();
-    expect(next.pending?.events).toHaveLength(3);
-    // erster Lauf ohne Einbruch
-    const fine = nextOf(run(ctx({ prev: undefined, baseline: 4, fetched: changed }), ok(events(3, "N"))));
-    expect(fine).toMatchObject({ status: "ok", inputHash: keyOf(changed), changedAt: NOW });
-  });
-
-  it("pending über zwei Läufe: gleicher Hash übernimmt, anderer Hash extrahiert neu und bewertet neu", () => {
-    const first = nextOf(run(ctx({ prev: undefined, baseline: 8, fetched: changed }), ok([])));
-    // zweite Nacht, gleiche Eingabe: übernommen, ohne Aufruf
-    const same = run(ctx({ prev: first, baseline: 8, fetched: changed }));
-    expect(same.called).toBe(false);
-    expect(nextOf(same)).toMatchObject({ events: [], status: "keine-termine", inputHash: keyOf(changed) });
-    expect(nextOf(same).failingSince).toBeUndefined();
-    // zweite Nacht, andere Eingabe: neu extrahiert; wieder Einbruch → neues pending, sonst übernommen
-    const other = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Noch anders" }] });
-    const again = nextOf(run(ctx({ prev: first, baseline: 8, fetched: other }), ok(events(1, "N"))));
-    expect(again.pending?.inputHash).toBe(keyOf(other));
-    const recovered = nextOf(run(ctx({ prev: first, baseline: 8, fetched: other }), ok(events(8, "N"))));
-    expect(recovered).toMatchObject({ status: "ok", inputHash: keyOf(other) });
-    expect(recovered.pending).toBeUndefined();
-  });
-
-  it("sonst: neue Events, ok bzw. keine-termine, failingSince und pending gelöscht", () => {
-    const prev = raw({
-      events: events(2),
-      status: "fehler",
-      reason: "alt",
-      failingSince: LAST_WEEK,
-      pending: { inputHash: "f".repeat(64), model: "haiku", events: [] },
+  it("nach Vergangenem wird nicht gefragt", () => {
+    const over = rawEvent("Treff 2", {
+      format: "einmalig",
+      schedule: { kind: "dates", dates: [{ start: "2026-10-07T10:00" }] },
     });
-    const r = run(ctx({ prev, fetched: changed }), ok(events(3, "N"), "sonnet"));
-    expect(r.kind === "write" && r.result).toBe("extrahiert");
+    const prev = raw(four, [rawEvent("Treff 1"), over]);
+    expect([...planOf(ctx({ prev, reread: true })).known.asked]).toEqual([0]);
+  });
+});
+
+describe("readingOf: was der Bericht dazu sagt (Plan 0071, E13)", () => {
+  const read = (over: Over) => {
+    const c = ctx(over);
+    return readingOf(planRefresh(c), c.prev);
+  };
+
+  it("ganze Seite oder Folgelesung, neue Zeilen, ohne Modell Übernommenes", () => {
+    expect(read({ reread: true })).toEqual({ kind: "ganz", fresh: 0, kept: 0, gone: 0 });
+    const lines = linesFor(names(4)).map((l, i) => (i === 3 ? "mittwochs 9 bis 10.30 Uhr" : l));
+    expect(read({ fetched: fetched(lines) })).toEqual({ kind: "folge", fresh: 1, kept: 2, gone: 0 });
+  });
+
+  it("ohne Aufruf: was unverändert dasteht und was fehlt; ein Ausfall übernimmt nichts", () => {
+    expect(read({})).toEqual({ fresh: 0, kept: 4, gone: 0 });
+    expect(read({ fetched: page(["Treff 1", "Treff 3", "Treff 4"]) })).toEqual({ fresh: 0, kept: 3, gone: 1 });
+    expect(read({ fetched: page([], { status: "fehler" }) })).toEqual({ fresh: 0, kept: 0, gone: 0 });
+  });
+
+  it("eine Folgelesung nennt auch, was dabei ohne Modell entfiel", () => {
+    const f = fetched([...linesFor(["Treff 1", "Treff 2", "Treff 4"]), "Impressum"]);
+    expect(read({ fetched: f })).toEqual({ kind: "folge", fresh: 1, kept: 3, gone: 1 });
+  });
+});
+
+describe("applyOutcome: Lesung wird Zustand", () => {
+  it("neue Events mit Fundstellen, Modell und Fassung; Fehler und Zurückgehaltenes sind erledigt", () => {
+    const pending = { inputHash: "f".repeat(64), model: "haiku", events: [] };
+    const prev = raw(four, events(names(2)), { status: "fehler", reason: "alt", failingSince: LAST_WEEK, pending });
+    const r = run(ctx({ prev, fetched: changed }), ok(changed, events(names(3, "Neu")), { model: "sonnet" }));
+    expect(r).toMatchObject({ called: true, result: "extrahiert" });
     const next = nextOf(r);
-    expect(next).toMatchObject({ status: "ok", model: "sonnet", inputHash: keyOf(changed), checkedAt: NOW });
-    expect(next.changedAt).toBe(NOW);
-    expect(next.failingSince).toBeUndefined();
-    expect(next.reason).toBeUndefined();
-    expect(next.pending).toBeUndefined();
-    const none = nextOf(run(ctx({ prev: raw({ events: [] }), fetched: changed }), ok([])));
+    expect(next).toMatchObject({ status: "ok", model: "sonnet", checkedAt: NOW, changedAt: NOW });
+    expect(next.read?.at).toEqual(["3-4", "5-6", "7-8"]);
+    for (const field of ["failingSince", "reason", "pending"]) expect(next).not.toHaveProperty(field);
+  });
+
+  it("ganze Lesung oder Folgelesung: `whole` nennt die letzte ganze", () => {
+    const next = nextOf(run(ctx({ fetched: changed }), ok(changed, events(names(4, "Neu")))));
+    expect(next.read?.whole).toBe(LAST_WEEK);
+    const again = nextOf(run(ctx({ reread: true }), ok(four, events(names(4)))));
+    expect(again.read?.whole).toBe(NOW);
+  });
+
+  it("gleiche Events nach neuer Lesung: changedAt bleibt; keine Events: keine-termine", () => {
+    const same = nextOf(run(ctx({ reread: true }), ok(four, raw().events)));
+    expect(same).toMatchObject({ changedAt: LAST_WEEK, checkedAt: NOW });
+    const none = nextOf(run(ctx({ prev: raw(four, []), fetched: changed }), ok(changed, [])));
     expect(none.status).toBe("keine-termine");
   });
 
-  it("gleiche Events nach neuer Extraktion: changedAt bleibt", () => {
-    const next = nextOf(run(ctx({ fetched: changed }), ok(raw().events)));
-    expect(next.changedAt).toBe(LAST_WEEK);
-    expect(next.checkedAt).toBe(NOW);
-  });
-
-  it("Modellwechsel ändert den Schlüssel: einmal neu extrahieren (N3)", () => {
-    expect(planRefresh(ctx({ keyParts: { ...KEY_PARTS, model: "sonnet" } })).kind).toBe("extract");
-  });
-
-  it("leere Eingabe (weder Seiten noch Kandidaten): kein Aufruf, wie eine leere Antwort bewertet", () => {
-    const empty = fetched({ status: "leer", pages: [], text: "" });
-    const r = run(ctx({ prev: raw({ events: [] }), fetched: empty }));
-    expect(r.called).toBe(false);
-    expect(r.kind === "keep" && r.result).toBe("leer");
-    expect(nextOf(r)).toMatchObject({ status: "keine-termine", model: NO_INPUT_MODEL, inputHash: keyOf(empty) });
-    // auch hier schützt der Einbruchschutz
-    expect(nextOf(run(ctx({ fetched: empty }))).pending).toBeDefined();
+  it("Fehler: alter Stand samt Lesung bleibt, die nächste Nacht versucht es erneut", () => {
+    const r = run(ctx({ fetched: changed }), { kind: "fehler", reason: "Antwort abgeschnitten" });
+    expect(r).toMatchObject({ called: true, result: "fehler" });
+    const next = nextOf(r);
+    expect(next).toEqual({ ...raw(), status: "fehler", reason: "Antwort abgeschnitten", failingSince: NOW });
+    expect(planRefresh(ctx({ prev: next, fetched: changed })).kind).toBe("extract");
   });
 
   it("abort (Auth oder Limit): kein neuer Zustand, der Lauf soll enden", () => {
     const r = run(ctx({ fetched: changed }), { kind: "abort", abort: "limit" });
     expect(r).toMatchObject({ kind: "abort", abort: "limit" });
-    expect("next" in r).toBe(false);
-  });
-});
-
-describe("ohne eine Detailseite gelesen (Plan 0070, E2)", () => {
-  const reason = "Detailseite X fehlt (HTTP 503)";
-  const X = "https://example.org/kurs?id=1";
-  const Y = "https://example.org/kurs?id=2";
-  const partly = (evs: RawEvent[]): ExtractOutcome => ({
-    kind: "ok",
-    events: evs,
-    model: "haiku",
-    detailsFailing: reason,
-  });
-  const linked: Fetched = { ...changed, details: [X, Y] };
-  /** eine Nacht, in der `missing` fehlt */
-  const night = (prev: UnitState, missing: string[], evs = events(4), over: Parameters<typeof ctx>[0] = {}) =>
-    run(ctx({ prev, fetched: linked, missing, ...over }), missing.length > 0 ? partly(evs) : ok(evs));
-  const read = (evs = events(4), prev = raw()) => nextOf(night(prev, [X], evs));
-  const again = (prev: UnitState) => night(prev, []);
-  const LATER = { today: "2026-10-13", now: "2026-10-13T03:00:00+02:00" };
-
-  it("gilt, bis die Seite wieder da ist; seit wann, bleibt stehen", () => {
-    const first = read(events(4, "Neu"));
-    expect(first).toMatchObject({ status: "ok", events: events(4, "Neu"), detailsFailing: { reason, since: NOW } });
-    expect(again(first).called).toBe(true);
-    const whole = nextOf(again(first));
-    expect(whole).not.toHaveProperty("detailsFailing");
-    expect(again(whole).called).toBe(false);
+    expect(r).not.toHaveProperty("next");
   });
 
-  it("fehlt in der nächsten Nacht dasselbe, gilt sie ohne neuen Aufruf, sonst liest der Lauf neu", () => {
-    const first = read(events(4, "Neu"));
-    const same = night(first, [X], events(4), LATER);
-    expect(same).toMatchObject({ called: false, result: "unveraendert" });
-    expect(nextOf(same)).toEqual({ ...first, checkedAt: LATER.now });
-    const other = night(first, [Y], events(4), LATER);
-    expect(other.called).toBe(true);
-    expect(nextOf(other).detailsFailing).toEqual({ reason, since: NOW });
-    // auch eine andere fehlende Seite ist eine andere Fassung, eine geänderte Liste allein nicht
-    expect(isGated(first, nextOf(other))).toBe(true);
-    const edited = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Geändert" }] });
-    const changedList = night(first, [X], events(4), { fetched: { ...edited, details: [X, Y] } });
-    expect(changedList.called).toBe(true);
-    expect(isGated(first, nextOf(changedList))).toBe(false);
+  it("leere Eingabe (weder Seiten noch Kandidaten): kein Aufruf, wie eine leere Antwort bewertet", () => {
+    const empty = fetched([], { status: "leer", pages: [], text: "" });
+    const first = run(ctx({ prev: undefined, fetched: empty }));
+    expect(first).toMatchObject({ called: false, result: "leer" });
+    expect(nextOf(first)).toMatchObject({ status: "keine-termine", model: NO_INPUT_MODEL });
+    expect(run(ctx({ prev: nextOf(first), fetched: empty }))).toMatchObject({ result: "unveraendert" });
+    // auch hier schützt der Einbruchschutz
+    expect(nextOf(run(ctx({ fetched: empty }))).pending).toBeDefined();
   });
 
-  it("gehalten: wartet auf ein Urteil, solange dasselbe fehlt; der Befund bleibt auch nach dem Hinnehmen", () => {
-    const hold = (why: "unklar" | "grenze") =>
-      UnitState.parse(holdUnit(raw(), read(), { since: NOW, reason: why, lost: ["abc12345"] }));
-    const held = hold("unklar");
-    // der Wächter nennt die Ursache neben den gehaltenen IDs
-    expect(held.detailsFailing).toEqual({ reason, since: NOW });
-    expect(night(held, [X])).toMatchObject({ called: false, result: "gehalten" });
-    expect(again(held).called).toBe(true);
-    const accepted = night(held, [X], events(4), { acceptHeld: true });
-    expect(accepted).toMatchObject({ called: false, result: "gehalten-uebernommen" });
-    expect(nextOf(accepted).detailsFailing).toEqual({ reason, since: NOW });
-    // nach der Grenze urteilt der Richter über eine neue Lesung
-    expect(night(hold("grenze"), [X]).called).toBe(true);
-    // ein Ergebnis mit allen Seiten beendet die Störung, auch wenn es gehalten wird
-    const whole = holdUnit(read(), nextOf(again(read())), { since: NOW, reason: "unklar", lost: ["abc12345"] });
-    expect(whole).not.toHaveProperty("detailsFailing");
-  });
-
-  it("ein zurückgehaltener Einbruch nennt die Ursache und wird nie ungelesen übernommen", () => {
-    const collapse = read(events(1));
-    expect(collapse.pending?.events).toHaveLength(1);
-    expect(collapse.detailsFailing).toEqual({ reason, since: NOW });
-    expect(again(collapse).called).toBe(true);
-    expect(nextOf(night(collapse, [], events(1))).detailsFailing).toBeUndefined();
-    // eine neue Einheit hat noch keine gültige Lesung, an der er stehen könnte
-    const blank = nextOf(run(ctx({ prev: undefined, baseline: 4, fetched: linked, missing: [X] }), partly([])));
-    expect(UnitState.parse(blank)).toMatchObject({ status: "fehler", pending: { events: [] } });
-    expect(blank).not.toHaveProperty("detailsFailing");
-  });
-
-  it("zählt als eigene Fassung: Das ID-Gate prüft sie und die vollständige Lesung danach", () => {
-    const prev = nextOf(run(ctx({ prev: raw({ inputHash: "alt" }) }), ok(events(4))));
-    const half = read(events(4), prev);
-    expect(half.detailsFailing).toBeDefined();
-    expect(isGated(prev, half)).toBe(true);
-    const whole = nextOf(again(half));
-    expect(isGated(half, whole)).toBe(true);
-    expect(whole.partsHash).toBe(prev.partsHash);
-  });
-
-  it("ein Befund, der morgen noch gilt (gesperrt, Kurs ohne Ende), kostet keine neue Lesung und bleibt gemeldet", () => {
-    const prev = nextOf(run(ctx({ prev: raw({ inputHash: "alt" }) }), ok(events(4))));
-    const first = nextOf(run(ctx({ prev, fetched: linked }), partly(events(4))));
-    expect(first.detailsFailing).toEqual({ reason, since: NOW });
-    expect(isGated(prev, first)).toBe(false);
-    const next = again(first);
-    expect(next.called).toBe(false);
-    expect(nextOf(next).detailsFailing).toEqual({ reason, since: NOW });
-  });
-
-  it("zurückgehaltener Einbruch: wieder gelesen statt ungelesen übernommen, und erst der zweite gilt", () => {
-    const one = events(1);
-    const first = night(raw(), [], one);
-    expect(first).toMatchObject({ called: true, result: "einbruch" });
-    // sonst sähe der Richter des ID-Gates nur die Liste
-    const second = night(nextOf(first), [], one);
-    expect(second).toMatchObject({ called: true, result: "extrahiert" });
-    expect(nextOf(second)).toMatchObject({ events: one });
-    expect(nextOf(second).pending).toBeUndefined();
-    // bei anderer Eingabe oder ohne eine Detailseite ist es kein zweiter
-    const edited = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Geändert" }] });
-    const changedList = { fetched: { ...edited, details: [X, Y] } };
-    expect(night(nextOf(first), [], one, changedList)).toMatchObject({ called: true, result: "einbruch" });
-    const half = nextOf(night(raw(), [X], one));
-    expect(night(half, [X], one)).toMatchObject({ called: true, result: "einbruch" });
-    expect(night(half, [], one)).toMatchObject({ called: true, result: "einbruch" });
-  });
-
-  it("endet mit einer entfernten Seite", () => {
-    const gone = fetched({ status: "fehler", reason: "HTTP 404", klasse: "dauerhaft", pages: [], text: "" });
-    const first = nextOf(run(ctx({ prev: read(), fetched: gone })));
-    expect(first.detailsFailing).toBeDefined();
-    const later = { today: "2026-10-27", now: "2026-10-27T03:00:00+01:00" };
-    const removed = nextOf(run(ctx({ prev: first, fetched: gone, ...later })));
-    expect(removed.removedAt).toBeDefined();
-    expect(removed).not.toHaveProperty("detailsFailing");
-  });
-});
-
-describe("refresh: vergangene Termine ändern den Schlüssel nicht (Plan 0032, Kostenhebel)", () => {
-  const FEED = "https://example.org/familientreff/termine.ics";
-  const termin = (day: string, summary = "Babymassage") => ({
-    SUMMARY: summary,
-    DTSTART: `${day.replaceAll("-", "")}T093000`,
-  });
-  const feed = (...events: object[]) =>
-    fetched({ pages: [{ url: FEED, text: ICAL_HEADING + JSON.stringify(events, null, 1) }] });
-  const keyAt = (f: FetchedUnit, today: string) =>
-    extractKey(
-      { pages: f.pages, candidates: f.candidates },
-      { ...KEY_PARTS, catalog: catalogExcerpt(provider) },
-      { today },
-    );
-  // Stand der Vornacht (11.): Termine am 10., 11. und 20.; der Lauf ist die direkt folgende Nacht (12.)
-  const vornacht = feed(termin("2026-10-10"), termin("2026-10-11"), termin("2026-10-20"));
-  const k0 = keyAt(vornacht, "2026-10-11");
-  const prev = raw({ inputHash: k0.hash, dated: k0.dated });
-
-  it("Feed verliert über Nacht nur Vergangenes: unverändert ohne Aufruf, dated ohne vergangene Tage", () => {
-    const r = run(ctx({ prev, fetched: feed(termin("2026-10-20")) }));
-    expect(r.called).toBe(false);
-    expect(r.kind === "keep" && r.result).toBe("unveraendert");
-    expect(nextOf(r).dated).toEqual({ "2026-10-20": k0.dated["2026-10-20"] });
-  });
-
-  it("geänderter künftiger Termin: Aufruf; gespeichert wird der neue Schlüssel ab heute", () => {
-    const f = feed(termin("2026-10-20", "Babymassage entfällt"));
-    const r = run(ctx({ prev, fetched: f }), ok(events(4)));
-    expect(r.called).toBe(true);
-    const k = keyAt(f, TODAY);
-    expect(nextOf(r)).toMatchObject({ inputHash: k.hash, dated: k.dated });
-  });
-
-  it("pending mit derselben künftigen Eingabe wird übernommen", () => {
-    const withPending = raw({
-      pending: { inputHash: k0.hash, dated: k0.dated, model: "haiku", events: events(1, "Neu") },
+  it("sources: Sammelkalender mit Kandidaten, sortiert und ohne Dubletten", () => {
+    const candidate = (source: Candidate["source"], sourceId: string): Candidate => ({
+      source,
+      sourceId,
+      title: "Treff",
+      description: "",
+      detailUrl: `https://${source}.example.org/${sourceId}`,
+      cancelled: false,
+      soldOut: false,
+      waitlist: false,
+      weekly: false,
+      occurrences: [{ start: "2026-10-20T10:00" }],
     });
-    const r = run(ctx({ prev: { ...withPending, inputHash: "alt" }, fetched: feed(termin("2026-10-20")) }));
-    expect(r.kind === "keep" && r.result).toBe("pending-uebernommen");
-    expect(nextOf(r).dated).toEqual({ "2026-10-20": k0.dated["2026-10-20"] });
-  });
-
-  it("Zustand von vor dem Umbau (Hash über alles, ohne dated): einmal neu extrahiert", () => {
-    const old = raw({ inputHash: keyOf(feed(termin("2026-10-20"))) });
-    expect(run(ctx({ prev: old, fetched: feed(termin("2026-10-20")) }), ok(events(4))).called).toBe(true);
-  });
-
-  it("Einbruchschutz zählt nur künftige Termine: gealterte Einzeltermine sind kein Einbruch", () => {
-    const einzeln = (day: string) =>
-      ev(`Termin ${day}`, { format: "einmalig", schedule: { kind: "dates", dates: [{ start: `${day}T10:00` }] } });
-    const old = [
-      ...["01", "02", "03", "04", "05", "06", "07", "08"].map((d) => einzeln(`2026-10-${d}`)),
-      einzeln("2026-10-20"),
-      einzeln("2026-10-27"),
-      einzeln("2026-11-03"),
-      einzeln("2026-11-10"),
-    ];
-    const fresh = [einzeln("2026-10-20"), einzeln("2026-10-27"), einzeln("2026-11-03")];
-    const r = run(ctx({ prev: raw({ events: old }), fetched: changed }), ok(fresh));
-    expect(r.kind === "write" && r.result).toBe("extrahiert");
-    const collapse = run(ctx({ prev: raw({ events: old }), fetched: changed }), ok([]));
-    expect(collapse.kind === "write" && collapse.result).toBe("einbruch");
+    const candidates = [candidate("stadt-vk", "1"), candidate("evtermine", "1"), candidate("stadt-vk", "2")];
+    const text = ["## Kandidaten (3)", ...candidates.map(candidateSeries)].join("\n");
+    const f = fetched([], { id: KANDIDATEN, pages: [], candidates, text });
+    expect(nextOf(run(ctx({ prev: undefined, fetched: f }), ok(f, []))).sources).toEqual(["evtermine", "stadt-vk"]);
   });
 });
 
-describe("refresh: Einbruch → ein Versuch mit dem Fallback-Modell (Plan 0032)", () => {
+describe("Offene Einwände (Plan 0071, E7)", () => {
+  const more = page([...names(4), "Treff 5"]);
+  const five = events([...names(4), "Treff 5"]);
+  const first = nextOf(run(ctx({ prev: undefined }), ok(four, events(names(4)), { doubts: 2 })));
+
+  it("zählen über Folgelesungen weiter, bis die Seite wieder ganz gelesen wird", () => {
+    expect(first.read?.doubts).toBe(2);
+    expect(nextOf(run(ctx({ prev: first }))).read?.doubts).toBe(2);
+    expect(nextOf(run(ctx({ prev: first, fetched: more }), ok(more, five, { doubts: 1 }))).read?.doubts).toBe(3);
+    expect(nextOf(run(ctx({ prev: first, fetched: more }), ok(more, five))).read?.doubts).toBe(2);
+    expect(nextOf(run(ctx({ prev: first, reread: true }), ok(four, events(names(4))))).read).not.toHaveProperty(
+      "doubts",
+    );
+  });
+
+  it("auch wenn ein Angebot ohne Modell entfällt", () => {
+    const gone = run(ctx({ prev: first, fetched: page(names(3)) }));
+    expect(gone).toMatchObject({ called: false, result: "entfallen" });
+    expect(nextOf(gone).read?.doubts).toBe(2);
+  });
+});
+
+describe("Einbruch: Der Bestand bleibt, bis eine zweite Nacht dasselbe sagt", () => {
+  const collapse = (n: number, left: number) => {
+    const prev = raw(page(names(n)), events(names(n)));
+    return nextOf(run(ctx({ prev, fetched: changed }), ok(changed, events(names(left, "Neu")))));
+  };
+
+  it("alt ≥ 3 und neu leer: alte Events bleiben, das Ergebnis samt Lesung liegt in pending", () => {
+    const r = run(ctx({ fetched: changed }), ok(changed, []));
+    expect(r).toMatchObject({ kind: "write", result: "einbruch" });
+    const next = nextOf(r);
+    expect(next).toMatchObject({ ...raw(), pending: { events: [], model: "haiku", read: { at: [] } } });
+    expect(next.checkedAt).toBe(YESTERDAY);
+  });
+
+  it("neu < Hälfte von alt; genau die Hälfte und alt < 3 sind keiner; 1 → 0 schon", () => {
+    expect(collapse(6, 2).pending).toBeDefined();
+    expect(collapse(6, 3).pending).toBeUndefined();
+    expect(collapse(2, 1).pending).toBeUndefined();
+    expect(collapse(1, 0).pending).toBeDefined();
+  });
+
+  it("zählt wie offers.json: Einzeltermine je Datum, sonst je Event, und nur ab heute", () => {
+    const dates = (n: number, month = "11") =>
+      Array.from({ length: n }, (_, i) => ({ start: `2026-${month}-${String(i + 1).padStart(2, "0")}T15:00` }));
+    const kino = (ds: ReturnType<typeof dates>) =>
+      rawEvent("Treff 1", { format: "einmalig", schedule: { kind: "dates", dates: ds } });
+    const result = (old: RawEvent, now: RawEvent) =>
+      run(ctx({ prev: raw(four, [old]), reread: true }), ok(four, [now]));
+    expect(result(kino(dates(6)), kino(dates(2)))).toMatchObject({ result: "einbruch" });
+    expect(result(kino(dates(6)), kino(dates(3)))).toMatchObject({ result: "extrahiert" });
+    // acht der zwölf alten Termine sind vorbei
+    const aged = kino([...dates(8, "10"), ...dates(4)]);
+    expect(result(aged, kino(dates(2)))).toMatchObject({ result: "extrahiert" });
+  });
+
+  it("neue Einheit nach geänderter URL: alt = künftige Angebote der verwaisten Einheiten (Plan 0048, E1)", () => {
+    const first = (baseline: number) =>
+      run(ctx({ prev: undefined, baseline, fetched: changed }), ok(changed, events(names(3, "Neu"))));
+    expect(first(8)).toMatchObject({ result: "einbruch" });
+    const held = nextOf(first(8));
+    // ohne Vorzustand gibt es keine alten Events: fehler ohne inputHash; die verwaisten Einheiten bleiben im Build
+    expect(held).toMatchObject({ events: [], status: "fehler", failingSince: NOW });
+    expect(held.reason).toContain("Einbruch");
+    expect(held).not.toHaveProperty("inputHash");
+    expect(held.pending?.events).toHaveLength(3);
+    expect(nextOf(first(4))).toMatchObject({ status: "ok", changedAt: NOW });
+  });
+
+  it("neue Einheit ohne Prüfmenge: keine Einbruchprüfung", () => {
+    expect(run(ctx({ prev: undefined, fetched: changed }), ok(changed, []))).toMatchObject({ result: "extrahiert" });
+  });
+
+  it("zweite Nacht, gleiche Seite: ohne Aufruf übernommen", () => {
+    const first = nextOf(run(ctx({ fetched: changed }), ok(changed, events(["Neu 1"]))));
+    const second = run(ctx({ prev: first, fetched: changed, ...TOMORROW }));
+    expect(second).toMatchObject({ called: false, result: "pending-uebernommen" });
+    expect(nextOf(second)).toMatchObject({ events: [{ title: "Neu 1" }], changedAt: TOMORROW.now });
+    expect(nextOf(second)).not.toHaveProperty("pending");
+  });
+
+  it("zweite Nacht, die Seite ändert sich ständig: Der zweite Einbruch in Folge gilt trotzdem (Plan 0071, E9)", () => {
+    const first = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
+    const other = fetched(["Neues Programm folgt", "Stand 13.10."]);
+    const second = run(ctx({ prev: first, fetched: other, ...TOMORROW }), ok(other, []));
+    expect(second).toMatchObject({ called: true, result: "extrahiert" });
+    expect(nextOf(second)).toMatchObject({ events: [], status: "keine-termine" });
+  });
+
+  it("die Seite ist wieder wie vorher: alte Events, pending verworfen", () => {
+    const first = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
+    const back = run(ctx({ prev: first, ...TOMORROW }));
+    expect(back).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(back).events).toEqual(events(names(4)));
+    expect(nextOf(back)).not.toHaveProperty("pending");
+  });
+});
+
+describe("Einbruch: ein Versuch mit dem Fallback-Modell (Plan 0032)", () => {
   const call = (step: CallRecord["step"], model: string): CallRecord => ({
     step,
     providerId: provider.id,
@@ -521,424 +441,447 @@ describe("refresh: Einbruch → ein Versuch mit dem Fallback-Modell (Plan 0032)"
     costUsd: null,
     result: "ok",
   });
-  const c = () => ctx({ fetched: changed });
-  const key = () => {
-    const plan = planRefresh(c());
-    if (plan.kind !== "extract") throw new Error("Aufruf erwartet");
-    return plan.key;
-  };
-  const collapse = () => applyOutcome(c(), key(), ok([]));
+  const c = (over: Over = {}) => ctx({ fetched: changed, ...over });
+  const apply = (outcome: ExtractOutcome) => applyOutcome(c(), planOf(c()), outcome);
+  const full = (model = "haiku") => ok(changed, events(names(4, "Neu")), { model });
+  const none = (model = "haiku") => ok(changed, [], { model });
 
   it("nur bei Einbruch und nur, wenn das Fallback-Modell nicht beteiligt war", () => {
-    expect(collapse()).toMatchObject({ kind: "write", result: "einbruch" });
-    expect(needsStrongRetry(collapse(), [call("extract", "haiku")])).toBe(true);
-    expect(needsStrongRetry(collapse(), [call("extract", "haiku"), call("fallback", "sonnet")])).toBe(false);
-    expect(needsStrongRetry(applyOutcome(c(), key(), ok(events(4))), [call("extract", "haiku")])).toBe(false);
+    expect(needsStrongRetry(apply(none()), [call("extract", "haiku")])).toBe(true);
+    expect(needsStrongRetry(apply(none()), [call("extract", "haiku"), call("fallback", "sonnet")])).toBe(false);
+    expect(needsStrongRetry(apply(full()), [call("extract", "haiku")])).toBe(false);
     expect(needsStrongRetry({ kind: "abort", abort: "limit" }, [])).toBe(false);
   });
 
   it("der zweite Versuch gilt; fehler heißt unbestätigt: Bestand ohne pending (Plan-Review B1); Abbruch geht durch", () => {
-    const full = applyOutcome(c(), key(), ok(events(4), "sonnet"));
-    expect(afterStrongRetry(c(), full)).toBe(full);
-    const again = applyOutcome(c(), key(), ok([], "sonnet"));
-    expect(afterStrongRetry(c(), again)).toBe(again);
-    const failed = afterStrongRetry(c(), applyOutcome(c(), key(), { kind: "fehler", reason: "Zeitüberschreitung" }));
-    expect(failed).toMatchObject({ kind: "write", result: "einbruch" });
-    const next = failed.kind === "write" ? UnitState.parse(failed.next) : undefined;
-    expect(next?.pending).toBeUndefined();
-    expect(next?.events).toHaveLength(4);
-    expect(next?.reason).toBe("Einbruch nicht bestätigt (Fallback-Modell: Zeitüberschreitung), Bestand bleibt");
+    for (const second of [apply(full("sonnet")), apply(none("sonnet"))])
+      expect(afterStrongRetry(c(), second)).toBe(second);
+    const failed = afterStrongRetry(c(), apply({ kind: "fehler", reason: "Zeitüberschreitung" }));
+    if (failed.kind !== "write") throw new Error("write erwartet");
+    expect(failed.result).toBe("einbruch");
+    const next = UnitState.parse(failed.next);
+    expect(next.pending).toBeUndefined();
+    expect(next.events).toHaveLength(4);
+    expect(next.reason).toBe("Einbruch nicht bestätigt (Fallback-Modell: Zeitüberschreitung), Bestand bleibt");
     expect(afterStrongRetry(c(), { kind: "abort", abort: "auth" })).toEqual({ kind: "abort", abort: "auth" });
   });
 
-  it("unbestätigt entfernt auch ein älteres pending (Arch-Review M1)", () => {
-    const prev = raw({ pending: { inputHash: "K1", model: "haiku", events: events(1, "Alt") } });
-    const held = unconfirmedCollapse(ctx({ fetched: changed, prev }), "Bremse");
-    expect(held.kind === "write" && held.next.pending).toBeUndefined();
-  });
-
-  it("unbestätigt: die nächste Nacht mit gleicher Eingabe extrahiert neu statt zu übernehmen", () => {
-    const held = unconfirmedCollapse(c(), "Bremse");
+  it("unbestätigt entfernt auch ein älteres pending; die nächste Nacht liest neu statt zu übernehmen", () => {
+    const pending = { inputHash: "K1", model: "haiku", events: events(["Alt 1"]) };
+    const held = unconfirmedCollapse(c({ prev: raw(four, events(names(4)), { pending }) }), "Bremse");
     if (held.kind !== "write") throw new Error("write erwartet");
-    expect(planRefresh(ctx({ fetched: changed, prev: UnitState.parse(held.next) })).kind).toBe("extract");
+    expect(held.next).not.toHaveProperty("pending");
+    expect(planRefresh(c({ prev: UnitState.parse(held.next) })).kind).toBe("extract");
   });
 });
 
-describe("refresh: Ausfall eines Sammelkalenders (E5, Arch-Review S2 B1)", () => {
-  const down = { evtermine: "HTTP 500" } as const;
-
-  it("Anbieter mit Seiten, dessen Quelle der Vornacht ausfiel: alte Events, fehler", () => {
-    const prev = raw({ sources: ["evtermine"] });
-    const r = run(ctx({ prev, fetched: fetched({ id: KANDIDATEN, adapterIssues: down }) }));
-    expect(r.called).toBe(false);
-    expect(r.kind === "keep" && r.result).toBe("ausgefallen");
-    expect(nextOf(r)).toMatchObject({ status: "fehler", reason: "evtermine: HTTP 500", events: raw().events });
-  });
-
-  it("Ausfall eines fremden Sammelkalenders zählt nicht", () => {
-    const prev = raw({ sources: ["stadt-vk"] });
-    expect(nextOf(run(ctx({ prev, fetched: fetched({ id: KANDIDATEN, adapterIssues: down }) }))).status).toBe("ok");
-  });
-
-  it("eine Seite hängt nie am Sammelkalender (Plan 0048, E1)", () => {
-    const prev = raw({ sources: ["evtermine"] });
-    expect(nextOf(run(ctx({ prev, fetched: fetched({ adapterIssues: down }) }))).status).toBe("ok");
-  });
-
-  it("nur Kandidaten: der eigene Adapter (coveredBy) zählt; ohne bekannte Quellen jeder", () => {
-    const viaOwn = fetched({
-      id: KANDIDATEN,
-      via: "kandidaten",
-      ownAdapter: "evtermine",
-      adapterIssues: down,
-      pages: [],
-    });
-    expect(nextOf(run(ctx({ prev: undefined, fetched: viaOwn }))).status).toBe("fehler");
-    const other = fetched({
-      id: KANDIDATEN,
-      via: "kandidaten",
-      ownAdapter: "stadt-vk",
-      adapterIssues: down,
-      pages: [],
-    });
-    expect(planRefresh(ctx({ prev: undefined, fetched: other })).kind).toBe("extract");
-    const unknown = fetched({ id: KANDIDATEN, via: "kandidaten", adapterIssues: down, pages: [] });
-    expect(nextOf(run(ctx({ prev: undefined, fetched: unknown }))).status).toBe("fehler");
-  });
-});
-
-describe("assignVia: via setzt der Code (E4)", () => {
-  const candidate = (source: Candidate["source"], detailUrl: string): Candidate => ({
-    source,
-    sourceId: "1",
-    title: "Treff",
-    description: "",
-    detailUrl,
-    cancelled: false,
-    soldOut: false,
-    waitlist: false,
-    weekly: false,
-    occurrences: [{ start: "2026-10-20T10:00" }],
-  });
-
-  it("via nur über sourceUrl = detailUrl; ein Link (url) auf eine Kandidatenseite zählt nicht, Angaben des Modells auch nicht", () => {
-    const cands = [candidate("evtermine", "https://ev.de/1"), candidate("stadt-vk", "https://stadt.de/2")];
-    const out = assignVia(
-      [
-        ev("A", { sourceUrl: "https://ev.de/1" }),
-        ev("B", { url: "https://stadt.de/2", sourceUrl: "https://example.org/x" }),
-        ev("C", { via: "frankenkids" }),
-      ],
-      cands,
-    );
-    expect(out.map((e) => e.via)).toEqual(["evtermine", undefined, undefined]);
-    expect("via" in (out[2] ?? {})).toBe(false);
-  });
-
-  it("sources: Sammelkalender mit Kandidaten, sortiert und ohne Dubletten", () => {
-    const c = ctx({
-      prev: raw({ events: [] }),
-      fetched: fetched({
-        id: KANDIDATEN,
-        candidates: [
-          candidate("stadt-vk", "https://s/1"),
-          candidate("evtermine", "https://e/1"),
-          candidate("stadt-vk", "https://s/2"),
-        ],
-      }),
-    });
-    const r = run(c, ok([]));
-    expect(nextOf(r).sources).toEqual(["evtermine", "stadt-vk"]);
-  });
-});
-
-describe("offerUnits", () => {
-  it("zählt die Angebote eines Anbieters", () => {
-    const { file } = loadFixtures();
-    const offers: OffersFile["offers"] = file.offers;
-    expect(offerUnits(offers, "familientreff-beispiel")).toBe(4);
-    expect(offerUnits(offers, "gibt-es-nicht")).toBe(0);
-  });
-});
-
-describe("refresh je Einheit (Plan 0048, E5)", () => {
+describe("Abruf gescheitert", () => {
   const at = (day: string) => `${day}T03:00:00+02:00`;
-  const gone = (klasse: "dauerhaft" | "voruebergehend") =>
-    fetched({ status: "fehler", reason: "https://example.org/familientreff/programm: HTTP 404", klasse });
-  /** Nacht `day` mit Abruf `f` auf den Zustand `prev` */
-  const night = (prev: UnitState | undefined, f: Fetched, day: string, outcome?: ExtractOutcome) =>
-    nextOf(run(ctx({ prev, fetched: f, today: day, now: at(day) }), outcome));
+  const failing = (klasse?: "dauerhaft" | "voruebergehend") =>
+    fetched([], { status: "fehler", reason: `${TEST_PAGE}: HTTP 404`, pages: [], text: "", ...(klasse && { klasse }) });
+  const night = (prev: UnitState | undefined, f: Fetched, day: string) =>
+    nextOf(run(ctx({ prev, fetched: f, today: day, now: at(day) })));
 
-  it("Einbruch 1 → 0: eine leere Antwort auf einer kleinen Seite hält zurück", () => {
-    const r = run(ctx({ prev: raw({ events: events(1) }), fetched: changed }), ok([]));
-    expect(r.kind === "write" && r.result).toBe("einbruch");
-    expect(nextOf(r).events).toHaveLength(1);
-  });
-
-  it("neue Einheit ohne Prüfmenge: keine Einbruchprüfung", () => {
-    const r = run(ctx({ prev: undefined, fetched: changed }), ok([]));
-    expect(r.kind === "write" && r.result).toBe("extrahiert");
-  });
-
-  it("Fehlerklasse: gleiche Klasse behält klasseSince, ein Wechsel beginnt neu; failingSince zählt die Serie", () => {
-    const d1 = night(raw(), gone("voruebergehend"), "2026-10-12");
-    const d2 = night(d1, gone("voruebergehend"), "2026-10-13");
-    expect(d2).toMatchObject({
+  it("alte Events und Lesung bleiben, fehler mit Grund, nicht bestätigt", () => {
+    const r = run(ctx({ fetched: failing() }));
+    expect(r).toMatchObject({ called: false, result: "ausgefallen" });
+    expect(nextOf(r)).toEqual({
+      ...raw(),
+      status: "fehler",
+      reason: `${TEST_PAGE}: HTTP 404`,
+      failingSince: NOW,
       klasse: "voruebergehend",
-      klasseSince: at("2026-10-12"),
-      failingSince: at("2026-10-12"),
+      klasseSince: NOW,
     });
-    const d3 = night(d2, gone("dauerhaft"), "2026-10-14");
+  });
+
+  it("ohne Vorstand: fehler ohne Events und ohne inputHash (build nimmt den Vorstand)", () => {
+    const next = nextOf(run(ctx({ prev: undefined, fetched: failing() })));
+    expect(next).toMatchObject({ events: [], status: "fehler", failingSince: NOW });
+    expect(next).not.toHaveProperty("inputHash");
+  });
+
+  it("in Folge bleibt der Beginn; gleiche Klasse behält klasseSince, ein Wechsel beginnt neu", () => {
+    const d1 = night(raw(), failing("voruebergehend"), "2026-10-12");
+    const d2 = night(d1, failing("voruebergehend"), "2026-10-13");
+    expect(d2).toMatchObject({ klasse: "voruebergehend", klasseSince: at("2026-10-12") });
+    const d3 = night(d2, failing("dauerhaft"), "2026-10-14");
     expect(d3).toMatchObject({ klasse: "dauerhaft", klasseSince: at("2026-10-14"), failingSince: at("2026-10-12") });
   });
 
   it("10 Tage HTTP 500, dann 404: an Tag 14 der Serie nicht entfernt", () => {
-    let s: UnitState = night(raw(), gone("voruebergehend"), "2026-10-01");
-    for (let d = 2; d <= 10; d++) s = night(s, gone("voruebergehend"), `2026-10-${String(d).padStart(2, "0")}`);
-    for (let d = 11; d <= 14; d++) s = night(s, gone("dauerhaft"), `2026-10-${d}`);
+    let s = night(raw(), failing("voruebergehend"), "2026-10-01");
+    for (let d = 2; d <= 10; d++) s = night(s, failing("voruebergehend"), `2026-10-${String(d).padStart(2, "0")}`);
+    for (let d = 11; d <= 14; d++) s = night(s, failing("dauerhaft"), `2026-10-${d}`);
     expect(s.events).toHaveLength(4);
     expect(s.reason).not.toMatch(/^entfernt/);
   });
 
-  it("14 Tage 404: entfernt, Events und Schlüssel weg; Rückkehr mit gleichem Inhalt wird extrahiert", () => {
-    const first = night(raw(), gone("dauerhaft"), "2026-10-01");
-    const r = run(ctx({ prev: first, fetched: gone("dauerhaft"), today: "2026-10-15", now: at("2026-10-15") }));
-    expect(r.kind === "keep" && r.result).toBe("entfernt");
-    const removed = nextOf(r);
+  it("14 Tage 404: entfernt, Events und Lesung weg; kehrt die Seite gleich zurück, wird sie gelesen", () => {
+    const first = night(raw(), failing("dauerhaft"), "2026-10-01");
+    expect(night(first, failing("dauerhaft"), "2026-10-14").events).toHaveLength(4);
+    const c = ctx({ prev: first, fetched: failing("dauerhaft"), today: "2026-10-15", now: at("2026-10-15") });
+    expect(run(c)).toMatchObject({ result: "entfernt" });
+    const removed = nextOf(run(c));
     expect(removed).toMatchObject({ events: [], status: "fehler", klasse: "dauerhaft" });
-    expect(removed.reason).toBe("entfernt: https://example.org/familientreff/programm: HTTP 404 seit 2026-10-01");
-    expect(removed.inputHash).toBeUndefined();
-    // Tag 13: noch nicht
-    expect(night(first, gone("dauerhaft"), "2026-10-14").events).toHaveLength(4);
-    // die Seite kehrt mit unverändertem Inhalt zurück: kein „unverändert“, sondern neu extrahiert
-    expect(planRefresh(ctx({ prev: removed, today: "2026-10-16", now: at("2026-10-16") })).kind).toBe("extract");
-  });
-
-  describe("emptySince", () => {
-    const until = (day: string) =>
-      ev("Kurs", {
-        schedule: {
-          kind: "weekly",
-          weekdays: ["WE"],
-          start: "10:00",
-          from: "2026-09-02",
-          until: day,
-          skipHolidays: false,
-        },
-      });
-
-    it("gesetzt bei „unverändert“, wenn die Kurse ablaufen (wöchentliche Regel mit abgelaufenem until)", () => {
-      const prev = raw({ events: [until("2026-10-07")] });
-      const r = run(ctx({ prev }));
-      expect(r.kind === "keep" && r.result).toBe("unveraendert");
-      expect(nextOf(r).emptySince).toBe(NOW);
-    });
-
-    it("bleibt über die Nächte und wird gelöscht, sobald es wieder künftige Termine gibt", () => {
-      const prev = raw({ events: [until("2026-10-07")], emptySince: YESTERDAY });
-      expect(nextOf(run(ctx({ prev }))).emptySince).toBe(YESTERDAY);
-      expect(nextOf(run(ctx({ prev, fetched: changed }), ok(events(1, "N")))).emptySince).toBeUndefined();
-    });
-
-    it("gesetzt nach übernommenem Einbruch auf []", () => {
-      const prev = raw({ pending: { inputHash: keyOf(changed), model: "haiku", events: [] } });
-      const r = run(ctx({ prev, fetched: changed }));
-      expect(r.kind === "keep" && r.result).toBe("pending-uebernommen");
-      expect(nextOf(r).emptySince).toBe(NOW);
-    });
-
-    it("nicht gesetzt bei einer Einheit, die nie Events hatte", () => {
-      expect(nextOf(run(ctx({ prev: raw({ events: [] }), fetched: changed }), ok([]))).emptySince).toBeUndefined();
-    });
-
-    it("hasFuture zählt nur Termine ab heute", () => {
-      expect(hasFuture([until("2026-10-07")], TODAY, {})).toBe(false);
-      expect(hasFuture([until("2026-10-21")], TODAY, {})).toBe(true);
-    });
-  });
-
-  it("summarize: ein Anbieter scheitert nur ganz, einzelne Seiten sind teilausfall", () => {
-    expect(summarize(["ausgefallen", "ausgefallen"])).toBe("ausgefallen");
-    expect(summarize(["ausgefallen", "entfernt"])).toBe("fehler");
-    expect(summarize(["ausgefallen", "extrahiert"])).toBe("teilausfall");
-    expect(summarize(["unveraendert", "einbruch", "extrahiert"])).toBe("einbruch");
-    expect(summarize(["unveraendert", "pending-uebernommen"])).toBe("pending-uebernommen");
-    expect(summarize(["unveraendert", "offen"])).toBe("offen");
-    expect(summarize(["unveraendert"])).toBe("unveraendert");
-  });
-
-  it("migrate: nur, wenn alle Einheiten ein Ergebnis haben und kein Einbruch vorliegt (E7)", () => {
-    const u = (id: string, result: "extrahiert" | "leer" | "ausgefallen", n: number) => ({
-      id,
-      result,
-      events: events(n),
-    });
-    const old = 6;
-    expect(migrate({ old, units: [u("a", "extrahiert", 3), u("b", "leer", 0)], today: TODAY })).toEqual({
-      ok: true,
-    });
-    expect(migrate({ old, units: [u("a", "extrahiert", 4), u("b", "ausgefallen", 0)], today: TODAY })).toEqual({
-      ok: false,
-      reason: "ohne gültiges Ergebnis: b (ausgefallen)",
-    });
-    expect(migrate({ old, units: [u("a", "extrahiert", 2)], today: TODAY })).toEqual({
-      ok: false,
-      reason: "Einbruch (6 → 2 Angebote)",
-    });
+    expect(removed.reason).toBe(`entfernt: ${TEST_PAGE}: HTTP 404 seit 2026-10-01`);
+    for (const field of ["inputHash", "read"]) expect(removed).not.toHaveProperty(field);
+    expect(planOf(ctx({ prev: removed, today: "2026-10-16", now: at("2026-10-16") })).known.since).toBeUndefined();
   });
 });
 
-describe("missingFromPrevious: Lücke gegen den Vorzustand (Plan 0048, E13)", () => {
-  const W = { today: TODAY, freeDays: {} };
-  const weekly = (title: string, weekday: "TU" | "WE", start: string, over: Partial<RawEvent> = {}) =>
-    ev(title, {
-      schedule: { kind: "weekly", weekdays: [weekday], start, end: "11:00", from: "2026-10-07", skipHolidays: false },
-      ...over,
+describe("Ausfall eines Sammelkalenders (E5, Arch-Review S2 B1)", () => {
+  const down = { evtermine: "HTTP 500" } as const;
+  const own = (over: Partial<Fetched>) =>
+    fetched(linesFor(names(4)), { id: KANDIDATEN, via: "kandidaten", adapterIssues: down, pages: [], ...over });
+
+  it("Quelle der Vornacht ausgefallen: alte Events, fehler", () => {
+    const prev = { ...raw(), sources: ["evtermine" as const] };
+    const r = run(ctx({ prev, fetched: { ...four, id: KANDIDATEN, adapterIssues: down } }));
+    expect(r).toMatchObject({ called: false, result: "ausgefallen" });
+    expect(nextOf(r)).toMatchObject({ status: "fehler", reason: "evtermine: HTTP 500", events: raw().events });
+  });
+
+  it("ein fremder Sammelkalender zählt nicht, und eine Seite hängt nie an einem (Plan 0048, E1)", () => {
+    const foreign = ctx({
+      prev: { ...raw(), sources: ["stadt-vk" as const] },
+      fetched: { ...four, id: KANDIDATEN, adapterIssues: down },
     });
-  const once = (title: string, start: string, over: Partial<RawEvent> = {}) =>
-    ev(title, { format: "einmalig", schedule: { kind: "dates", dates: [{ start }] }, ...over });
-  const titles = (es: readonly RawEvent[]) => es.map((e) => e.title);
-
-  it("meldet ein altes Event mit künftigem Beginn, das keine neue Fassung deckt", () => {
-    const old = [weekly("Krabbelgruppe", "WE", "10:00"), weekly("Babymassage", "TU", "09:00")];
-    expect(titles(missingFromPrevious([weekly("Krabbelgruppe mittwochs", "WE", "10:00")], old, W))).toEqual([
-      "Babymassage",
-    ]);
+    expect(nextOf(run(foreign)).status).toBe("ok");
+    const seite = ctx({
+      prev: { ...raw(), sources: ["evtermine" as const] },
+      fetched: { ...four, adapterIssues: down },
+    });
+    expect(nextOf(run(seite)).status).toBe("ok");
   });
 
-  it("ein altes Event nur mit vergangenen Beginnen fehlt nicht", () => {
-    expect(missingFromPrevious([], [once("Laternenfest", "2026-10-01T17:00")], W)).toEqual([]);
-  });
-
-  it("drei alte Einzeltermine, eine neue Regel mit diesen Beginnen: gedeckt (Bündelung)", () => {
-    const old = ["2026-10-14T10:00", "2026-10-21T10:00", "2026-10-28T10:00"].map((s) => once("Konzert", s));
-    expect(missingFromPrevious([weekly("Konzert für Kinder", "WE", "10:00")], old, W)).toEqual([]);
-  });
-
-  it("anderer Ort: fehlt", () => {
-    const old = [weekly("Krabbelgruppe", "WE", "10:00")];
-    const fresh = [weekly("Krabbelgruppe", "WE", "10:00", { venueId: "anderswo" })];
-    expect(titles(missingFromPrevious(fresh, old, W))).toEqual(["Krabbelgruppe"]);
-  });
-
-  it("zwei parallele Kurse zur selben Zeit, einer fehlt: gemeldet (je Beginn zugeordnet)", () => {
-    const old = [
-      weekly("BabySinne 12–30 Monate", "TU", "09:30"),
-      weekly("Kleinkindturnen 12–36 Monate", "TU", "09:30"),
-    ];
-    const fresh = [weekly("BabySinne (12–30 Monate)", "TU", "09:30")];
-    expect(titles(missingFromPrevious(fresh, old, W))).toEqual(["Kleinkindturnen 12–36 Monate"]);
-  });
-
-  it("ein gemeinsamer Beginn genügt: die neue Fassung beginnt später, der Kurs ist gedeckt", () => {
-    const old = [weekly("Krabbelgruppe", "WE", "10:00")];
-    const fresh = [
-      weekly("Krabbelgruppe", "WE", "10:00", {
-        schedule: {
-          kind: "weekly",
-          weekdays: ["WE"],
-          start: "10:00",
-          end: "11:00",
-          from: "2026-11-04",
-          skipHolidays: false,
-        },
-      }),
-    ];
-    expect(missingFromPrevious(fresh, old, W)).toEqual([]);
-  });
-
-  it("ohne Vorzustand: leer", () => {
-    expect(missingFromPrevious([weekly("Krabbelgruppe", "WE", "10:00")], [], W)).toEqual([]);
-  });
-
-  it("Anlassfall geburtshaus-nuernberger-nest: genau die beiden Kurse 2027 fehlen", () => {
-    const course = (title: string, first: string, n: number, stepDays = 7) =>
-      ev(title, {
-        venueId: "geburtshaus-nuernberger-nest",
-        format: "kurs",
-        schedule: {
-          kind: "dates",
-          dates: Array.from({ length: n }, (_, i) => ({ start: addDaysIso(first, i * stepDays) })),
-        },
-      });
-    const old = [
-      course("Rückbildung mit/ohne Baby (Katrina) – freitags 12:00, Start Sept.", "2026-09-25T12:00", 8),
-      course("Rückbildung mit/ohne Baby (Katrina) – mittags, Start 9. Nov.", "2026-11-09T12:00", 6, 3),
-      course("Rückbildung mit/ohne Baby (Katrina) – donnerstags 17:20, Start Sept.", "2026-09-24T17:20", 6),
-      course("Rückbildung mit/ohne Baby (Katrina) – abends, Start 2. Dez.", "2026-12-02T17:20", 6, 1),
-      course("Rückbildung mit/ohne Baby – Dienstagnachmittag (Jan.–Feb. 2027)", "2027-01-12T15:00", 6),
-      course("Rückbildung mit/ohne Baby – Mittagskurs Freitag (Jan.–Feb. 2027)", "2027-01-15T12:00", 6),
-      course("Postpartum Recovery Class – Rückbildung auf Englisch (Mo, ab Feb. 2027)", "2027-02-22T10:00", 6),
-    ];
-    const fresh = [
-      course("Rückbildung mit/ohne Baby – Abendkurs donnerstags (Sept.–Okt. 2026)", "2026-09-24T17:20", 6),
-      course("Rückbildung mit/ohne Baby – Mittagskurs freitags (Sept.–Nov. 2026)", "2026-09-25T12:00", 8),
-      course("Rückbildung mit/ohne Baby – Mittagskurs Nov. 2026", "2026-11-09T12:00", 6, 3),
-      course("Rückbildung mit/ohne Baby – Abendkurs Dezember (Mi + Do, 17:20)", "2026-12-02T17:20", 6, 1),
-      course("Rückbildung mit/ohne Baby – Dienstagnachmittag ab Januar 2027", "2027-01-12T15:00", 6),
-    ];
-    expect(titles(missingFromPrevious(fresh, old, W))).toEqual([
-      "Rückbildung mit/ohne Baby – Mittagskurs Freitag (Jan.–Feb. 2027)",
-      "Postpartum Recovery Class – Rückbildung auf Englisch (Mo, ab Feb. 2027)",
-    ]);
+  it("nur Kandidaten: der eigene Adapter (coveredBy) zählt; ohne bekannte Quellen jeder", () => {
+    const status = (f: Fetched) => nextOf(run(ctx({ prev: undefined, fetched: f }))).status;
+    expect(status(own({ ownAdapter: "evtermine" }))).toBe("fehler");
+    expect(status(own({}))).toBe("fehler");
+    expect(planRefresh(ctx({ prev: undefined, fetched: own({ ownAdapter: "stadt-vk" }) })).kind).toBe("extract");
   });
 });
 
-describe("pickGapAnswer: welche Antwort nach einer Lücke gilt (Plan 0048, E13)", () => {
-  const W = { today: TODAY, freeDays: {} };
-  const at = (title: string, weekday: "TU" | "WE" | "FR") =>
-    ev(title, {
+describe("Kalender: Vergangenes ändert nichts (Plan 0032, Kostenhebel)", () => {
+  const FEED = "https://example.org/familientreff/termine.ics";
+  const link = (day: number) => `https://example.org/termin/${day}`;
+  const start = (day: number) => `2026-10-${day}T09:30`;
+  const feed = (days: readonly number[], summary = "Babymassage") => {
+    const entries = days.map((d) => ({ SUMMARY: summary, DTSTART: `202610${d}T093000`, URL: link(d) }));
+    const text = [`## Seite 1: ${FEED} (ical)`, "## ICAL", icalSeries(entries)].join("\n");
+    return fetched([], { pages: [{ url: FEED, text }], text });
+  };
+  const series = (days: readonly number[]) =>
+    rawEvent("Babymassage", {
+      sourceUrl: FEED,
+      url: link(days[0] ?? 0),
+      schedule: { kind: "dates", dates: days.map((d) => ({ start: start(d) })) },
+    });
+  /** gelesen am 11., mit Terminen am 11., 20. und 27. */
+  const DAYS = [11, 20, 27];
+  const before = feed(DAYS);
+  const prev = nextOf(
+    run(
+      ctx({ prev: undefined, fetched: before, today: "2026-10-11", now: YESTERDAY }),
+      ok(before, [series(DAYS)], { at: ["3-6"] }),
+    ),
+  );
+
+  it("der Termin von gestern fehlt: kein Aufruf, nur der Link zeigt auf den nächsten", () => {
+    const r = run(ctx({ prev, fetched: feed([20, 27]) }));
+    expect(r).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(r).events).toEqual([{ ...series(DAYS), url: link(20) }]);
+    expect(nextOf(r).changedAt).toBe(YESTERDAY);
+    // und eine Nacht später noch einmal
+    const later = run(ctx({ prev: nextOf(r), fetched: feed([27]), today: "2026-10-21", now: NOW }));
+    expect(later).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(later).events[0]?.url).toBe(link(27));
+  });
+
+  it("ein künftiger Termin fehlt, kommt dazu oder heißt anders: Lesung", () => {
+    for (const f of [feed([27]), feed([20, 27, 29]), feed([20, 27], "Babymassage entfällt")])
+      expect(planRefresh(ctx({ prev, fetched: f })).kind).toBe("extract");
+  });
+
+  it("alles vorbei: Das Angebot entfällt ohne Einbruch", () => {
+    const over = { today: "2026-10-28", now: "2026-10-28T03:00:00+01:00" };
+    const r = run(ctx({ prev, fetched: feed([]), ...over }));
+    expect(r).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(r)).toMatchObject({ events: [], emptySince: over.now });
+  });
+});
+
+describe("Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
+  const X = "https://example.org/kurs?id=1";
+  const Y = "https://example.org/kurs?id=2";
+  const reason = `Detailseite ${X} fehlt (HTTP 503)`;
+  /** Text je Adresse, `undefined` heißt gestört; was nicht dasteht, ist nicht mehr verlinkt */
+  const details = (texts: Record<string, string | undefined>): DetailPages => ({
+    text: Object.values(texts).join("\n"),
+    pages: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [] : [{ url, text }])),
+    missing: Object.keys(texts).filter((url) => texts[url] === undefined),
+    skipped: [],
+    notes: [],
+    problems: Object.keys(texts).flatMap((url) =>
+      texts[url] === undefined ? [`Detailseite ${url} fehlt (HTTP 503)`] : [],
+    ),
+  });
+  const ALL = { [X]: "Vom 14.10. bis 16.12.2026\nNoch 3 Plätze", [Y]: "Yoga für Erwachsene\nNoch 5 Plätze" };
+  const linked = events(names(4)).map((e, i) => (i === 1 ? { ...e, url: X } : e));
+  const night = (prev: UnitState | undefined, texts: Record<string, string | undefined>, over: Over = {}) =>
+    ctx({ prev, details: details(texts), ...over });
+  /** erste Lesung mit allen Detailseiten; nur Treff 2 hat eine */
+  const first = nextOf(run(night(undefined, ALL, { now: LAST_WEEK, today: "2026-10-05" }), ok(four, linked)));
+
+  it("nichts geändert, auch nicht Plätze auf einer Seite ohne Angebot: kein Aufruf", () => {
+    expect(first.read?.details).toEqual({ [X]: expect.any(String), [Y]: expect.any(String) });
+    for (const texts of [ALL, { ...ALL, [Y]: "Yoga für Erwachsene\nAusgebucht" }]) {
+      const r = run(night(first, texts));
+      expect(r).toMatchObject({ called: false, result: "unveraendert" });
+      expect(nextOf(r)).toEqual({ ...first, checkedAt: NOW });
+    }
+  });
+
+  it("ändert sich die Seite eines Kurses, fragt der Lauf nur nach ihm, und das ist keine ganze Lesung", () => {
+    const texts = { ...ALL, [X]: "Vom 14.10. bis 16.12.2026\nAusgebucht" };
+    const c = night(first, texts);
+    const plan = planOf(c);
+    expect([...plan.known.asked]).toEqual([1]);
+    expect(plan.known.since?.comparison).toMatchObject({ fresh: new Set(), remains: new Set([5, 6]) });
+    expect(readingOf(plan, first)).toEqual({ kind: "folge", fresh: 0, kept: 3, gone: 0 });
+    const next = nextOf(run(c, ok(four, linked)));
+    expect(isGated(first, next)).toBe(false);
+    expect(next.read?.details?.[Y]).toBe(first.read?.details?.[Y]);
+    expect(run(night(next, texts)).called).toBe(false);
+  });
+
+  it("gibt es die Seite eines Kurses nicht mehr, fragt der Lauf nach ihm, und er verlinkt die Liste", () => {
+    const c = night(first, { [Y]: ALL[Y] });
+    expect([...planOf(c).known.asked]).toEqual([1]);
+    const next = nextOf(run(c, ok(four, linked)));
+    expect(next.events.map((e) => e.url)).toEqual(linked.map(() => TEST_PAGE));
+    expect(next.read?.details).toEqual({ [Y]: first.read?.details?.[Y] });
+  });
+
+  it("weiß niemand, zu welchem Eintrag das Neue gehört, liest der Lauf die ganze Seite", () => {
+    const whole = (prev: UnitState, texts: Record<string, string>, over: Over = {}) =>
+      planOf(night(prev, texts, over)).known.since === undefined;
+    const added = { ...ALL, "https://example.org/kurs?id=3": "Ab 15.01.2027" };
+    expect(whole(first, { ...ALL, [Y]: "Yoga für Erwachsene\nAb 15.01.2027" })).toBe(true);
+    expect(whole(first, added)).toBe(true);
+    // steht auf der Liste etwas Neues, gehört die neue Seite dazu
+    expect(whole(first, added, { fetched: page([...names(4), "Babymassage"]) })).toBe(false);
+    // bei einem Kurs, der vorbei ist, steht dort vielleicht der nächste
+    const over = linked.map((e, i): RawEvent => {
+      const past = { start: "2026-10-07T10:00", end: "2026-10-07T11:00" };
+      return i === 1 ? { ...e, schedule: { kind: "dates", dates: [past] } } : e;
+    });
+    expect(whole({ ...first, events: over }, { ...ALL, [X]: "Ab 15.01.2027" })).toBe(true);
+  });
+
+  it("fehlt eine Seite nur heute, ändert das nichts, und der Wächter erfährt, seit wann", () => {
+    const down = run(night(first, { ...ALL, [X]: undefined }));
+    expect(down).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(down)).toEqual({ ...first, checkedAt: NOW, detailsFailing: { reason, since: NOW } });
+    const still = run(night(nextOf(down), { ...ALL, [X]: undefined }, TOMORROW));
+    expect(nextOf(still).detailsFailing).toEqual({ reason, since: NOW });
+    const back = run(night(nextOf(still), ALL, TOMORROW));
+    expect(back.called).toBe(false);
+    expect(nextOf(back)).toEqual({ ...first, checkedAt: TOMORROW.now });
+  });
+
+  it("wird ein Kurs ohne seine Seite gelesen, fragt der Lauf nach ihm, sobald sie wieder da ist", () => {
+    const edited = fetched(linesFor(names(4)).map((l, i) => (i === 3 ? "mittwochs 10 bis 11.45 Uhr" : l)));
+    const down = { ...ALL, [X]: undefined };
+    const c = night(first, down, { fetched: edited });
+    // der Nachbar grenzt an die neue Zeile
+    expect([...planOf(c).known.asked]).toEqual([1, 2]);
+    const without = nextOf(run(c, ok(edited, linked)));
+    expect(without.read?.details?.[X]).toBe("fehlt");
+    expect(run(night(without, down, { fetched: edited })).called).toBe(false);
+    expect([...planOf(night(without, ALL, { fetched: edited })).known.asked]).toEqual([1]);
+    // geht es an ihm vorbei, behält er den Eintrag
+    const other = fetched(linesFor(names(4)).map((l, i) => (i === 7 ? "mittwochs 10 bis 11.45 Uhr" : l)));
+    const beside = nextOf(run(night(first, down, { fetched: other }), ok(other, linked)));
+    expect(beside.read?.details).toEqual(first.read?.details);
+    expect(run(night(beside, ALL, { fetched: other })).called).toBe(false);
+  });
+
+  it("entfällt etwas ohne Modell, bleibt der Eintrag einer Seite, die heute fehlt", () => {
+    const r = run(night(first, { ...ALL, [X]: undefined }, { fetched: page(["Treff 1", "Treff 2", "Treff 3"]) }));
+    expect(r).toMatchObject({ called: false, result: "entfallen" });
+    expect(nextOf(r).read?.details).toEqual(first.read?.details);
+  });
+
+  it("gehalten: wieder vorgelegt mit denselben Seiten, neu gelesen mit anderen", () => {
+    const renamed = linked.map((e) => ({ ...e, title: e.title.replace("Treff", "Neu") }));
+    const candidate = nextOf(run(night(first, ALL, { reread: true }), ok(four, renamed)));
+    const hold = (why: "unklar" | "grenze") =>
+      UnitState.parse(holdUnit(first, candidate, { since: NOW, reason: why, lost: ["abc12345"] }));
+    expect(run(night(hold("unklar"), ALL))).toMatchObject({ called: false, result: "gehalten" });
+    expect(run(night(hold("grenze"), ALL))).toMatchObject({ called: false, result: "gehalten-uebernommen" });
+    expect(run(night(hold("unklar"), ALL, { acceptHeld: true }))).toMatchObject({ result: "gehalten-uebernommen" });
+    const texts = { ...ALL, [X]: "Ausgebucht" };
+    // Das Gehaltene ist hinfällig, gefragt wird zum alten Stand
+    expect([...planOf(night(hold("unklar"), texts)).known.asked]).toEqual([1]);
+    // der Wächter nennt die Ursache neben den gehaltenen IDs
+    const half = nextOf(run(night(first, { ...ALL, [X]: undefined }, { reread: true }), ok(four, renamed)));
+    expect(holdUnit(first, half, { since: NOW, reason: "unklar", lost: [] }).detailsFailing).toEqual({
+      reason,
+      since: NOW,
+    });
+    expect(holdUnit(half, candidate, { since: NOW, reason: "unklar", lost: [] })).not.toHaveProperty("detailsFailing");
+  });
+
+  it("ein Einbruch zählt nicht, solange heute eine Seite fehlt", () => {
+    const one = linked.slice(0, 1);
+    const collapse = nextOf(run(night(first, ALL, { reread: true }), ok(four, one)));
+    expect(collapse.pending?.events).toHaveLength(1);
+    const again = (texts: Record<string, string | undefined>) =>
+      run(night(collapse, texts, { fetched: changed, ...TOMORROW }), ok(changed, one));
+    expect(again({ ...ALL, [X]: undefined })).toMatchObject({ called: true, result: "einbruch" });
+    expect(again(ALL)).toMatchObject({ called: true, result: "extrahiert" });
+  });
+
+  it("bleibt trotzdem ein Kurs ohne Ende, meldet es der Wächter jede Nacht, ohne neue Lesung", () => {
+    const open = linked.map((e, i): RawEvent => (i < 2 ? { ...e, openEnd: true } : e));
+    const prev = nextOf(run(night(undefined, ALL), ok(four, open)));
+    const failing = { reason: "Kurs ohne Ende trotz Detailseiten: „Treff 1“ – und 1 weitere", since: NOW };
+    expect(prev.detailsFailing).toEqual(failing);
+    const next = run(night(prev, ALL, TOMORROW));
+    expect(next.called).toBe(false);
+    expect(nextOf(next).detailsFailing).toEqual(failing);
+    // ohne `detail` im Katalog ist es keiner Meldung wert
+    expect(nextOf(run(ctx({ prev: undefined }), ok(four, open)))).not.toHaveProperty("detailsFailing");
+  });
+
+  it("endet mit einer entfernten Seite", () => {
+    const gone = fetched([], { status: "fehler", reason: "HTTP 404", klasse: "dauerhaft", pages: [], text: "" });
+    const failing = nextOf(run(night(first, { ...ALL, [X]: undefined })));
+    const down = nextOf(run(ctx({ prev: failing, fetched: gone })));
+    expect(down.detailsFailing).toBeDefined();
+    const later = { today: "2026-10-27", now: "2026-10-27T03:00:00+01:00" };
+    const removed = nextOf(run(ctx({ prev: down, fetched: gone, ...later })));
+    expect(removed.removedAt).toBeDefined();
+    expect(removed).not.toHaveProperty("detailsFailing");
+  });
+});
+
+describe("emptySince: hatte künftige Termine und hat keine mehr (ADR 0033)", () => {
+  const until = (day: string) =>
+    rawEvent("Treff 1", {
       schedule: {
         kind: "weekly",
-        weekdays: [weekday],
+        weekdays: ["WE"],
         start: "10:00",
-        end: "11:00",
-        from: "2026-10-07",
+        from: "2026-09-02",
+        until: day,
         skipHolidays: false,
       },
     });
-  const prev = [at("Krabbelgruppe", "WE"), at("Babymassage", "TU")];
+  const ended = (over: Partial<UnitState> = {}) => raw(four, [until("2026-10-07")], over);
 
-  it("die zweite schließt die Lücke: zweite", () => {
-    expect(pickGapAnswer([at("Krabbelgruppe", "WE")], prev, prev, W)).toBe("second");
+  it("gesetzt bei „unverändert“, wenn die Kurse ablaufen (wöchentliche Regel mit abgelaufenem until)", () => {
+    const r = run(ctx({ prev: ended() }));
+    expect(r).toMatchObject({ result: "unveraendert" });
+    expect(nextOf(r).emptySince).toBe(NOW);
   });
 
-  it("Gleichstand: erste", () => {
-    expect(pickGapAnswer([at("Krabbelgruppe", "WE")], [at("Babymassage", "TU")], prev, W)).toBe("first");
+  it("bleibt über die Nächte und wird gelöscht, sobald es wieder künftige Termine gibt", () => {
+    const prev = ended({ emptySince: YESTERDAY });
+    expect(nextOf(run(ctx({ prev }))).emptySince).toBe(YESTERDAY);
+    const next = nextOf(run(ctx({ prev, fetched: changed }), ok(changed, events(["Neu 1"]))));
+    expect(next).not.toHaveProperty("emptySince");
   });
 
-  it("die zweite findet den alten Kurs, verliert aber einen neuen der ersten: zählt wie eine Lücke", () => {
-    const first = [at("Krabbelgruppe", "WE"), at("PEKiP", "FR")];
-    expect(pickGapAnswer(first, prev, prev, W)).toBe("first");
+  it("gesetzt nach übernommenem Einbruch auf []; nicht bei einer Einheit, die nie Events hatte", () => {
+    const collapsed = nextOf(run(ctx({ fetched: changed }), ok(changed, [])));
+    expect(nextOf(run(ctx({ prev: collapsed, fetched: changed }))).emptySince).toBe(NOW);
+    const never = nextOf(run(ctx({ prev: raw(four, []), fetched: changed }), ok(changed, [])));
+    expect(never).not.toHaveProperty("emptySince");
+  });
+
+  it("hasFuture zählt nur Termine ab heute", () => {
+    expect(hasFuture([until("2026-10-07")], TODAY, {})).toBe(false);
+    expect(hasFuture([until("2026-10-21")], TODAY, {})).toBe(true);
   });
 });
 
-/** „YYYY-MM-DDTHH:MM“ plus Tage (nur für Testdaten). */
-function addDaysIso(start: string, days: number): string {
-  const [date = "", time = ""] = start.split("T");
-  return `${addDays(date, days)}T${time}`;
-}
-
-describe("ID-Gate: Fassung und Halten (Plan 0049, Nachtrag 2, B1/B4)", () => {
-  const fullKey = (f: FetchedUnit, parts = KEY_PARTS) =>
-    extractKey(
-      { pages: f.pages, candidates: f.candidates },
-      { ...parts, catalog: catalogExcerpt(provider) },
-      { today: TODAY },
-    );
-  const NEW_PROMPT = { ...KEY_PARTS, prompt: "Prompt v2" };
-  const renamed = events(4, "Treffen");
-  const current = () => raw({ partsHash: fullKey(fetched()).parts });
-  const heldAs = (reason: "unklar" | "grenze") => {
-    const prev = current();
-    const candidate = nextOf(run(ctx({ prev, keyParts: NEW_PROMPT }), ok(renamed)));
-    return { prev, held: UnitState.parse(holdUnit(prev, candidate, { since: NOW, reason, lost: ["abc12345"] })) };
+describe("ID-Gate: wann geprüft wird (ADR 0041; Plan 0071, E10)", () => {
+  const renamed = events(names(4, "Treffen"));
+  const next = (over: Over, evs = renamed) => {
+    const c = ctx(over);
+    return nextOf(run(c, ok(c.unit, evs)));
   };
 
-  it("holdUnit: Beginn des Haltens bleibt nur ohne neue verlorene ID (Arch-Review 2, B1)", () => {
-    const { prev, held } = heldAs("unklar");
-    const candidate = nextOf(run(ctx({ prev, keyParts: NEW_PROMPT, fetched: changed }), ok(renamed)));
-    const later = "2026-10-08T03:00:00+02:00";
+  it("nach einer ganzen Lesung; eine Folgelesung sagt nur, was sich auf der Seite geändert hat", () => {
+    expect(isGated(raw(), next({ reread: true }))).toBe(true);
+    expect(isGated(raw(), next({ fetched: changed }))).toBe(false);
+    expect(isGated(raw(), nextOf(run(ctx())))).toBe(false);
+    expect(isGated(raw(), nextOf(run(ctx({ fetched: page(["Treff 1", "Treff 2", "Treff 3"]) }))))).toBe(false);
+  });
+
+  it("mit einer neuen Fassung auch eine Folgelesung; ihr Wortlaut bleibt trotzdem (ADR 0046)", () => {
+    const later = next({ fetched: changed, keyParts: NEW_PROMPT });
+    expect(isGated(raw(), later)).toBe(true);
+    expect(isReread(raw(), later)).toBe(false);
+    expect(isReread(raw(), next({ reread: true }))).toBe(true);
+  });
+
+  it("eine andere Abrufart ist eine andere Fassung; ohne Angabe gilt die des Nachtlaufs (Arch-Review 2, M2)", () => {
+    expect(isGated(raw(), next({ fetched: changed, abruf: "neu" }))).toBe(false);
+    expect(isGated(raw(), next({ fetched: changed, abruf: "alt" }))).toBe(true);
+  });
+
+  it("auch wenn Code entscheidet, trägt der neue Stand die Fassung dieses Laufs", () => {
+    const shorter = nextOf(run(ctx({ fetched: page(["Treff 1", "Treff 2", "Treff 3"]), keyParts: NEW_PROMPT })));
+    expect(isGated(raw(), shorter)).toBe(true);
+  });
+
+  it("nicht ohne Vorstand und nicht bei einem zurückgehaltenen Einbruch; das übernommene pending schon", () => {
+    expect(isGated(undefined, next({ prev: undefined }))).toBe(false);
+    const collapse = next({ reread: true }, []);
+    expect(collapse.pending).toBeDefined();
+    expect(isGated(raw(), collapse)).toBe(false);
+    const adopted = run(ctx({ prev: { ...collapse, events: [], read: undefined }, ...TOMORROW }));
+    expect(adopted).toMatchObject({ called: false, result: "pending-uebernommen" });
+    expect(isGated(collapse, nextOf(adopted))).toBe(true);
+  });
+
+  it("Stände von vor Plan 0071 vergleichen Schlüssel und Fassung (`pipeline nachspielen`)", () => {
+    const old = (inputHash: string, partsHash?: string): UnitState => {
+      const { read: _r, partsHash: _p, ...rest } = raw();
+      return { ...rest, inputHash, ...(partsHash ? { partsHash } : {}) };
+    };
+    expect(isGated(old("a", "1"), old("b", "2"))).toBe(true);
+    expect(isGated(old("a"), old("b", "2"))).toBe(true);
+    expect(isGated(old("a", "1"), old("b", "1"))).toBe(false);
+    // „unverändert“ trägt eine fehlende Fassung nach
+    expect(isGated(old("a"), old("a", "2"))).toBe(false);
+  });
+});
+
+describe("ID-Gate: halten und erneut vorlegen (Plan 0049, Nachtrag 2, B4)", () => {
+  const renamed = ["Treff 1", "Treff 2", "Treff 3", "Treff 4"].map((t) => rawEvent(t, { price: "5 €" }));
+  const heldAs = (reason: "unklar" | "grenze") => {
+    const candidate = nextOf(run(ctx({ reread: true }), ok(four, renamed)));
+    return UnitState.parse(holdUnit(raw(), candidate, { since: NOW, reason, lost: ["abc12345"] }));
+  };
+
+  it("der alte Stand bleibt samt Lesung und Fassung, `held` trägt das Ergebnis; keine neue Lesung", () => {
+    const held = heldAs("unklar");
+    expect(held).toMatchObject(raw());
+    expect(held.held).toMatchObject({ events: renamed, read: { whole: NOW }, lost: ["abc12345"] });
+    const again = run(ctx({ prev: held, ...TOMORROW }));
+    expect(again).toMatchObject({ called: false, result: "gehalten" });
+    expect(nextOf(again).events).toEqual(raw().events);
+  });
+
+  it("der Beginn bleibt nur ohne neue verlorene ID (Arch-Review 2, B1)", () => {
+    const held = heldAs("unklar");
+    const candidate = nextOf(run(ctx({ reread: true }), ok(four, renamed)));
+    const later = "2026-10-18T03:00:00+02:00";
     const again = (lost: string[]) => holdUnit(held, candidate, { since: later, reason: "unklar", lost }).held;
     // gleiche Verluste oder weniger: Beginn bleibt, `lost` ist die neue Liste
     expect(again(["abc12345"])).toMatchObject({ since: NOW, lost: ["abc12345"] });
@@ -946,8 +889,6 @@ describe("ID-Gate: Fassung und Halten (Plan 0049, Nachtrag 2, B1/B4)", () => {
     // eine neue verlorene ID: Beginn neu, sonst deckte ein Hinnehmen ab NOW sie mit
     expect(again(["abc12345", "neu00001"])).toMatchObject({ since: later, lost: ["abc12345", "neu00001"] });
     expect(again(["neu00001"])?.since).toBe(later);
-    // erstes Halten: Beginn ist `since`
-    expect(holdUnit(prev, candidate, { since: later, reason: "grenze", lost: ["abc12345"] }).held?.since).toBe(later);
     // `lost` wird kopiert, nicht geteilt
     const lost = ["abc12345"];
     const out = holdUnit(held, candidate, { since: later, reason: "unklar", lost });
@@ -955,103 +896,33 @@ describe("ID-Gate: Fassung und Halten (Plan 0049, Nachtrag 2, B1/B4)", () => {
     expect(out.held?.lost).toEqual(["abc12345"]);
   });
 
-  it("unverändert trägt partsHash nach; Übernahme setzt die Fassung", () => {
-    expect(nextOf(run(ctx())).partsHash).toBe(fullKey(fetched()).parts);
-    expect(nextOf(run(ctx({ fetched: changed }), ok(events(4)))).partsHash).toBe(fullKey(changed).parts);
+  it("Grenze oder Hinnehmen: ohne Aufruf erneut vorgelegt, und das Gate prüft es wieder", () => {
+    const limit = heldAs("grenze");
+    const again = run(ctx({ prev: limit, ...TOMORROW }));
+    expect(again).toMatchObject({ called: false, result: "gehalten-uebernommen" });
+    expect(nextOf(again).events).toEqual(renamed);
+    expect(nextOf(again)).not.toHaveProperty("held");
+    expect(isGated(limit, nextOf(again))).toBe(true);
+    const accepted = run(ctx({ prev: heldAs("unklar"), acceptHeld: true }));
+    expect(accepted).toMatchObject({ called: false, result: "gehalten-uebernommen" });
   });
 
-  it("die Fassung hängt nicht am Seitentext, aber am Prompt", () => {
-    expect(fullKey(changed).parts).toBe(fullKey(fetched()).parts);
-    expect(fullKey(fetched(), NEW_PROMPT).parts).not.toBe(fullKey(fetched()).parts);
+  it("die Seite ändert sich: Das Gehaltene ist hinfällig, verglichen wird mit dem alten Stand", () => {
+    const more = fetched([...linesFor(names(4)), "Neu: Babymassage, freitags 9 Uhr"]);
+    const plan = planOf(ctx({ prev: heldAs("unklar"), fetched: more }));
+    expect(plan.known.events).toEqual(raw().events);
+    expect(plan.known.since).toBeDefined();
+    const next = nextOf(run(ctx({ prev: heldAs("unklar"), fetched: more }), ok(more, events(names(4)))));
+    expect(next).not.toHaveProperty("held");
   });
 
-  it("gated: neue Fassung mit Vorstand, auch bei geänderter Seite; fehlendes partsHash zählt als neu", () => {
-    const prev = current();
-    expect(isGated(prev, nextOf(run(ctx({ prev, fetched: changed }), ok(renamed))))).toBe(false);
-    expect(isGated(prev, nextOf(run(ctx({ prev, keyParts: NEW_PROMPT }), ok(renamed))))).toBe(true);
-    expect(isGated(prev, nextOf(run(ctx({ prev, keyParts: NEW_PROMPT, fetched: changed }), ok(renamed))))).toBe(true);
-    const legacy = raw();
-    expect(isGated(legacy, nextOf(run(ctx({ prev: legacy, fetched: changed }), ok(renamed))))).toBe(true);
-  });
-
-  it("andere Abrufart ist eine andere Fassung: gleicher Schlüssel, anderes partsHash, also gated (Arch-Review 2, M2)", () => {
-    const prev = current();
-    const neu = run(ctx({ prev, fetched: changed, abruf: "neu" }), ok(renamed));
-    const alt = run(ctx({ prev, fetched: changed, abruf: "alt" }), ok(renamed));
-    expect(nextOf(alt).inputHash).toBe(nextOf(neu).inputHash);
-    expect(nextOf(alt).partsHash).not.toBe(nextOf(neu).partsHash);
-    expect(isGated(prev, nextOf(neu))).toBe(false);
-    expect(isGated(prev, nextOf(alt))).toBe(true);
-    // ohne Angabe gilt der Abruf des Nachtlaufs (neu)
-    expect(nextOf(run(ctx({ prev, fetched: changed }), ok(renamed))).partsHash).toBe(nextOf(neu).partsHash);
-  });
-
-  it("nicht gated: neue Einheit, unverändert, zurückgehaltener Einbruch", () => {
-    const prev = current();
-    expect(isGated(undefined, nextOf(run(ctx({ prev: undefined }), ok(renamed))))).toBe(false);
-    expect(isGated(prev, nextOf(run(ctx({ prev }))))).toBe(false);
-    const collapse = nextOf(run(ctx({ prev, keyParts: NEW_PROMPT }), ok([])));
-    expect(collapse.pending).toBeDefined();
-    expect(isGated(prev, collapse)).toBe(false);
-  });
-
-  it("pending mit neuer Fassung geht durchs Gate (Review N2, M1)", () => {
-    const collapse = nextOf(run(ctx({ prev: current(), keyParts: NEW_PROMPT }), ok([])));
-    const adopted = run(ctx({ prev: collapse, keyParts: NEW_PROMPT }));
-    expect(adopted.kind === "keep" && adopted.result).toBe("pending-uebernommen");
-    expect(isGated(collapse, nextOf(adopted))).toBe(true);
-  });
-
-  it("gehalten: alter Stand bleibt, gleicher Schlüssel ohne Aufruf, `held` trägt das Ergebnis", () => {
-    const { prev, held } = heldAs("unklar");
-    expect(held.events).toEqual(prev.events);
-    expect(held.partsHash).toBe(prev.partsHash);
-    expect(held.held?.events).toEqual(renamed);
-    const again = run(ctx({ prev: held, keyParts: NEW_PROMPT }));
-    expect(again.called).toBe(false);
-    expect(again.kind === "keep" && again.result).toBe("gehalten");
-    expect(nextOf(again).events).toEqual(prev.events);
-  });
-
-  it("gehalten, am nächsten Tag ändert sich eine Zeile: neu extrahiert und wieder gated (Review N2, B1)", () => {
-    const { held } = heldAs("unklar");
-    expect(isGated(held, nextOf(run(ctx({ prev: held, keyParts: NEW_PROMPT, fetched: changed }), ok(renamed))))).toBe(
-      true,
-    );
-  });
-
-  it("Grenze oder Hinnehmen: gehaltenes Ergebnis ohne Extraktion erneut vorgelegt", () => {
-    const limit = heldAs("grenze").held;
-    const again = run(ctx({ prev: limit, keyParts: NEW_PROMPT }));
-    expect(again.called).toBe(false);
-    expect(again.kind === "keep" && again.result).toBe("gehalten-uebernommen");
-    const next = nextOf(again);
-    expect(next.events).toEqual(renamed);
-    expect(next.held).toBeUndefined();
-    expect(isGated(limit, next)).toBe(true);
-    const accepted = run(ctx({ prev: heldAs("unklar").held, keyParts: NEW_PROMPT, acceptHeld: true }));
-    expect(accepted.kind === "keep" && accepted.result).toBe("gehalten-uebernommen");
-  });
-
-  it("Grenze bei einer Seite mit Detailseiten: neu gelesen, sonst sähe der Richter nur die Liste (Plan 0070, E2)", () => {
-    const listed = fetched({ details: ["https://example.org/kurs?id=1"] });
-    const night = (prev: UnitState, over = {}) =>
-      run(ctx({ prev, keyParts: NEW_PROMPT, fetched: listed, ...over }), ok(renamed));
-    expect(night(heldAs("grenze").held).called).toBe(true);
-    // nach einem Urteil oder einem Hinnehmen braucht er den Text nicht mehr
-    expect(night(heldAs("unklar").held).called).toBe(false);
-    expect(night(heldAs("grenze").held, { acceptHeld: true }).called).toBe(false);
-  });
-
-  it("die Fassung kehrt zurück: unverändert, `held` entfällt", () => {
-    const back = run(ctx({ prev: heldAs("unklar").held }));
-    expect(back.kind === "keep" && back.result).toBe("unveraendert");
-    expect(nextOf(back).held).toBeUndefined();
+  it("`--neu-lesen` liest auch eine gehaltene Einheit neu (Korrektur im Katalog)", () => {
+    expect(planRefresh(ctx({ prev: heldAs("unklar"), reread: true })).kind).toBe("extract");
   });
 
   it("mergeUnitStates: gehaltene Einheiten aus dem Vorstand, die übrigen neu", () => {
-    const a = raw({ partsHash: "alt" });
-    const b = raw({ events: renamed, partsHash: "neu" });
+    const a = raw();
+    const b = raw(four, renamed);
     const merged = mergeUnitStates(
       { version: 2, units: { [PAGE_UNIT]: a } },
       { version: 2, units: { [PAGE_UNIT]: b, [KANDIDATEN]: b } },
@@ -1060,17 +931,42 @@ describe("ID-Gate: Fassung und Halten (Plan 0049, Nachtrag 2, B1/B4)", () => {
     expect(merged.units[PAGE_UNIT]).toBe(a);
     expect(merged.units[KANDIDATEN]).toBe(b);
   });
-
-  it("summarize: gehalten zählt, ist kein Fehler", () => {
-    expect(summarize(["unveraendert", "gehalten"])).toBe("gehalten");
-    expect(summarize(["gehalten", "gehalten-uebernommen"])).toBe("gehalten-uebernommen");
-  });
 });
 
-describe("keepIds setzt nur der Code (Plan 0049, Nachtrag 2, Review N2-2, B1)", () => {
-  it("ein keepIds in der Antwort des Modells wird verworfen", () => {
-    const sneaky = { ...ev("Treff 1"), keepIds: { "2026-10-14T10:00:00+02:00": "aaaaaaaa" } };
-    const next = nextOf(run(ctx({ fetched: changed }), ok([sneaky])));
-    expect(next.events[0]).not.toHaveProperty("keepIds");
+describe("Ergebnis je Anbieter", () => {
+  it("offerUnits zählt die Angebote eines Anbieters", () => {
+    expect(offerUnits(file.offers, "familientreff-beispiel")).toBe(4);
+    expect(offerUnits(file.offers, "gibt-es-nicht")).toBe(0);
+  });
+
+  it("summarize: ein Anbieter scheitert nur ganz, einzelne Seiten sind teilausfall", () => {
+    expect(summarize(["ausgefallen", "ausgefallen"])).toBe("ausgefallen");
+    expect(summarize(["ausgefallen", "entfernt"])).toBe("fehler");
+    expect(summarize(["ausgefallen", "extrahiert"])).toBe("teilausfall");
+    expect(summarize(["unveraendert", "einbruch", "extrahiert"])).toBe("einbruch");
+    expect(summarize(["unveraendert", "pending-uebernommen"])).toBe("pending-uebernommen");
+    expect(summarize(["unveraendert", "gehalten"])).toBe("gehalten");
+    expect(summarize(["gehalten", "gehalten-uebernommen"])).toBe("gehalten-uebernommen");
+    expect(summarize(["leer", "entfallen", "unveraendert"])).toBe("entfallen");
+    expect(summarize(["unveraendert", "offen"])).toBe("offen");
+    expect(summarize(["unveraendert"])).toBe("unveraendert");
+  });
+
+  it("migrate: nur, wenn alle Einheiten ein Ergebnis haben und kein Einbruch vorliegt (E7)", () => {
+    const u = (id: string, result: "extrahiert" | "leer" | "ausgefallen", n: number) => ({
+      id,
+      result,
+      events: events(names(n)),
+    });
+    const old = 6;
+    expect(migrate({ old, units: [u("a", "extrahiert", 3), u("b", "leer", 0)], today: TODAY })).toEqual({ ok: true });
+    expect(migrate({ old, units: [u("a", "extrahiert", 4), u("b", "ausgefallen", 0)], today: TODAY })).toEqual({
+      ok: false,
+      reason: "ohne gültiges Ergebnis: b (ausgefallen)",
+    });
+    expect(migrate({ old, units: [u("a", "extrahiert", 2)], today: TODAY })).toEqual({
+      ok: false,
+      reason: "Einbruch (6 → 2 Angebote)",
+    });
   });
 });

@@ -1,38 +1,41 @@
 /**
- * ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B2/B3), rein: welche Einheiten eine neue Fassung der Pipeline übernehmen
- * (gated), welche Angebots-IDs das kostet, die Eingabe des Richters und das Ergebnis je Einheit. Den Richter rufen,
- * bauen und schreiben macht `io/id-gate.ts`.
+ * ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B2/B3), rein: bei welchen Einheiten fehlende Angebote an uns liegen können
+ * (gated, siehe `isGated`), welche Angebots-IDs das kostet, die Eingabe des Richters und das Ergebnis je Einheit. Den
+ * Richter rufen, bauen und schreiben macht `io/id-gate.ts`.
  *
  * Verlust: eine ID mit künftigem Termin im Vorstand, die im Build mit allen neuen Ergebnissen (a) fehlt, im Build mit
  * dem alten Stand der gated Einheiten (b) aber vorkommt. Da sich (a) und (b) nur in den gated Einheiten unterscheiden,
- * verursacht immer eine neue Fassung den Verlust. Gerichtet wird die Einheit, aus der das Angebot in (b) stammt; liegt
- * der Ursprung in einer Einheit ohne neue Fassung (über `mergeParts` vereinigt), kann der Richter dort nicht urteilen,
+ * verursacht immer eine von ihnen den Verlust. Gerichtet wird die Einheit, aus der das Angebot in (b) stammt; liegt
+ * der Ursprung in einer Einheit, die nicht gated ist (über `mergeParts` vereinigt), kann der Richter dort nicht urteilen,
  * und der Verlust hängt an der ersten gated Einheit des Anbieters (`crossUnit`, gehalten).
  */
 import type { Anbieter, Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import type { Decision, FreshEvent, JudgeInput, LostOffer } from "./judge.ts";
 import { expansionWindow, isV2, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
-import { isGated, mergeUnitStates } from "./refresh.ts";
+import { isGated, isReread, mergeUnitStates } from "./refresh.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import type { InputLayout } from "./split.ts";
 import { asRead } from "./wording.ts";
 
-/** Anbieter → Einheiten mit neuer Fassung */
+/** Anbieter → Einheiten */
 export type GatedUnits = ReadonlyMap<string, ReadonlySet<string>>;
 
-/** Einheiten, deren neuer Zustand ein Ergebnis einer anderen Fassung übernimmt (`isGated`), je Anbieter. */
-export function gatedUnits(
-  prev: Readonly<Record<string, ProviderRaw>>,
-  next: Readonly<Record<string, ProviderRaw>>,
-): Map<string, Set<string>> {
+type Raws = Readonly<Record<string, ProviderRaw>>;
+
+/** Einheiten, deren neuen Zustand das Gate prüfen muss (`isGated`), je Anbieter. */
+export const gatedUnits = (prev: Raws, next: Raws) => unitsWhere(prev, next, isGated);
+/** Einheiten, deren Seite der Lauf ganz neu gelesen hat (`isReread`), je Anbieter. */
+export const rereadUnits = (prev: Raws, next: Raws) => unitsWhere(prev, next, isReread);
+
+function unitsWhere(prev: Raws, next: Raws, test: typeof isGated): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   for (const [id, n] of Object.entries(next).sort(([a], [b]) => a.localeCompare(b))) {
     const p = prev[id];
     if (!p || !isV2(p) || !isV2(n)) continue;
     const units = Object.entries(n.units)
-      .filter(([u, state]) => isGated(p.units[u], state))
+      .filter(([u, state]) => test(p.units[u], state))
       .map(([u]) => u);
     if (units.length > 0) out.set(id, new Set(units));
   }
@@ -61,7 +64,7 @@ export interface UnitLoss {
   unit: string;
   /** verlorene Angebote aus dem Vorstand, nach ID */
   lost: Offer[];
-  /** Ursprung in einer Einheit ohne neue Fassung: kein Urteil möglich, die Einheit wird gehalten */
+  /** Ursprung in einer Einheit, die nicht gated ist: kein Urteil möglich, die Einheit wird gehalten */
   crossUnit?: true;
 }
 
@@ -86,7 +89,7 @@ export function unitLosses(o: {
     const batch = o.origins[offer.id];
     const origin = batch === undefined ? undefined : o.unitOf[batch];
     const units = o.gated.get(offer.providerId);
-    // ohne Ursprung (Altbestand) oder ohne gated Einheit beim Anbieter kein Verlust durch eine neue Fassung
+    // ohne Ursprung (Altbestand) oder ohne gated Einheit beim Anbieter kein Verlust, für den das Gate zuständig ist
     if (origin === undefined || units === undefined) continue;
     const cross = !units.has(origin);
     const unit = cross ? [...units].sort()[0] : origin;

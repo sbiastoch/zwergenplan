@@ -291,7 +291,7 @@
   publicId: ahz70eht
   role: anbieter
   region: nuernberg
-  name: Schwimmschule Ohana – Nürnberg (Kliniken Dr. Erler)
+  name: Schwimmschule Ohana (Nürnberg und Fürth)
   url: https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3
   age:
     minMonths: 0
@@ -303,23 +303,23 @@
     - url: https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290
       kind: html
       use: termine
-      hint: Termine im JSON-LD (hasCourseInstance); Nürnberg = Präfix 'NDE' / 'Kliniken Dr. Erler'
+      hint: "Termine im JSON-LD (hasCourseInstance). Präfix 'NDE' = Kliniken Dr. Erler in Nürnberg, 'FBU' = Physio Aktiv Burgfarrnbach in Fürth; die übrigen Standorte gehören nicht dazu"
     - url: https://www.schwimmschule-ohana.de/kurse/standorte-n%C3%BCrnberg-f%C3%BCrth-erlangen/n%C3%BCrnberg/
       kind: html
       use: info
     - url: https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291
       kind: html
       use: termine
-      hint: Termine im JSON-LD (hasCourseInstance); Nürnberg = Präfix 'NDE' / 'Kliniken Dr. Erler'
+      hint: "Termine im JSON-LD (hasCourseInstance). Präfix 'NDE' = Kliniken Dr. Erler in Nürnberg, 'FBU' = Physio Aktiv Burgfarrnbach in Fürth; die übrigen Standorte gehören nicht dazu"
     - url: https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292
       kind: html
       use: termine
-      hint: Termine im JSON-LD (hasCourseInstance); Nürnberg = Präfix 'NDE' / 'Kliniken Dr. Erler'
+      hint: "Termine im JSON-LD (hasCourseInstance). Präfix 'NDE' = Kliniken Dr. Erler in Nürnberg, 'FBU' = Physio Aktiv Burgfarrnbach in Fürth; die übrigen Standorte gehören nicht dazu"
   availability:
     shown: ja
     how: JSON-LD offers.availability = schema.org/SoldOut bzw. InStock je Kursinstanz; im Browser Spalte 'Plätze' und Filter 'Nur Kurse mit freien Plätzen'
     system: Kursolino
-  verified: 2026-10-04
+  verified: 2026-12-27
   notes:
     - Becken 4x8 m, 32 °C, keine Wickeltische. Nur ein Elternteil im Wasser.
     - Kursolino liefert Plätze und Einzeltermine per Skript über ?ia=show-mobile bzw. ?ia=get-dates
@@ -332,6 +332,11 @@
       address: Kliniken Dr. Erler, Kontumazgarten 4-19, 90429 Nürnberg
       district: St. Johannis / Gostenhof (Kontumazgarten)
       geo: { lat: 49.452834, lon: 11.068684 }
+    - id: schwimmschule-ohana-burgfarrnbach
+      name: Physio Aktiv Burgfarrnbach
+      address: Hintere Straße 112, 90768 Fürth
+      district: Burgfarrnbach
+      geo: { lat: 49.492365, lon: 10.931294 }
 - id: stadtbibliothek-nuernberg
   publicId: j3x5xzn9
   role: anbieter
@@ -1617,7 +1622,7 @@
   venues:
     - id: ev-st-johannis
       name: TabeaHaus
-      address: TabeaHaus, Kölner Straße 33, 90419 Nürnberg
+      address: TabeaHaus, Kölner Straße 33, 90425 Nürnberg
       district: St. Johannis
       geo: { lat: 49.467356, lon: 11.056249 }
     - id: ev-st-johannis-evang-familienzentrum
@@ -2075,11 +2080,11 @@
     - url: https://musikfuechse.com/musikfuechse-babys/
       kind: html
       use: termine
-      hint: "Kursort-Kürzel: 'N-Kraftshof' = Ort musikfuechse, 'F-Poppenreuth' = Ort musikfuechse-poppenreuth"
+      hint: "Kursort-Kürzel: 'N-Kraftshof' = Ort musikfuechse, 'F-Poppenreuth' = Ort musikfuechse-poppenreuth, 'Fürth Innenstadt' = Ort musikfuechse-fuerth-innenstadt"
     - url: https://musikfuechse.com/musikfuechse-fuer-kleinkinder/
       kind: html
       use: termine
-      hint: "Kursort-Kürzel: 'N-Kraftshof' = Ort musikfuechse, 'F-Poppenreuth' = Ort musikfuechse-poppenreuth"
+      hint: "Kursort-Kürzel: 'N-Kraftshof' = Ort musikfuechse, 'F-Poppenreuth' = Ort musikfuechse-poppenreuth, 'Fürth Innenstadt' = Ort musikfuechse-fuerth-innenstadt"
     - url: https://musikfuechse.com/workshops/
       kind: html
       use: termine
@@ -2090,9 +2095,9 @@
     shown: teilweise
     how: Volle Kurse mit Label 'AUSGEBUCHT' auf der Kursliste; sonst Link 'Kurs buchen' zu Formularseite
     system: WordPress-Formular
-  verified: 2026-10-30
+  verified: 2026-12-27
   notes:
-    - "Zwei Kursorte: N-Kraftshof (Mo/Di vormittags) und F-Poppenreuth (Pfarrscheune, Do); Poppenreuth seit 2026-10-30 wieder im Katalog (Region Fürth gibt es seit 2026-10-12, Nutzerfreigabe)"
+    - "Drei Kursorte: N-Kraftshof (Mo/Di vormittags), F-Poppenreuth (Pfarrscheune, Do) und ab Februar 2027 Fürth Innenstadt (Di vormittags, statt Kraftshof); Poppenreuth seit 2026-10-30 wieder im Katalog (Region Fürth gibt es seit 2026-10-12, Nutzerfreigabe)"
     - "Anmeldeschluss: kein festes Datum – schließt, sobald der Kurs voll ist (6–12 Kinder)"
     - "[musikfuechse.com/musikfuechse-babys/] Baby I/II (ca. 4-18 Mon): je Kurs Kursnummer, Wochentag, Uhrzeit, alle Einzeltermine, Kursort (N-Kraftshof / F-Poppenreuth), 8x 120 EUR"
     - "[musikfuechse.com/musikfuechse-fuer-kleinkinder/] Kleinkinder 18 Mon-3 J, gleiche Struktur"
@@ -2109,6 +2114,11 @@
       address: Poppenreuther Straße 134, 90765 Fürth
       district: Poppenreuth
       geo: { lat: 49.48188, lon: 11.014656 }
+    - id: musikfuechse-fuerth-innenstadt
+      name: Herzla-Laden
+      address: Geleitsgasse 4, 90762 Fürth
+      district: Innenstadt
+      geo: { lat: 49.479095, lon: 10.985867 }
 - id: musikschule-nuernberg-eltern-kind
   publicId: dd67i17w
   role: anbieter
