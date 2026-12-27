@@ -247,6 +247,12 @@ describe("namesClock", () => {
     "Workshop\n14.00\nFr 29.01.2027",
     '"start": "2027-01-15T10:45:00+01:00"',
     '"DTSTART": "20270115T104500"',
+    // Vereine und Buchungslisten schreiben hinter dem Wochentag kein „Uhr“
+    "Mo. 09.15",
+    "11.01.2027 - Mo.11.00",
+    "Do 16-17",
+    "Dienstag 9.30h:",
+    "Mittwoch 16.- 17. Uhr / 17.-18. Uhr",
   ])("ja: „%s“", (text) => expect(namesClock(text)).toBe(true));
 
   it.each([
@@ -257,6 +263,11 @@ describe("namesClock", () => {
     "2,30:1",
     "Kapitel 12:75",
     "8 Termine",
+    "Mo 11.10.",
+    "So 09.12",
+    "Fr 2-4 Jahre",
+    "Mi 6-12 Monate",
+    "Do 10-20 Plätze",
     "",
   ])("nein: „%s“", (text) => expect(namesClock(text)).toBe(false));
 });
@@ -291,6 +302,8 @@ describe("statedClocks", () => {
     ["9:30 bis 11.00 Uhr", "09:30, 11:00"],
     ["von 9 bis 10.30 Uhr", "09:00, 10:30"],
     ["9-10:30", "09:00, 10:30"],
+    ["Mittwoch 16.- 17. Uhr / 17.-18. Uhr", "16:00, 17:00, 18:00"],
+    ["Do 16-17", "16:00, 17:00"],
     ["10h, 14 Uhr", "10:00, 14:00"],
     ["3:15 pm and 9 a.m.", "03:15, 09:00, 15:15"],
     ["20270115T104500", "10:45"],

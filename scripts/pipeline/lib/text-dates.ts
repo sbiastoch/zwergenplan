@@ -223,8 +223,8 @@ const CLOCK = new RegExp(
   [
     // 9:30, auch in einem Zeitpunkt
     /(?<![\d.,:])(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)|T\d{2}:?\d{2}/,
-    // 9 Uhr, 9.30 Uhr, 9 bis 10 Uhr
-    /(?<![\d.])\d{1,2}(?:[.:]\d{2})?\s*(?:(?:[-–]|bis)\s*\d{1,2}(?:[.:]\d{2})?\s*)?uhr\b/,
+    // 9 Uhr, 9.30 Uhr, 9 bis 10 Uhr, 16.-17. Uhr
+    /(?<![\d.])\d{1,2}(?:[.:]\d{2}|\.)?\s*(?:(?:[-–]|bis)\s*\d{1,2}(?:[.:]\d{2}|\.)?\s*)?uhr\b/,
     // 9.30 nur als Spanne oder allein auf der Zeile, sonst ist es ein Preis oder ein Datum
     /(?<![\d.])\d{1,2}\.[0-5]\d\s*[-–]\s*\d{1,2}\.[0-5]\d(?![\d.])|^\s*\d{1,2}\.[0-5]\d\s*$/,
   ]
@@ -232,12 +232,25 @@ const CLOCK = new RegExp(
     .join("|"),
   "imu",
 );
+const HOUR = String.raw`(?:[6-9]|1\d|2[0-3])`;
+/** Minuten, die kein Monat sein können */
+const MINUTES = String.raw`\.(?:00|1[3-9]|[2-5]\d)`;
+/** Hinter dem Wochentag fehlt oft „Uhr“: „Mo. 09.15“, „Do 16-17“; „Mi 6-12 Monate“ ist ein Alter */
+const WEEKDAY_CLOCK = new RegExp(
+  [
+    String.raw`(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tags?|mittwochs?|sonnabends?|mo|di|mi|do|fr|sa|so)(?!\p{L})`,
+    String.raw`[.,:]*\s*(?:(?:von|um|ab)\s+)?`,
+    String.raw`(?:\d{1,2}${MINUTES}(?![\d.])|`,
+    String.raw`${HOUR}(?:${MINUTES})?\s*(?:[-–]|bis)\s*${HOUR}(?:${MINUTES})?(?![\d.]|\s*(?:j|mon|woch|kind|pl[aä]tz|pers|teiln|€)))`,
+  ].join(""),
+  "iu",
+);
 
 /** Nennt der Text einen Wochentag oder ein Datum? */
 export const namesDay = (text: string): boolean =>
   WEEKDAY.test(text) || WEEKDAY_SHORT.test(text) || statedDays(text).size > 0;
 /** Nennt der Text eine Uhrzeit? */
-export const namesClock = (text: string): boolean => CLOCK.test(text);
+export const namesClock = (text: string): boolean => CLOCK.test(text) || WEEKDAY_CLOCK.test(text);
 
 /**
  * Kurze Zeile, die außer Wörtern nur einen Wochentag nennt, oder ein Kürzel allein auf der Zeile: Als Überschrift gilt
@@ -257,11 +270,12 @@ const UTC_INSTANT = /\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z\b/g;
 export const inBerlinTime = (text: string): string =>
   text.replace(UTC_INSTANT, (instant) => toBerlinIso(new Date(instant)).slice(0, 16));
 
-const FULL_HOURS = /(?<![\d.:])(\d{1,2})(?=\s*(?:uhr|h)\b|\s*(?:[-–—]|bis)\s*\d)/gi;
+const FULL_HOURS =
+  /(?<![\d.:])\d{1,2}(?=\.?\s*(?:(?:uhr|h)\b|(?:[-–—]|bis)\s*\d))|(?<=\d\.?\s*(?:[-–—]|bis)\s*)\d{1,2}(?![\d:]|\.\d)/gi;
 const TWELVE_HOURS = /(?<![\d.:])(\d{1,2})(?:[.:](\d{2}))?\s*([ap])\.?m\b/gi;
 /**
  * Alle Uhrzeiten, die der Text nennen könnte (`HH:MM`), großzügig gelesen: Damit wird nur widerlegt, was nirgends steht.
- * „9.30“ zählt immer, „9“ vor „Uhr“ und als Anfang einer Spanne („9-10:30“).
+ * „9.30“ zählt immer, „9“ vor „Uhr“ und in einer Spanne („9-10:30“, „16-17“).
  */
 export function statedClocks(text: string): Set<string> {
   const clocks: Array<[hour: number, minute: number]> = [
@@ -269,7 +283,7 @@ export function statedClocks(text: string): Set<string> {
       Number(m[1] ?? m[3]),
       Number(m[2] ?? m[4]),
     ]),
-    ...[...text.matchAll(FULL_HOURS)].map((m): [number, number] => [Number(m[1]), 0]),
+    ...[...text.matchAll(FULL_HOURS)].map(([hour]): [number, number] => [Number(hour), 0]),
     ...[...text.matchAll(TWELVE_HOURS)].map((m): [number, number] => [
       (Number(m[1]) % 12) + (m[3]?.toLowerCase() === "p" ? 12 : 0),
       Number(m[2] ?? 0),
