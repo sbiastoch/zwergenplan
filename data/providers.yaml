@@ -2175,6 +2175,11 @@
       address: Ziegenstraße 12, 90482 Nürnberg (Mögeldorf)
       geo: { lat: 49.46212, lon: 11.133178 }
       hint: Mo 15 / 16 Uhr
+    - id: musikschule-nuernberg-eltern-kind-ludwig-uhland-grundschule
+      name: Ludwig-Uhland-Grundschule
+      address: Uhlandstraße 33, 90408 Nürnberg
+      geo: { lat: 49.4657589, lon: 11.0751987 }
+      hint: Di 14.15 Uhr
 - id: mutherstudio
   publicId: cv6bubly
   role: anbieter
@@ -2422,6 +2427,11 @@
       address: Reutersbrunnenstraße 12, 90429 Nürnberg
       district: Himpfelshof
       geo: { lat: 49.4532419, lon: 11.0583717 }
+    - id: post-sv-nuernberg-studio-n1
+      name: Studio N°1
+      address: Albertstraße 4, 90478 Nürnberg
+      geo: { lat: 49.4462423, lon: 11.1040052 }
+      hint: Babydance
 - id: schwimmschule-baer-ritterbad
   publicId: uf1n3gsi
   role: anbieter
@@ -2575,9 +2585,9 @@
   venues:
     - id: stadtteiltreff-nordost
       name: Stadtteiltreff Nordost (Sozialamt) – Offener Krabbeltreff & multikulturelle Eltern-Kind-Gruppe
-      address: Leipziger Straße 48, 90491 Nürnberg
+      address: Leipziger Straße 55, 90491 Nürnberg
       district: Nordostbahnhof
-      geo: { lat: 49.470664, lon: 11.111928 }
+      geo: { lat: 49.4708211, lon: 11.1128251 }
 - id: studio-herzschlag
   publicId: 80noti62
   role: anbieter
@@ -2686,9 +2696,10 @@
       district: Veilhof
       geo: { lat: 49.459858, lon: 11.104703 }
     - id: studio-herzschlag-outdoor-fitness-mit-baby
-      name: Outdoor-Fitness mit Baby, Treffpunkt Wöhrder See 'Tante Noris'
+      name: Wöhrder See, Treffpunkt Tante Noris
       address: Wöhrder See, Nürnberg
       geo: { lat: 49.457533, lon: 11.109751 }
+      hint: alle Outdoor-Kurse, sie finden nicht im Studio statt
 - id: sv-johannis-07
   publicId: ouedjvot
   role: anbieter
