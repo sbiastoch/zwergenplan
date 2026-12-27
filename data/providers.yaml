@@ -3228,8 +3228,8 @@
       geo: { lat: 49.4924259, lon: 10.9313768 }
     - id: hebammen-wunderwerk-2
       name: Hebammenpraxis Wunderwerk
-      address: Markgraf-Alexander-Straße 30, 90556 Cadolzburg
-      geo: { lat: 49.4573668, lon: 10.8602466 }
+      address: Gewerbestraße 28, 90556 Cadolzburg
+      geo: { lat: 49.4781028, lon: 10.8654806 }
 - id: muetterzentrum-fuerth
   publicId: ar412ygx
   role: anbieter
