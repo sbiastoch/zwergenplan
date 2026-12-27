@@ -159,6 +159,32 @@ describe("compose: bekannte Angebote", () => {
     expect(compose([told], again, holidays).offers[0]?.event).toEqual({ ...first[0]?.event, price: "98 €" });
   });
 
+  it("ob ein Treff in den Ferien pausiert, steht auf der Seite oder folgt einer festen Regel", () => {
+    const { schedule } = treff;
+    const guess = schedule.kind === "dates" ? schedule : { ...schedule, skipHolidays: false };
+    const read = (page: readonly string[]) => {
+      const reading = { ...firstReading(page), events: [treff], asked: new Set([0]) };
+      return run(reading, answer({ known: { 0: changed("6-7", { schedule: guess }) } })).offers[0]?.event.schedule;
+    };
+    expect(read(BEFORE)).toMatchObject({ skipHolidays: true });
+    expect(read([...BEFORE, "Wir haben auch in den Ferien offen."])).toMatchObject({ skipHolidays: false });
+  });
+
+  it("wird aus einem Kurs ohne belegten Beginn eine Wochengruppe, pausiert auch sie in den Ferien", () => {
+    const schedule = { ...pekip.schedule, from: "2026-10-05", skipHolidays: false } as RawEvent["schedule"];
+    const kurs = newOffer("PEKiP", "3-4", { format: "kurs", schedule });
+    const read = (page: readonly string[], hint = {}) =>
+      run(firstReading(page), answer({ events: [{ ...kurs, ...hint }] })).offers[0]?.event;
+    expect(read(BEFORE)).toMatchObject({ format: "regelmaessig", schedule: { skipHolidays: true } });
+    expect(read([...BEFORE, "Auch in den Ferien!"])).toMatchObject({ schedule: { skipHolidays: false } });
+    // steht der Beginn da, bleibt es ein Kurs, und der läuft durch
+    const stated = { schedule: { ...schedule, from: "2026-10-14", until: "2026-12-16" } };
+    expect(read([...BEFORE, "14.10. bis 16.12.2026"], stated)).toMatchObject({
+      format: "kurs",
+      schedule: { skipHolidays: false },
+    });
+  });
+
   it("ein Angebot erst ab 3 Jahren gehört nicht dazu, auch wenn das Modell es aufnimmt oder schon kennt", () => {
     const age = { minMonths: 36, maxMonths: 36 };
     const reading = followUp(BEFORE, BEFORE, [{ event: { ...pekip, age }, at: [[3, 4]] }]);

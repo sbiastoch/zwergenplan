@@ -14,7 +14,7 @@ Den ganzen Text gelesen. „Kurse in der Praxis“ nennt:
 - Erste-Hilfe-Kurse, Rückbildungskurs: ohne Zeiten, kein Angebot im Horizont.
 - Schwangerschaftsgymnastik (Di 18:00) und Pre- & Postnatal Yoga (Fr 18:00): für Schwangere bzw. ohne Hinweis auf ein Kind, weggelassen.
 
-Beide Angebote haben nur Wochenzeiten ohne Startdatum. Nach dem Prompt ist das `regelmaessig` mit einer Wochenregel ab heute. Der erste Montag im Horizont ist der 02.11.2026, es gibt 52 Termine bis 25.10.2027. `skipHolidays` ist `false`, denn der Text nennt keine Ferienpause und es ist kein offener Treff. Die Termine des Bestands stimmen damit überein. Status `unbekannt` (Anmeldung über Kontaktformular), `kostenpflichtig` („keine Kassenleistung“).
+Beide Angebote haben nur Wochenzeiten ohne Startdatum. Nach dem Prompt ist das `regelmaessig` mit einer Wochenregel ab heute. Der erste Montag im Horizont ist der 02.11.2026, es gibt 37 Termine bis 25.10.2027. `skipHolidays` ist `true`: Der Text nennt keine Ferien, und dann pausiert, was ohne festes Ende läuft (Plan 0071, E8; bis 2026-12-27 galt hier `false` mit 52 Terminen). Status `unbekannt` (Anmeldung über Kontaktformular), `kostenpflichtig` („keine Kassenleistung“).
 
 ## Korrekturen gegenüber dem Bestand
 
@@ -23,4 +23,4 @@ Beide Angebote haben nur Wochenzeiten ohne Startdatum. Nach dem Prompt ist das `
 ## Grenzfälle
 
 - Mama Fitness: Kategorie `bewegung`, Thema `fitness-mit-baby`. Grund ist „kein Babysitter benötigt“, das Baby ist also dabei.
-- Termine an Feiertagen (Ostermontag 29.03.2027, Pfingstmontag 17.05.2027) bleiben drin. Ohne „nicht in den Ferien“ gilt `skipHolidays: false`. Ein Modell, das Feiertage auslässt, verliert 2 bis 3 Termine je Angebot.
+- Ob die Hebamme in den Ferien wirklich pausiert, sagt die Seite nicht. Die Regel zeigt lieber einen Termin zu wenig als einen, zu dem niemand da ist. Der Code setzt sie, nicht das Modell (`holidayPause`, `scripts/pipeline/lib/schedule.ts`).

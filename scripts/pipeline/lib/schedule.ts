@@ -5,8 +5,11 @@
  * gehören, entscheidet build-offers je nach Format.
  */
 import { z } from "zod";
+import type { Format } from "../../../src/domain/schema.ts";
 import { addDays, daysInMonth, isoWeekday, parseIsoDate } from "../../../src/domain/time.ts";
+import type { Topic } from "../../../src/domain/topics.ts";
 import { LocalDateTime, type Occurrence } from "./candidate.ts";
+import { isPublicHoliday } from "./holidays.ts";
 import { statedSpan } from "./text-dates.ts";
 
 /** Montag zuerst, wie `isoWeekday` minus eins */
@@ -134,6 +137,49 @@ type Rule = Exclude<Schedule, { kind: "dates" }>;
 const daysOf = (rule: Rule, to: string, freeDays: FreeDays) =>
   expandSchedule(rule, { to, freeDays }).map((o) => o.start.slice(0, 10));
 
+/**
+ * An Feiertagen und von Heiligabend bis Dreikönig ist fast überall zu, auch wenn ein Zeitraum an so einem Tag beginnt oder
+ * endet: „01.10.–31.12.“ nennt meist nur das Quartal.
+ */
+const isClosed = (day: string, label: string | undefined) =>
+  label !== undefined && (isPublicHoliday(label) || day.slice(5) >= "12-24" || day.slice(5) <= "01-06");
+
+interface Offered {
+  schedule: Schedule;
+  format: Format;
+  topics: readonly Topic[];
+}
+
+/** Ferien als Zeitraum; „Ferienprogramm“ und „Ferienkurs“ sagen nichts darüber, ob ein Angebot pausiert */
+const NAMES_HOLIDAYS = /ferien(?![a-zäöü])|ferienpause/iu;
+
+/** Gottesdienste, Aufführungen und Führungen richten sich nicht nach den Schulferien */
+const RUNS_THROUGH: ReadonlySet<Topic> = new Set(["krabbelgottesdienst", "theater", "konzert", "kino", "museum"]);
+
+/**
+ * Ein Kurs, der an diesen Tagen ausfällt und sonst durchläuft. Gemessen an Kursen, deren Tage einzeln dastehen: Von 60
+ * Feiertagen fallen 57 aus, von 67 Tagen über Weihnachten 61, in den übrigen Ferien nur 113 von 233.
+ */
+function onOpenDays(rule: Rule, freeDays: FreeDays): Rule {
+  const open: Rule = { ...rule, skipHolidays: false };
+  // Ohne Ende gilt nur der Beginn (`stated-start.ts`)
+  if (rule.until === undefined && rule.count === undefined) return open;
+  // Mit Anzahl rückt das Ende mit jedem Ausfall nach hinten, deshalb einer nach dem anderen
+  const day = daysOf(open, rule.until ?? "9999-12-31", freeDays).find((d) => isClosed(d, freeDays[d]));
+  return day === undefined ? open : onOpenDays({ ...open, except: [...(rule.except ?? []), day].sort() }, freeDays);
+}
+
+/**
+ * Nennt die Seite nirgends Ferien, rät das Modell, ob ein Angebot pausiert (gemessen: bei einem Anbieter 24-mal ja,
+ * 24-mal nein). Dann gilt eine feste Regel: Was ohne festes Ende läuft, pausiert in allen Ferien, denn Hallen,
+ * Gemeindehäuser und Musikschulen sind meist zu; Kurse nur an Feiertagen und über Weihnachten. `RUNS_THROUGH` läuft durch.
+ */
+export function holidayPause({ schedule, format, topics }: Offered, page: string, freeDays: FreeDays): Schedule {
+  if (schedule.kind === "dates" || NAMES_HOLIDAYS.test(page)) return schedule;
+  if (topics.some((t) => RUNS_THROUGH.has(t))) return { ...schedule, skipHolidays: false };
+  return format === "regelmaessig" ? { ...schedule, skipHolidays: true } : onOpenDays(schedule, freeDays);
+}
+
 /** Passt die Anzahl in den Zeitraum? Am kürzesten ist der Kurs, wenn alle Ferientage ausfallen, am längsten ohne Ausfall */
 function hasRoom({ count, ...rule }: Rule, until: string, freeDays: FreeDays): boolean {
   const length = (skipHolidays: boolean) => daysOf({ ...rule, skipHolidays }, until, freeDays).length;
@@ -152,21 +198,22 @@ export function withStatedSpan(s: Schedule, text: string, freeDays: FreeDays): S
 }
 
 /**
- * Nennt die Quelle Anfang, Ende und Anzahl („30.04. – 18.06.2027, 6 Einheiten“), verrät die Anzahl, ob die Ferien
- * ausfallen: Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Am ersten und am letzten Tag findet der Kurs
- * statt, auch in den Schulferien. Geht es mit keiner Lesart auf, gilt das Ende; so auch, wenn das Modell die Anzahl
- * nur aus Anfang und Ende errechnet hat. Passt sie gar nicht in den Zeitraum, gilt, was zuerst erreicht ist.
+ * Nennt die Quelle Anfang, Ende und Anzahl („30.04. – 18.06.2027, 6 Einheiten“), verrät die Anzahl, ob nur die Feiertage
+ * ausfallen oder alle Ferien: Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Am ersten und am letzten Tag findet
+ * der Kurs statt, auch in den Schulferien. Geht es mit keiner Lesart auf, gilt das Ende, und über die Ferien entscheidet
+ * `otherwise`; so auch, wenn das Modell die Anzahl nur aus Anfang und Ende errechnet hat. Passt sie gar nicht in den
+ * Zeitraum, gilt, was zuerst erreicht ist.
  */
-export function fitCount(s: Schedule, freeDays: FreeDays): Schedule {
-  if (s.kind === "dates" || s.until === undefined || s.count === undefined) return s;
+export function fitCount(s: Schedule, freeDays: FreeDays, otherwise: (s: Schedule) => Schedule): Schedule {
+  if (s.kind === "dates" || s.until === undefined || s.count === undefined) return otherwise(s);
   const { until } = s;
   const { count, ...rule } = s;
-  const open: Rule = { ...rule, skipHolidays: false };
+  const open = onOpenDays(rule, freeDays);
   const sure = daysOf(open, until, freeDays).filter((d) => d === s.from || d === until);
   const fit = [open, { ...rule, skipHolidays: true }].find((variant) => {
     const days = daysOf(variant, until, freeDays);
     return days.length === count && sure.every((d) => days.includes(d));
   });
   if (fit) return { ...fit, count };
-  return hasRoom(s, until, freeDays) ? rule : s;
+  return otherwise(hasRoom(s, until, freeDays) ? rule : s);
 }

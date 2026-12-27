@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { freeDays, OpenHolidaysResponse } from "./holidays.ts";
+import { freeDays, isPublicHoliday, OpenHolidaysResponse } from "./holidays.ts";
 
 const api = (file: string) =>
   OpenHolidaysResponse.parse(
@@ -15,6 +15,28 @@ describe("freeDays", () => {
     expect(days["2026-11-01"]).toBe("Allerheiligen");
     expect(Object.keys(days).filter((d) => days[d] === "Herbstferien").length).toBeGreaterThanOrEqual(5);
     expect(Object.keys(days).every((d) => d >= "2026-10-01" && d <= "2026-11-30")).toBe(true);
+  });
+
+  it("ein Feiertag in den Ferien trägt seinen Namen, gleich in welcher Reihenfolge sie kommen", () => {
+    for (const entries of [all, [...all].reverse()]) {
+      const days = freeDays(entries, "2026-01-01", "2026-12-31");
+      expect(days["2026-04-02"]).toBe("Osterferien");
+      expect(days["2026-04-03"]).toBe("Karfreitag");
+      expect(days["2026-12-24"]).toBe("Weihnachtsferien");
+      expect(days["2026-12-25"]).toBe("1. Weihnachtsfeiertag");
+      const open = Object.values(days).filter((label) => !isPublicHoliday(label));
+      expect(new Set(open)).toEqual(
+        new Set([
+          "Weihnachtsferien",
+          "Frühjahrsferien",
+          "Osterferien",
+          "Pfingstferien",
+          "Sommerferien",
+          "Herbstferien",
+          "Buß- und Bettag",
+        ]),
+      );
+    }
   });
 
   it("ignoriert regionale Feiertage außerhalb Bayerns bzw. nur in Augsburg", () => {

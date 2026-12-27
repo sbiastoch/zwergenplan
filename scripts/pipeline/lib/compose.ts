@@ -9,7 +9,7 @@ import { datesUntil } from "./passages.ts";
 import { unknownPlace, type Venue } from "./place-evidence.ts";
 import { isOpenCourse, type OtherReason, RawEvent } from "./raw.ts";
 import { hasFuture, ownersOf, type Reading } from "./reading.ts";
-import { type ExpandWindow, expandSchedule, fitCount, withStatedSpan } from "./schedule.ts";
+import { type ExpandWindow, expandSchedule, fitCount, holidayPause, withStatedSpan } from "./schedule.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
 import { evidencedPart, type ReadPage } from "./stated-start.ts";
@@ -127,9 +127,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const notes: string[] = [];
 
   /** Terminregel, wie sie nach den Angaben der Seite zu verstehen ist: bis zum genannten Ende, mit oder ohne die Ferien */
-  const settled = ({ schedule, url }: Pick<RawEvent, "schedule" | "url">, lines: readonly number[]) => {
-    const spanned = ownTexts(lines, url).reduce((s, own) => withStatedSpan(s, own, ctx.freeDays), schedule);
-    return fitCount(spanned, ctx.freeDays);
+  const settled = (offer: Pick<RawEvent, "schedule" | "format" | "topics" | "url">, lines: readonly number[]) => {
+    const spanned = ownTexts(lines, offer.url).reduce((s, own) => withStatedSpan(s, own, ctx.freeDays), offer.schedule);
+    return fitCount(spanned, ctx.freeDays, (schedule) => holidayPause({ ...offer, schedule }, text, ctx.freeDays));
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {
@@ -177,7 +177,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const read = answer ? { ...parsed.data, schedule: settled(parsed.data, lines) } : parsed.data;
     const part = answer && evidencedPart(read, page, ownTexts(lines, read.url).join("\n"));
     if (part) notes.push(`${label}: Kurs ${isOpenCourse(read) ? "ohne Ende" : "mit Anzahl"}, ${part.note}`);
-    const event = { ...read, ...part?.fields };
+    const evidenced = { ...read, ...part?.fields };
+    // Aus dem Kurs wird eine Wochengruppe, und für sie gilt die Ferienregel anders
+    const event = part?.fields.format
+      ? { ...evidenced, schedule: holidayPause(evidenced, text, ctx.freeDays) }
+      : evidenced;
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues);
