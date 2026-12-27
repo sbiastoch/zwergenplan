@@ -17,8 +17,8 @@
  * in den er passt, sonst in einen eigenen; über der Schwelle je Kandidat geschnitten.
  */
 import { slug } from "../../../src/domain/ids.ts";
-import { expansionWindow, inheritIds, type RawEvent } from "./raw.ts";
-import { type ExpandWindow, expandSchedule } from "./schedule.ts";
+import { expansionWindow, inheritFrom, type JoinedEvent, withPauseOf } from "./raw.ts";
+import { type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
 import { similarTitle } from "./similar.ts";
 
@@ -284,7 +284,7 @@ export function splitInput(text: string, maxChars: number, layout: InputLayout):
   return { parts: parts.map((part) => part.map((r) => r.shown).join("\n")), notes };
 }
 
-type Mergeable = Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds">;
+type Mergeable = Pick<JoinedEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "others">;
 
 /** Fenster für den Vergleich der Termine (wie `validateRaw`: Kurse mit allen Terminen, sonst ab Horizontbeginn). */
 export interface MergeWindow {
@@ -303,7 +303,7 @@ function sameOfferKey(e: Mergeable): string {
     : JSON.stringify([e.title, e.venueId, e.schedule]);
 }
 
-type Occurrences = Array<{ start: string; end?: string | undefined }>;
+type Occurrences = ScheduledDate[];
 
 function occurrences(e: Mergeable, w: MergeWindow): Occurrences {
   return expandSchedule(e.schedule, {
@@ -317,7 +317,20 @@ function occurrences(e: Mergeable, w: MergeWindow): Occurrences {
 function shape(e: Mergeable, occ: Occurrences): string {
   const s = e.schedule;
   const weekdays = s.kind === "weekly" ? s.weekdays : s.kind === "monthly" ? [s.nth, s.weekday] : null;
-  return JSON.stringify([e.venueId, e.format, e.age ?? null, occ[0]?.start ?? null, occ[0]?.end ?? null, weekdays]);
+  // Sagt nur eine Fassung etwas zu den Ferien, beginnen beide erst danach gleich
+  const first = occ.find((o) => !o.maybeOff) ?? occ[0];
+  return JSON.stringify([e.venueId, e.format, e.age ?? null, first?.start ?? null, first?.end ?? null, weekdays]);
+}
+
+/**
+ * Stehen alle sicheren Termine in der früheren Fassung? Verglichen wird, was beide zusammen über Ausfälle sagen: Ein Kurs
+ * mit Anzahl läuft länger, sobald eine der Seiten sagt, dass er in den Ferien pausiert (Plan 0072, E4)
+ */
+function isCovered(e: Mergeable, earlier: Mergeable, w: MergeWindow): boolean {
+  const joined = (own: Mergeable, other: Mergeable) =>
+    occurrences({ ...own, schedule: withPauseOf(own.schedule, other.schedule) }, w);
+  const known = new Set(joined(earlier, e).map((o) => o.start));
+  return joined(e, earlier).every((o) => o.maybeOff !== undefined || known.has(o.start));
 }
 
 export interface MergeResult<T> {
@@ -338,7 +351,7 @@ export interface MergeResult<T> {
  *   Fehler, ADR 0006),
  * - oder gleich gebaut ist (Ort, Format, Alter, Beginn und Ende des ersten Termins, Wochentage) und einen ähnlichen
  *   Titel hat (`similarTitle`).
- * Im zweiten Fall entfällt es, wenn seine Termine im früheren enthalten sind; sonst bekommt es den Titel des
+ * Im zweiten Fall entfällt es, wenn seine sicheren Termine im früheren enthalten sind; sonst bekommt es den Titel des
  * früheren, damit der Build die Termine vereinigt (gleicher `windowKey`). Das gilt für gleichrangige Events, deshalb
  * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Dubletten
  * gleicher Quelle, die hier stehen bleiben (anderes Alter, andere Schedule-Art, derselbe Teil), entfernt der Build in
@@ -351,8 +364,8 @@ export function mergeParts<T extends Mergeable>(
   nameOf: (part: number) => string = (part) => `Teil ${part + 1}`,
 ): MergeResult<T> {
   interface Kept {
+    /** samt dem Erbe derer, die seinetwegen entfallen */
     e: T;
-    occ: Occurrences;
     shape: string;
     part: string;
     index: number;
@@ -363,10 +376,10 @@ export function mergeParts<T extends Mergeable>(
   const from: number[] = [];
   const dropped: MergeResult<T>["dropped"] = [];
   const notes: string[] = [];
-  const drop = (event: T, into: number) => {
-    dropped.push({ event, into });
-    const same = events[into];
-    if (same) events[into] = inheritIds(same, event);
+  const drop = (event: T, same: Kept) => {
+    dropped.push({ event, into: same.index });
+    same.e = inheritFrom(same.e, event);
+    events[same.index] = same.e;
   };
   parts.forEach((part, p) => {
     const added: Kept[] = [];
@@ -375,22 +388,22 @@ export function mergeParts<T extends Mergeable>(
       const same = keys.get(sameOfferKey(e));
       if (same) {
         notes.push(`${label} entfällt, gleich „${same.e.title}“ aus ${same.part}`);
-        drop(e, same.index);
+        drop(e, same);
         continue;
       }
       const occ = occurrences(e, window);
       const own = shape(e, occ);
       const twin = earlier.find((x) => occ.length > 0 && x.shape === own && similarTitle(x.e.title, e.title));
-      if (twin && (e.format === "regelmaessig" || occ.every((o) => twin.occ.some((t) => t.start === o.start)))) {
+      if (twin && (e.format === "regelmaessig" || isCovered(e, twin.e, window))) {
         notes.push(`${label} entfällt, Termine schon in „${twin.e.title}“ aus ${twin.part}`);
-        drop(e, twin.index);
+        drop(e, twin);
         continue;
       }
       const kept = twin ? { ...e, title: twin.e.title } : e;
       if (twin) notes.push(`${label} unter dem Titel „${twin.e.title}“ aus ${twin.part} (Termine vereinigt)`);
       events.push(kept);
       from.push(p);
-      added.push({ e: kept, occ, shape: own, part: nameOf(p), index: events.length - 1 });
+      added.push({ e: kept, shape: own, part: nameOf(p), index: events.length - 1 });
     }
     for (const a of added) keys.set(sameOfferKey(a.e), a);
     earlier.push(...added);

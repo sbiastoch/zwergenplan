@@ -13,6 +13,7 @@ import {
   availabilityLabel,
   clock,
   costLabel,
+  courseCount,
   monthShort,
   registrationLabel,
   WD_SHORT,
@@ -123,10 +124,7 @@ function whenText(offer: SiteOffer, ref: Date): string {
   if (!first) return "";
   const day = berlinIsoDate(first.start);
   if (offer.format === "einmalig") return `${dayLabel(day)} ${parseIsoDate(day).year}, ${clock(first.start)}`;
-  if (offer.format === "kurs") {
-    const n = offer.sessions.length;
-    return `Kurs ab ${dayLabel(day)}${endUnknown(offer) ? "" : `, ${n} ${n === 1 ? "Termin" : "Termine"}`}`;
-  }
+  if (offer.format === "kurs") return `Kurs ab ${dayLabel(day)}${endUnknown(offer) ? "" : `, ${courseCount(offer)}`}`;
   const r = rhythm(offer, ref);
   if (!r) return "regelmäßig";
   // Uhrzeit nur, wenn alle kommenden Termine sie teilen; auch bei „Montags“ (Umsetzung: sonst fehlte das Wann)

@@ -14,7 +14,7 @@ Den ganzen Text gelesen. „Kurse in der Praxis“ nennt:
 - Erste-Hilfe-Kurse, Rückbildungskurs: ohne Zeiten, kein Angebot im Horizont.
 - Schwangerschaftsgymnastik (Di 18:00) und Pre- & Postnatal Yoga (Fr 18:00): für Schwangere bzw. ohne Hinweis auf ein Kind, weggelassen.
 
-Beide Angebote haben nur Wochenzeiten ohne Startdatum. Nach dem Prompt ist das `regelmaessig` mit einer Wochenregel ab heute. Der erste Montag im Horizont ist der 02.11.2026, es gibt 37 Termine bis 25.10.2027. `skipHolidays` ist `true`: Der Text nennt keine Ferien, und dann pausiert, was ohne festes Ende läuft (Plan 0071, E8; bis 2026-12-27 galt hier `false` mit 52 Terminen). Status `unbekannt` (Anmeldung über Kontaktformular), `kostenpflichtig` („keine Kassenleistung“).
+Beide Angebote haben nur Wochenzeiten ohne Startdatum. Nach dem Prompt ist das `regelmaessig` mit einer Wochenregel ab heute. Der erste Montag im Horizont ist der 02.11.2026, es gibt 52 Termine bis 25.10.2027. `skipHolidays` fehlt, denn der Text nennt keine Ferien. Dann bleibt jeder Termin stehen, und die 15 in den Ferien und an Feiertagen tragen einen Hinweis (`maybeOff`, Plan 0072, E1). Status `unbekannt` (Anmeldung über Kontaktformular), `kostenpflichtig` („keine Kassenleistung“).
 
 ## Korrekturen gegenüber dem Bestand
 
@@ -23,4 +23,4 @@ Beide Angebote haben nur Wochenzeiten ohne Startdatum. Nach dem Prompt ist das `
 ## Grenzfälle
 
 - Mama Fitness: Kategorie `bewegung`, Thema `fitness-mit-baby`. Grund ist „kein Babysitter benötigt“, das Baby ist also dabei.
-- Ob die Hebamme in den Ferien wirklich pausiert, sagt die Seite nicht. Die Regel zeigt lieber einen Termin zu wenig als einen, zu dem niemand da ist. Der Code setzt sie, nicht das Modell (`holidayPause`, `scripts/pipeline/lib/schedule.ts`).
+- Ob die Hebamme in den Ferien pausiert, sagt die Seite nicht. Ein Modell, das „nicht in den Ferien“ rät, bekommt das vom Code gestrichen, denn in den Zeilen des Angebots steht dazu nichts. Auch Feiertage (Ostermontag 29.03.2027, Pfingstmontag 17.05.2027) bleiben mit Hinweis stehen.

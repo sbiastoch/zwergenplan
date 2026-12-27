@@ -3,9 +3,12 @@ import {
   inStatedSpan,
   isDayHeading,
   namesClock,
+  namesDate,
   namesDay,
+  nearestDate,
   printedDays,
   saysUnscheduled,
+  spansAround,
   statedClocks,
   statedCounts,
   statedDays,
@@ -127,6 +130,9 @@ describe("statedCounts", () => {
     ["8 Unterrichtseinheiten à 45 Minuten", [8]],
     ["Rhythmusspiele. 8 Freitage bis 15.01.", [8]],
     ["an 6 Mittwochen", [6]],
+    ["Fünf Donnerstage bis 18. März.", [5]],
+    ["an sieben Terminen", [7]],
+    ["ZWÖLF EINHEITEN", [12]],
     ["6 Treffen = 60 €", [6]],
     ["wir sehen uns 8 mal", [8]],
     ["8 Kursstunden", [8]],
@@ -136,6 +142,7 @@ describe("statedCounts", () => {
     ["15 x 35 Minuten (1 x wöchentlich)", [15, 1]],
     ["4 x MONTAG und 6 x MITTWOCH", [4, 6]],
     ["acht Wochen", []],
+    ["für drei bis zwölf Monate, zehn Euro", []],
     ["max. 8 Paare", []],
     // Das ist eine Dauer
     ["10 Stunden Rückbildungsgymnastik", []],
@@ -304,4 +311,29 @@ describe("statedWeekdays", () => {
     ["Start 12.01.", "12"],
     ["so geht es in die Pause", ""],
   ])("„%s“ → %s", (text, expected) => expect(days(text)).toBe(expected));
+});
+
+describe("spansAround", () => {
+  it("nennt den Zeitraum mit den Jahren, in denen er um den Tag liegt", () => {
+    const winter = [{ from: "2026-12-24", until: "2027-01-06" }];
+    expect(spansAround("24.12. bis 6.1. geschlossen", "2026-12-29")).toEqual(winter);
+    expect(spansAround("24.12. bis 6.1. geschlossen", "2027-01-05")).toEqual(winter);
+    expect(spansAround("24.12. bis 6.1. geschlossen", "2027-01-12")).toEqual([]);
+  });
+});
+
+describe("Tage ohne Jahr", () => {
+  it("nearestDate: das Jahr, in dem er diesem Tag am nächsten liegt", () => {
+    expect(nearestDate("04-08", "2026-12-27")).toBe("2027-04-08");
+    expect(nearestDate("10-30", "2026-12-27")).toBe("2026-10-30");
+    expect(nearestDate("01-06", "2026-12-27")).toBe("2027-01-06");
+    expect(nearestDate("02-29", "2026-12-27")).toBeUndefined();
+    expect(nearestDate("2025-01-06", "2026-12-27")).toBe("2025-01-06");
+  });
+
+  it("namesDate: Er steht da, mit oder ohne Jahr", () => {
+    const days = statedDays("am 7.1. und am 8.1.2026");
+    expect(["2027-01-07", "2026-01-08", "2027-01-08"].map((d) => namesDate(days, d))).toEqual([true, true, false]);
+    expect(namesDate(days, undefined)).toBe(false);
+  });
 });

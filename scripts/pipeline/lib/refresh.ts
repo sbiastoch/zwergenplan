@@ -35,6 +35,7 @@ import { hasFuture, type Known, reasonsFrom, reasonsTo } from "./reading.ts";
 import type { ExpandWindow } from "./schedule.ts";
 import { sourceFields } from "./source-fields.ts";
 import type { InputLayout } from "./split.ts";
+import { namesBreak } from "./text-breaks.ts";
 import { KANDIDATEN } from "./units.ts";
 
 export interface RefreshContext {
@@ -337,8 +338,13 @@ function comparisonWith({ events, read }: Stand, page: Page, ctx: RefreshContext
   const at = read.at.map((ranges) => parseRanges(ranges) ?? []);
   const days = parseRanges(read.days ?? "") ?? [];
   const past = pastDateKeys(events, ctx.today);
-  const comparison = compare({ old: unpackKeys(read.lines), days, at }, page.lines, past, news?.recheck);
-  return news?.added && !isOpen(comparison) ? undefined : comparison;
+  const before = { old: unpackKeys(read.lines), days, at };
+  const comparison = compare(before, page.lines, past, { recheck: news?.recheck });
+  if (news?.added && !isOpen(comparison)) return undefined;
+  // Ein neuer Satz zu Ferien oder einer Pause gilt oft für alles, und dafür braucht das Modell jede Terminregel
+  if (![...comparison.fresh].some((n) => namesBreak(page.lines[n - 1]?.text ?? ""))) return comparison;
+  const rules = events.flatMap((e, i) => (e.schedule.kind === "dates" ? [] : [i]));
+  return compare(before, page.lines, past, { recheck: news?.recheck, concerned: new Set(rules) });
 }
 
 /** Was noch so dasteht, wörtlich; nur die Links einer Kalenderreihe rücken mit ihren Terminen weiter */

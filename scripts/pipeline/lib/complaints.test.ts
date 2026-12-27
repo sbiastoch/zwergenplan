@@ -59,7 +59,7 @@ describe("complaintsOf: Zeilen ohne Erklärung", () => {
 
   it("Tag oder Uhrzeit gehört zu einem Angebot oder hat einen Grund; Zeilen beisammen sind ein Einwand", () => {
     expect(complaints(page, [offer("PEKiP", [3, 4])])).toEqual([
-      "Zeilen 6-7 („freitags“): Tag oder Uhrzeit, aber weder in lines eines Angebots noch unter other",
+      "Zeilen 6-7 („freitags“): Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other",
     ]);
     expect(complaints(page, [offer("PEKiP", [3, 4])], { 6: "ohne-kind", 7: "ohne-kind" })).toEqual([]);
   });
@@ -82,7 +82,7 @@ describe("complaintsOf: Zeilen ohne Erklärung", () => {
     const series = ['{"SUMMARY":"Seniorenkreis"}', "Mo 2026-10-12 14:00–16:00", "Mo 2026-10-19 14:00–16:00"];
     const next = ['{"SUMMARY":"Krabbelgruppe"}', "Mi 2026-10-14 10:00–11:30"];
     expect(complaints([...series, ...next], [], { 3: "ohne-kind" })).toEqual([
-      "Zeile 7 („Mi 2026-10-14 10:00–11:30“): Tag oder Uhrzeit, aber weder in lines eines Angebots noch unter other",
+      "Zeile 7 („Mi 2026-10-14 10:00–11:30“): Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other",
     ]);
   });
 });
@@ -306,5 +306,41 @@ describe("complaintsOf: weg gemeldet, steht aber noch da", () => {
       complaints(page, [], { 3: "fremd", 4: "ab-3" }, { gone: [group(weekday)] }).filter((c) => c.startsWith("K1"));
     expect(said("WE")).toHaveLength(1);
     expect(said("TH")).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Was gilt in den Ferien? (Plan 0072, E2)", () => {
+  const PAGE = ["PEKiP", "mittwochs 10 Uhr", "Büro", "Die Kurse finden nicht in den Schulferien statt."];
+  const RULE = /^Zeile 6 \(„Die Kurse finden nicht in den Schulferien statt.“\): Tag, Uhrzeit oder Ferien, aber weder/;
+  const pekip = (lines: readonly number[], pause?: Placed["pause"]): Placed => ({
+    ...offer("PEKiP", lines),
+    ...(pause ? { pause } : {}),
+  });
+
+  it("ein Satz zu den Ferien gehört zu den Angeboten, für die er gilt, oder hat einen Grund", () => {
+    expect(complaints(PAGE, [pekip([3, 4])])).toEqual([expect.stringMatching(RULE)]);
+    expect(complaints(PAGE, [pekip([3, 4, 6])])).toEqual([]);
+    expect(complaints(PAGE, [pekip([3, 4])], { 6: "kein-kinderangebot" })).toEqual([]);
+  });
+
+  it("die Antwort nennt Ausfälle, seine Zeilen nicht: nur ein Einwand, wenn die Seite irgendwo etwas dazu sagt", () => {
+    const said = (page: readonly string[]) => complaints(page, [pekip([3, 4], "unbelegt")], { 6: "fremd" });
+    expect(said(PAGE)).toEqual([expect.stringContaining("seine Zeilen sagen nichts zu Ferien oder einer Pause")]);
+    expect(said(PAGE.with(3, "Weihnachtspause bis 8.1."))).toHaveLength(1);
+    // Sonst ist nichts zu klären: Die Angabe ist schon weg, der Hinweis bleibt
+    expect(said(PAGE.with(3, "Weitere Kurse im Haus"))).toEqual([]);
+  });
+
+  it("seine Zeilen nennen eine Pause, die Antwort nimmt alle Ferien aus", () => {
+    for (const pause of ["Weihnachtspause bis 8.1.", "Am 29.12. kein Treff"])
+      expect(complaints(PAGE.with(3, pause), [pekip([3, 4, 6], "unbelegt")]), pause).toEqual([
+        "events.0 („PEKiP“): seine Zeilen nennen eine Pause, aber nicht alle Ferien; dann bleibt skipHolidays weg, und in except stehen die Termine, die in die Pause fallen",
+      ]);
+  });
+
+  it("seine Zeilen nennen Ferien, die Antwort sagt dazu nichts", () => {
+    expect(complaints(PAGE, [pekip([3, 4, 6], "offen")])).toEqual([
+      "events.0 („PEKiP“): seine Zeilen nennen Ferien; sagen sie, ob es dann stattfindet, fehlt skipHolidays oder except",
+    ]);
   });
 });

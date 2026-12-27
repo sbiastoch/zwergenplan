@@ -289,6 +289,52 @@ describe("matchUnits (E12)", () => {
     expect(titles(tie)).toEqual([["Krabbeln/kurs"], []]);
   });
 
+  it("ohne Vorstand zählen nur sichere Termine: Wer zu den Ferien schweigt, hat sonst immer mehr (Plan 0072, E4)", () => {
+    const freeDays: Record<string, string> = { "2026-11-16": "Herbstferien", "2026-11-23": "Herbstferien" };
+    const named = dates(MONDAYS.filter((d) => !freeDays[d]));
+    const silent: RawEvent["schedule"] = {
+      kind: "weekly",
+      weekdays: ["MO"],
+      start: "10:00",
+      end: "11:00",
+      from: "2026-11-02",
+      count: 7,
+    };
+    const [open, exact] = [ev("Krabbeln", "regelmaessig", silent), ev("Krabbeln", "kurs", named)];
+    const kept = (...pages: RawEvent[]) =>
+      matchUnits(
+        pages.map((e, i) => unit(`seite:${i}`, [e])),
+        { previous: undefined, horizon: W, freeDays },
+      ).units.flatMap((u) => u.events.map((e) => [e.format, e.others]));
+    // Beide nennen fünf sichere Termine: Es bleibt die frühere, und die Termine der anderen gehen mit
+    expect(kept(open, exact)).toEqual([["regelmaessig", [named]]]);
+    expect(kept(exact, open)).toEqual([["kurs", [silent]]]);
+  });
+
+  it("verglichen wird, was beide zusammen über die Ferien sagen: Ein Kurs mit Anzahl läuft dann länger (Plan 0072)", () => {
+    const freeDays = Object.fromEntries(["2026-11-02", "2026-11-09", "2026-11-16"].map((d) => [d, "Herbstferien"]));
+    const counted = (over: object) =>
+      ({
+        kind: "weekly",
+        weekdays: ["MO"],
+        start: "10:00",
+        from: "2026-11-02",
+        count: 4,
+        ...over,
+      }) as RawEvent["schedule"];
+    const pages = [
+      ev("Krabbeln", "regelmaessig", counted({})),
+      ev("Krabbeln", "kurs", counted({ skipHolidays: true })),
+    ];
+    for (const pair of [pages, pages.toReversed()]) {
+      const { units } = matchUnits(
+        pair.map((e, i) => unit(`seite:${i}`, [e])),
+        { previous: undefined, horizon: W, freeDays },
+      );
+      expect(units.flatMap((u) => u.events.map((e) => e.schedule))).toEqual([counted({ skipHolidays: true })]);
+    }
+  });
+
   it("Einheit im Fehler verliert immer und steht nach den Einheiten mit ok", () => {
     const previous = [offer("Krabbeln", "regelmaessig", MONDAYS)];
     const r = run(

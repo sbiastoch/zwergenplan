@@ -80,7 +80,7 @@ Beispiel:
   "availability": { "status": "wenige", "note": "2 Plätze frei" },
   "registrationWindow": { "deadline": "2026-10-10T12:00" },
   "schedule": { "kind": "weekly", "weekdays": ["TU"], "start": "09:30", "end": "11:00",
-                "from": "2026-10-13", "count": 10, "skipHolidays": true },
+                "from": "2026-10-13", "count": 10 },
   "lines": "31-58"
 }
 ```
@@ -119,14 +119,14 @@ Regeln:
 - `registration` und `cost` beschreiben das **konkrete Angebot**, nicht den Anbieter. `price` ist die Preisangabe der Quelle als kurzer Text. Sagt die Quelle dazu nichts, nimmst du an, was bei dieser Art Angebot üblich ist: Kurse und Eintrittskarten kosten etwas und brauchen eine Anmeldung, offene Treffs, Gottesdienste und Gruppen einer Kirchengemeinde meist nicht.
 - `age` in vollendeten Monaten, wie die Quelle es angibt („1–4 Monate“ → 1 und 4; „bis 3 Jahre“ → 0 und 36; „ab 18 Monaten“ → 18 und 36). Mehr als 36 gibt es nicht, auch „0–4 Jahre“ ist 0 und 36. Ohne Altersangabe fehlt das Feld.
 - `url` ist die Detail- oder Buchungsseite des Angebots, sonst die Seite, auf der es stand.
-- `lines` nennt die Zeilen, in denen das Angebot steht, von der ersten bis zur letzten Zeile seines Eintrags (Name, Tag, Zeiten, Termine, Ort, Preis, Alter, Belegung, Beschreibung). Mehrere Stellen trennst du mit Komma: `"12, 31-58"`. Wochentag, Datum, Beginn und Preis müssen in diesen Zeilen stehen: Eine gemeinsame Zeile weiter oben oder unten gehört dazu, wenn du ihr etwas entnommen hast, etwa der Wochentag über einer Spalte, der Preis für alle Kurse oder die Überschrift „Kurse mit Baby“. Zeilen, die nur zu einem anderen Angebot gehören, nennst du nicht.
+- `lines` nennt die Zeilen, in denen das Angebot steht, von der ersten bis zur letzten Zeile seines Eintrags (Name, Tag, Zeiten, Termine, Ort, Preis, Alter, Belegung, Beschreibung). Mehrere Stellen trennst du mit Komma: `"12, 31-58"`. Wochentag, Datum, Beginn und Preis müssen in diesen Zeilen stehen: Eine gemeinsame Zeile weiter oben oder unten gehört dazu, wenn du ihr etwas entnommen hast, etwa der Wochentag über einer Spalte, der Preis für alle Kurse, die Überschrift „Kurse mit Baby“ oder der Satz, dass in den Ferien keine Kurse stattfinden. Zeilen, die nur zu einem anderen Angebot gehören, nennst du nicht.
 - In einem Stundenplan steht die Uhrzeit bei allen Einträgen an derselben Stelle, entweder über oder unter dem Namen. Sieh an den Nachbarn, wo, und nimm nicht die Uhrzeit des nächsten Eintrags.
 - `registrationWindow` nur, wenn die Quelle Anmeldebeginn (`opens`) oder Anmeldeschluss (`deadline`) nennt.
 - Zeiten sind Berliner Ortszeit ohne Offset: `2026-10-13T09:30`, `09:30`. Steht eine Zeit in UTC (etwa `startDateTime` mit `Z`), rechnest du sie in Berliner Ortszeit um. Ein unbekanntes Ende lässt du weg, die Pipeline schätzt es.
 
 ### `other`: was nicht dazugehört
 
-Jede Zeile mit einem Tag, einem Termin oder einer Uhrzeit gehört entweder zu einem Angebot (`lines`) oder zu `other`. So fällt auf, wenn etwas übersehen wurde.
+Jede Zeile mit einem Tag, einem Termin, einer Uhrzeit oder einem Satz zu den Ferien gehört entweder zu einem Angebot (`lines`) oder zu `other`. So fällt auf, wenn etwas übersehen wurde.
 
 `{"lines": "219-255", "reason": "ab-3"}`. Es gibt nur diese Gründe:
 
@@ -147,15 +147,15 @@ Trifft keiner davon zu, gehört das Angebot nach `events`. Liegen solche Stellen
 | Lage auf der Seite | `schedule` |
 |---|---|
 | konkrete Daten („9.10., 16.10., 23.10.“), Vorstellungen eines Stücks | `{"kind": "dates", "dates": [{"start": "2026-10-09T10:00", "end": "2026-10-09T11:30"}, …]}` |
-| fester Wochenplan („jeden Dienstag 10–11:30“) | `{"kind": "weekly", "weekdays": ["TU"], "start": "10:00", "end": "11:30", "from": "<erster Termin im Horizont>", "skipHolidays": true}` |
+| fester Wochenplan („jeden Dienstag 10–11:30“) | `{"kind": "weekly", "weekdays": ["TU"], "start": "10:00", "end": "11:30", "from": "<erster Termin im Horizont>"}` |
 | Kurs „8 Termine ab 13.10., dienstags“ | `weekly` mit `"from": "2026-10-13", "count": 8` |
 | Kurs mit Anfang, Ende und Anzahl („dienstags 13.10. – 15.12., 8 Termine“) | `weekly` mit allen dreien: `"from": "2026-10-13", "until": "2026-12-15", "count": 8`. Ob Ferien ausfallen, rechnet die Pipeline daraus aus |
 | nur der erste und der letzte Tag („Do, 28.01., 9:30 Uhr – Do, 18.03., 10:30 Uhr“) | `weekly` mit `from` und `until`, `start` vom ersten und `end` vom letzten Tag. Ein Eintrag in `dates` endet am selben Tag, an dem er beginnt |
 | 14-täglich | `weekly` mit `"interval": 2` und `from` = ein tatsächlicher Termin |
 | „jeden 1. Mittwoch im Monat“ | `{"kind": "monthly", "nth": 1, "weekday": "WE", …}` (`nth: -1` = letzter) |
 
-- `skipHolidays: true` gilt, wenn der Anbieter „nicht in den Ferien“ schreibt, `false`, wenn es ausdrücklich auch in den Ferien stattfindet. Sagt er zu diesem Angebot nichts, gilt `true` bei `regelmaessig` und `false` bei Kursen mit festem Anfang, Gottesdiensten, Aufführungen und Führungen.
-- Ausdrücklich genannte Ausfälle („am 21.10. kein Treff“) kommen in `except: ["2026-10-21"]`.
+- `skipHolidays` steht nur da, wenn der Text etwas zu den Ferien sagt: `true` bei „nicht in den Ferien“, `false` bei „auch in den Ferien“. Ein Satz für alle Angebote („Die Kurse finden wöchentlich statt, jedoch nicht in den Schulferien“) gilt auch für dieses; seine Zeile gehört dann mit zu `lines`. Steht der Satz bei einem anderen Angebot, gilt er nur dort. Sagt der Text nichts, fehlt das Feld: Nimm weder an, dass es in den Ferien ausfällt, noch, dass es stattfindet.
+- Ausdrücklich genannte Ausfälle („am 21.10. kein Treff“) kommen in `except: ["2026-10-21"]`, bei einer genannten Pause („Weihnachtspause vom 22.12. bis 7.1.“) jeder Termin, der hineinfällt. `skipHolidays` fehlt dann.
 - Konkrete Daten haben Vorrang vor einer Wochenregel. Zählt die Quelle die Termine einzeln auf, gelten nur diese; sind alle vorbei, ist das Angebot `vorbei`, und du setzt die Reihe nicht fort.
 - Laufende Kurse: Sind die bisherigen Termine bekannt, gehören sie mit hinein. Ist ein späterer Einstieg möglich, steht das in der `summary`.
 - Kurse mit Wochenzeiten, aber ohne Startdatum (Tanz- und Fitnessstudios, „dienstags 10 Uhr, 5 Termine“): als `regelmaessig` mit Wochenregel ab heute und ohne `count`, „Einstieg auf Anfrage“ in der `summary`.

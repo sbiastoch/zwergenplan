@@ -108,7 +108,7 @@ describe("runReading: eine Antwort", () => {
     const better = await read(f);
     expect(better.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }] });
     expect(better.outcome).not.toHaveProperty("warnings");
-    expect(f.seen[1]?.user).toContain("- Zeile 4 („mittwochs 10 bis 11.30 Uhr“): Tag oder Uhrzeit, aber weder");
+    expect(f.seen[1]?.user).toContain("- Zeile 4 („mittwochs 10 bis 11.30 Uhr“): Tag, Uhrzeit oder Ferien, aber weder");
 
     // Die zweite belegt weder Tag noch Uhrzeit und lässt Zeile 4 weiter offen
     const worse = await read(fake(incomplete, says([newOffer("PEKiP", "3")])));
@@ -259,7 +259,7 @@ describe("runReading: große Seite in Teilen", () => {
     ...over,
   });
   const friday: Partial<RawEvent> = {
-    schedule: { kind: "weekly", weekdays: ["FR"], start: "09:00", from: "2026-10-09", skipHolidays: true },
+    schedule: { kind: "weekly", weekdays: ["FR"], start: "09:00", from: "2026-10-09" },
   };
   const first = says([newOffer("PEKiP", "2-3")]);
   const second = says([newOffer("Babymassage", "7-8", friday)]);

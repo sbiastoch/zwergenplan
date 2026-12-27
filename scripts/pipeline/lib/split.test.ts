@@ -268,7 +268,7 @@ describe("mergeParts", () => {
       [ev("Krabbeln", "2026-10-12"), ev("Krabbeln", "2026-10-19")],
     ]);
     expect(r.events.map((e) => e.title)).toEqual(["Krabbeln", "Turnen", "Krabbeln"]);
-    expect(r.events[0]).toBe(a);
+    expect(r.events[0]).toMatchObject(a);
     expect(r.notes).toEqual(["Teil 2: „Krabbeln“ entfällt, gleich „Krabbeln“ aus Teil 1"]);
   });
 
@@ -336,6 +336,26 @@ describe("mergeParts", () => {
     expect(keptBy(ev("PEKiP Montag", "2026-10-12"), heir("PEKiP Montag", "alt"))).toEqual([{ [START]: "alt" }]);
     expect(keptBy(ev("PEKiP Montag", "2026-10-12"), heir("PEKiP am Montag", "alt"))).toEqual([{ [START]: "alt" }]);
     expect(keptBy(heir("PEKiP Montag", "eigen"), heir("PEKiP am Montag", "alt"))).toEqual([{ [START]: "eigen" }]);
+  });
+
+  it("sagt nur eine Fassung etwas zu den Ferien, zählt für beide der erste sichere Termin (Plan 0072, E4)", () => {
+    const freeDays = { "2026-11-02": "Herbstferien" };
+    const monday = (title: string, skipHolidays?: boolean) => ({
+      ...ev(title, "2026-11-02", "regelmaessig"),
+      schedule: {
+        kind: "weekly" as const,
+        weekdays: ["MO" as const],
+        start: "10:00",
+        from: "2026-10-26",
+        ...(skipHolidays === undefined ? {} : { skipHolidays }),
+      },
+    });
+    const titles = (second: ReturnType<typeof ev>) =>
+      mergeParts([[monday("Krabbeltreff Montag")], [second]], { ...window, from: "2026-11-01", freeDays }).events.map(
+        (e) => e.title,
+      );
+    expect(titles(monday("Krabbeltreff am Montag", true))).toEqual(["Krabbeltreff Montag"]);
+    expect(titles(monday("Krabbeltreff am Montag", false))).toHaveLength(2);
   });
 
   it("innerhalb eines Teils bleibt alles (dort prüft validateRaw)", () => {

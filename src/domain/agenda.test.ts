@@ -380,6 +380,21 @@ describe("rhythm", () => {
     ]);
     expect(rhythm(shifted, FIXTURE_NOW)).toEqual({ weekday: 1, weekly: false });
   });
+
+  it("verspricht nicht „jede Woche“, solange ein kommender Termin in Ferien liegt, zu denen die Website schweigt (Plan 0072)", () => {
+    const weeks = [
+      { ...s("2026-10-05T10:00:00+02:00", "2026-10-05T11:00:00+02:00"), maybeOff: "Feiertag" },
+      s("2026-10-12T10:00:00+02:00", "2026-10-12T11:00:00+02:00"),
+      s("2026-10-19T10:00:00+02:00", "2026-10-19T11:00:00+02:00"),
+      { ...s("2026-10-26T10:00:00+01:00", "2026-10-26T11:00:00+01:00"), maybeOff: "Herbstferien" },
+      s("2026-11-02T10:00:00+01:00", "2026-11-02T11:00:00+01:00"),
+      s("2026-11-09T10:00:00+01:00", "2026-11-09T11:00:00+01:00"),
+    ];
+    const unsure = withSessions("schweigt", weeks);
+    expect(rhythm(unsure, FIXTURE_NOW)).toEqual({ weekday: 1, weekly: false });
+    // ein vergangener Vorbehalt zählt nicht mehr
+    expect(rhythm(unsure, new Date("2026-10-27T12:00:00+01:00"))).toEqual({ weekday: 1, weekly: true });
+  });
 });
 
 describe("uniformTimes", () => {

@@ -13,6 +13,7 @@ import {
   SAME_SESSIONS,
   SAME_SOURCE_SESSIONS,
   sameOfferTwice,
+  unionSessions,
 } from "./stable-ids.ts";
 import { asRead, type ReadOffer } from "./wording.ts";
 
@@ -254,6 +255,30 @@ describe("assignIds – Kurse", () => {
       "2026-10-27",
     ]);
     expect(r.notes.join("\n")).toContain("aaaaaaaa: Kurs fortgeschrieben (2 vergangene Termine)");
+  });
+
+  it("rücken durch eine Pause alle übrigen Termine nach, bleibt es derselbe Kurs (Plan 0072, E4)", () => {
+    // 14 Dienstage ab 6.10.; am 28.12. steht eine Pause da, aus dem 29.12. und 5.1. werden 12.1. und 19.1.
+    const days = weekly("2026-10-06", 16);
+    const horizon = { from: "2026-12-28", to: "2027-12-28" };
+    const previous = prev([old("aaaaaaaa", { ...kurs, sessions: at(days.slice(0, 14)) })], horizon);
+    const later = at([...days.slice(0, 12), ...days.slice(14)]);
+    const ids = (...drafts: Draft[]) => run(drafts, previous, horizon).offers.map((o) => o.id === "aaaaaaaa");
+    expect(ids(draft({ ...kurs, sessions: later }))).toEqual([true]);
+    expect(ids(draft({ ...kurs, title: "PEKiP am Dienstag", sessions: later }))).toEqual([true]);
+    // Nennt die Seite den Beginn nicht mehr, oder ist es ein anderer, ist nichts mehr gleich
+    expect(ids(draft({ ...kurs, sessions: later.slice(12) }))).toEqual([false]);
+    expect(ids(draft({ ...kurs, sessions: [...at(["2026-10-13"]), ...later.slice(12)] }))).toEqual([false]);
+  });
+
+  it("sagt die Seite in den Ferien, dass die Gruppe stattfindet, und nennt zugleich ihr Ende, bleibt die ID", () => {
+    const group = { ...kurs, format: "regelmaessig" as const };
+    const unsure = at(["2026-12-29", "2027-01-05"]).map((s) => ({ ...s, maybeOff: "Weihnachtsferien" }));
+    const horizon = { from: "2026-12-28", to: "2027-12-28" };
+    const before = [...at(["2026-12-22"]), ...unsure, ...at(weekly("2027-01-12", 8))];
+    const previous = prev([old("aaaaaaaa", { ...group, sessions: before })], horizon);
+    const after = draft({ ...group, title: "PEKiP am Dienstag", sessions: at(["2026-12-29", "2027-01-05"]) });
+    expect(run([after], previous, horizon).offers.map((o) => o.id)).toEqual(["aaaaaaaa"]);
   });
 
   it("Folgekurs mit gleichem Titel und Wochentag nach Kursende bekommt eine neue ID", () => {
@@ -738,6 +763,13 @@ describe("assignIds – Zwillinge und Stufe 2 mit erstem Termin (Plan 0038, E2/E
       expect(ids(r)).not.toContain("aaaaaaaa");
     });
 
+    it("auch wenn der erste Termin einen Vorbehalt trägt und die alte Fassung keinen anderen hat (Plan 0072)", () => {
+      const unsure = (days: readonly string[]) => at(days).map((s) => ({ ...s, maybeOff: "Weihnachtsferien" }));
+      const previous = prev([old("aaaaaaaa", { ...kurs, title: "PEKiP", sessions: unsure(["2026-12-29"]) })]);
+      const grown = [...unsure(["2026-12-29", "2027-01-05"]), ...at(weekly("2027-01-12", 4))];
+      expect(ids(run([draft({ ...kurs, title: "PEKiP (Di)", sessions: grown })], previous))).toEqual(["aaaaaaaa"]);
+    });
+
     it("Test 14: ohne Termin im Fenster auf beiden Seiten kein Treffer über den ersten Termin (Review M3)", () => {
       // Vorstand bis 31.10., Lauf ab 12.10.: alter Kurs endet vor dem 12.10., der neue beginnt nach dem 31.10.
       const previous = prev([old("aaaaaaaa", { ...kurs, title: "PEKiP", sessions: at(weekly("2026-09-01", 6)) })], {
@@ -1205,5 +1237,16 @@ describe("checkIdContinuity mit Ruhe (Plan 0061, E2)", () => {
     expect(checkIdContinuity(undefined, [old("aaaaaaaa")], resting)).toEqual([
       "ID aaaaaaaa wechselt den Anbieter: familientreff-beispiel → turnverein-beispiel (Fehler in der Zuordnung)",
     ]);
+  });
+});
+
+describe("unionSessions: Termine mit Vorbehalt (Plan 0072, E4)", () => {
+  it("nennt eine Fassung den Termin ohne Vorbehalt, gilt sie, gleich in welcher Reihenfolge", () => {
+    const [sure] = at(["2026-12-28"]);
+    if (!sure) throw new Error("kein Termin");
+    const unsure = { ...sure, maybeOff: "Weihnachtsferien" };
+    expect(unionSessions([unsure], [sure])).toEqual([sure]);
+    expect(unionSessions([sure], [unsure])).toEqual([sure]);
+    expect(unionSessions([unsure], [unsure])).toEqual([unsure]);
   });
 });

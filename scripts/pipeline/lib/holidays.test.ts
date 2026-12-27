@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { freeDays, isPublicHoliday, OpenHolidaysResponse } from "./holidays.ts";
+import { freeDays, holidaysAround, isPublicHoliday, OpenHolidaysResponse } from "./holidays.ts";
 
 const api = (file: string) =>
   OpenHolidaysResponse.parse(
@@ -44,6 +44,24 @@ describe("freeDays", () => {
     expect(days["2026-08-08"]).toBeUndefined(); // Friedensfest nur Augsburg
     expect(days["2026-08-15"]).toBe("Mariä Himmelfahrt");
     expect(days["2026-06-04"]).toBe("Fronleichnam"); // gilt auch in Bayern
+  });
+
+  it("ein Feiertag liegt in den Ferien, wenn sie davor und danach weitergehen", () => {
+    const days = freeDays(all, "2026-01-01", "2026-12-31");
+    for (const [day, holidays] of [
+      ["2026-04-02", "Osterferien"],
+      ["2026-04-03", "Osterferien"],
+      ["2026-04-06", "Osterferien"],
+      ["2026-12-26", "Weihnachtsferien"],
+      // Dreikönig beendet hier die Ferien, Pfingstmontag und Allerheiligen liegen davor
+      ["2026-01-06", undefined],
+      ["2026-05-25", undefined],
+      ["2026-11-01", undefined],
+      ["2026-05-14", undefined],
+      ["2026-11-18", undefined],
+      ["2026-04-20", undefined],
+    ] as const)
+      expect(holidaysAround(day, days), day).toBe(holidays);
   });
 
   it("ist nach Datum sortiert", () => {

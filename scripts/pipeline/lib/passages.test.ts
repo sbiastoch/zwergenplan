@@ -5,6 +5,7 @@ import {
   dayHeadings,
   isOpen,
   linesOf,
+  type OfferState,
   type Passage,
   passagesOf,
   pastDateKeys,
@@ -20,7 +21,7 @@ function check(
   old: readonly string[],
   now: readonly string[],
   past: ReadonlySet<string> = new Set(),
-  recheck?: ReadonlySet<number>,
+  asked?: Parameters<typeof compare>[3],
 ) {
   const at: number[][] = [];
   old.forEach((row, i) => {
@@ -31,9 +32,11 @@ function check(
   const lines = linesOf(textOf(now));
   const before = linesOf(textOf(old));
   const stand = { old: before.map((l) => l.key), at: at.map(toRanges), days: dayHeadings(before) };
-  const r = compare(stand, lines, past, recheck);
+  const r = compare(stand, lines, past, asked);
+  const nameOf = (s: OfferState) =>
+    s.kind === "unveraendert" ? s.lines.join(",") : [s.kind, ...(s.kind === "offen" ? [s.lines ?? []] : [])].join(" ");
   return {
-    states: r.states.map((s) => (s.kind === "unveraendert" ? s.lines.join(",") : s.kind)),
+    states: r.states.map((s) => nameOf(s).trim()),
     fresh: [...r.fresh].map((n) => lines[n - 1]?.text),
     remains: [...r.remains].join(","),
     call: isOpen(r),
@@ -87,10 +90,30 @@ describe("compare", () => {
   });
 
   it("wonach der Lauf noch einmal fragen will, ist offen, auch wenn seine Stelle dasteht wie zuvor", () => {
-    const asked = (now: readonly string[]) => check(PAGE, now, new Set(), new Set([1]));
+    const asked = (now: readonly string[]) => check(PAGE, now, new Set(), { recheck: new Set([1]) });
     expect(asked(PAGE)).toEqual({ states: ["2,3,4", "offen", "8,9,10"], fresh: [], remains: "5,6,7", call: true });
     // fehlt die Stelle, gibt es nichts zu fragen
     expect(asked(without("2|"))).toMatchObject({ states: ["2,3,4", "weg", "5,6,7"], call: false });
+  });
+
+  it("gilt vielleicht ein neuer Satz auch dafür, ist es offen und steht doch da wie zuvor", () => {
+    const pause = "In den Ferien finden unsere Kurse nicht statt.";
+    const concerned = new Set([0, 1, 2]);
+    const asked = (now: readonly string[], recheck = new Set<number>()) =>
+      check(PAGE, now, new Set(), { concerned, recheck });
+    const far = [...PAGE, "Unser Haus", pause];
+    expect(asked(far)).toEqual({
+      states: ["offen 2,3,4", "offen 5,6,7", "offen 8,9,10"],
+      fresh: ["Unser Haus", pause],
+      remains: "2,3,4,5,6,7,8,9,10",
+      call: true,
+    });
+    // Steht der Satz direkt daran oder auf der Detailseite etwas Neues, ist mehr zu klären
+    expect(asked(insert("2| Babymassage", pause)).states).toEqual(["offen", "offen", "offen 9,10,11"]);
+    expect(asked(far, new Set([1])).states).toEqual(["offen 2,3,4", "offen", "offen 8,9,10"]);
+    // Was fehlt oder geändert ist, ist nicht geschützt
+    const now = far.map((row) => row.replace("Dienstag 11:00", "Dienstag 11:30"));
+    expect(asked(now).states).toEqual(["offen 2,3,4", "offen", "offen 8,9,10"]);
   });
 
   it("eine zweite gleiche Zeile ist neu, denn gezählt wird je Zeile", () => {

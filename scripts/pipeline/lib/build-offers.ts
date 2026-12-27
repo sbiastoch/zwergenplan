@@ -13,6 +13,7 @@ import {
   expansionWindow,
   isOpenCourse,
   isV2,
+  type JoinedEvent,
   type ProviderCheck,
   type ProviderRaw,
   providerStatus,
@@ -22,7 +23,7 @@ import {
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
 import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
-import { expandSchedule } from "./schedule.ts";
+import { confirmed, type ExpandWindow, expandSchedule, namesEnd, type ScheduledDate } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import { mergeParts } from "./split.ts";
 import {
@@ -42,7 +43,11 @@ import { asRead, keepWording, placeNames, type ReadOffer } from "./wording.ts";
 
 export interface BuildInput {
   /** Rohdateien; die Reihenfolge der Namen bestimmt, wer bei Vereinigungen gewinnt */
-  batches: ReadonlyArray<{ name: string; batch: RawBatch; checkedAt: string }>;
+  batches: ReadonlyArray<{
+    name: string;
+    batch: Pick<RawBatch, "providers"> & { events: readonly JoinedEvent[] };
+    checkedAt: string;
+  }>;
   providers: readonly Provider[];
   /** bisheriger Stand (fehlt beim ersten Lauf) */
   previous?: OffersFile | undefined;
@@ -340,13 +345,16 @@ const sameAttributes = (a: Draft, b: Draft) =>
 const unionTopics = (a: Offer["topics"], b: Offer["topics"]) => [...new Set([...a, ...b])];
 
 /** Ein Rohevent → 0…n Angebote ohne ID (einmalig wird je Termin zerlegt). */
-function fromRaw(e: RawEvent, checkedAt: string, input: BuildInput, label: string, notes: string[]): Draft[] {
+function fromRaw(e: JoinedEvent, checkedAt: string, input: BuildInput, label: string, notes: string[]): Draft[] {
   const { from, to } = input.horizon;
-  const occurrences = expandSchedule(e.schedule, {
+  const span: ExpandWindow = {
     to: expansionWindow(e, to),
     freeDays: input.freeDays,
     ...(e.format === "kurs" ? {} : { from }), // Kurse behalten ihre vergangenen Termine (Serien-ICS)
-  });
+  };
+  const { others = [] } = e;
+  const versions = others.map((other) => expandSchedule(other, span));
+  const occurrences = versions.reduce(confirmed, expandSchedule(e.schedule, span));
   const sessions: Session[] = [];
   let estimated = 0;
   for (const o of occurrences) {
@@ -374,7 +382,7 @@ function fromRaw(e: RawEvent, checkedAt: string, input: BuildInput, label: strin
         end = fromBerlinLocal(addMinutesLocal(o.start, DEFAULT_MINUTES * 2));
       }
     }
-    sessions.push({ start, end });
+    sessions.push({ start, end, ...(o.maybeOff ? { maybeOff: o.maybeOff } : {}) });
   }
   if (estimated > 0) notes.push(`${label}: Endzeit bei ${estimated} Termin(en) auf ${DEFAULT_MINUTES} Min. geschätzt`);
 
@@ -444,11 +452,18 @@ function fromRaw(e: RawEvent, checkedAt: string, input: BuildInput, label: strin
     sourceUrl: e.sourceUrl,
   };
   // nur bei Kursen: Nennt die Quelle das Ende? Einzeltermine, Enddatum oder Anzahl (Plan 0068, E1)
-  const endKnown = e.format === "kurs" ? { endKnown: !(e.openEnd ?? isOpenCourse(e)) } : {};
+  const isEndKnown = !(e.openEnd ?? isOpenCourse(e));
+  // Ergibt erst die Anzahl das Ende, liegt es später, wenn ein Termin mit Vorbehalt ausfällt (Plan 0072, E3)
+  const lastOf = (dates?: readonly ScheduledDate[]) => dates?.at(-1)?.start;
+  const isEndNamed =
+    namesEnd(e.schedule, span) ||
+    others.some((s, i) => namesEnd(s, span) && lastOf(versions[i]) === lastOf(occurrences));
+  const mayShift = isEndKnown && !isEndNamed && young.some((s) => s.maybeOff);
+  const course = e.format === "kurs" && { endKnown: isEndKnown, ...(mayShift ? { endMayShift: true as const } : {}) };
   // Einzeltermine je Termin, sonst am ersten Termin (ein Kurs passt zum Alter bei Beginn, ADR 0007)
   return e.format === "einmalig"
     ? young.map((s) => ({ ...base, ...capped(s), sessions: [s] }))
-    : [{ ...base, ...capped(first), sessions: young, ...endKnown }];
+    : [{ ...base, ...capped(first), sessions: young, ...course }];
 }
 
 /**
@@ -484,6 +499,32 @@ function predecessorOf(
 const lastStart = (o: Draft) => Date.parse(o.sessions.at(-1)?.start ?? "");
 
 /**
+ * Ohne die Termine mit Vorbehalt, die eine andere Fassung nachholt: Sie läuft davor und danach, nennt sie nicht und hat
+ * doch mindestens so viele (Plan 0072, E4). Hat sie weniger, ist sie vielleicht nur ein Auszug
+ */
+function heldBeside(own: Draft["sessions"], other: Draft["sessions"]): Draft["sessions"] {
+  if (other.length < own.length) return own;
+  const starts = other.map((s) => Date.parse(s.start));
+  const isCaughtUp = (start: number) =>
+    !starts.includes(start) && start > Math.min(...starts) && start < Math.max(...starts);
+  return own.filter((s) => !s.maybeOff || !isCaughtUp(Date.parse(s.start)));
+}
+
+/**
+ * Was von einer Fassung bleibt, die wegfällt: ihre Themen und was sie über Termine mit Vorbehalt weiß (Plan 0072, E4).
+ * Nennt sie den letzten Termin des Kurses, steht sein Ende fest.
+ */
+function absorb({ endMayShift, ...offer }: Draft, other: Draft): Draft {
+  const isEndNamed = other.endKnown && !other.endMayShift && lastStart(other) === lastStart(offer);
+  return {
+    ...offer,
+    topics: unionTopics(offer.topics, other.topics),
+    sessions: heldBeside(confirmed(offer.sessions, other.sessions), other.sessions),
+    ...(endMayShift && !isEndNamed ? { endMayShift } : {}),
+  };
+}
+
+/**
  * Termine einer zweiten Fassung dazu. Ob das Ende des Kurses bekannt ist, sagt die Fassung mit dem späteren letzten
  * Termin: Eine bis zum Horizont fortgeschriebene Reihe gilt nicht als belegt (Plan 0068, E1), und wer nur den Beginn
  * nennt, macht das Ende der anderen nicht unbekannt (Plan 0070, E3).
@@ -492,8 +533,9 @@ function withSessions(offer: Draft, other: Draft, sessions: Draft["sessions"]): 
   const union = { ...offer, sessions: unionSessions(offer.sessions, sessions) };
   if (offer.endKnown === undefined || other.endKnown === undefined) return union;
   const [own, theirs] = [lastStart(offer), lastStart(other)];
-  const endKnown = own === theirs ? offer.endKnown || other.endKnown : own > theirs ? offer.endKnown : other.endKnown;
-  return { ...union, endKnown };
+  const { endKnown, endMayShift } = own > theirs || (own === theirs && offer.endKnown) ? offer : other;
+  const { endMayShift: _, ...rest } = union;
+  return { ...rest, endKnown, ...(endMayShift ? { endMayShift } : {}) };
 }
 
 const placeOf = (o: Draft) => `${o.providerId}|${o.venueId}|${o.format}`;
@@ -549,17 +591,14 @@ export function dropSameSourceDuplicates(
       continue;
     }
     const window = sharedWindow(high.c.offer, low.offer, from);
-    const outside = low.offer.sessions.filter((s) => {
+    const outside = heldBeside(low.offer.sessions, high.c.offer.sessions).filter((s) => {
       const m = Math.floor(Date.parse(s.start) / 60_000);
       return window === undefined || m < window.lo || m > window.hi;
     });
     high.c = withKeep(
       {
         ...high.c,
-        offer: {
-          ...withSessions(high.c.offer, low.offer, outside),
-          topics: unionTopics(high.c.offer.topics, low.offer.topics),
-        },
+        offer: withSessions(absorb(high.c.offer, low.offer), low.offer, outside),
       },
       mergeKeep(high.c, low, notes),
     );
@@ -592,7 +631,7 @@ const NEW_RUN_GAP_DAYS = 14;
  * nennen, hängen sonst bei jedem neuen Monatstermin wieder „Neu“ an (Arch-Review M1).
  */
 export function isNewRun(
-  previous: Pick<Offer, "format" | "sessions" | "endKnown">,
+  previous: Pick<Offer, "format" | "sessions" | "endKnown" | "endMayShift">,
   next: Pick<Offer, "format" | "sessions">,
   previousHorizonTo: string,
 ): boolean {
@@ -604,6 +643,8 @@ export function isNewRun(
   // Stand dort nur der belegte Beginn, sind die übrigen Termine desselben Kurses nicht neu (Plan 0070, E3)
   if (previous.endKnown === false && next.sessions.some((s) => Date.parse(s.start) === Date.parse(last.start)))
     return false;
+  // Ergab sich das Ende erst aus der Anzahl, rückt nach, was in den Ferien ausfällt; mehr werden es nicht (Plan 0072, E3)
+  if (previous.endMayShift && next.sessions.length <= previous.sessions.length) return false;
   const day = berlinDay(firstNew.start);
   return day <= previousHorizonTo && day >= addDays(berlinDay(last.start), NEW_RUN_GAP_DAYS);
 }
@@ -637,6 +678,11 @@ function withListedAt(
   if (before === undefined || (before.horizonTo !== undefined && isNewRun(before.offer, next, before.horizonTo)))
     return { ...offer, listedAt: input.generatedAt };
   return before.listedAt === undefined ? offer : { ...offer, listedAt: before.listedAt };
+}
+
+/** Steht am Ende jeder Termin fest, steht auch das Ende des Kurses fest (Plan 0072, E3) */
+function withFixedEnd({ endMayShift, ...offer }: Offer): Offer {
+  return endMayShift && offer.sessions.some((s) => s.maybeOff) ? { ...offer, endMayShift } : offer;
 }
 
 /** Gleicher Ort (≤ 50 m), gleicher Beginn, ähnlicher Titel, aber verschiedene Anbieter – meist derselbe Kurs zweimal erfasst. */
@@ -735,11 +781,11 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     for (const other of rest) {
       keep = withKeep(keep, mergeKeep(keep, other, notes));
       // `category` bleibt die von `best`: ranghöhere Quelle, bei gleichem Rang das frühere Event (Plan 0037, E6)
-      offer = { ...offer, topics: unionTopics(offer.topics, other.offer.topics) };
+      offer = absorb(offer, other.offer);
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
       } else if (offer.format !== "regelmaessig") {
-        offer = withSessions(offer, other.offer, other.offer.sessions);
+        offer = withSessions(offer, other.offer, heldBeside(other.offer.sessions, best.offer.sessions));
         notes.push(`${other.label}: gleicher Schlüssel wie ${best.label} – Termine zusammengeführt`);
       } else if (offer.title !== other.offer.title) {
         report.errors.push(
@@ -770,7 +816,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     );
     if (!high) return true;
     // `category` bleibt die von `high` (Plan 0037, E6), nur die Themen werden vereinigt
-    high.offer = { ...high.offer, topics: unionTopics(high.offer.topics, low.offer.topics) };
+    high.offer = absorb(high.offer, low.offer);
     const keepId = mergeKeep(high, low, notes);
     if (keepId !== undefined) high.keepId = keepId;
     notes.push(`${low.label}: Dublette von ${high.label} (ranghöhere Quelle) – entfällt`);
@@ -804,7 +850,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     const old = shownById.get(o.id);
     // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
     const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from) } : o;
-    const read = courseCohortAge(withListedAt(back, old, restingById.get(o.id), input));
+    const read = withFixedEnd(courseCohortAge(withListedAt(back, old, restingById.get(o.id), input)));
     if (old === undefined) return read;
     const fresh = input.freshBatches?.has(report.origins[o.id] ?? "");
     return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() }, fresh);

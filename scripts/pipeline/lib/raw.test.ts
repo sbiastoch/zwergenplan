@@ -6,10 +6,12 @@ import {
   expansionWindow,
   IdAcceptance,
   idAcceptanceIssues,
+  inheritFrom,
   ProviderRaw,
   providerRawIssues,
   providerStatus,
   type RawContext,
+  type RawEvent,
   validateRaw,
 } from "./raw.ts";
 
@@ -183,6 +185,42 @@ describe("validateRaw", () => {
     expect(errors(validateRaw(batch([{ ...treff, providerId: "agg" }]), withAggregator))).toEqual([
       "events.0 („Offener Krabbeltreff“): agg ist kein Anbieter (aggregator)",
     ]);
+  });
+});
+
+describe("inheritFrom: eine Fassung entfällt (Plan 0072, E4)", () => {
+  const rule = (over: Partial<Extract<RawEvent["schedule"], { kind: "weekly" }>> = {}): RawEvent["schedule"] => ({
+    kind: "weekly",
+    weekdays: ["MO"],
+    start: "10:00",
+    from: "2026-10-12",
+    ...over,
+  });
+  const dates: RawEvent["schedule"] = { kind: "dates", dates: [{ start: "2026-10-12T10:00" }] };
+
+  it("Was nur sie über Ferien und Ausfälle sagt, gilt auch für die bleibende; deren eigene Angabe gilt vor", () => {
+    const kept = (own: RawEvent["schedule"], dropped: RawEvent["schedule"]) =>
+      inheritFrom({ schedule: own }, { schedule: dropped }).schedule;
+    expect(kept(rule(), rule({ skipHolidays: true, except: ["2026-11-16"] }))).toEqual(
+      rule({ skipHolidays: true, except: ["2026-11-16"] }),
+    );
+    expect(kept(rule({ skipHolidays: false, except: ["2026-11-23"] }), rule({ skipHolidays: true }))).toEqual(
+      rule({ skipHolidays: false, except: ["2026-11-23"] }),
+    );
+    expect(kept(rule({ except: ["2026-11-23"] }), rule({ except: ["2026-11-16", "2026-11-23"] }))).toEqual(
+      rule({ except: ["2026-11-16", "2026-11-23"] }),
+    );
+    // „Findet auch in den Ferien statt“ folgt oft nur aus ihrer Anzahl; ihre Termine bestätigt der Build einzeln
+    expect(kept(rule(), rule({ skipHolidays: false, count: 7 }))).toEqual(rule());
+    // Einzeltermine sagen selbst, wann es stattfindet
+    expect(kept(dates, rule({ skipHolidays: true }))).toEqual(dates);
+    expect(kept(rule(), dates)).toEqual(rule());
+  });
+
+  it("nimmt ihre Termine mit, auch die, die sie selbst geerbt hat", () => {
+    const [a, b, c] = [rule(), dates, rule({ start: "11:00" })];
+    const second = inheritFrom({ schedule: b }, { schedule: c });
+    expect(inheritFrom({ schedule: a }, second)).toEqual({ schedule: a, others: [b, c] });
   });
 });
 

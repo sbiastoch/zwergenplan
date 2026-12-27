@@ -6,10 +6,10 @@
  * hängen alle Termine am Beginn; steht er nirgends („freitags 9:15, 5 Einheiten“), sind sie erfunden (Plan 0071, E8).
  */
 import { addDays, daysBetween, isIsoDate, isoWeekday } from "../../../src/domain/time.ts";
-import { expansionWindow, isOpenCourse, type RawEvent } from "./raw.ts";
-import { type ExpandWindow, expandSchedule, type Schedule, WEEKDAYS } from "./schedule.ts";
+import { expansionWindow, isOpenCourse, type RawEvent, withPauseOf } from "./raw.ts";
+import { type ExpandWindow, expandSchedule, type Rule, type Schedule, WEEKDAYS } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
-import { inStatedSpan, statedDays } from "./text-dates.ts";
+import { inStatedSpan, namesDate, nearestDate, statedDays } from "./text-dates.ts";
 
 /** Was die Regel von einem Event liest; das Übrige prüft danach `validateRaw` */
 type Timed = Pick<RawEvent, "format" | "schedule" | "title" | "venueId">;
@@ -52,6 +52,28 @@ function known(e: Timed, page: ReadPage, by: "Ende" | "Beginn"): RawEvent | unde
   return same.length === 1 ? same[0] : undefined;
 }
 
+/** Nennt der Text diesen Beginn, den ersten Termin oder einen Zeitraum um ihn? */
+function namesBegin(text: string, from: string, first: string | undefined): boolean {
+  const stated = statedDays(text);
+  return namesDate(stated, from) || (first !== undefined && (namesDate(stated, first) || inStatedSpan(text, first)));
+}
+
+/**
+ * Die Regel, die die letzte Lesung zu diesem Kurs kannte, wenn sie noch als Beleg zählt: Mancher Kurs verliert auf der
+ * Seite seinen Zeitraum, sobald er läuft, und dann gelten die bekannten Termine weiter (ADR 0048, Punkt 3). Nennt sein
+ * eigener Text (`own`, ohne Pausen) den Beginn noch, entscheidet allein der.
+ */
+export function knownRule(
+  { format }: Pick<RawEvent, "format">,
+  before: Schedule | undefined,
+  own: string,
+  window: ExpandWindow,
+): Rule | undefined {
+  if (format !== "kurs" || before === undefined || before.kind === "dates") return undefined;
+  if (before.until === undefined && before.count === undefined) return undefined;
+  return namesBegin(own, before.from, expandSchedule(before, window)[0]?.start.slice(0, 10)) ? undefined : before;
+}
+
 /** Ist es ein Tag mit einem dieser Wochentage? */
 const fallsOn = (weekdays: ReadonlyArray<(typeof WEEKDAYS)[number]>) => (day: string) =>
   isIsoDate(day) && weekdays.some((w) => WEEKDAYS.indexOf(w) + 1 === isoWeekday(day));
@@ -65,6 +87,12 @@ function statedBefore({ schedule: s }: Timed, own: string, today: string): strin
     .flatMap((d) => (d.length === 10 ? d : ([`${year}-${d}`, `${year - 1}-${d}`].find((x) => x < today) ?? [])))
     .filter((d) => d < today && fallsOn(weekdays)(d))
     .sort()[0];
+}
+
+/** Bekannte Termine mit dem, was die Seite heute über Ferien und Ausfälle sagt; ihre Angabe von heute gilt vor */
+function withTodaysPause(before: Schedule, { skipHolidays, ...rule }: Rule): Schedule {
+  if (before.kind === "dates") return before;
+  return withPauseOf(skipHolidays === undefined ? before : { ...before, skipHolidays }, rule);
 }
 
 /**
@@ -81,19 +109,21 @@ export function evidencedPart(
 ): { fields: Partial<Pick<RawEvent, "format" | "schedule" | "openEnd">>; note: string } | undefined {
   const { schedule: s } = e;
   if (e.format !== "kurs" || s.kind === "dates" || s.until !== undefined) return undefined;
-  const [first] = expandSchedule(s, { to: page.horizon.to, freeDays: page.freeDays });
-  const day = first?.start.slice(0, 10) ?? "";
-  const stated = statedDays(page.text);
-  const isStated = (d: string) => stated.has(d) || stated.has(d.slice(5));
-  if (s.count !== undefined && (isStated(s.from) || isStated(day) || inStatedSpan(page.text, day))) return undefined;
+  const [next] = expandSchedule(s, { to: page.horizon.to, freeDays: page.freeDays });
+  const first = next && { start: next.start, ...(next.end ? { end: next.end } : {}) };
+  const day = first?.start.slice(0, 10);
+  if (s.count !== undefined && namesBegin(page.text, s.from, day)) return undefined;
   const ended = known(e, page, "Ende");
   if (ended)
-    return { fields: { schedule: ended.schedule }, note: "sein Ende kennt die letzte Lesung, ihre Termine bleiben" };
+    return {
+      fields: { schedule: withTodaysPause(ended.schedule, s) },
+      note: "sein Ende kennt die letzte Lesung, ihre Termine bleiben",
+    };
   if (s.count !== undefined) {
     const { count: _, ...rule } = s;
     return { fields: { format: "regelmaessig", schedule: rule }, note: UNSTATED };
   }
-  if (first && isStated(day))
+  if (first && namesDate(statedDays(page.text), day))
     return {
       fields: { schedule: { kind: "dates", dates: [first] }, openEnd: true },
       note: `belegt ist nur der Beginn am ${day}`,
@@ -127,16 +157,12 @@ export function withStatedWeek(s: Schedule, own: string, before?: Schedule): Sch
   if (s.kind !== "weekly" || (s.interval ?? 1) === 1) return s;
   const { from, interval = 1, weekdays } = s;
   const distance = (day: string) => Math.abs(daysBetween(from, day));
-  const nearest = (days: readonly string[]) => [...days].sort((a, b) => distance(a) - distance(b))[0];
-  const year = Number(from.slice(0, 4));
-  const stated = [...statedDays(own)]
-    .flatMap((d) => (d.length === 10 ? d : (nearest([year - 1, year, year + 1].map((y) => `${y}-${d}`)) ?? [])))
-    .filter(fallsOn(weekdays));
+  const stated = [...statedDays(own)].flatMap((d) => nearestDate(d, from) ?? []).filter(fallsOn(weekdays));
   const goesOn =
     before?.kind === "weekly" && before.interval === interval && before.weekdays.some((w) => weekdays.includes(w));
   const days = stated.length === 0 && goesOn ? [before.from] : stated;
   const monday = addDays(from, 1 - isoWeekday(from));
   if (days.some((d) => Math.floor(daysBetween(monday, d) / 7) % interval === 0)) return s;
-  const day = nearest(days);
+  const [day] = [...days].sort((a, b) => distance(a) - distance(b));
   return day === undefined ? undefined : { ...s, from: day };
 }

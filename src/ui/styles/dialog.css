@@ -481,6 +481,16 @@
   .dates li span {
     font-weight: 500;
   }
+  /* Ferien, zu denen die Website schweigt (Plan 0072, E6): eigene Zeile unter Tag und Uhrzeit */
+  .dates li small {
+    flex-basis: 100%;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .dates li.sel small {
+    color: inherit;
+  }
   .dfoot {
     background: var(--surface);
     border-top: 2.5px solid var(--line);

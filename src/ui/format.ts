@@ -8,6 +8,7 @@ import { type AgeCheck, fittingSessions } from "../domain/age.ts";
 import {
   courseProgress,
   endUnknown,
+  mayDrop,
   rhythm,
   sessionIndex,
   uniformTimes,
@@ -16,7 +17,7 @@ import {
 } from "../domain/agenda.ts";
 import type { CalendarSelection } from "../domain/calendar.ts";
 import type { DateRange, Daytime } from "../domain/date-range.ts";
-import { MONTHS, monthShort, plural, timeRange, WD_SHORT, weekdayName } from "../domain/labels.ts";
+import { courseCount, MONTHS, monthShort, plural, timeRange, WD_SHORT, weekdayName } from "../domain/labels.ts";
 import { type ListGroupHead, METER_BANDS, NEW_DAYS } from "../domain/listing.ts";
 import {
   distanceText,
@@ -41,6 +42,8 @@ export {
   availabilityLabel,
   clock,
   costLabel,
+  maybeOffLabel,
+  maybeOffNote,
   plural,
   registrationLabel,
   timeRange,
@@ -163,9 +166,14 @@ export function daysUntilLabel(day: string, today: string): string {
 }
 
 /** Fußzeile an laufenden Kursen (Plan 0057, E8; Schnellfilter „Endet bald“, Plan 0058): „Endet Di 1.12.“ am Tag des letzten Termins */
-export function endsLabel(sessions: readonly Session[]): string {
-  const last = sessions.at(-1);
-  return last ? `Endet ${shortDate(sessionDay(last))}` : "";
+export function endsLabel(offer: SiteOffer): string {
+  const last = offer.sessions.at(-1);
+  return last ? `Endet ${lastDay(offer, last)}` : "";
+}
+
+/** „Di 1.12.“, bzw. „frühestens Di 1.12.“, wenn der Kurs nach ausgefallenen Ferienterminen später endet (Plan 0072, E3) */
+function lastDay(offer: SiteOffer, last: Session): string {
+  return `${offer.endMayShift ? "frühestens " : ""}${shortDate(sessionDay(last))}`;
 }
 
 /** Hinweis über „Früher eingestellt“, wenn nichts Neues in der Liste steht (Plan 0043, E4) */
@@ -262,23 +270,27 @@ function rhythmLabel(offer: SiteOffer, now: Date): string {
 /** Kurs ohne genanntes Ende: keine Zahl, sonst stünde dort „1 Termin“ (`endUnknown`, Plan 0070, E5) */
 const OPEN_COURSE = "Kurs · mehrere Termine";
 
-/** Fakt der Kachel. Kurse zählen am gezeigten Termin: am Start „8 Termine“, sonst und in der Merkliste „Termin 3 von 8“ */
+/**
+ * Fakt der Kachel. Kurse zählen am gezeigten Termin: am Start „8 Termine“, sonst und in der Merkliste „Termin 3 von 8“.
+ * Kann einer ausfallen (`mayDrop`), steht überall nur die Gesamtzahl.
+ */
 export function formatFact(offer: SiteOffer, session: Session, now: Date, numbered = false): string {
   if (offer.format === "einmalig") return "Einmalig";
   if (offer.format === "regelmaessig") return rhythmLabel(offer, now);
   if (endUnknown(offer)) return OPEN_COURSE;
   const index = sessionIndex(offer, session);
-  if (numbered || index > 0) return `Kurs · Termin ${index + 1} von ${offer.sessions.length}`;
-  return `Kurs · ${plural(offer.sessions.length, "Termin", "Termine")}`;
+  if ((numbered || index > 0) && !mayDrop(offer)) return `Kurs · Termin ${index + 1} von ${offer.sessions.length}`;
+  return `Kurs · ${courseCount(offer)}`;
 }
 
 /** Hauptzeile eines Kurses im Detail: was ab jetzt vom ganzen Kurs bleibt; nie „noch 0 von 8“ (H8). */
 function courseLine(offer: SiteOffer, now: Date): string {
   if (endUnknown(offer)) return OPEN_COURSE;
   const { total, remaining } = courseProgress(offer, now);
-  const all = `Kurs mit ${plural(total, "Termin", "Terminen")}`;
-  if (remaining === 0) return `${all} – vorbei`;
-  return remaining < total ? `Kurs · noch ${remaining} von ${plural(total, "Termin", "Terminen")}` : all;
+  const all = `Kurs mit ${courseCount(offer, "Terminen")}`;
+  if (remaining === 0) return `${all} – ${offer.endMayShift ? "vielleicht " : ""}vorbei`;
+  if (remaining === total || mayDrop(offer)) return all;
+  return `Kurs · noch ${remaining} von ${plural(total, "Termin", "Terminen")}`;
 }
 
 /**
@@ -293,7 +305,7 @@ export function whenLabels(offer: SiteOffer, now: Date, birthDate?: string): { m
   if (offer.format === "einmalig") return { main: longDate(sessionDay(first)), sub: `${timeRange(first)} Uhr` };
   if (offer.format === "kurs") {
     const start = shortDate(sessionDay(first));
-    const range = endUnknown(offer) ? `ab ${start}` : `${start} bis ${shortDate(sessionDay(last))}`;
+    const range = endUnknown(offer) ? `ab ${start}` : `${start} bis ${lastDay(offer, last)}`;
     return {
       main: courseLine(offer, now),
       sub: uniformTimes(offer.sessions) ? `${range}, jeweils ${timeRange(first)}` : range,
@@ -310,8 +322,8 @@ export function whenLabels(offer: SiteOffer, now: Date, birthDate?: string): { m
     fitting > 0 && fitting < upcoming.length
       ? `${plural(fitting, "passender", "passende")} von ${upcoming.length} Terminen`
       : plural(upcoming.length, "kommender Termin", "kommende Termine");
-  const sub = offer.registration === "ohne-anmeldung" ? "Einzeln besuchbar" : count;
-  return { main, sub };
+  if (offer.registration === "ohne-anmeldung") return { main, sub: "Einzeln besuchbar" };
+  return { main, sub: mayDrop({ sessions: upcoming }) ? `bis zu ${count}` : count };
 }
 
 /** Zusatz zur Anmeldung: das Fenster als Berliner Tage relativ zu „jetzt“ (B4), sonst ein Hinweis. */

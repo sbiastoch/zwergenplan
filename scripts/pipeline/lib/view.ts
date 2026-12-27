@@ -5,6 +5,7 @@
 import { isSection, NEARBY } from "./passages.ts";
 import { keyOf, ownersOf, type Reading } from "./reading.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
+import { namesBreak } from "./text-breaks.ts";
 import { isDayHeading } from "./text-dates.ts";
 
 export interface Row {
@@ -29,7 +30,9 @@ export function viewOf(reading: Reading, context = NEARBY): Row[] {
   const open = new Set<number>();
   for (let n = 1; n <= lines.length; n++) {
     const text = textOf(n);
-    if (isSection(text) || isDayHeading(text) || !(owners.has(n) || since.reasons.has(n))) open.add(n);
+    // Ein Satz zu Ferien oder einer Pause gilt oft für alles, also auch für ein neues Angebot weit weg
+    const isGeneral = isSection(text) || isDayHeading(text) || namesBreak(text);
+    if (isGeneral || !(owners.has(n) || since.reasons.has(n))) open.add(n);
     if (!isHot(n)) continue;
     for (let k = n - context; k <= n + context; k++) open.add(k);
     // Ein Termin sagt nur mit dem Kopf seiner Reihe etwas aus, und der kann weiter weg stehen

@@ -1,6 +1,6 @@
 # ADR 0048 – Kurse zeigen nur belegte Termine
 
-Status: **angenommen** (2026-12-26, mit Plan 0070), Nutzerentscheide 7 und 8 zu Plan 0065 vom 2026-12-26. Geändert durch ADR 0049 (2026-12-27, Plan 0071): Der Lauf holt die Detailseiten jede Nacht und fragt nur nach dem Kurs, dessen Seite sich geändert hat; fehlt eine, bleibt ihr Kurs, wie er war. Freie Plätze gelten jetzt auch nach der Detailseite (Punkte 1 und 2, dazu die verworfene Alternative „Alle Detailseiten jede Nacht holen“). Die Regel gilt auch für Kurse, zu denen statt des Endes nur eine Anzahl dasteht, und nennen die eigenen Zeilen eines laufenden Kurses einen vergangenen Tag mit dem passenden Wochentag, ist das sein Beginn (Punkt 3). Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` oder einem Einbruch wird nichts neu gelesen (Punkt 2 und die Ergänzung zu ADR 0041). Von den Konsequenzen gelten deshalb zwei nicht mehr: „Ändert sich nur eine Detailseite“ und „Fällt eine Detailseite aus und kommt sie wieder“.
+Status: **angenommen** (2026-12-26, mit Plan 0070), Nutzerentscheide 7 und 8 zu Plan 0065 vom 2026-12-26. Ergänzt durch Plan 0072 (Nachtrag: Kurse mit Anzahl, aber ohne Ende). Geändert durch ADR 0049 (2026-12-27, Plan 0071): Der Lauf holt die Detailseiten jede Nacht und fragt nur nach dem Kurs, dessen Seite sich geändert hat; fehlt eine, bleibt ihr Kurs, wie er war. Freie Plätze gelten jetzt auch nach der Detailseite (Punkte 1 und 2, dazu die verworfene Alternative „Alle Detailseiten jede Nacht holen“). Die Regel gilt auch für Kurse, zu denen statt des Endes nur eine Anzahl dasteht, und nennen die eigenen Zeilen eines laufenden Kurses einen vergangenen Tag mit dem passenden Wochentag, ist das sein Beginn (Punkt 3). Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` oder einem Einbruch wird nichts neu gelesen (Punkt 2 und die Ergänzung zu ADR 0041). Von den Konsequenzen gelten deshalb zwei nicht mehr: „Ändert sich nur eine Detailseite“ und „Fällt eine Detailseite aus und kommt sie wieder“.
 
 - **Ändert** ADR 0026, Punkt 2, und ADR 0033: Der Nachtlauf verfolgt Links jetzt in einem Fall (Punkt 1).
 - **Ergänzt** ADR 0025: Eine Programmseite im Katalog kann mit `detail` nennen, wo ihre Kurse einzeln stehen.
@@ -30,7 +30,7 @@ Bei 15 von 355 Angeboten nannte die gelesene Seite kein Kursende. Der Build schr
 
 ## Alternativen
 
-- **Weiter fortschreiben und nur kennzeichnen** („voraussichtlich“). Verworfen: Eltern planen mit den Terminen, und der Kalender kennt kein „voraussichtlich“. Bei Evi Reich stand der falsche Wochentag.
+- **Weiter fortschreiben und nur kennzeichnen** („voraussichtlich“). Verworfen: Eltern planen mit den Terminen, und der Kalender kennt kein „voraussichtlich“. Bei Evi Reich stand der falsche Wochentag. (Nennt die Quelle die Anzahl, gilt der Nachtrag unten.)
 - **Detailseiten einzeln in den Katalog.** Verworfen: Kurse wechseln jedes Halbjahr, und der Katalog wäre nach wenigen Monaten falsch.
 - **Allen Links folgen.** Verworfen: Das holt Impressum, Blog und fremde Kurse, und das Modell liest mehr Falsches.
 - **Alle Detailseiten jede Nacht holen,** um Änderungen sofort zu sehen. Verworfen: Der Aufwand wächst mit jedem Anbieter. Ändert sich ein Termin, ändert sich meist auch die Liste.
@@ -48,3 +48,12 @@ Bei 15 von 355 Angeboten nannte die gelesene Seite kein Kursende. Der Build schr
 - **Die Regel ist keine neue Fassung.** Sie greift bei allen Anbietern, sobald eine Seite neu gelesen wird, und dann ohne ID-Gate. In 15 Nächten kostete das keine zusätzliche ID eines Anbieters, dessen Seiten bleiben. Wer sie ändert, misst das wieder oder erhöht `INPUT_EPOCH`.
 - **Verlängert ein Anbieter einen Kurs und nennt kein Ende mehr,** gilt das alte Ende weiter, bis er wieder eins nennt.
 - **Zurücknehmen nur durch Abschalten, nie durch einen Revert.** Kennt das Schema `detail`, `openEnd` oder `detailsFailing` nicht mehr, sind Katalog oder Rohdaten ungültig, und der Nachtlauf bricht ab.
+
+## Nachtrag (2026-12-27, Plan 0072): Beginn und Anzahl, aber kein Ende
+
+Nennt die Quelle zu einem Kurs nur Beginn und Anzahl („15 Termine ab 6.10., dienstags“) und schweigt sie zu den Ferien, zählt der Kurs in den Ferien weiter. Vorher ließ eine angenommene Pause ihn später enden. Beides ist gerechnet, und beides kann falsch sein.
+
+- **Die App sagt es dazu:** Jeder Termin in den Ferien trägt den Hinweis, vorher nachzufragen (`Session.maybeOff`), und das Ende heißt „frühestens Di 12.1.“ (`Offer.endMayShift`). `endKnown` bleibt `true`, denn die Anzahl ist genannt.
+- **Warum nicht wie oben verworfen?** Verworfen ist dort, einen Kurs ohne Ende und Anzahl weiterzuschreiben und zu kennzeichnen: Da hatte niemand auch nur einen dieser Termine angekündigt. Hier nennt der Anbieter Wochentag und Anzahl selbst. Offen ist nur, ob die Reihe über die Ferien läuft oder pausiert.
+- **Punkt 5 gilt auch hier:** Ein vergangener Termin mit Hinweis bleibt nur, wenn die neue Lesung erst nach ihm beginnt. Sagt die Seite im Januar „über Weihnachten war Pause“, verschwindet er wieder, sonst hätte der Kurs am Ende einen Termin zu viel.
+- **Hingenommen:** Pausiert der Kurs doch, verschwindet er bis zu drei Wochen vor seinem letzten Termin aus der App. Sehen kann man ihn da nur noch auf der Merkliste.

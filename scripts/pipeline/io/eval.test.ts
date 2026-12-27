@@ -185,6 +185,8 @@ describe("evals/cases", () => {
         const day = berlinIsoDate(s);
         expect(day >= c.expected.window.from && day <= c.expected.window.to, `${o.title} ${s}`).toBe(true);
       }
+      // Ein Hinweis an einem Termin, den der Fall nicht nennt, wäre für kein Modell zu treffen
+      for (const s of o.maybeOff ?? []) expect(o.starts, `${o.title}: Hinweis`).toContain(s);
     }
   });
 

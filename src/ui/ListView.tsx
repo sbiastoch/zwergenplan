@@ -82,9 +82,7 @@ export function ListView({
                   calendarDay={openOnDay ? berlinIsoDate(item.session.start) : undefined}
                   soon={soon ? daysUntilLabel(berlinIsoDate(item.session.start), today) : undefined}
                   followUp={
-                    followUp
-                      ? { ends: endsLabel(item.offer.sessions), onSearch: () => followUp(item.offer) }
-                      : undefined
+                    followUp ? { ends: endsLabel(item.offer), onSearch: () => followUp(item.offer) } : undefined
                   }
                 />
               );

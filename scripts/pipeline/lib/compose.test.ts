@@ -39,7 +39,7 @@ const placed = (r: ReturnType<typeof compose>) => r.offers.map((o) => [o.event.t
 
 const pekip = rawEvent("PEKiP", { price: "96 €", age: { minMonths: 1, maxMonths: 4 } });
 const treff = rawEvent("Krabbeltreff", {
-  schedule: { kind: "weekly", weekdays: ["TH"], start: "15:00", end: "16:00", from: "2026-10-08", skipHolidays: true },
+  schedule: { kind: "weekly", weekdays: ["TH"], start: "15:00", end: "16:00", from: "2026-10-08" },
 });
 const BEFORE = [
   ...HEAD,
@@ -76,6 +76,75 @@ describe("compose: bekannte Angebote", () => {
     expect(offers[0]?.event).toEqual({ ...rest, schedule });
   });
 
+  describe("fragt der Lauf nur, weil ein neuer Satz auch dafür gelten könnte (Plan 0072, E2)", () => {
+    const PAUSE = "In den Ferien finden unsere Kurse nicht statt.";
+    const reading = followUp(BEFORE, [...BEFORE, "Unser Haus", PAUSE], KNOWN, { concerned: new Set([0, 1]) });
+    const stays = [
+      ["PEKiP", "3,4"],
+      ["Krabbeltreff", "6,7"],
+    ];
+
+    it("bleibt es, wie es ist, wenn das Modell es für weg hält oder ein anderes meint", () => {
+      const r = run(reading, answer({ known: { 0: GONE, 1: same("6-7") } }));
+      expect(placed(r)).toEqual(stays);
+      expect(r.offers[0]).toMatchObject({ event: pekip, answer: undefined });
+      expect(r.missing).toEqual([]);
+      expect(r.notes).toEqual(["K1 („PEKiP“): Antwort ohne neue Zeile, bleibt wie bisher"]);
+      expect(placed(run(reading, answer({ known: { 1: same("6-7,10") } })))).toEqual([
+        stays[0],
+        ["Krabbeltreff", "6,7,10"],
+      ]);
+    });
+
+    it("was die Antwort dazu sagt, gilt", () => {
+      const schedule = { ...pekip.schedule, skipHolidays: true } as RawEvent["schedule"];
+      const r = run(reading, answer({ known: { 0: changed("3-4,10", { schedule }), 1: same("6-7") } }));
+      expect(r.offers.map((o) => o.event.schedule)).toEqual([schedule, treff.schedule]);
+    });
+
+    it("sagt eine neue Zeile etwas ab, fällt es weg", () => {
+      const r = run(reading, answer({ known: { 0: GONE, 1: same("6-7") }, reasons: { 10: "abgesagt" } }));
+      expect(placed(r)).toEqual([stays[1]]);
+    });
+
+    it("ohne neue Zeile ändert die Antwort nichts, sonst fiele weg, was unverändert dasteht", () => {
+      for (const change of [{ age: { minMonths: 36, maxMonths: 72 } }, { price: "99 €" }, { venueId: "anderswo" }]) {
+        const r = run(reading, answer({ known: { 0: changed("3-4", change), 1: same("6-7") } }));
+        expect(placed(r)).toEqual(stays);
+        expect(r.offers[0]).toMatchObject({ event: pekip, answer: undefined });
+        expect(r.notes).toEqual(["K1 („PEKiP“): Antwort ohne neue Zeile, bleibt wie bisher"]);
+      }
+    });
+
+    it("nennt „gleich“ weniger Zeilen als seine Fundstelle, verliert es deren Aussage nicht", () => {
+      const event = { ...treff, schedule: { ...treff.schedule, skipHolidays: true } as RawEvent["schedule"] };
+      const page = [...HEAD, "Krabbeltreff", "donnerstags 15 Uhr", "Bis bald!", "nicht in den Ferien", "Unser Haus"];
+      const known = [
+        {
+          event,
+          at: [
+            [3, 4],
+            [6, 6],
+          ],
+        },
+      ] as const;
+      const now = [...page, "Weihnachtspause vom 21.12. bis 8.1."];
+      const { offers } = run(
+        followUp(page, now, known, { concerned: new Set([0]) }),
+        answer({ known: { 0: same("3-4") } }),
+      );
+      expect(offers).toMatchObject([{ event, lines: [3, 4, 6], answer: undefined }]);
+    });
+
+    it("wendet sie den Satz an, nennt aber seine Zeile nicht, soll das Modell sie nachtragen", () => {
+      const schedule = { ...pekip.schedule, skipHolidays: true } as RawEvent["schedule"];
+      const free = { ...ctx, freeDays: { "2026-11-04": "Herbstferien" } };
+      const { offers } = compose([answer({ known: { 0: changed("3-4", { schedule }) } })], reading, free);
+      expect(offers[0]).toMatchObject({ event: pekip, lines: [3, 4], pause: "unbelegt" });
+      expect(offers[1]).toMatchObject({ event: treff, answer: undefined });
+    });
+  });
+
   it("neue Termine heben „nur der Beginn ist belegt“ auf", () => {
     const open = { ...pekip, format: "kurs" as const, openEnd: true as const };
     const dates = { kind: "dates" as const, dates: [{ start: "2026-10-14T10:00" }, { start: "2026-10-21T10:00" }] };
@@ -99,15 +168,20 @@ describe("compose: bekannte Angebote", () => {
       const details = detail && `## Seite 2: ${url} (html)\n${detail}`;
       return compose([said], reading, { ...ctx, freeDays, details }).offers[0]?.event.schedule;
     };
-    const fitted = { ...guess, until: "2026-11-11", skipHolidays: true };
-    expect(read("mittwochs 10 Uhr", "", { ...guess, until: "2026-11-11" })).toEqual(fitted);
+    const fitted = { ...guess, until: "2026-11-11", except: ["2026-11-04"] };
+    expect(read("14.10.–11.11., vier Termine", "", { ...guess, until: "2026-11-11" })).toEqual(fitted);
     expect(read("14.10.–11.11., 4 Einheiten")).toEqual(fitted);
     expect(read("ab 14.10., 4 Einheiten", "Kursdauer 14.10. – 11.11.2026")).toEqual(fitted);
     // Die Detailseite geht vor (ADR 0048)
     expect(read("14.10.–04.11., 4 Einheiten", "14.10. – 11.11.2026")).toEqual(fitted);
     expect(read("14.10.–11.11., 4 Einheiten", "Anmeldung bis 07.10.")).toEqual(fitted);
-    // Ohne genanntes Ende und ohne ein Wort zu den Ferien findet der Kurs auch dann statt
-    expect(read("ab 14.10., 4 Einheiten")).toEqual(guess);
+    // Ohne genanntes Ende und ohne ein Wort zu den Ferien bleibt es offen
+    expect(read("ab 14.10., 4 Einheiten")).toEqual({ ...rule, count: 4 });
+    // Rundet das Modell das genannte Ende auf einen Kurstag, gilt trotzdem das genannte
+    expect(read("14.10.–13.11., 4 Einheiten", "", { ...guess, until: "2026-11-11" })).toEqual({
+      ...fitted,
+      until: "2026-11-13",
+    });
     // Zählt der Anbieter den Tag zwischen den Jahren selbst mit, findet er statt
     const late = { ...guess, from: "2026-12-09" };
     expect(read("09.12.–30.12., 4 Einheiten", "", late)).toEqual({ ...late, until: "2026-12-30" });
@@ -156,36 +230,221 @@ describe("compose: bekannte Angebote", () => {
     const kurs = newOffer("PEKiP", "3-4", { format: "kurs", schedule: { ...rule, count: 4, skipHolidays: false } });
     const holidays = { ...ctx, freeDays: { "2026-11-04": "Herbstferien" } };
     const first = compose([answer({ events: [kurs] })], firstReading(page), holidays).offers;
-    expect(first[0]?.event.schedule).toEqual({ ...rule, until: "2026-11-11", count: 4, skipHolidays: true });
+    const fitted = { ...rule, until: "2026-11-11", count: 4, skipHolidays: false, except: ["2026-11-04"] };
+    expect(first[0]?.event.schedule).toEqual(fitted);
     const again = { ...firstReading(page), events: first.map((o) => o.event), asked: new Set([0]) };
     const told = answer({ known: { 0: changed("3-4", { price: "98 €" }) } });
     expect(compose([told], again, holidays).offers[0]?.event).toEqual({ ...first[0]?.event, price: "98 €" });
   });
 
-  it("ob ein Treff in den Ferien pausiert, steht auf der Seite oder folgt einer festen Regel", () => {
-    const { schedule } = treff;
-    const guess = schedule.kind === "dates" ? schedule : { ...schedule, skipHolidays: false };
-    const read = (page: readonly string[]) => {
-      const reading = { ...firstReading(page), events: [treff], asked: new Set([0]) };
-      return run(reading, answer({ known: { 0: changed("6-7", { schedule: guess }) } })).offers[0]?.event.schedule;
+  describe("was in den Ferien gilt, sagen die eigenen Zeilen des Angebots", () => {
+    const url = "https://beispiel.de/treff";
+    const { schedule: silent } = treff;
+    const freeDays = { "2026-11-05": "Herbstferien", "2026-12-31": "Weihnachtsferien" };
+    const SENTENCE = [...BEFORE, "In den Schulferien ist kein Treff."];
+    const said = (extra: object) => ({ ...silent, ...extra }) as RawEvent["schedule"];
+    /** Liest das bekannte Angebot neu; `lines` nennt die Antwort */
+    const read = (page: readonly string[], lines: string, extra: object, details = "") => {
+      const reading = { ...firstReading(page), events: [{ ...treff, url }], asked: new Set([0]) };
+      const told = answer({ known: { 0: changed(lines, { schedule: said(extra) }) } });
+      const [offer] = compose([told], reading, { ...ctx, freeDays, details }).offers;
+      return { schedule: offer?.event.schedule, pause: offer?.pause };
     };
-    expect(read(BEFORE)).toMatchObject({ skipHolidays: true });
-    expect(read([...BEFORE, "Wir haben auch in den Ferien offen."])).toMatchObject({ skipHolidays: false });
+
+    it("steht es dort oder auf der Detailseite, gilt die Antwort", () => {
+      for (const extra of [{ skipHolidays: true }, { skipHolidays: false }]) {
+        expect(read(SENTENCE, "6-7, 9", extra)).toEqual({ schedule: said(extra) });
+        const detail = `## Seite 2: ${url} (html)\nAUCH IN DEN FERIEN!`;
+        expect(read(BEFORE, "6-7", extra, detail)).toEqual({ schedule: said(extra) });
+      }
+    });
+
+    it("steht es woanders oder nirgends, bleibt es offen, auch für einen einzelnen Ausfall", () => {
+      for (const page of [SENTENCE, BEFORE])
+        for (const extra of [{ skipHolidays: true }, { skipHolidays: false }, { except: ["2026-12-31"] }])
+          expect(read(page, "6-7", extra)).toEqual({ schedule: silent, pause: "unbelegt" });
+      expect(read(BEFORE, "6-7", {})).toEqual({ schedule: silent });
+    });
+
+    it("nennen sie Ferien, und die Antwort sagt nichts dazu, fehlt etwas", () => {
+      expect(read(SENTENCE, "6-7, 9", {})).toEqual({ schedule: silent, pause: "offen" });
+      // Einzelne Ausfälle sagen nicht, dass alle Ferien ausfallen
+      const except = { except: ["2026-12-31"] };
+      expect(read(SENTENCE, "6-7, 9", except)).toEqual({ schedule: said(except), pause: "offen" });
+    });
+
+    it("nennen sie nur bestimmte Ferien, fallen die Termine darin aus, zu den übrigen ist nichts gesagt", () => {
+      const page = [...BEFORE, "In den Weihnachtsferien pausiert der Treff."];
+      const off = { schedule: said({ except: ["2026-12-31"] }) };
+      expect(read(page, "6-7, 9", { skipHolidays: true })).toEqual(off);
+      expect(read(page, "6-7, 9", { except: ["2026-12-31"] })).toEqual(off);
+      expect(read(page, "6-7, 9", {})).toEqual({ schedule: silent, pause: "offen" });
+    });
+
+    it("eine Pause belegt keinen Kursbeginn: Das Modell setzt sonst ihren ersten Tag ein", () => {
+      const read = (line: string, from = "2026-12-31", extra = {}) => {
+        const kurs = newOffer("Babymassage", "9-10", { format: "kurs", schedule: said({ from, ...extra }) });
+        const page = [...BEFORE, "Babymassage donnerstags 15 Uhr", line];
+        return compose([answer({ events: [kurs] })], firstReading(page), { ...ctx, freeDays }).offers[0]?.event;
+      };
+      expect(read("Weihnachtspause 31.12.–6.1.")?.format).toBe("regelmaessig");
+      expect(read("Beginn 31.12.")).toMatchObject({ format: "kurs", openEnd: true });
+      // Wann es danach losgeht, schon
+      const after = read("Nach der Weihnachtspause geht es am 14.01.2027 los, 8 Termine", "2027-01-14", { count: 8 });
+      expect(after).toMatchObject({ format: "kurs", schedule: { from: "2027-01-14", count: 8 } });
+    });
+
+    it("„auch in den Herbstferien“ ist beantwortet, wenn die Antwort es sagt", () => {
+      const page = [...BEFORE, "Auch in den Herbstferien geöffnet"];
+      expect(read(page, "6-7, 9", { skipHolidays: false })).toEqual({ schedule: silent });
+      expect(read(page, "6-7, 9", {})).toEqual({ schedule: silent, pause: "offen" });
+    });
+
+    it("hat das Angebot keinen Termin in den Ferien, ist das alles egal", () => {
+      const until = { until: "2026-10-29" };
+      expect(read(BEFORE, "6-7", { ...until, skipHolidays: true })).toEqual({ schedule: said(until) });
+      expect(read(SENTENCE, "6-7, 9", until)).toEqual({ schedule: said(until) });
+    });
+
+    it("eine Annahme aus der letzten Lesung verschwindet, auch wenn sonst alles gleich ist", () => {
+      const assumed = { ...treff, schedule: said({ skipHolidays: true }) };
+      const reading = { ...firstReading(BEFORE), events: [assumed], asked: new Set([0]) };
+      const told = answer({ known: { 0: same("6-7") } });
+      expect(compose([told], reading, { ...ctx, freeDays }).offers[0]?.event.schedule).toEqual(silent);
+    });
+
+    it("ebenso bei einem Kurs, dessen Ende nur die letzte Lesung kennt", () => {
+      const rule = { kind: "weekly" as const, weekdays: ["WE" as const], start: "10:00", from: "2026-09-16" };
+      const kurs = {
+        ...pekip,
+        format: "kurs" as const,
+        schedule: { ...rule, until: "2026-12-16", skipHolidays: true },
+      };
+      const reading = { ...firstReading(BEFORE), events: [kurs], asked: new Set([0]) };
+      const told = answer({ known: { 0: changed("3-4", { schedule: { ...rule, from: "2026-10-07" } }) } });
+      const { offers, notes } = compose([told], reading, { ...ctx, freeDays: { "2026-11-04": "Herbstferien" } });
+      expect(notes[0]).toContain("sein Ende kennt die letzte Lesung");
+      expect(offers[0]?.event.schedule).toEqual({ ...rule, until: "2026-12-16" });
+    });
+
+    it("steht es unverändert da, bleibt es, wie es gelesen wurde", () => {
+      const event = { ...treff, schedule: said({ skipHolidays: true }) };
+      const now = [...BEFORE, "Neu: Babymassage"];
+      const reading = followUp(BEFORE, now, [{ event, at: [[6, 7]] }]);
+      expect(compose([answer({})], reading, { ...ctx, freeDays }).offers[0]).toMatchObject({ event });
+    });
   });
 
-  it("wird aus einem Kurs ohne belegten Beginn eine Wochengruppe, pausiert auch sie in den Ferien", () => {
-    const schedule = { ...pekip.schedule, from: "2026-10-05", skipHolidays: false } as RawEvent["schedule"];
-    const kurs = newOffer("PEKiP", "3-4", { format: "kurs", schedule });
-    const read = (page: readonly string[], hint = {}) =>
-      run(firstReading(page), answer({ events: [{ ...kurs, ...hint }] })).offers[0]?.event;
-    expect(read(BEFORE)).toMatchObject({ format: "regelmaessig", schedule: { skipHolidays: true } });
-    expect(read([...BEFORE, "Auch in den Ferien!"])).toMatchObject({ schedule: { skipHolidays: false } });
-    // steht der Beginn da, bleibt es ein Kurs, und der läuft durch
-    const stated = { schedule: { ...schedule, from: "2026-10-14", until: "2026-12-16" } };
-    expect(read([...BEFORE, "14.10. bis 16.12.2026"], stated)).toMatchObject({
+  describe("läuft ein Kurs, streicht manche Seite seinen Zeitraum: Dann gilt, was die letzte Lesung wusste (ADR 0048)", () => {
+    const freeDays = {
+      "2026-11-04": "Herbstferien",
+      "2026-11-18": "Buß- und Bettag",
+      "2026-12-30": "Weihnachtsferien",
+      "2027-01-06": "Heilige Drei Könige",
+    };
+    const OFF = Object.keys(freeDays);
+    const rule = {
+      kind: "weekly" as const,
+      weekdays: ["WE" as const],
+      start: "10:00",
+      end: "11:30",
+      from: "2026-10-07",
+    };
+    /** „07.10.2026 – 27.01.2027, 13 Einheiten“: Was ausfällt, verrät die Anzahl (`fitCount`) */
+    const COURSE = { ...rule, until: "2027-01-27", count: 13, skipHolidays: false, except: OFF };
+    type Rule = Partial<Extract<RawEvent["schedule"], { kind: "weekly" }>>;
+    const next = (line: string, before: Rule, reply = same("3-4"), day = "2026-11-30") => {
+      const event = { ...pekip, format: "kurs" as const, schedule: { ...rule, ...before } };
+      const reading = { ...firstReading([...HEAD, "PEKiP mittwochs 10:00–11:30 Uhr", line]), events: [event] };
+      const horizon = { from: day, to: "2027-11-30" };
+      const r = compose(
+        [answer({ known: { 0: reply } })],
+        { ...reading, asked: new Set([0]) },
+        { ...ctx, freeDays, horizon },
+      );
+      const { format, schedule } = r.offers[0]?.event ?? {};
+      return { format, schedule, pause: r.offers[0]?.pause };
+    };
+    const kept = (schedule: Rule, pause?: "unbelegt") => ({
       format: "kurs",
-      schedule: { skipHolidays: false },
+      schedule: { ...rule, ...schedule },
+      pause,
     });
+
+    it.each(["13 Einheiten, Einstieg möglich", "Einstieg jederzeit möglich", "noch bis 27.1., Restplätze"])(
+      "„%s“: Zeitraum, Anzahl und Ausfälle bleiben, auch in den Ferien",
+      (line) => {
+        for (const day of ["2026-11-30", "2026-12-28"])
+          expect(next(line, COURSE, undefined, day)).toEqual(kept(COURSE));
+        // ebenso aus der Zeit vor Plan 0071, da stand es kürzer da
+        const { except: _, ...counted } = { ...COURSE, skipHolidays: true };
+        expect(next(line, counted)).toEqual(kept(counted));
+        for (const end of [{ until: "2027-01-27" }, { count: 13 }]) {
+          const stated = { ...end, except: ["2026-12-30"] };
+          expect(next(line, stated)).toEqual(kept(stated));
+        }
+      },
+    );
+
+    it("auch wenn die Antwort neue Termine nennt, aber kein Ende, oder nur eine andere Uhrzeit", () => {
+      const line = "13 Einheiten, Einstieg möglich";
+      const said = (over: Rule) => changed("3-4", { schedule: { ...rule, ...over } });
+      expect(next(line, COURSE, said({ from: "2026-12-02", count: 13 }))).toEqual(kept(COURSE));
+      expect(next(line, COURSE, said({ from: "2026-12-02" }))).toEqual(kept(COURSE));
+      expect(next(line, COURSE, said({ ...COURSE, start: "09:45" }))).toEqual(kept({ ...COURSE, start: "09:45" }));
+    });
+
+    it("was die Seite heute zu Ausfällen sagt, kommt dazu", () => {
+      const reply = changed("3-4", { schedule: { ...rule, from: "2026-12-02", except: ["2026-12-09", "2026-12-30"] } });
+      const open = { until: "2027-01-27" };
+      const off = { ...open, except: ["2026-12-09", "2026-12-30"] };
+      expect(next("Am 9.12. und 30.12. entfällt der Kurs", open, reply)).toEqual(kept(off));
+    });
+
+    it("und was sie heute über alle Ferien sagt, gilt vor", () => {
+      const reply = changed("3-4", { schedule: { ...rule, from: "2026-12-02", skipHolidays: false } });
+      const until = "2027-01-27";
+      const said = "Der Kurs findet auch in den Schulferien statt";
+      expect(next(said, { until, skipHolidays: true }, reply)).toEqual(kept({ until, skipHolidays: false }));
+    });
+
+    it("nur dass er in allen Ferien pausiert, braucht heute einen Beleg, wenn es nicht aus der Anzahl folgt", () => {
+      const line = "Einstieg jederzeit möglich";
+      expect(next(line, { until: "2027-01-27", skipHolidays: true })).toEqual(
+        kept({ until: "2027-01-27" }, "unbelegt"),
+      );
+      expect(next(line, { count: 13, skipHolidays: true })).toEqual(kept({ count: 13 }, "unbelegt"));
+      expect(next("nicht in den Schulferien", { until: "2027-01-27", skipHolidays: true })).toEqual(
+        kept({ until: "2027-01-27", skipHolidays: true }),
+      );
+    });
+
+    it("steht sein Beginn noch da, entscheidet der Text: Ein gerechnetes Ende entfällt", () => {
+      expect(next("ab 7.10.2026, 13 Einheiten", { until: "2026-12-30", count: 13 })).toEqual(kept({ count: 13 }));
+      expect(next("7.10.2026 bis 27.1.2027", { until: "2027-01-27", except: ["2026-12-30"] })).toEqual(
+        kept({ until: "2027-01-27" }, "unbelegt"),
+      );
+    });
+
+    it("bei einer Wochengruppe zählt nur, was heute dasteht", () => {
+      const schedule = { ...treff.schedule, until: "2027-01-28" } as RawEvent["schedule"];
+      const event = { ...treff, schedule: { ...schedule, except: ["2026-12-31"] } as RawEvent["schedule"] };
+      const reading = { ...firstReading(BEFORE), events: [event], asked: new Set([0]) };
+      const free = { ...ctx, freeDays: { "2026-12-31": "Weihnachtsferien" } };
+      const r = compose([answer({ known: { 0: same("6-7") } })], reading, free);
+      expect(r.offers[0]?.event.schedule).toEqual(schedule);
+    });
+  });
+
+  it("aus einem Kurs ohne belegten Beginn wird eine Wochengruppe", () => {
+    const schedule = { ...pekip.schedule, from: "2026-10-05" } as RawEvent["schedule"];
+    const kurs = newOffer("PEKiP", "3-4", { format: "kurs", schedule });
+    const read = (page: readonly string[], over = {}) =>
+      run(firstReading(page), answer({ events: [{ ...kurs, ...over }] })).offers[0]?.event;
+    expect(read(BEFORE)).toMatchObject({ format: "regelmaessig", schedule });
+    // steht der Beginn da, bleibt es ein Kurs
+    const stated = { schedule: { ...schedule, from: "2026-10-14", until: "2026-12-16" } };
+    expect(read([...BEFORE, "14.10. bis 16.12.2026"], stated)).toMatchObject({ format: "kurs", ...stated });
   });
 
   it("ein Angebot erst ab 3 Jahren gehört nicht dazu, auch wenn das Modell es aufnimmt oder schon kennt", () => {
@@ -226,6 +485,11 @@ describe("compose: bekannte Angebote", () => {
     ]);
     const shifted = read("alle zwei Wochen mittwochs 10 bis 11.30 Uhr, wieder am 14.10.");
     expect(shifted.offers[0]?.event.schedule).toMatchObject({ interval: 2, from: "2026-10-14" });
+    // An einem Tag, an dem es ausfällt, findet es nicht statt; am letzten vor einer Pause schon
+    for (const off of ["am 14.10. geschlossen", "am 14.10. kein Treff", "Vom 5.10. bis 16.10. findet es nicht statt"])
+      expect(placed(read(`alle zwei Wochen mittwochs 10 bis 11.30 Uhr, ${off}`)), off).toHaveLength(1);
+    const last = read("alle zwei Wochen mittwochs 10 bis 11.30 Uhr, letzter Termin vor der Pause: 28. Oktober 2026");
+    expect(last.offers[0]?.event.schedule).toMatchObject({ interval: 2, from: "2026-10-28" });
   });
 
   it("den Rhythmus eines bekannten Angebots merkt sich der Bestand, auch wenn die Seite den Starttag streicht", () => {
@@ -241,6 +505,15 @@ describe("compose: bekannte Angebote", () => {
     // Eine neue Angabe geht vor, aber nur, wenn sich dort etwas geändert hat
     expect(read(`${line}, ab 14.10.`, `${line}, wieder am 21.10.`)).toEqual({ ...rule, from: "2026-10-21" });
     expect(read(`${line}, wieder am 21.10.`, `${line}, wieder am 21.10.`)).toEqual(rule);
+    // Wann es nach einer Pause weitergeht, ist eine Angabe, die Pause selbst nicht
+    const resumed = "Nach der Herbstpause geht es am 11.11.2026 weiter.";
+    expect(read(`${line}, ab 14.10.`, `${line}. ${resumed}`)).toEqual(rule);
+    expect(read(`${line}, ab 14.10.`, `${line}. ${resumed.replace("11.11.", "18.11.")}`)).toEqual({
+      ...rule,
+      from: "2026-11-18",
+    });
+    const off = "Vom 19.10. bis 30.10. findet die Gruppe nicht statt.";
+    expect(read(`${line}, ab 14.10.`, `${line}. ${off}`)).toEqual(rule);
   });
 
   it("weg und unbeantwortet sind dasselbe: Der Ablauf fragt noch einmal oder lässt es fallen", () => {
@@ -272,9 +545,13 @@ describe("compose: Antworten, die der Code nicht glaubt", () => {
   const now = [...BEFORE, "Ab Januar kosten alle Kurse 99 €."];
   const reading = followUp(BEFORE, now, KNOWN);
 
-  it("ein unverändertes Angebot ändert nur, was eine neue Zeile belegt; seine Fundstelle wächst nicht", () => {
+  it("ein unverändertes Angebot ändert nur, was eine neue Zeile belegt; sie gehört ab jetzt zu ihm", () => {
     const r = run(reading, answer({ known: { 0: changed("3-4, 9", { price: "99 €" }) } }));
-    expect(r.offers[0]).toMatchObject({ event: { title: "PEKiP", price: "99 €" }, lines: [3, 4], answer: "bekannt" });
+    expect(r.offers[0]).toMatchObject({ event: { title: "PEKiP", price: "99 €" }, lines: [3, 4, 9] });
+    expect(r.offers[0]?.answer).toBe("bekannt");
+    // Nennt die Antwort auch alte Zeilen anderer Angebote, kommen die nicht dazu
+    const more = run(reading, answer({ known: { 0: changed("3-7, 9", { price: "99 €" }) } }));
+    expect(more.offers[0]?.lines).toEqual([3, 4, 9]);
 
     const without = run(reading, answer({ known: { 0: changed("3-4", { price: "99 €" }) } }));
     expect(without.offers[0]).toMatchObject({ event: { price: "96 €" }, answer: undefined });
@@ -537,7 +814,6 @@ describe("compose: Reihen aus Kalendern", () => {
       start: "10:00",
       from: "2026-10-07",
       count: 7,
-      skipHolidays: false,
     };
     const course: Partial<RawEvent> = { format: "kurs", schedule };
     const found = (reading: Reading, said: ReadAnswer) => run(reading, said).offers[0]?.event.schedule;

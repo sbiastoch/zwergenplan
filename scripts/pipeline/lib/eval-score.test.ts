@@ -186,6 +186,25 @@ describe("predictOffers", () => {
     ]);
   });
 
+  it("nennt die Termine mit Hinweis, wenn die Seite zu den Ferien schweigt (Plan 0072)", () => {
+    const { schedule } = event();
+    if (schedule.kind === "dates") throw new Error("Terminregel erwartet");
+    const { skipHolidays: _, ...silent } = schedule;
+    const r = predictOffers({
+      events: [event({ schedule: silent })],
+      provider: treff,
+      today: "2026-10-11",
+      freeDays: { "2026-10-21": "Herbstferien", "2026-11-04": "Herbstferien" },
+      window: { from: "2026-10-28", to: "2026-11-11" },
+    });
+    expect(r.offers).toEqual([
+      expect.objectContaining({
+        starts: ["2026-10-28T10:00:00+01:00", "2026-11-04T10:00:00+01:00", "2026-11-11T10:00:00+01:00"],
+        maybeOff: ["2026-11-04T10:00:00+01:00"],
+      }),
+    ]);
+  });
+
   it("baut auch für Anbieter mit coveredBy, ohne den Sammelkalender im Katalog", () => {
     const covered = { ...treff, coveredBy: "ev-kalender" } as Provider;
     const r = predictOffers({
@@ -224,6 +243,15 @@ describe("scoreCase", () => {
     );
     expect(s.sessions).toEqual({ expected: 1, predicted: 2, matched: 1 });
     expect(s.offers).toEqual({ expected: 1, predicted: 2, matched: 1 });
+  });
+
+  it("ein falscher oder fehlender Hinweis zählt wie ein falscher Termin (Plan 0072)", () => {
+    const [first = "", second = ""] = offer().starts;
+    const score = (maybeOff?: string[]) =>
+      scoreCase([offer({ maybeOff: [second] })], [offer(maybeOff ? { maybeOff } : {})]).sessions.matched;
+    expect(score([new Date(second).toISOString()])).toBe(2);
+    expect(score()).toBe(1);
+    expect(score([first, second])).toBe(1);
   });
 
   it("anderer Ort ist kein Treffer", () => {
@@ -356,6 +384,22 @@ describe("summarize und resultsRow", () => {
     },
     { name: "falle-2026-10-11", outcome: "ok", score: scoreCase([], [offer()]), calls: [call()] },
   ];
+
+  it("Termine mit Hinweis zählen auch für sich: In allen Terminen fielen viele falsche kaum auf (Plan 0072)", () => {
+    const [first, second] = ["2026-10-14T10:00:00+02:00", "2026-10-21T10:00:00+02:00"];
+    const run = (name: string, soll: string[], ist: string[]): CaseResult => ({
+      name,
+      outcome: "ok",
+      score: scoreCase([offer({ maybeOff: soll })], [offer({ maybeOff: ist })]),
+      calls: [call()],
+    });
+    const some = [run("a", [first], [first, second]), run("b", [first, second], [first])];
+    const s = summarize(some);
+    expect(s.hints).toEqual({ expected: 3, predicted: 3, matched: 2 });
+    const meta = { date: "d", model: "m", hash: "h" };
+    expect(resultsRow(s, some, meta)).toContain("; mit Hinweis 67/67 (2 von 3, 3 geliefert) |");
+    expect(resultsRow(summarize(results), results, meta)).not.toContain("Hinweis");
+  });
 
   it("summiert über die Fälle (Mikro-Mittel), Validierung, Kosten und Dauer", () => {
     const s = summarize(results);

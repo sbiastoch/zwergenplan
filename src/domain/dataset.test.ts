@@ -83,6 +83,20 @@ describe("validateDataset", () => {
     expect(errorsOf(r)).toContain(expected);
   });
 
+  it("offenes Ende nur bei einem Kurs, der einen Termin mit Vorbehalt hat (Plan 0072)", () => {
+    const withOpenEnd = (format: string, maybeOff: object) =>
+      errorsOf(
+        mutate((o) => {
+          const course = o.offers.find((x) => x["format"] === "kurs") as { sessions: object[] };
+          Object.assign(course, { format, endMayShift: true });
+          Object.assign(course.sessions[1] as object, maybeOff);
+        }),
+      );
+    expect(withOpenEnd("kurs", { maybeOff: "Herbstferien" })).toBe("");
+    for (const errors of [withOpenEnd("kurs", {}), withOpenEnd("regelmaessig", { maybeOff: "Herbstferien" })])
+      expect(errors).toContain("nur bei einem Kurs, der einen Termin mit Vorbehalt hat");
+  });
+
   it("prüft Referenzen und Eindeutigkeit", () => {
     expect(errorsOf(mutate((o) => o.offers.push(structuredClone(o.offers[0]) as Record<string, unknown>)))).toContain(
       "ID doppelt",

@@ -202,7 +202,7 @@ Kein neuer Speicher, nur zusätzliche Felder:
 - Auf die Website gehören sie nicht. `toSiteData` (`src/domain/site-data.ts`) übernimmt heute jedes Feld und muss sie ausdrücklich weglassen.
 - Wer eine Regel zurücknimmt, schaltet sie ab und lässt die Felder im Schema. Es ist strikt, ohne sie wäre `data/offers.json` ungültig.
 - „Ende bekannt“ kommt aus der gelesenen Regel (Einzeltermine, Enddatum oder Anzahl), nicht aus dem Abstand zum Horizont.
-- „Termine unvollständig“ gilt, sobald Termine fehlen können: bei einem Kurs ohne bekanntes Ende, bei unklarer Ferienpause und bei einem Takt, der nicht weiter belegt ist. Ein wöchentlicher Treff bekommt es nicht.
+- „Termine unvollständig“ gilt, sobald Termine fehlen können: bei einem Kurs ohne bekanntes Ende und bei einem Takt, der nicht weiter belegt ist. Bei unklarer Ferienpause fehlt keiner, dort trägt der Termin einen Hinweis (Plan 0072). Ein wöchentlicher Treff bekommt es nicht.
 - Belege sind höchstens eine Zeile lang, denn das Repo ist öffentlich.
 
 ### Wann ist es dasselbe Angebot?
@@ -233,8 +233,8 @@ Kein neuer Speicher, nur zusätzliche Felder:
 Für Termine gelten vier Fälle:
 
 - **Belegt:** Das Datum steht im Text, und der Wochentag passt dazu.
-- **Gerechnet:** aus Start und Ende oder Start und Anzahl. Sind alle drei genannt, ergibt sich die Ferienpause von selbst. Das `mutherstudio` nennt acht Einheiten in neun Wochen, eine davon in den Faschingsferien: Pause. `hebammen-wunderwerk` nennt sieben Einheiten in sieben Wochen: keine Pause. Lässt es sich nicht ausrechnen, erscheinen die Termine in den Ferien nicht, und es steht derselbe Hinweis da wie unter „Unbekannt“.
-- **Fortgeschrieben:** nur mit einem Beleg für eine offene Gruppe („jeden Dienstag“, „fortlaufend“). Schweigt die Seite zu den Ferien, gilt der heutige Standard: Offene Treffs pausieren, Gottesdienste und Kultur nicht. Neu ist, dass Code ihn anwendet statt das Modell, so schwankt er nicht mehr. „Alle zwei Wochen“ gilt nur bis zu den nächsten Ferien, denn danach kann sich der Takt verschieben. Das betrifft heute ein Angebot, die `MilchZeit`.
+- **Gerechnet:** aus Start und Ende oder Start und Anzahl. Sind alle drei genannt, ergibt sich die Ferienpause von selbst. Das `mutherstudio` nennt acht Einheiten in neun Wochen, eine davon in den Faschingsferien: Pause. `hebammen-wunderwerk` nennt sieben Einheiten in sieben Wochen: keine Pause. Lässt es sich nicht ausrechnen, bleiben die Termine in den Ferien stehen und tragen einen Hinweis (Nutzerentscheid vom 27.12., Plan 0072).
+- **Fortgeschrieben:** nur mit einem Beleg für eine offene Gruppe („jeden Dienstag“, „fortlaufend“). Schweigt die Seite zu den Ferien, nimmt niemand etwas an: Der Termin bleibt und trägt einen Hinweis (Nutzerentscheid vom 27.12., Plan 0072). „Alle zwei Wochen“ gilt nur bis zu den nächsten Ferien, denn danach kann sich der Takt verschieben. Das betrifft heute ein Angebot, die `MilchZeit`.
 - **Unbekannt:** Es erscheinen nur die belegten Termine und der Hinweis „weitere Termine beim Anbieter“. Die App nennt dann weder eine Zahl noch ein Ende, sonst stünde dort „Kurs · 1 Termin“.
 
 Ob eine Gruppe offen ist, soll auf Dauer nicht das Feld `format` entscheiden, denn auch das schwankt: Bei gleichem Seiteninhalt wechselte es in 6 von 34 Fällen.

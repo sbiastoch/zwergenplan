@@ -29,6 +29,14 @@ describe("toSiteData", () => {
     expect(toSiteData(providers, { ...file, offers }).offers[0]).toMatchObject({ endKnown: false, unlistedSince });
   });
 
+  it("reicht den Hinweis zu Ferien, zu denen die Website schweigt, bis zur Oberfläche durch (Plan 0072, E5)", () => {
+    const course = file.offers.find((o) => o.format === "kurs");
+    if (!course) throw new Error("Fixture");
+    const sessions = course.sessions.map((s, i) => (i === 1 ? { ...s, maybeOff: "Herbstferien" } : s));
+    const stored = OffersFile.parse({ ...file, offers: [{ ...course, sessions, endMayShift: true }] });
+    expect(toSiteData(providers, stored).offers[0]).toMatchObject({ sessions, endMayShift: true });
+  });
+
   it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1)", () => {
     const [first, ...rest] = file.offers;
     if (!first) throw new Error("Fixture");

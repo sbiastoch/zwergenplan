@@ -683,11 +683,11 @@
     - url: https://www.fbs-nuernberg.de/begegnung/bewegungsoase/
       kind: html
       use: termine
-      hint: "Offener Treff ohne Termintabelle: Wochenregel ausrollen, bayerische Schulferien ausnehmen"
+      hint: "Offener Treff ohne Termintabelle: Wochenregel ausrollen"
     - url: https://www.fbs-nuernberg.de/begegnung/krabbelkaefer/
       kind: html
       use: termine
-      hint: "Offener Treff ohne Termintabelle: Wochenregel ausrollen, bayerische Schulferien ausnehmen"
+      hint: "Offener Treff ohne Termintabelle: Wochenregel ausrollen"
     - url: https://www.fbs-nuernberg.de/begegnung/
       kind: html
       use: info
@@ -709,7 +709,7 @@
     system: WordPress mit eigener Kursverwaltung (Anmeldung über ?anmelden, 'Mein Konto'); kein Event-JSON-API gefunden
   verified: 2026-12-26
   notes:
-    - Größter Anbieter im Bereich. Laufende Kurse erlauben oft Quereinstieg (anteilige Gebühr). Offene Treffs sind wöchentlich ohne Termintabelle – Skill sollte Wochenregel ausrollen und bayerische Schulferien ausnehmen. Café Lichtblick/Frische Brise/Auszeit sind keine 0-3-Eltern-Kind-Angebote.
+    - Größter Anbieter im Bereich. Laufende Kurse erlauben oft Quereinstieg (anteilige Gebühr). Offene Treffs sind wöchentlich ohne Termintabelle; dass sie in den Schulferien geschlossen sind, sagt die Seite selbst. Café Lichtblick/Frische Brise/Auszeit sind keine 0-3-Eltern-Kind-Angebote.
     - FBS ist auch Kursanbieter (Eltern-Kind-Kurse, PEKiP) – Kurse ggf. in anderer Datei; hier nur die offenen Treffs. Krabbelkäfer und MilchZeit direkt hintereinander kombinierbar. Café 'Frische Brise' existiert nicht mehr (aufgegangen in Familien-/BewegungsOase).
     - "Ort FBS Haupthaus: Kursräume Zimmer 2/5/10, Offener Bereich"
     - "Ort Gemeindehaus Thomaskirche Großreuth: Musik"
@@ -1330,7 +1330,7 @@
       name: "Waldkrabbelgruppe: Bogen an der Weiherbrücke im Faberpark/-wald"
       address: Faberpark, Rednitzstraße/Castellstraße, 90451 Nürnberg
       geo: { lat: 49.414005, lon: 11.026021 }
-      hint: "'Waldkrabbelgruppe' Do 10-11 (außer Schulferien, fast jedes Wetter)"
+      hint: "'Waldkrabbelgruppe' Do 10-11 (fast jedes Wetter)"
 - id: ev-st-markus-gibitzenhof
   publicId: hsb0jbw9
   role: anbieter
@@ -2132,7 +2132,7 @@
     - url: https://www.nuernberg.de/internet/musikschule/elementarbereich.html
       kind: html
       use: termine
-      hint: Abschnitt 'Eltern-Kind-Kurse'; als 'regelmäßig wöchentlich außer Schulferien' behandeln
+      hint: Abschnitt 'Eltern-Kind-Kurse'; als 'regelmäßig wöchentlich' behandeln
     - url: https://www.nuernberg.de/internet/musikschule/veranstaltungen.html
       kind: html
       render: browser
@@ -2346,17 +2346,17 @@
       kind: html
       use: termine
       detail: https://post-sv.de/detailansicht/?kursid=
-      hint: "‚10 Einheiten‘ ist die Zahl der Termine; in den bayerischen Schulferien fällt der Kurs aus"
+      hint: "‚10 Einheiten‘ ist die Zahl der Termine"
     - url: https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/
       kind: html
       use: termine
       detail: https://post-sv.de/detailansicht/?kursid=
-      hint: "‚10 Einheiten‘ ist die Zahl der Termine; in den bayerischen Schulferien fällt der Kurs aus"
+      hint: "‚10 Einheiten‘ ist die Zahl der Termine"
     - url: https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/
       kind: html
       use: termine
       detail: https://post-sv.de/detailansicht/?kursid=
-      hint: "‚10 Einheiten‘ ist die Zahl der Termine; in den bayerischen Schulferien fällt der Kurs aus"
+      hint: "‚10 Einheiten‘ ist die Zahl der Termine"
     - url: https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/
       kind: html
       use: termine

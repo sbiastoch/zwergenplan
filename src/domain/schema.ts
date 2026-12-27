@@ -228,7 +228,12 @@ export const Provider = z.discriminatedUnion("role", [
 ]);
 
 export const Session = z
-  .strictObject({ start: Instant, end: Instant })
+  .strictObject({
+    start: Instant,
+    end: Instant,
+    /** Name der Ferien oder des Feiertags, wenn die Quelle nicht sagt, ob der Termin dann stattfindet (Plan 0072) */
+    maybeOff: z.string().min(1).optional(),
+  })
   .refine((s) => Date.parse(s.end) > Date.parse(s.start), "end muss nach start liegen");
 
 export const AgeRange = z
@@ -282,6 +287,11 @@ export const OfferFields = z.strictObject({
    */
   endKnown: z.boolean().optional(),
   /**
+   * Nur bei Kursen: Die Quelle nennt Beginn und Anzahl, kein Ende. Fällt ein Termin mit Vorbehalt aus (`maybeOff`), endet
+   * der Kurs später (Plan 0072, E3).
+   */
+  endMayShift: z.literal(true).optional(),
+  /**
    * Seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt nur für die Merkliste (Plan 0068, E1). Das
    * Detail nennt den Tag (ADR 0048). Verschwindet, sobald eine Seite ihn wieder nennt.
    */
@@ -299,7 +309,11 @@ export const Offer = OfferFields.refine((o) => categoriesOf(o.topics).length > 0
   .refine(
     (o) => o.sessions.every((s, i, all) => i === 0 || Date.parse(all[i - 1]?.start ?? "") < Date.parse(s.start)),
     { message: "sessions aufsteigend und ohne Dubletten", path: ["sessions"] },
-  );
+  )
+  .refine((o) => !o.endMayShift || (o.format === "kurs" && o.sessions.some((s) => s.maybeOff)), {
+    message: "nur bei einem Kurs, der einen Termin mit Vorbehalt hat",
+    path: ["endMayShift"],
+  });
 
 export const OffersFile = z.strictObject({
   generatedAt: Instant,

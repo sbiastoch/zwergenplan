@@ -39,6 +39,17 @@ describe("Titel der Vorschau: Rhythmus statt nächster Termin (Plan 0026, E3)", 
     expect(offerPreview(open, GENERATED_AT).when).toBe("Kurs ab Di 13. Okt.");
   });
 
+  it("Kurs mit Terminen in Ferien, zu denen die Website schweigt: höchstens so viele (Plan 0072, E6)", () => {
+    const course = byTitle("PEKiP-Gruppe Herbst");
+    const unsure = {
+      ...course,
+      sessions: course.sessions.map((s, i) => (i === 3 ? { ...s, maybeOff: "Herbstferien" } : s)),
+    };
+    expect(offerPreview(unsure, GENERATED_AT).when).toBe("Kurs ab Di 13. Okt., bis zu 8 Termine");
+    // nennt die Quelle die Anzahl selbst, sind es genau so viele; offen ist dann nur das Ende
+    expect(offerPreview({ ...unsure, endMayShift: true }, GENERATED_AT).when).toBe("Kurs ab Di 13. Okt., 8 Termine");
+  });
+
   it("wöchentlich mit Uhrzeit über den Wechsel auf Winterzeit (25.10.)", () => {
     expect(offerPreview(byTitle("Offener Krabbeltreff"), GENERATED_AT).ogTitle).toBe(
       "Offener Krabbeltreff · jeden Mittwoch, 10:00",

@@ -49,6 +49,19 @@ describe("icsForSeries", () => {
     expect(parseEvents(ics)[0]?.description).not.toContain("weitere Termine");
   });
 
+  it("sagt am Ferientermin zuerst, dass die Website dazu schweigt, und zählt dann keine Termine (Plan 0072, E6)", () => {
+    const sessions = pekip.sessions.map((s, i) => (i === 3 ? { ...s, maybeOff: "Herbstferien" } : s));
+    const events = parseEvents(icsForSeries({ ...pekip, sessions }, ctxFor(pekip.id)));
+    // Fällt der vierte Termin aus, wäre „(5/8)“ falsch
+    expect(new Set(events.map((e) => e.summary))).toEqual(new Set([pekip.title]));
+    const hinted = events.flatMap((e, i) => (e.description.includes("Herbstferien") ? [i] : []));
+    expect(hinted).toEqual([3]);
+    expect(events[3]?.description).toBe(
+      `Herbstferien: Ob es dann stattfindet, haben wir auf der Website nicht gefunden. Frag lieber vorher nach.\n\n${events[2]?.description}`,
+    );
+    expect(events).toHaveLength(8);
+  });
+
   it("nutzt CRLF und faltet lange Zeilen", () => {
     expect(ics.endsWith("\r\n")).toBe(true);
     expect(ics.split("\r\n").every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true);

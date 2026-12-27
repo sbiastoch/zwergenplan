@@ -2,7 +2,7 @@
 import { type MouseEvent, useState } from "react";
 import { assetUrl } from "../data/site.ts";
 import { ageCheck, detailSession } from "../domain/age.ts";
-import { collapsedSessions, endUnknown, sessionOnDay, upcomingSessions } from "../domain/agenda.ts";
+import { collapsedSessions, endUnknown, mayDrop, sessionOnDay, upcomingSessions } from "../domain/agenda.ts";
 import { seriesIcsFileName, seriesIcsPath, sessionIcsPath } from "../domain/ics-paths.ts";
 import { isNewlyListed } from "../domain/listing.ts";
 import type { Origin, Reach } from "../domain/reach.ts";
@@ -20,6 +20,8 @@ import {
   EXPORT_UNAVAILABLE,
   listedSince,
   longDate,
+  maybeOffLabel,
+  maybeOffNote,
   OPEN_CALENDAR,
   registrationLabel,
   registrationNote,
@@ -96,6 +98,8 @@ export function DetailContent({
   const regular = offer.format === "regelmaessig";
   // Eingeklappt der hervorgehobene Termin auch dann, wenn er nicht unter den ersten vier ist (Browser-Review 0025)
   const shown = allDates ? upcoming : collapsedSessions(upcoming, regular ? ref : undefined, 4);
+  // Der erste sichtbare Termin in Ferien, zu denen die Website schweigt, erklärt den Hinweis (Plan 0072, E6)
+  const explained = shown.find((s) => s.maybeOff);
   const when = whenLabels(offer, now, birthDate);
   const check = birthDate ? ageCheck(offer, birthDate, now, fromCalendar) : undefined;
   const availability = availabilityLabel(offer);
@@ -220,6 +224,7 @@ export function DetailContent({
               <li key={s.start} className={regular && s.start === ref?.start ? "sel" : undefined}>
                 {longDate(sessionDay(s))}
                 <span>{timeRange(s)}</span>
+                {s.maybeOff && <small>{s === explained ? maybeOffNote(s.maybeOff) : maybeOffLabel(s.maybeOff)}</small>}
               </li>
             ))}
           </ol>
@@ -275,7 +280,7 @@ export function DetailContent({
           ) : (
             <a className="btn primary wide" href={assetUrl(seriesIcsPath(offer))} onClick={onSeries}>
               <Icon name="calendarPlus" size={20} />
-              {offer.format === "kurs" && offer.sessions.length > 1 && !endUnknown(offer)
+              {offer.format === "kurs" && offer.sessions.length > 1 && !endUnknown(offer) && !mayDrop(offer)
                 ? `Alle ${offer.sessions.length} Kurstermine`
                 : "In den Kalender"}
             </a>

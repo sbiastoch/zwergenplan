@@ -20,7 +20,7 @@ export const rawEvent = (title: string, over: Partial<RawEvent> = {}): RawEvent 
   url: TEST_PAGE,
   sourceUrl: TEST_PAGE,
   availability: { status: "ohne-anmeldung" },
-  schedule: { kind: "weekly", weekdays: ["WE"], start: "10:00", end: "11:30", from: "2026-10-07", skipHolidays: true },
+  schedule: { kind: "weekly", weekdays: ["WE"], start: "10:00", end: "11:30", from: "2026-10-07" },
   ...over,
 });
 
@@ -55,12 +55,17 @@ export function followUp(
   before: readonly string[],
   now: readonly string[],
   known: ReadonlyArray<{ event: RawEvent; at: readonly Range[] }>,
-  { reasons = {}, past = new Set() }: { reasons?: Record<number, OtherReason>; past?: ReadonlySet<string> } = {},
+  {
+    reasons = {},
+    past = new Set(),
+    concerned = new Set(),
+  }: { reasons?: Record<number, OtherReason>; past?: ReadonlySet<string>; concerned?: ReadonlySet<number> } = {},
 ): Reading {
   const lines = linesOf(now.join("\n"));
   const last = linesOf(before.join("\n"));
   const old = last.map((l) => l.key);
-  const comparison = compare({ old, days: dayHeadings(last), at: known.map((k) => k.at) }, lines, past);
+  const stand = { old, days: dayHeadings(last), at: known.map((k) => k.at) };
+  const comparison = compare(stand, lines, past, { concerned });
   const stored = new Map(Object.entries(reasons).map(([n, reason]) => [Number(n), reason]));
   return {
     lines,

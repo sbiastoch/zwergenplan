@@ -4,9 +4,10 @@
  * Zeiten in UTC (…Z) – eindeutig über die Zeitumstellung, kein VTIMEZONE nötig.
  */
 
-import { endUnknown, sessionIndex } from "./agenda.ts";
+import { endUnknown, mayDrop, sessionIndex } from "./agenda.ts";
 import { sessionKey } from "./ics-paths.ts";
 import type { CollectionItem, IcsContext, IcsSource } from "./ics-types.ts";
+import { maybeOffNote } from "./labels.ts";
 import type { Offer, Session } from "./schema.ts";
 import { toIcsUtc } from "./time.ts";
 
@@ -67,8 +68,10 @@ const FORMAT_TEXT: Record<Offer["format"], string> = {
   einmalig: "Einzeltermin",
 };
 
-function description(offer: Offer, ctx: IcsContext): string {
+function description(offer: Offer, session: Session, ctx: IcsContext): string {
   const lines = [
+    // zuerst, denn viele Kalender zeigen nur den Anfang (Plan 0072, E6)
+    ...(session.maybeOff ? [maybeOffNote(session.maybeOff), ""] : []),
     offer.summary,
     "",
     `Anbieter: ${ctx.providerName}`,
@@ -81,7 +84,7 @@ function description(offer: Offer, ctx: IcsContext): string {
 }
 
 function vevent(offer: Offer, session: Session, index: number, ctx: IcsContext): string[] {
-  const numbered = offer.format === "kurs" && offer.sessions.length > 1 && !endUnknown(offer);
+  const numbered = offer.format === "kurs" && offer.sessions.length > 1 && !endUnknown(offer) && !mayDrop(offer);
   const title = numbered ? `${offer.title} (${index + 1}/${offer.sessions.length})` : offer.title;
   return [
     "BEGIN:VEVENT",
@@ -90,7 +93,7 @@ function vevent(offer: Offer, session: Session, index: number, ctx: IcsContext):
     `DTSTART:${toIcsUtc(session.start)}`,
     `DTEND:${toIcsUtc(session.end)}`,
     `SUMMARY:${escapeText(title)}`,
-    `DESCRIPTION:${escapeText(description(offer, ctx))}`,
+    `DESCRIPTION:${escapeText(description(offer, session, ctx))}`,
     `LOCATION:${escapeText(`${ctx.venue.name}, ${ctx.venue.address}`)}`,
     `GEO:${ctx.venue.geo.lat};${ctx.venue.geo.lon}`,
     `URL:${offer.url}`,

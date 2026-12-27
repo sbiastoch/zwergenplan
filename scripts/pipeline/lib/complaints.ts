@@ -14,6 +14,7 @@ import { isRelevant, mentionsChild } from "./relevance.ts";
 import { WEEKDAYS } from "./schedule.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
 import { coreWords, kindWords } from "./similar.ts";
+import { clausesOff, namesBreak, namesHolidays, namesPause } from "./text-breaks.ts";
 import {
   namesClock,
   namesDay,
@@ -40,7 +41,7 @@ const daysOf = ({ start, end = start }: { start: string; end?: string | undefine
   end.slice(0, 10),
 ];
 
-/** Zeilen mit Tag oder Uhrzeit, zu denen die Antwort nichts sagt, benachbarte beisammen */
+/** Zeilen mit Tag, Uhrzeit oder Ferien, zu denen die Antwort nichts sagt, benachbarte beisammen */
 function unexplained(rows: readonly Row[], explained: (n: number) => boolean, reasons: ReadonlyMap<number, unknown>) {
   const out: Row[][] = [];
   let open: Row[] = [];
@@ -49,7 +50,11 @@ function unexplained(rows: readonly Row[], explained: (n: number) => boolean, re
     if (isSeriesHead(row.text)) seriesHasReason = reasons.has(row.n);
     // Ein Grund am Kopf einer Reihe gilt für alle ihre Termine
     if (explained(row.n) || (seriesHasReason && parseDateLine(row.text))) open = [];
-    else if (row.hot && !isSection(row.text) && (namesDay(row.text) || namesClock(row.text))) {
+    else if (
+      row.hot &&
+      !isSection(row.text) &&
+      [namesDay, namesClock, namesHolidays].some((names) => names(row.text))
+    ) {
       if (open.length === 0) out.push(open);
       open.push(row);
     }
@@ -127,12 +132,14 @@ export interface Answered {
 export function complaintsOf({ offers, gone, reasons, rows, page, details, venues, today }: Answered): string[] {
   const owned = new Set(offers.flatMap((o) => o.lines));
   const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
-    (open) => `${whereOf(open)}: Tag oder Uhrzeit, aber weder in lines eines Angebots noch unter other`,
+    (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
   );
 
-  for (const { label, lines, event, answer } of offers) {
+  for (const { label, lines, event, answer, pause } of offers) {
     if (!answer) continue;
-    const text = [...lines.map((n) => page[n - 1]?.text ?? ""), detailOf(details, event.url) ?? details].join("\n");
+    const passage = lines.map((n) => page[n - 1]?.text ?? "").join("\n");
+    const detail = detailOf(details, event.url);
+    const text = `${passage}\n${detail ?? details}`;
     const missing = unstated(event, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
     const outdated = unstatedInTitle(event.title, text, today);
@@ -150,6 +157,19 @@ export function complaintsOf({ offers, gone, reasons, rows, page, details, venue
         `${label}: ${whereOf([remark])} spricht gegen seine Termine; stimmt das, gehört es nicht dazu (ohne-termin)`,
       );
     const { schedule: s } = event;
+    const own = `${passage}\n${detail ?? ""}`;
+    if (pause === "unbelegt" && (namesPause(own) || clausesOff(own).length > 0))
+      out.push(
+        `${label}: seine Zeilen nennen eine Pause, aber nicht alle Ferien; dann bleibt skipHolidays weg, und in except stehen die Termine, die in die Pause fallen`,
+      );
+    else if (pause === "unbelegt" && page.some((l) => namesBreak(l.text)))
+      out.push(
+        `${label}: seine Zeilen sagen nichts zu Ferien oder einer Pause; gilt ein Satz dazu auch für dieses Angebot, fehlt seine Zeile in lines, sonst bleiben skipHolidays und diese Tage in except weg`,
+      );
+    if (pause === "offen")
+      out.push(
+        `${label}: seine Zeilen nennen Ferien; sagen sie, ob es dann stattfindet, fehlt skipHolidays oder except`,
+      );
     const [from, to] = s.kind === "dates" ? (s.dates.map(daysOf).find(([a, b]) => a !== b) ?? []) : [];
     if (to)
       out.push(

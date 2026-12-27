@@ -324,8 +324,7 @@
                   "kind",
                   "weekdays",
                   "start",
-                  "from",
-                  "skipHolidays"
+                  "from"
                 ],
                 "additionalProperties": false
               },
@@ -412,8 +411,7 @@
                   "nth",
                   "weekday",
                   "start",
-                  "from",
-                  "skipHolidays"
+                  "from"
                 ],
                 "additionalProperties": false
               }

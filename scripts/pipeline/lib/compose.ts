@@ -7,20 +7,24 @@ import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts
 import { detailOf } from "./details.ts";
 import { datesUntil } from "./passages.ts";
 import { unknownPlace, type Venue } from "./place-evidence.ts";
-import { isOpenCourse, type OtherReason, RawEvent } from "./raw.ts";
+import { isOpenCourse, type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
 import { hasFuture, ownersOf, type Reading } from "./reading.ts";
 import {
   type ExpandWindow,
   expandSchedule,
   fitCount,
-  holidayPause,
+  hasDoubt,
+  isPauseOpen,
   type Schedule,
+  statedPause,
+  withoutGuessedEnd,
   withStatedSpan,
 } from "./schedule.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
-import { evidencedPart, type ReadPage, withStatedWeek } from "./stated-start.ts";
-import { statedDays } from "./text-dates.ts";
+import { evidencedPart, knownRule, type ReadPage, withStatedWeek } from "./stated-start.ts";
+import { withoutPauses } from "./text-breaks.ts";
+import { namesDate, statedDays } from "./text-dates.ts";
 
 /** Ein Angebot des neuen Stands */
 export interface Placed {
@@ -31,6 +35,11 @@ export interface Placed {
   label: string;
   /** Was das Modell dazu sagt: Es ist neu, es äußert sich zu Bekanntem, oder nichts, denn es steht unverändert da */
   answer: "neu" | "bekannt" | undefined;
+  /**
+   * Warum Termine in den Ferien einen Vorbehalt haben, obwohl jemand etwas dazu sagt (Plan 0072, E2). `unbelegt`: Die
+   * Antwort sagt es, aber seine Zeilen nicht; es gilt deshalb nicht. `offen`: Seine Zeilen nennen Ferien, die Antwort nicht.
+   */
+  pause?: "unbelegt" | "offen";
 }
 
 export interface Composed {
@@ -45,6 +54,8 @@ export interface Composed {
 }
 
 type Fields = Omit<RawEvent, "providerId" | "sourceUrl">;
+/** Was `settled` von einem Angebot liest */
+type Timed = Pick<RawEvent, "format" | "schedule" | "url">;
 
 export interface ComposeContext extends Omit<ReadPage, "previous" | "text"> {
   providerId: string;
@@ -90,15 +101,14 @@ function goesOn(rule: RawEvent["schedule"], listed: RawEvent["schedule"], text: 
   if (rule.kind === "dates" || listed.kind !== "dates" || listed.dates.length !== 1) return false;
   const starts = expandSchedule(rule, window).map((d) => d.start);
   const end = rule.until ?? starts.at(-1)?.slice(0, 10) ?? "";
-  const stated = statedDays(text);
-  return starts.some((s) => s === listed.dates[0]?.start) && (stated.has(end) || stated.has(end.slice(5)));
+  return starts.some((s) => s === listed.dates[0]?.start) && namesDate(statedDays(text), end);
 }
 
 export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: ComposeContext): Composed {
   const { since } = reading;
   const text = [...reading.lines.map((l) => l.text), ctx.details].join("\n");
-  const page: ReadPage = { ...ctx, text, previous: reading.events };
-  const { from: today } = ctx.horizon;
+  const { from: today, to } = ctx.horizon;
+  const page: ReadPage = { ...ctx, text: withoutPauses(text, ctx.freeDays, today), previous: reading.events };
   const source = sourceFields(reading);
   const owners = ownersOf(reading);
   const titles = reading.events.map((e) => e.title);
@@ -133,25 +143,44 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const errors: string[] = [];
   const notes: string[] = [];
 
-  /** Terminregel, wie sie nach den Angaben der Seite zu verstehen ist: bis zum genannten Ende, mit oder ohne die Ferien */
-  const settled = (offer: Pick<RawEvent, "schedule" | "format" | "topics" | "url">, lines: readonly number[]) => {
-    const own = ownTexts(lines, offer.url);
-    const spanned = own.reduce((s, part) => withStatedSpan(s, part, ctx.freeDays), offer.schedule);
-    const byDefault = (schedule: Schedule) => holidayPause({ ...offer, schedule }, text, ctx.freeDays);
-    return fitCount(spanned, own.join("\n"), ctx.freeDays, byDefault);
+  /** Was zu einem Angebot dasteht, dazu nur das, was einen Termin belegen kann */
+  const evidenceOf = (lines: readonly number[], url: string) => {
+    const own = ownTexts(lines, url);
+    return { own, running: withoutPauses(own.join("\n"), ctx.freeDays, today) };
+  };
+  /**
+   * Terminregel, wie sie nach den Angaben der Seite zu verstehen ist: bis zum genannten Ende, mit oder ohne die Ferien.
+   * `before` ist die Regel der letzten Lesung.
+   */
+  const settled = (offer: Timed, lines: readonly number[], before: Schedule | undefined) => {
+    const { own, running } = evidenceOf(lines, offer.url);
+    const known = knownRule(offer, before, running, { to, freeDays: ctx.freeDays });
+    const all = own.join("\n");
+    const { schedule, isUnstated } = statedPause(offer.schedule, all, ctx.freeDays, known);
+    const open = withoutGuessedEnd(schedule, all, known);
+    const spanned = own.reduce((s, part) => withStatedSpan(s, part, ctx.freeDays), open);
+    return { schedule: fitCount(spanned, all, ctx.freeDays, known), isUnstated };
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {
     const said = Object.assign({}, offer, changes);
-    const rule = settled(said, lines);
+    const rule = settled(said, lines, before?.schedule).schedule;
     const listed = source.schedule(lines);
-    const window = { to: ctx.horizon.to, freeDays: ctx.freeDays };
+    const window = { to, freeDays: ctx.freeDays };
     if (listed && goesOn(rule, listed, ownTexts(lines, said.url).join("\n"), window))
       return { ...changes, schedule: rule };
     const schedule = listed
       ? source.schedule(lines, before && datesUntil(before.schedule, today))
       : withEarlier(changes.schedule, before?.schedule, today);
     return schedule ? { ...changes, schedule } : changes;
+  };
+
+  const pauseOf = (isUnstated: boolean, said: Schedule, rule: Schedule, own: string): Pick<Placed, "pause"> => {
+    const window = { to, from: today, freeDays: ctx.freeDays };
+    if (isUnstated && hasDoubt(rule, window)) return { pause: "unbelegt" };
+    // „Auch in den Herbstferien geöffnet“: Dass es stattfindet, hat die Antwort gesagt
+    const isHeld = said.kind !== "dates" && said.skipHolidays === false;
+    return !isHeld && isPauseOpen(rule, own, window) ? { pause: "offen" } : {};
   };
 
   const place = (
@@ -183,21 +212,26 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       errors.push(...parsed.error.issues.map((i) => `${label}.${i.path.join(".")}: ${i.message}`));
       return [];
     }
-    const read = answer ? { ...parsed.data, schedule: settled(parsed.data, lines) } : parsed.data;
-    const own = ownTexts(lines, read.url).join("\n");
-    const part = answer && evidencedPart(read, page, own);
+    const before = answer === "bekannt" ? fields.schedule : undefined;
+    const { schedule: stated, isUnstated } = answer
+      ? settled(parsed.data, lines, before)
+      : { ...parsed.data, isUnstated: false };
+    const read = { ...parsed.data, schedule: stated };
+    const { own, running } = evidenceOf(lines, read.url);
+    const part = answer && evidencedPart(read, page, running);
     if (part) notes.push(`${label}: Kurs ${isOpenCourse(read) ? "ohne Ende" : "mit Anzahl"}, ${part.note}`);
     const evidenced = { ...read, ...part?.fields };
-    // Aus dem Kurs wird eine Wochengruppe, und für sie gilt die Ferienregel anders
-    const paused = part?.fields.format ? holidayPause(evidenced, text, ctx.freeDays) : evidenced.schedule;
-    const rule = answer ? withStatedWeek(paused, own, answer === "bekannt" ? fields.schedule : undefined) : paused;
+    // Auch was aus der letzten Lesung kommt, gilt nur, soweit sie noch als Beleg zählt
+    if (part?.fields.schedule) evidenced.schedule = settled(evidenced, lines, part.fields.schedule).schedule;
+    const rule = answer ? withStatedWeek(evidenced.schedule, running, before) : evidenced.schedule;
     if (!rule) return leaveOut("ohne-termin", "findet nicht jede Woche statt, und in welchen, steht nicht da");
     const event = { ...evidenced, schedule: rule };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues);
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
-    return [{ event, lines, label, answer }];
+    const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, rule, own.join("\n")) : {};
+    return [{ event, lines, label, answer, ...pause }];
   };
 
   const known = reading.events.flatMap((event, index): Placed[] => {
@@ -205,18 +239,30 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const state = since?.comparison.states[index];
     const replies = answers.flatMap((a) => a.known.get(index) ?? []);
     const told = replies.flatMap((r) => (r.state === "weg" ? [] : [r]));
-    if (state?.kind === "unveraendert") {
-      if (replies.length > told.length && cancelled) {
-        notes.push(`${label}: abgesagt`);
+    const isOff = replies.length > told.length && cancelled;
+    const standsAt = state && state.kind !== "weg" ? state.lines : undefined;
+    if (standsAt) {
+      const isAsked = reading.asked.has(index);
+      if (isOff) {
+        if (isAsked) missing.push(index);
+        else notes.push(`${label}: abgesagt`);
         return [];
       }
       // Sonst zählt nur, was eine neue Zeile belegt, etwa „Alle Kurse kosten jetzt 9 €“
-      const news = told.filter((r) => r.state === "geaendert" && r.lines.some(isFresh));
-      if (news.length < replies.filter((r) => r.state !== "gleich").length)
+      const news = told.filter((r) => r.lines.some(isFresh) && (isAsked || r.state === "geaendert"));
+      if (replies.some((r) => r.state === "weg" || (r.state === "geaendert" && !news.includes(r))))
         notes.push(`${label}: Antwort ohne neue Zeile, bleibt wie bisher`);
-      return news.length > 0
-        ? place(label, state.lines, event, "bekannt", mergeChanges(news.map((r) => r.changes)))
-        : place(label, state.lines, event, undefined);
+      if (news.length > 0) {
+        // Die neue Zeile gehört ab jetzt dazu: Sie belegt die Änderung, und fällt sie weg, fragt der Lauf wieder nach
+        const lines = union([standsAt, ...news.map((r) => r.lines.filter(isFresh))]);
+        return place(label, lines, event, "bekannt", mergeChanges(news.map((r) => r.changes)));
+      }
+      // Wendet die Antwort den Satz zu den Ferien an, nennt aber seine Zeile nicht, soll das Modell sie nachtragen
+      const { schedule: said } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
+      const schedule = said && withPauseOf(event.schedule, said);
+      return schedule && JSON.stringify(schedule) !== JSON.stringify(event.schedule)
+        ? place(label, standsAt, event, "bekannt", { schedule })
+        : place(label, standsAt, event, undefined);
     }
     const own = ownReplies(
       index,
@@ -242,11 +288,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   );
 
   const merged = mergeParts(
-    [known, ...fresh].map((part) => part.map((offer) => ({ ...offer.event, offer }))),
+    [known, ...fresh].map((part) => part.map((offer): JoinedEvent & { offer: Placed } => ({ ...offer.event, offer }))),
     { ...ctx.horizon, freeDays: ctx.freeDays },
     (part) => (part === 0 ? "Bestand" : answers.length > 1 ? `Teil ${part}` : "Neu"),
   );
-  const offers = merged.events.map(({ offer, ...event }): Placed => ({ ...offer, event }));
+  const offers = merged.events.map(({ offer, others: _, ...event }): Placed => ({ ...offer, event }));
   for (const { event, into } of merged.dropped) {
     const survivor = offers[into];
     if (survivor) offers[into] = { ...survivor, lines: union([survivor.lines, event.offer.lines]) };

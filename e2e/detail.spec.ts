@@ -172,6 +172,61 @@ test("laufender Kurs: fehlt in „Entdecken“, gemerkt steht er mit Fortschritt
   await expect(card).toContainText("Kurs · Termin 3 von 8");
 });
 
+// Plan 0072, E6: Die Website sagt nicht, ob es in den Ferien stattfindet. Der Termin bleibt stehen und trägt einen Hinweis.
+test.describe("Ferien, zu denen die Website schweigt (Plan 0072)", () => {
+  const TREFF = "Offener Krabbeltreff";
+  const TREFF_ID = "lxizt974";
+  /** Hinweis an den Terminen dieser Berliner Tage */
+  const hinted = (page: Page, id: string, names: Record<string, string>, more: object = {}) =>
+    patchOffer(page, id, ({ sessions }) => ({
+      sessions: (sessions as Array<{ start: string }>).map((s) => {
+        const maybeOff = names[s.start.slice(0, 10)];
+        return maybeOff ? { ...s, maybeOff } : s;
+      }),
+      ...more,
+    }));
+
+  test("Kachel und Detail nennen die Ferien am betroffenen Termin, sonst nichts", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await hinted(page, TREFF_ID, { "2026-10-07": "Herbstferien", "2026-10-21": "Buß- und Bettag" });
+    await page.goto("./");
+    const card = page.getByTestId("offer").filter({ hasText: TREFF });
+    await expect(card.getByText("Herbstferien: nachfragen", { exact: true })).toBeVisible();
+    // „Jeden Mittwoch“ verspräche zu viel
+    await expect(card).toContainText("Mittwochs");
+    await expect(page.getByText(/: nachfragen$/)).toHaveCount(1);
+
+    const dialog = await openDetail(page, TREFF);
+    const rows = dialog.locator("ol.dates li");
+    // der erste sagt es ausführlich, der nächste nur noch kurz
+    await expect(rows.nth(0)).toHaveClass("sel");
+    await expect(rows.nth(0).locator("small")).toHaveText(
+      "Herbstferien: Ob es dann stattfindet, haben wir auf der Website nicht gefunden. Frag lieber vorher nach.",
+    );
+    await expect(rows.nth(1).locator("small")).toHaveCount(0);
+    await expect(rows.nth(2).locator("small")).toHaveText("Buß- und Bettag: nachfragen");
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await rows.nth(0).scrollIntoViewIfNeeded();
+      await expectMobileUx(page);
+    }
+  });
+
+  test("ein Kurs zählt dann nicht mit und nennt nur sein frühestes Ende", async ({ page }) => {
+    await hinted(page, PEKIP_ID, { "2026-11-03": "Herbstferien" }, { endMayShift: true });
+    await reloadAt(page, new Date("2026-10-20T12:00:00+02:00"));
+    await page.goto(`./?angebot=${PEKIP_ID}`);
+    const dialog = page.getByRole("dialog", { name: PEKIP });
+    await expect(dialog.getByText("Kurs mit 8 Terminen", { exact: true })).toBeVisible();
+    await expect(
+      dialog.getByText("Di 13.10. bis frühestens Di 1.12., jeweils 9:30–11:00", { exact: true }),
+    ).toBeVisible();
+    await expect(dialog.getByText(/^Herbstferien: Ob es dann stattfindet/)).toHaveCount(1);
+    // „Alle 8 Kurstermine“ stimmte nicht, wenn einer ausfällt und am Ende nachgeholt wird
+    await expect(dialog.locator(".dfoot").getByRole("link")).toHaveText("In den Kalender");
+  });
+});
+
 // Plan 0070, E5: Der Anbieter nennt den Beginn, aber weder Ende noch weitere Termine.
 test.describe("Kurs ohne genanntes Ende (Plan 0070)", () => {
   /** nur der belegte erste Termin, Di 13.10., 9:30–11:00 */

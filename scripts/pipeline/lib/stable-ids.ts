@@ -167,9 +167,10 @@ const onlyBegin = (o: Comparable) => o.endKnown === false && o.sessions.length =
  * gemeinsam, und nach dem Beginn liegt keiner davon mehr im Fenster (Plan 0070, E3).
  */
 function sameBegin(a: Comparable, b: Comparable): boolean {
+  if (!onlyBegin(a) && !onlyBegin(b)) return false;
   const [x] = a.sessions;
   const [y] = b.sessions;
-  return (onlyBegin(a) || onlyBegin(b)) && x !== undefined && y !== undefined && minuteOf(x) === minuteOf(y);
+  return x !== undefined && y !== undefined && minuteOf(x) === minuteOf(y);
 }
 
 /**
@@ -191,19 +192,27 @@ export function sameOfferTwice(a: Comparable, b: Comparable, from: string): bool
 
 export function unionSessions(...lists: ReadonlyArray<readonly Session[]>): Session[] {
   const byStart = new Map<number, Session>();
-  for (const s of lists.flat()) if (!byStart.has(Date.parse(s.start))) byStart.set(Date.parse(s.start), s);
+  for (const s of lists.flat()) {
+    const at = Date.parse(s.start);
+    const known = byStart.get(at);
+    // Eine Fassung ohne Vorbehalt gilt vor
+    if (!known || (known.maybeOff && !s.maybeOff)) byStart.set(at, s);
+  }
   return [...byStart.entries()].sort(([a], [b]) => a - b).map(([, s]) => s);
 }
 
 /**
  * Kursfortschreibung: nur wirklich vergangene Termine (vor `from`), nie abgesagte künftige (ADR 0022, Review m2). Kannte
  * der Vorstand kein Ende, waren seine Termine nur gerechnet. Sie fallen weg, sobald die Quelle alle nennt oder den Beginn
- * (Plan 0070, E3). Bis dahin sagen sie noch, dass der Kurs schon läuft.
+ * (Plan 0070, E3). Bis dahin sagen sie noch, dass der Kurs schon läuft. Ebenso ein Termin mit Vorbehalt: Reicht die neue
+ * Lesung so weit zurück, entscheidet sie, ob es ihn gab (Plan 0072, E3).
  */
 export function withPastSessions(old: Comparable, next: Draft, from: string): Session[] {
   if (old.format !== "kurs" || next.format !== "kurs") return next.sessions;
   if (old.endKnown === false && (next.endKnown || onlyBegin(next))) return next.sessions;
-  const past = old.sessions.filter((s) => berlinDay(s.start) < from);
+  const begins = Date.parse(next.sessions[0]?.start ?? "");
+  const isOpen = (s: Session) => s.maybeOff !== undefined && begins < Date.parse(s.start);
+  const past = old.sessions.filter((s) => berlinDay(s.start) < from && !isOpen(s));
   const merged = unionSessions(past, next.sessions);
   return merged.length > next.sessions.length ? merged : next.sessions;
 }
@@ -213,8 +222,10 @@ interface Side<T extends Comparable = Draft> {
   /** Beginn auf die Minute, nur Termine im Vergleichsfenster */
   minutes: Set<number>;
   days: Set<string>;
-  /** erster Beginn im Fenster auf die Minute; ohne Termin im Fenster keiner (Stufe 2, ADR 0031) */
-  first: number | undefined;
+  /**
+   * Beginn auf die Minute: der erste im Fenster, der erste ohne Vorbehalt und der allererste (Stufe 2, ADR 0031)
+   */
+  firsts: readonly number[];
   /** Berliner Uhrzeiten `HHmm` im Fenster: Entscheider bei Mehrdeutigkeit in Stufe 2 */
   clocks: Set<string>;
 }
@@ -224,15 +235,24 @@ function side<T extends Comparable>(offer: T, from: string, to: string): Side<T>
     const d = berlinDay(s.start);
     return d >= from && d <= to;
   });
-  const minutes = inWindow.map(minuteOf);
+  const starts = (sessions: readonly Session[]) => sessions.map(minuteOf).sort((a, b) => a - b);
+  const minutes = starts(inWindow);
   return {
     offer,
     minutes: new Set(minutes),
     days: new Set(inWindow.map((s) => berlinDay(s.start))),
-    first: minutes.length > 0 ? Math.min(...minutes) : undefined,
+    firsts: [minutes, starts(inWindow.filter((s) => !s.maybeOff)), starts(offer.sessions)].flatMap((all) =>
+      all.slice(0, 1),
+    ),
     clocks: new Set(inWindow.map((s) => berlinKey(s.start).slice(9))),
   };
 }
+
+/**
+ * Gleicher erster Termin? Sagt nur eine Fassung etwas zu den Ferien, beginnen beide erst danach gleich. Liegen alle
+ * übrigen Termine eines Kurses in der Pause und rücken nach, ist nur sein Beginn noch derselbe (Plan 0072, E4)
+ */
+const sameFirst = (a: Side<Comparable>, b: Side<Comparable>) => a.firsts.some((start) => b.firsts.includes(start));
 
 /** Ruhender Eintrag als vergleichbare Fassung: die Beginne als Termine ohne Dauer (nur `start` zählt im Vergleich) */
 function restingDraft(e: RestingSide): Comparable {
@@ -415,15 +435,16 @@ export function assignIds(input: {
   // Formatwechsel `kurs` ↔ `regelmaessig` (Plan 0048, E11; ändert ADR 0022, Punkt 3 nach ADR 0033, Punkt 8): Eine
   // Neuextraktion fasst denselben Kurs oft im anderen Format. Zulässig nur mit gleichem ersten Termin im Fenster, nicht
   // über gleiche Tage; die Eindeutigkeit verlangt Stufe 2 ohnehin. S0 hielt so 1–2 IDs mehr ohne falsche Übernahme.
+  // Bei einem Kurs genügt auch derselbe Beginn: Rücken nach einer Pause alle übrigen Termine nach, ist im Fenster keiner
+  // mehr gleich (Plan 0072, E4).
   const SWITCHABLE = new Set(["kurs", "regelmaessig"]);
   const stage2 = (pi: number, di: number) => {
     const p = at(P, pi);
     const d = at(D, di);
-    const sameFirst = p.first !== undefined && p.first === d.first;
     const format =
       p.offer.format === d.offer.format
-        ? jaccard(p.days, d.days) >= SAME_DAYS || sameFirst
-        : SWITCHABLE.has(p.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst;
+        ? jaccard(p.days, d.days) >= SAME_DAYS || sameFirst(p, d)
+        : SWITCHABLE.has(p.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst(p, d);
     return (
       sameProvider(pi, di) &&
       p.offer.venueId === d.offer.venueId &&
@@ -531,10 +552,9 @@ export function assignIds(input: {
   const moved = (pi: number, di: number) => {
     const p = at(P, pi);
     const d = at(D, di);
-    const sameFirst = p.first !== undefined && p.first === d.first;
     const format =
       p.offer.format === d.offer.format ||
-      (SWITCHABLE.has(p.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst);
+      (SWITCHABLE.has(p.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst(p, d));
     return (
       sameProvider(pi, di) &&
       p.offer.venueId !== d.offer.venueId &&
@@ -645,11 +665,10 @@ export function assignIds(input: {
     if (!sameRestProvider(ri, di)) return false;
     const r = at(R, ri);
     const d = draftFor(ri, di);
-    const sameFirst = r.first !== undefined && r.first === d.first;
     const format =
       r.offer.format === d.offer.format
-        ? jaccard(r.days, d.days) >= SAME_DAYS || sameFirst
-        : SWITCHABLE.has(r.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst;
+        ? jaccard(r.days, d.days) >= SAME_DAYS || sameFirst(r, d)
+        : SWITCHABLE.has(r.offer.format) && SWITCHABLE.has(d.offer.format) && sameFirst(r, d);
     // streng wie eine Dublette (Messung Plan 0061): ein gemeinsames Wort wie ein Ortsname genügt nicht, sonst erbte
     // die Gruppe zur nächsten Uhrzeit die ID einer ruhenden Schwestergruppe
     return (

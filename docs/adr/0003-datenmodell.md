@@ -1,6 +1,6 @@
 # ADR 0003 – Datenmodell: Angebote mit materialisierten Terminen
 
-Status: angenommen (2026-10-04), ID-Regel ergänzt durch ADR 0006; „Stabile IDs“ und UID-Regel ersetzt durch ADR 0022 (gespeicherte Kurz-ID), Feld `publicId` am Anbieter ergänzt durch ADR 0022; Schema `Timetable` (Fahrplanauszug) ergänzt durch ADR 0015 (Verkehrsmittel `mode` je Fahrt); ICS-Dateien aus dem Browser ergänzt durch ADR 0007 (Merkliste) und ADR 0018 (regelmäßige Reihen nach Alter); Katalog ohne Inhaltsfacetten, Felder nach Rolle ergänzt durch ADR 0024; Geo-Prüfung je Region statt fester bbox und `ring` gestrichen durch ADR 0025; Datenhorizont von `data/offers.json` 12 statt 4 Monate durch ADR 0026; „Themen und Kategorien“ teilweise abgelöst durch ADR 0030 (Hauptkategorie `category` gespeichert, Filter nur auf sie; mit Plan 0037), Kategorien auf sieben gefaltet durch ADR 0043; Alter mit Zeitraum, laufende Kurse und Geburtszeitraum ergänzt durch Plan 0053 (Nachtrag); Kalenderdateien von Kursen ohne bekanntes Ende geändert durch ADR 0048 (Nachtrag).
+Status: angenommen (2026-10-04), ID-Regel ergänzt durch ADR 0006; „Stabile IDs“ und UID-Regel ersetzt durch ADR 0022 (gespeicherte Kurz-ID), Feld `publicId` am Anbieter ergänzt durch ADR 0022; Schema `Timetable` (Fahrplanauszug) ergänzt durch ADR 0015 (Verkehrsmittel `mode` je Fahrt); ICS-Dateien aus dem Browser ergänzt durch ADR 0007 (Merkliste) und ADR 0018 (regelmäßige Reihen nach Alter); Katalog ohne Inhaltsfacetten, Felder nach Rolle ergänzt durch ADR 0024; Geo-Prüfung je Region statt fester bbox und `ring` gestrichen durch ADR 0025; Datenhorizont von `data/offers.json` 12 statt 4 Monate durch ADR 0026; „Themen und Kategorien“ teilweise abgelöst durch ADR 0030 (Hauptkategorie `category` gespeichert, Filter nur auf sie; mit Plan 0037), Kategorien auf sieben gefaltet durch ADR 0043; Alter mit Zeitraum, laufende Kurse und Geburtszeitraum ergänzt durch Plan 0053 (Nachtrag); Kalenderdateien von Kursen ohne bekanntes Ende geändert durch ADR 0048 (Nachtrag); Ferien, zu denen die Website schweigt, ergänzt durch Plan 0072 (Nachtrag).
 
 ## Entscheidung
 - Ein **Offer** ist ein Kurs, ein regelmäßiger Termin oder ein einmaliger Termin (`format: kurs | regelmaessig | einmalig`). Anmeldung (`mit-/ohne-anmeldung`) und Kosten (`kostenlos/kostenpflichtig`) sind eigene, unabhängige Dimensionen. „Offener Treff“ heißt `regelmaessig` + `ohne-anmeldung`.
@@ -27,3 +27,9 @@ Status: angenommen (2026-10-04), ID-Regel ergänzt durch ADR 0006; „Stabile ID
 
 - `sessions[]` enthält bei einem Kurs nur Termine, die der Anbieter nennt oder die aus Beginn und genanntem Ende folgen. Kennt niemand das Ende (`endKnown: false`), steht dort nur der belegte Beginn. Regelmäßige Angebote rechnet die Pipeline weiter bis zum Horizont.
 - In der Kalenderdatei eines solchen Kurses entfällt die Nummer im Titel („(1/50)“), denn die Gesamtzahl kennt niemand. Die Beschreibung sagt „Kurs, weitere Termine beim Anbieter“.
+
+## Nachtrag (2026-12-27, Plan 0072): Ferien, zu denen die Website schweigt
+
+- „Die Pipeline berücksichtigt Ferien und Ausfälle“ heißt jetzt: nur, was die Website sagt. Schweigt sie, steht der Termin da und trägt `maybeOff` mit dem Namen der Ferien oder des Feiertags. Kachel, Detail und Kalenderdatei sagen dann, dass man vorher nachfragen soll.
+- `endMayShift` steht an einem Kurs, dessen letzter Termin sich nur aus der Anzahl ergibt und der so einen Termin hat: Fällt einer aus, endet er später.
+- Trägt ein Kurs so einen Termin, entfällt in der Kalenderdatei die Nummer im Titel („(3/15)“), denn sie verschöbe sich.

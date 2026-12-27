@@ -1,5 +1,16 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { type ExpandWindow, expandSchedule, fitCount, holidayPause, Schedule, withStatedSpan } from "./schedule.ts";
+import { describe, expect, it } from "vitest";
+import {
+  confirmed,
+  type ExpandWindow,
+  expandSchedule,
+  fitCount,
+  hasDoubt,
+  isPauseOpen,
+  Schedule,
+  statedPause,
+  withoutGuessedEnd,
+  withStatedSpan,
+} from "./schedule.ts";
 
 const WINDOW: ExpandWindow = {
   to: "2026-12-31",
@@ -47,7 +58,7 @@ describe("expandSchedule", () => {
     });
   });
 
-  it("weekly: Ferien bleiben ohne skipHolidays, until begrenzt", () => {
+  it("weekly: „auch in den Ferien“ lässt sie stehen, until begrenzt", () => {
     const s = {
       kind: "weekly",
       weekdays: ["WE"],
@@ -173,14 +184,17 @@ describe("expandSchedule", () => {
   });
 });
 
-/** Herbst- und Weihnachtsferien 2026/27 mit ihren Feiertagen, dazu ein Feiertag außerhalb der Ferien */
+/** Herbst- und Weihnachtsferien 2026/27 mit ihren Feiertagen, dazu zwei Feiertage außerhalb der Ferien */
 const FREE: Record<string, string> = {
   ...Object.fromEntries(["02", "03", "04", "05", "06"].map((d) => [`2026-11-${d}`, "Herbstferien"])),
-  ...Object.fromEntries(["24", "28", "29", "30", "31"].map((d) => [`2026-12-${d}`, "Weihnachtsferien"])),
-  ...Object.fromEntries(["04", "05", "07", "08"].map((d) => [`2027-01-${d}`, "Weihnachtsferien"])),
+  "2026-12-24": "Weihnachtsferien",
   "2026-12-25": "1. Weihnachtsfeiertag",
+  "2026-12-26": "2. Weihnachtsfeiertag",
+  ...Object.fromEntries(["27", "28", "29", "30", "31"].map((d) => [`2026-12-${d}`, "Weihnachtsferien"])),
   "2027-01-01": "Neujahr",
+  ...Object.fromEntries(["02", "03", "04", "05"].map((d) => [`2027-01-${d}`, "Weihnachtsferien"])),
   "2027-01-06": "Heilige Drei Könige",
+  ...Object.fromEntries(["07", "08"].map((d) => [`2027-01-${d}`, "Weihnachtsferien"])),
   "2027-03-26": "Karfreitag",
   "2027-05-06": "Christi Himmelfahrt",
 };
@@ -193,98 +207,294 @@ const weekly = (over: object) =>
     skipHolidays: false,
     ...over,
   });
+/** Regel einer Quelle, die nichts zu den Ferien sagt */
+const silent = (over: object) => weekly({ skipHolidays: undefined, ...over });
 
-describe("holidayPause: Pausiert das Angebot in den Ferien?", () => {
-  type Offer = Parameters<typeof holidayPause>[0];
-  const event = (over: Partial<Offer>, skipHolidays = false): Offer => ({
-    schedule: weekly({ skipHolidays }),
-    format: "regelmaessig",
-    topics: ["krabbelgruppe"],
-    ...over,
+describe("expandSchedule: Was die Quelle zu den Ferien sagt", () => {
+  const until = (to: string) => ({ to, freeDays: FREE });
+  /** Tage mit Vorbehalt und der Name dazu */
+  const unsure = (s: Schedule, to = "2027-12-31") =>
+    expandSchedule(s, until(to)).flatMap((o) => (o.maybeOff ? [`${o.start.slice(5, 10)} ${o.maybeOff}`] : []));
+  const count = (s: Schedule, to: string) => expandSchedule(s, until(to)).length;
+
+  it("schweigt sie, fällt nichts weg, und jeder freie Tag nennt seinen Namen", () => {
+    // 14 Mittwoche vom 21.10. bis 20.1.
+    const wednesdays = ["11-04 Herbstferien", "12-30 Weihnachtsferien", "01-06 Heilige Drei Könige"];
+    expect(count(silent({}), "2027-01-20")).toBe(14);
+    expect(unsure(silent({}), "2027-01-20")).toEqual(wednesdays);
+    // Sagt sie etwas, ist jeder Termin sicher
+    for (const [skipHolidays, left] of [
+      [true, 11],
+      [false, 14],
+    ] as const) {
+      expect(count(weekly({ skipHolidays }), "2027-01-20")).toBe(left);
+      expect(unsure(weekly({ skipHolidays }), "2027-01-20")).toEqual([]);
+    }
+    const first = Schedule.parse({ kind: "monthly", nth: 1, weekday: "WE", start: "10:00", from: "2026-10-01" });
+    expect(unsure(first, "2027-01-31")).toEqual(["11-04 Herbstferien", "01-06 Heilige Drei Könige"]);
   });
-  const pauses = (e: Offer, page: string) => {
-    const schedule = holidayPause(e, page, FREE);
-    return schedule.kind === "dates" ? undefined : schedule.skipHolidays;
-  };
-  const course = (over: object, page = "", topics: Offer["topics"] = ["pekip"]) =>
-    holidayPause({ schedule: weekly(over), format: "kurs", topics }, page, FREE);
-  const days = (s: Schedule) =>
-    expandSchedule(s, { to: "2027-12-31", freeDays: FREE }).map((o) => o.start.slice(0, 10));
 
-  it("nennt die Seite keine Ferien, gilt eine feste Regel statt der Antwort des Modells", () => {
-    for (const guess of [true, false]) {
-      expect(pauses(event({}, guess), "mittwochs 10 Uhr")).toBe(true);
-      expect(pauses(event({ format: "kurs" }, guess), "mittwochs 10 Uhr")).toBe(false);
-      for (const topic of ["krabbelgottesdienst", "theater", "konzert", "kino", "museum"] as const)
-        expect(pauses(event({ topics: ["singen", topic] }, guess), "mittwochs 10 Uhr"), topic).toBe(false);
-      // „Kultur & Kreativ“ ist auch die Töpfergruppe im Stadtteilhaus
-      for (const topic of ["kreativ", "vorlesen", "bibliothek"] as const)
-        expect(pauses(event({ topics: [topic] }, guess), "mittwochs 10 Uhr"), topic).toBe(true);
+  it("„nicht in den Ferien“ sagt nichts über Feiertage außerhalb, „auch in den Ferien“ meint jeden Tag", () => {
+    const thursdays = { weekdays: ["TH"], from: "2026-12-10", until: "2027-05-20" };
+    const paused = weekly({ ...thursdays, skipHolidays: true });
+    // 24.12., 31.12. und 7.1. fallen aus
+    expect(count(paused, "2027-05-20")).toBe(21);
+    expect(unsure(paused)).toEqual(["05-06 Christi Himmelfahrt"]);
+    expect(count(weekly(thursdays), "2027-05-20")).toBe(24);
+    expect(unsure(weekly(thursdays))).toEqual([]);
+  });
+
+  it("genannte Ausfälle entfallen, die übrigen freien Tage behalten den Vorbehalt", () => {
+    const s = silent({ except: ["2026-12-30", "2027-01-06"] });
+    expect(count(s, "2027-01-20")).toBe(12);
+    expect(unsure(s, "2027-01-20")).toEqual(["11-04 Herbstferien"]);
+  });
+
+  it("wer mit Vorbehalt dasteht, zählt mit", () => {
+    const s = silent({ from: "2026-12-09", count: 5 });
+    expect(expandSchedule(s, until("2027-12-31")).at(-1)?.start).toBe("2027-01-06T10:00");
+    expect(unsure(s)).toEqual(["12-30 Weihnachtsferien", "01-06 Heilige Drei Könige"]);
+  });
+
+  it("der erste und der letzte Tag, den sie nennt, ist sicher", () => {
+    expect(unsure(silent({ from: "2026-11-04", until: "2026-11-11" }))).toEqual([]);
+    expect(unsure(silent({ from: "2026-10-28", until: "2026-11-04" }))).toEqual([]);
+    expect(unsure(silent({ from: "2026-11-04", count: 2 }))).toEqual([]);
+    // Bei einer laufenden Gruppe ist `from` nur „ab heute“
+    expect(unsure(silent({ from: "2026-11-04" }), "2026-11-30")).toEqual(["11-04 Herbstferien"]);
+  });
+
+  it("außer an Feiertagen und über Weihnachten: „01.10.–31.12.“ nennt nur das Quartal", () => {
+    const autumn = silent({ weekdays: ["TH"], from: "2026-10-01", until: "2026-12-31" });
+    expect(unsure(autumn)).toEqual(["11-05 Herbstferien", "12-24 Weihnachtsferien", "12-31 Weihnachtsferien"]);
+    const winter = silent({ weekdays: ["FR"], from: "2027-01-01", until: "2027-03-31" });
+    expect(unsure(winter)).toEqual(["01-01 Neujahr", "01-08 Weihnachtsferien", "03-26 Karfreitag"]);
+  });
+
+  it("aufgezählte Termine nennt sie selbst", () => {
+    expect(unsure(Schedule.parse({ kind: "dates", dates: [{ start: "2026-11-04T10:00" }] }))).toEqual([]);
+  });
+});
+
+describe("statedPause: Was das Modell zu den Ferien sagt, muss dastehen", () => {
+  const pause = (s: Schedule, text: string) => statedPause(s, text, FREE).schedule;
+
+  it("nennt der Text Ferien, gilt die Angabe", () => {
+    const said = [
+      "nicht in den Schulferien",
+      "AUCH IN DEN FERIEN!",
+      "Ferienpause bis 7.1.",
+      "nur während der Schulzeit",
+      "nur in den Schulwochen",
+    ];
+    for (const text of said)
+      for (const skipHolidays of [true, false]) {
+        const s = weekly({ skipHolidays });
+        expect(pause(s, text), text).toBe(s);
+      }
+  });
+
+  it("nennt er keine, bleibt es offen; ein Ferienprogramm zählt nicht", () => {
+    for (const text of ["mittwochs 10 Uhr", "Ferienprogramm 2027", "Ferienkurs für Schulkinder"])
+      for (const skipHolidays of [true, false]) {
+        const s = pause(weekly({ skipHolidays, count: 6 }), text);
+        expect(s, text).toEqual(weekly({ skipHolidays: undefined, count: 6 }));
+        expect(s, text).not.toHaveProperty("skipHolidays");
+      }
+  });
+
+  it("wo nichts angegeben ist, ändert sich nichts", () => {
+    const dates = Schedule.parse({ kind: "dates", dates: [{ start: "2026-11-04T10:00" }] });
+    for (const s of [dates, weekly({ skipHolidays: undefined })]) expect(pause(s, "")).toBe(s);
+  });
+
+  // Mittwochs ab 21.10.; 4.11. Herbstferien, 30.12. und 6.1. Weihnachtsferien, 2.12. Schulzeit
+  const without = (...except: string[]) =>
+    weekly({ from: "2026-10-21", until: "2027-01-20", skipHolidays: undefined, except });
+
+  it("auch ein Ausfall in den Ferien; in der Schulzeit nimmt ihn niemand nur an", () => {
+    const s = pause(without("2026-11-04", "2026-12-02"), "mittwochs 10 Uhr, 21.10. bis 20.01.");
+    expect(s).toEqual(without("2026-12-02"));
+    expect(pause(without("2026-11-04"), "mittwochs 10 Uhr")).not.toHaveProperty("except");
+  });
+
+  it("dafür genügt der Tag, ein Zeitraum in der Reihe oder ein Satz zur Pause", () => {
+    const christmas = without("2026-12-30", "2027-01-06");
+    for (const text of [
+      "nicht am 30.12.2026 und 06.01.2027",
+      "außer 24.12. – 08.01.",
+      "Weihnachtspause",
+      "über Weihnachten geschlossen",
+      "entfällt zwischen den Jahren",
+      "Vom 24.12. bis 08.01. findet die Gruppe nicht statt.",
+      "Am 30.12. und 6.1. kein Treff",
+      "Nach der Weihnachtspause geht es am 13.1. weiter",
+      "Betriebsferien vom 24.12. bis 8.1.",
+      "mittwochs 10 Uhr (Weihnachtspause, in den Osterferien kein Treff)",
+    ])
+      expect(pause(christmas, text), text).toBe(christmas);
+    // Der Zeitraum des Kurses selbst sagt nichts über Ausfälle
+    expect(pause(christmas, "21.10. – 20.01.")).not.toHaveProperty("except");
+  });
+
+  it("nimmt der Text den Tag aus, fällt er aus, auch wenn die Reihe für das Modell erst da beginnt", () => {
+    // Bei einer laufenden Gruppe setzt es den nächsten Termin als Beginn ein
+    const tuesdays = silent({ weekdays: ["TU"], from: "2026-12-29", except: ["2026-12-29", "2027-01-05"] });
+    for (const text of [
+      "Vom 24.12. bis 08.01. findet die Gruppe nicht statt.",
+      "am 29.12. und 5.1. kein Treff",
+      "(außer 29.12. & 5.1.)",
+      "Winterpause (22.12. bis einschließlich 6.1.)",
+    ])
+      expect(statedPause(tuesdays, `dienstags 9:30–11:00 Uhr\n${text}`, FREE), text).toEqual({
+        schedule: tuesdays,
+        isUnstated: false,
+      });
+    // Über die übrigen freien Tage sagt der eine nichts
+    expect(statedPause(tuesdays, "dienstags, am 29.12. kein Treff", FREE)).toEqual({
+      schedule: silent({ weekdays: ["TU"], from: "2026-12-29", except: ["2026-12-29"] }),
+      isUnstated: true,
+    });
+  });
+
+  it("wer an Feiertagen ausfällt, fällt nicht in den Ferien aus", () => {
+    const s = without("2026-11-04", "2027-01-06");
+    expect(pause(s, "Der Kurs findet an Feiertagen nicht statt.")).toEqual(without("2027-01-06"));
+  });
+
+  it("ein Satz zur Pause zählt auch, wenn ein anderer von bestimmten Ferien spricht", () => {
+    const christmas = without("2026-12-30", "2027-01-06");
+    for (const text of [
+      "Weihnachtspause bis 8.1. In den Osterferien entfällt der Treff.",
+      "In den Osterferien kein Treff\nüber Weihnachten geschlossen",
+    ])
+      expect(pause(christmas, text), text).toBe(christmas);
+    expect(pause(christmas, "In den Osterferien entfällt der Treff")).not.toHaveProperty("except");
+  });
+
+  it("dass der Kurs an einem Tag beginnt oder endet, belegt nicht, dass er da ausfällt", () => {
+    const course = (day: string) =>
+      weekly({ from: "2026-11-04", until: "2026-12-30", count: 8, skipHolidays: undefined, except: [day] });
+    for (const day of ["2026-11-04", "2026-12-30"]) {
+      expect(pause(course(day), "Mittwochs: 04.11.26 – 30.12.2026"), day).not.toHaveProperty("except");
+      expect(pause(course(day), "Mittwochs: 04.11.26 – 30.12.2026, Weihnachtspause"), day).toEqual(course(day));
     }
   });
 
-  it("nennt sie Ferien, entscheidet das Modell; ein Ferienprogramm zählt nicht", () => {
-    for (const said of ["nicht in den Schulferien", "außer Schulferien", "AUCH IN DEN FERIEN!", "Ferienpause bis 7.1."])
-      for (const guess of [true, false]) expect(pauses(event({}, guess), said), said).toBe(guess);
-    for (const other of ["Ferienprogramm 2027", "Ferienkurs für Schulkinder"])
-      expect(pauses(event({}), other), other).toBe(true);
+  it("„in den Weihnachtsferien pausiert“ sagt nichts über die übrigen Ferien", () => {
+    // Dreikönig liegt darin, die Herbstferien nicht
+    const christmas = silent({ except: ["2026-12-30", "2027-01-06"] });
+    const text = "mittwochs 10 Uhr, in den Weihnachtsferien pausiert";
+    expect(pause(weekly({ skipHolidays: true }), text)).toEqual(christmas);
+    expect(
+      pause(silent({ except: ["2026-11-04", "2026-12-30", "2027-01-06"] }), "nicht in den Weihnachtsferien"),
+    ).toEqual(christmas);
+    // Ein Kurs mit Anzahl holt nach; endet er vorher, gehen ihn die Weihnachtsferien nichts an
+    expect(pause(weekly({ skipHolidays: true, count: 12 }), text)).toEqual({ ...christmas, count: 12 });
+    expect(pause(weekly({ skipHolidays: true, count: 10 }), text)).toEqual(silent({ count: 10 }));
+    // Eine Pause ohne Ferien steht für die Tage, die das Modell aus ihr liest
+    expect(pause(weekly({ skipHolidays: true, except: ["2026-11-04"] }), `${text}, 4.11. entfällt`)).toEqual(
+      silent({ except: ["2026-11-04", "2026-12-30", "2027-01-06"] }),
+    );
+    expect(pause(weekly({ skipHolidays: false }), "auch in den Herbstferien")).toEqual(silent({}));
   });
 
-  it("ein Kurs fällt nur an Feiertagen und von Heiligabend bis Dreikönig aus", () => {
-    // Herbstferien am 4.11. finden statt, 23.12. und 13.1. auch
-    expect(days(course({ until: "2027-01-20" }))).toEqual([
-      "2026-10-21",
-      "2026-10-28",
-      "2026-11-04",
-      "2026-11-11",
-      "2026-11-18",
-      "2026-11-25",
-      "2026-12-02",
-      "2026-12-09",
-      "2026-12-16",
-      "2026-12-23",
-      "2027-01-13",
-      "2027-01-20",
+  it("nennt er Feiertage, fallen auch die außerhalb der Ferien aus", () => {
+    const thursdays = { weekdays: ["TH"], from: "2027-04-22", skipHolidays: true };
+    const except = ["2027-05-06"];
+    expect(pause(weekly(thursdays), "nicht in den Ferien und an Feiertagen")).toEqual(weekly({ ...thursdays, except }));
+    expect(pause(weekly(thursdays), "nicht an Feiertagen")).toEqual(
+      silent({ ...thursdays, skipHolidays: undefined, except }),
+    );
+    const ascension = silent({ weekdays: ["TH"], from: "2027-04-22", except });
+    expect(pause(ascension, "An Christi Himmelfahrt kein Treff")).toBe(ascension);
+    // Ein einzelner genannter Feiertag sagt nur etwas über diesen Tag
+    const both = "nicht in den Ferien; Buß- und Bettag und Christi Himmelfahrt siehe Aushang";
+    expect(pause(weekly(thursdays), both)).toEqual(weekly(thursdays));
+    expect(pause(ascension, "donnerstags 10 Uhr")).not.toHaveProperty("except");
+  });
+
+  it("was nicht dasteht, wird gemeldet", () => {
+    const isUnstated = (s: Schedule, text: string) => statedPause(s, text, FREE).isUnstated;
+    const except = ["2026-12-30"];
+    for (const [s, text, expected] of [
+      [weekly({ skipHolidays: true }), "mittwochs 10 Uhr", true],
+      [silent({ except }), "mittwochs 10 Uhr", true],
+      [silent({ except }), "in den Osterferien pausiert", true],
+      [weekly({ skipHolidays: true }), "in den Osterferien pausiert", false],
+      [weekly({ skipHolidays: true }), "nicht an Feiertagen", false],
+      [silent({ except: ["2026-12-02"] }), "mittwochs 10 Uhr", false],
+      [silent({}), "mittwochs 10 Uhr", false],
+    ] as const)
+      expect(isUnstated(s, text), text).toBe(expected);
+  });
+
+  it("oder eine Aufzählung, in der er fehlt", () => {
+    const listed = without("2026-12-30", "2027-01-06");
+    expect(pause(listed, "9.12., 16.12., 23.12., 13.1. und 20.1.")).toBe(listed);
+    expect(pause(listed, "9.12., 16.12. und 20.1.")).not.toHaveProperty("except");
+  });
+});
+
+describe("isPauseOpen, hasDoubt", () => {
+  const window = { to: "2027-03-31", from: "2026-10-21", freeDays: FREE };
+  const isOpen = (s: Schedule, text = "nicht in den Ferien") => isPauseOpen(s, text, window);
+
+  it("offen ist nur, wozu es Termine mit Vorbehalt gibt", () => {
+    expect(isOpen(silent({}))).toBe(true);
+    for (const s of [
+      weekly({ skipHolidays: true }),
+      weekly({ skipHolidays: false }),
+      silent({ until: "2026-10-28" }),
+    ]) {
+      expect(isOpen(s)).toBe(false);
+      expect(hasDoubt(s, window)).toBe(false);
+    }
+  });
+
+  it("und nur, wenn der Text von diesen Ferien spricht", () => {
+    expect(isOpen(silent({}), "mittwochs 10 Uhr")).toBe(false);
+    expect(isOpen(silent({}), "nicht in den Osterferien")).toBe(false);
+    expect(isOpen(silent({}), "in den Weihnachtsferien nur online")).toBe(true);
+  });
+
+  it("ein Feiertag außerhalb der Ferien lässt sie nicht offen", () => {
+    const may = { weekdays: ["TH"], from: "2027-04-22", until: "2027-05-20" };
+    const wide = { ...window, to: "2027-05-31" };
+    for (const s of [silent(may), weekly({ ...may, skipHolidays: true })]) {
+      expect(hasDoubt(s, wide)).toBe(true);
+      expect(isPauseOpen(s, "nicht in den Ferien", wide)).toBe(false);
+    }
+  });
+
+  it("ein Ausfall in den genannten Ferien zählt als Auskunft, einer in der Schulzeit nicht", () => {
+    const text = "in den Weihnachtsferien nur eingeschränkt";
+    expect(isOpen(silent({ except: ["2026-12-30"] }), text)).toBe(false);
+    expect(hasDoubt(silent({ except: ["2026-12-30"] }), window)).toBe(true);
+    expect(isOpen(silent({ except: ["2026-12-02"] }), text)).toBe(true);
+  });
+
+  it("meint der Text alle Ferien, genügt ein einzelner Ausfall nicht", () => {
+    expect(isOpen(silent({ except: ["2026-12-30"] }), "nicht in den Ferien")).toBe(true);
+  });
+});
+
+describe("confirmed: Was eine zweite Fassung über Termine mit Vorbehalt weiß", () => {
+  const sure = (...days: string[]) => days.map((d) => ({ start: `${d}T10:00` }));
+  const unsure = (...days: string[]) => sure(...days).map((d) => ({ ...d, maybeOff: "Weihnachtsferien" }));
+  const own = [...sure("2026-12-16"), ...unsure("2026-12-23", "2026-12-30"), ...sure("2027-01-13")];
+
+  it("nennt sie den Termin, ist er sicher", () => {
+    expect(confirmed(own, sure("2026-12-23"))).toEqual([
+      ...sure("2026-12-16", "2026-12-23"),
+      ...unsure("2026-12-30"),
+      ...sure("2027-01-13"),
     ]);
-    // Himmelfahrt am 6.5. fällt aus, der 7.1. in den Ferien nach Dreikönig nicht
-    const thursdays = { weekdays: ["TH"], from: "2026-12-17", until: "2027-05-20" };
-    const skipped = ["2026-12-24", "2026-12-31", "2027-05-06"];
-    expect(course(thursdays)).toEqual(weekly({ ...thursdays, except: skipped }));
-    // Beginnen die Ferien vor Heiligabend, findet er am 23.12. noch statt
-    const early = { schedule: weekly({ until: "2026-12-30" }), format: "kurs", topics: [] } as const;
-    const free = { ...FREE, "2026-12-23": "Weihnachtsferien" };
-    expect(holidayPause(early, "", free)).toMatchObject({ except: ["2026-12-30"] });
   });
 
-  it("mit Anzahl rückt sein Ende um die ausgefallenen Tage nach hinten", () => {
-    const course6 = course({ from: "2026-12-09", count: 6 });
-    expect(days(course6)).toEqual(["2026-12-09", "2026-12-16", "2026-12-23", "2027-01-13", "2027-01-20", "2027-01-27"]);
-    // Ein zweites Mal gelesen ändert sich nichts, und schon bekannte Ausnahmen bleiben
-    expect(holidayPause({ schedule: course6, format: "kurs", topics: [] }, "", FREE)).toEqual(course6);
-    const known = course({ from: "2026-12-09", count: 6, except: ["2027-01-20"] });
-    expect(known).toMatchObject({ except: ["2026-12-30", "2027-01-06", "2027-01-20"] });
-  });
-
-  it("auch der genannte erste und letzte Tag: „01.10.–31.12.“ nennt nur das Quartal", () => {
-    const quarter = days(course({ weekdays: ["TH"], from: "2026-10-01", until: "2026-12-31" }));
-    expect(quarter.at(-1)).toBe("2026-12-17");
-    // Neujahr und Karfreitag sind Freitage
-    const next = days(course({ weekdays: ["FR"], from: "2027-01-01", until: "2027-03-31" }));
-    expect([next[0], next.at(-1), next.length]).toEqual(["2027-01-08", "2027-03-19", 11]);
-    // In den übrigen Ferien findet der letzte Tag statt
-    expect(days(course({ from: "2026-10-28", until: "2026-11-04" }))).toEqual(["2026-10-28", "2026-11-04"]);
-  });
-
-  it("ein Kurs läuft durch, wenn nur sein Beginn belegt ist oder er ein Konzert ist", () => {
-    expect(course({ skipHolidays: true })).toEqual(weekly({}));
-    const until = "2027-01-20";
-    expect(course({ until }, "", ["konzert"])).toEqual(weekly({ until }));
-    expect(course({ until }, "auch in den Ferien")).toEqual(weekly({ until }));
-  });
-
-  it("einzelne Termine bleiben, wie sie sind", () => {
-    const schedule = Schedule.parse({ kind: "dates", dates: [{ start: "2026-11-04T10:00" }] });
-    expect(holidayPause(event({ schedule }), "", FREE)).toEqual(schedule);
+  it("fehlt er ihr, oder weiß sie es auch nicht, bleibt der Vorbehalt", () => {
+    for (const other of [[], own, sure("2026-12-16", "2027-01-13"), unsure("2026-12-23")])
+      expect(confirmed(own, other)).toEqual(own);
   });
 });
 
@@ -329,55 +539,94 @@ describe("withStatedSpan: Der Kurs geht so lange, wie es dasteht", () => {
   });
 });
 
+describe("withoutGuessedEnd: Ein Ende, das nicht dasteht, folgt nur aus Beginn und Anzahl", () => {
+  const read = silent({ from: "2026-12-09", count: 5, until: "2027-01-06" });
+  const text = "Mittwochs ab 9.12., 5 Einheiten";
+
+  it("dann läuft der Kurs, bis die Anzahl erreicht ist", () => {
+    expect(withoutGuessedEnd(read, text)).toEqual(silent({ from: "2026-12-09", count: 5 }));
+  });
+
+  it("es bleibt, wo es dasteht, die Anzahl selbst geraten ist oder die letzte Lesung beide kennt", () => {
+    for (const other of ["Mittwochs ab 9.12. bis 6. Januar, fünf Einheiten", "Mittwochs ab 9.12."])
+      expect(withoutGuessedEnd(read, other), other).toBe(read);
+    if (read.kind !== "dates") expect(withoutGuessedEnd(read, text, read)).toBe(read);
+    for (const s of [
+      silent({ count: 5 }),
+      silent({ until: "2027-01-06" }),
+      Schedule.parse({ kind: "dates", dates: [{ start: "2026-12-09T10:00" }] }),
+    ])
+      expect(withoutGuessedEnd(s, text)).toBe(s);
+  });
+});
+
 describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
-  const otherwise = vi.fn((s: Schedule) => s);
-  const fit = (s: Schedule, text = "") => fitCount(s, text, FREE, otherwise);
-  beforeEach(() => otherwise.mockClear());
+  const day = (iso = "") => `${iso.slice(8)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+  /** So stünde es da */
+  const said = (s: Schedule) => (s.kind === "dates" ? "" : `${day(s.from)}–${day(s.until)}, ${s.count} Termine`);
+  const fit = (s: Schedule, text = said(s)) => fitCount(s, text, FREE);
 
   it("die Anzahl zeigt, was ausfällt, und bleibt an der Regel", () => {
     const until = "2027-01-20";
     // Mittwochs vom 21.10. bis 20.01.: 14 Wochen, davon eine in den Herbstferien und zwei über Weihnachten
     const open = weekly({ until, count: 12, except: ["2026-12-30", "2027-01-06"] });
-    const paused = weekly({ until, count: 11, skipHolidays: true });
-    for (const skipHolidays of [true, false]) {
+    const paused = weekly({ until, count: 11, except: ["2026-11-04", "2026-12-30", "2027-01-06"] });
+    for (const skipHolidays of [true, false, undefined]) {
       expect(fit(weekly({ until, count: 12, skipHolidays }))).toEqual(open);
       expect(fit(weekly({ until, count: 11, skipHolidays }))).toEqual(paused);
+      expect(fit(weekly({ until, count: 14, skipHolidays }))).toEqual(weekly({ until, count: 14 }));
     }
     // Ein zweites Mal gelesen ändert sich nichts
     for (const same of [open, paused]) expect(fit(same)).toEqual(same);
-    expect(otherwise).not.toHaveBeenCalled();
   });
 
-  it("fällt nach der Anzahl nichts aus, gilt das nur, wenn sie dasteht: Errechnet geht sie immer auf", () => {
+  it("auch zu Feiertagen außerhalb der Ferien: 30.04.–18.06., 6 Einheiten", () => {
+    const fridays = { weekdays: ["TH"], from: "2027-04-29", until: "2027-05-20" };
+    expect(fit(weekly({ ...fridays, count: 3, skipHolidays: true }))).toEqual(
+      weekly({ ...fridays, count: 3, except: ["2027-05-06"] }),
+    );
+  });
+
+  it("eine Anzahl, die nicht dasteht, hat das Modell ausgerechnet: Sie verriete, was niemand gesagt hat", () => {
     // Acht Mittwoche vom 11.11. bis 30.12., auch zwischen den Jahren
     const s = { from: "2026-11-11", until: "2026-12-30" };
     for (const skipHolidays of [true, false]) {
       const read = fit(weekly({ ...s, count: 8, skipHolidays }), "11.11.26 - 30.12.2026 (insgesamt 8 Einheiten)");
       expect(read).toEqual(weekly({ ...s, count: 8 }));
     }
-    expect(otherwise).not.toHaveBeenCalled();
-    expect(fit(weekly({ ...s, count: 8 }), "11.11.26 - 30.12.2026, max. 8 Paare")).toEqual(weekly(s));
-    expect(otherwise).toHaveBeenCalledExactlyOnceWith(weekly(s));
+    for (const count of [7, 8])
+      expect(fit(silent({ ...s, count }), "11.11.26 - 30.12.2026, max. 8 Paare")).toEqual(silent(s));
+    // Steht eine andere da, gilt die
+    expect(fit(silent({ ...s, count: 6 }), "11.11.26 - 30.12.2026 (7 Einheiten)")).toEqual(
+      weekly({ ...s, count: 7, except: ["2026-12-30"] }),
+    );
+    expect(fit(silent({ ...s, count: 6 }), "11.11.26 - 30.12.2026 (4 Einheiten)")).toEqual(silent(s));
+  });
+
+  it("sagt der Text, dass es in den Ferien ausfällt, wird zuerst damit gerechnet", () => {
+    // Elf Donnerstage, zwei in den Pfingstferien; am 6.5., Christi Himmelfahrt, findet er statt
+    const thursdays = { weekdays: ["TH"], from: "2027-04-15", until: "2027-06-24", count: 9 };
+    const freeDays = { ...FREE, "2027-05-20": "Pfingstferien", "2027-05-27": "Pfingstferien" };
+    const text = "Do 15.04.–24.06.2027, 9 Termine, nicht in den Ferien";
+    const fitted = (skipHolidays?: boolean) => fitCount(weekly({ ...thursdays, skipHolidays }), text, freeDays);
+    expect(fitted(true)).toEqual(weekly({ ...thursdays, except: ["2027-05-20", "2027-05-27"] }));
   });
 
   it("Hat das Modell die Anzahl übersehen, gilt die einzige, die dasteht, sofern sie aufgeht", () => {
     // Mittwochs vom 21.10. bis 25.11.: sechs Wochen, davon eine in den Herbstferien
     const s = weekly({ until: "2026-11-25" });
     const text = "Mittwoch 21.10.2026 - 25.11.2026\n10 Uhr - 11 Uhr";
-    expect(fit(s, `${text} (5 Einheiten)`)).toEqual({ ...s, count: 5, skipHolidays: true });
+    expect(fit(s, `${text} (5 Einheiten)`)).toEqual({ ...s, count: 5, except: ["2026-11-04"] });
     expect(fit(s, `${text} (6 Einheiten)`)).toEqual({ ...s, count: 6 });
     expect(fit(s, `${text} (5 Einheiten), 1x wöchentlich`)).toMatchObject({ count: 5 });
-    expect(otherwise).not.toHaveBeenCalled();
     // geht nicht auf, zwei Anzahlen, keine: Es bleibt beim Ende
     for (const none of ["(4 Einheiten)", "(12 Einheiten)", "(5 Einheiten oder 6 Termine)", ""])
       expect(fit(s, `${text} ${none}`), none).toEqual(s);
-    expect(otherwise).toHaveBeenCalledTimes(4);
   });
 
   it("Ausnahmen der Seite zählen mit", () => {
-    const except = ["2026-10-28"];
-    const s = { until: "2026-11-25", except };
-    expect(fit(weekly({ ...s, count: 4 }))).toEqual(weekly({ ...s, count: 4, skipHolidays: true }));
+    const s = { until: "2026-11-25", except: ["2026-10-28"] };
+    expect(fit(weekly({ ...s, count: 4 }))).toEqual(weekly({ ...s, count: 4, except: ["2026-10-28", "2026-11-04"] }));
     expect(fit(weekly({ ...s, count: 5 }))).toEqual(weekly({ ...s, count: 5 }));
   });
 
@@ -385,42 +634,34 @@ describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
     // 04.11. liegt in den Ferien: vier Wochen, drei Termine, aber der letzte Tag gehört dazu
     const s = { from: "2026-10-14", until: "2026-11-04" };
     expect(fit(weekly({ ...s, count: 3 }))).toEqual(weekly(s));
-    expect(otherwise).toHaveBeenCalledExactlyOnceWith(weekly(s));
     // Fällt das genannte Ende auf einen anderen Wochentag, zählt nur die Anzahl
-    expect(fit(weekly({ ...s, until: "2026-11-06", count: 3 }))).toMatchObject({ skipHolidays: true, count: 3 });
+    expect(fit(weekly({ ...s, until: "2026-11-06", count: 3 }))).toMatchObject({ except: ["2026-11-04"], count: 3 });
   });
 
   it("auch „01.10.–31.12., 11 Termine“ geht auf: Silvester ist nur das Ende des Quartals", () => {
     const thursdays = weekly({ weekdays: ["TH"], from: "2026-10-01", until: "2026-12-31", count: 11 });
-    expect(fit(thursdays)).toEqual({ ...thursdays, skipHolidays: true });
+    expect(fit(thursdays)).toEqual({ ...thursdays, except: ["2026-11-05", "2026-12-24", "2026-12-31"] });
     const fridays = weekly({ weekdays: ["FR"], from: "2027-01-01", until: "2027-03-31", count: 11 });
     expect(fit(fridays)).toEqual({ ...fridays, except: ["2027-01-01", "2027-03-26"] });
-    expect(otherwise).not.toHaveBeenCalled();
   });
 
-  it("geht es mit keiner Lesart auf, gilt das Ende, und `otherwise` entscheidet über die Ferien", () => {
-    // 12 oder 11 Termine wären möglich; 14 zählt auch die Tage über Weihnachten, meist hat das Modell sie ausgerechnet
-    for (const count of [13, 14])
-      for (const skipHolidays of [true, false]) {
-        const s = { until: "2027-01-20", skipHolidays };
-        expect(fit(weekly({ ...s, count }))).toEqual(weekly(s));
-        expect(otherwise).toHaveBeenLastCalledWith(weekly(s));
-      }
+  it("geht es mit keiner Lesart auf, gilt das Ende, und zu den Ferien, was die Seite sagt", () => {
+    // 11, 12 oder 14 Termine wären möglich
+    for (const skipHolidays of [true, false, undefined]) {
+      const s = { until: "2027-01-20", skipHolidays };
+      expect(fit(weekly({ ...s, count: 13 }))).toEqual(weekly(s));
+    }
   });
 
   it("hat der Zeitraum für die Anzahl keinen Platz oder zu viel, bleibt sie stehen: Es gilt, was zuerst erreicht ist", () => {
     for (const count of [3, 9]) {
       const s = weekly({ until: "2026-11-25", count });
       expect(fit(s)).toEqual(s);
-      expect(otherwise).toHaveBeenLastCalledWith(s);
     }
   });
 
-  it("ohne Ende, ohne Anzahl und bei einzelnen Tagen entscheidet nur `otherwise`", () => {
+  it("ohne Ende, ohne Anzahl und bei einzelnen Tagen verrät sie nichts", () => {
     const dates = Schedule.parse({ kind: "dates", dates: [{ start: "2026-10-21T10:00" }] });
-    for (const s of [weekly({ count: 5 }), weekly({ until: "2026-11-25" }), dates]) {
-      expect(fit(s)).toBe(s);
-      expect(otherwise).toHaveBeenLastCalledWith(s);
-    }
+    for (const s of [weekly({ count: 5 }), weekly({ until: "2026-11-25" }), dates]) expect(fit(s)).toBe(s);
   });
 });

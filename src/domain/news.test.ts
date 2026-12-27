@@ -138,6 +138,12 @@ describe("offersInWeek", () => {
     expect(offersInWeek(pekip, new Date("2026-10-20T12:00:00+02:00"))).toEqual([]);
   });
 
+  it("zählt auch einen Termin in Ferien, zu denen die Website schweigt (Plan 0072)", () => {
+    const treff = byKey("krabbeltreff");
+    const sessions = treff.sessions.map((s) => ({ ...s, maybeOff: "Herbstferien" }));
+    expect(keys(offersInWeek([{ ...treff, sessions }], FIXTURE_NOW))).toEqual(["krabbeltreff"]);
+  });
+
   it("zählt einen Termin, der genau jetzt beginnt", () => {
     expect(keys(offersInWeek([byKey("babymassage-workshop")], new Date("2026-10-17T10:00:00+02:00")))).toEqual([
       "babymassage-workshop",

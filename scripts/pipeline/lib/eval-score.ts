@@ -11,7 +11,7 @@ import { categoriesOf, fallbackCategory } from "../../../src/domain/topics.ts";
 import { buildOffers, HORIZON_MONTHS } from "./build-offers.ts";
 import { Candidate, type Source } from "./candidate.ts";
 import type { CallRecord } from "./extract.ts";
-import { type RawEvent, UnitState } from "./raw.ts";
+import { type JoinedEvent, UnitState } from "./raw.ts";
 import { listedOffers } from "./running-courses.ts";
 import { similarTitle } from "./similar.ts";
 import { asRead } from "./wording.ts";
@@ -78,6 +78,8 @@ export const EvalOffer = z.strictObject({
   topics: OfferFields.shape.topics,
   availability: z.strictObject({ status: OfferFields.shape.availability.shape.status }),
   starts: z.array(Instant).min(1),
+  /** davon die mit Hinweis: Die Seite sagt nicht, ob sie in den Ferien stattfinden (Plan 0072) */
+  maybeOff: z.array(Instant).optional(),
 });
 export type EvalOffer = z.infer<typeof EvalOffer>;
 
@@ -117,8 +119,9 @@ export function toEvalOffers(offers: readonly Offer[], window: Window): EvalOffe
   return listedOffers(offers)
     .map(asRead)
     .flatMap((o) => {
-      const starts = o.sessions.map((s) => s.start).filter((s) => inWindow(s, window));
-      if (starts.length === 0) return [];
+      const sessions = o.sessions.filter((s) => inWindow(s.start, window));
+      if (sessions.length === 0) return [];
+      const maybeOff = sessions.flatMap((s) => (s.maybeOff ? [s.start] : []));
       return [
         {
           ...(o.id ? { id: o.id } : {}),
@@ -131,7 +134,8 @@ export function toEvalOffers(offers: readonly Offer[], window: Window): EvalOffe
           category: o.category ?? fallbackCategory(o.topics),
           topics: o.topics,
           availability: { status: o.availability.status },
-          starts,
+          starts: sessions.map((s) => s.start),
+          ...(maybeOff.length > 0 ? { maybeOff } : {}),
         },
       ];
     });
@@ -143,7 +147,7 @@ export function toEvalOffers(offers: readonly Offer[], window: Window): EvalOffe
  * und zählt nur für die Übernahme aus dem Vorstand, die es hier nicht gibt).
  */
 export function predictOffers(p: {
-  events: readonly RawEvent[];
+  events: readonly JoinedEvent[];
   provider: Provider;
   today: string;
   freeDays: Readonly<Record<string, string>>;
@@ -186,6 +190,8 @@ interface Hits {
 }
 export interface CaseScore {
   sessions: Count;
+  /** davon die mit Hinweis (Plan 0072): In `sessions` fielen viele falsche kaum auf */
+  hints: Count;
   offers: Count;
   fields: Record<Field, Hits>;
   /** vorhergesagte Angebote, deren `category` zu keinem ihrer Themen passt (Plan 0037, E10); Bezug `offers.predicted` */
@@ -214,7 +220,10 @@ const emptyFields = (): Record<Field, Hits> => ({
   topics: { hits: 0, total: 0 },
   category: { hits: 0, total: 0 },
 });
-const sessionKey = (venueId: string, start: string) => `${venueId}|${Date.parse(start)}`;
+const hasHint = ({ maybeOff = [] }: EvalOffer, start: string) =>
+  maybeOff.some((s) => Date.parse(s) === Date.parse(start));
+/** Ein falscher oder fehlender Hinweis ist ein falscher Termin */
+const sessionKey = (o: EvalOffer, start: string) => `${o.venueId}|${Date.parse(start)}|${hasHint(o, start)}`;
 const sameTopics = (a: readonly string[], b: readonly string[]) =>
   a.length === b.length && [...a].sort().join() === [...b].sort().join();
 const fieldHit: Record<Field, (a: EvalOffer, b: EvalOffer) => boolean> = {
@@ -227,8 +236,8 @@ const fieldHit: Record<Field, (a: EvalOffer, b: EvalOffer) => boolean> = {
 };
 
 /**
- * Bewertung eines Falls: Termine 1:1 über Ort und Beginn (bei mehreren Angeboten am selben Ort und Beginn zuerst
- * Paare mit ähnlichem Titel), Angebote 1:1 über die meisten gemeinsamen Termine, Feldtreffer je Angebotspaar.
+ * Bewertung eines Falls: Termine 1:1 über Ort, Beginn und Hinweis (bei mehreren Angeboten am selben Ort und Beginn
+ * zuerst Paare mit ähnlichem Titel), Angebote 1:1 über die meisten gemeinsamen Termine, Feldtreffer je Angebotspaar.
  */
 export function scoreCase(
   expected: readonly EvalOffer[],
@@ -239,7 +248,7 @@ export function scoreCase(
     const m = new Map<string, number[]>();
     offers.forEach((o, i) => {
       for (const s of o.starts) {
-        const k = sessionKey(o.venueId, s);
+        const k = sessionKey(o, s);
         m.set(k, [...(m.get(k) ?? []), i]);
       }
     });
@@ -250,9 +259,11 @@ export function scoreCase(
   // gemeinsame Termine je Angebotspaar, Schlüssel "e|p"
   const shared = new Map<string, { ei: number; pi: number; n: number }>();
   let matched = 0;
+  let hints = 0;
   for (const [key, es] of exp) {
     const ps = [...(pred.get(key) ?? [])];
     const open = [...es];
+    if (key.endsWith("|true")) hints += Math.min(es.length, ps.length);
     const pair = (ei: number, pi: number) => {
       const k = `${ei}|${pi}`;
       shared.set(k, { ei, pi, n: (shared.get(k)?.n ?? 0) + 1 });
@@ -286,8 +297,10 @@ export function scoreCase(
     }
   }
   const count = (offers: readonly EvalOffer[]) => offers.reduce((n, o) => n + o.starts.length, 0);
+  const countHints = (offers: readonly EvalOffer[]) => offers.reduce((n, o) => n + (o.maybeOff?.length ?? 0), 0);
   return {
     sessions: { expected: count(expected), predicted: count(predicted), matched },
+    hints: { expected: countHints(expected), predicted: countHints(predicted), matched: hints },
     offers: { expected: expected.length, predicted: predicted.length, matched: usedE.size },
     fields,
     categoryConflicts: predicted.filter((o) => !categoriesOf(o.topics).includes(o.category)).length,
@@ -309,6 +322,7 @@ export interface Summary {
   calls: number;
   callsValid: number;
   sessions: Count;
+  hints: Count;
   offers: Count;
   recall: number | null;
   precision: number | null;
@@ -334,6 +348,7 @@ const add = (a: Count, b: Count): Count => ({
 export function summarize(results: readonly CaseResult[]): Summary {
   const zero: Count = { expected: 0, predicted: 0, matched: 0 };
   const sessions = results.reduce((s, r) => add(s, r.score.sessions), zero);
+  const hints = results.reduce((s, r) => add(s, r.score.hints), zero);
   const offers = results.reduce((s, r) => add(s, r.score.offers), zero);
   const fields = emptyFields();
   for (const r of results)
@@ -348,6 +363,7 @@ export function summarize(results: readonly CaseResult[]): Summary {
     calls: calls.length,
     callsValid: calls.filter((c) => c.result === "ok").length,
     sessions,
+    hints,
     offers,
     recall: ratio(sessions.matched, sessions.expected),
     precision: ratio(sessions.matched, sessions.predicted),
@@ -374,7 +390,7 @@ export function promptHash(parts: { prompt: string; schema: string }): string {
 }
 
 export const RESULTS_HEADER = [
-  "| Datum | Modell | Prompt-Hash | Fälle gültig | Aufrufe gültig | Termine R | Termine P | Angebote R | Angebote P | format | Platzstand | cost | registration | topics | category | Kat. ohne Thema | Kosten (USD, Schätzung) | Dauer | je Fall (Termine R/P in %, FP = falsch positive Termine, fehlverortet = Angebote an fremdem Ort) |",
+  "| Datum | Modell | Prompt-Hash | Fälle gültig | Aufrufe gültig | Termine R | Termine P | Angebote R | Angebote P | format | Platzstand | cost | registration | topics | category | Kat. ohne Thema | Kosten (USD, Schätzung) | Dauer | je Fall (Termine R/P in %, FP = falsch positive Termine, fehlverortet = Angebote an fremdem Ort), zuletzt alle Termine mit Hinweis |",
   "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
 ].join("\n");
 
@@ -391,6 +407,11 @@ function perCase(r: CaseResult): string {
   if (s.expected === 0) return `${name} FP ${s.predicted}${misplaced}`;
   return `${name} ${pct(ratio(s.matched, s.expected))}/${pct(ratio(s.matched, s.predicted))}${misplaced}`;
 }
+
+const hintPart = ({ expected, predicted, matched }: Count) =>
+  expected + predicted === 0
+    ? ""
+    : `; mit Hinweis ${pct(ratio(matched, expected))}/${pct(ratio(matched, predicted))} (${matched} von ${expected}, ${predicted} geliefert)`;
 
 /** Eine Tabellenzeile für `evals/results.md`. */
 export function resultsRow(
@@ -413,7 +434,8 @@ export function resultsRow(
     hitPct({ hits: s.categoryConflicts, total: s.offers.predicted }),
     `$${s.costUsd.toFixed(2)}`,
     `${Math.round(s.durationMs / 1000)} s`,
-    results.map(perCase).join("; "),
+    // ohne eigene Spalte wie `fehlverortet`
+    `${results.map(perCase).join("; ")}${hintPart(s.hints)}`,
   ];
   return `| ${cells.join(" | ")} |`;
 }

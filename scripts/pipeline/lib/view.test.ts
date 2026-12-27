@@ -73,6 +73,20 @@ describe("viewOf", () => {
     expect(shown(rows).slice(1, 3)).toEqual(["2| Dienstags", "3| [bekannt: gehört nicht dazu]"]);
   });
 
+  it("zeigt einen Satz zu Ferien oder einer Pause immer: Er gilt oft auch für ein neues Angebot weit weg (Plan 0072)", () => {
+    const rule = "Unsere Kurse finden nicht in den Schulferien statt.";
+    const before = [HEADER, rule, "Weihnachtspause bis 8. Januar", "Unser Team", ...page(20).slice(1)];
+    const at = places(20).map(([[from, to] = [0, 0]]): Range[] => [[from + 3, to + 3]]);
+    const rows = follow(before, before.with(-2, "Leitung neu"), at, { explained: [2, 3, 4] });
+    expect(shown(rows).slice(1, 4)).toEqual([
+      `2| ${rule}`,
+      "3| Weihnachtspause bis 8. Januar",
+      "4| [bekannt: gehört nicht dazu]",
+    ]);
+    // Zu beantworten ist er dort nicht noch einmal
+    expect(hot(rows)).not.toContain(2);
+  });
+
   it("nennt alle Angebote, denen eine Zeile gehört", () => {
     const before = [
       HEADER,

@@ -3,7 +3,7 @@
  * und die Fundstellen (Plan 0071).
  */
 
-import { isIsoDate, isoWeekday, toBerlinIso } from "../../../src/domain/time.ts";
+import { daysBetween, isIsoDate, isoWeekday, toBerlinIso } from "../../../src/domain/time.ts";
 
 export interface TextDate {
   day: number;
@@ -111,6 +111,21 @@ export function statedDays(source: string): Set<string> {
   return new Set([...printedDays(text), ...yearSlips(text)]);
 }
 
+/** Steht dieser Tag (`JJJJ-MM-TT`) dabei, mit oder ohne Jahr? */
+export const namesDate = (stated: ReadonlySet<string>, day: string | undefined): boolean =>
+  day !== undefined && (stated.has(day) || stated.has(day.slice(5)));
+
+/** Ein genannter Tag mit Jahr; fehlt es (`MM-TT`), ist der gemeint, der diesem Tag am nächsten liegt */
+export function nearestDate(stated: string, day: string): string | undefined {
+  if (stated.length === 10) return stated;
+  const distance = (d: string) => Math.abs(daysBetween(day, d));
+  const year = Number(day.slice(0, 4));
+  return [year - 1, year, year + 1]
+    .map((y) => `${y}-${stated}`)
+    .filter(isIsoDate)
+    .sort((a, b) => distance(a) - distance(b))[0];
+}
+
 /** Die Tage, die so dastehen: `JJJJ-MM-TT`, ohne Jahr `MM-TT`; auf Kursseiten steht es oft nicht dabei */
 export function printedDays(source: string): Set<string> {
   const text = source.replace(PAGE_CLOCK, " ");
@@ -149,10 +164,16 @@ const statedSpans = (text: string) =>
 /** Auch über Neujahr */
 const covers = ({ from, to }: { from: string; to: string }, own: string) =>
   from <= to ? from <= own && own <= to : from <= own || own <= to;
+/** Der Zeitraum mit den Jahren, in denen er um diesen Tag liegt */
+const datedFor = ({ from, to }: { from: string; to: string }, day: string) => {
+  const [year, own] = [Number(day.slice(0, 4)), day.slice(5)];
+  return { from: `${year - (from > own ? 1 : 0)}-${from}`, until: `${year + (to < own ? 1 : 0)}-${to}` };
+};
 
-/** Liegt der Tag (`JJJJ-MM-TT`) in einem Zeitraum, von dem der Text nur Anfang und Ende nennt („Fr 08.01. – 05.02.27“)? */
-export const inStatedSpan = (text: string, day: string): boolean =>
-  statedSpans(text).some((span) => covers(span, day.slice(5)));
+/** Zeiträume um diesen Tag (`JJJJ-MM-TT`), von denen der Text nur Anfang und Ende nennt („Fr 08.01. – 05.02.27“) */
+export const spansAround = (text: string, day: string): Array<{ from: string; until: string }> =>
+  statedSpans(text).flatMap((span) => (covers(span, day.slice(5)) ? [datedFor(span, day)] : []));
+export const inStatedSpan = (text: string, day: string): boolean => spansAround(text, day).length > 0;
 
 /**
  * Zeitraum, der an diesem Tag beginnt („20.11. – 22.01.“). Beginnt dort keiner, und der Tag steht auch nicht für sich da,
@@ -168,10 +189,8 @@ export function statedSpan(text: string, day: string): { from: string; until: st
     starting.length > 0 || alone.has(day) || alone.has(own) ? starting : spans.filter((s) => covers(s, own));
   const [span] = fitting;
   if (!span || fitting.some((s) => s.from !== span.from || s.to !== span.to)) return undefined;
-  const year = Number(day.slice(0, 4));
-  const from = `${year - (span.from > own ? 1 : 0)}-${span.from}`;
-  const until = `${year + (span.to < own ? 1 : 0)}-${span.to}`;
-  return isIsoDate(from) && isIsoDate(until) ? { from, until } : undefined;
+  const dated = datedFor(span, day);
+  return isIsoDate(dated.from) && isIsoDate(dated.until) ? dated : undefined;
 }
 
 /** Ausgeschrieben, auch „montags“ und „Dienstagnachmittag“ */
@@ -183,12 +202,22 @@ const WEEKDAY_SHORT = /(?<!\p{L})(?:Mo|Di|Mi|Do|Fr|Sa|So|MO|DI|MI|DO|FR|SA|SO)(?
  * „10 Stunden“ ist eine Dauer, „8 Kursstunden“ sind Termine. Wochentage zählen nur in der Mehrzahl und derselben Zeile:
  * „PEKiP 5 mittwochs“ ist die fünfte Gruppe, und in einer Tabelle steht neben dem Tag eine Altersspalte.
  */
-const COUNT =
-  /(?<![\p{L}\d.:,])(\d{1,2})(?:\s*(?:[x×]|\p{L}*(?:einheit|termin|treffen|mal(?!\p{L}))|\p{L}+stunde)|[^\S\n]*(?:(?:mon|diens|donners|frei|sams|sonn)tage|mittwoche|sonnabende)n?(?!\p{L}))/giu;
-/** Wie viele Termine der Text nennt („8 Einheiten“, „6x mittwochs“, „10 Freitage“); „max. 8 Paare“ ist keine Anzahl */
-export const statedCounts = (text: string): number[] => [
-  ...new Set([...text.matchAll(COUNT)].map(([, count]) => Number(count))),
-];
+const NUMBER_WORDS = ["zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+const COUNT = new RegExp(
+  `(?<![\\p{L}\\d.:,])(?:(\\d{1,2})\\s*(?:[x×]|\\p{L}*mal(?!\\p{L}))|(\\d{1,2}|${NUMBER_WORDS.join("|")})(?:\\s*(?:\\p{L}*(?:einheit|termin|treffen)|\\p{L}+stunde)|[^\\S\\n]*(?:(?:mon|diens|donners|frei|sams|sonn)tage|mittwoche|sonnabende)n?(?!\\p{L})))`,
+  "giu",
+);
+/**
+ * Wie viele Termine der Text nennt („8 Einheiten“, „6x mittwochs“, „Sieben Dienstage“); „max. 8 Paare“ ist keine Anzahl,
+ * „zweimal im Monat“ auch nicht
+ */
+export const statedCounts = (text: string): number[] => {
+  const numbers = [...text.matchAll(COUNT)].map(([, times, units = ""]) => {
+    const word = NUMBER_WORDS.indexOf(units.toLowerCase());
+    return word < 0 ? Number(times ?? units) : word + 2;
+  });
+  return [...new Set(numbers)];
+};
 
 const CLOCK = new RegExp(
   [

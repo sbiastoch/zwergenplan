@@ -3,7 +3,8 @@
  * (Vorschauseiten in scripts/lib/share-pages.ts) dieselben Schreibweisen nutzen. Uhrzeiten in Berlin über time.ts.
  */
 import { DEFAULT_AGE } from "./age.ts";
-import type { AgeRange, Session } from "./schema.ts";
+import { mayDrop } from "./agenda.ts";
+import type { AgeRange, Offer, Session } from "./schema.ts";
 import type { SiteOffer } from "./site-data.ts";
 import { berlinKey } from "./time.ts";
 
@@ -63,6 +64,25 @@ export function clock(instant: string): string {
 /** „10:00–11:30“ */
 export function timeRange(session: Session): string {
   return `${clock(session.start)}–${clock(session.end)}`;
+}
+
+/** Hinweis an einem Termin in Ferien, zu denen die Website schweigt (`Session.maybeOff`, Plan 0072, E6) */
+export function maybeOffLabel(name: string): string {
+  return `${name}: nachfragen`;
+}
+
+/** Derselbe Hinweis als ganzer Satz, einmal im Detail und in der Kalenderdatei */
+export function maybeOffNote(name: string): string {
+  return `${name}: Ob es dann stattfindet, haben wir auf der Website nicht gefunden. Frag lieber vorher nach.`;
+}
+
+/**
+ * Zahl der Kurstermine: „8 Termine“. Können welche ausfallen (`mayDrop`), „bis zu 8 Termine“, es sei denn, die Quelle
+ * nennt die Anzahl selbst (`endMayShift`): Dann ist nur das Ende offen.
+ */
+export function courseCount(offer: Pick<Offer, "sessions" | "endMayShift">, many = "Termine"): string {
+  const count = plural(offer.sessions.length, "Termin", many);
+  return mayDrop(offer) && !offer.endMayShift ? `bis zu ${count}` : count;
 }
 
 export function costLabel(offer: SiteOffer): string {

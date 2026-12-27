@@ -18,6 +18,17 @@ export type OpenHoliday = z.infer<typeof OpenHoliday>;
 const SCHOOL_ONLY = /ferien|bettag/i;
 export const isPublicHoliday = (label: string): boolean => !SCHOOL_ONLY.test(label);
 
+/** In welchen Ferien liegt der Tag? Ein Feiertag liegt darin, wenn sie davor und danach weitergehen */
+export function holidaysAround(day: string, freeDays: Readonly<Record<string, string>>): string | undefined {
+  const next = (from: string, step: 1 | -1): string | undefined => {
+    let d = from;
+    while (isPublicHoliday(freeDays[d] ?? "ferien")) d = addDays(d, step);
+    return freeDays[d];
+  };
+  const before = next(day, -1);
+  return before?.endsWith("ferien") && next(day, 1) === before ? before : undefined;
+}
+
 /**
  * Freie Tage als { "YYYY-MM-DD": "Herbstferien" }. Ein Feiertag in den Ferien trägt seinen eigenen Namen. Regionale
  * Feiertage anderer Gebiete (Augsburg) zählen nicht.

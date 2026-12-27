@@ -60,7 +60,8 @@ export type OfferState =
   | { kind: "unveraendert"; lines: readonly number[] }
   /** von seinen Zeilen ist keine mehr da, und nichts Neues auf der Seite nennt Tag oder Uhrzeit */
   | { kind: "weg" }
-  | { kind: "offen" };
+  /** Das Modell muss es klären; mit `lines` steht es noch so da, nur gilt vielleicht etwas Neues auch dafür */
+  | { kind: "offen"; lines?: readonly number[] };
 
 export interface Comparison {
   /** je Angebot der letzten Lesung */
@@ -225,16 +226,23 @@ function cutAtGaps(own: readonly number[]): number[][] {
   return out;
 }
 
+/** Angebote (Index), nach denen der Lauf fragt, auch wenn ihre Stelle dasteht wie zuvor */
+interface Asked {
+  /** Anderswo hat sich etwas geändert, das zu ihnen gehört: auf ihrer Detailseite */
+  recheck?: ReadonlySet<number> | undefined;
+  /** Ein neuer Satz gilt vielleicht auch für sie */
+  concerned?: ReadonlySet<number>;
+}
+
 /**
  * Vergleicht die Seite von heute mit der letzten Lesung; `at` sind deren Fundstellen je Angebot. Zeilennummern zählen
- * außen immer ab 1, wie sie das Modell sieht; hier drinnen sind es Indizes. `recheck` sind Angebote, die offen sind, auch
- * wenn ihre Stelle dasteht wie zuvor.
+ * außen immer ab 1, wie sie das Modell sieht; hier drinnen sind es Indizes.
  */
 export function compare(
   { at, ...before }: Before & { at: readonly (readonly Range[])[] },
   lines: readonly Line[],
   past: ReadonlySet<string>,
-  recheck: ReadonlySet<number> = new Set(),
+  { recheck, concerned }: Asked = {},
 ): Comparison {
   const { old } = before;
   const own = at.map((ranges) => numbersIn(ranges).flatMap((n) => (old[n - 1] === NOTHING ? [] : [n - 1])));
@@ -264,10 +272,11 @@ export function compare(
     const text = places.map(textOf).join("\n");
     return !namesDay(text) || !namesClock(text);
   };
-  const unchanged = intact.filter((n) => {
+  const standing = intact.filter((n) => {
     const places = found[n] ?? [];
-    return !recheck.has(n) && !places.some(touched) && !(news.size > 0 && loose(places));
+    return !recheck?.has(n) && !places.some(touched) && !(news.size > 0 && loose(places));
   });
+  const unchanged = standing.filter((n) => !concerned?.has(n));
 
   const fresh = unexplained(unchanged, unchanged);
   const timed = [...fresh].some((i) => namesDay(textOf(i)) || namesClock(textOf(i)));
@@ -275,7 +284,8 @@ export function compare(
   const leftKeys = new Set(left.map((i) => lines[i]?.key));
   const ownKeys = (n: number) => new Set((own[n] ?? []).map((i) => old[i]).filter((key) => leftKeys.has(key)));
   const states = all.map((n): OfferState => {
-    if (unchanged.includes(n)) return { kind: "unveraendert", lines: (found[n] ?? []).map((i) => i + 1) };
+    if (standing.includes(n))
+      return { kind: unchanged.includes(n) ? "unveraendert" : "offen", lines: (found[n] ?? []).map((i) => i + 1) };
     return timed || ownKeys(n).size > 0 ? { kind: "offen" } : { kind: "weg" };
   });
   const remains = states.flatMap((state, n) => {

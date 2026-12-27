@@ -1231,6 +1231,18 @@ describe("listedAt: zuerst im Zwergenplan (Plan 0043, E1)", () => {
     expect(isNewRun(prev, { format: "kurs", sessions: [later] }, "2027-02-05")).toBe(true);
   });
 
+  it("isNewRun: holt der Kurs nach, was in den Ferien ausfällt, ist er nicht neu (Plan 0072, E3)", () => {
+    const on = (...days: string[]) => days.map((d) => ({ start: `${d}T10:00:00+01:00`, end: `${d}T11:00:00+01:00` }));
+    const prev = { format: "kurs" as const, sessions: on("2027-01-12", "2027-01-26", "2027-02-09"), endKnown: true };
+    // alle zwei Wochen, drei Termine; der 9.2. liegt in den Ferien und fällt doch aus
+    const later = { format: "kurs" as const, sessions: on("2027-01-12", "2027-01-26", "2027-02-23") };
+    expect(isNewRun({ ...prev, endMayShift: true }, later, "2027-12-31")).toBe(false);
+    expect(isNewRun(prev, later, "2027-12-31")).toBe(true);
+    // Mehr Termine als genannt holt er nicht nach
+    const longer = { ...later, sessions: on("2027-01-12", "2027-01-26", "2027-02-23", "2027-03-09") };
+    expect(isNewRun({ ...prev, endMayShift: true }, longer, "2027-12-31")).toBe(true);
+  });
+
   it("das Rohformat kennt das Feld nicht: nur der Build setzt es", () => {
     expect(RawEvent.safeParse({ ...ev(), listedAt: "2026-10-05T06:00:00+02:00" }).success).toBe(false);
     expect(RawEvent.safeParse(ev()).success).toBe(true);
@@ -1530,6 +1542,185 @@ describe("Der Bestand erinnert sich (Plan 0068)", () => {
     }
   });
 
+  describe("Ferien: Schweigt die Quelle, bleibt der Termin mit einem Hinweis (Plan 0072)", () => {
+    const freeDays = Object.fromEntries(["2026-11-02", "2026-11-03", "2026-11-04"].map((d) => [d, "Herbstferien"]));
+    const rule = { kind: "weekly", weekdays: ["TU"], start: "10:00", end: "11:00", from: DAYS[0] };
+    /** Angebote einer Nacht, je Termin der Tag und dahinter „?“, wenn er einen Hinweis trägt */
+    const view = ({ file }: Built) =>
+      file.offers.map((o) => ({
+        days: o.sessions.map((s) => `${s.start.slice(5, 10)}${s.maybeOff === undefined ? "" : "?"}`).join(" "),
+        ...(o.endMayShift ? { endMayShift: true } : {}),
+      }));
+    const shown = (...events: unknown[]) => view(night("2026-10-07", events, undefined, { freeDays }));
+    const all = "10-06 10-13 10-20 10-27 11-03? 11-10 11-17";
+    const until = { ...rule, until: "2026-11-17" };
+
+    it("je nachdem, was sie sagt: Hinweis, kein Termin oder ein sicherer", () => {
+      expect(shown(course({ schedule: until }))).toEqual([{ days: all }]);
+      const [offer] = night("2026-10-07", [course({ schedule: until })], undefined, { freeDays }).file.offers;
+      expect(offer?.sessions.find((s) => s.maybeOff)?.maybeOff).toBe("Herbstferien");
+      expect(shown(course({ schedule: { ...until, skipHolidays: true } }))).toEqual([
+        { days: all.replace(" 11-03?", "") },
+      ]);
+      expect(shown(course({ schedule: { ...until, skipHolidays: false } }))).toEqual([{ days: all.replace("?", "") }]);
+    });
+
+    it("klärt sie es nach den Ferien, gilt das auch rückwirkend: Gerechnet ist nicht gewesen", () => {
+      const before = night("2026-10-28", [course({ schedule: until })], undefined, { freeDays });
+      const later = (over: object) =>
+        view(night("2026-11-11", [course({ schedule: { ...until, ...over } })], before, { freeDays }));
+      expect(later({ skipHolidays: true })).toEqual([{ days: all.replace(" 11-03?", "") }]);
+      expect(later({ skipHolidays: false })).toEqual([{ days: all.replace("?", "") }]);
+      expect(later({})).toEqual([{ days: all }]);
+      // Liest sie den Kurs erst ab dem nächsten Termin, sagt sie nichts über den vergangenen
+      expect(later({ from: "2026-11-17", skipHolidays: true })).toEqual([{ days: all }]);
+    });
+
+    it("steht der letzte Termin mit Hinweis fest, ist auch das Ende nicht mehr offen", () => {
+      const counted = { ...rule, count: 7 };
+      const before = night("2026-10-28", [course({ schedule: counted })], undefined, { freeDays });
+      expect(view(before)).toEqual([{ days: all, endMayShift: true }]);
+      const later = night("2026-11-11", [course({ schedule: { ...counted, skipHolidays: true } })], before, {
+        freeDays,
+      });
+      expect(view(later)).toEqual([{ days: all.replace(" 11-03?", "").concat(" 11-24") }]);
+    });
+
+    it("klärt sie es mitten in den Ferien, bleibt die ID, obwohl der erste Termin jetzt ein anderer ist", () => {
+      const free = Object.fromEntries(["2026-11-03", "2026-11-10"].map((d) => [d, "Herbstferien"]));
+      const nights = (first: object, then: object) => {
+        const one = night("2026-10-31", [course({ schedule: { ...rule, ...first } })], undefined, { freeDays: free });
+        return [one, night("2026-11-02", [course({ schedule: { ...rule, ...then } })], one, { freeDays: free })];
+      };
+      const silent = { from: "2026-10-31", count: 4 };
+      const clear = { ...silent, skipHolidays: true };
+      for (const [first, then, days] of [
+        [silent, clear, "11-17 11-24 12-01 12-08"],
+        [clear, silent, "11-03? 11-10? 11-17 11-24"],
+      ] as const) {
+        const [one, two] = nights(first, then);
+        expect(two && view(two).map((o) => o.days)).toEqual([days]);
+        expect(two?.file.offers.map((o) => o.id)).toEqual(one?.file.offers.map((o) => o.id));
+      }
+    });
+
+    it("auch wenn alle übrigen Termine in die Pause fallen und nachrücken", () => {
+      const free = Object.fromEntries(["2026-11-03", "2026-11-10"].map((d) => [d, "Herbstferien"]));
+      const nights = (first: object, then: object) => {
+        const one = night("2026-11-01", [course({ schedule: { ...rule, count: 6, ...first } })], undefined, {
+          freeDays: free,
+        });
+        return [
+          one,
+          night("2026-11-02", [course({ schedule: { ...rule, count: 6, ...then } })], one, { freeDays: free }),
+        ];
+      };
+      const [one, two] = nights({}, { skipHolidays: true });
+      expect(one && view(one)).toEqual([{ days: "10-06 10-13 10-20 10-27 11-03? 11-10?", endMayShift: true }]);
+      expect(two && view(two)).toEqual([{ days: "10-06 10-13 10-20 10-27 11-17 11-24" }]);
+      expect(two?.file.offers.map((o) => o.id)).toEqual(one?.file.offers.map((o) => o.id));
+    });
+
+    it("ebenso, wenn eine Gruppe nicht mehr in allen Ferien pausiert: Die Umstellung kostet keine ID", () => {
+      const group = (over: object) => course({ format: "regelmaessig", schedule: { ...rule, ...over } });
+      const before = night("2026-11-02", [group({ skipHolidays: true })], undefined, { freeDays });
+      const after = night("2026-11-03", [group({})], before, { freeDays });
+      expect(after.file.offers.map((o) => o.id)).toEqual(before.file.offers.map((o) => o.id));
+      expect(view(before)[0]?.days).toMatch(/^11-10 /);
+      expect(view(after)[0]?.days).toMatch(/^11-03\? 11-10 /);
+    });
+
+    it("auch bei Einzelangeboten, die daraus entstehen", () => {
+      const single = course({ format: "einmalig", schedule: { ...rule, until: "2026-11-10", from: "2026-10-27" } });
+      expect(shown(single).map((o) => o.days)).toEqual(["10-27", "11-03?", "11-10"]);
+    });
+
+    describe("eine zweite Fassung bestätigt diesen Tag, sie streicht ihn nicht, gleich welche wegfällt", () => {
+      const named = (days: string[], over: Record<string, unknown> = {}) =>
+        course({ schedule: dates(days.map((d) => `2026-${d}`)), ...over });
+      const silent = course({ schedule: until });
+      const without = named(["10-06", "10-13", "10-20", "10-27", "11-10", "11-17"]);
+      const withIt = named(["10-06", "10-13", "10-20", "10-27", "11-03", "11-10", "11-17"]);
+      const both = (a: unknown, b: unknown) => [shown(a, b), shown(b, a)];
+
+      it("nennt sie ihn, ist er sicher", () => {
+        const sure = [{ days: all.replace("?", "") }];
+        expect(both(silent, withIt)).toEqual([sure, sure]);
+        // ebenso unter einem anderen Titel (Dublette gleicher Quelle)
+        const days = ["10-06", "10-13", "10-20", "10-27", "11-03", "11-10", "11-17"];
+        expect(both(silent, named(days, { title: "Babymassage, dienstags" }))).toEqual([sure, sure]);
+      });
+
+      it("hat sie ohne ihn gleich viele, holt sie ihn nach: Er fällt aus", () => {
+        const counted = (schedule: object, over: Record<string, unknown> = {}) =>
+          course({ schedule: { ...rule, count: 7, ...schedule }, ...over });
+        const caughtUp = [{ days: all.replace(" 11-03?", "").concat(" 11-24") }];
+        // unter demselben und unter einem anderen Titel
+        for (const over of [{}, { title: "Babymassage, dienstags" }])
+          expect(both(counted({}), counted({ skipHolidays: true }, over))).toEqual([caughtUp, caughtUp]);
+        // auch, wenn er schon vorbei ist
+        const long = { ...rule, count: 14 };
+        const pair = [
+          course({ schedule: long }),
+          course({ schedule: { ...long, skipHolidays: true }, title: "Babymassage, dienstags" }),
+        ];
+        const past = [pair, pair.toReversed()].map((events) =>
+          view(night("2026-11-04", events, undefined, { freeDays })),
+        );
+        const days = "10-06 10-13 10-20 10-27 11-10 11-17 11-24 12-01 12-08 12-15 12-22 12-29 01-05 01-12";
+        expect(past).toEqual([[{ days }], [{ days }]]);
+        // Nennt die andere ihn ohne Vorbehalt, widersprechen sie sich, und er bleibt
+        const kept7 = [{ days: `${all.replace("?", "")} 11-24` }];
+        expect(both(withIt, counted({ skipHolidays: true }))).toEqual([kept7, kept7]);
+        // Beginnt sie erst danach, sagt sie nichts über ihn
+        const group = { format: "regelmaessig" };
+        const later = ["11-10", "11-17", "11-24", "12-01", "12-08", "12-15", "12-22", "12-29"];
+        const kept = [{ days: ["10-13 10-20 10-27 11-03?", ...later].join(" ") }];
+        expect(both(course({ schedule: until, ...group }), named(later, group))).toEqual([kept, kept]);
+      });
+
+      it("fehlt er ihr, endet sie vorher oder schweigt sie selbst, bleibt der Hinweis", () => {
+        const kept = [{ days: all }];
+        expect(both(silent, without)).toEqual([kept, kept]);
+        expect(both(silent, named(["10-06", "10-13", "10-20", "10-27"]))).toEqual([kept, kept]);
+        expect(both(silent, course({ schedule: { ...rule, until: "2026-11-10" } }))).toEqual([kept, kept]);
+      });
+    });
+
+    describe("endMayShift: Ergibt erst die Anzahl das Ende, kommt es später, wenn ein Termin ausfällt (E3)", () => {
+      const counted = course({ schedule: { ...rule, count: 7 } });
+
+      it("nur bei einem Termin mit Hinweis und nur, wenn niemand das Ende nennt", () => {
+        expect(shown(counted)).toEqual([{ days: all, endMayShift: true }]);
+        expect(shown(course({ schedule: { ...rule, count: 4 } }))).toEqual([{ days: "10-06 10-13 10-20 10-27" }]);
+        expect(shown(course({ schedule: { ...rule, count: 7, skipHolidays: false } }))).toEqual([
+          { days: all.replace("?", "") },
+        ]);
+        expect(shown(course({ schedule: { ...until, count: 7 } }))).toEqual([{ days: all }]);
+        // Der Zeitraum reicht weiter als die Anzahl: Auch dann ergibt erst sie das Ende
+        expect(shown(course({ schedule: { ...rule, until: "2026-12-15", count: 7 } }))).toEqual([
+          { days: all, endMayShift: true },
+        ]);
+      });
+
+      it("nennt eine zweite Fassung denselben letzten Termin, steht er fest", () => {
+        for (const pair of [
+          [counted, course({ schedule: until })],
+          [course({ schedule: until }), counted],
+        ])
+          expect(shown(...pair)).toEqual([{ days: all }]);
+        const same = course({ schedule: { ...rule, count: 7 }, title: "Babymassage, dienstags" });
+        expect(shown(counted, same)).toEqual([{ days: all, endMayShift: true }]);
+      });
+
+      it("ebenso, wenn sie nur den Tag in den Ferien bestätigt; fehlt er ihr, bleibt das Ende offen", () => {
+        const named = (days: string[]) => course({ schedule: dates(days.map((d) => `2026-${d}`)) });
+        expect(shown(counted, named(["10-27", "11-03", "11-10"]))).toEqual([{ days: all.replace("?", "") }]);
+        expect(shown(counted, named(["10-20", "10-27", "11-10"]))).toEqual([{ days: all, endMayShift: true }]);
+      });
+    });
+  });
+
   it("nach einer ganzen Lesung gilt einmal, was sie neu formuliert; einen bestätigten Titel zeigt sie nicht neu (E3)", () => {
     const titles = (n: Built) => n.file.offers.map((o) => [o.title, o.readTitle]);
     const reread = { freshBatches: new Set([ID]) };
@@ -1592,6 +1783,99 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     );
     expect(report.errors).toEqual([]);
     expect(file?.offers.filter((o) => o.providerId === ID)).toHaveLength(1);
+  });
+
+  describe("die eine Seite schweigt zu den Ferien, die andere sagt etwas: ein Angebot (Plan 0072, E4)", () => {
+    const freeDays = { "2026-11-04": "Herbstferien" };
+    const rule = { kind: "weekly", weekdays: ["WE"], start: "10:00", end: "11:30", from: "2026-10-07" };
+    const course = (schedule: object, over: object = {}) =>
+      ev({ schedule: { ...rule, ...schedule }, format: "kurs", ...over });
+    const open = course({ until: "2026-11-18" });
+    const listed = (days: string[], over: object = {}) =>
+      ev({
+        schedule: { kind: "dates", dates: days.map((d) => ({ start: `2026-${d}T10:00`, end: `2026-${d}T11:30` })) },
+        format: "kurs",
+        ...over,
+      });
+    const shownOn = (from: string, ...pages: unknown[]) => {
+      const catalog = catalogWith(2);
+      const raw = v2(Object.fromEntries(pages.map((e, i) => [`seite:${url(i)}`, unit([e])])));
+      const horizon = { ...MATCH.horizon, from };
+      const { batches, extracted } = batchesFromRaw({ [ID]: raw }, catalog, { ...MATCH, horizon, freeDays });
+      const { file, report } = buildOffers(
+        base({ providers: catalog, batches, perProviderStatus: true, extracted, freeDays, horizon }),
+      );
+      expect(report.errors).toEqual([]);
+      return file?.offers.map((o) => [
+        o.sessions.map((s) => `${s.start.slice(5, 10)}${s.maybeOff ? "?" : ""}`).join(" "),
+        o.endMayShift ?? false,
+      ]);
+    };
+    const shown = (...pages: unknown[]) => shownOn(MATCH.horizon.from, ...pages);
+    const DAYS = ["10-07", "10-14", "10-21", "10-28", "11-11", "11-18"];
+    const ALL = "10-07 10-14 10-21 10-28 11-04? 11-11 11-18";
+    // gleich gebaut (`mergeParts`), dann mit anderem Format (`matchUnits`)
+    const BOTH = [{}, { format: "regelmaessig" }];
+
+    it("nennt sie den Tag, findet er statt; nennt sie ihn nicht, heißt das nichts", () => {
+      for (const over of BOTH) {
+        const sure = [[ALL.replace("?", ""), false]];
+        expect(shown(open, listed([...DAYS, "11-04"], over))).toEqual(sure);
+        // Bleibt die Regel, weil sie mehr sichere Termine hat, bestätigt ihn die kurze Liste trotzdem
+        expect(shown(open, listed(["10-21", "10-28", "11-04"], over))).toEqual(sure);
+        expect(shown(open, listed(DAYS, over))).toEqual([[ALL, false]]);
+      }
+    });
+
+    it("sagt sie „nicht in den Ferien“, gilt das; ein Kurs mit Anzahl holt nach", () => {
+      for (const over of BOTH) {
+        const said = course({ until: "2026-11-18", skipHolidays: true }, over);
+        for (const pages of [
+          [open, said],
+          [said, open],
+        ])
+          expect(shown(...pages)).toEqual([[DAYS.join(" "), false]]);
+        expect(shown(course({ count: 7 }), said)).toEqual([[`${DAYS.join(" ")} 11-25`, false]]);
+      }
+    });
+
+    it("nennen beide die Anzahl, werden es nicht mehr, gleich in welcher Reihenfolge und auch mitten in den Ferien", () => {
+      const pause = { skipHolidays: true };
+      const dayOff = { except: ["2026-11-11"], skipHolidays: false };
+      for (const over of BOTH)
+        for (const [said, days, left] of [
+          [pause, `${DAYS.join(" ")} 11-25`, "11-11 11-18 11-25"],
+          [dayOff, "10-07 10-14 10-21 10-28 11-04 11-18 11-25", "11-04 11-18 11-25"],
+        ] as const) {
+          const [silent, clear] = [course({ count: 7 }), course({ count: 7, ...said }, over)];
+          for (const pages of [
+            [silent, clear],
+            [clear, silent],
+          ])
+            for (const [from, expected] of [
+              ["2026-10-05", days],
+              ["2026-11-04", left],
+            ] as const) {
+              const offers = shownOn(from, ...pages) ?? [];
+              expect(offers).toHaveLength(1);
+              // Eine Wochengruppe zeigt nur, was noch kommt
+              expect([days, expected]).toContain(offers[0]?.[0]);
+            }
+        }
+    });
+
+    it("dass ein Kurs mit Anzahl durchläuft, heißt nicht, dass die Gruppe daneben es das ganze Jahr tut", () => {
+      const few = course({ until: "2026-10-28", count: 4, skipHolidays: false });
+      expect(shown(ev({ schedule: rule }), few)?.map(([days]) => String(days).includes("11-04?"))).toEqual([true]);
+    });
+
+    it("nennt sie den letzten Termin, steht das Ende fest, sonst nicht", () => {
+      const counted = course({ count: 7 });
+      expect(shown(counted)).toEqual([[ALL, true]]);
+      expect(shown(counted, course({ until: "2026-11-18" }, { format: "regelmaessig" }))).toEqual([[ALL, false]]);
+      // Eine kurze Terminliste nennt es nicht: Fällt der Tag in den Ferien aus, kommt noch einer dazu
+      expect(shown(counted, listed(["10-21", "10-28", "11-11"]))).toEqual([[ALL, true]]);
+    });
   });
 
   it("dieselbe Stelle auf zwei Seiten, verschieden betitelt: ein Angebot (Plan 0071, E8)", () => {

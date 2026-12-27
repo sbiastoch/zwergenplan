@@ -13,6 +13,7 @@ import {
   clock,
   costLabel,
   formatFact,
+  maybeOffLabel,
   reachShort,
   registrationLabel,
   sessionDay,
@@ -134,6 +135,7 @@ export function OfferCard({
             {registrationLabel(offer)}
           </span>
           {availability && <span className={`fact avail-${offer.availability.status}`}>{availability}</span>}
+          {session.maybeOff && <span className="fact warn">{maybeOffLabel(session.maybeOff)}</span>}
           {unfit && <span className="fact warn">{ageRangeLabel(offer.age)}</span>}
         </div>
         {followUp && (

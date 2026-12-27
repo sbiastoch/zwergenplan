@@ -5,12 +5,11 @@
  * gehören, entscheidet build-offers je nach Format.
  */
 import { z } from "zod";
-import type { Format } from "../../../src/domain/schema.ts";
 import { addDays, daysInMonth, isoWeekday, parseIsoDate } from "../../../src/domain/time.ts";
-import type { Topic } from "../../../src/domain/topics.ts";
 import { LocalDateTime, type Occurrence } from "./candidate.ts";
-import { isPublicHoliday } from "./holidays.ts";
-import { statedCounts, statedSpan } from "./text-dates.ts";
+import { holidaysAround, isPublicHoliday } from "./holidays.ts";
+import { clausesOff, namesHolidays, namesPublicHolidays, pausesOf, statedHolidays } from "./text-breaks.ts";
+import { inStatedSpan, namesDate, spansAround, statedCounts, statedDays, statedSpan } from "./text-dates.ts";
 
 /** Montag zuerst, wie `isoWeekday` minus eins */
 export const WEEKDAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
@@ -25,8 +24,12 @@ const ruleBase = {
   until: LocalDate.optional(),
   /** Anzahl tatsächlicher Termine (nach Ferien und Ausnahmen) */
   count: z.int().min(1).max(200).optional(),
-  /** true, wenn der Anbieter in Ferien/an Feiertagen pausiert */
-  skipHolidays: z.boolean(),
+  /**
+   * Fällt es in den Ferien aus (`true`), oder findet es jede Woche statt (`false`)? Nur, wenn die Quelle es sagt. Ein
+   * freier Tag, zu dem sie schweigt, bleibt und trägt `maybeOff`; bei `true` sind das nur Feiertage außerhalb der Ferien
+   * (Plan 0072, E1).
+   */
+  skipHolidays: z.boolean().optional(),
   except: z.array(LocalDate).optional(),
 };
 
@@ -114,28 +117,11 @@ function* ruleDays(s: Exclude<Schedule, { kind: "dates" }>, to: string, from?: s
   }
 }
 
-export function expandSchedule(schedule: Schedule, window: ExpandWindow): Occurrence[] {
-  if (schedule.kind === "dates") {
-    const unique = new Map(schedule.dates.map((d) => [d.start, d] as const));
-    return [...unique.values()].sort((a, b) => a.start.localeCompare(b.start));
-  }
-  const except = new Set(schedule.except ?? []);
-  const out: Occurrence[] = [];
-  for (const day of ruleDays(schedule, window.to, window.from)) {
-    if (except.has(day) || (schedule.skipHolidays && window.freeDays[day] !== undefined)) continue;
-    out.push({
-      start: `${day}T${schedule.start}`,
-      ...(schedule.end === undefined ? {} : { end: `${day}T${schedule.end}` }),
-    });
-    if (schedule.count !== undefined && out.length >= schedule.count) break;
-  }
-  return out;
+/** Termin einer Reihe */
+export interface ScheduledDate extends Occurrence {
+  /** Name der Ferien oder des Feiertags, wenn die Quelle nicht sagt, ob er dann stattfindet */
+  maybeOff?: string;
 }
-
-type FreeDays = ExpandWindow["freeDays"];
-type Rule = Exclude<Schedule, { kind: "dates" }>;
-const daysOf = (rule: Rule, to: string, freeDays: FreeDays) =>
-  expandSchedule(rule, { to, freeDays }).map((o) => o.start.slice(0, 10));
 
 /**
  * An Feiertagen und von Heiligabend bis Dreikönig ist fast überall zu, auch wenn ein Zeitraum an so einem Tag beginnt oder
@@ -144,46 +130,188 @@ const daysOf = (rule: Rule, to: string, freeDays: FreeDays) =>
 const isClosed = (day: string, label: string | undefined) =>
   label !== undefined && (isPublicHoliday(label) || day.slice(5) >= "12-24" || day.slice(5) <= "01-06");
 
-interface Offered {
+/** Am ersten und am letzten Tag, den die Quelle nennt, findet die Reihe statt, auch in den Schulferien */
+const isNamedDay = ({ from, until, count }: Rule, day: string, label: string) =>
+  (until !== undefined || count !== undefined) && (day === from || day === until) && !isClosed(day, label);
+
+export function expandSchedule(schedule: Schedule, window: ExpandWindow): ScheduledDate[] {
+  if (schedule.kind === "dates") {
+    const unique = new Map(schedule.dates.map((d) => [d.start, d] as const));
+    return [...unique.values()].sort((a, b) => a.start.localeCompare(b.start));
+  }
+  const except = new Set(schedule.except ?? []);
+  const out: ScheduledDate[] = [];
+  for (const day of ruleDays(schedule, window.to, window.from)) {
+    const free = window.freeDays[day];
+    if (except.has(day) || (schedule.skipHolidays && holidaysAround(day, window.freeDays))) continue;
+    const unsure = schedule.skipHolidays !== false && free !== undefined && !isNamedDay(schedule, day, free);
+    out.push({
+      start: `${day}T${schedule.start}`,
+      ...(schedule.end === undefined ? {} : { end: `${day}T${schedule.end}` }),
+      ...(unsure ? { maybeOff: free } : {}),
+    });
+    if (schedule.count !== undefined && out.length >= schedule.count) break;
+  }
+  return out;
+}
+
+type FreeDays = ExpandWindow["freeDays"];
+/** Wochen- oder Monatsregel */
+export type Rule = Exclude<Schedule, { kind: "dates" }>;
+const daysOf = (rule: Rule, to: string, freeDays: FreeDays) =>
+  expandSchedule(rule, { to, freeDays }).map((o) => o.start.slice(0, 10));
+
+/** So weit liegen zwei Termine derselben Reihe höchstens auseinander: monatlich, und einer fällt aus */
+const NEXT_DATE = 62;
+
+/**
+ * Welche Ausfälle der Regel im Text stehen: Er nimmt den Tag aus („am 29.12. kein Treff“, „24.12.–6.1. nicht“), nennt ihn
+ * oder einen Zeitraum mitten in der Reihe oder zählt die Termine davor und danach auf
+ */
+function statedExceptions(s: Rule, text: string, freeDays: FreeDays): string[] {
+  const { except = [], from, until } = s;
+  const stated = statedDays(text);
+  const off = clausesOff(text);
+  return except.filter((d) => {
+    if (off.some((part) => namesDate(statedDays(part), d) || inStatedSpan(part, d))) return true;
+    // Nennt er den Tag sonst als Anfang oder Ende, findet der Kurs da gerade statt
+    if (namesDate(stated, d) && d !== from && d !== until) return true;
+    if (spansAround(text, d).some((x) => x.from > from && x.until < (until ?? "9999"))) return true;
+    const days = daysOf(s, addDays(d, NEXT_DATE), freeDays);
+    return [days.findLast((x) => x < d), days.find((x) => x > d)].every((near) => namesDate(stated, near));
+  });
+}
+
+export interface StatedPause {
+  /** Regel mit dem, was der Text zu den freien Tagen sagt */
   schedule: Schedule;
-  format: Format;
-  topics: readonly Topic[];
+  /** Behauptet die Antwort mehr, als dasteht? */
+  isUnstated: boolean;
 }
 
-/** Ferien als Zeitraum; „Ferienprogramm“ und „Ferienkurs“ sagen nichts darüber, ob ein Angebot pausiert */
-const NAMES_HOLIDAYS = /ferien(?![a-zäöü])|ferienpause/iu;
+/**
+ * Was das Modell zu den Ferien sagt, gilt nur, soweit es im eigenen Text des Angebots steht (Plan 0072, E2). Nennt er nur
+ * bestimmte Ferien oder Feiertage („in den Weihnachtsferien pausiert“), fallen die Termine darin aus, zu den übrigen
+ * freien Tagen ist nichts gesagt. Nennt ein Satzteil bloß eine Pause („Weihnachtspause“), zählen die Ausfälle, die das
+ * Modell daraus liest; sonst muss jeder dastehen. Ausfälle in der Schulzeit nimmt niemand nur an.
+ *
+ * `known` ist die Regel der letzten Lesung, wo sie noch als Beleg zählt (`knownRule`). Dass die Reihe in allen Ferien
+ * pausiert, belegt sie nur mit Ende und Anzahl, denn daraus folgt es; sonst hat es früher oft niemand gesagt.
+ */
+export function statedPause(s: Schedule, text: string, freeDays: FreeDays, known?: Rule): StatedPause {
+  if (s.kind === "dates") return { schedule: s, isUnstated: false };
+  const { skipHolidays, except = [], ...rule } = s;
+  const holidays = statedHolidays(text);
+  const isPublic = namesPublicHolidays(text);
+  const isMeant = (d: string) => {
+    const [label, around] = [freeDays[d], holidaysAround(d, freeDays)];
+    return (
+      (around !== undefined && holidays.has(around)) || (isPublic && label !== undefined && isPublicHoliday(label))
+    );
+  };
+  const isPause = pausesOf(text).some((part) => !namesHolidays(part) && !namesPublicHolidays(part));
+  const stated = new Set([...(known?.except ?? []), ...(isPause ? except : statedExceptions(s, text, freeDays))]);
+  const left = except.filter((d) => {
+    const label = freeDays[d];
+    // „An Christi Himmelfahrt kein Treff“ nennt nur diesen Tag, nicht den im nächsten Jahr
+    return label === undefined || stated.has(d) || isMeant(d) || text.toLowerCase().includes(label.toLowerCase());
+  });
+  const isCounted = known?.until !== undefined && known.count !== undefined && known.skipHolidays === skipHolidays;
+  const said = (holidays.all || isCounted) && skipHolidays !== undefined ? { skipHolidays } : {};
+  const named = skipHolidays ? daysOff({ ...rule, ...said, except: left }, freeDays, isMeant) : [];
+  const isAssumed = skipHolidays !== undefined && !isCounted && !holidays.any && !isPublic;
+  const isUnstated = left.length < except.length || isAssumed;
+  if (named.length === 0 && left.length === except.length && said.skipHolidays === skipHolidays)
+    return { schedule: s, isUnstated };
+  const off = [...left, ...named].sort();
+  return { schedule: { ...rule, ...said, ...(off.length > 0 ? { except: off } : {}) }, isUnstated };
+}
 
-/** Gottesdienste, Aufführungen und Führungen richten sich nicht nach den Schulferien */
-const RUNS_THROUGH: ReadonlySet<Topic> = new Set(["krabbelgottesdienst", "theater", "konzert", "kino", "museum"]);
+/** Termine der Regel, die ausfallen, solange sie läuft; ein Kurs mit Anzahl holt sie nach und läuft länger */
+function daysOff(rule: Rule, freeDays: FreeDays, isOff: (day: string) => boolean): string[] {
+  const { count, ...open } = rule;
+  const end = Object.keys(freeDays).at(-1) ?? rule.from;
+  const off = daysOf(open, end, freeDays).filter(isOff);
+  if (count === undefined) return off;
+  const last = daysOf({ ...rule, except: [...(rule.except ?? []), ...off] }, end, freeDays).at(-1) ?? end;
+  return off.filter((d) => d < last);
+}
 
 /**
- * Ein Kurs, der an diesen Tagen ausfällt und sonst durchläuft. Gemessen an Kursen, deren Tage einzeln dastehen: Von 60
- * Feiertagen fallen 57 aus, von 67 Tagen über Weihnachten 61, in den übrigen Ferien nur 113 von 233.
+ * Spricht der Text von Ferien, zu denen ein Termin einen Vorbehalt hat? Nennt er nur bestimmte, zählt schon ein Ausfall in
+ * Ferien als Auskunft
  */
-function onOpenDays(rule: Rule, freeDays: FreeDays): Rule {
+export function isPauseOpen(s: Schedule, text: string, window: ExpandWindow): boolean {
+  const around = (day: string) => holidaysAround(day.slice(0, 10), window.freeDays);
+  const holidays = statedHolidays(text);
+  if (s.kind === "dates" || (!holidays.all && s.except?.some(around))) return false;
+  return expandSchedule(s, window).some((d) => {
+    const name = d.maybeOff && around(d.start);
+    return name !== undefined && holidays.has(name);
+  });
+}
+
+/** Hat die Reihe einen Termin mit Vorbehalt? */
+export const hasDoubt = (s: Schedule, window: ExpandWindow): boolean =>
+  expandSchedule(s, window).some((d) => d.maybeOff);
+
+/** Nennt sie den letzten Termin, oder ergibt ihn erst die Anzahl? Ein einzelner Tag ist oft nur der Beginn */
+export function namesEnd(s: Schedule, window: ExpandWindow): boolean {
+  if (s.kind === "dates") return s.dates.length > 1;
+  const { count: _, ...open } = s;
+  const last = (rule: Rule) => expandSchedule(rule, window).at(-1)?.start;
+  return s.until !== undefined && last(s) === last(open);
+}
+
+/**
+ * Nennt eine zweite Fassung desselben Angebots einen Termin mit Vorbehalt, ist er sicher (Plan 0072, E4). Fehlt er ihr,
+ * heißt das nichts: Ein Kurs mit Anzahl würde sonst kürzer, statt ihn nachzuholen
+ */
+export function confirmed<T extends { start: string; maybeOff?: string | undefined }>(
+  own: readonly T[],
+  other: ReadonlyArray<{ start: string; maybeOff?: string | undefined }>,
+): T[] {
+  const named = new Set(other.flatMap((d) => (d.maybeOff ? [] : [d.start])));
+  return own.map((d) => (d.maybeOff && named.has(d.start) ? withoutDoubt(d) : d));
+}
+
+function withoutDoubt<T extends { maybeOff?: string | undefined }>(date: T): T {
+  const sure = { ...date };
+  delete sure.maybeOff;
+  return sure;
+}
+
+/** Ein Kurs, der an diesen freien Tagen ausfällt und sonst durchläuft */
+function pausing(rule: Rule, until: string, freeDays: FreeDays, isOff: (day: string, label: string) => boolean): Rule {
   const open: Rule = { ...rule, skipHolidays: false };
-  // Ohne Ende gilt nur der Beginn (`stated-start.ts`)
-  if (rule.until === undefined && rule.count === undefined) return open;
-  // Mit Anzahl rückt das Ende mit jedem Ausfall nach hinten, deshalb einer nach dem anderen
-  const day = daysOf(open, rule.until ?? "9999-12-31", freeDays).find((d) => isClosed(d, freeDays[d]));
-  return day === undefined ? open : onOpenDays({ ...open, except: [...(rule.except ?? []), day].sort() }, freeDays);
+  const off = daysOf(open, until, freeDays).filter((d) => {
+    const label = freeDays[d];
+    return label !== undefined && isOff(d, label);
+  });
+  return off.length === 0 ? open : { ...open, except: [...(rule.except ?? []), ...off].sort() };
+}
+
+/** Passt die Anzahl in den Zeitraum? Am kürzesten ist der Kurs, wenn jeder freie Tag ausfällt, am längsten ohne Ausfall */
+function hasRoom({ count, ...rule }: Rule, until: string, freeDays: FreeDays): boolean {
+  const length = (isOff: boolean) =>
+    daysOf(
+      pausing(rule, until, freeDays, () => isOff),
+      until,
+      freeDays,
+    ).length;
+  return count !== undefined && length(true) <= count && count <= length(false);
 }
 
 /**
- * Nennt die Seite nirgends Ferien, rät das Modell, ob ein Angebot pausiert (gemessen: bei einem Anbieter 24-mal ja,
- * 24-mal nein). Dann gilt eine feste Regel: Was ohne festes Ende läuft, pausiert in allen Ferien, denn Hallen,
- * Gemeindehäuser und Musikschulen sind meist zu; Kurse nur an Feiertagen und über Weihnachten. `RUNS_THROUGH` läuft durch.
+ * Steht die Anzahl da, das Ende aber nicht, hat das Modell es ausgerechnet: aus Beginn und Anzahl, oder es hat das
+ * genannte Ende auf einen Kurstag gerundet („12.01.–31.03., 9 Termine“). `known` siehe `statedPause`
  */
-export function holidayPause({ schedule, format, topics }: Offered, page: string, freeDays: FreeDays): Schedule {
-  if (schedule.kind === "dates" || NAMES_HOLIDAYS.test(page)) return schedule;
-  if (topics.some((t) => RUNS_THROUGH.has(t))) return { ...schedule, skipHolidays: false };
-  return format === "regelmaessig" ? { ...schedule, skipHolidays: true } : onOpenDays(schedule, freeDays);
-}
-
-/** Passt die Anzahl in den Zeitraum? Am kürzesten ist der Kurs, wenn alle Ferientage ausfallen, am längsten ohne Ausfall */
-function hasRoom({ count, ...rule }: Rule, until: string, freeDays: FreeDays): boolean {
-  const length = (skipHolidays: boolean) => daysOf({ ...rule, skipHolidays }, until, freeDays).length;
-  return count !== undefined && length(true) <= count && count <= length(false);
+export function withoutGuessedEnd(s: Schedule, text: string, known?: Rule): Schedule {
+  if (s.kind === "dates" || s.until === undefined || s.count === undefined) return s;
+  const isKnown = known?.until === s.until && known.count === s.count;
+  if (isKnown || !statedCounts(text).includes(s.count) || namesDate(statedDays(text), s.until)) return s;
+  const { until: _, ...open } = s;
+  return open;
 }
 
 /**
@@ -199,33 +327,36 @@ export function withStatedSpan(s: Schedule, text: string, freeDays: FreeDays): S
 
 /**
  * Nennt die Quelle Anfang, Ende und Anzahl („30.04. – 18.06.2027, 6 Einheiten“), verrät die Anzahl, was ausfällt: nur die
- * Feiertage, alle Ferien oder nichts. Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Dass nichts ausfällt, gilt
- * nur, wenn der Text die Anzahl nennt: Hat das Modell sie aus Anfang und Ende errechnet, geht das immer auf. Am ersten und
- * am letzten Tag findet der Kurs statt, auch in den Schulferien. Geht es mit keiner Lesart auf, gilt das Ende, und über
- * die Ferien entscheidet `otherwise`. Passt die Anzahl gar nicht in den Zeitraum, gilt, was zuerst erreicht ist.
+ * Feiertage, jeder freie Tag oder nichts. Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Gemessen an Kursen, deren
+ * Tage einzeln dastehen: Von 60 Feiertagen fallen 57 aus, von 67 Tagen über Weihnachten 61, in den übrigen Ferien nur 113
+ * von 233; so ist die Reihenfolge. Am ersten und am letzten Tag findet der Kurs statt, auch in den Schulferien.
  *
- * Hat das Modell die Anzahl übersehen, zählt die einzige, die im Text steht, aber nur, wenn sie aufgeht.
+ * Sagt sie selbst, dass er in den Ferien ausfällt, zählen zuerst nur die.
+ *
+ * Es zählt nur eine Anzahl, die dasteht: Hat das Modell sie aus Anfang und Ende errechnet, geht sie immer auf und verriete,
+ * was niemand gesagt hat (Plan 0072, E3). Hat es die Anzahl übersehen, zählt die einzige, die im Text steht, aber nur, wenn
+ * sie aufgeht. Geht es mit keiner Lesart auf, gilt das Ende. Passt die Anzahl gar nicht in den Zeitraum, gilt, was zuerst
+ * erreicht ist. Kennt schon die letzte Lesung Ende und Anzahl (`known`, siehe `statedPause`), ist nichts nachzurechnen.
  */
-export function fitCount(
-  s: Schedule,
-  text: string,
-  freeDays: FreeDays,
-  otherwise: (s: Schedule) => Schedule,
-): Schedule {
-  if (s.kind === "dates" || s.until === undefined) return otherwise(s);
+export function fitCount(s: Schedule, text: string, freeDays: FreeDays, known?: Rule): Schedule {
+  if (s.kind === "dates" || s.until === undefined) return s;
+  if (known?.until === s.until && known.count === s.count) return s;
   const { until } = s;
   const { count: read, ...rule } = s;
-  const stated = statedCounts(text);
-  const [only, another] = stated.filter((n) => n > 1);
-  const count = read ?? (another === undefined ? only : undefined);
-  if (count === undefined) return otherwise(s);
-  const open = onOpenDays(rule, freeDays);
-  const sure = daysOf(open, until, freeDays).filter((d) => d === s.from || d === until);
-  const through = stated.includes(count) ? [{ ...rule, skipHolidays: false }] : [];
-  const fit = [open, { ...rule, skipHolidays: true }, ...through].find((variant) => {
-    const days = daysOf(variant, until, freeDays);
-    return days.length === count && sure.every((d) => days.includes(d));
+  const counts = statedCounts(text);
+  const [only, another] = counts.filter((n) => n > 1);
+  const isStated = read !== undefined && counts.includes(read);
+  const count = isStated ? read : another === undefined ? only : undefined;
+  if (count === undefined) return read === undefined ? s : rule;
+  const inHolidays = (d: string) => holidaysAround(d, freeDays) !== undefined;
+  const [every, none] = [() => true, () => false];
+  const readings = s.skipHolidays ? [inHolidays, every, isClosed, none] : [isClosed, every, none];
+  const variants = readings.map((isOff) => pausing(rule, until, freeDays, isOff));
+  const sure = [s.from, until].filter((d) => !isClosed(d, freeDays[d]) && daysOf(rule, until, {}).includes(d));
+  const fit = variants.find((variant) => {
+    const at = daysOf(variant, until, freeDays);
+    return at.length === count && sure.every((d) => at.includes(d));
   });
   if (fit) return { ...fit, count };
-  return otherwise(hasRoom(s, until, freeDays) ? rule : s);
+  return read === undefined || (isStated && !hasRoom(s, until, freeDays)) ? s : rule;
 }

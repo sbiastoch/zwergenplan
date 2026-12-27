@@ -1,6 +1,6 @@
 # Plan 0072 – Ferien: nichts annehmen, nur ein Hinweis
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-27
 Bezug:
 - Plan 0071, E8 („Ferien, wenn die Seite dazu schweigt“) und ADR 0049, Punkt 5. Beide sind noch nicht live. Dieser Plan ersetzt die Ferienregel dort.
@@ -86,24 +86,34 @@ Gepackt wird `site.json` damit rund 115 kB groß, statt 107 kB (live) und 105 kB
 
 ### E2 – Eine Aussage zählt nur, wenn sie zum Angebot gehört
 
-**Beleg.** `statedPause` (`schedule.ts`) vergleicht, was das Modell sagt, mit dem eigenen Text des Angebots: seinen Zeilen (`lines`) und seiner Detailseite. Es ist der erste Schritt von `settled` in `compose.ts`, gilt also auch für bekannte Angebote einer ganzen Lesung. Übernimmt `evidencedPart` die Termine der letzten Lesung, läuft `settled` für sie ein zweites Mal.
+**Beleg.** `statedPause` (`schedule.ts`) vergleicht, was das Modell sagt, mit dem eigenen Text des Angebots: seinen Zeilen (`lines`) und seiner Detailseite. Es ist der erste Schritt von `settled` in `compose.ts`, gilt also auch für bekannte Angebote einer ganzen Lesung.
 
 | Der eigene Text | Es gilt |
 |---|---|
-| nennt die Ferien allgemein (`statedHolidays` in `text-dates.ts`: Ferien, Schulzeit, Schulwochen, schulfrei, unterrichtsfrei) | alles, was das Modell sagt |
+| nennt die Ferien allgemein (`statedHolidays` in `text-breaks.ts`: Ferien, Schulzeit, Schulwochen, schulfrei, unterrichtsfrei) | alles, was das Modell sagt |
 | nennt nur bestimmte Ferien („in den Weihnachtsferien pausiert“) oder nur Feiertage | Die Termine der Reihe darin kommen in `except`, `skipHolidays` entfällt. Zu den übrigen freien Tagen ist nichts gesagt, dort bleibt der Hinweis. „Oster- und Pfingstferien“ sind zwei, Winter-, Faschings- und Frühjahrsferien dieselben |
-| nennt nur eine Pause (`namesBreak`: „Weihnachtspause“, „geschlossen“, „entfällt“, „kein Kurs statt“) | die Ausfälle in `except`. `skipHolidays` entfällt, denn eine Weihnachtspause sagt nichts über Ostern |
-| nennt weder noch | `skipHolidays` entfällt. Ein freier Tag in `except` zählt nur, wenn der Text den Tag nennt, einen Zeitraum mitten in der Reihe („24.12.–6.1. nicht“) oder die Termine davor und danach einzeln |
+| nennt in einem Satzteil eine Pause ohne Ferien (`pausesOf`: „Weihnachtspause“, „Betriebsferien“, „geschlossen“, „entfällt“, „findet nicht statt“), auch wenn ein anderer von bestimmten Ferien spricht | die Ausfälle in `except`. `skipHolidays` entfällt, denn eine Weihnachtspause sagt nichts über Ostern |
+| nennt weder noch | `skipHolidays` entfällt. Ein freier Tag in `except` zählt nur, wenn ein Satzteil ihn ausnimmt (`clausesOff`: „am 29.12. kein Treff“, „außer 24.12.“, „24.12.–6.1. nicht“), der Text ihn oder einen Zeitraum mitten in der Reihe nennt oder die Termine davor und danach einzeln |
 
-Ausfälle in der Schulzeit bleiben, wie sie sind: Die nimmt niemand nur an. „Ferienprogramm“, „Ferienkurs“, „Grundschulzeit“ und „ausgeschlossen“ zählen nicht. Nennt der Text einen Tag als Anfang oder Ende der Reihe, belegt das keinen Ausfall an diesem Tag, im Gegenteil.
+Ausfälle in der Schulzeit bleiben, wie sie sind: Die nimmt niemand nur an. „Ferienprogramm“, „Ferien-Programm“, „Grundschulzeit“, „ausgeschlossen“, „inkl. kleiner Pause“ und „KunstPause“ zählen nicht. Wer selbst Ferien macht, meint nicht die Schulferien: Betriebs-, Praxis-, Kita- und Semesterferien sind eine Pause. Nennt der Text einen Tag als Anfang oder Ende der Reihe, belegt das keinen Ausfall an diesem Tag, im Gegenteil, es sei denn, der Satzteil nimmt ihn aus: Bei einer laufenden Gruppe setzt das Modell den nächsten Termin als Beginn ein, auch wenn gerade der ausfällt.
 
-**Umgekehrt belegt eine Pause keinen Termin.** Zeilen wie „Weihnachtspause 24.12.–6.1.“ oder „nicht in den Weihnachtsferien (24.12.–8.1.)“ zählen nicht mit, wenn der Code den Beginn eines Kurses oder die Woche einer 14-täglichen Gruppe sucht (`withoutPauses` in `stated-start.ts`). Sonst belegte der erste Tag der Pause einen Kursbeginn an diesem Tag.
+**Auch die letzte Lesung ist ein Beleg,** wo die Seite den Zeitraum eines laufenden Kurses gestrichen hat (ADR 0048, Punkt 3). Kannte sie Ende oder Anzahl und nennt der eigene Text den Beginn nicht mehr, bleiben Ende, Anzahl und Ausfälle (`knownRule` in `stated-start.ts`). Dass der Kurs in allen Ferien pausiert, gilt nur weiter, wenn sie Ende und Anzahl kannte, denn daraus folgt es; sonst hat es früher oft niemand gesagt. Übernimmt `evidencedPart` ihre Termine, kommt dazu, was die Antwort heute zu Ferien und Ausfällen sagt, und `settled` läuft ein zweites Mal. Steht der Beginn noch da, entscheidet allein der Text von heute, ebenso bei Wochengruppen.
+
+**Umgekehrt belegt eine Pause keinen Termin.** Satzteile wie „Weihnachtspause 24.12.–6.1.“ oder „nicht in den Weihnachtsferien (24.12.–8.1.)“ zählen nicht mit, wenn der Code den Beginn eines Kurses oder die Woche einer 14-täglichen Gruppe sucht (`withoutPauses` in `text-breaks.ts`). Sonst belegte der erste Tag der Pause einen Kursbeginn an diesem Tag. Was daneben steht, zählt weiter:
+
+- Geurteilt wird je Satzteil (`clausesOf`), in Klammern für sich: „ab 13.01., 8 Termine, am 03.02. entfällt der Kurs“ und „8 Termine ab 13.01. (am 10.02. nicht)“ nennen den Beginn. Aufgezählte Tage bleiben beisammen: „Kein Kurs am 4.11., 18.11. und 30.12.“
+- „Nach der Weihnachtspause geht es am 13.01. los“ nennt den Beginn, „Letzter Termin vor der Pause: 27.01.“ einen Termin.
+- „Intensivkurs in den Faschingsferien ab 08.02.“ findet gerade dann statt.
+- Nennt ein Satzteil Ferien und auch einen Tag in der Schulzeit („Nach den Osterferien weiter ab 8.4.“), bleibt er; ohne Jahr ist der Tag gemeint, der heute am nächsten liegt.
+- „Bei Regen findet der Treff nicht statt“ ist keine Pause. „Kein Kurs“, „kein Treff“ oder „Urlaub“ zählen nur zusammen mit einem Tag.
+
+Gegengeprüft an 27.837 verschiedenen Zeilen aller aufgezeichneten Seiten aus Nürnberg und Düsseldorf: In 52 Zeilen nimmt der Code Tage aus oder erkennt eine Pause, davon 3 zu Unrecht und ohne Folgen (ein Satz zu Cookies, einer zu Dialogfenstern, „Wickeln oder eine Pause gehören dazu“). Unter den 28 übrigen Zeilen mit einem Tag und einer Verneinung war keine Pause.
 
 Gemessen an allen aufgezeichneten Antworten des Modells mit `except`: 62 Tage, davon 23 Schultage, 5 genannte freie Tage und 34 mit genannter Pause. Kein Tag war ohne Beleg.
 
 **Rückfragen** (`complaints.ts`), einmal, wie bei den übrigen Belegen:
 
-- Die Antwort sagt etwas zu den Ferien, die eigenen Zeilen aber nicht, wohl aber eine andere Zeile der Seite: Gilt der Satz auch hier, gehört seine Zeile zu `lines`, sonst entfällt die Angabe. Nennt die ganze Seite keine Ferien, entfällt sie ohne Rückfrage.
+- Die Antwort sagt etwas zu den Ferien, die eigenen Zeilen aber nicht, wohl aber eine andere Zeile der Seite: Gilt der Satz auch hier, gehört seine Zeile zu `lines`, sonst entfällt die Angabe. Nennt die ganze Seite keine Ferien, entfällt sie ohne Rückfrage. Nennen die eigenen Zeilen eine Pause, aber nicht alle Ferien, sagt die Rückfrage, dass `skipHolidays` wegbleibt und die Termine in der Pause nach `except` gehören.
 - Die eigenen Zeilen nennen Ferien, aber `skipHolidays` und `except` fehlen.
 - Eine neue Zeile nennt Ferien, gehört aber zu keinem Angebot und hat keinen Grund unter `other`. Bisher galt das nur für Zeilen mit einem Tag oder einer Uhrzeit. Im Bestand gibt es 46 solcher Zeilen, 21 gehören zu einem Angebot, 23 haben einen Grund, 2 keins von beidem.
 
@@ -111,7 +121,7 @@ Die ersten zwei sieht `complaints.ts` nicht mehr, denn `settled` hat die Angabe 
 
 **Folgelesungen** (nur neue und geänderte Zeilen gehen ans Modell). Ein neuer Satz gilt oft für alle Angebote, steht aber selten neben ihnen:
 
-- Nennt eine neue Zeile Ferien oder eine Pause, fragt der Lauf nach jedem Angebot dieser Seite, das eine Wochen- oder Monatsregel hat (`refresh.ts`).
+- Nennt eine neue Zeile Ferien oder eine Pause, fragt der Lauf nach jedem Angebot dieser Seite, das eine Wochen- oder Monatsregel hat (`refresh.ts`). Steht es noch da wie zuvor (`lines` in `OfferState`, `passages.ts`), gilt für die Antwort, was für jedes unveränderte Angebot gilt: Ohne eine neue Zeile in der Fundstelle ändert sie nichts, und wegfallen kann es nur, wenn eine neue Zeile etwas absagt.
 - Alte Zeilen, die Ferien oder eine Pause nennen, zeigt der Lauf dem Modell immer (`view.ts`). Sonst wüsste es bei einem neuen Kurs weiter unten nichts davon.
 - Nennt das Modell zu einem unveränderten Angebot eine neue Zeile, gehört sie ab jetzt zu dessen Fundstelle (`compose.ts`). Plan 0071, E6, sagt noch das Gegenteil („Seine Fundstelle wächst dabei nicht“). Ohne die Zeile hätte die Änderung keinen Beleg, und fiele der Satz später weg, merkte es niemand.
 
@@ -119,12 +129,12 @@ Die ersten zwei sieht `complaints.ts` nicht mehr, denn `settled` hat die Angabe 
 
 ### E3 – Die Anzahl bleibt ein Beleg
 
-Nennt die Quelle Anfang, Ende und Anzahl, verrät die Anzahl wie bisher, was ausfällt (`fitCount`). Das ist gerechnet, nicht angenommen. Probiert werden drei Lesarten, die erste passende gilt: Es fallen nur Feiertage und die Tage von Heiligabend bis Dreikönig aus, alle freien Tage oder keiner. Die Reihenfolge ist an Kursen gemessen, deren Tage einzeln dastehen: Von 60 Feiertagen fielen 57 aus, von 67 Tagen über Weihnachten 61, in den übrigen Ferien nur 113 von 233. Das Ergebnis nennt die Ausfälle einzeln (`except`, dazu `skipHolidays: false`), denn die Anzahl sagt nur etwas über diesen Kurs. Es entfallen `holidayPause`, `RUNS_THROUGH` und der Parameter `otherwise`.
+Nennt die Quelle Anfang, Ende und Anzahl, verrät die Anzahl wie bisher, was ausfällt (`fitCount`). Das ist gerechnet, nicht angenommen. Probiert werden drei Lesarten, die erste passende gilt: Es fallen nur Feiertage und die Tage von Heiligabend bis Dreikönig aus, alle freien Tage oder keiner. Sagt die Quelle daneben „nicht in den Ferien“, kommt zuerst, was sie sagt. Die Reihenfolge ist an Kursen gemessen, deren Tage einzeln dastehen: Von 60 Feiertagen fielen 57 aus, von 67 Tagen über Weihnachten 61, in den übrigen Ferien nur 113 von 233. Das Ergebnis nennt die Ausfälle einzeln (`except`, dazu `skipHolidays: false`), denn die Anzahl sagt nur etwas über diesen Kurs. Es entfallen `holidayPause`, `RUNS_THROUGH` und der Parameter `otherwise`.
 
 **Nur was dasteht, beweist etwas.**
 
 - Eine Anzahl zählt nur, wenn sie im eigenen Text steht, als Zahl oder als Wort („Sieben Dienstage“). Das Modell rechnet sie sonst aus Anfang und Ende aus. Sie geht dann immer auf und nähme jedem Termin den Hinweis, ohne dass jemand etwas gesagt hat (im Bestand bei der Hebamme Schulz).
-- Ein Ende, das nicht dasteht, entfällt, wenn die Anzahl dasteht: „Freitags 9:15 Uhr (5 Einheiten)“ nennt keins, das Modell rechnet es aus.
+- Ein Ende, das nicht dasteht, entfällt, wenn die Anzahl dasteht, und zwar bevor der Code Zeitraum und Anzahl vergleicht (`withoutGuessedEnd`): „Freitags 9:15 Uhr (5 Einheiten)“ nennt keins, das Modell rechnet es aus. Aus „12.01.–31.03., 9 Termine“ macht es manchmal ein Ende am letzten Kurstag; dann gilt das genannte.
 - Übersieht das Modell die Anzahl, gilt die einzige, die im Text steht, wenn sie aufgeht.
 - Geht keine Lesart auf, gilt das Ende ohne Anzahl, und die Termine in den Ferien tragen den Hinweis.
 
@@ -134,18 +144,19 @@ Nennt die Quelle Anfang, Ende und Anzahl, verrät die Anzahl wie bisher, was aus
 - **Das ergänzt ADR 0048**, nach dem ein Kurs nur belegte Termine zeigt. Hier zeigt er so viele Termine, wie die Quelle nennt, und sagt bei denen, die unsicher sind, dass sie es sind.
 - Der Kurs verschwindet nach seinem frühesten Ende aus der App, vielleicht drei Wochen zu früh. Zu sehen ist er da nur noch auf der Merkliste, denn „Entdecken“ zeigt laufende Kurse nicht (Plan 0053). Das nehmen wir hin. Die möglichen Termine danach zu zeigen hieße, die Pause doch anzunehmen.
 
-**Ein gerechneter Termin wird nie Vergangenheit.** Laufende Kurse behalten ihre vergangenen Termine aus dem Vorstand (`withPastSessions` in `stable-ids.ts`). Ein vergangener Termin mit Hinweis bleibt nur, wenn die neue Lesung erst nach ihm beginnt, also nichts über ihn sagt. Klärt die Seite es im Januar („über Weihnachten war Pause“), gilt das auch rückwirkend. Sonst hätte ein Kurs mit 8 Einheiten danach 9 Termine.
+**Ein gerechneter Termin wird nie Vergangenheit.** Laufende Kurse behalten ihre vergangenen Termine aus dem Vorstand (`withPastSessions` in `stable-ids.ts`). Ein vergangener Termin mit Hinweis bleibt nur, wenn die neue Lesung erst nach ihm beginnt, also nichts über ihn sagt. Klärt die Seite es im Januar („über Weihnachten war Pause“), gilt das auch rückwirkend. Sonst hätte ein Kurs mit 8 Einheiten danach 9 Termine. Rücken Termine nach, gilt der Kurs damit nicht wieder als „neu“ (`isNewRun`).
 
 ### E4 – Dasselbe Angebot auf zwei Seiten
 
 Steht ein Angebot auf zwei Seiten, bleibt eine Fassung. Was nur die andere weiß, geht nicht verloren:
 
-- **Die Angabe geht über** (`inheritFrom` in `raw.ts`, bisher `inheritIds`; benutzt von `matchUnits` und `mergeParts`): Sagt die bleibende Fassung nichts zu den Ferien, gilt, was die wegfallende sagt, dazu deren Ausfalltage. So ist es beim Familiencafé im FiSch: Die Website schweigt, das Programmheft streicht den 28.12. und den 4.1.
-- **Eine zweite Fassung bestätigt einen Termin, sie streicht keinen** (`confirmed` in `schedule.ts`): Nennt sie den Termin ohne Hinweis, ist er sicher. Fehlt er ihr, heißt das nichts, denn ein Kurs mit Anzahl würde sonst kürzer, statt ihn nachzuholen, und nach ADR 0044, Punkt 3, zeigt die bleibende Fassung nie weniger. Im Bestand gibt es keinen Fall, in dem eine zweite Fassung einen Termin mit Hinweis auslässt. Die Regel gilt an jeder Stelle, an der der Build zwei Fassungen zusammenlegt, auch zwischen Quellen verschiedenen Rangs. Dafür trägt ein Event bis zum Build die Termine seiner weggefallenen Fassungen mit (`JoinedEvent.others`). Gespeichert werden sie nicht, denn das Schema der Rohdaten ist streng.
+- **Die Angabe geht über** (`inheritFrom` in `raw.ts`, bisher `inheritIds`; benutzt von `matchUnits` und `mergeParts`): Sagt nur die wegfallende „nicht in den Ferien“ oder nennt sie Ausfalltage, gilt das auch für die bleibende. Dass die wegfallende in den Ferien stattfindet, geht nicht über, denn bei einem Kurs folgt es oft nur aus seiner Anzahl; seine Termine bestätigt der nächste Punkt einzeln. So ist es beim Familiencafé im FiSch: Die Website schweigt, das Programmheft streicht den 28.12. und den 4.1.
+- **Eine zweite Fassung bestätigt einen Termin, sie streicht keinen** (`confirmed` in `schedule.ts`): Nennt sie den Termin ohne Hinweis, ist er sicher. Fehlt er ihr, heißt das nichts, denn ein Kurs mit Anzahl würde sonst kürzer, statt ihn nachzuholen, und nach ADR 0044, Punkt 3, zeigt die bleibende Fassung nie weniger. Nur wenn sie davor und danach läuft und ohne ihn mindestens so viele Termine hat, holt sie ihn nach, und er fällt aus (`heldBeside` in `build-offers.ts`); sonst stünden bei zwei Lesungen derselben Seite mit „7 Termine“ acht da. Im Bestand gibt es keinen Fall, in dem eine zweite Fassung einen Termin mit Hinweis auslässt. Die Regel gilt an jeder Stelle, an der der Build zwei Fassungen zusammenlegt, auch zwischen Quellen verschiedenen Rangs. Dafür trägt ein Event bis zum Build die Termine seiner weggefallenen Fassungen mit (`JoinedEvent.others`). Gespeichert werden sie nicht, denn das Schema der Rohdaten ist streng.
 - **Ein Hinweis macht kein zweites Angebot.** `mergeParts` (`split.ts`) lässt eine Fassung entfallen, wenn die andere alle ihre sicheren Termine hat; die unsicheren zählen dabei nicht.
+- **Verglichen wird, was beide zusammen über Ausfälle sagen,** in `mergeParts` und in `matchUnits`. Ein Kurs mit 15 Terminen läuft länger, sobald eine der Seiten „nicht in den Ferien“ sagt. Sonst gälten beide als verschieden, und je nach Reihenfolge stünden 18 Termine da.
 - **Mehr Termine sind nicht besser.** `matchUnits` (`units.ts`) behält die Fassung mit mehr Terminen. Wer schweigt, hätte jetzt immer mehr. Verglichen werden deshalb nur Termine ohne Hinweis.
-- **Gleicher Anfang.** `shape` in `split.ts` vergleicht den ersten Termin ohne Hinweis. Sonst gelten eine Fassung mit und eine ohne Ferienangabe über Weihnachten als zwei Angebote.
-- **Nennt eine Fassung das Ende**, entfällt `endMayShift`.
+- **Gleicher Anfang.** `shape` in `split.ts` vergleicht den ersten Termin ohne Hinweis. Sonst gelten eine Fassung mit und eine ohne Ferienangabe über Weihnachten als zwei Angebote. Ebenso vergleicht `stable-ids.ts` den ersten Termin und den ersten ohne Hinweis: Klärt die Seite es mitten in den Ferien, bleibt die ID. Liegen alle übrigen Termine eines Kurses in der Pause und rücken nach, ist ab heute keiner mehr gleich. Dann zählt, dass beide Fassungen mit demselben Termin begonnen haben (`firsts` in `stable-ids.ts`; ADR 0022, Nachtrag).
+- **Nennt eine Fassung das Ende**, entfällt `endMayShift`. Das gilt nur, wenn ihr letzter Termin auch der des Kurses ist; eine kurze Terminliste sagt darüber nichts.
 
 ### E5 – Felder im Datenvertrag
 
@@ -175,7 +186,7 @@ Das Schema prüft auch den Zusammenhang: `endMayShift` steht nur an einem Kurs m
 | Zeitraum und Fußzeile (`whenLabels`, `endsLabel`) | „Di 29.9. bis Di 12.1.“, „Endet Di 12.1.“ | bei `endMayShift` „Di 29.9. bis frühestens Di 12.1.“, „Endet frühestens Di 12.1.“ |
 | Hauptzeile nach dem letzten Termin (`courseLine`) | „Kurs mit 15 Terminen – vorbei“ | bei `endMayShift` „Kurs mit 15 Terminen – vielleicht vorbei“ |
 | Knopf im Detail (`DetailDialog.tsx`) | „Alle 15 Kurstermine“ | „In den Kalender“, wie bei einem Kurs ohne Ende |
-| Regelmäßiges Angebot mit Anmeldung (`whenLabels`) | „12 kommende Termine“ | „bis zu 12 kommende Termine“, solange einer davon einen Hinweis trägt |
+| Regelmäßiges Angebot mit Anmeldung (`whenLabels`) | „12 kommende Termine“, mit Geburtsdatum „3 passende von 12 Terminen“ | „bis zu 12 kommende Termine“ und „bis zu 3 passende von 12 Terminen“, solange einer davon einen Hinweis trägt |
 | Rhythmus (`rhythm` in `agenda.ts`: Kachel, Detail, Vorschauseite) | „Jeden Dienstag“ | „Dienstags“, solange ein kommender Termin einen Hinweis trägt |
 
 Vergangene Termine zeigt die App nirgends einzeln, dort gibt es nichts zu ändern. Die Texte des Hinweises stehen in `src/domain/labels.ts`, denn App und Kalenderdatei brauchen denselben.
@@ -209,7 +220,7 @@ Sieben `hint`-Texte in `data/providers.yaml` sagen etwas über die Ferien: zwei 
 
 ## Schritte
 
-1. **Pipeline und Vertrag, test-first:** `src/domain/schema.ts`, `schema/` (Export), `scripts/pipeline/lib/{holidays,text-dates,schedule,compose,complaints,refresh,view,stated-start,raw,split,units,stable-ids,build-offers,eval-score}.ts`, `scripts/pipeline/prompt/extract.md`. Prüfung: `pnpm verify`, `pnpm e2e:local --affected`.
+1. **Pipeline und Vertrag, test-first:** `src/domain/schema.ts`, `schema/` (Export), `scripts/pipeline/lib/{holidays,text-dates,text-breaks,schedule,compose,complaints,refresh,view,stated-start,raw,split,units,stable-ids,build-offers,eval-score}.ts`, `scripts/pipeline/prompt/extract.md`. Prüfung: `pnpm verify`, `pnpm e2e:local --affected`.
 2. **Eval:** Das Soll nennt die Termine mit Hinweis künftig einzeln (`maybeOff` je Angebot), und ein falscher oder fehlender Hinweis zählt als falscher Termin (`eval-score.ts`). Weil nur jeder zehnte erwartete Termin einen Hinweis trägt, zählt die Bewertung die Hinweise außerdem für sich, sonst fielen viele falsche kaum auf. Anzupassen sind die Fälle, in denen die Quelle schweigt, je mit Grund in `NOTES.md` und am Text des Falls geprüft, nie an der Antwort des Modells. Danach zwei volle Läufe mit dem fertigen Code, Zeilen in `evals/results.md`. Schwellen siehe „Abnahme“. Prüfung: `pnpm verify`.
 3. **Katalog:** Ferienteile der sieben Hinweise streichen (E8). Prüfung: `pnpm data:validate`.
 4. **App:** `src/domain/{agenda,labels,ics}.ts`, `src/ui/{format.ts,OfferCard.tsx,DetailDialog.tsx}`, `src/ui/styles/dialog.css`, `scripts/lib/share-pages.ts`. Prüfung: `pnpm verify`, `pnpm e2e:local --affected --smoke` (die Vorschauseiten ändern sich), `/browser-review` (320 px, 200 % Text, dunkel, hervorgehobener Termin).
@@ -227,14 +238,14 @@ Sieben `hint`-Texte in `data/providers.yaml` sagen etwas über die Ferien: zwei 
 | Datei | prüft |
 |---|---|
 | `holidays.test.ts` | `holidaysAround`: Feiertag in den Ferien, direkt davor, direkt danach und mitten in der Schulzeit |
-| `text-dates.test.ts` | `statedHolidays` und `namesBreak` mit den Beispielen aus E2, auch Aufzählungen („Oster- und Pfingstferien“) und die Wörter, die nicht zählen; Anzahlen als Wort; Zeiträume um einen Tag über Neujahr |
+| `text-breaks.test.ts` | `statedHolidays` und `namesBreak` mit den Beispielen aus E2, auch Aufzählungen („Oster- und Pfingstferien“) und die Wörter, die nicht zählen; Satzteile, Klammern und aufgezählte Tage; welcher Satzteil Tage ausnimmt; eine Pause belegt weder Beginn noch Woche, gestrichen wird nur ihr Satzteil; nennt er auch einen Tag in der Schulzeit, zählt er weiter, mit und ohne Jahr |
+| `text-dates.test.ts` | Anzahlen als Wort; Zeiträume um einen Tag über Neujahr |
 | `schedule.test.ts` | drei Zustände; Name aus dem Kalender; Feiertag in und außerhalb der Ferien; erster und letzter Tag einer Reihe, auch an Silvester; Monatsregel; `statedPause` je Zeile der Tabelle in E2; `fitCount` mit errechneter Anzahl, errechnetem Ende, übersehener Anzahl und ohne aufgehende Lesart; `namesEnd`; `confirmed` |
-| `stated-start.test.ts` | Eine Pause belegt weder Beginn noch Woche; eine Zeile, die auch einen Tag in der Schulzeit nennt, zählt weiter |
-| `compose.test.ts` | Angabe mit eigener Zeile, mit gemeinsamer Zeile, nur in fremder Zeile, nur auf der Detailseite; bekanntes Angebot mit alter Annahme bei einer ganzen Lesung, auch wenn `evidencedPart` die alten Termine übernimmt; Fundstelle wächst um die neue Zeile; `Placed.pause` |
+| `compose.test.ts` | Angabe mit eigener Zeile, mit gemeinsamer Zeile, nur in fremder Zeile, nur auf der Detailseite; bekanntes Angebot mit alter Annahme bei einer ganzen Lesung, auch wenn `evidencedPart` die alten Termine übernimmt; ein laufender Kurs, dessen Zeitraum, Anzahl oder beides die Seite gestrichen hat; Fundstelle wächst um die neue Zeile; `Placed.pause` |
 | `complaints.test.ts` | alle drei Einwände und ihre Gegenfälle (Seite nennt keine Ferien, `except` gesetzt, Aufzählung, kein Termin mit Hinweis) |
-| `refresh.test.ts`, `view.test.ts`, `run-reading.test.ts` | neuer Satz weit weg von den Gruppen: alle werden gefragt, Aufzählungen nicht; alte Sätze bleiben sichtbar; Ablauf mit einer Antwort über zwei Nächte |
+| `passages.test.ts`, `refresh.test.ts`, `view.test.ts`, `run-reading.test.ts` | neuer Satz weit weg von den Gruppen: alle werden gefragt, Aufzählungen nicht, und keine fällt deshalb weg; alte Sätze bleiben sichtbar; Ablauf mit einer Antwort über zwei Nächte |
 | `raw.test.ts`, `split.test.ts`, `units.test.ts` | Übergang von Ferienangabe, Ausfalltagen und Terminen; Gewinner nach sicheren Terminen, in beiden Reihenfolgen; Familiencafé auf zwei Seiten über Weihnachten |
-| `stable-ids.test.ts`, `build-offers.test.ts` | Vereinigung; `maybeOff` und `endMayShift` im fertigen Angebot; eine zweite Seite, die den Tag bestätigt, auslässt, das Ende nennt oder „nicht in den Ferien“ sagt, je Format und in beiden Reihenfolgen; zwei Nächte, zwischen denen die Seite es klärt; ID bleibt, wenn eine Gruppe von „pausiert“ auf „schweigt“ wechselt |
+| `stable-ids.test.ts`, `build-offers.test.ts` | Vereinigung; `maybeOff` und `endMayShift` im fertigen Angebot; eine zweite Seite, die den Tag bestätigt, auslässt, das Ende nennt oder „nicht in den Ferien“ sagt, je Format und in beiden Reihenfolgen, mit derselben Anzahl auch mitten in den Ferien; zwei Nächte, zwischen denen die Seite es klärt; ID bleibt, wenn sie es mitten in den Ferien klärt, auch wenn dann alle übrigen Termine nachrücken, oder eine Gruppe von „pausiert“ auf „schweigt“ wechselt; ein nachgeholter Termin macht den Kurs nicht „neu“ |
 | `eval-score.test.ts` | falscher und fehlender Hinweis zählt als falscher Termin; Hinweise für sich gezählt |
 | `dataset.test.ts` | `endMayShift` nur an einem Kurs mit einem Termin mit Hinweis |
 | `src/domain/{agenda,labels,ics,news}.test.ts`, `src/ui/format.test.ts`, `share-pages.test.ts` | Texte und Zahlen aus E6 je mit und ohne Hinweis, mit und ohne `endMayShift`; nur der betroffene Termin trägt die Zeile |
@@ -301,3 +312,40 @@ Kein Blocker, sechs schwere und neun kleinere Punkte. In Ordnung fand der Review
 | **Klein:** Beispiel der Musikschule falsch gerechnet | Angenommen, E3 |
 | **Klein:** „Alle 15 Kurstermine“ und „kommende Termine“ nennen weiter feste Zahlen | Angenommen, E6 |
 | **Klein:** Stellen in der Doku fehlen; Prüfungen in den Schritten und in der Abnahme fehlen | Angenommen, Schritte 2, 4 und 5, „Abnahme“ |
+
+## Arch-Review (2026-12-27) – Verdict: Nacharbeit nötig → eingearbeitet
+
+Ein Blocker, vier schwere und acht kleinere Punkte, alle angenommen. Jeder hat einen Test, der vorher rot war.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker:** Streicht die Seite Ende und Beginn eines laufenden Kurses, verliert er auch die belegten Ausfälle und das Ende der letzten Lesung, gegen ADR 0048, Punkt 3 | E2, „Auch die letzte Lesung ist ein Beleg“ (`knownRule`) |
+| **Schwer:** Derselbe Kurs mit Anzahl auf zwei Seiten bekommt je nach Reihenfolge 15 oder 18 Termine | E4: Verglichen wird, was beide zusammen sagen |
+| **Schwer:** Klärt die Seite die Pause mitten in den Ferien, wechselt die ID | E4: Auch der erste Termin ohne Hinweis zählt |
+| **Schwer:** Aus der Anzahl eines Kurses folgt für eine Gruppe daneben, dass sie das ganze Jahr durchläuft | E4: Nur „nicht in den Ferien“ und Ausfalltage gehen über |
+| **Schwer:** „entfällt“ in derselben Zeile streicht den Kursbeginn mit | E2: Gestrichen wird der Satzteil. Auf den aufgezeichneten Seiten aus Nürnberg und Düsseldorf nennen 18 Zeilen eine Pause und einen Tag |
+| **Klein:** Ein nur wegen eines neuen Satzes gefragtes Angebot kann durch ein falsches „weg“ entfallen | E2, „Folgelesungen“ |
+| **Klein:** Eine kurze Terminliste gilt als Ende des Kurses | E4, letzter Punkt |
+| **Klein:** Rückfrage bei einer Pause ohne Ferien, zwei Satzteile mit Pause und Ferien, „Ferien-Programm“ | E2 |
+| **Klein:** `docs/architecture.md` sagt „gestrichen wird dabei nichts“; Test für die Eval-Fälle fehlt; Tagesvergleich viermal im Code | berichtigt, ergänzt, zusammengefasst (`namesDate`) |
+
+## Arch-Review 2 (2026-12-27) – kein Blocker
+
+Vier schwere und zehn kleinere Punkte. Drei Korrekturen aus dem ersten Review hielten nur für die Form, die der Test kannte. Zwölf Punkte sind behoben, jeder mit einem Test, der vorher rot war; zwei bleiben mit Grund.
+
+| Befund | Entscheidung |
+|---|---|
+| **Schwer:** Steht der Kursbeginn im selben Satzteil wie eine Pause („Nach der Weihnachtspause geht es am 13.01. los, 8 Termine“), gilt er als nicht belegt, und aus dem Kurs wird eine Jahresgruppe | E2, „Umgekehrt belegt eine Pause keinen Termin“ (`text-breaks.ts`) |
+| **Schwer:** „findet nicht statt“, „kein Treff“ und „Urlaub“ gelten nicht als Pause, genannte Ausfälle werden verworfen | E2, Tabelle und Absatz danach (`pausesOf`, `clausesOff`) |
+| **Schwer:** Rücken alle übrigen Termine eines Kurses nach, verliert er seine ID, gegen ADR 0022 | E4, „Gleicher Anfang“ |
+| **Schwer:** Fragt der Lauf wegen eines neuen Satzes nach, kann eine Antwort ohne neue Zeile ein unverändertes Angebot ändern oder löschen | E2, „Folgelesungen“ |
+| **Klein:** „nicht in den Schulferien“ und „Weihnachtspause“ nebeneinander: Nennt das Modell nur die Pause, fragt niemand nach den Ferien | `isPauseOpen` fragt nach. Die Anleitung bleibt, wie sie ist: Jede Änderung daran kostet zwei volle Eval-Läufe, und der Einwand deckt den Fall ab |
+| **Klein:** „Auch in den Herbstferien geöffnet“ löst eine Rückfrage aus, die niemand erfüllen kann | behoben |
+| **Klein:** „Betriebsferien“ gelten als alle Ferien | E2: Sie sind eine Pause |
+| **Klein:** Nachgeholte Termine machen einen Kurs wieder „neu“; zwei Lesungen derselben Seite ergeben einen Termin zu viel | E3 (`isNewRun`), E4 (`heldBeside`) |
+| **Klein:** „nicht in den Ferien“ verliert gegen die Lesart „nur Feiertage“; ein vom Modell gerundetes Ende kostet den Zeitraum | E3 |
+| **Klein:** „3 passende von 12 Terminen“, obwohl einer ausfallen kann | E6: „bis zu 3 passende von 12 Terminen“ |
+| **Klein:** Bei einer laufenden Gruppe mit Ende trägt der nächste Termin keinen Hinweis, obwohl die Seite ihn nicht nennt | Bleibt. Mit genanntem Ende oder genannter Anzahl haben in Nürnberg 0 von 128 und in Düsseldorf 14 von 93 Wochengruppen einen Beginn, und alle 14 stehen so auf der Seite |
+| **Klein:** Der Eval-Fall der FBS trägt noch den gestrichenen Hinweis zu den Ferien | Bleibt: Er friert ein, was der Lauf am 31.10. sah, und die Seite sagt es dort auch selbst. Die Notiz im Katalog ist berichtigt |
+
+**Für den Trockenlauf notiert:** Zählt ein Kurs die Ferientermine mit, kann sein gerechnetes Ende schon vorbei sein, während live noch Termine stehen (12 Termine ab 6.10. enden neu am 22.12., live am 12.1.). Ob ihn dann das ID-Gate hält oder er als laufender Kurs stehen bleibt, prüft der Vergleich.

@@ -79,6 +79,12 @@ export function courseRunning(offer: Offer, now: Date): boolean {
  */
 export const endUnknown = (offer: Pick<Offer, "endKnown">): boolean => offer.endKnown === false;
 
+/**
+ * Kann ein Termin ausfallen, weil die Website zu den Ferien schweigt (`maybeOff`, Plan 0072, E6)? Dann nennt bei einem
+ * Kurs keine Stelle eine laufende Nummer: Fällt einer aus, stimmt keine danach.
+ */
+export const mayDrop = (offer: Pick<Offer, "sessions">): boolean => offer.sessions.some((s) => s.maybeOff);
+
 /** Läuft der Kurs auf ein genanntes Ende zu („Endet bald“, „Endet …“ mit „Anschluss suchen“; Plan 0058, E1, E4)? */
 export const courseEnding = (offer: Offer, now: Date): boolean => courseRunning(offer, now) && !endUnknown(offer);
 
@@ -340,7 +346,8 @@ const clock = (instant: string) => berlinKey(instant).slice(9);
 
 /**
  * Rhythmus der kommenden Termine (mindestens zwei): gemeinsamer ISO-Wochentag (1 = Mo) und ob es
- * „jede Woche“ ist – lückenlos im 7-Tage-Abstand zur selben Uhrzeit. 14-täglich ist nicht `weekly`.
+ * „jede Woche“ ist – lückenlos im 7-Tage-Abstand zur selben Uhrzeit. 14-täglich ist nicht `weekly`, und auch nicht,
+ * was in Ferien ausfallen kann, zu denen die Website schweigt (Plan 0072, E6).
  */
 export function rhythm(offer: Offer, now: Date): { weekday: number; weekly: boolean } | undefined {
   const upcoming = upcomingSessions(offer, now);
@@ -348,7 +355,10 @@ export function rhythm(offer: Offer, now: Date): { weekday: number; weekly: bool
   const days = upcoming.map((s) => berlinIsoDate(s.start));
   const weekday = isoWeekday(days[0] ?? "");
   if (days.some((d) => isoWeekday(d) !== weekday)) return undefined;
-  const weekly = days.every((d, i) => i === 0 || addDays(days[i - 1] ?? "", 7) === d) && uniformTimes(upcoming);
+  const weekly =
+    days.every((d, i) => i === 0 || addDays(days[i - 1] ?? "", 7) === d) &&
+    uniformTimes(upcoming) &&
+    !mayDrop({ sessions: upcoming });
   return { weekday, weekly };
 }
 

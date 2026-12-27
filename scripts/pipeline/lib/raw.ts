@@ -57,13 +57,34 @@ export const RawEvent = OfferFields.pick({
 });
 export type RawEvent = z.infer<typeof RawEvent>;
 
+/** Event auf dem Weg in den Build, dazu die Termine der Fassungen, die seinetwegen entfallen sind (Plan 0072, E4) */
+export type JoinedEvent = RawEvent & { others?: readonly Schedule[] };
+
+/**
+ * Was nur die andere Fassung über Ausfälle sagt, gilt auch für diese. Dass sie in den Ferien stattfindet, folgt bei einem
+ * Kurs oft nur aus der Anzahl; die Tage, die sie nennt, bestätigt der Build einzeln (`others`)
+ */
+export function withPauseOf(s: Schedule, other: Schedule): Schedule {
+  if (s.kind === "dates" || other.kind === "dates") return s;
+  const skipHolidays = s.skipHolidays ?? (other.skipHolidays || undefined);
+  const except = [...new Set([...(s.except ?? []), ...(other.except ?? [])])].sort();
+  return { ...s, ...(skipHolidays === undefined ? {} : { skipHolidays }), ...(except.length > 0 ? { except } : {}) };
+}
+
 /**
  * Das Event, wenn ein zweites wegfällt, weil es dasselbe Angebot ist: Sein ID-Erbe geht mit über, das eigene gilt vor.
  * Sonst verliert ein Stundenplan, der auf zwei Seiten steht, die IDs, die der Richter der zweiten zugesprochen hat.
  * Erben beide für denselben Tag verschiedene IDs, fehlt danach eine; das ID-Gate prüft nach und hält dann die Einheit.
  */
-export const inheritIds = <T extends Pick<RawEvent, "keepIds">>(e: T, dropped: Pick<RawEvent, "keepIds">): T =>
-  dropped.keepIds ? { ...e, keepIds: { ...dropped.keepIds, ...e.keepIds } } : e;
+export const inheritFrom = <T extends Pick<JoinedEvent, "keepIds" | "schedule" | "others">>(
+  e: T,
+  dropped: Pick<JoinedEvent, "keepIds" | "schedule" | "others">,
+): T => ({
+  ...e,
+  schedule: withPauseOf(e.schedule, dropped.schedule),
+  others: [...(e.others ?? []), dropped.schedule, ...(dropped.others ?? [])],
+  ...(dropped.keepIds ? { keepIds: { ...dropped.keepIds, ...e.keepIds } } : {}),
+});
 
 /** Kurs mit einer Wochen- oder Monatsregel, zu der die Quelle weder Enddatum noch Anzahl nennt (Plan 0068, E1) */
 export const isOpenCourse = ({ format, schedule: s }: Pick<RawEvent, "format" | "schedule">): boolean =>

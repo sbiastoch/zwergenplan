@@ -186,6 +186,27 @@ describe("planRefresh: was das Modell gefragt wird", () => {
     expect([...planOf(ctx({ fetched: fetched(lines) })).known.asked]).toEqual([1, 2]);
   });
 
+  it("ein neuer Satz zu Ferien oder einer Pause: gefragt wird nach jeder Terminregel der Seite (Plan 0072)", () => {
+    const single = rawEvent("Treff 2", { schedule: { kind: "dates", dates: [{ start: "2026-10-14T10:00" }] } });
+    const lines = linesFor(["Treff 1", "Treff 2", ...names(40, "Kurs")]);
+    const known = [rawEvent("Treff 1"), single, ...events(names(40, "Kurs"))];
+    const prev = raw(fetched(lines), known);
+    const knownAfter = (text: string) => planOf(ctx({ prev, fetched: fetched([...lines, text]) })).known;
+    const asked = (text: string) => [...knownAfter(text).asked];
+    expect(asked("Unser Büro ist umgezogen, neu ab 9 Uhr offen")).toEqual([]);
+    // Das zweite nennt jeden Tag einzeln, an ihm ändert der Satz nichts
+    const rules = known.flatMap((e, i) => (e === single ? [] : [i]));
+    expect(asked("In den Ferien finden unsere Kurse nicht statt.")).toEqual(rules);
+    expect(asked("Weihnachtspause vom 21.12. bis 8.1.")).toEqual(rules);
+    // Dass sie noch dastehen, weiß der Vergleich; sonst fiele eines schon weg, weil das Modell es übersieht
+    const states = knownAfter("Weihnachtspause vom 21.12. bis 8.1.").since?.comparison.states;
+    expect(states?.slice(0, 3)).toEqual([
+      { kind: "offen", lines: [3, 4] },
+      { kind: "unveraendert", lines: [5, 6] },
+      { kind: "offen", lines: [7, 8] },
+    ]);
+  });
+
   it("Gründe der letzten Lesung gehen mit, wo die Zeile noch steht", () => {
     const f = fetched([...linesFor(names(2)), "Seniorenkreis montags 14 Uhr"]);
     const at = { prev: undefined, fetched: f };

@@ -100,6 +100,13 @@ function offer(fields: Pick<SiteOffer, "format" | "sessions"> & Partial<SiteOffe
 const OFFERS = {
   kurs: offer({ format: "kurs", sessions: sessions("2026-10-13", 8, 7, "09:30", "11:00") }),
   kursOffen: offer({ format: "kurs", endKnown: false, sessions: sessions("2026-10-13", 3, 7, "09:30", "11:00") }),
+  // vierter Termin in den Herbstferien, zu denen die Website schweigt (Plan 0072)
+  kursFerien: offer({
+    format: "kurs",
+    sessions: sessions("2026-10-13", 8, 7, "09:30", "11:00").map((s, i) =>
+      i === 3 ? { ...s, maybeOff: "Herbstferien" } : s,
+    ),
+  }),
   woechentlich: offer({ format: "regelmaessig", sessions: sessions("2026-10-07", 5, 7) }),
   vierzehntaegig: offer({ format: "regelmaessig", sessions: sessions("2026-10-09", 4, 14) }),
   einmalig: offer({ format: "einmalig", sessions: sessions("2026-12-06", 1, 0) }),
@@ -184,9 +191,10 @@ describe("Texte in fremder Zeitzone (Test läuft in America/Los_Angeles)", () =>
     // über das Monatsende und die Zeitumstellung (25.10.)
     expect(daysUntilLabel("2026-11-02", "2026-10-19")).toBe("in 14 Tagen");
     // Ende des letzten Termins nach Berlin: 0:30 Uhr ist in Los Angeles noch der Vortag
-    expect(endsLabel([{ start: fromBerlinLocal("2026-12-01T00:30"), end: fromBerlinLocal("2026-12-01T01:30") }])).toBe(
-      "Endet Di 1.12.",
-    );
+    const night = offer({ format: "kurs", sessions: sessions("2026-12-01", 1, 0, "00:30", "01:30") });
+    expect(endsLabel(night)).toBe("Endet Di 1.12.");
+    // die Quelle nennt nur die Anzahl, und in den Ferien kann einer ausfallen (Plan 0072, E3)
+    expect(endsLabel({ ...night, endMayShift: true })).toBe("Endet frühestens Di 1.12.");
   });
 
   it("schreibt Kurzdaten, Wochen und den Datenstand", () => {
@@ -229,6 +237,18 @@ describe("Fakten", () => {
     for (const session of [first, third])
       for (const numbered of [false, true])
         expect(formatFact(OFFERS.kursOffen, session, FIXTURE_NOW, numbered)).toBe("Kurs · mehrere Termine");
+  });
+
+  it("nennt bei Terminen in Ferien, zu denen die Website schweigt, die Höchstzahl und keine Nummer (Plan 0072, E6)", () => {
+    const [first, , third] = OFFERS.kursFerien.sessions;
+    if (!first || !third) throw new Error("der Kurs braucht drei Termine");
+    const counted = { ...OFFERS.kursFerien, endMayShift: true as const };
+    for (const session of [first, third])
+      for (const numbered of [false, true]) {
+        expect(formatFact(OFFERS.kursFerien, session, FIXTURE_NOW, numbered)).toBe("Kurs · bis zu 8 Termine");
+        // die Quelle nennt die Anzahl selbst
+        expect(formatFact(counted, session, FIXTURE_NOW, numbered)).toBe("Kurs · 8 Termine");
+      }
   });
 
   it("zeigt nur aussagekräftige Verfügbarkeit", () => {
@@ -274,6 +294,22 @@ describe("Detail: Wann und Anmeldung", () => {
     );
   });
 
+  it("rechnet bei Terminen in Ferien, zu denen die Website schweigt, weder Fortschritt noch Ende (Plan 0072, E6)", () => {
+    const running = new Date("2026-10-20T12:00:00+02:00");
+    const sub = "Di 13.10. bis Di 1.12., jeweils 9:30–11:00";
+    expect(whenLabels(OFFERS.kursFerien, FIXTURE_NOW)).toEqual({ main: "Kurs mit bis zu 8 Terminen", sub });
+    expect(whenLabels(OFFERS.kursFerien, running).main).toBe("Kurs mit bis zu 8 Terminen");
+    // Die Quelle nennt nur die Anzahl: Fällt einer aus, endet der Kurs später
+    const counted = { ...OFFERS.kursFerien, endMayShift: true as const };
+    expect(whenLabels(counted, running)).toEqual({
+      main: "Kurs mit 8 Terminen",
+      sub: "Di 13.10. bis frühestens Di 1.12., jeweils 9:30–11:00",
+    });
+    const over = new Date("2026-12-24T12:00:00+01:00");
+    expect(whenLabels(OFFERS.kursFerien, over).main).toBe("Kurs mit bis zu 8 Terminen – vorbei");
+    expect(whenLabels(counted, over).main).toBe("Kurs mit 8 Terminen – vielleicht vorbei");
+  });
+
   it("zeigt beim laufenden Kurs den Fortschritt wie die Kachel, beim beendeten „vorbei“ (H8)", () => {
     const sub = "Di 13.10. bis Di 1.12., jeweils 9:30–11:00";
     // 20.10. 12:00: zwei von acht Terminen sind beendet
@@ -304,6 +340,16 @@ describe("Detail: Wann und Anmeldung", () => {
     });
     const offen = offer({ ...OFFERS.woechentlich, registration: "ohne-anmeldung" });
     expect(whenLabels(offen, FIXTURE_NOW).sub).toBe("Einzeln besuchbar");
+  });
+
+  it("nennt auch dabei die Höchstzahl, solange ein kommender Termin ausfallen kann (Plan 0072, E6)", () => {
+    const holidays = OFFERS.woechentlich.sessions.map((s, i) => (i === 1 ? { ...s, maybeOff: "Herbstferien" } : s));
+    const treff = { ...OFFERS.woechentlich, sessions: holidays };
+    expect(whenLabels(treff, FIXTURE_NOW).sub).toBe("bis zu 5 kommende Termine");
+    expect(whenLabels(treff, new Date("2026-10-14T12:00:00+02:00")).sub).toBe("3 kommende Termine");
+    // ebenso, wenn mit Geburtsdatum nur ein Teil passt
+    const ab24 = { ...treff, age: { minMonths: 24, maxMonths: 36 } };
+    expect(whenLabels(ab24, FIXTURE_NOW, "2024-10-20").sub).toBe("bis zu 3 passende von 5 Terminen");
   });
 
   it("zählt mit Geburtsdatum die passenden von den kommenden Terminen (Browser-Review 0028)", () => {

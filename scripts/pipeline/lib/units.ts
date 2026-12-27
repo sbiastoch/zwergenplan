@@ -8,7 +8,7 @@ import type { Anbieter } from "../../../src/domain/schema.ts";
 import type { Candidate } from "./candidate.ts";
 import { type Passage, samePassage } from "./passages.ts";
 import { fillPlaceholders } from "./placeholders.ts";
-import { expansionWindow, inheritIds, type RawEvent } from "./raw.ts";
+import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPauseOf } from "./raw.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
 import type { ReadOffer } from "./wording.ts";
@@ -119,22 +119,22 @@ export interface MatchWindow {
  * Reihenfolge: zuerst Einheiten mit `ok`, dann solche im Fehler, jeweils in der übergebenen (Katalog-)Reihenfolge; das
  * Ergebnis kommt in derselben Reihenfolge zurück, die `mergeParts` braucht (E6). Jedes Event wird gegen die bisher
  * behaltenen Events früherer Einheiten geprüft, der erste Treffer ist sein Zwilling. Es bleibt die Fassung, deren Format
- * ein ähnliches Angebot im Vorstand hat, dann die mit mehr künftigen Terminen, dann die frühere. Wie viele ihrer Termine
- * der Vorstand kennt, zählt nicht: Eine kurze Kursliste schlüge sonst die eigene Seite eines Treffs (ADR 0033,
- * Nachtrag 7). Ein Event einer Einheit im Fehler gewinnt nie gegen eines einer Einheit mit `ok`. Zeigt der Vorstand
- * beide als zwei Angebote, bleiben beide: Eine ID geht nur über das ID-Gate.
+ * ein ähnliches Angebot im Vorstand hat, dann die mit mehr sicheren künftigen Terminen, dann die frühere. Wie viele
+ * ihrer Termine der Vorstand kennt, zählt nicht: Eine kurze Kursliste schlüge sonst die eigene Seite eines Treffs
+ * (ADR 0033, Nachtrag 7). Ein Event einer Einheit im Fehler gewinnt nie gegen eines einer Einheit mit `ok`. Zeigt der
+ * Vorstand beide als zwei Angebote, bleiben beide: Eine ID geht nur über das ID-Gate.
  */
 export function matchUnits(
   units: readonly UnitEvents[],
   w: MatchWindow,
-): { units: Array<{ id: string; failed: boolean; events: RawEvent[] }>; notes: string[] } {
+): { units: Array<{ id: string; failed: boolean; events: JoinedEvent[] }>; notes: string[] } {
   const ordered = [...units.filter((u) => !u.failed), ...units.filter((u) => u.failed)];
-  const starts = (e: RawEvent) =>
-    new Set(
-      expandSchedule(e.schedule, { to: expansionWindow(e, w.horizon.to), freeDays: w.freeDays, from: w.horizon.from })
-        .map((o) => o.start)
-        .filter((start) => start.slice(0, 10) >= w.horizon.from),
-    );
+  const upcoming = (e: RawEvent) =>
+    expandSchedule(e.schedule, {
+      to: expansionWindow(e, w.horizon.to),
+      freeDays: w.freeDays,
+      from: w.horizon.from,
+    }).filter((o) => o.start.slice(0, 10) >= w.horizon.from);
   const similarOffers = (e: RawEvent) =>
     (w.previous ?? []).filter(
       (o) => o.providerId === e.providerId && o.venueId === e.venueId && similarTitle(o.title, e.title),
@@ -157,6 +157,8 @@ export function matchUnits(
     e: RawEvent;
     /** künftige Beginne, Ortszeit */
     s: Set<string>;
+    /** davon ohne Vorbehalt: Wer zu den Ferien schweigt, hat sonst immer mehr Termine als wer sie ausnimmt */
+    sure: number;
     at: Passage | undefined;
     unit: number;
     failed: boolean;
@@ -164,36 +166,43 @@ export function matchUnits(
   const kept: Kept[] = [];
   const dropped = new Set<RawEvent>();
   /** Events mit dem Erbe derer, die ihretwegen entfallen */
-  const heirs = new Map<RawEvent, RawEvent>();
-  const heirOf = (e: RawEvent) => heirs.get(e) ?? e;
+  const heirs = new Map<RawEvent, JoinedEvent>();
+  const heirOf = (e: RawEvent): JoinedEvent => heirs.get(e) ?? e;
   const notes: string[] = [];
   const label = (k: { e: RawEvent; s: ReadonlySet<string> }) => `„${k.e.title}“ (${k.e.format}, ${k.s.size} Termine)`;
+  const startsOf = (e: RawEvent) => new Set(upcoming(e).map((o) => o.start));
+  /** Haben sie dieselben Termine? Es gilt, was beide zusammen über Ausfälle sagen, wie in `mergeParts` */
+  const sharesSessions = (a: RawEvent, b: RawEvent) => {
+    const joined = (own: RawEvent, other: RawEvent) =>
+      startsOf({ ...own, schedule: withPauseOf(own.schedule, other.schedule) });
+    const [x, y] = [joined(a, b), joined(b, a)];
+    const small = Math.min(x.size, y.size);
+    return small > 0 && [...x].filter((start) => y.has(start)).length / small >= SAME_UNIT_SESSIONS;
+  };
 
   ordered.forEach((u, ui) => {
     if (u.id === KANDIDATEN) return;
     for (const e of u.events) {
-      const s = starts(e);
+      const dates = upcoming(e);
+      const s = new Set(dates.map((o) => o.start));
+      const sure = dates.filter((o) => !o.maybeOff).length;
       const at = u.passages?.get(e);
       const twin = kept.find((x) => {
         if (dropped.has(x.e) || x.unit === ui || x.e.venueId !== e.venueId || sameShape(x.e, e)) return false;
         if (conflictingLabels(x.e.title, e.title) || !compatibleAge(x.e.age, e.age)) return false;
         const alike = similarTitle(x.e.title, e.title) && samePassage(x.at, at);
         if (!alike && !sameCoreTitle(x.e.title, e.title)) return false;
-        const small = Math.min(x.s.size, s.size);
-        if (small === 0) return false;
-        let both = 0;
-        for (const v of s) if (x.s.has(v)) both++;
-        if (both / small < SAME_UNIT_SESSIONS) return false;
+        if (!sharesSessions(heirOf(x.e), e)) return false;
         const [one, other] = [shownAs(x), shownAs({ e, s })];
         return !one || !other || one === other;
       });
-      const me: Kept = { e, s, at, unit: ui, failed: u.failed };
+      const me: Kept = { e, s, sure, at, unit: ui, failed: u.failed };
       if (twin) {
         const [a, b] = [knownFormat(e), knownFormat(twin.e)];
-        const wins = !(u.failed && !twin.failed) && (a === b ? s.size > twin.s.size : a);
+        const wins = !(u.failed && !twin.failed) && (a === b ? sure > twin.sure : a);
         const [loser, winner] = wins ? [twin, me] : [me, twin];
         dropped.add(loser.e);
-        heirs.set(winner.e, inheritIds(heirOf(winner.e), heirOf(loser.e)));
+        heirs.set(winner.e, inheritFrom(heirOf(winner.e), heirOf(loser.e)));
         notes.push(`${label(loser)} entfällt, gleich ${label(winner)} aus ${ordered[winner.unit]?.id}`);
         if (!wins) continue;
       }

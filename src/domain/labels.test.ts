@@ -4,6 +4,8 @@ import {
   availabilityLabel,
   clock,
   costLabel,
+  maybeOffLabel,
+  maybeOffNote,
   monthShort,
   plural,
   registrationLabel,
@@ -59,5 +61,14 @@ describe("Fakten wie im Detail (aus src/ui/format.ts verschoben)", () => {
     expect(ageRangeLabel(undefined)).toBe("0–36 Monate");
     expect(ageRangeLabel({ minMonths: 6, maxMonths: 24 })).toBe("6–24 Monate");
     expect(availabilityLabel(krabbeltreff)).toBeUndefined();
+  });
+});
+
+describe("Termin in Ferien, zu denen die Website schweigt (Plan 0072, E6)", () => {
+  it("nennt die Ferien und behauptet weder Ausfall noch Termin", () => {
+    expect(maybeOffLabel("Weihnachtsferien")).toBe("Weihnachtsferien: nachfragen");
+    expect(maybeOffNote("Tag der Arbeit")).toBe(
+      "Tag der Arbeit: Ob es dann stattfindet, haben wir auf der Website nicht gefunden. Frag lieber vorher nach.",
+    );
   });
 });
