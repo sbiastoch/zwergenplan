@@ -22,6 +22,14 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Zwei bestätigte Programmseiten aufnehmen** (Plan 0068, E5; Urteile in `evals/results.md`):
   - `post-sv-nuernberg`: `https://post-sv.de/sport/ballsport/postis-ballschule/`, sobald der Ort Gretel-Bergmann-Schule (Langwasser) mit geprüfter Adresse im Katalog steht.
   - `famalie-fuerth-familienzentrum`: `https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth`, sobald dort ein neuer Kursblock steht.
+- **Aus dem Düsseldorfer Versuch** (27.12.2026; Pläne 0073 und 0074 lösen Links, Listen und Termine):
+  - **Orte, die der Katalog nicht kennt.** 28 von 616 Angeboten standen am falschen Ort, weil 16 Adressen im Katalog fehlen. In der Zeile oder auf der Kursseite steht die Adresse mit Postleitzahl. Der Lauf könnte sie nachschlagen (`io/geocode.ts`) und sich merken, statt das Angebot wegzulassen oder an den Hauptort zu setzen. Das braucht einen eigenen Plan, bevor Düsseldorf in die App kommt. Zu klären sind Kontaktadressen im selben Block, ein gescheitertes Nachschlagen und was mit der ID passiert, solange der Ort fehlt.
+  - **Eigene Seiten gegen Dubletten:** Zwei Angebote mit verschiedenen eigenen Seiten sind zwei, auch wenn Titel und Zeit gleich sind; dieselbe eigene Seite in zwei Listen ist ein Angebot. ADR 0049, Punkt 9, gilt dabei weiter.
+  - **Die Kursseite entscheidet über „ohne Kind“,** wenn Liste und Seitentitel es offenlassen. Einer von 340 Kursen fiel deshalb heraus.
+  - **Preis, freie Plätze und Raum von der Kursseite,** gelesen mit denselben Abrufen wie in Plan 0074. Danach ist das Katalogfeld `detail` vielleicht überflüssig.
+  - **Kursnummer als Identität:** 253 von 489 Düsseldorfer Angeboten tragen genau eine. Sie überstünde auch einen neuen Titel.
+  - **Ein genanntes Ende prüfen:** Fällt es auf den Wochentag des Kurses, ist es der letzte Termin, sonst das Ende des Quartals.
+  - **Neue Links einmal öffnen,** um tote zu finden. Unter 624 war einer (Schwimmschule Bär).
 - **Englische Oberfläche**: Die Texte liegen zentral, damit das billig wird.
 - **Live-Routing-APIs** für echte Wegzeiten. Vorrang hat die statische Wegzeit-Tabelle aus VGN-GTFS (ADR 0005, ADR 0011).
 - **Echtzeit der Öffis** (GTFS-Realtime: Verspätungen, Baustellen-Umleitungen), Tarife, Barrierefreiheit (Aufzüge), Kinderwagen-Plätze (Plan 0009, Nicht-Ziele).
