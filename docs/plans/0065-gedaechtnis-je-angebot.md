@@ -1,6 +1,6 @@
 # Plan 0065 – Datenpipeline: ein Gedächtnis je Angebot statt Neulesen je Seite
 
-Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068; Stufe 2: Pläne 0069 und 0070; auf `main` sind 0066 bis 0068 und der erste Teil von 0069)
+Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068; Stufe 2: Plan 0070; statt des festen Lesers und großer Teile der Stufen 3 bis 5: Plan 0071; auf `main` sind 0066 bis 0068)
 Datum: 2026-12-26
 
 Dieses Dokument ist eine Analyse mit Architekturvorschlag. Es ändert keinen Code. Jede Stufe aus „Weg dorthin“ bekommt vor der Umsetzung einen eigenen Plan.
@@ -398,6 +398,18 @@ Drei geschlossene Fragen mit echten Daten dieses Projekts, einmal an Strands Dec
 
 ## Weg dorthin
 
+**Geändert am 2026-12-27** durch Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049. Anlass ist der Einwand des Nutzers gegen den festen Leser: „Das skaliert nicht, wenn wir jetzt auf 20, 30 verschiedene Städte das Ganze ausrollen wollen.“ Was unten steht, bleibt als Vorgeschichte; es gilt diese Tabelle:
+
+| Hier vorgesehen | Jetzt |
+|---|---|
+| Stufe 2, Punkt 1: fester Leser für die Familien-Bildungsstätte | entfällt. Die Pipeline merkt sich zu jedem Angebot seine Zeilen auf der Seite und liest nur, was sich dort ändert, bei allen Anbietern gleich |
+| Stufe 2, Punkt 2: Kurse ohne Ende | bleibt (Plan 0070), nur werden die Kursseiten jede Nacht geholt |
+| Stufe 3: Schlüssel des Anbieters, Links aus HTML, Zitate als Beleg | entfällt. Beleg ist die Fundstelle, und ein unverändertes Angebot wird nicht mehr neu zugeordnet |
+| Stufe 3: Kalender liest Code, sieben Kategorien, erneutes Fragen bei fehlender Angabe | mit Plan 0071 |
+| Stufe 3: Korrekturdatei, Vorrang zwischen Seiten, „unbekannt“ für Kosten und Anmeldung | offen, eigener Plan |
+| Stufe 4: Abgleich mit dem Bestand | mit Plan 0071: Bei geänderten Zeilen bekommt das Modell die betroffenen bekannten Angebote |
+| Stufe 5: leere Seiten monatlich neu lesen | Kontrolllesung (Plan 0071, E11) |
+
 Jede Stufe hilft für sich und lässt sich zurücknehmen. Jeder Punkt berührt ein Gate, ein ADR oder den Datenvertrag. Keiner ist also eine Kleinänderung, jeder bekommt einen eigenen Plan mit `/plan-review`. `pnpm verify` und `pnpm e2e:local --affected` gelten immer, weitere Prüfungen stehen dabei.
 
 Umgesetzt ist dieser Plan, wenn Stufe 3 abgenommen ist. Was dann von den Stufen 4 bis 6 offen ist, kommt nach `docs/ideas.md`.
@@ -446,7 +458,7 @@ Abnahme nach vier Wochen: mindestens 95 % der Datenstände live, kein begonnener
 
 ### Stufe 2 – Die größten Quellen zuerst
 
-1. **Fester Leser für die Familien-Bildungsstätte.** Code liest Kursnummer, Termine, Ort, Preis und Belegung. Das Modell schreibt Titel, Kurztext und Kategorie, einmal je Kurs. **Ausgearbeitet in Plan 0069.** Er weicht in zwölf Punkten ab, die Tabelle dort nennt sie mit Grund.
+1. **Fester Leser für die Familien-Bildungsstätte.** Code liest Kursnummer, Termine, Ort, Preis und Belegung. Das Modell schreibt Titel, Kurztext und Kategorie, einmal je Kurs. **Ausgearbeitet in Plan 0069, am 2026-12-27 gestoppt und durch Plan 0071 ersetzt.**
    - Die Kursnummer wird der erste Schlüssel. Damit kommen das vierte Feld und die Regeln aus „Wann ist es dasselbe Angebot?“.
    - Der Leser ersetzt acht der zwölf Terminseiten, die vier Kurslisten und die vier Suchseiten. Die vier eigenen Seiten der offenen Treffs nennen nur eine Wochenregel und bleiben beim Modell.
    - Steht ein Treff auch in der Kursliste (gleicher Ort, Wochentag und Beginn, ähnlicher Titel), wird daraus ein Angebot: bis zum letzten Listentermin mit den Terminen der Liste, danach mit der Wochenregel. Bei `Krabbelkäfer` und `FamilienOase` stimmen beide heute in allen 12 Terminen überein. Aus der doppelten `MilchZeit` wird eine mit fünf Terminen und dem Hinweis.

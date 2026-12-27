@@ -1,6 +1,6 @@
 # Plan 0070 – Kurse ohne genanntes Ende: Detailseiten mitlesen, nur Belegtes zeigen
 
-Status: Review eingearbeitet
+Status: in Umsetzung (Teil A fertig auf dem Branch, Commit `6cd4f045`; Teil B geht mit Plan 0071 live)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 2, Punkt 2, mit den Entscheidungen 7 (Kurse zeigen nur belegte Termine) und 8 (Detailseiten abrufen). Der Nutzer hat ihn angenommen (2026-12-26).
@@ -64,6 +64,8 @@ Eltern planen damit falsch: Ein Kurs steht bei Evi Reich am Freitag, findet aber
 - Danach `pnpm schema:export`.
 
 ### E2 – Detailseiten gehen im selben Aufruf mit
+
+**Geändert durch Plan 0071, E14:** Der Lauf holt die Detailseiten jede Nacht, nicht nur beim Neulesen, und merkt sich je Seite eine Prüfsumme. Damit entfallen die eigene Fassung bei „unvollständig gelesen“, die erneute Lesung nach `grenze` oder Einbruch und der bewusste Preis unter „Außerdem“. Freie Plätze dürfen jetzt auch von der Detailseite kommen.
 
 Neues Modul `scripts/pipeline/lib/details.ts`, rein:
 
@@ -216,6 +218,8 @@ Nachgesehen am 26.12.: Die Detailseiten aller drei Anbieter lassen sich ohne Bro
 
 ### E7 – Umstellung mit Trockenlauf und ID-Gate (Teil B)
 
+**Geändert nach dem Trockenlauf vom 2026-12-26** (Abschnitt „Ergebnis des Trockenlaufs“): Teil B geht nicht für sich live, sondern zusammen mit Plan 0071. Die Schritte 3 bis 5 gelten dann dort.
+
 1. Trockenlauf in Actions vom Branch mit Teil A und B: `nightly.yml` mit `modus=trocken` und `only=` den sechs Anbietern, erst wenn der Nachtlauf des Tages fertig ist und in der Gruppe `daten` nichts läuft oder wartet.
 2. Jeder geänderte Kurs wird von Hand mit der Tabelle unter „Abnahme“ verglichen. Stimmt etwas nicht, wird der Hinweis im Katalog angepasst und der Lauf wiederholt. Besonders ansehen:
    - **vhs:** Die Pipeline liest dort seit dem 16.12. jede Nacht null Kurse, und es gilt der Stand vom 14.12. Liest sie auch mit den Detailseiten null, hält der Einbruchschutz die erfundenen Termine fest. Dann bekommt die Seite den `hint` „Begonnene Kurse gehören dazu, mit allen Terminen ihrer Kursseite“.
@@ -313,6 +317,20 @@ Plan 0065 nennt auch die Specs `app` und `teilen`. Die Kachel prüft hier `detai
 
 - Kein anderes Angebot der sechs Anbieter verliert seine ID.
 - „Kurstermine ohne Beleg“ im Nachspielen: 0. Kein Kurs in `data/offers.json` hat `endKnown: false` und mehr als seinen belegten Beginn.
+
+## Ergebnis des Trockenlaufs
+
+Lauf `52029825408` vom Branch, sechs Anbieter, 355 → 353 Angebote:
+
+| Angebote | Ergebnis |
+|---|---|
+| Post SV, 4 Schwimmkurse und ein weiterer Kurs | je genau 10 Termine an den erwarteten Tagen, IDs behalten |
+| vhs, 2 Kurse | je genau 15 Termine an den richtigen Orten, IDs behalten |
+| Evi Reich, 3 Kurse | je genau 10 Montage, 11.01. bis 22.03., IDs behalten |
+| Familienbox (3), Kobielski (1) | Wochengruppe mit derselben ID |
+| Eva Kauper | 7 → 5 Angebote wie geplant |
+
+**Ein Befund außerhalb der Erwartung:** Bei der Familienbox kippte die Ferienangabe von 23 weiteren Angeboten, obwohl die Seite zu den Ferien nichts sagt. Der alte Ablauf liest nach einer Änderung im Katalog die ganze Seite neu, und das Modell rät dabei anders als beim letzten Mal. Plan 0071 behebt genau das: Der Code entscheidet, wenn die Seite schweigt (E8), und Unverändertes wird nicht neu gelesen. Deshalb wartet Teil B darauf.
 
 ## Risiken
 

@@ -1,0 +1,465 @@
+# Plan 0071 – Fundstellen: Was auf der Seite gleich bleibt, bleibt auch im Bestand gleich
+
+Status: Review eingearbeitet
+Datum: 2026-12-27
+Bezug:
+- Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`). Ersetzt dort Stufe 2, Punkt 1 (fester Leser), aus Stufe 3 die Zitate als Beleg, Stufe 4 (Abgleich mit dem Bestand) und aus Stufe 5 das monatliche Nachlesen leerer Seiten.
+- Plan 0069 (`docs/plans/0069-fester-leser-und-schluessel.md`): Der Leser wird zurückgebaut (E1).
+- Plan 0070 (`docs/plans/0070-kurse-ohne-ende.md`): Teil B geht zusammen mit der Umstellung live (Abschnitt „Umstellung“).
+- ADR 0022 (stabile IDs), 0026 (Daten entstehen automatisch), 0033 (Crawling), 0041 (ID-Gate), 0043 (sieben Kategorien), 0044 (Ruhe), 0046 (Bestand erinnert sich), 0047 (fester Leser), 0048 (nur belegte Termine). Neu: ADR 0049.
+
+„FBS“ steht für die Evangelische Familien-Bildungsstätte Nürnberg, Katalog-ID `fbs-nuernberg`.
+
+## Anlass
+
+Der Nutzer am 2026-12-27: „Ich bin mit dem Custom Code für das FBS noch nicht happy. Das skaliert nicht, wenn wir jetzt auf 20, 30 verschiedene Städte das Ganze ausrollen wollen.“
+
+Der Einwand stimmt. Der feste Leser aus Plan 0069 brachte gut 5.000 Zeilen Code und Tests für einen von 82 Anbietern. Rund 45 verschiedene Buchungssysteme stehen im Katalog, und nur fünf davon nutzt mehr als ein Anbieter. Jede neue Stadt brauchte eigene Leser, und jeder Umbau einer Website legte einen lahm.
+
+Das Problem dahinter bleibt aber: **Ändert sich auf einer Seite eine Zeile, liest das Modell die ganze Seite neu und formuliert alles neu.** In 1.182 von 1.190 Fällen kam dabei etwas anderes heraus. So wechseln Titel, Termine und IDs, obwohl sich am Angebot nichts geändert hat (Plan 0065, Ursache 1). Ein Beispiel aus drei Nächten im Dezember, dieselbe Gruppe, derselbe Kalendereintrag: „Krabbelgruppe bis 3 Jahre (mittwochs 9:00–10:30)“, „Krabbelgruppe Nikodemuskirche (mittwochs 9–10:30 Uhr)“, „Krabbelgruppe bis 3 Jahre (Vormittag)“.
+
+## Kurzfassung
+
+- Zu jedem Angebot merkt sich die Pipeline seine **Fundstelle**: die Zeilen der Seite, aus denen es gelesen wurde, als Prüfsummen ohne Text.
+- **Steht die Fundstelle in der nächsten Nacht unverändert da, bleibt das Angebot wörtlich, wie es ist.** Das entscheidet Code, ohne Modell und ohne Wissen über den Anbieter.
+- Nur neue und geänderte Zeilen gehen ans Modell, zusammen mit den Angeboten, die sie betreffen.
+- Jede Zeile mit einem Tag oder einer Uhrzeit gehört zu einem Angebot, oder das Modell nennt einen von sieben Gründen, warum nicht. So fällt auf, was fehlt.
+- Code prüft, ob Tage, Beginn, Preis, Ort und Kind eines Angebots zu den Zeilen passen, auf die es sich beruft.
+- Kalender und Sammelkalender werden als Reihen gelesen, eine Zeile je Termin. Die Termine übernimmt Code aus diesen Zeilen.
+- Ob ein Angebot in den Ferien pausiert, hat das Modell bisher geraten, wenn die Seite dazu schweigt. Jetzt gilt dort eine feste Regel.
+- Nennt ein Anbieter die Termine erst auf einer Kursseite, holt der Lauf sie jede Nacht mit. Ändert sich eine, fragt er nur nach ihrem Kurs.
+- Der feste Leser entfällt. Wissen über einen Anbieter steht nur noch in seinem Katalogeintrag.
+
+## Welche Wege es gibt
+
+| | Weg | Urteil |
+|---|---|---|
+| A | Das Modell bekommt die ganze Seite und dazu die bekannten Angebote | Zu ungenau. Im Versuch zu Plan 0065 änderte es 2 bis 4 von 113 unveränderten Angeboten und übersah 2 von 8 neuen. Jede geänderte Zeile kostet weiter einen Durchgang durch die ganze Seite. |
+| **B** | **Fundstellen: Code hält fest, was unverändert dasteht, das Modell sieht den Rest** | **Gewählt.** Ein Weg für alle Seiten und Städte. |
+| C | Das Modell schreibt je Website eine Leseregel, Code führt sie aus | Das ist wieder Sondercode, nur von einer Maschine geschrieben: 82 Regeln, die bei jedem Umbau brechen und die niemand prüft. |
+| D | Ein Leser je Buchungssystem statt je Anbieter | Deckt wenig ab: Fast jedes System kommt nur einmal vor. |
+
+**Regel für die Zukunft:** Eigenen Code gibt es nur für Formate, die viele Anbieter teilen (iCal, JSON-LD, `evangelische-termine.de`), nie für eine einzelne Website. ADR 0049 hält sie fest. Zwei alte Adapter sind die Ausnahme: `stadt-vk.ts` und `frankenkids.ts` lesen je einen Veranstaltungskalender mit vielen Anbietern. Sie bleiben, bis sie ausfallen; eine neue Stadt bekommt keinen.
+
+## Versuche
+
+**Einzelversuche.** Haiku bekam Anleitung, Schema und Seitentext wie im Nachtlauf, in etwa 40 einzelnen Läufen mit Seiten vom 26.12.2026 und nachgestellten Änderungen.
+
+| Frage | Ergebnis |
+|---|---|
+| Nennt das Modell die richtigen Zeilen? | 77 von 77 Angeboten auf acht Arten von Seiten |
+| Steht der Platzstand in der Fundstelle? | bei 97 von 97 Angeboten mit Platzstand |
+| So genau wie der feste Leser bei der FBS? | 30 von 30 Terminlisten und Platzständen gleich. Beim Preis unterscheidet sich 10-mal nur die Schreibweise. |
+| Findet es ohne Vorwissen, was wir kennen? | 30 von 31 Angeboten auf fünf Seiten; beim fehlenden hat sich der Anbieter im Jahr vertippt. Dazu 3 echte, die bisher fehlten. |
+| Erkennt es bekannte Angebote wieder? | 15 von 15 ohne gespeicherte Fundstelle, und auf einer FBS-Seite genau die 13, die im gezeigten Teil standen |
+| Beurteilt es eine Änderung richtig? | 23 von 24. Einmal ordnete es einen gestrichenen Kurs einem ähnlichen zu; dagegen hilft jetzt Code (E6). |
+| Berichtigt es falsche Werte aus der letzten Lesung? | 50 von 54 absichtlich verfälschten Angaben. Drei der übrigen vier fängt der Beleg (E7), ein falsches Alter nicht. |
+| Termine aus Kalenderreihen, von Code gelesen | 20 von 20, 29 von 29, 30 von 30 und 50 von 50 |
+
+**Was zuerst nicht ging:** Mit frei formulierten Gründen ließ das Modell Angebote weg, denen eine Angabe fehlte („kein Preis im Text“). Seit es nur feste Gründe gibt und die Anleitung sagt, dass eine fehlende Angabe keiner ist, waren sechs von sechs Wiederholungen richtig.
+
+**Echte Nächte nacheinander.** Alle 82 Anbieter, die 15 Nächte vom 12. bis 26.12.2026, mit dem echten Modell und jede Nacht auf dem Ergebnis der Nacht davor. Die Seitentexte stammen aus den Nachtläufen. Nicht nachgestellt sind Detailseiten, ausgefallene Sammelkalender und das ID-Gate. Es gab drei Runden: mit dem ersten Entwurf, nach dem ersten Review und mit der endgültigen Fassung.
+
+| | live | Runde 1 | Runde 2 |
+|---|---|---|---|
+| Aufrufe in der ersten Nacht (alles einmal ganz gelesen) | 37 | 263 | 247 |
+| Aufrufe je Nacht danach, im Mittel | 40 | 16 | 16 |
+| Kosten der 14 Nächte danach, ohne Schiedsfragen | 4,03 $ | 1,18 $ | 0,98 $ |
+
+Runde 3 läuft. Ihr Ergebnis kommt hierher, bevor etwas live geht.
+
+Jede Abweichung vom Bestand der Runden 1 und 2 ist geprüft. Bei der FBS stimmen 387 Termine überein. 6 stehen nur in der Simulation, weil der Kalender der FBS sie nennt und ihre Seite „nicht in den Ferien“ sagt. 15 stehen nur im Bestand; sie gehören zur entfernten `MilchZeit`-Seite (E1). In mehreren Fällen ist der Bestand falsch und die Simulation richtig, etwa bei erfundenen Terminen in Langwasser und St. Johannis und bei einer Gruppe in Zoff + Harmonie.
+
+**Fehler, die erst die Simulation zeigte, und was jetzt dagegen hilft:**
+
+| Fehler | Gegenmittel |
+|---|---|
+| Zehn Kurse eines Studios fielen weg, weil eine Zeile sie einem „externen Anbieter“ zuschreibt | Anleitung; Einwand 5 in E7 |
+| Ein Zeitraum „Do, 28.01. – Do, 18.03.“ wurde zu einem einzigen Termin. Derselbe Fehler steht im Bestand. | Anleitung; Einwand 4 in E7 |
+| Erfundene Termine für Kurse „in Planung“ oder ohne genannten Beginn | Anleitung; E8, „Kurs ohne belegten Beginn“ |
+| Eine abgelaufene Terminliste wurde fortgesetzt | Anleitung; Einwand 3 in E7 |
+| Kinderoper, Familienkonzert und Familiengottesdienst ohne Altersangabe kamen dazu | E12 |
+| Vier Kurse verloren sechs von sieben Terminen, weil ein Sammelkalender nur den ersten Tag nennt | E8 |
+| Ob ein Treff in den Ferien pausiert, war bei 57 von 177 Wochenregeln geraten | E8 |
+| Ein dichter Stundenplan scheiterte an der Grenze je Antwort | E12 |
+
+**Eval.** Zwei volle Läufe je Stand. Die erste Zahl sagt, wie viele der erwarteten Termine gefunden wurden, die zweite, wie viele der gelieferten stimmen:
+
+| Stand | Lauf 1 | Lauf 2 |
+|---|---|---|
+| Ausgangswert vom 2026-10-31, 18 Fälle | 99 % / 89 % | 91 % / 94 % |
+| Runde 2, 20 Fälle | 97 % / 78 % | 99 % / 91 % |
+
+Runde 2 nahm zu viel auf: Kurse für Mütter ohne ihr Kind und eine pausierte Babymassage, und Kurse an einem zweiten Ort landeten am Hauptort. Mit Fundstellen wiegt das schwerer als bisher, denn ein solcher Fehler bleibt stehen. Dagegen helfen jetzt drei Belegprüfungen (E7, Punkte 8 bis 10), die Altersgrenze im Code (E8) und eine strengere Anleitung (E12). Die neun schwierigsten Fälle liefen damit je mindestens viermal. Sechs sind jetzt fehlerfrei oder fast fehlerfrei, etwa die Familienbox mit 361 von 361 Terminen ohne einen falschen (vorher 68 % und 94 % richtig). Bei den übrigen drei widersprechen sich die Quellen, oder sie lassen das Alter offen. Die beiden vollen Läufe der endgültigen Fassung kommen hierher, bevor etwas live geht.
+
+## Ziele
+
+| Messgröße | heute | Ziel |
+|---|---|---|
+| Neuer Code für eine einzelne Website | 1 Leser | keiner |
+| Angebote, deren Stelle auf der Seite unverändert ist und die sich trotzdem ändern | fast bei jeder Lesung | 0, durch Bauart |
+| Verlorene IDs bei Kursen, die weiter auf der Seite stehen | etwa 20 je Woche | höchstens 3 je Woche |
+| Modellaufrufe je Nacht | 28 bis 98 | nach der Umstellung im Mittel höchstens 25 |
+| Termine aus Kalendern | schreibt das Modell ab | liest Code |
+| Zeilen mit Tag oder Uhrzeit ohne Zuordnung | unbekannt | gezählt und im Bericht |
+
+## Nicht-Ziele
+
+- Keine Änderung an der Oberfläche und am Datenvertrag der Website (`data/offers.json`).
+- Abruf, Abgleich zwischen den Einheiten eines Anbieters, Zuordnung der IDs, Ruhe, laufende Kurse und Wortlaut bleiben, wie sie sind (Pläne 0048, 0061 und 0068).
+- Kein Schlüssel des Anbieters am Angebot. Er kam nur aus dem festen Leser. Mit Fundstellen braucht ihn der Alltag nicht, denn ein unverändertes Angebot wird nicht mehr neu zugeordnet.
+- „Unbekannt“ für Kosten und Anmeldung: 133 von 355 Angeboten stehen als kostenpflichtig da, ohne dass ein Preis bekannt ist. Das betrifft auch die Oberfläche und kommt nach `docs/ideas.md`.
+- Die Korrekturdatei und der Vorrang zwischen zwei Seiten bleiben in Plan 0065, Stufe 3.
+- Neue Termine einer sonst unveränderten Kalenderreihe gehen vorerst ans Modell. Erst die Zahlen der ersten Wochen zeigen, ob sich eine Regel dafür lohnt.
+- Der letzte Termin am selben Tag: Streicht eine Seite ihn schon am Morgen, verschwindet ein Angebot ohne Anmeldung wie heute einige Stunden zu früh. In zehn Nächten betraf das vier Angebote; Kurse deckt ADR 0046 ab. Kommt nach `docs/ideas.md`.
+
+## Begriffe
+
+| Begriff | Bedeutung |
+|---|---|
+| Einheit | eine Programmseite oder die Kandidaten eines Anbieters, mit eigenem Zustand in `data/raw/` (Plan 0048) |
+| Zeile | eine Zeile des Eingabetexts einer Einheit, nummeriert ab 1 |
+| Fundstelle | die Zeilen, aus denen ein Angebot gelesen wurde, etwa `31-58` oder `12, 31-58` |
+| ganze Lesung | Das Modell sieht die ganze Seite und alle bekannten Angebote. |
+| Folgelesung | Das Modell sieht, was neu ist, mit seiner Umgebung. |
+| Nachfrage | zweiter Durchgang einer großen Seite, nur zu bekannten Angeboten, die im ersten niemand wiederfand |
+| Reihe | alle Termine eines Kalendereintrags: eine Zeile mit den Angaben, darunter eine Zeile je Termin |
+| Tag und Uhrzeit | alles, was `namesDay` und `namesClock` (`scripts/pipeline/lib/text-dates.ts`) erkennen: Daten mit und ohne Jahr, Wochentage auch als „mittwochs“, „Mi.“ oder „MO“, Uhrzeiten auch als „15.45“, „9-10:30“ oder „10 Uhr“ |
+
+## Entscheidungen
+
+Code-Pfade ohne Ordner meinen `scripts/pipeline/lib/`.
+
+### E1 – Der feste Leser wird zurückgebaut
+
+- Ein neuer Commit nimmt beide Commits des Lesers (`90c5e9d8`, `a08d08c6`) zurück, dazu die Daten auf dem Branch, die ihn einschalten: acht Zeilen `reader: fbs` in `data/providers.yaml` und `texts` in `data/raw/fbs-nuernberg.json`. Auf `main` nutzt ihn niemand, deshalb bleibt dort jede Datei gültig.
+- Es entfallen `answers.ts`, `course-events.ts`, `course-unit.ts`, `describe.ts`, `fbs-reader.ts`, `readers.ts`, `source-course.ts`, `stated-age.ts`, `scripts/pipeline/prompt/describe.md`, `pnpm pipeline antwort`, `LLM_MODEL_DESCRIBE` und `LLM_EFFORT_DESCRIBE`, die Felder `reader`, `sourceKey`, `texts` und `problems` und die Regeln dazu in Zuordnung, Dubletten, Ruhe und Wächter.
+- **Bleibt, weil es allen Anbietern nützt:** der zusätzliche Ort der FBS in Lichtenreuth, das Ende der ungenauen `MilchZeit`-Seite (Plan 0069, E1), die Zeitzonen-Korrektur `de7cbd0b`, die erweiterte Erkennung von Geburtszeiträumen in `cohort.ts` und die Regel aus Plan 0070, dass ein laufender Kurs, der von der Liste verschwindet, danach auf die Liste verlinkt statt auf eine Detailseite, die es nicht mehr gibt.
+- **Beleg:** Alle 57 Nächte nachgespielt (`pipeline nachspielen`), einmal mit und einmal ohne diesen Code: Der Bestand ist Byte für Byte gleich.
+
+### E2 – Kalender und Kandidaten stehen als Reihen da
+
+Heute ist jeder Kalendertermin ein eigener JSON-Block von zehn Zeilen, mit einem Link, der jede Woche weiterrückt. Ein Schnitt in Teile trennt die Termine einer Gruppe. Neues Modul `series.ts`:
+
+```
+{"SUMMARY":"Krabbelgruppe","LOCATION":"Gemeindehaus","URL":"https://…"}
+Mo 2027-01-11 10:00–13:00
+Mo 2027-01-18 10:00–13:00
+```
+
+- **iCal** (`programmeText` in `fetch.ts`): Einträge mit denselben Angaben außer `DTSTART`, `DTEND` und `URL` sind eine Reihe. Zeiten in Berliner Ortszeit, UTC wird umgerechnet. Ein ganztägiges Ende ist im Kalender der Folgetag und wird deshalb um einen Tag gekürzt. Einträge mit `RRULE` oder unlesbarem Beginn behalten ihre Angaben im Kopf und haben keine Terminzeilen.
+- **Kandidaten** (`assembleProvider`): eine Reihe je Kandidat, `occurrences` werden Terminzeilen.
+- Der Kopf trägt den Link des ersten Termins. Reihen sind nach ihrem Kopf ohne Links sortiert, Termine nach Zeit; doppelte Terminzeilen entfallen.
+- `split.ts` schneidet in Reihen nur vor einer Kopfzeile. Eine Reihe wird nie getrennt, auch wenn sie allein über der Schwelle liegt.
+- Zehn Kalenderseiten von neun Anbietern schrumpfen so von 537.000 auf 99.000 Zeichen und von 26 auf 10 Teile.
+
+### E3 – Der Zustand merkt sich die Lesung
+
+`UnitState` (`raw.ts`) bekommt das optionale Feld `read`, ebenso `pending` und `held`:
+
+| Feld | Inhalt |
+|---|---|
+| `whole` | Zeitpunkt der letzten **ganzen** Lesung |
+| `excerpt` | Prüfsumme des Katalogauszugs, den das Modell sah, samt Region und `detail`. Ein neues Prüfdatum, eine Notiz oder eine Koordinate ändert sie nicht. |
+| `lines` | je Zeile sechs Zeichen einer Prüfsumme, aneinandergehängt |
+| `at` | je Event seine Fundstelle, in der Reihenfolge von `events` |
+| `other` | je Grund (E6) die Zeilen, die zu keinem Angebot gehören |
+| `days` | Zeilen, die nur einen Wochentag nennen (E4) |
+| `details` | je Detailseite eine Prüfsumme (E14) |
+| `doubts` | Zahl der Einwände, die offen blieben (E7) |
+
+- Die Prüfsummen (`lineKeys` in `lines.ts`) entstehen aus dem Text nach `normalizeLines`: Zeitstempel, Sitzungsnummern und Cookie-Zeilen zählen wie bisher nicht. Dazu kommen zwei Arten Rauschen, die in 14 Nächten auffielen: die laufende Uhr der Seite, erkennbar an den Sekunden, zählt samt ihrem Datum nicht, und eine lange Zeile, die mit einem Cookie-Satz beginnt, auch nicht.
+- Eine Zeile, von der nichts übrig bleibt, bekommt ein festes Zeichen für „nichts“, zählt nie als neu und behält ihren Platz in der Nummerierung. Bei der Kopfzeile einer Reihe zählen die Links nicht (`URL`, `sourceId`, `detailUrl`, `ticketUrl`).
+- **Kein Seitentext im Repo**, wie bisher. Für diese Stadt sind es zusammen etwa 290 KB Prüfsummen. Ändert sich eine Seite, ändert sich in der Zeichenkette nur das passende Stück, git speichert also wenig.
+- Das Schema erzwingt: `at` ist so lang wie `events`, jede Fundstelle liegt innerhalb der Zeilen, `read` gibt es nur mit `inputHash`.
+- `inputHash` bleibt als Kennung des Stands und wird aus Auszug, Detailseiten und Zeilen gebildet. `partsHash` bleibt: Er sagt dem ID-Gate, mit welcher Fassung ein Ergebnis entstand (E10). `dated` schreibt niemand mehr; im Schema bleibt es, damit alte Nächte nachspielbar sind.
+
+### E4 – Der Vergleich ist eine reine Funktion
+
+`compare` in `passages.ts` bekommt die gespeicherte Lesung und die Zeilen von heute. Für jedes Angebot gilt einer von drei Zuständen:
+
+| Zustand | Bedingung | Folge |
+|---|---|---|
+| **unverändert** | Die Fundstelle steht heute noch zusammenhängend auf der Seite, egal an welcher Stelle, samt den fremden Zeilen darin. Keine neue Zeile steht darin oder grenzt direkt an. Nennt sie selbst keinen Tag oder keine Uhrzeit, gibt es auf der ganzen Seite keine neue Zeile. | Das Angebot bleibt wörtlich. |
+| **weg** | Von seinen Zeilen ist keine mehr da, und keine neue Zeile der Seite nennt einen Tag oder eine Uhrzeit. | Es entfällt ohne Modellaufruf. |
+| **offen** | sonst | Das Modell entscheidet. |
+
+- **Neu** ist eine Zeile, wenn sie zu keinem unveränderten Angebot gehört und öfter dasteht als bei der letzten Lesung. Gleiche Zeilen werden also gezählt. Zeilen, die eine Seite nur gliedern (`## Seite …`, `## Kandidaten (N)`, `## TEXT`, `## ICAL`, `## JSON-LD`), sind nie neu.
+- **Weit auseinander:** Von 236 gemessenen Fundstellen bestehen 25 aus mehreren Stücken, etwa dem Eintrag im Stundenplan oben und der Beschreibung unten. Liegen zwei Stücke mehr als 30 Zeilen auseinander, zählt jedes für sich, in derselben Reihenfolge. Dazwischen öffnet nur eine neue Überschrift mit einem Wochentag das Angebot.
+- **Unter einem anderen Wochentag:** In manchem Stundenplan steht der Tag nur als Überschrift über den Einträgen. Rutscht ein Eintrag ohne eigenen Tag unter eine andere solche Überschrift, ist er offen, auch wenn keine Zeile neu ist. Über 15 Nächte und 81 Anbieter kostete diese Regel keine einzige zusätzliche Frage.
+- **Nachbarn:** Eine neue Zeile direkt neben einem Angebot öffnet es. Bei Reihen gilt das nicht über die Kopfzeile hinweg: Ein neuer Termin am Ende einer Reihe öffnet nicht die nächste.
+- Stehen mehrere gleiche Abschnitte auf der Seite, bekommt jedes Angebot seinen eigenen, der Reihe nach. Angebote mit derselben Fundstelle teilen sie sich weiter.
+- **Termine einer Reihe bis heute dürfen fehlen.** Ein Kalender lässt sie weg, mancher schon am Morgen. Umgekehrt gilt das nicht: Was heute dasteht, zählt immer. Sonst übersähe der Vergleich eine geänderte Zeile wie „Kurs ab 11.01., montags, 11 Uhr“, sobald der 11.01. vorbei ist.
+- **Nichts Neues** heißt: Alle Angebote sind unverändert, und es gibt keine neue Zeile. Dass Zeilen ohne Angebot verschwinden, zählt nicht. Die gespeicherte Lesung bleibt dann, wie sie ist. Eine Zeile, die verschwindet und wiederkommt, löst deshalb nichts aus. Auch eine Nacht, in der sich in einer JSON-Antwort nur Zahlen mit höchstens sechs Ziffern ändern (Trefferzahl, freie Plätze fremder Kurse), zählt als „nichts Neues“, solange kein Angebot offen ist. Längere Zahlen können ein Datum sein („20270112“).
+
+### E5 – Was das Modell sieht
+
+`viewOf` in `view.ts` macht aus Zeilen und Vergleich den Text, `readMessage` in `message.ts` die Nachricht. Vor jeder Zeile steht ihre Nummer.
+
+- **Ganze Lesung:** alle Zeilen und eine Liste aller bekannten Angebote mit künftigen Terminen, mit allen Werten (`K1 {…}`).
+- **Folgelesung:** Im Umkreis von 30 Zeilen um alles Neue und um die Reste offener Angebote steht der Text vollständig. Weiter weg stehen unveränderte Angebote als eine Zeile `120-164| [bekannt: K7 „PEKiP …“]` und Zeilen mit Grund als `[bekannt: gehört nicht dazu]`. Immer da stehen Zeilen ohne Zuordnung, Gliederungszeilen, kurze Überschriften mit einem Wochentag und der Kopf einer Reihe, um deren Termin es geht. Neue Zeilen tragen ein `+`. In der Liste stehen nur die offenen Angebote.
+- **Teile:** Ist der Text länger als 25.000 Zeichen, schneidet `split.ts` erst die Seite im Original, wie bisher zwischen zwei Einträgen, und setzt danach die Nummern davor. Bei einer Folgelesung gehen nur Teile mit etwas Neuem oder Offenem ans Modell.
+- **Nachfrage:** Auf einer Seite in mehreren Teilen weiß kein Teil allein, ob ein bekanntes Angebot fehlt. Bleiben nach dem ersten Durchgang welche unbeantwortet, zeigt ein zweiter nur noch Zeilen, die zu keinem Angebot gehören, mit drei Zeilen Umgebung, und verlangt zu jedem eine Antwort. Gehört schon jede Zeile zu einem Angebot, sind sie ohne Aufruf weg.
+- Detailseiten (E14) hängen wie bisher an jedem Teil, ohne Zeilennummern.
+- Der Kopf der Nachricht nennt die Region aus dem Katalog („Nürnberg und Umgebung“).
+
+### E6 – Was das Modell antwortet
+
+Neues Modul `answer.ts` mit dem Antwortschema:
+
+| Liste | Eintrag |
+|---|---|
+| `known` | `key` und `state`: `gleich` mit `lines`, `geaendert` mit `lines` und `changes` (nur die Felder, die jetzt anders sind; `null` heißt: steht nicht mehr da), `weg` |
+| `events` | neue Angebote mit denselben Feldern wie heute, dazu `lines`, ohne `sourceUrl` |
+| `other` | `lines` und `reason`: `ab-3`, `ohne-kind`, `vorbei`, `abgesagt`, `fremd`, `kein-kinderangebot`, `ohne-termin` |
+
+- Zu jedem gelisteten Angebot gehört genau eine Antwort. Schweigen heißt nie `weg`: Fehlt eine Antwort, geht die Frage zurück oder in die Nachfrage. Nennen mehrere Teile dasselbe Angebot, werden ihre Zeilen vereinigt; ein `weg` aus einem Teil zählt im ersten Durchgang wie keine Antwort.
+- **Ein unverändertes Angebot ändert nur, wer eine neue Zeile nennt**, etwa „Alle Kurse kosten jetzt 9 €“. Seine Fundstelle wächst dabei nicht. `weg` zählt nur, wenn eine neue Zeile unter `other` mit `abgesagt` steht.
+- **Verwechslung:** Eine Antwort, die nur Zeilen anderer, unveränderter Angebote nennt, zählt nicht. Fällt von zwei ähnlichen Kursen einer weg, hält das Modell den übrigen manchmal für beide (einmal in drei Läufen). Antworten mehrere Teile zu demselben Angebot, zählt ebenso keine Antwort, die nur Zeilen anderer Angebote nennt.
+- **`category` hat ab jetzt die sieben Werte der Oberfläche** statt zwölf. ADR 0043 hatte das auf die nächste Änderung der Anleitung verschoben.
+
+### E7 – Was der Code prüft
+
+**Hart** (`answer.ts`, `check-offers.ts`), wie heute mit einer Wiederholung, dann dem Ersatzmodell, dann `fehler`: das Schema, Kürzel und Zeilennummern, die es gibt, eine Antwort je gefragtem Angebot, dazu die Regeln von `validateRaw` und ein Probelauf des Builds auf der zusammengesetzten Liste.
+
+**Weich** (`complaints.ts`, `evidence.ts`): Diese Einwände gehen in dieselbe eine Wiederholung. Gelten danach beide Antworten, zählt die mit weniger Einwänden, bei Gleichstand die zweite. Was offen bleibt, steht im Bericht, und das Angebot bleibt. Wie viele es sind, merkt sich die Lesung (`doubts`), auch über Folgelesungen hinweg: Der Bericht nennt die Summe, und die Kontrolllesung (E11) nimmt solche Seiten zuerst.
+
+1. Eine Zeile nennt einen Tag oder eine Uhrzeit und gehört weder zu einem Angebot noch zu `other`. Bei einer Folgelesung gilt das nur für neue Zeilen und Reste offener Angebote.
+2. **Beleg:** Wochentag, Beginn, Preis und die Tage ab morgen stehen nicht in der Fundstelle und nicht auf der Detailseite; bei einem Kurs mit Ende oder Anzahl genügt der erste oder letzte Tag. Ein Tag in einem genannten Zeitraum gilt als belegt. UTC-Zeiten werden vorher umgerechnet.
+3. Eine Wochenregel ohne Ende stützt sich auf eine Terminliste, deren Tage alle vorbei sind.
+4. Ein einzelner Termin endet an einem anderen Tag, als er beginnt. Dann hat das Modell „Do, 28.01. – Do, 18.03.“ für einen Termin gehalten.
+5. Ein bekanntes Angebot soll `weg` sein, steht aber noch da: seine Uhrzeit, sein Wochentag und mehr als die Hälfte der Wörter seines Titels innerhalb von fünf Zeilen. Gefragt wird nur bei Angeboten, zu denen dieser Aufruf etwas sagen soll, und nur, wenn die Zeile einen Grund trägt, der nichts mit einem Ende zu tun hat (`fremd`, `kein-kinderangebot`, `ohne-kind`, `ohne-termin`). Dass das Angebot dazugehört, ist schon entschieden. An 1.595 Angeboten gemessen erkennt die Regel 80 %, fünfmal verwechselt sie zwei.
+6. `kein-kinderangebot` steht an einer Zeile, die etwas für kleine Kinder nennt.
+7. `vorbei` steht an einer Zeile mit einem künftigen Tag samt Jahr.
+8. **Kind:** Die Fundstelle eines neuen Angebots nennt kein Kind (`mentionsChild` in `relevance.ts`). Entweder fehlt in `lines` die Zeile, die es sagt, oder es ist ein Kurs für Eltern allein.
+9. **Ort:** Straße oder Postleitzahl in der Fundstelle gehören zu einem anderen Ort des Anbieters (`place-evidence.ts`). Zählt eine Zeile drei oder mehr Orte auf, gilt das nicht.
+10. **Termine offen:** Höchstens zwei Zeilen neben einer Wochenregel steht „pausiert“, „in Planung“ oder „Termine folgen“.
+
+Gemessen an 641 Fundstellen aus 15 Nächten schlagen die Punkte 8 bis 10 bei 62 an. Rund ein Drittel davon sind echte Fehler; sonst fehlte in `lines` meist nur die Überschrift „Kurse mit Baby“. Das Alter prüft niemand: Dafür gibt es zu viele Schreibweisen („geb. Juli–Sept. 2026“).
+
+**Fehlt der Ort im Katalog,** kann das Modell nichts dafür. Steht in der Fundstelle eine Postleitzahl der Gegend, die zu keinem Ort des Anbieters gehört, nennt der Bericht sie, und das Angebot steht so lange am Hauptort.
+
+### E8 – Was der Code selbst setzt
+
+`compose.ts` setzt den neuen Stand aus dem Bekannten und den Antworten zusammen. Was sich aus den Zeilen ablesen lässt (`source-fields.ts`), schreibt das Modell nicht ab:
+
+- **Termine einer Reihe:** Nennt `lines` Terminzeilen mit Uhrzeit, sind genau das die Termine des Angebots, auch wenn das Modell eine Wochenregel nennt und auch bei `gleich`. In der Antwort steht nur der erste. Lässt der Kalender Termine bis heute schon weg, bleiben sie am Angebot.
+- **Terminlisten auf gewöhnlichen Seiten:** Hat die neue Liste mindestens einen Termin mit der alten gemeinsam, bleiben die alten Termine bis heute ebenfalls. 3 von 19 geänderten Listen strichen den heutigen Tag schon am Morgen.
+- **`sourceUrl`:** die Adresse aus der Überschrift über der Fundstelle, bei einem Kandidaten seine `detailUrl`. `via` kommt ebenso aus dem Kandidaten.
+- **`url`** wählt das Modell. Bei Reihen folgt sie dem Link im Kopf, wenn sich beide nur in Zahlen unterscheiden, damit sie nicht auf einen vergangenen Termin zeigt. Beides gilt auch in Nächten ohne Neues.
+- **Kurs mit Ende und Anzahl** („30.04.–18.06., 6 Einheiten“): Das Modell nennt beides, der Code (`fitCount` in `schedule.ts`) wählt daraus, ob die Ferien ausfallen. Passt keins, gilt das Ende.
+- **Kurs ohne belegten Beginn** (`stated-start.ts`, bisher nur für Kurse ohne Ende): „freitags 9:15 Uhr, 5 Einheiten“ nennt keinen ersten Tag. Kannte ihn die letzte Lesung, gelten deren Termine weiter, sonst ist es eine Wochengruppe ohne Ende. Nennen die eigenen Zeilen einen vergangenen Tag mit dem passenden Wochentag, ist das der Beginn.
+- **Ferien, wenn die Seite dazu schweigt:** Nur an 25 Stellen im ganzen Katalog sagt ein Anbieter etwas zu den Ferien. Sonst riet das Modell, bei der Familienbox 24-mal ja und 24-mal nein. Die Regel der bisherigen Anleitung setzt jetzt der Code (`holidayPause` in `schedule.ts`): Kommt das Wort „Ferien“ auf der Seite nicht vor, pausiert ein regelmäßiges Angebot. Ein Kurs mit festem Anfang pausiert nicht, ebenso wenig Krabbelgottesdienst, Theater, Konzert, Kino und Museum. Das entscheidet das Thema und nicht die Kategorie, denn „Kultur & Kreativ“ enthält auch Malgruppen. Zuerst muss feststehen, ob es ein Kurs oder eine Gruppe ist (`stated-start.ts`), dann greift die Regel. Nennt die Seite die Ferien, gilt, was das Modell daraus liest. Grund für diese Richtung: Vor verschlossener Tür zu stehen ist schlimmer, als einen Termin nicht zu sehen. Das ändert 66 von 204 Wochenregeln im Bestand, vor allem bei Sportvereinen, Tanz- und Musikschulen. **Es ist eine neue Produktentscheidung:** Sie bekommt einen eigenen Commit, der Trockenlauf zählt sie getrennt, und der Bericht an den Nutzer nennt sie, damit er widersprechen kann.
+- **Ein Sammelkalender nennt nur den ersten Tag:** Bei „Sieben Dienstage bis 16. März“ steht oft nur der 02.02. im Kalender. Dann gilt die Regel, die das Modell aus dem Text liest, wenn sie diesen Tag trifft und ihr Ende im Eintrag steht (`goesOn` in `compose.ts`). Nennt der Kalender mehrere Tage, gilt seine Liste.
+- **Reihenfolge und Dubletten:** erst die bekannten Angebote in alter Reihenfolge, dann neue. `mergeParts` entfernt ein neues Angebot, das einem bekannten gleicht; seine Zeilen gehen an das bekannte.
+- **Erst ab 3 Jahren:** Beginnt das Alter bei 36 Monaten oder später, fällt das Angebot weg (`ab-3`), auch ein bekanntes. Sechs Theaterstücke standen sonst im Bestand.
+- Ein Angebot ohne Termin ab heute entfällt bei der nächsten Lesung, und seine Zeilen bekommen den Grund `vorbei`. Das Modell wird danach nicht gefragt.
+
+### E9 – Ablauf je Einheit
+
+`planRefresh` (`refresh.ts`) entscheidet der Reihe nach:
+
+1. Abruf gescheitert oder Sammelkalender ausgefallen: alter Stand, wie heute.
+2. Hat sich der Katalogauszug geändert oder verlangt jemand die ganze Lesung (E10), gelten die Punkte 3 bis 6 nicht. Sonst bliebe eine Korrektur im Katalog ohne Wirkung, solange die Seite dieselbe ist.
+3. Es liegt ein zurückgehaltenes Ergebnis vor (`held`), und seither gibt es nichts Neues: hinnehmen, erneut vorlegen oder weiter halten, wie heute. Gibt es Neues, ist es hinfällig, und verglichen wird mit dem Bestand.
+4. Seit der letzten Lesung nichts Neues: `unveraendert`, ohne Aufruf. Es bleibt alles, wie es ist, nur die Links einer Reihe rücken weiter.
+5. Es liegt ein vorgemerkter Einbruch vor (`pending`), und seither gibt es nichts Neues: übernehmen, wie heute.
+6. Es kam nichts dazu, aber Angebote fehlen, oder die Seite ist leer: Sie entfallen ohne Aufruf (`entfallen`, neues Ergebnis im Bericht). Waren sie ohnehin vorbei, heißt es `unveraendert`.
+7. Sonst liest das Modell: ganz, wenn einer der Gründe aus E10 vorliegt, sonst als Folgelesung.
+
+- Der Einbruchschutz gilt für jedes Ergebnis, auch für 6. **Der zweite Einbruch hintereinander zählt jetzt immer**, auch wenn sich die Seite inzwischen geändert hat, außer es fehlen heute Detailseiten. Bisher musste sie gleich geblieben sein. Die Kurse der vhs standen deshalb seit dem 16.12. auf altem Stand: Ihre Seite nennt die Uhrzeit des Abrufs.
+- **Es entfällt** der zweite Versuch bei einer Lücke (`gapRetry`, `missingFromPrevious`, `pickGapAnswer`; Plan 0048, E13): Das Modell muss sich jetzt zu jedem bekannten Angebot äußern.
+- Fehlt heute eine Beilage (`use: verfuegbarkeit`), fehlen auch ihre Zeilen. Gibt es sonst nichts Neues, bleibt der alte Stand.
+- Liefert ein Hoster statt der Seite eine Warteseite („Bitte warten Sie, während Ihre Anfrage geprüft wird …“, so am 18. und 23.12.), zählt das wie eine Bot-Sperre (`botWall` in `fetch.ts`): Der Abruf ist gescheitert, der Stand bleibt.
+
+### E10 – Wann ganz gelesen wird, und was das ID-Gate prüft
+
+Ganz gelesen wird, wenn
+
+- es noch keine Lesung gibt (Umstellung, neue Seite),
+- sich der Katalogauszug ändert, den das Modell für diese Einheit sieht (Region, `messageExcerpt` und `detail`),
+- auf einer Detailseite etwas Neues steht, das zu keinem bekannten Angebot gehört (E14),
+- jemand es verlangt: `pnpm pipeline nightly --neu-lesen <ids|alle>`, im Workflow das Feld `neu_lesen`. Das geht auch vor einem gehaltenen oder vorgemerkten Ergebnis.
+
+**Eine Änderung an Anleitung, Schema, Modell oder Abrufart liest nichts mehr von selbst neu.** Heute stößt jeder Buchstabe im Prompt eine Neulesung aller Seiten an. Künftig entscheidet das ein Mensch. Der Pin-Test des Seitentexts bleibt und rät bei Rot zu `--neu-lesen alle`.
+
+**Das ID-Gate** (ADR 0041) prüft weiter alles, was an uns liegen kann: jede ganze Lesung einer Einheit mit Vorgeschichte, das erste Ergebnis mit einer neuen Fassung (`partsHash`, `INPUT_EPOCH = 2`), auch wenn es eine Folgelesung ist, und jedes gehaltene Ergebnis, das wieder vorliegt. Eine gewöhnliche Folgelesung prüft es nicht, wie heute eine geänderte Seite. Den Wortlaut setzt nur eine ganze Lesung neu (ADR 0046, Punkt 6).
+
+### E11 – Kontrolllesung (eigener Schritt nach der Umstellung)
+
+Mit Fundstellen bleibt ein Fehler der ersten Lesung stehen, bis sich die Seite an dieser Stelle ändert. Deshalb liest der Nachtlauf jede Einheit regelmäßig ein zweites Mal, **ohne** zu wissen, was im Bestand steht, und vergleicht.
+
+- **Reihenfolge:** zuerst Einheiten mit offenen Einwänden (`doubts`) oder ohne Kontrolle, dann die ältesten; jede höchstens alle 30 Tage, höchstens acht je Nacht. So ist nach etwa vier Wochen jede einmal geprüft.
+- **Verglichen** werden Beginnzeit und Ort jedes Termins. Sind sich beide Lesungen einig, ist die Einheit geprüft.
+- **Weichen sie ab, entscheidet das Modell des Richters** (Opus) je Angebot anhand der Seite, in beide Richtungen: Was fehlt, kommt dazu, und was zu Unrecht dasteht, fällt weg. Eine Kontrolle, die nur hinzufügt, ließe erfundene Termine für immer stehen. Fällt dabei eine ID weg, gilt dieselbe Regel wie beim ID-Gate.
+- Der Bericht nennt, wie oft beide Lesungen übereinstimmen. Das ist die erste laufende Messung der Qualität, auch für neue Städte.
+- Den Tag merkt sich ein eigenes Feld (`checked` in `read`), denn `whole` steuert das Gate.
+- Sie ersetzt „leere Seiten monatlich nachlesen“ (Plan 0065, Stufe 5), und sie findet Termine, die beim ersten Lesen noch hinter dem Horizont lagen.
+- Der Schritt bekommt einen eigenen Plan, sobald die Zahlen der ersten Nächte da sind.
+
+### E12 – Eine Anleitung ohne Ortsbezug
+
+- `scripts/pipeline/prompt/extract.md` bekommt die Regeln aus E5 bis E8. „Aus Nürnberg und Umgebung“ und Lesarten einzelner Anbieter fallen weg. Was sie erklären, steht schon als `hint` oder `availability.how` im Katalog: die Farben der FBS-Ampel, die Orte bei Hebamio, die Uhrzeit im Kursnamen bei Kursolino.
+- **Fehlende Angaben sind nie ein Grund, ein Angebot wegzulassen.** Eine Ausnahme: Theater, Konzert, Film, Lesung, Führung, Fest und Familiengottesdienst ohne Altersangabe gehören nur dazu, wenn Text oder Name kleine Kinder meinen. Sonst käme die Kinderoper in den Bestand; so ist es auch in den Eval-Fällen von Hand entschieden (`evals/cases/`).
+- Neue Regeln in der Anleitung, jede aus einem Fehler der Simulation: Ein Zeitraum („Do, 28.01. – Do, 18.03.“) ist eine Wochenregel mit Ende, kein einzelner Termin. Eine aufgezählte Terminliste wird nicht fortgesetzt. „Start in Planung“ ist kein Termin. Dass ein bekanntes Angebot dazugehört, ist schon entschieden, auch wenn die Seite es einem Partner zuschreibt. Rückbildung, Yoga, Fitness, Erste Hilfe und Vorträge gehören nur dazu, wenn der Text das Kind einlädt; „nach der Geburt“ genügt nicht. Ein Angebot, das pausiert oder dessen Termine noch offen sind, fehlt.
+- `scripts/pipeline/prompt/judge.md` spricht nicht mehr von einer „neuen Fassung“, sondern davon, dass die Seite noch einmal ausgewertet wurde.
+- Das Modell bleibt Haiku mit hohem Aufwand.
+- **Die Grenze je Antwort steigt von 32.000 auf 64.000 Token** (`io/llm.ts`). Sie zählt das Nachdenken mit. Ein dichter Stundenplan mit 23 bekannten Angeboten braucht 36.000 bis 42.000; bisher fing das Modell dann viermal von vorn an und scheiterte.
+
+### E13 – Bericht, Kommandos, Eval
+
+- `nightly.json` und der Bericht nennen je Lauf: ganz gelesene Seiten, Folgelesungen mit Zahl der neuen Zeilen, unverändert übernommene und ohne Aufruf entfallene Angebote, dazu die Einwände, die offen blieben, und Postleitzahlen, zu denen der Katalog keinen Ort kennt.
+- `nightly.yml` bekommt `neu_lesen` und `stand`. `stand=<Lauf>` nimmt als Ausgangspunkt eines Trockenlaufs das Ergebnis eines früheren Trockenlaufs. So lässt sich eine zweite Nacht prüfen, bevor die erste live ist. Das Artefakt holt der Job `modus`, denn der Job mit dem Modell darf andere Läufe nicht lesen. Im Modus `live` ist `stand` verboten. Das verbrauchte Feld `umstellen` bleibt, bis der Weg vom alten Format V1 ganz entfällt (`docs/ideas.md`).
+- `pnpm pipeline extract <id> --from <ordner>` liest die Zahl der Kandidaten jetzt aus `hashes.json`. In den Reihen (E2) stehen sie nicht mehr als einzelne JSON-Zeilen, an denen die Probe sie bisher zählte.
+- Die Eval bekommt Fälle über **zwei Nächte** (`kind: folgelesung`): `before` in `input.json` hält Zeilen und Angebote der ersten Nacht. Sie laufen durch `planRefresh` und `applyOutcome` wie im Nachtlauf. Zwei erfundene Fälle kommen dazu: eine Kursliste mit einem gestrichenen, einem geänderten und einem neuen Kurs und ein Wochenplan samt einem Kalendereintrag, der nur den ersten Tag nennt. Der Fall `hebamme-kobielski-2026-10-31` wird berichtigt: Er erwartete 52 Termine samt Ferien, obwohl die Seite zu den Ferien schweigt. Nach der festen Regel sind es 37.
+
+### E14 – Detailseiten zählen jede Nacht
+
+Plan 0070 holte die Kursseiten nur, wenn sich die Liste änderte. Mit Fundstellen wäre das zu selten: Bleibt eine Liste wochenlang gleich, fiele ein verlegter Termin auf der Kursseite nie auf.
+
+- Der Lauf holt sie jede Nacht mit ihrer Liste, höchstens 20 und zwei Minuten lang (`loadDetails` in `details.ts`). Betroffen sind zurzeit drei Anbieter mit zusammen rund 15 Seiten.
+- Die Lesung merkt sich je Adresse eine Prüfsumme (`details` in `read`).
+
+| Heute auf der Detailseite | Folge |
+|---|---|
+| nichts Neues | kein Aufruf |
+| etwas Neues, und ein Angebot verlinkt sie (`url`) | Der Lauf fragt nach diesem Angebot, auch wenn die Liste gleich ist. Alle anderen bleiben. |
+| etwas Neues, aber kein Angebot verlinkt sie | ganze Lesung: Welche Stelle der Liste sie meint, weiß niemand. Als neu zählen dabei nur Zeilen mit Tag oder Uhrzeit, denn die Zahl freier Plätze ändert sich jede Nacht. |
+| Sie ist gestört oder leer | Ihr Angebot bleibt, wie es war. Der Wächter meldet sie ab der zweiten Nacht (Plan 0070, E2). |
+| Es gibt sie nicht mehr (404) | Der Lauf fragt nach ihrem Angebot. Steht es weiter auf der Liste, verlinkt es danach die Liste. |
+
+- Kam eine Seite in der Lesung nicht vor, weil sie gestört war, fragt der Lauf nach ihrem Kurs, sobald sie wieder da ist.
+- Was an den Detailseiten nicht stimmt (`detailsFailing`), berechnet der Lauf jede Nacht neu aus dem Abruf, statt es aus der letzten Lesung mitzuschleppen.
+- Damit entfallen zwei Sonderregeln aus Plan 0070: die eigene Fassung bei fehlenden Seiten und die neue Lesung nach `grenze` oder Einbruch.
+
+## Umstellung
+
+Beim ersten Lauf hat keine Einheit eine Lesung. Alle 206 werden einmal ganz gelesen, mit ihren bekannten Angeboten auf der Liste und unter dem ID-Gate. Das sind etwa 250 Aufrufe und bei drei gleichzeitig rund 40 Minuten. Der Richter hat eine eigene Grenze von 60 Aufrufen je Lauf (`JUDGE_BRAKES` in `cost.ts`). Reicht sie nicht, hält das Gate die übrigen Einheiten mit Grund `grenze`: Sie zeigen den alten Stand, und die nächste Nacht legt sie ohne neue Lesung wieder vor.
+
+1. **Trockenlauf vom Branch über alle Einheiten**, mit `max_calls=400`, `max_tokens=8000000`, `budget_min=110`, `timeout=150`. Vergleich mit dem Bestand von Hand (Abnahme 2 bis 5).
+2. **Zweiter Trockenlauf** auf dem Stand des ersten (`stand`), frühestens am nächsten Tag oder nach dem Nachtlauf. Er zeigt die Folgelesungen samt ID-Gate.
+3. Code nach `main`, dann ein Lauf mit `modus=live` und denselben Grenzen. Reicht das Budget nicht, macht die nächste Nacht weiter: Was noch keine Lesung hat, bleibt `offen` und behält seinen Stand.
+
+**Der Katalog aus Plan 0070, Teil B, geht mit live**, nicht eine Nacht später. Der erste Review hatte die Trennung vorgeschlagen, damit sich Fehler zuordnen lassen. Dagegen spricht: Ohne die Detailseiten nennt die Übersicht der vhs nur vergangene Kursbeginne; die Kurse fielen für eine Nacht weg und kämen mit neuen IDs zurück. Teil B betrifft sechs Anbieter, und der Vergleich des Trockenlaufs nennt sie einzeln: Es gelten die Abnahmen aus Plan 0070, E7. Im Trockenlauf vom 26.12. mit dem alten Ablauf kippte bei der Familienbox die Ferienangabe von 23 Angeboten, nur weil die Seite neu gelesen wurde. Auch deshalb wartet Teil B auf die feste Regel aus E8.
+
+## Schritte
+
+Jeder Schritt endet mit grünem `pnpm verify`. E2E lokal nach `CLAUDE.md`; A ändert `src/domain/schema.ts`, braucht also `pnpm e2e:local --affected`, dazu `pnpm test:coverage`.
+
+- **A – Rückbau** (E1): Code, Schema-Export, Daten auf dem Branch, `docs/architecture.md`, Skill `babyevents-nuernberg`. Nachspielen vor und nach dem Schritt gleich.
+- **B – Reihen und reine Module** (E2 bis E8): `series.ts`, `lines.ts`, `passages.ts`, `reading.ts`, `view.ts`, `answer.ts`, `source-fields.ts`, `complaints.ts`, `evidence.ts`, `place-evidence.ts`, `compose.ts`, `check-offers.ts`, `message.ts` mit ihren Tests, dazu `split.ts`, `stated-start.ts`, `schedule.ts`, `text-dates.ts`, `relevance.ts`, `details.ts`, `normalize.ts` und die Warteseite in `fetch.ts`.
+- **C – Umstellung des Ablaufs** (E3, E9, E10, E12): `run-reading.ts`, `refresh.ts`, `raw.ts`, `io/refresh.ts`, `io/extract.ts`, `io/llm.ts`, ID-Gate, Anleitungen, Eval. Die Eval-Fälle mit Kalender bekommen den neuen Text, umgerechnet mit derselben Funktion. Lassen sich B und C wegen `knip` nicht trennen (ungenutzter Code), werden sie ein Commit.
+- **D – Bericht, Kommando, Workflow, Doku** (E13): `--neu-lesen`, `neu_lesen` und `stand`, `pipeline extract --from`, `docs/architecture.md`, ADR 0049 mit Nachträgen, der Skill, `docs/ideas.md`. Die Ferienregel (E8) ist ein eigener Commit.
+- **E – Prüfen und umstellen:** `/arch-review`, Trockenläufe, Vergleich von Hand, Fast-Forward nach `main`, Umstellungslauf.
+- **F – Drei Nächte beobachten** (Abnahme 7 und 8).
+- **G – Kontrolllesung** (E11) mit eigenem Plan, spätestens 30 Tage nach der Umstellung.
+
+### ADRs und Doku
+
+- **ADR 0049** ersetzt ADR 0047 und hält die Regel „kein Code für eine einzelne Website“ fest, samt den zwei alten Adaptern als Ausnahme. Er ändert ADR 0026 (Punkt 2, „Schlüssel der Eingabe“), 0033 (Schlüssel, Lücke, zweiter Einbruch; Nachtrag 10), 0041 (was das Gate auslöst), 0043 (Punkt 3), 0046 (Punkt 6: Den Wortlaut setzt nur eine ganze Lesung neu; die verworfene Alternative „Formuliere wie gestern“ ist jetzt gewählt, weil Code entscheidet, was gleich bleibt) und 0048 (Punkte 1 und 2: Detailseiten jede Nacht; Punkt 3: Die Regel für den belegten Beginn gilt auch bei genannter Anzahl). Neu als Entscheidung stehen darin die Ferienregel (E8) und die Belegprüfungen (E7).
+- Die Hinweise auf ADR 0047 in ADR 0022, 0025, 0026, 0030, 0031, 0033, 0041, 0043, 0044 und 0046 werden angepasst.
+- `docs/ideas.md` bekommt, was bewusst liegen bleibt: Angebote am letzten Tag, neue Termine einer Reihe ohne Aufruf, Orte aus der Seite, wenn der Katalog sie nicht kennt, „unbekannt“ für Kosten und Anmeldung, die zwei Nürnberger Adapter als gewöhnliche Seiten, der Weg vom alten Format V1.
+- Pläne 0065, 0069 und 0070 bekommen den neuen Stand. 0069 wird archiviert als „ersetzt durch Plan 0071“, sobald 0071 live ist.
+
+## Tests
+
+| Was | Prüfung |
+|---|---|
+| Prüfsummen | gleiche Zeile mit anderem Zeitstempel gleich, Cookie-Zeile leer, Reihenkopf mit anderem Link gleich, Text mit einem anderen Wort verschieden |
+| Reihen | UTC, Sommerzeit, ganztägig, über Mitternacht, `RRULE`, doppelte Termine, zwei Reihen mit gleichem Namen und verschiedenem Ort, kein Schnitt in einer Reihe |
+| Vergleich | verschoben, umsortiert, eine Zeile geändert, eine Zeile direkt davor neu, Überschrift dazwischengeschoben, Fundstelle ohne Tag oder Uhrzeit, Fundstelle in zwei weit entfernten Stücken, Kurs gestrichen (jeder von zwölf einmal), Kurs gestrichen neben einem gleich gebauten, zwei gleiche Abschnitte, geteilte Fundstelle, vergangener Termin fehlt, vergangener Termin geändert, verschwundene Zeile kommt wieder |
+| Nachricht | Umkreis, Zusammenfassen, Überschriften mit Wochentag, nur Teile mit Neuem, Nummern über alle Teile durchgehend, Nachfrage |
+| Antwort | jede Regel aus E6 und E7 mit einem Fall, der anschlägt, und einem, der es nicht tut; Verwechslung zweier ähnlicher Kurse; ungültige Wiederholung nach gültiger erster Antwort |
+| Was der Code setzt | Termine aus Zeilen, auch bei `gleich`; Links in Nächten ohne Neues, auch wenn der erste Termin vorbei ist; Ende mit Anzahl; Kurs ohne Beginn |
+| Ferien | Die Seite schweigt: Treff, Kurs, Gottesdienst und Theater je ein Fall. Die Seite nennt Ferien: Es gilt die gelesene Angabe. „Ferienprogramm“ zählt nicht als Angabe. |
+| Nur der erste Tag im Kalender | Ende im Text (auch wenn das Angebot später nur bestätigt wird), kein Ende im Text, mehrere Tage in der Liste, Regel trifft den Tag nicht |
+| Reihenfolge in `planRefresh` | je Punkt aus E9 ein Fall, dazu zweiter Einbruch mit und ohne geänderte Seite, `held` mit und ohne neue Seite, erzwungene Lesung vor `held` und `pending`, fehlende Detailseite kommt wieder |
+| Mehrere Nächte | Nacht 1 ganz, Nacht 2 eine geänderte Zeile (ein kurzer Aufruf, übrige Angebote wörtlich gleich), Nacht 3 nichts (kein Aufruf), Nacht 4 Kurs weg (kein Aufruf), Nacht 5 neue Anleitung (kein Aufruf, Gate beim nächsten Ergebnis) |
+| Altbestand | V2 ohne `read` wird ganz gelesen und vom Gate geprüft; alte Rohdaten mit `dated` bleiben lesbar; `pipeline nachspielen` ändert sich nicht |
+| Belege (E7) | je Prüfung ein Fall, der anschlägt, und einer, der es nicht tut: Kind („Administration“ ist kein „Minis“), Ort nach Straße und Postleitzahl, Aufzählung von Orten, „pausiert“ neben einer Wochenregel und neben einem Termin mit Datum |
+| Offene Einwände | zählen über Folgelesungen weiter, eine ganze Lesung setzt sie neu, Summe im Bericht |
+| Katalogauszug geändert, Seite gleich | ganze Lesung, auch neben `held` und `pending` |
+| Detailseiten (E14) | je Zeile der Tabelle ein Fall; Kette über mehrere Nächte (`scripts/pipeline/detail-nights.test.ts`) |
+| Scharf gestellt | Zu jeder Regel in `passages.ts`, `compose.ts` und `complaints.ts` ein absichtlicher Fehler, den ein Test bemerkt |
+
+## Abnahme
+
+1. **Nachspielen:** Bestand aller 57 Nächte mit und ohne die Schritte A bis D gleich.
+2. **Trockenlauf über alle Einheiten:** Jede verlorene ID ist erklärt (Kurs weg, Dublette, Korrektur im Katalog). Keine Einheit scheitert, die heute gelesen wird.
+3. **Jedes `weg`** im Trockenlauf wird von Hand gegen die Seite geprüft, dazu 30 zufällige Angebote und alle Anbieter mit mehr als zwei geänderten Angeboten. Termine, Preis, Alter und Ort stimmen, oder der Fehler stand schon im alten Bestand.
+4. **Kalender:** Bei jeder Reihe stimmen die Termine mit dem Kalender überein.
+5. **Eval:** In zwei vollen Läufen mit der endgültigen Fassung zusammen mindestens 91 % der erwarteten Termine gefunden und mindestens 89 % der gelieferten richtig. Das sind die schwächeren der beiden bisherigen Werte.
+6. **Zweiter Trockenlauf** auf dem Stand des ersten: Seiten ohne Neues brauchen keinen Aufruf, kein Angebot mit unveränderter Fundstelle ändert sich.
+7. **Drei Nächte auf `main`:** im Mittel höchstens 25 Aufrufe, kein unerklärter ID-Verlust.
+8. **Neues kommt an:** Alle Kurse, die in diesen Nächten neu auf fünf ausgewählten Seiten stehen, sind am nächsten Morgen im Bestand.
+
+## Risiken
+
+- **Die Fundstelle ist zu eng.** Dann ändert sich etwas daneben, und das Angebot bleibt zu Unrecht stehen. Dagegen: der Beleg (E7), die Regel für angrenzende neue Zeilen und die Messung zum Platzstand (97 von 97).
+- **Die Fundstelle ist zu weit.** Dann geht das Angebot öfter ans Modell als nötig. Das kostet einen Aufruf, sonst nichts.
+- **Ein Fehler der ersten Lesung bleibt stehen**, bis sich die Seite dort ändert. In der Simulation kamen alle Fehler aus ganzen Lesungen oder neu gelesenen Stellen, keiner daraus, dass etwas Unverändertes verändert wurde. Dagegen: die Belegprüfungen (E7), der Vergleich von Hand bei der Umstellung, `--neu-lesen` für einzelne Anbieter und die Kontrolllesung in beide Richtungen (E11). Heute verschwindet ein Fehler zwar eher, aber nur, um einem anderen Platz zu machen.
+- **Die Umstellung kostet einmal viel** (etwa 2 $ und 40 Minuten) und trifft auf Seiten, die sich seither geändert haben. Die Trockenläufe zeigen es vorher, das ID-Gate fängt Verluste ab.
+- **Ein Umbau der Website** macht alle Zeilen neu. Das ist dann eine große Folgelesung mit allen bekannten Angeboten auf der Liste, kein Ausfall wie beim festen Leser.
+
+## Rückweg
+
+- Verhält sich ein einzelner Anbieter schlecht, liest ihn `--neu-lesen <id>` ganz neu.
+- Die ganze Umstellung lässt sich mit einem neuen Commit zurücknehmen, der den alten Ablauf wiederherstellt und `read` als unbenutztes Feld im Schema lässt. Der alte Code liest danach jede Seite einmal neu, unter dem ID-Gate. Ein bloßer Revert genügt nicht, weil das strenge Schema `read` ablehnt; von Hand in `data/raw/` ändert niemand etwas.
+
+## Was je Stadt von Hand bleibt
+
+Der Leser war nicht das Einzige, was nicht mitwächst. Diese Punkte löst der Plan nicht; sie gehören zur Entscheidung über weitere Städte:
+
+| Was | heute | je neuer Stadt |
+|---|---|---|
+| Adapter für städtische Kalender | `scripts/pipeline/lib/sources/stadt-vk.ts` und `scripts/pipeline/lib/sources/frankenkids.ts`, zusammen 199 Zeilen | keiner nötig: Ein Kalender lässt sich auch als gewöhnliche Seite lesen. `evtermine.ts` gilt überall in Deutschland. |
+| Katalog | 82 Anbieter, 34 mit einem Hinweis zur Seite | findet das Entdecken (Plan 0050), Hinweise ergänzt die Pflege |
+| Ferien und Feiertage | nur Bayern | Bundesland je Region |
+| Wegzeiten | Fahrplan des VGN | Fahrplan je Verbund (ADR 0032) |
+| Nachtlauf | ein Lauf für alle, 50 Minuten Budget | ein Lauf je Region |
+| Dateigrößen | `data/offers.json` gut 1 MB | aufteilen ab etwa vier Regionen (`docs/ideas.md`) |
+
+## Review (2026-12-27) – Verdict: Überarbeiten
+
+Ein unabhängiger Prüfer fand 3 Blocker, 9 größere und 7 kleine Punkte.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker 1:** Nennt eine Fundstelle keinen Tag oder keine Uhrzeit, geht das Angebot jede Nacht ans Modell | Angenommen, E4: Es bleibt unverändert, solange auf der ganzen Seite keine neue Zeile steht |
+| **Blocker 2:** `--neu-lesen` und Korrekturen im Katalog erreichen ein zurückgehaltenes Ergebnis nicht | Angenommen, E9 und E10: neue Reihenfolge, eine erzwungene Lesung geht vor |
+| **Blocker 3:** `sourceUrl` und `url` veralten in Nächten ohne Neues | Angenommen, E8: Der Code setzt sie jede Nacht |
+| 4: Schweigen des Modells zählte als `weg` | Angenommen, E6: Jedes gefragte Angebot braucht eine Antwort. Bei Seiten in mehreren Teilen gibt es die Nachfrage (E5) |
+| 5: Lücke am ID-Gate, wenn sich nur die Fassung ändert | Angenommen, E10: `partsHash` bleibt, `INPUT_EPOCH` steigt |
+| 6: Folgelesungen waren nicht über mehrere Nächte geprüft | Angenommen: Simulation über 15 Nächte und 82 Anbieter, zweiter Trockenlauf auf dem Stand des ersten (E13) |
+| 7: Fundstellen aus mehreren Stücken | Gemessen: 25 von 236. E4, „Weit auseinander“ |
+| 8: Schneiden und Nummerieren in falscher Reihenfolge | Klargestellt in E5: erst schneiden, dann nummerieren |
+| 9: Widerspruch zu ADR 0046, der festgeschriebene Titel verworfen hatte | Angenommen: ADR 0049 ändert ihn. Gemessen: 50 von 54 falschen Werten berichtigt das Modell, drei der übrigen vier fängt der Beleg |
+| 10: Die Eval prüfte nur ganze Lesungen | Angenommen, E13: zwei Fälle über zwei Nächte, zwei volle Läufe |
+| 11: Das Nachspielen alter Nächte ohne `read` war unklar | Angenommen: Ohne `read` vergleicht es `partsHash` wie heute |
+| 12: Zu viel auf einmal: Umstellung und Katalog aus Plan 0070 in einer Nacht | Zum Teil: Die reinen Module sind ein eigener Schritt (B). Der Katalog geht trotzdem mit, sonst verlören die Kurse der vhs für eine Nacht ihre IDs (Abschnitt „Umstellung“) |
+| Minor: `entfallen` nur ohne jede neue Zeile | Angenommen, E9 |
+| Minor: Die Kontrolllesung braucht ein eigenes Datum | Angenommen, E11 |
+| Minor: Ein laufender Kurs, der aus der Liste verschwindet | Klargestellt: Er zeigt wie heute auf die Übersicht (`running-courses.ts`) |
+| Minor: ADR 0048, Punkt 6 wird nicht geändert | Angenommen |
+| Minor: Rückweg ohne Handarbeit in `data/raw/` | Angenommen, „Rückweg“ |
+| Minor: Schritt A nannte die Browsertests nicht | Angenommen |
+| Minor: Ziel „kein Sondercode“ widerspricht zwei alten Adaptern | Angenommen: als Ausnahme genannt |
+
+## Review 2 (2026-12-27) – Verdict: Überarbeiten
+
+Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocker, 6 größere und 5 kleine Punkte. Alle sind eingearbeitet und im Entwurf umgesetzt.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker:** Rutscht ein Eintrag unter einen anderen Wochentag, bleiben seine Zeilen gleich, und der alte Tag bleibt stehen | Angenommen, E4, „Unter einem anderen Wochentag“ |
+| 2: Eine Korrektur im Katalog hätte ohne Änderung der Seite nichts bewirkt | Angenommen: In E9 steht sie jetzt vor „nichts Neues“, auch bei `held` und `pending` |
+| 3: Änderungen, die nur auf einer Detailseite stehen, fielen nie auf | Angenommen: neue Entscheidung E14 |
+| 4: Offene Einwände waren nach einer Nacht vergessen | Angenommen, E7: Die Lesung merkt sich ihre Zahl, der Bericht nennt die Summe |
+| 5: Für die endgültige Fassung fehlte ein Beleg | Angenommen: Sie wird eingefroren und ganz gemessen, Simulation und zwei Eval-Läufe („Versuche“, Abnahme 5) |
+| 6: Die feste Ferienregel ist eine neue Produktentscheidung | Angenommen, E8: eigener Commit, eigene Zählung im Trockenlauf, eigener Punkt im Bericht an den Nutzer |
+| 7: Für `stand=<Lauf>` hätte der Job mit dem Modell fremde Läufe lesen müssen | Angenommen, E13: Das Artefakt holt der Job `modus` |
+| Minor: Die Liste der geänderten ADRs war unvollständig | Ergänzt, „ADRs und Doku“ |
+| Minor: Der Richter darf je Lauf nur 60 Fragen stellen, die Umstellung legt ihm 206 Einheiten vor | Beschrieben in „Umstellung“: Der Rest wartet auf dem alten Stand auf die nächste Nacht |
+| Minor: E1 beschrieb die Regel für laufende Kurse verkehrt herum | Berichtigt |
+| Minor: „Nur Zahlen geändert“ in JSON hätte auch ein Datum verschluckt | Angenommen, E4: höchstens sechs Ziffern |
+| Minor: `pipeline extract --from`, die Warteseite und die Einträge in `docs/ideas.md` fehlten in den Schritten | Ergänzt |
