@@ -77,9 +77,6 @@
     minMonths: 0
     maxMonths: 24
   programme:
-    - url: https://www.hebammeeva.de/kurse
-      kind: html
-      use: termine
     - url: https://www.hebammeeva.de/krabbelgruppe
       kind: html
       use: termine
@@ -94,12 +91,12 @@
     shown: teilweise
     how: Website ohne Platzanzeige; Link 'Anmeldung / Verfügbarkeit' führt zu miya-Buchung (JS)
     system: miya (mymiya.de), Wix-Website
-  verified: 2026-10-04
+  verified: 2026-12-26
   notes:
     - Krabbelgruppen offen für alle Eltern & Babys – Kosten/Anmeldung auf der Seite nicht angegeben ('Weitere Infos'). Kurs ab 4 TN. Schwester Ina Kauper (praxis-inakauper.de) bietet im selben Raum Schwangerschafts-/Rückbildungsyoga (ohne Baby). Urlaub 10.-18.10.26.
     - "Ort WunderWerk: Babymassage Fr, Krabbelgruppen"
     - "Ort Praxis Just: Babymassage Mi"
-    - "[hebammeeva.de/kurse] Kursübersicht inkl. offene Krabbelgruppen: Minis 0-6 M. Mi 10-12, Midis 6-12 M. Di 10-12, Maxis >12 M. Do 15-17"
+    - "[hebammeeva.de/kurse] Übersicht mit Wochentag und Uhrzeit, ohne Kursbeginn; die Termine stehen auf den Seiten Krabbelgruppe und Babymassage. Deshalb keine Programmseite (`abgelehnt` in data/discover/nuernberg.json)"
     - "[hebammeeva.de/krabbelgruppe] Offene Krabbelgruppen Minis/Midis/Maxis: Wochenplan, Preis 5 €/Person, WhatsApp-Gruppe"
     - "[hebammeeva.de/babymassage] Babymassage-Kursstarts (z. B. Fr 16.10.-13.11.26, Fr 20.11.-18.12.26), 95 €, Ort je Wochentag"
     - "[hebammeeva.mymiya.de/courses] Buchung/Verfügbarkeit über miya (nur im Browser gerendert)"
@@ -629,7 +626,7 @@
       use: termine
   availability:
     shown: ja
-    how: Eversports zeigt freie Plätze/ausgebucht je Termin (nur im Browser); PEKiP aktuell Warteliste, neue Kurse ab 26.11.2026
+    how: Eversports zeigt freie Plätze/ausgebucht je Termin (nur im Browser); PEKiP nur über eine Warteliste
     system: Eversports
   verified: 2026-10-26
   notes:
@@ -1932,7 +1929,7 @@
     - url: https://hebamme-nuernberg.de/
       kind: html
       use: termine
-      hint: Abschnitt 'Kurse in der Praxis'
+      hint: "Abschnitt 'Kurse in der Praxis'; nennt Wochentag und Uhrzeit, keinen Kursbeginn"
   availability:
     shown: nein
     how: Keine Termine/Platzanzeige, Anmeldung über Kontaktformular
@@ -2346,12 +2343,18 @@
     - url: https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/
       kind: html
       use: termine
+      detail: https://post-sv.de/detailansicht/?kursid=
+      hint: "‚10 Einheiten‘ ist die Zahl der Termine; in den bayerischen Schulferien fällt der Kurs aus"
     - url: https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/
       kind: html
       use: termine
+      detail: https://post-sv.de/detailansicht/?kursid=
+      hint: "‚10 Einheiten‘ ist die Zahl der Termine; in den bayerischen Schulferien fällt der Kurs aus"
     - url: https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/
       kind: html
       use: termine
+      detail: https://post-sv.de/detailansicht/?kursid=
+      hint: "‚10 Einheiten‘ ist die Zahl der Termine; in den bayerischen Schulferien fällt der Kurs aus"
     - url: https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/
       kind: html
       use: termine
@@ -2362,7 +2365,7 @@
     shown: ja
     how: "Kurstabellen Spalte 'Belegung' = 'Platz frei' / 'ausgebucht'; Detailseite 'Freie Plätze: ...' + Warteliste. Dauerangebote (Turnzwerge) ohne Platzanzeige"
     system: eigenes WordPress-Kursplugin (wpmp_kurse)
-  verified: 2026-10-04
+  verified: 2026-12-26
   notes:
     - Schwimmkurse 10 Einheiten, Nichtmitglieder 180 EUR / Mitglieder 95 EUR; aktuell Baby 3-6 Mon. (Fr 10:45) Platz frei, 6-12 Mon. ausgebucht. Turnzwerge/Krabbelturner nur mit Vereinsmitgliedschaft + Zusatzbeitrag 'Fit und Gesund – Kinder', Probestunde möglich (dann ohne Anmeldung).
     - "Anmeldeschluss: vor Kursbeginn – kein Einstieg in laufende Schwimmkurse (Kindersport ohne feste Buchung)"
@@ -3282,23 +3285,26 @@
     - url: https://institut-zukunftsmusik.de/kurse-buchen/
       kind: html
       use: termine
+      detail: https://institut-zukunftsmusik.de/timetable/event/
+      hint: "Der ‚Ersatztermin für Ausfälle der Kursleitung‘ auf der Kursseite ist kein Kurstermin"
     - url: https://institut-zukunftsmusik.de/kontakt/
       kind: html
       use: info
   availability:
     shown: unbekannt
-  verified: 2026-10-12
+  verified: 2026-12-26
   notes:
     - "Entdeckt 2026-10-12 über suche:Musikgarten: https://institut-zukunftsmusik.de/kurse-buchen/ – Eltern-Kind-Kurse „Musikspielerei für Babys & Minis“ (ab 4 Monate) und „Musikspiel für Minis“ mit Terminen auf der Kursseite; Adresse in Fürth laut Kontakt-Seite, der Kursort wird dort aber nicht ausdrücklich genannt."
+    - Alle Kurse finden laut Kursseiten in der WACHSTUMSFUGE statt, Königswarterstraße 58. Die Otto-Seeling-Promenade 10a ist die Adresse im Impressum.
   age:
     minMonths: 4
     maxMonths: 84
   venues:
     - id: institut-zukunftsmusik-evi-reich
-      name: Institut Zukunftsmusik (Kontakt- und Impressumsadresse)
-      address: Otto-Seeling-Promenade 10a, 90762 Fürth
+      name: WACHSTUMSFUGE
+      address: Königswarterstraße 58, 90762 Fürth
       district: Süd
-      geo: { lat: 49.4718522, lon: 10.9973901 }
+      geo: { lat: 49.4695513, lon: 10.997662 }
 - id: vhs-fuerth
   publicId: nl56xa8i
   role: anbieter
@@ -3310,21 +3316,35 @@
       kind: html
       render: browser
       use: termine
+      detail: https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-
     - url: https://www.familieninfo-fuerth.de/betreuung-und-bildung/eltern-kind-treffs/eltern-kind-treffs-an-der-vhs/
       kind: html
       render: browser
       use: info
   availability:
     shown: unbekannt
-  verified: 2026-10-12
+  verified: 2026-12-26
   notes:
     - "Entdeckt 2026-10-12 über suche:Familienzentrum: http://www.familieninfo-fuerth.de/betreuung-und-bildung/eltern-kind-treffs/eltern-kind-treffs-an-der-vhs/ – Die vhs Fürth veranstaltet laut Familieninfo Eltern-Kind-Angebote im jeweils aktuellen Programm (Fachbereich Gesellschaft, junge vhs) mit Adresse in Fürth; konkrete 0–3-Kurse wie PEKiP oder Babymassage sind auf der abgerufenen Seite nicht belegt, das Programm verweist aber auf die vhs-Kursseite."
+    - "[vhs-fuerth.de/p/…] Die Liste verlinkt auch Kurse für Ältere (Töpfern, Waldwichtel). `detail` trifft deshalb nur Adressen, die mit „eltern-kind-“ beginnen; Kurszeiten und Orte stehen auf der Kursseite"
   venues:
     - id: vhs-fuerth
       name: vhs Fürth
       address: Hirschenstraße 27/29, 90762 Fürth
       district: Süd
       geo: { lat: 49.4765938, lon: 10.9886542 }
+    - id: vhs-fuerth-friedrich-ebert-strasse
+      name: Turnhalle Friedrich-Ebert-Straße
+      address: Friedrich-Ebert-Straße 21, 90766 Fürth
+      district: West
+      geo: { lat: 49.4846493, lon: 10.9710589 }
+      hint: Eltern-Kind-Turnen mittwochs
+    - id: vhs-fuerth-schickedanz-mittelschule
+      name: Dr.-G.-Schickedanz-Mittelschule, Halle A
+      address: Finkenschlag 45, 90766 Fürth
+      district: West
+      geo: { lat: 49.4903365, lon: 10.9690459 }
+      hint: Eltern-Kind-Turnen donnerstags
 - id: familienzentrum-rosengarten-mit-familiencafe
   publicId: q1i6d29u
   role: anbieter

@@ -64,5 +64,5 @@ Nach jeder Prüfung bekommt `verified` das heutige Datum.
 - `age` gilt in vollendeten Monaten und darf über 36 hinausgehen.
 - `notes` ist eine Liste mit einer Notiz je Eintrag. Neue Erkenntnisse kommen als neuer Eintrag dazu, nie mit „ | “ angehängt. `notes` ist Protokoll für Menschen: Der Crawler liest es nicht (ADR 0025). Was er wissen muss, gehört in `hint`, `venues[].hint` oder `availability.how`.
 - Anmeldestart und -schluss stehen je als eigener Eintrag in `notes`: `Anmeldestart: …`, `Anmeldeschluss: …` (Regel, Datum oder Verweis).
-- `availability.how` lässt man weg, wenn es nichts zu sagen gibt; Platzhalter wie „-“ lehnt das Schema ab.
+- `availability.how` lässt man weg, wenn es nichts zu sagen gibt; Platzhalter wie „-“ lehnt das Schema ab. Ein Datum gehört nicht hinein: Das Modell liest den Text mit und nahm es bei der Familienbox als Beginn von drei Kursen.
 - `references/excluded.md` listet geprüfte und bewusst nicht aufgenommene Anbieter. Diese kommen nur bei veränderter Lage wieder in den Katalog.

@@ -208,7 +208,7 @@ Beide Teile entstehen als eigene Commits auf dem Branch, und der Trockenlauf mit
 
 Bei Evi Reich ändert sich nur der vorhandene Ort, seine ID bleibt. Bei der vhs kommen die Orte `vhs-fuerth-friedrich-ebert-strasse` und `vhs-fuerth-schickedanz-mittelschule` dazu, jeder mit `hint` („Eltern-Kind-Turnen mittwochs“ bzw. „donnerstags“); den Ort nennt schon die Liste.
 
-**Kein Datum in `availability.how`:** Es steht im Auszug für das Modell und wird dort zum Kursbeginn. Die Regel, die `hint` schon hat (`DATE_LIKE`, `src/domain/schema.ts`), gilt künftig auch hier. Sie kommt mit Teil B, denn vorher verletzt der Eintrag der Familienbox sie.
+**Kein Datum in `availability.how`:** Es steht im Auszug für das Modell und wurde dort zum Kursbeginn. `references/catalog.md` rät jetzt davon ab. Eine Regel im Schema, wie sie `hint` hat, kam nicht dazu: Sie hätte zwei eingefrorene Testfälle ungültig gemacht, und E3 fängt den Fall ohnehin ab, weil als Beleg nur der Text der Seite zählt.
 
 **Eva Kauper:** Es entfallen drei Angebote, `x8sqa3oh` und `yr8y5tii` (die erfundenen Babymassagen) sowie `kihn0m03` (die Krabbelgruppe „Maxis“ steht als `xdymdkkd` schon da). Ihre Website bleibt als `url` des Anbieters. Neu ist der zweite echte Kurs am Freitag um 11:15 Uhr.
 
@@ -250,7 +250,7 @@ Mit dem Prototyp (Kopie außerhalb des Repos) und dem Bestand vom 26.12.2026:
 
 **Teil B**
 
-5. **Katalog** (E6), `data/discover/nuernberg.json`, Regel für `availability.how` mit Test. Prüfung: `pnpm verify` (darin `data:validate`), `pnpm e2e:local --affected --smoke`. Eigener Commit auf dem Branch.
+5. **Katalog** (E6), `data/discover/nuernberg.json`. Prüfung: `pnpm verify` (darin `data:validate`), `pnpm e2e:local --affected --smoke`. Eigener Commit auf dem Branch.
 6. **Trockenlauf und Abnahme von Hand** (E7), Ergebnis in diesen Plan.
 
 **Nach `main`**
@@ -264,7 +264,7 @@ Mit dem Prototyp (Kopie außerhalb des Repos) und dem Bestand vom 26.12.2026:
 - **Nachträge:**
   - ADR 0003: Die Nummer im Kalendertitel entfällt bei unbekanntem Ende.
   - ADR 0022: `withPastSessions` übernimmt aus einem Vorstand ohne bekanntes Ende keine Termine mehr, sobald die Quelle alle oder den Beginn nennt. Kommen zum bekannten Beginn die übrigen dazu, gilt der Kurs nicht als „neu“ (`isNewRun`).
-  - ADR 0025: Feld `detail`; mit Teil B kein Datum in `availability.how`.
+  - ADR 0025: Feld `detail`.
   - ADR 0026, Punkt 2: Der Nachtlauf verfolgt Links jetzt in einem Fall, nämlich nach `detail`, einen Schritt weit und nur beim Neulesen.
   - ADR 0033, Nachtrag 9: Detailseiten stehen im Text, aber anders als Beilagen nicht im Schlüssel (Punkt 2). `detailsFailing` ist ein gespeicherter Befund, den Punkt 3 sonst ausschließt: Was an einer Detailseite nicht stimmte, lässt sich aus dem übrigen Zustand nicht berechnen, denn die Funktion für die Befunde sieht sie nie.
   - ADR 0041: Die Regel E3 und der Satz vor den Detailseiten gehören nicht zur Fassung; wer sie ändert, erhöht `INPUT_EPOCH` oder misst wie hier. Der Richter bekommt die Detailseiten. Nach `grenze` und nach einem Einbruch wird eine Seite mit Detailseiten neu gelesen (Punkt 6), und welche Detailseiten fehlen, gehört zur Fassung (Punkt 2).
@@ -284,7 +284,7 @@ Mit dem Prototyp (Kopie außerhalb des Repos) und dem Bestand vom 26.12.2026:
 | `scripts/pipeline/io/{extract,fetch-inputs,refresh,nightly}.test.ts` | Detailseiten in jedem Teil; eine Detailadresse als `sourceUrl`; Links am Abruf; Zeitlimit; kein Abruf ohne neue Lesung; zweites Archiv; der Richter sieht die Detailseiten |
 | `scripts/pipeline/detail-nights.test.ts` | die Kette über mehrere Nächte, nur Netz und Modell ersetzt: Ende von der Detailseite, Ausfall, Rückkehr, dieselbe ID, nicht „neu“; derselbe Kurs vor und nach seinem Beginn |
 | `scripts/pipeline/lib/{build-offers,running-courses,units,select,replay}.test.ts` | `endKnown`; Vereinigen in beiden Richtungen; gerechnete Termine fallen weg; `isNewRun`; Link auf die Liste; Auszug nur für die eigene Seite; Zählung |
-| `src/domain/dataset.test.ts` | Katalogregeln für `detail` und, mit Teil B, `availability.how` |
+| `src/domain/dataset.test.ts` | Katalogregeln für `detail` |
 | `src/domain/{site-data,ics,saved}.test.ts`, `src/ui/format.test.ts`, `scripts/lib/share-pages.test.ts` | jede Zeile der Tabelle in E5 |
 | `e2e/detail.spec.ts` | Kachel in „Entdecken“ und Detail mit unbekanntem Ende, Detail mit Hinweis (umgeschriebenes `site.json`, `e2e/rewrite-site.ts`): Texte, Link, beide Knöpfe, Meldung nach dem Laden; `expectMobileUx`, hell und dunkel |
 | `e2e/merkliste-liste.spec.ts` | Kachel in der Merkliste ohne „Endet …“, nicht unter „Endet bald“ |

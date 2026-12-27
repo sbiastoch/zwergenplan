@@ -6,6 +6,12 @@
    "anbieter": "fbs-nuernberg",
    "grund": "Nennt nur den ungefähren Rhythmus („14-tägig“). Daraus entstand ein zweites Angebot mit erfundenen Terminen; die richtigen stehen in der Kursliste (SCHW 0517).",
    "datum": "2026-12-26"
+  },
+  {
+   "url": "https://www.hebammeeva.de/kurse",
+   "anbieter": "hebamme-eva-kauper-wunderwerk",
+   "grund": "Übersicht mit Wochentag und Uhrzeit, ohne Kursbeginn. Daraus entstanden zwei Babymassagen mit erfundenen Terminen und eine doppelte Krabbelgruppe; die richtigen stehen auf /babymassage und /krabbelgruppe.",
+   "datum": "2026-12-26"
   }
  ],
  "zurueckgestellt": []
