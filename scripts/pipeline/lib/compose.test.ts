@@ -679,7 +679,7 @@ describe("compose: neue Angebote", () => {
       openEnd: true,
       schedule: { dates: [{ start: "2026-10-14T10:00" }] },
     });
-    expect(stated.notes).toEqual(["events.0 („PEKiP“): Kurs ohne Ende, belegt ist nur der Beginn am 2026-10-14"]);
+    expect(stated.notes).toEqual(["events.0 („PEKiP“): belegt ist nur der Beginn am 2026-10-14"]);
     const unstated = run(firstReading(BEFORE), answer({ events }));
     expect(unstated.offers[0]?.event.format).toBe("regelmaessig");
   });

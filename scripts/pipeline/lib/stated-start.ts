@@ -9,7 +9,7 @@ import { addDays, daysBetween, isIsoDate, isoWeekday } from "../../../src/domain
 import { expansionWindow, isOpenCourse, type RawEvent, withPauseOf } from "./raw.ts";
 import { type ExpandWindow, expandSchedule, type Rule, type Schedule, WEEKDAYS } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
-import { inStatedSpan, namesDate, nearestDate, statedDays } from "./text-dates.ts";
+import { inStatedSpan, namesDate, nearestDate, statedCounts, statedDays } from "./text-dates.ts";
 
 /** Was die Regel von einem Event liest; das Übrige prüft danach `validateRaw` */
 type Timed = Pick<RawEvent, "format" | "schedule" | "title" | "venueId">;
@@ -24,6 +24,7 @@ export interface ReadPage {
 }
 
 const UNSTATED = "der Beginn steht nicht auf der Seite – gilt als regelmaessig";
+const KNOWN_END = "sein Ende kennt die letzte Lesung, ihre Termine bleiben";
 
 /** Wochentag und Uhrzeit eines Termins */
 const slotOf = (start: string) => `${isoWeekday(start.slice(0, 10))} ${start.slice(11, 16)}`;
@@ -95,6 +96,23 @@ function withTodaysPause(before: Schedule, { skipHolidays, ...rule }: Rule): Sch
   return withPauseOf(skipHolidays === undefined ? before : { ...before, skipHolidays }, rule);
 }
 
+type Evidenced = { fields: Partial<Pick<RawEvent, "format" | "schedule" | "openEnd">>; note: string };
+
+/**
+ * Ein Kurs mit einem einzigen Termin, zu dem seine Zeilen nur diesen Tag nennen („Do. 07.01.2027, 9.00 Uhr“ in einer
+ * Kursliste): Das ist sein Beginn, nicht der ganze Kurs
+ */
+function onlyStart(e: Timed, page: ReadPage, own: string): Evidenced | undefined {
+  const { schedule: s } = e;
+  const day = s.kind === "dates" && s.dates.length === 1 ? s.dates[0]?.start.slice(0, 10) : undefined;
+  const stated = [...statedDays(own)];
+  if (!day || stated.length === 0 || !stated.every((d) => day.endsWith(d)) || statedCounts(own).length > 0)
+    return undefined;
+  const ended = known(e, page, "Ende");
+  if (ended) return { fields: { schedule: ended.schedule }, note: KNOWN_END };
+  return { fields: { schedule: s, openEnd: true }, note: `belegt ist nur der Beginn am ${day}` };
+}
+
 /**
  * Felder eines Kurses ohne Ende oder Beginn, die sich dadurch ändern, dazu ein Satz für den Bericht; `undefined` bei
  * jedem anderen Event. Es zählt der erste Termin, den die Website zeigen würde, nicht `from`: „Kursbeginn am 11.01.“ (Montag) belegt
@@ -102,13 +120,11 @@ function withTodaysPause(before: Schedule, { skipHolidays, ...rule }: Rule): Sch
  * letzten Lesung oder der, den seine eigenen Zeilen nennen (`own`, samt Detailseiten). Ohne belegten Beginn ist es eine
  * Wochengruppe, wie es auch der Prompt verlangt.
  */
-export function evidencedPart(
-  e: Timed,
-  page: ReadPage,
-  own: string,
-): { fields: Partial<Pick<RawEvent, "format" | "schedule" | "openEnd">>; note: string } | undefined {
+export function evidencedPart(e: Timed, page: ReadPage, own: string): Evidenced | undefined {
   const { schedule: s } = e;
-  if (e.format !== "kurs" || s.kind === "dates" || s.until !== undefined) return undefined;
+  if (e.format !== "kurs") return undefined;
+  if (s.kind === "dates") return onlyStart(e, page, own);
+  if (s.until !== undefined) return undefined;
   const [next] = expandSchedule(s, { to: page.horizon.to, freeDays: page.freeDays });
   const first = next && { start: next.start, ...(next.end ? { end: next.end } : {}) };
   const day = first?.start.slice(0, 10);
@@ -117,7 +133,7 @@ export function evidencedPart(
   if (ended)
     return {
       fields: { schedule: withTodaysPause(ended.schedule, s) },
-      note: "sein Ende kennt die letzte Lesung, ihre Termine bleiben",
+      note: KNOWN_END,
     };
   if (s.count !== undefined) {
     const { count: _, ...rule } = s;

@@ -60,6 +60,25 @@ describe("evidencedPart", () => {
     expect(part(text, { kind: "dates", dates: [{ start: "2027-01-15T10:45" }] })).toBeUndefined();
   });
 
+  it("nennt seine Zeile nur einen Tag, ist auch ein einzelner Termin nur der Beginn", () => {
+    const only: RawEvent["schedule"] = { kind: "dates", dates: [{ start: "2027-01-15T10:45" }] };
+    const read = (own: string, schedule = only, format: RawEvent["format"] = "kurs") =>
+      evidencedPart(course(schedule, { format }), page(own), own);
+    const row = "PEKiP\nFr.\n15.01.2027, 10.45 Uhr\nNr. 27-2211";
+    expect(read(row)?.fields).toEqual({ schedule: only, openEnd: true });
+    expect(read(row)?.note).toBe("belegt ist nur der Beginn am 2027-01-15");
+    // Er ist es nicht, wenn die Zeile mehr nennt, er dort nicht steht oder es kein Kurs ist
+    expect(read(`${row}\n1 Termin`)).toBeUndefined();
+    expect(read(`${row}\nweiter am 29.01.2027`)).toBeUndefined();
+    expect(read("freitags 10:45")).toBeUndefined();
+    expect(read(row, only, "einmalig")).toBeUndefined();
+    const two = { ...only, dates: [...only.dates, { start: "2027-01-22T10:45" }] };
+    expect(read(row, two)).toBeUndefined();
+    // Kannte die letzte Lesung sein Ende, gelten ihre Termine weiter
+    const before = course(weekly({ until: "2027-04-09" })) as RawEvent;
+    expect(evidencedPart(course(only), page(row, [before]), row)?.fields).toEqual({ schedule: before.schedule });
+  });
+
   it("nennt die Seite nur eine Anzahl und keinen Beginn, sind die Termine erfunden: Wochengruppe ohne Anzahl", () => {
     const r = evidencedPart(course(weekly({ count: 5 })), page("freitags 10:45 Uhr (5 Einheiten)"));
     expect(r?.fields).toEqual({ ...GROUP, schedule: weekly() });

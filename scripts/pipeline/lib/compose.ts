@@ -7,7 +7,7 @@ import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts
 import { detailOf } from "./details.ts";
 import { datesUntil } from "./passages.ts";
 import { unknownPlace, type Venue } from "./place-evidence.ts";
-import { isOpenCourse, type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
+import { type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
 import { hasFuture, ownersOf, type Reading } from "./reading.ts";
 import {
   type ExpandWindow,
@@ -219,7 +219,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const read = { ...parsed.data, schedule: stated };
     const { own, running } = evidenceOf(lines, read.url);
     const part = answer && evidencedPart(read, page, running);
-    if (part) notes.push(`${label}: Kurs ${isOpenCourse(read) ? "ohne Ende" : "mit Anzahl"}, ${part.note}`);
+    if (part) notes.push(`${label}: ${part.note}`);
     const evidenced = { ...read, ...part?.fields };
     // Auch was aus der letzten Lesung kommt, gilt nur, soweit sie noch als Beleg zählt
     if (part?.fields.schedule) evidenced.schedule = settled(evidenced, lines, part.fields.schedule).schedule;
