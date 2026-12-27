@@ -6,8 +6,8 @@
     {
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
-     "title": "Baby & Museum: Kunst und Architektur mit Baby erleben",
-     "summary": "Kurzführung für Erwachsene mit Babys durchs Museum, mit Pausen zum Füttern und Wickeln. Danach Kaffee und Austausch. Kinderwagen und Trage sind erlaubt. Themen wechseln monatlich.",
+     "title": "Baby & Museum: Kurzführung für Erwachsene mit Babys",
+     "summary": "Kurzführung zu monatlich wechselnden Themen für Erwachsene mit Babys, mit eingeplanten Pausen zum Füttern und Wickeln. Danach Kaffee und Austausch; Kinderwagen und Trage sind im Museum erlaubt. Eintritt kommt zusätzlich dazu.",
      "topics": [
       "museum"
      ],
@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets über den Ticket-Button je Termin im go~mus-Shop buchen; Platzangaben sind auf der Programmseite nicht sichtbar."
+      "note": "Ticket je Termin über den Ticket-Button im go~mus-Shop (nmn-tickets.de); Restkarten dort prüfen."
      },
      "schedule": {
       "kind": "dates",
@@ -57,11 +57,11 @@
      }
     }
    ],
-   "inputHash": "9597ab5b42b405718b6b7fc987911194615ff5b6cef51d0407129e48a2d151ff",
+   "inputHash": "27f4a75a77c54a6d59cdb232a86d02895baee13913016efb724fc80ddcdb75cf",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
-   "changedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "changedAt": "2026-12-27T08:47:53+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
@@ -70,7 +70,7 @@
      "providerId": "neues-museum-baby-museum",
      "venueId": "neues-museum-baby-museum",
      "title": "Lesestunde für Klein und Groß (ab 2 Jahren)",
-     "summary": "Eine Schauspielerin erzählt und spielt Geschichten aus einem Kinderbuch in der Ausstellung DOUBLE UP!, die Kinder machen aktiv mit. Erwachsene brauchen zusätzlich einen Museumseintritt.",
+     "summary": "Eine Schauspielerin liest und spielt Geschichten aus der Ausstellung DOUBLE UP! vor. Kinder ab 2 Jahren machen aktiv mit, Erwachsene begleiten. Dauer 30–45 Min.; Tickets vorab im Shop, Erwachsene zahlen zusätzlich Eintritt.",
      "topics": [
       "vorlesen",
       "museum"
@@ -88,7 +88,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Tickets über den Ticket-Button der Seite (go~mus-Shop); Restplätze sind nur dort sichtbar."
+      "note": "Tickets über den Shop nmn-tickets.de; Kontingent dort einsehbar"
      },
      "schedule": {
       "kind": "dates",
@@ -100,11 +100,11 @@
      }
     }
    ],
-   "inputHash": "bec707f65064796bd0cf99a4762e5699edebd00d9da885e3298e28d612a3dd12",
+   "inputHash": "27511aa1d5992bd3f7ff4c04947b5945c58f7aeed869a647c7310349fb719897",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
-   "changedAt": "2026-12-20T08:04:57+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "changedAt": "2026-12-27T08:47:53+01:00",
    "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
   },
   "kandidaten": {
@@ -190,7 +190,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"

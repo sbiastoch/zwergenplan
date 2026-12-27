@@ -5,7 +5,6 @@
    "events": [],
    "inputHash": "e1098639d45764dc73b636f609f698e2ca7a27eb3205654c45294b033eb0cccd",
    "dated": {
-    "2026-12-26": "859393f4800d10347cd4351a7ae0b61f832894dbe513aa859ff626e059e20a86",
     "2026-12-29": "660b13791e3a230e42a9bf358a388e96239c8162a5545f02d801c4462e2ef75b",
     "2027-01-01": "3efab34e243fc54049c02c7efe455a8df8f6ecf3589d3003cb7bc7362094781a",
     "2027-01-03": "a2745a750efc73ffc554e1a2c1a0eae7b0ffae32f15cd088f25dc76d516f43f1",
@@ -151,7 +150,7 @@
    },
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-12-24T08:54:44+01:00",
    "emptySince": "2026-12-24T08:54:44+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
@@ -161,11 +160,10 @@
     {
      "providerId": "ev-st-markus-gibitzenhof",
      "venueId": "ev-st-markus-gibitzenhof",
-     "title": "Café für Alle – offenes Familiencafé, dienstags",
-     "summary": "Offener Treff für Familien und Nachbarn, bei gutem Wetter vor der Kirche, sonst im FreiRaum, mit Kinderprogramm wie Bastelaktionen und Bilderbuchkino. Einstieg jederzeit. Die Seite nennt widersprüchliche Zeiten (15–18 Uhr im Text, 14–17 Uhr im Kasten „Wann?“).",
+     "title": "Café für Alle – dienstags im FreiRaum / Markuskirche",
+     "summary": "Offener Treff für Familien mit Kindern jeden Alters und alle Interessierten, mit Kaffee und Kuchen gegen Spende. Bei schönem Wetter draußen vor der Kirche, sonst im FreiRaum. Die Zeiten auf der Seite widersprechen sich (15–18 bzw. 14–17 Uhr), bitte vorher nachfragen.",
      "topics": [
-      "elterncafe",
-      "elterntreff"
+      "elterncafe"
      ],
      "format": "regelmaessig",
      "registration": "ohne-anmeldung",
@@ -175,7 +173,8 @@
      "sourceUrl": "https://www.sanktmarkus-nuernberg.de/familiencafe/",
      "category": "treffs-cafes",
      "availability": {
-      "status": "ohne-anmeldung"
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen, keine Anmeldung nötig. Kontakt: platzfueralle@n-gibitzenhof.de, Lisa Betz, 0152 / 54640266"
      },
      "schedule": {
       "kind": "weekly",
@@ -183,24 +182,25 @@
        "TU"
       ],
       "start": "15:00",
+      "end": "18:00",
       "from": "2026-12-29",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "6f387b92c036c0d0e2fa27113876f2b157ce9f1319c89c2ca6ea276eac6fafcb",
+   "inputHash": "3e047fb65a190374e8aea021b24717c4cb4e2ebbe5201119827668d0d761304a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
-   "changedAt": "2026-12-25T09:06:56+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "changedAt": "2026-12-27T08:47:53+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
   "seite:https://www.sanktmarkus-nuernberg.de/familien-kinder/": {
    "events": [],
-   "inputHash": "e577dac764eba67063519c01504a7ee01f3e5d50060b33a1bab4918cfa37b19d",
+   "inputHash": "56e92334333486dc6da9b0e5d6271eb4e183ee19871f0df3efc14d187912ce0e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "partsHash": "487c5bc7914e739fb6e99392287f1d0ff08b298885262cd722ece7eea8488e0f"
   },
@@ -253,7 +253,7 @@
    },
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-26T08:50:40+01:00",
+   "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "sources": [
     "evtermine"
