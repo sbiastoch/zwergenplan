@@ -452,7 +452,7 @@ Lauf `52081526214` vom 2026-12-27, Code `6e5d0cb1`, alle 82 Anbieter, verglichen
 - **30 zufällige Angebote:** Alle 30 stimmen mit ihrer Seite überein.
 - **Kalender:** 52 Angebote mit 723 Terminen, 48 gleichen dem Kalender genau. Vier nennen mehr Termine, weil der Kalender dort nur den ersten Tag führt („Sieben Dienstage bis 16. März“).
 - **Kurse mit genannter Anzahl:** 8 von 153 weichen ab. Sieben im Studio Herzschlag zeigen neun statt acht Termine, weil keine Lesart aufgeht. Einem bei Happy Bellies fehlt einer von zehn, weil die Seite denselben Tag zweimal nennt.
-- **Teil B von Plan 0070:** Post SV, vhs Fürth, Evi Reich, Eva Kauper und Kobielski genau wie dort verlangt. Die Familienbox war gehalten und wird im zweiten Trockenlauf geprüft.
+- **Teil B von Plan 0070:** Post SV, vhs Fürth, Evi Reich, Eva Kauper und Kobielski genau wie dort verlangt. Die Familienbox war hier noch gehalten; der Probelauf unten zeigt sie.
 - **Sechs offene Einwände:** alle unbegründet, etwa weil eine Seite „von 930-11.00“ schreibt.
 
 **Fehler, die erst dieser Vergleich zeigte.** Alle sind allgemein behoben und haben einen Test:
@@ -479,6 +479,22 @@ Zwei Regeln kamen danach dazu, beide in E8:
 - **Mütterzentrum Fürth:** Die Seite wirbt bei der offenen Krabbelgruppe noch mit dem Geburtsjahr 2022. Das Modell streicht sie, der Richter ist unsicher, sie bleibt. Das ist ein Fall für die Korrekturdatei (Plan 0065, Stufe 3).
 - **Staatstheater:** Ein Kinderkonzert ohne Altersangabe, gehalten seit dem 31.10.
 - **Dubletten, die es schon heute gibt:** Bei Melanchthon, beim CVJM und bei Zoff + Harmonie nennen eigener Kalender und Sammelkalender dasselbe Angebot. Bei Martha-Maria steht ein Kurs aus einem PDF neben den genauen Kursterminen. Dafür fehlt die Rangfolge zwischen den Quellen (Plan 0065, Stufe 3).
+
+## Probelauf auf dem Stand des ersten
+
+Lauf `52101661457` vom 2026-12-27, Code `115a761f`, drei Stunden später und zum ersten Mal mit `stand`. Wunderwerk und die Familienbox las er ganz neu, weil der erste Lauf sie noch vor den Korrekturen gelesen hatte. Er ersetzt den zweiten Trockenlauf nicht: Der folgt nach dem Nachtlauf vom 28.12., wenn sich mehr Seiten geändert haben.
+
+| | |
+|---|---|
+| Aufwand | 17 Aufrufe, 17 Minuten, 0,48 $, davon 0,35 $ für zwei Schiedsfragen. Elf lasen die zwei Anbieter neu. |
+| Ohne Modell | 378 gelesene Angebote blieben stehen, keines davon änderte sich |
+| Weg (5) | die Vorstellungen von „Morgen bestimme ich!“, laut Seite „Ab 3 Jahren“ |
+| Neu (3) | Rückbildung am Dienstag und Donnerstag und Yoga am Freitag bei Wunderwerk. Die Seite nennt keinen Beginn, deshalb sind es Wochengruppen (ADR 0048, Punkt 3). |
+| Übernommene Einbrüche (5) | Drei Gruppen in Langwasser und St. Johannis gleichen jetzt Tag für Tag dem Kalender der Gemeinde (38, 30 und 29 Termine). Bei Studio Herzschlag stimmen alle künftigen Termine. |
+| Familienbox | nicht mehr gehalten, alle 23 IDs da, PEKiP wie verlangt als drei Wochengruppen. Alle 24 Angebote pausieren in allen Ferien. |
+| Archiv der Rohseiten | lässt sich öffnen, 189 Seiten |
+
+**Eine Seite ohne Neues brauchte trotzdem das Modell** (drei Aufrufe, Ergebnis unverändert). Die FBS ordnet Kurse mit demselben ersten Tag bei jedem Abruf anders. Zur Fundstelle des Treffs „Krabbelkäfer“ gehört ein Satz aus dem Nachbarkurs, und der stand jetzt darunter statt darüber. Die Reihenfolge bleibt trotzdem Bedingung: Das obere Stück kann eine Überschrift sein, und dann wäre das Angebot jetzt ein anderes. Es ist selten: In den simulierten Nächten hatten 11 von 196 Lesungen keine neue Zeile.
 
 ## Risiken
 
