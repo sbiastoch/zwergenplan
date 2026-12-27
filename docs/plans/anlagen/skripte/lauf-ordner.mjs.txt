@@ -1,0 +1,45 @@
+// Baut aus den Artefakten eines alten Trockenlaufs einen Ordner, wie Plan 0075 (E1) ihn erwartet: raw/, offers.json, fetch/,
+// dazu providers.yaml und fetch/einheiten.json, die ein Lauf vor Plan 0075 noch nicht ablegt. Detailseiten hebt ein alter
+// Lauf nicht auf, `details` bleibt deshalb leer; `joined` in nightly.json fehlt ganz.
+// node lauf-ordner.mjs <repo> <daten-ordner> <nachtlauf-ordner/datum> <katalog.yaml> <ziel>
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+
+const [, , repo, data, run, catalog, target] = process.argv;
+if (!target) throw new Error("Argumente: <repo> <daten-ordner> <nachtlauf-ordner/datum> <katalog.yaml> <ziel>");
+if (existsSync(target)) throw new Error(`${target} gibt es schon`);
+const { linesOf } = await import(`${repo}/scripts/pipeline/lib/passages.ts`);
+const { packKeys } = await import(`${repo}/scripts/pipeline/lib/lines.ts`);
+const { samePage } = await import(`${repo}/scripts/pipeline/lib/url.ts`);
+
+mkdirSync(target, { recursive: true });
+for (const name of ["raw", "offers.json", "ruhend.json"]) if (existsSync(`${data}/${name}`)) cpSync(`${data}/${name}`, `${target}/${name}`, { recursive: true });
+for (const name of ["fetch", "nightly.json", "kosten.jsonl"]) if (existsSync(`${run}/${name}`)) cpSync(`${run}/${name}`, `${target}/${name}`, { recursive: true });
+cpSync(catalog, `${target}/providers.yaml`);
+
+// Der Anbietertext hängt alle Seiten aneinander. Zu einer Einheit gehört die Seite, deren Zeilen zu ihrer Lesung passen
+// (`read.lines`), sonst die mit derselben Adresse: Dann hat sich die Seite seit der Lesung geändert, und die Einheit wird gehalten.
+const texts = {};
+const count = { einheiten: 0, "passt zur Lesung": 0, "gleiche Adresse": 0, "ohne Text": 0 };
+for (const file of readdirSync(`${target}/raw`).sort()) {
+  const id = file.replace(".json", "");
+  const source = `${target}/fetch/${id}.txt`;
+  const parts = existsSync(source) ? readFileSync(source, "utf8").split(/^(?=## (?:Seite \d+: |Kandidaten))/m) : [];
+  const variants = parts.flatMap((part) => {
+    const bare = part.replace(/\n+$/, "");
+    const first = bare.replace(/^## Seite \d+: /, "## Seite 1: ");
+    return [bare, first, `${bare}\n`, `${first}\n`].map((text) => ({ text, keys: packKeys(linesOf(text).map((l) => l.key)), url: /^## Seite \d+: (\S+)/.exec(text)?.[1] }));
+  });
+  for (const [unit, u] of Object.entries(JSON.parse(readFileSync(`${target}/raw/${file}`, "utf8")).units ?? {})) {
+    count.einheiten++;
+    const read = variants.find((v) => u.read && v.keys === u.read.lines);
+    const same = variants.find((v) => v.text.startsWith("## Seite 1: ") && v.url && unit.startsWith("seite:") && samePage(v.url, unit.slice(6)));
+    const hit = read ?? same;
+    if (!hit) count["ohne Text"]++;
+    else {
+      count[read ? "passt zur Lesung" : "gleiche Adresse"]++;
+      (texts[id] ??= {})[unit] = { text: hit.text, details: [] };
+    }
+  }
+}
+writeFileSync(`${target}/fetch/einheiten.json`, `${JSON.stringify(texts, null, 1)}\n`);
+console.log(count);

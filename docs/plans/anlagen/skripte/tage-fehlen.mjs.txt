@@ -1,0 +1,21 @@
+// Umkehrprobe: Nennen die Zeilen eines Angebots einen kommenden Tag, der nicht unter seinen Terminen ist?
+// node tage-fehlen.mjs <repo> <raw-ordner> <fetch-ordner> <heute> <bis> [zeigen] [land]
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+const [, , repo, rawDir, fetchDir, today, to, show] = process.argv;
+const lib = (f) => import(`${repo}/scripts/pipeline/lib/${f}.ts`);
+const { linesOf } = await lib("passages"); const { packKeys, parseRanges } = await lib("lines"); const { printedDays } = await lib("text-dates"); const { expandSchedule } = await lib("schedule"); const { parseDateLine } = await lib("series");
+const n = { angebote: 0, "ohne Text": 0, "mit fehlendem Tag": 0 }; const per = {};
+for (const f of readdirSync(rawDir).sort()) {
+  const id = f.replace(".json", ""); const j = JSON.parse(readFileSync(`${rawDir}/${f}`, "utf8")); const file = `${fetchDir}/${id}.txt`; const byKeys = new Map();
+  if (existsSync(file)) for (const p0 of readFileSync(file, "utf8").split(/^(?=## (?:Seite \d+: |Kandidaten))/m).map((p) => p.replace(/\n+$/, ""))) for (const p of [p0, p0.replace(/^## Seite \d+: /, "## Seite 1: ")]) for (const t of [p, `${p}\n`]) { const L = linesOf(t); byKeys.set(packKeys(L.map((l) => l.key)), L); }
+  for (const [unit, u] of Object.entries(j.units ?? {})) {
+    if (!u.read) continue; const L = byKeys.get(u.read.lines);
+    u.events.forEach((e, i) => { n.angebote++; if (!L) { n["ohne Text"]++; return; }
+      const all = [e.schedule, ...(e.others ?? [])]; const have = new Set(all.flatMap((s) => { try { return expandSchedule(s, { from: "2026-01-01", to: "2028-12-31", freeDays: {} }).map((d) => d.start.slice(0, 10)); } catch { return []; } })); for (const s of all) for (const d of [s.from, s.until, ...(s.except ?? [])]) if (d) have.add(d.slice(0, 10));
+      const own = (parseRanges(u.read.at[i]) ?? []).flatMap(([a, b]) => L.slice(a - 1, b).map((l, k) => ({ n: a + k, text: l.text })));
+      const miss = own.flatMap((l) => [...printedDays(l.text)].filter((d) => d.length === 10 && d > today && d <= to && !have.has(d)).map((d) => ({ d, ...l })));
+      if (!miss.length) return; n["mit fehlendem Tag"]++; per[id] = (per[id] ?? 0) + 1;
+      if (show) console.log(`${id} | ${unit.slice(-70)} | ${e.title.slice(0, 80)} | hat ${have.size} Tage: ${[...have].filter((d) => d > today).sort().slice(0, 5).join(" ")}\n${miss.slice(0, 6).map((m) => `      ${m.n}: ${m.d} in „${m.text.slice(0, 170)}“`).join("\n")}`); });
+  }
+}
+console.log(n); console.log(per);

@@ -1,0 +1,559 @@
+diff --git a/scripts/pipeline/io/discover.test.ts b/scripts/pipeline/io/discover.test.ts
+index 42566bf2..6554e2ef 100644
+--- a/scripts/pipeline/io/discover.test.ts
++++ b/scripts/pipeline/io/discover.test.ts
+@@ -95,7 +95,7 @@ function crawlVia(
+       };
+       if (/pdf/.test(p.contentType)) {
+         const text = await pdfText(p.finalUrl);
+-        return { ...base, page: { jsonLd: [], feeds: [], text, links: [], jsRendered: false }, html: "" };
++        return { ...base, page: { jsonLd: [], feeds: [], text, links: [], rows: [], jsRendered: false }, html: "" };
+       }
+       const extracted = extractPage(p.body, p.finalUrl);
+       const wall = botWall(extracted.text);
+diff --git a/scripts/pipeline/io/fetch-inputs.ts b/scripts/pipeline/io/fetch-inputs.ts
+index 0ad322ec..c3284a2c 100644
+--- a/scripts/pipeline/io/fetch-inputs.ts
++++ b/scripts/pipeline/io/fetch-inputs.ts
+@@ -22,6 +22,7 @@ import {
+   runLimited,
+ } from "../lib/fetch.ts";
+ import { anbieterVids, matchCandidate } from "../lib/match.ts";
++import { nextPage } from "../lib/next-page.ts";
+ import { placeholderWindow } from "../lib/placeholders.ts";
+ import type { FetchPlan, PageTask } from "../lib/select.ts";
+ import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
+@@ -37,6 +38,8 @@ const LIMITS = { total: 4, perKey: 2 };
+  * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
+  */
+ const MIN_TEXT_CHARS = 200;
++/** Prototyp zu Plan 0073: So viele Seiten einer Liste holt ein Abruf höchstens */
++const MAX_LIST_PAGES = 40;
+ /** „Zurzeit keine Kurse“, „keine Einträge gefunden“; „Keine Verbindung zum Server“ sagt nichts über die Kurse */
+ const NOTHING_ON = /\bkeine?n?\s[^.!?\n]*(?:kurs|termin|angebot|veranstalt|grupp|treff|eintr|ergebnis)/i;
+ /** Kein Text, und die Seite nennt weder einen Termin noch, dass gerade nichts läuft */
+@@ -145,7 +148,33 @@ async function fetchTask(
+     if (browser) return rendered(browser);
+     throw blankError(text);
+   }
+-  return { text, finalUrl: page.finalUrl, ...linked(page) };
++  if (task.kind !== "html" || task.limits) return { text, finalUrl: page.finalUrl, ...linked(page) };
++  const more = await morePages(task.url, page, keep);
++  const details = [page, ...more].flatMap((p) => linked(p).details ?? []);
++  return {
++    text: [text, ...more.map((p) => p.text)].join("\n\n"),
++    finalUrl: page.finalUrl,
++    ...(task.detail ? { details: [...new Set(details)] } : {}),
++  };
++}
++
++/** Prototyp zu Plan 0073: die weiteren Seiten einer Liste. Scheitert eine, scheitert der Abruf. */
++async function morePages(url: string, first: { body: string; finalUrl: string }, keep: Keep) {
++  const seen = new Set([url, first.finalUrl]);
++  const pages: Array<{ text: string; body: string; finalUrl: string }> = [];
++  let page = first;
++  for (;;) {
++    const number = pages.length + 1;
++    const next = nextPage({ html: page.body, finalUrl: page.finalUrl, number, first: first.finalUrl });
++    if (!next || seen.has(next)) return pages;
++    if (number >= MAX_LIST_PAGES) throw new Error(`Liste mit mehr als ${MAX_LIST_PAGES} Seiten`);
++    seen.add(next);
++    const got = await fetchPage(next, {});
++    keep(got);
++    const text = checked(got.status, programmeText("html", got.body, got.finalUrl));
++    pages.push({ text: `## Seite ${number + 1} der Liste\n${text}`, body: got.body, finalUrl: got.finalUrl });
++    page = got;
++  }
+ }
+ 
+ /**
+diff --git a/scripts/pipeline/io/site-crawl.ts b/scripts/pipeline/io/site-crawl.ts
+index 07f8c6f1..2cee3aa7 100644
+--- a/scripts/pipeline/io/site-crawl.ts
++++ b/scripts/pipeline/io/site-crawl.ts
+@@ -52,7 +52,7 @@ export function hostQueue(clock: Clock = realClock) {
+ }
+ type HostQueue = ReturnType<typeof hostQueue>;
+ 
+-const asPage = (text: string): PageExtract => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
++const asPage = (text: string): PageExtract => ({ jsonLd: [], feeds: [], text, links: [], rows: [], jsRendered: false });
+ 
+ export interface CrawlDeps {
+   queue: HostQueue;
+diff --git a/scripts/pipeline/lib/html-extract.ts b/scripts/pipeline/lib/html-extract.ts
+index 55406107..9efaa11a 100644
+--- a/scripts/pipeline/lib/html-extract.ts
++++ b/scripts/pipeline/lib/html-extract.ts
+@@ -16,10 +16,18 @@ interface JsonLdEvent {
+   url?: string;
+ }
+ 
++/** Zeile des Seitentexts; `link` ist die Adresse des Links, in dem sie steht */
++export interface LinkedRow {
++  text: string;
++  link?: string;
++}
++
+ export interface PageExtract {
+   jsonLd: JsonLdEvent[];
+   feeds: string[];
+   text: string;
++  /** die Zeilen von `text` in derselben Reihenfolge, ohne leere */
++  rows: LinkedRow[];
+   links: Array<{ label: string; url: string }>;
+   /** wenig Text bei vielen Skripten – vermutlich erst im Browser gerendert */
+   jsRendered: boolean;
+@@ -99,21 +107,34 @@ function absolute(href: string, base: string): string | undefined {
+ interface DomNode {
+   type: string;
+   data?: string;
++  attribs?: Record<string, string>;
+   children?: DomNode[];
+ }
+ 
+-function textOf(nodes: readonly DomNode[]): string {
+-  const parts: string[] = [];
+-  const walk = (n: DomNode) => {
++/** Text jedes Textknotens mit der Adresse des Links, in dem er steht */
++function textNodes(nodes: readonly DomNode[], base: string): LinkedRow[] {
++  const out: LinkedRow[] = [];
++  const walk = (n: DomNode, link: string | undefined) => {
+     if (n.type === "text") {
+-      const t = (n.data ?? "").trim();
+-      if (t) parts.push(t);
+-    } else for (const c of n.children ?? []) walk(c);
++      const text = (n.data ?? "").trim().replace(/\[Status: ([^\]]*?) \]/g, "[Status: $1]");
++      if (text) out.push(link ? { text, link } : { text });
++      return;
++    }
++    const href = n.attribs?.["href"];
++    const url = href ? absolute(href, base) : undefined;
++    const own = url?.startsWith("http") ? url.replace(/#.*$/, "") : link;
++    for (const c of n.children ?? []) walk(c, own);
+   };
+-  for (const n of nodes) walk(n);
+-  return parts.join("\n");
++  for (const n of nodes) walk(n, undefined);
++  return out;
+ }
+ 
++/** Ein Textknoten kann Umbrüche enthalten, eine Zeile nicht */
++const rowsOf = (nodes: readonly LinkedRow[]): LinkedRow[] =>
++  nodes.flatMap(({ text, ...link }) =>
++    text.split("\n").flatMap((row) => (row.trim() ? [{ text: row.trim(), ...link }] : [])),
++  );
++
+ function links($: CheerioAPI, base: string): PageExtract["links"] {
+   const seen = new Set<string>();
+   const out: PageExtract["links"] = [];
+@@ -164,10 +185,19 @@ export function extractPage(html: string, url: string): PageExtract {
+     });
+   const scripts = $("script").length;
+   $("script, style, noscript, svg, header, footer, nav, form").remove();
+-  const text = textOf($.root().toArray())
+-    .replace(/\n\s*\n+/g, "\n\n")
+-    .replace(/\[Status: ([^\]]*?) \]/g, "[Status: $1]");
+-  return { jsonLd, feeds: [...feeds].sort(), text, links: pageLinks, jsRendered: text.length < 1500 && scripts > 5 };
++  const nodes = textNodes($.root().toArray(), url);
++  const text = nodes
++    .map((n) => n.text)
++    .join("\n")
++    .replace(/\n\s*\n+/g, "\n\n");
++  return {
++    jsonLd,
++    feeds: [...feeds].sort(),
++    text,
++    rows: rowsOf(nodes),
++    links: pageLinks,
++    jsRendered: text.length < 1500 && scripts > 5,
++  };
+ }
+ 
+ export interface FetchedPage {
+diff --git a/scripts/pipeline/lib/listed-sessions.ts b/scripts/pipeline/lib/listed-sessions.ts
+new file mode 100644
+index 00000000..1a71b58c
+--- /dev/null
++++ b/scripts/pipeline/lib/listed-sessions.ts
+@@ -0,0 +1,104 @@
++/**
++ * Termine, die eine Seite einzeln aufzählt (Plan 0074), rein: je Eintrag ein Tag mit Jahr und dahinter oder in den
++ * nächsten Zeilen eine Uhrzeit. So stehen sie auf den Kursseiten ganz verschiedener Systeme. Lesen kann sie der Code
++ * genau, das Modell rechnet stattdessen oft eine Wochenregel aus.
++ */
++import { isoWeekday } from "../../../src/domain/time.ts";
++import { type Schedule, WEEKDAYS } from "./schedule.ts";
++import { statedCounts, statedDays } from "./text-dates.ts";
++
++export interface ListedSession {
++  /** YYYY-MM-DDTHH:MM, Ortszeit wie in `Schedule` */
++  start: string;
++  end?: string;
++}
++
++/** So viele Zeilen unter dem Tag steht die Uhrzeit höchstens; dazwischen etwa der Wochentag oder der Raum */
++const BELOW = 3;
++const TIME = String.raw`([01]?\d|2[0-3])[:.]([0-5]\d)`;
++const CLOCK = new RegExp(
++  String.raw`(?<![\d.])${TIME}(?![.\d])(?:\s*Uhr)?(?:\s*(?:-|–|—|bis)\s*${TIME}(?![.\d]))?`,
++  "iu",
++);
++function clockIn(text: string): { start: string; end?: string } | undefined {
++  const [, hour = "", minute, endHour = "", endMinute] = CLOCK.exec(text) ?? [];
++  if (minute === undefined) return undefined;
++  const start = `${hour.padStart(2, "0")}:${minute}`;
++  return endMinute === undefined ? { start } : { start, end: `${endHour.padStart(2, "0")}:${endMinute}` };
++}
++
++/** Der einzige Tag der Zeile, mit Jahr; nennt sie zwei, ist es ein Zeitraum */
++function dayIn(line: string): string | undefined {
++  const [day, ...more] = statedDays(line);
++  return more.length === 0 && day?.length === 10 ? day : undefined;
++}
++
++const DATE = /\d{1,2}\.\s?(?:\d{1,2}\.|\p{L}+\.?)\s?\d{2,4}|\d{4}-\d{2}-\d{2}/u;
++const WEEKDAY =
++  /(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|sonnabend|mo|di|mi|do|fr|sa|so)(?!\p{L})/giu;
++/** Was außer Tag, Wochentag und Uhrzeit auf der Zeile steht. Einträge einer Aufzählung gleichen sich darin */
++const shapeOf = (line: string) => line.replace(DATE, "§").replace(WEEKDAY, "").replace(/\d+/g, "9").replace(/\s+/g, " ").trim();
++
++/**
++ * Die Aufzählung der Seite oder nichts: mindestens zwei Einträge gleicher Form. Nennt die Seite eine Anzahl, muss sie
++ * stimmen, sonst zeigt sie nicht alle. Nennt sie keine und stehen an einem Tag zwei Uhrzeiten, ist es der Kalender
++ * mehrerer Angebote.
++ */
++export function listedSessions(lines: readonly string[]): ListedSession[] {
++  const groups = new Map<string, ListedSession[]>();
++  lines.forEach((line, i) => {
++    const day = dayIn(line);
++    if (!day) return;
++    const add = (below: number, clock: { start: string; end?: string }) => {
++      const shape = `${shapeOf(line)} ${below} ${clock.end === undefined}`;
++      const session = { start: `${day}T${clock.start}`, ...(clock.end ? { end: `${day}T${clock.end}` } : {}) };
++      groups.set(shape, [...(groups.get(shape) ?? []), session]);
++    };
++    const date = DATE.exec(line);
++    const here = clockIn(line.slice((date?.index ?? 0) + (date?.[0].length ?? 0)));
++    if (here) return add(0, here);
++    for (let below = 1; below <= BELOW; below++) {
++      const text = lines[i + below] ?? "";
++      if (statedDays(text).size > 0) return;
++      const clock = clockIn(text);
++      if (clock) return add(below, clock);
++    }
++  });
++  const [entries = []] = [...groups.values()].sort((a, b) => b.length - a.length);
++  const sessions = [...new Map(entries.map((s) => [s.start, s])).values()].sort((a, b) =>
++    a.start.localeCompare(b.start),
++  );
++  if (sessions.length < 2) return [];
++  const counts = statedCounts(lines.join("\n")).filter((n) => n > 1);
++  if (counts.length > 0) return counts.includes(entries.length) || counts.includes(sessions.length) ? sessions : [];
++  return new Set(sessions.map(dayOf)).size === sessions.length ? sessions : [];
++}
++
++const dayOf = ({ start }: { start: string }) => start.slice(0, 10);
++const timeOf = ({ start }: { start: string }) => start.slice(11);
++
++const weekdayOf = (s: { start: string }) => WEEKDAYS[isoWeekday(dayOf(s)) - 1];
++
++/**
++ * Die Termine des Angebots nach der Aufzählung seiner Seite; `undefined`, wenn sie nichts Künftiges nennt oder der Liste
++ * widerspricht. Was die Liste an künftigen Tagen nennt, muss samt Uhrzeit darin stehen. Liegt alles davon zurück, weil
++ * der Kurs läuft, muss der nächste Termin auf denselben Wochentag und dieselbe Uhrzeit fallen. Hat ein Tag mehrere
++ * Einträge (Aufbau, Elternabend), gilt der zur Uhrzeit der Liste.
++ */
++export function sessionsOf(
++  schedule: Schedule,
++  listed: readonly ListedSession[],
++  today: string,
++): ListedSession[] | undefined {
++  const named: readonly ListedSession[] =
++    schedule.kind === "dates" ? schedule.dates.map(({ start }) => ({ start })) : [{ start: `${schedule.from}T${schedule.start}` }];
++  const next = listed.find((s) => dayOf(s) >= today);
++  if (!next) return undefined;
++  const starts = new Set(listed.map((s) => s.start));
++  const ahead = named.filter((s) => dayOf(s) >= today);
++  const isListed = (s: ListedSession) => starts.has(s.start);
++  const isAlike = (s: ListedSession) => timeOf(s) === timeOf(next) && weekdayOf(s) === weekdayOf(next);
++  if (!named.every(isListed) && !(ahead.length > 0 ? ahead.every(isListed) : named.some(isAlike))) return undefined;
++  const times = new Set(named.map(timeOf));
++  return listed.filter((s) => times.has(timeOf(s)) || !listed.some((o) => dayOf(o) === dayOf(s) && times.has(timeOf(o))));
++}
+diff --git a/scripts/pipeline/lib/next-page.ts b/scripts/pipeline/lib/next-page.ts
+new file mode 100644
+index 00000000..549f173d
+--- /dev/null
++++ b/scripts/pipeline/lib/next-page.ts
+@@ -0,0 +1,72 @@
++/**
++ * Die nächste Seite einer Liste (Plan 0073, E1), rein: ein Link mit der nächsten Zahl oder einem Pfeil in einer
++ * Blätterleiste, sonst `rel="next"` oder „nächste Seite“. Er muss zur selben Liste gehören (`isSameList`), sonst führte
++ * „nächste Termine“ in einen anderen Kalender und „Vor“ zum nächsten Blogbeitrag.
++ */
++import { load } from "cheerio";
++import { parseUrl } from "./url.ts";
++
++/** Blätterleisten heißen in Klasse, `id` oder `aria-label` so; der Name steht am Link oder bis zu fünf Ebenen darüber */
++const PAGER = /pagin|pager|bl(?:ä|ae)tter|seitennavi|weitere seiten|page-?numbers|page-?link|page-?item|selectpage/i;
++const PAGER_LEVELS = 5;
++const NEXT = /^(?:zur )?n(?:ä|ae)chsten? seite\b|^next page\b/i;
++const ARROW = /^(?:n(?:ä|ae)chste|weiter|vor(?:w(?:ä|ae)rts)?|next)?\s*(?:[›»>→▶]+)?$/i;
++
++const tidy = (text: string | undefined) => (text ?? "").replace(/\s+/g, " ").trim();
++
++/**
++ * Seite derselben Liste: Alle Teile des kürzeren Pfads stehen in dieser Reihenfolge auch im längeren („/kurse“ und
++ * „/kurse/page/2“, „/kategorie/Spielgruppen/1379“ und „/kategorie/1379“). Was die Adresse der Liste auswählt
++ * (`?cat=familien`), muss in der nächsten genauso stehen; nur eine Zahl darf sich ändern (`?page=2`).
++ */
++function isSameList(next: URL, list: URL): boolean {
++  if (next.origin !== list.origin) return false;
++  const parts = [next, list].map((u) => u.pathname.split("/").filter((s) => s !== ""));
++  const [short = [], long = []] = parts.sort((a, b) => a.length - b.length);
++  let at = 0;
++  for (const part of long) if (part === short[at]) at++;
++  if (at < short.length) return false;
++  return [...list.searchParams].every(([name, value]) => {
++    const now = next.searchParams.get(name);
++    return now === value || (now !== null && /^\d+$/.test(now) && /^\d+$/.test(value));
++  });
++}
++
++export interface ListPage {
++  html: string;
++  /** Adresse nach Weiterleitungen */
++  finalUrl: string;
++  /** die wievielte Seite der Liste, von 1 an */
++  number: number;
++  /** Adresse der ersten Seite: Nur sie sagt, was die Liste auswählt; auf Seite 2 steht in der Adresse auch, wo sie weitergeht */
++  first: string;
++}
++
++export function nextPage({ html, finalUrl, number, first }: ListPage): string | undefined {
++  const $ = load(html);
++  const list = parseUrl(first);
++  const here = parseUrl(finalUrl);
++  if (!list || !here) return undefined;
++  here.hash = "";
++  const numbered = new RegExp(`^(?:(?:gehe zu |zur )?(?:seite|page) )?${number + 1}(?: öffnen)?$`, "i");
++  const best = $("a[href]")
++    .toArray()
++    .flatMap((el): Array<{ url: string; rank: number }> => {
++      const $el = $(el);
++      const href = $el.attr("href") ?? "";
++      if (!URL.canParse(href, finalUrl)) return [];
++      const url = new URL(href, finalUrl);
++      url.hash = "";
++      if (url.href === here.href || !isSameList(url, list)) return [];
++      const labels = [$el.text(), $el.attr("aria-label"), $el.attr("title")].map(tidy).filter((t) => t !== "");
++      const isPager = [el, ...$el.parents().slice(0, PAGER_LEVELS).toArray()].some((e) =>
++        PAGER.test(`${$(e).attr("class") ?? ""} ${$(e).attr("id") ?? ""} ${$(e).attr("aria-label") ?? ""}`),
++      );
++      if (isPager && labels.some((l) => numbered.test(l))) return [{ url: url.href, rank: 0 }];
++      if ($el.attr("rel") === "next" || labels.some((l) => NEXT.test(l))) return [{ url: url.href, rank: 1 }];
++      if (isPager && labels.some((l) => ARROW.test(l))) return [{ url: url.href, rank: 2 }];
++      return [];
++    })
++    .sort((a, b) => a.rank - b.rank);
++  return best[0]?.url;
++}
+diff --git a/scripts/pipeline/lib/own-page.ts b/scripts/pipeline/lib/own-page.ts
+new file mode 100644
+index 00000000..8a9890e2
+--- /dev/null
++++ b/scripts/pipeline/lib/own-page.ts
+@@ -0,0 +1,74 @@
++/**
++ * Die eigene Seite eines Angebots (Plan 0073, E1), rein: ein Link in seinen Zeilen, der in den Zeilen keines anderen
++ * steht. Vorrang hat, wer so heißt wie das Angebot, dann „mehr“ oder „Details“, dann „anmelden“ oder „buchen“.
++ */
++import type { LinkedRow } from "./html-extract.ts";
++import { normalizeWhitespace } from "./normalize.ts";
++import type { Line } from "./passages.ts";
++import { coreWords, sameCoreTitle } from "./similar.ts";
++import { canonicalUrl, hostOf, samePage, withoutForm } from "./url.ts";
++
++/**
++ * Nummer der Zeile → Adresse ihres Links. Die Zeilen der Seite und die des Texts kommen aus demselben Durchgang und
++ * stimmen eins zu eins überein; tun sie es nicht, gibt es keinen Link statt eines falschen.
++ */
++export function linkLines(lines: readonly Line[], rows: readonly LinkedRow[]): Map<number, string> {
++  const start = lines.findIndex((l) => l.text === "## TEXT") + 1;
++  const texts = rows.map((row) => normalizeWhitespace(row.text));
++  if (start === 0 || lines.length - start !== rows.length || texts.some((t, i) => t !== lines[start + i]?.text))
++    return new Map();
++  return new Map(rows.flatMap(({ link }, i) => (link ? [[start + i + 1, link] as const] : [])));
++}
++
++const MORE =
++  /^[›»>→+\s]*(?:mehr|weiter(?:lesen|e infos?|e informationen)?|details?|infos?|zum (?:kurs|angebot)|zur veranstaltung|kursdetails|ansehen|alle informationen|beschreibung)\b/iu;
++const BOOK = /anmeld|buch(?:en|ung)|reserv|platz sichern/iu;
++/** Kontakt, Warteliste, Anfahrt und reine Formulare: gehört zum Anbieter, nicht zum Angebot */
++const OTHER_PAGE =
++  /(?:^|[/_-])(?:kontakt|warteliste|anfahrt|impressum|datenschutz|agb|team|\w*anmeldung|formular|warenkorb)(?:[/_.-]|$)/iu;
++
++const rankOf = (label: string, title: string): number | undefined =>
++  sameCoreTitle(label, title) ? 0 : MORE.test(label) ? 1 : BOOK.test(label) ? 2 : undefined;
++
++/** Wie viele Wörter des Titels nennt die Adresse? Entscheidet zwischen gleich guten Links */
++function wordsIn(url: string, title: string): number {
++  const path = new URL(url).pathname.toLowerCase();
++  return coreWords(title).filter((w) => path.includes(encodeURIComponent(w).toLowerCase()) || path.includes(w)).length;
++}
++
++export interface Placed {
++  title: string;
++  /** seine Zeilen von heute */
++  lines: readonly number[];
++}
++
++/** Je Angebot die Adresse seiner eigenen Seite; `undefined`, wenn es keine hat oder mehrere gleich gute */
++export function ownPages(
++  offers: readonly Placed[],
++  links: ReadonlyMap<number, string>,
++  texts: readonly string[],
++  list: string,
++): Array<string | undefined> {
++  const users = new Map<string, Set<number>>();
++  offers.forEach((o, i) => {
++    for (const n of o.lines) {
++      const link = links.get(n);
++      if (link) users.set(link, (users.get(link) ?? new Set()).add(i));
++    }
++  });
++  return offers.map(({ title, lines }) => {
++    const found = new Map<string, { rank: number; words: number }>();
++    for (const n of lines) {
++      const link = links.get(n);
++      if (!link || users.get(link)?.size !== 1) continue;
++      const url = canonicalUrl(withoutForm(link));
++      const rank = rankOf(texts[n - 1] ?? "", title);
++      if (url === undefined || rank === undefined || hostOf(url) !== hostOf(list) || samePage(url, list)) continue;
++      if (OTHER_PAGE.test(new URL(url).pathname) || (found.get(url)?.rank ?? 9) <= rank) continue;
++      found.set(url, { rank, words: wordsIn(url, title) });
++    }
++    const [best, second] = [...found].sort(([, a], [, b]) => a.rank - b.rank || b.words - a.words);
++    const isTie = second && best && second[1].rank === best[1].rank && second[1].words === best[1].words;
++    return isTie ? undefined : best?.[0];
++  });
++}
+diff --git a/scripts/pipeline/lib/pflege-stichprobe.test.ts b/scripts/pipeline/lib/pflege-stichprobe.test.ts
+index 16e6716e..ba26316e 100644
+--- a/scripts/pipeline/lib/pflege-stichprobe.test.ts
++++ b/scripts/pipeline/lib/pflege-stichprobe.test.ts
+@@ -262,7 +262,7 @@ describe("samplePool: erreichbare, nicht abgedeckte Seiten (Nachtrag 3, Schritt
+           feeds: [],
+           text: "",
+           links: [{ label: "Kurse", url: `${KIKUDOO}?utm_source=x` }],
+-          jsRendered: false,
++          rows: [], jsRendered: false,
+         },
+         html: '<iframe src="https://booking.example/widget"></iframe>',
+         cost: 1,
+@@ -504,7 +504,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
+       finalUrl: "u",
+       contentType: "text/html",
+       browser: false,
+-      page: { jsonLd: [], feeds: [], text, links: [], jsRendered: false },
++      page: { jsonLd: [], feeds: [], text, links: [], rows: [], jsRendered: false },
+       html: "",
+       cost: 1,
+     });
+@@ -539,7 +539,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
+       finalUrl: "u",
+       contentType: "text/html",
+       browser: false,
+-      page: { jsonLd: [], feeds: [], text: "Krabbelgruppe für Babys", links: [], jsRendered: false },
++      page: { jsonLd: [], feeds: [], text: "Krabbelgruppe für Babys", links: [], rows: [], jsRendered: false },
+       html: "",
+       cost: 1,
+     };
+@@ -562,7 +562,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
+   });
+ 
+   it("recognizable und Ursache folgen der Weiterleitung auf eine Blätterseite (Arch-Review N5-1, Minor 3)", () => {
+-    const page = { jsonLd: [], feeds: [], text: "Krabbelgruppe für Babys", links: [], jsRendered: false };
++    const page = { jsonLd: [], feeds: [], text: "Krabbelgruppe für Babys", links: [], rows: [], jsRendered: false };
+     const weiter = (finalUrl: string) => ({
+       ok: true as const,
+       url: "https://s.example/kurse",
+diff --git a/scripts/pipeline/lib/site-crawl.test.ts b/scripts/pipeline/lib/site-crawl.test.ts
+index 169c3bac..1a5ed8b5 100644
+--- a/scripts/pipeline/lib/site-crawl.test.ts
++++ b/scripts/pipeline/lib/site-crawl.test.ts
+@@ -136,7 +136,7 @@ describe("Ausschlüsse", () => {
+ });
+ 
+ describe("pageSignals und futureDates", () => {
+-  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
++  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], rows: [], jsRendered: false });
+ 
+   it("drei künftige Daten mit Kleinkindbezug → Kandidat; vergangene zählen nicht", () => {
+     expect(pageSignals(page("Babymassage am 04.11., 11.11.2026 und 18.11."), today)).toMatchObject({
+@@ -201,7 +201,7 @@ describe("kindOf und iCal-Feed als Kandidat (M5)", () => {
+   });
+   it("Feed mit künftigem DTSTART und Kleinkindbezug", () => {
+     const ics = "BEGIN:VEVENT\nDTSTART;TZID=Europe/Berlin:20261104T100000\nSUMMARY:Krabbelgruppe\nEND:VEVENT";
+-    expect(pageSignals({ jsonLd: [], feeds: [], text: ics, links: [], jsRendered: false }, today)).toEqual({
++    expect(pageSignals({ jsonLd: [], feeds: [], text: ics, links: [], rows: [], jsRendered: false }, today)).toEqual({
+       candidate: true,
+       future: 1,
+       reason: "iCal",
+@@ -600,7 +600,7 @@ describe("candidatesOf: PDF ohne passenden Inhaltstyp (Arch-Review S3, Minor 3)"
+               feeds: [],
+               text: "Babyschwimmen am 04.11., 11.11. und 18.11.",
+               links: [],
+-              jsRendered: false,
++              rows: [], jsRendered: false,
+             },
+             html: "",
+             cost: 1,
+@@ -612,7 +612,7 @@ describe("candidatesOf: PDF ohne passenden Inhaltstyp (Arch-Review S3, Minor 3)"
+ });
+ 
+ describe("Nachtrag 4: Rauschen und Zählung (A)", () => {
+-  const page = (text: string, feeds: string[] = []) => ({ jsonLd: [], feeds, text, links: [], jsRendered: false });
++  const page = (text: string, feeds: string[] = []) => ({ jsonLd: [], feeds, text, links: [], rows: [], jsRendered: false });
+ 
+   it("nur iCal-Feeds kommen in die Warteschlange, RSS, Kommentarfeeds und `/kindermusical/feed/` nicht (Nachtrag 4, A)", async () => {
+     const p = anbieter("s", "https://s.de/", []);
+@@ -823,7 +823,7 @@ describe("Nachtrag 4: Nähe, Termin im Linktext, Zielgruppe (B, C, G)", () => {
+ });
+ 
+ describe("Nachtrag 4: Wortumbrüche (D) und Uhrzeitspanne (H)", () => {
+-  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
++  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], rows: [], jsRendered: false });
+ 
+   it("Wix-Text mit Umbruch im Wort ist relevant (Nachtrag 4, D, wie Happy Bellies)", () => {
+     expect(pageSignals(page("Rü\nckbildung am 04.11., 11.11. und 18.11."), today)).toMatchObject({ candidate: true });
+@@ -867,7 +867,7 @@ const POST_FORM = "https://post-sv.de/kursanmeldung/?Kurse_submit";
+ 
+ describe("Nachtrag 5: gleicher Text (K), regelmäßige Zeile (H2), Blätter- und Formularseiten", () => {
+   const T = "2026-12-12";
+-  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], jsRendered: false });
++  const page = (text: string) => ({ jsonLd: [], feeds: [], text, links: [], rows: [], jsRendered: false });
+   /** Ergebnis der Erkundung aus URL → Text, in dieser Reihenfolge (ohne Abruf) */
+   const crawlOf = (pages: ReadonlyArray<readonly [string, string]>, start?: string) => ({
+     pages: pages.map(([url, text]) => ({
+diff --git a/scripts/pipeline/lib/url.ts b/scripts/pipeline/lib/url.ts
+index 38d9c353..af9a3c38 100644
+--- a/scripts/pipeline/lib/url.ts
++++ b/scripts/pipeline/lib/url.ts
+@@ -67,3 +67,16 @@ export function canonicalUrl(url: string): string | undefined {
+   for (const k of [...u.searchParams.keys()]) if (VOLATILE_PARAM.test(k)) u.searchParams.delete(k);
+   return u.toString();
+ }
++
++/** Diese Parameter öffnen auf einer Seite ein Formular („…/kurs/pekip/?anmelden“); ohne sie steht dort das Angebot */
++const FORM_PARAM = /^(anmelden|login|redirect(_to)?|replytocom)$/i;
++
++/** Die Seite hinter einem Anmeldelink */
++export function withoutForm(url: string): string {
++  const u = parseUrl(url);
++  if (!u) return url;
++  const form = [...u.searchParams.keys()].filter((k) => FORM_PARAM.test(k));
++  if (form.length === 0) return url;
++  for (const k of form) u.searchParams.delete(k);
++  return u.toString();
++}

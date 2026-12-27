@@ -1,0 +1,45 @@
+diff --git a/scripts/pipeline/lib/complaints.ts b/scripts/pipeline/lib/complaints.ts
+index 013bc95e..7efa43f3 100644
+--- a/scripts/pipeline/lib/complaints.ts
++++ b/scripts/pipeline/lib/complaints.ts
+@@ -32,6 +32,14 @@ const HALF_YEAR = 182;
+ const quote = (text: string) => `„${text.length > 80 ? `${text.slice(0, 79)}…` : text}“`;
+ /** Nennt die Zeile kleine Kinder? „2027-10-31“ läse der Filter als „0–3“, und Rückbildung gibt es auch ohne Baby */
+ const namesChildren = (text: string) => isRelevant(text.replace(/\d+-\d+-\d+|rückbildung/giu, " "));
++/** Eine Altersspanne unter drei Jahren oder eine Gruppe mit Kind: Dann ist es kein Angebot für Eltern allein */
++const WITH_CHILD =
++  /(?:eltern|vater|mutter|papa|mama|mütter|väter)[- ]kind|krabbel(?!stub)|spiel(?:gruppe|treff|kreis|stunde)|pekip|babymassage|baby(?:schwimm|yoga|treff|caf)|mini[- ]?club|(?<!\d)[0-2](?:[.,]5)?\s*(?:-|–|bis)\s*\d+\s*(?:jahr|j\.)|musikgarten/iu;
++/** Kurse, die viele ohne ihr Kind besuchen: Bei ihnen reicht der Titel der Seite nicht */
++const SOLO =
++  /rückbildung|beckenb|pilates|yoga|fitness|gymnastik|erste[- ]hilfe|notf[aä]ll|vortrag|info-?abend|seminar|schwanger|geburtsvor|werdende/iu;
++/** erste Zeile nach dem Kopf: der Titel der Seite */
++const titleOf = (page: readonly { text: string }[]) => page[page.findIndex((r) => r.text === "## TEXT") + 1]?.text ?? "";
+ const whereOf = (rows: readonly Row[]) =>
+   `${rows.length > 1 ? "Zeilen" : "Zeile"} ${formatRanges(toRanges(rows.map((r) => r.n)))} (${quote(rows[0]?.text ?? "")})`;
+ 
+@@ -146,6 +154,7 @@ export function complaintsOf(answered: Answered): string[] {
+     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
+   );
+ 
++  const forChildren = isRelevant(titleOf(page));
+   for (const offer of offers) {
+     const { label, lines, event, answer, pause } = offer;
+     if (!answer) continue;
+@@ -154,7 +163,7 @@ export function complaintsOf(answered: Answered): string[] {
+     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
+     const outdated = unstatedInTitle(event.title, text, today);
+     if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);
+-    if (answer === "neu" && !mentionsChild(text))
++    if (answer === "neu" && !mentionsChild(text) && !(forChildren && !SOLO.test(text)))
+       out.push(
+         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
+       );
+@@ -210,6 +219,8 @@ export function complaintsOf(answered: Answered): string[] {
+     }
+     if (reason === "kein-kinderangebot" && namesChildren(row.text))
+       out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);
++    if (reason === "ohne-kind" && WITH_CHILD.test(row.text))
++      out.push(`${whereOf([row])}: ${reason}, aber die Zeile klingt nach einem Angebot mit Kind`);
+   }
+   return out;
+ }

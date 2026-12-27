@@ -1,0 +1,14 @@
+// Endet eine Liste zu früh, wenn eine Seite nur Vergangenes nennt? ZP_ABLAGE=<ordner> node reihenfolge.mjs <repo>
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+const S = process.env.ZP_ABLAGE, R = `${process.argv[2]}/scripts/pipeline/lib`;
+const { printedDays } = await import(`${R}/evidence.ts`).catch(() => ({})); const { extractPage } = await import(`${R}/html-extract.ts`);
+const days = (t) => { const out = new Set(); for (const m of t.matchAll(/\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})\b/g)) { const y = m[3].length === 2 ? `20${m[3]}` : m[3]; const d = `${y}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; if (d > "2026-01-01" && d < "2028-12-31") out.add(d); } return [...out].sort(); };
+const lists = [];
+for (const f of readdirSync(`${S}/work/m73/bestand/fetch`)) { if (!f.endsWith(".txt")) continue; const t = readFileSync(`${S}/work/m73/bestand/fetch/${f}`, "utf8"); for (const unit of t.split(/^(?=## (?:Seite \d+: |Kandidaten))/m)) { const pages = unit.split(/^(?=## Seite \d+ der Liste)/m); if (pages.length > 1) lists.push({ name: `${f.replace(".txt", "")} ${unit.split("\n")[0].slice(-50)}`, pages }); } }
+const nbg = readdirSync(`${S}/work/m73/folge-nbg`).filter((f) => f.endsWith("-2.html")); for (const f of nbg) { const first = `${S}/roh2/${f.replace("-2.html", ".html")}`; if (!existsSync(first)) continue; const text = (p) => extractPage(readFileSync(p, "utf8"), "https://example.org/").text; lists.push({ name: `NBG ${f}`, pages: [text(first), text(`${S}/work/m73/folge-nbg/${f}`)] }); }
+for (const l of lists) { const d = l.pages.map(days); console.log(l.name); d.forEach((x, i) => console.log(`   S${i + 1}: ${x.length} Tage ${x[0] ?? "-"} … ${x.at(-1) ?? "-"}`)); }
+console.log("\nSimulation: an wie vielen Tagen im Halbjahr endet eine Liste zu früh, obwohl weiter hinten noch Künftiges steht?");
+let alt = 0, neu = 0, n = 0; const zeig = new Map();
+for (const l of lists.filter((x) => !x.name.startsWith("NBG"))) { const d = l.pages.map(days); for (let t = Date.UTC(2026, 11, 27); t < Date.UTC(2027, 5, 30); t += 864e5 * 7) { const today = new Date(t).toISOString().slice(0, 10); n++; const fut = (i) => (d[i].at(-1) ?? "") >= today; const later = (i) => d.slice(i).some((x) => (x.at(-1) ?? "") >= today);
+  for (let i = 1; i < d.length; i++) if (!fut(i) && later(i + 1)) { alt++; zeig.set(l.name, (zeig.get(l.name) ?? 0) + 1); break; } for (let i = 1; i < d.length; i++) if (!fut(i) && d[i].length > 0 && d[i].at(-1) < (d[i - 1].at(-1) ?? "") && later(i + 1)) { neu++; break; } } }
+console.log(n, "Listen-Wochen; alte Regel zu früh:", alt, "neue Regel zu früh:", neu); console.log([...zeig]);

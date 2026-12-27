@@ -1,0 +1,16 @@
+// Eigene Seite je Angebot mit der neuen Regel. node eigene.mjs <kopie> <rohseiten|cache> <raw> <fetch> [klasse 0,1,2,-]
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+const [, , wt, roh, rawDir, fetchDir, show = "0,1,2"] = process.argv; const P = `${wt}/scripts/pipeline`;
+const { extractPage } = await import(`${P}/lib/html-extract.ts`); const { linesOf } = await import(`${P}/lib/passages.ts`); const { parseRanges, numbersIn } = await import(`${P}/lib/lines.ts`); const { candidatesOf, linkLines } = await import(`${P}/lib/own-page.ts`);
+const pageOf = new Map();
+if (existsSync(`${roh}/index.json`)) for (const p of JSON.parse(readFileSync(`${roh}/index.json`, "utf8")).pages) { if (p.art === "html" || p.art === "browser") pageOf.set(p.url, { body: () => readFileSync(`${roh}/${p.file}`, "utf8"), finalUrl: p.finalUrl }); }
+else for (const f of readdirSync(roh)) { const p = JSON.parse(readFileSync(`${roh}/${f}`, "utf8")); pageOf.set(p.url ?? p.finalUrl, { body: () => p.body, finalUrl: p.finalUrl }); pageOf.set(p.finalUrl, { body: () => p.body, finalUrl: p.finalUrl }); }
+const n = {}; let without = 0; const by = {}; let missing = 0;
+for (const f of readdirSync(rawDir)) { const id = f.replace(".json", ""); const file = `${fetchDir}/${id}.txt`; if (!existsSync(file)) continue;
+  const sections = readFileSync(file, "utf8").split(/(?=^## (?:Seite \d+: |Kandidaten \())/m); const raw = JSON.parse(readFileSync(`${rawDir}/${f}`, "utf8"));
+  for (const [unit, u] of Object.entries(raw.units ?? {})) { if (unit === "kandidaten" || !u.read || !u.events.length) continue; const url = unit.replace("seite:", "").replace(/#[0-9a-f]{8}$/, "");
+    const section = sections.find((x) => x.split("\n")[0].includes(`: ${url} (`)); const p = pageOf.get(url); if (!section) continue; if (!p) { missing++; if (process.env.FEHLT) console.log("ohne HTML", id, url, u.events.length); continue; }
+    const lines = linesOf(section.replace(/\n+$/, "")); const links = linkLines(lines, extractPage(p.body(), p.finalUrl).rows);
+    const offers = u.events.map((e, i) => ({ title: e.title, lines: numbersIn(parseRanges(u.read.at[i] ?? "") ?? []) })); const c = candidatesOf(offers, links, lines.map((l) => l.text), p.finalUrl);
+    offers.forEach((o, i) => { const [best, second] = c[i]; const kind = best ? `${best.rank}` : "-"; n[kind] = (n[kind] ?? 0) + 1; (by[id] ??= {})[kind] = (by[id][kind] ?? 0) + 1; const tie = best && second && second.rank === best.rank && second.url !== best.url; if (tie) n.gleichstand = (n.gleichstand ?? 0) + 1; if (show.split(",").includes(kind) || (tie && show.includes("t"))) console.log([kind + (tie ? "!" : ""), id, o.title.slice(0, 60), best?.label.slice(0, 40), best?.url.slice(0, 140), tie ? `ODER ${second.url.slice(0, 120)}` : ""].join(" | ")); }); } }
+console.log(n, "Einheiten ohne HTML", missing); if (process.env.JE) console.log(JSON.stringify(by, null, 0));

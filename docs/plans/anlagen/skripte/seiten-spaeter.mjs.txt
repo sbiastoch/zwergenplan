@@ -1,0 +1,12 @@
+// Kursseiten erneut holen und mit der Ablage vergleichen: node seiten-spaeter.mjs <kopie> <eigene.json> <ablage> <ziel.jsonl> [je anbieter]
+import { appendFileSync, readFileSync } from "node:fs"; import { createHash } from "node:crypto";
+const [, , wt, eigene, dir, out, per = "8"] = process.argv; const P = `${wt}/scripts/pipeline`; const J = (f) => JSON.parse(readFileSync(f, "utf8")); const sha = (a, s) => createHash(a).update(s).digest("hex");
+const { fetchPage } = await import(`${P}/io/http.ts`); const { programmeText } = await import(`${P}/lib/fetch.ts`);
+const by = new Map(); for (const r of J(eigene)) by.set(r.id, (by.get(r.id) ?? new Set()).add(r.url));
+const jobs = [...by].map(([id, urls]) => [id, [...urls].sort((a, b) => sha("sha1", a).localeCompare(sha("sha1", b))).slice(0, Number(per))]);
+await Promise.all(jobs.map(async ([id, urls]) => { for (const url of urls) { let old; try { old = J(`${dir}/${sha("sha256", url).slice(0, 24)}.json`); } catch { continue; } if (!old.ok) continue;
+  try { const p = await fetchPage(url, { timeoutMs: 20_000, retries: 0 }); const lines = (b, f) => programmeText("html", b, f).split("\n").map((l) => l.trim()).filter(Boolean); const a = lines(old.body, old.finalUrl), b = p.status < 400 ? lines(p.body, p.finalUrl) : [`HTTP ${p.status}`]; const A = new Set(a), B = new Set(b);
+    appendFileSync(out, `${JSON.stringify({ id, url, status: p.status, weg: a.filter((l) => !B.has(l)), neu: b.filter((l) => !A.has(l)) })}\n`); } catch (e) { appendFileSync(out, `${JSON.stringify({ id, url, fehler: String(e).slice(0, 200) })}\n`); }
+  await new Promise((r) => setTimeout(r, 1500)); } }));
+const rows = readFileSync(out, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const changed = rows.filter((r) => r.neu?.length || r.weg?.length);
+console.log(rows.length, "Seiten,", changed.length, "anders,", rows.filter((r) => r.fehler).length, "Fehler"); for (const r of changed) console.log(r.id.slice(0, 18), "| weg:", (r.weg ?? []).slice(0, 4).join(" ⏎ ").slice(0, 160), "| neu:", (r.neu ?? []).slice(0, 4).join(" ⏎ ").slice(0, 160));

@@ -1,0 +1,9 @@
+// Nennt die geöffnete Seite das Angebot? node nennt-angebot.mjs <kopie> <eigene.json> <ablage>
+import { readFileSync } from "node:fs"; import { createHash } from "node:crypto";
+const [, , wt, eigene, dir] = process.argv; const P = `${wt}/scripts/pipeline`;
+const { extractPage } = await import(`${P}/lib/html-extract.ts`); const { programmeText } = await import(`${P}/lib/fetch.ts`); const { statedDays, namesDate } = await import(`${P}/lib/text-dates.ts`); const { similarTitle } = await import(`${P}/lib/similar.ts`);
+const n = {}; const bad = []; const add = (k) => { n[k] = (n[k] ?? 0) + 1; }; const words = (t) => t.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").filter((w) => w.length > 3);
+for (const r of JSON.parse(readFileSync(eigene, "utf8"))) { let p; try { p = JSON.parse(readFileSync(`${dir}/${createHash("sha256").update(r.url).digest("hex").slice(0, 24)}.json`, "utf8")); } catch { add("nicht geholt"); continue; } if (!p.ok) { add(`gestört ${p.status ?? p.reason ?? ""}`.slice(0, 60)); continue; }
+  const text = programmeText("html", p.body, p.finalUrl); const lines = text.split("\n"); const days = r.schedule.kind === "dates" ? r.schedule.dates.map((d) => d.start.slice(0, 10)) : [r.schedule.from].filter(Boolean); const stated = statedDays(text); const day = days.some((d) => namesDate(stated, d)); const title = lines.some((l) => l.length < 200 && similarTitle(l, r.title)); const set = new Set(words(text)); const w = words(r.title); const share = w.filter((x) => set.has(x)).length / Math.max(1, w.length);
+  add(day && title ? "Tag und Titel" : day ? `nur Tag${share >= 0.5 ? " (halbe Wörter)" : ""}` : title ? "nur Titel" : share >= 0.5 ? "nur halbe Wörter" : "nichts"); if (!day && !title) bad.push(`${r.id} | ${r.title.slice(0, 60)} | ${share.toFixed(2)} | ${JSON.stringify(r.schedule).slice(0, 80)} | ${r.url.slice(-70)}`); }
+console.log(n); console.log(bad.slice(0, 25).join("\n"));

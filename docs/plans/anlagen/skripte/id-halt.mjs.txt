@@ -1,0 +1,19 @@
+// Überstehen die IDs das Lesen der Kursseiten? ZP_LAND=DE-NW node id-halt.mjs <kopie> <raw-liste> <eigene.json> <raw-mit-seiten> <katalog>
+import { readFileSync, readdirSync } from "node:fs";
+const [, , wt, rawList, eigene, rawNext, cat] = process.argv; const P = `${wt}/scripts/pipeline`; const J = (f) => JSON.parse(readFileSync(f, "utf8"));
+const { buildFromState, nightlyWindow } = await import(`${P}/lib/build-offers.ts`); const { readCatalog } = await import(`${P}/io/files.ts`); const { loadFreeDays } = await import(`${P}/io/holidays.ts`);
+const today = "2026-12-27"; const span = nightlyWindow(today).freeDaysSpan; const freeDays = await loadFreeDays(span.from, span.to); const catalog = readCatalog(cat);
+const read = (d) => Object.fromEntries(readdirSync(d).map((f) => [f.slice(0, -5), J(`${d}/${f}`)]));
+const key = (id, e) => `${id}|${e.title}|${JSON.stringify(e.schedule)}`; const own = new Map(); for (const r of J(eigene)) own.set(key(r.id, r), (own.get(key(r.id, r)) ?? new Set()).add(r.url));
+const linked = (raws) => Object.fromEntries(Object.entries(raws).map(([id, raw]) => [id, { ...raw, units: Object.fromEntries(Object.entries(raw.units ?? {}).map(([u, s]) => [u, { ...s, events: s.events.map((e) => { const urls = own.get(key(id, e)); return urls?.size === 1 ? { ...e, url: [...urls][0] } : e; }) }])) }]));
+const build = (raws, previous, generatedAt) => { const r = buildFromState({ raws, catalog, previous, resting: undefined, today, freeDays, generatedAt, sources: {}, rejected: [] }); if (!r.file) throw new Error(r.report.errors.slice(0, 5).join("\n")); return r.file; };
+const isOwn = (o) => o.url !== o.sourceUrl; const list = read(rawList), next = read(rawNext); const due = new Set(catalog.filter((p) => p.region === "duesseldorf").map((p) => p.id));
+const only = (f) => f.offers.filter((o) => due.has(o.providerId));
+for (const [name, raws] of [["ohne Links davor", list], ["mit Links davor", linked(list)]]) {
+  const before = build(raws, undefined, "2026-12-27T22:59:00+01:00"); const after = build(next, before, "2026-12-27T23:30:00+01:00"); const have = new Map(only(after).map((o) => [o.id, o]));
+  const wanted = build(linked(list), undefined, "2026-12-27T22:59:00+01:00"); const urlOf = new Map(only(wanted).map((o) => [o.id, isOwn(o) ? o.url : undefined]));
+  const lost = only(before).filter((o) => !have.has(o.id)); const pages = new Map(only(after).filter(isOwn).map((o) => [o.url, o])); const moved = lost.filter((o) => pages.has(urlOf.get(o.id)));
+  const swapped = only(before).filter((o) => { const u = urlOf.get(o.id); const n = have.get(o.id); return u && n && isOwn(n) && n.url !== u; });
+  console.log(`${name}: ${only(before).length} → ${only(after).length} Angebote, ${lost.length} IDs verloren, davon steht der Kurs unter neuer ID da: ${moved.length}; ID auf anderem Kurs: ${swapped.length}`);
+  if (process.env.ZEIG) { for (const o of moved.slice(0, 30)) { const n = pages.get(urlOf.get(o.id)); console.log("  neu", o.providerId.slice(0, 14), "|", o.title.slice(0, 60), "|", o.format, o.sessions.length, o.sessions[0]?.start.slice(0, 16), "→", n.title.slice(0, 60), "|", n.format, n.sessions.length, n.sessions[0]?.start.slice(0, 16)); } for (const o of swapped.slice(0, 20)) console.log("  getauscht", o.title.slice(0, 60), urlOf.get(o.id)?.slice(-40), "→", have.get(o.id).title.slice(0, 60), have.get(o.id).url.slice(-40)); }
+}

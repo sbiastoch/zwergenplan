@@ -1,0 +1,26 @@
+// Endet eine Liste zu früh? Alte und neue Regeln an echten Listen, Woche für Woche, dazu gemischt und rückwärts (Plan 0073, E3).
+// node listenende-regeln.mjs <repo> <ablage>
+import { readFileSync } from "node:fs";
+const [, , repo, S] = process.argv; const { namesClock, namesDay } = await import(`${repo}/scripts/pipeline/lib/text-dates.ts`);
+const { lists, own, days, lines } = await import("./eigener-teil.mjs");
+const baer = [lists.find((l) => l.name.includes("schwimmschule-baer")).pages[0], lists.find((l) => l.name.includes("schwimmschule-baer")).pages[1], ...[50, 75, 100, 125, 150].map((n) => lines(readFileSync(`${S}/work/m74/listenende/baer/start-${n}.txt`, "utf8")))];
+console.log("Schwimmschule Bär, Seite: neue Zeilen mit Tag oder Uhrzeit (alte Regel) | eigener Teil mit Tag oder Uhrzeit (neue)");
+const seen = new Set(baer[0]); for (let i = 1; i < baer.length; i++) { const fresh = baer[i].filter((x) => !seen.has(x)); console.log(`   Seite ${i + 1}: ${fresh.filter((x) => namesDay(x) || namesClock(x)).length} | ${own(baer[i - 1], baer[i]).filter((x) => namesDay(x) || namesClock(x)).length}`); baer[i].forEach((x) => seen.add(x)); }
+const max = (d) => d.toSorted().at(-1); const min = (d) => d.toSorted()[0];
+// Regeln: (eigener Teil k, eigener Teil k-1, heute) → endet die Liste vor Seite k?
+const alt = (k, p, t) => { const a = days(k), b = days(p); return a.length > 0 && max(a) < t && max(a) < (max(b) ?? ""); };
+const pruefer = (k, p, t) => { const a = days(k), b = days(p); const back = b.length > 1 && b.at(-1) < b[0]; return a.length > 0 && max(a) < t && (back || !(b.length && max(b) >= t)); };
+const beides = (k, p, t) => alt(k, p, t) && pruefer(k, p, t);
+const neu = (k, p, t) => { const a = days(k), b = days(p); return a.length > 0 && b.length > 0 && max(a) < t && max(a) < min(b); };
+const neu2 = (k, p, t) => { const a = days(k), b = days(p); return a.length > 0 && b.length > 0 && max(a) < t && max(a) <= min(b) && max(a) < max(b); };
+const leer = (k, _p, t) => !k.some((x) => namesClock(x)) && !days(k).some((d) => d >= t);
+const rules = { alt, pruefer, beides, neu, neu2, leer };
+function run(name, sets) { const hit = Object.fromEntries(Object.keys(rules).map((r) => [r, 0])); let n = 0; for (const parts of sets) for (let w = Date.UTC(2026, 11, 27); w < Date.UTC(2027, 5, 30); w += 7 * 864e5) { const t = new Date(w).toISOString().slice(0, 10); n++; const fut = parts.map((p) => days(p).some((d) => d >= t)); for (const [r, f] of Object.entries(rules)) for (let i = 1; i < parts.length; i++) if (f(parts[i], parts[i - 1], t)) { if (fut.slice(i).some(Boolean)) hit[r]++; break; } } console.log(`${name}: ${n} Listen-Wochen, zu früh:`, JSON.stringify(hit)); }
+const due = lists.filter((l) => !l.name.startsWith("NBG")); const parts = (l) => l.pages.map((p, i) => (i ? own(l.pages[i - 1], p) : own(l.pages[1], p)));
+run("wie sie sind", due.map(parts));
+let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647; const shuffle = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+const mixed = []; for (let k = 0; k < 40; k++) for (const l of due) { const p = parts(l); const size = days(p[0]).length; const all = shuffle(p.flatMap(days)); const out = []; for (let i = 0; i < all.length; i += size) out.push(all.slice(i, i + size).map((d) => { const [y, m, dd] = d.split("-"); return `Mo ${dd}.${m}.${y} 10:00 Uhr`; })); mixed.push(out); } run("gemischt (nach Titel sortiert), 40 Durchgänge", mixed);
+const back = due.map((l) => { const p = parts(l); const size = days(p[0]).length; const all = p.flatMap(days).toSorted().toReversed(); const out = []; for (let i = 0; i < all.length; i += size) out.push(all.slice(i, i + size).map((d) => { const [y, m, dd] = d.split("-"); return `${dd}.${m}.${y} 10:00 Uhr`; })); return out; }); run("absteigend (Beiträge)", back);
+{ const ends = Object.fromEntries(Object.keys(rules).map((r) => [r, [0, 0]])); for (const p of back) { const t = "2027-03-01"; for (const [r, f] of Object.entries(rules)) { const first = p.findIndex((x, i) => i > 0 && !days(x).some((d) => d >= t)); if (first < 0) continue; const cut = p.findIndex((x, i) => i > 0 && f(x, p[i - 1], t)); ends[r][0]++; if (cut >= 0 && cut <= first + 1) ends[r][1]++; } } console.log("absteigende Liste, höchstens eine alte Seite zu viel gelesen (von):", JSON.stringify(ends)); }
+const post = lists.find((l) => l.name.includes("post-sv")); const pp = parts(post); console.log("Post SV Seite 2: alt", alt(pp[1], pp[0], "2026-12-27"), "neu", neu(pp[1], pp[0], "2026-12-27"), "leer", leer(pp[1], pp[0], "2026-12-27"), "| eigener Teil:", pp[1].slice(0, 6).map((x) => x.slice(0, 80)));
+for (const l of lists.filter((x) => x.name.startsWith("NBG") && !x.name.includes("post-sv"))) { const p = parts(l); console.log(l.name, "Seite 2: neu", neu(p[1], p[0], "2026-12-27"), "leer", leer(p[1], p[0], "2026-12-27")); }

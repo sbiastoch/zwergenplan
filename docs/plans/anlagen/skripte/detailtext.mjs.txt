@@ -1,0 +1,3 @@
+// Text einer gespeicherten Seite: node detailtext.mjs <repo> <datei.html> <url> [muster]
+import { readFileSync } from "node:fs";
+const [, , wt, file, url, pat] = process.argv; const m = await import(`${wt}/scripts/pipeline/lib/html-extract.ts`); const p = m.extractPage(readFileSync(file, "utf8"), url); const L = (p.text ?? p).split("\n"); const re = pat ? new RegExp(pat, "i") : /./; L.forEach((l, i) => re.test(l) && console.log(i + 1, l.slice(0, 200)));

@@ -1,0 +1,5 @@
+// Ferien und Feiertage als eine Zeile: [ZP_LAND=DE-NW] node ferien-text.mjs <kopie> <von> <bis>
+const [, , wt, von, bis] = process.argv; const { loadFreeDays } = await import(`${wt}/scripts/pipeline/io/holidays.ts`);
+const days = await loadFreeDays(von, bis); const list = [...(days instanceof Map ? days : Object.entries(days))].map(([d, n]) => [d, typeof n === "string" ? n : (n?.name ?? JSON.stringify(n))]).sort((a, b) => a[0].localeCompare(b[0]));
+const de = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`; const out = []; for (const [d, n] of list) { const l = out.at(-1); if (l && l.n === n && (Date.parse(d) - Date.parse(l.b)) / 864e5 === 1) l.b = d; else out.push({ n, a: d, b: d }); }
+console.log(out.map((x) => `${x.n} ${de(x.a)}${x.a === x.b ? "" : `–${de(x.b)}`}`).join(", "));

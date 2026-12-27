@@ -1,0 +1,11 @@
+"""Archiv prüfen und in einen leeren Ordner entpacken: python3 -I entpacken.py <zip> <ziel>"""
+import sys, zipfile
+from pathlib import Path
+src, dst = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
+if any(dst.iterdir()): sys.exit(f"{dst} ist nicht leer")
+with zipfile.ZipFile(src) as z:
+    for i in z.infolist():
+        t = (dst / i.filename).resolve()
+        if not t.is_relative_to(dst) or i.file_size > 200_000_000: sys.exit(f"verdächtig: {i.filename}")
+    z.extractall(dst)
+print(len(list(dst.rglob("*"))), "Einträge in", dst.name)

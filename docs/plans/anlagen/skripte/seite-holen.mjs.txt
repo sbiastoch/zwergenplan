@@ -1,0 +1,8 @@
+// Eine Seite wie der Nachtlauf holen und ausgeben. node seite-holen.mjs <kopie> <url> [browser]
+const [, , wt, url, how] = process.argv;
+const { fetchOutcome } = await import(`${wt}/scripts/pipeline/io/fetch-inputs.ts`);
+const { browserSession } = await import(`${wt}/scripts/pipeline/io/browser.ts`);
+const b = browserSession();
+const p = await fetchOutcome({ url, kind: "html", ...(how === "browser" ? { render: "browser" } : {}) }, b);
+await b.close?.();
+console.log(p.ok ? p.text : JSON.stringify(p));

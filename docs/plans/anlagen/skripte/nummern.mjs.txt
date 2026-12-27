@@ -1,0 +1,31 @@
+// Jede Kursnummer der Listen gegen den gebauten Bestand: ZP_KOPIE=<kopie> node nummern.mjs <offers.json> <lauf-ordner> <tag des laufs, JJJJ-MM-TT> <nummern-regex> <anbieter…>
+import { readFileSync } from "node:fs";
+const P = `${process.env.ZP_KOPIE}/scripts/pipeline`;
+const { linesOf } = await import(`${P}/lib/passages.ts`); const { parseRanges, numbersIn } = await import(`${P}/lib/lines.ts`);
+const [, , file, dir, TODAY, rx, ...ids] = process.argv; if (!/^\d{4}-\d\d-\d\d$/.test(TODAY)) throw new Error("Tag des Laufs fehlt"); const NR = new RegExp(rx);
+const { offers } = JSON.parse(readFileSync(file, "utf8"));
+for (const id of ids) {
+  const text = readFileSync(`${dir}/fetch/${id}.txt`, "utf8"); const raw = JSON.parse(readFileSync(`${dir}/raw/${id}.json`, "utf8"));
+  const pages = text.split(/(?=^## (?:Seite \d+: |Kandidaten \())/m); const byNr = new Map();
+  for (const [unit, u] of Object.entries(raw.units)) {
+    const url = unit.replace("seite:", ""); const page = pages.find((p) => p.split("\n")[0].includes(`: ${url} (`)); if (!page || !u.read) continue;
+    const lines = linesOf(page.replace(/\n+$/, "")).map((l) => l.text); const owner = new Map();
+    u.events.forEach((e, i) => { for (const n of numbersIn(parseRanges(u.read.at[i] ?? "") ?? [])) owner.set(n, [...(owner.get(n) ?? []), e]); });
+    for (let i = 0; i + 2 < lines.length; i++) {
+      const wd = /^(?:ab\s*)?(Mo|Di|Mi|Do|Fr|Sa|So)\.?$/.exec(lines[i].trim()); const m = /^(\d\d)\.(\d\d)\.(\d{4}),?(?:\s*(\d{1,2})\.(\d\d) Uhr)?$/.exec(lines[i + 1]?.trim() ?? ""); if (!wd || !m) continue;
+      const t = m[4] ? m : /^()()()(\d{1,2})\.(\d\d) Uhr/.exec(lines[i + 2]?.trim() ?? ""); if (!t) continue;
+      const start = `${m[3]}-${m[2]}-${m[1]}T${t[4].padStart(2, "0")}:${t[5]}`; if (start < TODAY) continue;
+      const nr = lines.slice(i, i + 9).map((l) => NR.exec(l.trim())?.[0]).find(Boolean); if (!nr) continue;
+      const own = owner.get(i + 2) ?? []; const x = byNr.get(nr) ?? { start, title: lines.slice(Math.max(0, i - 2), i).filter((l) => !/^\[Status|^ab$|^Wann:$/.test(l.trim())).join(" "), seiten: 0, events: 0, vids: new Set() };
+      x.seiten++; x.events += own.length; own.forEach((e) => x.vids.add(e.venueId)); byNr.set(nr, x);
+    }
+  }
+  const mine = offers.filter((o) => o.providerId === id); const inOffer = new Map(); let lost = 0, ohne = 0;
+  for (const [nr, x] of byNr) { if (x.events === 0) { ohne++; continue; }
+    const hit = mine.filter((o) => x.vids.has(o.venueId) && o.sessions.some((s) => s.start.startsWith(x.start)));
+    if (hit.length === 0) { lost++; console.log(`   VERLOREN ${nr} ${x.start} ${x.title.slice(0, 100)} @${[...x.vids]}`); }
+    for (const o of hit) inOffer.set(o.id, [...(inOffer.get(o.id) ?? []), nr]); }
+  const shared = [...inOffer].filter(([, n]) => n.length > 1);
+  console.log(`${id}: ${byNr.size} Kursnummern mit künftigem Beginn, ${ohne} mit Grund weggelassen, ${lost} verloren; ${mine.length} Angebote, ${mine.filter((o) => !inOffer.has(o.id)).length} ohne Nummer; mehrfach gelistet ${[...byNr.values()].filter((x) => x.seiten > 1).length}`);
+  for (const [oid, n] of shared) { const o = mine.find((y) => y.id === oid); console.log(`   ${n.length} Nummern an einem Angebot: ${o.title.slice(0, 70)} (${n.map((k) => `${k} ${byNr.get(k).start} ${byNr.get(k).title.slice(0, 50)}`).join(" | ")})`); }
+}

@@ -1,0 +1,29 @@
+diff --git a/scripts/pipeline/lib/build-offers.ts b/scripts/pipeline/lib/build-offers.ts
+index 8149f868..2e41c58c 100644
+--- a/scripts/pipeline/lib/build-offers.ts
++++ b/scripts/pipeline/lib/build-offers.ts
+@@ -644,7 +644,8 @@ export function isNewRun(
+   if (previous.endKnown === false && next.sessions.some((s) => Date.parse(s.start) === Date.parse(last.start)))
+     return false;
+   // Ergab sich das Ende erst aus der Anzahl, rückt nach, was in den Ferien ausfällt; mehr werden es nicht (Plan 0072, E3)
+-  if (previous.endMayShift && next.sessions.length <= previous.sessions.length) return false;
++  const begin = (o: { sessions: Offer["sessions"] }) => Date.parse(o.sessions[0]?.start ?? "");
++  if (begin(previous) === begin(next) && next.sessions.length <= previous.sessions.length) return false;
+   const day = berlinDay(firstNew.start);
+   return day <= previousHorizonTo && day >= addDays(berlinDay(last.start), NEW_RUN_GAP_DAYS);
+ }
+diff --git a/scripts/pipeline/lib/stable-ids.ts b/scripts/pipeline/lib/stable-ids.ts
+index 7aaa8333..4b5a9263 100644
+--- a/scripts/pipeline/lib/stable-ids.ts
++++ b/scripts/pipeline/lib/stable-ids.ts
+@@ -211,8 +211,8 @@ export function withPastSessions(old: Comparable, next: Draft, from: string): Se
+   if (old.format !== "kurs" || next.format !== "kurs") return next.sessions;
+   if (old.endKnown === false && (next.endKnown || onlyBegin(next))) return next.sessions;
+   const begins = Date.parse(next.sessions[0]?.start ?? "");
+-  const isOpen = (s: Session) => s.maybeOff !== undefined && begins < Date.parse(s.start);
+-  const past = old.sessions.filter((s) => berlinDay(s.start) < from && !isOpen(s));
++  const isBefore = (s: Session) => !(begins < Date.parse(s.start));
++  const past = old.sessions.filter((s) => berlinDay(s.start) < from && isBefore(s));
+   const merged = unionSessions(past, next.sessions);
+   return merged.length > next.sessions.length ? merged : next.sessions;
+ }

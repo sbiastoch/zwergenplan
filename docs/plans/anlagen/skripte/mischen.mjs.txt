@@ -1,0 +1,2 @@
+// node mischen.mjs <erste.jsonl> <zweite.jsonl> <ziel.jsonl>: die zweite Prüfung ersetzt die erste
+import { readFileSync, writeFileSync } from "node:fs"; const L = (f) => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const [, , a, b, c] = process.argv; const two = new Map(L(b).map((x) => [x.id, x])); writeFileSync(c, `${L(a).map((x) => JSON.stringify(two.get(x.id) ?? x)).join("\n")}\n`);

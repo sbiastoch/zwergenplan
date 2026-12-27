@@ -1,0 +1,7 @@
+// Ein Ort über den Geocoder der Pipeline, mit neutralem User-Agent. node ort-suchen.mjs <kopie> <region> "<adresse>" ["<name>"]
+import { mkdtempSync } from "node:fs";
+const [, , wt, region, address, venueName] = process.argv;
+const { createGeocoder } = await import(`${wt}/scripts/pipeline/io/geocode.ts`);
+const fetchImpl = (url, init = {}) => fetch(url, { ...init, headers: { ...Object.fromEntries(new Headers(init.headers)), "user-agent": "address-lookup-script/1.0" } });
+const g = createGeocoder({ today: "2026-12-27", cacheDir: mkdtempSync("/tmp/geo-"), fetchImpl });
+console.log(JSON.stringify(await g.geocode(address, { region, ...(venueName ? { venueName } : {}) }), null, 1));

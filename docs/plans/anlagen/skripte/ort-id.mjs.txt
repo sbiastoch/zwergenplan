@@ -1,0 +1,17 @@
+// Wer bekam im Probelauf einen anderen Ort, und änderte sich dabei auch die Terminregel?  node ort-id.mjs <repo> <raw-alt> <raw-neu>
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+const [, , wt, alt, neu] = process.argv;
+const { parseRanges } = await import(`${wt}/scripts/pipeline/lib/lines.ts`);
+for (const f of readdirSync(neu).sort()) {
+  if (!existsSync(`${alt}/${f}`)) continue;
+  const a = JSON.parse(readFileSync(`${alt}/${f}`, "utf8")).units ?? {};
+  const b = JSON.parse(readFileSync(`${neu}/${f}`, "utf8")).units ?? {};
+  for (const [k, u] of Object.entries(b)) {
+    const before = a[k]?.events ?? [];
+    for (const e of u.events ?? []) {
+      const same = before.find((x) => x.title === e.title);
+      if (same && same.venueId !== e.venueId)
+        console.log(f.replace(".json", ""), "|", e.title.slice(0, 60), "|", same.venueId, "→", e.venueId, "| Regel gleich:", JSON.stringify(same.schedule) === JSON.stringify(e.schedule), "| ganze Lesung:", a[k].read?.whole !== u.read?.whole);
+    }
+  }
+}

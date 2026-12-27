@@ -1,0 +1,25 @@
+// Zu jedem gezeigten Angebot die Fundstelle: das Event desselben Anbieters mit den meisten gemeinsamen Terminen. Dazu: Hätte
+// der Ausschnitt aus guete.mjs (26.000 Zeichen rund um Titelwörter und Uhrzeit) die Stelle enthalten?
+// node angebot-stelle.mjs <repo> <raw-ordner> <offers.json> <fetch-ordner> [ids-datei] [zeigen]
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+const [, , repo, rawDir, of, fetchDir, idsFile = "-", show] = process.argv;
+const lib = (f) => import(`${repo}/scripts/pipeline/lib/${f}.ts`);
+const { expandSchedule } = await lib("schedule"); const { linesOf } = await lib("passages"); const { packKeys, parseRanges } = await lib("lines"); const { ratio } = await lib("similar"); const { samePage } = await lib("url");
+const J = (f) => JSON.parse(readFileSync(f, "utf8")); const file = J(of); const today = file.generatedAt.slice(0, 10);
+const only = idsFile === "-" ? undefined : new Set(readFileSync(idsFile, "utf8").split(/\s+/));
+const events = new Map();
+for (const f of readdirSync(rawDir)) { const id = f.replace(".json", ""); const list = []; for (const [unit, u] of Object.entries(J(`${rawDir}/${f}`).units ?? {})) u.events.forEach((e, i) => { const all = [e.schedule, ...(e.others ?? [])]; const starts = new Set(all.flatMap((s) => { try { return expandSchedule(s, { from: today, to: file.horizon.to, freeDays: {} }).map((d) => d.start.slice(0, 16)); } catch { return []; } })); list.push({ unit, u, i, e, starts }); }); events.set(id, list); }
+const texts = new Map(); const partsOf = (id) => { if (!texts.has(id)) { const p = `${fetchDir}/${id}.txt`; texts.set(id, existsSync(p) ? readFileSync(p, "utf8").split(/^(?=## (?:Seite \d+: |Kandidaten))/m) : []); } return texts.get(id); };
+const linesFor = (id, keys) => { for (const p0 of partsOf(id)) for (const p of [p0.replace(/\n+$/, ""), p0.replace(/\n+$/, "").replace(/^## Seite \d+: /, "## Seite 1: ")]) for (const t of [p, `${p}\n`]) { const L = linesOf(t); if (packKeys(L.map((l) => l.key)) === keys) return L; } };
+const n = { angebote: 0, eindeutig: 0, "gleich viele, Titel entscheidet": 0, "kein Event mit 80 % der Termine": 0, "ohne Text": 0, "Liste über 26.000 Zeichen": 0, "Ausschnitt ohne die Stelle": 0 };
+for (const o of file.offers) { if (only && !only.has(o.id)) continue; n.angebote++; const ahead = o.sessions.map((s) => s.start.slice(0, 16)).filter((s) => s.slice(0, 10) >= today); const mine = new Set(ahead.length ? ahead : o.sessions.map((s) => s.start.slice(0, 16)));
+  const scored = (events.get(o.providerId) ?? []).map((x) => ({ ...x, share: [...mine].filter((s) => x.starts.has(s)).length / mine.size, title: ratio(x.e.title, o.title) })).filter((x) => x.share >= 0.8).sort((a, b) => b.share - a.share || b.title - a.title);
+  if (!scored.length) { n["kein Event mit 80 % der Termine"]++; if (show) console.log("kein Event |", o.id, o.providerId, o.title.slice(0, 70), o.unlistedSince ? `unlisted ${o.unlistedSince}` : "", o.sessions.length); continue; }
+  if (scored.filter((x) => x.share === scored[0].share).length === 1) n.eindeutig++; else n["gleich viele, Titel entscheidet"]++;
+  const best = scored[0]; const L = best.u.read && linesFor(o.providerId, best.u.read.lines); if (!L) { n["ohne Text"]++; continue; }
+  // der Ausschnitt des Messskripts
+  const parts = partsOf(o.providerId); const same = parts.filter((p) => { const url = /^## Seite \d+: (\S+)/.exec(p)?.[1]; return url && samePage(url, o.sourceUrl); }); const src = (same.length ? same : parts).join("\n"); if (src.length <= 26_000) continue; n["Liste über 26.000 Zeichen"]++;
+  const t = src.split("\n"); const words = o.title.toLowerCase().match(/[a-zäöüß]{4,}/g) ?? []; const s = o.sessions[0]; const clock = s.start.slice(11, 16).replace(/^0/, ""); const marks = [clock, clock.replace(":", "."), `${s.start.slice(8, 10)}.${s.start.slice(5, 7)}.`]; let top = -1, at = 0; t.forEach((_, j) => { const w = t.slice(j, j + 8).join(" ").toLowerCase(); const k = words.filter((q) => w.includes(q)).length + marks.filter((c) => w.includes(c)).length * 2; if (k > top) { top = k; at = j; } });
+  let a = at, b = at, size = 0; const head = t.slice(0, 25).join("\n"); while (size < 26_000 - head.length && (a > 0 || b < t.length - 1)) { if (b < t.length - 1) size += t[++b].length + 1; if (a > 0) size += t[--a].length + 1; }
+  const cut = `${head}\n${t.slice(a, b + 1).join("\n")}`; const own = (parseRanges(best.u.read.at[best.i]) ?? []).flatMap(([x, y]) => L.slice(x - 1, y)).map((l) => l.text).filter((x) => x.trim().length > 3); const inside = own.filter((x) => cut.includes(x.trim().slice(0, 60))).length; if (own.length && inside / own.length < 0.8) { n["Ausschnitt ohne die Stelle"]++; if (show) console.log("Ausschnitt falsch |", o.id, o.providerId, o.title.slice(0, 70), `${inside} von ${own.length} Zeilen`); } }
+console.log(n);

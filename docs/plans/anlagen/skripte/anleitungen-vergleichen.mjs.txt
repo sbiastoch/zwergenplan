@@ -1,0 +1,11 @@
+// Haiku mit zwei Fassungen der Anleitung gegen die nachgesehenen Funde: node anleitungen-vergleichen.mjs <ordner mit den Ergebnissen von guete.mjs>
+import { readFileSync } from "node:fs";
+const G = process.argv[2]; const rows = (f) => new Map(readFileSync(`${G}/${f}`, "utf8").trim().split("\n").map((l) => JSON.parse(l)).map((r) => [r.id, r]));
+const REAL = new Set("sza9u4nn zp26dp9p lrtipbup cqu3xvco gp2w2u0o r4keucw6 5b7kque6 qd5xlqk0 75gngqn9 d8tvd2yw t3784elr ppdb3xzr znxkpobb 3tg50fh1 cdhstxi3 0026j1pz r06s7n0b 2wmpdxqv vztgd80d r6w7jc1k 4i8tuss3 mvljrdyk gz2zg8mn oid8tip2 ufklgg05".split(" "));
+const bad = (r) => { if (!r) return []; const u = r.urteil ?? {}; const o = Object.entries(u).filter(([, v]) => v && typeof v === "object" && v.urteil === "falsch").map(([k]) => k); if (u.kleinkind === "nein") o.push("kind"); return o; };
+const why = (r) => Object.entries(r.urteil ?? {}).filter(([, v]) => v?.urteil === "falsch").map(([k, v]) => `${k}: ${v.grund}`).join(" || ");
+const d = rows("dritte-nbg-haiku.jsonl"), v = rows("vierte-nbg-haiku.jsonl"); let n = { r3: 0, r4: 0, f3: 0, f4: 0 };
+for (const id of v.keys()) { const a = bad(d.get(id)), b = bad(v.get(id)); const real = REAL.has(id); if (a.length) n[real ? "r3" : "f3"]++; if (b.length) n[real ? "r4" : "f4"]++; if (real || a.length || b.length) if (a.join() !== b.join()) console.log([real ? "echt" : "falsch", id, v.get(id).provider, `dritte ${a}`, `vierte ${b}`, b.length ? why(v.get(id)) : ""].join(" | ")); }
+console.log(JSON.stringify(n));
+console.log("\nDüsseldorf"); const D3 = rows("dritte-due-haiku.jsonl"), D4 = rows("vierte-due-haiku.jsonl"), dO = rows("due-neu-gesamt.jsonl");
+for (const id of D4.keys()) { const a = bad(D3.get(id)), b = bad(D4.get(id)), o = bad(dO.get(id)); if (a.length || b.length || o.length) console.log([id, D4.get(id).provider, `Opus vorher ${o}`, `dritte ${a}`, `vierte ${b}`, b.length ? why(D4.get(id)) : ""].join(" | ")); }

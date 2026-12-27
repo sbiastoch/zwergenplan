@@ -1,0 +1,706 @@
+From 6be7069c9a5dc07dbd314e9673cc3f2755db2427 Mon Sep 17 00:00:00 2001
+From: x <x@example.invalid>
+Date: Sun, 27 Dec 2026 14:08:32 +0000
+Subject: [PATCH] probe: Netze und Region
+
+---
+ e2e/onboarding.spec.ts               |   7 +-
+ schema/providers.schema.json         |   9 +-
+ src/domain/dataset.test.ts           |   2 +-
+ src/domain/district-groups.test.ts   |  12 ++-
+ src/domain/district-groups.ts        |  12 ++-
+ src/domain/districts.test.ts         |  27 ++++--
+ src/domain/districts.ts              |  66 ++++++++++++++-
+ src/domain/onboarding.test.ts        |   3 +-
+ src/domain/regions.test.ts           |  73 ++++++++++++++--
+ src/domain/regions.ts                | 120 ++++++++++++++++++++++++---
+ src/ui/OriginPicker.tsx              |   2 +-
+ src/ui/format.ts                     |   3 +-
+ src/ui/onboarding/OnboardingFlow.tsx |   8 +-
+ src/ui/onboarding/steps.tsx          |   7 +-
+ 14 files changed, 303 insertions(+), 48 deletions(-)
+
+diff --git a/e2e/onboarding.spec.ts b/e2e/onboarding.spec.ts
+index 3973939d..8490b191 100644
+--- a/e2e/onboarding.spec.ts
++++ b/e2e/onboarding.spec.ts
+@@ -90,16 +90,17 @@ test.describe("Test 1: erster Start", () => {
+ });
+ 
+ test.describe("Test 2: Stadt", () => {
+-  test("Kacheln „Nürnberg“ (gewählt) und „Fürth“ nach Einwohnern; Lead mit Zahlen wie die Statuszeile", async ({
++  test("Kacheln „Düsseldorf“, „Nürnberg“ (gewählt) und „Fürth“ nach Einwohnern; Lead mit Zahlen wie die Statuszeile", async ({
+     page,
+   }) => {
+     await opened(page);
+     // auf dem iPhone ist Stadt Schritt 2 (Plan 0035, E1)
+     await goTo(page, "stadt");
+     const city = intro(page).getByRole("group", { name: "Stadt" });
+-    // zwei Regionen (Plan 0036): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
+-    await expect(city.getByRole("button")).toHaveText(["Nürnberg", "Fürth"]);
++    // drei Regionen (Plan 0036; Plan 0039, E8): Kacheln nach Einwohnern, Nürnberg vorgewählt, kein Dropdown
++    await expect(city.getByRole("button")).toHaveText(["Düsseldorf", "Nürnberg", "Fürth"]);
+     await expect(city.getByRole("button", { name: "Nürnberg" })).toHaveAttribute("aria-pressed", "true");
++    await expect(city.getByRole("button", { name: "Düsseldorf" })).toHaveAttribute("aria-pressed", "false");
+     await expect(city.getByRole("button", { name: "Fürth" })).toHaveAttribute("aria-pressed", "false");
+     await expect(intro(page).getByLabel("Weitere Städte")).toHaveCount(0);
+     const lead = (await intro(page).locator(".onb-lead").textContent()) ?? "";
+diff --git a/schema/providers.schema.json b/schema/providers.schema.json
+index 2306aaea..2d8b94af 100644
+--- a/schema/providers.schema.json
++++ b/schema/providers.schema.json
+@@ -23,7 +23,8 @@
+             "type": "string",
+             "enum": [
+               "fuerth",
+-              "nuernberg"
++              "nuernberg",
++              "duesseldorf"
+             ]
+           },
+           "name": {
+@@ -298,7 +299,8 @@
+             "type": "string",
+             "enum": [
+               "fuerth",
+-              "nuernberg"
++              "nuernberg",
++              "duesseldorf"
+             ]
+           },
+           "name": {
+@@ -480,7 +482,8 @@
+             "type": "string",
+             "enum": [
+               "fuerth",
+-              "nuernberg"
++              "nuernberg",
++              "duesseldorf"
+             ]
+           },
+           "name": {
+diff --git a/src/domain/dataset.test.ts b/src/domain/dataset.test.ts
+index 6b6cfa7c..1a3e8725 100644
+--- a/src/domain/dataset.test.ts
++++ b/src/domain/dataset.test.ts
+@@ -241,7 +241,7 @@ describe("validateDataset", () => {
+   const venue0 = (p: Cat) => (p[0] as { venues: Array<Record<string, unknown>> }).venues[0] ?? {};
+   it.each([
+     ["ohne Region", (p: Cat) => delete (p[0] as Record<string, unknown>)["region"], "region"],
+-    ["unbekannte Region", (p: Cat) => Object.assign(p[0] as object, { region: "duesseldorf" }), "region"],
++    ["unbekannte Region", (p: Cat) => Object.assign(p[0] as object, { region: "koeln" }), "region"],
+     [
+       "Ort außerhalb der Region",
+       (p: Cat) => Object.assign(venue0(p), { geo: { lat: 51.2277, lon: 6.7735 } }),
+diff --git a/src/domain/district-groups.test.ts b/src/domain/district-groups.test.ts
+index a4d67ac2..03de3bee 100644
+--- a/src/domain/district-groups.test.ts
++++ b/src/domain/district-groups.test.ts
+@@ -3,7 +3,7 @@ import { districtGroups } from "./district-groups.ts";
+ import { DISTRICTS_BY_REGION } from "./districts.ts";
+ 
+ describe("districtGroups (Plan 0036, E6/E7)", () => {
+-  it("ohne Wahl: nach Einwohnern, Nürnberg zuerst, jede Region einmal mit ihren Stadtteilen", () => {
++  it("ohne Wahl: Netz vgn nach Einwohnern, Nürnberg zuerst, jede Region einmal mit ihren Stadtteilen", () => {
+     const groups = districtGroups();
+     expect(groups.map((g) => [g.region, g.name])).toEqual([
+       ["nuernberg", "Nürnberg"],
+@@ -12,8 +12,16 @@ describe("districtGroups (Plan 0036, E6/E7)", () => {
+     expect(groups[1]?.districts).toBe(DISTRICTS_BY_REGION.fuerth);
+   });
+ 
+-  it("die gewählte Stadt steht zuerst, die übrigen bleiben wählbar", () => {
++  it("die gewählte Stadt steht zuerst, die übrigen ihres Netzes bleiben wählbar", () => {
+     expect(districtGroups("fuerth").map((g) => g.region)).toEqual(["fuerth", "nuernberg"]);
+     expect(districtGroups("nuernberg").map((g) => g.region)).toEqual(["nuernberg", "fuerth"]);
+   });
++
++  it("nur Regionen des Netzes der gewählten Stadt (Plan 0039, E8)", () => {
++    const groups = districtGroups("duesseldorf");
++    expect(groups.map((g) => [g.region, g.name])).toEqual([["duesseldorf", "Düsseldorf"]]);
++    expect(groups[0]?.districts).toBe(DISTRICTS_BY_REGION.duesseldorf);
++    expect(districtGroups().map((g) => g.region)).not.toContain("duesseldorf");
++    expect(districtGroups("fuerth").map((g) => g.region)).not.toContain("duesseldorf");
++  });
+ });
+diff --git a/src/domain/district-groups.ts b/src/domain/district-groups.ts
+index 89c0bc1e..7074693e 100644
+--- a/src/domain/district-groups.ts
++++ b/src/domain/district-groups.ts
+@@ -1,9 +1,11 @@
+ /**
+  * Stadtteile gruppiert nach Region für die Auswahl (Plan 0036, E6/E7): `<optgroup>` im Onboarding-Schritt „Weg“ und im
+  * Kind-Sheet. Eigenes Modul, damit `districts.ts` (über `districtById` im Start-Chunk) nur Daten und Suche trägt.
++ * Gezeigt werden nur die Regionen des Netzes der gewählten Stadt (Plan 0039, E8): Wer Düsseldorf wählt, sieht nur
++ * Düsseldorfer Stadtteile, wer Fürth wählt, Fürth und Nürnberg.
+  */
+ import { DISTRICTS_BY_REGION, type District } from "./districts.ts";
+-import { byPopulation, REGIONS, type RegionId } from "./regions.ts";
++import { byPopulation, networkOf, REGIONS, type RegionId, regionsOf } from "./regions.ts";
+ 
+ export interface DistrictGroup {
+   region: RegionId;
+@@ -11,8 +13,10 @@ export interface DistrictGroup {
+   districts: readonly District[];
+ }
+ 
+-/** Zuerst `first` (die im Onboarding gewählte Stadt), dann die übrigen nach Einwohnern */
+-export function districtGroups(first?: RegionId): DistrictGroup[] {
+-  const ordered = byPopulation(REGIONS).sort((a, b) => Number(b.id === first) - Number(a.id === first));
++/** Regionen des Netzes von `city` (ohne Stadt: Netz `vgn`); zuerst `city`, dann die übrigen nach Einwohnern */
++export function districtGroups(city?: RegionId): DistrictGroup[] {
++  const regions = regionsOf(city ? networkOf(city) : "vgn");
++  const inNetwork = byPopulation(REGIONS).filter((r) => regions.includes(r.id));
++  const ordered = inNetwork.sort((a, b) => Number(b.id === city) - Number(a.id === city));
+   return ordered.map(({ id, name }) => ({ region: id, name, districts: DISTRICTS_BY_REGION[id] }));
+ }
+diff --git a/src/domain/districts.test.ts b/src/domain/districts.test.ts
+index 1ad9f060..58fbf9fa 100644
+--- a/src/domain/districts.test.ts
++++ b/src/domain/districts.test.ts
+@@ -1,17 +1,19 @@
+ import { describe, expect, it } from "vitest";
+ import { DISTRICTS, DISTRICTS_BY_REGION, districtById, nearestDistrictLabel } from "./districts.ts";
+ import { inBounds } from "./geo.ts";
+-import { REGION_IDS, REGIONS } from "./regions.ts";
++import { NETWORKS, networkOf, REGION_IDS, REGIONS } from "./regions.ts";
+ 
+ describe("DISTRICTS", () => {
+-  it("hat 35 Nürnberger und 18 Fürther Stadtteile mit eindeutigen kebab-case-IDs (Plan 0036, E6)", () => {
++  it("hat 35 Nürnberger, 18 Fürther und 50 Düsseldorfer Stadtteile mit eindeutigen kebab-case-IDs (Plan 0036, E6; Plan 0039, E13)", () => {
+     expect(DISTRICTS_BY_REGION.nuernberg).toHaveLength(35);
+     expect(DISTRICTS_BY_REGION.fuerth).toHaveLength(18);
+-    expect(DISTRICTS).toHaveLength(53);
++    expect(DISTRICTS_BY_REGION.duesseldorf).toHaveLength(50);
++    expect(DISTRICTS).toHaveLength(103);
+     const ids = DISTRICTS.map((d) => d.id);
+-    expect(new Set(ids).size).toBe(53);
++    expect(new Set(ids).size).toBe(103);
+     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+     for (const { id } of DISTRICTS_BY_REGION.fuerth) expect(id).toMatch(/^fuerth-/);
++    for (const { id } of DISTRICTS_BY_REGION.duesseldorf) expect(id).toMatch(/^duesseldorf-/);
+   });
+ 
+   it("hat über alle Regionen eindeutige Namen; allgemeine tragen in Fürth „(Fürth)“ (E6, Review M4)", () => {
+@@ -20,13 +22,24 @@ describe("DISTRICTS", () => {
+     const fuerth = DISTRICTS_BY_REGION.fuerth.map((d) => d.name);
+     for (const general of ["Altstadt", "Innenstadt", "Südstadt", "Westvorstadt"])
+       expect(fuerth).toContain(`${general} (Fürth)`);
++    const duesseldorf = DISTRICTS_BY_REGION.duesseldorf.map((d) => d.name);
++    for (const general of ["Altstadt", "Stadtmitte", "Hafen", "Hamm"])
++      expect(duesseldorf).toContain(`${general} (Düsseldorf)`);
+   });
+ 
+-  it("liegt in der bbox der eigenen Region (damit in NUERNBERG_BBOX), mit höchstens 3 Nachkommastellen", () => {
++  it("Düsseldorfer IDs: Name in kebab-case, Umlaute als ae/oe/ue, ohne Zusatz (Plan 0039, E13)", () => {
++    expect(districtById("duesseldorf-altstadt")?.name).toBe("Altstadt (Düsseldorf)");
++    expect(districtById("duesseldorf-loerick")?.name).toBe("Lörick");
++    expect(districtById("duesseldorf-flingern-sued")?.name).toBe("Flingern Süd");
++    expect(districtById("duesseldorf-duesseltal")?.point).toEqual({ lat: 51.238, lon: 6.812 });
++    expect(districtById("duesseldorf-hubbelrath")?.point).toEqual({ lat: 51.258, lon: 6.908 });
++  });
++
++  it("liegt in der bbox der eigenen Region (damit in der ihres Netzes), mit höchstens 3 Nachkommastellen", () => {
+     for (const region of REGION_IDS)
+       for (const { point } of DISTRICTS_BY_REGION[region]) {
+         expect(inBounds(point, REGIONS[region].bbox)).toBe(true);
+-        expect(inBounds(point)).toBe(true);
++        expect(inBounds(point, NETWORKS[networkOf(region)].bbox)).toBe(true);
+         expect(Math.round(point.lat * 1000) / 1000).toBe(point.lat);
+         expect(Math.round(point.lon * 1000) / 1000).toBe(point.lon);
+       }
+@@ -65,6 +78,8 @@ describe("nearestDistrictLabel (Nachtrag Plan 0035, 2026-10-11: ermittelten Stan
+     expect(nearestDistrictLabel({ lat: 49.448, lon: 11.058 })).toBe("nächster Stadtteil: Gostenhof");
+     // Fürth Rathaus (Plan 0036)
+     expect(nearestDistrictLabel({ lat: 49.477, lon: 10.989 })).toBe("nächster Stadtteil: Innenstadt (Fürth)");
++    // Rathaus Düsseldorf (Plan 0039)
++    expect(nearestDistrictLabel({ lat: 51.226, lon: 6.773 })).toBe("nächster Stadtteil: Altstadt (Düsseldorf)");
+   });
+ 
+   it("weiter weg mit gerundeter Luftlinie, damit ein falscher Standort auffällt", () => {
+diff --git a/src/domain/districts.ts b/src/domain/districts.ts
+index ebc3a51b..3313cafa 100644
+--- a/src/domain/districts.ts
++++ b/src/domain/districts.ts
+@@ -24,8 +24,18 @@
+  *   node["place"="suburb"](area.a);
+  *   out;
+  *
++ * Düsseldorf (Plan 0039, E13): alle 49 `place=suburb`-Punkte in der Stadtgrenze Düsseldorf (OSM-Relation 62539),
++ * Overpass-Abfrage vom 2026-10-18, auf 3 Nachkommastellen gerundet. Hubbelrath, einer der 50 amtlichen Stadtteile,
++ * führt OSM nicht als Punkt, sondern als Fläche (`way` 24813296, `place=suburb`); dort steht deren Mittelpunkt
++ * (`out center`). Allgemeine oder anderswo bekannte Namen tragen „(Düsseldorf)“: Altstadt, Stadtmitte, Hafen, Hamm.
++ *
++ *   [out:json][timeout:60];
++ *   area(3600062539)->.a;
++ *   node["place"="suburb"](area.a);
++ *   out;
++ *
+  * Die IDs sind fest: Sie stehen im localStorage (`zwergenplan.entfernung-ab`) und werden nie aus
+- * dem Namen abgeleitet; Fürther mit Präfix `fuerth-`. Reihenfolge je Region: alphabetisch nach Name, deutsche
++ * dem Namen abgeleitet; Fürther mit Präfix `fuerth-`, Düsseldorfer mit `duesseldorf-` (Umlaute als ae/oe/ue). Reihenfolge je Region: alphabetisch nach Name, deutsche
+  * Sortierung. Die Gruppen für die Auswahl bildet `district-groups.ts`.
+  */
+ import { type GeoPoint, haversineMeters } from "./geo.ts";
+@@ -97,10 +107,64 @@ const FUERTH: readonly District[] = [
+   { id: "fuerth-westvorstadt", name: "Westvorstadt (Fürth)", point: { lat: 49.47, lon: 10.968 } },
+ ];
+ 
++const DUESSELDORF: readonly District[] = [
++  { id: "duesseldorf-altstadt", name: "Altstadt (Düsseldorf)", point: { lat: 51.226, lon: 6.774 } },
++  { id: "duesseldorf-angermund", name: "Angermund", point: { lat: 51.329, lon: 6.781 } },
++  { id: "duesseldorf-benrath", name: "Benrath", point: { lat: 51.163, lon: 6.873 } },
++  { id: "duesseldorf-bilk", name: "Bilk", point: { lat: 51.203, lon: 6.785 } },
++  { id: "duesseldorf-carlstadt", name: "Carlstadt", point: { lat: 51.222, lon: 6.773 } },
++  { id: "duesseldorf-derendorf", name: "Derendorf", point: { lat: 51.245, lon: 6.792 } },
++  { id: "duesseldorf-duesseltal", name: "Düsseltal", point: { lat: 51.238, lon: 6.812 } },
++  { id: "duesseldorf-eller", name: "Eller", point: { lat: 51.201, lon: 6.838 } },
++  { id: "duesseldorf-flehe", name: "Flehe", point: { lat: 51.189, lon: 6.772 } },
++  { id: "duesseldorf-flingern-nord", name: "Flingern Nord", point: { lat: 51.231, lon: 6.813 } },
++  { id: "duesseldorf-flingern-sued", name: "Flingern Süd", point: { lat: 51.221, lon: 6.81 } },
++  { id: "duesseldorf-friedrichstadt", name: "Friedrichstadt", point: { lat: 51.214, lon: 6.782 } },
++  { id: "duesseldorf-garath", name: "Garath", point: { lat: 51.144, lon: 6.9 } },
++  { id: "duesseldorf-gerresheim", name: "Gerresheim", point: { lat: 51.238, lon: 6.861 } },
++  { id: "duesseldorf-golzheim", name: "Golzheim", point: { lat: 51.251, lon: 6.76 } },
++  { id: "duesseldorf-grafenberg", name: "Grafenberg", point: { lat: 51.241, lon: 6.833 } },
++  { id: "duesseldorf-hafen", name: "Hafen (Düsseldorf)", point: { lat: 51.217, lon: 6.734 } },
++  { id: "duesseldorf-hamm", name: "Hamm (Düsseldorf)", point: { lat: 51.204, lon: 6.739 } },
++  { id: "duesseldorf-hassels", name: "Hassels", point: { lat: 51.182, lon: 6.866 } },
++  { id: "duesseldorf-heerdt", name: "Heerdt", point: { lat: 51.232, lon: 6.72 } },
++  { id: "duesseldorf-hellerhof", name: "Hellerhof", point: { lat: 51.132, lon: 6.907 } },
++  { id: "duesseldorf-himmelgeist", name: "Himmelgeist", point: { lat: 51.168, lon: 6.806 } },
++  { id: "duesseldorf-holthausen", name: "Holthausen", point: { lat: 51.176, lon: 6.833 } },
++  { id: "duesseldorf-hubbelrath", name: "Hubbelrath", point: { lat: 51.258, lon: 6.908 } },
++  { id: "duesseldorf-itter", name: "Itter", point: { lat: 51.168, lon: 6.818 } },
++  { id: "duesseldorf-kaiserswerth", name: "Kaiserswerth", point: { lat: 51.301, lon: 6.736 } },
++  { id: "duesseldorf-kalkum", name: "Kalkum", point: { lat: 51.302, lon: 6.758 } },
++  { id: "duesseldorf-knittkuhl", name: "Knittkuhl", point: { lat: 51.269, lon: 6.871 } },
++  { id: "duesseldorf-lichtenbroich", name: "Lichtenbroich", point: { lat: 51.284, lon: 6.795 } },
++  { id: "duesseldorf-lierenfeld", name: "Lierenfeld", point: { lat: 51.208, lon: 6.83 } },
++  { id: "duesseldorf-lohausen", name: "Lohausen", point: { lat: 51.279, lon: 6.731 } },
++  { id: "duesseldorf-loerick", name: "Lörick", point: { lat: 51.246, lon: 6.724 } },
++  { id: "duesseldorf-ludenberg", name: "Ludenberg", point: { lat: 51.256, lon: 6.866 } },
++  { id: "duesseldorf-moersenbroich", name: "Mörsenbroich", point: { lat: 51.253, lon: 6.812 } },
++  { id: "duesseldorf-niederkassel", name: "Niederkassel", point: { lat: 51.24, lon: 6.752 } },
++  { id: "duesseldorf-oberbilk", name: "Oberbilk", point: { lat: 51.214, lon: 6.802 } },
++  { id: "duesseldorf-oberkassel", name: "Oberkassel", point: { lat: 51.23, lon: 6.755 } },
++  { id: "duesseldorf-pempelfort", name: "Pempelfort", point: { lat: 51.24, lon: 6.78 } },
++  { id: "duesseldorf-rath", name: "Rath", point: { lat: 51.264, lon: 6.82 } },
++  { id: "duesseldorf-reisholz", name: "Reisholz", point: { lat: 51.178, lon: 6.858 } },
++  { id: "duesseldorf-stadtmitte", name: "Stadtmitte (Düsseldorf)", point: { lat: 51.222, lon: 6.784 } },
++  { id: "duesseldorf-stockum", name: "Stockum", point: { lat: 51.265, lon: 6.753 } },
++  { id: "duesseldorf-unterbach", name: "Unterbach", point: { lat: 51.203, lon: 6.898 } },
++  { id: "duesseldorf-unterbilk", name: "Unterbilk", point: { lat: 51.21, lon: 6.767 } },
++  { id: "duesseldorf-unterrath", name: "Unterrath", point: { lat: 51.273, lon: 6.787 } },
++  { id: "duesseldorf-urdenbach", name: "Urdenbach", point: { lat: 51.148, lon: 6.866 } },
++  { id: "duesseldorf-vennhausen", name: "Vennhausen", point: { lat: 51.21, lon: 6.858 } },
++  { id: "duesseldorf-volmerswerth", name: "Volmerswerth", point: { lat: 51.187, lon: 6.762 } },
++  { id: "duesseldorf-wersten", name: "Wersten", point: { lat: 51.19, lon: 6.818 } },
++  { id: "duesseldorf-wittlaer", name: "Wittlaer", point: { lat: 51.319, lon: 6.742 } },
++];
++
+ /** Stadtteile je Region; der `Record` verlangt für jede neue Region eine Liste (Plan 0036, E6) */
+ export const DISTRICTS_BY_REGION: Readonly<Record<RegionId, readonly District[]>> = {
+   fuerth: FUERTH,
+   nuernberg: NUERNBERG,
++  duesseldorf: DUESSELDORF,
+ };
+ 
+ export const DISTRICTS: readonly District[] = REGION_IDS.flatMap((r) => DISTRICTS_BY_REGION[r]);
+diff --git a/src/domain/onboarding.test.ts b/src/domain/onboarding.test.ts
+index eb9c9822..680bcd98 100644
+--- a/src/domain/onboarding.test.ts
++++ b/src/domain/onboarding.test.ts
+@@ -77,9 +77,10 @@ describe("appStepParts und onboardingSteps (E1)", () => {
+ });
+ 
+ describe("cityChoices (E5)", () => {
+-  it("Nürnberg und Fürth: zwei Kacheln nach Einwohnern, kein Dropdown (Plan 0036)", () => {
++  it("Düsseldorf, Nürnberg und Fürth: drei Kacheln nach Einwohnern, kein Dropdown (Plan 0036; Plan 0039, E8)", () => {
+     expect(cityChoices(REGIONS)).toEqual({
+       tiles: [
++        { id: "duesseldorf", name: "Düsseldorf" },
+         { id: "nuernberg", name: "Nürnberg" },
+         { id: "fuerth", name: "Fürth" },
+       ],
+diff --git a/src/domain/regions.test.ts b/src/domain/regions.test.ts
+index bfeccb44..2438ed75 100644
+--- a/src/domain/regions.test.ts
++++ b/src/domain/regions.test.ts
+@@ -1,6 +1,18 @@
+ import { describe, expect, it } from "vitest";
+ import { type BBox, inBounds, NUERNBERG_BBOX } from "./geo.ts";
+-import { REGION_IDS, REGIONS, type Region, regionList, territoryStatus } from "./regions.ts";
++import {
++  NETWORK_IDS,
++  NETWORKS,
++  networkAt,
++  networkOf,
++  REGION_IDS,
++  REGIONS,
++  type Region,
++  regionList,
++  regionsOf,
++  territoryStatus,
++  VRR_BBOX,
++} from "./regions.ts";
+ 
+ const corners = ({ minLat, maxLat, minLon, maxLon }: BBox) => [
+   { lat: minLat, lon: minLon },
+@@ -37,10 +49,6 @@ describe("REGIONS (Plan 0031, E1)", () => {
+ });
+ 
+ describe("zweite Region (Plan 0036, E1–E3)", () => {
+-  it("jede Region-bbox liegt in NUERNBERG_BBOX, also gelten Standort- und Fahrplanprüfung für alle (E1)", () => {
+-    for (const id of REGION_IDS) expect(contains(NUERNBERG_BBOX, REGIONS[id].bbox)).toBe(true);
+-  });
+-
+   it("liegt eine bbox in einer anderen, steht sie in REGION_IDS davor: das Entdecken läuft spezifisch zuerst (E2)", () => {
+     REGION_IDS.forEach((a, i) => {
+       REGION_IDS.forEach((b, j) => {
+@@ -62,10 +70,11 @@ describe("zweite Region (Plan 0036, E1–E3)", () => {
+     expect(new Set(keys).size).toBe(keys.length);
+     expect(REGIONS.nuernberg.kreis).toBe("09564");
+     expect(REGIONS.fuerth.kreis).toBe("09563");
++    expect(REGIONS.duesseldorf.kreis).toBe("05111");
+   });
+ 
+   it("regionList nennt die Namen nach Einwohnern (E8)", () => {
+-    expect(regionList()).toBe("Nürnberg und Fürth");
++    expect(regionList()).toBe("Düsseldorf, Nürnberg und Fürth");
+     const r = (name: string, population: number): Region => ({ ...REGIONS.fuerth, name, population });
+     expect(regionList({ a: r("A", 3000), c: r("C", 1000), b: r("B", 2000) })).toBe("A, B und C");
+     expect(regionList({ a: r("A", 3000) })).toBe("A");
+@@ -109,3 +118,55 @@ describe("Gebiet je Region (Plan 0050, S2c)", () => {
+     expect(territoryStatus(REGIONS.fuerth.territory, { municipality: null })).toBe("unbekannt");
+   });
+ });
++
++const overlaps = (a: BBox, b: BBox) =>
++  a.minLat <= b.maxLat && b.minLat <= a.maxLat && a.minLon <= b.maxLon && b.minLon <= a.maxLon;
++
++describe("Netze (Plan 0039, E1/E2)", () => {
++  it("jede Region-bbox liegt in der bbox ihres Netzes (ersetzt ADR 0029, Punkt 1)", () => {
++    for (const id of REGION_IDS) expect(contains(NETWORKS[networkOf(id)].bbox, REGIONS[id].bbox)).toBe(true);
++  });
++
++  it("die Netz-bboxen überlappen nicht", () => {
++    NETWORK_IDS.forEach((a, i) => {
++      NETWORK_IDS.slice(i + 1).forEach((b) => {
++        expect(overlaps(NETWORKS[a].bbox, NETWORKS[b].bbox)).toBe(false);
++      });
++    });
++  });
++
++  it("vgn ist der Großraum Nürnberg mit bayerischen Ferien, vrr Düsseldorf mit denen aus NRW", () => {
++    expect(NETWORKS.vgn).toMatchObject({ area: "des Großraums Nürnberg", bbox: NUERNBERG_BBOX, holidays: "DE-BY" });
++    expect(NETWORKS.vrr).toMatchObject({ area: "von Düsseldorf", bbox: VRR_BBOX, holidays: "DE-NW" });
++    for (const id of NETWORK_IDS) expect(inBounds(NETWORKS[id].home, NETWORKS[id].bbox)).toBe(true);
++  });
++
++  it("regionsOf: Regionen eines Netzes in der Reihenfolge von REGION_IDS", () => {
++    expect(regionsOf("vgn")).toEqual(["fuerth", "nuernberg"]);
++    expect(regionsOf("vrr")).toEqual(["duesseldorf"]);
++    expect(NETWORK_IDS.flatMap((n) => regionsOf(n)).sort()).toEqual([...REGION_IDS].sort());
++  });
++
++  it("regionList über die Regionen eines Netzes", () => {
++    expect(regionList("vgn")).toBe("Nürnberg und Fürth");
++    expect(regionList("vrr")).toBe("Düsseldorf");
++  });
++
++  it("networkAt: Hauptmarkt Nürnberg → vgn, Rathaus Düsseldorf → vrr, Kölner Dom → keins", () => {
++    expect(networkAt({ lat: 49.454, lon: 11.077 })).toBe("vgn");
++    expect(networkAt({ lat: 51.226, lon: 6.773 })).toBe("vrr");
++    expect(networkAt({ lat: 50.941, lon: 6.958 })).toBeUndefined();
++  });
++
++  it("Düsseldorf: Rathaus und die Ecken der Stadtgrenze (OSM-Relation 62539, 2026-10-18) liegen drin, Köln-Chorweiler nicht (E2)", () => {
++    const { bbox, network, population, territory } = REGIONS.duesseldorf;
++    expect(network).toBe("vrr");
++    expect(population).toBe(619_000);
++    expect(territoryStatus(territory, { municipality: "Neuss" })).toBe("draussen");
++    expect(inBounds({ lat: 51.226, lon: 6.773 }, bbox)).toBe(true);
++    expect(contains(bbox, { minLat: 51.1244, maxLat: 51.3525, minLon: 6.6888, maxLon: 6.9399 })).toBe(true);
++    const chorweiler = { lat: 51.02, lon: 6.9 };
++    expect(inBounds(chorweiler, bbox)).toBe(false);
++    expect(inBounds(chorweiler, VRR_BBOX)).toBe(false);
++  });
++});
+diff --git a/src/domain/regions.ts b/src/domain/regions.ts
+index 0a6d14a4..80078401 100644
+--- a/src/domain/regions.ts
++++ b/src/domain/regions.ts
+@@ -1,15 +1,71 @@
+ /**
+- * Regionen des Katalogs (Plan 0031, E1; ADR 0025). Jeder Katalog-Eintrag nennt seine `region`; das Schema prüft die
+- * Orte gegen deren bbox. Seit Plan 0036 (ADR 0029) gibt es zwei: Nürnberg und Fürth. Felder kommen erst, wenn etwas
+- * sie liest: `population` sortiert die Stadt-Kacheln des Onboardings (Plan 0033, E5; Nachtrag ADR 0025), `kreis` ist
+- * das Startgebiet der Wegzeit (`scripts/transit/table.ts`), `territory` das Gebiet fürs Entdecken
+- * (Plan 0050, S2c). Ferienland, Kamera und Suchname gibt es nicht, weil
+- * nichts sie braucht (beide Regionen liegen in Bayern und im VGN). Rein und ohne Zod.
++ * Regionen des Katalogs (Plan 0031, E1; ADR 0025) und die Netze, zu denen sie gehören (Plan 0039, E1; ADR 0032).
++ * Jeder Katalog-Eintrag nennt seine `region`; das Schema prüft die Orte gegen deren bbox. Seit Plan 0036 (ADR 0029)
++ * gibt es Nürnberg und Fürth, seit Plan 0039 Düsseldorf. Felder kommen erst, wenn etwas sie liest: `population`
++ * sortiert die Stadt-Kacheln des Onboardings (Plan 0033, E5; Nachtrag ADR 0025), `kreis` ist das Startgebiet der
++ * Wegzeit (`scripts/transit/table.ts`), `territory` das Gebiet fürs Entdecken (Plan 0050, S2c).
+  *
+- * Regionen dürfen überlappen; jede bbox liegt in `NUERNBERG_BBOX`, damit Standort, Kartenmitte und Fahrplanauszug
+- * mit der Standard-bbox von `inBounds` für alle gelten (ADR 0029, Punkt 1).
++ * Ein **Netz** ist ein Verkehrsverbund in genau einem Bundesland: Fahrplan, Wegzeit-Tabelle, Gültigkeitsbereich des
++ * Startpunkts (`bbox`), Ferien und Kartenmitte gelten je Netz, nicht je Stadt. Die Region bleibt die Einheit des
++ * Katalogs und des Entdeckens. Regionen dürfen überlappen; jede Region-bbox liegt in der bbox ihres Netzes, die
++ * Netz-bboxen überlappen nicht (ersetzt ADR 0029, Punkt 1; Test in `regions.test.ts`). Rein und ohne Zod.
+  */
+-import { type BBox, NUERNBERG_BBOX } from "./geo.ts";
++import { type BBox, type GeoPoint, inBounds, NUERNBERG_BBOX } from "./geo.ts";
++
++export const NETWORK_IDS = ["vgn", "vrr"] as const;
++export type NetworkId = (typeof NETWORK_IDS)[number];
++
++/** Namensnennung des Fahrplans, solange keine Tabelle geladen ist (Quellenhinweis im Kind-Sheet, Plan 0039, E12) */
++interface TransitAttribution {
++  attribution: string;
++  url: string;
++  license: string;
++  licenseUrl: string;
++}
++
++export interface Network {
++  /** Gebiet als Wendung nach „außerhalb“: „des Großraums Nürnberg“, „von Düsseldorf“ */
++  area: string;
++  /** Gültigkeitsbereich: Standort, Kartenmitte, gespeicherter Punkt, Steige des Auszugs */
++  bbox: BBox;
++  /** Kartenmitte ohne Orte */
++  home: GeoPoint;
++  /** Schulferien und Feiertage (ISO 3166-2) */
++  holidays: "DE-BY" | "DE-NW";
++  transitSource: TransitAttribution;
++}
++
++/** Stadt Düsseldorf plus etwa 3 km Rand: Startpunkte im Netz `vrr` und Zuschnitt des Fahrplanauszugs (Plan 0039, E2) */
++export const VRR_BBOX = { minLat: 51.08, maxLat: 51.4, minLon: 6.62, maxLon: 7.0 } as const;
++
++export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
++  vgn: {
++    area: "des Großraums Nürnberg",
++    bbox: NUERNBERG_BBOX,
++    // Hauptmarkt Nürnberg
++    home: { lat: 49.454, lon: 11.077 },
++    holidays: "DE-BY",
++    transitSource: {
++      attribution: "VGN – Verkehrsverbund Großraum Nürnberg GmbH",
++      url: "https://www.vgn.de/web-entwickler/open-data/",
++      license: "CC BY-SA 3.0 DE",
++      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/",
++    },
++  },
++  vrr: {
++    area: "von Düsseldorf",
++    bbox: VRR_BBOX,
++    // Rathaus Düsseldorf am Marktplatz
++    home: { lat: 51.226, lon: 6.773 },
++    holidays: "DE-NW",
++    transitSource: {
++      attribution: "VRR – Verkehrsverbund Rhein-Ruhr AöR",
++      url: "https://www.opendata-oepnv.de/ht/de/organisation/verkehrsverbuende/vrr/openvrr/datensaetze",
++      license: "CC BY 4.0",
++      licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.de",
++    },
++  },
++};
+ 
+ export interface Region {
+   name: string;
+@@ -23,6 +79,7 @@ export interface Region {
+   kreis: string;
+   /** Gebiet fürs Entdecken: zusätzlich zur bbox muss ein Ort laut Geocoding hier liegen (Plan 0050, S2c) */
+   territory: Territory;
++  network: NetworkId;
+ }
+ 
+ /**
+@@ -57,7 +114,7 @@ export function territoryStatus(
+  * damit ein Anbieter, den beide Suchen finden, der spezifischeren Region gehört (ADR 0029, Punkt 2; Test in
+  * `regions.test.ts`). Die Kacheln sortieren unabhängig davon nach Einwohnern.
+  */
+-export const REGION_IDS = ["fuerth", "nuernberg"] as const;
++export const REGION_IDS = ["fuerth", "nuernberg", "duesseldorf"] as const;
+ export type RegionId = (typeof REGION_IDS)[number];
+ 
+ /**
+@@ -66,6 +123,13 @@ export type RegionId = (typeof REGION_IDS)[number];
+  */
+ const FUERTH_BBOX = { minLat: 49.4, maxLat: 49.57, minLon: 10.85, maxLon: 11.04 } as const;
+ 
++/**
++ * Stadtgrenze Düsseldorf (OSM-Relation 62539, Overpass `out bb` 2026-10-18: lat 51,1244–51,3525, lon 6,6888–6,9399),
++ * nach außen gerundet. Enthält Teile von Neuss, Ratingen, Hilden, Erkrath und Meerbusch; die schließt `territory`
++ * aus (Plan 0039, E2; Plan 0050, S2c).
++ */
++const DUESSELDORF_BBOX = { minLat: 51.12, maxLat: 51.36, minLon: 6.68, maxLon: 6.945 } as const;
++
+ export const REGIONS: Record<RegionId, Region> = {
+   // 131 712 Einwohner am 31.12.2023, Fortschreibung auf Basis Zensus 2022: Bayerisches Landesamt für Statistik,
+   // „Statistik kommunal 2024“, Kreisfreie Stadt Fürth (09563), Tabelle 1 (abgerufen 2026-10-12)
+@@ -74,6 +138,7 @@ export const REGIONS: Record<RegionId, Region> = {
+     bbox: FUERTH_BBOX,
+     population: 132_000,
+     kreis: "09563",
++    network: "vgn",
+     // Stadt plus Landkreis (Nutzerentscheid 2026-10-29); das Label nennt nur den Teil des Landkreises in der bbox
+     territory: {
+       label:
+@@ -90,10 +155,37 @@ export const REGIONS: Record<RegionId, Region> = {
+     bbox: NUERNBERG_BBOX,
+     population: 527_000,
+     kreis: "09564",
++    network: "vgn",
+     territory: { label: "Stadt Nürnberg", municipalities: ["Nürnberg"] },
+   },
++  // 618 685 Einwohner am 31.12.2024, Bevölkerungsfortschreibung auf Basis Zensus 2022: IT.NRW, „Kommunalprofil
++  // Düsseldorf, krfr. Stadt“ (Stand 15.01.2026), Tabelle „Bevölkerungsstand und -bewegung 2018–2024“,
++  // https://statistik.nrw/sites/default/files/municipalprofiles/l05111.pdf (abgerufen 2026-10-18)
++  duesseldorf: {
++    name: "Düsseldorf",
++    bbox: DUESSELDORF_BBOX,
++    population: 619_000,
++    kreis: "05111",
++    network: "vrr",
++    territory: { label: "Stadt Düsseldorf", municipalities: ["Düsseldorf"] },
++  },
+ };
+ 
++/** Netz der Region */
++export function networkOf(region: RegionId): NetworkId {
++  return REGIONS[region].network;
++}
++
++/** Regionen eines Netzes in der Reihenfolge von `REGION_IDS` */
++export function regionsOf(network: NetworkId): RegionId[] {
++  return REGION_IDS.filter((id) => REGIONS[id].network === network);
++}
++
++/** In welcher Netz-bbox liegt der Punkt? Die bboxen überlappen nicht, also höchstens eine. */
++export function networkAt(point: GeoPoint): NetworkId | undefined {
++  return NETWORK_IDS.find((id) => inBounds(point, NETWORKS[id].bbox));
++}
++
+ /** Regionen nach Einwohnern absteigend, bei Gleichstand nach Name (Kacheln, Stadtteil-Gruppen, Texte) */
+ export function byPopulation<K extends string>(regions: Readonly<Record<K, Region>>): (Region & { id: K })[] {
+   // Cast: `Object.keys` liefert nur `string[]`; die Regionen sind feste Literale (`REGIONS`, Test-Fakes)
+@@ -102,8 +194,12 @@ export function byPopulation<K extends string>(regions: Readonly<Record<K, Regio
+     .sort((a, b) => b.population - a.population || a.name.localeCompare(b.name, "de"));
+ }
+ 
+-/** „Nürnberg und Fürth“, „A, B und C“: Namen nach Einwohnern für Texte (Plan 0036, E8) */
+-export function regionList(regions: Readonly<Record<string, Region>> = REGIONS): string {
++/**
++ * „Nürnberg und Fürth“, „A, B und C“: Namen nach Einwohnern für Texte (Plan 0036, E8). Mit einem Netz nur dessen
++ * Regionen (Plan 0039, E12).
++ */
++export function regionList(of: NetworkId | Readonly<Record<string, Region>> = REGIONS): string {
++  const regions = typeof of === "string" ? Object.fromEntries(regionsOf(of).map((id) => [id, REGIONS[id]])) : of;
+   const names = byPopulation(regions).map((r) => r.name);
+   const last = names.pop();
+   return names.length === 0 ? (last ?? "") : `${names.join(", ")} und ${last}`;
+diff --git a/src/ui/OriginPicker.tsx b/src/ui/OriginPicker.tsx
+index 17f1ea39..bb9dc5c2 100644
+--- a/src/ui/OriginPicker.tsx
++++ b/src/ui/OriginPicker.tsx
+@@ -80,7 +80,7 @@ export function OriginPicker({
+               <option value="" disabled>
+                 Stadtteil wählen …
+               </option>
+-              {/* je Region eine Gruppe, die größte zuerst; keine Stadt gespeichert (Plan 0036, E7) */}
++              {/* je Region eine Gruppe, die größte zuerst; vorerst das Netz `vgn` (Plan 0036, E7; Plan 0039, E8, S6) */}
+               {districtGroups().map((g) => (
+                 <optgroup key={g.region} label={g.name}>
+                   {g.districts.map((d) => (
+diff --git a/src/ui/format.ts b/src/ui/format.ts
+index 97a932d6..8a627ac3 100644
+--- a/src/ui/format.ts
++++ b/src/ui/format.ts
+@@ -601,7 +601,8 @@ export function limitReason(mode: ReachMode | undefined): string | undefined {
+   if (mode.kind === "luftlinie") {
+     return mode.reason === "fehler"
+       ? "Wegzeiten gerade nicht verfügbar."
+-      : `Wegzeiten gibt es nur für Startpunkte in ${regionList()}.`;
++      : // vorerst das Netz `vgn`; das gewählte Netz kommt mit der gespeicherten Stadt (Plan 0039, E12, S6)
++        `Wegzeiten gibt es nur für Startpunkte in ${regionList("vgn")}.`;
+   }
+   return undefined;
+ }
+diff --git a/src/ui/onboarding/OnboardingFlow.tsx b/src/ui/onboarding/OnboardingFlow.tsx
+index 515abc43..671f7825 100644
+--- a/src/ui/onboarding/OnboardingFlow.tsx
++++ b/src/ui/onboarding/OnboardingFlow.tsx
+@@ -17,7 +17,6 @@
+ import { type PointerEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+ import {
+   appStepParts,
+-  cityChoices,
+   ONBOARDING_TEXTS,
+   onboardingSteps,
+   primaryLabel,
+@@ -29,7 +28,7 @@ import {
+   welcomeStats,
+ } from "../../domain/onboarding.ts";
+ import type { InstallApi } from "../../domain/pwa.ts";
+-import { REGION_IDS, REGIONS, type RegionId } from "../../domain/regions.ts";
++import type { RegionId } from "../../domain/regions.ts";
+ import { useBirthDateInput } from "../birth-date-input.ts";
+ import { Icon } from "../icons.tsx";
+ import type { OnboardingFlowProps } from "../onboarding-types.ts";
+@@ -58,8 +57,9 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
+   const installState = useSyncExternalStore(install.subscribe, install.state);
+   const parts = appStepParts(installState, push);
+   const [index, setIndex] = useState(0);
+-  // Stadtwahl nur für die Reihenfolge der Stadtteile im Schritt „Weg“, nie gespeichert (Plan 0036, E7)
+-  const [city, setCity] = useState<RegionId>(() => cityChoices(REGIONS).tiles[0]?.id ?? REGION_IDS[0]);
++  // Stadtwahl nur für die Stadtteile im Schritt „Weg“, noch nie gespeichert (Plan 0036, E7). Vorauswahl Nürnberg statt
++  // der größten Kachel, die seit Düsseldorf nicht mehr Nürnberg ist; gespeichert wird ab Plan 0039, E8 (S6).
++  const [city, setCity] = useState<RegionId>("nuernberg");
+   // Schritt, auf den gewischt wurde, und die Richtung: nur dort gleitet er herein (E10)
+   const [slide, setSlide] = useState<{ at: number; dir: SwipeStep }>();
+   const touch = useRef<{ id: number; x: number; y: number }>(undefined);
+diff --git a/src/ui/onboarding/steps.tsx b/src/ui/onboarding/steps.tsx
+index 029447d6..cd7c20b8 100644
+--- a/src/ui/onboarding/steps.tsx
++++ b/src/ui/onboarding/steps.tsx
+@@ -18,8 +18,9 @@ import type { OnboardingFlowProps } from "../onboarding-types.ts";
+ const DOTS = ["c1", "c2", "c3", "c4"];
+ 
+ /**
+- * Stadt-Kacheln, sortiert nach Einwohnern, der Rest im Dropdown (E5). Die größte Stadt ist vorgewählt. Die Wahl hält
+- * der Flow nur, um im Schritt „Weg“ deren Stadtteile zuerst zu zeigen; gespeichert wird sie nicht (Plan 0036, E7).
++ * Stadt-Kacheln, sortiert nach Einwohnern, der Rest im Dropdown (E5). Nürnberg ist vorgewählt. Die Wahl hält der
++ * Flow nur, um im Schritt „Weg“ die Stadtteile ihres Netzes zu zeigen, sie zuerst; gespeichert wird sie (noch) nicht
++ * (Plan 0036, E7; Plan 0039, E8).
+  */
+ export function CityStep({ city, onCity }: { city: RegionId; onCity: (city: RegionId) => void }) {
+   const { tiles, more } = cityChoices(REGIONS);
+@@ -170,7 +171,7 @@ export function WayStep({ originApi, transit, filter, setFilter, city }: Onboard
+               <option value="" disabled>
+                 {T.districtEmpty}
+               </option>
+-              {/* die gewählte Stadt zuerst, die anderen bleiben wählbar (Plan 0036, E7) */}
++              {/* nur das Netz der gewählten Stadt, sie zuerst (Plan 0036, E7; Plan 0039, E8) */}
+               {districtGroups(city).map((g) => (
+                 <optgroup key={g.region} label={g.name}>
+                   {g.districts.map((d) => (
+-- 
+2.43.0
+
+diff --git a/scripts/pipeline/lib/discover-sources.ts b/scripts/pipeline/lib/discover-sources.ts
+index 78f0d3a3..2505e91c 100644
+--- a/scripts/pipeline/lib/discover-sources.ts
++++ b/scripts/pipeline/lib/discover-sources.ts
+@@ -34,6 +34,7 @@ const BASE: readonly SourceUse[] = [{ quelle: "klaerfall" }, { quelle: "sammelka
+ export const DISCOVER_SOURCES: Readonly<Record<RegionId, readonly SourceUse[]>> = {
+   fuerth: [...BASE, { quelle: "kikudoo" }],
+   nuernberg: [...BASE, { quelle: "kikudoo" }],
++  duesseldorf: [...BASE, { quelle: "navigator", params: { einrichtungId: 39 } }, { quelle: "kikudoo" }],
+ };
+ 
+ /** Plattform-Quelle (eigener Abruf); nicht `isPlatform` aus `lib/site-crawl.ts` (Plattform-Host einer URL) */

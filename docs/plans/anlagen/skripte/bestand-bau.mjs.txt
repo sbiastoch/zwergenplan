@@ -1,0 +1,11 @@
+// Bestand aus Rohdateien bauen: ZP_LAND=DE-NW node bestand-bau.mjs <kopie> <raw-ordner> <katalog.yaml> <ziel offers.json>
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+const [, , wt, rawDir, cat, out] = process.argv; const P = `${wt}/scripts/pipeline`;
+const { buildFromState, nightlyWindow } = await import(`${P}/lib/build-offers.ts`); const { readCatalog } = await import(`${P}/io/files.ts`); const { loadFreeDays } = await import(`${P}/io/holidays.ts`);
+const today = "2026-12-27"; const span = nightlyWindow(today).freeDaysSpan; const freeDays = await loadFreeDays(span.from, span.to);
+const catalog = readCatalog(cat); const raws = Object.fromEntries(readdirSync(rawDir).map((f) => [f.replace(".json", ""), JSON.parse(readFileSync(`${rawDir}/${f}`, "utf8"))]));
+const r = buildFromState({ raws, catalog, previous: undefined, resting: undefined, today, freeDays, generatedAt: process.env.ZP_STAND ?? "2026-12-27T18:00:00+01:00", sources: {}, rejected: [] });
+console.log("Fehler", r.report.errors.length, r.report.errors.slice(0, 6)); const due = new Set(catalog.filter((p) => p.region === "duesseldorf").map((p) => p.id));
+const o = r.file?.offers ?? []; const d = o.filter((x) => due.has(x.providerId)); const by = {}; for (const x of d) by[x.providerId] = (by[x.providerId] ?? 0) + 1;
+console.log("Angebote", o.length, "Düsseldorf", d.length, "von", Object.keys(by).length, "Anbietern; Termine", d.reduce((n, x) => n + x.sessions.length, 0), "Kurse", d.filter((x) => x.format === "kurs").length, "ohne Ende", d.filter((x) => x.format === "kurs" && x.endKnown === false).length); console.log(by);
+if (r.file) writeFileSync(out, JSON.stringify(r.file));

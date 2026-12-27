@@ -1,0 +1,20 @@
+# Düsseldorfer Einträge des alten Katalogs an den heutigen hängen; Felder, die es nicht mehr gibt, fallen weg
+import sys,re
+alt,neu,out=sys.argv[1:4]
+text=open(alt,encoding="utf8").read()
+blocks=re.split(r"(?m)^(?=- id: )",text)
+keep=[b for b in blocks if re.search(r"(?m)^  region: duesseldorf\s*$",b)]
+res=[]
+for b in keep:
+    lines=b.rstrip("\n").split("\n"); o=[]; skip=None
+    for l in lines:
+        ind=len(l)-len(l.lstrip())
+        if skip is not None:
+            if l.strip()=="" or ind>skip: continue
+            skip=None
+        if re.match(r"\s+follow:\s*$",l): skip=ind; continue
+        if re.match(r"\s+follow: \{",l) or re.match(r"  partChars:",l): continue
+        o.append(l)
+    res.append("\n".join(o))
+base=open(neu,encoding="utf8").read().rstrip("\n")
+open(out,"w",encoding="utf8").write(base+"\n"+"\n".join(res)+"\n"); print(len(res),"Einträge")

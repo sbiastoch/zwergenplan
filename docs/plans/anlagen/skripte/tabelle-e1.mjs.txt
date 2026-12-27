@@ -1,0 +1,15 @@
+// Zählt Urteile aus guete.mjs nach der Tabelle in Plan 0075, E1, und zeigt, was sie anders zählt als „falsch oder nein“.
+// node tabelle-e1.mjs <urteile.jsonl …>
+import { readFileSync } from "node:fs";
+const F = ["titel","termine","beginn","ende","alter","preis","anmeldung","plaetze","ort","text"];
+for (const f of process.argv.slice(2)) {
+  const L = readFileSync(f,"utf8").split("\n").filter(Boolean).map(JSON.parse).filter(x=>x.urteil);
+  const falsch = (x)=>F.filter(k=>x.urteil[k].urteil==="falsch"); const widerspruch = (x)=>x.urteil.widerspruch_website||F.some(k=>x.urteil[k].urteil==="widerspruch");
+  const A = L.filter(x=>falsch(x).length||x.urteil.kleinkind==="nein");
+  console.log("\n#####",f.split("/").pop(),"| geprüft",L.length,"| falsch oder nein:",A.length);
+  console.log("davon Website widerspricht sich:",A.filter(widerspruch).map(x=>`${x.id}(${falsch(x)})`).join(" "));
+  const nf=L.filter(x=>!x.urteil.gefunden); console.log("nicht gefunden",nf.length); for(const x of nf) console.log("  ",x.id,x.provider,"|",x.title.slice(0,50),"| eigene",x.eigene,"| falsch",falsch(x).join(","));
+  const ub=L.filter(x=>["termine","beginn"].some(k=>x.urteil[k].urteil==="unbelegt")); console.log("Tag/Beginn unbelegt",ub.length);
+  for(const x of ub) console.log("  ",x.id,x.provider,"|",x.title.slice(0,50),"| eigene",x.eigene,"| gefunden",x.urteil.gefunden,"| falsch:",falsch(x).join(",")||"-","\n      ",["termine","beginn"].filter(k=>x.urteil[k].urteil==="unbelegt").map(k=>`${k}: ${(x.urteil[k].grund??"").slice(0,260)}`).join("\n       "));
+  console.log("Widerspruch gesamt",L.filter(widerspruch).length);
+}

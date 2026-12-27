@@ -1,0 +1,18 @@
+// Zeilen mit Tag oder Uhrzeit, zu denen der Zustand weder ein Angebot noch einen Grund hat; benachbarte zählen zusammen.
+// node ohne-zuordnung.mjs <repo> <raw-ordner> <fetch-ordner> [zeigen|fehlt]
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+const [, , repo, rawDir, fetchDir, show] = process.argv;
+const lib = (f) => import(`${repo}/scripts/pipeline/lib/${f}.ts`);
+const { linesOf, isSection } = await lib("passages"); const { packKeys, parseRanges } = await lib("lines"); const { namesDay, namesClock } = await lib("text-dates"); const { isSeriesHead, parseDateLine } = await lib("series");
+let units = 0, lost = 0, held = 0, groups = 0, lines = 0; const per = {};
+for (const f of readdirSync(rawDir).sort()) {
+  const id = f.replace(".json", ""); const j = JSON.parse(readFileSync(`${rawDir}/${f}`, "utf8")); const file = `${fetchDir}/${id}.txt`; const byKeys = new Map();
+  if (existsSync(file)) for (const p0 of readFileSync(file, "utf8").split(/^(?=## (?:Seite \d+: |Kandidaten))/m).map((p) => p.replace(/\n+$/, ""))) for (const p of [p0, p0.replace(/^## Seite \d+: /, "## Seite 1: ")]) for (const t of [p, `${p}\n`]) { const L = linesOf(t); byKeys.set(packKeys(L.map((l) => l.key)), L); }
+  for (const [unit, u] of Object.entries(j.units ?? {})) {
+    if (!u.read) continue; units++; if (u.held || u.pending) held++; const L = byKeys.get(u.read.lines); if (!L) { lost++; if (show === 'fehlt') console.log(`${existsSync(file) ? 'Text da  ' : 'kein Text'} | ${id} | ${unit.slice(0, 100)} | ${u.status} ${u.pending ? 'pending' : ''} ${u.held ? 'held' : ''} | ${u.read.other ? 'mit' : 'ohne'} Auslassungen | ${u.events.length} Events | gelesen ${u.read.whole}`); continue; }
+    const told = new Set(); for (const s of [...u.read.at, ...Object.values(u.read.other ?? {})]) for (const [a, b] of parseRanges(s) ?? []) for (let n = a; n <= b; n++) told.add(n);
+    const reasons = new Set(); for (const s of Object.values(u.read.other ?? {})) for (const [a, b] of parseRanges(s) ?? []) for (let n = a; n <= b; n++) reasons.add(n);
+    let open = false, head = false; L.forEach((l, i) => { const n = i + 1; const text = l.text; if (isSeriesHead(text)) head = reasons.has(n); if (told.has(n) || (head && parseDateLine(text))) { open = false; return; } if (isSection(text) || !(namesDay(text) || namesClock(text))) return; lines++; if (!open) { groups++; per[id] = (per[id] ?? 0) + 1; if (show) console.log(`${id} | ${unit.slice(0, 90)} | ${n}: ${text.slice(0, 140)}`); } open = true; });
+  }
+}
+console.log({ units, held, "ohne passenden Text": lost, "Zeilen ohne Zuordnung": lines, Stellen: groups }); console.log(per);

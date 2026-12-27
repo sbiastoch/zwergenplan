@@ -1,0 +1,4 @@
+// Welche gespeicherten Seiten haben einen Knopf „Mehr anzeigen/laden“? node mehr-knopf.mjs <ordner …>
+import { readdirSync, readFileSync, statSync } from "node:fs";
+const RX = /<(a|button|input|div|span)\b[^>]*>(?:\s|<[^>]+>)*((?:mehr|weitere)[^<]{0,30}(?:anzeigen|laden|zeigen)|(?:anzeigen|load|show) more|mehr (?:kurse|termine|veranstaltungen|einträge))\s*</gi;
+for (const dir of process.argv.slice(2)) { let n = 0; const walk = (d) => { for (const f of readdirSync(d)) { const p = `${d}/${f}`; if (statSync(p).isDirectory()) walk(p); else if (/\.(html|json)$/.test(f)) { let t = readFileSync(p, "utf8"); if (f.endsWith(".json")) { try { t = JSON.parse(t).body ?? ""; } catch { continue; } } if (typeof t !== "string") continue; const m = [...new Set([...t.matchAll(RX)].map((x) => `${x[1]}:${x[2].trim()}`))]; if (m.length) { n++; console.log("  ", p.replace(dir, ""), m.slice(0, 4).join(" | ")); } } } }; walk(dir); console.log(dir, n); }
