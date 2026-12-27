@@ -67,7 +67,7 @@ Ein eigener Zeitplan wäre schlechter: Geplante Läufe kamen 5 bis 22 Stunden zu
 - **Je Region ein Lauf von `pruefen`** (Matrix, nacheinander, damit nur einer das Kontingent nutzt).
 - **Grenzen je Region:** 150 Minuten, höchstens 3.000 Aufrufe von Haiku und 250 von Opus, gezählt im Befehl. Drei Aufrufe zugleich wie im Nachtlauf. Dieselbe gepinnte `CLI_VERSION`.
 - **Bricht eine Region ab** (`limit`, `auth`, Zeit), wird der Lauf rot, das Issue bleibt, wie es ist, und der nächste Nachtlauf stößt ihn neu an.
-- **Aufwand:** Nürnberg hat 377 Angebote und 603 Stellen. Das kostet etwa 1,90 $ für Haiku und 5 bis 6 $ für Opus und dauert rund eine Stunde. Düsseldorf hat 1.038 Angebote und 279 Stellen: rund 14 $ und anderthalb Stunden.
+- **Aufwand:** Nürnberg hat 377 Angebote und 603 Stellen. Das kostet etwa 1,90 $ für Haiku und 5 bis 6 $ für Opus und dauert rund eine Stunde. Düsseldorf hat 633 Angebote und 279 Stellen: rund 10 $ und knapp eine Stunde.
 
 ADR 0026, Punkt 1 („Zwei Läufe“), bekommt den dritten Lauf als Nachtrag. Punkt 6 verlangt die Kosten als Zeitreihe in `data/kosten.csv`; dieser Lauf schreibt nichts nach `data/`, seine Kosten stehen in der Zusammenfassung des Laufs und im monatlichen Kommentar.
 
@@ -108,7 +108,7 @@ E11 dort wollte jede Seite einmal im Monat ohne Vorwissen neu lesen und beide Le
 - **Jede Nacht ein Dreißigstel und alles Geänderte prüfen** (erster Entwurf von Plan 0075). Dafür bräuchte der Nachtlauf eine Datei mit Prüftagen und Funden, damit einen neuen Datenpfad an sechs Stellen, eine eigene Bremse, eine Frist und eine Regel für wiederkehrende Fehlalarme. Eine falsche Anschrift bei zehn Angeboten fiele trotzdem erst nach Tagen bis Wochen auf.
 - **Ein Fund verschwindet, wenn ihn das Sieb nicht mehr meldet** (zweiter Entwurf). Das Sieb übersieht 8 bis 9 von 23, das Issue hätte also Fehler als erledigt gemeldet, die niemand behoben hat.
 - **Ein geschlossenes Issue macht seine Funde „bekannt“** (zweiter Entwurf). Ein Versehen beim Schließen hätte echte Fehler für immer verschluckt.
-- **Opus für alles.** Es fände auch falsche Preise, Alter und Beschreibungen. In Nürnberg kostete das rund 50 $ im Monat, in Düsseldorf rund 90 $, bei 30 Städten also um die 2.000 $, und es wären je Stadt 1.000 bis 1.300 Aufrufe aus dem Kontingent des Nachtlaufs. Zeigen die 25 Stichproben, dass das Sieb zu viel durchlässt, ist es der nächste Schritt, zuerst für Neues und Geändertes.
+- **Opus für alles.** Es fände auch falsche Preise, Alter und Beschreibungen. In Nürnberg kostete das rund 45 $ im Monat, in Düsseldorf rund 60 $, bei 30 Städten also um die 1.600 $, und es wären je Stadt 900 bis 1.000 Aufrufe aus dem Kontingent des Nachtlaufs. Zeigen die 25 Stichproben, dass das Sieb zu viel durchlässt, ist es der nächste Schritt, zuerst für Neues und Geändertes.
 - **Nur prüfen, was seit dem letzten Mal anders dasteht** (`--gegen`). Das spart weniger, als es klingt: Zwischen dem 27.11. und dem 27.12.2026 blieben von 366 Angeboten nur 76 ganz gleich, allerdings noch mit dem alten Leser, der jede geänderte Seite neu las. Nach drei Monaten mit dem neuen lohnt sich ein zweiter Blick.
 
 ## Schritte
