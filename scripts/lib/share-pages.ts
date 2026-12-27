@@ -5,7 +5,7 @@
  */
 
 import { BASE, SITE_URL } from "../../site.config.ts";
-import { rhythm, uniformTimes, upcomingSessions } from "../../src/domain/agenda.ts";
+import { endUnknown, rhythm, uniformTimes, upcomingSessions } from "../../src/domain/agenda.ts";
 import { providerCategories, providerOffers } from "../../src/domain/directory.ts";
 import { MAX_KEBAB_ID, MAX_LEGACY_OFFER_ID } from "../../src/domain/ids.ts";
 import {
@@ -125,7 +125,7 @@ function whenText(offer: SiteOffer, ref: Date): string {
   if (offer.format === "einmalig") return `${dayLabel(day)} ${parseIsoDate(day).year}, ${clock(first.start)}`;
   if (offer.format === "kurs") {
     const n = offer.sessions.length;
-    return `Kurs ab ${dayLabel(day)}, ${n} ${n === 1 ? "Termin" : "Termine"}`;
+    return `Kurs ab ${dayLabel(day)}${endUnknown(offer) ? "" : `, ${n} ${n === 1 ? "Termin" : "Termine"}`}`;
   }
   const r = rhythm(offer, ref);
   if (!r) return "regelmäßig";

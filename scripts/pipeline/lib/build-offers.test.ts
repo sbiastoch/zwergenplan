@@ -309,6 +309,34 @@ describe("buildOffers", () => {
     expect(second.file?.offers[0]?.age).toEqual({ minMonths: 2, maxMonths: 5 });
   });
 
+  it("nennt die Quelle erstmals alle Termine, fallen die nur gerechneten vergangenen weg (Plan 0070, E3)", () => {
+    const night = (from: string, schedule: unknown, previous?: OffersFile, over: Record<string, unknown> = {}) =>
+      buildOffers(
+        base({
+          ...(previous ? { previous } : {}),
+          horizon: { from, to: "2027-02-12" },
+          generatedAt: `${from}T06:00:00+02:00`,
+          batches: [batch("batch-1", [ev({ title: "PEKiP", format: "kurs", topics: ["pekip"], schedule, ...over })])],
+        }),
+      ).file as OffersFile;
+    // fortgeschrieben auch am 13.10.; später nennt die Seite alle Termine, und an diesem Tag war keiner
+    const rule = { kind: "weekly", weekdays: ["TU"], start: "09:30", from: "2026-10-06", skipHolidays: true };
+    const first = night("2026-10-05", rule);
+    expect(first.offers[0]).toMatchObject({ endKnown: false });
+    const days = ["2026-10-06", "2026-10-20", "2026-10-27"];
+    const dates = days.map((d) => ({ start: `${d}T09:30` }));
+    const second = night("2026-10-19", { kind: "dates", dates }, first);
+    expect(second.offers.map((o) => o.id)).toEqual(first.offers.map((o) => o.id));
+    expect(second.offers[0]?.sessions.map((s) => s.start.slice(0, 10))).toEqual(days);
+    // ebenso, wenn sie nur einen Beginn nennt: Die gerechneten davor gab es nie
+    const begin = night("2026-10-19", { kind: "dates", dates: dates.slice(1, 2) }, first, { openEnd: true });
+    expect(begin.offers.map((o) => o.id)).toEqual(first.offers.map((o) => o.id));
+    expect(begin.offers[0]?.sessions.map((s) => s.start.slice(0, 10))).toEqual(days.slice(1, 2));
+    // steht weiter nur eine Regel da, sagen sie noch, dass der Kurs läuft
+    const still = night("2026-10-19", { ...rule, from: "2026-10-20" }, first);
+    expect(still.offers[0]?.sessions[0]?.start.slice(0, 10)).toBe("2026-10-06");
+  });
+
   it("übernimmt bei der Fortschreibung nur vergangene Termine (verlegter Termin erscheint nicht doppelt)", () => {
     const kurs = (dates: string[]) =>
       ev({
@@ -1193,6 +1221,15 @@ describe("listedAt: zuerst im Zwergenplan (Plan 0043, E1)", () => {
     expect(isNewRun({ ...prev, sessions: next("2026-11-30").sessions }, moved, "2027-02-05")).toBe(false);
   });
 
+  it("isNewRun: kannte der Vorstand nur den Beginn, sind die übrigen Termine kein neuer Durchgang (Plan 0070, E3)", () => {
+    const start = { start: "2026-10-21T10:00:00+02:00", end: "2026-10-21T11:00:00+02:00" };
+    const later = { start: "2027-01-13T10:00:00+01:00", end: "2027-01-13T11:00:00+01:00" };
+    const prev = { format: "kurs" as const, sessions: [start], endKnown: false };
+    expect(isNewRun(prev, { format: "kurs", sessions: [start, later] }, "2027-02-05")).toBe(false);
+    // ohne diesen Beginn ist es der nächste Kurs
+    expect(isNewRun(prev, { format: "kurs", sessions: [later] }, "2027-02-05")).toBe(true);
+  });
+
   it("das Rohformat kennt das Feld nicht: nur der Build setzt es", () => {
     expect(RawEvent.safeParse({ ...ev(), listedAt: "2026-10-05T06:00:00+02:00" }).success).toBe(false);
     expect(RawEvent.safeParse(ev()).success).toBe(true);
@@ -1450,7 +1487,12 @@ describe("Der Bestand erinnert sich (Plan 0068)", () => {
     expect(endKnown({ format: "regelmaessig" })).toBeUndefined();
   });
 
-  it("endKnown beim Vereinigen: nur bekannt, wenn beide Fassungen das Ende nennen", () => {
+  it("endKnown: Ist nur der Beginn belegt, erscheint er allein und das Ende ist unbekannt (Plan 0070, E3)", () => {
+    const { offers } = night("2026-10-07", [course({ schedule: dates(DAYS.slice(1, 2)), openEnd: true })]).file;
+    expect(offers.map((o) => [o.endKnown, o.sessions.length])).toEqual([[false, 1]]);
+  });
+
+  it("endKnown beim Vereinigen: Es gilt die Fassung mit dem späteren letzten Termin", () => {
     const open = { ...ev().schedule, weekdays: ["TU"], start: "10:00", end: "11:00", from: DAYS[0], until: undefined };
     const until = { ...open, until: "2026-11-24" };
     const merged = (a: unknown, b: unknown) =>
@@ -1466,6 +1508,25 @@ describe("Der Bestand erinnert sich (Plan 0068)", () => {
     const [both] = merged(dates(DAYS), until);
     expect(both?.endKnown).toBe(true);
     expect(both?.sessions.at(-1)?.start.slice(0, 10)).toBe("2026-11-24");
+    // Nennt eine Fassung nur den Beginn, bleibt das Ende der anderen bekannt (Plan 0070, E3)
+    const start = course({ schedule: dates(DAYS.slice(1, 2)), openEnd: true });
+    for (const pair of [
+      [start, course({ schedule: dates(DAYS) })],
+      [course({ schedule: dates(DAYS) }), start],
+    ]) {
+      const { offers } = night("2026-10-07", pair).file;
+      expect(offers.map((o) => [o.endKnown, o.sessions.length])).toEqual([[true, DAYS.length]]);
+    }
+    // auch unter einem anderen Titel: Gemeinsam haben beide dann nur den Beginn
+    const later = DAYS.slice(1);
+    const other = course({ title: "Babymassage, dienstags 10 Uhr", schedule: dates(later.slice(0, 1)), openEnd: true });
+    for (const pair of [
+      [other, course({ schedule: dates(later) })],
+      [course({ schedule: dates(later) }), other],
+    ]) {
+      const { offers } = night("2026-10-07", pair).file;
+      expect(offers.map((o) => [o.endKnown, o.sessions.length])).toEqual([[true, later.length]]);
+    }
   });
 
   it("nach einer neuen Fassung gilt einmal ihr Wortlaut, danach hält er wieder (E3)", () => {

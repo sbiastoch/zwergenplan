@@ -22,6 +22,7 @@ import {
   summarizeCosts,
 } from "../lib/cost.ts";
 import type { CourseReading } from "../lib/course-unit.ts";
+import { type Attached, withAttached } from "../lib/details.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited } from "../lib/fetch.ts";
 import { gatedUnits } from "../lib/id-gate.ts";
@@ -31,7 +32,7 @@ import type { ProviderRaw } from "../lib/raw.ts";
 import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
-import type { fetchInputs } from "./fetch-inputs.ts";
+import type { fetchDetail, fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
   readPreviousOffers,
@@ -98,6 +99,7 @@ export interface NightlyOptions {
   rawPagesFile?: string;
   /** für Tests: Abruf und Ferien ohne Netz */
   fetch?: typeof fetchInputs;
+  fetchDetail?: typeof fetchDetail;
   freeDays?: typeof loadFreeDays;
 }
 
@@ -118,11 +120,15 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const plan = planFetch(catalog, { today: o.today, ...(o.only ? { only: o.only } : {}) });
   // erst hier geladen: fetch-inputs zieht Playwright nach, das Tests mit Fake-Abruf nicht brauchen
   const fetchAll = o.fetch ?? (await import("./fetch-inputs.ts")).fetchInputs;
+  const fetchOne: typeof fetchDetail =
+    o.fetchDetail ?? (async (url, keep) => (await import("./fetch-inputs.ts")).fetchDetail(url, keep));
   const kept: RawPage[] = [];
   const fetched = await fetchAll(plan, catalog, o.today, o.rawPagesFile ? { keep: (page) => kept.push(page) } : {});
   const fetchedAt = o.now();
   // gleich nach dem Abruf: Das Archiv liegt so auch vor, wenn später das Modell oder der Build scheitert (Plan 0066, E3)
-  const rawPages = o.rawPagesFile ? saveRawPages(kept, { file: o.rawPagesFile, fetchedAt }) : undefined;
+  const archive = () => (o.rawPagesFile ? saveRawPages(kept, { file: o.rawPagesFile, fetchedAt }) : undefined);
+  let rawPages = archive();
+  const listed = kept.length;
   const inputDir = join(o.runDir, "fetch");
   mkdirSync(inputDir, { recursive: true });
   for (const [id, text] of Object.entries(fetched.texts)) writeFileSync(join(inputDir, `${id}.txt`), `${text}\n`);
@@ -150,6 +156,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   let brake: BrakeKind | undefined;
   let cached = 0;
   const units: NonNullable<NightlyReport["units"]> = {};
+  const attached: Record<string, Record<string, Attached>> = {};
   const migrations: Record<string, string> = {};
   const gaps: NonNullable<NightlyReport["gaps"]> = {};
   const span = nightlyWindow(o.today).freeDaysSpan;
@@ -194,6 +201,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           signal: controller.signal,
           keyParts: o.keyParts,
           ...(o.reading ? { reading: o.reading } : {}),
+          fetchDetail: (unit, url) =>
+            fetchOne(url, (page) => kept.push({ provider: provider.id, unit, url, art: "html", ...page })),
           // dieselben Grenzen wie vor jedem Anbieter, jetzt vor jeder Einheit und vor dem zweiten Versuch
           mayContinue: mayGo,
           ...(o.strongRetry ? { mayRetry: mayGo } : {}),
@@ -210,6 +219,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         if (r.kind === "done") {
           results[provider.id] = r.result;
           units[provider.id] = r.units;
+          if (r.attached) attached[provider.id] = r.attached;
           if (r.migration) migrations[provider.id] = r.migration;
           if (r.gaps) gaps[provider.id] = r.gaps;
           // verwaiste Einheiten (geänderte URL) entfallen mit Hinweis (E6; Arch-Review 2 und 3, m1)
@@ -241,6 +251,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       }
     },
   );
+  // Detailseiten kamen erst beim Lesen dazu (Plan 0070, E2)
+  if (kept.length > listed) rawPages = archive();
   // Auch die zuletzt laufenden Anbieter können die Grenze reißen (E8: erreicht → rot)
   brake ??= brakeHit(calls, brakes);
 
@@ -273,7 +285,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       generatedAt,
       freeDays,
       sources,
-      inputs: fetched.inputs,
+      inputs: Object.fromEntries(
+        Object.entries(fetched.inputs).map(([id, input]) => [id, withAttached(input, attached[id])]),
+      ),
       judge: o.judge,
       signal: judgeSignal,
       mayJudge: (own) => inTime() && judgeBrakeHit(own) === undefined,

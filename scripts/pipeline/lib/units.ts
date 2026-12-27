@@ -72,8 +72,8 @@ export function unitsOf(p: Anbieter, opts: { candidates: boolean; hadKandidaten:
 
 /**
  * Katalogauszug einer Einheit für Schlüssel und Nachricht (E3, Nachtrag 1): der Eintrag ohne `notes`; `programme` nennt
- * alle Seiten außer `use: info` und `blocked`, `hint` aber nur bei den Seiten der Einheit (eigene Seite und Beilagen),
- * bei `kandidaten` bei keiner. So extrahiert eine geänderte `hint` nur ihre Einheit neu; eine neue oder gestrichene
+ * alle Seiten außer `use: info` und `blocked`, `hint` und `detail` aber nur bei den Seiten der Einheit (eigene Seite und
+ * Beilagen), bei `kandidaten` bei keiner. So extrahiert eine geänderte `hint` nur ihre Einheit neu; eine neue oder gestrichene
  * Seite ändert den Auszug aller Einheiten (bewusst, Review 3, M3). `reader` fehlt bei allen: Ob eine Seite einen festen
  * Leser hat, geht die anderen nichts an, und im Schlüssel der eigenen steht seine Version (Plan 0069, E1).
  * Kein gültiger Katalogeintrag: Bei `coveredBy` kann `programme` leer sein. Geprüft wird gegen den vollen Eintrag.
@@ -83,9 +83,9 @@ export function unitExcerpt(p: Anbieter, unit: UnitDef): Anbieter {
   const { notes: _notes, ...rest } = p;
   const programme = p.programme.flatMap(({ reader: _reader, ...g }, i) => {
     if (!active(g)) return [];
-    if (own.has(i) || g.hint === undefined) return [g];
-    const { hint: _hint, ...withoutHint } = g;
-    return [withoutHint];
+    if (own.has(i)) return [g];
+    const { hint: _hint, detail: _detail, ...other } = g;
+    return [other];
   });
   return { ...rest, programme };
 }

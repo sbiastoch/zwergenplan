@@ -51,8 +51,17 @@ export const RawEvent = OfferFields.pick({
    * Antwortschema lässt das Feld weg (`ExtractResponse`), sonst könnte das Modell IDs vergeben.
    */
   keepIds: z.record(Instant, z.string().min(1)).optional(),
+  /**
+   * Kurs, zu dem die Quelle kein Ende nennt: `schedule` enthält nur den belegten Beginn (Plan 0070, E3). Setzt der Code
+   * beim Prüfen der Antwort, nie das Modell.
+   */
+  openEnd: z.literal(true).optional(),
 });
 export type RawEvent = z.infer<typeof RawEvent>;
+
+/** Kurs mit einer Wochen- oder Monatsregel, zu der die Quelle weder Enddatum noch Anzahl nennt (Plan 0068, E1) */
+export const isOpenCourse = ({ format, schedule: s }: Pick<RawEvent, "format" | "schedule">): boolean =>
+  format === "kurs" && s.kind !== "dates" && s.until === undefined && s.count === undefined;
 
 export const ProviderCheck = z.strictObject({
   status: z.enum(["ok", "keine-termine", "fehler"]),
@@ -230,12 +239,21 @@ export const UnitState = z
     partsHash: z.string().min(1).optional(),
     held: Held.optional(),
     problems,
+    /**
+     * Was an den Detailseiten der letzten Lesung nicht stimmte (Plan 0070, E2), nur für den Wächter: eine war gestört oder
+     * gesperrt, oder ein Kurs blieb ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
+     */
+    detailsFailing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
   })
   .superRefine((r, ctx) => {
     stateRules(r, ctx);
     klasseRules(r, ctx);
-    if (r.inputHash === undefined && [r.partsHash, r.held, r.problems].some((x) => x !== undefined))
-      ctx.addIssue({ code: "custom", message: "partsHash, held und problems nur mit inputHash", path: ["partsHash"] });
+    if (r.inputHash === undefined && [r.partsHash, r.held, r.problems, r.detailsFailing].some((x) => x !== undefined))
+      ctx.addIssue({
+        code: "custom",
+        message: "partsHash, held, problems und detailsFailing nur mit inputHash",
+        path: ["partsHash"],
+      });
     if (r.removedAt !== undefined && (r.status !== "fehler" || r.inputHash !== undefined || r.events.length > 0))
       ctx.addIssue({
         code: "custom",

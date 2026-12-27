@@ -34,6 +34,9 @@ describe("Titel der Vorschau: Rhythmus statt nächster Termin (Plan 0026, E3)", 
 
   it("Kurs mit Beginn und Zahl der Termine", () => {
     expect(offerPreview(byTitle("PEKiP-Gruppe Herbst"), GENERATED_AT).when).toBe("Kurs ab Di 13. Okt., 8 Termine");
+    // ohne bekanntes Ende keine Zahl (Plan 0070, E5)
+    const open = { ...byTitle("PEKiP-Gruppe Herbst"), endKnown: false as const };
+    expect(offerPreview(open, GENERATED_AT).when).toBe("Kurs ab Di 13. Okt.");
   });
 
   it("wöchentlich mit Uhrzeit über den Wechsel auf Winterzeit (25.10.)", () => {

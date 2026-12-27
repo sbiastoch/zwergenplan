@@ -74,6 +74,19 @@ describe("watchFindings (Plan 0048, E10)", () => {
     expect(watchIssue(findings, today)).toContain("<!-- waechter: nachtlauf:rohseiten -->");
   });
 
+  it("seite auch, wenn seit der zweiten Nacht eine Detailseite fehlt (Plan 0070, E2)", () => {
+    const missing = (since: string): Partial<UnitState> => ({
+      detailsFailing: { reason: "Detailseite X fehlt", since },
+    });
+    expect(find({ a: v2({ [A]: ok(missing("2026-10-27T03:00:00+01:00")) }) })).toEqual([]);
+    const since = "2026-10-26T03:00:00+01:00";
+    const finding = { subject: "a", kind: "seite", page: A, reason: "Detailseite X fehlt", since };
+    expect(find({ a: v2({ [A]: ok(missing(since)), [B]: ok() }) })).toEqual([finding]);
+    // scheitert die Terminseite selbst, zählt nur das
+    const both = failing(since, missing(since));
+    expect(find({ a: v2({ [A]: both, [B]: ok() }) })).toEqual([{ ...finding, reason: "HTTP 503" }]);
+  });
+
   it("sprung je Anbieter mit beiden Zahlen, im Marker mit seiner Kennung (Plan 0068, E4)", () => {
     const jumps = [{ provider: "schwimmschule-beispiel", before: 8, after: 481 }];
     const findings = watchFindings({ raws: {}, catalog: [], discover: [], today, ...quiet, jumps });

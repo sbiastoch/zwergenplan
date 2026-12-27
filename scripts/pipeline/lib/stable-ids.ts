@@ -20,7 +20,10 @@ import type { ReadOffer } from "./wording.ts";
 
 export type Draft = Omit<Offer, "id">;
 /** Was der Vergleich zweier Fassungen braucht: auch ein ruhender Eintrag hat das (Plan 0061, E2) */
-export type Comparable = Pick<Draft, "providerId" | "venueId" | "title" | "format" | "age" | "sessions" | "sourceKey">;
+export type Comparable = Pick<
+  Draft,
+  "providerId" | "venueId" | "title" | "format" | "age" | "sessions" | "sourceKey" | "endKnown"
+>;
 
 /**
  * Ruhendes Angebot für Durchgang 2 der Zuordnung (Plan 0061, E2). Strukturgleich mit `RestingEntry` aus
@@ -187,11 +190,24 @@ function sameSessions(a: Comparable, b: Comparable, from: string): boolean {
   );
 }
 
+/** Kurs, von dem nur der Beginn belegt ist (ADR 0048); eine gerechnete Reihe hat mehr Termine */
+const onlyBegin = (o: Comparable) => o.endKnown === false && o.sessions.length === 1;
+
+/**
+ * Kennt eine Fassung eines Kurses nur den Beginn, zählt, ob die andere genauso beginnt: Mehr Termine haben sie nicht
+ * gemeinsam, und nach dem Beginn liegt keiner davon mehr im Fenster (Plan 0070, E3).
+ */
+function sameBegin(a: Comparable, b: Comparable): boolean {
+  const [x] = a.sessions;
+  const [y] = b.sessions;
+  return (onlyBegin(a) || onlyBegin(b)) && x !== undefined && y !== undefined && minuteOf(x) === minuteOf(y);
+}
+
 /**
  * Ein Angebot in zwei Fassungen (Plan 0038, E1; ADR 0031; Plan 0061, E1): gleicher Anbieter, Ort und Format, nicht
  * durch den Schlüssel des Anbieters getrennt (Plan 0069, E10), verträgliches Alter, gleicher Kerntitel und gleiche
- * Termine im gemeinsamen Fenster ab `from` (`sameSessions`; vergangene Kurstermine nennt nicht jede Fassung). Gilt
- * gleich für Dubletten im Build und Zwillinge.
+ * Termine im gemeinsamen Fenster ab `from` (`sameSessions`; vergangene Kurstermine nennt nicht jede Fassung) oder, wenn
+ * eine nur ihn kennt, derselbe Beginn. Gilt gleich für Dubletten im Build und Zwillinge.
  */
 export function sameOfferTwice(a: Comparable, b: Comparable, from: string): boolean {
   return (
@@ -201,7 +217,7 @@ export function sameOfferTwice(a: Comparable, b: Comparable, from: string): bool
     a.format === b.format &&
     compatibleAge(a.age, b.age) &&
     sameCoreTitle(a.title, b.title) &&
-    sameSessions(a, b, from)
+    (sameBegin(a, b) || sameSessions(a, b, from))
   );
 }
 
@@ -214,10 +230,13 @@ export function unionSessions(...lists: ReadonlyArray<readonly Session[]>): Sess
 /**
  * Kursfortschreibung: nur wirklich vergangene Termine (vor `from`), nie abgesagte künftige (ADR 0022, Review m2). Trägt
  * der Kurs eine Nummer, nennt ihn die Quelle als Ganzes: Ergänzt wird dann nur, was vor ihrem ersten Termin liegt
- * (Plan 0069, E10); ein verlegter Termin stünde sonst zweimal da, sobald er vorbei ist.
+ * (Plan 0069, E10); ein verlegter Termin stünde sonst zweimal da, sobald er vorbei ist. Kannte der Vorstand kein Ende,
+ * waren seine Termine nur gerechnet. Sie fallen weg, sobald die Quelle alle nennt oder den Beginn (Plan 0070, E3). Bis
+ * dahin sagen sie noch, dass der Kurs schon läuft.
  */
 export function withPastSessions(old: Comparable, next: Draft, from: string): Session[] {
   if (old.format !== "kurs" || next.format !== "kurs") return next.sessions;
+  if (old.endKnown === false && (next.endKnown || onlyBegin(next))) return next.sessions;
   const [first] = next.sessions;
   const named = (s: Session) => next.sourceKey !== undefined && first !== undefined && minuteOf(s) >= minuteOf(first);
   const past = old.sessions.filter((s) => berlinDay(s.start) < from && !named(s));

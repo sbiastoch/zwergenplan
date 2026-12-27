@@ -75,6 +75,8 @@ function unitFindings(providerId: string, page: string, u: UnitState, today: str
     out.push({ subject: providerId, kind: "gesperrt", page, reason: u.reason ?? "gesperrt", since: u.klasseSince });
   else if (u.status === "fehler" && sinceYesterday(u.failingSince, today))
     out.push({ subject: providerId, kind: "seite", page, reason: u.reason ?? "Fehler", since: u.failingSince });
+  else if (u.detailsFailing && sinceYesterday(u.detailsFailing.since, today))
+    out.push({ subject: providerId, kind: "seite", page, ...u.detailsFailing });
   if (u.pending)
     out.push({
       subject: providerId,

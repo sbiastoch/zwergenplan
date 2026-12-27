@@ -534,6 +534,44 @@ describe("runNightly: Archiv der Rohseiten (Plan 0066, E3)", () => {
     expect(reportOf(dirsOf.runDir)).toMatchObject({ rawPages: r.rawPages });
   });
 
+  it("Detailseiten kommen beim Lesen dazu und stehen am Ende auch darin (Plan 0070, E2)", async () => {
+    const dirsOf = tempData();
+    const rawPagesFile = join(dirsOf.dataDir, "..", "rohseiten", "seiten.zpr");
+    const DETAIL = "https://example.org/kurs?id=1";
+    const linking: typeof keeping = async (plan, catalog, today, opts) => {
+      const r = await keeping(plan, catalog, today, opts);
+      const [unit] = r.inputs["familientreff-beispiel"]?.units ?? [];
+      if (unit) unit.details = [DETAIL];
+      return r;
+    };
+    const sizes: number[] = [];
+    const { extractor } = fakeExtractor();
+    const r = await runNightly({
+      ...options(dirsOf, (input, signal) => {
+        sizes.push(readFileSync(rawPagesFile).byteLength);
+        return extractor(input, signal);
+      }),
+      fetch: linking,
+      fetchDetail: async (url, keep) => {
+        keep?.({ status: 200, finalUrl: url, body: "Kurs" });
+        return { url, art: "html", ok: true, text: "Kurs", ms: 1 };
+      },
+      rawPagesFile,
+    });
+    const plain = tempData();
+    const without = await runNightly({
+      ...options(plain, fakeExtractor().extractor),
+      fetch: keeping,
+      rawPagesFile: join(plain.dataDir, "..", "rohseiten", "seiten.zpr"),
+    });
+    if (!r.rawPages || !("pages" in r.rawPages) || !without.rawPages || !("pages" in without.rawPages))
+      throw new Error("Archiv fehlt");
+    // schon vor dem ersten Aufruf liegt es da, am Ende eine Seite größer
+    expect(sizes.length).toBeGreaterThan(0);
+    expect(r.rawPages.pages).toBe(without.rawPages.pages + 1);
+    expect(r.rawPages.bytes).toBe(readFileSync(rawPagesFile).byteLength);
+  });
+
   it("lässt sich die Datei nicht schreiben, läuft die Nacht normal zu Ende und nennt den Fehler", async () => {
     const dirsOf = tempData();
     const rawPagesFile = join(dirsOf.dataDir, "offers.json", "seiten.zpr");
@@ -1054,6 +1092,30 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(again.seen).toEqual([]);
     expect(j2.seen).toEqual([]);
     expect(idsByTitle(dirsOf)).toEqual(now);
+  });
+
+  it("der Richter sieht auch die Detailseiten, die das Modell mitlas (Plan 0070, E2)", async () => {
+    const { dirsOf } = await baseline();
+    const DETAIL = "https://example.org/kurs?id=1";
+    const j = fakeJudge(sameByNumber);
+    const plain = fakeFetch([]);
+    await gateNight(dirsOf, {
+      judge: j.judge,
+      extra: {
+        fetch: async (plan, catalog) => {
+          const r = await plain(plan, catalog);
+          for (const u of r.inputs[PROVIDER]?.units ?? []) if (u.id === UNIT_A) u.details = [DETAIL];
+          return r;
+        },
+        fetchDetail: async (url) => ({ url, art: "html", ok: true, text: "Vom 15.01. bis zum 09.04.", ms: 1 }),
+      },
+    });
+    const [input] = j.seen;
+    expect(input?.text).toMatch(
+      /\n\n## Seite 2: https:\/\/example\.org\/kurs\?id=1 \(html\)\nVom 15\.01\. bis zum 09\.04\.$/,
+    );
+    // an den Kopfzeilen teilt er große Texte
+    expect(input?.layout?.pageUrls).toEqual([UNIT_A.replace("seite:", ""), DETAIL]);
   });
 
   it.each(["fehlerhaft", "entfallen"] as const)("Richter %s: IDs fallen weg, Grund im Bericht", async (kind) => {

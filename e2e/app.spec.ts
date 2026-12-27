@@ -2,6 +2,7 @@
 import type { Page } from "@playwright/test";
 import { expect, mapSettled, startPreloads, test } from "./fixtures.ts";
 import { expectAccessible, expectMobileUx } from "./mobile-ux.ts";
+import { rewriteSite } from "./rewrite-site.ts";
 
 // Der Tab „Anbieter“ zeigt die Anbieterkarte, Kacheln aus tests/fixtures/karte/ (Plan 0055, E8)
 test.use({ tiles: "mock" });
@@ -376,16 +377,6 @@ test("ungültiges Geburtsdatum wird erklärt und nicht gespeichert", async ({ pa
  */
 test.describe("Eine Kategorie je Angebot (Plan 0037)", () => {
   const pill = (page: Page, title: string) => offers(page).filter({ hasText: title }).locator(".pill");
-
-  /** `site.json` aus dem Netz, vor dem Ausliefern umgeschrieben; die Seite bleibt Black-Box (wie `saveCopies`). */
-  async function rewriteSite(page: Page, change: (offers: Array<Record<string, unknown>>) => void) {
-    await page.route("**/data/site.json", async (route) => {
-      const response = await route.fetch();
-      const site = (await response.json()) as { offers: Array<Record<string, unknown>> };
-      change(site.offers);
-      await route.fulfill({ response, json: site });
-    });
-  }
 
   test("a) ohne Filter trägt das Babykonzert seine Hauptkategorie, im Detail ebenso", async ({ page }) => {
     await expect(pill(page, "Babykonzert im Advent")).toHaveText("Kultur & Kreativ");

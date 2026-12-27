@@ -316,6 +316,33 @@ describe("validateDataset", () => {
     expect(errorsOf(mutate((_o, p) => Object.assign(prog(p, 0), { reader: "vhs" })))).toContain("reader");
   });
 
+  const listed = (over: object) =>
+    errorsOf(
+      mutate((_o, p) => Object.assign(prog(p, 0), { url: "https://example.org/kurse/", kind: "html", ...over })),
+    );
+
+  it.each([
+    ["Infoseite", { use: "info" }],
+    ["PDF", { kind: "pdf" }],
+    ["Seite mit festem Leser", { reader: "fbs" }],
+    ["andere Website", { detail: "https://anderswo.example/kurs?id=" }],
+    ["ohne Pfad: träfe jeden Link", { detail: "https://example.org/" }],
+  ])("Katalog 0070: detail an: %s → Fehler", (_name, over) => {
+    expect(listed({ detail: "https://example.org/kurs?id=", ...over })).toContain(
+      "programme.0.detail: detail nur an einer Terminseite",
+    );
+  });
+
+  it("Katalog 0070: Ist detail keine Adresse, nennt die Prüfung das, statt abzubrechen", () => {
+    expect(listed({ detail: "kurs?id=" })).toMatch(/programme\.0\.detail: Invalid URL/);
+    expect(listed({ detail: "https://example.org/kurs?id=", url: "kurse" })).toMatch(/programme\.0\.url: Invalid URL/);
+  });
+
+  it("Katalog 0070: detail an einer Terminseite ist gültig, auch mit Browser", () => {
+    expect(listed({ detail: "https://example.org/kurs?id=" })).toBe("");
+    expect(listed({ detail: "https://example.org/kurs/", render: "browser" })).toBe("");
+  });
+
   it("Katalog 0031: skipCrawl setzt die Terminseiten-Regel begründet aus (Nutzerentscheid)", () => {
     const r = mutate((_o, p) => {
       Object.assign(prog(p, 0), { use: "info" });

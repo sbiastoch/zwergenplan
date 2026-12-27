@@ -443,6 +443,10 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "openEnd": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [

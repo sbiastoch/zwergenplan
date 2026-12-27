@@ -4,7 +4,7 @@
  * Zeiten in UTC (…Z) – eindeutig über die Zeitumstellung, kein VTIMEZONE nötig.
  */
 
-import { sessionIndex } from "./agenda.ts";
+import { endUnknown, sessionIndex } from "./agenda.ts";
 import { sessionKey } from "./ics-paths.ts";
 import type { CollectionItem, IcsContext, IcsSource } from "./ics-types.ts";
 import type { Offer, Session } from "./schema.ts";
@@ -72,7 +72,7 @@ function description(offer: Offer, ctx: IcsContext): string {
     offer.summary,
     "",
     `Anbieter: ${ctx.providerName}`,
-    `Art: ${FORMAT_TEXT[offer.format]}`,
+    `Art: ${FORMAT_TEXT[offer.format]}${endUnknown(offer) ? ", weitere Termine beim Anbieter" : ""}`,
     offer.registration === "mit-anmeldung" ? "Anmeldung erforderlich" : "Ohne Anmeldung",
     offer.cost === "kostenlos" ? "Kostenlos" : `Kostenpflichtig${offer.price ? `: ${offer.price}` : ""}`,
     `Infos: ${offer.url}`,
@@ -81,7 +81,7 @@ function description(offer: Offer, ctx: IcsContext): string {
 }
 
 function vevent(offer: Offer, session: Session, index: number, ctx: IcsContext): string[] {
-  const numbered = offer.format === "kurs" && offer.sessions.length > 1;
+  const numbered = offer.format === "kurs" && offer.sessions.length > 1 && !endUnknown(offer);
   const title = numbered ? `${offer.title} (${index + 1}/${offer.sessions.length})` : offer.title;
   return [
     "BEGIN:VEVENT",

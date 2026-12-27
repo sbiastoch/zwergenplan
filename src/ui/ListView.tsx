@@ -4,7 +4,7 @@
  * gruppiert, die Karten dann mit Datum (Plan 0043, E4, E7).
  */
 import type { ReactNode } from "react";
-import { courseRunning, type Occurrence } from "../domain/agenda.ts";
+import { courseEnding, type Occurrence } from "../domain/agenda.ts";
 import type { ListGroup } from "../domain/listing.ts";
 import type { Origin } from "../domain/reach.ts";
 import { isSoon } from "../domain/saved.ts";
@@ -70,8 +70,8 @@ export function ListView({
             )}
             {group.items.map((item) => {
               const soon = savedExtras !== undefined && isSoon(item, savedExtras.now);
-              const followUp =
-                savedExtras && courseRunning(item.offer, savedExtras.now) ? savedExtras.onFollowUp : undefined;
+              const ends = savedExtras && courseEnding(item.offer, savedExtras.now);
+              const followUp = ends ? savedExtras.onFollowUp : undefined;
               return (
                 <OfferCard
                   key={item.offer.id}

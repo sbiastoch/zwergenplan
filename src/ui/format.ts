@@ -5,7 +5,15 @@
 import type { PositionProblem } from "../data/geolocation.ts";
 import type { LoadFailure } from "../data/site.ts";
 import { type AgeCheck, fittingSessions } from "../domain/age.ts";
-import { courseProgress, rhythm, sessionIndex, uniformTimes, upcomingSessions, weekDays } from "../domain/agenda.ts";
+import {
+  courseProgress,
+  endUnknown,
+  rhythm,
+  sessionIndex,
+  uniformTimes,
+  upcomingSessions,
+  weekDays,
+} from "../domain/agenda.ts";
 import type { CalendarSelection } from "../domain/calendar.ts";
 import type { DateRange, Daytime } from "../domain/date-range.ts";
 import { MONTHS, monthShort, plural, timeRange, WD_SHORT, weekdayName } from "../domain/labels.ts";
@@ -163,6 +171,11 @@ export function endsLabel(sessions: readonly Session[]): string {
 /** Hinweis über „Früher eingestellt“, wenn nichts Neues in der Liste steht (Plan 0043, E4) */
 export const NOTHING_NEW = `In den letzten ${NEW_DAYS} Tagen kam nichts Neues dazu.`;
 
+/** Hinweis im Detail an einem laufenden Kurs, der nicht mehr auf der Seite steht (Plan 0070, E5) */
+export function unlistedNote(unlistedSince: string): string {
+  return `Seit ${dayDots(unlistedSince)} finden wir diesen Kurs nicht mehr auf der Website des Anbieters.`;
+}
+
 /** Letzte Zeile im Detail (Plan 0043, E5): „Im Zwergenplan seit 22. Oktober“ */
 export function listedSince(listedAt: string): string {
   return `Im Zwergenplan seit ${dayMonth(berlinIsoDate(listedAt))}`;
@@ -246,10 +259,14 @@ function rhythmLabel(offer: SiteOffer, now: Date): string {
   return r.weekly ? `Jeden ${weekdayName(r.weekday)}` : `${weekdayName(r.weekday)}s`;
 }
 
+/** Kurs ohne genanntes Ende: keine Zahl, sonst stünde dort „1 Termin“ (`endUnknown`, Plan 0070, E5) */
+const OPEN_COURSE = "Kurs · mehrere Termine";
+
 /** Fakt der Kachel. Kurse zählen am gezeigten Termin: am Start „8 Termine“, sonst und in der Merkliste „Termin 3 von 8“ */
 export function formatFact(offer: SiteOffer, session: Session, now: Date, numbered = false): string {
   if (offer.format === "einmalig") return "Einmalig";
   if (offer.format === "regelmaessig") return rhythmLabel(offer, now);
+  if (endUnknown(offer)) return OPEN_COURSE;
   const index = sessionIndex(offer, session);
   if (numbered || index > 0) return `Kurs · Termin ${index + 1} von ${offer.sessions.length}`;
   return `Kurs · ${plural(offer.sessions.length, "Termin", "Termine")}`;
@@ -257,6 +274,7 @@ export function formatFact(offer: SiteOffer, session: Session, now: Date, number
 
 /** Hauptzeile eines Kurses im Detail: was ab jetzt vom ganzen Kurs bleibt; nie „noch 0 von 8“ (H8). */
 function courseLine(offer: SiteOffer, now: Date): string {
+  if (endUnknown(offer)) return OPEN_COURSE;
   const { total, remaining } = courseProgress(offer, now);
   const all = `Kurs mit ${plural(total, "Termin", "Terminen")}`;
   if (remaining === 0) return `${all} – vorbei`;
@@ -274,7 +292,8 @@ export function whenLabels(offer: SiteOffer, now: Date, birthDate?: string): { m
   if (!first || !last) return { main: "", sub: "" };
   if (offer.format === "einmalig") return { main: longDate(sessionDay(first)), sub: `${timeRange(first)} Uhr` };
   if (offer.format === "kurs") {
-    const range = `${shortDate(sessionDay(first))} bis ${shortDate(sessionDay(last))}`;
+    const start = shortDate(sessionDay(first));
+    const range = endUnknown(offer) ? `ab ${start}` : `${start} bis ${shortDate(sessionDay(last))}`;
     return {
       main: courseLine(offer, now),
       sub: uniformTimes(offer.sessions) ? `${range}, jeweils ${timeRange(first)}` : range,
@@ -333,6 +352,9 @@ function dayDotsInYear(instant: string, now: Date): string {
 export function calendarLoaded(count: number): string {
   return `Kalenderdatei mit ${plural(count, "Termin", "Terminen")} geladen`;
 }
+
+/** Kalender-Toast bei einem Kurs ohne genanntes Ende: Die Zahl klänge nach dem ganzen Kurs (Plan 0070, E5) */
+export const OPEN_CALENDAR = "Kalenderdatei geladen, weitere Termine beim Anbieter";
 
 /** Toast nach „Alle Termine“ im Detail (Plan 0018, E4): nennt die Altersgrenze, wenn die Reihe gekürzt ist. */
 export function seriesToast({ sessions, from, until }: ExportSelection, now: Date): string {

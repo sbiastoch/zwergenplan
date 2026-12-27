@@ -555,6 +555,11 @@
     display: grid;
     gap: 12px;
   }
+  /* „Seit … finden wir diesen Kurs nicht mehr auf der Website …“ unter den Terminen (Plan 0070, E5) */
+  .unlisted {
+    margin: 12px 0 0;
+    font-weight: 700;
+  }
   /* „Im Zwergenplan seit …“: ganz dezent ganz unten (Plan 0043, E5) */
   .listed-since,
   .ai-note {

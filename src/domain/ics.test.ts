@@ -42,6 +42,13 @@ describe("icsForSeries", () => {
     expect(icsForSeries(pekip, ctxFor(pekip.id))).toBe(ics); // deterministisch
   });
 
+  it("nennt ohne bekanntes Ende keine Zahl, dafür den Weg zu weiteren Terminen (Plan 0070, E5)", () => {
+    const [first] = parseEvents(icsForSeries({ ...pekip, endKnown: false }, ctxFor(pekip.id)));
+    expect(first?.summary).toBe(pekip.title);
+    expect(first?.description).toContain("Art: Kurs, weitere Termine beim Anbieter");
+    expect(parseEvents(ics)[0]?.description).not.toContain("weitere Termine");
+  });
+
   it("nutzt CRLF und faltet lange Zeilen", () => {
     expect(ics.endsWith("\r\n")).toBe(true);
     expect(ics.split("\r\n").every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true);

@@ -1,0 +1,50 @@
+# ADR 0048 – Kurse zeigen nur belegte Termine
+
+Status: **angenommen** (2026-12-26, mit Plan 0070), Nutzerentscheide 7 und 8 zu Plan 0065 vom 2026-12-26.
+
+- **Ändert** ADR 0026, Punkt 2, und ADR 0033: Der Nachtlauf verfolgt Links jetzt in einem Fall (Punkt 1).
+- **Ergänzt** ADR 0025: Eine Programmseite im Katalog kann mit `detail` nennen, wo ihre Kurse einzeln stehen.
+- **Ändert** ADR 0022, Nachtrag „Schlüssel des Anbieters“: Vergangene Termine kommen nur aus einem Vorstand, dessen Ende bekannt war (Punkt 5).
+- **Ergänzt** ADR 0041: Der Richter bekommt die Detailseiten (Punkt 4). Nach `grenze` und nach einem Einbruch wird eine Seite mit Detailseiten neu gelesen, statt ihr altes Ergebnis noch einmal vorzulegen (Punkt 6). Welche Detailseiten gerade fehlen, gehört zur Fassung (Punkt 2).
+- **Ergänzt** ADR 0031 und ADR 0044, je Punkt 1: Kennt eine Fassung eines Kurses nur den Beginn, zählt der gemeinsame Beginn (Punkt 5).
+- **Ändert** ADR 0046, Punkt 1: Nennt eine von zwei Seiten das Ende, ist es bekannt. Die Website bekommt `endKnown` und `unlistedSince` (Punkt 6).
+- **Ändert** ADR 0003: Die Nummer im Kalendertitel („3/12“) entfällt bei unbekanntem Ende.
+
+## Kontext
+
+Bei 15 von 355 Angeboten nannte die gelesene Seite kein Kursende. Der Build schrieb diese Kurse ein Jahr weit fort: 710 Termine, ein Drittel aller Kurstermine, die niemand angekündigt hatte. Nachgesehen an den echten Seiten hatten neun davon 10 bis 15 Termine, die auf einer verlinkten Detailseite standen. Vier waren in Wahrheit Wochengruppen, zwei gab es so nicht. Den Beginn erfand das Modell in 19 von 35 Fällen, meist als „heute“.
+
+## Entscheidung
+
+1. **Detailseiten nach Muster im Katalog.** Nennt eine Terminseite `detail` (den Anfang der Adressen ihrer Kursseiten), holt der Nachtlauf die passenden Links dieser Seite: höchstens 20, höchstens zwei Minuten lang, einen Schritt weit und nur dann, wenn er die Seite ohnehin neu liest (`scripts/pipeline/lib/details.ts`). Terminseite und Detailseiten gehen in einem Aufruf ans Modell. Termine, Ende und Preis gelten nach der Detailseite, der Platzstand nur nach der Terminseite, denn die Detailseite kommt nicht jede Nacht. `url` eines Kurses ist seine Detailseite, `sourceUrl` bleibt die Terminseite, denn an ihr hängen Wächter, ID-Gate und laufende Kurse.
+2. **Ist eine Detailseite gestört oder leer, gilt die Lesung als unvollständig.** Die Kurse der Liste erscheinen trotzdem. Welche Detailseiten fehlen, gehört zum Schlüssel der Eingabe und zur Fassung (`RefreshContext.missing`, `scripts/pipeline/lib/refresh.ts`). Fehlen in der nächsten Nacht dieselben, gilt das Ergebnis deshalb ohne neuen Aufruf weiter. Kommt eine zurück oder fällt eine andere aus, liest der Lauf die Seite neu, und das ID-Gate prüft. Eine Detailseite, die es nicht mehr gibt (404, 410) oder die `robots.txt` sperrt, hält nichts auf.
+   - Das Wächter-Issue nennt ab der zweiten Nacht je Terminseite den ersten Befund und die Zahl der übrigen: eine gestörte oder gesperrte Detailseite oder einen Kurs, der trotz `detail` ohne Ende bleibt. Dann heißen die Adressen vielleicht inzwischen anders. Der Befund steht auch da, wenn das Ergebnis selbst zurückgehalten ist.
+3. **Ein Kurs ohne genanntes Ende bekommt nur, was auf der Seite steht** (`scripts/pipeline/lib/stated-start.ts`). Der Reihe nach:
+   - Kannte die letzte Lesung derselben Seite sein Ende, gelten ihre Termine weiter.
+   - Steht der erste Termin mit Tag und Monat auf der Seite, bleibt dieser eine Termin, und das Ende gilt als offen (`openEnd` in `data/raw/`). Nennt die Seite ein Jahr dazu, muss es stimmen.
+   - Kannte die letzte Lesung nur diesen Beginn, gilt er weiter. Läuft der Kurs schon, nennt das Modell nämlich oft den nächsten Termin, und der steht nicht auf der Seite.
+   - Sonst ist es kein Kurs, sondern eine Wochengruppe (`regelmaessig`).
+4. **Das entscheidet Code beim Lesen, nicht der Build.** Eine Regel im Build änderte beide Vergleichsstände des ID-Gates zugleich, und es sähe einen Verlust nicht. `openEnd` setzt nur der Code; das Antwortschema kennt es nicht.
+5. **Gerechnete Termine werden nie Vergangenheit.** War das Ende im Vorstand unbekannt, übernimmt der Build aus ihm keine vergangenen Termine, sobald die neue Lesung alle Termine nennt oder den belegten Beginn. Sonst zählte ein Kurs für immer mehr Termine, als er hatte, oder begänne zu früh. Kommen zum bekannten Beginn die übrigen Termine dazu, ist der Kurs nicht „neu“. Nennt eine von zwei Seiten nur den Beginn und die andere alle Termine, ist es ein Kurs, wenn beide gleich beginnen (`sameOfferTwice`).
+6. **Die App nennt dann keine Zahl und kein Ende** (`endUnknown` in `src/domain/agenda.ts`): „Kurs · mehrere Termine“, „ab Mo 11.1.“ und der Link „Weitere Termine beim Anbieter“. Fehlt ein laufender Kurs auf allen Seiten, steht im Detail seit wann.
+
+## Alternativen
+
+- **Weiter fortschreiben und nur kennzeichnen** („voraussichtlich“). Verworfen: Eltern planen mit den Terminen, und der Kalender kennt kein „voraussichtlich“. Bei Evi Reich stand der falsche Wochentag.
+- **Detailseiten einzeln in den Katalog.** Verworfen: Kurse wechseln jedes Halbjahr, und der Katalog wäre nach wenigen Monaten falsch.
+- **Allen Links folgen.** Verworfen: Das holt Impressum, Blog und fremde Kurse, und das Modell liest mehr Falsches.
+- **Alle Detailseiten jede Nacht holen,** um Änderungen sofort zu sehen. Verworfen: Der Aufwand wächst mit jedem Anbieter. Ändert sich ein Termin, ändert sich meist auch die Liste.
+- **Ohne Detailseite beim alten Stand bleiben** (so Plan 0065). Verworfen: Eine gestörte Seite hielte alle Kurse der Liste auf.
+- **Einen Kurs ohne belegten Beginn weglassen** (so Plan 0065). Verworfen: Die Wochenzeit stimmt ja. Es fehlt nur, dass es ein Kurs ist.
+
+## Konsequenzen
+
+- **Neu gelesene Kurse haben keine gerechneten Termine mehr,** außer aus Beginn und genanntem Ende. Was vorher gelesen wurde, gilt weiter, bis sich seine Seite ändert, und der Build rechnet es bis dahin fort. Wochengruppen rechnet der Zwergenplan weiter ein Jahr voraus.
+- **Ein Kurs ohne bekanntes Ende fällt nach seinem Beginn von der Merkliste,** auch wenn er weiterläuft (Nutzerentscheid 7). `detail` im Katalog ist der Weg, das zu ändern.
+- **Wird ein Kurs erst nach seinem Beginn zum ersten Mal gelesen,** erscheint er nicht oder als Wochengruppe, je nachdem, welches Datum das Modell nennt. Das trennt erst eine Antwort, die den Beginn eigens nennt oder „unbekannt“ sagt (Plan 0065, Stufe 3).
+- **Ändert sich nur eine Detailseite,** merkt es der Lauf erst mit der nächsten Änderung der Liste.
+- **Fällt eine Detailseite aus und kommt sie wieder,** gilt in beiden Nächten der neue Wortlaut wie bei jeder neuen Fassung (ADR 0046, Punkt 5). Titel dieser Seite können sich also ändern.
+- **Eval und Probe lesen keine Detailseiten** (`pnpm eval`, `pnpm pipeline extract`). Was das Modell aus Liste und Detailseiten macht, zeigt nur ein Trockenlauf des Nachtlaufs.
+- **Die Regel ist keine neue Fassung.** Sie greift bei allen Anbietern, sobald eine Seite neu gelesen wird, und dann ohne ID-Gate. In 15 Nächten kostete das keine zusätzliche ID eines Anbieters, dessen Seiten bleiben. Wer sie ändert, misst das wieder oder erhöht `INPUT_EPOCH`.
+- **Verlängert ein Anbieter einen Kurs und nennt kein Ende mehr,** gilt das alte Ende weiter, bis er wieder eins nennt.
+- **Zurücknehmen nur durch Abschalten, nie durch einen Revert.** Kennt das Schema `detail`, `openEnd` oder `detailsFailing` nicht mehr, sind Katalog oder Rohdaten ungültig, und der Nachtlauf bricht ab.

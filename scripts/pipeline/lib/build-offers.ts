@@ -10,6 +10,7 @@ import type { Source } from "./candidate.ts";
 import { birthCohort, cohortAge } from "./cohort.ts";
 import {
   expansionWindow,
+  isOpenCourse,
   isV2,
   type ProviderCheck,
   type ProviderRaw,
@@ -448,12 +449,8 @@ function fromRaw(e: RawEvent, checkedAt: string, input: BuildInput, label: strin
     sourceUrl: e.sourceUrl,
     ...(e.sourceKey === undefined ? {} : { sourceKey: e.sourceKey }),
   };
-  const { schedule } = e;
   // nur bei Kursen: Nennt die Quelle das Ende? Einzeltermine, Enddatum oder Anzahl (Plan 0068, E1)
-  const endKnown =
-    e.format === "kurs"
-      ? { endKnown: schedule.kind === "dates" || schedule.until !== undefined || schedule.count !== undefined }
-      : {};
+  const endKnown = e.format === "kurs" ? { endKnown: !(e.openEnd ?? isOpenCourse(e)) } : {};
   // Einzeltermine je Termin, sonst am ersten Termin (ein Kurs passt zum Alter bei Beginn, ADR 0007)
   return e.format === "einmalig"
     ? young.map((s) => ({ ...base, ...capped(s), sessions: [s] }))
@@ -491,13 +488,19 @@ function predecessorOf(
   return first && { offer: first, byKey: false };
 }
 
+const lastStart = (o: Draft) => Date.parse(o.sessions.at(-1)?.start ?? "");
+
 /**
- * Termine einer zweiten Fassung dazu. Das Ende eines Kurses ist dann nur bekannt, wenn beide es nennen, sonst gälte
- * eine bis zum Horizont fortgeschriebene Reihe als belegt (Plan 0068, E1).
+ * Termine einer zweiten Fassung dazu. Ob das Ende des Kurses bekannt ist, sagt die Fassung mit dem späteren letzten
+ * Termin: Eine bis zum Horizont fortgeschriebene Reihe gilt nicht als belegt (Plan 0068, E1), und wer nur den Beginn
+ * nennt, macht das Ende der anderen nicht unbekannt (Plan 0070, E3).
  */
 function withSessions(offer: Draft, other: Draft, sessions: Draft["sessions"]): Draft {
   const union = { ...offer, sessions: unionSessions(offer.sessions, sessions) };
-  return offer.endKnown === undefined ? union : { ...union, endKnown: offer.endKnown && other.endKnown !== false };
+  if (offer.endKnown === undefined || other.endKnown === undefined) return union;
+  const [own, theirs] = [lastStart(offer), lastStart(other)];
+  const endKnown = own === theirs ? offer.endKnown || other.endKnown : own > theirs ? offer.endKnown : other.endKnown;
+  return { ...union, endKnown };
 }
 
 /** Schlüssel des Anbieters für ein Angebot aus zwei Fassungen: Es genügt, wenn eine ihn nennt (Plan 0069, E10). */
@@ -621,7 +624,7 @@ const NEW_RUN_GAP_DAYS = 14;
  * nennen, hängen sonst bei jedem neuen Monatstermin wieder „Neu“ an (Arch-Review M1).
  */
 export function isNewRun(
-  previous: Pick<Offer, "format" | "sessions">,
+  previous: Pick<Offer, "format" | "sessions" | "endKnown">,
   next: Pick<Offer, "format" | "sessions">,
   previousHorizonTo: string,
 ): boolean {
@@ -630,6 +633,9 @@ export function isNewRun(
   const firstNew = next.sessions.find((s) => !known.has(Date.parse(s.start)));
   const last = previous.sessions.at(-1);
   if (firstNew === undefined || last === undefined) return false;
+  // Stand dort nur der belegte Beginn, sind die übrigen Termine desselben Kurses nicht neu (Plan 0070, E3)
+  if (previous.endKnown === false && next.sessions.some((s) => Date.parse(s.start) === Date.parse(last.start)))
+    return false;
   const day = berlinDay(firstNew.start);
   return day <= previousHorizonTo && day >= addDays(berlinDay(last.start), NEW_RUN_GAP_DAYS);
 }

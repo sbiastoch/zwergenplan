@@ -61,9 +61,17 @@ const pageRemoved = (offer: Offer, provider: Provider, raw: ProviderRaw | undefi
   provider.programme.some((g) => raw.units[unitIdOf(g)]?.removedAt !== undefined && fills(g.url, offer.sourceUrl));
 
 /**
+ * Verlinkt das Angebot eine Seite, die nur ihm gehört: ein Kurs mit Nummer (Plan 0069, E9) oder eine Detailseite nach dem
+ * Muster im Katalog (Plan 0070, E2)? Sie verschwindet mit dem Eintrag in der Liste.
+ */
+const linksOwnPage = (offer: Offer, provider: Provider | undefined) =>
+  offer.sourceKey !== undefined ||
+  provider?.programme.some((g) => g.detail !== undefined && offer.url.startsWith(g.detail)) === true;
+
+/**
  * Laufende Kurse des Vorstands, die in `next` fehlen und bleiben, mit dem Lauf, seit dem sie fehlen. Es gehen: Anbieter
- * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt. Ein Kurs mit Nummer des Anbieters
- * verlinkt ab dann auf die Liste: Mit dem Eintrag dort verschwindet auch seine eigene Seite (Plan 0069, E9).
+ * oder Ort nicht mehr im Katalog, Seite entfernt oder von einem Menschen abgelehnt. Wer seine eigene Seite verlinkt
+ * (`linksOwnPage`), verlinkt ab dann die Liste.
  */
 export function runningCoursesToKeep(o: {
   previous: readonly Offer[];
@@ -85,7 +93,7 @@ export function runningCoursesToKeep(o: {
     })
     .map((old) => ({
       ...old,
-      ...(old.sourceKey === undefined ? {} : { url: old.sourceUrl }),
+      ...(linksOwnPage(old, byId.get(old.providerId)) ? { url: old.sourceUrl } : {}),
       unlistedSince: old.unlistedSince ?? o.generatedAt,
     }));
 }

@@ -101,6 +101,7 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
   };
 
   return async (input, signal) => {
+    const withDetails = (text: string) => (input.attached ? `${text}\n\n${input.attached}` : text);
     const ctx = {
       provider: input.provider,
       allowedUrls: input.allowedUrls,
@@ -108,6 +109,8 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
       // Datenhorizont heute + 12 Monate (E5)
       horizon: { from: input.today, to: addMonths(input.today, 12) },
       freeDays: await freeDaysFor(input.today),
+      text: withDetails(input.text),
+      ...(input.previous ? { previous: input.previous } : {}),
     };
     // Große Anbieter in Teilen (lib/split.ts); der Cache-Schlüssel bleibt der des ganzen Anbieters
     const { parts: texts, notes } = splitInput(input.text, partMaxChars, {
@@ -117,7 +120,7 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
     const users = texts.map((text, i) =>
       extractMessage({
         provider: input.excerpt ?? input.provider,
-        text,
+        text: withDetails(text),
         ctx,
         ...(input.unit ? { unit: input.unit } : {}),
         ...(texts.length > 1 ? { part: { index: i + 1, count: texts.length } } : {}),

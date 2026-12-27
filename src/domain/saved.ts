@@ -5,7 +5,7 @@
  * Pipeline-Lauf soll keine Merkliste leeren.
  */
 import { fittingSessions, sessionFit, splitByAge } from "./age.ts";
-import { courseRunning, type Occurrence, shownSession, upcomingSessions } from "./agenda.ts";
+import { courseEnding, courseRunning, type Occurrence, shownSession, upcomingSessions } from "./agenda.ts";
 import type { SessionRule } from "./date-range.ts";
 import { activeFilterCount, applyFilters, EMPTY_FILTER, type FilterState, matchesFilter } from "./filter.ts";
 import { resolveOfferId, resolveProviderId } from "./ids.ts";
@@ -329,7 +329,7 @@ function chipMatches(chip: SavedListChip, item: Occurrence, now: Date): boolean 
       // auch ein laufender Kurs ohne Anmeldung: Dort kann man einfach hingehen (Review m1)
       return offer.registration === "ohne-anmeldung";
     case "laeuft":
-      return courseRunning(offer, now);
+      return courseEnding(offer, now);
     case "kurse":
       return offer.format === "kurs";
     case "regelmaessig":

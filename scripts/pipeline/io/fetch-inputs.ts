@@ -6,6 +6,7 @@
 import { execFile } from "node:child_process";
 import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { type Candidate, isSource } from "../lib/candidate.ts";
+import { detailLinks } from "../lib/details.ts";
 import {
   type AdapterOutcome,
   adapterFailureFor,
@@ -91,11 +92,14 @@ async function fetchTask(
   task: PageTask,
   browser: Pick<ReturnType<typeof browserSession>, "render">,
   keep: Keep,
-): Promise<{ text: string; finalUrl: string }> {
+): Promise<{ text: string; finalUrl: string; details?: string[] }> {
+  const linked = (page: { body: string; finalUrl: string }) =>
+    task.detail ? { details: detailLinks(page.body, page.finalUrl, task.detail) } : {};
   if (task.render === "browser") {
     const page = await browser.render(task.url);
     keep(page);
-    return { text: checked(page.status, programmeText("html", page.body, page.finalUrl)), finalUrl: page.finalUrl };
+    const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
+    return { text, finalUrl: page.finalUrl, ...linked(page) };
   }
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
   const headers =
@@ -106,13 +110,15 @@ async function fetchTask(
           ...task.request?.headers,
         }
       : {};
-  const page = await fetchPage(task.url, { headers, ...(task.request ? { post: task.request.body } : {}) });
+  const post = task.request ? { post: task.request.body } : {};
+  const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
   // Kursliste mit festem Leser (Plan 0069, E4): Er wirft bei fremdem Aufbau, die Seite gilt dann als nicht abgerufen
   return {
     text: task.reader ? renderCourses(READERS[task.reader].read(page.body)) : text,
     finalUrl: page.finalUrl,
+    ...linked(page),
   };
 }
 
@@ -128,7 +134,7 @@ export async function fetchOutcome(
   const started = performance.now();
   const ms = () => Math.round(performance.now() - started);
   try {
-    const { text, finalUrl } = await fetchTask(task, browser, keep);
+    const { text, finalUrl, details } = await fetchTask(task, browser, keep);
     return {
       url: task.url,
       art: artOf(task),
@@ -136,11 +142,21 @@ export async function fetchOutcome(
       text,
       ms: ms(),
       ...(finalUrl && finalUrl !== task.url ? { finalUrl } : {}),
+      ...(details ? { details } : {}),
     };
   } catch (e) {
     const klasse = e instanceof RobotsError ? e.klasse : failureClassOf(e instanceof HttpError ? e.status : undefined);
     return { url: task.url, art: artOf(task), ok: false, reason: reasonOf(e), ms: ms(), klasse };
   }
+}
+
+/**
+ * Eine Detailseite (Plan 0070, E2), abgerufen wie eine Terminseite: robots.txt, Abstand je Host, Fehlerklasse. Sie wartet
+ * kürzer: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute (`MAX_DETAILS_MS`).
+ */
+export function fetchDetail(url: string, keep?: Keep): Promise<PageOutcome> {
+  const browser = { render: () => Promise.reject(new Error("Detailseiten werden ohne Browser abgerufen")) };
+  return fetchOutcome({ url, kind: "html", limits: { timeoutMs: 20_000, retries: 1 } }, browser, keep);
 }
 
 const hostOf = (url: string) => {
@@ -340,6 +356,7 @@ export function unitInputs(
         candidates: [],
         text: r.text,
         allowedUrls: allowedOf(used, []),
+        ...(own.ok && own.details ? { details: own.details } : {}),
       },
     ];
   });

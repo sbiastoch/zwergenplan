@@ -8,6 +8,7 @@
  * Grundsatz: `inputHash` (mit `dated`) ist immer der Schlüssel der Eingabe, aus der `events` stammen. Ein Fehler speichert den
  * neuen Schlüssel also nie; die nächste Nacht versucht es erneut, statt den Fehler zu cachen.
  */
+import { createHash } from "node:crypto";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
 import type { Candidate, Source } from "./candidate.ts";
@@ -34,6 +35,8 @@ export interface FetchedUnit {
   text: string;
   /** erlaubte `sourceUrl` (E4): Seiten, Redirect-Ziele, Kandidaten */
   allowedUrls: readonly string[];
+  /** verlinkte Detailseiten der eigenen Seite (Plan 0070, E1); kein Teil des Schlüssels */
+  details?: readonly string[];
 }
 
 /** Ergebnis des Abrufs eines Anbieters: Einheiten, Beilagen und was auf Anbieterebene bleibt (E2). */
@@ -63,6 +66,8 @@ export interface RefreshContext {
   /** Katalogauszug der Einheit (`unitExcerpt`): geht in den Schlüssel */
   excerpt: Anbieter;
   unit: FetchedUnit;
+  /** Detailseiten, die heute gestört sind (Plan 0070, E2); bekannt erst, wenn die Einheit gelesen werden soll */
+  missing?: readonly string[];
   fetched: Pick<FetchedProvider, "via" | "ownAdapter" | "adapterIssues">;
   /** Zustand der Einheit aus der Vornacht, fehlt bei einer neuen Einheit */
   prev: UnitState | undefined;
@@ -128,13 +133,20 @@ const REMOVED_AFTER_DAYS = 14;
 
 const statusOf = (events: readonly RawEvent[]): "ok" | "keine-termine" => (events.length > 0 ? "ok" : "keine-termine");
 
-/** Schlüssel der Eingabe dieses Laufs (E4) mit dem Auszug der Einheit (Plan 0048, E3). */
+/**
+ * Schlüssel der Eingabe dieses Laufs (E4) mit dem Auszug der Einheit (Plan 0048, E3). Fehlen Detailseiten nur heute,
+ * gehören sie dazu, auch zur Fassung (Plan 0070, E2): Fehlen morgen dieselben, gilt das Ergebnis ohne neuen Aufruf
+ * weiter. Kommt eine wieder, liest der Lauf neu, und das ID-Gate prüft.
+ */
 function keyOf(ctx: RefreshContext): ExtractKey {
-  return extractKey(
+  const key = extractKey(
     { pages: ctx.unit.pages, candidates: ctx.unit.candidates },
     { ...ctx.keyParts, catalog: catalogExcerpt(ctx.excerpt) },
     { today: ctx.today, ...(ctx.abruf ? { fassung: { abruf: ctx.abruf } } : {}) },
   );
+  if (!ctx.missing?.length) return key;
+  const without = `-ohne-${createHash("sha256").update(ctx.missing.join("\n")).digest("hex").slice(0, 8)}`;
+  return { ...key, hash: key.hash + without, parts: key.parts + without };
 }
 
 /** Schlüssel zum Speichern: `dated` nur ab heute und nur, wenn es datierte Bestandteile gibt. */
@@ -302,6 +314,7 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
     partsHash: _ph,
     held: _hd,
     problems: _pr,
+    detailsFailing: _df,
     ...rest
   } = next;
   return {
@@ -322,11 +335,20 @@ const readingOf = ({ model, events, problems }: Reading): Reading => ({
 
 const sameEvents = (a: readonly RawEvent[], b: readonly RawEvent[]) => JSON.stringify(a) === JSON.stringify(b);
 
+type Details = Pick<Extract<ExtractOutcome, { kind: "ok" }>, "detailsFailing">;
+
+/** Befund zu den Detailseiten dieser Lesung; seit wann, bleibt stehen (Plan 0070, E2) */
+const failingOf = ({ prev, now }: RefreshContext, reason: string | undefined): UnitState["detailsFailing"] =>
+  reason === undefined ? undefined : { reason, since: prev?.detailsFailing?.since ?? now };
+/** Er löst den alten auch dann ab, wenn die Lesung zurückgehalten ist: Fehlende Detailseiten sind oft der Grund */
+const withFailing = ({ detailsFailing: _old, ...state }: UnitState, failing: UnitState["detailsFailing"]): UnitState =>
+  failing ? { ...state, detailsFailing: failing } : state;
+
 /** Übernahme neuer Events: Status aus den Events, Fehlerserie, Klasse und pending enden. */
-function adopted(ctx: RefreshContext, key: ExtractKey, reading: Reading): UnitState {
+function adopted(ctx: RefreshContext, key: ExtractKey, reading: Reading & Details): UnitState {
   const { prev, now } = ctx;
   const { events } = reading;
-  return {
+  const next: UnitState = {
     ...readingOf(reading),
     ...stored({ inputHash: key.hash, dated: key.dated }, ctx.today),
     status: statusOf(events),
@@ -336,6 +358,7 @@ function adopted(ctx: RefreshContext, key: ExtractKey, reading: Reading): UnitSt
     ...withSources(ctx),
     partsHash: key.parts,
   };
+  return withFailing(next, failingOf(ctx, reading.detailsFailing));
 }
 
 /**
@@ -352,6 +375,12 @@ function withEmptySince(ctx: RefreshContext, next: UnitState): UnitState {
 function keep(ctx: RefreshContext, next: UnitState, result: RefreshResult): RefreshPlan {
   return { kind: "keep", next: withEmptySince(ctx, next), result };
 }
+
+/**
+ * Detailseiten holt erst der Extraktor. Was zu einem alten Ergebnis gehört, fehlt also heute, und der Richter des
+ * ID-Gates sähe nur die Liste: Solche Einheiten lesen neu, statt `pending` oder `held` vorzulegen (Plan 0070, E2)
+ */
+const hasDetails = (unit: FetchedUnit) => (unit.details?.length ?? 0) > 0;
 
 export function planRefresh(ctx: RefreshContext): RefreshPlan {
   const { prev, unit, now } = ctx;
@@ -392,10 +421,12 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
   const held = prev?.held;
   if (prev && held && sameKey(held, key, ctx.today)) {
     // dieselbe Eingabe wie beim Halten: nach `unklar` kein neuer Aufruf; nach `grenze` oder beim Hinnehmen wieder vorlegen
-    if (held.reason === "grenze" || ctx.acceptHeld) return keep(ctx, adopted(ctx, key, held), "gehalten-uebernommen");
-    return keep(ctx, prev, "gehalten");
+    if (ctx.acceptHeld || (held.reason === "grenze" && !hasDetails(unit)))
+      return keep(ctx, withFailing(adopted(ctx, key, held), prev.detailsFailing), "gehalten-uebernommen");
+    if (held.reason === "unklar") return keep(ctx, prev, "gehalten");
+    return { kind: "extract", key };
   }
-  if (prev?.pending && sameKey(prev.pending, key, ctx.today))
+  if (prev?.pending && !hasDetails(unit) && sameKey(prev.pending, key, ctx.today))
     return keep(ctx, adopted(ctx, key, prev.pending), "pending-uebernommen");
   if (unit.status === "leer") {
     // keine Eingabe, kein Aufruf: bewertet wie eine leere Antwort (der Einbruchschutz gilt auch hier)
@@ -451,19 +482,24 @@ const isCollapse = (old: number, fresh: number) =>
 function adopt(
   ctx: RefreshContext,
   key: ExtractKey,
-  reading: Reading,
+  reading: Parameters<typeof adopted>[2],
 ): { next: UnitState; result: "extrahiert" | "einbruch" | "unveraendert" } {
   const { prev, now } = ctx;
   const old = prev?.inputHash !== undefined ? eventUnits(prev.events, ctx.today) : (ctx.baseline ?? 0);
   const fresh = eventUnits(reading.events, ctx.today);
   // Ein fester Leser liest nachweislich die ganze Liste. Ihr Text ist wegen der Ampeln jede Nacht ein anderer, deshalb
-  // genügt hier der zweite Einbruch in Folge (Plan 0069, E4); dieselbe Eingabe wie beim `pending` käme sonst nie
-  const again = ctx.keyParts.reader !== undefined && prev?.pending?.model === ctx.keyParts.reader;
+  // genügt hier der zweite Einbruch in Folge (Plan 0069, E4); dieselbe Eingabe wie beim `pending` käme sonst nie.
+  // Mit Detailseiten zählt der zweite bei gleicher Eingabe (`hasDetails`), solange alle da sind
+  const again =
+    prev?.pending !== undefined &&
+    (ctx.keyParts.reader !== undefined
+      ? prev.pending.model === ctx.keyParts.reader
+      : hasDetails(ctx.unit) && !ctx.missing?.length && sameKey(prev.pending, key, ctx.today));
   if (isCollapse(old, fresh) && !again) {
     const pending = { ...stored({ inputHash: key.hash, dated: key.dated }, ctx.today), ...readingOf(reading) };
     const next: UnitState =
       prev?.inputHash !== undefined
-        ? { ...prev, pending }
+        ? { ...withFailing(prev, failingOf(ctx, reading.detailsFailing)), pending }
         : {
             events: [],
             status: "fehler",
@@ -553,7 +589,7 @@ export function holdUnit(
   const { inputHash, dated, model } = candidate;
   if (inputHash === undefined || model === undefined) throw new Error("holdUnit: Kandidat ohne inputHash/model");
   return {
-    ...prev,
+    ...withFailing(prev, candidate.detailsFailing),
     held: {
       inputHash,
       ...(dated ? { dated } : {}),

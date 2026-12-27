@@ -7,7 +7,9 @@
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { keepTexts, type Texts } from "../lib/answers.ts";
 import type { CourseReading } from "../lib/course-unit.ts";
+import { type Attached, type DetailPages, withDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, ExtractOutcome, Extractor } from "../lib/extract.ts";
+import type { PageOutcome } from "../lib/fetch.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import { READERS } from "../lib/readers.ts";
 import {
@@ -41,6 +43,8 @@ export interface RefreshOptions {
   keyParts: ExtractKeyParts;
   /** für Seiten mit festem Leser (Plan 0069, E4); ohne werden ihre Einheiten `fehler`. Entdecken und Pflege haben keine */
   reading?: CourseReading;
+  /** Abruf der Detailseiten (Plan 0070, E2); ohne bleibt es bei der Terminseite (Entdecken und Pflege) */
+  fetchDetail?: (unit: string, url: string) => Promise<PageOutcome>;
   /**
    * Darf nach einem Einbruch ein zweiter Versuch mit dem Fallback-Modell laufen (Bremse, Zeitbudget)? Ohne Angabe gibt
    * es keinen und der Einbruch wird zurückgehalten (Entdecken: nie ein Einbruch).
@@ -93,6 +97,8 @@ export type RefreshOutcome =
       dropped?: string[];
       /** Einheiten mit Lücke gegen den Vorzustand (E13) */
       gaps?: Record<string, UnitGap>;
+      /** je Einheit die Detailseiten, die das Modell mitlas (Plan 0070, E2) */
+      attached?: Record<string, Attached>;
     }
   /**
    * Auth oder Limit (E2): fertige Einheiten sind geschrieben, die übrigen unverändert; der Lauf endet geordnet. `gaps` und
@@ -122,8 +128,19 @@ type GapWindow = Parameters<typeof missingFromPrevious>[2];
  * Eine Einheit nach E5: Plan, Extraktion, bei Einbruch ein zweiter Versuch, sonst bei einer Lücke gegen den Vorzustand
  * (E13). Aufrufe landen in `calls`.
  */
-async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRecord[]): Promise<UnitRun> {
-  const plan = planRefresh(ctx);
+async function refreshUnit(
+  o: RefreshOptions,
+  known: RefreshContext,
+  calls: CallRecord[],
+  details?: DetailPages,
+): Promise<UnitRun> {
+  let ctx = known;
+  let plan = planRefresh(ctx);
+  if (plan.kind === "extract" && details) {
+    // Mit denselben fehlenden Detailseiten wie in der Vornacht steht das Ergebnis schon fest (Plan 0070, E2)
+    ctx = { ...ctx, missing: await details.missing(o.signal) };
+    plan = planRefresh(ctx);
+  }
   if (plan.kind === "keep") return { kind: "done", next: plan.next, result: plan.result, called: false };
   if (o.signal.aborted) return { kind: "abgebrochen" };
   const input: ExtractInput = {
@@ -135,6 +152,7 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
     candidates: ctx.unit.candidates,
     allowedUrls: ctx.unit.allowedUrls,
     today: o.today,
+    ...(ctx.prev ? { previous: ctx.prev.events } : {}),
   };
   const tag = (cs: readonly CallRecord[]) => cs.map((c) => ({ ...c, unit: ctx.unit.id }));
   const before = calls.length;
@@ -328,6 +346,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const results: Record<string, UnitResult> = {};
   const warnings: string[] = [];
   const gaps: Record<string, UnitGap> = {};
+  const attached: Record<string, Attached> = {};
   let called = false;
   let stop: { kind: "abort"; abort: "auth" | "limit" } | { kind: "abgebrochen" } | undefined;
   for (const unit of units) {
@@ -356,7 +375,19 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       ...(prev?.held && o.acceptHeld?.(prev.held.since) ? { acceptHeld: true } : {}),
       ...(o.abruf ? { abruf: o.abruf } : {}),
     };
-    const r = await refreshUnit(reader ? { ...once, extractor: readerFor(reader, page, prev) } : o, ctx, calls);
+    const { fetchDetail } = o;
+    const details =
+      unit.details && fetchDetail
+        ? withDetails(o.extractor, unit, unit.details, (url) => fetchDetail(unit.id, url))
+        : undefined;
+    const own = reader
+      ? { ...once, extractor: readerFor(reader, page, prev) }
+      : details
+        ? { ...o, extractor: details.extractor }
+        : o;
+    const r = await refreshUnit(own, ctx, calls, details);
+    const more = details?.attached();
+    if (more) attached[unit.id] = more;
     if (r.kind !== "done") {
       stop = r;
       if (prev) next[unit.id] = prev;
@@ -431,5 +462,6 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
     ...(warnings.length > 0 ? { warnings } : {}),
     ...(dropped.length > 0 ? { dropped } : {}),
     ...withGaps,
+    ...(Object.keys(attached).length > 0 ? { attached } : {}),
   };
 }

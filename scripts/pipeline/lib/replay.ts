@@ -242,11 +242,11 @@ export function wronglyNew(nights: readonly Night[]): { reported: number; known:
   return out;
 }
 
-/** Künftige Termine von Kursen, deren Ende niemand kennt, in der letzten Nacht */
+/** Fortgeschriebene Termine von Kursen, deren Ende niemand kennt, in der letzten Nacht; einer allein ist der belegte Beginn */
 export function openEnded(nights: readonly Night[]): { courses: number; sessions: number } {
   const end = nights.at(-1);
   if (!end) return { courses: 0, sessions: 0 };
-  const open = end.offers.filter((o) => o.format === "kurs" && !endKnown(o));
+  const open = end.offers.filter((o) => o.format === "kurs" && o.sessions.length > 1 && !endKnown(o));
   return { courses: open.length, sessions: open.reduce((n, o) => n + futureStarts(o, end.day).size, 0) };
 }
 

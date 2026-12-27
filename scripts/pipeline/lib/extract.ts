@@ -8,8 +8,9 @@ import { CategoryField, type Provider } from "../../../src/domain/schema.ts";
 import { fromBerlinLocal } from "../../../src/domain/time.ts";
 import { buildOffers } from "./build-offers.ts";
 import { type Candidate, Candidate as CandidateSchema } from "./candidate.ts";
-import { type CourseProblem, type RawContext, RawEvent, validateRaw } from "./raw.ts";
+import { type CourseProblem, RawEvent, validateRaw } from "./raw.ts";
 import { mergeParts } from "./split.ts";
+import { evidencedPart, type ReadPage } from "./stated-start.ts";
 
 export interface ExtractInput {
   /** voller Katalogeintrag: gegen ihn wird die Antwort geprüft (Plan 0048, E3) */
@@ -25,11 +26,15 @@ export interface ExtractInput {
   text: string;
   /** URLs der abgerufenen Seiten in der Reihenfolge des Texts (`## Seite k`); nur ihre Kopfzeilen sind Teilgrenzen */
   pageUrls: readonly string[];
+  /** Detailseiten zu `text` (Plan 0070, E2): Sie bringen keine weiteren Angebote, also gehen sie mit jedem Teil mit */
+  attached?: string;
   candidates: readonly Candidate[];
   /** abgerufene URLs, Redirect-Ziele und Kandidaten-`detailUrl`: nur sie sind als `sourceUrl` erlaubt */
   allowedUrls: readonly string[];
   /** YYYY-MM-DD in Berlin */
   today: string;
+  /** Events der letzten Lesung dieser Einheit: Ein bekanntes Kursende geht nicht verloren (Plan 0070, E3) */
+  previous?: readonly RawEvent[];
   /**
    * Nur das Fallback-Modell, ohne weiteren Fallback: zweiter Versuch nach einem Einbruch (Plan 0032, „Einbruch → ein
    * Versuch mit dem Fallback-Modell“). Die Aufrufe heißen dann `fallback`.
@@ -65,10 +70,20 @@ export interface CallRecord {
 
 export type ExtractOutcome =
   /**
-   * `warnings`: Hinweise aus `validateRaw` (etwa „Kurs ist schon vorbei – entfällt“); `problems`: offene Kurse einer Seite
-   * mit festem Leser (Plan 0069, E8). Beides nur, wenn es welche gibt
+   * `warnings`: Hinweise aus `validateRaw` (etwa „Kurs ist schon vorbei – entfällt“) und `openEnds`, die zu Kursen ohne
+   * Ende (Plan 0070, E3), eigens genannt, weil sie nach dem Vereinigen der Teile nicht neu entstehen; `problems`: offene
+   * Kurse einer Seite mit festem Leser (Plan 0069, E8); `detailsFailing`: was der Wächter über Detailseiten meldet (Plan
+   * 0070, E2). Alles nur, wenn es das gibt
    */
-  | { kind: "ok"; events: RawEvent[]; model: string; warnings?: string[]; problems?: CourseProblem[] }
+  | {
+      kind: "ok";
+      events: RawEvent[];
+      model: string;
+      warnings?: string[];
+      openEnds?: string[];
+      problems?: CourseProblem[];
+      detailsFailing?: string;
+    }
   | { kind: "fehler"; reason: string }
   | { kind: "abort"; abort: "auth" | "limit" };
 
@@ -97,7 +112,9 @@ export interface ExtractKeyParts {
  */
 const ExtractResponse = z.strictObject({
   events: z.array(
-    RawEvent.omit({ providerId: true, via: true, keepIds: true, sourceKey: true }).extend({ category: CategoryField }),
+    RawEvent.omit({ providerId: true, via: true, keepIds: true, sourceKey: true, openEnd: true }).extend({
+      category: CategoryField,
+    }),
   ),
 });
 
@@ -110,13 +127,12 @@ export function extractResponseSchema(): object {
   return schema;
 }
 
-export interface ExtractContext {
+/** Dazu `ReadPage` mit dem gelesenen Seitentext, auch bei aufgeteilter Eingabe dem ganzen (Plan 0070, E3) */
+export interface ExtractContext extends ReadPage {
   provider: Provider;
   allowedUrls: readonly string[];
   /** Kandidaten aus Sammelkalendern: Ein Event mit ihrer `detailUrl` als `sourceUrl` bekommt `via` (E4) */
   candidates: readonly Candidate[];
-  horizon: RawContext["horizon"];
-  freeDays: RawContext["freeDays"];
 }
 
 /** URL-Vergleich ohne Fragment und ohne Schrägstrich am Ende des Pfads. */
@@ -131,13 +147,25 @@ function urlKey(url: string): string {
   }
 }
 
-export type Checked = { ok: true; events: RawEvent[]; warnings: string[] } | { ok: false; errors: string[] };
+export type Checked =
+  | { ok: true; events: RawEvent[]; warnings: string[]; openEnds: string[] }
+  | { ok: false; errors: string[] };
 
 /** Nur die äußere Form; die Felder prüft `validateRaw`. */
 const Outer = z.object({ events: z.array(z.looseObject({})) });
 const CODE_FIELDS = ["providerId", "via"] as const;
-/** Setzt ein fester Leser oder das ID-Gate, nie das Modell: Beide entscheiden vor allem anderen über die ID */
-const ID_FIELDS = ["sourceKey", "keepIds"] as const;
+/** nur was `evidencedPart` braucht; alles Übrige prüft danach `validateRaw` */
+const TimedOutput = z.object({
+  format: RawEvent.shape.format,
+  schedule: RawEvent.shape.schedule,
+  title: RawEvent.shape.title,
+  venueId: RawEvent.shape.venueId,
+});
+/**
+ * Setzen feste Leser, das ID-Gate und `checkExtraction`, nie das Modell. Eigene Liste, weil `checkExtraction` auch Events
+ * prüft, die sie schon tragen.
+ */
+const PIPELINE_FIELDS = ["sourceKey", "keepIds", "openEnd"] as const;
 const label = (i: number, e: Record<string, unknown>) => `events.${i} („${String(e["title"] ?? "?")}“)`;
 const setByCode = (i: number, e: Record<string, unknown>, fields: readonly string[]) =>
   fields.filter((f) => f in e).map((f) => `${label(i, e)}: ${f} setzt der Code, nicht die Antwort`);
@@ -172,7 +200,7 @@ function withoutCoveredBy(p: Extract<Provider, { role: "anbieter" }>): Provider 
 /**
  * Fachliche Prüfung einer Antwort: `validateRaw` nur mit diesem Anbieter, dazu `sourceUrl` aus `allowedUrls` und der
  * Build-Probelauf. `providerId` und `via` setzt der Code (E4), `via` aus dem Kandidaten, dessen `detailUrl` die
- * `sourceUrl` ist.
+ * `sourceUrl` ist. Von einem Kurs ohne Ende bleibt, was belegt ist (Plan 0070, E3).
  */
 export function checkExtraction(output: unknown, ctx: ExtractContext): Checked {
   const outer = Outer.safeParse(output);
@@ -191,9 +219,13 @@ export function checkExtraction(output: unknown, ctx: ExtractContext): Checked {
   });
   if (errors.length > 0) return { ok: false, errors };
   const id = ctx.provider.id;
-  const withCodeFields = events.map((e) => {
+  const openEnds: string[] = [];
+  const withCodeFields = events.map((e, i) => {
     const via = typeof e["sourceUrl"] === "string" ? viaByUrl.get(urlKey(e["sourceUrl"])) : undefined;
-    return { ...e, providerId: id, ...(via ? { via } : {}) };
+    const timed = TimedOutput.safeParse(e);
+    const part = timed.success ? evidencedPart(timed.data, ctx) : undefined;
+    if (part) openEnds.push(`${label(i, e)}: Kurs ohne Ende, ${part.note}`);
+    return { ...e, ...part?.fields, providerId: id, ...(via ? { via } : {}) };
   });
   const r = validateRaw(
     {
@@ -202,9 +234,13 @@ export function checkExtraction(output: unknown, ctx: ExtractContext): Checked {
     },
     { providers: [ctx.provider], expected: [id], horizon: ctx.horizon, freeDays: ctx.freeDays },
   );
-  if (!r.ok) return { ok: false, errors: r.errors };
+  // Dem Modell und dem Bericht erklären sie den Fehler oft, sind aber selbst keiner
+  const hints = openEnds.map((n) => `Hinweis, kein Fehler: ${n}`);
+  if (!r.ok) return { ok: false, errors: [...r.errors, ...hints] };
   const probe = buildProbe(r.batch.events, ctx);
-  return probe.length > 0 ? { ok: false, errors: probe } : { ok: true, events: r.batch.events, warnings: r.warnings };
+  return probe.length > 0
+    ? { ok: false, errors: [...probe, ...hints] }
+    : { ok: true, events: r.batch.events, warnings: [...openEnds, ...r.warnings], openEnds };
 }
 
 /**
@@ -327,10 +363,10 @@ export function callRecordOf(
   };
 }
 
-/** Antwort eines Modells: `checkExtraction`, dazu keine der `ID_FIELDS` (das Antwortschema der CLI nennt sie nicht) */
+/** Antwort eines Modells: `checkExtraction`, dazu keine der `PIPELINE_FIELDS` (das Antwortschema der CLI nennt sie nicht) */
 function checkAnswer(output: unknown, ctx: ExtractContext): Checked {
   const events = Outer.safeParse(output).data?.events ?? [];
-  const errors = events.flatMap((e, i) => setByCode(i, e, ID_FIELDS));
+  const errors = events.flatMap((e, i) => setByCode(i, e, PIPELINE_FIELDS));
   return errors.length > 0 ? { ok: false, errors } : checkExtraction(output, ctx);
 }
 
@@ -383,6 +419,7 @@ export async function runExtraction(p: {
         events: a.checked.events,
         model: a.model,
         ...(a.checked.warnings.length > 0 ? { warnings: a.checked.warnings } : {}),
+        ...(a.checked.openEnds.length > 0 ? { openEnds: a.checked.openEnds } : {}),
       };
     return undefined;
   };
@@ -437,6 +474,7 @@ export async function runExtractionInParts(p: {
   if (users.length === 1 && only !== undefined) return runExtraction({ ...common, user: only });
   const calls: CallRecord[] = [];
   const parts: RawEvent[][] = [];
+  const openEnds: string[] = [];
   const models: string[] = [];
   for (const [i, user] of users.entries()) {
     const label = `${i + 1}/${users.length}`;
@@ -447,6 +485,7 @@ export async function runExtractionInParts(p: {
     if (r.outcome.kind === "fehler")
       return { outcome: { kind: "fehler", reason: `Teil ${label}: ${r.outcome.reason}` }, calls };
     parts.push(r.outcome.events);
+    openEnds.push(...(r.outcome.openEnds ?? []).map((n) => `Teil ${i + 1}: ${n}`));
     if (!models.includes(r.outcome.model)) models.push(r.outcome.model);
   }
   const merged = mergeParts(parts, { ...p.ctx.horizon, freeDays: p.ctx.freeDays });
@@ -458,7 +497,7 @@ export async function runExtractionInParts(p: {
       outcome: { kind: "fehler", reason: `Teile zusammen ungültig: ${checked.errors.slice(0, 3).join("; ")}` },
       calls,
     };
-  const warnings = [...(splitNotes ?? []), ...merged.notes, ...checked.warnings];
+  const warnings = [...(splitNotes ?? []), ...openEnds, ...merged.notes, ...checked.warnings];
   return {
     outcome: {
       kind: "ok",

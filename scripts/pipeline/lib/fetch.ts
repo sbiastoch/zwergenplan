@@ -36,7 +36,7 @@ export function botWall(text: string): string | undefined {
   return hit ? `Bot-Schutz (${hit.name})` : undefined;
 }
 
-/** Text einer abgerufenen Seite je Art. Links werden nie verfolgt und stehen nicht in der Eingabe. */
+/** Text einer abgerufenen Seite je Art. Links stehen nicht in der Eingabe. */
 export function programmeText(kind: PageTask["kind"], body: string, finalUrl: string): string {
   switch (kind) {
     case "html": {
@@ -89,8 +89,11 @@ export const HashesFile = z.record(z.string(), ProviderFetch);
 export type HashesFile = z.infer<typeof HashesFile>;
 
 export type PageOutcome =
-  /** `finalUrl`: Ziel nach Redirects, falls anders (erlaubte `sourceUrl`, Plan 0032, E4) */
-  | { url: string; art: Art; ok: true; text: string; ms: number; finalUrl?: string }
+  /**
+   * `finalUrl`: Ziel nach Redirects, falls anders (erlaubte `sourceUrl`, Plan 0032, E4); `details`: verlinkte
+   * Detailseiten, nur mit `detail` im Katalog (Plan 0070, E1)
+   */
+  | { url: string; art: Art; ok: true; text: string; ms: number; finalUrl?: string; details?: string[] }
   /** `klasse` (Plan 0048, E8) setzt der Abruf dort, wo der Fehler entsteht; den Grundtext parst niemand */
   | { url: string; art: Art; ok: false; reason: string; ms: number; klasse: FailureClass };
 
@@ -99,6 +102,10 @@ export const failureClassOf = (status: number | undefined): FailureClass =>
   status === 404 || status === 410 ? "dauerhaft" : "voruebergehend";
 
 const de = (n: number) => n.toLocaleString("de-DE");
+
+/** Abschnitt einer Seite in der Eingabe; an dieser Kopfzeile trennt `splitInput`, und sie nennt dem Modell die Adresse */
+export const pageSection = (n: number, p: { url: string; art: Art; text: string }): string =>
+  `## Seite ${n}: ${p.url} (${p.art})\n${p.text}`;
 
 /** Eingabe eines Anbieters: normalisierter Text aller Seiten plus Kandidaten, Hash und Status (E3). */
 export function assembleProvider(input: {
@@ -127,7 +134,7 @@ export function assembleProvider(input: {
     return { entry: { ...base, status: "fehler", art: "adapter", reason: input.adapterFailure }, text: "" };
   const fetched = input.pages.flatMap((p) => (p.ok ? [p] : []));
   const doc = [
-    ...fetched.map((p, i) => `## Seite ${i + 1}: ${p.url} (${p.art})\n${p.text}`),
+    ...fetched.map((p, i) => pageSection(i + 1, p)),
     ...(input.candidates.length > 0
       ? [`## Kandidaten (${input.candidates.length})\n${input.candidates.map((c) => JSON.stringify(c)).join("\n")}`]
       : []),

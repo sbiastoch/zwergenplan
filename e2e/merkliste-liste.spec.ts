@@ -8,6 +8,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 import { expectMobileUx } from "./mobile-ux.ts";
+import { patchOffer } from "./rewrite-site.ts";
 
 const FIVE = ["nle21y1x", "lxizt974", "qxdibmkc", "rzzqsvxq", "3zemfuzk"];
 const TREFF = "lxizt974";
@@ -388,6 +389,19 @@ test.describe("Schnellfilter der Liste (Plan 0058)", () => {
     await expect(page.getByRole("button", { name: /^Alle Filter, 3 aktiv/ })).toBeVisible();
     await expect(page.getByTestId("offer")).toHaveCount(0);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("Kurs ohne genanntes Ende: weder „Endet …“ noch „Anschluss suchen“ (Plan 0070, E5)", async ({ page }) => {
+    await patchOffer(page, PEKIP_ID, () => ({ endKnown: false }));
+    await page.clock.setFixedTime(new Date("2026-10-27T08:00:00+01:00"));
+    await preset(page, [PEKIP_ID]);
+    await openList(page, 1);
+    const card = page.getByTestId("offer");
+    await expect(card).toContainText("Kurs · mehrere Termine");
+    await expect(card).not.toContainText("Endet");
+    await expect(card.getByRole("button", { name: /^Anschluss an/ })).toHaveCount(0);
+    await chip(page, "Endet bald").click();
+    await expect(page.getByText("Nichts, was zu deinem Filter passt")).toBeVisible();
   });
 });
 

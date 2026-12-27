@@ -182,6 +182,15 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
     expect(unitExcerpt(more, a)).not.toEqual(unitExcerpt(p, a));
   });
 
+  it("Detailseiten ändern nur den Auszug ihrer Terminseite (Plan 0070, E1)", () => {
+    if (!a || !b || !kand) throw new Error("Einheiten fehlen");
+    const detail = "https://example.org/kurs/";
+    const withDetail = anbieter(programme.map((g) => (g.url.endsWith("/b") ? { ...g, detail } : g)));
+    expect(unitExcerpt(withDetail, a)).toEqual(unitExcerpt(p, a));
+    expect(unitExcerpt(withDetail, kand)).toEqual(unitExcerpt(p, kand));
+    expect(unitExcerpt(withDetail, b).programme.map((g) => g.detail)).toEqual([undefined, detail, undefined]);
+  });
+
   it("ein fester Leser ändert keinen Auszug, auch nicht den der eigenen Seite (Plan 0069, E1)", () => {
     const withReader = anbieter(programme.map((g) => (g.url.endsWith("/a") ? { ...g, reader: "fbs" as const } : g)));
     for (const unit of [a, b, kand]) {

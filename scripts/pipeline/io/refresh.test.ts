@@ -128,9 +128,9 @@ async function run(
     signal: new AbortController().signal,
     keyParts: { prompt: "P", schema: "{}", model: "haiku" },
     freeDays: {},
-    ...opts,
     today: "2026-10-12",
     now: "2026-10-12T03:00:00+02:00",
+    ...opts,
     rawDir: dir,
   });
   const raw = readRaw(dir, provider.id);
@@ -606,6 +606,104 @@ describe("refreshProvider: Lücke je Einheit → zweiter Versuch (Plan 0048, E13
     const { r } = await run({ extractor }, { mayRetry: () => true, fetched: fetchedWith([unit(0), kand]) }, prev);
     expect(r.calls).toHaveLength(2);
     expect(r.kind === "done" && r.gaps).toBeUndefined();
+  });
+});
+
+describe("refreshProvider: Detailseiten (Plan 0070, E2)", () => {
+  const DETAIL = "https://example.org/kurs?id=1";
+  const withDetails = (over: Partial<FetchedUnit> = {}) => fetchedWith([unit(0, { details: [DETAIL], ...over })]);
+  const fetching = (answer: "ok" | "voruebergehend" = "ok") => {
+    const asked: string[][] = [];
+    const fetchDetail: NonNullable<Parameters<typeof refreshProvider>[0]["fetchDetail"]> = async (u, url) => {
+      asked.push([u, url]);
+      const page = { url, art: "html", ms: 1 } as const;
+      return answer === "ok"
+        ? { ...page, ok: true, text: "Vom 15.01.2027 bis zum 09.04.2027" }
+        : { ...page, ok: false, reason: "HTTP 503", klasse: answer };
+    };
+    return { fetchDetail, asked };
+  };
+
+  it("wird die Einheit gelesen, kommen sie mit; ist nichts neu, holt sie niemand", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    const { fetchDetail, asked } = fetching();
+    const { raw } = await run(f, { fetched: withDetails(), fetchDetail });
+    expect(f.seen[0]?.attached).toContain("Vom 15.01.2027 bis zum 09.04.2027");
+    expect(asked).toEqual([[unitId(0), DETAIL]]);
+    const { r } = await run(f, { fetched: withDetails(), fetchDetail }, raw);
+    expect(r).toMatchObject({ kind: "done", result: "unveraendert" });
+    expect(asked).toHaveLength(1);
+  });
+
+  it("der zweite Versuch nach einem Einbruch liest dieselben Seiten", async () => {
+    const f = fake(ok(1, "haiku"), ok(4, "sonnet"));
+    const { fetchDetail, asked } = fetching();
+    const { r } = await run(f, { fetched: withDetails(), fetchDetail, mayRetry: () => true });
+    expect(r).toMatchObject({ kind: "done", result: "extrahiert" });
+    expect(f.seen.map((i) => i.attached !== undefined)).toEqual([true, true]);
+    expect(asked).toHaveLength(1);
+  });
+
+  it("fällt eine aus, gilt die Terminseite, bis alle da sind, ohne neuen Aufruf, solange dieselben fehlen", async () => {
+    const f = fake(ok(4, "haiku", "Neu"), ok(4, "sonnet"));
+    const down = { fetched: withDetails(), fetchDetail: fetching("voruebergehend").fetchDetail };
+    const reason = `Detailseite ${DETAIL} fehlt (HTTP 503)`;
+    const first = await run(f, down);
+    expect(first.u()).toMatchObject({ status: "ok", events: [{ title: "Neu 1" }, {}, {}, {}] });
+    expect(first.u()?.detailsFailing).toEqual({ reason, since: "2026-10-12T03:00:00+02:00" });
+    expect(first.r).toMatchObject({ warnings: [reason] });
+
+    const second = await run(f, { ...down, now: "2026-10-13T03:00:00+02:00", today: "2026-10-13" }, first.raw);
+    expect(second.r).toMatchObject({ kind: "done", result: "unveraendert", called: false });
+    expect(f.seen).toHaveLength(1);
+    // Beginn der Störung bleibt: Der Wächter meldet sie ab der zweiten Nacht
+    expect(second.u()?.detailsFailing).toEqual(first.u()?.detailsFailing);
+
+    const third = await run(f, { fetched: withDetails(), fetchDetail: fetching().fetchDetail }, second.raw);
+    expect(f.seen).toHaveLength(2);
+    expect(third.u()).not.toHaveProperty("detailsFailing");
+    await run(f, { fetched: withDetails(), fetchDetail: fetching().fetchDetail }, third.raw);
+    expect(f.seen).toHaveLength(2);
+  });
+
+  it("ein Einbruch ohne eine Detailseite wird nie ungeprüft übernommen", async () => {
+    const f = fake(ok(1, "haiku"), ok(1, "sonnet"));
+    const down = { fetched: withDetails(), fetchDetail: fetching("voruebergehend").fetchDetail };
+    const first = await run(f, down);
+    expect(first.r).toMatchObject({ result: "einbruch" });
+    expect(first.u()?.pending?.events).toHaveLength(1);
+    const second = await run(f, down, first.raw);
+    expect(second.r).toMatchObject({ result: "einbruch" });
+    expect(second.u()?.events).toHaveLength(4);
+    expect(f.seen).toHaveLength(2);
+  });
+
+  it("nennt die Seite keine Detailseite mehr, bleibt ein Kurs ohne Ende nicht unbemerkt", async () => {
+    const evs = events(4).map((e) => ({ ...e, openEnd: true as const }));
+    const f = fake({ kind: "ok", events: evs, model: "haiku" }, ok(4, "sonnet"));
+    const { fetchDetail, asked } = fetching();
+    const { u } = await run(f, { fetched: withDetails({ details: [] }), fetchDetail });
+    expect(asked).toEqual([]);
+    expect(u()?.detailsFailing?.reason).toMatch(/^Kurs ohne Ende trotz Detailseiten: „.+“ – und 3 weitere$/);
+    // ohne `detail` im Katalog ist es keiner Meldung wert
+    expect((await run(f, { fetchDetail })).u()).not.toHaveProperty("detailsFailing");
+  });
+
+  it("gibt je Einheit weiter, was das Modell mit der Terminseite las, und dem Modell die letzte Lesung", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    const { r } = await run(f, { fetched: withDetails(), fetchDetail: fetching().fetchDetail });
+    const pages = [{ url: DETAIL, text: "Vom 15.01.2027 bis zum 09.04.2027" }];
+    expect(r).toMatchObject({ attached: { [unitId(0)]: { text: f.seen[0]?.attached, pages } } });
+    expect(f.seen[0]?.previous).toEqual(events(4));
+    const { r: without } = await run(f);
+    expect(without).not.toHaveProperty("attached");
+  });
+
+  it("ohne Abruf (Entdecken, Pflege) bleibt es bei der Terminseite", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    await run(f, { fetched: withDetails() });
+    expect(f.seen).toHaveLength(1);
+    expect(f.seen[0]).not.toHaveProperty("attached");
   });
 });
 

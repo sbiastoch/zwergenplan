@@ -8,7 +8,7 @@ import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
 import { coursesOf, renderCourses } from "../lib/source-course.ts";
 import { unitIdOf } from "../lib/units.ts";
-import { fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
+import { fetchDetail, fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
 import { setAbruf } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
@@ -310,6 +310,62 @@ describe("fetchInputs mit festem Leser (Plan 0069, E4)", () => {
       klasse: "dauerhaft",
       reason: expect.stringContaining("HTTP 404"),
     });
+  });
+});
+
+describe("Detailseiten (Plan 0070, E1 und E2)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setAbruf("alt");
+  });
+  const DETAIL = "https://example.org/kurs?id=";
+  const BODY = `<html><body><p>Unsere Kurse</p><a href="/kurs?id=7">PEKiP</a><a href="/kontakt">Kontakt</a></body></html>`;
+  const LINKS = [`${DETAIL}7`];
+  const answer = (status = 200) =>
+    vi.stubGlobal("fetch", async () => new Response(BODY, { status, headers: { "content-type": "text/html" } }));
+
+  it("die Terminseite nennt sie, aus dem Abruf wie aus dem Browser; ohne `detail` nichts", async () => {
+    setAbruf("alt");
+    answer();
+    const task = { url: A, kind: "html", detail: DETAIL } as const;
+    const browser = { render: async () => ({ status: 200, finalUrl: A, body: BODY, contentType: "text/html" }) };
+    expect(await fetchOutcome(task, browser)).toMatchObject({ ok: true, details: LINKS });
+    expect(await fetchOutcome({ ...task, render: "browser" }, browser)).toMatchObject({ ok: true, details: LINKS });
+    expect(await fetchOutcome({ url: A, kind: "html" }, browser)).not.toHaveProperty("details");
+  });
+
+  it("nur die Einheit der eigenen Seite bekommt sie", () => {
+    const listed: PageOutcome = { url: A, art: "html", ok: true, text: "Liste", ms: 1, details: LINKS };
+    const { units } = unitInputs(owner, [listed, ok(PLAETZE), ok(B)], []);
+    expect(units.map((u) => [u.id, u.details])).toEqual([
+      [`seite:${A}`, LINKS],
+      [`seite:${B}`, undefined],
+      ["kandidaten", undefined],
+    ]);
+  });
+
+  it("eine Detailseite wird abgerufen wie jede andere: Text, Antwort fürs Archiv, Fehlerklasse", async () => {
+    setAbruf("alt");
+    answer();
+    const keep = vi.fn();
+    expect(await fetchDetail(`${DETAIL}7`, keep)).toMatchObject({
+      ok: true,
+      url: `${DETAIL}7`,
+      art: "html",
+      text: expect.stringContaining("Unsere Kurse"),
+    });
+    expect(keep.mock.calls).toEqual([[expect.objectContaining({ status: 200, body: BODY })]]);
+    answer(404);
+    expect(await fetchDetail(`${DETAIL}7`)).toMatchObject({ ok: false, klasse: "dauerhaft", reason: "HTTP 404" });
+  });
+
+  it("hängt sie, ist nach 42 s Schluss (zwei Versuche zu 20 s), nicht nach drei Minuten", async () => {
+    const m = manualClock();
+    setAbruf("alt", m.clock);
+    vi.stubGlobal("fetch", async () => new Response(new ReadableStream({ start() {} })));
+    const page = await drive(m, fetchDetail(`${DETAIL}7`));
+    expect(page).toMatchObject({ ok: false, klasse: "voruebergehend" });
+    expect(m.now()).toBe(42_000);
   });
 });
 

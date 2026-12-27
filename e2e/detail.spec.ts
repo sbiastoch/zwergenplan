@@ -5,8 +5,11 @@
 import { readFileSync } from "node:fs";
 import type { Download, Locator, Page, Request } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
+import { expectMobileUx } from "./mobile-ux.ts";
+import { patchOffer } from "./rewrite-site.ts";
 
 const PEKIP = "PEKiP-Gruppe Herbst (Babys geb. Juni–Aug. 2026)";
+const PEKIP_ID = "nle21y1x";
 
 async function openDetail(page: Page, title: string | RegExp) {
   await page.getByRole("heading", { level: 3, name: title }).getByRole("button").click();
@@ -167,6 +170,67 @@ test("laufender Kurs: fehlt in „Entdecken“, gemerkt steht er mit Fortschritt
   await expect(card).toBeVisible();
   // am gezeigten Termin, Di 27.10. ist der dritte von acht
   await expect(card).toContainText("Kurs · Termin 3 von 8");
+});
+
+// Plan 0070, E5: Der Anbieter nennt den Beginn, aber weder Ende noch weitere Termine.
+test.describe("Kurs ohne genanntes Ende (Plan 0070)", () => {
+  /** nur der belegte erste Termin, Di 13.10., 9:30–11:00 */
+  const open = (page: Page) =>
+    patchOffer(page, PEKIP_ID, ({ sessions }) => ({
+      sessions: Array.isArray(sessions) ? sessions.slice(0, 1) : [],
+      endKnown: false,
+    }));
+
+  test("Kachel und Detail nennen weder Zahl noch Ende und verlinken auf die weiteren Termine", async ({ page }) => {
+    await open(page);
+    await page.goto("./");
+    const card = page.getByTestId("offer").filter({ hasText: PEKIP });
+    await expect(card).toContainText("Kurs · mehrere Termine");
+
+    const dialog = await openDetail(page, PEKIP);
+    await expect(dialog.getByText("Kurs · mehrere Termine", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("ab Di 13.10., jeweils 9:30–11:00", { exact: true })).toBeVisible();
+    await expect(dialog.locator("ol.dates li")).toHaveCount(1);
+    const more = dialog.getByRole("link", { name: "Weitere Termine beim Anbieter" });
+    await expect(more).toHaveAttribute("href", "https://example.org/familientreff/pekip-herbst");
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await more.scrollIntoViewIfNeeded();
+      await expectMobileUx(page);
+    }
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      dialog.getByRole("link", { name: "In den Kalender" }).click(),
+    ]);
+    expect(new URL(download.url()).pathname).toMatch(/\/ics\/nle21y1x\.ics$/);
+    await expect(dialog.locator(".toast")).toHaveText("Kalenderdatei geladen, weitere Termine beim Anbieter");
+  });
+
+  test("sind mehrere Termine belegt, steht auch auf dem Knopf darunter keine Zahl", async ({ page }) => {
+    await patchOffer(page, PEKIP_ID, () => ({ endKnown: false }));
+    await page.goto("./");
+    const dialog = await openDetail(page, PEKIP);
+    const rows = dialog.locator("ol.dates li");
+    const before = await rows.count();
+    expect(before).toBeLessThan(8);
+    await dialog.getByRole("button", { name: "Mehr Termine zeigen", exact: true }).click();
+    await expect(rows).toHaveCount(8);
+  });
+
+  test("nennt keine Seite den Kurs mehr, steht das im Detail", async ({ page }) => {
+    await patchOffer(page, PEKIP_ID, () => ({ unlistedSince: "2026-10-21T08:50:40+02:00" }));
+    await reloadAt(page, new Date("2026-10-27T08:00:00+01:00"));
+    await page.goto(`./?angebot=${PEKIP_ID}`);
+    const dialog = page.getByRole("dialog", { name: PEKIP });
+    const text = "Seit 21.10. finden wir diesen Kurs nicht mehr auf der Website des Anbieters.";
+    const note = dialog.getByText(text, { exact: true });
+    await note.scrollIntoViewIfNeeded();
+    await expect(note).toBeVisible();
+    // Termine und Zahl bleiben: Das Ende ist bekannt
+    await expect(dialog.getByText("Kurs · noch 6 von 8 Terminen", { exact: true })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Weitere Termine beim Anbieter" })).toHaveCount(0);
+    await expectMobileUx(page);
+  });
 });
 
 // Plan 0019, E1–E3, E5: Die Kachel „Wo“ öffnet die Route in Google Maps, nur mit der Adresse als Ziel. Kein Test tippt

@@ -40,6 +40,7 @@ const ctx: ExtractContext = {
   candidates: [CAND],
   horizon: { from: "2026-10-05", to: "2027-10-05" },
   freeDays: { "2026-11-04": "Herbstferien" },
+  text: "Kursstart Mittwoch, 14.10.2026, 9 Uhr",
 };
 
 const treff = {
@@ -149,6 +150,78 @@ describe("checkExtraction", () => {
     const past = { ...treff, format: "kurs", schedule: { kind: "dates", dates: [{ start: "2026-09-01T10:00" }] } };
     const r = checkExtraction({ events: [past] }, ctx);
     expect(r.ok && r.warnings).toEqual(["events.0 („Offener Krabbeltreff“): Kurs ist schon vorbei – entfällt"]);
+  });
+});
+
+describe("checkExtraction: Kurs ohne Ende (Plan 0070, E3)", () => {
+  const { schedule } = treff;
+  const kurs = {
+    ...treff,
+    format: "kurs",
+    registration: "mit-anmeldung",
+    schedule: { ...schedule, from: "2026-10-14" },
+  };
+  const formats = (r: ReturnType<typeof checkExtraction>) => (r.ok ? r.events.map((e) => e.format) : r.errors);
+
+  it("steht der Beginn auf der Seite, bleibt es ein Kurs mit diesem einen Termin", () => {
+    const r = checkExtraction({ events: [kurs] }, ctx);
+    expect(r.ok && r.events).toMatchObject([
+      { format: "kurs", openEnd: true, schedule: { kind: "dates", dates: [{ start: "2026-10-14T10:00" }] } },
+    ]);
+    expect(r.ok && r.warnings).toEqual([
+      "events.0 („Offener Krabbeltreff“): Kurs ohne Ende, belegt ist nur der Beginn am 2026-10-14",
+    ]);
+    // Bei mehreren Teilen läuft die Prüfung ein zweites Mal über die vereinigten Events
+    const again = checkExtraction({ events: r.ok ? r.events.map(({ providerId: _, ...e }) => e) : [] }, ctx);
+    expect(again.ok && again.events).toEqual(r.ok && r.events);
+    expect(again.ok && again.warnings).toEqual([]);
+  });
+
+  it("steht der Beginn nicht auf der Seite, gilt er als regelmaessig, mit Hinweis", () => {
+    const r = checkExtraction({ events: [{ ...kurs, schedule: { ...schedule, from: "2026-10-05" } }] }, ctx);
+    expect(formats(r)).toEqual(["regelmaessig"]);
+    expect(r.ok && r.warnings).toEqual([
+      "events.0 („Offener Krabbeltreff“): Kurs ohne Ende, der Beginn steht nicht auf der Seite – gilt als regelmaessig",
+    ]);
+  });
+
+  it("mit genanntem Ende oder einzelnen Terminen zählt der Beginn nicht", () => {
+    const until = { ...kurs, schedule: { ...schedule, until: "2026-12-16" } };
+    const count = { ...kurs, title: "Zwergentreff", schedule: { ...schedule, count: 8 } };
+    const dates = { ...kurs, title: "Musiktreff", schedule: { kind: "dates", dates: [{ start: "2026-10-20T10:00" }] } };
+    expect(formats(checkExtraction({ events: [until, count, dates] }, ctx))).toEqual(["kurs", "kurs", "kurs"]);
+  });
+
+  it("zwei gleichnamige ohne Beginn auf der Seite: zwei Wochengruppen, die der Build vereinigt, kein Fehler", () => {
+    const from = "2026-10-05";
+    const later = { ...schedule, from, start: "15:00", end: "16:00" };
+    const r = checkExtraction(
+      {
+        events: [
+          { ...kurs, schedule: { ...schedule, from } },
+          { ...kurs, schedule: later },
+        ],
+      },
+      ctx,
+    );
+    expect(formats(r)).toEqual(["regelmaessig", "regelmaessig"]);
+  });
+
+  it("scheitert die Prüfung danach, nennt die Meldung auch den Grund", () => {
+    const lang = "Musikalische Früherziehung mit Klanggeschichten und Instrumenten für ";
+    const a = { ...kurs, title: `${lang}Babys`, schedule: { ...schedule, from: "2026-10-05" } };
+    const b = { ...a, title: `${lang}Kleinkinder`, schedule: { ...schedule, start: "15:00", end: "16:00" } };
+    const errors = errorsOf(checkExtraction({ events: [a, b] }, ctx));
+    // zuerst der Fehler: Der gespeicherte Grund nennt nur die ersten Zeilen
+    expect(errors[0]).toMatch(/gleiche ID wie/);
+    expect(errors.at(-1)).toMatch(/^Hinweis, kein Fehler: .+ gilt als regelmaessig$/);
+
+    // ebenso, wenn erst der Build-Probelauf ihn findet
+    const same = { ...a, title: "Musikgarten" };
+    const paid = { ...same, cost: "kostenpflichtig", schedule: b.schedule };
+    const later = errorsOf(checkExtraction({ events: [{ ...same, cost: "kostenlos" }, paid] }, ctx));
+    expect(later[0]).toMatch(/^Build-Probelauf: /);
+    expect(later.at(-1)).toMatch(/^Hinweis, kein Fehler: .+ gilt als regelmaessig$/);
   });
 });
 
@@ -507,6 +580,30 @@ describe("runExtractionInParts", () => {
     };
     const r = await runParts(f, ["T1", "T2"], controller.signal);
     expect(r.outcome).toEqual({ kind: "fehler", reason: "Lauf abgebrochen vor Teil 2/2" });
+  });
+
+  it("Hinweise zu Kursen ohne Ende bleiben je Teil stehen, die gemeinsame Prüfung sieht sie nicht mehr", async () => {
+    const open = (title: string, from: string) => ({
+      ...treff,
+      title,
+      format: "kurs",
+      schedule: { ...treff.schedule, from },
+    });
+    const first = reply({ output: { events: [open("Babymusik", "2026-10-14")] } });
+    const later = reply({ output: { events: [second, open("Krabbelkurs", "2026-10-07")] } });
+    const r = await runParts(fake(first, later), ["T1", "T2"]);
+    expect(r.outcome).toMatchObject({
+      kind: "ok",
+      warnings: [
+        "Teil 1: events.0 („Babymusik“): Kurs ohne Ende, belegt ist nur der Beginn am 2026-10-14",
+        "Teil 2: events.1 („Krabbelkurs“): Kurs ohne Ende, der Beginn steht nicht auf der Seite – gilt als regelmaessig",
+      ],
+    });
+    expect(r.outcome.kind === "ok" && r.outcome.events.map((e) => [e.title, e.format])).toEqual([
+      ["Babymusik", "kurs"],
+      ["Babymassage", "regelmaessig"],
+      ["Krabbelkurs", "regelmaessig"],
+    ]);
   });
 
   it("gemeinsame Prüfung über alle Teile: gleiche ID aus Teil 2 entfällt, Hinweise mit Index der Vereinigung", async () => {

@@ -88,6 +88,7 @@ export async function readCourseUnit(
         candidates: [],
         horizon: { from: p.today, to: addMonths(p.today, HORIZON_MONTHS) },
         freeDays: {},
+        text: p.text,
       },
     );
   const { events, problems, contradictions } = courseEvents({

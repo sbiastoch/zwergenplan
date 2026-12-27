@@ -678,6 +678,8 @@ describe("Schnellfilter der Liste (Plan 0058, E1)", () => {
     );
     const musik = fixtureOffer("musikgarten-1"); // beginnt 5.11.
     expect(matching([pekip, running, musik], ["laeuft"], now)).toEqual([pekip.title, running.title]);
+    // Der Chip heißt „Endet bald“: Das sagt niemand über einen Kurs ohne bekanntes Ende (Plan 0070, E5)
+    expect(matching([{ ...pekip, endKnown: false }, running], ["laeuft"], now)).toEqual([running.title]);
   });
 
   it("„Kurse“ und „Einmalig“ nach dem Format", () => {

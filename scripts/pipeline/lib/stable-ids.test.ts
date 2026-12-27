@@ -403,6 +403,27 @@ describe("sameOfferTwice (Plan 0038, E1)", () => {
   });
 });
 
+describe("sameOfferTwice: eine Fassung kennt nur den Beginn (Plan 0070, E3)", () => {
+  const { from } = HORIZON;
+  const days = weekly("2026-09-29", 6);
+  const kurs = (over: Partial<Draft> = {}) => draft({ format: "kurs", endKnown: true, sessions: at(days), ...over });
+  const begin = kurs({ title: "PEKiP-Gruppe (Babys, dienstags)", endKnown: false, sessions: at(days.slice(0, 1)) });
+
+  it("gleich ist, was genauso beginnt, auch nach dem Beginn", () => {
+    expect(sameOfferTwice(kurs(), begin, from)).toBe(true);
+    expect(sameOfferTwice(begin, kurs(), from)).toBe(true);
+    expect(sameOfferTwice(begin, { ...begin, title: "PEKiP (Di 9:30)" }, from)).toBe(true);
+  });
+
+  it("sonst gelten die Termine wie immer", () => {
+    // ein späterer Kurs am selben Platz, eine andere Uhrzeit, ein einzelner Termin mit bekanntem Ende
+    expect(sameOfferTwice(kurs({ sessions: at(days.slice(1)) }), begin, from)).toBe(false);
+    expect(sameOfferTwice(kurs({ sessions: at(days, "10:30") }), begin, from)).toBe(false);
+    expect(sameOfferTwice(kurs(), { ...begin, endKnown: true }, from)).toBe(false);
+    expect(sameOfferTwice(kurs({ title: "Musikgarten (Di 9:30)" }), begin, from)).toBe(false);
+  });
+});
+
 describe("sameOfferTwice: gemeinsames Fenster und Überdeckung (Plan 0061, E1.1)", () => {
   const { from } = HORIZON;
   const twin = (over: Partial<Draft> = {}) => draft({ title: "PEKiP-Gruppe (Babys, dienstags)", ...over });

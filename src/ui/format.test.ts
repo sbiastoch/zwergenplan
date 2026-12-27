@@ -59,6 +59,7 @@ import {
   standDate,
   timeRange,
   transitSourceNote,
+  unlistedNote,
   wayParts,
   weekTitle,
   whenLabels,
@@ -98,6 +99,7 @@ function offer(fields: Pick<SiteOffer, "format" | "sessions"> & Partial<SiteOffe
 
 const OFFERS = {
   kurs: offer({ format: "kurs", sessions: sessions("2026-10-13", 8, 7, "09:30", "11:00") }),
+  kursOffen: offer({ format: "kurs", endKnown: false, sessions: sessions("2026-10-13", 3, 7, "09:30", "11:00") }),
   woechentlich: offer({ format: "regelmaessig", sessions: sessions("2026-10-07", 5, 7) }),
   vierzehntaegig: offer({ format: "regelmaessig", sessions: sessions("2026-10-09", 4, 14) }),
   einmalig: offer({ format: "einmalig", sessions: sessions("2026-12-06", 1, 0) }),
@@ -221,6 +223,14 @@ describe("Fakten", () => {
     expect(formatFact(OFFERS.kurs, third, new Date("2026-12-24T12:00:00+01:00"), true)).toBe("Kurs · Termin 3 von 8");
   });
 
+  it("nennt bei einem Kurs ohne bekanntes Ende keine Zahl, auch nicht in der Merkliste (Plan 0070, E5)", () => {
+    const [first, , third] = OFFERS.kursOffen.sessions;
+    if (!first || !third) throw new Error("der Kurs braucht drei Termine");
+    for (const session of [first, third])
+      for (const numbered of [false, true])
+        expect(formatFact(OFFERS.kursOffen, session, FIXTURE_NOW, numbered)).toBe("Kurs · mehrere Termine");
+  });
+
   it("zeigt nur aussagekräftige Verfügbarkeit", () => {
     expect(availabilityLabel(OFFERS.wenige)).toBe("Wenige Plätze");
     expect(availabilityLabel(OFFERS.ohneAnmeldung)).toBeUndefined();
@@ -253,6 +263,15 @@ describe("Detail: Wann und Anmeldung", () => {
       sessions: [...sessions("2026-10-13", 2, 7, "09:30", "11:00"), ...sessions("2026-10-27", 2, 7, "10:00", "11:30")],
     });
     expect(whenLabels(wechselnd, FIXTURE_NOW)).toEqual({ main: "Kurs mit 4 Terminen", sub: "Di 13.10. bis Di 3.11." });
+  });
+
+  it("nennt ohne bekanntes Ende nur den Beginn, auch nach dem letzten belegten Termin (Plan 0070, E5)", () => {
+    const when = { main: "Kurs · mehrere Termine", sub: "ab Di 13.10., jeweils 9:30–11:00" };
+    expect(whenLabels(OFFERS.kursOffen, FIXTURE_NOW)).toEqual(when);
+    expect(whenLabels(OFFERS.kursOffen, new Date("2026-12-24T12:00:00+01:00"))).toEqual(when);
+    expect(unlistedNote("2026-10-20T22:30:00Z")).toBe(
+      "Seit 21.10. finden wir diesen Kurs nicht mehr auf der Website des Anbieters.",
+    );
   });
 
   it("zeigt beim laufenden Kurs den Fortschritt wie die Kachel, beim beendeten „vorbei“ (H8)", () => {

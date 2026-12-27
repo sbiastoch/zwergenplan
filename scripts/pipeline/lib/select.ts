@@ -27,8 +27,11 @@ function checkOnly(catalog: readonly Provider[], only: ReadonlySet<string> | und
 
 type Programme = Anbieter["programme"][number];
 
-/** Ein Abruf: genau diese URL, Links darauf werden nie verfolgt (Plan 0032, E3). */
-export type PageTask = Pick<Programme, "url" | "kind" | "render" | "request" | "reader">;
+/** Ein Abruf: genau diese URL. Links verfolgt nur `detail`, einen Schritt weit (Plan 0032, E3; Plan 0070, E2). */
+export type PageTask = Pick<Programme, "url" | "kind" | "render" | "request" | "reader" | "detail"> & {
+  /** engere Grenzen als sonst (Detailseiten, Plan 0070, E2) */
+  limits?: { timeoutMs: number; retries: number };
+};
 
 interface ProviderPlan {
   id: string;
@@ -52,6 +55,7 @@ export function pageTask(g: Programme, today: string): PageTask {
     kind: g.kind,
     ...(g.render ? { render: g.render } : {}),
     ...(g.reader ? { reader: g.reader } : {}),
+    ...(g.detail ? { detail: g.detail } : {}),
     ...(g.request ? { request: { ...g.request, body: fillPlaceholders(g.request.body, today) } } : {}),
   };
 }

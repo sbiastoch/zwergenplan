@@ -2,7 +2,7 @@
 import { type MouseEvent, useState } from "react";
 import { assetUrl } from "../data/site.ts";
 import { ageCheck, detailSession } from "../domain/age.ts";
-import { collapsedSessions, sessionOnDay, upcomingSessions } from "../domain/agenda.ts";
+import { collapsedSessions, endUnknown, sessionOnDay, upcomingSessions } from "../domain/agenda.ts";
 import { seriesIcsFileName, seriesIcsPath, sessionIcsPath } from "../domain/ics-paths.ts";
 import { isNewlyListed } from "../domain/listing.ts";
 import type { Origin, Reach } from "../domain/reach.ts";
@@ -20,12 +20,14 @@ import {
   EXPORT_UNAVAILABLE,
   listedSince,
   longDate,
+  OPEN_CALENDAR,
   registrationLabel,
   registrationNote,
   seriesToast,
   sessionDay,
   shortDate,
   timeRange,
+  unlistedNote,
   whenLabels,
 } from "./format.ts";
 import { Icon, Shape } from "./icons.tsx";
@@ -121,7 +123,7 @@ export function DetailContent({
   const onSeries = (e: MouseEvent<HTMLAnchorElement>) => {
     const plan = seriesExport(offer, now, birthDate);
     if (plan.kind === "static") {
-      onIcs(calendarLoaded(offer.sessions.length));
+      onIcs(endUnknown(offer) ? OPEN_CALENDAR : calendarLoaded(offer.sessions.length));
       return;
     }
     // Ab hier nie die statische Datei: kein stiller Rückfall auf die ungekürzte Reihe (ADR 0018)
@@ -223,9 +225,15 @@ export function DetailContent({
           </ol>
           {!allDates && upcoming.length > shown.length && (
             <button type="button" className="linkbtn" onClick={() => setAllDates(true)}>
-              Alle {upcoming.length} Termine zeigen
+              {endUnknown(offer) ? "Mehr Termine zeigen" : `Alle ${upcoming.length} Termine zeigen`}
             </button>
           )}
+          {endUnknown(offer) && (
+            <a className="linkbtn" href={offer.url} target="_blank" rel="noopener">
+              Weitere Termine beim Anbieter
+            </a>
+          )}
+          {offer.unlistedSince && <p className="unlisted">{unlistedNote(offer.unlistedSince)}</p>}
           <p className="provider-link">
             <button type="button" className="btn wide" onClick={() => onProvider(offer.providerId)}>
               <Icon name="store" size={20} />
@@ -267,7 +275,7 @@ export function DetailContent({
           ) : (
             <a className="btn primary wide" href={assetUrl(seriesIcsPath(offer))} onClick={onSeries}>
               <Icon name="calendarPlus" size={20} />
-              {offer.format === "kurs" && offer.sessions.length > 1
+              {offer.format === "kurs" && offer.sessions.length > 1 && !endUnknown(offer)
                 ? `Alle ${offer.sessions.length} Kurstermine`
                 : "In den Kalender"}
             </a>

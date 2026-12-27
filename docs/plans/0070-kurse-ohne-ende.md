@@ -68,7 +68,7 @@ Eltern planen damit falsch: Ein Kurs steht bei Evi Reich am Freitag, findet aber
 Neues Modul `scripts/pipeline/lib/details.ts`, rein:
 
 - `detailLinks(html, finalUrl, detail)`: verlinkte Adressen, die mit `detail` beginnen, ohne Fragment, jede einmal, in der Reihenfolge der Seite, ohne die Seite selbst. Der Abruf (`scripts/pipeline/io/fetch-inputs.ts`) legt sie an die Seite (`PageOutcome.details`) und an die Einheit (`FetchedUnit.details`).
-- `withDetails(extractor, urls, fetchDetail)` umschließt den Extraktor der Einheit. Erst wenn die Terminseite wirklich neu gelesen wird, holt es die Seiten nacheinander, höchstens 20 (`MAX_DETAILS`). Ein zweiter Versuch (Einbruch, Lücke) nutzt dieselben Texte. Es gibt neben dem Extraktor zurück, was gelesen wurde (`attached`).
+- `withDetails(extractor, unit, urls, fetchDetail)` umschließt den Extraktor der Einheit. Erst wenn die Terminseite neu gelesen werden soll, holt es die Seiten nacheinander, höchstens 20 (`MAX_DETAILS`) und höchstens zwei Minuten lang (`MAX_DETAILS_MS`). Je Seite gilt ein eigenes Zeitlimit von 20 Sekunden mit einem zweiten Versuch (`fetchDetail`). Ein zweiter Versuch des Modells (Einbruch, Lücke) nutzt dieselben Texte. Neben dem Extraktor gibt es zurück, welche Seiten heute fehlen (`missing`) und was gelesen wurde (`attached`).
 - Die Texte stehen hinter der Terminseite als weitere Abschnitte `## Seite N: <URL> (html)`, davor ein kurzer Absatz (`INTRO`): Diese Seiten beschreiben Kurse von Seite 1 genauer, jeder Kurs wird einmal erfasst, Termine, Ende und Preis gelten nach der Detailseite. **Ob noch Plätze frei sind, gilt nur nach Seite 1:** Der Post SV nennt „Freie Plätze: 9“ auch auf der Detailseite. Die holt der Lauf nicht jede Nacht, und eine alte Zahl stünde mit dem Datum von heute da. Der Absatz steht im Code, nicht im Prompt, sonst bekämen alle Seiten eine neue Fassung.
 - Liste **und** Detailseiten sind nötig: Evi Reich nennt Wochentag und Uhrzeit mancher Gruppen nur in der Liste, das Alter beim Kleinkindschwimmen steht nur dort mit Einheit.
 - Wird die Terminseite in Teile zerlegt (`splitInput`), gehen die Detailseiten mit jedem Teil mit. Für die Schwelle zählen sie nicht, denn die misst die Zahl der Kurse.
@@ -83,15 +83,16 @@ Regeln:
 | jeder andere Fehler, auch eine Seite ohne Text | ebenso mit Befund, und die Lesung gilt als **unvollständig** (unten) |
 | Ein Kurs bleibt trotz `detail` ohne Ende | Befund. Vielleicht heißen die Adressen inzwischen anders; `withDetails` läuft deshalb auch, wenn die Liste keine passende Adresse nennt |
 | mehr als 20 Links | die ersten 20, mit Hinweis |
+| zwei Minuten sind um | die übrigen gelten als gestört |
 | Eingabe zu groß (`MAX_INPUT_CHARS`), Lauf abgebrochen | Einheit bleibt beim alten Stand |
 
-Beides meldet der Extraktor als `ExtractOutcome.details` (`{ reason, incomplete }`). `applyOutcome` (`scripts/pipeline/lib/refresh.ts`) legt den Befund als neues Feld `detailsFailing` an die Einheit (`{ reason, since }`, `scripts/pipeline/lib/raw.ts`). Der Wächter meldet es ab der zweiten Nacht als `seite` (`scripts/pipeline/lib/watch.ts`).
+Den Befund meldet der Extraktor als `ExtractOutcome.detailsFailing`: den ersten und die Zahl der übrigen. `scripts/pipeline/lib/refresh.ts` legt ihn als neues Feld `detailsFailing` an die Einheit (`{ reason, since }`, `scripts/pipeline/lib/raw.ts`), auch wenn das Ergebnis selbst zurückgehalten wird. Der Wächter meldet es ab der zweiten Nacht als `seite` (`scripts/pipeline/lib/watch.ts`).
 
-**Unvollständig gelesen** ist eine andere Eingabe und eine eigene Fassung. Schlüssel (`inputHash`) und Fassung (`partsHash`) bekommen deshalb den Zusatz `-unvollstaendig`:
+**Unvollständig gelesen** ist eine andere Eingabe und eine eigene Fassung. Zum Schlüssel (`inputHash`) und zur Fassung (`partsHash`) gehören deshalb die Adressen der gestörten Detailseiten (`RefreshContext.missing`, Zusatz `-ohne-<Hash>`):
 
-- Der Schlüssel passt in keiner Nacht. Die Seite wird also jede Nacht wieder gelesen, bis alle Detailseiten da sind.
-- Das ID-Gate prüft diese Lesung und die erste vollständige danach. Sonst ginge in der Umstellung eine ID ungeprüft verloren, wenn gerade dann eine Detailseite ausfällt.
-- Preis: In diesen beiden Nächten gilt der neue Wortlaut wie bei jeder neuen Fassung (ADR 0046, Punkt 5). Titel der Seite können sich also ändern.
+- Solange eine fehlt, holt der Lauf die Detailseiten jede Nacht. Fehlen dieselben wie in der Vornacht, steht das Ergebnis schon fest, und das Modell wird nicht gefragt.
+- Kommt eine zurück oder fällt eine andere aus, liest er die Seite neu, und das ID-Gate prüft. Sonst ginge in der Umstellung eine ID ungeprüft verloren, wenn gerade dann eine Detailseite ausfällt.
+- Preis: In diesen Nächten gilt der neue Wortlaut wie bei jeder neuen Fassung (ADR 0046, Punkt 5). Titel der Seite können sich also ändern.
 - Das bekannte Ende des Kurses bleibt dabei stehen (E3).
 
 **Der Richter sieht dieselben Seiten.** `refreshProvider` gibt je Einheit zurück, was mitgelesen wurde, und `scripts/pipeline/io/nightly.ts` legt Text und Adressen vor dem ID-Gate an die Einheit (`withAttached`). Sonst urteilte er über Termine, die auf der Liste nicht stehen. Die Texte stehen nicht im Zustand. Deshalb wird eine Seite mit Detailseiten neu gelesen, wo heute ein altes Ergebnis nur wieder vorgelegt würde (`hasDetails` in `refresh.ts`):
@@ -139,10 +140,11 @@ Die letzte Lesung bekommt der Extraktor als `ExtractInput.previous`: die Events 
 - `openEnd: true` ist ein neues optionales Feld am Event in `data/raw/`. Es setzt nur der Code: Das Antwortschema nennt es nicht, und eine Antwort, die es enthält, wird abgelehnt (`PIPELINE_FIELDS`). So bleibt die Fassung aller übrigen Seiten gleich.
 - `fromRaw` (`scripts/pipeline/lib/build-offers.ts`) setzt damit `endKnown: false`.
 - **Zwei Fassungen desselben Kurses** (`withSessions`): Ob das Ende bekannt ist, sagt die mit dem späteren letzten Termin, bei Gleichstand genügt eine. Bisher mussten beide es nennen (ADR 0046, Punkt 1); eine Seite, die nur den Beginn nennt, machte sonst das bekannte Ende der anderen unbekannt.
-- **Gerechnete Termine fallen weg:** Nennt die Quelle erstmals alle Termine, übernimmt `withPastSessions` (`scripts/pipeline/lib/stable-ids.ts`) keine vergangenen aus einem Vorstand ohne bekanntes Ende. Sonst stünde beim Eltern-Kind-Turnen für immer „Termin 11 von 16“, wo es 15 sind.
+- **Der Beginn genügt, um zwei Fassungen zu erkennen** (`sameOfferTwice`, `scripts/pipeline/lib/stable-ids.ts`): Nennt eine Seite nur den Beginn und eine andere unter anderem Titel alle Termine, haben beide nur einen gemeinsam. Gleicher Beginn zählt dann statt gleicher Termine.
+- **Gerechnete Termine fallen weg:** Nennt die Quelle alle Termine oder wenigstens den Beginn, übernimmt `withPastSessions` (`scripts/pipeline/lib/stable-ids.ts`) keine vergangenen aus einem Vorstand ohne bekanntes Ende. Sonst stünde beim Eltern-Kind-Turnen für immer „Termin 11 von 16“, wo es 15 sind.
 - **Nicht „neu“:** Kommen zum bekannten Beginn die übrigen Termine dazu, ist das kein neuer Durchgang (`isNewRun`).
 - **Zwei gleichnamige Kurse ohne belegten Beginn** werden zwei Wochengruppen, die der Build vereinigt, wenn Titel und Merkmale gleich sind. Unterscheiden sich die Merkmale, meldet er wie bei jeder Wochengruppe einen Fehler, und der zweite Versuch bekommt ihn genannt. In 15 Nächten kam das nicht vor.
-- Jede Änderung steht als Hinweis im Bericht der Nacht.
+- Jede Änderung steht als Hinweis im Bericht der Nacht (`ExtractOutcome.openEnds`), auch bei einer in Teile zerlegten Seite.
 
 **Warum beim Lesen und nicht im Build:** Eine Regel im Build ändert beide Vergleichsstände des ID-Gates zugleich. Es sähe dann nicht, wenn ein Kurs dabei seine ID verliert. Beim Lesen vergleicht das Gate richtig, sobald es prüft.
 
@@ -261,11 +263,12 @@ Mit dem Prototyp (Kopie außerhalb des Repos) und dem Bestand vom 26.12.2026:
 - **Neu, ADR 0048 „Kurse zeigen nur belegte Termine“:** Detailseiten nach Muster im Katalog, einen Schritt weit; unvollständige Lesung; die Regel beim Lesen (E3); die Anzeige (E5).
 - **Nachträge:**
   - ADR 0003: Die Nummer im Kalendertitel entfällt bei unbekanntem Ende.
-  - ADR 0022: `withPastSessions` übernimmt aus einem Vorstand ohne bekanntes Ende keine Termine. Kommen zum bekannten Beginn die übrigen dazu, gilt der Kurs nicht als „neu“ (`isNewRun`).
+  - ADR 0022: `withPastSessions` übernimmt aus einem Vorstand ohne bekanntes Ende keine Termine mehr, sobald die Quelle alle oder den Beginn nennt. Kommen zum bekannten Beginn die übrigen dazu, gilt der Kurs nicht als „neu“ (`isNewRun`).
   - ADR 0025: Feld `detail`; mit Teil B kein Datum in `availability.how`.
   - ADR 0026, Punkt 2: Der Nachtlauf verfolgt Links jetzt in einem Fall, nämlich nach `detail`, einen Schritt weit und nur beim Neulesen.
-  - ADR 0033, Nachtrag 9: Detailseiten stehen im Text, aber anders als Beilagen nicht im Schlüssel (Punkt 2). `detailsFailing` ist ein gespeicherter Befund, den Punkt 3 sonst ausschließt: Was an einer Detailseite nicht stimmte, lässt sich aus dem übrigen Zustand nicht berechnen, denn die nächste Nacht holt sie vielleicht nicht.
-  - ADR 0041: Die Regel E3 und der Satz vor den Detailseiten gehören nicht zur Fassung; wer sie ändert, erhöht `INPUT_EPOCH` oder misst wie hier. Der Richter bekommt die Detailseiten. Nach `grenze` und nach einem Einbruch wird eine Seite mit Detailseiten neu gelesen (Punkt 6), und eine unvollständige Lesung zählt als eigene Fassung (Punkt 2).
+  - ADR 0033, Nachtrag 9: Detailseiten stehen im Text, aber anders als Beilagen nicht im Schlüssel (Punkt 2). `detailsFailing` ist ein gespeicherter Befund, den Punkt 3 sonst ausschließt: Was an einer Detailseite nicht stimmte, lässt sich aus dem übrigen Zustand nicht berechnen, denn die Funktion für die Befunde sieht sie nie.
+  - ADR 0041: Die Regel E3 und der Satz vor den Detailseiten gehören nicht zur Fassung; wer sie ändert, erhöht `INPUT_EPOCH` oder misst wie hier. Der Richter bekommt die Detailseiten. Nach `grenze` und nach einem Einbruch wird eine Seite mit Detailseiten neu gelesen (Punkt 6), und welche Detailseiten fehlen, gehört zur Fassung (Punkt 2).
+  - ADR 0012: Zeile in der Tabelle des Startbudgets.
   - ADR 0046: `endKnown` beim Vereinigen (Punkt 1); die Website bekommt `endKnown: false` und `unlistedSince`.
 - `docs/architecture.md`: Datenfluss, und Zeile 133 (dort steht, `toSiteData` lasse `endKnown` und `unlistedSince` weg). Skill `babyevents-nuernberg`: `references/catalog.md` (Feld `detail`; kein Datum in `availability.how`), `SKILL.md` (Hinweise im Bericht, Befund `seite` durch Detailseiten).
 
@@ -276,9 +279,9 @@ Mit dem Prototyp (Kopie außerhalb des Repos) und dem Bestand vom 26.12.2026:
 | `scripts/pipeline/lib/details.test.ts` | Muster, Fragment, fremde Website, Reihenfolge; Herkunft zurück auf die Terminseite; einmaliger Abruf; alle Zeilen der Regeltabelle aus E2; was der Richter bekommt |
 | `scripts/pipeline/lib/stated-start.test.ts` | alle Schreibweisen, Aufzählungen, Uhr der Seite; belegter und erfundener Beginn; falsches Jahr; Montag gegen Freitag; Ferien; Monatsregel; bekanntes Ende und bekannter Beginn mit allen Gegenfällen (anderer Ort, Titel, Wochentag, Uhrzeit, früherer Kurs, Folgekurs, zwei Treffer) |
 | `scripts/pipeline/lib/extract.test.ts` | Regel mit Hinweis; zweite Prüfung über vereinigte Teile ändert nichts; eine Antwort mit `openEnd` wird abgelehnt; zwei gleichnamige Kurse |
-| `scripts/pipeline/lib/{refresh,watch}.test.ts` | unvollständige Lesung: nächste Nacht neu, eigene Fassung; Befund ohne neue Lesung; `grenze` und Einbruch mit Detailseiten, der zweite in Folge gilt; Meldung ab der zweiten Nacht |
+| `scripts/pipeline/lib/{refresh,watch}.test.ts` | unvollständige Lesung: eigene Fassung; ohne neuen Aufruf, solange dieselben Seiten fehlen; Befund auch neben einem zurückgehaltenen Ergebnis; `grenze` und Einbruch mit Detailseiten, der zweite in Folge gilt; Meldung ab der zweiten Nacht |
 | `scripts/pipeline/lib/input-epoch.test.ts` | die Fassung der übrigen Seiten bleibt gleich |
-| `scripts/pipeline/io/{extract,fetch-inputs,refresh,nightly}.test.ts` | Detailseiten in jedem Teil; eine Detailadresse als `sourceUrl`; Links am Abruf; kein Abruf ohne neue Lesung; zweites Archiv; der Richter sieht die Detailseiten |
+| `scripts/pipeline/io/{extract,fetch-inputs,refresh,nightly}.test.ts` | Detailseiten in jedem Teil; eine Detailadresse als `sourceUrl`; Links am Abruf; Zeitlimit; kein Abruf ohne neue Lesung; zweites Archiv; der Richter sieht die Detailseiten |
 | `scripts/pipeline/detail-nights.test.ts` | die Kette über mehrere Nächte, nur Netz und Modell ersetzt: Ende von der Detailseite, Ausfall, Rückkehr, dieselbe ID, nicht „neu“; derselbe Kurs vor und nach seinem Beginn |
 | `scripts/pipeline/lib/{build-offers,running-courses,units,select,replay}.test.ts` | `endKnown`; Vereinigen in beiden Richtungen; gerechnete Termine fallen weg; `isNewRun`; Link auf die Liste; Auszug nur für die eigene Seite; Zählung |
 | `src/domain/dataset.test.ts` | Katalogregeln für `detail` und, mit Teil B, `availability.how` |
@@ -371,3 +374,20 @@ Ein zweiter unabhängiger Prüfer fand keinen Blocker, 5 größere und 8 kleine 
 | Minor: Woher die Regel die letzte Lesung kennt, steht nirgends | E3 (`ExtractInput.previous`) |
 | Minor: Nachträge zu ADR 0033 (Punkte 2 und 3), ADR 0022 (`isNewRun`) und `docs/architecture.md` unvollständig | ADRs und Doku |
 | Minor: `e2e/rewrite-site.ts` ist nicht als neu genannt; `data/discover/nuernberg.json` gibt es inzwischen | Schritt 2, E6 |
+
+## Architekturprüfung von Teil A (2026-12-26) – kein Blocker
+
+Zwei größere und zwölf kleine Punkte, alle am Code nachgesehen und behoben.
+
+| Befund | Behoben |
+|---|---|
+| **Major:** Bleibt eine Detailseite mehrere Nächte gestört, liest der Lauf die unveränderte Liste jede Nacht neu, ab der zweiten ohne ID-Gate | E2: Die fehlenden Adressen gehören zum Schlüssel |
+| **Major:** Hinweise zu Kursen ohne Ende gehen bei zerlegten Seiten verloren | E3: eigenes Feld, je Teil genannt |
+| Minor: Zwanzig hängende Detailseiten kosten eine Stunde und damit die Zeit der übrigen Anbieter | E2: zwei Minuten je Terminseite, 20 Sekunden je Versuch |
+| Minor: Hinweise stehen vor dem Fehler, der gespeicherte Grund nennt ihn dann nicht | Erst die Fehler, dann „Hinweis, kein Fehler: …“ |
+| Minor: Neben einem zurückgehaltenen Ergebnis schweigt der Wächter zur gestörten Detailseite | E2: Der Befund bleibt am Zustand |
+| Minor: Derselbe Kurs steht doppelt da, wenn eine Seite nur den Beginn nennt | E3: gleicher Beginn |
+| Minor: Eine ungültige Adresse in `detail` bricht die Prüfung des Katalogs ab | Sie nennt jetzt die Adresse |
+| Minor: `withPastSessions` übernahm gerechnete Termine auch dann, wenn die Seite inzwischen den Beginn nennt | E3. Solange nur die alte Regel dasteht, bleiben sie: Sie sagen, dass der Kurs läuft. Über 57 nachgespielte Nächte ist jede Zahl gleich |
+| Minor: Eval und Probe lesen keine Detailseiten, und das steht nirgends | ADR 0048, `docs/architecture.md` |
+| Fünf weitere: Stellen in `docs/architecture.md`, Zeile im Startbudget (+0,18 kB), dieselbe Bedingung an zwei Stellen (`courseEnding`), alte Kommentare, eigene Wochentagsrechnung | ebenso |

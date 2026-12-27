@@ -108,6 +108,17 @@ describe("planFetch (Plan 0032, E3; ADR 0025, Punkt 7)", () => {
     expect(planFetch(read.map(withoutReader), { today })).toEqual(planFetch(plain, { today }));
   });
 
+  it("reicht den Anfang der Detailseiten weiter (Plan 0070, E1)", () => {
+    const g = {
+      url: "https://a.example/kurse",
+      kind: "html",
+      use: "termine",
+      detail: "https://a.example/kurs?id=",
+    } as const;
+    const [p] = planFetch([{ ...base, programme: [g] }], { today }).providers;
+    expect(p?.pages).toEqual([{ url: g.url, kind: "html", detail: g.detail, unit: `seite:${g.url}` }]);
+  });
+
   it("--only: nur diese Anbieter, aber alle Adapter (Hashes vergleichbar mit dem vollen Lauf, Arch-Review Minor 1)", () => {
     const all = planFetch(crawl, { today }).adapters;
     const plan = planFetch(crawl, { today, only: ["abgedeckt", "mit-allem"] });

@@ -84,6 +84,15 @@ describe("runningCoursesToKeep (Plan 0068, E2)", () => {
     expect(stay).toEqual({ ...numbered, url: numbered.sourceUrl, unlistedSince: NOW });
   });
 
+  it("ein Kurs, der eine Detailseite aus dem Katalog verlinkt, ebenso (Plan 0070, E2)", () => {
+    const [p] = withPages(PAGE);
+    if (!p) throw new Error("Fixture fehlt");
+    const withDetail = (detail: string) => [{ ...p, programme: p.programme.map((g) => ({ ...g, detail })) }];
+    const link = (detail: string) => keep({}, { providers: withDetail(detail) }).map((c) => c.url);
+    expect(link("https://example.org/kurs")).toEqual([PAGE]);
+    expect(link("https://example.org/anderes/")).toEqual([course().url]);
+  });
+
   it.each<[string, string[], boolean]>([
     ["erster Termin heute", ["2026-11-10", "2026-11-17"], true],
     ["erster Termin morgen: noch nicht begonnen", ["2026-11-11", "2026-11-17"], false],

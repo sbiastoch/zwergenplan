@@ -27,6 +27,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 | `kind` | Format: `html`, `pdf`, `ical`, `json-api` |
 | `render: browser` | Seite braucht JavaScript (früher `kind: js`); Eversports-Widgets mit 403 per Skript gehören hierher |
 | `reader` | fester Leser aus dem Code statt des Modells (ADR 0047), heute nur `fbs`; nur mit `kind: html` und `use: termine`, ohne `render` und `request`. Der `hint` bleibt stehen: Wer die Zeile löscht, stellt die Seite zurück aufs Modell. |
+| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf liest die passenden Links mit, höchstens 20. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Nur mit `kind: html` und `use: termine`, ohne `reader`, auf derselben Website. |
 | `use` | `termine` (Abruf und Prompt), `verfuegbarkeit` (nur Plätze), `info` (Linkhub, Erklärseite, Spiegelseite; nicht abgerufen) |
 | `request` | POST mit JSON-Body (Kursorganizer-GraphQL); vor dem Eintragen einmal per `curl` prüfen |
 | `blocked` | `{ reason, since }`, nur mit Abrufbeleg auch im Browser (Login, Bot-Schutz) |
@@ -34,7 +35,8 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 
 - Ein `anbieter` ohne `coveredBy` braucht eine Seite mit `use: termine` ohne `blocked`. Veröffentlicht er keine Termine, bleibt er mit `skipCrawl: { reason, since }` im Katalog (in der Anbieterübersicht, ohne Abruf); `use` steht dann ehrlich auf `info`.
 - Abgerufen werden nur `anbieter` ohne `coveredBy`/`skipCrawl`. `programme` von Sammelkalendern und Verzeichnissen ist Doku für die Pflege. Bei `coveredBy` auf evangelische-termine bleibt die URL mit `vid=` Pflicht, sie ist der Zuordnungsschlüssel.
-- Folgeseiten mit stabilen URLs sind eigene Einträge; Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht der Crawler nicht: Was abgerufen werden soll, ist ein Programmeintrag.
+- Folgeseiten mit stabilen URLs sind eigene Einträge. Wechseln die Adressen je Kurs, nennt `detail` ihren gemeinsamen Anfang; anderen Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht er nicht.
+- `detail` so eng wie möglich wählen: `pnpm pipeline fetch-page <url> --links` zeigt, welche Links passen. Mehr als 20 liest der Lauf nicht und meldet es.
 
 ## Orte (`venues`)
 
@@ -49,6 +51,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 |---|---|
 | tote oder umgezogene URL | `programme`-Eintrag korrigieren |
 | neues Buchungssystem | `availability.system` und `availability.how` anpassen |
+| Kurse zeigen nur den Beginn („Weitere Termine beim Anbieter“), auf der Kursseite stehen alle | `detail` an der Terminseite setzen |
 | Seite hat ausgedient, war aber richtig | `programme`-Eintrag löschen, ohne `abgelehnt`. Begonnene Kurse mit Anmeldung und bekanntem Ende bleiben bis zum letzten Termin auf der Merkliste (ADR 0046) |
 | Seite gehörte nie zum Anbieter | `programme`-Eintrag löschen und die Seite in `abgelehnt` eintragen (SKILL.md, „Falsch angehängte Seite“); dann verschwinden auch ihre laufenden Kurse |
 | Schließung | Eintrag löschen, mit `id` und `publicId` in `abgelehnt` eintragen (SKILL.md, Abschnitt 2) und mit Grund in `references/excluded.md` vermerken; dann `pnpm pipeline nightly --build-only` (Angebote und `data/raw/<id>.json` fallen weg) vor `pnpm data:validate` |

@@ -155,10 +155,11 @@ describe("Messgrößen (Plan 0066, E6)", () => {
         "2026-11-09",
         offer("lang-belegt", { sessions: long, endKnown: true }),
         offer("kurz-offen", { endKnown: false }),
+        offer("nur-beginn", { sessions: weekly("2026-11-16", 1), endKnown: false }),
         offer("lang-ohne-feld", { sessions: long }),
       ),
     ];
-    // zwei vom kurzen, 31 vom langen ohne Feld
+    // zwei vom kurzen, 31 vom langen ohne Feld; ein einzelner Termin ist der belegte Beginn (Plan 0070, E3)
     expect(openEnded(nights)).toEqual({ courses: 2, sessions: 33 });
   });
 

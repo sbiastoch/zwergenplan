@@ -8,6 +8,7 @@ import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import type { PageExtract } from "./html-extract.ts";
 import { isRelevant, joinWordBreaks } from "./relevance.ts";
+import { textDates } from "./text-dates.ts";
 import { hostOf, normalizeUrl, parseUrl, sameSite } from "./url.ts";
 
 /** Grenzen der Erkundung je Anbieter und Lauf (Ziel 4); Browser, PDF und Weiterleitungen zählen mit */
@@ -377,45 +378,10 @@ const regular = (text: string, m: RegExpMatchArray): boolean => {
     REGULAR_BEFORE.test(text.slice(Math.max(0, start - 13), start)) || REGULAR_AFTER.test(text.slice(end, end + 20))
   );
 };
-const DATE = /\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?!\d)/g;
 /** Ein Datum mehr als so viele Monate voraus gilt als vergangen (Archiv mit Jahr ohne Angabe) */
 const FUTURE_MONTHS = 10;
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** Monatsnamen und gängige Kürzel → Monat (S1, Messung Ziel 1: „07. Oktober – 16. Dezember 2026“) */
-const MONTHS: ReadonlyArray<[string, number]> = [
-  ["januar", 1],
-  ["jan", 1],
-  ["februar", 2],
-  ["feb", 2],
-  ["märz", 3],
-  ["maerz", 3],
-  ["mär", 3],
-  ["april", 4],
-  ["apr", 4],
-  ["mai", 5],
-  ["juni", 6],
-  ["jun", 6],
-  ["juli", 7],
-  ["jul", 7],
-  ["august", 8],
-  ["aug", 8],
-  ["september", 9],
-  ["sept", 9],
-  ["sep", 9],
-  ["oktober", 10],
-  ["okt", 10],
-  ["november", 11],
-  ["nov", 11],
-  ["dezember", 12],
-  ["dez", 12],
-];
-const MONTH_OF = new Map(MONTHS);
-const DATE_NAMED = new RegExp(
-  `\\b(\\d{1,2})\\.\\s*(${MONTHS.map(([m]) => m).join("|")})(?![a-zäöü])\\.?(?:\\s*(\\d{4}))?`,
-  "gi",
-);
 
 /**
  * Künftige Datumsangaben `TT.MM.`, `TT.MM.JJJJ` oder mit Monatsnamen (`7. Oktober`, `19.März 2027`) ab `today`
@@ -426,16 +392,7 @@ export function futureDates(text: string, today: string): number {
   const tm = Number(today.slice(5, 7));
   const limit = addDays(today, FUTURE_MONTHS * 31);
   const seen = new Set<string>();
-  const found = [
-    ...[...text.matchAll(DATE)].map((m) => ({ day: Number(m[1]), month: Number(m[2]), y: m[3] })),
-    ...[...text.matchAll(DATE_NAMED)].map((m) => ({
-      day: Number(m[1]),
-      month: MONTH_OF.get((m[2] ?? "").toLowerCase()) ?? 0,
-      y: m[3],
-    })),
-  ];
-  for (const { day, month, y } of found) {
-    if (day < 1 || day > 31 || month < 1 || month > 12) continue;
+  for (const { day, month, year: y } of textDates(text)) {
     let year: number;
     if (y) year = y.length === 2 ? 2000 + Number(y) : Number(y);
     else year = month < tm || (month === tm && `${ty}-${pad(month)}-${pad(day)}` < today) ? ty + 1 : ty;

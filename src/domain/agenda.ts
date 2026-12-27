@@ -74,6 +74,15 @@ export function courseRunning(offer: Offer, now: Date): boolean {
 }
 
 /**
+ * Kurs, zu dem der Anbieter kein Ende nennt: `sessions` enthält nur die belegten Termine (Plan 0070, E5). Dann nennt keine
+ * Stelle eine Zahl oder ein Ende: Kachel, Detail, Vorschauseite, Kalender und „Endet bald“.
+ */
+export const endUnknown = (offer: Pick<Offer, "endKnown">): boolean => offer.endKnown === false;
+
+/** Läuft der Kurs auf ein genanntes Ende zu („Endet bald“, „Endet …“ mit „Anschluss suchen“; Plan 0058, E1, E4)? */
+export const courseEnding = (offer: Offer, now: Date): boolean => courseRunning(offer, now) && !endUnknown(offer);
+
+/**
  * Steht ein Angebot in „Entdecken“ (Liste, Karte, Anbieter, Wochen-Nachricht)? Mit kommendem Termin und nicht als
  * laufender Kurs (Plan 0053, E1). Die Merkliste zeigt laufende Kurse weiter (`runningCourses` in filter.ts).
  */

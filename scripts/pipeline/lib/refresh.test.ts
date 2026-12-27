@@ -378,6 +378,128 @@ describe("offene Kurse gehen mit ihren Events (Plan 0069, E8)", () => {
   });
 });
 
+describe("ohne eine Detailseite gelesen (Plan 0070, E2)", () => {
+  const reason = "Detailseite X fehlt (HTTP 503)";
+  const X = "https://example.org/kurs?id=1";
+  const Y = "https://example.org/kurs?id=2";
+  const partly = (evs: RawEvent[]): ExtractOutcome => ({
+    kind: "ok",
+    events: evs,
+    model: "haiku",
+    detailsFailing: reason,
+  });
+  const linked: Fetched = { ...changed, details: [X, Y] };
+  /** eine Nacht, in der `missing` fehlt */
+  const night = (prev: UnitState, missing: string[], evs = events(4), over: Parameters<typeof ctx>[0] = {}) =>
+    run(ctx({ prev, fetched: linked, missing, ...over }), missing.length > 0 ? partly(evs) : ok(evs));
+  const read = (evs = events(4), prev = raw()) => nextOf(night(prev, [X], evs));
+  const again = (prev: UnitState) => night(prev, []);
+  const LATER = { today: "2026-10-13", now: "2026-10-13T03:00:00+02:00" };
+
+  it("gilt, bis die Seite wieder da ist; seit wann, bleibt stehen", () => {
+    const first = read(events(4, "Neu"));
+    expect(first).toMatchObject({ status: "ok", events: events(4, "Neu"), detailsFailing: { reason, since: NOW } });
+    expect(again(first).called).toBe(true);
+    const whole = nextOf(again(first));
+    expect(whole).not.toHaveProperty("detailsFailing");
+    expect(again(whole).called).toBe(false);
+  });
+
+  it("fehlt in der nächsten Nacht dasselbe, gilt sie ohne neuen Aufruf, sonst liest der Lauf neu", () => {
+    const first = read(events(4, "Neu"));
+    const same = night(first, [X], events(4), LATER);
+    expect(same).toMatchObject({ called: false, result: "unveraendert" });
+    expect(nextOf(same)).toEqual({ ...first, checkedAt: LATER.now });
+    const other = night(first, [Y], events(4), LATER);
+    expect(other.called).toBe(true);
+    expect(nextOf(other).detailsFailing).toEqual({ reason, since: NOW });
+    // auch eine andere fehlende Seite ist eine andere Fassung, eine geänderte Liste allein nicht
+    expect(isGated(first, nextOf(other))).toBe(true);
+    const edited = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Geändert" }] });
+    const changedList = night(first, [X], events(4), { fetched: { ...edited, details: [X, Y] } });
+    expect(changedList.called).toBe(true);
+    expect(isGated(first, nextOf(changedList))).toBe(false);
+  });
+
+  it("gehalten: wartet auf ein Urteil, solange dasselbe fehlt; der Befund bleibt auch nach dem Hinnehmen", () => {
+    const hold = (why: "unklar" | "grenze") =>
+      UnitState.parse(holdUnit(raw(), read(), { since: NOW, reason: why, lost: ["abc12345"] }));
+    const held = hold("unklar");
+    // der Wächter nennt die Ursache neben den gehaltenen IDs
+    expect(held.detailsFailing).toEqual({ reason, since: NOW });
+    expect(night(held, [X])).toMatchObject({ called: false, result: "gehalten" });
+    expect(again(held).called).toBe(true);
+    const accepted = night(held, [X], events(4), { acceptHeld: true });
+    expect(accepted).toMatchObject({ called: false, result: "gehalten-uebernommen" });
+    expect(nextOf(accepted).detailsFailing).toEqual({ reason, since: NOW });
+    // nach der Grenze urteilt der Richter über eine neue Lesung
+    expect(night(hold("grenze"), [X]).called).toBe(true);
+    // ein Ergebnis mit allen Seiten beendet die Störung, auch wenn es gehalten wird
+    const whole = holdUnit(read(), nextOf(again(read())), { since: NOW, reason: "unklar", lost: ["abc12345"] });
+    expect(whole).not.toHaveProperty("detailsFailing");
+  });
+
+  it("ein zurückgehaltener Einbruch nennt die Ursache und wird nie ungelesen übernommen", () => {
+    const collapse = read(events(1));
+    expect(collapse.pending?.events).toHaveLength(1);
+    expect(collapse.detailsFailing).toEqual({ reason, since: NOW });
+    expect(again(collapse).called).toBe(true);
+    expect(nextOf(night(collapse, [], events(1))).detailsFailing).toBeUndefined();
+    // eine neue Einheit hat noch keine gültige Lesung, an der er stehen könnte
+    const blank = nextOf(run(ctx({ prev: undefined, baseline: 4, fetched: linked, missing: [X] }), partly([])));
+    expect(UnitState.parse(blank)).toMatchObject({ status: "fehler", pending: { events: [] } });
+    expect(blank).not.toHaveProperty("detailsFailing");
+  });
+
+  it("zählt als eigene Fassung: Das ID-Gate prüft sie und die vollständige Lesung danach", () => {
+    const prev = nextOf(run(ctx({ prev: raw({ inputHash: "alt" }) }), ok(events(4))));
+    const half = read(events(4), prev);
+    expect(half.detailsFailing).toBeDefined();
+    expect(isGated(prev, half)).toBe(true);
+    const whole = nextOf(again(half));
+    expect(isGated(half, whole)).toBe(true);
+    expect(whole.partsHash).toBe(prev.partsHash);
+  });
+
+  it("ein Befund, der morgen noch gilt (gesperrt, Kurs ohne Ende), kostet keine neue Lesung und bleibt gemeldet", () => {
+    const prev = nextOf(run(ctx({ prev: raw({ inputHash: "alt" }) }), ok(events(4))));
+    const first = nextOf(run(ctx({ prev, fetched: linked }), partly(events(4))));
+    expect(first.detailsFailing).toEqual({ reason, since: NOW });
+    expect(isGated(prev, first)).toBe(false);
+    const next = again(first);
+    expect(next.called).toBe(false);
+    expect(nextOf(next).detailsFailing).toEqual({ reason, since: NOW });
+  });
+
+  it("zurückgehaltener Einbruch: wieder gelesen statt ungelesen übernommen, und erst der zweite gilt", () => {
+    const one = events(1);
+    const first = night(raw(), [], one);
+    expect(first).toMatchObject({ called: true, result: "einbruch" });
+    // sonst sähe der Richter des ID-Gates nur die Liste
+    const second = night(nextOf(first), [], one);
+    expect(second).toMatchObject({ called: true, result: "extrahiert" });
+    expect(nextOf(second)).toMatchObject({ events: one });
+    expect(nextOf(second).pending).toBeUndefined();
+    // bei anderer Eingabe oder ohne eine Detailseite ist es kein zweiter
+    const edited = fetched({ pages: [{ url: "https://example.org/familientreff/programm", text: "Geändert" }] });
+    const changedList = { fetched: { ...edited, details: [X, Y] } };
+    expect(night(nextOf(first), [], one, changedList)).toMatchObject({ called: true, result: "einbruch" });
+    const half = nextOf(night(raw(), [X], one));
+    expect(night(half, [X], one)).toMatchObject({ called: true, result: "einbruch" });
+    expect(night(half, [], one)).toMatchObject({ called: true, result: "einbruch" });
+  });
+
+  it("endet mit einer entfernten Seite", () => {
+    const gone = fetched({ status: "fehler", reason: "HTTP 404", klasse: "dauerhaft", pages: [], text: "" });
+    const first = nextOf(run(ctx({ prev: read(), fetched: gone })));
+    expect(first.detailsFailing).toBeDefined();
+    const later = { today: "2026-10-27", now: "2026-10-27T03:00:00+01:00" };
+    const removed = nextOf(run(ctx({ prev: first, fetched: gone, ...later })));
+    expect(removed.removedAt).toBeDefined();
+    expect(removed).not.toHaveProperty("detailsFailing");
+  });
+});
+
 describe("Seite mit festem Leser: jede Nacht neu gelesen (Plan 0069, E4)", () => {
   const keyParts = { ...KEY_PARTS, reader: "fbs-1" };
   const read = (evs: RawEvent[]): ExtractOutcome => ({ kind: "ok", events: evs, model: "fbs-1" });
@@ -1013,6 +1135,16 @@ describe("ID-Gate: Fassung und Halten (Plan 0049, Nachtrag 2, B1/B4)", () => {
     expect(isGated(limit, next)).toBe(true);
     const accepted = run(ctx({ prev: heldAs("unklar").held, keyParts: NEW_PROMPT, acceptHeld: true }));
     expect(accepted.kind === "keep" && accepted.result).toBe("gehalten-uebernommen");
+  });
+
+  it("Grenze bei einer Seite mit Detailseiten: neu gelesen, sonst sähe der Richter nur die Liste (Plan 0070, E2)", () => {
+    const listed = fetched({ details: ["https://example.org/kurs?id=1"] });
+    const night = (prev: UnitState, over = {}) =>
+      run(ctx({ prev, keyParts: NEW_PROMPT, fetched: listed, ...over }), ok(renamed));
+    expect(night(heldAs("grenze").held).called).toBe(true);
+    // nach einem Urteil oder einem Hinnehmen braucht er den Text nicht mehr
+    expect(night(heldAs("unklar").held).called).toBe(false);
+    expect(night(heldAs("grenze").held, { acceptHeld: true }).called).toBe(false);
   });
 
   it("die Fassung kehrt zurück: unverändert, `held` entfällt", () => {

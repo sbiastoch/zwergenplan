@@ -71,6 +71,10 @@
                     "fbs"
                   ]
                 },
+                "detail": {
+                  "type": "string",
+                  "format": "uri"
+                },
                 "request": {
                   "type": "object",
                   "properties": {
@@ -348,6 +352,10 @@
                     "fbs"
                   ]
                 },
+                "detail": {
+                  "type": "string",
+                  "format": "uri"
+                },
                 "request": {
                   "type": "object",
                   "properties": {
@@ -531,6 +539,10 @@
                   "enum": [
                     "fbs"
                   ]
+                },
+                "detail": {
+                  "type": "string",
+                  "format": "uri"
                 },
                 "request": {
                   "type": "object",

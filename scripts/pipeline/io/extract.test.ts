@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { EXTRACT_CATEGORIES } from "../../../src/domain/topics.ts";
+import { RawEvent } from "../lib/raw.ts";
 import { createExtractor, EXTRACT_KEY_PARTS, effortOf, extractModelOf, modelKey } from "./extract.ts";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
@@ -140,6 +141,64 @@ describe("createExtractor (Fake-CLI)", () => {
     expect(a.seen().stdin).toContain("Teil 1 von 2: ");
     expect(b.seen().stdin).toContain("Teil 2 von 2: ");
     expect(b.seen().stdin).not.toContain("Krabbeltreff");
+  });
+});
+
+describe("createExtractor mit Detailseiten (Plan 0070, E2)", () => {
+  const signal = new AbortController().signal;
+  const DETAIL = "https://example.org/kurs?id=1";
+  const attached = `## Seite 3: ${DETAIL} (html)\nVom 15.01.2027 bis zum 09.04.2027`;
+  const course = {
+    ...event("Babymassage", "FR"),
+    format: "kurs",
+    sourceUrl: DETAIL,
+    schedule: {
+      kind: "weekly",
+      weekdays: ["FR"],
+      start: "10:00",
+      end: "11:00",
+      from: "2027-01-15",
+      skipHolidays: true,
+    },
+  };
+
+  it("jeder Teil bekommt sie mit, geteilt wird nur die Liste", async () => {
+    const [a, b] = [control([event("Krabbeltreff", "WE")]), control([event("Babymassage", "TH")])];
+    const pad = "x".repeat(300);
+    const text = [`## Seite 1: ${PAGE} (html)`, a.line, pad, `## Seite 2: ${PAGE}/2 (html)`, b.line, pad].join("\n");
+    const r = await extractor(500)({ ...input(text), attached }, signal);
+    expect(r.calls.map((c) => c.part)).toEqual(["1/2", "2/2"]);
+    for (const c of [a, b])
+      expect(c.seen().stdin).toMatch(/x{300}\n\n## Seite 3: .*\nVom 15\.01\.2027 bis zum 09\.04\.2027/);
+  });
+
+  it("ein Beginn auf der Detailseite ist belegt, ohne sie gilt der Kurs als regelmäßig", async () => {
+    const c = control([course]);
+    const text = `## Seite 1: ${PAGE} (html)\n${c.line}`;
+    const allowedUrls = [PAGE, DETAIL];
+    const formats = async (over: object) => {
+      const r = await extractor()({ ...input(text), allowedUrls, ...over }, signal);
+      return r.outcome.kind === "ok" ? r.outcome.events.map((e) => e.format) : r.outcome;
+    };
+    expect(await formats({ attached })).toEqual(["kurs"]);
+    expect(await formats({})).toEqual(["regelmaessig"]);
+  });
+
+  it("die Adresse der Detailseite ist als Herkunft nur erlaubt, wenn sie gelesen wurde", async () => {
+    const c = control([course]);
+    const text = `## Seite 1: ${PAGE} (html)\n${c.line}`;
+    const r = await extractor()({ ...input(text), attached }, signal);
+    expect(r.outcome).toMatchObject({ kind: "fehler", reason: expect.stringContaining("keine abgerufene Seite") });
+  });
+
+  it("kennt die letzte Lesung das Ende, bleiben ihre Termine", async () => {
+    const c = control([{ ...course, sourceUrl: PAGE }]);
+    const text = `## Seite 1: ${PAGE} (html)\nab 15.01.2027\n${c.line}`;
+    const schedule = { ...course.schedule, until: "2027-04-09" };
+    const previous = [RawEvent.parse({ ...course, sourceUrl: PAGE, providerId: provider.id, schedule })];
+    const r = await extractor()({ ...input(text), previous }, signal);
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ format: "kurs", schedule }] });
+    expect(r.outcome).toMatchObject({ warnings: [expect.stringContaining("die letzte Lesung")] });
   });
 });
 

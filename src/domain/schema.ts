@@ -76,6 +76,14 @@ const isJsonWithPlaceholders = (body: string) => {
   }
 };
 
+/** Detailseiten liegen auf derselben Website; die Startseite als Anfang träfe jeden Link */
+function isDetailOf(detail: string, url: string): boolean {
+  // Eine ungültige Adresse meldet `z.url()`; Zod prüft danach trotzdem weiter
+  if (!URL.canParse(detail) || !URL.canParse(url)) return true;
+  const { origin, pathname, search } = new URL(detail);
+  return origin === new URL(url).origin && `${pathname}${search}` !== "/";
+}
+
 /**
  * Eine Stelle, an der Termine (oder Plätze) stehen, so beschrieben, dass ein Crawler sie abrufen kann (Plan 0031, E3).
  */
@@ -89,6 +97,11 @@ const Programme = z.strictObject({
   use: z.enum(["termine", "verfuegbarkeit", "info"]),
   /** Kursliste mit festem Aufbau: Code liest sie statt des Modells (ADR 0047, `scripts/pipeline/lib/readers.ts`) */
   reader: z.enum(["fbs"]).optional(),
+  /**
+   * Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (ADR 0048). Die Pipeline liest die
+   * verlinkten Seiten mit, wenn sie diese neu liest: Dort stehen Ende, Zahl der Termine und Preis.
+   */
+  detail: z.url().optional(),
   request: z
     .strictObject({
       method: z.literal("POST"),
@@ -187,6 +200,13 @@ export const Provider = z.discriminatedUnion("role", [
             message: "reader nur an einer Terminseite (use: termine) mit kind: html, ohne render und request",
             path: ["programme", i, "reader"],
           });
+        if (g.detail && (g.kind !== "html" || g.use !== "termine" || g.reader || !isDetailOf(g.detail, g.url)))
+          ctx.addIssue({
+            code: "custom",
+            message:
+              "detail nur an einer Terminseite (use: termine) mit kind: html, ohne reader, auf derselben Website und mit Pfad",
+            path: ["programme", i, "detail"],
+          });
       });
       const { bbox } = REGIONS[p.region];
       p.venues.forEach((v, i) => {
@@ -266,13 +286,13 @@ export const OfferFields = z.strictObject({
    */
   readTitle: z.string().min(1).max(140).optional(),
   /**
-   * Nur für die Pipeline (Plan 0068, E1), nur bei Kursen: Nennt die Quelle das Ende (Einzeltermine, Enddatum oder
-   * Anzahl)? Fehlt bei Ständen vor Plan 0068.
+   * Nur bei Kursen: Nennt die Quelle das Ende (Einzeltermine, Enddatum oder Anzahl; Plan 0068, E1)? Fehlt bei Ständen
+   * vor Plan 0068. Die Website bekommt nur `false` (`toSiteData`, ADR 0048).
    */
   endKnown: z.boolean().optional(),
   /**
-   * Nur für die Pipeline (Plan 0068, E1): seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt
-   * nur für die Merkliste. Verschwindet, sobald eine Seite ihn wieder nennt.
+   * Seit diesem Lauf nennt keine Seite den begonnenen Kurs mehr, und er bleibt nur für die Merkliste (Plan 0068, E1). Das
+   * Detail nennt den Tag (ADR 0048). Verschwindet, sobald eine Seite ihn wieder nennt.
    */
   unlistedSince: Instant.optional(),
   /**

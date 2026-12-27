@@ -21,13 +21,20 @@ describe("toSiteData", () => {
     });
   });
 
+  it("nennt nur ein unbekanntes Ende und seit wann der Kurs nicht mehr auf der Seite steht (Plan 0070, E5)", () => {
+    const [first] = file.offers;
+    if (!first) throw new Error("Fixture");
+    const unlistedSince = file.generatedAt;
+    const offers = [{ ...first, endKnown: false, unlistedSince }];
+    expect(toSiteData(providers, { ...file, offers }).offers[0]).toMatchObject({ endKnown: false, unlistedSince });
+  });
+
   it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1; Plan 0069, E9)", () => {
     const [first, ...rest] = file.offers;
     if (!first) throw new Error("Fixture");
     const internal = {
       readTitle: "Heute gelesen",
       endKnown: true,
-      unlistedSince: file.generatedAt,
       sourceKey: "EKP 0826 a",
     };
     const stored = OffersFile.parse({ ...file, offers: [{ ...first, ...internal }, ...rest] });
