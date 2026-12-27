@@ -22,14 +22,17 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Zwei bestätigte Programmseiten aufnehmen** (Plan 0068, E5; Urteile in `evals/results.md`):
   - `post-sv-nuernberg`: `https://post-sv.de/sport/ballsport/postis-ballschule/`, sobald der Ort Gretel-Bergmann-Schule (Langwasser) mit geprüfter Adresse im Katalog steht.
   - `famalie-fuerth-familienzentrum`: `https://www.bindungsorientierte-familienbegleitung.de/fenkid-kurse-fuerth`, sobald dort ein neuer Kursblock steht.
-- **Aus dem Düsseldorfer Versuch** (27.12.2026; Pläne 0073 und 0074 lösen Links, Listen und Termine):
-  - **Orte, die der Katalog nicht kennt.** 28 von 616 Angeboten standen am falschen Ort, weil 16 Adressen im Katalog fehlen. In der Zeile oder auf der Kursseite steht die Adresse mit Postleitzahl. Der Lauf könnte sie nachschlagen (`io/geocode.ts`) und sich merken, statt das Angebot wegzulassen oder an den Hauptort zu setzen. Das braucht einen eigenen Plan, bevor Düsseldorf in die App kommt. Zu klären sind Kontaktadressen im selben Block, ein gescheitertes Nachschlagen und was mit der ID passiert, solange der Ort fehlt.
-  - **Eigene Seiten gegen Dubletten:** Zwei Angebote mit verschiedenen eigenen Seiten sind zwei, auch wenn Titel und Zeit gleich sind; dieselbe eigene Seite in zwei Listen ist ein Angebot. ADR 0049, Punkt 9, gilt dabei weiter.
-  - **Die Kursseite entscheidet über „ohne Kind“,** wenn Liste und Seitentitel es offenlassen. Einer von 340 Kursen fiel deshalb heraus.
-  - **Preis, freie Plätze und Raum von der Kursseite,** gelesen mit denselben Abrufen wie in Plan 0074. Danach ist das Katalogfeld `detail` vielleicht überflüssig.
-  - **Kursnummer als Identität:** 253 von 489 Düsseldorfer Angeboten tragen genau eine. Sie überstünde auch einen neuen Titel.
+- **Aus dem Düsseldorfer Versuch** (27.12.2026; Plan 0073 liest Listen zu Ende, Plan 0074 die eigenen Seiten, Plan 0075 misst die Güte):
+  - **Orte, die der Katalog nicht kennt.** Braucht einen eigenen Plan, bevor Düsseldorf in die App kommt. 28 von 616 Angeboten standen am falschen Ort, weil 16 Adressen im Katalog fehlen, andere fielen mit `fremd` weg. Auf der Kursseite steht die Adresse eindeutig, meist mit Postleitzahl („Kursort: Name, Straße, PLZ Ort“). Der Lauf könnte sie nachschlagen (`io/geocode.ts`) und sich merken. Zu klären: Kontaktadressen im selben Block, Adressen ohne Postleitzahl, zwei Orte auf einer Seite, ein gescheitertes Nachschlagen, und dass ein Angebot seine ID behält, solange der Ort fehlt.
+  - **Anzahl und Ende widersprechen sich.** Nennt die Website Beginn, Ende und Anzahl und passen mehr Wochen hinein, streicht der Code die letzten Termine („12.01. bis 02.03., 7 Termine“ endet am 23.02.). Richtig wäre: Das genannte Ende gilt, und ein Tag dazwischen fällt aus, nur weiß man nicht welcher. Betrifft 3 von 200 geprüften Angeboten.
+  - **Dauer statt Endzeit.** „ca. 50 Min.“ oder „30–45 Min.“ steht auf der Seite, die App zeigt geschätzte 60 Minuten wie ein genanntes Ende. Betrifft 2 von 200.
+  - **Verschiedene eigene Seiten heißen verschiedene Angebote,** auch bei gleichem Titel und gleicher Zeit. Betrifft 2 von 674. ADR 0049, Punkt 9, gilt dabei weiter.
+  - **Halten je Angebot statt je Seite.** Das ID-Gate hält heute die ganze Einheit, wenn der Richter bei einem Angebot unsicher ist. Listen in Düsseldorf haben bis zu 65 Kurse.
+  - **`detail` im Katalog abschaffen,** wenn Plan 0074 vier Wochen läuft und die drei betroffenen Anbieter auch ohne das Feld stimmen.
+  - **„Mehr laden“ statt Seitenzahlen:** Listen, die weitere Einträge erst nach einem Klick zeigen, liest Plan 0073 nicht zu Ende.
+  - **Rückfrage bei zu Unrecht `ohne-kind`:** Der Leser lässt eine Gruppe mit diesem Grund aus, aber die Zeile nennt eine Altersspanne unter drei Jahren oder eine Gruppe mit Kind (Spielgruppe, Krabbelgruppe, PEKiP, Eltern-Kind). Bei 340 Düsseldorfer Kursen sanken die falschen Auslassungen damit von 5 auf 2. In der Güteprüfung traf es 1 von 60 ausgelassenen Stellen („Elternstart NRW: Offener Spieltreff“). Regel und Messung stehen im ersten Entwurf von Plan 0073 (Commit `e40c9054`, E3).
   - **Ein genanntes Ende prüfen:** Fällt es auf den Wochentag des Kurses, ist es der letzte Termin, sonst das Ende des Quartals.
-  - **Neue Links einmal öffnen,** um tote zu finden. Unter 624 war einer (Schwimmschule Bär).
+  - **Kursnummer als Identität:** 253 von 489 Düsseldorfer Angeboten tragen genau eine. Sie überstünde auch einen neuen Titel.
 - **Englische Oberfläche**: Die Texte liegen zentral, damit das billig wird.
 - **Live-Routing-APIs** für echte Wegzeiten. Vorrang hat die statische Wegzeit-Tabelle aus VGN-GTFS (ADR 0005, ADR 0011).
 - **Echtzeit der Öffis** (GTFS-Realtime: Verspätungen, Baustellen-Umleitungen), Tarife, Barrierefreiheit (Aufzüge), Kinderwagen-Plätze (Plan 0009, Nicht-Ziele).
