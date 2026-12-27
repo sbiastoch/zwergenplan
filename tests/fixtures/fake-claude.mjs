@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
  * Fake der Claude-CLI für scripts/pipeline/io/llm.test.ts und io/extract.test.ts (Plan 0032, E2). Die Umgebung des
- * Aufrufs ist gefiltert, deshalb steuert die erste Zeile von stdin, die mit `FAKE ` beginnt, oder der erste solche
- * String in einer JSON-Zeile (Kurstexte, io/describe.test.ts): `FAKE <modus> <protokolldatei> [<antwortdatei>]`. Das
- * Protokoll hält Argumente, Arbeitsverzeichnis (samt Inhalt), Umgebung und stdin fest. Modi: ok, reply
- * (structured_output aus der Antwortdatei), 401, 429, nologin, toolong, truncated, broken, exit.
+ * Aufrufs ist gefiltert, deshalb steuert die erste Zeile von stdin, die mit `FAKE ` beginnt:
+ * `FAKE <modus> <protokolldatei> [<antwortdatei>]`. Das Protokoll hält Argumente, Arbeitsverzeichnis (samt Inhalt),
+ * Umgebung und stdin fest. Modi: ok, reply (structured_output aus der Antwortdatei), 401, 429, nologin, toolong,
+ * truncated, broken, exit.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const stdin = readFileSync(0, "utf8");
-const control = stdin.match(/(?<=^|")FAKE [^"\n]*/m)?.[0] ?? "";
+const control = stdin.split("\n").find((l) => l.startsWith("FAKE ")) ?? "";
 const [, mode = "ok", record, replyFile] = control.split(" ");
 if (record)
   writeFileSync(

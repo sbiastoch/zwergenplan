@@ -94,29 +94,10 @@ export function birthCohort(title: string): BirthCohort | undefined {
   return undefined;
 }
 
-/** Monatsnamen in der Kurzform der Titel */
-const SHORT = ["Jan.", "Feb.", "März", "April", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
-
 /** „Anfang“, „Mitte“ oder „Ende“ vor dem ersten und dem letzten Monat */
 function partsOf(text: string): [first: string | undefined, last: string | undefined] {
   const [, first, , , last] = BY_NAME.exec(text) ?? [];
   return [first, last];
-}
-
-/** Kurzform des Geburtszeitraums für einen Titel („geb. Sept.–Nov. 2026“); `undefined`, wenn der Text keinen nennt */
-export function cohortLabel(text: string): string | undefined {
-  const cohort = birthCohort(text);
-  if (cohort === undefined) return undefined;
-  const [part1, part2] = partsOf(text);
-  const month = (ym: string, part: string | undefined) => {
-    const name = SHORT[Number(ym.slice(5)) - 1];
-    return part === undefined ? `${name}` : `${part} ${name}`;
-  };
-  const [y1, y2] = [cohort.from.slice(0, 4), cohort.to.slice(0, 4)];
-  // „Anfang Mai bis Ende Mai“ nennt denselben Monat zweimal
-  if (cohort.from === cohort.to && (part2 === undefined || part1 === part2))
-    return `geb. ${month(cohort.from, part1)} ${y1}`;
-  return `geb. ${month(cohort.from, part1)}${y1 === y2 ? "" : ` ${y1}`}–${month(cohort.to, part2)} ${y2}`;
 }
 
 /**

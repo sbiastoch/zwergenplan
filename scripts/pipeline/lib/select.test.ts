@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { planFetch, withoutReader } from "./select.ts";
+import { planFetch } from "./select.ts";
 
 const { providers, anbieter } = loadFixtures();
 function fail(): never {
@@ -97,15 +97,6 @@ describe("planFetch (Plan 0032, E3; ADR 0025, Punkt 7)", () => {
       { id: "kalender", adapter: "stadt-vk" },
     ]);
     expect(plan.skipped).toEqual([{ id: "liste", reason: "Verzeichnis (nur Katalogpflege)" }]);
-  });
-
-  it("reicht den festen Leser weiter; ohne ihn bleibt derselbe Abruf (Plan 0069, E4 und E13)", () => {
-    const list = "https://a.example/kursliste";
-    const plain = [{ ...base, programme: [{ url: list, kind: "html" as const, use: "termine" as const }] }];
-    const read = plain.map((p) => ({ ...p, programme: p.programme.map((g) => ({ ...g, reader: "fbs" as const })) }));
-    const plan = planFetch(read, { today });
-    expect(plan.providers[0]?.pages).toEqual([{ url: list, kind: "html", reader: "fbs", unit: `seite:${list}` }]);
-    expect(planFetch(read.map(withoutReader), { today })).toEqual(planFetch(plain, { today }));
   });
 
   it("reicht den Anfang der Detailseiten weiter (Plan 0070, E1)", () => {

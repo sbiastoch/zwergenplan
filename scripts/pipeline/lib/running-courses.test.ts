@@ -77,14 +77,7 @@ describe("runningCoursesToKeep (Plan 0068, E2)", () => {
     expect(listedOffers([course(), ...previous])).toEqual([course()]);
   });
 
-  it("ein Kurs mit Nummer des Anbieters verlinkt dann auf die Liste, seine eigene Seite gibt es nicht mehr", () => {
-    const numbered = course({ sourceKey: "A 1" });
-    expect(numbered.url).not.toBe(numbered.sourceUrl);
-    const [stay] = keep({}, { previous: [numbered] });
-    expect(stay).toEqual({ ...numbered, url: numbered.sourceUrl, unlistedSince: NOW });
-  });
-
-  it("ein Kurs, der eine Detailseite aus dem Katalog verlinkt, ebenso (Plan 0070, E2)", () => {
+  it("ein Kurs, der eine Detailseite aus dem Katalog verlinkt, verlinkt dann auf die Liste, seine eigene Seite gibt es nicht mehr (Plan 0070, E2)", () => {
     const [p] = withPages(PAGE);
     if (!p) throw new Error("Fixture fehlt");
     const withDetail = (detail: string) => [{ ...p, programme: p.programme.map((g) => ({ ...g, detail })) }];

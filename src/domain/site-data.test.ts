@@ -29,13 +29,12 @@ describe("toSiteData", () => {
     expect(toSiteData(providers, { ...file, offers }).offers[0]).toMatchObject({ endKnown: false, unlistedSince });
   });
 
-  it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1; Plan 0069, E9)", () => {
+  it("lässt weg, was nur die Pipeline braucht (Plan 0068, E1)", () => {
     const [first, ...rest] = file.offers;
     if (!first) throw new Error("Fixture");
     const internal = {
       readTitle: "Heute gelesen",
       endKnown: true,
-      sourceKey: "EKP 0826 a",
     };
     const stored = OffersFile.parse({ ...file, offers: [{ ...first, ...internal }, ...rest] });
     expect(stored.offers[0]).toMatchObject(internal);

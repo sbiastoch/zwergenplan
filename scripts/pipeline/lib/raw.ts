@@ -9,7 +9,6 @@ import { slug } from "../../../src/domain/ids.ts";
 import { CategoryField, OfferFields, type Provider, ProviderAge } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
-import { StoredAnswer } from "./answers.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
 import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
 
@@ -28,7 +27,6 @@ export const RawEvent = OfferFields.pick({
   price: true,
   url: true,
   sourceUrl: true,
-  sourceKey: true,
 }).extend({
   /**
    * Hauptkategorie (ADR 0030). Steht bewusst hier und nicht im `pick`: Wird `OfferFields.category` in Stufe B Pflicht,
@@ -83,27 +81,11 @@ export type RawBatch = z.infer<typeof RawBatch>;
 
 const DatedKey = z.record(z.iso.date(), z.string().min(1));
 
-/**
- * Kurs einer Seite mit festem Leser, den die Pipeline nicht klären kann, weil sich Angaben widersprechen oder die
- * Antwort zu seinem Text fehlt oder nicht passt (Plan 0069, E8). Ein bekannter bleibt stehen, ein neuer erscheint nicht.
- */
-export const CourseProblem = z.strictObject({
-  /** volle Nummer des Kurses, auch bei einem offenen Treff (`SourceCourse.key`) */
-  key: z.string().min(1),
-  title: z.string().min(1),
-  problem: z.string().min(1),
-});
-export type CourseProblem = z.infer<typeof CourseProblem>;
-
-/** Offene Kurse zu `events`; sie stehen im Zustand, weil der Wächter nur ihn liest */
-const problems = z.array(CourseProblem).min(1).optional();
-
 const Pending = z.strictObject({
   inputHash: z.string().min(1),
   dated: DatedKey.optional(),
   model: z.string().min(1),
   events: z.array(RawEvent),
-  problems,
 });
 
 /**
@@ -143,10 +125,7 @@ const stateFields = {
   changedAt: Instant.optional(),
   /** erster Lauf der aktuellen Fehlerserie */
   failingSince: Instant.optional(),
-  /**
-   * Zurückgehaltener Einbruch (E5): wird übernommen, wenn die nächste Nacht dieselbe Eingabe liefert. Bei einer Seite
-   * mit festem Leser genügt der zweite Einbruch in Folge, denn dort ändert jede Ampel die Eingabe (Plan 0069, E4).
-   */
+  /** zurückgehaltener Einbruch (E5): wird übernommen, wenn die nächste Nacht dieselbe Eingabe liefert */
   pending: Pending.optional(),
 };
 
@@ -238,7 +217,6 @@ export const UnitState = z
      */
     partsHash: z.string().min(1).optional(),
     held: Held.optional(),
-    problems,
     /**
      * Was an den Detailseiten der letzten Lesung nicht stimmte (Plan 0070, E2), nur für den Wächter: eine war gestört oder
      * gesperrt, oder ein Kurs blieb ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
@@ -248,10 +226,10 @@ export const UnitState = z
   .superRefine((r, ctx) => {
     stateRules(r, ctx);
     klasseRules(r, ctx);
-    if (r.inputHash === undefined && [r.partsHash, r.held, r.problems, r.detailsFailing].some((x) => x !== undefined))
+    if (r.inputHash === undefined && [r.partsHash, r.held, r.detailsFailing].some((x) => x !== undefined))
       ctx.addIssue({
         code: "custom",
-        message: "partsHash, held, problems und detailsFailing nur mit inputHash",
+        message: "partsHash, held und detailsFailing nur mit inputHash",
         path: ["partsHash"],
       });
     if (r.removedAt !== undefined && (r.status !== "fehler" || r.inputHash !== undefined || r.events.length > 0))
@@ -288,8 +266,6 @@ export const ProviderRawV2 = z
     version: z.literal(2),
     units: z.record(z.string().regex(/^(seite:.+|kandidaten)$/), UnitState),
     beilagen: z.record(z.string().regex(/^seite:.+$/), BeilageState).optional(),
-    /** Antworten zu Kurstexten aus Seiten mit festem Leser unter `answerKey` (Plan 0069, E5) */
-    texts: z.record(z.string().regex(/^[0-9a-f]{16}$/), StoredAnswer).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))
@@ -300,9 +276,8 @@ export type ProviderRawV2 = z.infer<typeof ProviderRawV2>;
 
 /**
  * Zustand je Anbieter in `data/raw/<providerId>.json` (Plan 0032, E5; Plan 0048, E4): dauerhafter Zustand der
- * Pipeline, kein Vertrag der Website. Den Inhalt erzeugt `refreshProvider` (`io/refresh.ts`, Regeln in
- * `lib/refresh.ts`); das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher, und `pipeline antwort`
- * berichtigt nur `texts` (Plan 0069, E14). Bis S5 V1 oder V2.
+ * Pipeline, kein Vertrag der Website. Den Inhalt erzeugt nur `refreshProvider` (`io/refresh.ts`, Regeln in
+ * `lib/refresh.ts`); das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher. Bis S5 V1 oder V2.
  * Der Build in `pipeline nightly` macht daraus `data/offers.json`. Exportiert nach schema/provider-raw.schema.json.
  */
 export const ProviderRaw = z.union([ProviderRawV2, ProviderRawV1]);

@@ -28,7 +28,7 @@ function checkOnly(catalog: readonly Provider[], only: ReadonlySet<string> | und
 type Programme = Anbieter["programme"][number];
 
 /** Ein Abruf: genau diese URL. Links verfolgt nur `detail`, einen Schritt weit (Plan 0032, E3; Plan 0070, E2). */
-export type PageTask = Pick<Programme, "url" | "kind" | "render" | "request" | "reader" | "detail"> & {
+export type PageTask = Pick<Programme, "url" | "kind" | "render" | "request" | "detail"> & {
   /** engere Grenzen als sonst (Detailseiten, Plan 0070, E2) */
   limits?: { timeoutMs: number; retries: number };
 };
@@ -54,7 +54,6 @@ export function pageTask(g: Programme, today: string): PageTask {
     url: fillPlaceholders(g.url, today),
     kind: g.kind,
     ...(g.render ? { render: g.render } : {}),
-    ...(g.reader ? { reader: g.reader } : {}),
     ...(g.detail ? { detail: g.detail } : {}),
     ...(g.request ? { request: { ...g.request, body: fillPlaceholders(g.request.body, today) } } : {}),
   };
@@ -89,12 +88,3 @@ export function planFetch(catalog: readonly Provider[], opts: { today: string; o
   }
   return plan;
 }
-
-/**
- * Anbieter ohne feste Leser (Plan 0069, E13): Eval-Fälle, die Probe `pipeline extract` und der Ertragsbeweis des
- * Entdeckens messen den Extraktor, sie brauchen den Seitentext.
- */
-export const withoutReader = <P extends Pick<Anbieter, "programme">>(p: P): P => ({
-  ...p,
-  programme: p.programme.map(({ reader: _reader, ...page }) => page),
-});

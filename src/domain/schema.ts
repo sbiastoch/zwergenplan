@@ -95,8 +95,6 @@ const Programme = z.strictObject({
   render: z.literal("browser").optional(),
   /** Wozu die Seite dient: nur `termine` und `verfuegbarkeit` gehen in Abruf und Prompt */
   use: z.enum(["termine", "verfuegbarkeit", "info"]),
-  /** Kursliste mit festem Aufbau: Code liest sie statt des Modells (ADR 0047, `scripts/pipeline/lib/readers.ts`) */
-  reader: z.enum(["fbs"]).optional(),
   /**
    * Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (ADR 0048). Die Pipeline liest die
    * verlinkten Seiten mit, wenn sie diese neu liest: Dort stehen Ende, Zahl der Termine und Preis.
@@ -193,18 +191,11 @@ export const Provider = z.discriminatedUnion("role", [
           path: ["programme"],
         });
       p.programme.forEach((g, i) => {
-        const plain = g.kind === "html" && g.use === "termine" && !g.render && !g.request;
-        if (g.reader && !plain)
-          ctx.addIssue({
-            code: "custom",
-            message: "reader nur an einer Terminseite (use: termine) mit kind: html, ohne render und request",
-            path: ["programme", i, "reader"],
-          });
-        if (g.detail && (g.kind !== "html" || g.use !== "termine" || g.reader || !isDetailOf(g.detail, g.url)))
+        if (g.detail && (g.kind !== "html" || g.use !== "termine" || !isDetailOf(g.detail, g.url)))
           ctx.addIssue({
             code: "custom",
             message:
-              "detail nur an einer Terminseite (use: termine) mit kind: html, ohne reader, auf derselben Website und mit Pfad",
+              "detail nur an einer Terminseite (use: termine) mit kind: html, auf derselben Website und mit Pfad",
             path: ["programme", i, "detail"],
           });
       });
@@ -295,11 +286,6 @@ export const OfferFields = z.strictObject({
    * Detail nennt den Tag (ADR 0048). Verschwindet, sobald eine Seite ihn wieder nennt.
    */
   unlistedSince: Instant.optional(),
-  /**
-   * Nur für die Pipeline (Plan 0069, E9): Schlüssel des Anbieters für dieses Angebot, etwa die Kursnummer. Gilt nur
-   * innerhalb des Anbieters. Setzt nur Code, nie das Modell.
-   */
-  sourceKey: z.string().min(1).max(60).optional(),
 });
 
 export const Offer = OfferFields.refine((o) => categoriesOf(o.topics).length > 0, {

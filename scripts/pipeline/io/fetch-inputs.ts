@@ -21,10 +21,8 @@ import {
 } from "../lib/fetch.ts";
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
-import { READERS } from "../lib/readers.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
-import { renderCourses } from "../lib/source-course.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
 import { fetchBytes, fetchPage, RobotsError } from "./http.ts";
@@ -114,12 +112,7 @@ async function fetchTask(
   const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
-  // Kursliste mit festem Leser (Plan 0069, E4): Er wirft bei fremdem Aufbau, die Seite gilt dann als nicht abgerufen
-  return {
-    text: task.reader ? renderCourses(READERS[task.reader].read(page.body)) : text,
-    finalUrl: page.finalUrl,
-    ...linked(page),
-  };
+  return { text, finalUrl: page.finalUrl, ...linked(page) };
 }
 
 /**

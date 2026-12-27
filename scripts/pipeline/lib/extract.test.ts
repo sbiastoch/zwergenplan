@@ -436,16 +436,6 @@ describe("runExtraction", () => {
     expect(f.seen[1]?.user).toContain("https://boese.example/x");
   });
 
-  it("sourceKey und keepIds setzt nie das Modell: Beide entscheiden über die ID", async () => {
-    const own = { ...treff, sourceKey: "A 1", keepIds: { "2026-10-07T10:00:00+02:00": "aaaaaaaa" } };
-    const f = fake(reply({ output: { events: [own] } }), ok);
-    const r = await run(f);
-    expect(r.calls.map((c) => c.result)).toEqual(["invalid", "ok"]);
-    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ ...treff, providerId: provider.id }] });
-    for (const field of ["sourceKey", "keepIds"])
-      expect(f.seen[1]?.user).toContain(`${field} setzt der Code, nicht die Antwort`);
-  });
-
   it("zweimal ungültig → ein Versuch mit dem Fallback-Modell, frische Eingabe", async () => {
     const f = fake(invalid, invalid, ok);
     const r = await run(f);

@@ -313,7 +313,6 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
     pending: _p,
     partsHash: _ph,
     held: _hd,
-    problems: _pr,
     detailsFailing: _df,
     ...rest
   } = next;
@@ -325,15 +324,9 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
   };
 }
 
-type Reading = Pick<NonNullable<UnitState["pending"]>, "model" | "events" | "problems">;
-/** Was eine Einheit geliefert hat: Events, ihr Modell und die offenen Kurse dazu (Plan 0069, E8) */
-const readingOf = ({ model, events, problems }: Reading): Reading => ({
-  events,
-  model,
-  ...(problems ? { problems } : {}),
-});
-
-const sameEvents = (a: readonly RawEvent[], b: readonly RawEvent[]) => JSON.stringify(a) === JSON.stringify(b);
+type Reading = Pick<NonNullable<UnitState["pending"]>, "model" | "events">;
+/** Was eine Einheit geliefert hat: Events und ihr Modell */
+const readingOf = ({ model, events }: Reading): Reading => ({ events, model });
 
 type Details = Pick<Extract<ExtractOutcome, { kind: "ok" }>, "detailsFailing">;
 
@@ -348,12 +341,13 @@ const withFailing = ({ detailsFailing: _old, ...state }: UnitState, failing: Uni
 function adopted(ctx: RefreshContext, key: ExtractKey, reading: Reading & Details): UnitState {
   const { prev, now } = ctx;
   const { events } = reading;
+  const same = prev?.changedAt !== undefined && JSON.stringify(prev.events) === JSON.stringify(events);
   const next: UnitState = {
     ...readingOf(reading),
     ...stored({ inputHash: key.hash, dated: key.dated }, ctx.today),
     status: statusOf(events),
     checkedAt: now,
-    changedAt: prev?.changedAt !== undefined && sameEvents(prev.events, events) ? prev.changedAt : now,
+    changedAt: same && prev?.changedAt ? prev.changedAt : now,
     ...(prev?.emptySince ? { emptySince: prev.emptySince } : {}),
     ...withSources(ctx),
     partsHash: key.parts,
@@ -392,10 +386,7 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
   const down = adapterFailure(ctx);
   if (down) return keep(ctx, failed(ctx, down), "ausgefallen");
   const key = keyOf(ctx);
-  // Eine Seite mit festem Leser entsteht jede Nacht neu, auch wenn sie sich nicht geändert hat (Plan 0069, E4): Das
-  // kostet keinen Aufruf, und eine Antwort, die fehlte oder berichtigt ist, gilt von selbst
-  const byReader = ctx.keyParts.reader !== undefined;
-  if (!byReader && prev?.inputHash !== undefined && sameKey(prev, key, ctx.today)) {
+  if (prev?.inputHash !== undefined && sameKey(prev, key, ctx.today)) {
     // Seite unverändert (bis auf Vergangenes): alte Events bestätigt; ein offenes pending zu einer anderen Eingabe ist
     // hinfällig; `dated` verliert die vergangenen Tage
     const {
@@ -478,23 +469,21 @@ export function afterStrongRetry(ctx: RefreshContext, second: RefreshApplied): R
 const isCollapse = (old: number, fresh: number) =>
   (old >= COLLAPSE_MIN_OLD && fresh < old / 2) || (old >= 1 && fresh === 0);
 
-/** Neue Events übernehmen oder als Einbruch zurückhalten (E5); `unveraendert` nur nach einem festen Leser. */
+/** Neue Events übernehmen oder als Einbruch zurückhalten (E5). */
 function adopt(
   ctx: RefreshContext,
   key: ExtractKey,
   reading: Parameters<typeof adopted>[2],
-): { next: UnitState; result: "extrahiert" | "einbruch" | "unveraendert" } {
+): { next: UnitState; result: "extrahiert" | "einbruch" } {
   const { prev, now } = ctx;
   const old = prev?.inputHash !== undefined ? eventUnits(prev.events, ctx.today) : (ctx.baseline ?? 0);
   const fresh = eventUnits(reading.events, ctx.today);
-  // Ein fester Leser liest nachweislich die ganze Liste. Ihr Text ist wegen der Ampeln jede Nacht ein anderer, deshalb
-  // genügt hier der zweite Einbruch in Folge (Plan 0069, E4); dieselbe Eingabe wie beim `pending` käme sonst nie.
-  // Mit Detailseiten zählt der zweite bei gleicher Eingabe (`hasDetails`), solange alle da sind
+  // Mit Detailseiten zählt der zweite Einbruch bei gleicher Eingabe (`hasDetails`), solange alle da sind
   const again =
     prev?.pending !== undefined &&
-    (ctx.keyParts.reader !== undefined
-      ? prev.pending.model === ctx.keyParts.reader
-      : hasDetails(ctx.unit) && !ctx.missing?.length && sameKey(prev.pending, key, ctx.today));
+    hasDetails(ctx.unit) &&
+    !ctx.missing?.length &&
+    sameKey(prev.pending, key, ctx.today);
   if (isCollapse(old, fresh) && !again) {
     const pending = { ...stored({ inputHash: key.hash, dated: key.dated }, ctx.today), ...readingOf(reading) };
     const next: UnitState =
@@ -511,9 +500,7 @@ function adopt(
           };
     return { next, result: "einbruch" };
   }
-  const same =
-    prev?.inputHash !== undefined && sameKey(prev, key, ctx.today) && sameEvents(prev.events, reading.events);
-  return { next: adopted(ctx, key, reading), result: same ? "unveraendert" : "extrahiert" };
+  return { next: adopted(ctx, key, reading), result: "extrahiert" };
 }
 
 /** Ergebnis je Anbieter aus den Ergebnissen seiner Einheiten (Bericht, Ampel; Plan 0048, E10). */
@@ -586,14 +573,15 @@ export function holdUnit(
   candidate: UnitState,
   o: { since: string; reason: "unklar" | "grenze"; lost: readonly string[] },
 ): UnitState {
-  const { inputHash, dated, model } = candidate;
-  if (inputHash === undefined || model === undefined) throw new Error("holdUnit: Kandidat ohne inputHash/model");
+  if (candidate.inputHash === undefined || candidate.model === undefined)
+    throw new Error("holdUnit: Kandidat ohne inputHash/model");
   return {
     ...withFailing(prev, candidate.detailsFailing),
     held: {
-      inputHash,
-      ...(dated ? { dated } : {}),
-      ...readingOf({ ...candidate, model }),
+      inputHash: candidate.inputHash,
+      ...(candidate.dated ? { dated: candidate.dated } : {}),
+      model: candidate.model,
+      events: candidate.events,
       // Beginn des Haltens bleibt nur, solange keine neue verlorene ID dazukommt: Ein Hinnehmen-Eintrag ab diesem
       // Beginn deckt sonst einen Verlust, den kein Mensch gesehen hat (Arch-Review 2, B1)
       since: prev.held && o.lost.every((id) => prev.held?.lost.includes(id)) ? prev.held.since : o.since,

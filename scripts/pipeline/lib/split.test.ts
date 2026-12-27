@@ -212,7 +212,7 @@ const ev = (
   title: string,
   from: string | string[],
   format: RawEvent["format"] = "kurs",
-): Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age" | "sourceKey" | "via"> => ({
+): Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age"> => ({
   venueId: "v",
   title,
   format,
@@ -225,44 +225,6 @@ const window = { from: "2026-10-11", to: "2027-10-11", freeDays: {} };
 const merge = (parts: Array<Array<ReturnType<typeof ev>>>) => mergeParts(parts, window);
 
 describe("mergeParts", () => {
-  it.each(["kurs", "regelmaessig"] as const)(
-    "%s: verschiedene Schlüssel des Anbieters bleiben, ein fehlender ändert nichts (Plan 0069, E10)",
-    (format) => {
-      const course = (sourceKey?: string, title = "PEKiP") => ({
-        ...ev(title, ["2026-10-12", "2026-10-19"], format),
-        ...(sourceKey === undefined ? {} : { sourceKey }),
-      });
-      const keys = (r: ReturnType<typeof merge>) => r.events.map((e) => e.sourceKey);
-      // gleicher Titel und gleiche Termine; anders formuliert und gleich gebaut
-      expect(keys(merge([[course("A 1")], [course("A 2")]]))).toEqual(["A 1", "A 2"]);
-      expect(keys(merge([[course("A 1")], [course("A 2", "PEKiP am Montag")]]))).toEqual(["A 1", "A 2"]);
-      expect(keys(merge([[course("A 1")], [course("A 1", "PEKiP am Montag")]]))).toEqual(["A 1"]);
-      expect(keys(merge([[course("A 1")], [course()]]))).toEqual(["A 1"]);
-      // Das frühere übernimmt die Nummer und nimmt danach kein zweites mehr auf
-      expect(keys(merge([[course()], [course("A 1"), course("A 2")]]))).toEqual(["A 1", "A 2"]);
-      expect(keys(merge([[course()], [course("A 1", "PEKiP am Montag"), course("A 2")]]))).toEqual(["A 1", "A 2"]);
-      // dasselbe Angebot steht im früheren Teil hinter einem anderen mit gleichem Titel
-      expect(
-        keys(
-          merge([
-            [course("A 1"), course("A 2")],
-            [course("A 1"), course("A 3")],
-          ]),
-        ),
-      ).toEqual(["A 1", "A 2", "A 3"]);
-    },
-  );
-
-  it("die Nummer eines Sammelkalenders geht nie auf das Angebot des Anbieters über", () => {
-    const calendar = { ...ev("PEKiP", "2026-10-12"), sourceKey: "4711", via: "evtermine" as const };
-    const similar = { ...calendar, title: "PEKiP am Montag" };
-    for (const later of [calendar, similar])
-      expect(merge([[ev("PEKiP", "2026-10-12")], [later]]).events).toEqual([ev("PEKiP", "2026-10-12")]);
-    // unter Einträgen desselben Kalenders schon
-    const { sourceKey: _, ...unnumbered } = calendar;
-    expect(merge([[unnumbered], [calendar]]).events.map((e) => e.sourceKey)).toEqual(["4711"]);
-  });
-
   it("vereinigt der Reihe nach, gleiche Events (Titel, Ort, Termine) aus späteren Teilen nur einmal", () => {
     const a = ev("Krabbeln", "2026-10-12");
     const r = merge([

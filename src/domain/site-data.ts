@@ -6,7 +6,7 @@ import type { GeoPoint } from "./geo.ts";
 import type { Offer, OffersFile, Provider, Venue } from "./schema.ts";
 
 /** `providerId` ist hier die `publicId` des Anbieters, nicht die Katalog-ID (ADR 0022); `venueId` bleibt intern. */
-export interface SiteOffer extends Omit<Offer, "readTitle" | "endKnown" | "sourceKey"> {
+export interface SiteOffer extends Omit<Offer, "readTitle" | "endKnown"> {
   /** steht nur da, wenn der Anbieter kein Ende nennt (`endUnknown`, Plan 0070, E5) */
   endKnown?: false;
   providerName: string;
@@ -74,9 +74,8 @@ export function venueAddress(name: string, address: string): string {
   return result.length < MIN_ADDRESS ? address : result;
 }
 
-/** Angebot ohne die Felder der Pipeline (Plan 0068, E1; Plan 0069, E9); ein bekanntes Ende sagt schon der letzte Termin */
-const forSite = ({ readTitle: _r, endKnown, sourceKey: _k, ...offer }: Offer) =>
-  endKnown === false ? { ...offer, endKnown } : offer;
+/** Angebot ohne die Felder der Pipeline (Plan 0068, E1); ein bekanntes Ende sagt schon der letzte Termin */
+const forSite = ({ readTitle: _r, endKnown, ...offer }: Offer) => (endKnown === false ? { ...offer, endKnown } : offer);
 
 export function toSiteData(providers: readonly Provider[], file: OffersFile): SiteData {
   const byId = new Map(providers.map((p) => [p.id, p]));

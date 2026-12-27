@@ -19,7 +19,6 @@ import { slug } from "../../../src/domain/ids.ts";
 import { expansionWindow, type RawEvent } from "./raw.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
-import { keysSeparate } from "./stable-ids.ts";
 
 /**
  * Schwelle in Zeichen je Teil. Gemessen mit Haiku an fbs-nuernberg.de (2026-10-11, dichteste Eingabe, ~1 600 Zeichen
@@ -246,7 +245,7 @@ export function splitInput(text: string, maxChars: number, layout: InputLayout):
   return { parts, notes };
 }
 
-type Mergeable = Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age" | "sourceKey" | "via">;
+type Mergeable = Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age">;
 
 /** Fenster für den Vergleich der Termine (wie `validateRaw`: Kurse mit allen Terminen, sonst ab Horizontbeginn). */
 export interface MergeWindow {
@@ -300,62 +299,40 @@ export interface MergeResult<T> {
  *   Titel hat (`similarTitle`).
  * Im zweiten Fall entfällt es, wenn seine Termine im früheren enthalten sind; sonst bekommt es den Titel des
  * früheren, damit der Build die Termine vereinigt (gleicher `windowKey`). Das gilt für gleichrangige Events, deshalb
- * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Zwei Events mit
- * verschiedenen Schlüsseln des Anbieters (`keysSeparate`) bleiben auch beide; nennt nur das spätere einen, übernimmt
- * ihn das frühere, damit es danach kein zweites mehr aufnimmt (Plan 0069, E10), aber nie den eines Sammelkalenders. Dubletten gleicher Quelle, die hier
- * stehen bleiben (anderes Alter, andere Schedule-Art, derselbe Teil), entfernt der Build in Schritt 4b
- * (`build-offers.ts`, ADR 0031). Innerhalb eines Teils bleibt hier alles, wie es das Modell geliefert hat
+ * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Dubletten
+ * gleicher Quelle, die hier stehen bleiben (anderes Alter, andere Schedule-Art, derselbe Teil), entfernt der Build in
+ * Schritt 4b (`build-offers.ts`, ADR 0031). Innerhalb eines Teils bleibt hier alles, wie es das Modell geliefert hat
  * (dort prüft `validateRaw`).
  */
 export function mergeParts<T extends Mergeable>(parts: readonly (readonly T[])[], window: MergeWindow): MergeResult<T> {
-  interface Earlier {
-    e: T;
-    /** Index in `events` */
-    at: number;
-    key: string;
-    occ: Occurrences;
-    shape: string;
-    part: number;
-  }
-  const earlier: Earlier[] = [];
+  const keys = new Map<string, { title: string; part: number }>();
+  const earlier: Array<{ e: T; occ: Occurrences; shape: string; part: number }> = [];
   const events: T[] = [];
   const from: number[] = [];
   const notes: string[] = [];
-  const takeKey = (x: Earlier, e: T) => {
-    if (x.e.sourceKey !== undefined || e.sourceKey === undefined || x.e.via !== e.via) return;
-    x.e = { ...x.e, sourceKey: e.sourceKey };
-    events[x.at] = x.e;
-  };
   parts.forEach((part, p) => {
-    const added: Earlier[] = [];
+    const added: typeof earlier = [];
     for (const e of part) {
       const label = `Teil ${p + 1}: „${e.title}“`;
-      const key = sameOfferKey(e);
-      const same = earlier.findLast((x) => x.key === key && !keysSeparate(x.e, e));
+      const same = keys.get(sameOfferKey(e));
       if (same) {
-        notes.push(`${label} entfällt, gleich „${same.e.title}“ aus Teil ${same.part}`);
-        takeKey(same, e);
+        notes.push(`${label} entfällt, gleich „${same.title}“ aus Teil ${same.part}`);
         continue;
       }
       const occ = occurrences(e, window);
       const own = shape(e, occ);
-      const twin = earlier.find(
-        (x) => occ.length > 0 && x.shape === own && !keysSeparate(x.e, e) && similarTitle(x.e.title, e.title),
-      );
+      const twin = earlier.find((x) => occ.length > 0 && x.shape === own && similarTitle(x.e.title, e.title));
       if (twin && (e.format === "regelmaessig" || occ.every((o) => twin.occ.some((t) => t.start === o.start)))) {
         notes.push(`${label} entfällt, Termine schon in „${twin.e.title}“ aus Teil ${twin.part}`);
-        takeKey(twin, e);
         continue;
       }
       const kept = twin ? { ...e, title: twin.e.title } : e;
-      if (twin) {
-        notes.push(`${label} unter dem Titel „${twin.e.title}“ aus Teil ${twin.part} (Termine vereinigt)`);
-        takeKey(twin, e);
-      }
+      if (twin) notes.push(`${label} unter dem Titel „${twin.e.title}“ aus Teil ${twin.part} (Termine vereinigt)`);
       events.push(kept);
       from.push(p);
-      added.push({ e: kept, at: events.length - 1, key: sameOfferKey(kept), occ, shape: own, part: p + 1 });
+      added.push({ e: kept, occ, shape: own, part: p + 1 });
     }
+    for (const a of added) keys.set(sameOfferKey(a.e), { title: a.e.title, part: a.part });
     earlier.push(...added);
   });
   return { events, from, notes };

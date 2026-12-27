@@ -21,7 +21,6 @@ import {
   NIGHT_BRAKES,
   summarizeCosts,
 } from "../lib/cost.ts";
-import type { CourseReading } from "../lib/course-unit.ts";
 import { type Attached, withAttached } from "../lib/details.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { renderFetchMarkdown, runLimited } from "../lib/fetch.ts";
@@ -59,8 +58,6 @@ const CONCURRENCY = 3;
 export interface NightlyOptions {
   extractor: Extractor;
   keyParts: ExtractKeyParts;
-  /** für Seiten mit festem Leser (Plan 0069, E4); ohne werden ihre Einheiten `fehler` */
-  reading?: CourseReading;
   budgetMin: number;
   /** enthält providers.yaml, offers.json und raw/ */
   dataDir: string;
@@ -200,7 +197,6 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           extractor: o.extractor,
           signal: controller.signal,
           keyParts: o.keyParts,
-          ...(o.reading ? { reading: o.reading } : {}),
           fetchDetail: (unit, url) =>
             fetchOne(url, (page) => kept.push({ provider: provider.id, unit, url, art: "html", ...page })),
           // dieselben Grenzen wie vor jedem Anbieter, jetzt vor jeder Einheit und vor dem zweiten Versuch

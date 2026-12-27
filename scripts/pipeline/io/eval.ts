@@ -20,7 +20,7 @@ import {
 } from "../lib/eval-score.ts";
 import type { CallRecord, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import type { RawEvent } from "../lib/raw.ts";
-import { planFetch, withoutReader } from "../lib/select.ts";
+import { planFetch } from "../lib/select.ts";
 import { mergeParts } from "../lib/split.ts";
 import { caseUnits, matchUnits, unitExcerpt } from "../lib/units.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
@@ -247,8 +247,7 @@ export async function freezeCase(o: {
   const catalog = readCatalog();
   const provider = catalog.find((p) => p.id === o.providerId);
   if (!provider) throw new Error(`${o.providerId}: unbekannter Anbieter`);
-  const plan = planFetch(catalog.map(withoutReader), { today: o.today, only: [o.providerId] });
-  const fetched = await fetchInputs(plan, catalog, o.today);
+  const fetched = await fetchInputs(planFetch(catalog, { today: o.today, only: [o.providerId] }), catalog, o.today);
   const f = fetched.inputs[o.providerId];
   if (f?.status !== "ok")
     throw new Error(`${o.providerId}: Abruf ${f?.status ?? "fehlt"}${f?.reason ? ` (${f.reason})` : ""}`);

@@ -660,21 +660,17 @@
     - url: https://www.fbs-nuernberg.de/kursprogramm/eltern-kind-kurse/
       kind: html
       use: termine
-      reader: fbs
     - url: https://www.fbs-nuernberg.de/kursprogramm/schwangerschaft/
       kind: html
       use: termine
-      reader: fbs
       hint: enthält auch reine Schwangeren-/Elternabende (filtern)
     - url: https://www.fbs-nuernberg.de/kursprogramm/kreativ-musik/
       kind: html
       use: termine
-      reader: fbs
       hint: viel 3+ (filtern)
     - url: https://www.fbs-nuernberg.de/kursprogramm/einzelveranstaltungen/
       kind: html
       use: termine
-      reader: fbs
     - url: https://www.fbs-nuernberg.de/begegnung/familienoase/
       kind: html
       use: termine
@@ -693,19 +689,15 @@
     - url: https://www.fbs-nuernberg.de/?s=Krabbelk%C3%A4fer
       kind: html
       use: termine
-      reader: fbs
     - url: https://www.fbs-nuernberg.de/?s=MilchZeit
       kind: html
       use: termine
-      reader: fbs
     - url: https://www.fbs-nuernberg.de/?s=FamilienOase
       kind: html
       use: termine
-      reader: fbs
     - url: https://www.fbs-nuernberg.de/?s=BewegungsOase
       kind: html
       use: termine
-      reader: fbs
   availability:
     shown: ja
     how: "Ampel je Kurs in Liste UND Detailseite (/veranstaltung/<slug>/): HTML <span class='ampel green' title='Anmelden (Frei)'>, 'ampel yellow' (Restplätze frei), 'ampel red' (Veranstaltung belegt - Anmeldung auf Warteliste), 'ampel blue' (Online-Anmeldung nicht möglich). Im Text nur bei belegt: 'Kurs belegt – Sie können sich anmelden und werden auf eine Warteliste gesetzt.' – Ampel daher aus Roh-HTML (title-Attribut) lesen, nicht aus Text"

@@ -1,17 +1,13 @@
 /**
- * `refreshProvider` (Plan 0032, E1/E5; Plan 0048, E5, E7): einziger Weg, auf dem Events in die Rohdaten kommen. Liest
- * den Zustand des Anbieters, fragt je Einheit die reine Regel (`lib/refresh.ts`), ruft bei Bedarf den Extraktor und
- * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion. Antworten zu Kurstexten
- * berichtigt außerdem `pipeline antwort` (Plan 0069, E14).
+ * `refreshProvider` (Plan 0032, E1/E5; Plan 0048, E5, E7): einziger Weg, auf dem Rohdaten entstehen. Liest den
+ * Zustand des Anbieters, fragt je Einheit die reine Regel (`lib/refresh.ts`), ruft bei Bedarf den Extraktor und
+ * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion.
  */
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { keepTexts, type Texts } from "../lib/answers.ts";
-import type { CourseReading } from "../lib/course-unit.ts";
 import { type Attached, type DetailPages, withDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
-import { READERS } from "../lib/readers.ts";
 import {
   afterStrongRetry,
   applyOutcome,
@@ -41,8 +37,6 @@ export interface RefreshOptions {
   extractor: Extractor;
   signal: AbortSignal;
   keyParts: ExtractKeyParts;
-  /** für Seiten mit festem Leser (Plan 0069, E4); ohne werden ihre Einheiten `fehler`. Entdecken und Pflege haben keine */
-  reading?: CourseReading;
   /** Abruf der Detailseiten (Plan 0070, E2); ohne bleibt es bei der Terminseite (Entdecken und Pflege) */
   fetchDetail?: (unit: string, url: string) => Promise<PageOutcome>;
   /**
@@ -155,7 +149,6 @@ async function refreshUnit(
     ...(ctx.prev ? { previous: ctx.prev.events } : {}),
   };
   const tag = (cs: readonly CallRecord[]) => cs.map((c) => ({ ...c, unit: ctx.unit.id }));
-  const before = calls.length;
   const { outcome, calls: first } = await o.extractor(input, o.signal);
   calls.push(...tag(first));
   // Ein fertiges Ergebnis zählt auch nach dem Abbruch; ein Fehler durch den Abbruch nicht
@@ -193,8 +186,7 @@ async function refreshUnit(
     kind: "done",
     next: applied.next,
     result: applied.result,
-    // ein fester Leser kommt meist ohne Modell aus (Plan 0069, E4)
-    called: calls.length > before,
+    called: true,
     ...(warnings.length > 0 ? { warnings } : {}),
     ...(gap ? { gap: gap.gap } : {}),
     ...(gap?.stop ? { stop: gap.stop } : {}),
@@ -314,33 +306,6 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       ? orphans.reduce((n, id) => n + eventUnits(prevUnits[id]?.events ?? [], o.today), 0)
       : undefined;
 
-  const oldTexts: Texts = (prevRaw && isV2(prevRaw) ? prevRaw.texts : undefined) ?? {};
-  let texts = oldTexts;
-  // ohne zweiten Versuch: Dieselbe Kursliste gibt dieselben Events
-  const { mayRetry: _mayRetry, ...once } = o;
-  /** steht bei einer Seite mit festem Leser an der Stelle des Extraktors (Plan 0069, E4) */
-  const readerFor =
-    (reader: string, page: { url: string; text: string } | undefined, prev: UnitState | undefined): Extractor =>
-    async (input, signal) => {
-      if (!o.reading || !page)
-        return { outcome: { kind: "fehler", reason: `Seite mit Leser ${reader}: Dieser Lauf hat keinen` }, calls: [] };
-      const r = await o.reading.read(
-        {
-          provider: o.provider,
-          reader,
-          ...page,
-          allowedUrls: input.allowedUrls,
-          previous: prev?.events ?? [],
-          texts,
-          today: o.today,
-          now: o.now,
-        },
-        signal,
-      );
-      texts = r.texts;
-      return r;
-    };
-
   const calls: CallRecord[] = [];
   const next: Record<string, UnitState> = {};
   const results: Record<string, UnitResult> = {};
@@ -357,18 +322,15 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       stop ??= o.signal.aborted ? { kind: "abgebrochen" } : undefined;
       continue;
     }
-    const def: UnitDef = defs.get(unit.id) ?? { id: unit.id, beilagen: [] };
-    const reader = def.reader && READERS[def.reader].version;
-    const [page] = unit.pages;
     const ctx: RefreshContext = {
       provider: o.provider,
-      excerpt: unitExcerpt(o.provider, def),
+      excerpt: unitExcerpt(o.provider, defs.get(unit.id) ?? ({ id: unit.id, beilagen: [] } satisfies UnitDef)),
       unit,
       fetched: o.fetched,
       prev,
       ...(prev === undefined && baseline !== undefined ? { baseline } : {}),
       ...(v1 && unit.id === KANDIDATEN ? { prevSources: v1.sources } : {}),
-      keyParts: reader ? { ...(o.reading?.keyParts ?? o.keyParts), reader } : o.keyParts,
+      keyParts: o.keyParts,
       today: o.today,
       now: o.now,
       freeDays: o.freeDays,
@@ -380,12 +342,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       unit.details && fetchDetail
         ? withDetails(o.extractor, unit, unit.details, (url) => fetchDetail(unit.id, url))
         : undefined;
-    const own = reader
-      ? { ...once, extractor: readerFor(reader, page, prev) }
-      : details
-        ? { ...o, extractor: details.extractor }
-        : o;
-    const r = await refreshUnit(own, ctx, calls, details);
+    const r = await refreshUnit(details ? { ...o, extractor: details.extractor } : o, ctx, calls, details);
     const more = details?.attached();
     if (more) attached[unit.id] = more;
     if (r.kind !== "done") {
@@ -410,13 +367,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
 
   const write = (): void => {
     const beilagen = nextBeilagen(o.fetched.beilagen, prevRaw && isV2(prevRaw) ? prevRaw.beilagen : undefined, o.now);
-    const kept = keepTexts(texts, o.today);
-    writeRaw(outDir, o.provider.id, {
-      version: 2,
-      units: next,
-      ...(beilagen ? { beilagen } : {}),
-      ...(Object.keys(kept).length > 0 ? { texts: kept } : {}),
-    });
+    writeRaw(outDir, o.provider.id, { version: 2, units: next, ...(beilagen ? { beilagen } : {}) });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));
   // ohne Rohdatei, aber mit Angeboten im Vorstand: wie eine Umstellung gegen diese Angebote geprüft
@@ -450,8 +401,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
         ...withGaps,
       };
     write();
-    // Antworten zu Kurstexten sind bezahlt: Sie werden auch geschrieben, wenn ein Abbruch jede Einheit offen lässt
-  } else if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0 || texts !== oldTexts) write();
+  } else if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0) write();
   if (stop) return { ...stop, calls, ...withGaps, ...(warnings.length > 0 ? { warnings } : {}) };
   return {
     kind: "done",

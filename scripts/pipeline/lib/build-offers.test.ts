@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
-import { type Offer, OffersFile, type Provider } from "../../../src/domain/schema.ts";
+import { OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { fallbackCategory } from "../../../src/domain/topics.ts";
 import {
@@ -1545,156 +1545,6 @@ describe("Der Bestand erinnert sich (Plan 0068)", () => {
   });
 });
 
-describe("Schlüssel des Anbieters im Build (Plan 0069, E9, E10)", () => {
-  const course = (over: Record<string, unknown> = {}) =>
-    ev({
-      title: "PEKiP (Mi 10:00)",
-      format: "kurs",
-      registration: "mit-anmeldung",
-      topics: ["pekip"],
-      schedule: {
-        kind: "dates",
-        dates: ["2026-10-14", "2026-10-21"].map((d) => ({ start: `${d}T10:00`, end: `${d}T11:00` })),
-      },
-      ...over,
-    });
-  const build = (events: unknown[], over: Partial<BuildInput> = {}) => {
-    const r = buildOffers(base({ batches: [batch("batch-1", events, { "familientreff-beispiel": ok })], ...over }));
-    expect(r.report.errors).toEqual([]);
-    return r;
-  };
-  const keys = (r: ReturnType<typeof buildOffers>) => r.file?.offers.map((o) => o.sourceKey);
-
-  it("geht vom Rohevent ins Angebot, auch in jeden zerlegten Einzeltermin", () => {
-    expect(keys(build([course({ sourceKey: "A 1" }), ev()]))).toEqual([undefined, "A 1"]);
-    expect(keys(build([course({ sourceKey: "A 1", format: "einmalig" })]))).toEqual(["A 1", "A 1"]);
-  });
-
-  it.each(["kurs", "regelmaessig"])(
-    "%s: gleicher Titel, Ort und Beginn, aber zwei Nummern bleiben zwei Angebote mit eigener ID",
-    (format) => {
-      const r = build([course({ sourceKey: "A 1", format }), course({ sourceKey: "A 2", format })]);
-      expect(keys(r)).toEqual(expect.arrayContaining(["A 1", "A 2"]));
-      expect(new Set(r.file?.offers.map((o) => o.id)).size).toBe(2);
-      // in der nächsten Nacht behält jede Nummer ihre ID, auch in anderer Reihenfolge
-      const again = build([course({ sourceKey: "A 2", format }), course({ sourceKey: "A 1", format })], {
-        previous: r.file,
-      });
-      const idByKey = (f: OffersFile | undefined) =>
-        Object.fromEntries((f?.offers ?? []).map((o) => [o.sourceKey, o.id]));
-      expect(idByKey(again.file)).toEqual(idByKey(r.file));
-    },
-  );
-
-  it("ohne Nummer gehört eine Fassung zur ersten gleichen; das vereinigte Angebot trägt die Nummer", () => {
-    // gleicher Fensterschlüssel
-    expect(keys(build([course(), course({ sourceKey: "A 1" })]))).toEqual(["A 1"]);
-    expect(keys(build([course({ sourceKey: "A 1" }), course(), course({ sourceKey: "A 2" })]))).toHaveLength(2);
-    // Dublettenregel (anderer Titel)
-    expect(keys(build([course({ title: "PEKiP am Mittwoch" }), course({ sourceKey: "A 1" })]))).toEqual(["A 1"]);
-    expect(
-      keys(build([course({ title: "PEKiP am Mittwoch", sourceKey: "A 2" }), course({ sourceKey: "A 1" })])),
-    ).toHaveLength(2);
-  });
-
-  it("Nummern eines Sammelkalenders sind andere als die des Anbieters: Dort entscheidet weiter der Rang", () => {
-    const calendar = course({ sourceKey: "4711", via: "evtermine", sourceUrl: "https://example.org/kalender/4711" });
-    expect(keys(build([calendar, course({ sourceKey: "A 1" })]))).toEqual(["A 1"]);
-    expect(keys(build([calendar, course()]))).toEqual([undefined]);
-  });
-
-  it("die Dublettenregel nimmt kein Angebot mit anderer Nummer zum Vorgänger", () => {
-    const first = build([course({ sourceKey: "A 1" })]);
-    // A 1 ist weg, A 2 steht in zwei Fassungen da: Sie darf die ID von A 1 nicht über „Dublette“ erben
-    const r = build(
-      [
-        course({ sourceKey: "A 2", schedule: { kind: "dates", dates: [{ start: "2026-10-14T10:00" }] } }),
-        course({
-          sourceKey: "A 2",
-          title: "PEKiP am Mittwoch",
-          schedule: { kind: "dates", dates: [{ start: "2026-10-14T10:00" }] },
-        }),
-      ],
-      { previous: first.file },
-    );
-    expect(r.file?.offers.map((o) => o.id)).not.toContain(first.file?.offers[0]?.id);
-  });
-
-  it("erbt über die Dublettenregel nicht, wenn die Nummer erst mit der Dublette kommt und eine andere ist", () => {
-    const first = build([
-      course({
-        sourceKey: "A 1",
-        schedule: {
-          kind: "weekly",
-          weekdays: ["WE"],
-          start: "10:00",
-          from: "2026-10-14",
-          count: 8,
-          skipHolidays: false,
-        },
-      }),
-    ]);
-    // Titel, Ort und Beginn wie A 1, aber nur zwei der acht Termine und als Kurs A 2 geführt
-    const other = [course(), course({ sourceKey: "A 2", title: "PEKiP am Mittwoch" })];
-    const r = build(other, { previous: first.file });
-    expect(keys(r)).toEqual(["A 2"]);
-    expect(r.file?.offers[0]?.id).not.toBe(first.file?.offers[0]?.id);
-  });
-
-  it("verschoben unter derselben Nummer ist nicht neu gelistet, auch nicht nach einer Lücke", () => {
-    const moved = { kind: "dates", dates: [{ start: "2026-11-18T10:00" }, { start: "2026-11-25T10:00" }] };
-    const empty = { generatedAt: "2026-10-05T06:00:00+02:00", entries: [] };
-    const again = (sourceKey?: string) => {
-      const number = sourceKey === undefined ? {} : { sourceKey };
-      const first = build([course(number)], { resting: empty });
-      const next = (events: unknown[], from: ReturnType<typeof build>, generatedAt: string) =>
-        build(events, { previous: from.file, resting: from.resting, generatedAt });
-      const gap = next([ev()], first, "2026-10-06T06:00:00+02:00");
-      return [
-        next([course({ ...number, schedule: moved })], first, "2026-10-07T06:00:00+02:00"),
-        next([course({ ...number, schedule: moved })], gap, "2026-10-07T06:00:00+02:00"),
-      ].map((r) => ({
-        same: r.file?.offers[0]?.id === first.file?.offers[0]?.id,
-        listedAt: r.file?.offers[0]?.listedAt?.slice(0, 10),
-      }));
-    };
-    expect(again("A 1")).toEqual([
-      { same: true, listedAt: "2026-10-05" },
-      { same: true, listedAt: "2026-10-05" },
-    ]);
-    expect(again().map((o) => o.listedAt)).toEqual(["2026-10-07", "2026-10-07"]);
-  });
-
-  it("ein laufender Kurs, den keine Seite mehr nennt, kommt über die Nummer zurück; ein Folgekurs nicht", () => {
-    const later = (days: string[], over: Record<string, unknown> = {}) =>
-      course({
-        sourceKey: "A 1",
-        schedule: { kind: "dates", dates: days.map((d) => ({ start: `${d}T10:00`, end: `${d}T11:00` })) },
-        ...over,
-      });
-    const first = build([later(["2026-10-07", "2026-10-14", "2026-10-21"])]);
-    const night = (from: string, events: unknown[], previous: OffersFile | undefined) =>
-      build(events, {
-        previous,
-        horizon: { from, to: "2027-02-05" },
-        generatedAt: `${from}T06:00:00+02:00`,
-        keepRunning: { raws: {}, rejected: [] },
-      }).file;
-    const kept = night("2026-10-08", [], first.file);
-    expect(kept?.offers[0]).toMatchObject({ sourceKey: "A 1", unlistedSince: "2026-10-08T06:00:00+02:00" });
-    const id = kept?.offers[0]?.id;
-    const back = night(
-      "2026-10-09",
-      [later(["2026-10-14", "2026-10-15"], { title: "Babykurs", venueId: "familientreff-beispiel-haus" })],
-      kept,
-    );
-    expect(back?.offers.map((o) => [o.id, o.sessions.length])).toEqual([[id, 3]]);
-    const next = night("2026-10-09", [later(["2026-11-11", "2026-11-18"])], kept);
-    expect(next?.offers).toHaveLength(2);
-    expect(next?.offers.find((o) => o.unlistedSince === undefined)?.id).not.toBe(id);
-  });
-});
-
 describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
   const ID = "familientreff-beispiel";
   const PAGE = "https://example.org/familientreff/programm";
@@ -1807,38 +1657,6 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     expect(run(1, { ...refused, anbieter: "anderer-anbieter" }).titles).toHaveLength(2);
     // steht sie wieder im Katalog, gilt der Katalog
     expect(run(2, refused).titles).toHaveLength(2);
-  });
-
-  it("Seite mit festem Leser: Es gilt immer der gelesene Wortlaut, auf den übrigen Seiten der gezeigte (Plan 0069, E4)", () => {
-    const night = (previous: OffersFile | undefined, category: Offer["category"]) => {
-      const catalog = catalogWith(2).map((p) =>
-        p.id === ID && p.role === "anbieter"
-          ? { ...p, programme: p.programme.map((g, i) => (i === 0 ? { ...g, reader: "fbs" as const } : g)) }
-          : p,
-      );
-      const at = (weekday: "MO" | "TH") => ({ ...ev().schedule, weekdays: [weekday] });
-      const r = buildFromState({
-        raws: {
-          [ID]: v2({
-            [`seite:${url(0)}`]: unit([ev({ title: "Turnen", category, schedule: at("MO") })]),
-            [`seite:${url(1)}`]: unit([ev({ title: "Singen", category, schedule: at("TH") })]),
-          }),
-        },
-        catalog,
-        previous,
-        today: "2026-10-05",
-        freeDays: {},
-        generatedAt: "2026-10-05T06:00:00+02:00",
-        sources: {},
-      });
-      expect(r.report.errors).toEqual([]);
-      return r.file;
-    };
-    const second = night(night(undefined, "musik"), "bewegung");
-    expect(Object.fromEntries(second?.offers.map((o) => [o.title, o.category]) ?? [])).toEqual({
-      Turnen: "bewegung",
-      Singen: "musik",
-    });
   });
 
   it("Einheit im Fehler: ihre alten Events bleiben, neue der anderen kommen, keine ID fehlt", () => {

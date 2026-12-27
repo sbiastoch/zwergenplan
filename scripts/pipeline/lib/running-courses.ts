@@ -61,11 +61,10 @@ const pageRemoved = (offer: Offer, provider: Provider, raw: ProviderRaw | undefi
   provider.programme.some((g) => raw.units[unitIdOf(g)]?.removedAt !== undefined && fills(g.url, offer.sourceUrl));
 
 /**
- * Verlinkt das Angebot eine Seite, die nur ihm gehört: ein Kurs mit Nummer (Plan 0069, E9) oder eine Detailseite nach dem
- * Muster im Katalog (Plan 0070, E2)? Sie verschwindet mit dem Eintrag in der Liste.
+ * Verlinkt das Angebot eine Seite, die nur ihm gehört, also eine Detailseite nach dem Muster im Katalog (Plan 0070, E2)?
+ * Sie verschwindet mit dem Eintrag in der Liste.
  */
 const linksOwnPage = (offer: Offer, provider: Provider | undefined) =>
-  offer.sourceKey !== undefined ||
   provider?.programme.some((g) => g.detail !== undefined && offer.url.startsWith(g.detail)) === true;
 
 /**

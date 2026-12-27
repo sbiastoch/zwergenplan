@@ -14,7 +14,7 @@ import { type Termin, termineOf } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { isV2, providerStatus } from "../lib/raw.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/refresh.ts";
-import { planFetch, withoutReader } from "../lib/select.ts";
+import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import { readRaw } from "./files.ts";
@@ -101,9 +101,7 @@ const retryable = (unit: Pick<FetchedUnit, "klasse" | "reason">): boolean =>
  * eine Seite scheitert (`assembleProvider`); er zählt deshalb nicht. Abgebrochen wird nur, wenn keine Terminseite
  * abrufbar war, sonst läuft der Beweis mit den übrigen Einheiten (S3-Korrekturen, K1).
  */
-export async function proveEntry(candidate: Anbieter, ctx: ProofContext): Promise<Proof> {
-  // Als Referenz im Eval kommt ein Handeintrag hierher, und der kann feste Leser nennen
-  const entry = withoutReader(candidate);
+export async function proveEntry(entry: Anbieter, ctx: ProofContext): Promise<Proof> {
   const fetched = await ctx.deps.fetchInputs(planFetch([entry], { today: ctx.today }), [entry], ctx.today);
   const input = fetched.inputs[entry.id];
   if (!input) return { kind: "nein", grund: "Programmseite nicht abrufbar: kein Abruf", calls: [], technisch: true };

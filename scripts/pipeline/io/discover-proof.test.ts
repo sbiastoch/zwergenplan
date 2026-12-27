@@ -159,18 +159,6 @@ describe("proveEntry: Ertrag je Seite und Gründe", () => {
     expect(p.ohne).toEqual([{ url: K2, grund: "kein Angebot für 0–3 Jahre mit künftigem Termin" }]);
   });
 
-  it("ein Handeintrag mit festem Leser (Referenz im Eval) wird mit dem Extraktor geprüft (Plan 0069, E13)", async () => {
-    const byHand = { ...entry, programme: entry.programme.map((g) => ({ ...g, reader: "fbs" as const })) };
-    const readers: unknown[] = [];
-    const fetchInputs: ProofContext["deps"]["fetchInputs"] = (plan, catalog) => {
-      readers.push(...plan.providers.flatMap((p) => p.pages.map((page) => page.reader)));
-      return fetchWith()(plan, catalog);
-    };
-    const p = await proveEntry(byHand, ctx({ fetchInputs, extractor: extractor(() => true) }));
-    expect(p.kind).toBe("ja");
-    expect(readers).toEqual([undefined, undefined]);
-  });
-
   it("Gründe: Abruffehler und gescheiterte Extraktion je Seite", async () => {
     const p = await proveEntry(
       entry,

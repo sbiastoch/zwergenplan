@@ -90,8 +90,6 @@ describe("nightly.yml (Plan 0048, E7)", () => {
 
   it("Richter des ID-Gates: Opus high (ADR 0041, Punkt 4)", () => {
     expect(workflow.env).toMatchObject({ LLM_MODEL_JUDGE: "opus", LLM_EFFORT_JUDGE: "high" });
-    // Frage zu Kurstexten: Beides gehört zur Fassung der gespeicherten Antworten (Plan 0069, E5 und E14)
-    expect(workflow.env).toMatchObject({ LLM_MODEL_DESCRIBE: "opus", LLM_EFFORT_DESCRIBE: "high" });
   });
 
   /** der Schritt, der das Archiv der Rohseiten hochlädt; -1, wenn es ihn im Job nicht gibt */

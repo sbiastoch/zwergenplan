@@ -8,7 +8,7 @@ import { CategoryField, type Provider } from "../../../src/domain/schema.ts";
 import { fromBerlinLocal } from "../../../src/domain/time.ts";
 import { buildOffers } from "./build-offers.ts";
 import { type Candidate, Candidate as CandidateSchema } from "./candidate.ts";
-import { type CourseProblem, RawEvent, validateRaw } from "./raw.ts";
+import { RawEvent, validateRaw } from "./raw.ts";
 import { mergeParts } from "./split.ts";
 import { evidencedPart, type ReadPage } from "./stated-start.ts";
 
@@ -44,10 +44,9 @@ export interface ExtractInput {
 
 /**
  * Schritte eines Modellaufrufs: `search`/`assess` Websuche und Bewerten des Entdeckens (Plan 0032, E7/E8), `judge`
- * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`), `describe`
- * die Frage zu einem Kurstext (Plan 0069, E5).
+ * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`).
  */
-export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge", "describe"] as const;
+export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge"] as const;
 
 export interface CallRecord {
   step: (typeof CALL_STEPS)[number];
@@ -71,9 +70,8 @@ export interface CallRecord {
 export type ExtractOutcome =
   /**
    * `warnings`: Hinweise aus `validateRaw` (etwa „Kurs ist schon vorbei – entfällt“) und `openEnds`, die zu Kursen ohne
-   * Ende (Plan 0070, E3), eigens genannt, weil sie nach dem Vereinigen der Teile nicht neu entstehen; `problems`: offene
-   * Kurse einer Seite mit festem Leser (Plan 0069, E8); `detailsFailing`: was der Wächter über Detailseiten meldet (Plan
-   * 0070, E2). Alles nur, wenn es das gibt
+   * Ende (Plan 0070, E3), eigens genannt, weil sie nach dem Vereinigen der Teile nicht neu entstehen; `detailsFailing`:
+   * was der Wächter über Detailseiten meldet (Plan 0070, E2). Alles nur, wenn es das gibt
    */
   | {
       kind: "ok";
@@ -81,7 +79,6 @@ export type ExtractOutcome =
       model: string;
       warnings?: string[];
       openEnds?: string[];
-      problems?: CourseProblem[];
       detailsFailing?: string;
     }
   | { kind: "fehler"; reason: string }
@@ -102,8 +99,6 @@ export interface ExtractKeyParts {
   prompt: string;
   schema: string;
   model: string;
-  /** Version des festen Lesers (Plan 0069, E4); fehlt bei allen übrigen Einheiten, ihr Schlüssel bleibt so gleich */
-  reader?: string;
 }
 
 /**
@@ -112,9 +107,7 @@ export interface ExtractKeyParts {
  */
 const ExtractResponse = z.strictObject({
   events: z.array(
-    RawEvent.omit({ providerId: true, via: true, keepIds: true, sourceKey: true, openEnd: true }).extend({
-      category: CategoryField,
-    }),
+    RawEvent.omit({ providerId: true, via: true, keepIds: true, openEnd: true }).extend({ category: CategoryField }),
   ),
 });
 
@@ -162,13 +155,14 @@ const TimedOutput = z.object({
   venueId: RawEvent.shape.venueId,
 });
 /**
- * Setzen feste Leser, das ID-Gate und `checkExtraction`, nie das Modell. Eigene Liste, weil `checkExtraction` auch Events
+ * Setzen das ID-Gate und `checkExtraction`, nie das Modell. Eigene Liste, weil `checkExtraction` auch Events
  * prüft, die sie schon tragen.
  */
-const PIPELINE_FIELDS = ["sourceKey", "keepIds", "openEnd"] as const;
-const label = (i: number, e: Record<string, unknown>) => `events.${i} („${String(e["title"] ?? "?")}“)`;
+const PIPELINE_FIELDS = ["keepIds", "openEnd"] as const;
+
 const setByCode = (i: number, e: Record<string, unknown>, fields: readonly string[]) =>
   fields.filter((f) => f in e).map((f) => `${label(i, e)}: ${f} setzt der Code, nicht die Antwort`);
+const label = (i: number, e: Record<string, unknown>) => `events.${i} („${String(e["title"] ?? "?")}“)`;
 
 /**
  * Build-Probelauf (E4): die Events mit `buildOffers` probehalber zu Angeboten dieses einen Anbieters machen, ohne
