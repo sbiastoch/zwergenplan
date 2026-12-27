@@ -1833,7 +1833,7 @@
   verified: 2026-10-04
   notes:
     - Domain nuernberger-nest.de hatte beim Test sporadisch DNS-Fehler (Retry nötig). Babymassage mit Noelle (Di 10-11, 110 €) pausiert bis Oktober 2026. Hebammen-Urlaub 17.12.26-17.01.27.
-    - Katrina Bauersachs ab 22.02.2027 in der Karolinenstraße 1A, 90402 Nürnberg
+    - Katrina Bauersachs gibt Kurse im Nest und in ihrer Praxis, Karolinenstraße 1A, 90402 Nürnberg (Stand 2026-12-27)
     - "[nuernberger-nest.de/kursangebot] Eine Seite, Abschnitt 'Nach der Geburt': Rückbildung mit/ohne Baby (Katrina), Mama Fitness with Baby (EN), Stilltreff Milch-Café, Beikost, Babymassage (pausiert bis Okt. 2026)"
     - "[bauersachs.hebamio.de/kursliste] Hebamio von Katrina Bauersachs (Rückbildung mit/ohne Baby, Bewegung & Empowerment für Mamas) – mit Platzstatus"
     - "[melville.hebamio.de/kursliste] Hebamio Tracey Melville (Mama Fitness with/without Baby, englisch)"
@@ -1845,6 +1845,11 @@
       address: Sulzbacher Straße 105, 90489 Nürnberg
       district: Veilhof
       geo: { lat: 49.460027, lon: 11.102015 }
+    - id: geburtshaus-nuernberger-nest-praxis-bauersachs
+      name: Hebammenpraxis Katrina Bauersachs
+      address: Karolinenstraße 1A, 90402 Nürnberg
+      district: Altstadt (St. Lorenz)
+      geo: { lat: 49.4511, lon: 11.0773 }
 - id: happy-bellies
   publicId: 6ajerbh4
   role: anbieter
