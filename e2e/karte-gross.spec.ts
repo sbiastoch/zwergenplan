@@ -398,14 +398,11 @@ test.describe("Liste im Ausschnitt und Statusleiste (Plan 0059, Nachtrag 1)", ()
     expect(await stripe()).toEqual({ position: "fixed", z: "31", image: "none" });
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
     expect(await token()).toBe("transparent");
-    // Erst das System-Schema wechseln (die App setzt data-theme dabei neu), dann die Wahl nachstellen
+    // Erst das System-Schema wechseln, dann die Wahl nachstellen. Bei „automatisch“ löscht der Effekt von useTheme das
+    // oben gesetzte data-theme; erst danach darf der Test es neu setzen, sonst löscht er es dem Test. Eine feste Zahl
+    // Frames reichte WebKit nicht (CI rot 2026-12-12 und 2026-12-27), deshalb wartet der Test auf das Ergebnis.
     await page.emulateMedia({ colorScheme: "dark" });
-    // Der Effekt von useTheme auf das change-Ereignis läuft nach dem Rendern; ohne Warten löschte er in WebKit das
-    // unten gesetzte data-theme="light" wieder (CI rot 2026-12-12)
-    await page.evaluate(
-      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 0)))),
-    );
-    await page.evaluate(() => document.documentElement.removeAttribute("data-theme"));
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme");
     expect(await token()).toBe("transparent");
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
     expect(await token()).toBe("#13212e");
