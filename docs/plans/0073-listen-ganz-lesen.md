@@ -1,10 +1,11 @@
 # Plan 0073 – Listen bis zur letzten Seite lesen
 
-Status: Entwurf
+Status: Review eingearbeitet
 Datum: 2026-12-27
 Bezug:
 - Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot. Dieser Plan baut darauf auf und kommt erst nach deren Umstellung nach `main`.
 - Plan 0039 (`docs/plans/0039-region-duesseldorf.md`) und Plan 0042 (`docs/plans/0042-duesseldorf-katalog-fuellen.md`): Düsseldorf. Der Katalog dafür liegt auf dem Branch `plan-0039` (Commit `91859345`), nicht auf `main`.
+- Plan 0075 (`docs/plans/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
 - Plan 0074 (`docs/plans/0074-kursseiten.md`) liest danach die eigene Seite jedes Angebots.
 - Vorlagen: Auf dem Branch `claude/dazzling-bell-3clsu6` liegen im Ordner „anlagen“ bei den Plänen der Prototyp, der umgesetzte Düsseldorfer Katalog und die Messskripte. Sie sind Material zum Nachsehen, kein geprüfter Code, und kommen nicht nach `main`.
 
@@ -20,23 +21,24 @@ Gezählt am 27.12.2026 an den gespeicherten Seiten beider Städte:
 |---|---|---|
 | HTML-Seiten im Katalog | 171 | 58 |
 | Listen, die auf einer weiteren Seite weitergehen | 5 | 13 |
-| Folgeseiten | rund 10 | 37, bei 4 Anbietern |
-| längste Liste | 5 Seiten | 10 Seiten, 26.400 Zeichen |
+| Folgeseiten, die der Lauf lesen darf und die etwas Neues nennen | 11, bei 3 Anbietern | 37, bei 4 Anbietern |
+| längste Liste | 7 Seiten, 153 Kurse | 10 Seiten, 26.400 Zeichen |
 | Seiten mit Blätterleiste, die kein Link ist | 2 | 0 |
 
-- **Düsseldorf:** Ohne die Folgeseiten fehlte bei den vier Anbietern über die Hälfte der Kurse. Mit ihnen ging im Versuch keine von 464 Kursnummern verloren.
-- **Nürnberg:** Bei Zoff & Harmonie und der Schwimmschule Bär stehen auf Seite 2 Termine, die wir nicht lesen, bei Gugelrund ein Kurs. Beim Post SV führt die Leiste zu alten Beiträgen.
-- **Nicht zu erreichen** sind so der Kalender des Nachbarschaftshauses Gostenhof (Knöpfe, die erst im Browser etwas tun) und der des Staatstheaters (`javascript:`), dazu vier Seiten mit „Mehr anzeigen“.
+- **Düsseldorf:** Ohne die Folgeseiten fehlte bei den vier Anbietern über die Hälfte der Kurse. Mit ihnen fehlte in der ersten Lesung keine von 464 Kursnummern. Nach einer zweiten Lesung fehlten 4, aber nicht wegen der Folgeseiten: Das Modell hatte mehrere Einträge zu einem Angebot gemacht und nur einen Termin genannt (`docs/ideas.md`, „Aus dem Düsseldorfer Versuch“).
+- **Nürnberg:** Bei der Schwimmschule Bär stehen zwei Babyschwimmkurse erst auf Seite 4 von 7. Bei Zoff & Harmonie (5 Seiten) fehlen uns Termine ab Seite 2, bei Gugelrund ein Kurs auf Seite 2. Beim Post SV führt die Leiste zu alten Beiträgen, bei Martha-Maria sperrt `robots.txt` die Seite 2.
+- **Nicht zu erreichen** sind so der Kalender des Nachbarschaftshauses Gostenhof (Knöpfe, die erst im Browser etwas tun) und der des Staatstheaters (`javascript:`), dazu vier Seiten mit einem Knopf „Mehr anzeigen“ oder „Weitere Termine laden“: Wolf Pack Yoga und Familienzentrum Rosengarten in Nürnberg, Kunstpalast und die-agb in Düsseldorf.
+- **Reihenfolge:** Alle 13 Düsseldorfer Listen laufen aufsteigend nach dem Beginn des Kurses. Mitten im Semester nennt Seite 2 deshalb oft nur Kurse, die schon begonnen haben, und erst Seite 3 die künftigen.
 
 ## Ziele
 
 - Eine Liste wird ganz gelesen, auch wenn sie über mehrere Seiten geht, ohne Eintrag im Katalog.
-- Eine gestörte oder verschwundene Folgeseite kostet nie still Angebote.
+- Eine gestörte oder verschwundene Folgeseite kostet nie still ein Angebot, das noch kommt.
 - Keine ID geht verloren, und unveränderte Listen kosten weiter keinen Aufruf.
 
 ## Nicht-Ziele
 
-- **Folgeseiten, die nur im Browser entstehen** („mehr laden“, Buchungs-Widgets). Der Bericht nennt sie künftig (E4), gelesen wird weiter die erste Seite.
+- **Folgeseiten, die nur im Browser entstehen** („mehr laden“, Buchungs-Widgets). Der Bericht nennt sie künftig (E1), gelesen wird weiter die erste Seite.
 - **Die eigene Seite eines Angebots:** Plan 0074.
 - **Düsseldorf in der App:** Netz, Fahrplan und Stadtwahl stehen in Plan 0039 und kommen danach.
 
@@ -54,95 +56,140 @@ Immer muss die Adresse **zur selben Liste** gehören. Verglichen wird mit der er
 
 Gemessen: 18 Listen gefunden, alle 18 richtig. Eine einfachere Regel traf zusätzlich vier Kalenderseiten des CVJM und eine der musication, beides falsch.
 
+**Geht es weiter, ohne dass der Code den Weg findet?** Das prüft `hasPager` auf jeder gelesenen Seite, auf der `nextPage` nichts findet, auch auf Seiten aus dem Browser:
+
+- Auf der ersten Seite genügt in einer Blätterleiste ein Link oder Knopf mit einer Zahl ab 2 oder einem Pfeil, oder irgendwo ein Knopf „mehr“ oder „weitere“ mit „anzeigen“ oder „laden“.
+- Auf späteren Seiten zählt nur eine Zahl, die größer ist als die eigene. Einen Pfeil ohne Ziel zeigen viele Leisten auch auf der letzten Seite.
+
+Dann steht im Bericht „Es gibt weitere Seiten, der Code findet sie nicht“. In Nürnberg wären das heute vier Seiten, in Düsseldorf zwei. Hatte die letzte Lesung mehr Seiten, gilt die Liste als gestört (E3).
+
 ### E2 – Eine Liste, eine Einheit
 
 Die Texte stehen hintereinander in **einer** Einheit, jede Folgeseite unter `## Seite <n> der Liste`. Zustand, Fundstellen, IDs und `sourceUrl` hängen wie bisher an der ersten Seite.
 
 - **Nur `kind: html` ohne `render: browser`.** Zeigt eine Seite erst im Browser Text, bleibt es bei ihr.
-- **Reihenfolge:** Je Host kommen erst alle Seiten des Katalogs, dann sofort dessen Folgeseiten, eine nach der anderen. So geht die Wartezeit eines Hosts mit `Crawl-delay` zuerst an den Katalog, jede Nacht liest dieselben Folgeseiten, und ein langsamer Host hält die übrigen nicht auf. Die Obergrenze von vier Abrufen zugleich gilt weiter. Bei Zoff & Harmonie (60 Sekunden Abstand, 8 Seiten im Katalog, 4 Folgeseiten) sind das 12 der erlaubten 15 Minuten.
-- **Links auf Detailseiten** (`detail` im Katalog) sammelt der Lauf auf allen Seiten der Liste, zusammen weiter höchstens 20.
+- **Reihenfolge:** Je Host kommen erst alle Seiten des Katalogs, dann sofort dessen Folgeseiten, eine nach der anderen und alle zusammen in einem einzigen der vier Plätze (`LIMITS` in `io/fetch-inputs.ts`). So geht die Wartezeit eines Hosts mit `Crawl-delay` zuerst an den Katalog, jede Nacht liest dieselben Folgeseiten, und ein langsamer Host belegt mit ihnen nur einen Platz, denn gewartet wird im belegten Platz (`io/http.ts`). Bei Zoff & Harmonie (60 Sekunden Abstand, 8 Seiten im Katalog, 4 Folgeseiten) sind das 12 der erlaubten 15 Minuten.
+- **Links auf Detailseiten** (`detail` im Katalog) sammelt der Lauf auf allen Seiten der Liste, zusammen weiter höchstens 20. Ihr Vorspann (`INTRO` in `lib/details.ts`) spricht künftig von Kursen „der Liste“ statt „von Seite 1“, denn auch sie stehen unter `## Seite 2: …`.
 - **Der ganze Text jeder Folgeseite** kommt mit, auch Kopf und Fuß. 76 % der Zeilen standen schon auf einer früheren Seite. Das kostet bei der ersten Lesung ein paar tausend Zeichen und danach nichts, und die Zeilen behalten ihre Ordnung.
 - **`hashes.json`** führt eine Liste weiter als eine Seite und nennt die übrigen in einem Feld `more` (Adresse, gelungen oder Grund, Zeichen). Stünden sie dort als eigene `pages`, fände `pipeline extract` die Seitengrenzen nicht mehr (`headersOf` in `lib/split.ts`).
-- **Entdecken und Pflege lesen höchstens drei Seiten** (Option `listPages` für `fetchInputs`, sonst 40). Sie prüfen nur, ob eine Liste überhaupt Angebote liefert. Alle anderen Aufrufer lesen sie ganz, auch `pipeline fetch`, `pipeline extract` und das Anlegen von Eval-Fällen.
+- **Das Entdecken liest höchstens drei Seiten** (Option `pagesPerList` für `fetchInputs`, sonst 40; gesetzt in `cli.ts`, wo es sein `fetchInputs` übergibt). Es prüft nur, ob eine Liste überhaupt Angebote liefert. Alle anderen Aufrufer lesen sie ganz, auch `pipeline fetch`, `pipeline extract` und das Anlegen von Eval-Fällen. Die Pflege ruft `fetchInputs` nicht auf; ihr Beweis bleibt bei einer Seite.
 - **Die Eingabe-Epoche steigt auf 3** (`INPUT_EPOCH`), denn die Eingabe bekommt eine neue Überschrift. Von selbst liest deshalb nichts neu, aber das ID-Gate prüft das jeweils erste neue Ergebnis (ADR 0049, Punkt 6). `docs/architecture.md` verlangt bei einer neuen Epoche noch `--neu-lesen alle`; das gilt künftig nur, wenn sich der Text vorhandener Seiten ändert.
 
-### E3 – Wann eine Liste zu Ende ist, und was bei einer Störung gilt
+### E3 – Wo eine Liste endet
 
-| Was der Lauf vorfindet | Folge | Bericht |
+Kopf, Fuß und Seitenspalte stehen auf jeder Seite gleich. Für die Regeln hier zählt nur der **eigene Teil** einer Folgeseite: ihr Text ohne den Anfang und das Ende, die sie Zeile für Zeile mit der Seite davor teilt (oder mit Seite 1, wenn das mehr ist). Es genügt nicht, nach neuen Zeilen zu suchen: Seite 3 der Schwimmschule Bär zeigt 25 Kurse, alle am Freitag, und jeder Tag und jede Uhrzeit stand schon auf Seite 1 oder 2.
+
+**Zu Ende** ist eine Liste, wenn es keine nächste Seite gibt oder wenn die nächste
+
+- schon gelesen ist oder selbst im Katalog des Anbieters steht, auch als `blocked`: Dann hat sie ihre eigene Einheit,
+- **leer** ist: Ihr eigener Teil nennt weder eine Uhrzeit noch einen Tag ab heute. So ist es beim Post SV, dessen Seite 2 nur ältere Beiträge anreißt,
+- ein **Archiv** ist: Die Liste läuft rückwärts, und hier ist alles vorbei. Der späteste Tag im eigenen Teil liegt vor heute und vor dem spätesten der Seite davor, und keiner liegt nach deren frühestem.
+
+**Gestört** ist sie, wenn es weitergeht, der Lauf die nächste Seite aber nicht hat:
+
+- Zeitüberschreitung, 403, 404, 410, 5xx, Bot-Schutz, `robots.txt`, Wartezeit des Hosts verbraucht,
+- die Adresse führt woanders hin: Nach der Weiterleitung ist es nicht mehr dieselbe Liste (E1),
+- die Obergrenze von 40 Seiten oder 300.000 Zeichen ist erreicht,
+- der Code versteht die Leiste nicht mehr (`hasPager`), und die letzte Lesung hatte mehr Seiten.
+
+Der Bericht nennt jede Störung und jedes Archiv.
+
+**Nachgerechnet** an den 13 Düsseldorfer Listen, Woche für Woche bis Ende Juni 2027. „Zu früh“ heißt: Weiter hinten steht noch ein Kurs, der erst kommt.
+
+| Regel | wie die Listen sind (351 Fälle) | dieselben Kurse in zufälliger Folge, etwa nach Titel sortiert (14.040 Fälle) |
 |---|---|---|
-| keine nächste Seite, oder sie ist schon gelesen | Ende | – |
-| ihre Adresse steht selbst im Katalog des Anbieters, auch als `blocked` | Ende, sie hat ihre eigene Einheit | – |
-| sie bringt nichts Neues: keine Zeile, die auf den Seiten davor fehlt, nennt eine Uhrzeit oder einen Tag ab heute | Ende | – |
-| 40 Seiten oder 300.000 Zeichen erreicht | Ende | Hinweis |
-| gelöscht (404, 410) | Ende | Hinweis |
-| `robots.txt` sperrt sie, und sie war bei der letzten Lesung nicht dabei | Ende | Hinweis |
-| `robots.txt` sperrt sie, und sie war dabei | die Einheit gilt als `gesperrt`, der Bestand bleibt | wie heute bei Seite 1 |
-| Zeitüberschreitung, 403, 5xx, Bot-Schutz, Wartezeit des Hosts verbraucht | die Einheit gilt in dieser Nacht als ausgefallen, der Bestand bleibt | wie heute bei Seite 1, mit „Seite 3 der Liste: HTTP 503“ |
+| Seite nennt nichts ab heute (zweiter Entwurf) | 97 zu früh | – |
+| dazu: ihr letzter Tag liegt vor dem der Seite davor (dritter Entwurf) | 0 | 1.129 zu früh |
+| dazu: die Seite davor läuft rückwärts oder nennt nichts ab heute (Vorschlag aus Review 3) | 0 | 818 zu früh |
+| **leer oder Archiv wie oben** | **0** | **0** |
 
-Eine gestörte Folgeseite wird also genau wie eine gestörte erste Seite behandelt. Das ist dieselbe Regel wie in ADR 0033 („Ein vorübergehender Fehler kostet nie Bestand“), und sie hat **keine Frist:** Der Wächter meldet die Einheit ab dem zweiten Tag (`seite`). Scheitert eine Folgeseite auf Dauer, trägt man ihre Adresse mit `blocked` in den Katalog ein, dann endet die Liste davor.
+Dreht man die Listen um, damit sie rückwärts laufen, endet jede höchstens eine Seite zu spät.
 
-Das „nichts Neues ab heute“ beendet keine der 13 Düsseldorfer Listen zu früh (nachgerechnet an allen 37 Folgeseiten).
+### E4 – Eine fehlende Seite kostet nichts, was noch kommt
 
-### E4 – Fehlt eine Seite, die gestern noch da war
+Ist eine Liste gestört oder kürzer als bei der letzten Lesung, vergleicht Code vor jeder Lesung die Fundstellen der bekannten Angebote mit dem Text von heute (`compare` in `lib/passages.ts`). Steht eine nicht mehr vollständig da, und hat ihr Angebot noch nicht begonnen oder läuft es regelmäßig, **bleibt die Einheit in dieser Nacht auf ihrem Stand**, ohne Modell. Fehlt kein solches Angebot, liest der Lauf, was da ist.
 
-Hat die Liste weniger Seiten als bei der letzten Lesung und stünden dadurch weniger Angebote mit Terminen ab heute da, hält der Lauf das Ergebnis eine Nacht zurück wie einen Einbruch (`adopt` in `lib/refresh.ts`, `pending`). Bestätigt die nächste Nacht den neuen Stand, gilt er.
+| | hält höchstens |
+|---|---|
+| **gestört** | 14 Tage in Folge, gezählt für jede Seite |
+| **kürzer:** Die Liste endet früher, und nichts war gestört | eine Nacht |
 
-- Wie viele Seiten es waren, weiß der Zustand schon: Die Überschrift `## Seite 3 der Liste` steckt in den Prüfsummen der letzten Lesung (`read.lines`). Ein neues Feld braucht es nicht.
-- Gezählt werden Angebote, für die `hasFuture` gilt. `eventUnits` zählt auch abgelaufene Wochenregeln, das Semesterende sähe wie ein Verlust aus.
-- Der zweite Versuch mit dem Fallback-Modell (`needsStrongRetry`) entfällt hier: Es fehlt Text, nicht Verständnis.
-- Der Grund steht im Bericht und im Wächter-Issue: „Liste hatte 4 Seiten, jetzt 2“.
+Danach endet die Liste vor der fehlenden Seite.
 
-**Eine Leiste, die der Code nicht versteht, steht jede Nacht im Bericht:** Enthält eine Blätterleiste der ersten Seite einen Link oder Knopf mit einer Zahl ab 2 oder einem Pfeil, und `nextPage` findet nichts, kommt der Hinweis „Blätterleiste, aber keine nächste Seite erkannt“ (`hasPager` in `lib/next-page.ts`). In Nürnberg wären das heute zwei Seiten, in Düsseldorf keine. Baut ein Anbieter seine Leiste um, gibt es also am ersten Morgen das Issue und danach eine bleibende Zeile im Bericht.
+- **Die Regel fragt nach Angeboten, nicht nach Seiten.** Deshalb ist es gleich, ob eine Seite verschwindet, die dabei war, oder ob die Liste wächst und ein bekannter Kurs auf eine neue, gestörte letzte Seite rutscht.
+- **Der Zustand merkt sich je Seite, seit wann sie fehlt und warum** (neues Feld `missingPages` an der Einheit, `"3": { since, reason }`). Liest der Lauf sie wieder, entfällt der Eintrag. Einträge hinter einer gestörten Seite bleiben, denn von ihnen weiß in dieser Nacht niemand etwas.
+- **`failingSince` und `klasse` gehören weiter nur zur ersten Seite.** Sonst zählten deren Störungen mit, und ein 404 auf Seite 3 könnte über `removed` den ganzen Bestand löschen.
+- **Wie viele Seiten die letzte Lesung hatte,** steht schon im Zustand: Die Überschrift `## Seite 3 der Liste` steckt in ihren Prüfsummen (`read.lines`).
+- **Der Wächter** meldet eine fehlende Seite vom zweiten bis zum 14. Tag: „Seite 3 der Liste: HTTP 503“, „Liste hatte 4 Seiten, jetzt 2“. Danach nennt sie nur noch der Bericht.
+- **Begonnene Kurse zählen nicht.** Viele Anbieter nehmen sie von der Liste, und in der App bleiben sie bis zum letzten Termin (ADR 0046). Sonst hielte der Lauf zu jedem Semesterbeginn an.
+- **Der Einbruchschutz bleibt, wie er ist,** und greift danach wie bei jeder Seite.
+
+Die 14 Tage sind dieselbe Frist wie bei einer gelöschten ersten Seite (ADR 0033, Punkt 3). Ohne sie stünde auch alles Neue auf den Seiten davor still, und jemand müsste eingreifen, damit der Bestand wieder stimmt. Kann der Lauf eine Seite nie lesen, steht die Liste nach der Einführung einmal bis zu 14 Tage still, sobald sich an ihr etwas ändert. Was nur auf der fehlenden Seite stand, ruht danach 56 Tage (ADR 0044) und hat seine ID wieder, wenn die Seite zurückkommt.
+
+Das ändert ADR 0033, Punkt 3, für einen Fall: Eine **vorübergehende** Störung, die 14 Tage ohne Unterbrechung dauert, kostet auf einer Folgeseite Bestand. Bei der ersten Seite bleibt es dabei, dass sie nie etwas kostet, denn dort gäbe es nichts anderes zu lesen.
 
 ## Verworfen
 
 - **Folgeseiten je Anbieter im Katalog** (`follow`, Plan 0042). Das funktioniert, aber jede neue Liste braucht einen Menschen, der sie einträgt, und niemand merkt, wenn einer fehlt.
 - **Folgeseiten als eigene Einheiten.** Rutscht ein Kurs von Seite 1 auf Seite 2, verlöre er seine ID.
 - **Bei einer gestörten Folgeseite den Rest lesen und die Kurse der fehlenden Seite stehen lassen.** Dafür müsste der Zustand Zeilen einer Seite enthalten, die heute niemand gesehen hat. Ein paar Tage alter Bestand ist das kleinere Übel.
-- **Nach drei Tagen Störung lesen, was da ist** (erster Entwurf). Die Frist hätte nach jeder Übernahme von vorn begonnen, und Kurse der gestörten Seite wären verschwunden, obwohl es sie gibt.
+- **Nach drei Tagen Störung lesen, was da ist** (erster Entwurf). So kurz dauert auch eine gewöhnliche Störung. Nach 14 Tagen in Folge ist sie keine mehr.
+- **Gar keine Frist** (zweiter Entwurf). Dann fröre eine einzige Folgeseite, die dauernd scheitert, die ganze Liste ein.
+- **Die gestörte Folgeseite mit `blocked` in den Katalog eintragen** (zweiter Entwurf). Bei den vier Düsseldorfer Anbietern mit Folgeseiten steht in deren Adresse die Nummer des letzten Kurses (`?knr=27-B-0002&browse=forward`), sie wechselt also dauernd.
+- **„War die fehlende Seite bei der letzten Lesung dabei?“ als Maßstab** (dritter Entwurf). Wächst eine Liste, rutscht ein bekannter Kurs auf eine neue letzte Seite. Ist die gestört, wäre er weg gewesen.
+- **Erst lesen, dann nachsehen, was die Antwort als `weg` meldet.** Genauer, kostet aber jede Nacht einen Aufruf, dessen Ergebnis der Lauf dann verwirft.
+- **Nach einem Einbruch in der zweiten Nacht nur übernehmen, was nicht noch kleiner ist** (dritter Entwurf). Das wäre eine Regel für alle Seiten, nicht für Listen, und steht jetzt in `docs/ideas.md`.
 - **Verbrauchte Wartezeit als Ende der Liste** (erster Entwurf). Sie hängt am Lauf, nicht an der Seite (ADR 0033): Zwei Nächte mit Wiederholungen hätten die Kurse der letzten Seite gekostet.
 
 ## Schritte
 
 Pfade ohne weitere Angabe liegen unter `scripts/pipeline/`. Nach jedem Schritt `pnpm verify`; E2E entfällt bei reiner Pipeline.
 
-1. **Nächste Seite (E1, E4):** `lib/next-page.ts` mit `nextPage` und `hasPager`. Rein, noch ohne Wirkung.
-2. **Zustand (E3, E4):** `lib/passages.ts` (`SECTION` kennt die neue Überschrift, dazu `listPages(lines)`), `lib/refresh.ts` (Halten, gesperrte Folgeseite), `lib/watch.ts` (Grund im Befund).
-3. **Abruf (E2, E3):** `io/fetch-inputs.ts` (Folgeseiten je Host, `listPages`), `lib/fetch.ts` (`more`, Hinweise), `lib/normalize.ts` (`INPUT_EPOCH`), `io/refresh.ts` und `lib/report.ts` (Hinweise), `io/discover.ts` und `io/pflege.ts` (drei Seiten).
+1. **Nächste Seite und Listenende (E1, E3):** `lib/next-page.ts` mit `nextPage`, `hasPager`, `ownPart` (der eigene Teil) und `endsList` (leer oder Archiv). Rein, noch ohne Wirkung.
+2. **Zustand (E4):** `lib/passages.ts` (`SECTION` kennt die neue Überschrift, dazu `pageCount(keys)`: wie viele Seiten eine Lesung hatte), `lib/raw.ts` (`missingPages`), `lib/fetch.ts` (Feld `ended` an der Einheit: nach welcher Seite die Liste endet, ob gestört und warum), `lib/refresh.ts` (`planRefresh` hält, vor `settled`; `missingPages` in jedem Pfad fortschreiben, wie `withFailing`), `lib/watch.ts` (Grund im Befund).
+3. **Abruf (E2, E3):** `io/fetch-inputs.ts` (Folgeseiten je Host, `pagesPerList`), `lib/fetch.ts` (`more`, Hinweise), `lib/details.ts` (Vorspann), `lib/normalize.ts` (`INPUT_EPOCH`), `io/refresh.ts` (Hinweise des Abrufs auch dann, wenn kein Modell gefragt wurde; heute gehen sie dort verloren), `lib/report.ts`, `cli.ts` (drei Seiten für das Entdecken).
 4. **Doku:** ADR 0050 „Folgeseiten und eigene Seiten“ (unten), Nachtrag in ADR 0026 und ADR 0033, `docs/architecture.md`, `.claude/skills/babyevents-nuernberg/references/catalog.md` (dort steht noch, Folgeseiten seien eigene Einträge).
 
-**ADR 0050** hält hier fest: Der Nachtlauf verfolgt neben Detailseiten die nächste Seite derselben Liste (ändert ADR 0026, Punkt 2). Für eine Folgeseite gelten dieselben Fehlerklassen wie für die erste, nur 404 und 410 beenden die Liste sofort (ergänzt ADR 0033, Punkte 1 bis 3). Plan 0074 ergänzt später die eigenen Seiten.
+**ADR 0050** hält hier fest: Der Nachtlauf verfolgt neben Detailseiten die nächste Seite derselben Liste (ändert ADR 0026, Punkt 2). Eine fehlende Folgeseite hält den Bestand, solange sonst ein Angebot verschwände, das noch kommt; nach 14 Tagen in Folge endet die Liste davor, gleich aus welchem Grund (ändert ADR 0033, Punkt 3). Plan 0074 ergänzt später die eigenen Seiten.
 
 ## Tests
 
 Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierten Seiten.
 
-- **Nächste Seite** (`next-page.test.ts`): Zahlen, Pfeil, `rel="next"`; `?page=2`, `?start=25`, `/page/2/`, eine Kategorie mit und ohne Namen im Pfad; von Seite 2 mit einer Kursnummer in der Adresse geht es weiter zu Seite 3; nicht: „nächste Termine“, der nächste Blogbeitrag, eine andere Kategorie, ein anderer Host. `hasPager`: Knöpfe mit Zahlen, `javascript:`; nicht: ein Pfeil außerhalb einer Leiste.
-- **Folgeseiten** (`fetch-inputs.test.ts`): Text und Detail-Links stehen hintereinander in einer Einheit; jede Zeile der Tabelle in E3 einmal; eine Seite aus dem Katalog wird nicht doppelt gelesen; die Seiten des Katalogs kommen je Host vor den Folgeseiten, und ein langsamer Host hält keinen anderen auf; das Archiv bekommt jede Antwort; mit `listPages: 3` ist nach der dritten Schluss; `hashes.json` behält eine Seite je Katalogeintrag.
-- **Zustand** (`refresh.test.ts`): Verschwindet Seite 2 samt Kursen, bleibt der Bestand eine Nacht und fällt in der zweiten; verschwindet sie, ohne dass ein Angebot mit Terminen ab heute fehlt, gilt das sofort; ein Kurs, der von Seite 1 auf Seite 2 rutscht, bleibt wörtlich; Seite 3 scheitert neun Nächte lang, der Bestand bleibt, danach geht es ohne Verlust weiter; eine gesperrte Folgeseite, die vorher da war, sperrt die Einheit, eine von Anfang an gesperrte nicht.
-- **Wächter** (`watch.test.ts`): „Seite 3 der Liste: HTTP 503“ ab dem zweiten Tag; „Liste hatte 4 Seiten, jetzt 2“.
+- **Nächste Seite** (`next-page.test.ts`): Zahlen, Pfeil, `rel="next"`; `?page=2`, `?start=25`, `/page/2/`, eine Kategorie mit und ohne Namen im Pfad; von Seite 2 mit einer Kursnummer in der Adresse geht es weiter zu Seite 3; nicht: „nächste Termine“, der nächste Blogbeitrag, eine andere Kategorie, ein anderer Host. `hasPager`: Knöpfe mit Zahlen, `javascript:`, „Weitere Termine laden“; auf Seite 2 nur eine Zahl ab 3; nicht: ein Pfeil außerhalb einer Leiste, der Pfeil auf der letzten Seite.
+- **Listenende** (`next-page.test.ts`): eine Seite, deren Tage und Uhrzeiten alle schon davor standen, ist nicht leer; Seite 2 nennt nur Begonnenes, Seite 3 Künftiges: Beide gehören dazu, aufsteigend wie nach Titel sortiert; ein Archiv, auch wenn zwei Beiträge vom selben Tag die Grenze teilen; ein Datum im gemeinsamen Kopf zählt nicht; Seite 9 zeigt noch einmal Seite 1.
+- **Folgeseiten** (`fetch-inputs.test.ts`): Text und Detail-Links stehen hintereinander in einer Einheit; jeder Fall aus E3 einmal, für „zu Ende“ und für „gestört“; eine Seite aus dem Katalog wird nicht doppelt gelesen; die Seiten des Katalogs kommen je Host vor den Folgeseiten, und diese belegen zusammen einen Platz; das Archiv der Rohseiten bekommt jede Antwort; mit `pagesPerList: 3` ist nach der dritten Schluss; `hashes.json` behält eine Seite je Katalogeintrag.
+- **Gestört** (`refresh.test.ts`), je Grund ein Test über drei Nächte, mit einem künftigen Kurs auf der fehlenden Seite: Der Bestand bleibt jede Nacht, danach geht es ohne Verlust weiter. Dazu einmal je:
+  - die Liste wächst, ein bekannter Kurs rutscht auf die neue letzte Seite, und die antwortet mit 503: Er bleibt,
+  - auf der fehlenden Seite stand nichts, was noch kommt: Der Lauf liest die übrigen,
+  - der 14. Tag in Folge; ein guter Tag dazwischen beginnt neu; ein Ausfall von Seite 3 lässt die Zählung für Seite 5 stehen,
+  - die erste Seite war zwei Wochen gestört, dann fehlt einmal Seite 3: Der Bestand bleibt,
+  - Seite 3 antwortet 14 Tage mit 404, dann die erste Seite eine Nacht: Der Bestand bleibt.
+- **Kürzer** (`refresh.test.ts`): Verschwindet Seite 2 samt einem Kurs, der erst beginnt, bleibt der Bestand eine Nacht und fällt in der zweiten; fehlen nur begonnene Kurse, gilt es sofort; ein Kurs, der von Seite 1 auf Seite 2 rutscht, bleibt wörtlich.
+- **Hinweise** (`io/refresh.test.ts`): unveränderte Liste, kein Aufruf, der Hinweis steht trotzdem im Bericht.
+- **Wächter** (`watch.test.ts`): „Seite 3 der Liste: HTTP 503“ ab dem zweiten und bis zum 14. Tag; „Liste hatte 4 Seiten, jetzt 2“.
 - **Epoche** (`input-epoch.test.ts`): Der Pin bekommt eine Liste mit Folgeseite.
 
-`pipeline nachspielen` bleibt über alle Nächte gleich, denn alte Stände kennen keine Folgeseiten.
+`pipeline nachspielen` rechnet nur den Build aus gespeicherten Ständen und sagt zu diesem Plan nichts.
 
 ## Abnahme
 
 - `pnpm verify` grün, `/arch-review` ohne offenen Blocker (neues Modul).
-- **Trockenlauf in Nürnberg:** keine ID verloren, kein Angebot weniger. Ein zweiter Lauf auf diesem Stand braucht für keine unveränderte Liste einen Aufruf. Der Abruf dauert höchstens fünf Minuten länger.
-- **Güte der neuen Angebote:** Jedes Angebot von einer Folgeseite geht durch die Güteprüfung (Plan 0075). Der Nutzer prüft nichts von Hand.
-- **Düsseldorfer Arbeitskopie:** Jede der 464 Kursnummern mit einem Termin ab heute bleibt auffindbar, als Angebot oder mit Grund ausgelassen.
+- **Trockenlauf in Nürnberg:** keine ID verloren, kein Angebot weniger. Jede Liste hat so viele Seiten wie auf der Website (am 27.12.2026: Schwimmschule Bär 7, Zoff & Harmonie 5, Gugelrund 2, Post SV und Martha-Maria 1). Ein zweiter Lauf auf diesem Stand braucht für keine unveränderte Liste einen Aufruf. Der Abruf dauert höchstens fünf Minuten länger.
+- **Güte der neuen Angebote:** `pnpm pipeline guete` prüft jedes Angebot, das dieser Trockenlauf neu oder anders zeigt als der letzte davor (`--gegen`, Plan 0075, E1). Jeder Fund wird an der Seite nachgesehen. Bestanden ist es, wenn keiner an diesem Plan liegt (zwei Kurse über eine Seitengrenze vermischt, einer doppelt, ein Kurs aus einem Archiv) und höchstens 15 von 100 überhaupt einen Fehler haben. Der Nutzer prüft nichts von Hand.
+- **Düsseldorfer Arbeitskopie:** Der Versuch wird nach der README im Ordner „anlagen“ wiederholt (etwa zwei Stunden, 1,50 $). Das Skript `nummern` von dort zählt bei den vier Anbietern jede Kursnummer mit einem Termin ab heute (im Versuch 464) und meldet, welche weder als Angebot noch mit einem Grund auftaucht. Jede davon wird nachgesehen. Verlangt ist: keine wegen einer Folgeseite, höchstens fünf aus anderen Gründen.
 - Im Mittel dreier Nächte auf `main` höchstens drei Aufrufe mehr als davor.
 
 ## Risiken
 
-- **Eine Blätterleiste führt in einen endlosen Kalender.** „Nichts Neues ab heute“ und die Obergrenzen halten das auf, und der Bericht nennt jede Liste, die an eine Grenze stößt.
-- **Eine Folgeseite, auf der jeder Kurs „Termin auf Anfrage“ sagt,** beendet die Liste zu früh. In den 13 Düsseldorfer Listen kam das nicht vor.
-- **Eine Folgeseite scheitert auf Dauer und friert die ganze Liste ein.** Wie heute bei der ersten Seite; der Wächter meldet es, der Ausweg steht in E3.
-- **Mehr Abrufe:** in Nürnberg rund 10 je Nacht, in Düsseldorf 37.
+- **Eine Blätterleiste führt in einen endlosen Kalender.** Leere Seiten und die Obergrenzen halten das auf, und der Bericht nennt jede Liste, die an eine Grenze stößt.
+- **Eine Folgeseite, auf der jeder Kurs „Termin auf Anfrage“ sagt oder nur einen vergangenen Tag ohne Uhrzeit nennt,** gilt als leer und beendet die Liste zu früh. Unter den 18 Listen kam das nicht vor.
+- **Bis Plan 0074 führt der Link eines Kurses von Seite 7 auf Seite 1,** denn `sourceUrl` ist die erste Seite. Eltern müssen dort blättern. Deshalb folgt Plan 0074 unmittelbar.
+- **Mehr Abrufe:** in Nürnberg 11 je Nacht, in Düsseldorf 37. Bei Zoff & Harmonie passen höchstens drei weitere Seiten in die Wartezeit; kommt eine vierte dazu, endet die Liste davor, und der Bericht sagt es.
 
 ## Rücknahme
 
-`listPages` auf 1 setzen, dann bleibt es überall bei der ersten Seite. Ist die Liste vorher ganz gelesen worden, hält E4 das Ergebnis eine Nacht zurück. Neue Felder im Zustand gibt es nicht.
+`pagesPerList` überall auf 1 setzen, dann bleibt es bei der ersten Seite. Waren Listen vorher ganz gelesen, hält E4 sie eine Nacht, dann ruhen die Kurse der übrigen Seiten. Nicht per Revert: Kennt das Schema `missingPages` nicht mehr, sind die Rohdaten ungültig.
 
 ## Review (2026-12-27) – Verdict: Überarbeiten
 
@@ -159,3 +206,35 @@ Geprüft wurde der Entwurf vom selben Tag (Commit `e40c9054`), der neben den Fol
 **Abgelehnt**
 
 - **„14 Tage lang melden, mit eigenem Feld“** (Teil von Major 3): Das Issue nennt den Verlust am ersten Morgen mit Seitenzahlen, und solange die Leiste unverstanden bleibt, steht sie jede Nacht im Bericht. Ein weiteres Feld im Zustand sagte dasselbe noch einmal.
+
+## Review 2 (2026-12-27) – Verdict: Überarbeiten
+
+Ein zweiter unabhängiger Prüfer las die Fassung aus Commit `ddbd4bbc`: 1 Blocker, 4 Major, 5 Minor. Alle sind eingearbeitet.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker:** Eine umgebaute Leiste, 404 und eine leere Seite kosten ab der zweiten Nacht Bestand | Angenommen, E3: eine Regel für alle Gründe, je Grund ein Test über drei Nächte |
+| 2: E4 hält zu Semesterbeginn grundlos an und übernimmt in der zweiten Nacht alles | Angenommen, E4: nur Angebote, die noch beginnen oder regelmäßig laufen und auf einer weggefallenen Seite standen; die zweite Nacht darf nicht kleiner sein |
+| 3: Eine Liste kann dauerhaft einfrieren, und `blocked` trifft wechselnde Adressen nicht | Angenommen, E3: 14 Tage in Folge, dann endet sie davor. Die vorgeschlagene Höchstzahl je Liste entfällt, denn die Frist braucht keinen Menschen |
+| 4: „Nichts Neues ab heute“ beendet aufsteigende Listen zu früh | Angenommen und nachgemessen: 97 von 351 Fällen. E3 verlangt jetzt, dass die Tage rückwärts laufen |
+| 5: Die Abnahme war nicht ausführbar | Angenommen: `--gegen`, eine Grenze, das Skript für die Kursnummern, Reihenfolge der Pläne |
+| Minor: falsche Dateien für Entdecken und Pflege, Name `listPages` vergeben | Berichtigt, E2 und Schritt 3 |
+| Minor: `hasPager` prüfte nur Seite 1 und keine Knöpfe „Mehr anzeigen“ | Angenommen, E1 |
+| Minor: Hinweise gehen verloren, wenn kein Modell gefragt wird | Angenommen, Schritt 3 und Test |
+| Minor: Weiterleitung auf einen fremden Host | Angenommen, E3 |
+| Minor: Links führen bis Plan 0074 auf Seite 1 | Als Risiko genannt |
+
+## Review 3 (2026-12-27) – Verdict: Überarbeiten
+
+Ein dritter unabhängiger Prüfer las die nach Review 2 überarbeitete Fassung: 2 Blocker, 4 Major, 4 Minor. Alle sind eingearbeitet, E3 und E4 sind dafür neu geschrieben und einfacher als vorher. Diese beiden Abschnitte hat danach niemand mehr gegengelesen; wer den Plan umsetzt, lässt sie vor Schritt 2 noch einmal prüfen.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker:** Die Regel „leere Seite“ beendet die Liste der Schwimmschule Bär vor Seite 3 von 7 | Bestätigt und behoben: Es zählt der eigene Teil einer Seite. Alle sieben Seiten nachgemessen, Seitenzahlen in der Abnahme |
+| **Blocker:** „Sie war nicht dabei, es geht nichts verloren“ stimmt nicht, wenn die Liste wächst | Angenommen, E4: Die Regel fragt nach Angeboten statt nach Seiten |
+| 3: Die Archivregel verfehlt den Post SV und beendet unsortierte Listen zu früh | Angenommen, mit einer strengeren Regel als vorgeschlagen: Die Zusatzbedingung („Seite davor läuft rückwärts oder nennt nichts ab heute“) ließe bei zufälliger Folge noch 818 von 14.040 Fällen zu früh enden, die Regel in E3 keinen |
+| 4: `neu_lesen` nimmt den kürzeren Stand nicht an | Zeile gestrichen, die Frist genügt |
+| 5: Frist und Fehlerklasse hängen an der Einheit | Angenommen: `missingPages` je Seite, `klasse` nur von der ersten |
+| 6: Die neue Einbruchregel steht in keinem ADR, und `nachspielen` zeigt sie nicht | Abgetrennt (`docs/ideas.md`), Satz zu `nachspielen` berichtigt |
+| Minor: Umleitung auf demselben Host; Vorspann der Detailseiten; Platz je langsamem Host | Angenommen, E3 und E2 |
+| Minor: Anlagen fehlen im Arbeitsbaum, spielen den Prototyp ein und rechnen fest mit dem 27.12.2026 | Behoben im Ordner „anlagen“: Die README trennt den Versuch mit Prototyp von dem nach diesem Plan, das Skript nimmt den Tag als Argument |

@@ -313,6 +313,8 @@ Ganz gelesen wird, wenn
 
 ### E11 – Kontrolllesung (eigener Schritt nach der Umstellung)
 
+**Überholt am 2026-12-27:** Statt jede Seite ein zweites Mal zu lesen, prüft Plan 0076 (`docs/plans/0076-guete-jeden-monat.md`, E5) einmal im Monat jedes Angebot und jede ausgelassene Stelle gegen ihre Quelle. Der Rest des Abschnitts bleibt zur Nachvollziehbarkeit stehen.
+
 Mit Fundstellen bleibt ein Fehler der ersten Lesung stehen, bis sich die Seite an dieser Stelle ändert. Deshalb liest der Nachtlauf jede Einheit regelmäßig ein zweites Mal, **ohne** zu wissen, was im Bestand steht, und vergleicht.
 
 - **Reihenfolge:** zuerst Einheiten mit offenen Einwänden (`doubts`) oder ohne Kontrolle, dann die ältesten; jede höchstens alle 30 Tage, höchstens acht je Nacht. So ist nach etwa vier Wochen jede einmal geprüft.
@@ -379,7 +381,7 @@ Jeder Schritt endet mit grünem `pnpm verify`. E2E lokal nach `CLAUDE.md`; A än
 - **D – Bericht, Kommando, Workflow, Doku** (E13): `--neu-lesen`, `neu_lesen` und `stand`, `pipeline extract --from`, `docs/architecture.md`, ADR 0049 mit Nachträgen, der Skill, `docs/ideas.md`. Die Ferien haben einen eigenen Plan (0072) und einen eigenen Commit.
 - **E – Prüfen und umstellen:** `/arch-review`, Trockenläufe, Vergleich von Hand, Fast-Forward nach `main`, Umstellungslauf.
 - **F – Drei Nächte beobachten** (Abnahme 7 und 8).
-- **G – Kontrolllesung** (E11) mit eigenem Plan, spätestens 30 Tage nach der Umstellung.
+- **G – Kontrolllesung** (E11): ersetzt durch Plan 0076, spätestens Ende Februar 2027.
 
 ### ADRs und Doku
 

@@ -408,7 +408,7 @@ Drei geschlossene Fragen mit echten Daten dieses Projekts, einmal an Strands Dec
 | Stufe 3: Kalender liest Code, sieben Kategorien, erneutes Fragen bei fehlender Angabe | mit Plan 0071 |
 | Stufe 3: Korrekturdatei, Vorrang zwischen Seiten, „unbekannt“ für Kosten und Anmeldung | offen, eigener Plan |
 | Stufe 4: Abgleich mit dem Bestand | mit Plan 0071: Bei geänderten Zeilen bekommt das Modell die betroffenen bekannten Angebote |
-| Stufe 5: leere Seiten monatlich neu lesen | Kontrolllesung (Plan 0071, E11) |
+| Stufe 5: leere Seiten monatlich neu lesen | Plan 0076: einmal im Monat jede ausgelassene Stelle prüfen |
 
 Jede Stufe hilft für sich und lässt sich zurücknehmen. Jeder Punkt berührt ein Gate, ein ADR oder den Datenvertrag. Keiner ist also eine Kleinänderung, jeder bekommt einen eigenen Plan mit `/plan-review`. `pnpm verify` und `pnpm e2e:local --affected` gelten immer, weitere Prüfungen stehen dabei.
 
