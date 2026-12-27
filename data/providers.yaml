@@ -2152,7 +2152,7 @@
     shown: nein
     how: Keine Platzanzeige; Anmeldung über die Musikschule (Schuljahreskurs)
     system: keins
-  verified: 2026-10-04
+  verified: 2026-12-27
   notes:
     - Ist ein Kurs, kein Kulturtermin. Kann sich mit der Datei zu Musik-/Babykursen überschneiden, dort ggf. deduplizieren. Auf den Konzertseiten der Musikschule gibt es keine Krabbelkonzerte.
     - "Gebühren laut Gebührensatzung (PDF). Für Terminsuche: als 'regelmäßig wöchentlich außer Schulferien' behandeln."
@@ -2578,7 +2578,7 @@
     shown: nein
     how: Offener Treff
     system: keins
-  verified: 2026-10-04
+  verified: 2026-12-27
   notes:
     - Richtet sich an Familien aus dem Stadtteil um den Nordostbahnhof, offen für alle.
     - "[nuernberg.de/…/vor_ort_nordost.html] Offener Krabbeltreff Di 9:30-11:00, kostenlos, Kinder unter 3; multikulturelle Eltern-Kind-Gruppe (Anmeldung erwünscht, Zeit auf Seite nicht genannt)"
@@ -2668,7 +2668,7 @@
     shown: teilweise
     how: "Eigene Kurse: Eversports mit Platzanzeige (JS); externe Partnerkurse (mit * markiert): Terminliste ohne Platzanzeige, Buchung per Formular/Warteliste"
     system: Eversports + WordPress-Formulare
-  verified: 2026-10-11
+  verified: 2026-12-27
   notes:
     - Sehr großes 0-3-Angebot; Events z. B. Laternenumzug 3.11.2026, Halloween-Spielecafé 27./28.10. Evtl. Überschneidung mit Familien-/Sportstudio-Liste.
     - Kurse finden im Studio Herzschlag statt (dort auch im Kalender gelistet) – bei Dedup beachten.
@@ -3225,7 +3225,7 @@
       use: info
   availability:
     shown: teilweise
-  verified: 2026-10-12
+  verified: 2026-12-27
   notes:
     - "Entdeckt 2026-10-12 über suche:Krabbelgruppe: https://www.hebammen-wunderwerk.de/kurse – Hebammenpraxis bietet Babyschwimmen ab dem 4. Lebensmonat (Fürth), Babymassage, Yoga mit Baby, Mama Fit mit Baby und FenKid-Baby-/Kleinkinderkurse (Cadolzburg) mit kommenden Terminen; einige Kurse sind ausgebucht."
   age:

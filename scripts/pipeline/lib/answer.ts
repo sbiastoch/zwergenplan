@@ -66,6 +66,8 @@ export interface ReadAnswer {
   events: ReadonlyArray<{ fields: Fields; lines: readonly number[] }>;
   /** Zeilen, die zu keinem Angebot gehören */
   reasons: ReadonlyMap<number, OtherReason>;
+  /** bekannte Angebote (`knownLabel`), zu deren Ort das Modell vor dieser Antwort einen Einwand bekam */
+  objected?: ReadonlySet<string>;
 }
 
 /** So heißt ein Eintrag in den Meldungen ans Modell und im Bericht */

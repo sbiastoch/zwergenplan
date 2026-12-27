@@ -476,11 +476,12 @@ describe("compose: bekannte Angebote", () => {
       { id: "halle", name: "Turnhalle Nord", address: "Sommerweg 3, 90431 Nürnberg" },
       { id: "park", name: "Parkwiese", address: "Seeufer, Nürnberg" },
     ];
+    const objected = new Set(["K1 („PEKiP“)"]);
     const read = (line: string, reply: KnownReply | undefined, known = [pekip], over: Partial<ComposeContext> = {}) => {
       const page = { ...firstReading([...BEFORE.slice(0, 4), line]), events: known, asked: new Set([0]) };
       const events = reply ? [] : [newOffer("PEKiP", "3-5")];
       const said = answer({ events, ...(reply ? { known: { 0: reply } } : {}) });
-      const r = compose([said], page, { ...ctx, venues, ...over });
+      const r = compose([{ ...said, objected }], page, { ...ctx, venues, ...over });
       return [r.offers[0]?.event.venueId, ...r.notes];
     };
 
@@ -502,13 +503,54 @@ describe("compose: bekannte Angebote", () => {
       expect(at("Turnhalle Nord, Winterstraße 22")[0]).toBe("familientreff-beispiel-haus");
     });
 
-    it("solange das Modell noch antworten kann, setzt der Code nichts", () => {
-      expect(read("Turnhalle Nord", same("3-5"), [pekip], { isFirst: true })).toEqual(["familientreff-beispiel-haus"]);
+    it("hat das Modell den Einwand nie gesehen, setzt der Code nichts", () => {
+      const page = { ...firstReading([...BEFORE.slice(0, 4), "Turnhalle Nord"]), events: [pekip], asked: new Set([0]) };
+      for (const other of [undefined, new Set(["K2 („Krabbeltreff“)"])]) {
+        const said = { ...answer({ known: { 0: same("3-5") } }), ...(other ? { objected: other } : {}) };
+        const r = compose([said], page, { ...ctx, venues });
+        expect(r.offers[0]?.event.venueId).toBe("familientreff-beispiel-haus");
+      }
     });
 
     it("steht dort schon eine Gruppe mit demselben Titel, bleibt er: Der Build könnte beide nicht unterscheiden", () => {
       const twin = rawEvent("PEKiP", { venueId: "halle" });
       expect(read("Turnhalle Nord", same("3-5"), [pekip, twin])[0]).toBe("familientreff-beispiel-haus");
+      // auch eine, die erst diese Antwort so nennt: eine neue, oder eine bekannte mit neuem Titel
+      const page = { ...firstReading([...BEFORE.slice(0, 4), "Turnhalle Nord"]), events: [pekip], asked: new Set([0]) };
+      const venueAfter = (said: ReadAnswer, events = [pekip]) =>
+        compose([{ ...said, objected }], { ...page, events }, { ...ctx, venues }).offers[0]?.event.venueId;
+      const fresh = newOffer("PEKiP", "4", { venueId: "halle" });
+      expect(venueAfter(answer({ events: [fresh], known: { 0: same("3-5") } }))).toBe("familientreff-beispiel-haus");
+      const other = rawEvent("Babygruppe", { venueId: "halle" });
+      const renamed = answer({ known: { 0: same("3-5"), 1: changed("4", { title: "PEKiP" }) } });
+      expect(venueAfter(renamed, [pekip, other])).toBe("familientreff-beispiel-haus");
+      const own = answer({ known: { 0: changed("3-5", { title: "Babygruppe" }) } });
+      expect(venueAfter(own, [pekip, other])).toBe("familientreff-beispiel-haus");
+    });
+
+    it("mit dem Ort geht nicht verloren, was die letzte Lesung über das Ende wusste", () => {
+      const kurs = rawEvent("PEKiP", {
+        format: "kurs",
+        schedule: {
+          kind: "weekly",
+          weekdays: ["WE"],
+          start: "10:00",
+          end: "11:30",
+          from: "2026-10-07",
+          until: "2026-12-16",
+        },
+      });
+      const page = { ...firstReading([...BEFORE.slice(0, 4), "Turnhalle Nord"]), events: [kurs], asked: new Set([0]) };
+      const { schedule: old } = kurs;
+      const { until: _, ...schedule } = old.kind === "weekly" ? old : { ...old, until: undefined };
+      const said = answer({
+        known: { 0: changed("3-5", { schedule: schedule as RawEvent["schedule"], venueId: "halle" }) },
+      });
+      expect(compose([said], page, { ...ctx, venues }).offers[0]?.event).toMatchObject({
+        venueId: "halle",
+        format: "kurs",
+        schedule: { until: "2026-12-16" },
+      });
     });
 
     it("nennt die Antwort selbst einen, gilt der, auch bei einem neuen Angebot", () => {

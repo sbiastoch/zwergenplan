@@ -48,6 +48,19 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
   it("nennt der Text auch den eigenen Namen oder die eigene Postleitzahl, entscheidet der fremde Name nichts", () => {
     expect(other("Waldacker, danach Wöhrder See", "wald")).toEqual([]);
     expect(other("90427 Nürnberg, nahe Wöhrder See", "wald")).toEqual([]);
+    // Gegen eine fremde Postleitzahl hilft nur die eigene: Ein Haus gleichen Namens gibt es öfter
+    expect(other("Waldacker, 90431 Nürnberg", "wald")).toEqual(["haus"]);
+  });
+
+  it("beschreibt sich der Anbieter mit seinem Ort, ist dessen Name trotzdem einer", () => {
+    const text = "Winterkirche, bei Regen im Waldacker";
+    const venues = VENUES.map((v) => (v.id === "haus" ? { ...v, name: "Winterkirche" } : v));
+    for (const provider of ["Evangelisch im Norden – Miniclub Winterkirche", "Yoga mit Baby (in der Winterkirche)"])
+      expect(otherPlaces(text, "haus", venues, provider), provider).toEqual([]);
+    // Heißt er selbst so, steht der Name auf jeder Seite
+    expect(otherPlaces(text, "haus", venues, "Winterkirche – Kurse")).toEqual(["wald"]);
+    // Als Beleg für einen anderen Ort zählt ein Name nie, den der Anbieter führt
+    expect(otherPlaces("Miniclub Winterkirche", "wald", venues, "Im Norden – Miniclub Winterkirche")).toEqual([]);
   });
 
   it("ein Teil eines Worts, ein Zusatz in Klammern oder ein Raum ist kein Name", () => {
@@ -61,6 +74,10 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
   it("eine Mail- oder Webadresse ist keine Anschrift", () => {
     for (const text of ["kita-schiestlstrasse@example.org", "https://example.org/waldacker/kurse", "www.waldacker.de"])
       expect(other(text, "haus"), text).toEqual([]);
+    // In den Köpfen der Kalender folgt der Ort ohne Leerzeichen
+    const head =
+      '{"organizerUrl":"http://www.example.org","location":"Waldacker - Saal","mail":"a@example.org","at":"x"}';
+    expect(other(head, "haus")).toEqual(["wald"]);
   });
 
   it("ohne Ort im Text oder in einer Aufzählung aller Orte weiß es niemand", () => {
@@ -80,12 +97,24 @@ describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
   it("der eine, den der Text mit Straße oder Namen nennt, wenn vom Hauptort nichts dasteht", () => {
     expect(stated("Schiestlstr. 4, 90427 Nürnberg")).toBe("wald");
     expect(stated("Treffpunkt Wöhrder See")).toBe("bad");
-    expect(stated("Waldacker, 90402 Nürnberg")).toBe("wald");
+    expect(stated("Wöhrder See, 90480 Nürnberg")).toBe("bad");
+  });
+
+  it("nennt er dazu eine andere Postleitzahl der Gegend, ist es vielleicht ein anderer Ort gleichen Namens", () => {
+    expect(stated("Waldacker, 90402 Nürnberg")).toBeUndefined();
+    expect(stated("Waldacker, 90427 Nürnberg, Büro: 90402 Nürnberg")).toBe("wald");
+    expect(stated("Waldacker, Kursnr. 16310")).toBe("wald");
   });
 
   it("nennt er Straße, Namen oder Postleitzahl des Hauptorts, bleibt es dort", () => {
     for (const own of ["Winterstr. 22", "Gemeindehaus Sankt Anna", "90431 Nürnberg"])
       expect(stated(`Waldacker, Anmeldung: ${own}`), own).toBeUndefined();
+    // auch wenn der Anbieter so heißt: Der Einwand darf danach fragen, setzen darf der Code dann nichts
+    const venues = VENUES.map((v) => (v.id === "haus" ? { ...v, name: "Studio Sonne" } : v)).filter(
+      (v) => v.id !== "studio",
+    );
+    expect(otherPlaces("Studio Sonne, Treffpunkt Waldacker", "haus", venues, PROVIDER)).toEqual(["wald"]);
+    expect(statedPlace("Studio Sonne, Treffpunkt Waldacker", "haus", venues, PROVIDER)).toBeUndefined();
   });
 
   it("nicht zwischen mehreren, und eine Postleitzahl allein genügt nicht", () => {
@@ -135,6 +164,12 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
     expect(unknown("Winterstr. 22, 90425 Nürnberg")).toBeUndefined();
     expect(unknown("90427 Nürnberg, Anmeldung: Büro, 90762 Fürth")).toBeUndefined();
     expect(unknown("Wöhrder See, 90480 Nürnberg")).toBeUndefined();
+  });
+
+  it("der Name hilft nur einem Ort ohne Postleitzahl im Katalog: Ein „Gemeindehaus“ gibt es überall", () => {
+    const venues = [{ id: "haus", name: "Gemeindehaus", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" }];
+    expect(unknown("Gemeindehaus, Geleitsgasse 4, 90762 Fürth", venues)).toBe("90762");
+    expect(unknown("Waldacker, Geleitsgasse 4, 90762 Fürth")).toBe("90762");
   });
 
   it("eine Zahl ohne Straße davor oder ohne Stadt dahinter kann alles sein, etwa eine Kursnummer", () => {

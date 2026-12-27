@@ -564,7 +564,7 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 
 ## Nachtrag (2026-12-27): Ein falscher Ort bleibt nicht stehen
 
-**Anlass.** Alle 377 Angebote des zweiten Trockenlaufs wurden gegen ihre Seiten geprüft (Plan 0075). Zehn standen am falschen Ort. Bei sechs war der Katalog falsch, bei vier das Angebot: Die Seite nennt einen anderen Ort desselben Anbieters. In der Generalprobe kamen zwei Turnkurse der vhs Fürth dazu. Alle sechs standen am Hauptort, dem ersten im Katalog.
+**Anlass.** Alle 377 Angebote des zweiten Trockenlaufs wurden gegen ihre Seiten geprüft, mit Haiku und Opus für die Funde (Plan 0076, Befund). Zehn standen am falschen Ort. Bei sechs war der Katalog falsch, bei vier das Angebot: Die Seite nennt einen anderen Ort desselben Anbieters. In der Generalprobe kamen zwei Turnkurse der vhs Fürth dazu. Alle sechs standen am Hauptort, dem ersten im Katalog.
 
 **Befund.** Ein berichtigter Katalog genügt nicht. Der Lauf liest die Seite zwar ganz neu, aber das Modell bestätigt ein bekanntes Angebot mit `gleich`, und das heißt laut Anleitung: gleicher Tag, gleiche Zeit, gleicher Preis, gleiches Alter, gleiche Plätze. Vom Ort steht dort nichts. Im Versuch blieben mit berichtigtem Katalog drei der vier falsch, mit einem Einwand dazu (E7, Punkt 9) wieder drei.
 
@@ -572,37 +572,39 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 
 - Reihenfolge: erst die Straße, dann der Name, dann die Postleitzahl. Es gilt die erste Stufe, die etwas findet. Bisher nannte der Einwand zwei Turnhallen, weil sie dieselbe Postleitzahl haben, obwohl nur von einer die Straße dastand.
 - Nennen die Zeilen die Straße des eigenen Orts, gibt es keinen Einwand. Nennen sie seinen Namen oder seine Postleitzahl, zählt ein fremder Name nicht, und bei der eigenen Postleitzahl auch keine fremde.
-- Als Name gelten der Teil vor dem ersten Komma ohne Klammern, denn dahinter steht oft nur ein Raum („Kleiner Saal“), und der Anfang der Anschrift, wenn er keine Ziffer hat („Wöhrder See, Nürnberg“). Beides ab fünf Zeichen und als ganze Wörter. Was im Namen des Anbieters steckt, zählt nicht, denn das steht auf jeder Seite. Mail- und Webadressen zählen auch nicht („kita.julienstrasse@…“).
+- Als Name gelten der Teil vor dem ersten Komma ohne Klammern, denn dahinter steht oft nur ein Raum („Kleiner Saal“), und der Anfang der Anschrift, wenn er keine Ziffer hat („Wöhrder See, Nürnberg“). Beides ab fünf Zeichen und als ganze Wörter. Mail- und Webadressen zählen nicht („kita.julienstrasse@…“).
+- Was im Namen des Anbieters steckt, belegt keinen anderen Ort, denn das steht auf jeder Seite. Für den eigenen Ort spricht es nur, wenn sich der Anbieter damit beschreibt, also hinter „–“ oder in Klammern: „Wolf Pack Yoga – Yoga mit Baby (in den Räumen der Hebammen in Johannis)“.
+- Er liest die Zeilen des Angebots und seine eigene Detailseite. Die Detailseite eines anderen Kurses sagt nichts über seinen Ort.
 - Zu einem bekannten Angebot verlangt er eine klare Antwort: „der richtige gehört als venueId unter changes“.
 
-**2. Schweigt das Modell auch dann, setzt der Code den Ort** und schreibt es in den Bericht (E8; `statedPlace`, `place` in `compose.ts`). Dabei ist er strenger als der Einwand:
+**2. Schweigt das Modell auch in seiner Antwort darauf, setzt der Code den Ort** und schreibt es in den Bericht (E8; `statedPlace`, `place` in `compose.ts`). Ob es gefragt war, steht an der Antwort (`ReadAnswer.objected`). Ist die zweite Antwort ungültig oder schlechter als die erste, bleiben alter Ort und Einwand. Der Code ist strenger als der Einwand:
 
 - Nur vom Hauptort weg. Dort landet alles, was das Modell nicht zuordnen kann. In die andere Richtung weiß es mehr als der Text („Anmeldung im Haupthaus“).
-- Vom Hauptort steht weder Straße noch Name noch Postleitzahl da, auch nicht auf der Detailseite des Angebots.
-- Straßen und Namen nennen zusammen genau einen anderen Ort. Eine Postleitzahl allein genügt nicht.
-- Dort steht noch kein Angebot mit demselben Titel. Der Build könnte beide nicht unterscheiden.
+- Vom Hauptort steht weder Straße noch Name noch Postleitzahl da, auch nicht auf der Detailseite des Angebots. Hier zählt der Name immer, auch wenn der Anbieter so heißt.
+- Straßen und Namen nennen zusammen genau einen anderen Ort. Eine Postleitzahl allein genügt nicht, und eine andere der Gegend spricht dagegen: Vielleicht ist es ein fremder Ort gleichen Namens.
+- Dort steht noch kein Angebot mit demselben Titel, auch keines, das erst diese Antwort bringt oder umbenennt. Der Build könnte beide nicht unterscheiden.
 
 Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim alten bleibt; dann steht der Einwand im Bericht. Bei einem neuen Angebot hat das Modell den Ort gewählt, dort bleibt es beim Einwand.
 
-**3. Die ID bleibt** (E10; `isGated` in `refresh.ts`). Bei gleichen Terminen erkennt `stable-ids.ts` den Ortswechsel (Stufe 2b). Ändern sich in derselben Folgelesung auch die Termine, wäre die ID verloren, und das Gate prüfte es nicht. Deshalb prüft es jetzt auch jede Folgelesung, in der ein Angebot den Ort wechselt, gleich ob Code oder Modell ihn setzt.
+**3. Die ID bleibt** (E10; `isGated` in `refresh.ts`). Bei gleichen Terminen erkennt `stable-ids.ts` den Ortswechsel (Stufe 2b). Ändern sich in derselben Folgelesung auch die Termine, wäre die ID verloren, und das Gate prüfte es nicht. Deshalb prüft es jetzt auch jede Folgelesung, in der ein Angebot den Ort wechselt, gleich ob Code oder Modell ihn setzt und ob der Titel dabei anders formuliert ist (`sameCoreTitle`). Auch das Ende eines Kurses, das nur die letzte Lesung kennt, geht mit an den neuen Ort.
 
-**4. Auch ein unbekannter Ort hat einen Namen** (`unknownPlace`). „Wöhrder See, 90480 Nürnberg“ fiel sonst als fremd weg, weil der Katalog dort keine Postleitzahl nennt.
+**4. Auch ein unbekannter Ort hat einen Namen** (`unknownPlace`). „Wöhrder See, 90480 Nürnberg“ fiel sonst als fremd weg, weil der Katalog dort keine Postleitzahl nennt. Nur in diesem Fall hilft der Name: Ein „Gemeindehaus“ gibt es überall.
 
 **Gemessen** an allen Angeboten von Anbietern mit mehreren Orten:
 
 | Bestand | Angebote | Einwand | setzt der Code | davon wirklich falsch |
 |---|---|---|---|---|
-| Nürnberg und Fürth, zweiter Trockenlauf | 212 | 4 | 4 | 4 |
+| Nürnberg und Fürth, zweiter Trockenlauf | 212 | 4 | 2 | 4 |
 | Nürnberg und Fürth, Generalprobe | 242 | 4 | 4 | 4 |
 | Düsseldorf | 446 | 0 | 0 | – |
 
-Zusammen sind das sechs Angebote, zwei stehen in beiden Nürnberger Beständen.
+Zusammen sind das sechs Angebote, zwei stehen in beiden Nürnberger Beständen. Bei den beiden Outdoor-Kursen von Studio Herzschlag steht der Name des Studios dabei; dort fragt der Einwand nach, aber der Code setzt nichts.
 
 Danach liefen fünf Anbieter mit der neuen Regel und berichtigtem Katalog auf dem Stand der Generalprobe (vhs Fürth, Post SV, Musikschule, Studio Herzschlag, Stadtteiltreff Nordost; 28 Aufrufe, 0,11 $). Die vier Angebote stehen am richtigen Ort, alle mit derselben ID, zwei davon über den Richter. Es bleiben 386 Angebote, keins kam dazu, keins ging. Auf den Einwand hin nannte das Modell alle vier Orte selbst; mit dem alten Wortlaut hatte es in einem früheren Versuch einmal geschwiegen. Der Code ist also die Rückfallebene.
 
 **Auslieferung.** Unveränderte Fundstellen sieht sich die Regel nicht an. Sie muss deshalb vor der ersten Nacht mit dem neuen Weg live sein, die ohnehin jede Seite ganz liest. Käme sie später, bräuchten die betroffenen Anbieter einmal `neu_lesen`.
 
-**Katalog** (eigener Commit): Stadtteiltreff Nordost steht in der Leipziger Straße 55, nicht 48. Neu sind Studio N°1 (Post SV) und die Ludwig-Uhland-Grundschule (Musikschule). Der Treffpunkt am Wöhrder See heißt jetzt so, wie ihn die Seite nennt.
+**Katalog** (eigene Commits): Die Hebammen Wunderwerk sind in der Gewerbestraße 28 in Cadolzburg; daran hingen vier der zehn falschen Orte. Stadtteiltreff Nordost steht in der Leipziger Straße 55, nicht 48. Neu sind Studio N°1 (Post SV) und die Ludwig-Uhland-Grundschule (Musikschule). Der Treffpunkt am Wöhrder See heißt jetzt so, wie ihn die Seite nennt.
 
 **Verworfen**
 
@@ -627,3 +629,21 @@ Kein Blocker, 3 Major, 5 Minor. Alles eingearbeitet.
 | m3 `unknownPlace` kennt keine Namen | Punkt 4 |
 | m4 Unveränderte Fundstellen prüft niemand | Absatz „Auslieferung“ |
 | m5 `docs/architecture.md`, Status des ADR und Platz in `docs/ideas.md` | ergänzt |
+
+### Architektur-Review des Nachtrags (2026-12-27) – Verdict: Nacharbeit nötig
+
+Kein Blocker, 2 Major, 9 Minor. Alles behoben, test-first; die Punkte 1 bis 4 oben beschreiben den neuen Stand.
+
+| Punkt | Folge |
+|---|---|
+| M1 Der Code setzte den Ort auch, wenn die Antwort auf den Einwand ungültig war, fehlte oder schlechter ausfiel als die erste | An der Antwort steht, zu welchen Angeboten sie den Einwand kannte. Ohne sie bleiben alter Ort und Einwand |
+| M2 Bei 8 von 23 Anbietern mit mehreren Orten sah die Regel den Namen des Hauptorts nicht, weil er im Anbieternamen steckt | Beim Setzen zählt er immer, beim Einwand, wenn sich der Anbieter damit nur beschreibt |
+| m1 `unknownPlace` ließ sich von „Gemeindehaus“ beruhigen | nur noch für Orte ohne Postleitzahl im Katalog |
+| m2 In JSON-Köpfen verschluckte die Regel für Webadressen den Ort | sie endet am Anführungszeichen |
+| m3 Ein neues Angebot mit demselben Titel am Ziel wurde übersehen | geprüft wird der Stand nach der Antwort |
+| m4 Das Gate verlangte wortgleiche Titel | `sameCoreTitle` |
+| m5 Eine widersprechende Postleitzahl zählte nicht | dann setzt der Code nichts |
+| m6 Zwei Kommentare stimmten nicht | berichtigt, dazu der fehlende Test |
+| m7 bis m9 Köpfe der ADRs 0041 und 0049, Katalogdoku, `verified`, zwei Verweise in diesem Nachtrag | nachgezogen |
+
+Beim Nacharbeiten fielen zwei weitere Fehler auf, beide behoben: Der Einwand las bei Angeboten ohne eigene Detailseite die Seiten aller anderen Kurse mit, und ein Kurs, dessen Ende nur die letzte Lesung kannte, verlor es beim Ortswechsel.

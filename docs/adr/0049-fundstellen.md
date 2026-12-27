@@ -5,7 +5,7 @@ Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des N
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
 - **Ändert** ADR 0033, Punkt 2: Den Cache-Schlüssel je Einheit löst die gemerkte Lesung ab. Der zweite Einbruch hintereinander gilt auch dann, wenn sich die Seite dazwischen geändert hat.
-- **Ändert** ADR 0041, Punkte 1, 2 und 9: Das Gate prüft jede ganze Lesung einer Einheit mit Vorstand und das erste Ergebnis einer neuen Fassung (unten, Punkt 6). Die beiden Ergänzungen aus ADR 0048 zu den Punkten 2 und 6 entfallen: Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` legt der Lauf auch eine Seite mit Detailseiten ohne neue Lesung wieder vor.
+- **Ändert** ADR 0041, Punkte 1, 2 und 9: Das Gate prüft jede ganze Lesung einer Einheit mit Vorstand, das erste Ergebnis einer neuen Fassung (unten, Punkt 6) und jede Folgelesung, in der ein Angebot den Ort wechselt (Nachtrag unten). Die beiden Ergänzungen aus ADR 0048 zu den Punkten 2 und 6 entfallen: Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` legt der Lauf auch eine Seite mit Detailseiten ohne neue Lesung wieder vor.
 - **Ändert** ADR 0043, Punkt 3: Das Modell wählt gleich aus den sieben Kategorien. `CategoryField` faltet weiter, damit alte Stände lesbar bleiben.
 - **Ändert** ADR 0033, Nachtrag 1: Stehen zwei Angebote auf zwei Seiten eines Anbieters an derselben Stelle, genügt ein ähnlicher Titel; zeigt der Bestand beide, bleiben beide (unten, Punkt 9).
 - **Ändert** ADR 0046: Den Wortlaut setzt nur eine ganze Lesung neu, keine Folgelesung, und nur dort, wo sie etwas neu formuliert (Punkt 6). „Formuliere wie gestern“ war dort verworfen. Das galt, solange das Modell jede Nacht alles neu schrieb. Jetzt entscheidet Code, was gleich bleibt.
@@ -64,7 +64,8 @@ Ergänzt Punkt 9. Nennen zwei Fassungen ihre Anzahl und ist sie verschieden, sin
 Ergänzt die Punkte 5 und 6. Beim Bestätigen eines bekannten Angebots vergleicht das Modell den Ort nicht mit. Ein falscher bliebe deshalb für immer stehen, auch wenn der Katalog berichtigt ist.
 
 - **Der Einwand zählt auch den Namen eines Orts,** nicht nur Straße und Postleitzahl (`otherPlaces` in `scripts/pipeline/lib/place-evidence.ts`), und verlangt zu einem bekannten Angebot eine klare Antwort.
-- **Schweigt das Modell auch dann, setzt Code den Ort** (`statedPlace`), aber nur vom Hauptort weg, und nur, wenn von ihm nichts dasteht und von den übrigen genau einer, mit Straße oder Namen. Am Hauptort landet alles, was das Modell nicht zuordnen kann.
+- **Schweigt das Modell auch in seiner Antwort darauf, setzt Code den Ort** (`statedPlace`), aber nur vom Hauptort weg, und nur, wenn von ihm nichts dasteht und von den übrigen genau einer, mit Straße oder Namen und ohne fremde Postleitzahl. Am Hauptort landet alles, was das Modell nicht zuordnen kann. Gibt es auf den Einwand keine gültige Antwort, bleibt der alte Ort, und der Einwand steht im Bericht.
 - **Wechselt in einer Folgelesung ein Angebot den Ort, prüft sie das ID-Gate.** Sonst kostete eine Berichtigung die ID, wenn sich zugleich die Termine ändern.
+- **Punkt 5, unbekannte Anschrift:** Hat ein Ort im Katalog keine Postleitzahl („Wöhrder See“), genügt sein Name, damit das Angebot bleibt (`unknownPlace`).
 
-Gemessen an drei Beständen (212, 242 und 446 Angebote von Anbietern mit mehreren Orten): Der Code griffe bei sechs Angeboten ein, und alle sechs standen falsch.
+Gemessen an drei Beständen (212, 242 und 446 Angebote von Anbietern mit mehreren Orten): Der Einwand trifft sechs Angebote, und alle sechs standen falsch. Vier davon könnte auch der Code setzen. Bei zweien steht der Name des Studios dabei, dort muss das Modell antworten.

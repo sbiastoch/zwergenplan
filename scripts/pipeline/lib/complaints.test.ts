@@ -257,6 +257,18 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     }
   });
 
+  it("die Detailseite eines anderen Kurses sagt nichts über seinen Ort", () => {
+    const at = (url: string) =>
+      complaints(
+        ["Waldspielgruppe für Kinder", "mittwochs 10 Uhr"],
+        [offer("Waldspielgruppe", [3, 4], { venueId: "haus", url: "https://example.org/kurs/1" }, "neu")],
+        {},
+        { venues, provider: "Waldverein", details: `## Seite 2: ${url} (html)\nTreffpunkt: Waldacker` },
+      );
+    expect(at("https://example.org/kurs/1")).toEqual([objection]);
+    expect(at("https://example.org/kurs/2")).toEqual([]);
+  });
+
   it("„gleich“ sagt nichts über den Ort: Zu einem bekannten Angebot verlangt der Einwand eine klare Antwort", () => {
     expect(at("haus", "Treffpunkt: Waldacker", "bekannt")).toEqual([
       `${objection}; der richtige gehört als venueId unter changes`,

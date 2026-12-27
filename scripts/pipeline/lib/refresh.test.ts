@@ -846,6 +846,15 @@ describe("ID-Gate: wann geprüft wird (ADR 0041; Plan 0071, E10)", () => {
   it("auch eine Folgelesung, wenn ein Angebot den Ort wechselt: Vielleicht war der alte nur falsch", () => {
     const moved = events(names(4)).map((e, i) => (i === 0 ? { ...e, venueId: "andere-halle" } : e));
     expect(isGated(raw(), next({ fetched: changed }, moved))).toBe(true);
+    // auch mit anders formuliertem Titel, aber nicht, wenn am selben Ort nur der Titel ein anderer ist
+    const reworded = (e: RawEvent): RawEvent => ({ ...e, title: `${e.title} (mittwochs)` });
+    const both4 = events(names(4));
+    expect(isGated(raw(), next({ fetched: changed }, [...moved.slice(0, 1).map(reworded), ...both4.slice(1)]))).toBe(
+      true,
+    );
+    expect(isGated(raw(), next({ fetched: changed }, [...both4.slice(0, 1).map(reworded), ...both4.slice(1)]))).toBe(
+      false,
+    );
     // Dasselbe Stück kommt an einem zweiten Ort dazu oder fällt an einem von zweien weg: Umgezogen ist nichts
     const both = [...events(names(4)), ...moved.slice(0, 1)];
     expect(isGated(raw(), next({ fetched: changed }, both))).toBe(false);

@@ -6,7 +6,7 @@
 import type { Provider } from "../../../src/domain/schema.ts";
 import { knownLabel, type ReadAnswer, readAnswer } from "./answer.ts";
 import { checkOffers } from "./check-offers.ts";
-import { complaintsOf } from "./complaints.ts";
+import { complaintsOf, placesInstead } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
 import { formatRanges, NOTHING, toRanges } from "./lines.ts";
@@ -35,7 +35,14 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
 
 /** Womit eine Lesung endet, ohne dass es ein Ergebnis gibt */
 type Stop = Exclude<ExtractOutcome, { kind: "ok" }>;
-type Judged = { errors: string[]; complaints: string[]; notes: string[]; answer?: ReadAnswer };
+interface Judged {
+  errors: string[];
+  complaints: string[];
+  notes: string[];
+  answer?: ReadAnswer;
+  /** bekannte Angebote, bei denen ein Einwand den Ort betrifft */
+  misplaced?: ReadAnswer["objected"];
+}
 
 /** Beim zweiten Durchgang geht es nur um übrige Zeilen: wenig Umgebung, sonst stünde fast die ganze Seite wieder da */
 const FOLLOW_UP_CONTEXT = 3;
@@ -83,22 +90,26 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     output: unknown,
     { reading, rows }: Question,
     required: ReadonlySet<number>,
-    isFirst: boolean,
+    objected: ReadAnswer["objected"],
   ): Judged => {
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
     if (!read.ok) return { errors: read.errors, complaints: [], notes: [] };
-    const state = compose([read.answer], reading, { ...ctx, isFirst });
+    const answer = { ...read.answer, ...(objected ? { objected } : {}) };
+    const state = compose([answer], reading, ctx);
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
       const event = required.has(i) ? reading.events[i] : undefined;
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
+    const answered = { ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from };
+    const misplaced = state.offers.filter((o) => o.answer === "bekannt" && placesInstead(o, answered).length > 0);
     return {
-      answer: read.answer,
+      answer,
       errors: [...state.errors, ...checkOffers(state.offers, p).errors],
-      complaints: complaintsOf({ ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from }),
+      complaints: complaintsOf(answered),
       notes: state.notes,
+      misplaced: new Set(misplaced.map((o) => o.label)),
     };
   };
 
@@ -106,12 +117,17 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   const askPart = async (question: Question, required: ReadonlySet<number>): Promise<ReadAnswer | Stop> => {
     const user = readMessage(question, p);
     const part = question.part && `${question.part.index}/${question.part.count}`;
-    const attempt = async (step: "extract" | "fallback", model: string, message: string, isFirst = false) => {
+    const attempt = async (
+      step: "extract" | "fallback",
+      model: string,
+      message: string,
+      objected?: ReadAnswer["objected"],
+    ) => {
       const reply = await p.call(model, message);
       const judged =
         reply.abort || reply.truncated || reply.output == null
           ? undefined
-          : judge(reply.output, question, required, isFirst);
+          : judge(reply.output, question, required, objected);
       const result = reply.abort
         ? "abort"
         : reply.truncated
@@ -132,14 +148,14 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
           ? { kind: "fehler", reason: `Ausgabe abgeschnitten (${model})` }
           : undefined;
 
-    let last = await attempt("extract", p.model, user, true);
+    let last = await attempt("extract", p.model, user);
     let stop = stopOf(last);
     if (stop) return stop;
     let best = last.valid ? last : undefined;
-    const { errors = [], complaints = [], notes: hints = [] } = last.judged ?? {};
+    const { errors = [], complaints = [], notes: hints = [], misplaced } = last.judged ?? {};
     if (errors.length + complaints.length > 0) {
       const findings = [...errors, ...complaints, ...hints.map((h) => `Hinweis, kein Fehler: ${h}`)];
-      last = await attempt("extract", p.model, repairMessage(user, last.reply.output, findings));
+      last = await attempt("extract", p.model, repairMessage(user, last.reply.output, findings), misplaced);
       stop = stopOf(last);
       if (stop && (stop.kind === "abort" || !best)) return stop;
       // Gelten beide Antworten, zählt die mit weniger Einwänden

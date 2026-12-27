@@ -235,6 +235,22 @@ describe("runReading: Der Ort eines Angebots", () => {
       const stays = await read(fake(silent, names(old)), over);
       expect(stays.outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
     });
+
+    it("zählt die Antwort auf den Einwand nicht, hat das Modell nie geschwiegen: Ort und Einwand bleiben", async () => {
+      const stays = { events: [{ venueId: old }], doubts: 1, warnings: [objection] };
+      for (const second of [reply({ error: "Zeitüberschreitung" }), truncated, says([])])
+        expect((await read(fake(silent, second), over)).outcome).toMatchObject(stays);
+      // Sie bleibt ausdrücklich beim alten, bringt aber einen Einwand mehr mit; dann gilt die erste
+      const changes = { venueId: old, price: "99 €" };
+      const worse = says([], [{ key: "K1", state: "geaendert", lines: "3-5", changes }]);
+      expect((await read(fake(silent, worse), over)).outcome).toMatchObject(stays);
+    });
+
+    it("ein anderes Modell, das den Einwand nie sah, hat auch nicht geschwiegen", async () => {
+      const wrong = says([], [{ key: "K1", state: "gleich", lines: "3-9" }]);
+      const { outcome } = await read(fake(wrong, wrong, silent), over);
+      expect(outcome).toMatchObject({ model: "sonnet", events: [{ venueId: old }], doubts: 1, warnings: [objection] });
+    });
   });
 });
 

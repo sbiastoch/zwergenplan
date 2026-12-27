@@ -3,6 +3,7 @@
  * bleibt wörtlich; zu einem bekannten Angebot ändert eine Antwort nur die Felder, die sie nennt. Was eine Zeile selbst
  * sagt (Termine einer Reihe, Seite, Link), liest Code.
  */
+import { slug } from "../../../src/domain/ids.ts";
 import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { detailOf } from "./details.ts";
 import { datesUntil } from "./passages.ts";
@@ -65,8 +66,6 @@ export interface ComposeContext extends Omit<ReadPage, "previous" | "text"> {
   details: string;
   /** Orte des Anbieters */
   venues: readonly Venue[];
-  /** erste Antwort: Auf die Einwände dagegen kann das Modell noch antworten */
-  isFirst?: boolean;
 }
 
 /**
@@ -143,6 +142,20 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const own = replies.filter((r) => r.lines.some((n) => !others.has(n)));
     return own.length > 0 ? own : replies;
   };
+  /** Titel und Ort aller Angebote nach diesen Antworten, bekannter wie neuer */
+  const named = [
+    ...reading.events.map((e, i) => {
+      const replies = answers.flatMap((a) => a.known.get(i) ?? []);
+      const { title = e.title, venueId = e.venueId } = mergeChanges(
+        replies.flatMap((r) => (r.state === "weg" ? [] : [r.changes])),
+      );
+      return { title, venueId };
+    }),
+    ...answers.flatMap((a) => a.events.map(({ fields }) => fields)),
+  ];
+  /** Zwei Gruppen mit demselben Titel am selben Ort kann der Build nicht unterscheiden */
+  const isTaken = (title: string, venueId: string) =>
+    named.some((o) => o.venueId === venueId && slug(o.title) === slug(title));
   const missing: number[] = [];
   const errors: string[] = [];
   const notes: string[] = [];
@@ -201,14 +214,12 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return [];
     };
     // „Gleich“ vergleicht den Ort nicht mit. Schweigt die Antwort auch auf den Einwand hin, gilt der eine, der dasteht;
-    // sonst bliebe ein falscher für immer stehen (gemessen: vier Angebote)
-    const isSilent = answer === "bekannt" && !changes.venueId && !ctx.isFirst;
+    // sonst bliebe ein falscher für immer stehen (gemessen: sechs Angebote)
+    const isSilent = answer === "bekannt" && !changes.venueId && answers.some((a) => a.objected?.has(label));
     const elsewhere = isSilent
       ? statedPlace(ownTexts(lines, changes.url ?? fields.url).join("\n"), fields.venueId, ctx.venues, ctx.provider)
       : undefined;
-    // Zwei Gruppen mit demselben Titel am selben Ort kann der Build nicht unterscheiden
-    const isTaken = reading.events.some((e) => e.title === fields.title && e.venueId === elsewhere);
-    const venueId = elsewhere && !isTaken ? elsewhere : fields.venueId;
+    const venueId = elsewhere && !isTaken(changes.title ?? fields.title, elsewhere) ? elsewhere : fields.venueId;
     if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
     const merged = {
       ...fields,
@@ -233,7 +244,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       : { ...parsed.data, isUnstated: false };
     const read = { ...parsed.data, schedule: stated };
     const { own, running } = evidenceOf(lines, read.url);
-    const part = answer && evidencedPart(read, page, running);
+    // Die letzte Lesung kennt es an seinem alten Ort
+    const part = answer && evidencedPart({ ...read, venueId: fields.venueId }, page, running);
     if (part) notes.push(`${label}: ${part.note}`);
     const evidenced = { ...read, ...part?.fields };
     // Auch was aus der letzten Lesung kommt, gilt nur, soweit sie noch als Beleg zählt

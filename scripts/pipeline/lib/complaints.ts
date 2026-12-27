@@ -130,18 +130,26 @@ export interface Answered {
   today: string;
 }
 
+const passageOf = (lines: readonly number[], page: Answered["page"]) =>
+  lines.map((n) => page[n - 1]?.text ?? "").join("\n");
+/** Was nur von diesem Angebot spricht: seine Zeilen und seine eigene Detailseite */
+const ownText = ({ lines, event }: Pick<Placed, "lines" | "event">, { page, details }: Answered) =>
+  `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? ""}`;
+/** Orte, die ein Angebot nennt, wenn es seinen angegebenen nicht nennt */
+export const placesInstead = (offer: Pick<Placed, "lines" | "event">, answered: Answered): string[] =>
+  otherPlaces(ownText(offer, answered), offer.event.venueId, answered.venues, answered.provider);
+
 export function complaintsOf(answered: Answered): string[] {
-  const { offers, gone, reasons, rows, page, details, provider, venues, today } = answered;
+  const { offers, gone, reasons, rows, page, details, today } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
   const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
   );
 
-  for (const { label, lines, event, answer, pause } of offers) {
+  for (const offer of offers) {
+    const { label, lines, event, answer, pause } = offer;
     if (!answer) continue;
-    const passage = lines.map((n) => page[n - 1]?.text ?? "").join("\n");
-    const detail = detailOf(details, event.url);
-    const text = `${passage}\n${detail ?? details}`;
+    const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? details}`;
     const missing = unstated(event, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
     const outdated = unstatedInTitle(event.title, text, today);
@@ -150,7 +158,7 @@ export function complaintsOf(answered: Answered): string[] {
       out.push(
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );
-    const places = otherPlaces(text, event.venueId, venues, provider);
+    const places = placesInstead(offer, answered);
     if (places.length > 0)
       out.push(
         `${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}${answer === "bekannt" ? "; der richtige gehört als venueId unter changes" : ""}`,
@@ -161,7 +169,7 @@ export function complaintsOf(answered: Answered): string[] {
         `${label}: ${whereOf([remark])} spricht gegen seine Termine; stimmt das, gehört es nicht dazu (ohne-termin)`,
       );
     const { schedule: s } = event;
-    const own = `${passage}\n${detail ?? ""}`;
+    const own = ownText(offer, answered);
     if (pause === "unbelegt" && (namesPause(own) || clausesOff(own).length > 0))
       out.push(
         `${label}: seine Zeilen nennen eine Pause, aber nicht alle Ferien; dann bleibt skipHolidays weg, und in except stehen die Termine, die in die Pause fallen`,
