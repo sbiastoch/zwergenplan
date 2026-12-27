@@ -232,16 +232,17 @@ const CLOCK = new RegExp(
     .join("|"),
   "imu",
 );
-const HOUR = String.raw`(?:[6-9]|1\d|2[0-3])`;
+const HOUR = String.raw`(?:0?[6-9]|1\d|2[0-3])`;
 /** Minuten, die kein Monat sein können */
 const MINUTES = String.raw`\.(?:00|1[3-9]|[2-5]\d)`;
+/** Alter, Preis, Dauer oder Plätze; „Do 16-17 Kinderturnen“ ist keins davon */
+const MEASURE = String.raw`[^\S\n]*(?:€|(?:euro?|min(?:uten)?|j(?:ahren?)?|mon(?:at(?:en?)?)?|wochen|kindern?|personen|pers|teiln\p{L}*|tn|pl[aä]tzen?)(?!\p{L}))`;
 /** Hinter dem Wochentag fehlt oft „Uhr“: „Mo. 09.15“, „Do 16-17“; „Mi 6-12 Monate“ ist ein Alter */
 const WEEKDAY_CLOCK = new RegExp(
   [
     String.raw`(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tags?|mittwochs?|sonnabends?|mo|di|mi|do|fr|sa|so)(?!\p{L})`,
     String.raw`[.,:]*\s*(?:(?:von|um|ab)\s+)?`,
-    String.raw`(?:\d{1,2}${MINUTES}(?![\d.])|`,
-    String.raw`${HOUR}(?:${MINUTES})?\s*(?:[-–]|bis)\s*${HOUR}(?:${MINUTES})?(?![\d.]|\s*(?:j|mon|woch|kind|pl[aä]tz|pers|teiln|€)))`,
+    String.raw`(?:\d{1,2}${MINUTES}|${HOUR}(?:${MINUTES})?\s*(?:[-–]|bis)\s*${HOUR}(?:${MINUTES})?)(?![\d.]|${MEASURE})`,
   ].join(""),
   "iu",
 );

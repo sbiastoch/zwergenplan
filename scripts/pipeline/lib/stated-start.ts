@@ -26,26 +26,30 @@ export interface ReadPage {
 const UNSTATED = "der Beginn steht nicht auf der Seite – gilt als regelmaessig";
 const KNOWN_END = "sein Ende kennt die letzte Lesung, ihre Termine bleiben";
 
+/** Ein einzelner Tag ist nur der Beginn, auch in Ständen, die `openEnd` noch nicht kannten */
+const knowsEnd = ({ openEnd, schedule: s }: Pick<RawEvent, "openEnd" | "schedule">): boolean =>
+  !openEnd && (s.kind !== "dates" || s.dates.length > 1);
+
 /** Wochentag und Uhrzeit eines Termins */
 const slotOf = (start: string) => `${isoWeekday(start.slice(0, 10))} ${start.slice(11, 16)}`;
 
 /**
  * Derselbe Kurs in der letzten Lesung: gleicher Ort, ähnlicher Titel, und er begann nicht später. Ohne Ende läuft der
  * gelesene ein Jahr lang und träfe sonst jeden späteren am selben Platz. War sein Ende bekannt, haben beide einen Termin
- * ab heute gemeinsam; war es nur sein Beginn, Wochentag und Uhrzeit. Passen zwei, bleibt offen, welcher es ist.
- * (Mit Ende: 70 Nächte, 32 Fälle, jede Zuordnung so richtig.)
+ * ab heute gemeinsam, oder den einzigen, den die Antwort nennt; war es nur sein Beginn, Wochentag und Uhrzeit. Passen
+ * zwei, bleibt offen, welcher es ist. (Mit Ende: 70 Nächte, 32 Fälle, jede Zuordnung so richtig.)
  */
 function known(e: Timed, page: ReadPage, by: "Ende" | "Beginn"): RawEvent | undefined {
   const starts = (x: Pick<RawEvent, "format" | "schedule">) =>
     expandSchedule(x.schedule, { to: expansionWindow(x, page.horizon.to), freeDays: page.freeDays }).map(
       (o) => o.start,
     );
-  const upcoming = starts(e).filter((s) => s.slice(0, 10) >= page.horizon.from);
+  const upcoming = starts(e).filter((s) => e.schedule.kind === "dates" || s.slice(0, 10) >= page.horizon.from);
   const [next = ""] = upcoming;
   const key = by === "Ende" ? (start: string) => start : slotOf;
   const wanted = new Set(upcoming.map(key));
   const same = (page.previous ?? []).filter((p) => {
-    if (p.format !== "kurs" || isOpenCourse(p) || (p.openEnd ? "Beginn" : "Ende") !== by) return false;
+    if (p.format !== "kurs" || isOpenCourse(p) || (knowsEnd(p) ? "Ende" : "Beginn") !== by) return false;
     if (p.venueId !== e.venueId || !similarTitle(p.title, e.title)) return false;
     const all = starts(p);
     return (all[0] ?? "") <= next && all.some((s) => wanted.has(key(s)));
@@ -99,15 +103,13 @@ function withTodaysPause(before: Schedule, { skipHolidays, ...rule }: Rule): Sch
 type Evidenced = { fields: Partial<Pick<RawEvent, "format" | "schedule" | "openEnd">>; note: string };
 
 /**
- * Ein Kurs mit einem einzigen Termin, zu dem seine Zeilen nur diesen Tag nennen („Do. 07.01.2027, 9.00 Uhr“ in einer
- * Kursliste): Das ist sein Beginn, nicht der ganze Kurs
+ * Ein Kurs mit einem einzigen Termin („Do. 07.01.2027, 9.00 Uhr“ in einer Kursliste): Das ist sein Beginn, denn als
+ * `kurs` liest das Modell nur eine feste Reihe. Es sei denn, es steht „1 Termin“ dabei.
  */
 function onlyStart(e: Timed, page: ReadPage, own: string): Evidenced | undefined {
   const { schedule: s } = e;
   const day = s.kind === "dates" && s.dates.length === 1 ? s.dates[0]?.start.slice(0, 10) : undefined;
-  const stated = [...statedDays(own)];
-  if (!day || stated.length === 0 || !stated.every((d) => day.endsWith(d)) || statedCounts(own).length > 0)
-    return undefined;
+  if (!day || !namesDate(statedDays(own), day) || statedCounts(own).includes(1)) return undefined;
   const ended = known(e, page, "Ende");
   if (ended) return { fields: { schedule: ended.schedule }, note: KNOWN_END };
   return { fields: { schedule: s, openEnd: true }, note: `belegt ist nur der Beginn am ${day}` };

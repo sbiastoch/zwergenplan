@@ -78,12 +78,9 @@ describe("loadDetails (Plan 0070, E2)", () => {
     expect(r.text.split("\n\n").slice(1)).toEqual([`## Seite 2: ${TWO} (html)\nText ${TWO}`]);
   });
 
-  it.each<[string, PageOutcome, string]>([
-    ["gestörte", down(ONE, "voruebergehend"), "Zeitüberschreitung"],
-    ["leere", page(ONE, { text: " \n" }), "leer"],
-  ])("eine %s Seite hält die übrigen nicht auf, fehlt aber nur heute", async (_, first, reason) => {
-    const r = await load([ONE, TWO], (u) => (u === ONE ? first : page(u)));
-    const note = `Detailseite ${ONE} fehlt (${reason})`;
+  it("eine gestörte Seite hält die übrigen nicht auf, fehlt aber nur heute", async () => {
+    const r = await load([ONE, TWO], (u) => (u === ONE ? down(u, "voruebergehend") : page(u)));
+    const note = `Detailseite ${ONE} fehlt (Zeitüberschreitung)`;
     expect(r).toMatchObject({ missing: [ONE], notes: [note], problems: [note] });
     expect(r.text.split("\n\n").slice(1)).toEqual([`## Seite 2: ${TWO} (html)\nText ${TWO}`]);
   });

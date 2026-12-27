@@ -1,6 +1,6 @@
 # ADR 0049 – Fundstellen statt Sondercode je Website
 
-Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen.
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachtrag am selben Tag: Punkt 9, verschiedene Anzahl.
 
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
@@ -51,3 +51,10 @@ Das Problem dahinter ist allgemein. Änderte sich auf einer Seite eine Zeile, la
 - **`data/raw/` wächst** für diese Stadt um etwa 290 KB Prüfsummen. Ändert sich eine Seite, ändert sich in der Zeichenkette nur das passende Stück.
 - **Das Modell braucht mehr Platz je Antwort** (64.000 statt 32.000 Token, das Nachdenken zählt mit).
 - **Zurücknehmen nur durch Abschalten, nie durch einen Revert.** Kennt das Schema `read` nicht mehr, sind die Rohdaten ungültig, und der Nachtlauf bricht ab.
+
+## Nachtrag (2026-12-27, aus dem Düsseldorfer Versuch): Verschiedene Anzahl, zwei Kurse
+
+Ergänzt Punkt 9. Nennen zwei Fassungen ihre Anzahl und ist sie verschieden, sind es zwei Angebote, auch zur selben Zeit im selben Haus (`countsDiffer`, für eine Seite wie für zwei). In Düsseldorf verschwand sonst eine Gruppe mit 10 Terminen in einer mit 22; von 143 Zusammenlegungen beider Städte trennt die Regel genau die zwei falschen.
+
+- **An derselben Stelle bleibt es ein Angebot:** Aus „5 Termine (10 UE)“ liest das Modell mal 5, mal 10.
+- **Ebenso, wenn eine der beiden Seiten gerade ausfällt:** Ihr alter Stand belegt keinen zweiten Kurs. Zeigt der Bestand beide, bleiben ohnehin beide.

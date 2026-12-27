@@ -82,12 +82,12 @@ export async function loadDetails(
     if (signal.aborted) return undefined;
     const page = spentMs < MAX_DETAILS_MS ? await fetchDetail(url) : tooLate(url);
     spentMs += page.ms;
-    if (page.ok && page.text.trim() !== "") {
+    if (page.ok) {
       sections.push(pageSection(unit.pages.length + 1 + sections.length, page));
       pages.push({ url: page.url, text: page.text });
       continue;
     }
-    const { reason, klasse } = page.ok ? { reason: "leer", klasse: "voruebergehend" } : page;
+    const { reason, klasse } = page;
     const note = `Detailseite ${url} fehlt (${reason})`;
     notes.push(note);
     if (klasse !== "dauerhaft") problems.push(note);

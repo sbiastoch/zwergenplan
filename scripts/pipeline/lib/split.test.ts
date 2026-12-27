@@ -317,9 +317,10 @@ describe("mergeParts", () => {
     const long = course("Japanische Spielgruppe, Mo 9:30", 22);
     const short = course("Englische Spielgruppe, Mo 9:30", 10);
     expect(merge([[long], [short]]).events.map((e) => e.title)).toEqual([long.title, short.title]);
-    // Nennen beide dieselbe oder nur eine Seite die Anzahl, ist es einer
-    expect(merge([[long], [course(short.title, 22)]]).events).toHaveLength(1);
-    expect(merge([[course(long.title, 10)], [course(short.title)]]).events).toHaveLength(1);
+    // Derselbe Kurs, anders formuliert: Nennen beide dieselbe oder nur eine Seite die Anzahl, bleibt es einer
+    const again = "Japanische Spielgruppe für Eltern und Kind";
+    expect(merge([[long], [course(again, 22)]]).events).toHaveLength(1);
+    expect(merge([[course(long.title, 10)], [course(again)]]).events).toHaveLength(1);
   });
 
   it("parallele Gruppen mit gemeinsamem Stichwort bleiben beide: anderes Alter, Format oder andere Uhrzeit", () => {

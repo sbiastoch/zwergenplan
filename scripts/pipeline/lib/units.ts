@@ -114,7 +114,8 @@ export interface MatchWindow {
  * größeren **und** verschiedenem Format, Alter oder Terminart sind dasselbe Angebot. Gleich gebaute Fassungen bleiben
  * `mergeParts`, das ihre Termine vereinigt. Die Einheit `kandidaten` nimmt nicht teil (der Build regelt sie nach Rang).
  * Stehen beide an derselben Stelle (`samePassage`), genügt wie dort ein ähnlicher Titel: Anbieter führen einen Kurs in
- * mehreren Listen, und das Modell betitelt ihn auf jeder anders (Plan 0071, E8).
+ * mehreren Listen, und das Modell betitelt ihn auf jeder anders (Plan 0071, E8). Sonst sind es zwei, sobald beide eine
+ * Anzahl nennen und sie verschieden ist.
  *
  * Reihenfolge: zuerst Einheiten mit `ok`, dann solche im Fehler, jeweils in der übergebenen (Katalog-)Reihenfolge; das
  * Ergebnis kommt in derselben Reihenfolge zurück, die `mergeParts` braucht (E6). Jedes Event wird gegen die bisher
@@ -190,8 +191,9 @@ export function matchUnits(
       const twin = kept.find((x) => {
         if (dropped.has(x.e) || x.unit === ui || x.e.venueId !== e.venueId || sameShape(x.e, e)) return false;
         if (conflictingLabels(x.e.title, e.title) || !compatibleAge(x.e.age, e.age)) return false;
-        if (countsDiffer(x.e.schedule, e.schedule)) return false;
         const alike = similarTitle(x.e.title, e.title) && samePassage(x.at, at);
+        // Aus „5 Termine (10 UE)“ liest das Modell mal 5, mal 10; und der alte Stand einer Seite im Fehler zählt nicht
+        if (!alike && !u.failed && !x.failed && countsDiffer(x.e.schedule, e.schedule)) return false;
         if (!alike && !sameCoreTitle(x.e.title, e.title)) return false;
         if (!sharesSessions(heirOf(x.e), e)) return false;
         const [one, other] = [shownAs(x), shownAs({ e, s })];

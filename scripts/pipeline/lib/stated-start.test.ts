@@ -52,7 +52,7 @@ describe("evidencedPart", () => {
     expect(r?.note).toMatch(/Beginn steht nicht auf der Seite/);
   });
 
-  it("nur Kurse ohne Ende: Wochengruppen, Kurse mit Ende und einzelne Termine bleiben, was sie sind", () => {
+  it("nur Kurse ohne Ende: Wochengruppen, Kurse mit Ende und Termine, die nirgends stehen, bleiben, was sie sind", () => {
     const text = "freitags 10:45";
     expect(part(text, weekly(), "regelmaessig")).toBeUndefined();
     expect(part(text, weekly({ until: "2027-04-09" }))).toBeUndefined();
@@ -60,23 +60,42 @@ describe("evidencedPart", () => {
     expect(part(text, { kind: "dates", dates: [{ start: "2027-01-15T10:45" }] })).toBeUndefined();
   });
 
-  it("nennt seine Zeile nur einen Tag, ist auch ein einzelner Termin nur der Beginn", () => {
-    const only: RawEvent["schedule"] = { kind: "dates", dates: [{ start: "2027-01-15T10:45" }] };
-    const read = (own: string, schedule = only, format: RawEvent["format"] = "kurs") =>
-      evidencedPart(course(schedule, { format }), page(own), own);
+  describe("ein einzelner Termin ist nur der Beginn: Ein Kurs hat mehrere", () => {
+    const only = { kind: "dates" as const, dates: [{ start: "2027-01-15T10:45" }] };
     const row = "PEKiP\nFr.\n15.01.2027, 10.45 Uhr\nNr. 27-2211";
-    expect(read(row)?.fields).toEqual({ schedule: only, openEnd: true });
-    expect(read(row)?.note).toBe("belegt ist nur der Beginn am 2027-01-15");
-    // Er ist es nicht, wenn die Zeile mehr nennt, er dort nicht steht oder es kein Kurs ist
-    expect(read(`${row}\n1 Termin`)).toBeUndefined();
-    expect(read(`${row}\nweiter am 29.01.2027`)).toBeUndefined();
-    expect(read("freitags 10:45")).toBeUndefined();
-    expect(read(row, only, "einmalig")).toBeUndefined();
-    const two = { ...only, dates: [...only.dates, { start: "2027-01-22T10:45" }] };
-    expect(read(row, two)).toBeUndefined();
-    // Kannte die letzte Lesung sein Ende, gelten ihre Termine weiter
-    const before = course(weekly({ until: "2027-04-09" })) as RawEvent;
-    expect(evidencedPart(course(only), page(row, [before]), row)?.fields).toEqual({ schedule: before.schedule });
+    const read = (own: string, previous: RawEvent[] = [], from = "2026-12-26") =>
+      evidencedPart(course(only), { ...page(own, previous), horizon: { from, to: "2027-12-26" } }, own);
+    const BEGIN = { schedule: only, openEnd: true };
+
+    it("auch wenn seine Zeilen einen weiteren Tag, einen Zeitraum oder eine Anzahl nennen", () => {
+      expect(read(row)?.fields).toEqual(BEGIN);
+      expect(read(row)?.note).toBe("belegt ist nur der Beginn am 2027-01-15");
+      for (const more of ["weiter am 29.01.2027", "Dauer: 15.01.2027 – 26.03.2027", "8 Termine"])
+        expect(read(`${row}\n${more}`)?.fields, more).toEqual(BEGIN);
+    });
+
+    it("nicht, wenn dasteht, dass es bei dem einen bleibt, der Tag nirgends steht oder es kein Kurs ist", () => {
+      expect(read(`${row}\n1 Termin`)).toBeUndefined();
+      expect(read("freitags 10:45")).toBeUndefined();
+      expect(evidencedPart(course(only, { format: "einmalig" }), page(row), row)).toBeUndefined();
+      const two = { ...only, dates: [...only.dates, { start: "2027-01-22T10:45" }] };
+      expect(evidencedPart(course(two), page(row), row)).toBeUndefined();
+    });
+
+    it("kannte die letzte Lesung das Ende, gelten ihre Termine weiter, auch wenn der Kurs schon läuft", () => {
+      const before = course(weekly({ until: "2027-04-09" })) as RawEvent;
+      expect(read(row, [before])?.fields).toEqual({ schedule: before.schedule });
+      expect(read(row, [before], "2027-01-20")?.fields).toEqual({ schedule: before.schedule });
+    });
+
+    it("kannte auch sie nur diesen Tag, bleibt es der Beginn", () => {
+      const before = course(only) as RawEvent;
+      expect(read(row, [before])?.fields).toEqual(BEGIN);
+      // und er gilt weiter, wenn die Seite ihn nach dem ersten Termin streicht
+      const running = course(weekly({ from: "2027-01-22" }));
+      const later = { ...page("freitags 10:45", [before]), horizon: { from: "2027-01-20", to: "2028-01-20" } };
+      expect(evidencedPart(running, later)?.fields).toEqual(BEGIN);
+    });
   });
 
   it("nennt die Seite nur eine Anzahl und keinen Beginn, sind die Termine erfunden: Wochengruppe ohne Anzahl", () => {

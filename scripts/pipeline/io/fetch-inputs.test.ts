@@ -330,39 +330,64 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
   });
   const SHELL = '<html><body><div id="app"></div><p>Hebamio v2</p></body></html>';
   const COURSES = `<html><body><h1>Kursliste</h1><p>Rückbildung mit Baby, Do 14.01.2027, 10:15 Uhr</p>${PROSE}</body></html>`;
-  /** Antwort des Servers und Dokument im Browser; `limits` wie bei einer Detailseite */
-  const load = async (html: string, shown: string, over: Partial<PageTask> = {}) => {
+  const serve = (html: string) => {
     setAbruf("alt");
     vi.stubGlobal("fetch", async () => new Response(html, { headers: { "content-type": "text/html" } }));
+  };
+  /** Antwort des Servers und Dokument im Browser */
+  const load = async (html: string, shown: string, over: Partial<PageTask> = {}) => {
+    serve(html);
     const keep = vi.fn();
     const render = vi.fn(async () => ({ status: 200, finalUrl: A, body: shown, contentType: "text/html" }));
     const page = await fetchOutcome({ url: A, kind: "html", ...over }, { render }, keep);
-    return { page, rendered: render.mock.calls.length, kept: keep.mock.calls.map(([answer]) => answer.body) };
+    return {
+      page,
+      rendered: render.mock.calls.length,
+      kept: keep.mock.calls.map(([answer]) => [answer.body, answer.art]),
+    };
   };
 
-  it("kommt noch einmal aus dem Browser, und das Archiv behält beide Antworten", async () => {
+  it("kommt noch einmal aus dem Browser, und das Archiv behält beide Antworten auseinander", async () => {
     const { page, rendered, kept } = await load(SHELL, COURSES);
     expect(page).toMatchObject({ ok: true, art: "html", text: expect.stringContaining("Do 14.01.2027, 10:15 Uhr") });
     expect(rendered).toBe(1);
-    expect(kept).toEqual([SHELL, COURSES]);
+    expect(kept).toEqual([
+      [SHELL, undefined],
+      [COURSES, "browser"],
+    ]);
   });
 
   it("ist sie auch dort leer, scheitert der Abruf: Der Bestand bleibt, statt still zu verschwinden", async () => {
     for (const over of [{}, { render: "browser" }] as const) {
       const { page, rendered } = await load(SHELL, SHELL, over);
-      expect(page).toMatchObject({ ok: false, reason: "Seite ohne Text, auch im Browser", klasse: "voruebergehend" });
+      const reason = "Seite ohne Text, auch im Browser („Hebamio v2“)";
+      expect(page).toMatchObject({ ok: false, reason, klasse: "voruebergehend" });
       expect(rendered).toBe(1);
     }
   });
 
-  it("wer Text hat oder selbst sagt, dass nichts läuft, braucht keinen Browser", async () => {
-    expect(await load(COURSES, SHELL)).toMatchObject({ page: { ok: true }, rendered: 0 });
-    expect(await load("<p>Zurzeit keine Kurse.</p>", COURSES)).toMatchObject({ page: { ok: true }, rendered: 0 });
+  it.each([
+    ["wer Text hat", COURSES],
+    ["wer einen Tag nennt", "<p>Krabbeln immer freitags</p>"],
+    ["wer eine Uhrzeit nennt", "<p>Beginn 9:30 Uhr</p>"],
+    ["wer sagt, dass nichts läuft", "<p>Zurzeit keine Kurse.</p>"],
+    ["ebenso in einer Liste", "<p>Es wurden keine Einträge gefunden.</p>"],
+    ["wer auf später vertröstet", "<p>Neue Termine folgen in Kürze</p>"],
+  ])("%s, braucht keinen Browser", async (_, html) => {
+    expect(await load(html, SHELL)).toMatchObject({ page: { ok: true }, rendered: 0 });
   });
 
-  it("eine Detailseite bleibt, wie sie ist: Sie hat keinen Browser", async () => {
-    const short = await load(SHELL, COURSES, { limits: { timeoutMs: 20_000, retries: 1 } });
-    expect(short).toMatchObject({ page: { ok: true, text: "## TEXT\nHebamio v2" }, rendered: 0 });
+  it("„Keine Verbindung“ sagt nichts über die Kurse", async () => {
+    const { page } = await load("<p>Keine Verbindung zum Server</p>", COURSES);
+    expect(page).toMatchObject({ ok: true, text: expect.stringContaining("Rückbildung mit Baby") });
+  });
+
+  it("eine Detailseite hat keinen Browser: Ohne Text fehlt sie, und ihr Kurs bleibt, wie er war", async () => {
+    serve(SHELL);
+    const reason = "Seite ohne Text („Hebamio v2“)";
+    expect(await fetchDetail(A)).toMatchObject({ ok: false, reason, klasse: "voruebergehend" });
+    serve("<p>PEKiP, freitags 9:15 Uhr, 85 €</p>");
+    expect(await fetchDetail(A)).toMatchObject({ ok: true });
   });
 });
 

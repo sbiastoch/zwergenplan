@@ -253,6 +253,12 @@ describe("namesClock", () => {
     "Do 16-17",
     "Dienstag 9.30h:",
     "Mittwoch 16.- 17. Uhr / 17.-18. Uhr",
+    "Di 09-11",
+    // Was dahinter steht, ist kein Maß, auch wenn es so anfängt oder erst in der nächsten Zeile kommt
+    "Do 16-17 Kinderturnen",
+    "Do 15-17 Jugendhaus",
+    "Mo 9-12 Montessori",
+    "Mi 9-11\nKinder ab 1 Jahr",
   ])("ja: „%s“", (text) => expect(namesClock(text)).toBe(true));
 
   it.each([
@@ -268,6 +274,16 @@ describe("namesClock", () => {
     "Fr 2-4 Jahre",
     "Mi 6-12 Monate",
     "Do 10-20 Plätze",
+    "Mi 8-12 Wochen",
+    "Fr 8-10 J.",
+    "Mo 8-10 Kinder",
+    "Di 6-10 Personen",
+    "Di 6-10 Teilnehmende",
+    "Fr 8-12 TN",
+    "so 10-15 Minuten",
+    "Do 12-15 €",
+    "Sa/So 5.50 €",
+    "Sa 7.50 Euro",
     "",
   ])("nein: „%s“", (text) => expect(namesClock(text)).toBe(false));
 });

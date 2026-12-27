@@ -24,6 +24,7 @@ import {
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
 import { placeholderWindow } from "../lib/placeholders.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
+import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
 import { browserSession } from "./browser.ts";
 import { fetchBytes, fetchPage, RobotsError } from "./http.ts";
@@ -36,8 +37,21 @@ const LIMITS = { total: 4, perKey: 2 };
  * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
  */
 const MIN_TEXT_CHARS = 200;
-/** Kein Text, und die Seite sagt auch nicht selbst, dass gerade nichts läuft („Zurzeit keine Kurse“) */
-const isBlank = (text: string) => text.length < MIN_TEXT_CHARS && !/\bkein/i.test(text);
+/** „Zurzeit keine Kurse“, „keine Einträge gefunden“; „Keine Verbindung zum Server“ sagt nichts über die Kurse */
+const NOTHING_ON = /\bkeine?n?\s[^.!?\n]*(?:kurs|termin|angebot|veranstalt|grupp|treff|eintr|ergebnis)/i;
+/** Kein Text, und die Seite nennt weder einen Termin noch, dass gerade nichts läuft */
+const isBlank = (text: string) =>
+  text.length < MIN_TEXT_CHARS &&
+  !(namesDay(text) || namesClock(text) || saysUnscheduled(text) || NOTHING_ON.test(text));
+/** Mit dem, was dasteht: Daran erkennt man im Bericht, ob es eine leere Hülle war */
+function blankError(text: string, where = ""): Error {
+  const rest = text
+    .replace(/^## .*$/gm, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+  return new Error(`Seite ohne Text${where}${rest ? ` („${rest}“)` : ""}`);
+}
 
 /** Eine Zeile je Fehler, ohne Stacktrace; Zeitüberschreitung und Netzfehler lesbar. */
 export function reasonOf(e: unknown): string {
@@ -72,8 +86,11 @@ class HttpError extends Error {
   }
 }
 
-/** Bekommt jede Antwort, bevor sie geprüft und gekürzt wird, auch Fehlerstatus und Sperrseiten (Plan 0066, E1) */
-type Keep = (answer: Pick<RawPage, "status" | "finalUrl" | "body">) => void;
+/**
+ * Bekommt jede Antwort, bevor sie geprüft und gekürzt wird, auch Fehlerstatus und Sperrseiten (Plan 0066, E1). `art`
+ * steht dabei, wenn sie anders kam als geplant: Eine Seite ohne Text lädt der Browser nach
+ */
+type Keep = (answer: Pick<RawPage, "status" | "finalUrl" | "body"> & { art?: "browser" }) => void;
 
 /** PDF abrufen und über `pdftotext` lesen; HTTP ≥ 400 und leeres PDF sind Fehler. Auch fürs Bewerten (Entdecken). */
 async function fetchPdf(url: string, keep: Keep): Promise<{ text: string; finalUrl: string }> {
@@ -96,20 +113,20 @@ function checked(status: number, text: string): string {
 
 async function fetchTask(
   task: PageTask,
-  browser: Pick<ReturnType<typeof browserSession>, "render">,
+  browser: Pick<ReturnType<typeof browserSession>, "render"> | undefined,
   keep: Keep,
 ): Promise<{ text: string; finalUrl: string; details?: string[] }> {
   const linked = (page: { body: string; finalUrl: string }) =>
     task.detail ? { details: detailLinks(page.body, page.finalUrl, task.detail) } : {};
-  const rendered = async () => {
-    const page = await browser.render(task.url);
-    keep(page);
+  const rendered = async ({ render }: NonNullable<typeof browser>) => {
+    const page = await render(task.url);
+    keep({ ...page, art: "browser" });
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
-    if (isBlank(text)) throw new Error("Seite ohne Text, auch im Browser");
+    if (isBlank(text)) throw blankError(text, ", auch im Browser");
     return { text, finalUrl: page.finalUrl, ...linked(page) };
   };
-  if (task.render === "browser") return rendered();
+  if (task.render === "browser" && browser) return rendered(browser);
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
   const headers =
     task.kind === "json-api"
@@ -123,19 +140,21 @@ async function fetchTask(
   const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
-  // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript.
-  // Detailseiten (`limits`) haben keinen Browser
-  if (task.kind === "html" && !task.limits && isBlank(text)) return rendered();
+  // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript
+  if (task.kind === "html" && isBlank(text)) {
+    if (browser) return rendered(browser);
+    throw blankError(text);
+  }
   return { text, finalUrl: page.finalUrl, ...linked(page) };
 }
 
 /**
  * Eine Seite abrufen wie der Nachtlauf (Art, Browser, Fehlerklasse). Auch für die Beilagen im Ertragsbeweis der
- * Pflege (Plan 0049, E2), die über die Warteschlange je Host laufen.
+ * Pflege (Plan 0049, E2), die über die Warteschlange je Host laufen. Ohne `browser` ist eine Seite ohne Text ein Fehler.
  */
 export async function fetchOutcome(
   task: PageTask,
-  browser: Pick<ReturnType<typeof browserSession>, "render">,
+  browser: Pick<ReturnType<typeof browserSession>, "render"> | undefined,
   keep: Keep = () => undefined,
 ): Promise<PageOutcome> {
   const started = performance.now();
@@ -159,12 +178,10 @@ export async function fetchOutcome(
 
 /**
  * Eine Detailseite (Plan 0070, E2), abgerufen wie eine Terminseite: robots.txt, Abstand je Host, Fehlerklasse. Sie wartet
- * kürzer: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute (`MAX_DETAILS_MS`).
+ * kürzer und hat keinen Browser: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute (`MAX_DETAILS_MS`).
  */
-export function fetchDetail(url: string, keep?: Keep): Promise<PageOutcome> {
-  const browser = { render: () => Promise.reject(new Error("Detailseiten werden ohne Browser abgerufen")) };
-  return fetchOutcome({ url, kind: "html", limits: { timeoutMs: 20_000, retries: 1 } }, browser, keep);
-}
+export const fetchDetail = (url: string, keep?: Keep): Promise<PageOutcome> =>
+  fetchOutcome({ url, kind: "html", limits: { timeoutMs: 20_000, retries: 1 } }, undefined, keep);
 
 const hostOf = (url: string) => {
   try {
@@ -240,8 +257,8 @@ export async function fetchInputs(
             task,
             browser,
             keep &&
-              (({ status, finalUrl, body }) =>
-                keep({ provider, unit: task.unit, url: task.url, art: artOf(task), status, finalUrl, body })),
+              (({ status, finalUrl, body, art = artOf(task) }) =>
+                keep({ provider, unit: task.unit, url: task.url, art, status, finalUrl, body })),
           );
         return opts.queue ? opts.queue(task.url, one) : one();
       },

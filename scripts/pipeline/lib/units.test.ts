@@ -182,8 +182,8 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
 });
 
 const W = { from: "2026-10-26", to: "2027-10-26" };
-/** Wochenregel mit so vielen Terminen; die Anzahl selbst nennt sie nicht */
-const weekly = (from: string, count: number): RawEvent["schedule"] => ({
+/** Wochenregel mit so vielen Terminen. Die Anzahl nennt sie nicht: An ihr allein erkennt der Abgleich schon zwei Kurse */
+const weekly = (from: string, count: number): Extract<RawEvent["schedule"], { kind: "weekly" }> => ({
   kind: "weekly",
   weekdays: ["MO"],
   start: "10:00",
@@ -356,8 +356,9 @@ describe("matchUnits (E12)", () => {
     const previous = [offer("Krabbeln", "regelmaessig", MONDAYS)];
     const r = run(
       [
-        unit("seite:a", [ev("Krabbeln", "regelmaessig", weekly("2026-11-02", 7))], true),
-        unit("seite:b", [ev("Krabbeln", "kurs", weekly("2026-11-02", 5))]),
+        // auch mit einer anderen Anzahl: Ihr alter Stand sagt nicht, dass es zwei Kurse sind
+        unit("seite:a", [ev("Krabbeln", "regelmaessig", { ...weekly("2026-11-02", 7), count: 7 })], true),
+        unit("seite:b", [ev("Krabbeln", "kurs", { ...weekly("2026-11-02", 5), count: 5 })]),
       ],
       previous,
     );
@@ -570,6 +571,12 @@ describe("matchUnits: dieselbe Stelle auf zwei Seiten (Plan 0071, E8)", () => {
     const units = pages(ev(short, "kurs", weekly("2026-11-02", 7)), ev(long, "regelmaessig", weekly("2026-11-02", 7)));
     expect(titles(run(units))).toEqual([[`${short}/kurs`], []]);
     expect(titles(run(units, [offer(short, "kurs", MONDAYS)]))).toEqual([[`${short}/kurs`], []]);
+  });
+
+  it("aus „5 Termine (10 UE)“ werden keine zwei Kurse, auch wenn jede Seite eine andere Anzahl daraus liest", () => {
+    const counted = (count: number) => ({ ...weekly("2026-11-02", count), count });
+    const units = pages(ev("Elternstart", "kurs", counted(5)), ev("Elternstart", "regelmaessig", counted(10)));
+    expect(titles(run(units)).flat()).toHaveLength(1);
   });
 
   it("andere Zeit oder widersprechende Angaben: zwei", () => {
