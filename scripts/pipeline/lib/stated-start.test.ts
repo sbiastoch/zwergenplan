@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RawEvent } from "./raw.ts";
-import { evidencedPart as evidenced } from "./stated-start.ts";
+import { evidencedPart as evidenced, withStatedWeek } from "./stated-start.ts";
 
 /** Ohne eigene Zeilen: Nur die Seite und die letzte Lesung belegen etwas */
 const evidencedPart = (e: Parameters<typeof evidenced>[0], page: Parameters<typeof evidenced>[1], own = "") =>
@@ -244,5 +244,55 @@ describe("evidencedPart", () => {
     ])("nicht bei: %s", (_, previous) => {
       expect(read(previous)?.fields).toEqual(GROUP);
     });
+  });
+});
+
+describe("withStatedWeek: alle zwei Wochen, aber in welchen?", () => {
+  const rule = weekly({ interval: 2 }); // Freitag, 15.01.2027
+  const from = (day: string) => weekly({ interval: 2, from: day });
+
+  it("ein Tag, an dem es stattfindet, belegt den Rhythmus, auch ein vergangener oder einer ohne Jahr", () => {
+    for (const text of ["ab 15.01.2027", "wieder am 29.1.", "zuletzt am 18.12.", "14-tägig seit dem 4. Dezember 2026"])
+      expect(withStatedWeek(rule, `alle zwei Wochen freitags, ${text}`), text).toBe(rule);
+  });
+
+  it("passt der Rhythmus zu keinem genannten Tag, gilt der nächstgelegene", () => {
+    expect(withStatedWeek(rule, "alle zwei Wochen freitags, wieder am 22.1.")).toEqual(from("2027-01-22"));
+    expect(withStatedWeek(rule, "zuletzt freitags am 27.11.2026 und am 11.12.2026")).toEqual(from("2026-12-11"));
+  });
+
+  it("gezählt wird in Wochen, nicht in Tagen ab dem Beginn", () => {
+    const both = weekly({ interval: 2, weekdays: ["TU", "FR"] });
+    expect(withStatedWeek(both, "alle zwei Wochen dienstags und freitags, ab Dienstag, 12.01.2027")).toBe(both);
+  });
+
+  it("streicht die Seite den Starttag, sobald er vorbei ist, gilt der bisherige Rhythmus", () => {
+    const text = "alle zwei Wochen freitags 10:45 Uhr";
+    expect(withStatedWeek(rule, text, from("2026-12-18"))).toBe(rule);
+    expect(withStatedWeek(rule, text, from("2026-12-11"))).toEqual(from("2026-12-11"));
+    // Was dasteht, geht vor
+    expect(withStatedWeek(rule, `${text}, wieder am 22.1.`, from("2027-01-15"))).toEqual(from("2027-01-22"));
+    // Kein Rhythmus für diese Gruppe
+    for (const before of [weekly(), weekly({ interval: 3 }), weekly({ interval: 2, weekdays: ["TU"] })])
+      expect(withStatedWeek(rule, text, before)).toBeUndefined();
+  });
+
+  it("nennt der Text keinen Tag mit diesem Wochentag, ist der Rhythmus erfunden", () => {
+    expect(withStatedWeek(rule, "alle zwei Wochen freitags 10:45 Uhr")).toBeUndefined();
+    expect(withStatedWeek(rule, "alle zwei Wochen freitags, Sommerfest am Samstag, 10.07.2027")).toBeUndefined();
+  });
+
+  it("jede andere Regel bleibt, wie sie ist", () => {
+    const monthly: RawEvent["schedule"] = {
+      kind: "monthly",
+      nth: 1,
+      weekday: "FR",
+      start: "10:45",
+      from: "2027-01-15",
+      skipHolidays: true,
+    };
+    const dates: RawEvent["schedule"] = { kind: "dates", dates: [{ start: "2027-01-15T10:45" }] };
+    for (const s of [weekly(), weekly({ interval: 1 }), monthly, dates])
+      expect(withStatedWeek(s, "freitags 10:45 Uhr")).toBe(s);
   });
 });

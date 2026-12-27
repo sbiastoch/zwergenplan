@@ -210,6 +210,39 @@ describe("compose: bekannte Angebote", () => {
     expect(r.notes).toEqual(["events.0 („PEKiP“): Postleitzahl 90762 gehört zu keinem Ort im Katalog, entfällt"]);
   });
 
+  it("findet es nur alle zwei Wochen statt, muss ein Tag dastehen: Sonst läge jeder Termin womöglich daneben", () => {
+    const { schedule } = pekip;
+    const rule = schedule.kind === "weekly" ? { ...schedule, interval: 2, from: "2026-10-07" } : schedule;
+    const read = (line: string) => {
+      const page = [...HEAD, "PEKiP", line, "Krabbeltreff", "donnerstags 15 Uhr"];
+      const events = [newOffer("PEKiP", "3-4", { schedule: rule }), newOffer("Krabbeltreff", "5-6", treff)];
+      return run(firstReading(page), answer({ events }));
+    };
+    const unknown = read("alle zwei Wochen mittwochs 10 bis 11.30 Uhr");
+    expect(placed(unknown)).toEqual([["Krabbeltreff", "5,6"]]);
+    expect([...unknown.reasons]).toEqual([3, 4].map((n) => [n, "ohne-termin"]));
+    expect(unknown.notes).toEqual([
+      "events.0 („PEKiP“): findet nicht jede Woche statt, und in welchen, steht nicht da, entfällt",
+    ]);
+    const shifted = read("alle zwei Wochen mittwochs 10 bis 11.30 Uhr, wieder am 14.10.");
+    expect(shifted.offers[0]?.event.schedule).toMatchObject({ interval: 2, from: "2026-10-14" });
+  });
+
+  it("den Rhythmus eines bekannten Angebots merkt sich der Bestand, auch wenn die Seite den Starttag streicht", () => {
+    const { schedule } = pekip;
+    const rule = schedule.kind === "weekly" ? { ...schedule, interval: 2, from: "2026-10-14" } : schedule;
+    const line = "alle zwei Wochen mittwochs 10 bis 11.30 Uhr";
+    const read = (before: string, now: string) => {
+      const known = [{ event: { ...pekip, schedule: rule }, at: [[3, 4]] }] as const;
+      const reading = followUp([...HEAD, "PEKiP", before], [...HEAD, "PEKiP", now], known);
+      return run(reading, answer({ known: { 0: same("3-4") } })).offers[0]?.event.schedule;
+    };
+    expect(read(`${line}, ab 14.10.`, line)).toEqual(rule);
+    // Eine neue Angabe geht vor, aber nur, wenn sich dort etwas geändert hat
+    expect(read(`${line}, ab 14.10.`, `${line}, wieder am 21.10.`)).toEqual({ ...rule, from: "2026-10-21" });
+    expect(read(`${line}, wieder am 21.10.`, `${line}, wieder am 21.10.`)).toEqual(rule);
+  });
+
   it("weg und unbeantwortet sind dasselbe: Der Ablauf fragt noch einmal oder lässt es fallen", () => {
     const now = [...HEAD, "Unsere Kurse", "montags 9 Uhr"];
     const reading = followUp(BEFORE, now, KNOWN);

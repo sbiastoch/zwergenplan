@@ -19,7 +19,7 @@ import {
 } from "./schedule.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
-import { evidencedPart, type ReadPage } from "./stated-start.ts";
+import { evidencedPart, type ReadPage, withStatedWeek } from "./stated-start.ts";
 import { statedDays } from "./text-dates.ts";
 
 /** Ein Angebot des neuen Stands */
@@ -184,13 +184,15 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return [];
     }
     const read = answer ? { ...parsed.data, schedule: settled(parsed.data, lines) } : parsed.data;
-    const part = answer && evidencedPart(read, page, ownTexts(lines, read.url).join("\n"));
+    const own = ownTexts(lines, read.url).join("\n");
+    const part = answer && evidencedPart(read, page, own);
     if (part) notes.push(`${label}: Kurs ${isOpenCourse(read) ? "ohne Ende" : "mit Anzahl"}, ${part.note}`);
     const evidenced = { ...read, ...part?.fields };
     // Aus dem Kurs wird eine Wochengruppe, und für sie gilt die Ferienregel anders
-    const event = part?.fields.format
-      ? { ...evidenced, schedule: holidayPause(evidenced, text, ctx.freeDays) }
-      : evidenced;
+    const paused = part?.fields.format ? holidayPause(evidenced, text, ctx.freeDays) : evidenced.schedule;
+    const rule = answer ? withStatedWeek(paused, own, answer === "bekannt" ? fields.schedule : undefined) : paused;
+    if (!rule) return leaveOut("ohne-termin", "findet nicht jede Woche statt, und in welchen, steht nicht da");
+    const event = { ...evidenced, schedule: rule };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues);

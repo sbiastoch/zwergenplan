@@ -5,9 +5,9 @@
  * Nächten: 19 von 35 Gruppen nannten ihren Beginn in keiner Nacht). Nennt die Antwort statt des Endes eine Anzahl,
  * hängen alle Termine am Beginn; steht er nirgends („freitags 9:15, 5 Einheiten“), sind sie erfunden (Plan 0071, E8).
  */
-import { isIsoDate, isoWeekday } from "../../../src/domain/time.ts";
+import { addDays, daysBetween, isIsoDate, isoWeekday } from "../../../src/domain/time.ts";
 import { expansionWindow, isOpenCourse, type RawEvent } from "./raw.ts";
-import { type ExpandWindow, expandSchedule, WEEKDAYS } from "./schedule.ts";
+import { type ExpandWindow, expandSchedule, type Schedule, WEEKDAYS } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import { inStatedSpan, statedDays } from "./text-dates.ts";
 
@@ -52,6 +52,10 @@ function known(e: Timed, page: ReadPage, by: "Ende" | "Beginn"): RawEvent | unde
   return same.length === 1 ? same[0] : undefined;
 }
 
+/** Ist es ein Tag mit einem dieser Wochentage? */
+const fallsOn = (weekdays: ReadonlyArray<(typeof WEEKDAYS)[number]>) => (day: string) =>
+  isIsoDate(day) && weekdays.some((w) => WEEKDAYS.indexOf(w) + 1 === isoWeekday(day));
+
 /** Vergangener Tag mit dem Wochentag des Kurses, den seine eigenen Zeilen nennen; ohne Jahr ist der letzte gemeint */
 function statedBefore({ schedule: s }: Timed, own: string, today: string): string | undefined {
   if (s.kind === "dates") return undefined;
@@ -59,7 +63,7 @@ function statedBefore({ schedule: s }: Timed, own: string, today: string): strin
   const year = Number(today.slice(0, 4));
   return [...statedDays(own)]
     .flatMap((d) => (d.length === 10 ? d : ([`${year}-${d}`, `${year - 1}-${d}`].find((x) => x < today) ?? [])))
-    .filter((d) => d < today && isIsoDate(d) && weekdays.some((w) => WEEKDAYS.indexOf(w) + 1 === isoWeekday(d)))
+    .filter((d) => d < today && fallsOn(weekdays)(d))
     .sort()[0];
 }
 
@@ -110,4 +114,29 @@ export function evidencedPart(
     };
   }
   return { fields: { format: "regelmaessig" }, note: UNSTATED };
+}
+
+/**
+ * „Alle zwei Wochen freitags“ sagt nicht, in welchen; das zeigt erst ein Freitag, an dem es stattfindet. Das Modell
+ * setzt sonst irgendeinen ein und bleibt auch auf Nachfrage dabei (gemessen an einer Seite: in allen drei Lesungen).
+ * Gibt die Regel im belegten Rhythmus, `undefined`, wenn ihn nichts belegt: weder der eigene Text noch die bisherige
+ * Regel des Angebots (`before`), denn manche Seite streicht den Starttag, sobald er vorbei ist. Ohne Jahr ist der Tag
+ * gemeint, der dem gelesenen Beginn am nächsten liegt.
+ */
+export function withStatedWeek(s: Schedule, own: string, before?: Schedule): Schedule | undefined {
+  if (s.kind !== "weekly" || (s.interval ?? 1) === 1) return s;
+  const { from, interval = 1, weekdays } = s;
+  const distance = (day: string) => Math.abs(daysBetween(from, day));
+  const nearest = (days: readonly string[]) => [...days].sort((a, b) => distance(a) - distance(b))[0];
+  const year = Number(from.slice(0, 4));
+  const stated = [...statedDays(own)]
+    .flatMap((d) => (d.length === 10 ? d : (nearest([year - 1, year, year + 1].map((y) => `${y}-${d}`)) ?? [])))
+    .filter(fallsOn(weekdays));
+  const goesOn =
+    before?.kind === "weekly" && before.interval === interval && before.weekdays.some((w) => weekdays.includes(w));
+  const days = stated.length === 0 && goesOn ? [before.from] : stated;
+  const monday = addDays(from, 1 - isoWeekday(from));
+  if (days.some((d) => Math.floor(daysBetween(monday, d) / 7) % interval === 0)) return s;
+  const day = nearest(days);
+  return day === undefined ? undefined : { ...s, from: day };
 }
