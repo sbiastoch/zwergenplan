@@ -72,27 +72,32 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   const venues = p.provider.role === "anbieter" ? p.provider.venues : [];
   const ctx: ComposeContext = {
     providerId: p.provider.id,
+    provider: p.provider.name,
     horizon: p.horizon,
     freeDays: p.freeDays,
     details: p.details ?? "",
     venues,
   };
 
-  const judge = (output: unknown, { reading, rows }: Question, required: ReadonlySet<number>): Judged => {
+  const judge = (
+    output: unknown,
+    { reading, rows }: Question,
+    required: ReadonlySet<number>,
+    isFirst: boolean,
+  ): Judged => {
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
     if (!read.ok) return { errors: read.errors, complaints: [], notes: [] };
-    const state = compose([read.answer], reading, ctx);
+    const state = compose([read.answer], reading, { ...ctx, isFirst });
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
       const event = required.has(i) ? reading.events[i] : undefined;
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
-    const page = { gone, rows, page: reading.lines, details: ctx.details, venues, today: p.horizon.from };
     return {
       answer: read.answer,
       errors: [...state.errors, ...checkOffers(state.offers, p).errors],
-      complaints: complaintsOf({ ...state, ...page }),
+      complaints: complaintsOf({ ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from }),
       notes: state.notes,
     };
   };
@@ -101,10 +106,12 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   const askPart = async (question: Question, required: ReadonlySet<number>): Promise<ReadAnswer | Stop> => {
     const user = readMessage(question, p);
     const part = question.part && `${question.part.index}/${question.part.count}`;
-    const attempt = async (step: "extract" | "fallback", model: string, message: string) => {
+    const attempt = async (step: "extract" | "fallback", model: string, message: string, isFirst = false) => {
       const reply = await p.call(model, message);
       const judged =
-        reply.abort || reply.truncated || reply.output == null ? undefined : judge(reply.output, question, required);
+        reply.abort || reply.truncated || reply.output == null
+          ? undefined
+          : judge(reply.output, question, required, isFirst);
       const result = reply.abort
         ? "abort"
         : reply.truncated
@@ -125,7 +132,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
           ? { kind: "fehler", reason: `Ausgabe abgeschnitten (${model})` }
           : undefined;
 
-    let last = await attempt("extract", p.model, user);
+    let last = await attempt("extract", p.model, user, true);
     let stop = stopOf(last);
     if (stop) return stop;
     let best = last.valid ? last : undefined;

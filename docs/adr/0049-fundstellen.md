@@ -1,6 +1,6 @@
 # ADR 0049 – Fundstellen statt Sondercode je Website
 
-Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachtrag am selben Tag: Punkt 9, verschiedene Anzahl.
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort.
 
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
@@ -58,3 +58,13 @@ Ergänzt Punkt 9. Nennen zwei Fassungen ihre Anzahl und ist sie verschieden, sin
 
 - **An derselben Stelle bleibt es ein Angebot:** Aus „5 Termine (10 UE)“ liest das Modell mal 5, mal 10.
 - **Ebenso, wenn eine der beiden Seiten gerade ausfällt:** Ihr alter Stand belegt keinen zweiten Kurs. Zeigt der Bestand beide, bleiben ohnehin beide.
+
+## Nachtrag (2026-12-27): Ein falscher Ort bleibt nicht stehen
+
+Ergänzt die Punkte 5 und 6. Beim Bestätigen eines bekannten Angebots vergleicht das Modell den Ort nicht mit. Ein falscher bliebe deshalb für immer stehen, auch wenn der Katalog berichtigt ist.
+
+- **Der Einwand zählt auch den Namen eines Orts,** nicht nur Straße und Postleitzahl (`otherPlaces` in `scripts/pipeline/lib/place-evidence.ts`), und verlangt zu einem bekannten Angebot eine klare Antwort.
+- **Schweigt das Modell auch dann, setzt Code den Ort** (`statedPlace`), aber nur vom Hauptort weg, und nur, wenn von ihm nichts dasteht und von den übrigen genau einer, mit Straße oder Namen. Am Hauptort landet alles, was das Modell nicht zuordnen kann.
+- **Wechselt in einer Folgelesung ein Angebot den Ort, prüft sie das ID-Gate.** Sonst kostete eine Berichtigung die ID, wenn sich zugleich die Termine ändern.
+
+Gemessen an drei Beständen (212, 242 und 446 Angebote von Anbietern mit mehreren Orten): Der Code griffe bei sechs Angeboten ein, und alle sechs standen falsch.

@@ -6,7 +6,7 @@
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 
-export type Venue = Pick<Anbieter["venues"][number], "id" | "address">;
+export type Venue = Pick<Anbieter["venues"][number], "id" | "name" | "address">;
 
 /** Fünf Ziffern für sich; in einer Kennung („add6bbc39173“) stehen sie zwischen Buchstaben oder hinter ihrem Namen */
 const CODE = /(?<![\p{L}\d-]|"sourceId":")\d{5}(?![\p{L}\d-])/gu;
@@ -24,26 +24,72 @@ function streetOf({ address }: Venue): string | undefined {
   return numbered[0] ?? parts.find((part) => /(?:str|weg|platz|gasse|allee|ring)$/.test(part));
 }
 
+/** Wort für Wort: „Studio N°1“, „Sankt-Anna“ */
+const worded = (text: string) => ` ${text.toLowerCase()} `.replace(/[^\p{L}\d]+/gu, " ");
+/** Kürzere Namen („Saal“, „Bad“) sagen zu wenig */
+const MIN_NAME = 5;
+/**
+ * „Wöhrder See, Nürnberg“ heißt auch „Wöhrder See“. Hinter einem Komma steht oft nur ein Raum („Kleiner Saal“), und der
+ * Name des Anbieters steht auf jeder Seite: Beides ist kein Ort.
+ */
+function namesOf({ name, address }: Venue, provider: string): string[] {
+  const [first = ""] = name.replace(/\([^)]*\)/g, "").split(",");
+  const [lead = "", ...rest] = address.split(",");
+  return [first, ...(rest.length > 0 && !/\d/.test(lead) ? [lead] : [])]
+    .map(worded)
+    .filter((part) => part.trim().length >= MIN_NAME && !worded(provider).includes(part));
+}
+
+/** „kita.julienstrasse@example.org“ nennt keine Straße */
+const ONLINE = /\S*@\S+|(?:https?:\/\/|www\.)\S+/gi;
+/** Was der Text von jedem Ort nennt, in der Reihenfolge des Katalogs */
+function mentionsOf(source: string, venues: readonly Venue[], provider: string) {
+  const offline = source.replace(ONLINE, " ");
+  const text = plain(offline);
+  const words = worded(offline);
+  const codes = codesIn(offline);
+  return venues.map((venue) => ({
+    id: venue.id,
+    street: text.includes(streetOf(venue) ?? "\n\n"),
+    name: namesOf(venue, provider).some((name) => words.includes(name)),
+    code: [...codesIn(venue.address)].some((code) => codes.has(code)),
+  }));
+}
+
 /** Nennt der Text so viele Orte, zählt er sie nur auf */
 const LISTED = 3;
 
-/** Orte des Anbieters, die der Text nennt, wenn er den angegebenen nicht nennt */
-export function otherPlaces(source: string, venueId: string, venues: readonly Venue[]): string[] {
-  const text = plain(source);
-  const codes = codesIn(source);
-  const named = venues.map((venue) => {
-    const street = streetOf(venue);
-    return {
-      id: venue.id,
-      street: street !== undefined && text.includes(street),
-      code: [...codesIn(venue.address)].some((code) => codes.has(code)),
-    };
-  });
+/**
+ * Orte des Anbieters, die der Text nennt, wenn er den angegebenen nicht nennt: ein Einwand, über den das Modell noch
+ * einmal nachdenkt. (Gemessen an 760 Angeboten von Anbietern mit mehreren Orten: Der Name traf vier, und alle vier
+ * standen am falschen Ort.)
+ */
+export function otherPlaces(source: string, venueId: string, venues: readonly Venue[], provider: string): string[] {
+  const named = mentionsOf(source, venues, provider);
   const own = named.find((v) => v.id === venueId);
   if (!own || own.street) return [];
-  // Eine Postleitzahl haben oft mehrere Orte
-  const others = named.filter((v) => v !== own && (v.street || (v.code && !own.code)));
-  return others.length < LISTED ? others.map((v) => v.id) : [];
+  const others = named.filter((v) => v !== own);
+  // Die Straße sagt am meisten, eine Postleitzahl haben oft mehrere Orte. Name und Postleitzahl zählen nur, wenn vom
+  // eigenen keins von beiden dasteht
+  const [found = []] = [
+    others.filter((v) => v.street),
+    own.name || own.code ? [] : others.filter((v) => v.name),
+    own.code ? [] : others.filter((v) => v.code),
+  ].filter((list) => list.length > 0);
+  return found.length < LISTED ? found.map((v) => v.id) : [];
+}
+
+/**
+ * Der Ort, den der Code selbst setzt, wenn das Modell zu einem Einwand schweigt; strenger als `otherPlaces`. Es geht nur
+ * vom Hauptort weg: Dort landet alles, was das Modell nicht zuordnen kann, umgekehrt weiß es mehr als der Text
+ * („Anmeldung im Haupthaus“). Und nur, wenn vom Hauptort nichts dasteht, von den übrigen aber genau einer, mit Straße
+ * oder Namen.
+ */
+export function statedPlace(source: string, venueId: string, venues: readonly Venue[], provider: string) {
+  const [main, ...others] = mentionsOf(source, venues, provider);
+  if (main?.id !== venueId || main.street || main.name || main.code) return undefined;
+  const [only, ...more] = others.filter((v) => v.street || v.name);
+  return more.length === 0 ? only?.id : undefined;
 }
 
 const knownCodes = (venues: readonly Venue[]) => [...codesIn(venues.map((v) => v.address).join("\n"))];
@@ -73,11 +119,9 @@ const STREET_CHARS = 60;
  * Anbieters. Am Hauptort stünde das Angebot unter einer falschen Adresse. (Gemessen an 1.191 Fundstellen: 21 Treffer,
  * alle an zwei Orten, die dem Katalog wirklich fehlten.)
  */
-export function unknownPlace(source: string, venues: readonly Venue[]): string | undefined {
-  const text = plain(source);
+export function unknownPlace(source: string, venues: readonly Venue[], provider: string): string | undefined {
+  if (mentionsOf(source, venues, provider).some((v) => v.street || v.name || v.code)) return undefined;
   const known = knownCodes(venues);
-  const named = known.some((code) => codesIn(source).has(code));
-  if (named || venues.some((venue) => text.includes(streetOf(venue) ?? "\n\n"))) return undefined;
   return [...source.matchAll(NUMBERED)].flatMap(({ 0: matched, 1: code = "", index }) => {
     const isAddress =
       isCity(source.slice(index + matched.length)) ||

@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { otherPlaces, placeNotes, unknownPlace } from "./place-evidence.ts";
+import { otherPlaces, placeNotes, statedPlace, unknownPlace } from "./place-evidence.ts";
 
 const VENUES = [
-  { id: "haus", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" },
-  { id: "wald", address: "Schiestlstraße, 90427 Nürnberg (Kraftshof)" },
-  { id: "studio", address: "Kraftshofer Hauptstraße 181 (Hinterhaus), 90427 Nürnberg" },
-  { id: "bad", address: "Wöhrder See, Nürnberg" },
+  { id: "haus", name: "Gemeindehaus Sankt Anna", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" },
+  { id: "wald", name: "Waldacker", address: "Schiestlstraße, 90427 Nürnberg (Kraftshof)" },
+  { id: "studio", name: "Studio Sonne", address: "Kraftshofer Hauptstraße 181 (Hinterhaus), 90427 Nürnberg" },
+  { id: "bad", name: "Badeplatz am See (Schwimmen, Turnen)", address: "Wöhrder See, Nürnberg" },
 ];
-const other = (text: string, venueId: string, venues = VENUES) => otherPlaces(text, venueId, venues);
+const PROVIDER = "Studio Sonne – Kurse für Familien";
+const other = (text: string, venueId: string, venues = VENUES) => otherPlaces(text, venueId, venues, PROVIDER);
 
 describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", () => {
   it("an der Straße, gleich wie sie geschrieben ist", () => {
@@ -28,16 +29,79 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
     expect(other("Winterstr. 22, 90427 Nürnberg", "haus")).toEqual([]);
   });
 
-  it("ohne Ort im Text, ohne Straße im Katalog oder in einer Aufzählung aller Orte weiß es niemand", () => {
+  it("am Namen, wo Straße und Postleitzahl fehlen", () => {
+    expect(other("Treffpunkt „Wöhrder See“, 10 Uhr", "haus")).toEqual(["bad"]);
+    expect(other("Badeplatz am See", "wald")).toEqual(["bad"]);
+    expect(other("im Gemeindehaus Sankt-Anna", "wald")).toEqual(["haus"]);
+  });
+
+  it("der Name des Anbieters steht überall und ist kein Ort", () => {
+    expect(other("Studio Sonne, Treffpunkt Wöhrder See", "studio")).toEqual(["bad"]);
+    expect(other("Buchung bei Studio Sonne", "wald")).toEqual([]);
+  });
+
+  it("die Straße sagt mehr als eine Postleitzahl, die sich mehrere Orte teilen", () => {
+    expect(other("Kraftshofer Hauptstraße 181, 90427 Nürnberg", "haus")).toEqual(["studio"]);
+    expect(other("Winterstraße 22, Raum 3 im Waldacker", "studio")).toEqual(["haus"]);
+  });
+
+  it("nennt der Text auch den eigenen Namen oder die eigene Postleitzahl, entscheidet der fremde Name nichts", () => {
+    expect(other("Waldacker, danach Wöhrder See", "wald")).toEqual([]);
+    expect(other("90427 Nürnberg, nahe Wöhrder See", "wald")).toEqual([]);
+  });
+
+  it("ein Teil eines Worts, ein Zusatz in Klammern oder ein Raum ist kein Name", () => {
+    const venues = VENUES.map((v) => (v.id === "wald" ? { ...v, name: "Waldacker, Kleiner Saal" } : v));
+    expect(other("Turnen auf dem Waldackerweg", "haus")).toEqual([]);
+    expect(other("Schwimmen", "haus")).toEqual([]);
+    expect(other("im kleinen Saal, Kleiner Saal", "haus", venues)).toEqual([]);
+    expect(other("Waldacker, 10 Uhr", "haus", venues)).toEqual(["wald"]);
+  });
+
+  it("eine Mail- oder Webadresse ist keine Anschrift", () => {
+    for (const text of ["kita-schiestlstrasse@example.org", "https://example.org/waldacker/kurse", "www.waldacker.de"])
+      expect(other(text, "haus"), text).toEqual([]);
+  });
+
+  it("ohne Ort im Text oder in einer Aufzählung aller Orte weiß es niemand", () => {
     expect(other("mittwochs 10 Uhr", "haus")).toEqual([]);
-    expect(other("am Wöhrder See", "haus")).toEqual([]);
-    const many = ["a", "b", "c", "d"].map((id, i) => ({ id, address: `Weg ${i + 1}, 9040${i + 1} Nürnberg` }));
+    const many = ["a", "b", "c", "d"].map((id, i) => ({
+      id,
+      name: `Haus ${id}`,
+      address: `Weg ${i + 1}, 9040${i + 1} Nürnberg`,
+    }));
     expect(other("90402, 90403, 90404", "a", many)).toEqual([]);
   });
 });
 
+describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
+  const stated = (text: string, venueId = "haus") => statedPlace(text, venueId, VENUES, PROVIDER);
+
+  it("der eine, den der Text mit Straße oder Namen nennt, wenn vom Hauptort nichts dasteht", () => {
+    expect(stated("Schiestlstr. 4, 90427 Nürnberg")).toBe("wald");
+    expect(stated("Treffpunkt Wöhrder See")).toBe("bad");
+    expect(stated("Waldacker, 90402 Nürnberg")).toBe("wald");
+  });
+
+  it("nennt er Straße, Namen oder Postleitzahl des Hauptorts, bleibt es dort", () => {
+    for (const own of ["Winterstr. 22", "Gemeindehaus Sankt Anna", "90431 Nürnberg"])
+      expect(stated(`Waldacker, Anmeldung: ${own}`), own).toBeUndefined();
+  });
+
+  it("nicht zwischen mehreren, und eine Postleitzahl allein genügt nicht", () => {
+    expect(stated("Waldacker oder Wöhrder See")).toBeUndefined();
+    expect(stated("90427 Nürnberg")).toBeUndefined();
+    expect(stated("mittwochs 10 Uhr")).toBeUndefined();
+  });
+
+  it("nur vom Hauptort weg: „Anmeldung im Gemeindehaus“ holt kein Angebot dorthin", () => {
+    expect(stated("Anmeldung: Winterstraße 22", "wald")).toBeUndefined();
+    expect(stated("Treffpunkt Wöhrder See", "wald")).toBeUndefined();
+  });
+});
+
 describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog nicht kennt", () => {
-  const unknown = (text: string, venues = VENUES) => unknownPlace(text, venues);
+  const unknown = (text: string, venues = VENUES) => unknownPlace(text, venues, PROVIDER);
 
   it("die Anschrift steht dabei, und kein Ort des Anbieters", () => {
     expect(unknown("Herzla-Laden, Geleitsgasse 4, 90762 Fürth\nDienstag 10:30h")).toBe("90762");
@@ -70,6 +134,7 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
   it("nennt der Text auch einen bekannten Ort, bleibt das Angebot", () => {
     expect(unknown("Winterstr. 22, 90425 Nürnberg")).toBeUndefined();
     expect(unknown("90427 Nürnberg, Anmeldung: Büro, 90762 Fürth")).toBeUndefined();
+    expect(unknown("Wöhrder See, 90480 Nürnberg")).toBeUndefined();
   });
 
   it("eine Zahl ohne Straße davor oder ohne Stadt dahinter kann alles sein, etwa eine Kursnummer", () => {
@@ -92,7 +157,9 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
 
   it("weit weg ist keine Anschrift aus der Gegend", () => {
     expect(unknown("Hallstraße 7, 16310 Musterstadt")).toBeUndefined();
-    expect(unknown("Geleitsgasse 4, 90762 Fürth", [{ id: "bad", address: "Wöhrder See, Nürnberg" }])).toBeUndefined();
+    expect(
+      unknown("Geleitsgasse 4, 90762 Fürth", [{ id: "bad", name: "Studio", address: "Wöhrder See, Nürnberg" }]),
+    ).toBeUndefined();
   });
 });
 
@@ -118,6 +185,6 @@ describe("placeNotes: Orte, die im Katalog fehlen", () => {
     const uuid = '"id": "21cd633f-997c-47e6-8bc3-add6bbc90173"';
     for (const text of ["Kursnr. 16310", uuid, "a-90173", "0911 9041234", candidate])
       expect(notes({ A: text }), text).toEqual([]);
-    expect(notes({ A: "90762 Fürth" }, [{ id: "bad", address: "Wöhrder See, Nürnberg" }])).toEqual([]);
+    expect(notes({ A: "90762 Fürth" }, [{ id: "bad", name: "Studio", address: "Wöhrder See, Nürnberg" }])).toEqual([]);
   });
 });

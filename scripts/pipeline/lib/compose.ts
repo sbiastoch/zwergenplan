@@ -6,7 +6,7 @@
 import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { detailOf } from "./details.ts";
 import { datesUntil } from "./passages.ts";
-import { unknownPlace, type Venue } from "./place-evidence.ts";
+import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
 import { type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
 import { hasFuture, ownersOf, type Reading } from "./reading.ts";
 import {
@@ -59,10 +59,14 @@ type Timed = Pick<RawEvent, "format" | "schedule" | "url">;
 
 export interface ComposeContext extends Omit<ReadPage, "previous" | "text"> {
   providerId: string;
+  /** Name des Anbieters */
+  provider: string;
   /** Text der Detailseiten: Auch er belegt den Beginn eines Kurses */
   details: string;
   /** Orte des Anbieters */
   venues: readonly Venue[];
+  /** erste Antwort: Auf die Einwände dagegen kann das Modell noch antworten */
+  isFirst?: boolean;
 }
 
 /**
@@ -196,8 +200,19 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       if (answer) notes.push(`${label}: ${note}, entfällt`);
       return [];
     };
+    // „Gleich“ vergleicht den Ort nicht mit. Schweigt die Antwort auch auf den Einwand hin, gilt der eine, der dasteht;
+    // sonst bliebe ein falscher für immer stehen (gemessen: vier Angebote)
+    const isSilent = answer === "bekannt" && !changes.venueId && !ctx.isFirst;
+    const elsewhere = isSilent
+      ? statedPlace(ownTexts(lines, changes.url ?? fields.url).join("\n"), fields.venueId, ctx.venues, ctx.provider)
+      : undefined;
+    // Zwei Gruppen mit demselben Titel am selben Ort kann der Build nicht unterscheiden
+    const isTaken = reading.events.some((e) => e.title === fields.title && e.venueId === elsewhere);
+    const venueId = elsewhere && !isTaken ? elsewhere : fields.venueId;
+    if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
     const merged = {
       ...fields,
+      venueId,
       ...changes,
       // Neue Termine heben ein altes `openEnd` auf
       ...(schedule ? { schedule, openEnd: undefined } : {}),
@@ -228,7 +243,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const event = { ...evidenced, schedule: rule };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
-    const code = answer && unknownPlace(passageOf(lines), ctx.venues);
+    const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
     const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, rule, own.join("\n")) : {};
     return [{ event, lines, label, answer, ...pause }];

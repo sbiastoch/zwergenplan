@@ -10,10 +10,11 @@ import { firstReading, followUp, newOffer, rawEvent, TEST_PAGE } from "./test-ev
 const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
 const ctx: ComposeContext = {
   providerId: "familientreff-beispiel",
+  provider: "Familientreff",
   horizon: { from: "2026-10-05", to: "2027-10-05" },
   freeDays: {},
   details: "",
-  venues: [{ id: "treff", address: "Familientreff, Winterstraße 22, 90431 Nürnberg" }],
+  venues: [{ id: "treff", name: "Familientreff", address: "Familientreff, Winterstraße 22, 90431 Nürnberg" }],
 };
 
 const linesIn = (text: string) => numbersIn(parseRanges(text) ?? []);
@@ -467,6 +468,53 @@ describe("compose: bekannte Angebote", () => {
     expect(placed(r)).toEqual([["Krabbeltreff", "6,7"]]);
     expect([...r.reasons]).toEqual([3, 4, 5].map((n) => [n, "fremd"]));
     expect(r.notes).toEqual(["events.0 („PEKiP“): Postleitzahl 90762 gehört zu keinem Ort im Katalog, entfällt"]);
+  });
+
+  describe("wer ein bekanntes Angebot bestätigt, hat seinen Ort nicht verglichen", () => {
+    const venues = [
+      { id: "familientreff-beispiel-haus", name: "Familientreff", address: "Winterstraße 22, 90431 Nürnberg" },
+      { id: "halle", name: "Turnhalle Nord", address: "Sommerweg 3, 90431 Nürnberg" },
+      { id: "park", name: "Parkwiese", address: "Seeufer, Nürnberg" },
+    ];
+    const read = (line: string, reply: KnownReply | undefined, known = [pekip], over: Partial<ComposeContext> = {}) => {
+      const page = { ...firstReading([...BEFORE.slice(0, 4), line]), events: known, asked: new Set([0]) };
+      const events = reply ? [] : [newOffer("PEKiP", "3-5")];
+      const said = answer({ events, ...(reply ? { known: { 0: reply } } : {}) });
+      const r = compose([said], page, { ...ctx, venues, ...over });
+      return [r.offers[0]?.event.venueId, ...r.notes];
+    };
+
+    it("nennen seine Zeilen genau einen anderen, gilt der", () => {
+      const note = "K1 („PEKiP“): Ort nach seinen Zeilen halle statt familientreff-beispiel-haus";
+      expect(read("Turnhalle Nord", same("3-5"))).toEqual(["halle", note]);
+      expect(read("Sommerweg 3", changed("3-5", { price: "9 €" }))).toEqual(["halle", note]);
+    });
+
+    it("steht auch der eigene da, kein Ort oder zwei andere, bleibt er", () => {
+      for (const line of ["Winterstr. 22, bei Regen Turnhalle Nord", "im großen Saal", "Turnhalle Nord oder Parkwiese"])
+        expect(read(line, same("3-5")), line).toEqual(["familientreff-beispiel-haus"]);
+    });
+
+    it("auch die eigene Detailseite zählt", () => {
+      const at = (text: string) =>
+        read("Bis bald!", same("3-5"), [pekip], { details: `## Seite 2: ${TEST_PAGE} (html)\n${text}` });
+      expect(at("Turnhalle Nord")[0]).toBe("halle");
+      expect(at("Turnhalle Nord, Winterstraße 22")[0]).toBe("familientreff-beispiel-haus");
+    });
+
+    it("solange das Modell noch antworten kann, setzt der Code nichts", () => {
+      expect(read("Turnhalle Nord", same("3-5"), [pekip], { isFirst: true })).toEqual(["familientreff-beispiel-haus"]);
+    });
+
+    it("steht dort schon eine Gruppe mit demselben Titel, bleibt er: Der Build könnte beide nicht unterscheiden", () => {
+      const twin = rawEvent("PEKiP", { venueId: "halle" });
+      expect(read("Turnhalle Nord", same("3-5"), [pekip, twin])[0]).toBe("familientreff-beispiel-haus");
+    });
+
+    it("nennt die Antwort selbst einen, gilt der, auch bei einem neuen Angebot", () => {
+      expect(read("Turnhalle Nord", changed("3-5", { venueId: "park" }))).toEqual(["park"]);
+      expect(read("Turnhalle Nord", undefined)).toEqual(["familientreff-beispiel-haus"]);
+    });
   });
 
   it("findet es nur alle zwei Wochen statt, muss ein Tag dastehen: Sonst läge jeder Termin womöglich daneben", () => {

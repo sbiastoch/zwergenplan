@@ -194,6 +194,48 @@ describe("runReading: Der Ort eines Angebots", () => {
       warnings: ["Postleitzahl 90762 gehört zu keinem Ort im Katalog: „PEKiP“"],
     });
   });
+
+  describe("steht ein bekanntes vielleicht am falschen, fragt der Code erst nach", () => {
+    const [haus] = provider.role === "anbieter" ? provider.venues : [];
+    if (!haus) throw new Error("Fixture familientreff-beispiel ohne Ort");
+    const halle = {
+      ...haus,
+      id: "familientreff-beispiel-halle",
+      name: "Turnhalle Nord",
+      address: "Sommerweg 3, 90431 Nürnberg",
+    };
+    const twoPlaces = { ...provider, venues: [haus, halle] };
+    const page = [...PAGE.slice(0, 4), halle.name, "Bis bald!"];
+    const over = {
+      provider: twoPlaces,
+      excerpt: twoPlaces,
+      reading: { ...firstReading(page), events: [rawEvent("PEKiP")], asked: new Set([0]) },
+    };
+    const old = haus.id;
+    const silent = says([], [{ key: "K1", state: "gleich", lines: "3-5" }]);
+    const names = (venueId: string) =>
+      says([], [{ key: "K1", state: "geaendert", lines: "3-5", changes: { venueId } }]);
+    const objection = `K1 („PEKiP“): seine Zeilen nennen den Ort ${halle.id}, nicht ${old}; der richtige gehört als venueId unter changes`;
+
+    it("schweigt die zweite Antwort auch, gilt der Ort, der dasteht", async () => {
+      const f = fake(silent, silent);
+      const { outcome } = await read(f, over);
+      expect(f.seen[1]?.user).toContain(`- ${objection}`);
+      expect(outcome).toMatchObject({
+        events: [{ venueId: halle.id }],
+        warnings: [`K1 („PEKiP“): Ort nach seinen Zeilen ${halle.id} statt ${old}`],
+      });
+      expect(outcome).not.toHaveProperty("doubts");
+    });
+
+    it("nennt sie einen, gilt der: der neue oder ausdrücklich der alte, dann bleibt der Einwand im Bericht", async () => {
+      const moved = await read(fake(silent, names(halle.id)), over);
+      expect(moved.outcome).toMatchObject({ events: [{ venueId: halle.id }] });
+      expect(moved.outcome).not.toHaveProperty("warnings");
+      const stays = await read(fake(silent, names(old)), over);
+      expect(stays.outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
+    });
+  });
 });
 
 describe("runReading: Folgelesung", () => {

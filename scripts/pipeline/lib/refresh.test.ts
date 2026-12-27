@@ -843,6 +843,15 @@ describe("ID-Gate: wann geprüft wird (ADR 0041; Plan 0071, E10)", () => {
     expect(isGated(raw(), nextOf(run(ctx({ fetched: page(["Treff 1", "Treff 2", "Treff 3"]) }))))).toBe(false);
   });
 
+  it("auch eine Folgelesung, wenn ein Angebot den Ort wechselt: Vielleicht war der alte nur falsch", () => {
+    const moved = events(names(4)).map((e, i) => (i === 0 ? { ...e, venueId: "andere-halle" } : e));
+    expect(isGated(raw(), next({ fetched: changed }, moved))).toBe(true);
+    // Dasselbe Stück kommt an einem zweiten Ort dazu oder fällt an einem von zweien weg: Umgezogen ist nichts
+    const both = [...events(names(4)), ...moved.slice(0, 1)];
+    expect(isGated(raw(), next({ fetched: changed }, both))).toBe(false);
+    expect(isGated(raw(four, both), next({ prev: raw(four, both), fetched: changed }, moved))).toBe(false);
+  });
+
   it("mit einer neuen Fassung auch eine Folgelesung; ihr Wortlaut bleibt trotzdem (ADR 0046)", () => {
     const later = next({ fetched: changed, keyParts: NEW_PROMPT });
     expect(isGated(raw(), later)).toBe(true);

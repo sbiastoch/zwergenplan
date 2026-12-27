@@ -599,15 +599,24 @@ export function isReread(prev: UnitState | undefined, next: UnitState): boolean 
   return !sameKey(prev, next) && next.partsHash !== prev.partsHash;
 }
 
+/** Steht ein Angebot jetzt anderswo? Oft ist nicht der Kurs umgezogen, sondern sein Ort war falsch */
+function hasMoved(prev: UnitState, next: UnitState): boolean {
+  const missingIn = (from: UnitState, state: UnitState) =>
+    from.events.filter((e) => !state.events.some((o) => o.title === e.title && o.venueId === e.venueId));
+  const added = missingIn(next, prev);
+  return missingIn(prev, next).some((e) => added.some((o) => o.title === e.title));
+}
+
 /**
  * ID-Gate (Plan 0049, Nachtrag 2, B1; Plan 0071, E10): Kann es an uns liegen, wenn Angebote fehlen? Ja nach einer ganzen
- * Lesung, mit einer neuen Fassung und bei einem gehaltenen Ergebnis, das wieder vorliegt. Sonst hat sich nur die Seite
- * geändert. Ohne Vorstand (neue Einheit) gibt es nichts zu verlieren.
+ * Lesung, mit einer neuen Fassung, bei einem gehaltenen Ergebnis, das wieder vorliegt, und wenn ein Angebot den Ort
+ * wechselt. Sonst hat sich nur die Seite geändert. Ohne Vorstand (neue Einheit) gibt es nichts zu verlieren.
  */
 export function isGated(prev: UnitState | undefined, next: UnitState): boolean {
   if (prev?.inputHash === undefined || next.inputHash === undefined) return false;
   if (isReread(prev, next)) return true;
-  return next.read !== undefined && (next.partsHash !== prev.partsHash || next.inputHash === prev.held?.inputHash);
+  if (!next.read) return false;
+  return next.partsHash !== prev.partsHash || next.inputHash === prev.held?.inputHash || hasMoved(prev, next);
 }
 
 /**

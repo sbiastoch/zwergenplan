@@ -123,13 +123,15 @@ export interface Answered {
   page: readonly { text: string }[];
   /** Text der Detailseiten: Auch sie belegen Tage und Uhrzeiten */
   details: string;
-  /** Orte des Anbieters */
+  /** Name und Orte des Anbieters */
+  provider: string;
   venues: readonly Venue[];
   /** YYYY-MM-DD in Berlin */
   today: string;
 }
 
-export function complaintsOf({ offers, gone, reasons, rows, page, details, venues, today }: Answered): string[] {
+export function complaintsOf(answered: Answered): string[] {
+  const { offers, gone, reasons, rows, page, details, provider, venues, today } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
   const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
@@ -148,9 +150,11 @@ export function complaintsOf({ offers, gone, reasons, rows, page, details, venue
       out.push(
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );
-    const places = otherPlaces(text, event.venueId, venues);
+    const places = otherPlaces(text, event.venueId, venues, provider);
     if (places.length > 0)
-      out.push(`${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}`);
+      out.push(
+        `${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}${answer === "bekannt" ? "; der richtige gehört als venueId unter changes" : ""}`,
+      );
     const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page);
     if (remark)
       out.push(

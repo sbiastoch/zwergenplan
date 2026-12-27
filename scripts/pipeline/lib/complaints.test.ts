@@ -36,6 +36,7 @@ function complaints(
     rows: viewOf(reading),
     page: reading.lines,
     details: "",
+    provider: "",
     venues: [],
     today: "2026-10-05",
     ...over,
@@ -237,15 +238,29 @@ describe("complaintsOf: Stehen die Termine schon fest?", () => {
 
 describe("complaintsOf: Stimmt der Ort?", () => {
   const venues = [
-    { id: "haus", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" },
-    { id: "wald", address: "Schiestlstraße, 90427 Nürnberg (Kraftshof)" },
+    { id: "haus", name: "Waldverein", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" },
+    { id: "wald", name: "Waldacker", address: "Schiestlstraße, 90427 Nürnberg (Kraftshof)" },
   ];
-  it("die Fundstelle nennt einen anderen Ort des Anbieters", () => {
-    const page = ["Waldspielgruppe für Kinder", "mittwochs 10 Uhr", "Treffpunkt: Spielplatz Schiestlstr. Kraftshof"];
-    const at = (venueId: string) =>
-      complaints(page, [offer("Waldspielgruppe", [3, 4, 5], { venueId })], {}, { venues });
-    expect(at("haus")).toEqual(["events.0 („Waldspielgruppe“): seine Zeilen nennen den Ort wald, nicht haus"]);
-    expect(at("wald")).toEqual([]);
+  const at = (venueId: string, line: string, answer: Placed["answer"]) =>
+    complaints(
+      ["Waldspielgruppe für Kinder", "mittwochs 10 Uhr, Waldverein", line],
+      [offer("Waldspielgruppe", [3, 4, 5], { venueId }, answer)],
+      {},
+      { venues, provider: "Waldverein" },
+    );
+  const objection = "events.0 („Waldspielgruppe“): seine Zeilen nennen den Ort wald, nicht haus";
+
+  it("die Fundstelle nennt einen anderen Ort des Anbieters, mit Straße oder Namen", () => {
+    for (const line of ["Treffpunkt: Spielplatz Schiestlstr. Kraftshof", "Treffpunkt: Waldacker"]) {
+      expect(at("haus", line, "neu"), line).toEqual([objection]);
+      expect(at("wald", line, "neu"), line).toEqual([]);
+    }
+  });
+
+  it("„gleich“ sagt nichts über den Ort: Zu einem bekannten Angebot verlangt der Einwand eine klare Antwort", () => {
+    expect(at("haus", "Treffpunkt: Waldacker", "bekannt")).toEqual([
+      `${objection}; der richtige gehört als venueId unter changes`,
+    ]);
   });
 });
 

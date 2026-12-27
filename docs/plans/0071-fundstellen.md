@@ -559,3 +559,69 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 | Minor: E1 beschrieb die Regel für laufende Kurse verkehrt herum | Berichtigt |
 | Minor: „Nur Zahlen geändert“ in JSON hätte auch ein Datum verschluckt | Angenommen, E4: höchstens sechs Ziffern |
 | Minor: `pipeline extract --from`, die Warteseite und die Einträge in `docs/ideas.md` fehlten in den Schritten | Ergänzt |
+
+## Nachtrag (2026-12-27): Ein falscher Ort bleibt nicht stehen
+
+**Anlass.** Alle 377 Angebote des zweiten Trockenlaufs wurden gegen ihre Seiten geprüft (Plan 0075). Zehn standen am falschen Ort. Bei sechs war der Katalog falsch, bei vier das Angebot: Die Seite nennt einen anderen Ort desselben Anbieters. In der Generalprobe kamen zwei Turnkurse der vhs Fürth dazu. Alle sechs standen am Hauptort, dem ersten im Katalog.
+
+**Befund.** Ein berichtigter Katalog genügt nicht. Der Lauf liest die Seite zwar ganz neu, aber das Modell bestätigt ein bekanntes Angebot mit `gleich`, und das heißt laut Anleitung: gleicher Tag, gleiche Zeit, gleicher Preis, gleiches Alter, gleiche Plätze. Vom Ort steht dort nichts. Im Versuch blieben mit berichtigtem Katalog drei der vier falsch, mit einem Einwand dazu (E7, Punkt 9) wieder drei.
+
+**1. Der Einwand sieht mehr** (E7, Punkt 9; `otherPlaces` in `place-evidence.ts`). Neben Straße und Postleitzahl zählt der Name des Orts.
+
+- Reihenfolge: erst die Straße, dann der Name, dann die Postleitzahl. Es gilt die erste Stufe, die etwas findet. Bisher nannte der Einwand zwei Turnhallen, weil sie dieselbe Postleitzahl haben, obwohl nur von einer die Straße dastand.
+- Nennen die Zeilen die Straße des eigenen Orts, gibt es keinen Einwand. Nennen sie seinen Namen oder seine Postleitzahl, zählt ein fremder Name nicht, und bei der eigenen Postleitzahl auch keine fremde.
+- Als Name gelten der Teil vor dem ersten Komma ohne Klammern, denn dahinter steht oft nur ein Raum („Kleiner Saal“), und der Anfang der Anschrift, wenn er keine Ziffer hat („Wöhrder See, Nürnberg“). Beides ab fünf Zeichen und als ganze Wörter. Was im Namen des Anbieters steckt, zählt nicht, denn das steht auf jeder Seite. Mail- und Webadressen zählen auch nicht („kita.julienstrasse@…“).
+- Zu einem bekannten Angebot verlangt er eine klare Antwort: „der richtige gehört als venueId unter changes“.
+
+**2. Schweigt das Modell auch dann, setzt der Code den Ort** und schreibt es in den Bericht (E8; `statedPlace`, `place` in `compose.ts`). Dabei ist er strenger als der Einwand:
+
+- Nur vom Hauptort weg. Dort landet alles, was das Modell nicht zuordnen kann. In die andere Richtung weiß es mehr als der Text („Anmeldung im Haupthaus“).
+- Vom Hauptort steht weder Straße noch Name noch Postleitzahl da, auch nicht auf der Detailseite des Angebots.
+- Straßen und Namen nennen zusammen genau einen anderen Ort. Eine Postleitzahl allein genügt nicht.
+- Dort steht noch kein Angebot mit demselben Titel. Der Build könnte beide nicht unterscheiden.
+
+Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim alten bleibt; dann steht der Einwand im Bericht. Bei einem neuen Angebot hat das Modell den Ort gewählt, dort bleibt es beim Einwand.
+
+**3. Die ID bleibt** (E10; `isGated` in `refresh.ts`). Bei gleichen Terminen erkennt `stable-ids.ts` den Ortswechsel (Stufe 2b). Ändern sich in derselben Folgelesung auch die Termine, wäre die ID verloren, und das Gate prüfte es nicht. Deshalb prüft es jetzt auch jede Folgelesung, in der ein Angebot den Ort wechselt, gleich ob Code oder Modell ihn setzt.
+
+**4. Auch ein unbekannter Ort hat einen Namen** (`unknownPlace`). „Wöhrder See, 90480 Nürnberg“ fiel sonst als fremd weg, weil der Katalog dort keine Postleitzahl nennt.
+
+**Gemessen** an allen Angeboten von Anbietern mit mehreren Orten:
+
+| Bestand | Angebote | Einwand | setzt der Code | davon wirklich falsch |
+|---|---|---|---|---|
+| Nürnberg und Fürth, zweiter Trockenlauf | 212 | 4 | 4 | 4 |
+| Nürnberg und Fürth, Generalprobe | 242 | 4 | 4 | 4 |
+| Düsseldorf | 446 | 0 | 0 | – |
+
+Zusammen sind das sechs Angebote, zwei stehen in beiden Nürnberger Beständen.
+
+Danach liefen fünf Anbieter mit der neuen Regel und berichtigtem Katalog auf dem Stand der Generalprobe (vhs Fürth, Post SV, Musikschule, Studio Herzschlag, Stadtteiltreff Nordost; 28 Aufrufe, 0,11 $). Die vier Angebote stehen am richtigen Ort, alle mit derselben ID, zwei davon über den Richter. Es bleiben 386 Angebote, keins kam dazu, keins ging. Auf den Einwand hin nannte das Modell alle vier Orte selbst; mit dem alten Wortlaut hatte es in einem früheren Versuch einmal geschwiegen. Der Code ist also die Rückfallebene.
+
+**Auslieferung.** Unveränderte Fundstellen sieht sich die Regel nicht an. Sie muss deshalb vor der ersten Nacht mit dem neuen Weg live sein, die ohnehin jede Seite ganz liest. Käme sie später, bräuchten die betroffenen Anbieter einmal `neu_lesen`.
+
+**Katalog** (eigener Commit): Stadtteiltreff Nordost steht in der Leipziger Straße 55, nicht 48. Neu sind Studio N°1 (Post SV) und die Ludwig-Uhland-Grundschule (Musikschule). Der Treffpunkt am Wöhrder See heißt jetzt so, wie ihn die Seite nennt.
+
+**Verworfen**
+
+- **„Ort“ in die Bedeutung von `gleich` aufnehmen** (`prompt/extract.md`). Das wäre gründlicher, aber jede Änderung der Anleitung verlangt zwei Eval-Läufe, und ein Modell folgt ihr nur meistens. Steht in `docs/ideas.md`.
+- **Gleich beim ersten Schweigen setzen** (erste Fassung). Steht „Neu im Studio N°1“ über allen Kursen, zögen alle dorthin, und das Modell hätte nie widersprechen können.
+
+**Tests:** `place-evidence.test.ts` (Namen, Räume, Mailadressen, jede Bedingung aus Punkt 2, unbekannter Ort), `complaints.test.ts` (Wortlaut des Einwands), `compose.test.ts` (setzen, nicht setzen, erste Antwort, Detailseite, gleicher Titel), `run-reading.test.ts` (erst fragen, dann setzen; ausdrücklich beim alten Ort bleiben), `refresh.test.ts` (Gate bei Ortswechsel). `pnpm verify`; E2E entfällt (nur Pipeline).
+
+**Risiko:** Nennen die Zeilen eines Angebots am Hauptort nur nebenbei einen anderen Ort und den Hauptort gar nicht, fragt der Code nach, und schweigt das Modell, steht es danach falsch. In den drei Beständen kam das nicht vor, und der Bericht nennt jeden Fall.
+
+### Review des Nachtrags (2026-12-27) – Verdict: Freigabe mit Änderungen
+
+Kein Blocker, 3 Major, 5 Minor. Alles eingearbeitet.
+
+| Punkt | Folge |
+|---|---|
+| M1 Der Code überschreibt einen Ort, den die Zeilen beim Namen oder mit der Postleitzahl nennen; er liest nur die Liste, der Einwand auch die Detailseite | Punkt 2: eigene, strengere Regel, erst nach dem zweiten Schweigen, samt Detailseite, ohne Mailadressen. Dazu nur vom Hauptort weg: Das nimmt allen genannten Fällen den Weg |
+| M2 Ändern sich Ort und Termine zugleich, geht in einer Folgelesung die ID verloren | Punkt 3. Statt in diesem Fall nicht zu setzen, prüft das Gate jeden Ortswechsel; das hilft auch, wenn das Modell den Ort nennt |
+| M3 Der Text sagt mehr, als gemessen ist: Von vier Orten setzte der Code einen, und die acht Treffer sind sechs Angebote | Zahlen berichtigt |
+| m1 Zwei Gruppen mit gleichem Titel am selben Ort machen die Lesung ungültig | letzte Bedingung in Punkt 2 |
+| m2 Raumnamen zählen als Ort | nur der Teil vor dem ersten Komma |
+| m3 `unknownPlace` kennt keine Namen | Punkt 4 |
+| m4 Unveränderte Fundstellen prüft niemand | Absatz „Auslieferung“ |
+| m5 `docs/architecture.md`, Status des ADR und Platz in `docs/ideas.md` | ergänzt |
