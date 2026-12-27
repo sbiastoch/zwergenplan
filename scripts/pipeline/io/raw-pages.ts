@@ -64,11 +64,12 @@ type RawIndex = z.infer<typeof RawIndex>;
 export function packPages(pages: readonly RawPage[], fetchedAt: string): Uint8Array {
   const files: Record<string, Uint8Array> = {};
   const index: RawIndex = { fetchedAt, pages: [] };
-  pages.forEach(({ body, ...page }, i) => {
-    const slug = page.provider.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const file = `${String(i + 1).padStart(4, "0")}-${slug}.${EXTENSION[page.art] ?? "html"}`;
+  // Feld für Feld: Die Antwort des Abrufs kennt mehr, und der strenge Index ließe sich damit nie wieder öffnen
+  pages.forEach(({ provider, unit, url, art, status, finalUrl, body }, i) => {
+    const slug = provider.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const file = `${String(i + 1).padStart(4, "0")}-${slug}.${EXTENSION[art] ?? "html"}`;
     files[file] = typeof body === "string" ? strToU8(body) : body;
-    index.pages.push({ file, ...page });
+    index.pages.push({ file, provider, unit, url, art, status, finalUrl });
   });
   return zipSync({ "index.json": strToU8(JSON.stringify(index, null, 1)), ...files }, { level: 9 });
 }

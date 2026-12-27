@@ -586,7 +586,7 @@ export function migrate(input: {
 const sameKey = (prev: UnitState, next: UnitState) =>
   next.inputHash === prev.inputHash && JSON.stringify(next.dated) === JSON.stringify(prev.dated);
 
-/** Hat der Lauf die ganze Seite neu gelesen? Dann gilt einmal auch ihr Wortlaut neu (ADR 0046, Punkt 6) */
+/** Hat der Lauf die ganze Seite neu gelesen? Dann gilt einmal auch, was er neu formuliert (ADR 0046, Punkt 6) */
 export function isReread(prev: UnitState | undefined, next: UnitState): boolean {
   if (prev?.inputHash === undefined || next.inputHash === undefined) return false;
   if (next.read) return next.read.whole !== prev.read?.whole;

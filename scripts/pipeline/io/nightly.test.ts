@@ -1071,6 +1071,24 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(idsByTitle(dirsOf)).toEqual(now);
   });
 
+  it("Derselbe Stundenplan auf zwei Seiten: Das Erbe geht auf die Fassung über, die bleibt, und nichts wird gehalten", async () => {
+    const { dirsOf, ids } = await baseline(true);
+    const j = fakeJudge((input) => {
+      const start = input.fresh[0]?.starts[0];
+      if (input.unit === UNIT_A || start === undefined) return sameByNumber(input);
+      return { kind: "ok", verdicts: input.lost.map(({ id }) => ({ id, kind: "gleich", index: 0, start })) };
+    });
+    // Die Babymassage stand bisher nur auf Seite B, jetzt steht sie umbenannt auf beiden
+    const { r } = await gateNight(dirsOf, {
+      judge: j.judge,
+      events: (u) => (u === UNIT_B ? [massageNeu] : [...renamed, massageNeu]),
+    });
+    expect(j.seen.map((x) => x.unit).sort()).toEqual([UNIT_A, UNIT_B].sort());
+    expect(idsByTitle(dirsOf)[massageNeu.title]).toBe(ids["Babymassage"]);
+    expect(r.idGate?.map((e) => e.outcome)).toEqual(["uebernommen", "uebernommen"]);
+    expect(rawUnit(dirsOf, UNIT_B)?.held).toBeUndefined();
+  });
+
   it("der Richter sieht auch die Detailseiten, die das Modell mitlas (Plan 0070, E2)", async () => {
     const { dirsOf } = await baseline();
     const DETAIL = "https://example.org/kurs?id=1";

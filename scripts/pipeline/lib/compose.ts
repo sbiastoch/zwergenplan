@@ -9,7 +9,14 @@ import { datesUntil } from "./passages.ts";
 import { unknownPlace, type Venue } from "./place-evidence.ts";
 import { isOpenCourse, type OtherReason, RawEvent } from "./raw.ts";
 import { hasFuture, ownersOf, type Reading } from "./reading.ts";
-import { type ExpandWindow, expandSchedule, fitCount, holidayPause, withStatedSpan } from "./schedule.ts";
+import {
+  type ExpandWindow,
+  expandSchedule,
+  fitCount,
+  holidayPause,
+  type Schedule,
+  withStatedSpan,
+} from "./schedule.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
 import { evidencedPart, type ReadPage } from "./stated-start.ts";
@@ -128,8 +135,10 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
 
   /** Terminregel, wie sie nach den Angaben der Seite zu verstehen ist: bis zum genannten Ende, mit oder ohne die Ferien */
   const settled = (offer: Pick<RawEvent, "schedule" | "format" | "topics" | "url">, lines: readonly number[]) => {
-    const spanned = ownTexts(lines, offer.url).reduce((s, own) => withStatedSpan(s, own, ctx.freeDays), offer.schedule);
-    return fitCount(spanned, ctx.freeDays, (schedule) => holidayPause({ ...offer, schedule }, text, ctx.freeDays));
+    const own = ownTexts(lines, offer.url);
+    const spanned = own.reduce((s, part) => withStatedSpan(s, part, ctx.freeDays), offer.schedule);
+    const byDefault = (schedule: Schedule) => holidayPause({ ...offer, schedule }, text, ctx.freeDays);
+    return fitCount(spanned, own.join("\n"), ctx.freeDays, byDefault);
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {

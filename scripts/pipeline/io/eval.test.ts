@@ -269,8 +269,8 @@ describe("Eval je Einheit (Plan 0048, E6)", () => {
     tmpDirs.push(dir);
     mkdirSync(join(dir, "x-2026-10-11"));
     const text = [
-      `## Seite 1: ${PAGE} (html)\n## TEXT\nKrabbeltreff mittwochs`,
-      `## Seite 2: ${B} (html)\n## TEXT\nKrabbeltreff als Kurs`,
+      `## Seite 1: ${PAGE} (html)\n## TEXT\nKrabbeltreff mittwochs\nAngst, Mo 12.10. 19 Uhr`,
+      `## Seite 2: ${B} (html)\n## TEXT\nKrabbeltreff als Kurs\nAngst, Mo 12.10. 19 Uhr`,
       `## Seite 3: ${PLAETZE} (html)\n## TEXT\nnoch 2 Plätze`,
     ].join("\n\n");
     const input = {
@@ -310,7 +310,14 @@ describe("Eval je Einheit (Plan 0048, E6)", () => {
       seen.push({ unit, text: i.text, hints: i.excerpt?.programme.length ?? 0 });
       // Seite B fasst denselben Treff als Kurs: Zwilling mit anderem Format
       const event = unit === `seite:${B}` ? { ...krabbeltreff, format: "kurs" as const, sourceUrl: B } : krabbeltreff;
-      return { outcome: okOutcome([event], "fake"), calls: [call("ok")] };
+      // Denselben Vortrag betitelt jede Seite anders, aber er steht an derselben Zeile
+      const talk = {
+        ...event,
+        title: unit === `seite:${B}` ? "Umgang mit Angst" : "Vortrag über Angst",
+        format: "einmalig" as const,
+        schedule: { kind: "dates" as const, dates: [{ start: "2026-10-12T19:00" }] },
+      };
+      return { outcome: { ...okOutcome([event, talk], "fake"), at: ["3", "4"] }, calls: [call("ok")] };
     };
     const run = await runEval({
       cases: loadCases(undefined, dir),
@@ -321,12 +328,12 @@ describe("Eval je Einheit (Plan 0048, E6)", () => {
     });
     expect(seen.map((s) => s.unit)).toEqual([`seite:${PAGE}`, `seite:${B}`]);
     expect(seen[0]?.text).toBe(
-      `## Seite 1: ${PAGE} (html)\n## TEXT\nKrabbeltreff mittwochs\n\n## Seite 2: ${PLAETZE} (html)\n## TEXT\nnoch 2 Plätze`,
+      `## Seite 1: ${PAGE} (html)\n## TEXT\nKrabbeltreff mittwochs\nAngst, Mo 12.10. 19 Uhr\n\n## Seite 2: ${PLAETZE} (html)\n## TEXT\nnoch 2 Plätze`,
     );
     expect(seen[1]?.text.startsWith(`## Seite 1: ${B} (html)`)).toBe(true);
     expect(seen[0]?.hints).toBe(3);
     expect(run.results[0]?.calls.map((c) => c.unit)).toEqual([`seite:${PAGE}`, `seite:${B}`]);
-    expect(run.results[0]?.predicted).toHaveLength(1);
-    expect(run.results[0]?.score.sessions).toEqual({ expected: 2, predicted: 2, matched: 2 });
+    expect(run.results[0]?.predicted.map((p) => p.title)).toEqual(["Krabbeltreff", "Vortrag über Angst"]);
+    expect(run.results[0]?.score.sessions).toEqual({ expected: 2, predicted: 3, matched: 2 });
   });
 });

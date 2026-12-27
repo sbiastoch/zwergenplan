@@ -20,11 +20,12 @@ import {
   type Window,
 } from "../lib/eval-score.ts";
 import type { CallRecord, ExtractOutcome, Extractor } from "../lib/extract.ts";
-import { isV2, type RawEvent, type UnitState } from "../lib/raw.ts";
+import { passagesOf } from "../lib/passages.ts";
+import { isV2, type UnitState } from "../lib/raw.ts";
 import { applyOutcome, excerptHash, planRefresh, type RefreshContext } from "../lib/refresh.ts";
 import { planFetch } from "../lib/select.ts";
 import { mergeParts } from "../lib/split.ts";
-import { caseUnits, matchUnits, unitExcerpt } from "../lib/units.ts";
+import { caseUnits, matchUnits, type UnitEvents, unitExcerpt } from "../lib/units.ts";
 import { EXTRACT_KEY_PARTS } from "./extract.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
 import { RAW_DIR, ROOT, readCatalog, readJson, readPreviousOffers, readRaw, writeJson } from "./files.ts";
@@ -163,7 +164,9 @@ async function extractUnits(
 ): Promise<{ answer: CaseAnswer; calls: CallRecord[] }> {
   const { today } = c.input;
   const calls: CallRecord[] = [];
-  const parts: Array<{ id: string; failed: boolean; events: RawEvent[] }> = [];
+  const parts: UnitEvents[] = [];
+  const add = (id: string, next: UnitState) =>
+    parts.push({ id, failed: false, events: next.events, passages: passagesOf(next) });
   const warnings: string[] = [];
   const models = new Set<string>();
   for (const ctx of contextsOf(c, freeDays)) {
@@ -171,7 +174,7 @@ async function extractUnits(
     const { id, text } = unit;
     const plan = planRefresh(ctx);
     if (plan.kind === "keep") {
-      parts.push({ id, failed: false, events: plan.next.events });
+      add(id, plan.next);
       continue;
     }
     const pageUrls = unit.pages.map((p) => p.url);
@@ -184,7 +187,7 @@ async function extractUnits(
     if (applied.kind === "abort") return { answer: applied, calls };
     if (applied.result !== "extrahiert")
       return { answer: { kind: "fehler", reason: `${id}: ${applied.next.reason ?? applied.result}` }, calls };
-    parts.push({ id, failed: false, events: applied.next.events });
+    add(id, applied.next);
     if (outcome.kind === "ok") {
       warnings.push(...(outcome.warnings ?? []));
       models.add(outcome.model);

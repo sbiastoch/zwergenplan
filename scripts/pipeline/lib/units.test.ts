@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { Offer as OfferSchema } from "../../../src/domain/schema.ts";
+import { formatRanges, lineKeys, packKeys, toRanges } from "./lines.ts";
+import { passagesOf } from "./passages.ts";
 import { RawEvent } from "./raw.ts";
 import {
   caseUnits,
@@ -300,6 +302,69 @@ describe("matchUnits (E12)", () => {
     expect(titles(r)).toEqual([["Krabbeln/kurs"], []]);
   });
 
+  it("Das ID-Erbe einer Fassung, die entfällt, geht auf die über, die bleibt, auch über zwei Stufen; das eigene gilt vor", () => {
+    const START = "2026-11-02T10:00:00+01:00";
+    const version = (format: RawEvent["format"], times: number, id?: string) =>
+      ev("Krabbeln", format, weekly("2026-11-02", times), id ? { keepIds: { [START]: id } } : {});
+    const survivors = (...events: RawEvent[]) =>
+      run(events.map((e, i) => unit(`seite:${i}`, [e]))).units.flatMap((u) =>
+        u.events.map((e) => [e.format, e.keepIds]),
+      );
+    expect(survivors(version("kurs", 5, "alt"), version("regelmaessig", 6), version("kurs", 7))).toEqual([
+      ["kurs", { [START]: "alt" }],
+    ]);
+    // auch wenn die spätere entfällt
+    expect(survivors(version("kurs", 6), version("regelmaessig", 5, "alt"))).toEqual([["kurs", { [START]: "alt" }]]);
+    expect(survivors(version("kurs", 5, "alt"), version("regelmaessig", 6, "neu"))).toEqual([
+      ["regelmaessig", { [START]: "neu" }],
+    ]);
+    expect(survivors(version("kurs", 5), version("regelmaessig", 6))).toEqual([["regelmaessig", undefined]]);
+  });
+
+  it("zeigt der Vorstand beide als zwei Angebote, bleiben beide: Eine ID geht nur über das ID-Gate", () => {
+    // Gemessen: Die Übersicht nennt nur Tag und Uhrzeit, die eigene Seite zwei Kurse mit ihren Terminen. Ist der erste
+    // Kurs vorbei, träfe die Übersicht den zweiten, den der Vorstand längst zeigt.
+    const COURSE = "Babymassage, Fr 11:15 Uhr – Kurs Jan./Feb. 2027";
+    const GROUP = "Babymassage Freitag 11:15 Uhr (ab ca. 6 Wochen)";
+    const [course, group] = [
+      ev(COURSE, "kurs", dates(MONDAYS.slice(0, 5))),
+      ev(GROUP, "regelmaessig", weekly("2026-11-02", 7)),
+    ];
+    const units = [unit("seite:kurse", [course]), unit("seite:uebersicht", [group])];
+    const shown = [
+      offer(COURSE, "kurs", MONDAYS.slice(0, 5), "aaaaaaaa"),
+      offer(GROUP, "regelmaessig", MONDAYS, "bbbbbbbb"),
+    ];
+    const both = [[`${COURSE}/kurs`], [`${GROUP}/regelmaessig`]];
+    expect(titles(run(units))).toEqual([[], [`${GROUP}/regelmaessig`]]);
+    expect(titles(run(units, shown.slice(0, 1)))).toEqual([[`${COURSE}/kurs`], []]);
+    expect(titles(run(units, shown))).toEqual(both);
+    // auch unter neuem Titel ist es noch dasselbe Angebot
+    const renamed = { ...group, title: "Babymassage Freitag (ausgebucht)" };
+    expect(titles(run([unit("seite:kurse", [course]), unit("seite:uebersicht", [renamed])], shown))).toEqual([
+      [`${COURSE}/kurs`],
+      ["Babymassage Freitag (ausgebucht)/regelmaessig"],
+    ]);
+    // Ein gleichnamiges zu anderer Zeit ist keins der beiden
+    const elsewhen = offer(GROUP, "regelmaessig", ["2026-11-06", "2026-11-13"], "cccccccc");
+    expect(titles(run(units, [...shown.slice(0, 1), elsewhen]))).toEqual([[], [`${GROUP}/regelmaessig`]]);
+    // und eines an einem anderen Ort auch nicht
+    const elsewhere = { ...offer(COURSE, "kurs", MONDAYS, "dddddddd"), venueId: "aussenstelle" };
+    expect(titles(run(units, [elsewhere, ...shown.slice(1)]))).toEqual([[], [`${GROUP}/regelmaessig`]]);
+  });
+
+  it("haben im Vorstand beide dasselbe Format, unterscheidet sie ihr Titel", () => {
+    const [january, always] = ["Babymassage – Kurs im Januar", "Babymassage montags"];
+    const days = MONDAYS.slice(0, 5);
+    const units = [
+      unit("seite:a", [ev(january, "kurs", dates(days))]),
+      unit("seite:b", [ev(always, "kurs", weekly("2026-11-02", 7))]),
+    ];
+    const shown = [offer(january, "kurs", days, "aaaaaaaa"), offer(always, "kurs", MONDAYS, "bbbbbbbb")];
+    expect(titles(run(units, shown))).toEqual([[`${january}/kurs`], [`${always}/kurs`]]);
+    expect(titles(run(units))).toEqual([[], [`${always}/kurs`]]);
+  });
+
   it("gleich gebaute Fassungen bleiben für mergeParts", () => {
     const r = run([
       unit("seite:a", [ev("PEKiP", "kurs", weekly("2026-11-02", 7))]),
@@ -353,5 +418,109 @@ describe("matchUnits (E12)", () => {
       unit("seite:b", [ev("PEKiP", "regelmaessig", weekly("2026-11-23", 4))]),
     ]);
     expect(titles(r)).toEqual([["PEKiP/kurs"], ["PEKiP/regelmaessig"]]);
+  });
+});
+
+describe("matchUnits: dieselbe Stelle auf zwei Seiten (Plan 0071, E8)", () => {
+  const PASSAGE = ["Angst – wie Eltern ihre Kinder unterstützen", "28.04.2027", "16:00", "bis 17:00 Uhr"];
+  /** Einheit mit gelesener Seite: je Event die Zeilen, an denen es steht, und welche davon nur zu ihm gehören */
+  const told = (id: string, ...rows: Array<[RawEvent, readonly string[]]>): UnitEvents => ({
+    ...unit(
+      id,
+      rows.map(([e]) => e),
+    ),
+    passages: passagesOf({
+      events: rows.map(([e]) => e),
+      read: {
+        whole: "2026-10-26T05:00:00+01:00",
+        excerpt: "a",
+        lines: packKeys(lineKeys(LINES)),
+        at: rows.map(([, lines]) => formatRanges(toRanges(lines.map((l) => LINES.indexOf(l) + 1)))),
+      },
+    }),
+  });
+  const LINES = [...PASSAGE, "ANMELDEN", "Regeln und Grenzen"];
+  const age = (minMonths: number, maxMonths: number) => ({ age: { minMonths, maxMonths } });
+  const talk = (title: string, over: Partial<RawEvent> = {}) => ev(title, "einmalig", dates(["2026-11-04"]), over);
+  const [LIST, SEARCH] = ["Elternvortrag „Angst“ (FamilienOase)", "FamilienOase: Umgang mit Sorgen"];
+  /** Denselben Vortrag las das Modell auf einer Seite „0–3“, auf der anderen „0–4 Jahre“ */
+  const [first, second] = [talk(LIST, age(0, 36)), talk(SEARCH, age(0, 48))];
+  const both = [[`${LIST}/einmalig`], [`${SEARCH}/einmalig`]];
+  /** erste Seite mit `PASSAGE`, zweite mit einer Zeile mehr */
+  const pages = (a: RawEvent, b: RawEvent, lines: readonly string[] = [...PASSAGE, "ANMELDEN"]) => [
+    told("seite:liste", [a, PASSAGE]),
+    told("seite:suche", [b, lines]),
+  ];
+
+  it("liest das Modell das Alter dort verschieden, genügt ein ähnlicher Titel", () => {
+    const r = run(pages(first, second));
+    expect(titles(r)).toEqual([[`${LIST}/einmalig`], []]);
+    expect(r.notes).toEqual([
+      `„${SEARCH}“ (einmalig, 1 Termine) entfällt, gleich „${LIST}“ (einmalig, 1 Termine) aus seite:liste`,
+    ]);
+    // ebenso beim Format, und gleich, welche Seite die Zeile mehr hat
+    const [course, group] = [
+      ev("PEKiP (mittwochs)", "kurs", weekly("2026-11-02", 7)),
+      ev("PEKiP-Gruppe für Eltern und Baby", "regelmaessig", weekly("2026-11-02", 7)),
+    ];
+    const swapped = [told("seite:a", [course, [...PASSAGE, "ANMELDEN"]]), told("seite:b", [group, PASSAGE])];
+    expect(titles(run(swapped))).toEqual([["PEKiP (mittwochs)/kurs"], []]);
+  });
+
+  it("eine andere Zeile, und es sind zwei: Den Rest teilen sich alle Vorträge der Reihe", () => {
+    expect(titles(run(pages(first, second, ["Regeln und Grenzen", ...PASSAGE.slice(1)])))).toEqual(both);
+  });
+
+  it("gleich gebaute bleiben für mergeParts, das ihre Termine vereinigt", () => {
+    const [short, long] = [MONDAYS.slice(0, 5), MONDAYS.slice(0, 6)];
+    const units = pages(ev("PEKiP (montags)", "kurs", dates(short)), ev("PEKiP für Babys", "kurs", dates(long)));
+    const shown = [offer("PEKiP (montags)", "kurs", short)];
+    expect(titles(run(units, shown))).toEqual([["PEKiP (montags)/kurs"], ["PEKiP für Babys/kurs"]]);
+  });
+
+  it("Titel ohne gemeinsames Wort: zwei Angebote, denn eine Zeile kann zwei Gruppen nennen", () => {
+    const other = talk("Umgang mit Sorgen", age(0, 48));
+    expect(titles(run(pages(first, other)))).toEqual([[`${LIST}/einmalig`], ["Umgang mit Sorgen/einmalig"]]);
+  });
+
+  it("dasselbe, wenn die Seite dort zwei ähnlich genannte Angebote führt: Keines entfällt wegen des anderen", () => {
+    const [mini, maxi] = [talk("Zwerge im Musikgarten", age(12, 24)), talk("Käfer im Musikgarten", age(12, 36))];
+    const [ZWERGE, KAEFER] = [`${mini.title}/einmalig`, `${maxi.title}/einmalig`];
+    const units = [
+      told("seite:a", [mini, PASSAGE], [maxi, PASSAGE]),
+      told("seite:b", [{ ...maxi }, PASSAGE], [{ ...mini }, [...PASSAGE, "ANMELDEN"]]),
+    ];
+    // der jeweils gleiche Titel ist gleich gebaut und bleibt für mergeParts
+    expect(titles(run(units))).toEqual([
+      [ZWERGE, KAEFER],
+      [KAEFER, ZWERGE],
+    ]);
+    // auch wenn das Modell auf einer der Seiten nur eines gefunden hat
+    const alone = told("seite:c", [{ ...mini }, PASSAGE]);
+    const pair = told("seite:d", [maxi, PASSAGE], [mini, PASSAGE]);
+    expect(titles(run([alone, pair]))).toEqual([[ZWERGE], [KAEFER, ZWERGE]]);
+    expect(titles(run([pair, alone]))).toEqual([[KAEFER, ZWERGE], [ZWERGE]]);
+  });
+
+  it("gleicher Kerntitel, anderes Format: eines wie ohne Fundstelle, auch in der zweiten Nacht", () => {
+    const [short, long] = ["Rückbildung", "Rückbildungskurs mit Baby im Familienzentrum am Stadtpark"];
+    const units = pages(ev(short, "kurs", weekly("2026-11-02", 7)), ev(long, "regelmaessig", weekly("2026-11-02", 7)));
+    expect(titles(run(units))).toEqual([[`${short}/kurs`], []]);
+    expect(titles(run(units, [offer(short, "kurs", MONDAYS)]))).toEqual([[`${short}/kurs`], []]);
+  });
+
+  it("andere Zeit oder widersprechende Angaben: zwei", () => {
+    const later = ev(SEARCH, "einmalig", dates(["2026-11-11"]), age(0, 48));
+    expect(titles(run(pages(first, later)))).toEqual(both);
+    const [a, b] = [talk("Babyschwimmen Gruppe A", age(0, 36)), talk("Babyschwimmen Gruppe B", age(0, 48))];
+    expect(titles(run(pages(a, b)))).toEqual([[`${a.title}/einmalig`], [`${b.title}/einmalig`]]);
+    expect(titles(run(pages(talk(LIST, age(0, 6)), talk(SEARCH, age(12, 24)))))).toEqual(both);
+  });
+
+  it("ohne Fundstelle entscheidet der Titel: vor Plan 0071 gelesen, oder an der Stelle steht nichts", () => {
+    const [one, two] = pages(first, second);
+    if (!one || !two) throw new Error("zwei Seiten erwartet");
+    expect(titles(run([one, { ...two, passages: undefined }]))).toEqual(both);
+    expect(titles(run(pages(first, second, [])))).toEqual(both);
   });
 });

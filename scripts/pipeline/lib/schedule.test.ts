@@ -331,7 +331,7 @@ describe("withStatedSpan: Der Kurs geht so lange, wie es dasteht", () => {
 
 describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
   const otherwise = vi.fn((s: Schedule) => s);
-  const fit = (s: Schedule) => fitCount(s, FREE, otherwise);
+  const fit = (s: Schedule, text = "") => fitCount(s, text, FREE, otherwise);
   beforeEach(() => otherwise.mockClear());
 
   it("die Anzahl zeigt, was ausfällt, und bleibt an der Regel", () => {
@@ -346,6 +346,32 @@ describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
     // Ein zweites Mal gelesen ändert sich nichts
     for (const same of [open, paused]) expect(fit(same)).toEqual(same);
     expect(otherwise).not.toHaveBeenCalled();
+  });
+
+  it("fällt nach der Anzahl nichts aus, gilt das nur, wenn sie dasteht: Errechnet geht sie immer auf", () => {
+    // Acht Mittwoche vom 11.11. bis 30.12., auch zwischen den Jahren
+    const s = { from: "2026-11-11", until: "2026-12-30" };
+    for (const skipHolidays of [true, false]) {
+      const read = fit(weekly({ ...s, count: 8, skipHolidays }), "11.11.26 - 30.12.2026 (insgesamt 8 Einheiten)");
+      expect(read).toEqual(weekly({ ...s, count: 8 }));
+    }
+    expect(otherwise).not.toHaveBeenCalled();
+    expect(fit(weekly({ ...s, count: 8 }), "11.11.26 - 30.12.2026, max. 8 Paare")).toEqual(weekly(s));
+    expect(otherwise).toHaveBeenCalledExactlyOnceWith(weekly(s));
+  });
+
+  it("Hat das Modell die Anzahl übersehen, gilt die einzige, die dasteht, sofern sie aufgeht", () => {
+    // Mittwochs vom 21.10. bis 25.11.: sechs Wochen, davon eine in den Herbstferien
+    const s = weekly({ until: "2026-11-25" });
+    const text = "Mittwoch 21.10.2026 - 25.11.2026\n10 Uhr - 11 Uhr";
+    expect(fit(s, `${text} (5 Einheiten)`)).toEqual({ ...s, count: 5, skipHolidays: true });
+    expect(fit(s, `${text} (6 Einheiten)`)).toEqual({ ...s, count: 6 });
+    expect(fit(s, `${text} (5 Einheiten), 1x wöchentlich`)).toMatchObject({ count: 5 });
+    expect(otherwise).not.toHaveBeenCalled();
+    // geht nicht auf, zwei Anzahlen, keine: Es bleibt beim Ende
+    for (const none of ["(4 Einheiten)", "(12 Einheiten)", "(5 Einheiten oder 6 Termine)", ""])
+      expect(fit(s, `${text} ${none}`), none).toEqual(s);
+    expect(otherwise).toHaveBeenCalledTimes(4);
   });
 
   it("Ausnahmen der Seite zählen mit", () => {

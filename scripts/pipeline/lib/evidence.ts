@@ -4,6 +4,7 @@
  * „930-11.00“. Das Alter prüft hier niemand: Dafür gibt es zu viele Schreibweisen („geb. Juli–Sept. 2026“).
  */
 import { weekdayName } from "../../../src/domain/labels.ts";
+import { daysBetween } from "../../../src/domain/time.ts";
 import type { RawEvent } from "./raw.ts";
 import { WEEKDAYS } from "./schedule.ts";
 import {
@@ -11,6 +12,7 @@ import {
   inStatedSpan,
   namesClock,
   namesDay,
+  printedDays,
   statedClocks,
   statedDays,
   statedWeekdays,
@@ -24,13 +26,18 @@ const AMOUNT = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euro\b|eur\b|,\s?[-–])/gi;
 const NUMBER = /\d+(?:[.,]\d{1,2})?/g;
 const amountOf = (number: string) => Number(number.replace(",", "."));
 
+/** Höchster Abstand zweier Termine derselben Reihe, wenn das Jahr des einen vertippt ist */
+const SAME_LIST_DAYS = 31;
+
+const listedDays = (s: RawEvent["schedule"]) =>
+  s.kind === "dates" ? [...new Set(s.dates.map((d) => d.start.slice(0, 10)))] : [];
+
 /**
  * Die Tage, die dastehen müssen: jeder einzelne ab morgen, denn den heutigen streicht manche Seite schon; von einer
  * Wochenregel nur der Anfang oder das Ende
  */
 function daysOf(s: RawEvent["schedule"], today: string): { each: string[]; oneOf: string[] } {
-  if (s.kind === "dates")
-    return { each: [...new Set(s.dates.map((d) => d.start.slice(0, 10)))].filter((d) => d > today), oneOf: [] };
+  if (s.kind === "dates") return { each: listedDays(s).filter((d) => d > today), oneOf: [] };
   // Ohne Ende setzt der Prompt „ab heute“ ein, und zu Kursen ohne Ende entscheidet `evidencedPart`
   return { each: [], oneOf: s.until ? [s.from, s.until] : s.count ? [s.from] : [] };
 }
@@ -45,11 +52,18 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   else {
     const stated = statedDays(text);
     const isStated = (day: string) => stated.has(day) || stated.has(day.slice(5)) || inStatedSpan(text, day);
+    // „13.1.2027 / 18.1. / 27.1. / 3.2.2026“: Neben einem Termin, der so dasteht, ist ein falsches Jahr vertippt
+    const isSlip = (day: string) =>
+      [...stated].some((d) => d.slice(5) === day.slice(5)) &&
+      listedDays(s).some((d) => stated.has(d) && Math.abs(daysBetween(d, day)) <= SAME_LIST_DAYS);
     const { each, oneOf } = daysOf(s, today);
-    const missing = [...each.filter((d) => !isStated(d)), ...(oneOf.some(isStated) ? [] : oneOf.slice(0, 1))];
+    const missing = [
+      ...each.filter((d) => !isStated(d) && !isSlip(d)),
+      ...(oneOf.some(isStated) ? [] : oneOf.slice(0, 1)),
+    ];
     if (missing.length > 0) out.push(`nicht den ${missing.join(", ")}`);
     // Zählt die Seite die Termine auf und sind alle vorbei, setzt eine Regel ohne Ende die Reihe nur fort
-    const listed = [...stated].filter((d) => d.length === 10).sort();
+    const listed = [...printedDays(text)].filter((d) => d.length === 10).sort();
     const last = listed.at(-1) ?? "";
     if (s.kind !== "dates" && !s.until && !s.count && listed.length >= LISTED && last < today)
       out.push(`nur vergangene Tage, zuletzt den ${last}`);

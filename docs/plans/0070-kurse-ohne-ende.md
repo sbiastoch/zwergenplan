@@ -332,6 +332,8 @@ Lauf `52029825408` vom Branch, sechs Anbieter, 355 → 353 Angebote:
 
 **Ein Befund außerhalb der Erwartung:** Bei der Familienbox kippte die Ferienangabe von 23 weiteren Angeboten, obwohl die Seite zu den Ferien nichts sagt. Der alte Ablauf liest nach einer Änderung im Katalog die ganze Seite neu, und das Modell rät dabei anders als beim letzten Mal. Plan 0071 behebt genau das: Der Code entscheidet, wenn die Seite schweigt (E8), und Unverändertes wird nicht neu gelesen. Deshalb wartet Teil B darauf.
 
+**Zweite Prüfung im Trockenlauf von Plan 0071** (Lauf `52081526214`, alle Anbieter, neuer Ablauf): Post SV, vhs, Evi Reich und Eva Kauper haben genau die Termine der Tabelle unter „Abnahme“, Tag für Tag verglichen. Kobielski ist eine Wochengruppe mit derselben ID; der Richter hat sie zugeordnet. Die Familienbox hielt das ID-Gate wegen eines Fehlers im Build, der inzwischen behoben ist (Plan 0071, E8). Auf denselben Antworten nachgerechnet behält sie alle 23 IDs, und ihre drei Kurse werden Wochengruppen. Der zweite Trockenlauf muss das bestätigen.
+
 ## Risiken
 
 - **Das Modell ordnet eine Detailseite dem falschen Kurs zu.** Der Trockenlauf prüft alle neun. Später fällt es am Titel oder an einer verlorenen ID auf; das Gate greift nur bei neuer Fassung. Zitate je Feld kommen mit Stufe 3.

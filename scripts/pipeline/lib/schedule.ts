@@ -10,7 +10,7 @@ import { addDays, daysInMonth, isoWeekday, parseIsoDate } from "../../../src/dom
 import type { Topic } from "../../../src/domain/topics.ts";
 import { LocalDateTime, type Occurrence } from "./candidate.ts";
 import { isPublicHoliday } from "./holidays.ts";
-import { statedSpan } from "./text-dates.ts";
+import { statedCounts, statedSpan } from "./text-dates.ts";
 
 /** Montag zuerst, wie `isoWeekday` minus eins */
 export const WEEKDAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
@@ -198,19 +198,31 @@ export function withStatedSpan(s: Schedule, text: string, freeDays: FreeDays): S
 }
 
 /**
- * Nennt die Quelle Anfang, Ende und Anzahl („30.04. – 18.06.2027, 6 Einheiten“), verrät die Anzahl, ob nur die Feiertage
- * ausfallen oder alle Ferien: Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Am ersten und am letzten Tag findet
- * der Kurs statt, auch in den Schulferien. Geht es mit keiner Lesart auf, gilt das Ende, und über die Ferien entscheidet
- * `otherwise`; so auch, wenn das Modell die Anzahl nur aus Anfang und Ende errechnet hat. Passt sie gar nicht in den
- * Zeitraum, gilt, was zuerst erreicht ist.
+ * Nennt die Quelle Anfang, Ende und Anzahl („30.04. – 18.06.2027, 6 Einheiten“), verrät die Anzahl, was ausfällt: nur die
+ * Feiertage, alle Ferien oder nichts. Das Modell zählt die Wochen nicht nach (Plan 0071, E8). Dass nichts ausfällt, gilt
+ * nur, wenn der Text die Anzahl nennt: Hat das Modell sie aus Anfang und Ende errechnet, geht das immer auf. Am ersten und
+ * am letzten Tag findet der Kurs statt, auch in den Schulferien. Geht es mit keiner Lesart auf, gilt das Ende, und über
+ * die Ferien entscheidet `otherwise`. Passt die Anzahl gar nicht in den Zeitraum, gilt, was zuerst erreicht ist.
+ *
+ * Hat das Modell die Anzahl übersehen, zählt die einzige, die im Text steht, aber nur, wenn sie aufgeht.
  */
-export function fitCount(s: Schedule, freeDays: FreeDays, otherwise: (s: Schedule) => Schedule): Schedule {
-  if (s.kind === "dates" || s.until === undefined || s.count === undefined) return otherwise(s);
+export function fitCount(
+  s: Schedule,
+  text: string,
+  freeDays: FreeDays,
+  otherwise: (s: Schedule) => Schedule,
+): Schedule {
+  if (s.kind === "dates" || s.until === undefined) return otherwise(s);
   const { until } = s;
-  const { count, ...rule } = s;
+  const { count: read, ...rule } = s;
+  const stated = statedCounts(text);
+  const [only, another] = stated.filter((n) => n > 1);
+  const count = read ?? (another === undefined ? only : undefined);
+  if (count === undefined) return otherwise(s);
   const open = onOpenDays(rule, freeDays);
   const sure = daysOf(open, until, freeDays).filter((d) => d === s.from || d === until);
-  const fit = [open, { ...rule, skipHolidays: true }].find((variant) => {
+  const through = stated.includes(count) ? [{ ...rule, skipHolidays: false }] : [];
+  const fit = [open, { ...rule, skipHolidays: true }, ...through].find((variant) => {
     const days = daysOf(variant, until, freeDays);
     return days.length === count && sure.every((d) => days.includes(d));
   });

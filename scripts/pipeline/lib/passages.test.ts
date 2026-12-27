@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { toRanges } from "./lines.ts";
-import { compare, dayHeadings, isOpen, linesOf, pastDateKeys } from "./passages.ts";
+import { NOTHING, packKeys, toRanges } from "./lines.ts";
+import {
+  compare,
+  dayHeadings,
+  isOpen,
+  linesOf,
+  type Passage,
+  passagesOf,
+  pastDateKeys,
+  samePassage,
+} from "./passages.ts";
+import { rawEvent } from "./test-events.ts";
 
 /** „2| Montag 10:00“ heißt: Die Zeile gehört zur Fundstelle des Angebots 2; „1+2| …“ gehört zu beiden */
 const OWNED = /^([\d+]+)\| /;
@@ -304,5 +314,55 @@ describe("compare mit Kalenderreihen", () => {
     expect(pastDateKeys([{ schedule }], "2027-01-18").size).toBe(2);
     const weekly = { kind: "weekly" as const, weekdays: ["MO" as const], start: "10:00", from: "2027-01-11" };
     expect(pastDateKeys([{ schedule: { ...weekly, skipHolidays: false } }], "2027-06-01")).toEqual(new Set());
+  });
+});
+
+describe("passagesOf", () => {
+  const [first, second] = [rawEvent("PEKiP"), rawEvent("Babymassage")];
+  const read = {
+    whole: "2026-10-05T05:00:00+02:00",
+    excerpt: "a",
+    lines: packKeys(["aaaaaa", "bbbbbb", NOTHING, "cccccc", "bbbbbb", "cccccc"]),
+    at: ["1-3", "4-6"],
+  };
+
+  it("die Zeilen je Event und welche davon nur ihm gehören; eine Zeile ohne Inhalt zählt nicht", () => {
+    // Die Zeile „bbbbbb“ steht zweimal da, bei jedem Kurs einmal
+    expect(passagesOf({ events: [first, second], read })).toEqual(
+      new Map([
+        [first, { lines: new Set(["aaaaaa", "bbbbbb"]), own: new Set(["aaaaaa"]) }],
+        [second, { lines: new Set(["cccccc", "bbbbbb"]), own: new Set(["cccccc"]) }],
+      ]),
+    );
+  });
+
+  it("vor Plan 0071 gelesen: keine", () => {
+    expect(passagesOf({ events: [first] })).toBeUndefined();
+  });
+});
+
+describe("samePassage", () => {
+  const at = (lines: string, own = lines): Passage => ({ lines: new Set(lines), own: new Set(own) });
+  const same = (a: Passage | undefined, b: Passage | undefined) => {
+    const [there, back] = [samePassage(a, b), samePassage(b, a)];
+    expect(there).toBe(back);
+    return there;
+  };
+
+  it("jede Zeile der kürzeren steht auch in der längeren", () => {
+    expect(same(at("abc"), at("abc"))).toBe(true);
+    expect(same(at("abc"), at("abcd"))).toBe(true);
+    expect(same(at("abx"), at("abcd"))).toBe(false);
+  });
+
+  it("und eine davon gehört auf beiden Seiten nur zu diesem Angebot", () => {
+    expect(same(at("abc", "a"), at("abc", "ab"))).toBe(true);
+    expect(same(at("abc", ""), at("abc"))).toBe(false);
+    expect(same(at("abc", "a"), at("abc", "b"))).toBe(false);
+  });
+
+  it("ohne Fundstelle: nie", () => {
+    expect(same(at(""), at("abc"))).toBe(false);
+    expect(same(undefined, at("abc"))).toBe(false);
   });
 });

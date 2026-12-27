@@ -248,7 +248,7 @@ const ev = (
   title: string,
   from: string | string[],
   format: RawEvent["format"] = "kurs",
-): Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age"> => ({
+): Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds"> => ({
   venueId: "v",
   title,
   format,
@@ -321,35 +321,21 @@ describe("mergeParts", () => {
     expect(r.notes).toEqual([]);
   });
 
-  it("ein Vortrag auf zwei Seiten: Liegt ein Alter im anderen, ist es einer; Kurse müssen gleich alt sein", () => {
-    const aged = (title: string, maxMonths: number, format: RawEvent["format"], minMonths = 0) => ({
-      ...ev(title, "2027-01-27", format),
-      age: { minMonths, maxMonths },
-    });
-    const talk = aged("Impulsvortrag Regeln & Grenzen", 36, "einmalig");
-    const twice = merge([[talk], [aged("Vortrag „Regeln und Grenzen im Familienalltag“", 48, "einmalig")]]);
-    expect(twice.events).toEqual([talk]);
-    expect(merge([[talk], [aged("Vortrag „Regeln und Grenzen“", 48, "einmalig", 12)]]).events).toHaveLength(2);
-    // Ein gemeinsames Wort genügt dann nicht: Am selben Vormittag laufen zwei Workshops
-    const workshops = [
-      aged("Workshop Babytragen", 12, "einmalig"),
-      aged("Workshop Beikost", 12, "einmalig", 4),
-    ] as const;
-    expect(merge([[workshops[0]], [workshops[1]]]).events).toEqual(workshops);
-    const jazz = [
-      aged("Jazz für Kinder (Konzert ohne Altersgrenze)", 36, "einmalig"),
-      ev("Jazz für Kinder", "2027-01-27", "einmalig"),
-    ];
-    expect(merge([jazz.slice(0, 1), jazz.slice(1)]).events).toHaveLength(1);
-    expect(merge([[aged("Babymassage am Morgen", 6, "kurs")], [aged("Babymassage", 12, "kurs")]]).events).toHaveLength(
-      2,
-    );
-  });
-
   it("vergangene Termine zählen nicht für den ersten Termin von Nicht-Kursen", () => {
     const a = ev("Krabbeltreff Montag", ["2026-10-05", "2026-10-12"], "regelmaessig");
     const b = ev("Krabbeltreff am Montag", "2026-10-12", "regelmaessig");
     expect(merge([[a], [b]]).events).toHaveLength(1);
+  });
+
+  it("Das ID-Erbe eines Events, das entfällt, geht auf seinen Zwilling über; dessen eigenes gilt vor", () => {
+    const START = "2026-10-12T10:00:00+02:00";
+    const heir = (title: string, id: string) => ({ ...ev(title, "2026-10-12"), keepIds: { [START]: id } });
+    const keptBy = (...parts: Array<ReturnType<typeof ev>>) =>
+      merge(parts.map((e) => [e])).events.map((e) => e.keepIds);
+    // gleicher Schlüssel, dann gleich gebaut
+    expect(keptBy(ev("PEKiP Montag", "2026-10-12"), heir("PEKiP Montag", "alt"))).toEqual([{ [START]: "alt" }]);
+    expect(keptBy(ev("PEKiP Montag", "2026-10-12"), heir("PEKiP am Montag", "alt"))).toEqual([{ [START]: "alt" }]);
+    expect(keptBy(heir("PEKiP Montag", "eigen"), heir("PEKiP am Montag", "alt"))).toEqual([{ [START]: "eigen" }]);
   });
 
   it("innerhalb eines Teils bleibt alles (dort prüft validateRaw)", () => {

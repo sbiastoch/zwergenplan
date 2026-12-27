@@ -13,6 +13,7 @@ import {
   isNewRun,
   nightlyWindow,
 } from "./build-offers.ts";
+import { packKeys } from "./lines.ts";
 import { ProviderRaw, RawBatch, RawEvent } from "./raw.ts";
 import type { RestingFile } from "./resting.ts";
 import { checkIdContinuity, type Draft, SAME_SOURCE_SESSIONS } from "./stable-ids.ts";
@@ -1529,14 +1530,15 @@ describe("Der Bestand erinnert sich (Plan 0068)", () => {
     }
   });
 
-  it("nach einer neuen Fassung gilt einmal ihr Wortlaut, danach hält er wieder (E3)", () => {
+  it("nach einer ganzen Lesung gilt einmal, was sie neu formuliert; einen bestätigten Titel zeigt sie nicht neu (E3)", () => {
     const titles = (n: Built) => n.file.offers.map((o) => [o.title, o.readTitle]);
+    const reread = { freshBatches: new Set([ID]) };
     const first = night("2026-10-07", [course()]);
     const second = night("2026-10-08", [course({ title: "Babymassage für Anfänger" })], first);
     expect(titles(second)).toEqual([["Babymassage am Dienstag", "Babymassage für Anfänger"]]);
-    const fresh = night("2026-10-09", [course({ title: "Babymassage: der Grundkurs" })], second, {
-      freshBatches: new Set([ID]),
-    });
+    const same = night("2026-10-09", [course({ title: "Babymassage für Anfänger" })], second, reread);
+    expect(titles(same)).toEqual(titles(second));
+    const fresh = night("2026-10-09", [course({ title: "Babymassage: der Grundkurs" })], second, reread);
     expect(titles(fresh)).toEqual([["Babymassage: der Grundkurs", undefined]]);
     expect(titles(night("2026-10-10", [course({ title: "Babymassage" })], fresh))).toEqual([
       ["Babymassage: der Grundkurs", "Babymassage"],
@@ -1590,6 +1592,27 @@ describe("batchesFromRaw je Einheit (Plan 0048, E6)", () => {
     );
     expect(report.errors).toEqual([]);
     expect(file?.offers.filter((o) => o.providerId === ID)).toHaveLength(1);
+  });
+
+  it("dieselbe Stelle auf zwei Seiten, verschieden betitelt: ein Angebot (Plan 0071, E8)", () => {
+    const read = (...keys: string[]) => ({
+      read: { whole: CHECKED, excerpt: "a", lines: packKeys(keys), at: [`1-${keys.length}`] },
+    });
+    const titlesWith = (...second: string[]) => {
+      const { file } = build(
+        v2({
+          [`seite:${url(0)}`]: unit(
+            [ev({ title: "Vortrag über Angst", age: { minMonths: 0, maxMonths: 24 } })],
+            read("aaaaaa", "bbbbbb"),
+          ),
+          [`seite:${url(1)}`]: unit([ev({ title: "Umgang mit Angst" })], read(...second)),
+        }),
+        2,
+      );
+      return file?.offers.filter((o) => o.providerId === ID).map((o) => o.title);
+    };
+    expect(titlesWith("bbbbbb", "aaaaaa", "cccccc")).toEqual(["Vortrag über Angst"]);
+    expect(titlesWith("bbbbbb", "cccccc")).toEqual(["Umgang mit Angst", "Vortrag über Angst"]);
   });
 
   it("dasselbe Angebot aus einer Einheit im Fehler und einer mit ok: es bleibt die Fassung der Einheit mit ok", () => {

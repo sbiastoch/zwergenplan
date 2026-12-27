@@ -355,7 +355,7 @@ async function buildFromRaw(o: {
   today: string;
   now: () => string;
   sources: BuildInput["sources"];
-  /** Zustand vor dem Lauf: Wo der Lauf die ganze Seite neu las, gilt einmal ihr neuer Wortlaut (Plan 0068, E3) */
+  /** Zustand vor dem Lauf: Wo der Lauf die ganze Seite neu las, gilt, was er neu formuliert (Plan 0071, E10) */
   before?: Readonly<Record<string, ProviderRaw>>;
   /** Trockenlauf: Zustand dieses Laufs aus `overlayDir` überlagert data/raw, offers.json nach `target` */
   dryRun?: { overlayDir: string; target: string };

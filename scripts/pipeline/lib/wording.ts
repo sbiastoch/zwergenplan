@@ -135,8 +135,12 @@ function titleHolds(shown: Offer, next: Offer, w: WordingWindow): boolean {
  * die Website zeigt, `read` dasselbe Angebot aus der neuen Lesung. An einem anderen Ort, mit anderem Gegenstand oder
  * anderem Geburtszeitraum im Titel gilt allein die neue Lesung. Sonst kommen fehlendes Alter und fehlender Preis aus dem
  * Vorstand, und ein Preis mit denselben Beträgen behält seine Schreibweise.
+ *
+ * Las der Lauf die ganze Seite neu (`reread`), gelten einmal seine Kategorie und Themen und jeder neu formulierte Titel.
+ * Trägt das Angebot noch den zuletzt gelesenen Titel, hat das Modell es nur bestätigt, und der gezeigte bleibt.
  */
-export function keepWording(read: Offer, shown: Offer, w: WordingWindow): Offer {
+export function keepWording(read: Offer, shown: Offer, w: WordingWindow, reread = false): Offer {
+  if (reread && asRead(shown).title !== read.title) return read;
   if (shown.venueId !== read.venueId || !sameSubject(shown.title, read.title, w.names)) return read;
   if (sameCohort(shown.title, read.title) === false) return read;
   const sameCost = shown.cost === read.cost;
@@ -151,8 +155,7 @@ export function keepWording(read: Offer, shown: Offer, w: WordingWindow): Offer 
   return {
     ...next,
     title: shown.title,
-    category: shown.category,
-    topics: shown.topics,
+    ...(reread ? {} : { category: shown.category, topics: shown.topics }),
     ...(shown.title === read.title ? {} : { readTitle: read.title }),
   };
 }

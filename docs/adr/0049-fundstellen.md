@@ -7,7 +7,8 @@ Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des N
 - **Ändert** ADR 0033, Punkt 2: Den Cache-Schlüssel je Einheit löst die gemerkte Lesung ab. Der zweite Einbruch hintereinander gilt auch dann, wenn sich die Seite dazwischen geändert hat.
 - **Ändert** ADR 0041, Punkte 1, 2 und 9: Das Gate prüft jede ganze Lesung einer Einheit mit Vorstand und das erste Ergebnis einer neuen Fassung (unten, Punkt 6). Die beiden Ergänzungen aus ADR 0048 zu den Punkten 2 und 6 entfallen: Fehlende Detailseiten gehören nicht mehr zur Fassung, und nach `grenze` legt der Lauf auch eine Seite mit Detailseiten ohne neue Lesung wieder vor.
 - **Ändert** ADR 0043, Punkt 3: Das Modell wählt gleich aus den sieben Kategorien. `CategoryField` faltet weiter, damit alte Stände lesbar bleiben.
-- **Ändert** ADR 0046: Den Wortlaut setzt nur eine ganze Lesung neu, keine Folgelesung (Punkt 6). „Formuliere wie gestern“ war dort verworfen. Das galt, solange das Modell jede Nacht alles neu schrieb. Jetzt entscheidet Code, was gleich bleibt.
+- **Ändert** ADR 0033, Nachtrag 1: Stehen zwei Angebote auf zwei Seiten eines Anbieters an derselben Stelle, genügt ein ähnlicher Titel; zeigt der Bestand beide, bleiben beide (unten, Punkt 9).
+- **Ändert** ADR 0046: Den Wortlaut setzt nur eine ganze Lesung neu, keine Folgelesung, und nur dort, wo sie etwas neu formuliert (Punkt 6). „Formuliere wie gestern“ war dort verworfen. Das galt, solange das Modell jede Nacht alles neu schrieb. Jetzt entscheidet Code, was gleich bleibt.
 - **Ändert** ADR 0032, Punkt 9: Die Anleitung bekommt keinen Platzhalter `{region}` (unten, Punkt 8).
 - **Ändert** ADR 0048, Punkte 1 bis 3: Detailseiten holt der Lauf jede Nacht (unten, Punkt 7). Die Regel für den belegten Beginn gilt auch für Kurse, zu denen statt des Endes nur eine Anzahl dasteht.
 
@@ -27,6 +28,7 @@ Das Problem dahinter ist allgemein. Änderte sich auf einer Seite eine Zeile, la
 6. **Ganz gelesen wird eine Seite nur aus einem Grund:** Es gibt noch keine Lesung, ihr Katalogauszug hat sich geändert, auf einer Detailseite steht etwas Neues, das zu keinem bekannten Kurs gehört, oder ein Mensch verlangt es (`pnpm pipeline nightly --neu-lesen <ids|alle>`, im Workflow `neu_lesen`). Das ID-Gate prüft jede ganze Lesung einer Einheit mit Vorstand, dazu das erste Ergebnis einer neuen Fassung und jedes gehaltene, das wieder vorliegt. Eine gewöhnliche Folgelesung prüft es nicht, wie bisher eine geänderte Seite.
 7. **Auch Detailseiten zählen, und zwar jede Nacht.** Der Lauf holt sie immer mit ihrer Liste (`scripts/pipeline/lib/details.ts`) und merkt sich je Adresse eine Prüfsumme. Ändert sich eine, fragt er nach dem Kurs, der auf sie verlinkt, und nur nach ihm. Fehlt eine, bleibt ihr Kurs, wie er war. So fällt auch ein verlegter Termin auf, den die Liste nicht nennt.
 8. **Die Anleitung nennt keinen Ort und keinen Anbieter,** auch nicht über einen Platzhalter. Die Region steht in der Nachricht, alles Übrige im Katalog. So hat jede Stadt dieselbe Fassung.
+9. **Dieselbe Stelle auf zwei Seiten ist ein Angebot** (`matchUnits` in `scripts/pipeline/lib/units.ts`). Viele Anbieter führen einen Kurs in mehreren Listen, und das Modell liest auf jeder einen anderen Titel oder ein anderes Alter. Steht jede Zeile der kürzeren Fundstelle auch in der längeren und gehört eine davon auf beiden Seiten nur zu diesem Angebot, genügt ein ähnlicher Titel. Ort, Termine und Alter müssen passen wie bisher. **Zeigt der Bestand beide als zwei Angebote, bleiben beide**, denn eine ID geht nur über das ID-Gate. Das gilt jetzt für den ganzen Abgleich zwischen Seiten, auch ohne Fundstellen.
 
 ## Alternativen
 
@@ -36,6 +38,7 @@ Das Problem dahinter ist allgemein. Änderte sich auf einer Seite eine Zeile, la
 - **Immer die ganze Seite lesen und die bekannten Angebote mitgeben.** Verworfen: Im Versuch änderte das Modell 2 bis 4 von 113 unveränderten Angeboten und übersah 2 von 8 neuen.
 - **Zitate statt Zeilennummern.** Verworfen: Dann stünde fremder Text im öffentlichen Repo, und ein Zitat trifft oft mehrere Stellen.
 - **Begründungen in freien Worten,** warum eine Zeile kein Angebot ist. Verworfen: Das Modell ließ damit Angebote weg, denen nur der Preis fehlte.
+- **Dubletten zwischen zwei Seiten allein an ähnlichen Wörtern im Titel erkennen.** Verworfen: „FamilienOase-Vortrag: Umgang mit Ängsten bei Kindern“ und „Elternvortrag Angst – wie Eltern ihre Kinder unterstützen (Offener Treff FamilienOase)“ sind derselbe Vortrag, „Workshop Babytragen“ und „Workshop Beikost“ am selben Vormittag sind zwei. Ähnlich betitelt ist beides, erst die Zeilen der Seite entscheiden es. Sie allein genügen auch nicht, denn eine Zeile kann zwei Gruppen nennen. Haben die Titel gar kein Wort gemeinsam, bleiben deshalb zwei Angebote; das kam in keiner Messung vor.
 
 ## Konsequenzen
 

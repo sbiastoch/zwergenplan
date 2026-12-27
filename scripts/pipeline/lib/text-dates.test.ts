@@ -4,8 +4,10 @@ import {
   isDayHeading,
   namesClock,
   namesDay,
+  printedDays,
   saysUnscheduled,
   statedClocks,
+  statedCounts,
   statedDays,
   statedSpan,
   statedWeekdays,
@@ -55,6 +57,41 @@ describe("statedDays", () => {
     expect([...statedDays(text)]).toEqual([]);
   });
 
+  // Der 15. Januar ist 2026 ein Donnerstag und 2027 ein Freitag
+  it.each([
+    "Freitag 15.01.2026",
+    "Fr, 15.1.26",
+    "Fr., 15.01.2026",
+    "FR. 15. 01. 2026",
+    "freitags ab 15.01.2026",
+    "Freitag, den 15. Januar 2026",
+  ])("Passt der Wochentag erst ins nächste Jahr, ist wohl das Jahr vertippt, und beide gelten: „%s“", (text) =>
+    expect([...statedDays(text)]).toEqual(["2026-01-15", "2027-01-15"]),
+  );
+  it("auch hinter dem längsten Wochentag und am Ende eines Zeitraums, das vor seinem Anfang läge", () => {
+    expect([...statedDays("donnerstags ab 14.01.2026")]).toEqual(["2026-01-14", "2027-01-14"]);
+    expect([...statedDays("Fr 11.12.2026 – Fr 15.01.2026")]).toEqual(["2026-12-11", "2026-01-15", "2027-01-15"]);
+  });
+  it("gedruckt steht nur das eine Jahr da", () =>
+    expect([...printedDays("Freitag 15.01.2026")]).toEqual(["2026-01-15"]));
+  it.each([
+    ["Donnerstag 15.01.2026", "2026-01-15"],
+    ["Montag 15.01.2026", "2026-01-15"],
+    ["Friedrich 15.01.2026", "2026-01-15"],
+    ["Freitag und Samstag, Beginn 15.01.2026", "2026-01-15"],
+    ["Freitag 15.01.", "01-15"],
+    // den gibt es 2027 nicht
+    ["Montag 29.02.2028", "2028-02-29"],
+    // In mancher Tabelle steht der Wochentag hinter dem Datum, dann gehört er zur Zeile darüber
+    ["17:20 - 19:00 Donnerstag\n9.12.2026 17:20 - 19:00 Mittwoch", "2026-12-09"],
+  ])("sonst gilt nur, was dasteht: „%s“", (text, day) => expect([...statedDays(text)]).toEqual([day]));
+
+  it("Liegt in derselben Zeile ein richtiger Tag davor, ist eher der Wochentag falsch als das Jahr", () => {
+    expect([...statedDays("Fr 09.01.2026 – Fr 19.03.2026")]).toEqual(["2026-01-09", "2026-03-19"]);
+    // Eine andere Zeile sagt dazu nichts
+    expect([...statedDays("Fr 09.01.2026\nFr 19.03.2026")]).toEqual(["2026-01-09", "2026-03-19", "2027-03-19"]);
+  });
+
   it("die Uhr einer Seite, erkennbar an den Sekunden, belegt keinen Beginn", () => {
     expect([...statedDays("Stand 26.12.26 08:47:33")]).toEqual([]);
     expect([...statedDays("Stand 26.12.2026, 8:47:33 Uhr")]).toEqual([]);
@@ -78,6 +115,41 @@ describe("inStatedSpan", () => {
     ["16.11. – 12.01.", "2027-02-01"],
     ["", "2027-01-15"],
   ])("„%s“ sagt nichts über den %s", (text, day) => expect(inStatedSpan(text, day)).toBe(false));
+});
+
+describe("statedCounts", () => {
+  it.each<[string, number[]]>([
+    ["Mittwochs: 11.11.26 - 30.12.2026 (insgesamt 8 Einheiten)", [8]],
+    ["8x mittwochs", [8]],
+    ["8 × 45 Minuten", [8]],
+    ["Kurs mit 8 Terminen", [8]],
+    ["insgesamt 8 Kurstermine", [8]],
+    ["8 Unterrichtseinheiten à 45 Minuten", [8]],
+    ["Rhythmusspiele. 8 Freitage bis 15.01.", [8]],
+    ["an 6 Mittwochen", [6]],
+    ["6 Treffen = 60 €", [6]],
+    ["wir sehen uns 8 mal", [8]],
+    ["8 Kursstunden", [8]],
+    ["4 Einheiten á 3 Stunden", [4]],
+    ["Rückbildungskurs (10 Stunden/8 Einheiten)", [8]],
+    ["18 Einheiten, noch einmal: 18 Termine", [18]],
+    ["15 x 35 Minuten (1 x wöchentlich)", [15, 1]],
+    ["4 x MONTAG und 6 x MITTWOCH", [4, 6]],
+    ["acht Wochen", []],
+    ["max. 8 Paare", []],
+    // Das ist eine Dauer
+    ["10 Stunden Rückbildungsgymnastik", []],
+    // Das ist die Nummer der Gruppe
+    ["PEKiP 5 mittwochs", []],
+    ["MFE 2 Mittwoch, 16 Uhr", []],
+    ["BIC: SSKNDE77XXX", []],
+    ["zwischen 8 Wochen und 9 Monaten", []],
+    ["10.8 Einheiten", []],
+    ["8,50 € je Termin", []],
+    // eine Altersspalte neben dem Wochentag
+    ["Babyschwimmen\n3 – 6\nFreitag\n15.01.2027", []],
+    ["Babyschwimmen\n3 – 6\nFreitage im Januar", []],
+  ])("„%s“ nennt %j Termine", (text, counts) => expect(statedCounts(text)).toEqual(counts));
 });
 
 describe("statedSpan", () => {

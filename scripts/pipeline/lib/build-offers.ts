@@ -8,6 +8,7 @@ import { addDays, addMonths, berlinDate, fromBerlinLocal } from "../../../src/do
 import { fallbackCategory } from "../../../src/domain/topics.ts";
 import type { Source } from "./candidate.ts";
 import { birthCohort, cohortAge } from "./cohort.ts";
+import { passagesOf } from "./passages.ts";
 import {
   expansionWindow,
   isOpenCourse,
@@ -73,7 +74,7 @@ export interface BuildInput {
    * Fehlt es, bleibt keiner (Vergleichsbuilds von ID-Gate und Pflege).
    */
   keepRunning?: { raws: Readonly<Record<string, ProviderRaw>>; rejected: readonly RejectedPage[] } | undefined;
-  /** Batches aus Einheiten, die dieser Lauf ganz neu las: Ihre Angebote behalten den Wortlaut nicht (Plan 0068, E3) */
+  /** Batches aus Einheiten, die dieser Lauf ganz neu las: Dort gilt, was er neu formuliert (Plan 0071, E10) */
   freshBatches?: ReadonlySet<string> | undefined;
 }
 
@@ -149,7 +150,12 @@ export function batchesFromRaw(
     const units = Object.entries(raw.units)
       .filter(([unit]) => !refused.has(unit))
       .sort(([a], [b]) => indexOf(a) - indexOf(b) || a.localeCompare(b))
-      .map(([unit, u]) => ({ id: unit, failed: u.status === "fehler", events: u.events.filter(own), state: u }));
+      .map(([unit, u]) => ({
+        id: unit,
+        failed: u.status === "fehler",
+        events: u.events.filter(own),
+        passages: passagesOf(u),
+      }));
     const matched = matchUnits(units, window);
     notes.push(...matched.notes.map((n) => `data/raw/${id}.json: ${n}`));
     const merged = mergeParts(
@@ -205,7 +211,7 @@ export function buildFromState(o: {
   rejected?: readonly RejectedPage[];
   /** `false` in Vergleichsbuilds (ID-Gate, Pflege): Dort zählt nur, was die Seiten nennen (Plan 0068, E2) */
   keepRunning?: false;
-  /** Einheiten, deren Seite der Lauf ganz neu las (`rereadUnits`): Dort gilt der neue Wortlaut (Plan 0068, E3) */
+  /** Einheiten, deren Seite der Lauf ganz neu las (`rereadUnits`): Dort gilt, was er neu formuliert (Plan 0071, E10) */
   newVersion?: ReadonlyMap<string, ReadonlySet<string>>;
 }): {
   file?: OffersFile;
@@ -799,10 +805,9 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
     const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from) } : o;
     const read = courseCohortAge(withListedAt(back, old, restingById.get(o.id), input));
-    // nach einer ganzen Lesung gilt einmal ihr Wortlaut (Plan 0068, E3; Plan 0071, E10)
-    const fresh = input.freshBatches?.has(report.origins[o.id] ?? "") === true;
-    if (old === undefined || fresh) return read;
-    return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() });
+    if (old === undefined) return read;
+    const fresh = input.freshBatches?.has(report.origins[o.id] ?? "");
+    return keepWording(read, old, { ...wording, names: names.get(o.providerId) ?? new Set() }, fresh);
   });
   notes.push(...assigned.notes);
   for (const c of deduped.kept) if (c.derivedCategory) countDerived(c.offer.providerId);

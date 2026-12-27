@@ -17,10 +17,10 @@
  * in den er passt, sonst in einen eigenen; über der Schwelle je Kandidat geschnitten.
  */
 import { slug } from "../../../src/domain/ids.ts";
-import { expansionWindow, type RawEvent } from "./raw.ts";
+import { expansionWindow, inheritIds, type RawEvent } from "./raw.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
-import { compatibleAge, coreWords, sameCoreTitle, similarTitle } from "./similar.ts";
+import { similarTitle } from "./similar.ts";
 
 /**
  * Schwelle in Zeichen je Teil. Gemessen mit Haiku an fbs-nuernberg.de (2026-10-11, dichteste Eingabe, ~1 600 Zeichen
@@ -284,7 +284,7 @@ export function splitInput(text: string, maxChars: number, layout: InputLayout):
   return { parts: parts.map((part) => part.map((r) => r.shown).join("\n")), notes };
 }
 
-type Mergeable = Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age">;
+type Mergeable = Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds">;
 
 /** Fenster für den Vergleich der Termine (wie `validateRaw`: Kurse mit allen Terminen, sonst ab Horizontbeginn). */
 export interface MergeWindow {
@@ -313,23 +313,11 @@ function occurrences(e: Mergeable, w: MergeWindow): Occurrences {
   }).filter((o) => e.format === "kurs" || o.start.slice(0, 10) >= w.from);
 }
 
-/** Alles außer Titel und Alter, woran zwei Fassungen desselben Angebots gleich sein müssen. */
+/** Alles außer dem Titel, woran zwei Fassungen desselben Angebots gleich sein müssen. */
 function shape(e: Mergeable, occ: Occurrences): string {
   const s = e.schedule;
   const weekdays = s.kind === "weekly" ? s.weekdays : s.kind === "monthly" ? [s.nth, s.weekday] : null;
-  return JSON.stringify([e.venueId, e.format, occ[0]?.start ?? null, occ[0]?.end ?? null, weekdays]);
-}
-
-/**
- * Das Alter trennt parallele Gruppen, deshalb muss es gleich sein; dann genügt ein ähnlicher Titel. Ein einzelner Termin
- * ist keine Gruppe: Denselben Vortrag las das Modell auf einer Seite „0–3“, auf der anderen „0–4 Jahre“. Da genügt
- * verträgliches Alter, wenn die Titel mehr als ein Wort teilen; „Workshop Babytragen“ und „Workshop Beikost“ sind zwei.
- */
-function sameThing(a: Mergeable, b: Mergeable): boolean {
-  if (JSON.stringify(a.age ?? null) === JSON.stringify(b.age ?? null)) return similarTitle(a.title, b.title);
-  if (a.format !== "einmalig" || !compatibleAge(a.age, b.age)) return false;
-  const words = new Set(coreWords(b.title));
-  return sameCoreTitle(a.title, b.title) || new Set(coreWords(a.title).filter((w) => words.has(w))).size >= 2;
+  return JSON.stringify([e.venueId, e.format, e.age ?? null, occ[0]?.start ?? null, occ[0]?.end ?? null, weekdays]);
 }
 
 export interface MergeResult<T> {
@@ -348,8 +336,8 @@ export interface MergeResult<T> {
  * gilt als schon erfasst, wenn ein früheres
  * - denselben Schlüssel hat (`sameOfferKey`; ein regelmäßiges Angebot mit derselben ID wäre im Build eines oder ein
  *   Fehler, ADR 0006),
- * - oder gleich gebaut ist (Ort, Format, Beginn und Ende des ersten Termins, Wochentage) und in Alter und Titel dazu
- *   passt (`sameThing`).
+ * - oder gleich gebaut ist (Ort, Format, Alter, Beginn und Ende des ersten Termins, Wochentage) und einen ähnlichen
+ *   Titel hat (`similarTitle`).
  * Im zweiten Fall entfällt es, wenn seine Termine im früheren enthalten sind; sonst bekommt es den Titel des
  * früheren, damit der Build die Termine vereinigt (gleicher `windowKey`). Das gilt für gleichrangige Events, deshalb
  * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Dubletten
@@ -375,6 +363,11 @@ export function mergeParts<T extends Mergeable>(
   const from: number[] = [];
   const dropped: MergeResult<T>["dropped"] = [];
   const notes: string[] = [];
+  const drop = (event: T, into: number) => {
+    dropped.push({ event, into });
+    const same = events[into];
+    if (same) events[into] = inheritIds(same, event);
+  };
   parts.forEach((part, p) => {
     const added: Kept[] = [];
     for (const e of part) {
@@ -382,15 +375,15 @@ export function mergeParts<T extends Mergeable>(
       const same = keys.get(sameOfferKey(e));
       if (same) {
         notes.push(`${label} entfällt, gleich „${same.e.title}“ aus ${same.part}`);
-        dropped.push({ event: e, into: same.index });
+        drop(e, same.index);
         continue;
       }
       const occ = occurrences(e, window);
       const own = shape(e, occ);
-      const twin = earlier.find((x) => occ.length > 0 && x.shape === own && sameThing(x.e, e));
+      const twin = earlier.find((x) => occ.length > 0 && x.shape === own && similarTitle(x.e.title, e.title));
       if (twin && (e.format === "regelmaessig" || occ.every((o) => twin.occ.some((t) => t.start === o.start)))) {
         notes.push(`${label} entfällt, Termine schon in „${twin.e.title}“ aus ${twin.part}`);
-        dropped.push({ event: e, into: twin.index });
+        drop(e, twin.index);
         continue;
       }
       const kept = twin ? { ...e, title: twin.e.title } : e;

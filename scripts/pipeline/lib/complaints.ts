@@ -2,7 +2,7 @@
  * Einwände gegen eine Antwort, die der Form nach stimmt (Plan 0071, E7), rein: Sie vergleichen, was das Modell sagt, mit
  * den Zeilen, auf die es sich beruft. Das Modell bekommt sie einmal zurück; was dann noch offen ist, steht im Bericht.
  */
-import { isoWeekday } from "../../../src/domain/time.ts";
+import { daysBetween, isoWeekday } from "../../../src/domain/time.ts";
 import type { Placed } from "./compose.ts";
 import { detailOf } from "./details.ts";
 import { unstated, unstatedInTitle } from "./evidence.ts";
@@ -14,8 +14,19 @@ import { isRelevant, mentionsChild } from "./relevance.ts";
 import { WEEKDAYS } from "./schedule.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
 import { coreWords, kindWords } from "./similar.ts";
-import { namesClock, namesDay, saysUnscheduled, statedClocks, statedDays, statedWeekdays } from "./text-dates.ts";
+import {
+  namesClock,
+  namesDay,
+  printedDays,
+  saysUnscheduled,
+  statedClocks,
+  statedWeekdays,
+  yearSlips,
+} from "./text-dates.ts";
 import type { Row } from "./view.ts";
+
+/** Liegt der Tag im nächsten Jahr näher an heute als der gedruckte? Sonst ist eher der Wochentag vertippt */
+const HALF_YEAR = 182;
 
 const quote = (text: string) => `„${text.length > 80 ? `${text.slice(0, 79)}…` : text}“`;
 /** Nennt die Zeile kleine Kinder? „2027-10-31“ läse der Filter als „0–3“, und Rückbildung gibt es auch ohne Baby */
@@ -156,8 +167,15 @@ export function complaintsOf({ offers, gone, reasons, rows, page, details, venue
 
   for (const row of rows) {
     const reason = row.hot ? reasons.get(row.n) : undefined;
-    const future = [...statedDays(row.text)].find((d) => d.length === 10 && d >= today);
-    if (reason === "vorbei" && future) out.push(`${whereOf([row])}: ${reason}, aber der ${future} kommt erst noch`);
+    if (reason === "vorbei") {
+      const slip = yearSlips(row.text).find((d) => d >= today && daysBetween(today, d) <= HALF_YEAR);
+      const future = [...printedDays(row.text)].find((d) => d.length === 10 && d >= today);
+      if (slip)
+        out.push(
+          `${whereOf([row])}: ${reason}, aber der Wochentag passt nur zum ${slip}; ist das Jahr vertippt, kommt der Termin erst noch`,
+        );
+      else if (future) out.push(`${whereOf([row])}: ${reason}, aber der ${future} kommt erst noch`);
+    }
     if (reason === "kein-kinderangebot" && namesChildren(row.text))
       out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);
   }

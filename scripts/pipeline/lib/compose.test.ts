@@ -89,7 +89,7 @@ describe("compose: bekannte Angebote", () => {
     const rule = { kind: "weekly" as const, weekdays: ["WE" as const], start: "10:00", from: "2026-10-14" };
     // Das Modell nennt oft nur die Anzahl; das Ende steht in der Zeile des Kurses oder auf seiner Detailseite
     const guess = { ...rule, count: 4, skipHolidays: false };
-    const freeDays = { "2026-11-04": "Herbstferien" };
+    const freeDays = { "2026-11-04": "Herbstferien", "2026-12-30": "Weihnachtsferien" };
     const url = "https://beispiel.de/pekip";
     const read = (line: string, detail = "", schedule: RawEvent["schedule"] = guess) => {
       const page = BEFORE.map((l) => (l === "mittwochs 10 bis 11.30 Uhr" ? line : l));
@@ -108,6 +108,9 @@ describe("compose: bekannte Angebote", () => {
     expect(read("14.10.–11.11., 4 Einheiten", "Anmeldung bis 07.10.")).toEqual(fitted);
     // Ohne genanntes Ende und ohne ein Wort zu den Ferien findet der Kurs auch dann statt
     expect(read("ab 14.10., 4 Einheiten")).toEqual(guess);
+    // Zählt der Anbieter den Tag zwischen den Jahren selbst mit, findet er statt
+    const late = { ...guess, from: "2026-12-09" };
+    expect(read("09.12.–30.12., 4 Einheiten", "", late)).toEqual({ ...late, until: "2026-12-30" });
   });
 
   it("beginnen zwei Kurse am selben Tag, gilt die Detailseite, die das Angebot verlinkt", () => {

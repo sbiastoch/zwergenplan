@@ -62,8 +62,8 @@ Das Problem dahinter bleibt aber: **Ändert sich auf einer Seite eine Zeile, lie
 
 | | live | Runde 1 | Runde 2 | Runde 3 | Runde 4 |
 |---|---|---|---|---|---|
-| Aufrufe in der ersten Nacht (alles einmal ganz gelesen) | 37 | 263 | 247 | 259 | 259 |
-| Aufrufe je Nacht danach, im Mittel | 40 | 16 | 16 | 16 | 16 |
+| Aufrufe in der ersten Nacht (alles einmal ganz gelesen) | 52 | 263 | 247 | 259 | 259 |
+| Aufrufe je Nacht danach, im Mittel | 53 | 16 | 16 | 16 | 16 |
 | Kosten der 14 Nächte danach, ohne Schiedsfragen | 4,03 $ | 1,18 $ | 0,98 $ | 0,96 $ | 0,97 $ |
 
 **Runde 4 gegen den Bestand vom 26.12.,** ab heute und nach derselben Ferienregel (E8): 5.101 Termine stehen in beiden, 397 nur in der Simulation, 513 nur im Bestand. 62 von 82 Anbietern stimmen Termin für Termin überein. Jede Abweichung ist von Hand geprüft:
@@ -88,7 +88,7 @@ Das Problem dahinter bleibt aber: **Ändert sich auf einer Seite eine Zeile, lie
 | Zwölf Winterkurse endeten ein bis drei Wochen zu früh: Das Modell nannte nur die Anzahl, und die Ferien zählten mit | E8, „Kurs mit Ende und Anzahl“ |
 | Sechs Schwimmkurse in Fürth standen am Hauptort in Nürnberg, weil der Katalog den zweiten Ort nicht kannte | E7, „Fehlt der Ort im Katalog“ |
 | Ein Titel nannte nach einer Änderung noch den alten Kurszeitraum | Einwand 11 in E7 |
-| Drei Vorträge standen doppelt da: Eine Seite las das Modell „0–3 Jahre“, die andere „0–4 Jahre“ | E8, „Reihenfolge und Dubletten“ |
+| Drei Vorträge standen doppelt da, weil zwei Seiten der FBS sie nennen und das Modell sie verschieden betitelte | E8, „Dieselbe Stelle auf zwei Seiten“ |
 | Ein dichter Stundenplan scheiterte an der Grenze je Antwort | E12 |
 
 **Eval.** Zwei volle Läufe je Stand. Die erste Zahl sagt, wie viele der erwarteten Termine gefunden wurden, die zweite, wie viele der gelieferten stimmen:
@@ -99,10 +99,11 @@ Das Problem dahinter bleibt aber: **Ändert sich auf einer Seite eine Zeile, lie
 | Runde 2, 20 Fälle | 97 % / 78 % | 99 % / 91 % |
 | Runde 3, 20 Fälle | 99,6 % / 96,2 % | 99,6 % / 96,4 % |
 | Runde 4, 20 Fälle | 99,7 % / 96,8 % | 99,6 % / 97,4 % |
+| Endstand, 20 Fälle (Lauf 1 noch ohne die Nachbesserungen aus dem Trockenlauf) | 99,8 % / 97,9 % | 99,6 % / 97,8 % |
 
 Runde 2 nahm zu viel auf: Kurse für Mütter ohne ihr Kind und eine pausierte Babymassage, und Kurse an einem zweiten Ort landeten am Hauptort. Mit Fundstellen wiegt das schwerer als bisher, denn ein solcher Fehler bleibt stehen. Dagegen helfen jetzt drei Belegprüfungen (E7, Punkte 8 bis 10), die Altersgrenze im Code (E8) und eine strengere Anleitung (E12). Seitdem ist zum Beispiel die Familienbox fehlerfrei: 361 von 361 Terminen, keiner falsch (vorher 68 % und 94 % richtig).
 
-In beiden Läufen der Runde 4 bleiben vier Fälle unter 90 %. Zwei haben denselben Grund: Eine Gruppe steht in zwei Quellen ihres Anbieters, und die beiden sagen Verschiedenes. In Fischbach nennt nur der Kalender „ab 3 Jahren“, in Langwasser nennt nur er die Tage, an denen die Gruppe auch in den Ferien stattfindet. Ein Vorrang zwischen den Quellen fehlt noch (Plan 0065, Stufe 3). Bei `mutherstudio` passt die genannte Anzahl nicht in den Zeitraum („6x mittwochs 23.09.–25.11.“), und im Stadtteilhaus nennt das Programmheft kein Ende.
+In beiden Läufen des Endstands bleiben drei Fälle unter 90 %, alle bei dem, was zu viel geliefert wird: Fischbach (63 %), das Stadtteilhaus (85 %) und Langwasser (87 %). Fischbach und Langwasser haben denselben Grund: Eine Gruppe steht in zwei Quellen ihres Anbieters, und die beiden sagen Verschiedenes. In Fischbach nennt nur der Kalender „ab 3 Jahren“, in Langwasser führt er die Montagsgruppe nur bis zum 21.12., während die Seite „jeden Montag“ sagt. Ein Vorrang zwischen den Quellen fehlt noch (Plan 0065, Stufe 3). Im Stadtteilhaus nennt das Programmheft kein Ende. Bei `mutherstudio` war bis Runde 4 ein Kurs zu viel, dessen Anzahl nicht in den Zeitraum passt („6x mittwochs 23.09.–25.11.“). Im Endstand steht dort nichts mehr zu viel.
 
 ## Ziele
 
@@ -118,7 +119,7 @@ In beiden Läufen der Runde 4 bleiben vier Fälle unter 90 %. Zwei haben denselb
 ## Nicht-Ziele
 
 - Keine Änderung an der Oberfläche und am Datenvertrag der Website (`data/offers.json`).
-- Abruf, Abgleich zwischen den Einheiten eines Anbieters, Zuordnung der IDs, Ruhe, laufende Kurse und Wortlaut bleiben, wie sie sind (Pläne 0048, 0061 und 0068).
+- Abruf, Zuordnung der IDs, Ruhe und laufende Kurse bleiben, wie sie sind (Pläne 0048, 0061 und 0068). Der Abgleich zwischen den Einheiten eines Anbieters und der Wortlaut ändern sich nur dort, wo es der erste Trockenlauf verlangte (E8, E10).
 - Kein Schlüssel des Anbieters am Angebot. Er kam nur aus dem festen Leser. Mit Fundstellen braucht ihn der Alltag nicht, denn ein unverändertes Angebot wird nicht mehr neu zugeordnet.
 - „Unbekannt“ für Kosten und Anmeldung: 133 von 355 Angeboten stehen als kostenpflichtig da, ohne dass ein Preis bekannt ist. Das betrifft auch die Oberfläche und kommt nach `docs/ideas.md`.
 - Die Korrekturdatei und der Vorrang zwischen zwei Seiten bleiben in Plan 0065, Stufe 3.
@@ -250,6 +251,11 @@ Neues Modul `answer.ts` mit dem Antwortschema:
 
 Gemessen an 641 Fundstellen aus 15 Nächten schlagen die Punkte 8 bis 10 bei 62 an. Rund ein Drittel davon sind echte Fehler; sonst fehlte in `lines` meist nur die Überschrift „Kurse mit Baby“. Das Alter prüft niemand: Dafür gibt es zu viele Schreibweisen („geb. Juli–Sept. 2026“).
 
+**Vertippte Jahre.** Rund um Neujahr steht an neuen Terminen oft noch das alte Jahr. Das Modell hält sie dann für vorbei, oder ein Tag gilt als nicht belegt. Zwei Regeln helfen, beide ohne Änderung an der Anleitung:
+
+- Steht direkt vor einem Tag mit Jahr ein Wochentag, der erst im nächsten Jahr passt („Freitag 15.01.2026“ ist ein Donnerstag, 2027 stimmt es), gilt auch dieser Tag als genannt (`yearSlips` in `text-dates.ts`). Sagt das Modell `vorbei`, geht die Zeile mit diesem Hinweis einmal zurück. Das gilt nur, wenn der gemeinte Tag höchstens ein halbes Jahr entfernt ist. „Samstag, 2. Oktober 2026“ am 11.10.2026 ist vorbei, da ist der Wochentag falsch. Ebenso, wenn in derselben Zeile ein richtiger, früherer Tag davor steht („Fr 09.01.2026 – Fr 19.03.2026“). In 1.220 Seitentexten vom 12. bis 27.12. kommt das viermal vor, dreimal war das Jahr vertippt.
+- Nennt eine Liste denselben Tag mit einem anderen Jahr und liegt er höchstens 31 Tage neben einem Termin, der so dasteht, ist er belegt: „13.1.2027 / 18.1. / 27.1. / 3.2.2026“ (`isSlip` in `evidence.ts`).
+
 **Fehlt der Ort im Katalog,** kann das Modell nichts dafür. Nennt die Fundstelle eine Anschrift der Gegend („Hirschenstr. 27, 90762 Fürth“) und weder Straße noch Postleitzahl eines Orts, den der Katalog kennt, entfällt das Angebot (`fremd`), und der Bericht nennt die Postleitzahl. Am Hauptort stünde es unter einer falschen Adresse, und Eltern führen vergeblich hin. Eine Anschrift ist es, wenn hinter der Postleitzahl eine Stadt der Regionen steht (`REGIONS`). In einem Ort des Umlands muss eine Straße davor stehen, sonst sähen Kurs- und Telefonnummern genauso aus. Gemessen an 1.191 Fundstellen der Simulation: 21 Treffer, alle richtig, alle an zwei Kursorten in Fürth. Beide stehen seitdem im Katalog; danach schlug die Regel nicht mehr an. Stimmt die Straße und nur die Postleitzahl nicht, bleibt das Angebot, und der Bericht nennt sie; so fiel eine falsche Postleitzahl im Katalog auf.
 
 ### E8 – Was der Code selbst setzt
@@ -260,7 +266,7 @@ Gemessen an 641 Fundstellen aus 15 Nächten schlagen die Punkte 8 bis 10 bei 62 
 - **Terminlisten auf gewöhnlichen Seiten:** Hat die neue Liste mindestens einen Termin mit der alten gemeinsam, bleiben die alten Termine bis heute ebenfalls. 3 von 19 geänderten Listen strichen den heutigen Tag schon am Morgen.
 - **`sourceUrl`:** die Adresse aus der Überschrift über der Fundstelle, bei einem Kandidaten seine `detailUrl`. `via` kommt ebenso aus dem Kandidaten.
 - **`url`** wählt das Modell. Bei Reihen folgt sie dem Link im Kopf, wenn sich beide nur in Zahlen unterscheiden, damit sie nicht auf einen vergangenen Termin zeigt. Beides gilt auch in Nächten ohne Neues.
-- **Kurs mit Ende und Anzahl** („30.04.–18.06., 6 Einheiten“): Nennt das Modell nur die Anzahl, liest der Code den Zeitraum aus der Detailseite des Kurses, sonst aus seinen Zeilen (`withStatedSpan` in `schedule.ts`), auch aus Datenfeldern wie `"start"` und `"end"`. Er gilt nur, wenn die Anzahl hineinpasst: „Winterblock 11.01.–26.03., montags, 8 Treffen“ nennt den Block, nicht den Kurs. Gibt das Modell zu einem laufenden Kurs den nächsten Termin als Beginn an, zählt die Anzahl trotzdem ab dem ersten. Dann verrät sie, was ausfällt (`fitCount`): nur Feiertage und Weihnachten, oder alle Ferien. Am ersten und am letzten Tag findet der Kurs auch in den Schulferien statt, aber nicht an einem Feiertag oder an Silvester, denn „01.10.–31.12.“ meint nur das Quartal. Geht nichts auf, gelten das Ende und die Ferienregel unten; passt die Anzahl gar nicht in den Zeitraum, gilt, was zuerst erreicht ist. Ohne das endeten zwölf Winterkurse zu früh, denn das Modell nannte meist nur die Anzahl. Von 47 Kursen der Simulation, die Anfang, Ende und Anzahl nennen, geht sie bei 46 genau auf, und bei keinem nur dann, wenn er auch an Feiertagen oder über Weihnachten liefe. Beim letzten widerspricht sich die Seite.
+- **Kurs mit Ende und Anzahl** („30.04.–18.06., 6 Einheiten“): Nennt das Modell nur die Anzahl, liest der Code den Zeitraum aus der Detailseite des Kurses, sonst aus seinen Zeilen (`withStatedSpan` in `schedule.ts`), auch aus Datenfeldern wie `"start"` und `"end"`. Er gilt nur, wenn die Anzahl hineinpasst: „Winterblock 11.01.–26.03., montags, 8 Treffen“ nennt den Block, nicht den Kurs. Gibt das Modell zu einem laufenden Kurs den nächsten Termin als Beginn an, zählt die Anzahl trotzdem ab dem ersten. Dann verrät sie, was ausfällt (`fitCount`): nur Feiertage und Weihnachten, alle Ferien oder nichts. „Nichts“ gilt nur, wenn die Anzahl als solche dasteht („insgesamt 8 Einheiten“, `statedCounts` in `text-dates.ts`; „10 Stunden“ ist eine Dauer): Rechnet das Modell sie aus Anfang und Ende aus, geht diese Lesart immer auf. Übersieht das Modell die Anzahl, gilt die einzige, die in den Zeilen des Kurses steht, sofern sie aufgeht; Wunderwerk zeigte sonst acht statt sechs Schwimmtermine. Am ersten und am letzten Tag findet der Kurs auch in den Schulferien statt, aber nicht an einem Feiertag oder an Silvester, denn „01.10.–31.12.“ meint nur das Quartal. Geht nichts auf, gelten das Ende und die Ferienregel unten; passt die Anzahl gar nicht in den Zeitraum, gilt, was zuerst erreicht ist. Ohne das endeten zwölf Winterkurse zu früh, denn das Modell nannte meist nur die Anzahl. Von 47 Kursen der Simulation, die Anfang, Ende und Anzahl nennen, geht sie bei 46 genau auf, und bei keinem nur dann, wenn er auch an Feiertagen oder über Weihnachten liefe. Beim letzten widerspricht sich die Seite. Dass es das trotzdem gibt, zeigte erst der letzte Eval-Lauf: Ein Yogakurs zählt „11.11.–30.12. (insgesamt 8 Einheiten)“ selbst mit dem 30.12.
 - **Kurs ohne belegten Beginn** (`stated-start.ts`, bisher nur für Kurse ohne Ende): „freitags 9:15 Uhr, 5 Einheiten“ nennt keinen ersten Tag. Kannte ihn die letzte Lesung, gelten deren Termine weiter, sonst ist es eine Wochengruppe ohne Ende. Nennen die eigenen Zeilen einen vergangenen Tag mit dem passenden Wochentag, ist das der Beginn.
 - **Ferien, wenn die Seite dazu schweigt:** Nur an 25 Stellen im ganzen Katalog sagt ein Anbieter etwas zu den Ferien. Sonst riet das Modell, bei der Familienbox 24-mal ja und 24-mal nein. Die Regel der bisherigen Anleitung setzt jetzt der Code (`holidayPause` in `schedule.ts`): Kommt das Wort „Ferien“ auf der Seite nicht vor, pausiert ein regelmäßiges Angebot in allen Ferien und an Feiertagen. Ein Kurs mit festen Tagen fällt nur an Feiertagen und von Heiligabend bis Dreikönig aus. Krabbelgottesdienst, Theater, Konzert, Kino und Museum finden immer statt. Das entscheidet das Thema und nicht die Kategorie, denn „Kultur & Kreativ“ enthält auch Malgruppen. Zuerst muss feststehen, ob es ein Kurs oder eine Gruppe ist (`stated-start.ts`), dann greift die Regel. Nennt die Seite die Ferien, gilt, was das Modell daraus liest. Grund für diese Richtung: Vor verschlossener Tür zu stehen ist schlimmer, als einen Termin nicht zu sehen. Dafür spricht auch, was Anbieter tun, die ihre Tage einzeln aufzählen (Tabelle unten). Das ändert 66 von 252 Wochenregeln im Bestand: 35 regelmäßige Angebote verlieren zusammen 507 Termine, 31 Kurse gewinnen 127 und verlieren 24. **Es ist eine neue Produktentscheidung:** Sie bekommt einen eigenen Commit, der Trockenlauf zählt sie getrennt, und der Bericht an den Nutzer nennt sie, damit er widersprechen kann.
 
@@ -272,7 +278,10 @@ Gemessen an 641 Fundstellen aus 15 Nächten schlagen die Punkte 8 bis 10 bei 62 
   Die Grenze an Heiligabend passt: Vom 18. bis zum 23.12. finden 42 von 45 aufgezählten Terminen statt.
 
 - **Ein Sammelkalender nennt nur den ersten Tag:** Bei „Sieben Dienstage bis 16. März“ steht oft nur der 02.02. im Kalender. Dann gilt die Regel, die das Modell aus dem Text liest, wenn sie diesen Tag trifft und ihr Ende im Eintrag steht (`goesOn` in `compose.ts`). Nennt der Kalender mehrere Tage, gilt seine Liste.
-- **Reihenfolge und Dubletten:** erst die bekannten Angebote in alter Reihenfolge, dann neue. `mergeParts` entfernt ein neues Angebot, das einem bekannten gleicht; seine Zeilen gehen an das bekannte. Im Build vereinigt sie auch die Seiten eines Anbieters. Bei einem einzelnen Termin genügt ihr jetzt ein Alter, das im anderen liegt („0–3“ und „0–4 Jahre“), wenn die Titel mehr als ein Wort teilen; bei Gruppen und Kursen muss es gleich sein, denn daran unterscheiden sich Parallelgruppen.
+- **Reihenfolge und Dubletten:** erst die bekannten Angebote in alter Reihenfolge, dann neue. `mergeParts` entfernt ein neues Angebot, das einem bekannten gleicht; seine Zeilen gehen an das bekannte. Im Build vereinigt sie auch die Seiten eines Anbieters.
+- **Dieselbe Stelle auf zwei Seiten:** Viele Anbieter führen einen Kurs in mehreren Listen, und das Modell liest auf jeder einen anderen Titel oder ein anderes Alter. Bisher verglich `matchUnits` (`units.ts`) die Kernwörter der Titel. Jetzt genügt ein ähnlicher Titel, wenn jede Zeile der kürzeren Fundstelle auch in der längeren steht und mindestens eine davon auf beiden Seiten nur zu diesem Angebot gehört (`samePassage` in `passages.ts`). Ort und Termine müssen passen, Alter und Gruppenname dürfen sich nicht widersprechen. Der ähnliche Titel bleibt nötig, denn eine Zeile kann zwei Gruppen nennen („Stillcafé und Spielgruppe: montags 9:30–11 Uhr“). Gemessen an 1.230 Ständen der Simulation: Dasselbe Angebot teilt mindestens 95 % der Zeilen, zwei verschiedene am selben Ort höchstens die Hälfte. Verlangt sind trotzdem alle Zeilen, denn eine abweichende kann der Name der Parallelgruppe sein. 86 Paare standen an derselben Stelle, alle mit ähnlichem Titel, und in 15 Nächten wechselte keines den Befund. Das ersetzt eine Regel nach gemeinsamen Wörtern im Titel aus dem ersten Entwurf: Sie übersah im Trockenlauf einen Vortrag, den das Modell auf zwei Seiten verschieden betitelte und verschiedenen Altersgruppen zuordnete.
+- **Kein stilles Zusammenlegen:** Zeigt der Bestand zwei Fassungen als zwei Angebote, legt `matchUnits` sie nicht mehr zusammen, denn eine ID geht nur über das ID-Gate. Bisher konnte das geschehen, ohne dass sich eine Seite änderte. In der Simulation verschwand so am 19.12. ein Massagekurs mit fünf genauen Terminen zugunsten einer Übersicht, die nur „freitags 11:15 Uhr“ sagt; bis zum Tag davor hatte sie den vorigen Kurs getroffen. Das war eine von 22 IDs, die in 15 Nächten mit künftigen Terminen wegfielen. Der Preis: Eine Dublette, die schon im Bestand steht, bleibt dort, bis es eine Rangfolge zwischen den Quellen gibt (Plan 0065, Stufe 3) oder ein Mensch sie auflöst.
+- **Fällt eine Dublette weg, geht ihr ID-Erbe über** (`inheritIds` in `raw.ts`). Sonst verlor die Familienbox drei IDs, die der Richter gerade gerettet hatte: Ihr Stundenplan steht auf zwei Seiten, und das Erbe hing an der Fassung, die wegfiel. Die ganze Seite blieb deshalb gehalten.
 - **Erst ab 3 Jahren:** Beginnt das Alter bei 36 Monaten oder später, fällt das Angebot weg (`ab-3`), auch ein bekanntes. Sechs Theaterstücke standen sonst im Bestand.
 - Ein Angebot ohne Termin ab heute entfällt bei der nächsten Lesung, und seine Zeilen bekommen den Grund `vorbei`. Das Modell wird danach nicht gefragt.
 
@@ -304,7 +313,9 @@ Ganz gelesen wird, wenn
 
 **Eine Änderung an Anleitung, Schema, Modell oder Abrufart liest nichts mehr von selbst neu.** Heute stößt jeder Buchstabe im Prompt eine Neulesung aller Seiten an. Künftig entscheidet das ein Mensch. Der Pin-Test des Seitentexts bleibt und rät bei Rot zu `--neu-lesen alle`.
 
-**Das ID-Gate** (ADR 0041) prüft weiter alles, was an uns liegen kann: jede ganze Lesung einer Einheit mit Vorgeschichte, das erste Ergebnis mit einer neuen Fassung (`partsHash`, `INPUT_EPOCH = 2`), auch wenn es eine Folgelesung ist, und jedes gehaltene Ergebnis, das wieder vorliegt. Eine gewöhnliche Folgelesung prüft es nicht, wie heute eine geänderte Seite. Den Wortlaut setzt nur eine ganze Lesung neu (ADR 0046, Punkt 6).
+**Das ID-Gate** (ADR 0041) prüft weiter alles, was an uns liegen kann: jede ganze Lesung einer Einheit mit Vorgeschichte, das erste Ergebnis mit einer neuen Fassung (`partsHash`, `INPUT_EPOCH = 2`), auch wenn es eine Folgelesung ist, und jedes gehaltene Ergebnis, das wieder vorliegt. Eine gewöhnliche Folgelesung prüft es nicht, wie heute eine geänderte Seite.
+
+**Den Wortlaut setzt nur eine ganze Lesung neu, und nur dort, wo sie etwas neu formuliert** (ADR 0046, Punkt 6; `keepWording` in `wording.ts`). Bestätigt sie ein bekanntes Angebot, bleibt der gezeigte Titel, und es gelten nur ihre Kategorie und Themen. Im ersten Trockenlauf wechselten sonst 70 Titel, 66 davon, obwohl das Modell das Angebot nur bestätigt hatte: Es sprang der zuletzt gelesene Titel an die Stelle des gezeigten. Mit der Regel sind es auf denselben Daten sechs, jeder mit einem Grund.
 
 ### E11 – Kontrolllesung (eigener Schritt nach der Umstellung)
 
@@ -316,6 +327,7 @@ Mit Fundstellen bleibt ein Fehler der ersten Lesung stehen, bis sich die Seite a
 - Der Bericht nennt, wie oft beide Lesungen übereinstimmen. Das ist die erste laufende Messung der Qualität, auch für neue Städte.
 - Den Tag merkt sich ein eigenes Feld (`checked` in `read`), denn `whole` steuert das Gate.
 - Sie ersetzt „leere Seiten monatlich nachlesen“ (Plan 0065, Stufe 5), und sie findet Termine, die beim ersten Lesen noch hinter dem Horizont lagen.
+- **Welches Modell kontrolliert,** ist offen. Zwei Eval-Läufe derselben Fassung nannten in 19 von 20 Fällen genau dieselben Termine, auch in den Fällen, die nicht ganz stimmen. Eine zweite Lesung mit demselben Modell findet also Zufallsfehler, aber kaum Missverständnisse. Dafür spricht ein anderes Modell.
 - Der Schritt bekommt einen eigenen Plan, sobald die Zahlen der ersten Nächte da sind.
 
 ### E12 – Eine Anleitung ohne Ortsbezug
@@ -392,9 +404,11 @@ Jeder Schritt endet mit grünem `pnpm verify`. E2E lokal nach `CLAUDE.md`; A än
 | Nachricht | Umkreis, Zusammenfassen, Überschriften mit Wochentag, nur Teile mit Neuem, Nummern über alle Teile durchgehend, Nachfrage |
 | Antwort | jede Regel aus E6 und E7 mit einem Fall, der anschlägt, und einem, der es nicht tut; Verwechslung zweier ähnlicher Kurse; ungültige Wiederholung nach gültiger erster Antwort |
 | Was der Code setzt | Termine aus Zeilen, auch bei `gleich`; Links in Nächten ohne Neues, auch wenn der erste Termin vorbei ist; Kurs ohne Beginn |
-| Kurs mit Ende und Anzahl | Ende aus der Zeile und aus der Detailseite, über den Jahreswechsel, zwei widersprüchliche Zeiträume; je ein Kurs, bei dem nichts, Feiertage samt Weihnachten oder alle Ferien ausfallen; erster und letzter Tag in den Ferien; Anzahl, die nie aufgeht |
+| Kurs mit Ende und Anzahl | Ende aus der Zeile und aus der Detailseite, über den Jahreswechsel, zwei widersprüchliche Zeiträume; je ein Kurs, bei dem nichts, Feiertage samt Weihnachten oder alle Ferien ausfallen; „nichts“ mit genannter und mit errechneter Anzahl; eine Anzahl, die das Modell übersah; erster und letzter Tag in den Ferien; Anzahl, die nie aufgeht |
 | Ferien | Die Seite schweigt: Treff, Kurs mit festen Tagen, Kurs ohne Ende, Gottesdienst und Theater je ein Fall. Die Seite nennt Ferien: Es gilt die gelesene Angabe. „Ferienprogramm“ zählt nicht als Angabe. |
-| Dubletten aus zwei Seiten | Vortrag mit verträglichem Alter ist einer, mit überlappendem bleiben zwei; Kurse brauchen gleiches Alter |
+| Dubletten aus zwei Seiten | gleiche Stelle mit ähnlichen Titeln ist ein Angebot; mit einer anderen Zeile, ohne eigene Zeile oder mit fremdem Titel sind es zwei; gleich gebaute vereinigt `mergeParts`; der Bestand zeigt eines, beide oder eines unter neuem Titel; zweite Nacht mit gleichem Titel; andere Zeit, anderer Gruppenname, anderes Alter; eine Lesung ohne Fundstellen; das ID-Erbe geht über, auch in einer ganzen Nacht mit Richter |
+| Vertipptes Jahr | Wochentag passt erst im nächsten Jahr, passt nie, steht in der Zeile darüber, Tag erst kurz vorbei; Zeitraum mit richtigem Anfang, vor und nach dem falschen Tag; ein falsches Jahr in einer Liste, mit und ohne Nachbartermin |
+| Wortlaut nach einer ganzen Lesung | bestätigt, neu formuliert, gezeigter Titel stimmt nicht mehr |
 | Nur der erste Tag im Kalender | Ende im Text (auch wenn das Angebot später nur bestätigt wird), kein Ende im Text, mehrere Tage in der Liste, Regel trifft den Tag nicht |
 | Reihenfolge in `planRefresh` | je Punkt aus E9 ein Fall, dazu zweiter Einbruch mit und ohne geänderte Seite, `held` mit und ohne neue Seite, erzwungene Lesung vor `held` und `pending`, fehlende Detailseite kommt wieder |
 | Mehrere Nächte | Nacht 1 ganz, Nacht 2 eine geänderte Zeile (ein kurzer Aufruf, übrige Angebote wörtlich gleich), Nacht 3 nichts (kein Aufruf), Nacht 4 Kurs weg (kein Aufruf), Nacht 5 neue Anleitung (kein Aufruf, Gate beim nächsten Ergebnis) |
@@ -407,14 +421,61 @@ Jeder Schritt endet mit grünem `pnpm verify`. E2E lokal nach `CLAUDE.md`; A än
 
 ## Abnahme
 
-1. **Nachspielen:** Bestand aller 57 Nächte mit und ohne die Schritte A bis D gleich.
+1. **Nachspielen:** Bestand aller 57 Nächte mit und ohne die Schritte A bis D gleich. (Erfüllt. Danach kam eine gewollte Änderung dazu, siehe „Ergebnis des ersten Trockenlaufs“.)
 2. **Trockenlauf über alle Einheiten:** Jede verlorene ID ist erklärt (Kurs weg, Dublette, Korrektur im Katalog). Keine Einheit scheitert, die heute gelesen wird.
 3. **Jedes `weg`** im Trockenlauf wird von Hand gegen die Seite geprüft, dazu 30 zufällige Angebote und alle Anbieter mit mehr als zwei geänderten Angeboten. Termine, Preis, Alter und Ort stimmen, oder der Fehler stand schon im alten Bestand.
 4. **Kalender:** Bei jeder Reihe stimmen die Termine mit dem Kalender überein.
 5. **Eval:** In zwei vollen Läufen mit der endgültigen Fassung zusammen mindestens 91 % der erwarteten Termine gefunden und mindestens 89 % der gelieferten richtig. Das sind die schwächeren der beiden bisherigen Werte.
-6. **Zweiter Trockenlauf** auf dem Stand des ersten: Seiten ohne Neues brauchen keinen Aufruf, kein Angebot mit unveränderter Fundstelle ändert sich.
+6. **Zweiter Trockenlauf** auf dem Stand des ersten: Seiten ohne Neues brauchen keinen Aufruf, kein Angebot mit unveränderter Fundstelle ändert sich, und keine neue ID teilt Anbieter, Ort und Beginn mit einem Angebot, das schon dasteht.
 7. **Drei Nächte auf `main`:** im Mittel höchstens 25 Aufrufe, kein unerklärter ID-Verlust.
 8. **Neues kommt an:** Alle Kurse, die in diesen Nächten neu auf fünf ausgewählten Seiten stehen, sind am nächsten Morgen im Bestand.
+
+## Ergebnis des ersten Trockenlaufs
+
+Lauf `52081526214` vom 2026-12-27, Code `6e5d0cb1`, alle 82 Anbieter, verglichen mit dem Bestand desselben Morgens:
+
+| | |
+|---|---|
+| Gelesen | 187 Seiten ganz. Nicht abrufbar waren nur eine Seite des BRK (404 seit dem 15.12.) und das Staatstheater (`robots.txt` seit dem 18.12. nicht erreichbar), beide auch live. |
+| Aufwand | 258 Aufrufe, 51 Minuten, 2,96 $, davon 1,75 $ für 14 Schiedsfragen |
+| Angebote | 366 → 375. 362 behalten ihre ID, 4 fallen weg, 13 sind neu. |
+| Termine | 6.460 → 5.940, vor allem durch die Ferienregel (E8) |
+| Vom ID-Gate gehalten | fünf Seiten, eine davon schon seit Oktober |
+| Vom Einbruchschutz zurückgestellt | sechs Seiten bei fünf Anbietern. Fünf Einbrüche sind richtig, der bei Studio Herzschlag ist ein Fehlalarm; er kostet eine Nacht. |
+
+**Von Hand geprüft** (Abnahme 2 bis 4):
+
+- **Weggefallen (4):** die `MilchZeit`-Seite der FBS (E1), zwei erfundene Reihen von Eva Kauper (eine davon ersetzt der richtige Kurs unter neuer ID) und eine Dublette derselben Hebamme.
+- **Neu (13):** elf sind echt, darunter sechs Schwimmkurse der Schule Ohana, die live fehlen. Eines war eine Dublette (unten), und ein Kurs aus einem PDF steht neben den genaueren Angaben desselben Anbieters.
+- **30 zufällige Angebote:** Alle 30 stimmen mit ihrer Seite überein.
+- **Kalender:** 52 Angebote mit 723 Terminen, 48 gleichen dem Kalender genau. Vier nennen mehr Termine, weil der Kalender dort nur den ersten Tag führt („Sieben Dienstage bis 16. März“).
+- **Kurse mit genannter Anzahl:** 8 von 153 weichen ab. Sieben im Studio Herzschlag zeigen neun statt acht Termine, weil keine Lesart aufgeht. Einem bei Happy Bellies fehlt einer von zehn, weil die Seite denselben Tag zweimal nennt.
+- **Teil B von Plan 0070:** Post SV, vhs Fürth, Evi Reich, Eva Kauper und Kobielski genau wie dort verlangt. Die Familienbox war gehalten und wird im zweiten Trockenlauf geprüft.
+- **Sechs offene Einwände:** alle unbegründet, etwa weil eine Seite „von 930-11.00“ schreibt.
+
+**Fehler, die erst dieser Vergleich zeigte.** Alle sind allgemein behoben und haben einen Test:
+
+| Fehler | Gegenmittel |
+|---|---|
+| Das Archiv der Rohseiten ließ sich nicht mehr öffnen, sobald Detailseiten darin lagen | `packPages` schreibt nur Felder, die das Archiv kennt (`scripts/pipeline/io/raw-pages.ts`) |
+| Die Familienbox blieb gehalten, obwohl der Richter alle drei IDs gerettet hatte | E8, „Fällt eine Dublette weg“ |
+| Ein Schwimmkurs fiel weg und einer Babymassage fehlte ein Termin, weil die Seite das Jahr vertippt | E7, „Vertippte Jahre“ |
+| Ein Schwimmkurs mit „6 Einheiten“ zeigte acht Termine, weil das Modell die Anzahl übersah | E8, „Kurs mit Ende und Anzahl“ |
+| Derselbe Vortrag stand unter zwei Titeln da | E8, „Dieselbe Stelle auf zwei Seiten“ |
+| 66 Titel wechselten, obwohl das Modell die Angebote nur bestätigt hatte | E10 |
+
+Auf denselben Antworten nachgerechnet, ändert der Code danach sechs statt 70 Titel. Das Nachspielen der 57 Nächte blieb mit allem aus dieser Tabelle bitgleich. Regeln, die Fundstellen brauchen, prüft es aber nicht, denn alte Stände kennen keine. Dafür dienen die 15 simulierten Nächte, hintereinander gebaut.
+
+Eine Regel kam danach dazu, sie steht in E8:
+
+- **„Kein stilles Zusammenlegen“** nach dem dritten Architektur-Review. Auf den Antworten des Trockenlaufs ändert sie nichts, in der Simulation rettet sie den Massagekurs. Das Nachspielen weicht dadurch ab, vor allem bei der FBS, deren Seiten der alte Nachtlauf dauernd neu las: 138 statt 137 verlorene IDs und 56 statt 58, die fälschlich als neu galten.
+
+**Braucht einen Menschen:**
+
+- **CVJM Gostenhof:** Der Mini-Club steht heute dreimal im Bestand. Der Kalender nennt ihn jetzt als eine Reihe, der Richter sagt `unklar`, und die Seite bleibt gehalten. Bei der Umstellung kommt der Anbieter nach `data/id-hinnehmen.yaml`.
+- **Mütterzentrum Fürth:** Die Seite wirbt bei der offenen Krabbelgruppe noch mit dem Geburtsjahr 2022. Das Modell streicht sie, der Richter ist unsicher, sie bleibt. Das ist ein Fall für die Korrekturdatei (Plan 0065, Stufe 3).
+- **Staatstheater:** Ein Kinderkonzert ohne Altersangabe, gehalten seit dem 31.10.
+- **Dubletten, die es schon heute gibt:** Bei Melanchthon, beim CVJM und bei Zoff + Harmonie nennen eigener Kalender und Sammelkalender dasselbe Angebot. Bei Martha-Maria steht ein Kurs aus einem PDF neben den genauen Kursterminen. Dafür fehlt die Rangfolge zwischen den Quellen (Plan 0065, Stufe 3).
 
 ## Risiken
 

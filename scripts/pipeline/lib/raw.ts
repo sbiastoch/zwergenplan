@@ -57,6 +57,14 @@ export const RawEvent = OfferFields.pick({
 });
 export type RawEvent = z.infer<typeof RawEvent>;
 
+/**
+ * Das Event, wenn ein zweites wegfällt, weil es dasselbe Angebot ist: Sein ID-Erbe geht mit über, das eigene gilt vor.
+ * Sonst verliert ein Stundenplan, der auf zwei Seiten steht, die IDs, die der Richter der zweiten zugesprochen hat.
+ * Erben beide für denselben Tag verschiedene IDs, fehlt danach eine; das ID-Gate prüft nach und hält dann die Einheit.
+ */
+export const inheritIds = <T extends Pick<RawEvent, "keepIds">>(e: T, dropped: Pick<RawEvent, "keepIds">): T =>
+  dropped.keepIds ? { ...e, keepIds: { ...dropped.keepIds, ...e.keepIds } } : e;
+
 /** Kurs mit einer Wochen- oder Monatsregel, zu der die Quelle weder Enddatum noch Anzahl nennt (Plan 0068, E1) */
 export const isOpenCourse = ({ format, schedule: s }: Pick<RawEvent, "format" | "schedule">): boolean =>
   format === "kurs" && s.kind !== "dates" && s.until === undefined && s.count === undefined;

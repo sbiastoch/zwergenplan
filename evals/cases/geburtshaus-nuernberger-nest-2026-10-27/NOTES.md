@@ -13,10 +13,11 @@ Jeder Kurs der Hebamio-Liste (Seite 2) mit Kurstyp, Kursort und Terminen gegen d
 
 ## Korrekturen gegenüber dem Bestand
 
-Keine. Der Entwurf aus `data/offers.json` vom 2026-10-26 (Stand beim Einfrieren am 2026-10-27) stimmt mit dem Text überein.
+- Der Entwurf aus `data/offers.json` vom 2026-10-26 (Stand beim Einfrieren am 2026-10-27) stimmt mit dem Text überein, bis auf einen Ort.
+- Postpartum Recovery Class ab 22.2.2027 (`aprc39ll`): Der Text nennt „location: Karolinenstraße 1A - 90402 Nürnberg“, der Bestand zeigte den Kurs am Geburtshaus (90489). Er steht seit 2026-12-27 unter `excluded`: Was an einem Ort stattfindet, den der Katalog nicht kennt, entfällt, statt am falschen zu stehen (Plan 0071, E7). Aufgefallen ist es, als die Pipeline den Kurs nach dieser Regel wegließ und das Eval ihn vermisste.
 
 ## Grenzfälle
 
 - Weggelassen, weil für Schwangere: alle Geburtsvorbereitungskurse (Hebamio und Wochenendkurse auf Seite 1), Stillvorbereitungsseminar (Seite 4, ohnehin vergangen), Schwangerschaftsyoga.
 - Weggelassen, weil ohne künftigen Termin: Kindernotfallkurs (16.10.2026), Babymassage („pausiert bis Oktober 2026“), B(r)eikosteinführung und Bewegung und Empowerment für Mamas (ohne Termine), Mama Fitness in English („coming up soon“), Entspannung mit PMR (7.12., Onlinekurs für Erwachsene).
-- Ort: Der Katalog kennt nur den Ort des Geburtshauses; Kurse in der Hebammenpraxis Bauersachs und online stehen dort wie im Bestand.
+- Ort: Der Katalog kennt nur den Ort des Geburtshauses; Kurse in der Hebammenpraxis Bauersachs und online stehen dort wie im Bestand, denn eine andere Anschrift nennt der Text zu ihnen nicht.

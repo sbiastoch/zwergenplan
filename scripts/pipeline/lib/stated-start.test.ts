@@ -87,8 +87,12 @@ describe("evidencedPart", () => {
   });
 
   it("nennt die Seite ein Jahr, muss es stimmen: Der Kurs vom letzten Januar belegt keinen im nächsten", () => {
-    expect(part("Freitag 15.01.2026 10:45")).toEqual(GROUP);
-    expect(part("Freitag 15.01.2026 und wieder ab 15.01.2027")).toEqual(onlyStart("2027-01-15T10:45"));
+    expect(part("Donnerstag 15.01.2026 10:45")).toEqual(GROUP);
+    expect(part("Donnerstag 15.01.2026 und wieder ab 15.01.2027")).toEqual(onlyStart("2027-01-15T10:45"));
+  });
+
+  it("Passt der Wochentag nur im nächsten Jahr, ist das Jahr vertippt: Der Beginn ist belegt", () => {
+    expect(part("Freitag 15.01.2026 10:45")).toEqual(onlyStart("2027-01-15T10:45"));
   });
 
   it("Monatsregel", () => {

@@ -124,6 +124,18 @@ describe("complaintsOf: Gründe, die der Text widerlegt", () => {
     expect(complaints(["Fr 16.10. 10 Uhr"], [], { 3: "vorbei" })).toEqual([]);
   });
 
+  it("vorbei, aber der Wochentag passt erst ins nächste Jahr (gemessen: „Freitag 15.01.2026“ für 2027)", () => {
+    expect(complaints(["Freitag 15.01.2026", "Donnerstag 15.01.2026"], [], { 3: "vorbei", 4: "vorbei" })).toEqual([
+      "Zeile 3 („Freitag 15.01.2026“): vorbei, aber der Wochentag passt nur zum 2027-01-15; ist das Jahr vertippt, kommt der Termin erst noch",
+    ]);
+    // auch im nächsten Jahr schon vorbei
+    expect(complaints(["Donnerstag 15.01.2025"], [], { 3: "vorbei" })).toEqual([]);
+    // Der Zeitraum beginnt mit einem richtigen Tag desselben Jahres: Da ist eher der Wochentag falsch
+    expect(complaints(["Fr 09.01.2026 – Fr 19.03.2026"], [], { 3: "vorbei" })).toEqual([]);
+    // Erst drei Tage her: ebenso
+    expect(complaints(["Samstag, 2. Oktober 2026"], [], { 3: "vorbei" })).toEqual([]);
+  });
+
   it("kein Kinderangebot, aber die Zeile nennt eines", () => {
     expect(complaints(["Babymassage, Mo 9 Uhr"], [], { 3: "kein-kinderangebot" })).toEqual([
       "Zeile 3 („Babymassage, Mo 9 Uhr“): kein-kinderangebot, aber die Zeile nennt etwas für kleine Kinder",

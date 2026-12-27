@@ -81,8 +81,38 @@ const pad = (n: number | string) => String(n).padStart(2, "0");
 const dayOf = (year: string | undefined, month: number, day: number) =>
   `${year ? `${year.length === 2 ? "20" : ""}${year}-` : ""}${pad(month)}-${pad(day)}`;
 
-/** Alle Tage, die der Text nennt: `JJJJ-MM-TT`, ohne Jahr `MM-TT`; auf Kursseiten steht es oft nicht dabei */
+/** Ein Wort direkt vor einem Tag mit Jahr: „Freitag 15.01.2026“, „Fr., den 15. Januar 2026“ */
+const WORD_AND_DAY =
+  /(?<!\p{L})(\p{L}{2,11})[.,:]{0,2}\s*(?:(?:den|dem|am|ab)\s+)?(\d{1,2}\.\s?(?:\d{1,2}\.|\p{L}+\.?)\s?(?:\d{4}|\d{2})(?!\d))/gu;
+/**
+ * Rund um Neujahr steht an neuen Terminen oft noch das alte Jahr: Der 15.01.2026 ist ein Donnerstag, der „Freitag
+ * 15.01.2026“ liegt also in 2027. Gibt den Tag im nächsten Jahr, wenn der Wochentag davor nur zu ihm passt; ohne den
+ * Wochentag der Zeile darüber. Beginnt der Zeitraum mit einem richtigen Tag desselben Jahres („Fr 09.01.2026 – Fr
+ * 19.03.2026“), ist eher der Wochentag falsch. (Gemessen an 82 Anbietern und 16 Nächten: vier Angaben, bei dreien war
+ * das Jahr vertippt.)
+ */
+export const yearSlips = (text: string): string[] =>
+  text.split("\n").flatMap((line) => {
+    let right: string | undefined;
+    return [...line.matchAll(WORD_AND_DAY)].flatMap(([, word = "", date = ""]) => {
+      const weekday = WEEKDAY_NAMES.findIndex(({ short, long }) => short.test(word) || long.test(word)) + 1;
+      const [printed = ""] = weekday ? printedDays(date) : [];
+      if (printed.length !== 10) return [];
+      const falls = (day: string) => isIsoDate(day) && isoWeekday(day) === weekday;
+      if (falls(printed)) right = printed;
+      const next = `${Number(printed.slice(0, 4)) + 1}${printed.slice(4)}`;
+      return falls(printed) || !falls(next) || (right && right < printed) ? [] : [next];
+    });
+  });
+
+/** Alle Tage, die der Text nennt; ist nur das Jahr vertippt, auch der gemeinte */
 export function statedDays(source: string): Set<string> {
+  const text = source.replace(PAGE_CLOCK, " ");
+  return new Set([...printedDays(text), ...yearSlips(text)]);
+}
+
+/** Die Tage, die so dastehen: `JJJJ-MM-TT`, ohne Jahr `MM-TT`; auf Kursseiten steht es oft nicht dabei */
+export function printedDays(source: string): Set<string> {
   const text = source.replace(PAGE_CLOCK, " ");
   return new Set([
     ...textDates(text).map(({ year, month, day }) => dayOf(year, month, day)),
@@ -90,7 +120,7 @@ export function statedDays(source: string): Set<string> {
     ...[...text.matchAll(SPAN_START)].map((m) => dayOf(undefined, Number(m[2]), Number(m[1]))),
     ...[...text.matchAll(ISO_DAY)].map((m) => dayOf(m[1], Number(m[2] ?? m[4]), Number(m[3] ?? m[5]))),
     ...[...text.matchAll(LISTED)].flatMap(([, days = "", last = ""]) =>
-      [...statedDays(last)].flatMap((d) => (days.match(/\d+/g) ?? []).map((n) => `${d.slice(0, -2)}${pad(n)}`)),
+      [...printedDays(last)].flatMap((d) => (days.match(/\d+/g) ?? []).map((n) => `${d.slice(0, -2)}${pad(n)}`)),
     ),
   ]);
 }
@@ -149,6 +179,17 @@ const WEEKDAY =
   /(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|sonnabend)(?:s|e|en)?(?:(?:vor|nach)mittags?|abends?)?(?!\p{L})/iu;
 /** Kürzel („Di“, im Stundenplan auch „DI“) nur, wo eines stehen kann: „so“ und „Do it yourself“ sind keine Tage */
 const WEEKDAY_SHORT = /(?<!\p{L})(?:Mo|Di|Mi|Do|Fr|Sa|So|MO|DI|MI|DO|FR|SA|SO)(?:[.,:]|\s*[-–+&/|]|\s+\d|$)/mu;
+/**
+ * „10 Stunden“ ist eine Dauer, „8 Kursstunden“ sind Termine. Wochentage zählen nur in der Mehrzahl und derselben Zeile:
+ * „PEKiP 5 mittwochs“ ist die fünfte Gruppe, und in einer Tabelle steht neben dem Tag eine Altersspalte.
+ */
+const COUNT =
+  /(?<![\p{L}\d.:,])(\d{1,2})(?:\s*(?:[x×]|\p{L}*(?:einheit|termin|treffen|mal(?!\p{L}))|\p{L}+stunde)|[^\S\n]*(?:(?:mon|diens|donners|frei|sams|sonn)tage|mittwoche|sonnabende)n?(?!\p{L}))/giu;
+/** Wie viele Termine der Text nennt („8 Einheiten“, „6x mittwochs“, „10 Freitage“); „max. 8 Paare“ ist keine Anzahl */
+export const statedCounts = (text: string): number[] => [
+  ...new Set([...text.matchAll(COUNT)].map(([, count]) => Number(count))),
+];
+
 const CLOCK = new RegExp(
   [
     // 9:30, auch in einem Zeitpunkt

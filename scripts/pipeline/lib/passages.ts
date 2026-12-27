@@ -2,8 +2,8 @@
  * Fundstellen (Plan 0071, E4), rein: Welche Angebote stehen heute noch so auf der Seite wie bei der letzten Lesung? Was
  * unverändert dasteht, bleibt wörtlich im Bestand. Nur der Rest geht ans Modell.
  */
-import { lineKeys, NOTHING, numbersIn, type Range, toRanges } from "./lines.ts";
-import type { RawEvent } from "./raw.ts";
+import { lineKeys, NOTHING, numbersIn, parseRanges, type Range, toRanges, unpackKeys } from "./lines.ts";
+import type { RawEvent, UnitState } from "./raw.ts";
 import { dateLine, isSeriesHead } from "./series.ts";
 import { isDayHeading, namesClock, namesDay } from "./text-dates.ts";
 
@@ -17,6 +17,42 @@ export function linesOf(text: string): Line[] {
   const rows = text.split("\n");
   const keys = lineKeys(rows);
   return rows.map((row, i) => ({ text: row, key: keys[i] ?? NOTHING }));
+}
+
+/** Wo ein Angebot auf seiner Seite steht: die Prüfsummen seiner Zeilen und davon die, die zu keinem anderen gehören */
+export interface Passage {
+  lines: ReadonlySet<string>;
+  own: ReadonlySet<string>;
+}
+
+/** Fundstelle jedes Events bei der letzten Lesung; vor Plan 0071 gelesen: keine */
+export function passagesOf({
+  events,
+  read,
+}: Pick<UnitState, "events" | "read">): ReadonlyMap<RawEvent, Passage> | undefined {
+  if (!read) return undefined;
+  const keys = unpackKeys(read.lines);
+  const passages = read.at.map((at) =>
+    [...new Set(numbersIn(parseRanges(at) ?? []).flatMap((n) => keys[n - 1] ?? []))].filter((key) => key !== NOTHING),
+  );
+  const uses = tally(passages.flat());
+  return new Map(
+    events.map((e, i) => {
+      const lines = passages[i] ?? [];
+      return [e, { lines: new Set(lines), own: new Set(lines.filter((key) => uses.get(key) === 1)) }];
+    }),
+  );
+}
+
+/**
+ * Dieselbe Stelle auf zwei Seiten eines Anbieters: Jede Zeile der kürzeren Fundstelle steht auch in der längeren. Alle,
+ * denn eine andere kann der Name der Parallelgruppe sein. Nennt eine Zeile zwei Gruppen, sagt sie nicht, welche gemeint
+ * ist; mindestens eine muss auf beiden Seiten nur zu diesem Angebot gehören.
+ */
+export function samePassage(a: Passage | undefined, b: Passage | undefined): boolean {
+  if (!a || !b) return false;
+  const [small, large] = a.lines.size <= b.lines.size ? [a, b] : [b, a];
+  return [...small.lines].every((key) => large.lines.has(key)) && [...small.own].some((key) => large.own.has(key));
 }
 
 export type OfferState =

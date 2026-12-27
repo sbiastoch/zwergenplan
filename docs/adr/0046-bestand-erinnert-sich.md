@@ -33,7 +33,7 @@ Der Build kannte vom Vortag nur die IDs. Alles andere übernahm er jede Nacht so
    - alles noch stimmt, was der gezeigte Titel nennt: Preis, „kostenlos“, Alter, Endzeit, Datum, Anzahl, Gruppe.
 
    Ein Titel mit Belegung („ausgebucht“) wird nie festgehalten. Fehlt der Lesung Alter oder Preis, bleibt die alte Angabe; das Alter einer Gruppe für einen Geburtszeitraum wandert dagegen mit.
-6. **Eine neue Fassung setzt den Wortlaut einmal neu.** In der Nacht, in der eine Einheit ein Ergebnis einer neuen Fassung übernimmt (ADR 0041, Punkt 2), gilt ihr Wortlaut. Sonst käme eine Verbesserung des Prompts nie an.
+6. **Eine ganze Lesung darf den Wortlaut neu setzen** (geändert mit ADR 0049, zuvor: jede neue Fassung). In der Nacht, in der der Lauf eine Seite ganz neu liest, gelten einmal ihre Kategorie und Themen und jeder Titel, den das Modell neu formuliert. Sonst käme eine Verbesserung des Prompts nie an. Bestätigt es ein bekanntes Angebot nur, bleibt der gezeigte Titel: Im ersten Trockenlauf von Plan 0071 wechselten ohne diese Einschränkung 70 Titel, 66 davon ohne Anlass.
 7. **Ein Sprung nach oben wird gemeldet, nicht gesperrt** (`scripts/pipeline/lib/jumps.ts`). Hat ein Anbieter mindestens doppelt so viele künftige Termine wie am Vortag und mindestens 50 mehr, steht er im Bericht und als Befund `sprung` im Wächter-Issue. Die Termine erscheinen trotzdem, denn sechs von zehn Sprüngen waren echt.
 8. **Der Seitenfinder schlägt nur vor.** Er hängt keine Seite selbst an (Plan 0049, Variante C). `PFLEGE_MODUS` bleibt `trocken`; die Vorschläge im Issue baut Stufe 5 von Plan 0065.
 

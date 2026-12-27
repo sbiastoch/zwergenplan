@@ -81,6 +81,14 @@ describe("packPages und unpackPages (Plan 0066, E1)", () => {
     expect(body(2)).toHaveLength(0);
   });
 
+  it("was der Abruf darüber hinaus weiß, kommt nicht hinein: Sonst ließe es sich nie wieder öffnen", () => {
+    const answer = { ...base, unit: "u", url: "u", art: "html", finalUrl: "u", body: "x", contentType: "text/html" };
+    const { index } = unpackPages(packPages([answer], FETCHED));
+    expect(index.pages).toEqual([
+      { file: "0001-familientreff-beispiel.html", ...base, unit: "u", url: "u", art: "html", finalUrl: "u" },
+    ]);
+  });
+
   it("ein Name aus einem fremden Archiv wird nie zum Pfad", () => {
     const entry = { ...base, unit: "u", url: "https://a.example", art: "html", finalUrl: "https://a.example" };
     const zip = (file: string, content = file) =>

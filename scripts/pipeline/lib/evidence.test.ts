@@ -57,6 +57,9 @@ describe("unstated: Wochenregel", () => {
     // Ein Stand oder ein Gründungstag ist keine Terminliste, und ohne Jahr bleibt offen, welcher Tag gemeint ist
     expect(check("dienstags 9.30 Uhr, seit 1.10.2019, Stand 3.11.2026", weekly())).toEqual([]);
     expect(check("dienstags 9.30 Uhr: 6.10., 3.11., 1.12.", weekly())).toEqual([]);
+    // Der falsche Wochentag des letzten macht aus einer alten Liste keine neue
+    const typo = "dienstags 9.30 Uhr\nDienstag 13.1.2026\nDienstag 20.1.2026\nMittwoch 27.1.2026";
+    expect(check(typo, weekly())).toEqual(["nur vergangene Tage, zuletzt den 2026-01-27"]);
   });
 
   it("Monatsregel: der Wochentag", () => {
@@ -76,6 +79,22 @@ describe("unstated: einzelne Termine", () => {
     expect(check(text, dates("2027-01-12T09:30", "2027-01-26T10:00"))).toEqual([
       "nicht den 2027-01-26",
       "keinen Beginn um 10:00",
+    ]);
+  });
+
+  it("ein Tag, bei dem nur das Jahr nicht passt, neben einem, der so dasteht: Das Jahr ist vertippt", () => {
+    const list = (last: string) => `Termine, jeweils 9.15 Uhr: 13.1.2027 / 20.1. / 27.1. / ${last}`;
+    const days = dates("2027-01-13T09:15", "2027-01-20T09:15", "2027-01-27T09:15", "2027-02-03T09:15");
+    expect(check(list("3.2.2026"), days)).toEqual([]);
+    expect(check(list("4.2.2026"), days)).toEqual(["nicht den 2027-02-03"]);
+    // eine alte Liste, die das Modell ins nächste Jahr verschiebt, belegt nichts
+    const old = "Termine, jeweils 9.15 Uhr: 14.1.2026 / 21.1. / 28.1. / 4.2.2026";
+    expect(check(old, dates("2027-01-14T09:15", "2027-01-21T09:15", "2027-01-28T09:15", "2027-02-04T09:15"))).toEqual([
+      "nicht den 2027-01-14, 2027-02-04",
+    ]);
+    // weiter als einen Monat entfernt gehört er nicht mehr zur selben Reihe
+    expect(check("9 Uhr: 13.1.2027 / 3.3.2026", dates("2027-01-13T09:00", "2027-03-03T09:00"))).toEqual([
+      "nicht den 2027-03-03",
     ]);
   });
 

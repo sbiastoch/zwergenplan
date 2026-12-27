@@ -9,7 +9,7 @@ Beide iCal-Feeds (vid=560: 126 Einträge, vid=555: 471 Einträge) gezielt nach M
 ## Korrekturen gegenüber dem Bestand
 
 - Mini-Club Passionskirche (qmq21q5q): Termine 5.11., 24.12., 31.12.2026 und 7.1.2027 ergänzt (13 → 17). Sie stehen im Feed vid=555 und in den `occurrences` des Kandidaten 8009815 („2026-11-05T09:00“, „2026-12-24T09:00“, „2026-12-31T09:00“, „2027-01-07T09:00“); konkrete Termine haben Vorrang vor der Ferienregel.
-- MiniClub Dietrich-Bonhoeffer-Kirche (h4vtflr1): Termine 11.1., 18.1., 25.1., 1.2.2027 entfernt (14 → 10). Der Feed vid=560 reicht bis Dezember 2027, führt den MiniClub aber nur bis „20261221T150000“; Kandidat 8106116 ebenso. Konkrete Daten haben Vorrang vor „jeden Montag von 15.00 bis 17.00 Uhr“ auf der Gruppenseite.
+- MiniClub Dietrich-Bonhoeffer-Kirche (h4vtflr1): Termine 11.1., 18.1., 25.1., 1.2.2027 entfernt (14 → 10). Der Feed vid=560 reicht bis Dezember 2027, führt den MiniClub aber nur bis „Mo 2026-12-21 15:00–17:00“; Kandidat 8106116 ebenso. Konkrete Daten haben Vorrang vor „jeden Montag von 15.00 bis 17.00 Uhr“ auf der Gruppenseite.
 
 ## Grenzfälle
 

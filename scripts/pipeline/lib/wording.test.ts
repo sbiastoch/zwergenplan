@@ -194,6 +194,36 @@ describe("keepWording: Titel (Plan 0068, E3)", () => {
   });
 });
 
+describe("keepWording: nach einer ganzen Lesung (Plan 0071, E10)", () => {
+  const reread = (shown: Partial<Offer>, read: Partial<Offer>) => keepWording(offer(read), offer(shown), WINDOW, true);
+
+  it("neu formuliert: Es gilt einmal ihr Wortlaut", () => {
+    const read = { title: "Kurs Babymassage", category: "krabbel-spielgruppen", topics: ["krabbelgruppe"] } as const;
+    const r = reread({}, { ...read, topics: [...read.topics], price: "80,00 EUR" });
+    expect(r).toMatchObject({ ...read, price: "80,00 EUR" });
+    expect(r).not.toHaveProperty("readTitle");
+  });
+
+  it("nur bestätigt: Der gezeigte Titel und die Schreibweise des Preises bleiben, Kategorie und Themen sind die gelesenen", () => {
+    const shown = { readTitle: "Kurs Babymassage", topics: ["babymassage", "rueckbildung"] } as const;
+    const read = { title: "Kurs Babymassage", category: "krabbel-spielgruppen", price: "80,00 EUR" } as const;
+    expect(reread({ ...shown, topics: [...shown.topics] }, read)).toMatchObject({
+      title: "Babymassage am Dienstag",
+      readTitle: "Kurs Babymassage",
+      category: "krabbel-spielgruppen",
+      topics: ["babymassage"],
+      price: "80 €",
+    });
+  });
+
+  it("bestätigt, aber der gezeigte Titel stimmt nicht mehr: Es gilt der gelesene", () => {
+    const shown = { title: "Babymassage (80 €)", readTitle: "Kurs Babymassage" };
+    const r = reread(shown, { title: "Kurs Babymassage", price: "90 €" });
+    expect(r).toMatchObject({ title: "Kurs Babymassage", price: "90 €" });
+    expect(r).not.toHaveProperty("readTitle");
+  });
+});
+
 describe("keepWording: Alter und Preis (Plan 0068, E3)", () => {
   it("fehlt das Alter, bleibt das alte; ein neues gilt", () => {
     const { age: _, ...unnamed } = offer();
