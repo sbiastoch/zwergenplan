@@ -250,6 +250,15 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     );
   const objection = "events.0 („Waldspielgruppe“): seine Zeilen nennen den Ort wald, nicht haus";
 
+  it("nennt sie den angegebenen auch, fragt der Einwand, welcher gilt, statt einen anderen zu behaupten", () => {
+    const line = "Mi im Waldacker, Fr in der Winterstraße";
+    const asks = "seine Zeilen nennen mehrere Orte (haus, wald), angegeben ist wald";
+    expect(at("wald", line, "neu")).toEqual([`events.0 („Waldspielgruppe“): ${asks}`]);
+    expect(at("wald", line, "bekannt")).toEqual([
+      `events.0 („Waldspielgruppe“): ${asks}; gilt ein anderer, gehört er als venueId unter changes`,
+    ]);
+  });
+
   it("die Fundstelle nennt einen anderen Ort des Anbieters, mit Straße oder Namen", () => {
     for (const line of ["Treffpunkt: Spielplatz Schiestlstr. Kraftshof", "Treffpunkt: Waldacker"]) {
       expect(at("haus", line, "neu"), line).toEqual([objection]);

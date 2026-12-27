@@ -128,6 +128,8 @@ export interface Answered {
   venues: readonly Venue[];
   /** YYYY-MM-DD in Berlin */
   today: string;
+  /** wie in `ReadAnswer` */
+  objected?: ReadonlySet<string>;
 }
 
 const passageOf = (lines: readonly number[], page: Answered["page"]) =>
@@ -135,12 +137,12 @@ const passageOf = (lines: readonly number[], page: Answered["page"]) =>
 /** Was nur von diesem Angebot spricht: seine Zeilen und seine eigene Detailseite */
 const ownText = ({ lines, event }: Pick<Placed, "lines" | "event">, { page, details }: Answered) =>
   `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? ""}`;
-/** Orte, die ein Angebot nennt, wenn es seinen angegebenen nicht nennt */
+/** Orte, die ein Angebot statt seines angegebenen nennt, oder neben ihm; dann ist er dabei */
 export const placesInstead = (offer: Pick<Placed, "lines" | "event">, answered: Answered): string[] =>
   otherPlaces(ownText(offer, answered), offer.event.venueId, answered.venues, answered.provider);
 
 export function complaintsOf(answered: Answered): string[] {
-  const { offers, gone, reasons, rows, page, details, today } = answered;
+  const { offers, gone, reasons, rows, page, details, today, objected } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
   const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
@@ -159,9 +161,16 @@ export function complaintsOf(answered: Answered): string[] {
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );
     const places = placesInstead(offer, answered);
-    if (places.length > 0)
+    const isKnown = answer === "bekannt";
+    if (!places.includes(event.venueId)) {
+      if (places.length > 0)
+        out.push(
+          `${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}${isKnown ? "; der richtige gehört als venueId unter changes" : ""}`,
+        );
+    } else if (!objected?.has(label))
+      // Eine Frage, kein Fehler: Was die Antwort darauf sagt, gilt
       out.push(
-        `${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}${answer === "bekannt" ? "; der richtige gehört als venueId unter changes" : ""}`,
+        `${label}: seine Zeilen nennen mehrere Orte (${places.join(", ")}), angegeben ist ${event.venueId}${isKnown ? "; gilt ein anderer, gehört er als venueId unter changes" : ""}`,
       );
     const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page);
     if (remark)

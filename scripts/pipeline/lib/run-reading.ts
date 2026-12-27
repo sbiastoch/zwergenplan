@@ -40,7 +40,7 @@ interface Judged {
   complaints: string[];
   notes: string[];
   answer?: ReadAnswer;
-  /** bekannte Angebote, bei denen ein Einwand den Ort betrifft */
+  /** Angebote, bei denen ein Einwand den Ort betrifft */
   misplaced?: ReadAnswer["objected"];
 }
 
@@ -102,8 +102,9 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       const event = required.has(i) ? reading.events[i] : undefined;
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
-    const answered = { ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from };
-    const misplaced = state.offers.filter((o) => o.answer === "bekannt" && placesInstead(o, answered).length > 0);
+    const about = { gone, rows, page: reading.lines, today: p.horizon.from };
+    const answered = { ...ctx, ...state, ...about, ...(objected ? { objected } : {}) };
+    const misplaced = state.offers.filter((o) => o.answer && placesInstead(o, answered).length > 0);
     return {
       answer,
       errors: [...state.errors, ...checkOffers(state.offers, p).errors],

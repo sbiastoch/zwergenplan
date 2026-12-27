@@ -246,6 +246,34 @@ describe("runReading: Der Ort eines Angebots", () => {
       expect((await read(fake(silent, worse), over)).outcome).toMatchObject(stays);
     });
 
+    it("steht der alte auch da, ist es eine Frage: Die zweite Antwort entscheidet, und nichts bleibt offen", async () => {
+      // Er heißt nicht wie der Anbieter; dessen Name stünde auf jeder Seite
+      const named = { ...provider, venues: [{ ...haus, name: "Bürgertreff Süd" }, halle] };
+      const reading = firstReading([...PAGE.slice(0, 4), "Bürgertreff Süd oder Sommerweg", "Bis bald!"]);
+      const known = { ...reading, events: [rawEvent("PEKiP")], asked: new Set([0]) };
+      const question = `seine Zeilen nennen mehrere Orte (${old}, ${halle.id}), angegeben ist ${old}`;
+      for (const [second, venueId] of [
+        [silent, old],
+        [names(old), old],
+        [names(halle.id), halle.id],
+      ] as const) {
+        const f = fake(silent, second);
+        const { outcome } = await read(f, { provider: named, excerpt: named, reading: known });
+        const ask = `- K1 („PEKiP“): ${question}; gilt ein anderer, gehört er als venueId unter changes`;
+        expect(f.seen[1]?.user).toContain(ask);
+        expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId }] });
+        expect(outcome).not.toHaveProperty("doubts");
+        expect(outcome).not.toHaveProperty("warnings");
+      }
+      // Zu einem neuen Angebot dieselbe Frage
+      const fresh = says([newOffer("PEKiP", "3-5")]);
+      const f = fake(fresh, fresh);
+      const { outcome } = await read(f, { provider: named, excerpt: named, reading });
+      expect(f.seen[1]?.user).toContain(`- events.0 („PEKiP“): ${question}`);
+      expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId: old }] });
+      expect(outcome).not.toHaveProperty("doubts");
+    });
+
     it("ein anderes Modell, das den Einwand nie sah, hat auch nicht geschwiegen", async () => {
       const wrong = says([], [{ key: "K1", state: "gleich", lines: "3-9" }]);
       const { outcome } = await read(fake(wrong, wrong, silent), over);

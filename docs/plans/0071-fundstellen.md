@@ -572,6 +572,7 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 
 - Reihenfolge: erst die Straße, dann der Name, dann die Postleitzahl. Es gilt die erste Stufe, die etwas findet. Bisher nannte der Einwand zwei Turnhallen, weil sie dieselbe Postleitzahl haben, obwohl nur von einer die Straße dastand.
 - Nennen die Zeilen die Straße des eigenen Orts, gibt es keinen Einwand. Nennen sie seinen Namen oder seine Postleitzahl, zählt ein fremder Name nicht, und bei der eigenen Postleitzahl auch keine fremde.
+- Steht der eigene Ort nur beim Namen da, daneben aber die Straße oder Postleitzahl eines anderen, ist offen, welcher gilt. Dann nennt er alle genannten, höchstens drei: „seine Zeilen nennen mehrere Orte (…), angegeben ist …“. Das ist eine Frage, kein Fehler: Was die Antwort darauf sagt, gilt, und im Bericht bleibt nichts offen.
 - Als Name gelten der Teil vor dem ersten Komma ohne Klammern, denn dahinter steht oft nur ein Raum („Kleiner Saal“), und der Anfang der Anschrift, wenn er keine Ziffer hat („Wöhrder See, Nürnberg“). Beides ab fünf Zeichen und als ganze Wörter. Mail- und Webadressen zählen nicht („kita.julienstrasse@…“).
 - Was im Namen des Anbieters steckt, belegt keinen anderen Ort, denn das steht auf jeder Seite. Für den eigenen Ort spricht es nur, wenn sich der Anbieter damit beschreibt, also hinter „–“ oder in Klammern: „Wolf Pack Yoga – Yoga mit Baby (in den Räumen der Hebammen in Johannis)“.
 - Er liest die Zeilen des Angebots und seine eigene Detailseite. Die Detailseite eines anderen Kurses sagt nichts über seinen Ort.
@@ -601,6 +602,8 @@ Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim al
 Zusammen sind das sechs Angebote, zwei stehen in beiden Nürnberger Beständen. Bei den beiden Outdoor-Kursen von Studio Herzschlag steht der Name des Studios dabei; dort fragt der Einwand nach, aber der Code setzt nichts.
 
 Danach liefen fünf Anbieter mit der neuen Regel und berichtigtem Katalog auf dem Stand der Generalprobe (vhs Fürth, Post SV, Musikschule, Studio Herzschlag, Stadtteiltreff Nordost; 28 Aufrufe, 0,11 $). Die vier Angebote stehen am richtigen Ort, alle mit derselben ID, zwei davon über den Richter. Es bleiben 386 Angebote, keins kam dazu, keins ging. Auf den Einwand hin nannte das Modell alle vier Orte selbst; mit dem alten Wortlaut hatte es in einem früheren Versuch einmal geschwiegen. Der Code ist also die Rückfallebene.
+
+Nach dem Architektur-Review liefen acht Anbieter mit der endgültigen Regel auf dem Live-Stand vom 27.12., also so, wie es die erste Nacht tut (dieselben fünf, dazu Hebammen Wunderwerk, die Miniclubs in Langwasser und Wolf Pack Yoga; 46 Aufrufe, 0,54 $). Alle sechs Angebote stehen am richtigen Ort, alle mit derselben ID, und von 71 Angeboten ging keins verloren. Vier Orte nannte das Modell selbst, die beiden Outdoor-Kurse setzte der Code. An der Musikschule fiel dabei auf, dass der Einwand einen falschen Ort behauptete: Ihre Liste nennt alle drei Orte, einen mit der Straße, zwei nur beim Namen. Daher die Frage in Punkt 1.
 
 **Auslieferung.** Unveränderte Fundstellen sieht sich die Regel nicht an. Sie muss deshalb vor der ersten Nacht mit dem neuen Weg live sein, die ohnehin jede Seite ganz liest. Käme sie später, bräuchten die betroffenen Anbieter einmal `neu_lesen`.
 

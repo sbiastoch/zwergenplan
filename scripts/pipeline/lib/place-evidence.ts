@@ -71,6 +71,7 @@ const LISTED = 3;
 /**
  * Orte des Anbieters, die der Text nennt, wenn er den angegebenen nicht nennt: ein Einwand, über den das Modell noch
  * einmal nachdenkt. (Gemessen an 900 Angeboten von Anbietern mit mehreren Orten: sechs Treffer, alle standen falsch.)
+ * Steht der angegebene doch da, nur beim Namen statt mit der Straße, ist er mit dabei: Welcher gilt, ist dann offen.
  */
 export function otherPlaces(source: string, venueId: string, venues: readonly Venue[], provider: string): string[] {
   const named = mentionsOf(source, venues, provider);
@@ -84,7 +85,10 @@ export function otherPlaces(source: string, venueId: string, venues: readonly Ve
     own.described || own.code ? [] : others.filter((v) => v.name),
     own.code ? [] : others.filter((v) => v.code),
   ].filter((list) => list.length > 0);
-  return found.length < LISTED ? found.map((v) => v.id) : [];
+  if (found.length === 0 || found.length >= LISTED) return [];
+  if (!own.described) return found.map((v) => v.id);
+  const all = named.filter((v) => v === own || v.street || v.name || found.includes(v));
+  return all.length <= LISTED ? all.map((v) => v.id) : [];
 }
 
 const knownCodes = (venues: readonly Venue[]) => [...codesIn(venues.map((v) => v.address).join("\n"))];

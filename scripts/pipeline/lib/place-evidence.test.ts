@@ -49,7 +49,15 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
     expect(other("Waldacker, danach Wöhrder See", "wald")).toEqual([]);
     expect(other("90427 Nürnberg, nahe Wöhrder See", "wald")).toEqual([]);
     // Gegen eine fremde Postleitzahl hilft nur die eigene: Ein Haus gleichen Namens gibt es öfter
-    expect(other("Waldacker, 90431 Nürnberg", "wald")).toEqual(["haus"]);
+    expect(other("Waldacker, 90431 Nürnberg", "wald")).toEqual(["haus", "wald"]);
+  });
+
+  it("steht der eigene beim Namen neben einer fremden Straße, ist offen, welcher gilt: Dann zählt jeder genannte", () => {
+    const text = "Waldacker: Mi 10 Uhr\nKraftshofer Hauptstraße: Fr 9 Uhr\nWöhrder See: So 11 Uhr";
+    expect(other(text, "wald")).toEqual(["wald", "studio", "bad"]);
+    expect(other(text, "bad")).toEqual(["wald", "studio", "bad"]);
+    // eine Aufzählung aller Orte sagt nichts über dieses Angebot
+    expect(other(`${text}\nGemeindehaus Sankt Anna: Mo 9 Uhr`, "wald")).toEqual([]);
   });
 
   it("beschreibt sich der Anbieter mit seinem Ort, ist dessen Name trotzdem einer", () => {
