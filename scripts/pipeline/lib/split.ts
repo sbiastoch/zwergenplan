@@ -18,7 +18,7 @@
  */
 import { slug } from "../../../src/domain/ids.ts";
 import { expansionWindow, inheritFrom, type JoinedEvent, withPauseOf } from "./raw.ts";
-import { type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
+import { countsDiffer, type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
 import { similarTitle } from "./similar.ts";
 
@@ -349,8 +349,8 @@ export interface MergeResult<T> {
  * gilt als schon erfasst, wenn ein früheres
  * - denselben Schlüssel hat (`sameOfferKey`; ein regelmäßiges Angebot mit derselben ID wäre im Build eines oder ein
  *   Fehler, ADR 0006),
- * - oder gleich gebaut ist (Ort, Format, Alter, Beginn und Ende des ersten Termins, Wochentage) und einen ähnlichen
- *   Titel hat (`similarTitle`).
+ * - oder gleich gebaut ist (Ort, Format, Alter, Beginn und Ende des ersten Termins, Wochentage), einen ähnlichen Titel
+ *   hat (`similarTitle`) und keine andere Anzahl nennt.
  * Im zweiten Fall entfällt es, wenn seine sicheren Termine im früheren enthalten sind; sonst bekommt es den Titel des
  * früheren, damit der Build die Termine vereinigt (gleicher `windowKey`). Das gilt für gleichrangige Events, deshalb
  * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Dubletten
@@ -393,7 +393,13 @@ export function mergeParts<T extends Mergeable>(
       }
       const occ = occurrences(e, window);
       const own = shape(e, occ);
-      const twin = earlier.find((x) => occ.length > 0 && x.shape === own && similarTitle(x.e.title, e.title));
+      const twin = earlier.find(
+        (x) =>
+          occ.length > 0 &&
+          x.shape === own &&
+          similarTitle(x.e.title, e.title) &&
+          !countsDiffer(x.e.schedule, e.schedule),
+      );
       if (twin && (e.format === "regelmaessig" || isCovered(e, twin.e, window))) {
         notes.push(`${label} entfällt, Termine schon in „${twin.e.title}“ aus ${twin.part}`);
         drop(e, twin);

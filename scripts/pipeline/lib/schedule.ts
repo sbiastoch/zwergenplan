@@ -255,6 +255,10 @@ export function isPauseOpen(s: Schedule, text: string, window: ExpandWindow): bo
 export const hasDoubt = (s: Schedule, window: ExpandWindow): boolean =>
   expandSchedule(s, window).some((d) => d.maybeOff);
 
+/** Nennen beide ihre Anzahl und ist sie verschieden, sind es zwei Kurse, auch zur selben Zeit am selben Ort */
+export const countsDiffer = (a: Schedule, b: Schedule): boolean =>
+  a.kind !== "dates" && b.kind !== "dates" && a.count !== undefined && b.count !== undefined && a.count !== b.count;
+
 /** Nennt sie den letzten Termin, oder ergibt ihn erst die Anzahl? Ein einzelner Tag ist oft nur der Beginn */
 export function namesEnd(s: Schedule, window: ExpandWindow): boolean {
   if (s.kind === "dates") return s.dates.length > 1;

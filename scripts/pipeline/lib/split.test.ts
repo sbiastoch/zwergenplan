@@ -303,6 +303,25 @@ describe("mergeParts", () => {
     expect(r.notes).toHaveLength(2);
   });
 
+  it("zur selben Zeit am selben Ort, aber mit anderer Anzahl: zwei Kurse", () => {
+    const course = (title: string, count?: number) => ({
+      ...ev(title, "2026-10-12"),
+      schedule: {
+        kind: "weekly" as const,
+        weekdays: ["MO" as const],
+        start: "09:30",
+        from: "2026-10-12",
+        ...(count === undefined ? { until: "2026-12-14" } : { count }),
+      },
+    });
+    const long = course("Japanische Spielgruppe, Mo 9:30", 22);
+    const short = course("Englische Spielgruppe, Mo 9:30", 10);
+    expect(merge([[long], [short]]).events.map((e) => e.title)).toEqual([long.title, short.title]);
+    // Nennen beide dieselbe oder nur eine Seite die Anzahl, ist es einer
+    expect(merge([[long], [course(short.title, 22)]]).events).toHaveLength(1);
+    expect(merge([[course(long.title, 10)], [course(short.title)]]).events).toHaveLength(1);
+  });
+
   it("parallele Gruppen mit gemeinsamem Stichwort bleiben beide: anderes Alter, Format oder andere Uhrzeit", () => {
     const young = { ...ev("Spielgruppe Zwergenland (1–2 J.)", "2026-10-12"), age: { minMonths: 12, maxMonths: 24 } };
     const old = { ...ev("Spielgruppe Zwergenland (2–3 J.)", "2026-10-12"), age: { minMonths: 24, maxMonths: 36 } };

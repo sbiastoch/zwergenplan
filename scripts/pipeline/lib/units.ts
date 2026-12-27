@@ -9,7 +9,7 @@ import type { Candidate } from "./candidate.ts";
 import { type Passage, samePassage } from "./passages.ts";
 import { fillPlaceholders } from "./placeholders.ts";
 import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPauseOf } from "./raw.ts";
-import { type ExpandWindow, expandSchedule } from "./schedule.ts";
+import { countsDiffer, type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
 import type { ReadOffer } from "./wording.ts";
 
@@ -190,6 +190,7 @@ export function matchUnits(
       const twin = kept.find((x) => {
         if (dropped.has(x.e) || x.unit === ui || x.e.venueId !== e.venueId || sameShape(x.e, e)) return false;
         if (conflictingLabels(x.e.title, e.title) || !compatibleAge(x.e.age, e.age)) return false;
+        if (countsDiffer(x.e.schedule, e.schedule)) return false;
         const alike = similarTitle(x.e.title, e.title) && samePassage(x.at, at);
         if (!alike && !sameCoreTitle(x.e.title, e.title)) return false;
         if (!sharesSessions(heirOf(x.e), e)) return false;

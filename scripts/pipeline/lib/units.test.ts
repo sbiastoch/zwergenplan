@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { Offer as OfferSchema } from "../../../src/domain/schema.ts";
+import { addDays } from "../../../src/domain/time.ts";
 import { formatRanges, lineKeys, packKeys, toRanges } from "./lines.ts";
 import { passagesOf } from "./passages.ts";
 import { RawEvent } from "./raw.ts";
@@ -181,13 +182,14 @@ describe("unitExcerpt (E3, Nachtrag 1)", () => {
 });
 
 const W = { from: "2026-10-26", to: "2027-10-26" };
+/** Wochenregel mit so vielen Terminen; die Anzahl selbst nennt sie nicht */
 const weekly = (from: string, count: number): RawEvent["schedule"] => ({
   kind: "weekly",
   weekdays: ["MO"],
   start: "10:00",
   end: "11:00",
   from,
-  count,
+  until: addDays(from, 7 * (count - 1)),
   skipHolidays: false,
 });
 const dates = (days: string[]): RawEvent["schedule"] => ({
@@ -274,6 +276,21 @@ describe("matchUnits (E12)", () => {
       const sessions = old.sessions.map((s) => ({ ...s, start: s.start.replace("T10:00:00+01:00", time) }));
       expect(titles(run(units, [{ ...old, sessions }])), time).toEqual([["Krabbeln/kurs"], []]);
     }
+  });
+
+  it("nennen beide Seiten die Anzahl und ist sie verschieden, sind es zwei Kurse", () => {
+    const read = (dates: number, count?: number) => ({ ...weekly("2026-11-02", dates), ...(count ? { count } : {}) });
+    const kept = (first: RawEvent["schedule"], second: RawEvent["schedule"]) =>
+      titles(
+        run([
+          unit("seite:a", [ev("Elternstart NRW", "kurs", first)]),
+          unit("seite:b", [ev("Elternstart NRW", "regelmaessig", second)]),
+        ]),
+      ).flat();
+    expect(kept(read(5, 5), read(18, 18))).toEqual(["Elternstart NRW/kurs", "Elternstart NRW/regelmaessig"]);
+    expect(kept(read(5, 5), read(5, 5))).toHaveLength(1);
+    // Nennt sie nur eine Seite, ist es einer
+    expect(kept(read(5, 5), read(18))).toHaveLength(1);
   });
 
   it("ohne Vorstand: die Fassung mit mehr künftigen Terminen, bei Gleichstand die frühere", () => {
