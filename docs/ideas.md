@@ -147,7 +147,12 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
   - **Den Weg vom alten Rohformat V1 entfernen** (`migrate`, `--umstellen`, `--abruf`), sobald kein Lauf ihn mehr braucht, und `keepWording`, wenn die Titel unverändert bleiben (ADR 0046).
   - **Dichte Stundenpläne** kosten bis zu 42.000 Token je Antwort. Eine kürzere Antwortform für Angebote, die sich nur in Tag und Uhrzeit unterscheiden, würde das senken.
   - **Drei Anbieter erst ab 3 Jahren** (`kindertheaterreihe-kuf`, `staatstheater-nuernberg-familie`, `theater-salz-pfeffer`) können seit der Altersgrenze kaum noch etwas liefern. Prüfen, ob sie im Katalog bleiben.
-  - **Tippfehler der Seite** (falsches Jahr, Datum ohne Punkt am Ende) erkennt niemand; sie fallen nur auf, wenn ein Termin deshalb fehlt.
+  - **Tippfehler der Seite** (falscher Tag, falscher Monat, Datum ohne Punkt am Ende) erkennt niemand; sie fallen nur auf, wenn ein Termin deshalb fehlt. Ein vertipptes Jahr findet Plan 0071, E7.
+  - **Halten je Angebot statt je Seite.** Ist sich der Richter des ID-Gates bei einem Angebot unsicher, bleibt die ganze Seite auf altem Stand, auch alles, was an ihr richtig gelesen ist. Im ersten Trockenlauf betraf das vier Seiten neu. Je mehr Städte, desto öfter wartet eine Seite auf einen Menschen.
+  - **Weiterleitung statt Verlust.** Erkennt der Lauf zwei alte Angebote als eines, muss heute ein Mensch den Verlust einer ID hinnehmen (`data/id-hinnehmen.yaml`), und bis dahin wartet die Seite. Merkte sich der Bestand, in welchem Angebot die ID aufging, führten gemerkte und geteilte Links dorthin, und niemand müsste gefragt werden.
+  - **Dubletten im Bestand melden.** Zeigt der Bestand zwei Fassungen eines Angebots, bleiben beide (Plan 0071, E8), und niemand erfährt es. Der Bericht könnte Angebote eines Anbieters nennen, die am selben Ort zur selben Zeit unter ähnlichem Titel stehen, heute etwa bei Melanchthon und beim CVJM.
+  - **Ein Preis, den die Seite nicht mehr nennt,** bleibt stehen, ebenso ein Alter: `keepWording` füllt aus dem Vorstand auf, auch wenn das Modell ausdrücklich „steht nicht mehr da“ antwortet.
+  - **Einbruchschutz ohne abgelaufene Angebote.** Er zählt auch Kurse, deren Termine alle vorbei sind. Beginnt auf einer Kursseite das neue Halbjahr, hält er die neue Lesung deshalb manchmal eine Nacht zurück (Studio Herzschlag, 30 → 12).
 
 ## Offen aus abgeschlossenen Plänen
 
@@ -290,4 +295,4 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - 320×640: „Filter zurücksetzen“ im gefilterten Leerzustand liegt ohne Scrollen teils unter der Tab-Leiste.
   - Eingeklappte Terminliste im Detail: Zwischen den ersten Terminen und dem angehängten Bezugstermin fehlt ein Hinweis auf die Lücke (z. B. „…“ oder „2 Termine dazwischen passen nicht“).
 - **Plan 0028** (Nicht geändert): Der Zeitraumfilter prüft das Alter nicht. Ein regelmäßiges Angebot, das im Zeitraum nur unpassende Termine hat, aber später passt, steht im Zeitraum weiter am ersten Termin darin.
-- Plan 0002, 0013, 0014, 0016, 0020 und 0023 haben darüber hinaus keine Restpunkte.
+- Plan 0002, 0013, 0014, 0016, 0020, 0023 und 0066 haben darüber hinaus keine Restpunkte.

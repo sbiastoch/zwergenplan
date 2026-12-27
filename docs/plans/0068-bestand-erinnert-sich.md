@@ -1,6 +1,6 @@
 # Plan 0068 – Der Bestand erinnert sich: laufende Kurse, Wortlaut, Sprünge
 
-Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `421b57dd`; offen ist Schritt 9, die erste Nacht)
+Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `421b57dd`; die erste Nacht ist geprüft, offen ist die Messung nach vier Wochen)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkte 2 bis 7. Der Nutzer hat alle Entscheidungen dort angenommen (2026-12-26), darunter Nr. 4 (laufende Kurse bleiben bis zum letzten Termin), Nr. 5 (ein einmal formulierter Titel darf bleiben) und Nr. 6 (vier geprüfte Programmseiten aufnehmen, der Seitenfinder schlägt nur vor).
@@ -265,3 +265,12 @@ Lauf `51977129989` auf dem Branch mit den drei Anbietern aus E5, verglichen mit 
 - **BRK-Familienzentrum:** 53 → 62 künftige Termine, drei neue Angebote. Als Fehler bleibt nur die Seite, die seit dem 15.12. mit 404 antwortet.
 - **Hebanne Schulz:** 6 → 44 künftige Termine, fünf Rückbildungskurse, bei denen die Babys im Raum dabei sind.
 - 17 Titel wechselten, alle bei diesen drei Anbietern. Das ist die neue Fassung ihrer Seiten (E3, neue Fassung setzt einmal den neuen Wortlaut).
+
+## Erste Nacht auf `main` (2026-12-27)
+
+Lauf `52076149976`, Datenstand `4709538c`, verglichen mit dem Stand davor. Alle Werte aus der Abnahme sind getroffen:
+
+- `data:validate` ist grün, der Datenstand live.
+- **Keine ID verloren** (355 von 355), elf neue Angebote: dieselben fünf bei Hebanne Schulz, drei bei den Wassermäusen und drei beim BRK-Familienzentrum wie im Trockenlauf.
+- **Titel:** 18 von 355 neu (`nachspielen --seit 2026-12-26`), 17 davon bei den drei Anbietern aus E5. Bei den übrigen 338 Angeboten ist es einer (0,3 %, Grenze 4 %).
+- **Wassermäuse:** 8 → 86 künftige Termine, der Befund `sprung` steht im Bericht.

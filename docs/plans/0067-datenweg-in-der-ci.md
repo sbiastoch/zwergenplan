@@ -1,6 +1,6 @@
 # Plan 0067 – Eigener Weg für Daten in der CI
 
-Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `211ccf62`; offen ist der erste Datenstand)
+Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `211ccf62`; offen ist nur, was der Nachtlauf vom 28.12. über die Messung meldet)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkt 1. Der Nutzer hat die Entscheidungen 2 und 3 dort am 2026-12-26 angenommen: Reine Datenstände gehen ohne die Fixture-Suite live, und Layoutsprünge, Ladezeit und Dateigröße halten sie nicht auf.
@@ -166,6 +166,8 @@ Jeder Schritt endet mit `pnpm verify`.
   - Messung oder Dateigröße: 38253957319, 40474257812, 41797748680, 42353685979, 42589194919, 43575000862, 44061344579, 44887847903, 45005340590, 45152047864, 45388926160, 45597168322, 45981687455, 46402749326, 46714072707, 47507470742, 47803207737, 48061684729, 48835567432.
   - nur Fixture-Suite: 40283131599, 40651222801, 43189169105, 44274340918, 44437743902, 44498673499, 48316206201, 49126875508, 50757620870.
 - Auf `main`: Der Push dieses Plans fährt die volle Suite. Der erste Datenstand danach geht ohne Fixture-Suite live, `commit` in `data/meta.json` ist der Datencommit. Der Nachtlauf danach meldet das echte Ergebnis der Messung.
+
+  **Erster Datenstand, erfüllt am 2026-12-27.** `4709538c` ging in Lauf 52078020271 ohne Fixture-Suite live, dreieinhalb Minuten nach dem Start. „Messungen“ war grün, und `commit` in `data/meta.json` ist der Datencommit.
 
 ## Risiken
 
