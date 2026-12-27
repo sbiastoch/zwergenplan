@@ -111,7 +111,8 @@ function stock() {
       if (String(url) === LIST)
         return html(
           `<p>FAKE reply ${call} ${answer}</p><p>${o.hint ?? "Kurse im Winter"}</p>
-           <a href="/kurs?id=1">Babyschwimmen, freitags 10:00 bis 10:45 Uhr, ab 15.01.2027</a>`,
+           <a href="/kurs?id=1">Babyschwimmen, freitags 10:00 bis 10:45 Uhr, ab 15.01.2027</a>
+           <p>${"Wir freuen uns auf euch und eure Babys. ".repeat(6)}</p>`,
         );
       return typeof o.detail === "number" ? new Response("", { status: o.detail }) : html(`<p>${o.detail}</p>`);
     });

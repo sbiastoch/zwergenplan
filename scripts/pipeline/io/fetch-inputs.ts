@@ -31,6 +31,13 @@ import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
 
 const LIMITS = { total: 4, perKey: 2 };
+/**
+ * Weniger Text hat keine Programmseite: Auf 236 Seiten zweier Städte stehen höchstens 40 oder mindestens 509 Zeichen
+ * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
+ */
+const MIN_TEXT_CHARS = 200;
+/** Kein Text, und die Seite sagt auch nicht selbst, dass gerade nichts läuft („Zurzeit keine Kurse“) */
+const isBlank = (text: string) => text.length < MIN_TEXT_CHARS && !/\bkein/i.test(text);
 
 /** Eine Zeile je Fehler, ohne Stacktrace; Zeitüberschreitung und Netzfehler lesbar. */
 export function reasonOf(e: unknown): string {
@@ -94,12 +101,15 @@ async function fetchTask(
 ): Promise<{ text: string; finalUrl: string; details?: string[] }> {
   const linked = (page: { body: string; finalUrl: string }) =>
     task.detail ? { details: detailLinks(page.body, page.finalUrl, task.detail) } : {};
-  if (task.render === "browser") {
+  const rendered = async () => {
     const page = await browser.render(task.url);
     keep(page);
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
+    // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
+    if (isBlank(text)) throw new Error("Seite ohne Text, auch im Browser");
     return { text, finalUrl: page.finalUrl, ...linked(page) };
-  }
+  };
+  if (task.render === "browser") return rendered();
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
   const headers =
     task.kind === "json-api"
@@ -113,6 +123,9 @@ async function fetchTask(
   const page = await fetchPage(task.url, { headers, ...post, ...task.limits });
   keep(page);
   const text = checked(page.status, programmeText(task.kind, page.body, page.finalUrl));
+  // Hebamio lieferte bis Ende Oktober 2026 die Kursliste im HTML, seither nur „Hebamio v2“ und den Rest per Skript.
+  // Detailseiten (`limits`) haben keinen Browser
+  if (task.kind === "html" && !task.limits && isBlank(text)) return rendered();
   return { text, finalUrl: page.finalUrl, ...linked(page) };
 }
 

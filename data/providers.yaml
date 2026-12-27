@@ -87,6 +87,7 @@
       kind: html
       render: browser
       use: verfuegbarkeit
+      blocked: { reason: "miya: gerendert nur der Titel 'miya persönliche Hebammen Seite'", since: 2026-12-27 }
   availability:
     shown: teilweise
     how: Website ohne Platzanzeige; Link 'Anmeldung / Verfügbarkeit' führt zu miya-Buchung (JS)
@@ -615,6 +616,7 @@
       kind: html
       render: browser
       use: termine
+      blocked: { reason: "eversports: gerendert nur der Titel 'Die FamilienBox'", since: 2026-12-27 }
     - url: https://www.diefamilienbox.de/kinderkurse-nürnberg/offenes-familiencafé/
       kind: html
       use: info
@@ -629,6 +631,7 @@
       kind: html
       render: browser
       use: termine
+      blocked: { reason: "eversports: gerendert nur der Titel 'Die FamilienBox'", since: 2026-12-27 }
   availability:
     shown: ja
     how: Eversports zeigt freie Plätze/ausgebucht je Termin (nur im Browser); PEKiP nur über eine Warteliste

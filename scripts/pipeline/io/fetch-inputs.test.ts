@@ -26,6 +26,8 @@ const owner: Anbieter = {
     { url: B, kind: "html", use: "termine" },
   ],
 };
+/** So viel Text hat jede echte Programmseite; darunter gilt sie als leer („Seite ohne Text“) */
+const PROSE = `<p>${"Wir freuen uns auf euch und eure Babys. ".repeat(6)}</p>`;
 const ok = (url: string): PageOutcome => ({ url, art: "html", ok: true, text: `Text ${url}`, ms: 1 });
 const down = (url: string, klasse: "dauerhaft" | "voruebergehend"): PageOutcome => ({
   url,
@@ -170,7 +172,7 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
       ],
     },
   ];
-  const HTML = '<html><head><script>x</script></head><body><a data-id="7" href="/k/7">Krabbelgruppe</a></body></html>';
+  const HTML = `<html><head><script>x</script></head><body><a data-id="7" href="/k/7">Krabbelgruppe</a>${PROSE}</body></html>`;
   const JSON_BODY = '{"data":[{"id":7,"titel":"Rückbildung"}]}';
   const ICS = [
     "BEGIN:VCALENDAR",
@@ -271,7 +273,7 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
     setAbruf("alt");
   });
   const DETAIL = "https://example.org/kurs?id=";
-  const BODY = `<html><body><p>Unsere Kurse</p><a href="/kurs?id=7">PEKiP</a><a href="/kontakt">Kontakt</a></body></html>`;
+  const BODY = `<html><body><p>Unsere Kurse</p>${PROSE}<a href="/kurs?id=7">PEKiP</a><a href="/kontakt">Kontakt</a></body></html>`;
   const LINKS = [`${DETAIL}7`];
   const answer = (status = 200) =>
     vi.stubGlobal("fetch", async () => new Response(BODY, { status, headers: { "content-type": "text/html" } }));
@@ -321,6 +323,49 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
   });
 });
 
+describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setAbruf("alt");
+  });
+  const SHELL = '<html><body><div id="app"></div><p>Hebamio v2</p></body></html>';
+  const COURSES = `<html><body><h1>Kursliste</h1><p>Rückbildung mit Baby, Do 14.01.2027, 10:15 Uhr</p>${PROSE}</body></html>`;
+  /** Antwort des Servers und Dokument im Browser; `limits` wie bei einer Detailseite */
+  const load = async (html: string, shown: string, over: Partial<PageTask> = {}) => {
+    setAbruf("alt");
+    vi.stubGlobal("fetch", async () => new Response(html, { headers: { "content-type": "text/html" } }));
+    const keep = vi.fn();
+    const render = vi.fn(async () => ({ status: 200, finalUrl: A, body: shown, contentType: "text/html" }));
+    const page = await fetchOutcome({ url: A, kind: "html", ...over }, { render }, keep);
+    return { page, rendered: render.mock.calls.length, kept: keep.mock.calls.map(([answer]) => answer.body) };
+  };
+
+  it("kommt noch einmal aus dem Browser, und das Archiv behält beide Antworten", async () => {
+    const { page, rendered, kept } = await load(SHELL, COURSES);
+    expect(page).toMatchObject({ ok: true, art: "html", text: expect.stringContaining("Do 14.01.2027, 10:15 Uhr") });
+    expect(rendered).toBe(1);
+    expect(kept).toEqual([SHELL, COURSES]);
+  });
+
+  it("ist sie auch dort leer, scheitert der Abruf: Der Bestand bleibt, statt still zu verschwinden", async () => {
+    for (const over of [{}, { render: "browser" }] as const) {
+      const { page, rendered } = await load(SHELL, SHELL, over);
+      expect(page).toMatchObject({ ok: false, reason: "Seite ohne Text, auch im Browser", klasse: "voruebergehend" });
+      expect(rendered).toBe(1);
+    }
+  });
+
+  it("wer Text hat oder selbst sagt, dass nichts läuft, braucht keinen Browser", async () => {
+    expect(await load(COURSES, SHELL)).toMatchObject({ page: { ok: true }, rendered: 0 });
+    expect(await load("<p>Zurzeit keine Kurse.</p>", COURSES)).toMatchObject({ page: { ok: true }, rendered: 0 });
+  });
+
+  it("eine Detailseite bleibt, wie sie ist: Sie hat keinen Browser", async () => {
+    const short = await load(SHELL, COURSES, { limits: { timeoutMs: 20_000, retries: 1 } });
+    expect(short).toMatchObject({ page: { ok: true, text: "## TEXT\nHebamio v2" }, rendered: 0 });
+  });
+});
+
 describe("fetchOutcome: Crawl-delay (Plan 0063, E3, Test 20)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -336,7 +381,7 @@ describe("fetchOutcome: Crawl-delay (Plan 0063, E3, Test 20)", () => {
       const url = String(input);
       if (url === "https://weit.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 60200\n");
       if (url === "https://a.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 100\n");
-      return new Response("<html><body>Krabbelgruppe</body></html>", { headers: { "content-type": "text/html" } });
+      return new Response(`<html><body>${PROSE}</body></html>`, { headers: { "content-type": "text/html" } });
     });
     const far = await drive(m, fetchOutcome(task("https://weit.example.net/kurse"), noBrowser));
     expect(far).toMatchObject({
