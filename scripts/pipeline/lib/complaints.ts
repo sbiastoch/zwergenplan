@@ -42,7 +42,11 @@ const daysOf = ({ start, end = start }: { start: string; end?: string | undefine
 ];
 
 /** Zeilen mit Tag, Uhrzeit oder Ferien, zu denen die Antwort nichts sagt, benachbarte beisammen */
-function unexplained(rows: readonly Row[], explained: (n: number) => boolean, reasons: ReadonlyMap<number, unknown>) {
+export function unexplained(
+  rows: readonly Row[],
+  explained: (n: number) => boolean,
+  reasons: ReadonlyMap<number, unknown>,
+) {
   const out: Row[][] = [];
   let open: Row[] = [];
   let seriesHasReason = false;

@@ -1,0 +1,34 @@
+art: angebot
+anlass: Uhrzeit der Nachbargruppe gelesen
+heute: 2026-12-28
+anbieter: Turnverein Eichenhain 1902
+orte:
+  halle: Sporthalle Eichenhain | Schulstraße 40, 90480 Nürnberg
+fehler: beginn
+angebot:
+  titel: Eltern-Kind-Turnen (1–3 Jahre), dienstags
+  beschreibung: Klettern, Rollen und Balancieren an Gerätelandschaften für Kinder von 1 bis 3 Jahren mit einem Elternteil.
+  art: regelmaessig
+  tage: [2027-01-12, 2027-01-19, 2027-01-26, 2027-02-02, 2027-02-16, 2027-02-23, 2027-03-02]
+  von: "16:30"
+  bis: "17:30"
+  alter: [12, 36]
+  kosten: kostenpflichtig
+  anmeldung: ohne-anmeldung
+  ort: halle
+liste: |
+  ## TEXT
+  Abteilung Kinderturnen
+  Alle Stunden in der Sporthalle Eichenhain, Schulstraße 40. In den Schulferien kein Turnen.
+  Dienstag
+  15:15 – 16:15 Uhr
+  Eltern-Kind-Turnen, 1 bis 3 Jahre
+  Leitung: Übungsleiterteam
+  16:30 – 17:30 Uhr
+  Kleinkinderturnen, 4 bis 6 Jahre, ohne Eltern
+  17:30 – 18:30 Uhr
+  Gerätturnen Mädchen, 6 bis 9 Jahre
+  Mittwoch
+  9:30 – 10:30 Uhr
+  Fit im Alter
+  Einfach vorbeikommen! Nach zwei Schnupperstunden ist eine Mitgliedschaft nötig.

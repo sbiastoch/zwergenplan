@@ -251,6 +251,14 @@ Test-first, alle Seiten erfunden, Antworten des Modells aus einer Attrappe (`CLA
 
 Ein Werkzeug ohne Wirkung auf die Daten. Es genügt, den Befehl nicht mehr aufzurufen.
 
+## Umsetzung (2026-12-28)
+
+- **Schritte 1 bis 3 sind fertig,** auf dem Branch `claude/guete-messen`. Die reine Logik verteilt sich auf vier Dateien statt einer: `lib/quality.ts` (ziehen, auszählen, entscheiden), `lib/quality-stand.ts` (Fundstellen und Stellen), `lib/quality-message.ts` (Nachrichten, `--gegen`), `lib/quality-report.ts` (Bericht, Zeile, Eichung). Die Form der Fälle steht in `lib/quality-cases.ts`.
+- **Zusätzliche Option `--stellen`** (Standard 120) neben `--anzahl`, und `--out`.
+- **Zählung:** Im Lauf vom 27.12. findet das Werkzeug 714 Stellen. 603 davon sind dieselben wie im Befund, eine trägt keinen Grund, und 110 liegen auf Seiten, deren Text der Versuch nicht zuordnen konnte.
+- **Anleitung ergänzt:** Bei einem Kurs ohne bekanntes Ende zeigt die App mit Absicht nur den Beginn (Plan 0070). Ohne diesen Satz meldete der Prüfer das als Fehler; die Eichung hat es gefunden.
+- **Eichung und Abnahme:** bestanden, Zahlen in `evals/guete.md`.
+
 ## Review 1 (2026-12-27) – Verdict: Überarbeiten
 
 Ein unabhängiger Prüfer las den ersten Entwurf (Commit `ddbd4bbc`): 2 Blocker, 9 Major, 8 Minor. Beide Blocker und drei Major betrafen eine Prüfung in jeder Nacht. Sie ist gestrichen; warum, steht in Plan 0076.

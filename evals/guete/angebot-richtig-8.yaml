@@ -1,0 +1,26 @@
+art: angebot
+anlass: Kurs nur mit erstem Tag und Wochentag, das Ende steht nicht da
+heute: 2026-12-28
+anbieter: Kinderhaus Sonnenhügel
+orte:
+  haus: Kinderhaus Sonnenhügel | Hügelweg 8, 90453 Nürnberg
+angebot:
+  titel: Spielgruppe Marienkäfer
+  beschreibung: Feste Spielgruppe für Kinder von 1 bis 2 Jahren mit einem Elternteil.
+  art: kurs
+  tage: [2027-01-14]
+  von: "09:00"
+  bis: "10:30"
+  alter: [12, 24]
+  kosten: kostenpflichtig
+  preis: 6 € pro Treffen
+  anmeldung: mit-anmeldung
+  plaetze: wenige
+  ort: haus
+  endeOffen: true
+liste: |
+  ## TEXT
+  Kinderhaus Sonnenhügel, Hügelweg 8, 90453 Nürnberg
+  Spielgruppe Marienkäfer, 1 bis 2 Jahre
+  immer donnerstags 9:00 bis 10:30 Uhr, Start am 14.01.2027
+  6 € pro Treffen, nur noch 2 Plätze, bitte anmelden

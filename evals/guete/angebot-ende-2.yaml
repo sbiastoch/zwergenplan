@@ -1,0 +1,33 @@
+art: angebot
+anlass: Dauer nur auf der eigenen Seite, „30–45 Min.“ (vztgd80d)
+heute: 2026-12-28
+anbieter: Museum am Kanal
+orte:
+  museum: Museum am Kanal | Uferstraße 2, 90443 Nürnberg
+fehler: ende
+angebot:
+  titel: Kunst mit Kinderwagen
+  beschreibung: Kurze Führung durch die Ausstellung für Eltern mit Babys, Stillen und Wickeln sind kein Problem.
+  art: einmalig
+  tage: [2027-02-04]
+  von: "10:30"
+  bis: "12:00"
+  alter: [0, 12]
+  preis: 6 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: museum
+liste: |
+  ## TEXT
+  Veranstaltungen
+  04.02.2027 | 10.30 Uhr | Kunst mit Kinderwagen | 6 €
+  06.02.2027 | 14 Uhr | Familienwerkstatt ab 6 Jahren | 4 €
+  11.02.2027 | 18 Uhr | Kuratorinnenführung
+  Museum am Kanal, Uferstraße 2, 90443 Nürnberg
+eigene: |
+  ## TEXT
+  Kunst mit Kinderwagen
+  Ein Rundgang für Eltern mit Babys im ersten Jahr. Der Rundgang dauert 45 Minuten.
+  Danach gibt es im Café Kuchen auf eigene Rechnung.
+  Donnerstag, 4. Februar 2027, 10.30 Uhr
+  Teilnahme 6 €, Anmeldung bis zum Vortag

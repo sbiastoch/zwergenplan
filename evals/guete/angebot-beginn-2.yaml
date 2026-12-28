@@ -1,0 +1,28 @@
+art: angebot
+anlass: „Vormittags“ ist keine Uhrzeit, die App zeigt eine
+heute: 2026-12-28
+anbieter: Familienzentrum Regenbogenhaus
+orte:
+  haus: Regenbogenhaus | Am Stadtpark 3, 90409 Nürnberg
+fehler: beginn
+angebot:
+  titel: Offenes Babycafé
+  beschreibung: Austausch bei Kaffee und Tee für Eltern mit Babys, eine Hebamme schaut vorbei.
+  art: regelmaessig
+  tage: [2027-01-15, 2027-01-22, 2027-01-29, 2027-02-05, 2027-02-19]
+  von: "10:00"
+  bis: "11:00"
+  alter: [0, 12]
+  kosten: kostenlos
+  anmeldung: ohne-anmeldung
+  ort: haus
+liste: |
+  ## TEXT
+  Regenbogenhaus, Am Stadtpark 3, 90409 Nürnberg
+  Offenes Babycafé
+  Freitags am Vormittag, außer in den Ferien
+  Für Eltern mit Babys im ersten Lebensjahr. Eine Hebamme ist da und beantwortet Fragen.
+  Kostenlos und ohne Anmeldung.
+  Die genaue Uhrzeit für 2027 geben wir im Januar bekannt.
+  Secondhand-Basar
+  Samstag, 13.03.2027, 9–12 Uhr

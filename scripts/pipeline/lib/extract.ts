@@ -35,9 +35,10 @@ export interface ExtractInput {
 
 /**
  * Schritte eines Modellaufrufs: `search`/`assess` Websuche und Bewerten des Entdeckens (Plan 0032, E7/E8), `judge`
- * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`).
+ * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`), `quality` der
+ * Prüfer der Güte (Plan 0075, nie im Nachtlauf).
  */
-export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge"] as const;
+export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge", "quality"] as const;
 
 export interface CallRecord {
   step: (typeof CALL_STEPS)[number];

@@ -1,0 +1,26 @@
+art: angebot
+anlass: Die Obergrenze beim Alter ist erfunden (s93ciqtl)
+heute: 2026-12-28
+anbieter: Praxis Kleine Schritte
+orte:
+  praxis: Praxis Kleine Schritte | Hallerweg 30, 90419 Nürnberg
+fehler: alter
+angebot:
+  titel: Trageberatung in der Gruppe
+  beschreibung: Tragehilfen und Tücher ausprobieren, für Eltern mit Babys.
+  art: einmalig
+  tage: [2027-01-21]
+  von: "10:00"
+  bis: "11:30"
+  alter: [0, 6]
+  preis: 25 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: praxis
+liste: |
+  ## TEXT
+  Praxis Kleine Schritte, Hallerweg 30, 90419 Nürnberg
+  Trageberatung in der Gruppe
+  Donnerstag, 21. Januar 2027, 10:00 bis 11:30 Uhr, 25 €
+  Wir probieren Tücher und Tragehilfen aus. Für Babys ab der Geburt und Kinder bis zu 18 Monaten.
+  Bitte melden Sie sich an.

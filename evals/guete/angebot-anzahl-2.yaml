@@ -1,0 +1,32 @@
+art: angebot
+anlass: „10 Einheiten“, die App zeigt 13 (0026j1pz, znxkpobb)
+heute: 2026-12-28
+anbieter: Schwimmschule Seepferd
+orte:
+  bad: Hallenbad West | Badstraße 60, 90431 Nürnberg
+fehler: termine
+angebot:
+  titel: Kleinkindschwimmen, donnerstags 16 Uhr
+  beschreibung: Spielerische Wassergewöhnung für Kinder von 1 bis 3 Jahren mit einem Elternteil.
+  art: kurs
+  tage: [2027-01-14, 2027-01-21, 2027-01-28, 2027-02-04, 2027-02-11, 2027-02-18, 2027-02-25, 2027-03-04, 2027-03-11, 2027-03-18, 2027-04-08, 2027-04-15, 2027-04-22]
+  unsicher: [2027-02-11]
+  von: "16:00"
+  bis: "16:30"
+  alter: [12, 36]
+  preis: 120 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: bad
+liste: |
+  ## TEXT
+  Kursplan Hallenbad West, Badstraße 60, 90431 Nürnberg
+  Kleinkindschwimmen 1–3 Jahre
+  donnerstags 16:00–16:30 Uhr
+  ab 14.01.2027
+  10 Einheiten, 120 €
+  Babyschwimmen 3–12 Monate
+  donnerstags 15:15–15:45 Uhr
+  ab 14.01.2027
+  10 Einheiten, 120 €
+  Buchung über unser Kundenkonto

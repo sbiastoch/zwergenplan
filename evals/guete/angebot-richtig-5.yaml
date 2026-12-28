@@ -1,0 +1,36 @@
+art: angebot
+anlass: Weitere Termine stehen als eigenes Angebot da (d3xdblw2)
+heute: 2026-12-28
+anbieter: Kulturhaus Alte Post
+orte:
+  haus: Kulturhaus Alte Post | Poststraße 1, 90461 Nürnberg
+angebot:
+  titel: Babykonzert „Leise Töne“
+  beschreibung: Konzert auf Decken und Kissen für Babys und ihre Eltern.
+  art: einmalig
+  tage: [2027-01-31]
+  von: "10:00"
+  bis: "10:45"
+  alter: [0, 12]
+  preis: 12 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: haus
+andere:
+  - titel: Babykonzert „Leise Töne“
+    beschreibung: Konzert auf Decken und Kissen für Babys und ihre Eltern.
+    art: einmalig
+    tage: [2027-02-28]
+    von: "10:00"
+    bis: "10:45"
+    alter: [0, 12]
+    kosten: kostenpflichtig
+    anmeldung: mit-anmeldung
+    ort: haus
+liste: |
+  ## TEXT
+  Kulturhaus Alte Post, Poststraße 1, 90461 Nürnberg
+  Babykonzert „Leise Töne“
+  für Babys im ersten Lebensjahr und ihre Eltern
+  Sonntag, 31. Januar und Sonntag, 28. Februar 2027, jeweils 10 Uhr, Dauer 45 Minuten
+  12 € pro Erwachsener, Babys frei, Karten im Vorverkauf

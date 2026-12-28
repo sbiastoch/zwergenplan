@@ -1,0 +1,27 @@
+art: stelle
+anlass: Steht schon in der App, unter einem anderen Titel
+heute: 2026-12-28
+anbieter: Schwimmverein Neptun
+orte:
+  bad: Ostbad | Beckenweg 1, 90482 Nürnberg
+fehlt: false
+grund: ohne-termin
+angebote:
+  - titel: Babyschwimmen Kurs B, samstags 10:15 Uhr
+    beschreibung: Babyschwimmen für Babys von 4 bis 12 Monaten.
+    art: kurs
+    tage: [2027-01-16, 2027-01-23, 2027-01-30, 2027-02-06]
+    von: "10:15"
+    bis: "10:45"
+    alter: [4, 12]
+    kosten: kostenpflichtig
+    anmeldung: mit-anmeldung
+    ort: bad
+text: |
+  ## TEXT
+  Schwimmverein Neptun, Ostbad, Beckenweg 1
+  Babyschwimmen (4–12 Monate) Kurs B: Sa 10:15–10:45 Uhr, 16.01. bis 06.02.2027
+  >>>
+  Neu: Wassergewöhnung für Babys! Samstags 10:15 Uhr, vier Termine ab 16. Januar.
+  <<<
+  Vereinsmeisterschaft am 20.03.2027

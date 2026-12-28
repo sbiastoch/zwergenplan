@@ -1,0 +1,33 @@
+art: angebot
+anlass: Allgemeiner Preis der Übersicht statt des Preises auf der Kursseite (e2byvnpz, bzsf3nb6)
+heute: 2026-12-28
+anbieter: Elternschule Klinikum Nord
+orte:
+  klinik: Elternschule | Klinikweg 1, 90419 Nürnberg
+fehler: preis
+angebot:
+  titel: Babymassage, ab 26. Januar
+  beschreibung: Sanfte Griffe und Austausch für Eltern mit Babys ab der 6. Woche.
+  art: kurs
+  tage: [2027-01-26, 2027-02-02, 2027-02-16, 2027-02-23]
+  von: "13:30"
+  bis: "14:30"
+  alter: [1, 6]
+  preis: 80 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: klinik
+liste: |
+  ## TEXT
+  Elternschule Klinikum Nord, Klinikweg 1
+  Unsere Kurse kosten in der Regel 80 €, Abweichungen stehen beim Kurs.
+  Babymassage, Di ab 26.01.2027, 13:30–14:30 Uhr
+  Rückbildung, Mi ab 13.01.2027, 18:00 Uhr
+  Geburtsvorbereitung für Paare, 20./21.02.2027
+eigene: |
+  ## TEXT
+  Babymassage
+  4 Termine: 26.01., 02.02., 16.02., 23.02.2027, jeweils 13:30–14:30 Uhr
+  Für Babys ab der 6. Woche bis zum Krabbelalter (etwa 6 Monate)
+  Kursgebühr 52 €, Öl inklusive
+  Anmeldung erforderlich

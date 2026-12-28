@@ -1,0 +1,27 @@
+art: angebot
+anlass: Alter der Parallelgruppe
+heute: 2026-12-28
+anbieter: Tanzstudio Pirouette
+orte:
+  studio: Tanzstudio Pirouette | Königsweg 77, 90402 Nürnberg
+fehler: alter
+angebot:
+  titel: Tanzmäuse, samstags 10 Uhr
+  beschreibung: Tanzen, Hüpfen und Bewegungsspiele für kleine Kinder mit einem Elternteil.
+  art: kurs
+  tage: [2027-01-16, 2027-01-23, 2027-01-30, 2027-02-06]
+  von: "10:00"
+  bis: "10:45"
+  alter: [12, 24]
+  preis: 48 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: studio
+liste: |
+  ## TEXT
+  Tanzstudio Pirouette, Königsweg 77, 90402 Nürnberg
+  Samstag
+  9:00–9:45 Tanzflöhe mit Eltern (1–2 Jahre) 16.01., 23.01., 30.01., 06.02. 48 €
+  10:00–10:45 Tanzmäuse mit Eltern (2–3 Jahre) 16.01., 23.01., 30.01., 06.02. 48 €
+  11:00–11:45 Kreativer Kindertanz (4–5 Jahre) 16.01., 23.01., 30.01., 06.02. 48 €
+  Anmeldung im Studio

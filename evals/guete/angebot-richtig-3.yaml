@@ -1,0 +1,25 @@
+art: angebot
+anlass: Ein Ferientag fehlt zu Recht (7r1l3x0i)
+heute: 2026-12-28
+anbieter: Städtische Musikschule Talheim
+orte:
+  schule: Grundschule Talheim | Schulweg 2, 90455 Nürnberg
+angebot:
+  titel: Musikzwerge, mittwochs 15:30 Uhr
+  beschreibung: Gemeinsames Singen und Musizieren für Kinder von 18 Monaten bis 3 Jahren mit einem Elternteil.
+  art: kurs
+  tage: [2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03, 2027-02-17, 2027-02-24, 2027-03-03]
+  von: "15:30"
+  bis: "16:15"
+  alter: [18, 36]
+  preis: 21 € im Monat
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: schule
+liste: |
+  ## TEXT
+  Musikzwerge (18 Monate bis 3 Jahre, mit Mama, Papa oder Großeltern)
+  mittwochs 15:30–16:15 Uhr in der Grundschule Talheim, Schulweg 2
+  13. Januar bis 3. März 2027
+  21 € im Monat, Anmeldung mit dem Formular
+  Der Unterricht richtet sich nach dem Schuljahr, in den Schulferien findet er nicht statt.
