@@ -240,7 +240,7 @@ Test-first, alle Seiten erfunden.
 
 - **Eine Seite zählt die Termine eines anderen Kurses auf** („Auch interessant“). Dann müsste dieser am selben Tag zur selben Uhrzeit beginnen. Unter 444 Seiten kam das nicht vor.
 - **Eine Seite zeigt nur die nächsten fünf Termine und nennt keine Zahl.** Dann endete der Kurs zu früh und verlängerte sich jede Woche. Die 47 Seiten ohne Zahl nennen 3 bis 10 Termine, keine Menge häuft sich.
-- **Seiten ändern sich jede Woche ein wenig** (Zähler, Empfehlungen). Dann kostet jeder Besuch einen Aufruf, in Düsseldorf höchstens 70 je Nacht (0,20 $). Schritt 1 zeigt, wie oft das ist.
+- **Seiten ändern sich jede Woche ein wenig** (Zähler, Empfehlungen). Dann kostet jeder Besuch einen Aufruf, in Düsseldorf höchstens 70 je Nacht (0,20 $). Eine erste Messung über 14 Stunden (Nacht zum 28.12., in den Ferien) macht das unwahrscheinlich: Von 284 Kursseiten waren 10 anders, 7 wegen freier Plätze oder einer Warteliste (davon 5 beim DRK), 3 nur wegen der Uhrzeit des Abrufs, die auf den Seiten der vhs Fürth steht. Schritt 1 zeigt, wie es in der Schulzeit ist.
 - **Ein Kurs wird abgesagt, und nur seine eigene Seite sagt es, ohne einen Tag zu nennen** („Kurs entfällt“). Dann bleiben seine Termine stehen, bis die Liste ihn streicht. Der Bericht nennt die Seite, denn sie zählt nichts mehr auf.
 - **Der Zustand wächst** um etwa 1 KB je Angebot mit eigener Seite.
 
