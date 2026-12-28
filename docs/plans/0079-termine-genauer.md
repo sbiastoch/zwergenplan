@@ -1,6 +1,6 @@
 # Plan 0079 – Enden, Dauern und Anzahlen nehmen, wie sie dastehen
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 
 Voraussetzung: Plan 0075 (Messwerkzeug) und Plan 0073 (Listen ganz lesen), beide auf dem Zweig `claude/listen-ganz-lesen-2`. Die Nummern 0077 (Orte) und 0078 (mehrere Städte) sind vergeben, aber noch nicht geschrieben.
 
@@ -109,6 +109,10 @@ Beides ist Wissen über den Anbieter und gehört in den Katalog (ADR 0049, Punkt
 - **Eine Dauer in den Zeilen meint etwas anderes** (Anfahrt, Pause). Dagegen die Wortliste, die Grenze von 10 bis 240 Minuten und die Bedingung, dass es genau eine ist.
 - **Das Schuljahr steht nur nebenbei in den eigenen Zeilen** („Anmeldung für das Schuljahr 2026/27 ab sofort“) und das Angebot läuft weiter. Dann fehlen Termine ab September; bis dahin liest der Lauf die Seite wieder, sobald sie sich ändert.
 - **Beide Ziehungen haben Zufall.** Bei 12 von 200 besteht eine Stadt fast sicher, bei 25 nur etwa jedes zweite Mal.
+
+## Umsetzung (seit 2026-12-28)
+
+Schritte 1 und 2 sind fertig, auf `claude/listen-ganz-lesen-2`. Nachgerechnet an allen 479 gelesenen Angeboten vom 28.12. ändern sich 22: acht Kurse bei musication (letzter Kurstag), fünf Gruppen der Musikschule Nürnberg (enden vor den Sommerferien), sieben Kurse bei Studio Herzschlag (8 statt 11 Tage), dazu die Dauer bei Theater Mummpitz und Neuem Museum. Kein anderes ist betroffen, auch keines der FBS. Bei Studio Herzschlag bestätigt die Website E3: Ein Montagskurs nennt seine Tage einzeln und lässt den 21.12. aus.
 
 ## Review (2026-12-28) – Verdict: Überarbeiten
 

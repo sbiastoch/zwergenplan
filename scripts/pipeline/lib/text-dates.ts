@@ -142,10 +142,16 @@ export function printedDays(source: string): Set<string> {
 
 /** Ein Tag in einem Zeitraum, auch ohne Monat („vom 11. bis 25. Januar“) */
 const SPAN_DAY = String.raw`\d{1,2}\.(?:\s?(?:\d{1,2}\.|[a-zä]{3,9}\.?))?(?:\s?(?:\d{4}|\d{2}))?(?!\d)`;
+/** „Kursbeginn: 23.02.2027 Kursende: 06.07.2027“ */
+const END_LABEL = String.raw`(?:(?:kurs)?ende|letzter\s+termin)\s*:`;
 const SPAN = new RegExp(
-  String.raw`(${SPAN_DAY})\s*(?:[-–—]|bis(?:\s+zum)?)\s*(?:\p{L}+[.,]?\s+){0,2}(${SPAN_DAY})`,
+  String.raw`(${SPAN_DAY})\s*(?:[-–—]|bis(?:\s+zum)?|${END_LABEL})\s*(?:\p{L}+[.,]?\s+){0,2}(${SPAN_DAY})`,
   "giu",
 );
+const LABELLED_END = new RegExp(String.raw`(?<!\p{L})${END_LABEL}\s*(${SPAN_DAY})`, "giu");
+/** Steht dieser Tag ausdrücklich als Ende da („Kursende: 06.07.2027“)? Ein Zeitraum meint oft nur das Quartal */
+export const isLabelledEnd = (text: string, day: string): boolean =>
+  [...text.matchAll(LABELLED_END)].some(([, end = ""]) => namesDate(statedDays(end), day));
 
 /** Eine Veranstaltung im JSON-LD der Seite: `"start": "2027-03-20T00:00:00+01:00", "end": "2027-05-22"` */
 const DATA_SPAN = /"start": "(\d{4})-(\d{2})-(\d{2})[^"]*",\s*"end": "(\d{4})-(\d{2})-(\d{2})/g;
@@ -218,6 +224,43 @@ export const statedCounts = (text: string): number[] => {
   });
   return [...new Set(numbers)];
 };
+
+const MINUTES_LONG = /(?<![\d.,:])(?:\d{1,3}\s*[-–]\s*)?(\d{2,3})\s*min(?:uten|\.)?(?!\p{L})/giu;
+/** „10 Min. vorher“, „15 Minuten zu Fuß“, „inkl. 15 Min. Pause“ */
+const NO_DURATION = /^[\s.,)]*(?:vor|nach|vorher|nachher|früher|später|zu fuß|fußweg|gehweg|entfernt|pause)(?!\p{L})/iu;
+/** Wie lange es dauert („ca. 50min“, „30–45 Min.“), wenn der Text genau eine Dauer nennt; bei einer Spanne die längere */
+export function statedMinutes(text: string): number | undefined {
+  const found = new Set(
+    [...text.matchAll(MINUTES_LONG)].flatMap((m) => {
+      const [before, after] = [text.slice(0, m.index), text.slice(m.index + m[0].length)];
+      const isOther = NO_DURATION.test(after.split("\n")[0] ?? "") || /pause[^\p{L}\n]*$/iu.test(before);
+      const minutes = Number(m[1]);
+      return isOther || minutes < 10 || minutes > 240 ? [] : [minutes];
+    }),
+  );
+  const [only, another] = found;
+  return another === undefined ? only : undefined;
+}
+
+const SCHOOL_YEAR =
+  /(\p{L}+\s+)?(?:(schul|kindergarten|kita)jahr\p{L}*\s*)?(?<![\d./])(?:20)?(\d{2})\s*[/–-]\s*(?:20)?(\d{2})(?![\d./])/giu;
+/**
+ * Das eine Schuljahr, das der Text nennt, als Jahr seines Beginns: „Schuljahr 2026/2027“, in einer Zeile ohne Tag und
+ * Uhrzeit auch „26/27“. „Das kommende Schuljahr“ meint nicht dieses Angebot
+ */
+export function statedSchoolYear(text: string): number | undefined {
+  const years = new Set(
+    text.split("\n").flatMap((line) =>
+      [...line.matchAll(SCHOOL_YEAR)].flatMap(([whole, before = "", word, first, second]) => {
+        const isNamed = word !== undefined || (whole.includes("/") && !namesDay(line) && !namesClock(line));
+        const isNext = /^(?:kommend|nächst|neue)/iu.test(before);
+        return isNamed && !isNext && Number(second) === Number(first) + 1 ? [2000 + Number(first)] : [];
+      }),
+    ),
+  );
+  const [only, another] = years;
+  return another === undefined ? only : undefined;
+}
 
 const CLOCK = new RegExp(
   [

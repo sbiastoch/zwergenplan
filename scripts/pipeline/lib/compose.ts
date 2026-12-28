@@ -17,8 +17,10 @@ import {
   fitCount,
   hasDoubt,
   isPauseOpen,
+  lasting,
   type Schedule,
   statedPause,
+  withinSchoolYear,
   withoutGuessedEnd,
   withStatedSpan,
 } from "./schedule.ts";
@@ -26,7 +28,7 @@ import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
 import { evidencedPart, knownRule, type ReadPage, withStatedWeek } from "./stated-start.ts";
 import { withoutPauses } from "./text-breaks.ts";
-import { namesDate, statedDays } from "./text-dates.ts";
+import { namesDate, statedDays, statedMinutes, statedSchoolYear } from "./text-dates.ts";
 import { samePage } from "./url.ts";
 
 /** Ein Angebot des neuen Stands */
@@ -200,7 +202,10 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const { schedule, isUnstated } = statedPause(offer.schedule, all, ctx.freeDays, known);
     const open = withoutGuessedEnd(schedule, all, known);
     const spanned = own.reduce((s, part) => withStatedSpan(s, part, ctx.freeDays), open);
-    return { schedule: fitCount(spanned, all, ctx.freeDays, known), isUnstated };
+    const fitted = lasting(fitCount(spanned, all, ctx.freeDays, known), statedMinutes(all));
+    const isGroup = offer.format === "regelmaessig";
+    const year = isGroup ? statedSchoolYear(passageOf(lines)) : undefined;
+    return { schedule: withinSchoolYear(fitted, year, ctx.freeDays), isUnstated };
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {

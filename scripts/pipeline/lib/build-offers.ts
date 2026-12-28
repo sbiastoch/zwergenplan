@@ -16,6 +16,7 @@ import {
   type JoinedEvent,
   type ProviderCheck,
   type ProviderRaw,
+  type ProviderRawV2,
   providerStatus,
   type RawBatch,
   type RawEvent,
@@ -25,7 +26,15 @@ import {
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
 import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
-import { confirmed, type ExpandWindow, expandSchedule, namesEnd, type ScheduledDate } from "./schedule.ts";
+import {
+  confirmed,
+  type ExpandWindow,
+  expandSchedule,
+  lasting,
+  minutesOf,
+  namesEnd,
+  type ScheduledDate,
+} from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import { mergeParts } from "./split.ts";
 import {
@@ -156,7 +165,8 @@ export function batchesFromRaw(
       unit === KANDIDATEN
         ? p.programme.length + orphans.length
         : (order.get(unit) ?? p.programme.length + orphans.indexOf(unit));
-    const units = Object.entries(raw.units)
+    const read = withSharedMinutes(raw.units);
+    const units = Object.entries(read)
       .filter(([unit]) => !refused.has(unit))
       .sort(([a], [b]) => indexOf(a) - indexOf(b) || a.localeCompare(b))
       .map(([unit, u]) => ({
@@ -199,6 +209,32 @@ export function batchesFromRaw(
     });
   }
   return { batches, extracted, notes, unitOf };
+}
+
+/**
+ * Nennt nur eine Fassung eines Angebots, wie lange es dauert, gilt das auch für die andere (Plan 0079, E1): Der
+ * Stadtkalender kennt oft nur den Beginn, die Seite des Stücks die Dauer. Dieselbe Adresse allein genügt nicht, sie ist
+ * oft eine Liste. Vor dem Abgleich, denn der vergleicht auch das Ende
+ */
+function withSharedMinutes(units: ProviderRawV2["units"]): ProviderRawV2["units"] {
+  const timed = Object.values(units).flatMap((u) =>
+    u.events.flatMap(({ url, title, schedule }) => {
+      const minutes = minutesOf(schedule);
+      return minutes === undefined ? [] : [{ url, title, minutes }];
+    }),
+  );
+  const fill = (e: RawEvent): RawEvent => {
+    const same = timed.filter((t) => t.url === e.url && similarTitle(t.title, e.title));
+    const [only, another] = new Set(same.map((t) => t.minutes));
+    const schedule = another === undefined ? lasting(e.schedule, only) : e.schedule;
+    return schedule === e.schedule ? e : { ...e, schedule };
+  };
+  return Object.fromEntries(
+    Object.entries(units).map(([id, u]) => {
+      const kept = u.kept?.map((k) => ({ ...k, event: fill(k.event) }));
+      return [id, { ...u, events: u.events.map(fill), ...(kept ? { kept } : {}) }];
+    }),
+  );
 }
 
 /**
@@ -315,6 +351,8 @@ export interface Candidate {
   keepVia?: "dublette";
   /** nicht gelesen, sondern vermisst (Plan 0073, E4): verliert gegen dieselbe Fassung aus einer Lesung */
   isKept?: true | undefined;
+  /** Tage, die die Regel ausnimmt */
+  except?: readonly string[] | undefined;
   /** gelesener Titel, wenn der des Angebots angeglichen ist (`JoinedEvent.ownTitle`) */
   ownTitle?: string | undefined;
   /** Fassungen, die darin aufgegangen sind */
@@ -797,6 +835,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
           label,
           batch: name,
           derivedCategory: e.category === undefined,
+          except: e.schedule.kind === "dates" ? undefined : e.schedule.except,
           ownTitle: e.ownTitle,
           versions: e.versions,
           ...(keepId === undefined ? {} : { keepId }),
@@ -890,6 +929,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   // 5. IDs: Zuordnung gegen den Vorstand samt Kursfortschreibung (ADR 0022)
   const assigned = assignIds({
     drafts: deduped.kept.map((c) => c.offer),
+    excepts: deduped.kept.map((c) => c.except),
     keepIds: deduped.kept.map((c) => c.keepId ?? undefined),
     keepVia: deduped.kept.map((c) => (c.keepId ? c.keepVia : undefined)),
     previous: input.previous && { horizon: input.previous.horizon, offers: previous },
@@ -910,10 +950,11 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
       input.previous && input.previous.horizon.to < input.horizon.to ? input.previous.horizon.to : input.horizon.to,
   };
   const names = placeNames(input.providers);
-  const offers = assigned.offers.map((o) => {
+  const offers = assigned.offers.map((o, i) => {
     const old = shownById.get(o.id);
+    const { except } = deduped.kept[assigned.sources[i] ?? -1] ?? {};
     // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
-    const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from) } : o;
+    const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from, except) } : o;
     const read = withFixedEnd(courseCohortAge(withListedAt(back, old, restingById.get(o.id), input)));
     if (old === undefined) return read;
     const fresh = input.freshBatches?.has(report.origins[o.id] ?? "");

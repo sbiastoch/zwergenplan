@@ -6,8 +6,11 @@ import {
   fitCount,
   hasDoubt,
   isPauseOpen,
+  lasting,
+  minutesOf,
   Schedule,
   statedPause,
+  withinSchoolYear,
   withoutGuessedEnd,
   withStatedSpan,
 } from "./schedule.ts";
@@ -663,5 +666,82 @@ describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
   it("ohne Ende, ohne Anzahl und bei einzelnen Tagen verrät sie nichts", () => {
     const dates = Schedule.parse({ kind: "dates", dates: [{ start: "2026-10-21T10:00" }] });
     for (const s of [weekly({ count: 5 }), weekly({ until: "2026-11-25" }), dates]) expect(fit(s)).toBe(s);
+  });
+});
+
+describe("Plan 0079", () => {
+  const YEAR = { ...FREE, "2027-08-02": "Sommerferien", "2027-08-03": "Sommerferien", "2028-07-31": "Sommerferien" };
+  const days = (s: Schedule, freeDays: Record<string, string>) =>
+    expandSchedule(s, { to: "2027-12-31", freeDays }).map((o) => o.start.slice(0, 10));
+
+  it("ein ausdrückliches Ende gilt, auch wenn die Anzahl dafür zu klein ist", () => {
+    const text = "Dienstag\nKursbeginn: 23.02.2027 Kursende: 06.07.2027\n15 Termine";
+    const tuesdays = weekly({ weekdays: ["TU"], from: "2027-02-23", count: 15, skipHolidays: true });
+    const fitted = fitCount(withStatedSpan(tuesdays, text, {}), text, {});
+    expect(fitted).toMatchObject({ until: "2027-07-06" });
+    expect(fitted).not.toHaveProperty("count");
+    // Der Zeitraum ohne Etikett meint etwas anderes
+    const block = "23.02. – 06.07.2027\n15 Termine";
+    expect(withStatedSpan(tuesdays, block, {})).toBe(tuesdays);
+  });
+
+  it("geht es sonst nicht auf, fällt auch die Woche vor Heiligabend aus", () => {
+    const winter: Record<string, string> = Object.fromEntries(
+      [
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-08",
+      ].map((d) => [d, "Weihnachtsferien"]),
+    );
+    winter["2027-01-06"] = "Heilige Drei Könige";
+    winter["2027-02-10"] = "Frühjahrsferien";
+    const wednesdays = silent({ weekdays: ["WE"], from: "2026-12-02", until: "2027-02-10" });
+    const eight = fitCount(wednesdays, "02.12.–10.02. · 8 Einheiten", winter);
+    expect(days(eight, winter)).toEqual([
+      "2026-12-02",
+      "2026-12-09",
+      "2026-12-16",
+      "2027-01-13",
+      "2027-01-20",
+      "2027-01-27",
+      "2027-02-03",
+      "2027-02-10",
+    ]);
+    expect(days(fitCount(wednesdays, "02.12.–10.02. · 9 Einheiten", winter), winter)).toContain("2026-12-23");
+  });
+
+  it("lasting: füllt nur, was fehlt, und nicht über Mitternacht", () => {
+    const open = weekly({ start: "10:00", end: undefined });
+    expect(lasting(open, 45)).toMatchObject({ end: "10:45" });
+    expect(lasting(weekly({ start: "10:00", end: "11:00" }), 45)).toMatchObject({ end: "11:00" });
+    expect(lasting(weekly({ start: "23:30", end: undefined }), 45)).toMatchObject({ end: undefined });
+    const dates = Schedule.parse({
+      kind: "dates",
+      dates: [{ start: "2027-01-10T11:00" }, { start: "2027-01-11T11:00", end: "2027-01-11T12:00" }],
+    });
+    expect(lasting(dates, 50)).toMatchObject({ dates: [{ end: "2027-01-10T11:50" }, { end: "2027-01-11T12:00" }] });
+    expect([minutesOf(lasting(open, 45)), minutesOf(open), minutesOf(lasting(dates, 50))]).toEqual([
+      45,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it("withinSchoolYear: endet vor den Sommerferien, und ein neues Schuljahr verschiebt das Ende", () => {
+    const open = weekly({ from: "2026-12-28", until: undefined, count: undefined });
+    const first = withinSchoolYear(open, 2026, YEAR);
+    expect(first).toMatchObject({ until: "2027-08-01" });
+    expect(withinSchoolYear(first, 2027, YEAR)).toMatchObject({ until: "2028-07-30" });
+    expect(withinSchoolYear(first, undefined, YEAR)).toBe(first);
+    const named = weekly({ from: "2026-12-28", until: "2027-03-19" });
+    expect(withinSchoolYear(named, 2026, YEAR)).toBe(named);
+    const counted = weekly({ from: "2026-12-28", count: 8 });
+    expect(withinSchoolYear(counted, 2026, YEAR)).toBe(counted);
+    expect(withinSchoolYear(open, 2025, YEAR)).toBe(open);
   });
 });
