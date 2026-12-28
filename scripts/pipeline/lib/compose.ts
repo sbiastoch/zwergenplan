@@ -37,8 +37,8 @@ export interface Placed {
   label: string;
   /** Was das Modell dazu sagt: Es ist neu, es äußert sich zu Bekanntem, oder nichts, denn es steht unverändert da */
   answer: "neu" | "bekannt" | undefined;
-  /** Nennt die Antwort zu einem bekannten seinen Ort, auch den alten? */
-  saysPlace?: true;
+  /** Steht sein Ort fest? Die Antwort zu einem bekannten nennt ihn, auch den alten, oder der Code hat ihn gesetzt */
+  isPlaced?: true;
   /**
    * Warum Termine in den Ferien einen Vorbehalt haben, obwohl jemand etwas dazu sagt (Plan 0072, E2). `unbelegt`: Die
    * Antwort sagt es, aber seine Zeilen nicht; es gilt deshalb nicht. `offen`: Seine Zeilen nennen Ferien, die Antwort nicht.
@@ -121,10 +121,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const reasons = new Map([...(since?.reasons ?? []), ...answers.flatMap((a) => [...a.reasons])]);
   const isFresh = (n: number) => since?.comparison.fresh.has(n) ?? false;
   /** Die Zeilen, wegen denen sein Ort ans Modell zurückging */
-  const placeAsked = (label: string) => {
-    const found = answers.flatMap((a) => a.before?.get(label) ?? []);
-    return union(found.filter((b) => b.isAsked).map((b) => b.lines));
-  };
+  const placeAsked = (label: string) =>
+    union(answers.flatMap((a) => (a.before ?? []).filter((b) => b.isAsked && b.label === label).map((b) => b.lines)));
   const passageOf = (lines: readonly number[]) => lines.map((n) => reading.lines[n - 1]?.text ?? "").join("\n");
   /** Was zu einem Angebot dasteht; über Termine und Ende entscheidet zuerst seine Detailseite (ADR 0048) */
   const ownTexts = (lines: readonly number[], url: string) => [detailOf(ctx.details, url) ?? "", passageOf(lines)];
@@ -135,21 +133,6 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
    * Kursen einer weg, hält das Modell den übrigen manchmal für beide (gemessen: einmal in drei Läufen).
    */
   const isMixUp = (lines: readonly number[]) => lines.length > 0 && lines.every((n) => owners.has(n));
-  /**
-   * Antworten mehrere Teile zu demselben Angebot, zählt keine, die nur Zeilen anderer nennt: Wo bloß ein ähnlicher Kurs
-   * steht, übernimmt das Modell sonst dessen Uhrzeit (gemessen an einer Osterwerkstatt mit und ohne Papa).
-   */
-  const ownReplies = <R extends { lines: readonly number[] }>(index: number, replies: readonly R[]): readonly R[] => {
-    if (replies.length < 2) return replies;
-    const others = new Set(
-      answers.flatMap((a) => [
-        ...[...a.known].flatMap(([i, r]) => (i === index || r.state === "weg" ? [] : r.lines)),
-        ...a.events.flatMap((e) => e.lines),
-      ]),
-    );
-    const own = replies.filter((r) => r.lines.some((n) => !others.has(n)));
-    return own.length > 0 ? own : replies;
-  };
   /** Titel und Ort aller Angebote nach diesen Antworten, bekannter wie neuer */
   const named = [
     ...reading.events.map((e, i) => {
@@ -161,6 +144,27 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     }),
     ...answers.flatMap((a) => a.events.map(({ fields }) => fields)),
   ];
+  /** Worauf sich die Antworten berufen, mit dem Ort, an dem das Angebot nach ihnen steht; ein neues hat keinen Index */
+  const claims = answers.flatMap((a) => [
+    ...[...a.known].flatMap(([index, r]) =>
+      r.state === "weg" ? [] : [{ index, venueId: named[index]?.venueId, lines: r.lines }],
+    ),
+    ...a.events.map(({ fields, lines }) => ({ index: undefined, venueId: fields.venueId, lines })),
+  ]);
+  /** Beruft sich auf die Zeile auch ein Angebot an einem anderen Ort? Dann steht da vielleicht nur dessen Ort */
+  const isElsewhere = (n: number, venueId: string) =>
+    claims.some((c) => c.venueId !== venueId && c.lines.includes(n)) ||
+    (owners.get(n) ?? []).some((i) => named[i]?.venueId !== venueId);
+  /**
+   * Antworten mehrere Teile zu demselben Angebot, zählt keine, die nur Zeilen anderer nennt: Wo bloß ein ähnlicher Kurs
+   * steht, übernimmt das Modell sonst dessen Uhrzeit (gemessen an einer Osterwerkstatt mit und ohne Papa).
+   */
+  const ownReplies = <R extends { lines: readonly number[] }>(index: number, replies: readonly R[]): readonly R[] => {
+    if (replies.length < 2) return replies;
+    const others = new Set(claims.flatMap((c) => (c.index === index ? [] : c.lines)));
+    const own = replies.filter((r) => r.lines.some((n) => !others.has(n)));
+    return own.length > 0 ? own : replies;
+  };
   /** Zwei Gruppen mit demselben Titel am selben Ort kann der Build nicht unterscheiden */
   const isTaken = (title: string, venueId: string) =>
     named.some((o) => o.venueId === venueId && slug(o.title) === slug(title));
@@ -222,15 +226,18 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return [];
     };
     const statedIn = (own: readonly number[]) => {
-      const text = ownTexts(own, changes.url ?? fields.url).join("\n");
-      const timed = text.split("\n").filter((l) => namesSlot({ schedule: schedule ?? fields.schedule }, l, today));
-      return statedPlace(text, timed.join("\n"), fields.venueId, ctx.venues, ctx.provider);
+      const textsOf = (numbers: readonly number[]) => ownTexts(numbers, changes.url ?? fields.url).join("\n");
+      const isTimed = (line: string) => namesSlot({ schedule: schedule ?? fields.schedule }, line, today);
+      const timed = textsOf(own.filter((n) => !isElsewhere(n, fields.venueId)))
+        .split("\n")
+        .filter(isTimed);
+      return statedPlace(textsOf(own), timed, fields.venueId, ctx.venues, ctx.provider);
     };
     // „Gleich“ vergleicht den Ort nicht mit. Schweigt das Modell auch auf Rückfrage, gilt der eine, der dasteht; sonst
     // bliebe ein falscher für immer stehen (gemessen: sechs Angebote; auf 61 Rückfragen schwieg es sechsmal)
     const asked = answer === "bekannt" && !changes.venueId ? placeAsked(label) : [];
     const stated = asked.length > 0 ? statedIn(lines) : undefined;
-    // Lässt die Antwort eine der Zeilen mit einem Ort weg, ist nichts entschieden
+    // Auch mit den Zeilen davor: Sonst ließe die Antwort vielleicht nur die weg, die dagegen spricht
     const isClear = stated !== undefined && stated === statedIn(union([asked, lines]));
     const venueId = isClear && !isTaken(changes.title ?? fields.title, stated) ? stated : fields.venueId;
     if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
@@ -271,7 +278,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
     const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, rule, own.join("\n")) : {};
-    return [{ event, lines, label, answer, ...(changes.venueId ? { saysPlace: true } : {}), ...pause }];
+    const isPlaced = changes.venueId !== undefined || venueId !== fields.venueId;
+    return [{ event, lines, label, answer, ...(isPlaced ? { isPlaced } : {}), ...pause }];
   };
 
   const known = reading.events.flatMap((event, index): Placed[] => {
@@ -290,20 +298,22 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       }
       // Sonst zählt nur, was eine neue Zeile belegt, etwa „Alle Kurse kosten jetzt 9 €“, und der Ort, wenn er zurückging
       const news = told.filter((r) => r.lines.some(isFresh) && (isAsked || r.state === "geaendert"));
-      const { schedule: said, ...others } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
-      const venueId = placeAsked(label).length > 0 ? others.venueId : undefined;
+      const { schedule: said } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
+      const isPlaceAsked = placeAsked(label).length > 0;
+      const { venueId } = mergeChanges(isPlaceAsked ? told.map((r) => r.changes) : []);
       const isIgnored = replies.some((r) => r.state === "weg" || (r.state === "geaendert" && !news.includes(r)));
       if (isIgnored && !venueId) notes.push(`${label}: Antwort ohne neue Zeile, bleibt wie bisher`);
       if (news.length > 0) {
         // Die neue Zeile gehört ab jetzt dazu: Sie belegt die Änderung, und fällt sie weg, fragt der Lauf wieder nach
         const lines = union([standsAt, ...news.map((r) => r.lines.filter(isFresh))]);
-        return place(label, lines, event, "bekannt", mergeChanges(news.map((r) => r.changes)));
+        const changes = mergeChanges(news.map((r) => r.changes));
+        return place(label, lines, event, "bekannt", { ...(venueId ? { venueId } : {}), ...changes });
       }
       // Wendet die Antwort den Satz zu den Ferien an, nennt aber seine Zeile nicht, soll das Modell sie nachtragen
       const schedule = said && withPauseOf(event.schedule, said);
       const isPaused = schedule && JSON.stringify(schedule) !== JSON.stringify(event.schedule);
       const changes = { ...(isPaused ? { schedule } : {}), ...(venueId ? { venueId } : {}) };
-      return place(label, standsAt, event, isPaused || venueId ? "bekannt" : undefined, changes);
+      return place(label, standsAt, event, isPaused || isPlaceAsked ? "bekannt" : undefined, changes);
     }
     const own = ownReplies(
       index,

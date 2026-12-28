@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import type { PlacesBefore } from "./answer.ts";
 import { type Answered, complaintsOf, placeFinding } from "./complaints.ts";
 import type { Placed } from "./compose.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
-import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
+import { firstReading, placeBefore, rawEvent, TEST_PAGE } from "./test-events.ts";
 import { viewOf } from "./view.ts";
 
 const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
@@ -261,12 +262,13 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     const asks = "seine Zeilen nennen mehrere Orte (haus, wald), angegeben ist wald";
     expect(about({})).toEqual({
       label: "events.0 („Waldspielgruppe“)",
+      title: "Waldspielgruppe",
       kind: "frage",
       text: `events.0 („Waldspielgruppe“): ${asks}; welcher gilt, gehört als venueId unter changes, auch wenn es wald bleibt`,
       lines: [3],
     });
-    // Zu einem neuen hat die Antwort ihn gewählt, hier hat sie ihn genannt, und nach Unverändertem fragt niemand
-    const silent: Partial<Placed>[] = [{ answer: "neu" }, { saysPlace: true }, { answer: undefined }];
+    // Zu einem neuen hat die Antwort ihn gewählt, hier steht er fest, und nach Unverändertem fragt niemand
+    const silent: Partial<Placed>[] = [{ answer: "neu" }, { isPlaced: true }, { answer: undefined }];
     for (const over of silent) expect(about(over), JSON.stringify(over)).toBeUndefined();
   });
 
@@ -289,23 +291,48 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     expect(at("https://example.org/kurs/2")).toEqual([]);
   });
 
-  it("streicht die zweite Antwort die Zeile mit dem Ort, zählt die der ersten weiter", () => {
-    const page = ["Waldspielgruppe für Kinder", "mittwochs 10 Uhr", "Treffpunkt: Waldacker", "Winterstraße 22"];
-    const second = (lines: number[], before: number[]) =>
+  describe("nach der Rückfrage", () => {
+    const page = [
+      "Waldspielgruppe für Kinder",
+      "mittwochs 10 Uhr",
+      "Treffpunkt: Waldacker",
+      "Winterstraße 22",
+      "Im Büro",
+    ];
+    /** Die zweite Antwort nennt diese Zeilen; an der ersten fiel `before` auf */
+    const second = (lines: number[], before: PlacesBefore, over: Partial<Placed> = {}, venueId = "haus") =>
       complaints(
         page,
-        [offer("Waldspielgruppe", lines, { venueId: "haus" }, "neu")],
-        {},
-        {
-          venues,
-          provider: "Waldverein",
-          before: new Map([["events.0 („Waldspielgruppe“)", { lines: before, isAsked: true }]]),
-        },
+        [{ ...offer("Waldspielgruppe", lines, { venueId }, "neu"), ...over }],
+        { 3: "fremd", 4: "fremd" },
+        { venues, provider: "Waldverein", before },
       );
-    expect(second([3, 4], [3, 4, 5])).toEqual([objection]);
-    // Ergänzt sie die Zeile mit dem eigenen, hat sie geantwortet
-    expect(second([3, 4, 5, 6], [3, 4, 5])).toEqual([]);
-    expect(second([3, 4], [3, 4])).toEqual([]);
+
+    it("streicht sie bei einem neuen die Zeile mit dem Ort, zählt die der ersten weiter, auch unter anderer Nummer", () => {
+      for (const label of ["events.0", "events.1"]) {
+        const before = [placeBefore(label, "Waldspielgruppe", [3, 4, 5])];
+        expect(second([3, 4], before), label).toEqual([objection]);
+        // Den Ort hat sie dabei gewählt: Ergänzt sie seine Zeile oder wechselt sie zum anderen, ist alles gesagt
+        expect(second([3, 4, 5, 6], before), label).toEqual([]);
+        expect(second([3, 4], before, {}, "wald"), label).toEqual([]);
+      }
+      // ein anderes Angebot
+      expect(second([3, 4], [placeBefore("events.0", "Waldspielgruppe", [5])])).toEqual([]);
+      expect(second([3, 4], [placeBefore("events.0", "Waldbaden", [3, 4, 5])])).toEqual([]);
+    });
+
+    it("bei einem bekannten bleibt er offen, bis ein Ort feststeht: Eine Zeile mehr sagt nicht, welcher gilt", () => {
+      const label = "K1 („Waldspielgruppe“)";
+      const before = [placeBefore("K1", "Waldspielgruppe", [3, 4, 5])];
+      const known = { label, answer: "bekannt" } as const;
+      expect(second([3, 4, 5, 6], before, known)).toEqual([before[0]?.text]);
+      // Auch wenn sie zurücknimmt, was sie zu einem unveränderten sagte
+      expect(second([3, 4], before, { label, answer: undefined })).toEqual([before[0]?.text]);
+      expect(second([3, 4, 5, 6], before, { ...known, isPlaced: true })).toEqual([]);
+      expect(second([3, 4, 5, 6], [], known)).toEqual([]);
+      // Bei einem neuen zählt der Titel, hier nur das Kürzel
+      expect(second([3, 4], [placeBefore("K2", "Waldspielgruppe", [3, 4, 5])], known)).toEqual([]);
+    });
   });
 
   it("„gleich“ sagt nichts über den Ort: Zu einem bekannten Angebot verlangt der Einwand immer einen, auch den alten", () => {

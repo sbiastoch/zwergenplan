@@ -103,12 +103,13 @@ const isNear = (code: string, known: readonly string[]) => known.some((k) => k.s
  * Der Ort, den der Code selbst setzt, wenn das Modell auf Rückfrage schweigt; strenger als `otherPlaces`. Es geht nur vom
  * Hauptort weg: Dort landet alles, was das Modell nicht zuordnen kann, umgekehrt weiß es mehr als der Text („Anmeldung
  * im Haupthaus“). Und nur, wenn von den übrigen genau einer dasteht, mit Straße oder Namen. Nennt der Text auch den
- * Hauptort, entscheidet `timed`, die Zeilen mit Tag und Beginn: Dort muss der andere stehen und der Hauptort nicht.
- * Steht eine andere Postleitzahl der Gegend dabei, ist es vielleicht ein fremder Ort gleichen Namens.
+ * Hauptort, entscheiden die Zeilen mit Tag und Beginn (`timed`): Jede muss den anderen nennen und keine den Hauptort,
+ * sonst gilt er vielleicht nur für einen Termin oder fürs Büro. Steht eine andere Postleitzahl der Gegend dabei, ist es
+ * vielleicht ein fremder Ort gleichen Namens.
  */
 export function statedPlace(
   source: string,
-  timed: string,
+  timed: readonly string[],
   venueId: string,
   venues: readonly Venue[],
   provider: string,
@@ -119,10 +120,11 @@ export function statedPlace(
   if (!only || more.length > 0) return undefined;
   /** Haben beide dieselbe Postleitzahl, sagt sie nichts über den Hauptort */
   const isNamed = (v: typeof main) => v.named || (v.code !== undefined && v.code !== only.code);
-  if (isNamed(main)) {
-    const [own, ...at] = mentionsOf(timed, venues, provider);
-    if (!own || isNamed(own) || !at.some((v) => v.id === only.id && (v.street || v.name))) return undefined;
-  }
+  const isThere = (line: string) => {
+    const [own, ...at] = mentionsOf(line, venues, provider);
+    return own !== undefined && !isNamed(own) && at.some((v) => v.id === only.id && (v.street || v.name));
+  };
+  if (isNamed(main) && !(timed.length > 0 && timed.every(isThere))) return undefined;
   const known = knownCodes(venues);
   const isElsewhere = only.hasCode && !only.code && [...codesIn(source)].some((code) => isNear(code, known));
   return isElsewhere ? undefined : only.id;

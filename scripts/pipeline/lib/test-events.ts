@@ -1,4 +1,5 @@
 /** Events und Lesungen für Unit-Tests: ein vollständiges Event, von dem ein Test nur nennt, worauf es ihm ankommt */
+import type { PlacesBefore } from "./answer.ts";
 import type { ExtractInput, ExtractOutcome } from "./extract.ts";
 import type { Range } from "./lines.ts";
 import { carryReasons, compare, dayHeadings, linesOf } from "./passages.ts";
@@ -41,6 +42,17 @@ export function newOffer(title: string, lines: string, over: Partial<RawEvent> =
   const { providerId: _p, sourceUrl: _s, category = "krabbel-spielgruppen", ...fields } = rawEvent(title, over);
   return { ...fields, category, lines };
 }
+
+/** Einwand zum Ort, wie ihn die Antwort davor hinterließ; `label` ist „K1“ oder „events.0“ */
+export const placeBefore = (
+  label: string,
+  title: string,
+  lines: readonly number[],
+  over: Partial<PlacesBefore[number]> = {},
+): PlacesBefore[number] => {
+  const name = `${label} („${title}“)`;
+  return { label: name, title, kind: "einwand", text: `${name}: Einwand davor`, lines, isAsked: true, ...over };
+};
 
 /** Erste Lesung: nichts ist bekannt */
 export const firstReading = (page: readonly string[]): Reading => ({

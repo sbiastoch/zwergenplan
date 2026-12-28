@@ -577,7 +577,8 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 - Was im Namen des Anbieters steckt, belegt keinen anderen Ort, denn das steht auf jeder Seite. Für den eigenen Ort spricht es nur, wenn sich der Anbieter damit beschreibt, also hinter „–“ oder in Klammern: „Wolf Pack Yoga – Yoga mit Baby (in den Räumen der Hebammen in Johannis)“.
 - Er liest die Zeilen des Angebots und seine eigene Detailseite. Die Detailseite eines anderen Kurses sagt nichts über seinen Ort.
 - Zu einem bekannten Angebot verlangt er eine klare Antwort: „welcher gilt, gehört als venueId unter changes, auch wenn es … bleibt“. Schweigen heißt nicht, dass der alte stimmt.
-- Zur zweiten Antwort zählen auch die Zeilen der ersten (`before`). Streicht sie nur die Zeile mit dem Ort, bleibt der Einwand offen und steht im Bericht. Ergänzt sie die Zeile mit der eigenen Straße, ist er erledigt.
+- Zur zweiten Antwort zählen auch die Zeilen der ersten (`before`). Streicht sie nur die Zeile mit dem Ort, bleibt der Einwand offen und steht im Bericht.
+- Zu einem bekannten Angebot ist er erst erledigt, wenn ein Ort feststeht (`Placed.isPlaced`): Die Antwort nennt ihn, auch den alten, oder der Code setzt ihn (Punkt 2). Eine Zeile mehr, in der auch der eigene Ort steht, sagt nicht, welcher gilt. Bei einem neuen hat das Modell den Ort gewählt, da genügt sie. Ein neues erkennt der Code an Titel und gemeinsamer Zeile wieder, denn jede Antwort zählt neue Angebote anders durch.
 
 **Steht der eigene Ort auch da, ist es eine Frage und kein Einwand** (`placeFinding` in `complaints.ts`). Dann ist nichts falsch, nur offen, welcher gilt: „seine Zeilen nennen mehrere Orte (…), angegeben ist …“, danach derselbe Satz. Das sind zwei Fälle:
 
@@ -587,7 +588,7 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 Für die Frage gilt:
 
 - Sie geht in dieselbe eine Wiederholung wie die Einwände, zählt aber nicht in `doubts`, und beim Vergleich der beiden Antworten nur, wenn sonst gleich viel offen ist (`leavesMore`). Sonst verdrängte eine Antwort mit einem echten Fehler eine fehlerfreie, zu der es nur eine Frage gab.
-- Beantwortet ist sie erst mit einem Ort (`Placed.saysPlace`), auch mit dem alten. `gleich` ist keine Antwort, denn es vergleicht den Ort nicht, und eine kürzere Fundstelle ist auch keine. Dann entscheidet Punkt 2, und was auch der offen lässt, bleibt beim alten Ort und steht im Bericht.
+- Beantwortet ist sie wie der Einwand erst mit einem Ort, auch mit dem alten. `gleich` ist keine Antwort, denn es vergleicht den Ort nicht, und eine kürzere Fundstelle ist auch keine. Dann entscheidet Punkt 2, und was auch der offen lässt, bleibt beim alten Ort und steht im Bericht.
 - Gefragt wird nur zu bekannten Angeboten. Bei einem neuen hat das Modell den Ort gerade gewählt.
 - Stehen die beiden Orte in verschiedenen Teilen einer großen Seite, sieht das keine Antwort allein. Dann nennt es der Bericht (`settle` in `run-reading.ts`).
 
@@ -595,12 +596,13 @@ Für die Frage gilt:
 
 - Nur vom Hauptort weg. Dort landet alles, was das Modell nicht zuordnen kann. In die andere Richtung weiß es mehr als der Text („Anmeldung im Haupthaus“).
 - Die Straße des Hauptorts steht nicht da, auch nicht auf der Detailseite des Angebots.
-- Nennt der Text den Hauptort anders, also beim Namen oder mit einer Postleitzahl, die der andere nicht hat, entscheiden die Zeilen, die Tag und Beginn des Angebots zusammen nennen (`namesSlot` in `evidence.ts`): Dort muss der andere Ort mit Straße oder Namen stehen und der Hauptort nicht. „Dienstags 15 Uhr in der Sommerstraße 30, Anmeldung im Bürgertreff Süd“ ist damit klar. Heißt der Hauptort wie der Anbieter, steht sein Name ohnehin auf jeder Seite.
-- Das ergeben die Zeilen dieser Antwort allein und zusammen mit denen der ersten. Lässt sie die Zeile mit einem der Orte weg, ist nichts entschieden.
+- Nennt der Text den Hauptort anders, also beim Namen oder mit einer Postleitzahl, die der andere nicht hat, entscheiden die Zeilen, die Tag und Beginn des Angebots zusammen nennen (`namesSlot` in `evidence.ts`): Jede davon muss den anderen Ort mit Straße oder Namen nennen und keine den Hauptort. Klar ist es also, wenn „Dienstags 15 Uhr in der Sommerstraße 30“ in einer Zeile steht und „Anmeldung im Bürgertreff Süd“ in einer anderen. Heißt der Hauptort wie der Anbieter, steht sein Name ohnehin auf jeder Seite.
+- Nennt eine solche Zeile den anderen und eine nicht, gilt er vielleicht nur fürs Büro („Anmeldung: Sommerstraße 30, Mo–Fr 10–12 Uhr“) oder für einen Termin („Mi 20.1., 10 Uhr, diesmal Sommerstraße 30“). Dann setzt der Code nichts. Eine Zeile, auf die sich auch ein Angebot an einem anderen Ort beruft, zählt nicht mit: In „Mittwoch: 10 Uhr PEKiP, 11.30 Uhr Turnen in der Sommerstraße 30“ gehört er vielleicht nur zum Turnen.
+- Das ergeben die Zeilen dieser Antwort allein und zusammen mit denen der ersten. Sonst ließe sie vielleicht nur die Zeile weg, die dagegen spricht.
 - Straßen und Namen nennen zusammen genau einen anderen Ort. Eine Postleitzahl allein genügt nicht, und eine andere der Gegend spricht dagegen: Vielleicht ist es ein fremder Ort gleichen Namens.
 - Dort steht noch kein Angebot mit demselben Titel, auch keines, das erst diese Antwort bringt oder umbenennt. Der Build könnte beide nicht unterscheiden.
 
-Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim alten bleibt; dann steht der Einwand im Bericht. Das gilt auch in einer Folgelesung, in der sonst nur zählt, was eine neue Zeile belegt. Bei einem neuen Angebot hat das Modell den Ort gewählt, dort bleibt es beim Einwand.
+Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim alten bleibt; dann steht der Einwand im Bericht. In einer Folgelesung zählt sonst nur, was eine neue Zeile belegt; für den Ort gilt dort dasselbe wie in einer ganzen Lesung, ob das Modell ihn nennt oder schweigt. Bei einem neuen Angebot hat das Modell den Ort gewählt, dort bleibt es beim Einwand.
 
 **3. Die ID bleibt** (E10; `isGated` in `refresh.ts`). Bei gleichen Terminen erkennt `stable-ids.ts` den Ortswechsel (Stufe 2b). Ändern sich in derselben Folgelesung auch die Termine, wäre die ID verloren, und das Gate prüfte es nicht. Deshalb prüft es jetzt auch jede Folgelesung, in der ein Angebot den Ort wechselt, gleich ob Code oder Modell ihn setzt und ob der Titel dabei anders formuliert ist (`sameCoreTitle`). Auch das Ende eines Kurses, das nur die letzte Lesung kennt, geht mit an den neuen Ort.
 
@@ -626,6 +628,8 @@ Wie oft es schweigt, zeigen Wiederholungen: Drei der Seiten las das Modell zusam
 
 Die Frage kam auf echten Seiten nur an der Musikschule vor. Deshalb las das Modell zwei erfundene Seiten je achtmal: Auf der einen gilt der andere Ort, auf der anderen steht er nur zum Vergleich da. Zehnmal ging die Frage zurück. Siebenmal nannte die Antwort einen Ort, jedes Mal den richtigen, dreimal keinen. Zwei dieser drei Angebote blieben in der ersten Fassung am falschen Ort, obwohl ihre Zeile mit Tag und Uhrzeit die andere Straße nennt; daher gilt Punkt 2 auch für die Frage. Nachgespielt stehen alle 16 richtig.
 
+Danach liefen die fünf Anbieter noch zweimal vom Live-Stand aus, das zweite Mal nach der Nachprüfung (28.12., je 31 Aufrufe, 0,37 und 0,31 $). Beide Male stehen alle sechs Angebote am richtigen Ort, mit derselben ID, und es fiel nur weg, was schon in der Generalprobe wegfiel. Die Orte nannte das Modell alle selbst. An den 70 Lesungen oben und an den drei Beständen ergibt die strengere Fassung aus der Nachprüfung dasselbe wie die davor.
+
 **Auslieferung.** Unveränderte Fundstellen sieht sich die Regel nicht an. Sie muss deshalb vor der ersten Nacht mit dem neuen Weg live sein, die ohnehin jede Seite ganz liest. Käme sie später, bräuchten die betroffenen Anbieter einmal `neu_lesen`.
 
 **Katalog** (eigene Commits): Die Hebammen Wunderwerk sind in der Gewerbestraße 28 in Cadolzburg; daran hingen vier der zehn falschen Orte. Stadtteiltreff Nordost steht in der Leipziger Straße 55, nicht 48. Neu sind Studio N°1 (Post SV) und die Ludwig-Uhland-Grundschule (Musikschule). Der Treffpunkt am Wöhrder See heißt jetzt so, wie ihn die Seite nennt.
@@ -635,9 +639,9 @@ Die Frage kam auf echten Seiten nur an der Musikschule vor. Deshalb las das Mode
 - **„Ort“ in die Bedeutung von `gleich` aufnehmen** (`prompt/extract.md`). Das wäre gründlicher, aber jede Änderung der Anleitung verlangt zwei Eval-Läufe, und ein Modell folgt ihr nur meistens. Steht in `docs/ideas.md`.
 - **Gleich beim ersten Schweigen setzen** (erste Fassung). Steht „Neu im Studio N°1“ über allen Kursen, zögen alle dorthin, und das Modell hätte nie widersprechen können.
 
-**Tests:** `place-evidence.test.ts` (Namen, Räume, Mailadressen, jede Bedingung aus Punkt 2, unbekannter Ort), `evidence.test.ts` (Zeile mit Tag und Beginn), `complaints.test.ts` (Wortlaut des Einwands, gestrichene Zeile), `compose.test.ts` (setzen, nicht setzen, erste Antwort, weggelassene Zeile, Detailseite, gleicher Titel, Ort ohne neue Zeile), `run-reading.test.ts` (erst fragen, dann setzen; ausdrücklich beim alten Ort bleiben; kürzere Fundstelle; Vergleich der Antworten), `refresh.test.ts` (Gate bei Ortswechsel). `pnpm verify`; E2E entfällt (nur Pipeline).
+**Tests:** `place-evidence.test.ts` (Namen, Räume, Mailadressen, jede Bedingung aus Punkt 2, unbekannter Ort), `evidence.test.ts` (Zeile mit Tag und Beginn, Bürozeit), `complaints.test.ts` (Wortlaut des Einwands, gestrichene Zeile, eine Zeile mehr, verschobene Nummer), `compose.test.ts` (setzen, nicht setzen, erste Antwort, weggelassene Zeile, Bürozeit, Ausnahmetermin, Sammelzeile, Detailseite, gleicher Titel, Folgelesung), `run-reading.test.ts` (erst fragen, dann setzen; ausdrücklich beim alten Ort bleiben; kürzere und längere Fundstelle; Folgelesung; Vergleich der Antworten), `refresh.test.ts` (Gate bei Ortswechsel). `pnpm verify`; E2E entfällt (nur Pipeline).
 
-**Risiko:** Nennen die Zeilen eines Angebots am Hauptort nur nebenbei einen anderen Ort und den Hauptort gar nicht oder nicht dort, wo Tag und Beginn stehen, fragt der Code nach, und schweigt das Modell, steht es danach falsch. In den drei Beständen kam das nicht vor, und der Bericht nennt jeden Fall. Bestätigt das Modell den Hauptort ausdrücklich, merkt sich das niemand: Ändert sich die Fundstelle später, kommt der Einwand wieder, und schweigt es dann, setzt der Code den anderen.
+**Risiko:** Nennen die Zeilen eines Angebots am Hauptort nur nebenbei einen anderen Ort und den Hauptort gar nicht, fragt der Code nach, und schweigt das Modell, steht es danach falsch. Stehen beide da, passiert das nur, wenn jede Zeile mit Tag und Beginn den anderen nennt. In den drei Beständen kam das nicht vor, und der Bericht nennt jeden Fall. Bestätigt das Modell den Hauptort ausdrücklich, merkt sich das niemand: Ändert sich die Fundstelle später, kommt der Einwand wieder, und schweigt es dann, setzt der Code den anderen.
 
 ### Review des Nachtrags (2026-12-27) – Verdict: Freigabe mit Änderungen
 
@@ -701,3 +705,15 @@ Geprüft wurde die Frage bei mehreren Orten, Plan und Code. Kein Blocker, 2 Majo
 | m6 Zwei Sätze dieses Nachtrags sagten etwas anderes als der Code | Aufzählung und fremde neben eigener Postleitzahl berichtigt |
 | m7 Die Frage lief nie gegen das Modell | Probe mit zwei erfundenen Seiten (oben). Auf drei von zehn Fragen schwieg es; seitdem setzt der Code auch dann, was die Zeile mit Tag und Beginn sagt |
 | m8 Eine ausdrückliche Bestätigung gilt nur für eine Lesung | steht unter „Risiko“ |
+
+### Nachprüfung (2026-12-28) – Verdict: Freigabe mit Änderungen
+
+Geprüft wurde die Nacharbeit zum Review der Frage. Kein Blocker, 2 Major, 3 Minor. Alles eingearbeitet, test-first; die Punkte 1 und 2 oben beschreiben den neuen Stand.
+
+| Punkt | Folge |
+|---|---|
+| M1 Nahm die zweite Antwort zu einem bekannten Angebot eine Zeile dazu, in der auch der eigene Ort steht, galt der Einwand als erledigt. An der Seite der Musikschule wäre so ein falscher Ort ohne Spur im Bericht geblieben | Erledigt ist er erst, wenn ein Ort feststeht |
+| M2 Eine Zeile mit Tag und Beginn spricht nicht immer von diesem Angebot, etwa bei Bürozeiten, einem Ausnahmetermin oder in einer Sammelzeile | Jede solche Zeile muss den anderen Ort nennen, und keine zählt, auf die sich auch ein Angebot an einem anderen Ort beruft |
+| m3 Ergänzt die zweite Antwort ein vergessenes Angebot, verschieben sich die Nummern der neuen, und der Einwand ging an das falsche | Erkannt wird ein neues an Titel und gemeinsamer Zeile |
+| m4 In einer Folgelesung verschwand der Einwand bei `gleich` ohne Spur, und auf einer Seite in Teilen ging der genannte Ort verloren, wenn ein anderer Teil die neue Zeile las | Für den Ort gilt in einer Folgelesung dasselbe wie in einer ganzen |
+| m5 Zwei Sätze zu Punkt 2 sagten etwas anderes als der Code | berichtigt |

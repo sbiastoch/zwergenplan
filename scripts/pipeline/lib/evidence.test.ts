@@ -128,6 +128,10 @@ describe("namesSlot: Die Zeile nennt einen seiner Tage samt Beginn", () => {
       expect(names(line, weekly()), line).toBe(false);
   });
 
+  it("passt beides zufällig, zählen auch Bürozeiten; allein entscheidet eine Zeile deshalb nichts", () => {
+    expect(names("Anmeldung: Sommerweg 3, Mo–Fr 9.30–12 Uhr", weekly())).toBe(true);
+  });
+
   it("bei einzelnen Terminen genügt einer von ihnen mit seiner Uhrzeit", () => {
     const listed = dates("2027-01-12T09:30", "2027-01-14T15:00");
     expect(names("Do 14.1.2027, 15 Uhr", listed)).toBe(true);

@@ -60,13 +60,19 @@ export type KnownReply =
   | { state: "gleich" | "geaendert"; lines: readonly number[]; changes: Changes }
   | { state: "weg" };
 
-interface PlaceBefore {
+/** Was am Ort eines Angebots auffällt (`placeFinding`) */
+export interface PlaceFinding {
+  /** So heißt es in den Meldungen (`knownLabel`, `newLabel`) */
+  label: string;
+  title: string;
+  /** `einwand`: Seine Zeilen nennen einen anderen Ort. `frage`: Sie nennen beide, offen ist nur, welcher gilt */
+  kind: "einwand" | "frage";
+  text: string;
+  /** Zeilen, aus denen es sich ergibt */
   lines: readonly number[];
-  /** Bekam das Modell es zurück? */
-  isAsked: boolean;
 }
-/** Was an der Antwort davor am Ort auffiel, je Angebot (`knownLabel`, `newLabel`) */
-export type PlacesBefore = ReadonlyMap<string, PlaceBefore>;
+/** Was davon an der Antwort davor auffiel, und ob das Modell es zurückbekam */
+export type PlacesBefore = ReadonlyArray<PlaceFinding & { isAsked: boolean }>;
 
 export interface ReadAnswer {
   /** je bekanntem Angebot (Index) */
