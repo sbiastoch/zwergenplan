@@ -82,7 +82,7 @@ Kopf, Fuß und Seitenspalte stehen auf jeder Seite gleich. Für die Regeln hier 
 **Zu Ende** ist eine Liste, wenn es keine nächste Seite gibt oder wenn die nächste
 
 - schon gelesen ist (dieselbe Adresse, oder dieselben Zeilen gleich oft wie auf einer früheren Seite; Zeilen ohne Buchstaben und „Seite 9“ zählen nicht) oder selbst im Katalog des Anbieters steht, auch als `blocked`: Dann hat sie ihre eigene Einheit,
-- **leer** ist, und die übernächste auch, sofern sie weiterführt: Ihr eigener Teil nennt weder eine Uhrzeit noch einen Tag ab heute. Zwei in Folge, denn mitten im Semester kann eine Seite nur Begonnenes ohne Uhrzeit nennen. So ist es beim Post SV, dessen Seite 2 nur ältere Beiträge anreißt,
+- **leer** ist, und die übernächste auch, sofern sie weiterführt: Ihr eigener Teil nennt weder eine Uhrzeit noch einen Tag ab heute. Leer und Archiv dürfen dabei gemischt sein; mit „der Seite davor“ ist beim Archiv die letzte gemeint, die Tage nennt. Zwei in Folge, denn mitten im Semester kann eine Seite nur Begonnenes ohne Uhrzeit nennen. So ist es beim Post SV, dessen Seite 2 nur ältere Beiträge anreißt,
 - ein **Archiv** ist, und die übernächste auch: Die Liste läuft rückwärts, und hier ist alles vorbei. Der späteste Tag im eigenen Teil liegt vor heute und vor dem spätesten der Seite davor, und keiner liegt nach deren frühestem. Zwei in Folge, denn bei wenigen Kursen je Seite sieht eine auch zufällig so aus.
 
 Ein **Tag ohne Jahr** gilt nur als vergangen, wenn er in den letzten 95 Tagen lag, sonst kommt er noch: Am 28.12. meint „05.07.“ den nächsten Sommer.
@@ -126,25 +126,33 @@ Der Lauf liest immer, was da ist. **Was er dabei vermisst, behält er einzeln,**
 **Auffällig** ist eine Liste in einer Nacht, wenn der Lauf vielleicht nicht alles gesehen hat:
 
 - **gestört** (E3), oder
-- **unklar:** Sie hat weniger Seiten als bei der letzten Lesung, sie endete an einer Seite, die leer, ein Archiv oder schon gelesen war, oder `hasPager` sieht eine Leiste, deren Weg der Code nicht findet.
+- **unklar:** Sie hat weniger Seiten als erwartet (`list.pages`, unten), eine Folgeseite ist gesperrt, die der Lauf noch nie lesen konnte, sie endete an einer Seite, die leer, ein Archiv oder schon gelesen war, oder `hasPager` sieht eine Leiste, deren Weg der Code nicht findet.
 
-**Vermisst** ist nach einer Lesung in einer auffälligen Nacht jedes Angebot des alten Stands, das im neuen fehlt und noch einen Termin ab heute hat (`hasFuture`), gleich ob das Modell es als `weg` meldet oder der Code (`entfallen`). Was die Seite ausdrücklich absagt, zählt nicht. Die Lesung nennt dafür die Angebote, die sie nicht wiederfand (`gone`, Index im alten Stand); `compose` und `planRefresh` wissen es schon.
+**Vermisst** ist in einer auffälligen Nacht ein Angebot des alten Stands (`events` und `kept`), für das alles gilt. Das entscheidet Code, nicht das Modell:
+
+- Es hat noch einen Termin ab heute (`hasFuture`).
+- Von den Zeilen, die nur zu ihm gehörten (`Passage.own`, sonst alle seine Zeilen), steht heute keine mehr da. Stehen sie noch da, hat das Modell über das Angebot entschieden, etwa weil es abgesagt ist, und dann gelten ID-Gate und Einbruchschutz wie immer. Ein Eintrag aus `kept` hat keine Fundstelle, für ihn genügt der nächste Punkt.
+- Die neue Lesung enthält es nicht: kein Event mit gleichem Kerntitel (`sameCoreTitle`) am selben Ort, jedes neue Event höchstens für ein altes gezählt. Ein verlegter Kurs auf Seite 1 gilt damit als gefunden und steht nicht doppelt da.
 
 Vermisste Angebote stehen in einem neuen Feld der Einheit, neben `events`:
 
 ```json
-"kept": [{ "event": { … }, "since": "…", "last": "2027-01-12", "nights": 3, "unclear": 0, "reason": "Seite 3 der Liste: HTTP 503" }]
+"kept": [{ "event": { … }, "since": "…", "last": "2027-01-12", "nights": 3, "unclear": 0 }],
+"list": { "pages": 7, "failing": { "reason": "Seite 3 der Liste: HTTP 503", "since": "…" } }
 ```
 
+- `list.pages`: so viele Seiten erwartet der Lauf. Fortgeschrieben wird die Zahl nur in einer Nacht, in der die Liste nicht gestört ist und nach der nichts mehr in `kept` steht, auch wenn sonst alles unverändert ist. Aus `read` lässt sie sich nicht nehmen: Schon nach der ersten gestörten Nacht stünden dort nur noch die Seiten, die da waren.
+- `list.failing`: warum und seit wann die Liste auffällig ist, auch wenn nichts vermisst wird.
 - `nights`: Nächte, in denen es vermisst wurde. `unclear`: davon die letzten in Folge, in denen die Liste nur unklar war. Höchstens eine Zählung je Tag (`last`). Fehlt die erste Seite, bleibt alles, wie es ist.
 - **Es geht,** wenn die Liste nicht auffällig ist und es trotzdem fehlt, in der zweiten unklaren Nacht in Folge, oder nach der 14. Nacht überhaupt. Die 14. behält noch, die 15. nicht mehr. Der Zähler gehört zum einzelnen Angebot: Eine Seite, die seit Wochen scheitert, verbraucht also nicht die Frist einer anderen, und ein Wechsel der Gründe hält nichts für immer.
-- **Der Build** behandelt `kept` wie die übrigen Events der Einheit (`batchesFromRaw`), ebenso `rawEvents`, `hasFuture` für `emptySince` und der Einbruchschutz, der sie zum neuen Stand zählt. ID, Merkliste und Links bleiben also.
-- **Kommt die Seite zurück,** kennt das Modell das Angebot noch: Jede Lesung fragt auch nach den `kept`, ohne Fundstelle, hinter den Angeboten aus `events`. Findet es eines wieder, gehört es wörtlich in `events`, und der Eintrag entfällt. Allein ihretwegen fragt der Lauf das Modell nicht: Steht auf der Seite nichts Neues, entscheidet Code.
-- **Doppelt** kann nichts erscheinen: Liest das Modell ein vermisstes Angebot als neues, legt der Build beide zusammen wie zwei Fassungen auf zwei Seiten (`matchUnits`, `mergeParts`, Dublettenregel). Dafür bilden die `kept` dort eine eigene Einheit im Fehler, die gegen keine gelesene gewinnt.
-- **ID-Gate:** Solange ein Angebot behalten wird, fehlt keine ID, und das Gate hat nichts zu urteilen. Läuft eine Frist in einer Nacht ab, deren Ergebnis das Gate prüft (`isGated`: ganze Lesung, neue Fassung, Umzug), bleibt das Angebot eine Nacht länger. Der Richter sieht so nie einen Text, dem eine Seite fehlt, und soll daraus auf `entfallen` schließen.
-- **`pending` und `held`** enthalten nur, was gelesen wurde. `kept` gehört zum Stand der Einheit und wird beim Übernehmen neu bestimmt: vermisst ist, was dann fehlt.
+- **Der Build** bekommt `kept` als eigenen Batch der echten Einheit (`<id>#<nn>k`, `unitOf` zeigt auf die Einheit, `checkedAt` ist `since`). Sein Rang liegt hinter allen Quellen, er gewinnt also nie gegen etwas Gelesenes. `rawEvents` und `hasFuture` für `emptySince` zählen `kept` mit.
+- **Einbruchschutz:** Alt sind `events` und `kept` des Vorstands, neu die gelesenen und die weiter behaltenen. Kommt eine Seite kaputt, aber mit HTTP 200 zurück, ist das ein Einbruch wie sonst auch.
+- **Kommt die Seite zurück,** kennt das Modell das Angebot noch: Jede Lesung fragt auch nach den `kept`, ohne Fundstelle, hinter den Angeboten aus `events`. Meldet es eines als `gleich`, kommt es wörtlich zurück nach `events`, bei `geaendert` mit den Änderungen, und der Eintrag entfällt. Dass eine Antwort zu einem `kept` fehlt, löst keine Nachfrage aus. Allein ihretwegen fragt der Lauf das Modell nicht: Steht auf der Seite nichts Neues, entscheidet Code.
+- **Doppelt** ist möglich, aber selten: Heißt ein vermisstes Angebot nach der Rückkehr anders und hat es andere Termine, stehen beide bis zur nächsten unauffälligen Nacht da. Bei gleichen Terminen legt der Build sie zusammen.
+- **ID-Gate:** Solange ein Angebot behalten wird, fehlt keine ID. Verliert das Modell ein Angebot, dessen Zeilen noch dastehen, kommt es nicht in `kept`, und der Richter urteilt wie sonst. Eine Frist läuft nie in einer Nacht ab, deren Ergebnis das Gate prüft (`isGated`), sondern eine später: Der Richter sähe einen Text, dem eine Seite fehlt. Fehlt ein Eintrag bei unauffälliger Liste, geht er auch in einer solchen Nacht, und der Richter urteilt, denn dann ist der Text vollständig.
+- **`pending` und `held`** enthalten nur, was gelesen wurde. `kept` gehört zum Stand der Einheit und wird beim Übernehmen neu bestimmt: vermisst ist, was dann fehlt. In einer Nacht mit dem Ergebnis `gehalten` ruht `kept`.
 - **`neu_lesen`** läuft normal; vermisste Angebote bleiben auch dabei.
-- **Der Wächter** meldet als eigene Art `liste` ab der zweiten Nacht Grund und Zahl der behaltenen Angebote („Seite 3 der Liste: HTTP 503, 4 Angebote behalten“), unabhängig von den übrigen Befunden der Einheit. Läuft eine Frist ab, nennt er die verlorenen Angebote als Art `verlust`; sie stehen eine Nacht im Zustand (`lost`). Die Marker im Issue sind verschieden, also gibt es zum Verlust einen eigenen Kommentar.
+- **Der Wächter** meldet als eigene Art `liste` ab der zweiten Nacht `list.failing`, solange es dauert, und die Zahl der behaltenen Angebote („Seite 3 der Liste: HTTP 503, 4 Angebote behalten“), unabhängig von den übrigen Befunden der Einheit. Läuft eine Frist ab, nennt er die verlorenen Angebote als Art `verlust`; sie stehen mit dem Tag im Zustand (`lost`), und der Wächter nennt sie nur an diesem Tag. Die Marker im Issue sind verschieden, also gibt es zum Verlust einen eigenen Kommentar.
 - **`failingSince` und `klasse` gehören weiter nur zur ersten Seite.** Sonst könnte ein 404 auf Seite 3 über `removed` den ganzen Bestand löschen. `removed` streicht auch `kept`.
 
 **Die Obergrenze der Liste** sind 300.000 Zeichen, höchstens aber `MAX_INPUT_CHARS` weniger Beilagen und 40.000 Zeichen für Detailseiten. Sonst scheiterte die Einheit jede Nacht an der Größe der ganzen Eingabe.
@@ -173,11 +181,11 @@ Das ändert ADR 0033, Punkt 3, für einen Fall: Eine **vorübergehende** Störun
 Pfade ohne weitere Angabe liegen unter `scripts/pipeline/`. Nach jedem Schritt `pnpm verify`; E2E entfällt bei reiner Pipeline.
 
 1. **Nächste Seite und Listenende (E1, E3):** `lib/next-page.ts` mit `nextPage`, `hasPager`, `ownPart` (der eigene Teil) und `endsList` (leer oder Archiv). Rein, noch ohne Wirkung.
-2. **Zustand (E4):** `lib/raw.ts` (`kept`, `lost`, `rawEvents`), `lib/passages.ts` (`SECTION` kennt die neue Überschrift, `pageCount(keys)`: wie viele Seiten eine Lesung hatte), `lib/fetch.ts` (Feld `ended` an der Einheit: nach welcher Seite die Liste endet, ob gestört oder unklar und warum), `lib/compose.ts`, `lib/run-reading.ts` und `lib/extract.ts` (`gone` im Ergebnis), `lib/refresh.ts` (`kept` fragen, fortschreiben, zählen), `lib/build-offers.ts` (`kept` als eigene Einheit im Fehler), `lib/watch.ts` (Arten `liste` und `verlust`).
+2. **Zustand (E4):** `lib/raw.ts` (`kept`, `list`, `lost`, `rawEvents`), `lib/passages.ts` (`SECTION` kennt die neue Überschrift, `Passage.own` gegen den Text von heute), `lib/fetch.ts` (Feld `ended` an der Einheit: nach welcher Seite die Liste endet, ob gestört oder unklar und warum), `lib/run-reading.ts` (keine Nachfrage zu `kept`), `lib/refresh.ts` (`kept` fragen, fortschreiben, zählen), `lib/build-offers.ts` (`kept` als eigener Batch mit letztem Rang), `lib/watch.ts` (Arten `liste` und `verlust`).
 3. **Abruf (E2, E3):** `io/fetch-inputs.ts` (Folgeseiten je Host, `pagesPerList`), `lib/fetch.ts` (`more`, Hinweise), `lib/details.ts` (Vorspann), `lib/normalize.ts` (`INPUT_EPOCH`), `io/refresh.ts` (Hinweise des Abrufs auch dann, wenn kein Modell gefragt wurde; heute gehen sie dort verloren), `lib/report.ts`, `cli.ts` (drei Seiten für das Entdecken).
 4. **Doku:** ADR 0050 „Folgeseiten und eigene Seiten“ (unten), Nachtrag in ADR 0026 und ADR 0033, `docs/architecture.md`, `.claude/skills/babyevents-nuernberg/references/catalog.md` (dort steht noch, Folgeseiten seien eigene Einträge).
 
-**ADR 0050** hält hier fest: Der Nachtlauf verfolgt neben Detailseiten die nächste Seite derselben Liste (ändert ADR 0026, Punkt 2). Angebote, die auf einer fehlenden Folgeseite standen, bleiben einzeln bis zu 14 Nächte (ändert ADR 0033, Punkt 3); das ID-Gate braucht dafür keine Ausnahme. Plan 0074 ergänzt später die eigenen Seiten.
+**ADR 0050** hält hier fest: Der Nachtlauf verfolgt neben Detailseiten die nächste Seite derselben Liste (ändert ADR 0026, Punkt 2). Angebote, deren Zeilen in einer auffälligen Nacht fehlen, bleiben einzeln bis zu 14 Nächte (ändert ADR 0033, Punkt 3); das ID-Gate braucht dafür keine Ausnahme. Plan 0074 ergänzt später die eigenen Seiten.
 
 ## Tests
 
@@ -196,6 +204,10 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
   - ein Kurs rutscht von Seite 1 auf Seite 2: wörtlich derselbe, kein Eintrag in `kept`,
   - das Modell liest ein vermisstes Angebot als neues, mit anderem Titel: ein Angebot, die alte ID,
   - Einbruchschutz: Fünf von sechs Angeboten standen auf der fehlenden Seite, es ist kein Einbruch,
+  - eine umgebaute Leiste, vorher sieben Seiten: Die Kurse bleiben 14 Nächte, nicht zwei,
+  - das Modell verliert in einer auffälligen Nacht ein Angebot, dessen Zeilen dastehen: Der Richter wird gefragt,
+  - ein Kurs auf Seite 1 wird verlegt, ein anderer abgesagt, während Seite 3 fehlt: Der eine steht einmal da, mit neuem Tag, der andere nicht mehr,
+  - die Seite kommt mit HTTP 200, aber ohne Kurse zurück: Einbruch, der Bestand bleibt,
   - `neu_lesen`, geänderter Katalogauszug und neue Fassung in einer gestörten Nacht: Der Richter wird nicht gefragt; läuft die Frist genau dann ab, bleibt das Angebot eine Nacht länger.
 - **Hinweise** (`io/refresh.test.ts`): unveränderte Liste, kein Aufruf, der Hinweis steht trotzdem im Bericht.
 - **Wächter** (`watch.test.ts`): `liste` ab der zweiten Nacht mit Grund und Zahl, auch neben einem anderen Befund der Einheit; `verlust` genau eine Nacht, mit eigenem Marker.
@@ -303,3 +315,20 @@ Ein fünfter unabhängiger Prüfer las die nach Review 4 geschriebene Fassung vo
 | M5: „Neu lesen aufgeschoben“ stimmt nicht | Entfällt: `neu_lesen` läuft normal |
 | Minor: Folgeseite ohne Text, `pagesPerList`, leere Seiten in der Eingabe, „schon gelesen“ nach Inhalt | Angenommen, E3 |
 | Minor: `lost` bei `holdUnit` und `pending` | Entfällt mit dem neuen Ansatz |
+
+## Review 6 (2026-12-28) – Verdict: Überarbeiten
+
+Ein sechster unabhängiger Prüfer las den neuen Ansatz: 3 Blocker, 5 Major, 6 Minor. „Der Ansatz ‚einzeln behalten‘ trägt“; die Befunde betreffen die Regel dafür, was als vermisst gilt.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker 1:** Die Seitenzahl vergisst sich nach einer Nacht | Angenommen, an der Einheit statt je Eintrag: `list.pages` |
+| **Blocker 2:** `kept` schleust Verluste am ID-Gate vorbei | Angenommen: Vermisst ist nur, dessen Zeilen fehlen. Eine Marke am Eintrag braucht es dann nicht |
+| **Blocker 3:** Der Einbruchschutz fällt aus | Angenommen |
+| M1, M2: „Abgesagt“ und `gone` sind so nicht zu ermitteln | Entfällt: Code entscheidet nach den Zeilen, das Modell muss nichts melden |
+| M3: Der eigene Batch ist nicht bestimmt | Angenommen |
+| M4: Verlegte Kurse stehen doppelt da; gesperrte Folgeseiten | Angenommen |
+| M5: Der Wächter verstummt | Angenommen: `list.failing` |
+| Minor: `geaendert`, Halten, gemischte Enden, Nachfragen, Tag bei `lost`, ADR-Text | Angenommen |
+
+Einen siebten Review sieht der Prozess nicht vor. Die Abläufe aus allen sechs stehen unter „Tests“ und entstehen vor dem Code; danach prüft `/arch-review` die Umsetzung.
