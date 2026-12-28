@@ -6,12 +6,16 @@
 import { useId, useRef, useState } from "react";
 import type { ThemeChoice } from "../data/preferences.ts";
 import { ageInMonths } from "../domain/age.ts";
+import { byPopulation, type NetworkId, networkOf, REGION_IDS, type RegionId } from "../domain/regions.ts";
 import { ABOUT_DATA_PATH, IMPRINT_PATH } from "../domain/share.ts";
 import type { TransitSource } from "../domain/transit-types.ts";
 import { useAppExtras } from "./AppExtras.tsx";
 import { BIRTH_DATE_INVALID, useBirthDateInput } from "./birth-date-input.ts";
 import { markAutofocus } from "./Dialog.tsx";
 import { plural, providerAboName } from "./format.ts";
+import { Icon } from "./icons.tsx";
+import { ForeignRows } from "./NetworkRows.tsx";
+import { HAS_CHOICE, homeCity, IS_VISIT, shownCity, switchCity, unreachable, VISIBLE_REGIONS } from "./network.ts";
 import { OriginPicker } from "./OriginPicker.tsx";
 import type { OriginApi } from "./use-app-state.ts";
 import type { ReachMode } from "./use-transit.ts";
@@ -24,6 +28,8 @@ export interface AboListProps {
   /** Angebote geladen? Sonst steht kein Name, auch nicht „ohne aktuelle Angebote“ (Review 2, Nr. 3) */
   ready: boolean;
   removeProvider: (providerId: string) => void;
+  /** andere Netze mit Abos (Plan 0078, E5) */
+  foreign: readonly NetworkId[];
 }
 
 /**
@@ -74,7 +80,51 @@ function AboList({ abos, birthDate }: { abos: AboListProps; birthDate: string | 
           })}
         </ul>
       )}
+      <ForeignRows networks={abos.foreign} what="Deine Anbieter" query="ansicht=anbieter" />
     </section>
+  );
+}
+
+/** Stadt wechseln (Plan 0078, E4; Mockup A aus Plan 0039); erst ab zwei sichtbaren Netzen */
+function CitySelect({ city, onCity }: { city: RegionId; onCity: (city: RegionId) => void }) {
+  const [state, setState] = useState<{ to: RegionId; failed: boolean }>();
+  return (
+    <>
+      <label className="field">
+        Eure Stadt
+        <span className="select">
+          <select
+            className="input"
+            value={state && !state.failed ? state.to : city}
+            aria-busy={state?.failed === false}
+            onChange={(e) => {
+              const to = REGION_IDS.find((r) => r === e.target.value);
+              if (!to) return;
+              setState({ to, failed: false });
+              void switchCity(to).then((result) => {
+                if (result === "neu") return;
+                setState(result === "fehler" ? { to, failed: true } : undefined);
+                if (result === "gleich") onCity(to);
+              });
+            }}
+          >
+            {byPopulation(VISIBLE_REGIONS).map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+          <Icon name="down" size={20} />
+        </span>
+      </label>
+      <div aria-live="polite">
+        {state && (
+          <p className={state.failed ? "hint bad" : "hint"}>
+            {state.failed ? unreachable(networkOf(state.to)) : "Lade die Angebote …"}
+          </p>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -110,6 +160,7 @@ export function KidSheet({
   abos: AboListProps;
 }) {
   const input = useBirthDateInput(birthDate, today, onBirthDate);
+  const [city, setCity] = useState(homeCity);
   // Plan 0020, E3: Ist das Geburtsdatum schon gesetzt, fokussiert das Öffnen die Überschrift statt des Feldes (iOS
   // öffnete sonst jedes Mal die Tastatur). Nur dann fokussierbar: Ohne Autofokus nähme `showModal()` sonst die
   // Überschrift als erstes fokussierbares Element. Stand beim Öffnen; das Sheet wird je Öffnen neu gemountet.
@@ -158,7 +209,14 @@ export function KidSheet({
           {hint.text}
         </p>
         <p className="small">Bleibt nur auf diesem Gerät. Unpassende Angebote blendet der Filter aus.</p>
-        <OriginPicker api={origin} mode={reachMode} source={transitSource} focus={focusOrigin} />
+        {HAS_CHOICE && <CitySelect city={city} onCity={setCity} />}
+        <OriginPicker
+          api={origin}
+          mode={reachMode}
+          source={transitSource}
+          focus={focusOrigin}
+          city={IS_VISIT ? shownCity() : city}
+        />
         <h3>Darstellung</h3>
         <fieldset className="plain">
           <legend className="sr-only">Darstellung</legend>

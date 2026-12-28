@@ -53,7 +53,9 @@ export async function set(key: DeviceKey, value: unknown): Promise<void> {
 
 /** Alles löschen (Push aus), außer dem gewählten Netz */
 export async function clear(): Promise<void> {
-  const network = await get("network");
-  await run("readwrite", (store) => store.clear());
-  if (network !== undefined) await set("network", network);
+  // eine Transaktion: Ein Abbruch oder ein Stadtwechsel dazwischen verlöre sonst das Netz
+  await run("readwrite", (store) => {
+    for (const key of DEVICE_KEYS) if (key !== "network") store.delete(key);
+    return store.count();
+  });
 }

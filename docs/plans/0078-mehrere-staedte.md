@@ -87,19 +87,19 @@ Budgets, die der Nutzer im Oktober freigab, sind durch spätere überholt; es ge
 3. Sonst das gespeicherte Netz, wenn es öffentlich ist.
 4. Sonst `vgn`.
 
-Dieselbe Regel steht im Inline-Skript von `index.html` und in `activeNetwork` (`src/domain/network-choice.ts`); ein Test führt beide gegen dieselbe Fälle-Tabelle aus. Das Skript lädt die Datei und gibt das Netz mit (`__zpNetz`); kennt die App es nicht oder ist es nicht öffentlich, lädt sie selbst. Es bleibt bei zwei Inline-Skripten.
+Dieselbe Regel steht im Inline-Skript von `index.html` und in `activeNetwork` (`src/domain/network-choice.ts`); ein Test führt beide gegen dieselbe Fälle-Tabelle aus. Das Skript lädt die Datei und gibt das Netz mit (`__zpNetz`); kennt die App es nicht oder ist ein gespeichertes nicht öffentlich, lädt sie selbst (das Skript kennt die Liste der Netze nicht; die Tabelle hat dafür eine eigene Spalte). Es bleibt bei zwei Inline-Skripten.
 
-**Besuch:** Weicht das Netz vom gespeicherten ab, ist es ein Besuch. Er steht **nur in der Adresse,** nie im Speicher: `routeToSearch` schreibt `netz=` im Besuch immer, sonst nur bei offenem Angebot oder Anbieter außerhalb von `vgn`. Neuladen und Zurück behalten ihn, eine neue Seite ohne `netz=` beendet ihn.
+**Besuch:** Weicht das Netz vom gespeicherten ab, ist es ein Besuch. Ohne Gespeichertes zählt `vgn` als gespeichert. Er steht **nur in der Adresse,** nie im Speicher: `routeToSearch` schreibt `netz=` im Besuch immer, sonst nur bei offenem Angebot oder Anbieter außerhalb von `vgn`. Neuladen und Zurück behalten ihn, eine neue Seite ohne `netz=` beendet ihn.
 
 - Unter der Kopfzeile steht in jedem Tab, auch beim Laden und im Fehlerfall, „Du siehst Düsseldorf · Zurück zu Nürnberg und Fürth“ (Knopf, mindestens 44 px). Er geht per `location.replace` auf die Adresse ohne alles.
-- **Zurück-Taste:** Nennt der Verlaufseintrag nach derselben Regel ein anderes Netz, lädt `onPop` die Seite neu.
+- **Zurück-Taste:** Nennt der Verlaufseintrag nach derselben Regel ein anderes Netz, lädt `onPop` die Seite neu; dasselbe bei `pageshow` aus dem Seiten-Cache des Browsers.
 - **Startpunkt:** Gelesen wird nur einer, der im Netz liegt. Im Besuch gilt eine Wahl bis zum Neuladen und überschreibt den gespeicherten nie.
 
 **Stadt wechseln** (Onboarding und Kind-Sheet, Mockup A aus Plan 0039), eine Funktion `switchCity`:
 
-1. Im selben Netz ändert sich nur die Reihenfolge der Stadtteile. Sie wird gespeichert.
-2. In ein anderes Netz lädt die App zuerst dessen `site.json`. Scheitert das, bleibt alles, wie es war; der Hinweis „Düsseldorf ist gerade nicht erreichbar.“ steht neben der Auswahl, nicht im Toast (den verdeckt der Dialog).
-3. Danach speichert sie Stadt und Netz, löscht einen Startpunkt außerhalb des neuen Netzes, schreibt das Netz in die IndexedDB und leert dort `seenIds` (höchstens 1 s Wartezeit) und geht per `location.replace` auf die Adresse ohne Parameter. So bleibt kein Zustand des alten Netzes übrig. Ließ sich nichts speichern (privater Modus), lautet die Adresse `?netz=<netz>`.
+1. Ist es das eigene Netz und kein Besuch, ändert sich nur die Reihenfolge der Stadtteile. Gespeichert wird die Stadt.
+2. In allen anderen Fällen, auch wenn jemand im Besuch die besuchte Stadt wählt, lädt die App zuerst die `site.json` des gewählten Netzes. Scheitert das, bleibt alles, wie es war; der Hinweis „Düsseldorf ist gerade nicht erreichbar.“ steht neben der Auswahl, nicht im Toast (den verdeckt der Dialog).
+3. Danach speichert sie Stadt und Netz, löscht einen Startpunkt außerhalb des neuen Netzes, schreibt das Netz in die IndexedDB und leert dort `seenIds` (mit Push auch die gespiegelten Anbieter; höchstens 1 s Wartezeit) und geht per `location.replace` auf die Adresse ohne Parameter. So bleibt kein Zustand des alten Netzes übrig. Ließ sich nichts speichern (privater Modus) oder ist das Netz unsichtbar (Vorschau), lautet die Adresse `?netz=<netz>`, und gespeichert wird im zweiten Fall nichts.
 
 Im Onboarding wechselt erst „Weiter“, nicht das Antippen der Kachel. Ein Merker in `sessionStorage` (`zwergenplan.einfuehrung-weiter`, wird beim Lesen gelöscht) öffnet es nach dem Neuladen hinter dem Schritt „Stadt“, auch wenn es von Hand gestartet war. Ohne Speicher beginnt es von vorn, mit der gewählten Stadt. Vorausgewählt ist `activeCity`, nie die größte Kachel. Die Willkommenszahl gehört zum geladenen Netz.
 
@@ -115,7 +115,7 @@ Im Onboarding wechselt erst „Weiter“, nicht das Antippen der Kachel. Ein Mer
 - **Das Format der Merkliste bleibt.** Ein eigener Speicherschlüssel `zwergenplan.merkliste-netze` nennt zu einer ID das Netz, nur wo es nicht `vgn` ist, für Angebote und Anbieter gemeinsam (IDs sind über alle eindeutig). Alter Code, der nach einem Update noch läuft, liest die Listen damit weiter und verliert nichts.
 - **Mehrere Tabs:** Vor jedem Schreiben liest die App die Liste neu und ändert nur die eine ID. Das Netz schreibt sie vor der Liste.
 - **Gemerktes aus einem anderen Netz** steht in der Merkliste als Zeile „Gemerktes in Düsseldorf“, auch wenn sie sonst leer ist, und im Tab „Anbieter“ als „Deine Anbieter in Düsseldorf“. Ohne Zahl, denn abgelaufene Angebote erkennt erst die Datei. Ein Tipp beginnt den Besuch in derselben Ansicht. So gibt die Merkliste nichts preis, solange niemand sie dort öffnet, und Karte, Kalender und Export zeigen immer ein ganzes Netz. Gelöscht wird dabei nie etwas.
-- **Abos aus einem anderen Netz** zählen nicht für den Chip „Meine Anbieter“, nicht für die Liste im Kind-Sheet (dort dieselbe Zeile) und nicht für die Nachricht. Hat jemand nur solche, gilt „kein Abo“.
+- **Abos aus einem anderen Netz** zählen nicht für den Chip „Meine Anbieter“, nicht für die Liste im Kind-Sheet (dort dieselbe Zeile) und nicht für die Nachricht. Hat jemand nur solche, gilt „kein Abo“. Für die Nachricht filtert das Spiegeln nach dem gespeicherten Netz, auch im Besuch.
 - **Vorschau eines unsichtbaren Netzes** ist ein Besuch: `?netz=vrr`. Ein eigener Parameter entfällt.
 - **Nachricht der Woche:** Sie gilt dem gespeicherten Netz. Beim Wechsel beginnt „neu“ von vorn (`seenIds` leer, dann entscheidet `listedAt`), sonst wäre in der ersten Woche alles neu. Die allgemeine Fassung, die iOS ohne Zuschnitt zeigt, zählt alle öffentlichen Netze (`push-weekly.ts`, auch der Vorstand); wird ein Netz neu öffentlich, zählt es in dieser Woche nicht.
 
@@ -148,7 +148,7 @@ Bisher lädt jeder dieselbe Datei, unabhängig von allem Gespeicherten. ADR 0032
 - **Variante A, vom Nutzer am 28.12.2026 gewählt:** So machen und im Datenschutz-Text sagen.
 - **Variante B, verworfen:** Alle laden alles. Hält etwa zwei Städte lang, danach wird die App langsam und reißt ihr Budget.
 
-Bei A ersetzt ADR 0053 den Punkt 4 von ADR 0032 und erweitert Punkt 5, dazu die Invariante in `docs/architecture.md` und `imprintPage()`.
+Der Datenschutz-Text sagt „gewählt hast oder dessen Link du öffnest“. In die Privatsphäre-Invariante kommen `stadt`, `netz`, `merkliste-netze`, der Merker `einfuehrung-weiter` und die Ausnahme für das Netz beim Abschalten von Push; ADR 0017, Punkt 5 und ADR 0022 bekommen Nachträge. Bei A ersetzt ADR 0053 den Punkt 4 von ADR 0032 und erweitert Punkt 5, dazu die Invariante in `docs/architecture.md` und `imprintPage()`.
 
 ## Verworfen
 
@@ -220,3 +220,5 @@ Jeder Schritt geht einzeln nach `main` und ist für heutige Nutzer unsichtbar. F
 **Vierte Runde,** 28.12.2026, zu E4 und E5 (neu: ein Netz je Seitenaufruf, Besuch): ein Blocker, sieben Major, acht Minor, „überarbeiten“. Alle eingearbeitet.
 
 - **B1, M2, m1, m4** Der Besuch steht nur noch in der Adresse, nicht in `sessionStorage`. **M1** Erst laden, dann wechseln, auch beim Tipp. **M3** Startpunkt im Besuch. **M4** Onboarding nach dem Neuladen. **M5** `404.html` reicht `netz=` weiter. **M6** Vor dem Schreiben neu lesen. **M7** Tests und E3 angeglichen. **m2, m3, m5 bis m8** wie vorgeschlagen.
+
+**Fünfte Runde,** 28.12.2026: kein Blocker, ein Major, fünf Minor, „Freigabe mit Änderungen“, keine weitere Runde nötig. Eingearbeitet: **N1** Besuchte Stadt wählen beendet den Besuch. **n1** Seiten-Cache. **n2** Unsichtbares Netz wird nie gespeichert. **n3** Abos im Spiegel. **n4** Spalte in der Fälle-Tabelle. **n5** steht bei E8.

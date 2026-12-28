@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { aroundPoint, initialCamera, originKey, overviewCamera, START_RADIUS_KM, zoomForRadius } from "./camera.ts";
 import type { Origin } from "./reach.ts";
+import { NETWORKS } from "./regions.ts";
+
+const HOME = NETWORKS.vgn.home;
 
 describe("Startausschnitt der Karte (Plan 0005, E9; Plan 0056, E6; ADR 0039)", () => {
   const theater = { lat: 49.4495, lon: 11.0601 };
@@ -17,27 +20,27 @@ describe("Startausschnitt der Karte (Plan 0005, E9; Plan 0056, E6; ADR 0039)", (
   const fuerth: Origin = { source: "standort", point: { lat: 49.4771, lon: 10.9887 }, label: "Mein Standort" };
 
   it("ohne Startpunkt: alle Orte (öffentliche Daten)", () => {
-    expect(initialCamera([theater, gemeinde, bibliothek], undefined)).toEqual({
+    expect(initialCamera([theater, gemeinde, bibliothek], undefined, HOME)).toEqual({
       bounds: { minLat: 49.4301, minLon: 11.0601, maxLat: 49.4498, maxLon: 11.0892 },
     });
   });
 
   it("ohne Orte: Hauptmarkt, Zoom 11", () => {
-    expect(initialCamera([], undefined)).toEqual({ center: { lat: 49.454, lon: 11.077 }, zoom: 11 });
-    expect(overviewCamera([])).toEqual({ center: { lat: 49.454, lon: 11.077 }, zoom: 11 });
+    expect(initialCamera([], undefined, HOME)).toEqual({ center: { lat: 49.454, lon: 11.077 }, zoom: 11 });
+    expect(overviewCamera([], HOME)).toEqual({ center: { lat: 49.454, lon: 11.077 }, zoom: 11 });
   });
 
   it("jeder Startpunkt ist die Mitte, mit 2 km Radius: Standort, Stadtteil, gespeicherte Kartenmitte", () => {
     const places = [theater, gemeinde, bibliothek];
-    expect(initialCamera(places, standort)).toEqual({ around: standort.point, radiusKm: START_RADIUS_KM });
-    expect(initialCamera(places, gostenhof)).toEqual({ around: gostenhof.point, radiusKm: 2 });
-    expect(initialCamera(places, kartenmitte)).toEqual({ around: kartenmitte.point, radiusKm: 2 });
+    expect(initialCamera(places, standort, HOME)).toEqual({ around: standort.point, radiusKm: START_RADIUS_KM });
+    expect(initialCamera(places, gostenhof, HOME)).toEqual({ around: gostenhof.point, radiusKm: 2 });
+    expect(initialCamera(places, kartenmitte, HOME)).toEqual({ around: kartenmitte.point, radiusKm: 2 });
   });
 
   it("kein Ort im Umkreis: Rückfall auf alle Orte (Review M4)", () => {
     const places = [theater, gemeinde, bibliothek];
-    expect(initialCamera(places, fuerth)).toEqual(overviewCamera(places));
-    expect(initialCamera([], standort)).toEqual(overviewCamera([]));
+    expect(initialCamera(places, fuerth, HOME)).toEqual(overviewCamera(places, HOME));
+    expect(initialCamera([], standort, HOME)).toEqual(overviewCamera([], HOME));
   });
 
   it("aroundPoint: ±km in Breite und Länge, die Länge mit cos φ", () => {

@@ -15,6 +15,7 @@ import { ensureFresh, loadProviderDirectory } from "../data/providers.ts";
 import { isKnownProvider } from "../domain/provider-count.ts";
 import type { ProviderDirectoryData } from "../domain/site-data.ts";
 import { type Lazy, LoadFailed, useLazy } from "./Lazy.tsx";
+import { NETWORK } from "./network.ts";
 import type { ProviderScreenProps, ProviderSheetProps, ProviderUiModule } from "./provider-types.ts";
 
 /** Chunk und Katalog zusammen, wie sie Tab und Sheet brauchen */
@@ -36,7 +37,7 @@ let loaded: ProviderUi | undefined;
 const peekProviderUi = (): ProviderUi | undefined => loaded;
 
 async function fetchUi(): Promise<ProviderUi> {
-  const [ui, data] = await Promise.all([loadChunk(), loadProviderDirectory()]);
+  const [ui, data] = await Promise.all([loadChunk(), loadProviderDirectory(NETWORK)]);
   loaded = { ...ui, data };
   return loaded;
 }
@@ -76,7 +77,7 @@ function useFreshDirectory(
   useEffect(() => {
     if (!stale || known !== undefined || data === undefined || expected === undefined) return;
     let live = true;
-    void ensureFresh(data, expected).then((next) => {
+    void ensureFresh(data, expected, NETWORK).then((next) => {
       fresh.set(expected, next);
       if (live) setResolved((n) => n + 1);
     });

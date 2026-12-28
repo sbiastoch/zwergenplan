@@ -33,17 +33,16 @@
          wiederverwendet (Plan 0008, E4). Übernommen von src/data/site.ts (takeEarlyRequest), Pfad wie dort:
          %BASE_URL% ersetzt Vite beim Build durch import.meta.env.BASE_URL (site.config.ts). -->
     <script>
-      // Datei des gewählten Netzes (Plan 0078, E4). Schlüssel wie in src/data/preferences.ts, Pfad wie `siteDataPath`. Passt
-      // das Netz nicht zu dem der App (unbekannt, nicht öffentlich), lädt sie selbst (`__zpNetz`).
-      let netz;
+      // Datei des gewählten Netzes (Plan 0078, E4). Regel wie `activeNetwork` in src/domain/network-choice.ts, der Test dort
+      // prüft beide. Kennt die App das Netz nicht oder ist es nicht öffentlich, lädt sie selbst (`__zpNetz`).
+      const p = new URLSearchParams(location.search);
+      let netz = p.get("netz") || (p.has("angebot") || p.has("anbieter") ? "vgn" : "");
       try {
-        const vorschau = new URLSearchParams(location.search).get("vorschau");
-        if (vorschau) sessionStorage.setItem("zwergenplan.vorschau", vorschau);
-        netz = sessionStorage.getItem("zwergenplan.vorschau") || localStorage.getItem("zwergenplan.netz");
+        netz ||= localStorage.getItem("zwergenplan.netz");
       } catch {
-        // kein Speicher (privater Modus): vgn
+        // kein Speicher (privater Modus)
       }
-      if (!/^[a-z]+$/.test(netz ?? "")) netz = "vgn";
+      if (!/^[a-z]+$/.test(netz || "")) netz = "vgn";
       window.__zpNetz = netz;
       try {
         window.__zpSite = fetch(`%BASE_URL%data/${netz === "vgn" ? "" : `${netz}/`}site.json`);

@@ -18,6 +18,7 @@ const KEYS = {
   /** gewählte Stadt und ihr Netz (Plan 0078, E4); das Netz liest auch das Inline-Skript in index.html */
   city: "zwergenplan.stadt",
   network: "zwergenplan.netz",
+  savedNetworks: "zwergenplan.merkliste-netze",
 } as const;
 
 /**
@@ -195,11 +196,38 @@ export function saveCity(city: string, network: string): void {
   write(KEYS.network, network);
 }
 
-/** `?vorschau=<netz>` gilt bis zum Schließen des Tabs (Plan 0078, E7); gesetzt vom Inline-Skript in index.html */
-export function loadPreview(): string | undefined {
+/** Netz je gemerkter ID, nur außerhalb von `vgn` (Plan 0078, E5), für Angebote und Anbieter gemeinsam */
+export function loadSavedNetworks(): Record<string, string> {
   try {
-    return sessionStorage.getItem("zwergenplan.vorschau") || undefined;
+    const parsed: unknown = JSON.parse(read(KEYS.savedNetworks) ?? "{}");
+    return Object.fromEntries(
+      Object.entries(Object(parsed)).filter((e): e is [string, string] => typeof e[1] === "string"),
+    );
   } catch {
-    return undefined;
+    return {};
+  }
+}
+
+/** Vor der Liste schreiben: Eine ID ohne Eintrag zählte als `vgn` und erschiene in ihrer Stadt nicht */
+export function saveIdNetwork(id: string, network: string): void {
+  write(KEYS.savedNetworks, JSON.stringify({ ...loadSavedNetworks(), [id]: network }));
+}
+
+/** Einmal-Merker: Nach dem Stadtwechsel im Onboarding geht es hinter dem Schritt „Stadt“ weiter (E4). Lesen löscht. */
+const RESUME = "zwergenplan.einfuehrung-weiter";
+export function takeOnboardingResume(): boolean {
+  try {
+    const resume = sessionStorage.getItem(RESUME) !== null;
+    sessionStorage.removeItem(RESUME);
+    return resume;
+  } catch {
+    return false;
+  }
+}
+export function saveOnboardingResume(): void {
+  try {
+    sessionStorage.setItem(RESUME, "1");
+  } catch {
+    // ohne Speicher beginnt es von vorn, mit der gewählten Stadt
   }
 }

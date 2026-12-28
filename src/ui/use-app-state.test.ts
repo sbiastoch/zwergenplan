@@ -495,12 +495,39 @@ describe("useSaved und useSavedProviders: Umschreiben nach ADR 0022", () => {
     expect(JSON.parse(storage.getItem("zwergenplan.merkliste") ?? "")).toEqual(["b", "c"]);
   });
 
+  it("ein Tipp behält, was ein anderer Tab inzwischen gemerkt hat (Plan 0078, E5)", () => {
+    const storage = fakeStorage();
+    vi.stubGlobal("localStorage", storage);
+    const list = (key: string): unknown => JSON.parse(storage.getItem(key) ?? "[]");
+    const saved = renderSaved(useSaved);
+    const providers = renderSaved(useSavedProviders);
+    storage.setItem("zwergenplan.merkliste", JSON.stringify(["anderer"]));
+    storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify([THEATER]));
+    saved.setStage("eigener", "fest");
+    expect(list("zwergenplan.merkliste")).toEqual(["anderer", "eigener"]);
+    expect(providers.toggle("abcd2345")).toBe(true);
+    expect(list("zwergenplan.anbieter-merkliste")).toEqual([THEATER, "abcd2345"]);
+    // in Nürnberg und Fürth entsteht keine Zuordnung: alter Code und altes Format genügen
+    expect(storage.getItem("zwergenplan.merkliste-netze")).toBeNull();
+  });
+
+  it("Abos aus einem anderen Netz zählen hier nicht, bleiben aber gespeichert (Plan 0078, E5)", () => {
+    const storage = fakeStorage();
+    storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify([THEATER, "abcd2345"]));
+    storage.setItem("zwergenplan.merkliste-netze", JSON.stringify({ abcd2345: "vrr" }));
+    vi.stubGlobal("localStorage", storage);
+    const { ids, foreign, toggle } = renderSaved(useSavedProviders);
+    expect([ids, foreign]).toEqual([[THEATER], ["vrr"]]);
+    toggle(THEATER);
+    expect(JSON.parse(storage.getItem("zwergenplan.anbieter-merkliste") ?? "")).toEqual(["abcd2345"]);
+  });
+
   it("schreibt Katalog-IDs gemerkter Anbieter einmal auf die publicId um, sonst nichts", () => {
     const storage = fakeStorage();
     storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify(["theater-beispiel", THEATER]));
     const setItem = vi.spyOn(storage, "setItem");
     vi.stubGlobal("localStorage", storage);
-    expect(renderSaved(useSavedProviders)[0]).toEqual([THEATER]);
+    expect(renderSaved(useSavedProviders).ids).toEqual([THEATER]);
     expect(JSON.parse(storage.getItem("zwergenplan.anbieter-merkliste") ?? "")).toEqual([THEATER]);
     setItem.mockClear();
     renderSaved(useSavedProviders);

@@ -40,7 +40,7 @@
  */
 import { type GeoPoint, haversineMeters } from "./geo.ts";
 import { distanceText } from "./reach.ts";
-import { REGION_IDS, type RegionId } from "./regions.ts";
+import { type NetworkId, networkOf, REGION_IDS, type RegionId } from "./regions.ts";
 
 export interface District {
   id: string;
@@ -174,6 +174,10 @@ const BY_ID = new Map(DISTRICTS.map((d) => [d.id, d]));
 export function districtById(id: string): District | undefined {
   return BY_ID.get(id);
 }
+
+/** Liegt der Stadtteil im Netz? Ein Startpunkt aus einer anderen Stadt ergäbe Wegzeiten ins Nichts */
+export const isDistrictIn = (districtId: string, network: NetworkId): boolean =>
+  REGION_IDS.some((r) => networkOf(r) === network && DISTRICTS_BY_REGION[r].some((d) => d.id === districtId));
 
 /** bis hier „nächster Stadtteil: X“ ohne Entfernung; Stadtteil-Punkte liegen in der Stadt ≈ 1–2 km auseinander */
 const NEAR_M = 1500;

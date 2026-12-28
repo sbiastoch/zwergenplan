@@ -41,6 +41,8 @@ export interface OnboardingProps {
   /** Zahl der Angebote für „Zeig mir die N Angebote“; `pending`, solange die Wegzeit zur Grenze lädt (E9) */
   finish: { count: number; pending: boolean };
   onEnd: (kind: OnboardingEnd) => void;
+  /** nach einem Stadtwechsel: hinter dem Schritt „Stadt“ beginnen (Plan 0078, E4) */
+  resume: boolean;
 }
 
 /** Der App-Schritt aus `assets/app/` (E8); ohne ihn (Chunk nicht ladbar) entfällt der Schritt „App“ (Review H5). */

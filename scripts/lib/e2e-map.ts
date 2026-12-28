@@ -219,6 +219,14 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     /^src\/ui\/use-offer-views\.ts$/,
     /^src\/domain\/(listing|route)\.ts$/,
   ],
+  // Mehrere Gebiete (Plan 0078): Netz der Seite, Besuch, Gemerktes in anderen Städten, Stadtwahl
+  "e2e/netze.spec.ts": [
+    /^index\.html$/,
+    /^src\/ui\/(NetworkRows|KidSheet)\.tsx$/,
+    /^src\/ui\/network\.ts$/,
+    /^src\/data\/(site|preferences)\.ts$/,
+    /^src\/domain\/(network-choice|regions)\.ts$/,
+  ],
   // Startpunkt und Wegzeit: Kind-Sheet und OriginPicker, Standort, Stadtteil, Tabelle und Linien (use-transit,
   // transit.ts), Rückfall auf die Luftlinie, Wegzeit-Filter im Filter-Sheet, Linien und Route im Detail.
   // Liest wegzeit.json und linien.json aus build-data.ts.

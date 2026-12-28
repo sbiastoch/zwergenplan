@@ -189,6 +189,7 @@ export const ONBOARDING_TEXTS = {
   later: "Später",
   back: "Zurück",
   cityLabel: "Eure Stadt",
+  cityLoading: "Lade die Angebote …",
   cityGroup: "Stadt",
   moreCities: "Weitere Städte",
   moreCitiesEmpty: "Weitere Städte …",

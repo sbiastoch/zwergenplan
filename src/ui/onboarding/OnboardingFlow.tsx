@@ -15,9 +15,9 @@
  *   (Nachtrag Plan 0035, 2026-10-11, ersetzt die Punkt-Knöpfe aus E11).
  */
 import { type PointerEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { saveOnboardingResume } from "../../data/preferences.ts";
 import {
   appStepParts,
-  cityChoices,
   ONBOARDING_TEXTS,
   onboardingSteps,
   primaryLabel,
@@ -29,9 +29,10 @@ import {
   welcomeStats,
 } from "../../domain/onboarding.ts";
 import type { InstallApi } from "../../domain/pwa.ts";
-import { PUBLIC_REGIONS, REGION_IDS, type RegionId } from "../../domain/regions.ts";
+import { networkOf, type RegionId } from "../../domain/regions.ts";
 import { useBirthDateInput } from "../birth-date-input.ts";
 import { Icon } from "../icons.tsx";
+import { homeCity, NETWORK, switchCity } from "../network.ts";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
 import { StepArt } from "./art.tsx";
 import { AgeStep, CityStep, WayStep } from "./steps.tsx";
@@ -57,9 +58,14 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   // live: Kommt `beforeinstallprompt` später, wird aus „menue“ der Knopf (E1)
   const installState = useSyncExternalStore(install.subscribe, install.state);
   const parts = appStepParts(installState, push);
-  const [index, setIndex] = useState(0);
-  // Stadtwahl nur für die Reihenfolge der Stadtteile im Schritt „Weg“, nie gespeichert (Plan 0036, E7)
-  const [city, setCity] = useState<RegionId>(() => cityChoices(PUBLIC_REGIONS).tiles[0]?.id ?? REGION_IDS[0]);
+  const [index, setIndex] = useState(() => (props.resume ? steps.indexOf("stadt") + 1 : 0));
+  // gespeichert erst mit „Weiter“ (Plan 0078, E4); vorgewählt die eigene Stadt, nie die größte Kachel
+  const [city, setCityState] = useState<RegionId>(homeCity);
+  const [cityState, setCitySwitch] = useState<"laedt" | "fehler">();
+  const setCity = (next: RegionId) => {
+    setCityState(next);
+    setCitySwitch(undefined);
+  };
   // Schritt, auf den gewischt wurde, und die Richtung: nur dort gleitet er herein (E10)
   const [slide, setSlide] = useState<{ at: number; dir: SwipeStep }>();
   const touch = useRef<{ id: number; x: number; y: number }>(undefined);
@@ -67,7 +73,9 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   const field = useRef<HTMLInputElement>(null);
   // im Flow statt im Schritt: „Weiter“ hält bei ungültigem Datum an, der Text bleibt beim Blättern stehen
   const birth = useBirthDateInput(props.birthDate, today, props.onBirthDate);
-  const stats = useMemo(() => offers && welcomeStats(offers, now), [offers, now]);
+  // Die Zahl gehört zum geladenen Netz, nicht zur angetippten Kachel
+  const own = networkOf(city) === NETWORK;
+  const stats = useMemo(() => (own ? offers && welcomeStats(offers, now) : undefined), [own, offers, now]);
   const step = steps[index] ?? "stadt";
   // Ende des Onboardings (jede Art: fertig, Überspringen, Esc, erneuter Aufruf): einmal spiegeln (Plan 0035, E9)
   const appRef = useRef(app);
@@ -94,7 +102,17 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   const later = () => (last ? onEnd("fertig") : go(index + 1));
   // der Hinweis steht schon da (E6)
   const blocked = step === "alter" && birth.invalid;
-  const next = () => (blocked ? field.current?.focus() : later());
+  const next = () => {
+    if (blocked) return field.current?.focus();
+    if (step !== "stadt" || cityState === "laedt") return cityState === "laedt" ? undefined : later();
+    // anderes Netz: Die Seite lädt neu und macht hinter diesem Schritt weiter
+    setCitySwitch("laedt");
+    void switchCity(city, saveOnboardingResume).then((result) => {
+      if (result === "neu") return;
+      setCitySwitch(result === "fehler" ? "fehler" : undefined);
+      if (result === "gleich") go(index + 1);
+    });
+  };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     touch.current = undefined;
@@ -110,7 +128,7 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
     // Wischen beendet nie: Der Abschluss bleibt ein bewusster Tipp
     if (dir === "weiter" && !last) {
       next();
-      if (!blocked) setSlide({ at: index + 1, dir });
+      if (!blocked && step !== "stadt") setSlide({ at: index + 1, dir });
     } else if (dir === "zurueck" && index > 0) {
       setIndex(index - 1);
       setSlide({ at: index - 1, dir });
@@ -171,13 +189,13 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
         <p className="onb-lead">{text.lead}</p>
       </div>
       <div key={`d${index}`} className={`onb-data${slideClass}`}>
-        {step === "stadt" && <CityStep city={city} onCity={setCity} />}
+        {step === "stadt" && <CityStep city={city} onCity={setCity} state={cityState} />}
         {step === "alter" && <AgeStep birth={birth} field={field} now={now} />}
         {step === "weg" && <WayStep {...props} city={city} />}
         {step === "app" && app && parts && <app.AppStep install={install} parts={parts} heading={heading} />}
       </div>
       <div className="onb-foot">
-        <button type="button" className="btn primary wide" onClick={next}>
+        <button type="button" className="btn primary wide" aria-busy={cityState === "laedt"} onClick={next}>
           {primaryLabel(index, steps.length, finish)}
         </button>
         {index > 0 && (

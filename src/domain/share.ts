@@ -4,8 +4,11 @@
  * geteilte Links leben in Chats weiter; die alten Ordner `angebot/` und `anbieter/` leiten über `404.html` weiter.
  * Einzige Quelle für Build (scripts/lib/share-pages.ts) und App (Knopf „Teilen“).
  */
+
 import { EMPTY_FILTER } from "./filter.ts";
 import { SHORT_ID_PATTERN } from "./ids.ts";
+import { NETWORK_PARAM } from "./network-choice.ts";
+import type { NetworkId } from "./regions.ts";
 import { routeToSearch } from "./route.ts";
 
 /** Ordner der Vorschauseiten; sie heißen anders als die Query-Namen (`?angebot=`, `?anbieter=`, ADR 0022). */
@@ -44,11 +47,23 @@ export function providerSharePath(providerId: string): string {
   return `${SHARE_DIRS.provider}/${checkedProviderId(providerId)}/`;
 }
 
+/** Zusatz `?netz=` zum Teilen-Pfad, damit auch ein abgelaufener Link (404.html) im richtigen Netz endet (Plan 0078, E5) */
+export const shareNetwork = (network: NetworkId): string => (network === "vgn" ? "" : `?${NETWORK_PARAM}=${network}`);
+
+const withNetwork = (search: string, network: NetworkId): string =>
+  network === "vgn" ? search : `${search}&${NETWORK_PARAM}=${network}`;
+
 /** Ziel in der App, relativ zur Basis: „?angebot=<id>“, kanonisch über routeToSearch */
-export function offerAppSearch(offerId: string): string {
-  return `?${routeToSearch({ tab: "entdecken", offerId: checkedOfferId(offerId), filter: EMPTY_FILTER })}`;
+export function offerAppSearch(offerId: string, network: NetworkId): string {
+  return withNetwork(
+    `?${routeToSearch({ tab: "entdecken", offerId: checkedOfferId(offerId), filter: EMPTY_FILTER })}`,
+    network,
+  );
 }
 
-export function providerAppSearch(providerId: string): string {
-  return `?${routeToSearch({ tab: "entdecken", providerId: checkedProviderId(providerId), filter: EMPTY_FILTER })}`;
+export function providerAppSearch(providerId: string, network: NetworkId): string {
+  return withNetwork(
+    `?${routeToSearch({ tab: "entdecken", providerId: checkedProviderId(providerId), filter: EMPTY_FILTER })}`,
+    network,
+  );
 }

@@ -6,11 +6,12 @@ import { type RefObject, useState } from "react";
 import type { ThemeChoice } from "../data/preferences.ts";
 import type { FilterState } from "../domain/filter.ts";
 import type { SavedFilter } from "../domain/saved.ts";
-import { offerSharePath, providerSharePath } from "../domain/share.ts";
+import { offerSharePath, providerSharePath, shareNetwork } from "../domain/share.ts";
 import type { SiteOffer } from "../domain/site-data.ts";
 import { DetailContent } from "./DetailDialog.tsx";
 import { Dialog } from "./Dialog.tsx";
 import { type AboListProps, KidSheet } from "./KidSheet.tsx";
+import { NETWORK } from "./network.ts";
 import type { CardContext } from "./OfferCard.tsx";
 import { ProviderSheetLoader } from "./ProviderPanel.tsx";
 import { type AgeFilter, FilterSheet, type LimitActionFor, ManualLinkSheet, type SavedSheetParts } from "./Sheets.tsx";
@@ -111,9 +112,10 @@ export function Overlays(props: OverlaysProps) {
   const { now, onCycle, onHold } = ctx;
   // Teilen (Plan 0026, E6): Pfad nur aus der ID, nie aus `location`
   const { share, manualLink, closeManualLink } = useShare(say);
-  const shareOffer = (offer: SiteOffer) => share({ title: offer.title, path: offerSharePath(offer.id) });
+  const shareOffer = (offer: SiteOffer) =>
+    share({ title: offer.title, path: offerSharePath(offer.id) + shareNetwork(NETWORK) });
   const shareProvider = (provider: { id: string; name: string }) =>
-    share({ title: provider.name, path: providerSharePath(provider.id) });
+    share({ title: provider.name, path: providerSharePath(provider.id) + shareNetwork(NETWORK) });
   // Das Sheet dieses Anbieters liegt schon unter dem Detail: zurück dorthin, ohne neuen History-Eintrag (E3).
   const onProvider = (id: string) => (id === providerId ? closeDetail() : openProvider(id));
   const { overMap } = props;

@@ -11,7 +11,7 @@
 import { PUSH_WORKER_URL, VAPID_PUBLIC_KEY } from "../../site.config.ts";
 import { get as storeGet, set as storeSet } from "../data/device-store.ts";
 import { siteDataPath } from "../domain/data-path.ts";
-import { networkById } from "../domain/network-choice.ts";
+import { storedNetwork } from "../domain/network-choice.ts";
 import { PUSH_TARGET } from "../domain/push-payload.ts";
 import { clickPlan, decidePush, readProposed } from "./push-decision.ts";
 import { type TailorEnv, tailorPush } from "./push-tailor.ts";
@@ -37,7 +37,7 @@ declare const __SW_VERSION__: string;
 /** `site.json` des gewählten Netzes aus dem Geräte-Speicher, ohne Eintrag `vgn` (Plan 0078, E4) */
 const VGN_SITE = `data/${siteDataPath("vgn", "site.json")}`;
 const sitePath = async () =>
-  `data/${siteDataPath(networkById(String(await storeGet("network").catch(() => "vgn"))) ?? "vgn", "site.json")}`;
+  `data/${siteDataPath(storedNetwork(String(await storeGet("network").catch(() => undefined))), "site.json")}`;
 
 const SHELL = shellCache(__SW_VERSION__);
 const abs = (path: string) => new URL(path, self.registration.scope).href;

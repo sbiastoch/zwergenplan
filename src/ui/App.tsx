@@ -2,13 +2,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { iosTab } from "../data/platform.ts";
-import { forgetSearchAbos, loadOnboardingDone, saveOnboardingDone, storageUsable } from "../data/preferences.ts";
+import {
+  forgetSearchAbos,
+  loadOnboardingDone,
+  loadSavedNetworks,
+  saveOnboardingDone,
+  storageUsable,
+  takeOnboardingResume,
+} from "../data/preferences.ts";
 import { startPwa } from "../data/pwa-start.ts";
 import { type LoadFailure, loadSiteData, SiteLoadError } from "../data/site.ts";
 import { ageInMonths } from "../domain/age.ts";
 import { ruleActive } from "../domain/date-range.ts";
 import { activeFilterCount, EMPTY_FILTER, type FilterState, providerFilter, withDateRange } from "../domain/filter.ts";
 import { type MapExtent, viewNarrows } from "../domain/map-view.ts";
+import { foreignNetworks } from "../domain/network-choice.ts";
 import { onboardingGate } from "../domain/onboarding-gate.ts";
 import { placeKey } from "../domain/place-key.ts";
 import { countProviders } from "../domain/provider-count.ts";
@@ -64,6 +72,8 @@ import { Icon } from "./icons.tsx";
 import { preloadExportWhenIdle } from "./ics-export.ts";
 import { type AgeEscape, EmptyState, ListPending, ListView } from "./ListView.tsx";
 import { MapPanel, ProviderMapPanel } from "./MapPanel.tsx";
+import { ForeignRows, VisitBar } from "./NetworkRows.tsx";
+import { NETWORK, watchRestore } from "./network.ts";
 import { type CardContext, type HeartCycle, type HeartHold, OfferCard } from "./OfferCard.tsx";
 import { Onboarding, preloadOnboarding } from "./Onboarding.tsx";
 import { Overlays, type SheetKind } from "./Overlays.tsx";
@@ -106,6 +116,9 @@ function adoptSite(data: LooseSiteData): SiteData {
   return { ...data, offers: data.offers.map((offer) => withCategory<SiteOffer>(offer)) };
 }
 
+/** einmal je Seite gelesen: Lesen löscht den Merker */
+const RESUME = takeOnboardingResume();
+
 type LoadState = { kind: "loading" } | { kind: "error"; reason: LoadFailure } | { kind: "ready"; data: SiteData };
 /** Onboarding (Plan 0033, E9): „auto“ beim ersten Öffnen, „manuell“ über das Kind-Sheet (E12) */
 type OnboardingMode = "aus" | "auto" | "manuell";
@@ -137,7 +150,9 @@ export function App() {
   const [birthDate, setBirthDateStored] = useBirthDate();
   const savedApi = useSaved();
   const savedIds = savedApi.state.ids;
-  const [savedProviders, toggleSavedProvider] = useSavedProviders();
+  const { ids: savedProviders, foreign: foreignAbos, toggle: toggleSavedProvider } = useSavedProviders();
+  // Gemerktes in anderen Städten (Plan 0078, E5): nur ein Hinweis, geladen wird dort nichts
+  const foreignSaved = useMemo(() => foreignNetworks(savedIds, loadSavedNetworks(), NETWORK), [savedIds]);
   const theme = useTheme();
   const [toast, say] = useToast();
   // erneuert sich im offenen Tab, höchstens einmal pro Minute (Plan 0007, E2)
@@ -186,6 +201,11 @@ export function App() {
    * kein Request verrät, ob etwas gespeichert ist (Review H1).
    */
   const [onboarding, setOnboarding] = useState<OnboardingMode>(() => {
+    // Stadtwechsel mitten im Onboarding: dahinter weiter, auch wenn es von Hand gestartet war (Plan 0078, E4)
+    if (RESUME) {
+      preloadOnboarding();
+      return "auto";
+    }
     // Mit Flag keine Schreibprobe: Sonst schriebe jeder Start `zwergenplan.probe` (Arch-Review der Umsetzung, m3)
     const done = loadOnboardingDone();
     const gate = onboardingGate({
@@ -200,11 +220,12 @@ export function App() {
 
   // Altlast Such-Abos (Plan 0054, Nachtrag A; ADR 0042): einmal beim Start löschen, lokal
   useEffect(forgetSearchAbos, []);
+  useEffect(watchRestore, []);
   useEffect(() => {
     // `attempt` startet das Laden neu („Nochmal versuchen“)
     void attempt;
     setLoad({ kind: "loading" });
-    loadSiteData().then(
+    loadSiteData(NETWORK).then(
       (data) => setLoad({ kind: "ready", data: adoptSite(data) }),
       // Die Fehlerart kennt nur src/data; ein unbekannter Fehler zeigt nie seinen Rohtext (Plan 0008, E5).
       (e: unknown) => setLoad({ kind: "error", reason: e instanceof SiteLoadError ? e.reason : "server" }),
@@ -239,7 +260,7 @@ export function App() {
       startPwa({
         refresh: () => {
           refreshTransit();
-          return loadSiteData().then(
+          return loadSiteData(NETWORK).then(
             (data) => setLoad({ kind: "ready", data: adoptSite(data) }),
             () => {},
           );
@@ -819,6 +840,7 @@ export function App() {
   return (
     <div className="app">
       <Header ageLabel={ageLabel} onKid={() => setSheet("kid")} />
+      <VisitBar />
       {/* Sticker wirken auch in der Anbieterliste (Plan 0010, E2, E4) */}
       {(section === "entdecken" || section === "anbieter") && <Stickers filter={route.filter} onChange={setFilter} />}
       {/* Kosten, Anmeldung, Format, Wegzeit und Zeitraum beschreiben Termine, nicht Anbieter (Plan 0055, E3) */}
@@ -870,6 +892,12 @@ export function App() {
             toast={toast}
             resetKey={providerReset}
           />
+        )}
+        {section === "merkliste" && (
+          <ForeignRows networks={foreignSaved} what="Gemerktes" query={`ansicht=${route.tab}`} />
+        )}
+        {route.tab === "anbieter" && (
+          <ForeignRows networks={foreignAbos} what="Deine Anbieter" query="ansicht=anbieter" />
         )}
         {load.kind === "loading" && (
           <>
@@ -1064,6 +1092,7 @@ export function App() {
           providerName: (id) => offers.find((o) => o.providerId === id)?.providerName,
           ready: load.kind === "ready",
           removeProvider: toggleSavedProvider,
+          foreign: foreignAbos,
         }}
         sheet={sheet}
         setSheet={setSheet}
@@ -1170,6 +1199,7 @@ export function App() {
           setFilter={setFilter}
           finish={{ count: visible.length, pending: listPending }}
           onEnd={endOnboarding}
+          resume={RESUME && onboarding === "auto"}
         />
       )}
     </div>

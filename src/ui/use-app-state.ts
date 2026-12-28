@@ -1,15 +1,17 @@
 /** Zustand, der den Browser berührt: URL/History, Präferenzen (über src/data), Toast, Farbschema, Uhr, Startpunkt. */
-import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { canLocate, type PositionProblem, requestPosition } from "../data/geolocation.ts";
 import {
   loadBirthDate,
   loadOriginDistrict,
   loadOriginPoint,
   loadSaved,
+  loadSavedNetworks,
   loadSavedProviders,
   loadTentative,
   loadTheme,
   saveBirthDate,
+  saveIdNetwork,
   saveOrigin,
   saveSaved,
   saveSavedProviders,
@@ -18,9 +20,10 @@ import {
   type ThemeChoice,
 } from "../data/preferences.ts";
 import { absoluteUrl, shareLink } from "../data/share.ts";
-import { districtById } from "../domain/districts.ts";
+import { districtById, isDistrictIn } from "../domain/districts.ts";
+import { foreignNetworks, idsIn } from "../domain/network-choice.ts";
 import type { Origin } from "../domain/reach.ts";
-import { NETWORKS } from "../domain/regions.ts";
+import { NETWORKS, type NetworkId } from "../domain/regions.ts";
 import {
   afterBigClosed,
   hasMap,
@@ -43,6 +46,7 @@ import {
 } from "../domain/saved.ts";
 import { sameMinute } from "../domain/time.ts";
 import { SHARE_COPIED } from "./format.ts";
+import { IS_VISIT, isOtherNetwork, NETWORK, networkInUrl } from "./network.ts";
 import { initialOriginState, originReducer, storedPointOrigin } from "./origin-state.ts";
 import { preloadProviderUi } from "./ProviderPanel.tsx";
 import { NO_TOAST, type ToastMessage, type ToastTone } from "./Toast.tsx";
@@ -58,7 +62,9 @@ const BIG_STATE = { zpBig: true } as const;
 const historyState = () => window.history.state as { zpDetail?: boolean; zpProvider?: boolean; zpBig?: boolean } | null;
 
 function urlFor(route: Route): string {
-  const search = routeToSearch(route);
+  const search = [routeToSearch(route), networkInUrl(route.offerId !== undefined || route.providerId !== undefined)]
+    .filter(Boolean)
+    .join("&");
   return `${window.location.pathname}${search ? `?${search}` : ""}`;
 }
 
@@ -115,6 +121,11 @@ export function useRoute(): RouteApi {
 
   useEffect(() => {
     const onPop = () => {
+      // Eintrag aus einem anderen Netz (vor einem Besuch oder Stadtwechsel): Seine IDs gibt es hier nicht (Plan 0078, E4)
+      if (isOtherNetwork()) {
+        window.location.reload();
+        return;
+      }
       const popped = routeFromLocation();
       // In der großen Karte gesetzte Filter überstehen „Zurück“ (Plan 0059, Review 2, N1)
       const next = afterBigClosed(current.current, popped);
@@ -233,8 +244,12 @@ export function useSaved(): SavedApi {
   const stateRef = useRef(state);
   stateRef.current = state;
   const setStage = useCallback((id: string, stage: SavedStage) => {
-    const before = stateRef.current;
+    // neu gelesen: Ein anderer Tab kann inzwischen etwas gemerkt haben (Plan 0078, E5). Leer heißt: nichts gemerkt oder
+    // kein Speicher (privater Modus), dann gilt der Stand der Sitzung
+    const stored = cleanSavedState({ ids: loadSaved(), tentative: loadTentative() });
+    const before = stored.ids.length > 0 ? stored : stateRef.current;
     const next = withStage(before, id, stage);
+    if (stage !== "aus" && NETWORK !== "vgn") saveIdNetwork(id, NETWORK);
     stateRef.current = next;
     setState(next);
     storeSaved(before, next);
@@ -247,11 +262,18 @@ export function useSaved(): SavedApi {
   return { state, stage, cycle, setStage };
 }
 
+/** Gemerkte Anbieter: `ids` nur die dieses Netzes, `foreign` andere Netze mit Abos (Plan 0078, E5) */
+export interface SavedProvidersApi {
+  ids: string[];
+  foreign: NetworkId[];
+  toggle: (id: string) => boolean;
+}
+
 /**
  * Gemerkte Anbieter (Plan 0025, E1), gebaut wie `useSaved`. Die Rohform aus dem Speicher prüft `cleanSavedProviders`
  * (wie `useOrigin` die Rohwerte, ADR 0017). `toggle` liefert, ob der Anbieter danach gemerkt ist.
  */
-export function useSavedProviders(): [string[], (id: string) => boolean] {
+export function useSavedProviders(): SavedProvidersApi {
   const [ids, setIds] = useState(() => {
     const stored = loadSavedProviders();
     const cleaned = cleanSavedProviders(stored);
@@ -262,13 +284,18 @@ export function useSavedProviders(): [string[], (id: string) => boolean] {
   const idsRef = useRef(ids);
   idsRef.current = ids;
   const toggle = useCallback((id: string) => {
-    const next = toggleId(idsRef.current, id);
+    const stored = cleanSavedProviders(loadSavedProviders());
+    const next = toggleId(stored.length > 0 ? stored : idsRef.current, id);
+    if (next.includes(id) && NETWORK !== "vgn") saveIdNetwork(id, NETWORK);
     idsRef.current = next;
     setIds(next);
     saveSavedProviders(next);
     return next.includes(id);
   }, []);
-  return [ids, toggle];
+  return useMemo(() => {
+    const networks = loadSavedNetworks();
+    return { ids: idsIn(ids, networks, NETWORK), foreign: foreignNetworks(ids, networks, NETWORK), toggle };
+  }, [ids, toggle]);
 }
 
 const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
@@ -437,8 +464,14 @@ export interface OriginApi {
   clear: () => void;
 }
 
+/** Im Besuch gilt eine Wahl bis zum Neuladen und überschreibt den Startpunkt zu Hause nie (Plan 0078, E4) */
+const storeOrigin: typeof saveOrigin = (value) => {
+  if (!IS_VISIT) saveOrigin(value);
+};
+
 function districtOrigin(id: string | undefined): Origin | undefined {
-  const district = id ? districtById(id) : undefined;
+  // Startpunkt in einer anderen Stadt: gilt hier nicht, bleibt aber gespeichert (Besuch; Plan 0078, E4)
+  const district = id && isDistrictIn(id, NETWORK) ? districtById(id) : undefined;
   return district && { source: "stadtteil", point: district.point, label: district.name, districtId: district.id };
 }
 
@@ -460,10 +493,9 @@ export function useOrigin(): OriginApi {
   const locateMe = useCallback(() => {
     const request = ++nextRequest.current;
     dispatch({ type: "locate", request });
-    // vorerst immer das Netz `vgn`; das gewählte Netz kommt mit der gespeicherten Stadt (Plan 0039, E3/E8, S6)
-    void requestPosition(NETWORKS.vgn.bbox).then((result) => {
+    void requestPosition(NETWORKS[NETWORK].bbox).then((result) => {
       dispatch({ type: "located", request, result });
-      if (result.ok && nextRequest.current === request) saveOrigin({ source: "standort", ...result.point });
+      if (result.ok && nextRequest.current === request) storeOrigin({ source: "standort", ...result.point });
     });
   }, []);
 
@@ -472,13 +504,13 @@ export function useOrigin(): OriginApi {
     if (!origin) return;
     nextRequest.current++;
     dispatch({ type: "district", origin });
-    saveOrigin(id);
+    storeOrigin(id);
   }, []);
 
   const clear = useCallback(() => {
     nextRequest.current++;
     dispatch({ type: "clear" });
-    saveOrigin(undefined);
+    storeOrigin(undefined);
   }, []);
 
   const { origin, locating, problem } = state;

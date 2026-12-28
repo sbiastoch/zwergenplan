@@ -24,22 +24,24 @@ describe("Pfade zum Teilen (Plan 0026, E1; ADR 0022)", () => {
   });
 
   it("Ziel in der App ist die kanonische Query und wird wieder gelesen", () => {
-    expect(offerAppSearch(offerId)).toBe(`?${routeToSearch({ tab: "entdecken", offerId, filter: EMPTY_FILTER })}`);
-    expect(offerAppSearch(offerId)).toBe(`?angebot=${offerId}`);
-    expect(parseRoute(offerAppSearch(offerId)).offerId).toBe(offerId);
-    expect(providerAppSearch(providerId)).toBe(`?anbieter=${providerId}`);
-    expect(parseRoute(providerAppSearch(providerId)).providerId).toBe(providerId);
+    expect(offerAppSearch(offerId, "vgn")).toBe(
+      `?${routeToSearch({ tab: "entdecken", offerId, filter: EMPTY_FILTER })}`,
+    );
+    expect(offerAppSearch(offerId, "vgn")).toBe(`?angebot=${offerId}`);
+    expect(parseRoute(offerAppSearch(offerId, "vgn")).offerId).toBe(offerId);
+    expect(providerAppSearch(providerId, "vgn")).toBe(`?anbieter=${providerId}`);
+    expect(parseRoute(providerAppSearch(providerId, "vgn")).providerId).toBe(providerId);
   });
 
   it("wirft bei IDs, die keine sind: Pfad-Tricks, lange Angebots-IDs und Katalog-IDs", () => {
     for (const bad of ["../x", "a/b--c--d", "", "A--b--c", "familientreff--offener-krabbeltreff--beispielhof"]) {
       expect(() => offerSharePath(bad)).toThrow();
       expect(() => offerImagePath(bad)).toThrow();
-      expect(() => offerAppSearch(bad)).toThrow();
+      expect(() => offerAppSearch(bad, "vgn")).toThrow();
     }
     for (const bad of ["../x", "a".repeat(81), "familientreff-beispiel", "B5NUUS36"]) {
       expect(() => providerSharePath(bad)).toThrow();
-      expect(() => providerAppSearch(bad)).toThrow();
+      expect(() => providerAppSearch(bad, "vgn")).toThrow();
     }
   });
 });
