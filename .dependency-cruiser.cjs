@@ -206,9 +206,9 @@ module.exports = {
       // auch src/main.tsx (Arch-Review Stufe 1, H9): der Einstieg ist genauso Start-Bundle
       from: {
         path: "^src/(ui|data)/|^src/main\\.tsx$",
-        pathNot: ["^src/ui/app-extras/", "^src/data/(pwa|push|device-store)\\.ts$", "\\.test\\.ts$"],
+        pathNot: ["^src/ui/app-extras/", "^src/data/(pwa|push|device-store|device-network)\\.ts$", "\\.test\\.ts$"],
       },
-      to: { path: "^src/data/(pwa|push|device-store)\\.ts$", dependencyTypesNot: ["dynamic-import"] },
+      to: { path: "^src/data/(pwa|push|device-store|device-network)\\.ts$", dependencyTypesNot: ["dynamic-import"] },
     },
     {
       name: "onboarding-ui-only-lazy",
@@ -241,7 +241,7 @@ module.exports = {
         "Onboarding- und App-Chunk teilen kein Modul, das nur sie nutzen (Plan 0033, E4, Review M2): Rolldown legte es als eigenen Chunk direkt nach assets/ (Chunk-Wächter). Den App-Teil (Installationszustand, pushCapability, AppStep) reicht der Lader als Prop herein; aus PWA-Kern, Push, Geräte-Speicher und deren Domäne nur Typen.",
       from: { path: "^src/(ui/onboarding/|domain/onboarding\\.ts$)" },
       to: {
-        path: "^src/(data/(pwa|push|device-store)|domain/pwa)\\.ts$",
+        path: "^src/(data/(pwa|push|device-store|device-network)|domain/pwa)\\.ts$",
         dependencyTypesNot: ["type-only"],
       },
     },
@@ -394,7 +394,7 @@ module.exports = {
       comment:
         "Kein Push-Code beim App-Start (Plan 0017, E9): Der PWA-Kern src/data/pwa.ts läuft nach jedem load und importiert Push und Geräte-Speicher nicht, auch nicht per import() (der geteilte Chunk schriebe __vite__mapDeps in den Einstieg). Arch-Review 0017, N6.",
       from: { path: "^src/data/pwa(-start)?\\.ts$" },
-      to: { path: "^src/data/(push|device-store)\\.ts$" },
+      to: { path: "^src/data/(push|device-store|device-network)\\.ts$" },
     },
     {
       name: "web-push-only-in-push-weekly",

@@ -6,6 +6,7 @@ import { offerKey } from "../../src/domain/ids.ts";
 import type { SiteOffer } from "../../src/domain/site-data.ts";
 import { FIXTURE_NOW, fixtureKey, fixtureSiteOffers, loadFixtures } from "../../src/domain/test-fixtures.ts";
 import {
+  countsAsNews,
   knownBefore,
   parseWeeklyArgs,
   runWeekly,
@@ -35,6 +36,7 @@ function deps(overrides: Partial<WeeklyDeps> = {}) {
     now: SATURDAY,
     siteUrl: SITE,
     current: offers,
+    candidates: offers,
     // neu (Plan 0043, E3): Musikgarten (eingestellt 5.10.) und Babymassage (ohne listedAt, fehlt im alten Stand);
     // Krabbeltreff fehlt dort auch, ist aber am 28.9. eingestellt und damit nicht neu
     previousIds: async () =>
@@ -99,7 +101,7 @@ describe("runWeekly", () => {
 
   it("ein alter Stand mit langen IDs zählt dieselben Angebote nicht als neu (ADR 0022, Review M2)", async () => {
     const legacy = loadFixtures().file.offers.map((o) => offerKey({ ...o, firstStart: o.sessions[0]?.start ?? "" }));
-    const { d } = deps({ current: unlisted, previousIds: async () => legacy });
+    const { d } = deps({ current: unlisted, candidates: unlisted, previousIds: async () => legacy });
     const result = await runWeekly(d, { force: false, dryRun: true });
     expect(result).toMatchObject({ news: 0 });
   });
@@ -140,7 +142,7 @@ describe("runWeekly", () => {
     const listed = deps({ previousIds: async () => undefined });
     expect(await runWeekly(listed.d, { force: false, dryRun: true })).toMatchObject({ news: 1 });
     expect(listed.warnings.join(" ")).toMatch(/alte Stand/);
-    const { d, sent, warnings } = deps({ current: unlisted, previousIds: async () => undefined });
+    const { d, sent, warnings } = deps({ current: unlisted, candidates: unlisted, previousIds: async () => undefined });
     const result = await runWeekly(d, { force: false, dryRun: false });
     expect(result).toMatchObject({ news: 0 });
     expect(warnings.join(" ")).toMatch(/alte Stand/);
@@ -226,14 +228,20 @@ describe("WORKER_SOURCES", () => {
   });
 });
 
-describe("knownBefore: mehrere Netze (Plan 0078, E5)", () => {
-  const vgn = { network: "vgn" as const, offers: [{ id: "a" }, { id: "b" }], before: ["a"] };
-  const vrr = { network: "vrr" as const, offers: [{ id: "x" }, { id: "y" }] };
-  it("zählt alle zusammen; ein Netz ohne Stand von damals zählt diese Woche nicht als neu", () => {
-    expect(knownBefore([vgn, { ...vrr, before: ["x"] }])).toEqual(["a", "x"]);
-    expect(knownBefore([vgn, { ...vrr, before: undefined }])).toEqual(["a", "x", "y"]);
+describe("mehrere Netze (Plan 0078, E5)", () => {
+  it("in der ersten Woche nach der Freischaltung zählt ein Netz nicht als neu, obwohl `listedAt` frisch ist", () => {
+    expect(countsAsNews(undefined, SATURDAY)).toBe(true);
+    expect(countsAsNews("2026-10-05", SATURDAY)).toBe(false);
+    expect(countsAsNews("2026-10-03", SATURDAY)).toBe(true);
   });
-  it("ohne lesbares git gilt weiter `listedAt`", () => {
-    expect(knownBefore([{ ...vgn, before: undefined }])).toBeUndefined();
+  it("Angebote außerhalb der Kandidaten zählen für die Woche, nicht für „Neu“", async () => {
+    const all = await runWeekly(deps().d, { force: false, dryRun: true });
+    const none = await runWeekly(deps({ candidates: [] }).d, { force: false, dryRun: true });
+    expect(all.news).toBeGreaterThan(0);
+    expect(none).toMatchObject({ news: 0, week: all.week });
+  });
+  it("fehlt der Stand eines Netzes, gilt weiter `listedAt`", () => {
+    expect(knownBefore([["a"], ["x"]])).toEqual(["a", "x"]);
+    expect(knownBefore([["a"], undefined])).toBeUndefined();
   });
 });

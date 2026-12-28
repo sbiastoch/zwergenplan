@@ -9,11 +9,12 @@ import { districtGroups } from "../../domain/district-groups.ts";
 import { nearestDistrictLabel } from "../../domain/districts.ts";
 import { withReachLimit } from "../../domain/filter.ts";
 import { ageHint, cityChoices, LIMIT_CHOICES, ONBOARDING_TEXTS as T } from "../../domain/onboarding.ts";
-import { networkOf, type RegionId } from "../../domain/regions.ts";
+import type { RegionId } from "../../domain/regions.ts";
 import { BIRTH_DATE_INVALID, type useBirthDateInput } from "../birth-date-input.ts";
 import { limitReason, originHint } from "../format.ts";
 import { Icon } from "../icons.tsx";
-import { unreachable, VISIBLE_REGIONS } from "../network.ts";
+import { SwitchHint } from "../NetworkRows.tsx";
+import { VISIBLE_REGIONS } from "../network.ts";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
 
 const DOTS = ["c1", "c2", "c3", "c4"];
@@ -71,10 +72,7 @@ export function CityStep({
           <Icon name="down" size={20} />
         </span>
       )}
-      <div aria-live="polite">
-        {state === "laedt" && <p className="hint">{T.cityLoading}</p>}
-        {state === "fehler" && <p className="hint bad">{unreachable(networkOf(city))}</p>}
-      </div>
+      <SwitchHint city={city} state={state} />
     </>
   );
 }

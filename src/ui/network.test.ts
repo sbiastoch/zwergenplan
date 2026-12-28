@@ -141,6 +141,65 @@ describe("switchCity", () => {
   });
 });
 
+describe("überlappende Wechsel", () => {
+  it("die spätere Wahl gewinnt, die frühere schreibt nichts mehr", async () => {
+    const { network, values, replace } = await open({});
+    const first = network.switchCity("duesseldorf");
+    expect(await network.switchCity("fuerth")).toBe("gleich");
+    expect(await first).toBe("ueberholt");
+    expect([values.get("zwergenplan.stadt"), values.get("zwergenplan.netz")]).toEqual(["fuerth", "vgn"]);
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("wer den Schritt verlässt, bleibt, wo er ist, auch bei einem Fehler", async () => {
+    for (const reachable of [true, false]) {
+      const { network, values } = await open({ reachable });
+      const running = network.switchCity("duesseldorf");
+      network.cancelSwitch();
+      expect(await running).toBe("ueberholt");
+      expect(values.size).toBe(0);
+    }
+  });
+});
+
+describe("repairWorker", () => {
+  it("holt einen liegengebliebenen Wechsel nach; ohne gewählte Stadt passiert nichts", async () => {
+    const own = await open({ stored: DUESSELDORF });
+    own.network.repairWorker();
+    await vi.waitFor(() => expect(own.device.get("network")).toBe("vrr"));
+    expect(own.device.get("seenIds")).toBeUndefined();
+    const none = await open({});
+    none.network.repairWorker();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(none.device.get("seenIds")).toEqual(["x"]);
+  });
+});
+
+describe("watchRestore", () => {
+  it("lädt neu, wenn sich Gemerktes geändert hat, während die Seite im Seiten-Cache lag", async () => {
+    const { network, values } = await open({});
+    const reload = vi.fn();
+    Object.assign(location, { reload });
+    const on = new Map<string, (e: unknown) => void>();
+    vi.stubGlobal("window", {
+      addEventListener: (type: string, f: (e: unknown) => void) => on.set(type, f),
+      removeEventListener: (type: string) => on.delete(type),
+    });
+    const stop = network.watchRestore();
+    values.set("zwergenplan.merkliste", '["aaaa2345"]');
+    on.get("pagehide")?.({});
+    on.get("pageshow")?.({ persisted: true });
+    expect(reload).not.toHaveBeenCalled();
+    values.set("zwergenplan.anbieter-merkliste", '["bbbb2345"]');
+    on.get("pageshow")?.({ persisted: false });
+    expect(reload).not.toHaveBeenCalled();
+    on.get("pageshow")?.({ persisted: true });
+    expect(reload).toHaveBeenCalledOnce();
+    stop();
+    expect(on.size).toBe(0);
+  });
+});
+
 describe("visit (E5)", () => {
   it("lädt erst, dann beginnt der Besuch in derselben Ansicht; nach Hause ohne netz=", async () => {
     const away = await open({});

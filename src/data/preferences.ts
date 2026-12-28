@@ -36,12 +36,17 @@ function read(key: string): string | null {
   }
 }
 
+/** Ist ein Schreiben gescheitert, hält der Speicher einen alten Stand; dann gilt der der Sitzung */
+let writable = true;
+export const storageWorks = (): boolean => writable;
+
 function write(key: string, value: string | undefined): void {
   try {
     if (value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
   } catch {
     // privater Modus o. ä.
+    writable = false;
   }
 }
 

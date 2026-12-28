@@ -10,8 +10,6 @@
  */
 import { PUSH_WORKER_URL, VAPID_PUBLIC_KEY } from "../../site.config.ts";
 import { get as storeGet, set as storeSet } from "../data/device-store.ts";
-import { siteDataPath } from "../domain/data-path.ts";
-import { storedNetwork } from "../domain/network-choice.ts";
 import { PUSH_TARGET } from "../domain/push-payload.ts";
 import { clickPlan, decidePush, readProposed } from "./push-decision.ts";
 import { type TailorEnv, tailorPush } from "./push-tailor.ts";
@@ -20,10 +18,12 @@ import {
   ASSETS_CACHE,
   assetsToEvict,
   DATA_CACHE,
+  keepSite,
   NAVIGATION_TIMEOUT_MS,
   OFFLINE_HEADER,
   SITE_TIMEOUT_MS,
   shellCache,
+  sitePathFrom,
   staleShells,
   strategyFor,
 } from "./routes.ts";
@@ -34,10 +34,8 @@ declare const __PRECACHE__: readonly string[];
 /** Hash über Precache-Liste und index.html */
 declare const __SW_VERSION__: string;
 
-/** `site.json` des gewählten Netzes aus dem Geräte-Speicher, ohne Eintrag `vgn` (Plan 0078, E4) */
-const VGN_SITE = `data/${siteDataPath("vgn", "site.json")}`;
-const sitePath = async () =>
-  `data/${siteDataPath(storedNetwork(String(await storeGet("network").catch(() => undefined))), "site.json")}`;
+const STORE_TIMEOUT_MS = 1000;
+const sitePath = () => sitePathFrom(storeGet("network"), timeout(STORE_TIMEOUT_MS));
 
 const SHELL = shellCache(__SW_VERSION__);
 const abs = (path: string) => new URL(path, self.registration.scope).href;
@@ -55,10 +53,7 @@ self.addEventListener("install", (event) => {
         __PRECACHE__.map((path) => shell.add(new Request(abs(path), path === "index.html" ? { cache: "reload" } : {}))),
       );
       const data = await caches.open(DATA_CACHE);
-      const path = await sitePath();
-      const keep = (file: string) => data.add(new Request(abs(file), { cache: "reload" }));
-      // Ein gespeichertes Netz, dessen Datei fehlt, darf die Installation nicht aufhalten
-      await keep(path).catch(() => (path === VGN_SITE ? Promise.reject(new Error(path)) : keep(VGN_SITE)));
+      await keepSite(await sitePath(), (path) => data.add(new Request(abs(path), { cache: "reload" })));
       await self.skipWaiting();
     })(),
   );

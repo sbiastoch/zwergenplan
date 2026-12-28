@@ -174,7 +174,7 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     /^src\/ui\/AppExtras\.tsx$/,
     /^src\/ui\/birth-date-input\.ts$/,
     /^src\/ui\/app-extras\//,
-    /^src\/data\/(push|device-store)\.ts$/,
+    /^src\/data\/(push|device-store|device-network)\.ts$/,
     /^src\/domain\/(news|push-payload|push-types)\.ts$/,
     /^src\/sw\/(sw|push-decision|push-tailor|resubscribe)\.ts$/,
     VITE_SW,

@@ -7,8 +7,10 @@ import {
   loadNetwork,
   loadOriginDistrict,
   loadOriginPoint,
+  loadSaved,
   loadSavedNetworks,
   loadSavedProviders,
+  loadTentative,
   saveCity,
   saveOrigin,
 } from "../data/preferences.ts";
@@ -49,16 +51,28 @@ export const networkInUrl = (hasTarget: boolean): string =>
 /** Zeigt die Adresse (Zurück-Taste) ein anderes Netz als diese Seite? */
 export const isOtherNetwork = (): boolean => activeNetwork(search(), loadNetwork()) !== NETWORK;
 
+/** Was eine Seite beim Start aus dem Speicher liest und eine andere inzwischen ändern kann */
+const savedStand = () =>
+  JSON.stringify([loadSaved(), loadTentative(), loadSavedProviders(), storedNetwork(loadNetwork()), loadCity()]);
+
 /**
- * Seite aus dem Seiten-Cache des Browsers („Zurück“ ohne `popstate`): Hat sich die Stadt inzwischen geändert, gilt ihr
- * Stand nicht mehr
+ * Seite aus dem Seiten-Cache des Browsers („Zurück“ ohne `popstate`): Hat sich die Stadt oder Gemerktes inzwischen
+ * geändert (im Besuch), gilt ihr Stand nicht mehr
  */
 export const watchRestore = (): (() => void) => {
-  const onShow = (e: PageTransitionEvent) => {
-    if (e.persisted && (isOtherNetwork() || storedNetwork(loadNetwork()) !== HOME_NETWORK)) location.reload();
+  let left = savedStand();
+  const onHide = () => {
+    left = savedStand();
   };
+  const onShow = (e: PageTransitionEvent) => {
+    if (e.persisted && (isOtherNetwork() || savedStand() !== left)) location.reload();
+  };
+  window.addEventListener("pagehide", onHide);
   window.addEventListener("pageshow", onShow);
-  return () => window.removeEventListener("pageshow", onShow);
+  return () => {
+    window.removeEventListener("pagehide", onHide);
+    window.removeEventListener("pageshow", onShow);
+  };
 };
 
 /** Anbieter-Abos, die für die Nachricht zählen: die der eigenen Stadt */
@@ -90,31 +104,49 @@ export const goHome = (): void => go("");
 /** so lange darf das Schreiben für den Service Worker den Wechsel aufhalten */
 const DEVICE_MS = 1000;
 
-/**
- * Der Service Worker hält die Daten des neuen Netzes vor. „Neu“ in der Nachricht der Woche beginnt von vorn, und mit Push
- * zählen dort nur Anbieter der neuen Stadt. Scheitert es, gilt bis zum nächsten Öffnen des Kind-Sheets das alte Netz.
- */
+/** Sagt dem Service Worker, welches Netz er vorhält; Fehler sind egal, der nächste Start holt es nach */
 async function informWorker(network: NetworkId): Promise<void> {
-  // nur per `import()`: Der Geräte-Speicher gehört nicht in den Start (`app-data-only-lazy`)
-  const { get: getDevice, set: setDevice } = await import("../data/device-store.ts");
-  await setDevice("network", network);
-  await setDevice("seenIds", undefined);
-  if ((await getDevice("endpoint")) === undefined) return;
-  const providers = idsIn(loadSavedProviders(), loadSavedNetworks(), network);
-  await setDevice("providers", providers.length > 0 ? providers : undefined);
+  try {
+    // nur per `import()`: Der Geräte-Speicher gehört nicht in den Start (`app-data-only-lazy`)
+    const { syncDeviceNetwork } = await import("../data/device-network.ts");
+    await syncDeviceNetwork(network, idsIn(loadSavedProviders(), loadSavedNetworks(), network));
+  } catch {
+    // kein Geräte-Speicher oder offline
+  }
 }
+
+/** Nach dem Start: Blieb ein Wechsel im Geräte-Speicher liegen, wird er hier nachgeholt. Ohne gewählte Stadt nichts */
+export const repairWorker = (): void => {
+  if (loadNetwork() !== undefined) void informWorker(HOME_NETWORK);
+};
+
+/**
+ * Laufnummer der Stadtwechsel: Wer inzwischen etwas anderes gewählt oder den Schritt verlassen hat, soll nicht mehr in
+ * die alte Wahl springen, wenn deren Datei endlich da ist
+ */
+let turn = 0;
+export const cancelSwitch = (): void => {
+  turn++;
+};
+
+export type SwitchResult = "gleich" | "neu" | "fehler" | "ueberholt";
 
 /**
  * Stadt wechseln. Im eigenen Netz ändert sich nur die Reihenfolge der Stadtteile (`"gleich"`), sonst lädt die Seite neu
- * (`"neu"`), auch wenn jemand im Besuch dessen Stadt wählt. `beforeGo` läuft erst, wenn der Wechsel feststeht.
+ * (`"neu"`), auch wenn jemand im Besuch dessen Stadt wählt. `beforeGo` läuft erst, wenn der Wechsel feststeht. Eine neue
+ * Wahl oder `cancelSwitch` macht die laufende `"ueberholt"`; ab dem Speichern steht der Wechsel fest.
  */
-export async function switchCity(city: RegionId, beforeGo?: () => void): Promise<"gleich" | "neu" | "fehler"> {
+export async function switchCity(city: RegionId, beforeGo?: () => void): Promise<SwitchResult> {
+  const mine = ++turn;
   const network = networkOf(city);
   if (network === NETWORK && !IS_VISIT) {
     saveCity(city, network);
+    void informWorker(network);
     return "gleich";
   }
-  if (!(await reach(network))) return "fehler";
+  const reached = await reach(network);
+  if (mine !== turn) return "ueberholt";
+  if (!reached) return "fehler";
   // Vorschau eines unsichtbaren Netzes (E7): Gespeichert gälte es nicht, also bleibt es beim Besuch
   if (!NETWORKS[network].isPublic) {
     beforeGo?.();
@@ -127,10 +159,12 @@ export async function switchCity(city: RegionId, beforeGo?: () => void): Promise
   if ((point && !inBounds(point, NETWORKS[network].bbox)) || (district && !isDistrictIn(district, network)))
     saveOrigin(undefined);
   saveCity(city, network);
-  await Promise.race([
-    informWorker(network).catch(() => undefined),
-    new Promise((resolve) => setTimeout(resolve, DEVICE_MS)),
-  ]);
+  await Promise.race([informWorker(network), new Promise((resolve) => setTimeout(resolve, DEVICE_MS))]);
+  // In dieser Sekunde anders entschieden: Neu geladen wird trotzdem, es gilt, was jetzt gespeichert ist
+  if (mine !== turn) {
+    go("");
+    return "neu";
+  }
   beforeGo?.();
   // Ließ sich nichts speichern (privater Modus), trägt die Adresse das Netz
   go(storedNetwork(loadNetwork()) === network ? "" : `${NETWORK_PARAM}=${network}`);

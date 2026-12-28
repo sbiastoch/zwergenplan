@@ -73,7 +73,7 @@ import { preloadExportWhenIdle } from "./ics-export.ts";
 import { type AgeEscape, EmptyState, ListPending, ListView } from "./ListView.tsx";
 import { MapPanel, ProviderMapPanel } from "./MapPanel.tsx";
 import { ForeignRows, VisitBar } from "./NetworkRows.tsx";
-import { NETWORK, watchRestore } from "./network.ts";
+import { IS_VISIT, NETWORK, repairWorker, watchRestore } from "./network.ts";
 import { type CardContext, type HeartCycle, type HeartHold, OfferCard } from "./OfferCard.tsx";
 import { Onboarding, preloadOnboarding } from "./Onboarding.tsx";
 import { Overlays, type SheetKind } from "./Overlays.tsx";
@@ -221,6 +221,7 @@ export function App() {
   // Altlast Such-Abos (Plan 0054, Nachtrag A; ADR 0042): einmal beim Start löschen, lokal
   useEffect(forgetSearchAbos, []);
   useEffect(watchRestore, []);
+  useEffect(repairWorker, []);
   useEffect(() => {
     // `attempt` startet das Laden neu („Nochmal versuchen“)
     void attempt;
@@ -415,6 +416,12 @@ export function App() {
   const bellBusyRef = useRef(false);
   const afterBell = useCallback(
     (subscribed: boolean) => {
+      // Im Besuch zählt das Abo nicht für die Nachricht, also fragt es auch nicht nach Push (Plan 0078, E5)
+      if (IS_VISIT) {
+        const { text, ms, tone } = aboToast(subscribed, undefined, { visit: true });
+        say(text, ms, tone);
+        return;
+      }
       bellBusyRef.current = true;
       setBellBusy(true);
       void bellPush(subscribed).then((push) => {

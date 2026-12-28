@@ -38,6 +38,8 @@ export interface Network {
    * eine Region aus einem unsichtbaren Netz gilt trotzdem
    */
   isPublic: boolean;
+  /** Tag der Freischaltung (`2027-02-01`), Pflicht außer bei `vgn`: Eine Woche lang zählt nichts davon als „neu“ */
+  publicSince?: string;
 }
 
 /** Stadt Düsseldorf plus etwa 3 km Rand: Startpunkte im Netz `vrr` und Zuschnitt des Fahrplanauszugs (Plan 0039, E2) */

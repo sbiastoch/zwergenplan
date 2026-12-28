@@ -1,6 +1,6 @@
 /** Zeilen zu anderen Netzen (Plan 0078, E4, E5): der Rückweg aus einem Besuch und Gemerktes in anderen Städten */
 import { useState } from "react";
-import { type NetworkId, regionList } from "../domain/regions.ts";
+import { type NetworkId, networkOf, type RegionId, regionList } from "../domain/regions.ts";
 import { goHome, HOME_NETWORK, IS_VISIT, NETWORK, unreachable, visit } from "./network.ts";
 
 /** „Du siehst Düsseldorf · Zurück zu Nürnberg und Fürth“, in jedem Tab, auch beim Laden und im Fehlerfall */
@@ -52,4 +52,17 @@ export function ForeignRows({
       </div>
     );
   });
+}
+
+/** Stand eines Stadtwechsels unter der Auswahl (Onboarding und Kind-Sheet) */
+export function SwitchHint({ city, state }: { city: RegionId; state: "laedt" | "fehler" | undefined }) {
+  return (
+    <div aria-live="polite">
+      {state && (
+        <p className={state === "fehler" ? "hint bad" : "hint"}>
+          {state === "fehler" ? unreachable(networkOf(city)) : "Lade die Angebote …"}
+        </p>
+      )}
+    </div>
+  );
 }

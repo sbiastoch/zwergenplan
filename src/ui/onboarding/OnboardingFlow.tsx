@@ -32,7 +32,7 @@ import type { InstallApi } from "../../domain/pwa.ts";
 import { networkOf, type RegionId } from "../../domain/regions.ts";
 import { useBirthDateInput } from "../birth-date-input.ts";
 import { Icon } from "../icons.tsx";
-import { homeCity, NETWORK, switchCity } from "../network.ts";
+import { cancelSwitch, homeCity, NETWORK, shownCity, switchCity } from "../network.ts";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
 import { StepArt } from "./art.tsx";
 import { AgeStep, CityStep, WayStep } from "./steps.tsx";
@@ -62,9 +62,14 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   // gespeichert erst mit „Weiter“ (Plan 0078, E4); vorgewählt die eigene Stadt, nie die größte Kachel
   const [city, setCityState] = useState<RegionId>(homeCity);
   const [cityState, setCitySwitch] = useState<"laedt" | "fehler">();
-  const setCity = (next: RegionId) => {
-    setCityState(next);
+  /** Ein laufender Stadtwechsel gilt nicht mehr */
+  const stopSwitch = () => {
+    cancelSwitch();
     setCitySwitch(undefined);
+  };
+  const setCity = (next: RegionId) => {
+    stopSwitch();
+    setCityState(next);
   };
   // Schritt, auf den gewischt wurde, und die Richtung: nur dort gleitet er herein (E10)
   const [slide, setSlide] = useState<{ at: number; dir: SwipeStep }>();
@@ -79,7 +84,13 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   const step = steps[index] ?? "stadt";
   // Ende des Onboardings (jede Art: fertig, Überspringen, Esc, erneuter Aufruf): einmal spiegeln (Plan 0035, E9)
   const appRef = useRef(app);
-  useEffect(() => () => void appRef.current?.syncPush().catch(() => {}), []);
+  useEffect(
+    () => () => {
+      cancelSwitch();
+      void appRef.current?.syncPush().catch(() => {});
+    },
+    [],
+  );
   const last = index === steps.length - 1;
 
   useEffect(() => {
@@ -93,24 +104,25 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   const textOf = (s: StepId, i: number) =>
     stepText(s, { first: i === 0, ...(stats && { stats }), ...(parts && { app: parts }) });
   const text = textOf(step, index);
-  /** Knöpfe und Punkte: ohne Gleiten */
-  const go = (i: number) => {
-    setSlide(undefined);
+  /** Knöpfe ohne Gleiten, Wischen mit `dir`. Ein laufender Stadtwechsel gilt danach nicht mehr */
+  const go = (i: number, dir?: SwipeStep) => {
+    stopSwitch();
+    setSlide(dir && { at: i, dir });
     setIndex(i);
   };
   /** „Später“ überspringt nur diesen Schritt und verwirft nichts; auf dem letzten Schritt endet es wie „Weiter“ */
-  const later = () => (last ? onEnd("fertig") : go(index + 1));
+  const later = (dir?: SwipeStep) => (last ? onEnd("fertig") : go(index + 1, dir));
   // der Hinweis steht schon da (E6)
   const blocked = step === "alter" && birth.invalid;
-  const next = () => {
+  const next = (dir?: SwipeStep) => {
     if (blocked) return field.current?.focus();
-    if (step !== "stadt" || cityState === "laedt") return cityState === "laedt" ? undefined : later();
+    if (cityState === "laedt") return;
+    if (step !== "stadt") return later(dir);
     // anderes Netz: Die Seite lädt neu und macht hinter diesem Schritt weiter
     setCitySwitch("laedt");
     void switchCity(city, saveOnboardingResume).then((result) => {
-      if (result === "neu") return;
-      setCitySwitch(result === "fehler" ? "fehler" : undefined);
-      if (result === "gleich") go(index + 1);
+      if (result === "gleich") go(index + 1, dir);
+      else if (result === "fehler") setCitySwitch("fehler");
     });
   };
 
@@ -126,13 +138,8 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
     if (start?.id !== e.pointerId) return;
     const dir = swipeStep({ x0: start.x, y0: start.y, x1: e.clientX, y1: e.clientY, width: window.innerWidth });
     // Wischen beendet nie: Der Abschluss bleibt ein bewusster Tipp
-    if (dir === "weiter" && !last) {
-      next();
-      if (!blocked && step !== "stadt") setSlide({ at: index + 1, dir });
-    } else if (dir === "zurueck" && index > 0) {
-      setIndex(index - 1);
-      setSlide({ at: index - 1, dir });
-    }
+    if (dir === "weiter" && !last) next(dir);
+    else if (dir === "zurueck" && index > 0) go(index - 1, dir);
   };
   // `key={index}` baut Text und Eingabe je Schritt neu, sonst liefe die Animation beim zweiten Wischer nicht erneut
   const slideClass = slide?.at === index ? ` onb-in-${slide.dir === "weiter" ? "vor" : "zurueck"}` : "";
@@ -191,15 +198,15 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
       <div key={`d${index}`} className={`onb-data${slideClass}`}>
         {step === "stadt" && <CityStep city={city} onCity={setCity} state={cityState} />}
         {step === "alter" && <AgeStep birth={birth} field={field} now={now} />}
-        {step === "weg" && <WayStep {...props} city={city} />}
+        {step === "weg" && <WayStep {...props} city={own ? city : shownCity()} />}
         {step === "app" && app && parts && <app.AppStep install={install} parts={parts} heading={heading} />}
       </div>
       <div className="onb-foot">
-        <button type="button" className="btn primary wide" aria-busy={cityState === "laedt"} onClick={next}>
+        <button type="button" className="btn primary wide" aria-busy={cityState === "laedt"} onClick={() => next()}>
           {primaryLabel(index, steps.length, finish)}
         </button>
         {index > 0 && (
-          <button type="button" className="later" onClick={later}>
+          <button type="button" className="later" onClick={() => later()}>
             {ONBOARDING_TEXTS.later}
           </button>
         )}

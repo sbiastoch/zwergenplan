@@ -150,6 +150,9 @@ describe("Netze (Plan 0039, E1/E2)", () => {
 
   it("ein Netz, das noch nicht öffentlich ist, kommt in Auswahl und Texten nicht vor (Plan 0078, E7)", () => {
     expect(NETWORKS.vrr.isPublic).toBe(false);
+    // ohne Datum meldete die erste Wochen-Nachricht alle Angebote als neu
+    for (const n of NETWORK_IDS)
+      if (n !== "vgn" && NETWORKS[n].isPublic) expect(NETWORKS[n].publicSince).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(Object.keys(PUBLIC_REGIONS)).toEqual(["fuerth", "nuernberg"]);
     expect(regionList()).toBe("Nürnberg und Fürth");
     expect(districtGroups().map((g) => g.name)).toEqual(["Nürnberg", "Fürth"]);

@@ -53,7 +53,8 @@ const isProviderModule = (id: string) => /\/src\/ui\/anbieter\//.test(id);
  * `push-domain-not-in-start` halten sie aus dem Start. `src/domain/news.ts` nutzt nur der Service Worker.
  */
 const APP = "assets/app/[name]-[hash]";
-const isAppExtrasModule = (id: string) => /\/src\/ui\/app-extras\/|\/src\/data\/(pwa|push|device-store)\.ts$/.test(id);
+const isAppExtrasModule = (id: string) =>
+  /\/src\/ui\/app-extras\/|\/src\/data\/(pwa|push|device-store|device-network)\.ts$/.test(id);
 
 /**
  * Onboarding beim ersten Öffnen (Plan 0033, E4) als Lazy-Chunk in assets/onboarding/, samt eigener CSS

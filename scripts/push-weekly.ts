@@ -23,6 +23,7 @@ import { NETWORK_IDS, NETWORKS, type NetworkId } from "../src/domain/regions.ts"
 import { toSiteData } from "../src/domain/site-data.ts";
 import { loadDataset, ROOT } from "./lib/load-data.ts";
 import {
+  countsAsNews,
   knownBefore,
   parseWeeklyArgs,
   runWeekly,
@@ -104,12 +105,15 @@ async function main() {
     warn("Version des Push-Workers nicht lesbar");
   }
 
+  const now = new Date();
+  const established = stocks.filter((s) => countsAsNews(NETWORKS[s.network].publicSince, now));
   const result = await runWeekly(
     {
-      now: new Date(),
+      now,
       siteUrl: SITE_URL,
       current: stocks.flatMap((s) => s.offers),
-      previousIds: async (before) => knownBefore(stocks.map((s) => ({ ...s, before: idsBefore(before, s.network) }))),
+      candidates: established.flatMap((s) => s.offers),
+      previousIds: async (before) => knownBefore(established.map((s) => idsBefore(before, s.network))),
       worker: {
         list: async () => {
           const response = await worker("/abos");

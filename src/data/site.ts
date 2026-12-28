@@ -67,7 +67,7 @@ function browserEnv(network: NetworkId): SiteEnv {
   };
 }
 
-/** Stand eines Netzes laden, ohne ihn als den der Seite zu merken (fremde Angebote, Netzwechsel; Plan 0078, E5) */
+/** Stand eines Netzes laden, ohne ihn als den der Seite zu merken (Prüfung vor Besuch und Stadtwechsel; Plan 0078, E4) */
 export async function fetchSite(
   network: NetworkId,
   env: SiteEnv = { ...browserEnv(network), early: undefined },

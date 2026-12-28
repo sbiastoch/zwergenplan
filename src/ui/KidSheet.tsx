@@ -3,10 +3,10 @@
  * Quellenhinweis der Wegzeit, Darstellung, Abschnitt „Als App“ und die Verwaltung der Abos (Plan 0054, E7).
  * Der Fuß steht außerhalb des scrollenden Teils (Plan 0007, H7), mit dem Installationsknopf über „Fertig“ (Plan 0022).
  */
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ThemeChoice } from "../data/preferences.ts";
 import { ageInMonths } from "../domain/age.ts";
-import { byPopulation, type NetworkId, networkOf, REGION_IDS, type RegionId } from "../domain/regions.ts";
+import { byPopulation, type NetworkId, REGION_IDS, type RegionId } from "../domain/regions.ts";
 import { ABOUT_DATA_PATH, IMPRINT_PATH } from "../domain/share.ts";
 import type { TransitSource } from "../domain/transit-types.ts";
 import { useAppExtras } from "./AppExtras.tsx";
@@ -14,8 +14,8 @@ import { BIRTH_DATE_INVALID, useBirthDateInput } from "./birth-date-input.ts";
 import { markAutofocus } from "./Dialog.tsx";
 import { plural, providerAboName } from "./format.ts";
 import { Icon } from "./icons.tsx";
-import { ForeignRows } from "./NetworkRows.tsx";
-import { HAS_CHOICE, homeCity, IS_VISIT, shownCity, switchCity, unreachable, VISIBLE_REGIONS } from "./network.ts";
+import { ForeignRows, SwitchHint } from "./NetworkRows.tsx";
+import { cancelSwitch, HAS_CHOICE, homeCity, IS_VISIT, shownCity, switchCity, VISIBLE_REGIONS } from "./network.ts";
 import { OriginPicker } from "./OriginPicker.tsx";
 import type { OriginApi } from "./use-app-state.ts";
 import type { ReachMode } from "./use-transit.ts";
@@ -88,6 +88,8 @@ function AboList({ abos, birthDate }: { abos: AboListProps; birthDate: string | 
 /** Stadt wechseln (Plan 0078, E4; Mockup A aus Plan 0039); erst ab zwei sichtbaren Netzen */
 function CitySelect({ city, onCity }: { city: RegionId; onCity: (city: RegionId) => void }) {
   const [state, setState] = useState<{ to: RegionId; failed: boolean }>();
+  // Das Sheet ist zu, bevor die Datei da ist: Dann springt die App nicht mehr weg
+  useEffect(() => cancelSwitch, []);
   return (
     <>
       <label className="field">
@@ -102,7 +104,7 @@ function CitySelect({ city, onCity }: { city: RegionId; onCity: (city: RegionId)
               if (!to) return;
               setState({ to, failed: false });
               void switchCity(to).then((result) => {
-                if (result === "neu") return;
+                if (result === "neu" || result === "ueberholt") return;
                 setState(result === "fehler" ? { to, failed: true } : undefined);
                 if (result === "gleich") onCity(to);
               });
@@ -117,13 +119,7 @@ function CitySelect({ city, onCity }: { city: RegionId; onCity: (city: RegionId)
           <Icon name="down" size={20} />
         </span>
       </label>
-      <div aria-live="polite">
-        {state && (
-          <p className={state.failed ? "hint bad" : "hint"}>
-            {state.failed ? unreachable(networkOf(state.to)) : "Lade die Angebote …"}
-          </p>
-        )}
-      </div>
+      <SwitchHint city={state?.to ?? city} state={state && (state.failed ? "fehler" : "laedt")} />
     </>
   );
 }

@@ -4,6 +4,8 @@
  *
  * Alle Pfade gelten relativ zu `registration.scope`, nie mit festem `/` (BASE bleibt die einzige Pfadquelle).
  */
+import { siteDataPath } from "../domain/data-path.ts";
+import { storedNetwork } from "../domain/network-choice.ts";
 
 /** Strategie je Request, Reihenfolge der Prüfung siehe `RULES` */
 export type Strategy =
@@ -96,4 +98,20 @@ export function assetsToEvict(keys: readonly string[], keep: ReadonlySet<string>
   const excess = keys.length - max;
   if (excess <= 0) return [];
   return keys.filter((key) => !keep.has(key)).slice(0, excess);
+}
+
+const siteFile = (stored: unknown) => `data/${siteDataPath(storedNetwork(String(stored)), "site.json")}`;
+
+/**
+ * `site.json` des gewählten Netzes (Plan 0078, E4), ohne Eintrag `vgn`. `limit`: Ein hängender oder kaputter
+ * Geräte-Speicher darf Installation und Nachricht nicht aufhalten
+ */
+export const sitePathFrom = async (stored: Promise<unknown>, limit: Promise<undefined>): Promise<string> =>
+  siteFile(await Promise.race([stored, limit]).catch(() => undefined));
+
+/** Vorhalten beim Installieren. Fehlt die Datei des gewählten Netzes, zählt die von `vgn`; fehlt auch sie, scheitert es */
+export async function keepSite(path: string, keep: (path: string) => Promise<void>): Promise<void> {
+  const home = siteFile("vgn");
+  if (path === home) return keep(home);
+  await keep(path).catch(() => keep(home));
 }

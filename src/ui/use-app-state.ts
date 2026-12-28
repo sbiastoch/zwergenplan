@@ -17,6 +17,7 @@ import {
   saveSavedProviders,
   saveTentative,
   saveTheme,
+  storageWorks,
   type ThemeChoice,
 } from "../data/preferences.ts";
 import { absoluteUrl, shareLink } from "../data/share.ts";
@@ -41,7 +42,7 @@ import {
   type SavedStage,
   type SavedState,
   stageOf,
-  toggleId,
+  withId,
   withStage,
 } from "../domain/saved.ts";
 import { sameMinute } from "../domain/time.ts";
@@ -244,10 +245,10 @@ export function useSaved(): SavedApi {
   const stateRef = useRef(state);
   stateRef.current = state;
   const setStage = useCallback((id: string, stage: SavedStage) => {
-    // neu gelesen: Ein anderer Tab kann inzwischen etwas gemerkt haben (Plan 0078, E5). Leer heißt: nichts gemerkt oder
-    // kein Speicher (privater Modus), dann gilt der Stand der Sitzung
-    const stored = cleanSavedState({ ids: loadSaved(), tentative: loadTentative() });
-    const before = stored.ids.length > 0 ? stored : stateRef.current;
+    // neu gelesen: Ein anderer Tab kann inzwischen etwas gemerkt haben (Plan 0078, E5)
+    const before = storageWorks()
+      ? cleanSavedState({ ids: loadSaved(), tentative: loadTentative() })
+      : stateRef.current;
     const next = withStage(before, id, stage);
     if (stage !== "aus" && NETWORK !== "vgn") saveIdNetwork(id, NETWORK);
     stateRef.current = next;
@@ -284,13 +285,14 @@ export function useSavedProviders(): SavedProvidersApi {
   const idsRef = useRef(ids);
   idsRef.current = ids;
   const toggle = useCallback((id: string) => {
-    const stored = cleanSavedProviders(loadSavedProviders());
-    const next = toggleId(stored.length > 0 ? stored : idsRef.current, id);
-    if (next.includes(id) && NETWORK !== "vgn") saveIdNetwork(id, NETWORK);
+    // Die Absicht steht in der Anzeige, der Stand im Speicher: Hat ein anderer Tab dasselbe Abo schon gesetzt, bleibt es
+    const on = !idsRef.current.includes(id);
+    const next = withId(storageWorks() ? cleanSavedProviders(loadSavedProviders()) : idsRef.current, id, on);
+    if (on && NETWORK !== "vgn") saveIdNetwork(id, NETWORK);
     idsRef.current = next;
     setIds(next);
     saveSavedProviders(next);
-    return next.includes(id);
+    return on;
   }, []);
   return useMemo(() => {
     const networks = loadSavedNetworks();

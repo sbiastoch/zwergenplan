@@ -814,11 +814,13 @@ export interface AboToast {
 export function aboToast(
   subscribed: boolean,
   push: BellPush | undefined,
-  { iosTab = false }: { iosTab?: boolean } = {},
+  { iosTab = false, visit = false }: { iosTab?: boolean; visit?: boolean } = {},
 ): AboToast {
   if (!subscribed) return { text: "Abo beendet" };
   const what = "Anbieter abonniert";
   const long = 6000;
+  if (visit)
+    return { text: `${what}. In die wöchentliche Push-Nachricht kommt nur Neues aus eurer eigenen Stadt.`, ms: long };
   if (push === "verweigert") {
     return {
       text: `${what}. Push-Nachrichten sind in den Einstellungen des Geräts blockiert.`,

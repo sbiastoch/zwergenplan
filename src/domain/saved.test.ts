@@ -32,6 +32,7 @@ import {
   seriesExport,
   stageOf,
   toggleId,
+  withId,
   withStage,
 } from "./saved.ts";
 import type { Offer } from "./schema.ts";
@@ -53,6 +54,15 @@ const days = (offer: Pick<Offer, "sessions">) => offer.sessions.map((s) => berli
 const session = (day: string) => ({ start: fromBerlinLocal(`${day}T08:30`), end: fromBerlinLocal(`${day}T09:30`) });
 const weeklySessions = (firstDay: string, count: number) =>
   Array.from({ length: count }, (_, i) => session(addDays(firstDay, 7 * i)));
+
+describe("withId", () => {
+  it("setzt das gewünschte Ergebnis, auch wenn der Stand es schon hat (Plan 0078, E5)", () => {
+    expect(withId(["a"], "b", true)).toEqual(["a", "b"]);
+    expect(withId(["a", "b"], "b", true)).toEqual(["a", "b"]);
+    expect(withId(["a", "b"], "b", false)).toEqual(["a"]);
+    expect(withId(["a"], "b", false)).toEqual(["a"]);
+  });
+});
 
 describe("toggleId", () => {
   it("merkt und entfernt", () => {
