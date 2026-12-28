@@ -4,7 +4,7 @@ Status: in Umsetzung
 Datum: 2026-12-27
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`). Ersetzt dort Stufe 2, Punkt 1 (fester Leser), aus Stufe 3 die Zitate als Beleg, Stufe 4 (Abgleich mit dem Bestand) und aus Stufe 5 das monatliche Nachlesen leerer Seiten.
-- Plan 0069 (`docs/plans/0069-fester-leser-und-schluessel.md`): Der Leser wird zurückgebaut (E1).
+- Plan 0069 (`docs/plans/archiv/0069-fester-leser-und-schluessel.md`): Der Leser wird zurückgebaut (E1).
 - Plan 0070 (`docs/plans/0070-kurse-ohne-ende.md`): Teil B geht zusammen mit der Umstellung live (Abschnitt „Umstellung“).
 - ADR 0022 (stabile IDs), 0026 (Daten entstehen automatisch), 0033 (Crawling), 0041 (ID-Gate), 0043 (sieben Kategorien), 0044 (Ruhe), 0046 (Bestand erinnert sich), 0047 (fester Leser), 0048 (nur belegte Termine). Neu: ADR 0049.
 
