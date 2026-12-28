@@ -80,17 +80,29 @@ Budgets, die der Nutzer im Oktober freigab, sind durch spätere überholt; es ge
 
 ### E4 – Welches Netz gilt
 
-Gespeichert wird die Stadt und daneben ihr Netz. Fehlt es oder ist es unbekannt, gilt `vgn`; alle heutigen Startpunkte liegen dort. Das Inline-Skript in `index.html` lädt immer die Datei des **gespeicherten** Netzes (bzw. der Vorschau, E7) und gibt dessen Namen mit; die App prüft ihn. Ein Angebot aus einem Link mit anderem `netz` holt ein zweiter Abruf, sonst stünde hinter dem Detail die Liste der falschen Stadt. Es bleibt bei zwei Inline-Skripten.
+**Je Seitenaufruf genau eins.** Es steht beim Laden fest, und kein Teil der App mischt zwei Netze. Gespeichert wird die Stadt und daneben ihr Netz. Fehlt es, ist es unbekannt oder nicht öffentlich, gilt `vgn`; alle heutigen Startpunkte liegen dort. Das Inline-Skript in `index.html` lädt die Datei dieses Netzes und gibt dessen Namen mit (`__zpNetz`); die App prüft ihn und lädt sonst selbst. Es bleibt bei zwei Inline-Skripten.
 
-**Offline:** Das Netz steht zusätzlich in der IndexedDB, die der Service Worker lesen kann. `install` und die Nachricht der Woche nehmen es von dort, ohne Eintrag gilt `vgn`. Wer erst danach wählt, lädt schon über den Service Worker, und der behält die Datei. Wechselt jemand vor der Übernahme durch den Service Worker, lädt die Seite nach. `strategyFor` erkennt die Dateien jedes Netzes.
+**Besuch:** Ein Link kann ein anderes Netz verlangen (E5). Dann gilt es bis zum Schließen des Tabs (`sessionStorage`, `zwergenplan.besuch`), auch nach Neuladen. Die gespeicherte Stadt bleibt. Solange der Besuch von ihr abweicht, steht über der Liste eine Zeile „Du siehst Düsseldorf · Zurück zu Nürnberg und Fürth“ (Knopf, mindestens 44 px); sie steht in jedem Tab.
+
+**Stadt wechseln** (Onboarding und Kind-Sheet, Mockup A aus Plan 0039):
+
+1. Im selben Netz ändert sich nur die Reihenfolge der Stadtteile.
+2. In ein anderes Netz lädt die App zuerst dessen `site.json`. Scheitert das, bleibt alles, wie es war, mit Hinweis („Düsseldorf ist gerade nicht erreichbar“).
+3. Danach speichert sie Stadt und Netz, löscht einen Startpunkt, der nicht im neuen Netz liegt, und lädt die Seite neu. So bleibt kein Zustand des alten Netzes übrig (Katalog, Wegzeit, Kartenausschnitt, Filter). Im Onboarding ist die Stadt der erste Schritt; nach dem Neuladen geht es beim zweiten weiter.
+
+Die Auswahl im Kind-Sheet erscheint erst, wenn es mehr als ein sichtbares Netz gibt. Heute ändert sich also nichts.
+
+**Offline:** Das gespeicherte Netz steht zusätzlich in der IndexedDB, die der Service Worker lesen kann; es übersteht das Ausschalten von Push. `install` und die Nachricht der Woche nehmen es von dort, ohne Eintrag gilt `vgn`. Der Abruf aus Punkt 2 legt die neue Datei beim Service Worker ab, falls er schon übernommen hat, sonst holt sie das Neuladen. `strategyFor` erkennt die Dateien jedes Netzes.
 
 ### E5 – Merkliste, Links und Nachrichten
 
-- **Das Format der Merkliste bleibt.** Ein eigener Speicherschlüssel nennt zu einer ID das Netz, nur wo es nicht `vgn` ist. Alter Code, der nach einem Update noch läuft, liest die Listen damit weiter und verliert nichts. Dasselbe gilt für gemerkte Anbieter und die Stufen.
-- **Gemerktes aus einem anderen Netz** steht in der Merkliste als eine Zeile „2 in Düsseldorf“. Erst ein Tipp darauf lädt die Datei; die Zeile zeigt Laden und Fehler und ist mindestens 44 px hoch. Kalender, Karte und Export der Merkliste sagen, wie viele Einträge aus anderen Städten fehlen. So gibt die Merkliste nichts preis, solange niemand sie dort öffnet. Scheitert das Laden, bleibt die Zeile, und nichts wird gelöscht.
-- **Links** auf Angebote und Anbieter außerhalb von `vgn` tragen immer `netz=`. Es sagt, **wo etwas steht**, und ändert die gespeicherte Stadt nicht. `routeToSearch` behält es, solange ein Angebot oder Anbieter offen ist. Ein Link ohne Angabe meint `vgn`; ist die ID dort nicht, heißt es wie heute „gibt es nicht mehr“.
-- **Vorschau eines unsichtbaren Netzes** ist etwas anderes und heißt `?vorschau=vrr`: Sie zeigt dieses Netz bis zum Schließen des Tabs (`sessionStorage`), auch nach Neuladen.
-- **Nachricht der Woche:** Sie gilt dem gewählten Netz, gemerkte Anbieter anderer Netze zählen nicht mit. Beim Wechsel beginnt „neu“ von vorn, sonst wäre in der ersten Woche alles neu. `push-weekly.ts` zählt nur öffentliche Netze.
+- **Links** auf Angebote und Anbieter außerhalb von `vgn` tragen `netz=`. Es sagt, **wo etwas steht**. Ein Link auf ein Angebot oder einen Anbieter ohne Angabe meint `vgn`, denn alle Links von heute tun das. Stimmt das Netz nicht mit dem gespeicherten überein, wird daraus ein Besuch (E4). `routeToSearch` schreibt `netz=`, solange ein Angebot oder Anbieter offen ist und die App nicht `vgn` zeigt. Dasselbe gilt für die Vorschauseiten.
+- **Das Format der Merkliste bleibt.** Ein eigener Speicherschlüssel `zwergenplan.merkliste-netze` nennt zu einer ID das Netz, nur wo es nicht `vgn` ist. Alter Code, der nach einem Update noch läuft, liest die Listen damit weiter und verliert nichts. Dasselbe gilt für gemerkte Anbieter und die Stufen.
+- **Gemerktes aus einem anderen Netz** steht in der Merkliste als eine Zeile „2 in Düsseldorf“ und im Tab „Anbieter“ ebenso. Ein Tipp beginnt den Besuch dort, in derselben Ansicht. So gibt die Merkliste nichts preis, solange niemand sie dort öffnet, und Karte, Kalender und Export zeigen immer ein ganzes Netz. Gelöscht wird dabei nie etwas.
+- **Vorschau eines unsichtbaren Netzes** ist ein Besuch: `?netz=vrr`. Ein eigener Parameter entfällt.
+- **Nachricht der Woche:** Sie gilt dem gespeicherten Netz, gemerkte Anbieter anderer Netze zählen nicht mit. Beim Wechsel beginnt „neu“ von vorn (`seenIds` leer, dann entscheidet `listedAt`), sonst wäre in der ersten Woche alles neu. `push-weekly.ts` zählt nur öffentliche Netze.
+
+**Verworfen (28.12.2026):** zwei Netze zugleich auf einer Seite, wie es hier zuerst stand (zweiter Abruf für ein fremdes Angebot, fremde Karten in der Merkliste). Jede Ansicht hätte zwei Bestände, zwei Wegzeiten und einen Fall „in Düsseldorf“ statt Minuten gebraucht. Wer einen Düsseldorfer Link öffnet und noch keine Stadt gewählt hat, sieht jetzt dahinter auch Düsseldorf.
 
 ### E6 – Ein Lauf je Netz, nacheinander
 
@@ -108,7 +120,7 @@ Gespeichert wird die Stadt und daneben ihr Netz. Fehlt es oder ist es unbekannt,
 
 ### E7 – Ein neues Netz ist zuerst unsichtbar
 
-`NETWORKS[…].isPublic` entscheidet, ob seine Städte in Onboarding, Auswahl, Startpunkt und Texten (`regionList`) vorkommen und ob Vorschauseiten entstehen. **Der Filter kommt mit der ersten Zeile von `vrr`,** nicht erst mit der Oberfläche. `districtById` bleibt ungefiltert, sonst gälte ein Düsseldorfer Startpunkt in der Vorschau nicht. Entdecken und Pflege nehmen ohne Angabe nur `vgn`, bis Schritt 5. Nachtlauf und Güte-Messung laufen schon vorher. Mit `?vorschau=vrr` sieht der Nutzer alles, bevor es erscheint.
+`NETWORKS[…].isPublic` entscheidet, ob seine Städte in Onboarding, Auswahl, Startpunkt und Texten (`regionList`) vorkommen und ob Vorschauseiten entstehen. **Der Filter kommt mit der ersten Zeile von `vrr`,** nicht erst mit der Oberfläche. `districtById` bleibt ungefiltert, sonst gälte ein Düsseldorfer Startpunkt in der Vorschau nicht. Entdecken und Pflege nehmen ohne Angabe nur `vgn`, bis Schritt 5. Nachtlauf und Güte-Messung laufen schon vorher. Mit `?netz=vrr` sieht der Nutzer alles, bevor es erscheint.
 
 Die Dateien sind dabei öffentlich abrufbar, aber nirgends verlinkt; sie enthalten nichts Vertrauliches.
 
