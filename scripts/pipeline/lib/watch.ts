@@ -19,6 +19,8 @@ type WatchKind =
   | "einbruch"
   | "ids"
   | "leer"
+  | "liste"
+  | "verlust"
   | "anbieter"
   | "umstellung"
   | "klaerfall"
@@ -79,6 +81,19 @@ function unitFindings(providerId: string, page: string, u: UnitState, today: str
       kind: "einbruch",
       page,
       reason: `zurückgehalten: ${u.pending.events.length} statt ${u.events.length} Events`,
+    });
+  if (u.list?.failing && sinceYesterday(u.list.failing.since, today)) {
+    const n = u.kept?.length ?? 0;
+    const kept = n > 0 ? `, ${n} ${n === 1 ? "Angebot" : "Angebote"} behalten` : "";
+    const { reason, since } = u.list.failing;
+    out.push({ subject: providerId, kind: "liste", page, reason: `${reason}${kept}`, since });
+  }
+  if (u.lost?.day === today)
+    out.push({
+      subject: providerId,
+      kind: "verlust",
+      page,
+      reason: `${u.lost.titles.length} nicht mehr behalten (${u.lost.reason}): ${u.lost.titles.join(", ")}`,
     });
   if (u.held) out.push({ subject: providerId, kind: "ids", page, reason: heldReason(u.held), since: u.held.since });
   return out;

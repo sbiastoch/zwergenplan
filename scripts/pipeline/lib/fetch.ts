@@ -103,6 +103,20 @@ export type PageOutcome =
   /** `klasse` (Plan 0048, E8) setzt der Abruf dort, wo der Fehler entsteht; den Grundtext parst niemand */
   | { url: string; art: Art; ok: false; reason: string; ms: number; klasse: FailureClass };
 
+/** Wo der Lauf eine Liste über mehrere Seiten verließ (Plan 0073, E3) */
+export interface ListEnd {
+  /** so viele Seiten stehen in der Eingabe */
+  pages: number;
+  /**
+   * `gestoert`: Es geht weiter, aber die nächste Seite fehlt; `gesperrt`: dasselbe, weil der Anbieter sie sperrt;
+   * `ohne-weg`: Es gibt weitere Seiten, der Code findet sie nicht; `unklar`: Sie endete an einer Seite, die leer, ein
+   * Archiv oder schon gelesen war
+   */
+  end: "ende" | "gestoert" | "gesperrt" | "ohne-weg" | "unklar";
+  /** außer bei `ende` */
+  reason?: string;
+}
+
 /** Ergebnis des Abrufs einer Einheit (`io/fetch-inputs.ts`, Plan 0048, E2). */
 export interface FetchedUnit {
   /** Kennung (`lib/units.ts`) */
@@ -119,6 +133,8 @@ export interface FetchedUnit {
   text: string;
   /** Adressen der verlinkten Detailseiten (Plan 0070, E1) */
   details?: readonly string[];
+  /** nur bei einer eigenen Seite, die eine Liste sein kann */
+  ended?: ListEnd;
 }
 
 /** `fetch/einheiten.json` (Plan 0075, E1): je Anbieter und Einheit, was der Leser vor sich hatte */

@@ -16,6 +16,7 @@ import { linksOf } from "./compose.ts";
 import { type DetailPages, detailKeys, detailNews, withoutGone } from "./details.ts";
 import type { CallRecord, ExtractKeyParts, ExtractOutcome } from "./extract.ts";
 import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
+import { settleKept, shownEvents } from "./kept.ts";
 import { formatRanges, packKeys, parseRanges, toRanges, unpackKeys } from "./lines.ts";
 import { catalogExcerpt } from "./message.ts";
 import { partsHashOf } from "./normalize.ts";
@@ -225,6 +226,9 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
     partsHash: _ph,
     held: _hd,
     detailsFailing: _df,
+    kept: _ke,
+    list: _l,
+    lost: _lo,
     read: _r,
     ...rest
   } = next;
@@ -305,7 +309,16 @@ function adopted(ctx: RefreshContext, result: Result): UnitState {
     ...withSources(ctx),
     partsHash: partsOf(ctx),
   };
-  return withFailing(ctx, next);
+  return withKept(ctx, withFailing(ctx, next), isGated(prev, next));
+}
+
+/** Der Zustand mit dem, was der Lauf auf einer unvollständigen Liste vermisst (Plan 0073, E4) */
+function withKept({ prev, unit, today, now, freeDays }: RefreshContext, next: UnitState, gated: boolean): UnitState {
+  const { kept: _k, list: _l, lost: _o, ...rest } = next;
+  const window = { from: today, to: addDays(today, 400), freeDays };
+  const { events } = next;
+  const lines = linesOf(unit.text);
+  return { ...rest, ...settleKept({ prev, events, lines, ended: unit.ended, today, now, isGated: gated, window }) };
 }
 
 /**
@@ -314,8 +327,8 @@ function adopted(ctx: RefreshContext, result: Result): UnitState {
  */
 function withEmptySince(ctx: RefreshContext, next: UnitState): UnitState {
   const { emptySince: _e, ...rest } = next;
-  if (hasFuture(next.events, ctx.today, ctx.freeDays)) return rest;
-  const since = ctx.prev?.emptySince ?? ((ctx.prev?.events.length ?? 0) > 0 ? ctx.now : undefined);
+  if (hasFuture(shownEvents(next), ctx.today, ctx.freeDays)) return rest;
+  const since = ctx.prev?.emptySince ?? ((ctx.prev ? shownEvents(ctx.prev).length : 0) > 0 ? ctx.now : undefined);
   return since ? { ...rest, emptySince: since } : rest;
 }
 
@@ -368,13 +381,19 @@ function sameAs(stand: Stand | undefined, page: Page, ctx: RefreshContext): RawE
 
 /** Was die letzte Lesung weiß; ohne `since` liest das Modell die ganze Seite */
 function knownOf(ctx: RefreshContext, page: Page, comparison?: Comparison): Known {
-  const { events, read } = ctx.prev ?? { events: [] };
+  const { read } = ctx.prev ?? {};
+  // Vermisste stehen hinter den gelesenen, damit deren Fundstellen ihren Platz behalten
+  const events = ctx.prev ? shownEvents(ctx.prev) : [];
+  const readCount = ctx.prev?.events.length ?? 0;
+  const missed = new Set(events.flatMap((_, i) => (i >= readCount ? [i] : [])));
+  const own = missed.size > 0 ? { events, missed } : { events };
   const isAsked = (event: RawEvent, i: number) =>
-    (!comparison || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);
+    (!comparison || missed.has(i) || comparison.states[i]?.kind === "offen") &&
+    hasFuture([event], ctx.today, ctx.freeDays);
   const asked = new Set(events.flatMap((event, i) => (isAsked(event, i) ? [i] : [])));
-  if (!read || !comparison) return { events, asked };
+  if (!read || !comparison) return { ...own, asked };
   const before = { old: unpackKeys(read.lines), reasons: reasonsFrom(read.other) };
-  return { events, asked, since: { comparison, reasons: carryReasons(before, page.lines, comparison) } };
+  return { ...own, asked, since: { comparison, reasons: carryReasons(before, page.lines, comparison) } };
 }
 
 /** Die letzte Lesung, wenn die neue nur ihre Änderungen betraf */
@@ -398,7 +417,13 @@ function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan 
   if (events) {
     // Alte Events bestätigt: Fehlerserie, zurückgehaltene und gehaltene Ergebnisse sind hinfällig
     const { reason: _r, failingSince: _f, pending: _p, klasse: _k, klasseSince: _s, held: _h, ...rest } = prev;
-    const next = { ...rest, events, status: statusOf(events), checkedAt: ctx.now };
+    const next = withKept(ctx, { ...rest, events, status: statusOf(events), checkedAt: ctx.now }, false);
+    // Die Seite kam zurück, die Angebote nicht: ein Einbruch, wie wenn sie gleich gefehlt hätten
+    const [old, now] = [prev, next].map((u) => eventUnits(shownEvents(u), ctx.today));
+    if (!_p && prev.kept && prev.read && prev.inputHash && prev.model && isCollapse(old ?? 0, now ?? 0)) {
+      const { inputHash, model, read } = prev;
+      return keep(ctx, { ...prev, pending: { inputHash, model, read, events } }, "einbruch");
+    }
     return keep(ctx, withFailing(ctx, next), "unveraendert");
   }
   const pendingEvents = sameAs(pending, page, ctx);
@@ -422,7 +447,8 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
 
   const comparison = prev && !ctx.reread ? comparisonWith(prev, page, ctx) : undefined;
   const known = knownOf(ctx, page, comparison);
-  const nothingNew = known.since !== undefined && comparison?.fresh.size === 0 && known.asked.size === 0;
+  const nothingNew =
+    known.since !== undefined && comparison?.fresh.size === 0 && [...known.asked].every((i) => known.missed?.has(i));
   if (unit.status !== "leer" && !nothingNew) return { kind: "extract", page, known };
 
   // Es kam nichts dazu: Was noch dasteht, bleibt, der Rest ist weg. Das entscheidet Code, auch hier mit Einbruchschutz
@@ -435,7 +461,7 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
     model: prev?.model ?? NO_INPUT_MODEL,
   };
   const r = adopt(ctx, resultOf(ctx, page, read, baseOf(ctx, known)));
-  const gone = known.events.filter((_, i) => comparison?.states[i]?.kind !== "unveraendert");
+  const gone = known.events.filter((_, i) => !known.missed?.has(i) && comparison?.states[i]?.kind !== "unveraendert");
   const quiet = hasFuture(gone, ctx.today, ctx.freeDays) ? "entfallen" : "unveraendert";
   return keep(ctx, r.next, r.result === "einbruch" ? "einbruch" : unit.status === "leer" ? "leer" : quiet);
 }
@@ -521,10 +547,12 @@ const isCollapse = (old: number, fresh: number) =>
  */
 function adopt(ctx: RefreshContext, result: Result): { next: UnitState; result: "extrahiert" | "einbruch" } {
   const { prev, now } = ctx;
-  const old = prev?.inputHash !== undefined ? eventUnits(prev.events, ctx.today) : (ctx.baseline ?? 0);
-  const fresh = eventUnits(result.events, ctx.today);
+  const old = prev?.inputHash !== undefined ? eventUnits(shownEvents(prev), ctx.today) : (ctx.baseline ?? 0);
+  const candidate = adopted(ctx, result);
+  // Was nur vermisst wird, ist nicht eingebrochen
+  const fresh = eventUnits(shownEvents(candidate), ctx.today);
   const again = prev?.pending !== undefined && !ctx.details?.missing.length;
-  if (!isCollapse(old, fresh) || again) return { next: adopted(ctx, result), result: "extrahiert" };
+  if (!isCollapse(old, fresh) || again) return { next: candidate, result: "extrahiert" };
   const next: UnitState =
     prev?.inputHash !== undefined
       ? { ...withFailing(ctx, prev, result.events), pending: result }

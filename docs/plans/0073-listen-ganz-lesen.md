@@ -234,6 +234,16 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
 
 `pagesPerList` überall auf 1 setzen, dann bleibt es bei der ersten Seite. Waren Listen vorher ganz gelesen, behält E4 deren Kurse eine Nacht, dann ruhen sie. Nicht per Revert: Kennt das Schema `kept` nicht mehr, sind die Rohdaten ungültig.
 
+## Umsetzung (seit 2026-12-28)
+
+Schritte 1 und 2 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`, beide noch ohne Wirkung: Erst Schritt 3 sagt dem Zustand, wo eine Liste endet. Die Regeln aus E4 stehen in `lib/kept.ts`. Genauer als im Plan:
+
+- **„Keine seiner Zeilen steht mehr da“** heißt: weniger als die Hälfte. Eine einzelne Zeile wie „10:00 Uhr“ steht zufällig auch bei einem anderen Kurs, und das Angebot wäre still weg.
+- **Wiedergefunden** ist ein vermisstes Angebot nur, wenn es außer Kerntitel und Ort auch einen Termin teilt. Sonst nähme ein neuer Parallelkurs seinen Platz ein. Ein verlegter Kurs auf Seite 1 behält meist die Hälfte seiner Zeilen und steht deshalb trotzdem nicht doppelt da.
+- **`list.failing`** gibt es nur, wenn die Liste gestört oder kürzer ist als erwartet. Endet sie jede Nacht an einer leeren Seite, wie beim Post SV, oder versteht der Code ihre Leiste von Anfang an nicht, stünde sie sonst für immer im Issue. Beides nennt der Bericht.
+- Eine gesperrte Seite oder unverstandene Leiste gilt als gestört, wenn die Liste vorher mehr Seiten hatte, sonst als unklar.
+- Läuft eine Frist für so viele Angebote zugleich ab, dass es ein Einbruch ist, bleiben sie eine Nacht länger.
+
 ## Review (2026-12-27) – Verdict: Überarbeiten
 
 Geprüft wurde der Entwurf vom selben Tag (Commit `e40c9054`), der neben den Folgeseiten auch den Link zur eigenen Seite und zwei Regeln für Rückfragen enthielt. Ergebnis: 1 Blocker, 4 Major, 8 Minor.

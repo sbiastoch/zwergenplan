@@ -321,6 +321,33 @@ export const UnitState = z
      */
     partsHash: z.string().min(1).optional(),
     held: Held.optional(),
+    /** Vermisste Angebote, die bleiben, weil vielleicht nur ihre Seite fehlt (Plan 0073, E4; `lib/kept.ts`) */
+    kept: z
+      .array(
+        z.strictObject({
+          event: RawEvent,
+          since: Instant,
+          /** letzte gezählte Nacht */
+          last: z.iso.date(),
+          /** Nächte, in denen es vermisst wurde */
+          nights: z.int().positive(),
+          /** davon die letzten in Folge, in denen die Liste nicht gestört, sondern nur unklar war */
+          unclear: z.int().min(0),
+        }),
+      )
+      .min(1)
+      .optional(),
+    /** Liste über mehrere Seiten: wie viele der Lauf erwartet, und was ihr fehlt */
+    list: z
+      .strictObject({
+        pages: z.int().positive(),
+        failing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
+      })
+      .optional(),
+    /** Vermisste Angebote, deren Frist an diesem Tag ablief, nur für den Wächter */
+    lost: z
+      .strictObject({ day: z.iso.date(), titles: z.array(z.string().min(1)).min(1), reason: z.string().min(1) })
+      .optional(),
     /**
      * Was an den Detailseiten nicht stimmt (Plan 0070, E2), nur für den Wächter: Eine ist gestört oder gesperrt, oder ein
      * Kurs bleibt ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
@@ -331,10 +358,13 @@ export const UnitState = z
     stateRules(r, ctx);
     klasseRules(r, ctx);
     readRules(r, ctx);
-    if (r.inputHash === undefined && [r.read, r.partsHash, r.held, r.detailsFailing].some((x) => x !== undefined))
+    if (
+      r.inputHash === undefined &&
+      [r.read, r.partsHash, r.held, r.detailsFailing, r.kept, r.list, r.lost].some((x) => x !== undefined)
+    )
       ctx.addIssue({
         code: "custom",
-        message: "read, partsHash, held und detailsFailing nur mit inputHash",
+        message: "read, partsHash, held, detailsFailing, kept, list und lost nur mit inputHash",
         path: ["inputHash"],
       });
     if (r.removedAt !== undefined && (r.status !== "fehler" || r.inputHash !== undefined || r.events.length > 0))
@@ -413,7 +443,7 @@ export function providerStatus(raw: ProviderRaw): {
   const since = failed.map(([, u]) => u.failingSince ?? "").sort()[0];
   if (units.length > 0 && failed.length === units.length)
     return { status: "fehler", reason: reasons, ...(since ? { failingSince: since } : {}), failedUnits: failed.length };
-  const status = units.some(([, u]) => u.events.length > 0) ? "ok" : "keine-termine";
+  const status = units.some(([, u]) => u.events.length > 0 || u.kept) ? "ok" : "keine-termine";
   return { status, ...(failed.length > 0 ? { reason: reasons } : {}), failedUnits: failed.length };
 }
 
@@ -423,7 +453,9 @@ export const unitStates = (raw: ProviderRaw): Array<[string, ProviderRawV1 | Uni
 
 /** Alle Events eines Zustands (V1: der Anbieter; V2: alle Einheiten in gespeicherter Reihenfolge). */
 export const rawEvents = (raw: ProviderRaw): RawEvent[] =>
-  isV2(raw) ? Object.values(raw.units).flatMap((u) => u.events) : raw.events;
+  isV2(raw)
+    ? Object.values(raw.units).flatMap((u) => [...u.events, ...(u.kept ?? []).map((k) => k.event)])
+    : raw.events;
 
 /** Ob Events aus einer Extraktion stammen (Build: keine Übernahme aus dem Vorstand, Arch-Review S2, m2). */
 export const rawExtracted = (raw: ProviderRaw): boolean =>
@@ -443,7 +475,8 @@ export function providerRawIssues(label: string, id: string, raw: unknown, anbie
   const states = isV2(r.data) ? Object.values(r.data.units) : [r.data];
   // auch zurückgehaltene und gehaltene Stände: Sie werden später übernommen (Arch-Review B, m4)
   const held = (s: (typeof states)[number]) => ("held" in s ? (s.held?.events ?? []) : []);
-  for (const e of states.flatMap((s) => [...s.events, ...(s.pending?.events ?? []), ...held(s)]))
+  const kept = (s: (typeof states)[number]) => ("kept" in s ? (s.kept ?? []).map((k) => k.event) : []);
+  for (const e of states.flatMap((s) => [...s.events, ...(s.pending?.events ?? []), ...held(s), ...kept(s)]))
     if (e.providerId !== id) issues.push(`${label}: Event „${e.title}“ gehört zu ${e.providerId}`);
   return issues;
 }

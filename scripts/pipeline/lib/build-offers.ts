@@ -49,6 +49,8 @@ export interface BuildInput {
     name: string;
     batch: Pick<RawBatch, "providers"> & { events: readonly JoinedEvent[] };
     checkedAt: string;
+    /** vermisste Angebote (Plan 0073, E4): gewinnen gegen nichts, was heute gelesen ist */
+    isKept?: true;
   }>;
   providers: readonly Provider[];
   /** bisheriger Stand (fehlt beim ersten Lauf) */
@@ -181,6 +183,16 @@ export function batchesFromRaw(
         checkedAt: state.checkedAt,
         batch: { providers: { [id]: check }, events },
       });
+      const { kept } = state;
+      if (!kept) return;
+      unitOf[`${name}k`] = u.id;
+      batches.push({
+        name: `${name}k`,
+        // Freie Plätze bestätigt hat zuletzt die Nacht, bevor das erste fehlte
+        checkedAt: kept.map((k) => k.since).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? state.checkedAt,
+        batch: { providers: { [id]: check }, events: kept.map((k) => k.event).filter(own) },
+        isKept: true,
+      });
     });
   }
   return { batches, extracted, notes, unitOf };
@@ -282,6 +294,8 @@ export interface BuildReport {
 
 /** Rangfolge bei Dubletten: Anbieterseite vor den Sammelkalendern (Plan 0002, E7). */
 const RANK: Record<Source | "anbieter", number> = { anbieter: 0, "stadt-vk": 1, frankenkids: 2, evtermine: 3 };
+/** hinter allen Quellen */
+const KEPT_RANK = 9;
 const DEFAULT_MINUTES = 60;
 const DAY_MS = 86_400_000;
 
@@ -753,14 +767,14 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   // 1. Rohevents → Kandidaten
   const candidates: Candidate[] = [];
   let order = 0;
-  for (const { name, batch, checkedAt } of batches) {
+  for (const { name, batch, checkedAt, isKept } of batches) {
     batch.events.forEach((e, i) => {
       const label = `${name}#${i} „${e.title}“`;
       for (const offer of fromRaw(e, checkedAt, input, label, notes)) {
         const keepId = keepOf(e, offer);
         candidates.push({
           offer,
-          rank: RANK[e.via ?? "anbieter"],
+          rank: isKept ? KEPT_RANK : RANK[e.via ?? "anbieter"],
           order: order++,
           label,
           batch: name,

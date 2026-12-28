@@ -58,13 +58,16 @@ const FOLLOW_UP_CONTEXT = 3;
  * Zweiter Durchgang über dieselbe Seite: Was gefunden ist, steht zusammengefasst da, gefragt wird nach dem Rest.
  * `undefined`, wenn jede Zeile schon zu einem Angebot gehört; dann stehen die gesuchten nicht mehr da.
  */
-function askAgain({ lines, layout, events }: Reading, { offers, reasons, missing }: Composed): Reading | undefined {
+function askAgain(
+  { lines, layout, events, missed }: Reading,
+  { offers, reasons, missing }: Composed,
+): Reading | undefined {
   const owned = new Set(offers.flatMap((o) => o.lines));
   const remains = new Set(
     lines.flatMap(({ key, text }, i) => (key === NOTHING || isSection(text) || owned.has(i + 1) ? [] : [i + 1])),
   );
-  if (remains.size === 0) return undefined;
-  const asked = missing.flatMap((i) => events[i] ?? []);
+  if (remains.size === 0 || missing.every((i) => missed?.has(i))) return undefined;
+  const asked = missing.flatMap((i) => (missed?.has(i) ? [] : (events[i] ?? [])));
   const states: OfferState[] = [
     ...offers.map((o): OfferState => ({ kind: "unveraendert", lines: o.lines })),
     ...asked.map((): OfferState => ({ kind: "offen" })),

@@ -199,9 +199,13 @@ export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) =
   const eventsOf = (provider: string) => {
     const raw = run.raws[provider];
     if (!raw || !isV2(raw)) return [];
-    return Object.entries(raw.units).flatMap(([unit, { events }]) => {
+    return Object.entries(raw.units).flatMap(([unit, { events, kept }]) => {
       const view = views.find((v) => v.provider === provider && v.unit === unit);
-      return events.map((event, i) => ({ view, event, lines: view?.at[i] }));
+      return [
+        ...events.map((event, i) => ({ view, event, lines: view?.at[i] })),
+        // Vermisst (Plan 0073, E4): Ihre Seite hatte auch der Lauf nicht
+        ...(kept ?? []).map((k) => ({ view: undefined, event: k.event, lines: undefined })),
+      ];
     });
   };
   return (offer) => {

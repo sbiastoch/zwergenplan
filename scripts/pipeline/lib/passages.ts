@@ -77,7 +77,7 @@ export const isOpen = ({ states, fresh }: Comparison): boolean =>
   fresh.size > 0 || states.some((s) => s.kind === "offen");
 
 /** Zeilen, die eine Seite nur gliedern; `## Kandidaten (N)` zählt mit */
-const SECTION = /^## (?:Seite \d+: |Kandidaten \(\d+\)$|TEXT$|ICAL$|JSON-LD$)/;
+const SECTION = /^## (?:Seite \d+: |Seite \d+ der Liste$|Kandidaten \(\d+\)$|TEXT$|ICAL$|JSON-LD$)/;
 export const isSection = (line: string): boolean => SECTION.test(line);
 
 /** Zahl in einer JSON-Antwort: Anzahl der Treffer, freie Plätze. Ab acht Ziffern kann es ein Tag sein („20270112“) */
