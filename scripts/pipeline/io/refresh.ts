@@ -7,6 +7,7 @@ import type { Anbieter } from "../../../src/domain/schema.ts";
 import { type DetailPages, loadDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
+import { shownEvents } from "../lib/kept.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import {
   afterStrongRetry,
@@ -223,7 +224,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const fresh = units.filter((u) => prevUnits[u.id] === undefined);
   const baseline =
     !v1 && fresh.length > 0 && orphans.length > 0
-      ? orphans.reduce((n, id) => n + eventUnits(prevUnits[id]?.events ?? [], o.today), 0)
+      ? orphans.reduce((n, id) => n + eventUnits(shownEvents(prevUnits[id] ?? { events: [] }), o.today), 0)
       : undefined;
 
   const calls: CallRecord[] = [];

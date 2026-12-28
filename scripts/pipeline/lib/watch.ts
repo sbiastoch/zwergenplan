@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import type { DiscoverState } from "./discover-state.ts";
+import { shownEvents } from "./kept.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
 import type { NightlyReport } from "./report.ts";
 import { hostOf, normalizeUrl } from "./url.ts";
@@ -125,7 +126,7 @@ function beilageFindings(providerId: string, raw: ProviderRawV2, today: string):
  * späteste `emptySince` höchstens 14 Tage zurückliegt.
  */
 function emptyFinding(providerId: string, units: readonly UnitState[], today: string): WatchFinding[] {
-  if (!units.every((u) => u.events.length === 0 || u.emptySince !== undefined)) return [];
+  if (!units.every((u) => shownEvents(u).length === 0 || u.emptySince !== undefined)) return [];
   const latest = units
     .flatMap((u) => (u.emptySince ? [u.emptySince] : []))
     .sort((a, b) => Date.parse(b) - Date.parse(a))[0];

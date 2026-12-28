@@ -44,6 +44,8 @@ const isInPager = ($: CheerioAPI, el: Element): boolean =>
 export function isSameList(nextUrl: string | URL, listUrl: string | URL): boolean {
   const [next, list] = [new URL(nextUrl), new URL(listUrl)];
   if (next.origin !== list.origin) return false;
+  // Unter der Startseite liegt jede Seite der Website
+  if (list.pathname === "/" && !/^\/(?:(?:page|seite)\/\d+\/?)?$/.test(next.pathname)) return false;
   const parts = [next, list].map((u) => u.pathname.split("/").filter((s) => s !== ""));
   const [short = [], long = []] = parts.sort((a, b) => a.length - b.length);
   let at = 0;

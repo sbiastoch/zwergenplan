@@ -294,8 +294,6 @@ export interface BuildReport {
 
 /** Rangfolge bei Dubletten: Anbieterseite vor den Sammelkalendern (Plan 0002, E7). */
 const RANK: Record<Source | "anbieter", number> = { anbieter: 0, "stadt-vk": 1, frankenkids: 2, evtermine: 3 };
-/** hinter allen Quellen */
-const KEPT_RANK = 9;
 const DEFAULT_MINUTES = 60;
 const DAY_MS = 86_400_000;
 
@@ -312,6 +310,8 @@ export interface Candidate {
   keepId?: string | null;
   /** Herkunft eines Erbes aus der Dublettenregel (Plan 0061, E1.3); fehlt: Richter des ID-Gates */
   keepVia?: "dublette";
+  /** nicht gelesen, sondern vermisst (Plan 0073, E4): verliert gegen dieselbe Fassung aus einer Lesung */
+  isKept?: true | undefined;
   /** gelesener Titel, wenn der des Angebots angeglichen ist (`JoinedEvent.ownTitle`) */
   ownTitle?: string | undefined;
   /** Fassungen, die darin aufgegangen sind */
@@ -608,6 +608,8 @@ export function dropSameSourceDuplicates(
     })
     .sort(
       (a, b) =>
+        // Vermisstes nach allem Gelesenen, seine ID geht auf die gelesene Fassung über
+        Number(a.c.isKept ?? false) - Number(b.c.isKept ?? false) ||
         Number(a.pred === undefined) - Number(b.pred === undefined) ||
         (a.pred && b.pred ? olderFirst(a.pred, b.pred) : 0) ||
         Number(b.byKey) - Number(a.byKey) ||
@@ -621,6 +623,13 @@ export function dropSameSourceDuplicates(
       continue;
     }
     const window = sharedWindow(high.c.offer, low.offer, from);
+    if (low.isKept && !high.c.isKept) {
+      high.pred ??= pred;
+      high.absorbed = true;
+      high.c = withKeep({ ...high.c, versions: versionsWith(high.c, low) }, mergeKeep(high.c, low, notes));
+      notes.push(`${low.label}: vermisst und doch gelesen, es gilt ${high.c.label}`);
+      continue;
+    }
     const outside = heldBeside(low.offer.sessions, high.c.offer.sessions).filter((s) => {
       const m = Math.floor(Date.parse(s.start) / 60_000);
       return window === undefined || m < window.lo || m > window.hi;
@@ -774,7 +783,8 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
         const keepId = keepOf(e, offer);
         candidates.push({
           offer,
-          rank: isKept ? KEPT_RANK : RANK[e.via ?? "anbieter"],
+          rank: RANK[e.via ?? "anbieter"],
+          isKept,
           order: order++,
           label,
           batch: name,
@@ -808,7 +818,9 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   }
   const merged: Candidate[] = [];
   for (const [key, group] of byKey) {
-    const [best, ...rest] = [...group].sort((a, b) => a.rank - b.rank || a.order - b.order);
+    const [best, ...rest] = [...group].sort(
+      (a, b) => a.rank - b.rank || Number(a.isKept ?? false) - Number(b.isKept ?? false) || a.order - b.order,
+    );
     if (!best) continue;
     let offer = best.offer;
     let keep = best;
@@ -818,6 +830,11 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
       offer = absorb(offer, other.offer);
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
+      } else if (other.isKept && !best.isKept) {
+        // Nur bei einer Wochengruppe sagt der Schlüssel nichts über die Tage: Montags und dienstags sind ein Angebot
+        if (offer.format === "regelmaessig")
+          offer = { ...offer, sessions: unionSessions(offer.sessions, other.offer.sessions) };
+        notes.push(`${other.label}: vermisst und doch gelesen, es gilt ${best.label}`);
       } else if (offer.format !== "regelmaessig") {
         offer = withSessions(offer, other.offer, heldBeside(other.offer.sessions, best.offer.sessions));
         notes.push(`${other.label}: gleicher Schlüssel wie ${best.label} – Termine zusammengeführt`);

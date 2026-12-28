@@ -3,13 +3,15 @@
  * einzeln, was er deshalb nicht mehr findet, für begrenzte Zeit. Ob ein Angebot vermisst ist, entscheidet Code: Stehen
  * seine Zeilen noch da, hat das Modell entschieden, und ID-Gate und Einbruchschutz gelten wie immer.
  */
+import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
 import type { ListEnd } from "./fetch.ts";
-import type { Line } from "./passages.ts";
-import { passagesOf } from "./passages.ts";
+import { parseRanges, unpackKeys } from "./lines.ts";
+import { type Line, passagesOf } from "./passages.ts";
 import type { RawEvent, UnitState } from "./raw.ts";
 import { hasFuture } from "./reading.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
-import { sameCoreTitle } from "./similar.ts";
+import { coreWords, sameCoreTitle } from "./similar.ts";
+import { namesDate, statedDays } from "./text-dates.ts";
 
 /** So viele Nächte bleibt ein vermisstes Angebot, solange die Liste gestört ist */
 const KEPT_NIGHTS = 14;
@@ -40,9 +42,38 @@ function nightOf(ended: ListEnd | undefined, expected: number | undefined): Nigh
   return end === "unklar" ? { kind: "unklar", reason, isNews: false } : { kind: "ruhig" };
 }
 
-/** Steht die Hälfte der eigenen Zeilen noch da? Eine einzelne, etwa „10:00 Uhr“, steht zufällig auch bei einem anderen */
-function standsIn(own: ReadonlySet<string>, today: ReadonlySet<string>): boolean {
-  return own.size > 0 && [...own].filter((key) => today.has(key)).length >= own.size / 2;
+/** Hat der Lauf vielleicht nicht alles gesehen? */
+export const isIncomplete = (ended: ListEnd | undefined, prev: UnitState | undefined): boolean =>
+  nightOf(ended, prev?.list?.pages).kind !== "ruhig";
+
+/** Wie oft steht `run` in `keys`, Zeile für Zeile hintereinander? */
+const countRuns = (keys: readonly string[], run: readonly string[]): number =>
+  keys.filter((_, i) => run.every((key, j) => keys[i + j] === key)).length;
+
+/**
+ * Stehen die Zeilen eines Angebots noch da? Sie zählen nur, wenn sie heute so oft vorkommen wie damals: „Babyschwimmen“,
+ * „Freitag“ und „15:00“ stehen in einer Tabelle auf jeder Seite. Von den eigenen genügt die Hälfte, denn eine kann sich
+ * geändert haben; teilt es alle mit anderen, muss die ganze Stelle am Stück dastehen.
+ */
+function standsIn(own: ReadonlySet<string>, at: string, old: readonly string[], today: readonly string[]): boolean {
+  const stands = (run: readonly string[]) => countRuns(today, run) >= countRuns(old, run);
+  if (own.size > 0) return [...own].filter((key) => stands([key])).length >= own.size / 2;
+  return (parseRanges(at) ?? []).every(([from, to]) => stands(old.slice(from - 1, to)));
+}
+
+/** So weit steht die Absage höchstens vom Titel */
+const NOTICE = 2;
+/** Sagt die Seite dieses Angebot ab? Sie muss auch seinen Tag nennen, sonst ist vielleicht der Kurs einer anderen Seite gemeint */
+function isCancelled(e: RawEvent, lines: readonly Line[], cancelled: readonly number[], window: ExpandWindow): boolean {
+  const words = coreWords(e.title);
+  if (words.length === 0) return false;
+  const days = new Set([...startsOf(e, window)].map((s) => s.slice(0, 10)));
+  return cancelled.some((n) => {
+    const near = lines.slice(Math.max(0, n - 1 - NOTICE), n + NOTICE).map((l) => l.text);
+    const text = near.join("\n");
+    const stated = statedDays(text);
+    return words.every((w) => text.toLowerCase().includes(w)) && [...days].some((day) => namesDate(stated, day));
+  });
 }
 
 /** Alte Angebote ohne Gegenstück unter den neuen: derselbe Kerntitel am selben Ort mit einem gemeinsamen Termin, je einmal */
@@ -70,6 +101,10 @@ export function settleKept(o: {
   prev: UnitState | undefined;
   /** die neue Lesung */
   events: readonly RawEvent[];
+  /** Was das Modell über die alten sagte, Index in `shownEvents(prev)`: wiedergefunden, auch wenn sich alles änderte */
+  found?: readonly number[] | undefined;
+  /** Zeilen von heute, die etwas absagen */
+  cancelled?: readonly number[] | undefined;
   /** Seite von heute */
   lines: readonly Line[];
   ended: ListEnd | undefined;
@@ -87,25 +122,34 @@ export function settleKept(o: {
   const kept: Kept = [];
   const lost: string[] = [];
   if (prev && night.kind !== "ruhig") {
-    const keys = new Set(o.lines.map((l) => l.key));
+    const keys = o.lines.map((l) => l.key);
+    const oldKeys = unpackKeys(prev.read?.lines ?? "");
+    const old = shownEvents(prev);
+    const found = new Set((o.found ?? []).flatMap((i) => old[i] ?? []));
     const passages = passagesOf(prev);
     const isGone = (e: RawEvent) => {
       if (before.has(e)) return true;
-      const at = passages?.get(e);
-      return at !== undefined && !standsIn(at.own.size > 0 ? at.own : at.lines, keys);
+      const own = passages?.get(e)?.own;
+      const at = prev.read?.at[prev.events.indexOf(e)];
+      return own !== undefined && at !== undefined && !standsIn(own, at, oldKeys, keys);
     };
-    for (const event of unmatched(shownEvents(prev), o.events, o.window)) {
-      if (!isAhead(event) || !isGone(event)) continue;
-      const old = before.get(event);
-      const step = old?.last === today ? 0 : 1;
-      const nights = (old?.nights ?? 0) + step;
-      const unclear = night.kind === "unklar" ? (old?.unclear ?? 0) + step : 0;
+    for (const event of unmatched(old, o.events, o.window)) {
+      if (found.has(event) || !isAhead(event) || !isGone(event)) continue;
+      if (isCancelled(event, o.lines, o.cancelled ?? [], o.window)) continue;
+      const entry = before.get(event);
+      const step = entry?.last === today ? 0 : 1;
+      const nights = (entry?.nights ?? 0) + step;
+      const unclear = night.kind === "unklar" ? (entry?.unclear ?? 0) + step : 0;
       const isOver = nights > KEPT_NIGHTS || unclear >= UNCLEAR_NIGHTS;
       if (isOver && !o.isGated) lost.push(event.title);
-      else kept.push({ event, since: old?.since ?? now, last: today, nights, unclear });
+      else kept.push({ event, since: entry?.since ?? now, last: today, nights, unclear });
     }
   }
-  const settled = night.kind !== "gestoert" && kept.length === 0;
+  // Bleibt eine Leiste unverständlich oder eine Seite gesperrt, ist die Liste jetzt eben kürzer
+  const since = prev?.list?.failing?.since;
+  const isLasting = since !== undefined && berlinIsoDate(since) <= addDays(today, -KEPT_NIGHTS);
+  const isNewNormal = isLasting && (ended?.end === "ohne-weg" || ended?.end === "gesperrt");
+  const settled = kept.length === 0 && (night.kind !== "gestoert" || isNewNormal);
   const pages = settled ? ended?.pages : (expected ?? ended?.pages);
   const failing = night.kind !== "ruhig" && night.isNews ? night.reason : undefined;
   return {

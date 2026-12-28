@@ -26,6 +26,13 @@ describe("nextPage (Plan 0073, E1)", () => {
     expect(next(pager(link))).toBe(url);
   });
 
+  it("ist die Liste die Startseite, gehört nur `/page/2` dazu, nicht jede Seite darunter", () => {
+    const home = "https://verein.example.org/";
+    expect(next(pager(`<a href="/ueber-uns">2</a>`), { url: home })).toBeUndefined();
+    expect(next(pager(`<a href="/page/2/">2</a>`), { url: home })).toBe(`${home}page/2/`);
+    expect(next(pager(`<a href="/?page=2">2</a>`), { url: home })).toBe(`${home}?page=2`);
+  });
+
   it("ohne Leiste genügen `rel=next` und „nächste Seite“, nicht eine Zahl oder ein Pfeil", () => {
     expect(next(`<a rel="next" href="?page=2">mehr</a>`)).toBe(`${LIST}?page=2`);
     expect(next(`<a href="?page=2">Nächste Seite</a>`)).toBe(`${LIST}?page=2`);

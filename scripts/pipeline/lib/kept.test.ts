@@ -23,7 +23,7 @@ const course = (title: string, over: Partial<RawEvent> = {}): RawEvent => ({
   schedule: { kind: "dates", dates: [{ start: "2027-03-01T10:00" }, { start: "2027-03-08T10:00" }] },
   ...over,
 });
-const linesOf = (e: RawEvent) => [e.title, `Beginn von ${e.title}: 01.03.2027, 10:00 Uhr`];
+const twoLines = (e: RawEvent) => [e.title, `Beginn von ${e.title}: 01.03.2027, 10:00 Uhr`];
 
 const DOWN: ListEnd["end"] = "gestoert";
 /** Eine Nacht: die Seiten mit ihren Angeboten, wo die Liste endet, und was das Modell liest */
@@ -34,13 +34,17 @@ interface Night {
   extra?: string[];
   /** Antwort, wenn sie von dem abweicht, was auf den Seiten steht */
   read?: RawEvent[];
+  /** alte Angebote (Index), die das Modell wiederfindet */
+  found?: number[];
+  /** Zeile, die etwas absagt: ihr Text */
+  cancels?: string;
   reread?: boolean;
   /** Abruf der ersten Seite scheitert */
   failed?: boolean;
   sameDay?: boolean;
 }
 
-function list(first: RawEvent[][]) {
+function list(first: RawEvent[][], linesOf = twoLines) {
   let day = addDays(START, -1);
   let state: UnitState | undefined;
   const night = (n: Night) => {
@@ -89,11 +93,22 @@ function list(first: RawEvent[][]) {
     } else {
       isAsked = true;
       const events = n.read ?? n.pages.flat();
+      const taken = new Set<number>();
       const at = events.map((e) => {
-        const line = text.indexOf(e.title) + 1;
-        return line > 0 ? `${line}-${line + 1}` : "2";
+        const own = linesOf(e);
+        const line = text.findIndex((_, i) => !taken.has(i + 1) && own.every((l, j) => text[i + j] === l)) + 1;
+        taken.add(line);
+        return line > 0 ? `${line}-${line + own.length - 1}` : "2";
       });
-      const r = applyOutcome(ctx, plan, { kind: "ok", events, at, model: "haiku" });
+      const off = n.cancels === undefined ? 0 : text.indexOf(n.cancels) + 1;
+      const r = applyOutcome(ctx, plan, {
+        kind: "ok",
+        events,
+        at,
+        model: "haiku",
+        ...(n.found ? { found: n.found } : {}),
+        ...(off > 0 ? { other: { abgesagt: `${off}` } } : {}),
+      });
       if (r.kind === "abort") throw new Error("abort unerwartet");
       state = UnitState.parse(r.next);
       result = r.result;
@@ -228,6 +243,96 @@ describe("eine Folgeseite ist gestört", () => {
   });
 });
 
+/** Zeile einer Tabelle: Titel, Wochentag, Uhrzeit und Ort stehen bei vielen Kursen gleich da */
+const cells =
+  (day: string, clock = "15:00") =>
+  (e: RawEvent) => [e.title, day, `${clock} Uhr`, "Hallenbad"];
+const swim = (date: string, over: Partial<RawEvent> = {}) =>
+  course("Babyschwimmen", { schedule: { kind: "dates", dates: [{ start: `${date}T15:00` }] }, ...over });
+const start = (e: RawEvent) => (e.schedule.kind === "dates" ? (e.schedule.dates[0]?.start.slice(0, 10) ?? "") : "");
+const row = (e: RawEvent) => [...cells("Freitag")(e), `ab ${start(e).split("-").reverse().join(".")}`];
+
+describe("Tabellen, in denen Titel, Tag und Uhrzeit sich wiederholen", () => {
+  const [one, two, three] = [swim("2027-01-15"), swim("2027-02-12"), swim("2027-03-12")];
+  const other = course("Rückbildung", { schedule: { kind: "dates", dates: [{ start: "2027-01-15T15:00" }] } });
+
+  it("fehlt Seite 2, sind ihre Kurse vermisst, obwohl Titel, Tag, Uhrzeit und Ort auf Seite 1 stehen", () => {
+    const { night } = list(
+      [
+        [one, other],
+        [two, three],
+      ],
+      row,
+    );
+    const r = night({ pages: [[one, other]], end: DOWN });
+    expect(r.state.kept?.map((k) => start(k.event))).toEqual(["2027-02-12", "2027-03-12"]);
+  });
+
+  it("auch wenn keine Zeile dem Kurs allein gehört: Jede kommt heute seltener vor", () => {
+    const twin = { ...two, summary: "Zweite Gruppe im selben Kurs für Babys." };
+    const { night } = list([[one], [two, twin]], cells("Freitag"));
+    expect(night({ pages: [[one]], end: DOWN }).kept).toEqual(["Babyschwimmen", "Babyschwimmen"]);
+  });
+
+  it("steht der Kurs noch da und das Modell übergeht ihn, ist er nicht vermisst", () => {
+    const { night } = list([[one, other], [two]], row);
+    const r = night({ pages: [[one, other]], end: DOWN, reread: true, read: [other] });
+    expect([r.state.kept?.map((k) => start(k.event)), r.isGated]).toEqual([["2027-02-12"], true]);
+  });
+});
+
+describe("eine Zeile je Kurs", () => {
+  const line = (e: RawEvent) => [`${e.title}, freitags ab ${start(e).split("-").reverse().join(".")}, 15 Uhr`];
+  const [near, far] = [swim("2027-01-15"), course("Malen")];
+
+  it("verlegt auf Seite 1: Das Modell fand ihn wieder, er steht nicht doppelt da", () => {
+    const { night } = list([[near], [far]], line);
+    const moved = swim("2027-01-22");
+    const r = night({ pages: [[moved]], end: DOWN, found: [0] });
+    expect([r.shown, r.kept]).toEqual([["Babyschwimmen", "Malen"], ["Malen"]]);
+  });
+
+  it.each([
+    ["Babyschwimmen ab 15.01.2027 fällt aus", ["Malen"]],
+    // Der Hinweis meint einen anderen Tag oder einen anderen Kurs: Im Zweifel bleibt das Angebot
+    ["Babyschwimmen ab 22.01.2027 fällt aus", ["Babyschwimmen", "Malen"]],
+    ["Turnen ab 15.01.2027 fällt aus", ["Babyschwimmen", "Malen"]],
+  ])("Absage „%s“", (cancels, kept) => {
+    const { night } = list([[near], [far]], line);
+    expect(night({ pages: [[]], extra: [cancels], end: DOWN, cancels }).kept).toEqual(kept);
+  });
+});
+
+describe("die Liste bleibt kürzer", () => {
+  it("nach 14 Tagen ohne Weg gilt die neue Zahl der Seiten, der Wächter schweigt", () => {
+    const { night } = list([[a, b], [c]]);
+    const nights = times(17, () => night({ pages: [[a, b]], end: "ohne-weg" }));
+    expect(nights[14]?.state.list).toMatchObject({ pages: 1 });
+    expect(nights.at(-1)?.state.list?.failing).toBeUndefined();
+    expect(nights.at(-1)?.findings).toEqual([]);
+  });
+
+  it("eine ausgefallene Seite gilt nie als neue Zahl", () => {
+    const { night } = list([[a, b], [c]]);
+    const nights = times(17, () => night({ pages: [[a, b]], end: DOWN }));
+    expect(nights.at(-1)?.state.list).toMatchObject({ pages: 2, failing: { reason: "Seite 2 fehlt" } });
+  });
+});
+
+describe("die Seite ist zurück", () => {
+  it("fehlt darauf ein behaltenes Angebot, prüft das ID-Gate", () => {
+    const { night } = list([[a, b], [c]]);
+    night({ pages: [[a, b]], end: DOWN });
+    expect(night({ pages: [[a, b], [d]] }).isGated).toBe(true);
+  });
+
+  it("steht es da, prüft es nicht", () => {
+    const { night } = list([[a, b], [c]]);
+    night({ pages: [[a, b]], end: DOWN });
+    expect(night({ pages: [[a, b], [c]] }).isGated).toBe(false);
+  });
+});
+
 describe("Einbruchschutz", () => {
   const many = Array.from({ length: 5 }, (_, i) => course(`Kurs ${i + 1}`));
 
@@ -334,10 +439,43 @@ describe("Build", () => {
     expect(after.file?.offers.map((o) => o.id)).toEqual(before?.offers.map((o) => o.id));
     // der Batch gehört zur echten Einheit, sonst hielte das ID-Gate sie
     expect(new Set(Object.values(after.unitOf))).toEqual(new Set([UNIT]));
-    const cheaper = { ...c, title: "Malen", price: "5 €" };
-    const both = UnitState.parse({ ...down, events: [...down.events, cheaper], read: undefined });
-    const malen = build(both, before).file?.offers.filter((o) => o.title === "Malen");
-    expect(malen?.map((o) => [o.price, o.id])).toEqual([["5 €", before?.offers.find((o) => o.title === "Malen")?.id]]);
+    const idOf = (title: string) => before?.offers.find((o) => o.title === title)?.id;
+    const withRead = (...events: RawEvent[]) =>
+      build(UnitState.parse({ ...down, events: [...down.events, ...events], read: undefined }), before).file?.offers;
+    const cheaper = withRead({ ...c, price: "5 €" })?.filter((o) => o.title === "Malen");
+    expect(cheaper?.map((o) => [o.price, o.id])).toEqual([["5 €", idOf("Malen")]]);
+    // unter anderem Titel gelesen: ein Angebot mit der alten ID und dem alten Titel (Plan 0061)
+    const renamed = withRead({ ...c, title: "Malen Kurs" })?.filter((o) => o.title.startsWith("Malen"));
+    expect(renamed?.map((o) => [o.title, o.id])).toEqual([["Malen", idOf("Malen")]]);
+    // ein Parallelkurs mit gleichem Titel ist ein eigenes Angebot, und das vermisste behält seine ID
+    const dates = [{ start: "2027-03-02T14:00" }, { start: "2027-03-09T14:00" }];
+    const parallel = withRead({ ...c, schedule: { kind: "dates", dates } })?.filter((o) => o.title === "Malen");
+    expect(parallel?.map((o) => o.id)).toContain(idOf("Malen"));
+    expect(parallel?.flatMap((o) => o.sessions).length).toBe(4);
+  });
+
+  it("ein vermisster Treff und ein gelesener am anderen Wochentag sind ein Angebot mit beiden Tagen", () => {
+    const [mo, we] = [["MO"], ["WE"]].map((weekdays) => ({
+      ...rawEvent("Treff"),
+      schedule: { ...rawEvent("Treff").schedule, weekdays },
+    })) as [RawEvent, RawEvent];
+    const at = (e: RawEvent) => [e.title, `${e.schedule.kind === "weekly" ? e.schedule.weekdays[0] : ""} 10 Uhr`];
+    const { night } = list([[mo], [we]], at);
+    const { state } = night({ pages: [[mo]], end: DOWN });
+    expect(state.kept?.map((k) => k.event.schedule)).toEqual([we.schedule]);
+    const r = buildFromState({
+      raws: { [provider.id]: { version: 2, units: { [UNIT]: state } } },
+      catalog: [provider],
+      previous: undefined,
+      today: "2026-10-20",
+      freeDays: {},
+      generatedAt: "2026-10-20T06:00:00+02:00",
+      sources: {},
+    });
+    expect(r.report.errors).toEqual([]);
+    expect(r.file?.offers).toHaveLength(1);
+    const days = r.file?.offers[0]?.sessions.map((s) => new Date(s.start).getUTCDay());
+    expect([...new Set(days)].sort()).toEqual([1, 3]);
   });
 
   it("ohne `kept` entsteht kein zweiter Batch", () => {

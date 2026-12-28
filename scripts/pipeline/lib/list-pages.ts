@@ -20,10 +20,12 @@ interface List {
   more: FollowedPage[];
 }
 
-/** Dieselben Zeilen gleich oft? Nummern der Seite und der Leiste zählen nicht */
+/** Nummern der Leiste, Pfeile und „Seite 3“ sind auf jeder Seite anders; Tage, Uhrzeiten und Preise zählen */
+const PAGER_LINE = /^\s*(?:\d{1,3}|[‹›«»<>←→…|·.\s]+|(?:seite|page)\s+\d+.*|(?:\d{1,3}\s+)+\d{1,3})\s*$/i;
+/** Dieselben Zeilen gleich oft? */
 const contentOf = (text: string) =>
   packKeys(
-    lineKeys(text.split("\n").filter((l) => /\p{L}/u.test(l) && !/^\s*(?:seite|page)\s+\d+/i.test(l)))
+    lineKeys(text.split("\n").filter((l) => !PAGER_LINE.test(l)))
       .filter((k) => k !== NOTHING)
       .sort(),
   );

@@ -67,6 +67,8 @@ export type ExtractOutcome =
       at: Read["at"];
       other?: Read["other"];
       doubts?: number;
+      /** bekannte Angebote (Index in `known.events`), die das Modell wiederfand (Plan 0073, E4) */
+      found?: number[];
       model: string;
       warnings?: string[];
     }

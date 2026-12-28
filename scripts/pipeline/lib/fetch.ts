@@ -398,6 +398,13 @@ export function renderFetchMarkdown(input: {
         `| ${name} | ${a.status}${a.reason ? `: ${a.reason}` : ""} | ${a.candidates} | ${a.matched} | ${a.warnings.length} |`,
       );
   }
+  const broken = entries.flatMap(([id, e]) =>
+    e.pages.flatMap((p) => p.more ?? []).flatMap((p) => (p.ok ? [] : [{ id, p }])),
+  );
+  if (broken.length > 0) {
+    out.push("", "## Folgeseiten mit Fehler", "");
+    for (const { id, p } of broken) out.push(`- ${id}: ${p.url}: ${p.reason ?? ""}`);
+  }
   out.push("", "## Vergleich mit der Vornacht", "");
   const c = input.comparison;
   if (!c) out.push("kein Vorlauf (erste Nacht oder Cache leer)");

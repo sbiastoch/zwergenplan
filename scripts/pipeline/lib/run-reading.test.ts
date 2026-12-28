@@ -430,6 +430,21 @@ describe("runReading: Folgelesung", () => {
     expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP", schedule: { start: "09:00" } }] });
   });
 
+  it("zu einem, dessen Seite heute fehlt, muss keine kommen; findet das Modell es doch, sagt das Ergebnis es", async () => {
+    const [on, off] = [rawEvent("PEKiP"), rawEvent("Babymassage")];
+    const reading = { ...firstReading(PAGE), events: [on, off], asked: new Set([0, 1]), missed: new Set([1]) };
+    const same = (key: string) => ({ key, state: "gleich", lines: "3-4" });
+    const f = fake(says([], [same("K1")]));
+    const r = await read(f, { reading });
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [on], found: [0] });
+    expect(f.seen).toHaveLength(1);
+    // ohne Störung fragt der Lauf nach
+    const { missed: _m, ...whole } = reading;
+    const g = fake(says([], [same("K1")]), says([], [same("K1"), { key: "K2", state: "weg" }]));
+    expect((await read(g, { reading: whole })).outcome).toMatchObject({ events: [on], found: [0] });
+    expect(g.seen[1]?.user).toContain("- K2 („Babymassage“): Antwort unter known fehlt");
+  });
+
   it("weg heißt weg, und der Bericht nennt es", async () => {
     const now = [...HEAD, "Babymassage", "mittwochs 10 Uhr", "Bis bald!"];
     const gone = says([newOffer("Babymassage", "3-4")], [{ key: "K1", state: "weg" }]);
@@ -554,7 +569,8 @@ describe("runReading: große Seite in Teilen", () => {
       expect(user).toContain("Lesung: Nachfrage");
       expect(user).toMatch(/## Bekannte Angebote\nK2 \{[^\n]*"title":"Babymassage"/);
       expect(user).not.toMatch(/\nK1 \{/);
-      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-5", "7-8"] });
+      // `found` zählt wie vor der Nachfrage, die anders nummeriert
+      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-5", "7-8"], found: [0, 1] });
       expect(r.outcome).not.toHaveProperty("warnings");
     });
 

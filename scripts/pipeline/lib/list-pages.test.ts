@@ -101,6 +101,13 @@ describe("followList (Plan 0073, E2 und E3)", () => {
     ]);
     const again = { text: `Seite 3\n${A.text}\n1 2 3` };
     expect((await follow([A, B, again, C])).end).toEqual([2, "unklar", "Seite 3 der Liste: schon gelesen"]);
+    // Nur Tag oder Uhrzeit sind anders: eine neue Seite, auch wenn jede Zeile mit Buchstaben gleich ist
+    const table = (date: string) => ({ text: textOf("Babyschwimmen", "Freitag", date, "15:00") });
+    expect((await follow([table("15.01.2027"), table("12.02.2027"), table("12.03.2027")])).end).toEqual([
+      3,
+      "ende",
+      undefined,
+    ]);
   });
 
   it.each<[string, Page, string, string]>([

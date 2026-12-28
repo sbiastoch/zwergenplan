@@ -51,6 +51,8 @@ export interface Composed {
   offers: Placed[];
   /** Zeilen, die zu keinem Angebot gehören */
   reasons: ReadonlyMap<number, OtherReason>;
+  /** bekannte Angebote (Index), die im Stand sind, auch zusammengelegt */
+  found: number[];
   /** gefragte Angebote (Index), die keine Antwort wiederfindet */
   missing: number[];
   errors: string[];
@@ -282,7 +284,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     return [{ event, lines, label, answer, ...(isPlaced ? { isPlaced } : {}), ...pause }];
   };
 
-  const known = reading.events.flatMap((event, index): Placed[] => {
+  const placedAs = (event: RawEvent, index: number): Placed[] => {
     const label = knownLabel(index, titles);
     const state = since?.comparison.states[index];
     const replies = answers.flatMap((a) => a.known.get(index) ?? []);
@@ -327,7 +329,10 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     }
     if (reading.asked.has(index)) missing.push(index);
     return [];
-  });
+  };
+  const byIndex = reading.events.map(placedAs);
+  const known = byIndex.flat();
+  const found = byIndex.flatMap((placed, index) => (placed.length > 0 ? [index] : []));
 
   const fresh = answers.map((a) =>
     a.events.flatMap(({ fields, lines }, i): Placed[] => {
@@ -351,5 +356,5 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     if (survivor) offers[into] = { ...survivor, lines: union([survivor.lines, event.offer.lines]) };
   }
   for (const n of offers.flatMap((o) => o.lines)) reasons.delete(n);
-  return { offers, reasons, missing, errors, notes: [...notes, ...merged.notes] };
+  return { offers, reasons, missing, found, errors, notes: [...notes, ...merged.notes] };
 }
