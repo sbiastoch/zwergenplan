@@ -21,7 +21,7 @@ async function duesseldorf(page: Page): Promise<string[]> {
   await page.route("**/data/vrr/site.json", async (route) => {
     const response = await route.fetch({ url: route.request().url().replace("/vrr/", "/") });
     const site = (await response.json()) as { offers: Array<Record<string, unknown> & { venue: object }> };
-    const offers = site.offers.slice(0, 2).map((o, i) => ({
+    const offers = site.offers.slice(2, 4).map((o, i) => ({
       ...o,
       id: i === 0 ? RHEIN : "rheinbb3",
       title: i === 0 ? "Krabbeln am Rhein" : "Singen in Bilk",
@@ -35,7 +35,8 @@ async function duesseldorf(page: Page): Promise<string[]> {
 }
 
 const offers = (page: Page) => page.getByTestId("offer");
-const kid = (page: Page) => page.getByRole("dialog", { name: "Dein Zwerg" });
+const openKid = (page: Page) => page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
+const kid = (page: Page) => page.getByRole("dialog", { name: "Kind und Einstellungen" });
 
 test("heute ändert sich nichts: keine Auswahl, kein Hinweis, nur die Datei von Nürnberg und Fürth", async ({
   page,
@@ -44,10 +45,7 @@ test("heute ändert sich nichts: keine Auswahl, kein Hinweis, nur die Datei von 
   await page.goto("./");
   await expect(offers(page).first()).toBeVisible();
   await expect(page.locator(".network-row")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: /Zwerg|Alter|Kind/ })
-    .first()
-    .click();
+  await openKid(page);
   await expect(kid(page)).toBeVisible();
   await expect(kid(page).getByLabel("Eure Stadt")).toHaveCount(0);
   await expect(kid(page).getByLabel("Stadtteil")).not.toContainText("Bilk");
@@ -147,10 +145,7 @@ test("Startpunkt: Im Besuch gilt der Nürnberger nicht, und eine Wahl dort über
   // Düsseldorf hat im Test keine Wegzeit-Tabelle
   await page.route("**/data/vrr/wegzeit.json", (route) => route.fulfill({ status: 200, json: {} }));
   await page.goto("./?netz=vrr");
-  await page
-    .getByRole("button", { name: /Zwerg|Alter|Kind/ })
-    .first()
-    .click();
+  await openKid(page);
   await expect(kid(page)).toContainText("Noch kein Startpunkt");
   await kid(page).getByLabel("Stadtteil").selectOption({ label: "Bilk" });
   await expect(kid(page)).toContainText("Startpunkt: Bilk");
@@ -170,7 +165,7 @@ test.describe("Onboarding", () => {
     // vorgewählt ist die eigene Stadt, nicht die größte Kachel
     await expect(tile("Nürnberg")).toHaveAttribute("aria-pressed", "true");
     await expect(tile("Düsseldorf")).toBeVisible();
-    await intro.getByRole("button", { name: "Weiter" }).click();
+    await intro.getByRole("button", { name: "Los geht’s" }).click();
     await expect(intro.getByRole("heading", { name: /zu deinem Zwerg passt/ })).toBeVisible();
     expect(new URL(page.url()).search).toBe("");
     expect(await page.evaluate(() => localStorage.getItem("zwergenplan.netz"))).toBe("vgn");
