@@ -34,7 +34,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 
 - Ein `anbieter` ohne `coveredBy` braucht eine Seite mit `use: termine` ohne `blocked`. Veröffentlicht er keine Termine, bleibt er mit `skipCrawl: { reason, since }` im Katalog (in der Anbieterübersicht, ohne Abruf); `use` steht dann ehrlich auf `info`.
 - Abgerufen werden nur `anbieter` ohne `coveredBy`/`skipCrawl`. `programme` von Sammelkalendern und Verzeichnissen ist Doku für die Pflege. Bei `coveredBy` auf evangelische-termine bleibt die URL mit `vid=` Pflicht, sie ist der Zuordnungsschlüssel.
-- Folgeseiten mit stabilen URLs sind eigene Einträge. Wechseln die Adressen je Kurs, nennt `detail` ihren gemeinsamen Anfang; anderen Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht er nicht.
+- Folgeseiten einer Liste (Seite 2, 3, …) gehören **nicht** in den Katalog: Der Nachtlauf blättert sie selbst durch (ADR 0050), außer bei `render: browser`. Einen eigenen Eintrag braucht nur, was keine Fortsetzung derselben Liste ist. Kursseiten nennt `detail` mit dem gemeinsamen Anfang ihrer Adressen; anderen Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht er nicht.
 - `detail` so eng wie möglich wählen: `pnpm pipeline fetch-page <url> --links` zeigt, welche Links passen. Mehr als 20 liest der Lauf nicht und meldet es.
 
 ## Orte (`venues`)
