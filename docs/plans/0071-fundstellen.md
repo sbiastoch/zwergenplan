@@ -358,6 +358,7 @@ Plan 0070 holte die Kursseiten nur, wenn sich die Liste änderte. Mit Fundstelle
 | Es gibt sie nicht mehr (404) | Der Lauf fragt nach ihrem Angebot. Steht es weiter auf der Liste, verlinkt es danach die Liste. |
 
 - Kam eine Seite in der Lesung nicht vor, weil sie gestört war, fragt der Lauf nach ihrem Kurs, sobald sie wieder da ist.
+- **Nachtrag vom 28.12.: Verlinkt die Antwort die Liste, ordnet der Code die Detailseite zu** (`ownPage` in `compose.ts`). Es gilt die Seite, die als einzige den ersten Tag des Kurses nennt und in einer Zeile Wochentag, Beginn und Ende, und nur, wenn sie zu keinem anderen Kurs der Liste passt. Sonst bleibt der Link, wie er ist. War die Seite der letzten Lesung unbekannt, gelten deren Termine nicht als geprüft, auch wenn das Modell sie mit `gleich` bestätigt.
 - Was an den Detailseiten nicht stimmt (`detailsFailing`), berechnet der Lauf jede Nacht neu aus dem Abruf, statt es aus der letzten Lesung mitzuschleppen.
 - Damit entfallen zwei Sonderregeln aus Plan 0070: die eigene Fassung bei fehlenden Seiten und die neue Lesung nach `grenze` oder Einbruch.
 
@@ -490,6 +491,25 @@ Lauf `52101661457` vom 2026-12-27, Code `115a761f`, drei Stunden später und zum
 | Archiv der Rohseiten | lässt sich öffnen, 189 Seiten |
 
 **Eine Seite ohne Neues brauchte trotzdem das Modell** (drei Aufrufe, Ergebnis unverändert). Die FBS ordnet Kurse mit demselben ersten Tag bei jedem Abruf anders. Zur Fundstelle des Treffs „Krabbelkäfer“ gehört ein Satz aus dem Nachbarkurs, und der stand jetzt darunter statt darüber. Die Reihenfolge bleibt trotzdem Bedingung: Das obere Stück kann eine Überschrift sein, und dann wäre das Angebot jetzt ein anderes. Es ist selten: In den simulierten Nächten hatten 11 von 196 Lesungen keine neue Zeile.
+
+## Ergebnis der Umstellung
+
+Am 2026-12-28 ging der neue Ablauf auf `main` live, nach einer Generalprobe über zwei Trockenläufe vom selben Morgen (`52201703893` und, auf dessen Stand, `52208466004`).
+
+| | erste Nacht, Lauf `52252355959` | zweite Nacht, Lauf `52261618354` |
+|---|---|---|
+| Gelesen | 179 Seiten ganz | 3 Seiten ganz, alle nach einer Korrektur im Katalog |
+| Aufwand | 246 Aufrufe, 51 Minuten, 1,92 $ | 6 Aufrufe, 11 Minuten, 0,09 $ |
+| Angebote | 366 → 383. Vier fallen weg, 21 sind neu. | 383 → 378. Sieben fallen weg, zwei sind neu. |
+| Termine | 6.460 → 7.495 | 7.495 → 7.436 |
+| ID-Gate | hielt eine Seite, eine Dublette beim CVJM (seit der zweiten Nacht hingenommen, `data/id-hinnehmen.yaml`) | hielt nichts |
+
+- **Weg in der ersten Nacht:** drei Reihen von Eva Kauper und die `MilchZeit`-Seite der FBS (E1), beides wie im ersten Trockenlauf erklärt.
+- **Weg in der zweiten Nacht:** die fünf Vorstellungen von „Morgen bestimme ich!“ („Ab 3 Jahren“), die Dublette beim CVJM und eine Babymassage aus einem abgelaufenen Flyer.
+- **Was sich auf der Seite nicht geändert hat, blieb stehen.** Von 376 Angeboten, die beide Nächte haben, sind 365 in jeder Angabe gleich, samt den Hinweisen zu Ferien und Feiertagen (Abnahme von Plan 0072). Die übrigen elf gehören zu den Seiten, die der Einbruchschutz in der ersten Nacht zurückgehalten hatte. Drei Gruppen in Langwasser und St. Johannis und der Mini-Club des CVJM gleichen jetzt Tag für Tag ihrem Kalender. Sechs Kurse bei Studio Herzschlag enden jetzt am genannten letzten Tag; ihre genannten acht Einheiten gehen in keiner Lesart auf, deshalb stehen der 30.12. und der 6.1. mit dem Hinweis „nachfragen“ da.
+- **Drei Lesefehler der ersten Nacht,** im Vergleich mit dem Trockenlauf gefunden und über den Katalog behoben: zwei Kurse „Sinneszauber“ fehlten, die Babymassage kam aus einem Flyer von 2026, und beim Post SV zeigten vier Schwimmkurse 13 statt 10 Termine.
+
+**Der Fehler beim Post SV war grundsätzlicher Art.** Die Zahl der Termine steht nur auf der Detailseite. Welche das ist, erkannte der Code allein am `url` des Angebots, und das setzt das Modell. Nannte es die Liste, sah der Code die Detailseite nicht und konnte die fehlende Anzahl nicht nachtragen: In fünf ganzen Lesungen war das bei 12 von 20 Kursen so, und acht davon bekamen drei Termine zu viel. Ein Hinweis im Katalog half nicht verlässlich. Beim ersten Versuch bestätigte das Modell alle vier Kurse mit `gleich`, beim zweiten, der den Fehler beim Namen nannte, berichtigte es zwei. Jetzt ordnet der Code die Seite selbst zu (E14, Nachtrag). Auf den echten Seiten nachgespielt ergibt das bei allen vier Kursen genau 10 Termine, auch wenn das Modell nur `gleich` sagt; bei Evi Reich und der VHS Fürth bleibt jeder Termin gleich.
 
 ## Risiken
 

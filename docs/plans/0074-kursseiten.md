@@ -57,7 +57,7 @@ Versuch vom 27.12.2026: Von jedem Angebot wurde die eigene Seite gesucht und ge�
 
 - **Der Ort von der eigenen Seite.** Eigener Plan danach. Bis dahin gilt der Ort der Liste.
 - **Absagen am selben Tag,** die nur auf der eigenen Seite stehen. Der Lauf öffnet sie einmal in der Woche.
-- **Anbieter mit dem Katalogfeld `detail`** (Post SV, Evi Reich, VHS Fürth). Dort liest das Modell die Seiten schon jede Nacht mit der Liste.
+- **Anbieter mit dem Katalogfeld `detail`** (Post SV, Evi Reich, VHS Fürth). Dort liest das Modell die Seiten schon jede Nacht mit der Liste. Nennt es als Link die Liste statt der Kursseite, ordnet der Code sie seit dem 28.12. nach erstem Tag, Wochentag und Uhrzeit zu (Plan 0071, E14, Nachtrag). Nennt die Seite davon etwas nicht, bleibt es bei der Liste. Vor der Umsetzung klären, ob E1 auch hier die Seite bestimmt und diese Zuordnung ablöst.
 - **Zwei Angebote nie vereinen, wenn sie verschiedene eigene Seiten haben.** Betrifft 2 von 674 (`docs/ideas.md`).
 - **Einträge mit Tag, aber ohne Uhrzeit.** Die Liste der Tonhalle nennt für „Himmelblau“ (0 bis 2 Jahre) nur den Tag, also wird daraus kein Angebot, und ohne Angebot öffnet niemand die Seite, auf der die Uhrzeit steht (`docs/ideas.md`).
 

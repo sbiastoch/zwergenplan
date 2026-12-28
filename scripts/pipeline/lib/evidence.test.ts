@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namesSlot, unstated, unstatedInTitle } from "./evidence.ts";
+import { describesCourse, namesSlot, unstated, unstatedInTitle } from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 
 const TODAY = "2026-12-26";
@@ -165,5 +165,32 @@ describe("unstatedInTitle: Tage und Uhrzeiten im Titel stehen auch in den Zeilen
   it("Alter und Anzahl sind keine Uhrzeiten, und ohne Angabe gibt es nichts zu prüfen", () => {
     for (const title of ["Turnen (2–3 Jahre)", "Babys ca. 6–12 Monate, 10 Termine", "Offener Treff"])
       expect(check(title, "mittwochs"), title).toEqual([]);
+  });
+});
+
+describe("describesCourse", () => {
+  const PAGE = "Babyschwimmen\n15.01.2027\n09.04.2027\nFreitag ( 11:15 – 11:45 )\n10 Einheiten";
+  const course = (over: object = {}) =>
+    weekly({ weekdays: ["FR"], start: "11:15", end: "11:45", from: "2027-01-15", ...over });
+  const fits = (text: string, schedule = course()) => describesCourse({ schedule }, text, TODAY);
+
+  it("nennt den ersten Tag und in einer Zeile Wochentag, Beginn und Ende", () => {
+    expect(fits(PAGE)).toBe(true);
+    expect(fits("ab 15.1. freitags von 11.15 bis 11.45 Uhr")).toBe(true);
+    const listed = [
+      { start: "2027-01-15T11:15", end: "2027-01-15T11:45" },
+      { start: "2027-01-22T11:15", end: "2027-01-22T11:45" },
+    ];
+    expect(fits(PAGE, { kind: "dates", dates: listed })).toBe(true);
+  });
+
+  it("fehlt eines davon, ist es vielleicht ein anderer Kurs", () => {
+    expect(fits(PAGE.replace("15.01.", "22.01."))).toBe(false);
+    expect(fits(PAGE.replace("Freitag", "Donnerstag"))).toBe(false);
+    // Der Kurs davor endet, wenn dieser beginnt
+    expect(fits(PAGE.replace("11:15 – 11:45", "10:45 – 11:15"))).toBe(false);
+    expect(fits(PAGE.replace("Freitag (", "Freitag\n("))).toBe(false);
+    expect(fits(PAGE, course({ end: undefined }))).toBe(false);
+    expect(fits(PAGE, { kind: "dates", dates: [] })).toBe(false);
   });
 });

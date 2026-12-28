@@ -6,6 +6,7 @@
  * Liste und das Ende nur auf der Detailseite. Fundstellen nennt es nur auf der Terminseite.
  */
 import { createHash } from "node:crypto";
+import { describesCourse } from "./evidence.ts";
 import { type FetchedProvider, type FetchedUnit, type PageOutcome, pageSection } from "./fetch.ts";
 import { extractPage } from "./html-extract.ts";
 import { linesOf } from "./passages.ts";
@@ -48,9 +49,16 @@ export interface DetailPages {
   problems: readonly string[];
 }
 
+const sectionsOf = (text: string) => text.split(/^(?=## Seite \d+: )/m);
+const addressOf = (section: string) => section.split(" ", 4)[3];
+
 /** Die Detailseite, die ein Angebot verlinkt, aus dem gemeinsamen Text; `undefined`, wenn sie heute fehlt */
 export const detailOf = (text: string, url: string): string | undefined =>
-  text.split(/^(?=## Seite \d+: )/m).find((section) => section.split(" ", 4)[3] === url);
+  sectionsOf(text).find((section) => addressOf(section) === url);
+
+/** Adressen der Detailseiten, die nach Tag und Uhrzeit genau diesen Kurs beschreiben */
+export const detailsAbout = (text: string, event: Pick<RawEvent, "schedule">, today: string): string[] =>
+  sectionsOf(text).flatMap((section) => (describesCourse(event, section, today) ? (addressOf(section) ?? []) : []));
 
 const tooLate = (url: string): PageOutcome => ({
   url,
