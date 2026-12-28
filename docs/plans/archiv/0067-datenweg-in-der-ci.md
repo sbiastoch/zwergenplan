@@ -1,6 +1,6 @@
 # Plan 0067 – Eigener Weg für Daten in der CI
 
-Status: in Umsetzung (seit 2026-12-26 auf `main`, Commit `211ccf62`; offen ist nur, was der Nachtlauf vom 28.12. über die Messung meldet)
+Status: abgeschlossen, live seit 211ccf62 (2026-12-26); Nachtrag E7 live seit 9bf7916e (2026-12-28)
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 1, Punkt 1. Der Nutzer hat die Entscheidungen 2 und 3 dort am 2026-12-26 angenommen: Reine Datenstände gehen ohne die Fixture-Suite live, und Layoutsprünge, Ladezeit und Dateigröße halten sie nicht auf.
@@ -192,6 +192,8 @@ Jeder Schritt endet mit `pnpm verify`.
 - Auf `main`: Der Push dieses Plans fährt die volle Suite. Der erste Datenstand danach geht ohne Fixture-Suite live, `commit` in `data/meta.json` ist der Datencommit. Der Nachtlauf danach meldet das echte Ergebnis der Messung.
 
   **Erster Datenstand, erfüllt am 2026-12-27.** `4709538c` ging in Lauf 52078020271 ohne Fixture-Suite live, dreieinhalb Minuten nach dem Start. „Messungen“ war grün, und `commit` in `data/meta.json` ist der Datencommit.
+
+  **Nachtlauf, erfüllt am 2026-12-28.** Die Live-Läufe `52252355959`, `52261618354` und `52268337619` bekamen von der CI `gruen`. Im Bericht des Wächters steht weder `messung` noch `ungemessen`.
 
 ## Risiken
 

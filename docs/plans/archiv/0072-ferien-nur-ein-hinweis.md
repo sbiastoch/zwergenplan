@@ -1,6 +1,6 @@
 # Plan 0072 – Ferien: nichts annehmen, nur ein Hinweis
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 046d36c4 (2026-12-28)
 Datum: 2026-12-27
 Bezug:
 - Plan 0071, E8 („Ferien, wenn die Seite dazu schweigt“) und ADR 0049, Punkt 5. Beide sind noch nicht live. Dieser Plan ersetzt die Ferienregel dort.
@@ -262,6 +262,8 @@ Die vorhandenen Tests mit `skipHolidays: true` oder `false` bleiben gültig. Umg
 - Keine ID geht verloren, die nicht auch der erste Trockenlauf von Plan 0071 verlor (dort einzeln erklärt).
 - **Zweiter Lauf auf diesem Stand:** Keine Ferienangabe ändert sich ohne eine geänderte Zeile.
 - **Live:** Die Liste vom 28.12. bis 8.1. (oder der nächsten Ferienwoche) zeigt den Hinweis; `/browser-review live`.
+
+**Erfüllt am 2026-12-28.** Die Eval-Läufe stehen in `evals/results.md` (Hash `539751ae6f15`), die übrigen Ergebnisse in Plan 0071. Auf der Live-Seite tragen 39 der ersten 40 Karten „Weihnachtsferien: nachfragen“. Von 376 Angeboten, die beide Nächte haben, sind in der zweiten 365 in jeder Angabe gleich, auch bei den Ferien. Die übrigen elf gehören zu Seiten, die der Einbruchschutz in der ersten Nacht zurückgehalten hatte.
 
 ## Rücknahme
 

@@ -1,11 +1,11 @@
 # Plan 0071 – Fundstellen: Was auf der Seite gleich bleibt, bleibt auch im Bestand gleich
 
-Status: in Umsetzung
+Status: in Umsetzung (seit 2026-12-28 live, Commit `046d36c4`; offen sind nur die drei Nächte vom 29. bis 31.12., Abnahme 7 und 8)
 Datum: 2026-12-27
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`). Ersetzt dort Stufe 2, Punkt 1 (fester Leser), aus Stufe 3 die Zitate als Beleg, Stufe 4 (Abgleich mit dem Bestand) und aus Stufe 5 das monatliche Nachlesen leerer Seiten.
 - Plan 0069 (`docs/plans/archiv/0069-fester-leser-und-schluessel.md`): Der Leser wird zurückgebaut (E1).
-- Plan 0070 (`docs/plans/0070-kurse-ohne-ende.md`): Teil B geht zusammen mit der Umstellung live (Abschnitt „Umstellung“).
+- Plan 0070 (`docs/plans/archiv/0070-kurse-ohne-ende.md`): Teil B geht zusammen mit der Umstellung live (Abschnitt „Umstellung“).
 - ADR 0022 (stabile IDs), 0026 (Daten entstehen automatisch), 0033 (Crawling), 0041 (ID-Gate), 0043 (sieben Kategorien), 0044 (Ruhe), 0046 (Bestand erinnert sich), 0047 (fester Leser), 0048 (nur belegte Termine). Neu: ADR 0049.
 
 „FBS“ steht für die Evangelische Familien-Bildungsstätte Nürnberg, Katalog-ID `fbs-nuernberg`.
@@ -507,9 +507,9 @@ Am 2026-12-28 ging der neue Ablauf auf `main` live, nach einer Generalprobe übe
 - **Weg in der ersten Nacht:** drei Reihen von Eva Kauper und die `MilchZeit`-Seite der FBS (E1), beides wie im ersten Trockenlauf erklärt.
 - **Weg in der zweiten Nacht:** die fünf Vorstellungen von „Morgen bestimme ich!“ („Ab 3 Jahren“), die Dublette beim CVJM und eine Babymassage aus einem abgelaufenen Flyer.
 - **Was sich auf der Seite nicht geändert hat, blieb stehen.** Von 376 Angeboten, die beide Nächte haben, sind 365 in jeder Angabe gleich, samt den Hinweisen zu Ferien und Feiertagen (Abnahme von Plan 0072). Die übrigen elf gehören zu den Seiten, die der Einbruchschutz in der ersten Nacht zurückgehalten hatte. Drei Gruppen in Langwasser und St. Johannis und der Mini-Club des CVJM gleichen jetzt Tag für Tag ihrem Kalender. Sechs Kurse bei Studio Herzschlag enden jetzt am genannten letzten Tag; ihre genannten acht Einheiten gehen in keiner Lesart auf, deshalb stehen der 30.12. und der 6.1. mit dem Hinweis „nachfragen“ da.
-- **Drei Lesefehler der ersten Nacht,** im Vergleich mit dem Trockenlauf gefunden und über den Katalog behoben: zwei Kurse „Sinneszauber“ fehlten, die Babymassage kam aus einem Flyer von 2026, und beim Post SV zeigten vier Schwimmkurse 13 statt 10 Termine.
+- **Drei Lesefehler der ersten Nacht,** im Vergleich mit dem Trockenlauf gefunden: Zwei Kurse „Sinneszauber“ fehlten, und eine Babymassage kam aus einem Flyer von 2026. Beides ist über den Katalog behoben. Beim Post SV zeigten vier Schwimmkurse 13 statt 10 Termine; das behebt der Code (nächster Absatz).
 
-**Der Fehler beim Post SV war grundsätzlicher Art.** Die Zahl der Termine steht nur auf der Detailseite. Welche das ist, erkannte der Code allein am `url` des Angebots, und das setzt das Modell. Nannte es die Liste, sah der Code die Detailseite nicht und konnte die fehlende Anzahl nicht nachtragen: In fünf ganzen Lesungen war das bei 12 von 20 Kursen so, und acht davon bekamen drei Termine zu viel. Ein Hinweis im Katalog half nicht verlässlich. Beim ersten Versuch bestätigte das Modell alle vier Kurse mit `gleich`, beim zweiten, der den Fehler beim Namen nannte, berichtigte es zwei. Jetzt ordnet der Code die Seite selbst zu (E14, Nachtrag). Auf den echten Seiten nachgespielt ergibt das bei allen vier Kursen genau 10 Termine, auch wenn das Modell nur `gleich` sagt; bei Evi Reich und der VHS Fürth bleibt jeder Termin gleich.
+**Der Fehler beim Post SV war grundsätzlicher Art.** Die Zahl der Termine steht nur auf der Detailseite. Welche das ist, erkannte der Code allein am `url` des Angebots, und das setzt das Modell. Nannte es die Liste, sah der Code die Detailseite nicht und konnte die fehlende Anzahl nicht nachtragen: In fünf ganzen Lesungen war das bei 12 von 20 Kursen so, und acht davon bekamen drei Termine zu viel. Ein Hinweis im Katalog half nicht verlässlich. Beim ersten Versuch bestätigte das Modell alle vier Kurse mit `gleich`, beim zweiten, der den Fehler beim Namen nannte, berichtigte es zwei. Jetzt ordnet der Code die Seite selbst zu (E14, Nachtrag). Auf den echten Seiten nachgespielt ergibt das bei allen vier Kursen genau 10 Termine, auch wenn das Modell nur `gleich` sagt; bei Evi Reich und der VHS Fürth bleibt jeder Termin gleich. Im Live-Lauf ohne den Hinweis (`52270520624`, Stand `c36933ee`) zeigen alle vier Kurse 10 Termine und ihre eigene Seite, mit denselben IDs, und bei allen anderen Angeboten blieb jeder Termin gleich.
 
 ## Risiken
 

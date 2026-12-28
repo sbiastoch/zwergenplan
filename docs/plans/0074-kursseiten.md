@@ -6,7 +6,7 @@ Bezug:
 - Plan 0075 (`docs/plans/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
 - Plan 0073 (`docs/plans/0073-listen-ganz-lesen.md`): Folgeseiten einer Liste. **Kommt vorher.**
 - Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot.
-- Plan 0070 (`docs/plans/0070-kurse-ohne-ende.md`) und ADR 0048: Kurse zeigen nur belegte Termine. Plan 0072 (`docs/plans/0072-ferien-nur-ein-hinweis.md`): Schweigt die Website zu den Ferien, trägt der Termin einen Hinweis.
+- Plan 0070 (`docs/plans/archiv/0070-kurse-ohne-ende.md`) und ADR 0048: Kurse zeigen nur belegte Termine. Plan 0072 (`docs/plans/archiv/0072-ferien-nur-ein-hinweis.md`): Schweigt die Website zu den Ferien, trägt der Termin einen Hinweis.
 - Prototyp und Messskripte: Ordner „anlagen“ bei den Plänen auf dem Branch `claude/dazzling-bell-3clsu6`. Material zum Nachsehen, kein geprüfter Code.
 
 ## Anlass
