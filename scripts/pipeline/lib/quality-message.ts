@@ -37,15 +37,20 @@ const PLACES: Record<Offer["availability"]["status"], string> = {
 const MAX_DAYS = 45;
 
 /** Das Angebot, wie die App es zeigt; `sessions` für den Vergleich zweier Läufe über gemeinsame Tage */
-export function shownOffer({ catalog }: Pick<QualityRun, "catalog">, o: Offer, sessions = o.sessions): string {
+export function shownOffer(
+  { catalog }: Pick<QualityRun, "catalog">,
+  o: Offer,
+  sessions = o.sessions,
+  maxDays = MAX_DAYS,
+): string {
   const provider = catalog.get(o.providerId);
   const venue = provider?.venues.find((v) => v.id === o.venueId);
   const hours = [...new Set(sessions.map(hoursOf))];
   const day = (s: Session) => `${dayOf(s)}${s.maybeOff ? "?" : ""}${hours.length > 1 ? ` ${hoursOf(s)}` : ""}`;
   const last = sessions.at(-1);
   const days =
-    sessions.length > MAX_DAYS && last
-      ? [...sessions.slice(0, MAX_DAYS - 5).map(day), "…", day(last)]
+    sessions.length > maxDays && last
+      ? [...sessions.slice(0, maxDays - 5).map(day), `… (${sessions.length - maxDays + 4} weitere) …`, day(last)]
       : sessions.map(day);
   const end = o.endKnown === false ? "nicht bekannt" : o.endMayShift && last ? `frühestens ${dayOf(last)}` : undefined;
   return [
@@ -177,7 +182,7 @@ export function offerMessage(
     `${todayText(run)} Ferien und Feiertage: ${free}`,
     `# Was die App zeigt\n\n${shownOffer(run, offer)}`,
     ...(similar ? [`# Ähnliche Angebote in der App\n\n${similar}`] : []),
-    ...(o.own ? [`# Website: eigene Seite des Angebots (${o.own.url})\n\n${o.own.text.slice(0, MAX_OWN)}`] : []),
+    ...(o.own ? [`# Website: eigene Seite des Angebots (${o.own.url})\n\n${shorten(o.own.text, MAX_OWN)}`] : []),
     ...(addresses ? [`# Website: Zeilen mit einer Anschrift, von allen Seiten des Anbieters\n\n${addresses}`] : []),
     `# Website: Liste des Anbieters (${o.place ? pageOf(o.place.view) : offer.sourceUrl})\n\n${list || "(liegt nicht vor)"}`,
   ].join("\n\n");
@@ -243,6 +248,8 @@ export function diffRuns(now: QualityRun, before: QualityRun): RunDiff {
       run,
       o,
       o.sessions.filter((s) => berlinIsoDate(s.start) >= from && berlinIsoDate(s.start) <= to),
+      // Ungekürzt: Auch in der Mitte einer langen Reihe kann sich ein Tag ändern
+      Number.POSITIVE_INFINITY,
     );
   const old = new Map(before.offers.map((o) => [o.id, o] as const));
   const ids = new Set(now.offers.map((o) => o.id));

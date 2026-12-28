@@ -260,6 +260,7 @@ Ein Werkzeug ohne Wirkung auf die Daten. Es genügt, den Befehl nicht mehr aufzu
 - **Eichung und Abnahme:** bestanden, beide mit derselben Anleitung, Zahlen in `evals/guete.md`.
 - **Prüfsumme strenger als in E2:** Sie umfasst auch die Nachrichten aller Eichfälle. Wer ändert, was der Prüfer zu sehen bekommt, muss neu eichen.
 - **Architektur-Review:** 1 Blocker, 4 Major, 8 Minor, alle behoben bis auf die Doku (Schritt 5). Der Blocker: Fehlte nur der Text der Seite, auf der ein Angebot steht, zählte es als Fehler statt als „nicht prüfbar“.
+- **Zweiter Architektur-Review:** kein Blocker, 4 Major, 6 Minor. Behoben bis auf zwei. Dass `einheiten.json` die Texte der Kursseiten unverschlüsselt ins Artefakt des Laufs legt (die Listen liegen dort schon so), entscheidet Schritt 5 im ADR. **Abgelehnt:** die Eichung an die genaue Modellversion statt an den Namen zu binden, denn Versionskennungen kommen nicht ins Repo. Wer die Version hinter dem Namen wechseln sieht, eicht neu; auch das steht dann im ADR.
 - **Offen:** Schritt 4 (Nürnberg und Fürth) braucht einen Lauf mit diesem Code, denn erst der legt den Text jeder Einheit ab. Im Lauf vom 28.12. fehlt er bei 18 von 186 Einheiten, erlaubt sind 5 %. Danach folgt Schritt 5.
 
 ## Review 1 (2026-12-27) – Verdict: Überarbeiten

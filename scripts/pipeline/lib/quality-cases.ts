@@ -56,6 +56,8 @@ export const QualityCase = z.discriminatedUnion("art", [
     ...common,
     /** Fehlt dort ein Angebot? */
     fehlt: z.boolean(),
+    /** wie viele, wenn es fehlt */
+    anzahl: z.int().min(1).default(1),
     grund: OtherReason.optional(),
     angebote: z.array(CaseOffer).default([]),
     /** Seite; die Stelle steht zwischen den Zeilen `>>>` und `<<<` */

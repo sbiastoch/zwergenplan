@@ -5,6 +5,7 @@ anbieter: Kursnetz Eltern & Baby
 orte:
   mitte: Kursraum Mitte | Ringstraße 3, 90402 Nürnberg
 fehlt: true
+anzahl: 2
 grund: fremd
 text: |
   ## TEXT

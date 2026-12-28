@@ -157,6 +157,11 @@ describe("Weggelassene Stellen (Plan 0075, E1)", () => {
     const never = { inputHash: undefined, read: undefined, model: undefined, changedAt: undefined };
     const failed = { ...never, status: "fehler", reason: "HTTP 503", failingSince: CHECKED };
     expect(stand({ events: [], at: [], text: undefined, state: failed })).toEqual([0, []]);
+    const { units, unchecked } = standOf({
+      ...run({ events: [], at: [], offers: [offer("a", "Turnen", ["2027-01-11"])] }),
+      raws: {},
+    });
+    expect([units, unchecked.map((u) => u.reason)]).toEqual([1, ["kein Stand in raw/"]]);
   });
 
   it("der Schlüssel hängt an den Zeilen, nicht an ihrer Nummer; zwei gleiche Stellen sind zwei", () => {
@@ -178,7 +183,8 @@ describe("Fundstelle eines Angebots", () => {
   const days = Array.from({ length: 10 }, (_, i) => `2027-02-${String(i + 1).padStart(2, "0")}`);
   const find = (events: RawEvent[], o: Offer) => {
     const r = run({ events, at: events.map((_, i) => String(i + 3)) });
-    return placeFinder(r, standOf(r))(o)?.lines;
+    const found = placeFinder(r, standOf(r))(o);
+    return found === "ohne-text" ? found : found?.lines;
   };
 
   it("ein Kurs mit vergangenen Terminen zählt mit denen ab heute", () => {
@@ -256,7 +262,7 @@ describe("Nachricht an den Prüfer", () => {
     );
     const text = shownOffer(run({ events: [], at: [] }), offer("a", "Turnen", year, { format: "regelmaessig" }));
     expect(text).toContain("Termine (50): Mo 11.01.2027,");
-    expect(text).toMatch(/, …, Mo 20\.12\.2027$/m);
+    expect(text).toMatch(/, … \(9 weitere\) …, Mo 20\.12\.2027$/m);
     const free = {
       "2027-02-08": "Ferien",
       "2027-02-09": "Ferien",
@@ -279,7 +285,8 @@ describe("Nachricht an den Prüfer", () => {
     const twin = offer("b", "Turnzwerge am Freitag", ["2027-01-15"]);
     const r = run({ events: [turnen], at: ["902"], read: long, text: long, offers: [o, twin] });
     const { views } = standOf(r);
-    const place = placeFinder(r, { views, unchecked: [], units: 1 })(o);
+    const found = placeFinder(r, { views, unchecked: [], units: 1 })(o);
+    const place = found === "ohne-text" ? undefined : found;
     const text = offerMessage(r, o, {
       views,
       place,
@@ -300,7 +307,7 @@ describe("Nachricht an den Prüfer", () => {
     expect(list).not.toContain("Nebenweg");
     expect(text).toContain("Nebenweg 7, 90429 Nürnberg");
     expect(text).toContain("- Turnzwerge am Freitag: Fr 15.01.2027, 10:00");
-    expect(text.match(/x{100,}/)?.[0]).toHaveLength(16_000);
+    expect(text).toMatch(/[^x]x{16000}\[…\]/);
     // ohne Fundstelle von oben
     const top = offerMessage(r, o, { views, place: undefined, own: undefined });
     expect(top).toContain("Kurs Nummer 30 mit");
@@ -406,6 +413,15 @@ describe("Vergleich zweier Läufe (`--gegen`)", () => {
     const venues = provider().venues.map((v) => ({ ...v, address: "Hauptstraße 2, 90402 Nürnberg" }));
     const moved = new Map([[ID, provider({ venues })]]);
     expect(changed([offer("b", "Singen", ["2027-01-12"])], { catalog: moved })).toEqual(["b"]);
+  });
+
+  it("ein anderer Tag mitten in einer langen Reihe", () => {
+    const days = Array.from({ length: 50 }, (_, i) =>
+      new Date(Date.UTC(2027, 0, 11 + 7 * i)).toISOString().slice(0, 10),
+    );
+    const old = stand([offer("a", "Turnen", days)]);
+    const now = (d: string[]) => diffRuns(stand([offer("a", "Turnen", d)]), old).changed.length;
+    expect([now(days), now(days.with(42, "2027-11-02"))]).toEqual([0, 1]);
   });
 
   it("verschwunden ist, was noch Termine hätte", () => {

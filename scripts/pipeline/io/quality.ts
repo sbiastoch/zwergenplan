@@ -226,7 +226,7 @@ async function readRun(
     horizonTo: file.horizon.to,
     offers: file.offers.filter((o) => catalog.has(o.providerId)),
     catalog,
-    raws: readRawDir(join(dir, "raw")),
+    raws: readRawDir(need("raw")),
     texts: UnitTexts.parse(readJson(need("fetch/einheiten.json"))),
     freeDays: await freeDaysOf(span.from, span.to),
   };
@@ -242,8 +242,12 @@ function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, f
   /** Hatte der Leser die Seite? Dann ist ohne sie nichts zu entscheiden */
   const wasRead = (offer: Offer) => {
     const raw = run.raws[offer.providerId];
-    const keys = raw && isV2(raw) ? Object.values(raw.units).flatMap((u) => Object.entries(u.read?.details ?? {})) : [];
-    return keys.some(([url, key]) => key !== "fehlt" && samePage(url, offer.url));
+    if (!raw || !isV2(raw)) return false;
+    return Object.entries(raw.units).some(
+      ([unit, { read }]) =>
+        (read && samePage(unit.slice("seite:".length), offer.url)) ||
+        Object.entries(read?.details ?? {}).some(([url, key]) => key !== "fehlt" && samePage(url, offer.url)),
+    );
   };
   const pageFor = async (offer: Offer): Promise<{ page?: OwnPage; missing?: string }> => {
     const { url, providerId } = offer;
@@ -362,9 +366,10 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
   const judgeOffers = async (offers: readonly Offer[]) => {
     const prepared: Array<{ offer: Offer; place: Place | undefined; missing?: string | undefined; q?: Question }> = [];
     for (const offer of offers) {
-      const place = placeOf(offer);
+      const found = placeOf(offer);
+      const place = found === "ohne-text" ? undefined : found;
       const { page, missing: missingPage } = await own.pageFor(offer);
-      const views = isListMissing(stand, offer, place) ? [] : stand.views;
+      const views = found === "ohne-text" || isListMissing(stand, offer, place) ? [] : stand.views;
       const missing = missingPage ?? (views.length > 0 ? undefined : "Text der Liste fehlt");
       // Andere Seiten des Anbieters sagen über dieses Angebot nichts
       const message = offerMessage(run, offer, { views, place, own: page });
@@ -540,6 +545,8 @@ export async function calibrate(
       count(result.offers, data.fehler !== undefined, isReported, name, causes.join(", ") || "alles stimmt");
     } else {
       const verdict = GapVerdict.parse(answer);
+      if (data.fehlt && verdict.fehlt === "ja" && missingAt(verdict) !== data.anzahl)
+        misses.push(`${name}: ${missingAt(verdict)} statt ${data.anzahl} fehlende gezählt`);
       count(result.gaps, data.fehlt, verdict.fehlt === "ja", name, `${verdict.fehlt}: ${verdict.was ?? ""}`);
     }
   }

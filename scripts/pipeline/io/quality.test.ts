@@ -9,9 +9,9 @@ import type { Offer } from "../../../src/domain/schema.ts";
 import { QUALITY_BRAKES } from "../lib/cost.ts";
 import { packKeys } from "../lib/lines.ts";
 import { linesOf } from "../lib/passages.ts";
-import { FIELDS } from "../lib/quality.ts";
+import { drawOrder, FIELDS } from "../lib/quality.ts";
 import { caseMessage } from "../lib/quality-cases.ts";
-import { isCalibrated, passesCalibration } from "../lib/quality-report.ts";
+import { calibrationRow, isCalibrated, passesCalibration } from "../lib/quality-report.ts";
 import type { fetchDetail } from "./fetch-inputs.ts";
 import { addQualityRow, calibrate, loadQualityCases, type QualityOptions, qualityHash, runQuality } from "./quality.ts";
 
@@ -209,6 +209,31 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
     expect([report.calls, report.open, report.decisions, stopped]).toEqual([3, 1, undefined, undefined]);
   });
 
+  it("zwischen 10 und 21 Fehlern zählen von selbst die nächsten 100, und geeicht fällt eine Entscheidung", async () => {
+    const names = Array.from({ length: 210 }, (_, i) => `verein-${i}`);
+    const order = drawOrder(names, idOf, 7);
+    const passed = { found: 16, wrong: 16, falseAlarms: 0, right: 8 };
+    const row = calibrationRow(
+      { offers: passed, gaps: { found: 6, wrong: 6, falseAlarms: 0, right: 4 } },
+      { date: "2027-01-05", hash: qualityHash(), model: "opus (medium)", costUsd: 1 },
+    );
+    /** `errors`: Plätze der Ziehung mit einem Fehler */
+    const measure = async (errors: (place: number) => boolean) => {
+      const root = temp();
+      addQualityRow(row, join(root, "guete.md"));
+      const dir = stock(
+        root,
+        order.map((name, i) => ({ name, reply: errors(i) ? wrong : good })),
+      );
+      const { report } = await runQuality(options(root, dir, { concurrency: 12 }));
+      expect(new Set(report.offers.map((o) => o.id)).size).toBe(report.offers.length);
+      return [report.offers.length, report.offers.at(-1)?.provider, report.decisions?.outcome];
+    };
+    expect(await measure((i) => i < 10)).toEqual([100, order[99], "bestanden"]);
+    expect(await measure((i) => i < 15 || i >= 185)).toEqual([200, order[199], "bestanden"]);
+    expect(await measure((i) => i < 15 || i >= 184)).toEqual([200, order[199], "nicht bestanden"]);
+  }, 60_000 /* rund 500 Prozesse der Attrappe; unter Last reißt das die 5 s */);
+
   it("die Bremse hält an", async () => {
     const root = temp();
     const dir = stock(
@@ -275,6 +300,13 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
     const other = "seite:https://eins.example.org/andere";
     const read = { whole: NOW, excerpt: "a", lines: packKeys(linesOf("Andere Kurse").map((l) => l.key)), at: [] };
     writeFileSync(file, JSON.stringify({ ...raw, units: { [unit]: state, [other]: { ...state, events: [], read } } }));
+    // auf der anderen Seite beginnt ein anderer Kurs zur selben Zeit
+    const busy = () => {
+      const [event] = Reflect.get(state, "events");
+      const events = [{ ...event, title: "Seniorentanz" }];
+      const units = { [unit]: state, [other]: { ...state, events, read: { ...read, at: ["1"] } } };
+      writeFileSync(file, JSON.stringify({ ...raw, units }));
+    };
     writeFileSync(
       join(dir, "fetch/einheiten.json"),
       JSON.stringify({ eins: { [other]: { text: "Andere Kurse", details: [] } } }),
@@ -284,6 +316,11 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
       ["nicht-pruefbar", "Text der Liste fehlt"],
     ]);
     expect(report.calls).toBe(0);
+    busy();
+    const again = await runQuality(options(root, dir));
+    expect(again.report.offers.map((o) => [o.result.kind, o.missingPage])).toEqual([
+      ["nicht-pruefbar", "Text der Liste fehlt"],
+    ]);
   });
 
   it("`--gegen`: nur was neu ist oder anders dasteht, dazu neu ausgelassene Stellen", async () => {
@@ -349,7 +386,8 @@ describe("Eichen (Plan 0075, E2)", () => {
   /** richtige Antwort je Fall */
   const perfect = (name: string): object => {
     const data = cases.find((c) => c.name === name)?.data;
-    if (data?.art === "stelle") return { ...noGap, fehlt: data.fehlt ? "ja" : "nein", anzahl: data.fehlt ? 1 : 0 };
+    if (data?.art === "stelle")
+      return { ...noGap, fehlt: data.fehlt ? "ja" : "nein", anzahl: data.fehlt ? data.anzahl : 0 };
     return data?.fehler ? { ...good, [data.fehler]: { urteil: "falsch", grund: "steht anders da" } } : good;
   };
   const same = { hash: qualityHash(), model: "opus (medium)" };

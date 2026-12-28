@@ -6,6 +6,15 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | Eichung | evals/guete | `3973b4bf69c2` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.44 $ |
 
+## Erste Messung, 27.12.2026
+
+Mit einem Messskript und der ersten Fassung der Anleitung, vor diesem Werkzeug (Plan 0075, Befund). Gezählt sind nur falsche Angaben; mit den Zeilen oben lässt es sich nicht direkt vergleichen.
+
+| | Nürnberg und Fürth | Düsseldorf (Arbeitskopie) |
+|---|---|---|
+| Angebote mit Fehler | 13 von 100 | 12 von 100 |
+| fehlende je 100 gezeigte | 0 (0 an 60 von 603 Stellen) | 2,2 (3 an 60 von 279 Stellen) |
+
 ## Abnahme des Werkzeugs, 28.12.2026
 
 Die 100 Nürnberger und Fürther Angebote der ersten Messung (Lauf `52152869554`, Katalog `69a645a8`), geprüft mit der geeichten Anleitung `3973b4bf69c2`, 8,05 $. Der Befehl meldet 15 Angebote, darunter 9 der 13 Fehler vom 27.12.; verlangt waren 8. Es fehlen `jlobqm8p`, `3i4ndq4t` und `b30x3bh7`, von denen die fünfte Fassung der Anleitung auch keines mehr fand, und `edjcnwa0`, das nur mit einer Seite zu belegen ist, die der Prototyp gefunden hatte.

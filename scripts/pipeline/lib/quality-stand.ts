@@ -95,6 +95,13 @@ export function standOf(run: QualityRun): Stand {
         unchecked.push({ provider, unit, reason: `${lost.length} Fundstellen nicht wiedergefunden` });
     }
   }
+  // Ein abgebrochener Lauf hat nicht zu jedem Anbieter einen Stand
+  for (const provider of new Set(run.offers.map((o) => o.providerId))) {
+    const raw = run.raws[provider];
+    if (raw && isV2(raw)) continue;
+    units++;
+    unchecked.push({ provider, unit: "alle Seiten", reason: "kein Stand in raw/" });
+  }
   return { views, unchecked, units };
 }
 
@@ -170,12 +177,15 @@ export interface Place {
   view: UnitView;
   lines: readonly number[];
 }
+/** `ohne-text`: Es steht auf einer Seite, deren Text dieser Lauf nicht hat */
+export type Found = Place | "ohne-text" | undefined;
 
 /**
  * Wo ein Angebot steht. Der Build zerlegt und vereint Events, also zählt, wer die meisten Termine mit ihm teilt, bei
- * Gleichstand der ähnlichste Titel. (In drei Beständen ging das bei 1.758 von 1.801 Angeboten auf.)
+ * Gleichstand der ähnlichste Titel. Verglichen werden auch Seiten ohne Text: Sonst gewänne ein anderer Kurs, der zur
+ * selben Zeit beginnt. (In drei Beständen ging das bei 1.758 von 1.801 Angeboten auf.)
  */
-export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) => Place | undefined {
+export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) => Found {
   const cache = new Map<RawEvent, ReadonlySet<string>>();
   const startsOf = (e: RawEvent) => {
     const known = cache.get(e);
@@ -186,19 +196,26 @@ export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) =
     cache.set(e, starts);
     return starts;
   };
+  const eventsOf = (provider: string) => {
+    const raw = run.raws[provider];
+    if (!raw || !isV2(raw)) return [];
+    return Object.entries(raw.units).flatMap(([unit, { events }]) => {
+      const view = views.find((v) => v.provider === provider && v.unit === unit);
+      return events.map((event, i) => ({ view, event, lines: view?.at[i] }));
+    });
+  };
   return (offer) => {
     const ahead = offer.sessions.filter((s) => berlinIsoDate(s.start) >= run.today).map((s) => minuteOf(s.start));
     if (ahead.length === 0) return undefined;
-    const isSource = (view: UnitView) => samePage(pageOf(view), offer.sourceUrl);
+    const isSource = (view: UnitView | undefined) => view !== undefined && samePage(pageOf(view), offer.sourceUrl);
     const title = offer.readTitle ?? offer.title;
-    const [best] = views
-      .filter((view) => view.provider === offer.providerId)
-      .flatMap((view) => view.events.map((event, i) => ({ view, event, lines: view.at[i] })))
+    const [best] = eventsOf(offer.providerId)
       .map((x) => ({ ...x, share: ahead.filter((s) => startsOf(x.event).has(s)).length / ahead.length }))
       .filter((x) => x.share >= SAME_SESSIONS)
       .map((x) => ({ ...x, alike: ratio(x.event.title, title) }))
       .sort((a, b) => b.share - a.share || b.alike - a.alike || Number(isSource(b.view)) - Number(isSource(a.view)));
-    return best?.lines && best.lines.length > 0 ? { view: best.view, lines: best.lines } : undefined;
+    if (best && !best.view) return "ohne-text";
+    return best?.view && best.lines && best.lines.length > 0 ? { view: best.view, lines: best.lines } : undefined;
   };
 }
 
