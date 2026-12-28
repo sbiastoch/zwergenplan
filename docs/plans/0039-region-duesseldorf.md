@@ -585,3 +585,7 @@ Empfehlung für die nächste Session: zuerst einen kleinen Plan (Plan 0040) „D
 - **Lokale Läufe mit Modell** ignorieren seit 28faadf die Nutzer-Einstellungen (`--setting-sources project`, `--strict-mcp-config`). Lauf 1 des Trockenlaufs ($2,15, 0 Ergebnisse) und der erste Eval ($0,33, 11/12) liefen noch mit Haiku-Effort „xhigh“ aus `~/.claude/settings.json`; der Eval ist neu gemessen (12/12, $0,14), die alte Zeile in `evals/results.md` vermerkt. Kosten dieser Session mit Modell: ≈ $3,90 (Eval 0,33 + 0,14, Trockenlauf 2,15 + 0,07 + 1,07, plus Probe).
 - S11 (Push, Nachtlauf mit `max_tokens=5000000` wegen des neuen Prompts ≈ $0,60, Bootstrap live, Nachtlauf, `/browser-review live`, Größen von `site.json` und `wegzeit/vrr.json` messen) und S12 (Archiv) stehen aus.
 - Browser-Review, Restbefunde niedrig: Statuszeile dreizeilig auf Pixel 7 mit „(Düsseldorf)“; nach Netzwechsel verschwindet der Startpunkt unter der Falz ohne Hinweis (Kandidat für `docs/ideas.md`).
+
+## Nachtrag (2026-12-28, ADR 0051)
+
+Wo dieser Plan eine Abnahme durch den Nutzer verlangt (S10), gilt die Messung nach ADR 0051: Die Daten bestehen sie, und der Nutzer sieht vor der Aufnahme Bilder der App.

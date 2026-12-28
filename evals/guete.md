@@ -6,6 +6,24 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | Eichung | evals/guete | `3973b4bf69c2` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.44 $ |
 | 2026-12-28 | Nürnberg | 2026-12-28, Seed 7 | `3973b4bf69c2` | opus (medium) | 40 von 200 (95 %: 15.0 bis 26.1 %) | 0.0 (0 an 120 von 715 Stellen) | nicht bestanden | 21.52 $ |
+| 2026-12-28 | Nürnberg und Fürth | 2026-12-28, Seed 7 | `3973b4bf69c2` | opus (medium) | 7 von 100 (95 %: 3.4 bis 13.7 %) | 0.0 (0 an 120 von 787 Stellen) | bestanden | 11.92 $ |
+| 2026-12-28 | Nürnberg und Fürth | 2026-12-28, Seed 8 | `3973b4bf69c2` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 0.0 (0 an 120 von 787 Stellen) | bestanden | 11.33 $ |
+
+## Nürnberg und Fürth, 28.12.2026
+
+Drei Messungen an Trockenläufen vom selben Tag. Die erste fiel durch, ihre Ursachen stehen in Plan 0075 („Umsetzung“). Sie zog aus Versehen nur aus der Region Nürnberg. Dann kamen Plan 0079 und Hinweise für NüBad Flipper und Post SV, und zwei Ziehungen aus beiden Städten bestanden.
+
+| Ursache der 15 Funde aus Seed 7 und 8 | Angebote |
+|---|---|
+| Ort steht nicht oder falsch im Katalog (Plan 0077) | `sdcdyadd`, `dk4t596w` (Bär), `x9r2wyfl` (St. Markus) |
+| Kurs ohne Startdatum, die App zeigt ein Jahr (`docs/ideas.md`) | `r4keucw6` (Studio Herzschlag), `t3784elr` (Wunderwerk) |
+| Angabe steht nur auf der Kursseite (Plan 0074) | `vq5l6lmq` (Eibach) |
+| „Ticket“ zählt der Prüfer nicht als Anmeldung | `qpd24nan`, `34lplg15` (Neues Museum) |
+| Website widerspricht sich oder ist mehrdeutig | `e3y03hn5`, `t59a831l` (BRK), `kkef9diy` (Zoff) |
+| Vergangener Termin aus dem Bestand, den die Seite nicht nennt | `mvljrdyk` (Studio Herzschlag) |
+| einzelne Lesefehler | `1rb0x41v` (Mütterzentrum), `4i8tuss3` (dance-maxx), `d9md4onk` (Geburtshaus) |
+
+Punkte 3 bis 5: keines erst ab 3 Jahren; keine Ursache mit drei Angeboten eines Anbieters; für Nürnberg gibt es keine Mengenziele. 122 vereinte Paare durchgesehen, keines zu Unrecht.
 
 ## Erste Messung, 27.12.2026
 

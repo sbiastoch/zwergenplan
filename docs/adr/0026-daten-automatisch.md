@@ -71,3 +71,7 @@ Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso
 ## Nachtrag (2026-12-28, Plan 0073, ADR 0050): Folgeseiten
 
 **Zu Punkt 2 („Links werden nie verfolgt“):** Der Nachtlauf folgt jetzt auch der Blätterleiste einer Liste bis zu ihrer letzten Seite, höchstens 40 Seiten und nur innerhalb derselben Liste. Alle Seiten gehören zu einer Einheit und liegen wie jede abgerufene Seite 90 Tage im verschlüsselten Archiv. Anderen Links folgt er weiter nicht.
+
+## Nachtrag (2026-12-28, Plan 0075, ADR 0051): Eine Messung sperrt eine Stadt
+
+**Zu Punkt 7:** „Evals messen, sie sperren nicht“ gilt weiter für das Lesen. Ob eine Stadt in die App kommt, entscheidet dagegen die Messung nach ADR 0051, nicht mehr der Blick des Nutzers auf einen Trockenlauf.

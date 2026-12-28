@@ -663,3 +663,6 @@ Spalte „künftige Termine“:
 | Sana Benrath, Marien Hospital, St. Vinzenz, Dominikus | nicht gefunden bzw. vermutlich nur Kurse vor der Geburt (offen) |
 | pro familia, Beratungsstellen, Bezirkssozialdienst, Elterngeld | Beratung, kein Eltern-Kind-Angebot |
 
+## Nachtrag (2026-12-28, ADR 0051)
+
+Wo dieser Plan eine Abnahme durch den Nutzer verlangt (die Abnahme), gilt die Messung nach ADR 0051: Die Daten bestehen sie, und der Nutzer sieht vor der Aufnahme Bilder der App.

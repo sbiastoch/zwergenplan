@@ -115,6 +115,8 @@ Beides ist Wissen über den Anbieter und gehört in den Katalog (ADR 0049, Punkt
 
 Schritte 1, 2 und 7 sind fertig, auf `claude/listen-ganz-lesen-2`. Der Architektur-Review fand keinen Blocker, aber drei ernste Lücken beim Schuljahr und fehlende Tests; sie sind behoben. Nachgerechnet an allen 479 gelesenen Angeboten vom 28.12. ändern sich 22: acht Kurse bei musication (letzter Kurstag), fünf Gruppen der Musikschule Nürnberg (enden vor den Sommerferien), sieben Kurse bei Studio Herzschlag (8 statt 11 Tage), dazu die Dauer bei Theater Mummpitz und Neuem Museum. Kein anderes ist betroffen, auch keines der FBS. Bei Studio Herzschlag bestätigt die Website E3: Ein Montagskurs nennt seine Tage einzeln und lässt den 21.12. aus.
 
+**Trockenlauf und Messung am 28.12. bestanden:** keine ID verloren, 7 und 8 von 100 mit Fehler statt vorher 40 von 200 (`evals/guete.md`). `oid8tip2` endet am 08.07., `ufklgg05` um 11:50 Uhr, wie zugesagt. Offen sind die beiden Hinweise im Katalog und der Nachtlauf mit `neu_lesen` auf `main`.
+
 ## Review (2026-12-28) – Verdict: Überarbeiten
 
 Ein unabhängiger Prüfer las den Entwurf gegen Code und Bestand: 2 Blocker, 6 Major, 6 Minor.
