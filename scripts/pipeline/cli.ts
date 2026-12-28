@@ -128,7 +128,7 @@
  *                                               Güte der Daten messen (Plan 0075): Ein starkes Modell vergleicht gezogene
  *                                               Angebote und weggelassene Stellen eines Laufs mit der Website. DIR ist
  *                                               runs/<datum>/ eines Trockenlaufs oder der Inhalt der Artefakte
- *                                               daten-<lauf> und nachtlauf-<lauf> zusammen. --ids prüft genannte
+ *                                               daten-<lauf>-<netz> und nachtlauf-<lauf>-<netz> zusammen. --ids prüft genannte
  *                                               Angebote, --gegen alles, was gegenüber einem früheren Lauf neu ist oder
  *                                               anders dasteht. Urteile und Bericht nach runs/guete/<datum>-<region>/;
  *                                               derselbe Befehl macht nach einem Abbruch dort weiter. Eine vollständige
@@ -533,22 +533,25 @@ async function nightly() {
   }
   const runDir = join(ROOT, "runs", date);
   actionsOutput("run_dir", runDir);
-  const only = values.only?.split(",").filter(Boolean);
   const budgetMin = Number(process.env["RUN_BUDGET_MIN"] || DEFAULT_BUDGET_MIN);
   if (!(budgetMin > 0)) fail(`RUN_BUDGET_MIN ungültig: ${process.env["RUN_BUDGET_MIN"]}`);
   const brakes = parseBrakes(process.env);
   if (!brakes.ok) fail(brakes.error);
   const dryRun = values["dry-run"];
-  const known = new Set(inNetwork(readCatalog(), network).map((p) => p.id));
-  const providersOf = (option: "umstellen" | "neu-lesen") => {
+  const catalog = readCatalog();
+  const own = new Set(inNetwork(catalog, network).map((p) => p.id));
+  /** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
+  const providersOf = (option: "only" | "umstellen" | "neu-lesen") => {
     const ids = values[option]?.split(",").filter(Boolean);
-    const unknown = ids?.find((id) => !known.has(id));
-    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown} im Netz ${network}`);
-    return ids;
+    const unknown = ids?.find((id) => !catalog.some((p) => p.id === id));
+    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
+    return ids?.filter((id) => own.has(id));
   };
   // nach Prüfung erzwungene Umstellung einzelner Anbieter (Plan 0048, E7); Daten schreibt nur der Workflow
   const umstellen = providersOf("umstellen");
-  const reread = values["neu-lesen"] === "alle" ? [...known] : providersOf("neu-lesen");
+  const reread = values["neu-lesen"] === "alle" ? [...own] : providersOf("neu-lesen");
+  const only = providersOf("only");
+  if (only?.length === 0) fail(`--only: kein Anbieter im Netz ${network}`);
   // Modell und Effort gehören in die Fassung (N3): Nach einem Wechsel prüft das ID-Gate, was neu gelesen wird
   const { model, effort } = extractModelOf(process.env);
   const acceptance = readIdAcceptanceOrWarn(join(ROOT, "data"), (m) =>
@@ -897,11 +900,13 @@ async function status() {
   if (values.waechter && report) {
     // ganzer Zustand, nicht nur die Anbieter des Laufs: ein Lauf mit `only` schlösse das Issue sonst falsch (M1);
     // dazu die Klärfälle des Entdeckens (Plan 0050, S2b)
-    const discover = readDiscoverStates(join(ROOT, "data"));
+    // je Netz ein Issue, nur mit dessen Befunden (Plan 0078, E6)
+    const network = report.network ?? "vgn";
+    const catalog = readCatalog();
     const findings = watchFindings({
-      raws: all,
-      catalog: readCatalog(),
-      discover,
+      raws: rawsOf(catalog, network, all),
+      catalog: inNetwork(catalog, network),
+      discover: inNetwork(readDiscoverStates(join(ROOT, "data")), network),
       today: report.date,
       jumps: report.build.jumps,
       rawPages: report.rawPages,

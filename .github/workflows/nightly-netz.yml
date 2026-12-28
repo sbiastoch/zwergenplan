@@ -1,0 +1,318 @@
+# Nachtlauf eines Netzes (Plan 0078, E6), aufgerufen von nightly.yml je Netz: Lauf mit Modell, Veröffentlichen, Wächter,
+# Ampel. Jedes Netz hat so eigene Bremsen, ein eigenes Zeitbudget, eine eigene Ampel und ein eigenes Wächter-Issue.
+# Was die Modi und Eingaben bedeuten, steht in nightly.yml. Die Reihenfolge und die Gruppe `daten` hält der Aufrufer.
+name: Nachtlauf (Netz)
+
+on:
+  workflow_call:
+    inputs:
+      netz: { type: string, required: true }
+      modus: { type: string, required: true } # trocken | live
+      messung: { type: string, required: true }
+      # beim Zeitplan leer, dann gelten die Standards der Pipeline
+      max_calls: { type: string, default: "" }
+      max_tokens: { type: string, default: "" }
+      budget_min: { type: string, default: "" }
+      only: { type: string, default: "" }
+      timeout: { type: string, default: "" }
+      umstellen: { type: string, default: "" }
+      neu_lesen: { type: string, default: "" }
+      stand: { type: string, default: "" }
+      abruf: { type: string, default: "" }
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: { required: true }
+
+env:
+  # gepinnt wie spike-cli.yml (S1.1); Update nur mit Eval-Lauf und llm.test.ts (R7)
+  CLI_VERSION: "2.1.296"
+  # Modell der Extraktion (Plan 0048, Nachtrag 4): Haiku mit Effort high, auch der zweite Versuch nach einem
+  # Einbruch. Ein Wechsel liest von selbst nichts neu (ADR 0049; Skill, Abschnitt 5).
+  LLM_MODEL_EXTRACT: haiku
+  LLM_MODEL_FALLBACK: haiku
+  LLM_EFFORT_EXTRACT: high
+  # Richter des ID-Gates (ADR 0041, Punkt 4): Opus, nur nach einer ganzen Lesung oder bei neuer Fassung und
+  # nur für Einheiten mit ID-Verlust; Grenzen in JUDGE_BRAKES und JUDGE_BUDGET_MIN (lib/cost.ts).
+  LLM_MODEL_JUDGE: opus
+  LLM_EFFORT_JUDGE: high
+
+jobs:
+  # ── trocken und live: Lauf mit Modell, nur Leserecht ───────────────────────────────────────────────────────────
+  nachtlauf:
+    name: Nachtlauf (${{ inputs.modus }})
+    runs-on: ubuntu-latest
+    # beim Zeitplan sind die Eingaben leer, dann gilt 90 (Plan 0048, E7)
+    timeout-minutes: ${{ fromJSON(inputs.timeout || '90') }}
+    # auch nicht über den Aufrufer: Er reicht Schreibrechte für die anderen Jobs durch
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+      ampel: ${{ steps.status.outputs.ampel }}
+      run_dir: ${{ steps.nightly.outputs.run_dir }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # live nicht der Commit des Auslösens: Ein Netz davor hat inzwischen neue IDs auf main gebracht
+          ref: ${{ inputs.modus == 'live' && 'main' || github.sha }}
+          persist-credentials: false
+          # ganze Historie: Live-Stand gegen origin/main (Commits seit dem ausgelieferten, E6)
+          fetch-depth: 0
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright-Chromium (render browser)
+        timeout-minutes: 9
+        run: .github/install-browsers.sh chromium
+      - name: pdftotext (poppler-utils)
+        timeout-minutes: 3
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: claude-code CLI (gepinnt)
+        run: |
+          npm i -g "@anthropic-ai/claude-code@${CLI_VERSION}"
+          echo "CLI: $(claude --version)" >> "$GITHUB_STEP_SUMMARY"
+      # data/raw, offers.json, ruhend.json und kosten.csv des früheren Laufs statt der eingecheckten (Plan 0071, E13)
+      - name: Früheren Stand einspielen
+        if: inputs.stand != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: stand
+          path: data/
+      # `pipeline oepnv` entfällt: data/oepnv/fahrplan.json liegt im Repo, Gates und Build brauchen keinen neuen
+      # Auszug (veraltet → nur Warnung in data:validate); der Fahrplan bleibt Handarbeit über den Skill.
+      - name: Nachtlauf
+        id: nightly
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MAX_CALLS: ${{ inputs.max_calls }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+          RUN_BUDGET_MIN: ${{ inputs.budget_min }}
+          ONLY: ${{ inputs.only }}
+          UMSTELLEN: ${{ inputs.umstellen }}
+          NEU_LESEN: ${{ inputs.neu_lesen }}
+          TIMEOUT: ${{ inputs.timeout || '90' }}
+          ABRUF: ${{ inputs.abruf || 'neu' }}
+          NETZ: ${{ inputs.netz }}
+        run: |
+          [[ "$ONLY" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::only enthält unerlaubte Zeichen"; exit 1; }
+          [[ "$UMSTELLEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::umstellen enthält unerlaubte Zeichen"; exit 1; }
+          [[ "$NEU_LESEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::neu_lesen enthält unerlaubte Zeichen"; exit 1; }
+          [[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::budget_min und timeout müssen Zahlen sein"; exit 1; }
+          # Zeitbudget mindestens 40 Minuten unter dem Job-Limit: laufende Einheiten (bis zu zwei Aufrufe à 15 Min.),
+          # Build, Gates, Bericht und Upload brauchen ihre Zeit; ein Timeout verwirft den ganzen Lauf (E7, Review 4 M1)
+          if (( ${RUN_BUDGET_MIN:-50} + 40 > TIMEOUT )); then
+            echo "::error::budget_min (${RUN_BUDGET_MIN:-50}) + 40 > timeout ($TIMEOUT)"; exit 1
+          fi
+          [[ "$NETZ" =~ ^[a-z]+$ ]] || { echo "::error::netz enthält unerlaubte Zeichen"; exit 1; }
+          args=(--netz "$NETZ")
+          [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
+          [[ -n "$UMSTELLEN" ]] && args+=(--umstellen "$UMSTELLEN")
+          [[ -n "$NEU_LESEN" ]] && args+=(--neu-lesen "$NEU_LESEN")
+          # `beide` nur im Modus messen; die CLI lehnt es hier ab (Plan 0048, E8)
+          pnpm pipeline nightly "${args[@]}" --abruf "$ABRUF" --rohseiten rohseiten/seiten.zpr
+      # wie im Job `fetch`. Scheitert oder hängt nur das Hochladen, darf der Job nicht rot werden: `veroeffentlichen` hielte
+      # sonst die Daten der Nacht zurück. Bericht und Wächter melden es (Plan 0066, E3)
+      - name: Rohseiten sichern
+        id: rohseiten
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: rohseiten-${{ github.run_id }}-${{ inputs.netz }}
+          path: rohseiten/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+      - name: Gates (data:validate, check:fast)
+        id: gates
+        run: pnpm data:validate && pnpm check:fast
+      - name: Bericht
+        id: status
+        if: ${{ !cancelled() }}
+        env:
+          RUN_DIR: ${{ steps.nightly.outputs.run_dir }}
+          GATES: ${{ steps.gates.outcome }}
+          ROHSEITEN: ${{ steps.rohseiten.outcome }}
+          # Die Messung gilt der ganzen Website: Sie steht nur im Issue von vgn, sonst je Netz einmal
+          MESSUNG: ${{ inputs.netz == 'vgn' && inputs.messung || 'gruen' }}
+        run: pnpm pipeline status "$RUN_DIR" --gates "$GATES" --rohseiten-upload "$ROHSEITEN" --messung "$MESSUNG" --report-only --waechter
+      # Text des Wächter-Issues (Plan 0048, E10); leer heißt nichts offen. Der Job `waechter` hat keinen Checkout.
+      - name: Wächter sichern
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: waechter-${{ inputs.netz }}
+          path: ${{ steps.nightly.outputs.run_dir }}/waechter.md
+          retention-days: 14
+          if-no-files-found: error
+      - name: Laufverzeichnis sichern
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nachtlauf-${{ github.run_id }}-${{ inputs.netz }}
+          # Eingaben, Bericht, nightly.json (Antworten und Aufrufe), kosten.jsonl
+          path: runs/
+          retention-days: 14
+      - name: Daten des Laufs sichern
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          # data/raw, offers.json, ruhend.json, kosten.csv: Diff ansehen (trocken), Eingabe für `veroeffentlichen` (live)
+          name: daten-${{ github.run_id }}-${{ inputs.netz }}
+          path: |
+            data/raw/
+            data/offers.json
+            data/ruhend.json
+            data/netze/*/offers.json
+            data/netze/*/ruhend.json
+            data/kosten.csv
+          retention-days: 14
+          if-no-files-found: error
+
+  # ── live: veröffentlichen, nur hier Schreibrecht ───────────────────────────────────────────────────────────────
+  veroeffentlichen:
+    name: Veröffentlichen
+    needs: nachtlauf
+    if: inputs.modus == 'live' && needs.nachtlauf.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Stand des Laufs auf main legen; `publish` holt fremde Commits per `pull --rebase` nach (Konflikt → rot)
+      - name: Daten des Laufs übernehmen
+        env:
+          SHA: ${{ needs.nachtlauf.outputs.sha }}
+        run: |
+          git checkout -q -B main "$SHA"
+          rm -rf data/raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: daten-${{ github.run_id }}-${{ inputs.netz }}
+          path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          name: nachtlauf-${{ github.run_id }}-${{ inputs.netz }}
+          path: runs/
+      - name: publish (Commit und Push nach main)
+        id: publish
+        env:
+          RUN_DIR: ${{ needs.nachtlauf.outputs.run_dir }}
+          TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          # kein pre-commit-Hook (check:fast samt Tests) mit Token in der Umgebung; die Gates liefen im Job nachtlauf
+          # auf genau diesen Daten, publish prüft vor dem Commit und nach dem Rebase mit validate-data
+          LEFTHOOK: "0"
+        run: |
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          unset TOKEN
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          pnpm pipeline publish "$RUN_DIR"
+      - name: CI auf main starten
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref main --repo "$GITHUB_REPOSITORY"
+
+  # ── Wächter (Plan 0048, E10): ein Issue mit allen offenen Befunden, geschlossen, wenn nichts offen ist ──────────
+  # Nach `veroeffentlichen`, kann den Push also nicht verhindern; ohne continue-on-error: Scheitert er, wird der Lauf
+  # rot. Nur `issues: write`, kein Checkout, kein Code aus dem Repo: gh und jq, Text nur per --body-file.
+  waechter:
+    name: Wächter
+    needs: [nachtlauf, veroeffentlichen]
+    if: always() && inputs.modus == 'live' && needs.nachtlauf.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: waechter-${{ inputs.netz }}
+          path: waechter/
+      - name: Issue pflegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NETZ: ${{ inputs.netz }}
+        run: |
+          set -euo pipefail
+          # ein Issue je Netz, sonst überschriebe jeder Lauf die Befunde des vorigen (Plan 0078, E6)
+          label=waechter titel="Wächter: Befunde des Nachtlaufs"
+          [[ "$NETZ" == vgn ]] || { label="waechter-$NETZ"; titel="$titel ($NETZ)"; }
+          repo=(--repo "$GITHUB_REPOSITORY")
+          body=waechter/waechter.md
+          # Paare schluessel:art aus dem Marker, je Zeile eins (Zeichensatz wie WATCH_MARKER in lib/watch.ts)
+          pairs() { grep -oxE '<!-- waechter: [a-z0-9:,#-]* -->' | sed -e 's/^<!-- waechter: //' -e 's/ -->$//' | tr ',' '\n' | sed '/^$/d' | sort -u; }
+          gh label create "$label" "${repo[@]}" --color B60205 --description "Wächter des Nachtlaufs (Plan 0048, E10)" --force
+          issue="$(gh issue list "${repo[@]}" --app github-actions --label "$label" --state all --limit 1 --json number,state,body)"
+          num="$(jq -r '.[0].number // empty' <<<"$issue")"
+          state="$(jq -r '.[0].state // empty' <<<"$issue")"
+          if [[ ! -s "$body" ]]; then
+            if [[ "$state" == OPEN ]]; then
+              printf 'Nichts offen (%s)\n' "$(TZ=Europe/Berlin date +%d.%m.%Y)" > closing.md
+              gh issue comment "$num" "${repo[@]}" --body-file closing.md
+              gh issue close "$num" "${repo[@]}"
+            fi
+            echo "Wächter: nichts offen" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ -z "$num" ]]; then
+            gh issue create "${repo[@]}" --title "$titel" --label "$label" --body-file "$body"
+            echo "Wächter: Issue angelegt" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          jq -r '.[0].body // ""' <<<"$issue" | pairs > alt.txt || true
+          pairs < "$body" > neu.txt || true
+          [[ "$state" == CLOSED ]] && gh issue reopen "$num" "${repo[@]}"
+          gh issue edit "$num" "${repo[@]}" --body-file "$body"
+          comm -13 alt.txt neu.txt > hinzu.txt
+          if [[ -s hinzu.txt ]]; then
+            # Schlüssel ohne Hash der Seite: Anbieter und Art, die Zeile mit Seite steht im Issue-Text
+            { echo "Neue Befunde ($(TZ=Europe/Berlin date +%d.%m.%Y)), Einzelheiten im Text oben:"; echo
+              sed -E 's/^([a-z0-9-]+)(#[0-9a-f]+)?:([a-z]+)$/- `\1` · \3/' hinzu.txt; } > kommentar.md
+            gh issue comment "$num" "${repo[@]}" --body-file kommentar.md
+          fi
+          echo "Wächter: Issue #$num, $(wc -l < neu.txt) Befunde, $(wc -l < hinzu.txt) neu" >> "$GITHUB_STEP_SUMMARY"
+
+  # ── Ampel: rot nach E6 ─────────────────────────────────────────────────────────────────────────────────────────
+  ampel:
+    name: Ampel
+    needs: [nachtlauf, veroeffentlichen]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          MODUS: ${{ inputs.modus }}
+          AMPEL: ${{ needs.nachtlauf.outputs.ampel }}
+          LAUF: ${{ needs.nachtlauf.result }}
+          PUSH: ${{ needs.veroeffentlichen.result }}
+        run: |
+          echo "Ampel ${AMPEL:-unbekannt}, Nachtlauf ${LAUF}, Veröffentlichen ${PUSH} (Modus ${MODUS})" | tee -a "$GITHUB_STEP_SUMMARY"
+          rot=0
+          [[ "$AMPEL" == rot || -z "$AMPEL" ]] && rot=1
+          [[ "$LAUF" != success ]] && rot=1
+          [[ "$MODUS" == live && "$PUSH" != success ]] && rot=1
+          exit "$rot"

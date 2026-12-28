@@ -325,7 +325,7 @@ describe("discover.yml: lauf=pflege (Plan 0049, Nachtrag 3, Schritt B; S2)", () 
   });
 
   it("Pflege mit dem Modell des Nachtlaufs (M2); Entdecken setzt kein eigenes", () => {
-    const nightly = readWorkflow("nightly.yml").env;
+    const nightly = readWorkflow("nightly-netz.yml").env;
     for (const k of ["LLM_MODEL_EXTRACT", "LLM_MODEL_FALLBACK", "LLM_EFFORT_EXTRACT"]) {
       expect(nightly[k]).toBeTruthy();
       expect(pflege?.env?.[k]).toBe(nightly[k]);

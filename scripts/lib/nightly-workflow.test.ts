@@ -5,12 +5,16 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
-/** `.github/workflows/nightly.yml` (Plan 0048, E7 und Wächter E10) */
-const yml = readFileSync(new URL("../../.github/workflows/nightly.yml", import.meta.url), "utf8");
-const workflow: {
+/** `.github/workflows/nightly.yml` (Plan 0048, E7 und Wächter E10) und die Kette je Netz (Plan 0078, E6) */
+const read = (name: string): Workflow =>
+  parse(readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), "utf8"));
+interface Workflow {
   permissions: Record<string, string>;
   env: Record<string, string>;
-  on: { workflow_dispatch: { inputs: Record<string, { default: string; options?: string[] }> } };
+  on: {
+    workflow_dispatch: { inputs: Record<string, { default: string; options?: string[] }> };
+    workflow_call: { inputs: Record<string, { type: string; required?: boolean; default?: string }>; secrets: unknown };
+  };
   jobs: Record<
     string,
     {
@@ -18,6 +22,10 @@ const workflow: {
       "continue-on-error"?: unknown;
       if?: string;
       needs?: string | string[];
+      strategy?: Record<string, unknown>;
+      uses?: string;
+      with?: Record<string, string>;
+      secrets?: Record<string, string>;
       permissions?: Record<string, string>;
       outputs?: Record<string, string>;
       steps: Array<{
@@ -33,8 +41,10 @@ const workflow: {
       }>;
     }
   >;
-} = parse(yml);
-const nachtlauf = workflow.jobs["nachtlauf"];
+}
+const workflow = read("nightly.yml");
+const netz = read("nightly-netz.yml");
+const nachtlauf = netz.jobs["nachtlauf"];
 const step = nachtlauf?.steps.find((s) => s.name === "Nachtlauf");
 
 describe("nightly.yml (Plan 0048, E7)", () => {
@@ -75,7 +85,11 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     );
     expect(fetched).toMatchObject({
       if: "inputs.stand != ''",
-      with: { name: "daten-${{ inputs.stand }}", "run-id": "${{ inputs.stand }}", path: "stand/" },
+      with: {
+        name: "daten-${{ inputs.stand }}-${{ inputs.netz || 'vgn' }}",
+        "run-id": "${{ inputs.stand }}",
+        path: "stand/",
+      },
     });
     expect(kept).toMatchObject({
       if: "inputs.stand != ''",
@@ -85,7 +99,7 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     const load = steps.findIndex((s) => s.uses?.startsWith("actions/download-artifact"));
     expect(steps[load]).toMatchObject({ if: "inputs.stand != ''", with: { name: "stand", path: "data/" } });
     expect(load).toBeLessThan(steps.findIndex((s) => s.name === "Nachtlauf"));
-    expect(nachtlauf?.permissions).toBeUndefined();
+    expect(nachtlauf?.permissions).toEqual({ contents: "read" });
   });
 
   /** Führt den Schritt „Modus“ aus, wie Actions es täte */
@@ -127,12 +141,12 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     const discover: { env: Record<string, string> } = parse(
       readFileSync(new URL("../../.github/workflows/discover.yml", import.meta.url), "utf8"),
     );
-    expect(workflow.env).toMatchObject({
+    expect(netz.env).toMatchObject({
       LLM_MODEL_EXTRACT: "haiku",
       LLM_MODEL_FALLBACK: "haiku",
       LLM_EFFORT_EXTRACT: "high",
     });
-    expect(workflow.env["LLM_MODEL_DISCOVER"]).toBeUndefined();
+    expect(netz.env["LLM_MODEL_DISCOVER"]).toBeUndefined();
     expect(discover.env).toMatchObject({
       LLM_MODEL_EXTRACT: "opus",
       LLM_MODEL_FALLBACK: "opus",
@@ -143,19 +157,21 @@ describe("nightly.yml (Plan 0048, E7)", () => {
   });
 
   it("Richter des ID-Gates: Opus high (ADR 0041, Punkt 4)", () => {
-    expect(workflow.env).toMatchObject({ LLM_MODEL_JUDGE: "opus", LLM_EFFORT_JUDGE: "high" });
+    expect(netz.env).toMatchObject({ LLM_MODEL_JUDGE: "opus", LLM_EFFORT_JUDGE: "high" });
   });
 
+  /** Schritte eines Jobs, gleich in welcher der beiden Dateien */
+  const stepsOf = (job: string) => (workflow.jobs[job] ?? netz.jobs[job])?.steps ?? [];
   /** der Schritt, der das Archiv der Rohseiten hochlädt; -1, wenn es ihn im Job nicht gibt */
   const rawPagesUpload = (job: string) =>
-    (workflow.jobs[job]?.steps ?? []).findIndex((s) => s.with?.["name"] === "rohseiten-${{ github.run_id }}");
+    stepsOf(job).findIndex((s) => s.with?.["name"]?.startsWith("rohseiten-${{ github.run_id }}"));
 
   it("beide Jobs heben die Rohseiten auf: 90 Tage, auch nach einem Zeitlimit, und ein Fehler oder Hänger dabei hält nichts auf (Plan 0066, E3)", () => {
     for (const [job, run] of [
       ["fetch", "Abruf"],
       ["nachtlauf", "Nachtlauf"],
     ] as const) {
-      const steps = workflow.jobs[job]?.steps ?? [];
+      const steps = stepsOf(job);
       const command = steps.findIndex((s) => s.name === run);
       const upload = rawPagesUpload(job);
       expect(command, job).toBeGreaterThanOrEqual(0);
@@ -178,7 +194,7 @@ describe("nightly.yml (Plan 0048, E7)", () => {
       ["fetch", '[[ "$ROHSEITEN" == success ]] || echo'],
       ["nachtlauf", '--rohseiten-upload "$ROHSEITEN"'],
     ] as const) {
-      const steps = workflow.jobs[job]?.steps ?? [];
+      const steps = stepsOf(job);
       const upload = rawPagesUpload(job);
       const report = steps.findIndex((s) => s.name === "Bericht");
       expect(upload, job).toBeGreaterThanOrEqual(0);
@@ -193,17 +209,71 @@ describe("nightly.yml (Plan 0048, E7)", () => {
 
   it("der Job mit dem Modell hat kein Schreibrecht", () => {
     expect(workflow.permissions).toEqual({ contents: "read" });
-    expect(nachtlauf?.permissions).toBeUndefined();
+    expect(nachtlauf?.permissions).toEqual({ contents: "read" });
+  });
+});
+
+describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
+  const nacht = workflow.jobs["nacht"];
+  const publish = netz.jobs["veroeffentlichen"];
+
+  it("die Netze laufen nacheinander, und eins, das scheitert, hält die anderen nicht auf", () => {
+    expect(nacht?.strategy).toEqual({
+      "max-parallel": 1,
+      "fail-fast": false,
+      matrix: { netz: "${{ fromJSON(needs.netze.outputs.netze) }}" },
+    });
+    expect(nacht?.uses).toBe("./.github/workflows/nightly-netz.yml");
+    expect(nacht?.needs).toEqual(["modus", "netze"]);
+  });
+
+  it("jede Eingabe der Kette wird übergeben, jede Eingabe von Hand kommt an", () => {
+    const inputs = Object.keys(netz.on.workflow_call.inputs);
+    expect(Object.keys(nacht?.with ?? {}).sort()).toEqual([...inputs].sort());
+    expect(Object.keys(workflow.on.workflow_dispatch.inputs).filter((i) => !inputs.includes(i))).toEqual([]);
+    expect(nacht?.secrets).toEqual({ CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" });
+  });
+
+  it("die Liste kommt aus dem Katalog; mit stand läuft nur ein Netz", () => {
+    const list = workflow.jobs["netze"]?.steps.find((s) => s.id === "netze");
+    expect(list?.env?.["NETZ"]).toBe("${{ inputs.netz || (inputs.stand != '' && 'vgn' || '') }}");
+    expect(list?.run).toBe('node scripts/nightly-networks.ts --netz "$NETZ" --only "$ONLY"');
+    expect(step?.run).toContain('args=(--netz "$NETZ")');
+  });
+
+  it("live liest jedes Netz main nach dem Push des vorigen, und veröffentlicht wird auf dem gelesenen Stand", () => {
+    expect(nachtlauf?.steps[0]?.with?.["ref"]).toBe("${{ inputs.modus == 'live' && 'main' || github.sha }}");
+    expect(nachtlauf?.steps[1]).toMatchObject({
+      id: "sha",
+      run: 'echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"',
+    });
+    expect(publish?.steps[0]?.with?.["ref"]).toBe("main");
+    const take = publish?.steps.find((s) => s.name === "Daten des Laufs übernehmen");
+    expect(take?.env?.["SHA"]).toBe("${{ needs.nachtlauf.outputs.sha }}");
+    expect(take?.run).toContain('git checkout -q -B main "$SHA"');
+  });
+
+  it("jedes Artefakt trägt das Netz im Namen, sonst überschrieben die Läufe einander", () => {
+    const names = Object.values(netz.jobs).flatMap((j) =>
+      j.steps.flatMap((s) => (/artifact@/.test(s.uses ?? "") ? [s.with?.["name"] ?? ""] : [])),
+    );
+    expect(names.length).toBeGreaterThanOrEqual(7);
+    for (const n of names.filter((n) => n !== "stand")) expect(n).toMatch(/-\$\{\{ inputs\.netz \}\}$/);
+  });
+
+  it("die Kette hat keine eigene Gruppe: Mit der des Aufrufers wartete sie auf sich selbst", () => {
+    expect(netz).not.toHaveProperty("concurrency");
+    expect(workflow).toHaveProperty("concurrency.group", "daten");
   });
 });
 
 describe("nightly.yml: Wächter (Plan 0048, E10)", () => {
-  const waechter = workflow.jobs["waechter"];
+  const waechter = netz.jobs["waechter"];
   const run = waechter?.steps.map((s) => s.run ?? "").join("\n") ?? "";
 
   it("der Bericht schreibt waechter.md, ein eigenes Artefakt trägt sie", () => {
     expect(nachtlauf?.steps.find((s) => s.name === "Bericht")?.run).toContain("--waechter");
-    const upload = nachtlauf?.steps.find((s) => s.with?.["name"] === "waechter");
+    const upload = nachtlauf?.steps.find((s) => s.with?.["name"] === "waechter-${{ inputs.netz }}");
     expect(upload?.uses).toMatch(/^actions\/upload-artifact@/);
     expect(upload?.with?.["path"]).toContain("waechter.md");
     expect(upload?.with?.["if-no-files-found"]).toBe("error");
@@ -212,8 +282,8 @@ describe("nightly.yml: Wächter (Plan 0048, E10)", () => {
   it("genau issues: write, kein Checkout, nur live nach erfolgreichem Nachtlauf, auch ohne Veröffentlichen", () => {
     expect(waechter?.permissions).toEqual({ issues: "write" });
     expect(waechter?.steps.some((s) => s.uses?.startsWith("actions/checkout"))).toBe(false);
-    expect(waechter?.needs).toEqual(["modus", "nachtlauf", "veroeffentlichen"]);
-    expect(waechter?.if).toBe("always() && needs.modus.outputs.modus == 'live' && needs.nachtlauf.result == 'success'");
+    expect(waechter?.needs).toEqual(["nachtlauf", "veroeffentlichen"]);
+    expect(waechter?.if).toBe("always() && inputs.modus == 'live' && needs.nachtlauf.result == 'success'");
   });
 
   it("gh nur mit --repo, Text per --body-file, Issue nur von github-actions", () => {
@@ -240,7 +310,7 @@ describe("nightly.yml: Wächter (Plan 0048, E10)", () => {
  * schreibt jeden Aufruf samt Inhalt von `--body-file` ins Protokoll und liefert für `issue list` das vorgegebene Issue.
  */
 describe("nightly.yml: Wächter-Schritt mit nachgebautem gh", () => {
-  const script = workflow.jobs["waechter"]?.steps.find((s) => s.name === "Issue pflegen")?.run ?? "";
+  const script = netz.jobs["waechter"]?.steps.find((s) => s.name === "Issue pflegen")?.run ?? "";
   const GH = `#!/usr/bin/env bash
 echo "gh $*" >> "$SIM/gh.log"
 [[ "$1 $2" == "issue list" ]] && cat "$SIM/issue.json"
@@ -254,7 +324,7 @@ exit 0
   });
 
   /** Ein Lauf mit vorhandenem Issue (`undefined`: keins) und Text aus dem Artefakt; Rückgabe: Protokoll von gh */
-  function run(issue: { state: "OPEN" | "CLOSED"; body: string } | undefined, body: string): string {
+  function run(issue: { state: "OPEN" | "CLOSED"; body: string } | undefined, body: string, network = "vgn"): string {
     const dir = mkdtempSync(join(tmpdir(), "waechter-"));
     dirs.push(dir);
     mkdirSync(join(dir, "bin"));
@@ -270,6 +340,7 @@ exit 0
         PATH: `${join(dir, "bin")}:${process.env["PATH"] ?? ""}`,
         SIM: dir,
         GITHUB_REPOSITORY: "o/r",
+        NETZ: network,
         GITHUB_STEP_SUMMARY: join(dir, "summary.md"),
       },
       stdio: "pipe",
@@ -288,6 +359,15 @@ exit 0
       "gh issue create --repo o/r --title Wächter: Befunde des Nachtlaufs --label waechter --body-file waechter/waechter.md",
     ]);
     expect(log).toContain("gh issue list --repo o/r --app github-actions --label waechter --state all");
+  });
+
+  it("ein anderes Netz hat sein eigenes Issue mit eigenem Label (Plan 0078, E6)", () => {
+    const log = run(undefined, text("a:leer"), "vrr");
+    expect(calls(log)).toEqual([
+      "gh issue create --repo o/r --title Wächter: Befunde des Nachtlaufs (vrr) --label waechter-vrr --body-file waechter/waechter.md",
+    ]);
+    expect(log).toContain("gh issue list --repo o/r --app github-actions --label waechter-vrr --state all");
+    expect(log).toContain("gh label create waechter-vrr ");
   });
 
   it("offenes Issue, neues Paar: bearbeiten und kommentieren mit Anbieter und Art", () => {
@@ -346,9 +426,12 @@ describe("nightly.yml: letzte Messung der CI", () => {
     expect(messung?.id).toBe("messung");
     // keine Antwort heißt nicht „grün“: Sonst schlösse der Wächter das Issue, obwohl niemand nachgesehen hat
     expect(modus?.outputs?.["messung"]).toBe("${{ steps.messung.outputs.messung || 'unbekannt' }}");
-    expect(nachtlauf?.needs).toBe("modus");
+    expect(workflow.jobs["nacht"]?.with?.["messung"]).toBe("${{ needs.modus.outputs.messung }}");
     const report = nachtlauf?.steps.find((s) => s.name === "Bericht");
-    expect(report?.env?.["MESSUNG"]).toBe("${{ needs.modus.outputs.messung }}");
+    expect(report?.env?.["MESSUNG"]).toBe(
+      // sie gilt der ganzen Website und steht nur im Issue von vgn
+      "${{ inputs.netz == 'vgn' && inputs.messung || 'gruen' }}",
+    );
     expect(report?.run).toMatch(/^pnpm pipeline status .* --messung "\$MESSUNG" .*--waechter$/);
   });
 
