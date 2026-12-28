@@ -8,6 +8,20 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-28 | Nürnberg | 2026-12-28, Seed 7 | `3973b4bf69c2` | opus (medium) | 40 von 200 (95 %: 15.0 bis 26.1 %) | 0.0 (0 an 120 von 715 Stellen) | nicht bestanden | 21.52 $ |
 | 2026-12-28 | Nürnberg und Fürth | 2026-12-28, Seed 7 | `3973b4bf69c2` | opus (medium) | 7 von 100 (95 %: 3.4 bis 13.7 %) | 0.0 (0 an 120 von 787 Stellen) | bestanden | 11.92 $ |
 | 2026-12-28 | Nürnberg und Fürth | 2026-12-28, Seed 8 | `3973b4bf69c2` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 0.0 (0 an 120 von 787 Stellen) | bestanden | 11.33 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 8 | `3973b4bf69c2` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 2.6 (7 an 120 von 286 Stellen) | bestanden | 14.72 $ |
+
+## Düsseldorf, erster Lauf, 29.12.2026
+
+Lauf `52394557166`, 634 Angebote von 29 Anbietern. Nach den Punkten 1 und 2 bestanden, nach Punkt 4 nicht: Drei der acht Fehler haben eine Ursache bei einem Anbieter, ein vierter hat sie bei einem anderen.
+
+| Ursache | Angebote |
+|---|---|
+| Der Kurs setzt an Karneval aus, die App lässt ihn eine Woche zu früh enden (Plan 0079, Nachtrag Karneval) | `qmmpobzx`, `h5jsjylm`, `wfkwg625` (herz-und-sinn), `6k1hvf4w` (mama-macht) |
+| Zwei Kurse zur selben Zeit im selben Haus vereint | `uuxzu1dn` (efa) |
+| Status falsch gelesen („Warteliste“, „wenig Teilnehmer“) | `l5akt5f8` (ASG), `yau546x5` (AWO) |
+| Anmeldestelle falsch genannt | `338g8fg6` (TB Hassels) |
+
+Nichts ist erst ab 3 Jahren. Von den 79 vereinten Paaren ist eines sicher zu Unrecht vereint (`uuxzu1dn`), eines vielleicht (`a915f48h`).
 
 ## Nürnberg und Fürth, 28.12.2026
 

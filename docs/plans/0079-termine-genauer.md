@@ -56,6 +56,8 @@ Eine eigene Messung davor entfällt. An einzelnen Tagen lässt sich nichts zeige
 
 **Vergangene Termine:** `withPastSessions` (`lib/stable-ids.ts`) holt Termine aus dem Bestand zurück, die vor heute liegen, also auch den 23.12. Nennt die neue Regel den Tag als Ausfall (`except`), kommt er nicht zurück. Der Entwurf trägt dafür die ausgenommenen Tage mit. Ergänzt ADR 0048.
 
+**Nachtrag Karneval (2026-12-29):** Die erste Messung in Düsseldorf (Seed 8, 8 von 100) fand vier Kurse, die eine Woche zu früh enden: „12.01.2027 - 16.02.2027 (5 Termine)“, dienstags. Es sind sechs Dienstage, der Veilchendienstag fällt aus, und kein Ferienkalender von NRW nennt ihn. Bei allen neun Kursen eines Anbieters, deren Wochentag zwischen Weiberfastnacht und Veilchendienstag liegt, fehlt genau ein Termin, bei seinen drei Mittwochskursen keiner. `fitCount` probiert deshalb nach allen anderen Lesarten auch die mit diesen sechs Tagen (`isCarnival`, gerechnet ab Karfreitag). Sie gilt in jeder Stadt, aber nur, wenn die Anzahl dann genau stimmt.
+
 ### E4 – Ein genanntes Schuljahr begrenzt
 
 Hat ein regelmäßiges Angebot weder Ende noch Anzahl und nennen **seine eigenen Zeilen** genau ein Schuljahr, endet es am Tag vor den Sommerferien dieses Schuljahrs (`freeDays` der Region). Als Schuljahr zählen „Schuljahr 2026/2027“, auch mit Kindergarten- oder Kitajahr, und „26/27“ ohne das Wort, wenn die Zeile kein Datum und keine Uhrzeit nennt („Eltern-Kind-Kurse 26/27“). Steht „kommendes“, „nächstes“ oder „neues“ davor, zählt es nicht. Ein Satz irgendwo sonst auf der Seite genügt nicht, wie bei den Ferien (ADR 0049, Punkt 5): Das Tanzparkett schreibt „Den Stundenplan für das kommende Schuljahr 2026/27 sehen Sie unter dem aktuellen“.

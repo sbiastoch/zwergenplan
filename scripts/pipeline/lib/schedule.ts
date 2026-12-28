@@ -348,9 +348,12 @@ function isBeforeChristmas(day: string): boolean {
   const eve = `${day.slice(0, 4)}-12-24`;
   return day < eve && day >= addDays(eve, 1 - isoWeekday(eve));
 }
+/** Weiberfastnacht bis Veilchendienstag, 50 bis 45 Tage vor Karfreitag: Im Rheinland steht das in keinem Ferienkalender */
+const isCarnival = (day: string, freeDays: FreeDays): boolean =>
+  [45, 46, 47, 48, 49, 50].some((n) => freeDays[addDays(day, n)] === "Karfreitag");
 /** Kann ein Ausfall an diesem Tag allein aus der Anzahl folgen (`fitCount`)? Jeder andere stand einmal da */
 export const mayFollow = (day: string, freeDays: FreeDays): boolean =>
-  freeDays[day] !== undefined || isBeforeChristmas(day);
+  freeDays[day] !== undefined || isBeforeChristmas(day) || isCarnival(day, freeDays);
 
 /** Kennt schon die letzte Lesung Ende und Anzahl, und sind es dieselben? */
 export const isSameLength = (s: Rule, known: Rule | undefined): boolean =>
@@ -414,6 +417,7 @@ function earlierDays(rule: Rule, text: string): string[] {
  *
  * Sagt sie selbst, dass er in den Ferien ausfällt, zählen zuerst nur die. Geht es mit nichts davon auf, beginnt die Pause
  * vielleicht schon in der Woche vor Heiligabend (Plan 0079, E3): „02.12.–10.02., 8 Einheiten“ lässt auch den 23.12. aus.
+ * Zuletzt fällt Karneval aus: „12.01.–16.02.2027, 5 Termine“, dienstags, lässt den Veilchendienstag aus.
  *
  * Es zählt nur eine Anzahl, die dasteht: Hat das Modell sie aus Anfang und Ende errechnet, geht sie immer auf und verriete,
  * was niemand gesagt hat (Plan 0072, E3). Hat es die Anzahl übersehen, zählt die einzige, die im Text steht, aber nur, wenn
@@ -444,6 +448,9 @@ export function fitCount(s: Schedule, text: string, freeDays: FreeDays, known?: 
   const every = (_d: string, label: string | undefined) => label !== undefined;
   const none = () => false;
   const early = (d: string, label: string | undefined) => isClosed(d, label) || isBeforeChristmas(d);
+  const carnival = [isClosed, every, early].map(
+    (isOff) => (d: string, label: string | undefined) => isOff(d, label) || isCarnival(d, freeDays),
+  );
   const usual = s.skipHolidays ? [inHolidays, every, isClosed] : [isClosed, every];
   const fitting = (begun: Rule, readings: typeof usual) => {
     const all = daysOf(begun, until, {});
@@ -458,7 +465,9 @@ export function fitCount(s: Schedule, text: string, freeDays: FreeDays, known?: 
   const isListed = asStated.except?.some((d) => !mayFollow(d, freeDays));
   const rules = isListed ? [asStated, rule] : [rule, asStated];
   const [fit] = [...earlierDays(rule, text), s.from].flatMap((from) =>
-    [usual, [none, early]].flatMap((readings) => rules.flatMap((r) => fitting({ ...r, from }, readings) ?? [])),
+    [usual, [none, early], carnival].flatMap((readings) =>
+      rules.flatMap((r) => fitting({ ...r, from }, readings) ?? []),
+    ),
   );
   if (fit) return { ...fit, count };
   if (isStated && endsLater(s, until, text, freeDays)) return rule;

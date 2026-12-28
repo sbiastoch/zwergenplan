@@ -819,6 +819,26 @@ describe("Plan 0079", () => {
     expect(days(fitCount(wednesdays, "02.12.–10.02. · 9 Einheiten", winter), winter)).toContain("2026-12-23");
   });
 
+  it("geht es sonst nicht auf, fällt Karneval aus, auch wenn der Ferienkalender dort nichts nennt", () => {
+    const rhineland = { "2027-01-06": "Weihnachtsferien", "2027-03-24": "Osterferien", "2027-03-26": "Karfreitag" };
+    const day = (iso: string) => iso.split("-").reverse().join(".");
+    const off = (weekday: "MO" | "TU" | "WE" | "TH" | "FR", from: string, until: string, count: number) => {
+      const fitted = fitCount(
+        silent({ weekdays: [weekday], from, until }),
+        `${day(from)} - ${day(until)} (${count} Termine)`,
+        rhineland,
+      );
+      return fitted.kind === "dates" ? "" : [fitted.until, ...(fitted.except ?? [])].join(" ohne ");
+    };
+    expect(off("TU", "2027-01-12", "2027-02-16", 5)).toBe("2027-02-16 ohne 2027-02-09");
+    expect(off("MO", "2027-01-11", "2027-02-15", 5)).toBe("2027-02-15 ohne 2027-02-08");
+    expect(off("TH", "2027-01-14", "2027-03-18", 9)).toBe("2027-03-18 ohne 2027-02-04");
+    expect(off("FR", "2027-01-08", "2027-03-12", 9)).toBe("2027-03-12 ohne 2027-02-05");
+    // Aschermittwoch gehört nicht dazu, und wer an Karneval offen hat, zählt den Tag mit
+    expect(off("WE", "2027-01-13", "2027-02-17", 5)).toBe("2027-02-17");
+    expect(off("TU", "2027-01-12", "2027-02-16", 6)).toBe("2027-02-16");
+  });
+
   it("lasting: füllt nur, was fehlt, und nicht über Mitternacht", () => {
     const open = weekly({ start: "10:00", end: undefined });
     expect(lasting(open, 45)).toMatchObject({ end: "10:45" });
