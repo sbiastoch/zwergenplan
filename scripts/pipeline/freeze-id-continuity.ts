@@ -28,6 +28,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
 import { parse, stringify } from "yaml";
+import { inNetwork } from "../../src/domain/regions.ts";
 import { OffersFile, ProvidersFile } from "../../src/domain/schema.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { ROOT } from "./io/files.ts";
@@ -55,12 +56,15 @@ const today = after.horizon.from;
 const span = nightlyWindow(today).freeDaysSpan;
 const freeDays = await freeDaysIn("vgn")(span.from, span.to);
 
+/** nur `vgn`: Katalog und Lesungen sind allen Netzen gemeinsam (Plan 0078, E3) */
+const own = new Set(inNetwork(ProvidersFile.parse(parse(show(commit, "data/providers.yaml"))), "vgn").map((p) => p.id));
 const raws: Record<string, unknown> = {};
 for (const f of run("ls-tree", "--name-only", `${commit}:data/raw`)
   .split("\n")
   .filter((n) => n.endsWith(".json"))
   .sort()) {
   const id = f.slice(0, -".json".length);
+  if (!own.has(id)) continue;
   if (!only || only.includes(id)) raws[id] = JSON.parse(show(commit, `data/raw/${f}`));
 }
 const unknown = only?.filter((id) => !(id in raws)) ?? [];
@@ -87,8 +91,11 @@ const restingOf = (text: string) => {
   const file = RestingFile.parse(JSON.parse(text));
   return JSON.stringify({ ...file, entries: shorten(file.entries) });
 };
-const catalogOf = (text: string) =>
-  only ? stringify(ProvidersFile.parse(parse(text)).filter((p) => only.includes(p.id))) : text;
+const catalogOf = (text: string) => {
+  const catalog = ProvidersFile.parse(parse(text));
+  if (!only && own.size === catalog.length) return text;
+  return stringify(catalog.filter((p) => own.has(p.id) && (!only || only.includes(p.id))));
+};
 
 const gz = (name: string, text: string) => {
   const bytes = gzipSync(text, { level: 9 });

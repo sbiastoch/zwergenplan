@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
+import { dataPath } from "../../../src/domain/data-path.ts";
+import { NETWORK_IDS, type NetworkId, REGION_IDS, type RegionId } from "../../../src/domain/regions.ts";
 import {
   type OffersFile,
   OffersFile as OffersFileSchema,
@@ -13,7 +14,7 @@ import {
 } from "../../../src/domain/schema.ts";
 import { DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { IdAcceptance, ProviderRaw } from "../lib/raw.ts";
-import { parseResting, type RestingFile } from "../lib/resting.ts";
+import { parseResting, type RestingFile, RestingFile as RestingFileSchema } from "../lib/resting.ts";
 import type { RejectedPage } from "../lib/running-courses.ts";
 
 export const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
@@ -134,6 +135,18 @@ export function writeResting(file: RestingFile, target: string): void {
     `{\n  "generatedAt": ${JSON.stringify(file.generatedAt)},\n  "entries": [${entries ? `\n${entries}\n  ` : ""}]\n}\n`,
   );
   renameSync(tmp, target);
+}
+
+/** Vergebene und ruhende IDs aller anderen Netze (Plan 0078, E3): Der Build meidet sie, mehr liest er von ihnen nicht */
+export function takenIds(dataDir: string, network: NetworkId): string[] {
+  return NETWORK_IDS.filter((n) => n !== network).flatMap((n) => {
+    const file = (name: Parameters<typeof dataPath>[1]) => join(dataDir, dataPath(n, name));
+    // eine kaputte Ruhe ist hier ein Fehler: Eine doppelte ID fiele sonst erst beim Veröffentlichen auf
+    const resting = existsSync(file("ruhend.json"))
+      ? RestingFileSchema.parse(readJson(file("ruhend.json"))).entries
+      : [];
+    return [...(readPreviousOffers(file("offers.json"))?.offers ?? []), ...resting].map((x) => x.id);
+  });
 }
 
 export function readPreviousOffers(file: string = OFFERS): OffersFile | undefined {

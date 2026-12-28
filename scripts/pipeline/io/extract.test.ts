@@ -39,7 +39,7 @@ const extractor = (partMaxChars?: number, effort?: "high") =>
     fallbackModel: "sonnet",
     bin: BIN,
     env: { PATH: process.env["PATH"] ?? "", HOME: scratch, CLAUDE_CODE_OAUTH_TOKEN: "tok" },
-    freeDays: async () => ({}),
+    freeDays: () => async () => ({}),
     ...(partMaxChars ? { partMaxChars } : {}),
   });
 const input = (text: string) => ({
@@ -165,6 +165,26 @@ describe("createExtractor (Fake-CLI)", () => {
     expect(r.calls.map((c) => c.part)).toEqual(["1/2", "2/2"]);
     for (const c of [a, b])
       expect(c.seen().stdin).toMatch(/x{300}\n\n## Seite 3: .*\nVom 15\.01\.2027 bis zum 09\.04\.2027/);
+  });
+
+  it("Ferien aus dem Netz des Anbieters, je Netz und Stichtag einmal geladen (ADR 0032, Punkt 6)", async () => {
+    const loads: string[][] = [];
+    const extract = createExtractor({
+      model: "haiku",
+      fallbackModel: "sonnet",
+      bin: BIN,
+      env: { PATH: process.env["PATH"] ?? "", HOME: scratch, CLAUDE_CODE_OAUTH_TOKEN: "tok" },
+      freeDays: (network) => async (from, to) => {
+        loads.push([network, from, to]);
+        return {};
+      },
+    });
+    for (const region of ["nuernberg", "fuerth", "duesseldorf"] as const)
+      await extract({ ...input(page(control([]).line)), provider: { ...provider, region } }, signal);
+    expect(loads).toEqual([
+      ["vgn", "2025-10-05", "2028-10-05"],
+      ["vrr", "2025-10-05", "2028-10-05"],
+    ]);
   });
 
   it("ein Beginn auf der Detailseite ist belegt, ohne sie gilt der Kurs als regelmäßig (Plan 0070, E2)", async () => {

@@ -79,7 +79,7 @@ function stock() {
     fallbackModel: "haiku",
     bin: FAKE_CLI,
     env: { PATH: process.env["PATH"] ?? "", HOME: root, CLAUDE_CODE_OAUTH_TOKEN: "tok" },
-    freeDays: async () => ({}),
+    freeDays: () => async () => ({}),
   });
 
   /** `second`: der Kurs auf Seite 2 oder der Status, mit dem sie ausfällt */

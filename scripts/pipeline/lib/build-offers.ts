@@ -99,6 +99,8 @@ export interface BuildInput {
   keepRunning?: { raws: Readonly<Record<string, ProviderRaw>>; rejected: readonly RejectedPage[] } | undefined;
   /** Batches aus Einheiten, die dieser Lauf ganz neu las: Dort gilt, was er neu formuliert (Plan 0071, E10) */
   freshBatches?: ReadonlySet<string> | undefined;
+  /** vergebene und ruhende IDs anderer Netze (Plan 0078, E3) */
+  takenIds?: readonly string[] | undefined;
 }
 
 /** Datenhorizont von `data/offers.json` im Nachtlauf: heute + 12 Monate (Plan 0032, E5; ADR 0003 bisher 4). */
@@ -275,6 +277,8 @@ export function buildFromState(o: {
   keepRunning?: false;
   /** Einheiten, deren Seite der Lauf ganz neu las (`rereadUnits`): Dort gilt, was er neu formuliert (Plan 0071, E10) */
   newVersion?: ReadonlyMap<string, ReadonlySet<string>>;
+  /** vergebene und ruhende IDs anderer Netze (Plan 0078, E3); Vergleichsbuilds brauchen sie nicht, sie schreiben nichts */
+  takenIds?: readonly string[];
 }): {
   file?: OffersFile;
   report: BuildReport;
@@ -316,6 +320,7 @@ export function buildFromState(o: {
     ...(o.resting ? { resting: o.resting } : {}),
     ...(o.keepRunning === false ? {} : { keepRunning: { raws: o.raws, rejected } }),
     freshBatches,
+    takenIds: o.takenIds,
   });
   return { ...built, notes, unitOf };
 }
@@ -943,6 +948,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     providers: input.providers,
     horizon: input.horizon,
     resting,
+    taken: input.takenIds,
   });
   assigned.offers.forEach((o, i) => {
     const c = deduped.kept[assigned.sources[i] ?? -1];

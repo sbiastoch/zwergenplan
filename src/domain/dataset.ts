@@ -5,7 +5,7 @@
 import { withFoundVenues } from "./found-venues.ts";
 import { inBounds } from "./geo.ts";
 import { MAX_PUBLIC_ID_SEED, nextPublicId, SHORT_ID_PATTERN, shortId } from "./ids.ts";
-import { REGIONS } from "./regions.ts";
+import { inNetwork, type NetworkId, REGIONS } from "./regions.ts";
 import { type OffersFile, OffersFile as OffersFileSchema, type Provider, ProvidersFile } from "./schema.ts";
 import { vidsIn } from "./vid.ts";
 
@@ -19,6 +19,18 @@ export interface DatasetSummary {
 
 /** Live-Stand zum Vergleich; einer von vor Plan 0067 nennt `activeProviders` noch nicht */
 export type DeployedSummary = Pick<DatasetSummary, "offers"> & Partial<DatasetSummary>;
+
+/** Live-Stand eines Netzes aus `meta.json`; einer von vor Plan 0078 nennt keine Netze und war ganz `vgn` */
+export const deployedOf = (
+  meta: (DeployedSummary & { netze?: Partial<Record<NetworkId, DeployedSummary>> }) | undefined,
+  network: NetworkId,
+): DeployedSummary | undefined => (meta?.netze ? meta.netze[network] : network === "vgn" ? meta : undefined);
+
+/** Netze, die live sind und im neuen Stand ganz fehlen: Auch ein unsichtbares darf nicht still verschwinden */
+export const missingNetworks = (meta: Parameters<typeof deployedOf>[0], networks: readonly NetworkId[]): string[] =>
+  Object.keys(meta?.netze ?? {})
+    .filter((n) => !networks.some((x) => x === n))
+    .map((n) => `Netz ${n} ist live, sein Bestand fehlt`);
 
 export type ValidationResult =
   | { ok: true; providers: Provider[]; offers: OffersFile; summary: DatasetSummary }
@@ -139,6 +151,48 @@ export function validateDataset(rawProviders: unknown, rawOffers: unknown): Vali
       generatedAt: file.generatedAt,
     },
   };
+}
+
+/**
+ * Bestand eines Netzes (Plan 0078, E3): Der Katalog ist gemeinsam und wird ganz geprüft, zurück kommen nur die Einträge
+ * des Netzes. Ein Angebot eines Anbieters aus einem anderen Netz stünde in der falschen Stadt.
+ */
+export function ofNetwork(result: ValidationResult, network: NetworkId): ValidationResult {
+  if (!result.ok) return result;
+  const providers = inNetwork(result.providers, network);
+  const ids = new Set(providers.map((p) => p.id));
+  const errors = result.offers.offers.flatMap((o) =>
+    ids.has(o.providerId) ? [] : [`Angebot ${o.id}: ${o.providerId} gehört nicht zum Netz ${network}`],
+  );
+  if (errors.length > 0) return { ok: false, errors };
+  return { ...result, providers, summary: { ...result.summary, providers: providers.length } };
+}
+
+/** Vergebene und ruhende IDs je Netz: keine zweimal, weder in einem Netz noch über alle (ADR 0041; Plan 0078, E3) */
+export function idIssues(stocks: ReadonlyArray<{ label: string; ids: readonly string[] }>): string[] {
+  const owner = new Map<string, string>();
+  return stocks.flatMap(({ label, ids }) =>
+    ids.flatMap((id) => {
+      const first = owner.get(id);
+      if (first === undefined) owner.set(id, label);
+      return first === undefined ? [] : [`${label}: ID ${id} steht schon in ${first}`];
+    }),
+  );
+}
+
+/** Zahlen über alle Netze für `meta.json`; der Stand ist der des ältesten */
+export function sumOf(summaries: readonly DatasetSummary[]): DatasetSummary {
+  const [first, ...rest] = summaries;
+  if (!first) throw new Error("kein Netz mit Daten");
+  return rest.reduce(
+    (a, b) => ({
+      offers: a.offers + b.offers,
+      providers: a.providers + b.providers,
+      activeProviders: a.activeProviders + b.activeProviders,
+      generatedAt: Date.parse(b.generatedAt) < Date.parse(a.generatedAt) ? b.generatedAt : a.generatedAt,
+    }),
+    first,
+  );
 }
 
 /**

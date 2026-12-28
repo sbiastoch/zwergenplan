@@ -2,7 +2,9 @@
  * Was die Oberfläche lädt (public/data/site.json): geprüfte Angebote, denormalisiert um
  * Anbietername und Ort. Die UI importiert hieraus nur Typen – kein zod im Client-Bundle.
  */
+import type { DatasetSummary } from "./dataset.ts";
 import type { GeoPoint } from "./geo.ts";
+import type { NetworkId } from "./regions.ts";
 import type { Offer, OffersFile, Provider, Venue } from "./schema.ts";
 
 /** `providerId` ist hier die `publicId` des Anbieters, nicht die Katalog-ID (ADR 0022); `venueId` bleibt intern. */
@@ -50,6 +52,8 @@ export interface SiteMeta {
   activeProviders: number;
   generatedAt: string;
   commit: string;
+  /** dieselben Zahlen je Netz (Plan 0078, E3); oben steht die Summe */
+  netze: Partial<Record<NetworkId, DatasetSummary>>;
 }
 
 /** Schema-Minimum einer Adresse (`Venue.address`); site-data.test.ts hält beide Werte gleich. */

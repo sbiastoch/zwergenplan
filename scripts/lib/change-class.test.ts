@@ -51,6 +51,8 @@ describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
   it.each([
     "data/offers.json",
     "data/ruhend.json",
+    "data/netze/vrr/offers.json",
+    "data/netze/vrr/ruhend.json",
     "data/raw/fbs-nuernberg.json",
     "data/discover/nuernberg.json",
     "data/kosten.csv",

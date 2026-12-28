@@ -352,7 +352,7 @@ const TimetableTrip = z
 /**
  * Fahrplanauszug für die Wegzeit (Plan 0009, E4; ADR 0011): ein Referenz-Dienstag, Fahrten eines Netzes,
  * Abfahrtsfenster. Erzeugt von `pnpm pipeline oepnv` aus den Soll-Daten des Verbunds, ein Auszug je Netz
- * (`timetablePath`, Plan 0078, E3). Geprüft wird über `timetableSchema(network)`, das die Steige gegen die
+ * (`dataPath`, Plan 0078, E3). Geprüft wird über `timetableSchema(network)`, das die Steige gegen die
  * bbox des Netzes hält (E3).
  */
 const TimetableBase = z

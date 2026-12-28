@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkPlausibility, validateDataset } from "./dataset.ts";
+import { checkPlausibility, deployedOf, idIssues, missingNetworks, sumOf, validateDataset } from "./dataset.ts";
 import { rawFixtures } from "./test-fixtures.ts";
 import { CATEGORIES, categoriesOf, TOPIC_CATEGORIES } from "./topics.ts";
 
@@ -512,5 +512,58 @@ describe("Hauptkategorie category (Plan 0037, E1)", () => {
     const r = withCategory(old);
     expect(errorsOf(r)).toBe("");
     expect(r.ok && r.offers.offers[0]?.category).toBe(folded);
+  });
+});
+
+describe("Zahlen und IDs je Netz (Plan 0078, E3)", () => {
+  const vgn = { offers: 379, providers: 91, activeProviders: 64, generatedAt: "2026-12-28T15:53:52+01:00" };
+  const vrr = { offers: 40, providers: 9, activeProviders: 8, generatedAt: "2026-12-28T05:00:00Z" };
+
+  it("sumOf zählt zusammen und nennt den ältesten Stand", () => {
+    expect(sumOf([vgn])).toEqual(vgn);
+    expect(sumOf([vgn, vrr])).toEqual({
+      offers: 419,
+      providers: 100,
+      activeProviders: 72,
+      generatedAt: "2026-12-28T05:00:00Z",
+    });
+  });
+
+  it("deployedOf: ein Live-Stand von vor den Netzen war ganz vgn", () => {
+    expect(deployedOf(vgn, "vgn")).toEqual(vgn);
+    expect(deployedOf(vgn, "vrr")).toBeUndefined();
+    const meta = { ...sumOf([vgn, vrr]), netze: { vgn, vrr } };
+    expect(deployedOf(meta, "vgn")).toEqual(vgn);
+    expect(deployedOf(meta, "vrr")).toEqual(vrr);
+    expect(deployedOf(undefined, "vgn")).toBeUndefined();
+  });
+
+  it("ein kleines Netz, das wegbricht, fällt trotz der Summe auf", () => {
+    const now = new Date("2026-12-28T18:00:00Z");
+    const meta = { ...sumOf([vgn, vrr]), netze: { vgn, vrr } };
+    const r = checkPlausibility({ ...vrr, offers: 10 }, deployedOf(meta, "vrr"), { fixture: false, now });
+    expect(r.errors).toEqual(["Angebote eingebrochen: 40 → 10 (> 50 %)"]);
+  });
+
+  it("ein Netz, das live ist und ganz fehlt, ist ein Fehler", () => {
+    const meta = { ...sumOf([vgn, vrr]), netze: { vgn, vrr } };
+    expect(missingNetworks(meta, ["vgn"])).toEqual(["Netz vrr ist live, sein Bestand fehlt"]);
+    expect(missingNetworks(meta, ["vgn", "vrr"])).toEqual([]);
+    expect(missingNetworks(vgn, ["vgn"])).toEqual([]);
+  });
+
+  it("idIssues: keine ID zweimal, weder in einem Netz noch über alle", () => {
+    expect(
+      idIssues([
+        { label: "a", ids: ["x", "y"] },
+        { label: "b", ids: ["z"] },
+      ]),
+    ).toEqual([]);
+    expect(
+      idIssues([
+        { label: "offers.json", ids: ["x"] },
+        { label: "netze/vrr/ruhend.json", ids: ["x"] },
+      ]),
+    ).toEqual(["netze/vrr/ruhend.json: ID x steht schon in offers.json"]);
   });
 });

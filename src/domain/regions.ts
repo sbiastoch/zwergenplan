@@ -178,6 +178,10 @@ export function regionsOf(network: NetworkId): RegionId[] {
   return REGION_IDS.filter((id) => REGIONS[id].network === network);
 }
 
+/** Katalog-Einträge eines Netzes */
+export const inNetwork = <T extends { region: RegionId }>(entries: readonly T[], network: NetworkId): T[] =>
+  entries.filter((e) => networkOf(e.region) === network);
+
 /** Regionen, die die Website zeigt */
 export const PUBLIC_REGIONS: Partial<Record<RegionId, Region>> = Object.fromEntries(
   REGION_IDS.filter((id) => NETWORKS[REGIONS[id].network].isPublic).map((id) => [id, REGIONS[id]]),

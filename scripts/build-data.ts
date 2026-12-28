@@ -4,7 +4,7 @@
  *   public/data/anbieter.json (Anbieterübersicht, lädt erst beim Öffnen; Plan 0010, E6),
  *   public/data/wegzeit.json (Wegzeit-Tabelle aus dem Fahrplanauszug, Plan 0009, E5/E7) und
  *   public/data/linien.json (Linien je Zelle der Tabelle, Plan 0012, E7); weitere Netze mit Angeboten
- *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3),
+ *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre site.json und anbieter.json,
  *   public/a/<id>/, public/p/<publicId>/, public/404.html (Vorschauseiten zum Teilen, Plan 0026, ADR 0020/0022),
  *   public/impressum/index.html (Impressum und Datenschutz, Plan 0034)
  * Ungültige Daten, ein ungültiger oder fehlender Auszug → Exit 1 → kein Build, kein Deploy
@@ -16,24 +16,38 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { siteDataPath } from "../src/domain/data-path.ts";
+import { sumOf } from "../src/domain/dataset.ts";
 import { DISTRICTS_BY_REGION } from "../src/domain/districts.ts";
 import { icsContextFor, icsForSeries, icsForSession } from "../src/domain/ics.ts";
 import { seriesIcsPath, sessionIcsPath } from "../src/domain/ics-paths.ts";
-import { NETWORK_IDS, networkOf, regionsOf } from "../src/domain/regions.ts";
+import { NETWORK_IDS, NETWORKS, regionsOf } from "../src/domain/regions.ts";
 import { IMPRINT_PATH } from "../src/domain/share.ts";
 import { type SiteMeta, toProviderDirectory, toSiteData } from "../src/domain/site-data.ts";
 import { decodeTransitTable, INSIDE_METERS } from "../src/domain/transit.ts";
-import { dataSource, loadDataset, loadTimetable, ROOT, TIMETABLE_REQUIRED, timetableIssues } from "./lib/load-data.ts";
+import {
+  dataSource,
+  loadDataset,
+  loadTimetable,
+  networksWithData,
+  ROOT,
+  TIMETABLE_REQUIRED,
+  timetableIssues,
+} from "./lib/load-data.ts";
 import { checkSharePages, imprintPage, notFoundPage, offerSharePage, providerSharePage } from "./lib/share-pages.ts";
 import { accessIssues, transitGates } from "./transit/gates.ts";
-import { buildTransitTables, bytesPerCell, cityPrefixes, perCellIssues } from "./transit/table.ts";
+import { buildTransitTables, bytesPerCell, cityPrefixes, MAX_BYTES_PER_CELL, perCellIssues } from "./transit/table.ts";
 
 const source = dataSource();
-const result = loadDataset(source);
-if (!result.ok) {
-  console.error(`✗ Daten ungültig (${source}):\n  ${result.errors.join("\n  ")}`);
-  process.exit(1);
-}
+/** Bestand je Netz (Plan 0078, E3); `vgn` steht immer vorn */
+const stocks = networksWithData(source).map((network) => {
+  const result = loadDataset(source, network);
+  if (!result.ok) {
+    console.error(`✗ Daten ungültig (${source}, ${network}):\n  ${result.errors.join("\n  ")}`);
+    process.exit(1);
+  }
+  const site = toSiteData(result.providers, result.offers);
+  return { network, site, directory: toProviderDirectory(result.providers, site.generatedAt), summary: result.summary };
+});
 
 const publicDir = fileURLToPath(new URL("public/", ROOT));
 // angebot/ und anbieter/ (vor ADR 0022) bleiben in der Liste: Ein bestehender Checkout behielte sonst veraltete Seiten,
@@ -48,42 +62,50 @@ function write(relPath: string, content: string) {
   writeFileSync(file, content);
 }
 
-const site = toSiteData(result.providers, result.offers);
 let commit = "unbekannt";
 try {
   commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim();
 } catch {
   // außerhalb eines Repos (z. B. Tarball) – unkritisch
 }
-const meta: SiteMeta = { ...result.summary, commit };
-write("data/site.json", JSON.stringify(site));
+const meta: SiteMeta = {
+  ...sumOf(stocks.map((s) => s.summary)),
+  commit,
+  netze: Object.fromEntries(stocks.map((s) => [s.network, s.summary])),
+};
 write("data/meta.json", `${JSON.stringify(meta, null, 2)}\n`);
-// derselbe Datenstand wie site.json: Weicht er im Browser ab, lädt ensureFresh einmal neu (src/data/providers.ts)
-const directory = toProviderDirectory(result.providers, site.generatedAt);
-// Übergang (Plan 0030, Review M1): Ein Tab, der seit dem Deploy sichtbar blieb, läuft noch mit altem Code, der
-// `[...provider.topics]` rechnet. Erst `watchFreshness` hebt ihn auf neuen Code. Das leere Feld bleibt deshalb bis
-// frühestens einen Tag nach dem Deploy stehen (Restpunkt in docs/ideas.md).
-const legacyDirectory = { ...directory, providers: directory.providers.map((p) => ({ ...p, topics: [] })) };
-write("data/anbieter.json", JSON.stringify(legacyDirectory));
+for (const { network, site, directory } of stocks) {
+  write(`data/${siteDataPath(network, "site.json")}`, JSON.stringify(site));
+  // derselbe Datenstand wie site.json: Weicht er im Browser ab, lädt ensureFresh einmal neu (src/data/providers.ts)
+  // Übergang (Plan 0030, Review M1): Ein Tab, der seit dem Deploy sichtbar blieb, läuft noch mit altem Code, der
+  // `[...provider.topics]` rechnet. Erst `watchFreshness` hebt ihn auf neuen Code. Das leere Feld bleibt deshalb bis
+  // frühestens einen Tag nach dem Deploy stehen (Restpunkt in docs/ideas.md).
+  const legacyDirectory = { ...directory, providers: directory.providers.map((p) => ({ ...p, topics: [] })) };
+  write(`data/${siteDataPath(network, "anbieter.json")}`, JSON.stringify(legacyDirectory));
+}
 
 let files = 0;
-for (const offer of site.offers) {
-  const ctx = icsContextFor(offer, site.generatedAt);
-  write(seriesIcsPath(offer), icsForSeries(offer, ctx));
-  files++;
-  if (offer.format === "regelmaessig") {
-    for (const session of offer.sessions) {
-      write(sessionIcsPath(offer, session), icsForSession(offer, session, ctx));
-      files++;
+for (const { site } of stocks) {
+  for (const offer of site.offers) {
+    const ctx = icsContextFor(offer, site.generatedAt);
+    write(seriesIcsPath(offer), icsForSeries(offer, ctx));
+    files++;
+    if (offer.format === "regelmaessig") {
+      for (const session of offer.sessions) {
+        write(sessionIcsPath(offer, session), icsForSession(offer, session, ctx));
+        files++;
+      }
     }
   }
 }
 
-// Vorschauseiten zum Teilen (Plan 0026, E2): aus denselben Daten, „jetzt“ = generatedAt
-const pages = [
+// Vorschauseiten zum Teilen (Plan 0026, E2): aus denselben Daten, „jetzt“ = generatedAt. Nur für öffentliche Netze:
+// Die Seiten nennen Angebote für Suchmaschinen und Links (Plan 0078, E7)
+const shared = stocks.filter((s) => NETWORKS[s.network].isPublic);
+const pages = shared.flatMap(({ site, directory }) => [
   ...site.offers.map((offer) => offerSharePage(offer, site.generatedAt)),
   ...directory.providers.map((provider) => providerSharePage(provider, site.offers, site.generatedAt)),
-];
+]);
 const pageErrors = checkSharePages(pages);
 if (pageErrors.length > 0) {
   console.error(`✗ Vorschauseiten (Fehler im Generator, Plan 0026, E4):\n  ${pageErrors.join("\n  ")}`);
@@ -92,17 +114,17 @@ if (pageErrors.length > 0) {
 for (const page of pages) write(page.path, page.html);
 write("404.html", notFoundPage());
 write(`${IMPRINT_PATH}index.html`, imprintPage());
+const sum = (of: (stock: (typeof stocks)[number]) => number) => stocks.reduce((n, s) => n + of(s), 0);
 const largest = Math.max(...pages.map((p) => new TextEncoder().encode(p.html).length));
 
 console.log(
-  `✓ Daten (${source}): ${meta.offers} Angebote, ${meta.providers} Katalog-Einträge (${directory.providers.length} Anbieter), ${files} ICS-Dateien`,
+  `✓ Daten (${source}): ${meta.offers} Angebote, ${meta.providers} Katalog-Einträge (${sum((x) => x.directory.providers.length)} Anbieter), ${files} ICS-Dateien`,
 );
 console.log(
-  `✓ Vorschauseiten: ${site.offers.length} Angebote, ${directory.providers.length} Anbieter, größte ${(largest / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} kB`,
+  `✓ Vorschauseiten: ${pages.length} Angebote und Anbieter, größte ${(largest / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} kB`,
 );
 
 // Eine Tabelle je Netz (Plan 0078): Auszug des Netzes, Orte der Angebote seiner Regionen, Zeilen aus deren Kreisen
-const regionOf = new Map(result.providers.flatMap((p) => (p.role === "anbieter" ? [[p.publicId, p.region]] : [])));
 for (const network of NETWORK_IDS) {
   const timetable = loadTimetable(source, network);
   const timetableCheck = timetableIssues(timetable, { required: TIMETABLE_REQUIRED });
@@ -112,10 +134,7 @@ for (const network of NETWORK_IDS) {
     process.exit(1);
   }
   if (timetable.kind !== "ok") continue;
-  const places = site.offers.flatMap((o) => {
-    const region = regionOf.get(o.providerId);
-    return region !== undefined && networkOf(region) === network ? [o.venue.geo] : [];
-  });
+  const places = stocks.find((x) => x.network === network)?.site.offers.map((o) => o.venue.geo) ?? [];
   const started = performance.now();
   const { table, lines, stats } = buildTransitTables(timetable.timetable, places, cityPrefixes(network));
   const seconds = (performance.now() - started) / 1000;
@@ -143,7 +162,7 @@ for (const network of NETWORK_IDS) {
     };
     const fmt = (v: number) => v.toLocaleString("de-DE", { maximumFractionDigits: 2 });
     console.log(`✓ Byte je Zelle (gzip): Tabelle ${fmt(perCell.table)}, Linien ${fmt(perCell.lines)}`);
-    const issues = perCellIssues(perCell);
+    const issues = perCellIssues(perCell, MAX_BYTES_PER_CELL[network]);
     if (issues.length > 0) {
       console.error(`✗ ${issues.join("\n✗ ")}`);
       process.exit(1);

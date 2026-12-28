@@ -6,18 +6,18 @@
 import { execFileSync } from "node:child_process";
 import { parse } from "yaml";
 import type { z } from "zod";
+import { dataPath } from "../../../src/domain/data-path.ts";
+import { inNetwork, type NetworkId } from "../../../src/domain/regions.ts";
 import { OffersFile, ProvidersFile } from "../../../src/domain/schema.ts";
 import { withoutGitEnv } from "../../lib/git-env.ts";
-import { ProviderRaw } from "../lib/raw.ts";
+import { ProviderRaw, rawsOf } from "../lib/raw.ts";
 import type { HistoryNight } from "../lib/replay.ts";
 import { RestingFile } from "../lib/resting.ts";
 import { ROOT } from "./files.ts";
 
 /** So beginnt der Betreff jedes Nachtlaufs (`nightlyCommitMessage` in `lib/report.ts`) */
 const SUBJECT = "data: Nachtlauf";
-const OFFERS = "data/offers.json";
 const CATALOG = "data/providers.yaml";
-const RESTING = "data/ruhend.json";
 const RAW = /^data\/raw\/(.+)\.json$/;
 // eine Nacht sind rund 4 MB, der Standardpuffer von execFileSync (1 MB) reicht nicht
 const MAX_BUFFER = 256 * 1024 * 1024;
@@ -36,11 +36,22 @@ const git = (cwd: string, args: readonly string[], input = ""): Buffer =>
  * Nachtläufe im Zeitraum, der älteste zuerst. `since` und `until` sind Anfänge von ISO-Zeitpunkten in UTC, beide
  * einschließlich: `until: "2026-12-26"` nimmt den ganzen Tag.
  */
-export function nightCommits(o: { since: string; until?: string | undefined; cwd?: string }): NightCommit[] {
+export function nightCommits(o: {
+  since: string;
+  until?: string | undefined;
+  cwd?: string;
+  network?: NetworkId;
+}): NightCommit[] {
   const cwd = o.cwd ?? ROOT;
   if (git(cwd, ["rev-parse", "--is-shallow-repository"]).toString("utf8").trim() === "true")
     throw new Error("flacher Klon: Nächte fehlten, ohne dass man es sähe; erst `git fetch --unshallow`");
-  return git(cwd, ["log", "--reverse", "--format=%H%x09%aI%x09%s", "--", OFFERS])
+  return git(cwd, [
+    "log",
+    "--reverse",
+    "--format=%H%x09%aI%x09%s",
+    "--",
+    `data/${dataPath(o.network ?? "vgn", "offers.json")}`,
+  ])
     .toString("utf8")
     .split("\n")
     .flatMap((line) => {
@@ -77,7 +88,13 @@ function checked<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
 }
 
 /** Stände der Commits, einer nach dem anderen gelesen: Es liegt nie mehr als eine Nacht im Speicher */
-export function* readNights(commits: readonly NightCommit[], cwd: string = ROOT): Generator<HistoryNight> {
+export function* readNights(
+  commits: readonly NightCommit[],
+  cwd: string = ROOT,
+  network: NetworkId = "vgn",
+): Generator<HistoryNight> {
+  const OFFERS = `data/${dataPath(network, "offers.json")}`;
+  const RESTING = `data/${dataPath(network, "ruhend.json")}`;
   let known: ReadonlyMap<string, ProviderRaw> = new Map();
   for (const { sha } of commits) {
     const files = git(cwd, ["ls-tree", "-r", "-z", sha, "--", "data/raw", OFFERS, CATALOG, RESTING])
@@ -110,10 +127,11 @@ export function* readNights(commits: readonly NightCommit[], cwd: string = ROOT)
       raws[id] = raw;
     }
     known = seen;
+    const catalog = checked(ProvidersFile, parse(text(CATALOG)), where(CATALOG));
     yield {
       commit: sha.slice(0, 8),
-      raws,
-      catalog: checked(ProvidersFile, parse(text(CATALOG)), where(CATALOG)),
+      raws: rawsOf(catalog, network, raws),
+      catalog: inNetwork(catalog, network),
       offers: checked(OffersFile, JSON.parse(text(OFFERS)), where(OFFERS)),
       ...(texts.has(RESTING) ? { resting: checked(RestingFile, JSON.parse(text(RESTING)), where(RESTING)) } : {}),
     };

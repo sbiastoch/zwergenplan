@@ -3,8 +3,11 @@
  * Nachtlauf (`createExtractor`) bewerten, Details nach `runs/eval-<datum>-<modell>/`, eine Zeile in
  * `evals/results.md`. Dazu `freezeCase`: Vorlage für einen Fall aus einem frischen Abruf. Bewertung: `lib/eval-score.ts`.
  */
+
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { dataPath } from "../../../src/domain/data-path.ts";
+import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { addMonths, fromBerlinLocal } from "../../../src/domain/time.ts";
 import {
@@ -67,13 +70,14 @@ export function loadCases(only?: readonly string[], dir: string = CASES_DIR): Lo
 }
 
 /** Freie Tage wie im Extraktor (`io/extract.ts`): ein Jahr zurück, zwei voraus, je Stichtag einmal geladen. */
-function freeDaysLoader(): (today: string) => Promise<Record<string, string>> {
+function freeDaysLoader(): (today: string, network: NetworkId) => Promise<Record<string, string>> {
   const cache = new Map<string, Promise<Record<string, string>>>();
-  return (today) => {
-    const hit = cache.get(today);
+  return (today, network) => {
+    const key = `${network} ${today}`;
+    const hit = cache.get(key);
     if (hit) return hit;
-    const loading = freeDaysIn("vgn")(addMonths(today, -12), addMonths(today, 24));
-    cache.set(today, loading);
+    const loading = freeDaysIn(network)(addMonths(today, -12), addMonths(today, 24));
+    cache.set(key, loading);
     return loading;
   };
 }
@@ -101,7 +105,7 @@ export async function runEval(o: {
   signal: AbortSignal;
   concurrency: number;
   onCase?: (r: CaseRun) => void;
-  freeDaysFor?: (today: string) => Promise<Record<string, string>>;
+  freeDaysFor?: (today: string, network: NetworkId) => Promise<Record<string, string>>;
 }): Promise<EvalRun> {
   const freeDaysFor = o.freeDaysFor ?? freeDaysLoader();
   const stop = new AbortController();
@@ -112,7 +116,7 @@ export async function runEval(o: {
   const worker = async () => {
     for (let c = queue.shift(); c && !signal.aborted; c = queue.shift()) {
       const { input, expected } = c;
-      const freeDays = await freeDaysFor(input.today);
+      const freeDays = await freeDaysFor(input.today, networkOf(input.catalog.region));
       const { answer, calls } = await extractUnits(c, o.extractor, signal, freeDays);
       if (answer.kind === "abort") {
         abort = answer.abort;
@@ -315,13 +319,14 @@ export async function freezeCase(o: {
     pageUrls: f.pages.map((p) => p.url),
     ...(before ? { before } : {}),
   });
-  const previous = readPreviousOffers();
+  const stock = join("data", dataPath(networkOf(provider.region), "offers.json"));
+  const previous = readPreviousOffers(join(ROOT, stock));
   const max = addMonths(o.today, 12);
   const to = previous && previous.horizon.to < max ? previous.horizon.to : max;
   const window = { from: o.today, to };
   const offers = toEvalOffers(previous?.offers.filter((x) => x.providerId === o.providerId) ?? [], window);
   const expected: EvalExpected = {
-    basis: `data/offers.json vom ${previous?.generatedAt ?? "(fehlt)"}, Entwurf – von Hand gegen input.json prüfen`,
+    basis: `${stock} vom ${previous?.generatedAt ?? "(fehlt)"}, Entwurf – von Hand gegen input.json prüfen`,
     window,
     offers,
   };

@@ -7,15 +7,17 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { SITE_URL } from "../site.config.ts";
-import { checkPlausibility, type DeployedSummary } from "../src/domain/dataset.ts";
-import { NETWORK_IDS } from "../src/domain/regions.ts";
+import { dataPath } from "../src/domain/data-path.ts";
+import { checkPlausibility, deployedOf, idIssues, missingNetworks } from "../src/domain/dataset.ts";
+import { NETWORK_IDS, type NetworkId } from "../src/domain/regions.ts";
 import { berlinIsoDate } from "../src/domain/time.ts";
 import {
   dataSource,
-  hiddenNetworkIssues,
   loadDataset,
   loadTimetable,
+  networksWithData,
   ROOT,
+  readCatalog,
   TIMETABLE_REQUIRED,
   timetableIssues,
 } from "./lib/load-data.ts";
@@ -28,17 +30,24 @@ import { duplicateUnitIds } from "./pipeline/lib/units.ts";
 import { timetableWarnings } from "./transit/freshness.ts";
 
 const source = dataSource();
-const result = loadDataset(source);
-if (!result.ok) {
-  console.error(`✗ Daten ungültig (${source}):\n  ${result.errors.join("\n  ")}`);
-  process.exit(1);
-}
+const networks = networksWithData(source);
+const stocks = networks.map((network) => {
+  const result = loadDataset(source, network);
+  if (!result.ok) {
+    console.error(`✗ Daten ungültig (${source}, ${network}):\n  ${result.errors.join("\n  ")}`);
+    process.exit(1);
+  }
+  return { network, ...result };
+});
+// Katalog und data/raw sind allen Netzen gemeinsam (Plan 0078, E3)
+const catalog = readCatalog(source);
+const anbieter = new Set(catalog.flatMap((p) => (p.role === "anbieter" ? [p.id] : [])));
 
-let deployed: DeployedSummary | undefined;
+let deployed: Parameters<typeof deployedOf>[0];
 if (process.argv.includes("--against-deployed")) {
   try {
     const res = await fetch(`${SITE_URL}data/meta.json`, { cache: "no-store" });
-    if (res.ok) deployed = (await res.json()) as DeployedSummary;
+    if (res.ok) deployed = (await res.json()) as typeof deployed;
     else console.log(`::warning::Kein deployter Stand unter ${SITE_URL} (HTTP ${res.status}), Plausibilität entfällt.`);
   } catch (e) {
     // Netzfehler sollen nicht jeden Deploy blockieren – aber sichtbar sein.
@@ -53,14 +62,6 @@ if (process.argv.includes("--against-deployed")) {
 function rawIssues(): string[] {
   const dir = new URL(source === "fixture" ? "tests/fixtures/raw/" : "data/raw/", ROOT);
   if (!existsSync(dir)) return [];
-  const anbieter = new Set(result.ok ? result.providers.filter((p) => p.role === "anbieter").map((p) => p.id) : []);
-  // Der Katalog ohne die gefundenen Orte, mit denen `validateDataset` ihn ergänzt
-  const found = result.ok
-    ? new Set(Object.values(result.offers.venues ?? {}).flatMap((vs) => vs.map((v) => v.id)))
-    : new Set();
-  const catalog = (result.ok ? result.providers : []).map((p) =>
-    p.role === "anbieter" ? { ...p, venues: p.venues.filter((v) => !found.has(v.id)) } : p,
-  );
   const issues: string[] = [];
   for (const f of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
     const id = f.slice(0, -".json".length);
@@ -102,7 +103,7 @@ function discoverIssues(): string[] {
     }
   }
   // zurückgenommene IDs nie neu vergeben, über jeden Weg (ADR 0022; Arch-Review S4b, M1)
-  if (result.ok) issues.push(...reservedConflicts(result.providers, states));
+  issues.push(...reservedConflicts(catalog, states));
   return issues;
 }
 
@@ -121,31 +122,26 @@ function acceptanceIssues(today: string): string[] {
   } catch (e) {
     return [`${label}: Lesefehler: ${(e as Error).message}`];
   }
-  const anbieter = new Set(result.ok ? result.providers.filter((p) => p.role === "anbieter").map((p) => p.id) : []);
   return idAcceptanceIssues(label, input, anbieter, today);
 }
 
 /**
- * Ruhende Angebote `data/ruhend.json` (Plan 0061, E2): Schema `RestingFile`. Fehlt die Datei, ist das kein Fehler
- * (der nächste Nachtlauf legt sie an); ungültig ist rot, auch wenn der Build dann ohne Ruhe weiterkäme.
+ * Ruhende Angebote `data/ruhend.json` (Plan 0061, E2), je Netz: Schema `RestingFile`. Fehlt die Datei, ist das kein
+ * Fehler (der nächste Nachtlauf legt sie an); ungültig ist rot, auch wenn der Build dann ohne Ruhe weiterkäme.
  */
-function restingIssues(): string[] {
-  const label = source === "fixture" ? "tests/fixtures/ruhend.json" : "data/ruhend.json";
+function restingOf(network: NetworkId): { label: string; ids: string[]; errors: string[] } {
+  const label = `${source === "fixture" ? "tests/fixtures" : "data"}/${dataPath(network, "ruhend.json")}`;
   const file = new URL(label, ROOT);
-  if (!existsSync(file)) return [];
+  const failed = (error: string) => ({ label, ids: [], errors: [`${label}: ${error}`] });
+  if (!existsSync(file)) return { label, ids: [], errors: [] };
   let value: unknown;
   try {
     value = JSON.parse(readFileSync(file, "utf8"));
   } catch (e) {
-    return [`${label}: kein JSON: ${e instanceof Error ? e.message : String(e)}`];
+    return failed(`kein JSON: ${e instanceof Error ? e.message : String(e)}`);
   }
   const parsed = parseResting(value);
-  if ("error" in parsed) return [`${label}: ${parsed.error}`];
-  // eine ruhende ID steht nie zugleich in offers.json (Arch-Review E2, m3)
-  const live = new Set(result.ok ? result.offers.offers.map((o) => o.id) : []);
-  return parsed.file.entries
-    .filter((e) => live.has(e.id))
-    .map((e) => `${label}: ID ${e.id} ruht und steht in offers.json`);
+  return "error" in parsed ? failed(parsed.error) : { label, ids: parsed.file.entries.map((e) => e.id), errors: [] };
 }
 
 /**
@@ -163,26 +159,39 @@ function evalWarnings(): string[] {
 
 const now = new Date();
 const fixture = source === "fixture";
-const plausibility = checkPlausibility(result.summary, deployed, { fixture, now });
+// je Netz: In der Summe fiele nicht auf, wenn ein kleines ganz wegbricht (Plan 0078, E3)
+const plausibility = stocks.map(({ network, summary }) => ({
+  network,
+  ...checkPlausibility(summary, deployedOf(deployed, network), { fixture, now }),
+}));
+const labelled = (kind: "errors" | "warnings") =>
+  plausibility.flatMap((p) => p[kind].map((text) => (p.network === "vgn" ? text : `${p.network}: ${text}`)));
+// eine ID steht nie zweimal, auch nicht zugleich im Bestand und in der Ruhe (Arch-Review E2, m3; Plan 0078, E3)
+const resting = networks.map(restingOf);
+const stockIds = stocks.map(({ network, offers }) => ({
+  label: dataPath(network, "offers.json"),
+  ids: offers.offers.map((o) => o.id),
+}));
 // ein Auszug je Netz, alle Pflicht (Plan 0078)
 const timetables = NETWORK_IDS.map((network) => ({ network, load: loadTimetable(source, network) }));
 const timetableChecks = timetables.map(({ load }) => timetableIssues(load, { required: TIMETABLE_REQUIRED }));
 // Kennungen der Einheiten je Anbieter eindeutig (Plan 0048, E1)
-const unitIssues = result.providers.flatMap((p) =>
+const unitIssues = catalog.flatMap((p) =>
   p.role === "anbieter" ? duplicateUnitIds(p).map((id) => `data/providers.yaml ${p.id}: Seite doppelt (${id})`) : [],
 );
 const errors = [
-  ...hiddenNetworkIssues(result.providers),
-  ...plausibility.errors,
+  ...labelled("errors"),
+  ...missingNetworks(deployed, networks),
   ...timetableChecks.flatMap((c) => c.errors),
   ...rawIssues(),
   ...discoverIssues(),
   ...unitIssues,
   ...acceptanceIssues(berlinIsoDate(now)),
-  ...restingIssues(),
+  ...resting.flatMap((r) => r.errors),
+  ...idIssues([...stockIds, ...resting]),
 ];
 const warnings = [
-  ...plausibility.warnings,
+  ...labelled("warnings"),
   ...timetableChecks.flatMap((c) => c.warnings),
   ...timetables.flatMap(({ network, load }) =>
     load.kind === "ok" ? timetableWarnings(load.timetable.source, now, { fixture, network }) : [],
@@ -195,7 +204,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `✓ Daten (${source}) gültig: ${result.summary.offers} Angebote, ${result.summary.providers} Anbieter` +
+  `✓ Daten (${source}) gültig: ${stocks.map(({ network, summary }) => `${network} ${summary.offers} Angebote, ${summary.providers} Anbieter`).join("; ")}` +
     (deployed ? ` (deployt: ${deployed.offers})` : "") +
     timetables
       .map(({ network, load }) =>

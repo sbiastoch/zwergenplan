@@ -31,6 +31,7 @@ export function isDocPath(path: string): boolean {
  */
 const DATA_PATHS: readonly RegExp[] = [
   /^data\/(?:offers|ruhend)\.json$/,
+  /^data\/netze\/[a-z]+\/(?:offers|ruhend)\.json$/,
   /^data\/(?:raw|discover)\/[^/]+\.json$/,
   /^data\/kosten\.csv$/,
   /^data\/(?:providers|id-hinnehmen)\.yaml$/,

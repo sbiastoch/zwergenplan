@@ -4,9 +4,11 @@
  * abgeleitet, der Build des Nachtlaufs macht daraus data/offers.json. Exportiert nach schema/raw-batch.schema.json
  * und schema/provider-raw.schema.json.
  */
+
 import { z } from "zod";
 import type { FoundVenues } from "../../../src/domain/found-venues.ts";
 import { slug } from "../../../src/domain/ids.ts";
+import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
 import { CategoryField, OfferFields, type Provider, ProviderAge, Venue } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
@@ -720,4 +722,17 @@ export function idAcceptanceIssues(
       ? [`${label}: Eintrag ${i + 1}: Datum ${e.datum} in der Zukunft – nimmt spätere Verluste ungeprüft hin`]
       : []),
   ]);
+}
+
+/**
+ * Zustände ohne die der anderen Netze: `data/raw` ist allen gemeinsam (Plan 0078, E3). Wer gar nicht (mehr) im Katalog
+ * steht, bleibt; den räumt der Nachtlauf weg oder meldet der Build.
+ */
+export function rawsOf(
+  catalog: readonly Provider[],
+  network: NetworkId,
+  raws: Readonly<Record<string, ProviderRaw>>,
+): Record<string, ProviderRaw> {
+  const foreign = new Set(catalog.filter((p) => networkOf(p.region) !== network).map((p) => p.id));
+  return Object.fromEntries(Object.entries(raws).filter(([id]) => !foreign.has(id)));
 }

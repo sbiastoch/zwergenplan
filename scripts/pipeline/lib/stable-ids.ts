@@ -330,6 +330,8 @@ export function assignIds(input: {
   horizon: { from: string; to: string };
   /** ruhende Angebote (`data/ruhend.json`, Plan 0061, E2) für Durchgang 2; fehlt: wie vor Plan 0061 */
   resting?: readonly RestingSide[];
+  /** vergebene und ruhende IDs anderer Netze (Plan 0078, E3): Eine neue ID meidet sie */
+  taken?: Iterable<string> | undefined;
 }): IdAssignment {
   const { from } = input.horizon;
   const to =
@@ -724,7 +726,11 @@ export function assignIds(input: {
   }
 
   // Vergabe: Treffer übernehmen die ID (samt Kursfortschreibung), alle anderen bekommen eine neue
-  const occupied = new Set([...olds.map((p) => p.id), ...(input.resting ?? []).map((e) => e.id)]);
+  const occupied = new Set([
+    ...olds.map((p) => p.id),
+    ...(input.resting ?? []).map((e) => e.id),
+    ...(input.taken ?? []),
+  ]);
   const offers: Offer[] = [];
   const sources: number[] = [];
   const counts = [0, 0, 0, 0, 0];

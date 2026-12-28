@@ -7,7 +7,9 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { dataPath } from "../../../src/domain/data-path.ts";
 import { withFoundVenues } from "../../../src/domain/found-venues.ts";
+import { inNetwork, type NetworkId } from "../../../src/domain/regions.ts";
 import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import { isSource } from "../lib/candidate.ts";
@@ -28,7 +30,7 @@ import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
-import { type ProviderRaw, venuesFrom } from "../lib/raw.ts";
+import { type ProviderRaw, rawsOf, venuesFrom } from "../lib/raw.ts";
 import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
@@ -41,6 +43,7 @@ import {
   readRejectedPages,
   readResting,
   removeRaw,
+  takenIds,
   writeJson,
   writeOffers,
   writeRaw,
@@ -69,6 +72,8 @@ export interface NightlyOptions {
   only?: readonly string[];
   /** Bremsen (E8), Standard `NIGHT_BRAKES` */
   brakes?: Brakes;
+  /** Netz des Laufs (Plan 0078, E3): liest, prüft und baut nur dessen Anbieter; Standard `vgn` */
+  network?: NetworkId;
   /** schreibt Zustand nach runDir/raw und offers.json nach runDir statt nach dataDir */
   dryRun?: boolean;
   /** YYYY-MM-DD, Europe/Berlin */
@@ -117,12 +122,16 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const elapsedMin = () => (performance.now() - started) / 60_000;
   const rawDir = join(o.dataDir, "raw");
   const outDir = o.dryRun ? join(o.runDir, "raw") : rawDir;
-  const catalog = readCatalog(join(o.dataDir, "providers.yaml"));
+  const network = o.network ?? "vgn";
+  const all = readCatalog(join(o.dataDir, "providers.yaml"));
+  const catalog = inNetwork(all, network);
+  // vor dem ersten Abruf: Ist der Bestand eines anderen Netzes kaputt, scheitert der Lauf, bevor er etwas kostet
+  const taken = takenIds(o.dataDir, network);
   const byId = new Map(catalog.map((p) => [p.id, p] as const));
-  const previous = readPreviousOffers(join(o.dataDir, "offers.json"));
+  const previous = readPreviousOffers(join(o.dataDir, dataPath(network, "offers.json")));
   const brakes = o.brakes ?? NIGHT_BRAKES;
   // Zustand vor dem Lauf für das ID-Gate: was gated ist, und Stand (b)
-  const before = o.judge ? readRawDir(rawDir) : {};
+  const before = o.judge ? rawsOf(all, network, readRawDir(rawDir)) : {};
 
   const plan = planFetch(catalog, { today: o.today, ...(o.only ? { only: o.only } : {}) });
   // erst hier geladen: fetch-inputs zieht Playwright nach, das Tests mit Fake-Abruf nicht brauchen
@@ -170,7 +179,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const migrations: Record<string, string> = {};
   const span = nightlyWindow(o.today).freeDaysSpan;
   // vor den Einheiten geladen: `hasFuture` (E5) braucht sie, der Build danach dieselben
-  const freeDays = await (o.freeDays ?? freeDaysIn("vgn"))(span.from, span.to);
+  const freeDays = await (o.freeDays ?? freeDaysIn(network))(span.from, span.to);
   const force = new Set(o.forceMigrate ?? []);
   const reread = new Set(o.reread ?? []);
   const work = plan.providers.flatMap((p) => {
@@ -281,7 +290,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   // einmal bestimmt: Die Builds des ID-Gates und der Build danach rechnen mit demselben Stand (Altbestand, listedAt)
   const generatedAt = o.now();
   // ebenso einmal gelesen: Gate und Build mit derselben Ruhe (Plan 0061, E2; Risiken)
-  const resting = readResting(join(o.dataDir, "ruhend.json"), generatedAt);
+  const resting = readResting(join(o.dataDir, dataPath(network, "ruhend.json")), generatedAt);
   let idGate: NightlyReport["idGate"];
   if (o.judge) {
     // ID-Gate (ADR 0041): nach allen Anbietern, vor dem Build; eigene Bremse. Frist ab Laufstart (Arch-Review M2): Der
@@ -293,7 +302,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     // `AbortSignal.timeout` feuert erst über die Ereignisschleife, auch bei 0: Vor jedem Aufruf zählt deshalb die Uhr
     // selbst, sonst liefe nach abgelaufener Frist noch ein Aufruf an
     const inTime = () => !judgeSignal.aborted && elapsedMin() < deadlineMin;
-    const next = { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(outDir) : {}) };
+    const next = rawsOf(all, network, { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(outDir) : {}) });
     const gate = await runIdGate({
       prev: before,
       next,
@@ -322,7 +331,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   }
   const { removed, build } = await buildFromRaw({
     dataDir: o.dataDir,
-    catalog,
+    network,
+    all,
+    taken,
     previous,
     resting,
     today: o.today,
@@ -334,6 +345,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   });
   writeFileSync(join(o.runDir, "kosten.jsonl"), costJsonl(calls, { run: "nacht", date: o.today }));
   const out: NightlyReport = {
+    ...(network === "vgn" ? {} : { network }),
     date: o.today,
     durationMs: Math.round(performance.now() - started),
     results,
@@ -371,7 +383,11 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
  */
 async function buildFromRaw(o: {
   dataDir: string;
-  catalog: readonly Provider[];
+  network: NetworkId;
+  /** der ganze Katalog; gebaut werden nur die Anbieter des Netzes */
+  all: readonly Provider[];
+  /** vergebene und ruhende IDs der anderen Netze (`takenIds`) */
+  taken: readonly string[];
   previous: OffersFile | undefined;
   /** ruhende Angebote (`readResting`, Plan 0061, E2); geschrieben wird `ruhend.json` neben `offers.json` */
   resting: ReturnType<typeof readResting>;
@@ -386,25 +402,31 @@ async function buildFromRaw(o: {
 }): Promise<{ removed: string[]; build: NightlyReport["build"] }> {
   const rawDir = join(o.dataDir, "raw");
   // Zustand von Anbietern, die nicht mehr im Katalog stehen (Rücknahme per Revert, E7), räumt der Lauf weg;
-  // sonst bliebe data:validate rot (Arch-Review S2, M1). Im Trockenlauf nur gemeldet.
+  // sonst bliebe data:validate rot (Arch-Review S2, M1). Im Trockenlauf nur gemeldet. Verglichen wird mit dem ganzen
+  // Katalog: `data/raw` ist allen Netzen gemeinsam (Plan 0078, E6)
   const removed: string[] = [];
-  const anbieter = new Set(o.catalog.filter((p) => p.role === "anbieter").map((p) => p.id));
+  const anbieter = new Set(o.all.filter((p) => p.role === "anbieter").map((p) => p.id));
   for (const id of Object.keys(readRawDir(rawDir)))
     if (!anbieter.has(id)) {
       removed.push(id);
       if (!o.dryRun) removeRaw(rawDir, id);
     }
 
-  const raws = { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(o.dryRun.overlayDir) : {}) };
+  const catalog = inNetwork(o.all, o.network);
+  const raws = rawsOf(o.all, o.network, {
+    ...readRawDir(rawDir),
+    ...(o.dryRun ? readRawDir(o.dryRun.overlayDir) : {}),
+  });
   const span = nightlyWindow(o.today).freeDaysSpan;
   const refused = readRejectedPages(o.dataDir);
   const { file, report, notes, resting } = buildFromState({
     raws,
-    catalog: o.catalog,
+    catalog,
+    takenIds: o.taken,
     previous: o.previous,
     resting: o.resting.resting,
     today: o.today,
-    freeDays: await (o.freeDays ?? freeDaysIn("vgn"))(span.from, span.to),
+    freeDays: await (o.freeDays ?? freeDaysIn(o.network))(span.from, span.to),
     generatedAt: o.now(),
     sources: o.sources,
     rejected: refused.rejected,
@@ -413,7 +435,7 @@ async function buildFromRaw(o: {
   });
   let written: string | undefined;
   if (file) {
-    written = o.dryRun?.target ?? join(o.dataDir, "offers.json");
+    written = o.dryRun?.target ?? join(o.dataDir, dataPath(o.network, "offers.json"));
     writeOffers(file, written);
     // nur zusammen mit offers.json (Plan 0061, E2; Review 2, Minor 10)
     if (resting) writeResting(resting, join(dirname(written), "ruhend.json"));
@@ -446,16 +468,21 @@ async function buildFromRaw(o: {
  */
 export async function runBuildOnly(o: {
   dataDir: string;
+  /** Standard `vgn` */
+  network?: NetworkId;
   today: string;
   now: () => string;
   freeDays?: FreeDaysLoader;
 }): Promise<{ removed: string[]; build: NightlyReport["build"] }> {
   const now = o.now();
+  const network = o.network ?? "vgn";
   return buildFromRaw({
     dataDir: o.dataDir,
-    catalog: readCatalog(join(o.dataDir, "providers.yaml")),
-    previous: readPreviousOffers(join(o.dataDir, "offers.json")),
-    resting: readResting(join(o.dataDir, "ruhend.json"), now),
+    network,
+    all: readCatalog(join(o.dataDir, "providers.yaml")),
+    taken: takenIds(o.dataDir, network),
+    previous: readPreviousOffers(join(o.dataDir, dataPath(network, "offers.json"))),
+    resting: readResting(join(o.dataDir, dataPath(network, "ruhend.json")), now),
     today: o.today,
     now: () => now,
     // ohne Abruf kein Status der Sammelkalender; mit Zustand je Anbieter wirkt er ohnehin nicht (build-offers)
@@ -474,7 +501,7 @@ function appendCostRow(file: string, r: NightlyReport): void {
     appendCsvRow(existing, {
       date: r.date,
       run: "nacht",
-      region: "alle",
+      region: r.network ?? "alle",
       calls: r.calls.length,
       tokensIn: t.tokensIn,
       tokensOut: t.tokensOut,

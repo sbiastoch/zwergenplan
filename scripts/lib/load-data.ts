@@ -2,10 +2,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { timetablePath } from "../../src/domain/data-path.ts";
-import { type ValidationResult, validateDataset } from "../../src/domain/dataset.ts";
-import { NETWORKS, type NetworkId, networkOf } from "../../src/domain/regions.ts";
-import { type Provider, type Timetable, timetableSchema } from "../../src/domain/schema.ts";
+import { dataPath } from "../../src/domain/data-path.ts";
+import { ofNetwork, type ValidationResult, validateDataset } from "../../src/domain/dataset.ts";
+import { NETWORK_IDS, NETWORKS, type NetworkId } from "../../src/domain/regions.ts";
+import { type Provider, ProvidersFile, type Timetable, timetableSchema } from "../../src/domain/schema.ts";
 
 export const ROOT = new URL("../../", import.meta.url);
 
@@ -24,19 +24,34 @@ function dataDir(source: DataSource): URL {
   return new URL(source === "fixture" ? "tests/fixtures/" : "data/", ROOT);
 }
 
-export function loadDataset(source: DataSource = dataSource()): ValidationResult {
-  const dir = dataDir(source);
+export function loadDataset(
+  source: DataSource = dataSource(),
+  network: NetworkId = "vgn",
+  dir: URL = dataDir(source),
+): ValidationResult {
   const providersText = readOptional(new URL("providers.yaml", dir));
-  const offersText = readOptional(new URL("offers.json", dir));
+  const offersFile = dataPath(network, "offers.json");
+  const offersText = readOptional(new URL(offersFile, dir));
   if (providersText === undefined || offersText === undefined) {
-    return { ok: false, errors: [`${dir.pathname}providers.yaml und offers.json müssen existieren`] };
+    return { ok: false, errors: [`${dir.pathname}providers.yaml und ${offersFile} müssen existieren`] };
   }
   try {
-    return validateDataset(parse(providersText), JSON.parse(offersText));
+    return ofNetwork(validateDataset(parse(providersText), JSON.parse(offersText)), network);
   } catch (e) {
     return { ok: false, errors: [`Lesefehler: ${(e as Error).message}`] };
   }
 }
+
+/** Der ganze Katalog, ohne die gefundenen Orte */
+export const readCatalog = (source: DataSource = dataSource()): Provider[] =>
+  ProvidersFile.parse(parse(readFileSync(new URL("providers.yaml", dataDir(source)), "utf8")));
+
+/**
+ * Netze mit Bestand (Plan 0078, E3). Ein öffentliches gehört immer dazu, fehlt seine Datei, ist das ein Fehler; ein
+ * unsichtbares erst, wenn sein erster Lauf eine geschrieben hat.
+ */
+export const networksWithData = (source: DataSource = dataSource(), dir: URL = dataDir(source)): NetworkId[] =>
+  NETWORK_IDS.filter((n) => NETWORKS[n].isPublic || existsSync(new URL(dataPath(n, "offers.json"), dir)));
 
 /**
  * Plan 0009, E7 (Review B1): Bis zum Zusammenführen von Pipeline und Tabelle (Schritt 5) gab es den echten
@@ -75,7 +90,7 @@ export function readTimetable(file: URL, network: NetworkId): TimetableLoad {
 
 /** Auszug des Netzes im Datenverzeichnis (Plan 0009, E4/E7; ein Auszug je Netz, Plan 0078, E3) */
 export function loadTimetable(source: DataSource, network: NetworkId): TimetableLoad {
-  return readTimetable(new URL(timetablePath(network), dataDir(source)), network);
+  return readTimetable(new URL(dataPath(network, "fahrplan.json"), dataDir(source)), network);
 }
 
 /** Fehler und Warnungen zum Auszug; Aktualität prüft `timetableWarnings` (scripts/transit/freshness.ts). */
@@ -92,14 +107,3 @@ export function timetableIssues(
   }
   return { errors: [], warnings: [] };
 }
-
-/**
- * Bis die Daten je Netz getrennt sind (Plan 0078, Schritt 2), stünde ein Anbieter aus einem unsichtbaren Netz sofort in
- * der App.
- */
-export const hiddenNetworkIssues = (providers: readonly Provider[]): string[] =>
-  providers.flatMap((p) =>
-    p.role === "anbieter" && !NETWORKS[networkOf(p.region)].isPublic
-      ? [`data/providers.yaml ${p.id}: Region ${p.region} ist noch nicht öffentlich`]
-      : [],
-  );

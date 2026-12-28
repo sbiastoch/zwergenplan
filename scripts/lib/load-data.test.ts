@@ -1,12 +1,15 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
+import { parse, stringify } from "yaml";
+import { shortId } from "../../src/domain/ids.ts";
+import { OffersFile, ProvidersFile } from "../../src/domain/schema.ts";
 import {
-  hiddenNetworkIssues,
   loadDataset,
   loadTimetable,
+  networksWithData,
   ROOT,
   readTimetable,
   TIMETABLE_REQUIRED,
@@ -94,16 +97,59 @@ describe("timetableIssues", () => {
   });
 });
 
-describe("hiddenNetworkIssues (Plan 0078)", () => {
-  it("ein Anbieter in einem Netz, das noch nicht öffentlich ist, macht die Prüfung rot", () => {
-    const data = loadDataset("fixture");
-    if (!data.ok) throw new Error(data.errors.join());
-    const { providers } = data;
-    const own = providers.find((p) => p.role === "anbieter");
+describe("Bestand je Netz (Plan 0078, E3)", () => {
+  const fixtures = new URL("tests/fixtures/", ROOT);
+  const read = (name: string) => readFileSync(new URL(name, fixtures), "utf8");
+  /** Fixture-Katalog mit einem zweiten Anbieter in Düsseldorf und einem Bestand für `vrr` */
+  function twoNetworks(offers: unknown): URL {
+    const dir = mkdtempSync(join(tmpdir(), "zp-netze-"));
+    mkdirSync(join(dir, "netze/vrr"), { recursive: true });
+    const catalog = ProvidersFile.parse(parse(read("providers.yaml")));
+    const own = catalog.find((p) => p.role === "anbieter");
     if (own?.role !== "anbieter") throw new Error("Fixture ohne Anbieter");
-    expect(hiddenNetworkIssues(providers)).toEqual([]);
-    expect(hiddenNetworkIssues([{ ...own, region: "duesseldorf" }])).toEqual([
-      `data/providers.yaml ${own.id}: Region duesseldorf ist noch nicht öffentlich`,
-    ]);
+    const venue = own.venues[0];
+    if (!venue) throw new Error("Fixture ohne Ort");
+    const other = {
+      ...own,
+      id: "krabbeln-am-rhein",
+      publicId: shortId("krabbeln-am-rhein"),
+      region: "duesseldorf",
+      venues: [{ ...venue, id: "rheinraum", geo: { lat: 51.226, lon: 6.773 } }],
+    };
+    writeFileSync(join(dir, "providers.yaml"), stringify([...catalog, other]));
+    writeFileSync(join(dir, "offers.json"), read("offers.json"));
+    writeFileSync(join(dir, "netze/vrr/offers.json"), JSON.stringify(offers));
+    return pathToFileURL(`${dir}/`);
+  }
+  const stock = OffersFile.parse(JSON.parse(read("offers.json")));
+  const offer = stock.offers[0];
+  if (!offer) throw new Error("Fixture ohne Angebot");
+  const rhein = { ...offer, id: "zzzz2345", providerId: "krabbeln-am-rhein", venueId: "rheinraum" };
+
+  it("jedes Netz bekommt nur seine Anbieter und Angebote", () => {
+    const dir = twoNetworks({ ...stock, offers: [rhein] });
+    expect(networksWithData("fixture", dir)).toEqual(["vgn", "vrr"]);
+    const vgn = loadDataset("fixture", "vgn", dir);
+    const vrr = loadDataset("fixture", "vrr", dir);
+    if (!vgn.ok || !vrr.ok) throw new Error("ungültig");
+    expect(vrr.providers.map((p) => p.id)).toEqual(["krabbeln-am-rhein"]);
+    expect(vrr.summary).toMatchObject({ offers: 1, providers: 1, activeProviders: 1 });
+    expect(vgn.providers.some((p) => p.id === "krabbeln-am-rhein")).toBe(false);
+    expect(vgn.offers.offers).toHaveLength(stock.offers.length);
+  });
+
+  it("ein Angebot im Bestand des falschen Netzes ist rot", () => {
+    const r = loadDataset("fixture", "vrr", twoNetworks({ ...stock, offers: [offer] }));
+    expect(r).toEqual({
+      ok: false,
+      errors: [`Angebot ${offer.id}: ${offer.providerId} gehört nicht zum Netz vrr`],
+    });
+  });
+
+  it("ein unsichtbares Netz ohne Bestand gehört nicht dazu, ein öffentliches ohne Bestand ist rot", () => {
+    expect(networksWithData("fixture")).toEqual(["vgn"]);
+    const empty = pathToFileURL(`${mkdtempSync(join(tmpdir(), "zp-leer-"))}/`);
+    expect(networksWithData("fixture", empty)).toEqual(["vgn"]);
+    expect(loadDataset("fixture", "vgn", empty).ok).toBe(false);
   });
 });

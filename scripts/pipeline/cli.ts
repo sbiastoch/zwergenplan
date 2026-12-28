@@ -28,10 +28,12 @@
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
  *                                               Eval aller eingefrorenen Fälle: `pnpm eval` (scripts/pipeline/eval.ts, E9).
- *   nightly [--only a,b] [--dry-run] [--neu-lesen a,b|alle] [--umstellen a,b]
+ *   nightly [--netz vgn|vrr] [--only a,b] [--dry-run] [--neu-lesen a,b|alle] [--umstellen a,b]
  *                                               Nachtlauf (Plan 0032, E5/E6; Plan 0048): Abruf, je Seite refresh (data/raw),
  *                                               build aus data/raw nach data/offers.json, Zeile in data/kosten.csv;
  *                                               Bericht runs/<heute>/nightly.json, Kosten runs/<heute>/kosten.jsonl.
+ *                                               --netz (Standard vgn): nur dessen Anbieter, Bestand und Ruhe unter
+ *                                               data/netze/<netz>/ (Plan 0078, E3).
  *                                               --dry-run schreibt raw/, offers.json und kosten.csv nach
  *                                               runs/<heute>/. Zeitbudget RUN_BUDGET_MIN (Standard 50), Bremsen
  *                                               MAX_CALLS (150) und MAX_TOKENS (3 Mio., Opus-Gegenwert) (E8). Rot nur, wenn der
@@ -39,7 +41,7 @@
  *                                               Seiten dieser Anbieter ganz neu, auch unveränderte (Plan 0071, E10).
  *                                               --umstellen stellt diese Anbieter auch bei Einbruch oder
  *                                               gescheiterter Seite auf V2 um (Plan 0048, E7).
- *   nightly --build-only                        Nur Neubau von data/offers.json aus data/raw und Katalog (gleicher
+ *   nightly --build-only [--netz vgn|vrr]       Nur Neubau des Bestands (ohne --netz jedes Netzes) aus data/raw und Katalog (gleicher
  *                                               Build, Horizont und ID-Abgleich wie der Nachtlauf), ohne Abruf, ohne
  *                                               Modell, ohne Bericht und kosten.csv; entfernt data/raw/<id>.json von
  *                                               Anbietern, die nicht mehr im Katalog stehen. Nach der Rücknahme eines
@@ -144,7 +146,7 @@
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
  *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
  *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
- *   oepnv [--netz vgn|vrr] [--force]            Fahrplanauszug (`timetablePath`) aus dem GTFS-Feed des Netzes,
+ *   oepnv [--netz vgn|vrr] [--force]            Fahrplanauszug (`dataPath`) aus dem GTFS-Feed des Netzes,
  *                                               ohne --netz für alle Netze (Cache + bedingter GET; unverändert →
  *                                               nichts tun, Plan 0009; je Netz Plan 0078)
  */
@@ -154,7 +156,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
+import { dataPath } from "../../src/domain/data-path.ts";
 import {
+  inNetwork,
   NETWORK_IDS,
   type NetworkId,
   networkOf,
@@ -272,7 +276,7 @@ import {
 import { fillPlaceholders } from "./lib/placeholders.ts";
 import { GAP_SAMPLE, OFFER_SAMPLE } from "./lib/quality.ts";
 import { qualityRow } from "./lib/quality-report.ts";
-import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
+import { acceptanceFor, type ProviderRaw, rawsOf } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
@@ -452,7 +456,7 @@ async function extractCmd(id: string) {
   process.once("SIGINT", () => controller.abort());
   const started = performance.now();
   const input: ExtractInput = { provider, text, pageUrls, candidates, today: date };
-  const result: ExtractResult = await createExtractor({ freeDays: freeDaysIn("vgn") })(input, controller.signal);
+  const result: ExtractResult = await createExtractor()(input, controller.signal);
   const hash = promptHash(EXTRACT_KEY_PARTS);
   writeJson(join(outDir, `${id}.json`), { providerId: id, date, chars: text.length, promptHash: hash, ...result });
   const sum = (f: (c: CallRecord) => number) => result.calls.reduce((s, c) => s + f(c), 0);
@@ -491,13 +495,14 @@ const REPLAY_SINCE = "2026-10-31T10";
 /** Vergangene Nächte mit dem heutigen Build nachspielen (Plan 0066, E5) */
 async function nachspielenCmd() {
   try {
-    const commits = nightCommits({ since: values.seit ?? REPLAY_SINCE, until: values.bis });
+    const network = networkOption();
+    const commits = nightCommits({ since: values.seit ?? REPLAY_SINCE, until: values.bis, network });
     const [first] = commits;
     const last = commits.at(-1);
     if (!first || !last || first === last) fail("weniger als zwei Nachtläufe im Zeitraum");
     const span = (at: string) => nightlyWindow(berlinIsoDate(at)).freeDaysSpan;
-    const freeDays = await freeDaysIn("vgn")(span(first.at).from, span(last.at).to);
-    const report = replayReport(replayNights(readNights(commits), freeDays));
+    const freeDays = await freeDaysIn(network)(span(first.at).from, span(last.at).to);
+    const report = replayReport(replayNights(readNights(commits, ROOT, network), freeDays));
     const file = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "nachspielen.json");
     writeJson(file, report);
     print(renderReplay(report));
@@ -519,9 +524,13 @@ function actionsOutput(name: string, value: string): void {
  */
 async function nightly() {
   const date = today();
-  if (values.netz && values.netz !== "vgn")
-    fail("nightly liest noch alle Anbieter; --netz kommt mit Plan 0078, Schritt 3");
-  if (values["build-only"]) return buildOnly(date);
+  const network = networkOption();
+  if (values["build-only"]) {
+    // ohne --netz alle mit Bestand: Katalog und Lesungen sind gemeinsam (katalog-budget, Rücknahme eines Anbieters)
+    const all = NETWORK_IDS.filter((n) => n === "vgn" || existsSync(stockFile(n)));
+    for (const n of values.netz ? [network] : all) await buildOnly(date, n);
+    return;
+  }
   const runDir = join(ROOT, "runs", date);
   actionsOutput("run_dir", runDir);
   const only = values.only?.split(",").filter(Boolean);
@@ -530,11 +539,11 @@ async function nightly() {
   const brakes = parseBrakes(process.env);
   if (!brakes.ok) fail(brakes.error);
   const dryRun = values["dry-run"];
-  const known = new Set(readCatalog().map((p) => p.id));
+  const known = new Set(inNetwork(readCatalog(), network).map((p) => p.id));
   const providersOf = (option: "umstellen" | "neu-lesen") => {
     const ids = values[option]?.split(",").filter(Boolean);
     const unknown = ids?.find((id) => !known.has(id));
-    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
+    if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown} im Netz ${network}`);
     return ids;
   };
   // nach Prüfung erzwungene Umstellung einzelner Anbieter (Plan 0048, E7); Daten schreibt nur der Workflow
@@ -546,7 +555,8 @@ async function nightly() {
     print(`::warning::Hinnehmen-Datei unlesbar, nichts hingenommen: ${m}`),
   );
   const r = await runNightly({
-    extractor: createExtractor({ model, freeDays: freeDaysIn("vgn") }),
+    network,
+    extractor: createExtractor({ model }),
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
     geocoder: (init) => createGeocoder({ today: date, ...init }),
     // immer, auch bei gleichem Fallback-Modell (Plan 0048, E5)
@@ -584,8 +594,13 @@ async function nightly() {
 }
 
 /** Neubau ohne Modell nach einer Rücknahme (Arch-Review S5, M1); rot, wenn der Build scheitert. */
-async function buildOnly(date: string) {
-  const r = await runBuildOnly({ dataDir: join(ROOT, "data"), today: date, now: () => toBerlinIso(new Date()) });
+async function buildOnly(date: string, network: NetworkId) {
+  const r = await runBuildOnly({
+    network,
+    dataDir: join(ROOT, "data"),
+    today: date,
+    now: () => toBerlinIso(new Date()),
+  });
   if (r.removed.length > 0) print(`Zustand entfernt (nicht mehr im Katalog): ${r.removed.join(", ")}`);
   print(`Angebote: ${r.build.offers}, Termine: ${r.build.sessions}`);
   if (!r.build.written) fail(`Build abgebrochen, nichts geschrieben:\n  ${r.build.errors.join("\n  ")}`);
@@ -752,7 +767,7 @@ async function discoverCmd() {
       crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
       robotsBlocked: robotsBlockedKnown,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
-      extractor: createExtractor({ model, freeDays: freeDaysIn(network) }),
+      extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
       aggregatorCandidates: fetchAggregatorCandidates,
@@ -865,7 +880,7 @@ async function status() {
   const gates = stepOutcome(values.gates, "--gates");
   const push = stepOutcome(values.push, "--push");
   const verdict = assessRun(report, { live, ...(gates ? { gates } : {}), ...(push ? { push } : {}) });
-  const offersFile = report?.build.written ?? join(ROOT, "data", "offers.json");
+  const offersFile = report?.build.written ?? stockFile(report?.network ?? "vgn");
   const offers = existsSync(offersFile) ? (readPreviousOffers(offersFile)?.offers ?? []) : [];
   const stock = Object.fromEntries(Object.keys(raws).map((id) => [id, offerUnits(offers, id)]));
   const fetchFile = join(runDir, "fetch", "report.md");
@@ -908,9 +923,9 @@ async function status() {
 function publishAfterNightly(runDir: string) {
   const { report, raws } = readNightly(runDir);
   if (!report) fail(`${join(runDir, "nightly.json")} fehlt oder ist ungültig`);
-  if (!report.build.written || report.build.written !== join(ROOT, "data", "offers.json"))
+  if (!report.build.written || report.build.written !== stockFile(report.network ?? "vgn"))
     fail(
-      "Der Lauf hat data/offers.json nicht geschrieben (Trockenlauf oder Build abgebrochen) – nichts zu veröffentlichen",
+      "Der Lauf hat seinen Bestand nicht geschrieben (Trockenlauf oder Build abgebrochen) – nichts zu veröffentlichen",
     );
   try {
     const r = publishNightly({
@@ -940,6 +955,12 @@ function publish(runDir: string) {
 const germanDate = (instantOrDate: string) => formatGermanDate(berlinIsoDate(instantOrDate));
 const count = (n: number) => n.toLocaleString("de-DE");
 const kB = (bytes: number) => `${(bytes / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} kB`;
+
+/** `--netz` für Befehle, die genau ein Netz bearbeiten; ohne Angabe `vgn` */
+const networkOption = (): NetworkId => networksOf(values.netz ?? "vgn")[0] ?? "vgn";
+
+/** Bestand eines Netzes (Plan 0078, E3) */
+const stockFile = (network: NetworkId): string => join(ROOT, "data", dataPath(network, "offers.json"));
 
 /** `--netz` → die Netze des Laufs; ohne Angabe alle (Plan 0078). */
 function networksOf(value: string | undefined): readonly NetworkId[] {
@@ -1015,7 +1036,7 @@ async function pflegeCmd() {
   if (values.region && values.netz) fail("--region oder --netz, nicht beides");
   const regions: RegionId[] = values.region
     ? [REGION_IDS.find((r) => r === values.region) ?? fail(`unbekannte Region: ${values.region}`)]
-    : regionsOf(networksOf(values.netz ?? "vgn")[0] ?? "vgn");
+    : regionsOf(networkOption());
   const network = networkOf(regions[0] ?? "nuernberg");
   const catalog = values.katalog ? readCatalog(resolve(values.katalog)) : readCatalog();
   const only = values.only?.split(",").filter(Boolean);
@@ -1058,8 +1079,8 @@ async function pflegeCmd() {
     const r = await runPflege({
       catalog,
       participants,
-      raws: readRawDir(join(ROOT, "data", "raw")),
-      previous: readPreviousOffers(),
+      raws: rawsOf(catalog, network, readRawDir(join(ROOT, "data", "raw"))),
+      previous: readPreviousOffers(stockFile(network)),
       states: Object.fromEntries(readDiscoverStates(join(ROOT, "data")).map((s) => [s.region, s] as const)),
       today: date,
       now: () => toBerlinIso(new Date()),
@@ -1086,7 +1107,7 @@ async function pflegeCmd() {
       deps: {
         crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
-        extractor: createExtractor({ model, freeDays: freeDaysIn(network) }),
+        extractor: createExtractor({ model }),
       },
     });
     print(
@@ -1195,8 +1216,8 @@ async function pflegeStichprobeCmd() {
     }
     const { freeDaysSpan } = nightlyWindow(date);
     pool = samplePool({
-      catalog,
-      raws: readRawDir(join(ROOT, "data", "raw")),
+      catalog: inNetwork(catalog, "vgn"),
+      raws: rawsOf(catalog, "vgn", readRawDir(join(ROOT, "data", "raw"))),
       previous: readPreviousOffers(),
       today: date,
       freeDays: await freeDaysIn("vgn")(freeDaysSpan.from, freeDaysSpan.to),
@@ -1372,7 +1393,7 @@ switch (command) {
     discoverPublish(need(args[0], "RUN_DIR"), args[1]);
     break;
   case "holidays":
-    print(await freeDaysIn(networksOf(values.netz ?? "vgn")[0] ?? "vgn")(need(args[0], "FROM"), need(args[1], "TO")));
+    print(await freeDaysIn(networkOption())(need(args[0], "FROM"), need(args[1], "TO")));
     break;
   case "geocode":
     await geocodeCmd();

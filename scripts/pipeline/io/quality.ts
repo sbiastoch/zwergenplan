@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
 import { withFoundVenues } from "../../../src/domain/found-venues.ts";
-import { networkOf, REGIONS, type RegionId, regionList } from "../../../src/domain/regions.ts";
+import { type NetworkId, REGIONS, type RegionId, regionList } from "../../../src/domain/regions.ts";
 import { type Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { nightlyWindow } from "../lib/build-offers.ts";
@@ -203,14 +203,21 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
   };
 }
 
+/** Netz des Laufs aus seinem Bericht (Plan 0078, E3); ohne Angabe `vgn` */
+function networkOfRun(dir: string): NetworkId {
+  const file = join(dir, "nightly.json");
+  return (existsSync(file) ? NightlyReport.parse(readJson(file)).network : undefined) ?? "vgn";
+}
+
 /** Liest den Ordner eines Laufs (E1): `raw/`, `offers.json`, `providers.yaml`, `fetch/einheiten.json` */
-async function readRun(dir: string, region: RegionId | undefined, freeDaysOf: FreeDaysLoader): Promise<QualityRun> {
+async function readRun(dir: string, region: RegionId | undefined, freeDaysOf?: FreeDaysLoader): Promise<QualityRun> {
   const need = (name: string) => {
     const file = join(dir, name);
     if (!existsSync(file)) throw new Error(`${file} fehlt; ein Lauf legt die Datei seit Plan 0075 ab`);
     return file;
   };
   const file = OffersFile.parse(readJson(need("offers.json")));
+  const network = networkOfRun(dir);
   const catalog = new Map(
     withFoundVenues(readCatalog(need("providers.yaml")), file.venues ?? {}).flatMap((p) =>
       p.role === "anbieter" && (!region || p.region === region) ? [[p.id, p] as const] : [],
@@ -225,7 +232,7 @@ async function readRun(dir: string, region: RegionId | undefined, freeDaysOf: Fr
     catalog,
     raws: readRawDir(need("raw")),
     texts: UnitTexts.parse(readJson(need("fetch/einheiten.json"))),
-    freeDays: await freeDaysOf(span.from, span.to),
+    freeDays: await (freeDaysOf ?? freeDaysIn(network))(span.from, span.to),
   };
 }
 
@@ -306,7 +313,7 @@ async function draw(o: QualityOptions, run: QualityRun, gaps: Gap[]): Promise<Dr
     return { offers: run.offers.filter((x) => ids.has(x.id)), gaps: [], gone: [], label: `${ids.size} genannte` };
   }
   if (s.kind === "gegen") {
-    const before = await readRun(s.dir, o.region, o.freeDays ?? freeDaysIn(networkOf(o.region ?? "nuernberg")));
+    const before = await readRun(s.dir, o.region, o.freeDays);
     const old = new Set(gapsOf(standOf(before).views).map((g) => g.key));
     const { changed, gone } = diffRuns(run, before);
     return {
@@ -348,7 +355,7 @@ export interface QualityOutcome {
 
 export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
   const started = performance.now();
-  const run = await readRun(o.dir, o.region, o.freeDays ?? freeDaysIn(networkOf(o.region ?? "nuernberg")));
+  const run = await readRun(o.dir, o.region, o.freeDays);
   const stand: Stand = standOf(run);
   const allGaps = gapsOf(stand.views);
   const drawn = await draw(o, run, allGaps);
@@ -438,7 +445,7 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
     }),
   };
   const report: QualityReport = {
-    where: o.region ? REGIONS[o.region].name : regionList(),
+    where: o.region ? REGIONS[o.region].name : regionList(networkOfRun(o.dir)),
     run: run.today,
     date: o.date,
     selection: drawn.label,

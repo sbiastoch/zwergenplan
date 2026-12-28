@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
 import { validateDataset } from "../../../src/domain/dataset.ts";
+import { shortId } from "../../../src/domain/ids.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { importsOf } from "../../lib/import-graph.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
@@ -2055,5 +2056,91 @@ describe("Nachtlauf und Pflege (Plan 0049, Nachtrag 5)", () => {
       "scripts/pipeline/io/pflege.ts",
     ])
       expect(hull.has(f), f).toBe(false);
+  });
+});
+
+describe("Nachtlauf je Netz (Plan 0078, E3 und E6)", () => {
+  const RHEIN = "krabbeln-am-rhein";
+  /** Fixture-Bestand und ein Düsseldorfer Anbieter mit eigenem Zustand je Netz */
+  function twoNetworks() {
+    const dirsOf = tempData();
+    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml"));
+    const own = catalog.find((p) => p.id === "familientreff-beispiel");
+    if (own?.role !== "anbieter" || !own.venues[0]) throw new Error("Fixture ohne Anbieter");
+    const rhein = {
+      ...own,
+      id: RHEIN,
+      publicId: shortId(RHEIN),
+      region: "duesseldorf" as const,
+      venues: [{ ...own.venues[0], id: "rheinraum", geo: { lat: 51.226, lon: 6.773 } }],
+    };
+    writeFileSync(join(dirsOf.dataDir, "providers.yaml"), stringify([...catalog, rhein]));
+    return dirsOf;
+  }
+  const extractor: Extractor = async (input) => {
+    const outcome =
+      input.provider.id === RHEIN
+        ? okOutcome(treffs.map((t) => ({ ...t, providerId: RHEIN, venueId: "rheinraum" })))
+        : okOutcome(input.provider.id === "familientreff-beispiel" ? treffs : []);
+    return { outcome, calls: [] };
+  };
+  const read = (dirsOf: ReturnType<typeof tempData>, name: string) => readFileSync(join(dirsOf.dataDir, name), "utf8");
+
+  it("vrr liest und baut nur seine Anbieter; Bestand, Ruhe und Lesungen von vgn bleiben Byte für Byte", async () => {
+    const dirsOf = twoNetworks();
+    await runNightly(options(dirsOf, extractor));
+    const names = ["offers.json", "ruhend.json", "raw/familientreff-beispiel.json"];
+    const before = names.map((n) => read(dirsOf, n));
+    expect(before[0]).not.toContain(RHEIN);
+
+    const r = await runNightly({ ...options(dirsOf, extractor), network: "vrr" });
+    expect(Object.keys(r.results)).toEqual([RHEIN]);
+    expect(r.network).toBe("vrr");
+    expect(r.removed).toEqual([]);
+    expect(r.build.errors).toEqual([]);
+    expect(r.build.written).toBe(join(dirsOf.dataDir, "netze/vrr/offers.json"));
+    expect(names.map((n) => read(dirsOf, n))).toEqual(before);
+    const offers = readPreviousOffers(join(dirsOf.dataDir, "netze/vrr/offers.json"))?.offers ?? [];
+    expect(new Set(offers.map((o) => o.providerId))).toEqual(new Set([RHEIN]));
+    expect(existsSync(join(dirsOf.dataDir, "netze/vrr/ruhend.json"))).toBe(true);
+    expect(read(dirsOf, "kosten.csv")).toMatch(/,nacht,vrr,/);
+
+    // der nächste Lauf von vgn lässt die Lesungen von vrr stehen, auch der Neubau ohne Modell
+    const raw = read(dirsOf, `raw/${RHEIN}.json`);
+    const again = await runBuildOnly({ dataDir: dirsOf.dataDir, today: TODAY, now: NOW, freeDays: async () => ({}) });
+    expect(again.removed).toEqual([]);
+    expect(again.build.notes.join()).not.toContain(RHEIN);
+    expect(read(dirsOf, `raw/${RHEIN}.json`)).toBe(raw);
+  });
+
+  it("eine neue ID meidet vergebene und ruhende IDs der anderen Netze", async () => {
+    const dirsOf = twoNetworks();
+    const vrr = { ...options(dirsOf, extractor), network: "vrr" as const };
+    const idsOf = () =>
+      (readPreviousOffers(join(dirsOf.dataDir, "netze/vrr/offers.json"))?.offers ?? []).map((o) => o.id);
+    await runNightly(vrr);
+    const free = idsOf();
+    const [live, resting] = free;
+    if (!live || !resting) throw new Error("zu wenige Angebote");
+    rmSync(join(dirsOf.dataDir, "netze"), { recursive: true });
+    // dieselben IDs trägt jetzt vgn: eine im Bestand, eine in der Ruhe
+    const file = readPreviousOffers(join(dirsOf.dataDir, "offers.json"));
+    const [first, ...rest] = file?.offers ?? [];
+    if (!file || !first) throw new Error("Fixture ohne Angebot");
+    writeFileSync(
+      join(dirsOf.dataDir, "offers.json"),
+      JSON.stringify({ ...file, offers: [{ ...first, id: live }, ...rest] }),
+    );
+    const { id: _id, ...entry } = RestingFile.parse(JSON.parse(readFileSync(new URL("ruhend.json", FIXTURES), "utf8")))
+      .entries[0] ?? { id: "" };
+    writeFileSync(
+      join(dirsOf.dataDir, "ruhend.json"),
+      JSON.stringify({ generatedAt: NOW(), entries: [{ id: resting, ...entry }] }),
+    );
+    await runNightly(vrr);
+    const ids = idsOf();
+    expect(ids).toHaveLength(free.length);
+    expect(ids).not.toContain(live);
+    expect(ids).not.toContain(resting);
   });
 });

@@ -5,6 +5,8 @@ Status: **angenommen** (2026-12-26, mit Plan 0067), Nutzerentscheide 2 und 3 zu 
 - **Ändert** ADR 0002 und ADR 0004 („check → E2E → Deploy“, „bei Rot bleibt die alte Version live“), ADR 0012 (Nachträge vom 2026-10-06 und 2026-10-24: Ladezeit, Layoutsprung und Schrift-Swap als Gate), ADR 0021, Nr. 8 und 10 (Ausgabe `data`, Garantie), ADR 0023, Nr. 6 und 7 (Smoke-Job auf Branches, volle Suite vor jedem Deploy) und ADR 0033, Punkt 5 (Quelle des Wächter-Issues).
 - Gelockert ist das nur für Stände, die sich vom Live-Stand allein in Daten und Doku unterscheiden. Für jeden Stand mit Code sperren weiter die volle Suite, der Smoke-Test und jede Messung. Neu ist dort nur: Die Messungen laufen in einem eigenen Job an einem eigenen Build, und Branches messen öfter.
 
+> **Nachtrag 2026-12-28 (Plan 0078, E3):** Zu den Datenpfaden gehören auch `data/netze/<netz>/offers.json` und `ruhend.json`. Ein neuer Fahrplanauszug daneben bleibt Code.
+
 ## Kontext
 
 Der Nachtlauf schreibt jede Nacht einen Datenstand nach `main`. Von 82 Ständen bis zum 2026-12-26 gingen 28 nicht live. In allen 28 hatten sich seit dem Live-Stand nur Daten und Doku geändert, der Code hatte die volle Suite also schon bestanden:

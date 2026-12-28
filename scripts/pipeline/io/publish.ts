@@ -1,7 +1,8 @@
 /**
  * `pipeline publish RUN_DIR` nach dem Nachtlauf (Plan 0032, E6): prüft, committet den Zustand des Laufs und pusht
  * nach `main`. Vor dem Push `pull --rebase`; ein Konflikt bricht ohne Push ab (Workflow rot). Committet werden nur
- * `data/raw/`, `data/offers.json`, `data/ruhend.json` (ruhende Angebote, Plan 0061, E2) und `data/kosten.csv`; jede
+ * `data/raw/`, `data/offers.json`, `data/ruhend.json` (ruhende Angebote, Plan 0061, E2), beide auch je weiterem
+ * Netz unter `data/netze/` (Plan 0078, E3), und `data/kosten.csv`; jede
  * andere Änderung im Arbeitsbaum bricht ab.
  * Das Token für den Push setzt der Workflow nur für diesen Schritt (`persist-credentials: false`).
  */
@@ -12,7 +13,11 @@ export type Git = (args: string[]) => string;
 /** Was `publish` committen darf; ein Test hält die Datenpfade der CI dagegen (scripts/lib/change-class.ts, Plan 0067) */
 export const NIGHTLY_PATHS = ["data/raw", "data/offers.json", "data/ruhend.json", "data/kosten.csv"] as const;
 
-const inNightlyPaths = (path: string) => NIGHTLY_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
+/** Bestand und Ruhe weiterer Netze (Plan 0078, E3); ihr Fahrplanauszug daneben gehört nicht dazu */
+const NETWORK_STOCK = /^data\/netze\/[a-z]+\/(?:offers|ruhend)\.json$/;
+
+const inNightlyPaths = (path: string) =>
+  NETWORK_STOCK.test(path) || NIGHTLY_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
 /** Geänderte und neue Dateien im Arbeitsbaum (ohne Statusspalten, die ein `trim` der Ausgabe verfälschen würde) */
 export function changedPaths(git: Git): string[] {

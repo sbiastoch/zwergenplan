@@ -26,7 +26,7 @@
     "test:coverage": "vitest run --coverage",
     "e2e": "node scripts/e2e-local.ts --all",
     "e2e:local": "node scripts/e2e-local.ts",
-    "size": "node scripts/check-chunks.ts && size-limit",
+    "size": "node scripts/check-chunks.ts && node scripts/check-data-size.ts && size-limit",
     "check:fast": "node scripts/check-fast.ts",
     "verify": "node scripts/verify.ts",
     "docs:check": "node scripts/check-docs.ts",

@@ -325,15 +325,19 @@ export function bytesPerCell(gzipBytes: number, rows: number, places: number): n
 
 /**
  * Obergrenze je Zelle (Plan 0051), gemessen am 2026-10-27 mit echten Daten (747 × 89): Tabelle 0,92, Linien 0,60 Byte.
- * Schwelle = Messwert + rund 25 %: fängt eine Formatänderung, die je Zelle teurer wird, weit unter dem Budget. Nur am
- * VGN geeicht; für das Netz `vrr` nach Bootstrap und Nachtlauf nachmessen, bei Bedarf je Netz (Plan 0051, Arch-Review M1).
+ * Schwelle = Messwert + rund 25 %: fängt eine Formatänderung, die je Zelle teurer wird, weit unter dem Budget. Je
+ * Netz geeicht (Plan 0051, Arch-Review M1; ADR 0032, Punkt 3): `vrr` am 2026-12-28 mit den Orten des Probelaufs
+ * (606 × 104) Tabelle 0,96, Linien 0,78 Byte. Um Düsseldorf fahren mehr Linien nebeneinander (1 282 Folgen statt 790).
  */
-export const MAX_BYTES_PER_CELL = { table: 1.15, lines: 0.75 } as const;
+export const MAX_BYTES_PER_CELL: Readonly<Record<NetworkId, { table: number; lines: number }>> = {
+  vgn: { table: 1.15, lines: 0.75 },
+  vrr: { table: 1.2, lines: 0.98 },
+};
 
-/** Meldungen für Werte über `MAX_BYTES_PER_CELL` (leer = in Ordnung). */
+/** Meldungen für Werte über der Grenze des Netzes (leer = in Ordnung). */
 export function perCellIssues(
   perCell: { table: number; lines: number },
-  limits: { table: number; lines: number } = MAX_BYTES_PER_CELL,
+  limits: { table: number; lines: number },
 ): string[] {
   const fmt = (v: number) => v.toLocaleString("de-DE", { maximumFractionDigits: 2 });
   return (["table", "lines"] as const)

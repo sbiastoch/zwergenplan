@@ -1,14 +1,14 @@
 /**
  * GTFS-Feeds für die Fahrplanauszüge (Plan 0009, E4; Plan 0078): URL auflösen (VRR über CKAN), bedingter GET
  * mit Cache je Netz unter ~/.cache/zwergenplan/gtfs/<netz>/ (wie io/cache.ts), Entpacken mit fflate, Lesen und
- * Schreiben des Auszugs (`timetablePath`). Keine Logik: Auswahl und Zuschnitt liegen in lib/gtfs.ts.
+ * Schreiben des Auszugs (`dataPath`). Keine Logik: Auswahl und Zuschnitt liegen in lib/gtfs.ts.
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { unzipSync } from "fflate";
 import { z } from "zod";
-import { timetablePath } from "../../../src/domain/data-path.ts";
+import { dataPath } from "../../../src/domain/data-path.ts";
 import type { NetworkId } from "../../../src/domain/regions.ts";
 import { type Timetable, timetableSchema } from "../../../src/domain/schema.ts";
 import {
@@ -31,7 +31,7 @@ function cacheDir(network: NetworkId): string {
 
 /** Auszug des Netzes unter `data/` (Plan 0078, E3) */
 export function timetableFile(network: NetworkId): string {
-  return join(ROOT, "data", timetablePath(network));
+  return join(ROOT, "data", dataPath(network, "fahrplan.json"));
 }
 
 /** Geschlüsselt nach URL: eine neue VRR-Ausgabe hat eine neue URL und wird ohne Bedingung geladen. */

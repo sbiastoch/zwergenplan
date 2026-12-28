@@ -12,9 +12,11 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Browser, type BrowserContext, chromium, type Page, webkit } from "@playwright/test";
 import { BASE, OUT_DIR } from "../site.config.ts";
+import { siteDataPath } from "../src/domain/data-path.ts";
+import { NETWORKS } from "../src/domain/regions.ts";
 import { offerImagePath, SHARE_DIRS } from "../src/domain/share.ts";
 import type { SiteData } from "../src/domain/site-data.ts";
-import { dataSource, ROOT } from "./lib/load-data.ts";
+import { dataSource, networksWithData, ROOT } from "./lib/load-data.ts";
 import { type CardContent, OG_CANARY, OG_HEIGHT, OG_WIDTH, OG_ZOOM, offerCardHtml, ogDocument } from "./lib/og-card.ts";
 import { pickEngine } from "./lib/og-engine.ts";
 import { offerPreview } from "./lib/share-pages.ts";
@@ -39,7 +41,11 @@ const MIME: Record<string, string> = {
 const source = dataSource();
 const out = fileURLToPath(new URL(`${OUT_DIR[source]}/`, ROOT));
 // Cast begründet: eigene Build-Ausgabe von build-data, dort per Zod geprüft (ADR 0001); kein zweites Prüfen hier.
-const site = JSON.parse(readFileSync(join(out, "data/site.json"), "utf8")) as SiteData;
+const sites = networksWithData(source)
+  .filter((n) => NETWORKS[n].isPublic)
+  .map((n) => JSON.parse(readFileSync(join(out, "data", siteDataPath(n, "site.json")), "utf8")) as SiteData);
+/** Angebote aller öffentlichen Netze, je mit dem Stand ihres Netzes (Plan 0078, E7) */
+const offers = sites.flatMap((site) => site.offers.map((offer) => ({ offer, generatedAt: site.generatedAt })));
 const indexHtml = readFileSync(join(out, "index.html"), "utf8");
 const stylesheets = [...indexHtml.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"/g)].map((m) => m[1] ?? "");
 if (stylesheets.length === 0) fail(`kein Stylesheet in ${out}/index.html`);
@@ -159,13 +165,14 @@ try {
     fail(`Kanarienvogel passt bei Zoom ${OG_ZOOM.min} nicht – Generator oder CSS kaputt`);
   }
 
-  const queue = [...site.offers];
+  const queue = [...offers];
   const zooms: number[] = [];
   await Promise.all(
     pages.map(async (page) => {
-      for (let offer = queue.shift(); offer; offer = queue.shift()) {
+      for (let next = queue.shift(); next; next = queue.shift()) {
+        const { offer, generatedAt } = next;
         const file = join(out, offerImagePath(offer.id));
-        const card = offerPreview(offer, site.generatedAt);
+        const card = offerPreview(offer, generatedAt);
         // eine Wiederholung bei einem Aussetzer des Browsers (Review A, m3), dann Exit 1
         const once = () => withTimeout(render(page, card, file), offer.id);
         const zoom = await once().catch(once);
@@ -177,8 +184,8 @@ try {
   // Gate: so viele Bilder auf der Platte wie Angebote (Arch-Review m1), nicht nur so viele Schleifendurchläufe
   const dir = join(out, SHARE_DIRS.offer);
   const written = readdirSync(dir).filter((d) => existsSync(join(dir, d, "vorschau.jpg")));
-  if (written.length !== site.offers.length) fail(`${written.length} Bilder für ${site.offers.length} Angebote`);
-  const sizes = site.offers.map((o) => statSync(join(out, offerImagePath(o.id))).size);
+  if (written.length !== offers.length) fail(`${written.length} Bilder für ${offers.length} Angebote`);
+  const sizes = offers.map(({ offer }) => statSync(join(out, offerImagePath(offer.id))).size);
   const seconds = (performance.now() - started) / 1000;
   const took = seconds.toLocaleString("de-DE", { maximumFractionDigits: 1 });
   const largest = Math.round(Math.max(0, ...sizes) / 1000);

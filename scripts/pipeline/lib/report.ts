@@ -4,6 +4,7 @@
  * `pipeline publish`.
  */
 import { z } from "zod";
+import { NETWORK_IDS } from "../../../src/domain/regions.ts";
 import { berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { type CostSummary, summarizeCosts } from "./cost.ts";
 import { CALL_STEPS, type CallRecord } from "./extract.ts";
@@ -106,6 +107,8 @@ const UnitReadingSchema = z.object({
 const VersionSchema = z.object({ title: z.string(), sourceUrl: z.string() });
 
 export const NightlyReport = z.object({
+  /** Netz des Laufs (Plan 0078, E3); fehlt bei `vgn` und in Berichten von davor */
+  network: z.enum(NETWORK_IDS).optional(),
   date: z.string(),
   durationMs: z.number(),
   results: z.record(z.string(), ProviderState),
@@ -496,7 +499,7 @@ export function nightlyCommitMessage(r: NightlyReport, raws: Readonly<Record<str
     .map(([id, s]) => `${id} (${(s.reason ?? "").slice(0, 80)})`);
   const prev = r.previous;
   const lines = [
-    `data: Nachtlauf ${r.date} (${r.build.offers} Angebote, ${changed} Anbieter geändert)`,
+    `data: Nachtlauf ${r.network ? `${r.network} ` : ""}${r.date} (${r.build.offers} Angebote, ${changed} Anbieter geändert)`,
     "",
     `Angebote ${de(r.build.offers)}${prev ? ` (vorher ${de(prev.offers)})` : ""}, Termine ${de(r.build.sessions)}` +
       `${prev ? ` (vorher ${de(prev.sessions)})` : ""}`,

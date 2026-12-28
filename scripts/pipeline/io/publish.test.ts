@@ -56,6 +56,19 @@ describe("publishNightly (Plan 0032, E6)", () => {
     ]);
   });
 
+  it("nimmt Bestand und Ruhe eines weiteren Netzes mit, seinen Fahrplanauszug nicht (Plan 0078, E3)", () => {
+    const { origin, work, run } = setup();
+    write(work.dir, "data/netze/vrr/offers.json", "{}\n");
+    write(work.dir, "data/netze/vrr/ruhend.json", "{}\n");
+    publishNightly({ git: run, message: "data: Nachtlauf vrr", validate: () => {} });
+    expect(origin.git("show", "--name-only", "--format=", "main").trim().split("\n").sort()).toEqual([
+      "data/netze/vrr/offers.json",
+      "data/netze/vrr/ruhend.json",
+    ]);
+    write(work.dir, "data/netze/vrr/fahrplan.json", "{}\n");
+    expect(() => publishNightly({ git: run, message: "x", validate: () => {} })).toThrow(/fahrplan\.json/);
+  });
+
   it("holt fremde Commits per rebase nach und pusht danach", () => {
     const { origin, work, run } = setup();
     origin.git("checkout", "-q", "main");

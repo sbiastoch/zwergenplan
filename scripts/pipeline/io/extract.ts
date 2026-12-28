@@ -3,15 +3,17 @@
  * `io/llm.ts`, Ablauf in `lib/run-reading.ts`. Die Typen stehen in `lib/extract.ts` (reine Logik darf `io/` nicht
  * importieren) und werden hier für die Aufrufer weitergereicht.
  */
+
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
 import { addMonths } from "../../../src/domain/time.ts";
 import { answerSchema } from "../lib/answer.ts";
 import type { Extractor } from "../lib/extract.ts";
 import { linesOf } from "../lib/passages.ts";
 import { runReading } from "../lib/run-reading.ts";
 import { PART_MAX_CHARS } from "../lib/split.ts";
-import type { FreeDaysLoader } from "./holidays.ts";
+import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
 import { callLlm, EFFORTS, type Effort, type LlmOptions } from "./llm.ts";
 
 export type {
@@ -48,7 +50,8 @@ export interface ExtractorOptions {
   /** für Tests: Fake-CLI und ihre Umgebung (`callLlm`), Ferien ohne Netz */
   bin?: string;
   env?: NodeJS.ProcessEnv;
-  freeDays: FreeDaysLoader;
+  /** für Tests; sonst die Ferien im Netz des Anbieters */
+  freeDays?: (network: NetworkId) => FreeDaysLoader;
 }
 
 /** Fallback-Modell der Extraktion (E4): `LLM_MODEL_FALLBACK`, sonst Sonnet. */
@@ -80,21 +83,21 @@ export function extractModelOf(env: NodeJS.ProcessEnv): { model: string; effort:
   return { model: env["LLM_MODEL_EXTRACT"] ?? "haiku", effort: effortOf(env) };
 }
 
-export function createExtractor(opts: ExtractorOptions): Extractor {
+export function createExtractor(opts: ExtractorOptions = {}): Extractor {
   const fromEnv = extractModelOf(process.env);
   const model = opts.model ?? fromEnv.model;
   const effort = opts.effort ?? fromEnv.effort;
   const fallbackModel = opts.fallbackModel ?? fallbackModelOf(process.env);
   const partMaxChars = opts.partMaxChars ?? PART_MAX_CHARS;
-  const loadDays = opts.freeDays;
   const llmOpts: LlmOptions = { ...(opts.bin ? { bin: opts.bin } : {}), ...(opts.env ? { env: opts.env } : {}) };
   // Ferien je Stichtag einmal laden; weit genug für laufende Kurse mit vergangenen Terminen (wie der Build des Nachtlaufs)
   const freeDaysCache = new Map<string, Promise<Record<string, string>>>();
-  const freeDaysFor = (today: string) => {
-    const cached = freeDaysCache.get(today);
+  const freeDaysFor = (today: string, network: NetworkId) => {
+    const key = `${network} ${today}`;
+    const cached = freeDaysCache.get(key);
     if (cached) return cached;
-    const loading = loadDays(addMonths(today, -12), addMonths(today, 24));
-    freeDaysCache.set(today, loading);
+    const loading = (opts.freeDays ?? freeDaysIn)(network)(addMonths(today, -12), addMonths(today, 24));
+    freeDaysCache.set(key, loading);
     return loading;
   };
 
@@ -112,7 +115,7 @@ export function createExtractor(opts: ExtractorOptions): Extractor {
       places: input.places,
       // Datenhorizont heute + 12 Monate (E5)
       horizon: { from: input.today, to: addMonths(input.today, 12) },
-      freeDays: await freeDaysFor(input.today),
+      freeDays: await freeDaysFor(input.today, networkOf(input.provider.region)),
       maxChars: partMaxChars,
       model: input.strong ? fallbackModel : model,
       fallbackModel,
