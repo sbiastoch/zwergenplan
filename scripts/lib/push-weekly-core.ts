@@ -9,9 +9,11 @@
  * 4. Erst die Abos lesen, dann die Versand-Marke setzen (ein Lesefehler kostet die Woche nicht), dann senden.
  *    404/410 → beim Worker löschen. Fehler beim Senden sind Warnungen. Ausgabe nur als Zahlen.
  */
+
 import { newOfferIds, offersInWeek } from "../../src/domain/news.ts";
 import { weeklyPayload } from "../../src/domain/push-payload.ts";
 import type { PushSubscriptionJson } from "../../src/domain/push-types.ts";
+import type { NetworkId } from "../../src/domain/regions.ts";
 import type { SiteOffer } from "../../src/domain/site-data.ts";
 import { PushPayloadSchema } from "./push-payload-schema.ts";
 import { berlinDay } from "./push-schedule.ts";
@@ -139,4 +141,20 @@ export async function runWeekly(deps: WeeklyDeps, args: WeeklyArgs): Promise<Wee
   if (gone.length > 0) await deps.worker.remove(gone);
   deps.log(`Gesendet: ${sent}, entfernt: ${gone.length}, Fehler: ${failed}`);
   return { status: "gesendet", news, week, sent, removed: gone.length, failed };
+}
+
+/**
+ * Was vor einer Woche schon da war, über alle öffentlichen Netze (Plan 0078, E5). Ein Netz ohne Stand von damals ist
+ * selbst neu: Seine Angebote zählen diese Woche nicht, sonst meldete die Nachricht Hunderte. Fehlt der von `vgn`, ist git
+ * nicht lesbar; dann entscheidet wie bisher `listedAt`.
+ */
+export function knownBefore(
+  stocks: ReadonlyArray<{
+    network: NetworkId;
+    offers: readonly { id: string }[];
+    before: readonly string[] | undefined;
+  }>,
+): string[] | undefined {
+  if (stocks.some((s) => s.network === "vgn" && s.before === undefined)) return undefined;
+  return stocks.flatMap((s) => s.before ?? s.offers.map((o) => o.id));
 }

@@ -6,6 +6,7 @@ import { offerKey } from "../../src/domain/ids.ts";
 import type { SiteOffer } from "../../src/domain/site-data.ts";
 import { FIXTURE_NOW, fixtureKey, fixtureSiteOffers, loadFixtures } from "../../src/domain/test-fixtures.ts";
 import {
+  knownBefore,
   parseWeeklyArgs,
   runWeekly,
   type WeeklyDeps,
@@ -222,5 +223,17 @@ describe("WORKER_SOURCES", () => {
     expect(outside.length).toBeGreaterThan(0);
     for (const path of outside) expect(WORKER_SOURCES).toContain(path);
     expect(WORKER_SOURCES).toContain("push-worker");
+  });
+});
+
+describe("knownBefore: mehrere Netze (Plan 0078, E5)", () => {
+  const vgn = { network: "vgn" as const, offers: [{ id: "a" }, { id: "b" }], before: ["a"] };
+  const vrr = { network: "vrr" as const, offers: [{ id: "x" }, { id: "y" }] };
+  it("zählt alle zusammen; ein Netz ohne Stand von damals zählt diese Woche nicht als neu", () => {
+    expect(knownBefore([vgn, { ...vrr, before: ["x"] }])).toEqual(["a", "x"]);
+    expect(knownBefore([vgn, { ...vrr, before: undefined }])).toEqual(["a", "x", "y"]);
+  });
+  it("ohne lesbares git gilt weiter `listedAt`", () => {
+    expect(knownBefore([{ ...vgn, before: undefined }])).toBeUndefined();
   });
 });

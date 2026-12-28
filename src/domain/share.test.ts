@@ -9,6 +9,7 @@ import {
   providerAppSearch,
   providerSharePath,
   SHARE_DIRS,
+  shareNetwork,
 } from "./share.ts";
 
 const offerId = "4tpu5qaq";
@@ -43,5 +44,14 @@ describe("Pfade zum Teilen (Plan 0026, E1; ADR 0022)", () => {
       expect(() => providerSharePath(bad)).toThrow();
       expect(() => providerAppSearch(bad, "vgn")).toThrow();
     }
+  });
+});
+
+describe("Netz im Link (Plan 0078, E5)", () => {
+  it("vgn bleibt ohne Zusatz wie immer, jedes andere Netz steht dabei", () => {
+    expect([shareNetwork("vgn"), shareNetwork("vrr")]).toEqual(["", "?netz=vrr"]);
+    expect(offerAppSearch("4tpu5qaq", "vgn")).toBe("?angebot=4tpu5qaq");
+    expect(offerAppSearch("4tpu5qaq", "vrr")).toBe("?angebot=4tpu5qaq&netz=vrr");
+    expect(providerAppSearch("gl1sfqim", "vrr")).toBe("?anbieter=gl1sfqim&netz=vrr");
   });
 });
