@@ -36,6 +36,8 @@ async function open(o: { search?: string; stored?: Record<string, string>; vrrPu
     Object.assign(regions.NETWORKS, { vrr });
     return regions;
   });
+  // vorgewärmt: `switchCity` wartet höchstens eine Sekunde auf den Geräte-Speicher, unter Last reicht das dem ersten Import nicht
+  await import("../data/device-network.ts");
   const network = await import("./network.ts");
   return { network, values, replace, assign, device, loaded };
 }
