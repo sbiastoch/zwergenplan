@@ -1,0 +1,301 @@
+/**
+ * Spielt erfundene Nächte nach: Kursseiten sind gestört, verschwinden oder ziehen um, Kurse kommen, gehen,
+ * werden verlängert oder laufen schon. Danach muss jeder Kurs richtig dastehen (Plan 0071, letzter Nachtrag).
+ *
+ *   node kursseiten-simulieren.ts <Wurzel eines Checkouts> [Läufe] [erste Zufallszahl]
+ *
+ * Die neun Zeilen der Tabelle im Plan, je mit den Zufallszahlen 1 bis 1600:
+ *   FAUL=0 · FAUL=0.4 · FAUL=0.4 MITSEITE=1 · dazu MIX=1 · dazu statt MIX: ZAHL=1 · ZAHL=2 · NEU=1 · NAECHSTER=1 · AUSFALL=1
+ * FAUL: wie oft das Modell den nächsten Termin als Beginn nennt; MITSEITE: auch mit Kursseite; MIX: es verwechselt
+ * Kursseiten; ZAHL=1: die Liste nennt die Anzahl, ZAHL=2: das Ende; NEU: ein neuer Durchgang ersetzt den alten, auch einer,
+ * der in den Ferien stattfindet; NAECHSTER: die Liste nennt den nächsten Termin; AUSFALL: die Liste oder die Kursseite sagt
+ * einen Tag in der Schulzeit ab, manchmal später einen anderen, und das Modell lässt einen bekannten oft weg.
+ * ZEIG=1 zeigt jede Nacht, ZEIG=2 auch die Antworten; LISTE=1 nennt jeden Fall, sonst nur den ersten je Art.
+ * Einen Fall sieht man so: ZEIG=2 … node kursseiten-simulieren.ts <Wurzel> 1 <Nummer des Laufs>
+ */
+const [code, runs = "400", seed0 = "1", mode = "alles"] = process.argv.slice(2);
+const lib = `${code}/scripts/pipeline/lib`;
+const { planRefresh, applyOutcome } = await import(`${lib}/refresh.ts`);
+const { runReading } = await import(`${lib}/run-reading.ts`);
+const { loadDetails, ...details } = await import(`${lib}/details.ts`);
+const { linesOf } = await import(`${lib}/passages.ts`);
+const { expandSchedule } = await import(`${lib}/schedule.ts`);
+const { shortId } = await import(`${code}/src/domain/ids.ts`);
+const LIST = "https://verein.example.org/schwimmen";
+const PAGE = "https://verein.example.org/kurs?id=";
+const provider = {
+  id: "verein-beispiel", publicId: shortId("verein-beispiel"), role: "anbieter", region: "nuernberg", name: "Verein Beispiel",
+  url: "https://verein.example.org/", programme: [{ url: LIST, kind: "html", use: "termine", detail: PAGE }],
+  venues: [{ id: "bad", name: "Bad", address: "Beispielstraße 20, 90402 Nürnberg", geo: { lat: 49.45, lon: 11.06 } }],
+  availability: { shown: "ja" }, verified: "2026-12-01",
+};
+const DAY = 86_400_000;
+const add = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+const de = (iso: string) => iso.split("-").reverse().join(".");
+const CODES = ["MO", "TU", "WE", "TH", "FR"];
+const NAMES = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"];
+const freeDays: Record<string, string> = {};
+for (let i = 0; i < 5; i++) {
+  freeDays[add("2027-02-08", i)] = "Fasching";
+  freeDays[add("2027-03-22", i)] = "Osterferien";
+  freeDays[add("2027-03-29", i)] = "Osterferien";
+}
+type Course = { name: string; wd: number; hour: number; id: number; state: number; note: string; listed: boolean; weeks: number; twin?: boolean; counted?: boolean; spanned?: boolean; shift?: number; through?: boolean; off?: string; offOn?: "liste" | "seite" };
+const pad = (n: number) => String(n).padStart(2, "0");
+const startOf = (c: Course) => add("2027-01-11", c.wd + 7 * (c.shift ?? 0));
+const endOf = (c: Course) => add(startOf(c), 7 * (c.weeks - 1));
+const truth = (c: Course) =>
+  Array.from({ length: c.weeks }, (_, i) => add(startOf(c), 7 * i)).filter((d) => (c.through || !freeDays[d]) && d !== c.off);
+const offText = (c: Course, where: string) => (c.off && c.offOn === where ? `Am ${de(c.off)} kein Kurs` : "");
+const now = { today: "2026-12-01", drops: false, lazyFrom: 0, tells: false, forgets: false };
+const lineOf = (c: Course) =>
+  `${c.name}, ${NAMES[c.wd]?.toLowerCase()}s ${c.hour}:00 bis ${c.hour}:45 Uhr${now.drops && startOf(c) < now.today ? (process.env.NAECHSTER ? `, nächster Termin ${de(nextOf(c))}` : "") : c.spanned ? `, ${de(startOf(c))} – ${de(endOf(c))}` : `, ab ${de(startOf(c))}`}${c.counted ? `, ${truth(c).length} Einheiten` : ""}${offText(c, "liste") && `, ${offText(c, "liste").replace("Am", "am")}`}${c.note}`;
+const nextOf = (c: Course) => truth(c).find((d) => d >= now.today) ?? startOf(c);
+const keyOf = (c: Course) => `${c.name}/${c.weeks}/${c.shift ?? 0}`;
+const detailOf = (c: Course) =>
+  [de(startOf(c)), de(endOf(c)), `${NAMES[c.wd]} ( ${c.hour}:00 – ${c.hour}:45 )`, `${truth(c).length} Einheiten`, ...(offText(c, "seite") ? [offText(c, "seite")] : []), "Bitte Handtuch und Badekappe mitbringen. ".repeat(6)].join("\n");
+const ruleOf = (c: Course, seesPage: boolean, offKnown = false) => ({
+  ...(c.off && (seesPage || c.offOn === "liste") && !(offKnown && now.forgets) ? { except: [c.off] } : {}),
+  kind: "weekly", weekdays: [CODES[c.wd]], start: `${pad(c.hour)}:00`, end: `${pad(c.hour)}:45`, from: startOf(c),
+  ...(seesPage || (c.spanned && now.tells) ? { until: endOf(c) } : {}),
+  ...(c.counted && now.tells ? { count: truth(c).length } : {}),
+});
+const datesOf = (e: any) =>
+  expandSchedule(e.schedule, { from: "2026-12-01", to: "2027-12-01", freeDays }).map((o: any) => o.start.slice(0, 10));
+
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const problems = new Map<string, { count: number; first: string }>();
+const report = (kind: string, text: string) => {
+  if (process.env.LISTE) console.log(`${kind} | ${text.split("\n")[0]}`);
+  const p = problems.get(kind);
+  if (p) p.count++;
+  else problems.set(kind, { count: 1, first: text });
+};
+let nights = 0;
+let calls = 0;
+for (let run = 0; run < Number(runs); run++) {
+  const seed = Number(seed0) + run;
+  const rand = rng(seed);
+  const pick = <T>(xs: readonly T[]) => xs[Math.floor(rand() * xs.length)] as T;
+  const log: string[] = [];
+  let nextId = 1;
+  const slots = [0, 1, 2, 3, 4].flatMap((wd) => [9, 10].map((hour) => ({ wd, hour }))).sort(() => rand() - 0.5);
+  const courses: Course[] = Array.from({ length: 1 + Math.floor(rand() * 4) }, (_, i) => ({
+    name: ["Babyschwimmen", "Kleinkindturnen", "Wassergewöhnung", "Musikgarten"][i]!, ...slots[i]!, id: nextId++, state: 200, note: "", listed: rand() < 0.75, weeks: 13,
+  }));
+  if (process.env.ZAHL === "1") for (const c of courses) c.counted = rand() < 0.6;
+  if (process.env.ZAHL === "2") for (const c of courses) c.spanned = rand() < 0.6;
+  const cancel = (c: Course, after: string) => {
+    const days = truth(c).filter((d) => d > after).slice(1, -1);
+    if (days.length > 0) c.off = pick(days);
+  };
+  if (process.env.AUSFALL)
+    for (const c of courses)
+      if (rand() < 0.6) {
+        c.offOn = rand() < 0.5 ? "liste" : "seite";
+        cancel(c, startOf(c));
+      }
+  if (courses.length > 1 && rand() < 0.3) {
+    const [a, b] = courses as [Course, Course];
+    Object.assign(b, { wd: a.wd, hour: a.hour, twin: true });
+    a.twin = true;
+  }
+  const maxChars = rand() < 0.25 ? 330 : 25_000;
+  const isLasting = rand() < 0.4;
+  const isRunning = rand() < 0.6;
+  now.drops = rand() < 0.5;
+  now.lazyFrom = Number(process.env.FAUL ?? 0.3);
+  // Eine Seite ohne Angebot
+  const yoga = { id: 90, state: 200, listed: rand() < 0.6, extra: "" };
+  let hint = "Kurse im Winter";
+  let prev: any;
+  const seen = new Map<string, string>();
+  const night = async (today: string, quiet: boolean) => {
+    nights++;
+    now.today = today;
+    const on = courses.filter((c) => c.listed);
+    const rows = [
+      `## Seite 1: ${LIST} (html)`, "## TEXT", hint, ...on.flatMap((c) => [lineOf(c), "Jetzt anmelden"]),
+      ...(yoga.listed ? ["Yoga für Erwachsene, sonntags 18 Uhr"] : []), "Wir freuen uns auf euch.",
+    ];
+    const text = rows.join("\n");
+    const unit = { id: `seite:${LIST}`, status: "ok", pages: [{ url: LIST, text }], candidates: [], text };
+    const urls = [...on.map((c) => `${PAGE}${c.id}`), ...(yoga.listed ? [`${PAGE}${yoga.id}`] : [])];
+    const page = (url: string) => {
+      const c = on.find((x) => `${PAGE}${x.id}` === url);
+      const state = c ? c.state : yoga.state;
+      const base = { url, art: "html", ms: 5 };
+      if (state === 200) return { ...base, ok: true, text: c ? detailOf(c) : `Yoga für Erwachsene, sonntags 18 Uhr${yoga.extra}. ${"Bitte Matte mitbringen. ".repeat(12)}` };
+      return { ...base, ok: false, reason: `HTTP ${state}`, klasse: state === 404 ? "dauerhaft" : state === 999 ? "gesperrt" : "voruebergehend" };
+    };
+    const pages = await loadDetails(unit, urls, async (u: string) => page(u), new AbortController().signal);
+    const ctx: any = {
+      provider, excerpt: provider, unit, details: pages, fetched: { via: "seiten", adapterIssues: {} }, prev,
+      keyParts: { prompt: "P", schema: "{}", model: "haiku" }, today, now: `${today}T03:00:00+01:00`, freeDays,
+    };
+    const plan = planRefresh(ctx);
+    const kind = plan.kind === "keep" ? plan.result : plan.known.since ? "folge" : "ganz";
+    log.push(`${today} [${kind}] ${on.map((c) => `${c.name[0]}#${c.id}:${c.state}${c.note ? "*" : ""}${c.weeks > 13 ? "+" : ""}`).join(" ")}${yoga.listed ? ` yoga:${yoga.state}` : ""}`);
+    if (plan.kind === "keep") {
+      prev = plan.next;
+      return false;
+    }
+    calls++;
+    const known = plan.known;
+    const output = (user: string) => {
+      now.tells = Boolean(process.env.ZAHL) && rand() < 0.7;
+      const shown = new Set([...user.matchAll(/^\W{0,3}(\d+)\W{0,3}\| (?!\[bekannt)/gm)].map((m) => Number(m[1])));
+      const fix = user.includes("## Korrektur");
+      const at = (c: Course) => rows.indexOf(lineOf(c)) + 1;
+      const mixed = (c: Course) => (process.env.MIX && c.state !== 200 && rand() < 0.3 ? on.find((x) => x !== c && x.state === 200) : undefined);
+      const link = (c: Course) => (rand() < 0.5 ? LIST : `${PAGE}${c.id}`);
+      const askedNow = [...user.matchAll(/^(K\d+) (\{.*\})$/gm)].map((m) => ({ key: m[1], e: JSON.parse(m[2]!) }));
+      const replies = askedNow.flatMap(({ key, e }: any) => {
+        const c = courses.find((x) => x.name === e.title);
+        if (!c) return [];
+        if (!c.listed || !shown.has(at(c))) return [{ key, state: "weg" }];
+        const sees = c.state === 200;
+        const moved = (fix && user.includes(`den ${endOf(c)}`)) || (sees && e.schedule.until === undefined);
+        const start = e.schedule.kind === "dates" ? e.schedule.dates[0].start.slice(11) : e.schedule.start;
+        const isOffNew = Boolean(c.off && (sees || c.offOn === "liste") && !e.schedule.except?.includes(c.off));
+        const isLater = start !== `${pad(c.hour)}:00` || isOffNew;
+        // Nachlässig: nennt nur, was auf der Liste steht, oder das Ende ohne die Ausfälle
+        const style = rand();
+        const { until, count, except } = e.schedule;
+        if (process.env.AUSFALL) now.forgets = rand() < 0.4;
+        const knowsOff = Boolean(c.off && except?.includes(c.off));
+        const from = !(lineOf(c).includes(", ab ") || lineOf(c).includes(" – ")) && (!sees || process.env.MITSEITE) && rand() < now.lazyFrom ? { from: nextOf(c) } : {};
+        const more = rand();
+        // Einen neuen Ausfall, den die Liste nennt, übersieht es nicht; das prüfte auch der Code nicht (docs/ideas.md)
+        const named = (days: string[]) => (isOffNew && c.off ? [...days, c.off].sort() : days);
+        const vague = { ...ruleOf(c, sees, knowsOff), ...from, ...(!sees && until && style < 0.15 ? { until } : {}), ...(!sees && count && style < 0.07 && !from.from ? { count } : {}), ...(!sees && except && more < 0.1 ? { except: named(except) } : {}), ...(!sees && except && more > 0.9 ? { except: named(except.slice(1)) } : {}), ...(!sees && more > 0.4 && more < 0.5 ? { skipHolidays: false } : {}) };
+        const begin = e.schedule.kind === "dates" ? e.schedule.dates[0].start.slice(0, 10) : e.schedule.from;
+        if (process.env.NEU && begin < startOf(c) && lineOf(c).includes(de(startOf(c)))) {
+          const schedule = { ...ruleOf(c, sees), ...(except && more < 0.2 ? { except } : {}), ...(sees && more > 0.5 ? { count: truth(c).length } : {}) };
+          return [{ key, lines: String(at(c)), state: "geaendert", changes: { schedule, ...(rand() < 0.5 ? { url: link(c) } : {}) } }];
+        }
+        const wrong = mixed(c);
+        if (wrong && !moved) {
+          const s = { ...ruleOf(c, false), ...(rand() < 0.5 ? { until: endOf(wrong) } : {}), ...(rand() < 0.5 ? { count: truth(wrong).length } : {}) };
+          const changes = { url: `${PAGE}${wrong.id}`, ...(isLater || rand() < 0.5 ? { schedule: s } : {}) };
+          return [{ key, lines: String(at(c)), state: "geaendert", changes }];
+        }
+        const changes = { ...(moved ? { schedule: { ...ruleOf(c, true, knowsOff), ...(process.env.MITSEITE ? from : {}) } } : isLater || (!sees && style < 0.3) ? { schedule: vague } : {}), ...(rand() < 0.3 ? { url: link(c) } : {}), ...(sees && e.format !== "kurs" ? { format: "kurs" } : {}) };
+        return [{ key, lines: String(at(c)), state: Object.keys(changes).length > 0 ? "geaendert" : "gleich", ...(Object.keys(changes).length > 0 ? { changes } : {}), ...(sees ? {} : {}) }];
+      });
+      const standing = new Set([...user.matchAll(/\[bekannt: K(\d+)/g)].map((m) => known.events[Number(m[1]) - 1]?.title));
+      const isAsked = new Set(askedNow.map(({ e }: any) => e.title));
+      const news = on.filter((c) => shown.has(at(c)) && !isAsked.has(c.name) && !standing.has(c.name));
+      const events = news.map((c) => ({
+        lines: String(at(c)), venueId: "bad", title: c.name, summary: "Wassergewöhnung für Babys mit einem Elternteil.", category: "wasser",
+        topics: ["babyschwimmen"], format: "kurs", registration: "mit-anmeldung", cost: "kostenpflichtig", url: link(c),
+        availability: { status: "frei" }, schedule: { ...ruleOf(c, c.state === 200), ...(process.env.MITSEITE && !(lineOf(c).includes(", ab ") || lineOf(c).includes(" – ")) && rand() < now.lazyFrom ? { from: nextOf(c) } : {}) },
+      }));
+      const y = rows.findIndex((r) => r.startsWith("Yoga")) + 1;
+      return { known: replies, events, other: y > 0 && shown.has(y) ? [{ lines: String(y), reason: "kein-kinderangebot" }] : [] };
+    };
+    const show = (out: any) => { if (process.env.ZEIG === "2") console.log("   ANTWORT", JSON.stringify({ known: out.known.map((k: any) => [k.key, k.state, k.changes]), neu: out.events.map((e: any) => [e.title, e.schedule, e.url]) })); return out; };
+    const usage = { inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheCreationTokens: 0, webSearchRequests: 0 };
+    const missing = [...pages.missing, ...pages.skipped];
+    const r = await runReading({
+      provider, excerpt: provider, reading: { lines: linesOf(text), layout: { pageUrls: [LIST], candidates: 0 }, ...known },
+      details: pages.text || undefined,
+      ...(details.absentOf ? { absent: details.absentOf(pages) } : { lacksDetails: missing.length > 0 }),
+      horizon: { from: today, to: "2027-12-28" }, freeDays, maxChars, model: "haiku", fallbackModel: "haiku",
+      call: async (_m: string, user: string) => ({ output: show(output(user)), usage, costUsd: 0, turns: 1, durationMs: 1, abort: null, truncated: false, error: null }),
+    });
+    if (r.outcome.kind !== "ok") {
+      report("Lesung scheitert", `Lauf ${seed}: ${JSON.stringify(r.outcome).slice(0, 400)}\n${log.join("\n")}`);
+      return true;
+    }
+    if (process.env.ZEIG) console.log(today, plan.known.since ? "folge" : "ganz", "asked", [...plan.known.asked], "\n  vorher", JSON.stringify(prev?.events?.map((e: any) => [e.title.slice(-1), e.url.slice(-12), e.schedule])), "\n  nachher", JSON.stringify(r.outcome.events.map((e: any) => [e.title.slice(-1), e.url.slice(-12), e.schedule])), "\n ", JSON.stringify(r.outcome.warnings));
+    const applied = applyOutcome(ctx, plan, r.outcome);
+    prev = applied.next;
+    return true;
+  };
+  const check = (when: string, final: boolean) => {
+    const events: any[] = prev?.events ?? [];
+    for (const c of courses) {
+      if (!c.listed) for (const key of [...seen.keys()]) if (key.startsWith(`${c.name}/`)) seen.delete(key);
+      const own = events.filter((e) => e.title === c.name);
+      if (own.length !== (c.listed ? 1 : 0)) {
+        if (prev?.pending) continue; // Einbruchschutz: zählt erst in der nächsten Nacht
+        // Läuft schon, und seine Seite war noch nie da: Wie lange, weiß niemand; er steht nicht da (Plan 0070, E3)
+        if (c.listed && own.length === 0 && c.state !== 200 && now.today > startOf(c) && !seen.has(keyOf(c))) continue;
+        report(`${when}: ${own.length} statt ${c.listed ? 1 : 0} Angebote`, `Lauf ${seed}, ${c.name}\n${log.join("\n")}`);
+        continue;
+      }
+      const e = own[0];
+      if (!e) continue;
+      const ahead = (list: string[]) => list.filter((d) => d >= now.today);
+      const dates = ahead(datesOf(e)).join();
+      const isTrue = dates === ahead(truth(c)).join();
+      const key = keyOf(c);
+      if (isTrue) seen.set(key, "gut");
+      else if (seen.get(key) === "gut") {
+        const twin = courses.some((o) => o !== c && o.listed && o.wd === c.wd && o.hour === c.hour);
+        const why = c.state === 404 || c.state === 999 || e.url === LIST ? "seine Seite gibt es nicht mehr oder er verlinkt die Liste" : twin ? "zwei Kurse zur selben Zeit" : "ANDERER GRUND";
+        report(`${when}: Termine verschlechtert (${why})`, `Lauf ${seed}, ${c.name}: ${ahead(datesOf(e)).length} statt ${ahead(truth(c)).length}, ${e.url}\n${log.join("\n")}`);
+      }
+      const start = e.schedule.kind === "dates" ? e.schedule.dates[0].start.slice(11) : e.schedule.start;
+      if (final && start !== `${pad(c.hour)}:00`) report(`${when}: Uhrzeit falsch`, `Lauf ${seed}, ${c.name}: ${start} statt ${c.hour}\n${log.join("\n")}`);
+      if (c.twin || isLasting) continue;
+      if (final && !isTrue) report(`${when}: Termine falsch`, `Lauf ${seed}, ${c.name}: ${ahead(datesOf(e)).length} statt ${ahead(truth(c)).length}, ${e.url}\n${log.join("\n")}`);
+      if (final && e.url !== `${PAGE}${c.id}`) report(`${when}: Link falsch`, `Lauf ${seed}, ${c.name}: ${e.url} statt ${c.id}\n${log.join("\n")}`);
+    }
+  };
+  let today = "2026-12-01";
+  const steps = 3 + Math.floor(rand() * 7);
+  for (let n = 0; n < steps; n++) {
+    await night(today, false);
+    check("unterwegs", false);
+    today = isRunning && n === 1 ? "2027-01-20" : add(today, 1);
+    for (const c of courses) {
+      const x = rand();
+      if (x < 0.25) c.state = 503;
+      else if (x < 0.33) c.state = mode === "ohne404" ? 503 : 404;
+      else if (x < 0.36) c.state = mode === "ohne404" ? 200 : 999;
+      else c.state = 200;
+      if (rand() < 0.12) c.id = nextId++;
+      if (rand() < 0.06 && !c.twin) c.hour = c.hour > 12 ? c.hour - 4 : c.hour + 4;
+      if (rand() < 0.15) c.note = c.note ? "" : ", wenige Plätze";
+      if (process.env.AUSFALL && c.off && c.off > today && rand() < 0.1) {
+        cancel(c, today > startOf(c) ? today : startOf(c));
+        // Auf seiner Kursseite sieht man den neuen Tag erst, wenn sie da ist
+        if (c.offOn === "seite") seen.delete(keyOf(c));
+      }
+      if (rand() < 0.1) c.listed = !c.listed;
+      if (mode === "alles" && rand() < 0.05 && c.weeks === 13 && c.state === 200) c.weeks = 15;
+      if (process.env.NEU && c.shift === undefined && rand() < 0.12) {
+        const id = rand() < 0.7 ? nextId++ : c.id;
+        Object.assign(c, { shift: pick([4, 6, 8, 13]), through: rand() < 0.5, id, weeks: 13 });
+        // Fällt er in den Ferien aus, beginnt er nicht darin
+        if (!c.through && freeDays[startOf(c)]) c.shift = (c.shift ?? 0) + 1;
+      }
+    }
+    yoga.state = pick([200, 200, 503, 503, 404]);
+    if (rand() < 0.1) yoga.extra = yoga.extra ? "" : ", neu auch 19 Uhr";
+    if (rand() < 0.1) hint = pick(["Kurse im Winter", "Kurse im Frühjahr", "Noch Plätze frei"]);
+  }
+  for (const c of courses) c.state = isLasting ? pick([200, 503, 404, 999]) : 200;
+  yoga.state = isLasting ? pick([200, 503, 404]) : 200;
+  const called: boolean[] = [];
+  for (let n = 0; n < 4; n++) {
+    called.push(await night(today, true));
+    today = add(today, 1);
+  }
+  check("Ruhe", true);
+  if (called[3] || called[2]) report("Lesung in ruhiger Nacht", `Lauf ${seed}: ${called}\n${log.join("\n")}`);
+}
+console.log(`${runs} Läufe, ${nights} Nächte, ${calls} Lesungen`);
+for (const [kind, { count, first }] of [...problems].sort()) console.log(`\n## ${kind}: ${count}\n${first}`);
+if (problems.size === 0) console.log("keine Auffälligkeit");

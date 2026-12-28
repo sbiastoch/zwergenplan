@@ -70,6 +70,7 @@ Die ersten Zeilen jedes Skripts nennen seine Argumente. `<kopie>` ist eine Arbei
 | Trockenlauf auswerten | `entpacken.py`, `lauf`, `zwei-staende`, `events`, `zeilen-von` (die Zeilen, auf die sich jedes Angebot stützt), `zwei-lesungen` (was eine ganze Lesung findet und die andere nicht), `leere-seiten` (Seiten ohne ein Angebot und der Grund dafür) |
 | Orte | `orte-kursseite`, `ortsregel` und `ortsregel-stand` (Ort nach den Zeilen, Plan 0071, Nachtrag), `schweigen` (eine Seite n-mal ganz lesen: Was sagt das Modell zum Ort, auch auf Rückfrage?) und `frage-probe` (dasselbe an zwei erfundenen Seiten), `orte-lauf` und `ort-id` (Orte vor und nach einem Lauf), `fremd-alt-neu`, `ort-suchen` (höchstens eine Anfrage je 15 Sekunden) |
 | Eine Seite ansehen | `seite-holen`, `detailtext` (Text einer gespeicherten Seite) |
+| Kursseiten über mehrere Nächte (Plan 0071, letzter Nachtrag) | `kursseiten-simulieren` (erfundene Nächte mit gestörten, gelöschten und umgezogenen Kursseiten; braucht nur einen Checkout, keine Seiten und kein Modell). Vor jeder Änderung an `compose.ts`, `stated-start.ts` oder `details.ts` laufen lassen, auch mit dem Stand davor |
 
 ## Orte, die in Düsseldorf fehlen
 

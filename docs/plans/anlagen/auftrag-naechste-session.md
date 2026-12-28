@@ -1,6 +1,6 @@
 # Auftrag für die nächste Session
 
-Stand 28.12.2026, 09:40 Uhr. Nürnberg und Fürth werden gerade auf die neue Pipeline umgestellt.
+**Überholt:** Die Umstellung von Nürnberg und Fürth ist seit dem 28.12.2026 fertig und live (Plan 0071, „Ergebnis der Umstellung“ und letzter Nachtrag). Die Session für Düsseldorf hat den Auftrag am selben Tag übernommen und arbeitet seitdem auf `main` weiter. Der Text darunter zeigt den Stand vom 28.12.2026, 09:40 Uhr.
 
 ---
 
