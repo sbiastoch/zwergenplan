@@ -125,6 +125,41 @@ function eventStarts(e: RawEvent, w: { from: string; to: string; freeDays: Expan
 }
 
 /**
+ * Verlorene Angebote, die der Lauf heute gehen ließ, weil ihre Frist ablief (Plan 0073, E4). Dazu gibt es nichts zu
+ * urteilen: Der Richter sähe einen Text, dem ihre Seite fehlt. Je Frist zählt ein Angebot, bei Einzelterminen eines je
+ * Termin; ein ähnlich betiteltes, das in derselben Nacht anders verloren ging, muss weiter vor den Richter
+ */
+export function expiredOf(
+  offers: readonly Offer[],
+  { lost }: Pick<UnitState, "lost">,
+  w: { from: string; to: string; freeDays: ExpandWindow["freeDays"] },
+): Offer[] {
+  if (lost?.day !== w.from) return [];
+  const left = new Set(offers);
+  const out: Offer[] = [];
+  const claims = lost.events.map((e) => {
+    const starts = eventStarts(e, w).map((s) => Date.parse(s));
+    return { e, spans: e.format === "einmalig" ? starts.map((s) => [s]) : [starts] };
+  });
+  // Erst wer genau so heißt, damit ein ähnlicher ihm nichts wegnimmt
+  for (const isSame of [(a: string, b: string) => a === b, similarTitle])
+    for (const { e, spans } of claims)
+      for (const span of [...spans]) {
+        const hit = [...left].find(
+          (o) =>
+            o.venueId === e.venueId &&
+            isSame(asRead(o).title, e.title) &&
+            o.sessions.some((s) => span.includes(Date.parse(s.start))),
+        );
+        if (!hit) continue;
+        left.delete(hit);
+        spans.splice(spans.indexOf(span), 1);
+        out.push(hit);
+      }
+  return out;
+}
+
+/**
  * Eingabe des Richters für eine Einheit. `taken`: Das Event hat im Build (a) schon eine alte ID behalten (gleicher
  * Anbieter, ähnlicher Titel, gemeinsamer Beginn mit einem Angebot, dessen ID im Vorstand steht und nicht verloren ist);
  * es ist kein zulässiges Ziel für `gleich` (Review N2-2, M2).

@@ -135,29 +135,304 @@
       "from": "2027-01-28",
       "until": "2027-03-18"
      }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Offener Elterntreff für Eltern mit Kindern 0–2 Jahre (wechselnde Themen)",
+     "summary": "Gemütlicher Austausch für Eltern mit Kindern bis 2 Jahre, jeweils mit einem wechselnden Thema rund um den Familienalltag. Ohne Anmeldung einfach kommen.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-03T10:00",
+        "end": "2027-02-03T11:30"
+       },
+       {
+        "start": "2027-04-21T10:00",
+        "end": "2027-04-21T11:30"
+       },
+       {
+        "start": "2027-06-16T10:00",
+        "end": "2027-06-16T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Yoga mit dem Baby (Samstagskurs für Mamas und Papas)",
+     "summary": "Sanftes Yoga, Entspannung und gemeinsame Bewegung mit dem Baby, dazu Austausch unter den Eltern. Die Termine liegen an Samstagen.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-02-27",
+      "until": "2027-03-13"
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "babySignal – mit den Händen sprechen (Baby 6–24 Monate)",
+     "summary": "Eltern lernen Babyzeichen kennen, mit denen sich das Baby schon vor den ersten Worten verständigen kann. Gedacht für ein Elternteil mit Baby.",
+     "topics": [
+      "babysignal"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-17T09:30",
+        "end": "2027-03-17T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Familienausflug: Kräuterwanderung zur alten Baumschule (Kinder 0–10 J.)",
+     "summary": "Gemeinsamer Vormittag in der Natur mit Kräutersammeln, Stockbrot am Feuer und Kräuterbutter. Für Familien mit Kindern von 0 bis 10 Jahren.",
+     "topics": [
+      "tiere-natur"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-10T10:00",
+        "end": "2027-04-10T13:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Naturforscher „Spurensucher“ für Väter mit Kindern 2–6 Jahren",
+     "summary": "Papa und Kind erkunden gemeinsam den Wald, verfolgen Tierspuren und kommen Naturgeheimnissen auf die Spur.",
+     "topics": [
+      "vaeter",
+      "tiere-natur"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-17T10:00",
+        "end": "2027-04-17T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Naturforscher „Baumforscher“ für Väter mit Kindern 2–6 Jahren",
+     "summary": "Papa und Kind entdecken gemeinsam die Bäume und den Wald mit allen Sinnen und finden heraus, was Bäume gesund hält.",
+     "topics": [
+      "vaeter",
+      "tiere-natur"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-08T10:00",
+        "end": "2027-05-08T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Waldspielgruppe „Die Wühlmäuse“ (Kinder 1–2 Jahre)",
+     "summary": "Gemeinsam mit Eltern im Wald spielen, entdecken und die Natur mit allen Sinnen erleben. Freitags vormittags.",
+     "topics": [
+      "waldgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-05-07",
+      "until": "2027-06-18"
+     }
+    },
+    {
+     "providerId": "zoff-harmonie",
+     "venueId": "zoff-harmonie",
+     "title": "Waldspielgruppe „Die Eulenbande“ (Kinder 2–4 Jahre)",
+     "summary": "Klettern, matschen und sammeln im Wald, gemeinsam mit Eltern die Natur erleben. Freitags nachmittags.",
+     "topics": [
+      "waldgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "sourceUrl": "https://zoff-harmonie.de/aktuelles/kurse-und-veranstaltungen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Detailseite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "16:30",
+      "from": "2027-05-07",
+      "until": "2027-06-18"
+     }
     }
    ],
-   "inputHash": "e729d8f2397966d0f91f825072fe5519caa7049e4a55b436ef19a99350723a85",
+   "inputHash": "4f5c66040bcc10baac4f1fa159363e3b8488750cd96743412fb6f6c96f755982",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
     "excerpt": "f051f1a3667021a9",
-    "lines": "QM2PrmwB7KFTkxka6R------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-duKYFGS38Hm0W4E0kxSHtFpO5SKEi1okxka6Ra4btczGWizslTSuzaP20BMIQTSuzaPyWDC3uAzyNo-JMRquE73SlLwTSuzaPs2EvoIP4SiJ2zAaAkUTSuzaPsKZPSDuhKiu9tRknO2jCJpkA6gr5psTSuzaPETkNUeNucMWFI5U-aHmBGcdZp6lksmY4TzSOF1rml3iXkqBfdfrdCpTSuzaPz1aQK1-jGy3-c8fZCCTSuzaP_QHd-wdwK219t5BIaNeERNP-qR7AYxTfGQpJH-rrBlTSuzaPrlKNgYKnqDafgrWHWlRf3a8sQ69MUzYVT2ORoIMHLUF4U94w1ncZDgWkKA6XkCTBl9JgtZlKgt8hK7Ml7s-deedVcnTbVQzZ9iT88NuKYFGStzapDKHtFpO5kxka6RSKEi1okxka6Ra4btcz3l2tWiT-M7jrOXPgIu7uKvSucX_dW-l7xU-dtRwWvZcNl6cXbkTECiOXPgIuLvYoUVXiCnzKl7xU-dtRwWvZcNl6cX0syT9KOXPgIuzk-6vZ-voT7ql7xU-dtRwWvZcNl6cXX1fuxWOXPgIutDbHISYZyGcCTSQN0XKWN2crcNl6cXf3jZGqOXPgIu77OplS7cHMJ0TSQN0XKWN2crcNl6cXjU4HcrOXPgIuqp0TyCNnNNbjyB9cGGHxjMEucNl6cXEqyczMOXPgIu6ZurZAboCDZ7sGo3ZmaJ2JHncNl6cXpoEKQq2r06_3a4ayc_1HNeOiTgdAhWSyJ3d97y0SfeYrZ-H2B-g-P3Ml7s-dYmWSsbjYiO3Xl3UQzpAVa9zAL65vswt5KrvLvJhtwzV_6pg6qKKYHDqAxfKTmIftFudrvmYdeeNsCu-Eyi53bBqnhcLrvjOd61zXJ9G3cvYrqSMV2Njb0uVr8MUtV7Ml7s-dy-XP339iT88Ny-XP33uKYFGS",
+    "lines": "QM2PrmwB7KFTkxka6R------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-duKYFGS38Hm0W4E0kxSHtFpO5SKEi1okxka6Ra4btczGWizslTSuzaP20BMIQTSuzaPyWDC3uAzyNo-JMRquE73SlLwTSuzaPs2EvoIP4SiJ2zAaAkUTSuzaPsKZPSDuhKiu9tRknO2jCJpkA6gr5psTSuzaPETkNUeNucMWFI5U-aHmBGcdZp6lksmY4TzSOF1rml3iXkqBfdfrdCpTSuzaPz1aQK1-jGy3-c8fZCCTSuzaP_QHd-wdwK219t5BIaNeERNP-qR7AYxTfGQpJH-rrBlTSuzaPrlKNgYKnqDafgrWHWlRf3a8sQ69MUzYVT2ORoIMHLUF4U94w1ncZDgWkKA6XkCTBl9JgtZlKgt8hK7Ml7s-deedVcnTbVQzZ9iT88NuKYFGStzapDKHtFpO5kxka6RSKEi1okxka6Ra4btcz3l2tWiT-M7jrOXPgIu7uKvSucX_dW-l7xU-dtRwWvZcNl6cXbkTECiOXPgIuLvYoUVXiCnzKl7xU-dtRwWvZcNl6cX0syT9KOXPgIuzk-6vZ-voT7ql7xU-dtRwWvZcNl6cXX1fuxWOXPgIutDbHISYZyGcCTSQN0XKWN2crcNl6cXf3jZGqOXPgIu77OplS7cHMJ0TSQN0XKWN2crcNl6cXjU4HcrOXPgIuqp0TyCNnNNbjyB9cGGHxjMEucNl6cXEqyczMOXPgIu6ZurZAboCDZ7sGo3ZmaJ2JHncNl6cXpoEKQq2r06_3a4ayc_1HNeOiTgdAhWSyJ3d97y0SfeYrZ-H2B-g-P3Ml7s-dYmWSsbjYiO3Xl3UQzpAVa9zAL65vswt5KrvLvJhtwzV_6pg6qKKYHDqAxfKTmIftFudrvmYdeeNsCu-Eyi53bBqnhcLrvjOd61zXJ9G3cvYrqSMV2Njb0uVr8MUtV7Ml7s-dy-XP339iT88Ny-XP33uKYFGSJHoWFpwB7KFTkxka6R------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-duKYFGS38Hm0W4E0kxSHtFpO5SKEi1okxka6Ra4btczGWizslTSuzaP20BMIQTSuzaPyWDC3uAzyNo-JMRquE73SlLwTSuzaPs2EvoIP4SiJ2zAaAkUTSuzaPsKZPSDuhKiu9tRknO2jCJpkA6gr5psTSuzaPETkNUeNucMWFI5U-aHmBGcdZp6lksmY4TzSOF1rml3iXkqBfdfrdCpTSuzaPz1aQK1-jGy3-c8fZCCTSuzaP_QHd-wdwK219t5BIaNeERNP-qR7AYxTfGQpJH-rrBlTSuzaPrlKNgYKnqDafgrWHWlRf3a8sQ69MUzYVT2ORoIMHLUF4U94w1ncZDgWkKA6XkCTBl9JgtZlKgt8hK7Ml7s-deedVcnTbVQzZ9iT88NuKYFGStzapDKHtFpO5kxka6RSKEi1okxka6Ra4btcz3l2tWiNUeWWtOXPgIuvlXxn1G_HSbCzNHN9cD1W4UgcNl6cXjCQD_VOXPgIubcsKk42AMkUFeDU-KzJwlkXAcNl6cXZBuEpOOXPgIuAz7Imkr85s8E2gfRDjgctu4l6wdUIfcNl6cXVnZkc3OXPgIuDQr1HIXkki_aIbHvP3uChj5qrZ293hcNl6cXDL8mNSOXPgIuNbqtfiScAkEl5g6dCLELwalWcNl6cXiNaxvhOXPgIuhZRiPGPZMibfCzBqDs9umihocNl6cXzXGbquOXPgIuO7NgeDevUcWu9QDdTdf2gPYfcNl6cXpoEKQq2r06_3a4ayc_1HNeOiTgdAhWSyJ3d97y0SfeYrZ-H2B-g-P3Ml7s-dYmWSsbjYiO3Xl3UQzpAVa9zAL65vswt5KrvLvJhtwzV_6pg6qKKYHDqAxfKTmIftFudrvmYdeeNsCu-Eyi53bBqnhcLrvjOd61zXJ9G3cvYrqSMV2Njb0uVr8MUtV7Ml7s-dy-XP339iT88Ny-XP33uKYFGShPzELTwB7KFTkxka6R------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-duKYFGS38Hm0W4E0kxSHtFpO5SKEi1okxka6Ra4btczGWizslTSuzaP20BMIQTSuzaPyWDC3uAzyNo-JMRquE73SlLwTSuzaPs2EvoIP4SiJ2zAaAkUTSuzaPsKZPSDuhKiu9tRknO2jCJpkA6gr5psTSuzaPETkNUeNucMWFI5U-aHmBGcdZp6lksmY4TzSOF1rml3iXkqBfdfrdCpTSuzaPz1aQK1-jGy3-c8fZCCTSuzaP_QHd-wdwK219t5BIaNeERNP-qR7AYxTfGQpJH-rrBlTSuzaPrlKNgYKnqDafgrWHWlRf3a8sQ69MUzYVT2ORoIMHLUF4U94w1ncZDgWkKA6XkCTBl9JgtZlKgt8hK7Ml7s-deedVcnTbVQzZ9iT88NuKYFGStzapDKHtFpO5kxka6RSKEi1okxka6Ra4btcz3l2tWiikzxzYOXPgIuvlXxn1amxeLpfXmNdMxmjZCpcNl6cXfFNBryOXPgIu0vwC-UCYgBuAK8X0E1GwACt7GeMRxHcNl6cXLG68g3OXPgIuZJ_U4gOX9oHBJlmgOhnxYFDgcNl6cXoyy3yvOXPgIuFJI8zoXkki_a7TUHJSovDDitthpX8OcNl6cXoRc9FLOXPgIuvlXxn1W_0K7pzNHN9c7I-2KqcNl6cX-c0yrqOXPgIuVDTTRPF--xO_wxALXgcyy4xFcNl6cXoB8qHkOXPgIumlVveRXkki_awy5Sg59ig3vNtm-LKdcNl6cXpoEKQq2r06_3a4ayc_1HNeOiTgdAhWSyJ3d97y0SfeYrZ-H2B-g-P3Ml7s-dYmWSsbjYiO3Xl3UQzpAVa9zAL65vswt5KrvLvJhtwzV_6pg6qKKYHDqAxfKTmIftFudrvmYdeeNsCu-Eyi53bBqnhcLrvjOd61zXJ9G3cvYrqSMV2Njb0uVr8MUtV7Ml7s-dy-XP339iT88Ny-XP33uKYFGSGj2SvTwB7KFTkxka6R------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-duKYFGS38Hm0W4E0kxSHtFpO5SKEi1okxka6Ra4btczGWizslTSuzaP20BMIQTSuzaPyWDC3uAzyNo-JMRquE73SlLwTSuzaPs2EvoIP4SiJ2zAaAkUTSuzaPsKZPSDuhKiu9tRknO2jCJpkA6gr5psTSuzaPETkNUeNucMWFI5U-aHmBGcdZp6lksmY4TzSOF1rml3iXkqBfdfrdCpTSuzaPz1aQK1-jGy3-c8fZCCTSuzaP_QHd-wdwK219t5BIaNeERNP-qR7AYxTfGQpJH-rrBlTSuzaPrlKNgYKnqDafgrWHWlRf3a8sQ69MUzYVT2ORoIMHLUF4U94w1ncZDgWkKA6XkCTBl9JgtZlKgt8hK7Ml7s-deedVcnTbVQzZ9iT88NuKYFGStzapDKHtFpO5kxka6RSKEi1okxka6Ra4btcz3l2tWif2tTIqOXPgIuubNk0yaDnH8RkvwnDuL4c3PdcNl6cX6DT7v9OXPgIuFJI8zoXkki_a1IeF6YovDDit6jPdoFcNl6cXRJ_71cOXPgIuAz7ImkDmPFD9dIs1pANx4LdScNl6cXoSX6KsOXPgIu0ljiJUScAkEl5g6dCLELwalWcNl6cXhfcDUwOXPgIuZkQBJtfUjB2g_fDKjK9pqDbXcNl6cXyeUmmLOXPgIuUwwOdP6gIBOxeDU-KzyRVZRLcNl6cXj0zp2-OXPgIuvlXxn1_4SX0ipagZvoFn7MvMcNl6cXpoEKQq2r06_3a4ayc_1HNeOiTgdAhWSyJ3d97y0SfeYrZ-H2B-g-P3Ml7s-dYmWSsbjYiO3Xl3UQzpAVa9zAL65vswt5KrvLvJhtwzV_6pg6qKKYHDqAxfKTmIftFudrvmYdeeNsCu-Eyi53bBqnhcLrvjOd61zXJ9G3cvYrqSMV2Njb0uVr8MUtV7Ml7s-dy-XP339iT88Ny-XP33uKYFGS2EN0iVwB7KFTkxka6R------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-duKYFGS38Hm0W4E0kxSHtFpO5SKEi1okxka6Ra4btczGWizslTSuzaP20BMIQTSuzaPyWDC3uAzyNo-JMRquE73SlLwTSuzaPs2EvoIP4SiJ2zAaAkUTSuzaPsKZPSDuhKiu9tRknO2jCJpkA6gr5psTSuzaPETkNUeNucMWFI5U-aHmBGcdZp6lksmY4TzSOF1rml3iXkqBfdfrdCpTSuzaPz1aQK1-jGy3-c8fZCCTSuzaP_QHd-wdwK219t5BIaNeERNP-qR7AYxTfGQpJH-rrBlTSuzaPrlKNgYKnqDafgrWHWlRf3a8sQ69MUzYVT2ORoIMHLUF4U94w1ncZDgWkKA6XkCTBl9JgtZlKgt8hK7Ml7s-deedVcnTbVQzZ9iT88NuKYFGStzapDKHtFpO5kxka6RSKEi1okxka6Ra4btcz3l2tWieeO_eYOXPgIutDbHISyW7k4G1feGpqAu8kvgcNl6cXgyG8NyOXPgIuEyv0RBbiiuEOz_ntoJI2kWZqcNl6cX0nI-ApOXPgIuAz7Imkr85s8E2gfRDjgctu4l6wdUIfcNl6cXM95iSKOXPgIutd4Ru_8DRhh2ZKcE5JAj2kxwWJ79VGcNl6cXhvRJSXOXPgIuY27_OvScAkEl5g6dCL_EgynWcNl6cXpoEKQq2r06_3a4ayc_1HNeOiTgdAhWSyJ3d97y0SfeYrZ-H2B-g-P3Ml7s-dYmWSsbjYiO3Xl3UQzpAVa9zAL65vswt5KrvLvJhtwzV_6pg6qKKYHDqAxfKTmIftFudrvmYdeeNsCu-Eyi53bBqnhcLrvjOd61zXJ9G3cvYrqSMV2Njb0uVr8MUtV7Ml7s-dy-XP339iT88Ny-XP33uKYFGS",
     "at": [
      "91-97",
      "98-104",
      "105-111",
-     "126-132"
+     "126-132",
+     "266-272,473-479,664-670",
+     "303-309",
+     "443-449",
+     "458-464",
+     "465-472",
+     "628-635",
+     "480-486",
+     "621-627"
     ],
     "other": {
-     "ab-3": "112-125",
-     "ohne-kind": "133-139"
+     "ab-3": "112-125,273-279,487-494,650-663",
+     "ohne-kind": "133-139,280-302,310-316,450-457,636-649,797-833"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3",
+   "list": {
+    "pages": 5
+   }
   },
   "seite:https://zoff-harmonie.de/programm/gemeinsam-mit-kindern-entdecken-und-erleben/pekip": {
    "events": [
@@ -264,7 +539,7 @@
    "inputHash": "d83329262c0647d654ea3175bbfce51e175331c52150b88cdfc467c032af2306",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -283,7 +558,7 @@
    "inputHash": "3382a7452ceb25b5937a104e3e9d6196f4519cbbf9d0e8ca326facd0e218bb18",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -402,7 +677,7 @@
    "inputHash": "a2fdb6b032ac465edf6a80488781dc4703aa23f2e41a03fa45dc2433f82994b3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -457,7 +732,7 @@
    "inputHash": "251a2f52a875d416aaed90b5e00f3bb955005f7f88a67d8a2c4d4a4599fa9faa",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -541,7 +816,7 @@
    "inputHash": "af4296bf62fea70d868f9870e3203d944fd9a1d8ddb26c79b2c73635077a4959",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-08T13:15:25+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -663,7 +938,7 @@
    "inputHash": "0dc09e82d3e83c4c10371eacf6ff96400d5b56ab8fcc76acd6a25c907394da69",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -685,7 +960,7 @@
    "inputHash": "484939ccd4646e60e2c6ef2eefc803c97ea2b385c86603890f1ead2e7b51f625",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -700,7 +975,7 @@
    "inputHash": "32c05c9f8a063eefbca078a09348208e0d87d7b6dad6fe00987dae04d73d0ab7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [],
    "read": {

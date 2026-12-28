@@ -35,6 +35,7 @@
       "start": "15:00",
       "end": "15:45",
       "from": "2026-12-14",
+      "until": "2027-08-01",
       "skipHolidays": true
      }
     },
@@ -70,6 +71,7 @@
       "start": "16:00",
       "end": "16:45",
       "from": "2026-12-14",
+      "until": "2027-08-01",
       "skipHolidays": true
      }
     },
@@ -105,6 +107,7 @@
       "start": "15:45",
       "end": "16:30",
       "from": "2026-12-15",
+      "until": "2027-08-01",
       "skipHolidays": true
      }
     },
@@ -140,6 +143,7 @@
       "start": "16:45",
       "end": "17:30",
       "from": "2026-12-15",
+      "until": "2027-08-01",
       "skipHolidays": true
      }
     },
@@ -175,6 +179,7 @@
       "start": "14:15",
       "end": "15:00",
       "from": "2026-12-15",
+      "until": "2027-08-01",
       "skipHolidays": true
      }
     }
@@ -182,25 +187,24 @@
    "inputHash": "a0adef8422beadcccefc20116297e5e67f88a34fd63d7660a5feac1410ec6366",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "3532d72f269294a0",
     "lines": "oiP4dhwB7KFT37pyBzcitW7s37pyBzr1--p5H7AYknuEYV_yyLxns0rMycb7nDhmu12KpdnOj8PZfiGaha5nwm7dl08XSV7l1r8Kow7FG16yoyN6RByOxg5yHw4OzNOiFr8bnXbQcZSeOOp7tdlwrCGaha5nPKpDiGNfXShJ1aFVp7u4u2nvmQAW3jCzeWPBVXj2ciNutHd9J72MaYQ0-6hIcneHF98XSV7leBjwcE5ioz4l8lvIHMu4u2nvWsJxfGYV6bNZYOVzrMOkLPhUQ0-6hIDcD4eXQBnfRXVXj2ciRDZtfh1KExN3cWSPS4QaPBgZvZNr1xFf3XN5K7HHlS7FG16ya4lSVdqyHGdJVXj2ci0VNB8gUE8XYbe3pOTJu4u2nvphniwcyOxg5yyt0X_v6C3JIdVXj2cijisrhwOiFr8bn_If_RfZTIlIVXj2cixeHD-xu4u2nv_uz9a12QNhP8YcQrx5eO1cswXDX5ckD84J18pN17w6WpfdfKJOxTHzn6iVdOjU9nh5HoGibnLwxQh9ZU39tuygnuboRvWp3LJakJ_a-78KetbCM8A66vjS9gYTW6yoikkIfs6DaoF-VN87kFlrPWKZ-SiRes7YdxZ6Mt3jD4HyS8ilhTFg79BxRxeS69MNUQgQKqCB3gEdXTP_daVMWfx6b2gr1r7m-rfdE_eKhBB2VNWjQO7Sgq0kY4FFI9-6TnlRDNi2dqvZu3uMcI2zO0qAyJCha5Mlyzruy4vYlBfkt_J9HQBAdIMOVClsV3TTalbGHwBRH64Mi9FxZYgEcX7rxJUHcR-_ffrkCebBJXh6bag37kY2lCzKqD5uMt32rguY360cxEB5ej4VVdWFuAav4m",
     "at": [
-     "13,26-31,136-138,141-145",
-     "13,26-30,32,136-138,141-145",
-     "13,26-29,33-34,136-138,141-145",
-     "13,26-29,33,35,136-138,141-145",
-     "13,26-29,36-37,136-138,141-145"
+     "13,26-31",
+     "13,26-30,32",
+     "13,26-29,33-34",
+     "13,26-29,33,35",
+     "13,26-29,36-37"
     ],
     "other": {
-     "ab-3": "16-23,38-80",
-     "ohne-kind": "24-25"
+     "ab-3": "38-80"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   }
  }
 }

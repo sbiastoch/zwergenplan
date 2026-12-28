@@ -16,6 +16,7 @@ import { linksOf } from "./compose.ts";
 import { type DetailPages, detailKeys, detailNews, withoutGone } from "./details.ts";
 import type { CallRecord, ExtractKeyParts, ExtractOutcome } from "./extract.ts";
 import type { FetchedProvider, FetchedUnit } from "./fetch.ts";
+import { isIncomplete, listToday, settleKept, shownEvents } from "./kept.ts";
 import { formatRanges, packKeys, parseRanges, toRanges, unpackKeys } from "./lines.ts";
 import { catalogExcerpt } from "./message.ts";
 import { partsHashOf } from "./normalize.ts";
@@ -225,6 +226,9 @@ function removed(ctx: RefreshContext, next: UnitState): UnitState | undefined {
     partsHash: _ph,
     held: _hd,
     detailsFailing: _df,
+    kept: _ke,
+    list: _l,
+    lost: _lo,
     read: _r,
     ...rest
   } = next;
@@ -292,7 +296,7 @@ function resultOf(
 }
 
 /** Übernahme eines Ergebnisses: Status aus den Events, Fehlerserie, Klasse und pending enden. */
-function adopted(ctx: RefreshContext, result: Result): UnitState {
+function adopted(ctx: RefreshContext, { missed, ...result }: Result, said: Said = {}): UnitState {
   const { prev, now } = ctx;
   const { events } = result;
   const same = prev?.changedAt !== undefined && JSON.stringify(prev.events) === JSON.stringify(events);
@@ -305,7 +309,33 @@ function adopted(ctx: RefreshContext, result: Result): UnitState {
     ...withSources(ctx),
     partsHash: partsOf(ctx),
   };
-  return withFailing(ctx, next);
+  return withKept(ctx, withFailing(ctx, next), { ...said, missed });
+}
+
+/** Der alte Stand mit dem, was heute an der Liste auffällt: Der Wächter meldet eine Störung auch, wenn er bleibt */
+function withList({ unit, now }: RefreshContext, prev: UnitState): UnitState {
+  const { list: old, ...rest } = prev;
+  const list = listToday({ prev, ended: unit.ended, now });
+  return list && (old || list.failing) ? { ...rest, list } : rest;
+}
+
+/** Was ein Ergebnis vermisste, auch wenn seine Frist dabei ablief: Dann läuft sie bei der Übernahme noch einmal ab. Wird es später übernommen, weiß niemand mehr, was das Modell wiederfand */
+function missedIn(prev: UnitState, { kept = [], lost, list }: UnitState): Pick<Result, "missed"> {
+  if (kept.length === 0 && !lost && !list) return {};
+  const own = [...kept.map((k) => k.event), ...(lost?.events ?? [])].map((e) => JSON.stringify(e));
+  return { missed: shownEvents(prev).flatMap((e, i) => (own.includes(JSON.stringify(e)) ? [i] : [])) };
+}
+
+/** Was das Modell zu den bekannten Angeboten sagte (`settleKept`) */
+type Said = Pick<Parameters<typeof settleKept>[0], "found" | "missed">;
+
+/** Der Zustand mit dem, was der Lauf auf einer unvollständigen Liste vermisst (Plan 0073, E4) */
+function withKept({ prev, unit, today, now, freeDays }: RefreshContext, next: UnitState, said: Said = {}): UnitState {
+  const { kept: _k, list: _l, lost: _o, ...rest } = next;
+  const window = { from: today, to: addDays(today, 400), freeDays };
+  const { events } = next;
+  const lines = linesOf(unit.text);
+  return { ...rest, ...settleKept({ prev, events, ...said, lines, ended: unit.ended, today, now, window }) };
 }
 
 /**
@@ -314,8 +344,8 @@ function adopted(ctx: RefreshContext, result: Result): UnitState {
  */
 function withEmptySince(ctx: RefreshContext, next: UnitState): UnitState {
   const { emptySince: _e, ...rest } = next;
-  if (hasFuture(next.events, ctx.today, ctx.freeDays)) return rest;
-  const since = ctx.prev?.emptySince ?? ((ctx.prev?.events.length ?? 0) > 0 ? ctx.now : undefined);
+  if (hasFuture(shownEvents(next), ctx.today, ctx.freeDays)) return rest;
+  const since = ctx.prev?.emptySince ?? ((ctx.prev ? shownEvents(ctx.prev).length : 0) > 0 ? ctx.now : undefined);
   return since ? { ...rest, emptySince: since } : rest;
 }
 
@@ -341,7 +371,9 @@ function comparisonWith({ events, read }: Stand, page: Page, ctx: RefreshContext
   const past = pastDateKeys(events, ctx.today);
   const before = { old: unpackKeys(read.lines), days, at };
   const comparison = compare(before, page.lines, past, { recheck: news?.recheck });
-  if (news?.added && !isOpen(comparison)) return undefined;
+  // Eine neue Detailseite gehört zu dem, was auf der Liste neu ist, außer es steht noch ein Kurs ohne eigene da
+  const stands = (i: number) => comparison.states[i]?.kind === "unveraendert";
+  if (news?.added && (!isOpen(comparison) || [...news.added].some(stands))) return undefined;
   // Ein neuer Satz zu Ferien oder einer Pause gilt oft für alles, und dafür braucht das Modell jede Terminregel
   if (![...comparison.fresh].some((n) => namesBreak(page.lines[n - 1]?.text ?? ""))) return comparison;
   const rules = events.flatMap((e, i) => (e.schedule.kind === "dates" ? [] : [i]));
@@ -368,13 +400,27 @@ function sameAs(stand: Stand | undefined, page: Page, ctx: RefreshContext): RawE
 
 /** Was die letzte Lesung weiß; ohne `since` liest das Modell die ganze Seite */
 function knownOf(ctx: RefreshContext, page: Page, comparison?: Comparison): Known {
-  const { events, read } = ctx.prev ?? { events: [] };
+  const { read } = ctx.prev ?? {};
+  // Vermisste stehen hinter den gelesenen, damit deren Fundstellen ihren Platz behalten
+  const events = ctx.prev ? shownEvents(ctx.prev) : [];
+  const readCount = ctx.prev?.events.length ?? 0;
+  const isKept = (i: number) => i >= readCount;
+  // Ist die Liste wieder vollständig, muss das Modell sich auch zu ihnen äußern
+  const isPartial = isIncomplete(ctx.unit.ended, ctx.prev);
+  const missed = new Set(events.flatMap((_, i) => (isKept(i) && isPartial ? [i] : [])));
+  const isExcerptNew = read !== undefined && read.excerpt !== page.excerpt;
+  const own = {
+    events,
+    ...(missed.size > 0 ? { missed } : {}),
+    ...(isExcerptNew ? { isExcerptNew: true as const } : {}),
+    ...(ctx.reread ? { isReread: true as const } : {}),
+  };
   const isAsked = (event: RawEvent, i: number) =>
-    (!comparison || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);
+    (!comparison || isKept(i) || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);
   const asked = new Set(events.flatMap((event, i) => (isAsked(event, i) ? [i] : [])));
-  if (!read || !comparison) return { events, asked };
+  if (!read || !comparison) return { ...own, asked };
   const before = { old: unpackKeys(read.lines), reasons: reasonsFrom(read.other) };
-  return { events, asked, since: { comparison, reasons: carryReasons(before, page.lines, comparison) } };
+  return { ...own, asked, since: { comparison, reasons: carryReasons(before, page.lines, comparison) } };
 }
 
 /** Die letzte Lesung, wenn die neue nur ihre Änderungen betraf */
@@ -392,13 +438,19 @@ function settled(ctx: RefreshContext, prev: UnitState, page: Page): RefreshPlan 
     const { since: _s, reason, lost: _l, ...result } = held;
     if (ctx.acceptHeld || reason === "grenze")
       return keep(ctx, adopted(ctx, { ...result, events: heldEvents }), "gehalten-uebernommen");
-    return keep(ctx, withFailing(ctx, prev, heldEvents), "gehalten");
+    return keep(ctx, withList(ctx, withFailing(ctx, prev, heldEvents)), "gehalten");
   }
   const events = sameAs(prev, page, ctx);
   if (events) {
     // Alte Events bestätigt: Fehlerserie, zurückgehaltene und gehaltene Ergebnisse sind hinfällig
     const { reason: _r, failingSince: _f, pending: _p, klasse: _k, klasseSince: _s, held: _h, ...rest } = prev;
-    const next = { ...rest, events, status: statusOf(events), checkedAt: ctx.now };
+    const next = withKept(ctx, { ...rest, events, status: statusOf(events), checkedAt: ctx.now });
+    // Die Seite kam zurück, die Angebote nicht: ein Einbruch, wie wenn sie gleich gefehlt hätten
+    const [old, now] = [prev, next].map((u) => eventUnits(shownEvents(u), ctx.today));
+    if (!_p && prev.kept && prev.read && prev.inputHash && prev.model && isCollapse(old ?? 0, now ?? 0)) {
+      const { inputHash, model, read } = prev;
+      return keep(ctx, { ...prev, pending: { inputHash, model, read, events } }, "einbruch");
+    }
     return keep(ctx, withFailing(ctx, next), "unveraendert");
   }
   const pendingEvents = sameAs(pending, page, ctx);
@@ -422,7 +474,10 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
 
   const comparison = prev && !ctx.reread ? comparisonWith(prev, page, ctx) : undefined;
   const known = knownOf(ctx, page, comparison);
-  const nothingNew = known.since !== undefined && comparison?.fresh.size === 0 && known.asked.size === 0;
+  const nothingNew =
+    known.since !== undefined &&
+    comparison?.fresh.size === 0 &&
+    [...known.asked].every((i) => i >= (prev?.events.length ?? 0));
   if (unit.status !== "leer" && !nothingNew) return { kind: "extract", page, known };
 
   // Es kam nichts dazu: Was noch dasteht, bleibt, der Rest ist weg. Das entscheidet Code, auch hier mit Einbruchschutz
@@ -435,7 +490,9 @@ export function planRefresh(ctx: RefreshContext): RefreshPlan {
     model: prev?.model ?? NO_INPUT_MODEL,
   };
   const r = adopt(ctx, resultOf(ctx, page, read, baseOf(ctx, known)));
-  const gone = known.events.filter((_, i) => comparison?.states[i]?.kind !== "unveraendert");
+  const gone = known.events.filter(
+    (_, i) => i < (prev?.events.length ?? 0) && comparison?.states[i]?.kind !== "unveraendert",
+  );
   const quiet = hasFuture(gone, ctx.today, ctx.freeDays) ? "entfallen" : "unveraendert";
   return keep(ctx, r.next, r.result === "einbruch" ? "einbruch" : unit.status === "leer" ? "leer" : quiet);
 }
@@ -476,7 +533,8 @@ export function applyOutcome(
   const events = page.details
     ? withoutGone(outcome.events, ctx.prev?.read?.details ?? {}, page.details)
     : outcome.events;
-  const r = adopt(ctx, resultOf(ctx, page, { ...outcome, events }, baseOf(ctx, known)));
+  const said = { found: outcome.found };
+  const r = adopt(ctx, resultOf(ctx, page, { ...outcome, events }, baseOf(ctx, known)), said);
   return { kind: "write", next: withEmptySince(ctx, r.next), result: r.result };
 }
 
@@ -519,15 +577,24 @@ const isCollapse = (old: number, fresh: number) =>
  * inzwischen anders aussieht: Manche ändert sich jede Nacht, und ihr Bestand bliebe sonst für immer stehen (Plan 0071,
  * E9). Fehlen heute Detailseiten, kann das der Grund sein; dann zählt er nicht.
  */
-function adopt(ctx: RefreshContext, result: Result): { next: UnitState; result: "extrahiert" | "einbruch" } {
+function adopt(
+  ctx: RefreshContext,
+  result: Result,
+  said: Said = {},
+): { next: UnitState; result: "extrahiert" | "einbruch" } {
   const { prev, now } = ctx;
-  const old = prev?.inputHash !== undefined ? eventUnits(prev.events, ctx.today) : (ctx.baseline ?? 0);
-  const fresh = eventUnits(result.events, ctx.today);
+  const old = prev?.inputHash !== undefined ? eventUnits(shownEvents(prev), ctx.today) : (ctx.baseline ?? 0);
+  const candidate = adopted(ctx, result, said);
+  // Was nur vermisst wird, ist nicht eingebrochen
+  const fresh = eventUnits(shownEvents(candidate), ctx.today);
   const again = prev?.pending !== undefined && !ctx.details?.missing.length;
-  if (!isCollapse(old, fresh) || again) return { next: adopted(ctx, result), result: "extrahiert" };
+  if (!isCollapse(old, fresh) || again) return { next: candidate, result: "extrahiert" };
   const next: UnitState =
     prev?.inputHash !== undefined
-      ? { ...withFailing(ctx, prev, result.events), pending: result }
+      ? {
+          ...withList(ctx, withFailing(ctx, prev, result.events)),
+          pending: { ...result, ...missedIn(prev, candidate) },
+        }
       : {
           events: [],
           status: "fehler",
@@ -618,7 +685,29 @@ function hasMoved(prev: UnitState, next: UnitState): boolean {
  * Lesung, mit einer neuen Fassung, bei einem gehaltenen Ergebnis, das wieder vorliegt, und wenn ein Angebot den Ort
  * wechselt. Sonst hat sich nur die Seite geändert. Ohne Vorstand (neue Einheit) gibt es nichts zu verlieren.
  */
-export function isGated(prev: UnitState | undefined, next: UnitState): boolean {
+export const isGated = (prev: UnitState | undefined, next: UnitState): boolean =>
+  isGatedReading(prev, next) || (prev !== undefined && hasDroppedKept(prev, next));
+
+/**
+ * Fehlt etwas, das behalten war (Plan 0073, E4), obwohl keine Frist ablief? Nach einer Störung liest das Modell die ganze
+ * zurückgekehrte Seite neu, ohne dass sich beim Anbieter etwas geändert hat
+ */
+function hasDroppedKept({ kept = [] }: UnitState, next: UnitState): boolean {
+  // Eine entfernte Seite (ADR 0033, Punkt 3) verliert alles, ohne dass jemand etwas las
+  if (next.inputHash === undefined) return false;
+  // Der Titel allein genügt nicht: In einer Tabelle heißen alle Kurse gleich
+  const there = shownEvents(next).map(identityOf);
+  const expired = (next.lost?.events ?? []).map((x) => x.title);
+  const take = (from: string[], value: string) => {
+    const at = from.indexOf(value);
+    if (at >= 0) from.splice(at, 1);
+    return at >= 0;
+  };
+  return kept.some(({ event }) => !take(there, identityOf(event)) && !take(expired, event.title));
+}
+const identityOf = (e: RawEvent) => JSON.stringify([e.title, e.venueId, e.schedule]);
+
+function isGatedReading(prev: UnitState | undefined, next: UnitState): boolean {
   if (prev?.inputHash === undefined || next.inputHash === undefined) return false;
   if (isReread(prev, next)) return true;
   if (!next.read) return false;
@@ -636,13 +725,17 @@ export function holdUnit(
 ): UnitState {
   if (candidate.inputHash === undefined || candidate.model === undefined)
     throw new Error("holdUnit: Kandidat ohne inputHash/model");
-  const { detailsFailing: _old, ...rest } = prev;
+  const { detailsFailing: _old, list, ...rest } = prev;
+  // Eine Störung, die heute beginnt, meldet der Wächter auch, wenn das Gate hält
+  const today = candidate.list && { ...candidate.list, pages: list?.pages ?? candidate.list.pages };
   return {
     ...rest,
+    ...(today ? { list: today } : {}),
     ...(candidate.detailsFailing ? { detailsFailing: candidate.detailsFailing } : {}),
     held: {
       inputHash: candidate.inputHash,
       ...(candidate.read ? { read: candidate.read } : {}),
+      ...missedIn(prev, candidate),
       model: candidate.model,
       events: candidate.events,
       // Beginn des Haltens bleibt nur, solange keine neue verlorene ID dazukommt: Ein Hinnehmen-Eintrag ab diesem

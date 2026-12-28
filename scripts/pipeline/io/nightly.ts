@@ -5,7 +5,7 @@
  * `runs/<datum>/kosten.jsonl`, eine Zeile je Lauf nach `data/kosten.csv` (im Trockenlauf `runs/<datum>/kosten.csv`).
  * Die Ampel rechnet `pipeline status` aus dem Bericht (lib/report.ts).
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
@@ -23,7 +23,7 @@ import {
 } from "../lib/cost.ts";
 import { type DetailPages, withDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
-import { renderFetchMarkdown, runLimited } from "../lib/fetch.ts";
+import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
@@ -130,6 +130,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const listed = kept.length;
   const inputDir = join(o.runDir, "fetch");
   mkdirSync(inputDir, { recursive: true });
+  // neben dem Bericht, nicht bei den Daten: `veroeffentlichen` legte ihn sonst über data/ (Plan 0075, E1)
+  copyFileSync(join(o.dataDir, "providers.yaml"), join(o.runDir, "providers.yaml"));
   for (const [id, text] of Object.entries(fetched.texts)) writeFileSync(join(inputDir, `${id}.txt`), `${text}\n`);
   writeJson(join(inputDir, "hashes.json"), fetched.providers);
   writeFileSync(
@@ -249,6 +251,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       }
     },
   );
+  // Für die Güteprüfung (Plan 0075, E1): was der Leser je Einheit vor sich hatte. Erst jetzt sind die Detailseiten da
+  writeJson(join(inputDir, "einheiten.json"), unitTexts(fetched.inputs, details));
   // Detailseiten kamen erst beim Lesen dazu (Plan 0070, E2)
   if (kept.length > listed) rawPages = archive();
   // Auch die zuletzt laufenden Anbieter können die Grenze reißen (E8: erreicht → rot)
@@ -409,6 +413,7 @@ async function buildFromRaw(o: {
       ],
       ...(written ? { written } : {}),
       derivedCategories: report.derivedCategories,
+      joined: report.joined,
       ...(file && o.previous ? { jumps: sessionJumps(o.previous.offers, file.offers, o.today) } : {}),
     },
   };

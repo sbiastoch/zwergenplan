@@ -2,6 +2,7 @@
  * Abruf des Nachtlaufs, reine Teile (Plan 0032, E3, Stufe 1 / S1.2): Seitentext je Art, Eingabe und Hash je Anbieter,
  * Vergleich mit der Vornacht, Bericht. Das Abrufen selbst liegt in io/fetch-inputs.ts und io/browser.ts.
  */
+
 import { z } from "zod";
 import type { Candidate, Source } from "./candidate.ts";
 import { extractPage } from "./html-extract.ts";
@@ -74,6 +75,10 @@ const PageResult = z.object({
   ms: z.number(),
   /** Fehlerklasse (Plan 0048, E8); für den Vergleich der Abrufe in S3 */
   klasse: z.enum(["dauerhaft", "gesperrt", "voruebergehend"]).optional(),
+  /** weitere Seiten derselben Liste (Plan 0073, E2); keine eigenen `pages`, denn die zählt `headersOf` im Text */
+  more: z
+    .array(z.object({ url: z.string(), ok: z.boolean(), chars: z.number().optional(), reason: z.string().optional() }))
+    .optional(),
 });
 
 const ProviderFetch = z.object({
@@ -99,10 +104,44 @@ export type PageOutcome =
    * `finalUrl`: Ziel nach Redirects, falls anders; `details`: verlinkte Detailseiten, nur mit `detail` im Katalog
    * (Plan 0070, E1)
    */
-  | { url: string; art: Art; ok: true; text: string; ms: number; finalUrl?: string; details?: string[] }
+  | {
+      url: string;
+      art: Art;
+      ok: true;
+      text: string;
+      ms: number;
+      finalUrl?: string;
+      details?: string[];
+      /** Führt die Seite weiter (Plan 0073, E1)? `more`: Es geht weiter, aber der Code findet den Weg nicht */
+      list?: { next?: string; more?: true };
+      /** ist die Liste zu Ende verfolgt: wo sie endet, und ihre übrigen Seiten für den Bericht */
+      ended?: ListEnd;
+      followed?: FollowedPage[];
+    }
   /** `klasse` (Plan 0048, E8) setzt der Abruf dort, wo der Fehler entsteht; den Grundtext parst niemand */
   | { url: string; art: Art; ok: false; reason: string; ms: number; klasse: FailureClass };
 
+/** Wo der Lauf eine Liste über mehrere Seiten verließ (Plan 0073, E3) */
+export interface ListEnd {
+  /** so viele Seiten stehen in der Eingabe */
+  pages: number;
+  /**
+   * `gestoert`: Es geht weiter, aber die nächste Seite fehlt; `gesperrt`: dasselbe, weil der Anbieter sie sperrt;
+   * `ohne-weg`: Es gibt weitere Seiten, der Code findet sie nicht; `unklar`: Sie endete an einer Seite, die leer, ein
+   * Archiv oder schon gelesen war
+   */
+  end: "ende" | "gestoert" | "gesperrt" | "ohne-weg" | "unklar";
+  /** außer bei `ende` */
+  reason?: string;
+}
+
+/** Folgeseite im Bericht (`hashes.json`, `more`; Plan 0073, E2) */
+export interface FollowedPage {
+  url: string;
+  ok: boolean;
+  chars?: number;
+  reason?: string;
+}
 /** Ergebnis des Abrufs einer Einheit (`io/fetch-inputs.ts`, Plan 0048, E2). */
 export interface FetchedUnit {
   /** Kennung (`lib/units.ts`) */
@@ -119,7 +158,35 @@ export interface FetchedUnit {
   text: string;
   /** Adressen der verlinkten Detailseiten (Plan 0070, E1) */
   details?: readonly string[];
+  /** nur bei einer eigenen Seite, die eine Liste sein kann */
+  ended?: ListEnd;
 }
+
+/** `fetch/einheiten.json` (Plan 0075, E1): je Anbieter und Einheit, was der Leser vor sich hatte */
+export const UnitTexts = z.record(
+  z.string(),
+  z.record(
+    z.string(),
+    z.object({ text: z.string(), details: z.array(z.object({ url: z.string(), text: z.string() })) }),
+  ),
+);
+export type UnitTexts = z.infer<typeof UnitTexts>;
+
+/** Einheiten ohne Text (ausgefallen, leer) fehlen; die übrigen eines Anbieters sind trotzdem da */
+export const unitTexts = (
+  inputs: Readonly<Record<string, Pick<FetchedProvider, "units">>>,
+  details: Readonly<Record<string, Readonly<Record<string, { pages: FetchedUnit["pages"] }>>>>,
+): UnitTexts =>
+  Object.fromEntries(
+    Object.entries(inputs).map(([id, { units }]) => [
+      id,
+      Object.fromEntries(
+        units.flatMap((u) =>
+          u.status === "ok" ? [[u.id, { text: u.text, details: [...(details[id]?.[u.id]?.pages ?? [])] }]] : [],
+        ),
+      ),
+    ]),
+  );
 
 /** Ergebnis des Abrufs eines Anbieters: Einheiten, Beilagen und was auf Anbieterebene bleibt (E2). */
 export interface FetchedProvider {
@@ -162,7 +229,15 @@ export function assembleProvider(input: {
   const pages = input.pages.map(
     ({ url, art, ok, ms, ...rest }): z.infer<typeof PageResult> =>
       "text" in rest
-        ? { url, art, ok, ms, chars: rest.text.length, ...(rest.finalUrl ? { finalUrl: rest.finalUrl } : {}) }
+        ? {
+            url,
+            art,
+            ok,
+            ms,
+            chars: rest.text.length,
+            ...(rest.finalUrl ? { finalUrl: rest.finalUrl } : {}),
+            ...(rest.followed?.length ? { more: rest.followed } : {}),
+          }
         : { url, art, ok, ms, reason: rest.reason, klasse: rest.klasse },
   );
   const base = { chars: 0, candidates: input.candidates.length, pages };
@@ -322,6 +397,13 @@ export function renderFetchMarkdown(input: {
       out.push(
         `| ${name} | ${a.status}${a.reason ? `: ${a.reason}` : ""} | ${a.candidates} | ${a.matched} | ${a.warnings.length} |`,
       );
+  }
+  const broken = entries.flatMap(([id, e]) =>
+    e.pages.flatMap((p) => p.more ?? []).flatMap((p) => (p.ok ? [] : [{ id, p }])),
+  );
+  if (broken.length > 0) {
+    out.push("", "## Folgeseiten mit Fehler", "");
+    for (const { id, p } of broken) out.push(`- ${id}: ${p.url}: ${p.reason ?? ""}`);
   }
   out.push("", "## Vergleich mit der Vornacht", "");
   const c = input.comparison;

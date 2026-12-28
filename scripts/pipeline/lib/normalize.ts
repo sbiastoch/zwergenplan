@@ -159,7 +159,7 @@ export const ICAL_HEADING = "## ICAL\n";
  * - `LLM_MODEL_FALLBACK` gehört bewusst nicht zur Fassung: Über das Gate entscheidet die Fassung des Laufs, nicht welches
  *   Modell am Ende geantwortet hat.
  */
-export const INPUT_EPOCH = 2;
+export const INPUT_EPOCH = 3;
 
 /** Prüfsumme der Fassung, mit der ein Lauf liest; ohne Angabe gilt die Abrufart des Nachtlaufs */
 export const partsHashOf = (

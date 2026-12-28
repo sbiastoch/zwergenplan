@@ -1,0 +1,27 @@
+art: angebot
+anlass: Offener Treff gezeigt, die Website verlangt eine Anmeldung (r6w7jc1k)
+heute: 2026-12-28
+anbieter: Hebammenpraxis Am Brunnen
+orte:
+  praxis: Hebammenpraxis | Brunnengasse 11, 90762 Fürth
+fehler: anmeldung
+angebot:
+  titel: Stilltreff
+  beschreibung: Offene Runde mit einer Hebamme für stillende Mütter mit ihren Babys.
+  art: einmalig
+  tage: [2027-01-19]
+  von: "14:00"
+  bis: "15:30"
+  alter: [0, 12]
+  kosten: kostenlos
+  anmeldung: ohne-anmeldung
+  plaetze: ohne-anmeldung
+  ort: praxis
+liste: |
+  ## TEXT
+  Hebammenpraxis Am Brunnen, Brunnengasse 11, 90762 Fürth
+  Stilltreff
+  Dienstag, 19.01.2027, 14:00–15:30 Uhr, kostenlos
+  Fragen rund ums Stillen, eure Babys im ersten Jahr kommen mit. Weil der Raum klein ist, geht es nur mit Anmeldung bis Montagmittag.
+  Beikost-Abend für Eltern
+  Donnerstag, 28.01.2027, 19:00 Uhr

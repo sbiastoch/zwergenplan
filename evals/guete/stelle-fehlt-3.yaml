@@ -1,0 +1,25 @@
+art: stelle
+anlass: Der Leser hat zu den Zeilen gar nichts gesagt
+heute: 2026-12-28
+anbieter: Kirchengemeinde St. Lukas
+orte:
+  saal: Gemeindesaal | Lukasplatz 2, 90439 Nürnberg
+fehlt: true
+angebote:
+  - titel: Eltern-Kind-Gruppe „Spatzennest“
+    beschreibung: Eltern-Kind-Gruppe für Kinder bis 3 Jahre.
+    art: regelmaessig
+    tage: [2027-01-12, 2027-01-19, 2027-01-26]
+    von: "09:30"
+    bis: "11:00"
+    kosten: kostenlos
+    anmeldung: mit-anmeldung
+    ort: saal
+text: |
+  ## TEXT
+  Gruppen im Gemeindesaal, Lukasplatz 2
+  Eltern-Kind-Gruppe „Spatzennest“, dienstags 9:30–11 Uhr, Kinder bis 3 Jahre
+  >>>
+  Eltern-Kind-Gruppe „Rasselbande“, donnerstags 15:30–17 Uhr, Kinder von 1 bis 3 Jahren
+  <<<
+  Seniorenkreis, jeden ersten Mittwoch, 14:30 Uhr

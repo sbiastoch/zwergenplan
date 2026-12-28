@@ -59,6 +59,12 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(step?.run).toContain('args+=(--neu-lesen "$NEU_LESEN")');
   });
 
+  it("Katalog und Einheiten des Laufs liegen beim Bericht, nicht bei den Daten für main (Plan 0075, E1)", () => {
+    const uploads = nachtlauf?.steps.flatMap((s) => (s.uses?.startsWith("actions/upload-artifact") ? [s.with] : []));
+    expect(uploads?.find((w) => w?.["name"]?.startsWith("daten-"))?.["path"]).not.toMatch(/providers|fetch|^data\/?$/m);
+    expect(uploads?.find((w) => w?.["name"]?.startsWith("nachtlauf-"))?.["path"]).toBe("runs/");
+  });
+
   it("stand: Daten eines früheren Laufs als Ausgangspunkt, nur im Trockenlauf und vor dem Nachtlauf (Plan 0071, E13)", () => {
     expect(workflow.on.workflow_dispatch.inputs["stand"]?.default).toBe("");
     const modus = workflow.jobs["modus"]?.steps ?? [];

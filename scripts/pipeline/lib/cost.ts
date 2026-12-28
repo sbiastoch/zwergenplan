@@ -8,8 +8,11 @@
  */
 import type { CallRecord } from "./extract.ts";
 
-/** Lauf, zu dem ein Aufruf gehört: Nachtlauf (E6), Entdecken (E7) oder Pflege bekannter Anbieter (Plan 0049, E5) */
-type RunKind = "nacht" | "entdecken" | "pflege";
+/**
+ * Lauf, zu dem ein Aufruf gehört: Nachtlauf (E6), Entdecken (E7), Pflege bekannter Anbieter (Plan 0049, E5) oder
+ * Güteprüfung (Plan 0075, E1; nie in `data/kosten.csv`)
+ */
+type RunKind = "nacht" | "entdecken" | "pflege" | "guete";
 
 export interface CostLineContext {
   run: RunKind;
@@ -127,6 +130,9 @@ export const DISCOVER_BUDGET_MIN = 240;
  * erste Nacht nach B nicht ganz; der Rest wird mit Grund `grenze` gehalten und in den Folgenächten gerichtet.
  */
 export const JUDGE_BRAKES: Brakes = { maxCalls: 60, maxTokens: 6_000_000 };
+
+/** Grenze einer Güteprüfung (Plan 0075, E1): eine Messung braucht bis zu 320 Aufrufe, Opus */
+export const QUALITY_BRAKES: Brakes = { maxCalls: 600, maxTokens: 15_000_000 };
 
 /**
  * Frist des Richters in Minuten nach dem Zeitbudget des Laufs, gerechnet ab Laufstart (`runNightly`, Arch-Review M2):

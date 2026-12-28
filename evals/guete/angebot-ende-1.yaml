@@ -1,0 +1,45 @@
+art: angebot
+anlass: „ca. 50 Min.“ steht da, die App zeigt eine Stunde (r06s7n0b, 2wmpdxqv, ufklgg05)
+heute: 2026-12-28
+anbieter: Figurentheater Mondschaf
+orte:
+  theater: Theater Mondschaf | Bleichstraße 17, 90429 Nürnberg
+fehler: ende
+angebot:
+  titel: Der kleine Igel sucht den Schnee
+  beschreibung: Figurentheater mit Musik für die Allerkleinsten ab 2 Jahren.
+  art: einmalig
+  tage: [2027-01-17]
+  von: "11:00"
+  bis: "12:00"
+  alter: [24, 36]
+  preis: 9 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: theater
+andere:
+  - titel: Der kleine Igel sucht den Schnee
+    beschreibung: Figurentheater mit Musik für die Allerkleinsten ab 2 Jahren.
+    art: einmalig
+    tage: [2027-01-24]
+    von: "11:00"
+    bis: "12:00"
+    alter: [24, 36]
+    kosten: kostenpflichtig
+    anmeldung: mit-anmeldung
+    ort: theater
+liste: |
+  ## TEXT
+  Spielplan Januar
+  So 17.01.2027 11.00 Uhr Der kleine Igel sucht den Schnee | ab 2 | 9 € | Karten
+  Fr 22.01.2027 19.30 Uhr Faust mit Fäden | Abendprogramm | 18 €
+  So 24.01.2027 11.00 Uhr Der kleine Igel sucht den Schnee | ab 2 | 9 € | Karten
+  Theater Mondschaf, Bleichstraße 17, 90429 Nürnberg
+eigene: |
+  ## TEXT
+  Der kleine Igel sucht den Schnee
+  Figurentheater für Menschen ab 2 Jahren
+  Dauer: ca. 40 Minuten, keine Pause
+  Ein kleiner Igel ist zu früh aufgewacht und will endlich wissen, wie Schnee aussieht.
+  Spiel und Musik: Ensemble
+  Karten 9 €, Reservierung erbeten

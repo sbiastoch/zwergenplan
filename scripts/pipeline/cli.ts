@@ -121,6 +121,20 @@
  *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
  *                                               0049, E5).
  *   holidays FROM TO                            freie Tage (Ferien/Feiertage Bayern)
+ *   guete --lauf DIR [--region <id>] [--anzahl 100] [--stellen 120] [--seed 7] [--ids DATEI | --gegen DIR]
+ *         [--model opus] [--effort medium] [--out DIR]
+ *                                               Güte der Daten messen (Plan 0075): Ein starkes Modell vergleicht gezogene
+ *                                               Angebote und weggelassene Stellen eines Laufs mit der Website. DIR ist
+ *                                               runs/<datum>/ eines Trockenlaufs oder der Inhalt der Artefakte
+ *                                               daten-<lauf> und nachtlauf-<lauf> zusammen. --ids prüft genannte
+ *                                               Angebote, --gegen alles, was gegenüber einem früheren Lauf neu ist oder
+ *                                               anders dasteht. Urteile und Bericht nach runs/guete/<datum>-<region>/;
+ *                                               derselbe Befehl macht nach einem Abbruch dort weiter. Eine vollständige
+ *                                               Ziehung nach E3 bekommt eine Zeile in evals/guete.md. Bremsen MAX_CALLS
+ *                                               (600), MAX_TOKENS (15 Mio.). Exit 1, wenn Urteile fehlen.
+ *   guete --eichen [--model opus] [--effort medium]
+ *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
+ *                                               bestandene Eichung entscheidet `guete` nichts.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
  *                                               nuernberg, höchstens 4 Anfragen pro Minute (15 s Abstand), gecacht.
@@ -190,15 +204,23 @@ import { crawlDelayStats, fetchPage, robotsBlockedKnown, setAbruf } from "./io/h
 import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
-import { EFFORTS } from "./io/llm.ts";
+import { EFFORTS, type Effort } from "./io/llm.ts";
 import { DEFAULT_BUDGET_MIN, runBuildOnly, runNightly } from "./io/nightly.ts";
 import { pflegeArgsError, restateVerworfen, runPflege } from "./io/pflege.ts";
 import { publishNightly } from "./io/publish.ts";
+import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
-import { DISCOVER_BRAKES, DISCOVER_BUDGET_MIN, PFLEGE_BRAKES, PFLEGE_BUDGET_MIN, parseBrakes } from "./lib/cost.ts";
+import {
+  DISCOVER_BRAKES,
+  DISCOVER_BUDGET_MIN,
+  PFLEGE_BRAKES,
+  PFLEGE_BUDGET_MIN,
+  parseBrakes,
+  QUALITY_BRAKES,
+} from "./lib/cost.ts";
 import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } from "./lib/discover.ts";
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
@@ -240,6 +262,8 @@ import {
   serializeGemessen,
 } from "./lib/pflege-stichprobe.ts";
 import { fillPlaceholders } from "./lib/placeholders.ts";
+import { GAP_SAMPLE, OFFER_SAMPLE } from "./lib/quality.ts";
+import { qualityRow } from "./lib/quality-report.ts";
 import { acceptanceFor, type ProviderRaw } from "./lib/raw.ts";
 import { offerUnits } from "./lib/refresh.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
@@ -292,6 +316,10 @@ const { positionals, values } = parseArgs({
     anzahl: { type: "string" },
     stichprobe: { type: "string" },
     lauf: { type: "string" },
+    stellen: { type: "string" },
+    ids: { type: "string" },
+    gegen: { type: "string" },
+    eichen: { type: "boolean", default: false },
     basis: { type: "string" },
     "nur-messen": { type: "boolean", default: false },
     meiden: { type: "boolean", default: false },
@@ -713,7 +741,7 @@ async function discoverCmd() {
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
-      fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue }),
+      fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
       aggregatorCandidates: fetchAggregatorCandidates,
       sourceFinds: (use, region, signal) => fetchPlatformSource(use, region, { signal }),
       freeDays: loadFreeDays,
@@ -1219,7 +1247,57 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
+/** Güte messen oder den Prüfer eichen (Plan 0075) */
+async function gueteCmd() {
+  const date = today();
+  const brakes = parseBrakes(process.env, QUALITY_BRAKES);
+  if (!brakes.ok) fail(brakes.error);
+  const effort: Effort =
+    EFFORTS.find((e) => e === (values.effort ?? "medium")) ??
+    fail(`--effort ungültig: ${values.effort} (erlaubt: ${EFFORTS.join(", ")})`);
+  const setup = { model: values.model ?? "opus", effort, brakes: brakes.brakes, date };
+  const complete = (open: number, stopped: Stop | undefined) => {
+    if (open > 0) fail(`${open} Urteile fehlen${stopped ? ` (${stopped})` : ""}; derselbe Befehl macht dort weiter`);
+  };
+  if (values.eichen) {
+    const r = await calibrate({ ...setup, outDir: values.out ?? join(ROOT, "runs/guete", `eichung-${date}`) });
+    for (const miss of r.misses) print(`- ${miss}`);
+    print(r.row);
+    complete(r.open, r.stopped);
+    addQualityRow(r.row);
+    return;
+  }
+  const dir = resolve(need(values.lauf, "--lauf"));
+  const number = (name: "anzahl" | "stellen" | "seed", standard: number) => {
+    const n = Number(values[name] ?? standard);
+    return Number.isInteger(n) && n >= 0 ? n : fail(`--${name}: ganze Zahl erwartet, nicht ${values[name]}`);
+  };
+  if (values.ids && values.gegen) fail("--ids und --gegen schließen sich aus");
+  const selection: Selection = values.ids
+    ? { kind: "ids", ids: readFileSync(values.ids, "utf8").split(/\s+/).filter(Boolean) }
+    : values.gegen
+      ? { kind: "gegen", dir: resolve(values.gegen) }
+      : {
+          kind: "zufall",
+          offers: number("anzahl", OFFER_SAMPLE),
+          gaps: number("stellen", GAP_SAMPLE),
+          seed: number("seed", 7),
+        };
+  const region = REGION_IDS.find((id) => id === values.region);
+  if (values.region && !region) fail(`--region: unbekannt ${values.region} (erlaubt: ${REGION_IDS.join(", ")})`);
+  const ranOn = readPreviousOffers(join(dir, "offers.json"))?.generatedAt ?? fail(`${dir}/offers.json fehlt`);
+  const outDir = values.out ?? join(ROOT, "runs/guete", `${berlinIsoDate(ranOn)}-${region ?? "alle"}`);
+  const r = await runQuality({ ...setup, dir, outDir, selection, ...(region ? { region } : {}) });
+  print(`Bericht: ${r.reportFile}`);
+  print(qualityRow(r.report));
+  complete(r.report.open, r.stopped);
+  if (r.report.decisions) addQualityRow(qualityRow(r.report));
+}
+
 switch (command) {
+  case "guete":
+    await gueteCmd();
+    break;
   case "fetch-page":
     await fetchPageCmd();
     break;

@@ -1,0 +1,29 @@
+art: stelle
+anlass: Offener Spieltreff als „ohne-kind“ weggelassen
+heute: 2026-12-28
+anbieter: Familienladen Westend
+orte:
+  laden: Familienladen | Bahnhofstraße 50, 90443 Nürnberg
+fehlt: true
+grund: ohne-kind
+angebote:
+  - titel: Babymassage
+    beschreibung: Babymassage für Babys ab 6 Wochen.
+    art: kurs
+    tage: [2027-01-18, 2027-01-25]
+    von: "10:00"
+    bis: "11:00"
+    kosten: kostenpflichtig
+    anmeldung: mit-anmeldung
+    ort: laden
+text: |
+  ## TEXT
+  Familienladen Westend, Bahnhofstraße 50
+  Babymassage, montags 18.01. und 25.01.2027, 10–11 Uhr, 30 €
+  >>>
+  Elternstart: Offener Spieltreff
+  Mittwochs 9:30–11:00 Uhr ab 13.01.2027
+  Für Mütter und Väter mit Kindern im ersten Lebensjahr
+  <<<
+  Schuldnerberatung
+  nach Vereinbarung

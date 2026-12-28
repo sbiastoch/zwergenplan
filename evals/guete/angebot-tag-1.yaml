@@ -1,0 +1,32 @@
+art: angebot
+anlass: Zeitraum „28. Januar, 9:30 Uhr - 18. März, 10:30 Uhr“ als zwei Einzeltermine gelesen (vnt26ope)
+heute: 2026-12-28
+anbieter: Naturgarten Lindenau e. V.
+orte:
+  haus: Gartenhaus | Lindenweg 12, 90455 Nürnberg
+fehler: termine
+angebot:
+  titel: Eltern-Kind-Gruppe „Kleine Gärtner“
+  beschreibung: Entdecken, Matschen und Singen im Garten für Kinder ab dem Laufalter mit einem Elternteil.
+  art: kurs
+  tage: [2027-01-28, 2027-03-18]
+  von: "09:30"
+  bis: "10:30"
+  alter: [12, 36]
+  preis: 72 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: haus
+liste: |
+  ## TEXT
+  Unser Programm im Winter
+  Eltern-Kind-Gruppe „Kleine Gärtner“
+  28. Januar 2027, 9:30 Uhr - 18. März 2027, 10:30 Uhr
+  immer donnerstags, nicht in den Faschingsferien
+  Für Kinder ab dem Laufalter bis 3 Jahre mit Mama oder Papa
+  Kosten: 72 €
+  Wir treffen uns im Gartenhaus, Lindenweg 12.
+  Anmeldung per Mail an das Büro
+  Vogelstimmenwanderung
+  17. April 2027, 6:00 Uhr - 17. April 2027, 8:00 Uhr
+  Für Erwachsene

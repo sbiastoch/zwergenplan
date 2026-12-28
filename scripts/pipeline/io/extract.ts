@@ -108,6 +108,7 @@ export function createExtractor(opts: ExtractorOptions = {}): Extractor {
         ...(input.known ?? { events: [], asked: new Set() }),
       },
       details: input.attached,
+      absent: input.absent,
       // Datenhorizont heute + 12 Monate (E5)
       horizon: { from: input.today, to: addMonths(input.today, 12) },
       freeDays: await freeDaysFor(input.today),

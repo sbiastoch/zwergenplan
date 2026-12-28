@@ -284,7 +284,10 @@ export function splitInput(text: string, maxChars: number, layout: InputLayout):
   return { parts: parts.map((part) => part.map((r) => r.shown).join("\n")), notes };
 }
 
-type Mergeable = Pick<JoinedEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "others">;
+type Mergeable = Pick<
+  JoinedEvent,
+  "title" | "ownTitle" | "sourceUrl" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "others" | "versions"
+>;
 
 /** Fenster für den Vergleich der Termine (wie `validateRaw`: Kurse mit allen Terminen, sonst ab Horizontbeginn). */
 export interface MergeWindow {
@@ -313,13 +316,19 @@ function occurrences(e: Mergeable, w: MergeWindow): Occurrences {
   }).filter((o) => e.format === "kurs" || o.start.slice(0, 10) >= w.from);
 }
 
-/** Alles außer dem Titel, woran zwei Fassungen desselben Angebots gleich sein müssen. */
+/** Ein Ende, das nur eine Fassung nennt, trennt sie nicht (Plan 0079, E1) */
+const sameEnd = (a: Occurrences, b: Occurrences): boolean => {
+  const [x, y] = [a, b].map((occ) => (occ.find((o) => !o.maybeOff) ?? occ[0])?.end);
+  return x === undefined || y === undefined || x === y;
+};
+
+/** Alles außer dem Titel und dem Ende (`sameEnd`), woran zwei Fassungen desselben Angebots gleich sein müssen. */
 function shape(e: Mergeable, occ: Occurrences): string {
   const s = e.schedule;
   const weekdays = s.kind === "weekly" ? s.weekdays : s.kind === "monthly" ? [s.nth, s.weekday] : null;
   // Sagt nur eine Fassung etwas zu den Ferien, beginnen beide erst danach gleich
   const first = occ.find((o) => !o.maybeOff) ?? occ[0];
-  return JSON.stringify([e.venueId, e.format, e.age ?? null, first?.start ?? null, first?.end ?? null, weekdays]);
+  return JSON.stringify([e.venueId, e.format, e.age ?? null, first?.start ?? null, weekdays]);
 }
 
 /**
@@ -367,6 +376,7 @@ export function mergeParts<T extends Mergeable>(
     /** samt dem Erbe derer, die seinetwegen entfallen */
     e: T;
     shape: string;
+    occ: Occurrences;
     part: string;
     index: number;
   }
@@ -397,6 +407,7 @@ export function mergeParts<T extends Mergeable>(
         (x) =>
           occ.length > 0 &&
           x.shape === own &&
+          sameEnd(x.occ, occ) &&
           similarTitle(x.e.title, e.title) &&
           !countsDiffer(x.e.schedule, e.schedule),
       );
@@ -405,11 +416,11 @@ export function mergeParts<T extends Mergeable>(
         drop(e, twin);
         continue;
       }
-      const kept = twin ? { ...e, title: twin.e.title } : e;
+      const kept = twin ? { ...e, title: twin.e.title, ownTitle: e.title } : e;
       if (twin) notes.push(`${label} unter dem Titel „${twin.e.title}“ aus ${twin.part} (Termine vereinigt)`);
       events.push(kept);
       from.push(p);
-      added.push({ e: kept, shape: own, part: nameOf(p), index: events.length - 1 });
+      added.push({ e: kept, shape: own, occ, part: nameOf(p), index: events.length - 1 });
     }
     for (const a of added) keys.set(sameOfferKey(a.e), a);
     earlier.push(...added);

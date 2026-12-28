@@ -1294,3 +1294,7 @@ Selbst geprüft nach `.claude/agents/arch-reviewer.md`, weil in dieser Session k
 - **Minor 8, ADR 0033 Punkt 6:** Übernommen, eine Zeile nennt `DISCOVER_SOURCES` in `scripts/pipeline/lib/discover-sources.ts`.
 
 Prüfung der Nacharbeit: `pnpm verify` grün; `pnpm e2e:local --affected` (`app`, `theme`, wegen der neuen Fixture volle Auswahl) 36 bestanden; `node scripts/change-size.ts`: keine Kleinänderung (ADR 0033 auf der Sperrliste), gedeckt durch diesen Plan und den Review.
+
+## Nachtrag (2026-12-28, ADR 0051)
+
+Wo dieser Plan eine Abnahme durch den Nutzer verlangt (S6), gilt die Messung nach ADR 0051: Die Daten bestehen sie, und der Nutzer sieht vor der Aufnahme Bilder der App. Für neue Anbieter aus dem Entdecken wird jedes ihrer Angebote gemessen; vorher ist festzulegen, wie genau die gemessenen Einträge übernommen werden.

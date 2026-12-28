@@ -1,0 +1,33 @@
+art: angebot
+anlass: Beginn, Ende und Anzahl genannt, der letzte Tag fehlt (kj1r63kv, oid8tip2)
+heute: 2026-12-28
+anbieter: Musikschule Tonleiter
+orte:
+  schule: Musikschule Tonleiter | Rosenplatz 5, 90402 Nürnberg
+fehler: termine
+angebot:
+  titel: Klangzwerge, montags 9:45 Uhr
+  beschreibung: Singen, Tanzen und Musizieren für Kinder von 6 bis 18 Monaten mit einer Bezugsperson.
+  art: kurs
+  tage: [2027-01-18, 2027-01-25, 2027-02-01, 2027-02-15, 2027-02-22, 2027-03-01, 2027-03-08]
+  von: "09:45"
+  bis: "10:30"
+  alter: [6, 18]
+  preis: 88 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: schule
+liste: |
+  ## TEXT
+  Klangzwerge
+  Kurs 1: montags 9:45–10:30 Uhr
+  Kursbeginn: 18.01.2027 Kursende: 15.03.2027
+  7 Termine, 88 €
+  6 bis 18 Monate, mit einer Bezugsperson
+  In den Ferien findet kein Unterricht statt.
+  Kurs 2: montags 10:45–11:30 Uhr
+  Kursbeginn: 18.01.2027 Kursende: 15.03.2027
+  7 Termine, 88 €
+  18 Monate bis 3 Jahre
+  Musikschule Tonleiter, Rosenplatz 5
+  Anmeldung online

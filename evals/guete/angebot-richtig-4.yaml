@@ -1,0 +1,32 @@
+art: angebot
+anlass: „AUSGEBUCHT“ gehört zum Kurs davor (vuxwtac1, 7pzumj6i)
+heute: 2026-12-28
+anbieter: Musikstudio Kolibri
+orte:
+  studio: Musikstudio Kolibri | Hafenstraße 19, 90768 Fürth
+angebot:
+  titel: Kolibri-Babys, Di 10:30 Uhr
+  beschreibung: Lieder, Reime und Klänge für Babys von 3 bis 12 Monaten mit Begleitung.
+  art: kurs
+  tage: [2027-01-19, 2027-01-26, 2027-02-02, 2027-02-16]
+  von: "10:30"
+  bis: "11:15"
+  alter: [3, 12]
+  preis: 50 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  plaetze: frei
+  ort: studio
+liste: |
+  ## TEXT
+  Musikstudio Kolibri, Hafenstraße 19, 90768 Fürth. Kurse je 50 €, Anmeldung per Mail.
+  Kolibri-Babys (3–12 Monate)
+  Di 9:30–10:15 Uhr
+  19.01., 26.01., 02.02., 16.02.
+  AUSGEBUCHT
+  Di 10:30–11:15 Uhr
+  19.01., 26.01., 02.02., 16.02.
+  Plätze frei
+  Di 11:30–12:15 Uhr
+  19.01., 26.01., 02.02., 16.02.
+  AUSGEBUCHT

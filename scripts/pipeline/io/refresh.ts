@@ -4,9 +4,10 @@
  * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion.
  */
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { type DetailPages, loadDetails } from "../lib/details.ts";
+import { absentOf, type DetailPages, loadDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
+import { shownEvents } from "../lib/kept.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import {
   afterStrongRetry,
@@ -121,7 +122,13 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
   const { unit, details } = ctx;
   const plan = planRefresh(ctx);
   const reading = readingOf(plan, ctx.prev);
-  if (plan.kind === "keep") return { kind: "done", next: plan.next, result: plan.result, reading, called: false };
+  // Auch ohne Modellaufruf: Dass eine Liste nicht ganz zu lesen war, soll der Bericht jede Nacht sagen
+  const { ended } = unit;
+  const listNotes = ended?.reason ? [`${ended.reason} (${ended.pages} gelesen)`] : [];
+  if (plan.kind === "keep") {
+    const notes = listNotes.length > 0 ? { warnings: listNotes } : {};
+    return { kind: "done", next: plan.next, result: plan.result, reading, called: false, ...notes };
+  }
   if (o.signal.aborted) return { kind: "abgebrochen" };
   const input: ExtractInput = {
     provider: o.provider,
@@ -129,6 +136,7 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
     text: unit.text,
     pageUrls: unit.pages.map((p) => p.url),
     ...(details?.text ? { attached: details.text } : {}),
+    ...(details ? { absent: absentOf(details) } : {}),
     candidates: unit.candidates.length,
     today: o.today,
     known: plan.known,
@@ -161,7 +169,10 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
     }
   }
   if (applied.kind === "abort") return { kind: "abort", abort: applied.abort };
-  const warnings = final.kind === "ok" ? [...(details?.notes ?? []), ...(final.warnings ?? [])] : [];
+  const warnings = [
+    ...listNotes,
+    ...(final.kind === "ok" ? [...(details?.notes ?? []), ...(final.warnings ?? [])] : []),
+  ];
   return {
     kind: "done",
     next: applied.next,
@@ -214,7 +225,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const fresh = units.filter((u) => prevUnits[u.id] === undefined);
   const baseline =
     !v1 && fresh.length > 0 && orphans.length > 0
-      ? orphans.reduce((n, id) => n + eventUnits(prevUnits[id]?.events ?? [], o.today), 0)
+      ? orphans.reduce((n, id) => n + eventUnits(shownEvents(prevUnits[id] ?? { events: [] }), o.today), 0)
       : undefined;
 
   const calls: CallRecord[] = [];

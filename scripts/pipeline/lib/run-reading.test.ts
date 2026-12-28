@@ -430,6 +430,21 @@ describe("runReading: Folgelesung", () => {
     expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP", schedule: { start: "09:00" } }] });
   });
 
+  it("zu einem, dessen Seite heute fehlt, muss keine kommen; findet das Modell es doch, sagt das Ergebnis es", async () => {
+    const [on, off] = [rawEvent("PEKiP"), rawEvent("Babymassage")];
+    const reading = { ...firstReading(PAGE), events: [on, off], asked: new Set([0, 1]), missed: new Set([1]) };
+    const same = (key: string) => ({ key, state: "gleich", lines: "3-4" });
+    const f = fake(says([], [same("K1")]));
+    const r = await read(f, { reading });
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [on], found: [0] });
+    expect(f.seen).toHaveLength(1);
+    // ohne Störung fragt der Lauf nach
+    const { missed: _m, ...whole } = reading;
+    const g = fake(says([], [same("K1")]), says([], [same("K1"), { key: "K2", state: "weg" }]));
+    expect((await read(g, { reading: whole })).outcome).toMatchObject({ events: [on], found: [0] });
+    expect(g.seen[1]?.user).toContain("- K2 („Babymassage“): Antwort unter known fehlt");
+  });
+
   it("weg heißt weg, und der Bericht nennt es", async () => {
     const now = [...HEAD, "Babymassage", "mittwochs 10 Uhr", "Bis bald!"];
     const gone = says([newOffer("Babymassage", "3-4")], [{ key: "K1", state: "weg" }]);
@@ -455,6 +470,14 @@ describe("runReading: Ein bekanntes Angebot steht noch da, das Modell ordnet es 
     expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }] });
   });
 
+  it("schließt ein neuer Hinweis im Katalog es aus, gilt die Antwort ohne Rückfrage", async () => {
+    const f = fake(foreign);
+    const r = await read(f, { reading: { ...known, isExcerptNew: true } });
+    expect(f.seen).toHaveLength(1);
+    expect(f.seen[0]?.user).toContain("Der Katalogauszug ist neu");
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [], other: { fremd: "3-4" } });
+  });
+
   it("bleibt das Modell dabei, fällt es weg, und der Bericht nennt den Widerspruch", async () => {
     const r = await read(fake(foreign, foreign), { reading: known });
     expect(r.outcome).toMatchObject({ kind: "ok", events: [], doubts: 1, warnings: [stays, "K1 („PEKiP“): weg"] });
@@ -462,6 +485,36 @@ describe("runReading: Ein bekanntes Angebot steht noch da, das Modell ordnet es 
       reading: known,
     });
     expect(settled.outcome).not.toHaveProperty("doubts");
+  });
+});
+
+describe("runReading: Der Kurs endet später, aber mit gleich vielen Terminen", () => {
+  const own = `${TEST_PAGE}?kurs=1`;
+  const rule = { kind: "weekly" as const, weekdays: ["WE" as const], start: "10:00", end: "11:30", from: "2026-10-07" };
+  const known = rawEvent("PEKiP", { format: "kurs", url: own, schedule: { ...rule, until: "2026-12-09", count: 10 } });
+  const request = {
+    reading: { ...firstReading(PAGE), events: [known], asked: new Set([0]) },
+    // Einer fällt jetzt aus und wird nachgeholt
+    details: `## Seite 2: ${own} (html)\n07.10.2026\n16.12.2026\nMittwoch ( 10:00 – 11:30 )\n10 Einheiten`,
+    freeDays: { "2026-11-04": "Herbstferien" },
+  };
+  const confirms = says([], [{ key: "K1", state: "gleich", lines: "3-4" }]);
+  const question =
+    "K1 („PEKiP“): nach dieser Antwort endet es am 2026-12-09, seine Zeilen nennen aber den 2026-12-16; geht es bis dahin, gehört dieser Tag in until";
+
+  it("bestätigt das Modell nur den alten Stand, fragt der Lauf nach dem Ende", async () => {
+    const changes = { schedule: { ...rule, until: "2026-12-16" } };
+    const f = fake(confirms, says([], [{ key: "K1", state: "geaendert", lines: "3-4", changes }]));
+    const r = await read(f, request);
+    expect(f.seen[1]?.user).toContain(`- ${question}`);
+    const schedule = { ...rule, until: "2026-12-16", count: 10, skipHolidays: false, except: ["2026-11-04"] };
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [{ schedule }] });
+    expect(r.outcome).not.toHaveProperty("doubts");
+  });
+
+  it("bleibt es dabei, nennt es der Bericht", async () => {
+    const r = await read(fake(confirms, confirms), request);
+    expect(r.outcome).toMatchObject({ kind: "ok", doubts: 1, warnings: [question] });
   });
 });
 
@@ -554,8 +607,28 @@ describe("runReading: große Seite in Teilen", () => {
       expect(user).toContain("Lesung: Nachfrage");
       expect(user).toMatch(/## Bekannte Angebote\nK2 \{[^\n]*"title":"Babymassage"/);
       expect(user).not.toMatch(/\nK1 \{/);
-      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-5", "7-8"] });
+      // `found` zählt wie vor der Nachfrage, die anders nummeriert
+      expect(r.outcome).toMatchObject({ kind: "ok", events, at: ["2-5", "7-8"], found: [0, 1] });
       expect(r.outcome).not.toHaveProperty("warnings");
+    });
+
+    it("ist die Lesung verlangt, bleibt auch nach der Nachfrage kein Ausfall in der Schulzeit, der nicht dasteht", async () => {
+      const [pekip, massage] = events as [RawEvent, RawEvent];
+      const schedule = { ...massage.schedule, until: "2026-12-18" } as RawEvent["schedule"];
+      const right: RawEvent = { ...massage, format: "kurs", schedule };
+      const misread = { ...right, schedule: { ...schedule, except: ["2026-11-06"] } as RawEvent["schedule"] };
+      const dated = lines.map((l) => (l === "freitags 9 Uhr" ? `${l}, 9.10. bis 18.12.2026` : l));
+      const stand = { ...known.reading, lines: firstReading(dated).lines, events: [pekip, misread] };
+      const last = async (over: Partial<Reading>) => {
+        const silent = says([], [], [{ lines: "7-8", reason: "fremd" }]);
+        const corrected = { key: "K2", state: "geaendert", lines: "7-8", changes: { schedule } };
+        const f = fake(says([], [same("K1", "2-5")]), silent, says([], [corrected]));
+        const r = await read(f, { ...parts, reading: { ...stand, ...over } });
+        expect(f.seen[2]?.user).toContain("Lesung: Nachfrage");
+        return r.outcome.kind === "ok" ? r.outcome.events[1]?.schedule : undefined;
+      };
+      expect(await last({})).toEqual(misread.schedule);
+      expect(await last({ isReread: true })).toEqual(schedule);
     });
 
     it("steht es dort noch da, geht auch ein weg der Nachfrage einmal zurück", async () => {
@@ -607,6 +680,28 @@ describe("runReading: große Seite in Teilen", () => {
       expect(r.outcome).toMatchObject({ kind: "ok", events: [{ venueId: haus.id }] });
       const places = `seine Zeilen nennen mehrere Orte (${haus.id}, ${halle.id}), angegeben ist ${haus.id}`;
       expect(r.outcome).toMatchObject({ warnings: [expect.stringContaining(`K1 („PEKiP“): ${places}`)] });
+    });
+
+    it("fehlt heute die Seite eines Kurses aus einem anderen Teil, sagt das über diesen nichts", async () => {
+      const [ONE, TWO] = [`${TEST_PAGE}?kurs=1`, `${TEST_PAGE}?kurs=2`];
+      const [pekip, massage] = events as [RawEvent, RawEvent];
+      const until = { from: "2026-10-07", until: "2026-12-16" };
+      const course = {
+        ...pekip,
+        format: "kurs" as const,
+        schedule: { ...pekip.schedule, ...until } as RawEvent["schedule"],
+      };
+      // Die Liste verlinkt er, seine Seite ist wieder da und nennt ein anderes Ende
+      const details = `## Seite 3: ${ONE} (html)\nMittwoch 10:00 bis 11:30, 07.10.2026 bis 27.01.2027`;
+      const both = [course, { ...massage, format: "kurs" as const, url: TWO }];
+      const f = fake(says([], [same("K1", "2-3")]), says([], [same("K1", "2-3")]), says([], [same("K2", "7-8")]));
+      await read(f, {
+        ...parts,
+        reading: reading({ events: both, asked: new Set([0, 1]) }),
+        details,
+        absent: { unknown: [TWO], gone: [] },
+      });
+      expect(f.seen[1]?.user).toContain("endet es am 2026-12-16, seine Zeilen nennen aber den 2027-01-27");
     });
 
     it("gehört schon jede Zeile zu einem Angebot, gibt es nichts mehr zu fragen", async () => {

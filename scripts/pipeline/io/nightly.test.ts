@@ -665,6 +665,15 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
     expect(n1.r.results["familientreff-beispiel"]).toBe("teilausfall");
     expect(n1.idOf("Neuer Eltern-Kind-Kurs")).toBeDefined();
     expect(n1.idOf("Babymassage")).toBe(massageId);
+    // Für die Güteprüfung (Plan 0075, E1): Der Text der anderen Einheit ist trotzdem da, dazu der Katalog dieses Laufs
+    const inputs = JSON.parse(readFileSync(join(dirsOf.runDir, "fetch/einheiten.json"), "utf8"));
+    expect(inputs["familientreff-beispiel"]).toEqual({
+      [`seite:${A}`]: { text: expect.stringContaining("mit neuem Kurs"), details: [] },
+    });
+    expect(readFileSync(join(dirsOf.runDir, "providers.yaml"), "utf8")).toBe(
+      readFileSync(join(dirsOf.dataDir, "providers.yaml"), "utf8"),
+    );
+    expect(n1.r.build.joined).toEqual([]);
     const n2 = await night(dirsOf, "2026-10-08", [neu], [B]);
     expect(n2.seen).toEqual([]);
     expect(n2.idOf("Babymassage")).toBe(massageId);

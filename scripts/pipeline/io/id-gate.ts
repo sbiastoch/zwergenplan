@@ -9,7 +9,15 @@ import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import type { CallRecord } from "../lib/extract.ts";
 import type { FetchedProvider } from "../lib/fetch.ts";
-import { gatedUnits, heldBack, judgeInputOf, type UnitLoss, unitLosses, withKeepIds } from "../lib/id-gate.ts";
+import {
+  expiredOf,
+  gatedUnits,
+  heldBack,
+  judgeInputOf,
+  type UnitLoss,
+  unitLosses,
+  withKeepIds,
+} from "../lib/id-gate.ts";
 import { decide, type Judge, type Verdict } from "../lib/judge.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import { holdUnit, isGated } from "../lib/refresh.ts";
@@ -116,6 +124,8 @@ function holdAll(o: IdGateOptions, out: IdGateResult, gated: ReturnType<typeof g
         holdAfterCheck(o, out, { providerId, unit, lost: [] }, unit, "grenze", why);
 }
 
+const unitsIn = (raw: ProviderRaw | undefined) => (raw && isV2(raw) ? raw.units : {});
+
 /** Inkonsistenter Zustand im Gate: nie still durchlassen (Arch-Review m1), sondern über `runIdGate` halten. */
 function inconsistent(what: string): never {
   throw new Error(`inkonsistenter Zustand: ${what}`);
@@ -164,7 +174,13 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
   /** Verluste, die gehen dürfen: Urteil `fehlerhaft`/`entfallen` oder hingenommen */
   const allowed = new Set<string>();
 
-  for (const loss of losses) {
+  for (const { lost: all, ...rest } of losses) {
+    const state = unitsIn(o.next[rest.providerId])[rest.unit];
+    const expired = state ? expiredOf(all, state, window) : [];
+    for (const x of expired) allowed.add(x.id);
+    // Scheitert der Build (a), nennt der Verlust keine IDs, und die Einheit muss trotzdem warten
+    if (expired.length > 0 && expired.length === all.length) continue;
+    const loss: UnitLoss = { ...rest, lost: all.filter((x) => !allowed.has(x.id)) };
     const raw = out.raws[loss.providerId] ?? o.next[loss.providerId];
     const prevRaw = o.prev[loss.providerId];
     const provider = byId.get(loss.providerId);

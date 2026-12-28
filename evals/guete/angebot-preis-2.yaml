@@ -1,0 +1,28 @@
+art: angebot
+anlass: Kostenlos gezeigt, obwohl ein Beitrag genannt ist
+heute: 2026-12-28
+anbieter: Mütterzentrum Auenviertel
+orte:
+  zentrum: Mütterzentrum | Auenstraße 21, 90765 Fürth
+fehler: preis
+angebot:
+  titel: Krabbelfrühstück
+  beschreibung: Gemeinsames Frühstück für Eltern mit Babys und Kleinkindern, Spielteppich inklusive.
+  art: regelmaessig
+  tage: [2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03]
+  von: "09:00"
+  bis: "11:00"
+  alter: [0, 36]
+  kosten: kostenlos
+  anmeldung: ohne-anmeldung
+  ort: zentrum
+liste: |
+  ## TEXT
+  Mütterzentrum, Auenstraße 21, 90765 Fürth
+  Der Besuch unseres offenen Treffs ist kostenlos, Montag bis Freitag 14–17 Uhr.
+  Krabbelfrühstück
+  jeden Mittwoch 9–11 Uhr, im Januar und bis 3. Februar
+  für Eltern mit Kindern von 0 bis 3, ohne Anmeldung
+  Unkostenbeitrag 4,50 € pro Familie
+  Nähtreff
+  jeden zweiten Donnerstag, 19 Uhr

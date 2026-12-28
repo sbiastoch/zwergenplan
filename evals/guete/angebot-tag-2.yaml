@@ -1,0 +1,32 @@
+art: angebot
+anlass: Der gezeigte Tag fällt laut Website aus, der Ersatztag fehlt
+heute: 2026-12-28
+anbieter: Musikwerkstatt Klangkiste
+orte:
+  studio: Klangkiste | Färbergasse 8, 90762 Fürth
+fehler: termine
+angebot:
+  titel: Musikgarten für Babys, Mittwoch 9:15 Uhr
+  beschreibung: Lieder, Kniereiter und erste Instrumente für Babys bis 18 Monate mit Begleitung.
+  art: kurs
+  tage: [2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03, 2027-02-17, 2027-02-24]
+  von: "09:15"
+  bis: "10:00"
+  alter: [0, 18]
+  preis: 66 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  plaetze: frei
+  ort: studio
+liste: |
+  ## TEXT
+  Musikgarten in der Klangkiste, Färbergasse 8, 90762 Fürth
+  Alle Kurse dauern 45 Minuten. In den Ferien ist kein Unterricht.
+  Musikgarten für Babys (0 bis 18 Monate)
+  mittwochs 9:15 Uhr, 6 Termine, 66 €, noch Plätze frei
+  13.01. | 20.01. | 03.02. | 17.02. | 24.02. | 03.03.
+  Achtung: Am 27.01. ist die Klangkiste geschlossen!
+  Musikgarten Phase 1 (18 Monate bis 3 Jahre)
+  mittwochs 10:15 Uhr, 6 Termine, 66 €, ausgebucht
+  13.01. | 20.01. | 03.02. | 17.02. | 24.02. | 03.03.
+  Anmeldung über das Formular

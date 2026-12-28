@@ -1,0 +1,16 @@
+art: stelle
+anlass: Wochentag mit Uhrzeit genügt als Termin
+heute: 2026-12-28
+anbieter: Bürgertreff Nordhang
+orte:
+  treff: Bürgertreff Nordhang | Hangweg 27, 90425 Nürnberg
+fehlt: true
+grund: ohne-termin
+text: |
+  ## TEXT
+  Regelmäßige Angebote im Bürgertreff, Hangweg 27
+  >>>
+  Musikalische Früherziehung für die Kleinsten
+  Jeden Freitag um 10 Uhr singen und tanzen Kinder von 0 bis 3 Jahren mit ihren Eltern.
+  <<<
+  Kreativwerkstatt für Erwachsene, Termine folgen

@@ -1,0 +1,35 @@
+art: angebot
+anlass: Kurs in einer Zweigstelle, die der Katalog nicht kennt (h9vi6c28, ozezvc79)
+heute: 2026-12-28
+anbieter: Bildungswerk Südwest
+orte:
+  zentrale: Bildungswerk Südwest | Gartenstraße 100, 90443 Nürnberg
+fehler: ort
+angebot:
+  titel: PEKiP für Babys, geboren September bis November 2026
+  beschreibung: Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr mit Austausch für die Eltern.
+  art: kurs
+  tage: [2027-01-15, 2027-01-22, 2027-01-29, 2027-02-05, 2027-02-19, 2027-02-26]
+  von: "10:00"
+  bis: "11:30"
+  alter: [2, 4]
+  preis: 78 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  plaetze: frei
+  ort: zentrale
+liste: |
+  ## TEXT
+  Kurse für Familien
+  PEKiP für Babys, geboren September bis November 2026 | ab Fr 15.01.2027 | 10:00 Uhr | Plätze frei
+  PEKiP für Babys, geboren Juni bis August 2026 | ab Mo 11.01.2027 | 9:00 Uhr | Warteliste
+  Bildungswerk Südwest, Gartenstraße 100, 90443 Nürnberg
+eigene: |
+  ## TEXT
+  PEKiP für Babys, geboren September bis November 2026
+  Kursnummer 4711-22
+  Beginn: Freitag, 15.01.2027, 10:00–11:30 Uhr, 6 Termine, nicht in den Schulferien
+  Gebühr: 78 €
+  Kursort: Gemeindesaal St. Anna, Birkenallee 14, 90451 Nürnberg
+  Bitte eine Decke mitbringen.
+  Veranstalter: Bildungswerk Südwest, Gartenstraße 100, 90443 Nürnberg

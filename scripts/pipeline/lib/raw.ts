@@ -57,8 +57,26 @@ export const RawEvent = OfferFields.pick({
 });
 export type RawEvent = z.infer<typeof RawEvent>;
 
-/** Event auf dem Weg in den Build, dazu die Termine der Fassungen, die seinetwegen entfallen sind (Plan 0072, E4) */
-export type JoinedEvent = RawEvent & { others?: readonly Schedule[] };
+/** Eine Fassung eines Angebots: wie sie heißt und wo sie steht */
+export type Version = Pick<RawEvent, "title" | "sourceUrl">;
+
+/** Event auf dem Weg in den Build, dazu, was von den Fassungen bleibt, die seinetwegen entfallen sind */
+export type JoinedEvent = RawEvent & {
+  /** ihre Termine (Plan 0072, E4) */
+  others?: readonly Schedule[];
+  /** wer sie waren, für den Bericht (`BuildReport.joined`, Plan 0075, E1) */
+  versions?: readonly Version[];
+  /** gelesener Titel, wenn `mergeParts` ihn an eine andere Fassung angeglichen hat */
+  ownTitle?: string;
+  /** nicht gelesen, sondern vermisst (Plan 0073, E4) */
+  isKept?: true;
+};
+
+/** Ein Event als Fassung, mit seinem gelesenen Titel */
+export const versionOf = (e: Version & { ownTitle?: string | undefined }): Version => ({
+  title: e.ownTitle ?? e.title,
+  sourceUrl: e.sourceUrl,
+});
 
 /**
  * Was nur die andere Fassung über Ausfälle sagt, gilt auch für diese. Dass sie in den Ferien stattfindet, folgt bei einem
@@ -71,18 +89,21 @@ export function withPauseOf(s: Schedule, other: Schedule): Schedule {
   return { ...s, ...(skipHolidays === undefined ? {} : { skipHolidays }), ...(except.length > 0 ? { except } : {}) };
 }
 
+type Inheriting = Pick<
+  JoinedEvent,
+  "keepIds" | "schedule" | "others" | "versions" | "title" | "ownTitle" | "sourceUrl"
+>;
+
 /**
  * Das Event, wenn ein zweites wegfällt, weil es dasselbe Angebot ist: Sein ID-Erbe geht mit über, das eigene gilt vor.
  * Sonst verliert ein Stundenplan, der auf zwei Seiten steht, die IDs, die der Richter der zweiten zugesprochen hat.
  * Erben beide für denselben Tag verschiedene IDs, fehlt danach eine; das ID-Gate prüft nach und hält dann die Einheit.
  */
-export const inheritFrom = <T extends Pick<JoinedEvent, "keepIds" | "schedule" | "others">>(
-  e: T,
-  dropped: Pick<JoinedEvent, "keepIds" | "schedule" | "others">,
-): T => ({
+export const inheritFrom = <T extends Inheriting>(e: T, dropped: Inheriting): T => ({
   ...e,
   schedule: withPauseOf(e.schedule, dropped.schedule),
   others: [...(e.others ?? []), dropped.schedule, ...(dropped.others ?? [])],
+  versions: [...(e.versions ?? []), versionOf(dropped), ...(dropped.versions ?? [])],
   ...(dropped.keepIds ? { keepIds: { ...dropped.keepIds, ...e.keepIds } } : {}),
 });
 
@@ -169,6 +190,8 @@ const pendingFields = {
   read: Read.optional(),
   model: z.string().min(1),
   events: z.array(RawEvent),
+  /** was die Lesung vermisste, als Index in `events` und `kept` des Stands (Plan 0073, E4); nur bei auffälliger Liste */
+  missed: z.array(z.int().nonnegative()).optional(),
 };
 const Pending = z.strictObject(pendingFields).superRefine(readRules);
 
@@ -302,6 +325,39 @@ export const UnitState = z
      */
     partsHash: z.string().min(1).optional(),
     held: Held.optional(),
+    /** Vermisste Angebote, die bleiben, weil vielleicht nur ihre Seite fehlt (Plan 0073, E4; `lib/kept.ts`) */
+    kept: z
+      .array(
+        z.strictObject({
+          event: RawEvent,
+          since: Instant,
+          /** letzte gezählte Nacht */
+          last: z.iso.date(),
+          /** Nächte, in denen es vermisst wurde */
+          nights: z.int().positive(),
+          /** davon die letzten in Folge, in denen die Liste nicht gestört, sondern nur unklar war */
+          unclear: z.int().min(0),
+        }),
+      )
+      .min(1)
+      .optional(),
+    /** Liste über mehrere Seiten: wie viele der Lauf erwartet, und was ihr fehlt */
+    list: z
+      .strictObject({
+        pages: z.int().positive(),
+        failing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
+        /** seit wann der Code den Weg nicht findet oder eine Seite gesperrt ist: Bleibt das so, ist die Liste kürzer */
+        shortSince: Instant.optional(),
+      })
+      .optional(),
+    /** Vermisste Angebote, deren Frist an diesem Tag ablief, für den Wächter und das ID-Gate */
+    lost: z
+      .strictObject({
+        day: z.iso.date(),
+        events: z.array(RawEvent).min(1),
+        reason: z.string().min(1),
+      })
+      .optional(),
     /**
      * Was an den Detailseiten nicht stimmt (Plan 0070, E2), nur für den Wächter: Eine ist gestört oder gesperrt, oder ein
      * Kurs bleibt ohne Ende. Aus dem übrigen Zustand lässt es sich nicht berechnen (ADR 0033, Nachtrag 9).
@@ -312,10 +368,13 @@ export const UnitState = z
     stateRules(r, ctx);
     klasseRules(r, ctx);
     readRules(r, ctx);
-    if (r.inputHash === undefined && [r.read, r.partsHash, r.held, r.detailsFailing].some((x) => x !== undefined))
+    if (
+      r.inputHash === undefined &&
+      [r.read, r.partsHash, r.held, r.detailsFailing, r.kept, r.list, r.lost].some((x) => x !== undefined)
+    )
       ctx.addIssue({
         code: "custom",
-        message: "read, partsHash, held und detailsFailing nur mit inputHash",
+        message: "read, partsHash, held, detailsFailing, kept, list und lost nur mit inputHash",
         path: ["inputHash"],
       });
     if (r.removedAt !== undefined && (r.status !== "fehler" || r.inputHash !== undefined || r.events.length > 0))
@@ -394,7 +453,7 @@ export function providerStatus(raw: ProviderRaw): {
   const since = failed.map(([, u]) => u.failingSince ?? "").sort()[0];
   if (units.length > 0 && failed.length === units.length)
     return { status: "fehler", reason: reasons, ...(since ? { failingSince: since } : {}), failedUnits: failed.length };
-  const status = units.some(([, u]) => u.events.length > 0) ? "ok" : "keine-termine";
+  const status = units.some(([, u]) => u.events.length > 0 || u.kept) ? "ok" : "keine-termine";
   return { status, ...(failed.length > 0 ? { reason: reasons } : {}), failedUnits: failed.length };
 }
 
@@ -404,7 +463,9 @@ export const unitStates = (raw: ProviderRaw): Array<[string, ProviderRawV1 | Uni
 
 /** Alle Events eines Zustands (V1: der Anbieter; V2: alle Einheiten in gespeicherter Reihenfolge). */
 export const rawEvents = (raw: ProviderRaw): RawEvent[] =>
-  isV2(raw) ? Object.values(raw.units).flatMap((u) => u.events) : raw.events;
+  isV2(raw)
+    ? Object.values(raw.units).flatMap((u) => [...u.events, ...(u.kept ?? []).map((k) => k.event)])
+    : raw.events;
 
 /** Ob Events aus einer Extraktion stammen (Build: keine Übernahme aus dem Vorstand, Arch-Review S2, m2). */
 export const rawExtracted = (raw: ProviderRaw): boolean =>
@@ -424,7 +485,15 @@ export function providerRawIssues(label: string, id: string, raw: unknown, anbie
   const states = isV2(r.data) ? Object.values(r.data.units) : [r.data];
   // auch zurückgehaltene und gehaltene Stände: Sie werden später übernommen (Arch-Review B, m4)
   const held = (s: (typeof states)[number]) => ("held" in s ? (s.held?.events ?? []) : []);
-  for (const e of states.flatMap((s) => [...s.events, ...(s.pending?.events ?? []), ...held(s)]))
+  const kept = (s: (typeof states)[number]) => ("kept" in s ? (s.kept ?? []).map((k) => k.event) : []);
+  const lost = (s: (typeof states)[number]) => ("lost" in s ? (s.lost?.events ?? []) : []);
+  for (const e of states.flatMap((s) => [
+    ...s.events,
+    ...(s.pending?.events ?? []),
+    ...held(s),
+    ...kept(s),
+    ...lost(s),
+  ]))
     if (e.providerId !== id) issues.push(`${label}: Event „${e.title}“ gehört zu ${e.providerId}`);
   return issues;
 }

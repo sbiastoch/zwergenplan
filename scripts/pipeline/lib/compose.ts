@@ -5,8 +5,8 @@
  */
 import { slug } from "../../../src/domain/ids.ts";
 import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
-import { detailOf, detailsAbout } from "./details.ts";
-import { namesSlot } from "./evidence.ts";
+import { type AbsentDetails, detailOf, detailsWhere } from "./details.ts";
+import { describesCourse, namesSlot } from "./evidence.ts";
 import { datesUntil } from "./passages.ts";
 import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
 import { type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
@@ -17,17 +17,29 @@ import {
   fitCount,
   hasDoubt,
   isPauseOpen,
+  lasting,
+  minutesOf,
   type Schedule,
   statedPause,
+  withinSchoolYear,
   withoutGuessedEnd,
+  withoutSchoolYearEnd,
   withStatedSpan,
 } from "./schedule.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
-import { evidencedPart, knownRule, type ReadPage, withStatedWeek } from "./stated-start.ts";
+import {
+  evidencedPart,
+  knownRule,
+  type ReadPage,
+  sameSeries,
+  takenOver,
+  withKnownLength,
+  withKnownPause,
+  withStatedWeek,
+} from "./stated-start.ts";
 import { withoutPauses } from "./text-breaks.ts";
-import { namesDate, statedDays } from "./text-dates.ts";
-import { samePage } from "./url.ts";
+import { namesDate, statedDays, statedMinutes, statedSchoolYear } from "./text-dates.ts";
 
 /** Ein Angebot des neuen Stands */
 export interface Placed {
@@ -40,6 +52,8 @@ export interface Placed {
   answer: "neu" | "bekannt" | undefined;
   /** Steht sein Ort fest? Die Antwort zu einem bekannten nennt ihn, auch den alten, oder der Code hat ihn gesetzt */
   isPlaced?: true;
+  /** Das Ende folgt aus dem Schuljahr und steht so nicht da (Plan 0079, E4) */
+  isEndDerived?: true;
   /**
    * Warum Termine in den Ferien einen Vorbehalt haben, obwohl jemand etwas dazu sagt (Plan 0072, E2). `unbelegt`: Die
    * Antwort sagt es, aber seine Zeilen nicht; es gilt deshalb nicht. `offen`: Seine Zeilen nennen Ferien, die Antwort nicht.
@@ -52,6 +66,8 @@ export interface Composed {
   offers: Placed[];
   /** Zeilen, die zu keinem Angebot gehören */
   reasons: ReadonlyMap<number, OtherReason>;
+  /** bekannte Angebote (Index), die im Stand sind, auch zusammengelegt */
+  found: number[];
   /** gefragte Angebote (Index), die keine Antwort wiederfindet */
   missing: number[];
   errors: string[];
@@ -68,8 +84,12 @@ export interface ComposeContext extends Omit<ReadPage, "previous" | "text"> {
   provider: string;
   /** Text der Detailseiten: Auch er belegt den Beginn eines Kurses */
   details: string;
+  /** Detailseiten, die darin fehlen */
+  absent: AbsentDetails;
   /** Orte des Anbieters */
   venues: readonly Venue[];
+  /** Antwortet nur ein Teil der Seite? Was darin fehlt, steht vielleicht in einem anderen */
+  isPart?: boolean;
 }
 
 /**
@@ -134,14 +154,26 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
    * Kursen einer weg, hält das Modell den übrigen manchmal für beide (gemessen: einmal in drei Läufen).
    */
   const isMixUp = (lines: readonly number[]) => lines.length > 0 && lines.every((n) => owners.has(n));
-  /** Titel, Ort und Termine aller Angebote nach diesen Antworten, bekannter wie neuer */
+  /** Was die Antworten zu einem bekannten Angebot sagen (`told` ohne `weg`), und wo es noch unverändert steht */
+  const standOf = (index: number) => {
+    const state = since?.comparison.states[index];
+    const replies = answers.flatMap((a) => a.known.get(index) ?? []);
+    const told = replies.flatMap((r) => (r.state === "weg" ? [] : [r]));
+    return {
+      replies,
+      told,
+      isOff: replies.length > told.length && cancelled,
+      standsAt: state && state.kind !== "weg" ? state.lines : undefined,
+    };
+  };
+  /** Titel, Ort, Termine und Link aller Angebote (`of`) nach diesen Antworten, erst die bekannten, dann die neuen */
   const named = [
-    ...reading.events.map((e, i) => {
-      const replies = answers.flatMap((a) => a.known.get(i) ?? []);
-      const { title, venueId, schedule } = mergeChanges(replies.flatMap((r) => (r.state === "weg" ? [] : [r.changes])));
-      return { title: title ?? e.title, venueId: venueId ?? e.venueId, schedule: schedule ?? e.schedule };
+    ...reading.events.map((of, i) => {
+      const { title, venueId, schedule, url } = mergeChanges(standOf(i).told.map((r) => r.changes));
+      const said = { title: title ?? of.title, venueId: venueId ?? of.venueId, url: url ?? of.url };
+      return { of, ...said, schedule: schedule ?? of.schedule };
     }),
-    ...answers.flatMap((a) => a.events.map(({ fields }) => fields)),
+    ...answers.flatMap((a) => a.events.map(({ fields }) => ({ of: fields, ...fields }))),
   ];
   /** Worauf sich die Antworten berufen, mit dem Ort, an dem das Angebot nach ihnen steht; ein neues hat keinen Index */
   const claims = answers.flatMap((a) => [
@@ -164,41 +196,103 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const own = replies.filter((r) => r.lines.some((n) => !others.has(n)));
     return own.length > 0 ? own : replies;
   };
+  /** Antworten, die ein Angebot wiederfinden, das nicht mehr dasteht wie zuvor */
+  const foundIn = (index: number) =>
+    ownReplies(
+      index,
+      standOf(index).told.filter((r) => !isMixUp(r.lines)),
+    );
+  /** Bekannte Angebote (Index), die nach diesen Antworten wegfallen */
+  const dropped = new Set(
+    reading.events.flatMap((_, i) => {
+      const { isOff, standsAt } = standOf(i);
+      return (standsAt ? isOff : foundIn(i).every((r) => r.lines.length === 0)) ? [i] : [];
+    }),
+  );
+  /**
+   * Auf einer Seite in Teilen fragt der Lauf nach ihnen noch einmal, und was nur auf einer unvollständigen Liste fehlt,
+   * behält er (Plan 0073, E4): So lange steht nicht fest, dass sie weg sind
+   */
+  const isSettled = (index: number) =>
+    !reading.missed?.has(index) && ((!ctx.isPart && answers.length < 2) || !reading.asked.has(index));
   /** Zwei Gruppen mit demselben Titel am selben Ort kann der Build nicht unterscheiden */
   const isTaken = (title: string, venueId: string) =>
     named.some((o) => o.venueId === venueId && slug(o.title) === slug(title));
-  /**
-   * Nennt die Antwort als Link die Liste, fehlt dem Angebot, was nur auf seiner Detailseite steht (gemessen beim Post SV:
-   * 12 von 20 Kursen, acht davon mit drei Terminen zu viel). Dann gilt die einzige Seite, die nur zu ihm passt
-   */
-  const ownPage = (offer: Pick<RawEvent, "schedule" | "url">): string => {
-    const pagesOf = (o: Pick<RawEvent, "schedule">) => detailsAbout(ctx.details, o, today);
-    const isList = reading.layout.pageUrls.some((p) => samePage(p, offer.url));
-    const [page, another] = isList ? pagesOf(offer) : [];
-    const isClear = page && !another && named.filter((o) => pagesOf(o).includes(page)).length === 1;
-    return isClear ? page : offer.url;
-  };
   const missing: number[] = [];
   const errors: string[] = [];
   const notes: string[] = [];
 
-  /** Was zu einem Angebot dasteht, dazu nur das, was einen Termin belegen kann */
-  const evidenceOf = (lines: readonly number[], url: string) => {
-    const own = ownTexts(lines, url);
-    return { own, running: withoutPauses(own.join("\n"), ctx.freeDays, today) };
+  /**
+   * Beschreibt der Text dieses Angebot? Läuft ein Kurs schon, nennt die Antwort manchmal nur den nächsten Termin; dann
+   * zählt auch sein bekannter Zeitraum (`of`), aber mit seiner Uhrzeit von heute
+   */
+  const isAbout = ({ schedule: s }: Pick<Timed, "schedule">, { schedule: known }: Fields, text: string) => {
+    if (describesCourse({ schedule: s }, text, today)) return true;
+    if (s.kind === "dates" || known.kind === "dates" || s.until !== undefined) return false;
+    return describesCourse({ schedule: { ...s, from: known.from, until: known.until } }, text, today);
   };
   /**
-   * Terminregel, wie sie nach den Angaben der Seite zu verstehen ist: bis zum genannten Ende, mit oder ohne die Ferien.
-   * `before` ist die Regel der letzten Lesung.
+   * Der Link eines Kurses ist seine Detailseite. Fehlt seine bekannte (`of`) nur heute, behält er sie. Sonst gilt, was die
+   * Antwort nennt, außer die Seite beschreibt einen anderen Kurs und nicht diesen. Oft nennt sie bloß die Liste (gemessen
+   * beim Post SV: 12 von 20 Kursen, acht davon mit drei Terminen zu viel), und ein neu angelegter Kurs hat eine neue
+   * Adresse: Dann gilt die einzige Seite, die nur zu ihm passt, und ohne sie seine bekannte oder die Terminseite (`list`).
+   * Gibt es seine nicht mehr, bekommt er keine andere
+   */
+  const ownPage = (label: string, offer: Timed, of: Fields, list: string): string => {
+    const { format, url } = offer;
+    const { unknown, gone } = ctx.absent;
+    if (format !== "kurs") return url;
+    if (unknown.includes(of.url)) return of.url;
+    const others = named.filter((o, i) => o.of !== of && !(dropped.has(i) && isSettled(i)));
+    const isTheirs = (text: string) => others.some((o) => isAbout(o, o.of, text));
+    const isHis = (page: string) => {
+      const text = detailOf(ctx.details, page);
+      return text !== undefined && (isAbout(offer, of, text) || !isTheirs(text));
+    };
+    if (isHis(url)) return url;
+    const known = isHis(of.url) ? of.url : detailOf(ctx.details, url) ? list : url;
+    if (gone.includes(url) || gone.includes(of.url)) return known;
+    // Fehlt heute eine Seite, die kein anderer verlinkt, ist es vielleicht seine
+    if (unknown.some((page) => !others.some((o) => o.url === page || o.of.url === page))) {
+      if (!isHis(of.url))
+        notes.push(`${label}: ohne Detailseite, solange eine fehlt, die kein anderes Angebot verlinkt`);
+      return known;
+    }
+    const [page, another] = detailsWhere(ctx.details, (section) => isAbout(offer, of, section));
+    const text = page && !another && detailOf(ctx.details, page);
+    if (!text || isTheirs(text)) return known;
+    if (page !== known) notes.push(`${label}: Detailseite nach Tag und Uhrzeit ${page}`);
+    return page;
+  };
+
+  /** Was zu einem Angebot dasteht, jeder Text für sich (`own`) und zusammen */
+  const evidenceOf = (lines: readonly number[], url: string) => {
+    const own = ownTexts(lines, url);
+    const all = own.join("\n");
+    const isBlind = ctx.absent.unknown.includes(url);
+    return { own, all, running: withoutPauses(all, ctx.freeDays, today), isBlind };
+  };
+  /**
+   * Terminregel, wie sie nach den Angaben der Seite zu verstehen ist: bis zum genannten Ende, mit oder ohne die Ferien,
+   * so lange wie genannt oder bekannt. `before` ist die Regel der letzten Lesung.
    */
   const settled = (offer: Timed, lines: readonly number[], before: Schedule | undefined) => {
-    const { own, running } = evidenceOf(lines, offer.url);
-    const known = knownRule(offer, before, running, { to, freeDays: ctx.freeDays });
-    const all = own.join("\n");
-    const { schedule, isUnstated } = statedPause(offer.schedule, all, ctx.freeDays, known);
-    const open = withoutGuessedEnd(schedule, all, known);
-    const spanned = own.reduce((s, part) => withStatedSpan(s, part, ctx.freeDays), open);
-    return { schedule: fitCount(spanned, all, ctx.freeDays, known), isUnstated };
+    const text = evidenceOf(lines, offer.url);
+    const { own, all } = text;
+    const { freeDays } = ctx;
+    const window = { to, freeDays };
+    const said = withoutSchoolYearEnd(offer.schedule, all, freeDays);
+    const last = sameSeries(said, withoutSchoolYearEnd(before, all, freeDays), text, window);
+    const known = knownRule({ format: offer.format, schedule: said }, last, text, window);
+    const long = withKnownLength(said, known, text);
+    const night = { freeDays, today, isReread: reading.isReread ?? false };
+    const whole = withKnownPause(long, { last, known }, text, night);
+    const { schedule, isUnstated } = statedPause(whole, all, freeDays, known);
+    const open = withoutGuessedEnd(schedule, all, freeDays, known);
+    const spanned = own.reduce((s, part) => withStatedSpan(s, part, freeDays), open);
+    const counted = fitCount(spanned, all, freeDays, known);
+    const minutes = statedMinutes(all) ?? (known && minutesOf(known));
+    return { schedule: lasting(counted, minutes), isUnstated, taken: takenOver(said, whole) };
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {
@@ -236,8 +330,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return [];
     };
     const link = changes.url ?? fields.url;
-    const url = answer ? ownPage({ url: link, schedule: schedule ?? fields.schedule }) : link;
-    if (url !== link) notes.push(`${label}: Detailseite nach Tag und Uhrzeit ${url}`);
+    const linked = { format: changes.format ?? fields.format, schedule: schedule ?? fields.schedule, url: link };
+    const url = answer ? ownPage(label, linked, fields, source.origin(lines).sourceUrl) : link;
     const statedIn = (own: readonly number[]) => {
       const textsOf = (numbers: readonly number[]) => ownTexts(numbers, url).join("\n");
       const isTimed = (line: string) => namesSlot({ schedule: schedule ?? fields.schedule }, line, today);
@@ -271,46 +365,59 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       errors.push(...parsed.error.issues.map((i) => `${label}.${i.path.join(".")}: ${i.message}`));
       return [];
     }
-    // Kannte die letzte Lesung seine Detailseite noch nicht, ist an ihren Terminen nichts geprüft
-    const isFirstLook = url !== fields.url && detailOf(ctx.details, url) !== undefined;
-    const before = answer === "bekannt" && !isFirstLook ? fields.schedule : undefined;
-    const { schedule: understood, isUnstated } = answer
-      ? settled(parsed.data, lines, before)
-      : { ...parsed.data, isUnstated: false };
+    const before = answer === "bekannt" ? fields.schedule : undefined;
+    const {
+      schedule: understood,
+      isUnstated,
+      taken,
+    } = answer ? settled(parsed.data, lines, before) : { ...parsed.data, isUnstated: false, taken: undefined };
+    if (taken) notes.push(`${label}: ${taken}`);
     const read = { ...parsed.data, schedule: understood };
-    const { own, running } = evidenceOf(lines, read.url);
+    const { all, running } = evidenceOf(lines, read.url);
     // Die letzte Lesung kennt es an seinem alten Ort
     const part = answer && evidencedPart({ ...read, venueId: fields.venueId }, page, running);
     if (part) notes.push(`${label}: ${part.note}`);
     const evidenced = { ...read, ...part?.fields };
     // Auch was aus der letzten Lesung kommt, gilt nur, soweit sie noch als Beleg zählt
-    if (part?.fields.schedule) evidenced.schedule = settled(evidenced, lines, part.fields.schedule).schedule;
+    if (part?.fields.schedule) evidenced.schedule = settled(evidenced, lines, part.known).schedule;
     const rule = answer ? withStatedWeek(evidenced.schedule, running, before) : evidenced.schedule;
     if (!rule) return leaveOut("ohne-termin", "findet nicht jede Woche statt, und in welchen, steht nicht da");
-    const event = { ...evidenced, schedule: rule };
+    // Erst jetzt steht fest, ob es ein Kurs ist oder eine Gruppe
+    const isGroup = answer !== undefined && evidenced.format === "regelmaessig";
+    const year = isGroup ? statedSchoolYear(passageOf(lines)) : undefined;
+    const bounded = withinSchoolYear(rule, year, ctx.freeDays);
+    const event = { ...evidenced, schedule: bounded };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
-    const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, rule, own.join("\n")) : {};
+    const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, bounded, all) : {};
     const isPlaced = changes.venueId !== undefined || venueId !== fields.venueId;
-    return [{ event, lines, label, answer, ...(isPlaced ? { isPlaced } : {}), ...pause }];
+    return [
+      {
+        event,
+        lines,
+        label,
+        answer,
+        ...(isPlaced ? { isPlaced } : {}),
+        ...(bounded !== rule ? { isEndDerived: true as const } : {}),
+        ...pause,
+      },
+    ];
   };
 
-  const known = reading.events.flatMap((event, index): Placed[] => {
+  const placedAs = (event: RawEvent, index: number): Placed[] => {
     const label = knownLabel(index, titles);
-    const state = since?.comparison.states[index];
-    const replies = answers.flatMap((a) => a.known.get(index) ?? []);
-    const told = replies.flatMap((r) => (r.state === "weg" ? [] : [r]));
-    const isOff = replies.length > told.length && cancelled;
-    const standsAt = state && state.kind !== "weg" ? state.lines : undefined;
+    const { replies, told, standsAt } = standOf(index);
+    const isAsked = reading.asked.has(index);
+    const own = standsAt ? told : foundIn(index);
+    if (own.length < told.length) notes.push(`${label}: Antwort nennt nur Zeilen anderer Angebote, zählt nicht`);
+    if (dropped.has(index)) {
+      if (isAsked) missing.push(index);
+      else if (standsAt) notes.push(`${label}: abgesagt`);
+      return [];
+    }
     if (standsAt) {
-      const isAsked = reading.asked.has(index);
-      if (isOff) {
-        if (isAsked) missing.push(index);
-        else notes.push(`${label}: abgesagt`);
-        return [];
-      }
       // Sonst zählt nur, was eine neue Zeile belegt, etwa „Alle Kurse kosten jetzt 9 €“, und der Ort, wenn er zurückging
       const news = told.filter((r) => r.lines.some(isFresh) && (isAsked || r.state === "geaendert"));
       const { schedule: said } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
@@ -330,19 +437,13 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       const changes = { ...(isPaused ? { schedule } : {}), ...(venueId ? { venueId } : {}) };
       return place(label, standsAt, event, isPaused || isPlaceAsked ? "bekannt" : undefined, changes);
     }
-    const own = ownReplies(
-      index,
-      told.filter((r) => !isMixUp(r.lines)),
-    );
-    if (own.length < told.length) notes.push(`${label}: Antwort nennt nur Zeilen anderer Angebote, zählt nicht`);
     const lines = union(own.map((r) => r.lines));
-    if (lines.length > 0) {
-      const changes = withDates(event, mergeChanges(own.map((r) => r.changes)), lines, event);
-      return place(label, lines, event, "bekannt", changes);
-    }
-    if (reading.asked.has(index)) missing.push(index);
-    return [];
-  });
+    const changes = withDates(event, mergeChanges(own.map((r) => r.changes)), lines, event);
+    return place(label, lines, event, "bekannt", changes);
+  };
+  const byIndex = reading.events.map(placedAs);
+  const known = byIndex.flat();
+  const found = byIndex.flatMap((placed, index) => (placed.length > 0 ? [index] : []));
 
   const fresh = answers.map((a) =>
     a.events.flatMap(({ fields, lines }, i): Placed[] => {
@@ -358,11 +459,13 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     { ...ctx.horizon, freeDays: ctx.freeDays },
     (part) => (part === 0 ? "Bestand" : answers.length > 1 ? `Teil ${part}` : "Neu"),
   );
-  const offers = merged.events.map(({ offer, others: _, ...event }): Placed => ({ ...offer, event }));
+  const offers = merged.events.map(
+    ({ offer, others: _, versions: _v, ownTitle: _t, ...event }): Placed => ({ ...offer, event }),
+  );
   for (const { event, into } of merged.dropped) {
     const survivor = offers[into];
     if (survivor) offers[into] = { ...survivor, lines: union([survivor.lines, event.offer.lines]) };
   }
   for (const n of offers.flatMap((o) => o.lines)) reasons.delete(n);
-  return { offers, reasons, missing, errors, notes: [...notes, ...merged.notes] };
+  return { offers, reasons, missing, found, errors, notes: [...notes, ...merged.notes] };
 }

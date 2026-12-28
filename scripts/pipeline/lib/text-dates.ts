@@ -142,10 +142,28 @@ export function printedDays(source: string): Set<string> {
 
 /** Ein Tag in einem Zeitraum, auch ohne Monat („vom 11. bis 25. Januar“) */
 const SPAN_DAY = String.raw`\d{1,2}\.(?:\s?(?:\d{1,2}\.|[a-zä]{3,9}\.?))?(?:\s?(?:\d{4}|\d{2}))?(?!\d)`;
+/** „Kursende: 06.07.“, „letzter Termin: 24.03.“, aber nicht „Ende der Anmeldung“ */
+const END = String.raw`(?:(?:kurs)?ende(?!\p{L}|\s+der)(?:\s*:)?|letzter\s+termin\s*:)`;
 const SPAN = new RegExp(
-  String.raw`(${SPAN_DAY})\s*(?:[-–—]|bis(?:\s+zum)?)\s*(?:\p{L}+[.,]?\s+){0,2}(${SPAN_DAY})`,
+  String.raw`(${SPAN_DAY})\s*(?:[-–—]|bis(?:\s+zum)?|[,;]?\s*${END})\s*(?:\p{L}+[.,]?\s+){0,2}(${SPAN_DAY})`,
   "giu",
 );
+const LABELLED_END = new RegExp(String.raw`(?<!\p{L})${END}\s*(?:\p{L}+[.,]?\s+){0,2}(${SPAN_DAY})`, "giu");
+/** Steht dieser Tag ausdrücklich als Ende da („Kursende: 06.07.2027“)? Ein Zeitraum meint oft nur das Quartal */
+export const isLabelledEnd = (text: string, day: string): boolean =>
+  [...text.matchAll(LABELLED_END)].some(([, end = ""]) => namesDate(statedDays(end), day));
+/** „ab Freitag, den 16.04.“ */
+const BEGIN_DAY = new RegExp(String.raw`(?<!\p{L})ab\s+(?:\p{L}+[.,]?\s+){0,2}${SPAN_DAY}`, "giu");
+/** „bis 26.03.“, „15.01. – 26.03.“, „letztes Mal am 26.03.“, aber nicht „Anmeldung bis 05.02.“ */
+const END_DAY = new RegExp(
+  String.raw`(?:(?<=\d\.\d*\s*)[-–—]|(?<!\p{L}|anmeld\p{L}*:?\s+)(?:bis|letzt\p{L}*|endet|${END}))\s*(?:\p{L}+[.,:]?\s+){0,4}(${SPAN_DAY})`,
+  "giu",
+);
+/** Tage, von denen der Text sagt, dass dann etwas endet */
+export const statedEnds = (text: string): Set<string> =>
+  statedDays([...text.matchAll(END_DAY)].map(([, day]) => day).join("\n"));
+/** Der Text ohne die Tage, an denen etwas beginnt */
+export const withoutBegins = (text: string): string => text.replace(BEGIN_DAY, " ");
 
 /** Eine Veranstaltung im JSON-LD der Seite: `"start": "2027-03-20T00:00:00+01:00", "end": "2027-05-22"` */
 const DATA_SPAN = /"start": "(\d{4})-(\d{2})-(\d{2})[^"]*",\s*"end": "(\d{4})-(\d{2})-(\d{2})/g;
@@ -204,12 +222,18 @@ const WEEKDAY_SHORT = /(?<!\p{L})(?:Mo|Di|Mi|Do|Fr|Sa|So|MO|DI|MI|DO|FR|SA|SO)(?
  */
 const NUMBER_WORDS = ["zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 const COUNT = new RegExp(
-  `(?<![\\p{L}\\d.:,])(?:(\\d{1,2})\\s*(?:[x×]|\\p{L}*mal(?!\\p{L}))|(\\d{1,2}|${NUMBER_WORDS.join("|")})(?:\\s*(?:\\p{L}*(?:einheit|termin|treffen)|\\p{L}+stunde)|[^\\S\\n]*(?:(?:mon|diens|donners|frei|sams|sonn)tage|mittwoche|sonnabende)n?(?!\\p{L})))`,
+  [
+    String.raw`(?<![\p{L}\d.:,])(?:(\d{1,2})\s*(?:[x×]|\p{L}*mal(?!\p{L}))`,
+    // „1x wöchentlich“, „zweimal im Monat“
+    String.raw`(?!\s*(?:wöchentlich|monatlich|täglich|(?:pro|je|die|im|in\s+der)\s+(?:woche|monat)))`,
+    String.raw`|(\d{1,2}|${NUMBER_WORDS.join("|")})(?:\s*(?!schnupper|probe)(?:\p{L}*(?:einheit|termin|treffen)|\p{L}+stunde)`,
+    String.raw`|[^\S\n]*(?:(?:mon|diens|donners|frei|sams|sonn)tage|mittwoche|sonnabende)n?(?!\p{L})))`,
+  ].join(""),
   "giu",
 );
 /**
  * Wie viele Termine der Text nennt („8 Einheiten“, „6x mittwochs“, „Sieben Dienstage“); „max. 8 Paare“ ist keine Anzahl,
- * „zweimal im Monat“ auch nicht
+ * „2x pro Woche“ und „1 Schnupperstunde“ auch nicht
  */
 export const statedCounts = (text: string): number[] => {
   const numbers = [...text.matchAll(COUNT)].map(([, times, units = ""]) => {
@@ -218,6 +242,47 @@ export const statedCounts = (text: string): number[] => {
   });
   return [...new Set(numbers)];
 };
+
+const MINUTES_LONG =
+  /(?<![\d.,:])(?:(\d{1,2})\s*(?:std|stunden?|h)\.?\s*(?:und\s*)?)?(?:\d{1,3}\s*[-–]\s*)?(\d{1,3})\s*min(?:uten|\.)?(?!\p{L})/giu;
+/** „10 Min. vorher“, „15 Minuten zu Fuß“, „inkl. 15 Min. Pause“; davor: „Pause 15 Min.“, „alle 15 Min.“, „2 x 45 Min.“ */
+const NO_DURATION =
+  /^[\s.,)]*(?:vor|nach|vorher|nachher|früher|später|zu fuß|fußweg|gehweg|entfernt|erreichbar|eher|pause)(?!\p{L})/iu;
+const NO_DURATION_BEFORE =
+  /(?:pause[^\p{L}\n]*|(?<!\p{L})(?:alle|in|input von)\s+(?:ca\.?\s*)?|\d\s*[x×]\s*(?:à\s*)?)$/iu;
+/** Wie lange es dauert („ca. 50min“, „30–45 Min.“), wenn der Text genau eine Dauer nennt; bei einer Spanne die längere */
+export function statedMinutes(text: string): number | undefined {
+  const found = new Set(
+    [...text.matchAll(MINUTES_LONG)].flatMap((m) => {
+      const [before, after] = [text.slice(0, m.index), text.slice(m.index + m[0].length)];
+      const isOther = NO_DURATION.test(after.split("\n")[0] ?? "") || NO_DURATION_BEFORE.test(before);
+      const minutes = Number(m[1] ?? 0) * 60 + Number(m[2]);
+      return isOther || minutes < 10 || minutes > 240 ? [] : [minutes];
+    }),
+  );
+  const [only, another] = found;
+  return another === undefined ? only : undefined;
+}
+
+const SCHOOL_YEAR =
+  /(\p{L}+\s+)?(?:\p{L}*(schul|kindergarten|kita)jahr\p{L}*\s*)?(?<![\d./])(?:20)?(\d{2})\s*[/–-]\s*(?:20)?(\d{2})(?![\d./])/giu;
+/**
+ * Das eine Schuljahr, das der Text nennt, als Jahr seines Beginns: „Schuljahr 2026/2027“, in einer Zeile ohne Tag und
+ * Uhrzeit auch „26/27“. „Das kommende Schuljahr“ meint nicht dieses Angebot
+ */
+export function statedSchoolYear(text: string): number | undefined {
+  const years = new Set(
+    text.split("\n").flatMap((line) =>
+      [...line.matchAll(SCHOOL_YEAR)].flatMap(([whole, before = "", word, first, second]) => {
+        const isNamed = word !== undefined || (whole.includes("/") && !namesDay(line) && !namesClock(line));
+        const isNext = /^(?:kommend|nächst|neue)/iu.test(before);
+        return isNamed && !isNext && Number(second) === Number(first) + 1 ? [2000 + Number(first)] : [];
+      }),
+    ),
+  );
+  const [only, another] = years;
+  return another === undefined ? only : undefined;
+}
 
 const CLOCK = new RegExp(
   [

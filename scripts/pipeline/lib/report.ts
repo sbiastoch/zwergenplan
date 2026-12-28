@@ -103,6 +103,8 @@ const UnitReadingSchema = z.object({
   doubts: z.number().optional(),
 });
 
+const VersionSchema = z.object({ title: z.string(), sourceUrl: z.string() });
+
 export const NightlyReport = z.object({
   date: z.string(),
   durationMs: z.number(),
@@ -133,6 +135,8 @@ export const NightlyReport = z.object({
     written: z.string().optional(),
     /** Angebote mit aus den Themen abgeleiteter Kategorie (Übergang Plan 0037, E5); fehlt in älteren Berichten */
     derivedCategories: z.number().optional(),
+    /** vereinte Fassungen (`BuildReport.joined`, Plan 0075, E1); fehlt in älteren Berichten */
+    joined: z.array(z.object({ id: z.string(), kept: VersionSchema, dropped: VersionSchema })).optional(),
     /** Anbieter mit einem Sprung nach oben, künftige Termine davor und danach (Plan 0068, E4) */
     jumps: z.array(z.object({ provider: z.string(), before: z.number(), after: z.number() })).optional(),
   }),

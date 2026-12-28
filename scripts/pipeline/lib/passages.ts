@@ -77,7 +77,7 @@ export const isOpen = ({ states, fresh }: Comparison): boolean =>
   fresh.size > 0 || states.some((s) => s.kind === "offen");
 
 /** Zeilen, die eine Seite nur gliedern; `## Kandidaten (N)` zählt mit */
-const SECTION = /^## (?:Seite \d+: |Kandidaten \(\d+\)$|TEXT$|ICAL$|JSON-LD$)/;
+const SECTION = /^## (?:Seite \d+: |Seite \d+ der Liste$|Kandidaten \(\d+\)$|TEXT$|ICAL$|JSON-LD$)/;
 export const isSection = (line: string): boolean => SECTION.test(line);
 
 /** Zahl in einer JSON-Antwort: Anzahl der Treffer, freie Plätze. Ab acht Ziffern kann es ein Tag sein („20270112“) */
@@ -234,6 +234,22 @@ interface Asked {
   concerned?: ReadonlySet<number>;
 }
 
+const ownLines = (old: readonly string[], at: readonly (readonly Range[])[]) =>
+  at.map((ranges) => numbersIn(ranges).flatMap((n) => (old[n - 1] === NOTHING ? [] : [n - 1])));
+
+/**
+ * Steht jede Fundstelle noch auf der Seite, am Stück und in ihrer Reihenfolge? Gleiche Einträge zählen einzeln: Steht von
+ * zweien einer da, fehlt der andere
+ */
+export function stillThere(
+  { at, ...before }: Before & { at: readonly (readonly Range[])[] },
+  lines: readonly Line[],
+  past: ReadonlySet<string>,
+): boolean[] {
+  const { find } = finder(before, lines, past);
+  return ownLines(before.old, at).map((own) => find(own) !== undefined);
+}
+
 /**
  * Vergleicht die Seite von heute mit der letzten Lesung; `at` sind deren Fundstellen je Angebot. Zeilennummern zählen
  * außen immer ab 1, wie sie das Modell sieht; hier drinnen sind es Indizes.
@@ -245,7 +261,7 @@ export function compare(
   { recheck, concerned }: Asked = {},
 ): Comparison {
   const { old } = before;
-  const own = at.map((ranges) => numbersIn(ranges).flatMap((n) => (old[n - 1] === NOTHING ? [] : [n - 1])));
+  const own = ownLines(old, at);
   const { find, next } = finder(before, lines, past);
   const found = own.map(find);
   const all = own.map((_, n) => n);

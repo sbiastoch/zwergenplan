@@ -60,20 +60,21 @@
    "inputHash": "6d202db2a66439913be88681b64f345dcc1c5420fd855c833bb101a5b53b5e10",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "752af113a5cc478c",
     "lines": "NywcGuwB7KFTpmW7qSVDQne4JbYLXJ1QvqBB6oUy5wKPyjLMZgY2xG1VHK85GWizslVhbWVgRnahe1WCLYa3VnqLX4JbYLXJEc0LJWVhbWVgRnahe1sUEfb1VnqLX4JbYLXJEc0LJWVhbWVgRnahe1g1n2DhVnqLX4JbYLXJEc0LJWVhbWVgRnahe1nTWXqcVnqLX4JbYLXJEc0LJWYXlx0fVhbWVgRnahe1V0yh0IVnqLX4JbYLXJEc0LJWVhbWVgRnahe1QQ1sCAVnqLX4JbYLXJEc0LJWawIU-LwAhvI9Oa0cTJrpLw38CU-7Jjy3fq0YIFuI6UU_oWQ7wAhvI9ijjig_gtm_VMj_kxYF7qmzqVcFnTehTh9Jqc5HcIRdPa4vjM",
     "at": [
      "3-48"
     ],
     "other": {
-     "ab-3": "49-65"
+     "ab-3": "49-56,60-65",
+     "ohne-termin": "57-59"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
    "events": [
@@ -105,7 +106,8 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-29T14:00"
+        "start": "2027-01-29T14:00",
+        "end": "2027-01-29T14:45"
        }
       ]
      }
@@ -114,20 +116,22 @@
    "inputHash": "e77e0d34a84cf0b29215a3adbab3ce0a4f17b33633458b0ed591f5990f710592",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "752af113a5cc478c",
     "lines": "-F3wDfwB7KFTCb3KMswAhvI9ijjig_uIDfmOPvBKMNHCeDVfV9ARCnugH_rRGWizsl5_7HqPPQPTGPsUEfb1VnqLX4ijjig_bXynH0awIU-LwAhvI9Oa0cTJrpLw38CU-7Jjy3fq0YwAhvI9ClaTm7sjSKIGIFuI6UU_oWQ7VDQne4JbYLXJ287xiVwAhvI9S5aDMVd_lOwvwAhvI914Fmhn-jpVFbj_kxYF7qmzqVcFnTehwAhvI9yIZviua-PrevwAhvI94G8DOmpCB61F",
     "at": [
-     "9-17"
+     "5-17"
     ],
     "other": {
-     "ohne-termin": "18-46"
+     "ab-3": "19-23,27-28",
+     "ohne-kind": "24-26,32-46",
+     "ohne-termin": "29-31"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "kandidaten": {
    "events": [
@@ -201,13 +205,13 @@
    "inputHash": "5a51affacad4d672c7dd0289e3bbb1cf0c4cee38caabf91af23e5c5f1ff37966",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"
    ],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "752af113a5cc478c",
     "lines": "miyykakGaV6ZY4ksHYQjdT2DkOeCyA7KJyKZQddm_Wh_KIfA3uK3svz4oTctS2LrhvYy7zqpy8MsS9_s_DZPLyfbOC",
     "at": [
@@ -217,7 +221,7 @@
      "ab-3": "11-15"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   }
  }
 }

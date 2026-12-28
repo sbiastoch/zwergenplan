@@ -42,6 +42,13 @@ describe("readMessage", () => {
     expect(message({ reading: unchanged, rows: viewOf(unchanged) })).not.toContain("Bekannte Angebote");
   });
 
+  it("nach einem neuen Hinweis im Katalog sagt sie, dass die bekannten Angebote ihn noch nicht kennen", () => {
+    const known = { events: [rawEvent("PEKiP")], asked: new Set([0]) };
+    const text = message({ reading: { ...first, ...known, isExcerptNew: true } });
+    expect(text).toMatch(/## Bekannte Angebote\nDer Katalogauszug ist neu, .* `geaendert`, .*\nK1 \{/);
+    expect(message({ reading: { ...first, ...known } })).not.toContain("Katalogauszug");
+  });
+
   it("bei mehreren Teilen steht dabei, für welche bekannten Angebote eine Antwort nötig ist", () => {
     const part = { index: 2, count: 3 };
     const reading = { ...first, events: [rawEvent("PEKiP")], asked: new Set([0]) };

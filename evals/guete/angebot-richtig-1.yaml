@@ -1,0 +1,24 @@
+art: angebot
+anlass: Die Website widerspricht sich bei der Postleitzahl (9 Angebote der Familien-Bildungsstätte)
+heute: 2026-12-28
+anbieter: Familienbildung Ostend
+orte:
+  haus: Familienbildung Ostend | Lerchenstraße 6, 90478 Nürnberg
+angebot:
+  titel: Babytreff am Donnerstag
+  beschreibung: Offener Treff zum Kennenlernen und Austauschen für Eltern mit Babys.
+  art: regelmaessig
+  tage: [2027-01-14, 2027-01-21, 2027-01-28, 2027-02-04, 2027-02-11]
+  unsicher: [2027-02-11]
+  von: "10:00"
+  bis: "11:30"
+  alter: [0, 12]
+  kosten: kostenlos
+  anmeldung: ohne-anmeldung
+  ort: haus
+liste: |
+  ## TEXT
+  Familienbildung Ostend, Lerchenstraße 6, 90480 Nürnberg
+  Babytreff am Donnerstag, 10:00–11:30 Uhr, 14. Januar bis 11. Februar 2027
+  Offener Treff für Eltern mit Babys im ersten Lebensjahr, kostenlos, ohne Anmeldung
+  Impressum: Familienbildung Ostend, Lerchenstraße 6, 90478 Nürnberg

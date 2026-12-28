@@ -25,6 +25,7 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
   reading: Reading;
   /** Text der Detailseiten; er geht mit jedem Teil mit (Plan 0070, E2) */
   details?: string | undefined;
+  absent?: ComposeContext["absent"] | undefined;
   /** Zeichen je Teil (`splitRows`) */
   maxChars: number;
   model: string;
@@ -58,13 +59,16 @@ const FOLLOW_UP_CONTEXT = 3;
  * Zweiter Durchgang über dieselbe Seite: Was gefunden ist, steht zusammengefasst da, gefragt wird nach dem Rest.
  * `undefined`, wenn jede Zeile schon zu einem Angebot gehört; dann stehen die gesuchten nicht mehr da.
  */
-function askAgain({ lines, layout, events }: Reading, { offers, reasons, missing }: Composed): Reading | undefined {
+function askAgain(
+  { lines, layout, events, missed, isReread }: Reading,
+  { offers, reasons, missing }: Composed,
+): (Reading & { origins: number[]; readCount: number }) | undefined {
   const owned = new Set(offers.flatMap((o) => o.lines));
   const remains = new Set(
     lines.flatMap(({ key, text }, i) => (key === NOTHING || isSection(text) || owned.has(i + 1) ? [] : [i + 1])),
   );
-  if (remains.size === 0) return undefined;
-  const asked = missing.flatMap((i) => events[i] ?? []);
+  if (remains.size === 0 || missing.every((i) => missed?.has(i))) return undefined;
+  const asked = missing.flatMap((i) => (missed?.has(i) ? [] : (events[i] ?? [])));
   const states: OfferState[] = [
     ...offers.map((o): OfferState => ({ kind: "unveraendert", lines: o.lines })),
     ...asked.map((): OfferState => ({ kind: "offen" })),
@@ -74,6 +78,9 @@ function askAgain({ lines, layout, events }: Reading, { offers, reasons, missing
     layout,
     events: [...offers.map((o) => o.event), ...asked],
     asked: new Set(asked.map((_, i) => offers.length + i)),
+    ...(isReread ? { isReread } : {}),
+    origins: missing.filter((i) => !missed?.has(i)),
+    readCount: offers.length,
     since: { comparison: { states, fresh: new Set(), remains }, reasons },
   };
 }
@@ -90,12 +97,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     horizon: p.horizon,
     freeDays: p.freeDays,
     details: p.details ?? "",
+    absent: p.absent ?? { unknown: [], gone: [] },
     venues,
   };
 
   const judge = (
     output: unknown,
-    { reading, rows }: Question,
+    { reading, rows, part }: Question,
     required: ReadonlySet<number>,
     before: PlacesBefore | undefined,
   ): Judged => {
@@ -104,13 +112,14 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [] };
     const known = before ? { before } : {};
     const answer = { ...read.answer, ...known };
-    const state = compose([answer], reading, ctx);
+    const state = compose([answer], reading, { ...ctx, isPart: part !== undefined });
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
       const event = required.has(i) ? reading.events[i] : undefined;
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
-    const answered = { ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from, ...known };
+    const { isExcerptNew, lines: page } = reading;
+    const answered = { ...ctx, ...state, gone, rows, page, today: p.horizon.from, isExcerptNew, ...known };
     return {
       answer,
       errors: [...state.errors, ...checkOffers(state.offers, p).errors],
@@ -197,7 +206,9 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       const where = part ? `Teil ${part.index}/${part.count}: ` : "";
       if (part && p.signal?.aborted) return { kind: "fehler", reason: `Lauf abgebrochen vor Teil ${part.index}` };
       // Auf mehrere Teile verteilt weiß keiner allein, ob ein Angebot fehlt
-      const required = kind === "Nachfrage" || !part ? reading.asked : new Set<number>();
+      // Zu einem Angebot, dessen Seite fehlt, muss keine Antwort kommen
+      const expected = new Set([...reading.asked].filter((n) => !reading.missed?.has(n)));
+      const required = kind === "Nachfrage" || !part ? expected : new Set<number>();
       const r = await askPart({ kind, reading, rows, ...(part ? { part } : {}) }, required);
       if ("kind" in r) return r.kind === "fehler" ? { ...r, reason: where + r.reason } : r;
       answers.push(r);
@@ -225,12 +236,14 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   let answers = await pass(reading, reading.since ? "Folgelesung" : "ganze Seite");
   if ("kind" in answers) return { outcome: answers, calls };
   let state = settle(answers, reading);
+  const found = new Set(state.found);
   const again = answers.length > 1 && state.missing.length > 0 ? askAgain(reading, state) : undefined;
   if (again) {
     reading = again;
     answers = await pass(reading, "Nachfrage", FOLLOW_UP_CONTEXT);
     if ("kind" in answers) return { outcome: answers, calls };
     state = settle(answers, reading);
+    for (const i of state.found) if (i >= again.readCount) found.add(again.origins[i - again.readCount] ?? -1);
   }
   const titles = reading.events.map((e) => e.title);
   notes.push(...state.missing.map((i) => `${knownLabel(i, titles)}: weg`));
@@ -250,6 +263,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       at: state.offers.map((o) => formatRanges(toRanges(o.lines))),
       other: reasonsTo(state.reasons),
       ...(doubts > 0 ? { doubts } : {}),
+      ...(found.size > 0 ? { found: [...found] } : {}),
       model: [...models].join("+"),
       ...(notes.length + warnings.length > 0 ? { warnings: [...notes, ...warnings] } : {}),
     },

@@ -14,6 +14,12 @@ export interface Known {
   events: readonly RawEvent[];
   /** Angebote, zu denen das Modell sich äußern muss (Index in `events`) */
   asked: ReadonlySet<number>;
+  /** davon vermisste (`UnitState.kept`): Findet das Modell eines nicht, fragt niemand nach (Plan 0073, E4) */
+  missed?: ReadonlySet<number>;
+  /** Der Katalogauszug ist ein anderer als bei der letzten Lesung */
+  isExcerptNew?: true;
+  /** Die Lesung ist verlangt (`--neu-lesen`), weil etwas falsch gelesen war */
+  isReread?: true;
   since?: {
     comparison: Comparison;
     /** Zeilen von heute, zu denen die letzte Lesung einen Grund nennt */

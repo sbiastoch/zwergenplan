@@ -1,0 +1,23 @@
+art: angebot
+anlass: Andere Worte für dieselbe Sache, Altersgrenze auf 36 Monate gekürzt (qjqyivq7, 8xslcpw5)
+heute: 2026-12-28
+anbieter: Stadtteilbibliothek Hainberg
+orte:
+  bib: Stadtteilbibliothek Hainberg | Am Markt 12, 90449 Nürnberg
+angebot:
+  titel: Bücherspatzen – Vorlesezeit für die Kleinsten
+  beschreibung: Bilderbücher, Fingerspiele und Lieder für Kinder ab 2 Jahren mit einer erwachsenen Person.
+  art: einmalig
+  tage: [2027-01-22]
+  von: "15:30"
+  bis: "16:00"
+  alter: [24, 36]
+  kosten: kostenlos
+  anmeldung: ohne-anmeldung
+  ort: bib
+liste: |
+  ## TEXT
+  Bücherspatzen
+  Reime, Lieder und Geschichten für 2- bis 4-Jährige in Begleitung
+  Fr 22.01.2027 | 15.30–16 Uhr | Eintritt frei | keine Anmeldung nötig
+  Stadtteilbibliothek Hainberg, Am Markt 12

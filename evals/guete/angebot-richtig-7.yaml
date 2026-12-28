@@ -1,0 +1,28 @@
+art: angebot
+anlass: Ferientag mit „?“, zu dem die Website schweigt, und genannte Anzahl ohne ihn
+heute: 2026-12-28
+anbieter: Yogaraum Lotusblick
+orte:
+  raum: Yogaraum Lotusblick | Sonnenstraße 33, 90408 Nürnberg
+angebot:
+  titel: Yoga mit Baby, freitags
+  beschreibung: Sanfte Yogaübungen nach der Rückbildung, die Babys sind auf der Matte dabei.
+  art: kurs
+  tage: [2027-01-15, 2027-01-22, 2027-01-29, 2027-02-05, 2027-02-12, 2027-02-19, 2027-02-26]
+  unsicher: [2027-02-12]
+  von: "09:30"
+  bis: "10:45"
+  alter: [2, 12]
+  preis: 90 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: raum
+liste: |
+  ## TEXT
+  Yogaraum Lotusblick, Sonnenstraße 33, 90408 Nürnberg
+  Yoga mit Baby
+  freitags 9:30–10:45 Uhr, 15. Januar bis 26. Februar 2027, 6 Termine, 90 €
+  Für Mütter nach der Rückbildung mit Babys von 2 bis 12 Monaten
+  Yoga für den Rücken
+  freitags 18:00 Uhr
+  Anmeldung per Mail

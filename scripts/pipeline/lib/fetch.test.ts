@@ -261,6 +261,23 @@ describe("renderFetchMarkdown", () => {
     expect(md).toContain("Geändert: 1 von 2 (50 %)");
     expect(md).toContain("ohne Reihenfolge der Zeilen: 0 von 2 (0 %;");
     expect(md).toContain("- c");
+    expect(md).not.toContain("Folgeseiten");
+    const more = [
+      { url: "https://a?page=2", ok: true },
+      { url: "https://a?page=3", ok: false, reason: "HTTP 503" },
+    ];
+    const pages = [{ url: "https://a", art: "html" as const, ok: true, ms: 1, chars: 1000, more }];
+    const list = { a: { ...entry("1"), pages } };
+    expect(
+      renderFetchMarkdown({
+        date: "d",
+        durationMs: 0,
+        providers: list,
+        adapters: {},
+        skipped: [],
+        comparison: undefined,
+      }),
+    ).toContain("## Folgeseiten mit Fehler\n\n- a: https://a?page=3: HTTP 503\n");
     expect(
       renderFetchMarkdown({ date: "d", durationMs: 0, providers, adapters: {}, skipped: [], comparison: undefined }),
     ).toContain("kein Vorlauf");

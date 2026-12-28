@@ -89,10 +89,10 @@
    "inputHash": "aaf31467e0e021090108a82dbbcbec68b9fc624c2bf258ae4ad03c7f6051115d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:56:45+01:00",
-   "changedAt": "2026-12-28T10:56:45+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
-    "whole": "2026-12-28T10:56:45+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "f673262ed281dc02",
     "lines": "U-RnoMwB7KFTws4lfiQ2GweA2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-Q2GweAMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J8pzxSYVbTF8tNMS-GKWBXd8f287xiVWlC_ljwIYFGTTJzg3pm3cQSKVbTF8t2-J_tVWBXd8f287xiVHVcQIQ07hCn8TJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "26,34",
@@ -105,7 +105,7 @@
      "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5": "I3McSKQi"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/": {
    "events": [
@@ -195,10 +195,10 @@
    "inputHash": "9e1a76510e7d7498b3ce219d0a57d1ad51bef5671212ce0bb73e8bef01ea7a3e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:56:45+01:00",
-   "changedAt": "2026-12-28T10:56:45+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
-    "whole": "2026-12-28T10:56:45+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "5294198e065a4c78",
     "lines": "KfEzqXwB7KFTqyKPZW9ZTFq21p-uFmTq8YVPqF4Y0U4E0kxSmghd2F53uf3zkuEid-9ZTFq2MlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J9ZTFq2VbTF8tI-5sdMdsk60VIr3eJOq8tPCkwIYFGTTJzg3p9ZTFq2VbTF8tFP_ngodsk60VIr3eJO8ckUDI07hCn8TJzg3p9ZTFq2VbTF8tbrzSu6sVxNqoACFeZDc9ZzoKwIYFGTTJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,33,41",
@@ -215,25 +215,25 @@
      "https://post-sv.de/detailansicht/?kursid=9284af51-abfc-4fb0-9916-924d4134e65a": "DG6a7miF"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/": {
    "events": [],
    "inputHash": "8c8b9aeca75d8bdd93534846ef02bf06f9a139b16b1f4e163022e99d6baa8fbf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T10:56:45+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T10:56:45+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "b4b89b32c229ec58",
     "lines": "OXloApwB7KFT-nP5zNPSanxW2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-PSanxWMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5JY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "at": [],
     "other": {
-     "ohne-termin": "14-23"
+     "ohne-termin": "14-22"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/": {
    "events": [
@@ -247,7 +247,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -258,8 +258,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -281,7 +281,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -292,8 +292,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -315,7 +315,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -326,8 +326,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -349,7 +349,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -360,8 +360,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -383,7 +383,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -394,8 +394,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -417,7 +417,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -428,8 +428,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -451,7 +451,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -462,8 +462,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -485,7 +485,7 @@
       "bewegung"
      ],
      "format": "regelmaessig",
-     "registration": "mit-anmeldung",
+     "registration": "ohne-anmeldung",
      "cost": "kostenpflichtig",
      "price": "Zusatzbeitrag „Fit und Gesund – Kinder“ (Betrag nicht angegeben)",
      "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -496,8 +496,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de"
+      "status": "ohne-anmeldung",
+      "note": "Dauerangebot ohne Anmeldung; Probestunde für Nichtmitglieder ohne Anmeldung"
      },
      "schedule": {
       "kind": "weekly",
@@ -510,34 +510,34 @@
      }
     }
    ],
-   "inputHash": "2d4fcba32a52a230bc7a5ff602327bf4e2e2920988dc4d2b969acb87d337d5bd",
+   "inputHash": "3393fe0c4fdc3b8ec007a88bd5862d0aa83424883d8b4408223c948826ddd5e7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:56:45+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
-    "whole": "2026-12-28T10:42:55+01:00",
-    "excerpt": "ed27c430651a10ea",
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "2d30801a6f23bb77",
     "lines": "xY20KywB7KFTwqlY1Zj7aHE_RVBCGL4AuoIuT3wIxhx7kYdbnzchWxbLxv6mRL3x7AiH_8TiQyiAyKd_CVQp4E0kxSmghd2FTkyTfgj7aHE_KzLy5l4aMxqtcS9JWZcHKx1OboW396dIZ6Nha3ZA6evuL4rL4aMxqtTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5J4aMxqt9hbybVx5YXC1WBXd8fRxSAr0TJzg3pn9yn1uTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5J5eiLxB_Vl-0T32rXhadsk60VL8pWYnTJzg3psEKxkW_Vl-0TbrzSu6wuECyhL8pWYnTJzg3psEKxkW_Vl-0TI-5sdMwuECyhc9ZzoKTJzg3psEKxkW3UywyYyFJVOdwuECyhq8tPCkTJzg3psEKxkW9hbybVyFJVOdsVxNqoL8pWYnTJzg3psEKxkWMoqXCcyFJVOdWBXd8fq8tPCkTJzg3psEKxkW9hbybVyFJVOdtwP8auoA6M7ATJzg3pcHKx1OTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JcHKx1O3UywyYBf2PFLwuECyh73E6hoTJzg3pcHKx1OES897TNMS-GKwuECyhyz0CflTJzg3pcHKx1OSaFoK8NMS-GKdsk60V8ckUDITJzg3pcHKx1O9hbybVNMS-GKdsk60V8ckUDITJzg3pcHKx1OQHtiMvBf2PFLsVxNqoataevMTJzg3pcHKx1O_Vl-0TNMS-GKWBXd8f8ckUDITJzg3pcHKx1OMoqXCcNMS-GKWBXd8f73E6hoTJzg3pcHKx1O5byMfARLxrp9twP8auRxSAr0TJzg3pcHKx1O3wY8NkBf2PFLtwP8auataevMTJzg3pcHKx1O5byMfAEHT95etwP8auyz0CflTJzg3pcHKx1O_Vl-0TNMS-GKsVxNqoq8tPCkTJzg3pcHKx1O5byMfANMS-GKwuECyhataevMTJzg3pcHKx1O2Vur10NMS-GKwuECyh8ckUDITJzg3pcHKx1O9hbybVNMS-GKtwP8auStRCWuTJzg3pVowDu_TDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5Jow_H0PES897Tx5YXC1wuECyhaRVvk6TJzg3pow_H0P3UywyYTic-mzwuECyhRxSAr0TJzg3pow_H0P3UywyYfb3hRVwuECyhyz0CflTJzg3pow_H0PNHKaM-Bf2PFLwuECyhYwjsYFTJzg3pow_H0PNHKaM--WnKdnwuECyhe2LeQ0TJzg3pow_H0PSaFoK8-WnKdndsk60VMVrzSQTJzg3pow_H0P9hbybVx5YXC1dsk60V16RppgTJzg3pow_H0P9ODoZL-WnKdnsVxNqoq8tPCkTJzg3pow_H0P9ODoZLP_GZmYsVxNqo73E6hoTJzg3pow_H0PAt7qmOBf2PFLsVxNqoataevMTJzg3pow_H0PAt7qmO-WnKdnsVxNqoyM_00RTJzg3pow_H0PdnAN1bBf2PFLsVxNqoataevMTJzg3pow_H0PdnAN1b-WnKdnsVxNqoyM_00RTJzg3pow_H0P_Vl-0Tx5YXC1WBXd8fataevMTJzg3pow_H0P3wY8Nkx5YXC1twP8auyM_00RTJzg3pow_H0P5byMfA2-J_tVtwP8auaRVvk6TJzg3pow_H0PQHtiMvx5YXC1sVxNqoyM_00RTJzg3pow_H0PMoqXCcx5YXC1WBXd8fRxSAr0TJzg3pow_H0PDDM-RJiM6r-8WBXd8fRxSAr0TJzg3pdIZ6NhTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JdIZ6Nh5byMfAyHOJQDdsk60VRxSAr0TJzg3psQM7NyTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JvuL4rL5byMfAbbKPhmWBXd8fKtIs5eTJzg3pvuL4rL5byMfAbbKPhmWBXd8fJ3iN-tTJzg3pa3ZA6eTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JxDWEtUWPN5lICt4EB_twP8auqJ06y8TJzg3pNbrfsS6xLmXgx9uLq3WBXd8fJ3iN-tTJzg3p6G43dp2ffwINe7-azbWBXd8fVK5WCmTJzg3pt9KvVS4vI_5HXSGz_WpZhFklV8czJlTJzg3pKbmCCd9hbybVaalFgOWBXd8fJSMWWmTJzg3pMfbiVGVbTF8tXSGz_Wdsk60Ve2LeQ0TJzg3pTrSEmU9hbybVyFJVOdtwP8auoA6M7ATJzg3pDDq8OzVbTF8tlqdeOvdsk60VataevMTJzg3pOsNmCHLvyVH2qBRSxN2JmFVpGaoOoMs_TaV-cdxEGxQlJKYmNRSs9hSupRBYO3odF9o0D2FQOc09MmeF8-x-Fh8ycab9cvbR92Zl1cOc09MmP9ujXwFh8ycapcKy3CXieP6mOc09Mma4ayc_1HNeOiTgdAhWtJNYlMeQJpm-H_V6Kd2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "37,50,56,62,68,74,80,86,99,105,111,117,123,129,135,141,147,153,159,165,171,177,190,196,202,208,214,220,226,232,238,244,250,256,262,268,274,280,286,292,298,311,324,330,343,349,355,361,367,373,379,385",
     "at": [
-     "47-52",
-     "53-58",
-     "59-64",
-     "65-70",
-     "71-76",
-     "83-88,376-381",
-     "77-82",
-     "138-143"
+     "5-8,47-52",
+     "5-8,53-58",
+     "5-8,59-64",
+     "5-8,65-70",
+     "5-8,71-76",
+     "5-8,83-88,376-381",
+     "5-8,77-82",
+     "5-8,138-143"
     ],
     "other": {
-     "ab-3": "34-39,96-137,144-179,301-375,382-387",
+     "ab-3": "34-39,89-137,144-179,301-375,382-387",
      "ohne-kind": "180-300",
      "vorbei": "396-410",
      "kein-kinderangebot": "19,392-394"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://post-sv.de/abteilungen/tanz/baby-dance/": {
    "events": [
@@ -577,18 +577,18 @@
    "inputHash": "327d938bf1e292cb55bdc9c4ced311f94015c5df3d9c3b10220fcf7e2517d0be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:56:45+01:00",
+   "checkedAt": "2026-12-28T15:52:30+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T10:42:55+01:00",
+    "whole": "2026-12-28T14:14:22+01:00",
     "excerpt": "ed27c430651a10ea",
     "lines": "p_dWoTwB7KFT5w_OBGsev-aElwwkI2qF4Y0UgVJ6cPiH_8TiQyiAyKd_CVQp4E0kxSPL5wrFEQewAwZuWldZsev-aETDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JmjfLXJ6xLmXgbrzSu6dsk60Vq8tPCkTJzg3pmjfLXJ6xLmXgbrzSu6dsk60Vq8tPCkTJzg3puDO0ZJMcy6nwb-BFNB7zTZPzHb00ozVcSEzs1hZh252-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,31",
     "at": [
-     "5,15,19-33,39-40"
+     "3-5,22-33,39-40"
     ]
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   }
  }
 }

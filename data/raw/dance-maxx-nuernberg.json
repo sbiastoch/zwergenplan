@@ -29,8 +29,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-12-23",
-      "skipHolidays": false
+      "from": "2026-12-30"
      }
     },
     {
@@ -59,8 +58,7 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-12-23",
-      "skipHolidays": false
+      "from": "2026-12-30"
      }
     },
     {
@@ -89,66 +87,111 @@
       ],
       "start": "15:40",
       "end": "16:25",
-      "from": "2026-12-24",
-      "skipHolidays": false
+      "from": "2026-12-31"
      }
     }
    ],
-   "inputHash": "6c68b74c1f4b92493ab02e64d32b4d559c07362147a8e0acd553a80611792eee",
+   "inputHash": "007ab6fc815b60321296156138a57a89c50b4aa46c52b7d15b2edeee918f5a75",
    "model": "haiku",
    "status": "fehler",
    "reason": "https://www.dance-maxx.de/tanzschule-nuernberg/tanzkurse/: robots.txt nicht erreichbar (fetch failed)",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
-   "failingSince": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
+   "failingSince": "2026-12-28T15:52:30+01:00",
    "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T09:08:48+01:00",
-   "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
+   "klasseSince": "2026-12-28T15:52:30+01:00",
+   "read": {
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "40a5272a5fca80f2",
+    "lines": "_b7u_EwB7KFTxCYPIpAiP9SD7TEZO5BiI3wL9PvAZMDlpl_KzbTuKuPdk8UWfzbjw0uB2Vk6twO9G2bNdrrHtaWAHP-ohZw04xtE5syM4Md5LSbgFc9o4yoDKSMjams3kqeGjsGV55Dlpl_KzbTuKui1pF9z2UO4N_zXjgjvwm5r4K2UO4N_s0yZJNs0yZJNs-r76TIJpbWCvzWt9XEwo0ZcQSH72GqSIftGirVQRzQqns92wk9UiyDlzJlFcoZqFlousEyeMUdY3bxj9FrzS4SHZv42o-SbjGZbTJNX-2xwkrqqInDdsm3VXGK7E0s0yZJNs-r76TIJpbWCvzWt9XEwo0ZcQSH72GqSIftGirVQRzQqns92wk9UiyDlzJlFcoZqFlousEyeMUdY3bxj9FrzS4SHZv42o-SbjGZbTJNX-2xwkrqqInDdsm3VXGK7E0twP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklHl7NxrRB0taNywENvyxkM0sO5V2aEDE6o_XYS7maTYBFisYype1CF6xkM0sOX5cFBnxVgJRqxkM0sOYLvSXGcTRFguULw1aXFM1t_WNTcs7skrqqInXx8fjZtyrTsmxkM0sOT0FwjHw36Z_JXU6FarxkM0sOkrqqInXx8fjZe5RtOVxkM0sOxaoK4UBFisYyAMJd3GxkM0sO3VEuhwrqQ9UUFUjyAtne9l6IT0FwjHw36Z_JBDjS4XxkM0sOLU7qJx0kajN4hBh8z5xkM0sO6ZUO7OrAbqeE1_kYCLxkM0sOZSg-9xCgNkapcz-9MdlBbNgDYJxCujdICVwSWUZX6uxkM0sOH99CLCnW-Xzw1_kYCLx6E0mSPNLDV4AoIr_a_JgjhQAoIr_adGsk9H07uZKOxkM0sOKm_iyf7YdmZZVnO_ETYVCZ3fI8-RZn25B_K8LijN_4FKiwKJ07uZKOYVCZ3fI8-RZnPteBrUKVdGdy07uZKOX1ERN_x2JmuxsEn_79bPzYE-xkM0sO8vgKOE6kWASu83n6O_x-cSjfrBfUltAgoFTzgubB0UQxic2UBFisYyYcAFhL_yWKcjxkM0sO1tPqMDQZfU-ZOFmO8n_yWKcjGHp7v2h1ieJ6mccw5lpcT9x6EAtBVHsEn_795zrERExkM0sOsEn_79DnJjjTxkM0sOO-F9bbsEn_79Naj7uuxkM0sO6kWASu83n6O_zEkBq7sEn_79M8w26oxkM0sOpj8i5-oP0ppUxkM0sON1FJjLJIr_68a1jwImxkM0sOcf8g7UrBfUltrWnpVl41koMQY1GY_XNp5fsx3CKm3VcbGaw4AcTqZHOkwBkog_4Rpu5TemIytwP8auPNLDV4LF6vHTOXPgIuwmDteSsEn_79xkM0sOwmDteSOXPgIu3AC5RSsEn_79xkM0sO3AC5RSOXPgIu5TdcptrBfUlt5TdcptOXPgIutD3gELwuECyhS7maTYBFisYyoTfxehxkM0sOuQ46PeOXPgIuCS3bMT_JgjhQLF6vHTOXPgIuwmDteSdGsk9HxkM0sOX7eoqfOXPgIuz10RJP6kWASu83n6O_7TBD6VOXPgIumP6M4asEn_79xkM0sOmP6M4aOXPgIuh8tvJ0dsk60VRB0taNxkM0sObIXyt_OXPgIuuQ46PeX5cFBnxkM0sOL88397OXPgIuzeQKKinW-XzwXStha4OXPgIuX7eoqfFKiwKJX7eoqfOXPgIuz10RJPYVCZ3fI8-RZnWlYeJYOXPgIu3AC5RSsEn_79xkM0sO3AC5RSOXPgIu3uNc59sVxNqodICVwSxkM0sOl0GaKCOXPgIucuFhiLKm_iyf7YdmZZLF6vHTOXPgIuchzbLRrBfUltz10RJPOXPgIuAFDOI7gubB0UBFisYyo4u3nfOXPgIueTLG5d41koMQNp5fsx5TdcptOXPgIuGaoUbjWBXd8fcz-9MdX2YlnsOXPgIuXStha4KVdGdyX1ERN_X7eoqfOXPgIuz10RJPYcAFhLxkM0sOz10RJPOXPgIumP6M4a6kWASu83n6O_lYT8DYOXPgIuQ06ldzsEn_79xkM0sOQ06ldzOXPgIum7RdQgfCKq2CkrqqInXx8fjZoTfxehxkM0sOlhZnLgOXPgIu-0UGIQT0FwjHw36Z_JoTfxehxkM0sO-0UGIQOXPgIuz10RJPLU7qJx0kajN4oTfxehxkM0sOX2YlnsOXPgIunRaqwm6ZUO7OrAbqeEoTfxehxkM0sOXStha4OXPgIuX7eoqfpZhFklYLvSXGuQ46PeOXPgIulhZnLgT0FwjHw36Z_JoTfxehxkM0sOlhZnLgOXPgIuXStha4krqqInXx8fjZoTfxehxkM0sOi243UUOXPgIu-0UGIQxaoK4UBFisYyoTfxehxkM0sOS1Kn1jOXPgIuXStha4YVCZ3fI8-RZnLF6vHTOXPgIuWlYeJY1tPqMDz10RJPOXPgIu3AC5RSOFmO8nz10RJPOXPgIumP6M4aGHp7v2h1ieJ63AC5RSOXPgIuHsWpXCoP0ppUxkM0sOHsWpXCOXPgIuGaoUbjJIr_68xkM0sOHsWpXCOXPgIuezwExDtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklE6o_XYYLvSXGcTRFguULw1aXFM1t_WNTcs7s3VEuhwrqQ9UUFUjyAtne9l6IZSg-9xCgNkapcz-9MdlBbNgDYJxCujH99CLCnW-Xzw1_kYCLx6E0mSPNLDV4AoIr_a_JgjhQAoIr_aKm_iyf7YdmZZVnO_ETLijN_4FKiwKJ07uZKOKVdGdy07uZKOX1ERN_x2Jmux8vgKOE1tPqMDQZfU-ZpcT9x6twP8auPNLDV4LF6vHTOXPgIuwmDteSwuECyh_JgjhQLF6vHTOXPgIuwmDteSdsk60VnW-XzwXStha4OXPgIuX7eoqfFKiwKJX7eoqfOXPgIuz10RJPsVxNqoKm_iyf7YdmZZLF6vHTOXPgIuchzbLRWBXd8fcz-9MdX2YlnsOXPgIuXStha4KVdGdyX1ERN_X7eoqfOXPgIuz10RJPpZhFklYLvSXGuQ46PeOXPgIulhZnLg1tPqMDz10RJPOXPgIu3AC5RStwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFkl8vgKOE1tPqMDQZfU-ZpcT9x6pZhFkl1tPqMDz10RJPOXPgIu3AC5RStwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklCgNkapcz-9MdlBbNgDYJxCujH99CLCnW-Xzw1_kYCLx6E0mSPNLDV4AoIr_a_JgjhQAoIr_aKm_iyf7YdmZZVnO_ETLijN_4FKiwKJ07uZKOKVdGdy07uZKOX1ERN_x2JmuxtwP8auPNLDV4LF6vHTOXPgIuwmDteSwuECyh_JgjhQLF6vHTOXPgIuwmDteSdsk60VnW-XzwXStha4OXPgIuX7eoqfFKiwKJX7eoqfOXPgIuz10RJPsVxNqoKm_iyf7YdmZZLF6vHTOXPgIuchzbLRWBXd8fcz-9MdX2YlnsOXPgIuXStha4KVdGdyX1ERN_X7eoqfOXPgIuz10RJPtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklCgNkapcz-9MdlBbNgDYJxCujH99CLCnW-Xzw1_kYCLx6E0mSPNLDV4AoIr_a_JgjhQAoIr_aLijN_4FKiwKJ07uZKOKVdGdy07uZKOX1ERN_x2JmuxtwP8auPNLDV4LF6vHTOXPgIuwmDteSwuECyh_JgjhQLF6vHTOXPgIuwmDteSdsk60VnW-XzwXStha4OXPgIuX7eoqfFKiwKJX7eoqfOXPgIuz10RJPWBXd8fcz-9MdX2YlnsOXPgIuXStha4KVdGdyX1ERN_X7eoqfOXPgIuz10RJPtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklE6o_XYYLvSXGcTRFguULw1aXFM1t_WNTcs7s3VEuhwrqQ9UUFUjyAtne9l6IZSg-9xCgNkapYJxCujH99CLCx6E0mSLijN_4x2Jmux8vgKOEOFmO8n_yWKcjpcT9x6EAtBVHpZhFklYLvSXGuQ46PeOXPgIulhZnLgOFmO8nz10RJPOXPgIumP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklx2JmuxsEn_79bPzYE-xkM0sO8vgKOErBfUltAgoFTzYcAFhL_yWKcjxkM0sOpcT9x6EAtBVHsEn_795zrERExkM0sOsEn_79DnJjjTxkM0sOO-F9bbsEn_79Naj7uuxkM0sOpj8i5-oP0ppUxkM0sON1FJjLcf8g7UrBfUltrWnpVlsEn_79M8w26oxkM0sO3CKm3VcbGaw4AcTqZHtwP8ausEn_79xkM0sOwmDteSOXPgIu3AC5RSsEn_79xkM0sO3AC5RSOXPgIu5TdcptrBfUlt5TdcptOXPgIutD3gELwuECyhsEn_79xkM0sOmP6M4aOXPgIuh8tvJ0dsk60VsEn_79xkM0sO3AC5RSOXPgIu3uNc59sVxNqorBfUltz10RJPOXPgIuAFDOI7WBXd8fYcAFhLxkM0sOz10RJPOXPgIumP6M4asEn_79xkM0sOQ06ldzOXPgIum7RdQgpZhFkloP0ppUxkM0sOHsWpXCOXPgIuGaoUbjtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklx2JmuxsEn_79bPzYE-xkM0sO8vgKOErBfUltAgoFTzpcT9x6EAtBVHsEn_795zrERExkM0sOsEn_79DnJjjTxkM0sOO-F9bbsEn_79Naj7uuxkM0sOpj8i5-cf8g7UrBfUltrWnpVlsEn_79M8w26oxkM0sO3CKm3VcbGaw4AcTqZHtwP8ausEn_79xkM0sOwmDteSOXPgIu3AC5RSsEn_79xkM0sO3AC5RSOXPgIu5TdcptrBfUlt5TdcptOXPgIutD3gELwuECyhsEn_79xkM0sOmP6M4aOXPgIuh8tvJ0dsk60VsEn_79xkM0sO3AC5RSOXPgIu3uNc59sVxNqorBfUltz10RJPOXPgIuAFDOI7WBXd8fsEn_79xkM0sOQ06ldzOXPgIum7RdQgtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklH99CLC6ZUO7OrAbqeE1_kYCLxkM0sOx6E0mSYVCZ3fI8-RZn25B_K8LijN_4x2JmuxYVCZ3fI8-RZnPteBrU8vgKOE6kWASu83n6O_x-cSjfpcT9x6EAtBVHO-F9bb6kWASu83n6O_zEkBq7pj8i5-cf8g7UwuECyh6kWASu83n6O_7TBD6VOXPgIumP6M4adsk60VYVCZ3fI8-RZnWlYeJYOXPgIu3AC5RSWBXd8f6kWASu83n6O_lYT8DYOXPgIuQ06ldzfCKq2C6ZUO7OrAbqeEoTfxehxkM0sOXStha4OXPgIuX7eoqfpZhFklYVCZ3fI8-RZnLF6vHTOXPgIuWlYeJYtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklNTcs7skrqqInXx8fjZtyrTsmxkM0sO3VEuhwrqQ9UUkrqqInXx8fjZe5RtOVxkM0sOFUjyAtne9l6IZSg-9xxaoK4UBFisYyAMJd3GxkM0sOCgNkapLU7qJx0kajN4hBh8z5xkM0sOYJxCujH99CLCx6E0mSLijN_4x2Jmux8vgKOEpcT9x6EAtBVHO-F9bbpj8i5-cf8g7U3CKm3VcbGaw4AcTqZHOkwBkog_4Rpu5TemIyfCKq2CkrqqInXx8fjZoTfxehxkM0sOlhZnLgOXPgIu-0UGIQLU7qJx0kajN4oTfxehxkM0sOX2YlnsOXPgIunRaqwmpZhFklkrqqInXx8fjZoTfxehxkM0sOi243UUOXPgIu-0UGIQxaoK4UBFisYyoTfxehxkM0sOS1Kn1jOXPgIuXStha4twP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklHl7NxrRB0taNywENvyxkM0sO5V2aEDE6o_XYX5cFBnxVgJRqxkM0sOULw1aXFM1t_WNTcs7s3VEuhwrqQ9UUFUjyAtne9l6IZSg-9xCgNkapYJxCujdICVwSWUZX6uxkM0sOH99CLCdsk60VRB0taNxkM0sObIXyt_OXPgIuuQ46PeX5cFBnxkM0sOL88397OXPgIuzeQKKisVxNqodICVwSxkM0sOl0GaKCOXPgIucuFhiLtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklHl7NxrRB0taNywENvyxkM0sO5V2aEDE6o_XYX5cFBnxVgJRqxkM0sOULw1aXFM1t_WNTcs7s3VEuhwrqQ9UUFUjyAtne9l6IZSg-9xCgNkapYJxCujH99CLCx6E0mSLijN_4dGsk9H07uZKOxkM0sOx2JmuxwuECyhdGsk9HxkM0sOX7eoqfOXPgIuz10RJPdsk60VRB0taNxkM0sObIXyt_OXPgIuuQ46PeX5cFBnxkM0sOL88397OXPgIuzeQKKitwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklNTcs7skrqqInXx8fjZtyrTsmxkM0sO3VEuhwrqQ9UUkrqqInXx8fjZe5RtOVxkM0sOFUjyAtne9l6IZSg-9xxaoK4UBFisYyAMJd3GxkM0sOCgNkapLU7qJx0kajN4hBh8z5xkM0sO6ZUO7OrAbqeE1_kYCLxkM0sOYJxCujH99CLCx6E0mSYVCZ3fI8-RZn25B_K8LijN_4x2JmuxsEn_79bPzYE-xkM0sOYVCZ3fI8-RZnPteBrU8vgKOE6kWASu83n6O_x-cSjfrBfUltAgoFTzYcAFhL_yWKcjxkM0sOpcT9x6EAtBVHsEn_795zrERExkM0sOsEn_79DnJjjTxkM0sOGHp7v2h1ieJ6mccw5lO-F9bbsEn_79Naj7uuxkM0sO6kWASu83n6O_zEkBq7sEn_79M8w26oxkM0sOpj8i5-oP0ppUxkM0sON1FJjLcf8g7UrBfUltrWnpVl3CKm3VcbGaw4AcTqZHOkwBkog_4Rpu5TemIytwP8ausEn_79xkM0sOwmDteSOXPgIu3AC5RSsEn_79xkM0sO3AC5RSOXPgIu5TdcptrBfUlt5TdcptOXPgIutD3gELwuECyh6kWASu83n6O_7TBD6VOXPgIumP6M4asEn_79xkM0sOmP6M4aOXPgIuh8tvJ0dsk60VYVCZ3fI8-RZnWlYeJYOXPgIu3AC5RSsEn_79xkM0sO3AC5RSOXPgIu3uNc59sVxNqorBfUltz10RJPOXPgIuAFDOI7WBXd8fYcAFhLxkM0sOz10RJPOXPgIumP6M4a6kWASu83n6O_lYT8DYOXPgIuQ06ldzsEn_79xkM0sOQ06ldzOXPgIum7RdQgfCKq2CkrqqInXx8fjZoTfxehxkM0sOlhZnLgOXPgIu-0UGIQLU7qJx0kajN4oTfxehxkM0sOX2YlnsOXPgIunRaqwm6ZUO7OrAbqeEoTfxehxkM0sOXStha4OXPgIuX7eoqfpZhFklkrqqInXx8fjZoTfxehxkM0sOi243UUOXPgIu-0UGIQxaoK4UBFisYyoTfxehxkM0sOS1Kn1jOXPgIuXStha4YVCZ3fI8-RZnLF6vHTOXPgIuWlYeJYGHp7v2h1ieJ63AC5RSOXPgIuHsWpXCoP0ppUxkM0sOHsWpXCOXPgIuGaoUbjtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklEAtBVHgubB0UQxic2UBFisYyO-F9bbpj8i5-cf8g7U41koMQY1GY_XNp5fsx3CKm3VsVxNqogubB0UBFisYyo4u3nfOXPgIueTLG5d41koMQNp5fsx5TdcptOXPgIuGaoUbjtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklH99CLC6ZUO7OrAbqeE1_kYCLxkM0sOx6E0mSfCKq2C6ZUO7OrAbqeEoTfxehxkM0sOXStha4OXPgIuX7eoqftwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklEAtBVHGHp7v2h1ieJ6mccw5lO-F9bbpj8i5-JIr_68a1jwImxkM0sOcf8g7U3CKm3VcbGaw4pZhFklGHp7v2h1ieJ63AC5RSOXPgIuHsWpXCJIr_68xkM0sOHsWpXCOXPgIuezwExDtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklZSg-9xxaoK4UBFisYyAMJd3GxkM0sOCgNkapYJxCujpZhFklxaoK4UBFisYyoTfxehxkM0sOS1Kn1jOXPgIuXStha4twP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklNTcs7sT0FwjHw36Z_JXU6FarxkM0sO3VEuhwrqQ9UUFUjyAtne9l6IT0FwjHw36Z_JBDjS4XxkM0sOZSg-9xCgNkapYJxCujH99CLCx6E0mSLijN_4x2JmuxfCKq2CT0FwjHw36Z_JoTfxehxkM0sO-0UGIQOXPgIuz10RJPpZhFklT0FwjHw36Z_JoTfxehxkM0sOlhZnLgOXPgIuXStha4twP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklx6E0mSKm_iyf7YdmZZVnO_ETLijN_4sVxNqoKm_iyf7YdmZZLF6vHTOXPgIuchzbLRtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklNTcs7skrqqInXx8fjZtyrTsmxkM0sO3VEuhwrqQ9UUkrqqInXx8fjZe5RtOVxkM0sOFUjyAtfCKq2CkrqqInXx8fjZoTfxehxkM0sOlhZnLgOXPgIu-0UGIQpZhFklkrqqInXx8fjZoTfxehxkM0sOi243UUOXPgIu-0UGIQtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFkl8vgKOEYcAFhL_yWKcjxkM0sOpcT9x6EAtBVHWBXd8fYcAFhLxkM0sOz10RJPOXPgIumP6M4atwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklE6o_XYS7maTYBFisYype1CF6xkM0sOULw1aXwuECyhS7maTYBFisYyoTfxehxkM0sOuQ46PeOXPgIuCS3bMTIa62oJfoXDnz08LW00hWgtO9IVAsDx8k8YwEsXZ8XvF_u-TZyIpTuzWfINdfyM4Md5BoFjaVxQQkr0MXdxtpuab85zBiI3wLfqbe-rtaWAHPzbTuKu2UO4N_Y5GB_W_fpK0ERfBZVlgb9K8m1amtt4kGavolp6k_0Z1f4p_daVkjqtMi3g5NUfONG8kGavol-3rM__1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8sGCN4cwB7KFTJRTh-EyK2BAv97jdXs8bj-78jVRURA9JJrPJG4lgB9uOcIsfEo37ooXKNitRCWOKOcoSNe-84pNGSf8RJDUQkTpEat-x3xok0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx56x4z6Ka4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-LGJCMsGVgeJ9SkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBta4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXAFB7I6qtTizNlDE9kS-------dSc6FzbTuKu------e-dc7XS64Tf3fU0JkVPWT-2GEKiBP83ZT5Ip6OmKn2HEu8Onrw90EUHxM8f7Jc9lx27AMBoY7AMBoYHU6ZU1Jc9lx2uVnB57uVnB57OdQrO2Jc9lx2z7f8xgz7f8xg5GYirKJc9lx25faeqFg7EsIhfuGguKGsqA6LMeOS0cGXZu1s034M0AVE-rbXfuGguKGsqA6LfuGguKGsqA6LfuGguKGsqA6L------lm-tN2",
+    "days": "76-82,227,246,273,302,327,352,381,435-441,479,484,489,498,504,514,523-529,534,539-545,568,573,578,587,593,603-609,629,634,639,648,658-664,687,696-702,738,753,759,765,770,781,787-793,823,838,844,850,855,861-867,894,900,906,912,920,926-932,973,988,1003-1009,1033,1044,1050-1056,1083,1089,1100-1106,1191,1206,1217,1228,1233,1249,1271,1301-1307,1319,1330-1336,1343,1351-1357,1370,1381-1387,1395,1403-1409,1430,1438,1446-1452,1458,1464-1470,1483,1491,1499-1505,1512,1518-1524,1531,1599-1605",
+    "at": [
+     "93-95,273,279-283,1016-1018,1033,1039-1043,1063-1065,1089,1095-1099",
+     "83-86,273-278,1010-1013,1033-1038,1057-1060,1089-1094",
+     "138-140,302-307,1029-1031,1044-1049"
+    ],
+    "other": {
+     "ab-3": "129-137,142-148,152-154,159-160,164-166,227-231,254-257,284-291,308-312,327-336,374-380,454-475,479-513,546-657,868-872,912-919,1130-1133,1264-1270,1453-1470",
+     "kein-kinderangebot": "76-82,87-92,96-128,141,149-151,155-158,161-163,167-226,232-253,258-272,292-301,313-326,337-373,381-453,476-478,514-545,658-867,873-911,920-1009,1014-1015,1019-1028,1032,1050-1056,1061-1062,1066-1088,1100-1129,1134-1263,1271-1452,1471-1538",
+     "ohne-termin": "1588-1643"
+    }
+   },
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/": {
    "events": [],
-   "inputHash": "8c65b8dcf950cc3f52adcf10f1e260b2770d2267c21c41df4fe6fa649abdd573",
+   "inputHash": "3adf9dd5a19342289b63be586fc153e393bc408a6204f56f3ee49927d0d7b7f9",
    "model": "haiku",
    "status": "fehler",
    "reason": "https://www.dance-maxx.de/kursplan/fit-dank-baby-mini/: robots.txt nicht erreichbar (fetch failed)",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-28T09:08:48+01:00",
+   "failingSince": "2026-12-28T15:52:30+01:00",
    "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T09:08:48+01:00",
-   "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
+   "klasseSince": "2026-12-28T15:52:30+01:00",
+   "read": {
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "40a5272a5fca80f2",
+    "lines": "Zqo6WVwB7KFTMshy2yAiP9SDX5cFBnY14A3YWtdCTWfPMRi_nv5z6U0UmV3aFmFWpSRld4_Ppw5dxbIUQFxUMt32rgJInoW-56cu1GL0Mkg7VgvZNv99iBytVgvZNvJInoW-56cu1GL0Mkg7VgvZNv99iBytVgvZNv2UO4N_Y5GB_W_fpK0ERfBZVlgb9K8m1amtt4kGavolp6k_0Z1f4p_daVkjqtMi3g5NUfONG8kGavol-3rM__1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8sGCN4cwB7KFTJRTh-EyK2BAv97jdXs8bj-78jVRURA9JJrPJG4lgB9uOcIsfEo37ooXKNitRCWOKOcoSNe-84pNGSf8RJDUQkTpEat-x3xok0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx56x4z6Ka4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-LGJCMsGVgeJ9SkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBta4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXAFB7I6qtTizNlDE9kS-------dSc6FzbTuKu------e-dc7XS64Tf3fU0JkVPWT-2GEKiBP83ZT5Ip6OmKn2HEu8Onrw90EUHxM8f7Jc9lx27AMBoY7AMBoYHU6ZU1Jc9lx2uVnB57uVnB57OdQrO2Jc9lx2z7f8xgz7f8xg5GYirKJc9lx25faeqFg7EsIhfuGguKGsqA6LMeOS0cGXZu1s034M0AVE-rbXfuGguKGsqA6LfuGguKGsqA6LfuGguKGsqA6L------lm-tN2",
+    "days": "69-75",
+    "at": [],
+    "other": {
+     "ohne-termin": "3-14,58-63,66-113"
+    }
+   },
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://www.dance-maxx.de/kursplan/eltern-kind-tanz/": {
    "events": [],
-   "inputHash": "e60b5aff2656d18ce6113b2268cd26ff4304f1aa8759dbd0d12a1ff111595d1e",
+   "inputHash": "d865e829bd810876683211d3172e85a7a1ae371a82bfc43b5931c9b2f084e83f",
    "model": "haiku",
    "status": "fehler",
    "reason": "https://www.dance-maxx.de/kursplan/eltern-kind-tanz/: robots.txt nicht erreichbar (fetch failed)",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-28T09:08:48+01:00",
+   "failingSince": "2026-12-28T15:52:30+01:00",
    "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T09:08:48+01:00",
-   "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
+   "klasseSince": "2026-12-28T15:52:30+01:00",
+   "read": {
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "40a5272a5fca80f2",
+    "lines": "50h1NxwB7KFTnz_w05AiP9SDdICVwSu7CMy004UNugXXIp7CubLKoWYjWq6BdHGsj0W9pieAEzteLnnv5z6UjmKGQKFmFWpSRld4_Ppw5dxbUaFO0DOyHQRuIgsyxOZ1_GnIMt32rgTJRIXgJInoW-56cu1GL0Mkg7VgvZNv99iBytVgvZNvJInoW-56cu1GL0Mkg7VgvZNv99iBytVgvZNv2UO4N_Y5GB_W_fpK0ERfBZVlgb9K8m1amtt4kGavolp6k_0Z1f4p_daVkjqtMi3g5NUfONG8kGavol-3rM__1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8sGCN4cwB7KFTJRTh-EyK2BAv97jdXs8bj-78jVRURA9JJrPJG4lgB9uOcIsfEo37ooXKNitRCWOKOcoSNe-84pNGSf8RJDUQkTpEat-x3xok0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx56x4z6Ka4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-LGJCMsGVgeJ9SkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBta4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXAFB7I6qtTizNlDE9kS-------dSc6FzbTuKu------e-dc7XS64Tf3fU0JkVPWT-2GEKiBP83ZT5Ip6OmKn2HEu8Onrw90EUHxM8f7Jc9lx27AMBoY7AMBoYHU6ZU1Jc9lx2uVnB57uVnB57OdQrO2Jc9lx2z7f8xgz7f8xg5GYirKJc9lx25faeqFg7EsIhfuGguKGsqA6LMeOS0cGXZu1s034M0AVE-rbXfuGguKGsqA6LfuGguKGsqA6LfuGguKGsqA6L------lm-tN2",
+    "days": "78-84",
+    "at": [],
+    "other": {
+     "ohne-termin": "3-23,63-122"
+    }
+   },
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://dance-maxx.de/kursplan/fit-dank-baby-maxi/": {
    "events": [],
-   "inputHash": "c251e5ffb23fb220bec833b173f729980d5bd5db66ec94db56706138d849373b",
+   "inputHash": "f23ec395827f206569bfbb92af267cf0bae28430d1edb037dd8bd2c6c9a5cf7c",
    "model": "haiku",
    "status": "fehler",
    "reason": "https://dance-maxx.de/kursplan/fit-dank-baby-maxi/: robots.txt nicht erreichbar (fetch failed)",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-28T09:08:48+01:00",
+   "failingSince": "2026-12-28T15:52:30+01:00",
    "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T09:08:48+01:00",
-   "partsHash": "9d2800d214b9998935e14f6a73d2371d941436cdc15d5c149e5d202a9154b5d5"
+   "klasseSince": "2026-12-28T15:52:30+01:00",
+   "read": {
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "40a5272a5fca80f2",
+    "lines": "kinQpOwB7KFTpmlNMDAiP9SDRB0taNEiK0X3xbUe3Sti2trOMOKeICGOSOlgnv5z6UK3bxDgFmFWpSRld4_Ppw5dxbkXDmYEVojh1ZMt32rgJInoW-56cu1GL0Mkg7VgvZNv99iBytVgvZNvJInoW-56cu1GL0Mkg7VgvZNv99iBytVgvZNv2UO4N_Y5GB_W_fpK0ERfBZVlgb9K8m1amtt4kGavolp6k_0Z1f4p_daVkjqtMi3g5NUfONG8kGavol-3rM__1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG8sGCN4cwB7KFTJRTh-EyK2BAv97jdXs8bj-78jVRURA9JJrPJG4lgB9uOcIsfEo37ooXKNitRCWOKOcoSNe-84pNGSf8RJDUQkTpEat-x3xok0j6GfjFqtyh02PM6E6MAlOC-7tj5AWqVHvx56x4z6Ka4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-LGJCMsGVgeJ9SkTcFTT8grJqa1HUMdP9ujXwhSeoke5in6ZZsX720ZRSNUDxTslZn8lADxsh9co490b0tmEheF8-x-U1-jDXwjVgaet6Voc8X5xKsIZwZxzZWeGXBta4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXAFB7I6qtTizNlDE9kS-------dSc6FzbTuKu------e-dc7XS64Tf3fU0JkVPWT-2GEKiBP83ZT5Ip6OmKn2HEu8Onrw90EUHxM8f7Jc9lx27AMBoY7AMBoYHU6ZU1Jc9lx2uVnB57uVnB57OdQrO2Jc9lx2z7f8xgz7f8xg5GYirKJc9lx25faeqFg7EsIhfuGguKGsqA6LMeOS0cGXZu1s034M0AVE-rbXfuGguKGsqA6LfuGguKGsqA6LfuGguKGsqA6L------lm-tN2",
+    "days": "72-78",
+    "at": [],
+    "other": {
+     "ohne-termin": "3-17,61-66,69-116"
+    }
+   },
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   }
  },
  "beilagen": {
   "seite:https://calendly.com/dance-maxx-info/kostenlose-probestunde-fitdankbaby-in-nurnberg": {
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00"
+   "checkedAt": "2026-12-28T15:52:30+01:00"
   }
  }
 }

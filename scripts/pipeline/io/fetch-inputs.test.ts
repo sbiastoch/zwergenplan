@@ -425,3 +425,58 @@ describe("fetchOutcome: Crawl-delay (Plan 0063, E3, Test 20)", () => {
     });
   });
 });
+
+describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
+  const html = (body: string) => new Response(`<html><body><main>${body}</main></body></html>`);
+  const kurs = (name: string) => `<p>${name}, 14.01.2027, 10:00 Uhr</p>`;
+  const pager = (n: number) => `<ul class="pagination"><li><a href="?page=${n}">${n}</a></li></ul>`;
+  const list: Anbieter = { ...owner, programme: owner.programme.filter((g) => g.url !== PLAETZE) };
+  const plan = () => planFetch([list], { today: "2027-01-04" });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setAbruf("alt");
+  });
+  /** Antworten je Adresse; nennt die Adressen in der Reihenfolge der Abrufe */
+  const run = async (pages: Record<string, () => Response>, opts: Parameters<typeof fetchInputs>[3] = {}) => {
+    const m = manualClock();
+    setAbruf("alt", m.clock);
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", async (url: unknown) => {
+      asked.push(String(url));
+      return pages[String(url)]?.() ?? new Response("", { status: 503 });
+    });
+    const r = await drive(m, fetchInputs(plan(), [list], "2027-01-04", opts));
+    return { r, asked, unit: r.inputs[list.id]?.units[0] };
+  };
+  const pages = {
+    [A]: () => html(PROSE + kurs("Turnen") + pager(2)),
+    [`${A}?page=2`]: () => html(PROSE + kurs("Singen") + pager(3)),
+    [`${A}?page=3`]: () => html(PROSE + kurs("Malen")),
+    [B]: () => html(PROSE + kurs("Kochen")),
+  };
+
+  it("eine Einheit mit allen Seiten, hashes.json behält eine Seite je Eintrag, das Archiv bekommt jede Antwort", async () => {
+    const kept: string[] = [];
+    const { r, asked, unit } = await run(pages, { keep: (p) => kept.push(p.url) });
+    expect(unit?.ended).toEqual({ pages: 3, end: "ende" });
+    expect(unit?.text).toMatch(/Turnen.*## Seite 2 der Liste.*Singen.*## Seite 3 der Liste.*Malen/s);
+    expect(r.providers[list.id]?.pages.map((p) => [p.url, p.more?.length])).toEqual([
+      [A, 2],
+      [B, undefined],
+    ]);
+    // erst die Seiten des Katalogs, dann die Folgeseiten der Reihe nach
+    expect(asked.filter((u) => u.startsWith(A) || u === B)).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
+    expect(kept).toEqual([A, B, `${A}?page=2`, `${A}?page=3`]);
+  });
+
+  it("das Entdecken liest höchstens drei Seiten, die Grenze ist gewollt", async () => {
+    const { unit, asked } = await run(pages, { pagesPerList: 2 });
+    expect([unit?.ended, asked.includes(`${A}?page=3`)]).toEqual([{ pages: 2, end: "ende" }, false]);
+  });
+
+  it("eine Folgeseite ohne Text ist gestört, die Einheit nicht", async () => {
+    const { unit } = await run({ ...pages, [`${A}?page=2`]: () => html("<p>Lädt</p>") });
+    expect([unit?.status, unit?.ended?.pages, unit?.ended?.end]).toEqual(["ok", 1, "gestoert"]);
+    expect(unit?.ended?.reason).toContain("Seite 2 der Liste: Seite ohne Text");
+  });
+});

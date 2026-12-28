@@ -1,0 +1,25 @@
+art: angebot
+anlass: Eine Probestunde geht ohne Anmeldung (yf4n71sk)
+heute: 2026-12-28
+anbieter: Sportclub Wiesengrund
+orte:
+  halle: Turnhalle Wiesengrund | Wiesenstraße 5, 90765 Fürth
+fehler: anmeldung
+angebot:
+  titel: Eltern-Kind-Turnen
+  beschreibung: Bewegungslandschaften für Kinder ab dem Laufalter bis 3 Jahre mit Eltern.
+  art: regelmaessig
+  tage: [2027-01-11, 2027-01-18, 2027-01-25, 2027-02-01, 2027-02-15]
+  von: "16:00"
+  bis: "17:00"
+  alter: [12, 36]
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: halle
+liste: |
+  ## TEXT
+  Turnen
+  Eltern-Kind-Turnen, montags 16–17 Uhr, außer in den Ferien
+  Turnhalle Wiesengrund, Wiesenstraße 5
+  Ab dem Laufalter bis 3 Jahre. Eine Anmeldung braucht ihr nicht, kommt gerne einfach zu einer Probestunde vorbei! Wer bleiben möchte, wird Mitglied (7 € im Monat).
+  Badminton, montags 19–21 Uhr

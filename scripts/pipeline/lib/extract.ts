@@ -3,6 +3,7 @@
  * Aufruf kostet. Der Ablauf steht in `lib/run-reading.ts`, der Modellaufruf in `io/extract.ts`.
  */
 import type { Provider } from "../../../src/domain/schema.ts";
+import type { AbsentDetails } from "./details.ts";
 import type { RawEvent, Read } from "./raw.ts";
 import type { Known } from "./reading.ts";
 
@@ -20,6 +21,8 @@ export interface ExtractInput {
   pageUrls: readonly string[];
   /** Detailseiten zu `text` (`DetailPages`): Sie bringen keine weiteren Angebote, also gehen sie mit jedem Teil mit */
   attached?: string;
+  /** Detailseiten, die in `attached` fehlen */
+  absent?: AbsentDetails;
   /** Zahl der Kandidaten aus Sammelkalendern am Ende des Texts */
   candidates: number;
   /** YYYY-MM-DD in Berlin */
@@ -35,9 +38,10 @@ export interface ExtractInput {
 
 /**
  * Schritte eines Modellaufrufs: `search`/`assess` Websuche und Bewerten des Entdeckens (Plan 0032, E7/E8), `judge`
- * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`).
+ * der Richter des ID-Gates (Plan 0049, Nachtrag 2, B3; eigene Bremse `JUDGE_BRAKES` in `lib/cost.ts`), `quality` der
+ * Prüfer der Güte (Plan 0075, nie im Nachtlauf).
  */
-export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge"] as const;
+export const CALL_STEPS = ["extract", "fallback", "search", "assess", "judge", "quality"] as const;
 
 export interface CallRecord {
   step: (typeof CALL_STEPS)[number];
@@ -66,6 +70,8 @@ export type ExtractOutcome =
       at: Read["at"];
       other?: Read["other"];
       doubts?: number;
+      /** bekannte Angebote (Index in `known.events`), die das Modell wiederfand (Plan 0073, E4) */
+      found?: number[];
       model: string;
       warnings?: string[];
     }

@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import type { DiscoverState } from "./discover-state.ts";
+import { shownEvents } from "./kept.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
 import type { NightlyReport } from "./report.ts";
 import { hostOf, normalizeUrl } from "./url.ts";
@@ -19,6 +20,8 @@ type WatchKind =
   | "einbruch"
   | "ids"
   | "leer"
+  | "liste"
+  | "verlust"
   | "anbieter"
   | "umstellung"
   | "klaerfall"
@@ -80,6 +83,19 @@ function unitFindings(providerId: string, page: string, u: UnitState, today: str
       page,
       reason: `zurückgehalten: ${u.pending.events.length} statt ${u.events.length} Events`,
     });
+  if (u.list?.failing && sinceYesterday(u.list.failing.since, today)) {
+    const n = u.kept?.length ?? 0;
+    const kept = n > 0 ? `, ${n} ${n === 1 ? "Angebot" : "Angebote"} behalten` : "";
+    const { reason, since } = u.list.failing;
+    out.push({ subject: providerId, kind: "liste", page, reason: `${reason}${kept}`, since });
+  }
+  if (u.lost?.day === today)
+    out.push({
+      subject: providerId,
+      kind: "verlust",
+      page,
+      reason: `${u.lost.events.length} nicht mehr behalten (${u.lost.reason}): ${u.lost.events.map((x) => x.title).join(", ")}`,
+    });
   if (u.held) out.push({ subject: providerId, kind: "ids", page, reason: heldReason(u.held), since: u.held.since });
   return out;
 }
@@ -110,7 +126,7 @@ function beilageFindings(providerId: string, raw: ProviderRawV2, today: string):
  * späteste `emptySince` höchstens 14 Tage zurückliegt.
  */
 function emptyFinding(providerId: string, units: readonly UnitState[], today: string): WatchFinding[] {
-  if (!units.every((u) => u.events.length === 0 || u.emptySince !== undefined)) return [];
+  if (!units.every((u) => shownEvents(u).length === 0 || u.emptySince !== undefined)) return [];
   const latest = units
     .flatMap((u) => (u.emptySince ? [u.emptySince] : []))
     .sort((a, b) => Date.parse(b) - Date.parse(a))[0];

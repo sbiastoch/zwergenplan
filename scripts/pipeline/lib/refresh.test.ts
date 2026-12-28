@@ -226,6 +226,8 @@ describe("planRefresh: was das Modell gefragt wird", () => {
       const { known } = planOf(ctx(over));
       expect(known.since).toBeUndefined();
       expect([...known.asked]).toEqual([0, 1, 2, 3]);
+      // nur dann kennen die bekannten Angebote den Hinweis im Katalog noch nicht (Plan 0079, E5)
+      expect(known.isExcerptNew).toBe("excerpt" in over ? true : undefined);
     }
     expect(planOf(ctx({ prev: undefined })).known).toEqual({ events: [], asked: new Set() });
   });
@@ -643,6 +645,7 @@ describe("Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
     pages: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [] : [{ url, text }])),
     missing: Object.keys(texts).filter((url) => texts[url] === undefined),
     skipped: [],
+    gone: [],
     notes: [],
     problems: Object.keys(texts).flatMap((url) =>
       texts[url] === undefined ? [`Detailseite ${url} fehlt (HTTP 503)`] : [],
@@ -692,7 +695,13 @@ describe("Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
     expect(whole(first, { ...ALL, [Y]: "Yoga für Erwachsene\nAb 15.01.2027" })).toBe(true);
     expect(whole(first, added)).toBe(true);
     // steht auf der Liste etwas Neues, gehört die neue Seite dazu
-    expect(whole(first, added, { fetched: page([...names(4), "Babymassage"]) })).toBe(false);
+    const longer = { fetched: page([...names(4), "Babymassage"]) };
+    expect(whole(first, added, longer)).toBe(false);
+    // außer es steht noch ein Kurs ohne eigene Seite da; nach Treff 4 fragt der Lauf ohnehin, er grenzt an die neue Zeile
+    const pageless = (n: number) => linked.map((e, i): RawEvent => (i === n ? { ...e, format: "kurs" } : e));
+    expect(whole({ ...first, events: pageless(0) }, added, longer)).toBe(true);
+    expect(whole({ ...first, events: pageless(1) }, added, longer)).toBe(false);
+    expect(whole({ ...first, events: pageless(3) }, added, longer)).toBe(false);
     // bei einem Kurs, der vorbei ist, steht dort vielleicht der nächste
     const over = linked.map((e, i): RawEvent => {
       const past = { start: "2026-10-07T10:00", end: "2026-10-07T11:00" };
@@ -727,6 +736,20 @@ describe("Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => {
     const beside = nextOf(run(night(first, down, { fetched: other }), ok(other, linked)));
     expect(beside.read?.details).toEqual(first.read?.details);
     expect(run(night(beside, ALL, { fetched: other })).called).toBe(false);
+  });
+
+  it("ein abgelaufener Kurs auf der Liste verdeckt nicht, dass ein neuer ohne seine Seite gelesen wurde", () => {
+    const past = { start: "2026-10-07T10:00", end: "2026-10-07T11:00" };
+    const over: RawEvent = { ...rawEvent("Treff 1"), format: "kurs", schedule: { kind: "dates", dates: [past] } };
+    const stand = night(undefined, ALL, { now: LAST_WEEK, today: "2026-10-05" });
+    const prev = nextOf(run(stand, ok(four, [over, ...linked.slice(1)])));
+    const longer = { fetched: page([...names(4), "Babymassage"]) };
+    const course: RawEvent = { ...rawEvent("Babymassage"), format: "kurs" };
+    const c = night(prev, { ...ALL, [Y]: undefined }, longer);
+    expect(planOf(c).known.since?.comparison.states[0]?.kind).toBe("unveraendert");
+    const without = nextOf(run(c, ok(longer.fetched, [...linked.slice(1), course])));
+    expect(without.read?.details?.[Y]).toBe("fehlt");
+    expect(planOf(night(without, ALL, longer)).known.since).toBeUndefined();
   });
 
   it("entfällt etwas ohne Modell, bleibt der Eintrag einer Seite, die heute fehlt", () => {

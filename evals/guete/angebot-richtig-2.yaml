@@ -1,0 +1,26 @@
+art: angebot
+anlass: Allgemeiner Satz zur Anmeldung für „Kurse“ neben einem offenen Treff (pu5fe8aw, isgw0azt)
+heute: 2026-12-28
+anbieter: Nachbarschaftshaus Mitte
+orte:
+  haus: Nachbarschaftshaus Mitte | Marktgasse 4, 90403 Nürnberg
+angebot:
+  titel: Offene Krabbelgruppe
+  beschreibung: Spielen, Singen und Kontakte knüpfen für Eltern mit Kindern bis 3 Jahre.
+  art: regelmaessig
+  tage: [2027-01-12, 2027-01-19, 2027-01-26, 2027-02-02]
+  von: "15:00"
+  bis: "17:00"
+  alter: [0, 36]
+  kosten: kostenlos
+  anmeldung: ohne-anmeldung
+  ort: haus
+liste: |
+  ## TEXT
+  Nachbarschaftshaus Mitte, Marktgasse 4, 90403 Nürnberg
+  Offene Krabbelgruppe
+  dienstags 15–17 Uhr, vom 12. Januar bis 2. Februar, Kinder bis 3 Jahre mit Eltern, kostenlos
+  Kommt einfach dazu!
+  Deutschkurs A1
+  montags und mittwochs 9–12 Uhr, 60 €
+  Für alle Kurse ist eine Anmeldung im Büro erforderlich.

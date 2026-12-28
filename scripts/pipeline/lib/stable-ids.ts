@@ -205,14 +205,22 @@ export function unionSessions(...lists: ReadonlyArray<readonly Session[]>): Sess
  * Kursfortschreibung: nur wirklich vergangene Termine (vor `from`), nie abgesagte künftige (ADR 0022, Review m2). Kannte
  * der Vorstand kein Ende, waren seine Termine nur gerechnet. Sie fallen weg, sobald die Quelle alle nennt oder den Beginn
  * (Plan 0070, E3). Bis dahin sagen sie noch, dass der Kurs schon läuft. Ebenso ein Termin mit Vorbehalt: Reicht die neue
- * Lesung so weit zurück, entscheidet sie, ob es ihn gab (Plan 0072, E3).
+ * Lesung so weit zurück, entscheidet sie, ob es ihn gab (Plan 0072, E3). Und nimmt sie einen Tag ausdrücklich aus
+ * (`except`), hat er nicht stattgefunden (Plan 0079, E3).
  */
-export function withPastSessions(old: Comparable, next: Draft, from: string): Session[] {
+export function withPastSessions(
+  old: Comparable,
+  next: Draft,
+  from: string,
+  except: readonly string[] = [],
+): Session[] {
   if (old.format !== "kurs" || next.format !== "kurs") return next.sessions;
   if (old.endKnown === false && (next.endKnown || onlyBegin(next))) return next.sessions;
   const begins = Date.parse(next.sessions[0]?.start ?? "");
   const isOpen = (s: Session) => s.maybeOff !== undefined && begins < Date.parse(s.start);
-  const past = old.sessions.filter((s) => berlinDay(s.start) < from && !isOpen(s));
+  const past = old.sessions.filter(
+    (s) => berlinDay(s.start) < from && !isOpen(s) && !except.includes(berlinDay(s.start)),
+  );
   const merged = unionSessions(past, next.sessions);
   return merged.length > next.sessions.length ? merged : next.sessions;
 }
@@ -312,6 +320,8 @@ export function assignIds(input: {
   keepIds?: ReadonlyArray<string | undefined>;
   /** Herkunft des Erbes je Entwurf (Plan 0061, E1.3): `dublette` aus der Dublettenregel, sonst der Richter */
   keepVia?: ReadonlyArray<"dublette" | undefined>;
+  /** Tage, die die Regel je Entwurf ausnimmt (`withPastSessions`) */
+  excepts?: ReadonlyArray<readonly string[] | undefined>;
   /** data/offers.json vor dem Lauf (fehlt beim ersten Lauf), mit gelesenen Titeln (Plan 0068, E1) */
   previous: (Pick<OffersFile, "horizon"> & { offers: readonly ReadOffer[] }) | undefined;
   /** Katalog, für vorhandene Orte */
@@ -330,7 +340,14 @@ export function assignIds(input: {
   // Feste Reihenfolge: Ergebnis unabhängig von der Eingabereihenfolge
   const olds = [...(input.previous?.offers ?? [])].sort((a, b) => a.id.localeCompare(b.id));
   const drafts = input.drafts
-    .map((d, i) => ({ d, key: keyOf(d), keep: input.keepIds?.[i], via: input.keepVia?.[i], index: i }))
+    .map((d, i) => ({
+      d,
+      key: keyOf(d),
+      keep: input.keepIds?.[i],
+      via: input.keepVia?.[i],
+      except: input.excepts?.[i],
+      index: i,
+    }))
     .sort((a, b) => a.key.localeCompare(b.key) || JSON.stringify(a.d).localeCompare(JSON.stringify(b.d)));
   const P = olds.map((p) => ({ ...side(p, from, to), id: p.id, window: windowKey(p, from) }));
   const D = drafts.map(({ d, key, keep, via, index }) => ({
@@ -732,7 +749,7 @@ export function assignIds(input: {
     const p = at(P, pi);
     const stage = stageOf.get(di) ?? 0;
     counts[stage] = (counts[stage] ?? 0) + 1;
-    const sessions = withPastSessions(p.offer, d, from);
+    const sessions = withPastSessions(p.offer, d, from, drafts[di]?.except);
     if (sessions.length > d.sessions.length)
       notes.push(`${p.id}: Kurs fortgeschrieben (${sessions.length - d.sessions.length} vergangene Termine)`);
     if (stage === 3)

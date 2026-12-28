@@ -1,0 +1,29 @@
+art: angebot
+anlass: Der Kurs findet im Wald statt, das steht nur in der Beschreibung (jlobqm8p)
+heute: 2026-12-28
+anbieter: Waldfüchse Umweltbildung
+orte:
+  buero: Büro der Waldfüchse | Kirchplatz 9, 90491 Nürnberg
+fehler: ort
+angebot:
+  titel: Waldspielgruppe „Eichhörnchen“
+  beschreibung: Spielgruppe unter freiem Himmel für Kinder von 18 Monaten bis 3 Jahren mit einem Elternteil.
+  art: kurs
+  tage: [2027-01-12, 2027-01-19, 2027-01-26, 2027-02-02, 2027-02-16, 2027-02-23]
+  von: "09:30"
+  bis: "11:30"
+  alter: [18, 36]
+  preis: 95 €
+  kosten: kostenpflichtig
+  anmeldung: mit-anmeldung
+  ort: buero
+liste: |
+  ## TEXT
+  Waldspielgruppe „Eichhörnchen“
+  dienstags 9:30–11:30 Uhr, 12.01.–23.02.2027, nicht in den Faschingsferien, 95 €
+  Für Kinder von 18 Monaten bis 3 Jahren in Begleitung
+  Bei jedem Wetter sind wir draußen. Los geht es am Wanderparkplatz Tiefer Graben, bitte wetterfest anziehen und eine kleine Brotzeit mitbringen.
+  Anmeldung im Büro
+  Kontakt
+  Waldfüchse Umweltbildung, Kirchplatz 9, 90491 Nürnberg
+  Bürozeiten: Mo und Do 9–12 Uhr

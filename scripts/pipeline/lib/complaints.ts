@@ -6,12 +6,13 @@ import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
 import { detailOf } from "./details.ts";
-import { slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
+import { otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
 import { formatRanges, toRanges } from "./lines.ts";
 import { isSection } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
 import { isRelevant, mentionsChild } from "./relevance.ts";
+import type { ExpandWindow } from "./schedule.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
 import { coreWords, kindWords } from "./similar.ts";
 import { clausesOff, namesBreak, namesHolidays, namesPause } from "./text-breaks.ts";
@@ -42,7 +43,11 @@ const daysOf = ({ start, end = start }: { start: string; end?: string | undefine
 ];
 
 /** Zeilen mit Tag, Uhrzeit oder Ferien, zu denen die Antwort nichts sagt, benachbarte beisammen */
-function unexplained(rows: readonly Row[], explained: (n: number) => boolean, reasons: ReadonlyMap<number, unknown>) {
+export function unexplained(
+  rows: readonly Row[],
+  explained: (n: number) => boolean,
+  reasons: ReadonlyMap<number, unknown>,
+) {
   const out: Row[][] = [];
   let open: Row[] = [];
   let seriesHasReason = false;
@@ -119,7 +124,10 @@ export interface Answered {
   venues: readonly Venue[];
   /** YYYY-MM-DD in Berlin */
   today: string;
+  freeDays: ExpandWindow["freeDays"];
   before?: PlacesBefore;
+  /** Kennen die bekannten Angebote den Katalogauszug noch nicht (`Known.isExcerptNew`)? */
+  isExcerptNew?: true | undefined;
 }
 /** Woran sich zeigt, wo ein Angebot stattfindet */
 type PlaceSource = Pick<Answered, "page" | "details" | "provider" | "venues" | "before">;
@@ -161,8 +169,14 @@ export function placeFinding(offer: Placed, source: PlaceSource): PlaceFinding |
   return { label, title, kind, text: `${label}: seine Zeilen nennen ${named}${wanted}`, lines };
 }
 
+function withoutUntil(s: RawEvent["schedule"]): RawEvent["schedule"] {
+  if (s.kind === "dates") return s;
+  const { until: _, ...open } = s;
+  return open;
+}
+
 export function complaintsOf(answered: Answered): string[] {
-  const { offers, gone, reasons, rows, page, details, today } = answered;
+  const { offers, gone, reasons, rows, page, details, today, freeDays } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
   const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
@@ -174,7 +188,8 @@ export function complaintsOf(answered: Answered): string[] {
     if (place?.kind === "einwand") out.push(place.text);
     if (!answer) continue;
     const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? details}`;
-    const missing = unstated(event, text, today);
+    const read = offer.isEndDerived ? { ...event, schedule: withoutUntil(event.schedule) } : event;
+    const missing = unstated(read, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
     const outdated = unstatedInTitle(event.title, text, today);
     if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);
@@ -189,6 +204,11 @@ export function complaintsOf(answered: Answered): string[] {
       );
     const { schedule: s } = event;
     const own = ownText(offer, answered);
+    const other = otherEnd(read, { page: detailOf(details, event.url) ?? "", lines: passageOf(lines, page) }, freeDays);
+    if (other)
+      out.push(
+        `${label}: nach dieser Antwort endet es am ${other.last}, seine Zeilen nennen aber den ${other.end}; geht es bis dahin, gehört dieser Tag in until`,
+      );
     if (pause === "unbelegt" && (namesPause(own) || clausesOff(own).length > 0))
       out.push(
         `${label}: seine Zeilen nennen eine Pause, aber nicht alle Ferien; dann bleibt skipHolidays weg, und in except stehen die Termine, die in die Pause fallen`,
@@ -208,9 +228,10 @@ export function complaintsOf(answered: Answered): string[] {
       );
   }
 
-  // Ob ein bekanntes Angebot dazugehört, ist schon entschieden; das Modell ordnet es sonst von Lesung zu Lesung anders ein
+  // Ob ein bekanntes Angebot dazugehört, ist schon entschieden; das Modell ordnet es sonst von Lesung zu Lesung anders
+  // ein. Mit einem neuen Hinweis im Katalog nicht: Vielleicht schließt er es gerade aus, und über die ID urteilt das Gate
   const sorted = rows.filter((r) => r.hot && SORTING.has(reasons.get(r.n)));
-  for (const { label, event } of gone) {
+  for (const { label, event } of answered.isExcerptNew ? [] : gone) {
     const at = stillAt(event, sorted, today);
     if (at && !unscheduledAt([at.n], page))
       out.push(`${label}: steht noch in ${whereOf([at])} und ist nicht weg; dass es dazugehört, ist schon entschieden`);

@@ -16,14 +16,25 @@ import {
   type JoinedEvent,
   type ProviderCheck,
   type ProviderRaw,
+  type ProviderRawV2,
   providerStatus,
   type RawBatch,
   type RawEvent,
   rawExtracted,
+  type Version,
+  versionOf,
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
 import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
-import { confirmed, type ExpandWindow, expandSchedule, namesEnd, type ScheduledDate } from "./schedule.ts";
+import {
+  confirmed,
+  type ExpandWindow,
+  expandSchedule,
+  lasting,
+  minutesOf,
+  namesEnd,
+  type ScheduledDate,
+} from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
 import { mergeParts } from "./split.ts";
 import {
@@ -47,6 +58,8 @@ export interface BuildInput {
     name: string;
     batch: Pick<RawBatch, "providers"> & { events: readonly JoinedEvent[] };
     checkedAt: string;
+    /** vermisste Angebote (Plan 0073, E4): gewinnen gegen nichts, was heute gelesen ist */
+    isKept?: true;
   }>;
   providers: readonly Provider[];
   /** bisheriger Stand (fehlt beim ersten Lauf) */
@@ -152,13 +165,14 @@ export function batchesFromRaw(
       unit === KANDIDATEN
         ? p.programme.length + orphans.length
         : (order.get(unit) ?? p.programme.length + orphans.indexOf(unit));
-    const units = Object.entries(raw.units)
-      .filter(([unit]) => !refused.has(unit))
+    const read = Object.fromEntries(Object.entries(raw.units).filter(([unit]) => !refused.has(unit)));
+    const units = Object.entries(withSharedMinutes(read))
       .sort(([a], [b]) => indexOf(a) - indexOf(b) || a.localeCompare(b))
       .map(([unit, u]) => ({
         id: unit,
         failed: u.status === "fehler",
-        events: u.events.filter(own),
+        // Vermisstes (Plan 0073, E4) geht durch denselben Abgleich wie Gelesenes, sonst stünde es neben seinem Zwilling
+        events: [...u.events, ...(u.kept ?? []).map((k): JoinedEvent => ({ ...k.event, isKept: true }))].filter(own),
         passages: passagesOf(u),
       }));
     const matched = matchUnits(units, window);
@@ -171,7 +185,8 @@ export function batchesFromRaw(
     matched.units.forEach((u, k) => {
       const state = raw.units[u.id];
       if (!state) return;
-      const events = merged.events.filter((_, i) => merged.from[i] === k);
+      const all = merged.events.filter((_, i) => merged.from[i] === k);
+      const events = all.filter((e) => !e.isKept);
       const name = `${id}#${String(indexOf(u.id)).padStart(2, "0")}`;
       unitOf[name] = u.id;
       batches.push({
@@ -179,9 +194,46 @@ export function batchesFromRaw(
         checkedAt: state.checkedAt,
         batch: { providers: { [id]: check }, events },
       });
+      const { kept } = state;
+      const missed = all.filter((e) => e.isKept);
+      if (!kept || missed.length === 0) return;
+      unitOf[`${name}k`] = u.id;
+      batches.push({
+        name: `${name}k`,
+        // Freie Plätze bestätigt hat zuletzt die Nacht, bevor das erste fehlte
+        checkedAt: kept.map((k) => k.since).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? state.checkedAt,
+        batch: { providers: { [id]: check }, events: missed },
+        isKept: true,
+      });
     });
   }
   return { batches, extracted, notes, unitOf };
+}
+
+/**
+ * Nennt nur eine Fassung eines Angebots, wie lange es dauert, gilt das auch für die andere (Plan 0079, E1): Der
+ * Stadtkalender kennt oft nur den Beginn, die Seite des Stücks die Dauer. Dieselbe Adresse allein genügt nicht, sie ist
+ * oft eine Liste. Vor dem Abgleich, denn der vergleicht auch das Ende
+ */
+function withSharedMinutes(units: ProviderRawV2["units"]): ProviderRawV2["units"] {
+  const timed = Object.values(units).flatMap((u) =>
+    u.events.flatMap(({ url, title, schedule }) => {
+      const minutes = minutesOf(schedule);
+      return minutes === undefined ? [] : [{ url, title, minutes }];
+    }),
+  );
+  const fill = (e: RawEvent): RawEvent => {
+    const same = timed.filter((t) => t.url === e.url && similarTitle(t.title, e.title));
+    const [only, another] = new Set(same.map((t) => t.minutes));
+    const schedule = another === undefined ? lasting(e.schedule, only) : e.schedule;
+    return schedule === e.schedule ? e : { ...e, schedule };
+  };
+  return Object.fromEntries(
+    Object.entries(units).map(([id, u]) => {
+      const kept = u.kept?.map((k) => ({ ...k, event: fill(k.event) }));
+      return [id, { ...u, events: u.events.map(fill), ...(kept ? { kept } : {}) }];
+    }),
+  );
 }
 
 /**
@@ -270,6 +322,8 @@ export interface BuildReport {
   errors: string[];
   /** Batch je vergebener ID, aus der Zuordnung dieses Laufs (nicht aus dem Altbestand; ID-Gate, Plan 0049, Nachtrag 2) */
   origins: Record<string, string>;
+  /** Fassungen, die dieser Lauf zu einem Angebot vereint hat, je weggefallener eine Zeile (Plan 0075, E1) */
+  joined: Array<{ id: string; kept: Version; dropped: Version }>;
   /** Hinweise: geschätzte Enden, weggefallene Events, Zusammenführungen, Übernahmen */
   notes: string[];
   /** Angebote, deren `category` aus den Themen abgeleitet ist (Übergang Plan 0037, E5; entfällt in Stufe C) */
@@ -294,7 +348,23 @@ export interface Candidate {
   keepId?: string | null;
   /** Herkunft eines Erbes aus der Dublettenregel (Plan 0061, E1.3); fehlt: Richter des ID-Gates */
   keepVia?: "dublette";
+  /** nicht gelesen, sondern vermisst (Plan 0073, E4): verliert gegen dieselbe Fassung aus einer Lesung */
+  isKept?: true | undefined;
+  /** Tage, die die Regel ausnimmt */
+  except?: readonly string[] | undefined;
+  /** gelesener Titel, wenn der des Angebots angeglichen ist (`JoinedEvent.ownTitle`) */
+  ownTitle?: string | undefined;
+  /** Fassungen, die darin aufgegangen sind */
+  versions?: readonly Version[] | undefined;
 }
+
+const readAs = ({ offer, ownTitle }: Candidate): Version => versionOf({ ...offer, ownTitle });
+/** Was eine Fassung mitbringt, die in einer anderen aufgeht: sich selbst und ihre eigenen */
+const versionsWith = (kept: Candidate, dropped: Candidate): readonly Version[] => [
+  ...(kept.versions ?? []),
+  readAs(dropped),
+  ...(dropped.versions ?? []),
+];
 
 /**
  * Erbe beim Zusammenlegen zweier Kandidaten: Das erste gilt; zwei verschiedene heben sich auf (`null`), damit keine
@@ -578,6 +648,8 @@ export function dropSameSourceDuplicates(
     })
     .sort(
       (a, b) =>
+        // Vermisstes nach allem Gelesenen, seine ID geht auf die gelesene Fassung über
+        Number(a.c.isKept ?? false) - Number(b.c.isKept ?? false) ||
         Number(a.pred === undefined) - Number(b.pred === undefined) ||
         (a.pred && b.pred ? olderFirst(a.pred, b.pred) : 0) ||
         Number(b.byKey) - Number(a.byKey) ||
@@ -591,6 +663,14 @@ export function dropSameSourceDuplicates(
       continue;
     }
     const window = sharedWindow(high.c.offer, low.offer, from);
+    // Vermisstes steht hinten, also hat sein Vorgänger vielleicht noch keinen Erben
+    high.pred ??= pred;
+    if (isReadAgain(low, high.c)) {
+      high.absorbed = true;
+      high.c = withKeep({ ...high.c, versions: versionsWith(high.c, low) }, mergeKeep(high.c, low, notes));
+      notes.push(`${low.label}: vermisst und doch gelesen, es gilt ${high.c.label}`);
+      continue;
+    }
     const outside = heldBeside(low.offer.sessions, high.c.offer.sessions).filter((s) => {
       const m = Math.floor(Date.parse(s.start) / 60_000);
       return window === undefined || m < window.lo || m > window.hi;
@@ -598,6 +678,7 @@ export function dropSameSourceDuplicates(
     high.c = withKeep(
       {
         ...high.c,
+        versions: versionsWith(high.c, low),
         offer: withSessions(absorb(high.c.offer, low.offer), low.offer, outside),
       },
       mergeKeep(high.c, low, notes),
@@ -619,6 +700,10 @@ export function dropSameSourceDuplicates(
       s.c = { ...s.c, keepId: s.pred.id, keepVia: "dublette" };
   return { kept: survivors.sort((a, b) => a.index - b.index).map(({ c }) => c), notes };
 }
+
+/** Steht ein vermisstes Angebot auf derselben Liste doch da? Dann gilt nur, was gelesen wurde */
+const isReadAgain = (low: Candidate, high: Candidate) =>
+  low.isKept === true && !high.isKept && low.batch === `${high.batch}k`;
 
 /** Mindestpause vor einem neuen Durchgang unter alter ID (Plan 0043, E1) */
 const NEW_RUN_GAP_DAYS = 14;
@@ -718,6 +803,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     notes: [],
     derivedCategories: 0,
     origins: {},
+    joined: [],
   };
   const { notes } = report;
   /** Angebote mit abgeleiteter Kategorie je Anbieter (Plan 0037, E5) */
@@ -735,7 +821,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   // 1. Rohevents → Kandidaten
   const candidates: Candidate[] = [];
   let order = 0;
-  for (const { name, batch, checkedAt } of batches) {
+  for (const { name, batch, checkedAt, isKept } of batches) {
     batch.events.forEach((e, i) => {
       const label = `${name}#${i} „${e.title}“`;
       for (const offer of fromRaw(e, checkedAt, input, label, notes)) {
@@ -743,10 +829,14 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
         candidates.push({
           offer,
           rank: RANK[e.via ?? "anbieter"],
+          isKept,
           order: order++,
           label,
           batch: name,
           derivedCategory: e.category === undefined,
+          except: e.schedule.kind === "dates" ? undefined : e.schedule.except,
+          ownTitle: e.ownTitle,
+          versions: e.versions,
           ...(keepId === undefined ? {} : { keepId }),
         });
       }
@@ -774,16 +864,25 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   }
   const merged: Candidate[] = [];
   for (const [key, group] of byKey) {
-    const [best, ...rest] = [...group].sort((a, b) => a.rank - b.rank || a.order - b.order);
+    const [best, ...rest] = [...group].sort(
+      (a, b) => a.rank - b.rank || Number(a.isKept ?? false) - Number(b.isKept ?? false) || a.order - b.order,
+    );
     if (!best) continue;
     let offer = best.offer;
     let keep = best;
     for (const other of rest) {
-      keep = withKeep(keep, mergeKeep(keep, other, notes));
+      keep = { ...withKeep(keep, mergeKeep(keep, other, notes)), versions: versionsWith(keep, other) };
       // `category` bleibt die von `best`: ranghöhere Quelle, bei gleichem Rang das frühere Event (Plan 0037, E6)
       offer = absorb(offer, other.offer);
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
+      } else if (other.isKept && offer.format === "regelmaessig") {
+        // Montags und dienstags sind ein Angebot, auch wenn die Merkmale verschieden gelesen wurden: Ein Vermisstes darf
+        // nie den ganzen Build aufhalten
+        offer = { ...offer, sessions: unionSessions(offer.sessions, other.offer.sessions) };
+        notes.push(`${other.label}: vermisst, Termine mit ${best.label} vereinigt`);
+      } else if (isReadAgain(other, best)) {
+        notes.push(`${other.label}: vermisst und doch gelesen, es gilt ${best.label}`);
       } else if (offer.format !== "regelmaessig") {
         offer = withSessions(offer, other.offer, heldBeside(other.offer.sessions, best.offer.sessions));
         notes.push(`${other.label}: gleicher Schlüssel wie ${best.label} – Termine zusammengeführt`);
@@ -800,7 +899,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
         );
       }
     }
-    merged.push({ ...withKeep(best, keep.keepId), offer });
+    merged.push({ ...withKeep(best, keep.keepId), offer, versions: keep.versions });
   }
 
   // 4. Dubletten über Titel hinweg: gleicher Anbieter/Ort/Beginn, ähnlicher Titel, rangniedere Quelle entfällt
@@ -817,6 +916,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     if (!high) return true;
     // `category` bleibt die von `high` (Plan 0037, E6), nur die Themen werden vereinigt
     high.offer = absorb(high.offer, low.offer);
+    high.versions = versionsWith(high, low);
     const keepId = mergeKeep(high, low, notes);
     if (keepId !== undefined) high.keepId = keepId;
     notes.push(`${low.label}: Dublette von ${high.label} (ranghöhere Quelle) – entfällt`);
@@ -828,6 +928,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   // 5. IDs: Zuordnung gegen den Vorstand samt Kursfortschreibung (ADR 0022)
   const assigned = assignIds({
     drafts: deduped.kept.map((c) => c.offer),
+    excepts: deduped.kept.map((c) => c.except),
     keepIds: deduped.kept.map((c) => c.keepId ?? undefined),
     keepVia: deduped.kept.map((c) => (c.keepId ? c.keepVia : undefined)),
     previous: input.previous && { horizon: input.previous.horizon, offers: previous },
@@ -837,7 +938,9 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   });
   assigned.offers.forEach((o, i) => {
     const c = deduped.kept[assigned.sources[i] ?? -1];
-    if (c) report.origins[o.id] = c.batch;
+    if (!c) return;
+    report.origins[o.id] = c.batch;
+    for (const dropped of c.versions ?? []) report.joined.push({ id: o.id, kept: readAs(c), dropped });
   });
   const restingById = new Map(resting.map((e) => [e.id, e] as const));
   const wording = {
@@ -846,10 +949,11 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
       input.previous && input.previous.horizon.to < input.horizon.to ? input.previous.horizon.to : input.horizon.to,
   };
   const names = placeNames(input.providers);
-  const offers = assigned.offers.map((o) => {
+  const offers = assigned.offers.map((o, i) => {
     const old = shownById.get(o.id);
+    const { except } = deduped.kept[assigned.sources[i] ?? -1] ?? {};
     // ein behaltener Kurs kommt zurück: Anders als bei der Ruhe sind seine vergangenen Termine bekannt (Plan 0068, E2)
-    const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from) } : o;
+    const back = old?.unlistedSince ? { ...o, sessions: withPastSessions(old, o, input.horizon.from, except) } : o;
     const read = withFixedEnd(courseCohortAge(withListedAt(back, old, restingById.get(o.id), input)));
     if (old === undefined) return read;
     const fresh = input.freshBatches?.has(report.origins[o.id] ?? "");

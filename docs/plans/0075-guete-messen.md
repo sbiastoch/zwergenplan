@@ -1,6 +1,6 @@
 # Plan 0075 – Güte der Daten messen
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-27
 Bezug:
 - Pläne 0073 (`docs/plans/0073-listen-ganz-lesen.md`) und 0074 (`docs/plans/0074-kursseiten.md`): Ihre Abnahme nutzt dieses Werkzeug. **Dieser Plan kommt vor beiden.**
@@ -250,6 +250,35 @@ Test-first, alle Seiten erfunden, Antworten des Modells aus einer Attrappe (`CLA
 ## Rücknahme
 
 Ein Werkzeug ohne Wirkung auf die Daten. Es genügt, den Befehl nicht mehr aufzurufen.
+
+## Umsetzung (2026-12-28)
+
+- **Schritte 1 bis 3 sind fertig,** auf dem Branch `claude/guete-messen`. Die reine Logik verteilt sich auf vier Dateien statt einer: `lib/quality.ts` (ziehen, auszählen, entscheiden), `lib/quality-stand.ts` (Fundstellen und Stellen), `lib/quality-message.ts` (Nachrichten, `--gegen`), `lib/quality-report.ts` (Bericht, Zeile, Eichung). Die Form der Fälle steht in `lib/quality-cases.ts`.
+- **Zusätzliche Option `--stellen`** (Standard 120) neben `--anzahl`, und `--out`.
+- **Zählung:** Im Lauf vom 27.12. findet das Werkzeug 714 Stellen. 603 davon sind dieselben wie im Befund, eine trägt keinen Grund, und 110 liegen auf Seiten, deren Text der Versuch nicht zuordnen konnte.
+- **Anleitung ergänzt:** Bei einem Kurs ohne bekanntes Ende zeigt die App mit Absicht nur den Beginn (Plan 0070). Ohne diesen Satz meldete der Prüfer das als Fehler; die Eichung hat es gefunden.
+- **Eichung und Abnahme:** bestanden, beide mit derselben Anleitung, Zahlen in `evals/guete.md`.
+- **Prüfsumme strenger als in E2:** Sie umfasst auch die Nachrichten aller Eichfälle. Wer ändert, was der Prüfer zu sehen bekommt, muss neu eichen.
+- **Architektur-Review:** 1 Blocker, 4 Major, 8 Minor, alle behoben bis auf die Doku (Schritt 5). Der Blocker: Fehlte nur der Text der Seite, auf der ein Angebot steht, zählte es als Fehler statt als „nicht prüfbar“.
+- **Zweiter Architektur-Review:** kein Blocker, 4 Major, 6 Minor. Behoben bis auf zwei. Dass `einheiten.json` die Texte der Kursseiten unverschlüsselt ins Artefakt des Laufs legt (die Listen liegen dort schon so), entscheidet Schritt 5 im ADR. **Abgelehnt:** die Eichung an die genaue Modellversion statt an den Namen zu binden, denn Versionskennungen kommen nicht ins Repo. Wer die Version hinter dem Namen wechseln sieht, eicht neu; auch das steht dann im ADR.
+- **Schritt 4, erste Messung am 28.12.2026: nicht bestanden.** Gemessen am Trockenlauf des Zweigs mit Plan 0073 auf dem Bestand vom selben Tag. 40 von 200 Angeboten haben einen Fehler, erlaubt sind 30. Zu Unrecht ausgelassen ist an 120 geprüften Stellen nichts. Aus Versehen lief sie mit `--region nuernberg`; gezogen wurde aus 344 statt 380 Angeboten, Fürth fehlt. Neu gezogen wird trotzdem erst nach der Behebung, und dann ohne `--region`.
+
+  | Ursache | Funde | Behebung |
+  |---|---|---|
+  | Alter steht auf der Kursseite, gelesen ist nur die Übersicht (NüBad Flipper) | 6 | offen; betrifft 8 Angebote des Anbieters |
+  | „Kommt einfach zur Probestunde vorbei“, die App verlangt eine Anmeldung (Post SV) | 6 | offen |
+  | Dauer steht da, die App zeigt geschätzte 60 Minuten (Theater Mummpitz 5, Neues Museum 1) | 6 | Regel „Dauer statt Endzeit“ |
+  | Genannte Anzahl passt nicht zum genannten Zeitraum (Studio Herzschlag) | 5 | Regel „Anzahl gegen Ende“ |
+  | Unterricht nur im genannten Schuljahr, die App zeigt ihn ein Jahr lang (Musikschule Nürnberg) | 3 | offen; betrifft 5 Angebote |
+  | Genannter letzter Kurstag fehlt (musication) | 2 | Regel „Genanntes Ende“ |
+  | „10x, Einstieg jederzeit“, die App zeigt ein Jahr (Studio Herzschlag) | 2 | keine: Die Gruppe läuft durch, zehnmal gilt die Karte |
+  | „Ticket“ als Anmeldung gelesen (Neues Museum) | 2 | keine: Ohne Ticket kommt niemand hinein |
+  | einzelne: BRK 2, Zoff 2, Eibach, Happy Bellies, Musikfüchse, Schwimmschule Bär je 1 | 8 | je Fund nachzusehen; bei Bär und Happy Bellies geht es um Orte, die der Katalog nicht kennt |
+
+  Die Daten sind also schlechter als gedacht, denn mit den Zahlen vom 27.12. waren es 13 bis 18 von 100. Die Grenzen bleiben, wie E3 es für diesen Fall vorsieht, und die gemeinsamen Ursachen werden vor Düsseldorf behoben.
+- **Schritt 4, zweite Messung am 28.12.2026: bestanden.** Nach Plan 0079 und zwei Hinweisen im Katalog hatten 7 von 100 (Seed 7) und 8 von 100 (Seed 8) einen Fehler, gezogen aus allen 380 Angeboten beider Städte. An 240 geprüften Stellen fehlte nichts zu Unrecht, keines war erst ab 3 Jahren. Von den 122 vereinten Paaren ist keines zu Unrecht vereint. Keine Ursache trifft drei Angebote eines Anbieters; drei der 15 Funde sind Orte, die der Katalog nicht oder falsch kennt (Plan 0077). Gemessen ist ein Trockenlauf in einer Arbeitskopie, `main` ist noch nicht so weit.
+- **Schritt 5 ist fertig:** ADR 0051 mit Nachträgen, Architektur und Skill.
+- **Offen:** einmal am echten Nachtlauf auf `main` messen. Freigegeben ist es seit dem 28.12.
 
 ## Review 1 (2026-12-27) – Verdict: Überarbeiten
 

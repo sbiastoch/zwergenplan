@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   inStatedSpan,
   isDayHeading,
+  isLabelledEnd,
   namesClock,
   namesDate,
   namesDay,
@@ -12,6 +13,8 @@ import {
   statedClocks,
   statedCounts,
   statedDays,
+  statedMinutes,
+  statedSchoolYear,
   statedSpan,
   statedWeekdays,
 } from "./text-dates.ts";
@@ -139,7 +142,10 @@ describe("statedCounts", () => {
     ["4 Einheiten á 3 Stunden", [4]],
     ["Rückbildungskurs (10 Stunden/8 Einheiten)", [8]],
     ["18 Einheiten, noch einmal: 18 Termine", [18]],
-    ["15 x 35 Minuten (1 x wöchentlich)", [15, 1]],
+    // Wie oft in der Woche sagt nicht, wie viele es sind
+    ["15 x 35 Minuten (1 x wöchentlich)", [15]],
+    ["2x pro Woche, 3mal im Monat, 2 x die Woche", []],
+    ["2 Schnupperstunden, 1 Probetermin", []],
     ["4 x MONTAG und 6 x MITTWOCH", [4, 6]],
     ["acht Wochen", []],
     ["für drei bis zwölf Monate, zehn Euro", []],
@@ -173,6 +179,11 @@ describe("statedSpan", () => {
     // der andere Kurs beginnt an einem anderen Tag
     ["18.09.–06.11. und 20.11.–22.01.", "2026-11-20", "2027-01-22"],
     ["Start 20.11., Kursdauer 20.11.–22.01.", "2026-11-20", "2027-01-22"],
+    ["Beginn: 20.01.2027\nEnde: 24.03.2027", "2027-01-20", "2027-03-24"],
+    ["Beginn: 20.01.2027, letzter Termin: 24.03.2027", "2027-01-20", "2027-03-24"],
+    ["Kursbeginn: 23.02.2027    Kursende:    06.07.2027", "2027-02-23", "2027-07-06"],
+    ["Beginn: 25.02.2027\nEnde:\nDo. 08.07.2027", "2027-02-25", "2027-07-08"],
+    ["Start 15.01., Ende am 09.04.2027", "2027-01-15", "2027-04-09"],
     // JSON-LD
     ['"start": "2027-03-20T00:00:00+01:00",\n"end": "2027-05-22",', "2027-03-20", "2027-05-22"],
   ])("„%s“ ab %s endet am %s", (text, from, until) => expect(statedSpan(text, from)).toEqual({ from, until }));
@@ -194,6 +205,8 @@ describe("statedSpan", () => {
     // Der Tag steht für sich da: ein eigener Beginn im größeren Zeitraum
     ["Winterblock 11.01.–26.03., PEKiP ab 18.01.", "2027-01-18"],
     ["01.02.–30.02.", "2027-02-01"],
+    ["ab 15.01.2027, Ende der Anmeldung 08.01.", "2027-01-15"],
+    ["am 15.01.2027, Wochenende 22.01.", "2027-01-15"],
     ["", "2027-01-15"],
   ])("„%s“ nennt keinen für den %s", (text, day) => expect(statedSpan(text, day)).toBeUndefined());
 });
@@ -365,4 +378,54 @@ describe("Tage ohne Jahr", () => {
     expect(["2027-01-07", "2026-01-08", "2027-01-08"].map((d) => namesDate(days, d))).toEqual([true, true, false]);
     expect(namesDate(days, undefined)).toBe(false);
   });
+});
+
+describe("isLabelledEnd", () => {
+  it("nur mit eigenem Etikett; ein Anmeldeschluss ist keines", () => {
+    const text = "Kursbeginn: 23.02.2027 Kursende: 06.07.2027";
+    expect([isLabelledEnd(text, "2027-07-06"), isLabelledEnd(text, "2027-02-23")]).toEqual([true, false]);
+    expect(isLabelledEnd("Kursende: Dienstag, 06.07.2027", "2027-07-06")).toBe(true);
+    expect(isLabelledEnd("23.02. – 06.07.2027", "2027-07-06")).toBe(false);
+    expect(isLabelledEnd("Anmeldeschluss: 06.07.2027, Wochenende: 06.07.2027", "2027-07-06")).toBe(false);
+  });
+});
+
+describe("statedMinutes: Wie lange es dauert", () => {
+  it.each([
+    ["ca. 50min", 50],
+    ["Dauer: 50 Minuten", 50],
+    ["30–45 Min.", 45],
+    ["45 Min. am Montag, 45 Minuten am Dienstag", 45],
+    ["60 Minuten, bitte 15 Minuten vorher da sein", 60],
+    ["90 Min. inkl. 15 Min. Pause", 90],
+    ["90 Minuten (Pause 15 Min.)", 90],
+    ["45 oder 60 Minuten: 45 Min. für Babys, 60 Min. für Große", undefined],
+    ["15 Minuten zu Fuß vom Bahnhof", undefined],
+    ["10 min vor Beginn", undefined],
+    ["5 Min. Entspannung", undefined],
+    ["1 Stunde 30 Minuten", 90],
+    ["1 Std. und 15 Min.", 75],
+    ["2 x 45 Min.", undefined],
+    ["Bus alle 15 Minuten, in 20 Minuten erreichbar", undefined],
+    ["mit einem kurzen Input von ca. 30-45 Minuten", undefined],
+    ["ab 12 Monaten, 10.30 Uhr", undefined],
+  ])("„%s“: %s", (text, minutes) => expect(statedMinutes(text)).toBe(minutes));
+});
+
+describe("statedSchoolYear", () => {
+  it.each([
+    ["Unser Angebot im Schuljahr 2026/2027", 2026],
+    ["Kindergartenjahr 26/27", 2026],
+    ["Eltern-Kind-Kurse 26/27", 2026],
+    ["Eltern-Kind-Kurse 26/27\nSchuljahr 2026/27", 2026],
+    ["Schuljahr 2026/27 und Schuljahr 2027/28", undefined],
+    ["Den Stundenplan für das kommende Schuljahr 2026/27 sehen Sie unten", undefined],
+    ["Das nächste Schuljahr 2027/2028", undefined],
+    ["Anmeldung für das kommende Musikschuljahr 2027/28", undefined],
+    ["Musikschuljahr 2026/27", 2026],
+    // Datum, Hausnummer, Alter
+    ["montags 10 Uhr, Raum 26/27", undefined],
+    ["am 26/28", undefined],
+    ["2–3 Jahre", undefined],
+  ])("„%s“: %s", (text, year) => expect(statedSchoolYear(text)).toBe(year));
 });
