@@ -63,9 +63,9 @@ Ergänzt Punkt 9. Nennen zwei Fassungen ihre Anzahl und ist sie verschieden, sin
 
 Ergänzt die Punkte 5 und 6. Beim Bestätigen eines bekannten Angebots vergleicht das Modell den Ort nicht mit. Ein falscher bliebe deshalb für immer stehen, auch wenn der Katalog berichtigt ist.
 
-- **Der Einwand zählt auch den Namen eines Orts,** nicht nur Straße und Postleitzahl (`otherPlaces` in `scripts/pipeline/lib/place-evidence.ts`), und verlangt zu einem bekannten Angebot eine klare Antwort.
+- **Der Einwand zählt auch den Namen eines Orts,** nicht nur Straße und Postleitzahl (`otherPlaces` in `scripts/pipeline/lib/place-evidence.ts`), und verlangt zu einem bekannten Angebot eine klare Antwort. Erledigt ist er dort erst, wenn ein Ort feststeht.
 - **Steht der angegebene Ort auch da, ist es nur eine Frage** (`placeFinding`): Sie zählt nicht als offener Einwand, und beim Vergleich der beiden Antworten nur, wenn sonst gleich viel offen ist. Bleibt sie offen, nennt sie der Bericht.
-- **Schweigt das Modell auch auf diese Rückfrage, setzt Code den Ort** (`statedPlace`), aber nur vom Hauptort weg, denn dort landet alles, was das Modell nicht zuordnen kann. Von den übrigen Orten muss genau einer dastehen, mit Straße oder Namen und ohne fremde Postleitzahl, vom Hauptort nichts. Nennt der Text auch ihn, aber ohne Straße, entscheiden die Zeilen mit Tag und Beginn. Gibt es auf die Rückfrage keine gültige Antwort, bleibt der alte Ort, und der Einwand steht im Bericht.
+- **Schweigt das Modell auch auf diese Rückfrage, setzt Code den Ort** (`statedPlace`), aber nur vom Hauptort weg, denn dort landet alles, was das Modell nicht zuordnen kann. Von den übrigen Orten muss genau einer dastehen, mit Straße oder Namen und ohne fremde Postleitzahl, vom Hauptort nichts. Nennt der Text auch ihn, aber ohne Straße, muss jede Zeile mit Tag und Beginn den anderen nennen. Gibt es auf die Rückfrage keine gültige Antwort, bleibt der alte Ort, und der Einwand steht im Bericht.
 - **Wechselt in einer Folgelesung ein Angebot den Ort, prüft sie das ID-Gate.** Sonst kostete eine Berichtigung die ID, wenn sich zugleich die Termine ändern.
 - **Punkt 5, unbekannte Anschrift:** Hat ein Ort im Katalog keine Postleitzahl („Wöhrder See“), genügt sein Name, damit das Angebot bleibt (`unknownPlace`).
 

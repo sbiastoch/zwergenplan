@@ -111,7 +111,7 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
 });
 
 describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
-  const stated = (text: string, venueId = "haus") => statedPlace(text, "", venueId, VENUES, PROVIDER);
+  const stated = (text: string, venueId = "haus") => statedPlace(text, [], venueId, VENUES, PROVIDER);
 
   it("der eine, den der Text mit Straße oder Namen nennt, wenn vom Hauptort nichts dasteht", () => {
     expect(stated("Schiestlstr. 4, 90427 Nürnberg")).toBe("wald");
@@ -130,13 +130,13 @@ describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
       expect(stated(`Waldacker, Anmeldung: ${own}`), own).toBeUndefined();
     // Haben beide dieselbe Postleitzahl, sagt sie nichts über den Hauptort
     const near = VENUES.map((v) => (v.id === "wald" ? { ...v, address: "Schiestlstraße, 90431 Nürnberg" } : v));
-    expect(statedPlace("Waldacker, 90431 Nürnberg", "", "haus", near, PROVIDER)).toBe("wald");
-    expect(statedPlace("Wöhrder See, Büro: 90431 Nürnberg", "", "haus", near, PROVIDER)).toBeUndefined();
+    expect(statedPlace("Waldacker, 90431 Nürnberg", [], "haus", near, PROVIDER)).toBe("wald");
+    expect(statedPlace("Wöhrder See, Büro: 90431 Nürnberg", [], "haus", near, PROVIDER)).toBeUndefined();
   });
 
-  it("dann entscheidet die Zeile mit Tag und Uhrzeit", () => {
+  it("dann entscheiden die Zeilen mit Tag und Uhrzeit", () => {
     const at = (timed: string, rest = "Anmeldung im Gemeindehaus Sankt Anna", venues = VENUES) =>
-      statedPlace(`${rest}\n${timed}`, timed, "haus", venues, PROVIDER);
+      statedPlace(`${rest}\n${timed}`, timed.split("\n"), "haus", venues, PROVIDER);
     expect(at("Di 10 Uhr, Treffpunkt Waldacker")).toBe("wald");
     expect(at("Di 10 Uhr, Schiestlstr., 90427 Nürnberg", "Büro: 90431 Nürnberg")).toBe("wald");
     // Dort steht keiner von beiden oder auch der Hauptort, oder der Text nennt noch einen dritten
@@ -144,6 +144,10 @@ describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
     expect(at("Di 10 Uhr im Gemeindehaus Sankt Anna, danach Waldacker")).toBeUndefined();
     expect(at("Di 10 Uhr, 90431 Nürnberg, danach Waldacker")).toBeUndefined();
     expect(at("Di 10 Uhr, Treffpunkt Waldacker", "Gemeindehaus Sankt Anna oder Wöhrder See")).toBeUndefined();
+    // Jede muss ihn nennen: Sonst gilt er nur fürs Büro oder für einen einzelnen Termin
+    expect(at("Di 10 Uhr, Waldacker\nDi 12.1., 10 Uhr, Schiestlstr.")).toBe("wald");
+    expect(at("Di 10 Uhr\nDi 12.1., 10 Uhr, diesmal Waldacker")).toBeUndefined();
+    expect(statedPlace("Gemeindehaus Sankt Anna, Waldacker", [], "haus", VENUES, PROVIDER)).toBeUndefined();
     // Mit seiner Straße steht der Hauptort zu deutlich da
     expect(at("Di 10 Uhr, Treffpunkt Waldacker", "Winterstr. 22")).toBeUndefined();
     // Heißt er wie der Anbieter, steht sein Name auf jeder Seite

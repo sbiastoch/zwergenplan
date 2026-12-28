@@ -3,7 +3,7 @@
  * den Zeilen, auf die es sich beruft. Das Modell bekommt sie einmal zurück; was dann noch offen ist, steht im Bericht.
  */
 import { daysBetween } from "../../../src/domain/time.ts";
-import type { PlacesBefore } from "./answer.ts";
+import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
 import { detailOf } from "./details.ts";
 import { slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
@@ -130,35 +130,35 @@ const passageOf = (lines: readonly number[], page: Answered["page"]) =>
 const ownText = ({ lines, event }: Placed, { page, details }: PlaceSource) =>
   `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? ""}`;
 
-/** Was am Ort eines Angebots auffällt, zu dem die Antwort etwas sagt */
-export interface PlaceFinding {
-  /** wie in `Placed` */
-  label: string;
-  /** `einwand`: Seine Zeilen nennen einen anderen Ort. `frage`: Sie nennen beide, offen ist nur, welcher gilt */
-  kind: "einwand" | "frage";
-  text: string;
-  /** Zeilen, aus denen es sich ergibt */
-  lines: readonly number[];
-}
+/**
+ * Was am Ort eines Angebots auffällt, zu dem die Antwort etwas sagt, oder was an der Antwort davor auffiel und noch
+ * offen ist.
+ */
 export function placeFinding(offer: Placed, source: PlaceSource): PlaceFinding | undefined {
-  const { label, answer, saysPlace, event } = offer;
-  const { venueId } = event;
+  const { label, answer, isPlaced, event } = offer;
+  const { title, venueId } = event;
+  const isNew = answer === "neu";
+  // Neue Angebote zählt jede Antwort anders durch; da zählen Titel und eine gemeinsame Zeile
+  const before = (source.before ?? []).filter((b) =>
+    isNew ? b.title === title && b.lines.some((n) => offer.lines.includes(n)) : b.label === label,
+  );
   // Streicht die zweite Antwort nur die Zeile mit dem Ort, hat sie nichts dazu gesagt
-  const lines = [...new Set([...(source.before?.get(label)?.lines ?? []), ...offer.lines])];
+  const lines = [...new Set([...before.flatMap((b) => b.lines), ...offer.lines])];
   const places = answer
     ? otherPlaces(ownText({ ...offer, lines }, source), venueId, source.venues, source.provider)
     : [];
-  const isKnown = answer === "bekannt";
   const kind = places.includes(venueId) ? "frage" : "einwand";
-  // Den Ort eines neuen hat das Modell gerade gewählt; „gleich“ dagegen vergleicht ihn nicht mit
-  if (places.length === 0 || (kind === "frage" && (!isKnown || saysPlace))) return undefined;
+  // Den Ort eines neuen hat das Modell gerade gewählt; „gleich“ dagegen vergleicht ihn nicht mit. Eine Zeile mehr, etwa
+  // die mit dem Büro, sagt auch nicht, welcher gilt: Was offen war, bleibt es, bis ein Ort feststeht
+  const isChosen = isNew || isPlaced;
+  if (places.length === 0 || (kind === "frage" && isChosen)) return isChosen ? undefined : before[0];
   const named =
     kind === "frage"
       ? `mehrere Orte (${places.join(", ")}), angegeben ist ${venueId}`
       : `den Ort ${places.join(", ")}, nicht ${venueId}`;
   // Ausdrücklich auch den alten: Schweigen heißt nicht, dass er stimmt
-  const wanted = isKnown ? `; welcher gilt, gehört als venueId unter changes, auch wenn es ${venueId} bleibt` : "";
-  return { label, kind, text: `${label}: seine Zeilen nennen ${named}${wanted}`, lines };
+  const wanted = isNew ? "" : `; welcher gilt, gehört als venueId unter changes, auch wenn es ${venueId} bleibt`;
+  return { label, title, kind, text: `${label}: seine Zeilen nennen ${named}${wanted}`, lines };
 }
 
 export function complaintsOf(answered: Answered): string[] {
@@ -170,6 +170,8 @@ export function complaintsOf(answered: Answered): string[] {
 
   for (const offer of offers) {
     const { label, lines, event, answer, pause } = offer;
+    const place = placeFinding(offer, answered);
+    if (place?.kind === "einwand") out.push(place.text);
     if (!answer) continue;
     const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? details}`;
     const missing = unstated(event, text, today);
@@ -180,8 +182,6 @@ export function complaintsOf(answered: Answered): string[] {
       out.push(
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );
-    const place = placeFinding(offer, answered);
-    if (place?.kind === "einwand") out.push(place.text);
     const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page);
     if (remark)
       out.push(

@@ -4,9 +4,9 @@
  * fragt ein zweiter Durchgang gezielt nach ihnen. Den Modellaufruf liefert der Aufrufer (`io/extract.ts`).
  */
 import type { Provider } from "../../../src/domain/schema.ts";
-import { knownLabel, type PlacesBefore, type ReadAnswer, readAnswer } from "./answer.ts";
+import { knownLabel, type PlaceFinding, type PlacesBefore, type ReadAnswer, readAnswer } from "./answer.ts";
 import { checkOffers } from "./check-offers.ts";
-import { complaintsOf, type PlaceFinding, placeFinding } from "./complaints.ts";
+import { complaintsOf, placeFinding } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
 import { formatRanges, NOTHING, toRanges } from "./lines.ts";
@@ -160,7 +160,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       const findings = [...errors, ...complaints, ...questions, ...hints.map((h) => `Hinweis, kein Fehler: ${h}`)];
       // Schweigen kann das Modell nur zu dem, was in der Nachricht stand
       const shown = new Set(findings.slice(0, MAX_FEEDBACK_LINES));
-      const before = new Map(places.map((o) => [o.label, { lines: o.lines, isAsked: shown.has(o.text) }]));
+      const before = places.map((o) => ({ ...o, isAsked: shown.has(o.text) }));
       last = await attempt("extract", p.model, repairMessage(user, last.reply.output, findings), before);
       stop = stopOf(last);
       if (stop && (stop.kind === "abort" || !best)) return stop;
