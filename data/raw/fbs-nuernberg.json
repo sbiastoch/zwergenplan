@@ -2893,7 +2893,7 @@
    "inputHash": "b60b4efbd1361e226e36d829ba3074039ca63a3a6d4891cf1dade538fff1b3ae",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4030,7 +4030,7 @@
    "inputHash": "6d798a2806a4d558f473be997939f847cac512561496dd1c2fca8d6ddbeae345",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-26T08:50:40+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4415,7 +4415,7 @@
    "inputHash": "e6e118385ee76a49bf1ecdf951db1d66376340145a89e6315a092039458f8888",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4507,7 +4507,7 @@
    "inputHash": "64c69ef52c061b7ab060272cd489325c8ed8fc5b51bcd4057e78bc542fdcf104",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-17T08:48:05+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4569,7 +4569,7 @@
    "inputHash": "9c90d22017539a726aed661e296dce0294d9ff4518badcf3e2ff8704e46d46f6",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-11-17T10:40:21+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4623,7 +4623,7 @@
    "inputHash": "949f0a097f94720d4cb89d781ef607871743d50740b5b769d95647d37df08f1b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-30T08:39:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4677,7 +4677,7 @@
    "inputHash": "b63bc19c4e3e6f82e15bbed8a0bd5c0b7de209cc577472b4059400e83a0e70ba",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-24T08:54:44+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4818,7 +4818,7 @@
    "inputHash": "1327ca2fc2fb9177cae7842b09202e68c794df39f65601ccea8820a699e7fea1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -4958,7 +4958,7 @@
    "inputHash": "c99ff829977943514f374bb15410f4906aff625dcaf1705ef63ac466ee85dcdc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-25T09:06:56+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -5155,7 +5155,7 @@
    "inputHash": "5005f9a626dbcab1ce064d8a5ee40efda1e0970cacec3dd2f815ca95e75650f7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -5176,7 +5176,7 @@
    "inputHash": "112846d1630b85c0c1a1b962a4f0ac318edb945ad7ade4f8d2cdfb41ab81607b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
    "read": {
@@ -6026,7 +6026,7 @@
    "inputHash": "d992ccba1ca6cb3e5817527ef96d6f3cc1a0a5ffc6c1e870827cbb3910ac03f2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"

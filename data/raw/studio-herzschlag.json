@@ -190,7 +190,7 @@
    "inputHash": "02e1c087e5ad14b24aa38e424e6af4642a7f847b5c1af533f6e67277d4de4020",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -463,7 +463,7 @@
    "inputHash": "5535a4a7d32f5daab6fb9f2a1aadbe9b352a0e07346f8bed98224df3c2db7e85",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-11-06T09:24:07+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -480,20 +480,132 @@
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://mamalea-familienbegleitung.de/sinneszauber/": {
-   "events": [],
-   "inputHash": "7f810b15d2447a17e5a663fdcb39b839dbd163a36e2daf2cd61f27cbfdb6eff4",
+   "events": [
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Sinneszauber für 9–15 Monate (Mo 10:30)",
+     "summary": "Spielerische Sinnesanregungen mit wechselnden Schwerpunkten wie Sehen, Hören, Fühlen und Bewegung. Die Babys entdecken im eigenen Tempo, Eltern sind dabei.",
+     "topics": [
+      "kreativ",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "100 € (6 Einheiten)",
+     "url": "https://mamalea-familienbegleitung.de/sinneszauber/",
+     "sourceUrl": "https://mamalea-familienbegleitung.de/sinneszauber/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 15
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Seite („Jetzt anmelden & vormerken“), keine Platzangabe"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:30",
+        "end": "2027-01-11T11:15"
+       },
+       {
+        "start": "2027-01-18T10:30",
+        "end": "2027-01-18T11:15"
+       },
+       {
+        "start": "2027-01-25T10:30",
+        "end": "2027-01-25T11:15"
+       },
+       {
+        "start": "2027-02-01T10:30",
+        "end": "2027-02-01T11:15"
+       },
+       {
+        "start": "2027-02-08T10:30",
+        "end": "2027-02-08T11:15"
+       },
+       {
+        "start": "2027-02-15T10:30",
+        "end": "2027-02-15T11:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "studio-herzschlag",
+     "venueId": "studio-herzschlag",
+     "title": "Sinneszauber für 1–2 Jahre (Mo 11:30)",
+     "summary": "Spielerische Sinnesanregungen mit wechselnden Schwerpunkten und Materialien für Kleinkinder. Die Kinder entdecken im eigenen Tempo, Eltern begleiten sie.",
+     "topics": [
+      "kreativ",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "100 € (6 Einheiten)",
+     "url": "https://mamalea-familienbegleitung.de/sinneszauber/",
+     "sourceUrl": "https://mamalea-familienbegleitung.de/sinneszauber/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Seite („Jetzt anmelden & vormerken“), keine Platzangabe"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T11:30",
+        "end": "2027-01-11T12:15"
+       },
+       {
+        "start": "2027-01-18T11:30",
+        "end": "2027-01-18T12:15"
+       },
+       {
+        "start": "2027-01-25T11:30",
+        "end": "2027-01-25T12:15"
+       },
+       {
+        "start": "2027-02-01T11:30",
+        "end": "2027-02-01T12:15"
+       },
+       {
+        "start": "2027-02-08T11:30",
+        "end": "2027-02-08T12:15"
+       },
+       {
+        "start": "2027-02-15T11:30",
+        "end": "2027-02-15T12:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "279ea7ca5a750c2d94ef5bd00dc3a552526a0a7804ecb9259c2858e1b58a5f9b",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
-   "changedAt": "2026-10-27T09:00:54+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "91e7879e62595fa9",
+    "whole": "2026-12-28T10:23:17+01:00",
+    "excerpt": "95e5c2f0ca468384",
     "lines": "21E6mbwB7KFT2cgsrb2cgsrb------------8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF------143jZnuKYFGS5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dQg5Rjr-b9OH_ypKFSJfwYjC5E_1ebq4q08r8yu7dfHA06girpetjACSCuY4WFQORaiMX8Kae5LufHsZo0TnE0j6Gfj633-wRVkdRER55a5Js0j6GfjvlXxn1VkdRERBF2QpyX_gKP5VZYuVgbCJ8QVyu7dfHbmFIe4u0p6w7rEFl4gSCuY4WMci6eqsEdlnHn_5hDvxc6VyAK_b2FDjswTexbCJ8QVdTmg_vn7we726-DyLmskNHxQHGQCBQx9loY_UnXqDK0ef5ezaLyzDf6_MluT29C7daS-qkw9JdCgOE3pRmsxJmGk5izxHZ5NgRgXLYvoMwAhrBKqsR3HEFiaIGOAjfYRO27A0wRVpTd5idlmBoWoNue7N99cy2hth-geXO6cY5-UJIPPij4G0uUbrugeXO6cIIALlmotXCzQMAKaKpqvpv5CBoWoNue7N99csv8l97uKYFGSoTfxeh9iT88NoTfxeh7w_oc7------LXEWQr5LufHsg2N5JqpPMupRWuKwhjM4S-LQXAIVwwV5cu8oFxIhtWBFxVZPP4q4NgMl7s-dsv8l97",
     "days": "58,62",
-    "at": [],
+    "at": [
+     "44-60,65-68",
+     "44-56,61-68"
+    ],
     "other": {
-     "fremd": "44-80"
+     "ohne-termin": "69-80"
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
@@ -565,7 +677,7 @@
    "inputHash": "ae4fbb48e417cbbca2dadf07d76a218507b050e5802a51a45e07c12f1ca3ed23",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -586,7 +698,7 @@
    "inputHash": "488c6d3ea42285a31e2007f626f92f3d2f3790f89b52e054eb97dee509e2a41b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -601,245 +713,6 @@
   },
   "seite:https://studioherzschlag.de/kurse-ab-september/": {
    "events": [
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Babymassage ab 6 Wochen, Di 09:00 (Okt.–Nov.)",
-     "summary": "Massage-Anleitung für Babys mit Austausch für Eltern. Läuft bis Mitte November; Buchung über Formular.",
-     "topics": [
-      "babymassage"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 1,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:00",
-      "end": "10:00",
-      "from": "2026-10-13",
-      "count": 6,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Babymassage ab 6 Wochen, Di 09:00 (Nov.–Dez.)",
-     "summary": "Massage-Anleitung für Babys mit Austausch für Eltern. Vier Termine Ende November bis Mitte Dezember; Buchung über Formular.",
-     "topics": [
-      "babymassage"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 1,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:00",
-      "end": "10:00",
-      "from": "2026-11-24",
-      "count": 4,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "PEKiP Geburtsmonate Mai–Juli 2026, Di 10:30 (ab 27.10.)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Der Kurs läuft bereits; Buchung über Formular.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 5
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "10:30",
-      "end": "12:00",
-      "from": "2026-10-27",
-      "until": "2026-12-08",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "PEKiP Geburtsmonate Mai–Juli 2026, Do 09:30 (ab 29.10.)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Acht Termine bis Mitte Dezember; Buchung über Formular.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 5
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:30",
-      "end": "11:00",
-      "from": "2026-10-29",
-      "count": 8,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "PEKiP Geburtsmonate Juni–Aug. 2026, Do 11:15 (ab 29.10.)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Termine bis Anfang Dezember; Buchung über Formular.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 2,
-      "maxMonths": 4
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "11:15",
-      "end": "12:45",
-      "from": "2026-10-29",
-      "until": "2026-12-10",
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "PEKiP Geburtsmonate Mai–Juli 2026, Fr 09:30 (ab 30.10.)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Acht Termine bis Mitte Dezember; Buchung über Formular.",
-     "topics": [
-      "pekip"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 5
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "09:30",
-      "end": "11:00",
-      "from": "2026-10-30",
-      "count": 8,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "MusikZauber für 6–15 Monate, Mi 10:00 (Herbst 2026)",
-     "summary": "Singen und Musizieren mit Babys für Eltern und Kind. Laufende Reihe bis Mitte November; Buchung über Formular.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "musik",
-     "age": {
-      "minMonths": 6,
-      "maxMonths": 15
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "10:00",
-      "end": "10:45",
-      "from": "2026-09-16",
-      "count": 8,
-      "skipHolidays": true
-     }
-    },
     {
      "providerId": "studio-herzschlag",
      "venueId": "studio-herzschlag",
@@ -871,43 +744,7 @@
       "start": "10:00",
       "end": "10:45",
       "from": "2026-12-02",
-      "count": 8,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "MusikZauber für 1–2 Jahre, Mi 09:00 (Herbst 2026)",
-     "summary": "Singen und Musizieren für Kleinkinder mit Eltern. Laufende Reihe bis Mitte November; Buchung über Formular.",
-     "topics": [
-      "musik",
-      "singen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "musik",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "09:00",
-      "end": "09:45",
-      "from": "2026-09-16",
-      "count": 8,
-      "skipHolidays": true
+      "until": "2027-02-10"
      }
     },
     {
@@ -941,8 +778,7 @@
       "start": "09:00",
       "end": "09:45",
       "from": "2026-12-02",
-      "count": 8,
-      "skipHolidays": true
+      "until": "2027-02-10"
      }
     },
     {
@@ -976,8 +812,7 @@
       "start": "15:00",
       "end": "15:45",
       "from": "2026-12-02",
-      "count": 8,
-      "skipHolidays": true
+      "until": "2027-02-10"
      }
     },
     {
@@ -1011,8 +846,7 @@
       "start": "16:00",
       "end": "16:45",
       "from": "2026-12-02",
-      "count": 8,
-      "skipHolidays": true
+      "until": "2027-02-10"
      }
     },
     {
@@ -1045,43 +879,7 @@
       "start": "09:00",
       "end": "10:00",
       "from": "2026-11-30",
-      "count": 8,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Babyturnen im BewegungsRaum 9–14 Monate, Fr 11:30 (Herbst)",
-     "summary": "Turnen für Babys mit Eltern im BewegungsRaum. Laufende Reihe bis 6. November; Buchung über Eversports.",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 9,
-      "maxMonths": 14
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "11:30",
-      "end": "12:30",
-      "from": "2026-09-18",
-      "count": 8,
-      "skipHolidays": false
+      "until": "2027-02-08"
      }
     },
     {
@@ -1115,146 +913,14 @@
       "start": "11:30",
       "end": "12:30",
       "from": "2026-11-20",
+      "until": "2027-01-22",
       "count": 7,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "HerzZeit – kleine Entdecker (9–24 Monate), Di 14:00",
-     "summary": "Gemeinsame Entdeckerzeit für Kleinkinder mit Eltern. Acht Termine bis 3. November; Buchung über Formular.",
-     "topics": [
-      "spielgruppe",
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 9,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "14:00",
-      "end": "14:45",
-      "from": "2026-09-15",
-      "count": 8,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "HerzZeit – kleine Künstler (2–4 Jahre), Di 15:00",
-     "summary": "Basteln und Kreatives für Kinder ab 2 Jahren mit Eltern. Acht Termine bis 3. November; Buchung über Formular.",
-     "topics": [
-      "kreativ",
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 24,
-      "maxMonths": 48
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Formular auf der Seite"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "15:00",
-      "end": "16:00",
-      "from": "2026-09-15",
-      "count": 8,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "SinnesZauber für 9–15 Monate, Mo 10:30 (ab 23.11.)",
-     "summary": "Sinnesanregungen für Babys mit Eltern. Vier Termine von Ende November bis Mitte Dezember; Buchung über Eversports.",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 9,
-      "maxMonths": 15
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "10:30",
-      "end": "11:15",
-      "from": "2026-11-23",
-      "count": 4,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "SinnesZauber für 1–2 Jahre, Mo 11:30 (ab 23.11.)",
-     "summary": "Sinnesanregungen für Kleinkinder mit Eltern. Vier Termine von Ende November bis Mitte Dezember; Buchung über Eversports.",
-     "topics": [
-      "eltern-kind-gruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "babykurse",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "11:30",
-      "end": "12:15",
-      "from": "2026-11-23",
-      "count": 4,
-      "skipHolidays": false
+      "skipHolidays": false,
+      "except": [
+       "2026-12-25",
+       "2027-01-01",
+       "2027-01-08"
+      ]
      }
     },
     {
@@ -1288,8 +954,7 @@
       "start": "15:30",
       "end": "16:30",
       "from": "2026-12-02",
-      "count": 8,
-      "skipHolidays": true
+      "until": "2027-02-10"
      }
     },
     {
@@ -1323,43 +988,7 @@
       "start": "16:45",
       "end": "17:45",
       "from": "2026-12-02",
-      "count": 8,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Kleinkindturnen 12–24 Monate, Fr 10:15 (Herbst)",
-     "summary": "Turnen für Kleinkinder mit Eltern im BewegungsRaum. Laufende Reihe bis 6. November; Buchung über Eversports.",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 24
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "10:15",
-      "end": "11:15",
-      "from": "2026-09-18",
-      "count": 8,
-      "skipHolidays": false
+      "until": "2027-02-10"
      }
     },
     {
@@ -1393,43 +1022,14 @@
       "start": "10:15",
       "end": "11:15",
       "from": "2026-11-20",
+      "until": "2027-01-22",
       "count": 7,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Kleinkindturnen 22–36 Monate, Fr 09:00 (Herbst)",
-     "summary": "Turnen für Kleinkinder mit Eltern im BewegungsRaum. Laufende Reihe bis 6. November; Buchung über Eversports.",
-     "topics": [
-      "bewegung",
-      "eltern-kind-turnen"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 22,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "FR"
-      ],
-      "start": "09:00",
-      "end": "10:00",
-      "from": "2026-09-18",
-      "count": 8,
-      "skipHolidays": false
+      "skipHolidays": false,
+      "except": [
+       "2026-12-25",
+       "2027-01-01",
+       "2027-01-08"
+      ]
      }
     },
     {
@@ -1463,38 +1063,14 @@
       "start": "09:00",
       "end": "10:00",
       "from": "2026-11-20",
+      "until": "2027-01-22",
       "count": 7,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Yoga mit Baby mit Aerial-Einheit, Di 10:15 (Herbst)",
-     "summary": "Yoga für Mamas mit Baby, mit einer Aerial-Einheit. Laufende Reihe bis 10. November; Buchung über Eversports.",
-     "topics": [
-      "yoga-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "bewegung",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "10:15",
-      "end": "11:15",
-      "from": "2026-09-15",
-      "count": 9,
-      "skipHolidays": false
+      "skipHolidays": false,
+      "except": [
+       "2026-12-25",
+       "2027-01-01",
+       "2027-01-08"
+      ]
      }
     },
     {
@@ -1523,68 +1099,13 @@
       "start": "10:15",
       "end": "11:15",
       "from": "2026-11-17",
+      "until": "2027-01-26",
       "count": 9,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Pilates & Fitness mit Kleinkind, Do 09:15 (Herbst)",
-     "summary": "Pilates und Fitness für Mamas mit Kleinkind, mit Aerial-Einheiten. Laufende Reihe bis 12. November; Buchung über Eversports.",
-     "topics": [
-      "fitness-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "bewegung",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "09:15",
-      "end": "10:15",
-      "from": "2026-09-17",
-      "count": 9,
-      "skipHolidays": false
-     }
-    },
-    {
-     "providerId": "studio-herzschlag",
-     "venueId": "studio-herzschlag",
-     "title": "Pilates & Fitness mit Baby, Do 10:30 (Herbst)",
-     "summary": "Pilates und Fitness für Mamas mit Baby, mit Aerial-Einheiten. Laufende Reihe bis 12. November; Buchung über Eversports.",
-     "topics": [
-      "fitness-mit-baby"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://studioherzschlag.de/kurse-ab-september/",
-     "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-     "category": "bewegung",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über Eversports"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "10:30",
-      "end": "11:30",
-      "from": "2026-09-17",
-      "count": 9,
-      "skipHolidays": false
+      "skipHolidays": false,
+      "except": [
+       "2026-12-29",
+       "2027-01-05"
+      ]
      }
     },
     {
@@ -1613,478 +1134,47 @@
       "start": "10:30",
       "end": "11:30",
       "from": "2026-11-19",
+      "until": "2027-01-28",
       "count": 8,
-      "skipHolidays": true
+      "skipHolidays": false,
+      "except": [
+       "2026-12-24",
+       "2026-12-31",
+       "2027-01-07"
+      ]
      }
     }
    ],
-   "inputHash": "7cae72c438fb3734ea66bf06701df59c3721260c58570e17aec2e5a485700bfc",
+   "inputHash": "12ec4d73acfa4449756e20e284ce421622a224d4ce65f9d9a15ff46fe8c86f9f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "pending": {
-    "inputHash": "12ec4d73acfa4449756e20e284ce421622a224d4ce65f9d9a15ff46fe8c86f9f",
-    "read": {
-     "whole": "2026-12-28T09:08:48+01:00",
-     "excerpt": "4e183cf09bab792f",
-     "lines": "FxGdrvwB7KFTg1yh7JAiP9SDoxS9C1IhEb6qX5iKoHhv-lELs_Z7rVUaiKGgdaeayxObnO3-MvyojnTJzg3poTfxehoxMRTuFU3t2IdaeayxgeGhsgMvyojnTJzg3poTfxehoxMRTuUaiKGgq5oSar73xjrcMvyojnTJzg3poTfxehoxMRTuFU3t2Iq5oSarayJaKPMvyojnTJzg3poTfxehoxMRTuUaiKGgjBPetgPCC2MKMvyojnTJzg3poTfxehoxMRTuFU3t2IjBPetgTwxss2MvyojnTJzg3poTfxehoxMRTuoANcYaoTBgEbmEduOuMvyojnTJzg3poTfxehoxMRTuJQNTCuoTBgEb8I1WNcMvyojnTJzg3poTfxehoxMRTuoANcYaAd9zx3cNXnUGMvyojnK7hZIOJQNTCuAd9zx3rX34_KMvyojnK7hZIOqrEBFcLn5GGJoANcYabeNQWXNKeS9dMvyojnK7hZIOoANcYabeNQWXL72pZAMvyojnK7hZIOJQNTCubeNQWX7UKLclMvyojnK7hZIOJQNTCubeNQWX6Ib4nkMvyojnK7hZIOl2d7yebeNQWXnzvHbwMvyojnK7hZIOoANcYamkjMOBqrHoxXMvyojnK7hZIOoANcYaBL4Acsp82lnvMvyojnK7hZIOoANcYaBL4AcsUlCWA0MvyojnK7hZIOoANcYamkjMOB4V8VxEMvyojnK7hZIOJQNTCuBL4AcsIF1qVdMvyojnK7hZIOJQNTCuBL4Acsa_xlRiMvyojnK7hZIOJQNTCuqkJNtN_tcRz7MvyojnK7hZIOJQNTCuBL4Acs45oV_7MvyojnK7hZIOdX7TqUoANcYanGNzcTBJSQEeMvyojnK7hZIOl2d7yenGNzcTkNMYVMMvyojnK7hZIOl2d7yeoFpQrXDg6osSMvyojnK7hZIOoANcYa-9r89jE-a4KrMvyojnTJzg3poTfxehoxMRTul2d7ye-9r89jBHjmBSMvyojnTJzg3poTfxehoxMRTuoANcYao5igVPomr8xrMvyojnK7hZIOl2d7yeypHxgI9_nordMvyojnTJzg3poTfxehoxMRTuzFdKB-oANcYadQdv6uJZTAWRMvyojnTJzg3poTfxehoxMRTul2d7yedQdv6uEmk7xeMvyojnTJzg3poTfxehoxMRTuoANcYapxGIygPjZCvmMvyojnK7hZIOl2d7yepxGIygJjxnVaMvyojnK7hZIOl2d7yepxGIygYB0-rHMvyojnK7hZIOl2d7yecQd_V7k0EvcSMvyojnTJzg3poTfxehoxMRTuoANcYaLkRUGTSYaR_cMvyojnK7hZIOl2d7yeLkRUGTLJ_cPfMvyojnK7hZIOoANcYarsXP_dUOurqdMvyojnTJzg3poTfxehoxMRTul2d7yersXP_dYv9LNSMvyojnTJzg3poTfxehoxMRTulMjdNZoANcYaIAN94CNt5LJJMvyojnK7hZIOl2d7yeIAN94CgVuKXxMvyojnK7hZIOl2d7yevvSbp7RVnKhoMvyojnK7hZIOoANcYaSbczkJj37Fa6MvyojnK7hZIODQ1KSPKE7aH2d4NqyJgSyVKMMvyojnK7hZIOoANcYaU_i9X3_XCF2uMvyojnTJzg3poTfxehoxMRTuoANcYa-CrSuKKYduT-MvyojnTJzg3poTfxehoxMRTuoANcYa8me1TndsEgE9MvyojnoxMRTuqV7IgNKE7aH2IoZJHpUlzPNKMvyojnK7hZIOKE7aH2r6goYPRE-5NLMvyojnK7hZIOCQhqbPUaiKGgU_LuKU-BO5VTMvyojnTJzg3poTfxehoxMRTuFU3t2IU_LuKUYYo_QhMvyojnTJzg3poTfxehoxMRTuUaiKGg1FipMP6PDlFbMvyojnTJzg3poTfxehoxMRTuUaiKGg9nqijUJ6MG4jMvyojnTJzg3poTfxehoxMRTuFU3t2I9nqijUjfe23vMvyojnTJzg3pKks5vVHpDursO9CPDeMvyojnTJzg3poTfxehoxMRTu1AO1T4uGiMowMvyojnTJzg3poTfxehoxMRTuoANcYa_hcwo4boT_l2MvyojnK7hZIO1AO1T4002E-zMvyojnTJzg3poTfxehoxMRTu1AO1T49-Y0SBMvyojnTJzg3poTfxehoxMRTuCYhBqlx3xj4UMvyojnK7hZIO1AO1T4Yn8NrFMvyojnTJzg3poTfxehoxMRTu1jBbhnUaiKGgjGJ_D-fup5MZMvyojnTJzg3poTfxehoxMRTuFU3t2IjGJ_D-fZiq7KMvyojnTJzg3poTfxehoxMRTuUaiKGgjzmyQQESzYliMvyojnTJzg3poTfxehoxMRTuFU3t2IjzmyQQ9AOKyBMvyojnTJzg3poTfxehoxMRTuoANcYazDef0_l_GbWzMvyojnK7hZIOKE7aH2cQDgTEQH1y3vMvyojnK7hZIOKE7aH2RqWZyFfUeC1-MvyojnK7hZIOJQNTCudSTOz343_nupMvyojnK7hZIOCgcqkvzF08raHxYEZ-6M5zIaTd1dccMvyojnTJzg3poTfxehoxMRTuUaiKGgjzmyQQESzYliMvyojnTJzg3poTfxehoxMRTuFU3t2IjzmyQQ9AOKyBMvyojnTJzg3poTfxehoxMRTuJzEDOzE0JV5qeYYMrLuLfVugGJbf2X0XOUocMvyojnTJzg3poTfxehoxMRTuPdRASH5_8JHVMvyojnTJzg3poTfxehoxMRTu0fsYpy_DCZ8MMvyojnTJzg3poTfxehoxMRTuXrTBOrgPLx06JkQupSMvyojnK7hZIOV0lkLIP-9t1G8YjmvGxQRzVdMvyojnK7hZIOF4pIZui11aXmMvyojnK7hZIOp5hD4aWBFM0pdyxkDiGo2F1xMt32rg-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
-     "at": [
-      "149-153",
-      "205-209",
-      "210-214",
-      "257-261",
-      "154-158",
-      "166-172",
-      "227-231",
-      "252-256",
-      "193-199",
-      "239-245",
-      "311-317",
-      "332-336"
-     ],
-     "other": {
-      "ab-3": "267-302",
-      "ohne-kind": "10-75,377-485,488-490",
-      "vorbei": "78-148,159-165,173-184,186-192,200-204,215-226,232-238,246-251,262-266,303-310,318-331,337-376"
-     }
-    },
-    "model": "haiku",
-    "events": [
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "MusikZauber für 6–15 Monate, Mi 10:00 (Winter 2026/27)",
-      "summary": "Singen und Musizieren mit Babys für Eltern und Kind. Acht Termine ab Anfang Dezember; Buchung über Formular.",
-      "topics": [
-       "musik",
-       "singen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "musik",
-      "age": {
-       "minMonths": 6,
-       "maxMonths": 15
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "10:00",
-       "end": "10:45",
-       "from": "2026-12-02",
-       "until": "2027-02-10"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "MusikZauber für 1–2 Jahre, Mi 09:00 (Winter 2026/27)",
-      "summary": "Singen und Musizieren für Kleinkinder mit Eltern. Acht Termine ab Anfang Dezember; Buchung über Formular.",
-      "topics": [
-       "musik",
-       "singen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "musik",
-      "age": {
-       "minMonths": 12,
-       "maxMonths": 24
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "09:00",
-       "end": "09:45",
-       "from": "2026-12-02",
-       "until": "2027-02-10"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "MusikZauber für 1–2 Jahre, Mi 15:00 (Winter 2026/27)",
-      "summary": "Singen und Musizieren für Kleinkinder mit Eltern am Nachmittag. Acht Termine ab Anfang Dezember; Buchung über Formular.",
-      "topics": [
-       "musik",
-       "singen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "musik",
-      "age": {
-       "minMonths": 12,
-       "maxMonths": 24
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "15:00",
-       "end": "15:45",
-       "from": "2026-12-02",
-       "until": "2027-02-10"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "MusikZauber für 2–3 Jahre, Mi 16:00 (Winter 2026/27)",
-      "summary": "Singen und Musizieren für Kkleinkinder mit Eltern. Acht Termine ab Anfang Dezember; Buchung über Formular.",
-      "topics": [
-       "musik",
-       "singen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "musik",
-      "age": {
-       "minMonths": 24,
-       "maxMonths": 36
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "16:00",
-       "end": "16:45",
-       "from": "2026-12-02",
-       "until": "2027-02-10"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "Babyzeichensprache für 6–18 Monate, Mo 09:00 (ab 30.11.)",
-      "summary": "Gebärden und Zeichen für Babys mit Eltern. Acht Termine ab Ende November; Buchung über Formular.",
-      "topics": [
-       "babysignal"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "babykurse",
-      "age": {
-       "minMonths": 6,
-       "maxMonths": 18
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "MO"
-       ],
-       "start": "09:00",
-       "end": "10:00",
-       "from": "2026-11-30",
-       "until": "2027-02-08"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "Babyturnen im BewegungsRaum 9–14 Monate, Fr 11:30 (Winter)",
-      "summary": "Turnen für Babys mit Eltern im BewegungsRaum. Sieben Termine ab 20. November; Buchung über Eversports.",
-      "topics": [
-       "bewegung",
-       "eltern-kind-turnen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "age": {
-       "minMonths": 9,
-       "maxMonths": 14
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Eversports"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "FR"
-       ],
-       "start": "11:30",
-       "end": "12:30",
-       "from": "2026-11-20",
-       "until": "2027-01-22",
-       "count": 7,
-       "skipHolidays": false,
-       "except": [
-        "2026-12-25",
-        "2027-01-01",
-        "2027-01-08"
-       ]
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "BewegungsNest 1,5–2,5 Jahre, Mi 15:30 (Winter 2026/27)",
-      "summary": "Bewegungsangebot für Kleinkinder mit Eltern. Acht Termine ab Anfang Dezember; Buchung über Formular.",
-      "topics": [
-       "bewegung",
-       "eltern-kind-turnen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "age": {
-       "minMonths": 18,
-       "maxMonths": 30
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "15:30",
-       "end": "16:30",
-       "from": "2026-12-02",
-       "until": "2027-02-10"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "BewegungsNest 2–3 Jahre, Mi 16:45 (Winter 2026/27)",
-      "summary": "Bewegungsangebot für Kinder ab 2 Jahren mit Eltern. Acht Termine ab Anfang Dezember; Buchung über Formular.",
-      "topics": [
-       "bewegung",
-       "eltern-kind-turnen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "age": {
-       "minMonths": 24,
-       "maxMonths": 36
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Formular auf der Seite"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "WE"
-       ],
-       "start": "16:45",
-       "end": "17:45",
-       "from": "2026-12-02",
-       "until": "2027-02-10"
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "Kleinkindturnen 12–24 Monate, Fr 10:15 (Winter)",
-      "summary": "Turnen für Kleinkinder mit Eltern im BewegungsRaum. Sieben Termine ab 20. November; Buchung über Eversports.",
-      "topics": [
-       "bewegung",
-       "eltern-kind-turnen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "age": {
-       "minMonths": 12,
-       "maxMonths": 24
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Eversports"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "FR"
-       ],
-       "start": "10:15",
-       "end": "11:15",
-       "from": "2026-11-20",
-       "until": "2027-01-22",
-       "count": 7,
-       "skipHolidays": false,
-       "except": [
-        "2026-12-25",
-        "2027-01-01",
-        "2027-01-08"
-       ]
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "Kleinkindturnen 22–36 Monate, Fr 09:00 (Winter)",
-      "summary": "Turnen für Kleinkinder mit Eltern im BewegungsRaum. Sieben Termine ab 20. November; Buchung über Eversports.",
-      "topics": [
-       "bewegung",
-       "eltern-kind-turnen"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "age": {
-       "minMonths": 22,
-       "maxMonths": 36
-      },
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Eversports"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "FR"
-       ],
-       "start": "09:00",
-       "end": "10:00",
-       "from": "2026-11-20",
-       "until": "2027-01-22",
-       "count": 7,
-       "skipHolidays": false,
-       "except": [
-        "2026-12-25",
-        "2027-01-01",
-        "2027-01-08"
-       ]
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "Yoga mit Baby mit Aerial-Einheit, Di 10:15 (Winter)",
-      "summary": "Yoga für Mamas mit Baby, mit einer Aerial-Einheit. Neun Termine ab 17. November; Buchung über Eversports.",
-      "topics": [
-       "yoga-mit-baby"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Eversports"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "TU"
-       ],
-       "start": "10:15",
-       "end": "11:15",
-       "from": "2026-11-17",
-       "until": "2027-01-26",
-       "count": 9,
-       "skipHolidays": false,
-       "except": [
-        "2026-12-29",
-        "2027-01-05"
-       ]
-      }
-     },
-     {
-      "providerId": "studio-herzschlag",
-      "venueId": "studio-herzschlag",
-      "title": "Pilates & Fitness mit Baby, Do 10:30 (Winter)",
-      "summary": "Pilates und Fitness für Mamas mit Baby, mit Aerial-Einheiten. Acht Termine ab 19. November; Buchung über Eversports.",
-      "topics": [
-       "fitness-mit-baby"
-      ],
-      "format": "kurs",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "url": "https://studioherzschlag.de/kurse-ab-september/",
-      "sourceUrl": "https://studioherzschlag.de/kurse-ab-september/",
-      "category": "bewegung",
-      "availability": {
-       "status": "unbekannt",
-       "note": "Buchung über Eversports"
-      },
-      "schedule": {
-       "kind": "weekly",
-       "weekdays": [
-        "TH"
-       ],
-       "start": "10:30",
-       "end": "11:30",
-       "from": "2026-11-19",
-       "until": "2027-01-28",
-       "count": 8,
-       "skipHolidays": false,
-       "except": [
-        "2026-12-24",
-        "2026-12-31",
-        "2027-01-07"
-       ]
-      }
-     }
-    ]
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T10:23:17+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4e183cf09bab792f",
+    "lines": "FxGdrvwB7KFTg1yh7JAiP9SDoxS9C1IhEb6qX5iKoHhv-lELs_Z7rVUaiKGgdaeayxObnO3-MvyojnTJzg3poTfxehoxMRTuFU3t2IdaeayxgeGhsgMvyojnTJzg3poTfxehoxMRTuUaiKGgq5oSar73xjrcMvyojnTJzg3poTfxehoxMRTuFU3t2Iq5oSarayJaKPMvyojnTJzg3poTfxehoxMRTuUaiKGgjBPetgPCC2MKMvyojnTJzg3poTfxehoxMRTuFU3t2IjBPetgTwxss2MvyojnTJzg3poTfxehoxMRTuoANcYaoTBgEbmEduOuMvyojnTJzg3poTfxehoxMRTuJQNTCuoTBgEb8I1WNcMvyojnTJzg3poTfxehoxMRTuoANcYaAd9zx3cNXnUGMvyojnK7hZIOJQNTCuAd9zx3rX34_KMvyojnK7hZIOqrEBFcLn5GGJoANcYabeNQWXNKeS9dMvyojnK7hZIOoANcYabeNQWXL72pZAMvyojnK7hZIOJQNTCubeNQWX7UKLclMvyojnK7hZIOJQNTCubeNQWX6Ib4nkMvyojnK7hZIOl2d7yebeNQWXnzvHbwMvyojnK7hZIOoANcYamkjMOBqrHoxXMvyojnK7hZIOoANcYaBL4Acsp82lnvMvyojnK7hZIOoANcYaBL4AcsUlCWA0MvyojnK7hZIOoANcYamkjMOB4V8VxEMvyojnK7hZIOJQNTCuBL4AcsIF1qVdMvyojnK7hZIOJQNTCuBL4Acsa_xlRiMvyojnK7hZIOJQNTCuqkJNtN_tcRz7MvyojnK7hZIOJQNTCuBL4Acs45oV_7MvyojnK7hZIOdX7TqUoANcYanGNzcTBJSQEeMvyojnK7hZIOl2d7yenGNzcTkNMYVMMvyojnK7hZIOl2d7yeoFpQrXDg6osSMvyojnK7hZIOoANcYa-9r89jE-a4KrMvyojnTJzg3poTfxehoxMRTul2d7ye-9r89jBHjmBSMvyojnTJzg3poTfxehoxMRTuoANcYao5igVPomr8xrMvyojnK7hZIOl2d7yeypHxgI9_nordMvyojnTJzg3poTfxehoxMRTuzFdKB-oANcYadQdv6uJZTAWRMvyojnTJzg3poTfxehoxMRTul2d7yedQdv6uEmk7xeMvyojnTJzg3poTfxehoxMRTuoANcYapxGIygPjZCvmMvyojnK7hZIOl2d7yepxGIygJjxnVaMvyojnK7hZIOl2d7yepxGIygYB0-rHMvyojnK7hZIOl2d7yecQd_V7k0EvcSMvyojnTJzg3poTfxehoxMRTuoANcYaLkRUGTSYaR_cMvyojnK7hZIOl2d7yeLkRUGTLJ_cPfMvyojnK7hZIOoANcYarsXP_dUOurqdMvyojnTJzg3poTfxehoxMRTul2d7yersXP_dYv9LNSMvyojnTJzg3poTfxehoxMRTulMjdNZoANcYaIAN94CNt5LJJMvyojnK7hZIOl2d7yeIAN94CgVuKXxMvyojnK7hZIOl2d7yevvSbp7RVnKhoMvyojnK7hZIOoANcYaSbczkJj37Fa6MvyojnK7hZIODQ1KSPKE7aH2d4NqyJgSyVKMMvyojnK7hZIOoANcYaU_i9X3_XCF2uMvyojnTJzg3poTfxehoxMRTuoANcYa-CrSuKKYduT-MvyojnTJzg3poTfxehoxMRTuoANcYa8me1TndsEgE9MvyojnoxMRTuqV7IgNKE7aH2IoZJHpUlzPNKMvyojnK7hZIOKE7aH2r6goYPRE-5NLMvyojnK7hZIOCQhqbPUaiKGgU_LuKU-BO5VTMvyojnTJzg3poTfxehoxMRTuFU3t2IU_LuKUYYo_QhMvyojnTJzg3poTfxehoxMRTuUaiKGg1FipMP6PDlFbMvyojnTJzg3poTfxehoxMRTuUaiKGg9nqijUJ6MG4jMvyojnTJzg3poTfxehoxMRTuFU3t2I9nqijUjfe23vMvyojnTJzg3pKks5vVHpDursO9CPDeMvyojnTJzg3poTfxehoxMRTu1AO1T4uGiMowMvyojnTJzg3poTfxehoxMRTuoANcYa_hcwo4boT_l2MvyojnK7hZIO1AO1T4002E-zMvyojnTJzg3poTfxehoxMRTu1AO1T49-Y0SBMvyojnTJzg3poTfxehoxMRTuCYhBqlx3xj4UMvyojnK7hZIO1AO1T4Yn8NrFMvyojnTJzg3poTfxehoxMRTu1jBbhnUaiKGgjGJ_D-fup5MZMvyojnTJzg3poTfxehoxMRTuFU3t2IjGJ_D-fZiq7KMvyojnTJzg3poTfxehoxMRTuUaiKGgjzmyQQESzYliMvyojnTJzg3poTfxehoxMRTuFU3t2IjzmyQQ9AOKyBMvyojnTJzg3poTfxehoxMRTuoANcYazDef0_l_GbWzMvyojnK7hZIOKE7aH2cQDgTEQH1y3vMvyojnK7hZIOKE7aH2RqWZyFfUeC1-MvyojnK7hZIOJQNTCudSTOz343_nupMvyojnK7hZIOCgcqkvzF08raHxYEZ-6M5zIaTd1dccMvyojnTJzg3poTfxehoxMRTuUaiKGgjzmyQQESzYliMvyojnTJzg3poTfxehoxMRTuFU3t2IjzmyQQ9AOKyBMvyojnTJzg3poTfxehoxMRTuJzEDOzE0JV5qeYYMrLuLfVugGJbf2X0XOUocMvyojnTJzg3poTfxehoxMRTuPdRASH5_8JHVMvyojnTJzg3poTfxehoxMRTu0fsYpy_DCZ8MMvyojnTJzg3poTfxehoxMRTuXrTBOrgPLx06JkQupSMvyojnK7hZIOV0lkLIP-9t1G8YjmvGxQRzVdMvyojnK7hZIOF4pIZui11aXmMvyojnK7hZIOp5hD4aWBFM0pdyxkDiGo2F1xMt32rg-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
+    "at": [
+     "149-153",
+     "205-209",
+     "210-214",
+     "257-261",
+     "154-158",
+     "166-172",
+     "227-231",
+     "252-256",
+     "193-199",
+     "239-245",
+     "311-317",
+     "332-336"
+    ],
+    "other": {
+     "ab-3": "267-302",
+     "ohne-kind": "10-75,377-485,488-490",
+     "vorbei": "78-148,159-165,173-184,186-192,200-204,215-226,232-238,246-251,262-266,303-310,318-331,337-376"
+    }
    },
-   "partsHash": "9db45cc5a1d2c9375b1f1575385c64979b5743bda545f07e340e1eaf70618558"
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://studioherzschlag.de/angebot/babymassage/": {
    "events": [
@@ -2138,7 +1228,7 @@
    "inputHash": "9ea488cee2a1e9154a8032eec482febe66d5d14d45aa9fa6e0486f8873ab31ed",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2342,7 +1432,7 @@
    "inputHash": "0187984828892b0075d91357c3b51e6d3bfa9359cf23649d6b93716ba918cc24",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-03T00:14:21+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2402,7 +1492,7 @@
    "inputHash": "cd5da538dc7436fe27ae4d858291ae5b7db4e3a0762fb71f8e82520dfb5b343a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2423,7 +1513,7 @@
    "inputHash": "e9c71dcfd2adb85cb6466c6ba9b65f45e86d0037769d833812c99a293f008afd",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2442,7 +1532,7 @@
    "inputHash": "3decfe1946fa1442bf7f85e336904d4406fb8443885f4254b8439593b406a60d",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2525,7 +1615,7 @@
    "inputHash": "649949a09757923a4712c61e6b0907d198a4e38203c6268e6bd732e589f68be7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2543,7 +1633,7 @@
    "inputHash": "ceabba5535a007872e8e8270493445e4c434f6037157f5aaab5f39f60dda5636",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2564,7 +1654,7 @@
    "inputHash": "ab7ab301cd46d72e3232a94a367bc74220a3395bb8aed28ff661e7d186a3009b",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -2789,7 +1879,7 @@
    "inputHash": "76ceca9d557eeeee017521db2b4cdb198b9b1eff5d68f36f6637d4b258110ef9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "frankenkids"

@@ -6,7 +6,7 @@
    "inputHash": "8bf2f99677488607cff7b346c120150107ced570e25cb0c1ec24d29c71d14d95",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -24,7 +24,7 @@
    "inputHash": "935dc3027a4de506c29a07e82a5ede7ae15bc0a1c756ef20a408ad288bfe7507",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -45,7 +45,7 @@
    "inputHash": "4a404d86bd00b17223a8128f730be9e9760399707d8a1152190216963b6c7213",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -63,7 +63,7 @@
    "inputHash": "f766ec1807051e841ed37eba400b8aa75a1af5b4d731ed3680980945555eb5c6",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -77,84 +77,30 @@
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html": {
-   "events": [
-    {
-     "providerId": "kindertheaterreihe-kuf",
-     "venueId": "kindertheaterreihe-kuf",
-     "title": "Theater »Morgen bestimme ich!« ab 3 Jahren (pohyb's und konsorten)",
-     "summary": "Clownesker Theaterstück über einen Streit zwischen Bär, Wiesel und Dachs, wer mitspielen darf. Dauer 40 Min. Die Vorstellungen laufen in mehreren Kulturläden; Reservierung per Mail oder Telefon beim jeweiligen Ort.",
-     "topics": [
-      "theater"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Kita-Gruppen 3 € pro Kind; Familienvorstellung 5 € pro Kopf; mit Nbg.-Pass 2,50 €",
-     "url": "https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html",
-     "sourceUrl": "https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html",
-     "category": "buehne",
-     "age": {
-      "minMonths": 36,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzanzeige; Reservierung per Mail oder telefonisch beim jeweiligen Kulturladen"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-15T10:00",
-        "end": "2027-02-15T10:40"
-       },
-       {
-        "start": "2027-02-16T10:00",
-        "end": "2027-02-16T10:40"
-       },
-       {
-        "start": "2027-02-17T10:00",
-        "end": "2027-02-17T10:40"
-       },
-       {
-        "start": "2027-02-17T15:00",
-        "end": "2027-02-17T15:40"
-       },
-       {
-        "start": "2027-02-18T14:30",
-        "end": "2027-02-18T15:10"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "78a8e0c69967586e391b44f4582ec355ed9edec1743903589f9997460a2c3c8d",
+   "events": [],
+   "inputHash": "b8e808ec386ed9c513a0b45f95c23a2e440648b436f2677c55ee9f004603427d",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-11T09:09:51+01:00",
-   "pending": {
-    "inputHash": "b8e808ec386ed9c513a0b45f95c23a2e440648b436f2677c55ee9f004603427d",
-    "read": {
-     "whole": "2026-12-28T09:08:48+01:00",
-     "excerpt": "d32ab80fbe588ccf",
-     "lines": "Thl-5pwB7KFTmLRCo3e0E1zUmLRCo31LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymzwdtWRbHiJQUwjkOt3oT5MnLcVTmLIcA53-zgFJqwHKrW5NlqqZpAyerA-E77kY2lCe-kbMS2-hxGMG7AtxnO0-HjCv3A2k87kY2lCT38fnjAM4eegyWQEvEDpmRHUNECBr27kY2lCDYQ_yRpfIjb7qglKD9bKTQhvad_8Zt7kY2lCgYhPaobeaPCt6fsMCzvAPNp9ndzslI7kY2lClilGcDCnmwymEHry-o6WrsYj3fTRDlDgtu3wvxDerwgLpzTC5VU4WBK_mlm9g1lxa6GEFiY7s5HUU67kY2lCwt-fhv2-hxGMigKbc4IctyeDz8c76N7kY2lCc-FdUW0sUtV3OAl-tZQcE10gP-gOso7kY2lCU8f0MTpfIjb73q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xODlZO6jZYKV_Un_jLdKOroasUip0xB-7kY2lCP2b28MCnmwym0nQI9AA5xmQxIsTRTJPYeD-QMYmNhJBMFuFR7i4zuPK_mlm9DesJX3qvradIV6tbSI7kY2lCgYhPaobgqCU8VCqDQkwuKWOS85Z-Ol7kY2lCq9fFREUZA_HjGR08ffkeEc5HiWpBotH0m-Tb7kY2lChau-0z",
-     "at": [],
-     "other": {
-      "ab-3": "13-47,50-87,90-114"
-     }
-    },
-    "model": "haiku",
-    "events": []
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T10:23:17+01:00",
+   "emptySince": "2026-12-28T10:23:17+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "Thl-5pwB7KFTmLRCo3e0E1zUmLRCo31LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymzwdtWRbHiJQUwjkOt3oT5MnLcVTmLIcA53-zgFJqwHKrW5NlqqZpAyerA-E77kY2lCe-kbMS2-hxGMG7AtxnO0-HjCv3A2k87kY2lCT38fnjAM4eegyWQEvEDpmRHUNECBr27kY2lCDYQ_yRpfIjb7qglKD9bKTQhvad_8Zt7kY2lCgYhPaobeaPCt6fsMCzvAPNp9ndzslI7kY2lClilGcDCnmwymEHry-o6WrsYj3fTRDlDgtu3wvxDerwgLpzTC5VU4WBK_mlm9g1lxa6GEFiY7s5HUU67kY2lCwt-fhv2-hxGMigKbc4IctyeDz8c76N7kY2lCc-FdUW0sUtV3OAl-tZQcE10gP-gOso7kY2lCU8f0MTpfIjb73q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xODlZO6jZYKV_Un_jLdKOroasUip0xB-7kY2lCP2b28MCnmwym0nQI9AA5xmQxIsTRTJPYeD-QMYmNhJBMFuFR7i4zuPK_mlm9DesJX3qvradIV6tbSI7kY2lCgYhPaobgqCU8VCqDQkwuKWOS85Z-Ol7kY2lCq9fFREUZA_HjGR08ffkeEc5HiWpBotH0m-Tb7kY2lChau-0z",
+    "at": [],
+    "other": {
+     "ab-3": "13-47,50-87,90-114"
+    }
    },
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_maerz.html": {
    "events": [],
    "inputHash": "dd52db773ce44860ac87d4a1f626644ecead423adf89443d3ca462243072eaf7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -172,7 +118,7 @@
    "inputHash": "457fb8e45a5d284d62fbe09bd2c7b9cb69da8679703a388e322309e45d64de29",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -191,7 +137,7 @@
    "inputHash": "4d2e4af9f6a288ecba03a488ca9f108907bb74e268f9a640b55ee0272440f0f9",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids",
