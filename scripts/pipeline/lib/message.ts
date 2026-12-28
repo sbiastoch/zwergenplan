@@ -68,6 +68,10 @@ function partLine({ kind, reading, part }: Question): string[] {
   ];
 }
 
+/** Ohne diesen Satz bestätigt das Modell meist die alte Angabe, auch gegen einen neuen Hinweis (Plan 0079, E5) */
+const NEW_EXCERPT =
+  "Der Katalogauszug ist neu, diese Angebote sind noch ohne ihn gelesen. Vergleiche jedes mit den Hinweisen (`hint`, `availability.how`): Widerspricht ihnen eine Angabe, ist das Angebot `geaendert`, auch wenn seine Zeilen gleich geblieben sind.\n";
+
 export function readMessage(
   question: Question,
   o: { excerpt: Provider; horizon: { from: string; to: string }; details?: string | undefined },
@@ -79,7 +83,9 @@ export function readMessage(
     `Heute: ${from}\nHorizont: ${from} bis ${to}\nRegion: ${REGIONS[o.excerpt.region].name} und Umgebung\nLesung: ${kind}`,
     ...partLine(question),
     `## Anbieter\n${JSON.stringify(messageExcerpt(o.excerpt), null, 1)}`,
-    ...(known.length > 0 ? [`## Bekannte Angebote\n${known.join("\n")}`] : []),
+    ...(known.length > 0
+      ? [`## Bekannte Angebote\n${reading.isExcerptNew ? NEW_EXCERPT : ""}${known.join("\n")}`]
+      : []),
     rows.flatMap((r) => r.shown ?? []).join("\n"),
     ...(o.details ? [o.details] : []),
   ].join("\n\n");

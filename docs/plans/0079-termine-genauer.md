@@ -69,7 +69,7 @@ Betrifft die 5 Angebote der Musikschule Nürnberg. Aus der Wochengruppe wird dad
 - **NüBad Flipper:** Die Programmseite ist eine Schnittstelle ohne Altersangaben. Der `hint` der Seite nennt die Altersgruppen von der Website (Baby 3 bis 12 Monate, Kleinkind 12 bis 24 Monate) mit Quelle und den genauen Kursnamen, denn „Kleinkinderschwimmen ab 2 Jahre“ ist ein anderer Kurs.
 - **Post SV, Kindersport:** Der `hint` sagt, dass Turnstunden ohne Buchung besucht werden und Nichtmitglieder ohne Anmeldung zur Probestunde kommen.
 
-Beides ist Wissen über den Anbieter und gehört in den Katalog (ADR 0049, Punkt 1). Ein Hinweis berichtigt eine falsche Lesung nicht verlässlich: Das Modell bestätigt oft die alte (Plan 0071, „Ergebnis der Umstellung“). Nach dem Lauf wird deshalb jedes betroffene Angebot nachgesehen.
+Beides ist Wissen über den Anbieter und gehört in den Katalog (ADR 0049, Punkt 1). Ein Hinweis allein berichtigt eine falsche Lesung nicht verlässlich: Das Modell bestätigt oft die alte (Plan 0071, „Ergebnis der Umstellung“). Ist der Katalogauszug ein anderer als bei der letzten Lesung, sagt die Nachricht deshalb ausdrücklich, dass die bekannten Angebote ihn noch nicht kennen und jedes damit zu vergleichen ist (`NEW_EXCERPT`, `lib/message.ts`). Gemessen am Kindersport des Post SV: ohne den Satz berichtigte das Modell 0 von 8 Gruppen, mit ihm 8 von 8, und die vier Schwimmkurse blieben, wie sie waren.
 
 ## Verworfen
 

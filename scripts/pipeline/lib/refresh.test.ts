@@ -226,6 +226,8 @@ describe("planRefresh: was das Modell gefragt wird", () => {
       const { known } = planOf(ctx(over));
       expect(known.since).toBeUndefined();
       expect([...known.asked]).toEqual([0, 1, 2, 3]);
+      // nur dann kennen die bekannten Angebote den Hinweis im Katalog noch nicht (Plan 0079, E5)
+      expect(known.isExcerptNew).toBe("excerpt" in over ? true : undefined);
     }
     expect(planOf(ctx({ prev: undefined })).known).toEqual({ events: [], asked: new Set() });
   });

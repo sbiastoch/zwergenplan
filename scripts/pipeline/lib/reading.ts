@@ -16,6 +16,8 @@ export interface Known {
   asked: ReadonlySet<number>;
   /** davon vermisste (`UnitState.kept`): Findet das Modell eines nicht, fragt niemand nach (Plan 0073, E4) */
   missed?: ReadonlySet<number>;
+  /** Der Katalogauszug ist ein anderer als bei der letzten Lesung */
+  isExcerptNew?: true;
   since?: {
     comparison: Comparison;
     /** Zeilen von heute, zu denen die letzte Lesung einen Grund nennt */

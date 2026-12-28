@@ -406,7 +406,12 @@ function knownOf(ctx: RefreshContext, page: Page, comparison?: Comparison): Know
   // Ist die Liste wieder vollständig, muss das Modell sich auch zu ihnen äußern
   const isPartial = isIncomplete(ctx.unit.ended, ctx.prev);
   const missed = new Set(events.flatMap((_, i) => (isKept(i) && isPartial ? [i] : [])));
-  const own = missed.size > 0 ? { events, missed } : { events };
+  const isExcerptNew = read !== undefined && read.excerpt !== page.excerpt;
+  const own = {
+    events,
+    ...(missed.size > 0 ? { missed } : {}),
+    ...(isExcerptNew ? { isExcerptNew: true as const } : {}),
+  };
   const isAsked = (event: RawEvent, i: number) =>
     (!comparison || isKept(i) || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);
   const asked = new Set(events.flatMap((event, i) => (isAsked(event, i) ? [i] : [])));
