@@ -3,135 +3,157 @@
  "units": {
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_oktober.html": {
    "events": [],
-   "inputHash": "bdca6ac9580b9f81493b056f5573339ee03dd05ee422885fdad37927776bb104",
+   "inputHash": "8bf2f99677488607cff7b346c120150107ced570e25cb0c1ec24d29c71d14d95",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "6Urw4DwB7KFTUviPN_e0E1zUUviPN_1LI22oj2lZmLEWBBPGjZw4snBONpDMThjfq9oSPqGVzatMoq9HCK8PmxmJnLx3e9Ox6MIZcFKrW5NlqqZpAyncTSZd7kY2lCe-kbMSqZZeSrg1lxa6GEFiY78Vrq8Q7kY2lCwt-fhvU0lPxnFhSO0QDpmRHUNECBr27kY2lCDYQ_yRvdiskRu5g5PQc9h6-f6mAANKdXFpIBqZZeSrZ6e1ZxbKTQhvad_8Zt7kY2lCgYhPaoS_c5QtOytlQEO0-HjCv3A2k87kY2lCT38fnjU0lPxnOAl-tZQcE10gP-gOso7kY2lCU8f0MTewc8qHl2jif8n_jLdKOroasU1AJs7B7kY2lCP2b28M4_kDYAGR08ffNAshi1iWpBotF6fqAO7kY2lCv8E36Q2Brm6_MtK2QEWBNy5RktWdCXc9h6-fmxmJnLx3e9OxS_c5QtigKbc4IctyeDz8c76N7kY2lCc-FdUW1GKATGOaO1DL9HkQZ5Q8U23xdtgX237kY2lC1c39xObmduCADesJX3eOsbdgV6tbSI7kY2lCIVPXmp",
+    "at": [],
+    "other": {
+     "ab-3": "12-97"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/imperia/md/kuf_kultur/bilder/kinderuni/aktuelles/flyer_kitheaterreihe_2026_27.pdf": {
    "events": [],
-   "inputHash": "4ab0112fa36a2b2dd028c1df359d5e153eba9de611718674908bf383ef9998e9",
+   "inputHash": "935dc3027a4de506c29a07e82a5ede7ae15bc0a1c756ef20a408ad288bfe7507",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "aiwLtOywbBzuSaHeNFhLEyV3qqZpAyGEFiY7IctyeDDpmRHUQ8U23xw6oJzmrHo9EhQgvLdLCho51EYXkmkkCho51EZ30K_sIr5TJXbKTQhvO0-HjCQcE10geOsbdgu39IXKL58_iFIr5TJXiWpBothCije4KXz9KaO1GrTEnjNYc4LlDRJ3pjJxS0qqZpAyigkq6wWBHNlwer15pdygJUFGRIrsFxgN9SavrHo9Eh02WWuJ4vHProygJUFGRIrsFxJWMo-GbKTQhvO0-HjCQcE10geOsbdgOroasUu39IXKL58_iF4vHProwuKWOSKXz9KaO1GrTE1SCTaMGEFiY7LKXwZfIctyeDo5T-URLlDRJ3IctyeDDpmRHUiWpBotgOIqbzv7ahg7qqZpAyLrLqyrkjE_IrDpmRHU0Bucqtl-9gj3Q8U23xh_a69MiTG7_xO0-HjCS2LXKATvOpRGOroasUWU79B48ryKPaQcE10gT1sTucGEFiY7eyUZoPxVGwBB3Qh8CVwuKWOSFm6Xu_sQ2Unl-30deMzvnyZRZFTGjwVyCsqQB0SVK5L_1BxVPd4lWuoebw6K4nQw0O-ozTwuQgvLdLCho51EYXkmkkCho51EZ30K_s0j4hK8ZRvRoATsz7PfGx_O1beOsbdgiszjnuGweoKIHza1Z1WRrbaGkgeXdUbKTQhvquHl3B35vGr7lP8XZpRUNJ5CP3m7e0GKw-c0Gxax31Bk4RxFLbJTutl9It_2H_oKy-1zm7sD2cT8_21mVHeXkh6So7SYyeAJL7dIzx40BpH97HhqixvOwURkJipn0-KRPGdx9ne9ejHYmp-kZ3c0DUHvNeRhB2DAhhVf6yv6WpJxkVhS2rohg1YAKw1vlcDDGgKIlFabE_M8_ab2OD-vRpyI71l2GP57faUPrdbZNUq1jX1eiJwU5cSPcV_ufB4srU6cEbQnaCMn6XIfYEftvQZkvpqqZpAyGEFiY7DpmRHUbG4fL0rHo9EhdPqIDM7EScqdBPW8PeCApANayXV1dFbKTQhvO0-HjCQcE10gOroasUiWpBot7mAsPIrHo9Eh7EScqdlRQ134nHH1n4IctyeDQ8U23xeOsbdgUGHnflqt929IL58_iFyILJK7czZWcqhEBwYZaD-JXSdOp0J83wRrJvtyWgJAFXjkFlYCggrpOZLLeUZFTGjwLu1zCqdPqIDMBPW8Pe-jVs2WqqZpAyGEFiY7O0-HjCIctyeDQcE10gQ8U23xZFTGjwdOp0J8DpmRHU3wRrJvbKTQhv2tR86v3PxgklfPh_AmhEBwYZdOp0J8iWpBoteOsbdgaWlZy2qn_cJTJKDW83LlDRJ3m2SlO-CVHaIfZFTGjw0TJi6JleuRpWgPjbgoUOK-Fp-ozTwuqqZpAyGEFiY7IctyeDQ8U23xQ8U23xDUxn6BrHo9EhleuRpWgPjbgoUOK-FpIRCilyd31-OtbKTQhvO0-HjCDpmRHUiWpBotOroasUuA6jD9-AFeU9KXz9KaO1GrTEUOK-FpIRCilyQcE10geOsbdg8RJDUQaWlZy2qn_cJTiydxiYmtF2ZtcDVqjPLa5Qhmev07YhqqZpAyO0-HjCDpmRHUbKTQhv-30deMwAgFIufPh_AmPtMCR1mtF2ZtcDVqjPLa5QhmkK1HptGEFiY7IctyeDQcE10gQ8U23xOroasUoN_voQrHo9EhPtMCR1eOsbdgkcQbccxBN0C9iWpBot",
+    "days": "65",
+    "at": [],
+    "other": {
+     "ab-3": "2-68,70-118,228-291",
+     "vorbei": "163-226",
+     "kein-kinderangebot": "69"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_november.html": {
    "events": [],
-   "inputHash": "a7fce2eb3eeb787fe07f77cc99886bde37001b29d249c60da9e81d40d210162e",
+   "inputHash": "4a404d86bd00b17223a8128f730be9e9760399707d8a1152190216963b6c7213",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "qb0t8TwB7KFT2yqEnFe0E1zU2yqEnF1LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymalxFWOdlPQfOyULpaM9brKy31PeqvoPQwnPrMaG_yBKrW5NlqqZpAyerA-E77kY2lCe-kbMSY7WdUZg1lxa6GEFiY78Vrq8Q7kY2lCwt-fhvQDJB2R4RskgGO0-HjCv3A2k87kY2lCT38fnjn6jNzJigKbc4IctyeDz8c76N7kY2lCc-FdUW36bHnzOAl-tZQcE10gP-gOso7kY2lCU8f0MTAhz3Pp3q7LMd9HkQZ5Q8U23xdtgX237kY2lC1c39xOCnmwymaCMn6XSbM2Y7zpdH_u9HCK8PYVVQW0TE7Bih36bHnzfCQoj7DpmRHUNECBr27kY2lCDYQ_yRAhz3PpZ6e1ZxbKTQhvad_8Zt7kY2lCgYhPaojswJJTl2jif8n_jLdKOroasU1AJs7B7kY2lCzZn9cvCnmwym1Zb-pftCbufBUv67-10saPp1RvJBD0QDJB2RTJHZYKkeEc5HiWpBotH0m-Tb7kY2lCv8E36Q36bHnzDesJX3eOsbdgV6tbSI7kY2lCIVPXmpCnmwymzwdtWR2PC9kZwjkOt3tAT1yRhfJMpCcA53-zZeH-X_Q5MOFPLlDRJ3n-1O8j",
+    "at": [],
+    "other": {
+     "ab-3": "13-54,56-80,82-99,101-110"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_januar.html": {
    "events": [],
-   "inputHash": "de79e063d6bc45935797945959549b22db1183af808023e3575bfd2c15b37451",
+   "inputHash": "f766ec1807051e841ed37eba400b8aa75a1af5b4d731ed3680980945555eb5c6",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "rifj2swB7KFTy7C5qve0E1zUy7C5qv1LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymq6kEA7Kan3Bg9GH9O7MB3Oz8KsU5EbkGqN1dGitQSFWjRAtaKrW5NlqqZpAyerA-E77kY2lCe-kbMSi2R5gALweT23GEFiY78Vrq8Q7kY2lCwt-fhv1mlQVfigKbc4IctyeDucrLaF7kY2lCc-FdUWFyG4oi3q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xO5I5g8n3q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xOCnmwymk6Ia4kFIUdzj5mODhx8dISylMYmNhJlWodv0FlD73Hi2R5gAqglKD9bKTQhvad_8Zt7kY2lCgYhPao1mlQVfG7AtxnO0-HjCv3A2k87kY2lCT38fnjFyG4oiFhSO0QDpmRHU19ZKkY7kY2lCDYQ_yR7vsZy5lYD8pfkeEc5HiWpBotH0m-Tb7kY2lCv8E36Qt-aXFQ4DYT17QfkZtYOroasUip0xB-7kY2lCzZn9cvCnmwymBPJ8UZBVB9U0lJvsG-GAQqUmUeDTtrePnI8gFyG4oiC__wZrQcE10gP-gOso7kY2lCU8f0MT7vsZy5DesJX3eOsbdgV6tbSI",
+    "at": [],
+    "other": {
+     "ab-3": "13-107"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html": {
-   "events": [
-    {
-     "providerId": "kindertheaterreihe-kuf",
-     "venueId": "kindertheaterreihe-kuf",
-     "title": "Theater »Morgen bestimme ich!« ab 3 Jahren (pohyb's und konsorten)",
-     "summary": "Clownesker Theaterstück über einen Streit zwischen Bär, Wiesel und Dachs, wer mitspielen darf. Dauer 40 Min. Die Vorstellungen laufen in mehreren Kulturläden; Reservierung per Mail oder Telefon beim jeweiligen Ort.",
-     "topics": [
-      "theater"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Kita-Gruppen 3 € pro Kind; Familienvorstellung 5 € pro Kopf; mit Nbg.-Pass 2,50 €",
-     "url": "https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html",
-     "sourceUrl": "https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_februar.html",
-     "category": "buehne",
-     "age": {
-      "minMonths": 36,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzanzeige; Reservierung per Mail oder telefonisch beim jeweiligen Kulturladen"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-02-15T10:00",
-        "end": "2027-02-15T10:40"
-       },
-       {
-        "start": "2027-02-16T10:00",
-        "end": "2027-02-16T10:40"
-       },
-       {
-        "start": "2027-02-17T10:00",
-        "end": "2027-02-17T10:40"
-       },
-       {
-        "start": "2027-02-17T15:00",
-        "end": "2027-02-17T15:40"
-       },
-       {
-        "start": "2027-02-18T14:30",
-        "end": "2027-02-18T15:10"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "78a8e0c69967586e391b44f4582ec355ed9edec1743903589f9997460a2c3c8d",
+   "events": [],
+   "inputHash": "b8e808ec386ed9c513a0b45f95c23a2e440648b436f2677c55ee9f004603427d",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-11T09:09:51+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T10:23:17+01:00",
+   "emptySince": "2026-12-28T10:23:17+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "Thl-5pwB7KFTmLRCo3e0E1zUmLRCo31LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymzwdtWRbHiJQUwjkOt3oT5MnLcVTmLIcA53-zgFJqwHKrW5NlqqZpAyerA-E77kY2lCe-kbMS2-hxGMG7AtxnO0-HjCv3A2k87kY2lCT38fnjAM4eegyWQEvEDpmRHUNECBr27kY2lCDYQ_yRpfIjb7qglKD9bKTQhvad_8Zt7kY2lCgYhPaobeaPCt6fsMCzvAPNp9ndzslI7kY2lClilGcDCnmwymEHry-o6WrsYj3fTRDlDgtu3wvxDerwgLpzTC5VU4WBK_mlm9g1lxa6GEFiY7s5HUU67kY2lCwt-fhv2-hxGMigKbc4IctyeDz8c76N7kY2lCc-FdUW0sUtV3OAl-tZQcE10gP-gOso7kY2lCU8f0MTpfIjb73q7LMdLIwQ9lQ8U23xdtgX237kY2lC1c39xODlZO6jZYKV_Un_jLdKOroasUip0xB-7kY2lCP2b28MCnmwym0nQI9AA5xmQxIsTRTJPYeD-QMYmNhJBMFuFR7i4zuPK_mlm9DesJX3qvradIV6tbSI7kY2lCgYhPaobgqCU8VCqDQkwuKWOS85Z-Ol7kY2lCq9fFREUZA_HjGR08ffkeEc5HiWpBotH0m-Tb7kY2lChau-0z",
+    "at": [],
+    "other": {
+     "ab-3": "13-47,50-87,90-114"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_maerz.html": {
    "events": [],
-   "inputHash": "8016b3cd77e55c5a0d123cb7de5ce2070f4807f027d7731445a185657337ce7e",
+   "inputHash": "dd52db773ce44860ac87d4a1f626644ecead423adf89443d3ca462243072eaf7",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "UAsbRYwB7KFTH-zka7e0E1zUH-zka71LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwym6JOBAkLQ6AL7UjNv44tAT1yRv2LcuQu6e79XnM5ydPKrW5NlqqZpAy2FWmee7kY2lCe-kbMSRBsWxGUynGeaGEFiY78Vrq8Q7kY2lCwt-fhvigV4GpigKbc4IctyeDz8c76N7kY2lCc-FdUWAPKJ_8FhSO0QDpmRHUNECBr27kY2lCDYQ_yRlVT41-OaO1DL9HkQZ5Q8U23xdtgX237kY2lC1c39xOCnmwymwb3g9gJTgQs4OfSSmTMYmNhJM28s64stKBJYRBsWxGCdUoTabKTQhvad_8Zt7kY2lCgYhPaoigV4Gp4RskgGO0-HjCv3A2k87kY2lCT38fnjAPKJ_8C__wZrQcE10gP-gOso7kY2lCU8f0MTuBQBBQDesJX3qvradIV6tbSI7kY2lCIVPXmpCnmwymCO91ljtB4tFG8f_u2R0OPIfS9brKy3S1YLFv5DV_P_uBQBBQTJHZYKkeEc5HiWpBotH0m-Tb7kY2lCv8E36Qy0AmXT6fsMCzvAPNp9ndzslI7kY2lClilGcDCnmwymBPJ8UZBVB9U0Crrh60GAQqUmUeDTtrePnI8gvSJYEWQ5MOFPLlDRJ3n-1O8j",
+    "at": [],
+    "other": {
+     "ab-3": "13-111"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_april.html": {
    "events": [],
-   "inputHash": "8660badd5b114d06a165c44ff9a6e28b48c83a4e3ebab4276aad649d45a9760b",
+   "inputHash": "457fb8e45a5d284d62fbe09bd2c7b9cb69da8679703a388e322309e45d64de29",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "VJ14T4wB7KFTh0tofQe0E1zUh0tofQ1LI22oj2lZmLEWBBPGjZw4snBONpDMCnmwymPZTq-V_UsFRchtTP_7gHOrXlE4lgWjKsU5EblhG53tbbweq2nf29B6KrW5NlqqZpAyerA-E77kY2lCe-kbMSCnmwymLGcW8LmQeSROdAAM6TGZHQ1SKsU5EbnfVe4c5EBfIhUhUDrSigKbc4IctyeDz8c76N7kY2lCc-FdUW0pmude8KmGy9DpmRHUNECBr27kY2lCDYQ_yRKeidhlCQVbOqkeEc5HiWpBotH0m-Tb7kY2lCv8E36QCnmwymgOIqbziuSu5Oky9jEoKqiSNpMYmNhJo6TI0H36R9thoQ1dAiZ6e1ZxbKTQhvad_8Zt7kY2lCgYhPaoVLxGDR4RskgGO0-HjCv3A2k87kY2lC0dt97U0pmudeOAl-tZQcE10gP-gOso7kY2lCU8f0MTKeidhlDesJX3eOsbdgV6tbSI7kY2lCIVPXmpIc_ASJ4DYT17QfkZtYOroasUip0xB-7kY2lCP2b28MCnmwymCO91ljtB4tFG8f_u2R0OPIfS9brKy3S1YLFv5DV_P_VLxGDRF_YukxwuKWOS85Z-OlCnmwymBPJ8UZBVB9U0Crrh60GAQqUmUeDTtrePnI8g0pmudeg1lxa6GEFiY78Vrq8Q",
+    "days": "54,59",
+    "at": [],
+    "other": {
+     "ab-3": "11-114"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
    "events": [],
-   "inputHash": "6b827596ad3c638dec7094380e5920ad4d6543ae06ca44cd70814c7cab6e1cb2",
-   "dated": {
-    "2027-01-30": "5c2271806d26aa87be22be475b96e280e24a794e355ff717abae082e437c5ff6",
-    "2027-02-03": "2c951c93a00b8c051b7bebc5f99f13bc1ed38f007fd38c136c7a03986f89f708",
-    "2027-03-10": "6bc59e132e35383e0091715dcb80143b2111c7e1fdbfecd1c3a82844a93d058f",
-    "2027-04-07": "13ede802b3fcce21448472b1aad479d318fc79417ed3c09619ae9715530ea3f6"
-   },
+   "inputHash": "4d2e4af9f6a288ecba03a488ca9f108907bb74e268f9a640b55ee0272440f0f9",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [
     "frankenkids",
     "stadt-vk"
    ],
-   "partsHash": "95612daf4169a04475e8227dabcdc442e3d5fd09d8297d295aea1f926a59ad5a"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d32ab80fbe588ccf",
+    "lines": "oEhyuPn-d-mJpTE_dI2ift9V5Ly6xz2_AoYkFkv8xBafNtHXR7vPuQcpLCsqJyl97Q",
+    "at": [],
+    "other": {
+     "ab-3": "2-3,10-11",
+     "ohne-kind": "4-9"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

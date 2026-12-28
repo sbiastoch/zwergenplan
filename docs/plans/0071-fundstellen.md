@@ -1,11 +1,11 @@
 # Plan 0071 – Fundstellen: Was auf der Seite gleich bleibt, bleibt auch im Bestand gleich
 
-Status: in Umsetzung
+Status: in Umsetzung (seit 2026-12-28 live, Commit `046d36c4`; offen sind nur die drei Nächte vom 29. bis 31.12., Abnahme 7 und 8)
 Datum: 2026-12-27
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`). Ersetzt dort Stufe 2, Punkt 1 (fester Leser), aus Stufe 3 die Zitate als Beleg, Stufe 4 (Abgleich mit dem Bestand) und aus Stufe 5 das monatliche Nachlesen leerer Seiten.
 - Plan 0069 (`docs/plans/archiv/0069-fester-leser-und-schluessel.md`): Der Leser wird zurückgebaut (E1).
-- Plan 0070 (`docs/plans/0070-kurse-ohne-ende.md`): Teil B geht zusammen mit der Umstellung live (Abschnitt „Umstellung“).
+- Plan 0070 (`docs/plans/archiv/0070-kurse-ohne-ende.md`): Teil B geht zusammen mit der Umstellung live (Abschnitt „Umstellung“).
 - ADR 0022 (stabile IDs), 0026 (Daten entstehen automatisch), 0033 (Crawling), 0041 (ID-Gate), 0043 (sieben Kategorien), 0044 (Ruhe), 0046 (Bestand erinnert sich), 0047 (fester Leser), 0048 (nur belegte Termine). Neu: ADR 0049.
 
 „FBS“ steht für die Evangelische Familien-Bildungsstätte Nürnberg, Katalog-ID `fbs-nuernberg`.
@@ -358,6 +358,7 @@ Plan 0070 holte die Kursseiten nur, wenn sich die Liste änderte. Mit Fundstelle
 | Es gibt sie nicht mehr (404) | Der Lauf fragt nach ihrem Angebot. Steht es weiter auf der Liste, verlinkt es danach die Liste. |
 
 - Kam eine Seite in der Lesung nicht vor, weil sie gestört war, fragt der Lauf nach ihrem Kurs, sobald sie wieder da ist.
+- **Nachtrag vom 28.12.: Verlinkt die Antwort die Liste, ordnet der Code die Detailseite zu** (`ownPage` in `compose.ts`). Es gilt die Seite, die als einzige den ersten Tag des Kurses nennt und in einer Zeile Wochentag, Beginn und Ende, und nur, wenn sie zu keinem anderen Kurs der Liste passt. Sonst bleibt der Link, wie er ist. War die Seite der letzten Lesung unbekannt, gelten deren Termine nicht als geprüft, auch wenn das Modell sie mit `gleich` bestätigt.
 - Was an den Detailseiten nicht stimmt (`detailsFailing`), berechnet der Lauf jede Nacht neu aus dem Abruf, statt es aus der letzten Lesung mitzuschleppen.
 - Damit entfallen zwei Sonderregeln aus Plan 0070: die eigene Fassung bei fehlenden Seiten und die neue Lesung nach `grenze` oder Einbruch.
 
@@ -379,7 +380,7 @@ Jeder Schritt endet mit grünem `pnpm verify`. E2E lokal nach `CLAUDE.md`; A än
 - **B – Reihen und reine Module** (E2 bis E8): `series.ts`, `lines.ts`, `passages.ts`, `reading.ts`, `view.ts`, `answer.ts`, `source-fields.ts`, `complaints.ts`, `evidence.ts`, `place-evidence.ts`, `compose.ts`, `check-offers.ts`, `message.ts` mit ihren Tests, dazu `split.ts`, `stated-start.ts`, `schedule.ts`, `text-dates.ts`, `relevance.ts`, `details.ts`, `normalize.ts` und die Warteseite in `fetch.ts`.
 - **C – Umstellung des Ablaufs** (E3, E9, E10, E12): `run-reading.ts`, `refresh.ts`, `raw.ts`, `io/refresh.ts`, `io/extract.ts`, `io/llm.ts`, ID-Gate, Anleitungen, Eval. Die Eval-Fälle mit Kalender bekommen den neuen Text, umgerechnet mit derselben Funktion. Lassen sich B und C wegen `knip` nicht trennen (ungenutzter Code), werden sie ein Commit.
 - **D – Bericht, Kommando, Workflow, Doku** (E13): `--neu-lesen`, `neu_lesen` und `stand`, `pipeline extract --from`, `docs/architecture.md`, ADR 0049 mit Nachträgen, der Skill, `docs/ideas.md`. Die Ferien haben einen eigenen Plan (0072) und einen eigenen Commit.
-- **E – Prüfen und umstellen:** `/arch-review`, Trockenläufe, Vergleich von Hand, Fast-Forward nach `main`, Umstellungslauf.
+- **E – Prüfen und umstellen:** `/arch-review`, Trockenläufe, Vergleich von Hand, Fast-Forward nach `main`, Umstellungslauf. Danach wird die erste Nacht im neuen Format der Testfall für die ID-Kontinuität (`scripts/pipeline/freeze-id-continuity.ts`): Die Nacht vom 19.11. kennt noch keine Fundstellen, und künftige Änderungen am Build sollen die IDs auch im neuen Format nicht verlieren.
 - **F – Drei Nächte beobachten** (Abnahme 7 und 8).
 - **G – Kontrolllesung** (E11): ersetzt durch Plan 0076, spätestens Ende Februar 2027.
 
@@ -490,6 +491,25 @@ Lauf `52101661457` vom 2026-12-27, Code `115a761f`, drei Stunden später und zum
 | Archiv der Rohseiten | lässt sich öffnen, 189 Seiten |
 
 **Eine Seite ohne Neues brauchte trotzdem das Modell** (drei Aufrufe, Ergebnis unverändert). Die FBS ordnet Kurse mit demselben ersten Tag bei jedem Abruf anders. Zur Fundstelle des Treffs „Krabbelkäfer“ gehört ein Satz aus dem Nachbarkurs, und der stand jetzt darunter statt darüber. Die Reihenfolge bleibt trotzdem Bedingung: Das obere Stück kann eine Überschrift sein, und dann wäre das Angebot jetzt ein anderes. Es ist selten: In den simulierten Nächten hatten 11 von 196 Lesungen keine neue Zeile.
+
+## Ergebnis der Umstellung
+
+Am 2026-12-28 ging der neue Ablauf auf `main` live, nach einer Generalprobe über zwei Trockenläufe vom selben Morgen (`52201703893` und, auf dessen Stand, `52208466004`).
+
+| | erste Nacht, Lauf `52252355959` | zweite Nacht, Lauf `52261618354` |
+|---|---|---|
+| Gelesen | 179 Seiten ganz | 3 Seiten ganz, alle nach einer Korrektur im Katalog |
+| Aufwand | 246 Aufrufe, 51 Minuten, 1,92 $ | 6 Aufrufe, 11 Minuten, 0,09 $ |
+| Angebote | 366 → 383. Vier fallen weg, 21 sind neu. | 383 → 378. Sieben fallen weg, zwei sind neu. |
+| Termine | 6.460 → 7.495 | 7.495 → 7.436 |
+| ID-Gate | hielt eine Seite, eine Dublette beim CVJM (seit der zweiten Nacht hingenommen, `data/id-hinnehmen.yaml`) | hielt nichts |
+
+- **Weg in der ersten Nacht:** drei Reihen von Eva Kauper und die `MilchZeit`-Seite der FBS (E1), beides wie im ersten Trockenlauf erklärt.
+- **Weg in der zweiten Nacht:** die fünf Vorstellungen von „Morgen bestimme ich!“ („Ab 3 Jahren“), die Dublette beim CVJM und eine Babymassage aus einem abgelaufenen Flyer.
+- **Was sich auf der Seite nicht geändert hat, blieb stehen.** Von 376 Angeboten, die beide Nächte haben, sind 365 in jeder Angabe gleich, samt den Hinweisen zu Ferien und Feiertagen (Abnahme von Plan 0072). Die übrigen elf gehören zu den Seiten, die der Einbruchschutz in der ersten Nacht zurückgehalten hatte. Drei Gruppen in Langwasser und St. Johannis und der Mini-Club des CVJM gleichen jetzt Tag für Tag ihrem Kalender. Sechs Kurse bei Studio Herzschlag enden jetzt am genannten letzten Tag; ihre genannten acht Einheiten gehen in keiner Lesart auf, deshalb stehen der 30.12. und der 6.1. mit dem Hinweis „nachfragen“ da.
+- **Drei Lesefehler der ersten Nacht,** im Vergleich mit dem Trockenlauf gefunden: Zwei Kurse „Sinneszauber“ fehlten, und eine Babymassage kam aus einem Flyer von 2026. Beides ist über den Katalog behoben. Beim Post SV zeigten vier Schwimmkurse 13 statt 10 Termine; das behebt der Code (nächster Absatz).
+
+**Der Fehler beim Post SV war grundsätzlicher Art.** Die Zahl der Termine steht nur auf der Detailseite. Welche das ist, erkannte der Code allein am `url` des Angebots, und das setzt das Modell. Nannte es die Liste, sah der Code die Detailseite nicht und konnte die fehlende Anzahl nicht nachtragen: In fünf ganzen Lesungen war das bei 12 von 20 Kursen so, und acht davon bekamen drei Termine zu viel. Ein Hinweis im Katalog half nicht verlässlich. Beim ersten Versuch bestätigte das Modell alle vier Kurse mit `gleich`, beim zweiten, der den Fehler beim Namen nannte, berichtigte es zwei. Jetzt ordnet der Code die Seite selbst zu (E14, Nachtrag). Auf den echten Seiten nachgespielt ergibt das bei allen vier Kursen genau 10 Termine, auch wenn das Modell nur `gleich` sagt; bei Evi Reich und der VHS Fürth bleibt jeder Termin gleich. Im Live-Lauf ohne den Hinweis (`52270520624`, Stand `c36933ee`) zeigen alle vier Kurse 10 Termine und ihre eigene Seite, mit denselben IDs, und bei allen anderen Angeboten blieb jeder Termin gleich.
 
 ## Risiken
 

@@ -35,19 +35,29 @@
       "end": "09:45",
       "from": "2027-04-06",
       "until": "2027-05-11",
-      "skipHolidays": false,
       "except": [
        "2027-04-13"
       ]
      }
     }
    ],
-   "inputHash": "3cb3590ffb1470a19a4873e20e82f5c76ada1c3ef956b158b089dc2d9d31015d",
+   "inputHash": "17e49db6e6aa4b2bf07a5b93baea74d9794eb0832f369a5bb7622a773b13655e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-17T08:48:05+01:00",
-   "partsHash": "bb9d6fde7e81c173cbc00f829ce7d140fffc7ecaefde6f88961af01e5c6d26bb"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "0816dfcd5f1191cb",
+    "lines": "-onbj4wB7KFTgZpaoACLyNvynf70hSetv_PFs0yZJNaEiIwOB-PCcsLdWJau4TlgkMd7VZmkLvLQnjYjRgP9vAobpee-Zo619GcSPrWClnU0t8aFkjKTD2bbwxpD6gtYT7M3ljLUT-XhRF0VUEvYctKQNeeEASnJJ8b5P4x9Bfozdj6Uw88eOXPgIueUC-NWOXPgIuP-13S2JR7EXdhEQbD2b2fPPVS5Eu636j6Xv-6DvNPxaAYnLJYkU5-OBfp0xiYIpZqrdM0gdcc7BW1VMkRjafePaFYe8FEIpPjmCN3qX9o410CwMkmoOkLEz356wHhmjdZ346t2gzpHPZDRjadNmU-bLJ-O0vapdgRq",
+    "at": [
+     "42-49"
+    ],
+    "other": {
+     "ohne-kind": "12-41"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

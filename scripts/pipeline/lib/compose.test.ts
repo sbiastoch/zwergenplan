@@ -250,6 +250,65 @@ describe("compose: bekannte Angebote", () => {
     expect(endOf("https://beispiel.de/massage", details.split("\n\n")[0])).toBeUndefined();
   });
 
+  describe("nennt die Antwort die Liste statt der Detailseite", () => {
+    const [ONE, TWO] = ["https://beispiel.de/kurs?id=1", "https://beispiel.de/kurs?id=2"];
+    const page = [
+      ...HEAD,
+      "Baby 3–6 Monate",
+      "freitags 10.45–11.15 Uhr",
+      "Baby 6–12 Monate",
+      "freitags 11.15–11.45 Uhr",
+    ];
+    const about = (n: number, url: string, time: string) =>
+      `## Seite ${n}: ${url} (html)\n15.01.2027\n09.04.2027\nFreitag ( ${time} )\n10 Einheiten`;
+    const both = [about(2, ONE, "10:45 – 11:15"), about(3, TWO, "11:15 – 11:45")].join("\n\n");
+    const off = ["2027-02-12", "2027-03-26", "2027-04-02"];
+    const freeDays = Object.fromEntries(off.map((day) => [day, "Ferien"]));
+    const course = (title: string, start: string, end: string, url = TEST_PAGE) => {
+      const until = { from: "2027-01-15", until: "2027-04-09" };
+      const schedule = { kind: "weekly" as const, weekdays: ["FR" as const], start, end, ...until };
+      return rawEvent(title, { format: "kurs", url, schedule });
+    };
+    const early = course("Baby 3–6 Monate", "10:45", "11:15");
+    const late = course("Baby 6–12 Monate", "11:15", "11:45");
+    /** Bekannte Angebote auf einer ganz neu gelesenen Seite, zu denen das Modell nur `gleich` sagt */
+    const reread = (events: RawEvent[], details: string) => {
+      const known = Object.fromEntries(events.map((_, i) => [i, same(i === 0 ? "3-4" : "5-6")]));
+      const reading = { ...firstReading(page), events, asked: new Set(events.keys()) };
+      return compose([answer({ known })], reading, { ...ctx, freeDays, details });
+    };
+    const read = (r: ReturnType<typeof compose>) => r.offers.map(({ event }) => [event.url, event.schedule]);
+
+    it("findet der Code sie an Tag und Uhrzeit und liest die Anzahl dort", () => {
+      const fitted = (e: RawEvent) => ({ ...e.schedule, count: 10, skipHolidays: false, except: off });
+      const wanted = [
+        [ONE, fitted(early)],
+        [TWO, fitted(late)],
+      ];
+      const known = reread([early, late], both);
+      expect(read(known)).toEqual(wanted);
+      expect(known.notes).toEqual([
+        `K1 („${early.title}“): Detailseite nach Tag und Uhrzeit ${ONE}`,
+        `K2 („${late.title}“): Detailseite nach Tag und Uhrzeit ${TWO}`,
+      ]);
+      const events = [early, late].map((e, i) => newOffer(e.title, i === 0 ? "3-4" : "5-6", e));
+      const fresh = compose([answer({ events })], firstReading(page), { ...ctx, freeDays, details: both });
+      expect(read(fresh)).toEqual(wanted);
+    });
+
+    it("bleibt der Link im Zweifel, wie er ist", () => {
+      const only = about(2, ONE, "10:45 – 11:15");
+      // Zwei Kurse zur selben Zeit, aber nur eine Seite; oder zwei Seiten zu einem Kurs
+      const twin = { ...early, title: "Baby 3–6 Monate, Bahn 2" };
+      expect(read(reread([early, twin], only))).toEqual([early, twin].map((e) => [TEST_PAGE, e.schedule]));
+      const doubled = [only, about(3, TWO, "10:45 – 11:15")].join("\n\n");
+      expect(read(reread([early], doubled))).toEqual([[TEST_PAGE, early.schedule]]);
+      // Seine Seite fehlt nur heute
+      const linked = { ...early, url: "https://beispiel.de/kurs?id=9" };
+      expect(read(reread([linked], only))).toEqual([[linked.url, linked.schedule]]);
+    });
+  });
+
   it("ob ein Kurs schon läuft, sagt seine eigene Detailseite, nicht die eines anderen", () => {
     const details = [
       "## Seite 2: https://beispiel.de/pekip (html)\nEinstieg jederzeit",

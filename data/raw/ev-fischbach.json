@@ -2,137 +2,43 @@
  "version": 2,
  "units": {
   "seite:https://www.evangelische-termine.de/ical?vid=556": {
-   "events": [
-    {
-     "providerId": "ev-fischbach",
-     "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe (Kinder 3 Monate bis 3 Jahre)",
-     "summary": "Treffen für Eltern mit Kindern von 3 Monaten bis 3 Jahren im Haus der Begegnung. Im Kalender steht bislang nur der Termin am 17.12.2026; Anmeldung, Kosten und weitere Termine bitte beim Veranstalter erfragen.",
-     "topics": [
-      "krabbelgruppe",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8121955.html",
-     "sourceUrl": "https://www.evangelische-termine.de/ical?vid=556",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Angabe zu Plätzen im Kalender; beim Veranstalter nachfragen"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-17T09:30",
-        "end": "2026-12-17T10:30"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "0d786924c6f71bec5dc879f39c8ed104c247624126309ab6770b95fd7b007770",
-   "dated": {
-    "2026-12-27": "79b7eb711a1e8d5abe85d4e4f9b28505bd2804f459ced8a84cdc9acdbbb637ad",
-    "2026-12-31": "32f9e8b0d3b981e095a3105f8187e9df74f278884eb5ba6e2c15882c3ff52760",
-    "2027-01-01": "48ea430b0f73cc55d437d891952720f00b834b4637c4fd446b0822e482b3de5a",
-    "2027-01-03": "afc084a91f0a105d6e0ec0397bced667bb11dbdaf95427b9eae3c84402ce6770",
-    "2027-01-06": "a9ae1363b328fe4943fa1e152509f185c37efd1d4a8cf17ce4380bd8a86c7973",
-    "2027-01-09": "996f3331dbb4e09abd0e5d6378f6f2113bb86f9d4571f3b6ac0d354e57b15a71",
-    "2027-01-10": "906e6bf532da797ebcc921650f49ac6b689bcef7aa9ab1a6cc68a3fbe22cb7d9",
-    "2027-01-13": "482fd549a50d9aa52fb37e362aadfed7be9485f78c0b7d45e3e2e30a7bf240d2",
-    "2027-01-17": "fc278f67eaf0d6c64f12b7299517f01216d5eeb7b698e8403bddc91c603efced",
-    "2027-01-21": "671ad93f05b50058089c961fc349af2579c14125ba2c26b03d254d07f15675e6",
-    "2027-01-23": "d9ede5b6a35581357f161725d34f27f25e9234be7024a16bc5bc3ea27d762434",
-    "2027-01-24": "afd3fc019c1bcafba3605f72b89f047aba4c4d96f87efbf65b57c5841089b57a",
-    "2027-01-30": "af86259e009d2c982407270eb98b57ff1bdcefe61ec606033ecba5ca7d8ea4c6",
-    "2027-01-31": "b9304ad97c22ba2a0126aa1b72d246c687f1a40b865b17b422e71e807a58f1cc",
-    "2027-02-01": "0ffc56103948fbdfb14b31997c4d573b01fd392ee45374a866fcc0a43c27b747",
-    "2027-02-03": "ffb2e4df2fe8d19ba85de2d3f0545d91a685196e5374845a668e7f63a4c20972",
-    "2027-02-07": "06778eff1219eeebcb41ee4eb3e8a934b62e652a30a49c44f18214f83ceaa060",
-    "2027-02-14": "d463a056fb18096d61cc81bfc4c08144e07a71fa01182e9a345af8db7ddd4644",
-    "2027-02-21": "abdce37a4dd756e4c527a526cfd0e9a96888010dd63649705be2b5896b2fac9e",
-    "2027-02-28": "e0a5231f7cd7e48932779c51c0ef797491dfd418e77cc2566337a5edb2f940d4",
-    "2027-03-07": "f3055cc9e13bda32a2c5fcddf67037986e8bf8632a77779c279e1742302db5d7",
-    "2027-03-14": "6834e583f6e980a6c1bc4ed7c7940df7d827c5b34a4296e8d48ad401afafcb58",
-    "2027-03-21": "728a2bd93d2641937aced8ef2af78ca54c2981aa6c85529c6e637b1b6e11b803",
-    "2027-03-28": "09490b8c068ae29bb7d5cf0ead376f549c6bac7aa6d21681178b34792edbb814",
-    "2027-04-04": "3a12eea247f0b29af2295162345fbda4647fed8bc0f7cedeb8d3b919ca6f9c0d",
-    "2027-04-11": "493eabda04f8abd6c23d9c5791fa06b2acb0ebe4126b3a0c508bdef212f29112",
-    "2027-04-18": "be86c3e7015da49f25b137638edf95b38e9f4f6d0be507b460a1c8dd749a6332",
-    "2027-04-25": "53c55eca01b8ff1a03b2cb320c9b49cfc8ebc3cb88f122aee19641831a007632",
-    "2027-05-02": "d4f913195e93681492b210c06d9e1b461452778c711e05d41d00e7f284e5b6f4",
-    "2027-05-09": "0528ef814f9890fb4bf4bf9875124db18e9250dde628fae386d1eb47bcb158c0",
-    "2027-05-16": "8a4ccb8a3678db7885b69b340e7abecf2a68c7429312cc9157db9e268a49a24a",
-    "2027-05-23": "fba4802d7e569c81c5f19621f4ec8a7855cbdacacd9ea14450cb034e79e7f0a0",
-    "2027-05-30": "74ad9fee82f7e6f9b26b214b098fbe78e0c4fce971042f2ff023a35d7f9f8f3d",
-    "2027-06-06": "a9e5f9aa9c44f9c497cacbe98d8d330421fcb9f6e3f719d85f9b67334b2d8b78",
-    "2027-06-13": "9927ebd2f4683419d600a752424cf4c818cca652c6ffa59d7080390ffc950a41",
-    "2027-06-20": "c223e223a6b85a6412509219e2a9281f8b7e684da26f4659ae1bfc69d722ea46",
-    "2027-06-27": "a3e10ece4a4bf2c2a889941a7e214f8ee6e5e1e8fb66748ec3273e59d48b8e04",
-    "2027-07-04": "dd12bd18b1f628581fe99fa677f01fcad59804dfbfc1fc46a41b9be9fddb51fa",
-    "2027-07-11": "95acfab4df5e842abe3e13d940e24210e7460b1152da18bfafade19c42a324a0",
-    "2027-07-18": "2764d479710c314a7688886d81e65a9e2da9074a21cf108e264bfe6929fc88f6",
-    "2027-07-25": "44e643154fc7c858d54ddea06cd0f995b30998c42c360ebb35bf7bfe1be49683",
-    "2027-08-01": "088e5f4eb19dd3e003714ea9cb5b6ee00098ae8a936949539d7e036b8335af4b"
-   },
+   "events": [],
+   "inputHash": "7e25c4fe5e7beff647be5c0ae64fe1a42102034025f3ac367979b94b6a6a849f",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
-   "partsHash": "d7bdfa5dfc673ef24ea44d79155ceb596d1cdbc06557d29dc3f2f911053987ba"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "82d8d0623f4cd968",
+    "lines": "ngJu5Oc6o24bpU0U1axKNq_BP6GL6yjbT81xPiSr1xMxtOEWJoZblG-Jof_RVvB4BWqanlXCTATYVB9WaFpk7LJ6hb9M9x6AH7Hf7pNNAnpndt5Qin7bAwt52KYxZH9fdcaQ0IdEnPZ-C17-kX7DBMhY9DUGTLCA0Of1UHJt17NUvS_oApiDi5wdg9I0DIKYZtRdOylizZ5T2T7KqoJlz9cTkwPAfN1L5mp6ocXkh_Boe3jW2CHNh5is23AuHIfUOcjBUnM9HIbF-oFRMRF7OCQdGlWIlgX2Ul2W9LQcaTsYHprfFllbV3y9FhZbxf5qCInb40LYexC_oosTkwQm5ET-Qd0zno4qxlneIpUazzgZcLtQ717r",
+    "at": [],
+    "other": {
+     "ab-3": "11-12,40-41,46-47",
+     "ohne-kind": "48-49",
+     "abgesagt": "5-6",
+     "kein-kinderangebot": "3-4,7-10,13-39,42-45,50-62"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
-   "events": [
-    {
-     "providerId": "ev-fischbach",
-     "venueId": "ev-fischbach",
-     "title": "Mutter-Kind-Gruppe Fischbach (Lieder und Bewegung)",
-     "summary": "Kinder singen und bewegen sich gemeinsam zur Musik, Mütter und Väter tauschen sich über Erziehungsfragen aus. Weitere Termine und Kosten bitte beim Veranstalter erfragen.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "singen",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8135842",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8135842",
-     "category": "krabbel-spielgruppen",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Angaben zu Plätzen oder Anmeldung in der Quelle; beim Veranstalter (Auferstehungskirche Fischbach) nachfragen."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-21T14:30",
-        "end": "2026-12-21T16:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    }
-   ],
-   "inputHash": "9d7eb439e80d9d3b7b3080f4f0c7704342c974b22af5176356a82c2b6b215b0f",
+   "events": [],
+   "inputHash": "ec8b107e881609710742d4d328ef2cdf044e14fc0f691c381d93c69213453086",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
-   "sources": [
-    "evtermine"
-   ],
-   "partsHash": "d7bdfa5dfc673ef24ea44d79155ceb596d1cdbc06557d29dc3f2f911053987ba"
+   "sources": [],
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "82d8d0623f4cd968",
+    "lines": "------",
+    "at": []
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

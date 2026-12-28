@@ -3,13 +3,19 @@
  "units": {
   "kandidaten": {
    "events": [],
-   "inputHash": "89cd73f25d5f86c7a9d0513e0270906ae2a98c49a09cc306c09a4d24fbbf96e8",
+   "inputHash": "a97a349638e6979d90c04753ad3a2932dbd8d6d6caa5653c9089e457f94d2d69",
    "model": "ohne-eingabe",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "sources": [],
-   "partsHash": "327744ba589b26c6db020ca649b341877ca5d0c58cd86430c01dc0763cd62573"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "299ab56bf93b3f15",
+    "lines": "------",
+    "at": []
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

@@ -33,8 +33,7 @@
       ],
       "start": "09:30",
       "from": "2027-01-23",
-      "until": "2027-03-13",
-      "skipHolidays": false
+      "until": "2027-03-13"
      }
     },
     {
@@ -67,8 +66,7 @@
       ],
       "start": "10:15",
       "from": "2027-01-23",
-      "until": "2027-03-13",
-      "skipHolidays": false
+      "until": "2027-03-13"
      }
     },
     {
@@ -101,17 +99,99 @@
       ],
       "start": "10:15",
       "from": "2027-03-20",
-      "until": "2027-05-22",
-      "skipHolidays": false
+      "until": "2027-05-22"
+     }
+    },
+    {
+     "providerId": "schwimmschule-ohana-nuernberg",
+     "venueId": "schwimmschule-ohana-burgfarrnbach",
+     "title": "Babyschwimmen ab 3 Monate, Sa 14:50 (Start 16.01.2027)",
+     "summary": "Babyschwimmkurs für Babys ab 3 Monaten am Standort Fürth-Burgfarrnbach, Anmeldung über das Buchungssystem der Schwimmschule.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 €",
+     "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
+     "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Im Buchungssystem als ausgebucht markiert"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "14:50",
+      "from": "2027-01-16",
+      "until": "2027-03-06"
+     }
+    },
+    {
+     "providerId": "schwimmschule-ohana-nuernberg",
+     "venueId": "schwimmschule-ohana-burgfarrnbach",
+     "title": "Babyschwimmen ab 3 Monate, Sa 14:50 (Start 13.03.2027)",
+     "summary": "Babyschwimmkurs für Babys ab 3 Monaten am Standort Fürth-Burgfarrnbach, Anmeldung über das Buchungssystem der Schwimmschule.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "170 €",
+     "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
+     "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20290",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Im Buchungssystem als verfügbar markiert"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "14:50",
+      "from": "2027-03-13",
+      "until": "2027-05-22"
      }
     }
    ],
-   "inputHash": "3316b9962f1cada3cc81c0361caa41099af0325136b30c5366f31570756e7f87",
+   "inputHash": "7c9cb3d412c9fc4742163ce66ff9a8c5cbf6014fdd8144ee185e2c5f98980ed5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "af30022381f70d519ba33965e65b3cf352e86a32734bb09c23c093e407046922"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7543ba71f8953bd4",
+    "lines": "h4RtAL2_-xm2JFhDq-Ah-1ltYWkpMroD9PESvjufVfTIX-KHNPJ-q-jXzKCCiZyULf5SoYE8Ah-1ltLGCMvg8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1ltT0_oge8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1lthFvLTG6OoN97TJ7U0HtbEwklprPrnGdDAgrtFqJdFN5SoYE8Ah-1ltpjXlleR_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1ltI-rEO-R_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1lt9jdfyFR_pU31boEUhJtdJV69G34lGMdDAgrtFqJdFN5SoYE8Ah-1ltFHy4DlS3dn10lcuSM0TIX-KHNPJ-q-dDAgrtItoUvZ5SoYE8Ah-1ltLCybPCeg3KholcuSM0Uy7nl5B7WM4JdDAgrtsIHZ-c5SoYE8Ah-1ltNf3gkkreSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltQApN26reSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltigi7bYreSPBrVz22SVtdJV69G34lGMdDAgrtsIHZ-c0Qs2qnz64NQkwB7KFTOqXRYlY44kn0ltsA8jN7KYAmda_BCmkTV1vlU4k0ZMGSNpWns0yZJNeQceddp-ZC8b7PNMyJZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115",
+    "days": "132-138",
+    "at": [
+     "13-21",
+     "22-30",
+     "76-84",
+     "4-12",
+     "67-75"
+    ],
+    "other": {
+     "fremd": "31-66,85-111",
+     "kein-kinderangebot": "132-138"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291": {
    "events": [
@@ -145,17 +225,97 @@
       ],
       "start": "09:30",
       "from": "2027-03-20",
-      "count": 10,
-      "skipHolidays": false
+      "until": "2027-05-22"
+     }
+    },
+    {
+     "providerId": "schwimmschule-ohana-nuernberg",
+     "venueId": "schwimmschule-ohana-burgfarrnbach",
+     "title": "Minis ab 1 Jahr – Samstag 15:50 Uhr (ab 16.01.2027)",
+     "summary": "Schwimmkurs für Kinder ab einem Jahr in Fürth-Burgfarrnbach, samstags nachmittags bis Anfang März 2027. Buchung über Kursolino.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 €",
+     "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
+     "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "laut Buchungsseite ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "15:50",
+      "from": "2027-01-16",
+      "until": "2027-03-06"
+     }
+    },
+    {
+     "providerId": "schwimmschule-ohana-nuernberg",
+     "venueId": "schwimmschule-ohana-burgfarrnbach",
+     "title": "Minis ab 1 Jahr – Samstag 15:50 Uhr (ab 13.03.2027)",
+     "summary": "Schwimmkurs für Kinder ab einem Jahr in Fürth-Burgfarrnbach, samstags nachmittags von Mitte März bis Ende Mai 2027. Buchung über Kursolino.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "170 €",
+     "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
+     "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20291",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Online buchbar über Kursolino, laut Buchungsseite frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "15:50",
+      "from": "2027-03-13",
+      "until": "2027-05-22"
      }
     }
    ],
-   "inputHash": "5015f576527ce2fb13f9bcc86ef20ce4b36f720f7fd3702ca11e4036d4da214c",
+   "inputHash": "0c3d4ff74a749e17403dceda0cd6b7025369dbb37e15b71d1c95dd0639cc60a1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
-   "partsHash": "a84bb2ed546ae4814a96439cd5b0b540a11301612e87220b19845c91708fd1a7"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "264b3ff3d3d2b12a",
+    "lines": "AzZGKd2_-xm2JFhDq-Ah-1ltaPKRdYoD9PESvjufVfTIX-KHNPJ-q-jXzKCCiZyULf5SoYE8Ah-1lttfX_k_R_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1lt-l3qI8R_pU31boEUhJtdJV69G34lGMdDAgrtFqJdFN5SoYE8Ah-1lt-PI99pS3dn10lcuSM0TIX-KHNPJ-q-dDAgrtItoUvZ5SoYE8Ah-1ltt7eV2ieg3KholcuSM0Uy7nl5B7WM4JdDAgrtsIHZ-c5SoYE8Ah-1lth7dVbVuvijgXxt8WOrtbEwklprPrnGdDAgrtsIHZ-c5SoYE8Ah-1ltImUOOrreSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1lthkA3OzreSPBrVz22SVtdJV69G34lGMdDAgrtsIHZ-c0Qs2qnz64NQkwB7KFTOqXRYlY44kn0ltsA8jN7KYAmda_BCmkTV1vlU4k0ZMGSNpWns0yZJNeQceddp-ZC8b7PNMyJZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115",
+    "days": "96-102",
+    "at": [
+     "40-48",
+     "4-12",
+     "31-39"
+    ],
+    "other": {
+     "fremd": "13-30,49-75",
+     "kein-kinderangebot": "96-102"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292": {
    "events": [
@@ -189,8 +349,7 @@
       ],
       "start": "11:00",
       "from": "2027-01-23",
-      "until": "2027-03-13",
-      "skipHolidays": false
+      "until": "2027-03-13"
      }
     },
     {
@@ -223,17 +382,98 @@
       ],
       "start": "11:00",
       "from": "2027-03-20",
-      "until": "2027-05-22",
-      "skipHolidays": false
+      "until": "2027-05-22"
+     }
+    },
+    {
+     "providerId": "schwimmschule-ohana-nuernberg",
+     "venueId": "schwimmschule-ohana-burgfarrnbach",
+     "title": "Maxis ab 2 Jahre – Schwimmkurs Sa 15:20, ab 16.01.2027",
+     "summary": "Schwimmkurs für Kinder ab 2 Jahren in der Physio Aktiv Burgfarrnbach in Fürth. Anmeldung online über die Buchungsseite.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 €",
+     "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
+     "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Laut Buchungsseite Plätze frei (InStock), Anmeldung online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "15:20",
+      "from": "2027-01-16",
+      "until": "2027-03-06"
+     }
+    },
+    {
+     "providerId": "schwimmschule-ohana-nuernberg",
+     "venueId": "schwimmschule-ohana-burgfarrnbach",
+     "title": "Maxis ab 2 Jahre – Schwimmkurs Sa 15:20, ab 13.03.2027",
+     "summary": "Schwimmkurs für Kinder ab 2 Jahren in der Physio Aktiv Burgfarrnbach in Fürth. Anmeldung online über die Buchungsseite.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "170 €",
+     "url": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
+     "sourceUrl": "https://buchung.schwimmschule-ohana.de/iframe/?module=courses&location=9697&layout-index=3&submodule=show&ia=show&id=20292",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Laut Buchungsseite Plätze frei (InStock), Anmeldung online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "15:20",
+      "from": "2027-03-13",
+      "until": "2027-05-22"
      }
     }
    ],
-   "inputHash": "78b18c36f6745e0cb4bc729f8751ddb117e2b47e2a3ad36aa992c0596a088c21",
+   "inputHash": "fa2ddebdb9cf75be203b06e9e4eb3d4dc9d5dca11f53125ec060ad440d2070a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-19T07:56:58+01:00",
-   "partsHash": "2dbca5b3382f77e652ff85c49279a49db4118d6b0d169dda8535979136d77bff"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "15716cc809b2b4c7",
+    "lines": "GYjl-F2_-xm2JFhDq-Ah-1ltZR_3AKlB2C8NNbXoKIqtvxYfcvlKwMdDAgrtBQAWa85SoYE8Ah-1ltx2IUeCoD9PESvjufVfTIX-KHNPJ-q-dDAgrtiZyULf5SoYE8Ah-1ltOmwY-j8pm2HUZZo0nhUy7nl5B7WM4JjXzKCCFqJdFN5SoYE8Ah-1ltnxpH7t6OoN97TJ7U0HtbEwklprPrnGdDAgrtFqJdFN5SoYE8Ah-1ltK7Yv2KR_pU31boEUhJaUhCtuSHXn2VjXzKCCFqJdFN5SoYE8Ah-1lthrjaGlR_pU31boEUhJaUhCtuSHXn2VdDAgrtFqJdFN5SoYE8Ah-1ltCRRFHgR_pU31boEUhJtdJV69G34lGMdDAgrtFqJdFN5SoYE8Ah-1lt4ekY7WS3dn10lcuSM0TIX-KHNPJ-q-dDAgrtItoUvZ5SoYE8Ah-1ltrcPEhkeg3KholcuSM0Uy7nl5B7WM4JdDAgrtsIHZ-c5SoYE8Ah-1ltWIWHBXuvijgXxt8WOrtbEwklprPrnGdDAgrtsIHZ-c5SoYE8Ah-1ltviPFgareSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltyFT6SGreSPBrVz22SVaUhCtuSHXn2VdDAgrtsIHZ-c5SoYE8Ah-1ltt30jFQreSPBrVz22SVtdJV69G34lGMdDAgrtsIHZ-c0Qs2qnz64NQkwB7KFTOqXRYlY44kn0ltsA8j1rloXaN7KYAmda_BCmkTV1vlU4k0ZMGSNpWns0yZJNeQceddp-ZC8b7PNMyJl9HmhSZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115",
+    "days": "143-149",
+    "at": [
+     "22-30",
+     "76-84",
+     "13-21",
+     "67-75"
+    ],
+    "other": {
+     "fremd": "4-12,31-66,85-120",
+     "kein-kinderangebot": "143-149"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

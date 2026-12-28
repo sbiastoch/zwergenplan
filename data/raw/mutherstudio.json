@@ -3,12 +3,18 @@
  "units": {
   "seite:https://mutherstudio.com/baby-and-kinderkurse-12-36-monate": {
    "events": [],
-   "inputHash": "d7b9a2987e7b46b3ccb1c60bb73919898ac1d845d751e9135e667eb8753f7693",
+   "inputHash": "ba60eccf90b9a97a299a9e1b0fcd4285c27859ef6fa049c705d4ebb81c465a86",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "9042b89d32b0c0c8",
+    "lines": "0ho-JuwB7KFTahkdvnKOGpGH3x0o88xv4uhU1rWRXEmkx9Nxrjo_kmIjws8PHcDqXK4-whr3DPApBG_eREi8Ijws8PQP031bsl67LYd9cANj8ntWHAIjws8PU9YTf_d65NhhZHOJyPIjws8Pmkx9Nxrjo_kmIjws8PDPApBG_eREi84-whr3nexJf5i9BLajsl67LYIjws8Pd9cANj8ntWHAU9YTf_VEgzD0Ijws8PELH_9qYWlmstKR3VDSmZUxmGvlSTXB9EAhxWArkd3aHunsu2i-3_-ON-gBzj2daJ1Q9EAhxWdr0WO_5ju8Ump0TbXIjfsyY8Hunsu2i-3_-OpnDszG2daJ1QIf5i8r3qXF6aIf5i8r3qXF6autQFLuSoSIu0CdiujPKOGpGHSy2smKjFnyIQLsXS3ae3TiJfy6l5iq7Kjzz2hD8XrF--VKD0mnbepcVjSho6E5sJt4ntzgoJ",
+    "at": []
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://mutherstudio.com/mamababyyoga": {
    "events": [
@@ -39,17 +45,29 @@
       "start": "10:45",
       "end": "11:45",
       "from": "2027-01-20",
+      "until": "2027-03-17",
       "count": 8,
-      "skipHolidays": true
+      "skipHolidays": false,
+      "except": [
+       "2027-02-10"
+      ]
      }
     }
    ],
-   "inputHash": "a9112440d647e8141dd03b029c100ae537afdd9bcca1b71eb6177bd49319b9b5",
+   "inputHash": "abceacd8c5a392b619e6cb7fde87ce78fc9132024eb7012c022bcc98398d3a9e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-23T10:37:03+01:00",
-   "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "9042b89d32b0c0c8",
+    "lines": "fWawbzwB7KFTI5GSiPKOGpGH3x0o88xv4uhU1rWRXEXFdY2iBnahmte9-AoIMPbaeAgIB5M52pcPsNAjpa10pKYbeicIIoFW357xXsDkuC27qspEW6ndKEHo300BBNL5n3IfMPbaeAgIB5M52pcPsNAjpa10pKYbeicIIoFW357xXsDkuC27qspEW6ndKEHoT3iFI7e9-AoIv_FwdfL5n3IfYYt-8g4RialnizPAoTT3pPdZGTLJgrkjy7PgOaL8XXjBbLqIc1zArRKDpO85GcT5kuHOG9MRDbtobou7qSbTokCaCMKDpO85u7qSbTrB9-fbtHhGCku7qSbTtH0hUu9te3Bju7qSbTLTbdpk7Ba-Shu7qSbT3iS3SUw_7Q4qu7qSbThTMdiBFIsACMu7qSbTHgeF7QN4rdevu7qSbT_SJSYzKDpO85u7qSbTrB9-fbPtWKvCu7qSbTeZ7-rr-tKKibu7qSbTnrKQf5sJ6QbIELH_9qYWlmstASS7D8-o1RjAuEL-OtUSRCr7O3ZD90aPW1qzcWxc0EkQkux4UCRrq4G2O4gIutQFLuSoSIu0CdiujPKOGpGHSy2smKjFnyIQLsXS3ae3TiJfy6l5iq7Kjzz2hD8XrF--VKD0mnbepcVjSho6E5sJt4ntzgoJ",
+    "at": [
+     "3-36"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://mutherstudio.com/body-mind-and-kids": {
    "events": [
@@ -86,58 +104,35 @@
       "start": "09:30",
       "end": "10:30",
       "from": "2027-01-13",
+      "until": "2027-02-24",
       "count": 6,
-      "skipHolidays": true
+      "skipHolidays": false,
+      "except": [
+       "2027-02-10"
+      ]
      }
     }
    ],
-   "inputHash": "c6b5d287c3231c80c300fe016de14678527a62d83f6dd92e045b229ec3e64869",
+   "inputHash": "559d8f7d9d030b276c1b002607fd5aca3f16a4d216d2cfa8d76a4ec4d1e51f8a",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-10T16:50:55+01:00",
-   "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "9042b89d32b0c0c8",
+    "lines": "h6aSB8wB7KFT8TZHs_oGxhxQKOGpGH3x0o88xv4uhU1rWRXE-CgAC5G6wWIJjjHdxNfMwpI864zOkSztcYTF0TzrslfV9B94G-GEMmGTxvpIEOuQO91-EQz5lluyhCQeUgfGBgxRG1qaKbtu__n6N966UaMjJ3KR27rYR-6s7utGwC1lZ8AwvdIsj60YR6b7IcB8kc1lZ8AwyfJgORC476WjqVPwmhk424yfUDo7-sYZ_UNFlf0dyPu02W7bX4mgq3FtLKUVu9PNqNxiJXLqkjy7PgsUKwr6j073eUuDY_6Sjm5IMM88GR8JSZejQkwCn35MmPBLBE3WpigB9QIGHDkjy7PgGAYbqO2HhBjy1lZ8AwGG5fDv0YR6b7IcB8kc1lZ8AwyfJgORctJOKyKQ0BL-T5M3vOQ_QBtSQ_QBtS4RialnizPAoTT3pPdZGTLJgrkjy7PgOaL8XXd8q-msrEMLR-d2wySsmEXDG7d8q-msYPM_KpFx-KisHLtkzd1Vz27lFp5XWwd8q-msQTOfsGd8q-mswZhMuYQARm9SB-XdAQBMkl9cOfF-xu5_3xAwei49cVF7YsVjrZrooqTEY2QYzLBdxL_2P7dZmkx9Nxrjo_kmE0NvgV_Rpgzea_E5fQBMkl9c_2P7dZE0NvgVzLBdxLmkx9Nxrjo_kmTEY2QY5_3xAwei49cVF7YsVjrZrooq_Rpgze1xKPjVUtgUNOIRsFTZJXPd0QDbtobou7qSbTokCaCMtHhGCku7qSbTuesG5T9te3Bju7qSbTLTbdpk7Ba-Shu7qSbT3iS3SUgO-9AEu7qSbThTMdiB6uSr2cu7qSbT23iob9N4rdevu7qSbT_SJSYzpAT-4Gu7qSbT-XdZvSPtWKvCu7qSbTeZ7-rr-tKKibu7qSbTnrKQf5KR3VDSK7NvlFLEAdCbbBPN8OBoYcUN0Q1WxiLEAdCb6LNjoF6LNjoFHoLP1Tdr0WO_5ju8UmHTHxsqHoLP1TssyGD35ju8UmHTHxsqutQFLuSoSIu0CdiujPKOGpGHSy2smKjFnyIQLsXS3ae3TiJfy6l5iq7Kjzz2hD8XrF--VKD0mnbepcVjSho6E5sJt4ntzgoJ",
+    "at": [
+     "30-38,60-66,94-119"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://mutherstudio.com/waldspielracker": {
    "events": [
     {
      "providerId": "mutherstudio",
-     "venueId": "mutherstudio",
-     "title": "Waldspielracker Herbst 2026 (ca. 15 Monate–3 Jahre)",
-     "summary": "Waldkurs im Freien für Kinder ab ca. 15 Monaten bis 3 Jahren mit Begleitperson: Naturmaterialien, Wege über Wurzeln und Baumstämme, Basteln, Fingerspiele. Der Kurs läuft seit 22.09.2026; die Anmeldung schließt, sobald die Plätze voll sind. Findet bei jedem Wetter statt.",
-     "topics": [
-      "waldgruppe"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "120 € (8 Termine)",
-     "url": "https://mutherstudio.com/waldspielracker",
-     "sourceUrl": "https://mutherstudio.com/waldspielracker",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 15,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzanzeige; Anmeldung über das Formular auf der Seite, Fragen an hello@mutherstudio.com"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "10:00",
-      "end": "11:00",
-      "from": "2026-09-22",
-      "count": 8,
-      "skipHolidays": true
-     }
-    },
-    {
-     "providerId": "mutherstudio",
-     "venueId": "mutherstudio",
+     "venueId": "mutherstudio-spielplatz-schiestlstrasse",
      "title": "Waldspielracker Winter 2026/27 (ca. 15 Monate–3 Jahre)",
      "summary": "Waldkurs im Freien für Kinder ab ca. 15 Monaten bis 3 Jahren mit Begleitperson, 8 Dienstage 10–11 Uhr, Start 01.12.2026. Keine Termine am 22.12., 29.12., 05.01., 12.01., 19.01. und 09.02. Keine Platzanzeige; die Anmeldung schließt, sobald die Plätze voll sind.",
      "topics": [
@@ -197,22 +192,42 @@
      }
     }
    ],
-   "inputHash": "37b44d11ea58720fd790ab0b60dfc5f72085576a54ac7790bcc51a937d436937",
+   "inputHash": "74631f4b487db1044a4fa541716baffcbaed45299ce9f591bcc715586cc94e91",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "9042b89d32b0c0c8",
+    "lines": "fdbYQswB7KFTr1RQQLKOGpGH3x0o88xv4uhU1rWRXEqVPwmhDPApBG_eREi8dIRk-RcfSFKRLkUdeE9qpNFAJIO2eg-RudhL-AGjy7hnfqPInatunWZqaocU4fq-O0A6AacVTEY2QYrGVN8KY_P5xckSaPLcgPdM3vATpAqdo2tbxOPACII7a_E5fQl7JM-1e71F4n1_jIxyA6AacVDPApBG_eREi8TEY2QYwHxnHJLd6GQgB4iL4PfTDnkwa_E5fQl7JM-1e71F4n1_jIxyA6AacVDPApBG_eREi8TEY2QYwHxnHJS_hn1cqKX4kYfTDnkwqVPwmhDPApBG_eREi8dIRk-RWWwpVBpABoOO9qpNFAJIO2egbo0LB0S8CP26v5fGEQWDKFpKy8e_U4bTbOpHTEY2QYA6AacVtTjOu-ZU8b6HvROBXOqDhBaqPACII7l7JM-1OfF-xuwHxnHJoJF0kAB4iL4PfTDnkwTEY2QYA6AacVe71F4nOZ9uhC1_jIxyl7JM-1OfF-xuwHxnHJWFZ4GIzucnsrfTDnkwTEY2QYA6AacVe71F4nOZ9uhC1_jIxyIjws8PELH_9qYWlmstKR3VDSmZUxmG9EAhxWArkd3aHunsu2i-3_-ON-gBzj2daJ1QjfsyY8Huue55i-3_-OvlSTXBoWhVRCdr0WO_5ju8Ump0TbXIpnDszG2daJ1QIf5i8r3qXF6aIf5i8r3qXF6autQFLuSoSIu0CdiujPKOGpGHSy2smKjFnyIQLsXS3ae3TiJfy6l5iq7Kjzz2hD8XrF--VKD0mnbepcVjSho6E5sJt4ntzgoJ",
+    "at": [
+     "58-75,87-97"
+    ],
+    "other": {
+     "vorbei": "24-54,76-86"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://mutherstudio.thrivecart.com/mama-mini--mental-health-6x-mittwochs/": {
    "events": [],
-   "inputHash": "07c82d826f5abe57ef62a462b1db4985a978a3f219ad258ab0dfba78c46dbc09",
+   "inputHash": "418ed6759132e2e96b85e43b2e7664ad950d1b058cfec1d4c2431f39f8dbf258",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-31T08:26:00+01:00",
    "emptySince": "2026-10-31T08:26:00+01:00",
-   "partsHash": "a66a59dd3f54715e6b0382a5fb25f2e49b168b35a7df7ef407882a7fba951511"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "9042b89d32b0c0c8",
+    "lines": "FYgsL3wB7KFTEPk9EuwQHELConyRRl1ebiEFuAj26XHhS980hORe5zhORe5zhSaTmX8CTTveq4pPa7eK3Sd4ry1w85UFE3avUG_zlGYgERG4SvpVv3OblDtx_grUtgnh5Vp9IB3H21a4ayc_LXEWQr_grUtgnh5Vp9OXPgIuoxjCQhRJW9HHqtjb7rSCiYzXquPphNqtjb7r58IQtRqtjb7ryAFHaCF8m29T_grUtgqtjb7rRJW9HHqtjb7rSCiYzXquPphNqtjb7r58IQtRqtjb7ryAFHaCYfCIS-_grUtgnh5Vp9SCiYzXqtjb7rquPphNqtjb7r58IQtRqtjb7rYe7egkqtjb7rasPHWSqtjb7rF8m29Tqtjb7r9MY1-qeCCOqxTiqLBcLExogCs5UDjz2wyQZJ",
+    "at": [],
+    "other": {
+     "ohne-kind": "3,21,26,39,50"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }
