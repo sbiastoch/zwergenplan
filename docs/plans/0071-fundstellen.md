@@ -265,11 +265,11 @@ Gemessen an 641 Fundstellen aus 15 Nächten schlagen die Punkte 8 bis 10 bei 62 
 - **Termine einer Reihe:** Nennt `lines` Terminzeilen mit Uhrzeit, sind genau das die Termine des Angebots, auch wenn das Modell eine Wochenregel nennt und auch bei `gleich`. In der Antwort steht nur der erste. Lässt der Kalender Termine bis heute schon weg, bleiben sie am Angebot.
 - **Terminlisten auf gewöhnlichen Seiten:** Hat die neue Liste mindestens einen Termin mit der alten gemeinsam, bleiben die alten Termine bis heute ebenfalls. 3 von 19 geänderten Listen strichen den heutigen Tag schon am Morgen.
 - **`sourceUrl`:** die Adresse aus der Überschrift über der Fundstelle, bei einem Kandidaten seine `detailUrl`. `via` kommt ebenso aus dem Kandidaten.
-- **`url`** wählt das Modell. Bei Reihen folgt sie dem Link im Kopf, wenn sich beide nur in Zahlen unterscheiden, damit sie nicht auf einen vergangenen Termin zeigt. Beides gilt auch in Nächten ohne Neues.
+- **`url`** wählt das Modell; bei einem Kurs, dessen Link auf keine Kursseite von heute führt oder auf die eines anderen, der Code (E14 und Nachtrag vom 28.12.). Bei Reihen folgt sie dem Link im Kopf, wenn sich beide nur in Zahlen unterscheiden, damit sie nicht auf einen vergangenen Termin zeigt. Beides gilt auch in Nächten ohne Neues.
 - **Kurs mit Ende und Anzahl** („30.04.–18.06., 6 Einheiten“): Nennt das Modell nur die Anzahl, liest der Code den Zeitraum aus der Detailseite des Kurses, sonst aus seinen Zeilen (`withStatedSpan` in `schedule.ts`), auch aus Datenfeldern wie `"start"` und `"end"`. Er gilt nur, wenn die Anzahl hineinpasst: „Winterblock 11.01.–26.03., montags, 8 Treffen“ nennt den Block, nicht den Kurs. Gibt das Modell zu einem laufenden Kurs den nächsten Termin als Beginn an, zählt die Anzahl trotzdem ab dem ersten. Dann verrät sie, was ausfällt (`fitCount`): nur Feiertage und Weihnachten, alle Ferien oder nichts. Das gilt nur, wenn die Anzahl als solche dasteht („insgesamt 8 Einheiten“, „Sieben Dienstage“, `statedCounts` in `text-dates.ts`; „10 Stunden“ ist eine Dauer): Rechnet das Modell sie aus Anfang und Ende aus, geht eine Lesart immer auf (Plan 0072, E3). Übersieht das Modell die Anzahl, gilt die einzige, die in den Zeilen des Kurses steht, sofern sie aufgeht; Wunderwerk zeigte sonst acht statt sechs Schwimmtermine. Am ersten und am letzten Tag findet der Kurs auch in den Schulferien statt, aber nicht an einem Feiertag oder an Silvester, denn „01.10.–31.12.“ meint nur das Quartal. Geht nichts auf, gilt das Ende, und die Termine in den Ferien tragen den Hinweis aus Plan 0072; passt die Anzahl gar nicht in den Zeitraum, gilt, was zuerst erreicht ist. Ohne das endeten zwölf Winterkurse zu früh, denn das Modell nannte meist nur die Anzahl. Von 47 Kursen der Simulation, die Anfang, Ende und Anzahl nennen, geht sie bei 46 genau auf, und bei keinem nur dann, wenn er auch an Feiertagen oder über Weihnachten liefe. Beim letzten widerspricht sich die Seite. Dass es das trotzdem gibt, zeigte erst der letzte Eval-Lauf: Ein Yogakurs zählt „11.11.–30.12. (insgesamt 8 Einheiten)“ selbst mit dem 30.12.
 - **Kurs ohne belegten Beginn** (`stated-start.ts`, bisher nur für Kurse ohne Ende): „freitags 9:15 Uhr, 5 Einheiten“ nennt keinen ersten Tag. Kannte ihn die letzte Lesung, gelten deren Termine weiter, sonst ist es eine Wochengruppe ohne Ende. Nennen die eigenen Zeilen einen vergangenen Tag mit dem passenden Wochentag, ist das der Beginn.
 - **Alle zwei Wochen, aber in welchen?** Sagt eine Seite nur „alle zwei Wochen mittwochs“, setzt das Modell irgendeinen Mittwoch als Beginn ein und bleibt auch auf Nachfrage dabei (gemessen an der Gruppe `MilchZeit` der FBS: in allen drei Lesungen). Womöglich läge dann jeder Termin eine Woche daneben. Deshalb bestimmt ein genannter Tag mit dem passenden Wochentag den Rhythmus (`withStatedWeek` in `stated-start.ts`). Nennen weder die eigenen Zeilen noch die Detailseite einen, gilt der bisherige Rhythmus weiter, denn manche Seite streicht den Starttag, sobald er vorbei ist. Kennt auch der Bestand keinen, entfällt das Angebot (`ohne-termin`), und der Bericht nennt es. Seit dem 30.10. hatten drei Anbieter eine solche Regel; im ersten Trockenlauf kommt keine vor.
-- **Ferien, wenn die Seite dazu schweigt:** Es gilt Plan 0072. Kein Termin fällt weg, weil wir Ferien annehmen; wo die Seite schweigt, bleibt er stehen und trägt einen Hinweis. Eine Angabe zu den Ferien zählt nur, wenn sie in den eigenen Zeilen des Angebots steht. Bis zum 27.12. setzte hier eine feste Regel die Ferien (`holidayPause`); beide Trockenläufe dieses Plans enthalten sie noch. Der Nutzer hat sie abgelehnt.
+- **Ferien, wenn die Seite dazu schweigt:** Es gilt Plan 0072. Kein Termin fällt weg, weil wir Ferien annehmen; wo die Seite schweigt, bleibt er stehen und trägt einen Hinweis. Eine Angabe zu den Ferien zählt nur, wenn sie in den eigenen Zeilen des Angebots steht, oder dort stand und heute nur fehlt (Nachtrag vom 28.12.). Bis zum 27.12. setzte hier eine feste Regel die Ferien (`holidayPause`); beide Trockenläufe dieses Plans enthalten sie noch. Der Nutzer hat sie abgelehnt.
 
 - **Ein Sammelkalender nennt nur den ersten Tag:** Bei „Sieben Dienstage bis 16. März“ steht oft nur der 02.02. im Kalender. Dann gilt die Regel, die das Modell aus dem Text liest, wenn sie diesen Tag trifft und ihr Ende im Eintrag steht (`goesOn` in `compose.ts`). Nennt der Kalender mehrere Tage, gilt seine Liste.
 - **Reihenfolge und Dubletten:** erst die bekannten Angebote in alter Reihenfolge, dann neue. `mergeParts` entfernt ein neues Angebot, das einem bekannten gleicht; seine Zeilen gehen an das bekannte. Im Build vereinigt sie auch die Seiten eines Anbieters.
@@ -302,7 +302,9 @@ Ganz gelesen wird, wenn
 
 - es noch keine Lesung gibt (Umstellung, neue Seite),
 - sich der Katalogauszug ändert, den das Modell für diese Einheit sieht (Region, `messageExcerpt` und `detail`),
-- auf einer Detailseite etwas Neues steht, das zu keinem bekannten Angebot gehört (E14),
+- sich an einer Detailseite, die kein Angebot verlinkt, etwas ändert: Es steht etwas Neues da, oder die letzte Lesung vermerkte sie als „fehlt“ oder „weg“ (Nachtrag vom 28.12., Punkt 7), und jetzt ist sie da oder die Liste nennt sie nicht mehr (E14),
+- sich die Detailseite eines abgelaufenen Kurses ändert oder verschwindet: Vielleicht steht dort der nächste,
+- eine Detailseite dazukommt und entweder ein Kurs ohne eigene Seite unverändert auf der Liste steht oder die Liste sonst nichts Neues nennt (E14),
 - jemand es verlangt: `pnpm pipeline nightly --neu-lesen <ids|alle>`, im Workflow das Feld `neu_lesen`. Das geht auch vor einem gehaltenen oder vorgemerkten Ergebnis.
 
 **Eine Änderung an Anleitung, Schema, Modell oder Abrufart liest nichts mehr von selbst neu.** Heute stößt jeder Buchstabe im Prompt eine Neulesung aller Seiten an. Künftig entscheidet das ein Mensch. Der Pin-Test des Seitentexts bleibt und rät bei Rot zu `--neu-lesen alle`.
@@ -355,10 +357,12 @@ Plan 0070 holte die Kursseiten nur, wenn sich die Liste änderte. Mit Fundstelle
 | etwas Neues, und ein Angebot verlinkt sie (`url`) | Der Lauf fragt nach diesem Angebot, auch wenn die Liste gleich ist. Alle anderen bleiben. |
 | etwas Neues, aber kein Angebot verlinkt sie | ganze Lesung: Welche Stelle der Liste sie meint, weiß niemand. Als neu zählen dabei nur Zeilen mit Tag oder Uhrzeit, denn die Zahl freier Plätze ändert sich jede Nacht. |
 | Sie ist gestört oder leer | Ihr Angebot bleibt, wie es war. Der Wächter meldet sie ab der zweiten Nacht (Plan 0070, E2). |
-| Es gibt sie nicht mehr (404) | Der Lauf fragt nach ihrem Angebot. Steht es weiter auf der Liste, verlinkt es danach die Liste. |
+| Es gibt sie nicht mehr (404) | Der Lauf fragt nach ihrem Angebot. Steht es weiter auf der Liste, verlinkt es danach die Liste und behält seine Termine. |
+| Die Liste verlinkt sie nicht mehr | Der Lauf fragt nach ihrem Angebot. Passt genau eine andere Detailseite zu ihm, verlinkt es danach diese, sonst die Liste. |
+| Sie ist neu | Der Lauf liest die neuen Zeilen der Liste. Er liest die Liste ganz, wenn sie keine hat oder ein Kurs ohne eigene Seite unverändert dasteht: Es könnte seine sein. |
 
-- Kam eine Seite in der Lesung nicht vor, weil sie gestört war, fragt der Lauf nach ihrem Kurs, sobald sie wieder da ist.
-- **Nachtrag vom 28.12.: Verlinkt die Antwort die Liste, ordnet der Code die Detailseite zu** (`ownPage` in `compose.ts`). Es gilt die Seite, die als einzige den ersten Tag des Kurses nennt und in einer Zeile Wochentag, Beginn und Ende, und nur, wenn sie zu keinem anderen Kurs der Liste passt. Sonst bleibt der Link, wie er ist. War die Seite der letzten Lesung unbekannt, gelten deren Termine nicht als geprüft, auch wenn das Modell sie mit `gleich` bestätigt.
+- Fragte der Lauf nach einem Angebot, während dessen Seite gestört war, fragt er noch einmal, sobald sie wieder da ist. Gehört die gestörte Seite zu keinem Angebot und las der Lauf dabei einen Kurs ohne eigene Seite, liest er danach die Liste ganz.
+- **Seit dem 28.12.: Führt der Link eines Kurses auf keine Detailseite oder auf die eines anderen, ordnet der Code sie zu** (`ownPage` in `compose.ts`). Es gilt die Seite, die als einzige den ersten oder letzten Tag des Kurses nennt und in einer Zeile Wochentag, Beginn und Ende, und nur, wenn sie zu keinem anderen Angebot der Liste passt. Was gilt, wenn Seiten fehlen oder umziehen, steht im Nachtrag „Fehlt die Kursseite, gelten die bekannten Termine“.
 - Was an den Detailseiten nicht stimmt (`detailsFailing`), berechnet der Lauf jede Nacht neu aus dem Abruf, statt es aus der letzten Lesung mitzuschleppen.
 - Damit entfallen zwei Sonderregeln aus Plan 0070: die eigene Fassung bei fehlenden Seiten und die neue Lesung nach `grenze` oder Einbruch.
 
@@ -737,3 +741,199 @@ Geprüft wurde die Nacharbeit zum Review der Frage. Kein Blocker, 2 Major, 3 Min
 | m3 Ergänzt die zweite Antwort ein vergessenes Angebot, verschieben sich die Nummern der neuen, und der Einwand ging an das falsche | Erkannt wird ein neues an Titel und gemeinsamer Zeile |
 | m4 In einer Folgelesung verschwand der Einwand bei `gleich` ohne Spur, und auf einer Seite in Teilen ging der genannte Ort verloren, wenn ein anderer Teil die neue Zeile las | Für den Ort gilt in einer Folgelesung dasselbe wie in einer ganzen |
 | m5 Zwei Sätze zu Punkt 2 sagten etwas anderes als der Code | berichtigt |
+
+## Nachtrag (2026-12-28): Fehlt die Kursseite, gelten die bekannten Termine
+
+Ergänzt E14. **Anlass** ist das Architektur-Review der Zuordnung vom selben Tag (`bd5807ad`). Beim Post SV nennt die Liste nur Beginn und Uhrzeit eines Kurses. Ende und Anzahl stehen auf seiner Kursseite, und erst daraus folgt, welche Tage ausfallen: zehn Termine statt 13. Live stimmt das bei allen vier Kursen. Mehrere Lücken hätten den Fehler aber zurückbringen können:
+
+1. **Neue Adresse.** Legt der Verein einen Kurs neu an, sieht die Liste aus wie gestern, und das Modell antwortet `gleich`. Der alte Link führt ins Leere, also kennt der Code nur die Zeile der Liste. Er strich die Ausfälle, und der Kurs zeigte dauerhaft 13 Termine. Ebenso, wenn die Kursseite nur verschwindet (404).
+2. **Das Modell verlinkt selbst neu.** Dann galt nichts mehr von dem, was die letzte Lesung wusste, auch nicht, was auf der neuen Seite fehlt. Ein Kurs verlor so sein bekanntes Ende, und eine Gruppe „alle zwei Wochen“, deren Seite keinen Tag nennt, wäre verschwunden.
+3. **Die richtige Seite fehlt in dieser Nacht.** Passt dann nur die Seite eines anderen Kurses zur selben Zeit, bekam der Kurs dessen Termine. Der falsche Link führt auf eine vorhandene Seite, also hätte ihn später nichts mehr berichtigt.
+4. **Der Kurs läuft schon.** Ab dem zweiten Termin nennt das Modell als Beginn manchmal den nächsten. Beginn, Ende und Anzahl passen dann nicht mehr zusammen, und die Ausfälle kamen zurück. Das hätte alle vier Kurse ab Mitte Januar treffen können.
+5. **Die Antwort lässt einen Ausfall weg,** den die Seite nennt. Dann fand der Tag bei uns wieder statt.
+
+**Grundsatz: Was heute dasteht, entscheidet. Was heute nicht dasteht, gilt weiter wie bekannt.** Das gilt für Beginn, Ende, Anzahl, Ausfälle, Dauer und die Aussage zu den Ferien je einzeln.
+
+**Entscheidung**
+
+1. **Bekannte Termine gelten, bis der eigene Text des Kurses Beginn, Ende und Anzahl nennt** (`knownRule`, `namesLength` in `stated-start.ts`). Dann entscheidet allein er, denn aus den dreien ergibt sich auch, was ausfällt; von der letzten Lesung bleiben nur der Beginn und die Dauer. Als genannt gilt das Ende der Antwort oder ein Zeitraum, der mit dem Kurs beginnt, gleich, in welcher Zeile es steht. Bisher genügte der Beginn, um alles Bekannte zu verwerfen. Das nahm gerechnete Enden aus alten Ständen weg, und solche gibt es seit der Umstellung nicht mehr. „1 Einheit dauert 90 Minuten“ ist keine Anzahl. Zum eigenen Text gehören die Zeilen der Liste und die eigene Kursseite, wenn sie heute da ist.
+2. **Lässt die Antwort davon etwas weg, ergänzt es der Code** (`withKnownLength`; Dauer: `minutesOf`; Ausfälle und Ferien: Punkt 9). Das Modell nennt nur, was dasteht, zu einer neuen Uhrzeit also kein Ende. Zu einem neuen Ende gehört die alte Anzahl nicht mehr und umgekehrt; der Rest bleibt, nur zählt eine neue Anzahl ab dem Beginn, den die Antwort nennt. Kannte die letzte Lesung nur das Ende, gilt eine Anzahl, die mit dem Beginn dasteht, und das Ende bleibt daneben nur, wenn sie bis dahin passt (`withoutGuessedEnd`). Steht der Beginn nicht dabei („noch 5 Termine“), zählt sie vielleicht nur den Rest, und es bleibt beim Bekannten. Fehlt die Kursseite nur heute, zählen auch ein neues Ende und eine neue Anzahl nur, wenn der Text sie nennt, denn sie könnten von der Seite eines anderen Kurses stammen. Was der Code ergänzt, steht im Bericht („wie bei der letzten Lesung: Ende, Ausfall am …“).
+
+   Das alles gilt nur für dieselbe Reihe (`sameSeries`). Ein anderer Wochentag oder ein anderer Beginn bedeutet eine andere, meist den nächsten Durchgang, und für die zählt nichts Bekanntes, auch nicht, was im vorigen ausfiel. Eine Ausnahme ist ein späterer Beginn, der nicht im Text steht und nicht nach dem letzten bekannten Termin liegt: Das ist der nächste Termin eines laufenden Kurses, und es bleibt beim bekannten. Nennt die Antwort weder Ende noch Anzahl und haben beide Reihen einen Termin gemeinsam, bleiben wie bisher die bekannten Termine (`evidencedPart`, ADR 0048).
+3. **Nennt der eigene Text statt des Endes einen anderen Kurstag, fragt der Lauf einmal nach** (`otherEnd` in `evidence.ts`). Bestätigt das Modell einen verlängerten Kurs nur mit `gleich`, bliebe sonst das alte Ende stehen, denn der Prüfung der Tage genügt der Beginn. Dasselbe gilt für eine Regel, die nur eine Anzahl nennt und deshalb zu früh aufhört. Der Text muss dazu den Beginn nennen oder einen Zeitraum, in dem er liegt („11.01. – 30.03., dienstags“). Es zählen nicht: Tage, die der Text absagt oder einer Pause zuordnet, Tage hinter „ab“ und auf der Liste frühere Tage ohne ein Wort wie „bis“ oder „Kursende“. Nennt die zweite Antwort das neue Ende, gilt es; sonst steht der Einwand im Bericht. Ein Ende, das der Code aus dem Schuljahr ableitet (Plan 0079, E4), prüft er nicht.
+4. **Ein neuer Link verwirft nichts.** Die Ausnahme für die erste Lesung einer Kursseite entfällt.
+5. **Der Code ordnet einem Kurs seine Seite zu** (`ownPage` in `compose.ts`), wenn sein Link auf keine Kursseite von heute führt oder auf eine, die einen anderen Kurs beschreibt und nicht diesen. Das gilt nur für `format: kurs`, denn eine Reihe von Vorstellungen verlinkt zu Recht die Übersicht. Beschreiben heißt: Die Seite nennt den ersten oder den letzten Tag des Kurses und in einer Zeile Wochentag, Beginn und Ende (`describesCourse`). Nennt sie keine Uhrzeit, gilt, was die Antwort sagt. Ein Angebot, das nach der Antwort wegfällt, macht keine Seite mehr streitig; auf einer Seite in Teilen erst mit der Antwort auf die Nachfrage, und nicht, solange der Lauf es nur vermisst (Plan 0073). Läuft der Kurs schon und nennt die Antwort nur seinen nächsten Termin, zählt auch sein bekannter Zeitraum, aber mit der Uhrzeit von heute (`isAbout`).
+6. **Fehlt eine Kursseite, kommt es darauf an, wem sie gehört** (`AbsentDetails`).
+
+| Es fehlt | Folge für einen Kurs, dessen Link auf keine eigene Kursseite von heute führt |
+|---|---|
+| die eigene, nur heute (gestört, leer, über der Obergrenze von 20) | Der Link bleibt, was auch immer das Modell nennt. |
+| die eigene, auf Dauer (404, 410, von `robots.txt` gesperrt) | Er bekommt keine andere und verlinkt die Liste, auch wenn es ein neuer Kurs ist. |
+| die eines anderen Angebots, das bleibt | nichts, die Zuordnung läuft wie sonst |
+| eine, die kein Angebot verlinkt, nur heute | Der Code ordnet nichts zu, denn es könnte seine sein. Der Bericht nennt es. |
+| eine, die kein Angebot verlinkt, auf Dauer | nichts, die Zuordnung läuft wie sonst |
+
+7. **Was der Code deshalb offen ließ, liest der Lauf nach** (`detailKeys` in `details.ts`). Fehlt eine Seite, behält sie ihren alten Vermerk nur, wenn jedes Angebot, das an ihr hängt, schon genau so dastand. An ihr hängt, wer sie verlinkt; tut es niemand, jeder Kurs ohne eigene Seite. Sonst steht dort „fehlt“, und bei einer Seite, die es nicht gibt, „weg“. Ändert sich daran etwas, fragt der Lauf nach dem Angebot, oder er liest die Liste einmal ganz, wenn die Seite keinem gehört. Kommt eine Seite dazu, liest er sie ebenfalls ganz, solange ein Kurs ohne eigene Seite unverändert dasteht.
+8. **Fünf Leseregeln.**
+   - „Ende Mi. 03.02.2027“ ist auch ohne Doppelpunkt ein genanntes Ende (`END`; Plan 0079, E2 verlangte ihn); „Letzter Termin“ braucht ihn weiter.
+   - „1x wöchentlich“ und „2 Schnupperstunden“ sind keine Anzahl (`COUNT`).
+   - Steht der Beginn der Regel nicht im Text, gilt der frühere Kurstag, mit dem die genannte Anzahl aufgeht (`fitCount`): zuerst der Beginn des genannten Zeitraums, sonst der nächstliegende, den der Text nicht absagt. Davor steht manchmal noch eine Schnupperstunde.
+   - „Nicht an Feiertagen“ belegt keinen Termin (`withoutPauses`), wie schon „nicht in den Ferien“.
+   - Nennt der Text nur bestimmte Ferien, entfällt die Rückfrage dazu erst mit einem Ausfall in genau diesen (`isPauseOpen`).
+9. **Ausfälle haben eigene Regeln** (`withKnownPause`). Lässt die Antwort einen bekannten Ausfall weg, zählt, was der Text heute zu ihm sagt:
+
+| Der Text von heute | Der bekannte Ausfall |
+|---|---|
+| sagt den Tag ab | bleibt, auch bei einer Wochengruppe und neben Beginn, Ende und Anzahl |
+| nennt den Tag oder seine Ferien sonst („auch in den Osterferien“) | Die Antwort entscheidet. |
+| schweigt | bleibt |
+| schweigt zu ihm, sagt aber einen anderen Tag in der Schulzeit ab, den auch die Antwort nennt | entfällt, wenn er in der Schulzeit liegt und noch kommt: Er war verlegt oder falsch gelesen. |
+| schweigt, und jemand hat die Lesung verlangt (`neu_lesen`) | ebenso |
+
+   Die übrigen Zeilen gelten nur für Kurse, solange die letzte Lesung als Beleg zählt (Punkt 1); sonst entscheidet die Antwort. Fehlt heute die Kursseite, gelten die letzten beiden nicht, denn der Tag kann auf ihr stehen. Sie gelten auch nicht für freie Tage und die Tage vor Heiligabend: Die nennt oft niemand, sie folgen aus der Anzahl (`mayFollow`). Entfällt ein bekannter Ausfall, reicht die bekannte Anzahl nicht mehr bis zum bekannten Ende, und es bleibt beim Ende.
+
+   Steht eine Anzahl da, entscheidet sie mit (`fitCount`). Ein Ausfall, den der Code im Text nicht findet, bleibt, wenn sie mit ihm aufgeht: Vielleicht steht er nur anders da („in der 47. Kalenderwoche kein Kurs“). Sagt der Text aber selbst einen Tag in der Schulzeit ab, rechnet der Code zuerst nur mit dem, was der Text nennt (`onlyStatedOff`). So bleibt der Kurs richtig, wenn die Seite einen Ausfall verschiebt und die Antwort den alten Tag noch mit nennt. Selten ist, dass ein Kurs gar nicht oder schon ab der Woche vor Heiligabend pausiert; damit rechnet er zuletzt.
+
+**Verworfen**
+
+- **Titel von Kurs und Seite vergleichen.** Das Modell formuliert die Titel selbst. Jeder misslungene Vergleich brächte den Fehler zurück.
+- **Trotz fehlender Seite zuordnen und es später berichtigen.** Der falsche Link führt auf eine vorhandene Seite; niemand sähe ihn noch einmal an.
+- **Nach der Störung nur nach den Kursen ohne Seite fragen.** Billiger, aber die Seite kann auch zu einer Zeile gehören, die mangels Tag kein Angebot wurde.
+- **Nichts zuordnen, solange irgendeine Kursseite fehlt** (erste Fassung). Fehlt die Seite eines anderen Angebots, bliebe ein neuer Kurs auf Dauer ohne seine, denn danach fragt der Lauf nur nach dem anderen.
+- **Alles Bekannte oder nichts übernehmen** (zweite Fassung). Nennt die Antwort nur einen Teil neu, ging der Rest verloren.
+- **Den Text allein entscheiden lassen, sobald er Beginn und Ende oder Beginn und Anzahl nennt** (dritte Fassung). Nennt schon die Liste eins von beiden und fehlt die Kursseite, kämen die Termine in den Ferien zurück.
+- **Bekanntes immer gelten lassen,** auch wenn Beginn, Ende und Anzahl dastehen. Dann wirkte eine bessere Rechenregel (wie Plan 0079, E3) auf keinen bekannten Kurs, auch nicht mit `neu_lesen`.
+- **Ein neues Ende immer nur mit Beleg annehmen,** auch wenn die Kursseite da ist. „Bis Ende März“ nennt keinen Tag, und das alte Ende bliebe für immer.
+- **Auch Zeilen, die kein Angebot sind, eine Seite streitig machen lassen.** Der Code müsste dafür Kurse in Zeilen erkennen, die das Modell verworfen hat. Auf keiner Liste der drei Websites nennen zwei Kursseiten denselben Tag und dieselbe Uhrzeit; was bleibt, steht unter „Grenzen“.
+
+**Messung an echten Seiten.** Alle Seiten der ersten Nacht (Lauf `52252355959`) mit dem Bestand vom 28.12. nachmittags (`9c3d66e0`) nachgespielt, jede Antwort `gleich`: 90 Einheiten mit wortgleichem Text, 363 Angebote, davon 191 Kurse, sechs mit eigener Kursseite.
+
+| Lage | `main` davor | dieser Nachtrag |
+|---|---|---|
+| alles da | kein Termin anders | ebenso |
+| alle Kursseiten gestört | die vier Kurse des Post SV mit 13 statt 10 Terminen | kein Termin anders |
+| alle Kursseiten mit neuer Adresse | dieselben vier mit 13 statt 10 | kein Termin anders, alle vier mit der neuen Seite |
+
+- **Anderes Ende:** 93 Regeln nennen ein Ende oder eine Anzahl, der Einwand kommt bei keiner. Im Bestand vom Vormittag kam er bei fünf, alle auf der Musikgarten-Seite und alle zu Recht: Das Modell hatte nur „15 Einheiten“ gelesen und nicht „Kursende: 08.07.“. Das hat inzwischen Plan 0079 berichtigt.
+- **Leseregeln:** Auf den 181 Seiten dieser Nacht kommen drei genannte Enden dazu, die der Kinderturnkurse der VHS („Ende Mi. 03.02.2027“). Drei Anzahlen fallen weg („1 x wöchentlich“ zweimal, „1-2x monatlich“). Alle sechs sind richtig.
+- **Ausfälle:** Kein Angebot zeigt einen Tag, den sein eigener Text absagt. Drei Texte nennen solche Tage, und dort fehlen sie.
+- **IDs:** Aus denselben Ständen baute der Build des Nachtlaufs die 379 Angebote. In keiner der drei Lagen ging eine ID verloren oder kam eine dazu, weder mit `main` davor noch jetzt. Deshalb bleibt `INPUT_EPOCH` bei 2 (ADR 0041, „Grenzen“; ADR 0048, „Konsequenzen“).
+- **Dauer:** 100 Kurse mit 20 Kursseiten zuzuordnen dauerte 60 s, jetzt 5 s. Die längste Liste hat neun.
+- Die beiden Kurse der VHS bekommen nach einem Umzug keine Seite, weil ihre den Wochentag nicht in derselben Zeile nennt wie die Uhrzeit. Ihre Termine bleiben, der Link führt dann auf die Liste.
+
+**Messung an erfundenen Nächten.** An echten Seiten lässt sich nur eine Nacht nachspielen, die Lücken zeigen sich aber über mehrere. Ein Skript erfindet deshalb eine Liste mit bis zu vier Kursen und je einer Kursseite und spielt sieben bis dreizehn Nächte: Seiten sind gestört, verschwinden oder ziehen um, Kurse kommen, gehen, wechseln die Uhrzeit, werden verlängert oder laufen schon, Ausfälle kommen dazu oder werden verlegt. Das nachgeahmte Modell ist nachlässig: Es antwortet `gleich`, nennt die Liste als Link, lässt Ende und Ausfälle weg und nennt den nächsten Termin als Beginn. Gezählt ist, wie oft ein Kurs, der schon einmal stimmte, danach falsche Termine zeigt: am Ende, wenn alle Seiten wieder da sind, und bei den Prüfungen in den Nächten davor. Beide Fassungen bekamen dieselben Nächte, 1.600 Läufe je Zeile.
+
+| Angenommen | Nächte | `main` davor: am Ende / davor | dieser Nachtrag |
+|---|---|---|---|
+| 1. Das Modell lässt Ende und Ausfälle weg und nennt oft die Liste als Link | 16.051 | 512 / 2.872 | 0 / 0 |
+| 2. dazu: Fehlt die Kursseite eines laufenden Kurses, nennt es oft den nächsten Termin als Beginn | 16.051 | 521 / 2.911 | 0 / 0 |
+| 3. dazu: auch, wenn sie da ist | 16.051 | 552 / 3.002 | 0 / 0 |
+| 4. dazu: Fehlt sie, nennt es manchmal Ende, Anzahl oder Link eines anderen Kurses | 16.051 | 577 / 3.119 | 10 / 67 |
+| 5. wie 3, und die Liste nennt meist schon die Anzahl | 15.966 | 523 / 3.019 | 0 / 0 |
+| 6. wie 3, und die Liste nennt meist schon das Ende | 15.966 | 514 / 2.974 | 0 / 0 |
+| 7. wie 3, und mancher Kurs bekommt einen nächsten Durchgang | 16.051 | 346 / 2.348 | 0 / 0 |
+| 8. wie 3, und die Liste nennt von einem laufenden Kurs nur den nächsten Termin | 16.051 | 560 / 3.046 | 73 / 220 |
+| 9. wie 3, und Liste oder Kursseite sagt einen Tag in der Schulzeit ab, später manchmal einen anderen; das Modell vergisst den bekannten oft | 15.930 | 523 / 2.981 | 11 / 95 |
+
+- Mit `main` davor stand außerdem je Zeile bei 138 bis 200 Kursen am Ende ein falscher Link, und 16- bis 62-mal fehlte ein Kurs. Jetzt steht über alle neun Zeilen zweimal ein falscher Link, und zweimal fehlt ein Kurs.
+- **Was bleibt, steht unten bei den Grenzen.** Zeile 4: Die Seite des Kurses gibt es nicht mehr, oder zwei Kurse liegen zur selben Zeit. Zeile 7: ein neuer Kurs, der schon läuft. Zeile 8: Eine Liste, die nur den nächsten Termin nennt, belegt den Beginn nicht. Zeile 9: Die Kursseite fehlt, und der Ausfall ist verlegt. Von diesen 106 Fällen zeigen 104 genau einen Termin zu wenig und keinen zu viel; in den beiden übrigen hält der Einbruchschutz eine Nacht lang den alten Stand.
+- Wie oft das in echten Nächten vorkommt, sagen die Zahlen nicht. Hier fehlt in jeder Nacht gut jede dritte Kursseite, und das Modell ist nachlässiger als das echte.
+
+Das Skript (`kursseiten-simulieren.ts.txt`) liegt mit den übrigen Anlagen auf dem Branch `claude/dazzling-bell-3clsu6`. Mehrere der Lücken, die dieser Nachtrag schließt, hat erst dieses Skript gezeigt; jede steht jetzt als Test im Repo.
+
+**Grenzen**
+
+- Nennt eine Liste Beginn, Ende und Anzahl selbst und nur die Kursseite, an welchen Tagen der Kurs ausfällt, rechnet der Code die Ausfälle in einer Nacht ohne diese Seite aus der Anzahl. Das können andere Tage sein. Keine der drei Websites mit Kursseiten nennt auf der Liste ein Ende oder eine Anzahl.
+- **Eine Liste nennt von einem laufenden Kurs nur den nächsten Termin** („Nächster Termin: 14.01.“), und seine Kursseite fehlt. Weil der Tag dasteht, hält ihn der Code für den Beginn einer anderen Reihe, und die Termine in den Ferien kommen zurück, bis die Seite wieder da ist (Zeile 8 oben, bisher ebenso). Nennt die Antwort dann noch einen Beginn, den der Text nicht nennt, kann der Kurs sogar fehlen, bis seine Zeile sich ändert. Von den drei Websites schreibt nur die VHS so, und auf ihren Kursseiten steht jeder Termin einzeln; solche Kurse trifft es nicht.
+- Nimmt eine Website eine Absage zurück, indem sie nur die Zeile streicht, bleibt der Tag bei uns ausgefallen, solange der eigene Text nicht Beginn, Ende und Anzahl nennt. Von den 33 Kursen mit bekannten Ausfällen tun das 31. Bei den beiden anderen hilft `neu_lesen`, soweit der Tag in der Schulzeit liegt.
+- **Übersieht das Modell einen neuen Ausfall,** zeigt die App den Termin, wie bisher. Der Code erkennt solche Sätze schon und könnte nachfragen; das steht in `docs/ideas.md`. Am 28.12. traf es auf keines der 363 Angebote zu.
+- **Verlegt die Liste einen Ausfall, während die Kursseite fehlt,** fallen der alte und der neue Tag aus, bis sie wieder da ist. Gibt es sie nicht mehr, gilt das, solange das Modell den alten Tag mit nennt. Der Kurs zeigt dann einen Termin zu wenig; vergeblich kommt niemand (Zeile 9 oben).
+- Fehlt eine Seite dauerhaft, die kein Angebot verlinkt (ständig 403, leer, mehr als 20 Kursseiten auf einer Liste), ordnet der Code auf dieser Liste nichts zu, und es bleibt beim Link des Modells. Der Bericht nennt jeden Kurs, den das trifft, und der Wächter eine gestörte Seite ab der zweiten Nacht. Zurzeit fehlt keine, und die längste Liste hat neun.
+- Fällt jede Nacht eine andere Seite ohne Angebot aus, kann der Lauf die Liste jede Nacht ganz lesen. Das gab es schon vorher, nur seltener.
+- Gibt es die Seite eines Kurses nicht mehr, verlinkt er danach die Liste. Eine spätere Lesung kann ihm dann die Seite eines Kurses geben, der kein Angebot ist und genau am selben Tag zur selben Zeit beginnt oder endet.
+- **Nennt das Modell zu einem Kurs, dessen Seite es nicht mehr gibt, das Ende eines anderen,** gilt es. Ein erfundenes Ende prüfte die Pipeline auch bisher nicht (ADR 0048 regelt nur das fehlende). Solange die Seite nur gestört ist, fällt es auf.
+- **Zwei Kurse zur selben Zeit am selben Tag** hält der Code nicht auseinander. Verwechselt das Modell ihre Seiten, bleibt es dabei.
+- **Ein neuer Kurs, der schon läuft,** kann ohne seine Seite bleiben, wenn sie in der ersten Nacht fehlt. Nennt auch die Liste keinen Beginn, gilt er als Gruppe, und die bekommt keine Kursseite zugeordnet; bestätigt das Modell ihn später nur, bleibt es dabei, auch im nächsten Durchgang (Zeile 7 oben). Lässt das Modell ihn mit dem nächsten Termin beginnen, findet er sie nicht mehr, falls er bis zur nächsten Nacht umzieht und verlängert wird (Zeile 9).
+- **Ein Kurs, der genau am Tag vor den Sommerferien endet,** verliert sein Ende, wenn der Lauf ihn ohne seine Kursseite neu liest, denn der Code hält es für abgeleitet (Plan 0079, E4). Das kann nur ein Sonntagskurs sein; zurzeit gibt es keinen.
+- Den Einwand zu einem anderen Ende (Punkt 3) hat noch kein Modell beantwortet. Versteht es ihn nicht, bleibt das alte Ende wie bisher, nur steht der Fall dann im Bericht. „Ausfalltermine: 12.02., 26.03.“ hielte er auf einer Kursseite, die ihr Ende nicht nennt, für Kurstage und fragte einmal umsonst; keine der aufgehobenen Seiten schreibt so.
+- Teilen sich zwei Kurse Tag und Uhrzeit und fällt einer davon erst in der Nachfrage zu einer Seite in Teilen weg, bekommt der andere seine Seite erst mit seiner nächsten Lesung.
+
+**Tests** (198 Bedingungen einzeln aus dem Code genommen, jedes Mal wird mindestens ein Test rot): `compose.test.ts` (wem eine fehlende Seite gehört, Seite eines anderen, Vorstellungen, weggefallenes oder vermisstes Angebot, Seite in Teilen, neuer Link, neue Adresse, Liste mit Beginn und Ende oder Anzahl, was die Antwort weglässt, abgesagte, verlegte und falsch gelesene Tage, laufende Kurse), `stated-start.test.ts`, `schedule.test.ts`, `text-dates.test.ts` und `text-breaks.test.ts` (Ausfälle, nächster Termin als Beginn, Leseregeln), `evidence.test.ts` und `complaints.test.ts` (anderes Ende), `run-reading.test.ts` (Nachfrage, Seite in Teilen, verlangte Lesung), `details.test.ts` und `refresh.test.ts` (was die Lesung sich merkt und wann sie neu beginnt), `io/refresh.test.ts` (gestört, gelöscht, über der Obergrenze), `detail-nights.test.ts` (Nächte mit Umzug, Störung und Löschung, immer dieselben Termine und dieselbe ID; ein neuer und ein umgezogener Kurs, während die Seite eines anderen fehlt; der nächste Durchgang mit neuer Adresse, während der alte noch läuft; Kurse, die schon laufen; ein falsch gelesener Ausfall und `neu_lesen`). Dazu verlangt `id-continuity.test.ts` wieder genau, wer in einer Nacht ohne Seiten seinen Link ändert. Prüfung: `pnpm verify`; E2E entfällt (nur Pipeline).
+
+**Auslieferung.** Nur Code. Unveränderte Seiten liest der Lauf nicht neu, also ändert sich am Bestand nichts, bis sich eine Kursliste ändert.
+
+### Review des Nachtrags (2026-12-28) – Verdict: Freigabe mit Änderungen
+
+Kein Blocker, 3 Major, 5 Minor. Alles eingearbeitet, test-first; die Entscheidung oben beschreibt den neuen Stand.
+
+| Punkt | Folge |
+|---|---|
+| M1 Nennt die Seite ein anderes Ende und das Modell bestätigt nur, bleibt das alte Ende dauerhaft | Punkt 3: Einwand `otherEnd` |
+| M2 Nach einem 404 kann ein Kurs die Seite eines fremden bekommen, der kein Angebot ist | Punkt 6: Ist die eigene Seite tot, ordnet der Code nichts zu. Für spätere Lesungen steht der Rest unter „Grenzen“; Zeilen ohne Angebot zählen nicht als Mitbewerber (verworfen) |
+| M3 Eine dauerhaft gestörte Seite schaltet die Zuordnung für die ganze Liste ab | Punkt 6: Es zählt, wem sie gehört. Der Rest steht unter „Grenzen“ und je Kurs im Bericht |
+| m1 Mit neuem Beginn blieb das alte Ende ohne Einwand | deckt Punkt 3 |
+| m2 Fällt jede Nacht eine andere Seite aus, liest der Lauf jede Nacht ganz | steht unter „Grenzen“ |
+| m3 Ein `weg`, das nicht zählt, gab die Seite frei | eine einzige Entscheidung, wer wegfällt (`dropped`) |
+| m4 Zur geänderten Regel fehlt die Messung der IDs | nachgeholt |
+| m5 Vier Sätze stimmten nicht, von `robots.txt` gesperrte Seiten waren ungetestet | berichtigt und getestet |
+
+### Architektur-Review des Nachtrags (2026-12-28) – Verdict: Nacharbeit nötig
+
+Kein Blocker, 1 Major, 6 Minor. Alles behoben, test-first.
+
+| Punkt | Folge |
+|---|---|
+| M1 Fehlt die Seite eines anderen bekannten Kurses, blieb ein neuer oder umgezogener auf Dauer ohne seine, und Kurse mit Buchungslink zählten nicht mit | Punkte 6 und 7; ob eine Seite ein Angebot hat, bestimmt `detailKeys` einmal |
+| m2 `weg` ohne neue Zeile oder aus einem einzelnen Teil gab die Seite frei | `dropped` und `isSettled` |
+| m3 „1x wöchentlich“ galt als Länge | nur Anzahlen über 1 |
+| m4 Zwei Grenzen fehlten, und der Bericht schwieg | ergänzt; der Bericht nennt jeden Kurs, der deshalb ohne Seite bleibt |
+| m5 IDs und `INPUT_EPOCH` | gemessen, bleibt bei 2 |
+| m6 Architektur, E10, E14 und ADR 0049 widersprachen dem Code | berichtigt, Nachtrag im ADR |
+| m7 Kein Review-Abschnitt | dieser und der davor |
+
+Beim Nacharbeiten fielen zwei weitere Lücken auf, beide behoben: Verschwand eine gestörte Seite ganz von der Liste, las der Lauf nichts nach. Und nannte das Modell die Liste, während die eigene Seite gestört war, verlor der Kurs seinen Link.
+
+### Zweites Architektur-Review des Nachtrags (2026-12-28) – Verdict: Nacharbeit nötig
+
+Kein Blocker, 2 Major, 9 Minor. Alles behoben, test-first. Weil zwei Runden hintereinander neue Lücken fanden, entstand danach die Simulation oben; mit ihr kamen die übrigen dazu.
+
+| Punkt | Folge |
+|---|---|
+| M1 `detailKeys` verglich nur, wie viele Kurse ohne Seite es gibt. Endete einer und kam ein anderer dazu, las der Lauf nichts nach | Punkt 7: verglichen werden die Kurse selbst |
+| M2 Gleiche Anzahl, anderes Ende: Der Einwand schwieg, wenn die Regel nur die Anzahl nennt | Punkt 3 gilt auch dann |
+| m1, m2 Fehlt eine Seite, verlor ein Kurs seine vorhandene oder bekam den Link eines anderen, wenn die Antwort ihn so nannte | Punkte 5 und 6 |
+| m3 Ein neuer Kurs konnte dauerhaft auf eine 404-Seite verlinken | Punkte 6 und 7 („weg“) |
+| m4 Bekommt ein Kurs ohne Seite eine, während sich etwas anderes ändert, ging es unter | Punkt 7, letzter Satz |
+| m5 Auf einer Seite in Teilen entschied ein Teil über alle | Punkt 5 |
+| m6 Eine Bemerkung an das Modell nannte eine Adresse | entfernt |
+| m7, m8 Fehlalarme des Einwands, „1 x wöchentlich“ als Anzahl | Punkte 3 und 8 |
+| m9 Doku: Vermerk fehlender Seiten, ADR 0048, Tabelle in Punkt 6, Review-Abschnitte | berichtigt |
+
+Danach kam `main` mit den Plänen 0073 und 0079 dazu. Beim Zusammenführen sind vier Stellen neu entschieden: Punkt 2 (Dauer), Punkt 3 (abgeleitetes Ende), Punkt 5 (vermisste Angebote) und Punkt 8 (ein Muster für genannte Enden).
+
+### Drittes Architektur-Review des Nachtrags (2026-12-28) – Verdict: Nacharbeit nötig
+
+Zwei Reviewer, einer für den Code, einer für Doku und Tests. Kein Blocker, fünf verschiedene Major, 15 Minor. Alles behoben, test-first.
+
+| Punkt | Folge |
+|---|---|
+| M1 Ein Ausfall, den der Text nennt, ging verloren, wenn die Antwort ihn wegließ | Punkt 9 |
+| M2 Ein verlegter oder falsch gelesener Ausfall blieb für immer, auch mit `neu_lesen`, und der Bericht schwieg dazu | Punkte 2 und 9 |
+| M3 Kannte die letzte Lesung nur das Ende, ging eine neu genannte Anzahl unter | Punkt 2 |
+| M4 Der nächste Durchgang erbte die Ausfälle des vorigen | Punkt 2: Für eine andere Reihe gilt nichts Bekanntes, auch kein Ausfall |
+| M5 Ein neues Ende zählte nicht als genannt, wenn es in einer eigenen Zeile stand | Punkt 1 |
+| m Als früherer Beginn galt der erste passende Tag, auch eine Schnupperstunde | Punkt 8 |
+| m Lief ein Kurs schon, erkannte der Code seine Seite nicht mehr, und „nächster Termin“ setzte ein bekanntes Ende voraus | Punkt 5; der letzte Termin folgt auch aus der Anzahl |
+| m Dieselbe Bedingung stand viermal im Code, und die Reihenfolge der Wochentage zählte | `isSameLength`, `weekdayKey` |
+| m Der Einwand schwieg, wenn der Text einen Zeitraum um den Beginn nennt | Punkt 3 |
+| m Zehnmal war die Doku ungenau, einmal fehlte ein Test | berichtigt, ergänzt |
+
+Danach bekam die Simulation Kurse, deren Ausfälle sich ändern (Zeile 9). Sie zeigte drei weitere Lücken, alle behoben:
+
+- Verlegte die Seite einen Ausfall und nannte die Antwort den alten Tag noch mit, ging die Anzahl nicht mehr auf, und die Termine in den Ferien kamen zurück (Punkt 9, letzter Absatz).
+- Stand eine Leerzeile im Text, galt jeder Ausfall als genannt.
+- Was der Text absagt, blieb nur bei Kursen mit bekanntem Ende oder bekannter Anzahl aus, nicht bei Wochengruppen (Punkt 9, erste Zeile der Tabelle).
+
+Beim letzten Nachspielen der echten Seiten fiel eine Schwäche der zweiten Korrektur auf: Sie rechnete immer zuerst ohne die Ausfälle, die der Code im Text nicht findet, und verwarf so auch richtige, sobald die Anzahl zufällig anders aufging. Jetzt gilt das nur, wenn der Text selbst andere nennt.
+
+Die Gegenprobe der Tests zeigte noch einen Fall: Nannte der Text sein Ende und „13 Einheiten“, die Antwort aber kein Ende und 20 Termine, galten die 20. Von der Antwort zählt jetzt nur eine Anzahl, die dasteht, und ohne die Kursseite auch nur ein Ende, das dasteht (Punkt 1 und 2).

@@ -418,6 +418,15 @@ describe("statedPause: Was das Modell zu den Ferien sagt, muss dastehen", () => 
     expect(pause(ascension, "donnerstags 10 Uhr")).not.toHaveProperty("except");
   });
 
+  it("dass er in allen Ferien pausiert, belegt auch die letzte Lesung, wenn sie Ende und Anzahl kannte", () => {
+    const length = { until: "2027-01-20", count: 11 };
+    const read = (known: Schedule) =>
+      statedPause(weekly(length), "mittwochs 10 Uhr", FREE, known.kind === "dates" ? undefined : known);
+    expect(read(weekly(length))).toEqual({ schedule: weekly(length), isUnstated: false });
+    for (const { count: _, ...known } of [length])
+      expect(read(weekly(known))).toEqual({ schedule: silent(length), isUnstated: true });
+  });
+
   it("was nicht dasteht, wird gemeldet", () => {
     const isUnstated = (s: Schedule, text: string) => statedPause(s, text, FREE).isUnstated;
     const except = ["2026-12-30"];
@@ -476,6 +485,10 @@ describe("isPauseOpen, hasDoubt", () => {
     expect(isOpen(silent({ except: ["2026-12-30"] }), text)).toBe(false);
     expect(hasDoubt(silent({ except: ["2026-12-30"] }), window)).toBe(true);
     expect(isOpen(silent({ except: ["2026-12-02"] }), text)).toBe(true);
+  });
+
+  it("noch einer in anderen Ferien", () => {
+    expect(isOpen(silent({ except: ["2026-12-30"] }), "nicht in den Herbstferien")).toBe(true);
   });
 
   it("meint der Text alle Ferien, genügt ein einzelner Ausfall nicht", () => {
@@ -548,19 +561,26 @@ describe("withoutGuessedEnd: Ein Ende, das nicht dasteht, folgt nur aus Beginn u
   const text = "Mittwochs ab 9.12., 5 Einheiten";
 
   it("dann läuft der Kurs, bis die Anzahl erreicht ist", () => {
-    expect(withoutGuessedEnd(read, text)).toEqual(silent({ from: "2026-12-09", count: 5 }));
+    expect(withoutGuessedEnd(read, text, FREE)).toEqual(silent({ from: "2026-12-09", count: 5 }));
   });
 
   it("es bleibt, wo es dasteht, die Anzahl selbst geraten ist oder die letzte Lesung beide kennt", () => {
     for (const other of ["Mittwochs ab 9.12. bis 6. Januar, fünf Einheiten", "Mittwochs ab 9.12."])
-      expect(withoutGuessedEnd(read, other), other).toBe(read);
-    if (read.kind !== "dates") expect(withoutGuessedEnd(read, text, read)).toBe(read);
+      expect(withoutGuessedEnd(read, other, FREE), other).toBe(read);
+    if (read.kind !== "dates") {
+      expect(withoutGuessedEnd(read, text, FREE, read)).toBe(read);
+      // Kannte sie nur das Ende, bleibt es neben der neuen Anzahl; das zu einer anderen Anzahl ist überholt
+      const { count: _, ...end } = read;
+      expect(withoutGuessedEnd(read, text, FREE, end)).toBe(read);
+      const counted = silent({ from: "2026-12-09", count: 5 });
+      expect(withoutGuessedEnd(read, text, FREE, { ...read, count: 4 })).toEqual(counted);
+    }
     for (const s of [
       silent({ count: 5 }),
       silent({ until: "2027-01-06" }),
       Schedule.parse({ kind: "dates", dates: [{ start: "2026-12-09T10:00" }] }),
     ])
-      expect(withoutGuessedEnd(s, text)).toBe(s);
+      expect(withoutGuessedEnd(s, text, FREE)).toBe(s);
   });
 });
 
@@ -582,6 +602,89 @@ describe("fitCount: Die Quelle nennt Anfang, Ende und Anzahl", () => {
     }
     // Ein zweites Mal gelesen ändert sich nichts
     for (const same of [open, paused]) expect(fit(same)).toEqual(same);
+  });
+
+  it("läuft er schon und nennt die Antwort den nächsten Termin als Beginn, gilt der, der dasteht", () => {
+    const until = "2027-01-20";
+    const paused = weekly({ until, count: 11, except: ["2026-11-04", "2026-12-30", "2027-01-06"] });
+    // Vom 11.11. an sind es zufällig auch elf Mittwoche, nur ohne Ausfall
+    for (const from of ["2026-11-11", "2026-11-18"])
+      expect(fit(weekly({ from, until }), said(paused)), from).toEqual(paused);
+    // Neben dem Beginn steht manchmal ein anderer Kurstag davor: Es zählt der des Zeitraums, sonst der nächste, der stattfindet
+    const five = weekly({ from: "2026-10-28", until: "2026-11-25", count: 5 });
+    for (const text of [
+      "28.10.–25.11.2026, 5 Termine, Schnupperstunde am 21.10.",
+      "Schnupperstunde am 21.10.2026, Beginn 28.10., Ende 25.11., 5 Termine",
+    ])
+      expect(fit(weekly({ from: "2026-11-04", until: "2026-11-25", count: 5 }), text), text).toEqual(five);
+    // auch wenn die Anzahl mit beiden aufgeht, je nachdem, ob die Herbstferien ausfallen
+    const later = weekly({ from: "2026-10-28", until, count: 11, except: ["2026-12-30", "2027-01-06"] });
+    for (const [text, course] of [
+      ["21.10.2026–20.01.2027, 11 Termine, Elternabend am 28.10.", paused],
+      ["Schnupperstunde am 21.10.2026, dann ab 28.10.2026, 11 Termine, letzter am 20.01.2027", later],
+    ] as const)
+      expect(fit(weekly({ from: "2026-11-18", until }), text), text).toEqual(course);
+    const text = "ab 21.10.2026, letztes Mal am 20.01.2027, 11 Termine, am 11.11. kein Kurs";
+    expect(fit(weekly({ from: "2026-11-18", until }), text)).toEqual(paused);
+    // Es sei denn, auch der steht da, oder der andere Tag ist kein Kurstag
+    const next = weekly({ from: "2026-11-11", until });
+    for (const text of [
+      "21.10.2026–20.01.2027, ab 11.11. noch 11 Termine",
+      "Infoabend 20.10., bis 20.01.2027, 11 Termine",
+    ])
+      expect(fit(next, text), text).toEqual({ ...next, count: 11 });
+  });
+
+  it("kennt schon die letzte Lesung Ende und Anzahl, bleibt es dabei; kennt sie nur das Ende, wird gerechnet", () => {
+    const until = "2027-01-20";
+    const paused = weekly({ until, count: 11, except: ["2026-11-04", "2026-12-30", "2027-01-06"] });
+    const again = (s: Schedule) => fitCount(s, said(paused), FREE, s.kind === "dates" ? undefined : s);
+    const known = weekly({ until, count: 11, except: ["2026-11-11"] });
+    expect(again(known)).toBe(known);
+    for (const from of ["2026-10-21", "2026-11-18"]) expect(again(weekly({ from, until })), from).toEqual(paused);
+  });
+
+  it("passt die Anzahl nur ohne einen Ausfall, den der Text nicht nennt, war der verlegt oder falsch gelesen", () => {
+    const until = "2027-01-20";
+    const both = weekly({ until, except: ["2026-11-18", "2026-11-25"] });
+    const paused = weekly({ until, count: 10, except: ["2026-11-04", "2026-11-25", "2026-12-30", "2027-01-06"] });
+    // Zwischen der Detailseite und der Zeile der Liste steht eine leere
+    for (const line of [", am 25.11. kein Kurs", "\n\nam 25.11. kein Kurs"])
+      expect(fit(both, said(paused) + line), line).toEqual(paused);
+    // Er steht auch dann nicht mehr da, wenn der Text keinen anderen nennt
+    const none = weekly({ until, count: 12, except: ["2026-12-30", "2027-01-06"] });
+    expect(fit(weekly({ until, except: ["2026-11-18"] }), said(none))).toEqual(none);
+    // Passt sie nur mit ihm, bleibt er: Vielleicht steht er anders da, als der Code ihn sucht
+    const all = ["2026-11-04", "2026-11-18", "2026-11-25", "2026-12-30", "2027-01-06"];
+    const kept = weekly({ until, count: 9, except: all });
+    expect(fit(both, `${said(kept)}, am 25.11. kein Kurs`)).toEqual(kept);
+  });
+
+  it("dafür genügt, dass der Text den Tag, einen Zeitraum um ihn oder seine Ferien nennt", () => {
+    const until = "2027-01-20";
+    const both = weekly({ until, except: ["2026-11-18", "2026-11-25"] });
+    const one = weekly({ until, count: 11, except: ["2026-11-25", "2026-12-30", "2027-01-06"] });
+    for (const why of ["Pause vom 23.11. bis 27.11.", "am 25.11. Elternabend"])
+      expect(fit(both, `${said(one)}, ${why}`), why).toEqual(one);
+    const freeDays = { ...FREE, "2027-02-10": "Faschingsferien" };
+    const autumn = weekly({ until: "2027-02-17", count: 15, except: ["2026-11-04", "2026-12-30", "2027-01-06"] });
+    const read = weekly({ until: "2027-02-17", except: ["2026-11-04", "2026-11-18"] });
+    expect(fitCount(read, `${said(autumn)}, nicht in den Herbstferien`, freeDays)).toEqual(autumn);
+  });
+
+  it("geht sie mit einem Ausfall auf, den der Code im Text nicht findet, bleibt er", () => {
+    const until = "2027-01-20";
+    // Ohne ihn ginge es auch auf, nur mit einer Pause in den Herbstferien
+    const one = weekly({ until, count: 11, except: ["2026-11-18", "2026-12-30", "2027-01-06"] });
+    const text = `${said(one)}, in der 47. Kalenderwoche kein Kurs`;
+    expect(fit(weekly({ until, except: ["2026-11-18"] }), text)).toEqual(one);
+    // auch wenn der Text daneben einen freien Tag nennt, denn der fällt oft schon aus der Anzahl
+    expect(fit(weekly({ until, except: ["2026-11-18", "2026-12-30"] }), `${text}, auch nicht am 30.12.`)).toEqual(one);
+    // Nennt der Text daneben einen anderen Tag, zählt zuerst nur der. Eine Pause ab der Woche vor Heiligabend ist aber selten
+    const from = "2026-11-11";
+    const two = weekly({ from, until, count: 7, except: ["2026-11-25", "2026-12-02", "2026-12-30", "2027-01-06"] });
+    const both = weekly({ from, until, except: ["2026-11-25", "2026-12-02"] });
+    expect(fit(both, `${said(two)}, in der 48. Kalenderwoche und am 2.12. kein Kurs`)).toEqual(two);
   });
 
   it("auch zu Feiertagen außerhalb der Ferien: 30.04.–18.06., 6 Einheiten", () => {

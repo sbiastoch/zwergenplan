@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { RawEvent } from "./raw.ts";
-import { evidencedPart as evidenced, withStatedWeek } from "./stated-start.ts";
+import { isSameLength, type Rule } from "./schedule.ts";
+import {
+  evidencedPart as evidenced,
+  knownRule,
+  takenOver,
+  withKnownLength,
+  withKnownPause,
+  withStatedWeek,
+} from "./stated-start.ts";
 
 /** Ohne eigene Zeilen: Nur die Seite und die letzte Lesung belegen etwas */
 const evidencedPart = (e: Parameters<typeof evidenced>[0], page: Parameters<typeof evidenced>[1], own = "") =>
@@ -36,7 +44,76 @@ const onlyStart = (start: string) => ({ schedule: { kind: "dates", dates: [{ sta
 const known12 = (over: Partial<Extract<RawEvent["schedule"], { kind: "weekly" }>>) =>
   course(weekly({ from: "2026-12-04", ...over })) as RawEvent;
 
+it("fehlt heute die Seite eines Kurses, gelten Ende und Anzahl nur neu, wenn sein Text sie nennt", () => {
+  const length = { until: "2027-04-09", count: 10 };
+  const read = (over: { until?: string; count?: number }, own: string, isBlind = true) =>
+    withKnownLength(weekly(over), weekly(length) as Rule, { all: own, running: own, isBlind });
+  const [until, count] = ["2027-03-05", 7];
+  for (const over of [{ until }, { count }, { until, count }]) {
+    expect(read(over, "freitags 10:45 Uhr")).toEqual(weekly(length));
+    expect(read(over, "freitags 10:45 Uhr, 7 Einheiten bis 5.3.")).toEqual(weekly(over));
+    expect(read(over, "freitags 10:45 Uhr", false)).toEqual(weekly(over));
+  }
+  // auch wenn er seine Länge selbst nennt und die letzte Lesung nur noch den Beginn belegt
+  const text = "15.01.2027 – 09.04.2027, 10 Einheiten";
+  const begun = withKnownLength(weekly({ until, count }), weekly() as Rule, {
+    all: text,
+    running: text,
+    isBlind: true,
+  });
+  expect(begun).toEqual(weekly());
+});
+
+it("nennt sein Text Beginn, Ende und Anzahl, belegt die letzte Lesung nur noch den Beginn und die Dauer", () => {
+  const last = weekly({ end: "11:15", until: "2027-04-09", count: 10, except: ["2027-02-12"] }) as Rule;
+  const read = (text: string) =>
+    knownRule(
+      { format: "kurs", schedule: last },
+      last,
+      { all: text, running: text, isBlind: false },
+      { to: "", freeDays },
+    );
+  expect(read("15.01.2027 – 09.04.2027")).toBe(last);
+  const { skipHolidays: _, ...begun } = weekly({ end: "11:15" }) as Rule;
+  expect(read("15.01.2027 – 09.04.2027, 10 Einheiten")).toEqual(begun);
+});
+
+it("dass er in allen Ferien pausiert, gilt weiter, solange Ende, Anzahl und Text nichts anderes sagen", () => {
+  const known = weekly({ until: "2027-04-09", count: 10 }) as Rule;
+  const read = (s: RawEvent["schedule"], text: string) =>
+    withKnownPause(
+      s,
+      { last: known, known },
+      { all: text, running: text, isBlind: false },
+      { freeDays, today: "2026-12-26", isReread: false },
+    );
+  const said = { ...known, skipHolidays: undefined };
+  expect(read(said, "freitags 10:45 Uhr")).toEqual(known);
+  for (const text of ["auch in den Winterferien", "nur an Feiertagen"]) expect(read(said, text), text).toEqual(said);
+  const longer = { ...said, until: "2027-04-16" };
+  expect(read(longer, "freitags 10:45 Uhr")).toEqual(longer);
+  // Ohne bekanntes Ende folgt es aus nichts
+  const open = { ...known, until: undefined };
+  expect(isSameLength(open, open)).toBe(false);
+});
+
+it("der Bericht nennt, was nur die letzte Lesung wusste", () => {
+  const known = weekly({ until: "2027-04-09", count: 10, except: ["2027-02-12", "2027-03-26"] });
+  const all = "wie bei der letzten Lesung: Beginn, Ende, Anzahl, Ausfall am 2027-02-12, 2027-03-26";
+  expect(takenOver(weekly({ from: "2027-01-22" }), known)).toBe(all);
+  const said = weekly({ until: "2027-04-09", count: 10, except: ["2027-02-12"] });
+  expect(takenOver(said, known)).toBe("wie bei der letzten Lesung: Ausfall am 2027-03-26");
+  expect(takenOver(known, known)).toBeUndefined();
+});
+
 describe("evidencedPart", () => {
+  /** Ohne das, was die Antwort nicht zu Ferien und Ausfällen sagt */
+  const goesOn = (known: RawEvent["schedule"], { skipHolidays, except }: Partial<Rule> = {}) => {
+    const { skipHolidays: _skip, except: _except, ...rule } = known as Rule;
+    const pause = { ...(skipHolidays === undefined ? {} : { skipHolidays }), ...(except ? { except } : {}) };
+    return { fields: { schedule: { ...rule, ...pause } }, known };
+  };
+
   it("steht der erste Termin mit Tag und Monat im Text, bleibt nur er", () => {
     const r = evidencedPart(course(weekly({ end: "11:15" })), page("Freitag 15.01. 10:45 – 11:15"));
     expect(r?.fields).toEqual({
@@ -84,8 +161,8 @@ describe("evidencedPart", () => {
 
     it("kannte die letzte Lesung das Ende, gelten ihre Termine weiter, auch wenn der Kurs schon läuft", () => {
       const before = course(weekly({ until: "2027-04-09" })) as RawEvent;
-      expect(read(row, [before])?.fields).toEqual({ schedule: before.schedule });
-      expect(read(row, [before], "2027-01-20")?.fields).toEqual({ schedule: before.schedule });
+      expect(read(row, [before])).toMatchObject(goesOn(before.schedule));
+      expect(read(row, [before], "2027-01-20")).toMatchObject(goesOn(before.schedule));
     });
 
     it("kannte auch sie nur diesen Tag, bleibt es der Beginn", () => {

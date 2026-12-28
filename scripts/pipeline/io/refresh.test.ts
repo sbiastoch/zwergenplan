@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import { MAX_DETAILS } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import { type FetchedProvider, type FetchedUnit, MAX_INPUT_CHARS } from "../lib/fetch.ts";
 import { isV2, type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
@@ -281,7 +282,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
 
     await run(f, { reread: true }, raw);
     expect(f.seen).toHaveLength(3);
-    expect(f.seen[2]?.known).toEqual({ events: events(2), asked: new Set([0, 1]) });
+    expect(f.seen[2]?.known).toEqual({ events: events(2), asked: new Set([0, 1]), isReread: true });
   });
 
   it("Abrufart des Laufs geht in partsHash, nicht in inputHash; ohne Angabe wie neu (Arch-Review 2, M2)", async () => {
@@ -565,6 +566,21 @@ describe("refreshProvider: Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => 
     expect(r).toMatchObject({ kind: "done", result: "extrahiert" });
     expect(f.seen.map((i) => i.attached !== undefined)).toEqual([true, true]);
     expect(asked).toHaveLength(1);
+  });
+
+  it("die Lesung erfährt, welche heute fehlen, auch über der Obergrenze, und welche es nicht mehr gibt", async () => {
+    const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+    const many = Array.from({ length: MAX_DETAILS + 1 }, (_, i) => `${DETAIL}${i}`);
+    await run(f, { fetched: linked(), fetchDetail: fetching().fetchDetail });
+    await run(f, { fetched: linked(), fetchDetail: fetching("dauerhaft").fetchDetail });
+    await run(f, { fetched: linked(), fetchDetail: fetching("voruebergehend").fetchDetail });
+    await run(f, { fetched: linked({ details: many }), fetchDetail: fetching().fetchDetail });
+    expect(f.seen.map((i) => i.absent)).toEqual([
+      { unknown: [], gone: [] },
+      { unknown: [], gone: [DETAIL] },
+      { unknown: [DETAIL], gone: [] },
+      { unknown: many.slice(MAX_DETAILS), gone: [] },
+    ]);
   });
 
   it("fällt eine aus, gilt die Terminseite; der Bericht nennt sie, und der Wächter weiß, seit wann", async () => {

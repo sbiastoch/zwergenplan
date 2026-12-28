@@ -142,7 +142,10 @@ describe("statedCounts", () => {
     ["4 Einheiten á 3 Stunden", [4]],
     ["Rückbildungskurs (10 Stunden/8 Einheiten)", [8]],
     ["18 Einheiten, noch einmal: 18 Termine", [18]],
-    ["15 x 35 Minuten (1 x wöchentlich)", [15, 1]],
+    // Wie oft in der Woche sagt nicht, wie viele es sind
+    ["15 x 35 Minuten (1 x wöchentlich)", [15]],
+    ["2x pro Woche, 3mal im Monat, 2 x die Woche", []],
+    ["2 Schnupperstunden, 1 Probetermin", []],
     ["4 x MONTAG und 6 x MITTWOCH", [4, 6]],
     ["acht Wochen", []],
     ["für drei bis zwölf Monate, zehn Euro", []],
@@ -176,8 +179,11 @@ describe("statedSpan", () => {
     // der andere Kurs beginnt an einem anderen Tag
     ["18.09.–06.11. und 20.11.–22.01.", "2026-11-20", "2027-01-22"],
     ["Start 20.11., Kursdauer 20.11.–22.01.", "2026-11-20", "2027-01-22"],
-    ["Kursbeginn: 23.02.2027 Kursende: 06.07.2027", "2027-02-23", "2027-07-06"],
     ["Beginn: 20.01.2027\nEnde: 24.03.2027", "2027-01-20", "2027-03-24"],
+    ["Beginn: 20.01.2027, letzter Termin: 24.03.2027", "2027-01-20", "2027-03-24"],
+    ["Kursbeginn: 23.02.2027    Kursende:    06.07.2027", "2027-02-23", "2027-07-06"],
+    ["Beginn: 25.02.2027\nEnde:\nDo. 08.07.2027", "2027-02-25", "2027-07-08"],
+    ["Start 15.01., Ende am 09.04.2027", "2027-01-15", "2027-04-09"],
     // JSON-LD
     ['"start": "2027-03-20T00:00:00+01:00",\n"end": "2027-05-22",', "2027-03-20", "2027-05-22"],
   ])("„%s“ ab %s endet am %s", (text, from, until) => expect(statedSpan(text, from)).toEqual({ from, until }));
@@ -199,6 +205,8 @@ describe("statedSpan", () => {
     // Der Tag steht für sich da: ein eigener Beginn im größeren Zeitraum
     ["Winterblock 11.01.–26.03., PEKiP ab 18.01.", "2027-01-18"],
     ["01.02.–30.02.", "2027-02-01"],
+    ["ab 15.01.2027, Ende der Anmeldung 08.01.", "2027-01-15"],
+    ["am 15.01.2027, Wochenende 22.01.", "2027-01-15"],
     ["", "2027-01-15"],
   ])("„%s“ nennt keinen für den %s", (text, day) => expect(statedSpan(text, day)).toBeUndefined());
 });

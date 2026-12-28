@@ -371,7 +371,9 @@ function comparisonWith({ events, read }: Stand, page: Page, ctx: RefreshContext
   const past = pastDateKeys(events, ctx.today);
   const before = { old: unpackKeys(read.lines), days, at };
   const comparison = compare(before, page.lines, past, { recheck: news?.recheck });
-  if (news?.added && !isOpen(comparison)) return undefined;
+  // Eine neue Detailseite gehört zu dem, was auf der Liste neu ist, außer es steht noch ein Kurs ohne eigene da
+  const stands = (i: number) => comparison.states[i]?.kind === "unveraendert";
+  if (news?.added && (!isOpen(comparison) || [...news.added].some(stands))) return undefined;
   // Ein neuer Satz zu Ferien oder einer Pause gilt oft für alles, und dafür braucht das Modell jede Terminregel
   if (![...comparison.fresh].some((n) => namesBreak(page.lines[n - 1]?.text ?? ""))) return comparison;
   const rules = events.flatMap((e, i) => (e.schedule.kind === "dates" ? [] : [i]));
@@ -411,6 +413,7 @@ function knownOf(ctx: RefreshContext, page: Page, comparison?: Comparison): Know
     events,
     ...(missed.size > 0 ? { missed } : {}),
     ...(isExcerptNew ? { isExcerptNew: true as const } : {}),
+    ...(ctx.reread ? { isReread: true as const } : {}),
   };
   const isAsked = (event: RawEvent, i: number) =>
     (!comparison || isKept(i) || comparison.states[i]?.kind === "offen") && hasFuture([event], ctx.today, ctx.freeDays);

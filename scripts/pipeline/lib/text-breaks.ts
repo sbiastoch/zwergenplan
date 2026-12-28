@@ -166,16 +166,17 @@ const HELD_IN = /(?<!\p{L})(?:in|während)\s+(?:de[nr]|allen|beiden)\s(?:[\p{L}-
 const DENIES = /(?<!\p{L})(?:nicht|kein\p{L}*|außer|ausgenommen|ohne|frei)(?!\p{L})/iu;
 
 /**
- * Der Text ohne die Satzteile, deren Tage sagen, wann nichts stattfindet („Weihnachtspause 24.12.–6.1.“, „nicht in den
- * Weihnachtsferien (24.12.–8.1.)“): Sie belegen weder den Beginn noch die Woche eines Kurses. Was daneben steht, zählt
- * weiter: „ab 13.01., 8 Termine, am 03.02. entfällt der Kurs“
+ * Der Text ohne die Satzteile, die sagen, wann nichts stattfindet („Weihnachtspause 24.12.–6.1.“, „nicht in den
+ * Weihnachtsferien (24.12.–8.1.)“, „nicht an Feiertagen“): Ihre Tage belegen weder den Beginn noch die Woche eines Kurses.
+ * Was daneben steht, zählt weiter: „ab 13.01., 8 Termine, am 03.02. entfällt der Kurs“
  */
 export function withoutPauses(own: string, freeDays: Readonly<Record<string, string>>, today: string): string {
   const isFree = (d: string) => freeDays[nearestDate(d, today) ?? ""] !== undefined;
   const isHoliday = (part: string) =>
-    namesHolidays(part.replace(AROUND_BREAK, " ")) &&
     [...statedDays(part)].every(isFree) &&
-    (DENIES.test(part) || !HELD_IN.test(part));
+    (namesHolidays(part.replace(AROUND_BREAK, " "))
+      ? DENIES.test(part) || !HELD_IN.test(part)
+      : namesPublicHolidays(part) && DENIES.test(part));
   const rest = (line: string) =>
     judged(line, (part) => takesDaysOff(part) || isHoliday(part))
       .filter((part) => !part.off)
@@ -183,7 +184,9 @@ export function withoutPauses(own: string, freeDays: Readonly<Record<string, str
       .join(" ");
   return own
     .split("\n")
-    .map((line) => (namesHolidays(line) || clausesOff(line).length > 0 ? rest(line) : line))
+    .map((line) =>
+      namesHolidays(line) || namesPublicHolidays(line) || clausesOff(line).length > 0 ? rest(line) : line,
+    )
     .filter(Boolean)
     .join("\n");
 }

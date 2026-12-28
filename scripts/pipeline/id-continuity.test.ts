@@ -82,12 +82,14 @@ describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E
       const quiet = night.build(first.file, first.resting, { raws: silent });
       expect(quiet.offers.length).toBeGreaterThan(20);
       const known = new Map(first.offers.map((o) => [o.id, o] as const));
-      // Wer seine Detailseite verlinkt hat, verlinkt jetzt die Liste (Plan 0070, E2), sonst ändert sich nichts
-      const relinked = quiet.offers.filter((o) => o.url !== known.get(o.id)?.url);
-      expect(relinked.map((o) => o.url)).toEqual(relinked.map((o) => known.get(o.id)?.sourceUrl));
-      expect(quiet.offers).toEqual(
-        quiet.offers.map((o) => ({ ...known.get(o.id), url: o.url, unlistedSince: night.generatedAt })),
-      );
+      // Nur wer seine Detailseite verlinkt hat, verlinkt jetzt die Liste (Plan 0070, E2), sonst ändert sich nichts
+      const programmes = new Map(night.catalog.map((p) => [p.id, p.programme] as const));
+      const isDetail = (o: Offer) =>
+        programmes.get(o.providerId)?.some((g) => g.detail !== undefined && o.url.startsWith(g.detail));
+      const unlisted = (o: Offer | undefined) =>
+        o && { ...o, url: isDetail(o) ? o.sourceUrl : o.url, unlistedSince: night.generatedAt };
+      expect(quiet.offers).toEqual(quiet.offers.map((o) => unlisted(known.get(o.id))));
+      expect(quiet.offers.some((o) => o.url !== known.get(o.id)?.url)).toBe(true);
 
       const back = night.build(quiet.file, quiet.resting);
       const again = new Map(back.offers.map((o) => [o.id, o] as const));

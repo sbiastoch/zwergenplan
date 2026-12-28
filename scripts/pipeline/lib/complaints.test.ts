@@ -40,6 +40,7 @@ function complaints(
     provider: "",
     venues: [],
     today: "2026-10-05",
+    freeDays: {},
     ...over,
   });
 }
@@ -114,6 +115,45 @@ describe("complaintsOf: Fundstelle belegt das Angebot nicht", () => {
 
   it("was unverändert dasteht, wird nicht noch einmal geprüft", () => {
     expect(complaints(["PEKiP", "Ein Kurs für Babys"], [{ ...offer("PEKiP", [3, 4]), answer: undefined }])).toEqual([]);
+  });
+});
+
+describe("complaintsOf: Bestätigt die Antwort ein altes Ende?", () => {
+  const [own, other] = ["https://example.org/kurs?id=1", "https://example.org/kurs?id=2"];
+  const pageOf = (n: number, url: string, until: string) =>
+    `## Seite ${n}: ${url} (html)\n15.01.2027\n${until}\nFreitag ( 10:45 – 11:15 )\n12 Einheiten`;
+  const details = [pageOf(2, own, "23.04.2027"), pageOf(3, other, "07.05.2027")].join("\n\n");
+  const schedule = {
+    kind: "weekly" as const,
+    weekdays: ["FR" as const],
+    start: "10:45",
+    from: "2027-01-15",
+    until: "2027-04-09",
+  };
+  const read = (url: string, over: Partial<Placed> = {}, rule: RawEvent["schedule"] = schedule, freeDays = {}) =>
+    complaints(
+      ["Schwimmen mit Baby", "freitags 10:45 Uhr, ab 15.01.2027"],
+      [{ ...offer("Schwimmen", [3, 4], { url, schedule: rule, format: "kurs" }), ...over }],
+      {},
+      { details, freeDays },
+    );
+
+  it("nennt seine Detailseite ein anderes, fragt der Lauf nach; die eines anderen Kurses sagt dazu nichts", () => {
+    expect(read(own)).toEqual([
+      "events.0 („Schwimmen“): nach dieser Antwort endet es am 2027-04-09, seine Zeilen nennen aber den 2027-04-23; geht es bis dahin, gehört dieser Tag in until",
+    ]);
+    expect(read(TEST_PAGE)).toEqual([]);
+    expect(read(own, { answer: undefined })).toEqual([]);
+    // Ein Ende aus dem Schuljahr hat die Antwort nicht genannt
+    expect(read(own, { isEndDerived: true })).toEqual([]);
+  });
+
+  it("wo er wegen einer bloßen Anzahl endet, hängt an den Ferien", () => {
+    const { until: _, ...open } = schedule;
+    const counted = { ...open, count: 12, skipHolidays: true };
+    const freeDays = { "2027-02-12": "Faschingsferien", "2027-03-26": "Osterferien", "2027-04-02": "Osterferien" };
+    expect(read(own, {}, counted, freeDays)).toEqual([]);
+    expect(read(own, {}, counted)).toHaveLength(1);
   });
 });
 

@@ -1,6 +1,6 @@
 # ADR 0049 – Fundstellen statt Sondercode je Website
 
-Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort.
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten.
 
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
@@ -74,3 +74,15 @@ Gemessen an drei Beständen (212, 267 und 548 Angebote von Anbietern mit mehrere
 ## Nachtrag (2026-12-28, Plan 0079): Ein Schuljahr begrenzt
 
 Ergänzt Punkt 5. Nennen die eigenen Zeilen einer Gruppe genau ein Schul-, Kindergarten- oder Kitajahr und weder Ende noch Anzahl, zeigt die App sie höchstens bis zum Tag vor den Sommerferien. Ein Satz irgendwo sonst auf der Seite genügt nicht, wie bei den Ferien. Das Ende steht nicht da und zählt deshalb nicht als genannt: Jede Lesung nimmt es zurück und bestimmt es neu (`withoutSchoolYearEnd`, `withinSchoolYear` in `scripts/pipeline/lib/schedule.ts`).
+
+## Nachtrag (2026-12-28): Eine Detailseite fehlt oder zieht um
+
+Ergänzt die Punkte 5 bis 7 und ändert ADR 0048, Punkt 3. Manche Liste nennt nur Beginn und Uhrzeit eines Kurses; Ende und Ausfälle folgen erst aus seiner Detailseite. Verschwand sie, bekam sie eine neue Adresse oder lief der Kurs schon, zeigte er Termine, die es nicht gibt.
+
+- **Was heute dasteht, entscheidet. Was heute nicht dasteht, gilt weiter wie bekannt,** und zwar Beginn, Ende, Anzahl, Ausfälle, Dauer und die Aussage zu den Ferien je einzeln (`knownRule`, `withKnownLength` und `withKnownPause` in `scripts/pipeline/lib/stated-start.ts`). Vorher genügte der Beginn, um alles Bekannte zu verwerfen. Nennt der eigene Text Beginn, Ende und Anzahl, entscheidet allein er. Für eine andere Reihe, etwa den nächsten Durchgang, gilt nichts Bekanntes. Nennt der Text statt des bekannten Endes einen anderen Kurstag, fragt der Lauf nach (`otherEnd` in `scripts/pipeline/lib/evidence.ts`).
+- **Bekannte Ausfälle:** Sagt der Text den Tag noch heute ab, bleibt er ausgefallen, auch wenn die Antwort ihn weglässt; das gilt auch für Gruppen. Schweigt der Text zu einem Ausfall in der Schulzeit, sagt dort aber andere Tage ab, oder hat jemand die Lesung verlangt (`neu_lesen`), war dieser verlegt oder falsch gelesen und gilt nicht weiter. Fehlt heute die Detailseite, gilt er weiter, denn er kann dort stehen.
+- **Führt der Link eines Kurses auf keine Detailseite von heute oder auf die eines anderen, setzt ihn Code** (`ownPage` in `scripts/pipeline/lib/compose.ts`): auf die einzige, die nach Tag und Uhrzeit nur zu ihm passt. Gibt es die nicht, bleibt der Link, und statt der Seite eines anderen gilt die Liste.
+- **Fehlt eine Detailseite, entscheidet, wem sie gehört.** Fehlt die eigene nur heute, bleibt der Link. Gibt es sie nicht mehr, bekommt der Kurs keine andere und verlinkt die Liste. Fehlt heute eine, die kein Angebot verlinkt, ordnet der Code nichts zu, denn sie könnte die richtige sein.
+- **Zu den Punkten 6 und 7:** „Nur nach ihm“ gilt für Seiten, die ein Angebot verlinkt. Für die übrigen kommen zwei Gründe für eine ganze Lesung dazu. Die letzte Lesung musste ohne die Seite auskommen und hat sich das gemerkt (`read.details`), und das gilt nicht mehr: Sie ist da, oder die Liste nennt sie nicht mehr. Oder sie ist neu, und ein Kurs ohne eigene steht unverändert da.
+
+Gemessen an 363 Angeboten mit wortgleicher Seite: Sind alle Detailseiten gestört oder umgezogen, ändert sich kein Termin, und keine ID geht verloren; vorher zeigten vier von sechs Kursen mit eigener Seite je drei Termine zu viel (Plan 0071, Nachtrag vom 28.12.). `INPUT_EPOCH` bleibt deshalb gleich.

@@ -4,19 +4,23 @@
  * „930-11.00“. Das Alter prüft hier niemand: Dafür gibt es zu viele Schreibweisen („geb. Juli–Sept. 2026“).
  */
 import { weekdayName } from "../../../src/domain/labels.ts";
-import { daysBetween, isoWeekday } from "../../../src/domain/time.ts";
+import { addDays, daysBetween, isoWeekday } from "../../../src/domain/time.ts";
 import type { RawEvent } from "./raw.ts";
-import { WEEKDAYS } from "./schedule.ts";
+import { type ExpandWindow, expandSchedule, WEEKDAYS } from "./schedule.ts";
+import { clausesOff, pausesOf } from "./text-breaks.ts";
 import {
   inBerlinTime,
   inStatedSpan,
   namesClock,
   namesDate,
   namesDay,
+  nearestDate,
   printedDays,
   statedClocks,
   statedDays,
+  statedEnds,
   statedWeekdays,
+  withoutBegins,
 } from "./text-dates.ts";
 
 /** Ab so vielen Tagen mit Jahr ist es eine Terminliste und kein „seit 2019“ oder „Stand 3.11.2026“ */
@@ -61,14 +65,18 @@ export function namesSlot(event: Pick<RawEvent, "schedule">, line: string, today
 
 /**
  * Beschreibt der Text genau diesen Kurs? Dann nennt er den ersten Tag und in einer Zeile Wochentag, Beginn und Ende. Der
- * Beginn allein genügt nicht: Oft endet zur selben Zeit der Kurs davor
+ * Beginn allein genügt nicht: Oft endet zur selben Zeit der Kurs davor. Statt des ersten zählt auch der letzte Tag:
+ * Läuft der Kurs schon, nennt die Antwort manchmal den nächsten Termin als ersten
  */
 export function describesCourse(event: Pick<RawEvent, "schedule">, text: string, today: string): boolean {
   const { schedule: s } = event;
-  const [first, end] =
-    s.kind === "dates" ? [s.dates[0]?.start.slice(0, 10), s.dates[0]?.end?.slice(11)] : [s.from, s.end];
+  const [first, last, end] =
+    s.kind === "dates"
+      ? [s.dates[0]?.start.slice(0, 10), undefined, s.dates[0]?.end?.slice(11)]
+      : [s.from, s.until, s.end];
   const isSlot = (line: string) => namesSlot(event, line, today) && statedClocks(line).has(end ?? "");
-  return namesDate(statedDays(text), first) && text.split("\n").some(isSlot);
+  const stated = statedDays(text);
+  return (namesDate(stated, first) || namesDate(stated, last)) && text.split("\n").some(isSlot);
 }
 
 /** Was das Angebot sagt, sein Text aber nicht: Satzteile nach „seine Zeilen nennen …“ */
@@ -117,6 +125,43 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   const amounts = [...price.matchAll(AMOUNT)].flatMap(([, n = ""]) => (numbers.has(amountOf(n)) ? [] : [n]));
   if (amounts.length > 0) out.push(`keinen Preis von ${amounts.join(", ")} €`);
   return out;
+}
+
+/** Länger zählt niemand die Termine einer Reihe */
+const TWO_YEARS = 730;
+
+/**
+ * Endet die Reihe nach ihrem eigenen Text an einem anderen Tag als nach der Antwort (`last`)? Er nennt dann ihren Beginn
+ * oder einen Zeitraum um ihn, nicht dieses Ende und einen anderen Kurstag. `unstated` genügt der Beginn, und so bliebe ein
+ * altes Ende stehen, wenn das Modell es nur bestätigt; nennt die Antwort bloß eine Anzahl, fehlte der letzte Termin. Vor
+ * `last` zählt ein Tag nur auf der Detailseite (`page`) oder wenn die Liste (`lines`) sagt, dass es ein Ende ist:
+ * „Schnuppern am 22.01.“ ist keines
+ */
+export function otherEnd(
+  { schedule: s }: Pick<RawEvent, "schedule">,
+  { page, lines }: { page: string; lines: string },
+  freeDays: ExpandWindow["freeDays"],
+): { last: string; end: string } | undefined {
+  if (s.kind === "dates" || (s.until === undefined && s.count === undefined)) return undefined;
+  const text = `${lines}\n${page}`;
+  const stated = statedDays(text);
+  const last =
+    s.until ??
+    expandSchedule(s, { to: addDays(s.from, TWO_YEARS), freeDays })
+      .at(-1)
+      ?.start.slice(0, 10);
+  const namesFrom = namesDate(stated, s.from) || inStatedSpan(text, s.from);
+  if (last === undefined || !namesFrom || namesDate(stated, s.until)) return undefined;
+  const off = statedDays([...pausesOf(text), ...clausesOff(text)].join("\n"));
+  const weekdays = slotsOf({ schedule: s }).map((slot) => slot.weekday);
+  const courseDays = (days: ReadonlySet<string>) =>
+    [...days]
+      .flatMap((day) => nearestDate(day, last) ?? [])
+      .filter((day) => day > s.from && weekdays.includes(isoWeekday(day)) && !namesDate(off, day));
+  const later = courseDays(statedDays(withoutBegins(text))).filter((day) => day > last);
+  const sooner = [...courseDays(statedDays(withoutBegins(page))), ...courseDays(statedEnds(lines))];
+  const end = [...later, ...(s.until === undefined ? [] : sooner)].sort().at(-1);
+  return end === undefined ? undefined : { last, end };
 }
 
 /** Uhrzeiten, die im Titel eindeutig welche sind; „2–6 Monate“ und „20.11.“ sind keine */

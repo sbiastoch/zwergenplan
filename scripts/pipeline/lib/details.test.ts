@@ -9,8 +9,10 @@ import {
   MAX_DETAILS,
   MAX_DETAILS_MS,
   withDetails,
+  withoutGone,
 } from "./details.ts";
 import type { FetchedProvider, PageOutcome } from "./fetch.ts";
+import { rawEvent, TEST_PAGE } from "./test-events.ts";
 
 const LIST = "https://example.org/kurse/";
 const ONE = "https://example.org/kurs?id=1";
@@ -69,26 +71,26 @@ describe("loadDetails (Plan 0070, E2)", () => {
     expect(intro).toMatch(/^Die folgenden Seiten beschreiben Kurse der Liste genauer\. Erfasse jeden Kurs einmal\./);
     expect(sections).toEqual([`## Seite 2: ${ONE} (html)\nText ${ONE}`, `## Seite 3: ${TWO} (html)\nText ${TWO}`]);
     expect(r.pages).toEqual([ONE, TWO].map((url) => ({ url, text: `Text ${url}` })));
-    expect(r).toMatchObject({ missing: [], skipped: [], notes: [], problems: [] });
+    expect(r).toMatchObject({ missing: [], skipped: [], gone: [], notes: [], problems: [] });
   });
 
   it("eine Seite, die es nicht mehr gibt, fehlt mit Hinweis", async () => {
     const r = await load([ONE, TWO], (u) => (u === ONE ? down(u, "dauerhaft") : page(u)));
-    expect(r).toMatchObject({ missing: [], notes: [`Detailseite ${ONE} fehlt (HTTP 404)`], problems: [] });
+    expect(r).toMatchObject({ missing: [], gone: [ONE], notes: [`Detailseite ${ONE} fehlt (HTTP 404)`], problems: [] });
     expect(r.text.split("\n\n").slice(1)).toEqual([`## Seite 2: ${TWO} (html)\nText ${TWO}`]);
   });
 
   it("eine gestörte Seite hält die übrigen nicht auf, fehlt aber nur heute", async () => {
     const r = await load([ONE, TWO], (u) => (u === ONE ? down(u, "voruebergehend") : page(u)));
     const note = `Detailseite ${ONE} fehlt (Zeitüberschreitung)`;
-    expect(r).toMatchObject({ missing: [ONE], notes: [note], problems: [note] });
+    expect(r).toMatchObject({ missing: [ONE], gone: [], notes: [note], problems: [note] });
     expect(r.text.split("\n\n").slice(1)).toEqual([`## Seite 2: ${TWO} (html)\nText ${TWO}`]);
   });
 
   it("eine per robots.txt gesperrte bleibt es: gemeldet, aber nicht nur heute weg", async () => {
     const r = await load([ONE, TWO], (u) => (u === ONE ? down(u, "gesperrt") : page(u)));
     const note = `Detailseite ${ONE} fehlt (robots.txt)`;
-    expect(r).toMatchObject({ missing: [], notes: [note], problems: [note] });
+    expect(r).toMatchObject({ missing: [], gone: [ONE], notes: [note], problems: [note] });
   });
 
   it("fehlen alle, gibt es nichts mitzugeben", async () => {
@@ -133,14 +135,17 @@ describe("Detailseiten seit der letzten Lesung (Plan 0071, E14)", () => {
     pages: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [] : [{ url, text }])),
     missing: Object.entries(texts).flatMap(([url, text]) => (text === undefined ? [url] : [])),
     skipped,
+    gone: [],
     notes: [],
     problems: [],
   });
   const COURSE = "Babyschwimmen\nFr 15.01.2027 10:00 bis 12.02.2027\nNoch 3 Plätze frei";
   const ADULTS = "Kraulen für Erwachsene\nDi 12.01.2027 19:00\nNoch 5 Plätze frei";
-  const offers = [{ url: LIST }, { url: ONE }];
+  const offered = (url: string, format: "kurs" | "regelmaessig" = "kurs", from = "2027-01-15") =>
+    rawEvent("Babyschwimmen", { url, format, schedule: { kind: "weekly", weekdays: ["FR"], start: "10:00", from } });
+  const offers = [offered(LIST, "regelmaessig"), offered(ONE)];
   const first = detailKeys(today({ [ONE]: COURSE, [TWO]: ADULTS }), offers, undefined);
-  const QUIET = { recheck: new Set(), unowned: false, added: false };
+  const QUIET = { recheck: new Set(), unowned: false, added: undefined };
   const news = (texts: Record<string, string | undefined>, skipped?: string[]) =>
     detailNews(first, today(texts, skipped), offers);
 
@@ -162,20 +167,99 @@ describe("Detailseiten seit der letzten Lesung (Plan 0071, E14)", () => {
     expect(news({ [ONE]: COURSE })).toEqual(QUIET);
   });
 
-  it("eine Seite, die die letzte Lesung nicht kannte", () => {
-    expect(news({ [ONE]: COURSE, [TWO]: ADULTS, [THREE]: "Neu" })).toEqual({ ...QUIET, added: true });
+  it("eine Seite, die die letzte Lesung nicht kannte, wer sie verlinkt, und jeder Kurs ohne eigene", () => {
+    const texts = { [ONE]: COURSE, [TWO]: ADULTS, [THREE]: "Neu" };
+    expect(news(texts)).toEqual({ ...QUIET, added: new Set() });
+    // Eine Gruppe verlinkt zu Recht die Liste, und eine gestörte Seite ist trotzdem seine
+    const more = [...offers, offered(LIST), offered("https://buchung.example/42"), offered(TWO), offered(THREE)];
+    const down = { ...texts, [TWO]: undefined };
+    expect(detailNews(first, today(down), more)).toEqual({ ...QUIET, added: new Set([2, 3, 5]) });
+  });
+
+  it("gab es eine verlinkte Seite nicht, liest der Lauf die Liste ganz, sobald sich daran etwas ändert", () => {
+    const gone = { ...today({ [ONE]: COURSE }), gone: [TWO] };
+    const keys = detailKeys(gone, offers, undefined);
+    expect(keys).toEqual({ ...first, [TWO]: "weg" });
+    for (const still of [gone, today({ [ONE]: COURSE, [TWO]: undefined })])
+      expect(detailNews(keys, still, offers)).toEqual(QUIET);
+    // Sie ist da, oder die Liste nennt sie nicht mehr: Vielleicht hat das Angebot jetzt eine andere
+    for (const later of [today({ [ONE]: COURSE, [TWO]: ADULTS }), today({ [ONE]: COURSE })])
+      expect(detailNews(keys, later, offers)).toEqual({ ...QUIET, unowned: true });
   });
 
   it("fehlte eine Seite und steht ihr Angebot unverändert da, gilt ihr alter Eintrag weiter", () => {
     const quiet = detailKeys(today({ [ONE]: undefined, [TWO]: ADULTS }), offers, { keys: first, stood: offers });
     expect(quiet).toEqual(first);
     // ohne die Seite gelesen: Sobald sie da ist, fragt der Lauf nach dem Angebot
-    for (const before of [undefined, { keys: first, stood: [{ url: LIST }] }]) {
+    for (const before of [undefined, { keys: first, stood: offers.slice(0, 1) }]) {
       const keys = detailKeys(today({ [ONE]: undefined, [TWO]: ADULTS }), offers, before);
       expect(keys).toEqual({ ...first, [ONE]: "fehlt" });
       expect(detailNews(keys, today({ [ONE]: undefined, [TWO]: ADULTS }), offers)).toEqual(QUIET);
       expect(detailNews(keys, today({ [ONE]: COURSE, [TWO]: ADULTS }), offers).recheck).toEqual(new Set([1]));
     }
+  });
+
+  describe("wurde ein Kurs ohne eigene Seite gelesen, ist die fehlende vielleicht seine", () => {
+    const texts = { [ONE]: COURSE, [TWO]: undefined };
+    /** `stood` steht unverändert da, `read` hat die Lesung angesehen */
+    const keysWith = (stood: typeof offers, ...read: typeof offers) =>
+      detailKeys(today(texts), [...stood, ...read], { keys: first, stood });
+    const BOOKING = "https://buchung.example/42";
+
+    it.each([
+      ["wieder da", { ...texts, [TWO]: ADULTS }],
+      ["nicht mehr verlinkt", { [ONE]: COURSE }],
+    ])("ist sie %s, liest der Lauf einmal neu", (_, later) => {
+      for (const url of [LIST, BOOKING]) {
+        const read = [...offers, offered(url)];
+        const keys = keysWith(offers, offered(url));
+        expect(keys).toEqual({ ...first, [TWO]: "fehlt" });
+        expect(detailNews(keys, today(texts), read)).toEqual(QUIET);
+        expect(detailNews(keys, today(later), read)).toEqual({ ...QUIET, unowned: true });
+        const settled = detailKeys(today(later), read, undefined);
+        expect(detailNews(settled, today(later), read)).toEqual(QUIET);
+      }
+    });
+
+    it("sonst nicht: Er stand schon so da, er hat eine Seite, es ist kein Kurs, oder ein anderer verlinkt sie", () => {
+      expect(keysWith([...offers, offered(LIST)])).toEqual(first);
+      expect(keysWith(offers, offered(ONE))).toEqual(first);
+      expect(keysWith(offers, offered(LIST, "regelmaessig"))).toEqual(first);
+      expect(keysWith([...offers, offered(TWO)], offered(LIST))).toEqual(first);
+    });
+
+    it("ein abgelaufener Kurs, der noch dasteht, verdeckt keinen neuen, und entfällt er, ist nichts zu fragen", () => {
+      const stood = [...offers, offered(LIST, "kurs", "2026-10-02")];
+      const keysAfter = (...read: typeof offers) =>
+        detailKeys(today(texts), [...offers, ...read], { keys: first, stood });
+      expect(keysAfter(offered(LIST))).toEqual({ ...first, [TWO]: "fehlt" });
+      expect(keysAfter()).toEqual(first);
+    });
+
+    it("fällt der weg, der sie verlinkt, ist sie wieder offen", () => {
+      const keys = detailKeys(today(texts), [offered(LIST)], { keys: first, stood: [offered(TWO)] });
+      expect(keys[TWO]).toBe("fehlt");
+    });
+  });
+});
+
+describe("withoutGone", () => {
+  it("gibt es seine Seite nicht mehr, oder gab es sie nie, verlinkt ein Angebot die Terminseite", () => {
+    const today: DetailPages = {
+      text: "…",
+      pages: [{ url: ONE, text: "Eins" }],
+      missing: [TWO],
+      skipped: [],
+      gone: [THREE],
+      notes: [],
+      problems: [],
+    };
+    const linkOf = (url: string, before = {}) => withoutGone([rawEvent("Kurs", { url })], before, today)[0]?.url;
+    const BOOKING = "https://buchung.example/42";
+    for (const url of [ONE, TWO, BOOKING]) expect([linkOf(url), linkOf(url, { [ONE]: "a" })]).toEqual([url, url]);
+    expect(linkOf(THREE)).toBe(TEST_PAGE);
+    // Die Liste nennt sie nicht mehr
+    expect(linkOf(BOOKING, { [BOOKING]: "a" })).toBe(TEST_PAGE);
   });
 });
 
@@ -195,7 +279,7 @@ describe("withDetails", () => {
     const other = { ...list, id: "seite:https://example.org/andere/" };
     const fetched = { units: [list, other] } as unknown as FetchedProvider;
     const pages = [{ url: ONE, text: "Eins" }];
-    const details = { text: "Details", pages, missing: [], skipped: [], notes: [], problems: [] };
+    const details = { text: "Details", pages, missing: [], skipped: [], gone: [], notes: [], problems: [] };
     expect(withDetails(fetched, { [list.id]: details }).units).toEqual([
       { ...list, text: "Liste\n\nDetails", pages: [...unit.pages, ...pages] },
       other,

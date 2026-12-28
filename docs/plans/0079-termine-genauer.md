@@ -41,7 +41,7 @@ Der ähnliche Titel ist nötig, denn die `url` ist oft eine Liste: Eine Selbsthi
 
 ### E2 – „Kursbeginn … Kursende …“ ist ein Zeitraum, und ein so benanntes Ende gewinnt
 
-- `SPAN` bekommt als Verbindung auch „Ende“, „Kursende“ und „letzter Termin“ mit Doppelpunkt, auch über einen Zeilenumbruch.
+- `SPAN` bekommt als Verbindung auch „Ende“, „Kursende“ und „letzter Termin“ mit Doppelpunkt, auch über einen Zeilenumbruch. (Seit dem Nachtrag vom 28.12. zu Plan 0071 gelten „Ende“ und „Kursende“ auch ohne.)
 - **Ist die Anzahl dafür zu klein, gilt trotzdem das Ende,** wenn es ein solches Etikett trägt, und die Anzahl entfällt. Bei zwei der acht Kurse von musication bleiben ohne die Ferien 16 Dienstage, genannt sind 15. Heute hört der Kurs dann eine Woche vor dem genannten Ende auf. Einen Zeitraum ohne Etikett („Winterblock 11.01.–26.03., 8 Treffen“) betrifft das nicht: Dort meint er etwas anderes.
 
 `SPAN` nutzen auch `inStatedSpan` und `namesBegin`, und die FBS schreibt „Beginn: … Ende: …“ bei jedem Kurs. Vor dem Commit werden deshalb alle gelesenen Angebote vom 28.12. einmal mit und einmal ohne die Änderung nachgerechnet, und jeder Unterschied wird angesehen.

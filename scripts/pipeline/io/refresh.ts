@@ -4,7 +4,7 @@
  * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion.
  */
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { type DetailPages, loadDetails } from "../lib/details.ts";
+import { absentOf, type DetailPages, loadDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
 import { shownEvents } from "../lib/kept.ts";
@@ -136,6 +136,7 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
     text: unit.text,
     pageUrls: unit.pages.map((p) => p.url),
     ...(details?.text ? { attached: details.text } : {}),
+    ...(details ? { absent: absentOf(details) } : {}),
     candidates: unit.candidates.length,
     today: o.today,
     known: plan.known,

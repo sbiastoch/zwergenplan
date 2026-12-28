@@ -25,6 +25,7 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
   reading: Reading;
   /** Text der Detailseiten; er geht mit jedem Teil mit (Plan 0070, E2) */
   details?: string | undefined;
+  absent?: ComposeContext["absent"] | undefined;
   /** Zeichen je Teil (`splitRows`) */
   maxChars: number;
   model: string;
@@ -59,7 +60,7 @@ const FOLLOW_UP_CONTEXT = 3;
  * `undefined`, wenn jede Zeile schon zu einem Angebot gehört; dann stehen die gesuchten nicht mehr da.
  */
 function askAgain(
-  { lines, layout, events, missed }: Reading,
+  { lines, layout, events, missed, isReread }: Reading,
   { offers, reasons, missing }: Composed,
 ): (Reading & { origins: number[]; readCount: number }) | undefined {
   const owned = new Set(offers.flatMap((o) => o.lines));
@@ -77,6 +78,7 @@ function askAgain(
     layout,
     events: [...offers.map((o) => o.event), ...asked],
     asked: new Set(asked.map((_, i) => offers.length + i)),
+    ...(isReread ? { isReread } : {}),
     origins: missing.filter((i) => !missed?.has(i)),
     readCount: offers.length,
     since: { comparison: { states, fresh: new Set(), remains }, reasons },
@@ -95,12 +97,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     horizon: p.horizon,
     freeDays: p.freeDays,
     details: p.details ?? "",
+    absent: p.absent ?? { unknown: [], gone: [] },
     venues,
   };
 
   const judge = (
     output: unknown,
-    { reading, rows }: Question,
+    { reading, rows, part }: Question,
     required: ReadonlySet<number>,
     before: PlacesBefore | undefined,
   ): Judged => {
@@ -109,7 +112,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [] };
     const known = before ? { before } : {};
     const answer = { ...read.answer, ...known };
-    const state = compose([answer], reading, ctx);
+    const state = compose([answer], reading, { ...ctx, isPart: part !== undefined });
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
       const event = required.has(i) ? reading.events[i] : undefined;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describesCourse, namesSlot, unstated, unstatedInTitle } from "./evidence.ts";
+import { describesCourse, namesSlot, otherEnd, unstated, unstatedInTitle } from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 
 const TODAY = "2026-12-26";
@@ -184,6 +184,12 @@ describe("describesCourse", () => {
     expect(fits(PAGE, { kind: "dates", dates: listed })).toBe(true);
   });
 
+  it("läuft er schon und nennt die Antwort den nächsten Termin als Beginn, genügt sein letzter Tag", () => {
+    const running = { from: "2027-02-19", until: "2027-04-09" };
+    expect(fits(PAGE, course(running))).toBe(true);
+    expect(fits(PAGE, course({ ...running, until: "2027-04-16" }))).toBe(false);
+  });
+
   it("fehlt eines davon, ist es vielleicht ein anderer Kurs", () => {
     expect(fits(PAGE.replace("15.01.", "22.01."))).toBe(false);
     expect(fits(PAGE.replace("Freitag", "Donnerstag"))).toBe(false);
@@ -192,5 +198,63 @@ describe("describesCourse", () => {
     expect(fits(PAGE.replace("Freitag (", "Freitag\n("))).toBe(false);
     expect(fits(PAGE, course({ end: undefined }))).toBe(false);
     expect(fits(PAGE, { kind: "dates", dates: [] })).toBe(false);
+  });
+});
+
+describe("otherEnd: Der Text nennt den Beginn und ein anderes Ende als die Antwort", () => {
+  const rule = { kind: "weekly" as const, weekdays: ["FR" as const], start: "10:45", from: "2027-01-15" };
+  const course: RawEvent["schedule"] = { ...rule, until: "2027-04-09", count: 10 };
+  type Own = { page?: string; lines?: string };
+  const ask = (schedule: RawEvent["schedule"], { page = "", lines = "" }: Own, freeDays = {}) =>
+    otherEnd({ schedule }, { page, lines }, freeDays);
+
+  it.each<[Own, string]>([
+    [{ page: "15.01.2027\n23.04.2027\nFreitag ( 10:45 – 11:15 )\n12 Einheiten" }, "2027-04-23"],
+    [{ page: "15.01.2027\n26.03.2027\nFreitag ( 10:45 – 11:15 )\n8 Einheiten" }, "2027-03-26"],
+    [{ page: "15.01.2027\nZusatztermin 16.04.2027\nKursende 23.04.2027" }, "2027-04-23"],
+    [{ lines: "15.01. bis 16.04.2027" }, "2027-04-16"],
+    // Der Zeitraum beginnt am Montag, der Kurs am ersten Freitag darin
+    [{ lines: "11.01. – 16.04.2027, freitags" }, "2027-04-16"],
+    [{ lines: "Freitag | 15.01.2027 | 16.04.2027" }, "2027-04-16"],
+    [{ lines: "ab 15.01.2027, letztes Mal am 26.03." }, "2027-03-26"],
+    [{ lines: "Beginn 15.01.2027\nKursende: 26.03.2027" }, "2027-03-26"],
+  ])("%j", (own, end) => {
+    expect(ask(course, own)).toEqual({ last: "2027-04-09", end });
+  });
+
+  it.each<[string, Own]>([
+    ["es steht da", { lines: "15.01.2027 – 09.04.2027, Schnuppern am 05.02." }],
+    ["der Beginn fehlt, etwa weil der Kurs schon läuft", { page: "nächster Termin am 22.01." }],
+    ["der Text nennt nur den Beginn", { page: "ab Freitag, 15.01.2027, 10:45 Uhr" }],
+    ["der andere Tag ist kein Kurstag", { page: "ab 15.01.2027, Infoabend am 20.01." }],
+    ["er liegt davor", { page: "ab 15.01.2027, Anmeldung bis 08.01." }],
+    ["er fällt aus", { page: "ab 15.01.2027, kein Kurs am 12.02.\n12.02.2027" }],
+    ["er liegt in einer Pause", { page: "ab 15.01.2027, Faschingspause vom 12.02. bis 19.02." }],
+    ["nach einer Pause geht es weiter", { page: "ab 15.01.2027, nach der Faschingspause weiter am 19.02." }],
+    ["dann beginnt der nächste", { lines: "ab 15.01. und ab 16.04.2027" }],
+    ["auch mit Wochentag", { page: "ab 15.01.2027, der nächste Kurs ab Freitag, den 16.04.2027" }],
+    // Vor dem bekannten Ende muss die Liste sagen, dass es eines ist
+    ["ein Termin aus der Reihe", { lines: "ab 15.01.2027, Schnuppern am 22.01." }],
+    ["der nächste Termin", { lines: "seit 15.01.2027, nächster Termin 05.03." }],
+    ["die Anmeldung", { lines: "ab 15.01.2027, Anmeldung bis 05.02." }],
+  ])("kein Einwand: %s", (_, own) => {
+    expect(ask(course, own)).toBeUndefined();
+  });
+
+  it("nennt die Antwort nur eine Anzahl, zählt ein Tag nach dem letzten Termin", () => {
+    const counted: RawEvent["schedule"] = { ...rule, count: 10 };
+    const page = (end: string) => ({ page: `15.01.2027\n${end}\nFreitag ( 10:45 – 11:15 )\n10 Einheiten` });
+    expect(ask(counted, page("09.04.2027"))).toEqual({ last: "2027-03-19", end: "2027-04-09" });
+    expect(ask(counted, page("19.03.2027"))).toBeUndefined();
+    expect(ask(counted, page("12.03.2027"))).toBeUndefined();
+    // Was in den Ferien ausfällt, schiebt den letzten Termin hinaus
+    const freeDays = { "2027-02-12": "Faschingsferien", "2027-03-26": "Osterferien", "2027-04-02": "Osterferien" };
+    expect(ask({ ...counted, skipHolidays: true }, page("09.04.2027"), freeDays)).toBeUndefined();
+  });
+
+  it("ohne Ende und Anzahl gibt es nichts zu vergleichen", () => {
+    const own = { lines: "15.01.2027 bis 23.04.2027" };
+    expect(ask(rule, own)).toBeUndefined();
+    expect(ask({ kind: "dates", dates: [{ start: "2027-01-15T10:45" }] }, own)).toBeUndefined();
   });
 });

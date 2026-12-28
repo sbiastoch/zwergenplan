@@ -211,6 +211,13 @@ describe("withoutPauses: Wann nichts stattfindet, belegt keinen Termin (Plan 007
       expect(days(line), line).toBe("");
   });
 
+  it("auch „nicht an Feiertagen“; dass es an ihnen stattfindet, bleibt stehen", () => {
+    expect(left(GROUP_LINE, "nicht an Feiertagen")).toEqual([GROUP_LINE]);
+    expect(left(`${GROUP_LINE} (nicht an Feiertagen)`)).toEqual([GROUP_LINE]);
+    for (const line of ["auch an Feiertagen", "an Feiertagen von 10 bis 11 Uhr"])
+      expect(left(line), line).toEqual([line]);
+  });
+
   it("nur der Satzteil, der die Pause nennt: Der Beginn daneben zählt weiter", () => {
     const start = "PEKiP mittwochs 10 Uhr ab 13.01.2027, 8 Termine";
     for (const pause of [

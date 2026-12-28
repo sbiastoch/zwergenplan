@@ -18,6 +18,8 @@ export interface Known {
   missed?: ReadonlySet<number>;
   /** Der Katalogauszug ist ein anderer als bei der letzten Lesung */
   isExcerptNew?: true;
+  /** Die Lesung ist verlangt (`--neu-lesen`), weil etwas falsch gelesen war */
+  isReread?: true;
   since?: {
     comparison: Comparison;
     /** Zeilen von heute, zu denen die letzte Lesung einen Grund nennt */

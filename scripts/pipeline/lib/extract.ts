@@ -3,6 +3,7 @@
  * Aufruf kostet. Der Ablauf steht in `lib/run-reading.ts`, der Modellaufruf in `io/extract.ts`.
  */
 import type { Provider } from "../../../src/domain/schema.ts";
+import type { AbsentDetails } from "./details.ts";
 import type { RawEvent, Read } from "./raw.ts";
 import type { Known } from "./reading.ts";
 
@@ -20,6 +21,8 @@ export interface ExtractInput {
   pageUrls: readonly string[];
   /** Detailseiten zu `text` (`DetailPages`): Sie bringen keine weiteren Angebote, also gehen sie mit jedem Teil mit */
   attached?: string;
+  /** Detailseiten, die in `attached` fehlen */
+  absent?: AbsentDetails;
   /** Zahl der Kandidaten aus Sammelkalendern am Ende des Texts */
   candidates: number;
   /** YYYY-MM-DD in Berlin */

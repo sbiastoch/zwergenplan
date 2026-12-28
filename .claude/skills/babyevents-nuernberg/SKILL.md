@@ -77,7 +77,7 @@ Ein Angebot bleibt wörtlich, solange seine Zeilen unverändert dastehen (ADR 00
    gh workflow run nightly.yml -f modus=live -f neu_lesen=<id>                    # mehrere mit Komma, alle mit `alle`
    ```
 
-   Lokal: `pnpm pipeline nightly --only <id> --neu-lesen <id> --dry-run`. Nach einer ganzen Lesung prüft das ID-Gate, ob Angebots-IDs verloren gingen.
+   Lokal: `pnpm pipeline nightly --only <id> --neu-lesen <id> --dry-run`. Nach einer ganzen Lesung prüft das ID-Gate, ob Angebots-IDs verloren gingen. Einen falsch gelesenen Ausfall in der Schulzeit nimmt nur dieser Weg heraus, nicht ein neuer `hint`; hat der Kurs eine eigene Seite, muss sie in dieser Nacht da sein.
 3. Kommt derselbe Fehler bei mehreren Anbietern vor, gehört er in den Prompt oder in den Code (Eval-Fall, Abschnitt 4), nicht in den Katalog. **Kein Code für eine einzelne Website.**
 
 Im Bericht je Seite:

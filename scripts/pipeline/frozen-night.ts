@@ -32,6 +32,7 @@ export function frozenNight(name: string) {
     today,
     generatedAt,
     raws: input.raws,
+    catalog: input.catalog,
     /** Vorstand und Ergebnis des Laufs */
     before: json(OffersFile, "offers-before.json.gz"),
     after: json(OffersFile, "offers.json.gz"),
