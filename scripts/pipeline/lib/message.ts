@@ -85,7 +85,8 @@ export function readMessage(
   ].join("\n\n");
 }
 
-const MAX_FEEDBACK_LINES = 30;
+/** So viele Punkte nennt eine Nachbesserung; von den übrigen weiß das Modell nichts */
+export const MAX_FEEDBACK_LINES = 30;
 
 /** Dieselbe Nachricht noch einmal, dazu die Antwort und was daran auffiel */
 export function repairMessage(user: string, output: unknown, findings: readonly string[]): string {

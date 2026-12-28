@@ -2,16 +2,16 @@
  * Einwände gegen eine Antwort, die der Form nach stimmt (Plan 0071, E7), rein: Sie vergleichen, was das Modell sagt, mit
  * den Zeilen, auf die es sich beruft. Das Modell bekommt sie einmal zurück; was dann noch offen ist, steht im Bericht.
  */
-import { daysBetween, isoWeekday } from "../../../src/domain/time.ts";
+import { daysBetween } from "../../../src/domain/time.ts";
+import type { PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
 import { detailOf } from "./details.ts";
-import { unstated, unstatedInTitle } from "./evidence.ts";
+import { slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
 import { formatRanges, toRanges } from "./lines.ts";
 import { isSection } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
 import { isRelevant, mentionsChild } from "./relevance.ts";
-import { WEEKDAYS } from "./schedule.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
 import { coreWords, kindWords } from "./similar.ts";
 import { clausesOff, namesBreak, namesHolidays, namesPause } from "./text-breaks.ts";
@@ -72,15 +72,6 @@ const SORTING: ReadonlySet<OtherReason | undefined> = new Set([
 /** So weit stehen Name, Tag und Uhrzeit eines Angebots höchstens auseinander */
 const ENTRY = 5;
 
-/** Wochentag und Uhrzeit seiner Termine */
-const slotsOf = ({ schedule: s }: Pick<RawEvent, "schedule">) =>
-  s.kind === "dates"
-    ? s.dates.map((d) => ({ weekday: isoWeekday(d.start.slice(0, 10)), clock: d.start.slice(11) }))
-    : (s.kind === "weekly" ? s.weekdays : [s.weekday]).map((w) => ({
-        weekday: WEEKDAYS.indexOf(w) + 1,
-        clock: s.start,
-      }));
-
 /**
  * Zeile mit seiner Uhrzeit, bei der auch sein Wochentag und mehr als die Hälfte der Wörter seines Titels stehen; eines
  * allein ist oft der Ort („Führung im Opernhaus“). Nennt die Zeile selbst keinen Wochentag, zählt die nächste, die es tut;
@@ -128,21 +119,50 @@ export interface Answered {
   venues: readonly Venue[];
   /** YYYY-MM-DD in Berlin */
   today: string;
-  /** wie in `ReadAnswer` */
-  objected?: ReadonlySet<string>;
+  before?: PlacesBefore;
 }
+/** Woran sich zeigt, wo ein Angebot stattfindet */
+type PlaceSource = Pick<Answered, "page" | "details" | "provider" | "venues" | "before">;
 
 const passageOf = (lines: readonly number[], page: Answered["page"]) =>
   lines.map((n) => page[n - 1]?.text ?? "").join("\n");
 /** Was nur von diesem Angebot spricht: seine Zeilen und seine eigene Detailseite */
-const ownText = ({ lines, event }: Pick<Placed, "lines" | "event">, { page, details }: Answered) =>
+const ownText = ({ lines, event }: Placed, { page, details }: PlaceSource) =>
   `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? ""}`;
-/** Orte, die ein Angebot statt seines angegebenen nennt, oder neben ihm; dann ist er dabei */
-export const placesInstead = (offer: Pick<Placed, "lines" | "event">, answered: Answered): string[] =>
-  otherPlaces(ownText(offer, answered), offer.event.venueId, answered.venues, answered.provider);
+
+/** Was am Ort eines Angebots auffällt, zu dem die Antwort etwas sagt */
+export interface PlaceFinding {
+  /** wie in `Placed` */
+  label: string;
+  /** `einwand`: Seine Zeilen nennen einen anderen Ort. `frage`: Sie nennen beide, offen ist nur, welcher gilt */
+  kind: "einwand" | "frage";
+  text: string;
+  /** Zeilen, aus denen es sich ergibt */
+  lines: readonly number[];
+}
+export function placeFinding(offer: Placed, source: PlaceSource): PlaceFinding | undefined {
+  const { label, answer, saysPlace, event } = offer;
+  const { venueId } = event;
+  // Streicht die zweite Antwort nur die Zeile mit dem Ort, hat sie nichts dazu gesagt
+  const lines = [...new Set([...(source.before?.get(label)?.lines ?? []), ...offer.lines])];
+  const places = answer
+    ? otherPlaces(ownText({ ...offer, lines }, source), venueId, source.venues, source.provider)
+    : [];
+  const isKnown = answer === "bekannt";
+  const kind = places.includes(venueId) ? "frage" : "einwand";
+  // Den Ort eines neuen hat das Modell gerade gewählt; „gleich“ dagegen vergleicht ihn nicht mit
+  if (places.length === 0 || (kind === "frage" && (!isKnown || saysPlace))) return undefined;
+  const named =
+    kind === "frage"
+      ? `mehrere Orte (${places.join(", ")}), angegeben ist ${venueId}`
+      : `den Ort ${places.join(", ")}, nicht ${venueId}`;
+  // Ausdrücklich auch den alten: Schweigen heißt nicht, dass er stimmt
+  const wanted = isKnown ? `; welcher gilt, gehört als venueId unter changes, auch wenn es ${venueId} bleibt` : "";
+  return { label, kind, text: `${label}: seine Zeilen nennen ${named}${wanted}`, lines };
+}
 
 export function complaintsOf(answered: Answered): string[] {
-  const { offers, gone, reasons, rows, page, details, today, objected } = answered;
+  const { offers, gone, reasons, rows, page, details, today } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
   const out = unexplained(rows, (n) => owned.has(n) || reasons.has(n), reasons).map(
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
@@ -160,18 +180,8 @@ export function complaintsOf(answered: Answered): string[] {
       out.push(
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );
-    const places = placesInstead(offer, answered);
-    const isKnown = answer === "bekannt";
-    if (!places.includes(event.venueId)) {
-      if (places.length > 0)
-        out.push(
-          `${label}: seine Zeilen nennen den Ort ${places.join(", ")}, nicht ${event.venueId}${isKnown ? "; der richtige gehört als venueId unter changes" : ""}`,
-        );
-    } else if (!objected?.has(label))
-      // Eine Frage, kein Fehler: Was die Antwort darauf sagt, gilt
-      out.push(
-        `${label}: seine Zeilen nennen mehrere Orte (${places.join(", ")}), angegeben ist ${event.venueId}${isKnown ? "; gilt ein anderer, gehört er als venueId unter changes" : ""}`,
-      );
+    const place = placeFinding(offer, answered);
+    if (place?.kind === "einwand") out.push(place.text);
     const remark = event.schedule.kind === "dates" ? undefined : unscheduledAt(lines, page);
     if (remark)
       out.push(

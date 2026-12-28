@@ -6,6 +6,7 @@
 import { slug } from "../../../src/domain/ids.ts";
 import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { detailOf } from "./details.ts";
+import { namesSlot } from "./evidence.ts";
 import { datesUntil } from "./passages.ts";
 import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
 import { type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
@@ -36,6 +37,8 @@ export interface Placed {
   label: string;
   /** Was das Modell dazu sagt: Es ist neu, es äußert sich zu Bekanntem, oder nichts, denn es steht unverändert da */
   answer: "neu" | "bekannt" | undefined;
+  /** Nennt die Antwort zu einem bekannten seinen Ort, auch den alten? */
+  saysPlace?: true;
   /**
    * Warum Termine in den Ferien einen Vorbehalt haben, obwohl jemand etwas dazu sagt (Plan 0072, E2). `unbelegt`: Die
    * Antwort sagt es, aber seine Zeilen nicht; es gilt deshalb nicht. `offen`: Seine Zeilen nennen Ferien, die Antwort nicht.
@@ -117,6 +120,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const titles = reading.events.map((e) => e.title);
   const reasons = new Map([...(since?.reasons ?? []), ...answers.flatMap((a) => [...a.reasons])]);
   const isFresh = (n: number) => since?.comparison.fresh.has(n) ?? false;
+  /** Die Zeilen, wegen denen sein Ort ans Modell zurückging */
+  const placeAsked = (label: string) => {
+    const found = answers.flatMap((a) => a.before?.get(label) ?? []);
+    return union(found.filter((b) => b.isAsked).map((b) => b.lines));
+  };
   const passageOf = (lines: readonly number[]) => lines.map((n) => reading.lines[n - 1]?.text ?? "").join("\n");
   /** Was zu einem Angebot dasteht; über Termine und Ende entscheidet zuerst seine Detailseite (ADR 0048) */
   const ownTexts = (lines: readonly number[], url: string) => [detailOf(ctx.details, url) ?? "", passageOf(lines)];
@@ -213,13 +221,18 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       if (answer) notes.push(`${label}: ${note}, entfällt`);
       return [];
     };
-    // „Gleich“ vergleicht den Ort nicht mit. Schweigt die Antwort auch auf den Einwand hin, gilt der eine, der dasteht;
-    // sonst bliebe ein falscher für immer stehen (gemessen: sechs Angebote)
-    const isSilent = answer === "bekannt" && !changes.venueId && answers.some((a) => a.objected?.has(label));
-    const elsewhere = isSilent
-      ? statedPlace(ownTexts(lines, changes.url ?? fields.url).join("\n"), fields.venueId, ctx.venues, ctx.provider)
-      : undefined;
-    const venueId = elsewhere && !isTaken(changes.title ?? fields.title, elsewhere) ? elsewhere : fields.venueId;
+    const statedIn = (own: readonly number[]) => {
+      const text = ownTexts(own, changes.url ?? fields.url).join("\n");
+      const timed = text.split("\n").filter((l) => namesSlot({ schedule: schedule ?? fields.schedule }, l, today));
+      return statedPlace(text, timed.join("\n"), fields.venueId, ctx.venues, ctx.provider);
+    };
+    // „Gleich“ vergleicht den Ort nicht mit. Schweigt das Modell auch auf Rückfrage, gilt der eine, der dasteht; sonst
+    // bliebe ein falscher für immer stehen (gemessen: sechs Angebote; auf 61 Rückfragen schwieg es sechsmal)
+    const asked = answer === "bekannt" && !changes.venueId ? placeAsked(label) : [];
+    const stated = asked.length > 0 ? statedIn(lines) : undefined;
+    // Lässt die Antwort eine der Zeilen mit einem Ort weg, ist nichts entschieden
+    const isClear = stated !== undefined && stated === statedIn(union([asked, lines]));
+    const venueId = isClear && !isTaken(changes.title ?? fields.title, stated) ? stated : fields.venueId;
     if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
     const merged = {
       ...fields,
@@ -239,10 +252,10 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return [];
     }
     const before = answer === "bekannt" ? fields.schedule : undefined;
-    const { schedule: stated, isUnstated } = answer
+    const { schedule: understood, isUnstated } = answer
       ? settled(parsed.data, lines, before)
       : { ...parsed.data, isUnstated: false };
-    const read = { ...parsed.data, schedule: stated };
+    const read = { ...parsed.data, schedule: understood };
     const { own, running } = evidenceOf(lines, read.url);
     // Die letzte Lesung kennt es an seinem alten Ort
     const part = answer && evidencedPart({ ...read, venueId: fields.venueId }, page, running);
@@ -258,7 +271,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
     const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, rule, own.join("\n")) : {};
-    return [{ event, lines, label, answer, ...pause }];
+    return [{ event, lines, label, answer, ...(changes.venueId ? { saysPlace: true } : {}), ...pause }];
   };
 
   const known = reading.events.flatMap((event, index): Placed[] => {
@@ -275,21 +288,22 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
         else notes.push(`${label}: abgesagt`);
         return [];
       }
-      // Sonst zählt nur, was eine neue Zeile belegt, etwa „Alle Kurse kosten jetzt 9 €“
+      // Sonst zählt nur, was eine neue Zeile belegt, etwa „Alle Kurse kosten jetzt 9 €“, und der Ort, wenn er zurückging
       const news = told.filter((r) => r.lines.some(isFresh) && (isAsked || r.state === "geaendert"));
-      if (replies.some((r) => r.state === "weg" || (r.state === "geaendert" && !news.includes(r))))
-        notes.push(`${label}: Antwort ohne neue Zeile, bleibt wie bisher`);
+      const { schedule: said, ...others } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
+      const venueId = placeAsked(label).length > 0 ? others.venueId : undefined;
+      const isIgnored = replies.some((r) => r.state === "weg" || (r.state === "geaendert" && !news.includes(r)));
+      if (isIgnored && !venueId) notes.push(`${label}: Antwort ohne neue Zeile, bleibt wie bisher`);
       if (news.length > 0) {
         // Die neue Zeile gehört ab jetzt dazu: Sie belegt die Änderung, und fällt sie weg, fragt der Lauf wieder nach
         const lines = union([standsAt, ...news.map((r) => r.lines.filter(isFresh))]);
         return place(label, lines, event, "bekannt", mergeChanges(news.map((r) => r.changes)));
       }
       // Wendet die Antwort den Satz zu den Ferien an, nennt aber seine Zeile nicht, soll das Modell sie nachtragen
-      const { schedule: said } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
       const schedule = said && withPauseOf(event.schedule, said);
-      return schedule && JSON.stringify(schedule) !== JSON.stringify(event.schedule)
-        ? place(label, standsAt, event, "bekannt", { schedule })
-        : place(label, standsAt, event, undefined);
+      const isPaused = schedule && JSON.stringify(schedule) !== JSON.stringify(event.schedule);
+      const changes = { ...(isPaused ? { schedule } : {}), ...(venueId ? { venueId } : {}) };
+      return place(label, standsAt, event, isPaused || venueId ? "bekannt" : undefined, changes);
     }
     const own = ownReplies(
       index,

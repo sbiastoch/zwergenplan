@@ -117,6 +117,25 @@ describe("compose: bekannte Angebote", () => {
       }
     });
 
+    it("ging der Ort zurück, gilt der genannte trotzdem, auch der alte", () => {
+      const venues = [...ctx.venues, { id: "halle", name: "Turnhalle Nord", address: "Sommerweg 3, 90431 Nürnberg" }];
+      const page = BEFORE.map((l) => (l === "Anmeldung im Büro" ? "Turnhalle Nord" : l));
+      const known = [{ event: { ...pekip, venueId: "treff" }, at: [[3, 5]] }] as const;
+      const now = followUp(page, [...page, "Unser Haus", PAUSE], known, { concerned: new Set([0]) });
+      const schedule = { ...pekip.schedule, skipHolidays: true } as RawEvent["schedule"];
+      const said = (changes: Parameters<typeof changed>[1]) => {
+        const reply = answer({ known: { 0: changed("3-5", changes) } });
+        const before = new Map([["K1 („PEKiP“)", { lines: [3, 4, 5], isAsked: true }]]);
+        return compose([{ ...reply, before }], now, { ...ctx, venues });
+      };
+      for (const venueId of ["halle", "treff"]) {
+        const r = said({ venueId });
+        expect(r.offers[0], venueId).toMatchObject({ event: { venueId }, saysPlace: true });
+        expect(r.notes).toEqual([]);
+      }
+      expect(said({ venueId: "treff", schedule }).offers[0]?.event.venueId).toBe("treff");
+    });
+
     it("nennt „gleich“ weniger Zeilen als seine Fundstelle, verliert es deren Aussage nicht", () => {
       const event = { ...treff, schedule: { ...treff.schedule, skipHolidays: true } as RawEvent["schedule"] };
       const page = [...HEAD, "Krabbeltreff", "donnerstags 15 Uhr", "Bis bald!", "nicht in den Ferien", "Unser Haus"];
@@ -476,12 +495,12 @@ describe("compose: bekannte Angebote", () => {
       { id: "halle", name: "Turnhalle Nord", address: "Sommerweg 3, 90431 Nürnberg" },
       { id: "park", name: "Parkwiese", address: "Seeufer, Nürnberg" },
     ];
-    const objected = new Set(["K1 („PEKiP“)"]);
+    const before = new Map([["K1 („PEKiP“)", { lines: [3, 4, 5], isAsked: true }]]);
     const read = (line: string, reply: KnownReply | undefined, known = [pekip], over: Partial<ComposeContext> = {}) => {
       const page = { ...firstReading([...BEFORE.slice(0, 4), line]), events: known, asked: new Set([0]) };
       const events = reply ? [] : [newOffer("PEKiP", "3-5")];
       const said = answer({ events, ...(reply ? { known: { 0: reply } } : {}) });
-      const r = compose([{ ...said, objected }], page, { ...ctx, venues, ...over });
+      const r = compose([{ ...said, before }], page, { ...ctx, venues, ...over });
       return [r.offers[0]?.event.venueId, ...r.notes];
     };
 
@@ -491,9 +510,30 @@ describe("compose: bekannte Angebote", () => {
       expect(read("Sommerweg 3", changed("3-5", { price: "9 €" }))).toEqual(["halle", note]);
     });
 
-    it("steht auch der eigene da, kein Ort oder zwei andere, bleibt er", () => {
+    it("steht auch die eigene Straße da, kein Ort oder zwei andere, bleibt er", () => {
       for (const line of ["Winterstr. 22, bei Regen Turnhalle Nord", "im großen Saal", "Turnhalle Nord oder Parkwiese"])
         expect(read(line, same("3-5")), line).toEqual(["familientreff-beispiel-haus"]);
+    });
+
+    it("nennen sie auch den eigenen beim Namen, entscheidet die Zeile mit Tag und Uhrzeit", () => {
+      const at = (slot: string, line = "Anmeldung beim Familientreff") => {
+        const page = { ...firstReading([...HEAD, "PEKiP", slot, line]), events: [pekip], asked: new Set([0]) };
+        const said = { ...answer({ known: { 0: same("3-5") } }), before };
+        return compose([said], page, { ...ctx, venues }).offers[0]?.event.venueId;
+      };
+      expect(at("mittwochs 10 bis 11.30 Uhr, Turnhalle Nord")).toBe("halle");
+      expect(at("mittwochs 10 bis 11.30 Uhr", "Familientreff und Turnhalle Nord")).toBe("familientreff-beispiel-haus");
+    });
+
+    it("lässt die Antwort die Zeile mit einem der Orte weg, ist nichts entschieden", () => {
+      const at = (...lines: string[]) => {
+        const page = { ...firstReading([...HEAD, "PEKiP", ...lines]), events: [pekip], asked: new Set([0]) };
+        const said = { ...answer({ known: { 0: same("3-4") } }), before };
+        return compose([said], page, { ...ctx, venues }).offers[0]?.event.venueId;
+      };
+      expect(at("Turnhalle Nord", "mittwochs 10 bis 11.30 Uhr")).toBe("halle");
+      expect(at("Turnhalle Nord", "Familientreff")).toBe("familientreff-beispiel-haus");
+      expect(at("mittwochs 10 bis 11.30 Uhr", "Turnhalle Nord")).toBe("familientreff-beispiel-haus");
     });
 
     it("auch die eigene Detailseite zählt", () => {
@@ -503,10 +543,13 @@ describe("compose: bekannte Angebote", () => {
       expect(at("Turnhalle Nord, Winterstraße 22")[0]).toBe("familientreff-beispiel-haus");
     });
 
-    it("hat das Modell den Einwand nie gesehen, setzt der Code nichts", () => {
+    it("hat das Modell davon nie erfahren, setzt der Code nichts", () => {
       const page = { ...firstReading([...BEFORE.slice(0, 4), "Turnhalle Nord"]), events: [pekip], asked: new Set([0]) };
-      for (const other of [undefined, new Set(["K2 („Krabbeltreff“)"])]) {
-        const said = { ...answer({ known: { 0: same("3-5") } }), ...(other ? { objected: other } : {}) };
+      const lines = [3, 4, 5];
+      const others = [new Map([["K2 („Krabbeltreff“)", { lines, isAsked: true }]])];
+      others.push(new Map([["K1 („PEKiP“)", { lines, isAsked: false }]]));
+      for (const other of [undefined, ...others]) {
+        const said = { ...answer({ known: { 0: same("3-5") } }), ...(other ? { before: other } : {}) };
         const r = compose([said], page, { ...ctx, venues });
         expect(r.offers[0]?.event.venueId).toBe("familientreff-beispiel-haus");
       }
@@ -518,7 +561,7 @@ describe("compose: bekannte Angebote", () => {
       // auch eine, die erst diese Antwort so nennt: eine neue, oder eine bekannte mit neuem Titel
       const page = { ...firstReading([...BEFORE.slice(0, 4), "Turnhalle Nord"]), events: [pekip], asked: new Set([0]) };
       const venueAfter = (said: ReadAnswer, events = [pekip]) =>
-        compose([{ ...said, objected }], { ...page, events }, { ...ctx, venues }).offers[0]?.event.venueId;
+        compose([{ ...said, before }], { ...page, events }, { ...ctx, venues }).offers[0]?.event.venueId;
       const fresh = newOffer("PEKiP", "4", { venueId: "halle" });
       expect(venueAfter(answer({ events: [fresh], known: { 0: same("3-5") } }))).toBe("familientreff-beispiel-haus");
       const other = rawEvent("Babygruppe", { venueId: "halle" });

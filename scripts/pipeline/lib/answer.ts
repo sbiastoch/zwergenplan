@@ -60,14 +60,21 @@ export type KnownReply =
   | { state: "gleich" | "geaendert"; lines: readonly number[]; changes: Changes }
   | { state: "weg" };
 
+interface PlaceBefore {
+  lines: readonly number[];
+  /** Bekam das Modell es zurück? */
+  isAsked: boolean;
+}
+/** Was an der Antwort davor am Ort auffiel, je Angebot (`knownLabel`, `newLabel`) */
+export type PlacesBefore = ReadonlyMap<string, PlaceBefore>;
+
 export interface ReadAnswer {
   /** je bekanntem Angebot (Index) */
   known: ReadonlyMap<number, KnownReply>;
   events: ReadonlyArray<{ fields: Fields; lines: readonly number[] }>;
   /** Zeilen, die zu keinem Angebot gehören */
   reasons: ReadonlyMap<number, OtherReason>;
-  /** Angebote (`knownLabel`, `newLabel`), zu deren Ort das Modell vor dieser Antwort einen Einwand bekam */
-  objected?: ReadonlySet<string>;
+  before?: PlacesBefore;
 }
 
 /** So heißt ein Eintrag in den Meldungen ans Modell und im Bericht */

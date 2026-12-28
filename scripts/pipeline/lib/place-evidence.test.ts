@@ -48,6 +48,8 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
   it("nennt der Text auch den eigenen Namen oder die eigene Postleitzahl, entscheidet der fremde Name nichts", () => {
     expect(other("Waldacker, danach Wöhrder See", "wald")).toEqual([]);
     expect(other("90427 Nürnberg, nahe Wöhrder See", "wald")).toEqual([]);
+    // Hat der andere dieselbe, sagt sie nichts über den eigenen
+    expect(other("Waldacker, 90427 Nürnberg", "studio")).toEqual(["wald"]);
     // Gegen eine fremde Postleitzahl hilft nur die eigene: Ein Haus gleichen Namens gibt es öfter
     expect(other("Waldacker, 90431 Nürnberg", "wald")).toEqual(["haus", "wald"]);
   });
@@ -56,8 +58,17 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
     const text = "Waldacker: Mi 10 Uhr\nKraftshofer Hauptstraße: Fr 9 Uhr\nWöhrder See: So 11 Uhr";
     expect(other(text, "wald")).toEqual(["wald", "studio", "bad"]);
     expect(other(text, "bad")).toEqual(["wald", "studio", "bad"]);
-    // eine Aufzählung aller Orte sagt nichts über dieses Angebot
+    // drei andere: eine Aufzählung sagt nichts über dieses Angebot
     expect(other(`${text}\nGemeindehaus Sankt Anna: Mo 9 Uhr`, "wald")).toEqual([]);
+  });
+
+  it("ebenso, wenn nur seine Postleitzahl dasteht und der andere seine eigene mitbringt", () => {
+    expect(other("Schiestlstr. (90427) oder 90431 Nürnberg", "haus")).toEqual(["haus", "wald"]);
+    // Sonst gehört sie zu dessen Anschrift: Beide haben dieselbe, oder der Katalog kennt seine nicht oder nicht richtig
+    expect(other("Schiestlstr., 90427 Nürnberg", "studio")).toEqual(["wald"]);
+    expect(other("Kraftshofer Hauptstraße, 90431 Nürnberg", "haus")).toEqual(["studio"]);
+    const venues = [...VENUES, { id: "schule", name: "Lindenschule", address: "Lindenstraße 16, Nürnberg" }];
+    expect(other("Lindenschule, Lindenstraße 16, 90431 Nürnberg", "haus", venues)).toEqual(["schule"]);
   });
 
   it("beschreibt sich der Anbieter mit seinem Ort, ist dessen Name trotzdem einer", () => {
@@ -100,7 +111,7 @@ describe("otherPlaces: Die Fundstelle nennt einen anderen Ort des Anbieters", ()
 });
 
 describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
-  const stated = (text: string, venueId = "haus") => statedPlace(text, venueId, VENUES, PROVIDER);
+  const stated = (text: string, venueId = "haus") => statedPlace(text, "", venueId, VENUES, PROVIDER);
 
   it("der eine, den der Text mit Straße oder Namen nennt, wenn vom Hauptort nichts dasteht", () => {
     expect(stated("Schiestlstr. 4, 90427 Nürnberg")).toBe("wald");
@@ -114,15 +125,33 @@ describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
     expect(stated("Waldacker, Kursnr. 16310")).toBe("wald");
   });
 
-  it("nennt er Straße, Namen oder Postleitzahl des Hauptorts, bleibt es dort", () => {
+  it("nennt er Straße, Namen oder Postleitzahl des Hauptorts, sagt er allein noch nichts", () => {
     for (const own of ["Winterstr. 22", "Gemeindehaus Sankt Anna", "90431 Nürnberg"])
       expect(stated(`Waldacker, Anmeldung: ${own}`), own).toBeUndefined();
-    // auch wenn der Anbieter so heißt: Der Einwand darf danach fragen, setzen darf der Code dann nichts
-    const venues = VENUES.map((v) => (v.id === "haus" ? { ...v, name: "Studio Sonne" } : v)).filter(
-      (v) => v.id !== "studio",
-    );
-    expect(otherPlaces("Studio Sonne, Treffpunkt Waldacker", "haus", venues, PROVIDER)).toEqual(["wald"]);
-    expect(statedPlace("Studio Sonne, Treffpunkt Waldacker", "haus", venues, PROVIDER)).toBeUndefined();
+    // Haben beide dieselbe Postleitzahl, sagt sie nichts über den Hauptort
+    const near = VENUES.map((v) => (v.id === "wald" ? { ...v, address: "Schiestlstraße, 90431 Nürnberg" } : v));
+    expect(statedPlace("Waldacker, 90431 Nürnberg", "", "haus", near, PROVIDER)).toBe("wald");
+    expect(statedPlace("Wöhrder See, Büro: 90431 Nürnberg", "", "haus", near, PROVIDER)).toBeUndefined();
+  });
+
+  it("dann entscheidet die Zeile mit Tag und Uhrzeit", () => {
+    const at = (timed: string, rest = "Anmeldung im Gemeindehaus Sankt Anna", venues = VENUES) =>
+      statedPlace(`${rest}\n${timed}`, timed, "haus", venues, PROVIDER);
+    expect(at("Di 10 Uhr, Treffpunkt Waldacker")).toBe("wald");
+    expect(at("Di 10 Uhr, Schiestlstr., 90427 Nürnberg", "Büro: 90431 Nürnberg")).toBe("wald");
+    // Dort steht keiner von beiden oder auch der Hauptort, oder der Text nennt noch einen dritten
+    expect(at("Di 10 Uhr", "Gemeindehaus Sankt Anna, Treffpunkt Waldacker")).toBeUndefined();
+    expect(at("Di 10 Uhr im Gemeindehaus Sankt Anna, danach Waldacker")).toBeUndefined();
+    expect(at("Di 10 Uhr, 90431 Nürnberg, danach Waldacker")).toBeUndefined();
+    expect(at("Di 10 Uhr, Treffpunkt Waldacker", "Gemeindehaus Sankt Anna oder Wöhrder See")).toBeUndefined();
+    // Mit seiner Straße steht der Hauptort zu deutlich da
+    expect(at("Di 10 Uhr, Treffpunkt Waldacker", "Winterstr. 22")).toBeUndefined();
+    // Heißt er wie der Anbieter, steht sein Name auf jeder Seite
+    const [haus, wald] = VENUES;
+    const brand = haus && wald ? [{ ...haus, name: "Studio Sonne" }, wald] : [];
+    const contract = "Den Vertrag schließt du nicht mit Studio Sonne ab";
+    expect(at("Di 10 Uhr, Treffpunkt Waldacker", contract, brand)).toBe("wald");
+    expect(at("Di 10 Uhr im Studio Sonne, danach Waldacker", contract, brand)).toBeUndefined();
   });
 
   it("nicht zwischen mehreren, und eine Postleitzahl allein genügt nicht", () => {
