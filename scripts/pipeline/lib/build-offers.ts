@@ -3,6 +3,7 @@
  * Rein und deterministisch: gleiche Eingabe und gleicher Vorstand, gleiche Ausgabe samt IDs (ADR 0022).
  */
 import { validateDataset } from "../../../src/domain/dataset.ts";
+import { usedVenues, withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile, Provider, Session } from "../../../src/domain/schema.ts";
 import { addDays, addMonths, berlinDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { fallbackCategory } from "../../../src/domain/topics.ts";
@@ -22,6 +23,7 @@ import {
   type RawEvent,
   rawExtracted,
   type Version,
+  venuesFrom,
   versionOf,
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
@@ -61,7 +63,10 @@ export interface BuildInput {
     /** vermisste Angebote (Plan 0073, E4): gewinnen gegen nichts, was heute gelesen ist */
     isKept?: true;
   }>;
+  /** Katalog; mit `found` samt den Orten, die der Nachtlauf fand */
   providers: readonly Provider[];
+  /** der Katalog ohne die gefundenen Orte (Plan 0077): Was darüber hinausgeht, schreibt der Build nach `venues` */
+  catalog?: readonly Provider[];
   /** bisheriger Stand (fehlt beim ersten Lauf) */
   previous?: OffersFile | undefined;
   freeDays: Readonly<Record<string, string>>;
@@ -278,6 +283,8 @@ export function buildFromState(o: {
   resting?: RestingFile;
 } {
   const { horizon } = nightlyWindow(o.today);
+  // Auch die des Vorstands: Wer in dieser Nacht keinen Zustand hat, behält seine Angebote samt Ort
+  const providers = withFoundVenues(o.catalog, venuesFrom(o.raws), o.previous?.venues ?? {});
   // steht eine abgelehnte Seite wieder im Katalog, gilt der Katalog
   const rejected = (o.rejected ?? []).filter((r) => {
     const p = o.catalog.find((x) => x.id === r.anbieter);
@@ -286,7 +293,7 @@ export function buildFromState(o: {
   // vor `buildOffers`: Abgleich und Vereinigung der Einheiten brauchen die freien Tage (Plan 0048, E6)
   const { batches, extracted, notes, unitOf } = batchesFromRaw(
     o.raws,
-    o.catalog,
+    providers,
     { previous: listedOffers(o.previous?.offers ?? []).map(asRead), horizon, freeDays: o.freeDays },
     rejected,
   );
@@ -297,7 +304,8 @@ export function buildFromState(o: {
   );
   const built = buildOffers({
     batches,
-    providers: o.catalog,
+    providers,
+    catalog: o.catalog,
     previous: o.previous,
     freeDays: o.freeDays,
     horizon,
@@ -1026,7 +1034,13 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
 
   // 8. Sortierung (Plan 0015 E13), Prüfung
   offers.sort(compareOffers);
-  const file: OffersFile = { generatedAt: input.generatedAt, horizon: input.horizon, offers };
+  const venues = input.catalog ? usedVenues(input.catalog, input.providers, offers) : {};
+  const file: OffersFile = {
+    generatedAt: input.generatedAt,
+    horizon: input.horizon,
+    offers,
+    ...(Object.keys(venues).length > 0 ? { venues } : {}),
+  };
   const result = validateDataset(input.providers, file);
   if (!result.ok) report.errors.push(...result.errors);
   report.errors.push(...checkIdContinuity(input.previous, offers, input.resting?.entries));

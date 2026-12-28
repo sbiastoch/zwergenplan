@@ -494,3 +494,37 @@ describe("Policy: Rate und Caches", () => {
     expect(process.env["XDG_CACHE_HOME"]?.startsWith(tmpdir())).toBe(true);
   });
 });
+
+describe("Orte aus der Seite (Plan 0077, E2)", () => {
+  const place = (category: string, type: string) => ({ ...IN, display_name: "x", name: "Südbad", category, type });
+
+  it("nur ein Name: eine Anfrage, und nur ein benannter Ort zählt", async () => {
+    const f = fake(() => [place("highway", "bus_stop"), { ...place("leisure", "swimming_pool"), lat: "49.4600" }]);
+    const g = geocoder(f);
+    expect(await g.geocodeName("Südbad", q)).toMatchObject({ kind: "treffer", stufe: 3, geo: { lat: 49.46 } });
+    expect(f.calls.map((c) => c.params.get("q"))).toEqual(["Südbad, Nürnberg"]);
+    await g.geocodeName("Südbad", q);
+    expect(f.calls).toHaveLength(1);
+  });
+
+  it("ist das Budget verbraucht, ist der Ort ein Ausfall und wird nicht als „kein Treffer“ gemerkt", async () => {
+    const f = fake(() => []);
+    const cacheDir = tempDir();
+    const g = geocoder(f, { cacheDir, mayRequest: (n) => n < 1 });
+    expect(await g.geocode("Musterstraße 3, 90402 Nürnberg", q)).toMatchObject({ kind: "ausfall" });
+    expect(f.calls).toHaveLength(1);
+    const next = fake(() => [{ ...IN, display_name: "x", address: street("Musterstraße", "3") }]);
+    expect(await geocoder(next, { cacheDir }).geocode("Musterstraße 3, 90402 Nürnberg", q)).toMatchObject({
+      kind: "treffer",
+    });
+  });
+
+  it("ein Abbruch beendet die Wartezeit", async () => {
+    const f = fake(() => []);
+    const stop = new AbortController();
+    const clock = { now: () => 0, sleep: () => new Promise<void>(() => {}) };
+    const pending = geocoder(f, { clock, signal: stop.signal }).geocode("Musterstraße 3, 90402 Nürnberg", q);
+    setTimeout(() => stop.abort(), 5);
+    expect(await pending).toEqual({ kind: "ausfall", grund: "Lauf abgebrochen" });
+  });
+});

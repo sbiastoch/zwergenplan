@@ -200,6 +200,7 @@ function fakeGeocoder(
   return (init) => {
     if (seen) seen.known = init.known;
     return {
+      geocodeName: async (): Promise<GeoOutcome> => ({ kind: "kein-treffer" }),
       geocode: async (address): Promise<GeoOutcome> => {
         try {
           const g = await (geocode ?? (async () => GOSTENHOF))(address);

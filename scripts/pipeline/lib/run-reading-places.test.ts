@@ -1,0 +1,148 @@
+import { describe, expect, it, vi } from "vitest";
+import type { Anbieter } from "../../../src/domain/schema.ts";
+import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import type { ModelReply } from "./extract.ts";
+import type { LookUp, Lookup } from "./found-places.ts";
+import { createPlaceBook } from "./place-book.ts";
+import type { Reading } from "./reading.ts";
+import { runReading } from "./run-reading.ts";
+import { firstReading, followUp, newOffer, rawEvent, TEST_PAGE } from "./test-events.ts";
+
+const fixture = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
+if (fixture?.role !== "anbieter") throw new Error("Fixture familientreff-beispiel fehlt");
+const provider: Anbieter = fixture;
+const HAUS = "familientreff-beispiel-haus";
+const KITA = { name: "Kita Linde", address: "Lindenweg 4, 90408 Nürnberg" };
+const KITA_ID = "familientreff-beispiel-lindenweg-4";
+const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
+const TIME = "mittwochs 10 bis 11.30 Uhr";
+
+const reply = (output: unknown): ModelReply => ({
+  output,
+  usage: { inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheCreationTokens: 0, webSearchRequests: 0 },
+  costUsd: 0,
+  turns: 1,
+  durationMs: 1,
+  abort: null,
+  truncated: false,
+  error: null,
+});
+const says = (events: readonly object[], known: readonly object[] = []) => reply({ known, events, other: [] });
+const found = (address = KITA.address, lat = 49.47): Lookup => ({
+  kind: "treffer",
+  geo: { lat, lon: 11.08, display: address, municipality: "Nürnberg" },
+});
+const missing: Lookup = { kind: "ausfall", grund: "HTTP 503" };
+
+async function read(reading: Reading, replies: ModelReply[], answer: Lookup | LookUp, withBook = true) {
+  const users: string[] = [];
+  const lookUp = vi.fn<LookUp>(typeof answer === "function" ? answer : async () => answer);
+  const places = createPlaceBook({ provider, places: [], lookUp, today: "2026-10-05" });
+  const r = await runReading({
+    provider,
+    excerpt: provider,
+    reading,
+    horizon: { from: "2026-10-05", to: "2027-10-05" },
+    freeDays: {},
+    maxChars: 25_000,
+    model: "haiku",
+    fallbackModel: "haiku",
+    ...(withBook ? { places } : {}),
+    call: async (_, user) => {
+      users.push(user);
+      const next = replies.shift();
+      if (!next) throw new Error("kein weiterer Aufruf erwartet");
+      return next;
+    },
+  });
+  if (r.outcome.kind !== "ok") throw new Error(JSON.stringify(r.outcome));
+  return { events: r.outcome.events, warnings: r.outcome.warnings ?? [], users, lookUp, places };
+}
+
+const page = [...HEAD, "PEKiP", TIME, "Kursort: Kita Linde, Lindenweg 4, 90408 Nürnberg"];
+const pekip = { ...newOffer("PEKiP", "3-5"), place: KITA };
+
+describe("ein neues Angebot an einem unbekannten Ort", () => {
+  it("steht in derselben Lesung am gefundenen Ort", async () => {
+    const r = await read(firstReading(page), [says([pekip])], found());
+    expect(r.events.map((e) => [e.venueId, e.movingTo])).toEqual([[KITA_ID, undefined]]);
+    expect(r.users).toHaveLength(1);
+  });
+
+  it("wartet dort, wenn die Lage noch offen ist", async () => {
+    const r = await read(firstReading(page), [says([pekip])], missing);
+    expect(r.events.map((e) => e.venueId)).toEqual([KITA_ID]);
+    expect(r.places.waiting()).toEqual(new Set([KITA_ID]));
+  });
+
+  it("entfällt außerhalb des Gebiets", async () => {
+    const far: Lookup = {
+      kind: "treffer",
+      geo: { lat: 49.59, lon: 11.0, display: "Schulweg 2, 91052 Erlangen", municipality: "Erlangen" },
+    };
+    const lines = [...HEAD, "PEKiP", TIME, "Schulweg 2, 91052 Erlangen"];
+    const offer = { ...newOffer("PEKiP", "3-5"), place: { address: "Schulweg 2, 91052 Erlangen" } };
+    expect((await read(firstReading(lines), [says([offer])], far)).events).toEqual([]);
+  });
+
+  it("ohne Ortsbuch bleibt es beim Hauptort", async () => {
+    const lines = [...HEAD, "PEKiP", TIME, "Kursort: Kita Linde"];
+    const offer = { ...newOffer("PEKiP", "3-5"), place: { name: "Kita Linde" } };
+    const r = await read(firstReading(lines), [says([offer])], found(), false);
+    expect(r.events.map((e) => e.venueId)).toEqual([HAUS]);
+    expect(r.lookUp).not.toHaveBeenCalled();
+  });
+
+  it("gleicher Titel, gleiche Zeit, zwei Kitas: zwei Angebote", async () => {
+    const other = { name: "Kita Ahorn", address: "Ahornweg 7, 90455 Nürnberg" };
+    const lines = [...page, "PEKiP", TIME, "Kursort: Kita Ahorn, Ahornweg 7, 90455 Nürnberg"];
+    const offers = [pekip, { ...newOffer("PEKiP", "6-8"), place: other }];
+    const where: LookUp = async ({ address = "" }) => found(address, address.startsWith("Ahorn") ? 49.4 : 49.47);
+    const r = await read(firstReading(lines), [says(offers)], where);
+    expect(r.events.map((e) => e.venueId)).toEqual([KITA_ID, "familientreff-beispiel-ahornweg-7"]);
+  });
+});
+
+describe("Belege", () => {
+  it("fragt nach, wenn der Ort nicht in den Zeilen steht, und lässt ihn sonst weg", async () => {
+    const short = { ...newOffer("PEKiP", "3-4"), place: KITA };
+    const r = await read(firstReading(page), [says([short]), says([pekip])], found());
+    expect(r.users[1]).toContain("place steht weder in seinen Zeilen");
+    expect(r.events.map((e) => e.venueId)).toEqual([KITA_ID]);
+    const never = await read(firstReading(page), [says([short]), says([short])], found());
+    expect(never.events).toEqual([]);
+    expect(never.lookUp).not.toHaveBeenCalled();
+  });
+
+  it("fragt nach, wenn eine fremde Anschrift dasteht und die Antwort nichts dazu sagt", async () => {
+    const silent = newOffer("PEKiP", "3-5");
+    const r = await read(firstReading(page), [says([silent]), says([pekip])], found());
+    expect(r.users[1]).toContain("die zu keinem Ort in venues gehört");
+    expect(r.events.map((e) => e.venueId)).toEqual([KITA_ID]);
+  });
+});
+
+describe("ein bekanntes Angebot", () => {
+  const before = [...HEAD, "PEKiP", TIME];
+  const reading = followUp(
+    before,
+    [...HEAD, "PEKiP mit neuem Ort", TIME, page[4] ?? ""],
+    [{ event: rawEvent("PEKiP"), at: [[3, 4]] }],
+  );
+  const changed = { key: "K1", state: "geaendert", lines: "3-5", changes: {}, place: KITA };
+
+  it("zieht an den gefundenen Ort", async () => {
+    const r = await read(reading, [says([], [changed])], found());
+    expect(r.events.map((e) => [e.venueId, e.movingTo])).toEqual([[KITA_ID, undefined]]);
+  });
+
+  it("bleibt am alten und merkt sich den neuen, solange dessen Lage offen ist", async () => {
+    const r = await read(reading, [says([], [changed])], missing);
+    expect(r.events.map((e) => [e.venueId, e.movingTo])).toEqual([[HAUS, KITA_ID]]);
+  });
+
+  it("bleibt sichtbar, auch wenn das Modell es für neu hält", async () => {
+    const r = await read(reading, [says([pekip], [{ key: "K1", state: "weg" }])], missing);
+    expect(r.events.map((e) => [e.venueId, e.movingTo])).toEqual([[HAUS, KITA_ID]]);
+  });
+});

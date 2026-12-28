@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { CATEGORIES } from "../../../src/domain/topics.ts";
+import type { StatedPlace } from "./found-places.ts";
 import { numbersIn, parseRanges } from "./lines.ts";
 import { OtherReason, RawEvent } from "./raw.ts";
 import { indexOf, keyOf } from "./reading.ts";
@@ -11,7 +12,14 @@ import { indexOf, keyOf } from "./reading.ts";
 const Lines = z.string().regex(/^\d+(?:-\d+)?(?:, ?\d+(?:-\d+)?)*$/, "Zeilen erwartet, etwa „12, 31-58“");
 
 /** Angaben zu einem Angebot; Anbieter, Herkunft, `openEnd` und `keepIds` setzt der Code */
-const Fields = RawEvent.omit({ providerId: true, sourceUrl: true, via: true, keepIds: true, openEnd: true }).extend({
+const Fields = RawEvent.omit({
+  providerId: true,
+  sourceUrl: true,
+  via: true,
+  keepIds: true,
+  openEnd: true,
+  movingTo: true,
+}).extend({
   category: z.enum(CATEGORIES),
 });
 type Fields = z.infer<typeof Fields>;
@@ -22,18 +30,41 @@ const Changes = Fields.partial().extend({
   age: Fields.shape.age.nullable(),
   registrationWindow: Fields.shape.registrationWindow.nullable(),
 });
-export type Changes = z.infer<typeof Changes>;
+type Changes = z.infer<typeof Changes>;
+/** … dazu, was der Code setzt: wohin es umzieht, sobald die Lage feststeht (Plan 0077, E4) */
+export type SaidChanges = Changes & Pick<RawEvent, "movingTo">;
+
+/** Was das Modell zu einem Ort sagt, der nicht in `venues` steht, und was daraus wird (`settlePlaces`) */
+interface AtPlace {
+  place?: StatedPlace | undefined;
+  /** `fremd`: sicher außerhalb des Gebiets. `unbelegt`: Seine Zeilen nennen den Ort nicht */
+  notHere?: "fremd" | "unbelegt";
+}
+
+/**
+ * Der Ort eines Angebots, wenn er nicht in `venues` steht (Plan 0077, E1), abgeschrieben von der Seite. `venueId` zählt
+ * dann nicht
+ */
+const Place = z
+  .strictObject({ name: z.string().min(1).optional(), address: z.string().min(1).optional() })
+  .refine((p) => p.name !== undefined || p.address !== undefined, "name oder address erwartet");
 
 const Key = z.string().regex(/^K[1-9]\d*$/);
 const Answer = z.strictObject({
   known: z.array(
     z.discriminatedUnion("state", [
       z.strictObject({ key: Key, state: z.literal("gleich"), lines: Lines }),
-      z.strictObject({ key: Key, state: z.literal("geaendert"), lines: Lines, changes: Changes }),
+      z.strictObject({
+        key: Key,
+        state: z.literal("geaendert"),
+        lines: Lines,
+        changes: Changes,
+        place: Place.optional(),
+      }),
       z.strictObject({ key: Key, state: z.literal("weg") }),
     ]),
   ),
-  events: z.array(Fields.extend({ lines: Lines })),
+  events: z.array(Fields.extend({ lines: Lines, place: Place.optional() })),
   other: z.array(z.strictObject({ lines: Lines, reason: OtherReason })),
 });
 
@@ -57,7 +88,7 @@ export interface Shown {
 }
 
 export type KnownReply =
-  | { state: "gleich" | "geaendert"; lines: readonly number[]; changes: Changes }
+  | ({ state: "gleich" | "geaendert"; lines: readonly number[]; changes: SaidChanges } & AtPlace)
   | { state: "weg" };
 
 /** Was am Ort eines Angebots auffällt (`placeFinding`) */
@@ -77,7 +108,7 @@ export type PlacesBefore = ReadonlyArray<PlaceFinding & { isAsked: boolean }>;
 export interface ReadAnswer {
   /** je bekanntem Angebot (Index) */
   known: ReadonlyMap<number, KnownReply>;
-  events: ReadonlyArray<{ fields: Fields; lines: readonly number[] }>;
+  events: ReadonlyArray<{ fields: Fields; lines: readonly number[] } & AtPlace>;
   /** Zeilen, die zu keinem Angebot gehören */
   reasons: ReadonlyMap<number, OtherReason>;
   before?: PlacesBefore;
@@ -113,14 +144,21 @@ export function readAnswer(
     else if (reply.state === "weg") known.set(index, { state: "weg" });
     else {
       const changes = reply.state === "geaendert" ? reply.changes : {};
-      known.set(index, { state: reply.state, lines: linesOf(label, reply.lines), changes });
+      const place = reply.state === "geaendert" ? reply.place : undefined;
+      known.set(index, {
+        state: reply.state,
+        lines: linesOf(label, reply.lines),
+        changes,
+        ...(place ? { place } : {}),
+      });
     }
   }
   for (const index of shown.required)
     if (!known.has(index)) errors.push(`${knownLabel(index, shown.titles)}: Antwort unter known fehlt`);
 
-  const events = parsed.data.events.map(({ lines, ...fields }, i) => ({
+  const events = parsed.data.events.map(({ lines, place, ...fields }, i) => ({
     fields,
+    ...(place ? { place } : {}),
     lines: linesOf(newLabel(i, fields.title), lines),
   }));
   const reasons = new Map(

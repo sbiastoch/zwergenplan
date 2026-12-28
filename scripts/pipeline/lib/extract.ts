@@ -3,6 +3,7 @@
  * Aufruf kostet. Der Ablauf steht in `lib/run-reading.ts`, der Modellaufruf in `io/extract.ts`.
  */
 import type { Provider } from "../../../src/domain/schema.ts";
+import type { PlaceBook } from "./place-book.ts";
 import type { RawEvent, Read } from "./raw.ts";
 import type { Known } from "./reading.ts";
 
@@ -22,6 +23,8 @@ export interface ExtractInput {
   attached?: string;
   /** Zahl der Kandidaten aus Sammelkalendern am Ende des Texts */
   candidates: number;
+  /** Ortsbuch des Anbieters (Plan 0077, E2); fehlt es (Eval), gilt `venueId` */
+  places?: PlaceBook | undefined;
   /** YYYY-MM-DD in Berlin */
   today: string;
   /** Was die letzte Lesung dieser Einheit weiß; fehlt bei der ersten (auch Entdecken, Pflege und Eval) */

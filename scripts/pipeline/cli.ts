@@ -538,6 +538,7 @@ async function nightly() {
   const r = await runNightly({
     extractor: createExtractor({ model }),
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
+    geocoder: (init) => createGeocoder({ today: date, ...init }),
     // immer, auch bei gleichem Fallback-Modell (Plan 0048, E5)
     strongRetry: true,
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml

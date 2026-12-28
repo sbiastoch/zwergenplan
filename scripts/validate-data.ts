@@ -13,7 +13,7 @@ import { dataSource, loadDataset, loadTimetable, ROOT, TIMETABLE_REQUIRED, timet
 import { EXTRACT_KEY_PARTS } from "./pipeline/io/extract.ts";
 import { DiscoverState, reservedConflicts } from "./pipeline/lib/discover-state.ts";
 import { hasResultFor, promptHash } from "./pipeline/lib/eval-score.ts";
-import { idAcceptanceIssues, providerRawIssues } from "./pipeline/lib/raw.ts";
+import { foundPlaceWarnings, idAcceptanceIssues, ProviderRaw, providerRawIssues } from "./pipeline/lib/raw.ts";
 import { parseResting } from "./pipeline/lib/resting.ts";
 import { duplicateUnitIds } from "./pipeline/lib/units.ts";
 import { timetableWarnings } from "./transit/freshness.ts";
@@ -45,6 +45,13 @@ function rawIssues(): string[] {
   const dir = new URL(source === "fixture" ? "tests/fixtures/raw/" : "data/raw/", ROOT);
   if (!existsSync(dir)) return [];
   const anbieter = new Set(result.ok ? result.providers.filter((p) => p.role === "anbieter").map((p) => p.id) : []);
+  // Der Katalog ohne die gefundenen Orte, mit denen `validateDataset` ihn ergänzt
+  const found = result.ok
+    ? new Set(Object.values(result.offers.venues ?? {}).flatMap((vs) => vs.map((v) => v.id)))
+    : new Set();
+  const catalog = (result.ok ? result.providers : []).map((p) =>
+    p.role === "anbieter" ? { ...p, venues: p.venues.filter((v) => !found.has(v.id)) } : p,
+  );
   const issues: string[] = [];
   for (const f of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
     const id = f.slice(0, -".json".length);
@@ -56,6 +63,10 @@ function rawIssues(): string[] {
       continue;
     }
     issues.push(...providerRawIssues(`data/raw/${f}`, id, raw, anbieter));
+    const parsed = ProviderRaw.safeParse(raw);
+    const owner = catalog.find((p) => p.id === id);
+    if (parsed.success && owner?.role === "anbieter")
+      for (const w of foundPlaceWarnings(parsed.data, owner)) console.log(`::warning::${w}`);
   }
   return issues;
 }

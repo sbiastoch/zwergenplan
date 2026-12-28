@@ -154,7 +154,9 @@ export function simulateNight(o: {
 }): { candidate: Offer[]; own: Offer[]; neighbors: Offer[]; errors: string[] } {
   const id = o.entry.id;
   const base = o.comparison[id];
-  const units = base && isV2(base) ? base.units : {};
+  const { units, places } = base && isV2(base) ? base : { units: {} };
+  // Sonst fehlten hier die Angebote an gefundenen Orten, und jede Seite, die sie nennt, hätte Ertrag
+  const own = places ? { places } : {};
   const others: Record<string, ProviderRaw> = {};
   for (const n of o.neighbors ?? []) {
     const r = o.comparison[n];
@@ -176,9 +178,9 @@ export function simulateNight(o: {
       // Ein Kurs, den keine Seite mehr nennt, gilt hier nicht als vorhanden: Eine Seite, die ihn noch nennt, hat Ertrag
       keepRunning: false,
     });
-  const before = build({ ...others, [id]: { version: 2, units } }, o.catalog);
+  const before = build({ ...others, [id]: { version: 2, units, ...own } }, o.catalog);
   const after = build(
-    { ...others, [id]: { version: 2, units: { ...units, [o.unitId]: o.unit } } },
+    { ...others, [id]: { version: 2, units: { ...units, [o.unitId]: o.unit }, ...own } },
     o.catalog.map((p) => (p.id === id ? o.entry : p)),
   );
   const isCandidate = (x: Offer) => {

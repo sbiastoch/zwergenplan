@@ -16,6 +16,7 @@ import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import { normalizeAddress, placeKey } from "../lib/address.ts";
 import { Ort } from "../lib/discover-state.ts";
+import type { LookUp } from "../lib/found-places.ts";
 import { defaultCacheDir, readCache, writeCache } from "./cache.ts";
 import { fetchJson, withParams } from "./http.ts";
 
@@ -59,10 +60,16 @@ export interface GeocoderOptions {
   cacheDir?: string;
   fetchImpl?: typeof fetch;
   clock?: { now(): number; sleep(ms: number): Promise<void> };
+  /** Beendet auch die Wartezeit vor einer Anfrage; danach ist jeder Ort ein Ausfall */
+  signal?: AbortSignal;
+  /** Darf noch eine Anfrage hinaus? `requests` sind die bisherigen dieses Laufs */
+  mayRequest?: (requests: number) => boolean;
 }
 
 export interface Geocoder {
   geocode(address: string, query: GeocodeQuery): Promise<GeoOutcome>;
+  /** Nur ein Name, keine Anschrift (Plan 0077, E2): gleich Stufe 3, denn Stufe 1 nähme auch, was nur ähnlich heißt */
+  geocodeName(name: string, query: Pick<GeocodeQuery, "region">): Promise<GeoOutcome>;
   /** Treffer aus Nominatim in diesem Lauf, für `orte` der Region */
   newOrte(region: RegionId): Record<string, Ort>;
   stats(): { requests: number; waitMs: number };
@@ -177,6 +184,22 @@ const toGeo = (o: Ort): GeoResult => ({
   ...(o.landkreis ? { county: o.landkreis } : {}),
 });
 
+/** Wartet, höchstens bis zum Abbruch; der wirft */
+async function untilAbort(waiting: Promise<void>, signal: AbortSignal | undefined): Promise<void> {
+  if (!signal) return waiting;
+  signal.throwIfAborted();
+  let stop = () => {};
+  const aborted = new Promise<never>((_, reject) => {
+    stop = () => reject(new Error("Lauf abgebrochen"));
+    signal.addEventListener("abort", stop, { once: true });
+  });
+  try {
+    await Promise.race([waiting, aborted]);
+  } finally {
+    signal.removeEventListener("abort", stop);
+  }
+}
+
 const viewbox = (b: BBox) => `${b.minLon},${b.maxLat},${b.maxLon},${b.minLat}`;
 
 export function createGeocoder(o: GeocoderOptions): Geocoder {
@@ -192,10 +215,11 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
   let queue: Promise<unknown> = Promise.resolve();
 
   async function request(params: Record<string, string | number>): Promise<Hit[]> {
+    if (o.mayRequest?.(requests) === false) throw new Error("keine Anfrage mehr in diesem Lauf");
     const wait = last + MIN_GAP_MS - clock.now();
     if (wait > 0) {
       waitMs += wait;
-      await clock.sleep(wait);
+      await untilAbort(clock.sleep(wait), o.signal);
     }
     last = clock.now();
     requests++;
@@ -210,7 +234,7 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     return z.array(Hit).parse(body);
   }
 
-  async function nominatim(address: string, q: GeocodeQuery): Promise<Ort | undefined> {
+  async function nominatim(address: string, q: GeocodeQuery, isName = false): Promise<Ort | undefined> {
     const { bbox, name: regionName, territory } = REGIONS[q.region];
     const a = normalizeAddress(address);
     const city = a.city ?? regionName;
@@ -246,11 +270,11 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
       return (await request({ q: text, limit: 5 })).filter(accept);
     };
 
-    const one = pick(await freeText(a.city ? a.text : `${a.text}, ${regionName}`, () => true), 1, a.text);
+    const one = !isName && pick(await freeText(a.city ? a.text : `${a.text}, ${regionName}`, () => true), 1, a.text);
     if (one) return one;
     // auch ein Straßenname ohne Hausnummer aus dem Namen (Turnhalle am Fürreuthweg, Prüffall djk-eibach); nach einem
     // Fehlschlag einmal ohne vorangestellten Ortstyp („Turnhalle Friedrich-Ebert-Straße 21“, S3-Korrekturen, K2)
-    for (const street of [a.street ?? a.streetName, a.streetCore]) {
+    for (const street of isName ? [] : [a.street ?? a.streetName, a.streetCore]) {
       if (!street) continue;
       const params = {
         street,
@@ -272,7 +296,7 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     return outside;
   }
 
-  async function lookup(address: string, q: GeocodeQuery): Promise<GeoOutcome> {
+  async function lookup(address: string, q: GeocodeQuery, isName = false): Promise<GeoOutcome> {
     const m = COORD.exec(address);
     if (m)
       return {
@@ -297,7 +321,7 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
 
     let ort: Ort | undefined;
     try {
-      ort = await nominatim(address, q);
+      ort = await nominatim(address, q, isName);
     } catch (e) {
       return { kind: "ausfall", grund: e instanceof Error ? e.message : String(e) };
     }
@@ -311,16 +335,27 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     return ort ? { kind: "treffer", stufe: ort.stufe, geo: toGeo(ort) } : { kind: "kein-treffer" };
   }
 
+  const enqueue = (run: () => Promise<GeoOutcome>) => {
+    const next = queue.then(run);
+    queue = next.catch(() => undefined);
+    return next;
+  };
   return {
-    geocode(address, q) {
-      const next = queue.then(() => lookup(address, q));
-      queue = next.catch(() => undefined);
-      return next;
-    },
+    geocode: (address, q) => enqueue(() => lookup(address, q)),
+    // Leere Adresse: Der Schlüssel „ | Name“ gehört nur diesem Weg
+    geocodeName: (name, { region }) => enqueue(() => lookup("", { region, venueName: name }, true)),
     newOrte: (region) => ({ ...found[region] }),
     stats: () => ({ requests, waitMs }),
   };
 }
+
+/** Der Geocoder für das Ortsbuch eines Anbieters (Plan 0077, E2) */
+export const lookUpIn =
+  (geocoder: Pick<Geocoder, "geocode" | "geocodeName">, region: RegionId): LookUp =>
+  ({ name, address }) =>
+    address === undefined
+      ? geocoder.geocodeName(name, { region })
+      : geocoder.geocode(address, { region, venueName: name });
 
 /**
  * Prüffälle (Plan 0050, S1): Eingaben wie vom Modell geliefert, erwartete Lage aus dem Katalog. Die Unit-Tests

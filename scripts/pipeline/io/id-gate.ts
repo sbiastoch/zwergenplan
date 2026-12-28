@@ -276,7 +276,10 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       continue;
     }
     for (const v of decision.dropped) allowed.add(v.id);
-    set(withKeepIds(nextUnit, decision.keepIds));
+    const known = new Set(provider.venues.map((v) => v.id));
+    const placed = (id: string, venueId: string) =>
+      known.has(venueId) ? undefined : o.previous?.offers.find((x) => x.id === id)?.venueId;
+    set(withKeepIds(nextUnit, decision.keepIds, placed));
     out.entries.push({
       provider: loss.providerId,
       unit: loss.unit,

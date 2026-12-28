@@ -5,10 +5,12 @@
  * und schema/provider-raw.schema.json.
  */
 import { z } from "zod";
+import type { FoundVenues } from "../../../src/domain/found-venues.ts";
 import { slug } from "../../../src/domain/ids.ts";
-import { CategoryField, OfferFields, type Provider, ProviderAge } from "../../../src/domain/schema.ts";
+import { CategoryField, OfferFields, type Provider, ProviderAge, Venue } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
+import { sameStreetAddress } from "./address.ts";
 import { LocalDateTime, SOURCES } from "./candidate.ts";
 import { PACKED_KEYS, parseRanges, unpackKeys } from "./lines.ts";
 import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
@@ -54,6 +56,11 @@ export const RawEvent = OfferFields.pick({
    * beim Prüfen der Antwort, nie das Modell.
    */
   openEnd: z.literal(true).optional(),
+  /**
+   * Der Ort, an den es umzieht, sobald seine Lage bekannt ist (`places`; Plan 0077, E4). Bis dahin gilt `venueId`. Setzt
+   * der Code, nie das Modell.
+   */
+  movingTo: Venue.shape.id.optional(),
 });
 export type RawEvent = z.infer<typeof RawEvent>;
 
@@ -403,6 +410,22 @@ export const BeilageState = z
 export type BeilageState = z.infer<typeof BeilageState>;
 
 /**
+ * Ort, den eine Seite nennt und der Katalog nicht kennt (Plan 0077, E3). Mit `geo` ist er gefunden. Ohne wartet, wer auf
+ * ihn zeigt: `ausfall` fragt die nächste Nacht wieder, `kein-treffer` nach 30 Tagen, `ausserhalb` nie.
+ */
+export const FoundPlace = Venue.omit({ geo: true, hint: true })
+  .extend({
+    geo: Venue.shape.geo.optional(),
+    since: z.iso.date(),
+    reason: z.enum(["ausfall", "kein-treffer", "ausserhalb"]).optional(),
+    lastTry: z.iso.date().optional(),
+  })
+  .refine((p) => (p.geo === undefined) === (p.reason !== undefined && p.lastTry !== undefined), {
+    message: "reason und lastTry genau ohne geo",
+  });
+export type FoundPlace = z.infer<typeof FoundPlace>;
+
+/**
  * Zustand je Anbieter, Version 2 (Plan 0048, E4): je Einheit (Kennung aus `lib/units.ts`) ein `UnitState`, dazu die
  * Beilagen. Den Status des Anbieters berechnet `providerStatus`, er wird nicht gespeichert.
  */
@@ -411,6 +434,8 @@ export const ProviderRawV2 = z
     version: z.literal(2),
     units: z.record(z.string().regex(/^(seite:.+|kandidaten)$/), UnitState),
     beilagen: z.record(z.string().regex(/^seite:.+$/), BeilageState).optional(),
+    /** gefundene und offene Orte; entfallen nie von selbst, sonst wechselte die ID eines Orts */
+    places: z.array(FoundPlace).min(1).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))
@@ -461,6 +486,17 @@ export function providerStatus(raw: ProviderRaw): {
 export const unitStates = (raw: ProviderRaw): Array<[string, ProviderRawV1 | UnitState]> =>
   isV2(raw) ? Object.entries(raw.units) : [["", raw]];
 
+/** Die Orte je Anbieter, deren Lage bekannt ist, für `withFoundVenues` */
+export const venuesFrom = (raws: Readonly<Record<string, ProviderRaw>>): FoundVenues =>
+  Object.fromEntries(
+    Object.entries(raws).map(([id, raw]) => [
+      id,
+      ((isV2(raw) && raw.places) || []).flatMap(({ geo, since: _s, reason: _r, lastTry: _l, ...place }) =>
+        geo ? [{ ...place, geo }] : [],
+      ),
+    ]),
+  );
+
 /** Alle Events eines Zustands (V1: der Anbieter; V2: alle Einheiten in gespeicherter Reihenfolge). */
 export const rawEvents = (raw: ProviderRaw): RawEvent[] =>
   isV2(raw)
@@ -496,6 +532,20 @@ export function providerRawIssues(label: string, id: string, raw: unknown, anbie
   ]))
     if (e.providerId !== id) issues.push(`${label}: Event „${e.title}“ gehört zu ${e.providerId}`);
   return issues;
+}
+
+/**
+ * Hinweise zu gefundenen Orten (Plan 0077, E3) für `pnpm data:validate`: Steht dieselbe Adresse unter einer anderen ID im
+ * Katalog, gibt es den Ort doppelt.
+ */
+export function foundPlaceWarnings(raw: ProviderRaw, provider: Extract<Provider, { role: "anbieter" }>): string[] {
+  const ids = new Set(provider.venues.map((v) => v.id));
+  return ((isV2(raw) && raw.places) || []).flatMap((p) => {
+    const twin = ids.has(p.id) ? undefined : provider.venues.find((v) => sameStreetAddress(v.address, p.address));
+    return twin
+      ? [`${provider.id}: Ort ${twin.id} im Katalog ist der gefundene ${p.id}; diese ID gehört in den Katalog`]
+      : [];
+  });
 }
 
 export interface RawContext {

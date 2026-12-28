@@ -440,6 +440,11 @@
           "openEnd": {
             "type": "boolean",
             "const": true
+          },
+          "movingTo": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           }
         },
         "required": [

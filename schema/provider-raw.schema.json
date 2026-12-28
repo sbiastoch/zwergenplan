@@ -416,6 +416,11 @@
                     "openEnd": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "movingTo": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                     }
                   },
                   "required": [
@@ -971,6 +976,11 @@
                         "openEnd": {
                           "type": "boolean",
                           "const": true
+                        },
+                        "movingTo": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                         }
                       },
                       "required": [
@@ -1602,6 +1612,11 @@
                         "openEnd": {
                           "type": "boolean",
                           "const": true
+                        },
+                        "movingTo": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                         }
                       },
                       "required": [
@@ -2062,6 +2077,11 @@
                         "openEnd": {
                           "type": "boolean",
                           "const": true
+                        },
+                        "movingTo": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                         }
                       },
                       "required": [
@@ -2557,6 +2577,11 @@
                         "openEnd": {
                           "type": "boolean",
                           "const": true
+                        },
+                        "movingTo": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                         }
                       },
                       "required": [
@@ -2662,6 +2687,75 @@
             "required": [
               "status",
               "checkedAt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "places": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "address": {
+                "type": "string",
+                "minLength": 5
+              },
+              "district": {
+                "type": "string"
+              },
+              "geo": {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lon": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lon"
+                ]
+              },
+              "since": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "ausfall",
+                  "kein-treffer",
+                  "ausserhalb"
+                ]
+              },
+              "lastTry": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "address",
+              "since"
             ],
             "additionalProperties": false
           }
@@ -3075,6 +3169,11 @@
               "openEnd": {
                 "type": "boolean",
                 "const": true
+              },
+              "movingTo": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               }
             },
             "required": [
@@ -3630,6 +3729,11 @@
                   "openEnd": {
                     "type": "boolean",
                     "const": true
+                  },
+                  "movingTo": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                   }
                 },
                 "required": [

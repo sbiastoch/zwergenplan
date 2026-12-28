@@ -7,7 +7,7 @@ import { z } from "zod";
 import { berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { type CostSummary, summarizeCosts } from "./cost.ts";
 import { CALL_STEPS, type CallRecord } from "./extract.ts";
-import { CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents, unitStates } from "./raw.ts";
+import { CATEGORY_CONFLICT, isV2, type ProviderRaw, providerStatus, rawEvents, unitStates } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
 
 const REFRESH_RESULTS = [
@@ -383,6 +383,28 @@ function readingLine(readings: NonNullable<NightlyReport["readings"]>): string {
 const jumpsLine = (jumps: NonNullable<NightlyReport["build"]["jumps"]>) =>
   `Sprung nach oben, künftige Termine: ${jumps.map((j) => `${j.provider} ${de(j.before)} → ${de(j.after)}`).join(", ")}`;
 
+/** Orte, die diese Nacht fand, und solche, deren Lage offen ist (Plan 0077, E6) */
+function placesSection(raws: Readonly<Record<string, ProviderRaw>>, date: string): string[] {
+  const rows = Object.entries(raws).flatMap(([id, raw]) => {
+    const events = rawEvents(raw);
+    return ((isV2(raw) && raw.places) || []).flatMap((p) => {
+      const count = events.filter((e) => (e.movingTo ?? e.venueId) === p.id).length;
+      if (p.geo ? p.since !== date : count === 0) return [];
+      const state = p.geo ? "neu" : `offen (${p.reason})`;
+      return [`| ${cell(id)} | ${cell(p.name)} | ${cell(p.address)} | ${state} | ${count} |`];
+    });
+  });
+  if (rows.length === 0) return [];
+  return [
+    "",
+    "## Orte aus den Seiten",
+    "",
+    "| Anbieter | Ort | Adresse | Stand | Angebote |",
+    "|---|---|---|---|---|",
+    ...rows,
+  ];
+}
+
 /** Markdown für `pnpm pipeline status` und `$GITHUB_STEP_SUMMARY` (E10). */
 export function renderStatus(s: StatusInput): string {
   const r = s.report;
@@ -447,6 +469,7 @@ export function renderStatus(s: StatusInput): string {
         `| ${cell(label(p.id, p.unit))} | ${p.unit === "" ? (s.stock[p.id] ?? 0) : p.u.events.length} | ${p.pending.events.length} |`,
       );
   }
+  out.push(...placesSection(s.raws, r.date));
   if (r.removed.length > 0) out.push("", `Zustand entfernt (nicht mehr im Katalog): ${r.removed.join(", ")}`);
   if (r.idGate && r.idGate.length > 0) out.push("", ...idGateSection(r.idGate));
 

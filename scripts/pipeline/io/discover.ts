@@ -82,7 +82,7 @@ import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import { readCatalog, readDiscoverState, readDiscoverStates, writeJson } from "./files.ts";
-import { type Geocoder, type GeoResult, knownPlaces } from "./geocode.ts";
+import { type Geocoder, type GeoResult, knownPlaces, lookUpIn } from "./geocode.ts";
 import type { loadFreeDays } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import { fetchSource } from "./sources.ts";
@@ -355,6 +355,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     today: o.today,
     now: o.now,
     keyParts: o.keyParts,
+    lookUp: (region) => lookUpIn(geocoder, region),
     deps: o.deps,
   });
   /** Fehler eines parallelen Kandidaten (G2, fremde Änderungen): bricht den Lauf nach den laufenden ab */

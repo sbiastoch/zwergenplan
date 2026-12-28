@@ -206,12 +206,22 @@ export function judgeInputOf(o: {
 }
 
 /** Übernahme nach dem Urteil: Jedes `gleich` wird `keepIds` am Event (Beginn → alte ID). */
-export function withKeepIds(next: UnitState, keepIds: Decision["keepIds"]): UnitState {
+/**
+ * `placed` nennt den Ort eines alten Angebots, wenn der des neuen noch offen ist (Plan 0077, E4): Dort bleibt es, bis
+ * die Lage feststeht. Sonst erbte ein unsichtbares Angebot die ID, und die Nachprüfung hielte jede Nacht
+ */
+export function withKeepIds(
+  next: UnitState,
+  keepIds: Decision["keepIds"],
+  placed: (id: string, venueId: string) => string | undefined = () => undefined,
+): UnitState {
   if (keepIds.length === 0) return next;
   const events = next.events.map((e, i) => {
     const own = keepIds.filter((k) => k.index === i);
     if (own.length === 0) return e;
-    return { ...e, keepIds: { ...e.keepIds, ...Object.fromEntries(own.map((k) => [k.start, k.id])) } };
+    const old = own.flatMap((k) => placed(k.id, e.venueId) ?? [])[0];
+    const at = old === undefined ? {} : { venueId: old, movingTo: e.venueId };
+    return { ...e, ...at, keepIds: { ...e.keepIds, ...Object.fromEntries(own.map((k) => [k.start, k.id])) } };
   });
   return { ...next, events };
 }

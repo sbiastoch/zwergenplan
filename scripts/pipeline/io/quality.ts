@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
+import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { REGIONS, type RegionId, regionList } from "../../../src/domain/regions.ts";
 import { type Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
@@ -215,7 +216,7 @@ async function readRun(
   };
   const file = OffersFile.parse(readJson(need("offers.json")));
   const catalog = new Map(
-    readCatalog(need("providers.yaml")).flatMap((p) =>
+    withFoundVenues(readCatalog(need("providers.yaml")), file.venues ?? {}).flatMap((p) =>
       p.role === "anbieter" && (!region || p.region === region) ? [[p.id, p] as const] : [],
     ),
   );

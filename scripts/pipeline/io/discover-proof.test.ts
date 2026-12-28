@@ -146,6 +146,7 @@ function ctx(deps: ProofContext["deps"]): ProofContext {
     horizon: { from: TODAY, to: "2027-04-11" },
     today: TODAY,
     now: () => NOW,
+    lookUp: () => async () => ({ kind: "kein-treffer" }),
     keyParts: { prompt: "Prompt", schema: "{}", model: "haiku" },
     deps,
   };
