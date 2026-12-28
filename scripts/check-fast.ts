@@ -57,9 +57,12 @@ for (const r of failed) {
     shown.length < lines.length
       ? `\n… ${lines.length - shown.length} Zeilen gekürzt, voll: ${COMMANDS.get(r.name) ?? r.name}`
       : "";
-  console.error(`\n── ${r.name} fehlgeschlagen ──\n${shown.join("\n")}${more}`);
+  const exit = r.code === null ? "ohne Exit-Code" : `Exit ${r.code}`;
+  console.error(`\n── ${r.name} fehlgeschlagen (${exit}) ──\n${shown.join("\n")}${more}`);
 }
 const timedOut = failed.some((r) => r.timedOut);
 console.log(`check:fast ${failed.length === 0 ? "grün" : timedOut ? "ROT (Zeitlimit)" : "ROT"} in ${seconds}s`);
 // 3 = Zeitlimit, damit verify und das Stop-Gate es als „Zeitlimit“ statt als gewöhnliches Rot melden (Arch-Review m5).
-process.exit(failed.length === 0 ? 0 : timedOut ? 3 : 1);
+// Bewusst nicht `process.exit()`: Das wartet nicht auf eine Pipe. Was über deren 64 KB hinausging, war verloren, in der
+// CI also der Grund am Ende (Plan 0067, E7).
+process.exitCode = failed.length === 0 ? 0 : timedOut ? 3 : 1;

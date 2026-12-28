@@ -135,6 +135,30 @@ Die genannten ADRs bekommen einen Nachtrag mit Verweis. Dazu ändern sich:
 - `CLAUDE.md`, „Arbeitsweise“, Punkt 6, und „Lokal prüfen“ („auf `main` vor dem Deploy die volle Suite“). Neu steht dort, wann ein Datenstand fertig ist: `deploy` ist grün, und `commit` in `meta.json` zeigt ihn. Ist nur „Messungen“ rot, sind die Daten live, und der Befund wird behoben, bevor der nächste Code nach `main` geht.
 - Der Skill `babyevents-nuernberg`: die Arten `messung` und `ungemessen`.
 
+### E7 – Ein roter Unit-Test nennt in der CI seinen Grund (Nachtrag 2026-12-28)
+
+**Anlass.** Im Lauf 52263068156 war „Statische Gates & Unit-Tests“ rot, und niemand konnte sehen, warum: Das Log endete mitten in der Punktreihe von Vitest, nach 3.158 von 4.478 Tests, ohne Testnamen und ohne Zusammenfassung. Es war kein Abbruch. `check-fast.ts` sammelt die Ausgabe jedes Schritts, druckt sie am Ende am Stück und rief dann `process.exit()`. Das wartet nicht auf eine Pipe: Was über deren Puffer von 64 KB hinausgeht, ist verloren. Die Punktreihe allein braucht mit Farbcodes etwa 98 KB, und der Grund steht dahinter.
+
+Nachgestellt mit 200.000 Zeichen in eine Pipe: Mit `process.exit(1)` kommen 65.536 an, mit `process.exitCode = 1` alle. Jeder Punkt braucht 22 Byte, also verschweigt die CI seit rund 3.000 Tests jeden roten Unit-Test. Im Datenweg wiegt das schwerer als bisher, denn dort entscheidet `check` fast allein, ob die Daten der Nacht live gehen.
+
+**Änderung:**
+
+- `scripts/check-fast.ts` setzt am Ende `process.exitCode` statt `process.exit(…)` aufzurufen, mit denselben Werten (0 grün, 1 rot, 3 Zeitlimit). Node beendet sich von selbst, sobald alles geschrieben ist. Offen bleibt nichts: `runSteps` kehrt erst zurück, wenn alle Kindprozesse geschlossen sind, und der Zeitgeber für SIGKILL hält den Prozess nicht (`unref`).
+- Der Kopf jeder roten Ausgabe nennt den Exit-Code, z. B. „── Unit-Tests fehlgeschlagen (Exit 1) ──“, oder „ohne Exit-Code“ nach einem Signal. Stirbt Vitest selbst durch ein Signal, meldet `pnpm exec` allerdings auch nur Exit 1; das zeigt dann die Ausgabe, die jetzt ganz ankommt.
+- `scripts/verify.ts` hatte denselben Fehler. Es bekommt zwar nur die letzten 40 Zeilen je Schritt, aber die Punktreihe ist eine einzige Zeile. Es wartet jetzt mit `printAll` (`scripts/lib/run-steps.ts`), bis alles geschrieben ist, und beendet sich erst dann.
+- Die Schritte laufen mit `NO_COLOR=1`. Vitest färbt sonst, sobald es `FORCE_COLOR` gibt, auch bei „0“. Die Punktreihe schrumpft damit von 98 auf 9 KB, auch im Stop-Gate und im Log der CI.
+
+Schritte, Grenzen und die gekürzte Ausgabe außerhalb der CI bleiben.
+
+**Test:**
+
+- `scripts/check-fast.test.ts`: das Skript als Prozess, mit nachgebautem `pnpm` und `node` in einem eigenen `PATH`. Sieben rote Schritte mit je 600 KB Ausgabe kommen ganz an, samt letzter Zeile, Kopf mit Exit-Code und Exit 1; ohne die Änderung kommt nur der erste an. Ein durch ein Signal beendeter Schritt ist rot. Alles grün ergibt Exit 0.
+- `scripts/lib/run-steps.test.ts`: `printAll` vor `process.exit()` gibt 600.000 Zeichen vollständig aus, ohne Warten kommen 146.176 an. Die Schritte sehen `NO_COLOR`.
+
+**Prüfung und Abnahme.** `pnpm verify`; keine E2E, denn `scripts/` ist davon ausgenommen (`NO_E2E`). Abnahme mit einem absichtlich roten Unit-Test im Arbeitsbaum, beide Male in eine Pipe: `check-fast.ts` mit `CI=true` und `verify.ts` wie im pre-commit nennen den Test, den Grund und die Zusammenfassung „1 failed“ (erledigt am 28.12.).
+
+Welcher Test in dem Lauf rot war, bleibt offen. Dieselben Tests waren danach grün: in der CI (Lauf 52266315829) und lokal, auch auf zwei Kernen. Der Job hatte 52 statt sonst 37 bis 46 Sekunden gebraucht, vermutlich riss also ein Test auf einer langsamen Maschine sein Zeitlimit.
+
 ## Schritte
 
 Jeder Schritt endet mit `pnpm verify`.
@@ -204,3 +228,16 @@ Kein Blocker. Alle Befunde sind am Code geprüft und übernommen:
 - **Major 1** Der gelockerte Smoke-Test hatte keine tragende Ersatzsicherung: Der Vergleich mit dem Live-Stand zählte nur Angebote. Er zählt jetzt auch die Anbieter mit Angeboten (E3).
 - **Major 2** „Vorher ins Wächter-Issue sehen“ half am ersten Tag nicht, denn die CI misst einen Datenstand erst nach seinem Nachtlauf. Die Regel nennt jetzt den neuesten CI-Lauf.
 - **Minor** Der Befund `messung` behauptet keine gerissene Grenze mehr, wenn der Job selbst scheiterte. Weitere feste Zahlen im Smoke-Test entfallen. ADR 0045 spricht von zwei unabhängigen Prüfungen statt drei und nennt ADR 0021, Nr. 8 und ADR 0023, Nr. 6. Die Grenzen beim Wiederholen von `deploy` stehen dabei; dass das Artefakt einen Tag lebt, ist an unseren Läufen nachgesehen. Dazu vier Kommentare und zweimal `data/ruhend.json`.
+
+## Review des Nachtrags E7 (2026-12-28) – Verdict: Freigabe mit Änderungen
+
+Geprüft an Code und Quellen von Node, libuv, lefthook und pnpm. Ursache und Behebung in `check-fast.ts` stimmen, hängen bleiben kann es nicht, und für die Rückgabewerte ändert sich nichts.
+
+| Fund | Entscheidung |
+|---|---|
+| **Major:** `verify.ts` schneidet genauso ab, denn gekürzt wird nach Zeilen, und die Punktreihe ist eine | Angenommen, beides: `NO_COLOR` in `run-steps.ts` und `printAll` in `verify.ts`. Nachgemessen: 22 Byte je Test mit Farbcodes, 2 ohne |
+| **Minor:** `spawnSync` im Test ohne Zeitlimit | Angenommen, 4 s |
+| **Minor:** Der Fall „ohne Exit-Code“ ist nicht getestet | Angenommen |
+| **Minor:** „So ist ein Abbruch zu unterscheiden“ verspricht zu viel | Angenommen, Satz berichtigt |
+| **Minor:** 200 KB liegen nah an dem, was `spawnSync` auf einmal nimmt (rechnerisch rund 146 KB) | Angenommen, 600 KB. Die Probe ohne Warten bestätigt die Rechnung: 146.176 |
+| **Minor:** E7 nennt weder Prüfung noch Abnahme | Angenommen. Die Probe lief lokal mit denselben Skripten und einer Pipe statt auf einem absichtlich roten Branch |

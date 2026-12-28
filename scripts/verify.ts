@@ -20,7 +20,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { classify, type Tier } from "./lib/change-class.ts";
-import { runSteps } from "./lib/run-steps.ts";
+import { printAll, runSteps } from "./lib/run-steps.ts";
 import { decide, nextStamp, type Stamp, shouldStamp } from "./lib/stop-decision.ts";
 import { readStamp, treeExists, treeId, writeJsonAtomic } from "./lib/tree-id.ts";
 
@@ -127,7 +127,7 @@ const [result] = await runSteps(
   { timeoutMs: TIMEOUT_MS },
 );
 if (result === undefined) process.exit(1);
-process.stdout.write(result.output.endsWith("\n") ? result.output : `${result.output}\n`);
+await printAll(result.output.endsWith("\n") ? result.output : `${result.output}\n`);
 // Exit 3 = Zeitlimit, auch wenn check:fast es selbst gemeldet hat (Arch-Review m5)
 if (!result.ok) process.exit(result.timedOut || result.code === 3 ? 3 : 1);
 
