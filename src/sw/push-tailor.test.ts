@@ -21,12 +21,14 @@ function env(
     hang?: boolean;
     setFails?: boolean;
     site?: readonly SiteOffer[];
+    path?: string;
   } = {},
 ) {
   const writes: [string, unknown][] = [];
   const fetched: string[] = [];
   const e: TailorEnv = {
     timeoutMs: 5000,
+    sitePath: async () => options.path ?? "data/site.json",
     fetchJson: async (path) => {
       fetched.push(path);
       if (options.hang) return new Promise(() => undefined);
@@ -51,6 +53,12 @@ afterEach(() => {
 });
 
 describe("tailorPush", () => {
+  it("lädt genau die Datei des gewählten Netzes (Plan 0078, E5)", async () => {
+    const { e, fetched } = env({ seenIds: allIds }, { path: "data/vrr/site.json" });
+    await run(e);
+    expect(fetched).toEqual(["data/vrr/site.json"]);
+  });
+
   it("ohne Abos und Alter: alle neuen, schreibt danach die IDs als gesehen", async () => {
     const { e, writes } = env({ seenIds: without("musikgarten-1", "krabbelreime") });
     expect(await run(e)).toEqual({

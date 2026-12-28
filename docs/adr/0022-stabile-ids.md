@@ -93,3 +93,7 @@ Nennt eine Seite nur Beginn und Anzahl, rechnet der Build die Termine in den Fer
 
 - **„Gleicher erster Termin“** (Punkt 3, Stufe 2) meint deshalb auch den Beginn des Kurses, einen vergangenen eingeschlossen. Alles andere bleibt: ähnlicher Titel ohne widersprechende Kennung, gleicher Ort, genau ein Kandidat auf beiden Seiten. Ein Folgekurs beginnt an einem anderen Tag und bekommt weiter eine neue ID. Für regelmäßige Angebote ändert sich nichts, denn sie stehen immer mit ihrem nächsten Termin vorn.
 - **`listedAt`** (`isNewRun`): Ergab sich das Ende des Vorgängers erst aus der Anzahl (`endMayShift`) und hat der Kurs danach nicht mehr Termine, ist er kein neuer Durchgang.
+
+## Nachtrag (2026-12-28): ein Gebiet je Seite (Plan 0078, ADR 0053)
+
+**Pfade ergänzt:** Links auf Angebote und Anbieter außerhalb des Netzes `vgn` tragen `netz=<netz>` (`a/<id>/?netz=vrr`, `?angebot=<id>&netz=vrr`). Ohne Angabe gilt `vgn`, alle bisherigen Links bleiben also gültig. `404.html` reicht die Angabe weiter.

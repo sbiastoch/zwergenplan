@@ -7,6 +7,8 @@ import { initialCamera, overviewCamera, type StartCamera } from "../../domain/ca
 import type { GeoPoint } from "../../domain/geo.ts";
 import { type Place, placesOf } from "../../domain/places.ts";
 import type { Origin } from "../../domain/reach.ts";
+import { NETWORKS } from "../../domain/regions.ts";
+import { NETWORK } from "../network.ts";
 
 interface MapOffer {
   venue: { name: string; address: string; district?: string | undefined; geo: GeoPoint };
@@ -17,6 +19,11 @@ export function mapData<T extends MapOffer>(
   cameraOffers: readonly T[],
   origin: Origin | undefined,
 ): { places: Place<T>[]; start: StartCamera; overview: StartCamera } {
+  const { home } = NETWORKS[NETWORK];
   const points = placesOf(cameraOffers).map((p) => p.geo);
-  return { places: placesOf(visible), start: initialCamera(points, origin), overview: overviewCamera(points) };
+  return {
+    places: placesOf(visible),
+    start: initialCamera(points, origin, home),
+    overview: overviewCamera(points, home),
+  };
 }

@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { loadBirthDate, loadSavedProviders } from "../../data/preferences.ts";
 import { type MirrorData, type PushApi, PushError, type PushProblem } from "../../data/push.ts";
 import { cleanSavedProviders } from "../../domain/saved.ts";
+import { homeProviders } from "../network.ts";
 
 export type PushSwitchResult = { kind: "an" | "aus" | PushProblem; seq: number };
 
@@ -19,7 +20,8 @@ export function mirrorData(): MirrorData {
   return {
     birthDate: loadBirthDate(),
     // bereinigt wie im Tab „Anbieter“ (Plan 0054, E3)
-    providers: cleanSavedProviders(loadSavedProviders()),
+    // nur die der eigenen Stadt: Über die geht die Nachricht (Plan 0078, E5)
+    providers: homeProviders(cleanSavedProviders(loadSavedProviders())),
   };
 }
 

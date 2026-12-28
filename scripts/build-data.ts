@@ -102,9 +102,9 @@ for (const { site } of stocks) {
 // Vorschauseiten zum Teilen (Plan 0026, E2): aus denselben Daten, „jetzt“ = generatedAt. Nur für öffentliche Netze:
 // Die Seiten nennen Angebote für Suchmaschinen und Links (Plan 0078, E7)
 const shared = stocks.filter((s) => NETWORKS[s.network].isPublic);
-const pages = shared.flatMap(({ site, directory }) => [
-  ...site.offers.map((offer) => offerSharePage(offer, site.generatedAt)),
-  ...directory.providers.map((provider) => providerSharePage(provider, site.offers, site.generatedAt)),
+const pages = shared.flatMap(({ network, site, directory }) => [
+  ...site.offers.map((offer) => offerSharePage(offer, site.generatedAt, network)),
+  ...directory.providers.map((provider) => providerSharePage(provider, site.offers, site.generatedAt, network)),
 ]);
 const pageErrors = checkSharePages(pages);
 if (pageErrors.length > 0) {

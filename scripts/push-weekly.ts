@@ -16,11 +16,20 @@ import { existsSync, readFileSync } from "node:fs";
 import webpush from "web-push";
 import { ZodError } from "zod";
 import { PUSH_WORKER_URL, SITE_URL, VAPID_PUBLIC_KEY } from "../site.config.ts";
+import { dataPath } from "../src/domain/data-path.ts";
 import { PUSH_TOPIC, PUSH_TTL_SECONDS } from "../src/domain/push-payload.ts";
 import type { PushSubscriptionJson } from "../src/domain/push-types.ts";
+import { NETWORK_IDS, NETWORKS, type NetworkId } from "../src/domain/regions.ts";
 import { toSiteData } from "../src/domain/site-data.ts";
 import { loadDataset, ROOT } from "./lib/load-data.ts";
-import { parseWeeklyArgs, runWeekly, WORKER_SOURCES, workerVersionWarning } from "./lib/push-weekly-core.ts";
+import {
+  countsAsNews,
+  knownBefore,
+  parseWeeklyArgs,
+  runWeekly,
+  WORKER_SOURCES,
+  workerVersionWarning,
+} from "./lib/push-weekly-core.ts";
 
 const inActions = process.env["GITHUB_ACTIONS"] === "true";
 const warn = (line: string) => console.log(inActions ? `::warning::${line}` : `Warnung: ${line}`);
@@ -52,12 +61,16 @@ function sameWorkerCode(version: string): boolean | undefined {
   }
 }
 
-/** Angebots-IDs aus `data/offers.json` im letzten Commit vor `before` (Checkout mit `fetch-depth: 0`) */
-async function previousIds(before: Date): Promise<string[] | undefined> {
+/**
+ * Angebots-IDs eines Netzes im letzten Commit vor `before` (Checkout mit `fetch-depth: 0`); `undefined`: kein Stand oder
+ * git nicht lesbar
+ */
+function idsBefore(before: Date, network: NetworkId): string[] | undefined {
+  const path = `data/${dataPath(network, "offers.json")}`;
   try {
-    const sha = git("rev-list", "-1", `--before=${before.toISOString()}`, "HEAD", "--", "data/offers.json");
+    const sha = git("rev-list", "-1", `--before=${before.toISOString()}`, "HEAD", "--", path);
     if (!sha) return undefined;
-    const file = JSON.parse(git("show", `${sha}:data/offers.json`)) as { offers?: { id: string }[] };
+    const file = JSON.parse(git("show", `${sha}:${path}`)) as { offers?: { id: string }[] };
     return file.offers?.map((o) => o.id);
   } catch {
     return undefined;
@@ -67,8 +80,12 @@ async function previousIds(before: Date): Promise<string[] | undefined> {
 async function main() {
   const args = parseWeeklyArgs(process.argv.slice(2));
   const { vapidPrivateKey, adminToken } = secrets();
-  const data = loadDataset("real");
-  if (!data.ok) throw new Error(`Daten ungültig: ${data.errors.join("; ")}`);
+  // Die allgemeine Fassung geht an alle: Sie zählt jedes öffentliche Netz (Plan 0078, E5). Zuschneiden macht das Gerät
+  const stocks = NETWORK_IDS.filter((n) => NETWORKS[n].isPublic).map((network) => {
+    const data = loadDataset("real", network);
+    if (!data.ok) throw new Error(`Daten ungültig (${network}): ${data.errors.join("; ")}`);
+    return { network, offers: toSiteData(data.providers, data.offers).offers };
+  });
   const auth = { authorization: `Bearer ${adminToken}`, "content-type": "application/json" };
   const worker = async (path: string, init: { method: string; body?: unknown } = { method: "GET" }) => {
     const response = await fetch(`${PUSH_WORKER_URL}${path}`, {
@@ -88,12 +105,15 @@ async function main() {
     warn("Version des Push-Workers nicht lesbar");
   }
 
+  const now = new Date();
+  const established = stocks.filter((s) => countsAsNews(NETWORKS[s.network].publicSince, now));
   const result = await runWeekly(
     {
-      now: new Date(),
+      now,
       siteUrl: SITE_URL,
-      current: toSiteData(data.providers, data.offers).offers,
-      previousIds,
+      current: stocks.flatMap((s) => s.offers),
+      candidates: established.flatMap((s) => s.offers),
+      previousIds: async (before) => knownBefore(established.map((s) => idsBefore(before, s.network))),
       worker: {
         list: async () => {
           const response = await worker("/abos");

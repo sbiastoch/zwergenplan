@@ -10,7 +10,7 @@
  * Katalogs und des Entdeckens. Regionen dürfen überlappen; jede Region-bbox liegt in der bbox ihres Netzes, die
  * Netz-bboxen überlappen nicht (ersetzt ADR 0029, Punkt 1; Test in `regions.test.ts`). Rein und ohne Zod.
  */
-import { type BBox, NUERNBERG_BBOX } from "./geo.ts";
+import { type BBox, type GeoPoint, NUERNBERG_BBOX } from "./geo.ts";
 
 export const NETWORK_IDS = ["vgn", "vrr"] as const;
 export type NetworkId = (typeof NETWORK_IDS)[number];
@@ -24,6 +24,10 @@ interface TransitAttribution {
 }
 
 export interface Network {
+  /** Gebiet als Wendung nach „außerhalb“: „des Großraums Nürnberg“, „von Düsseldorf“ */
+  area: string;
+  /** Kartenmitte ohne Orte */
+  home: GeoPoint;
   /** Gültigkeitsbereich: Standort, Kartenmitte, gespeicherter Punkt, Steige des Auszugs */
   bbox: BBox;
   /** Schulferien und Feiertage (ISO 3166-2) */
@@ -34,6 +38,8 @@ export interface Network {
    * eine Region aus einem unsichtbaren Netz gilt trotzdem
    */
   isPublic: boolean;
+  /** Tag der Freischaltung (`2027-02-01`), Pflicht außer bei `vgn`: Eine Woche lang zählt nichts davon als „neu“ */
+  publicSince?: string;
 }
 
 /** Stadt Düsseldorf plus etwa 3 km Rand: Startpunkte im Netz `vrr` und Zuschnitt des Fahrplanauszugs (Plan 0039, E2) */
@@ -42,7 +48,10 @@ export const VRR_BBOX = { minLat: 51.08, maxLat: 51.4, minLon: 6.62, maxLon: 7.0
 export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
   vgn: {
     isPublic: true,
+    area: "des Großraums Nürnberg",
     bbox: NUERNBERG_BBOX,
+    // Hauptmarkt Nürnberg
+    home: { lat: 49.454, lon: 11.077 },
     holidays: "DE-BY",
     transitSource: {
       attribution: "VGN – Verkehrsverbund Großraum Nürnberg GmbH",
@@ -53,7 +62,10 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
   },
   vrr: {
     isPublic: false,
+    area: "von Düsseldorf",
     bbox: VRR_BBOX,
+    // Rathaus Düsseldorf am Marktplatz
+    home: { lat: 51.226, lon: 6.773 },
     holidays: "DE-NW",
     transitSource: {
       attribution: "VRR – Verkehrsverbund Rhein-Ruhr AöR",

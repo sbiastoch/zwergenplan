@@ -347,4 +347,22 @@
       box-shadow: 2px 2px 0 var(--shadow);
     }
   }
+
+  /* Hinweise zu anderen Städten (Plan 0078): Rückweg aus einem Besuch, Gemerktes dort */
+  .network-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    margin: 0;
+    color: var(--muted);
+  }
+  .network-row.visit {
+    padding: 0 1rem;
+  }
+  .network-row .linkbtn {
+    min-height: 44px;
+    /* Text bündig mit der Überschrift trotz Innenabstand des Knopfs */
+    margin-left: -4px;
+  }
 }

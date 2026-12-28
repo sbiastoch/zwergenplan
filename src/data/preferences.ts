@@ -1,6 +1,6 @@
 /**
  * Alles, was nur auf diesem Gerät bleibt (localStorage): Geburtsdatum, Merkliste (samt Vorgemerktem), gemerkte Anbieter,
- * Darstellung, Startpunkt (Stadtteil-ID oder gerundeter Punkt, ADR 0017), dazu das Flag „Onboarding erledigt“ (ohne Personenbezug,
+ * Darstellung, Startpunkt (Stadtteil-ID oder gerundeter Punkt, ADR 0017), die gewählte Stadt samt Netz (Plan 0078, E4; ihr Netz sieht man an der geladenen Datei, ADR 0053), dazu das Flag „Onboarding erledigt“ (ohne Personenbezug,
  * Plan 0033, E2; versioniert seit Plan 0035, E4). Nichts davon gelangt in URL,
  * Logs oder Requests (docs/architecture.md). Jeder Zugriff ist gekapselt: Im privaten Modus o. ä. gilt die
  * Einstellung nur für die Sitzung.
@@ -15,6 +15,12 @@ const KEYS = {
   originDistrict: "zwergenplan.entfernung-ab",
   originPoint: "zwergenplan.startpunkt",
   onboarding: "zwergenplan.einfuehrung",
+  /** gewählte Stadt und ihr Netz (Plan 0078, E4); das Netz liest auch das Inline-Skript in index.html */
+  city: "zwergenplan.stadt",
+  network: "zwergenplan.netz",
+  savedNetworks: "zwergenplan.merkliste-netze",
+  /** Der Service Worker weiß noch nichts vom neuen Netz; steht nur während eines Wechsels und nach einem Abbruch */
+  networkPending: "zwergenplan.netz-offen",
 } as const;
 
 /**
@@ -32,12 +38,17 @@ function read(key: string): string | null {
   }
 }
 
+/** Ist ein Schreiben gescheitert, hält der Speicher einen alten Stand; dann gilt der der Sitzung */
+let writable = true;
+export const storageWorks = (): boolean => writable;
+
 function write(key: string, value: string | undefined): void {
   try {
     if (value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
   } catch {
     // privater Modus o. ä.
+    writable = false;
   }
 }
 
@@ -180,5 +191,53 @@ export function storageUsable(): boolean {
     return ok;
   } catch {
     return false;
+  }
+}
+
+/** Rohwerte; ob es Stadt und Netz gibt, prüft `src/domain/network-choice.ts` */
+export const loadCity = (): string | undefined => read(KEYS.city) || undefined;
+export const loadNetwork = (): string | undefined => read(KEYS.network) || undefined;
+
+export function saveCity(city: string, network: string): void {
+  write(KEYS.city, city);
+  write(KEYS.network, network);
+}
+
+export const loadNetworkPending = (): boolean => read(KEYS.networkPending) !== null;
+export const saveNetworkPending = (pending: boolean): void => write(KEYS.networkPending, pending ? "1" : undefined);
+
+/** Netz je gemerkter ID, nur außerhalb von `vgn` (Plan 0078, E5), für Angebote und Anbieter gemeinsam */
+export function loadSavedNetworks(): Record<string, string> {
+  try {
+    const parsed: unknown = JSON.parse(read(KEYS.savedNetworks) ?? "{}");
+    return Object.fromEntries(
+      Object.entries(Object(parsed)).filter((e): e is [string, string] => typeof e[1] === "string"),
+    );
+  } catch {
+    return {};
+  }
+}
+
+/** Vor der Liste schreiben: Eine ID ohne Eintrag zählte als `vgn` und erschiene in ihrer Stadt nicht */
+export function saveIdNetwork(id: string, network: string): void {
+  write(KEYS.savedNetworks, JSON.stringify({ ...loadSavedNetworks(), [id]: network }));
+}
+
+/** Einmal-Merker: Nach dem Stadtwechsel im Onboarding geht es hinter dem Schritt „Stadt“ weiter (E4). Lesen löscht. */
+const RESUME = "zwergenplan.einfuehrung-weiter";
+export function takeOnboardingResume(): boolean {
+  try {
+    const resume = sessionStorage.getItem(RESUME) !== null;
+    sessionStorage.removeItem(RESUME);
+    return resume;
+  } catch {
+    return false;
+  }
+}
+export function saveOnboardingResume(): void {
+  try {
+    sessionStorage.setItem(RESUME, "1");
+  } catch {
+    // ohne Speicher beginnt es von vorn, mit der gewählten Stadt
   }
 }

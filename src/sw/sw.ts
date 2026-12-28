@@ -2,7 +2,7 @@
  * Service Worker des Zwergenplans (Plan 0011, E3, E4; ADR 0013). Gebaut von `scripts/vite-sw.ts` als IIFE `sw.js`.
  * Die Regeln stehen rein in `routes.ts`; hier nur Events, Caches und Fetch.
  *
- * - Precache im `install`: Schale (`index.html` am HTTP-Cache vorbei, Start-Assets) und `data/site.json`, damit die
+ * - Precache im `install`: Schale (`index.html` am HTTP-Cache vorbei, Start-Assets) und `site.json` des Netzes, damit die
  *   App auch beim ersten Start offline öffnet.
  * - `activate`: alte Schalen löschen, Navigation Preload an, `clients.claim()`. Kein automatisches Neuladen; das
  *   macht nur die Seite beim Frische-Anlass (E4a, `src/data/pwa.ts`).
@@ -18,10 +18,12 @@ import {
   ASSETS_CACHE,
   assetsToEvict,
   DATA_CACHE,
+  keepSite,
   NAVIGATION_TIMEOUT_MS,
   OFFLINE_HEADER,
   SITE_TIMEOUT_MS,
   shellCache,
+  sitePathFrom,
   staleShells,
   strategyFor,
 } from "./routes.ts";
@@ -31,6 +33,9 @@ declare const self: ServiceWorkerGlobalScope;
 declare const __PRECACHE__: readonly string[];
 /** Hash über Precache-Liste und index.html */
 declare const __SW_VERSION__: string;
+
+const STORE_TIMEOUT_MS = 1000;
+const sitePath = () => sitePathFrom(storeGet("network"), timeout(STORE_TIMEOUT_MS));
 
 const SHELL = shellCache(__SW_VERSION__);
 const abs = (path: string) => new URL(path, self.registration.scope).href;
@@ -48,7 +53,7 @@ self.addEventListener("install", (event) => {
         __PRECACHE__.map((path) => shell.add(new Request(abs(path), path === "index.html" ? { cache: "reload" } : {}))),
       );
       const data = await caches.open(DATA_CACHE);
-      await data.add(new Request(abs("data/site.json"), { cache: "reload" }));
+      await keepSite(await sitePath(), (path) => data.add(new Request(abs(path), { cache: "reload" })));
       await self.skipWaiting();
     })(),
   );
@@ -188,12 +193,13 @@ const FETCH_TIMEOUT_MS = 4000;
 
 const tailorEnv: TailorEnv = {
   timeoutMs: TAILOR_TIMEOUT_MS,
-  // bei jedem Push genau ein Request je Datei, für alle gleich; bedingt, also meist 304 (Runde 3, H1)
+  // bei jedem Push genau ein Request, die Datei des gewählten Netzes; bedingt, also meist 304 (Runde 3, H1)
   fetchJson: async (path) => {
     const response = await fetch(abs(path), { cache: "no-cache", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
   },
+  sitePath,
   store: { get: storeGet, set: storeSet },
 };
 

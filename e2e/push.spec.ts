@@ -379,9 +379,11 @@ test("Einschalten meldet nur das Abo; der Geräte-Speicher folgt dem offenen She
   await sheet(page).getByLabel("Geburtsdatum").fill("");
   await expect.poll(() => readStore(page)).toEqual({ endpoint: ENDPOINT });
 
+  // Das gewählte Netz hängt nicht an Push und übersteht das Ausschalten (Plan 0078, E4)
+  await writeStore(page, { endpoint: ENDPOINT, network: "vgn" });
   await pushSwitch(page).click();
   await expect(pushSwitch(page)).toHaveAttribute("aria-checked", "false");
-  await expect.poll(() => readStore(page)).toEqual({});
+  await expect.poll(() => readStore(page)).toEqual({ network: "vgn" });
   expect(pushLog.at(-1)).toEqual({ method: "DELETE", path: "/abo", body: { endpoint: ENDPOINT } });
   // Der Startpunkt gehört dem Nutzer und bleibt im localStorage, kommt aber nie in den Geräte-Speicher (ADR 0042)
   expect(await page.evaluate(() => localStorage.getItem("zwergenplan.entfernung-ab"))).toBe("st-johannis");

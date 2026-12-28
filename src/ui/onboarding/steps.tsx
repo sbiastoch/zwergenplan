@@ -9,21 +9,30 @@ import { districtGroups } from "../../domain/district-groups.ts";
 import { nearestDistrictLabel } from "../../domain/districts.ts";
 import { withReachLimit } from "../../domain/filter.ts";
 import { ageHint, cityChoices, LIMIT_CHOICES, ONBOARDING_TEXTS as T } from "../../domain/onboarding.ts";
-import { PUBLIC_REGIONS, type RegionId } from "../../domain/regions.ts";
+import type { RegionId } from "../../domain/regions.ts";
 import { BIRTH_DATE_INVALID, type useBirthDateInput } from "../birth-date-input.ts";
 import { limitReason, originHint } from "../format.ts";
 import { Icon } from "../icons.tsx";
+import { SwitchHint } from "../NetworkRows.tsx";
+import { VISIBLE_REGIONS } from "../network.ts";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
 
 const DOTS = ["c1", "c2", "c3", "c4"];
 
 /**
- * Stadt-Kacheln, sortiert nach Einwohnern, der Rest im Dropdown (E5). Nürnberg ist vorgewählt. Die Wahl hält der
- * Flow nur, um im Schritt „Weg“ die Stadtteile ihres Netzes zu zeigen, sie zuerst; gespeichert wird sie (noch) nicht
- * (Plan 0036, E7; Plan 0039, E8).
+ * Stadt-Kacheln der sichtbaren Netze, sortiert nach Einwohnern, der Rest im Dropdown (E5). Gespeichert wird die Wahl mit
+ * „Weiter“ (Plan 0078, E4); ein Hinweis steht hier, denn der Dialog verdeckt den Toast.
  */
-export function CityStep({ city, onCity }: { city: RegionId; onCity: (city: RegionId) => void }) {
-  const { tiles, more } = cityChoices(PUBLIC_REGIONS);
+export function CityStep({
+  city,
+  onCity,
+  state,
+}: {
+  city: RegionId;
+  onCity: (city: RegionId) => void;
+  state: "laedt" | "fehler" | undefined;
+}) {
+  const { tiles, more } = cityChoices(VISIBLE_REGIONS);
   const setCity = (id: string) => {
     const found = [...tiles, ...more].find((t) => t.id === id);
     if (found) onCity(found.id);
@@ -63,6 +72,7 @@ export function CityStep({ city, onCity }: { city: RegionId; onCity: (city: Regi
           <Icon name="down" size={20} />
         </span>
       )}
+      <SwitchHint city={city} state={state} />
     </>
   );
 }

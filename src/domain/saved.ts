@@ -17,6 +17,12 @@ export function toggleId<T extends string>(ids: readonly T[], id: T): T[] {
   return ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
 }
 
+/** Wie `toggleId`, aber mit dem gewünschten Ergebnis: Der Stand kann neuer sein als die Anzeige, auf die getippt wurde */
+export function withId(ids: readonly string[], id: string, on: boolean): string[] {
+  if (on) return ids.includes(id) ? [...ids] : [...ids, id];
+  return ids.filter((x) => x !== id);
+}
+
 /** Stufe eines Angebots auf der Merkliste (Plan 0057, E1; ADR 0040) */
 export type SavedStage = "aus" | "vorgemerkt" | "fest";
 
@@ -394,7 +400,7 @@ export function migrateSavedIds(raw: readonly string[]): string[] {
 /**
  * Gemerkte Anbieter aus dem Speicher bereinigen (Plan 0025, E1; ADR 0022): `publicId` bleibt, eine Katalog-ID aus der
  * Zeit vor ADR 0022 wird zur `publicId` (`resolveProviderId`), Ungültiges fällt weg. Bei Dubletten gilt die erste
- * Stelle. Gemerkt und entfernt wird wie bei Angeboten mit `toggleId`.
+ * Stelle. Gemerkt und entfernt wird mit `withId`.
  */
 export function cleanSavedProviders(raw: readonly string[]): string[] {
   const seen = new Set<string>();
