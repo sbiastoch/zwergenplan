@@ -3,13 +3,23 @@
  "units": {
   "seite:https://www.hebanne-schulz.de/": {
    "events": [],
-   "inputHash": "f3f6d0b1b79fa4513b6780c53fd261fb25d8fe9b86e3676c9ef95a89d11adbad",
+   "inputHash": "c0866510d0fc71d61b94d7e8168599852ce2e7eb928d2b29151b401dc12e17e2",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
-   "partsHash": "6a6cb60ba5028be93d98c12db5b45ea194ebea6e976bf57cf6f7fcc0ba0599c1"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4da140b3f94c2f2c",
+    "lines": "V_2vtJwB7KFTCnNsjXIVb8EEaSc9ekbLqZSMiIo_R1WH4VUXiErUGef-_pScnKknuyVclAQJqkBL1Q_pbtZqqkBL1QJiS-yoqkBL1QbdVw8mwAhvI9ZHs-SbnKknuyKInRCDwAhvI9W_THH0nKknuyXICo3cqkBL1QOd2b9UXGsp_QzG3Mx9XGsp_QmVCa11A06girBzrWcEFUWpJNGlbnmOgI9inqfRtFaNHsuSZEBWpDL9fRtFaNZHs-Sb5mgm6ifRtFaNMMu_JsJCKPi1fRtFaNjUd_PIvc2KYNfRtFaNWzEybpwyWnQXWqOGbruXZj3CuKYFGSoSNe-8uXZj3ClkH75VKTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5------e-dc7Xpt76P8M3ly3Gpt76P8143jZn143jZn143jZn-sf3TT",
+    "at": [],
+    "other": {
+     "ohne-kind": "35-38",
+     "vorbei": "39-50"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.hebanne-schulz.de/bindung-durch-beruehrung/": {
    "events": [
@@ -67,12 +77,21 @@
      }
     }
    ],
-   "inputHash": "095a6103c63db2e151c081d5b8a9fbc94267a4b88406b4a43d8cc0c5cf89437f",
+   "inputHash": "2568e570c21d28b2dfc5bf3a1cbf1bd4e5fe0e2146bc762deae6ada771226c19",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "47060059acbcaa79605ca52f3f90eea01809696ab17ac0c98cc58ed2d2ef956d"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "700db0cfae396d24",
+    "lines": "qcXEnIwB7KFTtrvaAChSg6evAahXT0p-LSboy46gLdUtEWDf-6ecENnySdiLQzWy5X0BGDTUD1qWXDZ1lXRap9U6cPWqOGbrH0EHJ25Uj76cqN3u6fzxwlz9Mt32rgu9AwkI-hY4mChSg6ev5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywtwP8au7FQXhP7CGnzJ17pWwiQZ5ElwSrdOYrxR9IEdMl7s-dblA90fF637mlAEzvE1wzYxmRw-8hKX6T7aH8j5Y32o_XYc2oTQ3pPsmkzELsOkLEz3hSg6evTQ3pPs_XYc2odRK-sYGm53n7_9vbfaYkU5-OO8Snt4f3-9shuXZj3CuKYFGSoSNe-8uXZj3ClkH75VKTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5------e-dc7Xpt76P8M3ly3Gpt76P8143jZn143jZn143jZn-sf3TT",
+    "days": "31",
+    "at": [
+     "3-4,8-37"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.hebanne-schulz.de/rueckbildung/": {
    "events": [
@@ -103,8 +122,7 @@
       "start": "11:15",
       "end": "12:30",
       "from": "2026-11-18",
-      "count": 10,
-      "skipHolidays": false
+      "until": "2027-01-20"
      }
     },
     {
@@ -134,8 +152,7 @@
       "start": "09:30",
       "end": "10:45",
       "from": "2026-12-16",
-      "count": 10,
-      "skipHolidays": false
+      "until": "2027-02-17"
      }
     },
     {
@@ -165,8 +182,7 @@
       "start": "11:15",
       "end": "12:30",
       "from": "2027-01-27",
-      "count": 8,
-      "skipHolidays": false
+      "until": "2027-03-17"
      }
     },
     {
@@ -196,8 +212,7 @@
       "start": "09:30",
       "end": "10:45",
       "from": "2027-02-24",
-      "count": 9,
-      "skipHolidays": false
+      "until": "2027-04-21"
      }
     },
     {
@@ -227,17 +242,32 @@
       "start": "11:15",
       "end": "12:30",
       "from": "2027-03-24",
-      "count": 9,
-      "skipHolidays": false
+      "until": "2027-05-19"
      }
     }
    ],
-   "inputHash": "f9f79feae5f34a0af34d27002410f85ec4a0ca60fae4871b6bd35ffbb4219dc7",
+   "inputHash": "24cb776ceb0b25ebc5c1f9be23434ce82c5c6932a9b3d94d934ded10349f769c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "47060059acbcaa79605ca52f3f90eea01809696ab17ac0c98cc58ed2d2ef956d"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "700db0cfae396d24",
+    "lines": "UDLK8MwB7KFTYafTWuOkLEz3gr441Rp-LSboy46gLd7I6Ll6imOs1np9U6cPspkpygMt32rgu9AwkIO1cV2L0jDz8L5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywdsk60VN6RzJguKBRWW17pWwiQZ5Elw7boL_AwZjvGB0jDz8L5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywdsk60VamxWcQ7CGnzJ17pWwiQZ5Elw7boL_AwZjvGB0jDz8L5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywdsk60VLA-uEruKBRWW17pWwiQZ5ElwqFOZ26wZjvGB0jDz8L5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywdsk60VR3YE7r7CGnzJ17pWwiQZ5Elw7boL_AwZjvGB0jDz8L5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywdsk60VRRwALauKBRWW17pWwiQZ5Elw7boL_AwZjvGB0jDz8L5fNfVMg_B9xu35t-55Zoy-MWVwe6R6QVc9ywdsk60VCrrmrV7CGnzJ17pWwiQZ5ElwkLeapgxR9IEdqN3u6fUANI5zMl7s-dblA90fF637mlAEzvE1wzYxmRw-8hKX6T7aH8j5Y32o_XYc2oTQ3pPsmkzELsOkLEz3hSg6evTQ3pPs_XYc2odRK-sYGm53n7_9vbfaYkU5-OO8Snt4f3-9shuXZj3CuKYFGSoSNe-8uXZj3ClkH75VKTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5------e-dc7Xpt76P8M3ly3Gpt76P8143jZn143jZn143jZn-sf3TT",
+    "days": "22,36,50,64,78,92",
+    "at": [
+     "29-42",
+     "43-56",
+     "57-70",
+     "71-84",
+     "85-98"
+    ],
+    "other": {
+     "vorbei": "15-28"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

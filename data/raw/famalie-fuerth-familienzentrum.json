@@ -28,26 +28,44 @@
       ],
       "start": "15:30",
       "end": "18:00",
-      "from": "2026-11-04",
-      "skipHolidays": true
+      "from": "2026-11-04"
      }
     }
    ],
-   "inputHash": "344175190079a346ec893fc7b703157c22f921545793a5d1208c7a6096a5fd65",
+   "inputHash": "a6bd8749388afc01de7e081278ef813569a33f4c62f55eaff0402a24902abe96",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "4e25ab823ce59941a4ca2752c4b95cf709290fe6de981bf5cb5873675ff1a105"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "912c6bbe8dbe4e41",
+    "lines": "88EhGOwB7KFToI889JCLyNvyMMqyiBwu0OAHXQeZkbYZRpIOJ3BF7tEGOCsorZeI-_AjOIi_c5wS1FuxCnuDoJbD7A-XDDzHapdgRq",
+    "days": "7",
+    "at": [
+     "6-11"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.bindungsorientierte-familienbegleitung.de/babymassage": {
    "events": [],
-   "inputHash": "110ab8c3dabaf0021e5b003ec49b83d33f86690647ba3c65379ef1fb017bead4",
+   "inputHash": "1fb0f05b943eed0fffabcf88e62d18d08f25574ab7b562ccbcdf4b5fc75bd69e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "4e25ab823ce59941a4ca2752c4b95cf709290fe6de981bf5cb5873675ff1a105"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "912c6bbe8dbe4e41",
+    "lines": "6F_E-DwB7KFTi8anzACLyNvyMMqyiBYWKcvPRxwIw9SBuxV0_Vxurwgd5ni6AyNqEbWO2Ps2fh9fWTNQbi2Nh5mXHrCPJxiHP9xLQll8zVVwlWKeogp9n4wOY8aiFtscYnTLAjOIi_cKqNj16-MuIz_tku9b_WFkxUlcmcRTXVS2eDD2AbBvurQthexLS5Xbr2k3eBBAyaHRHyS61f7_rCz4_TH4glxAPa_dyKXkXz4YNadzMt32rgapdgRq",
+    "days": "31",
+    "at": [],
+    "other": {
+     "vorbei": "30-40"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.bindungsorientierte-familienbegleitung.de/krabbelgruppe-gruene-zukunft": {
    "events": [
@@ -78,128 +96,44 @@
       ],
       "start": "09:30",
       "end": "11:30",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-11-03"
      }
     }
    ],
-   "inputHash": "fa8ddf6a0de289ef1ea6c9779c9fabaeb59dd89670aac6d92616c6cce15c93a8",
+   "inputHash": "c6762999878b45b74da428201cce4b4352d8329a7e5711ac9f1db0a3a0ccff6b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "4e25ab823ce59941a4ca2752c4b95cf709290fe6de981bf5cb5873675ff1a105"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "912c6bbe8dbe4e41",
+    "lines": "digdGswB7KFTRjPIWHCLyNvyMMqyiBiLEbaXlICWAGxzz2Prnb1e0Ht-XeADC03KIpCufTAOqjsRQAdAzBnphh0BRCJGQMmjfIL4wSoXhgFhPEZ4b9AjOIi_mjCaZfePrnhGviAejv7Farq3ZZdLkeapdgRq",
+    "at": [
+     "3-25"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby": {
-   "events": [
-    {
-     "providerId": "famalie-fuerth-familienzentrum",
-     "venueId": "famalie-fuerth-familienzentrum",
-     "title": "Zweisam – Mama & Baby Yoga (Babys ca. 2–6 Monate)",
-     "summary": "Sanftes Yoga für Mamas mit Babys ca. 2–6 Monaten, mit Kuscheln, Atemübungen und Impulsen zur Rückbildung. Sechs Montagstermine 15–16 Uhr ab 16.11.2026. Die Seite nennt zur Anmeldung „Keine Anmeldung möglich“, Nachfragen per Mail sind angegeben.",
-     "topics": [
-      "yoga-mit-baby",
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "85 EUR (6 Einheiten)",
-     "url": "https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby",
-     "sourceUrl": "https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 2,
-      "maxMonths": 6
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Seite nennt „Keine Anmeldung möglich“; Anfrage per Mail an yoga_sandra@outlook.com"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-16T15:00",
-        "end": "2026-11-16T16:00"
-       },
-       {
-        "start": "2026-11-23T15:00",
-        "end": "2026-11-23T16:00"
-       },
-       {
-        "start": "2026-11-30T15:00",
-        "end": "2026-11-30T16:00"
-       },
-       {
-        "start": "2026-12-07T15:00",
-        "end": "2026-12-07T16:00"
-       },
-       {
-        "start": "2026-12-14T15:00",
-        "end": "2026-12-14T16:00"
-       },
-       {
-        "start": "2026-12-21T15:00",
-        "end": "2026-12-21T16:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "famalie-fuerth-familienzentrum",
-     "venueId": "famalie-fuerth-familienzentrum",
-     "title": "Mom & Mini Flow – Mama & Kind Yoga (Babys ca. 6–12 Monate)",
-     "summary": "Yoga-Flow für Mamas, während die Babys ca. 6–12 Monaten spielerisch und selbstständig dabei sind. Vier Montagstermine 16:15–17:15 Uhr ab 23.11.2026. Anmeldung per Mail an yoga_sandra@outlook.com.",
-     "topics": [
-      "yoga-mit-baby",
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "56 EUR (4 Einheiten)",
-     "url": "https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby",
-     "sourceUrl": "https://www.bindungsorientierte-familienbegleitung.de/yoga-mama-baby",
-     "category": "bewegung",
-     "age": {
-      "minMonths": 6,
-      "maxMonths": 12
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung per Mail an yoga_sandra@outlook.com; keine Platzangabe"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-23T16:15",
-        "end": "2026-11-23T17:15"
-       },
-       {
-        "start": "2026-11-30T16:15",
-        "end": "2026-11-30T17:15"
-       },
-       {
-        "start": "2026-12-07T16:15",
-        "end": "2026-12-07T17:15"
-       },
-       {
-        "start": "2026-12-14T16:15",
-        "end": "2026-12-14T17:15"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "224024ecb38cf8340e9668eaf92c550a639103ddc8d97b829cf78508121891bd",
+   "events": [],
+   "inputHash": "034ef2e31e9019b22f91ce26f17509d273334add85d6a66a2e0d560e0d9b03c2",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-13T09:38:01+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-22T08:58:50+01:00",
-   "partsHash": "4e25ab823ce59941a4ca2752c4b95cf709290fe6de981bf5cb5873675ff1a105"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "912c6bbe8dbe4e41",
+    "lines": "DHsCpZwB7KFTfzMLiSCLyNvyMMqyiBsnha1tAMPb9SLbyY5v9QTTMJ-0Z7R7Tgc0lrp9n4wOVAjPDGY__UwpjrTwdlAC3_28CWSPPCh5mXHrCPJxiHakQo7_AjOIi_ewd04ALyZiLD_tku9b_WFkxUwTSTc2VnMbML6y6MAr4RCqRTDGSfXB7ekGBUGytGdTurQtheQrbkZir2k3eBBAyaHRHyS61fhstwNW_TH4gl9uOtKLPTBRtbP6wGMqu85dHAUKCmhtcHFbl8Am9oFBvVRWrvCN573ypB47wor4knn0r4kgIwkUYWPSm6dEQEurQthem1dzobr2k3eBjKbo6QHyS61fXKD7QM_TH4gl5PjkTADK-lVzvWgDpd2G7m0qUKCmhtsHbTX8p2z9QWTCULa1nMrgJE0idNd0apdgRq",
+    "days": "33,54",
+    "at": [],
+    "other": {
+     "vorbei": "29-70"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

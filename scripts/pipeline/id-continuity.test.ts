@@ -82,7 +82,12 @@ describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E
       const quiet = night.build(first.file, first.resting, { raws: silent });
       expect(quiet.offers.length).toBeGreaterThan(20);
       const known = new Map(first.offers.map((o) => [o.id, o] as const));
-      expect(quiet.offers).toEqual(quiet.offers.map((o) => ({ ...known.get(o.id), unlistedSince: night.generatedAt })));
+      // Wer seine Detailseite verlinkt hat, verlinkt jetzt die Liste (Plan 0070, E2), sonst ändert sich nichts
+      const relinked = quiet.offers.filter((o) => o.url !== known.get(o.id)?.url);
+      expect(relinked.map((o) => o.url)).toEqual(relinked.map((o) => known.get(o.id)?.sourceUrl));
+      expect(quiet.offers).toEqual(
+        quiet.offers.map((o) => ({ ...known.get(o.id), url: o.url, unlistedSince: night.generatedAt })),
+      );
 
       const back = night.build(quiet.file, quiet.resting);
       const again = new Map(back.offers.map((o) => [o.id, o] as const));

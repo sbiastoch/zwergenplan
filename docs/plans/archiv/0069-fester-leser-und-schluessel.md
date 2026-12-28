@@ -1,6 +1,6 @@
 # Plan 0069 – Fester Leser für die Familien-Bildungsstätte, Zuordnung nach Kursnummer
 
-Status: in Umsetzung (am 2026-12-27 gestoppt; Plan 0071 ersetzt ihn und baut den Leser zurück)
+Status: ersetzt durch Plan 0071 (`docs/plans/0071-fundstellen.md`), am 2026-12-27 gestoppt. Der Rückbau ist seit `85b65be1` (2026-12-28) live.
 
 **Gestoppt.** Der Nutzer am 2026-12-27: „Ich bin mit dem Custom Code für das FBS noch nicht happy. Das skaliert nicht, wenn wir jetzt auf 20, 30 verschiedene Städte das Ganze ausrollen wollen.“ Die Schritte A bis C liegen seit 2026-12-26 auf `main` (Commit `1d2396cb`), aber kein Anbieter nutzt sie dort. D und E (Umstellung der FBS) liegen nur auf dem Branch und gehen nie live. Plan 0071, E1, nimmt alles zurück und behält, was allen Anbietern nützt. Danach wandert dieser Plan als „ersetzt durch Plan 0071“ ins Archiv.
 

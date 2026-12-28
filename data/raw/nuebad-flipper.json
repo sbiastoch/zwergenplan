@@ -7,7 +7,7 @@
      "providerId": "nuebad-flipper",
      "venueId": "nuebad-flipper",
      "title": "Mutter/Vater-Baby-Schwimmen, Mo 16:30–17:00 Uhr",
-     "summary": "Schwimmkurs für Babys zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027. Derzeit noch zwei Plätze frei.",
+     "summary": "Schwimmkurs für Babys zusammen mit einem Elternteil im Langwasserbad, 12 Termine von Januar bis April 2027.",
      "topics": [
       "babyschwimmen"
      ],
@@ -23,7 +23,7 @@
      },
      "availability": {
       "status": "wenige",
-      "note": "2 Plätze frei"
+      "note": "1 Platz frei"
      },
      "schedule": {
       "kind": "dates",
@@ -764,12 +764,32 @@
      }
     }
    ],
-   "inputHash": "c33edf2bada58c69e2c77a1e96418a2b441a9f1a120824543a34d590b5981515",
+   "inputHash": "adae76bfaa00f371e85ebb3c6922d34d5f96db489ab7d20f0e7b52cd06f92058",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-23T08:51:15+01:00",
-   "partsHash": "7e4189b6e0885976631a734b2a544575d93a3ce1710d2ccbd90ec018a8c34d38"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "e90ac174865b37bd",
+    "lines": "wQJQ_zAh-1ltx-Rzy_SrBx33Ov3plChTHG_iAh-1ltg0_7AIilFcKbyArAQC3x_UgCAW8m_j7DGWv3qbC4Pq5SoYE8yc1uqahunp5S5SoYE8JxPy_XAh-1ltilFcKb-3fjEM5SoYE8Ah-1ltWf_QUHNxVAZP5SoYE8Ah-1lt7MfkNXKw6BqV5SoYE8Ah-1ltDaziTLMhw6_h5SoYE8Ah-1ltdRybbDv6SBWK5SoYE8Ah-1ltON_m4n-J2UIj5SoYE8Ah-1ltNMTmHutyrXKh5SoYE8Ah-1lt3Y_GInzPXcbb5SoYE8Ah-1ltKtucgXUTXAJm5SoYE8Ah-1ltEj2NeqDR0L5T5SoYE8Ah-1ltSSp5eZQxfVdi5SoYE8Ah-1ltm4kUQWsO0VVX0Qs2qnz64NQk5SoYE8Ah-1ltHOdYoIPOhbHEef6Hnp3x_UgCAW8m_j7DGWv3qbC4Pq5SoYE8yc1uqahunp5S5SoYE8JxPy_XAh-1ltPOhbHE999pjI5SoYE8Ah-1ltXxVEm9n_CsDC5SoYE8Ah-1ltcyOk5PVU9h4S5SoYE8Ah-1ltp0WIbcEb0b395SoYE8Ah-1ltS9NzMLSUNMyb5SoYE8Ah-1lts7QYvgZ9EreH5SoYE8Ah-1lt5HHSDOC9dRkO5SoYE8Ah-1lt59RQ6Xoc0QZ65SoYE8Ah-1lt5n2KsNlAs2nX5SoYE8Ah-1ltXW0ZGYrLfNi25SoYE8Ah-1lt8F0fv3G3XNaU5SoYE8Ah-1ltAGU1p80J3GNR0Qs2qnz64NQk5SoYE8Ah-1lt6m6eeuZSCnmAf8LZv23x_UgCAW8m_j7DGWv3qbC4Pq5SoYE8yc1uqahunp5S5SoYE8JxPy_XAh-1ltZSCnmAojJE4k5SoYE8Ah-1ltQuPRpVa_oHJS5SoYE8Ah-1ltnsLCs7mTK1LN5SoYE8Ah-1lt1m821uVmxqzS5SoYE8Ah-1ltwHdqLWiJgH6C5SoYE8Ah-1lt5vJpSIb_ggj05SoYE8Ah-1ltEBT6KO-RDn5v5SoYE8Ah-1ltMt_XEfiIVLFN5SoYE8Ah-1ltitz9AtngbAOh5SoYE8Ah-1ltXZulvJ0cuyCZ5SoYE8Ah-1ltJYsuW1p1G5WX5SoYE8Ah-1ltXpk9ViEKLG-A0Qs2qnz64NQk5SoYE8Ah-1ltDXx8e3qNsqzeef6Hnp3x_UgCAW8m_j7DGWv3qbC4Pq5SoYE8yc1uqakfwkdh5SoYE8JxPy_XAh-1ltqNsqzefomv2o5SoYE8Ah-1ltLD-MSGoLuaaL5SoYE8Ah-1lt21N7rl0ZvzRe5SoYE8Ah-1lt9kbV3e0lmDj-5SoYE8Ah-1lteaw550c8b1bu5SoYE8Ah-1lt5iHt3x73SCz95SoYE8Ah-1lto_An0BljvGls5SoYE8Ah-1ltHY2K9--CC3pJ5SoYE8Ah-1ltu338DIkbz-xv5SoYE8Ah-1ltSarkohJ1NA205SoYE8Ah-1lt0cWhMpcygFec5SoYE8Ah-1ltUThXnmxMEYRh0Qs2qnz64NQk5SoYE8Ah-1ltQKJk0N8DmbpRef6Hnp3x_UgCE-ppUf7DGWv3qbC4Pq5SoYE8yc1uqahunp5S5SoYE8JxPy_XAh-1lt8DmbpRUBB1Z25SoYE8Ah-1ltzRluK1XYUWnM5SoYE8Ah-1lt_lLr3-QZVzk95SoYE8Ah-1ltBSOflfe283_Y5SoYE8Ah-1lt_lEHDnNQvwMJ5SoYE8Ah-1ltf4MpXJ7Zra0X5SoYE8Ah-1lt2_ubBiLE7E4V5SoYE8Ah-1lt9V2qSlIb0nxZ5SoYE8Ah-1lt3e6p9R-1JBkk5SoYE8Ah-1ltH0DIpTosOKlD5SoYE8Ah-1ltUtxpwwmgUn9x5SoYE8Ah-1ltvsyKCgQGylY00Qs2qnz64NQk5SoYE8Ah-1ltOZOUF31mWI61ef6Hnp3x_UgCL-qwVS7DGWv3qbC4Pq5SoYE8yc1uqaNYPfr-5SoYE8JxPy_XAh-1lt1mWI615E1_rg5SoYE8Ah-1ltuLye6RG4CtFC5SoYE8Ah-1lt_MG8TXwSnYQ75SoYE8Ah-1ltWwHpm0T1Gck65SoYE8Ah-1lt7K8c3PV9Pbmj5SoYE8Ah-1ltEKI5K5nOBJPk5SoYE8Ah-1ltPKgFzAY9l6dY5SoYE8Ah-1ltN5MecNNk3RAg5SoYE8Ah-1lttmKh8MUe8riQ5SoYE8Ah-1ltgO4eOZBLHtvo5SoYE8Ah-1ltqjRv0AuFdFiD5SoYE8Ah-1ltMasx4CWExX1L0Qs2qnz64NQk5SoYE8Ah-1lt0uUaYFzyq0Hkef6Hnp3x_UgCL-qwVS7DGWv3qbC4Pq5SoYE8yc1uqaGcT98l5SoYE8JxPy_XAh-1ltzyq0Hkfe-5tH5SoYE8Ah-1ltEg-QpPOAzC2B5SoYE8Ah-1lt9tjx6XkuTKMi5SoYE8Ah-1lt7Pyj2pjDukYc5SoYE8Ah-1ltyeDN4BnBrj1Q5SoYE8Ah-1ltXqVKMSQnupOv5SoYE8Ah-1ltmik851V4j3nu5SoYE8Ah-1ltubsrObEujhRy5SoYE8Ah-1lt_EIMO-F1LjSb5SoYE8Ah-1ltvYjyiEDsc-xQ5SoYE8Ah-1ltxBRmmRwVzV3w5SoYE8Ah-1ltCRDZ7xPui7XI0Qs2qnz64NQk5SoYE8Ah-1ltLCC26G1KIL-ySkK5iD3x_UgCAW8m_j7DGWv3qbC4Pq5SoYE8yc1uqahunp5S5SoYE8JxPy_XAh-1lt1KIL-yHm9_Ft5SoYE8Ah-1lt5FGiTuV4eQOj5SoYE8Ah-1ltJMLFYmcrToku5SoYE8Ah-1ltg1KIhDQ_WPlF5SoYE8Ah-1ltaAFEswy9l8xF5SoYE8Ah-1ltenr9G8vLZ0K35SoYE8Ah-1ltRqEzPnrwn9EY5SoYE8Ah-1ltFlnnZgFa2vra5SoYE8Ah-1ltohMTD1OsFVJV5SoYE8Ah-1ltY3L8Lx4RJpAC5SoYE8Ah-1ltGJBN1RCvdYiO5SoYE8Ah-1ltGToMJ82e6Ywe0Qs2qnz64NQk5SoYE8Ah-1lthwa6h6MgW78tef6Hnp3x_UgCAW8m_j7DGWv3qbC4Pq5SoYE8yc1uqahunp5S5SoYE8JxPy_XAh-1ltMgW78t4lbk9-5SoYE8Ah-1lt94XQ8WX_EDEL5SoYE8Ah-1ltVbJfSKIEe_405SoYE8Ah-1ltCK0JMPaW_Bcl5SoYE8Ah-1ltGzGhHqRyAmsr5SoYE8Ah-1lt8pefdGqhRT5f5SoYE8Ah-1ltP86hWuUErCio5SoYE8Ah-1ltADpBmz7GDntm5SoYE8Ah-1ltF6SmGbbM9J9R5SoYE8Ah-1lt41tm37ZVdOsV5SoYE8Ah-1lt5MOCTag8Ef495SoYE8Ah-1ltquINsSUMSnIT0Qs2qnz64NQk5SoYE8Ah-1lt5YT8orEbnUog2UyXKk3x_UgCnC2_XK7DGWv3qbC4Pq5SoYE8yc1uqakfwkdh5SoYE8JxPy_XAh-1ltEbnUogtDYRVM5SoYE8Ah-1ltha8GC4BFdbEX5SoYE8Ah-1ltic03H1Eu7agI5SoYE8Ah-1ltr1nDq3A5-Tf_5SoYE8Ah-1ltc2Fa9k78kDVy5SoYE8Ah-1ltt1c9863iZ07p5SoYE8Ah-1ltOkZ-saJ5UfVJ5SoYE8Ah-1lt3pe4AfVR08m95SoYE8Ah-1ltSvjGARXIUXRJ5SoYE8Ah-1ltm5GLLH4TN2UJ5SoYE8Ah-1ltq1TJ4-nxfCzl5SoYE8Ah-1lt-rdJVRD8m9Wc0Qs2qnz64NQk5SoYE8Ah-1ltjffzT-wSknj_ef6Hnp3x_UgCk8J3y17DGWv3qbC4Pq5SoYE8yc1uqaNYPfr-5SoYE8JxPy_XAh-1ltwSknj_hN2ODY5SoYE8Ah-1ltVp7oc-iRCI_X5SoYE8Ah-1lt_Db9y6Q2ydS15SoYE8Ah-1ltcUA27EsYFgl45SoYE8Ah-1ltocum-RZEb4765SoYE8Ah-1ltPUBACoBnZ-yf5SoYE8Ah-1ltQOzUqoPUKz4o5SoYE8Ah-1lt9Gf8kO1DAv2z5SoYE8Ah-1lt_TWcXxEhdVSJ5SoYE8Ah-1ltBkGRMP4Th1x15SoYE8Ah-1ltEzciLLBBMwE65SoYE8Ah-1lt0-_bSFkN5WAu0Qs2qnz64NQk5SoYE8Ah-1ltnmZF34SqAslR2UyXKk3x_UgCL-qwVS7DGWv3qbC4Pq5SoYE8yc1uqaGcT98l5SoYE8JxPy_XAh-1ltSqAslRKJ0xrn5SoYE8Ah-1lt5JezZD9rBlIp5SoYE8Ah-1ltc_AZ8Q7ebqii5SoYE8Ah-1ltXTaXg2k3CwEu5SoYE8Ah-1ltzRSovzQhzoMW5SoYE8Ah-1ltFs6IUk00acv95SoYE8Ah-1ltbNsI9J1Gx8QZ5SoYE8Ah-1lt64jNkpnVkKrz5SoYE8Ah-1ltNEOw-VV1PXej5SoYE8Ah-1ltpDff2PyUw4sw5SoYE8Ah-1ltH-EmKwh204mS5SoYE8Ah-1lt2vE9i3diPIZz0Qs2qnz64NQk5SoYE8Ah-1ltZlDMWzghyHuMef6Hnp3x_UgCL-qwVS7DGWv3qbC4Pq5SoYE8yc1uqaGcT98l5SoYE8JxPy_XAh-1ltghyHuM-qaXGJ5SoYE8Ah-1ltsLaWw74A7bAy5SoYE8Ah-1ltYk2c1_ngWLJb5SoYE8Ah-1ltxzSxWACE7z0S5SoYE8Ah-1ltPgGMz6-o4vKp5SoYE8Ah-1ltCnNEq4yG8dd75SoYE8Ah-1ltu0kaWJnqhb6Q5SoYE8Ah-1ltlsbkzsAYGGqL5SoYE8Ah-1ltpVf_Lp-UhaPQ5SoYE8Ah-1ltSIPboLUNbP2B5SoYE8Ah-1ltyA3MLaUNKyCZ5SoYE8Ah-1lt6eM9DCQ_Oy5v0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn0Qs2qn0Qs2qn",
+    "at": [
+     "7-69",
+     "70-132",
+     "133-195",
+     "196-258",
+     "259-321",
+     "322-384",
+     "448-510",
+     "511-573",
+     "574-636",
+     "637-699"
+    ],
+    "other": {
+     "ab-3": "385-447,700-825"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

@@ -1,0 +1,4 @@
+# Verluste von Angebots-IDs, die wir hinnehmen (ADR 0041, Punkt 7). Ein Eintrag wirkt im nächsten Nachtlauf.
+- anbieter: cvjm-gostenhof-miniclub
+  grund: "Dublette: 895zaw2b nennt nur noch einmal Termine des Mini-Clubs am Dienstag um 10 Uhr, der mit d3xdblw2 und iykn7j6u im Bestand bleibt"
+  datum: 2026-12-28

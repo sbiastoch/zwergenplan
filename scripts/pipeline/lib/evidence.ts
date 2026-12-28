@@ -11,6 +11,7 @@ import {
   inBerlinTime,
   inStatedSpan,
   namesClock,
+  namesDate,
   namesDay,
   printedDays,
   statedClocks,
@@ -56,6 +57,18 @@ export function namesSlot(event: Pick<RawEvent, "schedule">, line: string, today
   const clocks = statedClocks(line);
   const weekdays = statedWeekdays(line, today);
   return slotsOf(event).some((slot) => clocks.has(slot.clock) && weekdays.has(slot.weekday));
+}
+
+/**
+ * Beschreibt der Text genau diesen Kurs? Dann nennt er den ersten Tag und in einer Zeile Wochentag, Beginn und Ende. Der
+ * Beginn allein genügt nicht: Oft endet zur selben Zeit der Kurs davor
+ */
+export function describesCourse(event: Pick<RawEvent, "schedule">, text: string, today: string): boolean {
+  const { schedule: s } = event;
+  const [first, end] =
+    s.kind === "dates" ? [s.dates[0]?.start.slice(0, 10), s.dates[0]?.end?.slice(11)] : [s.from, s.end];
+  const isSlot = (line: string) => namesSlot(event, line, today) && statedClocks(line).has(end ?? "");
+  return namesDate(statedDays(text), first) && text.split("\n").some(isSlot);
 }
 
 /** Was das Angebot sagt, sein Text aber nicht: Satzteile nach „seine Zeilen nennen …“ */

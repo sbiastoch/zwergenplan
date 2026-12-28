@@ -6,7 +6,7 @@ Bezug:
 - Plan 0075 (`docs/plans/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
 - Plan 0073 (`docs/plans/0073-listen-ganz-lesen.md`): Folgeseiten einer Liste. **Kommt vorher.**
 - Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot.
-- Plan 0070 (`docs/plans/0070-kurse-ohne-ende.md`) und ADR 0048: Kurse zeigen nur belegte Termine. Plan 0072 (`docs/plans/0072-ferien-nur-ein-hinweis.md`): Schweigt die Website zu den Ferien, trägt der Termin einen Hinweis.
+- Plan 0070 (`docs/plans/archiv/0070-kurse-ohne-ende.md`) und ADR 0048: Kurse zeigen nur belegte Termine. Plan 0072 (`docs/plans/archiv/0072-ferien-nur-ein-hinweis.md`): Schweigt die Website zu den Ferien, trägt der Termin einen Hinweis.
 - Prototyp und Messskripte: Ordner „anlagen“ bei den Plänen auf dem Branch `claude/dazzling-bell-3clsu6`. Material zum Nachsehen, kein geprüfter Code.
 
 ## Anlass
@@ -57,7 +57,7 @@ Versuch vom 27.12.2026: Von jedem Angebot wurde die eigene Seite gesucht und ge�
 
 - **Der Ort von der eigenen Seite.** Eigener Plan danach. Bis dahin gilt der Ort der Liste.
 - **Absagen am selben Tag,** die nur auf der eigenen Seite stehen. Der Lauf öffnet sie einmal in der Woche.
-- **Anbieter mit dem Katalogfeld `detail`** (Post SV, Evi Reich, VHS Fürth). Dort liest das Modell die Seiten schon jede Nacht mit der Liste.
+- **Anbieter mit dem Katalogfeld `detail`** (Post SV, Evi Reich, VHS Fürth). Dort liest das Modell die Seiten schon jede Nacht mit der Liste. Nennt es als Link die Liste statt der Kursseite, ordnet der Code sie seit dem 28.12. nach erstem Tag, Wochentag und Uhrzeit zu (Plan 0071, E14, Nachtrag). Nennt die Seite davon etwas nicht, bleibt es bei der Liste. Vor der Umsetzung klären, ob E1 auch hier die Seite bestimmt und diese Zuordnung ablöst.
 - **Zwei Angebote nie vereinen, wenn sie verschiedene eigene Seiten haben.** Betrifft 2 von 674 (`docs/ideas.md`).
 - **Einträge mit Tag, aber ohne Uhrzeit.** Die Liste der Tonhalle nennt für „Himmelblau“ (0 bis 2 Jahre) nur den Tag, also wird daraus kein Angebot, und ohne Angebot öffnet niemand die Seite, auf der die Uhrzeit steht (`docs/ideas.md`).
 
@@ -240,7 +240,7 @@ Test-first, alle Seiten erfunden.
 
 - **Eine Seite zählt die Termine eines anderen Kurses auf** („Auch interessant“). Dann müsste dieser am selben Tag zur selben Uhrzeit beginnen. Unter 444 Seiten kam das nicht vor.
 - **Eine Seite zeigt nur die nächsten fünf Termine und nennt keine Zahl.** Dann endete der Kurs zu früh und verlängerte sich jede Woche. Die 47 Seiten ohne Zahl nennen 3 bis 10 Termine, keine Menge häuft sich.
-- **Seiten ändern sich jede Woche ein wenig** (Zähler, Empfehlungen). Dann kostet jeder Besuch einen Aufruf, in Düsseldorf höchstens 70 je Nacht (0,20 $). Schritt 1 zeigt, wie oft das ist.
+- **Seiten ändern sich jede Woche ein wenig** (Zähler, Empfehlungen). Dann kostet jeder Besuch einen Aufruf, in Düsseldorf höchstens 70 je Nacht (0,20 $). Eine erste Messung über 14 Stunden (Nacht zum 28.12., in den Ferien) macht das unwahrscheinlich: Von 284 Kursseiten waren 10 anders, 7 wegen freier Plätze oder einer Warteliste (davon 5 beim DRK), 3 nur wegen der Uhrzeit des Abrufs, die auf den Seiten der vhs Fürth steht. Schritt 1 zeigt, wie es in der Schulzeit ist.
 - **Ein Kurs wird abgesagt, und nur seine eigene Seite sagt es, ohne einen Tag zu nennen** („Kurs entfällt“). Dann bleiben seine Termine stehen, bis die Liste ihn streicht. Der Bericht nennt die Seite, denn sie zählt nichts mehr auf.
 - **Der Zustand wächst** um etwa 1 KB je Angebot mit eigener Seite.
 

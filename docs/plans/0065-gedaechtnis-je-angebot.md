@@ -1,6 +1,6 @@
 # Plan 0065 – Datenpipeline: ein Gedächtnis je Angebot statt Neulesen je Seite
 
-Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068; Stufe 2: Plan 0070; statt des festen Lesers und großer Teile der Stufen 3 bis 5: Plan 0071; auf `main` sind 0066 bis 0068)
+Status: in Umsetzung (alle Entscheidungen angenommen am 2026-12-26; Stufe 0: Plan 0066; Stufe 1: Pläne 0067 und 0068; Stufe 2: Plan 0070; statt des festen Lesers und großer Teile der Stufen 3 bis 5: Plan 0071; Ferien: Plan 0072. Alles davon ist seit 2026-12-28 live. Offen sind aus Stufe 3 der Vorrang zwischen Seiten und „unbekannt“; die Korrekturdatei ist zurückgestellt, Nutzerentscheid vom 27.12.)
 Datum: 2026-12-26
 
 Dieses Dokument ist eine Analyse mit Architekturvorschlag. Es ändert keinen Code. Jede Stufe aus „Weg dorthin“ bekommt vor der Umsetzung einen eigenen Plan.

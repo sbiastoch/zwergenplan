@@ -5,9 +5,9 @@
    "events": [
     {
      "providerId": "vhs-fuerth",
-     "venueId": "vhs-fuerth",
+     "venueId": "vhs-fuerth-friedrich-ebert-strasse",
      "title": "Eltern-Kind-Turnen 1½–2½ Jahre (mittwochs)",
-     "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 1½ bis 2½ Jahren, Eltern machen aktiv mit. Laut Seite Start am 23.09.2026; eine Fortführung im Winter ist nicht ausdrücklich ausgewiesen.",
+     "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 1½ bis 2½ Jahren; Eltern turnen aktiv mit und helfen beim Auf- und Abbau. Die Kinder sollten schon laufen können.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -15,7 +15,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
+     "price": "82,50 € pro Eltern-Kind-Paar",
+     "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "category": "bewegung",
      "age": {
@@ -27,20 +28,79 @@
       "note": "Anmeldung über „In den Warenkorb“ auf der Seite; Platzangabe fehlt"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "WE"
-      ],
-      "start": "17:00",
-      "from": "2026-12-16",
-      "skipHolidays": false
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-09-23T17:00",
+        "end": "2026-09-23T18:00"
+       },
+       {
+        "start": "2026-09-30T17:00",
+        "end": "2026-09-30T18:00"
+       },
+       {
+        "start": "2026-10-07T17:00",
+        "end": "2026-10-07T18:00"
+       },
+       {
+        "start": "2026-10-14T17:00",
+        "end": "2026-10-14T18:00"
+       },
+       {
+        "start": "2026-10-21T17:00",
+        "end": "2026-10-21T18:00"
+       },
+       {
+        "start": "2026-10-28T17:00",
+        "end": "2026-10-28T18:00"
+       },
+       {
+        "start": "2026-11-11T17:00",
+        "end": "2026-11-11T18:00"
+       },
+       {
+        "start": "2026-11-25T17:00",
+        "end": "2026-11-25T18:00"
+       },
+       {
+        "start": "2026-12-02T17:00",
+        "end": "2026-12-02T18:00"
+       },
+       {
+        "start": "2026-12-09T17:00",
+        "end": "2026-12-09T18:00"
+       },
+       {
+        "start": "2026-12-16T17:00",
+        "end": "2026-12-16T18:00"
+       },
+       {
+        "start": "2027-01-13T17:00",
+        "end": "2027-01-13T18:00"
+       },
+       {
+        "start": "2027-01-20T17:00",
+        "end": "2027-01-20T18:00"
+       },
+       {
+        "start": "2027-01-27T17:00",
+        "end": "2027-01-27T18:00"
+       },
+       {
+        "start": "2027-02-03T17:00",
+        "end": "2027-02-03T18:00"
+       }
+      ]
+     },
+     "keepIds": {
+      "2027-01-13T17:00:00+01:00": "2w1ixa49"
      }
     },
     {
      "providerId": "vhs-fuerth",
-     "venueId": "vhs-fuerth",
+     "venueId": "vhs-fuerth-schickedanz-mittelschule",
      "title": "Eltern-Kind-Turnen 2–3 Jahre (donnerstags)",
-     "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 2 bis 3 Jahren, Eltern machen aktiv mit. Laut Seite Start am 24.09.2026; eine Fortführung im Winter ist nicht ausdrücklich ausgewiesen.",
+     "summary": "Wöchentlich neu aufgebauter Bewegungsparcours zum freien Turnen für Kinder von 2 bis 3 Jahren; Eltern turnen aktiv mit und helfen beim Auf- und Abbau.",
      "topics": [
       "eltern-kind-turnen",
       "bewegung"
@@ -48,7 +108,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
+     "price": "82,50 € pro Eltern-Kind-Paar",
+     "url": "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303",
      "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
      "category": "bewegung",
      "age": {
@@ -60,27 +121,101 @@
       "note": "Anmeldung über „In den Warenkorb“ auf der Seite; Platzangabe fehlt"
      },
      "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TH"
-      ],
-      "start": "17:00",
-      "from": "2026-12-17",
-      "skipHolidays": false
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-09-24T17:00",
+        "end": "2026-09-24T18:00"
+       },
+       {
+        "start": "2026-10-01T17:00",
+        "end": "2026-10-01T18:00"
+       },
+       {
+        "start": "2026-10-08T17:00",
+        "end": "2026-10-08T18:00"
+       },
+       {
+        "start": "2026-10-15T17:00",
+        "end": "2026-10-15T18:00"
+       },
+       {
+        "start": "2026-10-22T17:00",
+        "end": "2026-10-22T18:00"
+       },
+       {
+        "start": "2026-10-29T17:00",
+        "end": "2026-10-29T18:00"
+       },
+       {
+        "start": "2026-11-12T17:00",
+        "end": "2026-11-12T18:00"
+       },
+       {
+        "start": "2026-11-19T17:00",
+        "end": "2026-11-19T18:00"
+       },
+       {
+        "start": "2026-11-26T17:00",
+        "end": "2026-11-26T18:00"
+       },
+       {
+        "start": "2026-12-03T17:00",
+        "end": "2026-12-03T18:00"
+       },
+       {
+        "start": "2026-12-10T17:00",
+        "end": "2026-12-10T18:00"
+       },
+       {
+        "start": "2026-12-17T17:00",
+        "end": "2026-12-17T18:00"
+       },
+       {
+        "start": "2027-01-14T17:00",
+        "end": "2027-01-14T18:00"
+       },
+       {
+        "start": "2027-01-21T17:00",
+        "end": "2027-01-21T18:00"
+       },
+       {
+        "start": "2027-01-28T17:00",
+        "end": "2027-01-28T18:00"
+       }
+      ]
+     },
+     "keepIds": {
+      "2027-01-14T17:00:00+01:00": "u1rh6i3r"
      }
     }
    ],
-   "inputHash": "0c19d5e655ca8b4e4fc1dceae2839e0bbd7244cb8217cb1d503e109b8eb2dd74",
+   "inputHash": "65a1e4446f99ba142fcd0866c01c771bb4b14872a9d7964ccd1c5aa89821629b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-14T17:20:02+01:00",
-   "changedAt": "2026-12-14T17:20:02+01:00",
-   "pending": {
-    "inputHash": "3fff8487cdfb7f70b5b4898e821e5d5ee2f4c960e21aff40f039f38522b8b820",
-    "model": "haiku",
-    "events": []
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "a739bdc9756244c9",
+    "lines": "XLGIspwB7KFTBhy4pa1HBzraoxS9C1ylsMpQylsMpQiLd0TOGVgeJ9nKknuyR9KlFebWzsKTmDYKWU0PNV5Ma4ayc_CfqxaCa4ayc_wf9fh1SyJ3d9TgUZZhTgdAhWOsNmCH1uhL0chWi6P0M_3qJ7wewL98l0hxy2PD76uHnT2Opg9pjn6sY44kn0xyz7h2GVgeJ9ul7FHQL72h06r46HgPPSqbxpmmkUL_yONWnuQiG5uAXPGNWaBx6qFFKLksyc-8YPx0X6so78koSXQIkoSXQIoYtEQt_dS6ZOPWZ7gQ9tMBMp_Bpk3eX7eoqfQiG5uAQHc0gNj-o-Wa8_oCgV1CTKME-8YPx0CXCFhfkoSXQIkoSXQIoYtEQt_dS6ZOrmKn7F9tMBMp_Bpk3ez10RJPQiG5uAQHc0gNj-o-Wa8_oCgVEQ35y8-8YPx0k3EyofkoSXQIkoSXQIoYtEQt_dS6ZOm8Ax-kWZQzAiqie_OFX7eoqfQiG5uALvoBYLj-o-Wa8_oCgVDcEUu7-8YPx0kffcbwkoSXQIkoSXQIoYtEQt_dS6ZO--eAS3xk43ehaJkhc7k_UOAfF-pHJIQiG5uAbil7fUVI5dsDZ8kuy_-8YPx0g5VMHTkoSXQIkoSXQIoYtEQt_dS6ZOkhHhqjxk43ehEphGNzvo6k38F-pHJIQiG5uAbil7fUnIBzT9gDOYVt-8YPx0q2OKm1koSXQIkoSXQIoYtEQt_dS6ZO3abC6tpGoF2XWpRMjBBCIujYX2YlnsQiG5uAooHnT_xRdW1XFW8gbuz9OAFk-8YPx0QPJMYNkoSXQIkoSXQIoYtEQt_dS6ZOI4kO7x4UaDN1WpRMjBvom0iDX7eoqfQiG5uA0kLUiUJP7gvp_y83dq-8YPx0K-QoPokoSXQIkoSXQIoYtEQt_dS6ZOdh_amqaJkhc7Px8RIskOEGLxQiG5uA6_bLNldT74ZLWPvxTxNkqKrz-8YPx06tvByIkoSXQIkoSXQIoYtEQt_dS6ZO1aUpRnM6uiMMM6uiMMM6uiMM9iT88NGWZAHp9iT88Njbce0oDhAHUDDhAHUD_a-CsyR6QU5h8M6UUCR6QU5hn5i3x_R6QU5hzTsojohb8YqoR6QU5hKSN0D-8M6UUCKSN0D-n5i3x_KSN0D-FLxCAzhb8YqoKSN0D--3rM__8M6UUC-3rM__n5i3x_-3rM__gaZy7yhb8Yqo-3rM__v4zuPP8M6UUCv4zuPPn5i3x_v4zuPPNEA3SQhb8Yqov4zuPP9yHTuM------",
+    "days": "37,51,66,81,97,112,127,143,157",
+    "at": [
+     "50-60",
+     "80-90"
+    ],
+    "other": {
+     "ab-3": "65-79,95-140",
+     "ohne-kind": "35-45,141-170",
+     "kein-kinderangebot": "171"
+    },
+    "details": {
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301": "DLtsrXng",
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302": "ay0nLA8G",
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303": "5PQziyN_"
+    }
    },
-   "partsHash": "8fd0058c52704137f372e4f013cbf285b5bc4a9b3ecb6ed11aa233d5f3af097d"
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

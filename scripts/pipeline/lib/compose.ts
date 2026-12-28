@@ -5,7 +5,7 @@
  */
 import { slug } from "../../../src/domain/ids.ts";
 import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
-import { detailOf } from "./details.ts";
+import { detailOf, detailsAbout } from "./details.ts";
 import { namesSlot } from "./evidence.ts";
 import { datesUntil } from "./passages.ts";
 import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
@@ -27,6 +27,7 @@ import { mergeParts } from "./split.ts";
 import { evidencedPart, knownRule, type ReadPage, withStatedWeek } from "./stated-start.ts";
 import { withoutPauses } from "./text-breaks.ts";
 import { namesDate, statedDays } from "./text-dates.ts";
+import { samePage } from "./url.ts";
 
 /** Ein Angebot des neuen Stands */
 export interface Placed {
@@ -133,14 +134,12 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
    * Kursen einer weg, hält das Modell den übrigen manchmal für beide (gemessen: einmal in drei Läufen).
    */
   const isMixUp = (lines: readonly number[]) => lines.length > 0 && lines.every((n) => owners.has(n));
-  /** Titel und Ort aller Angebote nach diesen Antworten, bekannter wie neuer */
+  /** Titel, Ort und Termine aller Angebote nach diesen Antworten, bekannter wie neuer */
   const named = [
     ...reading.events.map((e, i) => {
       const replies = answers.flatMap((a) => a.known.get(i) ?? []);
-      const { title = e.title, venueId = e.venueId } = mergeChanges(
-        replies.flatMap((r) => (r.state === "weg" ? [] : [r.changes])),
-      );
-      return { title, venueId };
+      const { title, venueId, schedule } = mergeChanges(replies.flatMap((r) => (r.state === "weg" ? [] : [r.changes])));
+      return { title: title ?? e.title, venueId: venueId ?? e.venueId, schedule: schedule ?? e.schedule };
     }),
     ...answers.flatMap((a) => a.events.map(({ fields }) => fields)),
   ];
@@ -168,6 +167,17 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   /** Zwei Gruppen mit demselben Titel am selben Ort kann der Build nicht unterscheiden */
   const isTaken = (title: string, venueId: string) =>
     named.some((o) => o.venueId === venueId && slug(o.title) === slug(title));
+  /**
+   * Nennt die Antwort als Link die Liste, fehlt dem Angebot, was nur auf seiner Detailseite steht (gemessen beim Post SV:
+   * 12 von 20 Kursen, acht davon mit drei Terminen zu viel). Dann gilt die einzige Seite, die nur zu ihm passt
+   */
+  const ownPage = (offer: Pick<RawEvent, "schedule" | "url">): string => {
+    const pagesOf = (o: Pick<RawEvent, "schedule">) => detailsAbout(ctx.details, o, today);
+    const isList = reading.layout.pageUrls.some((p) => samePage(p, offer.url));
+    const [page, another] = isList ? pagesOf(offer) : [];
+    const isClear = page && !another && named.filter((o) => pagesOf(o).includes(page)).length === 1;
+    return isClear ? page : offer.url;
+  };
   const missing: number[] = [];
   const errors: string[] = [];
   const notes: string[] = [];
@@ -225,8 +235,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       if (answer) notes.push(`${label}: ${note}, entfällt`);
       return [];
     };
+    const link = changes.url ?? fields.url;
+    const url = answer ? ownPage({ url: link, schedule: schedule ?? fields.schedule }) : link;
+    if (url !== link) notes.push(`${label}: Detailseite nach Tag und Uhrzeit ${url}`);
     const statedIn = (own: readonly number[]) => {
-      const textsOf = (numbers: readonly number[]) => ownTexts(numbers, changes.url ?? fields.url).join("\n");
+      const textsOf = (numbers: readonly number[]) => ownTexts(numbers, url).join("\n");
       const isTimed = (line: string) => namesSlot({ schedule: schedule ?? fields.schedule }, line, today);
       const timed = textsOf(own.filter((n) => !isElsewhere(n, fields.venueId)))
         .split("\n")
@@ -249,7 +262,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       ...(schedule ? { schedule, openEnd: undefined } : {}),
       providerId: ctx.providerId,
       via: undefined,
-      ...linksOf(changes.url ?? fields.url, lines, source),
+      ...linksOf(url, lines, source),
     };
     // `null` heißt: steht nicht mehr da
     const present = Object.entries(merged).filter(([, value]) => value !== null && value !== undefined);
@@ -258,7 +271,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       errors.push(...parsed.error.issues.map((i) => `${label}.${i.path.join(".")}: ${i.message}`));
       return [];
     }
-    const before = answer === "bekannt" ? fields.schedule : undefined;
+    // Kannte die letzte Lesung seine Detailseite noch nicht, ist an ihren Terminen nichts geprüft
+    const isFirstLook = url !== fields.url && detailOf(ctx.details, url) !== undefined;
+    const before = answer === "bekannt" && !isFirstLook ? fields.schedule : undefined;
     const { schedule: understood, isUnstated } = answer
       ? settled(parsed.data, lines, before)
       : { ...parsed.data, isUnstated: false };

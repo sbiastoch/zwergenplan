@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { runSteps } from "./run-steps.ts";
 
@@ -51,5 +52,23 @@ describe("runSteps (Plan 0027, E5.4)", () => {
     expect(r?.timedOut).toBe(true);
     expect(r?.output).toContain("Zeitlimit");
     expect(await until(() => !groupAlive(r?.pid ?? 0), 2_000)).toBe(true);
+  });
+
+  it("lässt die Schritte ohne Farben laufen", async () => {
+    const [r] = await runSteps([{ name: "Farben", cmd: ["sh", "-c", 'echo "$FORCE_COLOR $NO_COLOR"'] }], {
+      timeoutMs: 5_000,
+    });
+    expect(r?.output.trim()).toBe("0 1");
+  });
+});
+
+describe("printAll (Plan 0067, E7)", () => {
+  it("auch vor process.exit() kommt in einer Pipe alles an", () => {
+    const module = JSON.stringify(new URL("./run-steps.ts", import.meta.url).href);
+    const script = `import { printAll } from ${module}; await printAll("x".repeat(600_000)); process.exit(3)`;
+    const r = spawnSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8", timeout: 4_000 });
+    expect(r.stderr).toBe("");
+    expect(r.stdout).toHaveLength(600_000);
+    expect(r.status).toBe(3);
   });
 });

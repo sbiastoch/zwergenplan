@@ -28,8 +28,7 @@
       ],
       "start": "15:30",
       "end": "17:00",
-      "from": "2026-12-28",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     },
     {
@@ -59,8 +58,7 @@
       ],
       "start": "09:00",
       "end": "11:00",
-      "from": "2026-12-23",
-      "skipHolidays": true
+      "from": "2026-12-23"
      }
     },
     {
@@ -90,8 +88,7 @@
       ],
       "start": "09:00",
       "end": "11:00",
-      "from": "2027-01-08",
-      "skipHolidays": true
+      "from": "2027-01-08"
      }
     },
     {
@@ -175,12 +172,28 @@
      }
     }
    ],
-   "inputHash": "8d4600ccb14fa11964ed2dfeff7c2b0e56b1a362772481be81a46f55694f119b",
+   "inputHash": "60e2fcd451beac595e3fac2662058e2a5d941db9e44571a84d8292aef43181bc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-22T08:58:50+01:00",
-   "partsHash": "8b8e42d23b5cf9d82f9bdc2ab3d7202bd704e69a782d29cf8856ea8c6fc1608b"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "a34a0af6239833d1",
+    "lines": "kloXzdwB7KFTWaFQHjzWad_aWaFQHjVXb8ohM_30uv0cGr_oDePb53N5EmY5_LVLDWfU-JrFgA1svvcHKx1OnXbQcZCnmwymqxpeaDTnHOiiVXb8ohHtJpef1apTlCwJICae0cGr_oKAyX-LY2DRgHWWzv4c0Ufav0_6IQtN7Fk25mFGr8P0wTSTc2KoRXppN5EmY5ru3y1uP3jzNqCsYdmwerdNAzY2DRgHwOY2IM7Fk25mZyx-NOwTSTc2jtx5_NfU-JrFJsmTbbjQ-lQy6lQW71CsYdmwHNaQvKY2DRgHhv3h31FmFWpSvW0kYpcHKx1Osx1xXmSQNq52ReieikAjOIi_eyQXMYwTSTc2NRjOk3",
+    "days": "26",
+    "at": [
+     "19-22",
+     "23-32",
+     "23-32",
+     "33-43",
+     "44-53"
+    ],
+    "other": {
+     "ohne-termin": "54-61"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf": {
    "events": [
@@ -210,7 +223,6 @@
       "start": "15:30",
       "end": "17:00",
       "from": "2026-11-09",
-      "skipHolidays": true,
       "except": [
        "2026-12-28",
        "2027-01-04"
@@ -245,7 +257,6 @@
       "start": "09:00",
       "end": "11:00",
       "from": "2026-11-11",
-      "skipHolidays": true,
       "except": [
        "2026-12-30",
        "2027-01-06"
@@ -280,7 +291,6 @@
       "start": "09:00",
       "end": "11:00",
       "from": "2026-11-06",
-      "skipHolidays": true,
       "except": [
        "2026-12-25",
        "2027-01-01"
@@ -315,110 +325,38 @@
       "start": "14:30",
       "end": "16:00",
       "from": "2026-11-11",
-      "skipHolidays": true,
       "except": [
        "2026-12-30",
        "2027-01-06"
       ]
      }
-    },
-    {
-     "providerId": "stadtteilhaus-fisch",
-     "venueId": "stadtteilhaus-fisch-turnhalle-wahlerschule",
-     "title": "Vater-Kind-Turnen (Freitagabend, Turnhalle Wahlerschule)",
-     "summary": "Offener Treff für Väter mit ihren Kindern zum gemeinsamen Turnen, Freitag 18–20 Uhr in der Turnhalle der Wahlerschule (Eingang über den Pausenhof). Einfach vorbeikommen; Altersangabe fehlt im Heft.",
-     "topics": [
-      "vaeter",
-      "eltern-kind-turnen",
-      "bewegung"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
-     "sourceUrl": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
-     "category": "bewegung",
-     "availability": {
-      "status": "ohne-anmeldung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-13T18:00",
-        "end": "2026-11-13T20:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "stadtteilhaus-fisch",
-     "venueId": "stadtteilhaus-fisch",
-     "title": "Vater-Kind-Frühstück (Samstag 21.11. und 19.12., 9–12 Uhr)",
-     "summary": "Kennenlernen, Spielen und gemeinsames Frühstück für Väter mit Kindern im Stadtteilhaus FiSch. Anmeldung im Stadtteilhaus erforderlich.",
-     "topics": [
-      "elterntreff",
-      "vaeter"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "8 € pro Vater, 4 € pro Kind ab 5 Jahre",
-     "url": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
-     "sourceUrl": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung im Stadtteilhaus FiSch"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-21T09:00",
-        "end": "2026-11-21T12:00"
-       },
-       {
-        "start": "2026-12-19T09:00",
-        "end": "2026-12-19T12:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "stadtteilhaus-fisch",
-     "venueId": "stadtteilhaus-fisch",
-     "title": "Laternenfest für Familien (Freitag, 4. Dezember 2026)",
-     "summary": "Laternenabend für Familien am Lagerfeuer auf dem Spielplatz gegenüber vom FiSch, mit Laternenliedern und Nikolausgeschichte. Keine Anmeldung nötig; Spende für den Kaffee erwünscht.",
-     "topics": [
-      "elterntreff"
-     ],
-     "format": "einmalig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "price": "Keine Teilnahmekosten, Spende für Kaffee erbeten",
-     "url": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
-     "sourceUrl": "https://www.nuernberg.de/imperia/md/fisch/dokumente/programmjanfeb24.pdf",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "ohne-anmeldung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-04T17:00"
-       }
-      ]
-     }
     }
    ],
-   "inputHash": "0145b1c0f06a3e71483a50ccef88189526c4b687610c24d27526a92fd696c1b3",
+   "inputHash": "e46c0258dff1fe203404c8ff05b903dd9715eb37c4bb6a7b95b6f831fbc8b13c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-06T09:24:07+01:00",
-   "partsHash": "8b8e42d23b5cf9d82f9bdc2ab3d7202bd704e69a782d29cf8856ea8c6fc1608b"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "a34a0af6239833d1",
+    "lines": "p4b_qJcIOI4Fdb96T_GWizslzSPExgzSvYsjFYoyOnbw3dTdtJZObopo-yEplpzL08pBjqIhHF4sHgpW47FObhpCpWpjiPz4zSvYsj1GxWh2Dw-M8QPeuDBCvGKbRz0yJu5PtRsCpgM5wIPsCvupgC5ptAOE6mGa4n9Ac5Lukh8etxqa__4o047KJrPNF-BZOWxwz9nGctE9lE8e1tJTEEEWiFm0nr5ap75gHlCtb_ZpSkZGgkpyur3fq0QPv68vMUbfGCDQnVb2qBehFJgPXGCfTgCo1vNxjrbTsdHScE1Lwv6_LXZhrGcybt725PTsjNIzC93ZsIqeIsnuiNrzHavUhKH4UJe8RTQlBuA21PwwMi3ERcSspSdy7bqHAd3TH-6djZuS__s4X6ZflLnKknuygj4h3qwAhvI9WSfBsEN5EmY56pGT4jwDo_wwhNjd8HttwURWuIHQNQ8Vkickz6v4Jw4togi3gk9HI51TISHOXC_6EFp5mAl_q5adXrkilWm8PB1WX3Pwi2ZINbC6gx1qTEfijhMbYWiyVXaP607Qtgy5RFq6xGYH7tTAXOK2i49EmbLlz3ehBS7rDZ4pHAkNdVWmBZKGMfgElZN6-HvRdpAclkwWiGJ8I1jvqrK4hePpdc80NKetLuCOWJFqqdNUp4db96T_mZrSe_NVmqDa1uueEhwlJ8wYEZiZEVRmUKCBiQzvNWdvSMX3_SyO_xBgPtapcl8qYT3A1VVUTlXA7BFULc30M6KgsfMkeA039bQe4Pqh0ayoskZ89zTmX9GwdcTCvCPB8eZO4iCjUbGe5S0geb9X8_tx3LHN45K8fWDw-M8QLMFBoH8p0ZObpJcBQOTmX9Gwou5dA_gxKcB6joSv-BIrSRhiGe5S0gtx3LHNrg6BCoU2S5wiRvcfoEzfdwMC8p0ZObAd_1ZwWaAsl1TmX9GwOaN5dMwG5vIPcw2rx2Ge5S0g0cGr_otx3LHNFB0gvMAgbZ_xN1ia3h8p0ZObOZmoowTmX9GwOYPWoBZTlA43QgtdIBnRHQX_2M0hhnoL_V9zGe5S0gtx3LHNMUCFrYRqVbhi31_pdq1THGjb8S5JgOyZF75L8p0ZObzdaNm8wy3KapPqiT42W7ciUdvyZhKTGe5S0g0cGr_oOFSDH22n0aRWLMFBoH8p0ZOb",
+    "days": "21,130,143,156,169,186",
+    "at": [
+     "19,21-22,120-123,130,134,140",
+     "120-125,156-157,163",
+     "120-125,186-187,192",
+     "120-124,126-127,156,159,165"
+    ],
+    "other": {
+     "ab-3": "38,46-52,59-65,133,135,139,141,160,166,171-174,176,179-182,184,189-190,194-195",
+     "ohne-kind": "131-132,136-138,142-144,146-150,152-155,158,161-162,164,167-170,177-178,185,188,191,193,196",
+     "vorbei": "20,23-37,39-45,53-58,66-106",
+     "kein-kinderangebot": "107-119,129,145,151",
+     "ohne-termin": "175,183"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

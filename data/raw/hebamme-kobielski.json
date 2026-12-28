@@ -11,7 +11,7 @@
      "topics": [
       "babymassage"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://hebamme-nuernberg.de/",
@@ -28,8 +28,7 @@
       ],
       "start": "10:00",
       "end": "10:45",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     },
     {
@@ -57,17 +56,29 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     }
    ],
-   "inputHash": "f5801370efb79f82421f9e79a53c74a8bac2cfb2ecddfdf20af95b6edba20cac",
+   "inputHash": "03e20a0681bd02dca6b3b7336ee2c3232b085c3d59ab90514b41164eb31243b2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "partsHash": "0cfd4c18ea0ca26e50c40171184305e75fa22be676ec0166cd8cf149c08bad4f"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "b7778644c19e7aa3",
+    "lines": "bkBNT7wB7KFT9dCe30AiP9SDX1mDET4jBdjUw5b9QsVwe6R62qU4uCykTihcodThKoR61gGswEmPjB9nJHi-8U2QdGNxqJQ9tffPHTgWgf4UpYc9eMJFyxWpMgFRJMhPdUOl2rVfJ5w4KJebynd8eAYfhKoTpPhr45wgi-NNerEOJfXLIRmLtTBtNRmpZRR6uE_Cxq6T7aH8PcHQDmevi7emycW3s7UYvR1pr-6r4OMGSE9ifvDwX8SWN_u86P7Lsr7DnUgHWHdRyHC6j0PeeeTQsCtu1qEOszcv5yj3i9GHkpvwCPZt9_BvT-tZTTXcRygxCXegVtxusGMxhQEk1qSJDrBesS_-d2gUjz2D9QWNP01Gz3lPl9yUiY-R7gj7Ixb8k0tsOmdh1-KJQ2L_7-dgOP0jycijbXFz6Ceq2Nampn2oNIOCNM0Xxgef3ygplc6gbNWCf7gMT6YEiR-N_2r_MROj4iX9p2i1ubR7YEoHPPAhl6f7gMT6w5b9QsUDwQRM4jBdjUPHwKOiB7ZO2E",
+    "at": [
+     "62",
+     "66-72"
+    ],
+    "other": {
+     "ohne-kind": "63-65,73-84",
+     "kein-kinderangebot": "6,87"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

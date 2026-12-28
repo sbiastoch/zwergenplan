@@ -38,26 +38,48 @@
       "start": "16:00",
       "end": "16:45",
       "from": "2027-01-11",
-      "count": 10,
-      "skipHolidays": true
+      "count": 10
      }
     }
    ],
-   "inputHash": "7d01de16c6eaebbbf809b3bc26c19b93ab690a2fc4ba3842b792d9b0bbc4d89a",
+   "inputHash": "620bb4a4fb0ad1f41fa6c009f407c74936db17024953cf6975d19fea84b1707f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-23T08:51:15+01:00",
-   "partsHash": "e7e87374b993bfadda5a96e476a21c603f1349fa0b1dfdb94ac6ca8888fe38e7"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "0cbb81b20cecccd5",
+    "lines": "BpKsDiwB7KFTwYykVAD_FDWRgNat0D7eCv8HEQewAwVpgpfAiGqa3rG4vafcjEXwhgtJ1-jeI5Qce-cT4oOkB5m64N_bLSZnVcFf6yqcGWdOE8wK6J7eCv8Hu_wCIDMi4wN73olco3JLQIC-WEQyF6lMBmkxdfkgO4KSyEXd3b-fOv4WBvbNFMhqpTijMf3e4Qz8M-w3OfxL7nRLbtVQqkAU7cz_KIJmT-9BdDagKAlQE7zcNyPhfXBykYDSZ6iyFnp2BHqq0OikJDyiM27vyiM27v4I5cWnSkerUeQfEtJdG8oQGLKQNeeEnhVzAXRIBINvF0DFxwuKYFGS9iT88NMl7s-d",
+    "days": "49",
+    "at": [
+     "22,24,27-31,34-36,40,49"
+    ],
+    "other": {
+     "ab-3": "37-38"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://shop.sv-johannis07.de/de/courses/": {
    "events": [],
-   "inputHash": "99dd5edf4675e07ae5ad90e9e133ba88fd92eb1fc8895ac9e92fb936eac0e71c",
+   "inputHash": "25e949e01b8f2864596553ddb856f05104159ff2a1dbf39bdf0ffc7ef7841edd",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "e7e87374b993bfadda5a96e476a21c603f1349fa0b1dfdb94ac6ca8888fe38e7"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "0cbb81b20cecccd5",
+    "lines": "oRJs6vwB7KFT3Q3fxKDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkK1t424cnWMiwfaJj-tphgIaxf4zkxd_yd2qLCMscZ47WEQyF6sYSWcBJFMIczGuwe7srsBmglPQmTs_1BC75z1BC75zKc47q8vFqH4terZ5h-7BCb4eR2wAIE52kxkT52kxkTKc47q8vFqH4terZ5h-7I6T_WR2wAIE1QWMLAuKYFGS7w_oc7gWvxWCE3PDOF",
+    "at": [],
+    "other": {
+     "ab-3": "23-29",
+     "ohne-termin": "30-36"
+    },
+    "doubts": 1
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }
