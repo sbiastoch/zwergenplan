@@ -638,7 +638,7 @@
     system: Eversports
   verified: 2026-10-26
   notes:
-    - Familienzentrum mit vielen externen Kursleiterinnen (u. a. Anne Schulz, PEKiP Jasmin Amjadi Manesh). Evtl. Überschneidung mit Familienzentren-Liste.
+    - Familienzentrum mit vielen externen Kursleiterinnen (u. a. HebAnne und PEKiP). Evtl. Überschneidung mit Familienzentren-Liste.
     - Familienzentrum mit sehr breitem Programm (PEKiP, Babymassage, Spielgruppen, Café) – hier nur der Bewegungsteil; vermutlich auch im Familienbildungs-Bereich erfasst (Duplikat zusammenführen). Rosenaustraße ca. 500 m westlich des Spittlertors.
     - "Anmeldestart: PEKiP-Folgekurse zuerst für Bestandsfamilien, dann für die Warteliste, danach freier Verkauf (z. B. Kurse ab 26.11.2026)"
     - Babymassage und Beikost bietet Hebamme Anne Schulz an – dort erfasst (hebanne-schulz). Outdoor-Fitness-Seite veraltet. Eversports ohne Browser nicht lesbar
@@ -1034,7 +1034,7 @@
     system: keins (statische CMS-Seiten)
   verified: 2026-10-04
   notes:
-    - Kostenangabe für Minis/Midis/Maxis nicht genannt (vermutlich kostenlos – auf Seite kein Preis). Hebammenkurse (Rückbildung) über externe Hebamme Ingrid Herr, nicht mit Baby. ~600 m nördlich Vestnertorgraben.
+    - Kostenangabe für Minis/Midis/Maxis nicht genannt (vermutlich kostenlos – auf Seite kein Preis). Hebammenkurse (Rückbildung) über eine externe Hebamme, nicht mit Baby. ~600 m nördlich Vestnertorgraben.
     - Familienstützpunkt + staatl. anerkannte Schwangerenberatungsstelle. Kosten auf der Seite nicht genannt – als kostenlos angenommen (offener Treff einer Beratungsstelle), ggf. prüfen.
     - "[zentrum-koberger.de/koberger-minis-midis-maxis] Wochenregeln, keine Einzeltermine: Minis (1-6 Mon.) Do 10:30-11:45, Midis (6-12 Mon.) Di 15:00-16:15, Maxis (12-24 Mon.) Mi 15:00-16:15, jeweils nicht in Schulferien; Queexies (queere Eltern 0-3) nach Anfrage"
     - "[zentrum-koberger.de/koberger-fruehstueck-fuer-vaeter] Vätergruppe mit Kindern <18 Mon., konkrete Termine im Text ('Jeweils um 13:00 Uhr am 16. September, 30. September, 14. Oktober und 28. Oktober'), ohne Anmeldung"
@@ -1184,7 +1184,7 @@
     system: evangelische-termine.de
   verified: 2026-10-04
   notes:
-    - Leitung Monika Fischer. Kosten/Anmeldung nicht in ET – Musikgruppen dieser Art sind üblicherweise kostenpflichtig mit Anmeldung (unbestätigt). Gemeindeseite zabo-evangelisch.de war am Prüftag nicht erreichbar.
+    - Kosten/Anmeldung nicht in ET – Musikgruppen dieser Art sind üblicherweise kostenpflichtig mit Anmeldung (unbestätigt). Gemeindeseite zabo-evangelisch.de war am Prüftag nicht erreichbar.
     - "[evangelische-termine.de/ical?vid=124] ET vid=124: Musikzwerge ab ca. 3 Monaten (Mo 10:30), ab 1 J. (Di 9:15), ab 18 Mon. (Di 10:30), ab 2 J. (Mo 9:15), Miniclubraum im gr. Saal"
   venues:
     - id: ev-zerzabelshof-musikzwerge
@@ -1421,7 +1421,7 @@
   verified: 2026-10-04
   notes:
     - "Krabbelgruppe: vorher bei Diakonin melden; Familiencafé offen für Jung und Alt."
-    - "[evangelische-termine.de/ical?vid=575] ET vid=575: 'Krabbelgruppe bis 3 Jahre' Mi 9-10:30 und Do 9:30-11 (Kontakt Diakonin Marion Hanek); 'Café Niko – Das Familiencafé' ca. monatlich Fr 14:30-16:30"
+    - "[evangelische-termine.de/ical?vid=575] ET vid=575: 'Krabbelgruppe bis 3 Jahre' Mi 9-10:30 und Do 9:30-11 (Kontakt über die Diakonin); 'Café Niko – Das Familiencafé' ca. monatlich Fr 14:30-16:30"
   venues:
     - id: ev-nikodemus-roethenbach
       name: Gemeindezentrum Nikodemuskirche
@@ -1687,7 +1687,7 @@
   verified: 2026-10-04
   notes:
     - Christuskirche ca. 800 m vom Frauentorgraben (knapp über der knapp-aussen-Grenze). Kosten nicht angegeben, vermutlich kostenlos. Anmeldung = Kontakt vorher empfohlen.
-    - "[evangelischimsueden-nuernberg.de/krabbelgruppen] GAG: Di 9:30-11:30 (Kontakt B. Schäfer); Christuskirche: Di 9:00-11:00, Tagesmütter willkommen (Kontakt über Pfarramt 0911-446200). Nicht in ET eingetragen!"
+    - "[evangelischimsueden-nuernberg.de/krabbelgruppen] GAG: Di 9:30-11:30; Christuskirche: Di 9:00-11:00, Tagesmütter willkommen (Kontakt über Pfarramt 0911-446200). Nicht in ET eingetragen!"
     - "[evangelische-termine.de/ical?vid=590] ET vid=590 (St. Peter, gleiche Pfarrei): nur 'Gottesdienst für Familien – Kirche Kunterbunt' (eher ältere Kinder)"
   venues:
     - id: ev-suedstadt-krabbelgruppen
@@ -2065,7 +2065,7 @@
     system: TYPO3, keins
   verified: 2026-10-04
   notes:
-    - "Elterncafé in Schwangerschaft & nach der Geburt (mit Stillberaterinnen): 1. Mittwoch im Monat 9:30-11:30, Station B3, kostenlos, ohne Anmeldung (7.10., 4.11., 2.12.2026). Babymassage 5x Di 10-11, 60 €, Start 17.11.2026, Anmeldung bei Lenka Novakova. Einzige babyfreundliche (WHO/UNICEF) Geburtsklinik Nürnbergs. Rückbildung hier nur online/ohne Baby."
+    - "Elterncafé in Schwangerschaft & nach der Geburt (mit Stillberaterinnen): 1. Mittwoch im Monat 9:30-11:30, Station B3, kostenlos, ohne Anmeldung (7.10., 4.11., 2.12.2026). Babymassage 5x Di 10-11, 60 €, Start 17.11.2026, Anmeldung bei der Kursleitung. Einzige babyfreundliche (WHO/UNICEF) Geburtsklinik Nürnbergs. Rückbildung hier nur online/ohne Baby."
     - "[kh-nuernberg.martha-maria.de/…/geburtshilfe#c56608] Abschnitt 'Unsere Veranstaltungen' – alle Termine 2026 als Text (Elterncafé, Babymassage, Tragetuchberatung, Infoabende)"
     - "[cdn.martha-maria.de/…/Programm_Elternschule_2026_web.pdf] Programmflyer Elternschule 2026 (Dateiname ändert sich jährlich)"
     - "[kh-nuernberg.martha-maria.de/das-krankenhaus/news-und-veranstaltungen] Veranstaltungsliste mit Detailseiten (z. B. Babymassage-Einführungskurs)"
