@@ -140,6 +140,22 @@ V1 (Eval bei aktivem Nachtlauf abgewiesen) bleibt in beiden Varianten.
 
 Die Meldung von V3 lautet neu: „… kam noch nicht, weder per Zeitplan noch als voller Lauf von Hand (`Nachtlauf <M>`, erfolgreich)“. In J heißt es „erfolgreich oder aktiv“.
 
+### E7 – Ein Lauf, der gewartet hat, rechnet mit dem neuesten Stand (Nachtrag 2026-12-28, noch ohne Review)
+
+**Beleg:** Der Lauf von Hand 52252355959 (07:58 bis 08:52 UTC) schrieb den ersten Bestand der neuen Fassung nach `main`. Der Zeitplan-Lauf 52258613642 kam um 08:39 UTC, wartete hinter ihm und startete um 08:52 UTC. `actions/checkout` nimmt aber `GITHUB_SHA`, also den Stand beim Auslösen. Der Lauf las deshalb alles noch einmal auf dem Bestand von gestern. `publish` wäre am Konflikt in `data/offers.json` gescheitert, denn beide Läufe schreiben jede Nacht andere Zeitstempel und Angebote. Der Nutzer ließ ihn um 09:12 UTC abbrechen, damit der nächste Lauf nicht auf ihn wartet.
+
+Weder Q noch J hilft dagegen: E4 lässt nur den Zeitplan-Lauf entfallen, und nur nach einem vollen Lauf von Hand. Ein Lauf von Hand, der hinter einem Zeitplan-Lauf wartet (R2-Q), scheitert genauso, ebenso ein Zeitplan-Lauf hinter einem Lauf mit anderen Bremsen, wie hier.
+
+**Lösung nach dem Muster von `discover.yml`** (Schritt „Stand des Laufs (live)“, Ausgabe `basis`, Prüfung in `veroeffentlichen`):
+
+- Job `nachtlauf`, nur `live`: Ist `main` seit dem Auslösen weiter, arbeitet der Lauf auf `origin/main`. Der Commit des Auslösens muss ein Vorfahre sein, sonst rot.
+- `veroeffentlichen` legt die Daten auf dieselbe `basis` statt auf `GITHUB_SHA` und prüft vorher, dass sie auf `main` liegt.
+- **Neuer Code auf `main`:** `discover.yml` bricht dann ab, damit jemand neu startet. Beim Nachtlauf startet nachts niemand neu. Vorschlag: auch dann den neuesten Stand nehmen, denn ein Zeitplan-Lauf nimmt beim Auslösen ebenfalls ungeprüft den Kopf von `main`. Das entscheidet das Review.
+- `trocken` und `messen` bleiben beim Commit des Auslösens, sonst prüfte ein Trockenlauf vom Branch den falschen Code.
+- Tests in `scripts/lib/nightly-workflow.test.ts` nach denen von `discover-workflow.test.ts`: `main` gleich, um Daten weiter, um Code weiter, ohne den Commit des Auslösens.
+
+**Bis dahin gilt:** Keinen Nachtlauf mit `modus=live` von Hand starten, solange der Zeitplan-Lauf des Tages noch aussteht, wartet oder läuft. Er kam zuletzt zwischen 06:46 und 08:40 UTC, am 2026-12-16 erst um 12:45 UTC. Entdecken und Pflege sind nicht betroffen: Sie schreiben keine Datei, die der Nachtlauf ändert, außer `data/kosten.csv` (`merge=union`).
+
 ## Probelauf P1 (vor der Umsetzung)
 
 Zwei Wegwerf-Workflows in einem eigenen Commit (nur Probe): `.github/workflows/probe-queue-job.yml` mit der Gruppe `probe-queue` am Job und `queue: max`, dazu ein Job `uebersprungen` (`if: false`) mit derselben Gruppe. `.github/workflows/probe-queue-run.yml` hat dieselbe Gruppe am Workflow mit `queue: max`. Beide starten per `push` nur auf `claude/cool-cannon-rfdlti`, nur bei Änderung von `.github/probe-queue.txt`. Jeder Lauf schläft 120 s und schreibt `run_id`, Start und Ende ins Summary. Das bildet die Lage von Q nach: Gruppe am Workflow (`nightly.yml`) und am Job (`entdecken`), beide `max`.

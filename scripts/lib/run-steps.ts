@@ -36,6 +36,15 @@ function onSignal(signal: NodeJS.Signals): void {
   process.exit(signal === "SIGINT" ? 130 : 143);
 }
 
+/**
+ * Schreibt alles, bevor es weitergeht. `process.exit()` wartet nicht auf eine Pipe: Was über deren Puffer von 64 KB
+ * hinausgeht, wäre verloren, bei einem roten Test also der Grund am Ende (Plan 0067, E7)
+ */
+export const printAll = (text: string): Promise<void> =>
+  new Promise((resolve) => {
+    process.stdout.write(text, () => resolve());
+  });
+
 export function runSteps(steps: readonly Step[], { timeoutMs }: { timeoutMs: number }): Promise<StepResult[]> {
   if (process.listenerCount("SIGINT") === 0) process.once("SIGINT", onSignal);
   if (process.listenerCount("SIGTERM") === 0) process.once("SIGTERM", onSignal);
@@ -44,7 +53,9 @@ export function runSteps(steps: readonly Step[], { timeoutMs }: { timeoutMs: num
 
 function runStep({ name, cmd: [cmd = "", ...args] }: Step, timeoutMs: number): Promise<StepResult> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { detached: true, env: { ...process.env, FORCE_COLOR: "0" } });
+    // Beides: Vitest färbt, sobald es FORCE_COLOR gibt, auch bei „0“, und braucht dann 22 statt 2 Byte je Test
+    const env = { ...process.env, FORCE_COLOR: "0", NO_COLOR: "1" };
+    const child = spawn(cmd, args, { detached: true, env });
     const pid = child.pid ?? 0;
     if (pid > 0) running.add(pid);
     let output = "";

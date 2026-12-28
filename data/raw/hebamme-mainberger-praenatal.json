@@ -2,14 +2,228 @@
  "version": 2,
  "units": {
   "seite:https://mainberger.hebamio.de/kursliste": {
-   "events": [],
-   "inputHash": "52891fa2247f263b11f04743ace77c5a82ada90427f7d517efc5431e68f946e0",
+   "events": [
+    {
+     "providerId": "hebamme-mainberger-praenatal",
+     "venueId": "hebamme-mainberger-praenatal",
+     "title": "Beikost-Seminar mit Baby (19.02.2027)",
+     "summary": "Einmaliges Seminar für Eltern eines Babys zum Start mit Beikost: Zeitpunkt, Breifahrplan oder Baby-led Weaning, verträgliche Lebensmittel und Allergieprävention. Teilnahme vor Ort oder online; für die Online-Teilnahme bis 20 Uhr am Vortag melden.",
+     "topics": [
+      "beikost"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "40 € pro Familie",
+     "url": "https://mainberger.hebamio.de/kursliste",
+     "sourceUrl": "https://mainberger.hebamio.de/kursliste",
+     "category": "babykurse",
+     "availability": {
+      "status": "wenige",
+      "note": "Noch wenige Plätze"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-19T09:00",
+        "end": "2027-02-19T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "hebamme-mainberger-praenatal",
+     "venueId": "hebamme-mainberger-praenatal",
+     "title": "Rückbildung mit/ohne Baby, Di 8:45 (Feb–Apr 2027)",
+     "summary": "Rückbildungskurs für Frauen nach der Geburt zur Kräftigung von Beckenboden, Bauch und Körpermitte. Babys sind willkommen, eine Betreuung wird aber empfohlen. Teilnahme vor Ort oder online; Kosten übernehmen gesetzliche Krankenkassen.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "wird von Krankenkassen bezahlt",
+     "url": "https://mainberger.hebamio.de/kursliste",
+     "sourceUrl": "https://mainberger.hebamio.de/kursliste",
+     "category": "bewegung",
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Warteliste offen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-23T08:45",
+        "end": "2027-02-23T10:00"
+       },
+       {
+        "start": "2027-03-02T08:45",
+        "end": "2027-03-02T10:00"
+       },
+       {
+        "start": "2027-03-09T08:45",
+        "end": "2027-03-09T10:00"
+       },
+       {
+        "start": "2027-03-16T08:45",
+        "end": "2027-03-16T10:00"
+       },
+       {
+        "start": "2027-04-06T08:45",
+        "end": "2027-04-06T10:00"
+       },
+       {
+        "start": "2027-04-13T08:45",
+        "end": "2027-04-13T10:00"
+       },
+       {
+        "start": "2027-04-20T08:45",
+        "end": "2027-04-20T10:00"
+       },
+       {
+        "start": "2027-04-27T08:45",
+        "end": "2027-04-27T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "hebamme-mainberger-praenatal",
+     "venueId": "hebamme-mainberger-praenatal",
+     "title": "Rückbildung mit/ohne Baby, Di 10:30 (März–Mai 2027)",
+     "summary": "Rückbildungskurs für Frauen nach der Geburt zur Kräftigung von Beckenboden, Bauch und Körpermitte. Babys sind willkommen, eine Betreuung wird aber empfohlen. Teilnahme vor Ort oder online; Kosten übernehmen gesetzliche Krankenkassen.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "wird von Krankenkassen bezahlt",
+     "url": "https://mainberger.hebamio.de/kursliste",
+     "sourceUrl": "https://mainberger.hebamio.de/kursliste",
+     "category": "bewegung",
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Warteliste offen"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-09T10:30",
+        "end": "2027-03-09T11:45"
+       },
+       {
+        "start": "2027-03-16T10:30",
+        "end": "2027-03-16T11:45"
+       },
+       {
+        "start": "2027-04-06T10:30",
+        "end": "2027-04-06T11:45"
+       },
+       {
+        "start": "2027-04-13T10:30",
+        "end": "2027-04-13T11:45"
+       },
+       {
+        "start": "2027-04-20T10:30",
+        "end": "2027-04-20T11:45"
+       },
+       {
+        "start": "2027-04-27T10:30",
+        "end": "2027-04-27T11:45"
+       },
+       {
+        "start": "2027-05-04T10:30",
+        "end": "2027-05-04T11:45"
+       },
+       {
+        "start": "2027-05-11T10:30",
+        "end": "2027-05-11T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "hebamme-mainberger-praenatal",
+     "venueId": "hebamme-mainberger-praenatal",
+     "title": "Rückbildung mit/ohne Baby, Di 8:45 (Mai–Juli 2027)",
+     "summary": "Rückbildungskurs für Frauen nach der Geburt zur Kräftigung von Beckenboden, Bauch und Körpermitte. Babys sind willkommen, eine Betreuung wird aber empfohlen. Teilnahme vor Ort oder online; Kosten übernehmen gesetzliche Krankenkassen.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "wird von Krankenkassen bezahlt",
+     "url": "https://mainberger.hebamio.de/kursliste",
+     "sourceUrl": "https://mainberger.hebamio.de/kursliste",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze vorhanden"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-04T08:45",
+        "end": "2027-05-04T10:00"
+       },
+       {
+        "start": "2027-05-11T08:45",
+        "end": "2027-05-11T10:00"
+       },
+       {
+        "start": "2027-06-01T08:45",
+        "end": "2027-06-01T10:00"
+       },
+       {
+        "start": "2027-06-08T08:45",
+        "end": "2027-06-08T10:00"
+       },
+       {
+        "start": "2027-06-15T08:45",
+        "end": "2027-06-15T10:00"
+       },
+       {
+        "start": "2027-06-22T08:45",
+        "end": "2027-06-22T10:00"
+       },
+       {
+        "start": "2027-06-29T08:45",
+        "end": "2027-06-29T10:00"
+       },
+       {
+        "start": "2027-07-06T08:45",
+        "end": "2027-07-06T10:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "c8790b7be0fc126ce14d16e58608a14d337230202cd08e169e7074e3de21b608",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "emptySince": "2026-10-29T08:35:39+01:00",
-   "partsHash": "92b87ed85ff11bb36d4d99fe0dcd6b0575b5926261031c51af0fdd07c22d309a"
+   "status": "ok",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "edc8b6fb931207dd",
+    "lines": "CWDTyewB7KFTUsA_mCOAGjXFLGJCMsnuNY_8a4ayc_CuzJZX5_bAEXA06girqw8v1bqN3u6fX4KX_FEpj2WPCuzJZXqw8v1bACFeZDqN3u6fFG3iWIX4KX_FUbGWexZ1lXRafISuQJ1RsEU_oUsDMoLiAR2Wx29ZryPEaSrc4tEBLBsEdlnH_YOz4UFpGABfHFyrqpBgwqZBCuzJZXqw8v1bACFeZDqN3u6fFG3iWIX4KX_FUbGWexZ1lXRafISuQJ1RsEU_oUsDMoLiAR2WlwplAI4tEBLBsEdlnH_YOz4U_uZfMEHFyrqpjww-y4CuzJZXqw8v1bACFeZDqN3u6fFG3iWIX4KX_FUbGWexZ1lXRafISuQJ1RsEU_oUsDMoLiAR2WlwplAI4tEBLBsEdlnH_YOz4UNK6nFqHFyrqpCX8tl1qw8v1bUf6cX7qN3u6fOHcMAFX4KX_FUbGWexDQbM8F_1fmtQQteuFL-fEc3zFjuZGOJWeskMsLyyLz68E3EUWfNoZtZDog_vaLjLS7JassTeFmFWpSGteRuZBYTLh4P_8VReCQxvNos51O3ooUsDMoZ1lXRafSDiBe1RsEU_oUsDMosEdlnHkkIeSLKtJ54KHFyrqp0JcWEkCuzJZXqw8v1bDeTkmbqN3u6fWfsCb6X4KX_FnMKw6Mfw4u7XbLV4rmvkLkEgAPjThKYTEz98YQp1V_dI5NyCZoabKup0M0JXtmXpUiZRN68aQK-ZHl-udUDPZ1lXRafSDiBe1RsEU_oUsDMosEdlnHlHHs2e6JVE3NDQw4P_ahNTMj6JVE3NdT4jSQ5HHatb6JVE3NMBZSAVgXTRvb6JVE3N4SrXzb4Nn8MM6JVE3NK60dD7EwH05w6JVE3NQwbYIqW9KCUN6JVE3NAv4IB0JxnWtj6JVE3NRqjqIHZvgrrq_qiekiCuzJZXqw8v1be2BEnoqN3u6fWfsCb6X4KX_FnMKw6Mfw4u7XbLV4rmvkLkEgAPjThKYTEz98YQp1V_dI5NyCZoabKup0M0JXtmXpUiZRN68aQK-ZHl-udUDPZ1lXRafSDiBe1RsEU_oUsDMosEdlnH5HHatbRPHLi9DQw4P_gXTRvbRPHLi9dT4jSQ4Nn8MMRPHLi9MBZSAVEwH05wRPHLi94SrXzbW9KCUNRPHLi9K60dD7JxnWtjRPHLi9QwbYIq8SO4zmRPHLi9Av4IB0ixZ_NKRPHLi9RqjqIHZvgrrqBs5TIpnuNY_8qw8v1bsCuTBqqN3u6fWfsCb6X4KX_FMHWOAVfovX06UWcrr_9oN6uwZIWi0T1VWoVjFdtsnMHztRSMFqYFkkAqIuogePNAiuiPSvsx2P5y8RZeGx73syXTwRbBlqBl4b3uwsYjgA_28ZOMUJPLLhsRDxvC3iLv1t6EzV5eqpRdZw1LMPl5azR6NaRlwfxJRgeNzX354K9mO4oNU8damQeTiFfcDiJQfvztr_kOqy6eB_j0xdk7ct6yTMakEwnnlfQyOi2l8p0fzcYXgd5S-Mxa1iBT9vyEyfZXX0zUuVnMNi_aHEcekcDohRmQ6LOSjXqrpALjUTu9_Kj-qrZ1lXRafSDiBe1RsEU_oUsDMosEdlnHu-9IgSaOjt2kDQw4P_BaC9o5J5r81YFJtTALWL-3d0KJpUtSaOjt2kMBZSAVoymjImeHQ5VnCuzJZXqw8v1bhEBzLjqN3u6fWfsCb6X4KX_FMHWOAVfw4u7XbLV4rmvkLkEgAPjThKYTEz98YQp1V_dI5NyCZoabKup0M0JXtmXpUiZRN68aQK-ZHl-udUDPZ1lXRafSDiBe1RsEU_oUsDMosEdlnH8SO4zm6JVE3NDQw4P_ixZ_NK6JVE3NdT4jSQUqDQqY6JVE3NMBZSAVLL1l7A6JVE3N4SrXzbbtmY-G6JVE3NK60dD7yVKmaR6JVE3NQwbYIqak5Jvy6JVE3NAv4IB0V-jdfF6JVE3NRqjqIHoymjIm",
+    "at": [
+     "72-105",
+     "106-156",
+     "157-207",
+     "282-332"
+    ],
+    "other": {
+     "ohne-kind": "14-71,208-281"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

@@ -3,143 +3,24 @@
  "units": {
   "seite:https://www.happy-bellies.de/kinderwagenkurs": {
    "events": [],
-   "inputHash": "bf49e53e8c65f94cdecaa623e1e7c594ba2b8f58e353dc94feda055c03307aa7",
+   "inputHash": "d398156178fa028869e83cb2e5335c6323d21342e67d8e6c3848440a22458699",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "1c3aa02b352a530eb76ac28d9a74f4c53f56b36d84a4bc30b22859bb2ffc9d23"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "5ac60b8b34c74dbe",
+    "lines": "6-xolWwB7KFTKfsaZeCLyNvycawONwmYjQ0H4bqSjTBxHHIK2YoxwuB3k5XRfnGGpMW1pa_ZHstGqInkJM2IvpvGqvBnSa1FMA-4ZVH1tSJkXIQbWbZIXkYKxUvEJkBpSPomPkyt55BnSa1F2SNmahMrp8H4pkx6XbP17QaVKSDmHcCzfMwyzg2uHKa62DwmzO0oxtMQyKpNLnYrgXeEhbK7CSJpL5RrEyn8jesfuFeJFCEtnKknuytUl7TjapdgRq",
+    "at": [],
+    "other": {
+     "vorbei": "3-43"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.happy-bellies.de/kopie-von-laufamholz": {
    "events": [
-    {
-     "providerId": "happy-bellies",
-     "venueId": "happy-bellies",
-     "title": "Rückbildung mit Baby, Basiskurs Mo 11:30 (Start 21.09.2026)",
-     "summary": "Rückbildungskurs mit Baby, zertifizierter Präventionskurs nach § 20 SGB; die Krankenkasse bezuschusst bei regelmäßiger Teilnahme. Der Kurs läuft bereits, die Termine bis 30.11.2026 stehen fest. Anfragen und Anmeldung per E-Mail.",
-     "topics": [
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
-     "sourceUrl": "https://www.happy-bellies.de/kopie-von-laufamholz",
-     "category": "bewegung",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzanzeige; Anmeldung per E-Mail an die Kursleitung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-09-21T11:30",
-        "end": "2026-09-21T12:30"
-       },
-       {
-        "start": "2026-09-28T11:30",
-        "end": "2026-09-28T12:30"
-       },
-       {
-        "start": "2026-10-05T11:30",
-        "end": "2026-10-05T12:30"
-       },
-       {
-        "start": "2026-10-12T11:30",
-        "end": "2026-10-12T12:30"
-       },
-       {
-        "start": "2026-10-19T11:30",
-        "end": "2026-10-19T12:30"
-       },
-       {
-        "start": "2026-10-26T11:30",
-        "end": "2026-10-26T12:30"
-       },
-       {
-        "start": "2026-11-09T11:30",
-        "end": "2026-11-09T12:30"
-       },
-       {
-        "start": "2026-11-16T11:30",
-        "end": "2026-11-16T12:30"
-       },
-       {
-        "start": "2026-11-23T11:30",
-        "end": "2026-11-23T12:30"
-       },
-       {
-        "start": "2026-11-30T11:30",
-        "end": "2026-11-30T12:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "happy-bellies",
-     "venueId": "happy-bellies",
-     "title": "Rückbildung mit Baby, Basiskurs Di/Fr 10:30 (Start 30.10.2026)",
-     "summary": "Rückbildungskurs mit Baby, zertifizierter Präventionskurs nach § 20 SGB; die Krankenkasse bezuschusst bei regelmäßiger Teilnahme. Zehn Termine, acht dienstags und zwei freitags. Anfragen und Anmeldung per E-Mail.",
-     "topics": [
-      "rueckbildung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.happy-bellies.de/kopie-von-laufamholz",
-     "sourceUrl": "https://www.happy-bellies.de/kopie-von-laufamholz",
-     "category": "bewegung",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzanzeige; Anmeldung per E-Mail an die Kursleitung"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-10-20T10:30",
-        "end": "2026-10-20T11:30"
-       },
-       {
-        "start": "2026-10-27T10:30",
-        "end": "2026-10-27T11:30"
-       },
-       {
-        "start": "2026-11-10T10:30",
-        "end": "2026-11-10T11:30"
-       },
-       {
-        "start": "2026-11-17T10:30",
-        "end": "2026-11-17T11:30"
-       },
-       {
-        "start": "2026-11-24T10:30",
-        "end": "2026-11-24T11:30"
-       },
-       {
-        "start": "2026-11-27T10:30",
-        "end": "2026-11-27T11:30"
-       },
-       {
-        "start": "2026-12-01T10:30",
-        "end": "2026-12-01T11:30"
-       },
-       {
-        "start": "2026-12-08T10:30",
-        "end": "2026-12-08T11:30"
-       },
-       {
-        "start": "2026-12-11T10:30",
-        "end": "2026-12-11T11:30"
-       },
-       {
-        "start": "2026-12-15T10:30",
-        "end": "2026-12-15T11:30"
-       }
-      ]
-     }
-    },
     {
      "providerId": "happy-bellies",
      "venueId": "happy-bellies",
@@ -265,88 +146,44 @@
      }
     }
    ],
-   "inputHash": "0ffc5b73b9596af6be41679996cd2a5e7f815acdf7ed6563a9294e7586a78aec",
+   "inputHash": "3b638a264f1fe0bf8953dae858d40b8f3e5979d32a81006d211439c68a68d6de",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-09T09:33:21+01:00",
-   "partsHash": "1c3aa02b352a530eb76ac28d9a74f4c53f56b36d84a4bc30b22859bb2ffc9d23"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "5ac60b8b34c74dbe",
+    "lines": "BEbK_8wB7KFT4EIzYICLyNvyHBYQelqD3QzLzjRKQYOXPgIuJhG52Y8jzKIZOXPgIuy40pXx32Hi_8zO0oxtkeYU7x8a9HoUI2eij5fs1DS_10JM6jzO0oxtdiNqtS8a9HoUymYPsKfs1DS_PNpn8yzO0oxt5a5qBM8a9HoUrIB9brfs1DS_3O8W4MQiVxdjkxu8J1zO0oxtWvJsFn8a9HoU1uJCDBfs1DS_3QiL31nJ8gHy4QtJRAEzN19rhLSIATqrK4het00wFlQUw7Kjitj9HFRL165gvXO5Yrio3oI9yu6bli3hPDNljesfuFeJFCEtmDYKWUtUl7TjapdgRq",
+    "at": [
+     "26-32",
+     "34-39"
+    ],
+    "other": {
+     "vorbei": "14-25"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.happy-bellies.de/kopie-von-m%C3%B6geldorf": {
-   "events": [
-    {
-     "providerId": "happy-bellies",
-     "venueId": "happy-bellies",
-     "title": "Rückbildung-Aufbaukurs mit Baby, Start 16.09.2026",
-     "summary": "Präventionskurs nach § 20 SGB mit Rückbildungsübungen für Mütter mit Baby, 10 Termine (9× mittwochs, 1× donnerstags). Der Kurs ist ausgebucht; Fragen und Anmeldewünsche per E-Mail. Bei regelmäßiger Teilnahme oft Zuschuss der Krankenkasse.",
-     "topics": [
-      "rueckbildung",
-      "bewegung"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://www.happy-bellies.de/kopie-von-m%C3%B6geldorf",
-     "sourceUrl": "https://www.happy-bellies.de/kopie-von-m%C3%B6geldorf",
-     "category": "bewegung",
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Kurs ausgebucht; Anfrage per E-Mail"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-09-16T10:45",
-        "end": "2026-09-16T11:45"
-       },
-       {
-        "start": "2026-09-23T10:45",
-        "end": "2026-09-23T11:45"
-       },
-       {
-        "start": "2026-09-30T10:45",
-        "end": "2026-09-30T11:45"
-       },
-       {
-        "start": "2026-10-07T10:45",
-        "end": "2026-10-07T11:45"
-       },
-       {
-        "start": "2026-10-14T10:45",
-        "end": "2026-10-14T11:45"
-       },
-       {
-        "start": "2026-10-21T10:45",
-        "end": "2026-10-21T11:45"
-       },
-       {
-        "start": "2026-10-28T10:45",
-        "end": "2026-10-28T11:45"
-       },
-       {
-        "start": "2026-11-11T10:45",
-        "end": "2026-11-11T11:45"
-       },
-       {
-        "start": "2026-11-19T10:45",
-        "end": "2026-11-19T11:45"
-       },
-       {
-        "start": "2026-11-25T10:45",
-        "end": "2026-11-25T11:45"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "37460ff062db21358a6b5c3a4047288ca5d14a3b343edfb0cecbe2d73ceb2c05",
+   "events": [],
+   "inputHash": "058d0152321ab0c75be3cc45eeb2b084bfd20e42abd960fa7696337b3d434dd5",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-11-26T10:59:44+01:00",
-   "partsHash": "1c3aa02b352a530eb76ac28d9a74f4c53f56b36d84a4bc30b22859bb2ffc9d23"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "5ac60b8b34c74dbe",
+    "lines": "U9XkGXwB7KFT_3vIAmCLyNvycawONwOXPgIuJhG52Y8jzKIZOXPgIu1Jn9bN32Hi_8zO0oxt6xiVO07zsxzI8a9HoUV1caT3fs1DS_EWs7GbnJ8gHy4QtJRAEzN19rhLSIATqrK4het00wFljesfuFeJFCEtmDYKWUtUl7TjapdgRq",
+    "at": [],
+    "other": {
+     "vorbei": "13-18",
+     "ohne-termin": "19-20"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

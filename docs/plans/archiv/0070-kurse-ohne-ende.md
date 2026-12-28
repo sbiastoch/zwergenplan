@@ -1,6 +1,6 @@
 # Plan 0070 – Kurse ohne genanntes Ende: Detailseiten mitlesen, nur Belegtes zeigen
 
-Status: in Umsetzung (Teil A fertig auf dem Branch, Commit `6cd4f045`; Teil B geht mit Plan 0071 live)
+Status: abgeschlossen, live seit 046d36c4 (2026-12-28), beide Teile zusammen mit Plan 0071
 Datum: 2026-12-26
 Bezug:
 - Plan 0065 (`docs/plans/0065-gedaechtnis-je-angebot.md`), Stufe 2, Punkt 2, mit den Entscheidungen 7 (Kurse zeigen nur belegte Termine) und 8 (Detailseiten abrufen). Der Nutzer hat ihn angenommen (2026-12-26).
@@ -317,6 +317,12 @@ Plan 0065 nennt auch die Specs `app` und `teilen`. Die Kachel prüft hier `detai
 
 - Kein anderes Angebot der sechs Anbieter verliert seine ID.
 - „Kurstermine ohne Beleg“ im Nachspielen: 0. Kein Kurs in `data/offers.json` hat `endKnown: false` und mehr als seinen belegten Beginn.
+
+**Erfüllt am 2026-12-28,** geprüft am Live-Bestand (`33d76e68`):
+
+- Jede Zeile der Tabelle stimmt, Tag für Tag verglichen. Von den sechs Anbietern fielen nur die drei Reihen von Eva Kauper weg, die es laut Tabelle nicht mehr geben soll.
+- Kein Kurs hat `endKnown: false` und mehr als seinen belegten Beginn.
+- Die Schwimmkurse beim Post SV zeigten zuerst 13 statt 10 Termine: Das Modell hatte die Liste verlinkt, und der Code sah die Detailseite nicht. Jetzt ordnet er sie selbst zu (Plan 0071, E14, Nachtrag).
 
 ## Ergebnis des Trockenlaufs
 

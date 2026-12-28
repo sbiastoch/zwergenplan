@@ -33,8 +33,7 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     },
     {
@@ -67,8 +66,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     },
     {
@@ -100,8 +98,7 @@
       ],
       "start": "11:00",
       "end": "12:15",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     },
     {
@@ -133,8 +130,7 @@
       ],
       "start": "16:30",
       "end": "17:15",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     },
     {
@@ -166,8 +162,7 @@
       ],
       "start": "10:30",
       "end": "11:15",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -199,8 +194,7 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -233,8 +227,7 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -267,8 +260,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -301,8 +293,7 @@
       ],
       "start": "12:00",
       "end": "13:00",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -321,7 +312,7 @@
      "category": "bewegung",
      "age": {
       "minMonths": 0,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -334,8 +325,7 @@
       ],
       "start": "14:00",
       "end": "14:45",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -354,7 +344,7 @@
      "category": "bewegung",
      "age": {
       "minMonths": 0,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -367,8 +357,7 @@
       ],
       "start": "15:00",
       "end": "15:45",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -401,8 +390,7 @@
       ],
       "start": "14:45",
       "end": "15:45",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -435,8 +423,7 @@
       ],
       "start": "16:00",
       "end": "17:00",
-      "from": "2026-11-03",
-      "skipHolidays": true
+      "from": "2026-12-29"
      }
     },
     {
@@ -468,8 +455,7 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-10-28",
-      "skipHolidays": true
+      "from": "2026-12-30"
      }
     },
     {
@@ -501,8 +487,7 @@
       ],
       "start": "10:30",
       "end": "11:15",
-      "from": "2026-10-28",
-      "skipHolidays": true
+      "from": "2026-12-30"
      }
     },
     {
@@ -535,8 +520,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-10-28",
-      "skipHolidays": true
+      "from": "2026-12-30"
      }
     },
     {
@@ -569,8 +553,7 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-10-29",
-      "skipHolidays": true
+      "from": "2026-12-31"
      }
     },
     {
@@ -603,8 +586,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-10-29",
-      "skipHolidays": true
+      "from": "2026-12-31"
      }
     },
     {
@@ -636,27 +618,26 @@
       ],
       "start": "12:00",
       "end": "13:00",
-      "from": "2026-10-29",
-      "skipHolidays": true
+      "from": "2026-12-31"
      }
     },
     {
      "providerId": "die-familienbox",
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe, Do 9:30–11:00",
-     "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Aktuell Warteliste, neue Kurse starten ab 26.11.2026.",
+     "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Derzeit nur über Warteliste buchbar.",
      "topics": [
       "pekip"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "category": "babykurse",
      "availability": {
-      "status": "unbekannt",
-      "note": "Aktuell Warteliste; neue Kurse ab 26.11.2026, Anmeldung über Eversports"
+      "status": "warteliste",
+      "note": "Nur über Warteliste buchbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -665,27 +646,26 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-11-26",
-      "skipHolidays": true
+      "from": "2026-12-31"
      }
     },
     {
      "providerId": "die-familienbox",
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe, Do 11:30–13:00",
-     "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Aktuell Warteliste, neue Kurse starten ab 26.11.2026.",
+     "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Derzeit nur über Warteliste buchbar.",
      "topics": [
       "pekip"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "category": "babykurse",
      "availability": {
-      "status": "unbekannt",
-      "note": "Aktuell Warteliste; neue Kurse ab 26.11.2026, Anmeldung über Eversports"
+      "status": "warteliste",
+      "note": "Nur über Warteliste buchbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -694,27 +674,26 @@
       ],
       "start": "11:30",
       "end": "13:00",
-      "from": "2026-11-26",
-      "skipHolidays": true
+      "from": "2026-12-31"
      }
     },
     {
      "providerId": "die-familienbox",
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe, Do 13:30–15:00",
-     "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Aktuell Warteliste, neue Kurse starten ab 26.11.2026.",
+     "summary": "Spiel- und Bewegungsangebote für Babys mit Austausch für Eltern. Derzeit nur über Warteliste buchbar.",
      "topics": [
       "pekip"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
      "category": "babykurse",
      "availability": {
-      "status": "unbekannt",
-      "note": "Aktuell Warteliste; neue Kurse ab 26.11.2026, Anmeldung über Eversports"
+      "status": "warteliste",
+      "note": "Nur über Warteliste buchbar"
      },
      "schedule": {
       "kind": "weekly",
@@ -723,8 +702,7 @@
       ],
       "start": "13:30",
       "end": "15:00",
-      "from": "2026-11-26",
-      "skipHolidays": true
+      "from": "2026-12-31"
      }
     },
     {
@@ -753,44 +731,120 @@
       ],
       "start": "10:30",
       "end": "12:00",
-      "from": "2026-10-30",
-      "skipHolidays": true
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "die-familienbox",
+     "venueId": "die-familienbox",
+     "title": "Zumba Mami (mit/ohne Kids), Di 16:00–17:00",
+     "summary": "Zumba-Stunde für Frauen; Kinder dürfen mitkommen. Ein Alter der Kinder ist nicht angegeben.",
+     "topics": [
+      "tanz",
+      "fitness-mit-baby"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
+     "sourceUrl": "https://www.diefamilienbox.de/kinderkurse-nürnberg/stundenplan/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe im Stundenplan"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-29"
      }
     }
    ],
-   "inputHash": "1f75f0e7ab9c51457e60ad38f91181cf328cba3626688ca621341b7bc670b5bd",
+   "inputHash": "fad7f476215f8c533b6601be461b03925f968001f16fca73cb127bcce9385596",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4cf148bd3e393883",
+    "lines": "raENqkwB7KFTDE6VStqa2Onv16Yw6uxb4QKXlCHfxUjMbKIOLaEyjTRKKo8wKpKFNX-7e1v0wPvfHDRKKo8wBEm7x1FxyhD1RKKo8wl0jHeRVESZZ1sPhtlW12-Pb4V-an7-hSg6evlHGMhWFy52dj6thBRBkxyCCewXj98824kmeG59Idysnszch4rBonA4-Wscf659IdysFb-bxpu5M3XkwPvfHDFb-bxpl44dhKwPvfHD0s9-YGI0-ynQHqF9S5MlOASQRKKo8wBEm7x1FxyhD1yWWS5THqF9S5K2euAeVESZZ1fCvnRlzzwQR69G28VLfCvnRlTjsi1H2z76P5IJw812mH6VaLj-AJf9oaMTtisPhtlW_c6Kg_QMBLoLIJw812mH6VaLj-AJf9lys-EiYFDkeON7JOZHlys-EiBEm7x1RA0uQDwXj988mIcUVkOMaMHKKpKFNX1hiah6wPvfHDF29yVLI0-ynQ6thBRBs4Gy_B02-osTaxaXftOkLEz3Eq4_TPTVFPaJVESZZ1sPhtlWeDO7-kyWWS5T6thBRBmQhEGl02-osTSNUl5OOkLEz3Eq4_TPTVFPaJFFoemDoGzdV4f4-sB9RcX4mkVv803QD2VZyrGm53n7zxFQNK4iGj608AbW1h19LEstRKKo8wsPhtlW12-Pb4cnS9RLEm1prHmH6VaLVESZZ1BEm7x1FxyhD13MB7ajEm1prHmH6VaL9G28VLYkU5-OwTNaCfpBGHvA-Wscf6xVtfxfYmlCY5Em1prHmH6VaLrFUMClx-z70bNwh1gNiLBBdCFb-bxppzsRCK59IdyskIW6Pjl44dhKjjhPjvUBwmslD_yMsn0gJkkRSKSXj74cP5UfCP7VTZwPvfHDBeLQVneoJnYg39fLI3oKKrphoGzdV4f4-sB9wAhvI9Vv803Q2wUsgG_at5h58u5pdKIUagKaNgvzqCpWXsaUQT1ovcP3m7e0ml5Kai2wUsgG92W7iE32er5YaukDde2wUsgGKWjjVs8AbW1hXvwGAiEtZvjMHjzmHpzzB5m1IukuwwfjJ9gSxy-VgJWEmZhTYJoGpnfIzGjYWN39wTYeTsal7WS1NUNPRZfxZCFBqRPJtEaT09ErI4zyxpXJISkDT9TLnDcqDtHmbhl1BOHpPYNtxfAzB2UFUHo1LsgFHJYbr91RNBxOF4IzVSkwzuVEBVRJtZk-dcScM4TxELaV9aI_Ffl0",
+    "days": "9,41,80,110,142,157,161,166,170",
+    "at": [
+     "9,14-16",
+     "9,19-21",
+     "9,22-24",
+     "9,25-27",
+     "41,48-50",
+     "41-44",
+     "41,45-47",
+     "41,51-53",
+     "41,54-56",
+     "41,57-60",
+     "41,64-67",
+     "41,61-63",
+     "41,71-73",
+     "80-84",
+     "80,92-95",
+     "80,89-91",
+     "110-113",
+     "110,117-119",
+     "110,123-125",
+     "110,114-116",
+     "110,120-122",
+     "110,129-131",
+     "142,146-148",
+     "41,68-70"
+    ],
+    "other": {
+     "ab-3": "100-104,151-156",
+     "ohne-kind": "10-13,17-18,28-40,74-79,85-88,96-99,108-109,126-128,132-141,143-145,149-150,157-172",
+     "kein-kinderangebot": "173-176",
+     "ohne-termin": "105-107"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.diefamilienbox.de/babykurse-nürnberg/": {
    "events": [],
-   "inputHash": "1b0cf117f12ff3e6a4779a1626d50f8cb53914abb460cc11bbbacd97b1fd244b",
+   "inputHash": "cd0d27c825f874e8060094c0f91d8f6a713b43a18a2299851969ebc424737db9",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4cf148bd3e393883",
+    "lines": "hT1W7owB7KFTnHWtQqqa2OnvXsQxFF-NE8127OcPS74TSqdNvEeEMGQifJmJk7VKeJ4V4knqGjZbHQhSg6evpc-gou08D-zp8k8YwEtdUnqaS6faod7A8hbwTouND6JSNakRgWzn3RmpYZcDyDv0UPGhEd4rr6Hd7XlhCWf5U2SWv15suEhMS-FQlFxbDdbqMkP7rnocvAv_08D-zpjgGxaiMkP7rnXvl8TjeDO7-kVk_4IcMkP7rnry7P3_jdiiDTkrCWdzBZGWIgbqXBG-zG3Mx9zIvPDC3ULo82bqXBG-y6Vou_0pWPpeeYlBucbqXBG-eQoBci6i4op3KRim1RbqXBG-IukuwwfjJ9gSxy-VgJWEmZhTYJoGpnfIzGjYWN39wTYeTsal7WS1NUNPRZfxZCFBqRPJtEaT09ErI4zyxpXJISkDT9TLnDcqDtHmbhl1BOHpPYNtxfAzB2UFUHo1LsgFHJYbr91RNBxOF4IzVSkwzuVEBVRJtZk-dcScM4TxELaV9aI_Ffl0",
+    "at": [],
+    "other": {
+     "ohne-termin": "8-58"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.diefamilienbox.de/kleinkindkurse-nürnberg/": {
    "events": [],
-   "inputHash": "8f65f8d32c3fd36ff014cd17f0881a81dc29f24968c0225528b1ee42722c7ab8",
+   "inputHash": "9b1ab5579e8552319b96c3977c39a3596e365a855b55cc039ee8aede8d6b3207",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
-  },
-  "seite:https://www.eversports.de/org/widget/12409d8f-a593-49f5-8c73-910dfef5e2a6?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5": {
-   "events": [],
-   "inputHash": "5834d9110f1715bc43a393f96cc03fa3c45b4409cf9d559650ff6be070fe94b7",
-   "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4cf148bd3e393883",
+    "lines": "KoZZCbwB7KFTwWI_VEqa2OnvsNCbYzXxB2xR7rbLOTocvAv_RnAZtcjgGxaibqXBG-H8ga7CRnAZtc9p2xS0ERSJWxIx9eyBMxVwAJ9W10vKbqXBG-lhCWf564K70zXjPDOMJ0Q4hWbqXBG-2bF6eBAQfdoAUsjLf4GW1OyTeQoBci6i4op3KRim1RbqXBG-y6Vou_zIvPDCeYlBucbqXBG-IukuwwfjJ9gSxy-VgJWEmZhTYJoGpnfIzGjYWN39wTYeTsal7WS1NUNPRZfxZCFBqRPJtEaT09ErI4zyxpXJISkDT9TLnDcqDtHmbhl1BOHpPYNtxfAzB2UFUHo1LsgFHJYbr91RNBxOF4IzVSkwzuVEBVRJtZk-dcScM4TxELaV9aI_Ffl0",
+    "at": [],
+    "other": {
+     "ohne-kind": "29-32",
+     "ohne-termin": "6-28,33-36"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/": {
    "events": [
@@ -823,8 +877,7 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     },
     {
@@ -856,8 +909,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     },
     {
@@ -889,8 +941,7 @@
       ],
       "start": "11:00",
       "end": "12:15",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     },
     {
@@ -922,8 +973,7 @@
       ],
       "start": "16:30",
       "end": "17:15",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     },
     {
@@ -955,8 +1005,7 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -988,8 +1037,7 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1021,8 +1069,7 @@
       ],
       "start": "10:30",
       "end": "11:15",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1054,8 +1101,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1087,8 +1133,7 @@
       ],
       "start": "12:00",
       "end": "13:00",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1108,7 +1153,7 @@
      "category": "bewegung",
      "age": {
       "minMonths": 0,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -1121,8 +1166,7 @@
       ],
       "start": "14:00",
       "end": "14:45",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1154,8 +1198,7 @@
       ],
       "start": "14:45",
       "end": "15:45",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1175,7 +1218,7 @@
      "category": "bewegung",
      "age": {
       "minMonths": 0,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -1188,8 +1231,7 @@
       ],
       "start": "15:00",
       "end": "15:45",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1221,8 +1263,7 @@
       ],
       "start": "16:00",
       "end": "17:00",
-      "from": "2026-11-03",
-      "skipHolidays": false
+      "from": "2026-11-03"
      }
     },
     {
@@ -1254,8 +1295,7 @@
       ],
       "start": "09:30",
       "end": "10:15",
-      "from": "2026-10-28",
-      "skipHolidays": false
+      "from": "2026-10-28"
      }
     },
     {
@@ -1287,8 +1327,7 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-10-28",
-      "skipHolidays": false
+      "from": "2026-10-28"
      }
     },
     {
@@ -1320,8 +1359,7 @@
       ],
       "start": "10:30",
       "end": "11:15",
-      "from": "2026-10-28",
-      "skipHolidays": false
+      "from": "2026-10-28"
      }
     },
     {
@@ -1353,19 +1391,18 @@
       ],
       "start": "09:30",
       "end": "10:30",
-      "from": "2026-10-29",
-      "skipHolidays": false
+      "from": "2026-10-29"
      }
     },
     {
      "providerId": "die-familienbox",
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe (Do 9:30)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Aktuell Warteliste, neue Kurse starten ab 26.11.2026.",
+     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Derzeit nur über die Warteliste buchbar.",
      "topics": [
       "pekip"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
@@ -1373,7 +1410,7 @@
      "category": "babykurse",
      "availability": {
       "status": "warteliste",
-      "note": "aktuell Warteliste; neue Kurse ab 26.11.2026"
+      "note": "derzeit Warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -1382,8 +1419,7 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-11-26",
-      "skipHolidays": false
+      "from": "2026-11-26"
      }
     },
     {
@@ -1415,19 +1451,18 @@
       ],
       "start": "10:45",
       "end": "11:45",
-      "from": "2026-10-29",
-      "skipHolidays": false
+      "from": "2026-10-29"
      }
     },
     {
      "providerId": "die-familienbox",
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe (Do 11:30)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Aktuell Warteliste, neue Kurse starten ab 26.11.2026.",
+     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Derzeit nur über die Warteliste buchbar.",
      "topics": [
       "pekip"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
@@ -1435,7 +1470,7 @@
      "category": "babykurse",
      "availability": {
       "status": "warteliste",
-      "note": "aktuell Warteliste; neue Kurse ab 26.11.2026"
+      "note": "derzeit Warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -1444,8 +1479,7 @@
       ],
       "start": "11:30",
       "end": "13:00",
-      "from": "2026-11-26",
-      "skipHolidays": false
+      "from": "2026-11-26"
      }
     },
     {
@@ -1477,19 +1511,18 @@
       ],
       "start": "12:00",
       "end": "13:00",
-      "from": "2026-10-29",
-      "skipHolidays": false
+      "from": "2026-10-29"
      }
     },
     {
      "providerId": "die-familienbox",
      "venueId": "die-familienbox",
      "title": "PEKiP-Gruppe (Do 13:30)",
-     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Aktuell Warteliste, neue Kurse starten ab 26.11.2026.",
+     "summary": "Bewegungs- und Spielanregungen für Babys mit Austausch für Eltern. Derzeit nur über die Warteliste buchbar.",
      "topics": [
       "pekip"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
@@ -1497,7 +1530,7 @@
      "category": "babykurse",
      "availability": {
       "status": "warteliste",
-      "note": "aktuell Warteliste; neue Kurse ab 26.11.2026"
+      "note": "derzeit Warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -1506,8 +1539,7 @@
       ],
       "start": "13:30",
       "end": "15:00",
-      "from": "2026-11-26",
-      "skipHolidays": false
+      "from": "2026-11-26"
      }
     },
     {
@@ -1536,35 +1568,102 @@
       ],
       "start": "10:30",
       "end": "12:00",
-      "from": "2026-10-30",
-      "skipHolidays": false
+      "from": "2026-10-30"
+     }
+    },
+    {
+     "providerId": "die-familienbox",
+     "venueId": "die-familienbox",
+     "title": "Zumba Mami (Frauen mit/ohne Kids, Di 16:00)",
+     "summary": "Zumba-Tanzstunde mit Musik für Frauen, mit oder ohne Kinder. Die Kleinen dürfen mitkommen.",
+     "topics": [
+      "tanz",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
+     "sourceUrl": "https://www.diefamilienbox.de/erwachsenenkurse/stundenplan/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Plätze nur in Eversports je Termin sichtbar, Anmeldung dort"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-29"
      }
     }
    ],
-   "inputHash": "9a9f8414a4bcb1acb27ba77d4360981c20a58c7d29f109f4ec9fe796af8d6a82",
+   "inputHash": "95f5b70c4e8870487a5c8dbbe88aeef591d822ae46a988f47595b71da5e9a1b0",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4cf148bd3e393883",
+    "lines": "FUyufbwB7KFTDE6VStfFAHEp16Yw6uxb4QKXlCHfxUjMbKIOLaEyjTRKKo8wKpKFNX-7e1v0wPvfHDRKKo8wBEm7x1FxyhD1RKKo8wl0jHeRVESZZ1sPhtlW12-Pb4V-an7-hSg6evlHGMhWFy52dj6thBRBkxyCCewXj98824kmeG59Idysnszch4rBonA4-Wscf659IdysFb-bxpu5M3XkwPvfHDFb-bxpl44dhKwPvfHD0s9-YGI0-ynQHqF9S5MlOASQRKKo8wBEm7x1FxyhD1yWWS5THqF9S5K2euAeVESZZ1fCvnRlzzwQR69G28VLfCvnRlTjsi1H2z76P5IJw812mH6VaLj-AJf9oaMTtisPhtlW_c6Kg_QMBLoLIJw812mH6VaLj-AJf9lys-EiYFDkeON7JOZHlys-EiBEm7x1RA0uQDwXj988mIcUVkOMaMHKKpKFNX1hiah6wPvfHDF29yVLI0-ynQ6thBRBs4Gy_B02-osTaxaXftOkLEz3Eq4_TPTVFPaJVESZZ1sPhtlWeDO7-kyWWS5T6thBRBmQhEGl02-osTSNUl5OOkLEz3Eq4_TPTVFPaJFFoemDoGzdV4f4-sB9RcX4mkVv803QD2VZyrGm53n7zxFQNK4iGj608AbW1h19LEstRKKo8wsPhtlW12-Pb4cnS9RLEm1prHmH6VaLVESZZ1BEm7x1FxyhD13MB7ajEm1prHmH6VaL9G28VLYkU5-OwTNaCfpBGHvA-Wscf6xVtfxfYmlCY5Em1prHmH6VaLrFUMClx-z70bNwh1gNiLBBdCFb-bxppzsRCK59IdyskIW6Pjl44dhKjjhPjvUBwmslD_yMsn0gJkkRSKSXj74cP5UfCP7VTZwPvfHDBeLQVneoJnYg39fLI3oKKrphoGzdV4f4-sB9wAhvI9Vv803Q2wUsgG_at5h58u5pdKIUagKaNgvzqCpWXsaUQT1ovcP3m7e0ml5Kai2wUsgG92W7iE32er5YaukDde2wUsgGKWjjVs8AbW1hXvwGAiEtZvjMHjzmHpzzB5m1IukuwwfjJ9gSxy-VgJWEmZhTYJoGpnfIzGjYWN39wTYeTsal7WS1NUNPRZfxZCFBqRPJtEaT09ErI4zyxpXJISkDT9TLnDcqDtHmbhl1BOHpPYNtxfAzB2UFUHo1LsgFHJYbr91RNBxOF4IzVSkwzuVEBVRJtZk-dcScM4TxELaV9aI_Ffl0",
+    "days": "9,41,80,110,142,157,161,166,170",
+    "at": [
+     "9,14-16",
+     "9,19-21",
+     "9,22-24",
+     "9,25-27",
+     "41-44",
+     "41,45-47",
+     "41,48-50",
+     "41,51-53",
+     "41,54-56",
+     "41,57-60",
+     "41,61-63",
+     "41,64-67",
+     "41,71-73",
+     "80-84",
+     "80,89-91",
+     "80,92-95",
+     "110-113",
+     "110,114-116",
+     "110,117-119",
+     "110,120-122",
+     "110,123-125",
+     "110,129-131",
+     "142,146-148",
+     "41,68-70"
+    ],
+    "other": {
+     "ab-3": "100-105,151-156",
+     "ohne-kind": "10-13,17-18,28-40,74-79,85-88,96-99,109,126-128,132-141,143-145,149-150,157-173",
+     "kein-kinderangebot": "174-176",
+     "ohne-termin": "106-108"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.eversports.de/widget/w/vX25EB?list=course&group=84326": {
    "events": [],
-   "inputHash": "3f7f233ed5e3370e161b5f0054f0d397884851f954269a8c6e766b4afd3a3d7b",
+   "inputHash": "e30bc80683d5a2aac369aef16a6f8dd65bac2bdd4aefe7621324996e52411f53",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
-  },
-  "seite:https://www.eversports.de/org/widget/0455f70c-bfb9-40da-b2ca-d4a77077dae2?venueId=6ffa06db-0965-43e9-80fb-47f4e18aa5d5": {
-   "events": [],
-   "inputHash": "e7e24387c40ad66a9f6b0699c5d450f43debfd9deabb39962ca3c00522505b10",
-   "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "c46924271613ab642140a033397f2e9e905f996c6d9d4ce48e9be9ac862df6fa"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4cf148bd3e393883",
+    "lines": "6Okq0zwB7KFT0Ho0rwjbce0oK2IBfGlmTUHKgaX2a39_8ReKmDYKWUnKknuyYePs7jltsA8jzn9Hwtyc8WAOHArdLe-7LiVxnM0ZQbbf_tAT2hIqK2cYuHpqcXyGaKfjoFFGT-VpKT2hIqK2sbeS8v-tJ8yY6tz-GOT-VpKT2hIqK2HArdLe-7LiVxlAId0Nbf_tAT2hIqK2hjuO7KBUvN_gb7BHAcYktgxYufZ6W4aFa-FVd5w-kMfGBRuGSj77aZ",
+    "at": [],
+    "other": {
+     "ab-3": "25-29",
+     "ohne-kind": "15-24,31-34"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

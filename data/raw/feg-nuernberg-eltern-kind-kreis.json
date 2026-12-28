@@ -39,12 +39,20 @@
      }
     }
    ],
-   "inputHash": "e28ba87b32f4f6c55cbf7ae6fb45326627ed1bb4d83f94be987329c0072050a3",
+   "inputHash": "588175144dcfe4188bdc35c922ff8e90646a21fe61bbe1872560018a56a0065f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
-   "partsHash": "7058774d1f33f32c55f3873ca4b6dc80abc02e99735718ad77d755a53a6291e0"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "445eee463b233acd",
+    "lines": "IQA8yTwB7KFTIdXANBDX6fqgX5m_NEU7Ke1ccPGD49E2gO1E_cB-Jxppd0X-cHRNguH8jixsANrrH-vS-cozxeKRJCOsNmCH4ReaPvipZONwxWXZnG",
+    "at": [
+     "5-19"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

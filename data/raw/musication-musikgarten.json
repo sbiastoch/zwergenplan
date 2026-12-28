@@ -112,12 +112,26 @@
      }
     }
    ],
-   "inputHash": "26666c5ca570a1df0255e7e47595df04c3aa1d48bfb0e87b478dd26a1367447d",
+   "inputHash": "2b0fb4521f1f7786cfd9715b2034e5c462550dc72cdcc9537425293bfe0d84af",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
-   "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7d62bf9c8c68192b",
+    "lines": "F67cGlwB7KFTbp1TmwAiP9SDUDGyNzyu6lULyu6lUL6abJIV1aUpRnyu6lULp_HQKBte36U0yu6lULPsw2xATz0f7sd59RQm-VrxB2Muc7OWrdP_WMWOlhjvOUDLbdzydh9b3OJM67xXIj5nNFxOkYd6Flxyli4yy8JrLAUGkMaSdpvPc6GsPY6sJcxfAHjO6YbNDcM1FOuR3hddEPLrelsFJSpcM6Nj7WRMtkJPcPylhaGHMAxMzzrLbkLY9AvEK0E1uBLC4YgszmMvyojntJCIIRXzg1GAtj2YzWmDqwdUBBoRrE5p4evDUDGyNznKknuywuECyhvAfAZ0rZTpeYtJN-cxUDGyNzdsk60V4GIFP9-4CLmuyKu8SOUDGyNzsVxNqouMGPKdz67bOfeu1t8IUDGyNzcFqblBzV-DZjE5DKrAq6XrnwDxCUXp4_9Vvfk3c9I7jFUWPH6p59R9JWuI-3DaU3S036XPWO7RZSer",
+    "days": "55,60,65",
+    "at": [
+     "49-53,55-59",
+     "49-53,60-64",
+     "49-53,65-69"
+    ],
+    "other": {
+     "kein-kinderangebot": "9,77-78"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://musication.de/kinder-musik/musikgarten/": {
    "events": [
@@ -302,12 +316,28 @@
      }
     }
    ],
-   "inputHash": "2f9e823ef29ad11071bb210d3c4cd35b2dfe4570fc393274e406e65cc3414994",
+   "inputHash": "91e179b768bc57afb315aaa45c0b8386ad94dba03d5678358b9c9aedbe8826cc",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
-   "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7d62bf9c8c68192b",
+    "lines": "TRUfBFwB7KFTNGlsOrAiP9SDUDGyNzhxu1ePhxu1ePdJCeqk1aUpRnhxu1ePv5XILzIGHkFIV083twBYkM4CGAtfJnTtD5DcNZ4aQTaLSvw7Uuw-QbfIzlfCdlkCtR3LAeW4uc-nnH7rl-K5BZOMXMgTFxnqW1b6nK3U_dDm6RHej6aSmAcivFOR3h5qEN_68sr3qx-D0sGlguwukf_hB0-bQyOBlIetwylVO7dNoM_PML2injzL9a8RmjeDt9zSLdVtahQEV083twEMxSt499k2xwXzg1GAzaR4XimDqwdUBBoRrEi-dVZbUDGyNznKknuywuECyhWrhTzUrZTpeYtJN-cxUDGyNzdsk60VRovUmp-4CLmuyKu8SOUDGyNzdsk60VuN-h49-4CLmueu1t8IUDGyNzsVxNqogj0uZFJ9mbMHqFPYAlTVayvceu1t8IUDGyNzsVxNqonYW0O5N8r7LKtJN-cxUDGyNzcFqblBzV-DZjE5DKrAq6XrnwDxCUXp4_9Vvfk3c9I7jFUWPH6p59R9JWuI-3DaU3S036XPWO7RZSer",
+    "days": "55,60,65,70,77",
+    "at": [
+     "49-52,55-59",
+     "49-52,60-64",
+     "49-52,65-69",
+     "49-52,70-76",
+     "49-52,77-81"
+    ],
+    "other": {
+     "kein-kinderangebot": "9,89-90"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://musication.de/kinder-musik/musikgarten-englisch-singing-english/": {
    "events": [
@@ -330,7 +360,7 @@
      "category": "musik",
      "age": {
       "minMonths": 24,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -344,26 +374,54 @@
       "start": "16:15",
       "end": "16:50",
       "from": "2027-02-17",
+      "until": "2027-06-23",
       "count": 15,
-      "skipHolidays": true
+      "skipHolidays": false,
+      "except": [
+       "2027-03-24",
+       "2027-03-31",
+       "2027-05-19",
+       "2027-05-26"
+      ]
      }
     }
    ],
-   "inputHash": "9345fe0423943cb080b468d5d34bd836c75fde153cc3a99c1bfd1c951de4fc33",
+   "inputHash": "11f026d28ac2d0fd674ec71a5140b9ba22a9ed21e2aaa218d1f62899d2abf25c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-10T16:50:55+01:00",
-   "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7d62bf9c8c68192b",
+    "lines": "wEv3cmwB7KFT6ZO-ksAiP9SDUDGyNzg07BNHg07BNHdJCeqk1aUpRng07BNHC7OFL5GNTuHzoazSSrhjcgoLTNEn1KK9N-_ejdr90g4e1mIiAC6I5JuaY3vBU4MMmLHvPyDByt80Q0Y1VxxlC7UCXoMY5FA9m6tZFwtHjsoWtRucb5xAFDAQxE6SEJMNp1eyKU6eVcOTwXaEoWlzDP-EpHaDnv5z6UaPZKi-UaFO0DFWi-2N4WhkK-zxYWhAyWAxw-oHEstmnCVaK_8k8YwETNEn1KmpoRSCzx3aCvsBb0uf1pGstTxous4KYSrAf008yS4DU0aBCYbKwjBzyYH4tOMgyOkHwkeD8TMgaTaig_bjgaQoPtOY09eO2BO7nFho3zCZse53eZcMsL7ZTuYohgkqqthUgeQvkJlqe0Afclhn2hQqgeQERf9_pP4j9bts96Xzg1GAhjnhyxmDqwdUkchlLgxX1lZrUDGyNznKknuyNCJ5t8-4CLmuoNOc68UDGyNzcFqblBq6XrnwDxCUXp4_9Vvfk3c9I7jFUWPH6p59R9JWuI-3DaU3S036XPWO7RZSer",
+    "at": [
+     "10,37-44,76-86"
+    ],
+    "other": {
+     "kein-kinderangebot": "9,92-93"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://musication.de/kinder-musik/musikgarten-sommerkurs/": {
    "events": [],
-   "inputHash": "738c41b048bf4e5c3bcd6c7f51dea4dca87e65e8c56d11f622c9a0e991b6d0d0",
+   "inputHash": "2b6ab4122d8fed2d0fcc7e71450c273ddeb3af667360d943075673eee88d6e79",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "b4408454223744e1cabb6cfccfa7afaa03f47f44ce922a35969476682f6e8f37"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7d62bf9c8c68192b",
+    "lines": "mze72BwB7KFTG7Jl4jAiP9SDUDGyNzTgNDUEf6cIDcVIYRzlmz6-K04cQrObpfqKIzvVHksy2vliNXFcRogVD_Ue32l1faYwNgMCucSET5wfIB3HX4IsxWYinBaVUVFImvxG0uMZBY1QzsndrZX3L_jQZUKMEn5XaAMvyojnIbfFsaDxCUXp4_9Vvfk3c9I7jFUWPH6p59R9JWuI-3DaU3S036XPWO7RZSer",
+    "at": [],
+    "other": {
+     "vorbei": "7,13,17-25",
+     "kein-kinderangebot": "33-34"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

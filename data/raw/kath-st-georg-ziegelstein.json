@@ -2,42 +2,26 @@
  "version": 2,
  "units": {
   "seite:https://aktuelles-und-medien.stadtkirche-nuernberg.de/gottesdienste/gottesdienste-fuer-familien": {
-   "events": [
-    {
-     "providerId": "kath-st-georg-ziegelstein",
-     "venueId": "kath-st-georg-ziegelstein",
-     "title": "Kleinkindergottesdienst St. Georg (So 20.12.)",
-     "summary": "Gottesdienst für Kleinkinder im Pfarrsaal St. Georg, am Sonntag 20.12. um 10.30 Uhr. Die Seite nennt weder Altersgrenze noch Anmeldung, die Angaben dazu bitte vorab erfragen.",
-     "topics": [
-      "krabbelgottesdienst"
-     ],
-     "format": "einmalig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://aktuelles-und-medien.stadtkirche-nuernberg.de/gottesdienste/gottesdienste-fuer-familien",
-     "sourceUrl": "https://aktuelles-und-medien.stadtkirche-nuernberg.de/gottesdienste/gottesdienste-fuer-familien",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Angabe zur Anmeldung auf der Seite"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-20T10:30"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "2875ecabcd80e1126eb5f8713949c548043add230aaf1b3fcd811d35cacf8c75",
+   "events": [],
+   "inputHash": "5f2a5bc6f0043920ac481d5043f6dcf171896d71c7f83af76600f535ed7ae55b",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T10:23:17+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-21T08:52:02+01:00",
-   "partsHash": "3f9123c1f7cc42a865ffba25d851e443c0148030b844b8b413892c2233278c0f"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1ac7b194d0b4b5c7",
+    "lines": "-t7GNmwB7KFTc8nwTk------LXEWQr------_RWffcvIZnIk-1gH-XwMIPpluKYFGSz1Q2u4lO-TcUMfCuMd------4E0kxSMl7s-dzpEnaGqcGWdOuKYFGS38Hm0WLbWvrbppBpeFHtFpO5H9ZffogVR_oFTsz25nLSuupDu4tZOiF3iTVa5rZECt_TxOZLQ8tYQW4a0w371f3BrwRe5eiEDLUB6j83Zlf0APoxb60A92iiUWsj3DWohx_Wc8nwTkbwLPe93WFlxNvK8x-WOuUS8iq_iC4NcEo1pJ0fjaFVGf9FOiLDat1MZGTYO9Ml7s-dMl7s-d7kY2lC9iT88NuKYFGSgiQPTamQ46K7IvltK7uX77wnTSuzaPVkLyooDkwIgWQmvozkpA-KnqTSuzaPmkEXF6zO-n9T0b9ecreyLq9p3heHOUbKL99sFT2d5jpIVKcB4hnOlL7BaMVaI6MLoMTSuzaPqv1787iRPtQtbjMMX0CTDS0IaFlLTr1wIi0S28RooUOsNmCHMjNO5y2E8wyLaJRJ_lTSuzaPu11VQ-NdlsoDhKCdIl-AL_pBWYUDnxMl7s-dKLnzuuTSuzaP29N5wPgj1obc-DaT_PUMpxVMPPUhIS8xquEP80Wfls9GlQLzBPlXf0gjFxjUTSuzaPdaheeO1tIJrlCBS7OdH5MHSDWz6chY-Eyi53Ml7s-dU5pdr2KSVyn4TSuzaPQ26VCsC8ZelJ7kBjNKrSFqgx2p6NYPTSuzaPGRC77uNQgmrCv6HsodXVN73nAufxfCTSuzaPQpUv3xWpq64j7SJc8JQLcct7ZvSjQRjAYJBdD5cdllW3SuiB45LMcKG4YfHlDg-xwYw0I-VbjqHKD8ngr4mV7NIl_Un4ogog5PATHXPQr7BkSSgDrETSuzaPaGHdXA2PhL5iDsRHn1IeGyPMcbSIzVeI_-hfwk9UiyriF8KcQtlF1QH7HioGe-EqP8L8GzhRPTa6zM4L9h0rJHrViOWWhGwFVZrq0IayPA1fRL165gCPJxiHjeCzxHolUTx-3lpveBu-69h5kqqJfGVYc_F4ch7MAyTSuzaPY8T9mscYv9bllHPxZKJTn6mC2Tzf_9Il-RIOlZR2VDerLRT7xJq5uE5foacITSuzaP4mBHEu38wVgZhpy3x8icJ-w487qJZfzzSAhDh_fUkArIP7hxDi0APugcYgg4djh8-pqEtgkwSYp7aN00VO0PL8GzhR8ejByUTSuzaP7aZ-pRiU2SSbJkesBEvZodwbcVriS2kQgAL-7x4aYU_QHkDujrs6c4gUTtulK8ZhXrzdQz5a6sVlGYxfPeW0GRgQVCO-op9LCS5dHZvNRCiuTSuzaPBPlXf0TNmvFPWYUDnxMl7s-dmb2zKFqh8Mss87qJZfC8ZelJLDat1M7seUXTW3SuiBozPZwTkPKf3Z3OlvmrCHdplsxCxwyB_lWP5I1Arrr0ZhTLFDzGVHoPU5pdr2gjFxjUngr4mVTSuzaPD6dZ-1D3fsvAkRKtfl1zcwslMl7s-d-dSc6FJFa7jtppovO2LbWvrb83Zlf0c8nwTkppBpeFHtFpO5Tsz25nDLUB6j83Zlf0APoxb60A92iiUWsj3DWohx_Wc8nwTkbwLPe93WFlxNvK8x-WOuUS8iq_iC4NcEo1pJMl7s-dqxgEBec8nwTkfW-xVN34cotMP4msbBY2DRgHJqI5ObvtoT-yuGUThPl19eNi6743KFM5vhpeXbaoCPWR-APvPaM2x5btC-JOY2DRgHwnvm-P5LLXBZuGUThPl19eNi8jnQ8JM5vhpecuFoiAwIKWVa_Uo9tnY2DRgH07Dh1kFf_DHfUog6qB4patU_HkRdGUU9b4CWY2DRgH7gr8r15PrSVK07Dh1kZ9UH3EUog6qB4RxJtvZY2Vm9KfVyaRY2DRgH07Dh1koQxnxfHfnqU0GbE3hWY2DRgH07Dh1kNvUwqSUog6qB89bnyy0rxWP-JOnXYFm33QItY2DRgHGifgBa_ivYj807Dh1kJxlcNGryYfU3AxfexYLZ-d-9fTCFDCY2DRgH1hYh-BBM9m23GpgR-yY2DRgHfE8yF2uuJU0V1qqMjZY2DRgHfE8yF2tYsotImsoa9fY2DRgHc3dOTBGIHQroMlzic7IuBulg9FY2x5qyxleRlxdJfibouU7CKXCL7BY2DRgH07Dh1kTEvy-21XOzRuiX3tsXY2DRgH07Dh1kCHHg7fryYfU3AhkO3vyPjDpiuCyqkEY2DRgHfE8yF2vS69uTWvIYXXY2DRgH07Dh1k233VlFUog6qBNzQyyjRWurHug8RWrFY2DRgHhVnnysgO5H7on51nt5uNgJu1UcgV7fIFws5lY2DRgHSRve8rN-9bKaRABK100B_xCtBfgKv4yB3HRDb_GayUgMLB5cY2DRgHdv4_vG2BzhIOgANfSn-W6wpP07Dh1kbC6pfnUog6qBB5_bubgz4rcbrzjWGsY2DRgHCRzrC9kuGLoGO98XflY2DRgHvIwwojVvFIC0IbSbEbY2DRgHd7KIP6-x3xokKBBfTjofD8PvgTmIZ1Y2DRgH07Dh1kOdUHDujYwwlS-7ZMlQY2DRgH7gr8r1adQv7907Dh1kNvUwqSHRN2h9cBzy0KY2DRgHmbCP3jI2fYR8jSKDiXeGBlMKlmm2KxxWVE9QnYj8x4IYV26oqctz6eY2DRgHM5vhpeXbaoCPWR-APvvcEVTt8rhK5TY2DRgHC745rpamA82FZCal_Kg2iwRKY2DRgH07Dh1kBDkeG6vgu_Jh89bnyyM5H4igSQLEy8_ivn6lY2DRgH07Dh1kOq-HGGUKp0VQYWn943Y2DRgH07Dh1k3lDRI1ryYfU3s7Q-tA8ICCvv2n2jKTY2DRgHS_rLr5QRyoEhuTzIYiQHZl0k07Dh1k_7Z1UKzbhgJAAhkO3v4unr3vwauMjoY2DRgH07Dh1k_7Z1UKsxu28XdXYhUWY2DRgH07Dh1kENDi2MryYfU3AhkO3vGR9ESoRxyfdnY2DRgH07Dh1kCHHg7fItx_sA6oxYdCY2DRgHdv4_vGn-PnuRizlbeZY2DRgH07Dh1k10ZoA0Wc_e8ZqLxoDyY2DRgH07Dh1kLfV81PryYfU3cXp3HYbFTQvL7p2KEjY2DRgH07Dh1kN-9bKaryYfU38rWe3gHHRZAqYrNv-RY2DRgHGifgBaoWIxcHoh11iU5cmbifhVnnysAFgga2B66dw_AhkO3vUBVFbIP2SyX8Y2DRgH07Dh1kvF59A16OOlqb-29M9AY2DRgH07Dh1k6W_WnTsJEj6dTLlKmAAhkO3vxZh3WgCHUuSFY2DRgHdv4_vGmbMHgCNNLvHvE6dueV4OaJl1XB51OwY2DRgHdv4_vGPGkVUg8yjtqMY2DRgHuGUThPl19eNisKEOPGM5vhpenSmNgnF3kEanPwsFEwY2DRgHOhHTL3KSNMGu1rjzLQJM59gYY2DRgH07Dh1kuQQmUXk1pFTYn-3v6ZY2DRgH07Dh1kNYpW2dQpUv3xYmWSsbdTX8oys7KtSMh13mHENCTYPKNhkmTUq5njLP8dKLud-jUF4syvjVunTHsBzuMl7s-dy-XP33zpEnaGy-XP33qcGWdOy-XP339iT88Ny-XP33uKYFGS",
+    "days": "427,486",
+    "at": [],
+    "other": {
+     "ab-3": "363-364",
+     "vorbei": "358-362",
+     "fremd": "284-354,365-590"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }
