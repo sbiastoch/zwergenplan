@@ -30,6 +30,11 @@ describe("strategyFor: Tabelle aus Plan 0011, E4", () => {
     ["https://zwergenplan.app/data/wegzeit.json", false, "oepnv"],
     // Linien der Wegzeit (Plan 0012): wie die Tabelle, nie im Precache
     ["https://zwergenplan.app/data/linien.json", false, "oepnv"],
+    // je Netz (Plan 0078, E4)
+    ["https://zwergenplan.app/data/vrr/site.json", false, "site"],
+    ["https://zwergenplan.app/data/vrr/linien.json", false, "oepnv"],
+    ["https://zwergenplan.app/data/vrr/anbieter.json", false, "netz"],
+    ["https://zwergenplan.app/data/a/b/site.json", false, "netz"],
     // 6 Navigation auf die App, mit beliebiger Query
     ["https://zwergenplan.app/", true, "schale"],
     ["https://zwergenplan.app/index.html", true, "schale"],

@@ -2,7 +2,7 @@
  * Zuschnitt der Wochen-Nachricht im Service Worker (Plan 0017, E10; ADR 0014). Die Umgebung (Netz, Cache,
  * Geräte-Speicher) kommt herein, damit alles ohne Browser testbar ist; `sw.ts` verdrahtet nur.
  *
- * Bei **jedem** Push: genau einmal `site.json` (für alle gleich, Privatsphäre), dazu Geburtsdatum, Anbieter-Abos und
+ * Bei **jedem** Push: genau einmal `site.json` des gewählten Netzes (sonst hängt an nichts Gespeichertem etwas, ADR 0053), dazu Geburtsdatum, Anbieter-Abos und
  * gesehene IDs aus dem Geräte-Speicher. Alles in höchstens `timeoutMs` (iOS beendet den Service Worker nach ≈ 10 s,
  * Spike); nach Ablauf wird nichts mehr geschrieben. Seit Plan 0054, Nachtrag A (ADR 0042) ohne Wegzeit und Startpunkt.
  */
@@ -27,7 +27,9 @@ type LegacyKey = (typeof LEGACY_KEYS)[number];
 export interface TailorEnv {
   timeoutMs: number;
   /** Netz am HTTP-Cache vorbei (bedingt); wirft bei Netz- oder Serverfehler */
-  fetchJson(path: "data/site.json"): Promise<unknown>;
+  fetchJson(path: string): Promise<unknown>;
+  /** `site.json` des gewählten Netzes; wirft nie */
+  sitePath(): Promise<string>;
   store: {
     get(key: StoreKey | LegacyKey): Promise<unknown>;
     set(key: "seenIds", value: string[]): Promise<void>;
@@ -57,7 +59,10 @@ export async function tailorPush({
 
   const work = async (): Promise<TailorOutcome> => {
     const [site, seen, birthDate, providers, ...legacy] = await Promise.all([
-      env.fetchJson("data/site.json").catch(() => undefined),
+      env
+        .sitePath()
+        .then((path) => env.fetchJson(path))
+        .catch(() => undefined),
       env.store.get("seenIds"),
       env.store.get("birthDate"),
       env.store.get("providers"),

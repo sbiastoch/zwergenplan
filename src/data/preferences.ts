@@ -1,6 +1,6 @@
 /**
  * Alles, was nur auf diesem Gerät bleibt (localStorage): Geburtsdatum, Merkliste (samt Vorgemerktem), gemerkte Anbieter,
- * Darstellung, Startpunkt (Stadtteil-ID oder gerundeter Punkt, ADR 0017), dazu das Flag „Onboarding erledigt“ (ohne Personenbezug,
+ * Darstellung, Startpunkt (Stadtteil-ID oder gerundeter Punkt, ADR 0017), die gewählte Stadt samt Netz (Plan 0078, E4; ihr Netz sieht man an der geladenen Datei, ADR 0053), dazu das Flag „Onboarding erledigt“ (ohne Personenbezug,
  * Plan 0033, E2; versioniert seit Plan 0035, E4). Nichts davon gelangt in URL,
  * Logs oder Requests (docs/architecture.md). Jeder Zugriff ist gekapselt: Im privaten Modus o. ä. gilt die
  * Einstellung nur für die Sitzung.
@@ -15,6 +15,9 @@ const KEYS = {
   originDistrict: "zwergenplan.entfernung-ab",
   originPoint: "zwergenplan.startpunkt",
   onboarding: "zwergenplan.einfuehrung",
+  /** gewählte Stadt und ihr Netz (Plan 0078, E4); das Netz liest auch das Inline-Skript in index.html */
+  city: "zwergenplan.stadt",
+  network: "zwergenplan.netz",
 } as const;
 
 /**
@@ -180,5 +183,23 @@ export function storageUsable(): boolean {
     return ok;
   } catch {
     return false;
+  }
+}
+
+/** Rohwerte; ob es Stadt und Netz gibt, prüft `src/domain/network-choice.ts` */
+export const loadCity = (): string | undefined => read(KEYS.city) || undefined;
+export const loadNetwork = (): string | undefined => read(KEYS.network) || undefined;
+
+export function saveCity(city: string, network: string): void {
+  write(KEYS.city, city);
+  write(KEYS.network, network);
+}
+
+/** `?vorschau=<netz>` gilt bis zum Schließen des Tabs (Plan 0078, E7); gesetzt vom Inline-Skript in index.html */
+export function loadPreview(): string | undefined {
+  try {
+    return sessionStorage.getItem("zwergenplan.vorschau") || undefined;
+  } catch {
+    return undefined;
   }
 }

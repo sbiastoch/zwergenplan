@@ -1,14 +1,15 @@
 /**
  * Geräte-Speicher für den Zuschnitt der Wochen-Nachricht (Plan 0011, E8; Plan 0017, E6; ADR 0014): IndexedDB
  * `zwergenplan`, Store `kv`, ohne npm-Paket. Läuft im Fenster und im Service Worker, der den `localStorage` nicht
- * lesen kann. Gefüllt nur, solange Push an ist; beim Abschalten geleert. Nichts davon verlässt das Gerät.
+ * lesen kann. Gefüllt nur, solange Push an ist; beim Abschalten geleert (Ausnahme `network`). Nichts davon verlässt das Gerät.
  */
 
 /**
  * Was gespiegelt wird (E6); `seenIds` schreibt nur der Service Worker (E3). `searches` und `origin` sind Altlast (Plan
- * 0054, Nachtrag A; ADR 0042): Sie werden nur noch gelöscht.
+ * 0054, Nachtrag A; ADR 0042): Sie werden nur noch gelöscht. `network` ist das gewählte Netz (Plan 0078, E4): Der
+ * Service Worker hält dessen Daten vor, auch ohne Push; es übersteht `clear`.
  */
-const DEVICE_KEYS = ["birthDate", "searches", "origin", "providers", "seenIds", "endpoint"] as const;
+const DEVICE_KEYS = ["birthDate", "searches", "origin", "providers", "seenIds", "endpoint", "network"] as const;
 export type DeviceKey = (typeof DEVICE_KEYS)[number];
 
 const DB = "zwergenplan";
@@ -50,7 +51,9 @@ export async function set(key: DeviceKey, value: unknown): Promise<void> {
   else await run("readwrite", (store) => store.put(value, key));
 }
 
-/** Alles löschen (Push aus) */
+/** Alles löschen (Push aus), außer dem gewählten Netz */
 export async function clear(): Promise<void> {
+  const network = await get("network");
   await run("readwrite", (store) => store.clear());
+  if (network !== undefined) await set("network", network);
 }

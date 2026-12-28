@@ -2,7 +2,7 @@
  * Service Worker des Zwergenplans (Plan 0011, E3, E4; ADR 0013). Gebaut von `scripts/vite-sw.ts` als IIFE `sw.js`.
  * Die Regeln stehen rein in `routes.ts`; hier nur Events, Caches und Fetch.
  *
- * - Precache im `install`: Schale (`index.html` am HTTP-Cache vorbei, Start-Assets) und `data/site.json`, damit die
+ * - Precache im `install`: Schale (`index.html` am HTTP-Cache vorbei, Start-Assets) und `site.json` des Netzes, damit die
  *   App auch beim ersten Start offline öffnet.
  * - `activate`: alte Schalen löschen, Navigation Preload an, `clients.claim()`. Kein automatisches Neuladen; das
  *   macht nur die Seite beim Frische-Anlass (E4a, `src/data/pwa.ts`).
@@ -10,6 +10,8 @@
  */
 import { PUSH_WORKER_URL, VAPID_PUBLIC_KEY } from "../../site.config.ts";
 import { get as storeGet, set as storeSet } from "../data/device-store.ts";
+import { siteDataPath } from "../domain/data-path.ts";
+import { networkById } from "../domain/network-choice.ts";
 import { PUSH_TARGET } from "../domain/push-payload.ts";
 import { clickPlan, decidePush, readProposed } from "./push-decision.ts";
 import { type TailorEnv, tailorPush } from "./push-tailor.ts";
@@ -32,6 +34,11 @@ declare const __PRECACHE__: readonly string[];
 /** Hash über Precache-Liste und index.html */
 declare const __SW_VERSION__: string;
 
+/** `site.json` des gewählten Netzes aus dem Geräte-Speicher, ohne Eintrag `vgn` (Plan 0078, E4) */
+const VGN_SITE = `data/${siteDataPath("vgn", "site.json")}`;
+const sitePath = async () =>
+  `data/${siteDataPath(networkById(String(await storeGet("network").catch(() => "vgn"))) ?? "vgn", "site.json")}`;
+
 const SHELL = shellCache(__SW_VERSION__);
 const abs = (path: string) => new URL(path, self.registration.scope).href;
 
@@ -48,7 +55,10 @@ self.addEventListener("install", (event) => {
         __PRECACHE__.map((path) => shell.add(new Request(abs(path), path === "index.html" ? { cache: "reload" } : {}))),
       );
       const data = await caches.open(DATA_CACHE);
-      await data.add(new Request(abs("data/site.json"), { cache: "reload" }));
+      const path = await sitePath();
+      const keep = (file: string) => data.add(new Request(abs(file), { cache: "reload" }));
+      // Ein gespeichertes Netz, dessen Datei fehlt, darf die Installation nicht aufhalten
+      await keep(path).catch(() => (path === VGN_SITE ? Promise.reject(new Error(path)) : keep(VGN_SITE)));
       await self.skipWaiting();
     })(),
   );
@@ -188,12 +198,13 @@ const FETCH_TIMEOUT_MS = 4000;
 
 const tailorEnv: TailorEnv = {
   timeoutMs: TAILOR_TIMEOUT_MS,
-  // bei jedem Push genau ein Request je Datei, für alle gleich; bedingt, also meist 304 (Runde 3, H1)
+  // bei jedem Push genau ein Request, die Datei des gewählten Netzes; bedingt, also meist 304 (Runde 3, H1)
   fetchJson: async (path) => {
     const response = await fetch(abs(path), { cache: "no-cache", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
   },
+  sitePath,
   store: { get: storeGet, set: storeSet },
 };
 
