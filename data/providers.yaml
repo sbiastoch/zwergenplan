@@ -2306,7 +2306,7 @@
           Origin: https://app.nuebad-flipper.kursorganizer.com
           x-application-type: end-user-app
         body: '{"query":"query { coursesWithPaginationPublic(filters:{courseTypeIds:[\"0ed81fb6-56cc-42e8-b95a-30bbe188e192\",\"35c6f0c1-fb50-40f4-b773-69aeaa674806\",\"f43e193d-e1f5-41de-a752-8eb1a240b7e8\",\"7acf112a-29a6-453c-b5c6-4387864556fa\"]}, options:{limit:200,offset:0}) { total items { id startDateTime freePlaces maxAttendees waitListCount location { name } courseType { name } lessons { startDateTime endDateTime } } } }"}'
-      hint: Zeiten UTC; Einzeltermine in lessons (laufende Kurse mit allen künftigen Terminen übernehmen); Kurstitel aus courseType.name, Plätze aus freePlaces und waitListCount
+      hint: "Zeiten UTC, alle künftigen lessons sind Termine; Titel aus courseType.name, Plätze aus freePlaces und waitListCount; Alter: Mutter/Vater-Baby 3–12 Monate, Mutter/Vater-Kleinkind 12–24 Monate"
     - url: https://nuernbergbad.nuernberg.de/service/kurse/schwimmkurse-kinder-mit-eltern/
       kind: html
       use: info
@@ -2368,6 +2368,7 @@
     - url: https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/
       kind: html
       use: termine
+      hint: Turnstunden sind ohne Anmeldung – Mitglieder kommen zu jeder Stunde, Nichtmitglieder ohne Anmeldung zu einer Probestunde (registration ohne-anmeldung)
     - url: https://post-sv.de/abteilungen/tanz/baby-dance/
       kind: html
       use: termine
