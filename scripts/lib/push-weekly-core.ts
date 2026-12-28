@@ -9,6 +9,7 @@
  * 4. Erst die Abos lesen, dann die Versand-Marke setzen (ein Lesefehler kostet die Woche nicht), dann senden.
  *    404/410 → beim Worker löschen. Fehler beim Senden sind Warnungen. Ausgabe nur als Zahlen.
  */
+
 import { newOfferIds, offersInWeek } from "../../src/domain/news.ts";
 import { weeklyPayload } from "../../src/domain/push-payload.ts";
 import type { PushSubscriptionJson } from "../../src/domain/push-types.ts";
@@ -76,6 +77,8 @@ export interface WeeklyDeps {
   siteUrl: string;
   /** Angebote des Checkouts (`toSiteData(loadDataset())`) */
   current: readonly SiteOffer[];
+  /** davon die, die „neu“ sein können: ohne eben freigeschaltete Netze (`countsAsNews`) */
+  candidates: readonly SiteOffer[];
   /** Angebots-IDs aus dem letzten Commit vor `before`; `undefined`, wenn es keinen gibt */
   previousIds(before: Date): Promise<string[] | undefined>;
   worker: {
@@ -100,7 +103,7 @@ export async function runWeekly(deps: WeeklyDeps, args: WeeklyArgs): Promise<Wee
   const before = await deps.previousIds(new Date(now.getTime() - WEEK_MS));
   if (!before) deps.warn("Der alte Stand vor 7 Tagen fehlt: Angebote ohne listedAt zählen nicht als neu.");
   // dieselbe Regel wie der Zuschnitt auf dem Gerät (Plan 0043, E3): `listedAt` in dieser Woche, sonst die ID-Differenz
-  const news = newOfferIds(before, deps.current, now).length;
+  const news = newOfferIds(before, deps.candidates, now).length;
   const week = offersInWeek(deps.current, now).length;
   const payload = PushPayloadSchema.parse(
     weeklyPayload({ news, week, siteUrl: deps.siteUrl, sentAt: now, ...(args.force ? { test: true as const } : {}) }),
@@ -140,3 +143,16 @@ export async function runWeekly(deps: WeeklyDeps, args: WeeklyArgs): Promise<Wee
   deps.log(`Gesendet: ${sent}, entfernt: ${gone.length}, Fehler: ${failed}`);
   return { status: "gesendet", news, week, sent, removed: gone.length, failed };
 }
+
+/**
+ * Zählt ein Netz schon für „neu“ (Plan 0078, E5)? In der ersten Woche nach der Freischaltung nicht: Seine Angebote kamen
+ * auf einmal, sonst meldete die Nachricht Hunderte.
+ */
+export const countsAsNews = (publicSince: string | undefined, now: Date): boolean =>
+  publicSince === undefined || now.getTime() - Date.parse(publicSince) >= WEEK_MS;
+
+/** IDs von vor einer Woche über alle Netze; fehlt ein Stand, entscheidet wie bisher `listedAt` */
+export const knownBefore = (stocks: ReadonlyArray<readonly string[] | undefined>): string[] | undefined => {
+  const known = stocks.filter((ids) => ids !== undefined);
+  return known.length === stocks.length ? known.flat() : undefined;
+};

@@ -14,6 +14,7 @@ import type {
   TransitTable,
   TransitTableFile,
 } from "../domain/transit-types.ts";
+import { NETWORK } from "./network.ts";
 
 /**
  * Rechenlogik aus `src/domain/transit.ts`, strukturell beschrieben: Das Modul ist ein Lazy-Chunk (E10), auch Typen
@@ -247,7 +248,7 @@ export function useTransit(origin: Origin | undefined, placeKeys: ReadonlySet<st
     // Rechenlogik und Tabelle parallel, ein Zeitlimit für beide. Ab dem zweiten Versuch ohne HTTP-Cache; scheitert
     // bei „Nochmal laden“ nur der Chunk, lädt die Seite neu (N1).
     // Die Linien kommen danach, auch wenn der Effekt dann schon abgeräumt ist (deliverLoad, Plan 0012, E9).
-    void loadTransit(loadLogic, attempt > 1).then((load) =>
+    void loadTransit(loadLogic, attempt > 1, NETWORK).then((load) =>
       deliverLoad(load, { attempt, retry, isLive: () => live, dispatch, reload: () => window.location.reload() }),
     );
     return () => {

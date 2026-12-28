@@ -8,8 +8,6 @@ import type { GeoPoint } from "./geo.ts";
 import { inBox } from "./map-view.ts";
 import type { Origin } from "./reach.ts";
 
-/** Hauptmarkt, wenn es keine Orte gibt */
-const HOME: GeoPoint = { lat: 49.454, lon: 11.077 };
 const HOME_ZOOM = 11;
 /** Radius um den Startpunkt (Nutzerwunsch 2026-10-29: „etwa 2 Kilometer Radius um den eigenen Standort“) */
 export const START_RADIUS_KM = 2;
@@ -46,9 +44,9 @@ export function zoomForRadius(lat: number, radiusKm: number, edgePx: number): nu
   return Math.log2((EQUATOR_M * Math.cos(rad(lat)) * edgePx) / (TILE_PX * 2 * radiusKm * 1000));
 }
 
-/** Rahmen über alle Orte, ohne Orte der Hauptmarkt; auch das Ziel von „Alle zeigen“ (Review 2, N11) */
-export function overviewCamera(points: readonly GeoPoint[]): StartCamera {
-  if (points.length === 0) return { center: HOME, zoom: HOME_ZOOM };
+/** Rahmen über alle Orte, ohne Orte die Mitte des Netzes (`home`); auch das Ziel von „Alle zeigen“ (Review 2, N11) */
+export function overviewCamera(points: readonly GeoPoint[], home: GeoPoint): StartCamera {
+  if (points.length === 0) return { center: home, zoom: HOME_ZOOM };
   const lats = points.map((p) => p.lat);
   const lons = points.map((p) => p.lon);
   return {
@@ -65,11 +63,11 @@ export function overviewCamera(points: readonly GeoPoint[]): StartCamera {
  * `points`: Koordinaten aller kommenden Orte, ohne Filter, Alter und Umkreis (`useOfferViews().map`). So hängt der
  * Rückfall „kein Ort im Umkreis“ nicht am Alter (Plan 0056, Review M4).
  */
-export function initialCamera(points: readonly GeoPoint[], origin: Origin | undefined): StartCamera {
-  if (!origin) return overviewCamera(points);
+export function initialCamera(points: readonly GeoPoint[], origin: Origin | undefined, home: GeoPoint): StartCamera {
+  if (!origin) return overviewCamera(points, home);
   const { minLat: south, minLon: west, maxLat: north, maxLon: east } = aroundPoint(origin.point, START_RADIUS_KM);
   const near = points.some((p) => inBox(p, { west, south, east, north }));
-  return near ? { around: origin.point, radiusKm: START_RADIUS_KM } : overviewCamera(points);
+  return near ? { around: origin.point, radiusKm: START_RADIUS_KM } : overviewCamera(points, home);
 }
 
 /**

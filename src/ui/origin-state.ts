@@ -7,9 +7,10 @@
  */
 import type { PositionProblem, PositionResult } from "../data/geolocation.ts";
 import type { StoredOriginPoint } from "../data/preferences.ts";
-import { coarsen, type GeoPoint, inBounds } from "../domain/geo.ts";
+import { type BBox, coarsen, type GeoPoint, inBounds } from "../domain/geo.ts";
 import type { Origin } from "../domain/reach.ts";
 import { NETWORKS } from "../domain/regions.ts";
+import { NETWORK } from "./network.ts";
 
 export interface OriginState {
   origin: Origin | undefined;
@@ -34,12 +35,14 @@ export function pointOrigin(source: StoredOriginPoint["source"], point: GeoPoint
 
 /**
  * Gespeicherten Punkt erneut runden und gegen die bbox des Netzes prüfen; ungültig → kein Startpunkt (Plan 0016, E3).
- * Vorerst das Netz `vgn`; das gewählte Netz kommt mit der gespeicherten Stadt (Plan 0039, E3, S6).
  */
-export function storedPointOrigin(stored: StoredOriginPoint | undefined): Origin | undefined {
+export function storedPointOrigin(
+  stored: StoredOriginPoint | undefined,
+  bbox: BBox = NETWORKS[NETWORK].bbox,
+): Origin | undefined {
   if (!stored) return undefined;
   const point = coarsen(stored);
-  return inBounds(point, NETWORKS.vgn.bbox) ? pointOrigin(stored.source, point) : undefined;
+  return inBounds(point, bbox) ? pointOrigin(stored.source, point) : undefined;
 }
 
 export function initialOriginState(origin: Origin | undefined): OriginState {

@@ -1027,6 +1027,14 @@ describe("aboToast (Plan 0054, E5, Nachtrag A)", () => {
     expect(aboToast(false, "nein", { iosTab: true })).toEqual({ text: "Abo beendet" });
   });
 
+  it("im Besuch: Das Abo zählt nicht für die Nachricht, und das steht da (Plan 0078, E5)", () => {
+    expect(aboToast(true, undefined, { visit: true })).toEqual({
+      text: "Anbieter abonniert. In die wöchentliche Push-Nachricht kommt nur Neues aus eurer eigenen Stadt.",
+      ms: 6000,
+    });
+    expect(aboToast(false, undefined, { visit: true })).toEqual({ text: "Abo beendet" });
+  });
+
   it("Push an: Neues kommt in die Nachricht", () => {
     expect(aboToast(true, "an")).toEqual({
       text: "Anbieter abonniert – Neues kommt in die wöchentliche Push-Nachricht",

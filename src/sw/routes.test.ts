@@ -1,11 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { NETWORKS } from "../domain/regions.ts";
 import {
   ASSETS_MAX,
   assetsToEvict,
   DATA_CACHE,
+  keepSite,
   RULES,
   type Strategy,
   shellCache,
+  sitePathFrom,
   staleShells,
   strategyFor,
 } from "./routes.ts";
@@ -30,6 +33,11 @@ describe("strategyFor: Tabelle aus Plan 0011, E4", () => {
     ["https://zwergenplan.app/data/wegzeit.json", false, "oepnv"],
     // Linien der Wegzeit (Plan 0012): wie die Tabelle, nie im Precache
     ["https://zwergenplan.app/data/linien.json", false, "oepnv"],
+    // je Netz (Plan 0078, E4)
+    ["https://zwergenplan.app/data/vrr/site.json", false, "site"],
+    ["https://zwergenplan.app/data/vrr/linien.json", false, "oepnv"],
+    ["https://zwergenplan.app/data/vrr/anbieter.json", false, "netz"],
+    ["https://zwergenplan.app/data/a/b/site.json", false, "netz"],
     // 6 Navigation auf die App, mit beliebiger Query
     ["https://zwergenplan.app/", true, "schale"],
     ["https://zwergenplan.app/index.html", true, "schale"],
@@ -113,5 +121,29 @@ describe("Caches (E4)", () => {
       const all = urls(ASSETS_MAX + 1);
       expect(assetsToEvict(all, new Set(all))).toEqual([]);
     });
+  });
+});
+
+describe("Netz der vorgehaltenen Daten (Plan 0078, E4)", () => {
+  const { vrr } = NETWORKS;
+  const never = new Promise<undefined>(() => {});
+  afterEach(() => void Object.assign(NETWORKS, { vrr }));
+
+  it("die Datei des gewählten Netzes; ohne Eintrag, unsichtbar, kaputt oder hängend die von vgn", async () => {
+    expect(await sitePathFrom(Promise.resolve(undefined), never)).toBe("data/site.json");
+    expect(await sitePathFrom(Promise.resolve("vrr"), never)).toBe("data/site.json");
+    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: true } });
+    expect(await sitePathFrom(Promise.resolve("vrr"), never)).toBe("data/vrr/site.json");
+    expect(await sitePathFrom(Promise.reject(new Error("kaputt")), never)).toBe("data/site.json");
+    expect(await sitePathFrom(never, Promise.resolve(undefined))).toBe("data/site.json");
+  });
+
+  it("installiert mit der Datei von vgn, wenn die gewählte fehlt; ohne beide scheitert es", async () => {
+    const keep = vi.fn(async (path: string) => {
+      if (path.includes("vrr")) throw new Error("404");
+    });
+    await keepSite("data/vrr/site.json", keep);
+    expect(keep.mock.calls.flat()).toEqual(["data/vrr/site.json", "data/site.json"]);
+    await expect(keepSite("data/site.json", () => Promise.reject(new Error("404")))).rejects.toThrow("404");
   });
 });

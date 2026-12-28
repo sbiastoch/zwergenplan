@@ -105,3 +105,7 @@ Status: **angenommen** (2026-10-06, mit Plan 0017, Schritt 7). Entwurf vom 2026-
 - Gespiegelt werden zusätzlich die Anbieter-Abos (`providers`), der Zuschnitt nennt ihre neuen Angebote zuerst.
 - Gespiegelt wird auch nach jedem Glocken-Tipp, nicht nur bei offenem Kind-Sheet; ein Tipp auf eine Glocke bei ausgeschaltetem Push schaltet ihn ein (Erlaubnis im Tipp, Anmeldung beim Push-Worker wie beim Schalter). Punkt 4 gilt sonst weiter: Requests an den Push-Worker nur nach einem Tipp.
 - Einzelheiten und Begründung: ADR 0037.
+
+## Nachtrag (2026-12-28): ein Gebiet je Seite (Plan 0078, ADR 0053)
+
+**Punkt 4 geändert:** Der Service Worker lädt beim Push `site.json` des gewählten Netzes. Das Netz liegt immer im IndexedDB, auch ohne Push, damit die App offline die richtige Stadt zeigt; es übersteht das Abschalten.

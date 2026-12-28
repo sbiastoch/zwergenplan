@@ -495,12 +495,39 @@ describe("useSaved und useSavedProviders: Umschreiben nach ADR 0022", () => {
     expect(JSON.parse(storage.getItem("zwergenplan.merkliste") ?? "")).toEqual(["b", "c"]);
   });
 
+  it("ein Tipp behält, was ein anderer Tab inzwischen gemerkt hat (Plan 0078, E5)", () => {
+    const storage = fakeStorage();
+    vi.stubGlobal("localStorage", storage);
+    const list = (key: string): unknown => JSON.parse(storage.getItem(key) ?? "[]");
+    const saved = renderSaved(useSaved);
+    const providers = renderSaved(useSavedProviders);
+    storage.setItem("zwergenplan.merkliste", JSON.stringify(["anderer"]));
+    storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify([THEATER]));
+    saved.setStage("eigener", "fest");
+    expect(list("zwergenplan.merkliste")).toEqual(["anderer", "eigener"]);
+    expect(providers.toggle("abcd2345")).toBe(true);
+    expect(list("zwergenplan.anbieter-merkliste")).toEqual([THEATER, "abcd2345"]);
+    // in Nürnberg und Fürth entsteht keine Zuordnung: alter Code und altes Format genügen
+    expect(storage.getItem("zwergenplan.merkliste-netze")).toBeNull();
+  });
+
+  it("Abos aus einem anderen Netz zählen hier nicht, bleiben aber gespeichert (Plan 0078, E5)", () => {
+    const storage = fakeStorage();
+    storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify([THEATER, "abcd2345"]));
+    storage.setItem("zwergenplan.merkliste-netze", JSON.stringify({ abcd2345: "vrr" }));
+    vi.stubGlobal("localStorage", storage);
+    const { ids, foreign, toggle } = renderSaved(useSavedProviders);
+    expect([ids, foreign]).toEqual([[THEATER], ["vrr"]]);
+    toggle(THEATER);
+    expect(JSON.parse(storage.getItem("zwergenplan.anbieter-merkliste") ?? "")).toEqual(["abcd2345"]);
+  });
+
   it("schreibt Katalog-IDs gemerkter Anbieter einmal auf die publicId um, sonst nichts", () => {
     const storage = fakeStorage();
     storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify(["theater-beispiel", THEATER]));
     const setItem = vi.spyOn(storage, "setItem");
     vi.stubGlobal("localStorage", storage);
-    expect(renderSaved(useSavedProviders)[0]).toEqual([THEATER]);
+    expect(renderSaved(useSavedProviders).ids).toEqual([THEATER]);
     expect(JSON.parse(storage.getItem("zwergenplan.anbieter-merkliste") ?? "")).toEqual([THEATER]);
     setItem.mockClear();
     renderSaved(useSavedProviders);
@@ -584,5 +611,43 @@ describe("useToast (Plan 0018, E4)", () => {
     expect(timeout.mock.calls.map((call) => call[1])).toEqual([6000]);
     shown.action?.run();
     expect(run).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Speicher voll oder gesperrt (Plan 0078, E5)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it("Merken gilt für die Sitzung, auch wenn der Speicher den alten Stand behält", async () => {
+    // frische Module: `preferences.ts` merkt sich das gescheiterte Schreiben
+    vi.resetModules();
+    const storage = fakeStorage();
+    storage.setItem("zwergenplan.merkliste", JSON.stringify(["a"]));
+    storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify(["fv3fpfp2"]));
+    vi.stubGlobal("localStorage", {
+      ...storage,
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+    });
+    const react = await import("react");
+    const server = await import("react-dom/server");
+    const hooks = await import("./use-app-state.ts");
+    let saved: ReturnType<typeof useSaved> | undefined;
+    let abos: ReturnType<typeof useSavedProviders> | undefined;
+    server.renderToStaticMarkup(
+      react.createElement(() => {
+        saved = hooks.useSaved();
+        abos = hooks.useSavedProviders();
+        return null;
+      }),
+    );
+    saved?.setStage("b", "fest");
+    saved?.setStage("c", "fest");
+    expect(["a", "b", "c"].map((id) => saved?.stage(id))).toEqual(["fest", "fest", "fest"]);
+    // an, wieder aus: Die Absicht folgt der Sitzung, nicht dem alten Speicher
+    expect([abos?.toggle("kgjeqq3k"), abos?.toggle("kgjeqq3k")]).toEqual([true, false]);
   });
 });

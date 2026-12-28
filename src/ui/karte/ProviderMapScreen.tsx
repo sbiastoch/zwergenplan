@@ -15,10 +15,12 @@ import {
   providersInBounds,
   providersWithPlace,
 } from "../../domain/provider-places.ts";
+import { NETWORKS } from "../../domain/regions.ts";
 import { BigSlot } from "../BigMapBar.tsx";
 import { Dialog } from "../Dialog.tsx";
 import { LoadFailed, useLazy } from "../Lazy.tsx";
 import type { MapLayer, MapProblem, MapViewProps, ProviderMapScreenProps } from "../map-types.ts";
+import { NETWORK } from "../network.ts";
 import { ProviderPlaceSheet } from "./ProviderPlaceSheet.tsx";
 import { useInViewReport } from "./use-in-view.ts";
 import { useSelection } from "./use-selection.ts";
@@ -44,9 +46,10 @@ export function ProviderMapScreen(props: ProviderMapScreenProps) {
     () => providerGeometry({ providers: directory.providers, upcoming }),
     [directory.providers, upcoming],
   );
+  const { home } = NETWORKS[NETWORK];
   // am Startpunkt, ohne Orte im Umkreis über alle (Plan 0056, E6; ADR 0039 ändert ADR 0038, Punkt 3 und 4)
-  const start = useMemo(() => providerCamera(geometry, props.origin), [geometry, props.origin]);
-  const overview = useMemo(() => providerOverview(geometry), [geometry]);
+  const start = useMemo(() => providerCamera(geometry, home, props.origin), [geometry, home, props.origin]);
+  const overview = useMemo(() => providerOverview(geometry, home), [geometry, home]);
   const known = useMemo(() => providersWithPlace(geometry), [geometry]);
   const places = useMemo(
     () => providerPlaces({ providers: directory.providers, upcoming, visible }),

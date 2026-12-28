@@ -267,9 +267,9 @@ describe("404.html (Plan 0026, E7)", () => {
 
   it("leitet neue und alte Pfade in die App weiter, sonst nichts (ADR 0022)", () => {
     const script = html.match(/<script>([\s\S]*)<\/script>/)?.[1] ?? "";
-    const target = (pathname: string) => {
+    const target = (pathname: string, search = "") => {
       let to: string | undefined;
-      new Function("location", script)({ pathname, replace: (url: string) => (to = url) });
+      new Function("location", script)({ pathname, search, replace: (url: string) => (to = url) });
       return to;
     };
     const long = "atv-1873-frankonia--riesen-zwerge-turnen-fuer-2-bis-3-jaehrige-mo--atv-1873-frankonia";
@@ -279,6 +279,9 @@ describe("404.html (Plan 0026, E7)", () => {
       [`angebot/${long}`, `angebot=${long}`],
       ["anbieter/babykonzert-nuernberg", "anbieter=babykonzert-nuernberg"],
     ];
+    // das Netz bleibt, sonst landete ein abgelaufener Düsseldorfer Link in Nürnberg (Plan 0078, E5)
+    expect(target(`${BASE}a/4tpu5qaq/`, "?netz=vrr")).toBe(`${BASE}?angebot=4tpu5qaq&netz=vrr`);
+    expect(target(`${BASE}a/4tpu5qaq/`, "?netz=%22x")).toBe(`${BASE}?angebot=4tpu5qaq`);
     for (const [path, query] of cases) {
       for (const suffix of ["/", "", "/index.html"])
         expect(target(`${BASE}${path}${suffix}`), path + suffix).toBe(`${BASE}?${query}`);

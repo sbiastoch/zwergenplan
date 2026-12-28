@@ -27,13 +27,14 @@ import {
   roundedMinutes,
   stopMinutes,
 } from "../domain/reach.ts";
-import { regionList } from "../domain/regions.ts";
+import { NETWORKS, regionList } from "../domain/regions.ts";
 import { registrationPhase } from "../domain/registration.ts";
 import { type ExportSelection, type SavedListChip, type SavedStage, SOON_DAYS } from "../domain/saved.ts";
 import type { Format, Session } from "../domain/schema.ts";
 import type { SiteOffer } from "../domain/site-data.ts";
 import { addDays, berlinDate, berlinIsoDate, daysBetween, isoWeekday, parseIsoDate } from "../domain/time.ts";
 import type { TransitLineNames, TransitOther, TransitSource } from "../domain/transit-types.ts";
+import { NETWORK } from "./network.ts";
 import type { ReachMode } from "./use-transit.ts";
 
 // Texte aus der Domäne (Plan 0026, E3): dieselben Schreibweisen wie auf den Vorschauseiten des Builds
@@ -562,8 +563,8 @@ const PROBLEMS: Record<PositionProblem, string> = {
   denied: "Standort nicht freigegeben. Wähle stattdessen einen Stadtteil.",
   unavailable: UNAVAILABLE,
   timeout: UNAVAILABLE,
-  // NUERNBERG_BBOX, also der Großraum; nicht zu verwechseln mit dem Stadtgebiet der Wegzeit (N3)
-  outside: "Dein Standort liegt außerhalb des Großraums Nürnberg. Wähle einen Stadtteil.",
+  // die bbox des Netzes, also der Großraum; nicht zu verwechseln mit dem Stadtgebiet der Wegzeit (N3)
+  outside: `Dein Standort liegt außerhalb ${NETWORKS[NETWORK].area}. Wähle einen Stadtteil.`,
   // Ohne API erscheint der Knopf gar nicht; der Text ist nur die Rückfallebene.
   unsupported: UNAVAILABLE,
 };
@@ -601,7 +602,7 @@ export function limitReason(mode: ReachMode | undefined): string | undefined {
   if (mode.kind === "luftlinie") {
     return mode.reason === "fehler"
       ? "Wegzeiten gerade nicht verfügbar."
-      : `Wegzeiten gibt es nur für Startpunkte in ${regionList()}.`;
+      : `Wegzeiten gibt es nur für Startpunkte in ${regionList(NETWORK)}.`;
   }
   return undefined;
 }
@@ -621,23 +622,18 @@ type NotePart = string | { text: string; href: string; nowrap?: true };
 
 /** längster Link-Text ohne Umbruch: „CC BY-SA 3.0 DE“ hat 15 Zeichen, 20 passen bei 320 px/200 % noch (N4) */
 const NOWRAP_MAX = 20;
-const VGN = "VGN – Verkehrsverbund Großraum Nürnberg GmbH";
-const VGN_URL = "https://www.vgn.de/web-entwickler/open-data/";
-const LICENSE: NotePart = {
-  text: "CC BY-SA 3.0 DE",
-  href: "https://creativecommons.org/licenses/by-sa/3.0/de/",
-  nowrap: true,
-};
-
 /**
  * Quellenhinweis im Kind-Sheet nach CC BY-SA 3.0 DE, Abschnitt 4a/4c (E3): Rechteinhaber, Titel mit Stand (Link
- * auf die Quelle), „abgewandelt“, Lizenz (Link). Aus `source` in `wegzeit.json`; ohne geladene Tabelle nur VGN und
- * Lizenz.
+ * auf die Quelle), „abgewandelt“, Lizenz (Link). Aus `source` in `wegzeit.json`; ohne geladene Tabelle nur der
+ * Verkehrsverbund des Netzes und Lizenz.
  */
 export function transitSourceNote(source: TransitSource | undefined): NotePart[] {
   // Die Erklärung des Modells liefert die geladene Tabelle (`source.rule`, Lazy-Chunk; Arch-Review 0012, Befund 2).
   const lead = `${source?.rule ? `${source.rule} ` : ""}Fahrplan: `;
-  if (!source) return [lead, { text: VGN, href: VGN_URL }, ", ", LICENSE, "."];
+  if (!source) {
+    const { attribution, url, license, licenseUrl } = NETWORKS[NETWORK].transitSource;
+    return [lead, { text: attribution, href: url }, ", ", { text: license, href: licenseUrl, nowrap: true }, "."];
+  }
   return [
     `${lead}${source.attribution}, ‚`,
     { text: source.title, href: source.url },
@@ -818,11 +814,13 @@ export interface AboToast {
 export function aboToast(
   subscribed: boolean,
   push: BellPush | undefined,
-  { iosTab = false }: { iosTab?: boolean } = {},
+  { iosTab = false, visit = false }: { iosTab?: boolean; visit?: boolean } = {},
 ): AboToast {
   if (!subscribed) return { text: "Abo beendet" };
   const what = "Anbieter abonniert";
   const long = 6000;
+  if (visit)
+    return { text: `${what}. In die wöchentliche Push-Nachricht kommt nur Neues aus eurer eigenen Stadt.`, ms: long };
   if (push === "verweigert") {
     return {
       text: `${what}. Push-Nachrichten sind in den Einstellungen des Geräts blockiert.`,

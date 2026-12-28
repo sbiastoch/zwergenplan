@@ -268,15 +268,16 @@
   }
   .onb-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    /* zweispaltig nur, wenn „Düsseldorf“ in eine Zeile passt (360 px breite Geräte gerade noch) */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.7rem), 1fr));
     gap: 10px;
   }
   .onb-tile {
     min-height: 56px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 12px;
+    gap: 8px;
+    padding: 0 10px;
     border: 2px solid var(--line);
     border-radius: 16px;
     background: var(--surface);

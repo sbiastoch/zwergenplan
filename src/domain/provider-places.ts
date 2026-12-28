@@ -115,16 +115,20 @@ export function providersWithPlace(geometry: ProviderGeometry): Set<string> {
 }
 
 /** Startausschnitt: 2 km um den Startpunkt, ohne Startpunkt oder Orte im Umkreis über alle Orte (ADR 0039) */
-export function providerCamera(geometry: ProviderGeometry, origin?: Origin): StartCamera {
+export function providerCamera(geometry: ProviderGeometry, home: GeoPoint, origin?: Origin): StartCamera {
   return initialCamera(
     geometry.points.map((p) => p.geo),
     origin,
+    home,
   );
 }
 
 /** Rahmen über alle Anbieter-Orte: Ziel von „Alle zeigen“ (Plan 0056, N11) */
-export function providerOverview(geometry: ProviderGeometry): StartCamera {
-  return overviewCamera(geometry.points.map((p) => p.geo));
+export function providerOverview(geometry: ProviderGeometry, home: GeoPoint): StartCamera {
+  return overviewCamera(
+    geometry.points.map((p) => p.geo),
+    home,
+  );
 }
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "de");

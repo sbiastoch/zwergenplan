@@ -10,6 +10,7 @@ import {
   providersInBounds,
   providersWithPlace,
 } from "./provider-places.ts";
+import { NETWORKS } from "./regions.ts";
 import { type SiteProvider, toProviderDirectory } from "./site-data.ts";
 import { FIXTURE_NOW, fixtureSiteOffers, loadFixtures, fixturePublicId as pid } from "./test-fixtures.ts";
 
@@ -28,6 +29,8 @@ const NACHBAR: SiteProvider = {
   url: "https://example.org/nachbar",
   venues: [{ name: "Nachbarhaus", address: "Beispielstraße 1, 90402 Nürnberg", district: "Altstadt", geo: TREFF_GEO }],
 };
+
+const HOME = NETWORKS.vgn.home;
 
 describe("providerGeometry", () => {
   it("nimmt alle Orte aller Katalog-Anbieter, auch ohne Termine", () => {
@@ -83,12 +86,12 @@ describe("providersInBounds", () => {
 
 describe("providerCamera", () => {
   it("rahmt alle Orte, auch die ohne Termine, unabhängig von Filtern und Alter (ADR 0008, B1)", () => {
-    const camera = providerCamera(providerGeometry({ providers: catalog, upcoming }));
+    const camera = providerCamera(providerGeometry({ providers: catalog, upcoming }), HOME);
     expect(camera).toEqual({ bounds: { minLat: 49.4301, minLon: 11.0442, maxLat: 49.4521, maxLon: 11.1301 } });
   });
 
-  it("ohne Orte: Hauptmarkt", () => {
-    expect(providerCamera({ points: [] })).toEqual({ center: { lat: 49.454, lon: 11.077 }, zoom: 11 });
+  it("ohne Orte: Mitte des Netzes, in Nürnberg der Hauptmarkt", () => {
+    expect(providerCamera({ points: [] }, HOME)).toEqual({ center: { lat: 49.454, lon: 11.077 }, zoom: 11 });
   });
 });
 

@@ -9,6 +9,7 @@ import { useId, useRef } from "react";
 import { flushSync } from "react-dom";
 import { districtGroups } from "../domain/district-groups.ts";
 import { nearestDistrictLabel } from "../domain/districts.ts";
+import type { RegionId } from "../domain/regions.ts";
 import type { TransitSource } from "../domain/transit-types.ts";
 import { markAutofocus } from "./Dialog.tsx";
 import { originHint, transitSourceNote } from "./format.ts";
@@ -21,12 +22,15 @@ export function OriginPicker({
   mode,
   source,
   focus,
+  city,
 }: {
   api: OriginApi;
   /** Modus der Anzeige ab dem Startpunkt (useTransit) */
   mode: ReachMode | undefined;
   source: TransitSource | undefined;
   focus: boolean;
+  /** ihre Stadtteile zuerst */
+  city: RegionId;
 }) {
   const { origin, locating } = api;
   const selectId = useId();
@@ -80,8 +84,8 @@ export function OriginPicker({
               <option value="" disabled>
                 Stadtteil wählen …
               </option>
-              {/* je Region eine Gruppe, die größte zuerst; vorerst das Netz `vgn` (Plan 0036, E7; Plan 0039, E8, S6) */}
-              {districtGroups().map((g) => (
+              {/* je Region des Netzes eine Gruppe, die gewählte Stadt zuerst (Plan 0036, E7; Plan 0078, E4) */}
+              {districtGroups(city).map((g) => (
                 <optgroup key={g.region} label={g.name}>
                   {g.districts.map((d) => (
                     <option key={d.id} value={d.id}>

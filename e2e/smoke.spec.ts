@@ -39,6 +39,31 @@ test("echter Build lädt und ist bedienbar", async ({ page }) => {
   await expectMobileUx(page, { buttons: false });
 });
 
+test("Bestandsprofil ohne gewählte Stadt: alles wie vorher, nur die eine Datei (Plan 0078, Abnahme 1)", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (/\/data\/.*site\.json$/.test(new URL(r.url()).pathname)) requests.push(new URL(r.url()).pathname);
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem("zwergenplan.geburtsdatum", "2025-08-05");
+    localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
+    localStorage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify(["fv3fpfp2"]));
+  });
+  const { offers } = await openAtDataTime(page);
+  test.skip(offers === 0, "ohne Angebote nichts zu merken");
+  await page
+    .getByRole("button", { name: / merken$/ })
+    .first()
+    .click();
+  await expect(page.locator(".network-row")).toHaveCount(0);
+  expect(requests).toEqual(["/data/site.json"]);
+  expect(new URL(page.url()).search).toBe("");
+  const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => /stadt|netz/.test(k)));
+  expect(keys).toEqual([]);
+});
+
 /** Weg zu den Ansichten mit echten Daten, ausgehend von der geladenen Startseite (Plan 0003, Arch-Hinweis 16). */
 const REAL_VIEWS: Record<string, (page: Page) => Promise<void>> = {
   Start: async () => {},

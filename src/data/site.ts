@@ -1,4 +1,6 @@
 /** Einziger Zugriffspunkt der Oberfläche auf Daten (dependency-cruiser erzwingt das). */
+import { siteDataPath } from "../domain/data-path.ts";
+import type { NetworkId } from "../domain/regions.ts";
 import type { SiteData } from "../domain/site-data.ts";
 
 /** Warum die Daten fehlen (Plan 0008, E5). Den Text dazu wählt die Oberfläche (`loadErrorText`). */
@@ -47,15 +49,16 @@ export const onSiteLoad = (fn: () => void) => {
  * ist sie weg, „Nochmal versuchen“ lädt neu. `globalThis` statt `window`, damit das Modul auch im
  * Unit-Test (Node) läuft; `window.__zpSite` ist dieselbe Eigenschaft.
  */
-function takeEarlyRequest(): Promise<Response> | undefined {
-  const early = globalThis.__zpSite;
+function takeEarlyRequest(network: NetworkId): Promise<Response> | undefined {
+  // Datei eines anderen Netzes: nicht unsere (Plan 0078, E4)
+  const early = globalThis.__zpNetz === network ? globalThis.__zpSite : undefined;
   globalThis.__zpSite = undefined;
   return early;
 }
 
-function browserEnv(): SiteEnv {
+function browserEnv(network: NetworkId): SiteEnv {
   return {
-    early: takeEarlyRequest(),
+    early: takeEarlyRequest(network),
     // zur Aufrufzeit lesen und ohne `this` des Env-Objekts rufen (sonst „Illegal invocation“)
     fetch: (url) => globalThis.fetch(url),
     // ohne navigator (Node) gilt das Gerät als online
@@ -64,11 +67,26 @@ function browserEnv(): SiteEnv {
   };
 }
 
-export async function loadSiteData(env: SiteEnv = browserEnv()): Promise<SiteData> {
+/** Stand eines Netzes laden, ohne ihn als den der Seite zu merken (Prüfung vor Besuch und Stadtwechsel; Plan 0078, E4) */
+export async function fetchSite(
+  network: NetworkId,
+  env: SiteEnv = { ...browserEnv(network), early: undefined },
+): Promise<SiteData> {
+  return (await requestSite(network, env)).data;
+}
+
+export async function loadSiteData(network: NetworkId, env: SiteEnv = browserEnv(network)): Promise<SiteData> {
+  const { data, stale } = await requestSite(network, env);
+  last = { at: env.now(), stale, generatedAt: data.generatedAt };
+  loaded?.();
+  return data;
+}
+
+async function requestSite(network: NetworkId, env: SiteEnv): Promise<{ data: SiteData; stale: boolean }> {
   let res: Response;
   try {
     // Pfad wie im Frühstart in index.html
-    res = await (env.early ?? env.fetch(`${import.meta.env.BASE_URL}data/site.json`));
+    res = await (env.early ?? env.fetch(`${import.meta.env.BASE_URL}data/${siteDataPath(network, "site.json")}`));
   } catch (e) {
     // „Failed to fetch“, „Load failed“, Abbruch: Das Netz entscheidet, ob offline oder abgebrochen.
     throw new SiteLoadError(env.online() ? "netz" : "offline", e);
@@ -82,9 +100,7 @@ export async function loadSiteData(env: SiteEnv = browserEnv()): Promise<SiteDat
     throw new SiteLoadError("server", e);
   }
   // Header setzt nur der Service Worker, wenn er die Kopie liefert (gleicher Name in src/sw/routes.ts)
-  last = { at: env.now(), stale: res.headers.get("X-Zp-Cache") === "offline", generatedAt: data.generatedAt };
-  loaded?.();
-  return data;
+  return { data, stale: res.headers.get("X-Zp-Cache") === "offline" };
 }
 
 export function assetUrl(path: string): string {

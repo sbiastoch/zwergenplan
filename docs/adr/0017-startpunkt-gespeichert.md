@@ -40,3 +40,7 @@ Im Alltag passt das nicht: Die App wird als PWA vom Startbildschirm geöffnet, u
 ## Nachtrag (2026-10-06): Wochen-Push (Plan 0017, ADR 0014)
 
 - **Punkt 1 und 3 ergänzt durch ADR 0014 (Punkt 4):** Bei eingeschaltetem Push liegt der gespeicherte Startpunkt zusätzlich im IndexedDB des eigenen Origins, genau so wie im `localStorage` (Stadtteil-ID oder schon gerundeter Punkt), damit der Service Worker die Wegzeit eines Such-Abos rechnen kann. Er verlässt das Gerät weiterhin nie und wird beim Abschalten gelöscht. Der Service Worker rundet einen Punkt erneut und prüft die Stadtgrenze wie `storedPointOrigin`.
+
+## Nachtrag (2026-12-28): ein Gebiet je Seite (Plan 0078, ADR 0053)
+
+**Punkt 5 geändert:** Ein gespeicherter Startpunkt gilt nur, wenn er in der bbox bzw. den Stadtteilen des gezeigten Netzes liegt. Im Besuch eines anderen Netzes bleibt er gespeichert und wird nie überschrieben; ein Wechsel der Stadt löscht ihn, wenn er nicht mehr passt.

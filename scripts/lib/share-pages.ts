@@ -19,6 +19,8 @@ import {
   WD_SHORT,
   weekdayName,
 } from "../../src/domain/labels.ts";
+import { NETWORK_PARAM } from "../../src/domain/network-choice.ts";
+import type { NetworkId } from "../../src/domain/regions.ts";
 import { OFFER_PARAM, PROVIDER_PARAM } from "../../src/domain/route.ts";
 import {
   ABOUT_DATA_ID,
@@ -240,7 +242,7 @@ ${IMPRINT_FOOT}
 `;
 }
 
-export function offerSharePage(offer: SiteOffer, generatedAt: string): SharePage {
+export function offerSharePage(offer: SiteOffer, generatedAt: string, network: NetworkId = "vgn"): SharePage {
   const preview = offerPreview(offer, generatedAt);
   const sharePath = offerSharePath(offer.id);
   return {
@@ -250,7 +252,7 @@ export function offerSharePage(offer: SiteOffer, generatedAt: string): SharePage
       description: preview.description,
       sharePath,
       image: { path: `${offerImagePath(offer.id)}?v=${preview.imageVersion}`, alt: OFFER_IMAGE_ALT },
-      appSearch: offerAppSearch(offer.id),
+      appSearch: offerAppSearch(offer.id, network),
     }),
   };
 }
@@ -261,6 +263,7 @@ export function providerSharePage(
   provider: SiteProvider,
   offers: readonly SiteOffer[],
   generatedAt: string,
+  network: NetworkId = "vgn",
 ): SharePage {
   const ref = new Date(generatedAt);
   // wie das Anbieter-Sheet: Zahl und Kategorien aus den kommenden Angeboten ohne laufende Kurse (directory.ts, Plan 0030,
@@ -283,7 +286,7 @@ export function providerSharePage(
       description: shorten([count, ...categories, ...districts].join(" · "), MAX_DESCRIPTION),
       sharePath,
       image: { path: GENERIC_IMAGE, alt: GENERIC_ALT },
-      appSearch: providerAppSearch(provider.id),
+      appSearch: providerAppSearch(provider.id, network),
     }),
   };
 }
@@ -304,9 +307,11 @@ export function notFoundPage(): string {
     rule(LEGACY_SHARE_DIRS.offer, `[a-z0-9-]{1,${MAX_LEGACY_OFFER_ID}}`, OFFER_PARAM),
     rule(LEGACY_SHARE_DIRS.provider, `[a-z0-9-]{1,${MAX_KEBAB_ID}}`, PROVIDER_PARAM),
   ];
-  const script = `for (const [re, key] of [${rules.join(", ")}]) {
+  // Netz weiterreichen: Sonst landete ein abgelaufener Link in Nürnberg (Plan 0078, E5)
+  const script = `const netz = /[?&]${NETWORK_PARAM}=([a-z]+)(?:&|$)/.exec(location.search);
+for (const [re, key] of [${rules.join(", ")}]) {
   const m = re.exec(location.pathname);
-  if (m) { location.replace(${JSON.stringify(BASE)} + "?" + key + "=" + m[1]); break; }
+  if (m) { location.replace(${JSON.stringify(BASE)} + "?" + key + "=" + m[1] + (netz ? "&${NETWORK_PARAM}=" + netz[1] : "")); break; }
 }`;
   return `<!doctype html>
 <html lang="de">
@@ -381,7 +386,7 @@ export function imprintPage(): string {
 <h2>Datenschutz</h2>
 <div class="text">
 <p><strong>Verantwortlich</strong> ist ${name}, Anschrift und E-Mail wie oben.</p>
-<p><strong>Keine Cookies, kein Tracking.</strong> Geburtsdatum, Merkliste, Anbieter-Abos, Startpunkt und Darstellung speichert nur dein Browser auf deinem Gerät. Sie werden nicht übertragen.</p>
+<p><strong>Keine Cookies, kein Tracking.</strong> Geburtsdatum, Merkliste, Anbieter-Abos, Startpunkt und Darstellung speichert nur dein Browser auf deinem Gerät. Sie werden nicht übertragen. Geladen werden die Angebote des Gebiets, das du gewählt hast oder dessen Link du öffnest; welches das ist, sieht GitHub (nächster Absatz).</p>
 <p><strong>Hosting:</strong> Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Abruf verarbeitet GitHub technisch nötige Daten wie IP-Adresse und Zeitpunkt (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <p><strong>Karte:</strong> Erst wenn du eine Karte öffnest, also die Kartenansicht der Angebote oder den Bereich „Anbieter“, lädt dein Browser Kartenkacheln von OpenFreeMap. Dabei sieht OpenFreeMap deine IP-Adresse. Hast du einen Startpunkt gewählt, zeigt die Karte zuerst die Gegend darum; OpenFreeMap sieht dann, welchen Kartenausschnitt dein Browser lädt.</p>
 <p><strong>Wöchentliche Push-Nachricht:</strong> Nur wenn du sie einschaltest (Art. 6 Abs. 1 lit. a DSGVO). Dann speichert ein eigener Dienst bei Cloudflare die Adresse deines Push-Abos und das Datum der Anmeldung. Beim An- und Abmelden sieht er deine IP-Adresse; gegen Missbrauch zählt er eine Stunde lang Anfragen je IP, nur als Prüfsumme (Hash). Zugestellt wird über den Push-Dienst deines Browsers (z. B. Apple, Google, Mozilla). Welche neuen Angebote von deinen Anbietern kommen und zum Alter passen, rechnet dein Gerät selbst aus; Abos und Alter verlassen es nicht. Ausschalten löscht das Abo.</p>

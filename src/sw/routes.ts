@@ -4,6 +4,8 @@
  *
  * Alle Pfade gelten relativ zu `registration.scope`, nie mit festem `/` (BASE bleibt die einzige Pfadquelle).
  */
+import { siteDataPath } from "../domain/data-path.ts";
+import { storedNetwork } from "../domain/network-choice.ts";
 
 /** Strategie je Request, Reihenfolge der Prüfung siehe `RULES` */
 export type Strategy =
@@ -39,15 +41,17 @@ interface Target {
 }
 
 /** Dateien der Wegzeit (Plan 0009, Plan 0012): Sie laden nur auf Anlass, deshalb kein Precache, nur Laufzeit-Cache */
-const TRANSIT_FILES: readonly string[] = ["data/wegzeit.json", "data/linien.json"];
+const TRANSIT_FILES = /^data\/(?:[a-z]+\/)?(?:wegzeit|linien)\.json$/;
+/** je Netz eine (Plan 0078, E4) */
+const SITE_FILE = /^data\/(?:[a-z]+\/)?site\.json$/;
 
 /** Die Regeln in Prüfreihenfolge: Die erste passende gilt. Pfadregeln stehen vor der Navigationsregel. */
 export const RULES: ReadonlyArray<{ strategy: Exclude<Strategy, "netz">; test: (t: Target) => boolean }> = [
   { strategy: "fremd", test: (t) => t.foreign },
   { strategy: "ics", test: (t) => t.path?.startsWith("ics/") === true },
   { strategy: "asset", test: (t) => t.path?.startsWith("assets/") === true },
-  { strategy: "site", test: (t) => t.path === "data/site.json" },
-  { strategy: "oepnv", test: (t) => t.path !== undefined && TRANSIT_FILES.includes(t.path) },
+  { strategy: "site", test: (t) => t.path !== undefined && SITE_FILE.test(t.path) },
+  { strategy: "oepnv", test: (t) => t.path !== undefined && TRANSIT_FILES.test(t.path) },
   { strategy: "schale", test: (t) => t.navigate && (t.path === "" || t.path === "index.html") },
 ];
 
@@ -94,4 +98,20 @@ export function assetsToEvict(keys: readonly string[], keep: ReadonlySet<string>
   const excess = keys.length - max;
   if (excess <= 0) return [];
   return keys.filter((key) => !keep.has(key)).slice(0, excess);
+}
+
+const siteFile = (stored: unknown) => `data/${siteDataPath(storedNetwork(String(stored)), "site.json")}`;
+
+/**
+ * `site.json` des gewählten Netzes (Plan 0078, E4), ohne Eintrag `vgn`. `limit`: Ein hängender oder kaputter
+ * Geräte-Speicher darf Installation und Nachricht nicht aufhalten
+ */
+export const sitePathFrom = async (stored: Promise<unknown>, limit: Promise<undefined>): Promise<string> =>
+  siteFile(await Promise.race([stored, limit]).catch(() => undefined));
+
+/** Vorhalten beim Installieren. Fehlt die Datei des gewählten Netzes, zählt die von `vgn`; fehlt auch sie, scheitert es */
+export async function keepSite(path: string, keep: (path: string) => Promise<void>): Promise<void> {
+  const home = siteFile("vgn");
+  if (path === home) return keep(home);
+  await keep(path).catch(() => keep(home));
 }
