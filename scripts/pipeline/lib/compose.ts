@@ -343,7 +343,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     { ...ctx.horizon, freeDays: ctx.freeDays },
     (part) => (part === 0 ? "Bestand" : answers.length > 1 ? `Teil ${part}` : "Neu"),
   );
-  const offers = merged.events.map(({ offer, others: _, ...event }): Placed => ({ ...offer, event }));
+  const offers = merged.events.map(
+    ({ offer, others: _, versions: _v, ownTitle: _t, ...event }): Placed => ({ ...offer, event }),
+  );
   for (const { event, into } of merged.dropped) {
     const survivor = offers[into];
     if (survivor) offers[into] = { ...survivor, lines: union([survivor.lines, event.offer.lines]) };

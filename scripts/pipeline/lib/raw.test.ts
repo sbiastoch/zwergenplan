@@ -197,10 +197,15 @@ describe("inheritFrom: eine Fassung entfällt (Plan 0072, E4)", () => {
     ...over,
   });
   const dates: RawEvent["schedule"] = { kind: "dates", dates: [{ start: "2026-10-12T10:00" }] };
+  const version = (title: string, schedule: RawEvent["schedule"]) => ({
+    title,
+    sourceUrl: `https://example.org/${title}`,
+    schedule,
+  });
 
   it("Was nur sie über Ferien und Ausfälle sagt, gilt auch für die bleibende; deren eigene Angabe gilt vor", () => {
     const kept = (own: RawEvent["schedule"], dropped: RawEvent["schedule"]) =>
-      inheritFrom({ schedule: own }, { schedule: dropped }).schedule;
+      inheritFrom(version("a", own), version("b", dropped)).schedule;
     expect(kept(rule(), rule({ skipHolidays: true, except: ["2026-11-16"] }))).toEqual(
       rule({ skipHolidays: true, except: ["2026-11-16"] }),
     );
@@ -217,10 +222,17 @@ describe("inheritFrom: eine Fassung entfällt (Plan 0072, E4)", () => {
     expect(kept(rule(), dates)).toEqual(rule());
   });
 
-  it("nimmt ihre Termine mit, auch die, die sie selbst geerbt hat", () => {
+  it("nimmt ihre Termine und ihren Namen mit, auch was sie selbst geerbt hat (Plan 0075, E1)", () => {
     const [a, b, c] = [rule(), dates, rule({ start: "11:00" })];
-    const second = inheritFrom({ schedule: b }, { schedule: c });
-    expect(inheritFrom({ schedule: a }, second)).toEqual({ schedule: a, others: [b, c] });
+    const second = inheritFrom({ ...version("b", b), ownTitle: "B wie gelesen" }, version("c", c));
+    expect(inheritFrom(version("a", a), second)).toEqual({
+      ...version("a", a),
+      others: [b, c],
+      versions: [
+        { title: "B wie gelesen", sourceUrl: "https://example.org/b" },
+        { title: "c", sourceUrl: "https://example.org/c" },
+      ],
+    });
   });
 });
 

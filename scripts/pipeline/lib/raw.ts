@@ -57,8 +57,24 @@ export const RawEvent = OfferFields.pick({
 });
 export type RawEvent = z.infer<typeof RawEvent>;
 
-/** Event auf dem Weg in den Build, dazu die Termine der Fassungen, die seinetwegen entfallen sind (Plan 0072, E4) */
-export type JoinedEvent = RawEvent & { others?: readonly Schedule[] };
+/** Eine Fassung eines Angebots: wie sie heißt und wo sie steht */
+export type Version = Pick<RawEvent, "title" | "sourceUrl">;
+
+/** Event auf dem Weg in den Build, dazu, was von den Fassungen bleibt, die seinetwegen entfallen sind */
+export type JoinedEvent = RawEvent & {
+  /** ihre Termine (Plan 0072, E4) */
+  others?: readonly Schedule[];
+  /** wer sie waren, für den Bericht (`BuildReport.joined`, Plan 0075, E1) */
+  versions?: readonly Version[];
+  /** gelesener Titel, wenn `mergeParts` ihn an eine andere Fassung angeglichen hat */
+  ownTitle?: string;
+};
+
+/** Ein Event als Fassung, mit seinem gelesenen Titel */
+export const versionOf = (e: Version & { ownTitle?: string | undefined }): Version => ({
+  title: e.ownTitle ?? e.title,
+  sourceUrl: e.sourceUrl,
+});
 
 /**
  * Was nur die andere Fassung über Ausfälle sagt, gilt auch für diese. Dass sie in den Ferien stattfindet, folgt bei einem
@@ -71,18 +87,21 @@ export function withPauseOf(s: Schedule, other: Schedule): Schedule {
   return { ...s, ...(skipHolidays === undefined ? {} : { skipHolidays }), ...(except.length > 0 ? { except } : {}) };
 }
 
+type Inheriting = Pick<
+  JoinedEvent,
+  "keepIds" | "schedule" | "others" | "versions" | "title" | "ownTitle" | "sourceUrl"
+>;
+
 /**
  * Das Event, wenn ein zweites wegfällt, weil es dasselbe Angebot ist: Sein ID-Erbe geht mit über, das eigene gilt vor.
  * Sonst verliert ein Stundenplan, der auf zwei Seiten steht, die IDs, die der Richter der zweiten zugesprochen hat.
  * Erben beide für denselben Tag verschiedene IDs, fehlt danach eine; das ID-Gate prüft nach und hält dann die Einheit.
  */
-export const inheritFrom = <T extends Pick<JoinedEvent, "keepIds" | "schedule" | "others">>(
-  e: T,
-  dropped: Pick<JoinedEvent, "keepIds" | "schedule" | "others">,
-): T => ({
+export const inheritFrom = <T extends Inheriting>(e: T, dropped: Inheriting): T => ({
   ...e,
   schedule: withPauseOf(e.schedule, dropped.schedule),
   others: [...(e.others ?? []), dropped.schedule, ...(dropped.others ?? [])],
+  versions: [...(e.versions ?? []), versionOf(dropped), ...(dropped.versions ?? [])],
   ...(dropped.keepIds ? { keepIds: { ...dropped.keepIds, ...e.keepIds } } : {}),
 });
 

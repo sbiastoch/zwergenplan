@@ -2097,3 +2097,99 @@ describe("nightlyWindow: Horizont und Spanne der freien Tage des Nachtlaufs (Pla
     });
   });
 });
+
+describe("vereinte Fassungen im Bericht (`joined`, Plan 0075, E1)", () => {
+  const status = { "familientreff-beispiel": ok };
+  const other = "https://example.org/familientreff/kalender";
+  const day = (title: string, over: Record<string, unknown> = {}) =>
+    ev({ title, format: "einmalig", schedule: { kind: "dates", dates: [{ start: "2026-12-06T10:00" }] }, ...over });
+  const course = (title: string, days: string[], over: Record<string, unknown> = {}) =>
+    ev({
+      title,
+      format: "kurs",
+      schedule: { kind: "dates", dates: days.map((d) => ({ start: `${d}T10:00` })) },
+      ...over,
+    });
+  const listed = (batches: BuildInput["batches"]) => {
+    const { file, report } = buildOffers(base({ batches }));
+    expect(report.errors).toEqual([]);
+    expect(file?.offers).toHaveLength(1);
+    expect(report.joined.map((j) => j.id)).toEqual(report.joined.map(() => file?.offers[0]?.id));
+    return report.joined.map((j) => [j.kept.title, j.dropped.title, j.dropped.sourceUrl]);
+  };
+
+  it("nichts vereint: leer", () => {
+    expect(listed([batch("b", [ev()], status)])).toEqual([]);
+  });
+
+  it("gleicher Schlüssel, gleicher und verschiedener Rang", () => {
+    const own = day("Babykonzert");
+    const again = day("Babykonzert", { sourceUrl: other });
+    expect(listed([batch("a", [own]), batch("b", [again])])).toEqual([["Babykonzert", "Babykonzert", other]]);
+    expect(listed([batch("a", [{ ...again, via: "stadt-vk" }]), batch("b", [own])])).toEqual([
+      ["Babykonzert", "Babykonzert", other],
+    ]);
+  });
+
+  it("Dublette über den Titel, ranghöhere und gleiche Quelle", () => {
+    const calendar = day("Adventliches Babykonzert", { sourceUrl: other, via: "frankenkids" });
+    expect(listed([batch("a", [calendar]), batch("b", [day("Babykonzert im Advent")])])).toEqual([
+      ["Babykonzert im Advent", "Adventliches Babykonzert", other],
+    ]);
+    const days = ["2026-10-07", "2026-10-14", "2026-10-21"];
+    expect(
+      listed([batch("a", [course("Babymassage Kurs", days), course("Babymassage", days, { sourceUrl: other })])]),
+    ).toEqual([["Babymassage Kurs", "Babymassage", other]]);
+  });
+
+  it("Einheiten eines Anbieters: verschieden gebaut, gleich gebaut, und unter angeglichenem Titel mit dem gelesenen", () => {
+    const joinedOf = (...events: unknown[]) => {
+      const page = (i: number) => `https://example.org/familientreff/${i}`;
+      const id = "familientreff-beispiel";
+      const catalog = providers.map((p) =>
+        p.id === id && p.role === "anbieter"
+          ? {
+              ...p,
+              programme: events.map((_, i) => ({ url: page(i), kind: "html" as const, use: "termine" as const })),
+            }
+          : p,
+      );
+      const units = events.map((e, i) => [
+        `seite:${page(i)}`,
+        {
+          events: [RawEvent.parse({ ...Object(e), sourceUrl: page(i) })],
+          inputHash: "h",
+          model: "haiku",
+          status: "ok",
+          checkedAt: CHECKED,
+          changedAt: CHECKED,
+        },
+      ]);
+      const raws = { [id]: ProviderRaw.parse({ version: 2, units: Object.fromEntries(units) }) };
+      const { file, report } = buildFromState({
+        raws,
+        catalog,
+        previous: undefined,
+        today: "2026-10-05",
+        freeDays: {},
+        generatedAt: "2026-10-05T06:00:00+02:00",
+        sources: {},
+      });
+      expect(report.errors).toEqual([]);
+      expect(file?.offers).toHaveLength(1);
+      return report.joined.map((j) => [j.kept.title, j.dropped.title, j.dropped.sourceUrl.at(-1)]);
+    };
+    // `matchUnits`: anderes Format
+    expect(joinedOf(ev(), ev({ title: "Krabbeltreff", format: "kurs" }))).toHaveLength(1);
+    // `mergeParts`: gleich gebaut
+    expect(joinedOf(ev(), ev())).toEqual([["Offener Krabbeltreff", "Offener Krabbeltreff", "1"]]);
+    // angeglichener Titel, vereint erst in `buildOffers`
+    const [early, late] = [
+      ["2026-10-07", "2026-10-14"],
+      ["2026-10-07", "2026-10-21"],
+    ];
+    expect(joinedOf(course("Babymassage", early ?? []), course("Babymassage im Herbst", late ?? []))).toEqual([
+      ["Babymassage", "Babymassage im Herbst", "1"],
+    ]);
+  });
+});

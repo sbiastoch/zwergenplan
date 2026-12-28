@@ -18,6 +18,7 @@ import { readPreviousOffers, readRaw } from "./io/files.ts";
 import { setAbruf } from "./io/http.ts";
 import { drive, manualClock } from "./io/manual-clock.ts";
 import { runNightly } from "./io/nightly.ts";
+import { UnitTexts } from "./lib/fetch.ts";
 import { isV2 } from "./lib/raw.ts";
 
 const FAKE_CLI = fileURLToPath(new URL("../../tests/fixtures/fake-claude.mjs", import.meta.url));
@@ -139,8 +140,10 @@ function stock() {
     expect(others).toEqual([]);
     const input: string | undefined =
       report.calls.length > 0 ? JSON.parse(readFileSync(call, "utf8")).stdin : undefined;
+    const seen = UnitTexts.parse(JSON.parse(readFileSync(join(root, "runs", today, "fetch/einheiten.json"), "utf8")));
     return {
       input,
+      seen: seen[provider.id]?.[`seite:${LIST}`],
       offer,
       events: unit?.events,
       failing: unit?.detailsFailing,
@@ -155,6 +158,10 @@ describe("Terminseite mit Detailseiten über mehrere Nächte (Plan 0070)", () =>
     const night = stock();
     const first = await night("2026-12-27", { detail: PERIOD, answer: isNew("2027-02-12") });
     expect(first.input).toContain(`## Seite 2: ${DETAIL}1 (html)\n## TEXT\n${PERIOD}`);
+    // für die Güteprüfung: Detailseiten getrennt vom Text der Einheit (Plan 0075, E1)
+    expect(first.seen?.text).toContain("## Seite 1");
+    expect(first.seen?.text).not.toContain(PERIOD);
+    expect(first.seen?.details).toEqual([{ url: `${DETAIL}1`, text: expect.stringContaining(PERIOD) }]);
     expect(first.days).toEqual(DAYS);
     expect(first.offer).toMatchObject({ endKnown: true, url: `${DETAIL}1`, sourceUrl: LIST });
 

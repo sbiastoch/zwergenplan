@@ -248,8 +248,9 @@ const ev = (
   title: string,
   from: string | string[],
   format: RawEvent["format"] = "kurs",
-): Pick<RawEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds"> => ({
+): Pick<RawEvent, "title" | "sourceUrl" | "venueId" | "schedule" | "format" | "age" | "keepIds"> => ({
   venueId: "v",
+  sourceUrl: "https://example.org/liste",
   title,
   format,
   schedule: {

@@ -121,6 +121,32 @@ export interface FetchedUnit {
   details?: readonly string[];
 }
 
+/** `fetch/einheiten.json` (Plan 0075, E1): je Anbieter und Einheit, was der Leser vor sich hatte */
+export const UnitTexts = z.record(
+  z.string(),
+  z.record(
+    z.string(),
+    z.object({ text: z.string(), details: z.array(z.object({ url: z.string(), text: z.string() })) }),
+  ),
+);
+export type UnitTexts = z.infer<typeof UnitTexts>;
+
+/** Einheiten ohne Text (ausgefallen, leer) fehlen; die übrigen eines Anbieters sind trotzdem da */
+export const unitTexts = (
+  inputs: Readonly<Record<string, Pick<FetchedProvider, "units">>>,
+  details: Readonly<Record<string, Readonly<Record<string, { pages: FetchedUnit["pages"] }>>>>,
+): UnitTexts =>
+  Object.fromEntries(
+    Object.entries(inputs).map(([id, { units }]) => [
+      id,
+      Object.fromEntries(
+        units.flatMap((u) =>
+          u.status === "ok" ? [[u.id, { text: u.text, details: [...(details[id]?.[u.id]?.pages ?? [])] }]] : [],
+        ),
+      ),
+    ]),
+  );
+
 /** Ergebnis des Abrufs eines Anbieters: Einheiten, Beilagen und was auf Anbieterebene bleibt (E2). */
 export interface FetchedProvider {
   /** Gesamtstatus des Abrufs wie früher (Bericht `hashes.json`, Ertragsbeweis des Entdeckens) */

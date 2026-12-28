@@ -20,6 +20,8 @@ import {
   type RawBatch,
   type RawEvent,
   rawExtracted,
+  type Version,
+  versionOf,
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
 import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
@@ -270,6 +272,8 @@ export interface BuildReport {
   errors: string[];
   /** Batch je vergebener ID, aus der Zuordnung dieses Laufs (nicht aus dem Altbestand; ID-Gate, Plan 0049, Nachtrag 2) */
   origins: Record<string, string>;
+  /** Fassungen, die dieser Lauf zu einem Angebot vereint hat, je weggefallener eine Zeile (Plan 0075, E1) */
+  joined: Array<{ id: string; kept: Version; dropped: Version }>;
   /** Hinweise: geschätzte Enden, weggefallene Events, Zusammenführungen, Übernahmen */
   notes: string[];
   /** Angebote, deren `category` aus den Themen abgeleitet ist (Übergang Plan 0037, E5; entfällt in Stufe C) */
@@ -294,7 +298,19 @@ export interface Candidate {
   keepId?: string | null;
   /** Herkunft eines Erbes aus der Dublettenregel (Plan 0061, E1.3); fehlt: Richter des ID-Gates */
   keepVia?: "dublette";
+  /** gelesener Titel, wenn der des Angebots angeglichen ist (`JoinedEvent.ownTitle`) */
+  ownTitle?: string | undefined;
+  /** Fassungen, die darin aufgegangen sind */
+  versions?: readonly Version[] | undefined;
 }
+
+const readAs = ({ offer, ownTitle }: Candidate): Version => versionOf({ ...offer, ownTitle });
+/** Was eine Fassung mitbringt, die in einer anderen aufgeht: sich selbst und ihre eigenen */
+const versionsWith = (kept: Candidate, dropped: Candidate): readonly Version[] => [
+  ...(kept.versions ?? []),
+  readAs(dropped),
+  ...(dropped.versions ?? []),
+];
 
 /**
  * Erbe beim Zusammenlegen zweier Kandidaten: Das erste gilt; zwei verschiedene heben sich auf (`null`), damit keine
@@ -598,6 +614,7 @@ export function dropSameSourceDuplicates(
     high.c = withKeep(
       {
         ...high.c,
+        versions: versionsWith(high.c, low),
         offer: withSessions(absorb(high.c.offer, low.offer), low.offer, outside),
       },
       mergeKeep(high.c, low, notes),
@@ -718,6 +735,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     notes: [],
     derivedCategories: 0,
     origins: {},
+    joined: [],
   };
   const { notes } = report;
   /** Angebote mit abgeleiteter Kategorie je Anbieter (Plan 0037, E5) */
@@ -747,6 +765,8 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
           label,
           batch: name,
           derivedCategory: e.category === undefined,
+          ownTitle: e.ownTitle,
+          versions: e.versions,
           ...(keepId === undefined ? {} : { keepId }),
         });
       }
@@ -779,7 +799,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     let offer = best.offer;
     let keep = best;
     for (const other of rest) {
-      keep = withKeep(keep, mergeKeep(keep, other, notes));
+      keep = { ...withKeep(keep, mergeKeep(keep, other, notes)), versions: versionsWith(keep, other) };
       // `category` bleibt die von `best`: ranghöhere Quelle, bei gleichem Rang das frühere Event (Plan 0037, E6)
       offer = absorb(offer, other.offer);
       if (other.rank !== best.rank) {
@@ -800,7 +820,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
         );
       }
     }
-    merged.push({ ...withKeep(best, keep.keepId), offer });
+    merged.push({ ...withKeep(best, keep.keepId), offer, versions: keep.versions });
   }
 
   // 4. Dubletten über Titel hinweg: gleicher Anbieter/Ort/Beginn, ähnlicher Titel, rangniedere Quelle entfällt
@@ -817,6 +837,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     if (!high) return true;
     // `category` bleibt die von `high` (Plan 0037, E6), nur die Themen werden vereinigt
     high.offer = absorb(high.offer, low.offer);
+    high.versions = versionsWith(high, low);
     const keepId = mergeKeep(high, low, notes);
     if (keepId !== undefined) high.keepId = keepId;
     notes.push(`${low.label}: Dublette von ${high.label} (ranghöhere Quelle) – entfällt`);
@@ -837,7 +858,9 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
   });
   assigned.offers.forEach((o, i) => {
     const c = deduped.kept[assigned.sources[i] ?? -1];
-    if (c) report.origins[o.id] = c.batch;
+    if (!c) return;
+    report.origins[o.id] = c.batch;
+    for (const dropped of c.versions ?? []) report.joined.push({ id: o.id, kept: readAs(c), dropped });
   });
   const restingById = new Map(resting.map((e) => [e.id, e] as const));
   const wording = {

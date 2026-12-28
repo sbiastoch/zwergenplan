@@ -1,6 +1,6 @@
 # Plan 0075 – Güte der Daten messen
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-27
 Bezug:
 - Pläne 0073 (`docs/plans/0073-listen-ganz-lesen.md`) und 0074 (`docs/plans/0074-kursseiten.md`): Ihre Abnahme nutzt dieses Werkzeug. **Dieser Plan kommt vor beiden.**

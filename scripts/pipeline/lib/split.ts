@@ -284,7 +284,10 @@ export function splitInput(text: string, maxChars: number, layout: InputLayout):
   return { parts: parts.map((part) => part.map((r) => r.shown).join("\n")), notes };
 }
 
-type Mergeable = Pick<JoinedEvent, "title" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "others">;
+type Mergeable = Pick<
+  JoinedEvent,
+  "title" | "ownTitle" | "sourceUrl" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "others" | "versions"
+>;
 
 /** Fenster für den Vergleich der Termine (wie `validateRaw`: Kurse mit allen Terminen, sonst ab Horizontbeginn). */
 export interface MergeWindow {
@@ -405,7 +408,7 @@ export function mergeParts<T extends Mergeable>(
         drop(e, twin);
         continue;
       }
-      const kept = twin ? { ...e, title: twin.e.title } : e;
+      const kept = twin ? { ...e, title: twin.e.title, ownTitle: e.title } : e;
       if (twin) notes.push(`${label} unter dem Titel „${twin.e.title}“ aus ${twin.part} (Termine vereinigt)`);
       events.push(kept);
       from.push(p);
