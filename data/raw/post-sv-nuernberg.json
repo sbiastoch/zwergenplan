@@ -15,7 +15,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "95 € (Mitglieder), 180 € (Nicht-Mitglieder), Sonderpreis 40 €",
-     "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+     "url": "https://post-sv.de/detailansicht/?kursid=afda1c00-b579-48c2-838c-50ed9d6fc4ac",
      "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
      "category": "wasser",
      "age": {
@@ -34,7 +34,14 @@
       "start": "10:45",
       "end": "11:15",
       "from": "2027-01-15",
-      "until": "2027-04-09"
+      "until": "2027-04-09",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-12",
+       "2027-03-26",
+       "2027-04-02"
+      ]
      }
     },
     {
@@ -49,7 +56,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "95 € (Mitglieder), 180 € (Nicht-Mitglieder), Sonderpreis 40 €",
-     "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+     "url": "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5",
      "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
      "category": "wasser",
      "age": {
@@ -68,17 +75,24 @@
       "start": "11:15",
       "end": "11:45",
       "from": "2027-01-15",
-      "until": "2027-04-09"
+      "until": "2027-04-09",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-12",
+       "2027-03-26",
+       "2027-04-02"
+      ]
      }
     }
    ],
-   "inputHash": "df24cff593bd5d0243980c45df8c8a1982ace9d10eaa499d82d18d8d2d587680",
+   "inputHash": "f67c9f83602845ec6644d7fc1adbfee7051849924ebb110399393cdb8e6ea983",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:37:52+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T10:42:55+01:00",
+   "changedAt": "2026-12-28T10:42:55+01:00",
    "read": {
-    "whole": "2026-12-28T10:37:52+01:00",
+    "whole": "2026-12-28T10:42:55+01:00",
     "excerpt": "261e4650f59b88fa",
     "lines": "U-RnoMwB7KFTws4lfiQ2GweA2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-Q2GweAMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J8pzxSYVbTF8tNMS-GKWBXd8f287xiVWlC_ljwIYFGTTJzg3pm3cQSKVbTF8t2-J_tVWBXd8f287xiVHVcQIQ07hCn8TJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "26,34",
@@ -87,8 +101,8 @@
      "31-38"
     ],
     "details": {
-     "https://post-sv.de/detailansicht/?kursid=afda1c00-b579-48c2-838c-50ed9d6fc4ac": "6HMjKzYt",
-     "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5": "lqxc4MWQ"
+     "https://post-sv.de/detailansicht/?kursid=afda1c00-b579-48c2-838c-50ed9d6fc4ac": "enA9CMCU",
+     "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5": "I3McSKQi"
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
@@ -181,16 +195,16 @@
    "inputHash": "9a466586f77307a61aef0917eec68905b81949a8a3559669431c0771d6be38f1",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:37:52+01:00",
-   "changedAt": "2026-12-28T10:37:52+01:00",
+   "checkedAt": "2026-12-28T10:42:55+01:00",
+   "changedAt": "2026-12-28T10:42:55+01:00",
    "read": {
-    "whole": "2026-12-28T10:37:52+01:00",
+    "whole": "2026-12-28T10:42:55+01:00",
     "excerpt": "a90c5297ef51baf9",
     "lines": "KfEzqXwB7KFTqyKPZW9ZTFq21p-uFmTq8YVPqF4Y0U4E0kxSmghd2F53uf3zkuEid-9ZTFq2MlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J9ZTFq2VbTF8tI-5sdMdsk60VIr3eJOq8tPCkwIYFGTTJzg3p9ZTFq2VbTF8tFP_ngodsk60VIr3eJO8ckUDI07hCn8TJzg3p9ZTFq2VbTF8tbrzSu6sVxNqoACFeZDc9ZzoKwIYFGTTJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,33,41",
     "at": [
-     "5-6,22-29",
-     "5-6,38-45"
+     "22-28",
+     "38-45"
     ],
     "other": {
      "ab-3": "30-37"
@@ -208,13 +222,16 @@
    "inputHash": "6859b22bdae557c9f26f280641bb08671c3fc973bdb3c9723cbe76b1fd8b2f8e",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T10:37:52+01:00",
+   "checkedAt": "2026-12-28T10:42:55+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T10:37:52+01:00",
+    "whole": "2026-12-28T10:42:55+01:00",
     "excerpt": "837c59a3cc7ffb89",
     "lines": "OXloApwB7KFT-nP5zNPSanxW2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-PSanxWMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5JY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
-    "at": []
+    "at": [],
+    "other": {
+     "ohne-termin": "14-21"
+    }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
@@ -496,27 +513,27 @@
    "inputHash": "2d4fcba32a52a230bc7a5ff602327bf4e2e2920988dc4d2b969acb87d337d5bd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:37:52+01:00",
+   "checkedAt": "2026-12-28T10:42:55+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-28T10:42:55+01:00",
     "excerpt": "ed27c430651a10ea",
     "lines": "xY20KywB7KFTwqlY1Zj7aHE_RVBCGL4AuoIuT3wIxhx7kYdbnzchWxbLxv6mRL3x7AiH_8TiQyiAyKd_CVQp4E0kxSmghd2FTkyTfgj7aHE_KzLy5l4aMxqtcS9JWZcHKx1OboW396dIZ6Nha3ZA6evuL4rL4aMxqtTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5J4aMxqt9hbybVx5YXC1WBXd8fRxSAr0TJzg3pn9yn1uTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5J5eiLxB_Vl-0T32rXhadsk60VL8pWYnTJzg3psEKxkW_Vl-0TbrzSu6wuECyhL8pWYnTJzg3psEKxkW_Vl-0TI-5sdMwuECyhc9ZzoKTJzg3psEKxkW3UywyYyFJVOdwuECyhq8tPCkTJzg3psEKxkW9hbybVyFJVOdsVxNqoL8pWYnTJzg3psEKxkWMoqXCcyFJVOdWBXd8fq8tPCkTJzg3psEKxkW9hbybVyFJVOdtwP8auoA6M7ATJzg3pcHKx1OTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JcHKx1O3UywyYBf2PFLwuECyh73E6hoTJzg3pcHKx1OES897TNMS-GKwuECyhyz0CflTJzg3pcHKx1OSaFoK8NMS-GKdsk60V8ckUDITJzg3pcHKx1O9hbybVNMS-GKdsk60V8ckUDITJzg3pcHKx1OQHtiMvBf2PFLsVxNqoataevMTJzg3pcHKx1O_Vl-0TNMS-GKWBXd8f8ckUDITJzg3pcHKx1OMoqXCcNMS-GKWBXd8f73E6hoTJzg3pcHKx1O5byMfARLxrp9twP8auRxSAr0TJzg3pcHKx1O3wY8NkBf2PFLtwP8auataevMTJzg3pcHKx1O5byMfAEHT95etwP8auyz0CflTJzg3pcHKx1O_Vl-0TNMS-GKsVxNqoq8tPCkTJzg3pcHKx1O5byMfANMS-GKwuECyhataevMTJzg3pcHKx1O2Vur10NMS-GKwuECyh8ckUDITJzg3pcHKx1O9hbybVNMS-GKtwP8auStRCWuTJzg3pVowDu_TDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5Jow_H0PES897Tx5YXC1wuECyhaRVvk6TJzg3pow_H0P3UywyYTic-mzwuECyhRxSAr0TJzg3pow_H0P3UywyYfb3hRVwuECyhyz0CflTJzg3pow_H0PNHKaM-Bf2PFLwuECyhYwjsYFTJzg3pow_H0PNHKaM--WnKdnwuECyhe2LeQ0TJzg3pow_H0PSaFoK8-WnKdndsk60VMVrzSQTJzg3pow_H0P9hbybVx5YXC1dsk60V16RppgTJzg3pow_H0P9ODoZL-WnKdnsVxNqoq8tPCkTJzg3pow_H0P9ODoZLP_GZmYsVxNqo73E6hoTJzg3pow_H0PAt7qmOBf2PFLsVxNqoataevMTJzg3pow_H0PAt7qmO-WnKdnsVxNqoyM_00RTJzg3pow_H0PdnAN1bBf2PFLsVxNqoataevMTJzg3pow_H0PdnAN1b-WnKdnsVxNqoyM_00RTJzg3pow_H0P_Vl-0Tx5YXC1WBXd8fataevMTJzg3pow_H0P3wY8Nkx5YXC1twP8auyM_00RTJzg3pow_H0P5byMfA2-J_tVtwP8auaRVvk6TJzg3pow_H0PQHtiMvx5YXC1sVxNqoyM_00RTJzg3pow_H0PMoqXCcx5YXC1WBXd8fRxSAr0TJzg3pow_H0PDDM-RJiM6r-8WBXd8fRxSAr0TJzg3pdIZ6NhTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JdIZ6Nh5byMfAyHOJQDdsk60VRxSAr0TJzg3psQM7NyTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JvuL4rL5byMfAbbKPhmWBXd8fKtIs5eTJzg3pvuL4rL5byMfAbbKPhmWBXd8fJ3iN-tTJzg3pa3ZA6eTDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JxDWEtUWPN5lICt4EB_twP8auqJ06y8TJzg3pNbrfsS6xLmXgx9uLq3WBXd8fJ3iN-tTJzg3p6G43dp2ffwINe7-azbWBXd8fVK5WCmTJzg3pt9KvVS4vI_5HXSGz_WpZhFklV8czJlTJzg3pKbmCCd9hbybVaalFgOWBXd8fJSMWWmTJzg3pMfbiVGVbTF8tXSGz_Wdsk60Ve2LeQ0TJzg3pTrSEmU9hbybVyFJVOdtwP8auoA6M7ATJzg3pDDq8OzVbTF8tlqdeOvdsk60VataevMTJzg3pOsNmCHLvyVH2qBRSxN2JmFVpGaoOoMs_TaV-cdxEGxQlJKYmNRSs9hSupRBYO3odF9o0D2FQOc09MmeF8-x-Fh8ycab9cvbR92Zl1cOc09MmP9ujXwFh8ycapcKy3CXieP6mOc09Mma4ayc_1HNeOiTgdAhWtJNYlMeQJpm-H_V6Kd2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "37,50,56,62,68,74,80,86,99,105,111,117,123,129,135,141,147,153,159,165,171,177,190,196,202,208,214,220,226,232,238,244,250,256,262,268,274,280,286,292,298,311,324,330,343,349,355,361,367,373,379,385",
     "at": [
-     "5,7-8,40,47-52,389-391",
-     "5,7-8,40,53-58,389-391",
-     "5,7-8,40,59-64,389-391",
-     "5,7-8,40,65-70,389-391",
-     "5,7-8,40,71-76,389-391",
-     "5,7-8,40,83-88,376-381,389-391",
-     "5,7-8,40,77-82,389-391",
-     "5,7-8,138-143,389-391"
+     "47-52",
+     "53-58",
+     "59-64",
+     "65-70",
+     "71-76",
+     "83-88,376-381",
+     "77-82",
+     "138-143"
     ],
     "other": {
      "ab-3": "34-39,96-137,144-179,301-375,382-387",
      "ohne-kind": "180-300",
-     "vorbei": "395-410",
+     "vorbei": "396-410",
      "kein-kinderangebot": "19,392-394"
     }
    },
@@ -560,15 +577,15 @@
    "inputHash": "327d938bf1e292cb55bdc9c4ced311f94015c5df3d9c3b10220fcf7e2517d0be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:37:52+01:00",
+   "checkedAt": "2026-12-28T10:42:55+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-28T10:42:55+01:00",
     "excerpt": "ed27c430651a10ea",
     "lines": "p_dWoTwB7KFT5w_OBGsev-aElwwkI2qF4Y0UgVJ6cPiH_8TiQyiAyKd_CVQp4E0kxSPL5wrFEQewAwZuWldZsev-aETDlZT5HMwK3ESCuY4W5fNfVMMX8KaeRZid5JmjfLXJ6xLmXgbrzSu6dsk60Vq8tPCkTJzg3pmjfLXJ6xLmXgbrzSu6dsk60Vq8tPCkTJzg3puDO0ZJMcy6nwb-BFNB7zTZPzHb00ozVcSEzs1hZh252-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,31",
     "at": [
-     "4-5,22-33,39-40"
+     "5,15,19-33,39-40"
     ]
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"

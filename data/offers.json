@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:38:52+01:00",
+  "generatedAt": "2026-12-28T10:44:55+01:00",
   "horizon": {
     "from": "2026-12-28",
     "to": "2027-12-28"
@@ -29239,7 +29239,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe. Probetraining über das Onlineformular auf der Seite oder per Mail an traumtaenzer@post-sv.de vereinbaren.",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/abteilungen/tanz/baby-dance/",
       "sourceUrl": "https://post-sv.de/abteilungen/tanz/baby-dance/",
@@ -29488,9 +29488,9 @@
       "availability": {
         "status": "frei",
         "note": "9 freie Plätze laut Detailseite; Anmeldung über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
-      "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+      "url": "https://post-sv.de/detailansicht/?kursid=afda1c00-b579-48c2-838c-50ed9d6fc4ac",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
       "sessions": [
         {
@@ -29508,11 +29508,6 @@
         {
           "start": "2027-02-05T10:45:00+01:00",
           "end": "2027-02-05T11:15:00+01:00"
-        },
-        {
-          "start": "2027-02-12T10:45:00+01:00",
-          "end": "2027-02-12T11:15:00+01:00",
-          "maybeOff": "Frühjahrsferien"
         },
         {
           "start": "2027-02-19T10:45:00+01:00",
@@ -29533,16 +29528,6 @@
         {
           "start": "2027-03-19T10:45:00+01:00",
           "end": "2027-03-19T11:15:00+01:00"
-        },
-        {
-          "start": "2027-03-26T10:45:00+01:00",
-          "end": "2027-03-26T11:15:00+01:00",
-          "maybeOff": "Karfreitag"
-        },
-        {
-          "start": "2027-04-02T10:45:00+02:00",
-          "end": "2027-04-02T11:15:00+02:00",
-          "maybeOff": "Osterferien"
         },
         {
           "start": "2027-04-09T10:45:00+02:00",
@@ -29570,9 +29555,9 @@
       "availability": {
         "status": "ausgebucht",
         "note": "ausgebucht; Anfragen über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
-      "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
+      "url": "https://post-sv.de/detailansicht/?kursid=d6f54e59-a9f9-465f-984c-3e5ea7b8c7d5",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
       "sessions": [
         {
@@ -29590,11 +29575,6 @@
         {
           "start": "2027-02-05T11:15:00+01:00",
           "end": "2027-02-05T11:45:00+01:00"
-        },
-        {
-          "start": "2027-02-12T11:15:00+01:00",
-          "end": "2027-02-12T11:45:00+01:00",
-          "maybeOff": "Frühjahrsferien"
         },
         {
           "start": "2027-02-19T11:15:00+01:00",
@@ -29615,16 +29595,6 @@
         {
           "start": "2027-03-19T11:15:00+01:00",
           "end": "2027-03-19T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-26T11:15:00+01:00",
-          "end": "2027-03-26T11:45:00+01:00",
-          "maybeOff": "Karfreitag"
-        },
-        {
-          "start": "2027-04-02T11:15:00+02:00",
-          "end": "2027-04-02T11:45:00+02:00",
-          "maybeOff": "Osterferien"
         },
         {
           "start": "2027-04-09T11:15:00+02:00",
@@ -29652,7 +29622,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -29906,7 +29876,7 @@
       "availability": {
         "status": "frei",
         "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/detailansicht/?kursid=9284af51-abfc-4fb0-9916-924d4134e65a",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
@@ -29974,7 +29944,7 @@
       "availability": {
         "status": "frei",
         "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/detailansicht/?kursid=ca3a2115-e0ae-4172-b1d4-442c4f8c5e12",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
@@ -30041,7 +30011,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30290,7 +30260,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30543,7 +30513,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30796,7 +30766,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31045,7 +31015,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31294,7 +31264,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31548,7 +31518,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:37:52+01:00"
+        "checkedAt": "2026-12-28T10:42:55+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
