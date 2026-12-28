@@ -16,11 +16,13 @@
       "!tests/fixtures/pipeline/api",
       "!docs/design",
       "!data/oepnv",
+      "!data/netze",
       "!data/raw",
       "!data/ruhend.json",
       "!data/discover",
       "!evals/cases",
-      "!tests/fixtures/oepnv"
+      "!tests/fixtures/oepnv",
+      "!tests/fixtures/netze"
     ]
   },
   "formatter": {

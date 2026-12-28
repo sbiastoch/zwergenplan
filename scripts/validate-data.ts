@@ -1,5 +1,5 @@
 /**
- * Prüft den Datenbestand (Schema + Invarianten), den Fahrplanauszug für die Wegzeit (Plan 0009), den Zustand
+ * Prüft den Datenbestand (Schema + Invarianten), die Fahrplanauszüge je Netz (Plan 0009; Plan 0078), den Zustand
  * je Anbieter in data/raw (Plan 0032, E5), den Zustand des Entdeckens in data/discover (E7) und die ruhenden Angebote
  * in data/ruhend.json (Plan 0061, E2).
  *   --against-deployed   zusätzlich Plausibilität gegen den LIVE deployten Stand (ADR 0002)
@@ -8,8 +8,17 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { SITE_URL } from "../site.config.ts";
 import { checkPlausibility, type DeployedSummary } from "../src/domain/dataset.ts";
+import { NETWORK_IDS } from "../src/domain/regions.ts";
 import { berlinIsoDate } from "../src/domain/time.ts";
-import { dataSource, loadDataset, loadTimetable, ROOT, TIMETABLE_REQUIRED, timetableIssues } from "./lib/load-data.ts";
+import {
+  dataSource,
+  hiddenNetworkIssues,
+  loadDataset,
+  loadTimetable,
+  ROOT,
+  TIMETABLE_REQUIRED,
+  timetableIssues,
+} from "./lib/load-data.ts";
 import { EXTRACT_KEY_PARTS } from "./pipeline/io/extract.ts";
 import { DiscoverState, reservedConflicts } from "./pipeline/lib/discover-state.ts";
 import { hasResultFor, promptHash } from "./pipeline/lib/eval-score.ts";
@@ -155,15 +164,17 @@ function evalWarnings(): string[] {
 const now = new Date();
 const fixture = source === "fixture";
 const plausibility = checkPlausibility(result.summary, deployed, { fixture, now });
-const timetable = loadTimetable(source);
-const timetableCheck = timetableIssues(timetable, { required: TIMETABLE_REQUIRED });
+// ein Auszug je Netz, alle Pflicht (Plan 0078)
+const timetables = NETWORK_IDS.map((network) => ({ network, load: loadTimetable(source, network) }));
+const timetableChecks = timetables.map(({ load }) => timetableIssues(load, { required: TIMETABLE_REQUIRED }));
 // Kennungen der Einheiten je Anbieter eindeutig (Plan 0048, E1)
 const unitIssues = result.providers.flatMap((p) =>
   p.role === "anbieter" ? duplicateUnitIds(p).map((id) => `data/providers.yaml ${p.id}: Seite doppelt (${id})`) : [],
 );
 const errors = [
+  ...hiddenNetworkIssues(result.providers),
   ...plausibility.errors,
-  ...timetableCheck.errors,
+  ...timetableChecks.flatMap((c) => c.errors),
   ...rawIssues(),
   ...discoverIssues(),
   ...unitIssues,
@@ -172,8 +183,10 @@ const errors = [
 ];
 const warnings = [
   ...plausibility.warnings,
-  ...timetableCheck.warnings,
-  ...(timetable.kind === "ok" ? timetableWarnings(timetable.timetable.source, now, { fixture }) : []),
+  ...timetableChecks.flatMap((c) => c.warnings),
+  ...timetables.flatMap(({ network, load }) =>
+    load.kind === "ok" ? timetableWarnings(load.timetable.source, now, { fixture, network }) : [],
+  ),
   ...evalWarnings(),
 ];
 for (const w of warnings) console.log(`::warning::${w}`);
@@ -184,7 +197,11 @@ if (errors.length > 0) {
 console.log(
   `✓ Daten (${source}) gültig: ${result.summary.offers} Angebote, ${result.summary.providers} Anbieter` +
     (deployed ? ` (deployt: ${deployed.offers})` : "") +
-    (timetable.kind === "ok"
-      ? `, Fahrplanauszug ${timetable.timetable.serviceDay} (${timetable.timetable.trips.length} Fahrten)`
-      : ""),
+    timetables
+      .map(({ network, load }) =>
+        load.kind === "ok"
+          ? `, Fahrplanauszug ${network} ${load.timetable.serviceDay} (${load.timetable.trips.length} Fahrten)`
+          : "",
+      )
+      .join(""),
 );

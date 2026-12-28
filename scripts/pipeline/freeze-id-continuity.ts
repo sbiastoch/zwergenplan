@@ -31,7 +31,7 @@ import { parse, stringify } from "yaml";
 import { OffersFile, ProvidersFile } from "../../src/domain/schema.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { ROOT } from "./io/files.ts";
-import { loadFreeDays } from "./io/holidays.ts";
+import { freeDaysIn } from "./io/holidays.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { RestingFile } from "./lib/resting.ts";
 
@@ -53,7 +53,7 @@ const offers = show(commit, "data/offers.json");
 const after = OffersFile.parse(JSON.parse(offers));
 const today = after.horizon.from;
 const span = nightlyWindow(today).freeDaysSpan;
-const freeDays = await loadFreeDays(span.from, span.to);
+const freeDays = await freeDaysIn("vgn")(span.from, span.to);
 
 const raws: Record<string, unknown> = {};
 for (const f of run("ls-tree", "--name-only", `${commit}:data/raw`)

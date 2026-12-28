@@ -17,7 +17,7 @@ import {
 import type { InstallState, PushCapability } from "./pwa.ts";
 import { LIMIT_MINUTES } from "./reach.ts";
 import type { Region } from "./regions.ts";
-import { REGIONS } from "./regions.ts";
+import { PUBLIC_REGIONS, REGIONS } from "./regions.ts";
 import { FIXTURE_NOW, fixtureOffer, fixtureSiteOffers } from "./test-fixtures.ts";
 
 // Läuft absichtlich in America/Los_Angeles (vitest.config.ts): Kalenderlogik muss in Berlin rechnen.
@@ -77,9 +77,14 @@ describe("appStepParts und onboardingSteps (E1)", () => {
 });
 
 describe("cityChoices (E5)", () => {
-  it("Nürnberg und Fürth: zwei Kacheln nach Einwohnern, kein Dropdown (Plan 0036)", () => {
+  it("zeigt nur öffentliche Netze: Düsseldorf erst mit dem Schalter (Plan 0078, E7)", () => {
+    expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual(["Nürnberg", "Fürth"]);
+  });
+
+  it("Düsseldorf, Nürnberg und Fürth: drei Kacheln nach Einwohnern, kein Dropdown (Plan 0036; Plan 0039, E8)", () => {
     expect(cityChoices(REGIONS)).toEqual({
       tiles: [
+        { id: "duesseldorf", name: "Düsseldorf" },
         { id: "nuernberg", name: "Nürnberg" },
         { id: "fuerth", name: "Fürth" },
       ],

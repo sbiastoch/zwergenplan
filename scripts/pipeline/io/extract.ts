@@ -11,7 +11,7 @@ import type { Extractor } from "../lib/extract.ts";
 import { linesOf } from "../lib/passages.ts";
 import { runReading } from "../lib/run-reading.ts";
 import { PART_MAX_CHARS } from "../lib/split.ts";
-import { loadFreeDays } from "./holidays.ts";
+import type { FreeDaysLoader } from "./holidays.ts";
 import { callLlm, EFFORTS, type Effort, type LlmOptions } from "./llm.ts";
 
 export type {
@@ -48,7 +48,7 @@ export interface ExtractorOptions {
   /** für Tests: Fake-CLI und ihre Umgebung (`callLlm`), Ferien ohne Netz */
   bin?: string;
   env?: NodeJS.ProcessEnv;
-  freeDays?: typeof loadFreeDays;
+  freeDays: FreeDaysLoader;
 }
 
 /** Fallback-Modell der Extraktion (E4): `LLM_MODEL_FALLBACK`, sonst Sonnet. */
@@ -80,13 +80,13 @@ export function extractModelOf(env: NodeJS.ProcessEnv): { model: string; effort:
   return { model: env["LLM_MODEL_EXTRACT"] ?? "haiku", effort: effortOf(env) };
 }
 
-export function createExtractor(opts: ExtractorOptions = {}): Extractor {
+export function createExtractor(opts: ExtractorOptions): Extractor {
   const fromEnv = extractModelOf(process.env);
   const model = opts.model ?? fromEnv.model;
   const effort = opts.effort ?? fromEnv.effort;
   const fallbackModel = opts.fallbackModel ?? fallbackModelOf(process.env);
   const partMaxChars = opts.partMaxChars ?? PART_MAX_CHARS;
-  const loadDays = opts.freeDays ?? loadFreeDays;
+  const loadDays = opts.freeDays;
   const llmOpts: LlmOptions = { ...(opts.bin ? { bin: opts.bin } : {}), ...(opts.env ? { env: opts.env } : {}) };
   // Ferien je Stichtag einmal laden; weit genug für laufende Kurse mit vergangenen Terminen (wie der Build des Nachtlaufs)
   const freeDaysCache = new Map<string, Promise<Record<string, string>>>();

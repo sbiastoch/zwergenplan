@@ -4,7 +4,7 @@
  * Seite und Programmseiten der zweiten Runde. Eigenes Modul, weil `lib/discover.ts` schon über 1000 Zeilen hat; es
  * importiert nichts aus `lib/discover.ts` (kein Zyklus).
  */
-import { REGION_IDS, REGIONS, type RegionId } from "../../../src/domain/regions.ts";
+import { networkOf, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
 import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
 import { forUnderThree } from "./eval-discover.ts";
 import type { FindPage } from "./site-crawl.ts";
@@ -25,10 +25,13 @@ export const regionLine = (region: RegionId): string =>
  * „Weitere Regionen: Fürth (Gebiet: …)“: Ein Ort im Gebiet einer anderen Region zählt beim Aufnehmen auch, der Eintrag
  * bekommt dann deren Region (S3-Korrekturen, K3.2; ADR 0029, Nachtrag 2026-12-12)
  */
-const otherRegionsLine = (region: RegionId): string =>
-  `Weitere Regionen: ${REGION_IDS.filter((r) => r !== region)
-    .map((r) => `${REGIONS[r].name} (Gebiet: ${REGIONS[r].territory.label})`)
-    .join("; ")}`;
+const otherRegionsLine = (region: RegionId): string[] => {
+  const others = regionsOf(networkOf(region)).filter((r) => r !== region);
+  if (others.length === 0) return [];
+  return [
+    `Weitere Regionen: ${others.map((r) => `${REGIONS[r].name} (Gebiet: ${REGIONS[r].territory.label})`).join("; ")}`,
+  ];
+};
 
 /** Kandidat, wie `Find` in `lib/discover.ts` (strukturell, sonst entstünde ein Zyklus) */
 interface FindLike {
@@ -80,7 +83,7 @@ export function assessPagesMessage(
     .map((l) => `${l.label.replace(/\s+/g, " ").slice(0, 80)} -> ${l.url}`);
   return [
     regionLine(region),
-    otherRegionsLine(region),
+    ...otherRegionsLine(region),
     `Kandidat: ${find.name} (gefunden über ${find.quelle}: ${find.warum})`,
     `Abgerufene Seiten: ${pages.length} (Fund-Seite zuerst)`,
     ...sections,

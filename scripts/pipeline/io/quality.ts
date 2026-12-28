@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
 import { withFoundVenues } from "../../../src/domain/found-venues.ts";
-import { REGIONS, type RegionId, regionList } from "../../../src/domain/regions.ts";
+import { networkOf, REGIONS, type RegionId, regionList } from "../../../src/domain/regions.ts";
 import { type Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { nightlyWindow } from "../lib/build-offers.ts";
@@ -60,7 +60,7 @@ import { NightlyReport } from "../lib/report.ts";
 import { samePage } from "../lib/url.ts";
 import type { fetchDetail } from "./fetch-inputs.ts";
 import { ROOT, readCatalog, readJson, readRawDir, writeJson } from "./files.ts";
-import { loadFreeDays } from "./holidays.ts";
+import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
 import { callLlm, type Effort, type LlmOptions } from "./llm.ts";
 
 const promptFile = (name: string) => fileURLToPath(new URL(`../prompt/${name}.md`, import.meta.url));
@@ -204,11 +204,7 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
 }
 
 /** Liest den Ordner eines Laufs (E1): `raw/`, `offers.json`, `providers.yaml`, `fetch/einheiten.json` */
-async function readRun(
-  dir: string,
-  region: RegionId | undefined,
-  freeDaysOf: typeof loadFreeDays,
-): Promise<QualityRun> {
+async function readRun(dir: string, region: RegionId | undefined, freeDaysOf: FreeDaysLoader): Promise<QualityRun> {
   const need = (name: string) => {
     const file = join(dir, name);
     if (!existsSync(file)) throw new Error(`${file} fehlt; ein Lauf legt die Datei seit Plan 0075 ab`);
@@ -290,7 +286,7 @@ export interface QualityOptions extends JudgeSetup {
   region?: RegionId;
   selection: Selection;
   /** für Tests: ohne Netz */
-  freeDays?: typeof loadFreeDays;
+  freeDays?: FreeDaysLoader;
   fetchDetail?: typeof fetchDetail;
 }
 
@@ -310,7 +306,7 @@ async function draw(o: QualityOptions, run: QualityRun, gaps: Gap[]): Promise<Dr
     return { offers: run.offers.filter((x) => ids.has(x.id)), gaps: [], gone: [], label: `${ids.size} genannte` };
   }
   if (s.kind === "gegen") {
-    const before = await readRun(s.dir, o.region, o.freeDays ?? loadFreeDays);
+    const before = await readRun(s.dir, o.region, o.freeDays ?? freeDaysIn(networkOf(o.region ?? "nuernberg")));
     const old = new Set(gapsOf(standOf(before).views).map((g) => g.key));
     const { changed, gone } = diffRuns(run, before);
     return {
@@ -352,7 +348,7 @@ export interface QualityOutcome {
 
 export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
   const started = performance.now();
-  const run = await readRun(o.dir, o.region, o.freeDays ?? loadFreeDays);
+  const run = await readRun(o.dir, o.region, o.freeDays ?? freeDaysIn(networkOf(o.region ?? "nuernberg")));
   const stand: Stand = standOf(run);
   const allGaps = gapsOf(stand.views);
   const drawn = await draw(o, run, allGaps);

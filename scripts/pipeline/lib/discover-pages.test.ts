@@ -47,6 +47,11 @@ describe("Nachricht ans Bewerten mit allen Seiten (Plan 0050, E4.2)", () => {
     expect(m).not.toMatch(/RÜCKMELDUNG/);
   });
 
+  it("keine Zeile zu weiteren Regionen, wenn das Netz nur eine hat (Plan 0078)", () => {
+    const m = assessPagesMessage(find, [page("https://k.example.net/", "Start")], "duesseldorf");
+    expect(m).toMatch(/^Region: Düsseldorf \(Gebiet: Stadt Düsseldorf\)\n\nKandidat: /);
+  });
+
   it("je Seite höchstens 15 000 Zeichen, zusammen höchstens 150 000; übrige Seiten mit Hinweis ausgelassen", () => {
     const pages = Array.from({ length: 12 }, (_, i) => page(`https://k.example.net/s${i}`, "x".repeat(20_000)));
     const m = assessPagesMessage(find, pages, "nuernberg");

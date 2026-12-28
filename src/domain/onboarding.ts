@@ -63,7 +63,7 @@ export function onboardingSteps(install: InstallState, push: PushCapability): St
  * Rest im Dropdown „Weitere Städte“. Generisch, damit Tests eigene Regionen ohne Cast nutzen.
  */
 export function cityChoices<K extends string>(
-  regions: Readonly<Record<K, Region>>,
+  regions: Readonly<Partial<Record<K, Region>>>,
   maxTiles = 4,
 ): { tiles: { id: K; name: string }[]; more: { id: K; name: string }[] } {
   const sorted = byPopulation(regions).map(({ id, name }) => ({ id, name }));

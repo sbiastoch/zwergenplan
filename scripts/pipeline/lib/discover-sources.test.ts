@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { REGION_IDS } from "../../../src/domain/regions.ts";
+import { REGION_IDS, regionsOf } from "../../../src/domain/regions.ts";
 import { type Anbieter, type Provider, ProvidersFile } from "../../../src/domain/schema.ts";
 import type { Find } from "./discover.ts";
 import { DISCOVER_SOURCES, isPlatformUse, knownAsHints, SourceUse, usesSource } from "./discover-sources.ts";
@@ -28,12 +28,16 @@ describe("Quellen je Region (Plan 0050, E2)", () => {
   });
 
   it("Nürnberg und Fürth: die Quellen von heute plus kikudoo; Navigator gilt nur in NRW", () => {
-    for (const region of REGION_IDS) {
+    for (const region of regionsOf("vgn")) {
       for (const q of ["klaerfall", "sammelkalender", "linkliste", "kikudoo"] as const)
         expect(usesSource(region, q)).toBe(true);
       expect(usesSource(region, "navigator")).toBe(false);
       expect(DISCOVER_SOURCES[region].filter(isPlatformUse).map((u) => u.quelle)).toEqual(["kikudoo"]);
     }
+  });
+
+  it("Düsseldorf: Navigator und kikudoo", () => {
+    expect(DISCOVER_SOURCES.duesseldorf.filter(isPlatformUse).map((u) => u.quelle)).toEqual(["navigator", "kikudoo"]);
   });
 });
 

@@ -188,7 +188,7 @@ Modell, Prompt und Schema prüft die Fixture der ID-Kontinuität nicht, denn sie
 
 ## 6. Region starten
 
-Eine neue Region ist ein eigener Plan (Muster: Plan 0036 Fürth, ADR 0029). Code-Teil: Eintrag in `src/domain/regions.ts` mit bbox (in `NUERNBERG_BBOX`), Einwohnern mit Quelle, `kreis` (Startgebiet der Wegzeit), `territory` (Gebiet fürs Entdecken: Gemeinden und Kreise laut Nominatim, Label für den Prompt; Plan 0050, S2c) und Platz in `REGION_IDS` (spezifischere Region vor der umfassenden, denn in dieser Reihenfolge läuft das Entdecken); Stadtteile in `src/domain/districts.ts` (jeder braucht einen Zugangshalt, `pnpm data:build` prüft das); Texte. Außerhalb Bayerns oder des VGN zusätzlich Ferien und Fahrplan (`docs/ideas.md`). Steht sie in `REGION_IDS`, füllt das Entdecken ihren Katalog:
+Eine neue Region ist ein eigener Plan (Muster: Plan 0036 Fürth, ADR 0029). Code-Teil: Eintrag in `src/domain/regions.ts` mit Netz und bbox (in der bbox des Netzes), Einwohnern mit Quelle, `kreis` (Startgebiet der Wegzeit), `territory` (Gebiet fürs Entdecken: Gemeinden und Kreise laut Nominatim, Label für den Prompt; Plan 0050, S2c) und Platz in `REGION_IDS` (spezifischere Region vor der umfassenden, denn in dieser Reihenfolge läuft das Entdecken); Stadtteile in `src/domain/districts.ts` (jeder braucht einen Zugangshalt, `pnpm data:build` prüft das); Texte. Außerhalb von VGN und VRR zusätzlich ein Netz in `NETWORKS` (Ferien, bbox, `isPublic: false`) samt Feed in `FEEDS` (Plan 0078, ADR 0032). Steht sie in `REGION_IDS`, füllt das Entdecken ihren Katalog:
 
 ```
 pnpm pipeline discover --region <id> --bootstrap --dry-run          # lokal, Bericht unter runs/<heute>/discover/
@@ -205,7 +205,7 @@ Regionen überlappen in der bbox (Fürth liegt in der Nürnberger bbox), ihr Geb
 pnpm pipeline oepnv
 ```
 
-fragt beim VGN mit bedingtem `GET` nach einem neuen GTFS-Feed (Cache unter `~/.cache/zwergenplan/gtfs/`, Plan 0009). Unverändert meldet er „Fahrplan aktuell“; neu schreibt er `data/oepnv/fahrplan.json`, den man dann normal committet und pusht. Der Nachtlauf erneuert den Fahrplan nicht (ADR 0026 lässt ADR 0011 Nr. 4 unverändert). Anlass ist die Warnung von `pnpm data:validate`, der Auszug sei abgelaufen oder ein Fahrplanwechsel stehe an.
+fragt je Netz (`--netz vgn|vrr`, ohne Angabe alle) beim Verkehrsverbund mit bedingtem `GET` nach einem neuen GTFS-Feed (Cache unter `~/.cache/zwergenplan/gtfs/`, Plan 0009). Unverändert meldet er „Fahrplan aktuell“; neu schreibt er `data/oepnv/fahrplan.json` bzw. `data/netze/vrr/fahrplan.json`, die man dann normal committet und pusht. Der Nachtlauf erneuert den Fahrplan nicht (ADR 0026 lässt ADR 0011 Nr. 4 unverändert). Anlass ist die Warnung von `pnpm data:validate`, der Auszug sei abgelaufen oder ein Fahrplanwechsel stehe an.
 
 ## 8. Vom Abo auf die API umsteigen
 

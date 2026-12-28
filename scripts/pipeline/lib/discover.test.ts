@@ -650,6 +650,22 @@ describe("entryFromAssessment (E7.4, E7.7)", () => {
         });
       });
 
+      it("mehr Orte in Düsseldorf als in Nürnberg: Der Eintrag bleibt im Netz des Laufs (Plan 0078)", () => {
+        const duesseldorf = { lat: 51.226, lon: 6.773, municipality: "Düsseldorf" };
+        const three = {
+          ...assessed,
+          venues: [
+            { name: "Mutherstudio", address: "Kraftshofer Hauptstraße 181, 90427 Nürnberg" },
+            { name: "Altstadt", address: "Marktplatz 2, 40213 Düsseldorf" },
+            { name: "Bilk", address: "Bilker Allee 1, 40219 Düsseldorf" },
+          ],
+        };
+        const r = entryFromAssessment(three, { ...ctx, geos: [kraftshof, duesseldorf, duesseldorf] });
+        if (!r.ok) throw new Error(r.grund);
+        expect(r.entry.region).toBe("nuernberg");
+        expect(r.entry.venues.map((v) => v.name)).toEqual(["Mutherstudio"]);
+      });
+
       it("Landkreis Fürth außerhalb aller bboxen (Cadolzburg-West): außerhalb der Region, verworfen", () => {
         const west = { lat: 49.457, lon: 10.8476, municipality: "Cadolzburg", county: "Landkreis Fürth" };
         const r = entryFromAssessment(assessed, { ...ctx, region: "fuerth", geos: [west] });

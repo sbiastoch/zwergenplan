@@ -47,7 +47,7 @@ import {
   writeResting,
 } from "./files.ts";
 import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
-import { loadFreeDays } from "./holidays.ts";
+import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
 import { type Abruf, crawlDelayStats } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
 import { type RawPage, saveRawPages } from "./raw-pages.ts";
@@ -102,7 +102,7 @@ export interface NightlyOptions {
   /** für Tests: Abruf und Ferien ohne Netz */
   fetch?: typeof fetchInputs;
   fetchDetail?: typeof fetchDetail;
-  freeDays?: typeof loadFreeDays;
+  freeDays?: FreeDaysLoader;
   /** Geocoder des Laufs für Orte, die der Katalog nicht kennt (Plan 0077); ohne bleibt es beim Hauptort */
   geocoder?: (init: Pick<GeocoderOptions, "known" | "orte" | "signal" | "mayRequest">) => Geocoder;
 }
@@ -170,7 +170,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const migrations: Record<string, string> = {};
   const span = nightlyWindow(o.today).freeDaysSpan;
   // vor den Einheiten geladen: `hasFuture` (E5) braucht sie, der Build danach dieselben
-  const freeDays = await (o.freeDays ?? loadFreeDays)(span.from, span.to);
+  const freeDays = await (o.freeDays ?? freeDaysIn("vgn"))(span.from, span.to);
   const force = new Set(o.forceMigrate ?? []);
   const reread = new Set(o.reread ?? []);
   const work = plan.providers.flatMap((p) => {
@@ -382,7 +382,7 @@ async function buildFromRaw(o: {
   before?: Readonly<Record<string, ProviderRaw>>;
   /** Trockenlauf: Zustand dieses Laufs aus `overlayDir` überlagert data/raw, offers.json nach `target` */
   dryRun?: { overlayDir: string; target: string };
-  freeDays?: typeof loadFreeDays;
+  freeDays?: FreeDaysLoader;
 }): Promise<{ removed: string[]; build: NightlyReport["build"] }> {
   const rawDir = join(o.dataDir, "raw");
   // Zustand von Anbietern, die nicht mehr im Katalog stehen (Rücknahme per Revert, E7), räumt der Lauf weg;
@@ -404,7 +404,7 @@ async function buildFromRaw(o: {
     previous: o.previous,
     resting: o.resting.resting,
     today: o.today,
-    freeDays: await (o.freeDays ?? loadFreeDays)(span.from, span.to),
+    freeDays: await (o.freeDays ?? freeDaysIn("vgn"))(span.from, span.to),
     generatedAt: o.now(),
     sources: o.sources,
     rejected: refused.rejected,
@@ -448,7 +448,7 @@ export async function runBuildOnly(o: {
   dataDir: string;
   today: string;
   now: () => string;
-  freeDays?: typeof loadFreeDays;
+  freeDays?: FreeDaysLoader;
 }): Promise<{ removed: string[]; build: NightlyReport["build"] }> {
   const now = o.now();
   return buildFromRaw({

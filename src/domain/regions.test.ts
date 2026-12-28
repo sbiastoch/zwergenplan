@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
+import { districtGroups } from "./district-groups.ts";
+import { DISTRICTS_BY_REGION, districtById } from "./districts.ts";
 import { type BBox, inBounds, NUERNBERG_BBOX } from "./geo.ts";
-import { REGION_IDS, REGIONS, type Region, regionList, territoryStatus } from "./regions.ts";
+import {
+  NETWORK_IDS,
+  NETWORKS,
+  networkOf,
+  PUBLIC_REGIONS,
+  REGION_IDS,
+  REGIONS,
+  type Region,
+  regionList,
+  regionsOf,
+  territoryStatus,
+  VRR_BBOX,
+} from "./regions.ts";
 
 const corners = ({ minLat, maxLat, minLon, maxLon }: BBox) => [
   { lat: minLat, lon: minLon },
@@ -37,10 +51,6 @@ describe("REGIONS (Plan 0031, E1)", () => {
 });
 
 describe("zweite Region (Plan 0036, E1–E3)", () => {
-  it("jede Region-bbox liegt in NUERNBERG_BBOX, also gelten Standort- und Fahrplanprüfung für alle (E1)", () => {
-    for (const id of REGION_IDS) expect(contains(NUERNBERG_BBOX, REGIONS[id].bbox)).toBe(true);
-  });
-
   it("liegt eine bbox in einer anderen, steht sie in REGION_IDS davor: das Entdecken läuft spezifisch zuerst (E2)", () => {
     REGION_IDS.forEach((a, i) => {
       REGION_IDS.forEach((b, j) => {
@@ -62,10 +72,11 @@ describe("zweite Region (Plan 0036, E1–E3)", () => {
     expect(new Set(keys).size).toBe(keys.length);
     expect(REGIONS.nuernberg.kreis).toBe("09564");
     expect(REGIONS.fuerth.kreis).toBe("09563");
+    expect(REGIONS.duesseldorf.kreis).toBe("05111");
   });
 
   it("regionList nennt die Namen nach Einwohnern (E8)", () => {
-    expect(regionList()).toBe("Nürnberg und Fürth");
+    expect(regionList(REGIONS)).toBe("Düsseldorf, Nürnberg und Fürth");
     const r = (name: string, population: number): Region => ({ ...REGIONS.fuerth, name, population });
     expect(regionList({ a: r("A", 3000), c: r("C", 1000), b: r("B", 2000) })).toBe("A, B und C");
     expect(regionList({ a: r("A", 3000) })).toBe("A");
@@ -107,5 +118,59 @@ describe("Gebiet je Region (Plan 0050, S2c)", () => {
   it("ohne Gemeinde und Kreis: unbekannt", () => {
     expect(territoryStatus(REGIONS.nuernberg.territory, {})).toBe("unbekannt");
     expect(territoryStatus(REGIONS.fuerth.territory, { municipality: null })).toBe("unbekannt");
+  });
+});
+
+const overlaps = (a: BBox, b: BBox) =>
+  a.minLat <= b.maxLat && b.minLat <= a.maxLat && a.minLon <= b.maxLon && b.minLon <= a.maxLon;
+
+describe("Netze (Plan 0039, E1/E2)", () => {
+  it("jede Region-bbox liegt in der bbox ihres Netzes (ersetzt ADR 0029, Punkt 1)", () => {
+    for (const id of REGION_IDS) expect(contains(NETWORKS[networkOf(id)].bbox, REGIONS[id].bbox)).toBe(true);
+  });
+
+  it("die Netz-bboxen überlappen nicht", () => {
+    NETWORK_IDS.forEach((a, i) => {
+      NETWORK_IDS.slice(i + 1).forEach((b) => {
+        expect(overlaps(NETWORKS[a].bbox, NETWORKS[b].bbox)).toBe(false);
+      });
+    });
+  });
+
+  it("vgn ist der Großraum Nürnberg mit bayerischen Ferien, vrr Düsseldorf mit denen aus NRW", () => {
+    expect(NETWORKS.vgn).toMatchObject({ bbox: NUERNBERG_BBOX, holidays: "DE-BY" });
+    expect(NETWORKS.vrr).toMatchObject({ bbox: VRR_BBOX, holidays: "DE-NW" });
+  });
+
+  it("regionsOf: Regionen eines Netzes in der Reihenfolge von REGION_IDS", () => {
+    expect(regionsOf("vgn")).toEqual(["fuerth", "nuernberg"]);
+    expect(regionsOf("vrr")).toEqual(["duesseldorf"]);
+    expect(NETWORK_IDS.flatMap((n) => regionsOf(n)).sort()).toEqual([...REGION_IDS].sort());
+  });
+
+  it("ein Netz, das noch nicht öffentlich ist, kommt in Auswahl und Texten nicht vor (Plan 0078, E7)", () => {
+    expect(NETWORKS.vrr.isPublic).toBe(false);
+    expect(Object.keys(PUBLIC_REGIONS)).toEqual(["fuerth", "nuernberg"]);
+    expect(regionList()).toBe("Nürnberg und Fürth");
+    expect(districtGroups().map((g) => g.name)).toEqual(["Nürnberg", "Fürth"]);
+    // Ein Startpunkt dort gilt trotzdem, sonst zeigte die Vorschau keine Wegzeit
+    expect(districtById(DISTRICTS_BY_REGION.duesseldorf[0]?.id ?? "")).toBeDefined();
+  });
+
+  it("regionList über die Regionen eines Netzes", () => {
+    expect(regionList("vgn")).toBe("Nürnberg und Fürth");
+    expect(regionList("vrr")).toBe("Düsseldorf");
+  });
+
+  it("Düsseldorf: Rathaus und die Ecken der Stadtgrenze (OSM-Relation 62539, 2026-10-18) liegen drin, Köln-Chorweiler nicht (E2)", () => {
+    const { bbox, network, population, territory } = REGIONS.duesseldorf;
+    expect(network).toBe("vrr");
+    expect(population).toBe(619_000);
+    expect(territoryStatus(territory, { municipality: "Neuss" })).toBe("draussen");
+    expect(inBounds({ lat: 51.226, lon: 6.773 }, bbox)).toBe(true);
+    expect(contains(bbox, { minLat: 51.1244, maxLat: 51.3525, minLon: 6.6888, maxLon: 6.9399 })).toBe(true);
+    const chorweiler = { lat: 51.02, lon: 6.9 };
+    expect(inBounds(chorweiler, bbox)).toBe(false);
+    expect(inBounds(chorweiler, VRR_BBOX)).toBe(false);
   });
 });

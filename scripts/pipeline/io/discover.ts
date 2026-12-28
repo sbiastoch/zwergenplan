@@ -83,7 +83,7 @@ import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import { readCatalog, readDiscoverState, readDiscoverStates, writeJson } from "./files.ts";
 import { type Geocoder, type GeoResult, knownPlaces, lookUpIn } from "./geocode.ts";
-import type { loadFreeDays } from "./holidays.ts";
+import type { FreeDaysLoader } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import { fetchSource } from "./sources.ts";
 
@@ -136,7 +136,7 @@ export interface DiscoverDeps {
    * `signal` bricht den Abruf ab (Arch-Review S4, Minor 7)
    */
   sourceFinds(use: PlatformUse, region: RegionId, signal: AbortSignal): Promise<PlatformResult>;
-  freeDays: typeof loadFreeDays;
+  freeDays: FreeDaysLoader;
 }
 
 export interface DiscoverOptions {

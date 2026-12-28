@@ -57,7 +57,7 @@
  *                                               alles andere, auch leer oder ohne Option, meldet er als `ungemessen`.
  *   discover [--region <id>] [--bootstrap] [--dry-run] [--terms a,b] [--eval] [--run-dir <pfad>]
  *            [--model <name>] [--effort <stufe>]
- *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region aus REGION_IDS:
+ *                                               Entdecken neuer Anbieter (Plan 0032, E7) je Region, ohne --region die des Netzes vgn:
  *                                               Sammelkalender, Verzeichnisse, Websuche → Vorfilter → Bewerten →
  *                                               Geocodieren → Ertragsbeweis (refreshProvider) → je Anbieter ein Commit
  *                                               nach G1/G2 (G4), am Ende ein Commit mit data/discover und kosten.csv.
@@ -73,7 +73,7 @@
  *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
- *   pflege [--region <id> | --netz vgn] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
+ *   pflege [--region <id> | --netz vgn|vrr] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
  *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, bis zu 5
  *                                               Kandidatenseiten je Anbieter per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
@@ -120,7 +120,7 @@
  *                                               Lauf, pull --rebase, validate-data, push); schreibt RUN_DIR/issue.md,
  *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
  *                                               0049, E5).
- *   holidays FROM TO                            freie Tage (Ferien/Feiertage Bayern)
+ *   holidays FROM TO [--netz vgn|vrr]           freie Tage im Land des Netzes (sonst Bayern)
  *   guete --lauf DIR [--region <id>] [--anzahl 100] [--stellen 120] [--seed 7] [--ids DATEI | --gegen DIR]
  *         [--model opus] [--effort medium] [--out DIR]
  *                                               Güte der Daten messen (Plan 0075): Ein starkes Modell vergleicht gezogene
@@ -144,8 +144,9 @@
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
  *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
  *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
- *   oepnv [--force]                             Fahrplanauszug data/oepnv/fahrplan.json aus dem VGN-Feed
- *                                               (Cache + bedingter GET; unverändert → nichts tun, Plan 0009)
+ *   oepnv [--netz vgn|vrr] [--force]            Fahrplanauszug (`timetablePath`) aus dem GTFS-Feed des Netzes,
+ *                                               ohne --netz für alle Netze (Cache + bedingter GET; unverändert →
+ *                                               nichts tun, Plan 0009; je Netz Plan 0078)
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -153,7 +154,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
-import { REGION_IDS, type RegionId } from "../../src/domain/regions.ts";
+import {
+  NETWORK_IDS,
+  type NetworkId,
+  networkOf,
+  REGION_IDS,
+  type RegionId,
+  regionsOf,
+} from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, formatGermanDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { browserSession } from "./io/browser.ts";
@@ -197,9 +205,9 @@ import {
   writeJson,
 } from "./io/files.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
-import { fetchFeed, readCurrentTimetable, TIMETABLE_FILE, unzipFeed, writeTimetable } from "./io/gtfs.ts";
+import { fetchFeed, readCurrentTimetable, timetableFile, unzipFeed, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, readNights } from "./io/history.ts";
-import { loadFreeDays } from "./io/holidays.ts";
+import { freeDaysIn } from "./io/holidays.ts";
 import { crawlDelayStats, fetchPage, robotsBlockedKnown, setAbruf } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
@@ -228,12 +236,12 @@ import { promptHash } from "./lib/eval-score.ts";
 import { compareAbruf, compareHashes, HashesFile, renderAbrufVergleich, renderFetchMarkdown } from "./lib/fetch.ts";
 import {
   extractTimetable,
+  FEEDS,
   feedModified,
   feedValidity,
   gtfsTables,
   pickServiceDay,
   serializeTimetable,
-  vgnSource,
 } from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
@@ -444,7 +452,7 @@ async function extractCmd(id: string) {
   process.once("SIGINT", () => controller.abort());
   const started = performance.now();
   const input: ExtractInput = { provider, text, pageUrls, candidates, today: date };
-  const result: ExtractResult = await createExtractor()(input, controller.signal);
+  const result: ExtractResult = await createExtractor({ freeDays: freeDaysIn("vgn") })(input, controller.signal);
   const hash = promptHash(EXTRACT_KEY_PARTS);
   writeJson(join(outDir, `${id}.json`), { providerId: id, date, chars: text.length, promptHash: hash, ...result });
   const sum = (f: (c: CallRecord) => number) => result.calls.reduce((s, c) => s + f(c), 0);
@@ -488,7 +496,7 @@ async function nachspielenCmd() {
     const last = commits.at(-1);
     if (!first || !last || first === last) fail("weniger als zwei Nachtläufe im Zeitraum");
     const span = (at: string) => nightlyWindow(berlinIsoDate(at)).freeDaysSpan;
-    const freeDays = await loadFreeDays(span(first.at).from, span(last.at).to);
+    const freeDays = await freeDaysIn("vgn")(span(first.at).from, span(last.at).to);
     const report = replayReport(replayNights(readNights(commits), freeDays));
     const file = join(values.out ?? join(ROOT, "runs", today(), "nachspielen"), "nachspielen.json");
     writeJson(file, report);
@@ -511,6 +519,8 @@ function actionsOutput(name: string, value: string): void {
  */
 async function nightly() {
   const date = today();
+  if (values.netz && values.netz !== "vgn")
+    fail("nightly liest noch alle Anbieter; --netz kommt mit Plan 0078, Schritt 3");
   if (values["build-only"]) return buildOnly(date);
   const runDir = join(ROOT, "runs", date);
   actionsOutput("run_dir", runDir);
@@ -536,7 +546,7 @@ async function nightly() {
     print(`::warning::Hinnehmen-Datei unlesbar, nichts hingenommen: ${m}`),
   );
   const r = await runNightly({
-    extractor: createExtractor({ model }),
+    extractor: createExtractor({ model, freeDays: freeDaysIn("vgn") }),
     keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
     geocoder: (init) => createGeocoder({ today: date, ...init }),
     // immer, auch bei gleichem Fallback-Modell (Plan 0048, E5)
@@ -671,11 +681,13 @@ async function discoverCmd() {
   const base = join(ROOT, "runs", date, "discover");
   const runDir = values["run-dir"] ? resolve(values["run-dir"]) : isEval ? freshRunDir(base, existsSync) : base;
   actionsOutput("run_dir", runDir);
+  if (values.netz) fail("discover kennt --region, nicht --netz");
   const regions: RegionId[] = isEval
     ? evalRegions("nuernberg")
     : values.region
       ? [REGION_IDS.find((r) => r === values.region) ?? fail(`unbekannte Region: ${values.region}`)]
-      : [...REGION_IDS];
+      : regionsOf("vgn");
+  const network = networkOf(regions[0] ?? "nuernberg");
   const sample = isEval ? DiscoverEvalSchema.parse(readJson(DISCOVER_EVAL)).stichproben["nuernberg"] : undefined;
   if (isEval && !sample) fail(`${DISCOVER_EVAL}: Stichprobe nuernberg fehlt`);
   const brakes = parseBrakes(process.env, DISCOVER_BRAKES);
@@ -740,12 +752,12 @@ async function discoverCmd() {
       crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
       robotsBlocked: robotsBlockedKnown,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
-      extractor: createExtractor({ model }),
+      extractor: createExtractor({ model, freeDays: freeDaysIn(network) }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
       fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
       aggregatorCandidates: fetchAggregatorCandidates,
       sourceFinds: (use, region, signal) => fetchPlatformSource(use, region, { signal }),
-      freeDays: loadFreeDays,
+      freeDays: freeDaysIn(network),
     },
     ...(dryRun
       ? {}
@@ -929,17 +941,32 @@ const germanDate = (instantOrDate: string) => formatGermanDate(berlinIsoDate(ins
 const count = (n: number) => n.toLocaleString("de-DE");
 const kB = (bytes: number) => `${(bytes / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} kB`;
 
-/** Fahrplanauszug für die Wegzeit (Plan 0009, E4; Skill-Schritt 0). */
+/** `--netz` → die Netze des Laufs; ohne Angabe alle (Plan 0078). */
+function networksOf(value: string | undefined): readonly NetworkId[] {
+  if (value === undefined) return NETWORK_IDS;
+  const network = NETWORK_IDS.find((n) => n === value);
+  if (!network) fail(`--netz ${value} unbekannt (${NETWORK_IDS.join(", ")})`);
+  return [network];
+}
+
+/** Fahrplanauszüge für die Wegzeit (Plan 0009, E4; je Netz Plan 0078; Skill-Schritt 0). */
 async function oepnv() {
+  for (const network of networksOf(values.netz)) await oepnvNetwork(network);
+}
+
+async function oepnvNetwork(network: NetworkId) {
   const started = performance.now();
-  const feed = await fetchFeed();
+  const name = network.toUpperCase();
+  const feed = await fetchFeed(network);
   const modified = feedModified(feed.lastModified);
   print(
-    `Feed vom ${germanDate(modified)}: ${feed.status === 304 ? "HTTP 304, unverändert (Cache)" : "HTTP 200, neu geladen"}`,
+    `${name}-Feed vom ${germanDate(modified)}: ${feed.status === 304 ? "HTTP 304, unverändert (Cache)" : "HTTP 200, neu geladen"}`,
   );
-  const current = readCurrentTimetable();
+  const current = readCurrentTimetable(network);
   if (current?.source.modified === modified && !values.force) {
-    print(`✓ Fahrplan aktuell (Stand ${germanDate(modified)}, Stichtag ${current.serviceDay}) – nichts geändert`);
+    print(
+      `✓ ${name}-Fahrplan aktuell (Stand ${germanDate(modified)}, Stichtag ${current.serviceDay}) – nichts geändert`,
+    );
     return;
   }
   const tables = gtfsTables(unzipFeed(feed.zip()));
@@ -947,13 +974,19 @@ async function oepnv() {
   const serviceDay = pickServiceDay({
     validFrom,
     validTo,
-    freeDays: await loadFreeDays(validFrom, validTo),
+    freeDays: await freeDaysIn(network)(validFrom, validTo),
     today: today(),
   });
-  const source = vgnSource({ lastModified: feed.lastModified, fetchedAt: feed.fetchedAt, validFrom, validTo });
-  const { timetable, stats } = extractTimetable(tables, { serviceDay, source });
+  const source = FEEDS[network].source({
+    lastModified: feed.lastModified,
+    fetchedAt: feed.fetchedAt,
+    validFrom,
+    validTo,
+    download: feed.url,
+  });
+  const { timetable, stats } = extractTimetable(tables, { network, serviceDay, source });
   const text = serializeTimetable(timetable);
-  writeTimetable(text);
+  writeTimetable(network, text);
   const seconds = ((performance.now() - started) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
   print(
     `${source.title}, gültig ${germanDate(validFrom)}–${germanDate(validTo)}, Stichtag Di ${germanDate(serviceDay)}`,
@@ -963,9 +996,10 @@ async function oepnv() {
       `(Bedarfsverkehr weggelassen: ${count(stats.demandTrips)} Fahrten)`,
   );
   const bytes = Buffer.byteLength(text);
+  const rss = Math.round(process.resourceUsage().maxRSS / 1024);
   print(
-    `✓ ${TIMETABLE_FILE.slice(ROOT.length)} geschrieben: ${kB(bytes)} roh, ${kB(gzipSync(text).length)} gzip, ` +
-      `${count(text.split("\n").length - 1)} Zeilen, Laufzeit ${seconds} s`,
+    `✓ ${timetableFile(network).slice(ROOT.length)} geschrieben: ${kB(bytes)} roh, ${kB(gzipSync(text).length)} gzip, ` +
+      `${count(text.split("\n").length - 1)} Zeilen, Laufzeit ${seconds} s, Spitze ${count(rss)} MB RSS`,
   );
 }
 
@@ -979,11 +1013,10 @@ async function pflegeCmd() {
   const argError = pflegeArgsError({ dryRun, katalog: values.katalog, abruf: abrufValue });
   if (argError) fail(argError);
   if (values.region && values.netz) fail("--region oder --netz, nicht beides");
-  // beide Regionen liegen im VGN; weitere Netze kommen mit dem Plan „site.json je Gebiet“
-  if (values.netz && values.netz !== "vgn") fail(`unbekanntes Netz: ${values.netz} (bisher nur vgn)`);
   const regions: RegionId[] = values.region
     ? [REGION_IDS.find((r) => r === values.region) ?? fail(`unbekannte Region: ${values.region}`)]
-    : [...REGION_IDS];
+    : regionsOf(networksOf(values.netz ?? "vgn")[0] ?? "vgn");
+  const network = networkOf(regions[0] ?? "nuernberg");
   const catalog = values.katalog ? readCatalog(resolve(values.katalog)) : readCatalog();
   const only = values.only?.split(",").filter(Boolean);
   for (const id of only ?? []) if (!catalog.some((p) => p.id === id)) fail(`--only: unbekannter Anbieter ${id}`);
@@ -1030,7 +1063,7 @@ async function pflegeCmd() {
       states: Object.fromEntries(readDiscoverStates(join(ROOT, "data")).map((s) => [s.region, s] as const)),
       today: date,
       now: () => toBerlinIso(new Date()),
-      freeDays: await loadFreeDays(freeDaysSpan.from, freeDaysSpan.to),
+      freeDays: await freeDaysIn(network)(freeDaysSpan.from, freeDaysSpan.to),
       keyParts: { ...EXTRACT_KEY_PARTS, model: modelKey(model, effort) },
       runDir,
       ignoreRest: values.katalog !== undefined,
@@ -1053,7 +1086,7 @@ async function pflegeCmd() {
       deps: {
         crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
-        extractor: createExtractor({ model }),
+        extractor: createExtractor({ model, freeDays: freeDaysIn(network) }),
       },
     });
     print(
@@ -1166,7 +1199,7 @@ async function pflegeStichprobeCmd() {
       raws: readRawDir(join(ROOT, "data", "raw")),
       previous: readPreviousOffers(),
       today: date,
-      freeDays: await loadFreeDays(freeDaysSpan.from, freeDaysSpan.to),
+      freeDays: await freeDaysIn("vgn")(freeDaysSpan.from, freeDaysSpan.to),
       now: toBerlinIso(new Date()),
       linked,
     });
@@ -1339,7 +1372,7 @@ switch (command) {
     discoverPublish(need(args[0], "RUN_DIR"), args[1]);
     break;
   case "holidays":
-    print(await loadFreeDays(need(args[0], "FROM"), need(args[1], "TO")));
+    print(await freeDaysIn(networksOf(values.netz ?? "vgn")[0] ?? "vgn")(need(args[0], "FROM"), need(args[1], "TO")));
     break;
   case "geocode":
     await geocodeCmd();

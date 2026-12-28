@@ -12,9 +12,10 @@ import { validateDataset } from "../../../src/domain/dataset.ts";
 import { haversineMeters, inBounds } from "../../../src/domain/geo.ts";
 import { nextPublicId, SHORT_ID_PATTERN, slug } from "../../../src/domain/ids.ts";
 import {
-  REGION_IDS,
+  networkOf,
   REGIONS,
   type RegionId,
+  regionsOf,
   type TerritoryStatus,
   territoryStatus,
 } from "../../../src/domain/regions.ts";
@@ -382,7 +383,7 @@ function venueStatus(g: VenueGeo, region: RegionId): TerritoryStatus {
  * Region des Eintrags (Plan 0050, S3-Korrekturen, K3; Nutzerentscheid N4, Empfehlung A): Ein Ort liegt *in unserem
  * Gebiet*, wenn er für irgendeine Region `drin` ist. Je Region R bleiben die Orte unseres Gebiets in der bbox von R; R
  * kommt in Frage, wenn mindestens einer davon für R selbst `drin` ist. Gewählt wird die Region mit den meisten
- * behaltenen Orten, bei Gleichstand die des Laufs, dann `REGION_IDS`. Kommt keine in Frage, gilt die des Laufs ohne
+ * behaltenen Orten, bei Gleichstand die des Laufs, dann `REGION_IDS`, immer im Netz des Laufs. Kommt keine in Frage, gilt die des Laufs ohne
  * behaltene Orte (die Regeln für außerhalb, ohne Treffer und unbekannt greifen dann). So bekommt musikfuechse,
  * unter Fürth gefunden, die Region Nürnberg mit Kraftshof und Poppenreuth (wie der Handeintrag). Das Schema bleibt
  * erfüllt: alle behaltenen Orte liegen in der bbox der gewählten Region.
@@ -391,9 +392,11 @@ function entryRegion(
   geos: ReadonlyArray<VenueGeo | null>,
   current: RegionId,
 ): { region: RegionId; keep: ReadonlySet<number> } {
-  const ours = geos.map((g) => g !== null && REGION_IDS.some((r) => venueStatus(g, r) === "drin"));
+  // Nur Regionen desselben Netzes: Ein Träger mit mehr Orten in Düsseldorf bliebe sonst nicht bei Nürnberg (Plan 0078)
+  const regions = regionsOf(networkOf(current));
+  const ours = geos.map((g) => g !== null && regions.some((r) => venueStatus(g, r) === "drin"));
   let best: { region: RegionId; keep: Set<number> } | undefined;
-  for (const r of [current, ...REGION_IDS.filter((x) => x !== current)]) {
+  for (const r of [current, ...regions.filter((x) => x !== current)]) {
     const keep = new Set(geos.flatMap((g, i) => (g !== null && ours[i] && inBounds(g, REGIONS[r].bbox) ? [i] : [])));
     const own = [...keep].some((i) => {
       const g = geos[i];

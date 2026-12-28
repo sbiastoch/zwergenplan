@@ -29,7 +29,7 @@ import {
   welcomeStats,
 } from "../../domain/onboarding.ts";
 import type { InstallApi } from "../../domain/pwa.ts";
-import { REGION_IDS, REGIONS, type RegionId } from "../../domain/regions.ts";
+import { PUBLIC_REGIONS, REGION_IDS, type RegionId } from "../../domain/regions.ts";
 import { useBirthDateInput } from "../birth-date-input.ts";
 import { Icon } from "../icons.tsx";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
@@ -59,7 +59,7 @@ export function OnboardingFlow(props: OnboardingFlowProps) {
   const parts = appStepParts(installState, push);
   const [index, setIndex] = useState(0);
   // Stadtwahl nur für die Reihenfolge der Stadtteile im Schritt „Weg“, nie gespeichert (Plan 0036, E7)
-  const [city, setCity] = useState<RegionId>(() => cityChoices(REGIONS).tiles[0]?.id ?? REGION_IDS[0]);
+  const [city, setCity] = useState<RegionId>(() => cityChoices(PUBLIC_REGIONS).tiles[0]?.id ?? REGION_IDS[0]);
   // Schritt, auf den gewischt wurde, und die Richtung: nur dort gleitet er herein (E10)
   const [slide, setSlide] = useState<{ at: number; dir: SwipeStep }>();
   const touch = useRef<{ id: number; x: number; y: number }>(undefined);

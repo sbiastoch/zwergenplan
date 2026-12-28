@@ -1,5 +1,5 @@
 /**
- * Bayerische Schulferien und Feiertage aus OpenHolidays-Antworten (aus holidays.py).
+ * Schulferien und Feiertage eines Landes aus OpenHolidays-Antworten.
  * Das Abrufen liegt in io/holidays.ts; hier nur die reine Auswertung.
  */
 import { z } from "zod";
@@ -31,12 +31,17 @@ export function holidaysAround(day: string, freeDays: Readonly<Record<string, st
 
 /**
  * Freie Tage als { "YYYY-MM-DD": "Herbstferien" }. Ein Feiertag in den Ferien trägt seinen eigenen Namen. Regionale
- * Feiertage anderer Gebiete (Augsburg) zählen nicht.
+ * Feiertage anderer Gebiete (Augsburg) und andere Länder zählen nicht.
  */
-export function freeDays(entries: readonly OpenHoliday[], from: string, to: string): Record<string, string> {
+export function freeDays(
+  entries: readonly OpenHoliday[],
+  land: string,
+  from: string,
+  to: string,
+): Record<string, string> {
   const out: Record<string, string> = {};
   for (const h of entries) {
-    if (h.subdivisions && h.subdivisions.length > 0 && !h.subdivisions.some((s) => s.code === "DE-BY")) continue;
+    if (h.subdivisions && h.subdivisions.length > 0 && !h.subdivisions.some((s) => s.code === land)) continue;
     const name = h.name[0]?.text ?? "frei";
     for (let d = h.startDate; d <= h.endDate; d = addDays(d, 1)) {
       if (d >= from && d <= to && !isPublicHoliday(out[d] ?? "ferien")) out[d] = name;

@@ -1,6 +1,6 @@
 # Plan 0078 – Mehrere Städte: Daten, Nachtlauf und App je Gebiet
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 
 Grundlagen:
 - Plan 0039 (`docs/plans/0039-region-duesseldorf.md`) und ADR 0032: Netze, VRR-Fahrplan, Stadtwahl. Auf dem Branch `plan-0039` fertig gebaut, zweimal geprüft und im Browser angesehen (Oktober 2026), nie auf `main`.
@@ -52,7 +52,7 @@ Liegen im selben Verbund später weit entfernte Städte (Düsseldorf und Dortmun
 | Aus Plan 0039 | Übernehmen |
 |---|---|
 | E1 bis E3 Netze, Region Düsseldorf, Gültigkeitsbereich | ja; `territory` statt `municipality` (Plan 0050) |
-| E4, E5 Fahrplan und Wegzeit je Netz | ja |
+| E4, E5 Fahrplan und Wegzeit je Netz | ja, mit den Pfaden aus E3: `vgn` bleibt liegen. Linien-Prüfung nur für Netze mit Orten |
 | E6 Ferien je Netz | ja; auch in `statedSchoolYear`, `isClosed` und der Regel zum 23.12. (Plan 0079) |
 | E7 eine `site.json` mit `network` je Angebot | **nein,** ersetzt durch E3 |
 | E8 Stadt speichern, Auswahl im Kind-Sheet (Mockup A, vom Nutzer gewählt) | ja |
@@ -108,16 +108,16 @@ Gespeichert wird die Stadt und daneben ihr Netz. Fehlt es oder ist es unbekannt,
 
 ### E7 – Ein neues Netz ist zuerst unsichtbar
 
-`NETWORKS[…].isPublic` entscheidet, ob seine Städte in Onboarding, Auswahl, Startpunkt und Texten vorkommen und ob Vorschauseiten entstehen. **Der Filter kommt mit der ersten Zeile von `vrr`,** nicht erst mit der Oberfläche. Nachtlauf und Güte-Messung laufen schon vorher. Mit `?vorschau=vrr` sieht der Nutzer alles, bevor es erscheint.
+`NETWORKS[…].isPublic` entscheidet, ob seine Städte in Onboarding, Auswahl, Startpunkt und Texten (`regionList`) vorkommen und ob Vorschauseiten entstehen. **Der Filter kommt mit der ersten Zeile von `vrr`,** nicht erst mit der Oberfläche. `districtById` bleibt ungefiltert, sonst gälte ein Düsseldorfer Startpunkt in der Vorschau nicht. Entdecken und Pflege nehmen ohne Angabe nur `vgn`, bis Schritt 5. Nachtlauf und Güte-Messung laufen schon vorher. Mit `?vorschau=vrr` sieht der Nutzer alles, bevor es erscheint.
 
 Die Dateien sind dabei öffentlich abrufbar, aber nirgends verlinkt; sie enthalten nichts Vertrauliches.
 
-### E8 – Was die Wahl verrät (Nutzerentscheid N1, offen)
+### E8 – Was die Wahl verrät (Nutzerentscheid N1: Variante A)
 
 Bisher lädt jeder dieselbe Datei, unabhängig von allem Gespeicherten. ADR 0032, Punkt 4 begründet damit die gemeinsame `site.json`. Mit E3 sieht der Betreiber der Auslieferung (GitHub Pages) an der abgerufenen Datei, welches Gebiet gewählt ist, bei jedem Start und jeder Nachricht der Woche. Er sieht weiterhin weder Stadtteil noch Standort, Merkliste, Filter oder Geburtsdatum.
 
-- **Variante A, empfohlen:** So machen und im Datenschutz-Text sagen.
-- **Variante B:** Alle laden alles. Hält etwa zwei Städte lang, danach wird die App langsam und reißt ihr Budget.
+- **Variante A, vom Nutzer am 28.12.2026 gewählt:** So machen und im Datenschutz-Text sagen.
+- **Variante B, verworfen:** Alle laden alles. Hält etwa zwei Städte lang, danach wird die App langsam und reißt ihr Budget.
 
 Bei A ersetzt ADR 0053 den Punkt 4 von ADR 0032 und erweitert Punkt 5, dazu die Invariante in `docs/architecture.md` und `imprintPage()`.
 
@@ -137,8 +137,8 @@ Bei A ersetzt ADR 0053 den Punkt 4 von ADR 0032 und erweitert Punkt 5, dazu die 
 
 Jeder Schritt geht einzeln nach `main` und ist für heutige Nutzer unsichtbar. Fertig heißt jeweils: `pnpm verify`, `pnpm e2e:local --affected --smoke`, `/arch-review`, CI grün.
 
-1. **Netze, Fahrplan und Wegzeit** (0039, S1 bis S4) **zusammen:** Der Build verlangt für jeden Stadtteil einen Halt im Fahrplan. `isPublic`-Filter an allen Stellen, die `REGIONS` und `DISTRICTS` zeigen; Test „Onboarding, Startpunkt und Texte unverändert“. Alle Dateien von `vgn` bleiben Byte für Byte gleich.
-2. **Daten je Netz** in Pipeline und Build (E3), `--netz`, IDs über alle Netze. **Erst nach N1:** Bei Variante B gäbe es nur eine Datei.
+1. **Netze, Fahrplan und Wegzeit** (0039, S1 bis S4) **zusammen:** Der Build verlangt für jeden Stadtteil einen Halt im Fahrplan. `isPublic`-Filter an allen Stellen, die `REGIONS` und `DISTRICTS` zeigen; Test „Onboarding, Startpunkt und Texte unverändert“. Alle Dateien von `vgn` bleiben Byte für Byte gleich. *Stand 28.12.2026:* umgesetzt. `data:build` liefert für `vgn` dieselben Bytes wie `main` (`meta.json` nur mit anderem `commit`), der Auszug des VRR hat 1 519 kB (289 kB gzip), alle 50 Stadtteile haben einen Halt. Beim nächsten Erneuern verliert der VGN-Auszug 22 Fahrten im Nürnberger Land, die nur auf Anruf fahren (`pickup_type`, ADR 0032, Punkt 3).
+2. **Daten je Netz** in Pipeline und Build (E3), `--netz`, IDs über alle Netze. Die Sperre `hiddenNetworkIssues` in `data:validate` (Anbieter in einem unsichtbaren Netz) entfällt hier, sobald die App nur öffentliche Netze lädt; bis dahin scheitert ein live-Lauf `discover --region duesseldorf` an ihr.
 3. **Nachtlauf als Matrix** (E6) mit `vgn` allein, Wächter je Netz. Eine Nacht abwarten.
 4. **App** (E4, E5; 0039, S6): `/browser-review`, dazu Netzwechsel offline und Merkliste ohne fremde Datei. ADR 0053.
 5. **Düsseldorfer Katalog** aus den Anlagen, erster Lauf von Hand, dann jede Nacht, noch unsichtbar.
@@ -182,3 +182,5 @@ Jeder Schritt geht einzeln nach `main` und ist für heutige Nutzer unsichtbar. F
 **Zweite Runde,** 28.12.2026: ein Blocker, fünf Major, sieben Minor, „überarbeiten“. Alle eingearbeitet.
 
 - **N1 des Reviews** (nicht der Nutzerentscheid) Ganze Kette je Netz als wiederverwendbarer Workflow (E6). **N2** Nur Netze mit Anbietern. **N3** Frühstart lädt das gespeicherte Netz (E4). **N4** Netz in der IndexedDB. **N5** Nachspielen je Netz. **N6** Nutzerentscheid vor Schritt 2.
+
+**Dritte Runde,** 28.12.2026: kein Blocker, „Freigabe mit Änderungen“, fünf Minor eingearbeitet. Schritt 1 hängt nicht vom Nutzerentscheid N1 ab.

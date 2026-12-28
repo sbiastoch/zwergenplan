@@ -253,6 +253,13 @@ describe("Stufen (Plan 0050, E5)", () => {
       expect(r).toMatchObject({ kind: "treffer", geo: { municipality: "Nürnberg" } });
     });
 
+    it("in einem anderen Netz (Düsseldorf für Fürth): kein Treffer (Plan 0078)", async () => {
+      const hit = { ...street("Bilker Allee", "1"), city: "Düsseldorf" };
+      const f = fake(() => [{ lat: "51.2160", lon: "6.7760", display_name: "x", address: hit }]);
+      const r = await geocoder(f).geocode("Bilker Allee 1, 40219 Düsseldorf", fq);
+      expect(r).toEqual({ kind: "kein-treffer" });
+    });
+
     it("im Gebiet, aber außerhalb aller bboxen (Cadolzburg-West): Treffer", async () => {
       const f = fake((p) =>
         p.has("q")

@@ -18,6 +18,7 @@ import { berlinIsoDate } from "../../src/domain/time.ts";
 import { type CaseRun, freezeCase, loadCases, runEval, writeEval } from "./io/eval.ts";
 import { createExtractor, EXTRACT_KEY_PARTS, effortOf } from "./io/extract.ts";
 import { ROOT } from "./io/files.ts";
+import { freeDaysIn } from "./io/holidays.ts";
 import { CASE_KINDS, type EvalInput, promptHash, TRAPS, unusableRun } from "./lib/eval-score.ts";
 
 const { positionals, values } = parseArgs({
@@ -96,7 +97,12 @@ async function evaluate() {
   process.once("SIGINT", () => controller.abort());
   const run = await runEval({
     cases,
-    extractor: createExtractor({ model, fallbackModel: fallback, ...(effort ? { effort } : {}) }),
+    extractor: createExtractor({
+      model,
+      freeDays: freeDaysIn("vgn"),
+      fallbackModel: fallback,
+      ...(effort ? { effort } : {}),
+    }),
     signal: controller.signal,
     concurrency,
     onCase: (r) => print(line(r)),

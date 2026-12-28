@@ -66,6 +66,7 @@ describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
   it.each([
     // eigener Weg über den Skill (ADR 0011), kein Lauf schreibt sie
     "data/oepnv/fahrplan.json",
+    "data/netze/vrr/fahrplan.json",
     // was es heute nicht gibt, gilt als Code
     "data/neu.json",
     "data/raw/unter/ordner.json",

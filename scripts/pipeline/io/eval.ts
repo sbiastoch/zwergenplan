@@ -31,7 +31,7 @@ import { caseUnits, matchUnits, type UnitEvents, unitExcerpt } from "../lib/unit
 import { EXTRACT_KEY_PARTS } from "./extract.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
 import { RAW_DIR, ROOT, readCatalog, readJson, readPreviousOffers, readRaw, writeJson } from "./files.ts";
-import { loadFreeDays } from "./holidays.ts";
+import { freeDaysIn } from "./holidays.ts";
 
 const CASES_DIR = join(ROOT, "evals/cases");
 /** Echte Seitentexte gehören nicht ins öffentliche Repo; `runs/` steht in `.gitignore` */
@@ -72,7 +72,7 @@ function freeDaysLoader(): (today: string) => Promise<Record<string, string>> {
   return (today) => {
     const hit = cache.get(today);
     if (hit) return hit;
-    const loading = loadFreeDays(addMonths(today, -12), addMonths(today, 24));
+    const loading = freeDaysIn("vgn")(addMonths(today, -12), addMonths(today, 24));
     cache.set(today, loading);
     return loading;
   };

@@ -20,6 +20,7 @@ import {
 import { absoluteUrl, shareLink } from "../data/share.ts";
 import { districtById } from "../domain/districts.ts";
 import type { Origin } from "../domain/reach.ts";
+import { NETWORKS } from "../domain/regions.ts";
 import {
   afterBigClosed,
   hasMap,
@@ -459,7 +460,8 @@ export function useOrigin(): OriginApi {
   const locateMe = useCallback(() => {
     const request = ++nextRequest.current;
     dispatch({ type: "locate", request });
-    void requestPosition().then((result) => {
+    // vorerst immer das Netz `vgn`; das gewählte Netz kommt mit der gespeicherten Stadt (Plan 0039, E3/E8, S6)
+    void requestPosition(NETWORKS.vgn.bbox).then((result) => {
       dispatch({ type: "located", request, result });
       if (result.ok && nextRequest.current === request) saveOrigin({ source: "standort", ...result.point });
     });

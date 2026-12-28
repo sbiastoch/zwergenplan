@@ -1,4 +1,4 @@
-# Entdecken neuer Anbieter (Plan 0032, E7) je Region aus REGION_IDS, per workflow_dispatch: Die Wochen-Crons sind mit
+# Entdecken neuer Anbieter (Plan 0032, E7) je Region (leer = die des Netzes vgn), per workflow_dispatch: Die Wochen-Crons sind mit
 # Plan 0050, S1 entfallen; die Monats-Crons kommen mit S6. Der einzige Zeitplan ist die Pflege (unten). Zwei Modi:
 #
 #   trocken  `pnpm pipeline discover --dry-run`: alle Schritte echt (Websuche, Bewerten, Ertragsbeweis), Bericht
@@ -59,7 +59,7 @@ on:
         type: boolean
         default: false
       region:
-        description: "nur diese Region (leer = alle aus REGION_IDS)"
+        description: "nur diese Region (leer = Nürnberg und Fürth)"
         default: ""
       max_new:
         description: "G3 mit bootstrap: höchstens so viele neue Anbieter je Region"

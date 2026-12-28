@@ -11,7 +11,14 @@
  */
 import { z } from "zod";
 import { type BBox, haversineMeters, inBounds } from "../../../src/domain/geo.ts";
-import { REGION_IDS, REGIONS, type RegionId, territoryStatus } from "../../../src/domain/regions.ts";
+import {
+  networkOf,
+  REGION_IDS,
+  REGIONS,
+  type RegionId,
+  regionsOf,
+  territoryStatus,
+} from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import { normalizeAddress, placeKey, sameStreetAddress } from "../lib/address.ts";
@@ -317,10 +324,10 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     // Außerhalb aller bboxen zählt nur der Kreis, nicht der Gemeindename: Fürth im Odenwald heißt auch „Fürth“, liegt
     // aber im Kreis Bergstraße und bleibt „kein Treffer“
     let outside: Ort | undefined;
-    // Kreis im Gebiet irgendeiner Region, nicht nur der angefragten: Cadolzburg-West ist im Nürnberger Lauf ebenso
+    // Kreis im Gebiet irgendeiner Region des Netzes, nicht nur der angefragten: Cadolzburg-West ist im Nürnberger Lauf ebenso
     // „außerhalb“ wie im Fürther (Review 8, Minor)
     const nearby = (h: Hit) =>
-      REGION_IDS.some(
+      regionsOf(networkOf(q.region)).some(
         (r) =>
           inBounds(h, REGIONS[r].bbox) || REGIONS[r].territory.counties?.includes(h.address?.["county"] ?? "") === true,
       );
