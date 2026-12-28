@@ -1391,6 +1391,14 @@ describe("Der Bestand erinnert sich (Plan 0068)", () => {
   const starts = (n: Built, id: string | undefined) =>
     n.file.offers.find((o) => o.id === id)?.sessions.map((s) => s.start.slice(0, 10));
 
+  it("übernimmt aus dem letzten Bestand keine Ansprechpersonen (Plan 0080)", () => {
+    const first = night("2026-10-07", [course()]);
+    const note = "Ausgebucht; Fragen an Erika Muster, Tel. 0911 123456";
+    const offers = first.file.offers.map((o) => ({ ...o, availability: { ...o.availability, note } }));
+    const gone = night("2026-10-14", [], { ...first, file: { ...first.file, offers } });
+    expect(gone.file.offers.map((o) => o.availability.note)).toEqual(["Ausgebucht"]);
+  });
+
   it("ein laufender Kurs verschwindet von der Seite, bleibt und kommt mit anderem Titel zurück: gleiche ID, alle Termine, gezeigter Titel", () => {
     const first = night("2026-10-07", [course()]);
     const [listed] = first.file.offers;

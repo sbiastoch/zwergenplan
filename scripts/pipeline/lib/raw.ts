@@ -20,6 +20,32 @@ import { type ExpandWindow, expandSchedule, Schedule } from "./schedule.ts";
 /** Zeitpunkt mit Offset, wie `Session.start` (CLAUDE.md, Stolperfallen) */
 const Instant = z.iso.datetime({ offset: true, local: false });
 
+/** E-Mail-Adresse oder Telefonnummer mit Vorwahl; ein Datum und „Kurs 0815“ sind keine */
+const CONTACT =
+  /\S@\S+\.\p{L}|\S\s?[([]at[)\]]\s?\S|(?<![\d.,:/-])(?:(?:\+|00)49|0[1-9]\d{1,4})(?:[\s/().–-]{0,3}\d){5,}/iu;
+/** Satzende oder Strichpunkt; nach „Tel.“, „z. Zt.“, „St.“ und „4. Januar“ geht der Satz weiter */
+const CLAUSE =
+  /(?<=;)\s*|(?<=\p{L}{4}[.!]|[)\d][.!])\s+(?=\p{Lu})(?!Jan|Feb|März|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/u;
+/** Nennt der Satz davor, wessen Nummer im nächsten steht („Ansprechpartnerin: …; Tel. …“)? */
+const NUMBER_FIRST = /^(?:Tel|Mobil|Handy|E-?Mail|Mail|Fax|\+|0|\S+@)/i;
+const WHOM = /ansprech|kontakt|auskunft|leitung|fragen|(?<!\p{L})(?:bei|an)\s+\p{Lu}/iu;
+/**
+ * Ohne Ansprechpersonen (Plan 0080): `data/` und die App sind öffentlich, und wen man fragt, steht auf der Website, die
+ * jedes Angebot verlinkt. Namen erkennt der Code nicht, aber sie stehen beim Kontakt; also fällt der ganze Satz weg.
+ */
+export function withoutContacts(text: string): string {
+  if (!CONTACT.test(text)) return text;
+  const parts = text.split(CLAUSE);
+  const isWhom = (part: string, next = "") => CONTACT.test(next) && NUMBER_FIRST.test(next) && WHOM.test(part);
+  const kept = parts.filter((part, i) => !CONTACT.test(part) && !isWhom(part, parts[i + 1]));
+  return kept.join(" ").replace(/;$/, "") || "Kontakt auf der Website";
+}
+export function withoutContactsIn<T extends { summary: string; availability: { note?: string | undefined } }>(o: T): T {
+  const { note } = o.availability;
+  const availability = note === undefined ? o.availability : { ...o.availability, note: withoutContacts(note) };
+  return { ...o, summary: withoutContacts(o.summary), availability };
+}
+
 export const RawEvent = OfferFields.pick({
   providerId: true,
   venueId: true,
@@ -40,7 +66,10 @@ export const RawEvent = OfferFields.pick({
   category: CategoryField.optional(),
   /** Alter laut Quelle; die Pipeline kappt auf 0–36 Monate */
   age: ProviderAge.optional(),
-  availability: OfferFields.shape.availability.omit({ checkedAt: true }),
+  summary: OfferFields.shape.summary.transform(withoutContacts),
+  availability: OfferFields.shape.availability
+    .omit({ checkedAt: true })
+    .transform((a) => (a.note === undefined ? a : { ...a, note: withoutContacts(a.note) })),
   registrationWindow: z
     .strictObject({ opens: LocalDateTime.optional(), deadline: LocalDateTime.optional() })
     .optional(),

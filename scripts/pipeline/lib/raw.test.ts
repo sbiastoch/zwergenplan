@@ -11,8 +11,9 @@ import {
   providerRawIssues,
   providerStatus,
   type RawContext,
-  type RawEvent,
+  RawEvent,
   validateRaw,
+  withoutContacts,
 } from "./raw.ts";
 
 const { providers } = loadFixtures();
@@ -37,6 +38,43 @@ const treff = {
   availability: { status: "ohne-anmeldung" },
   schedule: { kind: "weekly", weekdays: ["WE"], start: "10:00", end: "11:30", from: "2026-10-07", skipHolidays: true },
 };
+describe("withoutContacts: Ansprechpersonen stehen nicht im Bestand", () => {
+  it.each([
+    ["noch 2 Plätze frei; Anmeldung per E-Mail an erika@example.org", "noch 2 Plätze frei"],
+    ["Keine Platzangabe. Auskunft bei Erika Muster, Tel. 0911 12345678, m@example.org", "Keine Platzangabe."],
+    ["Keine Platzangabe. Rückfragen an das Pfarrbüro St. Martin, Tel. 0911 1234 5678.", "Keine Platzangabe."],
+    ["z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0911/123456", "z. Zt. voll belegt"],
+    ["Anmeldung bei Erika Muster, 0160-12345678", "Kontakt auf der Website"],
+    ["Ausgebucht. Fragen an Erika Muster bis 4. Januar, Tel. 0911 123456", "Ausgebucht."],
+    ["Ausgebucht; Ansprechpartnerin Erika Muster; Tel. 0911 123456", "Ausgebucht"],
+    ["Kontakt: Erika Muster. Tel. 0911 123456", "Kontakt auf der Website"],
+    ["2 Plätze frei; Tel. 0911 123456", "2 Plätze frei"],
+    ["Anmeldung an erika (at) example.org", "Kontakt auf der Website"],
+  ])("%s", (text, expected) => expect(withoutContacts(text)).toBe(expected));
+
+  it.each([
+    "Anmeldung bis 04.01.2027, 09:30–10:30 Uhr",
+    "Kursnummer 271-2142, 8 von 10 Plätzen frei",
+    "Raum 0815; 90402 Nürnberg",
+    "Ab 4. Januar, 04.01.–08.03.2027",
+  ])("bleibt: %s", (text) => expect(withoutContacts(text)).toBe(text));
+
+  it.each(["+49 911 123456", "+49 (0)911 123456", "0049 911 123456", "0911 / 5301 - 280", "0911.123456"])(
+    "Schreibweise %s",
+    (number) => expect(withoutContacts(`2 Plätze frei; Anmeldung unter ${number}`)).toBe("2 Plätze frei"),
+  );
+
+  it("gilt für Hinweis und Beschreibung, beim Lesen wie im gespeicherten Stand", () => {
+    const read = RawEvent.parse({
+      ...treff,
+      summary: "Wir singen. Fragen an Erika Muster, Telefon 0911/123456.",
+      availability: { status: "unbekannt", note: "Anmeldung per Mail an erika@example.org" },
+    });
+    expect(read.summary).toBe("Wir singen.");
+    expect(read.availability).toEqual({ status: "unbekannt", note: "Kontakt auf der Website" });
+  });
+});
+
 const batch = (
   events: unknown[],
   status: Record<string, unknown> = { "familientreff-beispiel": { status: "ok", checked: [] } },

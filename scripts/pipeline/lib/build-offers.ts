@@ -25,6 +25,7 @@ import {
   type Version,
   venuesFrom,
   versionOf,
+  withoutContactsIn,
 } from "./raw.ts";
 import { type RestingEntry, type RestingFile, restingEntry, updateResting } from "./resting.ts";
 import { listedOffers, type RejectedPage, runningCoursesToKeep } from "./running-courses.ts";
@@ -858,7 +859,8 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
 
   // 2. Die Kursfortschreibung hängt an der Zuordnung (Schritt 5, ADR 0022). Vorgänger sind die Angebote, die zuletzt auf
   // einer Seite standen, mit gelesenem Titel; behaltene Kurse zählen wie ruhende Angebote (Plan 0068, E2)
-  const shown = input.previous?.offers ?? [];
+  // Die alten Stände kommen am Rohformat vorbei in den Bestand (Plan 0080)
+  const shown = (input.previous?.offers ?? []).map(withoutContactsIn);
   const shownById = new Map(shown.map((o) => [o.id, o] as const));
   const previous = listedOffers(shown).map(asRead);
   const resting = [
