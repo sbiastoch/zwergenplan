@@ -117,6 +117,8 @@ Schritte 1, 2 und 7 sind fertig, auf `claude/listen-ganz-lesen-2`. Der Architekt
 
 **Trockenlauf und Messung am 28.12. bestanden:** keine ID verloren, 7 und 8 von 100 mit Fehler statt vorher 40 von 200 (`evals/guete.md`). `oid8tip2` endet am 08.07., `ufklgg05` um 11:50 Uhr, wie zugesagt. Die beiden Hinweise stehen im Katalog. Der Nutzer hat das Paket am 28.12. für `main` freigegeben. Offen ist dort der Nachtlauf mit `neu_lesen`.
 
+**Live seit dem 28.12.** (Code `3a3251e`, Datenlauf `52300158730`): alle 378 Angebote behielten ihre ID, eines kam dazu, die Korrekturen stehen in der App. Der neue Kurs der Schwimmschule Bär zeigte das falsche Bad: Die Seite nennt zwei Samstagskurse, einen in der Boxdorfer Werkstatt, die im Katalog fehlte, und einen in Erlangen. Der Hinweis dazu half erst, als Anleitung und Rückfrage ihm nicht mehr widersprachen: Mit einem neuen Katalogauszug darf das Modell jetzt auch ein bekanntes Angebot aussortieren. Über seine ID urteilt das Gate, denn es ist immer eine ganze Lesung.
+
 ## Review (2026-12-28) – Verdict: Überarbeiten
 
 Ein unabhängiger Prüfer las den Entwurf gegen Code und Bestand: 2 Blocker, 6 Major, 6 Minor.

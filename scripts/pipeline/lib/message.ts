@@ -70,7 +70,7 @@ function partLine({ kind, reading, part }: Question): string[] {
 
 /** Ohne diesen Satz bestätigt das Modell meist die alte Angabe, auch gegen einen neuen Hinweis (Plan 0079, E5) */
 const NEW_EXCERPT =
-  "Der Katalogauszug ist neu, diese Angebote sind noch ohne ihn gelesen. Vergleiche jedes mit den Hinweisen (`hint`, `availability.how`): Widerspricht ihnen eine Angabe, ist das Angebot `geaendert`, auch wenn seine Zeilen gleich geblieben sind.\n";
+  "Der Katalogauszug ist neu, diese Angebote sind noch ohne ihn gelesen. Vergleiche jedes mit den Hinweisen (`hint`, `availability.how`): Widerspricht ihnen eine Angabe, ist das Angebot `geaendert`, auch wenn seine Zeilen gleich geblieben sind. Schließt ein Hinweis es aus, ist es ausnahmsweise `weg`, obwohl es noch dasteht, und seine Zeilen stehen mit ihrem Grund unter `other`.\n";
 
 export function readMessage(
   question: Question,

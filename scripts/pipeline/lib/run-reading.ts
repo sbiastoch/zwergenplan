@@ -115,7 +115,8 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       const event = required.has(i) ? reading.events[i] : undefined;
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
-    const answered = { ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from, ...known };
+    const { isExcerptNew, lines: page } = reading;
+    const answered = { ...ctx, ...state, gone, rows, page, today: p.horizon.from, isExcerptNew, ...known };
     return {
       answer,
       errors: [...state.errors, ...checkOffers(state.offers, p).errors],

@@ -2442,6 +2442,7 @@
     - url: https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche
       kind: html
       use: termine
+      hint: "Das Bad steht unter dem Kursnamen und bestimmt venueId: Ritterbad oder Boxdorfer Werkstatt. Jedes andere Bad liegt außerhalb der Region (Grund fremd), auch die Georg-Zahn-Schule: Erlangen"
     - url: https://www.schwimmschule-baer.de/kurse/babys-und-kleinkinder/babyschwimmen-2
       kind: html
       use: info
@@ -2449,17 +2450,23 @@
     shown: nein
     how: Nur 'Anfragen'-Button (Kontaktformular mit vorbelegtem Termin), keine Platzanzeige; lange Wartelisten laut Website
     system: keins (Anfrageformular)
-  verified: 2026-10-04
+  verified: 2026-12-28
   notes:
     - Ritterbad ca. 10 Gehminuten vom Hbf (knapp 1 km außerhalb des Rings). Weitere Bär-Kurse in Langwasser nur für Ältere/Erwachsene.
     - "[schwimmschule-baer.de/…/kurssuche] Statische Liste aller Kurszeiten (Kurs, Bad, Wochentag, Trainer, Uhrzeit); aktuell Babyschwimmen Ritterbad Mo 11:10-11:40"
     - "[schwimmschule-baer.de/…/babyschwimmen-2] Kursbeschreibung 3-24 Monate, 10 Stunden 135 EUR"
+    - "[schwimmschule-baer.de/baederuebersicht] Bäder mit Anschrift; Babyschwimmen Sa 9:00 auch in der Boxdorfer Werkstatt, das Therapiebad der Georg-Zahn-Schule liegt in Erlangen (Schenkstraße 113)"
   venues:
     - id: schwimmschule-baer-ritterbad
       name: Ritterbad
       address: Ritterbad, Findelwiesenstraße 21, 90478 Nürnberg
       district: Galgenhof/Glockenhof
       geo: { lat: 49.443937, lon: 11.090543 }
+    - id: schwimmschule-baer-boxdorf
+      name: Boxdorfer Werkstatt
+      address: Boxdorfer Werkstatt, Würzburger Straße 13, 90427 Nürnberg
+      district: Boxdorf
+      geo: { lat: 49.522127, lon: 11.024628 }
 - id: schwimmschule-wassermaeuse-nuernberg
   publicId: 5ntkoxqm
   role: anbieter

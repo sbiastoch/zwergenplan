@@ -470,6 +470,14 @@ describe("runReading: Ein bekanntes Angebot steht noch da, das Modell ordnet es 
     expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }] });
   });
 
+  it("schließt ein neuer Hinweis im Katalog es aus, gilt die Antwort ohne Rückfrage", async () => {
+    const f = fake(foreign);
+    const r = await read(f, { reading: { ...known, isExcerptNew: true } });
+    expect(f.seen).toHaveLength(1);
+    expect(f.seen[0]?.user).toContain("Der Katalogauszug ist neu");
+    expect(r.outcome).toMatchObject({ kind: "ok", events: [], other: { fremd: "3-4" } });
+  });
+
   it("bleibt das Modell dabei, fällt es weg, und der Bericht nennt den Widerspruch", async () => {
     const r = await read(fake(foreign, foreign), { reading: known });
     expect(r.outcome).toMatchObject({ kind: "ok", events: [], doubts: 1, warnings: [stays, "K1 („PEKiP“): weg"] });

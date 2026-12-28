@@ -124,6 +124,8 @@ export interface Answered {
   /** YYYY-MM-DD in Berlin */
   today: string;
   before?: PlacesBefore;
+  /** Kennen die bekannten Angebote den Katalogauszug noch nicht (`Known.isExcerptNew`)? */
+  isExcerptNew?: true | undefined;
 }
 /** Woran sich zeigt, wo ein Angebot stattfindet */
 type PlaceSource = Pick<Answered, "page" | "details" | "provider" | "venues" | "before">;
@@ -222,9 +224,10 @@ export function complaintsOf(answered: Answered): string[] {
       );
   }
 
-  // Ob ein bekanntes Angebot dazugehört, ist schon entschieden; das Modell ordnet es sonst von Lesung zu Lesung anders ein
+  // Ob ein bekanntes Angebot dazugehört, ist schon entschieden; das Modell ordnet es sonst von Lesung zu Lesung anders
+  // ein. Mit einem neuen Hinweis im Katalog nicht: Vielleicht schließt er es gerade aus, und über die ID urteilt das Gate
   const sorted = rows.filter((r) => r.hot && SORTING.has(reasons.get(r.n)));
-  for (const { label, event } of gone) {
+  for (const { label, event } of answered.isExcerptNew ? [] : gone) {
     const at = stillAt(event, sorted, today);
     if (at && !unscheduledAt([at.n], page))
       out.push(`${label}: steht noch in ${whereOf([at])} und ist nicht weg; dass es dazugehört, ist schon entschieden`);
