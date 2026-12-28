@@ -261,7 +261,22 @@ Ein Werkzeug ohne Wirkung auf die Daten. Es genügt, den Befehl nicht mehr aufzu
 - **Prüfsumme strenger als in E2:** Sie umfasst auch die Nachrichten aller Eichfälle. Wer ändert, was der Prüfer zu sehen bekommt, muss neu eichen.
 - **Architektur-Review:** 1 Blocker, 4 Major, 8 Minor, alle behoben bis auf die Doku (Schritt 5). Der Blocker: Fehlte nur der Text der Seite, auf der ein Angebot steht, zählte es als Fehler statt als „nicht prüfbar“.
 - **Zweiter Architektur-Review:** kein Blocker, 4 Major, 6 Minor. Behoben bis auf zwei. Dass `einheiten.json` die Texte der Kursseiten unverschlüsselt ins Artefakt des Laufs legt (die Listen liegen dort schon so), entscheidet Schritt 5 im ADR. **Abgelehnt:** die Eichung an die genaue Modellversion statt an den Namen zu binden, denn Versionskennungen kommen nicht ins Repo. Wer die Version hinter dem Namen wechseln sieht, eicht neu; auch das steht dann im ADR.
-- **Offen:** Schritt 4 (Nürnberg und Fürth) braucht einen Lauf mit diesem Code, denn erst der legt den Text jeder Einheit ab. Im Lauf vom 28.12. fehlt er bei 18 von 186 Einheiten, erlaubt sind 5 %. Danach folgt Schritt 5.
+- **Schritt 4, erste Messung am 28.12.2026: nicht bestanden.** Gemessen am Trockenlauf des Zweigs mit Plan 0073 auf dem Bestand vom selben Tag. 40 von 200 Angeboten haben einen Fehler, erlaubt sind 30. Zu Unrecht ausgelassen ist an 120 geprüften Stellen nichts. Aus Versehen lief sie mit `--region nuernberg`; gezogen wurde aus 344 statt 380 Angeboten, Fürth fehlt. Neu gezogen wird trotzdem erst nach der Behebung, und dann ohne `--region`.
+
+  | Ursache | Funde | Behebung |
+  |---|---|---|
+  | Alter steht auf der Kursseite, gelesen ist nur die Übersicht (NüBad Flipper) | 6 | offen; betrifft 8 Angebote des Anbieters |
+  | „Kommt einfach zur Probestunde vorbei“, die App verlangt eine Anmeldung (Post SV) | 6 | offen |
+  | Dauer steht da, die App zeigt geschätzte 60 Minuten (Theater Mummpitz 5, Neues Museum 1) | 6 | Regel „Dauer statt Endzeit“ |
+  | Genannte Anzahl passt nicht zum genannten Zeitraum (Studio Herzschlag) | 5 | Regel „Anzahl gegen Ende“ |
+  | Unterricht nur im genannten Schuljahr, die App zeigt ihn ein Jahr lang (Musikschule Nürnberg) | 3 | offen; betrifft 5 Angebote |
+  | Genannter letzter Kurstag fehlt (musication) | 2 | Regel „Genanntes Ende“ |
+  | „10x, Einstieg jederzeit“, die App zeigt ein Jahr (Studio Herzschlag) | 2 | keine: Die Gruppe läuft durch, zehnmal gilt die Karte |
+  | „Ticket“ als Anmeldung gelesen (Neues Museum) | 2 | keine: Ohne Ticket kommt niemand hinein |
+  | einzelne: BRK 2, Zoff 2, Eibach, Happy Bellies, Musikfüchse, Schwimmschule Bär je 1 | 8 | je Fund nachzusehen; bei Bär und Happy Bellies geht es um Orte, die der Katalog nicht kennt |
+
+  Die Daten sind also schlechter als gedacht, denn mit den Zahlen vom 27.12. waren es 13 bis 18 von 100. Die Grenzen bleiben, wie E3 es für diesen Fall vorsieht, und die gemeinsamen Ursachen werden vor Düsseldorf behoben.
+- **Offen:** die Ursachen beheben, mit demselben Seed und danach mit dem nächsten neu messen, die vereinten Angebote durchsehen, Schritt 5.
 
 ## Review 1 (2026-12-27) – Verdict: Überarbeiten
 

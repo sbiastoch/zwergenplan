@@ -5,6 +5,7 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | Datum | Was | Lauf, Auswahl | Anleitung | Modell | Angebote mit Fehler | Fehlende je 100 | Ergebnis | Kosten |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | Eichung | evals/guete | `3973b4bf69c2` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.44 $ |
+| 2026-12-28 | Nürnberg | 2026-12-28, Seed 7 | `3973b4bf69c2` | opus (medium) | 40 von 200 (95 %: 15.0 bis 26.1 %) | 0.0 (0 an 120 von 715 Stellen) | nicht bestanden | 21.52 $ |
 
 ## Erste Messung, 27.12.2026
 
