@@ -3,27 +3,23 @@
  "units": {
   "seite:https://babykonzert.de/home/nuernberg/": {
    "events": [],
-   "inputHash": "fc1f725d7d7fe3d242dc067b7725cc01b4745b43bec296ace2b830fd4df31847",
+   "inputHash": "84ebc9729bc75379ea332141306292aa3cd7b7f2dbf8b4dd5d0e068ea4e459d6",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://babykonzert.de/home/nuernberg/: robots.txt nicht erreichbar (fetch failed)",
-   "checkedAt": "2026-12-28T14:14:22+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T22:27:46+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
-   "failingSince": "2026-12-28T15:52:30+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T15:52:30+01:00",
    "emptySince": "2026-12-14T17:20:02+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
     "excerpt": "1553b5da42774a63",
-    "lines": "pQwB7GwB7KFTVIcurbprWngXXkki_aOnhpU4OnhpU4Xkki_aqrK4heNmY5CBSi1A8RuYCjMpb5JnrmChW-2-4unSVAVQvNpq2U3l1NZqsJE5n0-i0cHzlpqygw22dtpwf6wUqokM_eUxFhaFFPCKEbqcGWdONupAfat8ccPJ0nstwjqJjfIr1Jr4ASlHfgZp7b4XuY",
+    "lines": "pQwB7GwB7KFTVIcurbprWngXXkki_aOnhpU4OnhpU4Xkki_aqrK4heNmY5CBSi1A8RIThOix_NAoAmn0-i0cHzlpqygw22dtpwf6wUqokM_eUxFhaFFPCKEbqcGWdONupAfaBVCaqT_7rvB3pvZZmUQcE10gxsm8Rt0f2uiXC-KKxs",
     "at": [],
     "other": {
-     "vorbei": "13-17,28-33",
-     "abgesagt": "18"
-    }
+     "fremd": "10-17,23-29"
+    },
+    "doubts": 1
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
   }
  }
 }
