@@ -30,34 +30,46 @@
       ],
       "start": "09:30",
       "end": "11:30",
-      "from": "2026-11-05",
-      "skipHolidays": true
+      "from": "2026-11-05"
      }
     }
    ],
-   "inputHash": "32c1eb026c1c9d03d69539d35b2c5144ffa62bc746d4f6e703326e7e1408b644",
+   "inputHash": "1bcb780cad9dce658af53312a563a1a1b01e53b0a7767fb2538455912bb022e7",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.treffpunkt-nbg.de/mut/: Bot-Schutz (Imunify360)",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "failingSince": "2026-12-28T09:08:48+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T09:08:48+01:00",
-   "partsHash": "85bb60a379745be9ba8a5d1363098248a2691329493ee12ce939c0ea5766de4d"
+   "status": "ok",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
+   "read": {
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "940e59d72d76cec9",
+    "lines": "xlI9-BwB7KFTA2n701O5ALWbO5ALWbqWiNfGL-VdOZElUgpv0wXIJmVKFjnKPNRif3AkKjQgH10b4AXCSGMX6_KzDMz_l1xAEgk-mDjwV5FXrdi9kYnc6GiYzbTuKu1aC-H3BKRZqqA752Fn-BhYYBE73r23F1B9z40wXIJmWYUDnxBSogjvd2wobE0m9hekt977-cmXdN2GJHMALzxGpAmbqUkUZI8hS88ICkV79Lu0lu1uMl7s-dPM7ujVOYtoq-kmzEXaXkki_ar25Wqs-BhYYBZdniSiingOtIF1B9z4tb_zjXELaV9aAhat6H3nUDsT8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZnAhat6H",
+    "at": [
+     "3-18"
+    ],
+    "other": {
+     "kein-kinderangebot": "24"
+    }
+   },
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   },
   "seite:https://www.treffpunkt-nbg.de/familienstuetzpunkt/": {
    "events": [],
-   "inputHash": "aea85f8f023de420c52a27611d836f5ee1db631dd283a03cd545daaa5f271459",
+   "inputHash": "9b087480ded19657107b8ea2f0f81897965bf9e4e748d9a80482250c1c635fca",
    "model": "haiku",
-   "status": "fehler",
-   "reason": "https://www.treffpunkt-nbg.de/familienstuetzpunkt/: Bot-Schutz (Imunify360)",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "failingSince": "2026-12-28T09:08:48+01:00",
-   "klasse": "voruebergehend",
-   "klasseSince": "2026-12-28T09:08:48+01:00",
-   "partsHash": "85bb60a379745be9ba8a5d1363098248a2691329493ee12ce939c0ea5766de4d"
+   "read": {
+    "whole": "2026-12-28T14:14:22+01:00",
+    "excerpt": "940e59d72d76cec9",
+    "lines": "Jxi7z4wB7KFTHwxXc9Q69MUzD8_ohSQ69MUzzbTuKujs7NHTzoxBy7RUTw8AO5ALWb6K9NfJXqoGQok4aMwgkC95-k5GkV1d7OpIXZZpcG_Pbh-edUfwN_vLvjkVwQnIpT2eS1ivB3XbRanVXqoGQoMl7s-dBKRZqqA752Fn-mkG12nmaVPkF1B9z4nsXGHxWYUDnxBSogjvd2wobE0m9hekt977-cmXdN2GJHMALzxGpAmbqUkUZI8hS88ICkV79Lu0lu1uMl7s-dPM7ujVOYtoq-kmzEXaXkki_ar25Wqs-BhYYBZdniSiingOtIF1B9z4tb_zjXELaV9aAhat6H3nUDsT8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZnAhat6H",
+    "at": [],
+    "other": {
+     "kein-kinderangebot": "14-17,28",
+     "ohne-termin": "19-22"
+    }
+   },
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3"
   }
  }
 }

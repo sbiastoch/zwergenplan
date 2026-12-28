@@ -34,26 +34,87 @@
       "end": "11:40",
       "from": "2026-12-28"
      }
+    },
+    {
+     "providerId": "schwimmschule-baer-ritterbad",
+     "venueId": "schwimmschule-baer-ritterbad",
+     "title": "Babyschwimmen samstags 9:00 (Georg-Zahn-Schule)",
+     "summary": "Babyschwimmen im Therapiebad der Georg-Zahn-Schule. Anmeldung nur über das Anfrageformular, Einstieg auf Anfrage.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
+     "sourceUrl": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
+     "category": "wasser",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Nur Anfrage über das Kontaktformular, keine Platzanzeige"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:00",
+      "end": "09:30",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "schwimmschule-baer-ritterbad",
+     "venueId": "schwimmschule-baer-ritterbad",
+     "title": "Babyschwimmen samstags 9:00 (Boxdorfer Werkstatt)",
+     "summary": "Babyschwimmen in der Boxdorfer Werkstatt. Anmeldung nur über das Anfrageformular, Einstieg auf Anfrage.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
+     "sourceUrl": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
+     "category": "wasser",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Nur Anfrage über das Kontaktformular, keine Platzanzeige"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:00",
+      "end": "09:30",
+      "from": "2026-12-28"
+     }
     }
    ],
-   "inputHash": "00456eae2d4a9e41c6124975ed624d819b07816c72bc4cd881639760ba394042",
+   "inputHash": "da20f9e0ef9bf4de9df235c76ad763a7d2d9b368ef5b43be6f2580ffd22beac3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:23:17+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-28T14:14:22+01:00",
+   "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
     "excerpt": "e0346428a15e0bc9",
-    "lines": "ayz7uxwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPTTOkdlTTOkdlTTOkdlTTOkdlTTOkdlTTOkdlXftbzWQ2GweA1STAMotwP8auiraUcSETNBy74DK4wGXftbzWALD7HIjpdZ_otwP8auBA2nTNGGLvgLTlOQR6XftbzWXu1Mu7Jql2HetwP8auvH6CO-vUMqlR9tPNtHXftbzWALD7HIjpdZ_otwP8auBA2nTNxSRBXzkrNbDmXftbzWXu1Mu7Jql2HetwP8auvH6CO-Ef8xohlkfKM2XftbzWXu1Mu7jpdZ_otwP8auBA2nTNd6jXCsuhxpNNXftbzWALD7HILBemKUtwP8aujQPnguvzJtbo07v6bkXftbzWALD7HILBemKUtwP8au6UFK-cvzJtbo07v6bkXftbzWALD7HIjpdZ_otwP8auBA2nTNBymNeesaitcNXftbzWXu1Mu7LBemKUtwP8aujQPnguxgWHrEzdc_rTXftbzWALD7HILBemKUtwP8au6UFK-cxgWHrEzdc_rTXftbzWXu1Mu7jpdZ_otwP8auBA2nTNX26UV6yWUdE_XftbzWALD7HILBemKUtwP8aujQPnguk2ghGZ3f1TvwXftbzWXu1Mu7LBemKUtwP8au6UFK-ck2ghGZ3f1TvwXftbzWALD7HIjpdZ_owuECyhBA2nTNGb8gsPSznO1FXftbzWALD7HIpSRHdPwuECyhvH6CO-VO2kBq-elw5VXftbzWALD7HIjpdZ_owuECyhBA2nTNVO2kBq-elw5VXftbzW926Dh2pSRHdPwuECyhvH6CO-vzJtbo07v6bkXftbzWALD7HIjpdZ_owuECyhBA2nTNvzJtbo07v6bkXftbzWXu1Mu7jpdZ_owuECyhBA2nTNxgWHrEzdc_rTXftbzWSdQ5YhpSRHdPwuECyhBA2nTN_QQ9YrEKFa53XftbzWrMEN18pSRHdPwuECyhBA2nTNbO0V6owfHdQvXftbzWWeKSGppSRHdPwuECyhBA2nTNbO0V6owfHdQvXftbzWBgjZYLpSRHdPwuECyhBA2nTN9WDOgmwAC4biXftbzWa4ayc_1HNeOiTgdAhWSyJ3d9",
-    "days": "18,25,32,39,46,53,60,67,74,81,88,95,102,109,116,123,130,137,144,151,158,165,172,179",
+    "lines": "ayz7uxwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPTTOkdlTTOkdlTTOkdlTTOkdlTTOkdlTTOkdlXftbzWQ2GweA1STAMotwP8auiraUcSETNBy74DK4wGXftbzWALD7HIjpdZ_otwP8auBA2nTNGGLvgLTlOQR6XftbzWXu1Mu7Jql2HetwP8auvH6CO-vUMqlR9tPNtHXftbzWALD7HIjpdZ_otwP8auBA2nTNxSRBXzkrNbDmXftbzWXu1Mu7Jql2HetwP8auvH6CO-Ef8xohlkfKM2XftbzWXu1Mu7jpdZ_otwP8auBA2nTNd6jXCsuhxpNNXftbzWALD7HILBemKUtwP8au6UFK-cvzJtbo07v6bkXftbzWALD7HILBemKUtwP8aujQPnguvzJtbo07v6bkXftbzWALD7HIjpdZ_otwP8auBA2nTNBymNeesaitcNXftbzWXu1Mu7LBemKUtwP8aujQPnguxgWHrEzdc_rTXftbzWALD7HILBemKUtwP8au6UFK-cxgWHrEzdc_rTXftbzWXu1Mu7jpdZ_otwP8auBA2nTNX26UV6yWUdE_XftbzWALD7HILBemKUtwP8aujQPnguk2ghGZ3f1TvwXftbzWXu1Mu7LBemKUtwP8au6UFK-ck2ghGZ3f1TvwXftbzWALD7HIjpdZ_owuECyhBA2nTNGb8gsPSznO1FXftbzWALD7HIpSRHdPwuECyhvH6CO-VO2kBq-elw5VXftbzWALD7HIjpdZ_owuECyhBA2nTNVO2kBq-elw5VXftbzW926Dh2pSRHdPwuECyhvH6CO-vzJtbo07v6bkXftbzWALD7HIjpdZ_owuECyhBA2nTNvzJtbo07v6bkXftbzWXu1Mu7jpdZ_owuECyhBA2nTNxgWHrEzdc_rTXftbzWSdQ5YhpSRHdPwuECyhBA2nTN_QQ9YrEKFa53XftbzWWeKSGppSRHdPwuECyhBA2nTNbO0V6owfHdQvXftbzWrMEN18pSRHdPwuECyhBA2nTNbO0V6owfHdQvXftbzWBgjZYLpSRHdPwuECyhBA2nTN9WDOgmwAC4biXftbzWa4ayc_1HNeOiTgdAhWSyJ3d9JHoWFpwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPALD7HIjpdZ_odsk60VvH6CO-Gb8gsPSznO1FXftbzWXu1Mu71STAModsk60ViraUcSEf8xohlkfKM2XftbzWALD7HI1STAModsk60VBA2nTNEf8xohlkfKM2XftbzWALD7HIjpdZ_odsk60VvH6CO-VO2kBq-elw5VXftbzWALD7HI1STAModsk60ViraUcSnSM7Fr3QxJC8XftbzWXu1Mu71STAModsk60VBA2nTNnSM7Fr3QxJC8XftbzWALD7HIjpdZ_odsk60VvH6CO-vzJtbo07v6bkXftbzWXu1Mu71STAModsk60ViraUcSSVV09S6K7_PUXftbzWALD7HI1STAModsk60VBA2nTNSVV09S6K7_PUXftbzWXu1Mu7jpdZ_odsk60VvH6CO-xgWHrEzdc_rTXftbzWXu1Mu71STAModsk60VBA2nTNAMI_LE1jpr48XftbzWALD7HI1STAModsk60ViraUcSAMI_LE1jpr48XftbzWWeKSGp1STAModsk60VBA2nTNh_-RRqKv2VsjXftbzWrMEN181STAModsk60VBA2nTNh_-RRqKv2VsjXftbzWBgjZYL1STAModsk60VBA2nTNibzyTao6wzFRXftbzWXu1Mu71STAMosVxNqoiraUcSGb8gsPSznO1FXftbzWALD7HI1STAMosVxNqovH6CO-Gb8gsPSznO1FXftbzWXu1Mu71STAMosVxNqovH6CO-VO2kBq-elw5VXftbzWALD7HI1STAMosVxNqoiraUcSVO2kBq-elw5VXftbzWXu1Mu71STAMosVxNqoiraUcSvzJtbo07v6bkXftbzWALD7HI1STAMosVxNqovH6CO-vzJtbo07v6bkXftbzWFaRjJU_hr_OOsVxNqo6UFK-ch_-RRqKv2VsjXftbzWFaRjJU_hr_OOsVxNqo6UFK-c1iki1ofGOjQtXftbzWWeKSGp_hr_OOsVxNqo6UFK-c34Kp4glp9uS1XftbzWALD7HIjpdZ_oWBXd8firaUcSvUMqlR9tPNtHXftbzWa4ayc_1HNeOiTgdAhWSyJ3d97y0SfehPzELTwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPALD7HI_hr_OOWBXd8fvH6CO-Gb8gsPSznO1FXftbzWALD7HI_hr_OOWBXd8f6UFK-cGb8gsPSznO1FXftbzWALD7HI1STAMoWBXd8fBA2nTNGb8gsPSznO1FXftbzWXu1Mu71STAMoWBXd8fjQPnguGb8gsPSznO1FXftbzWALD7HIjpdZ_oWBXd8firaUcSEf8xohlkfKM2XftbzWALD7HI_hr_OOWBXd8f6UFK-cVO2kBq-elw5VXftbzWXu1Mu7_hr_OOWBXd8fvH6CO-VO2kBq-elw5VXftbzWXu1Mu71STAMoWBXd8fBA2nTNVO2kBq-elw5VXftbzWALD7HI1STAMoWBXd8fjQPnguVO2kBq-elw5VXftbzWXu1Mu7jpdZ_oWBXd8firaUcSnSM7Fr3QxJC8XftbzWXu1Mu7_hr_OOWBXd8f6UFK-cvzJtbo07v6bkXftbzWALD7HI_hr_OOWBXd8fvH6CO-vzJtbo07v6bkXftbzWrTIewkpSRHdPWBXd8fvH6CO-vzJtbo07v6bkXftbzWXu1Mu71STAMoWBXd8fjQPnguvzJtbo07v6bkXftbzWALD7HI1STAMoWBXd8fBA2nTNvzJtbo07v6bkXftbzWALD7HIjpdZ_oWBXd8firaUcSSVV09S6K7_PUXftbzWALD7HI_hr_OOWBXd8f6UFK-cxgWHrEzdc_rTXftbzWALD7HI_hr_OOWBXd8fvH6CO-xgWHrEzdc_rTXftbzWXu1Mu71STAMoWBXd8fBA2nTNxgWHrEzdc_rTXftbzWALD7HI1STAMoWBXd8fjQPnguxgWHrEzdc_rTXftbzWXu1Mu7jpdZ_oWBXd8firaUcSAMI_LE1jpr48XftbzWXu1Mu7_hr_OOWBXd8fvH6CO-k2ghGZ3f1TvwXftbzWXu1Mu7_hr_OOWBXd8f6UFK-ck2ghGZ3f1TvwXftbzWWeKSGp1STAMoWBXd8fBA2nTNk2ghGZ3f1TvwXftbzWrMEN181STAMoWBXd8fBA2nTNk2ghGZ3f1TvwXftbzWa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXGj2SvTwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPBgjZYL1STAMoWBXd8fBA2nTNvUH54k95muZgXftbzWQ2GweALBemKUfCKq2C6UFK-cgs97YSTqx_VgXftbzWQ2GweA_hr_OOfCKq2C7j68vngs97YSTqx_VgXftbzW6Aovsz1STAMofCKq2CBA2nTNc8o6BAtLj-gOXftbzW6AovszLBemKUfCKq2C6UFK-cpgNJJc8MiR4bXftbzWALD7HI8O-khrfCKq2CrW3bgK32N3BIh8bqRfXftbzWALD7HILBemKUfCKq2C6UFK-c32N3BIh8bqRfXftbzWALD7HILBemKUfCKq2CGIXcas32N3BIh8bqRfXftbzWXu1Mu71STAMofCKq2CBA2nTN32N3BIh8bqRfXftbzWALD7HI1STAMofCKq2CBA2nTN32N3BIh8bqRfXftbzWXu1Mu7_hr_OOfCKq2C7j68vnkr_4QMieYSD1XftbzWALD7HI_hr_OOfCKq2C_b801siLWq857yjswJXftbzWALD7HI8O-khrfCKq2CrW3bgKVIOBp4pBKYr_XftbzWXu1Mu7LBemKUfCKq2CGIXcasVIOBp4pBKYr_XftbzWALD7HILBemKUfCKq2C6UFK-cVIOBp4pBKYr_XftbzWALD7HI1STAMofCKq2CBA2nTNVIOBp4pBKYr_XftbzWXu1Mu71STAMofCKq2CvH6CO-VIOBp4pBKYr_XftbzWALD7HI_hr_OOfCKq2C7j68vn0DigDMzKHUgGXftbzWXu1Mu7_hr_OOfCKq2C_b801sat3jm-cC9rcVXftbzWXu1Mu78O-khrfCKq2CrW3bgKfeSRfZcC9rcVXftbzWALD7HILBemKUfCKq2CGIXcasfeSRfZcC9rcVXftbzWXu1Mu7LBemKUfCKq2C6UFK-cfeSRfZcC9rcVXftbzWALD7HI1STAMofCKq2CvH6CO-feSRfZcC9rcVXftbzWXu1Mu71STAMofCKq2CBA2nTNfeSRfZcC9rcVXftbzWALD7HI_hr_OOfCKq2C7j68vnVFCsjurmReY5XftbzWa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-2EN0iVwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPALD7HI_hr_OOfCKq2C_b801sLM-UCRBZ4BxvXftbzWALD7HI1STAMofCKq2CBA2nTNLM-UCRBZ4BxvXftbzWXu1Mu71STAMofCKq2CvH6CO-LM-UCRBZ4BxvXftbzWALD7HI8O-khrfCKq2CrW3bgKyj3qXliOvIxeXftbzWALD7HILBemKUfCKq2CGIXcasyj3qXliOvIxeXftbzWALD7HILBemKUfCKq2C6UFK-cyj3qXliOvIxeXftbzWXu1Mu7_hr_OOfCKq2C7j68vnI0fVFVWIFbOFXftbzWALD7HI_hr_OOfCKq2C_b801s3x5Q70FrnIOeXftbzWXu1Mu78O-khrfCKq2CrW3bgKpGfBL56-fwxhXftbzWALD7HILBemKUfCKq2C6UFK-cpGfBL56-fwxhXftbzWXu1Mu7LBemKUfCKq2CGIXcaspGfBL56-fwxhXftbzWALD7HI1STAMofCKq2CvH6CO-pGfBL56-fwxhXftbzWXu1Mu71STAMofCKq2CBA2nTNpGfBL56-fwxhXftbzWALD7HI_hr_OOfCKq2C7j68vnOiCBfGHRvB1GXftbzWXu1Mu7_hr_OOfCKq2C_b801sPxMMwE0rvKRFXftbzWALD7HILBemKUfCKq2CGIXcasANZMztpEXmWzXftbzWXu1Mu7LBemKUfCKq2C6UFK-cANZMztpEXmWzXftbzWALD7HI1STAMofCKq2CBA2nTNANZMztpEXmWzXftbzWXu1Mu71STAMofCKq2CvH6CO-ANZMztpEXmWzXftbzWALD7HI_hr_OOfCKq2C6UFK-cK0d4FHu2AUAIXftbzWALD7HIjpdZ_ofCKq2CQoykr8K0d4FHu2AUAIXftbzWALD7HI_hr_OOfCKq2CF9TjNNGGLvgLTlOQR6XftbzWALD7HILBemKUfCKq2C6UFK-cvUMqlR9tPNtHXftbzWALD7HILBemKUfCKq2CF9TjNNvUMqlR9tPNtHXftbzWALD7HI1STAMofCKq2CvH6CO-vUMqlR9tPNtHXftbzW1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-754H3GwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPXu1Mu71STAMofCKq2CBA2nTNvUMqlR9tPNtHXftbzWXu1Mu7_hr_OOfCKq2C6UFK-cGb8gsPSznO1FXftbzWALD7HIjpdZ_ofCKq2CQoykr8Gb8gsPSznO1FXftbzWALD7HI_hr_OOfCKq2CF9TjNNxSRBXzkrNbDmXftbzWALD7HILBemKUfCKq2CF9TjNNEf8xohlkfKM2XftbzWALD7HI1STAMofCKq2CTTOkdlEf8xohlkfKM2XftbzWALD7HI_hr_OOfCKq2C6UFK-cVO2kBq-elw5VXftbzWXu1Mu7jpdZ_ofCKq2CQoykr8VO2kBq-elw5VXftbzWXu1Mu7_hr_OOfCKq2CF9TjNNd6jXCsuhxpNNXftbzWALD7HILBemKUfCKq2CF9TjNNnSM7Fr3QxJC8XftbzWALD7HI_hr_OOfCKq2C6UFK-cvzJtbo07v6bkXftbzW2Dvj8V1STAMofCKq2CjQPnguvzJtbo07v6bkXftbzWALD7HIjpdZ_ofCKq2CQoykr8vzJtbo07v6bkXftbzWALD7HI_hr_OOfCKq2CF9TjNNBymNeesaitcNXftbzWBgjZYL1STAMofCKq2CjQPnguvINCA9NnpdZ0XftbzWALD7HILBemKUfCKq2CF9TjNNSVV09S6K7_PUXftbzWXu1Mu7_hr_OOfCKq2C6UFK-cxgWHrEzdc_rTXftbzW2Dvj8V1STAMofCKq2CjQPnguxgWHrEzdc_rTXftbzW111YN5jpdZ_ofCKq2CQoykr8xgWHrEzdc_rTXftbzWALD7HI_hr_OOfCKq2CF9TjNNX26UV6yWUdE_XftbzWBgjZYL1STAMofCKq2CjQPnguIZTZn91i6hHNXftbzWrMEN181STAMofCKq2CjQPnguk2ghGZ3f1TvwXftbzWAosq0x_hr_OOfCKq2C6UFK-czJLB9EqE1o1_XftbzWAosq0xpSRHdPfCKq2CvH6CO-h_-RRqKv2VsjXftbzWBgjZYL1STAMofCKq2CjQPnguvUH54k95muZgXftbzWTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-ZDL9PCwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPY1xxvXpSRHdPfCKq2CQoykr8v_oryNlp9uS1XftbzWBgjZYLpSRHdPfCKq2CvH6CO-v_oryNLrdZTiXftbzWBgjZYLpSRHdPfCKq2CvH6CO-34Kp4glp9uS1XftbzW6Aovsz_hr_OOfCKq2C7j68vnZ5kOCN8MiR4bXftbzWSyJ3d97y0Sfe5_bAEXeQJpm-",
+    "days": "18,25,32,39,46,53,60,67,74,81,88,95,102,109,116,123,130,137,144,151,158,165,172,179,198,205,212,219,226,233,240,247,254,261,268,275,282,289,296,303,310,317,324,331,338,345,352,359,366,386,393,400,407,414,421,428,435,442,449,456,463,470,477,484,491,498,505,512,519,526,533,540,547,554,575,582,589,596,603,610,617,624,631,638,645,652,659,666,673,680,687,694,701,708,715,722,729,736,743,765,772,779,786,793,800,807,814,821,828,835,842,849,856,863,870,877,884,891,898,905,912,919,926,933,954,961,968,975,982,989,996,1003,1010,1017,1024,1031,1038,1045,1052,1059,1066,1073,1080,1087,1094,1101,1108,1115,1122,1142,1149,1156,1163",
     "at": [
-     "16-22"
+     "16-22",
+     "580-586",
+     "587-593"
     ],
     "other": {
-     "ohne-kind": "23-183"
+     "ohne-kind": "15,23-183,190-579,594-1171"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "ed811b1c929faa0e636e5db9d52179a71fa3c0e0fbee87b0a6fb17548f8af0d3",
+   "list": {
+    "pages": 7
+   }
   }
  }
 }
