@@ -12,6 +12,7 @@ import {
   runWeekly,
   type WeeklyDeps,
   WORKER_SOURCES,
+  withoutNews,
   workerVersionWarning,
 } from "./push-weekly-core.ts";
 
@@ -233,6 +234,14 @@ describe("mehrere Netze (Plan 0078, E5)", () => {
     expect(countsAsNews(undefined, SATURDAY)).toBe(true);
     expect(countsAsNews("2026-10-05", SATURDAY)).toBe(false);
     expect(countsAsNews("2026-10-03", SATURDAY)).toBe(true);
+  });
+  it("so lange und in der Vorschau trägt auch keine Karte das Schild „Neu“", () => {
+    const marked = (network: Parameters<typeof withoutNews>[1]) =>
+      withoutNews(offers, network, SATURDAY).filter((o) => o.listedAt !== undefined).length;
+    expect(marked({ isPublic: true })).toBeGreaterThan(0);
+    expect(marked({ isPublic: true, publicSince: "2026-10-03" })).toBe(marked({ isPublic: true }));
+    expect(marked({ isPublic: true, publicSince: "2026-10-05" })).toBe(0);
+    expect(marked({ isPublic: false })).toBe(0);
   });
   it("Angebote außerhalb der Kandidaten zählen für die Woche, nicht für „Neu“", async () => {
     const all = await runWeekly(deps().d, { force: false, dryRun: true });

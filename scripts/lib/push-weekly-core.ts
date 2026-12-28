@@ -13,6 +13,7 @@
 import { newOfferIds, offersInWeek } from "../../src/domain/news.ts";
 import { weeklyPayload } from "../../src/domain/push-payload.ts";
 import type { PushSubscriptionJson } from "../../src/domain/push-types.ts";
+import type { Network } from "../../src/domain/regions.ts";
 import type { SiteOffer } from "../../src/domain/site-data.ts";
 import { PushPayloadSchema } from "./push-payload-schema.ts";
 import { berlinDay } from "./push-schedule.ts";
@@ -150,6 +151,19 @@ export async function runWeekly(deps: WeeklyDeps, args: WeeklyArgs): Promise<Wee
  */
 export const countsAsNews = (publicSince: string | undefined, now: Date): boolean =>
   publicSince === undefined || now.getTime() - Date.parse(publicSince) >= WEEK_MS;
+
+/**
+ * Angebote eines Netzes, wie die App sie bekommt: Solange es nicht für „neu“ zählt, auch in der Vorschau, ohne `listedAt`.
+ * Sonst trüge jede Karte das Schild „Neu“
+ */
+export function withoutNews(
+  offers: readonly SiteOffer[],
+  { isPublic, publicSince }: Pick<Network, "isPublic" | "publicSince">,
+  now: Date,
+): SiteOffer[] {
+  if (isPublic && countsAsNews(publicSince, now)) return [...offers];
+  return offers.map(({ listedAt: _, ...offer }) => offer);
+}
 
 /** IDs von vor einer Woche über alle Netze; fehlt ein Stand, entscheidet wie bisher `listedAt` */
 export const knownBefore = (stocks: ReadonlyArray<readonly string[] | undefined>): string[] | undefined => {

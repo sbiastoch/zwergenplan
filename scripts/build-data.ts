@@ -33,6 +33,7 @@ import {
   TIMETABLE_REQUIRED,
   timetableIssues,
 } from "./lib/load-data.ts";
+import { withoutNews } from "./lib/push-weekly-core.ts";
 import { checkSharePages, imprintPage, notFoundPage, offerSharePage, providerSharePage } from "./lib/share-pages.ts";
 import { accessIssues, transitGates } from "./transit/gates.ts";
 import { buildTransitTables, bytesPerCell, cityPrefixes, MAX_BYTES_PER_CELL, perCellIssues } from "./transit/table.ts";
@@ -45,7 +46,8 @@ const stocks = networksWithData(source).map((network) => {
     console.error(`✗ Daten ungültig (${source}, ${network}):\n  ${result.errors.join("\n  ")}`);
     process.exit(1);
   }
-  const site = toSiteData(result.providers, result.offers);
+  const full = toSiteData(result.providers, result.offers);
+  const site = { ...full, offers: withoutNews(full.offers, NETWORKS[network], new Date(full.generatedAt)) };
   return { network, site, directory: toProviderDirectory(result.providers, site.generatedAt), summary: result.summary };
 });
 
