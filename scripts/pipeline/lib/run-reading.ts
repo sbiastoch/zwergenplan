@@ -4,13 +4,13 @@
  * fragt ein zweiter Durchgang gezielt nach ihnen. Den Modellaufruf liefert der Aufrufer (`io/extract.ts`).
  */
 import type { Provider } from "../../../src/domain/schema.ts";
-import { knownLabel, type ReadAnswer, readAnswer } from "./answer.ts";
+import { knownLabel, type PlacesBefore, type ReadAnswer, readAnswer } from "./answer.ts";
 import { checkOffers } from "./check-offers.ts";
-import { complaintsOf, placesInstead } from "./complaints.ts";
+import { complaintsOf, type PlaceFinding, placeFinding } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
 import { formatRanges, NOTHING, toRanges } from "./lines.ts";
-import { type Question, type ReadKind, readMessage, repairMessage } from "./message.ts";
+import { MAX_FEEDBACK_LINES, type Question, type ReadKind, readMessage, repairMessage } from "./message.ts";
 import { isSection, type OfferState } from "./passages.ts";
 import { placeNotes } from "./place-evidence.ts";
 import { type Reading, reasonsTo } from "./reading.ts";
@@ -38,11 +38,18 @@ type Stop = Exclude<ExtractOutcome, { kind: "ok" }>;
 interface Judged {
   errors: string[];
   complaints: string[];
+  /** Was am Ort auffällt: Einwände, die auch unter `complaints` stehen, und Fragen */
+  places: PlaceFinding[];
   notes: string[];
   answer?: ReadAnswer;
-  /** Angebote, bei denen ein Einwand den Ort betrifft */
-  misplaced?: ReadAnswer["objected"];
 }
+
+const questionsOf = ({ places }: Judged) => places.flatMap((p) => (p.kind === "frage" ? [p.text] : []));
+/** Ist nach `a` mehr offen als nach `b`? Fragen zählen nur, wenn es gleich viele Einwände sind */
+const leavesMore = (a: Judged, b: Judged) =>
+  a.complaints.length === b.complaints.length
+    ? questionsOf(a).length > questionsOf(b).length
+    : a.complaints.length > b.complaints.length;
 
 /** Beim zweiten Durchgang geht es nur um übrige Zeilen: wenig Umgebung, sonst stünde fast die ganze Seite wieder da */
 const FOLLOW_UP_CONTEXT = 3;
@@ -90,27 +97,26 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     output: unknown,
     { reading, rows }: Question,
     required: ReadonlySet<number>,
-    objected: ReadAnswer["objected"],
+    before: PlacesBefore | undefined,
   ): Judged => {
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
-    if (!read.ok) return { errors: read.errors, complaints: [], notes: [] };
-    const answer = { ...read.answer, ...(objected ? { objected } : {}) };
+    if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [] };
+    const known = before ? { before } : {};
+    const answer = { ...read.answer, ...known };
     const state = compose([answer], reading, ctx);
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
       const event = required.has(i) ? reading.events[i] : undefined;
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
-    const about = { gone, rows, page: reading.lines, today: p.horizon.from };
-    const answered = { ...ctx, ...state, ...about, ...(objected ? { objected } : {}) };
-    const misplaced = state.offers.filter((o) => o.answer && placesInstead(o, answered).length > 0);
+    const answered = { ...ctx, ...state, gone, rows, page: reading.lines, today: p.horizon.from, ...known };
     return {
       answer,
       errors: [...state.errors, ...checkOffers(state.offers, p).errors],
       complaints: complaintsOf(answered),
+      places: state.offers.flatMap((o) => placeFinding(o, answered) ?? []),
       notes: state.notes,
-      misplaced: new Set(misplaced.map((o) => o.label)),
     };
   };
 
@@ -118,17 +124,12 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   const askPart = async (question: Question, required: ReadonlySet<number>): Promise<ReadAnswer | Stop> => {
     const user = readMessage(question, p);
     const part = question.part && `${question.part.index}/${question.part.count}`;
-    const attempt = async (
-      step: "extract" | "fallback",
-      model: string,
-      message: string,
-      objected?: ReadAnswer["objected"],
-    ) => {
+    const attempt = async (step: "extract" | "fallback", model: string, message: string, before?: PlacesBefore) => {
       const reply = await p.call(model, message);
       const judged =
         reply.abort || reply.truncated || reply.output == null
           ? undefined
-          : judge(reply.output, question, required, objected);
+          : judge(reply.output, question, required, before);
       const result = reply.abort
         ? "abort"
         : reply.truncated
@@ -153,14 +154,18 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     let stop = stopOf(last);
     if (stop) return stop;
     let best = last.valid ? last : undefined;
-    const { errors = [], complaints = [], notes: hints = [], misplaced } = last.judged ?? {};
-    if (errors.length + complaints.length > 0) {
-      const findings = [...errors, ...complaints, ...hints.map((h) => `Hinweis, kein Fehler: ${h}`)];
-      last = await attempt("extract", p.model, repairMessage(user, last.reply.output, findings), misplaced);
+    const { errors = [], complaints = [], places = [], notes: hints = [] } = last.judged ?? {};
+    const questions = last.judged ? questionsOf(last.judged) : [];
+    if (errors.length + complaints.length + questions.length > 0) {
+      const findings = [...errors, ...complaints, ...questions, ...hints.map((h) => `Hinweis, kein Fehler: ${h}`)];
+      // Schweigen kann das Modell nur zu dem, was in der Nachricht stand
+      const shown = new Set(findings.slice(0, MAX_FEEDBACK_LINES));
+      const before = new Map(places.map((o) => [o.label, { lines: o.lines, isAsked: shown.has(o.text) }]));
+      last = await attempt("extract", p.model, repairMessage(user, last.reply.output, findings), before);
       stop = stopOf(last);
       if (stop && (stop.kind === "abort" || !best)) return stop;
-      // Gelten beide Antworten, zählt die mit weniger Einwänden
-      if (last.valid && (last.judged?.complaints.length ?? 0) <= (best ? complaints.length : Infinity)) best = last;
+      // Gelten beide Antworten, zählt die, nach der weniger offen ist, sonst die zweite
+      if (last.valid && !(best?.judged && last.judged && leavesMore(last.judged, best.judged))) best = last;
     }
     if (!best && p.fallbackModel !== p.model) {
       last = await attempt("fallback", p.fallbackModel, user);
@@ -171,7 +176,8 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     if (best?.judged?.answer) {
       models.add(best.model);
       doubts += best.judged.complaints.length;
-      notes.push(...best.judged.complaints.map((c) => (part ? `Teil ${part}: ${c}` : c)));
+      const open = [...best.judged.complaints, ...questionsOf(best.judged)];
+      notes.push(...open.map((c) => (part ? `Teil ${part}: ${c}` : c)));
       return best.judged.answer;
     }
     const reason = last.judged
@@ -208,7 +214,10 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       read.map((o) => ({ title: o.event.title, text: textOf(o) })),
       venues,
     );
-    notes.push(...state.notes, ...places);
+    // Nennt ein Teil den einen Ort und einer den anderen, sieht das keiner allein
+    const spread =
+      answers.length > 1 ? read.flatMap((o) => placeFinding(o, { ...ctx, page: reading.lines })?.text ?? []) : [];
+    notes.push(...state.notes, ...places, ...spread.filter((text) => !notes.some((note) => note.endsWith(text))));
     return state;
   };
 

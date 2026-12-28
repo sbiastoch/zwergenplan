@@ -215,7 +215,7 @@ describe("runReading: Der Ort eines Angebots", () => {
     const silent = says([], [{ key: "K1", state: "gleich", lines: "3-5" }]);
     const names = (venueId: string) =>
       says([], [{ key: "K1", state: "geaendert", lines: "3-5", changes: { venueId } }]);
-    const objection = `K1 („PEKiP“): seine Zeilen nennen den Ort ${halle.id}, nicht ${old}; der richtige gehört als venueId unter changes`;
+    const objection = `K1 („PEKiP“): seine Zeilen nennen den Ort ${halle.id}, nicht ${old}; welcher gilt, gehört als venueId unter changes, auch wenn es ${old} bleibt`;
 
     it("schweigt die zweite Antwort auch, gilt der Ort, der dasteht", async () => {
       const f = fake(silent, silent);
@@ -236,6 +236,43 @@ describe("runReading: Der Ort eines Angebots", () => {
       expect(stays.outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
     });
 
+    it("kürzt sie nur ihre Zeilen, steht der Ort nicht mehr da: Der Code setzt nichts, der Einwand bleibt offen", async () => {
+      const stays = { events: [{ venueId: old }], at: ["3-4"], doubts: 1, warnings: [objection] };
+      const shorter = (changes?: object) =>
+        says([], [{ key: "K1", state: changes ? "geaendert" : "gleich", lines: "3-4", ...(changes && { changes }) }]);
+      for (const second of [shorter(), shorter({ venueId: old })])
+        expect((await read(fake(silent, second), over)).outcome).toMatchObject(stays);
+    });
+
+    it("war an der ersten nichts auszusetzen, zählen nur die Zeilen der zweiten", async () => {
+      const [street = ""] = haus.address.split(",").filter((part) => /\d/.test(part));
+      const reading = { ...over.reading, ...firstReading([...page.slice(0, 5), street, "freitags 9 Uhr"]) };
+      const wide = says([], [{ key: "K1", state: "gleich", lines: "3-6" }]);
+      const narrow = says([], [{ key: "K1", state: "gleich", lines: "3-5" }], [{ lines: "7", reason: "fremd" }]);
+      const f = fake(wide, narrow);
+      const known = { ...reading, events: [rawEvent("PEKiP")], asked: new Set([0]) };
+      const { outcome } = await read(f, { ...over, reading: known });
+      expect(f.seen[1]?.user).not.toContain(objection);
+      expect(outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
+    });
+
+    it("nennt die Fundstelle auch den alten, entscheidet die Zeile mit Tag und Uhrzeit", async () => {
+      const slot = `mittwochs 10 bis 11.30 Uhr, ${halle.address}`;
+      // einmal als Einwand, denn der Anbieter heißt so, einmal als Frage
+      for (const name of [provider.name, "Bürgertreff Süd"]) {
+        const lines = [...HEAD, "PEKiP", slot, `Den Vertrag schließt du mit ${name}.`, "Bis bald!"];
+        const reading = { ...over.reading, ...firstReading(lines), events: [rawEvent("PEKiP")], asked: new Set([0]) };
+        const venues = [{ ...haus, name }, halle];
+        const both = { provider: { ...provider, venues }, excerpt: { ...provider, venues }, reading };
+        const { outcome } = await read(fake(silent, silent), both);
+        expect(outcome, name).toMatchObject({
+          events: [{ venueId: halle.id }],
+          warnings: [`K1 („PEKiP“): Ort nach seinen Zeilen ${halle.id} statt ${old}`],
+        });
+        expect(outcome).not.toHaveProperty("doubts");
+      }
+    });
+
     it("zählt die Antwort auf den Einwand nicht, hat das Modell nie geschwiegen: Ort und Einwand bleiben", async () => {
       const stays = { events: [{ venueId: old }], doubts: 1, warnings: [objection] };
       for (const second of [reply({ error: "Zeitüberschreitung" }), truncated, says([])])
@@ -246,32 +283,83 @@ describe("runReading: Der Ort eines Angebots", () => {
       expect((await read(fake(silent, worse), over)).outcome).toMatchObject(stays);
     });
 
-    it("steht der alte auch da, ist es eine Frage: Die zweite Antwort entscheidet, und nichts bleibt offen", async () => {
+    it("stand der Einwand nicht mehr in der Nachricht, hat das Modell auch nicht geschwiegen", async () => {
+      // 31 Zeilen mit einem Tag, zu denen die erste Antwort nichts sagt, gehen dem Ort voraus
+      const rows = Array.from({ length: 31 }, (_, i) => ({ n: 7 + 2 * i, texts: ["montags 9 Uhr", "Café"] }));
+      const reading = firstReading([...page.slice(0, 5), ...rows.flatMap((r) => r.texts)]);
+      const besides = (lines: string) =>
+        says([], [{ key: "K1", state: "gleich", lines: "3-5" }], [{ lines, reason: "fremd" }]);
+      const f = fake(besides(rows.map((r) => r.n).join(", ")), besides("6-67"));
+      const known = { ...reading, events: [rawEvent("PEKiP")], asked: new Set([0]) };
+      const { outcome } = await read(f, { ...over, reading: known });
+      expect(f.seen[1]?.user).toContain("… und 2 weitere");
+      expect(f.seen[1]?.user).not.toContain(objection);
+      expect(outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
+    });
+
+    describe("steht der alte auch da, ist es eine Frage", () => {
       // Er heißt nicht wie der Anbieter; dessen Name stünde auf jeder Seite
       const named = { ...provider, venues: [{ ...haus, name: "Bürgertreff Süd" }, halle] };
-      const reading = firstReading([...PAGE.slice(0, 4), "Bürgertreff Süd oder Sommerweg", "Bis bald!"]);
-      const known = { ...reading, events: [rawEvent("PEKiP")], asked: new Set([0]) };
-      const question = `seine Zeilen nennen mehrere Orte (${old}, ${halle.id}), angegeben ist ${old}`;
-      for (const [second, venueId] of [
-        [silent, old],
-        [names(old), old],
-        [names(halle.id), halle.id],
-      ] as const) {
-        const f = fake(silent, second);
-        const { outcome } = await read(f, { provider: named, excerpt: named, reading: known });
-        const ask = `- K1 („PEKiP“): ${question}; gilt ein anderer, gehört er als venueId unter changes`;
-        expect(f.seen[1]?.user).toContain(ask);
-        expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId }] });
+      const both = [...PAGE.slice(0, 4), "Bürgertreff Süd,", "bei Regen Sommerweg", "Bis bald!"];
+      const known = { ...firstReading(both), events: [rawEvent("PEKiP")], asked: new Set([0]) };
+      const open = { provider: named, excerpt: named, reading: known };
+      const question = `K1 („PEKiP“): seine Zeilen nennen mehrere Orte (${old}, ${halle.id}), angegeben ist ${old}; welcher gilt, gehört als venueId unter changes, auch wenn es ${old} bleibt`;
+      const changed = (changes: object) => says([], [{ key: "K1", state: "geaendert", lines: "3-6", changes }]);
+      const same = (lines: string) => says([], [{ key: "K1", state: "gleich", lines }]);
+
+      it("die Antwort entscheidet, sobald sie einen Ort nennt, auch den alten", async () => {
+        for (const venueId of [old, halle.id]) {
+          const f = fake(same("3-6"), changed({ venueId }));
+          const { outcome } = await read(f, open);
+          expect(f.seen[1]?.user).toContain(`- ${question}`);
+          expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId }] });
+          expect(outcome).not.toHaveProperty("warnings");
+          // Nennt ihn schon die erste, fragt niemand
+          expect((await read(fake(changed({ venueId })), open)).calls).toHaveLength(1);
+        }
+      });
+
+      /** Es bleibt beim alten Ort, die Frage steht im Bericht, zählt aber nicht als offener Einwand */
+      const isOpen = async (replies: ModelReply[], more: object = {}) => {
+        const { outcome } = await read(fake(...replies), open);
+        expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId: old }], warnings: [question], ...more });
         expect(outcome).not.toHaveProperty("doubts");
+        return outcome;
+      };
+
+      it("„gleich“ ist keine Antwort darauf, auch nicht mit weniger Zeilen", async () => {
+        for (const lines of ["3-6", "3-5", "3-4", "3-4, 6"]) await isOpen([same("3-6"), same(lines)]);
+      });
+
+      it("ist sonst gleich viel offen, gilt die Antwort ohne Frage", async () => {
+        const reading = { ...known, ...firstReading([...both.slice(0, 6), "freitags 9 Uhr"]), events: known.events };
+        const decided = changed({ venueId: halle.id });
+        const { outcome } = await read(fake(decided, same("3-6")), {
+          ...open,
+          reading: { ...reading, asked: new Set([0]) },
+        });
+        expect(outcome).toMatchObject({ events: [{ venueId: halle.id }], doubts: 1 });
+        expect(outcome).not.toMatchObject({ warnings: expect.arrayContaining([question]) });
+      });
+
+      it("bringt die Antwort einen Fehler mit, gilt die erste, denn die hatte keinen", async () => {
+        const outcome = await isOpen([same("3-6"), changed({ venueId: old, price: "99 €" })]);
+        expect(outcome).not.toHaveProperty("events.0.price");
+      });
+
+      it("kommt keine gültige Antwort oder erst die eines anderen Modells, bleibt sie offen", async () => {
+        for (const second of [reply({ error: "Zeitüberschreitung" }), truncated, says([])])
+          await isOpen([same("3-6"), second]);
+        await isOpen([same("3-9"), same("3-6")]);
+        await isOpen([same("3-9"), same("3-9"), same("3-6")], { model: "sonnet" });
+      });
+
+      it("bei einem neuen Angebot hat das Modell den Ort gerade gewählt", async () => {
+        const fresh = fake(says([newOffer("PEKiP", "3-6")]));
+        const { outcome } = await read(fresh, { ...open, reading: firstReading(both) });
+        expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId: old }] });
         expect(outcome).not.toHaveProperty("warnings");
-      }
-      // Zu einem neuen Angebot dieselbe Frage
-      const fresh = says([newOffer("PEKiP", "3-5")]);
-      const f = fake(fresh, fresh);
-      const { outcome } = await read(f, { provider: named, excerpt: named, reading });
-      expect(f.seen[1]?.user).toContain(`- events.0 („PEKiP“): ${question}`);
-      expect(outcome).toMatchObject({ kind: "ok", events: [{ venueId: old }] });
-      expect(outcome).not.toHaveProperty("doubts");
+      });
     });
 
     it("ein anderes Modell, das den Einwand nie sah, hat auch nicht geschwiegen", async () => {
@@ -452,6 +540,27 @@ describe("runReading: große Seite in Teilen", () => {
       const r = await read(f, known);
       expect(r.calls.map((c) => c.result)).toEqual(["ok", "ok"]);
       expect(r.outcome).toMatchObject({ kind: "fehler", reason: expect.stringMatching(/^zusammen ungültig: /) });
+    });
+
+    it("nennt ein Teil den einen Ort und einer den anderen, sieht das keiner allein: Der Bericht nennt es", async () => {
+      const [haus] = provider.role === "anbieter" ? provider.venues : [];
+      if (!haus) throw new Error("Fixture familientreff-beispiel ohne Ort");
+      const halle = { ...haus, id: "familientreff-beispiel-halle", name: "Turnhalle Nord", address: "Sommerweg 3" };
+      const twoPlaces = { ...provider, venues: [{ ...haus, name: "Bürgertreff Süd" }, halle] };
+      const at = (place: string) => (l: string) => (l === LONG ? place : l);
+      const [one = [], two = []] = pages;
+      const page = [...one.map(at("Bürgertreff Süd")), two[0] ?? "", ...one.slice(1).map(at("Sommerweg 3"))];
+      const f = fake(says([], [same("K1", "2-5")]), says([], [same("K1", "7-10")]), says([], [same("K1", "7-10")]));
+      const r = await read(f, {
+        provider: twoPlaces,
+        excerpt: twoPlaces,
+        maxChars: 200,
+        reading: { ...reading({ events: events.slice(0, 1), asked: new Set([0]) }), lines: firstReading(page).lines },
+      });
+      expect(f.seen[2]?.user).toContain(`nennen den Ort ${halle.id}, nicht ${haus.id}`);
+      expect(r.outcome).toMatchObject({ kind: "ok", events: [{ venueId: haus.id }] });
+      const places = `seine Zeilen nennen mehrere Orte (${haus.id}, ${halle.id}), angegeben ist ${haus.id}`;
+      expect(r.outcome).toMatchObject({ warnings: [expect.stringContaining(`K1 („PEKiP“): ${places}`)] });
     });
 
     it("gehört schon jede Zeile zu einem Angebot, gibt es nichts mehr zu fragen", async () => {

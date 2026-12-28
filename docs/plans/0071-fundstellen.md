@@ -571,39 +571,60 @@ Ein zweiter unabhängiger Prüfer las den überarbeiteten Plan und fand 1 Blocke
 **1. Der Einwand sieht mehr** (E7, Punkt 9; `otherPlaces` in `place-evidence.ts`). Neben Straße und Postleitzahl zählt der Name des Orts.
 
 - Reihenfolge: erst die Straße, dann der Name, dann die Postleitzahl. Es gilt die erste Stufe, die etwas findet. Bisher nannte der Einwand zwei Turnhallen, weil sie dieselbe Postleitzahl haben, obwohl nur von einer die Straße dastand.
-- Nennen die Zeilen die Straße des eigenen Orts, gibt es keinen Einwand. Nennen sie seinen Namen oder seine Postleitzahl, zählt ein fremder Name nicht, und bei der eigenen Postleitzahl auch keine fremde.
-- Steht der eigene Ort nur beim Namen da, daneben aber die Straße oder Postleitzahl eines anderen, ist offen, welcher gilt. Dann nennt er alle genannten, höchstens drei: „seine Zeilen nennen mehrere Orte (…), angegeben ist …“. Das ist eine Frage, kein Fehler: Was die Antwort darauf sagt, gilt, und im Bericht bleibt nichts offen.
+- Nennen die Zeilen die Straße des eigenen Orts, gibt es keinen Einwand. Nennen sie seinen Namen oder seine Postleitzahl, zählt ein fremder Name nicht, und bei der eigenen Postleitzahl auch keine fremde. Hat ein beim Namen genannter anderer Ort dieselbe Postleitzahl, sagt sie nichts über den eigenen.
+- Drei Orte oder mehr auf der Stufe, die zählt, sind nur eine Aufzählung. Dann gibt es weder Einwand noch Frage. Steht auch der eigene da, zählen für die Grenze alle übrigen, die der Text mit Straße oder Namen nennt.
 - Als Name gelten der Teil vor dem ersten Komma ohne Klammern, denn dahinter steht oft nur ein Raum („Kleiner Saal“), und der Anfang der Anschrift, wenn er keine Ziffer hat („Wöhrder See, Nürnberg“). Beides ab fünf Zeichen und als ganze Wörter. Mail- und Webadressen zählen nicht („kita.julienstrasse@…“).
 - Was im Namen des Anbieters steckt, belegt keinen anderen Ort, denn das steht auf jeder Seite. Für den eigenen Ort spricht es nur, wenn sich der Anbieter damit beschreibt, also hinter „–“ oder in Klammern: „Wolf Pack Yoga – Yoga mit Baby (in den Räumen der Hebammen in Johannis)“.
 - Er liest die Zeilen des Angebots und seine eigene Detailseite. Die Detailseite eines anderen Kurses sagt nichts über seinen Ort.
-- Zu einem bekannten Angebot verlangt er eine klare Antwort: „der richtige gehört als venueId unter changes“.
+- Zu einem bekannten Angebot verlangt er eine klare Antwort: „welcher gilt, gehört als venueId unter changes, auch wenn es … bleibt“. Schweigen heißt nicht, dass der alte stimmt.
+- Zur zweiten Antwort zählen auch die Zeilen der ersten (`before`). Streicht sie nur die Zeile mit dem Ort, bleibt der Einwand offen und steht im Bericht. Ergänzt sie die Zeile mit der eigenen Straße, ist er erledigt.
 
-**2. Schweigt das Modell auch in seiner Antwort darauf, setzt der Code den Ort** und schreibt es in den Bericht (E8; `statedPlace`, `place` in `compose.ts`). Ob es gefragt war, steht an der Antwort (`ReadAnswer.objected`). Ist die zweite Antwort ungültig oder schlechter als die erste, bleiben alter Ort und Einwand. Der Code ist strenger als der Einwand:
+**Steht der eigene Ort auch da, ist es eine Frage und kein Einwand** (`placeFinding` in `complaints.ts`). Dann ist nichts falsch, nur offen, welcher gilt: „seine Zeilen nennen mehrere Orte (…), angegeben ist …“, danach derselbe Satz. Das sind zwei Fälle:
+
+- Der eigene steht mit seinem Namen da, ein anderer mit Straße oder Postleitzahl.
+- Vom eigenen steht nur die Postleitzahl da, ein anderer mit seiner Straße, und jeder, der so dasteht, bringt seine eigene Postleitzahl mit. Sonst gehört die eine zur Anschrift des anderen, und es bleibt beim Einwand: „Billrothstraße 16, 90482 Nürnberg“ sagt nichts über den Hauptort, auch wenn der dieselbe Postleitzahl hat und der Katalog bei der Schule keine nennt.
+
+Für die Frage gilt:
+
+- Sie geht in dieselbe eine Wiederholung wie die Einwände, zählt aber nicht in `doubts`, und beim Vergleich der beiden Antworten nur, wenn sonst gleich viel offen ist (`leavesMore`). Sonst verdrängte eine Antwort mit einem echten Fehler eine fehlerfreie, zu der es nur eine Frage gab.
+- Beantwortet ist sie erst mit einem Ort (`Placed.saysPlace`), auch mit dem alten. `gleich` ist keine Antwort, denn es vergleicht den Ort nicht, und eine kürzere Fundstelle ist auch keine. Dann entscheidet Punkt 2, und was auch der offen lässt, bleibt beim alten Ort und steht im Bericht.
+- Gefragt wird nur zu bekannten Angeboten. Bei einem neuen hat das Modell den Ort gerade gewählt.
+- Stehen die beiden Orte in verschiedenen Teilen einer großen Seite, sieht das keine Antwort allein. Dann nennt es der Bericht (`settle` in `run-reading.ts`).
+
+**2. Schweigt das Modell auch auf den Einwand oder die Frage hin, setzt der Code den Ort** und schreibt es in den Bericht (E8; `statedPlace`, `place` in `compose.ts`). Ob es gefragt war, steht an der Antwort (`ReadAnswer.before`); es zählt nur, was wirklich in der Nachricht stand, denn die nennt höchstens 30 Punkte. Ist die zweite Antwort ungültig oder schlechter als die erste, bleiben alter Ort und Einwand. Der Code ist strenger als der Einwand:
 
 - Nur vom Hauptort weg. Dort landet alles, was das Modell nicht zuordnen kann. In die andere Richtung weiß es mehr als der Text („Anmeldung im Haupthaus“).
-- Vom Hauptort steht weder Straße noch Name noch Postleitzahl da, auch nicht auf der Detailseite des Angebots. Hier zählt der Name immer, auch wenn der Anbieter so heißt.
+- Die Straße des Hauptorts steht nicht da, auch nicht auf der Detailseite des Angebots.
+- Nennt der Text den Hauptort anders, also beim Namen oder mit einer Postleitzahl, die der andere nicht hat, entscheiden die Zeilen, die Tag und Beginn des Angebots zusammen nennen (`namesSlot` in `evidence.ts`): Dort muss der andere Ort mit Straße oder Namen stehen und der Hauptort nicht. „Dienstags 15 Uhr in der Sommerstraße 30, Anmeldung im Bürgertreff Süd“ ist damit klar. Heißt der Hauptort wie der Anbieter, steht sein Name ohnehin auf jeder Seite.
+- Das ergeben die Zeilen dieser Antwort allein und zusammen mit denen der ersten. Lässt sie die Zeile mit einem der Orte weg, ist nichts entschieden.
 - Straßen und Namen nennen zusammen genau einen anderen Ort. Eine Postleitzahl allein genügt nicht, und eine andere der Gegend spricht dagegen: Vielleicht ist es ein fremder Ort gleichen Namens.
 - Dort steht noch kein Angebot mit demselben Titel, auch keines, das erst diese Antwort bringt oder umbenennt. Der Build könnte beide nicht unterscheiden.
 
-Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim alten bleibt; dann steht der Einwand im Bericht. Bei einem neuen Angebot hat das Modell den Ort gewählt, dort bleibt es beim Einwand.
+Nennt die zweite Antwort einen Ort, gilt er, auch wenn sie ausdrücklich beim alten bleibt; dann steht der Einwand im Bericht. Das gilt auch in einer Folgelesung, in der sonst nur zählt, was eine neue Zeile belegt. Bei einem neuen Angebot hat das Modell den Ort gewählt, dort bleibt es beim Einwand.
 
 **3. Die ID bleibt** (E10; `isGated` in `refresh.ts`). Bei gleichen Terminen erkennt `stable-ids.ts` den Ortswechsel (Stufe 2b). Ändern sich in derselben Folgelesung auch die Termine, wäre die ID verloren, und das Gate prüfte es nicht. Deshalb prüft es jetzt auch jede Folgelesung, in der ein Angebot den Ort wechselt, gleich ob Code oder Modell ihn setzt und ob der Titel dabei anders formuliert ist (`sameCoreTitle`). Auch das Ende eines Kurses, das nur die letzte Lesung kennt, geht mit an den neuen Ort.
 
 **4. Auch ein unbekannter Ort hat einen Namen** (`unknownPlace`). „Wöhrder See, 90480 Nürnberg“ fiel sonst als fremd weg, weil der Katalog dort keine Postleitzahl nennt. Nur in diesem Fall hilft der Name: Ein „Gemeindehaus“ gibt es überall.
 
-**Gemessen** an allen Angeboten von Anbietern mit mehreren Orten:
+**Gemessen** an allen Angeboten von Anbietern mit mehreren Orten (Stand der Regel vom 28.12.):
 
-| Bestand | Angebote | Einwand | setzt der Code | davon wirklich falsch |
+| Bestand | Angebote | Einwand | setzte der Code | standen wirklich falsch |
 |---|---|---|---|---|
-| Nürnberg und Fürth, zweiter Trockenlauf | 212 | 4 | 2 | 4 |
-| Nürnberg und Fürth, Generalprobe | 242 | 4 | 4 | 4 |
-| Düsseldorf | 446 | 0 | 0 | – |
+| Nürnberg und Fürth, zweiter Trockenlauf | 212 | 4 | 4 | 4 |
+| Nürnberg und Fürth, Generalprobe | 267 | 4 | 4 | 4 |
+| Düsseldorf | 548 | 0 | 0 | – |
 
-Zusammen sind das sechs Angebote, zwei stehen in beiden Nürnberger Beständen. Bei den beiden Outdoor-Kursen von Studio Herzschlag steht der Name des Studios dabei; dort fragt der Einwand nach, aber der Code setzt nichts.
+Zusammen sind das sechs Angebote, zwei stehen in beiden Nürnberger Beständen. Eine Frage gab es in keinem der drei.
 
-Danach liefen fünf Anbieter mit der neuen Regel und berichtigtem Katalog auf dem Stand der Generalprobe (vhs Fürth, Post SV, Musikschule, Studio Herzschlag, Stadtteiltreff Nordost; 28 Aufrufe, 0,11 $). Die vier Angebote stehen am richtigen Ort, alle mit derselben ID, zwei davon über den Richter. Es bleiben 386 Angebote, keins kam dazu, keins ging. Auf den Einwand hin nannte das Modell alle vier Orte selbst; mit dem alten Wortlaut hatte es in einem früheren Versuch einmal geschwiegen. Der Code ist also die Rückfallebene.
+Danach liefen fünf Anbieter mit der neuen Regel und berichtigtem Katalog auf dem Stand der Generalprobe (vhs Fürth, Post SV, Musikschule, Studio Herzschlag, Stadtteiltreff Nordost; 28 Aufrufe, 0,11 $). Die vier Angebote stehen am richtigen Ort, alle mit derselben ID, zwei davon über den Richter. Es bleiben 386 Angebote, keins kam dazu, keins ging. Auf den Einwand hin nannte das Modell alle vier Orte selbst; in einem früheren Versuch hatte es einmal geschwiegen. Der Code ist also die Rückfallebene.
 
-Nach dem Architektur-Review liefen acht Anbieter mit der endgültigen Regel auf dem Live-Stand vom 27.12., also so, wie es die erste Nacht tut (dieselben fünf, dazu Hebammen Wunderwerk, die Miniclubs in Langwasser und Wolf Pack Yoga; 46 Aufrufe, 0,54 $). Alle sechs Angebote stehen am richtigen Ort, alle mit derselben ID, und von 71 Angeboten ging keins verloren. Vier Orte nannte das Modell selbst, die beiden Outdoor-Kurse setzte der Code. An der Musikschule fiel dabei auf, dass der Einwand einen falschen Ort behauptete: Ihre Liste nennt alle drei Orte, einen mit der Straße, zwei nur beim Namen. Daher die Frage in Punkt 1.
+Nach dem Architektur-Review liefen acht Anbieter mit der Regel, noch ohne die Frage, auf dem Live-Stand vom 27.12., also so, wie es die erste Nacht tut (dieselben fünf, dazu Hebammen Wunderwerk, die Miniclubs in Langwasser und Wolf Pack Yoga; 46 Aufrufe, 0,54 $). Alle sechs Angebote stehen am richtigen Ort, alle mit derselben ID, und von 71 Angeboten ging keins verloren. Vier Orte nannte das Modell selbst, die beiden Outdoor-Kurse setzte der Code, denn diesmal bestand ihre Fundstelle nur aus der Zeile mit „Treffpunkt Wöhrder See“. An der Musikschule fiel dabei auf, dass der Einwand einen falschen Ort behauptete: Ihre Liste nennt alle drei Orte, einen mit der Straße, zwei nur beim Namen. Daher die Frage in Punkt 1.
+
+Mit der Frage liefen die ersten fünf am 28.12. noch einmal vom Live-Stand aus (30 Aufrufe, 0,32 $). Vier der sechs Angebote standen danach richtig, alle mit derselben ID, und es fiel nur weg, was schon in der Generalprobe wegfiel. Die beiden Outdoor-Kurse blieben im Studio: Das Modell schwieg auf den Einwand und nahm in die zweite Antwort einen Satz auf, mit wem man den Vertrag schließt. Er nennt das Studio, und damit setzte der Code nichts. Daher zählen dann nur noch die Zeilen mit Tag und Beginn (Punkt 2).
+
+Wie oft es schweigt, zeigen Wiederholungen: Drei der Seiten las das Modell zusammen 54-mal ganz neu (Outdoor-Kurse 44, Babydance 6, Musikschule 4). 51-mal ging der Einwand zurück, dreimal nannte die Antwort keinen Ort. Mit dem fertigen Code nachgespielt, stehen die vier Angebote in allen 54 Lesungen richtig.
+
+Die Frage kam auf echten Seiten nur an der Musikschule vor. Deshalb las das Modell zwei erfundene Seiten je achtmal: Auf der einen gilt der andere Ort, auf der anderen steht er nur zum Vergleich da. Zehnmal ging die Frage zurück. Siebenmal nannte die Antwort einen Ort, jedes Mal den richtigen, dreimal keinen. Zwei dieser drei Angebote blieben in der ersten Fassung am falschen Ort, obwohl ihre Zeile mit Tag und Uhrzeit die andere Straße nennt; daher gilt Punkt 2 auch für die Frage. Nachgespielt stehen alle 16 richtig.
 
 **Auslieferung.** Unveränderte Fundstellen sieht sich die Regel nicht an. Sie muss deshalb vor der ersten Nacht mit dem neuen Weg live sein, die ohnehin jede Seite ganz liest. Käme sie später, bräuchten die betroffenen Anbieter einmal `neu_lesen`.
 
@@ -614,9 +635,9 @@ Nach dem Architektur-Review liefen acht Anbieter mit der endgültigen Regel auf 
 - **„Ort“ in die Bedeutung von `gleich` aufnehmen** (`prompt/extract.md`). Das wäre gründlicher, aber jede Änderung der Anleitung verlangt zwei Eval-Läufe, und ein Modell folgt ihr nur meistens. Steht in `docs/ideas.md`.
 - **Gleich beim ersten Schweigen setzen** (erste Fassung). Steht „Neu im Studio N°1“ über allen Kursen, zögen alle dorthin, und das Modell hätte nie widersprechen können.
 
-**Tests:** `place-evidence.test.ts` (Namen, Räume, Mailadressen, jede Bedingung aus Punkt 2, unbekannter Ort), `complaints.test.ts` (Wortlaut des Einwands), `compose.test.ts` (setzen, nicht setzen, erste Antwort, Detailseite, gleicher Titel), `run-reading.test.ts` (erst fragen, dann setzen; ausdrücklich beim alten Ort bleiben), `refresh.test.ts` (Gate bei Ortswechsel). `pnpm verify`; E2E entfällt (nur Pipeline).
+**Tests:** `place-evidence.test.ts` (Namen, Räume, Mailadressen, jede Bedingung aus Punkt 2, unbekannter Ort), `evidence.test.ts` (Zeile mit Tag und Beginn), `complaints.test.ts` (Wortlaut des Einwands, gestrichene Zeile), `compose.test.ts` (setzen, nicht setzen, erste Antwort, weggelassene Zeile, Detailseite, gleicher Titel, Ort ohne neue Zeile), `run-reading.test.ts` (erst fragen, dann setzen; ausdrücklich beim alten Ort bleiben; kürzere Fundstelle; Vergleich der Antworten), `refresh.test.ts` (Gate bei Ortswechsel). `pnpm verify`; E2E entfällt (nur Pipeline).
 
-**Risiko:** Nennen die Zeilen eines Angebots am Hauptort nur nebenbei einen anderen Ort und den Hauptort gar nicht, fragt der Code nach, und schweigt das Modell, steht es danach falsch. In den drei Beständen kam das nicht vor, und der Bericht nennt jeden Fall.
+**Risiko:** Nennen die Zeilen eines Angebots am Hauptort nur nebenbei einen anderen Ort und den Hauptort gar nicht oder nicht dort, wo Tag und Beginn stehen, fragt der Code nach, und schweigt das Modell, steht es danach falsch. In den drei Beständen kam das nicht vor, und der Bericht nennt jeden Fall. Bestätigt das Modell den Hauptort ausdrücklich, merkt sich das niemand: Ändert sich die Fundstelle später, kommt der Einwand wieder, und schweigt es dann, setzt der Code den anderen.
 
 ### Review des Nachtrags (2026-12-27) – Verdict: Freigabe mit Änderungen
 
@@ -650,3 +671,33 @@ Kein Blocker, 2 Major, 9 Minor. Alles behoben, test-first; die Punkte 1 bis 4 ob
 | m7 bis m9 Köpfe der ADRs 0041 und 0049, Katalogdoku, `verified`, zwei Verweise in diesem Nachtrag | nachgezogen |
 
 Beim Nacharbeiten fielen zwei weitere Fehler auf, beide behoben: Der Einwand las bei Angeboten ohne eigene Detailseite die Seiten aller anderen Kurse mit, und ein Kurs, dessen Ende nur die letzte Lesung kannte, verlor es beim Ortswechsel.
+
+### Zweites Architektur-Review (2026-12-27) – Verdict: Nacharbeit nötig
+
+Geprüft wurde, was seit dem ersten dazukam, vor allem die Frage bei mehreren Orten. Kein Blocker, 5 Major, 8 Minor. Zwei Major und ein Minor betreffen nur die Anlagen auf dem Entwicklungsbranch und sind dort behoben, alles andere hier, test-first. Punkt 1 oben beschreibt den neuen Stand.
+
+| Punkt | Folge |
+|---|---|
+| M1 Die Frage zählte als Einwand der ersten Antwort. Eine zweite mit einem echten Fehler stand dann gleich und verdrängte die fehlerfreie | Fragen zählen beim Vergleich nicht mit |
+| M2 `gleich` galt als Antwort, obwohl es den Ort nicht vergleicht. Ein falscher Ort wäre ohne Zeile im Bericht stehen geblieben | Beantwortet ist die Frage erst mit einem `venueId`, sonst steht sie im Bericht |
+| M3 Die Nachricht nennt höchstens 30 Punkte, gefragt galt aber jeder. Dahinter hätte der Code einen Ort gesetzt, nach dem niemand gefragt hat | Es zählt, was in der Nachricht stand |
+| m6 Die Bezeichnung eines neuen Angebots hält nicht bis zur zweiten Antwort | Gefragt wird nur zu bekannten |
+| m7 Nur die Postleitzahl des eigenen Orts neben einer fremden Straße: Der Einwand behauptete den fremden | wird zur Frage, wenn der andere diese Postleitzahl nicht hat |
+| m8 Seite in Teilen: Der Einwand verschwand, wenn erst alle Zeilen zusammen beide Orte nennen | `settle` schreibt ihn in den Bericht |
+| m9 Eine Konstante für zwei Grenzen | nur noch eine Grenze, im Plan genannt |
+| m10 bis m12 Testlücken, ADR 0049 und Architektur ohne die Frage, Widerspruch bei den Outdoor-Kursen | nachgezogen |
+
+### Review der Frage (2026-12-28) – Verdict: Freigabe mit Änderungen
+
+Geprüft wurde die Frage bei mehreren Orten, Plan und Code. Kein Blocker, 2 Major, 6 Minor. Alles eingearbeitet, test-first.
+
+| Punkt | Folge |
+|---|---|
+| M1 Kürzt die zweite Antwort ihre Zeilen, verschwinden Einwand und Frage still | Zur zweiten Antwort zählen auch die Zeilen der ersten |
+| M2 Fehlt dem anderen Ort im Katalog die Postleitzahl, hielt die Regel die neben seiner Straße für einen Beleg des eigenen. Aus dem Einwand wurde eine Frage, und bei einem neuen Angebot blieb der falsche Ort ohne Spur | Für den eigenen spricht sie nur, wenn der andere seine eigene mitbringt |
+| m3 Bei gleich vielen Einwänden verdrängte eine Antwort mit offener Frage eine ohne | `leavesMore` |
+| m4 In einer Folgelesung mit neuem Feriensatz ging der genannte Ort verloren | Er gilt, wenn danach gefragt war |
+| m5 Eine gemeinsame Postleitzahl sperrte den Namen des anderen Orts | Sie zählt dann nicht, weder beim Einwand noch beim Setzen |
+| m6 Zwei Sätze dieses Nachtrags sagten etwas anderes als der Code | Aufzählung und fremde neben eigener Postleitzahl berichtigt |
+| m7 Die Frage lief nie gegen das Modell | Probe mit zwei erfundenen Seiten (oben). Auf drei von zehn Fragen schwieg es; seitdem setzt der Code auch dann, was die Zeile mit Tag und Beginn sagt |
+| m8 Eine ausdrückliche Bestätigung gilt nur für eine Lesung | steht unter „Risiko“ |

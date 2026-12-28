@@ -59,19 +59,20 @@ function mentionsOf(source: string, venues: readonly Venue[], provider: string) 
       name: names.some((name) => !worded(provider).includes(name)),
       /** … spricht aber für einen, wenn er sich nur damit beschreibt */
       described: names.some((name) => !worded(brandOf(provider)).includes(name)),
-      code: [...own].some((code) => codes.has(code)),
+      /** seine Postleitzahl, wenn sie dasteht */
+      code: [...own].find((code) => codes.has(code)),
       hasCode: own.size > 0,
     };
   });
 }
 
-/** Nennt der Text so viele Orte, zählt er sie nur auf */
+/** Nennt der Text so viele andere Orte, zählt er sie nur auf */
 const LISTED = 3;
 
 /**
  * Orte des Anbieters, die der Text nennt, wenn er den angegebenen nicht nennt: ein Einwand, über den das Modell noch
  * einmal nachdenkt. (Gemessen an 900 Angeboten von Anbietern mit mehreren Orten: sechs Treffer, alle standen falsch.)
- * Steht der angegebene doch da, nur beim Namen statt mit der Straße, ist er mit dabei: Welcher gilt, ist dann offen.
+ * Steht der angegebene doch da, nur nicht mit seiner Straße, ist er mit dabei: Welcher gilt, ist dann offen.
  */
 export function otherPlaces(source: string, venueId: string, venues: readonly Venue[], provider: string): string[] {
   const named = mentionsOf(source, venues, provider);
@@ -79,16 +80,19 @@ export function otherPlaces(source: string, venueId: string, venues: readonly Ve
   if (!own || own.street) return [];
   const others = named.filter((v) => v !== own);
   // Die Straße sagt am meisten, eine Postleitzahl haben oft mehrere Orte. Ein Name zählt nur, wenn vom eigenen Ort weder
-  // Name noch Postleitzahl dasteht, eine Postleitzahl nur, wenn die eigene fehlt
+  // Name noch eine Postleitzahl dasteht, die nur er hat, eine Postleitzahl nur, wenn die eigene fehlt
+  const isShared = others.some((v) => v.name && v.code === own.code);
   const [found = []] = [
     others.filter((v) => v.street),
-    own.described || own.code ? [] : others.filter((v) => v.name),
+    own.described || (own.code && !isShared) ? [] : others.filter((v) => v.name),
     own.code ? [] : others.filter((v) => v.code),
   ].filter((list) => list.length > 0);
-  if (found.length === 0 || found.length >= LISTED) return [];
-  if (!own.described) return found.map((v) => v.id);
-  const all = named.filter((v) => v === own || v.street || v.name || found.includes(v));
-  return all.length <= LISTED ? all.map((v) => v.id) : [];
+  // Für den eigenen spricht seine Postleitzahl nur, wenn jeder andere seine eigene mitbringt; sonst gehört sie zu
+  // dessen Anschrift
+  const isOpen = own.described || (own.code !== undefined && found.every((v) => v.code && v.code !== own.code));
+  const instead = isOpen ? others.filter((v) => v.street || v.name || found.includes(v)) : found;
+  if (found.length === 0 || instead.length >= LISTED) return [];
+  return named.filter((v) => instead.includes(v) || (isOpen && v === own)).map((v) => v.id);
 }
 
 const knownCodes = (venues: readonly Venue[]) => [...codesIn(venues.map((v) => v.address).join("\n"))];
@@ -96,16 +100,29 @@ const knownCodes = (venues: readonly Venue[]) => [...codesIn(venues.map((v) => v
 const isNear = (code: string, known: readonly string[]) => known.some((k) => k.slice(0, 1) === code.slice(0, 1));
 
 /**
- * Der Ort, den der Code selbst setzt, wenn das Modell zu einem Einwand schweigt; strenger als `otherPlaces`. Es geht nur
- * vom Hauptort weg: Dort landet alles, was das Modell nicht zuordnen kann, umgekehrt weiß es mehr als der Text
- * („Anmeldung im Haupthaus“). Und nur, wenn vom Hauptort nichts dasteht, von den übrigen aber genau einer, mit Straße
- * oder Namen. Steht eine andere Postleitzahl der Gegend dabei, ist es vielleicht ein fremder Ort gleichen Namens.
+ * Der Ort, den der Code selbst setzt, wenn das Modell auf Rückfrage schweigt; strenger als `otherPlaces`. Es geht nur vom
+ * Hauptort weg: Dort landet alles, was das Modell nicht zuordnen kann, umgekehrt weiß es mehr als der Text („Anmeldung
+ * im Haupthaus“). Und nur, wenn von den übrigen genau einer dasteht, mit Straße oder Namen. Nennt der Text auch den
+ * Hauptort, entscheidet `timed`, die Zeilen mit Tag und Beginn: Dort muss der andere stehen und der Hauptort nicht.
+ * Steht eine andere Postleitzahl der Gegend dabei, ist es vielleicht ein fremder Ort gleichen Namens.
  */
-export function statedPlace(source: string, venueId: string, venues: readonly Venue[], provider: string) {
+export function statedPlace(
+  source: string,
+  timed: string,
+  venueId: string,
+  venues: readonly Venue[],
+  provider: string,
+): string | undefined {
   const [main, ...others] = mentionsOf(source, venues, provider);
-  if (main?.id !== venueId || main.street || main.named || main.code) return undefined;
+  if (main?.id !== venueId || main.street) return undefined;
   const [only, ...more] = others.filter((v) => v.street || v.name);
   if (!only || more.length > 0) return undefined;
+  /** Haben beide dieselbe Postleitzahl, sagt sie nichts über den Hauptort */
+  const isNamed = (v: typeof main) => v.named || (v.code !== undefined && v.code !== only.code);
+  if (isNamed(main)) {
+    const [own, ...at] = mentionsOf(timed, venues, provider);
+    if (!own || isNamed(own) || !at.some((v) => v.id === only.id && (v.street || v.name))) return undefined;
+  }
   const known = knownCodes(venues);
   const isElsewhere = only.hasCode && !only.code && [...codesIn(source)].some((code) => isNear(code, known));
   return isElsewhere ? undefined : only.id;

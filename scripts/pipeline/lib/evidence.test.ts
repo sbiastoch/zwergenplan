@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unstated, unstatedInTitle } from "./evidence.ts";
+import { namesSlot, unstated, unstatedInTitle } from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 
 const TODAY = "2026-12-26";
@@ -116,6 +116,22 @@ describe("unstated: Preis", () => {
   it("ohne Betrag gibt es nichts zu prüfen", () => {
     expect(check(text, weekly(), "auf Anfrage")).toEqual([]);
     expect(check(text, weekly())).toEqual([]);
+  });
+});
+
+describe("namesSlot: Die Zeile nennt einen seiner Tage samt Beginn", () => {
+  const names = (line: string, schedule: RawEvent["schedule"]) => namesSlot({ schedule }, line, TODAY);
+
+  it("beides zusammen; eines allein steht auch in Öffnungszeiten", () => {
+    expect(names("Anfänger: Dienstags, 9:30-11:00 Uhr, 10x, Treffpunkt am See", weekly())).toBe(true);
+    for (const line of ["dienstags", "9:30 Uhr", "Büro: Dienstag 8 bis 12 Uhr", "Mittwoch, 9.30 Uhr"])
+      expect(names(line, weekly()), line).toBe(false);
+  });
+
+  it("bei einzelnen Terminen genügt einer von ihnen mit seiner Uhrzeit", () => {
+    const listed = dates("2027-01-12T09:30", "2027-01-14T15:00");
+    expect(names("Do 14.1.2027, 15 Uhr", listed)).toBe(true);
+    expect(names("Do 14.1.2027, 9.30 Uhr", listed)).toBe(false);
   });
 });
 

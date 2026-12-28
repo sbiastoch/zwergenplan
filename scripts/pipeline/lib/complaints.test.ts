@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Answered, complaintsOf } from "./complaints.ts";
+import { type Answered, complaintsOf, placeFinding } from "./complaints.ts";
 import type { Placed } from "./compose.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
 import { firstReading, rawEvent, TEST_PAGE } from "./test-events.ts";
@@ -250,13 +250,24 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     );
   const objection = "events.0 („Waldspielgruppe“): seine Zeilen nennen den Ort wald, nicht haus";
 
-  it("nennt sie den angegebenen auch, fragt der Einwand, welcher gilt, statt einen anderen zu behaupten", () => {
+  it("nennt sie den angegebenen auch, ist es eine Frage und kein Einwand", () => {
     const line = "Mi im Waldacker, Fr in der Winterstraße";
+    for (const answer of ["neu", "bekannt"] as const) expect(at("wald", line, answer)).toEqual([]);
+    const about = (over: Partial<Placed>) =>
+      placeFinding(
+        { ...offer("Waldspielgruppe", [3], { venueId: "wald" }), ...over },
+        { page: [{ text: "" }, { text: "" }, { text: line }], details: "", venues, provider: "Waldverein" },
+      );
     const asks = "seine Zeilen nennen mehrere Orte (haus, wald), angegeben ist wald";
-    expect(at("wald", line, "neu")).toEqual([`events.0 („Waldspielgruppe“): ${asks}`]);
-    expect(at("wald", line, "bekannt")).toEqual([
-      `events.0 („Waldspielgruppe“): ${asks}; gilt ein anderer, gehört er als venueId unter changes`,
-    ]);
+    expect(about({})).toEqual({
+      label: "events.0 („Waldspielgruppe“)",
+      kind: "frage",
+      text: `events.0 („Waldspielgruppe“): ${asks}; welcher gilt, gehört als venueId unter changes, auch wenn es wald bleibt`,
+      lines: [3],
+    });
+    // Zu einem neuen hat die Antwort ihn gewählt, hier hat sie ihn genannt, und nach Unverändertem fragt niemand
+    const silent: Partial<Placed>[] = [{ answer: "neu" }, { saysPlace: true }, { answer: undefined }];
+    for (const over of silent) expect(about(over), JSON.stringify(over)).toBeUndefined();
   });
 
   it("die Fundstelle nennt einen anderen Ort des Anbieters, mit Straße oder Namen", () => {
@@ -278,9 +289,28 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     expect(at("https://example.org/kurs/2")).toEqual([]);
   });
 
-  it("„gleich“ sagt nichts über den Ort: Zu einem bekannten Angebot verlangt der Einwand eine klare Antwort", () => {
+  it("streicht die zweite Antwort die Zeile mit dem Ort, zählt die der ersten weiter", () => {
+    const page = ["Waldspielgruppe für Kinder", "mittwochs 10 Uhr", "Treffpunkt: Waldacker", "Winterstraße 22"];
+    const second = (lines: number[], before: number[]) =>
+      complaints(
+        page,
+        [offer("Waldspielgruppe", lines, { venueId: "haus" }, "neu")],
+        {},
+        {
+          venues,
+          provider: "Waldverein",
+          before: new Map([["events.0 („Waldspielgruppe“)", { lines: before, isAsked: true }]]),
+        },
+      );
+    expect(second([3, 4], [3, 4, 5])).toEqual([objection]);
+    // Ergänzt sie die Zeile mit dem eigenen, hat sie geantwortet
+    expect(second([3, 4, 5, 6], [3, 4, 5])).toEqual([]);
+    expect(second([3, 4], [3, 4])).toEqual([]);
+  });
+
+  it("„gleich“ sagt nichts über den Ort: Zu einem bekannten Angebot verlangt der Einwand immer einen, auch den alten", () => {
     expect(at("haus", "Treffpunkt: Waldacker", "bekannt")).toEqual([
-      `${objection}; der richtige gehört als venueId unter changes`,
+      `${objection}; welcher gilt, gehört als venueId unter changes, auch wenn es haus bleibt`,
     ]);
   });
 });

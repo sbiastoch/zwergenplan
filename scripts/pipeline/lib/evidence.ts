@@ -4,7 +4,7 @@
  * „930-11.00“. Das Alter prüft hier niemand: Dafür gibt es zu viele Schreibweisen („geb. Juli–Sept. 2026“).
  */
 import { weekdayName } from "../../../src/domain/labels.ts";
-import { daysBetween } from "../../../src/domain/time.ts";
+import { daysBetween, isoWeekday } from "../../../src/domain/time.ts";
 import type { RawEvent } from "./raw.ts";
 import { WEEKDAYS } from "./schedule.ts";
 import {
@@ -40,6 +40,22 @@ function daysOf(s: RawEvent["schedule"], today: string): { each: string[]; oneOf
   if (s.kind === "dates") return { each: listedDays(s).filter((d) => d > today), oneOf: [] };
   // Ohne Ende setzt der Prompt „ab heute“ ein, und zu Kursen ohne Ende entscheidet `evidencedPart`
   return { each: [], oneOf: s.until ? [s.from, s.until] : s.count ? [s.from] : [] };
+}
+
+/** Wochentag und Beginn seiner Termine */
+export const slotsOf = ({ schedule: s }: Pick<RawEvent, "schedule">) =>
+  s.kind === "dates"
+    ? s.dates.map((d) => ({ weekday: isoWeekday(d.start.slice(0, 10)), clock: d.start.slice(11) }))
+    : (s.kind === "weekly" ? s.weekdays : [s.weekday]).map((w) => ({
+        weekday: WEEKDAYS.indexOf(w) + 1,
+        clock: s.start,
+      }));
+
+/** Nennt die Zeile einen seiner Tage samt Beginn? Was sonst noch in ihr steht, gehört am ehesten zu diesem Angebot */
+export function namesSlot(event: Pick<RawEvent, "schedule">, line: string, today: string): boolean {
+  const clocks = statedClocks(line);
+  const weekdays = statedWeekdays(line, today);
+  return slotsOf(event).some((slot) => clocks.has(slot.clock) && weekdays.has(slot.weekday));
 }
 
 /** Was das Angebot sagt, sein Text aber nicht: Satzteile nach „seine Zeilen nennen …“ */

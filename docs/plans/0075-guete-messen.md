@@ -218,7 +218,7 @@ Pfade ohne weitere Angabe liegen unter `scripts/pipeline/`. Nach jedem Schritt `
 4. **Nürnberg und Fürth messen** (Abnahme). Erst danach stehen die Grenzen fest.
 5. **Doku:** ADR 0051 „Güte wird gemessen, nicht vom Nutzer abgenommen“ (E3, mit den Zahlen aus Schritt 4). Es sagt auch, was es an ADR 0026, Punkt 7, ändert: „Evals messen, sie sperren nicht“ gilt weiter für das Lesen, aber diese Messung sperrt eine Stadt. Nachträge in ADR 0026 und den Plänen 0039, 0042 und 0050 (S6); der Satz „Erst nach Abnahme des Trockenlaufs durch den Nutzer“ im Skill `babyevents-nuernberg`; `docs/architecture.md`.
 
-Zum Messen von Düsseldorf braucht es bis zum Plan der Gebiete die Arbeitskopie aus den Anlagen, denn die Region steht noch nicht auf `main`.
+Zum Messen von Düsseldorf braucht es bis zum Plan der Gebiete die Arbeitskopie aus den Anlagen, denn die Region steht noch nicht auf `main`. Auch Ferien und Feiertage sind dort noch die bayerischen (`lib/holidays.ts`, `io/holidays.ts`). Der Regions-Patch nimmt sie aus der Variablen `ZP_LAND`; mit `DE-NW` gelten sie für den Trockenlauf und für den Prüfer.
 
 ## Tests
 
