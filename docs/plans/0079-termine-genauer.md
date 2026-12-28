@@ -60,7 +60,7 @@ Eine eigene Messung davor entfällt. An einzelnen Tagen lässt sich nichts zeige
 
 Hat ein regelmäßiges Angebot weder Ende noch Anzahl und nennen **seine eigenen Zeilen** genau ein Schuljahr, endet es am Tag vor den Sommerferien dieses Schuljahrs (`freeDays` der Region). Als Schuljahr zählen „Schuljahr 2026/2027“, auch mit Kindergarten- oder Kitajahr, und „26/27“ ohne das Wort, wenn die Zeile kein Datum und keine Uhrzeit nennt („Eltern-Kind-Kurse 26/27“). Steht „kommendes“, „nächstes“ oder „neues“ davor, zählt es nicht. Ein Satz irgendwo sonst auf der Seite genügt nicht, wie bei den Ferien (ADR 0049, Punkt 5): Das Tanzparkett schreibt „Den Stundenplan für das kommende Schuljahr 2026/27 sehen Sie unter dem aktuellen“.
 
-Das Ende steht als `until` im Zustand und ließe sich von einem genannten nicht unterscheiden. Damit das Angebot im nächsten September nicht verschwindet, bestimmt der Code es bei jeder Lesung neu: Liegt das bisherige Ende genau auf dem Tag vor irgendwelchen Sommerferien und nennen die Zeilen ein anderes Schuljahr, gilt dessen Ende.
+Das Ende steht als `until` im Zustand und ließe sich von einem genannten nicht unterscheiden. Damit das Angebot im Sommer nicht verschwindet, nimmt jede Lesung ein `until` am Tag vor den Sommerferien, das nicht dasteht, wieder weg und bestimmt es neu. Nennen die Zeilen kein Schuljahr mehr, hat die Gruppe kein Ende mehr. Weil es nicht dasteht, verlangt auch kein Einwand einen Beleg dafür (`Placed.isEndDerived`).
 
 Betrifft die 5 Angebote der Musikschule Nürnberg. Aus der Wochengruppe wird dadurch kein Kurs, das Format bleibt.
 
@@ -106,13 +106,14 @@ Beides ist Wissen über den Anbieter und gehört in den Katalog (ADR 0049, Punkt
 
 ## Risiken
 
+- **Eine geänderte Dauer** („ca. 60min“ statt „ca. 50min“) wirkt erst, wenn das Modell das neue Ende nennt: Ein gespeichertes Ende gilt als genannt.
 - **Eine Dauer in den Zeilen meint etwas anderes** (Anfahrt, Pause). Dagegen die Wortliste, die Grenze von 10 bis 240 Minuten und die Bedingung, dass es genau eine ist.
 - **Das Schuljahr steht nur nebenbei in den eigenen Zeilen** („Anmeldung für das Schuljahr 2026/27 ab sofort“) und das Angebot läuft weiter. Dann fehlen Termine ab September; bis dahin liest der Lauf die Seite wieder, sobald sie sich ändert.
 - **Beide Ziehungen haben Zufall.** Bei 12 von 200 besteht eine Stadt fast sicher, bei 25 nur etwa jedes zweite Mal.
 
 ## Umsetzung (seit 2026-12-28)
 
-Schritte 1 und 2 sind fertig, auf `claude/listen-ganz-lesen-2`. Nachgerechnet an allen 479 gelesenen Angeboten vom 28.12. ändern sich 22: acht Kurse bei musication (letzter Kurstag), fünf Gruppen der Musikschule Nürnberg (enden vor den Sommerferien), sieben Kurse bei Studio Herzschlag (8 statt 11 Tage), dazu die Dauer bei Theater Mummpitz und Neuem Museum. Kein anderes ist betroffen, auch keines der FBS. Bei Studio Herzschlag bestätigt die Website E3: Ein Montagskurs nennt seine Tage einzeln und lässt den 21.12. aus.
+Schritte 1, 2 und 7 sind fertig, auf `claude/listen-ganz-lesen-2`. Der Architektur-Review fand keinen Blocker, aber drei ernste Lücken beim Schuljahr und fehlende Tests; sie sind behoben. Nachgerechnet an allen 479 gelesenen Angeboten vom 28.12. ändern sich 22: acht Kurse bei musication (letzter Kurstag), fünf Gruppen der Musikschule Nürnberg (enden vor den Sommerferien), sieben Kurse bei Studio Herzschlag (8 statt 11 Tage), dazu die Dauer bei Theater Mummpitz und Neuem Museum. Kein anderes ist betroffen, auch keines der FBS. Bei Studio Herzschlag bestätigt die Website E3: Ein Montagskurs nennt seine Tage einzeln und lässt den 21.12. aus.
 
 ## Review (2026-12-28) – Verdict: Überarbeiten
 

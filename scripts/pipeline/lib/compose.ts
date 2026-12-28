@@ -22,6 +22,7 @@ import {
   statedPause,
   withinSchoolYear,
   withoutGuessedEnd,
+  withoutSchoolYearEnd,
   withStatedSpan,
 } from "./schedule.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
@@ -42,6 +43,8 @@ export interface Placed {
   answer: "neu" | "bekannt" | undefined;
   /** Steht sein Ort fest? Die Antwort zu einem bekannten nennt ihn, auch den alten, oder der Code hat ihn gesetzt */
   isPlaced?: true;
+  /** Das Ende folgt aus dem Schuljahr und steht so nicht da (Plan 0079, E4) */
+  isEndDerived?: true;
   /**
    * Warum Termine in den Ferien einen Vorbehalt haben, obwohl jemand etwas dazu sagt (Plan 0072, E2). `unbelegt`: Die
    * Antwort sagt es, aber seine Zeilen nicht; es gilt deshalb nicht. `offen`: Seine Zeilen nennen Ferien, die Antwort nicht.
@@ -197,15 +200,13 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
    */
   const settled = (offer: Timed, lines: readonly number[], before: Schedule | undefined) => {
     const { own, running } = evidenceOf(lines, offer.url);
-    const known = knownRule(offer, before, running, { to, freeDays: ctx.freeDays });
     const all = own.join("\n");
-    const { schedule, isUnstated } = statedPause(offer.schedule, all, ctx.freeDays, known);
+    const [said, last] = [offer.schedule, before].map((s) => withoutSchoolYearEnd(s, all, ctx.freeDays));
+    const known = knownRule(offer, last, running, { to, freeDays: ctx.freeDays });
+    const { schedule, isUnstated } = statedPause(said ?? offer.schedule, all, ctx.freeDays, known);
     const open = withoutGuessedEnd(schedule, all, known);
     const spanned = own.reduce((s, part) => withStatedSpan(s, part, ctx.freeDays), open);
-    const fitted = lasting(fitCount(spanned, all, ctx.freeDays, known), statedMinutes(all));
-    const isGroup = offer.format === "regelmaessig";
-    const year = isGroup ? statedSchoolYear(passageOf(lines)) : undefined;
-    return { schedule: withinSchoolYear(fitted, year, ctx.freeDays), isUnstated };
+    return { schedule: lasting(fitCount(spanned, all, ctx.freeDays, known), statedMinutes(all)), isUnstated };
   };
   /** Termine aus einem Kalender gelten, wie sie dort stehen; was die Seite davon schon weglässt, bleibt am Angebot */
   const withDates = (offer: Fields, changes: Changes, lines: readonly number[], before?: RawEvent): Changes => {
@@ -294,14 +295,28 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     if (part?.fields.schedule) evidenced.schedule = settled(evidenced, lines, part.fields.schedule).schedule;
     const rule = answer ? withStatedWeek(evidenced.schedule, running, before) : evidenced.schedule;
     if (!rule) return leaveOut("ohne-termin", "findet nicht jede Woche statt, und in welchen, steht nicht da");
-    const event = { ...evidenced, schedule: rule };
+    // Erst jetzt steht fest, ob es ein Kurs ist oder eine Gruppe
+    const isGroup = answer !== undefined && evidenced.format === "regelmaessig";
+    const year = isGroup ? statedSchoolYear(passageOf(lines)) : undefined;
+    const bounded = withinSchoolYear(rule, year, ctx.freeDays);
+    const event = { ...evidenced, schedule: bounded };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
-    const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, rule, own.join("\n")) : {};
+    const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, bounded, own.join("\n")) : {};
     const isPlaced = changes.venueId !== undefined || venueId !== fields.venueId;
-    return [{ event, lines, label, answer, ...(isPlaced ? { isPlaced } : {}), ...pause }];
+    return [
+      {
+        event,
+        lines,
+        label,
+        answer,
+        ...(isPlaced ? { isPlaced } : {}),
+        ...(bounded !== rule ? { isEndDerived: true as const } : {}),
+        ...pause,
+      },
+    ];
   };
 
   const placedAs = (event: RawEvent, index: number): Placed[] => {

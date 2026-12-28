@@ -427,15 +427,25 @@ export function minutesOf(s: Schedule): number | undefined {
   return another === undefined && only > 0 ? only : undefined;
 }
 
+const isSummer = (day: string, freeDays: FreeDays) => /^sommerferien/i.test(freeDays[day] ?? "");
 /**
  * Eine Gruppe ohne genanntes Ende läuft höchstens bis zu den Sommerferien des Schuljahrs, das ihre Zeilen nennen (Plan
- * 0079, E4). Liegt ihr Ende schon auf so einem Tag, hat es dieser Code gesetzt, und ein neues Schuljahr verschiebt es
+ * 0079, E4)
  */
 export function withinSchoolYear(s: Schedule, year: number | undefined, freeDays: FreeDays): Schedule {
-  if (s.kind === "dates" || s.count !== undefined || year === undefined) return s;
-  const isSummer = (d: string) => /^sommerferien/i.test(freeDays[d] ?? "");
-  if (s.until !== undefined && (isSummer(s.until) || !isSummer(addDays(s.until, 1)))) return s;
-  const first = Object.keys(freeDays).find((d) => d.startsWith(`${year + 1}-`) && isSummer(d));
+  if (s.kind === "dates" || s.count !== undefined || s.until !== undefined || year === undefined) return s;
+  const first = Object.keys(freeDays).find((d) => d.startsWith(`${year + 1}-`) && isSummer(d, freeDays));
   const until = first && addDays(first, -1);
   return until === undefined || until < s.from ? s : { ...s, until };
+}
+/**
+ * Nimmt so ein Ende wieder weg: Es steht nicht da, und jede Lesung bestimmt es neu. Sonst verschwände die Gruppe im
+ * Sommer, obwohl die Seite längst das nächste Schuljahr nennt oder gar keines mehr
+ */
+export function withoutSchoolYearEnd<S extends Schedule | undefined>(s: S, text: string, freeDays: FreeDays): S {
+  if (s === undefined || s.kind === "dates" || s.until === undefined) return s;
+  const isDerived = isSummer(addDays(s.until, 1), freeDays) && !isSummer(s.until, freeDays);
+  if (!isDerived || namesDate(statedDays(text), s.until) || inStatedSpan(text, s.until)) return s;
+  const { until: _, ...open } = s;
+  return open as S;
 }

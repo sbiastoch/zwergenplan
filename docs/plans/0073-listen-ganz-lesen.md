@@ -238,7 +238,7 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
 
 ## Umsetzung (seit 2026-12-28)
 
-Schritte 1 bis 4 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die Regeln aus E3 stehen in `lib/next-page.ts` und `lib/list-pages.ts`, die aus E4 in `lib/kept.ts`. Ein Abruf am 28.12.2026 las die Schwimmschule Bär mit 7 Seiten, Gugelrund mit 2 und den Post SV mit 1, wie erwartet. Offen ist die Abnahme. Anders oder genauer als im Plan:
+Schritte 1 bis 4 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die Regeln aus E3 stehen in `lib/next-page.ts` und `lib/list-pages.ts`, die aus E4 in `lib/kept.ts`. Ein Abruf am 28.12.2026 las die Schwimmschule Bär mit 7 Seiten, Gugelrund mit 2 und den Post SV mit 1, wie erwartet. **Abnahme in Nürnberg und Fürth am 28.12. bestanden:** Alle 378 Angebote behielten ihre ID, zwei kamen dazu, 15 Aufrufe. Gelesen wurden 7 Seiten bei der Schwimmschule Bär, 5 bei Zoff & Harmonie, 2 bei Gugelrund, 1 beim Post SV. Auf diesem Stand brauchte ein zweiter Lauf keinen Aufruf für Bär, Zoff und Post SV. Gugelrund las er wieder, weil die Website dieselben Kurse mal einen Tag früher, mal später nennt. Beide neuen Kurse (Bär) stehen am falschen Ort, den der Katalog nicht kennt (Plan 0077). Offen ist die Düsseldorfer Arbeitskopie. Anders oder genauer als im Plan:
 
 - **Reihenfolge (E2):** Folgeseiten kommen, wenn alle Seiten des Katalogs da sind, nicht je Host. Am langsamsten Host ändert das nichts, und es braucht keine eigene Warteschlange.
 - **Tage ohne Jahr (E3):** In „vom 01.08. bis 15.09.2025“ gilt das Jahr am Ende auch für den Anfang.

@@ -65,3 +65,10 @@ Manche Kursliste nennt je Kurs nur den ersten Tag („Do. 07.01.2027, 9.00 Uhr�
 - Kannte die letzte Lesung sein Ende, gelten ihre Termine weiter, auch wenn der erste schon vorbei ist.
 - Sonst ist sein Ende offen, auch wenn seine Zeilen einen weiteren Tag, einen Zeitraum oder eine größere Anzahl nennen: Dann hat das Modell den Rest übersehen. Nur wenn „1 Termin“ dasteht, ist er vollständig.
 - Ein einzelner Tag in einem älteren Stand, der `openEnd` noch nicht kannte, zählt ebenso nur als Beginn.
+
+## Nachtrag (2026-12-28, Plan 0079): Dauer, benanntes Ende, Tage vor Heiligabend
+
+- **Dauer vor Schätzung:** Nennt die Quelle statt des Endes genau eine Dauer, gilt sie statt geschätzter 60 Minuten (`statedMinutes`). Kennt sie nur eine von zwei Fassungen mit ähnlichem Titel und derselben Adresse, gilt sie auch für die andere. Das rechnet der Build, abweichend von Punkt 4: Stadtkalender und Seite des Stücks sind verschiedene Einheiten, beim Lesen sieht keine die andere.
+- **Ein ausdrücklich benanntes Ende** („Kursende: 06.07.2027“) gilt auch, wenn die genannte Anzahl dafür zu klein ist. Ein Zeitraum ohne Etikett meint oft nur das Quartal, dort bleibt es wie bisher.
+- **Pause schon vor Heiligabend:** Geht eine genannte Anzahl in keiner Lesart auf, fallen auch die Tage ab Montag der Woche mit Heiligabend aus, wenn sie dann genau stimmt.
+- **Ausgenommene Tage bleiben weg** (ändert ADR 0022, Kursfortschreibung): Vergangene Termine holt der Build aus dem Bestand zurück, außer die neue Regel nimmt den Tag ausdrücklich aus.

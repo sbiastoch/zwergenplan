@@ -12,6 +12,7 @@ import {
   statedPause,
   withinSchoolYear,
   withoutGuessedEnd,
+  withoutSchoolYearEnd,
   withStatedSpan,
 } from "./schedule.ts";
 
@@ -736,8 +737,11 @@ describe("Plan 0079", () => {
     const open = weekly({ from: "2026-12-28", until: undefined, count: undefined });
     const first = withinSchoolYear(open, 2026, YEAR);
     expect(first).toMatchObject({ until: "2027-08-01" });
-    expect(withinSchoolYear(first, 2027, YEAR)).toMatchObject({ until: "2028-07-30" });
-    expect(withinSchoolYear(first, undefined, YEAR)).toBe(first);
+    // Die nächste Lesung nimmt es weg und bestimmt es neu; ein genanntes bleibt
+    const again = withoutSchoolYearEnd(first, "Eltern-Kind-Kurse 27/28", YEAR);
+    expect(again).toEqual(withoutSchoolYearEnd(again, "", YEAR));
+    expect(withinSchoolYear(again, 2027, YEAR)).toMatchObject({ until: "2028-07-30" });
+    expect(withoutSchoolYearEnd(first, "bis 01.08.2027", YEAR)).toBe(first);
     const named = weekly({ from: "2026-12-28", until: "2027-03-19" });
     expect(withinSchoolYear(named, 2026, YEAR)).toBe(named);
     const counted = weekly({ from: "2026-12-28", count: 8 });

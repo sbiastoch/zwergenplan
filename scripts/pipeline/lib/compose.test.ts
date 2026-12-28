@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { KnownReply, ReadAnswer } from "./answer.ts";
+import { complaintsOf } from "./complaints.ts";
 import { type ComposeContext, compose } from "./compose.ts";
 import { numbersIn, parseRanges } from "./lines.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
@@ -1096,6 +1097,71 @@ describe("compose: Reihen aus Kalendern", () => {
       const both = { ...fresh, events: events.map((e) => ({ ...e, lines: [2, 3, 4] })) };
       expect(found(listing(TEXT, [`${two[0]}T10:00`, `${two[1]}T10:00`]), both)).toEqual(listed(...two));
       expect(found(listing(TEXT, ["2026-10-08T10:00"]), fresh)).toEqual(listed("2026-10-08"));
+    });
+  });
+});
+
+describe("compose: Dauer und Schuljahr (Plan 0079)", () => {
+  const freeDays = { "2027-08-02": "Sommerferien", "2027-08-03": "Sommerferien", "2028-07-31": "Sommerferien" };
+  const horizon = { from: "2026-10-05", to: "2027-10-05" };
+  const long = (reading: Reading, a: ReadAnswer, over: Partial<ComposeContext> = {}) =>
+    compose([a], reading, { ...ctx, freeDays, horizon, ...over });
+  const rule = (over: object) =>
+    ({ kind: "weekly", weekdays: ["MO"], start: "15:00", from: "2026-10-05", ...over }) as RawEvent["schedule"];
+  const scheduleOf = (r: ReturnType<typeof compose>) => r.offers[0]?.event.schedule;
+
+  describe("Dauer", () => {
+    const page = [...HEAD, "Babytanz", "montags 15 Uhr, 50 Minuten", "Bis bald!"];
+    const said = (lines: string, over: object = {}) =>
+      answer({ events: [newOffer("Babytanz", lines, { schedule: rule(over) })] });
+
+    it("fehlt das Ende, folgt es aus der Dauer; ein genanntes bleibt", () => {
+      expect(scheduleOf(long(firstReading(page), said("3-4")))).toMatchObject({ end: "15:50" });
+      expect(scheduleOf(long(firstReading(page), said("3-4", { end: "16:00" })))).toMatchObject({ end: "16:00" });
+    });
+
+    it("auch von der Detailseite", () => {
+      const url = "https://example.org/kurs/1";
+      const bare = [...HEAD, "Babytanz", "montags 15 Uhr"];
+      const details = `## Seite 2: ${url} (html)\n## TEXT\nBabytanz montags 15 Uhr\nDauer: 45 Min.`;
+      const a = answer({ events: [newOffer("Babytanz", "3-4", { url, schedule: rule({}) })] });
+      expect(scheduleOf(long(firstReading(bare), a, { details }))).toMatchObject({ end: "15:45" });
+    });
+  });
+
+  describe("Schuljahr", () => {
+    const page = (head: string) => [...HEAD, head, "Eltern-Kind-Kurs", "montags 15 bis 15.45 Uhr", "Bis bald!"];
+    const kurs = (format: "kurs" | "regelmaessig") =>
+      answer({ events: [newOffer("Eltern-Kind-Kurs", "3-5", { format, schedule: rule({ end: "15:45" }) })] });
+
+    it.each(["regelmaessig", "kurs"] as const)(
+      "als „%s“ gelesen: Schluss vor den Sommerferien, ohne Einwand",
+      (format) => {
+        const reading = firstReading(page("Eltern-Kind-Kurse 26/27"));
+        const r = long(reading, kurs(format));
+        expect(r.offers[0]).toMatchObject({
+          event: { format: "regelmaessig", schedule: { until: "2027-08-01" } },
+          isEndDerived: true,
+        });
+        const complaints = complaintsOf({ ...ctx, ...r, gone: [], rows: [], page: reading.lines, today: horizon.from });
+        expect(complaints.filter((c) => c.includes("nennen nicht"))).toEqual([]);
+      },
+    );
+
+    it("steht es nur anderswo auf der Seite, gilt es nicht", () => {
+      const reading = firstReading([...page("Eltern-Kind-Kurse"), "Anmeldung für das Schuljahr 2026/27"]);
+      expect(scheduleOf(long(reading, kurs("regelmaessig")))).not.toHaveProperty("until");
+    });
+
+    it.each([
+      ["Eltern-Kind-Kurse 27/28", "2028-07-30"],
+      ["Eltern-Kind-Kurse", undefined],
+    ])("Folgelesung mit „%s“: Ende %s", (head, until) => {
+      const event = rawEvent("Eltern-Kind-Kurs", { schedule: rule({ end: "15:45", until: "2027-08-01" }) });
+      const reading = followUp(page("Eltern-Kind-Kurse 26/27"), page(head), [{ event, at: [[3, 5]] }]);
+      const r = long(reading, answer({ known: { 0: same("3-5") } }));
+      expect(r.offers[0]?.event.schedule).toMatchObject({ kind: "weekly", start: "15:00" });
+      expect((scheduleOf(r) as { until?: string }).until).toBe(until);
     });
   });
 });

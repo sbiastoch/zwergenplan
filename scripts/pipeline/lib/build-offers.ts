@@ -165,9 +165,8 @@ export function batchesFromRaw(
       unit === KANDIDATEN
         ? p.programme.length + orphans.length
         : (order.get(unit) ?? p.programme.length + orphans.indexOf(unit));
-    const read = withSharedMinutes(raw.units);
-    const units = Object.entries(read)
-      .filter(([unit]) => !refused.has(unit))
+    const read = Object.fromEntries(Object.entries(raw.units).filter(([unit]) => !refused.has(unit)));
+    const units = Object.entries(withSharedMinutes(read))
       .sort(([a], [b]) => indexOf(a) - indexOf(b) || a.localeCompare(b))
       .map(([unit, u]) => ({
         id: unit,

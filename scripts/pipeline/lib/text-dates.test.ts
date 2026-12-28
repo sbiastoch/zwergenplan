@@ -376,6 +376,7 @@ describe("isLabelledEnd", () => {
   it("nur mit eigenem Etikett; ein Anmeldeschluss ist keines", () => {
     const text = "Kursbeginn: 23.02.2027 Kursende: 06.07.2027";
     expect([isLabelledEnd(text, "2027-07-06"), isLabelledEnd(text, "2027-02-23")]).toEqual([true, false]);
+    expect(isLabelledEnd("Kursende: Dienstag, 06.07.2027", "2027-07-06")).toBe(true);
     expect(isLabelledEnd("23.02. – 06.07.2027", "2027-07-06")).toBe(false);
     expect(isLabelledEnd("Anmeldeschluss: 06.07.2027, Wochenende: 06.07.2027", "2027-07-06")).toBe(false);
   });
@@ -394,6 +395,11 @@ describe("statedMinutes: Wie lange es dauert", () => {
     ["15 Minuten zu Fuß vom Bahnhof", undefined],
     ["10 min vor Beginn", undefined],
     ["5 Min. Entspannung", undefined],
+    ["1 Stunde 30 Minuten", 90],
+    ["1 Std. und 15 Min.", 75],
+    ["2 x 45 Min.", undefined],
+    ["Bus alle 15 Minuten, in 20 Minuten erreichbar", undefined],
+    ["mit einem kurzen Input von ca. 30-45 Minuten", undefined],
     ["ab 12 Monaten, 10.30 Uhr", undefined],
   ])("„%s“: %s", (text, minutes) => expect(statedMinutes(text)).toBe(minutes));
 });
@@ -407,6 +413,8 @@ describe("statedSchoolYear", () => {
     ["Schuljahr 2026/27 und Schuljahr 2027/28", undefined],
     ["Den Stundenplan für das kommende Schuljahr 2026/27 sehen Sie unten", undefined],
     ["Das nächste Schuljahr 2027/2028", undefined],
+    ["Anmeldung für das kommende Musikschuljahr 2027/28", undefined],
+    ["Musikschuljahr 2026/27", 2026],
     // Datum, Hausnummer, Alter
     ["montags 10 Uhr, Raum 26/27", undefined],
     ["am 26/28", undefined],

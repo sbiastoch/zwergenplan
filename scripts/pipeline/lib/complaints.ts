@@ -165,6 +165,12 @@ export function placeFinding(offer: Placed, source: PlaceSource): PlaceFinding |
   return { label, title, kind, text: `${label}: seine Zeilen nennen ${named}${wanted}`, lines };
 }
 
+function withoutUntil(s: RawEvent["schedule"]): RawEvent["schedule"] {
+  if (s.kind === "dates") return s;
+  const { until: _, ...open } = s;
+  return open;
+}
+
 export function complaintsOf(answered: Answered): string[] {
   const { offers, gone, reasons, rows, page, details, today } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
@@ -178,7 +184,11 @@ export function complaintsOf(answered: Answered): string[] {
     if (place?.kind === "einwand") out.push(place.text);
     if (!answer) continue;
     const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? details}`;
-    const missing = unstated(event, text, today);
+    const missing = unstated(
+      offer.isEndDerived ? { ...event, schedule: withoutUntil(event.schedule) } : event,
+      text,
+      today,
+    );
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
     const outdated = unstatedInTitle(event.title, text, today);
     if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);

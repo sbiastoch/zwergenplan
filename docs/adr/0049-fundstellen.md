@@ -70,3 +70,7 @@ Ergänzt die Punkte 5 und 6. Beim Bestätigen eines bekannten Angebots vergleich
 - **Punkt 5, unbekannte Anschrift:** Hat ein Ort im Katalog keine Postleitzahl („Wöhrder See“), genügt sein Name, damit das Angebot bleibt (`unknownPlace`).
 
 Gemessen an drei Beständen (212, 267 und 548 Angebote von Anbietern mit mehreren Orten): Der Einwand trifft sechs Angebote, alle sechs standen falsch, und alle sechs setzte auch der Code richtig. Er ist nötig, denn auf 61 Rückfragen nannte das Modell sechsmal keinen Ort (Plan 0071, Nachtrag).
+
+## Nachtrag (2026-12-28, Plan 0079): Ein Schuljahr begrenzt
+
+Ergänzt Punkt 5. Nennen die eigenen Zeilen einer Gruppe genau ein Schul-, Kindergarten- oder Kitajahr und weder Ende noch Anzahl, zeigt die App sie höchstens bis zum Tag vor den Sommerferien. Ein Satz irgendwo sonst auf der Seite genügt nicht, wie bei den Ferien. Das Ende steht nicht da und zählt deshalb nicht als genannt: Jede Lesung nimmt es zurück und bestimmt es neu (`withoutSchoolYearEnd`, `withinSchoolYear` in `scripts/pipeline/lib/schedule.ts`).

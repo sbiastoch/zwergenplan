@@ -71,6 +71,9 @@ describe("Dauer aus einer zweiten Fassung", () => {
     const before = build(unit(show("Klassik für Kinder", "2027-01-24")), unit(same));
     const after = build(unit(page), unit(same), before);
     expect(before?.offers).toHaveLength(1);
+    // auch unter einer anderen Adresse, wo die Dauer nicht übergeht
+    const apart = show("Konzert: Klassik für alle Kinder", "2027-01-24", { url: SECOND });
+    expect(build(unit(page), unit(apart), before)?.offers).toHaveLength(1);
     expect(after?.offers.map((o) => o.id)).toEqual(before?.offers.map((o) => o.id));
   });
 });
