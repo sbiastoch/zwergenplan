@@ -486,7 +486,14 @@ export function providerRawIssues(label: string, id: string, raw: unknown, anbie
   // auch zurückgehaltene und gehaltene Stände: Sie werden später übernommen (Arch-Review B, m4)
   const held = (s: (typeof states)[number]) => ("held" in s ? (s.held?.events ?? []) : []);
   const kept = (s: (typeof states)[number]) => ("kept" in s ? (s.kept ?? []).map((k) => k.event) : []);
-  for (const e of states.flatMap((s) => [...s.events, ...(s.pending?.events ?? []), ...held(s), ...kept(s)]))
+  const lost = (s: (typeof states)[number]) => ("lost" in s ? (s.lost?.events ?? []) : []);
+  for (const e of states.flatMap((s) => [
+    ...s.events,
+    ...(s.pending?.events ?? []),
+    ...held(s),
+    ...kept(s),
+    ...lost(s),
+  ]))
     if (e.providerId !== id) issues.push(`${label}: Event „${e.title}“ gehört zu ${e.providerId}`);
   return issues;
 }

@@ -208,7 +208,7 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
   - das Modell verliert in einer auffälligen Nacht ein Angebot, dessen Zeilen dastehen: Der Richter wird gefragt,
   - ein Kurs auf Seite 1 wird verlegt, ein anderer mit einer Zeile darunter abgesagt, während Seite 3 fehlt: Der eine steht einmal da, mit neuem Tag, der andere nicht mehr,
   - die Seite kommt mit HTTP 200, aber ohne Kurse zurück: Einbruch, der Bestand bleibt,
-  - `neu_lesen`, geänderter Katalogauszug und neue Fassung in einer gestörten Nacht: Der Richter wird nicht gefragt; läuft die Frist genau dann ab, bleibt das Angebot eine Nacht länger.
+  - `neu_lesen`, geänderter Katalogauszug und neue Fassung in einer gestörten Nacht: Der Richter wird nicht gefragt; läuft die Frist genau dann ab, geht das Angebot trotzdem, und das Gate fragt dazu niemanden.
 - **Hinweise** (`io/refresh.test.ts`): unveränderte Liste, kein Aufruf, der Hinweis steht trotzdem im Bericht.
 - **Wächter** (`watch.test.ts`): `liste` ab der zweiten Nacht mit Grund und Zahl, auch neben einem anderen Befund der Einheit; `verlust` genau eine Nacht, mit eigenem Marker.
 - **Epoche** (`input-epoch.test.ts`): Der Pin bekommt eine Liste mit Folgeseite.
