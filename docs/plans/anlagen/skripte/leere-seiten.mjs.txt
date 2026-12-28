@@ -1,0 +1,10 @@
+// Seiten ohne ein einziges Angebot, deren Zeilen einen bestimmten Grund tragen, mit den Zeilen, die eine Uhrzeit oder ein Alter nennen
+// node leere-seiten.mjs <repo> <raw> <fetch> [grund, sonst fremd]
+import { existsSync, readdirSync, readFileSync } from "node:fs"; const [, , R, RAW, F, G = "fremd"] = process.argv; const rd = (p) => JSON.parse(readFileSync(p, "utf8"));
+const { packKeys, parseRanges } = await import(`${R}/scripts/pipeline/lib/lines.ts`); const { linesOf } = await import(`${R}/scripts/pipeline/lib/passages.ts`);
+let empty = 0, hit = 0; for (const f of readdirSync(RAW).sort()) { const id = f.replace(".json", ""); const src = existsSync(`${F}/${id}.txt`) ? readFileSync(`${F}/${id}.txt`, "utf8") : "";
+  const parts = src.split(/^(?=## (?:Seite \d+: |Kandidaten))/m).flatMap((p0) => { const p = p0.replace(/\n+$/, ""), q = p.replace(/^## Seite \d+: /, "## Seite 1: "); return [p, q, `${p}\n`, `${q}\n`]; }).map((t) => linesOf(t));
+  for (const [k, x] of Object.entries(rd(`${RAW}/${f}`).units ?? {})) { if (x.events.length || !x.read?.other) continue; empty++; const at = x.read.other[G]; if (!at) continue; hit++;
+    const rows = parts.find((ls) => packKeys(ls.map((l) => l.key)) === x.read.lines); console.log(`\n${id} | ${k.slice(0, 110)} | ${G}: ${at} | alle Gründe: ${JSON.stringify(x.read.other).slice(0, 160)}${rows ? "" : " | Text passt nicht"}`);
+    for (const [a, b] of parseRanges(at) ?? []) for (let n = a; n <= b; n++) { const t = rows?.[n - 1]?.text ?? ""; if (/\d{1,2}[:.]\d{2}|\d+\s*(?:-|–|bis)\s*\d+\s*(?:Jahr|Monat|Mon)/iu.test(t)) console.log("   ", n, t.slice(0, 150)); } } }
+console.log(`\n${empty} Seiten ohne Angebot, ${hit} davon mit „${G}“`);

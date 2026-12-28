@@ -12,9 +12,9 @@ Setze die nächsten Schritte für Düsseldorf um. Die Vorarbeit ist in einer fr�
 
 **Reihenfolge**
 1. Plan 0075: das Werkzeug zum Messen, drei Reviews sind eingearbeitet. Damit zuerst Nürnberg und Fürth messen, dann die Grenzen festlegen. Alle anderen Abnahmen hängen daran. Seine Abnahme nutzt Artefakte des Laufs `52152869554`, die GitHub am 10.01.2027 löscht.
-2. Plan 0073: Listen bis zur letzten Seite.
+2. Plan 0073: Listen bis zur letzten Seite. Die Abschnitte E3 und E4 sind nach dem dritten Review neu geschrieben; lass sie vor Schritt 2 des Plans noch einmal prüfen.
 3. Plan 0074, erst Links, dann Lesen. Er braucht unmittelbar vor der Umsetzung noch ein drittes Review. Sein erster Schritt läuft eine Woche allein auf `main`, vor der zweiten Januarwoche ist er also nicht fertig.
-4. Kleine Regeln aus `docs/ideas.md` mit gemessenem Nutzen: Anzahl gegen Ende, Dauer statt Endzeit, genannte Anzahl und Ferien, Kurse ohne Startdatum, mehrere Einträge mit nur einem Termin.
+4. Kleine Regeln aus `docs/ideas.md` mit gemessenem Nutzen: Anzahl gegen Ende, Dauer statt Endzeit, genannte Anzahl und Ferien, Kurse ohne Startdatum, mehrere Einträge mit nur einem Termin. Zwei davon sind dem Nutzer zugesagt: der fehlende letzte Kurstag bei musication (`oid8tip2`) und die falsche Endzeit beim Theater Mummpitz (`ufklgg05`).
 5. Neuer Plan 0077 für Orte, die der Katalog nicht kennt.
 6. Neuer Plan 0078 für mehrere Städte: Datenordner, Nachtlauf und Seite je Gebiet, Fahrplan, Stadtwahl. Grundlage sind die Pläne 0039 und 0042 und der Branch `plan-0039`.
 7. Düsseldorf nach Plan 0075 messen. Besteht es, dem Nutzer Bilder der App zeigen und dann aufnehmen.
@@ -31,6 +31,6 @@ Setze die nächsten Schritte für Düsseldorf um. Die Vorarbeit ist in einer fr�
 
 **Nebenbei, bis zum 31.12.:** Die Pipeline ist am 28.12. auf den neuen Weg umgestellt worden (Pläne 0070 bis 0072). Sieh dir am 29., 30. und 31.12. jeweils gegen 09:30 UTC den Nachtlauf an, nach Abnahme 7 und 8 in Plan 0071, und plane dir dafür selbst eine Erinnerung. Ein Vergleichsstand sind die Trockenläufe `52164098482` (erste Nacht) und `52177717300` (zweite Nacht). Sind die drei Nächte gut, lege die fertigen Pläne ab (0067, 0069, 0070, 0071, 0072) und sag dem Nutzer in zwei Sätzen, dass die Umstellung fertig ist. Der Fahrplanauszug (`data/oepnv/fahrplan.json`) ist seit dem 12.12. abgelaufen; erneuert wird er nach dem Skill `babyevents-nuernberg`.
 
-**Grenzen:** Seitentexte der Anbieter kommen nie ins Repo, es ist öffentlich. Abrufe höflich und mit neutralem User-Agent, ohne Namen des Nutzers oder des Projekts. Keine Schlüssel im Chat oder im Repo.
+**Grenzen:** Seitentexte der Anbieter kommen nie ins Repo, es ist öffentlich. Die Pipeline nennt beim Abruf die App (ADR 0033). Was du daneben selbst abrufst, holst du höflich und mit neutralem User-Agent, ohne Namen des Nutzers oder des Projekts. Personen kommen nur mit Namen vor, wenn sie selbst Anbieter sind; Ansprechpartner und ihre Telefonnummern gehören nicht in den Katalog. Keine Schlüssel im Chat oder im Repo.
 
 Schreib dem Nutzer kurz und auf Deutsch, ohne interne Begriffe.

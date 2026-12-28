@@ -1,6 +1,7 @@
 // Wo Liste und eigene Seite beide etwas sagen und es sich unterscheidet: wie oft, und wer hat recht?
-import { readFileSync } from "node:fs"; const S = process.env.ZP_ABLAGE; const L = readFileSync(`${S}/work/m74/kursseiten-alle.jsonl`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.outcome?.events?.length === 1);
-const show = process.argv[2]; const n = {}; const add = (k, prov) => { n[k] ??= {}; n[k][prov] = (n[k][prov] ?? 0) + 1; }; const rows = [];
+// node liste-gegen-seite.mjs <lesungen.jsonl> [preis,alter,kosten,anmeldung,plaetze,start] [zeilen]
+import { readFileSync } from "node:fs"; const L = readFileSync(process.argv[2], "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.outcome?.events?.length === 1);
+const show = process.argv[3]; const n = {}; const add = (k, prov) => { n[k] ??= {}; n[k][prov] = (n[k][prov] ?? 0) + 1; }; const rows = [];
 for (const x of L) { const a = x.event, b = x.outcome.events[0]; const pair = (k, va, vb) => { if (va === undefined || vb === undefined) return; if (JSON.stringify(va) === JSON.stringify(vb)) return; add(k, x.id.slice(0, 14)); rows.push([k, x.id.slice(0, 14), a.title.slice(0, 50), JSON.stringify(va).slice(0, 110), JSON.stringify(vb).slice(0, 130)]); };
   pair("preis", a.price, b.price); pair("alter", a.age, b.age); pair("kosten", a.cost === "unbekannt" ? undefined : a.cost, b.cost); pair("anmeldung", a.registration, b.registration); pair("plaetze", a.availability?.status === "unbekannt" ? undefined : a.availability?.status, b.availability?.status); pair("start", a.schedule.start ?? a.schedule.dates?.[0]?.start, b.schedule.start ?? b.schedule.dates?.[0]?.start.slice(b.schedule.start ? 0 : a.schedule.start ? 11 : 0)); }
-console.log(L.length, n); for (const r of rows.filter((r) => !show || show.split(",").includes(r[0])).slice(0, Number(process.argv[3] ?? 60))) console.log(r.join(" | "));
+console.log(L.length, n); for (const r of rows.filter((r) => !show || show.split(",").includes(r[0])).slice(0, Number(process.argv[4] ?? 60))) console.log(r.join(" | "));

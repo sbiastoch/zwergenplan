@@ -704,3 +704,48 @@ index 78f0d3a3..2505e91c 100644
  };
  
  /** Plattform-Quelle (eigener Abruf); nicht `isPlatform` aus `lib/site-crawl.ts` (Plattform-Host einer URL) */
+diff --git a/scripts/pipeline/io/holidays.ts b/scripts/pipeline/io/holidays.ts
+index d6a96964..03cacbdc 100644
+--- a/scripts/pipeline/io/holidays.ts
++++ b/scripts/pipeline/io/holidays.ts
+@@ -6,21 +6,24 @@ import { fetchJson } from "./http.ts";
+ const API = "https://openholidaysapi.org";
+ 
+ const DAY_MS = 86_400_000;
++/** Nur für den Versuch: das Land aus `ZP_LAND`. Der Plan der Gebiete nimmt es aus der Region (`NETWORKS`) */
++const LAND = process.env["ZP_LAND"] ?? "DE-BY";
++const cacheName = (y: number) => (LAND === "DE-BY" ? `holidays-${y}.json` : `holidays-${LAND}-${y}.json`);
+ 
+ /**
+  * Ein Jahr Ferien/Feiertage. Vergangene Jahre bleiben dauerhaft im Cache; laufende und künftige Jahre
+  * werden nach 30 Tagen neu geholt (OpenHolidays pflegt sie nach). Leere Antworten werden nie gecacht.
+  */
+ async function year(y: number): Promise<OpenHoliday[]> {
+-  const cached = readCache<{ fetchedAt: number; entries: OpenHoliday[] }>(`holidays-${y}.json`);
++  const cached = readCache<{ fetchedAt: number; entries: OpenHoliday[] }>(cacheName(y));
+   const final = y < new Date().getFullYear();
+   if (cached?.entries?.length && (final || Date.now() - cached.fetchedAt < 30 * DAY_MS)) return cached.entries;
+   const all: OpenHoliday[] = [];
+   for (const kind of ["SchoolHolidays", "PublicHolidays"]) {
+-    const url = `${API}/${kind}?countryIsoCode=DE&subdivisionCode=DE-BY&languageIsoCode=DE&validFrom=${y}-01-01&validTo=${y}-12-31`;
++    const url = `${API}/${kind}?countryIsoCode=DE&subdivisionCode=${LAND}&languageIsoCode=DE&validFrom=${y}-01-01&validTo=${y}-12-31`;
+     all.push(...OpenHolidaysResponse.parse(await fetchJson(url, { timeoutMs: 30_000 })));
+   }
+-  if (all.length > 0) writeCache(`holidays-${y}.json`, { fetchedAt: Date.now(), entries: all });
++  if (all.length > 0) writeCache(cacheName(y), { fetchedAt: Date.now(), entries: all });
+   return all;
+ }
+ 
+diff --git a/scripts/pipeline/lib/holidays.ts b/scripts/pipeline/lib/holidays.ts
+index c9f31e0b..96d726b9 100644
+--- a/scripts/pipeline/lib/holidays.ts
++++ b/scripts/pipeline/lib/holidays.ts
+@@ -36,7 +36,7 @@ export function holidaysAround(day: string, freeDays: Readonly<Record<string, st
+ export function freeDays(entries: readonly OpenHoliday[], from: string, to: string): Record<string, string> {
+   const out: Record<string, string> = {};
+   for (const h of entries) {
+-    if (h.subdivisions && h.subdivisions.length > 0 && !h.subdivisions.some((s) => s.code === "DE-BY")) continue;
++    if (h.subdivisions && h.subdivisions.length > 0 && !h.subdivisions.some((s) => s.code === (process.env["ZP_LAND"] ?? "DE-BY"))) continue;
+     const name = h.name[0]?.text ?? "frei";
+     for (let d = h.startDate; d <= h.endDate; d = addDays(d, 1)) {
+       if (d >= from && d <= to && !isPublicHoliday(out[d] ?? "ferien")) out[d] = name;

@@ -1,10 +1,22 @@
-// Termine, die das Modell als Regel gelesen hat, gegen die Aufzählung auf derselben Seite (Code)
-import { readFileSync } from "node:fs"; import { createHash } from "node:crypto";
-const S = process.env.ZP_ABLAGE; const P = `${S}/p73due/scripts/pipeline`; const J = (f) => JSON.parse(readFileSync(f, "utf8")); process.env.ZP_LAND = "DE-NW";
-const { extractPage } = await import(`${P}/lib/html-extract.ts`); const { listedSessions, sessionsOf } = await import(`${P}/lib/listed-sessions.ts`); const { expandSchedule } = await import(`${P}/lib/schedule.ts`); const { loadFreeDays } = await import(`${P}/io/holidays.ts`); const { nightlyWindow } = await import(`${P}/lib/build-offers.ts`);
-const today = "2026-12-27"; const w = nightlyWindow(today); const freeDays = await loadFreeDays(w.freeDaysSpan.from, w.freeDaysSpan.to); const to = w.to ?? w.freeDaysSpan.to;
-const L = readFileSync(`${S}/work/m74/kursseiten-alle.jsonl`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const n = { seiten: 0, ohneAufzaehlung: 0, dates: 0, datesGleich: 0, regel: 0, regelGleich: 0, regelAnders: 0, listeSchonGleich: 0, listeRegelAnders: 0 }; const out = [];
-for (const x of L) { if (x.outcome?.events?.length !== 1) continue; n.seiten++; const p = J(`${S}/work/m74/eigene-seiten/${createHash("sha256").update(x.url).digest("hex").slice(0, 24)}.json`); const e = x.outcome.events[0]; const listed = listedSessions(extractPage(p.body, p.finalUrl).text.split("\n")); const s = sessionsOf(e.schedule, listed, today) ?? sessionsOf(x.event.schedule, listed, today); if (!s) { n.ohneAufzaehlung++; continue; }
-  const ahead = (l) => [...new Set(l.map((d) => d.start.slice(0, 16)))].filter((d) => d >= today).sort().join(); const code = ahead(s); const ex = (sch) => ahead(expandSchedule(sch, { to, freeDays, from: today })); const model = ex(e.schedule); const list = ex(x.event.schedule); if (list === code) n.listeSchonGleich++;
-  if (e.schedule.kind === "dates") { n.dates++; if (model === code) n.datesGleich++; } else { n.regel++; if (model === code) n.regelGleich++; else { n.regelAnders++; const c = new Set(code.split(",")), m = new Set(model.split(",")); out.push(`${x.id.slice(0, 10)} | ${e.title.slice(0, 50)} | nur Modell ${[...m].filter((d) => !c.has(d)).slice(0, 5).join(" ")} | nur Seite ${[...c].filter((d) => !m.has(d)).slice(0, 5).join(" ")} | ${JSON.stringify(e.schedule).slice(0, 200)}`); } } }
-console.log(n); console.log(out.slice(0, 25).join("\n"));
+// Zeigt jeder Kurs, dessen eigene Seite ihre Termine aufzählt, genau diese? (Abnahme von Plan 0074)
+// node regel-gegen-liste.mjs <kopie> <offers.json> <seiten> [anbieter-muster]
+// <kopie> braucht lib/listed-sessions.ts (prototyp-seiten.patch oder den umgesetzten Plan 0074). <seiten> ist der Ordner von
+// hole-eigene (je Seite eine Datei { finalUrl, body }) oder entschlüsselte Rohseiten eines Laufs mit index.json
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+const [, , kopie, offersFile, seiten, muster = "."] = process.argv; const P = `${kopie}/scripts/pipeline`; const J = (f) => JSON.parse(readFileSync(f, "utf8"));
+const { extractPage } = await import(`${P}/lib/html-extract.ts`); const { listedSessions, sessionsOf } = await import(`${P}/lib/listed-sessions.ts`); const { samePage } = await import(`${P}/lib/url.ts`);
+const { offers, generatedAt } = J(offersFile); const today = generatedAt.slice(0, 10);
+const pages = existsSync(`${seiten}/index.json`) ? J(`${seiten}/index.json`).pages.filter((p) => p.art === "html" || p.art === "browser").map((p) => ({ ...p, body: readFileSync(`${seiten}/${p.file}`, "utf8") })) : readdirSync(seiten).map((f) => J(`${seiten}/${f}`));
+const pageOf = new Map(); for (const p of pages) if (p.body) for (const u of [p.url, p.finalUrl]) if (u) pageOf.set(u, p);
+const n = { kurseMitEigenerSeite: 0, seiteFehlt: 0, ohneAufzaehlung: 0, naechsterTerminFehlt: 0, gleich: 0, anders: 0 }; const out = [];
+for (const o of offers) {
+  if (o.format !== "kurs" || samePage(o.url, o.sourceUrl) || !new RegExp(muster).test(o.providerId)) continue; n.kurseMitEigenerSeite++;
+  const page = pageOf.get(o.url); if (!page) { n.seiteFehlt++; continue; }
+  const listed = listedSessions(extractPage(page.body, page.finalUrl).text.split("\n")); if (listed.length === 0) { n.ohneAufzaehlung++; continue; }
+  const ahead = (list) => list.map((s) => s.start.slice(0, 16)).filter((d) => d.slice(0, 10) >= today).sort(); const app = ahead(o.sessions); const name = `${o.id} | ${o.providerId} | ${o.title.slice(0, 50)}`;
+  // Der nächste Termin der App muss in der Aufzählung stehen, sonst gehört sie zu etwas anderem
+  const own = sessionsOf({ kind: "dates", dates: app.slice(0, 1).map((start) => ({ start })) }, listed, today); if (!own) { n.naechsterTerminFehlt++; out.push(`${name} | nächster Termin ${app[0]} steht nicht auf der Seite (${listed.length} Einträge ab ${listed[0].start})`); continue; }
+  const site = ahead(own); if (site.join() === app.join()) { n.gleich++; continue; }
+  n.anders++; out.push(`${name} | nur App ${app.filter((d) => !site.includes(d)).join(" ") || "–"} | nur Seite ${site.filter((d) => !app.includes(d)).join(" ") || "–"}`);
+}
+console.log(n); console.log(out.join("\n"));

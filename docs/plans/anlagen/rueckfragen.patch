@@ -1,5 +1,5 @@
 diff --git a/scripts/pipeline/lib/complaints.ts b/scripts/pipeline/lib/complaints.ts
-index 013bc95e..7efa43f3 100644
+index c6c0b5fe..1da39404 100644
 --- a/scripts/pipeline/lib/complaints.ts
 +++ b/scripts/pipeline/lib/complaints.ts
 @@ -32,6 +32,14 @@ const HALF_YEAR = 182;
@@ -17,15 +17,15 @@ index 013bc95e..7efa43f3 100644
  const whereOf = (rows: readonly Row[]) =>
    `${rows.length > 1 ? "Zeilen" : "Zeile"} ${formatRanges(toRanges(rows.map((r) => r.n)))} (${quote(rows[0]?.text ?? "")})`;
  
-@@ -146,6 +154,7 @@ export function complaintsOf(answered: Answered): string[] {
+@@ -168,6 +176,7 @@ export function complaintsOf(answered: Answered): string[] {
      (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
    );
  
 +  const forChildren = isRelevant(titleOf(page));
    for (const offer of offers) {
      const { label, lines, event, answer, pause } = offer;
-     if (!answer) continue;
-@@ -154,7 +163,7 @@ export function complaintsOf(answered: Answered): string[] {
+     const place = placeFinding(offer, answered);
+@@ -178,7 +187,7 @@ export function complaintsOf(answered: Answered): string[] {
      if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
      const outdated = unstatedInTitle(event.title, text, today);
      if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);
@@ -34,7 +34,7 @@ index 013bc95e..7efa43f3 100644
        out.push(
          `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
        );
-@@ -210,6 +219,8 @@ export function complaintsOf(answered: Answered): string[] {
+@@ -229,6 +238,8 @@ export function complaintsOf(answered: Answered): string[] {
      }
      if (reason === "kein-kinderangebot" && namesChildren(row.text))
        out.push(`${whereOf([row])}: ${reason}, aber die Zeile nennt etwas für kleine Kinder`);

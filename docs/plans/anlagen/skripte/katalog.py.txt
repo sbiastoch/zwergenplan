@@ -1,4 +1,5 @@
 # Düsseldorfer Einträge des alten Katalogs an den heutigen hängen; Felder, die es nicht mehr gibt, fallen weg
+# python3 katalog.py <providers.yaml von plan-0039> <heutige providers.yaml> <ziel.yaml>
 import sys,re
 alt,neu,out=sys.argv[1:4]
 text=open(alt,encoding="utf8").read()

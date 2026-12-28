@@ -1,5 +1,5 @@
-// Kurse mit genau einem Termin: Was nennen ihre eigenen Zeilen? (Zeilen über die Prüfsummen der Lesung)
-import { readFileSync, readdirSync, existsSync } from "node:fs"; const S = process.env.ZP_ABLAGE; const [, , copy, rawDir, fetchDir] = process.argv; const L = `${copy}/scripts/pipeline/lib`;
+// Kurse mit genau einem Termin: Was nennen ihre eigenen Zeilen? node ein-termin.mjs <kopie> <raw> <fetch>
+import { readFileSync, readdirSync, existsSync } from "node:fs"; const [, , copy, rawDir, fetchDir] = process.argv; const L = `${copy}/scripts/pipeline/lib`;
 const { linesOf } = await import(`${L}/passages.ts`); const { statedDays, statedCounts, statedSpan } = await import(`${L}/text-dates.ts`); const keys = await import(`${L}/line-keys.ts`).catch(() => undefined);
 const parse = (s) => s.split(",").filter(Boolean).flatMap((r) => { const [a, b] = r.split("-").map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); });
 let n = 0; const groups = {}; for (const f of readdirSync(rawDir)) { const id = f.replace(".json", ""), raw = JSON.parse(readFileSync(`${rawDir}/${f}`, "utf8")); const file = `${fetchDir}/${id}.txt`; const text = existsSync(file) ? readFileSync(file, "utf8") : ""; const secs = text.split(/(?=^## (?:Seite \d+: |Kandidaten \())/m);

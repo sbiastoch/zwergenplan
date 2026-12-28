@@ -1,7 +1,8 @@
 // Zu jedem Angebot, das nach dem Lesen der Kursseite fehlt: Alter, Ort und Termin, wie sie dort stehen
+// node weg-pruefen.mjs <kopie> <lesungen.jsonl> <ablage>
 import { readFileSync } from "node:fs"; import { createHash } from "node:crypto";
-const S = process.env.ZP_ABLAGE; const J = (f) => JSON.parse(readFileSync(f, "utf8")); const { extractPage } = await import(`${S}/p73due/scripts/pipeline/lib/html-extract.ts`);
-const L = readFileSync(`${S}/work/m74/kursseiten-alle.jsonl`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.outcome?.events?.length === 0);
-for (const x of L) { const p = J(`${S}/work/m74/eigene-seiten/${createHash("sha256").update(x.url).digest("hex").slice(0, 24)}.json`); const lines = extractPage(p.body, p.finalUrl).text.split("\n"); const why = Object.keys(x.outcome.other ?? {}).join();
+const [, , wt, readings, dir] = process.argv; const J = (f) => JSON.parse(readFileSync(f, "utf8")); const { extractPage } = await import(`${wt}/scripts/pipeline/lib/html-extract.ts`);
+const L = readFileSync(readings, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.outcome?.events?.length === 0);
+for (const x of L) { const p = J(`${dir}/${createHash("sha256").update(x.url).digest("hex").slice(0, 24)}.json`); const lines = extractPage(p.body, p.finalUrl).text.split("\n"); const why = Object.keys(x.outcome.other ?? {}).join();
   const ages = lines.slice(0, 60).filter((l) => /\d\s*(Jahr|Monat|J\b)|Jahrgang|\d\s*(-|–|bis)\s*\d+\s*(Jahr|Monat|J)|geb\./i.test(l)).slice(0, 3).map((l) => l.slice(0, 110)); const plz = lines.filter((l) => /\b4\d{4}\b/.test(l)).slice(0, 2).map((l) => l.slice(0, 90));
   console.log(`${why.padEnd(12)} ${x.id.slice(0, 8)} ${x.event.title.slice(0, 62)}\n      Alter: ${ages.join(" ¶ ") || "—"}${/fremd|termin/.test(why) ? `\n      Ort: ${plz.join(" ¶ ")}` : ""}`); }

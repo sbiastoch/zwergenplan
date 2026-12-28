@@ -6,28 +6,44 @@ Die Endung `.txt` hält Biome und TypeScript fern. Vor dem Benutzen den Ordner a
 
 ## Patches
 
-Alle vier passen zusammen auf Commit `eb93940c` (`git apply --exclude='schema/*' …`, danach `pnpm schema:export`). Dann ist `tsc` sauber, und von 2.392 Pipeline-Tests sind zwei rot, beide erwartet (siehe Tabelle).
+Alle vier passen zusammen auf Commit `85b65be1` (`git apply --exclude='schema/*' …`, danach `pnpm schema:export`). Dann ist `tsc` sauber, und von 2.416 Pipeline-Tests sind zwei rot, beide erwartet (siehe Tabelle).
 
 | Datei | Inhalt |
 |---|---|
 | `prototyp-seiten.patch` | `next-page.ts` und die Schleife in `io/fetch-inputs.ts` (Plan 0073), `own-page.ts`, `listed-sessions.ts`, `rows` in `html-extract.ts`, `withoutForm` in `url.ts` (Plan 0074). Ohne Tests; Zustand, Phase und Regeln aus Plan 0074 fehlen. |
 | `regeln-build.patch` | Die zwei Regeln aus Plan 0074, E7. Über 57 Nächte nachgespielt. Ein Test aus Plan 0072 erwartet danach `false`. |
-| `region-duesseldorf.patch` | Macht Pipeline und App mit der Region `duesseldorf` bekannt, so weit der Versuch es brauchte. Kein Ersatz für den Plan der Gebiete; Karte, Wegzeiten und Stadtwahl fehlen. Ein Test zu den Quellen des Entdeckens ist rot. |
+| `region-duesseldorf.patch` | Macht Pipeline und App mit der Region `duesseldorf` bekannt, so weit der Versuch es brauchte. Ferien und Feiertage kommen mit `ZP_LAND=DE-NW` aus Nordrhein-Westfalen, ohne die Variable aus Bayern. Kein Ersatz für den Plan der Gebiete; Karte, Wegzeiten und Stadtwahl fehlen. Ein Test zu den Quellen des Entdeckens ist rot. |
 | `rueckfragen.patch` | Rückfrage bei zu Unrecht `ohne-kind` (`docs/ideas.md`, „Aus dem Düsseldorfer Versuch“). |
 
 `auftrag-naechste-session.md` ist der Auftrag, mit dem die Arbeit an Düsseldorf weitergeht.
 
-`katalog-duesseldorf.txt` enthält die 50 Düsseldorfer Einträge des Katalogs vom Branch `plan-0039`, umgesetzt auf das heutige Schema (39 aktiv, 10 ruhend, 1 Verzeichnis). An `data/providers.yaml` angehängt und mit dem Regions-Patch ist er gültig.
+`katalog-duesseldorf.txt` enthält die 50 Düsseldorfer Einträge des Katalogs vom Branch `plan-0039`, umgesetzt auf das heutige Schema (40 aktiv, 9 ruhend, 1 Verzeichnis). An `data/providers.yaml` angehängt und mit dem Regions-Patch ist er gültig. Im ersten Lauf waren 39 aktiv; das AWO Familienbildungswerk kam danach mit seinen Kursseiten (`detail`) dazu und wurde einzeln gelesen.
 
 ## Der Versuch noch einmal
 
 **Bevor die Pläne umgesetzt sind** (Prototyp, alles in einer Arbeitskopie außerhalb des Repos):
 
-1. Repo klonen, Commit `eb93940c`, alle Patches außer `rueckfragen.patch` anwenden, `katalog-duesseldorf.txt` an `data/providers.yaml` anhängen.
-2. Trockenlauf nur für Düsseldorf: `ZP_LAND=DE-NW LLM_MODEL_EXTRACT=haiku LLM_MODEL_FALLBACK=haiku LLM_EFFORT_EXTRACT=high LLM_MODEL_JUDGE=opus LLM_EFFORT_JUDGE=high RUN_BUDGET_MIN=60 MAX_CALLS=120 MAX_TOKENS=9000000 node scripts/pipeline/cli.ts nightly --only <ids> --neu-lesen <ids> --dry-run`. Alle 39 Anbieter brauchten 105 Aufrufe, 1,20 $ und 59 Minuten, die zweite Nacht 3 Aufrufe und 5 Minuten.
-3. `eigene` sucht die eigenen Seiten, `hole-eigene` holt sie in einen Ordner, `kursseite-lesen` liest sie mit dem Modell, `bestand3` baut daraus einen Zustand, `bestand-bau` die Angebote.
+1. Repo klonen, Commit `85b65be1`, alle Patches außer `rueckfragen.patch` anwenden, `katalog-duesseldorf.txt` an `data/providers.yaml` anhängen.
+2. Trockenlauf nur für Düsseldorf: `ZP_LAND=DE-NW LLM_MODEL_EXTRACT=haiku LLM_MODEL_FALLBACK=haiku LLM_EFFORT_EXTRACT=high LLM_MODEL_JUDGE=opus LLM_EFFORT_JUDGE=high RUN_BUDGET_MIN=60 MAX_CALLS=120 MAX_TOKENS=9000000 node scripts/pipeline/cli.ts nightly --only <ids> --neu-lesen <ids> --dry-run`. Ergebnis ist `runs/<datum>/` mit `raw` und `fetch`. 39 Anbieter brauchten 105 Aufrufe, 1,20 $ und 59 Minuten, die zweite Nacht 3 Aufrufe und 5 Minuten. `<ids>` sind die aktiven Anbieter:
 
-**Zur Abnahme von Plan 0073 oder 0074** genügen der umgesetzte Code, `region-duesseldorf.patch` und der Katalog; Schritt 3 entfällt, sobald Plan 0074 die eigenen Seiten selbst liest. Danach zählt `nummern` die Kursnummern. Das Muster der Nummer ist je Anbieter ein anderes:
+   ```sh
+   node -e 'const { parse } = require("yaml"); console.log(parse(require("fs").readFileSync(process.argv[1], "utf8")).filter((p) => p.role === "anbieter" && !p.skipCrawl).map((p) => p.id).join(","))' docs/plans/anlagen/katalog-duesseldorf.txt
+   ```
+3. Eigene Seiten suchen, holen und lesen, daraus den Bestand bauen und prüfen. `$L` ist der Ordner des Trockenlaufs, `$K` die Arbeitskopie; `seiten`, `eigene` und `raw-neu` sind neue, leere Ordner:
+
+   ```sh
+   node listen-holen.mjs $K $L/fetch seiten
+   FOLGE=seiten node eigene.mjs $K seiten $L/raw $L/fetch eigene.json
+   node hole-eigene.mjs $K eigene.json eigene
+   node kursseite-lesen.mjs $K $L/raw eigene.json eigene $K/data/providers.yaml lesungen.jsonl
+   node bestand3.mjs $K $L/raw eigene.json lesungen.jsonl eigene raw-neu
+   ZP_LAND=DE-NW node bestand-bau.mjs $K raw-neu $K/data/providers.yaml offers.json
+   node regel-gegen-liste.mjs $K offers.json eigene
+   ```
+
+   `kursseite-lesen` fragt das Modell je Seite einmal, bei 494 Seiten also 494-mal; mit `1` als siebtem Argument probiert man es an einer. Das letzte Skript vergleicht jeden Kurs mit der Aufzählung auf seiner Seite. Mit den Seiten vom 27.12.2026 zeigen 343 von 351 genau deren Termine, 2 andere, und bei 6 steht der nächste Termin nicht auf der Seite.
+
+**Zur Abnahme von Plan 0073 oder 0074** genügen der umgesetzte Code, `region-duesseldorf.patch` und der Katalog; Schritt 3 entfällt, sobald Plan 0074 die eigenen Seiten selbst liest. Danach zählt `nummern` die Kursnummern (0073), und `regel-gegen-liste` vergleicht die Termine (0074). Die Seiten dazu hebt der Trockenlauf mit `--rohseiten seiten.bin` selbst auf, verschlüsselt. Damit du sie lesen kannst, legst du in der Arbeitskopie vorher ein eigenes Schlüsselpaar an (Kopf von `io/raw-pages.ts`) und entschlüsselst sie danach mit `pipeline rohseiten`. Das Muster der Nummer ist je Anbieter ein anderes:
 
 | Anbieter | Muster |
 |---|---|
@@ -35,7 +51,7 @@ Alle vier passen zusammen auf Commit `eb93940c` (`git apply --exclude='schema/*'
 | `efa-duesseldorf` | `^\d{3}-\d{4}$` |
 | `drk-familienbildung-duesseldorf`, `kaiserswerther-familienakademie` | `^\d\d-\d{4}$` |
 
-Seitentexte der Anbieter gehören nicht ins Repo. Wer die Skripte benutzt, holt die Seiten neu, höflich und mit einem neutralen User-Agent. `martha-maria.de`, `zoff-harmonie.de` und `tg1881.de` sperren Teile ihrer Seiten, `evangelische-termine.de` antwortet bei zu vielen Abrufen mit 503.
+Seitentexte der Anbieter gehören nicht ins Repo. Wer die Skripte benutzt, holt die Seiten neu und höflich. Trockenlauf, `listen-holen` und `hole-eigene` nutzen den Abruf der Pipeline; er nennt nach ADR 0033 die App, liest robots.txt und hält Abstand. Wer daneben von Hand abruft, nimmt einen neutralen User-Agent ohne Namen des Nutzers oder des Projekts. `martha-maria.de`, `zoff-harmonie.de` und `tg1881.de` sperren Teile ihrer Seiten, `evangelische-termine.de` antwortet bei zu vielen Abrufen mit 503.
 
 ## Skripte
 
@@ -51,8 +67,8 @@ Die ersten Zeilen jedes Skripts nennen seine Argumente. `<kopie>` ist eine Arbei
 | Listen (Plan 0073) | `listen-holen`, `listen-ende`, `nbg-listen`, `leiste-ohne-weiter`, `mehr-knopf`, `eigener-teil` (was auf einer Folgeseite neu ist), `listenende-regeln` (alte und neue Regeln an 351 Listen-Wochen), `reihenfolge`, `nummern` (jede Kursnummer der Listen gegen den Bestand) |
 | Eigene Seiten (Plan 0074) | `eigene`, `hole-eigene`, `kursseite-lesen`, `kursseite-zeig`, `kursseite-sagt`, `lesungen-statistik`, `liste-gegen-seite`, `regel-gegen-liste`, `aufzaehlung-zahl`, `nennt-angebot`, `seiten-spaeter`, `id-halt`, `weg-pruefen`, `ein-termin`, `ohne-zeit` (Einträge mit Tag, aber ohne Uhrzeit) |
 | Bestand bauen | `bestand2`, `bestand3`, `bestand-bau`, `katalog.py` |
-| Trockenlauf auswerten | `entpacken.py`, `lauf`, `zwei-staende`, `events`, `zeilen-von` (die Zeilen, auf die sich jedes Angebot stützt) |
-| Orte | `orte-kursseite`, `ortsregel` und `ortsregel-stand` (Ort nach den Zeilen, Plan 0071, Nachtrag), `orte-lauf` und `ort-id` (Orte vor und nach einem Lauf), `fremd-alt-neu`, `ort-suchen` (höchstens eine Anfrage je 15 Sekunden) |
+| Trockenlauf auswerten | `entpacken.py`, `lauf`, `zwei-staende`, `events`, `zeilen-von` (die Zeilen, auf die sich jedes Angebot stützt), `zwei-lesungen` (was eine ganze Lesung findet und die andere nicht), `leere-seiten` (Seiten ohne ein Angebot und der Grund dafür) |
+| Orte | `orte-kursseite`, `ortsregel` und `ortsregel-stand` (Ort nach den Zeilen, Plan 0071, Nachtrag), `schweigen` (eine Seite n-mal ganz lesen: Was sagt das Modell zum Ort, auch auf Rückfrage?) und `frage-probe` (dasselbe an zwei erfundenen Seiten), `orte-lauf` und `ort-id` (Orte vor und nach einem Lauf), `fremd-alt-neu`, `ort-suchen` (höchstens eine Anfrage je 15 Sekunden) |
 | Eine Seite ansehen | `seite-holen`, `detailtext` (Text einer gespeicherten Seite) |
 
 ## Orte, die in Düsseldorf fehlen

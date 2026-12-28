@@ -712,7 +712,7 @@
   verified: 2026-10-24
   notes:
     - "NICHT GEPRÜFT: Die Termine stehen in einem KidsGo-Script-Widget (//www.kidsgo.de/mod/kv/extt_js/…), das fetch-page nicht auslöst. render: browser ist eine Annahme; ohne Termine im Text wäre der Eintrag ein Fall für skipCrawl."
-    - Im Gästekommentar vom 11.10.2026 verabschiedet sich eine Teilnehmerin ('Ich werde dich vermissen'); die Startseite zeigt keinen Hinweis auf ein Ende. Vor der Übernahme prüfen, ob die Kurse weiterlaufen.
+    - Vor der Übernahme prüfen, ob die Kurse weiterlaufen; die Website lässt es offen.
     - Die Feeddatei /share/kursangebote.xml liefert HTTP 403.
   venues:
     - id: fit4mom-duesseldorf
@@ -743,7 +743,7 @@
     since: 2026-10-24
   notes:
     - Praxis für Frauengesundheit; 'Rückbildung' (Kind kann dabei sein), 'Rückbildung ohne Baby', BuggyFit, 'CoreInBalance to Go Outdoor Sport'. Nur die Mit-Baby-Angebote taugen für die Anbieterübersicht.
-    - Der Plan-0042-Anhang nennt 'buggyFit Düsseldorf / Core in Balance'; die buggyFit-Standortseite Volmerswerth (Gebietsleitung Jenny Müller) ist ausgeschlossen, siehe unten.
+    - Der Plan-0042-Anhang nennt 'buggyFit Düsseldorf / Core in Balance'; die buggyFit-Standortseite Volmerswerth ist ausgeschlossen, siehe unten.
   venues:
     - id: core-in-balance
       name: Core in Balance – Praxis für Frauengesundheit
@@ -908,7 +908,7 @@
   verified: 2026-10-24
   notes:
     - Minis 9 Monate bis 2 Jahre, Turnzwerge ab 1,5 bis 7 Jahre, 23 Kurse an 6 Wochentagen.
-    - "ROBOTS: zwergenstube-duesseldorf.ebusy.de/robots.txt hat „Disallow: /“. Der Abruf läuft über die Weiterleitung von zwergenstube-duesseldorf.com/alle-kurse/, die Pipeline beachtet robots.txt nicht. Entscheidung offen (siehe Rückmeldung)."
+    - "ROBOTS: zwergenstube-duesseldorf.ebusy.de/robots.txt hat „Disallow: /“. Der Abruf läuft über die Weiterleitung von zwergenstube-duesseldorf.com/alle-kurse/, und die Pipeline beachtet robots.txt (ADR 0033): Im Versuch vom 27.12.2026 fiel die Seite deshalb aus. Bleibt es dabei, gehört hier ein skipCrawl hin."
     - Die Standorte-Seite nennt zwei Hallen; die Bestandsaufnahme nannte zusätzlich Flurstr. 57 (Kloster Flingern, Spieltreff), die derzeit nicht als Kursort geführt wird.
     - "[zwergenstube-duesseldorf.com/standorte] Adressen der beiden Turnhallen"
   venues:
@@ -1634,7 +1634,7 @@
   verified: 2026-10-24
   notes:
     - "[evdus.de/…/linksrheinisch-gottesdienste-fuer-kinder-und-familien] Text sichtbar, die nächsten Termine kommen aus einem ChurchDesk-Kalender (JS), mit fetch-page nicht lesbar. 30 Min. Gottesdienst, danach Brunch im Festsaal und Basteln."
-    - "[evdus.de/…/linksrheinisch-kinder-und-familien] Zwei Eltern-Kind-Gruppen (1–3 Jahre) in Oberkassel und in Lörick unter Leitung der Jugenddiakonin, ohne Zeiten und Adressen auf der Seite; Kontakt Jugenddiakonin Marita Franz, 0211 5582325. Als Ort nicht aufgenommen, solange Adresse und Zeiten fehlen."
+    - "[evdus.de/…/linksrheinisch-kinder-und-familien] Zwei Eltern-Kind-Gruppen (1–3 Jahre) in Oberkassel und in Lörick unter Leitung der Jugenddiakonin, ohne Zeiten und Adressen auf der Seite. Als Ort nicht aufgenommen, solange Adresse und Zeiten fehlen."
     - Der gemeinsame Kalender evdus.de/kalender/regelmaessige-treffs ist ebenfalls JS (ChurchDesk).
   venues:
     - id: ev-kg-linksrheinisch
