@@ -1,0 +1,148 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://familienbegleitung-duesseldorf.de/termine/": {
+   "events": [
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf-mama-macht",
+     "title": "Elternseminar Beikost und Baby-Led Weaning (Babys willkommen)",
+     "summary": "Seminar für Eltern zum Start der Beikost und zum Baby-Led Weaning. Babys dürfen mitgebracht werden.",
+     "topics": [
+      "beikost",
+      "beratung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29 € pro Person, 50 € pro Paar",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "babykurse",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Terminseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:30",
+        "end": "2027-01-18T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf-mama-macht",
+     "title": "Elternseminar Babyschlaf (Babys willkommen)",
+     "summary": "Seminar für Eltern rund um den Babyschlaf. Babys dürfen mitgebracht werden.",
+     "topics": [
+      "beratung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "29 € pro Person, 50 € pro Paar",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "nur noch 4 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T12:00",
+        "end": "2027-01-18T14:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf-familiencafe-evk",
+     "title": "Offene Still- und Beikostsprechstunde (Familiencafé am EVK)",
+     "summary": "Offene Sprechstunde zu Stillen und Beikost, ohne Anmeldung. Die Beratung findet im Familiencafé am EVK statt.",
+     "topics": [
+      "beratung",
+      "beikost",
+      "stillcafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "babykurse",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "offen, ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-10T10:00",
+        "end": "2027-02-10T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf",
+     "title": "Trageworkshop (werdende Eltern und Eltern mit Babys im 1. Lebensjahr)",
+     "summary": "Workshop rund ums Tragen für werdende Eltern und für Eltern mit Babys im ersten Lebensjahr. Findet im Geburtshaus statt.",
+     "topics": [
+      "beratung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "babykurse",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Terminseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-04T15:00",
+        "end": "2027-04-04T17:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "2e1e827381fa1b9722807856fe1b4408a4d543b9bde533a945b2f9f307dfc142",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "d2080c1f42fb5962",
+    "lines": "YMbJaBwB7KFT-lzkpvrFdqZtWBBvmw0Ard3QUpy8jy7szvGs-Eyi53VKFjnKbdhvHXivAfgXhWzJnYCVsQqxqV8hpQL65vsw5sChJqCMNSQY6T7aH80DUCxDOkLEz30DUCxDYkU5-O0DUCxDHZbAQGClVRPd4ed7J2PF8u6ougf8_IUSqtGNzbTuKu8axtoCqSulWDmZoEybpwTFYDyVLBJSLBJqBq7d9toc8oI7o256wHhm7LsXcKu-a_jIUpy8jyzbTuKuF0aabhd-ExYnu-a_jIUpy8jyzbTuKuGx48MSbSt41pfPnV-BqgODwkUpy8jyzbTuKu2drTEU4IUnnk1Alne7yVLBJSLBJqBqExd-kSX2f5HCWmJJq_Upy8jyzbTuKuzSQy-nYkU5-ORmcze-Upy8jyzbTuKuVJI-oxYkU5-ORmcze-Upy8jyzbTuKuw4Ghb35laKKiUCs-cxu9ytlVmZoEybpwTFYDyVLBJSLBJqBqFaPzs65laKKiHn-lPOgR83qYmZoEybpwTFYDyVLBJSLBJqBq97yPR04IUnnk1Alne7yVLBJSLBJqBqvnwaSsZQRt1aOxI_AxUpy8jyzbTuKuTkfHutc4rk9mbvrsVvUpy8jyzbTuKuqqcqVLMGxl4wBGo1byUpy8jyzbTuKueUoCuEyVLBJSLBJqBqEiEd8uIJ2mF8qgODwkUpy8jyzbTuKuv0ScUq5laKKiFVWFcJEFClNz7AJvEwsQbXwM8oI7o2yoxMq38oI7o256wHhm4iCbPz8oI7o256wHhmSROwKN8oI7o256wHhm5-B3fAX2f5HC8oI7o256wHhm7LsXcKzbTuKud-ExYnRe70IU",
+    "at": [
+     "38-44",
+     "45-50",
+     "76-78",
+     "107-111"
+    ],
+    "other": {
+     "ohne-kind": "51-55,61-65,115-119",
+     "fremd": "33-37,56-60,66-75,79-106,112-114,120-122",
+     "ohne-termin": "123-143"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

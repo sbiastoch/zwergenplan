@@ -1,0 +1,14 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.kunstpalast.de/de/programm/kinder-jugendliche-familien/kunst-mit-baby/": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://www.kunstpalast.de/de/programm/kinder-jugendliche-familien/kunst-mit-baby/: HTTP 403",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  }
+ }
+}

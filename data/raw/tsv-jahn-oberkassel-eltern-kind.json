@@ -1,0 +1,402 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/": {
+   "events": [
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind-heinrich-heine-schule",
+     "title": "Eltern und Kind 2,5–4 J. – Team 205 (Montag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-28",
+      "except": [
+       "2026-12-28",
+       "2027-01-04"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind",
+     "title": "Eltern und Kind 1,5–3 J. – Team 202 (Dienstag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind für Kinder von etwa 1,5 bis 3 Jahren. Anmeldung über den Verein; die Gruppe ist laut Seite zurzeit voll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2026-12-29",
+      "except": [
+       "2026-12-29",
+       "2027-01-05"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind",
+     "title": "Babys in Bewegung 6–12 M. – Team 203 (Dienstag)",
+     "summary": "Bewegungsübungen sowie Lieder-, Finger- und Bewegungsspiele für Babys von etwa 6 bis 12 Monaten, gemeinsam mit den Eltern. Anmeldung über den Verein.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2026-12-29",
+      "except": [
+       "2026-12-29",
+       "2027-01-05"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind-bodelschwingh-schule",
+     "title": "Eltern und Kind 2,5–4 J. – Team 201 (Dienstag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-29",
+      "except": [
+       "2026-12-29",
+       "2027-01-05"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind",
+     "title": "Eltern und Kind 2,5–4 J. – Team 210 (Dienstag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-29",
+      "except": [
+       "2026-12-29",
+       "2027-01-05"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind-bodelschwingh-schule",
+     "title": "Eltern und Kind 2,5–4 J. – Team 209 (Mittwoch)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-30",
+      "except": [
+       "2026-12-30",
+       "2027-01-06"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind-bodelschwingh-schule",
+     "title": "Eltern und Kind 2,5–4 J. – Team 208 (Donnerstag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-31",
+      "except": [
+       "2026-12-31"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind",
+     "title": "Eltern und Kind 2,5–4 J. – Team 206 (Freitag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-01",
+      "except": [
+       "2027-01-01"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind",
+     "title": "Eltern und Kind 2,5–4 J. – Team 207 (Freitag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-01",
+      "except": [
+       "2027-01-01"
+      ]
+     }
+    },
+    {
+     "providerId": "tsv-jahn-oberkassel-eltern-kind",
+     "venueId": "tsv-jahn-oberkassel-eltern-kind",
+     "title": "Eltern und Kind 2,5–4 J. – Team 211 (Freitag)",
+     "summary": "Gemeinsames Turnen von Eltern und Kind in einer Vereinsgruppe für Kinder von etwa 2,5 bis 4 Jahren. Anmeldung über den Verein.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "sourceUrl": "https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-01",
+      "except": [
+       "2027-01-01"
+      ]
+     }
+    }
+   ],
+   "inputHash": "4bcd11d9efa7624754e953be2011e2fb38434829018844ccb6bbde186af3dc6e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "f51c1e91dfd64dda",
+    "lines": "FwrW3XwB7KFTxE-MRxyHbEZIh6EolWRsa07HByFmx-ULUMFviH_8TipPMupRL0gUpCtwP8au0Ufav0XStha41PhdNnX7eoqfh26c9oNbcED-FmFWpSYbSTPLRZid5JNYUk9qn2jiEdNbcED-qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSYbSTPLde0XLNHh1pKvr25WqsLlgLzb4jX3MSsEdlnHtwP8auXStha41PhdNnX7eoqfYbSTPLL0gUpCwuECyh0Ufav0Ja6tsP1PhdNnkOEGLxh26c9oyCE8V3FmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdyCE8V3qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax3bRgk3MPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhJa6tsP1PhdNnkOEGLxUU9uneL0gUpCwuECyh0Ufav0kOEGLx1PhdNnF-pHJIh26c9ol7yyUdFmFWpSUU9uneRZid5JNYUk9qn2jiEdl7yyUdjrrNTtqrK4hevHu45hyHbEZIQNXTax6IK3IgMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhkOEGLx1PhdNnF-pHJIUU9uneL0gUpCwuECyh0Ufav0XStha41PhdNnX7eoqfh26c9oxzQmckFmFWpSlGJpJpRZid5JNYUk9qn2jiEdxzQmckqrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqflGJpJpL0gUpCwuECyh0Ufav0XStha41PhdNnX7eoqfh26c9oGwrCn7FmFWpSUU9uneRZid5JNYUk9qn2jiEdGwrCn7qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqfUU9uneL0gUpCdsk60V0Ufav0XStha41PhdNnX7eoqfh26c9oMXd1bZFmFWpSlGJpJpRZid5J4QQ-NPNYUk9qn2jiEdMXd1bZqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHdsk60VXStha41PhdNnX7eoqflGJpJpL0gUpCsVxNqo0Ufav0XStha41PhdNnX7eoqfh26c9oNGz5eQFmFWpSlGJpJpRZid5J4QQ-NPNYUk9qn2jiEdNGz5eQqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHsVxNqoXStha41PhdNnX7eoqflGJpJpL0gUpCWBXd8f0Ufav0X2Ylns1PhdNnXStha4h26c9oac-z8TFmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdac-z8TqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX2Ylns1PhdNnXStha4UU9uneL0gUpCWBXd8f0Ufav0XStha41PhdNnX7eoqfh26c9ok3uVa-FmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdk3uVa-qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fXStha41PhdNnX7eoqfUU9uneL0gUpCWBXd8f0Ufav0X7eoqf1PhdNnz10RJPh26c9oghrZMjFmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdghrZMjqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX7eoqf1PhdNnz10RJPUU9une5fNfVMdPJJMfykba4aMPslkSEKiBP8twP8auXStha41PhdNnX7eoqfNbcED-YbSTPLNYUk9qn2jiEdNbcED-qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSYbSTPLde0XLNHh1pKvr25WqsLlgLzb4jX3MSsEdlnHtwP8auXStha41PhdNnX7eoqfYbSTPLwuECyhJa6tsP1PhdNnkOEGLxyCE8V3UU9une4QQ-NPNYUk9qn2jiEdyCE8V3qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax3bRgk3MPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhJa6tsP1PhdNnkOEGLxUU9unewuECyhkOEGLx1PhdNnF-pHJIl7yyUdUU9uneNYUk9qn2jiEdl7yyUdjrrNTtqrK4hevHu45hyHbEZIQNXTax6IK3IgMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhkOEGLx1PhdNnF-pHJIUU9unewuECyhXStha41PhdNnX7eoqfxzQmcklGJpJpNYUk9qn2jiEdxzQmckqrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqflGJpJpwuECyhXStha41PhdNnX7eoqfGwrCn7UU9uneNYUk9qn2jiEdGwrCn7qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqfUU9unedsk60VXStha41PhdNnX7eoqfMXd1bZlGJpJp4QQ-NPNYUk9qn2jiEdMXd1bZqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHdsk60VXStha41PhdNnX7eoqflGJpJpsVxNqoXStha41PhdNnX7eoqfNGz5eQlGJpJp4QQ-NPNYUk9qn2jiEdNGz5eQqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHsVxNqoXStha41PhdNnX7eoqflGJpJpWBXd8fX2Ylns1PhdNnXStha4ac-z8TUU9une4QQ-NPNYUk9qn2jiEdac-z8TqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX2Ylns1PhdNnXStha4UU9uneWBXd8fXStha41PhdNnX7eoqfk3uVa-UU9une4QQ-NPNYUk9qn2jiEdk3uVa-qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fXStha41PhdNnX7eoqfUU9uneWBXd8fX7eoqf1PhdNnz10RJPghrZMjUU9une4QQ-NPNYUk9qn2jiEdghrZMjqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX7eoqf1PhdNnz10RJPUU9uneTVTe6fY84387a4ayc_4NTwlMlU5hVFQjBbmEDEa3LAFOES-rzlpd8Zj007oalvFvvGQrZ84paJK9Yi7PpByEfoT00sMAqYS21ncZDglvFvvGQrZ84paJK9Yi7PpByEr13gh8QSKLGKVotxUUxCk3-PuoNcaf0iP7nFtwRZh8Mbm7yOh6EolWqVUxnCPpRuLsqFDLNAZ6hpXO84-DTwqVUxnCMarDwOdcoM2Q0Zp6XXd_CVQp1f3BrwsEdlnHylbjOgm3DYNiW6hWStuj5TsvZPUhNHcZtZFENabAZ6M0dykvWf2k_1PpRuLsMl7s-dm3DYNiW6hWStuj5TsvZPUhNHcZtZFE7PpByEM0dykvWf2k_1m3kzqUTgsQhw-Ffju0BkrfhSLIAyS7NOesB7sc6FKS8f_FVJRZaUlKvM87TtspsyGoG6BGPEjbce0ofZ63rLCGP36FgIMjlpFpOlb4Kv0In1EMUU9i",
+    "days": "12,38,44,74,80,107,113,139,145,171,177,207,213,243,249,279,285,315,321,351,361,383,388,414,419,442,447,469,474,496,501,527,532,558,563,589,594,620,625,651",
+    "at": [
+     "11-42,361-387,731-732",
+     "43-78,388-418,731-732",
+     "79-111,419-446,731-732",
+     "112-143,447-473,731-732",
+     "144-175,474-500,731-732",
+     "176-211,501-531,731-732",
+     "212-247,532-562,731-732",
+     "248-283,563-593,731-732",
+     "284-319,594-624,731-732",
+     "320-355,625-655,731-732"
+    ],
+    "other": {
+     "kein-kinderangebot": "733"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

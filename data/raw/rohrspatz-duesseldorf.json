@@ -1,0 +1,21 @@
+{
+ "version": 2,
+ "units": {
+  "kandidaten": {
+   "events": [],
+   "inputHash": "c7a2aa9dc09d06c4dea46cfeaa9d7439ea38c651012cb601e40f34396e9c1194",
+   "model": "ohne-eingabe",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "sources": [],
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "b3f49fab18c5dc2b",
+    "lines": "------",
+    "at": []
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

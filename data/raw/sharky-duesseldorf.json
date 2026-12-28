@@ -1,0 +1,823 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/": {
+   "events": [
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Do 10:30 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "frei",
+      "note": "Buchung im Kundenkonto"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "from": "2027-01-07",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Do 11:15 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "frei",
+      "note": "Buchung im Kundenkonto"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:15",
+      "from": "2027-01-07",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Fr 12:00 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "frei",
+      "note": "Buchung im Kundenkonto"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "12:00",
+      "from": "2027-01-08",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Di 09:00 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "frei",
+      "note": "Buchung im Kundenkonto"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "from": "2027-01-12",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Di 09:45 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:45",
+      "from": "2027-01-12",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Di 11:15 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:15",
+      "from": "2027-01-12",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Mi 10:30 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "from": "2027-01-13",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Babyschwimmen Mi 12:00 Uhr (Jan.–März 2027)",
+     "summary": "Gemeinsames Wassererlebnis für Eltern und Babys mit ersten Grifftechniken und einfachen Bewegungen bei angenehmer Wassertemperatur. Ab ca. 3 Monaten nach der Geburt, früher nur mit ärztlicher Bestätigung. Buchung auch nach Kursbeginn möglich, der Preis passt sich an.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/baby-schwimmen/show/16884/",
+     "category": "wasser",
+     "availability": {
+      "status": "frei",
+      "note": "Buchung im Kundenkonto"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "12:00",
+      "from": "2027-01-13",
+      "until": "2027-03-21"
+     }
+    }
+   ],
+   "inputHash": "a44a0c8f538adf32ed468dcad45b4afa59ba7bee4460c72f101c8adf9c1bfde3",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "a2fd64f24dd77c9d",
+    "lines": "M2_iaH2_-xm2JFhDq-Ah-1ltvLfas_vFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltDSyE8tvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt1R5gd4qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltzs2RE1Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltU6TGkKFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1lt1AOMR3Fs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltTTJsYe7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltiFGQea7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd0Qs2qnz64NQkwB7KFT0eusLuXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtQ2GweAQ2GweAQ2GweAVhpkCA804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZuLuacD_ca52betwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOCOvoVVB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM_0dhZutAVyGJ_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "days": "141-147,180,183,185,187",
+    "at": [
+     "4-12,119-120",
+     "13-21,119-120",
+     "22-30,119-120",
+     "31-39,119-120",
+     "40-48,119-120",
+     "49-57,119-120",
+     "58-66,119-120",
+     "67-75,119-120"
+    ],
+    "other": {
+     "kein-kinderangebot": "97,141-147,177-191"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/": {
+   "events": [
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Do 9:45 Uhr (ab 7.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über Kundenkonto (Kutego)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:45",
+      "from": "2027-01-07",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Fr 11:15 Uhr (ab 8.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über Kundenkonto (Kutego)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:15",
+      "from": "2027-01-08",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Fr 14:30 Uhr (ab 8.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über Kundenkonto (Kutego)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "14:30",
+      "from": "2027-01-08",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Sa 12:45 Uhr (ab 9.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "im Kurs ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "12:45",
+      "from": "2027-01-09",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Di 10:30 Uhr (ab 12.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "im Kurs ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "from": "2027-01-12",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Di 12:00 Uhr (ab 12.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über Kundenkonto (Kutego)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "12:00",
+      "from": "2027-01-12",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Mi 9:45 Uhr (ab 13.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Buchung über Kundenkonto (Kutego)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:45",
+      "from": "2027-01-13",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 1–2 J., Mi 11:15 Uhr (ab 13.1.2027)",
+     "summary": "Wassergewöhnung und Bewegung für Kinder von 1 bis 2 Jahren, die Begleitperson ist mit im Wasser. Einstieg nach Kursbeginn ist möglich, die Gebühr passt sich den verbleibenden Terminen an.",
+     "topics": [
+      "babyschwimmen",
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "227 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-1-2-jahre/show/16885/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "im Kurs ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "11:15",
+      "from": "2027-01-13",
+      "until": "2027-03-21"
+     }
+    }
+   ],
+   "inputHash": "78d2d4329da1fe3576efa45ff8d9fd7248921089d26bf225d68a78c8390f428d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "1f19f241c092367b",
+    "lines": "8x07ox2_-xm2JFhDq-Ah-1ltqI97dsvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltI-idv-qWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltfCKOFHqWPIQ45Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1lt6vFRQgcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltqdaCvyFs1eFy5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd5SoYE8Ah-1ltcIjrZ0Fs1eFy5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltOfxKtz7htKOq5Ws5eLNPRLuDrPDgHydDAgrtA-ggUd5SoYE8Ah-1ltjSqWgf7htKOq5Ws5eLNPRLuDrPDgHyjXzKCCA-ggUd0Qs2qnz64NQkwB7KFTfv0hBoXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWtc4PFMFc4PFMFc4PFMF9Qq3jO804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_FtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vLuacD_tAVyGJca52be5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "days": "137-143,180,183,185,187",
+    "at": [
+     "4-12,116,119-120,145",
+     "13-21,116,119-120,145",
+     "22-30,116,119-120,145",
+     "31-39,116,119-120,145",
+     "40-48,116,119-120,145",
+     "49-57,116,119-120,145",
+     "58-66,116,119-120,145",
+     "67-75,116,119-120,145"
+    ],
+    "other": {
+     "kein-kinderangebot": "97,137-143,177-191"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/": {
+   "events": [
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, Do 09:00",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar (Kundenkonto)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "from": "2027-01-07",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, Fr 16:00",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "from": "2027-01-08",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, Fr 17:30",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "17:30",
+      "from": "2027-01-08",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, Sa 09:45",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar (Kundenkonto)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:45",
+      "from": "2027-01-09",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, Sa 13:30",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "13:30",
+      "from": "2027-01-09",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, So 15:00",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "15:00",
+      "from": "2027-01-10",
+      "until": "2027-03-21"
+     }
+    },
+    {
+     "providerId": "sharky-duesseldorf",
+     "venueId": "sharky-duesseldorf",
+     "title": "Kleinkinderschwimmen 2–3 Jahre, So 15:45",
+     "summary": "Schwimmen und Wasserspiel für Kinder von 2 bis 3 Jahren, Begleitperson ist im Wasser dabei. Einstieg auch nach Kursbeginn möglich.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "249,70 €",
+     "url": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "sourceUrl": "https://www.sharky-duesseldorf.de/kleinkinder-schwimmen-2-3-jahre/show/16886/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "15:45",
+      "from": "2027-01-10",
+      "until": "2027-03-21"
+     }
+    }
+   ],
+   "inputHash": "2d98cc27db684930bfd54203aaa731a173304d8ed20188712a5e4e448b358329",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "f5690ddfd32f98e2",
+    "lines": "MHgFpp2_-xm2JFhDq-Ah-1ltM0HS8QvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltPLH3PyqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lts4NcriqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltghwyg-cOn1xZ5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltbfLv5PcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lttl4_MJnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltZSwulwnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC0Qs2qnz64NQkwB7KFT2gwYYiXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWt1d-VJI1d-VJI1d-VJIGdVoBX804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZu2ddZ0-qX3t6cYTKdyrtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vYTKdyr5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "days": "133-139,174,177,179,181",
+    "at": [
+     "4-12,107-111",
+     "13-21,107-111",
+     "22-30,107-111",
+     "31-39,107-111",
+     "40-48,107-111",
+     "49-57,107-111",
+     "58-66,107-111"
+    ],
+    "other": {
+     "kein-kinderangebot": "88,133-139,171-185"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

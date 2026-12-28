@@ -1,0 +1,59 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tg1881.de/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "tg-1881-eltern-kind-turnen",
+     "venueId": "tg-1881-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen (dienstags 17–18 Uhr)",
+     "summary": "Bewegung mit Spiel und Geräten in der Turnhalle; Kinder lernen Sportgeräte und Sportarten kennen. Anmeldung bei der Übungsleiterin per Handy.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.tg1881.de/eltern-kind-turnen/",
+     "sourceUrl": "https://www.tg1881.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über Übungsleiterin Claudia Güssen, Mobil 0157-33704817"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2026-12-29"
+     }
+    }
+   ],
+   "inputHash": "c1e3a1539f69185bc99d8fa6706b51bd5d175d70708336e4dbd9925ee5ab0307",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "d48a2ccf372aa3f9",
+    "lines": "2ly6EQwB7KFTC1fkm18FvIQqPlHHs0cHKx1OomM_1zjeSig20Wp4unTqFdXvs2gzI-dtIbgdXJwckgocbjP7Lo-nwq6xv-a6bryQTuJV9UASqVtQXRQNOV9cYxn0Lhk4uwohaJg1AZXHth1lEhQQNnEP8w_W7yKtKMvNGOrVYbzlierSFCSogNTnfscnzl7WkGavol72aRVFY-8hajMi3g5NUfONG8EKiBP8zMfkehbFv1jhjeCzxHuyTBDO8hrYgRYX_VMmtrMP3V9iT88NuKYFGSMl7s-dih6RbXPyiArEXt-9H_qxz0_wTl8k5ITJzg3peXfZjr",
+    "at": [
+     "6-23,32"
+    ],
+    "other": {
+     "vorbei": "51-54"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

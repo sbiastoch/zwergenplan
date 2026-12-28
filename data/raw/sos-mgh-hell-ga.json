@@ -1,0 +1,421 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436": {
+   "events": [
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Eltern-Kind-Gruppe (montags 9:30)",
+     "summary": "Kinder krabbeln und spielen, Eltern kommen miteinander ins Gespräch: ein ruhiger Start in die neue Woche.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "krabbelgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spielgruppe für Väter mit Kindern (montags 16:30)",
+     "summary": "Väter spielen, singen und basteln mit ihren Kindern und tauschen sich untereinander über Alltag und Erziehung aus. Einstieg laufend möglich.",
+     "topics": [
+      "spielgruppe",
+      "vaeter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10 Termine à 5,00 € (10er Karte); Geschwister: 2,50 €",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:30",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Zwergen-Kochkurs 2,5–5 Jahre (montags 15:30)",
+     "summary": "Die Kleinsten lernen in Begleitung, wie Kochen geht, und präsentieren zum Schluss ihr Selbstgekochtes.",
+     "topics": [
+      "kreativ"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "5,00 € pro Veranstaltung / 25,- € / 5 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "buehne",
+     "age": {
+      "minMonths": 30,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung bei Clarissa Methner, 0160-90786655"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Storchennest – offener Treff für Mütter mit Babys (dienstags)",
+     "summary": "Eine Auszeit für Mütter mit Babys in den ersten Lebenswochen, mit Liedern, Anregungen und Austausch, begleitet von einer Hebamme.",
+     "topics": [
+      "elterntreff",
+      "hebamme",
+      "muetter"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2026-12-29"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Hebammensprechstunde (dienstags 10:00)",
+     "summary": "Eine Hebamme beantwortet Fragen zu Schwangerschaft, Geburt und dem ersten Lebensjahr des Kindes.",
+     "topics": [
+      "hebamme",
+      "beratung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "babykurse",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2026-12-29"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spieltreff (dienstags 10:30)",
+     "summary": "Singen, Spielen und Basteln für die Kleinen; danach können sich die Begleitungen bei Waffel und Kaffee stärken.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2026-12-29"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spieltreff 1. Gruppe (mittwochs 9:00)",
+     "summary": "Singen, Spielen und Basteln für die Kleinen; danach können sich die Begleitungen bei Waffel und Kaffee stärken.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spieltreff 2. Gruppe (mittwochs 10:30)",
+     "summary": "Singen, Spielen und Basteln für die Kleinen; danach können sich die Begleitungen bei Waffel und Kaffee stärken.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spieltreff (donnerstags 9:00)",
+     "summary": "Singen, Spielen und Basteln rund um die Kleinsten; die Begleitungen können danach in Ruhe Kaffee trinken.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spiel- und Kontakttreff 1–3 Jahre (donnerstags 10:30)",
+     "summary": "Treff für Kinder von 1 bis 3 Jahren mit ihrer Begleitung, zum Kennenlernen anderer Kinder und Familien.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Polnische Spielgruppe Fiku-Miku (donnerstags 16:00)",
+     "summary": "Spielgruppe auf Polnisch für Familien mit polnischem Hintergrund, mit kreativen Spielangeboten und Austausch.",
+     "topics": [
+      "spielgruppe",
+      "mehrsprachig"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 €, Geschwister: 2,50 €",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spieltreff 1. Gruppe (freitags 9:00)",
+     "summary": "Spielen mit Bällebad und Krokodil sowie Singen und Basteln für die Kleinen; danach Waffel und Kaffee für die Begleitung.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "sos-mgh-hell-ga",
+     "venueId": "sos-mgh-hell-ga",
+     "title": "Spieltreff 2. Gruppe (freitags 10:30)",
+     "summary": "Spielen mit Bällebad und Krokodil sowie Singen und Basteln für die Kleinen; danach Waffel und Kaffee für die Begleitung.",
+     "topics": [
+      "spielgruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "1. Kind: 5,00 € / 10 Termine; Geschwister: 2,50 € / 10 Termine",
+     "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "45248ff35ed37a009c2dc67400e7212ddea5d119b784d05e236e04d35ba21730",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "f2d3ba10cbcda913",
+    "lines": "PWyCVHdkxY_axkzlVoWqgIymCPJxiHrgjsJv-xLV_J8P9ye3Pifl_wtG3TikdKXgXZ7QPl22xxlTxud7byURVXeqc61alcrDzJAj_vxkzlVoUm2bJoZBX0EF1HNeOi7hexZX7Jvq2dYO_a1tgOTGGk6B58RfINNKOBjR6Uwaqe1Ltp3H_C4-H34fV4ZSgKocEoFn3xb9MvmIxTdMVIgefLvWW_OyrotfXuGrzJAj_vgUx1d0a7mB_GbFlszP1v-npQxxlTxud7byURVXeqc6-Gv3Qmb12lQyW_OyroUY1ieVzJAj_vILciNe6aavHRRTNiC2kP9j5unBZVn5APBJiKhrSop_X9I03d9pEITJj5nRmg-esEcolbUDrLIdBPV4W_OyroouLrAzzJAj_v4FEOxO45WO3pAj1YauOn7XfkOjYizqPquP6AhJRs4tW_OyrovcfyjizJAj_vyG2Is16Qiz8utUXLz_06cwfRTgdAhWPznVw00AV4tT-xLV_JpIFZ9AxKWlr2CLuBffy9FvMRF_ghh8dgYKuD7kJ6ayW_OyroV4m4pwzJAj_vxkzlVofjIBroZBX0EFX3yCjO53MP7VYxQ9taMnecJRFKxjtOnx6txTdgYKuD7kJ6ayW_OyroR1n9_ZzJAj_vrLCC6L06cwfRSyJ3d9nXmo4ratBNHmXdTtGVZfe2CScoY7VMCWJFHv7OgDmeOMOdtShhfZQ90EXUUQ1NlcoNoDNdkzr5TQCLhnBvFqjyyCv6_lMm_WACzGEaxiTFDPSDh_QX7NdD3TVkxmf2CrlM9JVHA4Oyj-8icZQ_OtYxUkZV4WgdvRiQgnUl0l_iKw-qQKieu1hnBvFq4qA3-bIOZ6Q0Sm_8R1s0FHvN7y0SfePznVw00AV4tT-xLV_J5iaUGjoMzRsHwn2bPhzLJjKENpTU13Mi80pY390yPrW_OyrordpEcTzJAj_vxkzlVo06cwfRdrX9xfwXQGLjrIkpsic3Ta34hrX39_9kL75t_zctjGvIbwGWPVd639W_Oyro2NQwjvzJAj_vxkzlVoU8J_vHwo5PjtCYzlURUSb_CdWcldYhGxgxKnjfXq6XkoOBbfeX8TjY_zctjGvIbwGWPVd639W_Oyrorhysw5zJAj_vxkzlVo06cwfR5_bAEXnXmo4rvj2TI8KVjbnrUbuxMZT-AEUrkIhKB17DN8oGxxlTxud7byURVXeqc6-Gv3QmfbOzw-W_Oyro5wqQvizJAj_vILciNe6aavHReQJpm-nXmo4rvj2TI8C9elatT_TH_anKZzZ5pPz1ZHkpF3qlyTmGsZ_zctjGvIbwGWPVd639W_OyroqSkvN4O0UQxezJAj_vxkzlVo7rOS2JkP9j5u8J7EKBONcCkfdwP8PXEqhVx6XDJGEY2O7vpOvaVO_Cw9w3V2dcQ-EjW_Oyrohci667zJAj_vxkzlVoS_fuYtgypZtFeXQyeqLGJCMsCPJxiHipKQ5q-xLV_JpIFZ9A4R45ueoQJAu5d35j3IWuD1g6F_ghh8dgYKuD7kJ6ayW_Oyro6f3mlcHzZ2gP3_pryoxkzlVofjIBroZBX0EFvj2TI82SPR2rdtddSb0yof1hE8hVxUK8tBhRz6_tXM0-jWqa5Y-4hXBBwdMsW_OyroPudmr0zJAj_vxkzlVoxSEXrPGVgeJ9xWrVJvba5-oVuhFhYllo53qFQC74iExxlTxud7byURVXeqc6-Gv3Qm12lYJkW_Oyro5wqQvizJAj_vILciNe6aavHRZMU1sS_HDdJyN5u7nOAXOBIda_rxzUh3uuoalhvpwVzhRTEdXftV1-eimCghprxOUQVNME5s2ueyrRSkTcFTxWrVJvTDcSfiw60QTb5YhUo8dP9_DPHuG9s3fUwRosxryzysDvg4ZEBPXBUYv79jcKUqoL7eW6PS7aKw252-Kjb4RBSTVhMVW_Oyro5wqQvizJAj_vxkzlVoKw252-Kjb4RBSTVhMVW_Oyro3w8HLrzJAj_vxkzlVo453SL07K5sLg_R-st93nFbsnjeW1FFndhbX9sVkxsSUvX27fneSWFLo9uwaxQEFznCOx_KQ5az6FbPyerKPJ2_FojplvLxEArQFbD7g-4y10xxlTxud7byURVXeqc6-Gv3QmfbOzw-W_Oyro5wqQvizJAj_vILciNe6aavHRwL7q8zD-sV1GW_OyroX7p942zJAj_vmjyiCg06cwfRT8grJqPznVw0WHPSy0-xLV_J-1beHFCAmLzgvkDTCB2b1Gm8zNahNPVDWt2S9bSVDjddINsNkIEcg-W_Oyrow__OC4zJAj_vxkzlVoPorpZcMUdoLYa1HUMdrUQGiJfWjTM5pIFZ9AbA5-y0VJS5xsL0ekC-F_ghh8dgYKuD7kJ6ayW_OyroR1n9_ZzJAj_vxkzlVofjIBroZBX0EFOnP5tmLVQE3wB5L8f6WGrdV7A8AL-cisVo-txskgd-F_ghh8mZbHhl7kJ6ayW_OyroV4m4pwzJAj_vxkzlVofjIBroZBX0EFP9ujXwrUQGiJvj2TI8XiEFUTLNnK5onXKhP9NcQCSOxlMBCJZcB1UOW_OyroRD0hPmzJAj_vxkzlVoVMiryANBERM-9bn9PGB1bOSa73TCt0djdGBEv2iXJ_UphSzAz1diJHLki3IrnC2FTBWjbdGiatlauwIZcqzHlEX-z0rJpC1yPUaWTlW_OyrojvPiF6zJAj_v09vtkqU8J_vHhSeokerUQGiJvj2TI8sfBM-GSNqWqqxOyJzxclX8JnIjQxAdNSh__V1NlcoN4SL0b00JvVfEL8HdiXW_OyronljrtezJAj_vxkzlVoQcOzJI4goIC03akTIQQxkcnKG1322Nc2-cJiIQpCL8yorsunzhRTEdXftV1-eimCghW_OyrofUhN71RD-OzyzJAj_voMKATi5in6ZZ9nqxCt_yz54X-xLV_JpIFZ9ABoZzn7A7f7WoKBeZkn5tN5P0F_ghh8dgYKuD7kJ6ayW_Oyro6f3mlcHzZ2gP3_pryoxkzlVofjIBroZBX0EF4FV6Yc4_odRNlN9g2HMYK89skINmi6QQI86eQhCNmcA-HZmAGgx9lt1D5ZELTCVH93kINmi6zegbLuI0P7CCPYq3co7c69pBd_xhrKW_OyroJQnJr46Pks2XKTIkpneL6-TWzJAj_vxkzlVo06cwfRql9VCwgefLvWWDwyXezWlwvIQmj-Ua06cwfRsX720Z0Q-Ctevj2TI81w9rI6GQl29cRNtyvnMO7CFAdYdkGDvYLE5FGajaUoQ-8BWKYmOj5jwcxB1O1CLQGVlcn5H_W_Oyro9fF2DkzJAj_vxkzlVoM0Ow8CyMah7BHEbZaJ3B-q_x8fb_B6w32gUXywAIR-GHCN4zxEnlOH57luOMpq3U3TD0IQ9KkP9j5udkxY_aSvW8kVZ-BGG0fyWJyyB9O9HVLThx60KsjADX_htgx0GitO43Gmifzsquz8Sca-7uM7xMuJyJQmj-Ua06cwfRRSNUDx_LX0DfMVtrSmi6GgZ8-0R3Cc6CJfm7FGtcQBUvb5hLRFX2kZPxNM2w_zctjGp67CL_N3BmQnyxNnhScWKIgiHzw-v0wa6kH_eTxAjF0ibdkHd61pczujzrx3jMYhAHGb5zweiW2ZNfgBtOJd9bSVDjfNg5347c69pBZK9ziAZrcpaHTslZn8bK8HcEYBoAZ22F7-UZcMH7CZYrby7vUjF7AHouzJpvV10sEJRadAfYi0d9nopeQpB0fSuEnlxfaOp8Gebwn4mJAUSxlADxsheXMHCOCXawyDr35LYrByRcbPZV_l7sbK8HcEEUWOW-fYsg-esBnRBwys2OKncTIq01ht2Uv6I_Tdz5cMzLhu07DuitDKo50pxjs5wo5is_vpLioMqWA6QUUpgefLvWCy6Kf8iWsomGpUg1tRkNIL3lWYO17jOqULgVC2T58awdtPWrkMc-pXzmkzvZFYMS34SjFwo9sKXRLgARZPQ75yiEQWkfyP2JvrOEC49co490bK8HcE5lgjgsgRVgL6hU98JD6xJpfwHkAFaEooyl4iZi112QlRyuACVvpGzytkLp8hl4FhaWFpOWRDUXkUisWp9OqByVbQP9AqebQYd7KIP6Cry263vCAVKrFvw6hIQG9vq9nXm_PnhPAszr3M2PjRPvoPX9VlUatNXD8GEX10JZE1C7E8Qciwi3ln5iRoFsp8iPQUK0j4YML7yjGsb0tmEh5jK3CVScVRBKISa8dni6HvCunadV8pfZCDSaa32VrQWeMERnmDO8VjTz7TYb8Zn6OcnEEWMd1Z5fT9Re9CZtUyiB2tL6U0O3_hvfkvmtI-0d7c69pBaQCGNYW_OyroGmW9O8fyqSeX1Cmv7Pr_vhVreimCghYfWPTnW_OyroiAzfQofyqSeXzJAj_vVosA2s7juOkjLrjsnJ_FiKRpURjIp1W5IStJt8jXOvyBciFyW4mOG-eGAf79pB3-skDDdleFIZPZuz3J4FHevyiNLZ2t8pT7F1SyE9XvrFeCiTwjlSs081zjtQEPxaIWvXvvj5KnFm5bpPUI9W7oeMxKqnwH3KOUv_1Cmv7PzhRTEdeimCghW_OyroSZFP6bulGq8SpvSMHJiP5J9AW_OyroUNwQD6eF8-x-5jK3CVScVRBKmLbEwfKCXXzYJMw6FCrLFB7xDiVAcd6gViGwShknTC6I2PaZNhyoPgJqS0ddu3hm8Ao2KePGjqQ77tfr5oKsvqTS4wIdpNRw9qs_5B9uHooYz_bOb8wfD8dStfxZFDVUr1_3U1-jDX5jK3CVScVRBKaoUFk5zKDkln0luXIE9sbponMuLTbbOwGcJXL2iAumC0WqaDwjVgae5jK3CVScVRBKUKp0VQnvpsTTIn51-uVo2MOd7MlHx8RETLUaPDmpt1o8bnWWYhQzjzffZl6jEY-r0AP8vzQiZVg3gnNfqewGDOIdleiFO28SBQ-PiH6qnbVbyxnrGLGDVUGx-ZPrYeFk8NDSq_p6_7t6Voc8PznVw0Hjc5VdDUAqGgzdEmmVNDAcguTnbFFax89d_of5aVFQPeOb0FNTNDaMS0XmAI3hQjUk_QEORoYwRdPl18zcB_TNKRN8LioMqWCkPwJZpCQ8DpNeFThLefSdSa2sX7QBC6BLxJiKQpH6E-9iU5X5xKsIJKNXKz1XqjNGiAAfOFTBnkYmxDlIuFPrHsBPZy48V2X3HfhzdKBN7PrI55gdMTnjWRc1rb7Qn6fNXJtXwcHBsGS40tDgFKs2MkH4Kbs5faOvQL4tGsWkp8sdlm-Z-ocyr--fp2DWO69r9FlIL2JrZbKw252-Ks5o7ASTVhMVZwZxzZSph9sumDpKOldiynCJw_koSux4tq7ipNajeyKP1BHrkrG-QPCN-PS6Lm1N_jgDru1xO3CX04tB0ZN8SQjdSsUoJmIdmDnGkXO49RziQe6lXSJMV_0vjrPUCy1FyyC_WeGXBtSph9sudc8CEDte_91DTGEz6yW-JKG3XuD1yk7KcMuAVN3PQLppD_zdN-N0TecBal8jpOF5T7itn4biNZLEeJFe5X51nmE2UchzVe0HG2KWQ8hs1TNTNRNaqmXD9AV7lnC6kvYDMwvXyRyYUIHkkMeBWTpEKD5_wv9Q0WFSRsb8OQ0_8lwtvitmST6KdBZiuQitAOJB9RwCBwUvg2g3wQr0fqz7WflpLEp4WmD_lHEIC1DKuPex0EY4uNQFKf9rUHMf1JWVlBXRQrgkQDiVp7yQ1k1f0DjeRfCFVnfBHdRDAlwKxxgpzqqiqMTNT1Dc7RgH7MM-P2Dbl7GHpHotFKuE8NRP17J-qlIVdRs7p0w7YPxq_IOiTFLckkh7Q3oga6YFC-FhyhRiy2YktgxYXD9AV7Fb4m6YRbrSAQbboOoZxT7Drufo1gmjD7YLHDeXW4dQuE5a7KMrY7YEio-szsBGKMoyPc6kKLUEeZs8xmt8FDeTJlWvFPkf8MjvF6ueqzwA5HqxBa_fIaUszSgU3zqg7bepXdrSJUywIvKtkzE94TpGw1m2XgBt6Jc6edKJrY_MY2JQh0Ah90rU-teRcFcyiH0lrivpfLPF_7Qym5pajcQKv2e8lqJFEmXWF6wHkgjZoMSxyi_UjEtPnBWtN9ozaUKJ7PQ46D2NFqfIqncCt9aY3Ep6ke2QIPnst8Fy8ahCsWXbFpSA8W7qNxM09PoojU0zCRzypebZKjY0Lxyjiy2w4olhKK286swdGhgQHA6x4z6Kb3qNIHQzfqB5G2KWQ85dz_6Dgs2BKgO8ts9mgpeXr1qaVgfRl-YWc3Mn2wsJ0ISv5_LioMqWDSsAgI0jv3JbI_49qHQY9ACMriHnj3tZKr2CNgI1RxmVF_yoDP9EmrTVBO1Q4xDxA63B3I8kHjQQmf71l2GPYNdcoTXVWHa4wg-aPf0MgAFA8AGxTy4pycGA",
+    "days": "9,22,61,113,195,213,282,311,346,393,425,460,500,543,628",
+    "at": [
+     "5-20",
+     "22-23,25-28,34-43",
+     "22-24,29-33,44-54",
+     "149-150,178-193",
+     "149-150,152-163",
+     "83-98",
+     "248-260,262-265",
+     "248-259,261-265",
+     "393-407",
+     "393-394,408-423",
+     "460-476",
+     "493-505,507-510",
+     "493-504,506-510"
+    ],
+    "other": {
+     "ab-3": "195-211,282-296,340-341,350-365,477-491,745-746,761-773,807-814",
+     "ohne-kind": "559-588,620-674,712-743",
+     "kein-kinderangebot": "55-81,99-148,213-246,266-280,297-309,311-339,342-349,366-372,374-391,425-441,511-541,543-558,603-618,675-709,842-859,861-862,864-895,938-1079",
+     "ohne-termin": "164-177,442-458,589-602,744,747-760,774-778,780-806,816-840,897-937"
+    },
+    "doubts": 7
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

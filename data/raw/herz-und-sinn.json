@@ -1,0 +1,399 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00": {
+   "events": [
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe II · Freitag 9:15 (geb. Sept.–Okt. 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "162 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-08",
+      "until": "2027-03-12",
+      "count": 9
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe II · Freitag 10:45 (geb. Sept.–Okt. 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "162 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2027-01-08",
+      "until": "2027-03-12",
+      "count": 9
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe II · Freitag 13:15 (geb. Sept.–Okt. 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "162 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "13:15",
+      "end": "14:15",
+      "from": "2027-01-08",
+      "until": "2027-03-12",
+      "count": 9
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe V · Dienstag 9:15 (geb. Jan.–März 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "87,50 € (5 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "wenige",
+      "note": "2 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-12",
+      "until": "2027-02-16",
+      "count": 5
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe V · Dienstag 10:45 (geb. Jan.–März 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "87,50 € (5 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "4 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2027-01-12",
+      "until": "2027-02-16",
+      "count": 5
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe V · Dienstag 12:15 (geb. Jan.–März 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "87,50 € (5 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "12:15",
+      "end": "13:15",
+      "from": "2027-01-12",
+      "until": "2027-02-16",
+      "count": 5
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe IV · Mittwoch 9:15 (geb. April–Mai 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-13",
+      "until": "2027-03-10",
+      "count": 9,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe IV · Mittwoch 10:45 (geb. April–Mai 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2027-01-13",
+      "until": "2027-03-10",
+      "count": 9,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe IV · Mittwoch 12:15 (geb. April–Mai 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "12:15",
+      "end": "13:15",
+      "from": "2027-01-13",
+      "until": "2027-03-10",
+      "count": 9,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe III · Donnerstag 9:15 (geb. Juni–Aug. 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "140 € (8 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2027-01-14",
+      "until": "2027-03-11",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe III · Donnerstag 10:45 (geb. Juni–Aug. 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "140 € (8 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2027-01-14",
+      "until": "2027-03-11",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "herz-und-sinn",
+     "venueId": "herz-und-sinn",
+     "title": "mini & me Gruppe III · Donnerstag 12:45 (geb. Juni–Aug. 2026)",
+     "summary": "Eltern-Kind-Kurs nach der Geburt mit Bewegungs- und Spielangeboten für Babys aus einem ähnlichen Geburtszeitraum. Plätze nur über das Buchungssystem.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "122,50 € (9 Termine)",
+     "url": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "sourceUrl": "https://widgets.yolawo.de/w/64fed28c5931ee58e5e78a00",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "12:45",
+      "end": "13:45",
+      "from": "2027-01-14",
+      "until": "2027-03-18",
+      "count": 9
+     }
+    }
+   ],
+   "inputHash": "f9444f33008f4cfc156fdc0e7a48a6541308432096448fc7e62730abd40af7f4",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "af6a37576dce8ed4",
+    "lines": "235HSewB7KFTeI2irZ07hCn8VjLmRvBkwmlRaLUZDgEcrzDu324kCL2RdSnd07hCn8VjLmRv4TkpGXaLUZDg5glzjl324kCL2RdSnd07hCn8VjLmRv8HGHJBaLUZDgpU72ZK324kCL2RdSnd0y3iZZcYuHpqBdmPf2IBNw_e15gSoG324kCLiFg3kqOUt4PDcYuHpqdgV_SZIBNw_eocMq4y324kCLiFg3kq07hCn8cYuHpq0inl2iIBNw_eIyT_Xm324kCLiFg3kq07hCn85_X0xLhrgqRcnF87IwGWeSJr324kCLiFg3kq07hCn85_X0xL80sYWdnF87Iwsb96IL324kCLiFg3kq07hCn85_X0xLlyabRtnF87IwWBDsS9324kCLiFg3kq07hCn8hP2-UGo6k9uNvEBXk6u7TFgA324kCL2RdSnd07hCn8hP2-UGK6nAiCvEBXk6Fn3XKO324kCL2RdSnd07hCn8QHDtLCT5rJjSBYXelJ-2DWwf324kCL2RdSnd",
+    "at": [
+     "4-10",
+     "11-17",
+     "18-24",
+     "25-31",
+     "32-38",
+     "39-45",
+     "46-52",
+     "53-59",
+     "60-66",
+     "67-73",
+     "74-80",
+     "81-87"
+    ]
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

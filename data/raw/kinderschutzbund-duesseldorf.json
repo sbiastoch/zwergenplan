@@ -1,0 +1,523 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/": {
+   "events": [
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf",
+     "title": "Baby-Treff „Klitzeklein“ (Babys 0–1 Jahr)",
+     "summary": "Offener Treff für Eltern mit Babys bis zum Krabbelalter zum Austausch über Entwicklung, Stillen, Schlafen und Bindung. Auf Wunsch Kontakt zu Still- oder Schreibbaby-Beratung, auch telefonisch.",
+     "topics": [
+      "elterntreff",
+      "beratung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T09:30",
+        "end": "2027-01-06T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf",
+     "title": "Offener Eltern-Kind-Treff (Kinder 0–3 Jahre)",
+     "summary": "Offener Treff für Eltern, Schwangere und Bezugspersonen mit Babys und Kleinkindern zum Austausch. Die Kinder können miteinander spielen, Themen bestimmen die Besucher*innen selbst.",
+     "topics": [
+      "elterntreff",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T15:00",
+        "end": "2027-01-07T17:00"
+       },
+       {
+        "start": "2027-01-11T09:30",
+        "end": "2027-01-11T11:30"
+       },
+       {
+        "start": "2027-01-12T09:30",
+        "end": "2027-01-12T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf",
+     "title": "WINZIGKLEIN – Treff für Familien mit zu früh oder beeinträchtigt geborenen Kindern (0–3 Jahre)",
+     "summary": "Treff für Familien mit zu früh oder beeinträchtigt geborenen Kindern zum Austausch miteinander, denn gemeinsam ist man weniger allein.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-am-evk-bilk/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T15:00",
+        "end": "2027-01-11T17:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "42569a0895dc40ab9910d7c5f18183cf0b1612400ecaab6ed54c102aa2a5c3a6",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "c3b1c72103c2258c",
+    "lines": "QSAyR6wB7KFTM62pWoAiP9SDSyqqM32BsTDcTrqfn4fA3Gmk2WB3gwk_iAJ7p3MR_j4O8lIIkZxOZgIEKAnuIZyT6N0rOOzUC1RuwlgrxQsB2ylHEsdqdlBOMl7s-dbX3_-b_gZLORVMZMSA7zTZPzLMrtZQUDm62qXQG_2dF4U94wuB4uE5cpNa5SYSStX98sH1-oAYc5p906ec08Gq8vHfEKiBP8CW2Clxnc8KYZNQaHUX06ec08lsI4NEEKiBP8CW2ClxVkdRERAYc5p906ec08lsI4NEEKiBP8MIpmuKVkdRERNQaHUX06ec08K6tVe7EKiBP8CW2Clxk4_9_CAYc5p906ec08lsI4NEEKiBP8CW2ClxfcCRTGYSStX9cyivQ5-DJQ0hXUDbIO3sDRJAQ4LzT3Irn3SNVPcb-jcvY037bYZLQINRALgq-Eyi53TTIK0P_1KiUou1PYbHPEce2Ad_DdLob6bsNsfxqmz8ZYEYpvqF4Y0Ub6bsNsPAqlyfzCDHUX6qGuv9c_lBlkjf42iIW1d1sT5hcibDRgvbWvO1S82m-St_XV7Ml93_qF4Y0UM7mAJwwC0u-8wC0u-8KTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5------e-dc7Xpt76P8M3ly3Gpt76P8143jZn143jZn143jZn-sf3TTELaV9a",
+    "at": [
+     "10-13,32-37,64-67",
+     "10-13,38-49,56-63",
+     "10-13,50-55"
+    ],
+    "other": {
+     "ohne-kind": "82-84,86-93",
+     "kein-kinderangebot": "75-78,95-97",
+     "ohne-termin": "68-74"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/": {
+   "events": [
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-blauer-elefant",
+     "title": "Eltern-Kind-Treff (0–3 Jahre), 10–12 Uhr",
+     "summary": "Offener Familientreff für Eltern, Großeltern und Betreuungspersonen mit Babys und Kleinkindern bis 3 Jahre. Die Kinder spielen miteinander, Eltern tauschen sich aus. Einfach vorbeikommen.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T10:00",
+        "end": "2027-01-06T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-blauer-elefant",
+     "title": "Eltern-Kind-Treff (0–3 Jahre), 15–17 Uhr",
+     "summary": "Offener Familientreff für Eltern, Großeltern und Betreuungspersonen mit Babys und Kleinkindern bis 3 Jahre. Die Kinder spielen miteinander, Eltern tauschen sich aus. Einfach vorbeikommen.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offener Treff ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T15:00",
+        "end": "2027-01-07T17:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-blauer-elefant",
+     "title": "Griffbereit Mini – Gemeinsam mit Babys spielen, sprechen und entdecken",
+     "summary": "Spiel- und Sprachangebot für Eltern mit Babys im ersten Lebensjahr sowie für Schwangere. Gemeinsam spielen, sprechen und die Welt entdecken. Fragen an Antje Fuchs, Telefon 0211/61705729.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe online; Fragen an Antje Fuchs, Telefon 0211/61705729"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T10:00",
+        "end": "2027-01-07T11:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-blauer-elefant",
+     "title": "Baby-Treff „Klitzeklein“ (0–1 Jahr)",
+     "summary": "Offene Zeit für Eltern mit Babys bis zum Krabbelalter: Austausch und Fragen zu Entwicklung, Stillen, Schlafen und Bindung. Auf Wunsch Vermittlung zu Still- oder Schreibaby-Beratung.",
+     "topics": [
+      "elterntreff",
+      "beratung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offene Öffnungszeit ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:00",
+        "end": "2027-01-11T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-blauer-elefant",
+     "title": "Spielgruppe (1–3 Jahre), Dienstag 10–12 Uhr",
+     "summary": "Wöchentliche Gruppe für Kinder von 1 bis 3 Jahren mit ihren Eltern: gemeinsam singen, spielen und basteln, Kontakt zu Gleichaltrigen. Anmeldung nötig.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-blauer-elefant/",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nötig; keine Platzangabe online, Antje Fuchs, Telefon 0211/61705729"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:00",
+        "end": "2027-01-12T12:00"
+       }
+      ]
+     },
+     "openEnd": true
+    }
+   ],
+   "inputHash": "6df80d1265c8cb595d48fee6cf3955c0a46fe4ab9c49843ae53d32228eb43569",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "dfed4c77dc46d3d6",
+    "lines": "LviXT3wB7KFTDQGsLvAiP9SDpnX82AvOxGawggH4mTAK_5qx1H0Sd1Ml7s-dKNNERp_gZLORnAQGUF7zTZPzeLh_eeGozupNVwDAdcnjzYQDF4U94w_JPfJdcpNa5SCW2Clx8sH1-ou8hFNHpnX82A06ec08lsI4NEEKiBP8vWuWF4nc8KYZ_DkSvWpnX82A06ec08OLSaNVEKiBP8CW2Clxnc8KYZNQaHUXpnX82A06ec08lsI4NEEKiBP8YSStX9VkdRERu8hFNHpnX82A06ec08pwc32cEKiBP849pA8Ik4_9_Cu8hFNHpnX82A06ec08JTdnJmEKiBP8CW2ClxfcCRTGYSStX9cyivQ5-DJQ0hXUDbIO49pA8IeUBu6qMhJogs-Eyi53TTIK0P_1KiUou1PYbHPEce2Ad_DdLob6bsNsfxqmz8ZYEYpvqF4Y0Ub6bsNsPAqlyfzCDHUX6qGuv9c_lBlkjf42iIW1d1sT5hcibDRgvbWvO1S82m-St_XV7Ml93_qF4Y0UM7mAJwwC0u-8wC0u-8KTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5------e-dc7Xpt76P8M3ly3Gpt76P8143jZn143jZn143jZn-sf3TTELaV9a",
+    "at": [
+     "22-28,57-58",
+     "36-42,57-58",
+     "29-35",
+     "43-49,59-62",
+     "50-56,63-65"
+    ],
+    "other": {
+     "ohne-kind": "73-75,77-85"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://kinderschutzbund-duesseldorf.de/familiencafe-sana/": {
+   "events": [
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-sana",
+     "title": "Spielgruppe für Eltern mit Kindern von 1–3 Jahren (dienstags)",
+     "summary": "Freies Spiel mit Gleichaltrigen, während die Eltern sich austauschen und Fragen zu Erziehung und Entwicklung stellen. Nur nach vorheriger Anmeldung, die Teilnehmerzahl ist begrenzt.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung vorab nötig, keine Platzangabe online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "11:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-sana",
+     "title": "Eltern-Kind-Treff mittwochs 15–17 Uhr (0–3 Jahre)",
+     "summary": "Offener Treff für Schwangere, Eltern und Kinder: Die Kinder spielen miteinander, die Erwachsenen tauschen sich aus. Ohne Anmeldung.",
+     "topics": [
+      "elterntreff",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "17:00",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-sana",
+     "title": "Eltern-Kind-Treff freitags 9:30–11:30 Uhr (0–3 Jahre)",
+     "summary": "Offener Treff für Schwangere, Eltern und Kinder: Die Kinder spielen miteinander, die Erwachsenen tauschen sich aus. Ohne Anmeldung.",
+     "topics": [
+      "elterntreff",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "end": "11:30",
+      "from": "2027-01-08"
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-sana",
+     "title": "Baby-Treff \"Klitzeklein\" montags (0–1 Jahr)",
+     "summary": "Offener Treff für Eltern mit Babys bis zum Krabbelalter, mit Raum für Fragen zu Entwicklung, Stillen, Schlafen und Bindung. Ohne Anmeldung.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:30",
+      "end": "11:30",
+      "from": "2027-01-11"
+     }
+    },
+    {
+     "providerId": "kinderschutzbund-duesseldorf",
+     "venueId": "kinderschutzbund-duesseldorf-sana",
+     "title": "Rückbildungskurs mit Baby",
+     "summary": "Kurs zur Stärkung von Beckenboden und Bauchmuskulatur nach der Geburt, das Baby darf mit dabei sein. Beginn ab der 6. Woche nach spontaner Geburt, nach Kaiserschnitt ab der 10. Woche.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "sourceUrl": "https://kinderschutzbund-duesseldorf.de/familiencafe-sana/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nötig, keine Platzangabe online"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-21T11:30",
+        "end": "2027-01-21T12:30"
+       },
+       {
+        "start": "2027-01-28T11:30",
+        "end": "2027-01-28T12:30"
+       },
+       {
+        "start": "2027-02-04T11:30",
+        "end": "2027-02-04T12:30"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "01c057c28330ae2c5dea6e9ceb8f41e49e06002d4dfaac9e2af411818d21fdb8",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "e8d0b117d0653d32",
+    "lines": "td1M6JwB7KFTqVVJsBAiP9SDHmOnsb0LcyxtRH_5eGkFbsi9-GJafdgHGYEk07jB5JMl7s-dtfvfB2_gZLORGD1dCR7zTZPzov4CNzIJSFE_P8Sx0TF4U94wqQ10MpcpNa5S49pA8I2HsstkAYc5p9HmOnsb06ec08MtXPsYEKiBP8CW2Clx8sH1-oNQaHUXHmOnsb06ec08SZ34C0EKiBP86_VIL3nc8KYZdxqYyHHmOnsb06ec08XC4cN5EKiBP8CW2Clx5_VO8xAYc5p9HmOnsb06ec08SZ34C0EKiBP8uakV-_VkdRERAYc5p9HmOnsb06ec08pwc32cEKiBP8CW2Clxlzh77oYSStX9o6Ogbh-DJQ0hXUDbIO49pA8IFDZ2-4QArFY7Mt32rgMWrwQrLACU_Sp9otexTJzg3pXPYsVQZOCA8kN9YP9KY2DRgH2SkwMMwTSTc2ICcqAImBAvMy7Fk25mXWAIxatqfS1dy590qAcpNa5Sleko1AqFVZKFrhV06VHmOnsb06ec08JL5bHxQXN1XsEKiBP8leko1AXOz1vArhV06VHmOnsb06ec08JL5bHxQXN1XsEKiBP8w8Ui05leko1AMg-8mGrhV06VHmOnsb06ec08JL5bHxQXN1XsEKiBP88GSx4y1HLy7Oq59peeQSwadt-Eyi53TTIK0P_1KiUou1PYbHPEce2Ad_DdLob6bsNsfxqmz8ZYEYpvqF4Y0Ub6bsNsPAqlyfzCDHUX6qGuv9c_lBlkjf42iIW1d1sT5hcibDRgvbWvO1S82m-St_XV7Ml93_qF4Y0UM7mAJwwC0u-8wC0u-8KTMSb1------8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5------e-dc7Xpt76P8M3ly3Gpt76P8143jZn143jZn143jZn-sf3TTELaV9a",
+    "at": [
+     "8,11,21-29,64-66",
+     "8,30-36,58-59",
+     "8,44-50,58-59",
+     "8,51-57,60-63",
+     "82-109"
+    ],
+    "other": {
+     "ohne-kind": "37-43,121-123,125-133",
+     "kein-kinderangebot": "116-117,134-136",
+     "ohne-termin": "10,68-81,110-113"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

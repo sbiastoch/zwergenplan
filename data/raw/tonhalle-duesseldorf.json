@@ -1,0 +1,27 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.tonhalle.de/programm-fuer-kinder-und-familie": {
+   "events": [],
+   "inputHash": "08bacd5acf97b9c874d922f2faad96685f1235f7f4c5b1b0c73a7c64947a30f8",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "542bf5b9cf0ba197",
+    "lines": "wxAlxRwB7KFTtqUWmxk4NyrGO5wOU--nrHGU-nrHGU-Rc-0F-Rc-0F9TYBgJ9TYBgJFTn4NRFTn4NR-nrHGU-nrHGU-Rc-0F-Rc-0F9TYBgJ9TYBgJFTn4NRFTn4NR6gK7lLlxkhwvtJpIZU_FslByc7fJ8zwzTxkuKMuyIT-Rc-0FGnu5T6icgTDSua2cqROSPNhCrvI4SgpMBxUtxG-3mb-GzWRMu2Ii_hsrBgh4xct0Wn6jFosWq1zkMJcrw72tUGH6cbfAfHb0EfJiz7_dPekVgZhPOR-RUEqMgga3hX6cfu17w2sR_u1ncZDgu49I7irwOUnF-Eyi53pf4hjloSNe-87w_oc7uKYFGSTgsQhwauycMjYQZjvENaAj_lFTn4NR-bjMaYaIWwD-PxgO1lxbFNQRhokYebuJ-gAhZN1VbGzpEnaGb23Ij6DwC8ss19va8KvcuUzi7FwQBlSQM-jsvcuUzi7FwQBlzvEpOy7FwQBlWiR2C2zvEpOy7FwQBl3xUSQX7FwQBlSQM-js3xUSQX7FwQBlmhdT6y7FwQBlSQM-jsmhdT6y7FwQBlLRLQBY7FwQBlSQM-jsLRLQBY7FwQBldUbO5A7FwQBlSQM-jsdUbO5A7FwQBl-1G0iLLRLQBYL22QqraEiIwOL22QqraEiIwOL22QqraEiIwOL22Qqrq132JbL22Qqrq132JbakY_KQLRLQBYL22QqraEiIwOL22QqraEiIwOL22QqraEiIwOL22Qqrq132JbL22Qqrq132JbvcuUzi1BYAZjaEiIwOF5V0G0aEiIwOMh-_dsaEiIwOcgn_kPq132Jb1BYAZjq132JbakY_KQvcuUzi1BYAZjaEiIwOF5V0G0aEiIwOMh-_dsaEiIwOcgn_kPq132Jb1BYAZjq132JbU9lRwZ1BYAZj1BYAZjakY_KQU9lRwZ1BYAZj1BYAZjdUbO5AF5V0G0F5V0G0akY_KQdUbO5AF5V0G0F5V0G03xUSQXMh-_dsaEiIwOcgn_kPaEiIwOZ_iUQ2aEiIwOZ_iUQ2Mh-_dsq132JbakY_KQ3xUSQXMh-_dsaEiIwOcgn_kPaEiIwOZ_iUQ2aEiIwOZ_iUQ2Mh-_dsq132Jb8ZHH46Z_iUQ2Z_iUQ2akY_KQ8ZHH46Z_iUQ2Z_iUQ2N7gCPZLRLQBYdhmORjaEiIwOdhmORjaEiIwOdhmORjaEiIwOdhmORjq132JbdhmORjq132JbZAh8b0LRLQBYdhmORjaEiIwOdhmORjaEiIwOdhmORjaEiIwOdhmORjq132JbdhmORjq132Jb3xUSQXP_fNbkaEiIwOI4l8xCaEiIwOPVheoWaEiIwOPVheoWP_fNbkq132JbZAh8b03xUSQXP_fNbkaEiIwOI4l8xCaEiIwOPVheoWaEiIwOPVheoWP_fNbkq132JbvcuUziFQKjpraEiIwOXPWj5naEiIwOI4l8xCaEiIwOPVheoWq132JbFQKjprq132JbZAh8b0vcuUziFQKjpraEiIwOXPWj5naEiIwOI4l8xCaEiIwOPVheoWq132JbFQKjprq132JbmhdT6yFQKjprFQKjprZAh8b0mhdT6yFQKjprFQKjpr8ZHH467MvyLf7MvyLfZAh8b08ZHH467MvyLf7MvyLfdUbO5A7MvyLf7MvyLf7NI08BdUbO5A7MvyLf7MvyLfEydPqbRXq95wcybgPKcybgPKEcFj_ORXq95wcybgPKcybgPK466j9hdjJCtJdjJCtJEcFj_O466j9hdjJCtJdjJCtJqwcFJwWXbg5UchTGLsdGCgC1LiAR2WF1uNzpzKjJT8PzMeww",
+    "at": [],
+    "other": {
+     "ab-3": "161-195,220-240,271-299",
+     "ohne-kind": "154-160,264-270",
+     "vorbei": "76-106",
+     "kein-kinderangebot": "306",
+     "ohne-termin": "107-153,196-219,241-263"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

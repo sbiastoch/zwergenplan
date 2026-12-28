@@ -1,0 +1,586 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-unter-den-eichen",
+     "title": "Eltern-Kind-Turnen Mo 16:30–17:30 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind",
+     "title": "Eltern-Kind-Turnen Mo 16:00–17:00 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind",
+     "title": "Eltern-Kind-Turnen Mo 17:00–18:00 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-unter-den-eichen",
+     "title": "Eltern-Kind-Turnen Mo 17:30–18:30 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "17:30",
+      "end": "18:30",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind",
+     "title": "Eltern-Kind-Turnen Mi 16:00–17:00 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind",
+     "title": "Eltern-Kind-Turnen Mi 17:00–18:00 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-unter-den-eichen",
+     "title": "Eltern-Kind-Turnen Mi 16–17 Uhr ab Jan. 2027 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Ab Januar 2027 neue Uhrzeit. Vorab Probestunde mit der Übungsleitung; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Bitte aktuell keine Anfragen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-unter-den-eichen",
+     "title": "Eltern-Kind-Turnen Mi 17–18 Uhr ab Jan. 2027 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Ab Januar 2027 neue Uhrzeit. Vorab Probestunde mit der Übungsleitung; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Bitte aktuell keine Anfragen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-vennhauser-allee-162",
+     "title": "Eltern-Kind-Turnen Do 16:30–17:30 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-vennhauser-allee-167",
+     "title": "Eltern-Kind-Turnen Do 16:30–17:15 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Die Gruppe ist derzeit nur über die Warteliste zu erreichen; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:30",
+      "end": "17:15",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-vennhauser-allee-167",
+     "title": "Eltern-Kind-Turnen Do 17:15–18:00 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "17:15",
+      "end": "18:00",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind",
+     "title": "Eltern-Kind-Turnen Do 16:00–17:00 (ab 1,5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-unter-den-eichen",
+     "title": "Eltern-Kind-Turnen Fr 17:00–18:00 (2–5 J.)",
+     "summary": "Turnstunde mit Parcours und gemeinsamem Spiel in überschaubarer Gruppe; das begleitende Elternteil hilft mit. Vorab Probestunde mit der Übungsleitung vereinbaren; Anmeldung von Kind und Elternteil nötig.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Probestunde bei der Übungsleitung vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-08"
+     }
+    }
+   ],
+   "inputHash": "08143af1ee1706e39535ee0dff76924af4ec6b4e641f9de5c3e68ace1794872f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "5442f7cb8d2112cc",
+    "lines": "4aX3u0wB7KFTDDvdWW4E0kxSatA_W6pGk87itVHOlV4p6fnIB_L8c3NTDRgGcHKx1OcnWyl5ZupkBKNypHTCb0JdMNolV0R2ow_H0PHvT9JDoXAQZRTPXwoogJeGu2xyNRGet95LxB7xSGBhGWOJuYYdiFq_zfd-E2kuEid-idXtuU0E7pGgnJT1R-m9o11HtJ1-jeI5Qce-MV1Hoy6BGfgh-ArIHIAGcv0wgHfaCWnSdZ_Suk8UcSEc1Gq6Lxeg-N7BaMVa1c1V8dgncln3pdmz1Qmls3_KZJsJXKeGDx0Zi_sREU0betBwblF4KM67SCbtMl7s-d4E0kxSatA_W6pGk87ikuEid--ArIHI0betBwblF4KM67SCbtMl7s-dcHKx1OzxULhNiufBs-zHrjI_2bw8vJFTmRhbyONuHWZ9QLb9P9jolYa8y0vUN7uUKNQmjdmDwpQK7BcxND9mw_OpVA6T_94j84fRA-4-ePDKWkFk06dOTDSozEcjRwFQORaizT_d8EMX8KaeSCuY4WnqVd4rMPslkSb7eTMS0j6GfjcHKx1OJApvNBhUmIsLSscrQzSyJ3d9sF4kR20j6GfjcHKx1Olys-EihUmIsLBK0Jnr1HNeOij2UiMA0j6GfjcHKx1Ok8rAdThUmIsLBK0Jnr1HNeOi7KBv3S0j6GfjcHKx1OHVKeyghUmIsLSscrQzSyJ3d9d6wxm_2PM6E6cHKx1Olys-EihUmIsLsALfcX1HNeOinBk8YE2PM6E6cHKx1Ok8rAdThUmIsLsALfcX1HNeOiGpSPG02PM6E6cHKx1OJuHtUvJOD_z1hUmIsLSip45dSyJ3d9PXpRrM2PM6E6cHKx1OKHgpKqtD-yVyhUmIsLSip45dSyJ3d9yFGBjaMAlOC-cHKx1OJApvNBhUmIsLSscrQzeQJpm-7GwWj0MAlOC-cHKx1Op4C5GUFy52djhUmIsLq6D3PXSkTcFT4GoyEUMAlOC-cHKx1OnbcLwdhUmIsLq6D3PXSkTcFT0S_-7bMAlOC-cHKx1Olys-EiuA_U6kBK0Jnr1HNeOinymhME7tj5AWcHKx1Ok8rAdThUmIsLSscrQzSyJ3d9qXsELXENlbFBGFGZuRp9OOjUI_Ffl0",
+    "days": "93,100,107,114,121,128,135,143,151,158,166,173,180",
+    "at": [
+     "65-84,93-99,187-189",
+     "65-84,100-106,187-189",
+     "65-84,107-113,187-189",
+     "65-84,114-120,187-189",
+     "65-84,121-127,187-189",
+     "65-84,128-134,187-189",
+     "65-84,135-142,187-189",
+     "65-84,143-150,187-189",
+     "65-84,151-157,187-189",
+     "65-84,158-165,187-189",
+     "65-84,166-172,187-189",
+     "65-84,173-179,187-189",
+     "65-84,180-189"
+    ]
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://www.gtv-sport.de/sportangebot-kurse/turn-knirpse/": {
+   "events": [
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-klotzbahn",
+     "title": "Turn-Knirpse (Krabbelalter, freitags 8:45 Uhr)",
+     "summary": "Bewegungsspiele, Singen und Materialerfahrungen für Krabbelkinder bis 2 Jahre im GTV-Gymnastikraum an der Klotzbahn. Die Kursgruppe ist für das Frühjahr 2027 ausgebucht.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Mitglieder: 55,00 € (bei 11 Einheiten); Nicht-Mitglieder: 88,00 € pro Einheit (bei 11 Einheiten)",
+     "url": "https://www.gtv-sport.de/sportangebot-kurse/turn-knirpse/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-kurse/turn-knirpse/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Ausgebucht laut Kursseite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "08:45",
+      "end": "09:45",
+      "from": "2027-01-08",
+      "until": "2027-03-19",
+      "count": 11,
+      "skipHolidays": false
+     }
+    }
+   ],
+   "inputHash": "5720d3b772fb7bd157c337ae70ab51d7c0e653b68e48b56e4b23ddf40995915f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "225f06b18d5906e4",
+    "lines": "HrykMOwB7KFTA3NYag4E0kxSatA_W6pGk87itVHOlV4p6fnIB_L8c3NTDRgGcHKx1OcnWyl5ZupkBKNypHTCb0JdMNolV0R2ow_H0PHvT9JDoXAQZRTPXwoogJeGu2xyNRGet95LxB7xSGBhGWOJuYYdiFq_zfd-E2kuEid-idXtuU0E7pGgnJT1R-m9o11HtJ1-jeI5Qce-MV1Hoy6BGfgh-ArIHIAGcv0wgHfaCWnSdZ_Suk8UcSEc1Gq6Lxeg-N7BaMVa1c1V8dgncln3pdmz1Qmls3_KZJsJXKeGDx0Zi_sREU0betBwblF4KM67SCbtMl7s-d4E0kxSatA_W6pGk87ikuEid--ArIHI0betBwblF4KM67SCbtMl7s-didXtuU_LrmfiBzCPBv5cZirNX2k7eGLwd8NTI52qq41apTlCFf6RLk5pJJKGT8Hry1D1oUnq0fzcYX_Z6rdVAjOIi_9lWvcU7Fk25mjOiqUJKI1DbAQSEt4zKV3uWfQdO4dGXJaZdHa8WHUyQ42XaUBzCPBv5cZirNX2k7eGLwd8NTI52qq41apTlCgerfsA5pJJKGaEhG21D1oUnq0fzcYX_Z6rdVAjOIi_9lWvcU7Fk25mjOiqUJKI1DbAQSEt4zKV3uWfQdO4dGXJaZdHI_Ffl0",
+    "at": [
+     "66-86"
+    ],
+    "other": {
+     "vorbei": "89-110"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  },
+  "seite:https://www.gtv-sport.de/sportangebot-kurse/fit-mit-baby-und-buggy/": {
+   "events": [
+    {
+     "providerId": "gtv-gerresheim-eltern-kind",
+     "venueId": "gtv-gerresheim-eltern-kind-tannenhofweg-45",
+     "title": "Fit mit Baby und Buggy (Mittwoch 10 Uhr)",
+     "summary": "Kräftigung und Herz-Kreislauf-Training an der frischen Luft, mit und ohne Kinderwagen, dazu Gymnastik zur Rückbildung und Austausch unter Müttern. Einstieg jederzeit möglich.",
+     "topics": [
+      "fitness-mit-baby",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "4,00 € pro Einheit (Mitglieder), 7,00 € (Nicht-Mitglieder); bei 9 Einheiten 36,00 € bzw. 63,00 €",
+     "url": "https://www.gtv-sport.de/sportangebot-kurse/fit-mit-baby-und-buggy/",
+     "sourceUrl": "https://www.gtv-sport.de/sportangebot-kurse/fit-mit-baby-und-buggy/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Anmeldung über die Seite (\"Anmeldung hier entlang\")"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-13",
+      "count": 9
+     }
+    }
+   ],
+   "inputHash": "579d6300ead62ac03c18d72d8b008d3cff723e01c82d48d9766461d1c03fb772",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "3490f83b81fec4db",
+    "lines": "bmfZe0wB7KFTwSoAIV4E0kxSatA_W6pGk87itVHOlV4p6fnIB_L8c3NTDRgGcHKx1OcnWyl5ZupkBKNypHTCb0JdMNolV0R2ow_H0PHvT9JDoXAQZRTPXwoogJeGu2xyNRGet95LxB7xSGBhGWOJuYYdiFq_zfd-E2kuEid-idXtuU0E7pGgnJT1R-m9o11HtJ1-jeI5Qce-MV1Hoy6BGfgh-ArIHIAGcv0wgHfaCWnSdZ_Suk8UcSEc1Gq6Lxeg-N7BaMVa1c1V8dgncln3pdmz1Qmls3_KZJsJXKeGDx0Zi_sREU0betBwblF4KM67SCbtMl7s-d4E0kxSatA_W6pGk87ikuEid--ArIHI0betBwblF4KM67SCbtMl7s-dMV1HoyJ9bSuywi22_I1jzLjzRwxntjG_d2XLswl7FdK-lv8WNdQmaJ1apTlCvGjYAh5pJJKGS-TRbOPuAgzB0fzcYXD3826ZAjOIi_q6D3PX7Fk25mZVPuAe7XVe2cSFAdfLk_yPO7I_Ffl0",
+    "at": [
+     "65-87"
+    ]
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ },
+ "places": [
+  {
+   "id": "gtv-gerresheim-eltern-kind-tannenhofweg-45",
+   "name": "Wasserspielplatz",
+   "address": "Tannenhofweg 45, 40627 Düsseldorf",
+   "district": "Vennhausen",
+   "geo": {
+    "lat": 51.2139542,
+    "lon": 6.8569827
+   },
+   "since": "2026-12-28",
+   "foundOn": "2026-12-28"
+  }
+ ]
+}

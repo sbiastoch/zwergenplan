@@ -1,0 +1,91 @@
+{
+ "version": 2,
+ "units": {
+  "seite:http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php": {
+   "events": [
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Babymassagekurs (dienstags 9:30–10:15)",
+     "summary": "Eltern lernen Massagegriffe für ihr Baby und üben sie im Kurs gemeinsam. Feste Kursserie mit Voranmeldung über das Anmeldeformular der Seite.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über das Online-Formular; Warteliste nur bei ausgebuchten Kursen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:15",
+      "from": "2027-01-05",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "yogakitchen-duesseldorf",
+     "venueId": "yogakitchen-duesseldorf",
+     "title": "Babygymnastikkurs ab 6 Monaten (montags 12:45–14:00)",
+     "summary": "Bewegungsübungen für Babys ab etwa sechs Monaten, die Eltern gemeinsam mit dem Kind machen. Feste Kursserie mit Voranmeldung über das Anmeldeformular der Seite.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
+     "sourceUrl": "http://www.yogakitchen-duesseldorf.de/praeventionskurs-anmeldung.php",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über das Online-Formular; Warteliste nur bei ausgebuchten Kursen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "12:45",
+      "end": "14:00",
+      "from": "2027-01-04",
+      "count": 8
+     }
+    }
+   ],
+   "inputHash": "38816a022dfea0eeaafcca59cd87b532d064eeed169684c103d6875aab884536",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "c887216cfdda2752",
+    "lines": "3gS5tjwB7KFTsVV-iK_JDkU6sFfrjbFDvaetC6i9oOpio_9fw-_YIzJ1tN3EXWE9MDUh1ar59I31XcvVG75feBmOerM3UJEV9I31XcPzytZ9eBmOerM3UJEVRO9zmvKnPzuqeBmOer_kp1eLRO9zmvu5dnN5eBmOer_kp1eLNOp9W4vnJzrieBmOerGxVAxFNOp9W4P9FUNZeBmOerGxVAxFvGCbwvTOceO-W99oee--MQdGNJeffPuN8ljuNexhlZgR7fZTU5tPn1R8ijCIXKHeWDNJeffPuN8lju2IDjAl1MbOk58GpoTF1nEq_cI5Qce-CYIG5vKc8xtpMD0k9UCYIG5vKc8xtpuVjSytO2OmwG09yaEj77sUxVKc8xtpMD0k9UO2OmwG09yaEj77sUxVKc8xtpuVjSyt4pzEz9dwzHAexYa_u4m8H2sQJ_7AXmQOm4swO2OmwGCV9i-U77sUxVWIArG5p5c3Psl5DXp0NhAiKwxYa_u4WIArG5PcrTi4xYa_u4WIArG5OeUV8UHmLl06WIArG5EVuR63hkU3O8WIArG5PcrTi4hkU3O8WIArG5OeUV8UVqxLLECYIG5vWIArG5DqLpAkrXjQbXWIArG5v7jL8kNZnxENWIArG5r17dNMNZnxENWIArG5w9ycmXB88hAUxYa_u4WIArG56WfUSwxYa_u4WIArG5hkU9TLl523MzIlp07wprGbFdzQi_QVM561uUQPyKjNMUKRAkkCTBl9CUT69bLrEzVMy3tFjOsS0mqxPxlnY0PxlnY0OnhpU4t0lesuC5RCLeWYUDnxWYUDnxMja5b7_EIKus_EIKus_kp1eLM3UJEVLOHSOrsJD9JIlEoniJfQf2DKRqIY7449nZN4zIMkJ-zIMkJ-pVu84FUQ_jcyV0eP-t6Y2zQtmbHTDImbHTDI8Kw_kO2PbApq2PbApq5NSx4RlEoniJ8gRAIh8gRAIhlEoniJppOkNbppOkNb_kp1eLM3UJEVlEoniJtNB2jytNB2jygTmkLJJcuZhFJcuZhFfdzRLzIh_abS0t-iIyhc0dGhdmEcSIt9KtydZSKICZa7YYDgNzKms5nYZoeSV5clyrE-xyJsE-xyJsewNsDDiPztY7-hBB1XV5clyrwgrke6wgrke6LY7Iarid60TVZQhUSmV5clyrFTVL2cFTVL2cZQhUSm6TpcYGTKJ04vV5clyr5BaqbvM561uUMTmbDQ9hda779hda775NzsLLySnJftZltsBzHpbqp6Hpbqp6NJeffPboIiKBNJeffPMfRquMNJeffPxA58fL40Gms240Gms2I0IRmI0psdAT5-avUmOJBBpUOJBBpUNJeffPXtJ9qRNJeffPpqNJBRNJeffPYTUGXONJeffPY5usH1NJeffPqPMMv3NJeffPTYX1mJNJeffPBCCIq0NJeffP47Og6BNJeffPpmk6gkNJeffPn1ukrbNJeffPALGizUNJeffPToLNAsNJeffPADhd2DNJeffP7RGnmHNJeffPOwuKBWNJeffPZeKU8CqfWYs7qfWYs7NJeffP0VGeUp6b6cec6b6cecq26l25",
+    "at": [
+     "71-75",
+     "71,76-81"
+    ],
+    "other": {
+     "ohne-kind": "12-40,53-70,82-118",
+     "kein-kinderangebot": "41-52,228-258"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

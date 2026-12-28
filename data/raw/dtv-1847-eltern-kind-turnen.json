@@ -1,0 +1,165 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.duesseldorfertv.de/eltern-kind-turnen": {
+   "events": [
+    {
+     "providerId": "dtv-1847-eltern-kind-turnen",
+     "venueId": "dtv-1847-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen Dienstag 16:25–17:10 Uhr",
+     "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
+     "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 47
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen derzeit voll. Vormerkung per Anmeldeformular, für Kinder unter 3 Jahren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:25",
+      "end": "17:10",
+      "from": "2026-12-29"
+     }
+    },
+    {
+     "providerId": "dtv-1847-eltern-kind-turnen",
+     "venueId": "dtv-1847-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen Dienstag 17:15–18:00 Uhr",
+     "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
+     "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 47
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen derzeit voll. Vormerkung per Anmeldeformular, für Kinder unter 3 Jahren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "17:15",
+      "end": "18:00",
+      "from": "2026-12-29"
+     }
+    },
+    {
+     "providerId": "dtv-1847-eltern-kind-turnen",
+     "venueId": "dtv-1847-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen Donnerstag 16:25–17:10 Uhr",
+     "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
+     "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 47
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen derzeit voll. Vormerkung per Anmeldeformular, für Kinder unter 3 Jahren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:25",
+      "end": "17:10",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "dtv-1847-eltern-kind-turnen",
+     "venueId": "dtv-1847-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen Donnerstag 17:15–18:00 Uhr",
+     "summary": "Bewegungsbaustellen und Spiele in der Sporthalle für Kleinkinder, die laufen können und noch nicht 4 Jahre alt sind. Ein Erwachsener macht mit. Derzeit alle Gruppen voll, nur Vormerkung auf der Warteliste.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "135 € pro Jahr (1 Erwachsener, 1 Kind)",
+     "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 47
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen derzeit voll. Vormerkung per Anmeldeformular, für Kinder unter 3 Jahren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "17:15",
+      "end": "18:00",
+      "from": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "09b62bfe6bf682ac7a6b06b2b638cb5044aa66a0fc70350ef7466fcefc925603",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "085b0e70fd58c793",
+    "lines": "0bhMhDwB7KFTJ_WM0aCLyNvycHKx1O0Ubvn40rhBmXIasq-3B3t9ZldDagKA5w2l9meCO75tiH_8Ti56wHhmAaAPqYO7gS0YFmFWpSrUNHsH8lSOPmzaeHun0aeQKBMl7s-ddseJZHWZyOjsLGuVf1WU0JyUUC_qCkXlLqXmw2_AFJWDqlQdR7jRsTqvRerQ4rvUz_CyS30mf74AhRNSdM4iZK9IpDsw4BHQapdgRq",
+    "at": [
+     "5,7-15,17-18",
+     "5,7-15,17-18",
+     "5,7-14,16-18",
+     "5,7-14,16-18"
+    ],
+    "other": {
+     "vorbei": "24-32"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

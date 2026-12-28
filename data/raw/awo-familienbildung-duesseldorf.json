@@ -1,0 +1,1845 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de": {
+   "events": [
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Yoga mit Baby – Rückbildung und Kraft für Mamas",
+     "summary": "Sanfte Yoga-Übungen zur Rückbildung nach der Geburt, das Baby ist im Kurs dabei. Für Mütter, die wieder zu Kraft und Ausgeglichenheit finden möchten.",
+     "topics": [
+      "yoga-mit-baby",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "37,50 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2140-03&kursname=Yoga%20mit%20Baby%20Rueckbildung%20und%20Kraft%20fuer%20Mamas&cHash=c1028637c250d691f4629c927299fb38",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "bewegung",
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-04T11:00",
+        "end": "2027-01-04T12:00"
+       },
+       {
+        "start": "2027-01-11T11:00",
+        "end": "2027-01-11T12:00"
+       },
+       {
+        "start": "2027-01-18T11:00",
+        "end": "2027-01-18T12:00"
+       },
+       {
+        "start": "2027-01-25T11:00",
+        "end": "2027-01-25T12:00"
+       },
+       {
+        "start": "2027-02-01T11:00",
+        "end": "2027-02-01T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-eller",
+     "title": "Elternstart NRW Offenes Spielcafé, Di 10:00",
+     "summary": "Offener Treff für Eltern mit Babys im ersten Lebensjahr: Austausch und Anregungen, während die Kleinen nebenher spielen. Die Teilnahme ist flexibel, wie es zum Alltag passt.",
+     "topics": [
+      "elterncafe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2250-08&kursname=Elternstart%20NRW%20Offenes%20Spielcaf%20-%20kostenlos&cHash=debb25d4d7b4077046e5febb7337bb43",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:00",
+        "end": "2027-01-12T11:30"
+       },
+       {
+        "start": "2027-01-19T10:00",
+        "end": "2027-01-19T11:30"
+       },
+       {
+        "start": "2027-01-26T10:00",
+        "end": "2027-01-26T11:30"
+       },
+       {
+        "start": "2027-02-02T10:00",
+        "end": "2027-02-02T11:30"
+       },
+       {
+        "start": "2027-02-09T10:00",
+        "end": "2027-02-09T11:30"
+       },
+       {
+        "start": "2027-02-16T10:00",
+        "end": "2027-02-16T11:30"
+       },
+       {
+        "start": "2027-02-23T10:00",
+        "end": "2027-02-23T11:30"
+       },
+       {
+        "start": "2027-03-02T10:00",
+        "end": "2027-03-02T11:30"
+       },
+       {
+        "start": "2027-03-09T10:00",
+        "end": "2027-03-09T11:30"
+       },
+       {
+        "start": "2027-03-16T10:00",
+        "end": "2027-03-16T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "PEKiP (Babys geb. Mai–Juli 2026), Mi 9:30",
+     "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "81,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2101-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20gebMai%20Juni%20Juli%2026&cHash=2fde0779095373b9dec168783b449b9e",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:30",
+        "end": "2027-01-13T11:00"
+       },
+       {
+        "start": "2027-01-20T09:30",
+        "end": "2027-01-20T11:00"
+       },
+       {
+        "start": "2027-01-27T09:30",
+        "end": "2027-01-27T11:00"
+       },
+       {
+        "start": "2027-02-03T09:30",
+        "end": "2027-02-03T11:00"
+       },
+       {
+        "start": "2027-02-10T09:30",
+        "end": "2027-02-10T11:00"
+       },
+       {
+        "start": "2027-02-17T09:30",
+        "end": "2027-02-17T11:00"
+       },
+       {
+        "start": "2027-02-24T09:30",
+        "end": "2027-02-24T11:00"
+       },
+       {
+        "start": "2027-03-03T09:30",
+        "end": "2027-03-03T11:00"
+       },
+       {
+        "start": "2027-03-10T09:30",
+        "end": "2027-03-10T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "PEKiP (Babys geb. Feb.–Apr. 2026), Mi 11:15",
+     "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "81,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2102-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20Feb%20Maerz%20April%2026&cHash=131f4437709bd904777b7670f6a98430",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T11:15",
+        "end": "2027-01-13T12:45"
+       },
+       {
+        "start": "2027-01-20T11:15",
+        "end": "2027-01-20T12:45"
+       },
+       {
+        "start": "2027-01-27T11:15",
+        "end": "2027-01-27T12:45"
+       },
+       {
+        "start": "2027-02-03T11:15",
+        "end": "2027-02-03T12:45"
+       },
+       {
+        "start": "2027-02-10T11:15",
+        "end": "2027-02-10T12:45"
+       },
+       {
+        "start": "2027-02-17T11:15",
+        "end": "2027-02-17T12:45"
+       },
+       {
+        "start": "2027-02-24T11:15",
+        "end": "2027-02-24T12:45"
+       },
+       {
+        "start": "2027-03-03T11:15",
+        "end": "2027-03-03T12:45"
+       },
+       {
+        "start": "2027-03-10T11:15",
+        "end": "2027-03-10T12:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "PEKiP (Babys geb. Aug.–Okt. 2026), Mi 13:15",
+     "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "81,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2103-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20August%20Sep%20Okt%2026&cHash=7547a28d77c66c952c81625ecd83f087",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T13:15",
+        "end": "2027-01-13T14:45"
+       },
+       {
+        "start": "2027-01-20T13:15",
+        "end": "2027-01-20T14:45"
+       },
+       {
+        "start": "2027-01-27T13:15",
+        "end": "2027-01-27T14:45"
+       },
+       {
+        "start": "2027-02-03T13:15",
+        "end": "2027-02-03T14:45"
+       },
+       {
+        "start": "2027-02-10T13:15",
+        "end": "2027-02-10T14:45"
+       },
+       {
+        "start": "2027-02-17T13:15",
+        "end": "2027-02-17T14:45"
+       },
+       {
+        "start": "2027-02-24T13:15",
+        "end": "2027-02-24T14:45"
+       },
+       {
+        "start": "2027-03-03T13:15",
+        "end": "2027-03-03T14:45"
+       },
+       {
+        "start": "2027-03-10T13:15",
+        "end": "2027-03-10T14:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "PEKiP in Bewegung (Kinder ab 1 Jahr), Do 9:30",
+     "summary": "Bewegungs- und Entwicklungsangebot für Kinder ab einem Jahr, aufbauend auf der PEKiP-Arbeit. Der Austausch der Eltern bleibt Teil des Kurses.",
+     "topics": [
+      "pekip",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "81,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2104-03&kursname=PEKiP%20in%20Bewegung&cHash=8de6cfc10ddaa7167ccca1c5035f4941",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:30",
+        "end": "2027-01-14T11:00"
+       },
+       {
+        "start": "2027-01-21T09:30",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-01-28T09:30",
+        "end": "2027-01-28T11:00"
+       },
+       {
+        "start": "2027-02-04T09:30",
+        "end": "2027-02-04T11:00"
+       },
+       {
+        "start": "2027-02-11T09:30",
+        "end": "2027-02-11T11:00"
+       },
+       {
+        "start": "2027-02-18T09:30",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-02-25T09:30",
+        "end": "2027-02-25T11:00"
+       },
+       {
+        "start": "2027-03-04T09:30",
+        "end": "2027-03-04T11:00"
+       },
+       {
+        "start": "2027-03-11T09:30",
+        "end": "2027-03-11T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "PEKiP (Babys geb. Aug.–Okt. 2026), Do 11:15",
+     "summary": "Spiel-, Sinnes- und Bewegungsanregungen für Babys im ersten Lebensjahr in einer festen Gruppe, dazu viel Raum für die Fragen der Eltern. Besuch ab etwa zwei Monaten.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "81,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2105-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20August%20Sep%20Okt%2026&cHash=17cb9d2c0f8633fca56299f08883334d",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T11:15",
+        "end": "2027-01-14T12:45"
+       },
+       {
+        "start": "2027-01-21T11:15",
+        "end": "2027-01-21T12:45"
+       },
+       {
+        "start": "2027-01-28T11:15",
+        "end": "2027-01-28T12:45"
+       },
+       {
+        "start": "2027-02-04T11:15",
+        "end": "2027-02-04T12:45"
+       },
+       {
+        "start": "2027-02-11T11:15",
+        "end": "2027-02-11T12:45"
+       },
+       {
+        "start": "2027-02-18T11:15",
+        "end": "2027-02-18T12:45"
+       },
+       {
+        "start": "2027-02-25T11:15",
+        "end": "2027-02-25T12:45"
+       },
+       {
+        "start": "2027-03-04T11:15",
+        "end": "2027-03-04T12:45"
+       },
+       {
+        "start": "2027-03-11T11:15",
+        "end": "2027-03-11T12:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Musikbabys (4–18 Monate), Do 9:00",
+     "summary": "Musikalische Früherziehung: Singen, Spielen, Klänge und einfache Instrumente gemeinsam mit Gleichaltrigen. Eltern bekommen Ideen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2703-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=1ded6f7258dfb0da35b50137f5bb04de",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "musik",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "wenig Teilnehmer"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T09:00",
+        "end": "2027-01-14T10:00"
+       },
+       {
+        "start": "2027-01-21T09:00",
+        "end": "2027-01-21T10:00"
+       },
+       {
+        "start": "2027-01-28T09:00",
+        "end": "2027-01-28T10:00"
+       },
+       {
+        "start": "2027-02-04T09:00",
+        "end": "2027-02-04T10:00"
+       },
+       {
+        "start": "2027-02-11T09:00",
+        "end": "2027-02-11T10:00"
+       },
+       {
+        "start": "2027-02-18T09:00",
+        "end": "2027-02-18T10:00"
+       },
+       {
+        "start": "2027-02-25T09:00",
+        "end": "2027-02-25T10:00"
+       },
+       {
+        "start": "2027-03-04T09:00",
+        "end": "2027-03-04T10:00"
+       },
+       {
+        "start": "2027-03-11T09:00",
+        "end": "2027-03-11T10:00"
+       },
+       {
+        "start": "2027-03-18T09:00",
+        "end": "2027-03-18T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Musikbabys (4–18 Monate), Do 10:00",
+     "summary": "Musikalische Früherziehung: Singen, Spielen, Klänge und einfache Instrumente gemeinsam mit Gleichaltrigen. Eltern bekommen Ideen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2704-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=ea15b2cb70712581d1cfd1ff27220485",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "musik",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "wenig Teilnehmer"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T10:00",
+        "end": "2027-01-14T11:00"
+       },
+       {
+        "start": "2027-01-21T10:00",
+        "end": "2027-01-21T11:00"
+       },
+       {
+        "start": "2027-01-28T10:00",
+        "end": "2027-01-28T11:00"
+       },
+       {
+        "start": "2027-02-04T10:00",
+        "end": "2027-02-04T11:00"
+       },
+       {
+        "start": "2027-02-11T10:00",
+        "end": "2027-02-11T11:00"
+       },
+       {
+        "start": "2027-02-18T10:00",
+        "end": "2027-02-18T11:00"
+       },
+       {
+        "start": "2027-02-25T10:00",
+        "end": "2027-02-25T11:00"
+       },
+       {
+        "start": "2027-03-04T10:00",
+        "end": "2027-03-04T11:00"
+       },
+       {
+        "start": "2027-03-11T10:00",
+        "end": "2027-03-11T11:00"
+       },
+       {
+        "start": "2027-03-18T10:00",
+        "end": "2027-03-18T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-lierenfeld",
+     "title": "Gemeinsam spielen und wachsen (Kinder ab 12 Monaten)",
+     "summary": "Spielgruppe für Eltern mit Kindern ab 12 Monaten: Bewegung, Singen und Kreatives, die Eltern werden in der Entwicklung ihres Kindes begleitet. Viele bleiben bis zum Kindergarten.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TZ-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=19e1d9232bff736083d854eaa246fc27",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Anmeldung nur telefonisch über AWO Familienzentrum Sternschnuppe, 0211/60025-474"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:30",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-01-25T09:30",
+        "end": "2027-01-25T11:00"
+       },
+       {
+        "start": "2027-02-01T09:30",
+        "end": "2027-02-01T11:00"
+       },
+       {
+        "start": "2027-02-15T09:30",
+        "end": "2027-02-15T11:00"
+       },
+       {
+        "start": "2027-02-22T09:30",
+        "end": "2027-02-22T11:00"
+       },
+       {
+        "start": "2027-03-01T09:30",
+        "end": "2027-03-01T11:00"
+       },
+       {
+        "start": "2027-03-08T09:30",
+        "end": "2027-03-08T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Spielgruppe Frühe Förderung (6 Monate–3 Jahre), Mo 9:00",
+     "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln gemeinsam, Eltern tauschen sich aus. Ein Kurstag kann nach Absprache für einen Elternabend genutzt werden.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2300-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=5fc0a3bb6d8c213a612e25b283a926c3",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T10:30"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T10:30"
+       },
+       {
+        "start": "2027-02-01T09:00",
+        "end": "2027-02-01T10:30"
+       },
+       {
+        "start": "2027-02-15T09:00",
+        "end": "2027-02-15T10:30"
+       },
+       {
+        "start": "2027-02-22T09:00",
+        "end": "2027-02-22T10:30"
+       },
+       {
+        "start": "2027-03-01T09:00",
+        "end": "2027-03-01T10:30"
+       },
+       {
+        "start": "2027-03-08T09:00",
+        "end": "2027-03-08T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Spielgruppe Frühe Förderung (6 Monate–3 Jahre), Mo 10:30",
+     "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln gemeinsam, Eltern tauschen sich aus. Ein Kurstag kann nach Absprache für einen Elternabend genutzt werden.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2302-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=8e920fae345cb32381f76119546b4425",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T10:30",
+        "end": "2027-01-18T12:00"
+       },
+       {
+        "start": "2027-01-25T10:30",
+        "end": "2027-01-25T12:00"
+       },
+       {
+        "start": "2027-02-01T10:30",
+        "end": "2027-02-01T12:00"
+       },
+       {
+        "start": "2027-02-15T10:30",
+        "end": "2027-02-15T12:00"
+       },
+       {
+        "start": "2027-02-22T10:30",
+        "end": "2027-02-22T12:00"
+       },
+       {
+        "start": "2027-03-01T10:30",
+        "end": "2027-03-01T12:00"
+       },
+       {
+        "start": "2027-03-08T10:30",
+        "end": "2027-03-08T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Musikbabys (2–12 Monate), Mo 9:00",
+     "summary": "Musikalische Früherziehung im ersten Lebensjahr: Singen, Spielen und Klänge mit Gleichaltrigen, dazu Anregungen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "48,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2700-02&kursname=Musikbabys%202%20-%2012%20Mon&cHash=928504db70321927128bdaf2ebdf3764",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "musik",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online-Anmeldung noch nicht möglich; restliche Plätze werden vor Kursbeginn online freigegeben"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T10:00"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T10:00"
+       },
+       {
+        "start": "2027-02-01T09:00",
+        "end": "2027-02-01T10:00"
+       },
+       {
+        "start": "2027-02-15T09:00",
+        "end": "2027-02-15T10:00"
+       },
+       {
+        "start": "2027-02-22T09:00",
+        "end": "2027-02-22T10:00"
+       },
+       {
+        "start": "2027-03-01T09:00",
+        "end": "2027-03-01T10:00"
+       },
+       {
+        "start": "2027-03-08T09:00",
+        "end": "2027-03-08T10:00"
+       },
+       {
+        "start": "2027-03-15T09:00",
+        "end": "2027-03-15T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Elternstart NRW Offener Babytreff, Di 10:30",
+     "summary": "Treff für Eltern mit Babys im ersten Lebensjahr mit fachlicher Begleitung: Fragen zu Stillen, Babypflege, Tragen und Entwicklung, dazu Austausch. Vom Land NRW gefördert.",
+     "topics": [
+      "elterntreff",
+      "beratung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2251-03&kursname=Elternstart%20NRW%20Offener%20Babytreff%20-%20kostenlos&cHash=d51f07352038a173de1a4419f3bca961",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "wenig Teilnehmer"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-19T10:30",
+        "end": "2027-01-19T12:00"
+       },
+       {
+        "start": "2027-01-26T10:30",
+        "end": "2027-01-26T12:00"
+       },
+       {
+        "start": "2027-02-02T10:30",
+        "end": "2027-02-02T12:00"
+       },
+       {
+        "start": "2027-02-09T10:30",
+        "end": "2027-02-09T12:00"
+       },
+       {
+        "start": "2027-02-16T10:30",
+        "end": "2027-02-16T12:00"
+       },
+       {
+        "start": "2027-02-23T10:30",
+        "end": "2027-02-23T12:00"
+       },
+       {
+        "start": "2027-03-02T10:30",
+        "end": "2027-03-02T12:00"
+       },
+       {
+        "start": "2027-03-09T10:30",
+        "end": "2027-03-09T12:00"
+       },
+       {
+        "start": "2027-03-16T10:30",
+        "end": "2027-03-16T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Elternstart NRW Offenes Spielcafé, Mi 10:00",
+     "summary": "Offenes Spielcafé für Eltern mit Babys im ersten Lebensjahr, mit Liedern und Fingerspielen. Vor dem ersten Besuch ist eine Anmeldung nötig.",
+     "topics": [
+      "elterncafe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2250-02&kursname=Elternstart%20NRW%20Offenes%20Spielcaf%20-%20kostenlos&cHash=9c79eafb9e65c428838ffb23e125ee50",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T10:00",
+        "end": "2027-01-20T11:30"
+       },
+       {
+        "start": "2027-01-27T10:00",
+        "end": "2027-01-27T11:30"
+       },
+       {
+        "start": "2027-02-03T10:00",
+        "end": "2027-02-03T11:30"
+       },
+       {
+        "start": "2027-02-10T10:00",
+        "end": "2027-02-10T11:30"
+       },
+       {
+        "start": "2027-02-17T10:00",
+        "end": "2027-02-17T11:30"
+       },
+       {
+        "start": "2027-02-24T10:00",
+        "end": "2027-02-24T11:30"
+       },
+       {
+        "start": "2027-03-03T10:00",
+        "end": "2027-03-03T11:30"
+       },
+       {
+        "start": "2027-03-10T10:00",
+        "end": "2027-03-10T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Musikbabys (4 Monate–2 Jahre), Mi 9:00",
+     "summary": "Musikalische Früherziehung für Kinder von 4 Monaten bis 2 Jahren: Singen, Spielen und einfache Instrumente mit Gleichaltrigen. Eltern bekommen Anregungen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "48,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2703-02&kursname=Musikbabys%204%20Mon%20-%202%20J&cHash=456a26d7c16c8741300e7570c7d5d457",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=25&katname=Angebote%20fuer%20Eltern%20mit%20Babys&katvaterid=48&cHash=0af260560819fb3280bf77a2491224de",
+     "category": "musik",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T09:00",
+        "end": "2027-01-20T10:00"
+       },
+       {
+        "start": "2027-01-27T09:00",
+        "end": "2027-01-27T10:00"
+       },
+       {
+        "start": "2027-02-03T09:00",
+        "end": "2027-02-03T10:00"
+       },
+       {
+        "start": "2027-02-10T09:00",
+        "end": "2027-02-10T10:00"
+       },
+       {
+        "start": "2027-02-17T09:00",
+        "end": "2027-02-17T10:00"
+       },
+       {
+        "start": "2027-02-24T09:00",
+        "end": "2027-02-24T10:00"
+       },
+       {
+        "start": "2027-03-03T09:00",
+        "end": "2027-03-03T10:00"
+       },
+       {
+        "start": "2027-03-10T09:00",
+        "end": "2027-03-10T10:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "f8e4698675154461a97b7d87f919367ca108beb5495f997d7334cfd6ecae8312",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "1cc0dc9aae41ed57",
+    "lines": "86HGqVwB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP331uA_GmyRWR9j5-E9cUSHT60i0nKkGrETkNUerZzdtd29dBHqi3LJ7ucHRNguvS-cozkg5BPHfOANk602a-hQ2JZPN7CjVdroRZid5JqxZIc1JgG1ztMzuivqU_oWQ72JZPN7-IWSFKRZid5JqxZIc1JgG1zt6wkRsX7yaakqTwNibwdsPeiwRZid5JqxZIc1JgG1zt02hLXYIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1ztbgwhLAIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1ztUyfS8MIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1zt-enppAACFeZD2JZPN7CjVdroRZid5JqxZIc1JgG1zt4WNRCAACFeZD2JZPN7CjVdroRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztSF4JB_KI1Pwtd7acZF-IWSFKRZid5JCVrDAhRgPJh4KI1PwtLdh4vK-IWSFKRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1zty63zAGKI1PwtLdh4vKdsPeiwRZid5JCVrDAhFoWcoX20feu_2JZPN7-IWSFKRZid5JqxZIc1JgG1zt6wkRsXd_lOwvLdh4vKdsPeiwRZid5JqxZIc1JgG1zt2IBwzHd_lOwvLdh4vKCjVdroRZid5JqxZIc1JgG1ztGDcO6ed_lOwvLdh4vK-IWSFKRZid5JqxZIc1JgG1ztvd8dMX-jpVFbj7_aua-IWSFKRZid5JCVrDAhHBwHW6vom0iDLdh4vKdsPeiwRZid5JqxZIc1JgG1ztMzuivqvom0iD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztmxJAVxcFnTehj7_aua-IWSFKRZid5JCVrDAhMzuivq2sFRBK2JZPN7-IWSFKRZid5JqxZIc1JgG1zt8ZqCGpvkwKUdYjjrsM-IWSFKRZid5JCVrDAhMzuivqPa4vjM2JZPN7-IWSFKRZid5JqxZIc1JgG1ztKRhz4x",
+    "at": [
+     "20-26",
+     "34-40",
+     "41-47",
+     "48-54",
+     "55-61",
+     "62-68",
+     "69-75",
+     "76-82",
+     "83-89",
+     "90-95",
+     "96-102",
+     "103-109",
+     "110-115",
+     "116-122",
+     "123-129",
+     "130-136"
+    ],
+    "other": {
+     "ohne-kind": "177-182",
+     "kein-kinderangebot": "27-33,157-163,170-176,183-189",
+     "ohne-termin": "137-156,164-169"
+    },
+    "details": {
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2140-03&kursname=Yoga%20mit%20Baby%20Rueckbildung%20und%20Kraft%20fuer%20Mamas&cHash=c1028637c250d691f4629c927299fb38": "8DDpmW2m",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TP-2410-03&kursname=Wald-und%20Pilzwanderung&cHash=5312ef07787bb589203ef34f4ab0e3c6": "xCg1XP_4",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2250-08&kursname=Elternstart%20NRW%20Offenes%20Spielcaf%20-%20kostenlos&cHash=debb25d4d7b4077046e5febb7337bb43": "JBuJo4mJ",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2101-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20gebMai%20Juni%20Juli%2026&cHash=2fde0779095373b9dec168783b449b9e": "T-UdAWLh",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2102-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20Feb%20Maerz%20April%2026&cHash=131f4437709bd904777b7670f6a98430": "kLO9dD2D",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2103-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20August%20Sep%20Okt%2026&cHash=7547a28d77c66c952c81625ecd83f087": "KBd1UpZk",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2104-03&kursname=PEKiP%20in%20Bewegung&cHash=8de6cfc10ddaa7167ccca1c5035f4941": "LOlm_h8Y",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2105-03&kursname=PEKiP%20-%20Prager%20Eltern-Kind-Programm%20fuer%20Babys%20geb%20August%20Sep%20Okt%2026&cHash=17cb9d2c0f8633fca56299f08883334d": "jWPFrjr3",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2703-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=1ded6f7258dfb0da35b50137f5bb04de": "dE_Sc3K7",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2704-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=ea15b2cb70712581d1cfd1ff27220485": "HL0Zqtg2",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TZ-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=19e1d9232bff736083d854eaa246fc27": "nlmpHIc9",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2300-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=5fc0a3bb6d8c213a612e25b283a926c3": "j28PlvHM",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2302-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=8e920fae345cb32381f76119546b4425": "UE9s_bjT",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2700-02&kursname=Musikbabys%202%20-%2012%20Mon&cHash=928504db70321927128bdaf2ebdf3764": "3nuqiDY2",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2251-03&kursname=Elternstart%20NRW%20Offener%20Babytreff%20-%20kostenlos&cHash=d51f07352038a173de1a4419f3bca961": "hF9oYlEu",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2250-02&kursname=Elternstart%20NRW%20Offenes%20Spielcaf%20-%20kostenlos&cHash=9c79eafb9e65c428838ffb23e125ee50": "zKgAotj3",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2703-02&kursname=Musikbabys%204%20Mon%20-%202%20J&cHash=456a26d7c16c8741300e7570c7d5d457": "qGbG6qlX",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2801-02&kursname=Bilinguale%20Spielgruppe%20deutsch%20-%20russisch%208%20M%20-%203%20J&cHash=87a6f2ff0dc43f95c5296e0984c48c48": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-1610-08&kursname=Offenes%20Regenbogenkrabbeln%20fuer%20Babys%20ab%200%20Monaten%20bis%202%20Jahren&cHash=96753905a47da5eac9c02db9e160837e": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2303-02&kursname=Spielgruppe%20fuer%20die%20Kleinen%204%20bis%2018%20Mon&cHash=ffeff64c8ec91e08412a7bb9728b1375": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TP-2411-03&kursname=Wald-und%20Pilzwanderung&cHash=a8da8b10eab25811942d02c5ad1a8560": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-1601-08&kursname=Treffen%20Regenbogenfamilien&cHash=b394b74a2e658bc26358e23578b18ef8": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TP-2412-03&kursname=Wald-und%20Pilzwanderung&cHash=657bf97c3217afd237dd14f2deaa71f6": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TZ-1003-06&kursname=Kinder%20lernen%20Nein%20sagen&cHash=e5d40403e8598a6a3690948f46b35be6": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TP-2413-03&kursname=Wald-und%20Pilzwanderung&cHash=28cc26656a5476daeaeca9de6f58b12c": "fehlt"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "detailsFailing": {
+    "reason": "Detailseite https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2801-02&kursname=Bilinguale%20Spielgruppe%20deutsch%20-%20russisch%208%20M%20-%203%20J&cHash=87a6f2ff0dc43f95c5296e0984c48c48 fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 2 weitere",
+    "since": "2026-12-28T23:04:11+01:00"
+   }
+  },
+  "seite:https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac": {
+   "events": [
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
+     "title": "AWO Mini-Café (Wersten)",
+     "summary": "Offenes Café mit Spielmaterial, Büchern und Spielen: Eltern tauschen sich bei Tee oder Kaffee aus, die Kinder spielen mit. Ab 0 Jahren in Begleitung einer erwachsenen Person.",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2400-09&kursname=AWO%20Mini-Caf&cHash=06d792def15dc1d1185998c8faf948c6",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Online-Anmeldung nicht möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T09:30",
+        "end": "2027-01-11T11:30"
+       },
+       {
+        "start": "2027-01-18T09:30",
+        "end": "2027-01-18T11:30"
+       },
+       {
+        "start": "2027-01-25T09:30",
+        "end": "2027-01-25T11:30"
+       },
+       {
+        "start": "2027-02-01T09:30",
+        "end": "2027-02-01T11:30"
+       },
+       {
+        "start": "2027-02-15T09:30",
+        "end": "2027-02-15T11:30"
+       },
+       {
+        "start": "2027-02-22T09:30",
+        "end": "2027-02-22T11:30"
+       },
+       {
+        "start": "2027-03-01T09:30",
+        "end": "2027-03-01T11:30"
+       },
+       {
+        "start": "2027-03-08T09:30",
+        "end": "2027-03-08T11:30"
+       },
+       {
+        "start": "2027-03-15T09:30",
+        "end": "2027-03-15T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-eller",
+     "title": "Café Clementinchen (Eller), dienstags",
+     "summary": "Eltern-Kind-Café im Familientreff: Eltern tauschen sich über Erziehung, Familie, Gesundheit und Ernährung aus, die Kinder spielen in einem eigenen Raum. Vorher anmelden.",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TE-2400-08&kursname=Caf%20Clementinchen%20-%20das%20Eltern-Kind-Caf%20im%20Familientreff%20Eller&cHash=208dd90b0a4c25f55b680d1041e278d4",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Anmeldung vor dem ersten Besuch (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "12:15",
+      "from": "2027-01-12",
+      "until": "2027-03-16",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Offener Treff für Eltern mit Kindern 1–3 Jahre (Bilk)",
+     "summary": "Familiencafé zum Austausch über Erziehung, Gesundheit und Zusammenleben; die Kinder spielen mit langlebigen, vielseitigen Materialien.",
+     "topics": [
+      "elterntreff",
+      "elterncafe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2402-03&kursname=Offener%20Treff%20fuer%20Eltern%20mit%20Kindern%201-3%20Jahre&cHash=d1cb3bab1f44e8cf1d3d49a2fd1f9bc9",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: Anmeldung möglich (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "12:00",
+      "from": "2027-01-13",
+      "until": "2027-03-17",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
+     "title": "Altersgemischte Spiel- und Fördergruppe (ab ca. 1 J.), Wersten",
+     "summary": "Spiel- und Bewegungsanregungen für Eltern und Kinder; die Kinder erhalten zusätzlich Sprachförderung, Eltern Zeit für Austausch zu Familie und Erziehung.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "10,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2301-09&kursname=Altersgemischte%20Spiel-und%20Foerdergruppe%20fuer%20Eltern%20mit%20Kindern&cHash=8fe9fad420a698100639849f06f98f0b",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Anmeldung über Warenkorb oder Direktbuchung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-14",
+      "until": "2027-03-11",
+      "count": 9,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-eller",
+     "title": "Café Clementinchen (Eller), donnerstags",
+     "summary": "Eltern-Kind-Café am Nachmittag: Eltern tauschen sich über Erziehung, Familie und Gesundheit aus, die Kinder spielen im kindgerechten Raum. Vorher anmelden.",
+     "topics": [
+      "elterncafe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "0,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TE-2401-08&kursname=Caf%20Clementinchen%20-%20das%20Eltern-Kind-Caf%20am%20Nachmittag&cHash=e6a4e9952748388aa0cfec0589cd50d2",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Anmeldung vor dem ersten Besuch (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "17:45",
+      "from": "2027-01-14",
+      "until": "2027-03-18",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Musikbabys (4–18 Mon.), Bilk, donnerstags 9 Uhr",
+     "summary": "Babys erleben gemeinsam mit Gleichaltrigen und Eltern erste Erfahrungen mit Klang, Rhythmus, Stimme und einfachen Instrumenten; Eltern bekommen Anregungen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2703-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=1b2240215f3e6896f8673756d8970d76",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "musik",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Anmeldung über Warenkorb oder Direktbuchung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-14",
+      "until": "2027-03-18",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-bilk",
+     "title": "Musikbabys (4–18 Mon.), Bilk, donnerstags 10 Uhr",
+     "summary": "Babys erleben gemeinsam mit Gleichaltrigen und Eltern erste Erfahrungen mit Klang, Rhythmus, Stimme und einfachen Instrumenten; Eltern bekommen Anregungen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2704-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=bdd338506e5721a38e04827b71b4b23d",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "musik",
+     "age": {
+      "minMonths": 4,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Anmeldung über Warenkorb oder Direktbuchung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-14",
+      "until": "2027-03-18",
+      "count": 10,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-lierenfeld",
+     "title": "Gemeinsam spielen und wachsen (ab 12 Mon.), Lierenfeld",
+     "summary": "Spielgruppe mit Bewegungsangeboten, Singen und kreativem Tun; Eltern werden beim Verständnis und Begleiten der Entwicklung unterstützt. Die Gruppe kann bis zum Kindergarten bleiben.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=e9e684c2af62231e372f8b32cfd6bb2f",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Ampel: wenig Teilnehmer; Anmeldung über AWO Familienzentrum Sternschnuppe, Tel. 0211/60025-474"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:30",
+        "end": "2027-01-18T11:00"
+       },
+       {
+        "start": "2027-01-25T09:30",
+        "end": "2027-01-25T11:00"
+       },
+       {
+        "start": "2027-02-01T09:30",
+        "end": "2027-02-01T11:00"
+       },
+       {
+        "start": "2027-02-15T09:30",
+        "end": "2027-02-15T11:00"
+       },
+       {
+        "start": "2027-02-22T09:30",
+        "end": "2027-02-22T11:00"
+       },
+       {
+        "start": "2027-03-01T09:30",
+        "end": "2027-03-01T11:00"
+       },
+       {
+        "start": "2027-03-08T09:30",
+        "end": "2027-03-08T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-eller",
+     "title": "Gemeinsam spielen und wachsen (ab 12 Mon.), Eller, montags",
+     "summary": "Spielgruppe mit Bewegungsangeboten, Singen und kreativem Tun; Eltern werden beim Verständnis und Begleiten der Entwicklung unterstützt. Die Gruppe kann bis zum Kindergarten bleiben.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2301-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=77e90f0fd2e16a0ad6260510bea86c48",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Ampel: auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T10:00",
+        "end": "2027-01-18T11:30"
+       },
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T11:30"
+       },
+       {
+        "start": "2027-02-01T10:00",
+        "end": "2027-02-01T11:30"
+       },
+       {
+        "start": "2027-02-15T10:00",
+        "end": "2027-02-15T11:30"
+       },
+       {
+        "start": "2027-02-22T10:00",
+        "end": "2027-02-22T11:30"
+       },
+       {
+        "start": "2027-03-01T10:00",
+        "end": "2027-03-01T11:30"
+       },
+       {
+        "start": "2027-03-08T10:00",
+        "end": "2027-03-08T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Spielgruppe Frühe Förderung (6 Mon.–3 J.), montags 9 Uhr",
+     "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln einmal wöchentlich gemeinsam; Eltern tauschen sich über den Erziehungsalltag aus.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2300-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=33c50887068388ef185eb6ef187b8bcb",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T10:30"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T10:30"
+       },
+       {
+        "start": "2027-02-01T09:00",
+        "end": "2027-02-01T10:30"
+       },
+       {
+        "start": "2027-02-15T09:00",
+        "end": "2027-02-15T10:30"
+       },
+       {
+        "start": "2027-02-22T09:00",
+        "end": "2027-02-22T10:30"
+       },
+       {
+        "start": "2027-03-01T09:00",
+        "end": "2027-03-01T10:30"
+       },
+       {
+        "start": "2027-03-08T09:00",
+        "end": "2027-03-08T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Spielgruppe Frühe Förderung (6 Mon.–3 J.), montags 10:30",
+     "summary": "Altersgemischte Spielgruppe: Eltern und Kinder singen, spielen und basteln einmal wöchentlich gemeinsam; Eltern tauschen sich über den Erziehungsalltag aus.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "46,20 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2302-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=0c724848ad39e3921f66a3a8fbeba999",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T10:30",
+        "end": "2027-01-18T12:00"
+       },
+       {
+        "start": "2027-01-25T10:30",
+        "end": "2027-01-25T12:00"
+       },
+       {
+        "start": "2027-02-01T10:30",
+        "end": "2027-02-01T12:00"
+       },
+       {
+        "start": "2027-02-15T10:30",
+        "end": "2027-02-15T12:00"
+       },
+       {
+        "start": "2027-02-22T10:30",
+        "end": "2027-02-22T12:00"
+       },
+       {
+        "start": "2027-03-01T10:30",
+        "end": "2027-03-01T12:00"
+       },
+       {
+        "start": "2027-03-08T10:30",
+        "end": "2027-03-08T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Musikbabys (2–12 Mon.), Derendorf, montags 9 Uhr",
+     "summary": "Musikalische Früherziehung im ersten Lebensjahr: Babys erleben gemeinsam mit Gleichaltrigen Ton, Klang und Rhythmus; Eltern erhalten Anregungen für zu Hause.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "48,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2700-02&kursname=Musikbabys%202%20-%2012%20Mon&cHash=5053eaf944318801ceef26850228f124",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "musik",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Ampel: Anmeldung möglich; Online-Anmeldung noch nicht freigegeben, erst nach Vorrang der Vorgängergruppe"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:00",
+        "end": "2027-01-18T10:00"
+       },
+       {
+        "start": "2027-01-25T09:00",
+        "end": "2027-01-25T10:00"
+       },
+       {
+        "start": "2027-02-01T09:00",
+        "end": "2027-02-01T10:00"
+       },
+       {
+        "start": "2027-02-15T09:00",
+        "end": "2027-02-15T10:00"
+       },
+       {
+        "start": "2027-02-22T09:00",
+        "end": "2027-02-22T10:00"
+       },
+       {
+        "start": "2027-03-01T09:00",
+        "end": "2027-03-01T10:00"
+       },
+       {
+        "start": "2027-03-08T09:00",
+        "end": "2027-03-08T10:00"
+       },
+       {
+        "start": "2027-03-15T09:00",
+        "end": "2027-03-15T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf",
+     "title": "Musikalische Früherziehung für die Kleinsten (1–3 J.), montags",
+     "summary": "Singen, Spielen und erste Instrumente für Kinder von 1 bis 3 Jahren, dazu Bewegung zur Musik und viel Raum für freies Bewegungsspiel.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "42,00 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2702-02&kursname=Musikalische%20Frueherziehung%20fuer%20die%20Kleinsten%201%20-%203%20J&cHash=4b31c7225f1cac3d47e93ca035322888",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "musik",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T10:10",
+        "end": "2027-01-18T11:10"
+       },
+       {
+        "start": "2027-01-25T10:10",
+        "end": "2027-01-25T11:10"
+       },
+       {
+        "start": "2027-02-01T10:10",
+        "end": "2027-02-01T11:10"
+       },
+       {
+        "start": "2027-02-15T10:10",
+        "end": "2027-02-15T11:10"
+       },
+       {
+        "start": "2027-02-22T10:10",
+        "end": "2027-02-22T11:10"
+       },
+       {
+        "start": "2027-03-01T10:10",
+        "end": "2027-03-01T11:10"
+       },
+       {
+        "start": "2027-03-08T10:10",
+        "end": "2027-03-08T11:10"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "awo-familienbildung-duesseldorf",
+     "venueId": "awo-familienbildung-duesseldorf-eller",
+     "title": "Spielen und toben – gemeinsam macht es mehr Spaß (Eller)",
+     "summary": "Nachmittag in tobegerechten Räumen mit Spielen, Singen und Basteln, bei schönem Wetter auch draußen. Besonders passend für Familien mit mehreren Kindern.",
+     "topics": [
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "52,80 EUR",
+     "url": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2308-08&kursname=Spielen%20und%20toben%20-%20gemeinsam%20macht%20es%20mehr%20Spass&cHash=1c5ec83b76b72b1f3c50c5cf26d3198d",
+     "sourceUrl": "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=1&katid=27&katname=Angebote%20fuer%20Eltern%20mit%20Kleinkindern%20Vorschul-%20und%20Grundschulkinder&katvaterid=48&cHash=ef508af5b15db1beb5fc426630b7d2ac",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich (Warenkorb oder Direktbuchung)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2027-01-19",
+      "until": "2027-03-09",
+      "count": 8,
+      "skipHolidays": false
+     }
+    }
+   ],
+   "inputHash": "b8c51973aa2a9bfabe762dd99ca2a49fc84c83272a3b33c29c8d80f0ef6bc989",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "815d41c6a3f2849c",
+    "lines": "B-IAi7wB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP33SW6QgIyRWR9j5xQ9oMJqgNp0ZoMW7A26-h6t5_-egu5yaE8GzT3yZ-2LAur-0xDhS9RL2ofPRoDEJ-5ouWPCi3LJ7ucHRNguvS-cozkg5BPHSzHLqCAEsolaKqG1g2-IWSFKRZid5JCVrDAhN1Vz79AEsolaLdh4vK-IWSFKRZid5JCVrDAh2f1FPx7yaakqKqG1g2-IWSFKRZid5JCVrDAhSTNJF57yaakqTwNibw-IWSFKRZid5JqxZIc1JgG1ztM9f_HiIr3eJOLdh4vK-IWSFKRZid5JCVrDAhSt_wdxIr3eJOLdh4vKBCoM7xRZid5JCVrDAhBkS6K6Ir3eJO2JZPN7dsPeiwRZid5JqxZIc1JgG1ztaIthgsACFeZDKqG1g2-IWSFKRZid5JqxZIc1JgG1ztQARwS_ACFeZDTwNibw-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztSF4JB_KI1Pwtd7acZF-IWSFKRZid5JCVrDAhSF4JB_KI1PwtTwNibwCjVdroRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vK-IWSFKRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1zty63zAGKI1PwtLdh4vKdsPeiwRZid5JCVrDAhlaUMGTKI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1ztbJFRs920feu_TwNibwdsPeiwRZid5JqxZIc1JgG1zt5pfqHv20feu_Ldh4vKBCoM7xRZid5JqxZIc1JgG1ztP_O_ON20feu_Ldh4vKBCoM7xRZid5JCVrDAha9nQzUd_lOwvKqG1g2-IWSFKRZid5JCVrDAh-6Dgnld_lOwvYjjrsM-IWSFKRZid5JCVrDAhlCyzYXd_lOwvYjjrsM-IWSFKRZid5JCVrDAhSF4JB_d_lOwvTwNibwBCoM7xRZid5JqxZIc1JgG1zt2IBwzHd_lOwvLdh4vKCjVdroRZid5JqxZIc1JgG1ztGDcO6ed_lOwvLdh4vK-IWSFKRZid5JqxZIc1JgG1ztwuQ2dfd_lOwvLdh4vK-IWSFKRZid5JCVrDAhgHCNeGd_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9d_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9d_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9-jpVFbYjjrsM-IWSFKRZid5JCVrDAhTModb9-jpVFbYjjrsM-IWSFKRZid5JCVrDAhvd8dMX-jpVFbj7_aua-IWSFKRZid5JCVrDAhlaUMGT-jpVFbLdh4vKBCoM7xRZid5JqxZIc1JgG1ztoBwlu_-jpVFbLdh4vK-IWSFKRZid5JqxZIc1JgG1zt_OD7bA-jpVFbLdh4vKBCoM7xRZid5JqxZIc1JgG1ztclbLhI-jpVFbLdh4vKCjVdroRZid5JqxZIc1JgG1ztjJNA6Cvom0iDTwNibwCjVdroRZid5JqxZIc1JgG1ztHBwHW6vom0iDLdh4vKdsPeiwRZid5JqxZIc1JgG1ztMQadxGvom0iDLdh4vK-IWSFKRZid5JCVrDAh26pFtEPx8RIseFAR_W-IWSFKRZid5JqxZIc1JgG1ztF8bJ1x9Z7lBheFAR_WdsPeiwRZid5JqxZIc1JgG1ztmxJAVxcFnTehj7_aua-IWSFKRZid5JCVrDAhOwvX1I1Bd5EeLdh4vK-IWSFKRZid5JCVrDAhXUHrtGtYLrP-TwNibw-IWSFKRZid5JCVrDAhiDmBF2pCB61FeFAR_W-IWSFKRZid5JqxZIc1JgG1ztyIDN2d_meCiTTwNibw-IWSFKRZid5JqxZIc1JgG1ztLtyqjPCzUVchLdh4vK-IWSFKRZid5JCVrDAhb0PVS7dPBe_N0bocsv-IWSFKRZid5JCVrDAhKRhz4x",
+    "at": [
+     "26-31",
+     "44-50",
+     "63-69",
+     "70-76",
+     "77-83",
+     "84-90",
+     "91-97",
+     "98-103",
+     "104-110",
+     "111-117",
+     "118-124",
+     "125-130",
+     "131-137",
+     "138-144"
+    ],
+    "other": {
+     "ab-3": "32-43,51-62,152-157,164-175,197-232,246-252,287-293,307-332,339-344",
+     "ohne-termin": "145-151,158-163,176-196,233-245,253-286,294-306,333-338"
+    },
+    "details": {
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2400-09&kursname=AWO%20Mini-Caf&cHash=06d792def15dc1d1185998c8faf948c6": "BbVppw9l",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-8734-02&kursname=Fit%20fuer%20die%20Schule&cHash=5224229f604d9c79ae0995d34081a148": "q466WlMd",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-7202-09&kursname=Spielgruppe%20zur%20Sprachfoerderung&cHash=3f92900fb0fe04f75f3391785bbb3e70": "zlFGiQ8f",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TE-2400-08&kursname=Caf%20Clementinchen%20-%20das%20Eltern-Kind-Caf%20im%20Familientreff%20Eller&cHash=208dd90b0a4c25f55b680d1041e278d4": "0Q9yE8s4",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2809-02&kursname=Logopaedische%20Spielgruppe%204%20-5%20J&cHash=eb587e118104a85c2dcb88cd8ffed748": "py1_g5Z7",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2810-02&kursname=Logopaedische%20Spielgruppe%205%20-%207%20J&cHash=f46930e9bf37d5f7b337d5226a0149c7": "kgfQfas5",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2402-03&kursname=Offener%20Treff%20fuer%20Eltern%20mit%20Kindern%201-3%20Jahre&cHash=d1cb3bab1f44e8cf1d3d49a2fd1f9bc9": "QiA2rlIx",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2301-09&kursname=Altersgemischte%20Spiel-und%20Foerdergruppe%20fuer%20Eltern%20mit%20Kindern&cHash=8fe9fad420a698100639849f06f98f0b": "t-7-EcvT",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TE-2401-08&kursname=Caf%20Clementinchen%20-%20das%20Eltern-Kind-Caf%20am%20Nachmittag&cHash=e6a4e9952748388aa0cfec0589cd50d2": "681sWkX9",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2703-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=1b2240215f3e6896f8673756d8970d76": "dE_Sc3K7",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2704-03&kursname=Musikbabys%204%20-%2018%20Mon&cHash=bdd338506e5721a38e04827b71b4b23d": "HL0Zqtg2",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=e9e684c2af62231e372f8b32cfd6bb2f": "nlmpHIc9",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2301-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=77e90f0fd2e16a0ad6260510bea86c48": "RFHZ5u8u",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2300-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=33c50887068388ef185eb6ef187b8bcb": "j28PlvHM",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2302-02&kursname=Spielgruppe%20-%20Fruehe%20Foerderung%20fuer%20Eltern%20mit%20Kindern%20von%206%20Monaten%20bis%203%20Jahren&cHash=0c724848ad39e3921f66a3a8fbeba999": "UE9s_bjT",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2700-02&kursname=Musikbabys%202%20-%2012%20Mon&cHash=5053eaf944318801ceef26850228f124": "3nuqiDY2",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2702-02&kursname=Musikalische%20Frueherziehung%20fuer%20die%20Kleinsten%201%20-%203%20J&cHash=4b31c7225f1cac3d47e93ca035322888": "wHGD_ULn",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2308-08&kursname=Spielen%20und%20toben%20-%20gemeinsam%20macht%20es%20mehr%20Spass&cHash=1c5ec83b76b72b1f3c50c5cf26d3198d": "NAZb04xp",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TP-2301-02&kursname=Bald%20gehts%20in%20die%20Kita%201%20-%203%20J&cHash=a782582a4c1028019ba4c865a26a63ca": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-8735-02&kursname=Fit%20fuer%20die%20Schule%20II&cHash=54ce147e628fb036c71b8469f4675c6f": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2401-09&kursname=AWO%20Baby-Treff&cHash=299d468762864e769a1eed75010bafc6": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2703-06&kursname=Wir%20machen%20heut%20Musik%20-%20Musikalische%20Fruehfoerderung%203%20-%206%20Jahre&cHash=987126d76c336dce879dcd23574d95bb": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2704-06&kursname=Wir%20machen%20heut%20Musik%20-%20Musikalische%20Fruehfoerderung%203%20-6%20Jahre&cHash=192aa0f764fe2e5824ab92340d40ffd5": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2302-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20Spielgruppe%20fuer%20Eltern%20mit%20Kindern%20ab%2012%20Monaten&cHash=00f4ca3052b778c8e6ffdb51e47169f9": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2703-02&kursname=Musikbabys%204%20Mon%20-%202%20J&cHash=2ab8f7f042343c9ad0d62460365f8f32": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2801-02&kursname=Bilinguale%20Spielgruppe%20deutsch%20-%20russisch%208%20M%20-%203%20J&cHash=674faac767f4669ddf87c89162c4fec3": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2750-02&kursname=Kreativer%20Kindertanz%203-4%20J&cHash=7a780090a808a414e67a9dbb492cf48b": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2751-02&kursname=Kreativer%20Kindertanz%205-6%20J&cHash=9aa6a6819e1aa48c2c4475d2b8493987": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2922-02&kursname=Schlaufuechse%20-%20Wir%20kommen%20bald%20in%20die%20Schule&cHash=a6038544e834eca7600ba849c3118449": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2923-02&kursname=Schlaufuechse%20-%20Wir%20kommen%20bald%20in%20die%20Schule&cHash=03fd3b430abc5874170bf358ca7e02ab": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2921-06&kursname=Schlaufuechse%20-%20Wir%20kommen%20bald%20in%20die%20Schule&cHash=33defc4ce01a079b3d0bac5ca18bae6f": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2922-06&kursname=Schlaufuechse%20-%20Wir%20kommen%20bald%20in%20die%20Schule&cHash=c086225d2de6ca56c0f07295d3bd960a": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-1610-08&kursname=Offenes%20Regenbogenkrabbeln%20fuer%20Babys%20ab%200%20Monaten%20bis%202%20Jahren&cHash=0b3bbd6f194634aa486bc9b897f6a6ea": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2704-02&kursname=Musikalische%20Frueherziehung%20fuer%20die%20Kleinsten%201%20-%203%20J&cHash=5f01867db949f9458e195b142d6b261b": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2705-02&kursname=Musik%20und%20Bewegung%204%20-%206%20J&cHash=facf080ff0af088880a99d0651f0265f": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2800-02&kursname=Musikalische%20Fruehfoerderung%20rus%202%20-%205%20J&cHash=568cd4b080f14f1865190c7893fb5190": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2400-02&kursname=Spielcaf%20-%20fuer%20Eltern%20mit%20Kindern%20ab%202%20Monate%20bis%206%20Jahre&cHash=7777cb8a72fbe0360efaa0abb80a30da": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2305-08&kursname=Gemeinsam%20spielen%20und%20wachsen%20-%20plus%20Fuer%20Eltern%20mit%20Kindern%20ab%2018%20Monaten&cHash=99e31d5c05e3cdc2f5a6e622ddfb59e1": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2303-02&kursname=Spielgruppe%20fuer%20die%20Kleinen%204%20bis%2018%20Mon&cHash=e92a11e765158d1b4838e1e6b5233e62": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2401-02&kursname=Familiencaf%20fuer%20Familien%20aus%20der%20Ukraine%20mit%20Kindern%2015%20bis%207%20Jahre&cHash=5389bf97993371b14b1a63509edaf6d7": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2552-02&kursname=Skulpturen%20aus%20Draht%20und%20Gipsbinden%20-%20Workshop%20fuer%20Eltern%20mit%20Kindern%20ab%204%20Jahre&cHash=7b44a55c13300f5a50acfb7f138bb098": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2600-02&kursname=Bewegung%20Wahrnehmung%20Impulse%20fuer%20Eltern%20und%20Kinder%20von%202%20bis%206%20Jahren&cHash=cfb1cbe9aa592cfd45072406843a95ed": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-1601-08&kursname=Treffen%20Regenbogenfamilien&cHash=74fdacd65e39274b8a16278a42ef91ad": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2550-02&kursname=Vater-Kind-Aktion%20Feuer-Werkstatt%20fuer%20Vaeter%20mit%20Kindern%20ab%204%20Jahren&cHash=0d5d38a01f7084a8a0a38c0481446c00": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2502-08&kursname=Die%20dumme%20Augustine&cHash=314c59300b8d28adf0ed80085b3a274d": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2551-02&kursname=Eltern-Kind-Aktion%20Feuer-Werkstatt%20fuer%20Vaeter%20mit%20Kindern%20ab%204%20Jahren&cHash=53a08efd311952267325d8a4e37b9a17": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2501-08&kursname=Zeit%20fuer%20uns%20-%20kreativer%20Workshop%20fuer%20Eltern%20mit%20Kindern%20ab%203%20Jahren&cHash=e6c862a2d1c54aa7cb47e1f6443e73bc": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TZ-2500-02&kursname=Wir%20begruessen%20den%20Fruehling&cHash=3d8b9404e5f33f6af70221f624ed711d": "fehlt",
+     "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=VU-8736-09&kursname=Fit%20fuer%20die%20Schule%20fuer%20Kinder%20in%20Holthausen&cHash=a8e2f6ad4f9b07e50b4405ca12655137": "fehlt"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "detailsFailing": {
+    "reason": "Detailseite https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TP-2301-02&kursname=Bald%20gehts%20in%20die%20Kita%201%20-%203%20J&cHash=a782582a4c1028019ba4c865a26a63ca fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 1 weitere",
+    "since": "2026-12-28T23:04:11+01:00"
+   }
+  }
+ },
+ "places": [
+  {
+   "id": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
+   "name": "AWO Aktiv- und Stadtteiltreff Wersten",
+   "address": "Immigrather Straße 45, 40591 Düsseldorf",
+   "district": "Wersten",
+   "geo": {
+    "lat": 51.1835127,
+    "lon": 6.8282114
+   },
+   "since": "2026-12-28",
+   "foundOn": "2026-12-28"
+  }
+ ]
+}

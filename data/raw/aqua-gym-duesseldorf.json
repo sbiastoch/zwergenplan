@@ -1,0 +1,23 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/3b89012c-9078-4eef-8324-052283cbcf85": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/3b89012c-9078-4eef-8324-052283cbcf85: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/5e01a2a2-cf4c-4470-932e-cf2d6bb9697f": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://widget.fitogram.pro/aqua-gym-dusseldorf/?w=/event/5e01a2a2-cf4c-4470-932e-cf2d6bb9697f: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  }
+ }
+}

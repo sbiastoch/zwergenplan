@@ -1,0 +1,276 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/": {
+   "events": [
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf",
+     "title": "Babyschwimmen Di 10:30–12:00 – Freizeitbad Düsselstrand",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Entfällt in den Ferien und an Feiertagen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2026-12-29",
+      "skipHolidays": true,
+      "except": [
+       "2028-10-03"
+      ]
+     }
+    },
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf",
+     "title": "Babyschwimmen Do 10:30–12:00 – Freizeitbad Düsselstrand",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Entfällt in den Ferien und an Feiertagen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "12:00",
+      "from": "2026-12-31",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2027-05-27",
+       "2028-05-25",
+       "2028-06-15"
+      ]
+     }
+    },
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf",
+     "title": "Babyschwimmen So 09:00–10:30 – Freizeitbad Düsselstrand",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Entfällt in den Ferien und an Feiertagen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-03",
+      "skipHolidays": true,
+      "except": [
+       "2027-10-03"
+      ]
+     }
+    },
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf-rheinblick-741",
+     "title": "Babyschwimmen Mi 10:00–11:30 – Rheinblick 741",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Findet an Feiertagen nicht statt.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:00",
+      "end": "11:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf-niederheid",
+     "title": "Babyschwimmen So 11:30–13:00 – Familienbad Niederheid",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "11:30",
+      "end": "13:00",
+      "from": "2027-01-03"
+     }
+    },
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf-allwetterbad-flingern",
+     "title": "Babyschwimmen Mi 12:30–13:15 – Allwetterbad Flingern",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn. Findet an Feiertagen nicht statt.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "12:30",
+      "end": "13:15",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "baeder-duesseldorf",
+     "venueId": "baeder-duesseldorf-badehaus-benrath",
+     "title": "Babyschwimmen Do 08:30–10:00 – Badehaus Benrath",
+     "summary": "Offener Babyschwimmkurs für Babys von 3 bis 12 Monaten mit einem Elternteil. Einzelne Einheiten lassen sich aussetzen. Anmeldung nur vor Ort an der Schwimmbadkasse vor Kursbeginn.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "11,40 € je Kurseinheit; 10er Tarif 107,60 €",
+     "url": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "sourceUrl": "https://www.baeder-duesseldorf.de/kurse/schwimmkurse-fuer-kinder/babyschwimmen-ab-3-monaten/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung nur vor Kursbeginn an der Schwimmbadkasse, keine Onlineanmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "08:30",
+      "end": "10:00",
+      "from": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "bad5604cde710cb3b92f195fa8c0d8bc30a9eb9cb43c9c2379b42b201251caf6",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "6dbcf8f83fa23089",
+    "lines": "CQr2erwB7KFTEnyh8Co-Iv9220UV96xENDo3OFXUTN_VKawDvbACYzcZLyLJcRU4ac_CnexQrNMm5ykH2_1QwuECyhf6Kl4lQiG5uAsVxNqof6Kl4lQiG5uApZhFklR-zgrqQiG5uAUUXgYWN5hf2QF1uRb-GT0aydA9qFcdY6FtH1yomhI4dsk60VbcY3YyQiG5uApAZq-mlpYzf_F1uRb-GT0aydA9qFcdY6FtH1Le93MEpZhFklxEvIKtQiG5uApAZq-mF1uRb-GT0aydA9qFcdY6FtH1xmKnhZdsk60VIABT2FQiG5uAQPJnq5F1uRb-GT0aydA9qFcdY6FtH1S-8r_MsVxNqog4Ub7kQiG5uAUUXgYWF1uRb-GT0aydA9qFcdY6FtH1DHWtJAvy_PPU3qYXqPnKwZVx",
+    "days": "15,18,21,31,41,50,59",
+    "at": [
+     "4,9-17,24-29",
+     "4,9-13,18-20,24-29",
+     "4,9-13,21-29",
+     "4,9-13,30-39",
+     "4,9-13,40-48",
+     "4,9-13,49-57",
+     "4,9-13,58-66"
+    ]
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php": {
+   "events": [
+    {
+     "providerId": "hebamme-nina-kruegel",
+     "venueId": "hebamme-nina-kruegel",
+     "title": "Babymassage + Rückbildung – Start 12.01.2027 (Di)",
+     "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "topics": [
+      "babymassage",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "192 € (8 Termine), mögliche Erstattung 114 €",
+     "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "noch 2 Plätze frei; Anmeldung per E-Mail an nina.kruegel@t-online.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-01-12",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "hebamme-nina-kruegel",
+     "venueId": "hebamme-nina-kruegel",
+     "title": "Babymassage + Rückbildung – Start 17.02.2027 (Mi)",
+     "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "topics": [
+      "babymassage",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "192 € (8 Termine), mögliche Erstattung 114 €",
+     "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "noch 2 Plätze frei; Anmeldung per E-Mail an nina.kruegel@t-online.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-02-17",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "hebamme-nina-kruegel",
+     "venueId": "hebamme-nina-kruegel",
+     "title": "Babymassage + Rückbildung – Start 13.04.2027 (Di)",
+     "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "topics": [
+      "babymassage",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "192 € (8 Termine), mögliche Erstattung 114 €",
+     "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung per E-Mail an nina.kruegel@t-online.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-04-13",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "hebamme-nina-kruegel",
+     "venueId": "hebamme-nina-kruegel",
+     "title": "Babymassage + Rückbildung – Start 24.06.2027 (Do)",
+     "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "topics": [
+      "babymassage",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "192 € (8 Termine), mögliche Erstattung 114 €",
+     "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung per E-Mail an nina.kruegel@t-online.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-06-24",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "hebamme-nina-kruegel",
+     "venueId": "hebamme-nina-kruegel",
+     "title": "Babymassage + Rückbildung – Start 26.08.2027 (Do)",
+     "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "topics": [
+      "babymassage",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "192 € (8 Termine), mögliche Erstattung 114 €",
+     "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung per E-Mail an nina.kruegel@t-online.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-08-26",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "hebamme-nina-kruegel",
+     "venueId": "hebamme-nina-kruegel",
+     "title": "Babymassage + Rückbildung – Start 04.11.2027 (Do)",
+     "summary": "Kurs für Mütter mit Babys von etwa 6 Wochen bis 4 Monaten: Babymassage, Babylieder und Beckenbodenübungen in einer kleinen Gruppe mit höchstens 10 Teilnehmerinnen.",
+     "topics": [
+      "babymassage",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "192 € (8 Termine), mögliche Erstattung 114 €",
+     "url": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "sourceUrl": "https://www.hebamme-nina-kruegel.de/kurse/kurse-nach-der-geburt.php",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung per E-Mail an nina.kruegel@t-online.de"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "11:00",
+      "from": "2027-11-04",
+      "count": 8
+     }
+    }
+   ],
+   "inputHash": "6fd0fcc3f768009c7303087ca9de471a521a009e4ee0fcb7bd4d593682a451c7",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "c9385858909a1ae7",
+    "lines": "4I1IDnwB7KFTBdNls4OnhpU42qeMUJBwvMHq3yeM3W7WmDOU1z9-0vjxKXH3K_ZLJv9iT88NuKYFGSD_cgOwD_cgOwTegISjwqcrM0-2_ryyQ3_k-RvV0R40CscYSUQPb5mqeV5yq6F4kCvSh8Q1-KvhXXKKHFinmxQVW51552fQbkqKC4VlHfSifo5dLZ6JUxPlvxsyO8VLs9EDsHf46eP0wMiyNoyfCpvwLgq6N-iGFfmCdngq_irieyaFrieyaFMJFeCh4q5Ziyafs0YEdngq_iVuCVScRGF4MtImaiD-zEQsKAZCBToExUuh_x3Wa-1dGlfuIyBein3n",
+    "at": [
+     "14-34,40-41,49-52",
+     "14-33,35,40-41,49-52",
+     "14-33,36,40-41,49-52",
+     "14-33,37,40-41,49-52",
+     "14-33,38,40-41,49-52",
+     "14-33,39-41,49-52"
+    ],
+    "other": {
+     "ohne-kind": "42-47,53-56"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

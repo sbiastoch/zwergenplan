@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.babybee-spielraum.de/duesseldorf": {
+   "events": [
+    {
+     "providerId": "babybee-spielraum-duesseldorf",
+     "venueId": "babybee-spielraum-duesseldorf",
+     "title": "Baby Bee Spielraum: freies Spiel und Café (0–5 Jahre)",
+     "summary": "Offener Spielbetrieb im ruhigen Indoor-Spielraum: Kinder spielen frei und in eigenem Tempo, Eltern können begleiten und im Café ankommen. Vorab online reservieren wird empfohlen, spontaner Einlass ist nur nach Verfügbarkeit möglich.",
+     "topics": [
+      "spielplatz-indoor",
+      "elterncafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kinder 8,50 €, Erwachsene 7,90 €, Babys unter 6 Monaten kostenlos; 10er-Karte 59 € (5,90 € pro Person)",
+     "url": "https://www.babybee-spielraum.de/duesseldorf",
+     "sourceUrl": "https://www.babybee-spielraum.de/duesseldorf",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Spielslot vorab online reservieren (empfohlen); spontaner Einlass nach Verfügbarkeit"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO",
+       "TU",
+       "WE",
+       "TH",
+       "FR",
+       "SA",
+       "SU"
+      ],
+      "start": "09:30",
+      "end": "18:15",
+      "from": "2026-12-28"
+     }
+    }
+   ],
+   "inputHash": "612bdb6383695e4d9ccb72dec44422b215d11fd1b343c5cdb5e1939c434793a1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "5788375c9dc5f252",
+    "lines": "G-cJBYwB7KFTW7klGhCLyNvyugaYXp-S7fP47OJWvAViQAinVxq8pflW7s4O5PsSBnkUtlhcSXK5DQDR5RBu9G1_vGYAnrIZaryhUJrO5ZLI2J6ISwlr-MmKGyHy5dRQiju7nJ4Tq5qT_M91DSnzvJrhmIs2p7CFWMVr6C1cT7CKKtFiNLfnJ-wUrNgpAiJnpTrcKH-ibdgPOGVJcbkDh73tv3sQzcyeccxztLOr45GADUWxuRKNJZ87TKLd0v71RiHlxS8aemWJUkwAJSEwUWqeWASmANayfEJ_FpwBThOokfgbIeGbM-y6mB6nK9jhEijFNWvqvbxxhxrSz5XAl_kVsD_lXu-FJdv7qRmdhum_3mB_le_Gds3xJ1I2wgr_Zoy-MWhLtcPUJlPasCmvrGUb0rKgugRt94Yu_as3E7nIpT2eWWgXt0u9WDb4xtfTsXYxtuRTlwwIHXd7RLbAds3xJ1NyxiAHZoy-MWkHwnOkJlPasCefxj3T0rKgugtQ6XeHm42zbLtUiQxBnIpT2eWWgXt0DA3ptntkSKIvUlaIJvTyiH-hfzzmzvRA9R2aE_-BPyy7T67Ue6q7LnX-4FWbJUCAkP0_1NtnghRprm-cJLR7VHbAbl79C5qAUUz299kVj7hxzx1-zqoymjImapdgRq",
+    "days": "41",
+    "at": [
+     "3,7,13,21,24,26,40-54"
+    ],
+    "other": {
+     "kein-kinderangebot": "102-103",
+     "ohne-termin": "55-90"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

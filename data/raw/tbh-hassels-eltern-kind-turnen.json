@@ -1,0 +1,240 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://tbh-sport.de/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "tbh-hassels-eltern-kind-turnen",
+     "venueId": "tbh-hassels-eltern-kind-turnen",
+     "title": "Eltern-Kind-Turnen Mittwoch 16:30 (Hassels, Ute)",
+     "summary": "Bewegungslandschaften, Spiele und Musik für Kinder, die schon sicher laufen, zusammen mit Mama, Papa oder einer anderen vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tbh-sport.de/eltern-kind-turnen/",
+     "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:30",
+      "end": "17:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "tbh-hassels-eltern-kind-turnen",
+     "venueId": "tbh-hassels-eltern-kind-turnen-benrath",
+     "title": "Eltern-Kind-Turnen Donnerstag 16:15 (Benrath, Ute)",
+     "summary": "Bewegung, Spiel und gemeinsame Zeit für Kinder, die schon sicher laufen, mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tbh-sport.de/eltern-kind-turnen/",
+     "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:15",
+      "end": "17:15",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "tbh-hassels-eltern-kind-turnen",
+     "venueId": "tbh-hassels-eltern-kind-turnen-benrath",
+     "title": "Eltern-Kind-Turnen Donnerstag 17:15 (Benrath, Ute)",
+     "summary": "Bewegung, Spiel und gemeinsame Zeit für Kinder, die schon sicher laufen, mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tbh-sport.de/eltern-kind-turnen/",
+     "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "17:15",
+      "end": "18:15",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "tbh-hassels-eltern-kind-turnen",
+     "venueId": "tbh-hassels-eltern-kind-turnen-himmelgeist",
+     "title": "Eltern-Kind-Turnen Freitag 16:00 (Himmelgeist, Ute)",
+     "summary": "Bewegungslandschaften, Spiele und Musik für Kinder, die schon sicher laufen, zusammen mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tbh-sport.de/eltern-kind-turnen/",
+     "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "tbh-hassels-eltern-kind-turnen",
+     "venueId": "tbh-hassels-eltern-kind-turnen-benrath",
+     "title": "Eltern-Kind-Turnen Freitag 15:30 (Benrath, Sarah)",
+     "summary": "Bewegung, Spiel und gemeinsame Zeit für Kinder, die schon sicher laufen, mit einer vertrauten Begleitperson. Anmeldung bei der Übungsleiterin.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tbh-sport.de/eltern-kind-turnen/",
+     "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "tbh-hassels-eltern-kind-turnen",
+     "venueId": "tbh-hassels-eltern-kind-turnen-sporthalle-der-kgs-buchenstrasse",
+     "title": "Eltern-Kind-Turnen Freitag 16:00 (Reisholz, Alica, Geschwister willkommen)",
+     "summary": "Offenes Konzept, bei dem auch Geschwister mitmachen können, zusammen mit einer vertrauten Begleitperson. Für Kinder, die schon laufen können. Anmeldung bei der Übungsleiterin.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://tbh-sport.de/eltern-kind-turnen/",
+     "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "18:00",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "df31c2d863f246afacc3f53c2d9ef5aeca0853ba52982b59bb6a9306e3ddb86c",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "749e6da5f403ef04",
+    "lines": "e7KujUwB7KFTvvoahNOnhpU4K5ZYh2u2EiBV4p6fnIcHKx1O0E7pGgdcfAK85U2R-0Ujn8z9X0_3TTI5Qce-9XREVEA7FdgWSPXcryAHSZIJId4sOwz1piWjow_H0P4XWUvFLsRcNhzfd-E2Vwaif_VCPJsZnSdZ_SMW2BfXbTYZt21f3Brw28RooUuKYFGSzpEnaGlAdYLbFmHfasSPXcryXeLRjtsEdlnHMl7s-dO8Kb2XOnhpU4K5ZYh2u2EiBV4p6fnIcHKx1O0E7pGgdcfAK85U2R-0Ujn8z9X0_3TTI5Qce-9XREVEA7FdgWSPXcryAHSZIJId4sOwz1piWjow_H0P4XWUvFLsRcNhzfd-E2Vwaif_VCPJsZnSdZ_SMW2BfXbTYZt21f3Brw28RooUuKYFGSzpEnaGlAdYLbFmHfasSPXcryXeLRjtsEdlnHMl7s-dO8Kb2XWX_nOJYrZ-H2cHKx1OcHKx1OwlzU2REwumwliLEUtAl1eC4Qfekum5VbcbAKCqP3EWdsk60VFkmW4MJHwp07vQwlllsVxNqoJKcv3U2F7FNrJHwp0780H6qiWBXd8fvgMY-nJHwp072ht23IWBXd8fZ40oGQxYSTgk80H6qiWBXd8fC1CxJ3XqXOUqWA8apiB8XlIrW-HepOORyujzcHKx1OrHXO4u55vUSHK5ZYh2yjIDNKxbedboMEtElvJAJosNkCTBl9Ml7s-duKYFGS9iT88N28RooU1f3Brw------hkTahSzNYFH2-sf3TTjhlrDI8R_TM58R_TM5rw90EUDRbil3hTYg5MhTYg5MLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZn-sf3TT",
+    "days": "89,93,98,102,106",
+    "at": [
+     "89-92",
+     "93-94,96-97",
+     "93,95-97",
+     "98-101",
+     "102-105",
+     "106-110"
+    ],
+    "other": {
+     "vorbei": "117-120"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ },
+ "places": [
+  {
+   "id": "tbh-hassels-eltern-kind-turnen-sporthalle-der-kgs-buchenstrasse",
+   "name": "Sporthalle der KGS Buchenstraße",
+   "address": "Sporthalle der KGS Buchenstraße",
+   "since": "2026-12-28",
+   "reason": "kein-treffer",
+   "lastTry": "2026-12-28"
+  }
+ ]
+}

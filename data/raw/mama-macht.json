@@ -1,0 +1,387 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://kikudoo.com/public/de/providers/k03nNd/courses": {
+   "events": [
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Eltern-Kind-Kurs 0–1 Jahr, Di 10:45 Uhr",
+     "summary": "Eltern-Kind-Kurs für Familien mit den jüngsten Babys bis etwa ein Jahr.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Places Left"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:45",
+      "from": "2027-01-12",
+      "until": "2027-03-02",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Eltern-Kind-Kurs 0–1 Jahr, Di 12:00 Uhr",
+     "summary": "Eltern-Kind-Kurs für Familien mit den jüngsten Babys bis etwa ein Jahr.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "ohne Platzanzeige; laut Anbieter Interessentenliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "12:00",
+      "from": "2027-01-12",
+      "until": "2027-03-02",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10 Mon.–3 J.), Di 9:30 Uhr",
+     "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "from": "2027-01-12",
+      "until": "2027-03-02",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10 Mon.–3 J.), Fr 10:45 Uhr",
+     "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:45",
+      "from": "2027-01-15",
+      "until": "2027-03-05",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10 Mon.–3 J.), Do 9:15 Uhr",
+     "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "ohne Platzanzeige; laut Anbieter Interessentenliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:15",
+      "from": "2027-03-11",
+      "until": "2027-05-13",
+      "count": 7,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-25",
+       "2027-04-01",
+       "2027-05-06"
+      ]
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Maxis (2–3 J.), Di 15:30 Uhr",
+     "summary": "Eltern-Kind-Turnen für größere Kleinkinder von etwa 2 bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Place Left"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:30",
+      "from": "2027-01-12",
+      "until": "2027-03-02",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Maxis (2–3 J.), Do 16:30 Uhr",
+     "summary": "Eltern-Kind-Turnen für größere Kleinkinder von etwa 2 bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "ab 0,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:30",
+      "from": "2027-01-14",
+      "until": "2027-03-04",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10 Mon.–3 J.), Di 16:30 Uhr",
+     "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:30",
+      "from": "2027-01-12",
+      "until": "2027-03-02",
+      "count": 7
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10 Mon.–3 J.), Mi 15:30 Uhr",
+     "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "from": "2027-01-13",
+      "until": "2027-02-24",
+      "count": 7,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "mama-macht",
+     "venueId": "mama-macht",
+     "title": "Kinderturnen Minis (10 Mon.–3 J.), Do 15:30 Uhr",
+     "summary": "Eltern-Kind-Turnen für Kleinkinder von etwa 10 Monaten bis 3 Jahren.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "sourceUrl": "https://kikudoo.com/public/de/providers/k03nNd/courses",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "from": "2027-01-14",
+      "until": "2027-03-04",
+      "count": 7
+     }
+    }
+   ],
+   "inputHash": "292624697b109ec7036e5010d9ebcf6f4b73ea7d74910550cb46b294add74f5f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "39124ef50ebcff75",
+    "lines": "nwN9NIwB7KFTPvs7dLGcSN3BYWtTpUeq_FST-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHrh0uP1g5WvGPqkhO1AvjP0fCrZ_V-zqkhO1AvjP0fCShH3J_wqUguE0qqriWiMa4MLYWtTpUJKayEa-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgH96bLjoIIR3nLq8S6jKvjP0fCE-p5OOwqUguE0qqriWiMa4MLYWtTpUyYNxiRYdtQF_BRXxdF091jfP_W_ukPY2DRgH5Dyr-0r4wWrtx99SiPvjP0fC4Yk11ywqUguEiMa4MLYWtTpUEXkiGj-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHVTBQtyqkvNmNvjP0fCYyebfpLDeiKfvjP0fCxuT-zig5WvGPwqUguE0qqriWiMa4MLYWtTpUh7W1Nn-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHJQZTylXRuCt4vjP0fChgcpN0wqUguE0qqriWiMa4MLIWZv7SYWtTpU4Yg0RW-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgH8XwQO8r4wWrtqkhO1AvjP0fCwE6g6zr4wWrtx99SiPvjP0fC2QmBZvLDeiKfvjP0fCtzrKzQiMa4MLYWtTpUi__Uq3-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHv3AtI6IIR3nLqkhO1AvjP0fCcBRTfDr4wWrtEMnzWbvjP0fCuZfs-CwqUguE0qqriWiMa4MLYWtTpUipIDgFYdtQF_BRXxdF091jfP_W_ukPY2DRgHOc9z8gr4wWrtqkhO1AvjP0fCHKE15Er4wWrtq8S6jKvjP0fCxleM7Lr4wWrtEMnzWbvjP0fCtzrKzQiMa4MLx7kD2P-GgrcqBRXxdF091jfP_W_ukPY2DRgHcm2ICTg5WvGPwqUguE0qqriWiMa4ML-DV2HfoQDzu4npweEfBRXxdF091jfP_W_ukPus7ViBYWtTpUuVMFsQ-44g_CMvD2FgBRXxdF091jfP_W_ukPY2DRgHGpaalMY_5Riq_6zMVyaqJQA_wqUguE-YEkMKiMa4MLtSKVonx7kD2Pa3rIrdBRXxdF091jfP_W_ukPY2DRgH-JuoU3wqUguEPvif1aiMa4MLx7kD2P-44g_CVGYJ4gBRXxdF091jfP_W_ukPY2DRgH5yNORVg5WvGPwqUguEiMa4MLrS4x7zoQDzu4wf_orpBRXxdF091jfP_W_ukPAQW5mKx7kD2P-44g_CgZXBHxBRXxdF091jfP_W_ukPY2DRgHl34sOcwqUguExZCbFOx5P-NdiMa4MLp3Q1__oQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4LE2pEGBRXxdF091jfP_W_ukPoQDzu4a3rIrdBRXxdF091jfP_W_ukPnlx99AoQDzu4wf_orpBRXxdF091jfP_W_ukPoQDzu4hXgZ90BRXxdF091jfP_W_ukPx7kD2P-44g_Cwf_orpBRXxdF091jfP_W_ukPY2DRgHvofnZKwqUguEiMa4MLyIfhwn",
+    "at": [
+     "4-8,13-16",
+     "4-8,17-19",
+     "88-92,97-100",
+     "88-92,101-104",
+     "88-92,105-107",
+     "110-113,118-121,126",
+     "110-113,122-126",
+     "88,130-133,137-140",
+     "88,130-133,141-144",
+     "88,130-133,145-148"
+    ],
+    "other": {
+     "ab-3": "162-184",
+     "ohne-termin": "24-87,151-161,185-271"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

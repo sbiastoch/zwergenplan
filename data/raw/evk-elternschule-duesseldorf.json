@@ -1,0 +1,612 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://app1.edoobox.com/ES-EVK/?edref=esevk": {
+   "events": [
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Babymassage, 3 Einheiten ab 12.01.2027 (Di 11:30)",
+     "summary": "Eltern lernen, ihr Baby mit einfachen Massagegriffen zu berühren und zu entspannen. Der Kurs umfasst drei Einheiten.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "availability": {
+      "status": "wenige",
+      "note": "2 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:30",
+      "from": "2027-01-12",
+      "count": 3
+     }
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Babymassage, 3 Einheiten ab 02.02.2027 (Di 11:30)",
+     "summary": "Eltern lernen, ihr Baby mit einfachen Massagegriffen zu berühren und zu entspannen. Der Kurs umfasst drei Einheiten.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "6 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:30",
+      "from": "2027-02-02",
+      "count": 3
+     }
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Babymassage, 3 Einheiten ab 02.03.2027 (Di 11:30)",
+     "summary": "Eltern lernen, ihr Baby mit einfachen Massagegriffen zu berühren und zu entspannen. Der Kurs umfasst drei Einheiten.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "5 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:30",
+      "from": "2027-03-02",
+      "count": 3
+     }
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Babymassage, 3 Einheiten ab 06.04.2027 (Di 11:30)",
+     "summary": "Eltern lernen, ihr Baby mit einfachen Massagegriffen zu berühren und zu entspannen. Der Kurs umfasst drei Einheiten.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "6 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:30",
+      "from": "2027-04-06",
+      "count": 3
+     }
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Babymassage, 3 Einheiten ab 27.04.2027 (Di 11:30)",
+     "summary": "Eltern lernen, ihr Baby mit einfachen Massagegriffen zu berühren und zu entspannen. Der Kurs umfasst drei Einheiten.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "6 Plätze frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:30",
+      "from": "2027-04-27",
+      "count": 3
+     }
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mom-Yoga mit Baby (Do 11:45, ab 07.01.2027)",
+     "summary": "Yoga für Mütter, das Baby ist im Kurs dabei. Die Termine laufen wöchentlich weiter.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "87,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "5 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T11:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mom-Yoga mit Baby (Di 09:45, ab 19.01.2027)",
+     "summary": "Yoga für Mütter, das Baby ist im Kurs dabei. Die Termine laufen wöchentlich weiter.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "140,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "5 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-19T09:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Aug./Sept. 2026 (Mo 9:15)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für Babys im ersten Lebensjahr, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "175,00 – 200,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T09:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Okt./Nov. 2026 (Mo 11:00)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für sehr junge Babys, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "175,00 – 200,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T11:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Juni/Juli 2026 (Fr 9:30)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für Babys im ersten Lebensjahr, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "2 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-08T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Aug. bis Mitte Okt. 2026 (Fr 11:15)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für Babys im ersten Lebensjahr, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 – 180,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-08T11:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Okt. bis Mitte Nov. 2026 (Mo 12:45)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für junge Babys, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 – 180,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "3 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T12:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Juli bis Sept. 2026 (Mo 14:30)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für Babys im ersten Lebensjahr, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 – 180,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "8 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T14:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Mit allen Sinnen – Babys geb. Nov./Dez. 2026 (Fr 9:30, ab März)",
+     "summary": "Sinnesanregende Spiel- und Bewegungsangebote für sehr junge Babys, gemeinsam mit einer Begleitperson. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "157,50 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 4
+     },
+     "availability": {
+      "status": "frei",
+      "note": "6 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-19T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Krabbelkäferchen – Babys geb. Feb. bis Apr. 2026 (Mo 9:00)",
+     "summary": "Gruppe für Babys im Krabbelalter mit einer Begleitperson, mit Bewegung und Spielanregungen. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "136,00 – 160,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 11
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Krabbelkäferchen – Babys geb. Jan. bis Apr. 2026 (Mo 10:45)",
+     "summary": "Gruppe für Babys im Krabbelalter mit einer Begleitperson, mit Bewegung und Spielanregungen. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "136,00 – 160,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-11T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Krabbelkäferchen – Babys geb. Mai/Juni 2026 (Mi 9:30)",
+     "summary": "Gruppe für Babys im Krabbelalter mit einer Begleitperson, mit Bewegung und Spielanregungen. Anmeldung über die Buchungsseite.",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "136,00 – 160,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "4 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evk-elternschule-duesseldorf",
+     "venueId": "evk-elternschule-duesseldorf",
+     "title": "Musik erleben – 9 bis 15 Monate (Di 15:00)",
+     "summary": "Musikalische Mitmach-Angebote für Babys und Kleinkinder von 9 bis 15 Monaten, gemeinsam mit einer Begleitperson.",
+     "topics": [
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75,00 EUR",
+     "url": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "sourceUrl": "https://app1.edoobox.com/ES-EVK/?edref=esevk",
+     "category": "musik",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 15
+     },
+     "availability": {
+      "status": "frei",
+      "note": "6 Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T15:00"
+       }
+      ]
+     },
+     "openEnd": true
+    }
+   ],
+   "inputHash": "126206ec9b8c728f5c039d203016e722df071e3dbf93c944fbcfc03b411af2e3",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "6b8109a9d8dd119e",
+    "lines": "tp4Un4wB7KFTQjXLQirRBaUsb0tmEh4jIlnmSyJ3d9meUdzla1HUMdVEZ8YwTslZn8i9iZFv5in6ZZVdfN8z9co490KRV3XelADxshoKuutq1HNeOilpbAea1HNeOiu39vj-a4ayc_CwfxIglsjGijp0KcZ3XipFQAf7fizMa2hHCLDok3fVFby4TrE4hnN3KTS6KppPMupRkTWILTmIMpHmkg5BPH1XYcuzPF-CA-_meCiTLDRMH3GVgeJ9UDGyNzUvKoekWQMoMor6flZMGwhW4L_meCiTLDRMH3eQJpm-UDGyNzUvKoekWQMoMor6flZM3oT0JOrpLw38LDRMH3X-zrZv7a4K8pUvKoek6r8W4mr6flZM0hiJ0kU_oWQ7LDRMH3X-zrZv7a4K8pUvKoek6r8W4mr6flZMVL4ChPmrYMd_LDRMH3TgdAhWUDGyNzUvKoek6r8W4mr6flZMS9Z0BlPx8RIsLDRMH3TgdAhWUDGyNzUvKoek6r8W4mr6flZMTYdxvBpCB61FLDRMH3TgdAhWUDGyNzUvKoek6r8W4mr6flZMCgxmZRyf6e72LDRMH3LGJCMsUDGyNzUvKoek6r8W4mr6flZMCWGZuEe60bFaLDRMH35_bAEXUDGyNzUvKoek6r8W4mr6flZMwh0yZLU3vbfELDRMH35_bAEXUDGyNzUvKoek6r8W4mr6flZM7K_16MXLfjFbLDRMH37y0SfeUDGyNzUvKoek6r8W4mr6flZM6Ihxnt4hGzLdLDRMH3GVgeJ9UDGyNzUvKoek6r8W4mr6flZM-BKbY1CEajMQLDRMH3eQJpm-UDGyNzUvKoek6r8W4mr6flZMQQWlzyZs1ZSXLDRMH3LGJCMsUDGyNzUvKoek6r8W4mr6flZM3GlXJn-6KzcGLDRMH3SkTcFTUDGyNzUvKoek6r8W4mr6flZMpJKA26y4YfMMLDRMH3GVgeJ9UDGyNzUvKoek6r8W4mr6flZMWzMuQw1KJF0FLDRMH3SkTcFTUDGyNzUvKoek6r8W4mr6flZMC6oQpuoCSnGVLDRMH3SkTcFTUDGyNzUvKoek6r8W4mr6flZMmDVjNlvzKNRsLDRMH3SkTcFTUDGyNzUvKoek6r8W4mr6flZM-E7jvEVwgz8dLDRMH3GVgeJ9UDGyNzUvKoek6r8W4mr6flZMa9UURWdW3hwoLDRMH3GVgeJ9UDGyNzUvKoek6r8W4mr6flZM78vcUfU3vbfELDRMH3GVgeJ9UDGyNzUvKoekmeUdzlONPHBbr6flZMvHwN3yvzKNRsLDRMH3SkTcFTUDGyNzUvKoekmeUdzlONPHBbr6flZMz2jjPA50PhgBLDRMH3SkTcFTUDGyNzUvKoekmeUdzlONPHBbr6flZMVXBcJChakfztLDRMH3SkTcFTUDGyNzUvKoekmeUdzlONPHBbr6flZMFQ6WQPRv3qPDLDRMH3X-zrZv7a4K8pUvKoekVEZ8Ywr6flZMoiwswPRv3qPDLDRMH3TgdAhW7a4K8pUvKoekVEZ8Ywr6flZMpUKk7_6XWU6uLDRMH3a4ayc_UDGyNzUvKoekVEZ8Ywr6flZMuFVC9L6XWU6uLDRMH3SyJ3d9UDGyNzUvKoekVEZ8Ywr6flZM7j8djbIr3eJOLDRMH31HNeOiUDGyNzUvKoekVEZ8Ywr6flZMy9DZRfIr3eJOLDRMH35_bAEXUDGyNzUvKoekVEZ8Ywr6flZM0BqJA3d_lOwvLDRMH3TgdAhWUDGyNzUvKoekVEZ8Ywr6flZMLF32VKiQZhITLDRMH3SyJ3d9UDGyNzUvKoekVEZ8Ywr6flZMj37lsPN2daBjLDRMH35_bAEXUDGyNzUvKoekVEZ8Ywr6flZMkKa0epUmOP1rLDRMH37y0SfeUDGyNzUvKoekVEZ8Ywr6flZMMy8HMtjF5d54LDRMH37y0SfeUDGyNzUvKoekVEZ8Ywr6flZMqjj57J9hDA44LDRMH37y0SfeUDGyNzUvKoekVEZ8Ywr6flZM_zuM6TRv3qPDLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZM7P_oxDRv3qPDLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZMgT-cUWRv3qPDLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZMSOT7oaRv3qPDLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZMn9jcClRv3qPDLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZMbUOQuosjSKIGLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZMeMp4UusjSKIGLDRMH3X-zrZv7a4K8pUvKoeki9iZFvr6flZMq-QvhysjSKIGLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMt41Dqh7yaakqLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMDwlOsu7yaakqLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMr6nP3c20feu_LDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMUHQ5uj20feu_LDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMjBLU4F-jpVFbLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMfF8KmE-jpVFbLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMZQyWPBdRhG0MLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZM6-AQuOdRhG0MLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZM9sjZhaRr_w9tLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMufhHS3Rr_w9tLDRMH3a4ayc_UDGyNzUvKoeki9iZFvr6flZMzNJeINmrYMd_stVYIZSyJ3d9UDGyNzUvKoekGp-yHkr6flZMjkCPoqyf6e72stVYIZ5_bAEXUDGyNzUvKoekGp-yHkr6flZMYrrznSXLfjFbstVYIZSkTcFTUDGyNzUvKoekGp-yHkr6flZMTXCEv44hGzLdDjVV_TSkTcFTUDGyNzUvKoekGQOHFwr6flZMUGvyEVEY7v5dDjVV_TSkTcFTUDGyNzUvKoekGQOHFwr6flZMU3lBTM5CkvBBDjVV_TSkTcFTUDGyNzUvKoekGQOHFwr6flZMjkuz5miouQs1DjVV_TSkTcFTUDGyNzUvKoekGQOHFwr6flZMiYAN7KACFeZDN3CiaB5_bAEXUDGyNzUvKoekI9Zx17r6flZMUM9IVctYLrP-N3CiaB7y0SfeUDGyNzUvKoekI9Zx17r6flZMZduNe7CzUVchN3CiaBGVgeJ9UDGyNzUvKoekI9Zx17r6flZMQxmwczpkpHxdN3CiaBSkTcFTUDGyNzUvKoekI9Zx17r6flZM8hfZAQACFeZDb1lyYjSyJ3d9UDGyNzUvKoekVmUsKWr6flZMjJPQG2pkpHxdb1lyYj7y0SfeUDGyNzUvKoekVmUsKWr6flZMAKt8FA2KrdwXb1lyYj7y0SfeUDGyNzUvKoekVmUsKWr6flZM4uXO0q4qDoxzb1lyYj7y0SfeUDGyNzUvKoekVmUsKWr6flZMHyu00E7yaakqLDRMH3a4ayc_UDGyNzUvKoekT4eEVJr6flZMxz7GTfSg6thmLDRMH3SkTcFTUDGyNzUvKoekT4eEVJr6flZMfTiQP1d_lOwvUzjdTvLGJCMsUDGyNzUvKoekZk7QLYr6flZM41NQGlsjSKIGOKVOWa1HNeOi7a4K8pUvKoekXnzHh0r6flZMDOBVKK20feu_DpF6SaSyJ3d9UDGyNzUvKoekXnzHh0r6flZMfIUYSUtYLrP-OKVOWaSkTcFTUDGyNzUvKoekXnzHh0r6flZMwbv6QVh9YMT3abMSjBX-zrZv7a4K8pUvKoekbiooZrXH3pQDr6flZM_JI-sph9YMT3OKVOWaX-zrZv7a4K8pUvKoekbiooZrSXF1Vrr6flZMVSqF-9muYTUEOKVOWaX-zrZv7a4K8pUvKoekbiooZrr6flZMUOjv8W7yaakqLDRMH31HNeOiUDGyNzUvKoekbiooZryqyAUDr6flZM2Ufayjd_lOwvabMSjB1HNeOiUDGyNzUvKoekbiooZrXH3pQDr6flZMBkQBxVd_lOwvOKVOWaTgdAhWUDGyNzUvKoekbiooZrSXF1Vrr6flZMXUIdT5d_lOwvOKVOWaSkTcFTUDGyNzUvKoekbiooZrr6flZMQW_ua8d_lOwvOKVOWaX-zrZv7a4K8pUvKoekbiooZrr6flZMvHywGW1Bd5EeOKVOWaX-zrZv7a4K8pUvKoekbiooZrr6flZMBWZ2i6h9YMT3OKVOWaX-zrZvUvKoekcyb79yr6flZMuLaqywd_lOwvOKVOWa7y0SfeUDGyNzUvKoekcyb79yr6flZMLKL8atAEsolaLDRMH3SyJ3d9UDGyNzUvKoeksTjMW_r6flZM0QGlfQsjSKIGOKVOWa7y0SfeUDGyNzUvKoekPKkkYPr6flZMPUb2ki20feu_DpF6Sa7y0SfeUDGyNzUvKoekPKkkYPr6flZMHoyF_m7yaakq-fU2j81HNeOiUDGyNzUvKoekmidSwsr6flZMwneDWY9Qqf1S-fU2j85_bAEXUDGyNzUvKoekmidSwsr6flZM33AGEevDL98N-fU2j87y0SfeUDGyNzUvKoekmidSwsr6flZM2IM2PKSg6thm-fU2j85_bAEXUDGyNzUvKoekmidSwsr6flZMoil3w5xjNt3K-fU2j85_bAEXUDGyNzUvKoekmidSwsr6flZMl1lcns57LLxeGMLf1ka4ayc_7a4K8pUvKoekEbRgJxr6flZMrHsbskmFTAf7zL83drTgdAhW7a4K8pUvKoekEbRgJxr6flZMmvPAxjmFTAf7zL83drX-zrZv7a4K8pUvKoekEbRgJxr6flZMR2ygg9AEsolaGMLf1kX-zrZv7a4K8pUvKoekEbRgJxr6flZM_2Lyn2AEsolaGMLf1kX-zrZv7a4K8pUvKoekEbRgJxr6flZMySjkGI683Y54zhImwN1HNeOiUDGyNzUvKoekEbRgJxr6flZMJUVH2H683Y54unFtaqX-zrZv7a4K8pUvKoekEbRgJxr6flZML2PUgGAEsolaunFtaqTgdAhWUDGyNzUvKoekEbRgJxr6flZMwSEIHfAEsolaunFtaqLGJCMsUDGyNzUvKoekEbRgJxr6flZMugoENB2ROSyhzhImwN5_bAEXUDGyNzUvKoekEbRgJxr6flZMyHeFfEAEsolae-Tr7JX-zrZv7a4K8pUvKoekWdw9xtr6flZMr3Jdj6AEsolae-Tr7JX-zrZv7a4K8pUvKoekWdw9xtr6flZMKlfrqFIr3eJOe-Tr7JSyJ3d9UDGyNzUvKoekWdw9xtr6flZMODMj_p7yaakq-fU2j85_bAEXUDGyNzUvKoekgNUI72r6flZMT-Un2wAEsolasuo5-RX-zrZv7a4K8pUvKoeksXtUUNr6flZMZUhBiQRr_w9tsuo5-RX-zrZv7a4K8pUvKoeksXtUUNr6flZM131HZSvom0iDh9kQ7OGVgeJ9UDGyNzUvKoeku39vj-r6flZMW3eY0D2ROSyhh9kQ7OSkTcFTUDGyNzUvKoeku39vj-r6flZMZ1iFxtUmOP1rDQZmfR5_bAEXUDGyNzUvKoekz3sE7Nr6flZM",
+    "at": [
+     "767-774",
+     "775-782",
+     "783-790",
+     "791-798",
+     "799-806",
+     "751-758",
+     "759-766",
+     "831-838",
+     "839-846",
+     "847-854",
+     "855-862",
+     "863-870",
+     "871-878",
+     "879-886",
+     "887-894",
+     "895-902",
+     "903-910",
+     "911-918"
+    ],
+    "other": {
+     "ohne-kind": "39-650,660-685,695-750,919-958",
+     "vorbei": "651-659,807-830",
+     "ohne-termin": "686-694"
+    },
+    "doubts": 1
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

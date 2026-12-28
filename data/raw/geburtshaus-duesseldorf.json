@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://ghd.hebamio.de/kursliste/17": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/17: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://ghd.hebamio.de/kursliste/25": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/25: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://ghd.hebamio.de/kursliste/15": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/15: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://ghd.hebamio.de/kursliste/16": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/16: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://ghd.hebamio.de/kursliste/18": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/18: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://ghd.hebamio.de/kursliste/11": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/11: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  },
+  "seite:https://ghd.hebamio.de/kursliste/13": {
+   "events": [],
+   "status": "fehler",
+   "reason": "https://ghd.hebamio.de/kursliste/13: robots.txt nicht erreichbar (fetch failed)",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "failingSince": "2026-12-28T23:04:11+01:00",
+   "klasse": "voruebergehend",
+   "klasseSince": "2026-12-28T23:04:11+01:00"
+  }
+ }
+}

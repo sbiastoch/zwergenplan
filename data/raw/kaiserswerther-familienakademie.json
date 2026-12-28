@@ -1,0 +1,1934 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10": {
+   "events": [
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker I (10–17 Monate), Start 09.11.26",
+     "summary": "Musizieren und Singen mit Rasseln, Trommeln und Kniereiterspielen für Eltern mit Kindern von 10 bis 17 Monaten. Die Termine reichen bis Ende Januar 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "43,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "musik",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 17
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-09T14:45",
+        "end": "2026-11-09T15:45"
+       },
+       {
+        "start": "2026-12-07T14:45",
+        "end": "2026-12-07T15:45"
+       },
+       {
+        "start": "2027-01-18T14:45",
+        "end": "2027-01-18T15:45"
+       },
+       {
+        "start": "2027-01-25T14:45",
+        "end": "2027-01-25T15:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker II (1,5–2,5 Jahre), Start 09.11.26",
+     "summary": "Musizieren und Singen mit Rasseln, Trommeln und Liedern für Eltern mit Kindern von 1,5 bis 2,5 Jahren. Die Termine reichen bis Ende Januar 2027.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "43,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/26-3526",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-09T15:45",
+        "end": "2026-11-09T16:45"
+       },
+       {
+        "start": "2026-12-07T15:45",
+        "end": "2026-12-07T16:45"
+       },
+       {
+        "start": "2027-01-18T15:45",
+        "end": "2027-01-18T16:45"
+       },
+       {
+        "start": "2027-01-25T15:45",
+        "end": "2027-01-25T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. Juni–Aug 26), Mo 11:45",
+     "summary": "Begleitung im ersten Lebensjahr mit Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern unter Anleitung.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/26-3016",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-30T11:45",
+        "end": "2026-11-30T13:15"
+       },
+       {
+        "start": "2026-12-07T11:45",
+        "end": "2026-12-07T13:15"
+       },
+       {
+        "start": "2026-12-14T11:45",
+        "end": "2026-12-14T13:15"
+       },
+       {
+        "start": "2027-01-11T11:45",
+        "end": "2027-01-11T13:15"
+       },
+       {
+        "start": "2027-01-18T11:45",
+        "end": "2027-01-18T13:15"
+       },
+       {
+        "start": "2027-01-25T11:45",
+        "end": "2027-01-25T13:15"
+       },
+       {
+        "start": "2027-02-01T11:45",
+        "end": "2027-02-01T13:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. Juni–Aug 26), Mo 10:00",
+     "summary": "Begleitung im ersten Lebensjahr mit Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern unter Anleitung.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "95,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/26-3021",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "fast ausgebucht"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-11-30T10:00",
+        "end": "2026-11-30T11:30"
+       },
+       {
+        "start": "2026-12-07T10:00",
+        "end": "2026-12-07T11:30"
+       },
+       {
+        "start": "2026-12-14T10:00",
+        "end": "2026-12-14T11:30"
+       },
+       {
+        "start": "2027-01-11T10:00",
+        "end": "2027-01-11T11:30"
+       },
+       {
+        "start": "2027-01-18T10:00",
+        "end": "2027-01-18T11:30"
+       },
+       {
+        "start": "2027-01-25T10:00",
+        "end": "2027-01-25T11:30"
+       },
+       {
+        "start": "2027-02-01T10:00",
+        "end": "2027-02-01T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. März–Mai 26), Di 13:30",
+     "summary": "Begleitung im ersten Lebensjahr mit Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern unter Anleitung.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "109,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Maerz-Mai-2026/26-3007",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-01T13:30",
+        "end": "2026-12-01T15:00"
+       },
+       {
+        "start": "2026-12-08T13:30",
+        "end": "2026-12-08T15:00"
+       },
+       {
+        "start": "2026-12-15T13:30",
+        "end": "2026-12-15T15:00"
+       },
+       {
+        "start": "2027-01-12T13:30",
+        "end": "2027-01-12T15:00"
+       },
+       {
+        "start": "2027-01-19T13:30",
+        "end": "2027-01-19T15:00"
+       },
+       {
+        "start": "2027-01-26T13:30",
+        "end": "2027-01-26T15:00"
+       },
+       {
+        "start": "2027-02-02T13:30",
+        "end": "2027-02-02T15:00"
+       },
+       {
+        "start": "2027-02-09T13:30",
+        "end": "2027-02-09T15:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Rückbildungsgymnastik (mit Baby), Di 09:15",
+     "summary": "Sanfte Kräftigung von Beckenboden und Bauchmuskulatur für Frauen nach der Geburt; das Baby darf mitkommen. Einstieg 6 bis 8 Wochen nach der Geburt möglich.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "104,20 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildungsgymnastik/26-2106",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-08T09:15",
+        "end": "2026-12-08T10:15"
+       },
+       {
+        "start": "2026-12-15T09:15",
+        "end": "2026-12-15T10:15"
+       },
+       {
+        "start": "2027-01-12T09:15",
+        "end": "2027-01-12T10:15"
+       },
+       {
+        "start": "2027-01-19T09:15",
+        "end": "2027-01-19T10:15"
+       },
+       {
+        "start": "2027-01-26T09:15",
+        "end": "2027-01-26T10:15"
+       },
+       {
+        "start": "2027-02-02T09:15",
+        "end": "2027-02-02T10:15"
+       },
+       {
+        "start": "2027-02-09T09:15",
+        "end": "2027-02-09T10:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Elternstart NRW (Babys im 1. Lebensjahr), Start 09.12.26",
+     "summary": "Kostenloser Treff mit einer Hebamme für Eltern mit Babys: Austausch über Stillen, Schlafen und die neue Familiensituation, dazu erste Spiel- und Bewegungsanregungen. Pro Kind einmal nutzbar.",
+     "topics": [
+      "elterntreff",
+      "hebamme"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei (0,00 €)",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/26-E-1206",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-09T13:00",
+        "end": "2026-12-09T14:30"
+       },
+       {
+        "start": "2026-12-16T13:00",
+        "end": "2026-12-16T14:30"
+       },
+       {
+        "start": "2027-01-13T13:00",
+        "end": "2027-01-13T14:30"
+       },
+       {
+        "start": "2027-01-20T13:00",
+        "end": "2027-01-20T14:30"
+       },
+       {
+        "start": "2027-01-27T13:00",
+        "end": "2027-01-27T14:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove (Rückbildung mit Babymassage), ab 07.01.27",
+     "summary": "Rückbildungsgymnastik für Mütter nach der Geburt, kombiniert mit einer Babymassage. Das Baby ist dabei; Handtuch und Babyöl mitbringen.",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "119,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2211",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T11:15",
+        "end": "2027-01-07T12:30"
+       },
+       {
+        "start": "2027-01-14T11:15",
+        "end": "2027-01-14T12:30"
+       },
+       {
+        "start": "2027-01-21T11:15",
+        "end": "2027-01-21T12:30"
+       },
+       {
+        "start": "2027-01-28T11:15",
+        "end": "2027-01-28T12:30"
+       },
+       {
+        "start": "2027-02-04T11:15",
+        "end": "2027-02-04T12:30"
+       },
+       {
+        "start": "2027-02-11T11:15",
+        "end": "2027-02-11T12:30"
+       },
+       {
+        "start": "2027-02-18T11:15",
+        "end": "2027-02-18T12:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP® (Babys geb. Mai–Juli 2026), ab 07.01.27",
+     "summary": "Prager-Eltern-Kind-Programm mit Spiel-, Bewegungs- und Sinnesanregungen für Eltern und Babys im ersten Lebensjahr, mit Erfahrungsaustausch.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "115,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3111",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T09:00",
+        "end": "2027-01-07T10:30"
+       },
+       {
+        "start": "2027-01-14T09:00",
+        "end": "2027-01-14T10:30"
+       },
+       {
+        "start": "2027-01-21T09:00",
+        "end": "2027-01-21T10:30"
+       },
+       {
+        "start": "2027-01-28T09:00",
+        "end": "2027-01-28T10:30"
+       },
+       {
+        "start": "2027-02-04T09:00",
+        "end": "2027-02-04T10:30"
+       },
+       {
+        "start": "2027-02-11T09:00",
+        "end": "2027-02-11T10:30"
+       },
+       {
+        "start": "2027-02-18T09:00",
+        "end": "2027-02-18T10:30"
+       },
+       {
+        "start": "2027-02-25T09:00",
+        "end": "2027-02-25T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP® (Babys geb. Okt.–Dez. 2026), ab 07.01.27",
+     "summary": "Prager-Eltern-Kind-Programm mit Spiel-, Bewegungs- und Sinnesanregungen für Eltern und Babys im ersten Lebensjahr, mit Erfahrungsaustausch.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "115,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3121",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T10:30",
+        "end": "2027-01-07T12:00"
+       },
+       {
+        "start": "2027-01-14T10:30",
+        "end": "2027-01-14T12:00"
+       },
+       {
+        "start": "2027-01-21T10:30",
+        "end": "2027-01-21T12:00"
+       },
+       {
+        "start": "2027-01-28T10:30",
+        "end": "2027-01-28T12:00"
+       },
+       {
+        "start": "2027-02-04T10:30",
+        "end": "2027-02-04T12:00"
+       },
+       {
+        "start": "2027-02-11T10:30",
+        "end": "2027-02-11T12:00"
+       },
+       {
+        "start": "2027-02-18T10:30",
+        "end": "2027-02-18T12:00"
+       },
+       {
+        "start": "2027-02-25T10:30",
+        "end": "2027-02-25T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP® (Babys geb. Sept.–Nov. 2026), ab 07.01.27",
+     "summary": "Prager-Eltern-Kind-Programm mit Spiel-, Bewegungs- und Sinnesanregungen für Eltern und Babys im ersten Lebensjahr, mit Erfahrungsaustausch.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "115,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3131",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T12:15",
+        "end": "2027-01-07T13:45"
+       },
+       {
+        "start": "2027-01-14T12:15",
+        "end": "2027-01-14T13:45"
+       },
+       {
+        "start": "2027-01-21T12:15",
+        "end": "2027-01-21T13:45"
+       },
+       {
+        "start": "2027-01-28T12:15",
+        "end": "2027-01-28T13:45"
+       },
+       {
+        "start": "2027-02-04T12:15",
+        "end": "2027-02-04T13:45"
+       },
+       {
+        "start": "2027-02-11T12:15",
+        "end": "2027-02-11T13:45"
+       },
+       {
+        "start": "2027-02-18T12:15",
+        "end": "2027-02-18T13:45"
+       },
+       {
+        "start": "2027-02-25T12:15",
+        "end": "2027-02-25T13:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove (Rückbildung mit Babymassage), ab 12.01.27",
+     "summary": "Rückbildungsgymnastik für Mütter nach der Geburt, kombiniert mit einer Babymassage. Das Baby ist dabei; Handtuch und Babyöl mitbringen.",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "102,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2201",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-12T10:30",
+        "end": "2027-01-12T11:45"
+       },
+       {
+        "start": "2027-01-19T10:30",
+        "end": "2027-01-19T11:45"
+       },
+       {
+        "start": "2027-01-26T10:30",
+        "end": "2027-01-26T11:45"
+       },
+       {
+        "start": "2027-02-02T10:30",
+        "end": "2027-02-02T11:45"
+       },
+       {
+        "start": "2027-02-16T10:30",
+        "end": "2027-02-16T11:45"
+       },
+       {
+        "start": "2027-02-23T10:30",
+        "end": "2027-02-23T11:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung am Vormittag (1–2,5 Jahre), ab 13.01.27",
+     "summary": "Spiel-, Bewegungs- und Singangebote für Eltern mit Kindern von 1 bis 2,5 Jahren, mit Raum für freies Spiel und Austausch unter den Eltern.",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "72,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3301",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:30",
+        "end": "2027-01-13T11:00"
+       },
+       {
+        "start": "2027-01-20T09:30",
+        "end": "2027-01-20T11:00"
+       },
+       {
+        "start": "2027-01-27T09:30",
+        "end": "2027-01-27T11:00"
+       },
+       {
+        "start": "2027-02-03T09:30",
+        "end": "2027-02-03T11:00"
+       },
+       {
+        "start": "2027-02-24T09:30",
+        "end": "2027-02-24T11:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Mama Yoga mit Baby, ab 14.01.27",
+     "summary": "Yoga zur Kräftigung von Beckenboden, Rücken und Körpermitte für Mütter; das Baby bis 12 Monate darf mit. Einstieg in den laufenden Kurs ist jederzeit möglich.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "72,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2501",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T12:45",
+        "end": "2027-01-14T14:00"
+       },
+       {
+        "start": "2027-01-21T12:45",
+        "end": "2027-01-21T14:00"
+       },
+       {
+        "start": "2027-01-28T12:45",
+        "end": "2027-01-28T14:00"
+       },
+       {
+        "start": "2027-02-04T12:45",
+        "end": "2027-02-04T14:00"
+       },
+       {
+        "start": "2027-02-11T12:45",
+        "end": "2027-02-11T14:00"
+       },
+       {
+        "start": "2027-02-18T12:45",
+        "end": "2027-02-18T14:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 14.01.27",
+     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Das Baby darf mitgebracht werden.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "72,10 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8801",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-14T18:15",
+        "end": "2027-01-14T19:15"
+       },
+       {
+        "start": "2027-01-21T18:15",
+        "end": "2027-01-21T19:15"
+       },
+       {
+        "start": "2027-01-28T18:15",
+        "end": "2027-01-28T19:15"
+       },
+       {
+        "start": "2027-02-04T18:15",
+        "end": "2027-02-04T19:15"
+       },
+       {
+        "start": "2027-02-11T18:15",
+        "end": "2027-02-11T19:15"
+       },
+       {
+        "start": "2027-02-18T18:15",
+        "end": "2027-02-18T19:15"
+       },
+       {
+        "start": "2027-02-25T18:15",
+        "end": "2027-02-25T19:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Babymassage für Väter, ab 17.01.27",
+     "summary": "Babymassage und Austausch für Väter mit Babys in den ersten Monaten, dazu erste Spiel- und Bewegungsangebote. Babyöl und Babydecke mitbringen.",
+     "topics": [
+      "babymassage",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "73,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babymassage-fuer-Vaeter/27-3061",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-17T13:30",
+        "end": "2027-01-17T15:00"
+       },
+       {
+        "start": "2027-01-23T13:30",
+        "end": "2027-01-23T15:00"
+       },
+       {
+        "start": "2027-01-31T13:30",
+        "end": "2027-01-31T15:00"
+       },
+       {
+        "start": "2027-02-06T13:30",
+        "end": "2027-02-06T15:00"
+       },
+       {
+        "start": "2027-02-14T13:30",
+        "end": "2027-02-14T15:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Vater-Kind-Turnen (1–2,5 Jahre), ab 17.01.27",
+     "summary": "Turnen, Klettern und Kreisspiele für Väter mit Kindern von 1 bis 2,5 Jahren, mit Austausch unter den Vätern.",
+     "topics": [
+      "eltern-kind-turnen",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "49,00 €",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3321",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-17T15:15",
+        "end": "2027-01-17T16:15"
+       },
+       {
+        "start": "2027-01-23T15:15",
+        "end": "2027-01-23T16:15"
+       },
+       {
+        "start": "2027-01-31T15:15",
+        "end": "2027-01-31T16:15"
+       },
+       {
+        "start": "2027-02-06T15:15",
+        "end": "2027-02-06T16:15"
+       },
+       {
+        "start": "2027-02-14T15:15",
+        "end": "2027-02-14T16:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Elternstart NRW (Babys im 1. Lebensjahr), ab 20.01.27",
+     "summary": "Kostenloser Treff mit einer Hebamme für Eltern mit Babys: Austausch über Stillen, Schlafen und die neue Familiensituation, dazu erste Spiel- und Bewegungsanregungen. Pro Kind einmal nutzbar.",
+     "topics": [
+      "elterntreff",
+      "hebamme"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei (0,00 €)",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1201",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T11:30",
+        "end": "2027-01-20T13:00"
+       },
+       {
+        "start": "2027-01-27T11:30",
+        "end": "2027-01-27T13:00"
+       },
+       {
+        "start": "2027-02-03T11:30",
+        "end": "2027-02-03T13:00"
+       },
+       {
+        "start": "2027-02-10T11:30",
+        "end": "2027-02-10T13:00"
+       },
+       {
+        "start": "2027-02-17T11:30",
+        "end": "2027-02-17T13:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Offener Eltern-Kind-Treff (Babys im 1. Lebensjahr)",
+     "summary": "Offener Treff für Eltern mit Babys im ersten Lebensjahr zum Austausch und Ankommen. Jeder Termin wird einzeln gebucht.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei bzw. Anmeldung möglich, je Termin"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-20T13:15"
+       },
+       {
+        "start": "2027-01-27T13:15"
+       },
+       {
+        "start": "2027-02-03T13:15"
+       },
+       {
+        "start": "2027-02-17T13:15"
+       },
+       {
+        "start": "2027-02-24T13:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker I (10–17 Monate), ab 01.02.27",
+     "summary": "Musizieren und Singen mit Rasseln, Trommeln und Kniereiterspielen für Eltern mit Kindern von 10 bis 17 Monaten.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "musik",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 17
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-01T14:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Kleine Klangentdecker II (1,5–2,5 Jahre), ab 01.02.27",
+     "summary": "Musizieren und Singen mit Rasseln, Trommeln und Liedern für Eltern mit Kindern von 1,5 bis 2,5 Jahren.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-01T15:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Baby satt & zufrieden – kostenlose Beratung zu Stillen, Flasche und Beikost",
+     "summary": "Kostenlose Beratung zu Stillen, Flasche und Beikost für Eltern mit Babys. Einzeltermine, jeweils mit Anmeldung.",
+     "topics": [
+      "beratung",
+      "beikost"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich bzw. Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-02T16:45"
+       },
+       {
+        "start": "2027-03-02T16:45"
+       },
+       {
+        "start": "2027-04-06T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. Juni–Aug 26), ab 15.02.27",
+     "summary": "Begleitung im ersten Lebensjahr mit Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern unter Anleitung.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-15T11:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. März–Mai 26), ab 16.02.27",
+     "summary": "Begleitung im ersten Lebensjahr mit Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern unter Anleitung.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T13:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove (Rückbildung mit Babymassage), ab 25.02.27",
+     "summary": "Rückbildungsgymnastik für Mütter nach der Geburt, kombiniert mit einer Babymassage. Das Baby ist dabei.",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-25T11:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove (Rückbildung mit Babymassage), ab 02.03.27",
+     "summary": "Rückbildungsgymnastik für Mütter nach der Geburt, kombiniert mit einer Babymassage. Das Baby ist dabei.",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-02T10:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Mama Yoga mit Baby, ab 04.03.27",
+     "summary": "Yoga für Mütter zur Rückbildung und Kräftigung der Körpermitte; das Baby darf mitkommen.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T12:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP® (Babys geb. Mai–Juli 2026), ab 04.03.27",
+     "summary": "Prager-Eltern-Kind-Programm mit Spiel-, Bewegungs- und Sinnesanregungen für Eltern und Babys im ersten Lebensjahr, mit Erfahrungsaustausch.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP® (Babys geb. Okt.–Dez. 2026), ab 04.03.27",
+     "summary": "Prager-Eltern-Kind-Programm mit Spiel-, Bewegungs- und Sinnesanregungen für Eltern und Babys im ersten Lebensjahr, mit Erfahrungsaustausch.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T10:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "PEKiP® (Babys geb. Sept.–Nov. 2026), ab 04.03.27",
+     "summary": "Prager-Eltern-Kind-Programm mit Spiel-, Bewegungs- und Sinnesanregungen für Eltern und Babys im ersten Lebensjahr, mit Erfahrungsaustausch.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "Anmeldung auf Warteliste"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T12:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Beckenbodentraining (Beckenboden als Kraftquelle), ab 04.03.27",
+     "summary": "Kräftigung des Beckenbodens, Haltung und Atemübungen für Frauen nach der Rückbildung oder mit Beckenbodenbeschwerden. Das Baby darf mitgebracht werden.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-04T18:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Elternstart NRW (Babys im 1. Lebensjahr), ab 10.03.27",
+     "summary": "Kostenloser Treff mit einer Hebamme für Eltern mit Babys: Austausch über Stillen, Schlafen und die neue Familiensituation, dazu erste Spiel- und Bewegungsanregungen. Pro Kind einmal nutzbar.",
+     "topics": [
+      "elterntreff",
+      "hebamme"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenfrei (0,00 €)",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-10T11:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung am Vormittag (1–2,5 Jahre), ab 24.03.27",
+     "summary": "Spiel-, Bewegungs- und Singangebote für Eltern mit Kindern von 1 bis 2,5 Jahren, mit Raum für freies Spiel und Austausch unter den Eltern.",
+     "topics": [
+      "spielgruppe",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-24T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. Okt.–Dez. 2026), ab 06.04.27",
+     "summary": "Begleitung im ersten Lebensjahr mit Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern unter Anleitung.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-06T13:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Babymassage für Väter, ab 17.04.27",
+     "summary": "Babymassage und Austausch für Väter mit Babys in den ersten Monaten, dazu erste Spiel- und Bewegungsangebote. Babyöl und Babydecke mitbringen.",
+     "topics": [
+      "babymassage",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-17T13:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Vater-Kind-Turnen (1–2,5 Jahre), ab 17.04.27",
+     "summary": "Turnen, Klettern und Kreisspiele für Väter mit Kindern von 1 bis 2,5 Jahren, mit Austausch unter den Vätern.",
+     "topics": [
+      "eltern-kind-turnen",
+      "vaeter"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-17T15:15"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Gut durch's erste Lebensjahr (Babys geb. Juni–Aug. 2026)",
+     "summary": "Kurs für Eltern mit Babys im ersten Lebensjahr: Spiel- und Bewegungsanregungen, Singen und Austausch mit anderen Eltern.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-19T11:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Baby satt & zufrieden – kostenlose Beratung zu Stillen, Flasche und Beikost",
+     "summary": "Kostenlose Beratung rund um Stillen, Flaschennahrung und Beikost für Eltern mit Babys, an mehreren Terminen im Jahr.",
+     "topics": [
+      "beratung",
+      "beikost"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenlos",
+     "price": "kostenlos",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "babykurse",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-11T16:45"
+       },
+       {
+        "start": "2027-07-06T16:45"
+       },
+       {
+        "start": "2027-08-03T16:45"
+       },
+       {
+        "start": "2027-09-07T16:45"
+       },
+       {
+        "start": "2027-10-05T16:45"
+       },
+       {
+        "start": "2027-11-02T16:45"
+       },
+       {
+        "start": "2027-12-07T16:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Spiel & Bewegung am Vormittag (1–2,5 J.)",
+     "summary": "Spiel-, Bewegungs- und Sinnesangebote für Kinder von 1 bis 2,5 Jahren gemeinsam mit einem Elternteil, mit Kreisspielen und Kletterelementen.",
+     "topics": [
+      "bewegung",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-26T09:30"
+       },
+       {
+        "start": "2027-07-21T09:30"
+       },
+       {
+        "start": "2027-09-29T09:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove – Rückbildung mit Babymassage (dienstags)",
+     "summary": "Rückbildungsgymnastik für Mütter, danach Babymassage gemeinsam mit dem Baby. Der Kurs ist für Mütter einige Wochen nach der Geburt gedacht.",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-25T10:30"
+       },
+       {
+        "start": "2027-08-31T10:30"
+       },
+       {
+        "start": "2027-11-09T10:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "MamaFit & BabyLove – Rückbildung mit Babymassage (donnerstags)",
+     "summary": "Rückbildungsgymnastik für Mütter, danach Babymassage gemeinsam mit dem Baby. Der Kurs ist für Mütter einige Wochen nach der Geburt gedacht.",
+     "topics": [
+      "rueckbildung",
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T11:15"
+       },
+       {
+        "start": "2027-09-02T11:15"
+       },
+       {
+        "start": "2027-11-11T11:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Mama Yoga mit Baby",
+     "summary": "Yoga mit Baby zur Fortsetzung der Rückbildung: Kräftigung von Beckenboden und Rücken, Atem- und Entspannungsübungen. Einstieg in den laufenden Kurs jederzeit möglich.",
+     "topics": [
+      "yoga-mit-baby",
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-20T12:45"
+       },
+       {
+        "start": "2027-09-02T12:45"
+       },
+       {
+        "start": "2027-11-11T12:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "kaiserswerther-familienakademie",
+     "venueId": "kaiserswerther-familienakademie",
+     "title": "Beckenbodentraining – Beckenboden als Kraftquelle",
+     "summary": "Gezielte Übungen zur Kräftigung des Beckenbodens für Frauen nach der Rückbildung, mit Atem- und Entspannungstechniken. Das Baby darf mitgebracht werden.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kategorie/Das+Baby+ist+da/10",
+     "sourceUrl": "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kategorie/Das+Baby+ist+da/10",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Plätze frei"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-13T18:15"
+       },
+       {
+        "start": "2027-09-02T18:15"
+       },
+       {
+        "start": "2027-11-11T18:15"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "ad91e6c16ec1a05613a7412b8aef2a82dbb0fc6648990c15360c1e4457d78dc2",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "79432dd9b5678d67",
+    "lines": "KiRBx5wB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvyFeH6p5IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_PTZK5pHp1OBi55JwR9J2FHX5nuy-qH4rjDBpQ1iNy73Nez8edVyLKp0cwP4l_bfhV5_KpXFVHp1OBi55JwR9ZFAVl8nuy-qH4rjDBpQ1iNy7XO0GXRdVyLKpROlto99o07IhjXx1KIHp1OBiPSqbxpKliHYYnuy-qHXnKj25Q1iNy78gpD7UdVyLKp0cwP4l_bfhV5gAD1UHHp1OBi55JwR9EG65cSnuy-qH4rjDBpQ1iNy7dIuFrddVyLKpROlto99o07IhgAD1UHHp1OBi55JwR9P9eDHgnuy-qH4rjDBpQ1iNy7v2tHjHdVyLKp5n90sL9o07Ih_4SH99Hp1OBiPSqbxpamgVXAnuy-qH4rjDBpQ1iNy7-VMxXDdVyLKp0cwP4l_bfhV50jDz8LHp1OBiPSqbxpemTr7wnuy-qHXnKj25Q1iNy7T0k2ILdVyLKpROlto99o07IhC-WpuiHp1OBi9tMBMp2hbZ-2nuy-qH4rjDBpQ1iNy7CUifq_dVyLKpROlto99o07IhQNMB_hHp1OBiWZQzAijaeAOYnuy-qHXnKj25Q1iNy7HrqFkEdVyLKpROlto99o07IhkztdnhHp1OBiWZQzAiLRWueGnuy-qH4rjDBpQ1iNy7SBSeO8dVyLKp0cwP4l_bfhV5nU4KsYHp1OBiWZQzAiB5PVsSnuy-qH4rjDBpQ1iNy7eZp2DidVyLKpROlto99o07IhkbgVvhHp1OBiWZQzAiMrc_a8nuy-qH4rjDBpQ1iNy71dyd75dVyLKp0cwP4l_bfhV5QNMB_hHp1OBiPSqbxpDB7PSmnuy-qHXnKj25Q1iNy7GkaYqvdVyLKpROlto99o07IhYuDtx3Hp1OBi9tMBMp7QcmbSnuy-qH4rjDBpQ1iNy7xkX4fpdVyLKp0cwP4l_bfhV5Ws5yI_Hp1OBiWZQzAiChAl5Snuy-qHXnKj25Q1iNy7vpyRF4dVyLKp0cwP4l_bfhV5AldkQIHp1OBiWZQzAi8M7ktxnuy-qH4rjDBpQ1iNy7pmXHcgdVyLKpBg7q9I9o07IhufUaYRHp1OBiEphGNzlcdiUUnuy-qH4rjDBpQ1iNy7Uhr6kodVyLKpROlto99o07IhlD5HoQHp1OBiEphGNz5iHzYJnuy-qH4rjDBpQ1iNy7cRa-mxdVyLKpROlto99o07IhC-WpuiHp1OBi9tMBMpZeCWcxnuy-qH4rjDBpQ1iNy7G-3jjIdVyLKpROlto99o07IhsVkb7RHp1OBi9tMBMpYylqSDnuy-qHXnKj25Q1iNy7d95VrtdVyLKpROlto99o07IhmlFcRZHp1OBiPSqbxpmt5msGnuy-qHXnKj25Q1iNy7dW9_JDdVyLKp0cwP4l_bfhV5sVkb7RHp1OBi9tMBMpcacLgjnuy-qHXnKj25Q1iNy7jWvza_dVyLKpBg7q9I9o07IhPTZK5pHp1OBi55JwR9YXWb3Nnuy-qH4rjDBpQ1iNy7B8rUiZdVyLKpBg7q9I9o07Ih_KpXFVHp1OBi55JwR9qzJkwxnuy-qH4rjDBpQ1iNy7Bdqce8dVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpoIMfz6nuy-qHzE1IzeQ1iNy7D5sm3sdVyLKpROlto99o07IhFeH6p5IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980JHoWFpwB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvy6ugiiMIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_sVkb7RHp1OBi9tMBMpN_byWpnuy-qH4rjDBpQ1iNy7VFfmhEdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpSgvvnfnuy-qH4rjDBpQ1iNy78ojz9edVyLKp0cwP4l_bfhV5gAD1UHHp1OBi55JwR9Rwqyvwnuy-qH4rjDBpQ1iNy7MI2JM_dVyLKp0cwP4l_bfhV5mlFcRZHp1OBiPSqbxpib6_PDnuy-qHXnKj25Q1iNy7EQTGOrdVyLKpROlto99o07Ih_4SH99Hp1OBiPSqbxpD9jr5enuy-qH4rjDBpQ1iNy7Guh5w5dVyLKpBg7q9I9o07IhsVkb7RHp1OBi9tMBMpRvCCHxnuy-qHXnKj25Q1iNy7HUk1VudVyLKpBg7q9I9o07IhsVkb7RHp1OBi9tMBMp3LvD-8nuy-qHXnKj25Q1iNy76tJQO8dVyLKpBg7q9I9o07IhQNMB_hHp1OBiWZQzAiBpcVatnuy-qHXnKj25Q1iNy7Y70fdTdVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpLfE3PAnuy-qHXnKj25Q1iNy7yB6oDWdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpmnCAEanuy-qHzE1IzeQ1iNy7je8YuOdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAiAz5ytZnuy-qH4rjDBpQ1iNy7sg9-dJdVyLKpBg7q9I9o07IhkztdnhHp1OBiWZQzAiFsXhGZnuy-qH4rjDBpQ1iNy7YUOdNzdVyLKp0cwP4l_bfhV5nU4KsYHp1OBiWZQzAim9HjPGnuy-qH4rjDBpQ1iNy7eyh2rfdVyLKpBg7q9I9o07IhkbgVvhHp1OBiWZQzAi6_D3P9nuy-qH4rjDBpQ1iNy7bTzVYqdVyLKp0cwP4l_bfhV5AldkQIHp1OBiWZQzAiOVOgrSnuy-qH4rjDBpQ1iNy7y-rfWXdVyLKpBg7q9I9o07IhC-WpuiHp1OBi9tMBMpsjYUqUnuy-qH4rjDBpQ1iNy7mpRVXHdVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpcUZDgsnuy-qHXnKj25Q1iNy7he637adVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpLrbO1Znuy-qH4rjDBpQ1iNy7QdTTbgdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpp2L2psnuy-qH4rjDBpQ1iNy7OW88-5dVyLKpBg7q9I9o07IhM4BXEAHp1OBiWZQzAiTagqK2nuy-qHXnKj25Q1iNy7Io3k3bdVyLKpBg7q9I9o07Ih2EZh43Hp1OBiPSqbxpvLlDwhnuy-qH4rjDBpQ1iNy7SD5Z_BdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxp3z9h64nuy-qHzE1IzeQ1iNy7fqVl_ydVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpxoeujNnuy-qHXnKj25Q1iNy7gKs5vbdVyLKpBg7q9I9o07IhufUaYRHp1OBiaJkhc7L9gAi3nuy-qH4rjDBpQ1iNy7ubjrC4dVyLKpBg7q9I9o07IhlD5HoQHp1OBiaJkhc7IymhgRnuy-qH4rjDBpQ1iNy7VP7mnMdVyLKpBg7q9I9o07Ih6ugiiMIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980hPzELTwB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvyRq4hW3IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_gAD1UHHp1OBi55JwR9KEoUqqnuy-qH4rjDBpQ1iNy78s6DhgdVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpU5lEEnnuy-qHXnKj25Q1iNy76ZXqHPdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpieA3pLnuy-qHzE1IzeQ1iNy7CJS-ibdVyLKpBg7q9I9o07IhQNMB_hHp1OBiWZQzAiV-LOyxnuy-qHXnKj25Q1iNy7vc6IJsdVyLKpBg7q9I9o07IhAldkQIHp1OBiWZQzAi_VbDPdnuy-qH4rjDBpQ1iNy7oeuqukdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAi--1Capnuy-qH4rjDBpQ1iNy7bw3O-fdVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpOY_3alnuy-qHXnKj25Q1iNy7PnaF9CdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpSb5Eywnuy-qH4rjDBpQ1iNy7NOWqhGdVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpAaIWG9nuy-qHXnKj25Q1iNy7W0dvkwdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxp5jFq3Fnuy-qH4rjDBpQ1iNy7K-K9y5dVyLKpBg7q9I9o07IhmlFcRZHp1OBiPSqbxpGmO6trnuy-qHXnKj25Q1iNy7HUs80bdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpk6xA6mnuy-qHzE1IzeQ1iNy7Sq5MSBdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpfI2DbOnuy-qH4rjDBpQ1iNy7OFVcbzdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpHztdYDnuy-qHzE1IzeQ1iNy7Ofl525dVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpkw56XQnuy-qH4rjDBpQ1iNy7rECAt7dVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpgIPBzNnuy-qHXnKj25Q1iNy7Z6ZWgbdVyLKpBg7q9I9o07IhQNMB_hHp1OBiWZQzAi-N52Vjnuy-qHXnKj25Q1iNy7X_WutAdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAiZhTsT2nuy-qH4rjDBpQ1iNy7s4nv2SdVyLKpBg7q9I9o07IhAldkQIHp1OBiWZQzAilSTg_Onuy-qH4rjDBpQ1iNy7YSXWMBdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpUHn5k7nuy-qHzE1IzeQ1iNy7yum9UZdVyLKpBg7q9I9o07IhYuDtx3Hp1OBi9tMBMpsuChOjnuy-qH4rjDBpQ1iNy7Gu3-bPdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpMQkdLZnuy-qHzE1IzeQ1iNy7pislvXdVyLKpBg7q9I9o07IhM4BXEAHp1OBiWZQzAiEnD8Pbnuy-qHXnKj25Q1iNy7zXdFFsdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxpnEWTC9nuy-qHzE1IzeQ1iNy7U05XXVdVyLKpBg7q9I9o07IhQNMB_hHp1OBiPSqbxpi7_f3Snuy-qHXnKj25Q1iNy7Q3CZ0HdVyLKpBg7q9I9o07IhRq4hW3IBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980Gj2SvTwB7KFT174Q76SKASwgil7asonsX2sLSKASwgil7asosH7YuiyRWR9jsH7YuihrhoVEywcSj-dA69KnyI_7OzIJEIfa4k9qn0-h1YptEaX8w-LaJ9ZbSHT60iOYXsvyVIcZUsIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9IUagKa_yhnmXvSG6FscUqWfTq8r8gtkTWILTMPslkSMYylSAXf2IY_QNMB_hHp1OBiWZQzAi13miCTnuy-qHXnKj25Q1iNy7En_wdOdVyLKpBg7q9I9o07IhWs5yI_Hp1OBiWZQzAiDSCPfOnuy-qH4rjDBpQ1iNy7UQ4gBhdVyLKpBg7q9I9o07IhAldkQIHp1OBiWZQzAiKcYH9ynuy-qH4rjDBpQ1iNy7Fc5LKjdVyLKpBg7q9I9o07IhjXx1KIHp1OBiPSqbxpNLFQFTnuy-qH4rjDBpQ1iNy7oR5eIIdVyLKpBg7q9I9o07Ihh-GEtPHp1OBiPSqbxp0Sy9uJnuy-qHzE1IzeQ1iNy7HwP0CAdVyLKpBg7q9I9o07IhVIcZUsIBn7rfa4ayc_1HNeOiTgdAhWSyJ3d9gXDYELoRgt9ZeLIuHbK8eGm08ApnQ6K8eGm09_8ReKHhS980",
+    "days": "40,51,62,73,84,95,106,117,128,139,150,161,172,183,194,205,216,227,238,249,260,271,282,293,304,366,377,388,399,410,421,432,443,454,465,476,487,498,509,520,531,542,553,564,575,586,597,608,619,630,692,703,714,725,736,747,758,769,780,791,802,813,824,835,846,857,868,879,890,901,912,923,934,945,956,1018,1029,1040,1051,1062",
+    "at": [
+     "38-48",
+     "49-59",
+     "71-81",
+     "82-92",
+     "93-103",
+     "104-114",
+     "115-125",
+     "126-136",
+     "137-147",
+     "148-158",
+     "159-169",
+     "170-180",
+     "181-191",
+     "192-202",
+     "203-213",
+     "214-224",
+     "225-235",
+     "236-246",
+     "247-257,269-279,364-374,419-440",
+     "280-290",
+     "291-301",
+     "302-312,463-473,595-605",
+     "386-396",
+     "408-418",
+     "441-451",
+     "452-462",
+     "474-484",
+     "485-495",
+     "496-506",
+     "507-517",
+     "518-528",
+     "529-539",
+     "551-561",
+     "584-594",
+     "617-627",
+     "628-638",
+     "690-700",
+     "712-722,811-821,833-843,899-909,921-931,943-953,1060-1070",
+     "767-777,822-832,910-920",
+     "756-766,855-865,954-964",
+     "723-733,866-876,1016-1026",
+     "745-755,877-887,1027-1037",
+     "734-744,888-898,1038-1048"
+    ],
+    "other": {
+     "ohne-kind": "60-70,258-268,375-385,397-407,540-550,562-583,606-616,701-711,778-810,844-854,932-942,1049-1059"
+    },
+    "details": {
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/26-3516": "7sIFHrxv",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/26-3526": "vc3l3LcX",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/26-2305": "ZFvbvHPb",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/26-3016": "dyq2KKv6",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/26-3021": "sMMhMu1x",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Maerz-Mai-2026/26-3007": "Zuekw89H",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildungsgymnastik/26-2106": "4yQ3gq7i",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/26-E-1206": "Hlxne8Ho",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2211": "xAe7BcVl",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3111": "WQxOhkoN",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3121": "4dr7Ny6y",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3131": "FDNNVT6V",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2201": "EaUw8a42",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3301": "0HItenlZ",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2501": "14xlHv66",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8801": "sTnKbZbn",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babymassage-fuer-Vaeter/27-3061": "I1EFrBH9",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3321": "_hcQpR21",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1201": "dxsDC465",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Offener-Eltern-Kind-Treff-Babys-im-1-Lebensjahr/27-S-1611": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1601": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Offener-Eltern-Kind-Treff-Babys-im-1-Lebensjahr/27-S-1612": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-I-10-17-M/27-3511": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Kleine-Klangentdecker-II-15-25-J/27-3521": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0002": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Offener-Eltern-Kind-Treff-Babys-im-1-Lebensjahr/27-S-1613": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2301": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3011": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1602": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Maerz-Mai-2026/27-3001": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Offener-Eltern-Kind-Treff-Babys-im-1-Lebensjahr/27-S-1614": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Offener-Eltern-Kind-Treff-Babys-im-1-Lebensjahr/27-S-1615": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2212": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2202": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0003": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2502": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Mai-Juli-2026/27-3112": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Okt-Dez-2026/27-3122": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/PEKiP-Babys-geb-Sept--Nov-2026/27-3132": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8802": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Elternstart-NRW-fuer-Muetter-und-Vaeter-mit-Babys-im-1-Lebensjahr/27-E-1202": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1603": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3302": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2302": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babysitter-Fuehrerschein/27-5202": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Okt-Dez-2026/27-3002": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0004": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1604": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babymassage-fuer-Vaeter/27-3062": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Vater-Kind-Turnen-10-25-J/27-3322": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Gut-durchs-erste-Lebensjahr-Babys-geb-Juni-Aug-26/27-3012": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1605": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0005": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2213": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8803": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2503": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2203": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3303": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1606": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2303": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Erste-Hilfe-fuer-Saeuglinge-und-Kleinkinder-Praxis/27-1607": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0007": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3304": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0008": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2304": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2204": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2214": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2504": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8804": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0009": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Spiel-Bewegung-am-Vormittag-1-25-J/27-3305": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0010": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Babysitter-Fuehrerschein/27-5203": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0011": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2205": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/MamaFit-BabyLove-Rueckbildungskurs-mit-Babymassage/27-2215": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Mama-Yoga-mit-Baby/27-2505": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Beckenbodentraining-Beckenboden-als-Kraftquelle/27-8805": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Rueckbildung-am-Abend/27-2305": "fehlt",
+     "https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Baby-satt-zufrieden-kostenlose-Beratung-zu-Stillen-Flasche-und-Beikost/27-B-0012": "fehlt"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "list": {
+    "pages": 4
+   },
+   "detailsFailing": {
+    "reason": "Detailseite https://www.kaiserswerther-diakonie.de/programm-familienakademie/kurse/das-baby-ist-da/kurs/Offener-Eltern-Kind-Treff-Babys-im-1-Lebensjahr/27-S-1611 fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 17 weitere",
+    "since": "2026-12-28T23:04:11+01:00"
+   }
+  }
+ }
+}

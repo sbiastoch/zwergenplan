@@ -1,0 +1,297 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport": {
+   "events": [
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 17–18 Uhr",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind-lohausen",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Mittwoch 16–17 Uhr, Lohausen",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 15–16 Uhr",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:00",
+      "end": "16:00",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind-theodor-fliedner-gymnasium",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr, Fliedner-Gymnasium",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 16–17 Uhr",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind",
+     "title": "Eltern-Kind-Turnen (2–4 Jahre), Freitag 17–18 Uhr",
+     "summary": "Kinder von 2 bis 4 Jahren turnen mit ihren Eltern an Stationen mit Bällen, Klettern und Springen; die Stunde beginnt und endet gemeinsam, mit Musik- und Spielritualen. Für das Kinderprogramm gelten Vereinsregeln, die man vor einer Mitgliedschaft lesen soll.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "17:00",
+      "end": "18:00",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "providerId": "ksv-kaiserswerth-eltern-kind",
+     "venueId": "ksv-kaiserswerth-eltern-kind",
+     "title": "Krabbel- und Lauflerngruppe (1–2 Jahre), Montag 16–17 Uhr",
+     "summary": "Kinder von 1 bis 2 Jahren krabbeln und laufen im Bewegungsparcours und lernen behutsam den Umgang mit Gleichaltrigen. Vor einer Mitgliedschaft sind die Regeln des Kinderprogramms zu lesen.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "sourceUrl": "https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über die Kursanmeldung auf der Website; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-28"
+     }
+    }
+   ],
+   "inputHash": "fd7dacc9138a51b6b72ec3b63052f8996b3441e50a1506097f1f69146312252c",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "343c0b2860f19ca8",
+    "lines": "7UP0N-wB7KFTvVX0RIVCPJsZ4mfTQ4PKxWs6nSdZ_Sgncln3bTYZt21ur-gj1c1V8dt4POTf9iT88NuKYFGSMbm7yOgnWdlDu2EiBVRo6oaSr2vaLF4p6fnItJ1-jeNTDRgGySC1QKdhi9w1riNJm10E7pGg3juXR1VpgpfAn42ofHovfrZDoadGtA0YGQ4LUjn8z9jEXwhg_avRFMuO-EedpLXvQ_VmF_twEuK4yXaiWGb3kXF_oT7xSGBhzfd-E2VpgpfAiFo5THK4NGOXOsNmCHySC1QKjEXwhgKbnFcfow_H0P4AcateNTDRgG7xSGBhzfd-E2HavVExtJ1-jeoadGtA1xvCm3I5Qce-_tZ4zbk3xi7nK4NGOXk_28IGVpgpfAeyeUeCzpEnaGMl7s-dPjR88pzSckw4-Eyi53_izGHXauPthaXMf2uGKfUJm5J-cZPJKfUJm5t3sfSvKfUJm5sdsB13KfUJm59nGEcGnlDsV4hJYj7nGyeN6PTrVKyi_VMiRRRvZf0p6aehOLhJYj7nZ9Ck-aTrVKyiLOGx75RvZf0pZ2Os3QhJYj7nJfoQwDTrVKyiQ3CoAsRvZf0pz6i-thhJYj7ncmJm4QTrVKyi_Rk_apRvZf0pZ2Os3QQw0_d9QgQd6CwuRPVYDqd30KOSEsFpBATLfihJYj7ng_pPQ5TrVKyi_VMiRRRvZf0podAZ8bQw0_d9QgQd6CwuRPVYDqd30KZ3AMJ4U-dTC1utQFLu5uUdwRzFYN31iElRf1BJdOikr0Vfrrw8kEXEGyuTsNQ6JYajVCPJsZ4mfTQ4PKxWs6nSdZ_Sgncln3bTYZt21ur-gj1c1V8dt4POTf9iT88NuKYFGSMbm7yOgnWdlDu2EiBVRo6oaSr2vaLF4p6fnItJ1-jeNTDRgGySC1QKdhi9w1riNJm10E7pGg3juXR1VpgpfAn42ofHovfrZDoadGtA0YGQ4LUjn8z9jEXwhg_avRFMuO-EedpLXvQ_VmF_twEuK4yXaiWGb3kXF_oT7xSGBhzfd-E2VpgpfAiFo5THK4NGOXOsNmCHySC1QKjEXwhgKbnFcfow_H0P4AcateNTDRgG7xSGBhzfd-E2HavVExtJ1-jeoadGtA1xvCm3I5Qce-_tZ4zbk3xi7nK4NGOXk_28IGVpgpfAeyeUeCzpEnaGMl7s-dPjR88pzSckw4-Eyi53_izGHXIajqEWsqINtjpoGyWcMr2D72oxjCQhOXPgIuYvDyjz8R_TM5HXW85woxjCQhOXPgIuPbFSZl------SlHJt6------hFEbEe",
+    "at": [
+     "82-89,108-110",
+     "82-89,108-110",
+     "82-83,90-95,108-110",
+     "82-83,96-101,108-110",
+     "82-83,96-101,108-110",
+     "82-83,102-110",
+     "82-83,102-110",
+     "112-122"
+    ],
+    "other": {
+     "kein-kinderangebot": "45,52,176,183"
+    }
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}

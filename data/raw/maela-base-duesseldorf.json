@@ -1,0 +1,20 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://maela-base.com/duesseldorf/kursplan/": {
+   "events": [],
+   "inputHash": "395a0fba053539703f3a19117f063f0a53eabc0d2ae2e068fda104b869c49b6b",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "changedAt": "2026-12-28T23:04:11+01:00",
+   "read": {
+    "whole": "2026-12-28T23:04:11+01:00",
+    "excerpt": "53b96703be1b34c8",
+    "lines": "V9tx5NwB7KFTw_HjZZDX6fqg8rCWIndjxh3bUwqlLUdQOUaVWneRVe0v2FSujE8RfsDjWODXuB2Vk6_koMS0------R_VokVBgZc6y-------0OgkjLHNjrJoSNe-8zbTuKuEyFSuaN3YnNo9XUKXXgK-bZ5ca7LXlrZ9CCtt8ChZ1------wQddskGm_5yNoSNe-8uKYFGSkGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolGe20y61f4p_daVkjqtMi3g5NUfONG8kGavol1B9bSX1f4p_daVkjqtMi3g5NUfONG83513sNHXW85wYjPc8YaVkjqtMi3g5NUfONG83513sN948rycYjPc8YaVkjqtMi3g5NUfONG8",
+    "at": []
+   },
+   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+  }
+ }
+}
