@@ -77,13 +77,15 @@ Die Texte stehen hintereinander in **einer** Einheit, jede Folgeseite unter `## 
 
 ### E3 – Wo eine Liste endet
 
-Kopf, Fuß und Seitenspalte stehen auf jeder Seite gleich. Für die Regeln hier zählt nur der **eigene Teil** einer Folgeseite: ihr Text ohne den Anfang und das Ende, die sie Zeile für Zeile mit der Seite davor teilt (oder mit Seite 1, wenn das mehr ist). Es genügt nicht, nach neuen Zeilen zu suchen: Seite 3 der Schwimmschule Bär zeigt 25 Kurse, alle am Freitag, und jeder Tag und jede Uhrzeit stand schon auf Seite 1 oder 2.
+Kopf, Fuß und Seitenspalte stehen auf jeder Seite gleich. Für die Regeln hier zählt nur der **eigene Teil** einer Folgeseite: ihr Text ohne den Anfang und das Ende, die sie Zeile für Zeile mit der Seite davor teilt (oder mit Seite 1, wenn das mehr ist). Unter dem Eigenen zählen fünf gemeinsame Zeilen mit: Steht auf der letzten Seite nur ein Kurs, und hat er dieselbe Uhrzeit wie der letzte der Seite davor, sähe sie sonst leer aus. Es genügt nicht, nach neuen Zeilen zu suchen: Seite 3 der Schwimmschule Bär zeigt 25 Kurse, alle am Freitag, und jeder Tag und jede Uhrzeit stand schon auf Seite 1 oder 2.
 
 **Zu Ende** ist eine Liste, wenn es keine nächste Seite gibt oder wenn die nächste
 
 - schon gelesen ist oder selbst im Katalog des Anbieters steht, auch als `blocked`: Dann hat sie ihre eigene Einheit,
 - **leer** ist: Ihr eigener Teil nennt weder eine Uhrzeit noch einen Tag ab heute. So ist es beim Post SV, dessen Seite 2 nur ältere Beiträge anreißt,
-- ein **Archiv** ist: Die Liste läuft rückwärts, und hier ist alles vorbei. Der späteste Tag im eigenen Teil liegt vor heute und vor dem spätesten der Seite davor, und keiner liegt nach deren frühestem.
+- ein **Archiv** ist, und die übernächste auch: Die Liste läuft rückwärts, und hier ist alles vorbei. Der späteste Tag im eigenen Teil liegt vor heute und vor dem spätesten der Seite davor, und keiner liegt nach deren frühestem. Zwei in Folge, denn bei wenigen Kursen je Seite sieht eine auch zufällig so aus.
+
+Ein **Tag ohne Jahr** gilt nur als vergangen, wenn er in den letzten 95 Tagen lag, sonst kommt er noch: Am 28.12. meint „05.07.“ den nächsten Sommer.
 
 **Gestört** ist sie, wenn es weitergeht, der Lauf die nächste Seite aber nicht hat:
 
@@ -103,30 +105,61 @@ Der Bericht nennt jede Störung und jedes Archiv.
 | dazu: die Seite davor läuft rückwärts oder nennt nichts ab heute (Vorschlag aus Review 3) | 0 | 818 zu früh |
 | **leer oder Archiv wie oben** | **0** | **0** |
 
-Dreht man die Listen um, damit sie rückwärts laufen, endet jede höchstens eine Seite zu spät.
+Diese Tabelle rechnet noch mit einer Archivseite statt zwei. **Nachgetragen am 28.12.2026** mit erfundenen Listen, je 400 mit 3 bis 7 Seiten, aufsteigend, absteigend und gemischt, mit und ohne Jahr. Zu früh enden:
+
+| Kurse je Seite | eine Archivseite genügt | zwei in Folge |
+|---|---|---|
+| 2, gemischt, mit Jahr | 119 von 400 | 4 von 400 |
+| 3 bis 5, gemischt, mit Jahr | 5 bis 32 | 0 |
+| 2 bis 10, aufsteigend, ohne Jahr | 33 bis 115 | 0 |
+| 10, mit Jahr, jede Folge | 0 | 0 |
+
+Rückwärts laufende Listen enden dafür eine Seite später.
 
 ### E4 – Eine fehlende Seite kostet nichts, was noch kommt
 
-Ist eine Liste gestört oder kürzer als bei der letzten Lesung, vergleicht Code vor jeder Lesung die Fundstellen der bekannten Angebote mit dem Text von heute (`compare` in `lib/passages.ts`). Steht eine nicht mehr vollständig da, und hat ihr Angebot noch nicht begonnen oder läuft es regelmäßig, **bleibt die Einheit in dieser Nacht auf ihrem Stand**, ohne Modell. Fehlt kein solches Angebot, liest der Lauf, was da ist.
+**Auffällig** ist eine Liste in einer Nacht, wenn der Lauf vielleicht nicht alles gesehen hat:
+
+- **gestört** (E3), oder
+- **unklar:** Sie hat weniger Seiten als bei der letzten Lesung, sie endete an einer Seite, die leer, ein Archiv oder schon gelesen war, oder `hasPager` sieht eine Leiste, deren Weg der Code nicht findet.
+
+Dann sucht Code vor jeder Lesung die Fundstellen der bekannten Angebote im Text von heute. **Vermisst** ist ein Angebot, das dort nicht mehr vollständig steht und noch einen Termin ab heute hat (`hasFuture`). Ausgenommen ist nur, was der Build ohnehin behält, wenn keine Seite es mehr nennt: ein begonnener Kurs mit Anmeldung und bekanntem Ende (ADR 0046). Kurse ohne bekanntes Ende, offene Treffs und Stücke mit mehreren Vorstellungen zählen also mit, auch wenn sie schon begonnen haben.
+
+Fehlt keines, liest der Lauf, was da ist. **Wird eines vermisst, bleibt die Einheit auf ihrem Stand,** ohne Modell:
 
 | | hält höchstens |
 |---|---|
-| **gestört** | 14 Tage in Folge, gezählt für jede Seite |
-| **kürzer:** Die Liste endet früher, und nichts war gestört | eine Nacht |
+| **gestört** | bis zur 14. Nacht der Störung in Folge |
+| **unklar,** oder die Störung dauert schon länger | eine Nacht. In der nächsten, in der wieder eines vermisst wird, gilt, was dasteht |
 
-Danach endet die Liste vor der fehlenden Seite.
+**Gezählt werden Nächte, in denen der Lauf nachgesehen hat,** nicht Kalendertage. Der Zustand der Einheit bekommt ein Feld `listGap`:
 
-- **Die Regel fragt nach Angeboten, nicht nach Seiten.** Deshalb ist es gleich, ob eine Seite verschwindet, die dabei war, oder ob die Liste wächst und ein bekannter Kurs auf eine neue, gestörte letzte Seite rutscht.
-- **Der Zustand merkt sich je Seite, seit wann sie fehlt und warum** (neues Feld `missingPages` an der Einheit, `"3": { since, reason }`). Liest der Lauf sie wieder, entfällt der Eintrag. Einträge hinter einer gestörten Seite bleiben, denn von ihnen weiß in dieser Nacht niemand etwas.
-- **`failingSince` und `klasse` gehören weiter nur zur ersten Seite.** Sonst zählten deren Störungen mit, und ein 404 auf Seite 3 könnte über `removed` den ganzen Bestand löschen.
-- **Wie viele Seiten die letzte Lesung hatte,** steht schon im Zustand: Die Überschrift `## Seite 3 der Liste` steckt in ihren Prüfsummen (`read.lines`).
-- **Der Wächter** meldet eine fehlende Seite vom zweiten bis zum 14. Tag: „Seite 3 der Liste: HTTP 503“, „Liste hatte 4 Seiten, jetzt 2“. Danach nennt sie nur noch der Bericht.
-- **Begonnene Kurse zählen nicht.** Viele Anbieter nehmen sie von der Liste, und in der App bleiben sie bis zum letzten Termin (ADR 0046). Sonst hielte der Lauf zu jedem Semesterbeginn an.
-- **Der Einbruchschutz bleibt, wie er ist,** und greift danach wie bei jeder Seite.
+```json
+{ "since": "…", "reason": "Seite 3 der Liste: HTTP 503", "last": "2027-01-12", "disturbed": 3, "unclear": 0 }
+```
 
-Die 14 Tage sind dieselbe Frist wie bei einer gelöschten ersten Seite (ADR 0033, Punkt 3). Ohne sie stünde auch alles Neue auf den Seiten davor still, und jemand müsste eingreifen, damit der Bestand wieder stimmt. Kann der Lauf eine Seite nie lesen, steht die Liste nach der Einführung einmal bis zu 14 Tage still, sobald sich an ihr etwas ändert. Was nur auf der fehlenden Seite stand, ruht danach 56 Tage (ADR 0044) und hat seine ID wieder, wenn die Seite zurückkommt.
+- `disturbed`: Nächte in Folge, in denen die Liste gestört war, gleich welche Seite und ob etwas vermisst wurde. Eine Nacht ohne Störung setzt sie auf 0.
+- `unclear`: Nächte in Folge, in denen etwas vermisst wurde, ohne dass die 14 Nächte es schützen. Wird nichts vermisst, 0. Geht eine Störung in „unklar“ über, beginnt es also bei 1, und der Bestand bleibt noch eine Nacht.
+- Höchstens eine Zählung je Tag (`last`). Fehlt die erste Seite, bleibt das Feld, wie es ist: In dieser Nacht hat niemand nachgesehen.
+- Sind beide 0, entfällt das Feld. So kann kein alter Eintrag Monate später eine Frist verbrauchen.
 
-Das ändert ADR 0033, Punkt 3, für einen Fall: Eine **vorübergehende** Störung, die 14 Tage ohne Unterbrechung dauert, kostet auf einer Folgeseite Bestand. Bei der ersten Seite bleibt es dabei, dass sie nie etwas kostet, denn dort gäbe es nichts anderes zu lesen.
+**Ablauf in `planRefresh`,** vor `settled` und auch bei `neu_lesen`; der Bericht sagt dann „neu lesen aufgeschoben, Seite 3 fehlt“:
+
+- Der Vergleich ruft `compare` direkt mit `prev.read` auf, auch wenn sich Katalogauszug oder Detailseiten geändert haben. `compare` gibt dafür je Angebot aus, ob seine Stelle gefunden ist (`found`). `offen` allein genügt nicht, denn das ist ein Angebot auch, wenn nur neben ihm etwas Neues steht.
+- Beim Halten gelten Events, `read`, `checkedAt`, `pending` und `held` weiter. `status`, `reason`, `failingSince`, `klasse` und `klasseSince` werden zurückgesetzt wie in `settled`, denn die erste Seite war ja da. Sonst zählte ein altes 404 der ersten Seite weiter, und `removed` könnte später den ganzen Bestand löschen.
+- Ein Zustand ohne `read` (vor Plan 0071) hat nichts zu vergleichen und wird ganz gelesen.
+
+**Was danach verschwindet, verschwindet nicht still.** Übernimmt der Lauf eine Lesung, obwohl etwas vermisst wird, nennt der Wächter in dieser Nacht die Angebote und den Grund (neues Feld `lost` in `listGap`, die nächste Nacht streicht es). Davor meldet er die Störung ab der zweiten Nacht und bis zur 14.: „Seite 3 der Liste: HTTP 503“. Eine Seite, die der Lauf nie lesen kann, steht danach nur noch im Bericht, bis wieder ein Angebot verloren geht.
+
+**ID-Gate:** Der Richter sieht den Text ohne die fehlende Seite und kann über deren Angebote nicht urteilen. Bei `unklar` hielte er die Einheit, bis ein Mensch eingreift. Deshalb gelten die Verluste aus `lost` in dieser Nacht als erlaubt, für alle übrigen urteilt er wie sonst. `holdUnit` und `removed` behandeln `listGap` wie `detailsFailing`.
+
+**Der Einbruchschutz bleibt, wie er ist,** und greift danach wie bei jeder Seite.
+
+**Die Obergrenze der Liste** sind 300.000 Zeichen, höchstens aber `MAX_INPUT_CHARS` weniger Beilagen und 40.000 Zeichen für Detailseiten. Sonst scheiterte die Einheit jede Nacht an der Größe der ganzen Eingabe.
+
+Die 14 Nächte sind dieselbe Frist wie bei einer gelöschten ersten Seite (ADR 0033, Punkt 3). Ohne sie stünde auch alles Neue auf den Seiten davor still. Was nur auf der fehlenden Seite stand, ruht danach 56 Tage (ADR 0044). Kommt die Seite zurück, bekommt es seine ID wieder, sofern es in den nächsten 112 Tagen beginnt oder noch gleich heißt.
+
+Das ändert ADR 0033, Punkt 3, für einen Fall: Eine **vorübergehende** Störung, die 14 Nächte ohne Unterbrechung dauert, kostet auf einer Folgeseite Bestand. Bei der ersten Seite bleibt es dabei, dass sie nie etwas kostet, denn dort gäbe es nichts anderes zu lesen.
 
 ## Verworfen
 
@@ -141,33 +174,41 @@ Das ändert ADR 0033, Punkt 3, für einen Fall: Eine **vorübergehende** Störun
 - **Nach einem Einbruch in der zweiten Nacht nur übernehmen, was nicht noch kleiner ist** (dritter Entwurf). Das wäre eine Regel für alle Seiten, nicht für Listen, und steht jetzt in `docs/ideas.md`.
 - **Verbrauchte Wartezeit als Ende der Liste** (erster Entwurf). Sie hängt am Lauf, nicht an der Seite (ADR 0033): Zwei Nächte mit Wiederholungen hätten die Kurse der letzten Seite gekostet.
 
+- **Je Seite merken, seit wann sie fehlt** (`missingPages`, vierter Entwurf). Alte Einträge verbrauchten Monate später die Frist, und bei zwei abwechselnd gestörten Seiten zählten Nächte mit, in denen niemand nachgesehen hatte.
+- **Nur Angebote schützen, die noch nicht begonnen haben** (vierter Entwurf). Der Build behält nur Kurse mit Anmeldung und bekanntem Ende; ein Stück mit sechs Vorstellungen, von denen eine vorbei ist, wäre nach einer Störung weg gewesen.
+
 ## Schritte
 
 Pfade ohne weitere Angabe liegen unter `scripts/pipeline/`. Nach jedem Schritt `pnpm verify`; E2E entfällt bei reiner Pipeline.
 
 1. **Nächste Seite und Listenende (E1, E3):** `lib/next-page.ts` mit `nextPage`, `hasPager`, `ownPart` (der eigene Teil) und `endsList` (leer oder Archiv). Rein, noch ohne Wirkung.
-2. **Zustand (E4):** `lib/passages.ts` (`SECTION` kennt die neue Überschrift, dazu `pageCount(keys)`: wie viele Seiten eine Lesung hatte), `lib/raw.ts` (`missingPages`), `lib/fetch.ts` (Feld `ended` an der Einheit: nach welcher Seite die Liste endet, ob gestört und warum), `lib/refresh.ts` (`planRefresh` hält, vor `settled`; `missingPages` in jedem Pfad fortschreiben, wie `withFailing`), `lib/watch.ts` (Grund im Befund).
+2. **Zustand (E4):** `lib/passages.ts` (`SECTION` kennt die neue Überschrift, dazu `pageCount(keys)`: wie viele Seiten eine Lesung hatte, und `found` in `Comparison`), `lib/raw.ts` (`listGap`), `lib/running-courses.ts` (`isRunningCourse` auch für Events), `lib/fetch.ts` (Feld `ended` an der Einheit: nach welcher Seite die Liste endet, ob gestört und warum), `lib/refresh.ts` (`planRefresh` hält, vor `settled`; `listGap` in jedem Pfad fortschreiben, wie `withFailing`), `lib/id-gate.ts` (erlaubte Verluste), `lib/watch.ts` (Grund und verlorene Angebote im Befund).
 3. **Abruf (E2, E3):** `io/fetch-inputs.ts` (Folgeseiten je Host, `pagesPerList`), `lib/fetch.ts` (`more`, Hinweise), `lib/details.ts` (Vorspann), `lib/normalize.ts` (`INPUT_EPOCH`), `io/refresh.ts` (Hinweise des Abrufs auch dann, wenn kein Modell gefragt wurde; heute gehen sie dort verloren), `lib/report.ts`, `cli.ts` (drei Seiten für das Entdecken).
 4. **Doku:** ADR 0050 „Folgeseiten und eigene Seiten“ (unten), Nachtrag in ADR 0026 und ADR 0033, `docs/architecture.md`, `.claude/skills/babyevents-nuernberg/references/catalog.md` (dort steht noch, Folgeseiten seien eigene Einträge).
 
-**ADR 0050** hält hier fest: Der Nachtlauf verfolgt neben Detailseiten die nächste Seite derselben Liste (ändert ADR 0026, Punkt 2). Eine fehlende Folgeseite hält den Bestand, solange sonst ein Angebot verschwände, das noch kommt; nach 14 Tagen in Folge endet die Liste davor, gleich aus welchem Grund (ändert ADR 0033, Punkt 3). Plan 0074 ergänzt später die eigenen Seiten.
+**ADR 0050** hält hier fest: Der Nachtlauf verfolgt neben Detailseiten die nächste Seite derselben Liste (ändert ADR 0026, Punkt 2). Eine fehlende Folgeseite hält den Bestand, solange sonst ein Angebot verschwände, das noch kommt; nach 14 Nächten in Folge gilt, was dasteht (ändert ADR 0033, Punkt 3), und diese Verluste prüft das ID-Gate nicht (ändert ADR 0041, Punkt 1). Plan 0074 ergänzt später die eigenen Seiten.
 
 ## Tests
 
 Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierten Seiten.
 
 - **Nächste Seite** (`next-page.test.ts`): Zahlen, Pfeil, `rel="next"`; `?page=2`, `?start=25`, `/page/2/`, eine Kategorie mit und ohne Namen im Pfad; von Seite 2 mit einer Kursnummer in der Adresse geht es weiter zu Seite 3; nicht: „nächste Termine“, der nächste Blogbeitrag, eine andere Kategorie, ein anderer Host. `hasPager`: Knöpfe mit Zahlen, `javascript:`, „Weitere Termine laden“; auf Seite 2 nur eine Zahl ab 3; nicht: ein Pfeil außerhalb einer Leiste, der Pfeil auf der letzten Seite.
-- **Listenende** (`next-page.test.ts`): eine Seite, deren Tage und Uhrzeiten alle schon davor standen, ist nicht leer; Seite 2 nennt nur Begonnenes, Seite 3 Künftiges: Beide gehören dazu, aufsteigend wie nach Titel sortiert; ein Archiv, auch wenn zwei Beiträge vom selben Tag die Grenze teilen; ein Datum im gemeinsamen Kopf zählt nicht; Seite 9 zeigt noch einmal Seite 1.
+- **Listenende** (`next-page.test.ts`): eine Seite, deren Tage und Uhrzeiten alle schon davor standen, ist nicht leer; Seite 2 nennt nur Begonnenes, Seite 3 Künftiges: Beide gehören dazu, aufsteigend wie nach Titel sortiert; ein Archiv, auch wenn zwei Beiträge vom selben Tag die Grenze teilen, aber erst nach zwei Seiten; ein einzelner Kurs auf der letzten Seite zur selben Zeit wie der letzte davor; am 28.12. ist „05.07.“ noch nicht vorbei; ein Datum im gemeinsamen Kopf zählt nicht; Seite 9 zeigt noch einmal Seite 1.
 - **Folgeseiten** (`fetch-inputs.test.ts`): Text und Detail-Links stehen hintereinander in einer Einheit; jeder Fall aus E3 einmal, für „zu Ende“ und für „gestört“; eine Seite aus dem Katalog wird nicht doppelt gelesen; die Seiten des Katalogs kommen je Host vor den Folgeseiten, und diese belegen zusammen einen Platz; das Archiv der Rohseiten bekommt jede Antwort; mit `pagesPerList: 3` ist nach der dritten Schluss; `hashes.json` behält eine Seite je Katalogeintrag.
 - **Gestört** (`refresh.test.ts`), je Grund ein Test über drei Nächte, mit einem künftigen Kurs auf der fehlenden Seite: Der Bestand bleibt jede Nacht, danach geht es ohne Verlust weiter. Dazu einmal je:
   - die Liste wächst, ein bekannter Kurs rutscht auf die neue letzte Seite, und die antwortet mit 503: Er bleibt,
+  - vermisst wird ein begonnener Kurs ohne bekanntes Ende, ein offener Treff, ein Stück mit einer vergangenen und fünf künftigen Vorstellungen: jeweils halten; ein begonnener Kurs mit Anmeldung und Ende: nicht,
   - auf der fehlenden Seite stand nichts, was noch kommt: Der Lauf liest die übrigen,
-  - der 14. Tag in Folge; ein guter Tag dazwischen beginnt neu; ein Ausfall von Seite 3 lässt die Zählung für Seite 5 stehen,
-  - die erste Seite war zwei Wochen gestört, dann fehlt einmal Seite 3: Der Bestand bleibt,
-  - Seite 3 antwortet 14 Tage mit 404, dann die erste Seite eine Nacht: Der Bestand bleibt.
-- **Kürzer** (`refresh.test.ts`): Verschwindet Seite 2 samt einem Kurs, der erst beginnt, bleibt der Bestand eine Nacht und fällt in der zweiten; fehlen nur begonnene Kurse, gilt es sofort; ein Kurs, der von Seite 1 auf Seite 2 rutscht, bleibt wörtlich.
+  - neben einem gefundenen Angebot steht ein neues: Der Lauf hält nicht,
+  - die 14. Nacht hält, die 15. nicht, und der Wächter nennt die Angebote; eine gute Nacht dazwischen beginnt neu; zwei Läufe am selben Tag zählen einmal,
+  - Seite 5 scheitert, dann fehlt zwölf Nächte die erste Seite, dann scheitert Seite 5 wieder: zweite Nacht, nicht vierzehnte,
+  - nach 15 Nächten schrumpft die Liste, 45 Nächte später wächst sie und Seite 3 scheitert einmal: Der Bestand bleibt,
+  - die erste Seite antwortet einmal mit 404, dann hält Seite 3 dreizehn Nächte, dann wieder 404 auf der ersten: Der Bestand bleibt,
+  - geänderter Katalogauszug und `neu_lesen` in einer gestörten Nacht: Der Bestand bleibt.
+- **Unklar** (`refresh.test.ts`): Je Grund (weniger Seiten, leere, wiederholte und Archivseite, unverstandene Leiste) bleibt der Bestand eine Nacht und fällt in der zweiten; 503, dann weniger Seiten: Er bleibt noch eine Nacht; ein Kurs, der von Seite 1 auf Seite 2 rutscht, bleibt wörtlich.
+- **ID-Gate** (`id-gate.test.ts`): Nach der 15. Nacht mit neuer Fassung urteilt der Richter nur über die Verluste, die nicht in `lost` stehen, und die Einheit wird nicht gehalten.
 - **Hinweise** (`io/refresh.test.ts`): unveränderte Liste, kein Aufruf, der Hinweis steht trotzdem im Bericht.
-- **Wächter** (`watch.test.ts`): „Seite 3 der Liste: HTTP 503“ ab dem zweiten und bis zum 14. Tag; „Liste hatte 4 Seiten, jetzt 2“.
+- **Wächter** (`watch.test.ts`): „Seite 3 der Liste: HTTP 503“ ab der zweiten und bis zur 14. Nacht; verlorene Angebote genau eine Nacht, auch nach der 14.
 - **Epoche** (`input-epoch.test.ts`): Der Pin bekommt eine Liste mit Folgeseite.
 
 `pipeline nachspielen` rechnet nur den Build aus gespeicherten Ständen und sagt zu diesem Plan nichts.
@@ -189,7 +230,7 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
 
 ## Rücknahme
 
-`pagesPerList` überall auf 1 setzen, dann bleibt es bei der ersten Seite. Waren Listen vorher ganz gelesen, hält E4 sie eine Nacht, dann ruhen die Kurse der übrigen Seiten. Nicht per Revert: Kennt das Schema `missingPages` nicht mehr, sind die Rohdaten ungültig.
+`pagesPerList` überall auf 1 setzen, dann bleibt es bei der ersten Seite. Waren Listen vorher ganz gelesen, hält E4 sie eine Nacht, dann ruhen die Kurse der übrigen Seiten. Nicht per Revert: Kennt das Schema `listGap` nicht mehr, sind die Rohdaten ungültig.
 
 ## Review (2026-12-27) – Verdict: Überarbeiten
 
@@ -238,3 +279,23 @@ Ein dritter unabhängiger Prüfer las die nach Review 2 überarbeitete Fassung: 
 | 6: Die neue Einbruchregel steht in keinem ADR, und `nachspielen` zeigt sie nicht | Abgetrennt (`docs/ideas.md`), Satz zu `nachspielen` berichtigt |
 | Minor: Umleitung auf demselben Host; Vorspann der Detailseiten; Platz je langsamem Host | Angenommen, E3 und E2 |
 | Minor: Anlagen fehlen im Arbeitsbaum, spielen den Prototyp ein und rechnen fest mit dem 27.12.2026 | Behoben im Ordner „anlagen“: Die README trennt den Versuch mit Prototyp von dem nach diesem Plan, das Skript nimmt den Tag als Argument |
+
+## Review 4 (2026-12-28) – Verdict: Überarbeiten
+
+Ein vierter unabhängiger Prüfer las E3 und E4 gegen den Code: 3 Blocker, 6 Major, 4 Minor. E4 ist dafür neu geschrieben.
+
+| Befund | Entscheidung |
+|---|---|
+| **Blocker 1:** „Begonnen“ ist nicht dasselbe wie „bleibt in der App“ | Angenommen, E4: Es zählt jeder Termin ab heute, ausgenommen nur, was `isRunningCourse` behält |
+| **Blocker 2:** Wachsende Listen mit leerer Seite oder unverstandener Leiste | Angenommen: „unklar“ hält eine Nacht. **Anders als vorgeschlagen** gilt eine neue unverstandene Leiste nicht als gestört: Beim Nachbarschaftshaus Gostenhof bliebe sie das für immer, und jeder gestrichene Termin stünde 14 Nächte lang |
+| **Blocker 3:** Lebensdauer und Zählung von `missingPages` | Angenommen und vereinfacht: `listGap` je Einheit zählt Nächte, in denen nachgesehen wurde |
+| M1: Ohne Vergleich bei geändertem Auszug und `neu_lesen` | Angenommen |
+| M2: `compare` sagt nicht, ob eine Stelle dasteht | Angenommen, `found` |
+| M3: Halten lässt die Fehlerserie der ersten Seite stehen | Angenommen |
+| M4: Die Archivregel kippt bei Tagen ohne Jahr und kleinen Seiten | Angenommen und nachgerechnet, E3 |
+| M5: Das ID-Gate friert nach der Frist ein | Angenommen: erlaubte Verluste |
+| M6: Nach der Frist keine Meldung | Angenommen: `lost` |
+| Minor: vergessene Pfade, Größe der Eingabe, ID nach der Ruhe | Angenommen |
+| Minor: Eine flackernde Seite, auf der nichts Künftiges steht, kostet bei der Rückkehr einen Aufruf | **Abgelehnt.** Es kostet wenig und verliert nichts; die Ausnahme wäre ein weiterer Pfad |
+
+Beim Umsetzen von Schritt 1 fiel außerdem auf, dass eine letzte Seite mit nur einem Kurs als leer gelten konnte (E3, fünf Zeilen).
