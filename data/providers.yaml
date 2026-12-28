@@ -2357,17 +2357,17 @@
       kind: html
       use: termine
       detail: https://post-sv.de/detailansicht/?kursid=
-      hint: "‚10 Einheiten‘ ist die Zahl der Termine"
+      hint: "Jeder Kurs hat eine Detailseite, sie ist seine `url`. ‚10 Einheiten‘ dort ist die Zahl der Termine und gehört als `count` in die Regel, neben Beginn und Ende"
     - url: https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/
       kind: html
       use: termine
       detail: https://post-sv.de/detailansicht/?kursid=
-      hint: "‚10 Einheiten‘ ist die Zahl der Termine"
+      hint: "Jeder Kurs hat eine Detailseite, sie ist seine `url`. ‚10 Einheiten‘ dort ist die Zahl der Termine und gehört als `count` in die Regel, neben Beginn und Ende"
     - url: https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/
       kind: html
       use: termine
       detail: https://post-sv.de/detailansicht/?kursid=
-      hint: "‚10 Einheiten‘ ist die Zahl der Termine"
+      hint: "Jeder Kurs hat eine Detailseite, sie ist seine `url`. ‚10 Einheiten‘ dort ist die Zahl der Termine und gehört als `count` in die Regel, neben Beginn und Ende"
     - url: https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/
       kind: html
       use: termine
@@ -2378,8 +2378,9 @@
     shown: ja
     how: "Kurstabellen Spalte 'Belegung' = 'Platz frei' / 'ausgebucht'; Detailseite 'Freie Plätze: ...' + Warteliste. Dauerangebote (Turnzwerge) ohne Platzanzeige"
     system: eigenes WordPress-Kursplugin (wpmp_kurse)
-  verified: 2026-12-26
+  verified: 2026-12-28
   notes:
+    - "2026-12-28: Hinweis an den drei Schwimmseiten ergänzt. Verlinkte die Antwort die Liste statt der Detailseite, fehlte die Zahl der Termine, und jeder Kurs zeigte 13 statt 10"
     - Schwimmkurse 10 Einheiten, Nichtmitglieder 180 EUR / Mitglieder 95 EUR; aktuell Baby 3-6 Mon. (Fr 10:45) Platz frei, 6-12 Mon. ausgebucht. Turnzwerge/Krabbelturner nur mit Vereinsmitgliedschaft + Zusatzbeitrag 'Fit und Gesund – Kinder', Probestunde möglich (dann ohne Anmeldung).
     - "Anmeldeschluss: vor Kursbeginn – kein Einstieg in laufende Schwimmkurse (Kindersport ohne feste Buchung)"
     - "Ort Hallenbad Ebensee: Babyschwimmen 3-12 Mon., Kleinkindschwimmen 2-4 J."
