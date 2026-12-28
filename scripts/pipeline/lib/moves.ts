@@ -1,0 +1,117 @@
+/**
+ * Umzüge bekannter Angebote (Plan 0077, E4 und E5), rein: an einen Ort, dessen Lage jetzt feststeht, und die übrigen
+ * Fassungen desselben Angebots, die auf einer ungelesenen Seite am alten Ort stehen blieben.
+ */
+import { isSameOffer } from "./compose.ts";
+import { shownEvents } from "./kept.ts";
+import { parseRanges } from "./lines.ts";
+import { linesOf } from "./passages.ts";
+import { otherPlaces, type Venue } from "./place-evidence.ts";
+import type { RawEvent, UnitState } from "./raw.ts";
+import type { ExpandWindow } from "./schedule.ts";
+
+type Units = Readonly<Record<string, UnitState>>;
+
+/** Orts-IDs, auf die im Zustand etwas zeigt, auch in zurückgehaltenen und gehaltenen Ergebnissen */
+export const placesIn = (units: Units): Set<string> =>
+  new Set(
+    Object.values(units)
+      .flatMap((u) => [
+        ...shownEvents(u),
+        ...(u.pending?.events ?? []),
+        ...(u.held?.events ?? []),
+        ...(u.lost?.events ?? []),
+      ])
+      .flatMap((e) => [e.venueId, ...(e.movingTo ? [e.movingTo] : [])]),
+  );
+
+/** Wendet `change` auf die Angebote eines Ergebnisses an; fällt eines weg, dann samt seiner Fundstelle */
+function mapStand<S extends Pick<UnitState, "events" | "read">>(stand: S, change: (e: RawEvent) => RawEvent[]): S {
+  const { events, read } = stand;
+  const changed = events.map(change);
+  const at = read?.at.filter((_, i) => changed[i]?.length !== 0);
+  return { ...stand, events: changed.flat(), ...(read && at ? { read: { ...read, at } } : {}) };
+}
+
+/**
+ * Wer auf einen Ort unter `ready` wartet, zieht um. Was nur an einem unter `gone` stand, war nie zu sehen und entfällt;
+ * Bekanntes bleibt am alten Ort. Neben einem gehaltenen Ergebnis geschieht nichts, sonst fragte jede Nacht den Richter.
+ */
+export function withMoves(
+  units: Units,
+  { ready, gone }: { ready: ReadonlySet<string>; gone: ReadonlySet<string> },
+): Record<string, UnitState> {
+  const change = (e: RawEvent): RawEvent[] => {
+    const { movingTo, ...rest } = e;
+    if (movingTo !== undefined && ready.has(movingTo)) return [{ ...rest, venueId: movingTo }];
+    if (movingTo !== undefined && !gone.has(movingTo)) return [e];
+    return gone.has(e.venueId) ? [] : [rest];
+  };
+  return Object.fromEntries(
+    Object.entries(units).map(([id, u]) => {
+      // `missed` zählt die Angebote durch; bis zur Übernahme bleibt deshalb auch dieser Stand, wie er ist
+      if (u.held || u.pending?.missed) return [id, u];
+      const { kept, pending, ...rest } = mapStand(u, change);
+      const left = kept?.flatMap((k) => change(k.event).map((event) => ({ ...k, event }))) ?? [];
+      return [
+        id,
+        {
+          ...rest,
+          ...(left.length > 0 ? { kept: left } : {}),
+          ...(pending ? { pending: mapStand(pending, change) } : {}),
+        },
+      ];
+    }),
+  );
+}
+
+/**
+ * Zieht ein Angebot auf einer Seite um, ziehen seine Fassungen auf den anderen mit; sonst behielte die am falschen Ort die
+ * ID. Nicht, wenn deren Zeilen ausdrücklich beim alten Ort bleiben.
+ */
+export function withOtherVersions(o: {
+  before: Units;
+  after: Units;
+  /** Text der Seiten von heute je Einheit */
+  texts: Readonly<Record<string, string>>;
+  venues: readonly Venue[];
+  provider: string;
+  /** künftige Termine */
+  window: ExpandWindow;
+}): { units: Record<string, UnitState>; notes: string[] } {
+  const isSame = (a: RawEvent, b: RawEvent) => isSameOffer(a, b, o.window);
+  const moves = Object.entries(o.after).flatMap(([unit, u]) => {
+    const before = o.before[unit]?.events ?? [];
+    return before.flatMap((old) => {
+      if (u.events.some((e) => e.venueId === old.venueId && isSame(e, old))) return [];
+      // Stand die Gruppe dort schon vorher, ist es eine andere, und die alte hat aufgehört
+      const isNew = (e: RawEvent) => !before.some((b) => b.venueId === e.venueId && isSame(b, e));
+      const [to, another] = u.events.filter((e) => e.venueId !== old.venueId && isSame(e, old) && isNew(e));
+      return to && !another ? [{ unit, old, venueId: to.venueId }] : [];
+    });
+  });
+  const notes: string[] = [];
+  const units = Object.fromEntries(
+    Object.entries(o.after).map(([id, u]): [string, UnitState] => {
+      if (u.held || moves.length === 0) return [id, u];
+      const lines = linesOf(o.texts[id] ?? "");
+      const change = (e: RawEvent, i: number): RawEvent => {
+        const move = moves.find((m) => m.unit !== id && m.old.venueId === e.venueId && isSame(m.old, e));
+        if (!move) return e;
+        const at = (parseRanges(u.read?.at[i] ?? "") ?? []).flatMap(([a, b]) => lines.slice(a - 1, b));
+        const text = at.map((l) => l.text).join("\n");
+        // Spricht der Text für den alten Ort, erhebt die Regel gegen den neuen Einspruch
+        if (otherPlaces(text, move.venueId, o.venues, o.provider).includes(e.venueId)) {
+          notes.push(`„${e.title}“ steht auf zwei Seiten an verschiedenen Orten: ${e.venueId} und ${move.venueId}`);
+          return e;
+        }
+        notes.push(`„${e.title}“ (${id}): zieht mit nach ${move.venueId}`);
+        const { movingTo: _, ...rest } = e;
+        return { ...rest, venueId: move.venueId };
+      };
+      const events = u.events.map(change);
+      return [id, events.some((e, i) => e !== u.events[i]) ? { ...u, events } : u];
+    }),
+  );
+  return { units, notes };
+}

@@ -126,6 +126,8 @@ export interface Answered {
   today: string;
   freeDays: ExpandWindow["freeDays"];
   before?: PlacesBefore;
+  /** Einwände zu Orten, die dem Katalog fehlen (`Composed`, `settlePlaces`) */
+  unplaced?: readonly string[];
   /** Kennen die bekannten Angebote den Katalogauszug noch nicht (`Known.isExcerptNew`)? */
   isExcerptNew?: true | undefined;
 }
@@ -152,21 +154,23 @@ export function placeFinding(offer: Placed, source: PlaceSource): PlaceFinding |
   );
   // Streicht die zweite Antwort nur die Zeile mit dem Ort, hat sie nichts dazu gesagt
   const lines = [...new Set([...before.flatMap((b) => b.lines), ...offer.lines])];
-  const places = answer
+  const named = answer
     ? otherPlaces(ownText({ ...offer, lines }, source), venueId, source.venues, source.provider)
     : [];
+  // Zieht es dorthin um, sobald die Lage feststeht, ist nichts mehr zu klären
+  const places = event.movingTo !== undefined && named.includes(event.movingTo) ? [] : named;
   const kind = places.includes(venueId) ? "frage" : "einwand";
   // Den Ort eines neuen hat das Modell gerade gewählt; „gleich“ dagegen vergleicht ihn nicht mit. Eine Zeile mehr, etwa
   // die mit dem Büro, sagt auch nicht, welcher gilt: Was offen war, bleibt es, bis ein Ort feststeht
   const isChosen = isNew || isPlaced;
   if (places.length === 0 || (kind === "frage" && isChosen)) return isChosen ? undefined : before[0];
-  const named =
+  const found =
     kind === "frage"
       ? `mehrere Orte (${places.join(", ")}), angegeben ist ${venueId}`
       : `den Ort ${places.join(", ")}, nicht ${venueId}`;
   // Ausdrücklich auch den alten: Schweigen heißt nicht, dass er stimmt
   const wanted = isNew ? "" : `; welcher gilt, gehört als venueId unter changes, auch wenn es ${venueId} bleibt`;
-  return { label, title, kind, text: `${label}: seine Zeilen nennen ${named}${wanted}`, lines };
+  return { label, title, kind, text: `${label}: seine Zeilen nennen ${found}${wanted}`, lines };
 }
 
 function withoutUntil(s: RawEvent["schedule"]): RawEvent["schedule"] {
@@ -182,6 +186,7 @@ export function complaintsOf(answered: Answered): string[] {
     (open) => `${whereOf(open)}: Tag, Uhrzeit oder Ferien, aber weder in lines eines Angebots noch unter other`,
   );
 
+  out.push(...(answered.unplaced ?? []));
   for (const offer of offers) {
     const { label, lines, event, answer, pause } = offer;
     const place = placeFinding(offer, answered);

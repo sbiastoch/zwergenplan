@@ -4,10 +4,14 @@
  * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion.
  */
 import type { Anbieter } from "../../../src/domain/schema.ts";
+import { addDays } from "../../../src/domain/time.ts";
 import { absentOf, type DetailPages, loadDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
+import type { LookUp } from "../lib/found-places.ts";
 import { shownEvents } from "../lib/kept.ts";
+import { placesIn, withMoves, withOtherVersions } from "../lib/moves.ts";
+import { createPlaceBook, type PlaceBook } from "../lib/place-book.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import {
   afterStrongRetry,
@@ -52,6 +56,8 @@ export interface RefreshOptions {
   prevOfferCount?: number;
   /** Umstellung auch bei Einbruch oder gescheiterter Einheit (E7, `--umstellen` nach Prüfung) */
   forceMigrate?: boolean;
+  /** Schlägt Orte nach, die der Katalog nicht kennt (Plan 0077, E2); ohne bleibt ein Angebot dort am Hauptort */
+  lookUp?: LookUp;
   /** Jede Einheit ganz neu lesen (`--neu-lesen`, Plan 0071, E10) */
   reread?: boolean;
   /** freie Tage (`hasFuture`, E5) */
@@ -118,7 +124,12 @@ const TOO_LARGE: Awaited<ReturnType<Extractor>> = {
 };
 
 /** Eine Einheit nach E5: Plan, Lesung, bei Einbruch ein zweiter Versuch. Aufrufe landen in `calls`. */
-async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRecord[]): Promise<UnitRun> {
+async function refreshUnit(
+  o: RefreshOptions,
+  ctx: RefreshContext,
+  calls: CallRecord[],
+  book: PlaceBook,
+): Promise<UnitRun> {
   const { unit, details } = ctx;
   const plan = planRefresh(ctx);
   const reading = readingOf(plan, ctx.prev);
@@ -130,9 +141,12 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
     return { kind: "done", next: plan.next, result: plan.result, reading, called: false, ...notes };
   }
   if (o.signal.aborted) return { kind: "abgebrochen" };
+  // Die Prüfsumme des Auszugs kennt nur den Katalog: Ein gefundener Ort soll keine Seite neu lesen lassen
+  const provider = book.provider();
   const input: ExtractInput = {
-    provider: o.provider,
-    excerpt: ctx.excerpt,
+    provider,
+    excerpt: { ...ctx.excerpt, venues: provider.venues },
+    ...(o.lookUp ? { places: book } : {}),
     text: unit.text,
     pageUrls: unit.pages.map((p) => p.url),
     ...(details?.text ? { attached: details.text } : {}),
@@ -211,7 +225,19 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const outDir = o.outDir ?? rawDir;
   const prevRaw = readRaw(rawDir, o.provider.id);
   const v1 = prevRaw && !isV2(prevRaw) ? prevRaw : undefined;
-  const prevUnits: Readonly<Record<string, UnitState>> = prevRaw && isV2(prevRaw) ? prevRaw.units : {};
+  const last = prevRaw && isV2(prevRaw) ? prevRaw : undefined;
+  const book = createPlaceBook({
+    provider: o.provider,
+    places: last?.places ?? [],
+    lookUp: o.lookUp ?? (async () => ({ kind: "ausfall", grund: "in diesem Lauf nicht nachgeschlagen" })),
+    today: o.today,
+  });
+  const lastUnits = last?.units ?? {};
+  const wanted = placesIn(lastUnits);
+  const news = await book.retry(o.lookUp ? wanted : new Set());
+  /** Steht jetzt die Lage eines Orts fest, erscheint etwas, auch wenn keine Seite zu lesen war */
+  const hasNews = (last?.places ?? []).some((p) => !p.geo && news.ready.has(p.id));
+  const prevUnits: Readonly<Record<string, UnitState>> = withMoves(lastUnits, news);
   // `kandidaten` gibt es, wenn er nur über Kandidaten läuft, Kandidaten hat oder der Vorzustand sie hat (E1)
   const hadKandidaten = prevUnits[KANDIDATEN] !== undefined || (v1?.sources.length ?? 0) > 0;
   const units = o.fetched.units.filter(
@@ -269,7 +295,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
     // Bricht der Lauf beim Holen der Detailseiten ab, fehlen welche, und die Regel hielte ihre Störung für behoben
     const r: UnitRun = o.signal.aborted
       ? { kind: "abgebrochen" }
-      : await refreshUnit(o, linked ? { ...ctx, details: linked } : ctx, calls);
+      : await refreshUnit(o, linked ? { ...ctx, details: linked } : ctx, calls, book);
     if (r.kind !== "done") {
       stop = r;
       if (prev) next[unit.id] = prev;
@@ -289,9 +315,26 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const dropped = done ? orphans : [];
   if (!done) for (const id of orphans) if (prevUnits[id]) next[id] = prevUnits[id];
 
+  const { notes: moved, ...versions } = withOtherVersions({
+    before: lastUnits,
+    after: next,
+    texts: Object.fromEntries(units.map((u) => [u.id, u.text])),
+    venues: book.provider().venues,
+    provider: o.provider.name,
+    window: { from: o.today, to: addDays(o.today, 400), freeDays: o.freeDays },
+  });
+  Object.assign(next, versions.units);
+  warnings.push(...moved, ...book.notes());
+  const places = book.entries(placesIn(next));
+
   const write = (): void => {
     const beilagen = nextBeilagen(o.fetched.beilagen, prevRaw && isV2(prevRaw) ? prevRaw.beilagen : undefined, o.now);
-    writeRaw(outDir, o.provider.id, { version: 2, units: next, ...(beilagen ? { beilagen } : {}) });
+    writeRaw(outDir, o.provider.id, {
+      version: 2,
+      units: next,
+      ...(beilagen ? { beilagen } : {}),
+      ...(places.length > 0 ? { places } : {}),
+    });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));
   // ohne Rohdatei, aber mit Angeboten im Vorstand: wie eine Umstellung gegen diese Angebote geprüft
@@ -325,7 +368,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
         ...(warnings.length > 0 ? { warnings } : {}),
       };
     write();
-  } else if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0) write();
+  } else if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0 || hasNews) write();
   if (stop) return { ...stop, calls, ...(warnings.length > 0 ? { warnings } : {}) };
   return {
     kind: "done",

@@ -52,7 +52,7 @@ export interface Question {
 /** Was die letzte Lesung über ein Angebot weiß, ohne das, was Code setzt */
 const knownLine = (reading: Reading, index: number) =>
   `${keyOf(index)} ${JSON.stringify(reading.events[index], (key, value) =>
-    ["providerId", "sourceUrl", "url", "via", "keepIds", "openEnd"].includes(key) ? undefined : value,
+    ["providerId", "sourceUrl", "url", "via", "keepIds", "openEnd", "movingTo"].includes(key) ? undefined : value,
   )}`;
 
 function partLine({ kind, reading, part }: Question): string[] {

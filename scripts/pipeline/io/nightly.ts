@@ -7,6 +7,7 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import { isSource } from "../lib/candidate.ts";
@@ -27,13 +28,14 @@ import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
-import type { ProviderRaw } from "../lib/raw.ts";
+import { type ProviderRaw, venuesFrom } from "../lib/raw.ts";
 import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
 import type { fetchDetail, fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
+  readDiscoverStates,
   readPreviousOffers,
   readRawDir,
   readRejectedPages,
@@ -44,6 +46,7 @@ import {
   writeRaw,
   writeResting,
 } from "./files.ts";
+import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
 import { loadFreeDays } from "./holidays.ts";
 import { type Abruf, crawlDelayStats } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
@@ -100,7 +103,12 @@ export interface NightlyOptions {
   fetch?: typeof fetchInputs;
   fetchDetail?: typeof fetchDetail;
   freeDays?: typeof loadFreeDays;
+  /** Geocoder des Laufs für Orte, die der Katalog nicht kennt (Plan 0077); ohne bleibt es beim Hauptort */
+  geocoder?: (init: Pick<GeocoderOptions, "known" | "orte" | "signal" | "mayRequest">) => Geocoder;
 }
+
+/** Anfragen an den Geocoder je Nacht: 15 Minuten Wartezeit */
+const MAX_GEO_REQUESTS = 60;
 
 export type { NightlyReport } from "../lib/report.ts";
 
@@ -179,6 +187,14 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     brake ??= brakeHit([...calls, ...own], brakes);
     return brake === undefined;
   };
+  const states = o.geocoder ? readDiscoverStates(o.dataDir) : [];
+  const geocoder = o.geocoder?.({
+    known: knownPlaces(catalog),
+    orte: Object.fromEntries(states.map((s) => [s.region, s.orte])),
+    signal: controller.signal,
+    // Nach dem Zeitbudget gehört die Reserve des Jobs den laufenden Aufrufen und dem Build
+    mayRequest: (n) => n < MAX_GEO_REQUESTS && elapsedMin() < o.budgetMin,
+  });
   const concurrency = o.concurrency ?? CONCURRENCY;
   await runLimited(
     work,
@@ -200,6 +216,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           fetched: input,
           prevOfferCount: offerUnits(previous?.offers ?? [], provider.id),
           extractor: o.extractor,
+          ...(geocoder ? { lookUp: lookUpIn(geocoder, provider.region) } : {}),
           signal: controller.signal,
           keyParts: o.keyParts,
           fetchDetail: (unit, url) =>
@@ -276,10 +293,12 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     // `AbortSignal.timeout` feuert erst über die Ereignisschleife, auch bei 0: Vor jedem Aufruf zählt deshalb die Uhr
     // selbst, sonst liefe nach abgelaufener Frist noch ein Aufruf an
     const inTime = () => !judgeSignal.aborted && elapsedMin() < deadlineMin;
+    const next = { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(outDir) : {}) };
     const gate = await runIdGate({
       prev: before,
-      next: { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(outDir) : {}) },
-      catalog,
+      next,
+      // Der Richter kennt auch die gefundenen Orte, sonst hielte er sie für falsch
+      catalog: withFoundVenues(catalog, venuesFrom(next)),
       previous,
       resting: resting.resting,
       today: o.today,

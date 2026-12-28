@@ -7,11 +7,12 @@ import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { CallRecord, Extractor } from "../lib/extract.ts";
 import { assembleProvider, type PageOutcome } from "../lib/fetch.ts";
-import { RawEvent } from "../lib/raw.ts";
+import { isV2, RawEvent } from "../lib/raw.ts";
 import type { FetchPlan } from "../lib/select.ts";
 import { okOutcome } from "../lib/test-events.ts";
 import { type ProofContext, proveEntry, rebuildEntry } from "./discover-proof.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
+import { readRaw } from "./files.ts";
 
 const TODAY = "2026-10-11";
 const NOW = "2026-10-11T06:00:00+02:00";
@@ -146,10 +147,34 @@ function ctx(deps: ProofContext["deps"]): ProofContext {
     horizon: { from: TODAY, to: "2027-04-11" },
     today: TODAY,
     now: () => NOW,
+    lookUp: () => async () => ({ kind: "kein-treffer" }),
     keyParts: { prompt: "Prompt", schema: "{}", model: "haiku" },
     deps,
   };
 }
+
+describe("proveEntry: Orte, die der Eintrag nicht nennt (Plan 0077)", () => {
+  const inKita: Extractor = async (input, signal) => {
+    const at = await input.places?.place({ name: "Kita Linde", address: "Lindenweg 4, 90408 Nürnberg" });
+    const r = await extractor(() => true)(input, signal);
+    if (r.outcome.kind !== "ok" || !at || !("venueId" in at)) throw new Error("Ort nicht aufgelöst");
+    return { ...r, outcome: { ...r.outcome, events: r.outcome.events.map((e) => ({ ...e, venueId: at.venueId })) } };
+  };
+  const found = {
+    kind: "treffer",
+    geo: { lat: 49.47, lon: 11.08, display: "Lindenweg 4, 90408 Nürnberg", municipality: "Nürnberg" },
+  } as const;
+
+  it.each([
+    ["nur gefundene Orte", found],
+    ["nur Orte mit offener Lage", { kind: "ausfall", grund: "HTTP 503" } as const],
+  ])("%s zählen als Ertrag", async (_, answer) => {
+    const c = { ...ctx({ fetchInputs: fetchWith(), extractor: inKita }), lookUp: () => async () => answer };
+    expect(await proveEntry(entry, c)).toMatchObject({ kind: "ja" });
+    const raw = readRaw(c.dir, entry.id);
+    expect(raw && isV2(raw) && raw.places?.map((p) => p.name)).toEqual(["Kita Linde"]);
+  });
+});
 
 describe("proveEntry: Ertrag je Seite und Gründe", () => {
   it("eine Seite mit Ertrag: ja; die andere ohne Ertrag mit Grund", async () => {

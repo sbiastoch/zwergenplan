@@ -82,7 +82,7 @@ import type { PlatformResult } from "./discover-sources.ts";
 import { effortOf } from "./extract.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
 import { readCatalog, readDiscoverState, readDiscoverStates, writeJson } from "./files.ts";
-import { type Geocoder, type GeoResult, knownPlaces } from "./geocode.ts";
+import { type Geocoder, type GeoResult, knownPlaces, lookUpIn } from "./geocode.ts";
 import type { loadFreeDays } from "./holidays.ts";
 import { callLlm, type Effort, type LlmCall, type LlmOptions } from "./llm.ts";
 import { fetchSource } from "./sources.ts";
@@ -120,6 +120,8 @@ export interface DiscoverDeps {
   geocoder(init: {
     known: ReadonlyMap<string, readonly GeoResult[]>;
     orte: Partial<Record<RegionId, Readonly<Record<string, Ort>>>>;
+    signal: AbortSignal;
+    mayRequest: () => boolean;
   }): Geocoder;
   extractor: Extractor;
   fetchInputs: typeof fetchInputs;
@@ -344,6 +346,8 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const geocoder = o.deps.geocoder({
     known: knownPlaces(catalog),
     orte: Object.fromEntries(allStates.map((st) => [st.region, st.orte])),
+    signal: controller.signal,
+    mayRequest: () => elapsedMin() < o.budgetMin,
   });
   const freeDays = await o.deps.freeDays(addMonths(o.today, -12), addMonths(o.today, 24));
   const horizon = { from: o.today, to: addMonths(o.today, HORIZON_MONTHS) };
@@ -355,6 +359,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     today: o.today,
     now: o.now,
     keyParts: o.keyParts,
+    lookUp: (region) => lookUpIn(geocoder, region),
     deps: o.deps,
   });
   /** Fehler eines parallelen Kandidaten (G2, fremde Änderungen): bricht den Lauf nach den laufenden ab */

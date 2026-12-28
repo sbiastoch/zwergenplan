@@ -319,6 +319,8 @@ export const OffersFile = z.strictObject({
   generatedAt: Instant,
   horizon: z.strictObject({ from: IsoDate, to: IsoDate }),
   offers: z.array(Offer),
+  /** Orte je Anbieter, die der Nachtlauf fand und der Katalog nicht kennt, soweit ein Angebot dort steht (Plan 0077) */
+  venues: z.record(kebab, z.array(Venue).min(1)).optional(),
 });
 
 export const ProvidersFile = z.array(Provider);

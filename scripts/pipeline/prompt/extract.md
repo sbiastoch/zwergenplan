@@ -88,7 +88,12 @@ Beispiel:
 Regeln:
 
 - **Werte werden nie geraten.** Fehlt eine Angabe, fehlt das Feld. Ausnahme sind die Pflichtfelder; für sie gelten die Regeln unten.
-- `venueId` ist eine `id` aus `venues` des Anbieters. Gibt es mehrere, entscheidet, welche Straße, welches Haus oder welcher Treffpunkt bei diesem Angebot steht. Nennt die Quelle einen Ort, der nicht dabei ist, nimmst du den Hauptort (den ersten).
+- `venueId` ist eine `id` aus `venues` des Anbieters. Gibt es mehrere, entscheidet, welche Straße, welches Haus oder welcher Treffpunkt bei diesem Angebot steht. Steht dort nichts, ist es der Hauptort (der erste).
+- `place` steht nur da, wenn dieses Angebot in einem Haus oder an einem Treffpunkt stattfindet, der **nicht** in `venues` steht. `name` ist die Einrichtung („Kita Lindenbaum“), `address` Straße, Hausnummer, Postleitzahl und Ort, soweit sie dastehen, beides abgeschrieben. Die Zeile, die ihn nennt, gehört zu `lines`; er darf auch auf der Detailseite des Angebots stehen. `venueId` ist dann der Hauptort und zählt nicht. Bei einem bekannten Angebot steht `place` neben `changes`. Kein `place` sind:
+  - ein Raum oder Stockwerk in einem Haus aus `venues` („Kleiner Saal“, „Bewegungsraum“),
+  - die Anschrift für Anmeldung, Büro, Bank oder Impressum und eine, die für die ganze Seite gilt,
+  - ein Stadtteil oder eine Stadt ohne Haus,
+  - der Name einer Person.
 - `title` macht das Angebot unterscheidbar, etwa durch Altersgruppe oder Wochentag, wenn es mehrere gleichnamige Gruppen gibt. Regelmäßige Angebote desselben Orts müssen sich in den ersten 60 Zeichen unterscheiden. Höchstens 140 Zeichen.
 - `summary` sind **eigene Worte**, nie kopierter Anbietertext: 1–2 Sätze, was passiert und was man wissen muss (etwa „Einstieg jederzeit möglich“). Termine, Preis und Platzzahl gehören nicht hinein, sie haben eigene Felder und ändern sich. Höchstens 320 Zeichen.
 - `topics` stammen aus dem Vokabular des Schemas. Mindestens eines muss ein Inhalt sein; `vaeter`, `muetter` und `mehrsprachig` sind reine Merkmale und kommen nur zusätzlich dazu.

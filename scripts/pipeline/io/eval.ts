@@ -20,7 +20,9 @@ import {
   type Window,
 } from "../lib/eval-score.ts";
 import type { CallRecord, ExtractOutcome, Extractor } from "../lib/extract.ts";
+import type { LookUp } from "../lib/found-places.ts";
 import { passagesOf } from "../lib/passages.ts";
+import { createPlaceBook } from "../lib/place-book.ts";
 import { isV2, type UnitState } from "../lib/raw.ts";
 import { applyOutcome, excerptHash, planRefresh, type RefreshContext } from "../lib/refresh.ts";
 import { planFetch } from "../lib/select.ts";
@@ -152,6 +154,15 @@ export function contextsOf({ name, input }: LoadedCase, freeDays: Record<string,
 }
 
 /**
+ * Der Katalogauszug eines Falls nennt alle richtigen Orte (Plan 0077). Jeder andere liegt für ihn weit weg, ohne Netz:
+ * So prüft die Falle `fremder-ort`, dass dort nichts gefunden wird.
+ */
+const elsewhere: LookUp = async (place) => ({
+  kind: "treffer",
+  geo: { lat: 52.52, lon: 13.4, display: "address" in place ? place.address : "Berlin", municipality: "Berlin" },
+});
+
+/**
  * Ein Fall je Einheit wie im Nachtlauf (Plan 0048, E6): je Einheit die Regel (`planRefresh`), nach ihr der Extraktor,
  * dann Abgleich zwischen den Einheiten ohne Vorstand (`matchUnits`) und Vereinigung (`mergeParts`). Ein Abbruch stoppt
  * sofort; eine Einheit mit Fehler oder Einbruch macht den Fall zum Fehler (der Nachtlauf behielte ihren alten Stand).
@@ -178,8 +189,9 @@ async function extractUnits(
       continue;
     }
     const pageUrls = unit.pages.map((p) => p.url);
+    const places = createPlaceBook({ provider, places: [], lookUp: elsewhere, today });
     const { outcome, calls: own } = await extractor(
-      { provider, excerpt, text, candidates: unit.candidates.length, pageUrls, today, known: plan.known },
+      { provider, excerpt, text, places, candidates: unit.candidates.length, pageUrls, today, known: plan.known },
       signal,
     );
     calls.push(...own.map((call) => ({ ...call, unit: id })));

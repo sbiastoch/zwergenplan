@@ -4,7 +4,7 @@
  * sagt (Termine einer Reihe, Seite, Link), liest Code.
  */
 import { slug } from "../../../src/domain/ids.ts";
-import { type Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
+import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { type AbsentDetails, detailOf, detailsWhere } from "./details.ts";
 import { describesCourse, namesSlot } from "./evidence.ts";
 import { datesUntil } from "./passages.ts";
@@ -26,6 +26,7 @@ import {
   withoutSchoolYearEnd,
   withStatedSpan,
 } from "./schedule.ts";
+import { compatibleAge, sameCoreTitle } from "./similar.ts";
 import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
 import {
@@ -71,6 +72,8 @@ export interface Composed {
   /** gefragte Angebote (Index), die keine Antwort wiederfindet */
   missing: number[];
   errors: string[];
+  /** Einwände: Seine Zeilen nennen eine Anschrift, die zu keinem Ort passt, und die Antwort sagt nichts dazu */
+  unplaced: string[];
   notes: string[];
 }
 
@@ -86,8 +89,10 @@ export interface ComposeContext extends Omit<ReadPage, "previous" | "text"> {
   details: string;
   /** Detailseiten, die darin fehlen */
   absent: AbsentDetails;
-  /** Orte des Anbieters */
+  /** Orte des Anbieters, auch gefundene und offene */
   venues: readonly Venue[];
+  /** davon die, deren Lage noch offen ist (Plan 0077, E4) */
+  waiting?: ReadonlySet<string>;
   /** Antwortet nur ein Teil der Seite? Was darin fehlt, steht vielleicht in einem anderen */
   isPart?: boolean;
 }
@@ -129,6 +134,28 @@ function goesOn(rule: RawEvent["schedule"], listed: RawEvent["schedule"], text: 
   const starts = expandSchedule(rule, window).map((d) => d.start);
   const end = rule.until ?? starts.at(-1)?.slice(0, 10) ?? "";
   return starts.some((s) => s === listed.dates[0]?.start) && namesDate(statedDays(text), end);
+}
+
+/** So viel der gemeinsamen Zeit müssen zwei Fassungen teilen, wie bei Dubletten (ADR 0044) */
+const SHARED = 0.8;
+/** Dasselbe Angebot, nur anderswo: gleicher Kerntitel, verträgliches Alter und dieselben künftigen Beginne */
+export function isSameOffer(
+  a: Pick<RawEvent, "title" | "schedule" | "age">,
+  b: Pick<RawEvent, "title" | "schedule" | "age">,
+  window: ExpandWindow,
+): boolean {
+  if (!sameCoreTitle(a.title, b.title) || !compatibleAge(a.age, b.age)) return false;
+  const [x, y] = [a, b].map(
+    (e) =>
+      new Set(
+        expandSchedule(e.schedule, window).flatMap((s) =>
+          s.start.slice(0, 10) >= (window.from ?? "") ? [s.start] : [],
+        ),
+      ),
+  );
+  if (!x || !y || x.size === 0 || y.size === 0) return false;
+  const shared = [...x].filter((s) => y.has(s)).length;
+  return shared >= SHARED * Math.min(x.size, y.size) && 2 * Math.min(x.size, y.size) >= Math.max(x.size, y.size);
 }
 
 export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: ComposeContext): Composed {
@@ -220,6 +247,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     named.some((o) => o.venueId === venueId && slug(o.title) === slug(title));
   const missing: number[] = [];
   const errors: string[] = [];
+  const unplaced: string[] = [];
   const notes: string[] = [];
 
   /**
@@ -322,6 +350,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     fields: Fields,
     answer: Placed["answer"],
     said: Changes = {},
+    notHere?: "fremd" | "unbelegt",
   ): Placed[] => {
     const { schedule, ...changes } = said;
     const leaveOut = (reason: OtherReason, note: string): Placed[] => {
@@ -329,6 +358,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       if (answer) notes.push(`${label}: ${note}, entfällt`);
       return [];
     };
+    if (notHere === "fremd") return leaveOut("fremd", "findet außerhalb des Gebiets statt");
+    if (notHere && answer === "neu") return leaveOut("fremd", "nennt einen Ort, der nicht in seinen Zeilen steht");
     const link = changes.url ?? fields.url;
     const linked = { format: changes.format ?? fields.format, schedule: schedule ?? fields.schedule, url: link };
     const url = answer ? ownPage(label, linked, fields, source.origin(lines).sourceUrl) : link;
@@ -348,10 +379,17 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const isClear = stated !== undefined && stated === statedIn(union([asked, lines]));
     const venueId = isClear && !isTaken(changes.title ?? fields.title, stated) ? stated : fields.venueId;
     if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
+    // Ein offener Ort ist auf der Website unsichtbar: Bekanntes zieht dorthin erst um, wenn seine Lage feststeht
+    const next = changes.venueId ?? venueId;
+    const isWaiting = answer === "bekannt" && next !== fields.venueId && ctx.waiting?.has(next) === true;
     const merged = {
       ...fields,
-      venueId,
       ...changes,
+      venueId: isWaiting ? fields.venueId : next,
+      // Nennt die Antwort einen anderen Ort, ist der alte Umzug hinfällig
+      movingTo: isWaiting
+        ? next
+        : (changes.movingTo ?? (next !== fields.venueId || changes.venueId ? undefined : fields.movingTo)),
       // Neue Termine heben ein altes `openEnd` auf
       ...(schedule ? { schedule, openEnd: undefined } : {}),
       providerId: ctx.providerId,
@@ -390,9 +428,13 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
+    if (code)
+      unplaced.push(
+        `${label}: seine Zeilen nennen eine Anschrift mit ${code}, die zu keinem Ort in venues gehört; findet es dort statt, gehört sie nach place`,
+      );
     if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
     const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, bounded, all) : {};
-    const isPlaced = changes.venueId !== undefined || venueId !== fields.venueId;
+    const isPlaced = changes.venueId !== undefined || changes.movingTo !== undefined || venueId !== fields.venueId;
     return [
       {
         event,
@@ -406,6 +448,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     ];
   };
 
+  const farOff = (replies: ReadonlyArray<{ notHere?: "fremd" | "unbelegt" }>) =>
+    replies.length > 0 && replies.every((r) => r.notHere === "fremd") ? "fremd" : undefined;
   const placedAs = (event: RawEvent, index: number): Placed[] => {
     const label = knownLabel(index, titles);
     const { replies, told, standsAt } = standOf(index);
@@ -422,37 +466,63 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       const news = told.filter((r) => r.lines.some(isFresh) && (isAsked || r.state === "geaendert"));
       const { schedule: said } = mergeChanges(isAsked ? told.map((r) => r.changes) : []);
       const isPlaceAsked = placeAsked(label).length > 0;
-      const { venueId } = mergeChanges(isPlaceAsked ? told.map((r) => r.changes) : []);
+      const { venueId, movingTo } = mergeChanges(isPlaceAsked ? told.map((r) => r.changes) : []);
+      const at = { ...(venueId ? { venueId } : {}), ...(movingTo ? { movingTo } : {}) };
       const isIgnored = replies.some((r) => r.state === "weg" || (r.state === "geaendert" && !news.includes(r)));
       if (isIgnored && !venueId) notes.push(`${label}: Antwort ohne neue Zeile, bleibt wie bisher`);
       if (news.length > 0) {
         // Die neue Zeile gehört ab jetzt dazu: Sie belegt die Änderung, und fällt sie weg, fragt der Lauf wieder nach
         const lines = union([standsAt, ...news.map((r) => r.lines.filter(isFresh))]);
         const changes = mergeChanges(news.map((r) => r.changes));
-        return place(label, lines, event, "bekannt", { ...(venueId ? { venueId } : {}), ...changes });
+        return place(label, lines, event, "bekannt", { ...at, ...changes }, farOff(news));
       }
       // Wendet die Antwort den Satz zu den Ferien an, nennt aber seine Zeile nicht, soll das Modell sie nachtragen
       const schedule = said && withPauseOf(event.schedule, said);
       const isPaused = schedule && JSON.stringify(schedule) !== JSON.stringify(event.schedule);
-      const changes = { ...(isPaused ? { schedule } : {}), ...(venueId ? { venueId } : {}) };
+      const changes = { ...(isPaused ? { schedule } : {}), ...at };
       return place(label, standsAt, event, isPaused || isPlaceAsked ? "bekannt" : undefined, changes);
     }
     const lines = union(own.map((r) => r.lines));
     const changes = withDates(event, mergeChanges(own.map((r) => r.changes)), lines, event);
-    return place(label, lines, event, "bekannt", changes);
+    return place(label, lines, event, "bekannt", changes, farOff(own));
   };
   const byIndex = reading.events.map(placedAs);
-  const known = byIndex.flat();
-  const found = byIndex.flatMap((placed, index) => (placed.length > 0 ? [index] : []));
 
-  const fresh = answers.map((a) =>
-    a.events.flatMap(({ fields, lines }, i): Placed[] => {
+  const read = answers.map((a) =>
+    a.events.flatMap(({ fields, lines, notHere }, i): Placed[] => {
       const label = newLabel(i, fields.title);
-      if (!isMixUp(lines)) return place(label, lines, fields, "neu", withDates(fields, {}, lines));
+      if (!isMixUp(lines)) return place(label, lines, fields, "neu", withDates(fields, {}, lines), notHere);
       notes.push(`${label}: steht nur in Zeilen bekannter Angebote, entfällt`);
       return [];
     }),
   );
+
+  /**
+   * Hält das Modell ein sichtbares Angebot für neu, weil es seinen Ort jetzt anders liest, und ist dieser noch offen,
+   * verschwände es bis dahin (Plan 0077, E4). Es bleibt am alten Ort und zieht später um
+   */
+  const window = { from: today, to, freeDays: ctx.freeDays };
+  const taken = new Set<Placed>();
+  const kept = byIndex.map((placed, index): Placed[] => {
+    const old = reading.events[index];
+    // Was die Antwort ausdrücklich nennt, entfiel aus einem anderen Grund: vorbei, ab 3 Jahren, abgesagt
+    const isGone = answers.every((a) => (a.known.get(index)?.state ?? "weg") === "weg");
+    const state = since?.comparison.states[index];
+    if (placed.length > 0 || !old || !isGone || state?.kind === "unveraendert") return placed;
+    const again = read
+      .flat()
+      .find((o) => ctx.waiting?.has(o.event.venueId) && !taken.has(o) && isSameOffer(old, o.event, window));
+    if (!again) return placed;
+    taken.add(again);
+    const { venueId: movingTo } = again.event;
+    const at = missing.indexOf(index);
+    if (at >= 0) missing.splice(at, 1);
+    notes.push(`${again.label}: ist ${knownLabel(index, titles)}, bleibt dort, bis die Lage des neuen Orts feststeht`);
+    return [{ ...again, event: { ...again.event, venueId: old.venueId, movingTo }, answer: "bekannt", isPlaced: true }];
+  });
+  const known = kept.flat();
+  const found = kept.flatMap((placed, index) => (placed.length > 0 ? [index] : []));
+  const fresh = read.map((part) => part.filter((o) => !taken.has(o)));
 
   const merged = mergeParts(
     [known, ...fresh].map((part) => part.map((offer): JoinedEvent & { offer: Placed } => ({ ...offer.event, offer }))),
@@ -467,5 +537,5 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     if (survivor) offers[into] = { ...survivor, lines: union([survivor.lines, event.offer.lines]) };
   }
   for (const n of offers.flatMap((o) => o.lines)) reasons.delete(n);
-  return { offers, reasons, missing, found, errors, notes: [...notes, ...merged.notes] };
+  return { offers, reasons, missing, found, errors, unplaced, notes: [...notes, ...merged.notes] };
 }

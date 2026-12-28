@@ -12,8 +12,10 @@ import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult,
 import { formatRanges, NOTHING, toRanges } from "./lines.ts";
 import { MAX_FEEDBACK_LINES, type Question, type ReadKind, readMessage, repairMessage } from "./message.ts";
 import { isSection, type OfferState } from "./passages.ts";
+import type { PlaceBook } from "./place-book.ts";
 import { placeNotes } from "./place-evidence.ts";
 import { type Reading, reasonsTo } from "./reading.ts";
+import { settlePlaces } from "./settle-places.ts";
 import { splitRows } from "./split.ts";
 import { viewOf } from "./view.ts";
 
@@ -31,6 +33,8 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
   model: string;
   fallbackModel: string;
   call: (model: string, user: string) => Promise<ModelReply>;
+  /** Ortsbuch des Anbieters (Plan 0077, E2); ohne gilt `venueId`, auch wenn die Antwort einen anderen Ort nennt */
+  places?: PlaceBook | undefined;
   signal?: AbortSignal;
 }
 
@@ -90,28 +94,37 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   const models = new Set<string>();
   const notes: string[] = [];
   let doubts = 0;
-  const venues = p.provider.role === "anbieter" ? p.provider.venues : [];
-  const ctx: ComposeContext = {
+  /** Jeder Aufruf kann einen Ort finden, den der nächste schon kennt */
+  const providerNow = () => p.places?.provider() ?? p.provider;
+  const venuesNow = () => {
+    const now = providerNow();
+    return now.role === "anbieter" ? now.venues : [];
+  };
+  const checked = () => ({ ...p, provider: providerNow() });
+  const context = (): ComposeContext => ({
     providerId: p.provider.id,
     provider: p.provider.name,
     horizon: p.horizon,
     freeDays: p.freeDays,
     details: p.details ?? "",
     absent: p.absent ?? { unknown: [], gone: [] },
-    venues,
-  };
+    venues: venuesNow(),
+    ...(p.places ? { waiting: p.places.waiting() } : {}),
+  });
 
-  const judge = (
+  const judge = async (
     output: unknown,
     { reading, rows, part }: Question,
     required: ReadonlySet<number>,
     before: PlacesBefore | undefined,
-  ): Judged => {
+  ): Promise<Judged> => {
     const shown = { numbers: new Set(rows.map((r) => r.n)), titles: reading.events.map((e) => e.title), required };
     const read = readAnswer(output, shown);
     if (!read.ok) return { errors: read.errors, complaints: [], places: [], notes: [] };
     const known = before ? { before } : {};
-    const answer = { ...read.answer, ...known };
+    const placed = await settlePlaces(read.answer, reading, p.details ?? "", p.places);
+    const answer = { ...placed.answer, ...known };
+    const ctx = context();
     const state = compose([answer], reading, { ...ctx, isPart: part !== undefined });
     // Nur wonach dieser Aufruf fragte; auf einer Seite in Teilen steht ein bekanntes Angebot meist in einem anderen
     const gone = state.missing.flatMap((i) => {
@@ -119,10 +132,20 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       return event ? [{ event, label: knownLabel(i, shown.titles) }] : [];
     });
     const { isExcerptNew, lines: page } = reading;
-    const answered = { ...ctx, ...state, gone, rows, page, today: p.horizon.from, isExcerptNew, ...known };
+    const answered = {
+      ...ctx,
+      ...state,
+      gone,
+      rows,
+      page,
+      today: p.horizon.from,
+      isExcerptNew,
+      ...known,
+      unplaced: p.places ? [...placed.complaints, ...state.unplaced] : [],
+    };
     return {
       answer,
-      errors: [...state.errors, ...checkOffers(state.offers, p).errors],
+      errors: [...state.errors, ...checkOffers(state.offers, checked()).errors],
       complaints: complaintsOf(answered),
       places: state.offers.flatMap((o) => placeFinding(o, answered) ?? []),
       notes: state.notes,
@@ -138,7 +161,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       const judged =
         reply.abort || reply.truncated || reply.output == null
           ? undefined
-          : judge(reply.output, question, required, before);
+          : await judge(reply.output, question, required, before);
       const result = reply.abort
         ? "abort"
         : reply.truncated
@@ -218,12 +241,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
 
   /** Alle Antworten zusammen, mit dem, was der Bericht dazu wissen soll */
   const settle = (answers: readonly ReadAnswer[], reading: Reading): Composed => {
+    const ctx = context();
     const state = compose(answers, reading, ctx);
     const read = state.offers.filter((o) => o.answer !== undefined);
     const textOf = (o: Placed) => o.lines.map((n) => reading.lines[n - 1]?.text ?? "").join("\n");
     const places = placeNotes(
       read.map((o) => ({ title: o.event.title, text: textOf(o) })),
-      venues,
+      venuesNow(),
     );
     // Nennt ein Teil den einen Ort und einer den anderen, sieht das keiner allein
     const spread =
@@ -247,7 +271,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   }
   const titles = reading.events.map((e) => e.title);
   notes.push(...state.missing.map((i) => `${knownLabel(i, titles)}: weg`));
-  const { errors, warnings } = checkOffers(state.offers, p);
+  const { errors, warnings } = checkOffers(state.offers, checked());
   if (state.errors.length + errors.length > 0)
     return {
       outcome: {

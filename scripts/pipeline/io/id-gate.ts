@@ -236,8 +236,12 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       continue;
     }
     const unit = o.inputs[loss.providerId]?.units.find((u) => u.id === loss.unit);
-    if (stopped || !unit || o.signal.aborted || !o.mayJudge(out.calls)) {
-      hold("grenze", undefined, unit ? "Richter nicht gelaufen (Bremse, Zeit oder Abbruch)" : "Eingabe fehlt");
+    if (stopped || !unit || unit.status === "fehler" || o.signal.aborted || !o.mayJudge(out.calls)) {
+      hold(
+        "grenze",
+        undefined,
+        unit && unit.status !== "fehler" ? "Richter nicht gelaufen (Bremse, Zeit oder Abbruch)" : "Eingabe fehlt",
+      );
       continue;
     }
     const def = unitsOf(provider, { candidates: true, hadKandidaten: true }).find((d) => d.id === loss.unit);
@@ -276,7 +280,10 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       continue;
     }
     for (const v of decision.dropped) allowed.add(v.id);
-    set(withKeepIds(nextUnit, decision.keepIds));
+    const known = new Set(provider.venues.map((v) => v.id));
+    const placed = (id: string, venueId: string) =>
+      known.has(venueId) ? undefined : o.previous?.offers.find((x) => x.id === id)?.venueId;
+    set(withKeepIds(nextUnit, decision.keepIds, placed));
     out.entries.push({
       provider: loss.providerId,
       unit: loss.unit,

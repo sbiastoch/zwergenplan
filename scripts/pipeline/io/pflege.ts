@@ -560,8 +560,8 @@ const pick = (page: Anbieter["programme"][number]) => (page.render ? { render: p
 
 /** Vergleichsstand des Anbieters mit der Einheit einer im Lauf angehängten Seite */
 function withUnit(raw: ProviderRaw | undefined, unitId: string, unit: UnitState): ProviderRaw {
-  const units = raw && isV2(raw) ? raw.units : {};
-  return { version: 2, units: { ...units, [unitId]: unit } };
+  const { places, units = {} } = raw && isV2(raw) ? raw : {};
+  return { version: 2, units: { ...units, [unitId]: unit }, ...(places ? { places } : {}) };
 }
 
 /** Beilagen (`use: verfuegbarkeit`) eines Anbieters: einmal je Anbieter abgerufen, von allen Kandidaten geteilt (M5) */

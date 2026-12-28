@@ -14,8 +14,10 @@ import { type BBox, haversineMeters, inBounds } from "../../../src/domain/geo.ts
 import { REGION_IDS, REGIONS, type RegionId, territoryStatus } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
-import { normalizeAddress, placeKey } from "../lib/address.ts";
+import { normalizeAddress, placeKey, sameStreetAddress } from "../lib/address.ts";
 import { Ort } from "../lib/discover-state.ts";
+import type { LookUp } from "../lib/found-places.ts";
+import { plain } from "../lib/place-evidence.ts";
 import { defaultCacheDir, readCache, writeCache } from "./cache.ts";
 import { fetchJson, withParams } from "./http.ts";
 
@@ -59,10 +61,18 @@ export interface GeocoderOptions {
   cacheDir?: string;
   fetchImpl?: typeof fetch;
   clock?: { now(): number; sleep(ms: number): Promise<void> };
+  /** Beendet auch die Wartezeit vor einer Anfrage; danach ist jeder Ort ein Ausfall */
+  signal?: AbortSignal;
+  /** Darf noch eine Anfrage hinaus? `requests` sind die bisherigen dieses Laufs */
+  mayRequest?: (requests: number) => boolean;
 }
 
 export interface Geocoder {
   geocode(address: string, query: GeocodeQuery): Promise<GeoOutcome>;
+  /** Wie `geocode`, aber nur ein Treffer mit dieser Straße und Hausnummer zählt (Plan 0077, E2) */
+  geocodeExact(address: string, query: GeocodeQuery): Promise<GeoOutcome>;
+  /** Nur ein Name, keine Anschrift (Plan 0077, E2): gleich Stufe 3, denn Stufe 1 nähme auch, was nur ähnlich heißt */
+  geocodeName(name: string, query: Pick<GeocodeQuery, "region"> & { area?: string | undefined }): Promise<GeoOutcome>;
   /** Treffer aus Nominatim in diesem Lauf, für `orte` der Region */
   newOrte(region: RegionId): Record<string, Ort>;
   stats(): { requests: number; waitMs: number };
@@ -97,6 +107,8 @@ const Hit = z.object({
   category: z.string().optional(),
   type: z.string().optional(),
   address: z.record(z.string(), z.string()).optional(),
+  /** Süd, Nord, West, Ost */
+  boundingbox: z.tuple([z.coerce.number(), z.coerce.number(), z.coerce.number(), z.coerce.number()]).optional(),
 });
 type Hit = z.infer<typeof Hit>;
 
@@ -168,6 +180,62 @@ const toOrt = (hit: Hit, stufe: 1 | 2 | 3, today: string, fallback: string): Ort
   };
 };
 
+/** Eine „Realschule“ gibt es mehrmals; nur ein Name, der einen einzigen Ort meint, sagt, wo etwas stattfindet */
+const ONE_PLACE_METERS = 200;
+const isOnePlace = ([first, ...more]: readonly Hit[]) =>
+  first !== undefined && more.every((h) => haversineMeters(first, h) <= ONE_PLACE_METERS);
+
+/** So lang ist eine Straße höchstens, wenn ihre Mitte für eine Hausnummer genügt, die OpenStreetMap nicht kennt */
+const SHORT_STREET_METERS = 600;
+/** So viele Abschnitte einer Straße fragt er ab; sind es mehr, ist sie nicht kurz */
+const MAX_SECTIONS = 40;
+/** auf etwa einen Meter */
+const middle = (a: number, b: number) => Math.round((a + b) * 50_000) / 100_000;
+const splitStreet = (street: string) => {
+  const at = street.search(/ \d/);
+  return { road: street.slice(0, at), number: street.slice(at + 1) };
+};
+/**
+ * Die Mitte der genannten Straße, wenn sie kurz ist und es sie nur einmal gibt; die Hausnummer bleibt die der Seite.
+ * `sections` sind alle ihre Abschnitte, auch die in anderen Orten
+ */
+function shortStreet(street: string, sections: readonly Hit[]): Hit | undefined {
+  const { road, number } = splitStreet(street);
+  const own = sections.filter(
+    (h) => h.category === "highway" && h.address?.["road"]?.toLowerCase() === road.toLowerCase(),
+  );
+  const [first] = own;
+  const boxes = own.flatMap((h) => (h.boundingbox ? [h.boundingbox] : []));
+  if (!first || sections.length >= MAX_SECTIONS || boxes.length < own.length) return undefined;
+  const south = Math.min(...boxes.map((b) => b[0]));
+  const north = Math.max(...boxes.map((b) => b[1]));
+  const west = Math.min(...boxes.map((b) => b[2]));
+  const east = Math.max(...boxes.map((b) => b[3]));
+  if (haversineMeters({ lat: south, lon: west }, { lat: north, lon: east }) > SHORT_STREET_METERS) return undefined;
+  const { postcode: _, ...rest } = first.address ?? {};
+  // Liegt sie in zwei Postleitzahlen, weiß niemand, welche für diese Hausnummer gilt
+  const codes = new Set(own.map((h) => h.address?.["postcode"]));
+  const [code] = codes.size === 1 ? codes : [];
+  return {
+    ...first,
+    lat: middle(south, north),
+    lon: middle(west, east),
+    address: { ...rest, road, house_number: number, ...(code ? { postcode: code } : {}) },
+  };
+}
+
+/** Heißt der Treffer so? Sonst wird aus einem „Haus der Familie“ die Kirche „Heilige Familie“ */
+const isNamed = (h: Hit, name: string) => {
+  const words = (text: string) => plain(text).match(/[\p{L}\d]{3,}/gu) ?? [];
+  const own = new Set(words(h.name ?? ""));
+  return words(name).every((word) => own.has(word));
+};
+
+/** `frei` nimmt den besten Treffer (Entdecken), `genau` nur die genannte Hausnummer, `name` nur einen eindeutigen Namen */
+type Mode = "frei" | "genau" | "name";
+/** Eigene Schlüssel: Zu „90408 Nürnberg | Kita“ merkte sich `frei` womöglich die Stadtmitte */
+const KEY_PREFIX: Record<Mode, string> = { frei: "", genau: "genau: ", name: "nur Name: " };
+
 const toGeo = (o: Ort): GeoResult => ({
   lat: o.lat,
   lon: o.lon,
@@ -176,6 +244,22 @@ const toGeo = (o: Ort): GeoResult => ({
   ...(o.gemeinde !== undefined ? { municipality: o.gemeinde } : {}),
   ...(o.landkreis ? { county: o.landkreis } : {}),
 });
+
+/** Wartet, höchstens bis zum Abbruch; der wirft */
+async function untilAbort(waiting: Promise<void>, signal: AbortSignal | undefined): Promise<void> {
+  if (!signal) return waiting;
+  signal.throwIfAborted();
+  let stop = () => {};
+  const aborted = new Promise<never>((_, reject) => {
+    stop = () => reject(new Error("Lauf abgebrochen"));
+    signal.addEventListener("abort", stop, { once: true });
+  });
+  try {
+    await Promise.race([waiting, aborted]);
+  } finally {
+    signal.removeEventListener("abort", stop);
+  }
+}
 
 const viewbox = (b: BBox) => `${b.minLon},${b.maxLat},${b.maxLon},${b.minLat}`;
 
@@ -188,14 +272,18 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
   let last = Number.NEGATIVE_INFINITY;
   let requests = 0;
   let waitMs = 0;
+  /** Nominatim sperrt uns (403, 429): Bis zum Ende des Laufs fragt er nicht mehr */
+  let isBlocked = false;
   // seriell: parallele Kandidaten warten in einer Schlange, der Abstand gilt über alle (E4.7)
   let queue: Promise<unknown> = Promise.resolve();
 
   async function request(params: Record<string, string | number>): Promise<Hit[]> {
+    if (isBlocked) throw new Error("Geocoder hat diesen Lauf gesperrt");
+    if (o.mayRequest?.(requests) === false) throw new Error("keine Anfrage mehr in diesem Lauf");
     const wait = last + MIN_GAP_MS - clock.now();
     if (wait > 0) {
       waitMs += wait;
-      await clock.sleep(wait);
+      await untilAbort(clock.sleep(wait), o.signal);
     }
     last = clock.now();
     requests++;
@@ -210,10 +298,13 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     return z.array(Hit).parse(body);
   }
 
-  async function nominatim(address: string, q: GeocodeQuery): Promise<Ort | undefined> {
+  async function nominatim(address: string, q: GeocodeQuery, mode: Mode = "frei"): Promise<Ort | undefined> {
+    const isName = mode === "name";
     const { bbox, name: regionName, territory } = REGIONS[q.region];
     const a = normalizeAddress(address);
-    const city = a.city ?? regionName;
+    // Allein stehend hält `normalizeAddress` eine Stadt für einen Namen
+    const town = isName && a.name !== a.streetName ? a.name : undefined;
+    const city = a.city ?? town ?? regionName;
     // „Nürnberg-Eibach“: Nominatim kennt nur die Stadt als `city`
     const structuredCity = city.startsWith(`${regionName}-`) ? regionName : city;
     const inRegion = (h: Hit) => inBounds(h, bbox);
@@ -233,7 +324,10 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
         (r) =>
           inBounds(h, REGIONS[r].bbox) || REGIONS[r].territory.counties?.includes(h.address?.["county"] ?? "") === true,
       );
-    const pick = (hits: Hit[], stufe: 1 | 2 | 3, fallback: string): Ort | undefined => {
+    // „Weberstraße 5“ trifft auch „Helene-Weber-Straße 5“, oft zuerst
+    const isExact = (h: Hit) => mode !== "genau" || sameStreetAddress(address, addressOf(h) ?? "");
+    const pick = (found: Hit[], stufe: 1 | 2 | 3, fallback: string): Ort | undefined => {
+      const hits = found.filter(isExact);
       const hit = hits.find((h) => inRegion(h) && status(h) !== "draussen");
       const near = hits.find((h) => inRegion(h)) ?? hits.find(nearby);
       if (!hit && near) outside ??= toOrt(near, stufe, o.today, fallback);
@@ -246,33 +340,62 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
       return (await request({ q: text, limit: 5 })).filter(accept);
     };
 
-    const one = pick(await freeText(a.city ? a.text : `${a.text}, ${regionName}`, () => true), 1, a.text);
+    const box = { viewbox: viewbox(bbox), bounded: 1 };
+    // Nennt die Seite keine Stadt, muss es die Anschrift im Gebiet genau einmal geben: Eine Bahnhofstraße 5 hat jeder Ort
+    if (mode === "genau" && !a.city && !a.postcode) {
+      const hits = (await request({ q: a.text, ...box, limit: 10 })).filter(
+        (h) => isExact(h) && inRegion(h) && status(h) !== "draussen",
+      );
+      if (hits.length > 0) return isOnePlace(hits) ? pick(hits, 1, a.text) : undefined;
+    }
+    const one = !isName && pick(await freeText(a.city ? a.text : `${a.text}, ${regionName}`, () => true), 1, a.text);
     if (one) return one;
     // auch ein Straßenname ohne Hausnummer aus dem Namen (Turnhalle am Fürreuthweg, Prüffall djk-eibach); nach einem
     // Fehlschlag einmal ohne vorangestellten Ortstyp („Turnhalle Friedrich-Ebert-Straße 21“, S3-Korrekturen, K2)
-    for (const street of [a.street ?? a.streetName, a.streetCore]) {
+    for (const street of isName ? [] : [a.street ?? a.streetName, a.streetCore]) {
       if (!street) continue;
       const params = {
         street,
         city: structuredCity,
         ...(a.postcode ? { postalcode: a.postcode } : {}),
-        viewbox: viewbox(bbox),
-        bounded: 1,
+        ...box,
         limit: 5,
       };
       const two = pick(await request(params), 2, a.text);
       if (two) return two;
     }
+    if (mode === "genau" && a.street) {
+      // `dedupe` fasste die Abschnitte einer Straße zusammen und nennte nur einen
+      const { road } = splitStreet(a.street);
+      const where = a.city || a.postcode ? { city: structuredCity } : {};
+      const code = a.postcode ? { postalcode: a.postcode } : {};
+      const sections = await request({ street: road, ...where, ...code, ...box, dedupe: 0, limit: MAX_SECTIONS });
+      const street = shortStreet(a.street, sections);
+      const four = street && pick([street], 2, a.text);
+      if (four) return four;
+    }
     // ein Name in der Adresse geht vor; der Ortsname des Modells ist oft allgemein („Kursraum“) und kommt danach
-    for (const name of new Set([a.name, q.venueName].filter((n): n is string => Boolean(n)))) {
-      const hits = await freeText(`${name}, ${city}`, (h) => NAMED_PLACES.has(`${h.category}=${h.type}`));
+    // „Sporthalle der KGS Buchenstraße“ heißt in OpenStreetMap „KGS Buchenstraße“
+    const [room = "", rest = ""] = (isName && q.venueName?.split(/ (?:der|des) (?=\p{Lu})/u)) || [];
+    const core = /(?:halle|saal|raum|aula)$/iu.test(room) && rest.includes(" ") ? rest : undefined;
+    for (const name of new Set(
+      [isName ? undefined : a.name, q.venueName, core].filter((n): n is string => Boolean(n)),
+    )) {
+      // „Realschule, Florastraße“: Die Straße ohne Hausnummer grenzt den Namen ein
+      const where = isName && a.streetName ? `${a.streetName}, ${city}` : city;
+      const hits = await freeText(
+        `${name}, ${where}`,
+        (h) => NAMED_PLACES.has(`${h.category}=${h.type}`) && (!isName || isNamed(h, name)),
+      );
+      if (isName && !isOnePlace(hits)) continue;
       const three = pick(hits, 3, `${name}, ${city}`);
       if (three) return three;
     }
     return outside;
   }
 
-  async function lookup(address: string, q: GeocodeQuery): Promise<GeoOutcome> {
+  async function lookup(address: string, q: GeocodeQuery, mode: Mode = "frei"): Promise<GeoOutcome> {
+    const isName = mode === "name";
     const m = COORD.exec(address);
     if (m)
       return {
@@ -280,10 +403,10 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
         stufe: 0,
         geo: { lat: Number(m[1]), lon: Number(m[2]), display: address, municipality: null },
       };
-    const known = o.known?.get(normalizeAddress(address).text);
+    const known = isName ? undefined : o.known?.get(normalizeAddress(address).text);
     const atKnown = known?.find((g) => g.catalogRegion === q.region) ?? known?.[0];
     if (atKnown) return { kind: "treffer", stufe: 0, geo: atKnown };
-    const key = placeKey(address, q.venueName);
+    const key = `${KEY_PREFIX[mode]}${placeKey(address, q.venueName)}`;
     const inState = found[q.region]?.[key] ?? o.orte?.[q.region]?.[key];
     if (inState && usable(inState, o.today)) return { kind: "treffer", stufe: inState.stufe, geo: toGeo(inState) };
     if (misses.has(`${q.region}|${key}`)) return { kind: "kein-treffer" };
@@ -297,9 +420,11 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
 
     let ort: Ort | undefined;
     try {
-      ort = await nominatim(address, q);
+      ort = await nominatim(address, q, mode);
     } catch (e) {
-      return { kind: "ausfall", grund: e instanceof Error ? e.message : String(e) };
+      const grund = e instanceof Error ? e.message : String(e);
+      isBlocked ||= /HTTP (?:403|429)/.test(grund);
+      return { kind: "ausfall", grund };
     }
     if (ort) found[q.region] = { ...found[q.region], [key]: ort };
     else misses.add(`${q.region}|${key}`);
@@ -311,16 +436,27 @@ export function createGeocoder(o: GeocoderOptions): Geocoder {
     return ort ? { kind: "treffer", stufe: ort.stufe, geo: toGeo(ort) } : { kind: "kein-treffer" };
   }
 
+  const enqueue = (run: () => Promise<GeoOutcome>) => {
+    const next = queue.then(run);
+    queue = next.catch(() => undefined);
+    return next;
+  };
   return {
-    geocode(address, q) {
-      const next = queue.then(() => lookup(address, q));
-      queue = next.catch(() => undefined);
-      return next;
-    },
+    geocode: (address, q) => enqueue(() => lookup(address, q)),
+    geocodeExact: (address, q) => enqueue(() => lookup(address, q, "genau")),
+    geocodeName: (name, { region, area = "" }) => enqueue(() => lookup(area, { region, venueName: name }, "name")),
     newOrte: (region) => ({ ...found[region] }),
     stats: () => ({ requests, waitMs }),
   };
 }
+
+/** Der Geocoder für das Ortsbuch eines Anbieters (Plan 0077, E2) */
+export const lookUpIn =
+  (geocoder: Pick<Geocoder, "geocodeExact" | "geocodeName">, region: RegionId): LookUp =>
+  (place) =>
+    "address" in place
+      ? geocoder.geocodeExact(place.address, { region, venueName: place.name })
+      : geocoder.geocodeName(place.name, { region, area: place.area });
 
 /**
  * Prüffälle (Plan 0050, S1): Eingaben wie vom Modell geliefert, erwartete Lage aus dem Katalog. Die Unit-Tests

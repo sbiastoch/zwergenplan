@@ -27,6 +27,7 @@ import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import { watchFindings } from "../lib/watch.ts";
 import { type FetchResult, unitInputs } from "./fetch-inputs.ts";
 import { readCatalog, readPreviousOffers, readRaw, readRawDir } from "./files.ts";
+import type { GeoOutcome } from "./geocode.ts";
 import { type NightlyReport, runBuildOnly, runNightly } from "./nightly.ts";
 
 const FIXTURES = new URL("../../../tests/fixtures/", import.meta.url);
@@ -1033,6 +1034,99 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     });
     return { r, seen: ex.seen };
   }
+
+  describe("Orte, die der Katalog nicht kennt (Plan 0077)", () => {
+    const KITA = { name: "Kita Linde", address: "Lindenweg 4, 90408 Nürnberg" };
+    const KITA_ID = `${PROVIDER}-lindenweg-4`;
+    const HAUS = "familientreff-beispiel-haus";
+    const found: GeoOutcome = {
+      kind: "treffer",
+      stufe: 1,
+      geo: { lat: 49.47, lon: 11.08, display: KITA.address, municipality: "Nürnberg" },
+    };
+    const geocoder = (answer: GeoOutcome) => () => ({
+      geocode: async () => answer,
+      geocodeExact: async () => answer,
+      geocodeName: async () => answer,
+      newOrte: () => ({}),
+      stats: () => ({ requests: 0, waitMs: 0 }),
+    });
+    const down: GeoOutcome = { kind: "ausfall", grund: "HTTP 503" };
+    const day = (n: number) => ({ today: `2026-10-0${n}`, now: () => `2026-10-0${n}T03:00:00+02:00` });
+    /** Extraktor, dessen Angebote die Kita nennen, wie `settlePlaces` es auflöst */
+    const inKita =
+      (change: (e: RawEvent, id: string) => RawEvent, events = treffs): Extractor =>
+      async (input) => {
+        await input.places?.place(KITA);
+        return { outcome: okOutcome(events.map((e) => change(e, KITA_ID))), calls: [call("extract", PROVIDER)] };
+      };
+    const never: Extractor = async () => {
+      throw new Error("kein Modell erwartet");
+    };
+    const shown = (dirsOf: Dirs) => {
+      const file = readPreviousOffers(join(dirsOf.dataDir, "offers.json"));
+      const own = (file?.offers ?? []).filter((o) => o.providerId === PROVIDER);
+      return { ids: own.map((o) => o.id).sort(), venues: [...new Set(own.map((o) => o.venueId))], found: file?.venues };
+    };
+
+    it("drei Nächte: gestört, gefunden, Ruhe. Die IDs bleiben, der Abruf kennt nur den Katalog", async () => {
+      const { dirsOf, ids } = await baseline();
+      const catalogs: Array<readonly Provider[]> = [];
+      const fetch: NonNullable<Parameters<typeof runNightly>[0]["fetch"]> = (plan, catalog) => {
+        catalogs.push(catalog);
+        return fakeFetch([], "Neues Programm")(plan, catalog);
+      };
+      const j = fakeJudge(all("unklar"));
+      const night = (n: number, extractor: Extractor, answer: GeoOutcome) =>
+        runNightly({
+          ...options(dirsOf, extractor),
+          ...day(n),
+          only,
+          fetch,
+          judge: j.judge,
+          geocoder: geocoder(answer),
+        });
+      await night(
+        7,
+        inKita((e, id) => ({ ...e, movingTo: id })),
+        down,
+      );
+      expect(shown(dirsOf)).toEqual({ ids: Object.values(ids).sort(), venues: [HAUS], found: undefined });
+
+      const second = await night(8, never, found);
+      expect(second.build.errors).toEqual([]);
+      expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [KITA_ID] });
+      expect(shown(dirsOf).found?.[PROVIDER]).toMatchObject([{ id: KITA_ID, ...KITA }]);
+      expect(rawUnit(dirsOf)?.held).toBeUndefined();
+
+      await night(9, never, down);
+      expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [KITA_ID] });
+      expect(j.seen).toEqual([]);
+      expect(JSON.stringify(catalogs)).not.toContain(KITA_ID);
+
+      await runBuildOnly({ dataDir: dirsOf.dataDir, ...day(9), freeDays: async () => ({}) });
+      expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [KITA_ID] });
+    });
+
+    it("Richter gleich auf ein wartendes Angebot: Es bleibt am alten Ort sichtbar und wird nicht gehalten", async () => {
+      const { dirsOf, ids } = await baseline();
+      const j = fakeJudge(sameByNumber);
+      const r = await runNightly({
+        ...options(
+          dirsOf,
+          inKita((e, id) => ({ ...e, venueId: id }), renamed),
+        ),
+        only,
+        keyParts: NEW_PARTS,
+        reread: only,
+        judge: j.judge,
+        geocoder: geocoder(down),
+      });
+      expect(r.idGate?.map((e) => e.outcome)).toEqual(["uebernommen"]);
+      expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [HAUS] });
+      expect(rawUnit(dirsOf)?.events.map((e) => [e.venueId, e.movingTo])).toEqual([1, 2, 3].map(() => [HAUS, KITA_ID]));
+    });
+  });
 
   it("ohne Richter wie vor dem Gate: die Umformulierung kostet die IDs (Gegenprobe, dass der Fall trägt)", async () => {
     const { dirsOf, ids } = await baseline();

@@ -136,6 +136,8 @@ Fertig ist eine Änderung, wenn der Trockenlauf das Erwartete liefert, `pnpm dat
 **Hinweise ohne Aktion** im Bericht des Entdeckens:
 - „neue Programmseite?“: Seite eines bekannten Anbieters aus einem Sammelkalender, die der Katalog nicht kennt. Prüfen und als `programme`-Eintrag ergänzen. Das Entdecken ändert bestehende Einträge nie (G2).
 
+**Orte aus den Seiten** (ADR 0052): Der Bericht nennt unter „Orte aus den Seiten“, was der Nachtlauf neu anlegte und was offen ist, der Wächter offene Orte ab der dritten Nacht (`ort`). Stimmt ein Ort nicht oder findet der Geocoder ihn nicht, kommt er mit **derselben ID** wie in `places` (`data/raw/<id>.json`) unter `venues` in den Katalog; die nächste Nacht übernimmt ihn. Warnt `pnpm data:validate`, dass ein Ort im Katalog der gefundene ist, bekommt der Eintrag im Katalog dessen ID, solange noch kein Angebot auf ihn zeigt.
+
 **Neuer Anbieter von Hand** (etwa aus `references/excluded.md`, wenn sich die Lage geändert hat): Eintrag nach `references/catalog.md` anlegen, Orte mit `pnpm pipeline geocode "<Adresse>" [--region <id>]` (höchstens 4 Anfragen pro Minute). `pnpm data:validate` nennt die freie `publicId` („`<id>`: `publicId` fehlt – frei ist `<wert>`“); genau diesen Wert übernehmen. Dann `pnpm pipeline nightly --only <id> --dry-run` als Ertragsbeweis.
 
 **Offene Pflegepunkte** (Stand 2026-10-11, nach der Katalogpflege):

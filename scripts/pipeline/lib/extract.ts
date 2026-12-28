@@ -4,6 +4,7 @@
  */
 import type { Provider } from "../../../src/domain/schema.ts";
 import type { AbsentDetails } from "./details.ts";
+import type { PlaceBook } from "./place-book.ts";
 import type { RawEvent, Read } from "./raw.ts";
 import type { Known } from "./reading.ts";
 
@@ -25,6 +26,8 @@ export interface ExtractInput {
   absent?: AbsentDetails;
   /** Zahl der Kandidaten aus Sammelkalendern am Ende des Texts */
   candidates: number;
+  /** Ortsbuch des Anbieters (Plan 0077, E2); fehlt es (Eval), gilt `venueId` */
+  places?: PlaceBook | undefined;
   /** YYYY-MM-DD in Berlin */
   today: string;
   /** Was die letzte Lesung dieser Einheit weiß; fehlt bei der ersten (auch Entdecken, Pflege und Eval) */

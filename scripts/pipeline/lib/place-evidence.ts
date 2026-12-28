@@ -12,7 +12,7 @@ export type Venue = Pick<Anbieter["venues"][number], "id" | "name" | "address">;
 const CODE = /(?<![\p{L}\d-]|"sourceId":")\d{5}(?![\p{L}\d-])/gu;
 const codesIn = (text: string) => new Set(text.match(CODE) ?? []);
 
-const plain = (text: string) =>
+export const plain = (text: string) =>
   text
     .toLowerCase()
     .replace(/str(?:aße|asse|\.)/g, "str")
@@ -25,11 +25,11 @@ function streetOf({ address }: Venue): string | undefined {
 }
 
 /** Wort für Wort: „Studio N°1“, „Sankt-Anna“ */
-const worded = (text: string) => ` ${text.toLowerCase()} `.replace(/[^\p{L}\d]+/gu, " ");
+export const worded = (text: string) => ` ${text.toLowerCase()} `.replace(/[^\p{L}\d]+/gu, " ");
 /** Kürzere Namen („Saal“, „Bad“) sagen zu wenig */
 const MIN_NAME = 5;
 /** „Wöhrder See, Nürnberg“ heißt auch „Wöhrder See“. Hinter einem Komma steht oft nur ein Raum: „Kleiner Saal“ */
-function namesOf({ name, address }: Venue): string[] {
+export function namesOf({ name, address }: Pick<Venue, "name" | "address">): string[] {
   const [first = ""] = name.replace(/\([^)]*\)/g, "").split(",");
   const [lead = "", ...rest] = address.split(",");
   return [first, ...(rest.length > 0 && !/\d/.test(lead) ? [lead] : [])]

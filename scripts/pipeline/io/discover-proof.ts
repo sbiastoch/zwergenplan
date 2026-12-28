@@ -13,6 +13,8 @@ import { pageYield, yieldsFor } from "../lib/discover-pages.ts";
 import { type Termin, termineOf } from "../lib/eval-discover.ts";
 import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
+import type { LookUp } from "../lib/found-places.ts";
+import { createPlaceBook } from "../lib/place-book.ts";
 import { isV2, providerStatus } from "../lib/raw.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
@@ -34,6 +36,8 @@ export interface ProofContext {
   /** „Jetzt“ mit Offset; Standard die Uhr */
   now?: (() => string) | undefined;
   keyParts: ExtractKeyParts;
+  /** Ohne stünden alle Angebote einer neuen Stadt am Hauptort, und der Nachtlauf läse sie nicht noch einmal (Plan 0077) */
+  lookUp: (region: Anbieter["region"]) => LookUp;
   deps: { extractor: Extractor; fetchInputs: typeof fetchInputs };
 }
 
@@ -162,6 +166,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   rmSync(ctx.dir, { recursive: true, force: true });
   const r = await refreshProvider({
     provider: entry,
+    lookUp: ctx.lookUp(entry.region),
     fetched: input,
     extractor: ctx.deps.extractor,
     signal: ctx.signal,
@@ -213,14 +218,22 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
         : `Extraktion gescheitert: ${(raw && providerStatus(raw).reason) ?? r.result}`,
       { ohne: termine.map((g) => ({ url: g.url, grund: why(g.url) })) },
     );
-  const { batches, extracted, unitOf } = batchesFromRaw({ [entry.id]: raw }, [entry], {
+  // Auch ein Ort mit noch offener Lage zählt: Sonst entschiede eine Störung des Geocoders über die Aufnahme
+  const book = createPlaceBook({
+    provider: entry,
+    places: (isV2(raw) && raw.places) || [],
+    lookUp: ctx.lookUp(entry.region),
+    today: ctx.today,
+  });
+  const providers = [book.provider()];
+  const { batches, extracted, unitOf } = batchesFromRaw({ [entry.id]: raw }, providers, {
     previous: undefined,
     horizon: ctx.horizon,
     freeDays: ctx.freeDays,
   });
   const { file, report } = buildOffers({
     batches,
-    providers: [entry],
+    providers,
     previous: undefined,
     freeDays: ctx.freeDays,
     horizon: ctx.horizon,
@@ -237,14 +250,14 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     if (!isV2(raw)) return false;
     const unit = raw.units[unitIdOf({ url })];
     if (!unit || unit.events.length === 0) return false;
-    const alone = batchesFromRaw({ [entry.id]: { ...raw, units: { [unitIdOf({ url })]: unit } } }, [entry], {
+    const alone = batchesFromRaw({ [entry.id]: { ...raw, units: { [unitIdOf({ url })]: unit } } }, providers, {
       previous: undefined,
       horizon: ctx.horizon,
       freeDays: ctx.freeDays,
     });
     const built = buildOffers({
       batches: alone.batches,
-      providers: [entry],
+      providers,
       previous: undefined,
       freeDays: ctx.freeDays,
       horizon: ctx.horizon,
@@ -268,7 +281,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   const ohne = pagesYield.ohne.filter((u) => !temporary(u)).map((url) => ({ url, grund: why(url) }));
   const behalten = pagesYield.ohne.filter(temporary).map((url) => ({ url, grund: why(url) }));
   const yielded = proveYield(offers, entry.id, input.text, now);
-  const found = termineOf(offers, entry.id, entry);
+  const found = termineOf(offers, entry.id, providers[0] ?? entry);
   if (yielded.ok)
     return {
       kind: "ja",

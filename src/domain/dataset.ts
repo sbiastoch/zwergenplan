@@ -2,7 +2,10 @@
  * Prüfungen über einzelne Einträge hinaus. Läuft nur in scripts/ (Build, CI, Hooks),
  * nie im Browser – die Oberfläche bekommt ausschließlich bereits geprüfte Daten.
  */
+import { withFoundVenues } from "./found-venues.ts";
+import { inBounds } from "./geo.ts";
 import { MAX_PUBLIC_ID_SEED, nextPublicId, SHORT_ID_PATTERN, shortId } from "./ids.ts";
+import { REGIONS } from "./regions.ts";
 import { type OffersFile, OffersFile as OffersFileSchema, type Provider, ProvidersFile } from "./schema.ts";
 import { vidsIn } from "./vid.ts";
 
@@ -52,8 +55,9 @@ export function validateDataset(rawProviders: unknown, rawOffers: unknown): Vali
   if (!o.success) errors.push(...o.error.issues.map((i) => `offers.json ${i.path.join(".")}: ${i.message}`));
   if (!p.success || !o.success) return { ok: false, errors };
 
-  const providers = p.data;
   const file = o.data;
+  const found = file.venues ?? {};
+  const providers = withFoundVenues(p.data, found);
   const generatedAt = Date.parse(file.generatedAt);
 
   const providerById = new Map<string, Provider>();
@@ -66,6 +70,16 @@ export function validateDataset(rawProviders: unknown, rawOffers: unknown): Vali
       if (venueOwner.has(v.id)) errors.push(`Ort-ID doppelt: ${v.id}`);
       venueOwner.set(v.id, prov.id);
     }
+  }
+
+  // Gefundene Orte (Plan 0077): wie im Katalog in der bbox der Region, sonst zeigte die Karte sie nicht
+  for (const [id, venues] of Object.entries(found)) {
+    const owner = providerById.get(id);
+    if (owner?.role !== "anbieter") errors.push(`Gefundene Orte: ${id} ist kein Anbieter im Katalog`);
+    else
+      for (const v of venues)
+        if (!inBounds(v.geo, REGIONS[owner.region].bbox))
+          errors.push(`Gefundener Ort ${v.id} liegt außerhalb der Region ${owner.region}`);
   }
 
   // publicId: eindeutig und an die Katalog-ID gebunden, gegen Tippfehler und kopierte Werte (ADR 0022)

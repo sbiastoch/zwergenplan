@@ -9,6 +9,7 @@ import { REGIONS } from "../../../src/domain/regions.ts";
 import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import type { DiscoverState } from "./discover-state.ts";
 import { shownEvents } from "./kept.ts";
+import { placesIn } from "./moves.ts";
 import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
 import type { NightlyReport } from "./report.ts";
 import { hostOf, normalizeUrl } from "./url.ts";
@@ -24,6 +25,7 @@ type WatchKind =
   | "verlust"
   | "anbieter"
   | "umstellung"
+  | "ort"
   | "klaerfall"
   | "sprung"
   | "rohseiten"
@@ -189,6 +191,21 @@ const jumpFindings = (jumps: NightlyReport["build"]["jumps"]): WatchFinding[] =>
     reason: `${j.before} → ${j.after} künftige Termine: neues Programm oder erfunden?`,
   }));
 
+/** So viele Nächte darf ein Ort offen sein, ehe der Wächter ihn nennt */
+const OPEN_PLACE_DAYS = 2;
+/** Orte ohne Lage, an denen ein Angebot wartet (Plan 0077, E4) */
+function placeFindings(providerId: string, raw: ProviderRawV2, today: string): WatchFinding[] {
+  const used = placesIn(raw.units);
+  const open = (raw.places ?? []).filter(
+    (p) =>
+      p.geo === undefined && p.reason !== "ausserhalb" && used.has(p.id) && addDays(p.since, OPEN_PLACE_DAYS) <= today,
+  );
+  const [first] = open.map((p) => p.since).sort();
+  if (!first) return [];
+  const names = open.map((p) => `${p.name}, ${p.address} (${p.id}, ${p.reason})`).join("; ");
+  return [{ subject: providerId, kind: "ort", reason: `Lage offen: ${names}`, since: `${first}T00:00:00Z` }];
+}
+
 /**
  * Befunde des Wächters (E10) aus dem ganzen Zustand nach dem Lauf, nicht nur aus den Anbietern des Laufs (ein Lauf mit
  * `only` sähe sonst eine Teilmenge und schlösse das Issue falsch; Arch-Review S2, M1). Gezählt werden die Anbieter
@@ -234,6 +251,7 @@ export function watchFindings(i: {
     }
     out.push(...pages.filter((f) => !(allFailing && f.kind === "seite")));
     out.push(...beilageFindings(providerId, raw, i.today));
+    out.push(...placeFindings(providerId, raw, i.today));
     out.push(...emptyFinding(providerId, Object.values(raw.units), i.today));
   }
   out.push(...klaerfallFindings(i.discover), ...jumpFindings(i.jumps));

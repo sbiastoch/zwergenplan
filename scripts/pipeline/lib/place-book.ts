@@ -1,0 +1,130 @@
+/**
+ * Das Ortsbuch eines Anbieters für einen Lauf (Plan 0077, E2 bis E4): Orte aus dem Katalog, gefundene und solche, deren
+ * Lage noch offen ist. Es entscheidet, wohin ein genannter Ort gehört, und merkt sich neue. Ohne Netz: `lookUp` kommt vom
+ * Aufrufer.
+ */
+import type { Anbieter, Venue } from "../../../src/domain/schema.ts";
+import { sameStreetAddress } from "./address.ts";
+import {
+  isDue,
+  judgeHit,
+  knownVenue,
+  type LookUp,
+  locatedPlace,
+  openPlace,
+  type Placement,
+  queryOf,
+  type StatedPlace,
+} from "./found-places.ts";
+import type { FoundPlace } from "./raw.ts";
+
+export interface PlaceBook {
+  /** Der Anbieter mit allen Orten, ohne die außerhalb. Ein offener trägt die Lage des Hauptorts: Lesung und Prüfung brauchen sie nicht */
+  provider(): Anbieter;
+  /** Orte, deren Lage noch offen ist */
+  waiting(): ReadonlySet<string>;
+  place(stated: StatedPlace): Promise<Placement>;
+  /** Fragt fällige unter `ids` noch einmal. `ready`: Ihre Lage steht fest. `gone`: Sie liegen außerhalb */
+  retry(ids: ReadonlySet<string>): Promise<{ ready: ReadonlySet<string>; gone: ReadonlySet<string> }>;
+  /** Für den Zustand: alle von früher und die neuen, auf die etwas zeigt */
+  entries(used: ReadonlySet<string>): FoundPlace[];
+  /** Hinweise für den Bericht */
+  notes(): readonly string[];
+}
+
+export function createPlaceBook(o: {
+  provider: Anbieter;
+  places: readonly FoundPlace[];
+  lookUp: LookUp;
+  today: string;
+}): PlaceBook {
+  const { provider, today } = o;
+  const notes: string[] = [];
+  const catalogIds = new Set(provider.venues.map((v) => v.id));
+  const known = new Set(o.places.map((p) => p.id));
+  const places = new Map(o.places.map((p) => [p.id, p] as const));
+  const own = () => [...places.values()].filter((p) => !catalogIds.has(p.id));
+  const venuesOf = (list: readonly FoundPlace[]) =>
+    list.flatMap(({ geo, since: _s, reason: _r, lastTry: _l, foundOn: _f, ...place }) =>
+      geo ? [{ ...place, geo }] : [],
+    );
+  const located = (): Anbieter => ({ ...provider, venues: [...provider.venues, ...venuesOf(own())] });
+
+  type Found = Placement | { kind: "bekannt"; venue: Venue };
+  /** Schlägt einen offenen Ort nach und hält fest, was dabei herauskam */
+  const lookUp = async (place: FoundPlace, stated: StatedPlace): Promise<Found> => {
+    const { reason: _r, lastTry: _l, ...rest } = place;
+    const hit = await o.lookUp(queryOf(stated));
+    if (hit.kind !== "treffer") {
+      places.set(place.id, { ...rest, reason: hit.kind, lastTry: today });
+      return { kind: "wartet", venueId: place.id };
+    }
+    const judged = judgeHit(stated, hit, located());
+    if (judged.kind === "ort") {
+      places.set(place.id, locatedPlace(place, hit.geo, today));
+      return { kind: "ort", venueId: place.id };
+    }
+    if (judged.kind === "bekannt") return judged;
+    const isOutside = judged.kind === "draussen";
+    places.set(place.id, { ...rest, reason: isOutside ? "ausserhalb" : "kein-treffer", lastTry: today });
+    if (!isOutside) return { kind: "wartet", venueId: place.id };
+    notes.push(`Ort außerhalb des Gebiets: ${place.name}, ${place.address}`);
+    return judged;
+  };
+  /** Ein Eintrag bekommt die Lage eines Orts, den der Anbieter schon hat */
+  const settleAt = (place: FoundPlace, { geo, address, district }: Venue) =>
+    places.set(place.id, locatedPlace(place, { ...geo, display: address, ...(district ? { district } : {}) }, today));
+
+  // Trug ein Mensch die Adresse unter einer anderen ID in den Katalog ein, ist die Lage bekannt
+  for (const place of own()) {
+    const same = place.geo ? undefined : provider.venues.find((v) => sameStreetAddress(v.address, place.address));
+    if (same) settleAt(place, same);
+  }
+
+  return {
+    provider: () => {
+      const [main] = provider.venues;
+      if (own().length === 0) return provider;
+      const all = own()
+        .filter((p) => p.reason !== "ausserhalb")
+        .map((p) => (p.geo || !main ? p : { ...p, geo: main.geo }));
+      return { ...provider, venues: [...provider.venues, ...venuesOf(all)] };
+    },
+    waiting: () => new Set(own().flatMap((p) => (p.geo ? [] : [p.id]))),
+    async place(stated) {
+      const there = knownVenue(stated, located().venues);
+      if (there) return { kind: "ort", venueId: there.id };
+      const open = knownVenue(
+        stated,
+        own().filter((p) => !p.geo),
+      );
+      if (open?.reason === "ausserhalb") return { kind: "draussen", isSure: false };
+      if (open && !isDue(open, today)) return { kind: "wartet", venueId: open.id };
+      const taken = new Set([...catalogIds, ...places.keys()]);
+      const place = open ?? openPlace(provider.id, stated, { taken, today });
+      if (!place) return { kind: "draussen", isSure: false };
+      const found = await lookUp(place, stated);
+      if (found.kind === "bekannt") {
+        // Ein Eintrag, auf den schon etwas zeigt, bleibt und bekommt dieselbe Lage
+        if (!open) return { kind: "ort", venueId: found.venue.id };
+        settleAt(place, found.venue);
+        return { kind: "ort", venueId: place.id };
+      }
+      // Für die nächste Frage danach in diesem Lauf merkt sich der Geocoder den Treffer
+      if (found.kind === "draussen" && !open) places.delete(place.id);
+      return found;
+    },
+    async retry(ids) {
+      for (const place of own()) {
+        if (!ids.has(place.id) || !isDue(place, today)) continue;
+        const found = await lookUp(place, place);
+        if (found.kind === "bekannt") settleAt(place, found.venue);
+      }
+      const isReady = (id: string) => catalogIds.has(id) || places.get(id)?.geo !== undefined;
+      const gone = own().flatMap((p) => (p.reason === "ausserhalb" ? [p.id] : []));
+      return { ready: new Set([...ids].filter(isReady)), gone: new Set(gone) };
+    },
+    notes: () => notes,
+    entries: (used) => [...places.values()].filter((p) => known.has(p.id) || used.has(p.id)),
+  };
+}

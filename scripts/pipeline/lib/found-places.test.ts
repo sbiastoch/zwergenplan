@@ -1,0 +1,230 @@
+import { describe, expect, it, vi } from "vitest";
+import type { Anbieter } from "../../../src/domain/schema.ts";
+import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
+import { evidencedPlace, isDue, knownVenue, type LookUp, type Lookup } from "./found-places.ts";
+import { createPlaceBook } from "./place-book.ts";
+import type { FoundPlace } from "./raw.ts";
+
+const fixture = loadFixtures().providers.find((p) => p.id === "familientreff-beispiel");
+if (fixture?.role !== "anbieter") throw new Error("Fixture familientreff-beispiel fehlt");
+const provider: Anbieter = {
+  ...fixture,
+  venues: [
+    { id: "haupt", name: "Familientreff", address: "Beispielweg 1, 90402 Nürnberg", geo: { lat: 49.45, lon: 11.07 } },
+    {
+      id: "gemeinde",
+      name: "Gemeindehaus",
+      address: "Winterstraße 22, 90431 Nürnberg",
+      geo: { lat: 49.46, lon: 11.03 },
+    },
+  ],
+};
+const TODAY = "2026-10-05";
+const KITA = { name: "Kita Linde", address: "Lindenweg 4, 90408 Nürnberg" };
+type Geo = Extract<Lookup, { kind: "treffer" }>["geo"];
+const hit = (over: Partial<Geo> = {}): Lookup => ({
+  kind: "treffer",
+  geo: { lat: 49.47, lon: 11.08, display: KITA.address, district: "Nordstadt", municipality: "Nürnberg", ...over },
+});
+function book(answer: Lookup | Lookup[], places: FoundPlace[] = [], today = TODAY) {
+  const list = Array.isArray(answer) ? [...answer] : undefined;
+  const lookUp = vi.fn<LookUp>(
+    async () => list?.shift() ?? (Array.isArray(answer) ? { kind: "kein-treffer" } : answer),
+  );
+  return { lookUp, ...createPlaceBook({ provider, places, lookUp, today }) };
+}
+const KITA_ID = "familientreff-beispiel-lindenweg-4";
+
+describe("evidencedPlace", () => {
+  it.each([
+    ["ganze Anschrift", KITA, "Kursort: Kita Linde, Lindenweg 4, 90408 Nürnberg", KITA],
+    ["ohne belegte Postleitzahl", KITA, "Kita Linde, Lindenweg 4", { name: KITA.name, address: "Lindenweg 4" }],
+    [
+      "Ortstyp vor der Straße",
+      { address: "Turnhalle Lindenweg 4" },
+      "Turnhalle Lindenweg 4",
+      { address: "Lindenweg 4" },
+    ],
+    [
+      "Ansprechpartner statt Anschrift",
+      { name: "Kita Linde", address: "Frau Muster, Tel. 0911 123456, 90408 Nürnberg" },
+      "Kita Linde, Frau Muster, Tel. 0911 123456, 90408 Nürnberg",
+      { name: "Kita Linde", address: "90408 Nürnberg" },
+    ],
+    [
+      "andere Schreibweise",
+      { address: "Ahornstraße 12a, Nürnberg" },
+      "in der Ahornstr. 12 a",
+      { address: "Ahornstraße 12a" },
+    ],
+    [
+      "Lage zur Straße",
+      { address: "gegenüber Lindenweg 45" },
+      "Spielplatz gegenüber Lindenweg 45",
+      { address: "Lindenweg 45" },
+    ],
+    [
+      "zweiteiliger Straßenname",
+      { address: "Bad Windsheimer Straße 5" },
+      "Bad Windsheimer Str. 5",
+      { address: "Bad Windsheimer Straße 5" },
+    ],
+    ["zwei Hausnummern", { address: "Ahornstraße 134/136" }, "Ahornstr. 134/136", { address: "Ahornstraße 134/136" }],
+    ["ohne Leerzeichen", { address: "Ahornstraße 12" }, "Ahornstr.12, Städt. Kita", { address: "Ahornstraße 12" }],
+    ["unbelegter Name fällt weg", KITA, "Lindenweg 4", { address: "Lindenweg 4" }],
+    ["nur Name", { name: "Kita Linde" }, "PEKiP, Kita Linde", { name: "Kita Linde" }],
+    ["andere Hausnummer", KITA, "Kita Linde, Lindenweg 41", undefined],
+    ["steht nicht da", { name: "Kita Linde" }, "PEKiP", undefined],
+  ])("%s", (_, stated, source, expected) => {
+    expect(evidencedPlace(stated, source)).toEqual(expected);
+  });
+});
+
+describe("knownVenue", () => {
+  it.each([
+    ["gleiche Anschrift, anderer Name", { name: "Saal", address: "Winterstr. 22-24, 90431 Nürnberg" }, "gemeinde"],
+    ["gleicher Name ohne Anschrift", { name: "Gemeindehaus" }, "gemeinde"],
+    ["gleicher Name, andere Straße", { name: "Gemeindehaus", address: "Sommerweg 3, 90408 Nürnberg" }, undefined],
+    ["gleicher Name, andere Postleitzahl", { name: "Gemeindehaus", address: "90408 Nürnberg" }, undefined],
+    ["gleicher Name, andere Stadt", { name: "Gemeindehaus", address: "Fürth" }, undefined],
+    ["gleicher Name, anderer Straßenname", { name: "Gemeindehaus", address: "Sommerstr." }, undefined],
+    ["gleicher Name und Straßenname", { name: "Gemeindehaus", address: "Winterstr., Nürnberg" }, "gemeinde"],
+    ["genauerer Name", { name: "Gemeindehaus Süd" }, undefined],
+    ["kürzerer Name", { name: "Gemeinde" }, undefined],
+  ])("%s", (_, stated, id) => {
+    expect(knownVenue(stated, provider.venues)?.id).toBe(id);
+  });
+});
+
+describe("Ortsbuch", () => {
+  it("legt einen gefundenen Ort an und fragt für den nächsten Kurs dort nicht noch einmal", async () => {
+    const b = book(hit());
+    expect(await b.place(KITA)).toEqual({ kind: "ort", venueId: KITA_ID });
+    expect(await b.place({ address: "Lindenweg 4–6, 90408 Nürnberg" })).toEqual({ kind: "ort", venueId: KITA_ID });
+    expect(b.lookUp).toHaveBeenCalledTimes(1);
+    expect(b.waiting().size).toBe(0);
+    expect(b.provider().venues.at(-1)).toEqual({
+      id: KITA_ID,
+      ...KITA,
+      district: "Nordstadt",
+      geo: { lat: 49.47, lon: 11.08 },
+    });
+    expect(b.entries(new Set([KITA_ID]))).toHaveLength(1);
+    expect(b.entries(new Set())).toEqual([]);
+  });
+
+  it.each([
+    ["Ausfall", { kind: "ausfall", grund: "HTTP 503" } as const, "ausfall"],
+    ["kein Treffer", { kind: "kein-treffer" } as const, "kein-treffer"],
+    ["nur die Straße gefunden", hit({ display: "Lindenweg, 90408 Nürnberg" }), "kein-treffer"],
+    ["gleiche Straße, andere Postleitzahl", hit({ display: "Lindenweg 4, 90455 Nürnberg" }), "kein-treffer"],
+  ])("lässt den Ort offen: %s", async (_, answer, reason) => {
+    const b = book(answer);
+    expect(await b.place(KITA)).toEqual({ kind: "wartet", venueId: KITA_ID });
+    expect(await b.place(KITA)).toEqual({ kind: "wartet", venueId: KITA_ID });
+    expect(b.lookUp).toHaveBeenCalledTimes(1);
+    expect(b.waiting()).toEqual(new Set([KITA_ID]));
+    expect(b.entries(new Set([KITA_ID]))).toEqual([{ id: KITA_ID, ...KITA, since: TODAY, reason, lastTry: TODAY }]);
+  });
+
+  it("nennt einen Ort in Erlangen draußen, sicher nur mit voller Anschrift", async () => {
+    const far = { municipality: "Erlangen", lat: 49.59, lon: 11.0, display: "Schulweg 2, 91052 Erlangen" };
+    const b = book(hit(far));
+    expect(await b.place({ address: far.display })).toEqual({ kind: "draussen", isSure: true });
+    expect(await b.place({ name: "Therapiebad" })).toEqual({ kind: "draussen", isSure: false });
+    expect(b.entries(new Set())).toEqual([]);
+  });
+
+  it("nimmt einen Namen gleich neben einem bekannten Ort als diesen", async () => {
+    const b = book(hit({ lat: 49.4503, lon: 11.0701, display: "Turnhalle, 90402 Nürnberg" }));
+    expect(await b.place({ name: "Turnhalle am Weg" })).toEqual({ kind: "ort", venueId: "haupt" });
+    expect(b.entries(new Set())).toEqual([]);
+  });
+
+  it("vergibt keine ID zweimal", async () => {
+    const b = book(hit());
+    await b.place(KITA);
+    b.lookUp.mockResolvedValue(hit({ display: "Lindenweg 4, 90455 Nürnberg", lat: 49.4 }));
+    const other = await b.place({ address: "Lindenweg 4, 90455 Nürnberg" });
+    expect(other).toEqual({ kind: "ort", venueId: `${KITA_ID}-2` });
+  });
+
+  const open = { id: KITA_ID, ...KITA, since: "2026-10-01" };
+  it("fragt offene nur nach, wenn sie fällig sind und jemand auf sie zeigt", async () => {
+    const place: FoundPlace = { ...open, reason: "ausfall", lastTry: "2026-10-04" };
+    const idle = book(hit(), [place]);
+    expect((await idle.retry(new Set())).ready).toEqual(new Set());
+    expect(idle.lookUp).not.toHaveBeenCalled();
+    const b = book(hit(), [place]);
+    expect((await b.retry(new Set([KITA_ID]))).ready).toEqual(new Set([KITA_ID]));
+    expect(b.entries(new Set())).toEqual([
+      { ...open, district: "Nordstadt", geo: { lat: 49.47, lon: 11.08 }, foundOn: TODAY },
+    ]);
+  });
+
+  it.each([
+    ["ausfall", TODAY, false],
+    ["ausfall", "2026-10-04", true],
+    ["kein-treffer", "2026-09-10", false],
+    ["kein-treffer", "2026-09-05", true],
+    ["ausserhalb", "2026-01-01", false],
+  ] as const)("fällig: %s vom %s → %s", (reason, lastTry, expected) => {
+    expect(isDue({ ...open, reason, lastTry }, TODAY)).toBe(expected);
+  });
+
+  it("übernimmt die Lage, wenn der Katalog die Adresse unter anderer ID kennt", async () => {
+    const place = {
+      ...open,
+      address: "Winterstraße 22, 90431 Nürnberg",
+      reason: "kein-treffer",
+      lastTry: TODAY,
+    } as const;
+    const b = book(hit(), [place]);
+    expect((await b.retry(new Set([KITA_ID]))).ready).toEqual(new Set([KITA_ID]));
+    expect(b.lookUp).not.toHaveBeenCalled();
+    expect(b.entries(new Set())[0]?.geo).toEqual({ lat: 49.46, lon: 11.03 });
+  });
+
+  it("gibt Namen mit Telefonnummer oder Adresse im Netz nicht weiter", async () => {
+    const b = book(hit());
+    await b.place({ name: "Anmeldung 0911 1234567", address: KITA.address });
+    expect(b.provider().venues.at(-1)?.name).toBe("Lindenweg 4");
+  });
+
+  it("sucht ohne Hausnummer nach dem Namen, nie nach der Postleitzahl allein", async () => {
+    const b = book(hit({ display: "Kita Linde, 90408 Nürnberg" }));
+    expect(await b.place({ name: "Kita Linde", address: "90408 Nürnberg" })).toMatchObject({ kind: "ort" });
+    expect(b.lookUp).toHaveBeenCalledWith({ name: "Kita Linde", area: "90408 Nürnberg" });
+    const other = book(hit({ display: "Kita Linde, 90455 Nürnberg" }));
+    expect(await other.place({ name: "Kita Linde", address: "90408 Nürnberg" })).toMatchObject({ kind: "wartet" });
+  });
+
+  it("gibt einen Straßennamen ohne Nummer zum Eingrenzen mit", async () => {
+    const b = book(hit());
+    const stated = evidencedPlace(
+      { name: "Realschule", address: "Florastr., Nürnberg" },
+      "Nürnberg, Florastr. (Realschule)",
+    );
+    await b.place(stated ?? {});
+    expect(b.lookUp).toHaveBeenCalledWith({ name: "Realschule", area: "Florastraße, Nürnberg" });
+  });
+
+  it("stellt sich beim Nachfragen heraus, dass ein bekannter Ort gemeint ist, bekommt der Eintrag dessen Lage", async () => {
+    const place = {
+      ...open,
+      name: "Turnhalle",
+      address: "Turnhalle",
+      reason: "ausfall",
+      lastTry: "2026-10-04",
+    } as const;
+    const b = book(hit({ lat: 49.4503, lon: 11.0701, display: "Turnhalle, 90402 Nürnberg" }), [place]);
+    expect((await b.retry(new Set([KITA_ID]))).ready).toEqual(new Set([KITA_ID]));
+    expect(b.entries(new Set())[0]).toMatchObject({ id: KITA_ID, geo: { lat: 49.45, lon: 11.07 } });
+  });
+
+  it("bietet einen Ort außerhalb dem Modell nicht an", async () => {
+    const b = book(hit(), [{ ...open, reason: "ausserhalb", lastTry: "2026-10-04" }]);
+    expect(b.provider().venues.map((v) => v.id)).toEqual(["haupt", "gemeinde"]);
+    expect((await b.retry(new Set([KITA_ID]))).gone).toEqual(new Set([KITA_ID]));
+  });
+});

@@ -30,6 +30,7 @@ interface Hit {
   category?: string;
   type?: string;
   address?: Record<string, string>;
+  boundingbox?: [string, string, string, string];
 }
 const IN = { lat: "49.4500", lon: "11.0700" };
 const OUT = { lat: "48.1400", lon: "11.5800" };
@@ -492,5 +493,129 @@ describe("Policy: Rate und Caches", () => {
 
   it("Tests schreiben nie in den echten Cache (vitest.setup.ts setzt XDG_CACHE_HOME)", () => {
     expect(process.env["XDG_CACHE_HOME"]?.startsWith(tmpdir())).toBe(true);
+  });
+});
+
+describe("Orte aus der Seite (Plan 0077, E2)", () => {
+  const place = (category: string, type: string) => ({ ...IN, display_name: "x", name: "Südbad", category, type });
+
+  it("nur ein Name: eine Anfrage, und nur ein benannter Ort zählt", async () => {
+    const f = fake(() => [place("highway", "bus_stop"), { ...place("leisure", "swimming_pool"), lat: "49.4600" }]);
+    const g = geocoder(f);
+    expect(await g.geocodeName("Südbad", q)).toMatchObject({ kind: "treffer", stufe: 3, geo: { lat: 49.46 } });
+    expect(f.calls.map((c) => c.params.get("q"))).toEqual(["Südbad, Nürnberg"]);
+    await g.geocodeName("Südbad", q);
+    expect(f.calls).toHaveLength(1);
+  });
+
+  it("ein Name, den es an mehreren Orten gibt, zählt nicht", async () => {
+    const at = (lat: string) => ({ ...place("amenity", "school"), name: "Realschule", lat });
+    expect(await geocoder(fake(() => [at("49.4500"), at("49.4100")])).geocodeName("Realschule", q)).toEqual({
+      kind: "kein-treffer",
+    });
+    const same = geocoder(fake(() => [at("49.4500"), at("49.4505")]));
+    expect(await same.geocodeName("Realschule", q)).toMatchObject({ kind: "treffer" });
+  });
+
+  describe("Hausnummer unbekannt", () => {
+    const way = (postcode: string, box: [string, string, string, string]) => ({
+      ...IN,
+      display_name: "x",
+      category: "highway",
+      type: "residential",
+      address: { road: "Lindenweg", postcode, city: "Nürnberg" },
+      boundingbox: box,
+    });
+    const short = way("90402", ["49.4500", "49.4510", "11.0700", "11.0720"]);
+    /** Alle Abschnitte nennt Nominatim nur mit `dedupe=0`, sonst den ersten */
+    const ask = (hits: Hit[], address = "Lindenweg 4") =>
+      geocoder(fake((p) => (p.get("dedupe") === "0" ? hits : hits.slice(0, 1)))).geocodeExact(address, q);
+
+    it("eine kurze Straße genügt, mit der Hausnummer der Seite", async () => {
+      expect(await ask([short])).toMatchObject({
+        kind: "treffer",
+        geo: { lat: 49.4505, lon: 11.071, display: "Lindenweg 4, 90402 Nürnberg" },
+      });
+    });
+
+    it("liegt sie in zwei Postleitzahlen, bleibt die offen", async () => {
+      const r = await ask([short, way("90403", ["49.4510", "49.4515", "11.0700", "11.0720"])]);
+      expect(r).toMatchObject({ kind: "treffer", geo: { display: "Lindenweg 4, Nürnberg" } });
+    });
+
+    it("eine lange Straße oder zwei gleichen Namens genügen nicht", async () => {
+      expect(await ask([way("90402", ["49.4500", "49.4600", "11.0700", "11.0720"])])).toEqual({ kind: "kein-treffer" });
+      const far = way("90455", ["49.4000", "49.4010", "11.0700", "11.0720"]);
+      expect(await ask([short, far])).toEqual({ kind: "kein-treffer" });
+      const house = { ...short, category: "building", type: "house" };
+      expect(await ask([house])).toEqual({ kind: "kein-treffer" });
+    });
+  });
+
+  it("sucht auch ohne den Raum davor, mit dem Straßennamen, den die Seite nennt", async () => {
+    const f = fake(() => []);
+    await geocoder(f).geocodeName("Sporthalle der Grundschule Nord", { ...q, area: "Florastraße, Nürnberg" });
+    expect(f.calls.map((c) => c.params.get("q"))).toEqual([
+      "Sporthalle der Grundschule Nord, Florastraße, Nürnberg",
+      "Grundschule Nord, Florastraße, Nürnberg",
+    ]);
+  });
+
+  it("macht aus einem „Haus der Familie“ nicht die Kirche „Heilige Familie“", async () => {
+    const church = { ...place("amenity", "place_of_worship"), name: "Heilige Familie" };
+    const f = fake(() => [church]);
+    expect(await geocoder(f).geocodeName("Haus der Familie", q)).toEqual({ kind: "kein-treffer" });
+    expect(f.calls.map((c) => c.params.get("q"))).toEqual(["Haus der Familie, Nürnberg"]);
+  });
+
+  it("„Kita Linde“ ist nicht „Kita Lindenhof“, wohl aber „AWO-Kita Linde“", async () => {
+    const kita = (name: string) => geocoder(fake(() => [{ ...place("amenity", "kindergarten"), name }]));
+    expect(await kita("Kita Lindenhof").geocodeName("Kita Linde", q)).toEqual({ kind: "kein-treffer" });
+    expect(await kita("AWO-Kita Linde").geocodeName("Kita Linde", q)).toMatchObject({ kind: "treffer" });
+  });
+
+  it("sucht einen Namen in der Stadt, die die Seite nennt", async () => {
+    const f = fake(() => []);
+    await geocoder(f).geocodeName("Kita Linde", { ...q, area: "Fürth" });
+    expect(f.calls.map((c) => c.params.get("q"))).toEqual(["Kita Linde, Fürth"]);
+  });
+
+  it("ohne Stadt muss es die Anschrift im Gebiet genau einmal geben", async () => {
+    const at = (lat: string) => ({ ...IN, lat, display_name: "x", address: street("Bahnhofstraße", "5") });
+    const twice = geocoder(fake(() => [at("49.4500"), at("49.4100")]));
+    expect(await twice.geocodeExact("Bahnhofstraße 5", q)).toEqual({ kind: "kein-treffer" });
+    expect(await geocoder(fake(() => [at("49.4500")])).geocodeExact("Bahnhofstraße 5", q)).toMatchObject({
+      kind: "treffer",
+    });
+  });
+
+  it("eine Anschrift überspringt Treffer mit ähnlichem Straßennamen", async () => {
+    const f = fake(() => [
+      { ...IN, display_name: "x", address: street("Helene-Weber-Straße", "5") },
+      { ...IN, lat: "49.4600", display_name: "x", address: street("Weberstraße", "5") },
+    ]);
+    expect(await geocoder(f).geocodeExact("Weberstraße 5", q)).toMatchObject({ kind: "treffer", geo: { lat: 49.46 } });
+    expect(f.calls).toHaveLength(1);
+  });
+
+  it("ist das Budget verbraucht, ist der Ort ein Ausfall und wird nicht als „kein Treffer“ gemerkt", async () => {
+    const f = fake(() => []);
+    const cacheDir = tempDir();
+    const g = geocoder(f, { cacheDir, mayRequest: (n) => n < 1 });
+    expect(await g.geocode("Musterstraße 3, 90402 Nürnberg", q)).toMatchObject({ kind: "ausfall" });
+    expect(f.calls).toHaveLength(1);
+    const next = fake(() => [{ ...IN, display_name: "x", address: street("Musterstraße", "3") }]);
+    expect(await geocoder(next, { cacheDir }).geocode("Musterstraße 3, 90402 Nürnberg", q)).toMatchObject({
+      kind: "treffer",
+    });
+  });
+
+  it("ein Abbruch beendet die Wartezeit", async () => {
+    const f = fake(() => []);
+    const stop = new AbortController();
+    const clock = { now: () => 0, sleep: () => new Promise<void>(() => {}) };
+    const pending = geocoder(f, { clock, signal: stop.signal }).geocode("Musterstraße 3, 90402 Nürnberg", q);
+    setTimeout(() => stop.abort(), 5);
+    expect(await pending).toEqual({ kind: "ausfall", grund: "Lauf abgebrochen" });
   });
 });

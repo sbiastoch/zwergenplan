@@ -50,6 +50,9 @@ function streetCoreOf(street: string): string | undefined {
   return start > 0 ? words.slice(start).join(" ") : undefined;
 }
 
+/** Raum oder Haus vor einem Namen: „Turnhalle Lindenweg 4“, „Sporthalle der Grundschule Nord“ */
+export const ROOM = /(?:halle|saal|raum|aula|schule|heim|haus|zentrum|kita|kindergarten)$/iu;
+
 /** Gebäudezusatz („Kobergerstraße 79 Rückgebäude“): Nominatim findet die Adresse sonst nicht (Plan 0050, S2-Befund) */
 const BUILDING =
   /\s*\b(?:im\s+|in\s+der\s+)?(?:Rückgebäude|Hinterhaus|Hinterhof|Seitenflügel|Seitengebäude|Vorderhaus)\b/giu;
