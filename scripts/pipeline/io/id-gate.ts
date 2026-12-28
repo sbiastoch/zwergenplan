@@ -10,9 +10,9 @@ import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-off
 import type { CallRecord } from "../lib/extract.ts";
 import type { FetchedProvider } from "../lib/fetch.ts";
 import {
+  expiredOf,
   gatedUnits,
   heldBack,
-  isExpired,
   judgeInputOf,
   type UnitLoss,
   unitLosses,
@@ -175,8 +175,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
   const allowed = new Set<string>();
 
   for (const { lost: all, ...rest } of losses) {
-    const states = Object.values(unitsIn(o.next[rest.providerId]));
-    const expired = all.filter((x) => states.some((state) => isExpired(x, state)));
+    const state = unitsIn(o.next[rest.providerId])[rest.unit];
+    const expired = state ? expiredOf(all, state, window) : [];
     for (const x of expired) allowed.add(x.id);
     // Scheitert der Build (a), nennt der Verlust keine IDs, und die Einheit muss trotzdem warten
     if (expired.length > 0 && expired.length === all.length) continue;

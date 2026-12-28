@@ -319,15 +319,15 @@ function withList({ unit, now }: RefreshContext, prev: UnitState): UnitState {
   return list && (old || list.failing) ? { ...rest, list } : rest;
 }
 
-/** Was ein Ergebnis vermisste: Wird es später übernommen, weiß niemand mehr, was das Modell wiederfand */
-function missedIn(prev: UnitState, { kept = [], list }: UnitState): Pick<Result, "missed"> {
-  if (kept.length === 0 && !list) return {};
-  const own = kept.map((k) => JSON.stringify(k.event));
+/** Was ein Ergebnis vermisste, auch wenn seine Frist dabei ablief: Dann läuft sie bei der Übernahme noch einmal ab. Wird es später übernommen, weiß niemand mehr, was das Modell wiederfand */
+function missedIn(prev: UnitState, { kept = [], lost, list }: UnitState): Pick<Result, "missed"> {
+  if (kept.length === 0 && !lost && !list) return {};
+  const own = [...kept.map((k) => k.event), ...(lost?.events ?? [])].map((e) => JSON.stringify(e));
   return { missed: shownEvents(prev).flatMap((e, i) => (own.includes(JSON.stringify(e)) ? [i] : [])) };
 }
 
 /** Was das Modell zu den bekannten Angeboten sagte (`settleKept`) */
-type Said = Pick<Parameters<typeof settleKept>[0], "found" | "cancelled" | "missed">;
+type Said = Pick<Parameters<typeof settleKept>[0], "found" | "missed">;
 
 /** Der Zustand mit dem, was der Lauf auf einer unvollständigen Liste vermisst (Plan 0073, E4) */
 function withKept({ prev, unit, today, now, freeDays }: RefreshContext, next: UnitState, said: Said = {}): UnitState {
@@ -525,8 +525,7 @@ export function applyOutcome(
   const events = page.details
     ? withoutGone(outcome.events, ctx.prev?.read?.details ?? {}, page.details)
     : outcome.events;
-  const cancelled = parseRanges(outcome.other?.abgesagt ?? "") ?? [];
-  const said = { found: outcome.found, cancelled };
+  const said = { found: outcome.found };
   const r = adopt(ctx, resultOf(ctx, page, { ...outcome, events }, baseOf(ctx, known)), said);
   return { kind: "write", next: withEmptySince(ctx, r.next), result: r.result };
 }
@@ -690,7 +689,7 @@ function hasDroppedKept({ kept = [] }: UnitState, next: UnitState): boolean {
   if (next.inputHash === undefined) return false;
   // Der Titel allein genügt nicht: In einer Tabelle heißen alle Kurse gleich
   const there = shownEvents(next).map(identityOf);
-  const expired = (next.lost?.offers ?? []).map((x) => x.title);
+  const expired = (next.lost?.events ?? []).map((x) => x.title);
   const take = (from: string[], value: string) => {
     const at = from.indexOf(value);
     if (at >= 0) from.splice(at, 1);

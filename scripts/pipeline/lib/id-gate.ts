@@ -106,18 +106,6 @@ export function unitLosses(o: {
 }
 
 /**
- * Ließ der Lauf dieses Angebot gehen, weil seine Frist ablief (Plan 0073, E4)? Dann gibt es nichts zu urteilen: Der
- * Richter sähe einen Text, dem seine Seite fehlt
- */
-export const isExpired = (offer: Offer, { lost }: UnitState): boolean =>
-  (lost?.offers ?? []).some(
-    (x) =>
-      x.venueId === offer.venueId &&
-      similarTitle(x.title, offer.title) &&
-      offer.sessions.some((s) => x.starts.includes(s.start.slice(0, 16))),
-  );
-
-/**
  * Beginne eines Events ab `from` bis `to` als ISO mit Offset, wie `Session.start` im Build. Der Tag des Beginns muss im
  * Fenster liegen, auch bei Einzelterminen (`expandSchedule` filtert `dates` nicht): Ein vergangener Termin entsteht im
  * Build nicht, ein `gleich` darauf ginge ins Leere und die ID verloren.
@@ -134,6 +122,41 @@ function eventStarts(e: RawEvent, w: { from: string; to: string; freeDays: Expan
       }
     },
   );
+}
+
+/**
+ * Verlorene Angebote, die der Lauf heute gehen ließ, weil ihre Frist ablief (Plan 0073, E4). Dazu gibt es nichts zu
+ * urteilen: Der Richter sähe einen Text, dem ihre Seite fehlt. Je Frist zählt ein Angebot, bei Einzelterminen eines je
+ * Termin; ein ähnlich betiteltes, das in derselben Nacht anders verloren ging, muss weiter vor den Richter
+ */
+export function expiredOf(
+  offers: readonly Offer[],
+  { lost }: Pick<UnitState, "lost">,
+  w: { from: string; to: string; freeDays: ExpandWindow["freeDays"] },
+): Offer[] {
+  if (lost?.day !== w.from) return [];
+  const left = new Set(offers);
+  const out: Offer[] = [];
+  const claims = lost.events.map((e) => {
+    const starts = eventStarts(e, w).map((s) => Date.parse(s));
+    return { e, spans: e.format === "einmalig" ? starts.map((s) => [s]) : [starts] };
+  });
+  // Erst wer genau so heißt, damit ein ähnlicher ihm nichts wegnimmt
+  for (const isSame of [(a: string, b: string) => a === b, similarTitle])
+    for (const { e, spans } of claims)
+      for (const span of [...spans]) {
+        const hit = [...left].find(
+          (o) =>
+            o.venueId === e.venueId &&
+            isSame(asRead(o).title, e.title) &&
+            o.sessions.some((s) => span.includes(Date.parse(s.start))),
+        );
+        if (!hit) continue;
+        left.delete(hit);
+        spans.splice(spans.indexOf(span), 1);
+        out.push(hit);
+      }
+  return out;
 }
 
 /**

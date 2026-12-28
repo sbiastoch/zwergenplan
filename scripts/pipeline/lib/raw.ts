@@ -354,10 +354,7 @@ export const UnitState = z
     lost: z
       .strictObject({
         day: z.iso.date(),
-        /** `starts`: die nächsten Beginne in Ortszeit; daran erkennt das ID-Gate die Angebote */
-        offers: z
-          .array(z.strictObject({ title: z.string().min(1), venueId: z.string().min(1), starts: z.array(z.string()) }))
-          .min(1),
+        events: z.array(RawEvent).min(1),
         reason: z.string().min(1),
       })
       .optional(),

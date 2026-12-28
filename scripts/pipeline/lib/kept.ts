@@ -5,13 +5,12 @@
  */
 import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
 import type { ListEnd } from "./fetch.ts";
-import { parseRanges, type Range, unpackKeys } from "./lines.ts";
+import { parseRanges, unpackKeys } from "./lines.ts";
 import { type Line, pastDateKeys, stillThere } from "./passages.ts";
 import type { RawEvent, UnitState } from "./raw.ts";
 import { hasFuture } from "./reading.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
-import { coreWords, sameCoreTitle } from "./similar.ts";
-import { namesDate, statedClocks, statedDays } from "./text-dates.ts";
+import { sameCoreTitle } from "./similar.ts";
 
 /** So viele Nächte bleibt ein vermisstes Angebot, solange die Liste gestört ist */
 const KEPT_NIGHTS = 14;
@@ -56,25 +55,6 @@ function stillShown({ events, read }: UnitState, lines: readonly Line[], today: 
   };
   const there = stillThere(before, lines, pastDateKeys(events, today));
   return new Set(events.filter((_, i) => there[i]));
-}
-
-/** „15.01.“ sähe sonst auch wie eine Uhrzeit aus */
-const DAY = /\b\d{1,2}\.\s?\d{1,2}\.(?:\s?\d{2,4})?/g;
-/**
- * Sagt die Seite dieses Angebot ab? Es zählt nur, was in den abgesagten Zeilen selbst steht, und im Zweifel bleibt es:
- * Fällt ein Termin eines Treffs aus, gibt es den Treff noch, und ein Parallelkurs heißt oft gleich
- */
-function isCancelled(e: RawEvent, text: string, today: string, window: ExpandWindow): boolean {
-  const words = coreWords(e.title);
-  if (words.length === 0 || !words.every((w) => text.toLowerCase().includes(w))) return false;
-  const starts = [...startsOf(e, window)].sort();
-  const [stated, clocks] = [statedDays(text), statedClocks(text.replace(DAY, " "))];
-  const isNamed = (start: string) => namesDate(stated, start.slice(0, 10));
-  const ahead = starts.filter((s) => s.slice(0, 10) >= today);
-  const isWhole =
-    ahead.length > 0 && (ahead.every(isNamed) || (e.format === "kurs" && starts.slice(0, 1).some(isNamed)));
-  const isOther = [...stated].some((day) => !starts.some((s) => namesDate(new Set([day]), s.slice(0, 10))));
-  return isWhole && !isOther && (clocks.size === 0 || starts.some((s) => clocks.has(s.slice(11, 16))));
 }
 
 /** Alte Angebote ohne Gegenstück unter den neuen: derselbe Kerntitel am selben Ort mit einem gemeinsamen Termin, je einmal */
@@ -126,8 +106,6 @@ export function settleKept(o: {
   events: readonly RawEvent[];
   /** Was das Modell über die alten sagte, Index in `shownEvents(prev)`: wiedergefunden, auch wenn sich alles änderte */
   found?: readonly number[] | undefined;
-  /** Bereiche von heute, die etwas absagen */
-  cancelled?: readonly Range[] | undefined;
   /** Liegt dieses Ergebnis schon länger vor: was damals vermisst wurde (Index wie `found`), mehr kann es nicht sein */
   missed?: readonly number[] | undefined;
   /** Seite von heute */
@@ -143,35 +121,20 @@ export function settleKept(o: {
   const before = new Map((prev?.kept ?? []).map((k) => [k.event, k] as const));
   const isAhead = (e: RawEvent) => hasFuture([e], today, o.window.freeDays);
   const kept: Kept = [];
-  const lost: NonNullable<UnitState["lost"]>["offers"] = [];
+  const lost: RawEvent[] = [];
   if (prev && night.kind !== "ruhig") {
     const old = shownEvents(prev);
     const found = new Set((o.found ?? []).flatMap((i) => old[i] ?? []));
     const there = stillShown(prev, o.lines, today);
     const isGone = (e: RawEvent) =>
       o.missed ? o.missed.includes(old.indexOf(e)) : before.has(e) || (there !== undefined && !there.has(e));
-    /** abgesagte Zeilen, je zusammenhängendem Stück */
-    const notices = (o.cancelled ?? []).map(([from, to]) => o.lines.slice(from - 1, to).map((l) => l.text));
-    /** Meist steht alles in einer Zeile, in einer Tabelle auf mehreren. Eine Absage gilt einem Angebot */
-    const takeNotice = (e: RawEvent) =>
-      notices.some((rows) => {
-        const at = rows.findIndex((row) => isCancelled(e, row, today, o.window));
-        if (at >= 0) return rows.splice(at, 1).length > 0;
-        return isCancelled(e, rows.join("\n"), today, o.window) && rows.splice(0).length > 0;
-      });
     for (const event of unmatched(old, o.events, o.window)) {
       if (found.has(event) || !isAhead(event) || !isGone(event)) continue;
-      if (takeNotice(event)) continue;
       const entry = before.get(event);
       const step = entry?.last === today ? 0 : 1;
       const nights = (entry?.nights ?? 0) + step;
       const unclear = night.kind === "unklar" ? (entry?.unclear ?? 0) + step : 0;
-      if (nights > KEPT_NIGHTS || unclear >= UNCLEAR_NIGHTS)
-        lost.push({
-          title: event.title,
-          venueId: event.venueId,
-          starts: [...startsOf(event, o.window)].filter((s) => s.slice(0, 10) >= today).slice(0, 3),
-        });
+      if (nights > KEPT_NIGHTS || unclear >= UNCLEAR_NIGHTS) lost.push(event);
       else kept.push({ event, since: entry?.since ?? now, last: today, nights, unclear });
     }
   }
@@ -185,6 +148,6 @@ export function settleKept(o: {
   return {
     ...(kept.length > 0 ? { kept } : {}),
     ...(pages > 1 || rest.failing ? { list: { pages, ...rest } } : {}),
-    ...(lost.length > 0 && night.kind !== "ruhig" ? { lost: { day: today, offers: lost, reason: night.reason } } : {}),
+    ...(lost.length > 0 && night.kind !== "ruhig" ? { lost: { day: today, events: lost, reason: night.reason } } : {}),
   };
 }

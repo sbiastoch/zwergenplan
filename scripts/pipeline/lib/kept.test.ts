@@ -5,7 +5,7 @@ import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import { batchesFromRaw, buildFromState } from "./build-offers.ts";
 import type { ListEnd } from "./fetch.ts";
-import { isExpired } from "./id-gate.ts";
+import { expiredOf } from "./id-gate.ts";
 import { shownEvents } from "./kept.ts";
 import { type RawEvent, UnitState } from "./raw.ts";
 import { applyOutcome, holdUnit, isGated, planRefresh, type RefreshContext } from "./refresh.ts";
@@ -37,10 +37,6 @@ interface Night {
   read?: RawEvent[];
   /** alte Angebote (Index), die das Modell wiederfindet */
   found?: number[];
-  /** Zeile, die etwas absagt: ihr Text */
-  cancels?: string;
-  /** so viele Zeilen lang */
-  cancelLines?: number;
   reread?: boolean;
   /** Abruf der ersten Seite scheitert */
   failed?: boolean;
@@ -103,14 +99,12 @@ function list(first: RawEvent[][], linesOf = twoLines) {
         taken.add(line);
         return line > 0 ? `${line}-${line + own.length - 1}` : "2";
       });
-      const off = n.cancels === undefined ? 0 : text.indexOf(n.cancels) + 1;
       const r = applyOutcome(ctx, plan, {
         kind: "ok",
         events,
         at,
         model: "haiku",
         ...(n.found ? { found: n.found } : {}),
-        ...(off > 0 ? { other: { abgesagt: `${off}-${off + (n.cancelLines ?? 1) - 1}` } } : {}),
       });
       if (r.kind === "abort") throw new Error("abort unerwartet");
       state = UnitState.parse(r.next);
@@ -122,7 +116,7 @@ function list(first: RawEvent[][], linesOf = twoLines) {
       isGated: isGated(before, state),
       shown: shownEvents(state).map((e) => e.title),
       kept: (state.kept ?? []).map((k) => k.event.title),
-      lost: (state.lost?.offers ?? []).map((x) => x.title),
+      lost: (state.lost?.events ?? []).map((x) => x.title),
       state,
       findings: watchFindings({
         raws: { [provider.id]: { version: 2, units: { [UNIT]: state } } },
@@ -245,11 +239,6 @@ describe("eine Folgeseite ist gestört", () => {
     times(14, () => night({ pages: [[a, b]], end: DOWN }));
     const gated = night({ pages: [[a, b]], end: DOWN, reread: true });
     expect([gated.isGated, gated.kept, gated.lost]).toEqual([true, [], ["Malen"]]);
-    const offer = { venueId: c.venueId, title: "Malen", sessions: [{ start: "2027-03-08T10:00:00+01:00" }] } as Offer;
-    expect(isExpired(offer, gated.state)).toBe(true);
-    // ein Parallelkurs mit demselben Titel ist nicht gemeint
-    const other = { ...offer, sessions: [{ start: "2027-03-08T15:00:00+01:00" }] } as Offer;
-    expect(isExpired(other, gated.state)).toBe(false);
   });
 });
 
@@ -308,57 +297,76 @@ describe("eine Zeile je Kurs", () => {
     const r = night({ pages: [[moved]], end: DOWN, found: [0] });
     expect([r.shown, r.kept]).toEqual([["Babyschwimmen", "Malen"], ["Malen"]]);
   });
-
-  it.each([
-    ["Babyschwimmen ab 15.01.2027 fällt aus", ["Malen"]],
-    // Der Hinweis meint einen anderen Tag oder einen anderen Kurs: Im Zweifel bleibt das Angebot
-    ["Babyschwimmen ab 22.01.2027 fällt aus", ["Babyschwimmen", "Malen"]],
-    ["Turnen ab 15.01.2027 fällt aus", ["Babyschwimmen", "Malen"]],
-    ["Babyschwimmen ab 15.01.2027, 10 Uhr fällt aus", ["Babyschwimmen", "Malen"]],
-    ["Babyschwimmen ab 15.01.2027, 15 Uhr fällt aus", ["Malen"]],
-  ])("Absage „%s“", (cancels, kept) => {
-    const { night } = list([[near], [far]], line);
-    expect(night({ pages: [[]], extra: [cancels], end: DOWN, cancels }).kept).toEqual(kept);
-  });
 });
 
 describe("Absagen", () => {
-  it("fällt ein Termin eines Treffs aus, bleibt der Treff", () => {
-    const open = { ...rawEvent("Krabbeltreff"), title: "Krabbeltreff" };
-    const { night } = list([[a], [open]]);
-    const cancels = "Krabbeltreff am 14.10.2026 entfällt";
-    expect(night({ pages: [[a]], extra: [cancels], end: DOWN, cancels }).kept).toEqual(["Krabbeltreff"]);
+  it("nennt eine Zeile seinen Titel und fällt aus, bleibt ein Vermisstes trotzdem: Gemeint ist vielleicht ein anderes", () => {
+    const [one, twin] = [swim("2027-01-15"), swim("2027-01-15", { summary: "Zweite Gruppe am Nachmittag für Babys." })];
+    const line = (e: RawEvent) => [`${e.title} ab ${start(e).split("-").reverse().join(".")}`];
+    const { night } = list([[one], [twin]], line);
+    const extra = ["Babyschwimmen ab 15.01.2027 fällt aus"];
+    expect(night({ pages: [[one]], extra, end: DOWN, read: [] }).kept).toEqual(["Babyschwimmen"]);
+  });
+});
+
+/** Angebot im Bestand, wie das ID-Gate es verliert */
+const listed = (id: string, title: string, ...starts: string[]) =>
+  ({ id, venueId: c.venueId, title, sessions: starts.map((s) => ({ start: `${s}:00+01:00` })) }) as Offer;
+
+describe("expiredOf: Verluste durch abgelaufene Fristen", () => {
+  const w = { from: "2026-10-28", to: "2027-10-28", freeDays: {} };
+  const lost = (...events: RawEvent[]) => ({ lost: { day: w.from, events, reason: "Seite 2 fehlt" } });
+  const ids = (offers: Offer[], state: Parameters<typeof expiredOf>[1]) => expiredOf(offers, state, w).map((o) => o.id);
+
+  it("Ort, Titel und ein Termin passen; ein alter Eintrag zählt nicht", () => {
+    const own = listed("a", "Malen", "2027-03-08T10:00");
+    expect(ids([own], lost(c))).toEqual(["a"]);
+    expect(ids([listed("b", "Malen", "2027-03-08T15:00")], lost(c))).toEqual([]);
+    expect(ids([own], { lost: { ...lost(c).lost, day: "2026-10-27" } })).toEqual([]);
   });
 
-  it("die Zeile daneben zählt nicht, und eine Absage gilt für einen Kurs", () => {
-    const [one, two] = [swim("2027-01-15"), swim("2027-01-22")];
-    const line = (e: RawEvent) => [`${e.title} ab ${start(e).split("-").reverse().join(".")}`];
-    const cancels = "Babyschwimmen ab 15.01.2027 entfällt";
-    const { night } = list([[a], [one, two]], line);
-    const extra = [cancels, "Babyschwimmen ab 22.01.2027 ist voll"];
-    const r = night({ pages: [[a]], extra, end: DOWN, cancels });
-    expect(r.state.kept?.map((k) => start(k.event))).toEqual(["2027-01-22"]);
-    const twin = { ...one, summary: "Zweite Gruppe zur selben Zeit für Babys." };
-    const { night: other } = list([[a], [one, twin]], line);
-    expect(other({ pages: [[a]], extra: [cancels], end: DOWN, cancels }).kept).toHaveLength(1);
+  it("je Kurs ein Angebot, der mit gleichem Titel zuerst; bei Einzelterminen je Termin eines", () => {
+    const near = listed("b", "Malen Kurs", "2027-03-08T10:00");
+    expect(ids([near, listed("a", "Malen", "2027-03-08T10:00")], lost(c))).toEqual(["a"]);
+    const days = ["01", "02", "03", "04", "05", "06"].map((d) => `2027-03-${d}T16:00`);
+    const play = {
+      ...c,
+      format: "einmalig" as const,
+      schedule: { kind: "dates" as const, dates: days.map((d) => ({ start: d })) },
+    };
+    expect(
+      ids(
+        days.map((d, i) => listed(`${i}`, "Malen", d)),
+        lost(play),
+      ),
+    ).toHaveLength(6);
   });
 });
 
 describe("ein Ergebnis, das erst später übernommen wird, weiß noch, was es vermisste", () => {
   const line = (e: RawEvent) => [`${e.title}, freitags ab ${start(e).split("-").reverse().join(".")}, 15 Uhr`];
 
-  it("nach einem Einbruch bleiben abgesagte Kurse weg, vermisste nicht", () => {
-    const four = ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05"].map((d) => swim(d));
-    const [w, x, y, z] = four as [RawEvent, RawEvent, RawEvent, RawEvent];
-    const { night } = list([[w, x, y, z], [c]], line);
-    // Das Modell sagt zu dreien, dass sie abgesagt sind; ihre Zeilen lauten heute anders
-    const extra = [w, x, y].map((e) => `ABGESAGT ${line(e)[0]}`);
-    const down: Night = { pages: [[z]], end: DOWN, extra, read: [z] };
-    const cancels = extra[0] ?? "";
-    const first = night({ ...down, cancels, cancelLines: 3 });
-    expect([first.result, first.state.pending?.missed]).toEqual(["einbruch", [4]]);
-    const second = night({ ...down, cancels, cancelLines: 3 });
-    expect([second.result, second.shown]).toEqual(["pending-uebernommen", ["Babyschwimmen", "Malen"]]);
+  it("läuft eine Frist in der Nacht eines Einbruchs ab, läuft sie bei der Übernahme noch einmal ab", () => {
+    const five = ["2027-02-05", "2027-02-12", "2027-02-19", "2027-02-26", "2027-03-05"].map((d) => swim(d));
+    const { night } = list([[a], five], line);
+    times(14, () => night({ pages: [[a]], end: DOWN }));
+    const down: Night = { pages: [[a]], end: DOWN, extra: ["Neu: donnerstags 9 Uhr"] };
+    const first = night(down);
+    expect([first.result, first.state.pending?.missed, first.shown.length]).toEqual(["einbruch", [1, 2, 3, 4, 5], 6]);
+    const second = night(down);
+    expect([second.result, second.shown, second.lost.length]).toEqual(["pending-uebernommen", ["Turnen"], 5]);
+    expect(second.isGated).toBe(false);
+  });
+
+  it("ebenso nach dem Halten", () => {
+    const { night, state, set } = list([[a, b], [c]]);
+    times(14, () => night({ pages: [[a, b]], end: DOWN }));
+    const before = state();
+    const next = night({ pages: [[a, b]], end: DOWN, reread: true }).state;
+    if (!before) throw new Error("Zustand fehlt");
+    set(holdUnit(before, next, { since: "2026-10-27T03:00:00+02:00", reason: "grenze", lost: ["abc12345"] }));
+    const again = night({ pages: [[a, b]], end: DOWN });
+    expect([again.result, again.lost, again.kept]).toEqual(["gehalten-uebernommen", ["Malen"], []]);
   });
 
   it("nach dem Halten steht ein verlegter Kurs nicht doppelt da", () => {

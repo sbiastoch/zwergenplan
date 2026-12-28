@@ -94,7 +94,7 @@ function unitFindings(providerId: string, page: string, u: UnitState, today: str
       subject: providerId,
       kind: "verlust",
       page,
-      reason: `${u.lost.offers.length} nicht mehr behalten (${u.lost.reason}): ${u.lost.offers.map((x) => x.title).join(", ")}`,
+      reason: `${u.lost.events.length} nicht mehr behalten (${u.lost.reason}): ${u.lost.events.map((x) => x.title).join(", ")}`,
     });
   if (u.held) out.push({ subject: providerId, kind: "ids", page, reason: heldReason(u.held), since: u.held.since });
   return out;

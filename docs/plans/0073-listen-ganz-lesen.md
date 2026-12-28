@@ -133,7 +133,6 @@ Der Lauf liest immer, was da ist. **Was er dabei vermisst, behält er einzeln,**
 - Es hat noch einen Termin ab heute (`hasFuture`).
 - Seine Stelle steht heute nicht mehr da: der ganze Eintrag am Stück, geprüft mit demselben Vergleich wie jede Folgelesung (`stillThere`). Steht er da, hat das Modell über das Angebot entschieden, und dann gelten ID-Gate und Einbruchschutz wie immer. Ein Eintrag aus `kept` hat keine Fundstelle, für ihn genügt der nächste Punkt.
 - Die neue Lesung enthält es nicht: kein Event mit gleichem Kerntitel (`sameCoreTitle`) und einem gemeinsamen Termin am selben Ort, jedes neue Event höchstens für ein altes gezählt. Hat das Modell es ausdrücklich wiedergefunden, ist es nie vermisst: Ein verlegter Kurs auf Seite 1 steht also nicht doppelt da.
-- Die Seite sagt es nicht ab: Eine abgesagte Zeile nennt seinen Titel und alle seine Termine (bei einem Kurs genügt der Beginn), keinen fremden Tag und keine andere Uhrzeit. Im Zweifel bleibt es, die Frist räumt auf.
 
 Vermisste Angebote stehen in einem neuen Feld der Einheit, neben `events`:
 
@@ -200,14 +199,14 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
   - gestört: Die 14. Nacht behält, die 15. nicht, und der Wächter nennt ihn; unklar: die erste behält, die zweite nicht; 503, dann weniger Seiten: noch eine Nacht; 503 und leere Seite im Wechsel: Schluss nach der 14.,
   - Seite 5 scheitert seit 20 Nächten, dann Seite 3 zum ersten Mal: Deren Angebote bleiben 14 Nächte,
   - zwei Läufe am selben Tag zählen einmal; Nächte ohne erste Seite zählen nicht,
-  - ein begonnener Kurs, ein offener Treff, ein Stück mit einer vergangenen und fünf künftigen Vorstellungen bleiben; ein vergangenes und ein abgesagtes Angebot nicht,
+  - ein begonnener Kurs, ein offener Treff, ein Stück mit einer vergangenen und fünf künftigen Vorstellungen bleiben; ein vergangenes Angebot nicht,
   - die Liste ist gesund, und das Angebot fehlt: Es geht sofort,
   - ein Kurs rutscht von Seite 1 auf Seite 2: wörtlich derselbe, kein Eintrag in `kept`,
   - das Modell liest ein vermisstes Angebot als neues, mit anderem Titel: ein Angebot, die alte ID,
   - Einbruchschutz: Fünf von sechs Angeboten standen auf der fehlenden Seite, es ist kein Einbruch,
   - eine umgebaute Leiste, vorher sieben Seiten: Die Kurse bleiben 14 Nächte, nicht zwei,
   - das Modell verliert in einer auffälligen Nacht ein Angebot, dessen Zeilen dastehen: Der Richter wird gefragt,
-  - ein Kurs auf Seite 1 wird verlegt, ein anderer abgesagt, während Seite 3 fehlt: Der eine steht einmal da, mit neuem Tag, der andere nicht mehr,
+  - ein Kurs auf Seite 1 wird verlegt, ein anderer mit einer Zeile darunter abgesagt, während Seite 3 fehlt: Der eine steht einmal da, mit neuem Tag, der andere nicht mehr,
   - die Seite kommt mit HTTP 200, aber ohne Kurse zurück: Einbruch, der Bestand bleibt,
   - `neu_lesen`, geänderter Katalogauszug und neue Fassung in einer gestörten Nacht: Der Richter wird nicht gefragt; läuft die Frist genau dann ab, bleibt das Angebot eine Nacht länger.
 - **Hinweise** (`io/refresh.test.ts`): unveränderte Liste, kein Aufruf, der Hinweis steht trotzdem im Bericht.
@@ -226,6 +225,8 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
 
 ## Risiken
 
+- **Ein abgesagter Kurs kann bis zu 14 Nächte länger dastehen,** wenn die Liste genau dann gestört ist und seine eigene Zeile anders lautet als vorher („ABGESAGT …“). Steht die Absage daneben und seine Zeile bleibt, geht er sofort. Eine Regel, die Absagen vermissten Angeboten zuordnet, ist verworfen: Beide Architektur-Reviews fanden Abläufe, in denen sie einen Parallelkurs oder wegen eines einzelnen Termins einen ganzen Treff strich.
+- **Ein vermisstes Angebot hat keine Fundstelle.** Steht dasselbe unter anderem Titel und in anderer Form auf einer zweiten Seite des Anbieters, findet der Abgleich die beiden während der Störung nicht zusammen, und es steht so lange doppelt da.
 - **Eine Blätterleiste führt in einen endlosen Kalender.** Leere Seiten und die Obergrenzen halten das auf, und der Bericht nennt jede Liste, die an eine Grenze stößt.
 - **Eine Folgeseite, auf der jeder Kurs „Termin auf Anfrage“ sagt oder nur einen vergangenen Tag ohne Uhrzeit nennt,** gilt als leer und beendet die Liste zu früh. Unter den 18 Listen kam das nicht vor.
 - **Bis Plan 0074 führt der Link eines Kurses von Seite 7 auf Seite 1,** denn `sourceUrl` ist die erste Seite. Eltern müssen dort blättern. Deshalb folgt Plan 0074 unmittelbar.
@@ -243,7 +244,7 @@ Schritte 1 bis 4 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die R
 - **Tage ohne Jahr (E3):** In „vom 01.08. bis 15.09.2025“ gilt das Jahr am Ende auch für den Anfang.
 
 - **Was als vermisst gilt (E4),** steht oben in der Fassung nach zwei Architektur-Reviews. Beide fanden Blocker in Tabellen, in denen Titel, Wochentag und Uhrzeit bei jedem Kurs gleich lauten: Einzelne Zeilen standen dort zufällig bei einem anderen Kurs. Deshalb zählt jetzt nur der ganze Eintrag, und was das Modell wiederfand, ist nie vermisst.
-- **Zurückgehaltene Ergebnisse** (`pending`, `held`) merken sich, was sie vermissten (`missed`). Werden sie später übernommen, weiß sonst niemand mehr, was das Modell wiederfand oder als abgesagt las.
+- **Zurückgehaltene Ergebnisse** (`pending`, `held`) merken sich, was sie vermissten (`missed`). Werden sie später übernommen, weiß sonst niemand mehr, was das Modell wiederfand.
 - **Kürzere Liste:** Findet der Code 14 Tage lang den Weg nicht oder bleibt eine Seite gesperrt, und ist nichts mehr behalten, gilt die neue Zahl der Seiten. Sonst stünde die Liste für immer im Issue. Bei einer ausgefallenen Seite gilt das nicht.
 - **Bekannte Grenze:** 350.000 Zeichen gelten im Abrufbericht weiter für alle Seiten eines Anbieters zusammen, `followList` begrenzt je Liste. Zwei sehr lange Listen stünden dort als „Eingabe zu groß“, obwohl der Nachtlauf jede für sich liest. Am nächsten dran war am 28.12., noch ohne Folgeseiten, die FBS Nürnberg mit 282.000 Zeichen. Der Trockenlauf der Abnahme zeigt, ob sie mit Folgeseiten darüber liegt; dann bekommt der Bericht seine Grenze je Einheit.
 - **`list.failing`** gibt es nur, wenn die Liste gestört oder kürzer ist als erwartet. Endet sie jede Nacht an einer leeren Seite, wie beim Post SV, oder versteht der Code ihre Leiste von Anfang an nicht, stünde sie sonst für immer im Issue. Beides nennt der Bericht.
