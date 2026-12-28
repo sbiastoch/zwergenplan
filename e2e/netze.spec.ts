@@ -150,7 +150,7 @@ test.describe("Düsseldorf nicht erreichbar", () => {
     await page.route("**/data/vrr/site.json", (route) => route.abort());
     await page.goto("./?ansicht=merkliste");
     await page.getByRole("button", { name: ROW }).click();
-    await expect(page.getByText("Düsseldorf ist gerade nicht erreichbar.")).toBeVisible();
+    await expect(page.getByText("Die Angebote für Düsseldorf sind gerade nicht erreichbar.")).toBeVisible();
     await expect(page.getByText("Noch nichts gemerkt")).toBeVisible();
   });
 
@@ -229,7 +229,7 @@ test.describe("Onboarding", () => {
       await toCity(page);
       await page.route("**/data/site.json", (route) => route.abort());
       await primary(page).click();
-      await expect(intro(page)).toContainText("Nürnberg und Fürth ist gerade nicht erreichbar.");
+      await expect(intro(page)).toContainText("Die Angebote für Nürnberg und Fürth sind gerade nicht erreichbar.");
       await gates(page);
       expect(await page.evaluate(() => localStorage.getItem("zwergenplan.netz"))).toBeNull();
       await intro(page).getByRole("button", { name: "Überspringen" }).click();
@@ -265,7 +265,7 @@ test.describe("Stadt im Kind-Sheet", () => {
     const select = kid(page).getByLabel("Eure Stadt");
     await page.route("**/data/site.json", (route) => route.abort());
     await select.selectOption({ label: "Fürth" });
-    await expect(kid(page)).toContainText("Nürnberg und Fürth ist gerade nicht erreichbar.");
+    await expect(kid(page)).toContainText("Die Angebote für Nürnberg und Fürth sind gerade nicht erreichbar.");
     await expect(select).toHaveValue("nuernberg");
     await gates(page);
     expect(await page.evaluate(() => localStorage.getItem("zwergenplan.stadt"))).toBeNull();

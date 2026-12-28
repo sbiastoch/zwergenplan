@@ -5,6 +5,7 @@
 import {
   loadCity,
   loadNetwork,
+  loadNetworkPending,
   loadOriginDistrict,
   loadOriginPoint,
   loadSaved,
@@ -12,6 +13,7 @@ import {
   loadSavedProviders,
   loadTentative,
   saveCity,
+  saveNetworkPending,
   saveOrigin,
 } from "../data/preferences.ts";
 import { fetchSite } from "../data/site.ts";
@@ -104,21 +106,34 @@ export const goHome = (): void => go("");
 /** so lange darf das Schreiben für den Service Worker den Wechsel aufhalten */
 const DEVICE_MS = 1000;
 
-/** Sagt dem Service Worker, welches Netz er vorhält; Fehler sind egal, der nächste Start holt es nach */
+/**
+ * Sagt dem Service Worker, welches Netz er vorhält. Bis das geklappt hat, bleibt ein Merker stehen, und der nächste
+ * Start holt es nach (`repairWorker`)
+ */
 async function informWorker(network: NetworkId): Promise<void> {
   try {
     // nur per `import()`: Der Geräte-Speicher gehört nicht in den Start (`app-data-only-lazy`)
     const { syncDeviceNetwork } = await import("../data/device-network.ts");
     await syncDeviceNetwork(network, idsIn(loadSavedProviders(), loadSavedNetworks(), network));
+    // inzwischen wieder anders gewählt: Der Merker gehört dann zu jener Wahl
+    if (storedNetwork(loadNetwork()) === network) saveNetworkPending(false);
   } catch {
-    // kein Geräte-Speicher oder offline
+    // kein Geräte-Speicher oder offline: Der Merker bleibt
   }
 }
 
-/** Nach dem Start: Blieb ein Wechsel im Geräte-Speicher liegen, wird er hier nachgeholt. Ohne gewählte Stadt nichts */
+/** Beim Start: einen abgebrochenen Wechsel nachholen. Ohne Merker lädt nichts */
 export const repairWorker = (): void => {
-  if (loadNetwork() !== undefined) void informWorker(HOME_NETWORK);
+  if (loadNetworkPending()) void informWorker(HOME_NETWORK);
 };
+
+/** Stadt speichern und, wenn sich das Netz ändert, den Service Worker informieren */
+async function store(city: RegionId, network: NetworkId): Promise<void> {
+  const changed = storedNetwork(loadNetwork()) !== network;
+  if (changed) saveNetworkPending(true);
+  saveCity(city, network);
+  if (changed) await informWorker(network);
+}
 
 /**
  * Laufnummer der Stadtwechsel: Wer inzwischen etwas anderes gewählt oder den Schritt verlassen hat, soll nicht mehr in
@@ -140,8 +155,7 @@ export async function switchCity(city: RegionId, beforeGo?: () => void): Promise
   const mine = ++turn;
   const network = networkOf(city);
   if (network === NETWORK && !IS_VISIT) {
-    saveCity(city, network);
-    void informWorker(network);
+    void store(city, network);
     return "gleich";
   }
   const reached = await reach(network);
@@ -158,8 +172,7 @@ export async function switchCity(city: RegionId, beforeGo?: () => void): Promise
   // Ein Startpunkt in der alten Stadt gilt nicht mehr
   if ((point && !inBounds(point, NETWORKS[network].bbox)) || (district && !isDistrictIn(district, network)))
     saveOrigin(undefined);
-  saveCity(city, network);
-  await Promise.race([informWorker(network), new Promise((resolve) => setTimeout(resolve, DEVICE_MS))]);
+  await Promise.race([store(city, network), new Promise((resolve) => setTimeout(resolve, DEVICE_MS))]);
   // In dieser Sekunde anders entschieden: Neu geladen wird trotzdem, es gilt, was jetzt gespeichert ist
   if (mine !== turn) {
     go("");
@@ -171,4 +184,5 @@ export async function switchCity(city: RegionId, beforeGo?: () => void): Promise
   return "neu";
 }
 
-export const unreachable = (network: NetworkId): string => `${regionList(network)} ist gerade nicht erreichbar.`;
+export const unreachable = (network: NetworkId): string =>
+  `Die Angebote für ${regionList(network)} sind gerade nicht erreichbar.`;

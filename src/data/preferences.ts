@@ -19,6 +19,8 @@ const KEYS = {
   city: "zwergenplan.stadt",
   network: "zwergenplan.netz",
   savedNetworks: "zwergenplan.merkliste-netze",
+  /** Der Service Worker weiß noch nichts vom neuen Netz; steht nur während eines Wechsels und nach einem Abbruch */
+  networkPending: "zwergenplan.netz-offen",
 } as const;
 
 /**
@@ -200,6 +202,9 @@ export function saveCity(city: string, network: string): void {
   write(KEYS.city, city);
   write(KEYS.network, network);
 }
+
+export const loadNetworkPending = (): boolean => read(KEYS.networkPending) !== null;
+export const saveNetworkPending = (pending: boolean): void => write(KEYS.networkPending, pending ? "1" : undefined);
 
 /** Netz je gemerkter ID, nur außerhalb von `vgn` (Plan 0078, E5), für Angebote und Anbieter gemeinsam */
 export function loadSavedNetworks(): Record<string, string> {

@@ -362,5 +362,7 @@
   }
   .network-row .linkbtn {
     min-height: 44px;
+    /* Text bündig mit der Überschrift trotz Innenabstand des Knopfs */
+    margin-left: -4px;
   }
 }

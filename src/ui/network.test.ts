@@ -163,15 +163,28 @@ describe("überlappende Wechsel", () => {
 });
 
 describe("repairWorker", () => {
-  it("holt einen liegengebliebenen Wechsel nach; ohne gewählte Stadt passiert nichts", async () => {
-    const own = await open({ stored: DUESSELDORF });
+  const PENDING = "zwergenplan.netz-offen";
+  it("holt einen abgebrochenen Wechsel nach; sonst passiert nichts", async () => {
+    const own = await open({ stored: { ...DUESSELDORF, [PENDING]: "1" } });
     own.network.repairWorker();
-    await vi.waitFor(() => expect(own.device.get("network")).toBe("vrr"));
-    expect(own.device.get("seenIds")).toBeUndefined();
-    const none = await open({});
+    await vi.waitFor(() => expect(own.values.has(PENDING)).toBe(false));
+    expect([own.device.get("network"), own.device.get("seenIds")]).toEqual(["vrr", undefined]);
+    const none = await open({ stored: DUESSELDORF });
     none.network.repairWorker();
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(none.device.get("seenIds")).toEqual(["x"]);
+    expect(none.device.get("network")).toBeUndefined();
+  });
+
+  it("Der Merker steht nach einem Wechsel nur, wenn der Geräte-Speicher scheiterte", async () => {
+    const good = await open({});
+    await good.network.switchCity("duesseldorf");
+    expect(good.values.has(PENDING)).toBe(false);
+    const bad = await open({});
+    vi.spyOn(bad.device, "get").mockImplementation(() => {
+      throw new Error("kaputt");
+    });
+    await bad.network.switchCity("duesseldorf");
+    expect(bad.values.get(PENDING)).toBe("1");
   });
 });
 

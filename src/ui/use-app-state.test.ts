@@ -613,3 +613,41 @@ describe("useToast (Plan 0018, E4)", () => {
     expect(run).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Speicher voll oder gesperrt (Plan 0078, E5)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it("Merken gilt für die Sitzung, auch wenn der Speicher den alten Stand behält", async () => {
+    // frische Module: `preferences.ts` merkt sich das gescheiterte Schreiben
+    vi.resetModules();
+    const storage = fakeStorage();
+    storage.setItem("zwergenplan.merkliste", JSON.stringify(["a"]));
+    storage.setItem("zwergenplan.anbieter-merkliste", JSON.stringify(["fv3fpfp2"]));
+    vi.stubGlobal("localStorage", {
+      ...storage,
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+    });
+    const react = await import("react");
+    const server = await import("react-dom/server");
+    const hooks = await import("./use-app-state.ts");
+    let saved: ReturnType<typeof useSaved> | undefined;
+    let abos: ReturnType<typeof useSavedProviders> | undefined;
+    server.renderToStaticMarkup(
+      react.createElement(() => {
+        saved = hooks.useSaved();
+        abos = hooks.useSavedProviders();
+        return null;
+      }),
+    );
+    saved?.setStage("b", "fest");
+    saved?.setStage("c", "fest");
+    expect(["a", "b", "c"].map((id) => saved?.stage(id))).toEqual(["fest", "fest", "fest"]);
+    // an, wieder aus: Die Absicht folgt der Sitzung, nicht dem alten Speicher
+    expect([abos?.toggle("kgjeqq3k"), abos?.toggle("kgjeqq3k")]).toEqual([true, false]);
+  });
+});
