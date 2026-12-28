@@ -5,7 +5,7 @@
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Offer, Session } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate, isoWeekday } from "../../../src/domain/time.ts";
-import { type Gap, type Place, type QualityRun, type UnitView, viewAt } from "./quality-stand.ts";
+import { type Gap, type Place, pageOf, type QualityRun, type UnitView, viewAt } from "./quality-stand.ts";
 
 const MAX_LIST = 26_000;
 const MAX_OWN = 16_000;
@@ -100,8 +100,9 @@ const todayText = (run: QualityRun) =>
   `Heute ist der ${formatGermanDate(run.today)}. Die App kann Termine bis zum ${formatGermanDate(run.horizonTo)} zeigen.`;
 
 /** „90402 Nürnberg“ oder „Beispielstraße 20“ */
-const ADDRESS = /(?<!\d)\d{5}\s+\p{Lu}\p{Ll}|(?:str(?:aße|asse|\.)|weg|platz|gasse|allee|ring|ufer|damm)\s*\d{1,4}/iu;
-const namesAddress = (text: string): boolean => ADDRESS.test(text);
+const CITY = /(?<!\d)\d{5}\s+\p{Lu}\p{Ll}/u;
+const STREET = /(?:str(?:aße|asse|\.)|weg|platz|gasse|allee|ring|ufer|damm)\s*\d{1,4}/iu;
+const namesAddress = (text: string): boolean => CITY.test(text) || STREET.test(text);
 
 /**
  * Ausschnitt aus einer langen Liste: der Kopf und so viel um die Zeilen `near`, wie hineinpasst, die nächsten zuerst.
@@ -123,10 +124,13 @@ export function excerptAround(lines: readonly string[], near: readonly number[],
   return kept;
 }
 
+/** Gekürzt wird nie still */
+const shorten = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}${CUT}` : text);
+
 function renderLines(lines: readonly string[], kept: ReadonlySet<number>): string {
   const out: string[] = [];
   lines.forEach((text, i) => {
-    if (kept.has(i + 1)) out.push(text.length > MAX_LINE ? `${text.slice(0, MAX_LINE)}${CUT}` : text);
+    if (kept.has(i + 1)) out.push(shorten(text, MAX_LINE));
     else if (out.at(-1) !== CUT) out.push(CUT);
   });
   return out.join("\n");
@@ -140,14 +144,16 @@ function listText(source: readonly UnitView[], near: readonly number[], all: rea
     const texts = all.flatMap((v) => v.lines.map((l) => l.text)).filter((t) => namesAddress(t) && !inside.has(t));
     let size = 0;
     return [...new Set(texts)].filter((t) => {
+      if (size + t.length + 1 > MAX_ADDRESSES) return false;
       size += t.length + 1;
-      return size <= MAX_ADDRESSES;
+      return true;
     });
   };
   const wide = excerptAround(lines, near, MAX_LIST);
-  const beside = addressesBeside(wide).join("\n");
-  const kept = beside ? excerptAround(lines, near, MAX_LIST - beside.length) : wide;
-  return { list: renderLines(lines, kept), addresses: beside };
+  if (addressesBeside(wide).length === 0) return { list: renderLines(lines, wide), addresses: "" };
+  // Erst der engere Ausschnitt, dann die Anschriften: Was an seinem Rand wegfällt, steht sonst nirgends
+  const kept = excerptAround(lines, near, MAX_LIST - MAX_ADDRESSES);
+  return { list: renderLines(lines, kept), addresses: addressesBeside(kept).join("\n") };
 }
 
 export interface OwnPage {
@@ -173,7 +179,7 @@ export function offerMessage(
     ...(similar ? [`# Ähnliche Angebote in der App\n\n${similar}`] : []),
     ...(o.own ? [`# Website: eigene Seite des Angebots (${o.own.url})\n\n${o.own.text.slice(0, MAX_OWN)}`] : []),
     ...(addresses ? [`# Website: Zeilen mit einer Anschrift, von allen Seiten des Anbieters\n\n${addresses}`] : []),
-    `# Website: Liste des Anbieters (${offer.sourceUrl})\n\n${list || "(liegt nicht vor)"}`,
+    `# Website: Liste des Anbieters (${o.place ? pageOf(o.place.view) : offer.sourceUrl})\n\n${list || "(liegt nicht vor)"}`,
   ].join("\n\n");
 }
 
@@ -183,15 +189,19 @@ const AFTER = 15;
 const LONG = 160;
 const LONG_HEAD = 120;
 const LONG_TAIL = 30;
+/** Zeilen der Umgebung; die Stelle selbst steht ungekürzt da */
+const MAX_NEAR = 400;
 
 export function gapMessage(run: QualityRun, gap: Gap): string {
   const { view, from, to } = gap;
   const provider = run.catalog.get(view.provider);
-  const rows = (a: number, b: number) =>
-    view.lines.slice(Math.max(0, a - 1), Math.max(0, b)).map((l) => l.text.slice(0, 400));
+  const rows = (a: number, b: number, max = MAX_NEAR) =>
+    view.lines.slice(Math.max(0, a - 1), Math.max(0, b)).map((l) => shorten(l.text, max));
   const start = Math.max(1, from - BEFORE);
   const own =
-    to - from + 1 > LONG ? [...rows(from, from + LONG_HEAD - 1), CUT, ...rows(to - LONG_TAIL + 1, to)] : rows(from, to);
+    to - from + 1 > LONG
+      ? [...rows(from, from + LONG_HEAD - 1, MAX_LINE), CUT, ...rows(to - LONG_TAIL + 1, to, MAX_LINE)]
+      : rows(from, to, MAX_LINE);
   const shown = run.offers
     .filter((o) => o.providerId === view.provider)
     .slice(0, 120)
@@ -205,7 +215,8 @@ export function gapMessage(run: QualityRun, gap: Gap): string {
     `Anbieter: ${provider?.name ?? view.provider}\nGenannter Grund: ${gap.reason ?? "–"}`,
     `# Angebote dieses Anbieters in der App\n\n${shown.join("\n") || "(keine)"}`,
     `# Website (${view.unit.replace(/^seite:/, "")})\n\n${[
-      ...(start > 6 ? [...rows(1, 5), CUT] : []),
+      ...rows(1, Math.min(5, start - 1)),
+      ...(start > 6 ? [CUT] : []),
       ...rows(start, from - 1),
       ">>>",
       ...own,

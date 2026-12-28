@@ -4,13 +4,15 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 
 | Datum | Was | Lauf, Auswahl | Anleitung | Modell | Angebote mit Fehler | Fehlende je 100 | Ergebnis | Kosten |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-28 | Eichung | evals/guete | `f704aee9e96b` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.46 $ |
+| 2026-12-28 | Eichung | evals/guete | `3973b4bf69c2` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.44 $ |
 
 ## Abnahme des Werkzeugs, 28.12.2026
 
-Die 100 Nürnberger und Fürther Angebote der ersten Messung (Lauf `52152869554`, Katalog `69a645a8`), Anleitung `e8e94946a6ac`, 8,22 $. Von den 13 Fehlern vom 27.12. meldet der Befehl 10 wieder, verlangt waren 8. Es fehlen `jlobqm8p` und `3i4ndq4t`, die schon die fünfte Fassung der Anleitung nicht mehr fand, und `edjcnwa0`, das nur mit einer Seite zu belegen ist, die der Prototyp gefunden hatte.
+Die 100 Nürnberger und Fürther Angebote der ersten Messung (Lauf `52152869554`, Katalog `69a645a8`), geprüft mit der geeichten Anleitung `3973b4bf69c2`, 8,05 $. Der Befehl meldet 15 Angebote, darunter 9 der 13 Fehler vom 27.12.; verlangt waren 8. Es fehlen `jlobqm8p`, `3i4ndq4t` und `b30x3bh7`, von denen die fünfte Fassung der Anleitung auch keines mehr fand, und `edjcnwa0`, das nur mit einer Seite zu belegen ist, die der Prototyp gefunden hatte.
 
-Dazu kommen 8 neue Funde, an der Quelle nachgesehen: 7 sind echt, einer ist ein Irrtum des Prüfers (`nk3e706i`, der Kalender lässt den Juli aus, die Gruppenseite sagt nur „donnerstags“). Es sind mehr als im Versuch, weil der Befehl zu jedem Angebot die eigene Seite holt; der Versuch hatte sie in Nürnberg nicht.
+**Wie weit zwei Durchgänge auseinanderliegen:** Ein erster Durchgang am selben Tag, vor dem Architektur-Review und mit einer Anleitung, der ein Satz fehlte (`e8e94946a6ac`), meldete 18: dieselben 15 und dazu `16sfv98f`, `fs159rue`, `b30x3bh7`. Eine Messung ist also auf etwa 3 von 100 genau, zusätzlich zum Zufall der Ziehung.
+
+Neu gegenüber dem 27.12. sind in beiden Durchgängen zusammen 8 Funde, alle an der Quelle nachgesehen: 7 sind echt, einer ist ein Irrtum des Prüfers (`nk3e706i`, der Kalender lässt den Juli aus, die Gruppenseite sagt nur „donnerstags“). Der Versuch fand sie nicht, weil er in Nürnberg die eigenen Seiten der Angebote nicht hatte; der Befehl holt sie.
 
 | Ursache der neuen Funde | Angebote |
 |---|---|

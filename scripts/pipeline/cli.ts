@@ -1260,7 +1260,7 @@ async function gueteCmd() {
     if (open > 0) fail(`${open} Urteile fehlen${stopped ? ` (${stopped})` : ""}; derselbe Befehl macht dort weiter`);
   };
   if (values.eichen) {
-    const r = await calibrate({ ...setup, outDir: values.out ?? join(ROOT, "runs/guete/eichung") });
+    const r = await calibrate({ ...setup, outDir: values.out ?? join(ROOT, "runs/guete", `eichung-${date}`) });
     for (const miss of r.misses) print(`- ${miss}`);
     print(r.row);
     complete(r.open, r.stopped);

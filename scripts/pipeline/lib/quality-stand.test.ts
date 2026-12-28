@@ -307,6 +307,40 @@ describe("Nachricht an den Prüfer", () => {
     expect(top).not.toContain("Turnzwerge, montags 10:00 Uhr");
   });
 
+  it("jede Anschrift steht in der Liste oder daneben, auch am Rand des Ausschnitts und neben einer überlangen", () => {
+    const filler = (n: number) =>
+      Array.from({ length: n }, () => "Text ohne Bedeutung, der nur Platz braucht, fünfzig");
+    const lines = [
+      `## Seite 1: ${URL_A} (html)`,
+      ...filler(24),
+      ...Array.from({ length: 600 }, (_, i) =>
+        i % 40 === 0 ? `Kursort ${i}: Nebenweg ${i + 1}` : (filler(1)[0] ?? ""),
+      ),
+      `${"x".repeat(5000)} Hauptweg 3`,
+      "Letzter Raum: Seeufer 9",
+    ];
+    const o = offer("a", "Turnzwerge", ["2027-01-11"]);
+    const r = run({ events: [], at: [], read: lines, text: lines, offers: [o] });
+    const text = offerMessage(r, o, { views: standOf(r).views, place: undefined, own: undefined });
+    for (const l of lines.filter((x) => /^Kursort|^Letzter/.test(x))) expect(text).toContain(l);
+  });
+
+  it("eine lange Zeile der Stelle bleibt ganz, eine der Umgebung wird sichtbar gekürzt; der Kopf fehlt nie", () => {
+    const wide = `${"Wort ".repeat(240)}Krabbelgruppe, mittwochs 10 Uhr`;
+    const text = ["Kopf 1", "Kopf 2", "Kopf 3", ...Array.from({ length: 30 }, (_, i) => `Zeile ${i + 4}`), wide, wide];
+    const r = run({ events: [], at: [], other: { "ohne-kind": "34" }, read: text, text });
+    const [gap] = gapsOf(standOf(r).views);
+    const lines = gap ? gapMessage(r, gap).split("\n") : [];
+    expect(lines[lines.indexOf(">>>") + 1]).toBe(wide);
+    expect(lines[lines.indexOf("<<<") + 1]).toBe(`${wide.slice(0, 400)}[…]`);
+    expect(lines.slice(lines.indexOf("Kopf 1"), lines.indexOf("Kopf 1") + 4)).toEqual([
+      "Kopf 1",
+      "Kopf 2",
+      "Kopf 3",
+      "Zeile 4",
+    ]);
+  });
+
   it("ohne Text der Website sagt sie es", () => {
     const r = run({ events: [], at: [], text: undefined });
     expect(

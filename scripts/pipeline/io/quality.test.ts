@@ -13,14 +13,7 @@ import { FIELDS } from "../lib/quality.ts";
 import { caseMessage } from "../lib/quality-cases.ts";
 import { isCalibrated, passesCalibration } from "../lib/quality-report.ts";
 import type { fetchDetail } from "./fetch-inputs.ts";
-import {
-  addQualityRow,
-  calibrate,
-  loadQualityCases,
-  QUALITY_HASH,
-  type QualityOptions,
-  runQuality,
-} from "./quality.ts";
+import { addQualityRow, calibrate, loadQualityCases, type QualityOptions, qualityHash, runQuality } from "./quality.ts";
 
 const BIN = fileURLToPath(new URL("../../../tests/fixtures/fake-claude.mjs", import.meta.url));
 const NOW = "2027-01-04T04:00:00+01:00";
@@ -201,7 +194,7 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
     // andere Anleitung, anderes Modell: von vorn
     forget(root, NAMES);
     const file = join(root, "aus/urteile.jsonl");
-    writeFileSync(file, readFileSync(file, "utf8").replaceAll(QUALITY_HASH, "000000000000"));
+    writeFileSync(file, readFileSync(file, "utf8").replaceAll(qualityHash(), "000000000000"));
     await runQuality(options(root, stock(root, sites), { selection }));
     expect(called(root, NAMES)).toEqual(NAMES);
     forget(root, NAMES);
@@ -255,7 +248,9 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
       const base = { url, art: "html" as const, ms: 1 };
       return url === own("zwei")
         ? { ...base, ok: true, text: "frisch geholt" }
-        : { ...base, ok: false, reason: "HTTP 404", klasse: "dauerhaft" };
+        : url === own("drei")
+          ? { ...base, ok: false, reason: "HTTP 503", klasse: "voruebergehend" }
+          : { ...base, ok: false, reason: "HTTP 404", klasse: "dauerhaft" };
     };
     const { report } = await runQuality(options(root, dir, { fetchDetail: page }));
     expect(asked.sort()).toEqual([own("drei"), own("vier"), own("zwei")].sort());
@@ -264,8 +259,31 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
     expect(stdin("zwei")).toContain("frisch geholt");
     const kinds = Object.fromEntries(report.offers.map((o) => [o.provider, o.result.kind]));
     expect(kinds).toEqual({ eins: "richtig", zwei: "richtig", drei: "nicht-pruefbar", vier: "fehler" });
-    // beim nächsten Start kommt sie aus dem Ausgabeordner
-    await runQuality(options(root, dir));
+    expect([...report.failedPages].sort()).toEqual([`${own("drei")} (HTTP 503)`, `${own("vier")} (HTTP 404)`]);
+    // Der nächste Start holt nur noch einmal, was vorübergehend gestört war
+    asked.length = 0;
+    await runQuality(options(root, dir, { fetchDetail: page }));
+    expect(asked).toEqual([own("drei")]);
+  });
+
+  it("fehlt der Text gerade der Seite, auf der es steht, ist ein Angebot nicht prüfbar, auch wenn andere da sind", async () => {
+    const root = temp();
+    const dir = stock(root, [{ name: "eins", reply: { ...good, gefunden: false } }]);
+    const file = join(dir, "raw/eins.json");
+    const raw = JSON.parse(readFileSync(file, "utf8"));
+    const [[unit, state] = ["", {}]] = Object.entries<object>(raw.units);
+    const other = "seite:https://eins.example.org/andere";
+    const read = { whole: NOW, excerpt: "a", lines: packKeys(linesOf("Andere Kurse").map((l) => l.key)), at: [] };
+    writeFileSync(file, JSON.stringify({ ...raw, units: { [unit]: state, [other]: { ...state, events: [], read } } }));
+    writeFileSync(
+      join(dir, "fetch/einheiten.json"),
+      JSON.stringify({ eins: { [other]: { text: "Andere Kurse", details: [] } } }),
+    );
+    const { report } = await runQuality(options(root, dir));
+    expect(report.offers.map((o) => [o.result.kind, o.missingPage])).toEqual([
+      ["nicht-pruefbar", "Text der Liste fehlt"],
+    ]);
+    expect(report.calls).toBe(0);
   });
 
   it("`--gegen`: nur was neu ist oder anders dasteht, dazu neu ausgelassene Stellen", async () => {
@@ -334,7 +352,7 @@ describe("Eichen (Plan 0075, E2)", () => {
     if (data?.art === "stelle") return { ...noGap, fehlt: data.fehlt ? "ja" : "nein", anzahl: data.fehlt ? 1 : 0 };
     return data?.fehler ? { ...good, [data.fehler]: { urteil: "falsch", grund: "steht anders da" } } : good;
   };
-  const same = { hash: QUALITY_HASH, model: "opus (medium)" };
+  const same = { hash: qualityHash(), model: "opus (medium)" };
 
   it("die Fälle: je zwei Fehler bei acht Arten, acht richtige, zehn Stellen", () => {
     const offers = cases.flatMap(({ data }) => (data.art === "angebot" ? [data.fehler ?? "richtig"] : []));
@@ -383,10 +401,10 @@ describe("addQualityRow", () => {
   it("setzt die Zeile unter die Tabelle, vor die Abschnitte, und nur einmal", () => {
     const file = join(temp(), "guete.md");
     addQualityRow("| a |", file);
-    writeFileSync(file, `${readFileSync(file, "utf8")}\n## Messung vom 05.01.\n\nText\n`);
+    writeFileSync(file, `${readFileSync(file, "utf8")}\n## Messung vom 05.01.\n\n| Ursache |\n`);
     addQualityRow("| b |", file);
     addQualityRow("| b |", file);
     const lines = readFileSync(file, "utf8").split("\n");
-    expect(lines.slice(4)).toEqual(["| a |", "| b |", "", "## Messung vom 05.01.", "", "Text", ""]);
+    expect(lines.slice(4)).toEqual(["| a |", "| b |", "", "## Messung vom 05.01.", "", "| Ursache |", ""]);
   });
 });

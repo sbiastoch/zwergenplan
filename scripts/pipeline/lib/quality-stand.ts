@@ -189,6 +189,7 @@ export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) =
   return (offer) => {
     const ahead = offer.sessions.filter((s) => berlinIsoDate(s.start) >= run.today).map((s) => minuteOf(s.start));
     if (ahead.length === 0) return undefined;
+    const isSource = (view: UnitView) => samePage(pageOf(view), offer.sourceUrl);
     const title = offer.readTitle ?? offer.title;
     const [best] = views
       .filter((view) => view.provider === offer.providerId)
@@ -196,7 +197,7 @@ export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) =
       .map((x) => ({ ...x, share: ahead.filter((s) => startsOf(x.event).has(s)).length / ahead.length }))
       .filter((x) => x.share >= SAME_SESSIONS)
       .map((x) => ({ ...x, alike: ratio(x.event.title, title) }))
-      .sort((a, b) => b.share - a.share || b.alike - a.alike);
+      .sort((a, b) => b.share - a.share || b.alike - a.alike || Number(isSource(b.view)) - Number(isSource(a.view)));
     return best?.lines && best.lines.length > 0 ? { view: best.view, lines: best.lines } : undefined;
   };
 }
@@ -206,4 +207,5 @@ export const viewAt = (views: readonly UnitView[], provider: string, url: string
   views.find((v) => v.provider === provider && samePage(pageOf(v), url));
 
 /** Adresse, wie der Lauf sie abrief; die Kennung der Einheit kennt nur die Vorlage */
-const pageOf = (v: UnitView): string => /^## Seite 1: (\S+)/.exec(v.lines[0]?.text ?? "")?.[1] ?? v.unit.slice(6);
+export const pageOf = (v: UnitView): string =>
+  /^## Seite 1: (\S+)/.exec(v.lines[0]?.text ?? "")?.[1] ?? v.unit.slice(6);

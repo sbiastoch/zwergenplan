@@ -257,7 +257,10 @@ Ein Werkzeug ohne Wirkung auf die Daten. Es genügt, den Befehl nicht mehr aufzu
 - **Zusätzliche Option `--stellen`** (Standard 120) neben `--anzahl`, und `--out`.
 - **Zählung:** Im Lauf vom 27.12. findet das Werkzeug 714 Stellen. 603 davon sind dieselben wie im Befund, eine trägt keinen Grund, und 110 liegen auf Seiten, deren Text der Versuch nicht zuordnen konnte.
 - **Anleitung ergänzt:** Bei einem Kurs ohne bekanntes Ende zeigt die App mit Absicht nur den Beginn (Plan 0070). Ohne diesen Satz meldete der Prüfer das als Fehler; die Eichung hat es gefunden.
-- **Eichung und Abnahme:** bestanden, Zahlen in `evals/guete.md`.
+- **Eichung und Abnahme:** bestanden, beide mit derselben Anleitung, Zahlen in `evals/guete.md`.
+- **Prüfsumme strenger als in E2:** Sie umfasst auch die Nachrichten aller Eichfälle. Wer ändert, was der Prüfer zu sehen bekommt, muss neu eichen.
+- **Architektur-Review:** 1 Blocker, 4 Major, 8 Minor, alle behoben bis auf die Doku (Schritt 5). Der Blocker: Fehlte nur der Text der Seite, auf der ein Angebot steht, zählte es als Fehler statt als „nicht prüfbar“.
+- **Offen:** Schritt 4 (Nürnberg und Fürth) braucht einen Lauf mit diesem Code, denn erst der legt den Text jeder Einheit ab. Im Lauf vom 28.12. fehlt er bei 18 von 186 Einheiten, erlaubt sind 5 %. Danach folgt Schritt 5.
 
 ## Review 1 (2026-12-27) – Verdict: Überarbeiten
 

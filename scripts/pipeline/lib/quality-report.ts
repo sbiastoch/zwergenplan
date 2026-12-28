@@ -57,6 +57,8 @@ export interface QualityReport {
   totalGaps: number;
   units: number;
   unchecked: ReadonlyArray<{ provider: string; unit: string; reason: string }>;
+  /** eigene Seiten, die sich nicht holen ließen, mit Grund */
+  failedPages: readonly string[];
   /** verschwundene Angebote, nur bei `--gegen` */
   gone: ReadonlyArray<{ id: string; provider: string; title: string }>;
   /** fehlt bei Läufen vor Plan 0075 */
@@ -120,13 +122,17 @@ export function renderQuality(r: QualityReport): string {
   const where = (g: JudgedGap) => `${g.provider}, ${g.unit}, Zeilen ${g.from}–${g.to} (${g.reason ?? "ohne Grund"})`;
   const unlocated = r.offers.filter((o) => !o.hasPlace).map((o) => o.id);
   const pairs = new Map(
-    (r.joined ?? []).map((j) => [`${j.kept.title}|${j.dropped.title}|${j.kept.sourceUrl}|${j.dropped.sourceUrl}`, j]),
+    (r.joined ?? []).map((j) => [
+      `${j.id}|${j.kept.title}|${j.dropped.title}|${j.kept.sourceUrl}|${j.dropped.sourceUrl}`,
+      j,
+    ]),
   );
-  const verdict = !r.decisions
-    ? "Keine Entscheidung: Das ist keine Ziehung nach Plan 0075, E3."
-    : r.open > 0
+  const verdict =
+    r.open > 0
       ? "Keine Entscheidung: Es fehlen Antworten."
-      : `${r.isCalibrated ? "" : "**nicht geeicht**, deshalb ohne Entscheidung. "}Punkt 1 (richtig): ${r.decisions.offers.outcome} – ${r.decisions.offers.why}. Punkt 2 (vollständig): ${r.decisions.gaps.outcome} – ${r.decisions.gaps.why}. Zusammen: **${r.decisions.outcome}**. Die Punkte 3 bis 5 beantwortet, wer misst, in \`evals/guete.md\`.`;
+      : !r.decisions
+        ? "Keine Entscheidung: Das ist keine Ziehung nach Plan 0075, E3."
+        : `${r.isCalibrated ? "" : "**nicht geeicht**, deshalb ohne Entscheidung. "}Punkt 1 (richtig): ${r.decisions.offers.outcome} – ${r.decisions.offers.why}. Punkt 2 (vollständig): ${r.decisions.gaps.outcome} – ${r.decisions.gaps.why}. Zusammen: **${r.decisions.outcome}**. Die Punkte 3 bis 5 beantwortet, wer misst, in \`evals/guete.md\`.`;
   return [
     `# Güte ${r.where}`,
     "",
@@ -140,6 +146,9 @@ export function renderQuality(r: QualityReport): string {
     `- mit Fehler: ${share(errors, r.offers.length)}, gezogen aus ${r.totalOffers}`,
     `- nicht für Kinder unter 3: ${r.offers.filter((o) => o.verdict?.kleinkind === "nein").length}, unklar: ${r.offers.filter((o) => o.verdict?.kleinkind === "unklar").length}`,
     `- nicht prüfbar: ${blind.length}${blind.map((o) => `\n  - \`${o.id}\` ${o.provider}: ${o.missingPage ?? "keine Antwort"}`).join("")}`,
+    ...(r.failedPages.length > 0
+      ? [`- eigene Seite nicht geholt: ${r.failedPages.length}`, ...r.failedPages.map((p) => `  - ${p}`)]
+      : []),
     `- ohne Fundstelle, Ausschnitt von oben: ${unlocated.length}${unlocated.length > 0 ? ` (${unlocated.join(", ")})` : ""}`,
     "",
     ...fieldTable(r.offers),

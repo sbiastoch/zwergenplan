@@ -69,13 +69,23 @@ const KINDS = {
 } as const;
 type Kind = keyof typeof KINDS;
 
-/** Prüfsumme beider Anleitungen mit ihren Antwortschemata: Ändert sich eine, gilt die Eichung nicht mehr */
-export const QUALITY_HASH = promptHash({
-  prompt: Object.values(KINDS)
-    .map((k) => readFileSync(k.file, "utf8"))
-    .join("\n"),
-  schema: JSON.stringify(Object.values(KINDS).map((k) => k.schema)),
-});
+let hash: string | undefined;
+/**
+ * Prüfsumme der Anleitungen, ihrer Antwortschemata und der Nachrichten aller Eichfälle: Ändert sich, was der Prüfer liest
+ * oder woran er geeicht ist, gilt die Eichung nicht mehr. Erst beim Messen berechnet, damit ein kaputter Fall keinen
+ * anderen Befehl stört
+ */
+export function qualityHash(): string {
+  hash ??= promptHash({
+    prompt: [
+      ...Object.values(KINDS).map((k) => readFileSync(k.file, "utf8")),
+      ...loadQualityCases().map((c) => caseMessage(c.data, caseFreeDays())),
+    ].join("\n"),
+    schema: JSON.stringify(Object.values(KINDS).map((k) => k.schema)),
+  });
+  return hash;
+}
+const caseFreeDays = () => z.record(z.string(), z.string()).parse(readJson(join(CASES, "ferien.json")));
 
 const RESULTS = join(ROOT, "evals/guete.md");
 const CASES = join(ROOT, "evals/guete");
@@ -123,10 +133,13 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
   const file = join(outDir, "urteile.jsonl");
   const idOf = (q: { kind: Kind; key: string; message: string }) => `${q.kind}|${q.key}|${q.message}`;
   const known = new Map<string, unknown>();
+  /** Fragen dieser Messung: Im Ordner liegen auch Kosten anderer Ziehungen */
+  const asked = new Set<string>();
+  const costKey = (q: { kind: Kind; key: string; message: string }) => `${qualityHash()}|${modelOf(setup)}|${idOf(q)}`;
   if (existsSync(file))
     for (const line of readFileSync(file, "utf8").split("\n").filter(Boolean)) {
       const row = Stored.parse(JSON.parse(line));
-      if (row.hash === QUALITY_HASH && row.model === modelOf(setup)) known.set(idOf(row), row.verdict);
+      if (row.hash === qualityHash() && row.model === modelOf(setup)) known.set(idOf(row), row.verdict);
     }
   const calls: CallRecord[] = [];
   const controller = new AbortController();
@@ -134,6 +147,7 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
 
   const askOne = async (q: Question): Promise<void> => {
     const message = createHash("sha256").update(q.message).digest("hex").slice(0, 16);
+    asked.add(costKey({ ...q, message }));
     if (known.has(idOf({ ...q, message }))) return;
     const { file: systemPromptFile, schema, verdict } = KINDS[q.kind];
     for (let i = 0; i < TRIES; i++) {
@@ -152,7 +166,7 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
       const reply: ModelReply = await callLlm({ ...call, signal: controller.signal }, setup.llm);
       const parsed = verdict.safeParse(reply.output);
       const result = parsed.success ? "ok" : reply.abort ? "abort" : reply.output ? "invalid" : "error";
-      const record = callRecordOf("quality", q.provider, model, reply, result);
+      const record = { ...callRecordOf("quality", q.provider, model, reply, result), unit: costKey({ ...q, message }) };
       calls.push(record);
       appendFileSync(join(outDir, "kosten.jsonl"), costJsonl([record], { run: "guete", date }));
       if (parsed.success) {
@@ -161,7 +175,7 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
           key: q.key,
           provider: q.provider,
           message,
-          hash: QUALITY_HASH,
+          hash: qualityHash(),
           model: modelOf(setup),
         };
         appendFileSync(file, `${JSON.stringify({ ...row, verdict: parsed.data })}\n`);
@@ -182,6 +196,8 @@ function createAsker(setup: JudgeSetup, outDir: string, date: string) {
     verdictOf: (q: Question): unknown =>
       known.get(idOf({ ...q, message: createHash("sha256").update(q.message).digest("hex").slice(0, 16) })),
     calls,
+    /** Kosten aller Starts dieser Messung, auch der abgebrochenen */
+    costUsd: () => costOf(join(outDir, "kosten.jsonl"), asked),
     stopped: () => stop,
   };
 }
@@ -220,6 +236,8 @@ async function readRun(
 function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, fetchOne: typeof fetchDetail) {
   const file = join(outDir, "seiten.json");
   const Pages = z.record(z.string(), z.string().nullable());
+  /** in diesem Start gescheitert; nur was dauerhaft fehlt, wird aufgehoben, den Rest versucht der nächste wieder */
+  const failed = new Map<string, string>();
   const fetched: Record<string, string | null> = existsSync(file) ? Pages.parse(readJson(file)) : {};
   /** Hatte der Leser die Seite? Dann ist ohne sie nichts zu entscheiden */
   const wasRead = (offer: Offer) => {
@@ -227,7 +245,7 @@ function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, f
     const keys = raw && isV2(raw) ? Object.values(raw.units).flatMap((u) => Object.entries(u.read?.details ?? {})) : [];
     return keys.some(([url, key]) => key !== "fehlt" && samePage(url, offer.url));
   };
-  return async (offer: Offer): Promise<{ page?: OwnPage; missing?: string }> => {
+  const pageFor = async (offer: Offer): Promise<{ page?: OwnPage; missing?: string }> => {
     const { url, providerId } = offer;
     if (samePage(url, offer.sourceUrl)) return {};
     const units = Object.values(run.texts[providerId] ?? {});
@@ -238,15 +256,19 @@ function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, f
         ?.lines.map((l) => l.text)
         .join("\n");
     if (listed !== undefined) return { page: { url, text: listed } };
-    if (fetched[url] === undefined) {
+    if (fetched[url] === undefined && !failed.has(url)) {
       const page = await fetchOne(url);
-      fetched[url] = page.ok ? page.text : null;
-      writeJson(file, fetched);
-    }
+      if (!page.ok) failed.set(url, page.reason);
+      if (page.ok || page.klasse === "dauerhaft") {
+        fetched[url] = page.ok ? page.text : null;
+        writeJson(file, fetched);
+      }
+    } else if (fetched[url] === null) failed.set(url, "gibt es nicht mehr");
     const text = fetched[url];
     if (typeof text === "string") return { page: { url, text } };
     return wasRead(offer) ? { missing: `eigene Seite ${url} nicht abrufbar` } : {};
   };
+  return { pageFor, failed };
 }
 
 export type Selection =
@@ -301,6 +323,15 @@ async function draw(o: QualityOptions, run: QualityRun, gaps: Gap[]): Promise<Dr
   };
 }
 
+/** Steht das Angebot auf einer Seite, deren Text dieser Lauf nicht hat? */
+function isListMissing({ views, unchecked }: Stand, offer: Offer, place: Place | undefined): boolean {
+  if (place || viewAt(views, offer.providerId, offer.sourceUrl)) return false;
+  const own = views.filter((v) => v.provider === offer.providerId);
+  return (
+    own.length === 0 || unchecked.some((u) => u.provider === offer.providerId && !own.some((v) => v.unit === u.unit))
+  );
+}
+
 const joinedOf = (dir: string, run: QualityRun): QualityReport["joined"] => {
   const file = join(dir, "nightly.json");
   const joined = existsSync(file) ? NightlyReport.parse(readJson(file)).build.joined : undefined;
@@ -324,7 +355,7 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
   const asker = createAsker(o, o.outDir, o.date);
   const fetchOne: typeof fetchDetail =
     o.fetchDetail ?? (async (url) => (await import("./fetch-inputs.ts")).fetchDetail(url));
-  const ownPageOf = ownPages(run, stand.views, o.outDir, fetchOne);
+  const own = ownPages(run, stand.views, o.outDir, fetchOne);
 
   const judged: JudgedOffer[] = [];
   let open = 0;
@@ -332,12 +363,13 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
     const prepared: Array<{ offer: Offer; place: Place | undefined; missing?: string | undefined; q?: Question }> = [];
     for (const offer of offers) {
       const place = placeOf(offer);
-      const own = await ownPageOf(offer);
-      const hasList = stand.views.some((v) => v.provider === offer.providerId);
-      const missing = own.missing ?? (hasList ? undefined : "Text der Liste fehlt");
-      const message = offerMessage(run, offer, { views: stand.views, place, own: own.page });
+      const { page, missing: missingPage } = await own.pageFor(offer);
+      const views = isListMissing(stand, offer, place) ? [] : stand.views;
+      const missing = missingPage ?? (views.length > 0 ? undefined : "Text der Liste fehlt");
+      // Andere Seiten des Anbieters sagen über dieses Angebot nichts
+      const message = offerMessage(run, offer, { views, place, own: page });
       const q: Question = { kind: "angebot", key: offer.id, provider: offer.providerId, message };
-      prepared.push({ offer, place, missing, ...(hasList || own.page ? { q } : {}) });
+      prepared.push({ offer, place, missing, ...(views.length > 0 || page ? { q } : {}) });
     }
     await asker.ask(prepared.flatMap((p) => p.q ?? []));
     for (const { offer, place, missing, q } of prepared) {
@@ -391,7 +423,7 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
 
   const resultsFile = o.resultsFile ?? RESULTS;
   const results = existsSync(resultsFile) ? readFileSync(resultsFile, "utf8") : "";
-  const calibrated = isCalibrated(results, { hash: QUALITY_HASH, model: modelOf(o) });
+  const calibrated = isCalibrated(results, { hash: qualityHash(), model: modelOf(o) });
   const points = {
     offers: offersPoint(),
     gaps: decideGaps({
@@ -408,7 +440,7 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
     run: run.today,
     date: o.date,
     selection: drawn.label,
-    hash: QUALITY_HASH,
+    hash: qualityHash(),
     model: modelOf(o),
     isCalibrated: calibrated,
     offers: judged,
@@ -417,16 +449,17 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
     totalGaps: allGaps.length,
     units: stand.units,
     unchecked: stand.unchecked,
+    failedPages: [...own.failed].map(([url, reason]) => `${url} (${reason})`),
     gone: drawn.gone.map((x) => ({ id: x.id, provider: x.providerId, title: x.title })),
     joined: joinedOf(o.dir, run),
     decisions:
       isStandard && open === 0 ? { ...points, outcome: decide(calibrated, points.offers, points.gaps) } : undefined,
     open,
-    costUsd: costOf(o.outDir),
+    costUsd: asker.costUsd(),
     calls: asker.calls.length,
     durationMs: performance.now() - started,
   };
-  const reportFile = join(o.outDir, "bericht.md");
+  const reportFile = join(o.outDir, `bericht-${drawn.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`);
   writeFileSync(reportFile, `${renderQuality(report)}\n## Zeile für evals/guete.md\n\n${qualityRow(report)}\n`);
   return { report, reportFile, stopped: asker.stopped() };
 }
@@ -436,20 +469,22 @@ export function addQualityRow(row: string, file = RESULTS): void {
   const text = existsSync(file) ? readFileSync(file, "utf8") : `# Güte der Daten\n\n${QUALITY_HEADER}\n`;
   if (text.includes(row)) return;
   const lines = text.trimEnd().split("\n");
-  // unter die Tabelle, nicht hinter die Abschnitte zu einzelnen Messungen
-  lines.splice(lines.findLastIndex((l) => l.startsWith("|")) + 1, 0, row);
+  // unter die Tabelle der Ergebnisse; die Abschnitte zu einzelnen Messungen haben eigene
+  let at = lines.indexOf(QUALITY_HEADER.split("\n")[0] ?? "");
+  if (at < 0) throw new Error(`${file}: Tabelle der Ergebnisse nicht gefunden`);
+  while (lines[at]?.startsWith("|")) at++;
+  lines.splice(at, 0, row);
   writeFileSync(file, `${lines.join("\n")}\n`);
 }
 
-/** Kosten aller Starts dieser Messung, auch der abgebrochenen */
-function costOf(outDir: string): number {
-  const file = join(outDir, "kosten.jsonl");
+function costOf(file: string, asked: ReadonlySet<string>): number {
   if (!existsSync(file)) return 0;
-  const Row = z.object({ costUsd: z.number().nullable() });
+  const Row = z.object({ costUsd: z.number().nullable(), unit: z.string() });
   return readFileSync(file, "utf8")
     .split("\n")
     .filter(Boolean)
-    .reduce((n, line) => n + (Row.parse(JSON.parse(line)).costUsd ?? 0), 0);
+    .map((line) => Row.parse(JSON.parse(line)))
+    .reduce((n, row) => n + (asked.has(row.unit) ? (row.costUsd ?? 0) : 0), 0);
 }
 
 export function loadQualityCases(dir = CASES): Array<{ name: string; data: QualityCase }> {
@@ -477,7 +512,7 @@ export async function calibrate(
   setup: JudgeSetup & { outDir: string; date: string; cases?: ReturnType<typeof loadQualityCases> },
 ): Promise<CalibrationOutcome> {
   const cases = setup.cases ?? loadQualityCases();
-  const freeDays = z.record(z.string(), z.string()).parse(readJson(join(CASES, "ferien.json")));
+  const freeDays = caseFreeDays();
   const asker = createAsker(setup, setup.outDir, setup.date);
   const questions = cases.map(({ name, data }) => ({
     name,
@@ -510,9 +545,9 @@ export async function calibrate(
   }
   const row = calibrationRow(result, {
     date: setup.date,
-    hash: QUALITY_HASH,
+    hash: qualityHash(),
     model: modelOf(setup),
-    costUsd: costOf(setup.outDir),
+    costUsd: asker.costUsd(),
   });
   return { result, row, misses, open, stopped: asker.stopped() };
 }
