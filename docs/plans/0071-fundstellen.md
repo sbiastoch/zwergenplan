@@ -379,7 +379,7 @@ Jeder Schritt endet mit grünem `pnpm verify`. E2E lokal nach `CLAUDE.md`; A än
 - **B – Reihen und reine Module** (E2 bis E8): `series.ts`, `lines.ts`, `passages.ts`, `reading.ts`, `view.ts`, `answer.ts`, `source-fields.ts`, `complaints.ts`, `evidence.ts`, `place-evidence.ts`, `compose.ts`, `check-offers.ts`, `message.ts` mit ihren Tests, dazu `split.ts`, `stated-start.ts`, `schedule.ts`, `text-dates.ts`, `relevance.ts`, `details.ts`, `normalize.ts` und die Warteseite in `fetch.ts`.
 - **C – Umstellung des Ablaufs** (E3, E9, E10, E12): `run-reading.ts`, `refresh.ts`, `raw.ts`, `io/refresh.ts`, `io/extract.ts`, `io/llm.ts`, ID-Gate, Anleitungen, Eval. Die Eval-Fälle mit Kalender bekommen den neuen Text, umgerechnet mit derselben Funktion. Lassen sich B und C wegen `knip` nicht trennen (ungenutzter Code), werden sie ein Commit.
 - **D – Bericht, Kommando, Workflow, Doku** (E13): `--neu-lesen`, `neu_lesen` und `stand`, `pipeline extract --from`, `docs/architecture.md`, ADR 0049 mit Nachträgen, der Skill, `docs/ideas.md`. Die Ferien haben einen eigenen Plan (0072) und einen eigenen Commit.
-- **E – Prüfen und umstellen:** `/arch-review`, Trockenläufe, Vergleich von Hand, Fast-Forward nach `main`, Umstellungslauf.
+- **E – Prüfen und umstellen:** `/arch-review`, Trockenläufe, Vergleich von Hand, Fast-Forward nach `main`, Umstellungslauf. Danach wird die erste Nacht im neuen Format der Testfall für die ID-Kontinuität (`scripts/pipeline/freeze-id-continuity.ts`): Die Nacht vom 19.11. kennt noch keine Fundstellen, und künftige Änderungen am Build sollen die IDs auch im neuen Format nicht verlieren.
 - **F – Drei Nächte beobachten** (Abnahme 7 und 8).
 - **G – Kontrolllesung** (E11): ersetzt durch Plan 0076, spätestens Ende Februar 2027.
 
