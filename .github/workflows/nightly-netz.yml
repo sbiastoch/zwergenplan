@@ -22,6 +22,10 @@ on:
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: { required: true }
 
+# jeder Job nennt, was er darüber hinaus braucht; ohne diese Zeile erbte er die Rechte des Aufrufers
+permissions:
+  contents: read
+
 env:
   # gepinnt wie spike-cli.yml (S1.1); Update nur mit Eval-Lauf und llm.test.ts (R7)
   CLI_VERSION: "2.1.296"
@@ -190,19 +194,24 @@ jobs:
           ref: main
           persist-credentials: false
           fetch-depth: 0
+      # Stand des Laufs auf main legen, vor `pnpm install`: Die Pakete müssen zu ihm passen. Den Commit nennt der Job mit
+      # dem Modell, deshalb geprüft wie in discover.yml: Sonst wählte dort ein fremdes Programm den Code, der hier mit
+      # Schreibrecht läuft. `publish` holt fremde Commits danach per `pull --rebase` nach (Konflikt → rot)
+      - name: Stand des Laufs
+        env:
+          SHA: ${{ needs.nachtlauf.outputs.sha }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::kein Commit: $SHA"; exit 1; }
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::$SHA liegt nicht auf main"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" "$SHA" || { echo "::error::$SHA baut nicht auf dem Auslösen auf"; exit 1; }
+          git checkout -q -B main "$SHA"
+          rm -rf data/raw
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Stand des Laufs auf main legen; `publish` holt fremde Commits per `pull --rebase` nach (Konflikt → rot)
-      - name: Daten des Laufs übernehmen
-        env:
-          SHA: ${{ needs.nachtlauf.outputs.sha }}
-        run: |
-          git checkout -q -B main "$SHA"
-          rm -rf data/raw
       - uses: actions/download-artifact@v4
         with:
           name: daten-${{ github.run_id }}-${{ inputs.netz }}

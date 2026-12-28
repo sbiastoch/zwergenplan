@@ -2,7 +2,7 @@
  * Wächter des Nachtlaufs (Plan 0048, E10; ADR 0033, Punkt 5), reine Logik: Befunde aus dem Zustand `data/raw` nach dem
  * Lauf, dazu Sprünge nach oben (ADR 0046) und das Archiv der Rohseiten (ADR 0026, Nachtrag) aus dem Bericht und die
  * letzte Messung der CI (ADR 0045), und der Text des Wächter-Issues. Den Ablauf (Issue anlegen, bearbeiten, schließen) macht der Job `waechter` in
- * `.github/workflows/nightly.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
+ * `.github/workflows/nightly-netz.yml` mit `gh`, ohne Checkout; er vergleicht nur die Marker.
  */
 import { createHash } from "node:crypto";
 import { REGIONS } from "../../../src/domain/regions.ts";

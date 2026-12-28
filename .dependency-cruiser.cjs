@@ -349,6 +349,17 @@ module.exports = {
       to: { pathNot: "^(src/domain|scripts/transit)/" },
     },
     {
+      name: "nightly-networks-builtins-only",
+      severity: "error",
+      comment:
+        "Der Job `netze` in nightly.yml läuft ohne pnpm install (Plan 0078, E6): scripts/nightly-networks.ts und seine Importe nutzen nur Node-Builtins, regions.ts und geo.ts. Ein npm-Paket dort ließe nachts den ganzen Lauf ausfallen.",
+      from: { path: "^(scripts/(lib/)?nightly-networks|src/domain/(regions|geo))\\.ts$" },
+      to: {
+        dependencyTypesNot: ["core", "type-only"],
+        pathNot: "^(scripts/lib/nightly-networks|src/domain/(regions|geo))\\.ts$",
+      },
+    },
+    {
       name: "ci-scope-builtins-only",
       severity: "error",
       comment:

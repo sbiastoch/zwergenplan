@@ -8,7 +8,7 @@
 #            Push) und CI per workflow_dispatch (ein Push mit GITHUB_TOKEN startet sonst keine CI). Nur auf main.
 #            Erst einschalten, wenn ADR 0026 (Abweichung von ADR 0002: Push aus Actions) mindestens vorgeschlagen ist.
 #
-# Alle drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, Plan 0066).
+# Alle drei heben die abgerufenen Programmseiten verschlüsselt 90 Tage auf (Artefakt rohseiten-<run_id>, je Netz mit -<netz>, Plan 0066).
 #
 # Je Netz läuft die ganze Kette für sich (Lauf, Veröffentlichen, Wächter, Ampel; Plan 0078, E6): Sie steht in
 # nightly-netz.yml, hier ruft eine Matrix sie nacheinander auf. Scheitert ein Netz, laufen die anderen weiter. Die Netze
@@ -41,7 +41,7 @@ on:
         description: "Zeitbudget RUN_BUDGET_MIN in Minuten"
         default: "50"
       netz:
-        description: "nur dieses Netz (vgn, vrr …; leer = alle mit Anbietern; mit stand gilt leer als vgn)"
+        description: "nur dieses Netz (vgn, vrr …; leer = alle mit Anbietern; mit stand gilt leer als vgn; nicht bei messen)"
         default: ""
       only:
         description: "nur diese Anbieter (Komma-Liste, leer = alle)"
@@ -92,6 +92,7 @@ jobs:
           VAR_MODUS: ${{ vars.NACHTLAUF_MODUS }}
           INPUT_MODUS: ${{ inputs.modus }}
           STAND: ${{ inputs.stand }}
+          NETZ: ${{ inputs.netz }}
           REF: ${{ github.ref }}
         run: |
           if [[ "$EVENT" == schedule ]]; then modus="${VAR_MODUS:-messen}"; else modus="${INPUT_MODUS:-trocken}"; fi
@@ -103,6 +104,7 @@ jobs:
             [[ "$STAND" =~ ^[0-9]+$ ]] || { echo "::error::stand muss die Nummer eines Laufs sein"; exit 1; }
             [[ "$modus" == trocken ]] || { echo "::error::stand gibt es nur im Trockenlauf"; exit 1; }
           fi
+          [[ "$modus" != messen || -z "$NETZ" ]] || { echo "::error::netz gibt es nicht bei messen"; exit 1; }
           echo "modus=$modus" >> "$GITHUB_OUTPUT"
           echo "Modus: **$modus** ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
       # Zweite Nacht prüfen, bevor die erste live ist (Plan 0071, E13): Die Daten des früheren Laufs gehen als Artefakt

@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { withoutGitEnv } from "./git-env.ts";
+import { tempRepo } from "./temp-repo.ts";
 
 /** `.github/workflows/nightly.yml` (Plan 0048, E7 und Wächter E10) und die Kette je Netz (Plan 0078, E6) */
 const read = (name: string): Workflow =>
@@ -118,6 +120,13 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(modusOf({ ...base, INPUT_MODUS: "live", STAND: "" }).ok).toBe(true);
     expect(modusOf({ ...base, INPUT_MODUS: "live", STAND: "52029825408" }).text).toContain("nur im Trockenlauf");
     expect(modusOf({ ...base, INPUT_MODUS: "trocken", STAND: "../x" }).text).toContain("Nummer eines Laufs");
+  });
+
+  it("netz gibt es nicht bei messen: Dort zählt immer der ganze Katalog", () => {
+    const base = { EVENT: "workflow_dispatch", REF: "refs/heads/main", VAR_MODUS: "", STAND: "" };
+    expect(modusOf({ ...base, INPUT_MODUS: "messen", NETZ: "vgn" }).text).toContain("nicht bei messen");
+    expect(modusOf({ ...base, INPUT_MODUS: "messen", NETZ: "" }).ok).toBe(true);
+    expect(modusOf({ ...base, INPUT_MODUS: "trocken", NETZ: "vrr" }).ok).toBe(true);
   });
 
   it("abruf als Auswahl, beim Zeitplan neu (N1), an nightly und fetch weitergegeben (Plan 0048, E8)", () => {
@@ -248,9 +257,57 @@ describe("Nachtlauf je Netz (Plan 0078, E6)", () => {
       run: 'echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"',
     });
     expect(publish?.steps[0]?.with?.["ref"]).toBe("main");
-    const take = publish?.steps.find((s) => s.name === "Daten des Laufs übernehmen");
-    expect(take?.env?.["SHA"]).toBe("${{ needs.nachtlauf.outputs.sha }}");
-    expect(take?.run).toContain('git checkout -q -B main "$SHA"');
+    const names = publish?.steps.map((s) => s.name ?? s.run ?? s.uses) ?? [];
+    // vor den Paketen: Sie müssen zum Stand des Laufs passen
+    expect(names.indexOf("Stand des Laufs")).toBeLessThan(names.indexOf("pnpm install --frozen-lockfile"));
+    expect(publish?.steps.find((s) => s.name === "Stand des Laufs")?.env?.["SHA"]).toBe(
+      "${{ needs.nachtlauf.outputs.sha }}",
+    );
+  });
+
+  it("der Commit des Laufs muss auf main liegen und auf dem Auslösen aufbauen (Arch-Review Schritt 3, M1)", () => {
+    const script = publish?.steps.find((s) => s.name === "Stand des Laufs")?.run ?? "";
+    const origin = tempRepo("zp-stand-origin-");
+    const work = tempRepo("zp-stand-work-");
+    try {
+      const commit = (name: string) => {
+        writeFileSync(join(origin.dir, name), name);
+        origin.git("add", "-A");
+        origin.git("commit", "-qm", name);
+        return origin.git("rev-parse", "HEAD").trim();
+      };
+      const old = commit("alt");
+      origin.git("branch", "-M", "main");
+      const triggered = commit("ausgeloest");
+      const later = commit("vorheriges-netz");
+      origin.git("checkout", "-q", "-b", "fremd");
+      const foreign = commit("fremd");
+      work.git("remote", "add", "origin", origin.dir);
+      work.git("fetch", "-q", "origin");
+      work.git("checkout", "-q", "-B", "main", "origin/main");
+      const run = (sha: string) =>
+        spawnSync("bash", ["-e", "-c", script], {
+          cwd: work.dir,
+          encoding: "utf8",
+          env: { ...withoutGitEnv(), SHA: sha, GITHUB_SHA: triggered },
+        });
+      expect(run(later).status).toBe(0);
+      expect(work.git("rev-parse", "main").trim()).toBe(later);
+      expect(run(triggered).status).toBe(0);
+      expect(run(foreign).stdout).toContain("liegt nicht auf main");
+      expect(run(old).stdout).toContain("baut nicht auf dem Auslösen auf");
+      expect(run("main").stdout).toContain("kein Commit");
+      expect(work.git("rev-parse", "main").trim()).toBe(triggered);
+    } finally {
+      origin.remove();
+      work.remove();
+    }
+  });
+
+  it("ohne eigene Angabe hat ein Job nur Leserecht, auch die Ampel", () => {
+    expect(netz.permissions).toEqual({ contents: "read" });
+    expect(netz.jobs["ampel"]?.permissions).toBeUndefined();
+    expect(publish?.permissions).toEqual({ contents: "write", actions: "write" });
   });
 
   it("jedes Artefakt trägt das Netz im Namen, sonst überschrieben die Läufe einander", () => {
