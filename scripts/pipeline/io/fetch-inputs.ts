@@ -17,12 +17,15 @@ import {
   type FetchedUnit,
   failureClassOf,
   type HashesFile,
+  MAX_INPUT_CHARS,
   type PageOutcome,
   programmeText,
   runLimited,
 } from "../lib/fetch.ts";
+import { followList } from "../lib/list-pages.ts";
 import { anbieterVids, matchCandidate } from "../lib/match.ts";
-import { placeholderWindow } from "../lib/placeholders.ts";
+import { hasPager, nextPage } from "../lib/next-page.ts";
+import { fillPlaceholders, placeholderWindow } from "../lib/placeholders.ts";
 import type { FetchPlan, PageTask } from "../lib/select.ts";
 import { namesClock, namesDay, saysUnscheduled } from "../lib/text-dates.ts";
 import { KANDIDATEN, unitIdOf, unitsOf } from "../lib/units.ts";
@@ -32,6 +35,10 @@ import type { RawPage } from "./raw-pages.ts";
 import { fetchSource } from "./sources.ts";
 
 const LIMITS = { total: 4, perKey: 2 };
+/** Folgeseiten: je Host eine nach der anderen. Gewartet wird im belegten Platz, ein langsamer Host hat so nur einen */
+const LIST_LIMITS = { total: 4, perKey: 1 };
+/** Platz für Detailseiten, die erst beim Lesen dazukommen */
+const DETAILS_CHARS = 40_000;
 /**
  * Weniger Text hat keine Programmseite: Auf 236 Seiten zweier Städte stehen höchstens 40 oder mindestens 509 Zeichen
  * (gemessen 2026-12-27). Was darunter liegt, baut seinen Inhalt erst im Browser auf.
@@ -115,16 +122,26 @@ async function fetchTask(
   task: PageTask,
   browser: Pick<ReturnType<typeof browserSession>, "render"> | undefined,
   keep: Keep,
-): Promise<{ text: string; finalUrl: string; details?: string[] }> {
-  const linked = (page: { body: string; finalUrl: string }) =>
-    task.detail ? { details: detailLinks(page.body, page.finalUrl, task.detail) } : {};
+  /** die wievielte Seite einer Liste; die Adresse der ersten sagt, was sie auswählt */
+  place: { number: number; first?: string } = { number: 1 },
+): Promise<Pick<Extract<PageOutcome, { ok: true }>, "text" | "details" | "list"> & { finalUrl: string }> {
+  const { number, first } = place;
+  const linked = ({ body, finalUrl }: { body: string; finalUrl: string }, isBrowser = false) => {
+    // Im Browser verfolgt der Lauf keine Leiste, er sagt nur, dass es weitergeht
+    const next = isBrowser ? undefined : nextPage({ html: body, finalUrl, number, first: first ?? finalUrl });
+    const list = next ? { next } : hasPager({ html: body, number }) ? { more: true as const } : undefined;
+    return {
+      ...(task.detail ? { details: detailLinks(body, finalUrl, task.detail) } : {}),
+      ...(task.kind === "html" && list ? { list } : {}),
+    };
+  };
   const rendered = async ({ render }: NonNullable<typeof browser>) => {
     const page = await render(task.url);
     keep({ ...page, art: "browser" });
     const text = checked(page.status, programmeText("html", page.body, page.finalUrl));
     // Eine leere Seite belegt nicht, dass nichts mehr läuft. Als Fehler bleibt der Bestand, und der Bericht nennt sie
     if (isBlank(text)) throw blankError(text, ", auch im Browser");
-    return { text, finalUrl: page.finalUrl, ...linked(page) };
+    return { text, finalUrl: page.finalUrl, ...linked(page, true) };
   };
   if (task.render === "browser" && browser) return rendered(browser);
   if (task.kind === "pdf") return fetchPdf(task.url, keep);
@@ -156,11 +173,12 @@ export async function fetchOutcome(
   task: PageTask,
   browser: Pick<ReturnType<typeof browserSession>, "render"> | undefined,
   keep: Keep = () => undefined,
+  place?: { number: number; first: string },
 ): Promise<PageOutcome> {
   const started = performance.now();
   const ms = () => Math.round(performance.now() - started);
   try {
-    const { text, finalUrl, details } = await fetchTask(task, browser, keep);
+    const { text, finalUrl, details, list } = await fetchTask(task, browser, keep, place);
     return {
       url: task.url,
       art: artOf(task),
@@ -169,6 +187,7 @@ export async function fetchOutcome(
       ms: ms(),
       ...(finalUrl && finalUrl !== task.url ? { finalUrl } : {}),
       ...(details ? { details } : {}),
+      ...(list ? { list } : {}),
     };
   } catch (e) {
     const klasse = e instanceof RobotsError ? e.klasse : failureClassOf(e instanceof HttpError ? e.status : undefined);
@@ -211,6 +230,8 @@ export interface FetchInputsOptions {
   queue?: PerHost;
   /** bekommt jede Antwort einer Programmseite ungekürzt, für das Archiv der Rohseiten (Plan 0066, E1) */
   keep?: (page: RawPage) => void;
+  /** So viele Seiten einer Liste liest der Lauf (Plan 0073, E2); ohne Angabe alle, höchstens `MAX_LIST_PAGES` */
+  pagesPerList?: number;
   /** nur für Tests: statt `fetchOutcome` */
   fetchOne?: typeof fetchOutcome;
 }
@@ -263,6 +284,8 @@ export async function fetchInputs(
         return opts.queue ? opts.queue(task.url, one) : one();
       },
     );
+    // Erst wenn alle Seiten des Katalogs da sind, damit die Wartezeit eines Hosts zuerst an sie geht
+    outcomes = await withFollowing({ tasks, outcomes, catalog, today, opts });
   } finally {
     // ein gescheiterter Browserstart kostet nur die Browser-Seiten, nicht den Lauf (Arch-Review S1.2, Minor 4)
     await browser.close().catch(() => undefined);
@@ -305,6 +328,74 @@ export async function fetchInputs(
     };
   }
   return { providers, texts, adapters, inputs };
+}
+
+/** Verfolgt jede Liste bis zu ihrer letzten Seite (Plan 0073, E2); ihre Texte stehen danach im Ergebnis der ersten */
+async function withFollowing(o: {
+  tasks: ReadonlyArray<{ provider: string; task: FetchPlan["providers"][number]["pages"][number] }>;
+  outcomes: readonly PageOutcome[];
+  catalog: readonly Provider[];
+  today: string;
+  opts: FetchInputsOptions;
+}): Promise<PageOutcome[]> {
+  const { tasks, opts, today } = o;
+  const fetchOne = opts.fetchOne ?? fetchOutcome;
+  const pagesOf = new Map(
+    o.catalog.map((p) => [p.id, p.programme.map((g) => ({ ...g, url: fillPlaceholders(g.url, today) }))] as const),
+  );
+  const extras = (provider: string) =>
+    new Set((pagesOf.get(provider) ?? []).flatMap((g) => (g.use === "verfuegbarkeit" ? [g.url] : [])));
+  const indexed = o.outcomes.map((outcome, i) => ({ outcome, entry: tasks[i] }));
+  return runLimited(
+    indexed,
+    LIST_LIMITS,
+    ({ entry }) => hostOf(entry?.task.url ?? ""),
+    async ({ outcome, entry }): Promise<PageOutcome> => {
+      if (!entry || !outcome.ok || entry.task.kind !== "html") return outcome;
+      const { provider, task } = entry;
+      const beilagen = extras(provider);
+      if (beilagen.has(task.url)) return outcome;
+      const { list, ...first } = outcome;
+      const besides = indexed.reduce(
+        (n, x) =>
+          x.entry?.provider === provider && x.outcome.ok && beilagen.has(x.entry.task.url)
+            ? n + x.outcome.text.length
+            : n,
+        0,
+      );
+      const r = await followList({
+        first: outcome,
+        catalog: (pagesOf.get(provider) ?? []).flatMap((g) => (g.url === task.url ? [] : [g.url])),
+        ...(opts.pagesPerList ? { maxPages: opts.pagesPerList } : {}),
+        reserved: besides + DETAILS_CHARS,
+        maxInput: MAX_INPUT_CHARS,
+        today,
+        fetchPage: (url, number, start) => {
+          const next: PageTask = { ...task, url };
+          const { keep } = opts;
+          const one = () =>
+            fetchOne(
+              next,
+              // Folgeseiten lädt der Lauf nie im Browser nach: Eine ohne Text gilt als gestört
+              undefined,
+              keep &&
+                (({ status, finalUrl, body }) =>
+                  keep({ provider, unit: task.unit, url, art: artOf(next), status, finalUrl, body })),
+              { number, first: start },
+            );
+          return opts.queue ? opts.queue(url, one) : one();
+        },
+      });
+      const { text, details, ended, more } = r;
+      return {
+        ...first,
+        text,
+        ...(first.details ? { details } : {}),
+        ended,
+        ...(more.length > 0 ? { followed: more } : {}),
+      };
+    },
+  );
 }
 
 /**
@@ -371,6 +462,7 @@ export function unitInputs(
         candidates: [],
         text: r.text,
         ...(own.ok && own.details ? { details: own.details } : {}),
+        ...(own.ok && own.ended ? { ended: own.ended } : {}),
       },
     ];
   });

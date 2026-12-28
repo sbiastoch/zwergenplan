@@ -147,7 +147,12 @@ describe("Wo eine Liste endet (Plan 0073, E3)", () => {
     expect(ends(page("A 12.01.2027"), page())).toBe("leer");
     expect(ends(page("A 12.01.2027"), page("Rückblick auf den 01.06.2025"))).toBe("leer");
     expect(ends(page("A 12.01.2027"), page("dienstags, 9:30 Uhr"))).toBeUndefined();
-    // Ohne Jahr ist der nächstliegende Tag gemeint
+    // Das Jahr am Ende eines Zeitraums gilt auch für seinen Anfang, auch über Neujahr
+    expect(ends(page("A 12.01.2027"), page("Sommerpause vom 01.08. bis 15.09.2025"))).toBe("leer");
+    expect(ends(page("A 12.01.2027"), page("Pause vom 20.12. bis 08.01.2027"))).toBeUndefined();
+    // Am 04.01. meint „05.07.“ den Sommer, der kommt
+    expect(ends(page("A 12.01."), page("B 05.07."))).toBeUndefined();
+    expect(ends(page("A 12.01."), page("B 20.12."))).toBe("leer");
     expect(ends(page("A 12.01."), page("B 19.01."))).toBeUndefined();
   });
 });

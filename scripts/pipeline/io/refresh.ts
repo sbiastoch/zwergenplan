@@ -121,7 +121,13 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
   const { unit, details } = ctx;
   const plan = planRefresh(ctx);
   const reading = readingOf(plan, ctx.prev);
-  if (plan.kind === "keep") return { kind: "done", next: plan.next, result: plan.result, reading, called: false };
+  // Auch ohne Modellaufruf: Dass eine Liste nicht ganz zu lesen war, soll der Bericht jede Nacht sagen
+  const { ended } = unit;
+  const listNotes = ended?.reason ? [`${ended.reason} (${ended.pages} gelesen)`] : [];
+  if (plan.kind === "keep") {
+    const notes = listNotes.length > 0 ? { warnings: listNotes } : {};
+    return { kind: "done", next: plan.next, result: plan.result, reading, called: false, ...notes };
+  }
   if (o.signal.aborted) return { kind: "abgebrochen" };
   const input: ExtractInput = {
     provider: o.provider,
@@ -161,7 +167,10 @@ async function refreshUnit(o: RefreshOptions, ctx: RefreshContext, calls: CallRe
     }
   }
   if (applied.kind === "abort") return { kind: "abort", abort: applied.abort };
-  const warnings = final.kind === "ok" ? [...(details?.notes ?? []), ...(final.warnings ?? [])] : [];
+  const warnings = [
+    ...listNotes,
+    ...(final.kind === "ok" ? [...(details?.notes ?? []), ...(final.warnings ?? [])] : []),
+  ];
   return {
     kind: "done",
     next: applied.next,

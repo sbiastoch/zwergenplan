@@ -236,7 +236,10 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
 
 ## Umsetzung (seit 2026-12-28)
 
-Schritte 1 und 2 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`, beide noch ohne Wirkung: Erst Schritt 3 sagt dem Zustand, wo eine Liste endet. Die Regeln aus E4 stehen in `lib/kept.ts`. Genauer als im Plan:
+Schritte 1 bis 3 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die Regeln aus E3 stehen in `lib/next-page.ts` und `lib/list-pages.ts`, die aus E4 in `lib/kept.ts`. Ein Abruf am 28.12.2026 las die Schwimmschule Bär mit 7 Seiten, Gugelrund mit 2 und den Post SV mit 1, wie erwartet. Offen sind `/arch-review`, Schritt 4 und die Abnahme. Anders oder genauer als im Plan:
+
+- **Reihenfolge (E2):** Folgeseiten kommen, wenn alle Seiten des Katalogs da sind, nicht je Host. Am langsamsten Host ändert das nichts, und es braucht keine eigene Warteschlange.
+- **Tage ohne Jahr (E3):** In „vom 01.08. bis 15.09.2025“ gilt das Jahr am Ende auch für den Anfang.
 
 - **„Keine seiner Zeilen steht mehr da“** heißt: weniger als die Hälfte. Eine einzelne Zeile wie „10:00 Uhr“ steht zufällig auch bei einem anderen Kurs, und das Angebot wäre still weg.
 - **Wiedergefunden** ist ein vermisstes Angebot nur, wenn es außer Kerntitel und Ort auch einen Termin teilt. Sonst nähme ein neuer Parallelkurs seinen Platz ein. Ein verlegter Kurs auf Seite 1 behält meist die Hälfte seiner Zeilen und steht deshalb trotzdem nicht doppelt da.

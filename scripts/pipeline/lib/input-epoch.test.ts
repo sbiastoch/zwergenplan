@@ -93,9 +93,14 @@ const CANDIDATES: readonly Candidate[] = [
 const sha16 = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
 
 const outcomes = (): PageOutcome[] =>
-  PAGES.map((p) => ({ url: p.url, art: p.kind, ok: true, text: programmeText(p.kind, p.body, p.url), ms: 0 }));
+  PAGES.map((p) => {
+    const text = programmeText(p.kind, p.body, p.url);
+    // die erste HTML-Seite hat eine Folgeseite (Plan 0073, E2)
+    const list = p.kind === "html" ? `${text}\n\n## Seite 2 der Liste\n${text}` : text;
+    return { url: p.url, art: p.kind, ok: true, text: list, ms: 0 };
+  });
 
-const PINNED = { epoch: 2, text: "9571bd76fddbef75", lines: 35, keys: "e7ab00bafeccb3bc" };
+const PINNED = { epoch: 3, text: "bfe349d0186b2aa9", lines: 50, keys: "05edd2a6289e30df" };
 
 describe("INPUT_EPOCH (Pin)", () => {
   it("Eingabetext und Prüfsummen einer eingefrorenen Einheit sind unverändert, sonst Epoche erhöhen", () => {

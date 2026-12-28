@@ -41,7 +41,8 @@ const isInPager = ($: CheerioAPI, el: Element): boolean =>
  * „/kurse/page/2“, „/kategorie/Spielgruppen/1379“ und „/kategorie/1379“). Was die Adresse der Liste auswählt
  * (`?cat=familien`), muss in der nächsten genauso stehen; nur eine Zahl darf sich ändern (`?page=2`).
  */
-function isSameList(next: URL, list: URL): boolean {
+export function isSameList(nextUrl: string | URL, listUrl: string | URL): boolean {
+  const [next, list] = [new URL(nextUrl), new URL(listUrl)];
   if (next.origin !== list.origin) return false;
   const parts = [next, list].map((u) => u.pathname.split("/").filter((s) => s !== ""));
   const [short = [], long = []] = parts.sort((a, b) => a.length - b.length);
@@ -138,15 +139,21 @@ const RECENT_DAYS = 95;
 
 function daysIn(lines: readonly string[], today: string): string[] {
   const year = Number(today.slice(0, 4));
-  return [...statedDays(lines.join("\n"))]
-    .flatMap((day) => {
+  const inLine = (line: string): string[] => {
+    const stated = [...statedDays(line)];
+    const full = stated.filter((d) => d.length === 10).sort();
+    return stated.flatMap((day) => {
       if (day.length === 10) return [day];
+      // „vom 01.08. bis 15.09.2025“: Das Jahr am Ende gilt auch für den Anfang
+      const end = full.at(-1);
+      if (end) return [`${Number(end.slice(0, 4)) - (day > end.slice(5) ? 1 : 0)}-${day}`];
       const recent = [year - 1, year]
         .map((y) => `${y}-${day}`)
         .find((d) => d < today && d >= addDays(today, -RECENT_DAYS));
       return recent ?? [year, year + 1].map((y) => `${y}-${day}`).find((d) => d >= today && isIsoDate(d)) ?? [];
-    })
-    .sort();
+    });
+  };
+  return lines.flatMap(inLine).sort();
 }
 
 /**

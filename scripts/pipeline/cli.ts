@@ -741,7 +741,7 @@ async function discoverCmd() {
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
-      fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue }),
+      fetchInputs: (plan, catalog, day) => fetchInputs(plan, catalog, day, { queue, pagesPerList: 3 }),
       aggregatorCandidates: fetchAggregatorCandidates,
       sourceFinds: (use, region, signal) => fetchPlatformSource(use, region, { signal }),
       freeDays: loadFreeDays,

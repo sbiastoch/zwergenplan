@@ -141,6 +141,18 @@ const answer = (evs: RawEvent[], model: string): ExtractOutcome => ({
 });
 const ok = (count: number, model: string, prefix?: string) => answer(events(count, prefix), model);
 
+it("eine Liste, die nicht ganz zu lesen war, steht im Bericht, auch wenn kein Modell gefragt wurde (Plan 0073)", async () => {
+  const ended = { pages: 2, end: "gestoert", reason: "Seite 3 der Liste: HTTP 503" } as const;
+  const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
+  const fetched = fetchedWith([{ ...unit(0), ended }]);
+  const warning = "Seite 3 der Liste: HTTP 503 (2 gelesen)";
+  const first = await run(f, { fetched });
+  expect(first.r).toMatchObject({ warnings: [expect.stringContaining(warning)] });
+  const next = { now: "2026-10-13T03:00:00+02:00", today: "2026-10-13" };
+  const second = await run(f, { fetched, ...next }, first.raw);
+  expect(second.r).toMatchObject({ called: false, warnings: [expect.stringContaining(warning)] });
+});
+
 describe("refreshProvider: Einbruch → ein Versuch mit dem Fallback-Modell (Plan 0032)", () => {
   it("Einbruch mit Haiku, voll mit dem Fallback-Modell: übernommen, beide Aufrufe gezählt, mit Einheit", async () => {
     const f = fake(ok(0, "haiku"), ok(4, "sonnet"));

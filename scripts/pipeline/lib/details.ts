@@ -23,7 +23,7 @@ export const MAX_DETAILS_MS = 120_000;
 
 /** Steht vor den Detailseiten, damit aus Liste und Detailseite ein Angebot wird */
 const INTRO = [
-  "Die folgenden Seiten beschreiben Kurse von Seite 1 genauer. Erfasse jeden Kurs einmal.",
+  "Die folgenden Seiten beschreiben Kurse der Liste genauer. Erfasse jeden Kurs einmal.",
   "Termine, Ende, Preis und freie Plätze gelten so, wie sie auf seiner Detailseite stehen; `url` ist die Adresse der Detailseite.",
 ].join(" ");
 

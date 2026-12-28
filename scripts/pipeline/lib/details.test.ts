@@ -66,7 +66,7 @@ describe("loadDetails (Plan 0070, E2)", () => {
   it("setzt die Detailseiten hinter die Liste, die Adressen in der Reihenfolge des Texts", async () => {
     const r = await load([ONE, TWO], (u) => page(u, u === TWO ? { finalUrl: `${TWO}&x=1` } : {}));
     const [intro, ...sections] = r.text.split("\n\n");
-    expect(intro).toMatch(/^Die folgenden Seiten beschreiben Kurse von Seite 1 genauer\. Erfasse jeden Kurs einmal\./);
+    expect(intro).toMatch(/^Die folgenden Seiten beschreiben Kurse der Liste genauer\. Erfasse jeden Kurs einmal\./);
     expect(sections).toEqual([`## Seite 2: ${ONE} (html)\nText ${ONE}`, `## Seite 3: ${TWO} (html)\nText ${TWO}`]);
     expect(r.pages).toEqual([ONE, TWO].map((url) => ({ url, text: `Text ${url}` })));
     expect(r).toMatchObject({ missing: [], skipped: [], notes: [], problems: [] });
