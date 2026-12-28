@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:24:58+01:00",
+  "generatedAt": "2026-12-28T10:31:40+01:00",
   "horizon": {
     "from": "2026-12-28",
     "to": "2027-12-28"
@@ -8616,10 +8616,6 @@
       },
       "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-12-31T09:00:00+01:00",
@@ -8778,7 +8774,11 @@
           "start": "2027-12-23T09:00:00+01:00",
           "end": "2027-12-23T10:30:00+01:00"
         }
-      ]
+      ],
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "h4vtflr1",
@@ -10191,10 +10191,6 @@
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369085.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T09:30:00+01:00",
@@ -10317,7 +10313,11 @@
           "end": "2027-07-29T11:30:00+02:00"
         }
       ],
-      "listedAt": "2026-11-18T10:15:00+01:00"
+      "listedAt": "2026-11-18T10:15:00+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "kvr5hsv4",
@@ -11419,10 +11419,6 @@
       },
       "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369221.html",
       "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T10:00:00+01:00",
@@ -11541,7 +11537,11 @@
           "end": "2027-07-26T13:00:00+02:00"
         }
       ],
-      "listedAt": "2026-12-16T14:15:08+01:00"
+      "listedAt": "2026-12-16T14:15:08+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "87dc8eh0",
@@ -29239,7 +29239,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe. Probetraining über das Onlineformular auf der Seite oder per Mail an traumtaenzer@post-sv.de vereinbaren.",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/abteilungen/tanz/baby-dance/",
       "sourceUrl": "https://post-sv.de/abteilungen/tanz/baby-dance/",
@@ -29488,7 +29488,7 @@
       "availability": {
         "status": "frei",
         "note": "9 freie Plätze laut Detailseite; Anmeldung über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
@@ -29570,7 +29570,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "ausgebucht; Anfragen über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/babyschwimmen/",
@@ -29652,7 +29652,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -29906,7 +29906,7 @@
       "availability": {
         "status": "frei",
         "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
@@ -29989,7 +29989,7 @@
       "availability": {
         "status": "frei",
         "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
       "sourceUrl": "https://post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/",
@@ -30071,7 +30071,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30320,7 +30320,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30573,7 +30573,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -30826,7 +30826,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31075,7 +31075,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31324,7 +31324,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -31578,7 +31578,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Dauerangebot ohne Platzanzeige. Anfragen an kindersport@post-sv.de",
-        "checkedAt": "2026-12-28T10:23:17+01:00"
+        "checkedAt": "2026-12-28T10:30:43+01:00"
       },
       "url": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
       "sourceUrl": "https://post-sv.de/sport/postis-kinderwelt/postis-kindersport/",
@@ -37218,7 +37218,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "100 € (6 Einheiten)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Seite („Jetzt anmelden & vormerken“), keine Platzangabe",
@@ -37226,10 +37225,6 @@
       },
       "url": "https://mamalea-familienbegleitung.de/sinneszauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/sinneszauber/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-01-11T11:30:00+01:00",
@@ -37257,7 +37252,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-28T10:24:58+01:00"
+      "listedAt": "2026-12-28T10:24:58+01:00",
+      "price": "100 € (6 Einheiten)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      }
     },
     {
       "id": "4qznrzqz",
@@ -37270,7 +37270,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "100 € (6 Einheiten)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Seite („Jetzt anmelden & vormerken“), keine Platzangabe",
@@ -37278,10 +37277,6 @@
       },
       "url": "https://mamalea-familienbegleitung.de/sinneszauber/",
       "sourceUrl": "https://mamalea-familienbegleitung.de/sinneszauber/",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 15
-      },
       "sessions": [
         {
           "start": "2027-01-11T10:30:00+01:00",
@@ -37309,7 +37304,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-28T10:24:58+01:00"
+      "listedAt": "2026-12-28T10:24:58+01:00",
+      "price": "100 € (6 Einheiten)",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 15
+      }
     },
     {
       "id": "zrzfix45",
