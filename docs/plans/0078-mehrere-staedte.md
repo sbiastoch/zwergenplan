@@ -71,35 +71,38 @@ Budgets, die der Nutzer im Oktober freigab, sind durch spätere überholt; es ge
 | Repo | `data/offers.json`, `data/ruhend.json`, `data/oepnv/fahrplan.json` | `data/netze/<netz>/offers.json`, `ruhend.json`, `fahrplan.json` |
 | Website | `data/site.json`, `anbieter.json`, `wegzeit.json`, `linien.json` | `data/<netz>/…`, gleiche Namen |
 
-`providers.yaml`, `data/raw/`, `data/discover/` und `kosten.csv` bleiben gemeinsam. Eine Stelle kennt die Pfade (`dataPath(netz, name)` in `src/domain/`). So brauchen offene Tabs, alte Service Worker, das Nachspielen alter Nächte, die eingefrorene Nacht und die Nachricht der Woche (`push-weekly.ts`) keinen Übergang und lesen weiter genau ihr `vgn`.
+`providers.yaml`, `data/raw/`, `data/discover/` und `kosten.csv` bleiben gemeinsam. Eine Stelle kennt die Pfade (`dataPath(netz, name)` in `src/domain/`; `src/data` darf es dafür importieren, ADR 0010). So brauchen offene Tabs, alte Service Worker, das Nachspielen alter Nächte, die eingefrorene Nacht und die Nachricht der Woche (`push-weekly.ts`) keinen Übergang und lesen weiter genau ihr `vgn`.
 
 - **IDs bleiben über alle Netze eindeutig.** Der Build eines Netzes meidet die vergebenen **und ruhenden** IDs aller anderen, mehr liest er von ihnen nicht. `data:validate` prüft beides über alle Netze.
 - **Ein Netz ohne Daten** ist gültig, solange es nicht öffentlich ist: Fehlt sein Ordner, baut die Website es nicht.
 - **`meta.json`** behält seine Felder (Summe) und bekommt `netze` mit Zahlen je Netz. Der Vergleich mit dem Live-Stand prüft jedes für sich; sonst fiele nicht auf, wenn ein kleines ganz wegbricht.
-- **Weitere Stellen mit festem Pfad:** `publish` und `--build-only` (`cli.ts`), `NIGHTLY_PATHS`, `isDataPath`, das Muster in `ci.yml`, die Artefakte, `biome.json`, `writeOffers`, Kachelbilder (`og-images.ts`) und `.size-limit.json` (Muster `data/*/site.json`).
+- **Weitere Stellen mit festem Pfad:** `publish` und `--build-only` (`cli.ts`), `NIGHTLY_PATHS`, `isDataPath`, das Muster in `ci.yml`, die Artefakte, `biome.json`, `writeOffers`, Kachelbilder (`og-images.ts`) und die Größenprüfung: Sie misst jedes Netz einzeln in `build-data.ts`, denn ein Muster in `.size-limit.json` zählte alle zusammen. Zu den Datenpfaden der CI gehören unter `data/netze/<netz>/` nur `offers.json` und `ruhend.json`; ein neuer Fahrplan bleibt Code (ADR 0045).
 
 ### E4 – Welches Netz gilt
 
-Gespeichert wird die Stadt und daneben ihr Netz. Fehlt es oder ist es unbekannt, gilt `vgn`; alle heutigen Startpunkte liegen dort. Das Inline-Skript in `index.html` liest nur das gespeicherte Netz und `?netz=` und lädt die passende `site.json`. Es bleibt bei zwei Inline-Skripten.
+Gespeichert wird die Stadt und daneben ihr Netz. Fehlt es oder ist es unbekannt, gilt `vgn`; alle heutigen Startpunkte liegen dort. Das Inline-Skript in `index.html` lädt immer die Datei des **gespeicherten** Netzes (bzw. der Vorschau, E7) und gibt dessen Namen mit; die App prüft ihn. Ein Angebot aus einem Link mit anderem `netz` holt ein zweiter Abruf, sonst stünde hinter dem Detail die Liste der falschen Stadt. Es bleibt bei zwei Inline-Skripten.
 
-**Offline:** Der Service Worker hält beim Installieren wie heute `data/site.json` vor. Ist ein anderes Netz gewählt, meldet ihm die Seite das nach der Registrierung, und er lädt dessen Dateien nach. `strategyFor` erkennt die Dateien jedes Netzes.
+**Offline:** Das Netz steht zusätzlich in der IndexedDB, die der Service Worker lesen kann. `install` und die Nachricht der Woche nehmen es von dort, ohne Eintrag gilt `vgn`. Wer erst danach wählt, lädt schon über den Service Worker, und der behält die Datei. Wechselt jemand vor der Übernahme durch den Service Worker, lädt die Seite nach. `strategyFor` erkennt die Dateien jedes Netzes.
 
 ### E5 – Merkliste, Links und Nachrichten
 
 - **Das Format der Merkliste bleibt.** Ein eigener Speicherschlüssel nennt zu einer ID das Netz, nur wo es nicht `vgn` ist. Alter Code, der nach einem Update noch läuft, liest die Listen damit weiter und verliert nichts. Dasselbe gilt für gemerkte Anbieter und die Stufen.
-- **Gemerktes aus einem anderen Netz** steht in der Merkliste als eine Zeile „2 in Düsseldorf“. Erst ein Tipp darauf lädt die Datei. So gibt die Merkliste nichts preis, solange niemand sie dort öffnet. Scheitert das Laden, bleibt die Zeile, und nichts wird gelöscht.
-- **Links** auf Angebote und Anbieter außerhalb von `vgn` tragen immer `netz=`. Es sagt, **wo etwas steht**, und ändert die gespeicherte Stadt nicht. `routeToSearch` behält es. Ein Link ohne Angabe meint `vgn`; ist die ID dort nicht, heißt es wie heute „gibt es nicht mehr“.
-- **Vorschau eines unsichtbaren Netzes** ist etwas anderes und heißt `?vorschau=vrr`: Sie zeigt dieses Netz bis zum Schließen des Tabs.
+- **Gemerktes aus einem anderen Netz** steht in der Merkliste als eine Zeile „2 in Düsseldorf“. Erst ein Tipp darauf lädt die Datei; die Zeile zeigt Laden und Fehler und ist mindestens 44 px hoch. Kalender, Karte und Export der Merkliste sagen, wie viele Einträge aus anderen Städten fehlen. So gibt die Merkliste nichts preis, solange niemand sie dort öffnet. Scheitert das Laden, bleibt die Zeile, und nichts wird gelöscht.
+- **Links** auf Angebote und Anbieter außerhalb von `vgn` tragen immer `netz=`. Es sagt, **wo etwas steht**, und ändert die gespeicherte Stadt nicht. `routeToSearch` behält es, solange ein Angebot oder Anbieter offen ist. Ein Link ohne Angabe meint `vgn`; ist die ID dort nicht, heißt es wie heute „gibt es nicht mehr“.
+- **Vorschau eines unsichtbaren Netzes** ist etwas anderes und heißt `?vorschau=vrr`: Sie zeigt dieses Netz bis zum Schließen des Tabs (`sessionStorage`), auch nach Neuladen.
 - **Nachricht der Woche:** Sie gilt dem gewählten Netz, gemerkte Anbieter anderer Netze zählen nicht mit. Beim Wechsel beginnt „neu“ von vorn, sonst wäre in der ersten Woche alles neu. `push-weekly.ts` zählt nur öffentliche Netze.
 
 ### E6 – Ein Lauf je Netz, nacheinander
 
-**Ein Zeitplan, eine Matrix aus `NETWORKS`** mit `max-parallel: 1` und `fail-fast: false`. Jedes Netz hat eigene Bremsen, eigenes Budget, eigene Ampel und veröffentlicht für sich. Getrennte Zeitpläne in einer `concurrency`-Gruppe gehen nicht: GitHub hält dort nur einen wartenden Lauf und verwirft die übrigen. Nacheinander müssen sie laufen, weil der Geocoder vier Anfragen je Minute über alle zusammen erlaubt.
+**Ein Zeitplan, eine Matrix** mit `max-parallel: 1` und `fail-fast: false`. Sie ruft je Netz einen wiederverwendbaren Workflow auf (`workflow_call`, Eingabe `netz`), in dem die ganze heutige Kette steht: Lauf, Veröffentlichen, Wächter, Ampel. Eine Matrix nur am Job `nachtlauf` genügt nicht: Scheiterte ein Netz, veröffentlichte keines mehr, und die Ausgaben und Artefakte überschrieben einander. Das Netz steht in jedem Artefaktnamen. So hat jedes eigene Bremsen, eigenes Budget und eigene Ampel und veröffentlicht für sich.
+
+**Es laufen die Netze, die Anbieter im Katalog haben;** von Hand geht jedes einzeln (`netz`). Ein Netz ohne Anbieter ergäbe einen leeren Bestand, und der ist rot. Die Liste liefert der Job `modus`, er bekommt dafür Checkout und Leserecht.  Getrennte Zeitpläne in einer `concurrency`-Gruppe gehen nicht: GitHub hält dort nur einen wartenden Lauf und verwirft die übrigen. Nacheinander müssen sie laufen, weil der Geocoder vier Anfragen je Minute über alle zusammen erlaubt.
 
 - `pipeline nightly --netz vrr` liest, prüft und baut nur dieses Netz. **Aufgeräumt wird gegen den ganzen Katalog,** sonst löschte ein Lauf den Zustand aller anderen in `data/raw/`. Dasselbe gilt für `--build-only`.
-- Entdecken und Pflege nehmen dieselbe Eingabe. Die feste Prüfung auf `vgn` in der Pflege entfällt.
+- Entdecken und Pflege nehmen dieselbe Eingabe und arbeiten mit `regionsOf(netz)`. Die feste Prüfung auf `vgn` in der Pflege entfällt.
+- **Nachspielen und Einfrieren** lesen `data/raw/` und den Katalog ganz und bekommen deshalb denselben Zuschnitt, samt den Ferien des Netzes.
 - Der erste Lauf eines Netzes startet von Hand mit größerem Budget (Düsseldorf: 90 von 130 Minuten).
-- **Wächter:** ein Issue je Netz, mit eigenem Label. Ein gemeinsames überschriebe jeder Lauf.
+- **Wächter:** ein Issue je Netz, nur mit dessen Befunden, `vgn` behält das Label `waechter`. Ein gemeinsames überschriebe jeder Lauf.
 - **Was gemeinsam bleibt:** Commit, Prüfung und Auslieferung. Ein Netz mit ungültigen Daten erreicht `main` nicht, denn jeder Lauf prüft vor dem Veröffentlichen. Käme es doch so weit, stünde die Auslieferung für alle; wie heute.
 - **Grenze:** Bei etwa 15 Minuten je Netz und Nacht genügt das für rund 20 Netze.
 
@@ -135,9 +138,9 @@ Bei A ersetzt ADR 0053 den Punkt 4 von ADR 0032 und erweitert Punkt 5, dazu die 
 Jeder Schritt geht einzeln nach `main` und ist für heutige Nutzer unsichtbar. Fertig heißt jeweils: `pnpm verify`, `pnpm e2e:local --affected --smoke`, `/arch-review`, CI grün.
 
 1. **Netze, Fahrplan und Wegzeit** (0039, S1 bis S4) **zusammen:** Der Build verlangt für jeden Stadtteil einen Halt im Fahrplan. `isPublic`-Filter an allen Stellen, die `REGIONS` und `DISTRICTS` zeigen; Test „Onboarding, Startpunkt und Texte unverändert“. Alle Dateien von `vgn` bleiben Byte für Byte gleich.
-2. **Daten je Netz** in Pipeline und Build (E3), `--netz`, IDs über alle Netze.
+2. **Daten je Netz** in Pipeline und Build (E3), `--netz`, IDs über alle Netze. **Erst nach N1:** Bei Variante B gäbe es nur eine Datei.
 3. **Nachtlauf als Matrix** (E6) mit `vgn` allein, Wächter je Netz. Eine Nacht abwarten.
-4. **App** (E4, E5; 0039, S6), nach N1: `/browser-review`, dazu Netzwechsel offline und Merkliste ohne fremde Datei. ADR 0053.
+4. **App** (E4, E5; 0039, S6): `/browser-review`, dazu Netzwechsel offline und Merkliste ohne fremde Datei. ADR 0053.
 5. **Düsseldorfer Katalog** aus den Anlagen, erster Lauf von Hand, dann jede Nacht, noch unsichtbar.
 6. **Messen und zeigen** (Schritt 7 des Auftrags): Güte zweimal, Mengenziele, Anbieter-Sheet mit 20 Orten bei 320 px, Bilder an den Nutzer. Nach seiner Freigabe `isPublic: true`.
 
@@ -150,6 +153,9 @@ Jeder Schritt geht einzeln nach `main` und ist für heutige Nutzer unsichtbar. F
 - **Offline:** erster Besuch mit `vrr`, dann ohne Netz neu laden.
 - **Merkliste:** kein Abruf der fremden Datei vor dem Tipp; Datei nicht erreichbar.
 - **Plausibilität:** Bricht `vrr` weg, ist `check` rot, auch wenn die Summe kaum sinkt.
+- **Workflow:** Scheitert ein Netz, veröffentlicht das nächste trotzdem (`nightly-workflow.test.ts`).
+- **Link mit `netz=vrr`** bei gespeichertem `vgn`: Detail aus Düsseldorf, dahinter die Nürnberger Liste.
+- **Nachspielen** von `vgn` ändert sich nicht, wenn Düsseldorfer Lesungen dazukommen.
 - **Unsichtbar:** Ein nicht öffentliches Netz kommt in Oberfläche, Texten und Vorschauseiten nicht vor.
 
 ## Abnahme
@@ -172,3 +178,7 @@ Jeder Schritt geht einzeln nach `main` und ist für heutige Nutzer unsichtbar. F
 
 - **B1** Schritt 1 umfasst Fahrplan und Sichtbarkeit. **B2** Aufräumen gegen den ganzen Katalog (E6). **B3** Matrix statt wartender Läufe (E6). **B4** Eigener Schlüssel für das Netz (E5). **B5** Offen als Nutzerentscheid N1 (E8).
 - **M7 und M3** `vgn` zieht nirgends um; die meisten übersehenen Leser entfallen damit. **M1** Offline je Netz (E4). **M2** Nachricht der Woche statt „Erinnerungen“ (E5). **M4** Issue je Netz. **M5** Plausibilität je Netz, erster Lauf mit größerem Budget. **M6** `netz` und `vorschau` getrennt, keine Suche über alle. **M8** Netz mitgespeichert.
+
+**Zweite Runde,** 28.12.2026: ein Blocker, fünf Major, sieben Minor, „überarbeiten“. Alle eingearbeitet.
+
+- **N1 des Reviews** (nicht der Nutzerentscheid) Ganze Kette je Netz als wiederverwendbarer Workflow (E6). **N2** Nur Netze mit Anbietern. **N3** Frühstart lädt das gespeicherte Netz (E4). **N4** Netz in der IndexedDB. **N5** Nachspielen je Netz. **N6** Nutzerentscheid vor Schritt 2.
