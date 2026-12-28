@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { stringify } from "yaml";
 import { shortId } from "../../src/domain/ids.ts";
 import type { Anbieter } from "../../src/domain/schema.ts";
+import { addDays } from "../../src/domain/time.ts";
 import { createExtractor } from "./io/extract.ts";
 import { fetchInputs } from "./io/fetch-inputs.ts";
 import { readPreviousOffers, readRaw } from "./io/files.ts";
@@ -161,6 +162,18 @@ describe("Liste über zwei Seiten und mehrere Nächte (Plan 0073)", () => {
     const reread = await night("2026-12-29", { second: 503, place: "Hallenbad", answer });
     expect(reread.input).toContain("Lesung: ganze Seite");
     expect([reread.ids, reread.kept, reread.judged]).toEqual([first.ids, 1, 0]);
+  });
+
+  it("läuft die Frist in einer Nacht ab, die das ID-Gate prüft, geht das Angebot ohne Urteil", async () => {
+    const night = stock();
+    const first = await night("2026-12-27", { second: FEB, answer: both(FEB) });
+    const days = Array.from({ length: 14 }, (_, i) => addDays("2026-12-28", i));
+    for (const day of days) expect((await night(day, { second: 503 })).ids).toEqual(first.ids);
+    const answer = { known: [{ key: "K1", state: "gleich", lines: FIRST_LINE }] };
+    const last = await night("2027-01-11", { second: 503, place: "Hallenbad", answer });
+    expect(last.input).toContain("Lesung: ganze Seite");
+    expect([last.judged, last.isHeld, last.kept]).toEqual([0, false, 0]);
+    expect(last.ids).toEqual({ [iso(JAN)]: first.ids[iso(JAN)] });
   });
 
   it("Seite 2 kommt ohne ihren Kurs zurück: Über seine ID entscheidet der Richter", async () => {

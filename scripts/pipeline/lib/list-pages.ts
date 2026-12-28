@@ -30,6 +30,9 @@ const contentOf = (text: string) =>
       .sort(),
   );
 
+/** Ein Zitat der Seite bleibt im Bericht: Der Grund steht im Zustand, und der ist öffentlich */
+const withoutQuote = (reason: string) => reason.replace(/\s*\(„.*$/s, "");
+
 export async function followList(o: {
   first: Fetched;
   /** Adressen, die eine eigene Einheit haben oder der Katalog sperrt */
@@ -77,7 +80,7 @@ export async function followList(o: {
     const page = await o.fetchPage(next, number, start);
     if (!page.ok) {
       more.push({ url: next, ok: false, reason: page.reason });
-      return finish(page.klasse === "gesperrt" ? "gesperrt" : "gestoert", `${here}: ${page.reason}`);
+      return finish(page.klasse === "gesperrt" ? "gesperrt" : "gestoert", `${here}: ${withoutQuote(page.reason)}`);
     }
     if (page.finalUrl && !isSameList(page.finalUrl, start)) {
       more.push({ url: next, ok: false, reason: "führt woanders hin" });

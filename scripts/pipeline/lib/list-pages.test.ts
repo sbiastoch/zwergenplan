@@ -122,6 +122,12 @@ describe("followList (Plan 0073, E2 und E3)", () => {
     expect(r.more.at(-1)).toMatchObject({ url: at(2), ok: false });
   });
 
+  it("was auf einer leeren Seite stand, nennt nur der Bericht, nicht der Zustand", async () => {
+    const r = await follow([A, { fails: "Seite ohne Text („Bitte JavaScript einschalten“)" }]);
+    expect(r.end[2]).toBe("Seite 2 der Liste: Seite ohne Text");
+    expect(r.more[0]?.reason).toContain("JavaScript");
+  });
+
   it("scheitert die Seite hinter einer leeren, endet die Liste davor und gilt als gestört", async () => {
     expect((await follow([A, EMPTY, { fails: "HTTP 503" }])).end).toEqual([
       1,

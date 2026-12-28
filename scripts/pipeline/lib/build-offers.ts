@@ -162,7 +162,8 @@ export function batchesFromRaw(
       .map(([unit, u]) => ({
         id: unit,
         failed: u.status === "fehler",
-        events: u.events.filter(own),
+        // Vermisstes (Plan 0073, E4) geht durch denselben Abgleich wie Gelesenes, sonst stünde es neben seinem Zwilling
+        events: [...u.events, ...(u.kept ?? []).map((k): JoinedEvent => ({ ...k.event, isKept: true }))].filter(own),
         passages: passagesOf(u),
       }));
     const matched = matchUnits(units, window);
@@ -175,7 +176,8 @@ export function batchesFromRaw(
     matched.units.forEach((u, k) => {
       const state = raw.units[u.id];
       if (!state) return;
-      const events = merged.events.filter((_, i) => merged.from[i] === k);
+      const all = merged.events.filter((_, i) => merged.from[i] === k);
+      const events = all.filter((e) => !e.isKept);
       const name = `${id}#${String(indexOf(u.id)).padStart(2, "0")}`;
       unitOf[name] = u.id;
       batches.push({
@@ -184,13 +186,14 @@ export function batchesFromRaw(
         batch: { providers: { [id]: check }, events },
       });
       const { kept } = state;
-      if (!kept) return;
+      const missed = all.filter((e) => e.isKept);
+      if (!kept || missed.length === 0) return;
       unitOf[`${name}k`] = u.id;
       batches.push({
         name: `${name}k`,
         // Freie Plätze bestätigt hat zuletzt die Nacht, bevor das erste fehlte
         checkedAt: kept.map((k) => k.since).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? state.checkedAt,
-        batch: { providers: { [id]: check }, events: kept.map((k) => k.event).filter(own) },
+        batch: { providers: { [id]: check }, events: missed },
         isKept: true,
       });
     });
@@ -623,8 +626,9 @@ export function dropSameSourceDuplicates(
       continue;
     }
     const window = sharedWindow(high.c.offer, low.offer, from);
-    if (low.isKept && !high.c.isKept) {
-      high.pred ??= pred;
+    // Vermisstes steht hinten, also hat sein Vorgänger vielleicht noch keinen Erben
+    high.pred ??= pred;
+    if (isReadAgain(low, high.c)) {
       high.absorbed = true;
       high.c = withKeep({ ...high.c, versions: versionsWith(high.c, low) }, mergeKeep(high.c, low, notes));
       notes.push(`${low.label}: vermisst und doch gelesen, es gilt ${high.c.label}`);
@@ -659,6 +663,10 @@ export function dropSameSourceDuplicates(
       s.c = { ...s.c, keepId: s.pred.id, keepVia: "dublette" };
   return { kept: survivors.sort((a, b) => a.index - b.index).map(({ c }) => c), notes };
 }
+
+/** Steht ein vermisstes Angebot auf derselben Liste doch da? Dann gilt nur, was gelesen wurde */
+const isReadAgain = (low: Candidate, high: Candidate) =>
+  low.isKept === true && !high.isKept && low.batch === `${high.batch}k`;
 
 /** Mindestpause vor einem neuen Durchgang unter alter ID (Plan 0043, E1) */
 const NEW_RUN_GAP_DAYS = 14;
@@ -830,10 +838,12 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
       offer = absorb(offer, other.offer);
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
-      } else if (other.isKept && !best.isKept) {
-        // Nur bei einer Wochengruppe sagt der Schlüssel nichts über die Tage: Montags und dienstags sind ein Angebot
-        if (offer.format === "regelmaessig")
-          offer = { ...offer, sessions: unionSessions(offer.sessions, other.offer.sessions) };
+      } else if (other.isKept && offer.format === "regelmaessig") {
+        // Montags und dienstags sind ein Angebot, auch wenn die Merkmale verschieden gelesen wurden: Ein Vermisstes darf
+        // nie den ganzen Build aufhalten
+        offer = { ...offer, sessions: unionSessions(offer.sessions, other.offer.sessions) };
+        notes.push(`${other.label}: vermisst, Termine mit ${best.label} vereinigt`);
+      } else if (isReadAgain(other, best)) {
         notes.push(`${other.label}: vermisst und doch gelesen, es gilt ${best.label}`);
       } else if (offer.format !== "regelmaessig") {
         offer = withSessions(offer, other.offer, heldBeside(other.offer.sessions, best.offer.sessions));

@@ -106,6 +106,18 @@ export function unitLosses(o: {
 }
 
 /**
+ * Ließ der Lauf dieses Angebot gehen, weil seine Frist ablief (Plan 0073, E4)? Dann gibt es nichts zu urteilen: Der
+ * Richter sähe einen Text, dem seine Seite fehlt
+ */
+export const isExpired = (offer: Offer, { lost }: UnitState): boolean =>
+  (lost?.offers ?? []).some(
+    (x) =>
+      x.venueId === offer.venueId &&
+      similarTitle(x.title, offer.title) &&
+      offer.sessions.some((s) => x.starts.includes(s.start.slice(0, 16))),
+  );
+
+/**
  * Beginne eines Events ab `from` bis `to` als ISO mit Offset, wie `Session.start` im Build. Der Tag des Beginns muss im
  * Fenster liegen, auch bei Einzelterminen (`expandSchedule` filtert `dates` nicht): Ein vergangener Termin entsteht im
  * Build nicht, ein `gleich` darauf ginge ins Leere und die ID verloren.

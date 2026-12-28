@@ -68,6 +68,8 @@ export type JoinedEvent = RawEvent & {
   versions?: readonly Version[];
   /** gelesener Titel, wenn `mergeParts` ihn an eine andere Fassung angeglichen hat */
   ownTitle?: string;
+  /** nicht gelesen, sondern vermisst (Plan 0073, E4) */
+  isKept?: true;
 };
 
 /** Ein Event als Fassung, mit seinem gelesenen Titel */
@@ -188,6 +190,8 @@ const pendingFields = {
   read: Read.optional(),
   model: z.string().min(1),
   events: z.array(RawEvent),
+  /** was die Lesung vermisste, als Index in `events` und `kept` des Stands (Plan 0073, E4); nur bei auffälliger Liste */
+  missed: z.array(z.int().nonnegative()).optional(),
 };
 const Pending = z.strictObject(pendingFields).superRefine(readRules);
 
@@ -342,11 +346,20 @@ export const UnitState = z
       .strictObject({
         pages: z.int().positive(),
         failing: z.strictObject({ reason: z.string().min(1), since: Instant }).optional(),
+        /** seit wann der Code den Weg nicht findet oder eine Seite gesperrt ist: Bleibt das so, ist die Liste kürzer */
+        shortSince: Instant.optional(),
       })
       .optional(),
-    /** Vermisste Angebote, deren Frist an diesem Tag ablief, nur für den Wächter */
+    /** Vermisste Angebote, deren Frist an diesem Tag ablief, für den Wächter und das ID-Gate */
     lost: z
-      .strictObject({ day: z.iso.date(), titles: z.array(z.string().min(1)).min(1), reason: z.string().min(1) })
+      .strictObject({
+        day: z.iso.date(),
+        /** `starts`: die nächsten Beginne in Ortszeit; daran erkennt das ID-Gate die Angebote */
+        offers: z
+          .array(z.strictObject({ title: z.string().min(1), venueId: z.string().min(1), starts: z.array(z.string()) }))
+          .min(1),
+        reason: z.string().min(1),
+      })
       .optional(),
     /**
      * Was an den Detailseiten nicht stimmt (Plan 0070, E2), nur für den Wächter: Eine ist gestört oder gesperrt, oder ein
