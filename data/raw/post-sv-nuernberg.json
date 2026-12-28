@@ -86,14 +86,14 @@
      }
     }
    ],
-   "inputHash": "f67c9f83602845ec6644d7fc1adbfee7051849924ebb110399393cdb8e6ea983",
+   "inputHash": "aaf31467e0e021090108a82dbbcbec68b9fc624c2bf258ae4ad03c7f6051115d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:42:55+01:00",
-   "changedAt": "2026-12-28T10:42:55+01:00",
+   "checkedAt": "2026-12-28T10:56:45+01:00",
+   "changedAt": "2026-12-28T10:56:45+01:00",
    "read": {
-    "whole": "2026-12-28T10:42:55+01:00",
-    "excerpt": "261e4650f59b88fa",
+    "whole": "2026-12-28T10:56:45+01:00",
+    "excerpt": "f673262ed281dc02",
     "lines": "U-RnoMwB7KFTws4lfiQ2GweA2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-Q2GweAMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J8pzxSYVbTF8tNMS-GKWBXd8f287xiVWlC_ljwIYFGTTJzg3pm3cQSKVbTF8t2-J_tVWBXd8f287xiVHVcQIQ07hCn8TJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "26,34",
     "at": [
@@ -192,18 +192,18 @@
      }
     }
    ],
-   "inputHash": "9a466586f77307a61aef0917eec68905b81949a8a3559669431c0771d6be38f1",
+   "inputHash": "9e1a76510e7d7498b3ce219d0a57d1ad51bef5671212ce0bb73e8bef01ea7a3e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:42:55+01:00",
-   "changedAt": "2026-12-28T10:42:55+01:00",
+   "checkedAt": "2026-12-28T10:56:45+01:00",
+   "changedAt": "2026-12-28T10:56:45+01:00",
    "read": {
-    "whole": "2026-12-28T10:42:55+01:00",
-    "excerpt": "a90c5297ef51baf9",
+    "whole": "2026-12-28T10:56:45+01:00",
+    "excerpt": "5294198e065a4c78",
     "lines": "KfEzqXwB7KFTqyKPZW9ZTFq21p-uFmTq8YVPqF4Y0U4E0kxSmghd2F53uf3zkuEid-9ZTFq2MlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5J9ZTFq2VbTF8tI-5sdMdsk60VIr3eJOq8tPCkwIYFGTTJzg3p9ZTFq2VbTF8tFP_ngodsk60VIr3eJO8ckUDI07hCn8TJzg3p9ZTFq2VbTF8tbrzSu6sVxNqoACFeZDc9ZzoKwIYFGTTJzg3pY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "days": "25,33,41",
     "at": [
-     "22-28",
+     "22-29",
      "38-45"
     ],
     "other": {
@@ -219,18 +219,18 @@
   },
   "seite:https://post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/": {
    "events": [],
-   "inputHash": "6859b22bdae557c9f26f280641bb08671c3fc973bdb3c9723cbe76b1fd8b2f8e",
+   "inputHash": "8c8b9aeca75d8bdd93534846ef02bf06f9a139b16b1f4e163022e99d6baa8fbf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T10:42:55+01:00",
+   "checkedAt": "2026-12-28T10:56:45+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
-    "whole": "2026-12-28T10:42:55+01:00",
-    "excerpt": "837c59a3cc7ffb89",
+    "whole": "2026-12-28T10:56:45+01:00",
+    "excerpt": "b4b89b32c229ec58",
     "lines": "OXloApwB7KFT-nP5zNPSanxW2gfYgrvdrhR7B5ILl_qF4Y0U4E0kxSmghd2F53uf3zkuEid-PSanxWMlZ3PvTDlZT5HMwK3ESCuY4W5fNfVMSkjdsLMX8KaeeqvD_dRZid5JY4UZqX8Bc4o_0zO6117zTZPzHPU_PW2-x9W6OETeFZwMtbbMn2UeGw2nC6uf",
     "at": [],
     "other": {
-     "ohne-termin": "14-21"
+     "ohne-termin": "14-23"
     }
    },
    "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
@@ -513,7 +513,7 @@
    "inputHash": "2d4fcba32a52a230bc7a5ff602327bf4e2e2920988dc4d2b969acb87d337d5bd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:42:55+01:00",
+   "checkedAt": "2026-12-28T10:56:45+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T10:42:55+01:00",
@@ -577,7 +577,7 @@
    "inputHash": "327d938bf1e292cb55bdc9c4ced311f94015c5df3d9c3b10220fcf7e2517d0be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T10:42:55+01:00",
+   "checkedAt": "2026-12-28T10:56:45+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T10:42:55+01:00",
