@@ -33,8 +33,7 @@
       ],
       "start": "14:45",
       "end": "15:30",
-      "from": "2026-12-02",
-      "skipHolidays": false
+      "from": "2026-12-30"
      }
     },
     {
@@ -54,7 +53,7 @@
      "category": "bewegung",
      "age": {
       "minMonths": 30,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -67,17 +66,29 @@
       ],
       "start": "15:30",
       "end": "16:15",
-      "from": "2026-12-02",
-      "skipHolidays": false
+      "from": "2026-12-30"
      }
     }
    ],
-   "inputHash": "0556ce154c59fc91cf3fdaa1185c6c8e1cc55351b35a503230f2e698fbeef458",
+   "inputHash": "5de6b79edf2d25567ec0f815b6e17d792fc3cca03ff49ace3de23acf36b2284d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
-   "partsHash": "136430afb917760bcf856f879d0f05699b6972586a2220957ee3ee7aea3f0ef6"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "5b4511d0a1913ce3",
+    "lines": "qop6ZlwB7KFTcHXl2UAiP9SDow_H0PXmgZbZcHKx1OjEjQlbrI48BCH_BRXrPQ3qVU4WzvDa0vae1Hl4pjawMQtpEY2LjXQUMl7s-dF1B9z4gYP6NrEJUfB90OikJD2LjXQUMl7s-dF1B9z4kfTh62sSWpCTh-i5lE1aUpRnLKmamjqrK4heFQORaidPJJMfvS-cozINzPAVcHKx1OOf7H_Adsk60VMlFZtjS28KrvEJUfB9cHKx1OR8PC7Kdsk60VoA6M7AS28KrvEJUfB9cHKx1OOf7H_AFQORaidsk60VdPJJMfMlFZtjvS-cozS28KrvINzPAVEJUfB9cHKx1OR8PC7KFQORaidsk60VdPJJMfoA6M7AvS-cozS28KrvINzPAVEJUfB9uAj26X",
+    "days": "37,43,50,60",
+    "at": [
+     "26-40,47-56",
+     "26-28,41-46,57-66"
+    ],
+    "other": {
+     "ohne-termin": "10"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

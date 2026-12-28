@@ -164,6 +164,21 @@
    "status": "ok",
    "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
+   "pending": {
+    "inputHash": "f546f8709067d75301b2e26f75d634ce794607746f43a820a6293a2462d57fff",
+    "read": {
+     "whole": "2026-12-28T09:08:48+01:00",
+     "excerpt": "40cfdde0a9e65446",
+     "lines": "kLe5XIc6o24bfnP3_EMS-gL6OKnPx2MEOPfGc4H45KMqPAd0-ScsAZYKWEu633e14OQMLZFEIJWexH0i1I_bF0mo4XPFfT-0t35ekmR1IIPj6YK6c41j8OTFDN5C-z_Y743mQUo9P0LGFOB7KedP6HIcHQYVATuSwOFgGWvNuOdE3R7LN-QJeKq25ffpGVKj00ISYvKVWkttujaHwoVOlrStVAm2jcGRUIlRG03riPK9SRgXKE1F5gTHinOZ80DLqhYMszx4JUgyPkFOCHDsa5OqE6LlKOBzp_Gz8-PehIQFd8DiNJzwsS2yPEnS6be0uvUWf7Q5T1V5aW9KX4I0GwHen_plyySsxqtii2WezGpkl5WFrYadFln7FKN8VtcICvCbHomG-DNB8j3TlgD48i_FoywqT-cfVPmnBnQFb17C04-InIHgsr7hNoliJtgQtLTRQzEuXA5pQ0UqqZGMMO3lNxStt1dlMr6D6yhudFLZjHVf-oaQZ49unri9u9WJ3nhWZVxEoU2IcX32M-d64e_KSFOFJPr-hgxCrzfWqzZlxeUUlnZPno4qxlneIpUahpwQGdlnV4habrgwMg9p5J9fUFq_9N-ULXcBAnCX9bfs7l7sECNCYxUffsPEa_enfHSsg3eAWIS-jSb5h5BjI9QJqlbeO4ymiX2YtSkNW-YuN5ZAqxXugWBkFC7DNbu-7n54k6SFXDv85Yr5Q72NAf2ER7LLjBiw6ZSCkb570OVuk3PyIvAp8FKE5SJY8RuGBPSxIY08vXFMP4P9e8RDM1pyM5Y3esKUPJ5o5VwRA-s_c8iGWIvDkHvjasi-N0F_QKQ50LR-KQHVk--MP_jNmNG0RWyenxb66QG3RSeh-jL1-UDMl6Se4l6WqbUyBPVNmCCk6pFejSTXNntA1xkUErDzYX408qVuA-B2TZt_OA5lA3Al-rnJEUGtQ9",
+     "at": [],
+     "other": {
+      "kein-kinderangebot": "3-159"
+     },
+     "doubts": 1
+    },
+    "model": "haiku",
+    "events": []
+   },
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
   "seite:https://www.evangelische-termine.de/ical?vid=555": {
@@ -593,6 +608,254 @@
    "status": "ok",
    "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-12-13T16:01:10+01:00",
+   "pending": {
+    "inputHash": "2e8a6eea203121ea9ec098fb8b17e4744fd0c69126b9d124d115ac1d273fbc0e",
+    "read": {
+     "whole": "2026-12-28T09:08:48+01:00",
+     "excerpt": "40cfdde0a9e65446",
+     "lines": "qJjXoOc6o24bhSlbXtnYVMmX-AUgpISegALFBXCIJ6ndGO4Lr18646jhHBP_XKnHFPHaI2Kr_c96vTHHl_y8Of_aJQrPIoxDe3NAj6lgCsfbvXyut7egumONLSzaiIWSizDeswDmoO2By4O9FQ6MLk9ux85k8pZZSChmfHwLY8VCLoTVf5LL8lbEYevTlOy4jhZSgKmEh6WcDwkHAidfEKTjkDTsU4yUbppaVYEuUxx8DmpkZ0OZ4ANuSzGi_rmXbVayrFnxsrZap452etl7-oFpctpsaCggXZvtk4j2Kx53Xm2gDhF0GIvdFd-y6TMzlMn9U5mDhScIRH05xuf26H2-ul-yTvG28u_yMaffWROR-D90LhWTLkQ93Og3qOC_gYoUQP556GwTaGE7K-JOPriGA1VksBfWYPCD7Kudd-BNouT4tzv2tuIp3UMHAcEUdbCVlhCd6WZoJmASu1n4-mLWmVdlOVmAINdXKTNluhq9Qa8k7QDrl1IKZbsytEARe2O7CM1ViarCJI0FuwMlZ86Ybl-pNSeqNzBhqRgPqC5fZYBkfQGN2R6bJ31ks4SEwhijYs9bJLs6BzS8GjAPb3XMsqWFC_78UyKDKk13HKvVJdRYN0I-tUhN-OAaOpUNIlbgaLIG4fBXgOlFO7C2MiZlmhI7FHiTrFqvX1h6bj7g6H8NROEXqzSSovwiEEe-pIOx5tj85PfEpz1KMf9jEwZ_CbEWWtEpy1pDvIeFe8d2DMloeS7QoCnkUo7lDWHbvQWdxga7GJMojAwxIizVAzu9Fu6SMakUwCBgSmlFRE8uikWSL9FNLfpCo33XHb_dALPp92FEGZZjGRvaK1U3e6oJ5vpdNgJH53Mh7gxN4VPb0iM6Tlvol3kP-ZNshL-gs3WHy8MsS9Usxy5r_s_DZPLyfbOCHbNzEPIN94dVAUaulliVXrztO9vJ8YA2g7No7bMQe_jHAb9qldLI_iAY3Y5YZtGiSC1oaouj01ugJL96VJ0pQN3bHpTh4JTqg0bCicDmHi8wrMfCwrxmepqlgUqMSPkqvGFV_b2yRTsfexoix3-G5UvXBIHBcm2i75b8e7tc_6B76-zlqzLXViWA40tqkZW_UdPMpHdPMufxOp1gjorFrDATOiTUdBEc66oAGEYzAIz6v3Ozi4bk6-qS2LjwWHgXsccDicaTqjWFnvMJ7VlA3cVUy62dqclxKMCT0DPQ3Ax1OahBgjn3Xt63hRztQJyo8D3SYVvnw-5SDndXgkQG7hlbmUJpbb3XO6kT1W3a155cQH7TDk5z2BWAU_VTQJif14FPs4PbCNpUTfRXwQ4SgBPXhwfWLbauFeRVO4k_ylHSVXzTh5NCXwGeEhDW7hUvFmBKIQ6ElXW5GNPwRqvK5DxqRZkSmQGcZkMKwX0kXiORhK51DyrvWs4bG0LmEgf51GmpoKEuelno5NKJnAhNsKKGH8sRg9Z5YdxYCM3zqO2SU1c7Yj91tWjxhIzBUj-XFxGpt5mGoeA2GCsFIb3FKES3W7uw3eLNKRHAqfiOTSVKJerzz996G-ri8Ya_zTGvXp_ktqvwAeW2lccVBn21v-JW6EAhq0hth2oQt6PtmCeG5jGGtUVo2IyMQ1UzWHDR2XiTnJfZkt1HVSwp8b0mvHfiZX1t-3RijDghXzBqSrxthdiMOJHXH-bc3HL8oggm-Hrq1VhU59Y1J-MkLVSApag8qR0er1aTo6WzSI6WQZ0UxjMD-1t0q9rmotBV2GBuK2ODlTuxgilLHj2jF3jF20BrCXfOvj8On6dKoGKxCwRpFgT5zf3hsciSNPpX7KUHj5dfaYK_yj16hRF83uJr0i6nFGJpEHKE8cnfnltZSvTI-3QZu_Gp3I-Aoo193NZrk2Dm0_z0Q5AsSStBPoen4uXQ2S6Nl-FmlCK2u-XycvoJv0HKMXUMndJT04RI0FWLJvQQf1L2iqNByl4UMvplnVCmSe_1MhPp4foVl2jYPIuibFRXUDr1W7kSvxvB5DeeH_G2gZZiaW_fN6344fealol9vuldqw_chMu8BI692KeUSt4vI7Mh9i5R3a-I0WEmY0RJ3Jkq48X16yiK3-zgvfnZrmk-GQ4fP2wDKFKsJQ45hwlemCfAXmOofcdWcAL5VSkXRT55K3ersH-fxn9GD46U8KHp3N4CyMvR8irXI98Wcsag5WK6d7SQRgnYnloSZNFDK1MLv37trNLs5gmUdEqH8mKIPGOZ5XdJ8gbyhnTS98KbMU5AxtwnjxIDrFJ_J-m8Bqpjq_Kd90xhgLmffeTdBs7y0o7HC3kx07rAHZ9q3OvhHT-gVhdQC-c00zY6FvEZtVH47I6mwCLoRIHU4ox0vZYM_d3UF9URDD2EhnhKvbg0FwDJujslYUkv3cm9OM8eGWtrjqrEUdPOpLCPFUOvmJ5-P0v9kZ4dNLObgBvTRx8ZxXsIRExJuqbAavwWNX4c5K_gmR3Ez9kgs00yLXuJhxHjWW",
+     "at": [
+      "299-349"
+     ],
+     "other": {
+      "ohne-kind": "3-149,182-298,350-415",
+      "kein-kinderangebot": "150-181"
+     },
+     "doubts": 2
+    },
+    "model": "haiku",
+    "events": [
+     {
+      "providerId": "ev-langwasser-miniclubs",
+      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
+      "title": "Mini-Club Passionskirche, Donnerstagvormittag (9–10:30 Uhr)",
+      "summary": "Offene Gruppe für Mütter, Väter und Großeltern mit kleinen Kindern im Bühnenraum des Gemeindehauses. Der Kalender nennt weder Anmeldung noch Kosten; bitte vorab bei der Gemeinde nachfragen.",
+      "topics": [
+       "eltern-kind-gruppe",
+       "spielgruppe"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "url": "http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html",
+      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=555",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 36
+      },
+      "availability": {
+       "status": "unbekannt",
+       "note": "Keine Angabe zur Anmeldung im Kalender; bei der Gemeinde erfragen"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-07T09:00",
+         "end": "2027-01-07T10:30"
+        },
+        {
+         "start": "2027-01-14T09:00",
+         "end": "2027-01-14T10:30"
+        },
+        {
+         "start": "2027-01-21T09:00",
+         "end": "2027-01-21T10:30"
+        },
+        {
+         "start": "2027-01-28T09:00",
+         "end": "2027-01-28T10:30"
+        },
+        {
+         "start": "2027-02-04T09:00",
+         "end": "2027-02-04T10:30"
+        },
+        {
+         "start": "2027-02-11T09:00",
+         "end": "2027-02-11T10:30"
+        },
+        {
+         "start": "2027-02-18T09:00",
+         "end": "2027-02-18T10:30"
+        },
+        {
+         "start": "2027-02-25T09:00",
+         "end": "2027-02-25T10:30"
+        },
+        {
+         "start": "2027-03-04T09:00",
+         "end": "2027-03-04T10:30"
+        },
+        {
+         "start": "2027-03-11T09:00",
+         "end": "2027-03-11T10:30"
+        },
+        {
+         "start": "2027-03-18T09:00",
+         "end": "2027-03-18T10:30"
+        },
+        {
+         "start": "2027-03-25T09:00",
+         "end": "2027-03-25T10:30"
+        },
+        {
+         "start": "2027-04-01T09:00",
+         "end": "2027-04-01T10:30"
+        },
+        {
+         "start": "2027-04-08T09:00",
+         "end": "2027-04-08T10:30"
+        },
+        {
+         "start": "2027-04-15T09:00",
+         "end": "2027-04-15T10:30"
+        },
+        {
+         "start": "2027-04-22T09:00",
+         "end": "2027-04-22T10:30"
+        },
+        {
+         "start": "2027-04-29T09:00",
+         "end": "2027-04-29T10:30"
+        },
+        {
+         "start": "2027-05-06T09:00",
+         "end": "2027-05-06T10:30"
+        },
+        {
+         "start": "2027-05-13T09:00",
+         "end": "2027-05-13T10:30"
+        },
+        {
+         "start": "2027-06-03T09:00",
+         "end": "2027-06-03T10:30"
+        },
+        {
+         "start": "2027-06-10T09:00",
+         "end": "2027-06-10T10:30"
+        },
+        {
+         "start": "2027-06-17T09:00",
+         "end": "2027-06-17T10:30"
+        },
+        {
+         "start": "2027-06-24T09:00",
+         "end": "2027-06-24T10:30"
+        },
+        {
+         "start": "2027-07-01T09:00",
+         "end": "2027-07-01T10:30"
+        },
+        {
+         "start": "2027-09-16T09:00",
+         "end": "2027-09-16T10:30"
+        },
+        {
+         "start": "2027-09-23T09:00",
+         "end": "2027-09-23T10:30"
+        },
+        {
+         "start": "2027-09-30T09:00",
+         "end": "2027-09-30T10:30"
+        },
+        {
+         "start": "2027-10-07T09:00",
+         "end": "2027-10-07T10:30"
+        },
+        {
+         "start": "2027-10-14T09:00",
+         "end": "2027-10-14T10:30"
+        },
+        {
+         "start": "2027-10-21T09:00",
+         "end": "2027-10-21T10:30"
+        },
+        {
+         "start": "2027-10-28T09:00",
+         "end": "2027-10-28T10:30"
+        },
+        {
+         "start": "2027-11-11T09:00",
+         "end": "2027-11-11T10:30"
+        },
+        {
+         "start": "2027-11-18T09:00",
+         "end": "2027-11-18T10:30"
+        },
+        {
+         "start": "2027-11-25T09:00",
+         "end": "2027-11-25T10:30"
+        },
+        {
+         "start": "2027-12-02T09:00",
+         "end": "2027-12-02T10:30"
+        },
+        {
+         "start": "2027-12-09T09:00",
+         "end": "2027-12-09T10:30"
+        },
+        {
+         "start": "2027-12-16T09:00",
+         "end": "2027-12-16T10:30"
+        },
+        {
+         "start": "2027-12-23T09:00",
+         "end": "2027-12-23T10:30"
+        },
+        {
+         "start": "2028-01-13T09:00",
+         "end": "2028-01-13T10:30"
+        },
+        {
+         "start": "2028-01-20T09:00",
+         "end": "2028-01-20T10:30"
+        },
+        {
+         "start": "2028-01-27T09:00",
+         "end": "2028-01-27T10:30"
+        },
+        {
+         "start": "2028-02-03T09:00",
+         "end": "2028-02-03T10:30"
+        },
+        {
+         "start": "2028-02-10T09:00",
+         "end": "2028-02-10T10:30"
+        },
+        {
+         "start": "2028-02-17T09:00",
+         "end": "2028-02-17T10:30"
+        },
+        {
+         "start": "2028-02-24T09:00",
+         "end": "2028-02-24T10:30"
+        },
+        {
+         "start": "2028-03-02T09:00",
+         "end": "2028-03-02T10:30"
+        },
+        {
+         "start": "2028-03-09T09:00",
+         "end": "2028-03-09T10:30"
+        },
+        {
+         "start": "2028-03-16T09:00",
+         "end": "2028-03-16T10:30"
+        },
+        {
+         "start": "2028-03-23T09:00",
+         "end": "2028-03-23T10:30"
+        },
+        {
+         "start": "2028-03-30T09:00",
+         "end": "2028-03-30T10:30"
+        }
+       ]
+      }
+     }
+    ]
+   },
    "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
   },
   "seite:http://www.evangelisch-in-langwasser.de/passionskirche-gruppen.html": {
@@ -623,17 +886,28 @@
       ],
       "start": "09:00",
       "end": "10:30",
-      "from": "2026-10-29",
-      "skipHolidays": true
+      "from": "2026-10-29"
      }
     }
    ],
-   "inputHash": "109a72f1a39bef22740f66a490b8961c6868405cf63eb9c79bd89f51618bafa5",
+   "inputHash": "17af403a4dac04a1965030c2eb0609b85a14631f89cb9a49a56f23a9c3ecdb85",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "40cfdde0a9e65446",
+    "lines": "3_OJrjwB7KFTyHzRYjmll3aV8FIbYppOYjz4nWMiwfu3I07By-XP33b_owp5vpGUC3TGCQm7C1CebUZ3mwQJhV4UvFTPaSFPdIa3ayEV5BDwM0vSLbMC3qZgTkkeV483E_FKTmTDzb77W_Rabt6pEGtLWAqaHTLcSBTbDT8mmygoANmygoANpLgsQHlrR81VN_oChUbFEgj4PYOrKyAz8NC0Ug2NfyZ7_htLB57DCjvytW6Q_4ewE7IRfHBjMko2e_5JKa2RzbTuKudSGretD_8h96PMcApZXkO-4zICBuPH9QiZoECyzUE1VkNha0EtSR2RztyqnrZFGTzvvisOTDpVAtULzMaw9aKRVmy5SK4c-ERdXPjpL8DUuWzOX3pXlu7OvMGc59wKCyzUE14k3nSj_s8bbwCyzUE15ZS6vfMl7s-ddmlSzeHZrKraEIGl7ayoiYxop6pXs5Q272f_BSJfHz7Wldqw-dX2Pi1m2hXnI9i9x6Ly_U-gXiTN1fqfMoa3WIUxYmmygoANZLZCwBghkrUDTdH-3sK_Goiko5TiWp6PMC-al_7HC4GT07jKHOUYruH8ckNL3QcpmO8IEcDKjqH8WKWIUxYmluCuKlOoxwYtUSrhI5oi5ySypyVLoNqfMoa3WIUxYmiZIQ5n_gwavYoSNe-8uKYFGSqVtQXRpziZsy499pBoNkhIp9mygoANHtFpO5j9J2yMAz8NC0pLgsQHHtFpO5j9J2yMAz8NC0lrR81VHtFpO5j9J2yMAz8NC0N_oChUHtFpO5j9J2yMAz8NC0Kj_aIsOESsEihyNganu30LENpoCGeNhZ8G056iwGN4ILM8QhTeIy6abCdSDHaaqTKVsshKGHkCTBl9Ml7s-dUKzJ_JoSNe-8KzBMzWuKYFGSzbTuKuaO5e8mMiUwAZbiafN2",
+    "at": [
+     "59-64"
+    ],
+    "other": {
+     "ohne-kind": "40-58,66-71",
+     "kein-kinderangebot": "16-17,91"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:http://www.evangelisch-in-langwasser.de/bonhoeffer-gruppen.html": {
    "events": [
@@ -664,55 +938,30 @@
       ],
       "start": "15:00",
       "end": "17:00",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     }
    ],
-   "inputHash": "514b8310743c6612ac0c4fc82a665bbce136aa7d2605a36c3f1c1ec1595ee752",
+   "inputHash": "f3925b729b190518cf827a12ede71ea052ec7fd1f2468438bb493d56989acc22",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "40cfdde0a9e65446",
+    "lines": "XElqPQwB7KFTn1eWIAmll3aV8FIbYppOYjz4nWMiwfu3I07By-XP33b_owp5vpGUC3TGCQm7C1CebUZ3mwQJhV4UvFTPaSFPdIa3ayEV5BDwM0vSLbMC3qZgTkkeV483E_FKTmTDzb77W_Rabt6pEGtLWAqaHTLcSBTbDT8mlrR81VmygoANpLgsQHlrR81VN_oChUbFEgj4PYOrKyAz8NC0ANK4EkJu3Q3vwJ2ublzxVhFx7vIQ_G2gjj_u-gRVsNziyygOZ9Tb05EBECp7djv9a92mQgJSKKr2jeyA6WAW-cFrtwb10_UPxnpXc6j0U6uI-fllI0qDWFidANrrH-wFCyaLr48Wz0l-7ajJ9Ckgk2jxM3cKM2w61juBmBH3Ra6y0iu7FUIZRRKXbBcmBCT0OKeEJba8JuMQxRNaRoujaMcS4oO-KmcxxJlFCAeAoidNdHXZVDPz7Zhziu8VgDdNzAqgIq67isRJZeImmSxHkd9IxSmNSepuyEUWvrlQ1AOPq3ZfCuN2QuS7-tczYuKXvLYuroGOPsrpzEoxPwdnN0fGM2lHsyPJQJ26sKD9Ml7s-ddmlSzeHZrKraEIGl7ayoiYxop6pXs5Q272f_BSJfHz7Wldqw-dX2Pi1m2hXnI9i9x6Ly_U-g9xJjnv06_eA91m2hXnPfwZPOlrR81VZLZCwBghkrUDTdH-3sK_GoikFIPejso5TiWp6PMC-al_7HC4GT07jKHOUYruH8ckNLFx1HDt6-LSaddENGAE8IEcDKUSrhI5143W7B1m2hXnluCuKlOoxwYtFSGQVbBqz_Yv06_eA91m2hXnFzH9OMmn-Q78_gwavYoSNe-8uKYFGSqVtQXRpziZsy499pBoNkhIp9mygoANHtFpO5j9J2yMAz8NC0pLgsQHHtFpO5j9J2yMAz8NC0lrR81VHtFpO5j9J2yMAz8NC0N_oChUHtFpO5j9J2yMAz8NC0Kj_aIsOESsEihyNganu30LENpoCGeNhZ8G056iwGN4ILM8QhTeIy6abCdSDHaaqTKVsshKGHkCTBl9Ml7s-dUKzJ_JoSNe-8KzBMzWuKYFGSzbTuKuaO5e8mMiUwAZbiafN2",
+    "at": [
+     "85-88"
+    ],
+    "other": {
+     "kein-kinderangebot": "16-17,40-84,89-96,117"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
    "events": [
-    {
-     "providerId": "ev-langwasser-miniclubs",
-     "venueId": "ev-langwasser-miniclubs",
-     "title": "MiniClub (Eltern-Kind-Gruppe) montags 15–17 Uhr",
-     "summary": "Eltern-Kind-Gruppe im Gemeindezentrum Blaues Sofa: gemeinsames Spiel, erste Lieder und Reime, Austausch unter Eltern. Anmeldung und Preis stehen nicht im Kalender, bitte vorab bei der Gemeinde erfragen.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelisch-in-langwasser.de",
-     "sourceUrl": "https://www.evangelisch-in-langwasser.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe; Auskunft bei der Gemeinde (Dietrich-Bonhoeffer-Kirche)."
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "MO"
-      ],
-      "start": "15:00",
-      "end": "17:00",
-      "from": "2026-12-21",
-      "skipHolidays": true
-     },
-     "via": "evtermine"
-    },
     {
      "providerId": "ev-langwasser-miniclubs",
      "venueId": "ev-langwasser-miniclubs-gemeindehaus-passionskirche",
@@ -896,55 +1145,23 @@
      "via": "evtermine"
     }
    ],
-   "inputHash": "6f986df1dae2b4e4a05686667a4f52adb4c1faa34770a470fa535f36669437eb",
-   "dated": {
-    "2027-01-07": "847b25d0525a75bc087984ea58dc1bf8211af1753bddd64012fb40837a138ce7",
-    "2027-01-14": "50401b6d6bfc286b9bfe4a26744bb8b4afdeeb9f3ad08ccc92d64b3541ab40b5",
-    "2027-01-21": "bc1ce1e4c5fcfee500c4e6b7f76544255a1cdf6c4b0784853d2a0772b24a7d12",
-    "2027-01-28": "d640c180bcb8d71576e27ffda753872668bdec84c5060c68ce5b81ee5e17a39c",
-    "2027-02-04": "6af8307e70501cadb5a2d5bc28dfa971cea11ee92649d116f1726128d95dd08e",
-    "2027-02-11": "f5e3f674dd08542c6ec2664cd9d0942d8706403cd30b7b8544bd731681aeb83f",
-    "2027-02-18": "a6f8f605786eb9073ce5435e0175cba8cbd23cf876be67ad721298c0d1ef8a58",
-    "2027-02-25": "da085c659cdc99a885f245885b21db3078f1c1aaf853d243b5d89d16b5931e63",
-    "2027-03-04": "dc88de3138d9f8b92aaa2f96b60b9a5f12b1aec1b07776a027567882c10d9ace",
-    "2027-03-11": "759083b41b7eeac02b72207d42e0cfcc4fe8396540697e3cf52bbab1d7a9cb45",
-    "2027-03-18": "208ad1ebf511e48197dff1e06907c259391c963307b963c96868830ed4cbbe0b",
-    "2027-03-25": "8c6f1f81e1bb12f8e40c00bc22b10f96b3b19d9440e4e6f36ae6069ebb5a8932",
-    "2027-04-01": "6a210df103ac5131145e81ed6ba907abfa83a0755f4da8d0b33826564ff377fd",
-    "2027-04-08": "27e250f79b3317905e23ed1d928b2750fb746410b18b028599b5c2919de9bf15",
-    "2027-04-15": "03a5d4a0e054e3da324e19e97b78beda4fcc084d4d82539fef658fb30c729751",
-    "2027-04-22": "5a21f75df715e1c7b288d861efcd989230fac6c89d5cfea727ccfc369edb036a",
-    "2027-04-29": "c7df40400b95764c83c40ec18a95a18395d2efd1d17d81e4dbd2100b8d9a46d9",
-    "2027-05-06": "d2bdddbcf0fe739e041b356633dd5827895250663c02f6a624c37cdb809ed3f4",
-    "2027-05-13": "46b93d42fa2263ff80302097cc045aaa3884a348f6e4255287684fd40b310e9d",
-    "2027-06-03": "3e30fc60949eb887e9ee7d2e296774dfb7470a7ab441d310cc7c40f43a4ce7e3",
-    "2027-06-10": "9663cb92ce4a870acb5de13c80aded23743a48735e1a26872f2bd6aa37e6ed87",
-    "2027-06-17": "c66952bb0b03c8d999bf693d670dae864e0e6ac3caea38907ab9c18e9fcb17cd",
-    "2027-06-24": "de4a999b76764b4da0795d29a8f545bc03cee86a092d63e9407c4512857f942f",
-    "2027-07-01": "f39feda68c576d4e99f9c9c398b4eb088eb19d5bc449a69d2663f11024b34be5",
-    "2027-09-16": "6dcc989f444eca0cd5c742f8c4eebd64a897bb09d91077fcf99724ed29a157a0",
-    "2027-09-23": "1620094d7497a80b8afd448554f86133e59fd7c911c6d0427bf9cf328092a948",
-    "2027-09-30": "b8831c42908678d05631511a84227005f126d854d3d23bd1f77a7e45324d4f3d",
-    "2027-10-07": "8280e51371c70ef24a52c2677f8a401de7f604988f4efdc10671446440f8cb6f",
-    "2027-10-14": "31368a3c2ff34718e17445fc4d945db11484c42f0803251b15d95cd479d741c9",
-    "2027-10-21": "34ab6b54d3bfbb9ddfd68ddbca369cf554c3909254ad1d72f4e28c69f8771f5d",
-    "2027-10-28": "7a480a832713bbfe4562c95109afa9c561fd0ff62e7674650b9367794b788c18",
-    "2027-11-11": "05851a544a7cf4e79beeecf013d24a2625c8e9ebec8c50858f74945ea8878d06",
-    "2027-11-18": "b863ab03864bd66a4b194fb7b15e352d48360bf50bc4c0022d00b41df6238118",
-    "2027-11-25": "7ca5d4be79562493f1cab37e8d1fb01d65e26b94a8c634c120994841aeda7216",
-    "2027-12-02": "7acec1e3a2456513fa74de1dc00a0aa523b8ad50589477b1905c00c290d9d5b1",
-    "2027-12-09": "f262e554608b0b8b92360bc8dec8819313b86e1c2bf9cc532c70f2e366c6e3e9",
-    "2027-12-16": "e1a5d6e5fbf0e0aee920568cac7d5a9061fbb042fe20eb94d32b03ffe28f19aa",
-    "2027-12-23": "8c61b471ce41f8bbe7809837574610fc4d4abb5c0046453375df3c932d6b6348"
-   },
+   "inputHash": "ca1affb51b561bab2dfce4c0f3379b9ac8c113fe031742850a8a65d0678a92fd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"
    ],
-   "partsHash": "a08d8fe36ec75a4c6b79ed7020f67cb33f321fb43875ea15c1e3cb2dc395b8cc"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "40cfdde0a9e65446",
+    "lines": "amNtw7unxa0wKxCwRpFgT5zf3hsciSNPpX7KUHj5dfaYK_yj16hRF83uJr0i6nFGJpEHKE8cnfnltZSvTI-3QZu_Gp3I-Aoo193NZrk2Dm0_z0Q5AsSStBPoen4uXQ2S6Nl-FmlCK2u-XycvoJv0HKMXUMndJT04RI0FWLJvQQf1L2iqNByl4UMvplnVCmSe_1MhPp4foVl2jYPIuibFRXUDr1W7kSvxvB5DeeH_G2gZZiaW",
+    "at": [
+     "2-40"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

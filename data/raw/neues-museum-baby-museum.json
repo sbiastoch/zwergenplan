@@ -57,12 +57,23 @@
      }
     }
    ],
-   "inputHash": "27f4a75a77c54a6d59cdb232a86d02895baee13913016efb724fc80ddcdb75cf",
+   "inputHash": "6d202db2a66439913be88681b64f345dcc1c5420fd855c833bb101a5b53b5e10",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "752af113a5cc478c",
+    "lines": "NywcGuwB7KFTpmW7qSVDQne4JbYLXJ1QvqBB6oUy5wKPyjLMZgY2xG1VHK85GWizslVhbWVgRnahe1WCLYa3VnqLX4JbYLXJEc0LJWVhbWVgRnahe1sUEfb1VnqLX4JbYLXJEc0LJWVhbWVgRnahe1g1n2DhVnqLX4JbYLXJEc0LJWVhbWVgRnahe1nTWXqcVnqLX4JbYLXJEc0LJWYXlx0fVhbWVgRnahe1V0yh0IVnqLX4JbYLXJEc0LJWVhbWVgRnahe1QQ1sCAVnqLX4JbYLXJEc0LJWawIU-LwAhvI9Oa0cTJrpLw38CU-7Jjy3fq0YIFuI6UU_oWQ7wAhvI9ijjig_gtm_VMj_kxYF7qmzqVcFnTehTh9Jqc5HcIRdPa4vjM",
+    "at": [
+     "3-48"
+    ],
+    "other": {
+     "ab-3": "49-65"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nmn.de/de/programm/veranstaltungen/workshops/kinder-und-familien/lesestunde-fuer-klein-und-gross.htm": {
    "events": [
@@ -100,12 +111,23 @@
      }
     }
    ],
-   "inputHash": "27511aa1d5992bd3f7ff4c04947b5945c58f7aeed869a647c7310349fb719897",
+   "inputHash": "e77e0d34a84cf0b29215a3adbab3ce0a4f17b33633458b0ed591f5990f710592",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "752af113a5cc478c",
+    "lines": "-F3wDfwB7KFTCb3KMswAhvI9ijjig_uIDfmOPvBKMNHCeDVfV9ARCnugH_rRGWizsl5_7HqPPQPTGPsUEfb1VnqLX4ijjig_bXynH0awIU-LwAhvI9Oa0cTJrpLw38CU-7Jjy3fq0YwAhvI9ClaTm7sjSKIGIFuI6UU_oWQ7VDQne4JbYLXJ287xiVwAhvI9S5aDMVd_lOwvwAhvI914Fmhn-jpVFbj_kxYF7qmzqVcFnTehwAhvI9yIZviua-PrevwAhvI94G8DOmpCB61F",
+    "at": [
+     "9-17"
+    ],
+    "other": {
+     "ohne-termin": "18-46"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
    "events": [
@@ -176,26 +198,26 @@
      "via": "stadt-vk"
     }
    ],
-   "inputHash": "32a2f01bb91b2709ebe8d2dbf6dac25456924409c81593cc4a8dfa86ddadc905",
-   "dated": {
-    "2027-01-03": "3dd8e3ebfb9f6f877cc6f1bf3e3432176b01fe1077701bc29682aa3727eaff9e",
-    "2027-01-15": "d8baa7428b0f0e142e0a7b8e36c553c27a7e81b418d8e39f5a12ce66a1aa735b",
-    "2027-01-29": "ff685f002ace14c40daf640db38b2f7b82adb344ff12c66076b07f86621ae2c3",
-    "2027-02-07": "599f9899a1fffa390cade3501b4e159a5e515c1bde8014de7cf61ba4f4d97441",
-    "2027-02-12": "9d25ff5b7914a417f0866b0d1cee64f1a70b1400b49b8a3709fae10886d4672f",
-    "2027-02-26": "07c8485c329657b1a91247f8e7708f9b8d7f5bddd6b7219bf7b5498475115c3f",
-    "2027-03-07": "b39beb39d435eb67c82a939fd69602f323058466122ea39cbeab11161d1776ec",
-    "2027-03-12": "4472f15b89d9a9fbf2a4a27577a970d14338543a600da31933cd8f0d167c3e0a",
-    "2027-03-19": "6c755ae8dbf620b9eb3ec31901805763cdcdaad8a10627fbd0dd4a42b755de0f"
-   },
+   "inputHash": "5a51affacad4d672c7dd0289e3bbb1cf0c4cee38caabf91af23e5c5f1ff37966",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-11-27T11:02:31+01:00",
    "sources": [
     "stadt-vk"
    ],
-   "partsHash": "7d5fe55c994d9947d8179f4a56a599bf8607628b6a76c73b1b864b9665ef5b76"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "752af113a5cc478c",
+    "lines": "miyykakGaV6ZY4ksHYQjdT2DkOeCyA7KJyKZQddm_Wh_KIfA3uK3svz4oTctS2LrhvYy7zqpy8MsS9_s_DZPLyfbOC",
+    "at": [
+     "2-10"
+    ],
+    "other": {
+     "ab-3": "11-15"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

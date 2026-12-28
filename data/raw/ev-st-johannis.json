@@ -19,7 +19,7 @@
      "category": "treffs-cafes",
      "age": {
       "minMonths": 0,
-      "maxMonths": 72
+      "maxMonths": 36
      },
      "availability": {
       "status": "ohne-anmeldung",
@@ -30,8 +30,7 @@
       "nth": 3,
       "weekday": "SU",
       "start": "10:30",
-      "from": "2026-11-20",
-      "skipHolidays": false
+      "from": "2026-11-20"
      }
     },
     {
@@ -64,8 +63,7 @@
       ],
       "start": "09:30",
       "end": "11:00",
-      "from": "2026-11-23",
-      "skipHolidays": true
+      "from": "2026-11-23"
      }
     },
     {
@@ -97,8 +95,7 @@
       ],
       "start": "11:00",
       "end": "13:00",
-      "from": "2026-11-23",
-      "skipHolidays": true
+      "from": "2026-11-23"
      }
     },
     {
@@ -130,8 +127,7 @@
       ],
       "start": "15:00",
       "end": "18:00",
-      "from": "2026-11-24",
-      "skipHolidays": true
+      "from": "2026-11-24"
      }
     },
     {
@@ -165,8 +161,7 @@
       ],
       "start": "11:00",
       "end": "13:30",
-      "from": "2026-11-25",
-      "skipHolidays": true
+      "from": "2026-11-25"
      }
     },
     {
@@ -198,17 +193,32 @@
       ],
       "start": "09:30",
       "end": "11:30",
-      "from": "2026-11-26",
-      "skipHolidays": true
+      "from": "2026-11-26"
      }
     }
    ],
-   "inputHash": "e7d26bf95617435bfa52011f668f1c35a48a85889e1e9040e323839c5b704d4f",
+   "inputHash": "f8a56c152fc65254ec6d7f2a9c292dd632918b5e934ccf3c42288a98095331fe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-11-20T10:02:41+01:00",
-   "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d2b6f814c11cb0e1",
+    "lines": "IyHfGowB7KFTJvLMObk4NyrGW04Ceo1GFWxl2dZisc4E0kxSfrIJtEQ2U-AMQ2U-AMoym84OOr77zKbobKMQ2qf6YqApBOGvoRXB1CM5Ko7tYXDP4VD5cdll7nx52S2scp8LEKCZsvCvcBHgkDrsulhkVUsJUCkaL1QiNbGsHzfl51UAXFJUDbG_7xHItSc4DX5gnNpfIYL5cmzWam6Of9i-e2nSSifOu951e_iexo45wRPV4zNJgM8lSOPme_iexoceQ_xAWHhHO1HfqEKboRXB1CsrtqhLGWvrYLU1lomYw7x8blBwvc6t_aXzRhdCS_1UCtCPhsD5cdllBIPHdyeeXPINtn2JUe-BhYYBqa8fJ8iWXRrJybU7lEeD0UJrjssdje7zTZPzOZFhPPMmcwjESGyxU6u8khAXIWoAXV0xns7kKbp1F-eD0UJr-AsQ-O-BhYYBrVNCUMiWXRrJihB1fa7zTZPzJbSvCTMmcwjEsVvqbyg4e-iE0xns7k7cT0VxeD0UJrly3ZCL-BhYYBsjDy9yiWXRrJHtQT8d7zTZPz4Bz8MkMmcwjETa4oGOBz-4gD6NrLYkrZzdtdPj9qySgPhQzavmVsgpVeX_VlPVKmM5BK5CuexxPpd4PVKmM5yaL_BY6-5hWjaa44g3RGGaWdeifuCYV2tztdyaL_BYdZexsMP0UL25",
+    "at": [
+     "13-15,28-41",
+     "101-102",
+     "103-105",
+     "106-108",
+     "109-112",
+     "113-114"
+    ],
+    "other": {
+     "ab-3": "16-18,22-24,47-54,115"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.evangelische-termine.de/ical?vid=583": {
    "events": [
@@ -632,44 +642,325 @@
    "status": "ok",
    "checkedAt": "2026-12-27T08:47:53+01:00",
    "changedAt": "2026-12-16T13:55:34+01:00",
+   "pending": {
+    "inputHash": "ea417ca76b4f93e4212b172a7ff57d4dfdcbecb7357c02fc5efab8571f765528",
+    "read": {
+     "whole": "2026-12-28T09:08:48+01:00",
+     "excerpt": "d2b6f814c11cb0e1",
+     "lines": "lSu5JWc6o24b7AMrMPdkRlUqmP9VKJYwM8gpNEqAHBgbx5SjtMT0XwNEqAHB7woaje_246ALCcfVI2JnTT25EHap_93AK4rDxZhCzqWy_MqJc0Kh8kN2SKY9YyIL1QMNWmF23fkGuYxxud_Z86FIC4AOeFzudr5mD5Kf_VMDX2_yOVOnzwTBLuAMeZL_a2TWt-zbk8CVMoZls4iaLar-Trtk7J8NjK7Br55s8CiY8Gp_8Uox6ojFH0nBHE5qLj-_CkNg7ueNhS4-Dt9DwKmv1uLip2rNLLuqt8j5sMV0Oj-CbQ2Oh7jeXzlxrTSO7ndsfDCfujYK0Bwl_houMlDPzar3iV71QN1Xp5t7m8zPYcidpCmJSnBcIRx-uOvwnZjeaw7ATqikAj6qvqL2_lc11F0R43rZUAKFn8kSezm9-DUjva9uYxJ_51IhE2AJNRtQhj18a7njDCiJUHly8QfKOxLEXk1c251W1Wnl9IfDxjdSgzSA6Zg6bOpBJlUSUzmBZ_HxB4TETix5-VLbZU1W7Pv5ou2OS2jcyq9KmK53dcvrTtJqP--yL2eI7G2YibkOnCmsZAwRyFZ961hq8SEJEy2V0cUDPbDmOtiLg3qOC_aDLwe3w7mkz43ZJhwCklhAC4UMhgSWrdTLgas5VURaH53TYaUsI-aDlQ2mUkR3nwR6k-xwLg8bAIj7aCsZY5db0Xss6v2XLK_XA3nOG90gQJJGkmWEhJYex0L4YwuVFuVzHyIM_142AyUIkF1g2PuFpMAob8DCvAebIpodg4oTIZbEgO9T_WtNiUgNP0vBBuM2t2rki8kgRCXdDNDw_2PDHYNgWdPKdUE4LxDt4xyMpYOGTwO3RbFr-G4-uJaJMfs3y6e5MNOfI7dnTbtCQl2hzOHNMTUOD-mF9gdK3X5GtdfeQgh0AHlW4Ip9sHXw0GOJnycqCC528Gg0NwFeKLutUvKZsTsm_Ujgrl9GuiIqo7pfzq3_gVOI9IMiFSX6OQJVD3qFvACJAW7Roe47-v1_zJJZDqX8k8u52GOWBjNF2N_CZjqZ3jrSjcMbadI07sN5NkpU3fV2Dzf8UZdI9kUIH29ZkdyQOZFsCV_w3Rou-ynHpXOfzPX_eZ0TZxw22n1z-q0GUD7KaIoJPyijXKGpiCljHP6HBqq7QN3JF851Bvb4BugnXxKjoDZxriQapMBVzmRX96hcP7dg1k9CyDwYgGrq-WJ3itSZ2TiXkPrxUjiLnIaqlSOrphwQnev_F5qzgYM3yHayZOMEf5MeKERP7VJsKoIFE8J6iZoslko4uEjZDub69CMkHnr83TIiSCUIxLPtzTAWVHkTBEpAKo79iuD8osOc8lX9_gRMTVWAynmQRmT6qjSTnMsyAGpgZPPUsVyZOo_IAFaikERyYWjMWUmDa0ULzXh2pQxhVdgRDxXdYysKpPkTj3msFqp6M7kztaZCCETxO5FYsTXEobvfC4N3xjk26Emb-C1r1dxqEG7xVHEKdCQOMVhGLy-DPqtLv_DyDG0WwcjEoAgA8mzL2Lz00cWu1eoaX2Gz-g7OSz-UbIaVNuZZvJMyxVPfWeBKKIu6-d-3zSYNGgyJ5s6ub3jWavOHOkkK7LGSNeSxxHGQ-hRDZjVnzFuZpWyMHhGmOuRAbccXAFjihJvrZqZTOC_ItuG_VMVmYPlhazZ6J8866cpVNPKjdN3QsomSQZ1XbPx3RoNP0m4kow_idNC8NFJgq4bThWdhKaDvzyYE5-0MUar-jJrB8I7yiGOwCzzJ48Rz3sTV6t1PTXJ69JFGzg-eZvKmvG4KB5BJ9Zl37xjEwjYXWnRU9uqttEcBPka-6YMYDSKJ45fUcdhYFHN5olheI9TB7GmRQdZeUWLn6hH4onJx0LJbiWyHLM5mRnVBrRIwalPMag-nQ32EwK1B7W04FEtlL5OH8RhVXphBpFE3dXUdSVQjinuzdUnI5UDpH555RdmvdLuMxQvVB-SOT73B6p9Z-t9d74woQ-kBmBl6Yav8lMg6YdcqIBgdnH8IDWcyPQJNGE5xxC13yOITrFO45QqcYO_5_IWqm0W1ggRqHsHkcNBqMQ-VZMtg9vKhYoX_zChNb_chk3PYlTJLKFMpaWX8RPRRxN4VPbBoIGKBbSaUE772aCwzRG-V4QWUU_vREtMUJNaykcnVdrkbQt0tXb5VVPLxQbpgJd5oQsgzMn0iM6TlBzrPnjbR-OYmqrOu4hGqfH7kIN-4DaMdov07YBZh1jfQ7GePo-k_XTlCIRNA3DGkRwg9qoOivol3kPccez3ZmmHVlEsv0koVPIREnvD0p2-9-PoFDfO1EL1X7moxkMVU_1CGNkKcJ_qfgURcqItH3ab5YKOTFczQjjEuKLbuR89z6aPlUeT-9D831GwfKrcr_fv6WMMYEJpLfJ4GTerQ_2-gnKCsQfeuX1NR65GLxa0lnEWLs0YCvhDtFqgnpmELwwiDuTZndmL-A81FEUoqctiBk7TQTi56YeEf76StSPRXO1PvHbmcqi-uBybLq6vxMTSs8_fA030N64ubIfSvFYPhAfAhHDV5trcWX6CuBLGGZI1WGWmwxRItOuaSlOZOQ_tGEJu-CMhKfUA-n5-SIUPGQUfAMIwPL_GUnCRxOiT2c9SWgR0BD0jCXeXhj3Bv9Av-DKvnY3GmcPGrAR6a8IjeRFyQ-qtPww7Uhm5aZ5O8XPkwSiReTGS6Ct3TBh6qAlcPeTB2-l6o8C8yzi0_rfAiv6e9_aEVnYxZR1BQIF8fB6rZcBfd0D2HvdVfDlsc2LdZHd1usdY7WcaxVehKMQscCKbzmTCyFGyRp3Gxp-Eaznhb",
+     "at": [
+      "150-181",
+      "259-288"
+     ],
+     "other": {
+      "ab-3": "5-7,119-149",
+      "ohne-kind": "320-349",
+      "kein-kinderangebot": "3-4,8-118,182-258,289-319,350-472"
+     }
+    },
+    "model": "haiku",
+    "events": [
+     {
+      "providerId": "ev-st-johannis",
+      "venueId": "ev-st-johannis",
+      "title": "Eltern-Kind-Gruppe für Säuglinge und Kleinkinder (Do, 9:30–11:30)",
+      "summary": "Spiel- und Austauschgruppe für Eltern mit Säuglingen und Kleinkindern, donnerstags vormittags im TabeaHaus. Anmeldung und freie Plätze bitte bei der Gemeinde erfragen.",
+      "topics": [
+       "eltern-kind-gruppe",
+       "spielgruppe"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369085.html",
+      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 36
+      },
+      "availability": {
+       "status": "unbekannt",
+       "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-07T09:30",
+         "end": "2027-01-07T11:30"
+        },
+        {
+         "start": "2027-01-14T09:30",
+         "end": "2027-01-14T11:30"
+        },
+        {
+         "start": "2027-01-21T09:30",
+         "end": "2027-01-21T11:30"
+        },
+        {
+         "start": "2027-01-28T09:30",
+         "end": "2027-01-28T11:30"
+        },
+        {
+         "start": "2027-02-04T09:30",
+         "end": "2027-02-04T11:30"
+        },
+        {
+         "start": "2027-02-11T09:30",
+         "end": "2027-02-11T11:30"
+        },
+        {
+         "start": "2027-02-18T09:30",
+         "end": "2027-02-18T11:30"
+        },
+        {
+         "start": "2027-02-25T09:30",
+         "end": "2027-02-25T11:30"
+        },
+        {
+         "start": "2027-03-04T09:30",
+         "end": "2027-03-04T11:30"
+        },
+        {
+         "start": "2027-03-11T09:30",
+         "end": "2027-03-11T11:30"
+        },
+        {
+         "start": "2027-03-18T09:30",
+         "end": "2027-03-18T11:30"
+        },
+        {
+         "start": "2027-03-25T09:30",
+         "end": "2027-03-25T11:30"
+        },
+        {
+         "start": "2027-04-01T09:30",
+         "end": "2027-04-01T11:30"
+        },
+        {
+         "start": "2027-04-08T09:30",
+         "end": "2027-04-08T11:30"
+        },
+        {
+         "start": "2027-04-15T09:30",
+         "end": "2027-04-15T11:30"
+        },
+        {
+         "start": "2027-04-22T09:30",
+         "end": "2027-04-22T11:30"
+        },
+        {
+         "start": "2027-04-29T09:30",
+         "end": "2027-04-29T11:30"
+        },
+        {
+         "start": "2027-05-06T09:30",
+         "end": "2027-05-06T11:30"
+        },
+        {
+         "start": "2027-05-13T09:30",
+         "end": "2027-05-13T11:30"
+        },
+        {
+         "start": "2027-05-20T09:30",
+         "end": "2027-05-20T11:30"
+        },
+        {
+         "start": "2027-05-27T09:30",
+         "end": "2027-05-27T11:30"
+        },
+        {
+         "start": "2027-06-03T09:30",
+         "end": "2027-06-03T11:30"
+        },
+        {
+         "start": "2027-06-10T09:30",
+         "end": "2027-06-10T11:30"
+        },
+        {
+         "start": "2027-06-17T09:30",
+         "end": "2027-06-17T11:30"
+        },
+        {
+         "start": "2027-06-24T09:30",
+         "end": "2027-06-24T11:30"
+        },
+        {
+         "start": "2027-07-01T09:30",
+         "end": "2027-07-01T11:30"
+        },
+        {
+         "start": "2027-07-08T09:30",
+         "end": "2027-07-08T11:30"
+        },
+        {
+         "start": "2027-07-15T09:30",
+         "end": "2027-07-15T11:30"
+        },
+        {
+         "start": "2027-07-22T09:30",
+         "end": "2027-07-22T11:30"
+        },
+        {
+         "start": "2027-07-29T09:30",
+         "end": "2027-07-29T11:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "ev-st-johannis",
+      "venueId": "ev-st-johannis",
+      "title": "Mutter-Kind-Gruppe für Säuglinge und Kleinstkinder (Mo, 10–13 Uhr)",
+      "summary": "Treffen für Mütter mit Säuglingen und Kleinstkindern zum Kennenlernen und Austausch über verschiedene Themen, montags im TabeaHaus. Anmeldung und freie Plätze bitte bei der Gemeinde erfragen.",
+      "topics": [
+       "krabbelgruppe",
+       "elterntreff",
+       "muetter"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "url": "https://www.evangelische-termine.de/veranstaltung_im_detail8369221.html",
+      "sourceUrl": "https://www.evangelische-termine.de/ical?vid=583",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 36
+      },
+      "availability": {
+       "status": "unbekannt",
+       "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-11T10:00",
+         "end": "2027-01-11T13:00"
+        },
+        {
+         "start": "2027-01-18T10:00",
+         "end": "2027-01-18T13:00"
+        },
+        {
+         "start": "2027-01-25T10:00",
+         "end": "2027-01-25T13:00"
+        },
+        {
+         "start": "2027-02-01T10:00",
+         "end": "2027-02-01T13:00"
+        },
+        {
+         "start": "2027-02-08T10:00",
+         "end": "2027-02-08T13:00"
+        },
+        {
+         "start": "2027-02-15T10:00",
+         "end": "2027-02-15T13:00"
+        },
+        {
+         "start": "2027-02-22T10:00",
+         "end": "2027-02-22T13:00"
+        },
+        {
+         "start": "2027-03-01T10:00",
+         "end": "2027-03-01T13:00"
+        },
+        {
+         "start": "2027-03-08T10:00",
+         "end": "2027-03-08T13:00"
+        },
+        {
+         "start": "2027-03-15T10:00",
+         "end": "2027-03-15T13:00"
+        },
+        {
+         "start": "2027-03-22T10:00",
+         "end": "2027-03-22T13:00"
+        },
+        {
+         "start": "2027-03-29T10:00",
+         "end": "2027-03-29T13:00"
+        },
+        {
+         "start": "2027-04-05T10:00",
+         "end": "2027-04-05T13:00"
+        },
+        {
+         "start": "2027-04-12T10:00",
+         "end": "2027-04-12T13:00"
+        },
+        {
+         "start": "2027-04-19T10:00",
+         "end": "2027-04-19T13:00"
+        },
+        {
+         "start": "2027-04-26T10:00",
+         "end": "2027-04-26T13:00"
+        },
+        {
+         "start": "2027-05-03T10:00",
+         "end": "2027-05-03T13:00"
+        },
+        {
+         "start": "2027-05-10T10:00",
+         "end": "2027-05-10T13:00"
+        },
+        {
+         "start": "2027-05-17T10:00",
+         "end": "2027-05-17T13:00"
+        },
+        {
+         "start": "2027-05-24T10:00",
+         "end": "2027-05-24T13:00"
+        },
+        {
+         "start": "2027-05-31T10:00",
+         "end": "2027-05-31T13:00"
+        },
+        {
+         "start": "2027-06-07T10:00",
+         "end": "2027-06-07T13:00"
+        },
+        {
+         "start": "2027-06-14T10:00",
+         "end": "2027-06-14T13:00"
+        },
+        {
+         "start": "2027-06-21T10:00",
+         "end": "2027-06-21T13:00"
+        },
+        {
+         "start": "2027-06-28T10:00",
+         "end": "2027-06-28T13:00"
+        },
+        {
+         "start": "2027-07-05T10:00",
+         "end": "2027-07-05T13:00"
+        },
+        {
+         "start": "2027-07-12T10:00",
+         "end": "2027-07-12T13:00"
+        },
+        {
+         "start": "2027-07-19T10:00",
+         "end": "2027-07-19T13:00"
+        },
+        {
+         "start": "2027-07-26T10:00",
+         "end": "2027-07-26T13:00"
+        }
+       ]
+      }
+     }
+    ]
+   },
    "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
   },
   "kandidaten": {
    "events": [
-    {
-     "providerId": "ev-st-johannis",
-     "venueId": "ev-st-johannis",
-     "title": "Mutter-Kind-Gruppe für Kinder von 1–3 Jahren",
-     "summary": "Krabbelgruppe im TabeaHaus für Eltern mit Kindern von etwa 1 bis 3 Jahren: Austausch unter Eltern und gemeinsames Spielen. Im Kalender ist bisher nur dieser eine Termin eingetragen; weitere Termine bitte bei der Gemeinde erfragen.",
-     "topics": [
-      "krabbelgruppe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "url": "http://www.st-johannis-nuernberg.de",
-     "sourceUrl": "http://www.st-johannis-nuernberg.de",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe im Kalender; Anfrage bei der Gemeinde"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-23T14:30",
-        "end": "2026-12-23T17:00"
-       }
-      ]
-     },
-     "via": "evtermine"
-    },
     {
      "providerId": "ev-st-johannis",
      "venueId": "ev-st-johannis",
@@ -960,105 +1251,27 @@
      "via": "evtermine"
     }
    ],
-   "inputHash": "2107585a269fc2ebb86d53d358d672e272e259d5a2b1ad4b99fd90ea6873a9ba",
-   "dated": {
-    "2027-01-07": "18a886ba1cd88bd016b3dbe807905295ca25c2e4f57e6afc655efa6fc2eee6a0",
-    "2027-01-11": "7df5bd7ffd94e96b803360e1bb5842d4d62972c28b9065cf096bea6034d2622b",
-    "2027-01-12": "790be7b8cc2e101cbad7252ac66702f0e95c669313bae4f2a21e3998680a6bbf",
-    "2027-01-14": "74959e47cb7fed312b8aef5e0e89b94ed2f46ec59ef38c3fdf6f898fc6444b3d",
-    "2027-01-18": "fd3561747302d2171714ef5400be4022e5f1d157e8c9f3fd68a7c67856a817a8",
-    "2027-01-19": "4cf37e1e12634235281213454f22ba0941d59b8e3320022a78d146fad8249e80",
-    "2027-01-21": "601f1264f3a5c7e433f09b2f3c86d1eb14cda4ba6e90d00befcd459faf3e3685",
-    "2027-01-25": "1c6c322b291107fd003f1fa72dd311bf51ba51cb325da84cc43c1c74fd35b7a6",
-    "2027-01-26": "e7e04f97ae980ee183ed434f4166e419789dd564078acb698b519e5ba5d1cdb0",
-    "2027-01-28": "aa6cd429c53557d0b08def195a981b3bd77cd4266b21b33d81c61fe0a1679933",
-    "2027-02-01": "b5d63202e5b747072cfc9b0090946d84a925e8d97062a40c94e3b45462720ba2",
-    "2027-02-02": "506275b2e600601a29b3c46c2a5b72f842b5bbdd59608dc2218821174f9f39d0",
-    "2027-02-04": "feaa6062420376612d6012008e14e71b57f4cac29d788f6770f00425c7dc5268",
-    "2027-02-08": "002037f0fd5ff949597f8310d408aff615d7b84b3dc602aaa5ef7fdc389b4c5c",
-    "2027-02-09": "e0081a60d0a52f1d744f09beb9892213e38ab9c7a1934d8ebcaaa38825a2095c",
-    "2027-02-11": "5df95a62ac4cec138a267784016a1989c357f8857a77c38576dabfdf3d357520",
-    "2027-02-15": "7aca4566f409d4a4241c6e1801e299dcdf2cf38582bee6657de8d7bf385af186",
-    "2027-02-16": "b61c633fc22699edd8d9132aeb2e0b3e567a0d6b1210fb9b9e430c3493b7c1f5",
-    "2027-02-18": "4a354a1d7871e1890d989486ca1c77e3eadce3e431ee97426aadba94c2f5a84e",
-    "2027-02-22": "d4dfe1e27c64460f3b305b6805a3fb9cabf97c28cd0facc7526370e5c70e006c",
-    "2027-02-23": "189a7b02045149311810b3763e86c06dbcce6acda40717d3f2d7c4d9c15ea30a",
-    "2027-02-25": "0bfab449d85f908127328dd3aedd74863384f184b016bcdea80064967b80af55",
-    "2027-03-01": "6300a3b581f588b08968bac5e137f2d1789c31dd414079f8137f7fe92a05b0de",
-    "2027-03-02": "97a28e5b7986d34f0833c5ed24c888adf7b6e83e1515b7007ed98ac1c702a915",
-    "2027-03-04": "591fb7798dcae8f4780d8bac520fa6c11750f33884f93451d1947942202393a0",
-    "2027-03-08": "3d310d4ca947bc25731290200bd3402e4eb79830c56d200c8abad99001691e8e",
-    "2027-03-09": "2f5744a8c34a0a85a63ed48b9b88517f295e05d44489a0cdbca20e28f216b533",
-    "2027-03-11": "28af99136e5137f26b2c84c53c706a31437e52031c9c6617c2f6f7fd1eaf2f33",
-    "2027-03-15": "6f5b3e3fbd773d45c42b18bb85a2c3849ebd5f581891a0bb9776b13ed91e84ea",
-    "2027-03-16": "a6d156e8301d967bd0a95beff2b22b73e86625363bdabf89b16958d1c110ab7a",
-    "2027-03-18": "5ffe21eac2fe53b0258078da143585c869a3ec251350bf20c48cd68ecd2995e0",
-    "2027-03-22": "296629f58a7702ca4f550e2f579ad83fc42e22081d37de64e587d666527a137b",
-    "2027-03-23": "95c4bf68df9943670011efa6604817d9802f9fad60800997d29633e699be1afb",
-    "2027-03-25": "5a91f0a70b8eb91da48b3618f902d46ecfa925b52eea8278b7df96e8b1402efb",
-    "2027-03-29": "c98523f3e5e791f795c696e89b30a5b4c23d0431cfca68c091ee97e813e1a65f",
-    "2027-03-30": "0a513ad5b06a1c78bd4f71b776dec6b93d3da2415c6060f4430c140ef1bf33f1",
-    "2027-04-01": "247a127b746ca9df439732b494b6363fce3d90a7a9f42bbc0db034dfc58b61df",
-    "2027-04-05": "cdf5794a80a04f55b9a87bd388141084a6433e028e424d673d477cd60a2addaf",
-    "2027-04-06": "bca4dcf9ee205217f3d4c72c339195f6e15bbce3778bd740a1809c40a7761f00",
-    "2027-04-08": "3c60f557e190a05ea0ed6e49864cf2f9a50a18239caa8dc22e061eeb3871a26d",
-    "2027-04-12": "005a8dcffc559d06cd8e1bf2f5df988d406f3730810b1aa5f5522ea41ccad849",
-    "2027-04-13": "ee0647fb3355dbd53c311795322acde297d18a4eca99804fb8b054c7cd4ba3f6",
-    "2027-04-15": "c29d00589994cbaf75544485513e2e74f21d9ce7033762a6006f7b086cf31c65",
-    "2027-04-19": "8b915b42aa541d4184ba810c9f0cf01fb986589ba8265d9be25058f42dc33d2e",
-    "2027-04-20": "b11fa2fed396119a00cd6f404d2838c6c5d3bdd46611c315b61522aa68a0da53",
-    "2027-04-22": "7dd23f877843b44356d35cc2c992dec22c03f918b4b451dde6a8de1f6a1d25ac",
-    "2027-04-26": "ab997b48dab9544d11dc6eb51b0a3ae335820c34f558738fdffbb15038e8b1a6",
-    "2027-04-27": "7719ceaf46b696fe9f332c4208517f6df9cac0c35b8b3aa6fe152ba53af2d61b",
-    "2027-04-29": "0dc98e2ddcba53e622708c252448b7904ca89d0792d4cdd4f2803268b7c0235f",
-    "2027-05-03": "f2b9f248e31390f9d4701f89eaa512fc0f37b5cd90c1cc0403c7caf3ff59efd5",
-    "2027-05-04": "5003458e65dbf368b1ae903a59157079ed6bafcdc47afb752f0d86a0596c2875",
-    "2027-05-06": "201229cdb8c3e510a0cf734cbb699b7ff76a1a229657b09e092edc2e507c90de",
-    "2027-05-10": "47f89db79386953e784c9f8a7d29da3a52af05fca38131f6dd48da4556441d79",
-    "2027-05-11": "e80d6bb89c2d3f22221758d76701d26f3f6a1762b53897442fb6bfeddfd375a4",
-    "2027-05-13": "e8d9ea5d2b4f305d0515c820018a7ea6ba0f750f465fcb211a8e04a3ae94d1b8",
-    "2027-05-17": "606c186919edf5bee8ca86b429c4958144c2624cfa62e004cba56fd91254853e",
-    "2027-05-18": "2daf3710d1b8aef853fae9ee8562486537607a1540c18dc98a9c64dc78e79f66",
-    "2027-05-20": "ca85c73d5c80f16785505da58d27f34806a707360bc436d44a6919efedaab411",
-    "2027-05-24": "b0f51c6492e6d91ce2407c16e8d2048580a9ec2ff75db067c768ebd7c1bdd559",
-    "2027-05-25": "2fcbbf17f7961ac807a0bf689d6d1bbc0de0ed28bc18711a786c40f1dc1a0965",
-    "2027-05-27": "a7bde2f250384d1bd84c1698041c0d966ec89ae92fa7dbae063b0169f537f7ea",
-    "2027-05-31": "4a03587200e9ab1e010b53308c09cf94207ddee413a92bd4b629ca2b9d046058",
-    "2027-06-01": "c2435e1e427cf8ee7b75f657b858cfac4ec9998562c40797c47f93f012d2bcf0",
-    "2027-06-03": "b038c8c7ba2060b2aa67827879823bcc34abcf200a83cf89ace7f7380910ed34",
-    "2027-06-07": "7ae9a7779718ae4b0a5d4f7cfd29d200044f431595e048e848fd40ef97d20d15",
-    "2027-06-08": "e97cca02b0339a8046d798132a36f6bbba86348d7f1af50630e0bd028c54310c",
-    "2027-06-10": "d78dafb7581c01877608f5c291f52e2da1f623cf337482de4b139d4bc1c9b7d3",
-    "2027-06-14": "f303320a570d413a330e4b8f35b3ac6218fe7397dbacdabb1c03bcf74f38b742",
-    "2027-06-15": "2092cceb8facadcc3900f9f0828f046990ced2aa57a143fe4f10abf8d6ffb6d4",
-    "2027-06-17": "e9bbb0ed90c61f86a52925a81b713082264144bb9738ee1798df09025f52a9d1",
-    "2027-06-21": "ddc01944ab6d2d4483a627271e01f0854d907b7ed251bda6ceb05bd0ca2b4729",
-    "2027-06-22": "75f24a61fa0bb14dfa2d1af6f6030c236f170e625ea15b541973d40e372f800a",
-    "2027-06-24": "7370adfe6115f3265a8e345fac300f6e2ea9d7d939fe8b778886c42b82ee44eb",
-    "2027-06-28": "95f5e644eaa38ba857d162cee545113f271e4f80856b7561e18b7067c3fbee3b",
-    "2027-06-29": "fa0fe7fc9da73f058b0e0e03977f828f5e835fa95ea9a2c85ca0c62de1f3355a",
-    "2027-07-01": "41ccab4565dc61c4c4b291d869ca23dcdd7a73cb3a05bf247f23a16f3bdb4cdf",
-    "2027-07-05": "4573789a7a0f7fbb5c9c3c64ddb3209810ae8d4246359c68c4965d612b757c07",
-    "2027-07-06": "11fcecb91c52e43982ad22aa3d3a4520fb6ea39efe543a34a1328ab011221a78",
-    "2027-07-08": "f77bf593894c9e423408db8fce3c821d361fcc2a7c0fe4b8bc1a56e4df795642",
-    "2027-07-12": "d6a5abeb0c37313b2a7d338a163c8508a4a1015eca0246cf814f4de38022a06d",
-    "2027-07-13": "5cc2859f1f01a5d0e57d0936b0c5bb139874abc04e40d82165592db9d19901fe",
-    "2027-07-15": "f440382b78b17132149cad1bc58fac77685afca29488d7796b230b59d0f555f6",
-    "2027-07-19": "0f7afea10e7d144dbacd430e3c87808d396c8c7769f430de35cf5096cb1aa945",
-    "2027-07-20": "9595fd4b7013d8b0ba5e0f3510f1287add112200ba8b94d16671cb7a7b8ff284",
-    "2027-07-22": "71ee91f08e28354c0d950fba6de2220c64ff89920b40643b24b272f4041cfb56",
-    "2027-07-26": "1492664228817bb1a6df7b985a69be3a8022ffe28f643611004bf0085ac53844",
-    "2027-07-27": "ebf359ecb690bd6bdbadf5bf9c12c4431f7d1b28410e7b82e60003ad240805ba",
-    "2027-07-29": "69b69b45a9982e16eb411f04d27439fb58ba838721470de5b0e66bb4ced8680e"
-   },
+   "inputHash": "d0b4c5470c1248ccc736b878afc7c47e40120d0b35bb059b54d42155d6f9f907",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-18T08:09:44+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"
    ],
-   "partsHash": "c729d3ae23e7a286023b8446d29de5e0b93b124f68594b4acd859cc7c85284cc"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "d2b6f814c11cb0e1",
+    "lines": "UPJZ2Y_zy-8BMTUOD-3X5GtdfeQgh0AHlW4Ip9sHXw0GOJnycqCC528Gg0NwFeKLutUvKZsTsm_Ujgrl9GuiIqo7pfzq3_gVOI9IMiFSX6OQJVD3qFvACJAW7Roe47-v1_zJJZDqX8k8u52GOWBjNF2N_CZjqZ3jrSjcMbadI07sN5NkpU3fV2Dzf8UZdI9k4zaW9K7OSz-UbIaVNuZZvJMyxVPfWeBKKIu6-d-3zSYNGgyJ5s6ub3jWavOHOkkK7LGSNeSxxHGQ-hRDZjVnzFuZpWyMHhGmOuRAbccXAFjihJvrZqZTOC_ItuG_VMVmYPlhazZ6J8866cpVNPKjdN3QsomSQZ1XbPx3RoNP0m4kow_idNC8kDY7-i_XA3nOJGkmWEhJYex0L4YwuVFuVzHyIM_142AyUIkF1g2PuFpMAob8DCvAebIpodg4oTIZbEgO9T_WtNiUgNP0vBBuM2t2rki8kgRCXdDNDw_2PDHYNgWdPKdUE4LxDt4xyMpYOGTwO3RbFr-G4-uJaJMfs3y6e5MNOfI7dnTbtCQl",
+    "at": [
+     "33-62",
+     "2-32"
+    ],
+    "other": {
+     "ab-3": "63-92"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

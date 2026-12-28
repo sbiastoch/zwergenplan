@@ -145,7 +145,7 @@
     },
     {
      "providerId": "musikschule-nuernberg-eltern-kind",
-     "venueId": "musikschule-nuernberg-eltern-kind",
+     "venueId": "musikschule-nuernberg-eltern-kind-ludwig-uhland-grundschule",
      "title": "Eltern-Kind-Kurs Di 14.15 Uhr (Ludwig-Uhland-Grundschule)",
      "summary": "Singen, Lauschen, Bewegen und erste Instrumentalspiele zu Geschichten, gemeinsam mit einem Elternteil. Stattfinden an der Ludwig-Uhland-Grundschule; Gruppen mit 4–6 Eltern-Kind-Paaren. Anmeldung per Formular per E-Mail; läuft wöchentlich außer in den bayerischen Schulferien.",
      "topics": [
@@ -179,12 +179,28 @@
      }
     }
    ],
-   "inputHash": "6fa07737582083f958584f23937027a9b2e66881d153277b8818fedd819c302e",
+   "inputHash": "a0adef8422beadcccefc20116297e5e67f88a34fd63d7660a5feac1410ec6366",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-09T14:25:34+01:00",
-   "partsHash": "00fbd5e89db292585ca79a9f9266636e0f94d0966a214a85b9abd0d90c1af5cc"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "3532d72f269294a0",
+    "lines": "oiP4dhwB7KFT37pyBzcitW7s37pyBzr1--p5H7AYknuEYV_yyLxns0rMycb7nDhmu12KpdnOj8PZfiGaha5nwm7dl08XSV7l1r8Kow7FG16yoyN6RByOxg5yHw4OzNOiFr8bnXbQcZSeOOp7tdlwrCGaha5nPKpDiGNfXShJ1aFVp7u4u2nvmQAW3jCzeWPBVXj2ciNutHd9J72MaYQ0-6hIcneHF98XSV7leBjwcE5ioz4l8lvIHMu4u2nvWsJxfGYV6bNZYOVzrMOkLPhUQ0-6hIDcD4eXQBnfRXVXj2ciRDZtfh1KExN3cWSPS4QaPBgZvZNr1xFf3XN5K7HHlS7FG16ya4lSVdqyHGdJVXj2ci0VNB8gUE8XYbe3pOTJu4u2nvphniwcyOxg5yyt0X_v6C3JIdVXj2cijisrhwOiFr8bn_If_RfZTIlIVXj2cixeHD-xu4u2nv_uz9a12QNhP8YcQrx5eO1cswXDX5ckD84J18pN17w6WpfdfKJOxTHzn6iVdOjU9nh5HoGibnLwxQh9ZU39tuygnuboRvWp3LJakJ_a-78KetbCM8A66vjS9gYTW6yoikkIfs6DaoF-VN87kFlrPWKZ-SiRes7YdxZ6Mt3jD4HyS8ilhTFg79BxRxeS69MNUQgQKqCB3gEdXTP_daVMWfx6b2gr1r7m-rfdE_eKhBB2VNWjQO7Sgq0kY4FFI9-6TnlRDNi2dqvZu3uMcI2zO0qAyJCha5Mlyzruy4vYlBfkt_J9HQBAdIMOVClsV3TTalbGHwBRH64Mi9FxZYgEcX7rxJUHcR-_ffrkCebBJXh6bag37kY2lCzKqD5uMt32rguY360cxEB5ej4VVdWFuAav4m",
+    "at": [
+     "13,26-31,136-138,141-145",
+     "13,26-30,32,136-138,141-145",
+     "13,26-29,33-34,136-138,141-145",
+     "13,26-29,33,35,136-138,141-145",
+     "13,26-29,36-37,136-138,141-145"
+    ],
+    "other": {
+     "ab-3": "16-23,38-80",
+     "ohne-kind": "24-25"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

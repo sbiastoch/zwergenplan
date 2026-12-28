@@ -39,22 +39,43 @@
      }
     }
    ],
-   "inputHash": "d8e367d9fd3cac8e20af5ebf1ec9477bd851cc037e2e42bd4f2d29a4a0fa8173",
+   "inputHash": "07ee204cf24bc5a8f3874310f31517e096616df92cbf9c618f703b1d44222bb5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
-   "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7892e13d6d50fbb0",
+    "lines": "wkXcy_wB7KFT0hZg72t977-cGWizslQ5pF7LjRT25yJhfoRZ1ncZDg4E0kxSYrZ-H2GWizslYrZ-H20lP52wYrZ-H2eVgiQ_eVgiQ_F9EBv-iu0SllCOEKVQiBFTsv_cB-JxuD0MyjHp1OBiXBL6Fnnuy-qHj7tYHEp9n4wOOKAJZn7Fk25m2wKO61wTSTc2y_PxiHQfEtJdesv1ZLow_H0PBBkEwIMPc-McRYG4tvwru1td_cB-JxvE9meOHp1OBiG43VtWnuy-qHj7tYHEp9n4wOOKAJZn7Fk25m2wKO61wTSTc2y_PxiHQfEtJdAhnmwG5t39se287xiV0DUCxDL8pWYnjMnBe4X8SObtvom0iD0DUCxDL8pWYnjMnBe4X8SObtvom0iD0DUCxDnlBpCVot5bwzWMkEK2vom0iD0DUCxDnlBpCVTWOkUuJmP5gT9Z7lBh0DUCxDTwY1XScvXZnJgtm_VM0DUCxDL8pWYnjMnBe4X8SObtejV7J80DUCxDL8pWYnjMnBe4X8SObtejV7J80DUCxDnlBpCVTWOkUuJmP5gTndGH6QP55ggb4NXJ009Ri8FXoMpVYcof2U3h7KQu_QGM0xMbjYiO3XBJLs8s-mkG12JTwDaM5qLSpnL65vswOvg7UJ3urIIOfjRcO6bxhIBefjRcO6F3vrseU7Xdqo2Bz6Swl_Cke3Ml7s-duKYFGS9iT88NnWMiwft977-cyzC_i6GWizsl6qGuv9yzC_i6xj9FrzyzC_i69iBRekyzC_i60lP52w-UNmwuUqZBYkeVgiQ_inL4ZGyu9iEYyzC_i6hAUXY9yzC_i6F5iV_GyzC_i6mghd2FyzC_i6j5SHH0yzC_i6j_kxYFyzC_i6flb2o3G5CsBIyzC_i6jqUrmSyzC_i6Q5pF7LyzC_i6jRT25yyzC_i6JhfoRZ1ncZDgyzC_i6vK6yvH",
+    "at": [
+     "19-35,55-65,80-89"
+    ],
+    "other": {
+     "ab-3": "36-54,66-79,90-94"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien": {
    "events": [],
-   "inputHash": "b4958825ced0e2ce8cf7afa5f63dd7845da93006f86974faeb64d7fc07c7a7cb",
+   "inputHash": "cf4193fa46d1c97bcd6e492bbd44a48fe2f2909bf7b7c97855bb9f9d3f6abb2c",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-18T08:09:44+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
-   "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7892e13d6d50fbb0",
+    "lines": "AuC7mJwB7KFTzpqdOGt977-cGWizslQ5pF7LjRT25yJhfoRZ1ncZDg4E0kxS20jF3M5t39secrirLDJkvciLxtWha4287xiV0DUCxDL8pWYnjMnBe4X8SObtvom0iD0DUCxDL8pWYnjMnBe4X8SObt9Z7lBh0DUCxDTwY1XScvXZnJeXXmGQgtm_VM0DUCxDL8pWYnjMnBe4X8SObtejV7J80DUCxDL8pWYnjMnBe4X8SObtUf6cX70DUCxDL8pWYnjMnBe4X8SObtY7lIj60DUCxDL8pWYnjMnBe4X8SObtg0Fnv30DUCxDL8pWYnjMnBe4X8SObta-Sysj0DUCxDTwY1XScvXZnJeXXmGQkt6hws0DUCxDL8pWYnjMnBe4X8SObtNgweaN7KQu_QGM0xMbjYiO3XBJLs8s-mkG12JTwDaM5qLSpnL65vswOvg7UJ3urIIOfjRcO6bxhIBefjRcO6F3vrseU7Xdqo2Bz6Swl_Cke3Ml7s-duKYFGS9iT88NnWMiwft977-cyzC_i6GWizslyzC_i6Q5pF7LyzC_i6jRT25yyzC_i6JhfoRZ1ncZDgyzC_i6vK6yvH",
+    "at": [],
+    "other": {
+     "ohne-kind": "16-25,31-55,61-65",
+     "kein-kinderangebot": "26-30,56-60"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cat=familien&page=2": {
    "events": [
@@ -120,46 +141,143 @@
      }
     }
    ],
-   "inputHash": "5101e315b91de6554ef028c4b9ad4c0b859070a7dd3bcb9edcf64324d212022f",
+   "inputHash": "a115bb99b4fe2cedea77883b612dac1e3eebd079bdbe4ac1aea0a27275f3038f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-21T08:52:02+01:00",
-   "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7892e13d6d50fbb0",
+    "lines": "X1_xxawB7KFTzpqdOGt977-cGWizslQ5pF7LjRT25yJhfoRZ1ncZDg4E0kxS20jF3M5t39secrirLDJkvciLxtWha4U0IZhB_fkiv5B0PXlG2ROSyh0DUCxDL8pWYnjMnBe4X8SObtcrgWIw0DUCxDL8pWYnjMnBe4X8SObtO2Fstw0DUCxDTwY1XScvXZnJeXXmGQs5CSqS0DUCxDL8pWYnjMnBe4X8SObtmO7AZP0DUCxDL8pWYnjMnBe4X8SObt44jtxw0DUCxDL8pWYnjMnBe4X8SObtG9KzC30DUCxDTwY1XScvXZnJeXXmGQ4DK88f0DUCxDL8pWYnjMnBe4X8SObtWyieOq0DUCxDL8pWYnjMnBe4X8SObtDoNxDa0DUCxDL8pWYnjMnBe4X8SObtSIaoFlNgweaN7KQu_QGM0xMbjYiO3XBJLs8s-mkG12JTwDaM5qLSpnL65vswOvg7UJ3urIIOfjRcO6bxhIBefjRcO6F3vrseU7Xdqo2Bz6Swl_Cke3Ml7s-duKYFGS9iT88NnWMiwft977-cyzC_i6GWizslyzC_i6Q5pF7LyzC_i6jRT25yyzC_i6JhfoRZ1ncZDgyzC_i6vK6yvH",
+    "at": [
+     "19-28,34-48,54-68"
+    ],
+    "other": {
+     "kein-kinderangebot": "29-33,49-53"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.cvjm-nuernberg.de/eventcalendar?calendar=2&cats_as_string=kinder;familien;": {
    "events": [],
-   "inputHash": "e7cd839597416244438af391cacda19db3625fc01b6c088f83034acb281bd1b7",
+   "inputHash": "e6ec9eb07812f7eee3d787320812168dc2ff70f81d2b7ab87cf504ec8bdc64f0",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-15T21:55:19+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
-   "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7892e13d6d50fbb0",
+    "lines": "BJm5RewB7KFTzpqdOGt977-cGWizslQ5pF7LjRT25yJhfoRZ1ncZDg4E0kxS20jF3M5t39secrirLDJkvciLTfay03287xiV0DUCxDL8pWYnjMnBe4X8SObtvom0iD0DUCxDL8pWYnjMnBe4X8SObtvom0iD0DUCxDnlBpCVTWOkUuJmP5gTvom0iD0DUCxDnlBpCVot5bwzWMkEK2kj5VLQ9Z7lBh0DUCxDTwY1XScvXZnJeXXmGQgtm_VM0DUCxDL8pWYnjMnBe4X8SObtejV7J80DUCxDL8pWYnjMnBe4X8SObtejV7J80DUCxDnlBpCVTWOkUuJmP5gTejV7J80DUCxDnlBpCVot5bwzWMkEK2kj5VLQTKlgyPdiYRMPLGX_pvtX8dTHNgweaN7KQu_QGM0xMbjYiO3XBJLs8s-mkG12JTwDaM5qLSpnL65vswOvg7UJ3urIIOfjRcO6bxhIBefjRcO6F3vrseU7Xdqo2Bz6Swl_Cke3Ml7s-duKYFGS9iT88NnWMiwft977-cyzC_i6GWizslyzC_i6Q5pF7LyzC_i6jRT25yyzC_i6JhfoRZ1ncZDgyzC_i6vK6yvH",
+    "at": [],
+    "other": {
+     "ab-3": "26-36,52-66",
+     "ohne-kind": "16-25,42-51",
+     "kein-kinderangebot": "37-41"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
-   "events": [],
-   "inputHash": "9014d4bb27ab7dbb3157a73c8dd388cfde0e579cdb5bcae0a8ad63e084098ab1",
-   "dated": {
-    "2027-01-15": "ebfe88b867d0f5a277471a20f901165fd16c0047ae22e2658aef669979a8879c",
-    "2027-01-22": "9245e986509c6405c0eb9682b1223f39c012a0479ce5a7952686643b4ba37f2f",
-    "2027-01-29": "a5406f5d14df2dc0f9202cc37245663e9312bc66f4fcad2be9464b08ea061083",
-    "2027-02-05": "c427f788c71e290b62544e08c5c84cb5c14ca21e811e598eaf00d212953a8eef",
-    "2027-02-19": "a1655fd2f9dce8e87390700d621ab94ffe56801670d3f2ade5c1b63d24848989",
-    "2027-02-26": "960caa3b5f9ce138a6cbd5e61e34f1fb66c2150840d520957d9cc228ce90f04c",
-    "2027-03-05": "25c88af89394b7de509c6a1181bc4b50ec6dc949943b1e989c393a295ccf5ecd",
-    "2027-03-12": "dcb47ec78e288c57d9888483a6970fd758367bf9f0f45ec782a78e8260c201a0",
-    "2027-03-19": "828fa7faa73032a8aa582f6a4de87db674967245eb8ca7f7b36f6e517069ba70"
-   },
+   "events": [
+    {
+     "providerId": "cvjm-nuernberg-wuselwelt",
+     "venueId": "cvjm-nuernberg-wuselwelt",
+     "title": "Wuselwelt – offene Spielzeit für Kinder 0–3 mit Eltern",
+     "summary": "Eltern oder Großeltern sind mit Kind in der Turnhalle beim offenen Freispiel mit vorbereiteter Spielumgebung. Zeit zum Austausch für die Erwachsenen. Keine Anmeldung nötig.",
+     "topics": [
+      "bewegung",
+      "spielplatz-indoor"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.frankenkids.de/veranstaltungen/wuselwelt-cvjm/2026-12-04/",
+     "sourceUrl": "https://www.frankenkids.de/veranstaltungen/wuselwelt-cvjm/2026-12-04/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Offenes Angebot ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2026-12-04T09:30",
+        "end": "2026-12-04T10:15"
+       },
+       {
+        "start": "2026-12-11T09:30",
+        "end": "2026-12-11T10:15"
+       },
+       {
+        "start": "2026-12-18T09:30",
+        "end": "2026-12-18T10:15"
+       },
+       {
+        "start": "2027-01-15T09:30",
+        "end": "2027-01-15T10:15"
+       },
+       {
+        "start": "2027-01-22T09:30",
+        "end": "2027-01-22T10:15"
+       },
+       {
+        "start": "2027-01-29T09:30",
+        "end": "2027-01-29T10:15"
+       },
+       {
+        "start": "2027-02-05T09:30",
+        "end": "2027-02-05T10:15"
+       },
+       {
+        "start": "2027-02-19T09:30",
+        "end": "2027-02-19T10:15"
+       },
+       {
+        "start": "2027-02-26T09:30",
+        "end": "2027-02-26T10:15"
+       },
+       {
+        "start": "2027-03-05T09:30",
+        "end": "2027-03-05T10:15"
+       },
+       {
+        "start": "2027-03-12T09:30",
+        "end": "2027-03-12T10:15"
+       },
+       {
+        "start": "2027-03-19T09:30",
+        "end": "2027-03-19T10:15"
+       }
+      ]
+     },
+     "via": "frankenkids"
+    }
+   ],
+   "inputHash": "2d480148ed18da884d4388675da9fad0a2f5d3b985790cf1ce858644b0345ff3",
    "model": "haiku",
-   "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-20T08:04:57+01:00",
-   "emptySince": "2026-12-20T08:04:57+01:00",
+   "status": "ok",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "frankenkids"
    ],
-   "partsHash": "9e0be407217f2027e8342f7c1c10707cb08be4d97cfb6adc386b908943656794"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "7892e13d6d50fbb0",
+    "lines": "amNtw7tf8staBENQATwVd63f4QCVhIu6_hsEv8-V3yxJDvihfJ6wqjUSG4izi441BqOWmux9oo5KokAwbqIp",
+    "at": [
+     "2-14"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

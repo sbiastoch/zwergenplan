@@ -2,46 +2,24 @@
  "version": 2,
  "units": {
   "seite:https://babykonzert.de/home/nuernberg/": {
-   "events": [
-    {
-     "providerId": "babykonzert-nuernberg",
-     "venueId": "babykonzert-nuernberg",
-     "title": "Weihnachts-Babykonzert: Live-Klassik für Babys im Marmorsaal",
-     "summary": "Besinnliche und fröhliche Weihnachts-Klassik live für Babys und Kleinkinder, die Eltern hören mit. Babys und Kinder zahlen keinen Eintritt. Gutscheingäste reservieren vorher per E-Mail.",
-     "topics": [
-      "konzert"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "url": "https://babykonzert.de/home/nuernberg/",
-     "sourceUrl": "https://babykonzert.de/home/nuernberg/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Karten über Eventim Light; Verfügbarkeit auf der Ticketseite prüfen"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-13T11:00"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "23d74726682edf8fe4d136fdd5a3c36e8576318e8639e8f0e6602414f64316c6",
+   "events": [],
+   "inputHash": "fc1f725d7d7fe3d242dc067b7725cc01b4745b43bec296ace2b830fd4df31847",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-12T17:30:37+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-14T17:20:02+01:00",
-   "partsHash": "8abd2e55503a2b34a97db6ffb15b33b62b86a626e4b1b07e6f24d61ad1794298"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1553b5da42774a63",
+    "lines": "pQwB7GwB7KFTVIcurbprWngXXkki_aOnhpU4OnhpU4Xkki_aqrK4heNmY5CBSi1A8RuYCjMpb5JnrmChW-2-4unSVAVQvNpq2U3l1NZqsJE5n0-i0cHzlpqygw22dtpwf6wUqokM_eUxFhaFFPCKEbqcGWdONupAfat8ccPJ0nstwjqJjfIr1Jr4ASlHfgZp7b4XuY",
+    "at": [],
+    "other": {
+     "vorbei": "13-17,28-33",
+     "abgesagt": "18"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

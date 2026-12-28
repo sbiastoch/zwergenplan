@@ -2,90 +2,27 @@
  "version": 2,
  "units": {
   "seite:https://www.nuernberg.de/imperia/md/stadtbibliothek/dokumente/veranstaltungen/bcn_kinder_programm_2026_2.pdf": {
-   "events": [
-    {
-     "providerId": "stadtbibliothek-nuernberg",
-     "venueId": "stadtbibliothek-nuernberg-stadtbibliothek-langwasser",
-     "title": "Bücherzwerge Langwasser (12–36 Monate)",
-     "summary": "Einmal im Monat erkunden Kleinkinder mit einer Begleitperson die Bibliothek und erleben Singen, Reime und Vorlesen. Anmeldung erforderlich, Eintritt frei.",
-     "topics": [
-      "vorlesen",
-      "bibliothek",
-      "singen"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenlos",
-     "price": "Eintritt frei",
-     "url": "https://www.nuernberg.de/imperia/md/stadtbibliothek/dokumente/veranstaltungen/bcn_kinder_programm_2026_2.pdf",
-     "sourceUrl": "https://www.nuernberg.de/imperia/md/stadtbibliothek/dokumente/veranstaltungen/bcn_kinder_programm_2026_2.pdf",
-     "category": "buehne",
-     "age": {
-      "minMonths": 12,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung unter 09 11 / 2 31- 41 57 oder stb-langwasser@stadt.nuernberg.de"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-19T10:00",
-        "end": "2026-11-19T11:00"
-       },
-       {
-        "start": "2026-12-17T10:00",
-        "end": "2026-12-17T11:00"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "stadtbibliothek-nuernberg",
-     "venueId": "stadtbibliothek-nuernberg-stadtbibliothek-suedstadt-im",
-     "title": "Lesestart: Vorlesen & Mehr für Dreijährige",
-     "summary": "Gemeinsame Traumreisen und Ruheübungen für Dreijährige mit Mama oder Papa, danach optional das kostenlose Bilderbuchkino. Je Termin eine eigene Kursnummer; Anmeldung erforderlich.",
-     "topics": [
-      "vorlesen",
-      "bibliothek"
-     ],
-     "format": "kurs",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "6 € pro Eltern-Kind-Paar, 3 € pro Paar mit Nbg.-Pass",
-     "url": "https://www.nuernberg.de/internet/stadtbibliothek/veranstaltungenkinder.html",
-     "sourceUrl": "https://www.nuernberg.de/imperia/md/stadtbibliothek/dokumente/veranstaltungen/bcn_kinder_programm_2026_2.pdf",
-     "category": "buehne",
-     "age": {
-      "minMonths": 36,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzanzeige; Anmeldung telefonisch unter 0911/231-14320 (Stadtbibliothek Südstadt)"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-13T16:00"
-       },
-       {
-        "start": "2026-12-11T16:00"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "340697a2cc931cfe297d1aebda10ef695ad9fc9f914877f7a6f8b11f8c67b271",
+   "events": [],
+   "inputHash": "68a63dd302fd50c056c704c178c24ae456dede42d5e1b79cac152863df715e2f",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-28T08:14:30+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-18T08:09:44+01:00",
-   "partsHash": "1538a1345b41710bc1066230a7f9c5a9558ac1723ac8ad5efa4afbc498136360"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "de3dd7e939125ca8",
+    "lines": "RSt2iUio2jg3RUNJ5CP3m7e0GKw-c0Gxax31VPD3w1xL7R7GtfK5KThZxQiOBRY8s-Ve1pDVdKBVGuX-zrZv1HNeOiWU5RmuP3m7e0PznVw03n0bchrKyGwOi8WXtW9zWIfLprsNAfEuhtoUALlGsp0o78fBuofZTrcHf-wT4zVqt9oal9J1Fpytwn6z4IvWrjS3I2aZvKKXuG4CMp6iFcpN_F0gCqzvgIZLl84Gdk71dT8NaxZIIoCNk8ZPGa9QoWwk7qtefo6H8sTgcWrMP7EUGeTWTkR63foJT0NJ3osOZDiVBFmQMgWxJc9bm2R3jjjVrdKyY_yoh8TW7CUMnng5bN6wywSTU3ks6-ktODKAaybg525-_C52qMZhounhuKYFGS8Did14ik_4f9ocaPzfGU2BOJOGsMWn08iYfzZ355WouE-V88rIJh_K_EFKzzOngHyzu7FtboO4SWfY5DMI-eqzmY5IphiiCziPr66n9PfBff4Lb9fxDaJLBKTFO8kRWKiS7Lm7YOc1zQQYNpzTj1QlrILY9MbaSa-21OdvgQ7o8z-Y25lUV7AXsNNzy5y7t5G1yMxHTgdAhW1xQcKcXoYWPGhk48ij5Jm4Z2P02JfPtTY9N_uvce6Zmlmjtl6K0FgORNzfNLK74Mv577xMTKHIkjYuAQGs763h-TNgMJ5fr6quo-IdXlTpkNN6qPG2bfZj6FprxtZ2HmC9RAVx0wjnsIc7YnWI2xGumBuT_PrJkzMIRHPANDKP2QVriZKW9tRJS19ZevkDhfC8Cah8NQCXNJYm4lqEUFBZSJQ8HcoZTXIeMqmBwh5KHLWmRs_N0BA2OP79DW43mW1hjgojXjc9WdGz6_57Ut6AQo1oGYUk4CRHR1fHyeUtQImayXGs8Qq6ucZFhA8df9mpQEpG0XwGZrtLf23eyiJpJGf0zGGWnkHTV0nZDV_mj9dJW_lLyKrEVoxBfOFLhBUi4t0TP79AcdgStm4BdeyAYgiYuofrRJS19Zs9d0YZRvOHmtSyJ3d9qzmY5IphiiCziPr66n9PfBffNJ3osOB1fetz77xMTKHIkjYuRIAMwy2B0NSJNJ3osOGNkSIgwkshN53oLDbrpHRqgJoj45uZnSI2DfH1zk5R7y0SfeYhHKfKV-6KQcm-S_eLhgkcAMS_knmHEGcsSGW6aex2q3Xq0Hb9nje1u8OVlC0dhtj8KSeWI5rXsiuaao8j8GLrBB9qxvfKabAXP8PYkS9Y9H8mhSWUZZBjTb7lPkPrIlZKa95_9DUpaQ5HKBFasGbtmrTPBM-owYRLaxuc4i2TVQ_3vrrGi_PJmTbS171I7k8SDBPQWKdvk30fpRLjJmWJx0otl32icc8SWTrhWXwqfntGNo9qoko6WnlRlIUm2vLJGwdk40CWrX806uODdXDed7IY0ZKV0mUTEFxrrPq_YEHGvWllNBUHX0GdYoRZsU6EwF4fnBmywoA3Lx7CUMnn_cNDqvf2c_Z8Jn96Rcx-_K_g5b5RriM-bt7rgv9czKwoA3Lx5_bAEXphiiCziPr66n9PfBffO3xbJhmyJZBRqzmY5IKll5N8jc5DWyd8TvXtsp_Dr154mdOOHt4nZ3YgINU_DSpOXJCBzIfDNJ3osOeFRpuzN0RaZJNJ3osOPhy8pvZVWRfWHSWmIB1OdvgQ7o8z-YDn4qwUXp-2fumAKrrBIL4oswaF2ZoNhDY6rN4O-A4ectNHEVHMrUY_eQJpm-UA93CKdd3q1y6ItUijeb4FwLP56MSJrnmZIZ29OknQiQU0ZBGQdjd3EAvohC5LEEvAltnRZKvyvhowsAVe9LlYtePzC8Q1lsVoRiCBeFYTyVI7x45DzKBwDmjotxALgROHlXmJgP58ugxFQwzasQi-X6NrVlkbLzz5kUDmFEl_yfrEbCNj123ikRmPo-vN-Z-_Zf9wGZQe-te_hFSPHriKKDMtkFBs_5N0WjH4FBbjq6huQPxPBSWdMPYxovoasXAHbCNj123ikRmPmBwh5KHlL-kAyPnr7g0fBZ_VgoMBdqGL-h9QLnF-6_KdNy0LTqFV0fpgsQ9OLGJCMs17EQB5NDtNnduRNwO_opeI3xYsLMdmi_wR2mvL-5kdqzmY5ITIlCue0PG-kzF2IPChkrqIH4oGia-Wv3FccRfOxXObsrCeKxIbQjMIzYmOhD8a7Ix_lboFuwQil1WnDtr0aAYkf1dBY-ySAzfQl7d2kuWBIArj70MVI-1I6HebpvyykJO-sKyNio63NJ3osO5FOENjv2wY7b0GavaSTpYGMgNJ3osOBiLMRhphiiCziPr66n9PfBffpsG7ZLMdxisUN46JiFrbNWtv5LXRu2pRUmv8cb75bjXdfMCYfdTIJLZK7cWQGVgeJ9kJ0riT171I7kCBLLFmPEQRocz4l-BontFsxYne6MicIYq6RhS8tU92rqFEyxmgpWyG-9yYyA_PYJ-KLl8f61EZFdolJLchsfFleQdPHII5VibCqHFemEZayLsdpXFqH5buccG9UAahLytxhwwssSDnRMRz7E4HzsYIfpxtZeNMMS3kRwxjUukzjBJTaIWDL1LlrbmgmOWRVp0cpOgVmCTLDmyEqCxd8Z5A0wC7f4t3WHlCThcQmBoRRYHagxt8WdTe74g05ZfqRHfR8yPoTi9SfV1NydDxAHEWHrHXNm9LZw28xptFBjKniIrVrJMq9F6l_x_3zlKmbuLTyHRC6fLcrdKyY_VtqFujiEaVwrwoA3Lx7CUMnnoZT-eFoAtoTxPuckD-ldQrQeDn4qwUpTkJm1o9N0FS4Y9zAPquNpCuoL1NaZja-Uy9XWyTCB0hBPwfHYV67M1OTzUUSkTcFTbWxwgLOi_AuGFt2MKlkHW2X2BnPiOeaoLYSeNJ3osOv-azFlWBihbezYM2uDyl9efMNJ3osOma5uD9zmiT8PWbKh05R_CDczueaYL-qzmY5IphiiCziPr66n9PfBffT8grJq171I7k0t_zOVMKScwy5hbfQyw2fU3x3tiDl__bRCgutF1x04NPFW89XFrc24qItwQiEv0Wk5uUeA9hdOyqkunslemI4YMJgdyOPU0YHR11R97ptIzsVz2BIrYib9Z2mUrsk7G6x4z3woA3LxuqWzabiZ0K-LZYT51uEWc-Ryh8oORUYvqda57JZvKkglz6iPQ_1OfSdjnHv1aD4DtsPSBP5nmBHe63cCSUrL1XA3-cbCNj123ikRmPcb3S5Ur0EIL3CwpXDLgKwLEi8IVzOvhoDlEam-BhWYje7mbGMmyUbw0GavaSDAmZRrh5n8WlELVqsM9jcbbh43KLnDjCXGkEtyF8vgGdYoRZTpYGMgkpqM_LzQqphWUA93CKdd3q1y91cY8Pg1Qa1Y74A4N9UszLkxC2Qt91DjNf-09o6plZKhWwAVpjGqzbbc8M8yCJtzch0B_wfhReCALia1HUMdTXVQBhEhHVpQozhraHKWtbMB2Rm0-u32W1YXAoOhfZnGUEhuNJ3osONJ3osOTHkXg9AgUrBA-n5oq0nOk6THlesLeKGBrCm-qzmY5IphiiCziPr66n9PfBffP9ujXwa5sykHlxX6FF7CUMnnr90wzGV9btAL8fBSAwvkBcTDZELeDxyqqPhBJM-zR__mM83hHL3TAjiYD_Qq1LVidb3ZWalGPdJgVfGL6QPBUTJxVkRY-zElHYV67MimsSPfr2xCEqbGnqDPpB3F6Ljd_l_GGY5WCZWOdzXMxHp8shHIkjYuB3ssb0D2MI1iXfVBMNWvuX06-a_JaIgon3e2Pc_stHlqn7NAIxhB8tCOn-Wr-M_9x95scSZoszN_8UnXQZUPbaUelgZlu6RxD3ZomwEKdPPwXWKDRxwoA3LxkJFvey27Y6cSKsRwCeJVtA3KtGuc-Sr3FMqPLdAZiwXEjuox0t_zOV9SfV1NEIig0rJjwioKPRfbJuwoA3LxhSeokeqzmY5INJ3osOrdKyY_1QbCIoapRHYE_hdMqRNJ3osOSe0Ao4VK1qoIphiiCziPr66n9PfBffZznlBbubvaSTGNRKRXsAfbo-5DaEhhTcMCsi0hBPwflXQL5CT9aluJ5in6ZZxNiv12fSxNMDp8XG7kylLyYNO0DjvIernJutWk_JpVR9xT7rKmHpia0RodvcK-7jzXNgUdjgJVtA3KJLx68bzkKzSUKpvx7wXYY2yplYfPf2STvtR0PALg7V1k2QW2zmRxRaZdZ4zjityfqZ-3bBq1lUF-eJl84GdktPuH72dpEicAZH4HxJiJAvTNzbpVEPBzMqczZ1_YqHOKOVRrxv8xYFV5MNSbTSlXfASFokOwAXBRIUmoMKh-akUndrHbvvO9Lx-q3LrnTG4r3EOVqfJLx68bKupY9gCZDJH877xMTKHIkjYuMEKEXurnTG4rJSCLKQfYrovmiJAvTNPK_-d3woA3LxsX720ZaZxFdcliypvfOK0JiXJLx68bfv2HlmSIhuTeaVEkcKeoKl6TZDiVBFiQtqJfE3JRgIm4uYeW_hdMqRNJ3osO8TEUz1CkSB5xqRybaSssG2jE2u7I0hqzmY5IphiiCziPr66n9PfBffRSNUDx335AXOZDiVBFGhVjHXeTbpjMRqxfRLx_OrF7msspd1UyI4mF4X80Kp_VK8MDtIi0cM0vvD1Teki_paQ_513Jvi80YDI4BehQlK0nmFDvg4ZEkQehjQHZkmYmJ4Q0esVW7-rSCb9XpmqkUnSCaz_aymJuzfhUVa-2f0TG_D1DQQ5zevVW7-rSVXZ4y7F2E43x5tJbVtQyS9tKgDUc5Jd2uvbYqzmY5IphiiCziPr66n9PfBffA1B7JskpqM_LzQqphWWtCzjA5F6ytE-3P6QgTHDvmlG7E0sjs_tfiQbQuPXVTpYGMgBo88qtzo9on2tB3IycccWZUi33fmTK88mjSk13X9XSOaEP9ITslZn8QSpQgo3niVbfwC2ziakY5Hpa1ZsozGgdjll02UfNoFccWZUi0U-qpsBfMhPwDKgAg0MLvhdhXEGZV6Tj7Yi7Hh5msCgtQ0NNYLSOv158OMyT5b0F4n4OA_vGqrfaAHXjTPb_fvKZjXPA7uqJX8YZTYs1ghx2235myUzdLhxT5b0F4nlADxshLs7rEj10_dvIO1jozzL0_Wfp2UAxZbNoZkMcEnEvGG7C_c8in0y7bm6x5eYiFE-cwa9ttAC55EePGBi5_6X0Wpb_FmQUWAhRFY_LJiTGJZAd3D6gvNNgUdjgJVtA3KJLx68bInJMOgXYY2ypx2vEuq10_dvIc8TB0HuozLlDHSXaIXBDF2Z-Xfv5uZ9co490IQPuA710_dvIKTxQ_QSbqCy7JvklZqBSFhZkh1n8QL88gx3bVLDtgB-MNRZTx33aF4Vx6NjhI2CKYN4TUzA8PREu2_zdLhxT5b0F4nxDJPmuccWZUiqE2R4aDhLMj0Sy0XB4tbBLibxM0m5QmU2njWsrybrytB3IychA5IkhuoxJIltB3IycccWZUiDFtPRWEXXHch6CoZYaf0nd9bqAxw2TmkG1RVzdLhxT5b0F4nk_IZdWXqQiPP_2cfeNRfbtMljbLsn4K9ihpjFex3e-KjbEU-vwkToDGARcF7TIiq3oKKfAaKbS6M1ZmYR_uHFpzkX25osEp5RoCh3VqzmY5IphiiCziPr66n9PfBffb0tmEhaxowz_pB3F6LD2XOfK_G6VjTIf5ZdEZDiVBFaosamKghLkI5Mg42XvTrSifQU1AqPAjNpJ66mnueH1VDh2qEOASD7L-WsE16G5eYb-kf8Gu5y8yZ3tb0NsOOvbEVJt5mEscwyBg8w4QQ5zevLxw0eRup06enVLV58PS9NxPfJQD8MA3jMOjQIVBkgsSe3EFGcyZ1A_DXxU3mDUpKllP3m7e04O-A4eGS-yR5Sm6qCfvUgUTy_SYmhrrKcyL9nRiwWR9zoBWZppQtumektYOvWNI4dR10_dvIRUNMoDSTKJ9eSRqOY9JPSa6FmIQYkTxTt85Vb04sx35sknjDSs_ptVqzmY5ISTKJ9euJidGnkk4PUsIW0JTEmnueH1eF8-x-PxNY1MfrNceo9IfgvhzIVjonJLMPdLKorMjj9Ifgvhrj-_5iphiiCziPr66n9PfBffdArGnmo9L1WTUXl7SfJqGGFK47FgBoLxw0eRLcqr3lU1-jDXicZnRDZpx37ERjDOV7bXY-kzccasDL7QxKmqnrzxtANdGzf6HfiEEV10_dvIT_IqCPcU8oSRSTKJ9euJidGnLYWU4_k2p2d7DuoEhR5BCuiZ10_dvIYVvy2TUbD_SfbTDnCWXG5jeBAQrxkTYXcHSRtnI8fDK55G99xfiUe05K2hwoDXZEKy41cLjnj8xZpHpyia6VUiw-bk5rDUPOm_V22X9IfgvhV46TI5nb91-t33hL-wjMawa0wrwJYwTYiRwihgQWRyadcCWzIc3gn5H7oZZHZDiVBFBwuR4IlxRQgKmJfzvc-RptosPSi-2VEdZ5FRJdButOBhfx2FQWK-jFXY_Sv5QZ1jJeG6CeAzXHg8-Bn2PFK8W2r8W0qxe-By-uOdCjiz21dm6lL_OhbviNJYtsK4bQNAYNR3jmlouQhGXqibcQ8eCpfsNawPZmlNY492530X5DMI-eN4PwaOwjVgaeqzmY5IphiiCziPr66n9PfBfft6Voc85Ie3tRqvjRPdiM4E9j9yCP89K277JGIgSiqjg-bbCAgkpyuri4SoFsfb5fnM_isL0hGiH1j5LXi-5kVU5JPRjLU8nNG5z3l30fn5Alb8dDIhFyUZytY6okHpSmiIsS1W-X_5_pW-oWKiVdxMGPT8KhDvzjYQHBQOnpzNvsSH3iBk26ZSWqGVE6kuDJwzFgJ0A9ezSoDyTrQdm4Tx67KQRn4iknvTrNmBWImr8ni7-DqIegJem_V22XSdXo4hEgzau0m_V22XxGgH4DQ1khec1neZAyyl5X3IiOJPBCPOh-a7a4lSVdG-p-wRvykS6H8L_lF2OlrN_8aCg1gB1MSNlVDGSz9KdCVLU4knvTrNXkf-IQEDpZ7CdCVLU4knvTrN4S-ALYtMQCJykX9x-iWij54bFfVZPv1MSNlVKEqAjq_yBatXKT1zMU7yPYDgQA4l3w3WhaqIiHkADPOhPMxMdng6wCtmccqQFfUQjjOUX4nOrBN5t8qB7sHVcmLST6X5xKsIqzmY5IphiiCziPr66n9PfBffZwZxzZgDsfKsbXY-kzeXMLwoVdANe_6TRTN7re2_ZnCQAQbvdCVLU4knvTrNv0mfke7O2_M19Fkeo7Vffi9SCKJTIjEfP1Jf_G5PEV3st0YwOdM0bosJZ_HykEkpl8dmrqCe_mFKcl1yBQHjRqZg7mkR3nvCxvrOjPkj5sjs_CImGYRjLNU9qpfRo0WUMQbU2G99jzGsQFb9nD1jZgEG-E6G2yDzv507zaCvm4uYeWmJfzvcJVtA3KgDsfKsJf6GAl9qAkJVRsMM_fE4y8cMU-KYgvKhLHQY10_dvIN6X8betfLTSvMAZCRBCjOBSN71RcSO0uMUV0meggMZdH4Rh1YI-5cdcmb0OnYLvXOPJrqYpuOfSyPIXEMIrU9A-ExU6BNzu_ZDiVBFC__wZrNXkhCxhXObGG1MSNlVu97OmVKRwabMrs8a49knvTrNlc1_ubN_LG72iJAvTNIsUD3KDUlvzGV46TI5piMtIMWeGXBtqzmY5IphiiCziPr66n9PfBffNRNaqmVU5JPRJjJykLuoxJIlNQCXNJD-fNGGqzSP5F7nHQ1frhr47jBmVBg-YERxouXvgzVzuIuiQSN29ZwrChqgoJohxkwjU3apoUJuaE0Ox1625r9gBQ_uNPx6ED10_dvItk9MYUAOLWIcqNLk8pNxhlCWMWeSlHZDiVBFDesJX30iPSAsNSG8w1Boh6OeOxjpRJdSPcNbygwXK_EyodMqXFRtoMxMUehEpf0JNnaSGg5jPxNY1MfrNceoeOrhBFxnztYBdNyjcgGSIvXXMCFGnlLaqOYfpV4rjsqRXmBgAIyT63zNTO0w2yQQtrGHnhg11imLMeRlMP7pEBp5eDJLx68bbHKOuu2434LfgWKV_piqrscTcRpCY17vuxfaPBTZvODGuo88xdnY8qGGIFk3o6ZeZHrxPILjfzVcODlc1_ubY4PO4c_mqv0L1BPtDJwNQfm53vVf5wQGLpjwF5YKYkqg9nO361gRDsYktgxYqzmY5IphiiCziPr66n9PfBff6x4z6KzkKzSUKpvx7w6pCfFkUONiXdGUFe0QryaT-8Q89PlA1J4Qgej62bDU1rhrgHTrSifQU1AqPAGT5xtAdJoQzX7pJe4EaLOw00Qs5PC4YvEFTI1FOs7BatdFPjuNVu8Ep1Dd6WxnHOhloHnuhvWJE2-PGOODyS3mViPcb3N69vmFSQwEMuTV3noDj_wMu5dshiVJzYgwLncjYG67wNYsrhqdNDp-fkFjRf8GtAdfSan-612JnpmJfzvcNQICQ0sx4bUnJLx68bRynss45ss0Kfzasn0jMp4itavF7l44ilAWdcV46TI5jfz367U09xPQcYvqCKtGp4mwimE1m_x6215ip-yAtJ4pycGA7UYBv4fzVcODJVtA3KgDsfKsAWcF0Om4uYeWfzVcODmJfzvcqzmY5IphiiCziPr66n9PfBffGcQPIVeif30Ox2ff0shdMi79EFBZ-XOiinVKpe5jmEnEZGZe3XHNCF7rkMLscBnAfFxyOWG7_9B96yeFRpuzT97XguRNzfNLvfnA8k2xLtrRrZCniJwSaR9m_sx5R025CJvMUyFUHNgSl8fUxvOsV5TF6pvwqFlyVN4KETMDYuzlAV7uasH9PLFydGb3FA1LltJaQWwK7xcktv7Hq1eyOOitqXEG4aKnJ-E2vjfWYJTkfkAoL2yXTXDklwhL0IY5LMQz9auhsVeCzLTu3eLN8geLWvTWpur7z9gKxTk0qbGTHz2btIoUtyNQ0jUTWqHXWkNVhKVLWVp5abC0DAmZRrF14ASXAyNbiN608ozg2mez2OnkwWkYqulFS8aIAYG7AgpB0zR-8qbyF7SWh0HZ4uLXjXh0KStNBNlFlopM1C-r1VqOZJgSOpht4fQwXtqYMP8MNpYLEJOixhuQBV0pF1glM2vq4tyGD42Ue38y2FIufCVgNdbCxIzoHpM6np2mez2Os9d0YZRvOHmthuUBSWqzmY5IphiiCziPr66n9PfBfffzVcODqpt5DUgQvFcB6d4_CQ6p6fm2A5Lf4WWKibC8b3MbSF0wLV8SmlFH7Zb4GGSu0b6CAdmmIig0cg_UBKfzVcODpHs44b3oLDbrpHRqgJoj45uZnSI2DfH1zk5RnxQCWv1d4HdT_lOHM4F26k5LOiwsS96mkcIqChQZgm_w9NRctiwJJZPRGToaXu6dFWWkd7rWfKr5uHQ_IlWFelhkN94DF_fnKeb-Rnj4KQcTe4dHZ46mONLutPvrEZChS1e9Gg_Y-tXRraqOuA4sr6ChS1e9p_yioPnCO7bY0jUTWqJxw5G6ULXLYEU2LycbccSZVUXVPH0JgxQXIGWkd7rWfKr5uH7FaS0ksegldb9NnF7MVSgF-C16AmjJGBFVY0qcP_HvuA4sr6ChS1e9hRwwVD0jUTWqfz5UPaYIA1AH0uR-6Is8pCKzWkd7rWlU9G0p-fgvgXp6K7A0fbxbthgPGGVcfzVcODxiZNz7mQYDQeAgGZVxrBtCaxYUXgt0Wkd7rWfKr5uHx1625rfzVcOD4cu7NoShyKzgemz7oOXM-Jtazsh2ga7ImJT7T4-hCalbJU-cuP1v-f5tyTVn1ds0BFZ2bb3V5hUrlt7l0K4Zx7xgc4cazuFJRNALiOBp2QqAcNAncKUBto9suA4sr6ChS1e9qzmY5IphiiCziPr66n9PfBffemG1NwT3akEHe6ILAKgFTQ8uYjGTzbdyDhJmEWhrAgSVLRVTtBDUKm2yhFfD-ujxdkP8FWL3jQHjvc9jX6SETcVi6oQkV2A8pGXjfxRX_aWo5gvzQPTNS9hNPmPunQBLoqGWkUWyDiobm2D2cj6JUU-eLMofnU7NMKc3p0ytwW4zon8tgytu5S7swPzODGmE3NAp-_RZTM4mIrQYnLkQK0GPwOZoxFW_Rqmm0HjwlBrQKYJ7u2OKoq2yB_VQlfoGsK2ikI65OLaa2ejHJMKGU6wqp0t5kKYAt6lZc58cEw0NciN3uk__JZnS7_uSS5mH-3ukUzFGE9rqkhMsWwnAXggOnobwAli-9wORErHisuBcZ2ow057U__lSpCJCRNNPJCRNNPJCRNNPjrpwtOL2OhBjQrKl24JvxTGnQBk1jyAwTGlSWe6rGKtCg1jmE8R9aS-2KXC2mCTld_yUdt0GVoFsKE39HKXCsjZ7l_dKaQwUiwqvXfr4kZeq-zNhDSDROkXggptL7_yUdt0Gqyltj6dXBLHnywbtCS1hdq3Qm5TUBtE0Q2OhV2_V2uPo-zFajxGn3707PKZpezdhOfVPLNn9AFh2j8ZNFshiXy0p3qeNP6-0EMjVv9ocP-bOaLqFVWRGvWO6wFtPYLQAjxHAOPZuYHMY31-9hpF9sa_xgmz8L7jNfphEqtbE7wok6DkCDu12HjlOldwpQxl28NxYPp9aVtYLLZpAKfwYHd722sv0TCjPtqiEHxSlX-E_8zQJXPjhRMIXm2vOgGoS3bZ21PJQL_t1tx0k28H1zwHqO58PwwsqOc8rA_-WoS4jZMHceGsc8ZVZLFoP0OuKQNcl1Z7O0d5yi9pxjPtqiEWYzeWy3FPf_zZRdua2EZ8baiHMUZ0CFixZLDspCa4q8LnPYoJLWfTRg2azLEpKbuHv_RCqjY-KdcIpf7KoC_NO2GC0Iko0U3ok75o1ijl2Ox0afO4g-ul3idRUowhzQz3FajR_WAssX61cAZNFTD9zW7YTz1BRY8s-BRY8s-pCzjuXD988jfT4cI9VphiiCzWmhfV-9PfBffPZFPk075rLG6ldb_XzrufLt8O0BwvFyToqDGx7BVu0EKwL2H1ZvRN1P-oj8EW1gkHxf8bBSmvkaYo5AXlOAiVzKbLA09mismAOlUKaF7idva2vuJ_-7G0Ndj51kwhkosrFNTp4kGxCxSpeL3XYK8hfBRY8s-j7MDj95NkQ22JK8UhKBRY8s-XZcXBGpJ_M63Hmu8yHY-37ug9jWEaUGuNmaSPBF3Tss8tXsB8vQFmLNb_qzX8fELwCEn_4rNQKQP4R3HwCGM7twzZD9SUkS548PP8fncSqlzvbw-lRcsWxJkgngMXLl481HQ-A9gunJK8UhKJK8UhKHWxaLIXYK8hfAUWQZdwGpST6XYK8hfHWxaLIERI6SnsWQ_lTrhjspIg2wVIvmcJOdKfcU39RsUldn7suEQa8OkqLakJK8UhKXYK8hfc0dctAJDrzonYw4F0B0AbzL1tiwHIAdomqj5bb6d9qUz0ztxo-J0dxnwzMnNHvwhBzwQDfCbo3QfN2s3W4NyLB4rZnSXt9t6XYK8hfphiiCzWmhfV-9PfBffRMtzDEY-37ugg5UHWF5EePGBXYK8hfyjWHWPF9rTQwDy9_6NIrTOq0sx-BFyQYEDyuALlCFmjJ4FRUG1Zf97QFHJxkkIOTk_pf7BlbiEwa_2aWuMYq1_4cPz16-PmGfU1c5iVK-FMuoBTXkOdmodYiTmL9u47kydq_ytdVnzuULBjWtwwagLcFFXtfBRY8s-GA4SZ-LcuEKOP-YVYLBRY8s-pEYmpSLGSOcRXYK8hf1LeFEKwSwamOdISlJzLgOwlbqwEx9TjHXvAtWuwNRavA4fJv302SmL5CIHT_XYK8hfczMR2GT2AKDgbzwdN0Z6IpH1B8ZL3Pz7Xnp23qmVtpitwD9e13OC7F02SPykgobDUaiYvW1YxDa5FJI_2J_D1m06OSoP9XZ9Az5ftDgjBuidLE2WdwrFGo-Wp9gjqXnBuUaOqcInWDstD29O40K8YUXYK8hfyjWHWPce5Fo8phiiCzWmhfV-9PfBffgReGrRPSa1O6oTH4J0mpYM0AuiElxkmZvLhiNrHpLWU1UyVN0s3JSzP6l0B8nCqgeXKI9Ku0fGKORldtJFOCOtpp5j7eaP42FaOTuBfvjmYge1s70HWMs2H2oFfhq7gt_bKFzR3m4WiL3krreREer8XYK8hfssrm9roqVYc6XYK8hf_re0rJd6H5q-sWWP1o_Uksg9bDw-PBbm5i4yDcGTaZiJms9J1FFMPP8ZsYXloQ-1MWUOpGgcoHo3H5E-PqZf0w2iUyx9DJ83WO1AXCXYK8hfEsCo7yPSa1O6DUsiSEueqsPFCuB0pdMqlIe7Bfs2EUVcH9BhzXFQPAhkQUZP68fiMgPSa1O6dzZR8xpjwx3o0uykNdsrMCpFA_1d9DlD0qdkXYK8hfivnM-U4idMs_sJpdN0rSMXMXPSa1O6BRY8s-02SPykaAr8UBtlR6GGBfIEPZitxnCWBRY8s-logx-yBDmUmnu5B6xKZJn85kaW-huz1MRVnmQY5-QrUQqTjfttYkiJ3dTU1as3yoK1nukRbygjRU26X74TC4AVHEwcUFsrgRXYK8hfXYK8hfJfwOcJphiiCzWmhfV-9PfBffMUiQVuJjq8e7ZTh8Fc05cvsVH6aZqk-9PdAiiAqbZdlYDLUiFgROcBdlvCWNlAr5b7w2QfhUYrtkbrUt_Q8A",
+    "at": [],
+    "other": {
+     "ab-3": "55-64,73-78,93-98,100-148,151-169,178-185,192-256,262,264-290,298-378,381-398,400-413,415-483,485-488,490-494,499-750,790-797,847-857,860-928,951-975,999-1000,1008-1013,1026-1032,1034-1068,1084-1111,1131-1157,1164-1177,1185-1196,1209-1217,1231-1271,1278-1288,1295-1318,1324-1349,1351-1374,1381-1389,1429-1438,1465-1475,1477-1537,1545-1660,1750-1980,1990-2111",
+     "ohne-kind": "1452-1464,1981-1989",
+     "vorbei": "37-49,759-762,772-789,798-846,858-859,976-998,1001-1007,1125-1130,1178-1184,1197-1202,1391-1419",
+     "kein-kinderangebot": "53,1661-1749,2112-2125",
+     "ohne-termin": "85-92,292-297"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
    "events": [
@@ -115,6 +52,10 @@
      "schedule": {
       "kind": "dates",
       "dates": [
+       {
+        "start": "2026-12-17T10:00",
+        "end": "2026-12-17T11:00"
+       },
        {
         "start": "2027-01-21T10:00",
         "end": "2027-01-21T11:00"
@@ -148,28 +89,26 @@
      "via": "stadt-vk"
     }
    ],
-   "inputHash": "a0399adf348028fd154843e489dd7f6db34b970c52dbde94810fd6e5da5bbf02",
-   "dated": {
-    "2027-01-21": "63ef174695dcbad4283fe12bcbf92ce0a545811393aa9cd061c86cb9f3931694",
-    "2027-02-18": "04f7edeece67f46303a1fb85ef1ceea3b04447ae55eee4340b5dfdf229f02e18",
-    "2027-02-19": "92f5d2e59cd0ce841c19a552b61072d1a429dd5c43acbe31f47f9c640e49522c",
-    "2027-03-05": "e9f8cafa9dbdaa4ca970a48e1df2f4fa82533015087b7540c0ec8c317e5bdc13",
-    "2027-03-18": "08d4b88b414d67dab95dfed10c563412d59e789d4f92ff01e08754b452d6d041",
-    "2027-03-19": "84df4f5ccf72fd475ce0decade6d92c137a210435713f9c37ac627c5c3356309",
-    "2027-04-15": "c60dd0669f08385461769e17f0abd48f3fe0c2b783c38f83e82dd98581ce51c2",
-    "2027-04-16": "5c07d2271780dc4480376985f478b631401c56fe015235cd12e8b702b607a4af",
-    "2027-05-13": "a898ffd41d1ec133bac590d62c58058b04be36ec7f8e50bcd9420dbc68044b6b",
-    "2027-06-10": "e635f756f5fd1e8af3093888786fa21ed1d973cdf04a59d7f29a41cc5fc853d5",
-    "2027-07-08": "79999fc7fcca8eeb0ee4420584b10d29709ae0e5e85ed4f760175c0196bf5fe7"
-   },
+   "inputHash": "f1c1efe56a4f10a7e7e967bb4c3d1cd754c78d679be6890c27af9e451d8599d5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-22T08:58:50+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "stadt-vk"
    ],
-   "partsHash": "a938f803e44cdfe6d3810540ac4469e63ee203e9c3bd89a6bfdd8ba1e45f2713"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "8ffb60f19b5235c6",
+    "lines": "oEhyuPQqAhj1CSjBlcv7YD11I4WUC_PSoepAoyoGcYtSHLt7UsavWUYHXsr6UykLw5bMFxNO56-iWxUjH_qYUykLw5ReRi2mUykLw5yT1r2R",
+    "at": [
+     "2-10"
+    ],
+    "other": {
+     "ab-3": "11-18"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

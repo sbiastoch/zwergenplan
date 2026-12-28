@@ -127,7 +127,7 @@
     },
     {
      "providerId": "musikfuechse",
-     "venueId": "musikfuechse",
+     "venueId": "musikfuechse-fuerth-innenstadt",
      "title": "Musikfüchse Baby I, Di 10:30, Fürth Innenstadt (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 4–12 Monate mit Eltern, 45 Min., 8 Termine Februar bis April 2027 im Herzla-Laden, Geleitsgasse 4, Fürth.",
      "topics": [
@@ -188,7 +188,7 @@
     },
     {
      "providerId": "musikfuechse",
-     "venueId": "musikfuechse",
+     "venueId": "musikfuechse-fuerth-innenstadt",
      "title": "Musikfüchse Baby II, Di 9:30, Fürth Innenstadt (ab Feb. 2027)",
      "summary": "Musikgarten für Babys ca. 10–18 Monate mit Eltern, 45 Min., 8 Termine Februar bis April 2027 im Herzla-Laden, Geleitsgasse 4, Fürth.",
      "topics": [
@@ -675,12 +675,34 @@
      }
     }
    ],
-   "inputHash": "9c3f3a0f7773720f86cbb5adf1c4baba5cb399cb6fc10c802ea644d63fef26be",
+   "inputHash": "0233032a7b1f86e7494ed8d167f8819382501b5396128d8c026dcad34812a413",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
-   "partsHash": "934c3dd4db5beb92773e1e4b19222db4464586cc4e901262f24f1cbc915a47e3"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "e9572b60e5b360a2",
+    "lines": "OBTmUewB7KFTIkB6R3AiP9SDA3Tth1kYk-N160AsQQKUnIfQD8lvoHDU16zjE-sGb8mLs9oOT3yy9PFYnjGWiemTdj9BbLUqD8lvoH5hgjbRbrgYklDOu5Ldl0q46dGrUSvbMnHFSo7WezetZ1lXRa56wHhmAdK7Jm4KkH-55xc_-_qtDgx-DwK-4toeC--d56wHhmIWxKYFGVvrFR53IVQ5hDGtz-KeOiJt_dyMwrT2-OeeJgTLbb091jfPa0qBHOcJTl-zaGk2vDSAMiAM7WezetZ1lXRa56wHhmAdK7Jm4KkH-55xc_-_qtDgx-DwK-4tGikdZv56wHhmw3Bp50QdnfLpccGLXzobx5nvxKFJdQdPbN9qnWRzQNCAEs4E091jfPEEts8AXCJ0MwSE1leBMnHFSo7WezetZ1lXRa56wHhmKSfWLohI8TnvIs64FDWO-AOG56wHhmzzLFRyYLZYSlSC53DU4ojLy4FRIwRDS_GAxPIrv-i0jSEcqN091jfPTLzY8kv0vENCAvOa6zSE1leBSAMiAM7WezetZ1lXRa56wHhmKSfWLohI8TnvIs64FDUQA6XF56wHhmrn5VjZipyi1SykcBEck8iKT2ETUw7qHgjEQJrCHUI0TYXaia091jfPMNSny1v08KPldbN5BKMnHFSo7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqPrFYz_56wHhmTZ2ZgVBK4cJLP1f4xZ98d4moatjeEQSAjxnCh3B0ecMwfdHg091jfPAblgR9LIybvjdbN5BKSAMiAM7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqW7R6Ke56wHhmjRQFHlYiCebuY41LIl8p8KT4WBYsLZNLLvfKOhgv6XbJHbXw091jfPsId5FTfKzArYTh2lDuMnHFSo7WezetZ1lXRa56wHhmAdK7Jm5xI73vqtDgx-m2RKBjNJPtSpCJZW8J3-S9ns2JKyLeusdi3uopMLrQbFCi-fwXxaXl091jfPuxK_7Kri84-JhWeT_2ifzn_dSAMiAM7WezetZ1lXRa56wHhmAdK7Jm5xI73vqtDgx-RWZ6BTaI49DY1X1es3giRh2FF-3ZV2wD2dMUoW2tvlIIN6aPkzsMUqZ-D4O4091jfPL35Bl6EcvfPIgP4ykHMnHFSo7WezetZ1lXRa56wHhmAdK7Jm5xI73vqtDgx-RWZ6BTfJ8tWE5yJ4tVCp0r7x-fk8z06Z4IhKSCmaoue8hovVPVhKLWgrJDUseaVhypuxK_7K7pVxkBuL3IjIQcLB5hSAMiAM7WezetZ1lXRa56wHhmAdK7Jm5xI73vqtDgx-RWZ6BT4PLBKGPADqTxahVNHubOwXNmDk9y_SOAZA-h62dBrsaqBHKcT2kVItyn9p0I8OcmO5-slexHCNMc9c-jRemg-eyYKRLGJCMs-NkFoe7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqgxlmRgnYwU6rekKzRdhZBPPmjKYxX5iTTUEWsEdeKqwRoiw13vFcpz091jfP7w20k_xfNaRiCNMc9c-jRemgSAMiAM7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqJTCmfdf5QH4Vix27R6mXaGIf7oM1KBi34Gl9qGejlfYUR3v-pfW6Rzyn9p0IMcv3qdMfdVxsAvOa6zeZ5EJA1UYgkP7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqZmT8EGWOjMffKH42rsseD5mbdnfWzrt_l5v5gTIIkj1u7-_iob6SzA091jfP",
+    "days": "20",
+    "at": [
+     "9,21-42",
+     "13,43-65",
+     "9,20,66-86",
+     "13,20,87-108",
+     "9,109-129",
+     "13,130-150",
+     "9,152-170",
+     "13,171-192",
+     "9,193-213",
+     "9,236-258",
+     "14-17,280-300"
+    ],
+    "other": {
+     "abgesagt": "214-235,259-279"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://musikfuechse.com/musikfuechse-fuer-kleinkinder/": {
    "events": [
@@ -829,8 +851,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ausgebucht",
-      "note": "Kurs als AUSGEBUCHT markiert"
+      "status": "frei",
+      "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“"
      },
      "schedule": {
       "kind": "dates",
@@ -953,8 +975,8 @@
       "maxMonths": 54
      },
      "availability": {
-      "status": "ausgebucht",
-      "note": "Kurs als AUSGEBUCHT markiert"
+      "status": "frei",
+      "note": "Keine Ausgebucht-Markierung; Anmeldung über „Kurs buchen“"
      },
      "schedule": {
       "kind": "dates",
@@ -1181,21 +1203,47 @@
      }
     }
    ],
-   "inputHash": "4fbd83eea61d7d9ae144ffb4b7c86cbdbe35ce4d84424370e2466aa5a2942625",
+   "inputHash": "4f255637f1da16648a659f3bebf6f13ae4e8f05d1d3167cf88fab0b58d1eb288",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-22T08:58:50+01:00",
-   "partsHash": "a421d1863f17b57b26765135d9398706a483182ee29173eaf1b1c4cfbae5c5a5"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "fa53d7a440b60247",
+    "lines": "dMgt-VwB7KFTvdTgzwAiP9SDz43f870uE1H2z43f87tto9zGJoOA-juoluHVcf21U6cdWtV2GGFchb6-azMnD8lvoH5hgjbReCll8egecn91SaJKWdGxax317WezetZ1lXRa56wHhmAdK7Jm5xI73vqtDgx-TJtNVAaxmO_oHFCZT4VRd9ZVN_PfToaWiRkJkbs37Y1RwRF77PtgXd091jfP9FSGJls3hZlkzvnyZRJWC4f07WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqVsIRFPkd7ThmUnwxATWjpZUDnzwSpmvotMR31zB9_1e0bfnCYm3cap091jfPY9Y0SjrZ9Y3kWhTsK87WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqfHMAizXWDyNrLOyrAieKGcHnREP3QxBo3Dv4DL1JhPb0_cy0HuNg4g091jfPQnhOnRPaWfPAWhTsK87WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqWUNibe6lgPGfIMuBbuaKu1zrOPkMOD6ggFiGLX14TN8q1Wmgaiu4-o091jfPsId5FTSrrPiyUs4xyEzUPhLOSaJKWdGxax317WezetZ1lXRa56wHhmAdK7Jm5xI73vqtDgx-kDX5CVRDcWRrTEJU30SLMkjcK8kNmf6tKlMpzb2T8M5HiMV-T494SceaVhyp4lth_8LTfzGTSlZCdl7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqRkdaefAq_95N56wHhmgUrqiOPsx2EOEfXVBS5MJM09d4yIyT_kZnHbAUNYVB07ycGg091jfPfwUqGMLqUu1NBCFXzX0j_3Fym9DmFd7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqz6x5OxH1cnNJjCAm4g8o_TUGQ29PQH5k79g8rpZqLtsRPX1tFJjRu9eaVhypgJgAG4briaA-0j_3Fym9DmFd7WezetZ1lXRa56wHhmYIJ_C6cSIod3P164vqjbFBInNo3IRzT06AqbCxTy7EDf7GtKhe9JLAmCM7602HILCgoSl3Pg091jfP",
+    "at": [
+     "96-116",
+     "17-36",
+     "117-137",
+     "138-158",
+     "159-178",
+     "37-56",
+     "57-75",
+     "76-94"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://musikfuechse.com/workshops/": {
    "events": [],
-   "inputHash": "4c498328f03f4de5035acf3ef6791d26e003cb7003609ef262ac4b2749deb878",
+   "inputHash": "febfa06a1212bc29c00f775837641b443f16bdad314f5f50f7e7edc59c93e845",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "73ff7c6dd89368375a1bb91128658250c43613d8d77b62b2ab845b8798eb97d6"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "ff073718cf0f848b",
+    "lines": "elJV_QwB7KFTuemCAGAiP9SDHpbqp6cm2BuERx2uQgOmO5-zxN91iq5KtinWMV8lm3P3zPyWuxLYSgIxLN2R3SHc3F2K3ZC2uon9cwZ1lXRa56wHhmaZ5CS2c2_Wcszr_rJR4rUFGGvB7K8WHTpRfSmYVNYweXfZjrIH5Z62xVJlDV2K3ZC2jAAvftZ1lXRa56wHhmQa5hYJ_uiUKhOiz_klMkbOEaR7yvxQxVJlDV2K3ZC2jAAvftZ1lXRa56wHhmQa5hYJZJzmsNxVJlDVMkbOEa",
+    "days": "35",
+    "at": [],
+    "other": {
+     "vorbei": "13-27",
+     "ohne-termin": "8-12,28-47"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

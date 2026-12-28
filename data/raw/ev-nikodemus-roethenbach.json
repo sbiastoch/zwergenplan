@@ -75,21 +75,24 @@
      "via": "evtermine"
     }
    ],
-   "inputHash": "ff24f096f9a19b357ee4a1b36e0e85d8bf60cb0515ad70f8c8a46c37e7b5ab31",
-   "dated": {
-    "2027-01-13": "c2c0c267c7a19ac207b3324e63fa69ab8d76100720c4bd100aefabe026b90666",
-    "2027-01-22": "743e2af9b07f64c4f52852c6e7d39765b0c8e4da60fb97cd17c144c91f9a96f1",
-    "2027-03-12": "9a0948d3a6057f516c1b1c1f63548fc5f0ef81d16ae6c9609fc03266281573bf",
-    "2027-04-30": "c824f0ef07d936d45d4859716a89b3768c85430f2de46a7f9ba99b789d7e76b2"
-   },
+   "inputHash": "ab0dbcbf4d4c986987be277accec974f5884e834abaa32ac583443a1f3977540",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-24T08:54:44+01:00",
    "sources": [
     "evtermine"
    ],
-   "partsHash": "923b2251c9afa033f9d56d7d7b62ef4407bea590e15dd898bbee4003e310b069"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "8c24f5f44fcaf9d6",
+    "lines": "UPJZ2YzF4wcGd8L960LPs6EjX8RPRR0iM6Tl-qBaCwEtMUJN",
+    "at": [
+     "2-3",
+     "4-8"
+    ]
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

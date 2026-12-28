@@ -20,7 +20,7 @@
      "category": "bewegung",
      "age": {
       "minMonths": 12,
-      "maxMonths": 48
+      "maxMonths": 36
      },
      "availability": {
       "status": "unbekannt",
@@ -33,17 +33,29 @@
       ],
       "start": "15:30",
       "end": "16:15",
-      "from": "2026-11-03",
+      "from": "2026-12-29",
       "skipHolidays": true
      }
     }
    ],
-   "inputHash": "e05f4046b88f01963f4a9f18eb6d28726781fd87f3731505217a32b776d31670",
+   "inputHash": "224385346a49422eb4a7d604eb13e09a747510edd97785c4ccf4876db6139e99",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "fc0cf53b9e56967c2c3261a22c057398bf0bc830d0639d8a9a668d7b3161206c"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4c5d083365df3862",
+    "lines": "jIAqN3wB7KFTplbb54AiP9SD_mYQC6IQyJ_2ywzQUBakKYYOqLhoPaXDQYS5r7CCDiuqhtAcuYSXxT3tHWkVfhjrvH06Z2b_pJDxNCD8onCxup4C0ZeDEopZgBPsRlPSKraFM_yhOkWWGPQJ",
+    "days": "19",
+    "at": [
+     "8-17"
+    ],
+    "other": {
+     "ab-3": "18-24"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

@@ -30,8 +30,14 @@
       "start": "11:15",
       "end": "12:45",
       "from": "2026-11-12",
+      "until": "2027-02-04",
       "count": 10,
-      "skipHolidays": true
+      "skipHolidays": false,
+      "except": [
+       "2026-12-24",
+       "2026-12-31",
+       "2027-01-07"
+      ]
      }
     },
     {
@@ -61,8 +67,12 @@
       "start": "10:00",
       "end": "11:30",
       "from": "2027-01-18",
+      "until": "2027-03-15",
       "count": 8,
-      "skipHolidays": false
+      "skipHolidays": false,
+      "except": [
+       "2027-02-08"
+      ]
      }
     },
     {
@@ -92,6 +102,7 @@
       "start": "09:30",
       "end": "11:00",
       "from": "2027-01-19",
+      "until": "2027-03-16",
       "count": 9,
       "skipHolidays": false
      }
@@ -123,6 +134,7 @@
       "start": "09:30",
       "end": "11:00",
       "from": "2027-01-20",
+      "until": "2027-03-17",
       "count": 9,
       "skipHolidays": false
      }
@@ -154,17 +166,34 @@
       "start": "09:00",
       "end": "10:30",
       "from": "2027-02-05",
+      "until": "2027-03-19",
       "count": 7,
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "c83ea1c9eb6b56a21a040e4ecdeaa4a3329c646df4a344b565c66f7bc18900d1",
+   "inputHash": "aa05d1b936648fd1cd136f1c51dc74bf496f5a9b683dd18fcfa0f84107df9a63",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "d1e1217817e9356e0a664ceb6b088c24e5bd9d5f14e08ec916e36da3d51d39e0"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1ee26d5f47dac75b",
+    "lines": "4V2t7iwB7KFTIdf7ZKMlNxJkOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pMlNxJkfFTCiJ1DDVFlxG3rNzBIx5MT2pX0S5TaCuipBtixHOQ5wYeB93LN69dg9-meCdyWoSZYcU7IEDcwnSd8J9N4f8FdmiIybASVEc1k6uuiBIl94aZGu0FLK_wtQFrJy-uPOmk24aZGu0K_3X_1EUFd0g2UVJiVsyC2gzZ1lXRalqugB2Mt32rgnY-cxinRTGHV",
+    "at": [
+     "10,20-24,42-46",
+     "10,26-29,42-46",
+     "10,30-33,42-46",
+     "10,34-37,42-46",
+     "10,38-46"
+    ],
+    "other": {
+     "kein-kinderangebot": "7"
+    },
+    "doubts": 2
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html": {
    "events": [
@@ -200,17 +229,34 @@
       "start": "11:30",
       "end": "12:15",
       "from": "2026-11-11",
+      "until": "2027-02-03",
       "count": 10,
-      "skipHolidays": true
+      "skipHolidays": false,
+      "except": [
+       "2026-11-18",
+       "2026-12-30",
+       "2027-01-06"
+      ]
      }
     }
    ],
-   "inputHash": "8ebb0ac1c60242f90f120fea40476c0fd7d588e0b1c0bff7b9f7acd72fc29fb1",
+   "inputHash": "dd3c0502197f16f5ee068b9ec70dfacc63445a5c698ebf9cbc4ecbe0851755b2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "d1e1217817e9356e0a664ceb6b088c24e5bd9d5f14e08ec916e36da3d51d39e0"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1ee26d5f47dac75b",
+    "lines": "0ir-i9wB7KFTpezCVeMlNxJkOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pSNKfWqQEwFpNAYWQxUUTn0W5gguekAWRFv0BkwQ5j1ur0700UzB4uq-WlsojGgP7GxcbuJOiJ1K_2G0CxJmoS8U5QFnf70hSJjwkQ9Y0QCLkvBi8KOZ1lXRaFtfYV3Mt32rgnRTGHV",
+    "at": [
+     "3-6,8-36"
+    ],
+    "other": {
+     "kein-kinderangebot": "7"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/miniclub-fuer-kinder-von-12-24-monaten.html": {
    "events": [
@@ -320,8 +366,7 @@
       "end": "17:30",
       "from": "2027-01-27",
       "until": "2027-03-19",
-      "count": 6,
-      "skipHolidays": false
+      "count": 6
      }
     },
     {
@@ -365,12 +410,25 @@
      }
     }
    ],
-   "inputHash": "0b98a6183a335aefd6638d9783c6208fe7877d8ff6a74ab30f58f6e25287966b",
+   "inputHash": "f28115e0dbbcf445188d5838be651827b696542aace81fcc91cab75b548f0023",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "d1e1217817e9356e0a664ceb6b088c24e5bd9d5f14e08ec916e36da3d51d39e0"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1ee26d5f47dac75b",
+    "lines": "1OAmM6wB7KFTI0fh0FOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pMlY3mEg_PENR2Vld2QNXcFs7327bCoFPZEybk1klx0cbH4H5Pqo6BXE7JkbZvNSo4ZcbH4H5USU0PcE7JkbZvNSo4ZY2Pm917vxAqM",
+    "days": "20,24",
+    "at": [
+     "15-23,28",
+     "15-18,24-28"
+    ],
+    "other": {
+     "kein-kinderangebot": "6"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html": {
    "events": [
@@ -406,17 +464,30 @@
       "start": "11:00",
       "end": "12:30",
       "from": "2027-02-05",
+      "until": "2027-03-19",
       "count": 7,
       "skipHolidays": false
      }
     }
    ],
-   "inputHash": "cec93b9e1327216673ae654d9ea7a0fa59456d95481a8cb695730af026af7dc6",
+   "inputHash": "aa6c86d7869276ea775ced086824f66476cab6f1c750eb1dcd9e4d4e03e8e514",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "d1e1217817e9356e0a664ceb6b088c24e5bd9d5f14e08ec916e36da3d51d39e0"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1ee26d5f47dac75b",
+    "lines": "hhriapwB7KFTgWXDoiOWMtKqRo3p7pk1UV7BbagoX7IO5_A2Io46wdx-pLcs6uwOnLQrZ84pdy_MMlYa1cJgRlhagtrxFaUT6K3jIwEump5XZ9weexk1klx0ZXvrCCZSc_krsET2aqNSXXEtY2Pm917vxAqM",
+    "days": "21",
+    "at": [
+     "14-25"
+    ],
+    "other": {
+     "kein-kinderangebot": "6"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "kandidaten": {
    "events": [
@@ -447,7 +518,8 @@
        }
       ]
      },
-     "via": "frankenkids"
+     "via": "frankenkids",
+     "openEnd": true
     },
     {
      "providerId": "brk-familienzentrum",
@@ -476,7 +548,8 @@
        }
       ]
      },
-     "via": "frankenkids"
+     "via": "frankenkids",
+     "openEnd": true
     },
     {
      "providerId": "brk-familienzentrum",
@@ -505,24 +578,32 @@
        }
       ]
      },
-     "via": "frankenkids"
+     "via": "frankenkids",
+     "openEnd": true
     }
    ],
-   "inputHash": "fa6663299c584ccd05c02f7ec328e56a9cf279a5f1d5180cfbd197ec4f4ebd48",
-   "dated": {
-    "2027-01-15": "b6d18346fbc96495ca30716e36199e3ef8f32eb52c2caf65b7cae02b34017049",
-    "2027-01-18": "29e8cfbeec733458518d123f94ae4828d597249747bfc1eb920a396980b1e08a",
-    "2027-01-20": "6ce14cb22847d529af8e4ac3c766044a53ae4a112f3eebf2c4442b2c1f5e889b",
-    "2027-02-15": "b41ddb8e07744e0da9ad1f5bf001c04a54b686ac2cd6bf7cd1219b7a6626b88a"
-   },
+   "inputHash": "3a87af6e41f3508abef92f7f1e04b8ffc886944fe8a3d150cf5e0ac7bf532066",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "frankenkids"
    ],
-   "partsHash": "d1e1217817e9356e0a664ceb6b088c24e5bd9d5f14e08ec916e36da3d51d39e0"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1ee26d5f47dac75b",
+    "lines": "Ic76TLGscGGZRl2dClpFgiPjAkSTaGHiZ6SF1prk9dpfm9tgNuKlD0nbIzTorn38y3P7DqxT",
+    "at": [
+     "6-7",
+     "6,8",
+     "6,9"
+    ],
+    "other": {
+     "ohne-kind": "1-5,10-12"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

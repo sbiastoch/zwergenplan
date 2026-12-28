@@ -11,7 +11,7 @@
      "topics": [
       "babyschwimmen"
      ],
-     "format": "kurs",
+     "format": "regelmaessig",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.schwimmschule-baer.de/kurse/kurszeiten/kurssuche",
@@ -32,17 +32,28 @@
       ],
       "start": "11:10",
       "end": "11:40",
-      "from": "2026-12-28",
-      "skipHolidays": false
+      "from": "2026-12-28"
      }
     }
    ],
-   "inputHash": "c6a3b70b63723fd1390c3a56dead531c17bba4e86b9baaeafcc252ceb729b1de",
+   "inputHash": "00456eae2d4a9e41c6124975ed624d819b07816c72bc4cd881639760ba394042",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-27T08:47:53+01:00",
-   "partsHash": "1234f35077d7fecde34482cb9db6618c9f1531138f68c66ed5056b806c5c2a8d"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "e0346428a15e0bc9",
+    "lines": "ayz7uxwB7KFTBbF6DkyIfxNMLj8kGrisubtej5aKJLaJdRQPTTOkdlTTOkdlTTOkdlTTOkdlTTOkdlTTOkdlXftbzWQ2GweA1STAMotwP8auiraUcSETNBy74DK4wGXftbzWALD7HIjpdZ_otwP8auBA2nTNGGLvgLTlOQR6XftbzWXu1Mu7Jql2HetwP8auvH6CO-vUMqlR9tPNtHXftbzWALD7HIjpdZ_otwP8auBA2nTNxSRBXzkrNbDmXftbzWXu1Mu7Jql2HetwP8auvH6CO-Ef8xohlkfKM2XftbzWXu1Mu7jpdZ_otwP8auBA2nTNd6jXCsuhxpNNXftbzWALD7HILBemKUtwP8aujQPnguvzJtbo07v6bkXftbzWALD7HILBemKUtwP8au6UFK-cvzJtbo07v6bkXftbzWALD7HIjpdZ_otwP8auBA2nTNBymNeesaitcNXftbzWXu1Mu7LBemKUtwP8aujQPnguxgWHrEzdc_rTXftbzWALD7HILBemKUtwP8au6UFK-cxgWHrEzdc_rTXftbzWXu1Mu7jpdZ_otwP8auBA2nTNX26UV6yWUdE_XftbzWALD7HILBemKUtwP8aujQPnguk2ghGZ3f1TvwXftbzWXu1Mu7LBemKUtwP8au6UFK-ck2ghGZ3f1TvwXftbzWALD7HIjpdZ_owuECyhBA2nTNGb8gsPSznO1FXftbzWALD7HIpSRHdPwuECyhvH6CO-VO2kBq-elw5VXftbzWALD7HIjpdZ_owuECyhBA2nTNVO2kBq-elw5VXftbzW926Dh2pSRHdPwuECyhvH6CO-vzJtbo07v6bkXftbzWALD7HIjpdZ_owuECyhBA2nTNvzJtbo07v6bkXftbzWXu1Mu7jpdZ_owuECyhBA2nTNxgWHrEzdc_rTXftbzWSdQ5YhpSRHdPwuECyhBA2nTN_QQ9YrEKFa53XftbzWrMEN18pSRHdPwuECyhBA2nTNbO0V6owfHdQvXftbzWWeKSGppSRHdPwuECyhBA2nTNbO0V6owfHdQvXftbzWBgjZYLpSRHdPwuECyhBA2nTN9WDOgmwAC4biXftbzWa4ayc_1HNeOiTgdAhWSyJ3d9",
+    "days": "18,25,32,39,46,53,60,67,74,81,88,95,102,109,116,123,130,137,144,151,158,165,172,179",
+    "at": [
+     "16-22"
+    ],
+    "other": {
+     "ohne-kind": "23-183"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

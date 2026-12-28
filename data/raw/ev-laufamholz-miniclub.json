@@ -2,52 +2,21 @@
  "version": 2,
  "units": {
   "kandidaten": {
-   "events": [
-    {
-     "providerId": "ev-laufamholz-miniclub",
-     "venueId": "ev-laufamholz-miniclub",
-     "title": "Miniclub Laufamholz (Eltern-Kind-Gruppe, 0–3 Jahre)",
-     "summary": "Eltern-Kind-Gruppe mit Austausch zu Erziehungsfragen, Liedern und Geschichten, dazu gemeinsames Spielen für die Kleinen. Im Eintrag stehen nur dieser eine Termin, keine Kosten und keine Anmeldeangabe; bitte vorher bei der Gemeinde nachfragen.",
-     "topics": [
-      "eltern-kind-gruppe",
-      "spielgruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "url": "https://www.evangelische-termine.de/detail-bt?ID=8109130",
-     "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8109130",
-     "category": "krabbel-spielgruppen",
-     "age": {
-      "minMonths": 0,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Keine Platzangabe im Termineintrag; bei der Gemeinde Laufamholz erfragen, ob Anmeldung nötig ist."
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-18T09:00",
-        "end": "2026-12-18T10:30"
-       }
-      ]
-     },
-     "via": "evtermine"
-    }
-   ],
-   "inputHash": "6f5fb68c166723310b6ad8a626bfd0ecb8c132cd8fa92e84115670af1641a160",
+   "events": [],
+   "inputHash": "8ea14c3189d2b6e8243feb222bd8f17cfaa1a793cdf748f2a39cbdad08b44572",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-11T18:00:37+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
    "emptySince": "2026-12-19T07:56:58+01:00",
-   "sources": [
-    "evtermine"
-   ],
-   "partsHash": "b8915026224032f3874512963b7c0d70777e8bdbe80128de24f409f29457462c"
+   "sources": [],
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "f3e1e728b29630b7",
+    "lines": "------",
+    "at": []
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

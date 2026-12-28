@@ -49,12 +49,26 @@
      }
     }
    ],
-   "inputHash": "1b09165aac7b0441a917cf67aad819f7c279beb814d38c2e158997f6ecd3a332",
+   "inputHash": "faeeb8d79a8a0be6e07323ab3881a4d0c6e9dbaa140d8763e652578538c09709",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-01T19:01:09+01:00",
-   "partsHash": "ce605bba308b8bfe7b1612520322d55d7e6f1b0999847171c13f0c3708f904aa"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "a7729a736fd9318f",
+    "lines": "dtZbVlwB7KFTq1NuxbX1euHKxYc1DCGCmQ3QLfRED99kfcR7WYUDnxqVtQXRvDnkxZEQMjBkkXDpM0K4QGtZZ6Ng9B1BVAiyrCpFO2O_C71W6sm_hvt_Y6C0YT9AXXV406lFirHOMp_rrTn1jXSlG3AtvTaxmyePngI7UQyuWPKYq-nyRnNBY_k7SVANe3foHmiE9NAEiXjK_JiqNIqsRK3AlO3HHjF17x4vngIeUvQlBASVWogWGxtcP7vgDWJD0AqN3u6fj39pooJsnV-xDDjvO_2SGd8zDDjvO_DDjvO_PQIJPSjGS5ZLRHTHUmpe0ORQqN3u6fpitN8r_yyAU3-SHQcHsgBBId0m6GsMsoHRu-ZiLzxmY9HjFVau0CBt2o7s1qTAlUFB--fb7j-RG_yPrDEyfQXUlzxd6p-qcv8PgSQb3ubh-0nKknuypH15x4cpbxrj8fSwbWs3Cg79usZqh-2Wp2DVMfDAcxYN7magQoukXVVg-cCScu_qjAtcP7vgusZqh-nE3P51Kz6tmTcbH4H5mBIT9sAhVN6susZqh-6VKyGRhmzObDpTHuEcSbOPyf7yaakqtcP7vgusZqh-nE3P51c5ytl1Vg-cCS287xiVbb_mpUusZqh-9cPmwS-8-r6FvPksZHN58oVhT4qUzFusZqh-CTDQpDB6eGraV-Pfb8G3kI37cbH4H5d_lOwvtcP7vgusZqh-nE3P51ZLkPriL4OJ_Aa-Prev_si3mXusZqh-8EQ1KAZx7lq-zeaUGbVg-cCSg0Fnv3tcP7vgusZqh-nE3P51CzeXH_L4OJ_AU3vbfE_si3mXusZqh-8EQ1KAWBFC6gzeaUGbHtFpO5P9ujXwsn_UbtTVjBZvqxBrdLQqmhhRa3lx-6LGZoW1TVjBZva1HUMdsn_Ubtx6wYweaI_ujSjlHHF-E3RJJBLGZoW1x6wYweP9ujXwXF2xIMlJ0SCUU7a-F89uu0gi2ua7ElZXlkx68ncMhYkqgyPOwbiAWcOAdmQEE7JQ7fLGZoW1lJ0SCUMl7s-dmrSIj-JNuhJptHk0VuaF9tOO1lpAcPvw3hO7HYyn4wbmHEsKWWE3eX",
+    "days": "76,84,90,97,103,117,123,130,136",
+    "at": [
+     "103-110"
+    ],
+    "other": {
+     "ohne-kind": "76-102,111-142",
+     "kein-kinderangebot": "63-73,143-183"
+    },
+    "doubts": 2
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

@@ -6,36 +6,6 @@
     {
      "providerId": "martha-maria-st-theresien",
      "venueId": "martha-maria-st-theresien",
-     "title": "Elterncafé in der Schwangerschaft und nach der Geburt",
-     "summary": "Ungezwungener Austausch für Schwangere und Familien mit Baby, Fragen können an die Hebammen gerichtet werden. Kostenlos, keine Anmeldung nötig.",
-     "topics": [
-      "elterncafe",
-      "elterntreff"
-     ],
-     "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "price": "kostenlos",
-     "url": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
-     "sourceUrl": "https://kh-nuernberg.martha-maria.de/fachbereiche/kliniken/frauenklinik/geburtshilfe#c56608",
-     "category": "treffs-cafes",
-     "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung erforderlich"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-02T09:30",
-        "end": "2026-12-02T11:30"
-       }
-      ]
-     }
-    },
-    {
-     "providerId": "martha-maria-st-theresien",
-     "venueId": "martha-maria-st-theresien",
      "title": "Babymassage-Kurs (Start 09.02.2027)",
      "summary": "Indische Babymassage für Babys von etwa vier Wochen bis sieben Monaten, fünf Dienstagstermine von 10 bis 11 Uhr in der Wochenstation. Anmeldung per E-Mail oder telefonisch.",
      "topics": [
@@ -64,8 +34,7 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-02-09",
-      "count": 5,
-      "skipHolidays": false
+      "count": 5
      }
     },
     {
@@ -99,8 +68,7 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-05-04",
-      "count": 5,
-      "skipHolidays": false
+      "count": 5
      }
     },
     {
@@ -134,8 +102,7 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-09-21",
-      "count": 5,
-      "skipHolidays": false
+      "count": 5
      }
     },
     {
@@ -169,71 +136,108 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-11-09",
-      "count": 5,
-      "skipHolidays": false
+      "count": 5
      }
     }
    ],
-   "inputHash": "62fb869a4ba218c9e7009944ed4ca5b8b45d2e69f3e5f50ece75371a67f09d09",
+   "inputHash": "28e9d457be3850a82f5b668efbf70dd1340c9683b89b013647e49c23a8d832e9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-01T19:01:09+01:00",
-   "partsHash": "5bf58d8a1afc2879e3bbac7a5ce5f7c3439b581b7ed12eb088636b357c2e0a8a"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "8a4ccac2541a87c8",
+    "lines": "oT9BGKwB7KFTJhY0YeAiP9SD6u_HhW6u_HhWXJYNy5aogn8470bQIArMzxkzqsUPPIdU1sQXzbTuKuJ0ofTKFnlaABr-0pcqmIU7gDWtZxxMk_k75JogmsMYo56J9zfhU8ITQ91iwsavTX68G20i00Kb9C7yzbTuKurOkXGfXwULr7zbTuKuNTE7Ehj5eS7vnb-7TpPxZsaOgxX7UGKYCwwzIkbw2xleuGaoc7hmJynGzK5iA8kHrnGrBHBS0da_hFU5HalaTgLYZV6giD9fnbq9qTjX5gBnPSe1uaUfYfrvZbyAjOrMzxkzWjDyrSDXIO95RUUOs6CDdnDsDBplkuCmd7GU6v5ocNHUM6PwKe5LUG4jQEyDgx0-x5IbEwwXf4_olO55ihyoGmJiDzCFsXIV3wPGLAN7fjbqKkf4ip_qrBd0A-xMp5TWc77ZxnZeP_j5Fjpkwnne9LIG114lr35k6YMyUX3T7ip0Gtj1DVuChk6QxWoAx_Oaq-0KwVsGxQEZyi3tCoEXiqjvF6IGgemadzNhEbdaoT8AMbsTcCIuYncCQu2khw11MhmmlBZ67Fk25m2wKO61wTSTc2y_PxiHpOuVf1sfG1OR-Wo1Hq2wQhS1Ff1qq76giD9f30MR-t30MR-tXL99a0H-sVFy1apTlCm16MPL9IyyakVKFjnKhw11MhFKHZL_7Fk25mN3lSaWeD0UJra7AGrfzGmrx6zGmrx68Wayw_4RxZp7Ypkb0T1apTlC_YePkYwTSTc2m16MPL9IyyakVKFjnKRoEi-vXQa7M5rRzSztRyPvQ-hw11Mhx2V8EN7Fk25m_KBArceD0UJr_-i2d798xwiv98xwivQOj4Ixv2ZNP9FGzm7c-5R3pk1apTlCaiQl7U9IyyakVKFjnKhw11MhfCexqn7Fk25mDbTf4beD0UJr_-i2d7T4qUzFT4qUzF_aukWG1apTlCpPAEQjwTSTc2m16MPL9IyyakVKFjnKAl3j-QSO_LeiNjukrLZa65iGr2ql7SMHW0SdTBYA3zhw11MhiStGnk7Fk25m3JrSwweD0UJr0R2ITjXKz0USXKz0USyG1CvEu3dsz-Y2DRgHfwmCT3hw11Mh9vyEyf7Fk25mEz5UkdOlNKjBfd8X9-w_rOQKi94SG4i94SG4pMuLVkY2DRgHG-ltvJHzk36zKa4s7hZ7OcTkcNveUwM46fy6P9oI530ZVuM87EjpeROJIr6Cl_qa24HxLQeyrjHxhPhw11MhAe4IRn7Fk25m2wKO61wTSTc2y_PxiHeD0UJrzSUHNPYkU5-OYkU5-OLn3U61ZovFt51apTlCd9edAEwTSTc2m16MPLgsVFMzdwTlFCj5BwIJVKFjnKAl3j-QDhnOD96apAC4B1mMJvW7zvJghw11Mh8kXYF97Fk25mfbTPAteD0UJrg1qbiWRpMek_RpMek_jHrB5U1apTlCm16MPL9IyyakVKFjnKhw11MhiStGnk7Fk25mLIX6z6eD0UJr_-i2d7ALD2BuALD2BuS5fqQ7qe-STiwZoPRr1apTlCNVS1iAAl3j-QCmiXswOUbfPPCS-txqOzxnndhw11MhG-IphJ7Fk25m2wKO61wTSTc2y_PxiHclKYvQclKYvQx6UvydwIa0CdTqTUpdpyJfCPSXDeAzI3rfoU-bTzN4eSLkBq3ArglLTjd6O4TKFcbrZ2jA1x0wxMbiKK-Ci_TIHtH4_pqg4Exs5KW1K3gon8xmKq_KNtcnJQKaf7OBH1u4_gqN3u6fpAUnXlwTSTc29IyyakY2DRgHyZ4xoEIZp05U56wHhmHzk36zCdyc0TZ7OcTku5-askM46fy6MddneT0ZVuM81N9iFNOJIr6CNJLhoPHxLQeyxoMZa87SJc8J56wHhmKa4s7hjhi_ubcNveUwboK-u9P9oI532QVucy7EjpeRLzwRp-l_qa24oJNa8arjHxhPBmB6UxN-YoiwdDG7nafW7EQ3qQodkPYub9rSTwcbCku0oEyfiFjeqiAPvE_6U9r06f1PhdNnWIbVK_M7bESXFNrL1e10m69Mi1uazauaIfk3heLvGIqwJFQKbJNUFCZoLZzmrsSgVJetaXydAB1dxzfkEPSNi1uazaawzK3yUtqqfxNK2ncX4GjjdLx3YVSQTJBmJy_bNDUru1SBDlgh6Pj9xDj3-PrUClhjRPNnxNtJt0bWqNmR_0VQsoTIPbK-1q4ahf-HzbTuKuXb3jy51ur-gjul7FHQtiR97n1ur-gjul7FHQd8hXL01ur-gjul7FHQWXxBaNuhF-vFAB1dxzhbLnRPkn4DHuVGPQD1OyUydMMR2QRkSWGibrFf1qq7zbTuKuEsJBLs0da_hFob36fkFf1qq76giD9fFznk5pglMMRG-6geyvnJp9FtBHOFABvtyTRU4YhqwheehE5Dhsqh7Z1QJaGA1PhdNnObvYfvvBqIIiOgTpv9gxX7UGFkYYaSE2Wfri4zdQr3a2DmyDnd4RDouYtJ7EvHTkzkdv8TkxMKBGB0BUB6BvNL3kj2iB4a2Bl7eDH6jGkekBah5x-gfp3E3Y8d3mCKG2hFXz2rKLUsX0Apru6jhPNWzbTuKux22jGeVI73XuJMm579Ec-ahezfMdRkayjImHCT8tcjCwCLPJLxJYwjHiVO99kBX6zjQ5eI0wsExKItUpy8jyzbTuKugnsnL9rtk9yJR7nEkePXq-ZFt-AYySVIYRzlt-AYyS_4SjENt-AYyS_4SjENgxHwfP_4SjENgxHwfPUtvXLxcMkb2BFGqd156YMFUN-AL-AtkCy7WO_4SjENkCy7WOUtvXLx-AL-AtTIqJBcYvv-VE_4SjENYvv-VEorfplkAQjBF5XKKeqr-AL-Atn1j0Im_4SjENn1j0ImUtvXLx6YMFUN-AL-Atluai5T_4SjENluai5TUtvXLxJ3tWZi-AL-Atb6xxfG_4SjENb6xxfGuSSL8uCe_BN8iiUBYByKCd855dwnbw_4SjEN5dwnbwUtvXLx6YMFUNzWusDumFD2qs_4SjENmFD2qssKBpoMmFD2qssKBpoMUtvXLx-AL-AtVqDselmFD2qsVqDselUtvXLxlf6N986YMFUN-AL-AtlfpYtO_4SjENlfpYtOMFKKCTs3zYpxi7PP3msB3fmf-AL-AtfaPZjR_4SjENfaPZjRwkbzAOmUI2Ms-AL-Atz_8vx8_4SjENz_8vx8UtvXLx-AL-AtUMH8vjt-AYySUMH8vj0Id2LssNYwvVUMH8vjsNYwvV2f-C2O-AL-Ath0PGD57pyhkNy4tEeLUMH8vjy4tEeLUtvXLx-AL-AtBDim55VjRucB-bCjQmDk0mG5LOh6usXM9lLIQp0U1XUMH8vjQp0U1XQkXjmIWNEhD96e7El3lqPxwkUMH8vjlqPxwkUtvXLxzDI-6nPL5wrFt-AYySPL5wrFUgVt9f3ylH5U6du0uGPL5wrF6du0uGZUi2xq6du0uGZUi2xqFC8hQTG6M35mZUi2xqG6M35mJh2DYzGngpwx4h7blyk07UcIPPCt0xXJYNy5u49I7iWYUDnxlHlwQQe6ChKOAkIBnIPL5wrFAkIBnIUtvXLxyCPEDk-AL-At-0q29nPL5wrF-0q29nUtvXLxyCPEDk-AL-AtXDw5RGt-AYySXDw5RGxuIUKM3a5renRWWbWH1IidvAt-AYyS1IidvAZzMDv-2Jj3yaSQiAi-FQjiNlzaG7e4_K7n-_ibklN3RhFXPRWpkU-dlDe7Bl69446N1rnXQCqOpQXs-KXCkQVIYRzl-KXCkQc3Q4xJ-KXCkQc3Q4xJGumk04E40b2_MG45ij8TLDoSIbx6TL-KXCkQIbx6TLPYYFg55f9JWWgYn5i83CIgGsYhGGYDfp-Ib-UxCjcG214ih-anxlAv8TW_LeTN0izVxrwqnGMTZThj1f-fXO-KXCkQ1f-fXO320rBU7yCakI-KXCkQ7yCakIlIa-0nRqscBoYcz0PP5Omqynumn2JpipOO693ilgLP8TW_LegAhDRu0xL2lkVIYRzl0xL2lkivpQP-2roBorxcOtcmuDMqwFqThtPo1n0yKmEMrtHZp7CxH_Ml7s-daogn84mDETv2N0O86TUO-IzaBUpsiv7NzwrEValrwyw6my9191fk4tifEdwu------9rL_Of4R4XcJoSNe-84Cza27_x20IFuKYFGS",
+    "at": [
+     "218-240",
+     "218-240",
+     "218-240",
+     "218-240"
+    ],
+    "other": {
+     "ohne-kind": "43-46,54-192,254-271,395-398",
+     "vorbei": "193-217,294-329",
+     "kein-kinderangebot": "356-359,424,436-440",
+     "ohne-termin": "241-253,441-443,445-448"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://cdn.martha-maria.de/fileadmin/user_upload/KH-Nuernberg/1_KH_Mommsenstrasse/20251219_Flyer__Programm_Elternschule_2026_web.pdf": {
    "events": [
     {
      "providerId": "martha-maria-st-theresien",
      "venueId": "martha-maria-st-theresien",
-     "title": "Elterncafé in der Schwangerschaft und nach der Geburt",
-     "summary": "Offener Treff im Elterncafé Station B 3 für Schwangere und Familien nach der Geburt, mit Babys willkommen. Keine Anmeldung nötig, einfach vorbeikommen. Im Horizont sind bisher nur Termine im November und Dezember 2026 veröffentlicht.",
+     "title": "Einführungskurs indische Babymassage (dienstags)",
+     "summary": "Einführung in die indische Babymassage für Eltern mit ihrem Baby. Start nach Absprache, Einstieg auf Anfrage.",
      "topics": [
-      "elterncafe",
-      "elterntreff"
+      "babymassage"
      ],
      "format": "regelmaessig",
-     "registration": "ohne-anmeldung",
-     "cost": "kostenlos",
-     "price": "keine",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60 Euro",
      "url": "https://cdn.martha-maria.de/fileadmin/user_upload/KH-Nuernberg/1_KH_Mommsenstrasse/20251219_Flyer__Programm_Elternschule_2026_web.pdf",
      "sourceUrl": "https://cdn.martha-maria.de/fileadmin/user_upload/KH-Nuernberg/1_KH_Mommsenstrasse/20251219_Flyer__Programm_Elternschule_2026_web.pdf",
-     "category": "treffs-cafes",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig, einfach vorbeikommen"
+      "status": "unbekannt",
+      "note": "Anmeldung telefonisch unter 0157 58063006 oder per Mail an novakovalenka@web.de"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-11-04T09:30",
-        "end": "2026-11-04T11:30"
-       },
-       {
-        "start": "2026-12-02T09:30",
-        "end": "2026-12-02T11:30"
-       }
-      ]
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2026-12-28"
      }
     }
    ],
-   "inputHash": "2a0f0e681eb7562cf89442f5a2c5a3234d539110256fe4dbff2f4aa3adab6c81",
+   "inputHash": "071d8bc6e540e106ac40878290e96259f8ea43802f32cbb0789aca7ac5925c8b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-29T08:35:39+01:00",
-   "emptySince": "2026-12-03T00:14:21+01:00",
-   "partsHash": "091f597f896233f45ae798711e4b15fd76d21a9c8b0b5c606a5cf81979a1ecdb"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "27146c1c4470b67e",
+    "lines": "IzEEaT6u_HhW__oKt2lQ5BtFEjTXtP5Nf1jUU30sUmi1uazaLsWCVFlXC0QwVSBAd8uxkv63YkU5-OvnZ2UE7Fk25mTbYdjyT938AWbkNVU_gsVFMzm-bJ38NkyfIAtFxcY-5zqMbDs2JgLXG7dugS0lal1V9Iyyak9Wyg78WmEmpRW2e14LwwYoV0T51ul0FYoyOnTCA24xwMrKuUvnZ2UE7Fk25m2wKO61X8HielY2DRgHOAwPMYbd6RdMQw3L8kyCHIsqbrD5STw-4JT4brD5STw-4JT4ALD2BuFnJrUy0pKN3Wj_ENsH7Fk25m2wKO61X8HielY2DRgHcgZNA9hqlMCg0kiTMqs10WgmT4qUzF0pKN3Wj_ENsH7Fk25m2wKO61X8HielY2DRgHZsUNwrjoCJZ0c81xmL4AeXF-IZp05UvnZ2UE7Fk25m3JrSwwmjWBziY2DRgH16iWXZL3QhpqAqgMHv7Fk25m2wKO61mjWBziY2DRgHIUSTA7FtbjQmpNZpRra6QrXGqsRK3AXKz0US0pKN3Wj_ENsH7Fk25mDbo2tBrSAk0omjWBziY2DRgH0G6mVIAhFdekdRDRePMgQ28WbhbVAs9zgSjfSbWkgAzOkNw97Fk25mEz5Ukd3q9oG4Y2DRgH8Dx7px-_AacUdS3QK-xCjHMwBDpxh3i8HVPMxA1GjW8pSJJjTAwPE6E8x7ecVQYji2h9CTa5JK_jh5sDTDovXIFdjx",
+    "days": "110",
+    "at": [
+     "12-23"
+    ],
+    "other": {
+     "ohne-kind": "49-70,89-111",
+     "vorbei": "28-30,34-44,71-88,112-124",
+     "kein-kinderangebot": "11"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://kh-nuernberg.martha-maria.de/das-krankenhaus/news-und-veranstaltungen": {
    "events": [],
-   "inputHash": "bea5d27b3ce910606c0bb6a2a1cffab19dd0e53506cf8d66893a4531ed4ea64d",
+   "inputHash": "d177e3575343a05f2f0a7dce480a8ca4f98816c1d3ecc7e227edb3fec49d80bf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "091f597f896233f45ae798711e4b15fd76d21a9c8b0b5c606a5cf81979a1ecdb"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "27146c1c4470b67e",
+    "lines": "LohNTFwB7KFTvNKn2TAiP9SD6u_HhW6u_HhWXJYNy5aogn84lAlH-n45yqlfiuJ7F4csagtLr6flZM45yqlfiuJ7F4KrXHvKr6flZM45yqlfCo9FCMAZkcYCr6flZM45yqlfcMtLjKUo587jr6flZM45yqlfnc8cA3ZH7sVpr6flZM45yqlfBCIujY4UFMqEr6flZM45yqlfuRU35rVd4quur6flZM45yqlfO4mEph-FrOSfr6flZM45yqlfDCqftE-C1KmTr6flZM45yqlfE7czl-KfSE_Br6flZM45yqlfBPMTyEkFLtPCr6flZM45yqlf5YQL0O5Oo6AEr6flZMseGiLsa4ayc_1HNeOiTgdAhWSyJ3d97y0Sfe5_bAEXeQJpm-tJNYlMhJXd10i6f2wnLH1UkOgnsnL9rtk9yJR7nEkePXq-ZFt-AYySVIYRzlt-AYyS_4SjENt-AYyS_4SjENgxHwfP_4SjENgxHwfPUtvXLxcMkb2BFGqd156YMFUN-AL-AtkCy7WO_4SjENkCy7WOUtvXLx-AL-AtTIqJBcYvv-VE_4SjENYvv-VEorfplkAQjBF5XKKeqr-AL-Atn1j0Im_4SjENn1j0ImUtvXLx6YMFUN-AL-Atluai5T_4SjENluai5TUtvXLxJ3tWZi-AL-Atb6xxfG_4SjENb6xxfGuSSL8uCe_BN8iiUBYByKCd855dwnbw_4SjEN5dwnbwUtvXLx6YMFUNzWusDumFD2qs_4SjENmFD2qssKBpoMmFD2qssKBpoMUtvXLx-AL-AtVqDselmFD2qsVqDselUtvXLxlf6N986YMFUN-AL-AtlfpYtO_4SjENlfpYtOMFKKCTs3zYpxi7PP3msB3fmf-AL-AtfaPZjR_4SjENfaPZjRwkbzAOmUI2Ms-AL-Atz_8vx8_4SjENz_8vx8UtvXLx-AL-AtUMH8vjt-AYySUMH8vj0Id2LssNYwvVUMH8vjsNYwvV2f-C2O-AL-Ath0PGD57pyhkNy4tEeLUMH8vjy4tEeLUtvXLx-AL-AtBDim55VjRucB-bCjQmDk0mG5LOh6usXM9lLIQp0U1XUMH8vjQp0U1XQkXjmIWNEhD96e7El3lqPxwkUMH8vjlqPxwkUtvXLxzDI-6nPL5wrFt-AYySPL5wrFUgVt9f3ylH5U6du0uGPL5wrF6du0uGZUi2xq6du0uGZUi2xqFC8hQTG6M35mZUi2xqG6M35mJh2DYzGngpwx4h7blyk07UcIPPCt0xXJYNy5u49I7iWYUDnxlHlwQQe6ChKOAkIBnIPL5wrFAkIBnIUtvXLxyCPEDk-AL-At-0q29nPL5wrF-0q29nUtvXLxyCPEDk-AL-AtXDw5RGt-AYySXDw5RGxuIUKM3a5renRWWbWH1IidvAt-AYyS1IidvAZzMDv-2Jj3yaSQiAi-FQjiNlzaG7e4_K7n-_ibklN3RhFXPRWpkU-dlDe7Bl69446N1rnXQCqOpQXs-KXCkQVIYRzl-KXCkQc3Q4xJ-KXCkQc3Q4xJGumk04E40b2_MG45ij8TLDoSIbx6TL-KXCkQIbx6TLPYYFg55f9JWWgYn5i83CIgGsYhGGYDfp-Ib-UxCjcG214ih-anxlAv8TW_LeTN0izVxrwqnGMTZThj1f-fXO-KXCkQ1f-fXO320rBU7yCakI-KXCkQ7yCakIlIa-0nRqscBoYcz0PP5Omqynumn2JpipOO693ilgLP8TW_LegAhDRu0xL2lkVIYRzl0xL2lkivpQP-2roBorxcOtcmuDMqwFqThtPo1n0yKmEMrtHZp7CxH_Ml7s-daogn84mDETv2N0O86TUO-IzaBUpsiv7NzwrEValrwyw6my9191fk4tifEdwu------9rL_Of4R4XcJoSNe-84Cza27_x20IFuKYFGS",
+    "at": [],
+    "other": {
+     "kein-kinderangebot": "3-57"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

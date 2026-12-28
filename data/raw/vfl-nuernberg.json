@@ -33,17 +33,30 @@
       ],
       "start": "15:30",
       "end": "16:30",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-11-02"
      }
     }
    ],
-   "inputHash": "b0ae41768aa0cae5eda4a78f83a03f6b549fb66ea10cd2355f6bda9a68becb21",
+   "inputHash": "e7804995b2b439e9a71c1b60dcffcae1918b9768fbfb36b2a85afd602fd256a4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "1aa957448ac89ddf85265dfb156bbcab812ddee8f75c84ab188511b118cc8a17"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "1692084a90300f1a",
+    "lines": "qXadz2wB7KFT1ZqfYM2LjXQUdwt0Fg7BaMVa4oeAfZiH_8TiQyiAyKMl7s-dzIwcBukJvYAL6vMgpb5fNfVMdPJJMfMPslkSnwhe6VWFxoEatwP8auE_cdNviDzKd7olnlLMloe3-ItwP8au07uZKOwI2imXEw4FjtNJiHb8wuECyh07uZKOEMPeIr8JTVEIFSaw93wuECyhRP5cdXEMPeIrG76VSfsVxNqop6wKqD44kCET3DIl5XaK_vQi5fNfVMdPJJMfMPslkSnwhe6VWFxoEatwP8auWqoTqi90n3Pt_aZOmXwuECyhIrAlediDzKd70E7pGgwuECyhcTRFguiDzKd7DPTdxvwuECyhlBbNgDiDzKd7gicYusdsk60VywENvyiDzKd7fa6ft3dsk60Vpe1CF6iDzKd70YGQ4Ldsk60VRP5cdXSaPlby3svpftsVxNqoLdE_WHiDzKd71A2ENhsVxNqo07uZKOiDzKd7oCQvaisVxNqoLAluiciDzKd7v_5eRKWBXd8fLdE_WHiDzKd7YeqtuPJGxwNL5fNfVMdPJJMfMPslkSnwhe6VWFxoEawuECyhHHpLL_SaPlbyyF0acBsVxNqoHHpLL_SaPlbyyF0acBGUvTaE5fNfVMdPJJMfMPslkSnwhe6VWFxoEawuECyh1_kYCLiDzKd7Mn1QH-6E-KyosVxNqo07uZKOiDzKd7Mn1QH-6E-KyonIpT2enKknuy036EB-qF4Y0UQyiAyKgzjA53qF4Y0UMl7s-dbTwmZZqF4Y0UPL5wrFac49rCqF4Y0U6Xtt7oyu4gshqF4Y0U4p6fnIERmSoA0E7pGgySC1QKBRPAPis6YCm7j8sSZ4A7FdgW53uf3z5UyE-7QHa10F8JBDxOoKVxmx7xSGBhE0xQxW2LjXQUn0jytezfd-E21S2uBh-Guu_TMbm7yObhtmLxvas4sCNvJQq9t977-cNRQIMvMl7s-dgncln32nQ-VRVCPJsZnSdZ_S6Xtt7oxI2-aFPL5wrF_ApQAP_n8oCAy5tORSwuECyhReT4wBsVxNqoscEuebklfvMNkJvYAL0IUuC_",
+    "days": "19,24,29,34,38,48,52,56,60,64,68,72,76,80,84,88,98,102,112,117,175,177",
+    "at": [
+     "19-23"
+    ],
+    "other": {
+     "ab-3": "24-28",
+     "ohne-kind": "29-41,48-91,98-105,112-121",
+     "kein-kinderangebot": "174-178"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

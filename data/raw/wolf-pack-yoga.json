@@ -35,7 +35,6 @@
       "end": "10:30",
       "from": "2026-12-10",
       "count": 6,
-      "skipHolidays": false,
       "except": [
        "2026-12-24",
        "2026-12-31"
@@ -73,8 +72,7 @@
       "start": "09:30",
       "end": "10:30",
       "from": "2027-02-11",
-      "count": 6,
-      "skipHolidays": false
+      "count": 6
      }
     },
     {
@@ -108,8 +106,7 @@
       "start": "09:30",
       "end": "10:30",
       "from": "2027-04-01",
-      "count": 6,
-      "skipHolidays": false
+      "count": 6
      }
     },
     {
@@ -143,23 +140,36 @@
       "start": "09:30",
       "end": "10:30",
       "from": "2027-06-03",
-      "count": 6,
-      "skipHolidays": false
+      "count": 6
      }
     }
    ],
-   "inputHash": "0bdc66319be5fd3600f50eb8b66ebed6698752aa48f7ce3a789594ec5aab0f08",
+   "inputHash": "0b547a9089db1f47371745f94cf62de014f3db638d6e915402e09c15b5f5af75",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-08T13:15:25+01:00",
-   "partsHash": "766e03d83a107d8c166739ed26c23c79486547433de07097e17bb784a4f8c7f9"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "4bbeb703cc13ff3f",
+    "lines": "kWdnFUwB7KFT0Z0fSKCLyNvy7iJMvB30qTzWjEqTqgzbTuKuF4VhEmKD8imhdS-k-gFmFWpSdZYw89UaFO0DHp1OBioXhgFhJGQMmjWPIv6BlbCzqxg66BujmVG0uq9N6Tw3zGFolVaTPAqXdeSTzIaTPAqXbuZVz6Yp23OtaTPAqXJk1cs1aTPAqXHQQ_biaTPAqXapdgRq3iCeWQwB7KFTdR4StkMFDlgfmTMejrkTWILT2Vggap7pZItmw-th9ADugxv1MFDlgfO8cHajjfFYPxO9_Hr15m866jwyPt2PlbCzqxRvCNf5UbDXarMPslkSq0-3u2FwkwXJG9OgnVVuCVScmIMpHm9wa9xeEzEnW8vj754e60E_6yvj754e60E_6ysEdlnHkTWILTMX8KaeMPslkSwyPt2PJfWmRN_pz1dYOXPgIuuQ46Peq0-3u2lbCzqxd2qatM_pz1dYOXPgIuuQ46Peq0-3u2lbCzqx5_zMzj_pz1dYOXPgIuuQ46Peq0-3u2lbCzqxLYKmpd_pz1dYOXPgIuuQ46Peq0-3u2lbCzqx4yt14M_pz1dYOXPgIuuQ46Peq0-3u2lbCzqxNc8T5B_pz1dYOXPgIuuQ46Peq0-3u2lbCzqxJfWmRNT4hlq-_pz1dYOXPgIuuQ46Peq0-3u2lbCzqxd2qatMT4hlq-_pz1dYOXPgIuuQ46Peq0-3u2lbCzqx5_zMzjT4hlq-_pz1dYOXPgIuuQ46Peq0-3u2lbCzqx5m866jlk4BFChf5h58-hSO9I0jVEQ2Wd-sRBwyPt2PlbCzqxkTWILT2Vggap7pZItmaVr96CH9yivh",
+    "at": [
+     "6-7,10,18-27",
+     "6-7,10,18-22,28-29",
+     "6-7,10,18-22,30-31",
+     "6-7,10,18-22,32-33"
+    ],
+    "other": {
+     "vorbei": "41-139"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  },
  "beilagen": {
   "seite:https://www.eversports.de/org/activity/f9e64e0f-0aa7-4b1d-bef9-54c89588bdbe": {
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00"
+   "checkedAt": "2026-12-28T09:08:48+01:00"
   }
  }
 }

@@ -32,17 +32,29 @@
       ],
       "start": "15:00",
       "end": "16:00",
-      "from": "2026-11-02",
-      "skipHolidays": false
+      "from": "2026-11-02"
      }
     }
    ],
-   "inputHash": "89312e042bb305b2f624ac4b87d3a96329e26ca66aca8367fca9953a00839e82",
+   "inputHash": "a7524e8c43304182ab4f1321200484e727e7cc58ebebcd31c80481225e3da022",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "4f1ef8f30eddc70ec159f87d038a16a8aab3dbdd3982219332480c95e77b3f08"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "047acf94f177c9b5",
+    "lines": "Aq7x8swB7KFTJJIt54xNwSJC5Bc6m2Mbm7yOxNwSJC5Bc6m2Mbm7yOxNwSJC5Bc6m2Mbm7yOuPyjWHGkdCpEt977-cpXsIpIH_V6KdKW2PiI0KP3HEuZl-bZncJxZDvS3DAZtMAiZY5fNfVMMX8Kaenwhe6VZfWlVmLq5i84zTDKdjHHN5B0twP8auKtIs5e8JC0JrFn28ftow_H0Pk9H-Si0idNd0twP8auKtIs5eKC7W5UFn28ftow_H0P4uYpkBHHN5B0twP8auJ3iN-tKC7W5UFn28ftow_H0Py4HXDU0idNd0twP8auV8czJlKC7W5UFn28ftJu93BjTsqjyv0idNd0twP8auJYC4nnnV44NdL2cTS4Fn28ftJu93BjherMol0idNd0twP8auVK5WCmRB7pzNFn28ft6yme9hTnnjqj0idNd0twP8au2dTQRg8uW-bMFn28ftRw_llKtfqNi-0idNd0twP8au2dTQRg8uW-bMFn28ftRw_llK0idNd0sVxNqovyC-nYbjpl8mFn28ftow_H0PKaCu82HHN5B0ew8SCuWBXd8fqJ06y8rrZ4uKB7iVUbiYWT9KCtdGSW0idNd0WBXd8f-CaOabG6hKuIB7iVUb6yme9hTsqjyv0idNd0WBXd8fskSyjRnV44NdL2cTS4B7iVUb6yme9hherMol0idNd0WBXd8fskSyjRRB7pzNB7iVUb6yme9hTnnjqj0idNd0WBXd8fkHDbrz8uW-bMB7iVUbIgsyxOKC7W5UElTbO3WHhHO1NZoKF98uW-bM5J-B21WHhHO1H6Ssa-KzU5Nt8JC0Jr7YUd07WHhHO1EnyBimrrZ4uKqCzII9WHhHO1IQFB0SRB7pzNYxn0LhWHhHO1orR5SFnV44NdmRmJDvWHhHO11g8hRpL2cTS4mRmJDvWHhHO1zDza5Q0gFCPNirvfAEWHhHO12TVu4n",
+    "days": "31,38,45,52,59,67,74,81,87,95,102,109,117,124",
+    "at": [
+     "28-34"
+    ],
+    "other": {
+     "ab-3": "35-77,87-123",
+     "ohne-kind": "78-86,124-127"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

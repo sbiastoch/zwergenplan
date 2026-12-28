@@ -29,17 +29,61 @@
       ],
       "start": "10:00",
       "end": "11:30",
-      "from": "2026-11-02",
-      "skipHolidays": true
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "familienzentrum-rosengarten-mit-familiencafe",
+     "venueId": "familienzentrum-rosengarten-mit-familiencafe",
+     "title": "Familiencafé Rosengarten – offener Treff für alle Generationen",
+     "summary": "Offener Treff im Familiencafé für alle Generationen, ausdrücklich auch für Familien mit kleinen Kindern. Zum Austausch und Ratschen; kein Verzehrzwang, einfach vorbeikommen.",
+     "topics": [
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
+     "sourceUrl": "https://www.familieninfo-fuerth.de/familienstuetzpunkt/",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen, keine Anmeldung nötig"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO",
+       "TU",
+       "WE",
+       "TH",
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "16:00",
+      "from": "2026-12-28"
      }
     }
    ],
-   "inputHash": "4bc3484a2439f5dfdbbd63efd8d87e6147956cb893b0e2671c2d9463e0afef1a",
+   "inputHash": "9248723a477ed32d679371eb95d140f3c1e523168759c614b467cd1191e66900",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-10-30T08:39:48+01:00",
-   "partsHash": "2b0559eb911da0b23fcdfa4d8f45fbce9e06c63c1f073dda2ad50069f3852684"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "f5f7f0e3a5e6ff7e",
+    "lines": "uGjap5wB7KFTzBte2FB6KrzThj1-FTOnhpU4FhZgAwQ69MUzSN0dfU9sD0d34Xc_6YWO1-hzyuy6gO-UHW7OkDLq70DzyF79IXhlYYoAzW_XzbTuKucWsmFySmppHd_fkTD3hBEcjqCbCan04jWda5ZBreo_bwNsRepUM8MPZBreo_voIqxE7zi2Cuu3IIvJkFU_Z6aUyENJH5tnIagomCh4Jx02MQsGejuTE1wkwx7RKLw2ty1Dsk60Cui36GKrDNTUn8A24fMEAv5XMO5wul7FHQHtpy-pS6c6-1950jbEh3C2z3xJ6ykcQfWccGaDK0EvLSP_Xu3EaC1_Rm8Z8GEkTD4neKyuFNmhIXVpxhkgPhaPrIRpYyjiMH8hKIvMse4s7IXLcp_q4hTMUAx3NSwYZYj7nLfKCihAMeLqTQRbH51R76wyXCIfegSF2l6ZJyeNzWLFs0fTa8cMiBYdMfifRoSdKnLgD7-kvzl7ztH-ZZYX5izbTuKu_t1fN5tPutenoSNe-8HekMxVWOyqADKGsOS_3m430t65Rx1niMHmZJ4AJWTH7lFCSgeAQH3-0ulmv4------9XUKXXVlM5vExGx8shuAj26XxGx8sh------DhAHUDDhAHUDz2xojQ6ORTHx83WYo2",
+    "at": [
+     "27-29",
+     "38-42"
+    ],
+    "other": {
+     "ohne-kind": "20-26",
+     "kein-kinderangebot": "79-80"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

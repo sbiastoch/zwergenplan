@@ -29,8 +29,7 @@
       "start": "12:00",
       "end": "13:00",
       "from": "2027-01-11",
-      "count": 5,
-      "skipHolidays": false
+      "count": 5
      }
     },
     {
@@ -63,6 +62,7 @@
       "start": "09:15",
       "end": "10:15",
       "from": "2027-01-11",
+      "until": "2027-02-22",
       "count": 7,
       "skipHolidays": false
      }
@@ -97,6 +97,7 @@
       "start": "10:30",
       "end": "11:30",
       "from": "2027-01-15",
+      "until": "2027-02-26",
       "count": 7,
       "skipHolidays": false
      }
@@ -128,6 +129,7 @@
       "start": "09:15",
       "end": "10:15",
       "from": "2027-01-15",
+      "until": "2027-02-26",
       "count": 7,
       "skipHolidays": false
      }
@@ -162,8 +164,7 @@
       "start": "09:00",
       "end": "10:00",
       "from": "2027-01-15",
-      "count": 8,
-      "skipHolidays": false
+      "count": 8
      }
     },
     {
@@ -196,8 +197,7 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-01-15",
-      "count": 8,
-      "skipHolidays": false
+      "count": 8
      }
     },
     {
@@ -230,8 +230,7 @@
       "start": "09:00",
       "end": "10:00",
       "from": "2027-03-05",
-      "count": 8,
-      "skipHolidays": false
+      "count": 8
      }
     },
     {
@@ -264,8 +263,7 @@
       "start": "10:00",
       "end": "11:00",
       "from": "2027-03-05",
-      "count": 8,
-      "skipHolidays": false
+      "count": 8
      }
     },
     {
@@ -299,7 +297,12 @@
       "end": "10:00",
       "from": "2027-04-30",
       "until": "2027-06-18",
-      "skipHolidays": false
+      "count": 6,
+      "skipHolidays": false,
+      "except": [
+       "2027-05-21",
+       "2027-05-28"
+      ]
      }
     },
     {
@@ -333,16 +336,132 @@
       "end": "11:00",
       "from": "2027-04-30",
       "until": "2027-06-18",
-      "skipHolidays": false
+      "count": 6,
+      "skipHolidays": false,
+      "except": [
+       "2027-05-21",
+       "2027-05-28"
+      ]
+     }
+    },
+    {
+     "providerId": "hebammen-wunderwerk",
+     "venueId": "hebammen-wunderwerk-2",
+     "title": "Rückbildungsgymnastik mit/ohne Kind (Di 10:30)",
+     "summary": "Rückbildung von Gewebe und Muskulatur, mit oder ohne Kind. Acht Einheiten à 75 Minuten; Startdatum nicht genannt, Einstieg auf Anfrage.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kassenleistung",
+     "url": "https://www.hebammen-wunderwerk.de/kurse",
+     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
+     "category": "bewegung",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "auf der Seite als ausgebucht markiert"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:45",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "hebammen-wunderwerk",
+     "venueId": "hebammen-wunderwerk-2",
+     "title": "Rückbildungsgymnastik mit/ohne Kind (Do 10:30)",
+     "summary": "Rückbildung von Gewebe und Muskulatur, mit oder ohne Kind. Acht Einheiten à 75 Minuten; Startdatum nicht genannt, Einstieg auf Anfrage.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Kassenleistung",
+     "url": "https://www.hebammen-wunderwerk.de/kurse",
+     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
+     "category": "bewegung",
+     "availability": {
+      "status": "ausgebucht",
+      "note": "auf der Seite als ausgebucht markiert"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:30",
+      "end": "11:45",
+      "from": "2026-12-28"
+     }
+    },
+    {
+     "providerId": "hebammen-wunderwerk",
+     "venueId": "hebammen-wunderwerk-2",
+     "title": "Yoga mit Baby (Fr 9:15)",
+     "summary": "Kräftigende Yogaübungen auf der Matte, das Baby ist dabei. Fünf Einheiten; ein Startdatum nennt die Seite nicht, Einstieg auf Anfrage.",
+     "topics": [
+      "yoga-mit-baby"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.hebammen-wunderwerk.de/kurse",
+     "sourceUrl": "https://www.hebammen-wunderwerk.de/kurse",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmelden-Button auf der Seite; Platzzahl nicht angegeben"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "from": "2026-12-28"
      }
     }
    ],
-   "inputHash": "ac6eb36dfa8eefd8a3c5d38cd2fa29f3ff1c72624f55895644847f442f3d8974",
+   "inputHash": "2d0803fea2acd4043f16e99fbea4d47ed4163bd0d37bc95167c40650fd189a54",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-15T21:55:19+01:00",
-   "partsHash": "68ad7d606da338882486ba63ed92e007c979650488d15abdd5ba2c814b4376a6"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "5f135baa642bbea3",
+    "lines": "PGW6PwwB7KFTzKRPovhKXqjFeiB2qRqsRK3A6A7_BkT4qUzFaCtvdt0jDz8Lc6OxgIMl7s-d2491f1Aj4ssJnKknuy8k8YwEnKknuyaSQpL6gazi_z3zZe1HqsRK3ApWQLXSmeAV8F-Qrhjeo9jHLVoymjImRZid5JqsRK3AJ4aDT4jzAnxqHXxBPe8wCiAtoymjImRZid5J6JoxFP8bUOaVzdW2rK_cS1z98wCiAtoymjImRZid5Jx1TtWriH6nE1JZgv6R6NnHNOiRONQmoymjImRZid5JT4qUzFeUj69ta8MYlhtvsWLgo9jHLVoymjImRZid5J0jDz8LGe6vUMwuECyhlVx4iW8wCiAtr4wWrtRZid5J0jDz8LGe6vUMsVxNqosr9GTC8wCiAtr4wWrtRZid5JYkU5-OecQ9OgtURkyzGUCI-Y8wCiAtoymjImRZid5JdpzcyFxb04xnTcysUy73oB4r8wCiAtoymjImRZid5J-x1VMe3Wm_UE_IP1Xmk4BkDb8wCiAtoymjImRZid5JodoH7g-1XcwufbKZL6fdAcHe8wCiAtoymjImRZid5JzAsSEmfwolamyac3PwJ7YdO2fdAcHe8wCiAtoymjImRZid5Jrkuy5ILElPjJavrjVf2AzyzE8wCiAtoymjImRZid5JdXaxD2WrBJAKJZgv6RfxWNlA8wCiAtoymjImRZid5JyeQLkyhFHpkAGsnHw0O17u9t9XcRgkoymjImRZid5JyeQLkyhFHpkARnzC19kJvzgy9XcRgkoymjImRZid5JyeQLkyWpNp6_cQNWksGCLiTn9XcRgkoymjImRZid5JyeQLkyb5EYeGcQNWkszu7y8m9XcRgkoymjImRZid5JyeQLkySY7wBtPJ843wnIeUJa9XcRgkoymjImRZid5JyeQLkyFPeockPJ843wWIGBl49XcRgkoymjImRZid5JaiJK215CgqEBkW3OA09_DWqJ8wCiAtoymjImRZid5JxGnSy1ZFNh66jvoHD5E2DBFyDSG9UgoymjImRZid5J",
+    "days": "58,65,79",
+    "at": [
+     "70-76",
+     "98-105",
+     "106-112",
+     "91-97",
+     "120-126",
+     "127-133",
+     "134-140",
+     "141-147",
+     "148-154",
+     "155-161",
+     "56-62",
+     "63-69",
+     "77-83"
+    ],
+    "other": {
+     "ohne-kind": "21-55,84-90,162-168",
+     "ohne-termin": "113-119,169-175"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

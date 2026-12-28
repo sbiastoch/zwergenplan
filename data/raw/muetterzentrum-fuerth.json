@@ -3,13 +3,25 @@
  "units": {
   "seite:https://www.muetterzentrum-fuerth.de/mehrgenerationenhaus_muetterzentrum_fuerth_fabel.html": {
    "events": [],
-   "inputHash": "f2a791eeae9b09dc46a2cadead524e0e6e5d7f88f1243b1552522b492c37cb4b",
+   "inputHash": "7713c46e1ba303b9b9530b2ec96195367bf662bfee0b076a5a3e755bf37fe2cf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-22T08:58:50+01:00",
    "emptySince": "2026-12-15T21:55:19+01:00",
-   "partsHash": "4931ecef9e2fb9aa7c07b2fdafd616783679a6259b5aeae4fc2db97c260300b2"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "97ce1c990812ceb0",
+    "lines": "wPvtJewB7KFTkscvSvsocs73jB9UerKFxsfpbq86IGzP7qkkI4KnQH3uZhXd-Iq3tMJjYIPglvggbthGF5RwBsybEMMBJNq8qvZXHxw8b0TmpuODBIRV-jjQmipWM_NErpya-YEagZHFtQWvm7vjZQjsAT5nI_KxS46ah15n_EazdImGV7_C1CPm_bIM0pjMILlonvUpvL4GJNOwMEbR8jkctpBUXwgtQ0NNUjurGnKNvn7w6OC084hTKZlme53H5BmRH00reukjNapOgyvje53H5BUuMSuorpbI7RY2skIAodPsCFSMKoddzERJTJSO_0dJ7Y78nGifHxILJK4NM4eHGI_6FKAKJleQLhkwvKOUJ8eHGI_6Qrp9vNqz_3bVeHGI_6UVuDhNtrMP3VhWzJnYMt32rgLCnfAQeHGI_69B-Zlx2iThkoqvjH6wdd0EF4twP8au56wHhmnoEmVeCN-wa5A8-_y7s6f0pNwuECyh56wHhmnoEmVes6f0pNCN-wa5StttY2LGx7NMdsk60V56wHhmnoEmVes6f0pNCN-wa5o-eC-6sVxNqo56wHhmnoEmVeCN-wa5QAxS1-WBXd8f56wHhmnoEmVeZsGcrK0fBeixxOELY8s6f0pNIVyL4ioRA1YF",
+    "days": "76,82,89,95,100",
+    "at": [],
+    "other": {
+     "vorbei": "8-40",
+     "kein-kinderangebot": "49-57",
+     "ohne-termin": "41-43,45-47,76-108"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.muetterzentrum-fuerth.de/kurse-kopie.html": {
    "events": [
@@ -36,14 +48,14 @@
      "schedule": {
       "kind": "weekly",
       "weekdays": [
+       "MO",
        "TU",
        "WE",
        "FR"
       ],
       "start": "09:00",
       "end": "13:30",
-      "from": "2026-12-22",
-      "skipHolidays": true
+      "from": "2026-12-28"
      }
     },
     {
@@ -73,17 +85,31 @@
       ],
       "start": "15:00",
       "end": "17:00",
-      "from": "2026-12-23",
-      "skipHolidays": true
+      "from": "2026-12-30"
      }
     }
    ],
-   "inputHash": "392bd144f616a4f77c7b4f8973e3931a71b3d269098e174707d8c42d86aebfe8",
+   "inputHash": "f54f1d687b1adf8d6f36df4d3d544be4c345fa7a90e0f3c33a7ceb23872ea79c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
-   "changedAt": "2026-12-22T08:58:50+01:00",
-   "partsHash": "4931ecef9e2fb9aa7c07b2fdafd616783679a6259b5aeae4fc2db97c260300b2"
+   "checkedAt": "2026-12-28T09:08:48+01:00",
+   "changedAt": "2026-12-28T09:08:48+01:00",
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "97ce1c990812ceb0",
+    "lines": "BqzJi9wB7KFTkscvSvl8KhPHHDMm6zmlTS9NKFxsfp_pAlFAvhVwRrGTbB6Ws6f0pNB0xX12PmEBZV9DUm3omRH00rIVyL4ieUiVtYIVyL4iB1CD7FL8bIdLbyGAoGIVyL4ihgjBwI_x8o24pr9yzbX7dI5TJQwHYGmRH00r6OC084WZeyLvPdTwBrq__jrC-PVmeRJCEKXxEKIbQHu4yspkCCEXKLeKZvwRuVSzowRxKGsIgfB1e9a8WHUy1bx6HgRMHVfgIEPWxImRH00rB_mETE0s99GPe53H5BmRH00rrmUGWae53H5BahSfGMrpbI7RY2skIAodPsCFSMKoddzERJTJSO_0dJ7Y78nGifHxILJK4NM4eHGI_6FKAKJleQLhkwvKOUJ8eHGI_6Qrp9vNqz_3bVeHGI_6UVuDhNtrMP3VhWzJnYMt32rgLCnfAQeHGI_69B-Zlx2iThkoqvjH6wdd0EF4twP8au56wHhmnoEmVeCN-wa5A8-_y7s6f0pNwuECyh56wHhmnoEmVes6f0pNCN-wa5StttY2LGx7NMdsk60V56wHhmnoEmVes6f0pNCN-wa5o-eC-6sVxNqo56wHhmnoEmVeCN-wa5QAxS1-WBXd8f56wHhmnoEmVeZsGcrK0fBeixxOELY8s6f0pNIVyL4ioRA1YF",
+    "days": "81,87,94,100,105",
+    "at": [
+     "5,11-14,81-82,86-88,90,94-95,97,105-106,111",
+     "7,29-35,94,98"
+    ],
+    "other": {
+     "ohne-kind": "16-27,36-45,47-49,51-52,85,112",
+     "kein-kinderangebot": "54-62,83,89,92-93,96,99-102,107,109-110,113",
+     "ohne-termin": "84,91,103-104,108"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }

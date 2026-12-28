@@ -76,30 +76,63 @@
      }
     }
    ],
-   "inputHash": "227d4a1765ba2da6d4b724d27d32127af04098171d7de90c255fdd8b2dfb6a33",
+   "inputHash": "b1b4230ac0b3cbbbfb76d2a02733abb58077cc60c8d7b12351eec2bf61182380",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-12-10T16:50:55+01:00",
-   "partsHash": "159ed93d0c00e8cf48580e9e3ed297a9c837e7328224ec8a037d9ce33b01c06b"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "5840f8c5e77a56ee",
+    "lines": "zSMG2VwB7KFTnKknuy8ufh1FnKknuyB_xNKECnmwymdCPjbrRWvPwmlw9hs60m9q_XkaiEnYIn16S5bpsp2TmtSPY6EBhzI50aeQKBV_Kyt3YP1md0nC02_ppOWf2fn-ajAhBvKmtphZlunWEOtVfIEXgkIhERWm5yKa-O_JynYfCOCnmwymdCPjbrGcncIMJVkdbGeyNQ4H_Vfifrb-qk48KWw5fBvFVph5c9p86TpGaSwo8J4BQD8KQYzwNfq5ie0WgC-KE7XMDGiDiIj02U31hrCnmwymX1uzSWg2E4wiZmVbYRhIkIkmPj03_lsB71ptohPrIWktA3NXCnmwym96ZA5aGzeSrxvMuosJWUFhHEXboID_CnmwymykkuD-",
+    "at": [
+     "21-23,25-28",
+     "21-22,24-28"
+    ],
+    "other": {
+     "ab-3": "32-47",
+     "kein-kinderangebot": "55"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/internet/nh_gostenhof/veranstaltungen.html": {
    "events": [],
-   "inputHash": "e84e6866e694e134b539f619d8d3bad914ff78bd5796288def5c21416817cdea",
+   "inputHash": "45710fe0d70cb3aefa583c6195719d3f7b740aa95448416d68889055589ba4eb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "ebc3a215c08468af",
+    "lines": "2RRyqEwB7KFTAz8NC08ufh1F4DK1hG------------1YwqG0oSNe-8TGL04huKYFGSzbTuKug2gWc0d4xBGW5M68O-SFxaWAiHGRaDnuCzwoDhAHUD0rKJ4RZ4nrKB9ZBM96------------Az8NC0qiDH5zTFsJ72CnmwymizV3_sBVzJ1q4sbu5iHObQQjzBElFM-p44nOQ62Q7LCnmwymn9kumcBf23Q44sbu5ijza77izBElFMbnElLoMRrVnpCnmwymgAA1sd-RIH-F4sbu5iSt7qKOzBElFM3-N51t66-8ZoCnmwymzBElFMIRL272elhHv6lxlzXyzBElFM7uuCYlE3aq75Cnmwymy-cVYie7vrbM4sbu5iFEk0wHzBElFMmJCzo1Z6-oAPCnmwymn9kumcBf23Q44sbu5i1AAUidzBElFMbnElLohSxyq8CnmwymokXnPVXXOk-W4sbu5iXZo6WczBElFMIfBwkITA5QbiCnmwymzBElFMIRL272elhHv63anttfzBElFM7uuCYl1-BoH-Cnmwymn9kumcBf23Q44sbu5ir1sBXezBElFMbnElLoTtW64fCnmwymzBElFMIRL272elhHv66GZ4lkzBElFM7uuCYluAj26XohPrIW3Xvp0kCnmwym96ZA5a3Xvp0k0lHBMCxjPQfIWtJ6TjCnmwymgX9jGETgsQhwCnmwym3yS5Yyc2OOzVfZ63rLuAj26XpPKSLi2O89dAm7z5R9XtmrS-HbKbHmnzgEuGQyiAyKDsK-ke15wBiZjovnHPNvJQq9z74-yXbDNwULvVagmmhlePWu",
+    "at": [],
+    "other": {
+     "ohne-kind": "27-34,43-50,59-66,75-82",
+     "kein-kinderangebot": "35-42,51-58,67-74,83-106,108"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   },
   "seite:https://www.nuernberg.de/cgi-bin/ajax_vk.pl?ABFRAGE=%28veranstalterID%20%3D%3D%20412%29%20OR%20%28ortID%20%3D%3D%2028%29&AUSGABEFELDER=TITEL,UNTERTITEL,DATUM,ORT&MAX_LIMIT=200&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}": {
    "events": [],
-   "inputHash": "f6e9b7c86e974fb6a0462e3ee5677f04c100bedbbf6fab93eabc1371ebb8e482",
+   "inputHash": "4322e3b66344dd3bc203a1898601ad242291b0da567252bbb8e28f9cb9202fcb",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-27T08:47:53+01:00",
+   "checkedAt": "2026-12-28T09:08:48+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
-   "partsHash": "8065a6046b468822aac2ec95bb3af9ca3bff34969744f8396d8564ee8f549463"
+   "read": {
+    "whole": "2026-12-28T09:08:48+01:00",
+    "excerpt": "ebc3a215c08468af",
+    "lines": "n8SCOfAh-1ltCsqB7gGAyBVB6Pa_wdBujv3nGSrnaBAh-1ltXavNXyWz-5CjCxTxf0Yi1Fp2Ah-1ltu-8QOqIFXFxI5SoYE8FvIhooyKecng5SoYE8qdVQdqfNKwrM5SoYE8izzdVyCDztE15SoYE8iH8CMNgdu3o85SoYE8YxnimyRg4Un30Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYFvIhooyKecng5SoYE8qdVQdqfNKwrM5SoYE8izzdVyCDztE15SoYE8iH8CMNgdu3o85SoYE8YxnimyRg4Un30Qs2qn5SoYE8864OgIN1G95dVDkTteELASIw0D7CKclK90_A7OroeRrjbMIKDQspGR1u7wylxQi6kFgeMb9BATwlOHVzsYk3ySBsDAKIO852tLG19tcLjcHtHBi7oLX18oxKznxywY0Qs2qn5SoYE8Ah-1ltr2m4es4FbVJ9KJ91IdYi1Fp2Ah-1ltw09uS7e36U_c0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYw09uS7e36U_c0Qs2qn5SoYE8864OgIN1G95dVDkTteELASIw0D7CKclK90_A7OroeRrjbMIKDQspGR1u7wylxQi6kFgeMb9BATwlOHVzsYk3ySBsDAKIO852tLG19tcLjcHtHBi7oLX18oxKznxywY0Qs2qn5SoYE8Ah-1ltfDvhChpxmQiZKbCjCbYi1Fp2Ah-1ltZtKl0VFew3D70Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYZtKl0VFew3D70Qs2qn5SoYE8864OgIN1G95dVDkTteELASIw0D7CKclK90_A7OroeRrjbMIKDQspGR1u7wylxQi6kFgeMb9BATwlOHVzsYk3ySBsDAKIO852tLG19tcLjcHtHBi7oLX18oxKznxywY0Qs2qn5SoYE8Ah-1ltguI2r0e-fGMa5135dOYi1Fp2Ah-1ltb8Nj9AysIct45SoYE8PdLw0K4OHZVO5SoYE8PhNKTE5X82mY5SoYE8Eduqnk7hbxUx5SoYE89KbTT1rWgJ8W5SoYE8nMWZE1AkMrsT5SoYE8syOidq7-Z5Xu0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYb8Nj9AysIct45SoYE8PdLw0K4OHZVO5SoYE8PhNKTE5X82mY5SoYE8Eduqnk7hbxUx5SoYE89KbTT1rWgJ8W5SoYE8nMWZE1AkMrsT5SoYE8syOidq7-Z5Xu0Qs2qn5SoYE8864OgIN1G95dVDkTteELASIw0D7CKclK90_A7OroeRrjbMIKDQspGR1u7wylxQi6kFgeMb9BATwlOHVzsYk3ySBsDAKIO852tLG19tcLjcHtHBi7oLX18oxKznxywY0Qs2qn5SoYE8Ah-1ltW-Y3iUw7ICTPuG6s9vYi1Fp2Ah-1ltIZq0xaoI9xZg5SoYE8zVtntBNsJT-P5SoYE8o7gybYa5a0QS5SoYE8EjAhensv5si15SoYE89dvz2vgxUj4k0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvYIZq0xaoI9xZg5SoYE8zVtntBNsJT-P5SoYE8o7gybYa5a0QS5SoYE8EjAhensv5si15SoYE89dvz2vgxUj4k0Qs2qn5SoYE8864OgIN1G95dVDkTteELASIw0D7CKclK90_A7OroeRrjbMIKDQspGR1u7wylxQi6kFgeMb9BATwlOHVzsYk3ySBsDAKIO852tLG19tcLjcHtHBi7oLX18oxKznxywY0Qs2qn5SoYE8Ah-1ltcI8zP3mtMcmLKbCjCbYi1Fp2Ah-1lt2Booouw5RzX-0Qs2qn5SoYE8Ah-1ltpZtkYN5SoYE8T1PNoYOdS1TgT-0AvY2Booouw5RzX-0Qs2qn5SoYE8864OgIN1G95dVDkTteELASIw0D7CKclK90_A7OroeRrjbMIKDQspGR1u7wylxQi6kFgeMb9BATwlOHVzsYk3ySBsDAKIO852tLG19tcLjcHtHBi7oLX18oxKznxywY0Qs2qn0Qs2qnz64NQk0Qs2qn",
+    "at": [],
+    "other": {
+     "ohne-kind": "78-352",
+     "kein-kinderangebot": "5-6,9-77"
+    }
+   },
+   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
   }
  }
 }
