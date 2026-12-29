@@ -127,6 +127,9 @@ describe("statedCounts", () => {
   it.each<[string, number[]]>([
     ["Mittwochs: 11.11.26 - 30.12.2026 (insgesamt 8 Einheiten)", [8]],
     ["8x mittwochs", [8]],
+    // Kursliste von yolawo: 0 steht für „keine einzeln buchbaren“
+    ['"dateCount": 0,\n"continuous": false,\n"dateCount": 9,', [9]],
+    ['"validated_booking_count": 5, "blockBookablesCount": 4', []],
     ["8 × 45 Minuten", [8]],
     ["Kurs mit 8 Terminen", [8]],
     ["insgesamt 8 Kurstermine", [8]],

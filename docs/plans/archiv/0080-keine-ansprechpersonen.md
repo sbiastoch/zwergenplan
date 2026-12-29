@@ -1,6 +1,6 @@
 # Plan 0080 – Keine Ansprechpersonen im Bestand
 
-Status: Review eingearbeitet
+Status: abgeschlossen, live seit 72547c78 (2026-12-29)
 
 ## Anlass
 

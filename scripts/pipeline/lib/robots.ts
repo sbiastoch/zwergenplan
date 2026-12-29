@@ -6,6 +6,34 @@
 
 /** Produkt-Token im User-Agent (`io/http.ts`, `BOT_UA`); eine Gruppe mit diesem Token ersetzt `*` */
 const ROBOTS_TOKEN = "zwergenplan";
+/**
+ * Namen, unter denen KI-Dienste robots.txt lesen (Stand 2026-12). Sperrt eine Gruppe einen davon, ist das ein Wunsch an
+ * Sprachmodelle, und eine Ausnahme gilt nicht (ADR 0054, Punkt 3).
+ */
+const AI_AGENTS: ReadonlySet<string> = new Set(
+  [
+    "ClaudeBot",
+    "Claude-User",
+    "Claude-SearchBot",
+    "Claude-Web",
+    "anthropic-ai",
+    "GPTBot",
+    "ChatGPT-User",
+    "OAI-SearchBot",
+    "CCBot",
+    "Google-Extended",
+    "PerplexityBot",
+    "Perplexity-User",
+    "MistralAI-User",
+    "DuckAssistBot",
+    "Applebot-Extended",
+    "Bytespider",
+    "Amazonbot",
+    "meta-externalagent",
+    "meta-externalfetcher",
+    "cohere-ai",
+  ].map((a) => a.toLowerCase()),
+);
 /** RFC 9309, 2.5: mindestens 500 KiB lesen; was dahinter steht, gilt nicht */
 export const ROBOTS_MAX_BYTES = 500 * 1024;
 
@@ -32,7 +60,7 @@ export const MAX_HOST_WAIT_MIN = 15;
 const DELAY_VALUE = /^\d+(\.\d+)?$/;
 
 /** Prozent-Kodierung vergleichbar machen: Nicht-ASCII als UTF-8 kodiert, Hex-Ziffern groß (RFC 9309, 2.2.2) */
-function normalize(s: string): string {
+export function normalize(s: string): string {
   return [...s.replace(/%[0-9a-f]{2}/gi, (m) => m.toUpperCase())]
     .map((ch) => ((ch.codePointAt(0) ?? 0) > 0x7f ? encodeURIComponent(ch) : ch))
     .join("");
@@ -75,8 +103,39 @@ function truncate(text: string): string {
  * folgende `User-agent`-Zeilen teilen sich eine Gruppe. Zeilen ohne Doppelpunkt (etwa HTML) zählen nicht.
  */
 export function parseRobots(text: string): RobotsRules {
-  const groups: { agents: string[]; rules: Rule[]; delays: number[] }[] = [];
-  let current: { agents: string[]; rules: Rule[]; delays: number[] } | undefined;
+  const groups = parseGroups(text);
+  const own = groups.filter((g) => g.agents.includes(ROBOTS_TOKEN));
+  const chosen = own.length > 0 ? own : groups.filter((g) => g.agents.includes("*"));
+  const delay = Math.max(0, ...chosen.flatMap((g) => g.delays));
+  return { rules: chosen.flatMap((g) => g.rules), ...(delay > 0 ? { crawlDelayMs: delay } : {}) };
+}
+
+/**
+ * Wen die robots.txt mit Namen von diesem Pfad ausschließt: `zwergenplan` oder ein KI-Dienst, sonst `undefined`
+ * (ADR 0054, Punkt 3; Plan 0083, E3). Jeder Name zählt für sich, mit allen Gruppen, die ihn nennen. Ebenso gilt
+ * `Content-Signal: ai-input=no` für `*` oder uns: Das untersagt, Inhalte einem Sprachmodell zu geben.
+ */
+export function bannedByName(text: string, pathAndQuery: string): string | undefined {
+  const groups = parseGroups(text);
+  if (groups.some((g) => g.noAiInput && g.agents.some((a) => a === "*" || a === ROBOTS_TOKEN)))
+    return "KI-Eingaben (Content-Signal)";
+  const names = new Set(groups.flatMap((g) => g.agents).filter((a) => a === ROBOTS_TOKEN || AI_AGENTS.has(a)));
+  return [...names].find(
+    (n) => !robotsAllows({ rules: groups.filter((g) => g.agents.includes(n)).flatMap((g) => g.rules) }, pathAndQuery),
+  );
+}
+
+interface Group {
+  agents: string[];
+  rules: Rule[];
+  delays: number[];
+  /** `Content-Signal` mit `ai-input=no` */
+  noAiInput?: boolean;
+}
+
+function parseGroups(text: string): Group[] {
+  const groups: Group[] = [];
+  let current: Group | undefined;
   let lastWasAgent = false;
   for (const rawLine of truncate(text).split(/\r\n|\r|\n/)) {
     const line = rawLine.replace(/#.*$/, "").trim();
@@ -99,14 +158,15 @@ export function parseRobots(text: string): RobotsRules {
       if (DELAY_VALUE.test(value)) current.delays.push(Math.round(Number(value) * 1000));
       continue;
     }
+    if (current && key === "content-signal") {
+      if (/\bai-input\s*=\s*no\b/i.test(value)) current.noAiInput = true;
+      continue;
+    }
     if (!current || (key !== "allow" && key !== "disallow")) continue;
     // leeres Disallow (oder Allow) ist keine Regel
     if (value !== "") current.rules.push(toRule(key === "allow", value));
   }
-  const own = groups.filter((g) => g.agents.includes(ROBOTS_TOKEN));
-  const chosen = own.length > 0 ? own : groups.filter((g) => g.agents.includes("*"));
-  const delay = Math.max(0, ...chosen.flatMap((g) => g.delays));
-  return { rules: chosen.flatMap((g) => g.rules), ...(delay > 0 ? { crawlDelayMs: delay } : {}) };
+  return groups;
 }
 
 /** Pfad samt Query, wie in der URL kodiert. Die längste passende Regel gilt, bei Gleichstand `Allow` (RFC 9309, 2.2.2) */
@@ -127,14 +187,14 @@ export function robotsAllows(r: RobotsRules, pathAndQuery: string): boolean {
 }
 
 export type RobotsState =
-  | { kind: "regeln"; rules: RobotsRules }
+  | { kind: "regeln"; rules: RobotsRules; text: string }
   | { kind: "alles" }
   /** Server-Fehler, 429 oder nicht erreichbar: für diesen Lauf ist alles gesperrt (RFC 9309, 2.3.1.4) */
   | { kind: "unerreichbar"; reason: string };
 
 /** Stand nach dem Abruf der robots.txt (Weiterleitungen schon verfolgt): 4xx erlaubt alles, 5xx und 429 sperren */
 export function robotsFromResponse(status: number, body: string): RobotsState {
-  if (status >= 200 && status < 300) return { kind: "regeln", rules: parseRobots(body) };
+  if (status >= 200 && status < 300) return { kind: "regeln", rules: parseRobots(body), text: body };
   if (status === 429 || status >= 500)
     return { kind: "unerreichbar", reason: `robots.txt nicht erreichbar (HTTP ${status})` };
   return { kind: "alles" };

@@ -34,7 +34,7 @@ Die Extraktion teilt große Anbieter schon heute an Seitengrenzen (`splitInput`)
 
 Nachtlauf, Ertragsbeweis, Seitenfinder und Entdecken holen Seiten über dieselben Funktionen nach denselben Regeln:
 - **Ein User-Agent, der uns nennt**, auch im Browser.
-- **robots.txt gilt für jeden Seitenabruf** (RFC 9309): Programm- und Folgeseiten, Seiten des Seitenfinders, Quellen des Entdeckens und Sammelkalender. Eine gesperrte Seite wird nicht abgerufen; der Wächter meldet sie, und ein Mensch setzt `blocked` im Katalog.
+- **robots.txt gilt für jeden Seitenabruf** (RFC 9309): Programm- und Folgeseiten, Seiten des Seitenfinders, Quellen des Entdeckens und Sammelkalender. Eine gesperrte Seite wird nicht abgerufen; der Wächter meldet sie, und ein Mensch setzt `blocked` im Katalog. Geändert durch ADR 0054: Der Katalog darf einzelne Adressen ausnehmen (`despiteRobots`).
 - **APIs mit eigenen Nutzungsregeln sind ausgenommen:** Nominatim, OpenHolidays und GTFS-Feeds werden nach ihren Regeln abgefragt. Nominatim etwa sperrt `/search` per robots.txt für alle Crawler und erlaubt die API trotzdem nach seiner Usage Policy.
 - **Je Host** begrenzte Parallelität wie heute.
 

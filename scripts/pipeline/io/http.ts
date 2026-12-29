@@ -6,6 +6,16 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { blockedUrl, nextHop } from "../lib/redirect.ts";
 import { type CrawlDelayStat, delayRefusal, paceDecision } from "../lib/robots.ts";
+import {
+  coveringExceptions,
+  EXCEPTION_DELAY_MS,
+  type ExceptionStat,
+  exceptionRefusal,
+  exceptionsOf,
+  type LlmsState,
+  llmsFromResponse,
+  type RobotsException,
+} from "../lib/robots-exceptions.ts";
 import { type Clock, realClock } from "./clock.ts";
 import { type RobotsCache, robotsCache } from "./robots.ts";
 
@@ -33,6 +43,66 @@ export function setAbruf(a: Abruf, c: Clock = realClock): void {
   robots = robotsCache();
   clock = c;
   pacer = hostPacer(c);
+  llmsByOrigin.clear();
+  exceptionStats.clear();
+}
+
+/**
+ * Ausnahmen von robots.txt aus dem Katalog (ADR 0054, Plan 0083, E2). Nur `fetch`, `extract` und `nightly` setzen sie;
+ * Entdecken und Pflege suchen Seiten und steuern nichts Gesperrtes an. Einstellung, kein Zustand: `setAbruf` lässt sie
+ * stehen.
+ */
+export function setRobotsExceptions(catalog: Parameters<typeof exceptionsOf>[0]): void {
+  exceptions = exceptionsOf(catalog);
+}
+let exceptions: readonly RobotsException[] = [];
+const llmsByOrigin = new Map<string, Promise<LlmsState>>();
+const exceptionStats = new Map<string, ExceptionStat>();
+/** Genutzte und nicht geltende Ausnahmen dieses Laufs, für den Bericht */
+export const robotsExceptionStats = (): ExceptionStat[] => [...exceptionStats.values()];
+
+/**
+ * `/llms.txt` des Origins, einmal je Lauf und ohne robots-Prüfung wie die robots.txt selbst (Plan 0083, E3), mit dem
+ * Abstand des Hosts. Ohne `signal`: Den Abruf teilen sich mehrere, der Abbruch des einen träfe sonst alle.
+ */
+function loadLlms(origin: string, crawlDelayMs: number | undefined, opts: RequestOptions): Promise<LlmsState> {
+  const cached = llmsByOrigin.get(origin);
+  if (cached) return cached;
+  const { signal: _, ...rest } = robotsFileOpts(opts);
+  const request = { ...rest, ...(crawlDelayMs ? { ownDelayMs: crawlDelayMs } : {}) };
+  const loading = fetchPage(`${origin}/llms.txt`, request).then(llmsFromResponse, (e: unknown) =>
+    // zu viele Sprünge: keine Datei, wie bei der robots.txt
+    e instanceof RedirectError ? ({ kind: "keine" } as const) : ({ kind: "gestoert" } as const),
+  );
+  llmsByOrigin.set(origin, loading);
+  return loading;
+}
+
+/** Gilt für die gesperrte Adresse eine Ausnahme? Dann der Abstand, sonst wirft es mit dem Grund. */
+function applyException(
+  url: string,
+  verdict: { reason: string; crawlDelayMs?: number; bannedName?: string },
+  llms: LlmsState | undefined,
+  opts: RequestOptions,
+): number {
+  const covering = coveringExceptions(exceptions, url);
+  const [first] = covering;
+  if (!first) throw new RobotsError(verdict.reason, "gesperrt");
+  const delayMs = Math.max(EXCEPTION_DELAY_MS, verdict.crawlDelayMs ?? 0);
+  const tooSlow = delayRefusal(delayMs, opts.maxCrawlDelayMs);
+  if (tooSlow || !llms) throw new RobotsError(tooSlow ?? verdict.reason, "gesperrt", delayMs / 1000);
+  const stat = exceptionStats.get(first.prefix) ?? { prefix: first.prefix, admitted: 0 };
+  exceptionStats.set(first.prefix, stat);
+  const refusal = verdict.bannedName
+    ? { reason: `robots.txt schließt ${verdict.bannedName} namentlich aus`, klasse: "gesperrt" as const }
+    : exceptionRefusal(covering, llms);
+  if (refusal) {
+    stat.refused = refusal.reason;
+    // Grund zuerst: Die Fehlerliste kürzt, und die Prüfsumme muss ganz ankommen (Arch-Review, m1)
+    throw new RobotsError(`Ausnahme gilt nicht: ${refusal.reason}; ${verdict.reason}`, refusal.klasse);
+  }
+  stat.admitted++;
+  return delayMs;
 }
 export const userAgent = (): string => (abruf === "neu" ? BOT_UA : UA);
 export const robotsActive = (): boolean => abruf === "neu";
@@ -162,19 +232,14 @@ export const crawlDelayStats = (): CrawlDelayStat[] => pacer.stats();
 
 /** robots.txt prüfen; liefert den Abstand des Origins (`Crawl-delay` in ms) oder `undefined` */
 async function checkRobots(url: string, opts: RequestOptions): Promise<number | undefined> {
-  if (abruf !== "neu" || opts.robots === false || ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return undefined;
+  if (opts.robots === false) return opts.ownDelayMs;
+  if (abruf !== "neu" || ROBOTS_EXEMPT_HOSTS.includes(new URL(url).hostname)) return undefined;
   const verdict = await robots.check(
     url,
     async (robotsUrl) => {
       try {
         // ohne Wiederholung: „nicht erreichbar“ gilt ohnehin für den ganzen Lauf (RFC 9309, 2.3.1.4; Arch-Review S3, m3)
-        const page = await fetchPage(robotsUrl, {
-          robots: false,
-          retries: 0,
-          timeoutMs: 30_000,
-          ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
-          ...(opts.signal ? { signal: opts.signal } : {}),
-        });
+        const page = await fetchPage(robotsUrl, robotsFileOpts(opts));
         return { status: page.status, body: page.body };
       } catch (e) {
         // zu viele Sprünge oder ein Sprung nach innen: „unavailable“ wie 4xx, also alles erlaubt (RFC 9309, 2.3.1.2;
@@ -185,9 +250,28 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     },
     opts.signal,
   );
-  if (!verdict.ok) throw new RobotsError(verdict.reason, verdict.klasse);
-  return verdict.crawlDelayMs;
+  if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
+  const { origin } = new URL(url);
+  // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
+  // der Ausnahme landet, wartete der auf einen Abruf, der auf seinen Platz wartet (Arch-Review, M2)
+  let llms: LlmsState | undefined;
+  if (
+    exceptions.some((e) => new URL(e.prefix).origin === origin) &&
+    !delayRefusal(verdict.crawlDelayMs, opts.maxCrawlDelayMs)
+  )
+    llms = await loadLlms(origin, verdict.crawlDelayMs, opts);
+  opts.signal?.throwIfAborted();
+  return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms, opts);
 }
+
+/** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, ohne Wiederholung */
+const robotsFileOpts = (opts: RequestOptions): RequestOptions => ({
+  robots: false,
+  retries: 0,
+  timeoutMs: 30_000,
+  ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
+  ...(opts.signal ? { signal: opts.signal } : {}),
+});
 
 /**
  * robots.txt und Grenze des Abstands vor einem Platz beim Taktgeber (Plan 0063, E2, E3; erst prüfen, dann den Platz
@@ -276,6 +360,8 @@ interface RequestOptions {
   fetchImpl?: typeof fetch;
   /** `false`: ohne robots.txt (nur der Abruf der robots.txt selbst) */
   robots?: false;
+  /** Abstand für Abrufe mit `robots: false` (llms.txt) */
+  ownDelayMs?: number;
   /** Abbruch von außen (Seitenfinder des Entdeckens, Arch-Review S3, Minor 4); keine Wiederholung danach */
   signal?: AbortSignal;
   /** Grenze des Abstands für diesen Abruf statt `MAX_CRAWL_DELAY_S` (Seitenfinder, Plan 0063, E4; Review, M4) */

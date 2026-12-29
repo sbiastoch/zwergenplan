@@ -51,7 +51,7 @@ import {
 } from "./files.ts";
 import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
 import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
-import { type Abruf, crawlDelayStats } from "./http.ts";
+import { type Abruf, crawlDelayStats, robotsExceptionStats } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
 import { type RawPage, saveRawPages } from "./raw-pages.ts";
 import { refreshProvider } from "./refresh.ts";
@@ -162,6 +162,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       comparison: undefined,
       // Statistik des Taktgebers nach dem Abruf (Plan 0063, E6)
       crawlDelay: crawlDelayStats(),
+      robotsExceptions: robotsExceptionStats(),
     }),
   );
 

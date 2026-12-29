@@ -84,6 +84,20 @@ function isDetailOf(detail: string, url: string): boolean {
   return origin === new URL(url).origin && `${pathname}${search}` !== "/";
 }
 
+/** Ausnahme von robots.txt für einen Adressanfang (ADR 0054, Plan 0083); wann sie erlaubt ist, steht im ADR */
+const RobotsException = z.strictObject({
+  /** Origin und Anfang des Pfads; darf von `url` abweichen, wenn sie dorthin weiterleitet */
+  prefix: z.url({ protocol: /^https$/ }).refine((u) => new URL(u).pathname !== "/", "prefix braucht einen Pfad"),
+  /** warum es keine erlaubte Quelle gibt */
+  reason: z.string().min(1),
+  since: IsoDate,
+  /** Prüfsumme der `llms.txt` des Hosts, die jemand für diese Ausnahme gelesen hat (`llmsDigest`) */
+  llms: z
+    .string()
+    .regex(/^[0-9a-f]{16}$/)
+    .optional(),
+});
+
 /**
  * Eine Stelle, an der Termine (oder Plätze) stehen, so beschrieben, dass ein Crawler sie abrufen kann (Plan 0031, E3).
  */
@@ -113,6 +127,7 @@ const Programme = z.strictObject({
     .optional(),
   /** mit Abrufbeleg gesperrt (Login, Bot-Schutz auch im Browser): Der Anbieter ist bewusst ohne diese Quelle */
   blocked: z.strictObject({ reason: z.string().min(1), since: IsoDate }).optional(),
+  despiteRobots: RobotsException.optional(),
   /** kurzer Extraktionshinweis für das Modell, ohne Datum (das veraltet) */
   hint: Hint.optional(),
 });
@@ -197,6 +212,14 @@ export const Provider = z.discriminatedUnion("role", [
             message:
               "detail nur an einer Terminseite (use: termine) mit kind: html, auf derselben Website und mit Pfad",
             path: ["programme", i, "detail"],
+          });
+      });
+      p.programme.forEach((g, i) => {
+        if (g.despiteRobots && (!crawled || g.blocked || g.use !== "termine"))
+          ctx.addIssue({
+            code: "custom",
+            message: "despiteRobots nur an einer Terminseite ohne blocked, skipCrawl und coveredBy (ADR 0054)",
+            path: ["programme", i, "despiteRobots"],
           });
       });
       const { bbox } = REGIONS[p.region];

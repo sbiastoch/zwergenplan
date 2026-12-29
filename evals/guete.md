@@ -52,7 +52,7 @@ Seed 13 und 14 danach, 714 Angebote: 8 und 7 von 100, es fehlen 2,9 und 3,4 je 1
 
 **Seed 15 und 16 mit Plan 0081, 719 Angebote: bestanden, zweimal hintereinander.** 3 und 5 von 100 mit Fehler, es fehlen 1,9 und 3,3 je 100, nichts ist erst ab 3 Jahren, keine Ursache trifft drei Angebote eines Anbieters. Zu Unrecht vereint ist weiter nur `uuxzu1dn`. Mengenziele: 49 Anbieter im Katalog (30 mit Angeboten), 719 Angebote, 96 % des Verzeichnisses (Plan 0042, S3.1, gemessen im Oktober).
 
-Bekannt und hingenommen: Das Schauspielhaus fehlt, weil auf seiner Seite bei jedem Termin die Anschrift des Haupthauses steht. Nicht abrufbar sind Aqua-Gym, Kunstpalast und Zwergenstube.
+Zum Zeitpunkt der Messung fehlte das Schauspielhaus, weil auf seiner Seite bei jedem Termin die Anschrift des Haupthauses steht (behoben mit Plan 0082). Nicht abrufbar waren Aqua-Gym, Kunstpalast und Zwergenstube (diese seit Plan 0083 abrufbar).
 
 ## Nürnberg und Fürth, 28.12.2026
 

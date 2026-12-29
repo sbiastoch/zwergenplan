@@ -16,6 +16,9 @@ function mutate(fn: (offers: Raw, providers: Array<Record<string, unknown>>) => 
 
 const errorsOf = (r: ReturnType<typeof validateDataset>) => (r.ok ? [] : r.errors).join("\n");
 
+/** Ausnahme von robots.txt an einer Programmseite (Plan 0083) */
+const DESPITE = (prefix: string) => ({ despiteRobots: { prefix, reason: "Kursliste", since: "2026-12-29" } });
+
 describe("validateDataset", () => {
   it("akzeptiert die Fixtures", () => {
     const r = mutate(() => {});
@@ -280,6 +283,28 @@ describe("validateDataset", () => {
     ],
     ["Datum im hint am Ort", (p: Cat) => Object.assign(venue0(p), { hint: "Termine ab 2026-11-01" }), "Datum"],
     ["request ohne body", (p: Cat) => Object.assign(prog(p, 0), { request: { method: "POST" } }), "body"],
+    ["despiteRobots ohne Pfad", (p: Cat) => Object.assign(prog(p, 0), DESPITE("https://example.org/")), "Pfad"],
+    [
+      "despiteRobots an gesperrter Seite",
+      (p: Cat) =>
+        Object.assign(prog(p, 0), DESPITE("https://example.org/k"), {
+          blocked: { reason: "Login", since: "2026-10-04" },
+        }),
+      "despiteRobots nur",
+    ],
+    [
+      "despiteRobots an Infoseite",
+      (p: Cat) => Object.assign(prog(p, 0), DESPITE("https://example.org/k"), { use: "info" }),
+      "despiteRobots nur",
+    ],
+    [
+      "despiteRobots mit skipCrawl",
+      (p: Cat) => {
+        Object.assign(prog(p, 0), DESPITE("https://example.org/k"));
+        Object.assign(p[0] as object, { skipCrawl: { reason: "x", since: "2026-10-04" } });
+      },
+      "despiteRobots nur",
+    ],
     ["blocked ohne since", (p: Cat) => Object.assign(prog(p, 0), { blocked: { reason: "Login" } }), "since"],
   ])("Katalog 0031: %s → Fehler", (_name, fn, expected) => {
     expect(errorsOf(mutate((_o, p) => fn(p)))).toContain(expected);

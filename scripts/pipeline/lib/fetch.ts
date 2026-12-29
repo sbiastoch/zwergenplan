@@ -10,6 +10,7 @@ import { parseIcal } from "./ical.ts";
 import { ICAL_HEADING, inputHash, normalizeWhitespace, orderFreeHash } from "./normalize.ts";
 import type { FailureClass } from "./raw.ts";
 import { type CrawlDelayStat, renderCrawlDelay } from "./robots.ts";
+import { type ExceptionStat, renderRobotsExceptions } from "./robots-exceptions.ts";
 import type { PageTask } from "./select.ts";
 import { candidateSeries, icalSeries } from "./series.ts";
 
@@ -352,6 +353,8 @@ export function renderFetchMarkdown(input: {
   comparison: Comparison | undefined;
   /** Statistik des Taktgebers (`crawlDelayStats`); ohne Angabe kein Abschnitt (Plan 0063, E6) */
   crawlDelay?: readonly CrawlDelayStat[];
+  /** genutzte Ausnahmen von robots.txt (Plan 0083); ohne kein Abschnitt */
+  robotsExceptions?: readonly ExceptionStat[];
 }): string {
   const entries = Object.entries(input.providers);
   const count = (s: ProviderFetch["status"]) => entries.filter(([, e]) => e.status === s).length;
@@ -423,6 +426,7 @@ export function renderFetchMarkdown(input: {
     for (const [id, e] of failed) out.push(`- ${id} (${e.art ?? "?"}): ${e.reason ?? ""}`);
   }
   if (input.crawlDelay) out.push("", renderCrawlDelay(input.crawlDelay).trimEnd());
+  if (input.robotsExceptions?.length) out.push("", renderRobotsExceptions(input.robotsExceptions).trimEnd());
   return `${out.join("\n")}\n`;
 }
 

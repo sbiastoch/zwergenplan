@@ -231,6 +231,8 @@ const COUNT = new RegExp(
   ].join(""),
   "giu",
 );
+/** Datenfeld eines Buchungssystems: `"dateCount": 9` (yolawo), `"lesson_count": 8`; gezählt werden Termine, nicht Plätze */
+const COUNT_FIELD = /"(?:date|session|event|lesson|appointment|occurrence|unit)s?_?count"\s*:\s*(\d{1,2})(?!\d)/giu;
 /**
  * Wie viele Termine der Text nennt („8 Einheiten“, „6x mittwochs“, „Sieben Dienstage“); „max. 8 Paare“ ist keine Anzahl,
  * „2x pro Woche“ und „1 Schnupperstunde“ auch nicht
@@ -240,7 +242,8 @@ export const statedCounts = (text: string): number[] => {
     const word = NUMBER_WORDS.indexOf(units.toLowerCase());
     return word < 0 ? Number(times ?? units) : word + 2;
   });
-  return [...new Set(numbers)];
+  const fields = [...text.matchAll(COUNT_FIELD)].map(([, n]) => Number(n)).filter((n) => n > 0);
+  return [...new Set([...numbers, ...fields])];
 };
 
 const MINUTES_LONG =

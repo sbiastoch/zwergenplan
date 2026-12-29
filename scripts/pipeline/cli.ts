@@ -212,7 +212,14 @@ import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/g
 import { fetchFeed, readCurrentTimetable, timetableFile, unzipFeed, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
-import { crawlDelayStats, fetchPage, robotsBlockedKnown, setAbruf } from "./io/http.ts";
+import {
+  crawlDelayStats,
+  fetchPage,
+  robotsBlockedKnown,
+  robotsExceptionStats,
+  setAbruf,
+  setRobotsExceptions,
+} from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
 import { katalogBudget } from "./io/katalog-budget.ts";
 import { liveStatus } from "./io/live.ts";
@@ -383,6 +390,7 @@ async function fetchCmd() {
   const date = today();
   const out = values.out ?? join(ROOT, "runs", date, "fetch");
   const catalog = readCatalog();
+  setRobotsExceptions(catalog);
   const only = values.only?.split(",").filter(Boolean);
   const plan = planFetch(catalog, { today: date, ...(only ? { only } : {}) });
   // Eine unlesbare Vornacht (fehlt, altes Format) heißt nur „kein Vergleich“; sonst bliebe der Cache für immer alt.
@@ -420,6 +428,7 @@ async function fetchCmd() {
     skipped: plan.skipped,
     comparison: previous ? compareHashes(previous, result.providers) : undefined,
     crawlDelay: crawlDelayStats(),
+    robotsExceptions: robotsExceptionStats(),
   });
   const full = [report, vergleich, rawPages ? `- ${rawPagesLine(rawPages)}\n` : ""].filter((x) => x !== "").join("\n");
   writeFileSync(join(out, "report.md"), full);
@@ -435,6 +444,7 @@ async function fetchCmd() {
 async function extractCmd(id: string) {
   const date = today();
   const catalog = readCatalog();
+  setRobotsExceptions(catalog);
   const provider = catalog.find((p) => p.id === id) ?? fail(`${id}: unbekannter Anbieter`);
   const outDir = join(ROOT, "runs", date, "extract");
   let dir = values.from;
@@ -539,6 +549,7 @@ async function nightly() {
   if (!brakes.ok) fail(brakes.error);
   const dryRun = values["dry-run"];
   const catalog = readCatalog();
+  setRobotsExceptions(catalog);
   const own = new Set(inNetwork(catalog, network).map((p) => p.id));
   /** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
   const providersOf = (option: "only" | "umstellen" | "neu-lesen") => {

@@ -114,11 +114,13 @@ const rootOf = (url: string) => {
 
 /**
  * Bereich und Startseiten eines Anbieters (E1): `url`, die Wurzel ihrer Website und die Programmseiten ohne
- * `blocked`, ohne `{von}`/`{bis}` und ohne `request`. Gesperrte Seiten legen nur den Bereich fest. Auf einer geteilten
+ * `blocked` und `despiteRobots` (robots.txt gilt hier ohne Ausnahme, Plan 0083, E2), ohne `{von}`/`{bis}` und ohne `request`. Gesperrte Seiten legen nur den Bereich fest. Auf einer geteilten
  * Website ist die Wurzel keine Startseite (sie gehört allen).
  */
 export function crawlScope(provider: Provider, catalog: Catalog, umbrellas = umbrellaHosts(catalog)): CrawlScope {
-  const fetchable = provider.programme.filter((g) => !g.blocked && !g.request && !hasPlaceholder(g.url));
+  const fetchable = provider.programme.filter(
+    (g) => !g.blocked && !g.despiteRobots && !g.request && !hasPlaceholder(g.url),
+  );
   const candidates = [provider.url, rootOf(provider.url), ...fetchable.map((g) => g.url)].flatMap((u) =>
     u && !(u === rootOf(provider.url) && isShared(u, umbrellas)) ? [u] : [],
   );
@@ -129,10 +131,12 @@ export function crawlScope(provider: Provider, catalog: Catalog, umbrellas = umb
     seen.add(n);
     return true;
   });
-  const anchors = [...starts, ...provider.programme.filter((g) => g.blocked).map((g) => g.url)].map((url) => ({
-    url,
-    shared: isShared(url, umbrellas),
-  }));
+  const anchors = [...starts, ...provider.programme.filter((g) => g.blocked || g.despiteRobots).map((g) => g.url)].map(
+    (url) => ({
+      url,
+      shared: isShared(url, umbrellas),
+    }),
+  );
   // die eigene `url` ist keine Programmseite: Nach einem Relaunch steht dort oft das Programm (S1, Messung Ziel 1);
   // `url` anderer Anbieter bleibt bekannt, deren Angebote gehören dorthin
   const known = new Set(

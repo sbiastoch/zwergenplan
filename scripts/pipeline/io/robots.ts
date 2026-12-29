@@ -2,13 +2,15 @@
  * robots.txt je Origin und Lauf (Plan 0048, E8): einmal abgerufen, dann aus dem Cache geprüft. Den Abruf reicht
  * `io/http.ts` herein (Weiterleitungen der robots.txt verfolgt er selbst); so entsteht kein Importzyklus.
  */
-import { type RobotsState, robotsAllows, robotsFromResponse } from "../lib/robots.ts";
+import { bannedByName, type RobotsState, robotsAllows, robotsFromResponse } from "../lib/robots.ts";
 
 type RobotsVerdict =
   /** `crawlDelayMs`: Abstand aus der gewählten Gruppe (Plan 0063, E1) */
   | { ok: true; crawlDelayMs?: number }
   /** `gesperrt`: robots.txt verbietet den Pfad; `voruebergehend`: robots.txt nicht erreichbar */
-  | { ok: false; reason: string; klasse: "gesperrt" | "voruebergehend" };
+  | { ok: false; reason: string; klasse: "voruebergehend" }
+  /** `bannedName`: robots.txt meint uns oder KI-Dienste mit Namen, dann hilft keine Ausnahme (ADR 0054, Punkt 3) */
+  | { ok: false; reason: string; klasse: "gesperrt"; crawlDelayMs?: number; bannedName?: string };
 
 type FetchRobotsTxt = (url: string) => Promise<{ status: number; body: string }>;
 
@@ -49,9 +51,16 @@ export function robotsCache(): RobotsCache {
       if (s.kind === "alles") return { ok: true };
       if (s.kind === "unerreichbar") return { ok: false, reason: s.reason, klasse: "voruebergehend" };
       const path = `${u.pathname}${u.search}`;
-      return robotsAllows(s.rules, path)
-        ? { ok: true, ...(s.rules.crawlDelayMs === undefined ? {} : { crawlDelayMs: s.rules.crawlDelayMs }) }
-        : { ok: false, reason: `robots.txt sperrt ${path}`, klasse: "gesperrt" };
+      const delay = s.rules.crawlDelayMs === undefined ? {} : { crawlDelayMs: s.rules.crawlDelayMs };
+      if (robotsAllows(s.rules, path)) return { ok: true, ...delay };
+      const bannedName = bannedByName(s.text, path);
+      return {
+        ok: false,
+        reason: `robots.txt sperrt ${path}`,
+        klasse: "gesperrt",
+        ...delay,
+        ...(bannedName ? { bannedName } : {}),
+      };
     },
   };
 }

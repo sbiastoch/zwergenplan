@@ -176,7 +176,8 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
 
 - **Ampel wechselt, der Leser bestätigt die alte** (Plan 0081): Der Code berichtigt das nur, wenn ein Nachbar in der Liste den alten Status trägt.
 - **Hausanschrift im Bericht** (Plan 0082): `placeNotes` nennt ihre Postleitzahl weiter als „zu keinem Ort im Katalog“.
-- **Düsseldorfer Anbieter ohne Termine** (Plan 0078): 18 von 49. Kunstpalast (403), Zwergenstube (Buchungssystem sperrt per robots.txt) und Aqua-Gym (fitogram nicht erreichbar) sind nicht abrufbar; für neun fehlt dem Katalog eine Terminseite.
+- **`llms.txt` erlaubter Seiten** (Plan 0083): Ändert ein Host sie später und untersagt etwas, bemerkt es der Code nur bei Ausnahmen von robots.txt. Am 29.12.2026 hatten 17 von 110 Hosts eine, keine mit Verbot.
+- **Düsseldorfer Anbieter ohne Termine** (Plan 0078): 18 von 49 am 29.12.2026, seitdem kamen Zwergenstube und Rohrspatz dazu (Plan 0083). Kunstpalast (403) und Aqua-Gym (fitogram nicht erreichbar) sind nicht abrufbar; für neun fehlt dem Katalog eine Terminseite.
 - **Plan 0067** (eigener Weg für Daten, live seit 211ccf62, 2026-12-26; Einzelheiten in E7 des Plans):
   - **Ein Unit-Test war in der CI einmal rot, und niemand weiß, welcher** (Lauf 52263068156, 28.12.). Das Log brach vor dem Namen ab. Kommt es wieder vor, steht er jetzt da; dann bekommt der Test mehr Zeit oder weniger Arbeit. Nicht vorbeugend Zeitlimits erhöhen.
 - **Plan 0061** („Neu“ nur, wenn es neu ist, live seit 673b052, 2026-11-19; Einzelheiten in „Arch-Review Etappe 2“ des Plans):

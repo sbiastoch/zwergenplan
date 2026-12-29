@@ -87,6 +87,14 @@ describe("Dachseite über Subdomain (Arch-Review S1, M1)", () => {
 });
 
 describe("crawlScope", () => {
+  it("Seite mit Ausnahme von robots.txt: Bereich ja, Startseite nein (Plan 0083, E2)", () => {
+    const despiteRobots = { prefix: "https://portal.example.net/p/", reason: "Kursliste", since: "2026-12-29" };
+    const p = anbieter("p", "https://www.p.de/familie/", [{ url: "https://portal.example.net/p/", despiteRobots }]);
+    const scope = crawlScope(p, [p]);
+    expect(scope.starts).not.toContain("https://portal.example.net/p/");
+    expect(inScope("https://portal.example.net/p/kurse", scope)).toBe(true);
+  });
+
   it("url, Wurzel und Programmseiten; blocked, {von} und request nie Startseite, blocked legt den Bereich fest", () => {
     const p = anbieter("p", "https://www.p.de/familie/", [
       { url: "https://www.p.de/kurse/" },

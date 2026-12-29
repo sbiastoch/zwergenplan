@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { llmsDigest } from "../lib/robots-exceptions.ts";
 import {
   BOT_UA,
   checkPageUrl,
@@ -10,7 +11,9 @@ import {
   resolvePageUrl,
   robotsBlockedKnown,
   robotsCached,
+  robotsExceptionStats,
   setAbruf,
+  setRobotsExceptions,
   UA,
   withHostSlot,
 } from "./http.ts";
@@ -598,5 +601,161 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     setAbruf("alt");
     await expect(checkPageUrl("https://c.example.net/kurse", { fetchImpl: f.impl })).resolves.toBeUndefined();
     expect(crawlDelayStats()).toEqual([]);
+  });
+});
+
+describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
+  afterEach(() => {
+    setAbruf("alt");
+    setRobotsExceptions([]);
+  });
+  const text = (body: string) => () => new Response(body, { status: 200, headers: { "content-type": "text/plain" } });
+  const status = (code: number) => () => new Response("", { status: code });
+  const LOCKED = "User-agent: *\nDisallow: /\n";
+  const P = "https://p.example.net";
+  const URL_ = `${P}/kurse/liste?x=1`;
+  const except = (...llms: Array<string | undefined>) =>
+    setRobotsExceptions([
+      {
+        programme: llms.map((l) => ({
+          url: "https://a.example.net/kurse",
+          kind: "html" as const,
+          use: "termine" as const,
+          despiteRobots: {
+            prefix: `${P}/kurse/`,
+            reason: "Kursliste",
+            since: "2026-12-29",
+            ...(l === undefined ? {} : { llms: l }),
+          },
+        })),
+      },
+    ]);
+  /** Abruf mit gestellter Uhr: Text der Seite oder Fehler */
+  async function get(routes: Record<string, () => Response>, url = URL_) {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = fakeFetch(routes);
+    const result = await drive(
+      m,
+      fetchPage(url, { fetchImpl: f.impl, retries: 0 }).then(
+        (p) => p.body,
+        (e: unknown) => e,
+      ),
+    );
+    return { result, urls: f.log.map((l) => l.url), now: m.now() };
+  }
+  const base = { [`${P}/robots.txt`]: text(LOCKED), [`${P}/llms.txt`]: status(404), [URL_]: text("Kurse") };
+
+  it("deckt die gesperrte Adresse, mit 5 s Abstand und Zeile im Bericht; ohne Ausnahme bleibt sie gesperrt", async () => {
+    expect((await get(base)).result).toMatchObject({ klasse: "gesperrt" });
+    except(undefined);
+    const r = await get(base);
+    expect(r.result).toBe("Kurse");
+    expect(r.now).toBeGreaterThanOrEqual(5000);
+    expect(robotsExceptionStats()).toEqual([{ prefix: `${P}/kurse/`, admitted: 1 }]);
+  });
+
+  it("gilt auch hinter einer Weiterleitung, nicht für andere Pfade oder http", async () => {
+    except(undefined);
+    const start = "https://a.example.net/kurse";
+    const hop = { "https://a.example.net/robots.txt": status(404), [start]: redirect(302, URL_) };
+    expect((await get({ ...base, ...hop }, start)).result).toBe("Kurse");
+    expect((await get(base, `${P}/intern`)).result).toMatchObject({ klasse: "gesperrt" });
+    const plain = { "http://p.example.net/robots.txt": text(LOCKED) };
+    expect((await get(plain, "http://p.example.net/kurse/liste")).result).toMatchObject({ klasse: "gesperrt" });
+  });
+
+  it("Crawl-delay hinter der Sperre gilt; über der Obergrenze bleibt die Seite gesperrt", async () => {
+    except(undefined);
+    const slow = (s: number) => ({
+      ...base,
+      [`${P}/robots.txt`]: text(`User-agent: *\nCrawl-delay: ${s}\nDisallow: /\n`),
+    });
+    expect((await get(slow(60))).now).toBeGreaterThanOrEqual(60_000);
+    expect((await get(slow(200))).result).toMatchObject({ klasse: "gesperrt", crawlDelayS: 200 });
+    expect(robotsExceptionStats()).toEqual([]);
+  });
+
+  it.each(["zwergenplan", "ClaudeBot", "GPTBot"])("%s mit Namen gesperrt: keine Ausnahme", async (name) => {
+    except(undefined);
+    const r = await get({ ...base, [`${P}/robots.txt`]: text(`${LOCKED}\nUser-agent: ${name}\nDisallow: /\n`) });
+    expect(r.result).toMatchObject({ klasse: "gesperrt", message: expect.stringContaining("namentlich") });
+    expect(r.urls).not.toContain(URL_);
+  });
+
+  it("KI-Dienst nur von einem anderen Pfad ausgeschlossen: Ausnahme gilt", async () => {
+    except(undefined);
+    const r = await get({ ...base, [`${P}/robots.txt`]: text(`${LOCKED}\nUser-agent: GPTBot\nDisallow: /blog/\n`) });
+    expect(r.result).toBe("Kurse");
+  });
+
+  it("llms.txt: ungelesen oder geändert hält an, gelesen gilt, ein Eintrag von mehreren genügt", async () => {
+    const withLlms = { ...base, [`${P}/llms.txt`]: text("# Portal\r\n") };
+    except(undefined);
+    expect((await get(withLlms)).result).toMatchObject({
+      klasse: "gesperrt",
+      message: expect.stringContaining(llmsDigest("# Portal")),
+    });
+    except(llmsDigest("# alt"));
+    expect((await get(withLlms)).result).toMatchObject({ klasse: "gesperrt" });
+    except(undefined, llmsDigest("# Portal"));
+    expect((await get(withLlms)).result).toBe("Kurse");
+  });
+
+  it("llms.txt: HTML zählt als keine, 403 hält an, 503 ist vorübergehend", async () => {
+    except(undefined);
+    const html = () => new Response("<!doctype html><p>x", { status: 200, headers: { "content-type": "text/html" } });
+    expect((await get({ ...base, [`${P}/llms.txt`]: html })).result).toBe("Kurse");
+    expect((await get({ ...base, [`${P}/llms.txt`]: status(403) })).result).toMatchObject({ klasse: "gesperrt" });
+    expect((await get({ ...base, [`${P}/llms.txt`]: status(503) })).result).toMatchObject({ klasse: "voruebergehend" });
+  });
+
+  it("robots.txt nicht erreichbar: vorübergehend, die Ausnahme hilft nicht", async () => {
+    except(undefined);
+    const r = await get({ ...base, [`${P}/robots.txt`]: status(503) });
+    expect(r.result).toMatchObject({ klasse: "voruebergehend" });
+  });
+
+  it("Markdown mit Header text/html zählt als llms.txt (Arch-Review, M1)", async () => {
+    except(undefined);
+    const md = () => new Response("# Portal", { status: 200, headers: { "content-type": "text/html" } });
+    expect((await get({ ...base, [`${P}/llms.txt`]: md })).result).toMatchObject({ klasse: "gesperrt" });
+  });
+
+  it("Content-Signal ai-input=no: keine Ausnahme; ai-train=no allein betrifft uns nicht", async () => {
+    except(undefined);
+    const signal = (v: string) => ({
+      ...base,
+      [`${P}/robots.txt`]: text(`User-agent: *\nContent-Signal: ${v}\nDisallow: /\n`),
+    });
+    expect((await get(signal("search=yes, ai-input=no"))).result).toMatchObject({ klasse: "gesperrt" });
+    expect((await get(signal("search=yes,ai-train=no"))).result).toBe("Kurse");
+  });
+
+  it("Browser im Platz des Hosts landet auf der Ausnahme, während ein anderer sie abruft: nichts verklemmt (M2)", async () => {
+    except(undefined);
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const open = `${P}/offen`;
+    const f = fakeFetch({ ...base, [`${P}/robots.txt`]: text("User-agent: *\nCrawl-delay: 10\nDisallow: /kurse/\n") });
+    // `withHostSlot` nimmt kein fetchImpl; robots.txt und llms.txt lädt deshalb die Vorprüfung in den Cache des Laufs
+    await drive(m, checkPageUrl(open, { fetchImpl: f.impl }));
+    expect(f.log.map((l) => l.url)).toEqual([`${P}/robots.txt`, `${P}/llms.txt`]);
+    const browser = withHostSlot(open, async () => {
+      await m.clock.sleep(1000);
+      return checkPageUrl(URL_, { fetchImpl: f.impl });
+    });
+    const other = fetchPage(URL_, { fetchImpl: f.impl }).then((p) => p.body);
+    expect(await drive(m, Promise.all([browser, other]))).toEqual([10_000, "Kurse"]);
+  });
+
+  it("robots.txt und llms.txt je Origin und Lauf einmal", async () => {
+    except(undefined);
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = fakeFetch({ ...base, [`${P}/kurse/2`]: text("2") });
+    const both = [URL_, `${P}/kurse/2`].map((u) => fetchPage(u, { fetchImpl: f.impl }));
+    await drive(m, Promise.all(both));
+    expect(f.log.filter((l) => l.url.endsWith(".txt")).map((l) => l.url)).toEqual([`${P}/robots.txt`, `${P}/llms.txt`]);
   });
 });
