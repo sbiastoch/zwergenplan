@@ -111,6 +111,8 @@ describe("unstated: Preis", () => {
     expect(check(text, weekly(), "95 €")).toEqual([]);
     expect(check(text, weekly(), "95,- (10 Termine)")).toEqual([]);
     expect(check(text, weekly(), "102 €")).toEqual(["keinen Preis von 102 €"]);
+    expect(check(`${text}\n"amount": 14850,`, weekly(), "148,50 €")).toEqual([]);
+    expect(check(`${text}\n"id": 14850,`, weekly(), "148,50 €")).toEqual(["keinen Preis von 148,50 €"]);
   });
 
   it("ohne Betrag gibt es nichts zu prüfen", () => {

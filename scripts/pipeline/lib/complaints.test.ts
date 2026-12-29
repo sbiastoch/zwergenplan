@@ -227,6 +227,18 @@ describe("complaintsOf: Ist ein Kind dabei?", () => {
     expect(read([3, 4, 5, 6])).toEqual([]);
   });
 
+  it("erklärt der Kataloghinweis den Gruppennamen mit einem Alter, fragt niemand nach", () => {
+    const list = ["Mo, 15:00 Uhr: Küken", "Mo, 16:00 Uhr: Yoga"];
+    const hints = ["Nestlinge 4–8, Piepmatzen 12–18 Monate, Küken 1,5–3 Jahre; Spatzen weglassen"];
+    const ask = (title: string, line: number) =>
+      complaints(list, [offer(title, [line], { schedule: weekly }, "neu")], {}, { hints }).filter((c) =>
+        c.includes("ohne-kind"),
+      );
+    const weekly: RawEvent["schedule"] = { kind: "weekly", weekdays: ["MO"], start: "15:00", from: "2026-10-05" };
+    expect(ask("Küken", 3)).toEqual([]);
+    expect(ask("Yoga", 4)).toHaveLength(1);
+  });
+
   it("bei einem bekannten ist es schon entschieden", () => {
     expect(read([4, 5, 6], "bekannt")).toEqual([]);
   });

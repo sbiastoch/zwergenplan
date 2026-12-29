@@ -11,7 +11,7 @@ import { formatRanges, toRanges } from "./lines.ts";
 import { isSection } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
-import { isRelevant, mentionsChild } from "./relevance.ts";
+import { isRelevant, mentionsChild, namesAgedGroup } from "./relevance.ts";
 import type { ExpandWindow } from "./schedule.ts";
 import { isSeriesHead, parseDateLine } from "./series.ts";
 import { coreWords, kindWords } from "./similar.ts";
@@ -121,6 +121,8 @@ export interface Answered {
   details: string;
   /** Name und Orte des Anbieters */
   provider: string;
+  /** Hinweise des Katalogs zu seinen Terminseiten: Sie erklären Gruppennamen */
+  hints?: readonly string[];
   venues: readonly Venue[];
   /** YYYY-MM-DD in Berlin */
   today: string;
@@ -198,7 +200,8 @@ export function complaintsOf(answered: Answered): string[] {
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
     const outdated = unstatedInTitle(event.title, text, today);
     if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);
-    if (answer === "neu" && !mentionsChild(text))
+    const isKnownGroup = answered.hints?.some((hint) => namesAgedGroup(hint, text));
+    if (answer === "neu" && !mentionsChild(text) && !isKnownGroup)
       out.push(
         `${label}: seine Zeilen nennen kein Kind; nimmt eines teil, fehlt in lines die Zeile, die es sagt, sonst gehört es nicht dazu (ohne-kind)`,
       );

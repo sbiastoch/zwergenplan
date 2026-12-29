@@ -29,6 +29,8 @@ const LISTED = 3;
 /** Beträge, also Zahlen mit Euro; „(8 Termine)“ hinter dem Preis zählt das Modell manchmal selbst */
 const AMOUNT = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euro\b|eur\b|,\s?[-–])/gi;
 const NUMBER = /\d+(?:[.,]\d{1,2})?/g;
+/** Betrag in Cent in einem Datenfeld: `"amount": 14850` */
+const CENTS = /"(?:amount|\w*price\w*|\w*cents?)"\s*:\s*(\d{3,})(?![\d.,]\d)/gi;
 const amountOf = (number: string) => Number(number.replace(",", "."));
 
 /** Höchster Abstand zweier Termine derselben Reihe, wenn das Jahr des einen vertippt ist */
@@ -122,6 +124,7 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   }
 
   const numbers = new Set([...text.matchAll(NUMBER)].map(([n]) => amountOf(n)));
+  for (const [, cents] of text.matchAll(CENTS)) numbers.add(Number(cents) / 100);
   const amounts = [...price.matchAll(AMOUNT)].flatMap(([, n = ""]) => (numbers.has(amountOf(n)) ? [] : [n]));
   if (amounts.length > 0) out.push(`keinen Preis von ${amounts.join(", ")} €`);
   return out;

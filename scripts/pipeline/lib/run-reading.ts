@@ -138,6 +138,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
       gone,
       rows,
       page,
+      hints: p.provider.programme.flatMap((g) => g.hint ?? []),
       today: p.horizon.from,
       isExcerptNew,
       ...known,

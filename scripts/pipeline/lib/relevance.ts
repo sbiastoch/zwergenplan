@@ -13,6 +13,19 @@ const CHILD =
   /bab(?:y|ies)|(?<!schul|grundschul|vorschul)kind|kids|krabb|mini(?:s(?!\p{L})|club|gruppe|-|\b)|zwerg|säugling|kleinst|pekip|fenkid|pikler|still(?:en|caf|treff|gruppe)|spielgruppe|famili|elterncaf|\d+\s*(?:(?:[-–]|bis)\s*\d+\s*)?(?:monat|mte|mon\b|jahr|j\.)|geb(?:oren|\.)|musikgarten|knirps|wichtel|zumbini|lebensjahr|u3\b/iu;
 export const mentionsChild = (text: string): boolean => CHILD.test(text);
 
+/** Wörter vor einer Altersangabe, die keine Gruppe benennen */
+const NO_GROUP =
+  /^(?:\p{L}*kurse?|\p{L}*turnen|gruppen?|angebote?|alter|kinder|konzerte?|stücke?|nur|teil|seite|abschnitt|termine?)$/iu;
+/** „Nestlinge 4–8, Ästlinge 8–12 Monate“, „Küken: 1,5–3 Jahre“ */
+const AGED_GROUP =
+  /(?<!\p{L})(\p{Lu}\p{Ll}{3,})(?:\s*[:(]\s*|\s+)(?:ab\s+)?\d+(?:,\d+)?(?:\s*[-–]\s*\d+(?:,\d+)?)?(?=[^.;]*(?:Monat|Jahr|Mon\b|J\.))/gu;
+/**
+ * Nennt der Text eine Gruppe, deren Alter der Kataloghinweis erklärt? Auf der Seite steht oft nur ihr Name („Küken“), und
+ * ohne den Hinweis sähe das Angebot nach einem Kurs ohne Kinder aus.
+ */
+export const namesAgedGroup = (hint: string, text: string): boolean =>
+  [...hint.matchAll(AGED_GROUP)].some(([, name = ""]) => !NO_GROUP.test(name) && text.includes(name));
+
 export function isRelevant(...texts: Array<string | null | undefined>): boolean {
   return RELEVANT.test(texts.filter(Boolean).join(" "));
 }
