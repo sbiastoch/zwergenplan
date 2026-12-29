@@ -16,17 +16,22 @@
     shown: teilweise
     how: Ticketseite bei Eventim Light zeigt, ob Karten verfügbar oder ausverkauft sind
     system: Eventim Light
-  verified: 2026-10-04
+  verified: 2026-12-29
   notes:
     - "Live-Klassik auf der Krabbeldecke, Decke mitbringen. Erwachsene ca. 21 € (Doppelticket ca. 39 €), Babys und Kinder frei. Häufig schnell ausverkauft. Veranstalter: babykonzert.de (Saskia Dürr). Das Format heißt auch 'Herbst-Babykonzert' (gleicher Veranstalter)."
     - Ticketverkauf über Eventim Light
     - "[babykonzert.de/home/nuernberg] Nürnberg-Seite mit dem nächsten Termin (nächster: So 08.11.2026, 11 Uhr). Kartenverkauf über ein eingebettetes Widget (JS). Ca. 3–4 Termine pro Jahr (Frühling/Muttertag, Herbst, Advent)."
+    - "Der Ort wechselt: 14.02.2027 in der Villa Leon. Die Seite schreibt die Straße auch „Philip-Körber-Weg“ und nennt unten versehentlich 2026."
   venues:
     - id: babykonzert-nuernberg
       name: Marmorsaal des Presseclubs
       address: Marmorsaal des Presseclubs, Gewerbemuseumsplatz 2, 90403 Nürnberg
       district: Marienvorstadt
       geo: { lat: 49.451459, lon: 11.083642 }
+    - id: babykonzert-nuernberg-villa-leon
+      name: Villa Leon
+      address: Philipp-Körber-Weg 1, 90439 Nürnberg
+      geo: { lat: 49.44334, lon: 11.054293 }
 - id: cvjm-nuernberg-wuselwelt
   publicId: 8esmje8s
   role: anbieter

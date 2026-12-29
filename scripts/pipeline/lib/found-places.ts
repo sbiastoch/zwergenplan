@@ -105,7 +105,7 @@ const has = (source: string, text: string | undefined) =>
 export function evidencedPlace(stated: StatedPlace, source: string): StatedPlace | undefined {
   const parts = partsOf(stated);
   // „Lindenstraße 4a“ steht auch als „Lindenstr.4 a“ da
-  const packed = (text: string) => plain(text).replace(/ (?=\d)|(?<=\d) (?=[a-z]\b)/g, "");
+  const packed = (text: string) => plain(text).replace(/ (?=\d)|(?<=\d) (?=[a-z](?![\p{L}\d]))/gu, "");
   // Zeile für Zeile: In Kurslisten steht unter „Florensstraße 28“ gleich die Kursnummer. Als Ganzes, falls umgebrochen
   const isThere = (street: string) =>
     [...source.split("\n"), source].some((text) =>
