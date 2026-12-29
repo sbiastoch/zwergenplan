@@ -9,7 +9,10 @@ const root = new URL("../../tests/fixtures/", import.meta.url);
 
 export function rawFixtures(): { providers: unknown; offers: unknown } {
   return {
-    providers: parse(readFileSync(new URL("providers.yaml", root), "utf8")),
+    // Nur `vgn`: Der Düsseldorfer Anbieter gehört zum Bestand in `netze/vrr/` (Plan 0078)
+    providers: (parse(readFileSync(new URL("providers.yaml", root), "utf8")) as Array<{ region?: string }>).filter(
+      (p) => p.region !== "duesseldorf",
+    ),
     offers: JSON.parse(readFileSync(new URL("offers.json", root), "utf8")),
   };
 }

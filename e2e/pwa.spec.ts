@@ -162,6 +162,24 @@ test.describe("offline", () => {
     }
   });
 
+  test("Düsseldorf gewählt: offline kommt dessen Liste aus dem Precache (Plan 0078, E4)", async ({ page, context }) => {
+    await installed(page);
+    await page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
+    const kid = page.getByRole("dialog", { name: "Kind und Einstellungen" });
+    await kid.getByLabel("Eure Stadt").selectOption({ label: "Düsseldorf" });
+    await expect(page.getByText("Krabbeln am Rhein")).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(async () => (await caches.match("data/vrr/site.json", { ignoreSearch: true })) !== undefined),
+      )
+      .toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByText("Krabbeln am Rhein")).toBeVisible();
+    await expect(page.getByRole("status")).toContainText(OFFLINE_NOTE);
+    await expect(page.locator(".network-row")).toHaveCount(0);
+  });
+
   // Plan 0018, E2: Mit Geburtsdatum entsteht „Alle Termine“ einer regelmäßigen Reihe im Browser, der Export-Code liegt
   // im Precache. Offline neu geladen, kommt er also aus dem Service Worker; der statische Link gäbe 204 (Test 5).
   test("„Alle Termine“ mit Geburtsdatum klappt offline: Datei aus dem Browser (Plan 0018, E2)", async ({

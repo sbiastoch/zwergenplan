@@ -131,8 +131,9 @@ describe("Netz der vorgehaltenen Daten (Plan 0078, E4)", () => {
 
   it("die Datei des gewählten Netzes; ohne Eintrag, unsichtbar, kaputt oder hängend die von vgn", async () => {
     expect(await sitePathFrom(Promise.resolve(undefined), never)).toBe("data/site.json");
+    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: false } });
     expect(await sitePathFrom(Promise.resolve("vrr"), never)).toBe("data/site.json");
-    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: true } });
+    Object.assign(NETWORKS, { vrr });
     expect(await sitePathFrom(Promise.resolve("vrr"), never)).toBe("data/vrr/site.json");
     expect(await sitePathFrom(Promise.reject(new Error("kaputt")), never)).toBe("data/site.json");
     expect(await sitePathFrom(never, Promise.resolve(undefined))).toBe("data/site.json");

@@ -1,17 +1,16 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { isDistrictIn } from "./districts.ts";
 import { activeCity, activeNetwork, foreignNetworks, idsIn, networkParam, visibleRegions } from "./network-choice.ts";
-import { NETWORK_IDS, networkOf } from "./regions.ts";
+import { NETWORK_IDS, NETWORKS, networkOf } from "./regions.ts";
 
 /** Adresse, gespeichert → Netz der App; das Inline-Skript darf abweichen, wo es Netze nicht kennt (dann lädt die App) */
 const CASES: ReadonlyArray<[search: string, stored: string | undefined, app: string, inline?: string]> = [
   ["", undefined, "vgn"],
   ["", "vgn", "vgn"],
   ["", "xyz", "vgn", "xyz"],
-  // unsichtbar, also nicht aus dem Speicher
-  ["", "vrr", "vgn", "vrr"],
+  ["", "vrr", "vrr"],
   ["", "../x", "vgn"],
   ["?ansicht=karte&kat=musik", undefined, "vgn"],
   ["?netz=vrr", undefined, "vrr"],
@@ -89,7 +88,12 @@ describe("Stadt und Regionen", () => {
   });
 
   it("ein unsichtbares Netz zeigt sich nur, solange es selbst gezeigt wird", () => {
+    const { vrr } = NETWORKS;
+    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: false } });
+    onTestFinished(() => void Object.assign(NETWORKS, { vrr }));
     expect(Object.keys(visibleRegions("vgn"))).toEqual(["fuerth", "nuernberg"]);
+    // auch nicht aus dem Speicher
+    expect(activeNetwork("", "vrr")).toBe("vgn");
     expect(Object.keys(visibleRegions("vrr")).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg"]);
   });
 

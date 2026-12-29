@@ -77,8 +77,8 @@ describe("appStepParts und onboardingSteps (E1)", () => {
 });
 
 describe("cityChoices (E5)", () => {
-  it("zeigt nur öffentliche Netze: Düsseldorf erst mit dem Schalter (Plan 0078, E7)", () => {
-    expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual(["Nürnberg", "Fürth"]);
+  it("zeigt die öffentlichen Netze (Plan 0078, E7)", () => {
+    expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual(["Düsseldorf", "Nürnberg", "Fürth"]);
   });
 
   it("Düsseldorf, Nürnberg und Fürth: drei Kacheln nach Einwohnern, kein Dropdown (Plan 0036; Plan 0039, E8)", () => {

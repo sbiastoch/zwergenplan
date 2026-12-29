@@ -61,7 +61,8 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
     },
   },
   vrr: {
-    isPublic: false,
+    isPublic: true,
+    publicSince: "2026-12-29",
     area: "von Düsseldorf",
     bbox: VRR_BBOX,
     // Rathaus Düsseldorf am Marktplatz

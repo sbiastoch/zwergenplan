@@ -2,9 +2,10 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { parse, stringify } from "yaml";
 import { shortId } from "../../src/domain/ids.ts";
+import { NETWORKS } from "../../src/domain/regions.ts";
 import { OffersFile, ProvidersFile } from "../../src/domain/schema.ts";
 import {
   loadDataset,
@@ -116,7 +117,10 @@ describe("Bestand je Netz (Plan 0078, E3)", () => {
       region: "duesseldorf",
       venues: [{ ...venue, id: "rheinraum", geo: { lat: 51.226, lon: 6.773 } }],
     };
-    writeFileSync(join(dir, "providers.yaml"), stringify([...catalog, other]));
+    writeFileSync(
+      join(dir, "providers.yaml"),
+      stringify([...catalog.filter((p) => p.region !== "duesseldorf"), other]),
+    );
     writeFileSync(join(dir, "offers.json"), read("offers.json"));
     writeFileSync(join(dir, "netze/vrr/offers.json"), JSON.stringify(offers));
     return pathToFileURL(`${dir}/`);
@@ -147,7 +151,10 @@ describe("Bestand je Netz (Plan 0078, E3)", () => {
   });
 
   it("ein unsichtbares Netz ohne Bestand gehört nicht dazu, ein öffentliches ohne Bestand ist rot", () => {
-    expect(networksWithData("fixture")).toEqual(["vgn"]);
+    expect(networksWithData("fixture")).toEqual(["vgn", "vrr"]);
+    const { vrr } = NETWORKS;
+    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: false } });
+    onTestFinished(() => void Object.assign(NETWORKS, { vrr }));
     const empty = pathToFileURL(`${mkdtempSync(join(tmpdir(), "zp-leer-"))}/`);
     expect(networksWithData("fixture", empty)).toEqual(["vgn"]);
     expect(loadDataset("fixture", "vgn", empty).ok).toBe(false);

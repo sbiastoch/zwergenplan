@@ -130,3 +130,22 @@
       use: termine
   availability: { shown: unbekannt }
   verified: 2026-10-04
+- id: rheinzwerge-beispiel
+  publicId: o9b2vd23
+  role: anbieter
+  region: duesseldorf
+  name: Rheinzwerge
+  url: https://example.org/rheinzwerge
+  programme:
+    - url: https://example.org/rheinzwerge
+      kind: html
+      use: termine
+  availability:
+    shown: ja
+  verified: 2026-10-01
+  venues:
+    - id: rheinzwerge-beispiel-raum
+      name: Rheinraum
+      address: Marktplatz 2, 40213 Düsseldorf
+      district: Altstadt
+      geo: { lat: 51.226, lon: 6.773 }

@@ -1,6 +1,6 @@
 # Zwergenplan
 
-Private, mobile-first Seite mit Angeboten für Kinder unter 3 Jahren in Nürnberg und Fürth: Krabbelgruppen, Babykurse, Elterntreffs, Babykonzerte, Theater und Museen. Mit Alters- und Kategorienfilter und Kalenderdateien je Termin. Beim ersten Öffnen führt eine kurze Einführung durch Alter, Startpunkt und App (Plan 0033); sie lässt sich überspringen und im Kind-Sheet unter „Einführung ansehen“ erneut aufrufen.
+Private, mobile-first Seite mit Angeboten für Kinder unter 3 Jahren in Düsseldorf, Nürnberg und Fürth: Krabbelgruppen, Babykurse, Elterntreffs, Babykonzerte, Theater und Museen. Mit Alters- und Kategorienfilter und Kalenderdateien je Termin. Beim ersten Öffnen führt eine kurze Einführung durch Alter, Startpunkt und App (Plan 0033); sie lässt sich überspringen und im Kind-Sheet unter „Einführung ansehen“ erneut aufrufen.
 
 **Live:** https://zwergenplan.app/
 
@@ -15,7 +15,7 @@ Private, mobile-first Seite mit Angeboten für Kinder unter 3 Jahren in Nürnber
   - Titel und Stand ändern sich mit jedem Feed; maßgeblich ist das Feld `source` in `data/oepnv/fahrplan.json`.
   - Die Download-Seite des VGN nennt CC BY 3.0 DE, die Nutzungsbedingungen (Nr. 5 Abs. 3) CC BY-SA 3.0 DE. Wir folgen vorsichtig der strengeren Lizenz (ADR 0011).
   - Die Nennung bedeutet keine Unterstützung durch den VGN; für die berechneten Wegzeiten ist er nicht verantwortlich.
-- **Fahrplan Düsseldorf** (noch nicht auf der Website): VRR – Verkehrsverbund Rhein-Ruhr AöR, „VRR-Soll-Daten vom 03.12.2026“, https://www.opendata-oepnv.de/ht/de/organisation/verkehrsverbuende/vrr/openvrr/datensaetze. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) (https://creativecommons.org/licenses/by/4.0/deed.de).
+- **Fahrplan Düsseldorf**: VRR – Verkehrsverbund Rhein-Ruhr AöR, „VRR-Soll-Daten vom 03.12.2026“, https://www.opendata-oepnv.de/ht/de/organisation/verkehrsverbuende/vrr/openvrr/datensaetze. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) (https://creativecommons.org/licenses/by/4.0/deed.de).
   - **Abgewandelt:** Auszug für einen Dienstagvormittag (`data/netze/vrr/fahrplan.json`, erzeugt mit `pnpm pipeline oepnv --netz vrr`). Maßgeblich für Titel und Stand ist das Feld `source` darin.
   - Die Nennung bedeutet keine Unterstützung durch den VRR.
 

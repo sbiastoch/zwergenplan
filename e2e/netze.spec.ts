@@ -1,7 +1,7 @@
 /**
  * Mehrere Gebiete (Plan 0078, E4, E5; ADR 0053): ein Netz je Seite, Besuch über `netz=`, Gemerktes in anderen Städten.
- * Düsseldorf ist noch nicht öffentlich, der Test sieht es als Vorschau. Seine Dateien entstehen hier aus den
- * Fixture-Daten: zwei Angebote mit eigener ID an einem Ort in Düsseldorf; eine Wegzeit-Tabelle gibt es nicht.
+ * Die Düsseldorfer Dateien ersetzt der Test durch zwei Angebote aus den Fixture-Daten mit eigener ID, um Abrufe zu
+ * zählen und Ausfälle nachzustellen; die echten Fixtures nutzt `pwa.spec.ts`.
  */
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
@@ -62,7 +62,7 @@ const offers = (page: Page) => page.getByTestId("offer");
 const openKid = (page: Page) => page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
 const kid = (page: Page) => page.getByRole("dialog", { name: "Kind und Einstellungen" });
 
-test("heute ändert sich nichts: keine Auswahl, kein Hinweis, nur die Datei von Nürnberg und Fürth", async ({
+test("wer nichts wählt, bleibt in Nürnberg und Fürth: kein Hinweis, nur dessen Datei; die Stadt steht zur Wahl", async ({
   page,
 }) => {
   const requests = await duesseldorf(page);
@@ -71,7 +71,8 @@ test("heute ändert sich nichts: keine Auswahl, kein Hinweis, nur die Datei von 
   await expect(page.locator(".network-row")).toHaveCount(0);
   await openKid(page);
   await expect(kid(page)).toBeVisible();
-  await expect(kid(page).getByLabel("Eure Stadt")).toHaveCount(0);
+  await expect(kid(page).getByLabel("Eure Stadt").locator("option")).toHaveText(["Düsseldorf", "Nürnberg", "Fürth"]);
+  await expect(kid(page).getByLabel("Eure Stadt").locator("option:checked")).toHaveText("Nürnberg");
   await expect(kid(page).getByLabel("Stadtteil")).not.toContainText("Bilk");
   expect(requests.filter((r) => r.includes("vrr"))).toEqual([]);
   expect(new URL(page.url()).search).toBe("");
@@ -205,7 +206,7 @@ test.describe("Onboarding", () => {
     expect(await page.evaluate(() => localStorage.getItem("zwergenplan.netz"))).toBe("vgn");
   });
 
-  test("die besuchte Stadt wählen: Vorschau bleibt, der Weg-Schritt kennt deren Stadtteile", async ({ page }) => {
+  test("die besuchte Stadt wählen: Sie wird die eigene, der Weg-Schritt kennt deren Stadtteile", async ({ page }) => {
     await duesseldorf(page);
     await page.route("**/data/vrr/wegzeit.json", (route) => route.fulfill({ status: 200, json: {} }));
     await page.goto("./?netz=vrr");
@@ -214,7 +215,8 @@ test.describe("Onboarding", () => {
     await gates(page);
     await primary(page).click();
     await expect(intro(page).getByRole("heading", { name: /zu deinem Zwerg passt/ })).toBeVisible();
-    await expect(page).toHaveURL(/netz=vrr/);
+    expect(new URL(page.url()).search).toBe("");
+    expect(await page.evaluate(() => localStorage.getItem("zwergenplan.netz"))).toBe("vrr");
     await primary(page).click();
     const district = intro(page).getByRole("combobox").first();
     await expect(district.locator("optgroup").first()).toHaveAttribute("label", "Düsseldorf");

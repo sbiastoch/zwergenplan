@@ -90,15 +90,13 @@ test.describe("Test 1: erster Start", () => {
 });
 
 test.describe("Test 2: Stadt", () => {
-  test("Kacheln „Nürnberg“ (gewählt) und „Fürth“ nach Einwohnern; Lead mit Zahlen wie die Statuszeile", async ({
-    page,
-  }) => {
+  test("Kacheln nach Einwohnern, „Nürnberg“ gewählt; Lead mit Zahlen wie die Statuszeile", async ({ page }) => {
     await opened(page);
     // auf dem iPhone ist Stadt Schritt 2 (Plan 0035, E1)
     await goTo(page, "stadt");
     const city = intro(page).getByRole("group", { name: "Stadt" });
-    // zwei Regionen (Plan 0036): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
-    await expect(city.getByRole("button")).toHaveText(["Nürnberg", "Fürth"]);
+    // drei Regionen (Plan 0036, 0078): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
+    await expect(city.getByRole("button")).toHaveText(["Düsseldorf", "Nürnberg", "Fürth"]);
     await expect(city.getByRole("button", { name: "Nürnberg" })).toHaveAttribute("aria-pressed", "true");
     await expect(city.getByRole("button", { name: "Fürth" })).toHaveAttribute("aria-pressed", "false");
     await expect(intro(page).getByLabel("Weitere Städte")).toHaveCount(0);

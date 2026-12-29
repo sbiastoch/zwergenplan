@@ -148,15 +148,13 @@ describe("Netze (Plan 0039, E1/E2)", () => {
     expect(NETWORK_IDS.flatMap((n) => regionsOf(n)).sort()).toEqual([...REGION_IDS].sort());
   });
 
-  it("ein Netz, das noch nicht öffentlich ist, kommt in Auswahl und Texten nicht vor (Plan 0078, E7)", () => {
-    expect(NETWORKS.vrr.isPublic).toBe(false);
+  it("Auswahl und Texte nennen die öffentlichen Netze (Plan 0078, E7)", () => {
     // ohne Datum meldete die erste Wochen-Nachricht alle Angebote als neu
     for (const n of NETWORK_IDS)
       if (n !== "vgn" && NETWORKS[n].isPublic) expect(NETWORKS[n].publicSince).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(Object.keys(PUBLIC_REGIONS)).toEqual(["fuerth", "nuernberg"]);
-    expect(regionList()).toBe("Nürnberg und Fürth");
+    expect(Object.keys(PUBLIC_REGIONS).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg"]);
+    expect(regionList()).toBe("Düsseldorf, Nürnberg und Fürth");
     expect(districtGroups().map((g) => g.name)).toEqual(["Nürnberg", "Fürth"]);
-    // Ein Startpunkt dort gilt trotzdem, sonst zeigte die Vorschau keine Wegzeit
     expect(districtById(DISTRICTS_BY_REGION.duesseldorf[0]?.id ?? "")).toBeDefined();
   });
 
