@@ -251,6 +251,7 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       excerpt: unitExcerpt(provider, def ?? ({ id: loss.unit, beilagen: [] } satisfies UnitDef)),
       unit: loss.unit,
       text: unit.text,
+      details: unit.detailText,
       layout: { pageUrls: unit.pages.map((p) => p.url), candidates: unit.candidates.length },
       lost: loss.lost,
       events: nextUnit.events,

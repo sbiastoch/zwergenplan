@@ -267,6 +267,18 @@ describe("Teilung und mergeVerdicts", () => {
     ]);
     expect(parts[0]?.text).toContain("eins");
     expect(parts[1]?.text).toMatch(/^## Seite 2: /);
+    // Jeder Teil bekommt die Detailseiten seiner Zeilen (Plan 0087, E6)
+    const details = ["eins", "zwei"]
+      .map((name, i) => `## Seite ${i + 3}: ${PAGE}?kurs=${i} (html)\n${name}`)
+      .join("\n\n");
+    const linked = splitJudgeInput(
+      input({ text, details, layout: { pageUrls: [PAGE, `${PAGE}/2`], candidates: 0 } }),
+      2_200,
+    );
+    expect(linked.map((p) => [p.details?.includes("kurs=0"), p.details?.includes("kurs=1")])).toEqual([
+      [true, false],
+      [false, true],
+    ]);
     for (const p of parts) {
       expect(p.lost).toEqual(input().lost);
       expect(p.fresh).toEqual(fresh);

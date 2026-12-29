@@ -7,7 +7,7 @@ import type { Anbieter } from "../../../src/domain/schema.ts";
 import { addDays } from "../../../src/domain/time.ts";
 import { absentOf, type DetailPages, loadDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
-import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
+import type { FetchedProvider, PageOutcome } from "../lib/fetch.ts";
 import type { LookUp } from "../lib/found-places.ts";
 import { shownEvents } from "../lib/kept.ts";
 import { placesIn, withMoves, withOtherVersions } from "../lib/moves.ts";
@@ -118,11 +118,6 @@ type UnitRun =
   | { kind: "abort"; abort: "auth" | "limit" }
   | { kind: "abgebrochen" };
 
-const TOO_LARGE: Awaited<ReturnType<Extractor>> = {
-  outcome: { kind: "fehler", reason: "Eingabe mit Detailseiten zu groß" },
-  calls: [],
-};
-
 /** Eine Einheit nach E5: Plan, Lesung, bei Einbruch ein zweiter Versuch. Aufrufe landen in `calls`. */
 async function refreshUnit(
   o: RefreshOptions,
@@ -156,9 +151,7 @@ async function refreshUnit(
     known: plan.known,
   };
   const tag = (cs: readonly CallRecord[]) => cs.map((c) => ({ ...c, unit: unit.id }));
-  // Zu groß heißt gescheitert, nie gekürzt
-  const fits = unit.text.length + (details?.text.length ?? 0) <= MAX_INPUT_CHARS;
-  const { outcome, calls: first } = fits ? await o.extractor(input, o.signal) : TOO_LARGE;
+  const { outcome, calls: first } = await o.extractor(input, o.signal);
   calls.push(...tag(first));
   // Ein fertiges Ergebnis zählt auch nach dem Abbruch; ein Fehler durch den Abbruch nicht
   if (outcome.kind === "fehler" && o.signal.aborted) return { kind: "abgebrochen" };
@@ -287,12 +280,18 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       ...(o.abruf ? { abruf: o.abruf } : {}),
     };
     const { fetchDetail } = o;
+    /** Viele Detailseiten dauern Minuten: Vor jeder gilt, was vor jeder Einheit gilt */
+    const mayGo = () => !o.signal.aborted && (o.mayContinue?.(calls) ?? true);
+    const links = fetchDetail ? unit.details : undefined;
     const linked =
-      unit.details && fetchDetail
-        ? await loadDetails(unit, unit.details, (url) => fetchDetail(unit.id, url), o.signal)
-        : undefined;
+      links && fetchDetail ? await loadDetails(unit, links, (url) => fetchDetail(unit.id, url), mayGo) : undefined;
     if (linked) details[unit.id] = linked;
-    // Bricht der Lauf beim Holen der Detailseiten ab, fehlen welche, und die Regel hielte ihre Störung für behoben
+    // Ohne alle Detailseiten hielte die Regel ihre Störung für behoben: Die nächste Nacht holt die Einheit nach
+    if (links && !linked && !o.signal.aborted) {
+      if (prev) next[unit.id] = prev;
+      results[unit.id] = "offen";
+      continue;
+    }
     const r: UnitRun = o.signal.aborted
       ? { kind: "abgebrochen" }
       : await refreshUnit(o, linked ? { ...ctx, details: linked } : ctx, calls, book);

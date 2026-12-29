@@ -38,12 +38,14 @@ const MIN_REPEATS = 3;
 export interface SplitRow {
   text: string;
   shown?: string;
+  /** so viele Zeichen zählt sie mehr, wenn sie in der Nachricht steht: für die Detailseite ihres Kurses (Plan 0087, E3) */
+  extra?: number | undefined;
 }
 
 const size = (rows: readonly SplitRow[]) =>
   Math.max(
     0,
-    rows.reduce((n, { shown }) => (shown === undefined ? n : n + shown.length + 1), -1),
+    rows.reduce((n, { shown, extra = 0 }) => (shown === undefined ? n : n + shown.length + 1 + extra), -1),
   );
 
 /** Zeilen nach den Indizes in `after` trennen (Schnitt jeweils hinter der Zeile). */

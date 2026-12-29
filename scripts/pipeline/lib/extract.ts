@@ -20,7 +20,7 @@ export interface ExtractInput {
   text: string;
   /** URLs der abgerufenen Seiten in der Reihenfolge des Texts (`## Seite k`); nur ihre Kopfzeilen sind Teilgrenzen */
   pageUrls: readonly string[];
-  /** Detailseiten zu `text` (`DetailPages`): Sie bringen keine weiteren Angebote, also gehen sie mit jedem Teil mit */
+  /** Detailseiten zu `text` (`DetailPages`): Jeder Teil bekommt die zu seinen Zeilen (Plan 0087) */
   attached?: string;
   /** Detailseiten, die in `attached` fehlen */
   absent?: AbsentDetails;

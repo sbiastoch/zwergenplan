@@ -11,10 +11,12 @@
  */
 import { z } from "zod";
 import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
+import { detailsAt, placeDetails, withDetailSize } from "./details.ts";
 import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
 import { messageExcerpt } from "./message.ts";
+import { linesOf } from "./passages.ts";
 import type { RawEvent } from "./raw.ts";
-import { type InputLayout, splitInput } from "./split.ts";
+import { type InputLayout, splitRows } from "./split.ts";
 
 /** Ein altes Angebot mit künftigem Termin, das im neuen Build fehlt. */
 export interface LostOffer {
@@ -43,6 +45,8 @@ export interface JudgeInput {
   unit: string;
   /** Eingabetext der Einheit, wie ihn der Extraktor bekam */
   text: string;
+  /** Text der Detailseiten, die der Extraktor dazu bekam (`withDetails`) */
+  details?: string;
   /** Katalogauszug der Einheit (`unitExcerpt`) */
   excerpt: MergedAnbieter;
   lost: LostOffer[];
@@ -131,6 +135,7 @@ export function judgeUserMessage(input: JudgeInput): string {
     `## Verlorene Angebote (${input.lost.length})\n${lost.join("\n")}`,
     `## Neue Events (${input.fresh.length})\n${fresh.join("\n")}`,
     `## Seitentext\n${input.text}`,
+    ...(input.details ? [input.details] : []),
   ].join("\n\n");
 }
 
@@ -221,13 +226,31 @@ export function readVerdicts(input: Pick<JudgeInput, "lost" | "fresh">, response
 }
 
 /**
- * Große Seitentexte teilen wie die Extraktion (`splitInput`, an denselben Grenzen); jeder Teil bekommt alle
+ * Große Seitentexte teilen wie die Extraktion (`splitRows`, an denselben Grenzen); jeder Teil bekommt alle
  * verlorenen Angebote und alle neuen Events. Bis zur Schwelle bleibt die Eingabe ein Teil, ohne `part`.
  */
 export function splitJudgeInput(input: JudgeInput, maxChars: number): JudgeInput[] {
-  const { parts } = splitInput(input.text, maxChars, input.layout ?? { pageUrls: [], candidates: 0 });
+  const lines = linesOf(input.text);
+  const placed = placeDetails(input.details ?? "", { lines, events: [], asked: new Set() });
+  const rows = withDetailSize(
+    lines.map(({ text }, i) => ({ n: i + 1, text, shown: text })),
+    placed,
+  );
+  const { parts } = splitRows(rows, maxChars, input.layout ?? { pageUrls: [], candidates: 0 });
   if (parts.length <= 1) return [input];
-  return parts.map((text, i) => ({ ...input, text, part: { index: i + 1, count: parts.length } }));
+  return parts.map((part, i) => ({
+    ...input,
+    text: part.map((r) => r.text).join("\n"),
+    ...(input.details
+      ? {
+          details: detailsAt(
+            placed,
+            part.map((r) => r.n),
+          ),
+        }
+      : {}),
+    part: { index: i + 1, count: parts.length },
+  }));
 }
 
 /**

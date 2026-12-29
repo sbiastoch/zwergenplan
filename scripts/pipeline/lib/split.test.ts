@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type RawEvent, withoutContacts } from "./raw.ts";
-import { completedBy, mergeParts, splitInput, splitRows } from "./split.ts";
+import { completedBy, mergeParts, type SplitRow, splitInput, splitRows } from "./split.ts";
 
 const header = (n: number, kind = "html") => `## Seite ${n}: https://example.org/s${n} (${kind})`;
 const filler = (n: number, chars: number) => `Text ${n} ${"x".repeat(Math.max(0, chars - 8))}`;
@@ -226,6 +226,15 @@ describe("splitInput", () => {
 });
 
 describe("splitRows", () => {
+  it("`extra` zählt mit, aber nur bei einer gezeigten Zeile (Plan 0087, E3)", () => {
+    const rows = [header(1), "eins", header(2), "zwei"].map((text) => ({ text, shown: text }));
+    const partsOf = (list: SplitRow[]) => splitRows(list, 500, { pageUrls: URLS, candidates: 0 }).parts.length;
+    const [first, eins, ...rest] = rows as [SplitRow, SplitRow, ...SplitRow[]];
+    expect(partsOf(rows)).toBe(1);
+    expect(partsOf([first, { ...eins, extra: 480 }, ...rest])).toBe(2);
+    expect(partsOf([first, { text: "eins", extra: 480 }, ...rest])).toBe(1);
+  });
+
   it("zählt nur, was in der Nachricht steht, und schneidet nach dem ganzen Text", () => {
     const rows = [header(1), "## TEXT", ...Array.from({ length: 12 }, (_, i) => course(i + 1)).flat()].map(
       (text, i) => ({ n: i + 1, text, ...(text.startsWith("Beschreibung") ? {} : { shown: text }) }),

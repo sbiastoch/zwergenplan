@@ -26,7 +26,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 | `url` | darf `{von}`/`{bis}` enthalten (Monatsanfang bis +13 Monate); `pipeline fetch-page` setzt sie ein. Keine Platzhalter in URLs von Sammelkalendern mit `adapter` |
 | `kind` | Format: `html`, `pdf`, `ical`, `json-api` |
 | `render: browser` | Seite braucht JavaScript (früher `kind: js`); Eversports-Widgets mit 403 per Skript gehören hierher |
-| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf holt die passenden Links jede Nacht mit, höchstens 20 je Seite, und merkt, wenn sich eine Kursseite ändert. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Nur mit `kind: html` und `use: termine`, auf derselben Website. |
+| `detail` | Anfang der Adressen, unter denen die Seite ihre Kurse einzeln beschreibt (`https://beispiel.de/kurs/`, ADR 0048). Der Nachtlauf holt die passenden Links jede Nacht alle mit und merkt, wenn sich eine Kursseite ändert. Nötig, wenn Ende, Termine oder Preis eines Kurses nur einen Klick weiter stehen. Nur mit `kind: html` und `use: termine`, auf derselben Website. |
 | `use` | `termine` (Abruf und Prompt), `verfuegbarkeit` (nur Plätze), `info` (Linkhub, Erklärseite, Spiegelseite; nicht abgerufen) |
 | `request` | POST mit JSON-Body (Kursorganizer-GraphQL); vor dem Eintragen einmal per `curl` prüfen |
 | `blocked` | `{ reason, since }`, nur mit Abrufbeleg auch im Browser (Login, Bot-Schutz) |
@@ -37,7 +37,7 @@ Der Nachtlauf (Plan 0032) liest nur Felder, keine Notizen. Je Seite:
 - Ein `anbieter` ohne `coveredBy` braucht eine Seite mit `use: termine` ohne `blocked`. Veröffentlicht er keine Termine, bleibt er mit `skipCrawl: { reason, since }` im Katalog (in der Anbieterübersicht, ohne Abruf); `use` steht dann ehrlich auf `info`.
 - Abgerufen werden nur `anbieter` ohne `coveredBy`/`skipCrawl`. `programme` von Sammelkalendern und Verzeichnissen ist Doku für die Pflege. Bei `coveredBy` auf evangelische-termine bleibt die URL mit `vid=` Pflicht, sie ist der Zuordnungsschlüssel.
 - Folgeseiten einer Liste (Seite 2, 3, …) gehören **nicht** in den Katalog: Der Nachtlauf blättert sie selbst durch (ADR 0050), außer bei `render: browser`. Einen eigenen Eintrag braucht nur, was keine Fortsetzung derselben Liste ist. Kursseiten nennt `detail` mit dem gemeinsamen Anfang ihrer Adressen; anderen Links folgt der Crawler nie. Eine URL, die nur in einer Notiz steht, sieht er nicht.
-- `detail` so eng wie möglich wählen: `pnpm pipeline fetch-page <url> --links` zeigt, welche Links passen. Mehr als 20 liest der Lauf nicht und meldet es.
+- `detail` so eng wie möglich wählen: `pnpm pipeline fetch-page <url> --links` zeigt, welche Links passen. Jede Seite kostet jede Nacht einen Abruf.
 
 ## Orte (`venues`)
 

@@ -8,7 +8,9 @@ import { knownLabel, type PlaceFinding, type PlacesBefore, type ReadAnswer, read
 import { checkOffers } from "./check-offers.ts";
 import { complaintsOf, placeFinding } from "./complaints.ts";
 import { type ComposeContext, type Composed, compose, type Placed } from "./compose.ts";
+import { detailsAt, placeDetails, shownIn, withDetailSize } from "./details.ts";
 import { type CallRecord, callRecordOf, type ExtractOutcome, type ExtractResult, type ModelReply } from "./extract.ts";
+import { MAX_INPUT_CHARS } from "./fetch.ts";
 import { formatRanges, NOTHING, toRanges } from "./lines.ts";
 import { MAX_FEEDBACK_LINES, type Question, type ReadKind, readMessage, repairMessage } from "./message.ts";
 import { isSection, type OfferState } from "./passages.ts";
@@ -25,7 +27,7 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
   /** Katalogauszug der Einheit für die Nachricht (`unitExcerpt`) */
   excerpt: Provider;
   reading: Reading;
-  /** Text der Detailseiten; er geht mit jedem Teil mit (Plan 0070, E2) */
+  /** Text der Detailseiten; jeder Aufruf bekommt die zu seinen Zeilen (Plan 0087, E2) */
   details?: string | undefined;
   absent?: ComposeContext["absent"] | undefined;
   /** Zeichen je Teil (`splitRows`) */
@@ -55,6 +57,8 @@ const leavesMore = (a: Judged, b: Judged) =>
   a.complaints.length === b.complaints.length
     ? questionsOf(a).length > questionsOf(b).length
     : a.complaints.length > b.complaints.length;
+
+const TOO_LARGE: Stop = { kind: "fehler", reason: "Eingabe mit Detailseiten zu groß" };
 
 /** Beim zweiten Durchgang geht es nur um übrige Zeilen: wenig Umgebung, sonst stünde fast die ganze Seite wieder da */
 const FOLLOW_UP_CONTEXT = 3;
@@ -154,8 +158,11 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   };
 
   /** Ein Teil: eine Antwort, höchstens eine Nachbesserung, dann das Fallback-Modell */
-  const askPart = async (question: Question, required: ReadonlySet<number>): Promise<ReadAnswer | Stop> => {
-    const user = readMessage(question, p);
+  const askPart = async (
+    question: Question,
+    user: string,
+    required: ReadonlySet<number>,
+  ): Promise<ReadAnswer | Stop> => {
     const part = question.part && `${question.part.index}/${question.part.count}`;
     const attempt = async (step: "extract" | "fallback", model: string, message: string, before?: PlacesBefore) => {
       const reply = await p.call(model, message);
@@ -221,19 +228,26 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
 
   /** Einmal durch die Seite; Teile, in denen es um nichts geht, gehen nicht ans Modell */
   const pass = async (reading: Reading, kind: ReadKind, context?: number): Promise<ReadAnswer[] | Stop> => {
-    const split = splitRows(viewOf(reading, context), p.maxChars, reading.layout);
+    const placed = placeDetails(p.details ?? "", reading);
+    const split = splitRows(withDetailSize(viewOf(reading, context), placed), p.maxChars, reading.layout);
     notes.push(...split.notes);
     const parts = split.parts.filter((rows) => rows.some((r) => r.hot));
-    const answers: ReadAnswer[] = [];
-    for (const [i, rows] of parts.entries()) {
+    const questions = parts.map((rows, i) => {
       const part = parts.length > 1 ? { index: i + 1, count: parts.length } : undefined;
+      const question: Question = { kind, reading, rows, ...(part ? { part } : {}) };
+      return { part, question, user: readMessage(question, { ...p, details: detailsAt(placed, shownIn(rows)) }) };
+    });
+    // Zu groß heißt gescheitert, nie gekürzt
+    if (questions.some(({ user }) => user.length > MAX_INPUT_CHARS)) return TOO_LARGE;
+    const answers: ReadAnswer[] = [];
+    for (const { part, question, user } of questions) {
       const where = part ? `Teil ${part.index}/${part.count}: ` : "";
       if (part && p.signal?.aborted) return { kind: "fehler", reason: `Lauf abgebrochen vor Teil ${part.index}` };
       // Auf mehrere Teile verteilt weiß keiner allein, ob ein Angebot fehlt
       // Zu einem Angebot, dessen Seite fehlt, muss keine Antwort kommen
       const expected = new Set([...reading.asked].filter((n) => !reading.missed?.has(n)));
       const required = kind === "Nachfrage" || !part ? expected : new Set<number>();
-      const r = await askPart({ kind, reading, rows, ...(part ? { part } : {}) }, required);
+      const r = await askPart(question, user, required);
       if ("kind" in r) return r.kind === "fehler" ? { ...r, reason: where + r.reason } : r;
       answers.push(r);
     }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { ModelReply } from "./extract.ts";
+import { MAX_INPUT_CHARS } from "./fetch.ts";
 import type { RawEvent } from "./raw.ts";
 import type { Reading } from "./reading.ts";
 import { type ReadRequest, runReading } from "./run-reading.ts";
@@ -558,6 +559,28 @@ describe("runReading: große Seite in Teilen", () => {
     });
   });
 
+  it("je Teil nur die Detailseiten seiner Kurse; sie zählen beim Aufteilen mit (Plan 0087, E2 und E3)", async () => {
+    const page = (n: number, ...text: string[]) => [`## Seite ${n}: ${TEST_PAGE}?kurs=${n} (html)`, ...text].join("\n");
+    const details = [page(3, "PEKiP", "10 Termine"), page(4, "Babymassage", "5 Termine")].join("\n\n");
+    const alone = fake(says([newOffer("PEKiP", "2-3"), newOffer("Babymassage", "7-8", friday)]));
+    await read(alone, { reading: reading(), details, maxChars: 4_000 });
+    expect(alone.seen[0]?.user).toMatch(/10 Termine.*5 Termine/s);
+
+    const f = fake(first, second);
+    const r = await read(f, { reading: reading(), details, maxChars: 3_000 });
+    expect(r.calls.map((c) => c.part)).toEqual(["1/2", "2/2"]);
+    expect(f.seen.map(({ user }) => [user.includes("10 Termine"), user.includes("5 Termine")])).toEqual([
+      [true, false],
+      [false, true],
+    ]);
+  });
+
+  it("ist ein Teil mit seinen Detailseiten zu groß, scheitert die Lesung vor dem ersten Aufruf", async () => {
+    const details = `## Seite 3: ${TEST_PAGE}?kurs=3 (html)\nBabymassage\n${"x".repeat(MAX_INPUT_CHARS)}`;
+    const r = await read(fake(), { ...parts, details });
+    expect(r).toEqual({ outcome: { kind: "fehler", reason: "Eingabe mit Detailseiten zu groß" }, calls: [] });
+  });
+
   it("Modell je Teil verschieden → beide im Ergebnis; Einwände nennen den Teil", async () => {
     const r = await read(fake(incomplete, incomplete, invalid, invalid, second), parts);
     expect(r.outcome).toMatchObject({
@@ -696,7 +719,8 @@ describe("runReading: große Seite in Teilen", () => {
       const both = [course, { ...massage, format: "kurs" as const, url: TWO }];
       const f = fake(says([], [same("K1", "2-3")]), says([], [same("K1", "2-3")]), says([], [same("K2", "7-8")]));
       await read(f, {
-        ...parts,
+        // Die Detailseite zählt beim Aufteilen mit
+        maxChars: 1_500,
         reading: reading({ events: both, asked: new Set([0, 1]) }),
         details,
         absent: { unknown: [TWO], gone: [] },
@@ -724,5 +748,22 @@ describe("runReading: große Seite in Teilen", () => {
     expect(r.calls).toHaveLength(1);
     expect(r.calls[0]).not.toHaveProperty("part");
     expect(r.outcome).toMatchObject({ kind: "ok", events: [{ title: "PEKiP" }, { schedule: { start: "09:30" } }] });
+  });
+
+  it("eine Folgelesung bekommt die Detailseite des gefragten Kurses, nicht die der übrigen (Plan 0087, E2)", async () => {
+    const [ONE, TWO] = [`${TEST_PAGE}?kurs=1`, `${TEST_PAGE}?kurs=2`];
+    const list = [...lines.slice(0, 5), ...Array.from({ length: 30 }, () => LONG), ...lines.slice(5)];
+    const at = list.indexOf("Babymassage") + 1;
+    const now = list.map((l) => (l === "freitags 9 Uhr" ? "freitags 9.30 Uhr" : l));
+    const known = followUp(list, now, [
+      { event: rawEvent("PEKiP", { url: ONE }), at: [[2, 3]] },
+      { event: rawEvent("Babymassage", { ...friday, url: TWO }), at: [[at, at + 1]] },
+    ]);
+    const details = `## Seite 3: ${ONE} (html)\nPEKiP\nRaum A\n\n## Seite 4: ${TWO} (html)\nBabymassage\nRaum B`;
+    const f = fake(says([], [{ key: "K2", state: "gleich", lines: `${at}-${at + 1}` }]), ok, ok);
+    await read(f, { reading: known, details });
+    expect(f.seen[0]?.user).toContain("| [bekannt: K1");
+    expect(f.seen[0]?.user).toContain("Raum B");
+    expect(f.seen[0]?.user).not.toContain("Raum A");
   });
 });

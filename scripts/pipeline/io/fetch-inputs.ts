@@ -197,7 +197,7 @@ export async function fetchOutcome(
 
 /**
  * Eine Detailseite (Plan 0070, E2), abgerufen wie eine Terminseite: robots.txt, Abstand je Host, Fehlerklasse. Sie wartet
- * kürzer und hat keinen Browser: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute (`MAX_DETAILS_MS`).
+ * kürzer und hat keinen Browser: Geholt wird nacheinander und mitten im Lesen, da zählt jede Minute.
  */
 export const fetchDetail = (url: string, keep?: Keep): Promise<PageOutcome> =>
   fetchOutcome({ url, kind: "html", limits: { timeoutMs: 20_000, retries: 1 } }, undefined, keep);

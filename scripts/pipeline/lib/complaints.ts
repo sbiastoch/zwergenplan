@@ -5,10 +5,10 @@
 import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
-import { detailOf } from "./details.ts";
+import { detailOf, detailsAt, placeDetails } from "./details.ts";
 import { otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
 import { formatRanges, toRanges } from "./lines.ts";
-import { isSection } from "./passages.ts";
+import { isSection, type Line } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
 import { isRelevant, mentionsChild, namesAgedGroup } from "./relevance.ts";
@@ -116,7 +116,7 @@ export interface Answered {
   /** Zeilen, die dieser Aufruf zeigte */
   rows: readonly Row[];
   /** ganze Seite, Zeile 1 zuerst */
-  page: readonly { text: string }[];
+  page: readonly Line[];
   /** Text der Detailseiten: Auch sie belegen Tage und Uhrzeiten */
   details: string;
   /** Name und Orte des Anbieters */
@@ -189,12 +189,13 @@ export function complaintsOf(answered: Answered): string[] {
   );
 
   out.push(...(answered.unplaced ?? []));
+  const placed = placeDetails(details, { lines: page, events: [], asked: new Set() });
   for (const offer of offers) {
     const { label, lines, event, answer, pause } = offer;
     const place = placeFinding(offer, answered);
     if (place?.kind === "einwand") out.push(place.text);
     if (!answer) continue;
-    const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? details}`;
+    const text = `${passageOf(lines, page)}\n${detailOf(details, event.url) ?? detailsAt(placed, lines)}`;
     const read = offer.isEndDerived ? { ...event, schedule: withoutUntil(event.schedule) } : event;
     const missing = unstated(read, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);

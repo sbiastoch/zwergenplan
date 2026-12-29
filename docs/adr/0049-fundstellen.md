@@ -47,7 +47,7 @@ Das Problem dahinter ist allgemein. Änderte sich auf einer Seite eine Zeile, la
 - **Ein Fehler der ersten Lesung bleibt,** bis sich die Seite an dieser Stelle ändert oder jemand sie neu lesen lässt. Deshalb wird die Umstellung von Hand verglichen, und deshalb liest später eine Kontrolllesung jede Seite einmal im Monat noch einmal, ohne den Bestand zu kennen (Plan 0071, E11).
 - **Eine bessere Anleitung wirkt nicht von selbst.** Wer sie ändert, entscheidet, welche Seiten neu gelesen werden.
 - **Der erste Lauf liest jede Einheit einmal ganz,** rund 250 Aufrufe, alle unter dem ID-Gate.
-- **Detailseiten kosten jede Nacht einen Abruf,** höchstens 20 je Liste und zwei Minuten lang. Zurzeit nennen drei Anbieter `detail`.
+- **Detailseiten kosten jede Nacht einen Abruf,** alle, die eine Liste verlinkt (ADR 0048, Nachtrag 2026-12-29). Die längste hat 129, die langsamste braucht sechs Minuten.
 - **`data/raw/` wächst** für diese Stadt um etwa 290 KB Prüfsummen. Ändert sich eine Seite, ändert sich in der Zeichenkette nur das passende Stück.
 - **Das Modell braucht mehr Platz je Antwort** (64.000 statt 32.000 Token, das Nachdenken zählt mit).
 - **Zurücknehmen nur durch Abschalten, nie durch einen Revert.** Kennt das Schema `read` nicht mehr, sind die Rohdaten ungültig, und der Nachtlauf bricht ab.

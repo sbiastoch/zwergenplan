@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { PlacesBefore } from "./answer.ts";
 import { type Answered, complaintsOf, placeFinding } from "./complaints.ts";
 import type { Placed } from "./compose.ts";
+import { linesOf } from "./passages.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
 import { firstReading, placeBefore, rawEvent, TEST_PAGE } from "./test-events.ts";
 import { viewOf } from "./view.ts";
@@ -91,6 +92,10 @@ describe("complaintsOf: Zeilen ohne Erklärung", () => {
 });
 
 describe("complaintsOf: Fundstelle belegt das Angebot nicht", () => {
+  const own = (...lines: string[]) => ({
+    details: ["## Seite 2: https://example.org/kurs (html)", ...lines].join("\n"),
+  });
+
   it("ohne Tag oder ohne Uhrzeit", () => {
     const page = ["PEKiP", "Ein Kurs für Babys", "mittwochs 10 Uhr"];
     const other = { 5: "fremd" } as const;
@@ -98,14 +103,17 @@ describe("complaintsOf: Fundstelle belegt das Angebot nicht", () => {
       "events.0 („PEKiP“): seine Zeilen nennen keinen Wochentag und kein Datum und keine Uhrzeit",
     ]);
     expect(complaints(page, [offer("PEKiP", [3, 4, 5])])).toEqual([]);
-    expect(complaints(page, [offer("PEKiP", [3, 4])], other, { details: "mittwochs von 10 bis 11 Uhr" })).toEqual([]);
+    expect(complaints(page, [offer("PEKiP", [3, 4])], other, own("mittwochs von 10 bis 11 Uhr"))).toEqual([]);
+    // Eine Kursseite, die zu einer anderen Zeile gehört, belegt nichts (Plan 0087, E5)
+    const foreign = own("Babymassage", "mittwochs von 10 bis 11 Uhr");
+    expect(complaints([...page, "Babymassage"], [offer("PEKiP", [3, 4])], other, foreign)).toHaveLength(1);
   });
 
   it("einzelne Tage, die dort nicht stehen", () => {
     const page = ["PEKiP 10 Uhr", "14.10., 21.10. und 28.10.2026"];
     const invented = offer("PEKiP", [3, 4], dates("2026-10-14", "2026-10-21", "2026-11-04"));
     expect(complaints(page, [invented])).toEqual(["events.0 („PEKiP“): seine Zeilen nennen nicht den 2026-11-04"]);
-    expect(complaints(page, [invented], {}, { details: "Ersatztermin: 4.11." })).toEqual([]);
+    expect(complaints(page, [invented], {}, own("Ersatztermin: 4.11."))).toEqual([]);
   });
 
   it("Tage vor heute und Tage in einem genannten Zeitraum sind belegt", () => {
@@ -309,7 +317,7 @@ describe("complaintsOf: Stimmt der Ort?", () => {
     const about = (over: Partial<Placed>) =>
       placeFinding(
         { ...offer("Waldspielgruppe", [3], { venueId: "wald" }), ...over },
-        { page: [{ text: "" }, { text: "" }, { text: line }], details: "", venues, provider: "Waldverein" },
+        { page: linesOf(["", "", line].join("\n")), details: "", venues, provider: "Waldverein" },
       );
     const asks = "seine Zeilen nennen mehrere Orte (haus, wald), angegeben ist wald";
     expect(about({})).toEqual({
