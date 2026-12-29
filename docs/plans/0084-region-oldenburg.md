@@ -21,7 +21,6 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 
 - Nachbarorte (Rastede, Bad Zwischenahn, Wardenburg, Hatten) und Bremen.
 - Sammelkalender-Adapter für Oldenburg (ADR 0049: kein Code für eine einzelne Website).
-- Bahnlinien im Fahrplan (E2).
 
 ## Ausgangslage (geprüft 2026-12-29)
 
@@ -33,12 +32,12 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 
 | Quelle | Zugang | Lizenz | Halt-IDs | Gültigkeit |
 |---|---|---|---|---|
-| Connect (VBN/Niedersachsen) | Konto und persönlicher Schlüssel | CC BY-SA 4.0 | DHID | nicht geprüft |
+| Connect (VBN/Niedersachsen) | Registrierung; Weitergabe laut Bedingungen nicht erlaubt | nicht geprüft | nicht geprüft | nicht geprüft |
 | DELFI, opendata-oepnv.de | laut Beschreibung nur für registrierte Nutzer | CC BY | DHID | bis 31.03.2027 |
 | public-transport.earth (Spiegel von DELFI) | frei, am 29.12. nicht erreichbar (HTTP 522) | CC BY 4.0 | nicht geprüft | nicht geprüft |
-| **gtfs.de, „Nahverkehr“, freie Fassung** | frei, feste URL, `ETag` und `Last-Modified` | CC BY 4.0 | eigene (`75ac`), mit `parent_station` | 26.12.2026–25.01.2027 |
+| **gtfs.de, freie Fassung** (Gesamtfeed; zuerst nur „Nahverkehr“) | frei, feste URL, `ETag` und `Last-Modified` | CC BY 4.0 | eigene (`75ac`), mit `parent_station` | 26.12.2026–25.01.2027 |
 
-- **gtfs.de gemessen:** ZIP 275 MB, `stop_times.txt` 1,4 GB entpackt. Im Rahmen lat 53,05–53,24, lon 8,08–8,36: 1 073 Steige, jeder mit `parent_station`; am Di 12.01.2027 2 875 Fahrten, nur `route_type` 3 (Bus), Verkehr und Wasser GmbH und Regionalbusse; 909 Steige an 449 Halten mit Abfahrt zwischen 8:30 und 10:30. `pickup_type` und `drop_off_type` sind leer oder 1. Züge stehen in einem anderen Feed.
+- **gtfs.de gemessen** (Feed „Nahverkehr“, vor dem Wechsel auf den Gesamtfeed): ZIP 275 MB, `stop_times.txt` 1,4 GB entpackt. Im Rahmen lat 53,05–53,24, lon 8,08–8,36: 1 073 Steige, jeder mit `parent_station`; am Di 12.01.2027 2 875 Fahrten, nur `route_type` 3 (Bus), Verkehr und Wasser GmbH und Regionalbusse; 909 Steige an 449 Halten mit Abfahrt zwischen 8:30 und 10:30. `pickup_type` und `drop_off_type` sind leer oder 1. Züge stehen in einem anderen Feed. Gesamtfeed: ZIP 285 MB, 996 Steige und 781 Fahrten im Auszug, davon 24 Züge, Laufzeit 64 s, Spitze 4,3 GB RSS.
 
 ## Entscheidungen
 
@@ -54,15 +53,16 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 
 Er ist als einziger ohne Konto zu haben. Der DELFI-Link antwortet zwar auch ohne Anmeldung, die Beschreibung verlangt sie aber; daran halten wir uns.
 
-- **Namensnennung:** „DELFI e.V., aufbereitet von gtfs.de“, Titel „Fahrplandaten Nahverkehr Deutschland vom …“, CC BY 4.0. `sourceOf` bekommt dafür einen optionalen Titel.
+- **Namensnennung:** „DELFI e.V., aufbereitet von gtfs.de“, Titel „Fahrplandaten Deutschland vom …“, CC BY 4.0. `sourceOf` bekommt dafür einen optionalen Titel.
 - **Halt-IDs:** `cityPrefixes` erkennt Stadthalte an `de:<kreis>:`. Der Feed hat keine DHID, und eine nachgebaute wäre falsch. Deshalb schreibt der Auszug für dieses Netz `feed:<region>:<parent_station>:<Steig>`, für Halte ganz außerhalb jeder Region-bbox `feed:umland:…`. `areaId` bleibt, wie es ist: Die ersten drei Teile sind der Halt. `cityPrefixes` liefert je Region zusätzlich `feed:<region>:`. Der Schalter ist `Feed.stopIds: "dhid" | "feed"`.
 - **Folge:** Stadthalt heißt in Oldenburg „in der Region-bbox“, nicht „in der Stadtgrenze“. Am Rand bekommen so auch Ofen, Wahnbek oder Tungeln eine Wegzeit statt „außerhalb“. Das ist richtig gerechnet und schadet niemandem.
-- **Keine Züge:** In der Stadt halten sie nur am Hauptbahnhof und in Wechloy.
-- **Kurze Gültigkeit:** Der freie Feed reicht immer nur etwa 30 Tage. `timetableWarnings` warnt 14 Tage vorher, der Auszug will also alle zwei bis vier Wochen erneuert werden. Eine Warnung sperrt nichts. Dauerhaft besser ist Connect; das Konto kann nur der Nutzer anlegen (offener Punkt O1). Der Wechsel ist dann ein anderer Eintrag in `FEEDS`.
+- **Züge** (Nutzerentscheid 2026-12-29): Statt des Nahverkehrs-Feeds nehmen wir den Gesamtfeed von gtfs.de (ADR 0055, Punkt 4).
+- **Erneuern und GTFS als zentrale Quelle** bearbeitet eine andere Session (Nutzer, 2026-12-29).
+- **Kurze Gültigkeit:** Der freie Feed reicht immer nur etwa 30 Tage. `timetableWarnings` warnt 14 Tage vorher, der Auszug will also alle zwei bis vier Wochen erneuert werden. Eine Warnung sperrt nichts. Ob Connect dauerhaft besser wäre, ist offen (O1). Der Wechsel ist dann ein anderer Eintrag in `FEEDS`.
 - **Sommerferien:** Niedersachsen hat vom 08.07. bis 18.08.2027 frei. Etwa vom 7. bis 24. Juli enthält der Feed keinen Schul-Dienstag, `pickServiceDay` bricht dann ab. Nur das Erneuern scheitert, der alte Auszug bleibt; Anfang Juli einmal erneuern.
 - **Warum doch gtfs.de:** ADR 0011 verwarf es wegen Größe und 30 Tagen, weil es für Nürnberg den VGN-Feed gab. Hier gibt es ohne Konto keinen anderen. Gemessen: der ganze Lauf gut eine Minute, Spitze gut 4 GB RSS, mit dem vorhandenen Code. Streaming ist nicht nötig.
 - **Bedarfsverkehr:** `pickup_type` kennzeichnet hier nichts. Die Liniennamen im Auszug werden einmal auf Anrufverkehre durchgesehen.
-- **ADR 0055** hält fest: gtfs.de als Quelle (ändert ADR 0011, „Alternativen“), Stadthalt über die Region-bbox (ergänzt ADR 0011, Punkte 2 und 9, und ADR 0032, Punkt 3), `feed:`-IDs, keine Züge, Netz nach der Stadt, Rückweg zu Connect.
+- **ADR 0055** hält fest: gtfs.de als Quelle (ändert ADR 0011, „Alternativen“), Stadthalt über die Region-bbox (ergänzt ADR 0011, Punkte 2 und 9, und ADR 0032, Punkt 3), `feed:`-IDs, Züge aus dem Gesamtfeed, Netz nach der Stadt, Wechsel zu Connect.
 
 ### E3 – Entdecken
 
@@ -79,8 +79,8 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 1. **Netz, Region, Fahrplan, unsichtbar** (dieser Branch). Auszug mit `pnpm pipeline oepnv --netz oldenburg`, Fixture `tests/fixtures/netze/oldenburg/fahrplan.json` (mit `feed:`-IDs), `pnpm schema:export`, README, Skill, `docs/architecture.md`, Hilfetext der CLI, `docs/ideas.md`, ADR 0055. `MAX_BYTES_PER_CELL` startet vorläufig mit den Werten von `vrr`. Prüfen mit `pnpm verify`, `pnpm e2e:local --affected --smoke`, `pnpm size`, `/arch-review`.
 2. **Katalog:** Entdecken mit `region=oldenburg`, `bootstrap=true`, erst `trocken` auf dem Branch, dann Güte, dann `live` auf `main` (Skill, Abschnitt 6).
 3. **Erster Nachtlauf** von Hand mit größerem Budget (`netz=oldenburg`, `budget_min=90`, `timeout=130`), am selben Tag wie Schritt 2, denn ab dann nimmt der Zeitplan das Netz mit normalem Budget mit. Danach jede Nacht. Byte je Zelle mit den echten Orten ansehen (`pnpm data:build`); nur wenn die Voreinstellung in `maxBytesPerCell` nicht passt, bekommt Oldenburg dort eine Ausnahme (Plan 0085, E6).
-4. **Messen:** `pnpm pipeline guete` zweimal bestanden (ADR 0051), Bilder an den Nutzer.
-5. **Freischalten** nach seiner Zustimmung: `isPublic: true`, `publicSince`, Texte. Dazu gehören `share-pages.ts` („aus dem Fahrplan des VGN“, schon für Düsseldorf zu eng) und die Städtezahl in `e2e/netze.spec.ts` und `e2e/onboarding.spec.ts`.
+4. **Messen:** `pnpm pipeline guete` bestanden (ADR 0051; einmal genügt, zweimal erst nach einem Durchfallen), Bilder an den Nutzer. **Mengenziele**, vor der ersten Messung gesetzt und nach Einwohnern aus denen für Düsseldorf (40 Anbieter, 300 Angebote bei 619 000) umgerechnet: mindestens 12 Anbieter mit Angeboten und 90 Angebote.
+5. **Freischalten** (Nutzerentscheid 2026-12-29: „zügig und pragmatisch live“): `isPublic: true`, `publicSince`, Texte. Dazu gehören `share-pages.ts` („aus dem Fahrplan des VGN“, schon für Düsseldorf zu eng) und die Städtezahl in `e2e/netze.spec.ts` und `e2e/onboarding.spec.ts`.
 
 ## Tests
 
@@ -95,20 +95,24 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 
 ## Abnahme
 
-1. `pnpm verify` und CI grün, die App zeigt Oldenburg nirgends.
+1. `pnpm verify` und CI grün, die App zeigt Oldenburg bis Schritt 5 nirgends.
 2. `pnpm data:build` nennt „Zugangshalt oldenburg: alle … Stadtteile“ und weniger als 449 Halte.
 3. Schritte 2 bis 5 je nach ihrem Ergebnis; der Plan bleibt bis dahin `in Umsetzung`.
 
 ## Risiken
 
 - **Speicher:** gut 4 GB Spitze beim Erneuern, nur lokal. CI und Nachtlauf laden den Feed nie.
-- **Große Downloads:** gtfs.de erzeugt den Feed fast täglich neu, `pipeline oepnv` ohne `--netz` lädt dann 275 MB. Der Skill nennt deshalb `--netz`.
+- **Große Downloads:** gtfs.de erzeugt den Feed fast täglich neu, `pipeline oepnv` ohne `--netz` lädt dann 285 MB. Der Skill nennt deshalb `--netz`.
 - **IDs des Feeds wechseln** womöglich mit jeder Ausgabe. Sie stehen nur im Auszug, nie auf der Website und in keinem Speicher.
-- **Wenige Anbieter:** Oldenburg ist ein Drittel so groß wie Nürnberg. Mengenziele setzt Schritt 4 nach dem ersten Bootstrap.
+- **Wenige Anbieter:** Oldenburg ist ein Drittel so groß wie Nürnberg. Die Mengenziele stehen in Schritt 4.
+
+## Arch-Review 2 (2026-12-29, Züge und vorbereitete Freischaltung)
+
+Kein Blocker im committeten Stand. B1: Freischalten erst nach bestandener Messung, so bleibt es (Schritt 4). M1: Mengenziele stehen jetzt in Schritt 4. M2, m1 und m2 kommen mit der Freischaltung: Satz in `docs/architecture.md`, `publicSince` am echten Tag, `MAX_BYTES_PER_CELL.oldenburg` nachgemessen. M3, ein Altfehler: Das Schild „Neu“ gilt 14 Tage, `withoutNews` hielt es nur 7 Tage zurück; ab Tag 8 hätte der ganze Erstbestand es getragen, auch in Düsseldorf. Behoben samt Test. m3 bis m6: Widersprüche zum Feed-Wechsel in diesem Plan bereinigt.
 
 ## Offene Punkte
 
-- **O1 (Nutzer):** Konto bei https://www.connect-info.net/opendata/ anlegen und den Schlüssel bereitstellen, wenn die monatliche Erneuerung stört.
+- **O1 (Nutzer):** Konto bei https://www.connect-info.net/opendata/ anlegen, wenn die Erneuerung stört. Vorher klären, ob die Bedingungen einen Auszug im öffentlichen Repo erlauben. Alternative ohne Konto: Erneuern als geplanter Workflow.
 
 ## Review (2026-12-29) – Verdict: Überarbeiten, eingearbeitet
 

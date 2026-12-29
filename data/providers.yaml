@@ -5637,3 +5637,443 @@
       district: Garath
       geo: { lat: 51.154031, lon: 6.889822 }
       hint: in der Kursliste 'Familienzentrum des SKFM Wittenberger Weg'
+- id: nappydancers-happydancers-mit-katharina-in
+  publicId: zr4sjnh7
+  role: anbieter
+  region: oldenburg
+  name: nappydancers® & happydancers® mit Katharina in Oldenburg
+  url: https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg
+  programme:
+    - url: https://app.nappydancers.de/by/katharina-hammel
+      kind: html
+      render: browser
+      use: termine
+    - url: https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg
+      kind: html
+      use: info
+  availability:
+    shown: teilweise
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über kikudoo: https://www.kikudoo.com/nappydancers-happydancers-mit-katharina-in-oldenburg – Katharina bietet in der Tanzschule Lenard in Oldenburg selbst nappydancers-Tanzkurse für Kinder von 1,5 bis 3,5 Jahren mit einer Bezugsperson an; ihre Kurse stehen auf kikudoo und in der nappydancers-App."
+  age:
+    minMonths: 18
+    maxMonths: 42
+  venues:
+    - id: nappydancers-happydancers-mit-katharina-in
+      name: Tanzschule Lenard (am Lappan)
+      address: Lange Straße 2, 26122 Oldenburg
+      district: Innenstadt
+      geo: { lat: 53.1431066, lon: 8.2135444 }
+- id: die-familienweggefaehrtin-christin-losse
+  publicId: 68h1hsmm
+  role: anbieter
+  region: oldenburg
+  name: Die Familienweggefährtin - Christin Loße
+  url: http://www.diefamilienweggefaehrtin.de/
+  programme:
+    - url: https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW
+      kind: html
+      render: browser
+      use: termine
+      hint: Termine an Familienraum Schortens, Andy's Fit & Fun e.V., Orten in Jade weglassen (Ort nicht im Eintrag)
+  availability:
+    shown: teilweise
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über kikudoo: https://www.kikudoo.com/die-familienweggefahrtin – Christin Loße leitet selbst den Kurs „Babymassage meets Babyyoga“ für Eltern mit Babys von 6 Wochen bis 5 Monaten in der He:Y Hebammenpraxis in Oldenburg, mit Terminen im Januar und Februar 2027 auf kikudoo."
+  age:
+    minMonths: 2
+    maxMonths: 72
+  venues:
+    - id: die-familienweggefaehrtin-christin-losse
+      name: He:Y Hebammenpraxis
+      address: Nadorster Str. 125-127, 26123 Oldenburg
+      district: Bürgeresch
+      geo: { lat: 53.1496184, lon: 8.2160263 }
+    - id: die-familienweggefaehrtin-christin-losse-2
+      name: Kleine Amalie Oldenburg
+      address: Amalienstr. 10, 26135 Oldenburg
+      district: Gerichtsviertel
+      geo: { lat: 53.1388204, lon: 8.2200759 }
+- id: evangelische-freie-gemeinde-oldenburg
+  publicId: n2qlkyzk
+  role: anbieter
+  region: oldenburg
+  name: Evangelische Freie Gemeinde Oldenburg
+  url: https://www.efg-ol.de/
+  programme:
+    - url: https://www.efg-ol.de/termine/489-krabbelgruppe
+      kind: html
+      use: termine
+    - url: https://www.efg-ol.de/angebote/krabbelgruppe
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://www.efg-ol.de/ – Die Gemeinde veranstaltet selbst die kostenlose Krabbelgruppe „Zwergenwiese“ für Eltern mit Kindern von 0 bis 3 Jahren, donnerstags in der Elbestraße 1-5 in Oldenburg, und veröffentlicht die Termine einzeln mit Datum."
+  age:
+    minMonths: 0
+    maxMonths: 36
+  venues:
+    - id: evangelische-freie-gemeinde-oldenburg
+      name: Evangelische Freie Gemeinde Oldenburg
+      address: Elbestraße 1-5, 26135 Oldenburg
+      district: Drielake
+      geo: { lat: 53.1368548, lon: 8.2439998 }
+- id: kreuzkirche-oldenburg
+  publicId: vmio9sg9
+  role: anbieter
+  region: oldenburg
+  name: Kreuzkirche Oldenburg
+  url: https://kreuzkirche-oldenburg.de/
+  programme:
+    - url: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe
+      kind: html
+      use: termine
+    - url: https://kreuzkirche-oldenburg.de/halbjahreskalender/category/4-halbjahreskalender
+      kind: html
+      use: info
+    - url: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/winterspielplatz
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe – Die Kreuzkirche Oldenburg veranstaltet selbst eine Krabbelgruppe, in der sich Eltern mit ihren Kindern jeden Mittwoch von 16.00 bis 17.30 Uhr in der Stadt Oldenburg treffen."
+  venues:
+    - id: kreuzkirche-oldenburg
+      name: Kreuzkirche Oldenburg
+      address: Eichenstraße 15, 26131 Oldenburg
+      district: Eversten
+      geo: { lat: 53.1346262, lon: 8.1839845 }
+- id: btb-oldenburg
+  publicId: jpnzi44c
+  role: anbieter
+  region: oldenburg
+  name: BTB Oldenburg
+  url: https://kursverwaltung.btb-oldenburg.de/
+  programme:
+    - url: https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/
+      kind: html
+      use: termine
+      detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/
+    - url: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/
+      kind: html
+      use: termine
+      detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/
+      hint: Nur Gruppen unter 3 Jahren. „Ausfall, Winterpause“ gilt nur für die gezeigte Woche; Wochentag, Uhrzeit und nächste Termine stehen auf der Kursseite.
+  availability:
+    shown: ja
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/ – BTB Oldenburg veranstaltet selbst Babyschwimmen für 3–12 Monate, Kleinkindschwimmen für 12–24 Monate und für Zweijährige (je ein Kind mit einem Erwachsenen) sowie Krabbelgruppen und Eltern-Kind-Turnen ab 9 Monaten, mit Einzelterminen in Oldenburg."
+  venues:
+    - id: btb-oldenburg
+      name: Bewegungsbad - BTB Oldenburg
+      address: Alexanderstr. 207, 26121 Oldenburg
+      district: Bürgerfelde
+      geo: { lat: 53.1610066, lon: 8.2051225 }
+    - id: btb-oldenburg-2
+      name: Halle 2 - BTB Oldenburg
+      address: Alexanderstr. 191, 26121 Oldenburg
+      district: Ehnernviertel
+      geo: { lat: 53.1606592, lon: 8.2072422 }
+    - id: btb-oldenburg-3
+      name: Halle 1 - BTB Oldenburg
+      address: Alexanderstr. 191, 26121 Oldenburg
+      district: Ehnernviertel
+      geo: { lat: 53.1606592, lon: 8.2072422 }
+- id: olantis-schwimmschule-olantis-huntebad-sportwelt
+  publicId: ip026gxj
+  role: anbieter
+  region: oldenburg
+  name: OLantis Schwimmschule (OLantis Huntebad SportWelt)
+  url: https://olantis.com/
+  programme:
+    - url: https://buchung.olantis.com/de/courses/times/19/
+      kind: html
+      use: termine
+    - url: https://buchung.olantis.com/de/courses/times/28/
+      kind: html
+      use: termine
+    - url: https://buchung.olantis.com/de/course_blocks/details/6099/
+      kind: html
+      use: termine
+    - url: https://buchung.olantis.com/de/course_blocks/details/6810/
+      kind: html
+      use: termine
+    - url: https://buchung.olantis.com/de/bookings/single_bookings/19/
+      kind: html
+      use: verfuegbarkeit
+    - url: https://buchung.olantis.com/de/bookings/single_bookings/28/
+      kind: html
+      use: verfuegbarkeit
+    - url: https://buchung.olantis.com/de/courses/
+      kind: html
+      use: info
+    - url: https://olantis.com/sportwelt-schwimmen-lernen-familie/
+      kind: html
+      use: info
+  availability:
+    shown: teilweise
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://olantis.com/sportwelt/eltern-kind-kurse/ – Die OLantis Schwimmschule im OLantis Huntebad in Oldenburg bietet selbst Babyschwimmen (4–12 Monate) und Eltern-Kind-Schwimmen (2 bis 3,5 Jahre) mit Elternteil im Wasser an, buchbar über ein eigenes Kurssystem mit Kursblöcken."
+  age:
+    minMonths: 4
+    maxMonths: 144
+  venues:
+    - id: olantis-schwimmschule-olantis-huntebad-sportwelt
+      name: OLantis Huntebad
+      address: Am Schloßgarten 15, 26122 Oldenburg
+      district: Eversten
+      geo: { lat: 53.1307021, lon: 8.2083703 }
+    - id: olantis-schwimmschule-olantis-huntebad-sportwelt-2
+      name: Hallenbad Kreyenbrück
+      address: Hallenbad Kreyenbrück, Oldenburg
+      district: Kreyenbrück
+      geo: { lat: 53.1121227, lon: 8.2222397 }
+    - id: olantis-schwimmschule-olantis-huntebad-sportwelt-3
+      name: Hallenbad Eversten
+      address: Hallenbad Eversten, Oldenburg
+      district: Eversten
+      geo: { lat: 53.1380865, lon: 8.172739 }
+- id: stephanie-wordtmann-babyfit
+  publicId: hbsx7rhd
+  role: anbieter
+  region: oldenburg
+  name: Stephanie Wordtmann – Babyfit
+  url: https://stephanie-wordtmann.de/
+  programme:
+    - url: https://stephanie-wordtmann.de/babyfit/
+      kind: html
+      render: browser
+      use: termine
+      hint: Termine an Babyfit Kursort Wiefelstede weglassen (Ort nicht im Eintrag)
+    - url: https://stephanie-wordtmann.de/kinderfit/
+      kind: html
+      render: browser
+      use: termine
+      hint: Termine an Babyfit Kursort Wiefelstede weglassen (Ort nicht im Eintrag)
+    - url: https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/
+      kind: html
+      use: termine
+      hint: Termine an Babyfit Kursort Wiefelstede weglassen (Ort nicht im Eintrag)
+  availability:
+    shown: teilweise
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://stephanie-wordtmann.de/babyfit/ – Stephanie Wordtmann bietet selbst Eltern-Kind-Kurse in der Stadt Oldenburg an: Babyfit, Kinderfit (1,5–3 Jahre) und Babymassage mit Baby-Yoga, mit festen Kurszeiten in Bloherfelde und Tweelbäke und einem Buchungsbereich für Kurstermine."
+  age:
+    minMonths: 1
+    maxMonths: 35
+  venues:
+    - id: stephanie-wordtmann-babyfit
+      name: Hebammenpraxis Oldenburg
+      address: Bloherfelder Straße 82, 26129 Oldenburg
+      district: Haarentor
+      geo: { lat: 53.1410051, lon: 8.1800239 }
+    - id: stephanie-wordtmann-babyfit-2
+      name: Praxis Stephanie Wordtmann
+      address: Im Kleigrund 5, 26135 Oldenburg
+      district: Tweelbäke
+      geo: { lat: 53.1090362, lon: 8.2466456 }
+    - id: stephanie-wordtmann-babyfit-3
+      name: Babyfit Kursort Nadorst
+      address: Nadorst, Oldenburg
+      district: Nadorst
+      geo: { lat: 53.1662169, lon: 8.2268362 }
+    - id: stephanie-wordtmann-babyfit-4
+      name: Babyfit Kursort Osternburg
+      address: Osternburg, Oldenburg
+      district: Osternburg
+      geo: { lat: 53.1332312, lon: 8.2284498 }
+- id: vfl-oldenburg-sportzwerge
+  publicId: dl7vennl
+  role: anbieter
+  region: oldenburg
+  name: VfL Oldenburg – Sportzwerge
+  url: https://vfl-oldenburg.de/
+  programme:
+    - url: https://vfl-oldenburg.de/sportzwerge/
+      kind: html
+      use: termine
+    - url: https://vfl-oldenburg.de/
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Eltern-Kind-Turnen: https://vfl-oldenburg.de/sportzwerge/ – Der VfL Oldenburg bietet bei den Sportzwergen Kinderturnen für 1- bis 3-Jährige mit Elternteil an, montags in der VfL-Einfeldhalle und donnerstags in der Robert-Schumann-Halle in Oldenburg; die Zeiten stehen auf der Seite."
+  age:
+    minMonths: 12
+    maxMonths: 95
+  venues:
+    - id: vfl-oldenburg-sportzwerge
+      name: Robert-Schumann-Halle
+      address: Robert-Schumann-Halle, Oldenburg
+      district: Ehnernviertel
+      geo: { lat: 53.1551267, lon: 8.2127655 }
+    - id: vfl-oldenburg-sportzwerge-2
+      name: VfL-Einfeldhalle
+      address: Rebenstraße 51, 26121 Oldenburg
+      district: Ehnernviertel
+      geo: { lat: 53.1552208, lon: 8.213268 }
+- id: dsc-oldenburg-e-v
+  publicId: ahkrfymv
+  role: anbieter
+  region: oldenburg
+  name: DSC Oldenburg e.V.
+  url: https://www.dsc-ol.de/
+  programme:
+    - url: https://www.dsc-ol.de/sportarten-breitensport/kindersport
+      kind: html
+      use: termine
+    - url: https://www.dsc-ol.de/sportstaetten
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Eltern-Kind-Turnen: https://www.dsc-ol.de/index.php/sportarten-breitensport/kindersport – Auf der Kindersport-Seite stehen wöchentliche Eltern/Kind-Turngruppen für Kinder ab 1 Jahr mit Uhrzeiten: montags in Bümmerstede und mittwochs in Kreyenbrück, beides in der Stadt Oldenburg."
+  age:
+    minMonths: 12
+    maxMonths: 48
+  venues:
+    - id: dsc-oldenburg-e-v
+      name: Sporthalle der Grundschule Bümmerstede
+      address: Bümmersteder Tredde 110, Oldenburg
+      district: Bümmerstede
+      geo: { lat: 53.0943501, lon: 8.2245027 }
+    - id: dsc-oldenburg-e-v-2
+      name: Sporthalle der Grundschule Kreyenbrück
+      address: Klingenbergstr. 19a, Oldenburg
+      district: Kreyenbrück
+      geo: { lat: 53.1097734, lon: 8.2136488 }
+    - id: dsc-oldenburg-e-v-3
+      name: Sporthalle der Grundschule Klingenbergstr.
+      address: Klingenbergstr. 197, Oldenburg
+      district: Kreyenbrück
+      geo: { lat: 53.1094042, lon: 8.2355555 }
+- id: donnerschweer-turnverein-von-1887-e-v
+  publicId: h4rtrzz4
+  role: anbieter
+  region: oldenburg
+  name: Donnerschweer Turnverein von 1887 e.V.
+  url: https://www.donnerschweer-tv.de/
+  programme:
+    - url: https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/
+      kind: html
+      use: termine
+    - url: https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Eltern-Kind-Turnen: https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/ – Laut Hallenplan bietet der Verein selbst dienstags von 16:00 bis 17:45 Uhr Eltern-Kind-Turnen in der Grundschule Donnerschwee in Oldenburg an."
+  venues:
+    - id: donnerschweer-turnverein-von-1887-e-v
+      name: Grundschule Donnerschwee
+      address: Donnerschweer Straße 262, 26123 Oldenburg
+      district: Donnerschwee
+      geo: { lat: 53.1532496, lon: 8.2419982 }
+- id: musik-mit-wiebke
+  publicId: d5h7fkyw
+  role: anbieter
+  region: oldenburg
+  name: Musik mit Wiebke
+  url: https://www.musikmitwiebke.de/
+  programme:
+    - url: https://www.musikmitwiebke.de/
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Musikgarten: https://www.musikmitwiebke.de/ – Wiebke Leers bietet selbst wöchentliches Eltern-Kind-Singen für Kinder ab 3 Monaten in der Hebammenpraxis He:Y in Oldenburg an und nennt auf der Startseite Wochentag, Uhrzeit und Starttermin."
+  age:
+    minMonths: 0
+    maxMonths: 48
+  venues:
+    - id: musik-mit-wiebke
+      name: Hebammenpraxis He:Y
+      address: Nadorster Str. 125–127, Oldenburg
+      district: Bürgeresch
+      geo: { lat: 53.1496184, lon: 8.2160263 }
+- id: evangelische-familien-bildungsstaette-oldenburg
+  publicId: tfi4ff3b
+  role: anbieter
+  region: oldenburg
+  name: Evangelische Familien-Bildungsstätte Oldenburg (EFB)
+  url: https://www.efb-oldenburg.de/
+  programme:
+    - url: https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12
+      kind: html
+      use: termine
+      detail: https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/
+    - url: https://www.efb-oldenburg.de/kurse/leben-mit-kindern
+      kind: html
+      use: termine
+    - url: https://www.efb-oldenburg.de/fazo/offene-angebote
+      kind: html
+      use: info
+  availability:
+    shown: ja
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Krabbelgruppe: https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12 – Die EFB führt in Oldenburg selbst Eltern-Kind-Kurse durch, etwa DELFI, Babymassage, einen Krabbel- und Spieltreff ab 9 Monaten und Eltern-Kind-Tanzen ab 1,5 Jahren, jeweils mit Terminen und Buchungsstatus."
+  age:
+    minMonths: 0
+    maxMonths: 72
+  venues:
+    - id: evangelische-familien-bildungsstaette-oldenburg
+      name: Ev. Familien-Bildungsstätte (EFB)
+      address: Gorch-Fock-Str. 5 a, 26135 Oldenburg
+      district: Osternburg
+      geo: { lat: 53.1295878, lon: 8.2206742 }
+    - id: evangelische-familien-bildungsstaette-oldenburg-2
+      name: Gemeindehaus St. Johannes
+      address: Pasteurstr. 5, 26133 Oldenburg
+      district: Kreyenbrück
+      geo: { lat: 53.1103981, lon: 8.211886 }
+    - id: evangelische-familien-bildungsstaette-oldenburg-3
+      name: Christophorus-Haus
+      address: Christophorus-Haus, Brookweg 32, Oldenburg
+      district: Rauhehorst
+      geo: { lat: 53.1655168, lon: 8.1811423 }
+- id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit
+  publicId: jb5maf50
+  role: anbieter
+  region: oldenburg
+  name: Stadtteiltreff Kreyenbrück (Gemeinwesenarbeit Stadt Oldenburg)
+  url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf
+  programme:
+    - url: https://www.oldenburg.de/startseite/kultur/veranstaltungen/was-ist-los-in-oldenburg.html
+      kind: html
+      use: termine
+    - url: https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html
+      kind: html
+      use: termine
+    - url: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf
+      kind: pdf
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-29
+  notes:
+    - "Entdeckt 2026-12-29 über suche:Familienbildungsstätte: https://www.oldenburg.de/fileadmin/oldenburg/Benutzer/Dateien/51_Amt_fuer_Jugend_und_Familie/512_Jugend_Gemeinwesenarbeit/Gemeinwesenarbeit/Kreyenbrueck/Flyer_GWA_Kreyenbrueck_b.2026.pdf – Der Stadtteiltreff Kreyenbrück veranstaltet selbst das „Café mit Kinderwagen“ für Eltern mit Kindern im ersten Lebensjahr und Eltern-Kind-Gruppen im Alter Postweg 1 in Oldenburg; die Termine stehen im städtischen Veranstaltungskalender."
+  venues:
+    - id: stadtteiltreff-kreyenbrueck-gemeinwesenarbeit
+      name: Stadtteiltreff Kreyenbrück
+      address: Alter Postweg 1, 26133 Oldenburg
+      district: Kreyenbrück
+      geo: { lat: 53.0998245, lon: 8.2082212 }

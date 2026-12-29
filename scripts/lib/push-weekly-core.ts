@@ -10,6 +10,7 @@
  *    404/410 → beim Worker löschen. Fehler beim Senden sind Warnungen. Ausgabe nur als Zahlen.
  */
 
+import { NEW_DAYS } from "../../src/domain/listing.ts";
 import { newOfferIds, offersInWeek } from "../../src/domain/news.ts";
 import { weeklyPayload } from "../../src/domain/push-payload.ts";
 import type { PushSubscriptionJson } from "../../src/domain/push-types.ts";
@@ -18,7 +19,8 @@ import type { SiteOffer } from "../../src/domain/site-data.ts";
 import { PushPayloadSchema } from "./push-payload-schema.ts";
 import { berlinDay } from "./push-schedule.ts";
 
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WEEK_MS = 7 * DAY_MS;
 
 export interface WeeklyArgs {
   /** Testversand: ohne Versand-Marke, Payload mit `data.test` */
@@ -150,18 +152,21 @@ export async function runWeekly(deps: WeeklyDeps, args: WeeklyArgs): Promise<Wee
  * auf einmal, sonst meldete die Nachricht Hunderte.
  */
 export const countsAsNews = (publicSince: string | undefined, now: Date): boolean =>
-  publicSince === undefined || now.getTime() - Date.parse(publicSince) >= WEEK_MS;
+  isOlderThan(publicSince, WEEK_MS, now);
+
+const isOlderThan = (publicSince: string | undefined, ms: number, now: Date): boolean =>
+  publicSince === undefined || now.getTime() - Date.parse(publicSince) >= ms;
 
 /**
- * Angebote eines Netzes, wie die App sie bekommt: Solange es nicht für „neu“ zählt, auch in der Vorschau, ohne `listedAt`.
- * Sonst trüge jede Karte das Schild „Neu“
+ * Angebote eines Netzes, wie die App sie bekommt: in der Vorschau und bis `NEW_DAYS` nach der Freischaltung ohne
+ * `listedAt`. Sonst trüge jede Karte das Schild „Neu“, denn es gilt länger als die Woche der Nachricht (`countsAsNews`)
  */
 export function withoutNews(
   offers: readonly SiteOffer[],
   { isPublic, publicSince }: Pick<Network, "isPublic" | "publicSince">,
   now: Date,
 ): SiteOffer[] {
-  if (isPublic && countsAsNews(publicSince, now)) return [...offers];
+  if (isPublic && isOlderThan(publicSince, NEW_DAYS * DAY_MS, now)) return [...offers];
   return offers.map(({ listedAt: _, ...offer }) => offer);
 }
 
