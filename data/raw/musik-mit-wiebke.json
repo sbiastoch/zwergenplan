@@ -2,109 +2,21 @@
  "version": 2,
  "units": {
   "seite:https://www.musikmitwiebke.de/": {
-   "events": [
-    {
-     "providerId": "musik-mit-wiebke",
-     "venueId": "musik-mit-wiebke",
-     "title": "Eltern-Kind-Singen (3–9 Monate, dienstags 10:30)",
-     "summary": "Gemeinsam singen und musizieren mit Lied- und Spielideen zur Bindungsförderung in entspannter Runde. Einstieg jederzeit möglich; die Seite nennt als letzten Starttermin den 21.04.2026.",
-     "topics": [
-      "musik",
-      "singen",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "156 Euro (12 Termine)",
-     "url": "https://www.musikmitwiebke.de/",
-     "sourceUrl": "https://www.musikmitwiebke.de/",
-     "category": "musik",
-     "age": {
-      "minMonths": 3,
-      "maxMonths": 9
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über das Kurs-System der Website (Anfrage)"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "10:30",
-      "end": "11:15",
-      "from": "2026-12-29"
-     }
-    },
-    {
-     "providerId": "musik-mit-wiebke",
-     "venueId": "musik-mit-wiebke",
-     "title": "Eltern-Kind-Singen (ab 9 Monate, dienstags 09:30)",
-     "summary": "Gemeinsam singen und musizieren mit Lied- und Spielideen zur Bindungsförderung in entspannter Runde. Einstieg jederzeit möglich; die Seite nennt als letzten Starttermin den 21.04.2026.",
-     "topics": [
-      "musik",
-      "singen",
-      "eltern-kind-gruppe"
-     ],
-     "format": "regelmaessig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "156 Euro (12 Termine)",
-     "url": "https://www.musikmitwiebke.de/",
-     "sourceUrl": "https://www.musikmitwiebke.de/",
-     "category": "musik",
-     "age": {
-      "minMonths": 9,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über das Kurs-System der Website (Anfrage)"
-     },
-     "schedule": {
-      "kind": "weekly",
-      "weekdays": [
-       "TU"
-      ],
-      "start": "09:30",
-      "end": "10:15",
-      "from": "2026-12-29"
-     }
-    }
-   ],
-   "inputHash": "b5ad523ba12dd2d124eb5ab0a0232e2d4cd41ac97e3d232c663431ff5226c489",
+   "events": [],
+   "inputHash": "e9220020ce1b1c660e2c02e1679568c9b28f7834ef4af0a467ddc7461dbe9e30",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-29T22:23:22+01:00",
-   "changedAt": "2026-12-29T21:25:58+01:00",
-   "pending": {
-    "inputHash": "e9220020ce1b1c660e2c02e1679568c9b28f7834ef4af0a467ddc7461dbe9e30",
-    "read": {
-     "whole": "2026-12-29T22:49:09+01:00",
-     "excerpt": "c6527f4875febe43",
-     "lines": "JuJ0Y4wB7KFTE4gRikCLyNvyIu1El-Rdp7cO5zCu_aHCJzVuIYSLUubEz6VP2hBtkBNpb8MkgpJw6IN0PspOVzMXFKufgVjhUX-quvkWpcz2ocvAv_moP7kdpzs9dzkWpcz2Npb8Mkr9mPHVEKzuKZPUrA9gdElEJR8u0bJfxy9d8rZVdzmmlJkFCNOgX2KlcpWKeAfJy2o5lFDWtb05iynTJbUi-Kuzpw8ScpWKeAfJy2o5nvRJ-LioVog109kn8SPcEKWXTCZuWeBGT8JmZzljvmcoq1EMKmAvKW18mZ_XVST3jVSWQ12V0TH_ys9kAqgMfXmokVyLJodOJAWjUU9EqsB8bDFLByL60i7xLGJCMszwS5zNjWca9_yXLm6EZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk0TH_ys9kAqgMPB2EqKyLJodOJAWjUUEzyCQSLGJCMszwS5zNjWca9_hkucUqZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk7rx7jrutQFLuMNriVkpT6F9eapdgRq",
-     "days": "63,78",
-     "at": [],
-     "other": {
-      "vorbei": "51-84"
-     }
-    },
-    "model": "haiku",
-    "events": []
-   },
+   "status": "keine-termine",
+   "checkedAt": "2026-12-29T22:56:06+01:00",
+   "changedAt": "2026-12-29T22:56:06+01:00",
+   "emptySince": "2026-12-29T22:56:06+01:00",
    "read": {
-    "whole": "2026-12-29T21:25:58+01:00",
-    "excerpt": "79102edd252ccd45",
+    "whole": "2026-12-29T22:49:09+01:00",
+    "excerpt": "c6527f4875febe43",
     "lines": "JuJ0Y4wB7KFTE4gRikCLyNvyIu1El-Rdp7cO5zCu_aHCJzVuIYSLUubEz6VP2hBtkBNpb8MkgpJw6IN0PspOVzMXFKufgVjhUX-quvkWpcz2ocvAv_moP7kdpzs9dzkWpcz2Npb8Mkr9mPHVEKzuKZPUrA9gdElEJR8u0bJfxy9d8rZVdzmmlJkFCNOgX2KlcpWKeAfJy2o5lFDWtb05iynTJbUi-Kuzpw8ScpWKeAfJy2o5nvRJ-LioVog109kn8SPcEKWXTCZuWeBGT8JmZzljvmcoq1EMKmAvKW18mZ_XVST3jVSWQ12V0TH_ys9kAqgMfXmokVyLJodOJAWjUU9EqsB8bDFLByL60i7xLGJCMszwS5zNjWca9_yXLm6EZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk0TH_ys9kAqgMPB2EqKyLJodOJAWjUUEzyCQSLGJCMszwS5zNjWca9_hkucUqZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk7rx7jrutQFLuMNriVkpT6F9eapdgRq",
     "days": "63,78",
-    "at": [
-     "15-17,52-69",
-     "15-17,52,70-84"
-    ],
+    "at": [],
     "other": {
-     "ab-3": "19-22"
+     "vorbei": "51-84"
     }
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
