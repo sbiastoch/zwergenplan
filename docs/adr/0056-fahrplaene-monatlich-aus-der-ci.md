@@ -1,6 +1,6 @@
 # ADR 0056 – Fahrpläne monatlich aus der CI, gtfs.de als Standard
 
-Status: angenommen (2026-12-29), mit Plan 0085 (`docs/plans/0085-fahrplan-viele-staedte.md`).
+Status: angenommen (2026-12-29), mit Plan 0085 (`docs/plans/archiv/0085-fahrplan-viele-staedte.md`).
 
 - **Ändert** ADR 0011, Punkt 4 (Abruf im Workflow statt nur lokal) und Konsequenzen (Warnung).
 - **Ändert** ADR 0026, Punkt 5 und die Abweichung zu ADR 0011 Nr. 4: Neben `veroeffentlichen` pusht auch der Job in `fahrplan.yml`, wie dort ohne Modell und mit dem Token nur in den Schritten für Push und CI-Start.

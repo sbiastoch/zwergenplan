@@ -108,6 +108,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 - **Fahrplan für große und viele Städte** (Plan 0085, bewusst weggelassen):
   - **Größenbudgets für Millionenstädte:** Mit 100 angenommenen Orten lägen Berlin (Wegzeit 159 kB, Linien 168 kB), München (124/119) und Hamburg (123/112) über den Grenzen von 120 und 72 kB. Auslöser: die erste dieser Städte.
   - **Schnellerer `data:build`:** Die Tabellen kosten je Stadt 2 bis 13 s in jedem Build. Auslöser: zusammen über eine Minute.
+  - **Erster Monatslauf mit Commit:** Am 29.12.2026 lief `fahrplan.yml` von Hand grün, aber ohne neuen Fahrplan. Commit, Push und CI-Start sind damit noch nicht erprobt; am 20.01.2027 ansehen.
   - **Stadtgrenze statt Rechteck:** Bei gtfs.de zählen auch Halte im Umland als Startgebiet (ADR 0055, Punkt 3). Die Tabelle wird größer, keine Wegzeit falsch.
 - **Aus Plan 0036 (Region Fürth), bewusst nicht umgesetzt:** Sammelkalender-Adapter und Verzeichnisse für Fürth (Familienbüro, Veranstaltungskalender der Stadt); neues Kachelbild `public/og/vorschau-v1.jpg` samt `GENERIC_ALT` und `og:image:alt` mit „Nürnberg und Fürth“; `zurueckgestellt` über Regionen teilen (heute bewertet die Nachbarregion denselben Kandidaten noch einmal, ≈ $0,002); Region-Feld `suche` („Fürth Bayern“), falls die Suche zu oft Fürth im Odenwald oder Furth im Wald findet; Fürth-Poppenreuth bei `musikfuechse` wieder aufnehmen (Nutzerfrage).
 - **Aus Plan 0050, S2c (Region nach Gemeinde):**

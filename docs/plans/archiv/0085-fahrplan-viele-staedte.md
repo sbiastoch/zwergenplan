@@ -1,6 +1,6 @@
 # Plan 0085 – Fahrplan für viele Städte: ein Abruf je Quelle, ein Lauf im Monat
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit a8d4880 (2026-12-29)
 Datum: 2026-12-29
 Bezug:
 - ADR 0011 (Wegzeit-Tabelle), ADR 0032 (Netze), ADR 0055 (Oldenburg, gtfs.de), ADR 0045 (Datenweg)
