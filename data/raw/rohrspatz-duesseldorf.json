@@ -1126,23 +1126,183 @@
        "2027-02-05"
       ]
      }
+    },
+    {
+     "providerId": "rohrspatz-duesseldorf",
+     "venueId": "rohrspatz-duesseldorf",
+     "title": "Küken (18–36 Monate) – Fr 10:30 Uhr",
+     "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder ab etwa 1,5 Jahren, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 € (10 Termine)",
+     "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
+     "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
+     "category": "musik",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:30",
+      "end": "11:15",
+      "from": "2027-01-08",
+      "until": "2027-03-19",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
+     }
+    },
+    {
+     "providerId": "rohrspatz-duesseldorf",
+     "venueId": "rohrspatz-duesseldorf",
+     "title": "Piepmatzen (12–18 Monate) – Fr 10:30 Uhr",
+     "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder von 12 bis 18 Monaten, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 € (10 Termine)",
+     "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
+     "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
+     "category": "musik",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:30",
+      "end": "11:15",
+      "from": "2027-01-08",
+      "until": "2027-03-19",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
+     }
+    },
+    {
+     "providerId": "rohrspatz-duesseldorf",
+     "venueId": "rohrspatz-duesseldorf",
+     "title": "Piepmatzen (12–18 Monate) – Fr 11:30 Uhr, Gruppe A",
+     "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder von 12 bis 18 Monaten, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 € (10 Termine)",
+     "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
+     "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
+     "category": "musik",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:30",
+      "end": "12:15",
+      "from": "2027-01-08",
+      "until": "2027-03-19",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
+     }
+    },
+    {
+     "providerId": "rohrspatz-duesseldorf",
+     "venueId": "rohrspatz-duesseldorf",
+     "title": "Piepmatzen (12–18 Monate) – Fr 11:30 Uhr, Gruppe B",
+     "summary": "Musikalische Früherziehung im Eltern-Kind-Kurs für Kinder von 12 bis 18 Monaten, mit Singen und Musizieren. Quartalskurs mit festen Terminen; bei Ausbuchung Eintrag auf die Warteliste per E-Mail möglich.",
+     "topics": [
+      "musik",
+      "singen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165 € (10 Termine)",
+     "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
+     "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
+     "category": "musik",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "11:30",
+      "end": "12:15",
+      "from": "2027-01-08",
+      "until": "2027-03-19",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
+     }
     }
    ],
    "inputHash": "4c8e5fd5ad4ccba06cc76ab62b7b4cf122b0f5c2ecae8116ee3d58d89d78e283",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T11:50:16+01:00",
-   "changedAt": "2026-12-29T11:50:16+01:00",
+   "checkedAt": "2026-12-29T12:23:42+01:00",
+   "changedAt": "2026-12-29T12:23:42+01:00",
    "read": {
-    "whole": "2026-12-29T11:50:16+01:00",
+    "whole": "2026-12-29T12:23:42+01:00",
     "excerpt": "637b64e3560d9e61",
     "lines": "TOxm3cJFhDq-Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOnz-FE6WigvMM5SoYE8vcRzB1Ah-1ltPBLs8WEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8BdPSA8qPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8Jfklad340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1lta-4cLMztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOnz-FE6WigvMM5SoYE8vcRzB1Ah-1ltPBLs8WEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8PDWZLBqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8_pcmAU340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1lta-4cLMztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOSeo13NiVzxjU5SoYE8vcRzB1Ah-1ltPBLs8WEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8Jl8JUxqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8O_bHUC340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOSeo13NiVzxjU5SoYE8vcRzB1Ah-1ltPBLs8WEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8CUYEsjqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8oiwvgb340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1lta-4cLMztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOzAQz_ng9fqlY5SoYE8vcRzB1Ah-1ltPBLs8WEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8rzWwIaqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE81yFJR3340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOzAQz_ng9fqlY5SoYE8vcRzB1Ah-1ltPBLs8WEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8UdDv2wqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8zFKzkp340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOQdNSLr_NCn4d5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8sA5YyVqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE80Q-mfY340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOQdNSLr_NCn4d5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8k1CmIWqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8jq4wn9340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO9deJySb_fPlL5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8rLSvS3qPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8pcc8pW340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO9deJySb_fPlL5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8vx3GgsqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8ty2gXw340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOWzPieUHRs6rI5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8g5dktVqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8XtzQZF340OyzLTm37Jkc628xMhEaGaC6V2LW5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1lta-4cLMztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOWzPieUHRs6rI5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8c4w-g_qPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8X4gilf340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOXiaAcj5VEPNy5SoYE8vcRzB1Ah-1ltO-66U5EkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8xTaBozqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8pkRG54340OyzLTm37Jkc628xMhEaGaC6V2LW5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOXiaAcj5VEPNy5SoYE8vcRzB1Ah-1ltO-66U5EkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8uYYDKmqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8RnX08C340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO__BnWFcnnXCH5SoYE8vcRzB1Ah-1ltO-66U5EkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8K0iQPCqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8jaYhmx340OyzLTm37Jkc628xMhEaGaC6V2LW5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO__BnWFcnnXCH5SoYE8vcRzB1Ah-1ltO-66U5EkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8PLK4UXqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8gkneU8340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOFm1TUkYtoegx5SoYE8vcRzB1Ah-1ltO-66U5EkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8tWIQqWqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE808YX9K340OyzLTm37Jkc628xMhEaGaC6V2LW5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOFm1TUkYtoegx5SoYE8vcRzB1Ah-1ltO-66U5EkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8_6TBWlqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8UlsVwT340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOBI1NSczAfYrd5SoYE8vcRzB1Ah-1lt5_m5jKEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8M_thx6qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8HJd_XD340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOBI1NSczAfYrd5SoYE8vcRzB1Ah-1lt5_m5jKEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8xxtXwdqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE82ZiAaU340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOPVKPvAAQqvs75SoYE8vcRzB1Ah-1lt5_m5jKEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8iwhqARqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8xHlkE3340OyzLTm37Jkc628xMhEaGaC6V2LW5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOPVKPvAAQqvs75SoYE8vcRzB1Ah-1lt5_m5jKEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE80TLDHJqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8Yk_QDW340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOvdF_ZQKHLLR95SoYE8vcRzB1Ah-1lt5_m5jKEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8IKC8DkqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8ywjCQX340OyzLTm37Jkc628xMhEaGaC6V2LW5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOvdF_ZQKHLLR95SoYE8vcRzB1Ah-1lt5_m5jKEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE82w5XUUqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8pxPFS9340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO0b1xDj74LCsK5SoYE8vcRzB1Ah-1ltnS8zvhEkK02tnYXPVVR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnYXPVV2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8PDfSq0qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8Ohdxch340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOtby_nFcQ450X5SoYE8vcRzB1Ah-1ltnS8zvhEkK02tp1DXG3R5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhp1DXG32TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8hZ8bpcqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8zNO-AA340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOva_RVjsFB64T5SoYE8vcRzB1Ah-1ltnS8zvhEkK02tzb4v0pR5cV055SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhzb4v0p2TJeqF0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8ZcOKnWqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8hKG1pa340OyzbalXq342KaebMhEaGaK6P74s5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1lta-4cLMztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOOaBiVA3AUIM-5SoYE8vcRzB1Ah-1ltPBLs8WEkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8fGVQijqPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE89cmXmX340OyzfKFPL4-qslXQMhEaGaxhZTHe5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1lta-4cLMztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXua-4cLMTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOmYLDjRs2FP8g5SoYE8vcRzB1Ah-1ltPBLs8WEkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8X1PAP0qPk-U58V9acisSKEM3qPCWU-yNCN4JZ5y8apArnJvC5SoYE8UjuSDVZ5y8apArnJvC0Qs2qn5SoYE8RLn1Nq340OyzYo46uL-LvOQzMhEaGa8RStys5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOyHcNgPXZn76j5SoYE8vcRzB1Ah-1ltDlqsyMEkK02tjQ2QhIoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhrButbyHZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE86CFTWbqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8w-s905340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO8sLWjMOrYua55SoYE8vcRzB1Ah-1ltDlqsyMEkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE88eKudVqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8oBrYiL340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOh0F1C1onwgNO5SoYE8vcRzB1Ah-1ltDlqsyMEkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8W_o79AqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8Q2JqHf340OyzYo46uL-LvOQzMhEaGa8RStys5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOamYCO7Qw0GHm5SoYE8vcRzB1Ah-1ltO-66U5EkK02tjQ2QhIoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhrButbyHZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8Li5OT7qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8PzAI44340OyzfKFPL4-qslXQMhEaGaxhZTHe5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOamYCO7Qw0GHm5SoYE8vcRzB1Ah-1ltO-66U5EkK02tjQ2QhIoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhrButbyHZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8mILzaVqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8Y0y9oU340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOG8Bs-W37v2Ge5SoYE8vcRzB1Ah-1ltO-66U5EkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8nDCbknqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8ovUfFQ340OyzYo46uL-LvOQzMhEaGa8RStys5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOG8Bs-W37v2Ge5SoYE8vcRzB1Ah-1ltO-66U5EkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8G2pdVGqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8lAHsaH340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOiUUxtTvKYaEX5SoYE8vcRzB1Ah-1ltO-66U5EkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8bKEZYYqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8rY1VPc340OyzYo46uL-LvOQzMhEaGa8RStys5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOiUUxtTvKYaEX5SoYE8vcRzB1Ah-1ltO-66U5EkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8xXbV49qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE81Ib4rt340OyzYo46uL-LvOQzMhEaGa8RStys5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOsbg8Yca86LpD5SoYE8vcRzB1Ah-1ltO-66U5EkK02tnc-d83oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhXowyw9HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8cxV7WxqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8QoVsZF340OyzEfTeyTBO3JbrMhEaGaYaTezN5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO2r-2qWGkFMOz5SoYE8vcRzB1Ah-1lt5_m5jKEkK02tjQ2QhIoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhrButbyHZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8I-1l1RqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8Wg2yXV340OyzEfTeyTBO3JbrMhEaGaYaTezN5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOY4jhCDmjcOCF5SoYE8vcRzB1Ah-1lt5_m5jKEkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8-sfSioqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE88ulrwP340OyzfKFPL4-qslXQMhEaGaxhZTHe5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfO_1ly0ocv_D4M5SoYE8vcRzB1Ah-1lt5_m5jKEkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8ZF_1Q9qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8Ub6Fql340OyzYo46uL-LvOQzMhEaGa8RStys5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOXTvtkBZtMEoa5SoYE8vcRzB1Ah-1ltnS8zvhEkK02tjQ2QhIoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhrButbyHZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8Gq5wo9qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8_pnKjk340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOXTvtkBZtMEoa5SoYE8vcRzB1Ah-1ltnS8zvhEkK02tjQ2QhIoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhrButbyHZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8Dubxa5qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE83O9lPv340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOVu-SO6ZsXQv75SoYE8vcRzB1Ah-1ltnS8zvhEkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8jG9Wh4qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8M8r3MY340OyzFpHpz8eXRzQ0MhEaGamp8ZV25SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltRTmN3gztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOVu-SO6ZsXQv75SoYE8vcRzB1Ah-1ltnS8zvhEkK02trButbyoG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhwmlUp7HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8a015zfqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8YKubhA340OyzfKFPL4-qslXQMhEaGaxhZTHe5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOy1vrbSMlxD615SoYE8vcRzB1Ah-1ltnS8zvhEkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE89HnWcbqPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE826-qvE340OyzfKFPL4-qslXQMhEaGaxhZTHe5SoYE854jxnc5SoYE8Ah-1ltRGUHf-asDE0q1RUmFpsU9-R6Ah-1ltF8-HYrztvbQb0Qs2qnOdS1Tg0SlKB-TXof47LNk50swNhuizA7D73iIgomXuF8-HYrTcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1Tg1zuzfOy1vrbSMlxD615SoYE8vcRzB1Ah-1ltnS8zvhEkK02twmlUp7oG-WD-5SoYE8TcUMzPAh-1ltFe8BKymqxdkMHGVfCD0Qs2qnOdS1TgbjXnWhnc-d83HZpUXu0Qs2qn0Qs2qnz64NQk5SoYE8fV4wP-BO1Bwd5SoYE8lpnYP-qPk-U58V9acisSKEM3qPCWU-yNCN4JNm5c8JArnJvC5SoYE8UjuSDVNm5c8JArnJvC0Qs2qn5SoYE8v6oHDu340OyzfKFPL4-qslXQMhEaGaxhZTHe5SoYE854jxnc0Qs2qnz64NQk",
     "at": [
      "3-77",
      "78-152",
      "153-227",
-     "378-452",
      "303-377",
+     "378-452",
      "453-527",
      "528-602",
      "603-677",
@@ -1166,13 +1326,15 @@
      "2928-3002",
      "3003-3077",
      "3078-3152",
-     "3153-3227"
+     "3153-3302",
+     "3303-3377",
+     "3378-3452",
+     "3453-3527",
+     "3528-3602"
     ],
     "other": {
-     "ab-3": "228-302,678-977,1053-1277,1428-1577,1653-1727,1878-2027",
-     "ohne-kind": "3228-3602"
-    },
-    "doubts": 58
+     "ab-3": "228-302,678-977,1053-1277,1428-1577,1653-1727,1878-2027"
+    }
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   },
@@ -1181,11 +1343,11 @@
    "inputHash": "777d5ef303741953c40837024b6013035361b5f62f2c51e25574ca0b8c0f8b6b",
    "model": "ohne-eingabe",
    "status": "keine-termine",
-   "checkedAt": "2026-12-29T11:50:16+01:00",
+   "checkedAt": "2026-12-29T12:23:42+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-29T11:50:16+01:00",
+    "whole": "2026-12-29T12:23:42+01:00",
     "excerpt": "0154a4343682982d",
     "lines": "------",
     "at": []
