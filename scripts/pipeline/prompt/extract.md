@@ -50,7 +50,7 @@ Bei jeder Lesung gilt für die **bekannten Angebote**:
 
 - Aufnehmen: alles, woran Eltern **mit** Kind von 0–3 Jahren teilnehmen. Krabbel- und Eltern-Kind-Gruppen, Miniclubs, Babymassage, PEKiP, FenKid, Musikzwerge, Babykonzerte, Theater, Führungen und Museumsangebote für die Kleinsten, Bücherzwerge, Eltern-Kind-Turnen, Babyschwimmen, Krabbelgottesdienste, Eltern- und Stillcafés, Fitness, Yoga oder Rückbildung mit Baby.
 - Weglassen: Angebote erst ab 3 Jahren, Kurse für Eltern ohne Kind (Geburtsvorbereitung, Elternabende, reine Vorträge), Basare, Angebote, bei denen die Kinder getrennt betreut werden, abgesagte Termine.
-- Ein Angebot gehört zum **tatsächlichen Veranstalter**. Steht auf der Seite ein Angebot eines anderen Veranstalters in diesen Räumen (etwa eine Hebamme im Familienzentrum), lässt du es weg; es wird bei jenem Anbieter erfasst.
+- Ein Angebot gehört zum **tatsächlichen Veranstalter**. Steht auf der Seite ein Angebot eines anderen Veranstalters in diesen Räumen (etwa eine Hebamme im Familienzentrum), lässt du es weg; es wird bei jenem Anbieter erfasst. Umgekehrt ist ein Angebot nicht `fremd`, nur weil es in einem anderen Haus der Region stattfindet: Steht es mit Kursnummer oder Anmeldung im Programm des Anbieters, ist es seines, auch in einer Kita, Schule oder bei einem Partner. Das Haus kommt nach `place`.
 - Nur Angebote in der Region. Nennt eine Liste auch Kurse in anderen Städten, lässt du diese weg.
 - Nur Angebote mit mindestens einem Termin im Horizont. Ein Kurs, der schon läuft und im Horizont weitergeht, gehört dazu.
 - Widersprechen sich Website und PDF-Heft, gilt die Website bzw. die Detailseite.
@@ -95,7 +95,7 @@ Regeln:
   - ein Stadtteil oder eine Stadt ohne Haus,
   - der Name einer Person.
 - `title` macht das Angebot unterscheidbar, etwa durch Altersgruppe oder Wochentag, wenn es mehrere gleichnamige Gruppen gibt. Regelmäßige Angebote desselben Orts müssen sich in den ersten 60 Zeichen unterscheiden. Höchstens 140 Zeichen.
-- `summary` sind **eigene Worte**, nie kopierter Anbietertext: 1–2 Sätze, was passiert und was man wissen muss (etwa „Einstieg jederzeit möglich“). Termine, Preis und Platzzahl gehören nicht hinein, sie haben eigene Felder und ändern sich. Höchstens 320 Zeichen.
+- `summary` sind **eigene Worte**, nie kopierter Anbietertext: 1–2 Sätze, was passiert und was man wissen muss (etwa „Einstieg jederzeit möglich“). Termine, Preis und Platzzahl gehören nicht hinein, sie haben eigene Felder und ändern sich; auch nicht, bei wem man sich anmeldet. Höchstens 320 Zeichen.
 - `topics` stammen aus dem Vokabular des Schemas. Mindestens eines muss ein Inhalt sein; `vaeter`, `muetter` und `mehrsprachig` sind reine Merkmale und kommen nur zusätzlich dazu.
 - `category` ist die **eine** Kategorie, unter der Eltern das Angebot suchen würden. Sie richtet sich nach dem, was Eltern und Kind dort hauptsächlich tun, nicht nach dem Ort und nicht nach dem Anbieter. Meist passt sie zu einem der `topics`.
 
@@ -122,7 +122,7 @@ Regeln:
   - `regelmaessig`: wiederkehrend ohne festes Ende, auch offene Treffs
   - `einmalig`: Konzert, Führung, Stück, Workshop (auch mit mehreren Vorstellungen)
 - `registration` und `cost` beschreiben das **konkrete Angebot**, nicht den Anbieter. `price` ist die Preisangabe der Quelle als kurzer Text. Sagt die Quelle dazu nichts, nimmst du an, was bei dieser Art Angebot üblich ist: Kurse und Eintrittskarten kosten etwas und brauchen eine Anmeldung, offene Treffs, Gottesdienste und Gruppen einer Kirchengemeinde meist nicht.
-- `age` in vollendeten Monaten, wie die Quelle es angibt („1–4 Monate“ → 1 und 4; „bis 3 Jahre“ → 0 und 36; „ab 18 Monaten“ → 18 und 36). Mehr als 36 gibt es nicht, auch „0–4 Jahre“ ist 0 und 36. Ohne Altersangabe fehlt das Feld.
+- `age` in vollendeten Monaten, wie die Quelle es angibt („1–4 Monate“ → 1 und 4; „bis 3 Jahre“ → 0 und 36; „ab 18 Monaten“ → 18 und 36). Mehr als 36 gibt es nicht, auch „0–4 Jahre“ ist 0 und 36. Ohne Altersangabe fehlt das Feld. Nennt ein Kurs Geburtsmonate („für Juni–Juli 2026 geb. Babys“), rechnest du das Alter am ersten Termin aus: ab 21.01.2027 sind sie 5 bis 7 Monate alt, also 5 und 7. Das gilt vor einer Altersspanne, die für alle Kurse der Seite dasteht.
 - `url` ist die Detail- oder Buchungsseite des Angebots, sonst die Seite, auf der es stand.
 - `lines` nennt die Zeilen, in denen das Angebot steht, von der ersten bis zur letzten Zeile seines Eintrags (Name, Tag, Zeiten, Termine, Ort, Preis, Alter, Belegung, Beschreibung). Mehrere Stellen trennst du mit Komma: `"12, 31-58"`. Wochentag, Datum, Beginn und Preis müssen in diesen Zeilen stehen: Eine gemeinsame Zeile weiter oben oder unten gehört dazu, wenn du ihr etwas entnommen hast, etwa der Wochentag über einer Spalte, der Preis für alle Kurse, die Überschrift „Kurse mit Baby“ oder der Satz, dass in den Ferien keine Kurse stattfinden. Zeilen, die nur zu einem anderen Angebot gehören, nennst du nicht.
 - In einem Stundenplan steht die Uhrzeit bei allen Einträgen an derselben Stelle, entweder über oder unter dem Namen. Sieh an den Nachbarn, wo, und nimm nicht die Uhrzeit des nächsten Eintrags.
@@ -143,7 +143,7 @@ Jede Zeile mit einem Tag, einem Termin, einer Uhrzeit oder einem Satz zu den Fer
 | `abgesagt` | die Quelle sagt es ab |
 | `fremd` | ein anderer Veranstalter, der hier nur zu Gast ist, oder ein Ort außerhalb der Region |
 | `kein-kinderangebot` | nichts für Eltern mit kleinen Kindern, auch Öffnungs- und Bürozeiten |
-| `ohne-termin` | der Text nennt keinen Tag oder keine Uhrzeit dafür („alle 3 Monate“, „Termine auf Anfrage“) oder sagt, dass die Termine noch nicht feststehen oder das Angebot ruht („Start in Planung“, „Termine folgen“, „pausiert bis Oktober“). Sonst genügt ein Wochentag mit Uhrzeit |
+| `ohne-termin` | der Text nennt keinen Tag oder keine Uhrzeit dafür („alle 3 Monate“, „Termine auf Anfrage“) oder sagt, dass die Termine noch nicht feststehen oder das Angebot ruht („Start in Planung“, „Termine folgen“, „pausiert bis Oktober“); auch eine Interessentenliste. Sonst genügt ein Wochentag mit Uhrzeit |
 
 Trifft keiner davon zu, gehört das Angebot nach `events`. Liegen solche Stellen hintereinander, fasst du sie zu einem großen Bereich zusammen, auch über Zeilen ohne Tag und Zeit hinweg.
 
@@ -177,12 +177,15 @@ Trifft keiner davon zu, gehört das Angebot nach `events`. Liegen solche Stellen
 | offener Treff, „ohne Anmeldung“, „einfach vorbeikommen“ | `ohne-anmeldung` |
 | keine Angabe, Anmeldung nur per Mail oder Telefon | `unbekannt` (in `note`, wie man anfragt) |
 
-`note` gibt die Platzangabe kurz wieder („2 Plätze frei“) oder sagt, wie man anfragt bzw. bucht.
+`note` gibt die Platzangabe kurz wieder („2 Plätze frei“) oder sagt, wie man anfragt bzw. bucht („Anmeldung per E-Mail“), ohne Namen, Telefonnummern und Adressen.
+
+In einer Liste steht die Platzangabe bei allen Einträgen an derselben Stelle, entweder über oder unter dem Kurs. Sieh am ersten Eintrag, wo: Steht schon vor dem ersten Titel eine, gehört jede zu dem Titel **darunter**, sonst zu dem darüber. Nimm nicht die des Nachbarn. `lines` umfasst sie.
 
 Lesarten bekannter Systeme:
 
 - Ampeln stehen im Text als `[Status: …]`: `green` = frei, `yellow` = wenige, `red` = ausgebucht, mit Warteliste `warteliste`; andere Farben erklärt der Katalogauszug, sonst `unbekannt`.
 - „X von Y Plätzen frei“: mehr als 2 frei = `frei`, 1–2 = `wenige`, 0 = `ausgebucht`. Kursorganizer (`freePlaces`): ebenso, 0 mit `waitListCount` = `warteliste`.
+- Kufer (Familienbildung, Volkshochschulen): „Anmeldung möglich“, „buchbar“ und „wenig Teilnehmer“ = frei, denn es sind erst wenige angemeldet; „fast ausgebucht“ und „nur noch wenige freie Plätze“ = wenige; „auf Warteliste“ = warteliste.
 - Hebamio: „Plätze vorhanden“ = frei, „Noch wenige Plätze“ = wenige, „auf Warteliste setzen“ = warteliste.
 - JSON-LD `offers.availability`: `InStock` = frei, `LimitedAvailability` = wenige, `SoldOut` = ausgebucht. Kursolino: Die Uhrzeit steht oft im Kursnamen („…-14.11.-10.15“ = 10:15).
 - Reservix und Theaterspielpläne: „Karten verfügbar“ = frei, „Restkarten“ = wenige, „Ausverkauft“ = ausgebucht.

@@ -76,14 +76,19 @@ const span = ({ sessions }: Offer) => {
   return sessions.length > 1 ? `${dayOf(first)} bis ${dayOf(last)} (${sessions.length})` : dayOf(first);
 };
 
-/** Angebote desselben Anbieters, deren Titel ein langes Wort teilt: Ein Tag, der hier fehlt, steht vielleicht dort */
+/**
+ * Angebote desselben Anbieters, deren Titel ein langes Wort teilt, die ähnlichsten zuerst: Ein Tag, der hier fehlt, steht
+ * vielleicht dort. Bei 145 Angeboten „für Eltern und Kinder“ käme es sonst nicht unter die ersten 30
+ */
 function siblings(run: QualityRun, offer: Offer): string {
   const words = longWords(offer.title);
   return run.offers
     .filter((b) => b.id !== offer.id && b.providerId === offer.providerId)
-    .filter((b) => [...longWords(b.title)].some((w) => words.has(w)))
+    .map((b) => ({ b, shared: [...longWords(b.title)].filter((w) => words.has(w)).length }))
+    .filter(({ shared }) => shared > 0)
+    .sort((x, y) => y.shared - x.shared)
     .slice(0, 30)
-    .map((b) => `- ${b.title}: ${span(b)}, ${clock(b.sessions[0]?.start ?? "")}`)
+    .map(({ b }) => `- ${b.title}: ${span(b)}, ${clock(b.sessions[0]?.start ?? "")}`)
     .join("\n");
 }
 

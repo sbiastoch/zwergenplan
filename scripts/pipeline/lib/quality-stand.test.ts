@@ -280,6 +280,16 @@ describe("Nachricht an den Prüfer", () => {
     "Unser Studio: Nebenweg 7, 90429 Nürnberg",
   ];
 
+  it("nennt bei vielen ähnlichen Angeboten die ähnlichsten, auch wenn sie weit hinten stehen", () => {
+    const o = offer("ofr1", "Sandküche für Eltern und Kinder", ["2027-03-22"]);
+    const others = Array.from({ length: 40 }, (_, i) => offer(`x${i}`, `Schwimmen für Eltern ${i}`, ["2027-02-01"]));
+    const twin = offer("ofr2", "Sandküche für Eltern und Kinder", ["2027-03-23"]);
+    const r = run({ events: [], at: [], offers: [o, ...others, twin] });
+    const { views } = standOf(r);
+    const text = offerMessage(r, o, { views, place: undefined, own: undefined });
+    expect(text.match(/^- .*$/gm)?.[0]).toContain("23.03.2027");
+  });
+
   it("kürzt eine lange Liste um die Fundstelle; die Zeile mit der Anschrift bleibt, ihr Text steht zuletzt", () => {
     const o = offer("a", "Turnzwerge", ["2027-01-11", "2027-01-18"]);
     const twin = offer("b", "Turnzwerge am Freitag", ["2027-01-15"]);
