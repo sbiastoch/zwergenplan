@@ -6029,6 +6029,7 @@
     - url: https://www.efb-oldenburg.de/kurse/leben-mit-kindern
       kind: html
       use: termine
+      hint: Termine in der Pfadfinderbildungsstätte Sager Schweiz weglassen (Großenkneten, außerhalb der Region)
     - url: https://www.efb-oldenburg.de/fazo/offene-angebote
       kind: html
       use: info

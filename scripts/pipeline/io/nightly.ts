@@ -29,6 +29,7 @@ import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
+import { goneOutside } from "../lib/moves.ts";
 import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
 import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
@@ -432,6 +433,7 @@ async function buildFromRaw(o: {
     // nach dem Gate gelesen: Eine gehaltene Einheit steht hier mit ihrem alten Stand
     newVersion: rereadUnits(o.before ?? {}, raws),
   });
+  const outside = goneOutside({ previous: o.previous, next: file?.offers ?? [], raws, catalog });
   let written: string | undefined;
   if (file) {
     written = o.dryRun?.target ?? join(o.dataDir, dataPath(o.network, "offers.json"));
@@ -455,6 +457,7 @@ async function buildFromRaw(o: {
       derivedCategories: report.derivedCategories,
       joined: report.joined,
       ...(file && o.previous ? { jumps: sessionJumps(o.previous.offers, file.offers, o.today) } : {}),
+      ...(file && outside.length > 0 ? { outside } : {}),
     },
   };
 }

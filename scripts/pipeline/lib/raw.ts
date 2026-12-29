@@ -441,8 +441,9 @@ export const BeilageState = z
 export type BeilageState = z.infer<typeof BeilageState>;
 
 /**
- * Ort, den eine Seite nennt und der Katalog nicht kennt (Plan 0077, E3). Mit `geo` ist er gefunden. Ohne wartet, wer auf
- * ihn zeigt: `ausfall` fragt die nächste Nacht wieder, `kein-treffer` nach 30 Tagen, `ausserhalb` nie.
+ * Ort, den eine Seite nennt und der Katalog nicht kennt (Plan 0077, E3). Mit `geo` ist er gefunden, ohne ist die Lage
+ * offen, und das Angebot erscheint nur mit seinem Namen (ADR 0057): `ausfall` fragt die nächste Nacht wieder,
+ * `kein-treffer` nach 30 Tagen. `ausserhalb` heißt sicher außerhalb des Gebiets; da erscheint nichts, und niemand fragt.
  */
 export const FoundPlace = Venue.omit({ geo: true, hint: true })
   .extend({
@@ -519,15 +520,27 @@ export function providerStatus(raw: ProviderRaw): {
 export const unitStates = (raw: ProviderRaw): Array<[string, ProviderRawV1 | UnitState]> =>
   isV2(raw) ? Object.entries(raw.units) : [["", raw]];
 
-/** Die Orte je Anbieter, deren Lage bekannt ist, für `withFoundVenues` */
+const placesOf = (raw: ProviderRaw): readonly FoundPlace[] => (isV2(raw) && raw.places) || [];
+
+/**
+ * Die gefundenen Orte je Anbieter für `withFoundVenues`, auch die, deren Lage noch offen ist (ADR 0057). Kennt die Seite
+ * nur den Namen, steht er in `places` auch als Anschrift; auf der Website stünde er sonst doppelt.
+ */
 export const venuesFrom = (raws: Readonly<Record<string, ProviderRaw>>): FoundVenues =>
   Object.fromEntries(
     Object.entries(raws).map(([id, raw]) => [
       id,
-      ((isV2(raw) && raw.places) || []).flatMap(({ geo, since: _s, reason: _r, lastTry: _l, foundOn: _f, ...place }) =>
-        geo ? [{ ...place, geo }] : [],
-      ),
+      placesOf(raw).flatMap(({ geo, since: _s, reason, lastTry: _l, foundOn: _f, address, ...place }) => {
+        if (reason === "ausserhalb") return [];
+        return [{ ...place, ...(geo || address !== place.name ? { address } : {}), ...(geo ? { geo } : {}) }];
+      }),
     ]),
+  );
+
+/** IDs der Orte, die sicher außerhalb des Gebiets liegen */
+export const outsidePlaces = (raws: Readonly<Record<string, ProviderRaw>>): ReadonlySet<string> =>
+  new Set(
+    Object.values(raws).flatMap((raw) => placesOf(raw).flatMap((p) => (p.reason === "ausserhalb" ? [p.id] : []))),
   );
 
 /** Alle Events eines Zustands (V1: der Anbieter; V2: alle Einheiten in gespeicherter Reihenfolge). */

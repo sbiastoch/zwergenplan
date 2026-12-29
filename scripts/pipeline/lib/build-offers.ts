@@ -15,6 +15,7 @@ import {
   isOpenCourse,
   isV2,
   type JoinedEvent,
+  outsidePlaces,
   type ProviderCheck,
   type ProviderRaw,
   type ProviderRawV2,
@@ -291,8 +292,13 @@ export function buildFromState(o: {
   resting?: RestingFile;
 } {
   const { horizon } = nightlyWindow(o.today);
-  // Auch die des Vorstands: Wer in dieser Nacht keinen Zustand hat, behält seine Angebote samt Ort
-  const providers = withFoundVenues(o.catalog, venuesFrom(o.raws), o.previous?.venues ?? {});
+  // Auch die des Vorstands: Wer in dieser Nacht keinen Zustand hat, behält seine Angebote samt Ort. Nur was inzwischen
+  // sicher außerhalb liegt, kommt nicht über den Vorstand zurück (ADR 0057)
+  const outside = outsidePlaces(o.raws);
+  const shown = Object.entries(o.previous?.venues ?? {}).map(
+    ([id, venues]) => [id, venues.filter((v) => !outside.has(v.id))] as const,
+  );
+  const providers = withFoundVenues(o.catalog, venuesFrom(o.raws), Object.fromEntries(shown));
   // steht eine abgelehnte Seite wieder im Katalog, gilt der Katalog
   const rejected = (o.rejected ?? []).filter((r) => {
     const p = o.catalog.find((x) => x.id === r.anbieter);

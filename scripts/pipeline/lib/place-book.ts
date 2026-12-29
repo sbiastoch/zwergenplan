@@ -24,7 +24,7 @@ export interface PlaceBook {
   /** Orte, deren Lage noch offen ist */
   waiting(): ReadonlySet<string>;
   place(stated: StatedPlace): Promise<Placement>;
-  /** Fragt fällige unter `ids` noch einmal. `ready`: Ihre Lage steht fest. `gone`: Sie liegen außerhalb */
+  /** Fragt fällige unter `ids` noch einmal. `ready`: Ihre Lage steht fest. `gone`: Sie liegen sicher außerhalb */
   retry(ids: ReadonlySet<string>): Promise<{ ready: ReadonlySet<string>; gone: ReadonlySet<string> }>;
   /** Für den Zustand: alle von früher und die neuen, auf die etwas zeigt */
   entries(used: ReadonlySet<string>): FoundPlace[];
@@ -65,10 +65,11 @@ export function createPlaceBook(o: {
       return { kind: "ort", venueId: place.id };
     }
     if (judged.kind === "bekannt") return judged;
-    const isOutside = judged.kind === "draussen";
+    // Nur ein sicherer Treffer nimmt ein Angebot weg; ein unsicherer meint vielleicht ein gleichnamiges Haus (ADR 0057)
+    const isOutside = judged.kind === "draussen" && judged.isSure;
     places.set(place.id, { ...rest, reason: isOutside ? "ausserhalb" : "kein-treffer", lastTry: today });
-    if (!isOutside) return { kind: "wartet", venueId: place.id };
-    notes.push(`Ort außerhalb des Gebiets: ${place.name}, ${place.address}`);
+    if (judged.kind === "unpassend") return { kind: "wartet", venueId: place.id };
+    notes.push(`Ort ${isOutside ? "" : "vielleicht "}außerhalb des Gebiets: ${place.name}, ${place.address}`);
     return judged;
   };
   /** Ein Eintrag bekommt die Lage eines Orts, den der Anbieter schon hat */
@@ -98,7 +99,7 @@ export function createPlaceBook(o: {
         stated,
         own().filter((p) => !p.geo),
       );
-      if (open?.reason === "ausserhalb") return { kind: "draussen", isSure: false };
+      if (open?.reason === "ausserhalb") return { kind: "draussen", isSure: true };
       if (open && !isDue(open, today)) return { kind: "wartet", venueId: open.id };
       const taken = new Set([...catalogIds, ...places.keys()]);
       const place = open ?? openPlace(provider.id, stated, { taken, today });
@@ -110,9 +111,11 @@ export function createPlaceBook(o: {
         settleAt(place, found.venue);
         return { kind: "ort", venueId: place.id };
       }
+      if (found.kind !== "draussen") return found;
       // Für die nächste Frage danach in diesem Lauf merkt sich der Geocoder den Treffer
-      if (found.kind === "draussen" && !open) places.delete(place.id);
-      return found;
+      if (!open) places.delete(place.id);
+      // Auf einen offenen zeigt schon ein sichtbares Angebot: Es bleibt ohne Lage stehen
+      return open && !found.isSure ? { kind: "wartet", venueId: open.id } : found;
     },
     async retry(ids) {
       for (const place of own()) {

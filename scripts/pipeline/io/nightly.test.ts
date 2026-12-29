@@ -1108,6 +1108,36 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       expect(shown(dirsOf)).toMatchObject({ ids: Object.values(ids).sort(), venues: [KITA_ID] });
     });
 
+    it("neues Angebot ohne Lage ist sichtbar; liegt der Ort sicher außerhalb, geht es und steht im Bericht (ADR 0057)", async () => {
+      const { dirsOf, ids } = await baseline();
+      const night = (n: number, extractor: Extractor, answer: GeoOutcome) =>
+        runNightly({
+          ...options(dirsOf, extractor),
+          ...day(n),
+          only,
+          fetch: fakeFetch([], "Neues Programm"),
+          judge: fakeJudge(all("unklar")).judge,
+          geocoder: geocoder(answer),
+        });
+      const [one] = treffs;
+      if (!one) throw new Error("Fixture ohne Angebot");
+      const extra = { ...one, title: "Waldtag", schedule: { ...one.schedule, start: "16:00", end: "16:45" } };
+      const first = await night(
+        7,
+        inKita((e, id) => (e.title === extra.title ? { ...e, venueId: id } : e), [...treffs, extra]),
+        down,
+      );
+      expect(first.build.outside).toBeUndefined();
+      expect(shown(dirsOf).ids).toHaveLength(Object.keys(ids).length + 1);
+      expect(shown(dirsOf).found).toEqual({ [PROVIDER]: [{ id: KITA_ID, ...KITA }] });
+      const added = shown(dirsOf).ids.find((id) => !Object.values(ids).includes(id));
+
+      const geo = { lat: 49.59, lon: 11.0, display: KITA.address, municipality: "Erlangen" };
+      const second = await night(8, never, { kind: "treffer", stufe: 1, geo });
+      expect(second.build.outside).toEqual([{ id: added, title: "Waldtag", place: KITA.name }]);
+      expect(shown(dirsOf).ids).toEqual(Object.values(ids).sort());
+    });
+
     it("Richter gleich auf ein wartendes Angebot: Es bleibt am alten Ort sichtbar und wird nicht gehalten", async () => {
       const { dirsOf, ids } = await baseline();
       const j = fakeJudge(sameByNumber);

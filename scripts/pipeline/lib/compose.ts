@@ -385,7 +385,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const isClear = stated !== undefined && stated === statedIn(union([asked, lines]));
     const venueId = isClear && !isTaken(changes.title ?? fields.title, stated) ? stated : fields.venueId;
     if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
-    // Ein offener Ort ist auf der Website unsichtbar: Bekanntes zieht dorthin erst um, wenn seine Lage feststeht
+    // Bekanntes behält seine Lage: An einen offenen Ort zieht es erst um, wenn dessen Lage feststeht (ADR 0057)
     const next = changes.venueId ?? venueId;
     const isWaiting = answer === "bekannt" && next !== fields.venueId && ctx.waiting?.has(next) === true;
     const merged = {
@@ -514,7 +514,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
 
   /**
    * Hält das Modell ein sichtbares Angebot für neu, weil es seinen Ort jetzt anders liest, und ist dieser noch offen,
-   * verschwände es bis dahin (Plan 0077, E4). Es bleibt am alten Ort und zieht später um
+   * verlöre es bis dahin seinen Punkt auf der Karte (Plan 0077, E4; ADR 0057). Es bleibt am alten Ort und zieht später um
    */
   const window = { from: today, to, freeDays: ctx.freeDays };
   const taken = new Set<Placed>();

@@ -246,6 +246,21 @@ describe("renderStatus (E10)", () => {
     expect(line({})).toBeUndefined();
   });
 
+  it("nennt jedes Angebot, das geht, weil sein Ort sicher außerhalb liegt (ADR 0057)", () => {
+    const line = (outside?: NonNullable<NightlyReport["build"]["outside"]>) => {
+      const base = report();
+      const r = NightlyReport.parse({ ...base, build: { ...base.build, ...(outside ? { outside } : {}) } });
+      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })
+        .split("\n")
+        .find((l) => l.includes("außerhalb des Gebiets"));
+    };
+    expect(line([{ id: "abcd2345", title: "Waldtag", place: "Waldheim" }])).toBe(
+      "- Nicht mehr auf der Website, Ort außerhalb des Gebiets: „Waldtag“ (abcd2345), Waldheim",
+    );
+    expect(line([])).toBeUndefined();
+    expect(line()).toBeUndefined();
+  });
+
   it("offene Einwände gegen gelesene Angebote, über alle Seiten (Plan 0071, E7)", () => {
     const line = (...doubts: ReadonlyArray<number | undefined>) => {
       const units = doubts.map((n, i) => {

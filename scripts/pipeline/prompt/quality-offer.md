@@ -17,7 +17,7 @@ Felder:
 - `preis`: Preis oder „kostenlos“/„kostenpflichtig“.
 - `anmeldung`: ob man sich anmelden muss. Ein allgemeiner Satz zu „Kursen“ gilt nicht für einen offenen Treff.
 - `plaetze`: freie Plätze, ausgebucht, Warteliste. Achte darauf, zu welchem Eintrag der Hinweis gehört: In Listen steht er bei allen Einträgen an derselben Stelle.
-- `ort`: Verglichen werden Name, Straße und Hausnummer. Weicht nur die Postleitzahl oder der Stadtteil ab, ist der Ort richtig. Nennt die Website beim Angebot einen anderen Ort, ist es `falsch`. Ebenso, wenn die Straße aus der App auf der Website nirgends vorkommt, dort aber eine andere Adresse des Anbieters steht, auch unter „Kontakt“ oder im Impressum. Kommt die Straße aus der App auf der Website vor, widerlegt sie keine zweite Adresse. Nennt die Website gar keine Adresse, ist es `unbelegt`.
+- `ort`: Verglichen werden Name, Straße und Hausnummer. Weicht nur die Postleitzahl oder der Stadtteil ab, ist der Ort richtig. Nennt die Website beim Angebot einen anderen Ort, ist es `falsch`. Ebenso, wenn die Straße aus der App auf der Website nirgends vorkommt, dort aber eine andere Adresse des Anbieters steht, auch unter „Kontakt“ oder im Impressum. Kommt die Straße aus der App auf der Website vor, widerlegt sie keine zweite Adresse. Nennt die Website gar keine Adresse, ist es `unbelegt`. Steht in der App „genaue Lage unbekannt“, ist das kein Fehler: Die App sagt damit nur, dass sie die Adresse nicht kennt. Verglichen wird dann, was sie nennt, und steht dieser Name beim Angebot, ist der Ort richtig.
 - `text`: die Beschreibung. Falsch nur, wenn eine Tatsache darin der Website widerspricht. Kürzer, ungenauer oder anders formuliert ist richtig.
 
 Dazu:

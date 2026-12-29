@@ -7,7 +7,7 @@ import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { buildFromState } from "../lib/build-offers.ts";
 import type { ExtractInput, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
-import type { LookUp, Lookup } from "../lib/found-places.ts";
+import type { LookUp, Lookup, StatedPlace } from "../lib/found-places.ts";
 import { type FoundPlace, isV2, type ProviderRawV2, type RawEvent } from "../lib/raw.ts";
 import { isGated } from "../lib/refresh.ts";
 import { okOutcome, rawEvent } from "../lib/test-events.ts";
@@ -27,7 +27,7 @@ const provider: Anbieter = {
 const HAUS = "familientreff-beispiel-haus";
 const KITA = { name: "Kita Linde", address: "Lindenweg 4, 90408 Nürnberg" };
 const KITA_ID = "familientreff-beispiel-lindenweg-4";
-const found: Lookup = {
+const found: Extract<Lookup, { kind: "treffer" }> = {
   kind: "treffer",
   geo: { lat: 49.47, lon: 11.08, display: KITA.address, municipality: "Nürnberg" },
 };
@@ -77,10 +77,12 @@ function nights(start?: ProviderRawV2) {
       day: number,
       units: FetchedUnit[],
       extract: (input: ExtractInput) => Promise<RawEvent[]>,
-      answer?: Lookup,
+      answer?: Lookup | ((query: { name: string }) => Lookup),
     ) {
       const extractor = vi.fn<Extractor>(async (input) => ({ outcome: okOutcome(await extract(input)), calls: [] }));
-      const lookUp = vi.fn<LookUp>(async () => answer ?? { kind: "kein-treffer" });
+      const lookUp = vi.fn<LookUp>(async (query) =>
+        typeof answer === "function" ? answer(query) : (answer ?? { kind: "kein-treffer" }),
+      );
       const date = `2026-10-${String(day).padStart(2, "0")}`;
       const r = await refreshProvider({
         provider,
@@ -122,18 +124,20 @@ const never = async () => {
 };
 
 describe("neues Angebot, Geocoder gestört", () => {
-  it("wartet unsichtbar und erscheint, sobald die Lage feststeht, auch ohne erreichbare Seite", async () => {
+  it("steht ohne Lage da und bekommt sie später unter derselben ID, auch ohne erreichbare Seite", async () => {
     const all = nights();
     const first = await all.run(5, [unit(0)], atKita, down);
     expect(first.raw.places).toEqual([place()]);
-    expect(build(first.raw, 5)).toMatchObject({ offers: [] });
+    const open = build(first.raw, 5);
+    expect(open.offers.map((o) => o.venueId)).toEqual([KITA_ID]);
+    expect(open.venues).toEqual({ [provider.id]: [{ id: KITA_ID, ...KITA }] });
 
     const broken = unit(0, { status: "fehler", reason: "HTTP 503", klasse: "voruebergehend", text: "", pages: [] });
     const second = await all.run(6, [broken], never, found);
     const { reason: _r, lastTry: _l, ...rest } = place();
     expect(second.raw.places).toEqual([{ ...rest, geo: { lat: 49.47, lon: 11.08 }, foundOn: "2026-10-06" }]);
-    const file = build(second.raw, 6);
-    expect(file.offers.map((o) => o.venueId)).toEqual([KITA_ID]);
+    const file = build(second.raw, 6, open);
+    expect(file.offers.map((o) => [o.id, o.venueId])).toEqual([[open.offers[0]?.id, KITA_ID]]);
     expect(file.venues).toEqual({ [provider.id]: [{ id: KITA_ID, ...KITA, geo: { lat: 49.47, lon: 11.08 } }] });
 
     const third = await all.run(7, [unit(0)], never, found);
@@ -147,6 +151,86 @@ describe("neues Angebot, Geocoder gestört", () => {
     await all.run(5, [unit(0)], atKita, down);
     const again = await all.run(5, [unit(0)], never, found);
     expect(again.lookUp).not.toHaveBeenCalled();
+  });
+});
+
+describe("ein gefundenes Angebot fällt nicht weg, weil sein Ort offen ist (ADR 0057)", () => {
+  /** Ein gleichnamiges Haus in einer anderen Stadt */
+  const far = (display: string): Lookup => ({
+    kind: "treffer",
+    geo: { lat: 49.59, lon: 11.0, display, municipality: "Erlangen" },
+  });
+  const at = (stated: StatedPlace) => async (input: ExtractInput) => {
+    const answer = await input.places?.place(stated);
+    return [rawEvent("PEKiP", { venueId: answer && "venueId" in answer ? answer.venueId : HAUS })];
+  };
+
+  it.each<[string, Lookup, Lookup]>([
+    ["kein Treffer", down, { kind: "kein-treffer" }],
+    ["weiter gestört", down, down],
+    ["andere Anschrift", down, { ...found, geo: { ...found.geo, display: "Rosenweg 9, 90408 Nürnberg" } }],
+  ])("%s: bleibt mit derselben ID stehen", async (_, first, then) => {
+    const all = nights();
+    const open = build((await all.run(5, [unit(0)], atKita, first)).raw, 5);
+    const next = build((await all.run(6, [unit(0)], never, then)).raw, 6, open);
+    expect(next.offers.map((o) => [o.id, o.venueId])).toEqual([[open.offers[0]?.id, KITA_ID]]);
+  });
+
+  it("nur der Name steht da: Er kommt ohne Anschrift auf die Website", async () => {
+    const r = await nights().run(5, [unit(0)], at({ name: "Turnhalle Ost" }), { kind: "kein-treffer" });
+    const file = build(r.raw, 5);
+    expect(file.offers).toHaveLength(1);
+    expect(file.venues?.[provider.id]).toEqual([{ id: file.offers[0]?.venueId, name: "Turnhalle Ost" }]);
+  });
+
+  it("vielleicht außerhalb: bleibt stehen, auch nach 30 Tagen, und wird nicht als außerhalb gemerkt", async () => {
+    const all = nights();
+    const open = build((await all.run(1, [unit(0)], at({ name: "Turnhalle Ost" }), down)).raw, 1);
+    const id = open.offers[0]?.id;
+    const second = await all.run(2, [unit(0)], never, far("Turnhalle Ost, Erlangen"));
+    expect(second.raw.places?.[0]).toMatchObject({ reason: "kein-treffer", lastTry: "2026-10-02" });
+    const between = build(second.raw, 2, open);
+    expect(between.offers.map((o) => o.id)).toEqual([id]);
+    const late = await all.run(31, [unit(0)], never, far("Turnhalle Ost, Erlangen"));
+    expect(late.lookUp).not.toHaveBeenCalled();
+    const { places = [] } = late.raw;
+    const old = { ...late.raw, places: places.map((x) => ({ ...x, lastTry: "2026-09-01" })) };
+    const third = await nights(old).run(31, [unit(0)], never, far("Turnhalle Ost, Erlangen"));
+    expect(third.lookUp).toHaveBeenCalledTimes(1);
+    expect(third.raw.places?.[0]?.reason).toBe("kein-treffer");
+    expect(build(third.raw, 31, between).offers.map((o) => o.id)).toEqual([id]);
+  });
+
+  it("zieht von einem offenen Ort zum nächsten und bleibt, wenn der erste sicher außerhalb liegt", async () => {
+    const OST = { name: "Turnhalle Ost" };
+    const all = nights();
+    const open = build((await all.run(5, [unit(0)], atKita, down)).raw, 5);
+    const second = await all.run(
+      6,
+      [unit(0, {}, ", Turnhalle Ost")],
+      async (input) => {
+        const to = await input.places?.place(OST);
+        return [rawEvent("PEKiP", { venueId: KITA_ID, ...(to && "venueId" in to ? { movingTo: to.venueId } : {}) })];
+      },
+      down,
+    );
+    const between = build(second.raw, 6, open);
+    const where = (query: { name: string }): Lookup => (query.name === KITA.name ? far(KITA.address) : down);
+    const third = await all.run(7, [unit(0, {}, ", Turnhalle Ost")], never, where);
+    expect(third.raw.places?.map((p) => p.reason)).toEqual(["ausserhalb", "ausfall"]);
+    const file = build(third.raw, 7, between);
+    expect(file.offers.map((o) => o.id)).toEqual([open.offers[0]?.id]);
+    expect(file.venues?.[provider.id]).toEqual([{ id: file.offers[0]?.venueId, name: OST.name }]);
+  });
+
+  it("sicher außerhalb: Das Angebot geht, auch wenn der Vorstand den Ort noch nennt", async () => {
+    const all = nights();
+    const open = build((await all.run(5, [unit(0)], atKita, down)).raw, 5);
+    const r = await all.run(6, [unit(0)], never, far(KITA.address));
+    expect(r.raw.places?.[0]?.reason).toBe("ausserhalb");
+    const file = build(r.raw, 6, open);
+    expect(file.offers).toEqual([]);
+    expect(file.venues).toBeUndefined();
   });
 });
 

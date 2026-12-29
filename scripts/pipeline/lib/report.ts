@@ -142,6 +142,8 @@ export const NightlyReport = z.object({
     joined: z.array(z.object({ id: z.string(), kept: VersionSchema, dropped: VersionSchema })).optional(),
     /** Anbieter mit einem Sprung nach oben, künftige Termine davor und danach (Plan 0068, E4) */
     jumps: z.array(z.object({ provider: z.string(), before: z.number(), after: z.number() })).optional(),
+    /** sichtbare Angebote, deren Ort sicher außerhalb des Gebiets liegt; sie gehen in die Ruhe (ADR 0057) */
+    outside: z.array(z.object({ id: z.string(), title: z.string(), place: z.string() })).optional(),
   }),
   /** Vorstand `data/offers.json` vor dem Lauf; fehlt ohne Vorstand */
   previous: z.object({ offers: z.number(), sessions: z.number() }).optional(),
@@ -386,6 +388,10 @@ function readingLine(readings: NonNullable<NightlyReport["readings"]>): string {
 const jumpsLine = (jumps: NonNullable<NightlyReport["build"]["jumps"]>) =>
   `Sprung nach oben, künftige Termine: ${jumps.map((j) => `${j.provider} ${de(j.before)} → ${de(j.after)}`).join(", ")}`;
 
+/** Kein stiller Verlust: was von der Website geht, weil sein Ort sicher außerhalb liegt (ADR 0057) */
+const outsideLine = (outside: NonNullable<NightlyReport["build"]["outside"]>) =>
+  `Nicht mehr auf der Website, Ort außerhalb des Gebiets: ${outside.map((o) => `„${o.title}“ (${o.id}), ${o.place}`).join("; ")}`;
+
 /** Orte, die diese Nacht fand, und solche, deren Lage offen ist (Plan 0077, E6) */
 function placesSection(raws: Readonly<Record<string, ProviderRaw>>, date: string): string[] {
   const rows = Object.entries(raws).flatMap(([id, raw]) => {
@@ -428,6 +434,7 @@ export function renderStatus(s: StatusInput): string {
     ...(r.readings ? [`- ${readingLine(r.readings)}`] : []),
     ...(r.rawPages ? [`- ${rawPagesLine(r.rawPages)}`] : []),
     ...(r.build.jumps?.length ? [`- ${jumpsLine(r.build.jumps)}`] : []),
+    ...(r.build.outside?.length ? [`- ${outsideLine(r.build.outside)}`] : []),
     "",
     "| | Vorstand | neu | Differenz |",
     "|---|---|---|---|",

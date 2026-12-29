@@ -2,12 +2,13 @@
  * Umzüge bekannter Angebote (Plan 0077, E4 und E5), rein: an einen Ort, dessen Lage jetzt feststeht, und die übrigen
  * Fassungen desselben Angebots, die auf einer ungelesenen Seite am alten Ort stehen blieben.
  */
+import type { Offer, OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { isSameOffer } from "./compose.ts";
 import { shownEvents } from "./kept.ts";
 import { parseRanges } from "./lines.ts";
 import { linesOf } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
-import type { RawEvent, UnitState } from "./raw.ts";
+import { outsidePlaces, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
 import type { ExpandWindow } from "./schedule.ts";
 
 type Units = Readonly<Record<string, UnitState>>;
@@ -34,7 +35,7 @@ function mapStand<S extends Pick<UnitState, "events" | "read">>(stand: S, change
 }
 
 /**
- * Wer auf einen Ort unter `ready` wartet, zieht um. Was nur an einem unter `gone` stand, war nie zu sehen und entfällt;
+ * Wer auf einen Ort unter `ready` wartet, zieht um. Was nur an einem unter `gone` stand, entfällt;
  * Bekanntes bleibt am alten Ort. Neben einem gehaltenen Ergebnis geschieht nichts, sonst fragte jede Nacht den Richter.
  */
 export function withMoves(
@@ -44,7 +45,9 @@ export function withMoves(
   const change = (e: RawEvent): RawEvent[] => {
     const { movingTo, ...rest } = e;
     if (movingTo !== undefined && ready.has(movingTo)) return [{ ...rest, venueId: movingTo }];
-    if (movingTo !== undefined && !gone.has(movingTo)) return [e];
+    // Am alten Ort zu warten, hieße mit ihm zu verschwinden (ADR 0057)
+    if (movingTo !== undefined && !gone.has(movingTo))
+      return gone.has(e.venueId) ? [{ ...rest, venueId: movingTo }] : [e];
     return gone.has(e.venueId) ? [] : [rest];
   };
   return Object.fromEntries(
@@ -114,4 +117,23 @@ export function withOtherVersions(o: {
     }),
   );
   return { units, notes };
+}
+
+/** Angebote des Vorstands, die gehen, weil ihr Ort sicher außerhalb des Gebiets liegt; für den Bericht (ADR 0057) */
+export function goneOutside(o: {
+  previous: OffersFile | undefined;
+  next: readonly Offer[];
+  raws: Readonly<Record<string, ProviderRaw>>;
+  catalog: readonly Provider[];
+}): Array<{ id: string; title: string; place: string }> {
+  // Trug ein Mensch den Ort inzwischen ein, liegt er im Gebiet, auch wenn der Zustand noch das Gegenteil sagt
+  const mapped = new Set(o.catalog.flatMap((p) => (p.role === "anbieter" ? p.venues.map((v) => v.id) : [])));
+  const away = outsidePlaces(o.raws);
+  const names = new Map(Object.values(o.previous?.venues ?? {}).flatMap((list) => list.map((v) => [v.id, v.name])));
+  const shown = new Set(o.next.map((x) => x.id));
+  return (o.previous?.offers ?? []).flatMap(({ id, title, venueId }) =>
+    away.has(venueId) && !mapped.has(venueId) && !shown.has(id)
+      ? [{ id, title, place: names.get(venueId) ?? venueId }]
+      : [],
+  );
 }
