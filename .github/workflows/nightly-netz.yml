@@ -86,8 +86,7 @@ jobs:
         with:
           name: stand
           path: data/
-      # `pipeline oepnv` entfällt: data/oepnv/fahrplan.json liegt im Repo, Gates und Build brauchen keinen neuen
-      # Auszug (veraltet → nur Warnung in data:validate); der Fahrplan bleibt Handarbeit über den Skill.
+      # `pipeline oepnv` entfällt: Die Fahrplanauszüge liegen im Repo, fahrplan.yml erneuert sie monatlich (ADR 0056)
       - name: Nachtlauf
         id: nightly
         env:

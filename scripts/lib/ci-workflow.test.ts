@@ -45,6 +45,8 @@ describe("ci.yml: gates prüft den Datenweg ein zweites Mal (Plan 0067, E4)", ()
       ...tracked(),
       "data/id-hinnehmen.yaml",
       "data/oepnv/fahrplan.json",
+      "data/oepnv/neu.json",
+      "data/netze/vrr/fahrplan.json",
       "data/neu.json",
       "data/raw/unter/ordner.json",
       "data/raw/x.ts",
@@ -168,7 +170,7 @@ jq -r "$4" "$datei"
 
   it.each([
     ["Code", { "src/app.ts": "export const a = 1;\n" }, "src/app.ts"],
-    ["Fahrplanauszug", { "data/oepnv/fahrplan.json": "{}\n" }, "data/oepnv/fahrplan.json"],
+    ["neue Datei unter data/", { "data/neu.json": "{}\n" }, "data/neu.json"],
     ["Workflow", { ".github/workflows/ci.yml": "x\n" }, ".github/workflows/ci.yml"],
     ["Zeilenumbruch im Namen", { "docs/a\nsrc/b.md": "x\n" }, "docs/a"],
   ])("%s dabei, auch in einem früheren Commit → rot und nennt den Pfad", (_, files, name) => {

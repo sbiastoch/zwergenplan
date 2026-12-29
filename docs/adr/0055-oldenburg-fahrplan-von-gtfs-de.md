@@ -1,6 +1,6 @@
 # ADR 0055 – Oldenburg: Fahrplan von gtfs.de, Halte ohne DHID
 
-Status: angenommen (2026-12-29), mit Plan 0084 (`docs/plans/0084-region-oldenburg.md`).
+Status: angenommen (2026-12-29), mit Plan 0084 (`docs/plans/0084-region-oldenburg.md`). Geändert durch ADR 0056 (2026-12-29, Plan 0085): Quelle ist der Gesamtfeed von gtfs.de, mit Zügen (Punkte 1 und 4); erneuert wird monatlich per Workflow, die Warnung kommt erst 35 Tage nach dem Ablauf (Konsequenzen).
 
 - **Ändert** ADR 0011, „Alternativen“: gtfs.de war dort verworfen (ganz Deutschland, nur 30 Tage gültig). Für Oldenburg ist es die Quelle.
 - **Ergänzt** ADR 0011, Punkte 2 und 9, und ADR 0032, Punkt 3: Das Startgebiet der Wegzeit bestimmt bei einem Feed ohne DHID die Region-bbox statt des Kreisschlüssels.

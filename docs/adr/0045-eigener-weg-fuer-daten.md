@@ -6,6 +6,8 @@ Status: **angenommen** (2026-12-26, mit Plan 0067), Nutzerentscheide 2 und 3 zu 
 - Gelockert ist das nur für Stände, die sich vom Live-Stand allein in Daten und Doku unterscheiden. Für jeden Stand mit Code sperren weiter die volle Suite, der Smoke-Test und jede Messung. Neu ist dort nur: Die Messungen laufen in einem eigenen Job an einem eigenen Build, und Branches messen öfter.
 
 > **Nachtrag 2026-12-28 (Plan 0078, E3):** Zu den Datenpfaden gehören auch `data/netze/<netz>/offers.json` und `ruhend.json`. Ein neuer Fahrplanauszug daneben bleibt Code.
+>
+> **Geändert durch ADR 0056 (2026-12-29, Plan 0085):** Fahrplanauszüge zählen als Daten (Punkt 1): `data/oepnv/fahrplan.json` und `data/netze/<netz>/fahrplan.json`.
 
 ## Kontext
 

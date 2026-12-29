@@ -146,16 +146,15 @@
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
  *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
  *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
- *   oepnv [--netz <netz>] [--force]            Fahrplanauszug (`dataPath`) aus dem GTFS-Feed des Netzes,
- *                                               ohne --netz für alle Netze (Cache + bedingter GET; unverändert →
- *                                               nichts tun, Plan 0009; je Netz Plan 0078)
+ *   oepnv [--netz <netz>] [--force]            Fahrplanauszüge (`dataPath`) aus den GTFS-Feeds, ohne --netz für
+ *                                               alle Netze; jede Quelle wird einmal gelesen (Plan 0085). Monatlich in
+ *                                               fahrplan.yml. Exit 1, wenn ein Netz scheiterte (alter Auszug bleibt)
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { gzipSync } from "node:zlib";
 import { dataPath } from "../../src/domain/data-path.ts";
 import {
   inNetwork,
@@ -166,7 +165,7 @@ import {
   type RegionId,
   regionsOf,
 } from "../../src/domain/regions.ts";
-import { berlinDate, berlinIsoDate, formatGermanDate, toBerlinIso } from "../../src/domain/time.ts";
+import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { browserSession } from "./io/browser.ts";
 import {
@@ -209,7 +208,7 @@ import {
   writeJson,
 } from "./io/files.ts";
 import { checkFaelle, createGeocoder, GeocodeFaelle, recordingKey } from "./io/geocode.ts";
-import { fetchFeed, readCurrentTimetable, timetableFile, unzipFeed, writeTimetable } from "./io/gtfs.ts";
+import { readCurrentTimetable, writeTimetable } from "./io/gtfs.ts";
 import { nightCommits, readNights } from "./io/history.ts";
 import { freeDaysIn } from "./io/holidays.ts";
 import {
@@ -230,6 +229,7 @@ import { publishNightly } from "./io/publish.ts";
 import { addQualityRow, calibrate, runQuality, type Selection, type Stop } from "./io/quality.ts";
 import { extractRawPages, type RawPage, saveRawPages } from "./io/raw-pages.ts";
 import { crawlFetcher, hostQueue } from "./io/site-crawl.ts";
+import { refreshTimetables } from "./io/timetables.ts";
 import { nightlyWindow } from "./lib/build-offers.ts";
 import { removeProgrammePages } from "./lib/catalog-yaml.ts";
 import {
@@ -245,15 +245,6 @@ import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
 import { compareAbruf, compareHashes, HashesFile, renderAbrufVergleich, renderFetchMarkdown } from "./lib/fetch.ts";
-import {
-  extractTimetable,
-  FEEDS,
-  feedModified,
-  feedValidity,
-  gtfsTables,
-  pickServiceDay,
-  serializeTimetable,
-} from "./lib/gtfs.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import {
@@ -968,10 +959,6 @@ function publish(runDir: string) {
   publishAfterNightly(runDir);
 }
 
-const germanDate = (instantOrDate: string) => formatGermanDate(berlinIsoDate(instantOrDate));
-const count = (n: number) => n.toLocaleString("de-DE");
-const kB = (bytes: number) => `${(bytes / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} kB`;
-
 /** `--netz` für Befehle, die genau ein Netz bearbeiten; ohne Angabe `vgn` */
 const networkOption = (): NetworkId => networksOf(values.netz ?? "vgn")[0] ?? "vgn";
 
@@ -986,58 +973,18 @@ function networksOf(value: string | undefined): readonly NetworkId[] {
   return [network];
 }
 
-/** Fahrplanauszüge für die Wegzeit (Plan 0009, E4; je Netz Plan 0078; Skill-Schritt 0). */
+/** Fahrplanauszüge für die Wegzeit (Plan 0009, E4; Plan 0085, E2). Exit 1, wenn ein Netz scheiterte. */
 async function oepnv() {
-  for (const network of networksOf(values.netz)) await oepnvNetwork(network);
-}
-
-async function oepnvNetwork(network: NetworkId) {
-  const started = performance.now();
-  const name = network.toUpperCase();
-  const feed = await fetchFeed(network);
-  const modified = feedModified(feed.lastModified);
-  print(
-    `${name}-Feed vom ${germanDate(modified)}: ${feed.status === 304 ? "HTTP 304, unverändert (Cache)" : "HTTP 200, neu geladen"}`,
-  );
-  const current = readCurrentTimetable(network);
-  if (current?.source.modified === modified && !values.force) {
-    print(
-      `✓ ${name}-Fahrplan aktuell (Stand ${germanDate(modified)}, Stichtag ${current.serviceDay}) – nichts geändert`,
-    );
-    return;
-  }
-  const tables = gtfsTables(unzipFeed(feed.zip()));
-  const { validFrom, validTo } = feedValidity(tables.calendar, tables.calendarDates);
-  const serviceDay = pickServiceDay({
-    validFrom,
-    validTo,
-    freeDays: await freeDaysIn(network)(validFrom, validTo),
+  const failed = await refreshTimetables({
+    networks: networksOf(values.netz),
+    force: values.force ?? false,
     today: today(),
+    freeDaysIn,
+    read: readCurrentTimetable,
+    write: writeTimetable,
+    print,
   });
-  const source = FEEDS[network].source({
-    lastModified: feed.lastModified,
-    fetchedAt: feed.fetchedAt,
-    validFrom,
-    validTo,
-    download: feed.url,
-  });
-  const { timetable, stats } = extractTimetable(tables, { network, serviceDay, source });
-  const text = serializeTimetable(timetable);
-  writeTimetable(network, text);
-  const seconds = ((performance.now() - started) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
-  print(
-    `${source.title}, gültig ${germanDate(validFrom)}–${germanDate(validTo)}, Stichtag Di ${germanDate(serviceDay)}`,
-  );
-  print(
-    `Steige ${count(stats.stops)}, Fahrten ${count(stats.trips)}, Verbindungen ${count(stats.connections)} ` +
-      `(Bedarfsverkehr weggelassen: ${count(stats.demandTrips)} Fahrten)`,
-  );
-  const bytes = Buffer.byteLength(text);
-  const rss = Math.round(process.resourceUsage().maxRSS / 1024);
-  print(
-    `✓ ${timetableFile(network).slice(ROOT.length)} geschrieben: ${kB(bytes)} roh, ${kB(gzipSync(text).length)} gzip, ` +
-      `${count(text.split("\n").length - 1)} Zeilen, Laufzeit ${seconds} s, Spitze ${count(rss)} MB RSS`,
-  );
+  if (failed.length > 0) fail(`nicht erneuert: ${failed.join(", ")}`);
 }
 
 /**

@@ -23,15 +23,16 @@ export function isDocPath(path: string): boolean {
 }
 
 /**
- * Datendateien (Plan 0067, E1; ADR 0045): reine Eingaben, die der Nachtlauf, das Entdecken, die Pflege oder ein Mensch im
- * Katalog schreibt. Ein Stand auf `main`, der seit dem Live-Stand nur solche Dateien und Doku ändert, geht ohne die
- * Fixture-Suite live (ci-scope.ts). Alles andere unter `data/` gilt als Code, auch `data/oepnv/` und jede neue Datei.
+ * Datendateien (Plan 0067, E1; ADR 0045): reine Eingaben, die der Nachtlauf, das Entdecken, die Pflege, der Monatslauf des
+ * Fahrplans (Plan 0085, E4; ADR 0056) oder ein Mensch im Katalog schreibt. Ein Stand auf `main`, der seit dem Live-Stand nur solche Dateien und Doku ändert, geht ohne die
+ * Fixture-Suite live (ci-scope.ts). Alles andere unter `data/` gilt als Code, auch jede neue Datei.
  * Der Job `gates` prüft dieselben Pfade noch einmal mit einem eigenen Muster in ci.yml. Lokal ändert die Liste nichts:
  * `classify` kennt nur Doku.
  */
 const DATA_PATHS: readonly RegExp[] = [
   /^data\/(?:offers|ruhend)\.json$/,
-  /^data\/netze\/[a-z]+\/(?:offers|ruhend)\.json$/,
+  /^data\/netze\/[a-z]+\/(?:offers|ruhend|fahrplan)\.json$/,
+  /^data\/oepnv\/fahrplan\.json$/,
   /^data\/(?:raw|discover)\/[^/]+\.json$/,
   /^data\/kosten\.csv$/,
   /^data\/(?:providers|id-hinnehmen)\.yaml$/,

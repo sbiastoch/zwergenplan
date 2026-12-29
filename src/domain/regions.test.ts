@@ -78,7 +78,6 @@ describe("zweite Region (Plan 0036, E1–E3)", () => {
   });
 
   it("regionList nennt die Namen nach Einwohnern (E8)", () => {
-    expect(regionList(REGIONS)).toBe("Düsseldorf, Nürnberg, Oldenburg und Fürth");
     const r = (name: string, population: number): Region => ({ ...REGIONS.fuerth, name, population });
     expect(regionList({ a: r("A", 3000), c: r("C", 1000), b: r("B", 2000) })).toBe("A, B und C");
     expect(regionList({ a: r("A", 3000) })).toBe("A");

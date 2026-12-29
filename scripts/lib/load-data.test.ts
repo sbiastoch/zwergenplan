@@ -13,7 +13,6 @@ import {
   networksWithData,
   ROOT,
   readTimetable,
-  TIMETABLE_REQUIRED,
   type TimetableLoad,
   timetableIssues,
 } from "./load-data.ts";
@@ -66,10 +65,6 @@ describe("Fahrplanauszug laden (Plan 0009, E7/E12)", () => {
 
 describe("timetableIssues", () => {
   const missing: TimetableLoad = { kind: "missing", file: "data/oepnv/fahrplan.json" };
-
-  it("seit Schritt 5 ist der Auszug Pflicht (TIMETABLE_REQUIRED = true)", () => {
-    expect(TIMETABLE_REQUIRED).toBe(true);
-  });
 
   it("fehlender Auszug ist ohne Pflicht nur eine Warnung", () => {
     const r = timetableIssues(missing, { required: false, network: "vgn" });

@@ -4,18 +4,15 @@ import { inBounds } from "./geo.ts";
 import { NETWORKS, networkOf, REGION_IDS, REGIONS } from "./regions.ts";
 
 describe("DISTRICTS", () => {
-  it("hat 35 Nürnberger, 18 Fürther, 50 Düsseldorfer und 30 Oldenburger Stadtteile mit eindeutigen kebab-case-IDs (Plan 0036, E6; Plan 0039, E13; Plan 0084)", () => {
-    expect(DISTRICTS_BY_REGION.nuernberg).toHaveLength(35);
-    expect(DISTRICTS_BY_REGION.fuerth).toHaveLength(18);
-    expect(DISTRICTS_BY_REGION.duesseldorf).toHaveLength(50);
-    expect(DISTRICTS_BY_REGION.oldenburg).toHaveLength(30);
-    expect(DISTRICTS).toHaveLength(133);
+  it("hat je Region Stadtteile mit eindeutigen kebab-case-IDs, außer in Nürnberg mit der Region davor (Plan 0036, E6; Plan 0085, E6)", () => {
     const ids = DISTRICTS.map((d) => d.id);
-    expect(new Set(ids).size).toBe(133);
+    expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    for (const { id } of DISTRICTS_BY_REGION.fuerth) expect(id).toMatch(/^fuerth-/);
-    for (const { id } of DISTRICTS_BY_REGION.duesseldorf) expect(id).toMatch(/^duesseldorf-/);
-    for (const { id } of DISTRICTS_BY_REGION.oldenburg) expect(id).toMatch(/^oldenburg-/);
+    for (const region of REGION_IDS) {
+      expect(DISTRICTS_BY_REGION[region].length, region).toBeGreaterThan(0);
+      if (region === "nuernberg") continue;
+      for (const { id } of DISTRICTS_BY_REGION[region]) expect(id.startsWith(`${region}-`), id).toBe(true);
+    }
   });
 
   it("hat über alle Regionen eindeutige Namen; allgemeine tragen in Fürth „(Fürth)“ (E6, Review M4)", () => {

@@ -188,7 +188,25 @@ Modell, Prompt und Schema prüft die Fixture der ID-Kontinuität nicht, denn sie
 
 ## 6. Region starten
 
-Eine neue Region ist ein eigener Plan (Muster: Plan 0036 Fürth, ADR 0029). Code-Teil: Eintrag in `src/domain/regions.ts` mit Netz und bbox (in der bbox des Netzes), Einwohnern mit Quelle, `kreis` (Startgebiet der Wegzeit), `territory` (Gebiet fürs Entdecken: Gemeinden und Kreise laut Nominatim, Label für den Prompt; Plan 0050, S2c) und Platz in `REGION_IDS` (spezifischere Region vor der umfassenden, denn in dieser Reihenfolge läuft das Entdecken); Stadtteile in `src/domain/districts.ts` (jeder braucht einen Zugangshalt, `pnpm data:build` prüft das); Texte. Außerhalb der bestehenden Netze zusätzlich ein Netz in `NETWORKS` (Ferien, bbox, `isPublic: false`) samt Feed in `FEEDS` (Plan 0078, ADR 0032; ohne DHID im Feed `stopIds: "feed"`, ADR 0055), Quellen in `DISCOVER_SOURCES`, Postleitzahlen in `PLZ_AREA` und ein Fixture-Fahrplan unter `tests/fixtures/netze/<netz>/` (Muster: Plan 0084 Oldenburg). Steht sie in `REGION_IDS`, füllt das Entdecken ihren Katalog:
+Eine neue Region ist ein eigener Plan (Muster: Plan 0084 Oldenburg, ADR 0029, ADR 0056). Der Code-Teil in dieser Reihenfolge; fehlt ein Eintrag in einer Tabelle, meldet es `pnpm typecheck`:
+
+1. **`src/domain/regions.ts`, Region:** ID in `REGION_IDS` (spezifischere Region vor der umfassenden, in dieser Reihenfolge läuft das Entdecken) und Eintrag in `REGIONS` mit bbox (in der bbox des Netzes), Einwohnern mit Quelle, `kreis` und `territory` (Gebiet fürs Entdecken: Gemeinden und Kreise laut Nominatim, Label für den Prompt; Plan 0050, S2c).
+2. **`src/domain/regions.ts`, Netz** (nur außerhalb der bestehenden Netze): ID in `NETWORK_IDS` und Eintrag in `NETWORKS` mit bbox, Ferienland (`holidays`, bei einem neuen Land auch im Typ), `isPublic: false` und `transitSource: GTFS_DE`. Die Quelle des Fahrplans ist dann von selbst gtfs.de (`feedOf`), ein Fixture-Fahrplan ist nicht nötig.
+3. **`src/domain/districts.ts`:** Stadtteile mit der Overpass-Abfrage aus dem Dateikopf, IDs `<region>-<name>`, Namen über alle Regionen eindeutig.
+4. **`scripts/pipeline/lib/discover-pages.ts`:** Postleitzahlen in `PLZ_AREA`.
+5. **`scripts/pipeline/lib/discover-sources.ts`:** Quellen in `DISCOVER_SOURCES`.
+6. **Texte** der Region.
+7. **Erzeugen und prüfen:**
+
+```
+pnpm schema:export
+pnpm pipeline oepnv --netz <netz>    # nur für ein neues Netz
+pnpm data:build                      # jeder Stadtteil braucht einen Zugangshalt; einer ohne fällt aus der Liste
+```
+
+`oepnv` gibt die Linien nach Verkehrsmittel aus. Einmal ansehen: gtfs.de führt mancherorts Busse als `tram` (in Nürnberg 43 Linien). Ist das so, im Plan der Region entscheiden, ob es stört.
+
+Steht die Region in `REGION_IDS`, füllt das Entdecken ihren Katalog:
 
 ```
 pnpm pipeline discover --region <id> --bootstrap --dry-run          # lokal, Bericht unter runs/<heute>/discover/
@@ -201,13 +219,14 @@ Regionen überlappen in der bbox (Fürth liegt in der Nürnberger bbox), ihr Geb
 
 ## 7. Fahrplan erneuern
 
-```
-pnpm pipeline oepnv --netz <netz>
-```
+Macht der Workflow `fahrplan.yml` am 20. jedes Monats für alle Netze (ADR 0056). Er holt die Feeds, prüft, committet auf `main` und startet die CI. Von Hand ist nur bei einer neuen Stadt etwas zu tun (Abschnitt 6).
 
-fragt für das Netz (`vgn`, `vrr`, `oldenburg`; ohne Angabe alle) bei seiner Quelle mit bedingtem `GET` nach einem neuen GTFS-Feed (Cache unter `~/.cache/zwergenplan/gtfs/`, Plan 0009). Unverändert meldet er „Fahrplan aktuell“; neu schreibt er `data/oepnv/fahrplan.json` bzw. `data/netze/<netz>/fahrplan.json`, die man dann normal committet und pusht. Der Nachtlauf erneuert den Fahrplan nicht (ADR 0026 lässt ADR 0011 Nr. 4 unverändert). Anlass ist die Warnung von `pnpm data:validate`, der Auszug sei abgelaufen oder ein Fahrplanwechsel stehe an.
+- **Lauf rot:** Im Schritt „Fahrpläne holen“ steht je Netz der Grund. Der alte Auszug rechnet weiter, es eilt nicht. Danach neu starten: `gh workflow run fahrplan.yml`.
+- **„nur … statt … Fahrten“:** Der neue Auszug hat weniger als 70 % der Fahrten, meist fehlt ein Betreiber im Feed. Nächsten Monat abwarten. Stimmt der neue Stand, lokal `pnpm pipeline oepnv --netz <netz> --force` und committen.
+- **„kein Schul-Dienstag“:** normal in den Sommerferien, der Lauf bleibt grün.
+- **Warnung von `pnpm data:validate`**, ein Auszug sei abgelaufen: Seit mindestens 35 Tagen hat kein Lauf geklappt, also den letzten Lauf ansehen.
 
-**Oldenburg** (ADR 0055): Der Feed von gtfs.de gilt nur etwa 30 Tage, die Warnung kommt also alle zwei bis vier Wochen. Er hat 275 MB und braucht beim Lesen gut 4 GB Speicher; deshalb `--netz` angeben, wenn ein anderes Netz gemeint ist. In den niedersächsischen Sommerferien (2027: 08.07.–18.08.) fehlt ihm zeitweise ein Schul-Dienstag, und der Lauf bricht ab: Anfang Juli einmal erneuern.
+Lokal braucht der Feed von gtfs.de gut 4 GB Speicher und etwa anderthalb Minuten.
 
 ## 8. Vom Abo auf die API umsteigen
 

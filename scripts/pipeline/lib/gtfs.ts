@@ -1,11 +1,11 @@
 /**
  * Fahrplanauszug aus dem GTFS-Feed eines Netzes (Plan 0009, E2–E4; ADR 0011; Plan 0039, E4): CSV lesen,
  * Referenz-Dienstag wählen, aktive Dienste bestimmen und die Fahrten eines Dienstagvormittags in der bbox des Netzes
- * herausschneiden. Was je Verbund anders ist (Ort des Feeds, Verkehrsmittel, Bedarfsverkehr, Namensnennung), steht in
- * `FEEDS`. Rein: Laden, Cache und Entpacken liegen in io/gtfs.ts, „heute“ wird hineingegeben.
+ * herausschneiden. Was je Quelle anders ist (Ort, Verkehrsmittel, weggelassene Linien, Halt-IDs, Titel), steht in
+ * `FEEDS`; `feedOf` nennt die Quelle eines Netzes. Rein: Laden, Cache und Entpacken liegen in io/gtfs.ts, „heute“ wird hineingegeben.
  */
 import { z } from "zod";
-import { type BBox, inBounds } from "../../../src/domain/geo.ts";
+import { inBounds } from "../../../src/domain/geo.ts";
 import { NETWORKS, type NetworkId, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
 import { type Timetable, type TransitMode, timetableSchema } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate, isoWeekday, toBerlinIso } from "../../../src/domain/time.ts";
@@ -236,14 +236,15 @@ export function activeServices(
 
 /**
  * Referenz-Dienstag (E4): ein Schultag ohne Feiertag, mindestens eine Woche entfernt (meidet kurzfristige
- * Ausnahmen in calendar_dates). Erster Kandidat ab `today` + 7 Tage, sonst der letzte; ohne Kandidat Fehler.
+ * Ausnahmen in calendar_dates). Erster Kandidat ab `today` + 7 Tage, sonst der letzte.
+ * `undefined` ohne Kandidat: In den Sommerferien reicht ein 30-Tage-Feed nur über freie Dienstage (Plan 0085, E2).
  */
 export function pickServiceDay(opts: {
   validFrom: string;
   validTo: string;
   freeDays: Readonly<Record<string, string>>;
   today: string;
-}): string {
+}): string | undefined {
   const earliest = addDays(opts.today, 7);
   let last: string | undefined;
   const offset = (2 - isoWeekday(opts.validFrom) + 7) % 7;
@@ -251,9 +252,6 @@ export function pickServiceDay(opts: {
     if (opts.freeDays[day] !== undefined) continue;
     if (day >= earliest) return day;
     last = day;
-  }
-  if (last === undefined) {
-    throw new Error(`Kein Dienstag ohne Ferien und Feiertag zwischen ${opts.validFrom} und ${opts.validTo}`);
   }
   return last;
 }
@@ -279,20 +277,13 @@ interface SourceInput {
   download: string;
 }
 
-/**
- * Namensnennung aus der Quelle des Netzes (`NETWORKS[…].transitSource`) und dem Stand des Feeds, Titel
- * „<Verbund>-Soll-Daten vom <Last-Modified>“, sofern `name` nichts anderes nennt. Den Hinweis „abgewandelt“ setzt die Anzeige (`src/ui/format.ts`).
- */
-function sourceOf(
-  network: NetworkId,
-  opts: SourceInput,
-  name = `${network.toUpperCase()}-Soll-Daten`,
-): TimetableSource {
+/** Namensnennung eines Auszugs (`NETWORKS[…].transitSource`), Titel „<Feed> vom <Last-Modified>“. Den Hinweis „abgewandelt“ setzt die Anzeige (`src/ui/format.ts`) */
+export function timetableSource(network: NetworkId, opts: SourceInput): TimetableSource {
   const modified = feedModified(opts.lastModified);
   const { attribution, url, license, licenseUrl } = NETWORKS[network].transitSource;
   return {
     attribution,
-    title: `${name} vom ${formatGermanDate(berlinIsoDate(modified))}`,
+    title: `${FEEDS[feedOf(network)].title} vom ${formatGermanDate(berlinIsoDate(modified))}`,
     url,
     download: opts.download,
     license,
@@ -304,80 +295,95 @@ function sourceOf(
   };
 }
 
-// ── Feeds je Netz (Plan 0039, E4) ────────────────────────────────────────────
+// ── Feeds (Plan 0085, E1; ADR 0056) ──────────────────────────────────────────
 
 /** Wo das ZIP liegt: feste URL oder CKAN-Datensatz, dessen jüngste Ressource `fileName` io/gtfs.ts sucht */
 export type FeedLocation = { kind: "url"; url: string } | { kind: "ckan"; api: string; fileName: string };
 
-export interface Feed {
-  network: NetworkId;
+export type FeedId = "vgn" | "vrr" | "gtfs-de";
+
+/** Eine Quelle; mehrere Netze können sie nutzen. Den Zuschnitt gibt die bbox des Netzes */
+interface Feed {
   location: FeedLocation;
-  /** Zuschnitt des Auszugs: die bbox des Netzes (E3) */
-  bbox: BBox;
+  /** Titel in der Namensnennung, ohne Datum */
+  title: string;
   /** GTFS `route_type` → Verkehrsmittel (Plan 0012, E1); ein anderer Typ bei einer übernommenen Fahrt bricht ab */
   modes: Readonly<Record<string, TransitMode>>;
   /**
-   * Bedarfsverkehr an der Route erkennbar (Plan 0009, E2: Anmeldung nötig, kein Takt). Unabhängig davon fallen in
-   * jedem Feed Fahrten weg, die an keinem Halt regulär bedienen (`pickup_type`/`drop_off_type`).
+   * Linien, die nicht zählen: Bedarfsverkehr (Plan 0009, E2: Anmeldung nötig, kein Takt), Fernzüge. Unabhängig davon
+   * fallen in jedem Feed Fahrten weg, die an keinem Halt regulär bedienen (`pickup_type`/`drop_off_type`).
    */
-  isDemandRoute: (route: CsvRow) => boolean;
+  isSkippedRoute: (route: CsvRow) => boolean;
   /**
    * `dhid`: Die `stop_id` ist eine DHID und geht unverändert in den Auszug. `feed`: Der Feed hat eigene IDs ohne
    * Gemeinde; der Auszug schreibt `feed:<region>:<Halt>:<Steig>` (ADR 0055)
    */
   stopIds: "dhid" | "feed";
-  /** Namensnennung (Plan 0009, E3; Plan 0039, E4) */
-  source: (opts: SourceInput) => TimetableSource;
 }
 
 /** Im VGN-Feed nennt `route_desc` die Bedarfsverkehre (Plan 0009, E2). */
 const VGN_DEMAND_RESPONSIVE = new Set(["Rufbus", "Linienbedarfstaxi", "Anrufsammeltaxi", "Linientaxi"]);
 
-export const FEEDS: Readonly<Record<NetworkId, Feed>> = {
+const routeName = (route: CsvRow) => field(route, "route_short_name") || field(route, "route_long_name");
+
+/** Fernzüge im Gesamtfeed von gtfs.de; rutscht einer durch, steht er in einer Karte, mehr nicht (Plan 0085, E3) */
+const LONG_DISTANCE = /^(?:ICE|IC|ECE|EC|EN|NJ|RJX|RJ|FLX)(?=[\s\d]|$)/;
+
+export const FEEDS: Readonly<Record<FeedId, Feed>> = {
   vgn: {
-    network: "vgn",
     location: { kind: "url", url: "https://www.vgn.de/opendata/GTFS.zip" },
-    bbox: NETWORKS.vgn.bbox,
+    title: "VGN-Soll-Daten",
     stopIds: "dhid",
     // andere Typen kommen im VGN-Feed nicht vor
     modes: { "0": "tram", "1": "u-bahn", "2": "bahn", "3": "bus" },
     // Pflichtspalte: fehlt sie, hat sich der Feed geändert (Risiken: laut abbrechen)
-    isDemandRoute: (route) => VGN_DEMAND_RESPONSIVE.has(field(route, "route_desc")),
-    // CC BY-SA 3.0 DE, Abschnitt 4a/4c (Plan 0009, E3); Titel wie auf der Download-Seite
-    source: (opts) => sourceOf("vgn", opts),
+    isSkippedRoute: (route) => VGN_DEMAND_RESPONSIVE.has(field(route, "route_desc")),
   },
   vrr: {
-    network: "vrr",
     // jede Monatsausgabe ist eine neue Ressource mit eigener URL (OpenVRR, „Beta-Version“)
     location: {
       kind: "ckan",
       api: "https://api.opendata-oepnv.de/api/3/action/package_show?id=soll-fahrplandaten-vrr",
       fileName: "google_transit.zip",
     },
-    bbox: NETWORKS.vrr.bbox,
+    title: "VRR-Soll-Daten",
     stopIds: "dhid",
     // 1 = Stadtbahn (U70–U83); 106 RE/RB, 109 S-Bahn; 405 Einschienenbahn (SkyTrain, Schwebebahn) auf eigenem
     // Fahrweg als `bahn`: eine eigene Art wäre eine Schemaänderung ohne sichtbaren Nutzen (gemessen 2026-10-18)
     modes: { "0": "tram", "1": "u-bahn", "3": "bus", "106": "bahn", "109": "bahn", "405": "bahn" },
     // keine Spalte route_desc: TaxiBus, AST, Bürgerbusse kennzeichnet der VRR nur über pickup_type/drop_off_type
-    isDemandRoute: () => false,
-    // CC BY 4.0; die Datensatzbeschreibung verlangt die „Nennung der VRR AöR“
-    source: (opts) => sourceOf("vrr", opts),
+    isSkippedRoute: () => false,
   },
-  oldenburg: {
-    network: "oldenburg",
-    // Nahverkehr ganz Deutschlands, 275 MB, nur etwa 30 Tage gültig; der einzige Feed für Oldenburg ohne Konto (ADR 0055)
-    location: { kind: "url", url: "https://download.gtfs.de/germany/nv_free/latest.zip" },
-    bbox: NETWORKS.oldenburg.bbox,
+  "gtfs-de": {
+    // ganz Deutschland mit S-Bahn und Regionalzügen, 285 MB, nur etwa 30 Tage gültig
+    location: { kind: "url", url: "https://download.gtfs.de/germany/free/latest.zip" },
+    title: "Fahrplandaten Deutschland",
     stopIds: "feed",
-    // im Zuschnitt nur Busse (gemessen 2026-12-29); Züge stehen bei gtfs.de in einem anderen Feed
-    modes: { "3": "bus" },
-    // der Feed kennzeichnet Bedarfsverkehr nicht an der Route
-    isDemandRoute: () => false,
-    // CC BY 4.0, Quelle laut gtfs.de: DELFI e.V.
-    source: (opts) => sourceOf("oldenburg", opts, "Fahrplandaten Nahverkehr Deutschland"),
+    // Fähre (4), Seilbahn (6), Standseilbahn (7) und Einschienenbahn (12) als `bahn`: Die zeigt nur den Liniennamen
+    modes: {
+      "0": "tram",
+      "1": "u-bahn",
+      "2": "bahn",
+      "3": "bus",
+      "4": "bahn",
+      "5": "tram",
+      "6": "bahn",
+      "7": "bahn",
+      "11": "bus",
+      "12": "bahn",
+    },
+    isSkippedRoute: (route) =>
+      (field(route, "route_type") === "2" && LONG_DISTANCE.test(routeName(route))) || /rufbus/i.test(routeName(route)),
   },
 };
+
+/**
+ * Quelle eines Netzes: gtfs.de, wenn es keine eigene hat. Der VGN und der VRR gelten Monate statt 30 Tage, und in
+ * Nürnberg führt gtfs.de viele Busse als Tram (Plan 0085, E1)
+ */
+export function feedOf(network: NetworkId): FeedId {
+  return network === "vgn" || network === "vrr" ? network : "gtfs-de";
+}
 
 const CkanPackage = z.object({
   success: z.literal(true),
@@ -418,18 +424,62 @@ interface ExtractStats {
   stops: number;
   trips: number;
   connections: number;
-  /**
-   * am Stichtag aktive Fahrten von Bedarfsverkehren, weggelassen (E2): nach Route (VGN) oder ohne regulären Halt
-   * (mit mindestens einem Halt in der BBOX)
-   */
-  demandTrips: number;
+  /** am Stichtag aktive Fahrten, weggelassen: nach Linie (`isSkippedRoute`) oder ohne regulären Halt im Gebiet */
+  skippedTrips: number;
 }
 
 const clockSeconds = (hhmm: string) => parseGtfsTime(`${hhmm}:00`);
 const round5 = (x: number) => Math.round(x * 1e5) / 1e5;
 
+/** So viel vom alten Auszug muss ein neuer mindestens haben: Fehlt ein Betreiber, würden Wegzeiten still zu lang (Plan 0085, E2) */
+const MIN_TRIP_SHARE = 0.7;
+
+export const isTooThin = (next: Pick<Timetable, "trips">, current: Pick<Timetable, "trips">): boolean =>
+  next.trips.length < current.trips.length * MIN_TRIP_SHARE;
+
+/** Linien je Verkehrsmittel, zum Ansehen beim Anlegen einer Stadt: „tram: 1, 2, 5“ (Plan 0085, E3) */
+export function linesByMode(timetable: Pick<Timetable, "trips">): string[] {
+  const lines = new Map<TransitMode, Set<string>>();
+  for (const { mode, route } of timetable.trips) lines.set(mode, (lines.get(mode) ?? new Set()).add(route));
+  const names = (set: Set<string>) => [...set].sort((a, b) => a.localeCompare(b, "de", { numeric: true })).join(", ");
+  return [...lines].sort(([a], [b]) => cmp(a, b)).map(([mode, set]) => `${mode}: ${names(set)}`);
+}
+
 /** 0 oder leer heißt „regulär“; alles andere (keine Bedienung, Anmeldung, Absprache) sperrt (E2). */
 const regular = (value: string) => value === "" || value === "0";
+
+/**
+ * Verteilt stop_times in einem Durchlauf auf mehrere Netze (Plan 0085, E2): Ein Netz bekommt die Zeilen an Steigen in
+ * seiner bbox, deren Fahrt an seinem Stichtag fährt. `extractTimetable` rechnet je Netz damit weiter.
+ */
+export function splitStopTimes(
+  feed: GtfsTables,
+  serviceDays: ReadonlyMap<NetworkId, string>,
+): Map<NetworkId, CsvRow[]> {
+  const networks = [...serviceDays].map(([network, day]) => ({
+    bbox: NETWORKS[network].bbox,
+    services: activeServices(feed.calendar, feed.calendarDates, day),
+    rows: [] as CsvRow[],
+    network,
+  }));
+  const serviceOf = new Map(feed.trips.map((t) => [field(t, "trip_id"), field(t, "service_id")] as const));
+  const networksAt = new Map(
+    feed.stops.map((s) => {
+      const point = { lat: Number(field(s, "stop_lat")), lon: Number(field(s, "stop_lon")) };
+      return [field(s, "stop_id"), networks.filter((n) => inBounds(point, n.bbox))] as const;
+    }),
+  );
+  for (const row of feed.stopTimes) {
+    const tripId = field(row, "trip_id");
+    const service = serviceOf.get(tripId);
+    if (service === undefined) throw new Error(`GTFS: stop_times nennt unbekannte Fahrt ${tripId}`);
+    if (!networks.some((n) => n.services.has(service))) continue;
+    const here = networksAt.get(field(row, "stop_id"));
+    if (!here) throw new Error(`GTFS: Fahrt ${tripId} hält an unbekanntem Steig ${field(row, "stop_id")}`);
+    for (const n of here) if (n.services.has(service)) n.rows.push(row);
+  }
+  return new Map(networks.map((n) => [n.network, n.rows]));
+}
 
 /**
  * Auszug für einen Stichtag (E4, Schritt 3): Fahrten aktiver Dienste ohne Bedarfsverkehr, nur Halte in der bbox des
@@ -440,7 +490,8 @@ export function extractTimetable(
   feed: GtfsTables,
   opts: { network: NetworkId; serviceDay: string; source: TimetableSource },
 ): { timetable: Timetable; stats: ExtractStats } {
-  const config = FEEDS[opts.network];
+  const config = FEEDS[feedOf(opts.network)];
+  const { bbox } = NETWORKS[opts.network];
   const services = activeServices(feed.calendar, feed.calendarDates, opts.serviceDay);
   const from = clockSeconds(WINDOW.from);
   const to = clockSeconds(WINDOW.to) + HORIZON_SECONDS;
@@ -450,18 +501,17 @@ export function extractTimetable(
     name: string;
     /** GTFS `route_type`, erst für übernommene Fahrten geprüft (Plan 0012, E1, Review W5) */
     type: string;
-    demand: boolean;
+    skipped: boolean;
   }
   const routes = new Map<string, RouteInfo>();
   for (const r of feed.routes) {
     const id = field(r, "route_id");
-    const name = field(r, "route_short_name") || field(r, "route_long_name");
-    routes.set(id, { id, name, type: field(r, "route_type"), demand: config.isDemandRoute(r) });
+    routes.set(id, { id, name: routeName(r), type: field(r, "route_type"), skipped: config.isSkippedRoute(r) });
   }
 
   const allTrips = new Set<string>();
   const tripRoute = new Map<string, RouteInfo>();
-  let demandTrips = 0;
+  const onSkippedRoute = new Set<string>();
   for (const t of feed.trips) {
     const id = field(t, "trip_id");
     allTrips.add(id);
@@ -469,7 +519,7 @@ export function extractTimetable(
     const routeId = field(t, "route_id");
     const route = routes.get(routeId);
     if (!route) throw new Error(`GTFS: Fahrt ${id} verweist auf unbekannte Route ${routeId}`);
-    if (route.demand) demandTrips++;
+    if (route.skipped) onSkippedRoute.add(id);
     else tripRoute.set(id, route);
   }
 
@@ -483,7 +533,7 @@ export function extractTimetable(
     const lat = Number(field(s, "stop_lat"));
     const lon = Number(field(s, "stop_lon"));
     const id = field(s, "stop_id");
-    const inside = inBounds({ lat, lon }, config.bbox);
+    const inside = inBounds({ lat, lon }, bbox);
     stops.set(id, inside ? [lat, lon] : undefined);
     if (inside) outIds.set(id, feedStopId ? feedStopId(s) : id);
   }
@@ -491,10 +541,13 @@ export function extractTimetable(
   const events = new Map<string, StopEvent[]>();
   /** Fahrten mit mindestens einem regulären Halt, auch außerhalb der BBOX */
   const regularTrips = new Set<string>();
+  /** nur Fahrten mit Halten in `stopTimes`: Nach `splitStopTimes` ist das das Gebiet, nicht ganz Deutschland */
+  const skipped = new Set<string>();
   for (const st of feed.stopTimes) {
     const tripId = field(st, "trip_id");
     if (!tripRoute.has(tripId)) {
       if (!allTrips.has(tripId)) throw new Error(`GTFS: stop_times nennt unbekannte Fahrt ${tripId}`);
+      if (onSkippedRoute.has(tripId)) skipped.add(tripId);
       continue;
     }
     const stop = field(st, "stop_id");
@@ -519,7 +572,7 @@ export function extractTimetable(
   for (const [tripId, list] of events) {
     // Bedarfsverkehr nach pickup_type/drop_off_type (VRR, Plan 0039, E4): kein Halt mit regulärem Ein- oder Ausstieg
     if (!regularTrips.has(tripId)) {
-      demandTrips++;
+      skipped.add(tripId);
       continue;
     }
     list.sort((a, b) => a.seq - b.seq);
@@ -557,7 +610,7 @@ export function extractTimetable(
     })),
   });
   const connections = kept.reduce((n, k) => n + k.events.length - 1, 0);
-  return { timetable, stats: { stops: usedStops.length, trips: kept.length, connections, demandTrips } };
+  return { timetable, stats: { stops: usedStops.length, trips: kept.length, connections, skippedTrips: skipped.size } };
 }
 
 /**

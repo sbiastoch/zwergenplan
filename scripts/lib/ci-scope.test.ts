@@ -184,7 +184,6 @@ describe("main: Datenweg (Plan 0067, E2)", () => {
 
   it.each([
     ["Code zwischen zwei Datenständen, der nie live ging", "src/domain/format.ts"],
-    ["Fahrplanauszug", "data/oepnv/fahrplan.json"],
     ["neue Datei unter data/", "data/neu.json"],
     ["Workflow", ".github/workflows/ci.yml"],
     ["Fixture", "tests/fixtures/offers.json"],

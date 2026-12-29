@@ -1,0 +1,80 @@
+# Fahrplanauszüge aller Netze erneuern (Plan 0085, E4; ADR 0056): einmal im Monat laden, prüfen, committen, CI starten.
+# Ist data:validate oder data:build rot, wird nichts committet, und die alten Auszüge rechnen weiter. Scheitert nur ein
+# Netz in `pipeline oepnv`, gehen die übrigen raus, und der Lauf endet danach rot (GitHub schickt dann eine Mail).
+name: Fahrplan
+
+on:
+  workflow_dispatch:
+  schedule:
+    # am 20.: Der Fahrplanwechsel Mitte Dezember ist durch, und die Sommerferien treffen je Land höchstens den Juli.
+    # Weit weg vom Nachtlauf um 01:30 UTC
+    - cron: "20 13 20 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fahrplan
+  cancel-in-progress: false
+
+jobs:
+  fahrplan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write # CI starten: Ein Push mit GITHUB_TOKEN löst keine aus
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Fahrpläne holen
+        id: oepnv
+        continue-on-error: true
+        run: pnpm pipeline oepnv
+      - name: Prüfen
+        run: pnpm data:validate && pnpm data:build
+      - name: Committen und pushen
+        id: push
+        env:
+          TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          LEFTHOOK: "0"
+        run: |
+          git add -- data/oepnv/fahrplan.json 'data/netze/*/fahrplan.json'
+          if git diff --cached --quiet; then
+            echo "Kein neuer Fahrplan" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -q -m "Daten: Fahrpläne erneuert"
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          unset TOKEN
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "neu=true" >> "$GITHUB_OUTPUT"
+          git show --stat --format=%s HEAD >> "$GITHUB_STEP_SUMMARY"
+      - name: CI starten
+        if: steps.push.outputs.neu == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - name: Gescheiterte Netze melden
+        if: steps.oepnv.outcome != 'success'
+        run: |
+          echo "::error::Mindestens ein Netz wurde nicht erneuert, siehe Schritt „Fahrpläne holen“"
+          exit 1
