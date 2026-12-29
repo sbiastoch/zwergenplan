@@ -94,6 +94,7 @@ Regeln:
   - die Anschrift für Anmeldung, Büro, Bank oder Impressum und eine, die für die ganze Seite gilt,
   - ein Stadtteil oder eine Stadt ohne Haus,
   - der Name einer Person.
+- **Ein unbekannter oder unklarer Ort ist nie ein Grund, ein Angebot wegzulassen.** Nennt der Text nur den Namen eines Hauses oder eine Straße ohne Hausnummer, schreibst du genau das nach `place` und ergänzt nichts. Fehlt einem bekannten Angebot `venueId`, ist sein Ort noch unklar: Nennst du ihn, dann nur, wenn seine Zeilen ihn jetzt belegen, mit `venueId` in `changes` oder mit `place`. Sonst lässt du beides weg.
 - `title` macht das Angebot unterscheidbar, etwa durch Altersgruppe oder Wochentag, wenn es mehrere gleichnamige Gruppen gibt. Regelmäßige Angebote desselben Orts müssen sich in den ersten 60 Zeichen unterscheiden. Höchstens 140 Zeichen.
 - `summary` sind **eigene Worte**, nie kopierter Anbietertext: 1–2 Sätze, was passiert und was man wissen muss (etwa „Einstieg jederzeit möglich“). Termine, Preis und Platzzahl gehören nicht hinein, sie haben eigene Felder und ändern sich; auch nicht, bei wem man sich anmeldet. Höchstens 320 Zeichen.
 - `topics` stammen aus dem Vokabular des Schemas. Mindestens eines muss ein Inhalt sein; `vaeter`, `muetter` und `mehrsprachig` sind reine Merkmale und kommen nur zusätzlich dazu.
@@ -141,7 +142,7 @@ Jede Zeile mit einem Tag, einem Termin, einer Uhrzeit oder einem Satz zu den Fer
 | `ohne-kind` | Eltern ohne ihr Kind, oder die Kinder werden getrennt betreut; auch Rückbildung, Fitness, Yoga, Erste Hilfe oder Vortrag, wenn der Text das Kind nicht einlädt; Basare |
 | `vorbei` | kein Termin mehr im Horizont |
 | `abgesagt` | die Quelle sagt es ab |
-| `fremd` | ein anderer Veranstalter, der hier nur zu Gast ist, oder ein Ort außerhalb der Region |
+| `fremd` | ein anderer Veranstalter, der hier nur zu Gast ist, oder ein Ort außerhalb der Region. Das gilt nur, wenn der Text selbst eine andere Stadt oder ihre Postleitzahl nennt. Ein Ort, den du nicht kennst oder nicht zuordnen kannst, ist kein Grund |
 | `kein-kinderangebot` | nichts für Eltern mit kleinen Kindern, auch Öffnungs- und Bürozeiten |
 | `ohne-termin` | der Text nennt keinen Tag oder keine Uhrzeit dafür („alle 3 Monate“, „Termine auf Anfrage“) oder sagt, dass die Termine noch nicht feststehen oder das Angebot ruht („Start in Planung“, „Termine folgen“, „pausiert bis Oktober“); auch eine Interessentenliste. Sonst genügt ein Wochentag mit Uhrzeit |
 

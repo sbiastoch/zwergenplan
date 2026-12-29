@@ -284,8 +284,14 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
     for (const v of decision.dropped) allowed.add(v.id);
     // nur mit Lage: Sonst zöge ein „gleich“ ein bekanntes Angebot an den offenen Ort (Plan 0086, E4)
     const known = new Set(provider.venues.flatMap((v) => (v.geo ? [v.id] : [])));
-    const placed = (id: string, venueId: string) =>
-      known.has(venueId) ? undefined : o.previous?.offers.find((x) => x.id === id)?.venueId;
+    const unclear = new Set(raw.places?.flatMap((p) => (p.reason === "unklar" ? [p.id] : [])));
+    const placed = (id: string, venueId: string) => {
+      const old = o.previous?.offers.find((x) => x.id === id)?.venueId;
+      if (known.has(venueId) || old === undefined || old === venueId) return undefined;
+      // An den unklaren Ort zieht es auch später nicht; vom unklaren geht es sofort an den offenen
+      if (unclear.has(venueId)) return provider.venues.some((v) => v.id === old) ? { venueId: old } : undefined;
+      return known.has(old) ? { venueId: old, movingTo: venueId } : undefined;
+    };
     set(withKeepIds(nextUnit, decision.keepIds, placed));
     out.entries.push({
       provider: loss.providerId,

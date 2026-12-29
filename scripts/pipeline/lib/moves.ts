@@ -13,18 +13,18 @@ import type { ExpandWindow } from "./schedule.ts";
 
 type Units = Readonly<Record<string, UnitState>>;
 
-/** Orts-IDs, auf die im Zustand etwas zeigt, auch in zurückgehaltenen und gehaltenen Ergebnissen */
+/** Alle Angebote im Zustand, auch zurückgehaltene, gehaltene und verlorene */
+export const eventsIn = (units: Iterable<UnitState>): RawEvent[] =>
+  [...units].flatMap((u) => [
+    ...shownEvents(u),
+    ...(u.pending?.events ?? []),
+    ...(u.held?.events ?? []),
+    ...(u.lost?.events ?? []),
+  ]);
+
+/** Orts-IDs, auf die im Zustand etwas zeigt */
 export const placesIn = (units: Units): Set<string> =>
-  new Set(
-    Object.values(units)
-      .flatMap((u) => [
-        ...shownEvents(u),
-        ...(u.pending?.events ?? []),
-        ...(u.held?.events ?? []),
-        ...(u.lost?.events ?? []),
-      ])
-      .flatMap((e) => [e.venueId, ...(e.movingTo ? [e.movingTo] : [])]),
-  );
+  new Set(eventsIn(Object.values(units)).flatMap((e) => [e.venueId, ...(e.movingTo ? [e.movingTo] : [])]));
 
 /** Wendet `change` auf die Angebote eines Ergebnisses an; fällt eines weg, dann samt seiner Fundstelle */
 function mapStand<S extends Pick<UnitState, "events" | "read">>(stand: S, change: (e: RawEvent) => RawEvent[]): S {
@@ -79,6 +79,8 @@ export function withOtherVersions(o: {
   texts: Readonly<Record<string, string>>;
   venues: readonly Venue[];
   provider: string;
+  /** Unklare Orte: Dorthin zieht nichts mit (ADR 0057) */
+  isUnclear: (venueId: string) => boolean;
   /** künftige Termine */
   window: ExpandWindow;
 }): { units: Record<string, UnitState>; notes: string[] } {
@@ -90,7 +92,7 @@ export function withOtherVersions(o: {
       // Stand die Gruppe dort schon vorher, ist es eine andere, und die alte hat aufgehört
       const isNew = (e: RawEvent) => !before.some((b) => b.venueId === e.venueId && isSame(b, e));
       const [to, another] = u.events.filter((e) => e.venueId !== old.venueId && isSame(e, old) && isNew(e));
-      return to && !another ? [{ unit, old, venueId: to.venueId }] : [];
+      return to && !another && !o.isUnclear(to.venueId) ? [{ unit, old, venueId: to.venueId }] : [];
     });
   });
   const notes: string[] = [];

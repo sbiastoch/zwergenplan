@@ -35,6 +35,8 @@ export interface ReadRequest extends Pick<ComposeContext, "horizon" | "freeDays"
   call: (model: string, user: string) => Promise<ModelReply>;
   /** Ortsbuch des Anbieters (Plan 0077, E2); ohne gilt `venueId`, auch wenn die Antwort einen anderen Ort nennt */
   places?: PlaceBook | undefined;
+  /** wie in `ExtractInput` */
+  isUnclear?: ((venueId: string) => boolean) | undefined;
   signal?: AbortSignal;
 }
 
@@ -96,11 +98,13 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   let doubts = 0;
   /** Jeder Aufruf kann einen Ort finden, den der nächste schon kennt */
   const providerNow = () => p.places?.provider() ?? p.provider;
+  /** … ohne die unklaren: Sie belegen nichts, und das Modell kennt sie nicht */
   const venuesNow = () => {
-    const now = providerNow();
+    const now = p.places?.providerForModel() ?? p.provider;
     return now.role === "anbieter" ? now.venues : [];
   };
-  const checked = () => ({ ...p, provider: providerNow() });
+  const isUnclear = p.isUnclear ?? ((id: string) => p.places?.unclear.has(id) ?? false);
+  const checked = () => ({ ...p, provider: providerNow(), isHidden: isUnclear });
   const context = (): ComposeContext => ({
     providerId: p.provider.id,
     provider: p.provider.name,
@@ -109,7 +113,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     details: p.details ?? "",
     absent: p.absent ?? { unknown: [], gone: [] },
     venues: venuesNow(),
-    ...(p.places ? { waiting: p.places.waiting() } : {}),
+    ...(p.places ? { waiting: p.places.waiting(), unclear: p.places.unclear } : {}),
   });
 
   const judge = async (
@@ -155,7 +159,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
 
   /** Ein Teil: eine Antwort, höchstens eine Nachbesserung, dann das Fallback-Modell */
   const askPart = async (question: Question, required: ReadonlySet<number>): Promise<ReadAnswer | Stop> => {
-    const user = readMessage(question, p);
+    const user = readMessage(question, { ...p, isUnclear });
     const part = question.part && `${question.part.index}/${question.part.count}`;
     const attempt = async (step: "extract" | "fallback", model: string, message: string, before?: PlacesBefore) => {
       const reply = await p.call(model, message);

@@ -16,6 +16,7 @@ const HAUS = "familientreff-beispiel-haus";
 const KITA = { name: "Kita Linde", address: "Lindenweg 4, 90408 Nürnberg" };
 const KITA_ID = "familientreff-beispiel-lindenweg-4";
 const HEAD = [`## Seite 1: ${TEST_PAGE} (html)`, "## TEXT"];
+const UNCLEAR = "familientreff-beispiel-ort-unklar";
 const TIME = "mittwochs 10 bis 11.30 Uhr";
 
 const reply = (output: unknown): ModelReply => ({
@@ -114,13 +115,14 @@ describe("ein neues Angebot an einem unbekannten Ort", () => {
 });
 
 describe("Belege", () => {
-  it("fragt nach, wenn der Ort nicht in den Zeilen steht, und lässt ihn sonst weg", async () => {
+  it("fragt nach, wenn der Ort nicht in den Zeilen steht; sonst ist er unklar (Plan 0086, E2)", async () => {
     const short = { ...newOffer("PEKiP", "3-4"), place: KITA };
     const r = await read(firstReading(page), [says([short]), says([pekip])], found());
     expect(r.users[1]).toContain("place steht weder in seinen Zeilen");
     expect(r.events.map((e) => e.venueId)).toEqual([KITA_ID]);
     const never = await read(firstReading(page), [says([short]), says([short])], found());
-    expect(never.events).toEqual([]);
+    expect(never.events.map((e) => [e.venueId.startsWith(UNCLEAR), e.movingTo])).toEqual([[true, undefined]]);
+    expect(never.places.unclear.has(never.events[0]?.venueId ?? "")).toBe(true);
     expect(never.lookUp).not.toHaveBeenCalled();
   });
 
@@ -129,6 +131,47 @@ describe("Belege", () => {
     const r = await read(firstReading(page), [says([silent]), says([pekip])], found());
     expect(r.users[1]).toContain("die zu keinem Ort in venues gehört");
     expect(r.events.map((e) => e.venueId)).toEqual([KITA_ID]);
+  });
+
+  it.each([
+    ["Würzburg", "Domstr. 1, 97070 Würzburg", false],
+    ["Erlangen", "Schulweg 2, 91052 Erlangen", false],
+    ["Schwabach", "Seeweg 4, 91126 Schwabach", false],
+    ["Zirndorf", "Seeweg 4, 90513 Zirndorf", true],
+    ["Nürnberg", "Seeweg 4, 90408 Nürnberg", true],
+  ])(
+    "Anschrift in %s, zu der auch die zweite Antwort schweigt: nur auswärts entfällt es",
+    async (_, address, stays) => {
+      const silent = says([newOffer("PEKiP", "3-5")]);
+      const r = await read(firstReading([...HEAD, "PEKiP", TIME, address]), [silent, silent], found());
+      expect(r.users).toHaveLength(2);
+      expect(r.events.map((e) => r.places.unclear.has(e.venueId))).toEqual(stays ? [true] : []);
+    },
+  );
+});
+
+describe("die Nachricht an das Modell", () => {
+  it("nennt keinen unklaren Ort, auch nicht bei der Nachbesserung", async () => {
+    const unclear: FoundPlace = {
+      id: UNCLEAR,
+      name: "Aula beim Bäcker",
+      since: "2026-10-04",
+      reason: "unklar",
+      lastTry: "2026-10-04",
+    };
+    const reading = followUp(
+      [...HEAD, "PEKiP", TIME],
+      [...HEAD, "PEKiP jetzt", TIME, "Lindenweg 4, 90408 Nürnberg"],
+      [{ event: rawEvent("PEKiP", { venueId: UNCLEAR }), at: [[3, 4]] }],
+    );
+    const silent = says([], [{ key: "K1", state: "geaendert", lines: "3-5", changes: {} }]);
+    const r = await read(reading, [silent, silent], found(), true, [unclear]);
+    expect(r.users).toHaveLength(2);
+    const sent = r.users.join("\n");
+    expect(sent).toContain('K1 {"title":"PEKiP"');
+    for (const hidden of [UNCLEAR, unclear.name]) expect(sent).not.toContain(hidden);
+    // Schweigt auch die zweite Antwort, bleibt es stehen
+    expect(r.events.map((e) => e.venueId)).toEqual([UNCLEAR]);
   });
 });
 

@@ -136,6 +136,19 @@ describe("watchFindings (Plan 0048, E10)", () => {
     });
   });
 
+  it("ort ab der dritten Nacht, auch ein unklarer, solange etwas dort steht (Plan 0086, E6)", () => {
+    const id = "familientreff-beispiel-ort-unklar";
+    const since = (day: string, venueId = id): ProviderRawV2 => ({
+      ...v2({ [A]: ok({ events: [{ ...ev, venueId }] }) }),
+      places: [{ id, name: "Aula", since: day, reason: "unklar", lastTry: day }],
+    });
+    expect(find({ a: since("2026-10-26") })).toEqual([]);
+    expect(find({ a: since("2026-10-25") })).toMatchObject([
+      { subject: "a", kind: "ort", reason: `Lage offen: Aula (${id}, unklar)` },
+    ]);
+    expect(find({ a: since("2026-10-25", ev.venueId) })).toEqual([]);
+  });
+
   it("seite erst ab dem zweiten Kalendertag, auch bei Bot-Schutz", () => {
     const firstNight = failing("2026-10-27T03:00:00+01:00", {
       klasse: "voruebergehend",

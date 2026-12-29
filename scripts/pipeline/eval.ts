@@ -19,6 +19,7 @@ import { type CaseRun, freezeCase, loadCases, runEval, writeEval } from "./io/ev
 import { createExtractor, EXTRACT_KEY_PARTS, effortOf } from "./io/extract.ts";
 import { ROOT } from "./io/files.ts";
 import { CASE_KINDS, type EvalInput, promptHash, TRAPS, unusableRun } from "./lib/eval-score.ts";
+import { isUnclearId } from "./lib/unclear-places.ts";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -67,7 +68,9 @@ function line(r: CaseRun): string {
   const secs = r.calls.reduce((n, c) => n + c.durationMs, 0) / 1000;
   const head = r.outcome === "ok" ? "✓" : `✗ ${r.reason ?? ""}`;
   const misplaced = r.score.misplaced > 0 ? `, ${r.score.misplaced} fehlverortet` : "";
-  return `${head} ${r.name}: Termine ${s.matched}/${s.expected} erwartet, ${s.predicted} vorhergesagt${misplaced}; ${r.calls.length} Aufrufe, $${cost.toFixed(3)}, ${secs.toFixed(0)} s`;
+  const n = r.predicted.filter((o) => isUnclearId(o.venueId)).length;
+  const unclear = n > 0 ? `, ${n} am unklaren Ort` : "";
+  return `${head} ${r.name}: Termine ${s.matched}/${s.expected} erwartet, ${s.predicted} vorhergesagt${misplaced}${unclear}; ${r.calls.length} Aufrufe, $${cost.toFixed(3)}, ${secs.toFixed(0)} s`;
 }
 
 async function evaluate() {

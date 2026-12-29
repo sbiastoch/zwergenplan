@@ -12,14 +12,20 @@ import type { ReadPage } from "./stated-start.ts";
 interface CheckContext extends Pick<ReadPage, "horizon" | "freeDays"> {
   /** voller Katalogeintrag, nicht der Auszug der Einheit */
   provider: Provider;
+  /** Orte, die keine Meldung nennt (`RawContext`) */
+  isHidden?: (venueId: string) => boolean;
 }
+
+/** Eine Meldung geht vielleicht als Einwand ans Modell */
+const withoutHidden = (error: string, events: readonly RawEvent[], isHidden: CheckContext["isHidden"]) =>
+  events.reduce((text, e) => (isHidden?.(e.venueId) ? text.replaceAll(e.venueId, "Ort unklar") : text), error);
 
 /**
  * Build-Probelauf (E4): die Events mit `buildOffers` probehalber zu Angeboten dieses einen Anbieters machen, ohne
  * Vorstand. Findet, was `validateRaw` nicht sieht (etwa gleicher Schlüssel bei verschiedenen Merkmalen). `coveredBy`
  * fällt weg: Der Probelauf kennt den Sammelkalender nicht, und die Beziehung prüft `data:validate` am Katalog.
  */
-function buildProbe(events: RawEvent[], { provider: p, horizon, freeDays }: CheckContext): string[] {
+function buildProbe(events: RawEvent[], { provider: p, horizon, freeDays, isHidden }: CheckContext): string[] {
   if (events.length === 0) return [];
   const provider: Provider = p.role === "anbieter" ? withoutCoveredBy(p) : p;
   const at = fromBerlinLocal(`${horizon.from}T00:00`);
@@ -32,7 +38,7 @@ function buildProbe(events: RawEvent[], { provider: p, horizon, freeDays }: Chec
     generatedAt: at,
     sources: {},
   });
-  return report.errors.map((e) => `Build-Probelauf: ${e}`);
+  return report.errors.map((e) => `Build-Probelauf: ${withoutHidden(e, events, isHidden)}`);
 }
 
 function withoutCoveredBy(p: Extract<Provider, { role: "anbieter" }>): Provider {
@@ -51,6 +57,7 @@ export function checkOffers(offers: readonly Placed[], ctx: CheckContext): { err
       horizon: ctx.horizon,
       freeDays: ctx.freeDays,
       nameOf: (i) => offers[i]?.label ?? `events.${i}`,
+      ...(ctx.isHidden ? { isHidden: ctx.isHidden } : {}),
     },
   );
   return { errors: r.ok ? buildProbe(events, ctx) : r.errors, warnings: r.warnings };

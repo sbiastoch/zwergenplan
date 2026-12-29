@@ -10,7 +10,7 @@ import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../li
 import { type FetchedProvider, MAX_INPUT_CHARS, type PageOutcome } from "../lib/fetch.ts";
 import type { LookUp } from "../lib/found-places.ts";
 import { shownEvents } from "../lib/kept.ts";
-import { placesIn, withMoves, withOtherVersions } from "../lib/moves.ts";
+import { eventsIn, placesIn, withMoves, withOtherVersions } from "../lib/moves.ts";
 import { createPlaceBook, type PlaceBook } from "../lib/place-book.ts";
 import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
 import {
@@ -129,6 +129,8 @@ async function refreshUnit(
   ctx: RefreshContext,
   calls: CallRecord[],
   book: PlaceBook,
+  /** Stand der übrigen Einheiten */
+  others: readonly UnitState[],
 ): Promise<UnitRun> {
   const { unit, details } = ctx;
   const plan = planRefresh(ctx);
@@ -143,10 +145,22 @@ async function refreshUnit(
   if (o.signal.aborted) return { kind: "abgebrochen" };
   // Die Prüfsumme des Auszugs kennt nur den Katalog: Ein gefundener Ort soll keine Seite neu lesen lassen
   const provider = book.provider();
+  const window = { from: o.today, to: addDays(o.today, 400), freeDays: o.freeDays };
+  /**
+   * Unklare Orte bekommen ihre ID, ehe die Regeln das Ergebnis mit dem Vorstand vergleichen: Unter einer vorläufigen hielte
+   * die nächste ein Angebot für ein anderes
+   */
+  const extract = async (question: ExtractInput) => {
+    const { outcome, calls: own } = await o.extractor(question, o.signal);
+    if (outcome.kind !== "ok") return { outcome, calls: own };
+    const around = { before: eventsIn(ctx.prev ? [ctx.prev] : []), others: eventsIn(others), window };
+    return { outcome: { ...outcome, events: book.assign(outcome.events, around) }, calls: own };
+  };
   const input: ExtractInput = {
     provider,
-    excerpt: { ...ctx.excerpt, venues: provider.venues },
+    excerpt: { ...ctx.excerpt, venues: book.providerForModel().venues },
     ...(o.lookUp ? { places: book } : {}),
+    isUnclear: book.unclear.has,
     text: unit.text,
     pageUrls: unit.pages.map((p) => p.url),
     ...(details?.text ? { attached: details.text } : {}),
@@ -158,7 +172,7 @@ async function refreshUnit(
   const tag = (cs: readonly CallRecord[]) => cs.map((c) => ({ ...c, unit: unit.id }));
   // Zu groß heißt gescheitert, nie gekürzt
   const fits = unit.text.length + (details?.text.length ?? 0) <= MAX_INPUT_CHARS;
-  const { outcome, calls: first } = fits ? await o.extractor(input, o.signal) : TOO_LARGE;
+  const { outcome, calls: first } = fits ? await extract(input) : TOO_LARGE;
   calls.push(...tag(first));
   // Ein fertiges Ergebnis zählt auch nach dem Abbruch; ein Fehler durch den Abbruch nicht
   if (outcome.kind === "fehler" && o.signal.aborted) return { kind: "abgebrochen" };
@@ -170,7 +184,7 @@ async function refreshUnit(
     else {
       let retry: Awaited<ReturnType<Extractor>>;
       try {
-        retry = await o.extractor({ ...input, strong: true }, o.signal);
+        retry = await extract({ ...input, strong: true });
       } catch (e) {
         // die Aufrufe des ersten Versuchs zählen trotzdem (Bremse, kosten.jsonl)
         if (o.signal.aborted) return { kind: "abgebrochen" };
@@ -292,10 +306,11 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
         ? await loadDetails(unit, unit.details, (url) => fetchDetail(unit.id, url), o.signal)
         : undefined;
     if (linked) details[unit.id] = linked;
+    const others = Object.entries({ ...prevUnits, ...next }).flatMap(([id, u]) => (id === unit.id ? [] : [u]));
     // Bricht der Lauf beim Holen der Detailseiten ab, fehlen welche, und die Regel hielte ihre Störung für behoben
     const r: UnitRun = o.signal.aborted
       ? { kind: "abgebrochen" }
-      : await refreshUnit(o, linked ? { ...ctx, details: linked } : ctx, calls, book);
+      : await refreshUnit(o, linked ? { ...ctx, details: linked } : ctx, calls, book, others);
     if (r.kind !== "done") {
       stop = r;
       if (prev) next[unit.id] = prev;
@@ -319,13 +334,15 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
     before: lastUnits,
     after: next,
     texts: Object.fromEntries(units.map((u) => [u.id, u.text])),
-    venues: book.provider().venues,
+    venues: book.providerForModel().venues,
+    isUnclear: book.unclear.has,
     provider: o.provider.name,
     window: { from: o.today, to: addDays(o.today, 400), freeDays: o.freeDays },
   });
   Object.assign(next, versions.units);
   warnings.push(...moved, ...book.notes());
-  const places = book.entries(placesIn(next));
+  // Hält das ID-Gate eine Einheit im Vorstand, braucht sie auch dessen Orte noch
+  const places = book.entries(new Set([...placesIn(lastUnits), ...placesIn(next)]));
 
   const write = (): void => {
     const beilagen = nextBeilagen(o.fetched.beilagen, prevRaw && isV2(prevRaw) ? prevRaw.beilagen : undefined, o.now);

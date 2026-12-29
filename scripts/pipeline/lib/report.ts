@@ -392,15 +392,19 @@ const jumpsLine = (jumps: NonNullable<NightlyReport["build"]["jumps"]>) =>
 const outsideLine = (outside: NonNullable<NightlyReport["build"]["outside"]>) =>
   `Nicht mehr auf der Website, Ort außerhalb des Gebiets: ${outside.map((o) => `„${o.title}“ (${o.id}), ${o.place}`).join("; ")}`;
 
-/** Orte, die diese Nacht fand, und solche, deren Lage offen ist (Plan 0077, E6) */
+/** Orte, die diese Nacht fand, und solche, deren Lage offen oder die unklar sind (Plan 0077, E6; Plan 0086, E6) */
 function placesSection(raws: Readonly<Record<string, ProviderRaw>>, date: string): string[] {
   const rows = Object.entries(raws).flatMap(([id, raw]) => {
     const events = rawEvents(raw);
     return ((isV2(raw) && raw.places) || []).flatMap((p) => {
-      const count = events.filter((e) => (e.movingTo ?? e.venueId) === p.id).length;
-      if (p.geo ? p.foundOn !== date : count === 0) return [];
+      const here = events.filter((e) => (e.movingTo ?? e.venueId) === p.id);
+      if (p.geo ? p.foundOn !== date : here.length === 0) return [];
       const state = p.geo ? "neu" : `offen (${p.reason})`;
-      return [`| ${cell(id)} | ${cell(p.name)} | ${cell(p.address)} | ${state} | ${count} |`];
+      // Ohne Anschrift hilft nur der Titel, das Angebot auf der Seite wiederzufinden
+      const titles = p.reason === "unklar" ? `: ${here.map((e) => e.title).join(", ")}` : "";
+      return [
+        `| ${cell(id)} | ${cell(p.name)} | ${cell(p.address ?? "–")} | ${state} | ${cell(`${here.length}${titles}`)} |`,
+      ];
     });
   });
   if (rows.length === 0) return [];

@@ -221,3 +221,14 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - Sporthalle der KGS Buchenstraße (Düsseldorf-Reisholz) und Weberstraße 5 (Düsseldorf): im Gebiet, Anschrift nicht vollständig belegt; der FTV nennt für Tischtennis die Weberstraße 3 in Friedrichstadt. Beide erscheinen ohne genaue Lage.
 
 **Trockenlauf (`--build-only` auf einer Kopie, 2026-12-29):** Düsseldorf 760 → 762 (Weberstraße, KGS Buchenstraße), Oldenburg 111 → 113 (Sager Schweiz, entfällt mit dem `hint`), Nürnberg/Fürth unverändert 380. Keine ID verloren.
+
+**Etappe 1** ist live seit `d7e55dd3` (2026-12-29).
+
+**Abweichungen beim Umsetzen von Etappe 2 (2026-12-30):**
+
+- **Nummern je Einheit statt je Anbieter** (E3): `assignUnclearPlaces` läuft, sobald eine Einheit fertig gelesen ist, mit Blick auf alle anderen, und zwar vor `applyOutcome`. Sonst verglichen Einbruchschutz, behaltene Angebote und ID-Gate vorläufige IDs.
+- **Jedes Angebot hat seinen eigenen unklaren Ort** (Architektur-Review), nicht nur jede gleichnamige Gruppe: Der Build hält auch ähnliche Titel am selben Ort zur selben Zeit für ein Angebot („Turnen am Mittwoch“, „Singen am Mittwoch“). Zwei verschiedene Ortsnamen gelten nie als dasselbe Angebot. So kann der Ort später mit derselben ID in den Katalog.
+- **Auswärts entscheidet auch die Postleitzahl** (Architektur-Review): „90455 Kornburg“ und „90762 Fuerth“ liegen im Gebiet (`POSTCODES` in `lib/place-evidence.ts`).
+- **Unbenutzte unklare Orte entfallen** nach einer Nacht aus `places`, anders als gefundene (ADR 0052, Punkt 5): An ihnen hängt keine Lage. Die eine Nacht braucht das ID-Gate, falls es die Lesung hält.
+- **Die Erkennung einer Anschrift bleibt, wie sie war**; die 14 Gemeinden des Landkreises Fürth (`towns`) entscheiden nur, ob sie im Gebiet liegt. Mit ihnen in der Erkennung hätten Fundstellen am eigenen Ort plötzlich als fremd gegolten.
+- **Eval** (Schritt 8): Beide Fälle der Falle `fremder-ort` nennen volle Anschriften, ihr Soll bleibt. Wieder erwartet wird der Mittagskurs in `geburtshaus-nuernberger-nest-2026-10-27`; die Seite nennt nur „Hebammenpraxis Katrina Bauersachs“. „Fehlverortet“ zählt nur noch Angebote an einem Katalogort, denn am unklaren steht keine falsche Adresse. Die Kurse der Falle, die in Fürth und Nürnberg liegen (Hintere Straße 112, 90768 Fürth; Karolinenstraße 1A, 90402 Nürnberg), sind in Wirklichkeit richtig; das Eval kennt nur den Katalogauszug und zählt sie als zu viel.

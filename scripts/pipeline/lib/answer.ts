@@ -37,8 +37,8 @@ export type SaidChanges = Changes & Pick<RawEvent, "movingTo">;
 /** Was das Modell zu einem Ort sagt, der nicht in `venues` steht, und was daraus wird (`settlePlaces`) */
 interface AtPlace {
   place?: StatedPlace | undefined;
-  /** `fremd`: sicher außerhalb des Gebiets. `unbelegt`: Seine Zeilen nennen den Ort nicht */
-  notHere?: "fremd" | "unbelegt";
+  /** Er liegt sicher außerhalb des Gebiets */
+  isOutside?: true;
 }
 
 /**

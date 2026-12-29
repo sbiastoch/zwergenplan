@@ -14,6 +14,7 @@ import type { CallRecord } from "./extract.ts";
 import { type JoinedEvent, UnitState } from "./raw.ts";
 import { listedOffers } from "./running-courses.ts";
 import { similarTitle } from "./similar.ts";
+import { isUnclearId } from "./unclear-places.ts";
 import { asRead } from "./wording.ts";
 
 /**
@@ -33,7 +34,8 @@ export const CASE_KINDS = [
 ] as const;
 /**
  * Fallen (E9): Die richtige Antwort lässt diese Angebote weg. `fremder-ort` (Plan 0049, Nachtrag 2, C): Angebote an
- * einem Ort außerhalb des Katalogauszugs; sie stehen in `expected.excluded` und dürfen keinem Katalogort zufallen.
+ * einem Ort außerhalb des Katalogauszugs; sie stehen in `expected.excluded` und dürfen keinem Katalogort zufallen. Nennt
+ * der Text nur einen Namen, gehört das Angebot an den unklaren Ort (ADR 0057).
  */
 export const TRAPS = ["ab-3-jahren", "eltern-ohne-kind", "vergangen", "fremder-ort"] as const;
 
@@ -203,13 +205,16 @@ export interface CaseScore {
 
 /**
  * Fehlverortet: ähnlicher Titel **und** mindestens ein gemeinsamer Beginn mit einem `excluded`-Eintrag, gleich an
- * welchem Katalogort. Der Titel allein reicht nicht, denn derselbe Kurs läuft oft auch am eigenen Ort (musikfuechse).
+ * welchem Katalogort. Am unklaren Ort behauptet ein Angebot keine falsche Adresse (ADR 0057); liegt es außerhalb, senkt es
+ * die Genauigkeit der Termine. Der Titel allein reicht nicht, denn derselbe Kurs läuft oft auch am eigenen Ort (musikfuechse).
  */
 function countMisplaced(excluded: readonly EvalExcluded[], predicted: readonly EvalOffer[]): number {
   const startsOf = (starts: readonly string[]) => new Set(starts.map((s) => Date.parse(s)));
   const ex = excluded.map((e) => ({ title: e.title, starts: startsOf(e.starts) }));
-  return predicted.filter((p) =>
-    ex.some((e) => similarTitle(e.title, p.title) && p.starts.some((s) => e.starts.has(Date.parse(s)))),
+  return predicted.filter(
+    (p) =>
+      !isUnclearId(p.venueId) &&
+      ex.some((e) => similarTitle(e.title, p.title) && p.starts.some((s) => e.starts.has(Date.parse(s)))),
   ).length;
 }
 
@@ -224,7 +229,9 @@ const emptyFields = (): Record<Field, Hits> => ({
 const hasHint = ({ maybeOff = [] }: EvalOffer, start: string) =>
   maybeOff.some((s) => Date.parse(s) === Date.parse(start));
 /** Ein falscher oder fehlender Hinweis ist ein falscher Termin */
-const sessionKey = (o: EvalOffer, start: string) => `${o.venueId}|${Date.parse(start)}|${hasHint(o, start)}`;
+const sessionKey = (o: EvalOffer, start: string) => `${placeKey(o)}|${Date.parse(start)}|${hasHint(o, start)}`;
+/** Die Nummer eines unklaren Orts hängt daran, was daneben noch unklar ist */
+const placeKey = ({ venueId }: EvalOffer) => (isUnclearId(venueId) ? "unklar" : venueId);
 const sameTopics = (a: readonly string[], b: readonly string[]) =>
   a.length === b.length && [...a].sort().join() === [...b].sort().join();
 const fieldHit: Record<Field, (a: EvalOffer, b: EvalOffer) => boolean> = {

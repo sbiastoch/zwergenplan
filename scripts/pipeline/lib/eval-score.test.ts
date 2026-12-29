@@ -326,6 +326,11 @@ describe("scoreCase", () => {
     it("gleicher Beginn mit fremdem Titel ist nicht fehlverortet", () => {
       expect(scoreCase([], [offer({ title: "Babyschwimmen" })], [fuerth]).misplaced).toBe(0);
     });
+    it("am unklaren Ort steht keine falsche Adresse; der Termin zählt trotzdem als zu viel (ADR 0057)", () => {
+      const p = offer({ title: "Musikfüchse Krabbelgruppe", venueId: `${treff.id}-ort-unklar`, starts: fuerth.starts });
+      const s = scoreCase([], [p], [fuerth]);
+      expect([s.misplaced, s.sessions.predicted]).toEqual([0, 1]);
+    });
     it("ohne excluded 0; ein Angebot zählt einmal, auch bei mehreren Treffern", () => {
       expect(scoreCase([offer()], [offer()]).misplaced).toBe(0);
       const p = offer({ title: "Musikfüchse Krabbelgruppe" });
@@ -348,6 +353,13 @@ describe("scoreCase", () => {
       expect(row).toContain("; a 100/100");
       expect(row).not.toContain("a 100/100 fehlverortet");
     });
+  });
+
+  it("die Nummer eines unklaren Orts zählt nicht, ein anderer Ort schon", () => {
+    const at = (venueId: string) => [offer({ venueId, starts: ["2026-10-14T10:00:00+02:00"] })];
+    const wanted = at(`${treff.id}-ort-unklar`);
+    expect(scoreCase(wanted, at(`${treff.id}-ort-unklar-2`)).sessions.matched).toBe(1);
+    expect(scoreCase(wanted, at(VENUE)).sessions.matched).toBe(0);
   });
 
   it("keine erwarteten Termine (Falle): jeder vorhergesagte Termin ist falsch positiv", () => {

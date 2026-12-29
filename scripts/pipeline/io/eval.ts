@@ -8,7 +8,7 @@ import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } 
 import { join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
 import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
-import type { Anbieter } from "../../../src/domain/schema.ts";
+import type { Anbieter, Provider } from "../../../src/domain/schema.ts";
 import { addMonths, fromBerlinLocal } from "../../../src/domain/time.ts";
 import {
   type CaseResult,
@@ -24,6 +24,7 @@ import {
 } from "../lib/eval-score.ts";
 import type { CallRecord, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import type { LookUp } from "../lib/found-places.ts";
+import { eventsIn } from "../lib/moves.ts";
 import { passagesOf } from "../lib/passages.ts";
 import { createPlaceBook } from "../lib/place-book.ts";
 import { isV2, type UnitState } from "../lib/raw.ts";
@@ -117,13 +118,13 @@ export async function runEval(o: {
     for (let c = queue.shift(); c && !signal.aborted; c = queue.shift()) {
       const { input, expected } = c;
       const freeDays = await freeDaysFor(input.today, networkOf(input.catalog.region));
-      const { answer, calls } = await extractUnits(c, o.extractor, signal, freeDays);
+      const { answer, calls, provider } = await extractUnits(c, o.extractor, signal, freeDays);
       if (answer.kind === "abort") {
         abort = answer.abort;
         stop.abort();
         return;
       }
-      const run = scoreRun(c, answer, calls, freeDays, expected.window);
+      const run = scoreRun({ ...c, provider }, answer, calls, freeDays, expected.window);
       results.push(run);
       o.onCase?.(run);
     }
@@ -159,7 +160,8 @@ export function contextsOf({ name, input }: LoadedCase, freeDays: Record<string,
 
 /**
  * Der Katalogauszug eines Falls nennt alle richtigen Orte (Plan 0077). Jeder andere liegt für ihn weit weg, ohne Netz:
- * So prüft die Falle `fremder-ort`, dass dort nichts gefunden wird.
+ * So prüft die Falle `fremder-ort`, dass dort nichts gefunden wird. Mit voller Anschrift entfällt ein Angebot, sonst steht
+ * es am unklaren Ort (ADR 0057).
  */
 const elsewhere: LookUp = async (place) => ({
   kind: "treffer",
@@ -176,8 +178,11 @@ async function extractUnits(
   extractor: Extractor,
   signal: AbortSignal,
   freeDays: Record<string, string>,
-): Promise<{ answer: CaseAnswer; calls: CallRecord[] }> {
-  const { today } = c.input;
+): Promise<{ answer: CaseAnswer; calls: CallRecord[]; provider: Provider }> {
+  const { today, catalog } = c.input;
+  if (catalog.role !== "anbieter") throw new Error(`${c.name}: Katalogeintrag ist kein Anbieter`);
+  const places = createPlaceBook({ provider: catalog, places: [], lookUp: elsewhere, today });
+  const horizon = { from: today, to: addMonths(today, 12) };
   const calls: CallRecord[] = [];
   const parts: UnitEvents[] = [];
   const add = (id: string, next: UnitState) =>
@@ -193,23 +198,31 @@ async function extractUnits(
       continue;
     }
     const pageUrls = unit.pages.map((p) => p.url);
-    const places = createPlaceBook({ provider, places: [], lookUp: elsewhere, today });
     const { outcome, calls: own } = await extractor(
       { provider, excerpt, text, places, candidates: unit.candidates.length, pageUrls, today, known: plan.known },
       signal,
     );
     calls.push(...own.map((call) => ({ ...call, unit: id })));
-    const applied = applyOutcome(ctx, plan, outcome);
-    if (applied.kind === "abort") return { answer: applied, calls };
+    const around = {
+      before: eventsIn(ctx.prev ? [ctx.prev] : []),
+      others: parts.flatMap((p) => p.events),
+      window: { ...horizon, freeDays },
+    };
+    const settled = outcome.kind === "ok" ? { ...outcome, events: places.assign(outcome.events, around) } : outcome;
+    const applied = applyOutcome(ctx, plan, settled);
+    if (applied.kind === "abort") return { answer: applied, calls, provider: places.provider() };
     if (applied.result !== "extrahiert")
-      return { answer: { kind: "fehler", reason: `${id}: ${applied.next.reason ?? applied.result}` }, calls };
+      return {
+        answer: { kind: "fehler", reason: `${id}: ${applied.next.reason ?? applied.result}` },
+        calls,
+        provider: places.provider(),
+      };
     add(id, applied.next);
     if (outcome.kind === "ok") {
       warnings.push(...(outcome.warnings ?? []));
       models.add(outcome.model);
     }
   }
-  const horizon = { from: today, to: addMonths(today, 12) };
   const matched = matchUnits(parts, { horizon, freeDays });
   const merged = mergeParts(
     matched.units.map((u) => u.events),
@@ -223,11 +236,12 @@ async function extractUnits(
       ...(warnings.length > 0 ? { warnings } : {}),
     },
     calls,
+    provider: places.provider(),
   };
 }
 
 function scoreRun(
-  c: LoadedCase,
+  c: LoadedCase & { /** mit den Orten, die der Fall fand */ provider: Provider },
   answer: Exclude<CaseAnswer, { kind: "abort" }>,
   calls: CaseResult["calls"],
   freeDays: Record<string, string>,
@@ -247,7 +261,7 @@ function scoreRun(
     };
   const built = predictOffers({
     events: answer.events,
-    provider: c.input.catalog,
+    provider: c.provider,
     today: c.input.today,
     freeDays,
     window,

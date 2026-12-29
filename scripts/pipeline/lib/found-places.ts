@@ -4,7 +4,7 @@
  */
 import { haversineMeters, inBounds } from "../../../src/domain/geo.ts";
 import { slug } from "../../../src/domain/ids.ts";
-import { REGION_IDS, REGIONS, territoryStatus } from "../../../src/domain/regions.ts";
+import { REGION_IDS, REGIONS, territoryStatus, townsOf } from "../../../src/domain/regions.ts";
 import type { Anbieter, Venue } from "../../../src/domain/schema.ts";
 import { daysBetween } from "../../../src/domain/time.ts";
 import { normalizeAddress, ROOM, sameStreetAddress } from "./address.ts";
@@ -23,8 +23,10 @@ export type Placement =
   | { kind: "ort"; venueId: string }
   /** Seine Lage ist noch offen */
   | { kind: "wartet"; venueId: string }
-  /** außerhalb des Gebiets; `isSure` nur mit voller Anschrift, ein gleichnamiges Haus gibt es auch anderswo */
-  | { kind: "draussen"; isSure: boolean };
+  /** Er lässt sich nicht zuordnen; `name` steht so auf der Seite und dient nur der Anzeige */
+  | { kind: "unklar"; name?: string }
+  /** sicher außerhalb des Gebiets: nur mit voller Anschrift, ein gleichnamiges Haus gibt es auch anderswo */
+  | { kind: "draussen" };
 
 /** Treffer des Geocoders (`GeoOutcome`), soweit er hier zählt */
 export type Lookup =
@@ -67,7 +69,7 @@ interface Parts {
   name?: string | undefined;
 }
 const TOWNS = new Set(
-  Object.values(REGIONS).flatMap((r) => [r.name, ...r.territory.municipalities].map((town) => town.toLowerCase())),
+  Object.values(REGIONS).flatMap((r) => [r.name, ...townsOf(r.territory)].map((town) => town.toLowerCase())),
 );
 function partsOf(stated: StatedPlace): Parts {
   const parts = normalizeAddress(stated.address ?? "");
@@ -126,6 +128,19 @@ export function evidencedPlace(stated: StatedPlace, source: string): StatedPlace
   return { ...(own.name ? { name: own.name } : {}), ...(address ? { address } : {}) };
 }
 
+/** Wie ein Ort ohne brauchbare Anschrift auf der Website heißt */
+export const shownName = (stated: StatedPlace): string | undefined => {
+  const { name, street } = partsOf(stated);
+  return name ?? street;
+};
+
+/**
+ * Steht die genannte Straße nicht da, wohl aber der Name, dient er nur der Anzeige (Plan 0086, E2), nie der Suche: Mit
+ * einer erfundenen Straße landete „Gemeindehaus, 90408 Nürnberg“ sonst am Gemeindehaus eines anderen Stadtteils.
+ */
+export const evidencedName = (stated: StatedPlace, source: string): string | undefined =>
+  has(source, partsOf(stated).name);
+
 /** Widersprechen sich Straßenname, Postleitzahl oder, wo eine fehlt, der Ort? */
 const isElsewhere = (a: Parts, b: Parts) =>
   (a.road !== undefined && b.street !== undefined && !plain(b.street).startsWith(plain(a.road))) ||
@@ -161,7 +176,12 @@ export function judgeHit(
   stated: StatedPlace,
   { geo }: Extract<Lookup, { kind: "treffer" }>,
   { region, venues }: Pick<Anbieter, "region" | "venues">,
-): { kind: "ort" } | { kind: "unpassend" } | { kind: "bekannt"; venue: Venue } | { kind: "draussen"; isSure: boolean } {
+):
+  | { kind: "ort" }
+  | { kind: "unpassend" }
+  | { kind: "bekannt"; venue: Venue }
+  /** `isSure` nur mit voller Anschrift */
+  | { kind: "draussen"; isSure: boolean } {
   const parts = partsOf(stated);
   const address = addressOf(parts);
   // Der Geocoder kennt manche Hausnummer nicht und nennt dann nur die Straße, oder eine gleichnamige in anderer Stadt
@@ -183,7 +203,7 @@ export function openPlace(
   providerId: string,
   stated: StatedPlace,
   o: { taken: ReadonlySet<string>; today: string },
-): FoundPlace | undefined {
+): (FoundPlace & { address: string }) | undefined {
   const parts = partsOf(stated);
   const name = parts.name ?? parts.street;
   const address = addressOf(parts) ?? [name, areaOf(parts)].filter(Boolean).join(", ");
@@ -210,7 +230,7 @@ export function locatedPlace(
   today: string,
 ): FoundPlace {
   const { street, postcode, city } = partsOf(place);
-  const isWhole = street && city && (postcode || !partsOf({ address: geo.display }).postcode);
+  const isWhole = place.address && street && city && (postcode || !partsOf({ address: geo.display }).postcode);
   const address = isWhole ? place.address : geo.display;
   const district = place.district ?? geo.district;
   return {

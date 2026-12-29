@@ -1,8 +1,10 @@
 # ADR 0057 – Ein unklarer Ort nimmt kein Angebot von der Website
 
-Status: **angenommen** (2026-12-29, mit Plan 0086, Etappe 1). Anlass ist die Vorgabe des Nutzers vom selben Tag: „Grundsätzlich sollte niemals ein gefundenes Event oder ein gefundener Kurs wegfallen, nur weil wir irgendwie den Ort nicht zuordnen können.“
+Status: **angenommen** (2026-12-29, mit Plan 0086, Etappe 1; Punkte 7 bis 10 am 2026-12-30 mit Etappe 2). Anlass ist die Vorgabe des Nutzers vom selben Tag: „Grundsätzlich sollte niemals ein gefundenes Event oder ein gefundener Kurs wegfallen, nur weil wir irgendwie den Ort nicht zuordnen können.“
 
 - **Ersetzt** Punkt 3 von ADR 0052 („Kein Ort ist besser als ein falscher“: Neues ohne Lage bleibt unsichtbar). Die übrigen Punkte gelten weiter.
+- **Ändert** ADR 0049, Punkt 5: Eine Anschrift, die der Katalog nicht kennt, ist kein Grund mehr zum Weglassen, nur eine auswärtige (Punkt 8).
+- **Ändert** ADR 0052, Punkt 4: Vom unklaren Ort zieht ein bekanntes Angebot sofort um (Punkt 10).
 - **Ergänzt** ADR 0026: In `data/offers.json` darf einem gefundenen Ort die Lage fehlen, einem Ort im Katalog nie.
 
 ## Kontext
@@ -17,6 +19,10 @@ Am 29.12.2026 warteten in drei Netzen Angebote an fünf Orten unsichtbar, weil d
 4. **Nur sicher außerhalb entfällt.** `ausserhalb` merkt sich der Lauf allein bei voller Anschrift mit Postleitzahl; ein unsicherer Treffer bleibt offen und wird nach 30 Tagen wieder gefragt. War das Angebot schon sichtbar, geht es in die Ruhe (ADR 0044), und der Bericht nennt es.
 5. **`site.json` führt sie in einem eigenen Feld** (`offersWithoutPlace`). Der Service Worker hält alte App-Stände vor, und die stürzten an einem Angebot ohne `geo` in `offers` ab. Wer beide Listen braucht, nimmt `allOffers`; nur Wegzeit und Linien nehmen `offers` allein.
 6. **Ein bekanntes Angebot bleibt an seinem Ort**, solange der neue offen ist (ADR 0052, Punkt 4). Das ID-Gate kennt dafür nur Orte mit Lage.
+7. **Belegt schon die Seite den Ort nicht, steht das Angebot an einem unklaren Ort** (`reason: "unklar"` in `places`): ohne Anschrift, mit dem Namen von der Seite oder „Ort beim Anbieter nachsehen“. Das gilt auch, wenn die Straße nicht in den Zeilen steht oder ein Treffer nur vielleicht außerhalb liegt. Der Lauf schlägt ihn nie nach und sucht ihn nicht im Katalog: „Gemeindehaus“ gibt es in jedem Stadtteil. Das lesende Modell erfährt nichts von unklaren Orten.
+8. **Auswärts heißt: Weder die Stadt noch die Postleitzahl gehört zu unseren Regionen** („90455 Kornburg“ gehört dazu). Dann entfällt das Angebot, auch ein bekanntes. Zum Landkreis Fürth zählen seine Gemeinden (`towns` in `src/domain/regions.ts`). Zu jeder anderen unbekannten Anschrift bleibt ein bekanntes Angebot an seinem Ort, ein neues kommt an den unklaren.
+9. **Jedes Angebot bekommt seinen eigenen unklaren Ort** (`<anbieter>-ort-unklar`, `-2` …). Der Ort gehört zum Schlüssel jedes Angebots; am selben verschmölzen zwei gleichnamige oder ähnlich betitelte still, oder der Build bräche ab. Die Nummer vergibt Code, sobald das Ergebnis einer Seite feststeht (`assignUnclearPlaces`, `scripts/pipeline/lib/unclear-places.ts`). Ist es dasselbe Angebot wie auf einer anderen Seite oder in der Lesung davor, übernimmt es dessen Ort und damit die ID, außer die Seiten nennen zwei verschiedene Namen.
+10. **An einen unklaren Ort zieht nichts um, von ihm weg geht es sofort**, auch an einen Ort, dessen Lage noch offen ist. Ein unklarer Ort bleibt nur im Zustand, solange ein Angebot auf ihn zeigt, und eine Nacht darüber hinaus, falls das ID-Gate die Lesung hält. Kennt ein Mensch ihn, kommt er wie jeder offene mit derselben ID in den Katalog (ADR 0052, Punkt 6).
 
 ## Alternativen
 
@@ -29,5 +35,7 @@ Am 29.12.2026 warteten in drei Netzen Angebote an fünf Orten unsichtbar, weil d
 
 - Nennt eine Seite nur den Namen eines Orts und liegt der außerhalb, kann das Angebot durchrutschen. Der Name steht dabei, und der Wächter nennt offene Orte ab der dritten Nacht (`ort`). Hilft das nicht, bekommt die Programmseite einen `hint`.
 - Fällt der Geocoder aus, fehlt nichts mehr. Neues steht dann eine Nacht lang ohne Lage da.
-- Was schon das Lesen verwirft, weil der Ort nicht belegt ist, fehlt weiter. Das regelt Etappe 2 von Plan 0086.
-- **Zurück geht es** mit einem Commit, der offene Orte im Build auslässt, auch die aus dem Vorstand; das Feld in `site.json` ist dann leer.
+- Was das Lesen früher wegen eines unbelegten Orts verwarf, kommt erst mit einer neuen Lesung der Seite zurück (`neu_lesen`).
+- Unklare Orte löst nur ein Mensch oder eine geänderte Seite: Der Bericht nennt die Titel der Angebote, der Wächter den Ort ab der dritten Nacht.
+- Steht ein Angebot auf einer Seite mit Ort und auf einer anderen ohne belegten, erscheint es zweimal.
+- **Zurück geht es** nicht mit einem Revert (ohne `"unklar"` im Schema wären die Rohdaten ungültig), sondern mit einem Commit, der offene Orte im Build auslässt, auch die aus dem Vorstand; das Feld in `site.json` ist dann leer.

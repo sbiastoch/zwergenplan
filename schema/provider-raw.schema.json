@@ -2742,7 +2742,8 @@
                 "enum": [
                   "ausfall",
                   "kein-treffer",
-                  "ausserhalb"
+                  "ausserhalb",
+                  "unklar"
                 ]
               },
               "lastTry": {
@@ -2759,7 +2760,6 @@
             "required": [
               "id",
               "name",
-              "address",
               "since"
             ],
             "additionalProperties": false

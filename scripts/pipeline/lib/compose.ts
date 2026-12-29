@@ -78,6 +78,15 @@ export interface Composed {
   notes: string[];
 }
 
+/** Orte ohne Anschrift für Angebote, deren Ort die Seite nicht belegt (ADR 0057); das Ortsbuch führt sie */
+export interface UnclearPlaces {
+  has(venueId: string): boolean;
+  /** Legt einen für ein Angebot an, mit dem Namen von der Seite, und nennt seine vorläufige ID */
+  add(name?: string): string;
+  /** Eine spätere Lesung nennt den Namen */
+  rename(venueId: string, name: string): void;
+}
+
 type Fields = Omit<RawEvent, "providerId" | "sourceUrl">;
 /** Was `settled` von einem Angebot liest */
 type Timed = Pick<RawEvent, "format" | "schedule" | "url">;
@@ -90,10 +99,12 @@ export interface ComposeContext extends Omit<ReadPage, "previous" | "text"> {
   details: string;
   /** Detailseiten, die darin fehlen */
   absent: AbsentDetails;
-  /** Orte des Anbieters, auch gefundene und offene */
+  /** Orte des Anbieters, auch gefundene und offene, ohne die unklaren */
   venues: readonly Venue[];
   /** davon die, deren Lage noch offen ist (Plan 0077, E4) */
   waiting?: ReadonlySet<string>;
+  /** Ohne sie, also ohne Ortsbuch, entfällt ein neues Angebot an einer Anschrift, die der Katalog nicht kennt */
+  unclear?: UnclearPlaces;
   /** Antwortet nur ein Teil der Seite? Was darin fehlt, steht vielleicht in einem anderen */
   isPart?: boolean;
 }
@@ -356,7 +367,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     fields: Fields,
     answer: Placed["answer"],
     said: Changes = {},
-    notHere?: "fremd" | "unbelegt",
+    isOutside = false,
   ): Placed[] => {
     const { schedule, ...changes } = said;
     const leaveOut = (reason: OtherReason, note: string): Placed[] => {
@@ -364,8 +375,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       if (answer) notes.push(`${label}: ${note}, entfällt`);
       return [];
     };
-    if (notHere === "fremd") return leaveOut("fremd", "findet außerhalb des Gebiets statt");
-    if (notHere && answer === "neu") return leaveOut("fremd", "nennt einen Ort, der nicht in seinen Zeilen steht");
+    if (isOutside) return leaveOut("fremd", "findet außerhalb des Gebiets statt");
     const link = changes.url ?? fields.url;
     const linked = { format: changes.format ?? fields.format, schedule: schedule ?? fields.schedule, url: link };
     const url = answer ? ownPage(label, linked, fields, source.origin(lines).sourceUrl) : link;
@@ -386,8 +396,10 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const venueId = isClear && !isTaken(changes.title ?? fields.title, stated) ? stated : fields.venueId;
     if (venueId !== fields.venueId) notes.push(`${label}: Ort nach seinen Zeilen ${venueId} statt ${fields.venueId}`);
     // Bekanntes behält seine Lage: An einen offenen Ort zieht es erst um, wenn dessen Lage feststeht (ADR 0057)
-    const next = changes.venueId ?? venueId;
-    const isWaiting = answer === "bekannt" && next !== fields.venueId && ctx.waiting?.has(next) === true;
+    // Vom unklaren Ort geht es gleich dorthin, dort hatte es keine
+    const isLost = ctx.unclear?.has(fields.venueId) === true;
+    const next = changes.venueId ?? (isLost ? changes.movingTo : undefined) ?? venueId;
+    const isWaiting = answer === "bekannt" && !isLost && next !== fields.venueId && ctx.waiting?.has(next) === true;
     const merged = {
       ...fields,
       ...changes,
@@ -395,7 +407,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       // Nennt die Antwort einen anderen Ort, ist der alte Umzug hinfällig
       movingTo: isWaiting
         ? next
-        : (changes.movingTo ?? (next !== fields.venueId || changes.venueId ? undefined : fields.movingTo)),
+        : isLost
+          ? undefined
+          : (changes.movingTo ?? (next !== fields.venueId || changes.venueId ? undefined : fields.movingTo)),
       // Neue Termine heben ein altes `openEnd` auf
       ...(schedule ? { schedule, openEnd: undefined } : {}),
       providerId: ctx.providerId,
@@ -441,12 +455,23 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const event = { ...evidenced, schedule: bounded, availability };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
-    const code = answer && unknownPlace(passageOf(lines), event.venueId, ctx.venues, ctx.provider);
-    if (code)
+    const address = answer && unknownPlace(passageOf(lines), event.venueId, ctx.venues, ctx.provider);
+    // Zu einem neuen am unklaren Ort hat die Antwort schon etwas gesagt
+    const isSettled = answer === "neu" && ctx.unclear?.has(event.venueId) === true;
+    if (address && !isSettled)
       unplaced.push(
-        `${label}: seine Zeilen nennen eine Anschrift mit ${code}, die zu keinem Ort in venues gehört; findet es dort statt, gehört sie nach place`,
+        `${label}: seine Zeilen nennen eine Anschrift mit ${address.code}, die zu keinem Ort in venues gehört; findet es dort statt, gehört sie nach place`,
       );
-    if (code) return leaveOut("fremd", `Postleitzahl ${code} gehört zu keinem Ort im Katalog`);
+    if (address?.isOutside) return leaveOut("fremd", `Postleitzahl ${address.code} liegt außerhalb des Gebiets`);
+    if (address && !isSettled) {
+      const note = `Postleitzahl ${address.code} gehört zu keinem Ort im Katalog`;
+      if (answer === "bekannt") notes.push(`${label}: ${note}, bleibt an seinem Ort`);
+      else if (!ctx.unclear) return leaveOut("fremd", note);
+      else {
+        notes.push(`${label}: ${note}, erscheint ohne Ort`);
+        event.venueId = ctx.unclear.add();
+      }
+    }
     const pause = answer ? pauseOf(isUnstated, parsed.data.schedule, bounded, all) : {};
     const isPlaced = changes.venueId !== undefined || changes.movingTo !== undefined || venueId !== fields.venueId;
     return [
@@ -463,8 +488,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     ];
   };
 
-  const farOff = (replies: ReadonlyArray<{ notHere?: "fremd" | "unbelegt" }>) =>
-    replies.length > 0 && replies.every((r) => r.notHere === "fremd") ? "fremd" : undefined;
+  const farOff = (replies: ReadonlyArray<{ isOutside?: true }>) =>
+    replies.length > 0 && replies.every((r) => r.isOutside);
   const placedAs = (event: RawEvent, index: number): Placed[] => {
     const label = knownLabel(index, titles);
     const { replies, told, standsAt } = standOf(index);
@@ -504,9 +529,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const byIndex = reading.events.map(placedAs);
 
   const read = answers.map((a) =>
-    a.events.flatMap(({ fields, lines, notHere }, i): Placed[] => {
+    a.events.flatMap(({ fields, lines, isOutside }, i): Placed[] => {
       const label = newLabel(i, fields.title);
-      if (!isMixUp(lines)) return place(label, lines, fields, "neu", withDates(fields, {}, lines), notHere);
+      if (!isMixUp(lines)) return place(label, lines, fields, "neu", withDates(fields, {}, lines), isOutside);
       notes.push(`${label}: steht nur in Zeilen bekannter Angebote, entfällt`);
       return [];
     }),
@@ -514,7 +539,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
 
   /**
    * Hält das Modell ein sichtbares Angebot für neu, weil es seinen Ort jetzt anders liest, und ist dieser noch offen,
-   * verlöre es bis dahin seinen Punkt auf der Karte (Plan 0077, E4; ADR 0057). Es bleibt am alten Ort und zieht später um
+   * verlöre es bis dahin seinen Punkt auf der Karte (Plan 0077, E4; ADR 0057). Es bleibt am alten Ort und zieht später
+   * um. An einen unklaren zieht es nie, von einem unklaren sofort; steht es an einem, entscheidet `assignUnclearPlaces`
    */
   const window = { from: today, to, freeDays: ctx.freeDays };
   const taken = new Set<Placed>();
@@ -526,14 +552,23 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     if (placed.length > 0 || !old || !isGone || state?.kind === "unveraendert") return placed;
     const again = read
       .flat()
-      .find((o) => ctx.waiting?.has(o.event.venueId) && !taken.has(o) && isSameOffer(old, o.event, window));
+      .find(
+        (o) =>
+          !ctx.unclear?.has(old.venueId) &&
+          (ctx.unclear?.has(o.event.venueId) || ctx.waiting?.has(o.event.venueId)) &&
+          !taken.has(o) &&
+          isSameOffer(old, o.event, window),
+      );
     if (!again) return placed;
     taken.add(again);
-    const { venueId: movingTo } = again.event;
+    const isUnclear = ctx.unclear?.has(again.event.venueId);
+    const movingTo = isUnclear ? old.movingTo : again.event.venueId;
+    const why = isUnclear ? "denn sein neuer Ort ist unklar" : "bis die Lage des neuen Orts feststeht";
     const at = missing.indexOf(index);
     if (at >= 0) missing.splice(at, 1);
-    notes.push(`${again.label}: ist ${knownLabel(index, titles)}, bleibt dort, bis die Lage des neuen Orts feststeht`);
-    return [{ ...again, event: { ...again.event, venueId: old.venueId, movingTo }, answer: "bekannt", isPlaced: true }];
+    notes.push(`${again.label}: ist ${knownLabel(index, titles)}, bleibt dort, ${why}`);
+    const event = { ...again.event, venueId: old.venueId, ...(movingTo ? { movingTo } : {}) };
+    return [{ ...again, event, answer: "bekannt", isPlaced: true }];
   });
   const known = kept.flat();
   const found = kept.flatMap((placed, index) => (placed.length > 0 ? [index] : []));

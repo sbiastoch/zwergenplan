@@ -1,7 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { evidencedPlace, isDue, knownVenue, type LookUp, type Lookup, type StatedPlace } from "./found-places.ts";
+import {
+  evidencedName,
+  evidencedPlace,
+  isDue,
+  knownVenue,
+  type LookUp,
+  type Lookup,
+  type StatedPlace,
+} from "./found-places.ts";
 import { createPlaceBook } from "./place-book.ts";
 import type { FoundPlace } from "./raw.ts";
 
@@ -95,6 +103,17 @@ describe("evidencedPlace", () => {
   });
 });
 
+describe("evidencedName: nur zur Anzeige (Plan 0086, E2)", () => {
+  it.each([
+    ["Straße unbelegt, Name belegt", KITA, "PEKiP, Kita Linde", "Kita Linde"],
+    ["nichts belegt", KITA, "PEKiP im Haus", undefined],
+    ["ohne Namen", { address: "Lindenweg 4" }, "PEKiP, Kita Linde", undefined],
+  ])("%s", (_, stated, source, expected) => {
+    expect(evidencedPlace(stated, source)).toBeUndefined();
+    expect(evidencedName(stated, source)).toBe(expected);
+  });
+});
+
 describe("knownVenue", () => {
   it.each([
     ["gleiche Anschrift, anderer Name", { name: "Saal", address: "Winterstr. 22-24, 90431 Nürnberg" }, "gemeinde"],
@@ -112,6 +131,7 @@ describe("knownVenue", () => {
 });
 
 describe("Ortsbuch", () => {
+  const open = { id: KITA_ID, ...KITA, since: "2026-10-01" };
   it("legt einen gefundenen Ort an und fragt für den nächsten Kurs dort nicht noch einmal", async () => {
     const b = book(hit());
     expect(await b.place(KITA)).toEqual({ kind: "ort", venueId: KITA_ID });
@@ -145,8 +165,40 @@ describe("Ortsbuch", () => {
   it("nennt einen Ort in Erlangen draußen, sicher nur mit voller Anschrift", async () => {
     const far = { municipality: "Erlangen", lat: 49.59, lon: 11.0, display: "Schulweg 2, 91052 Erlangen" };
     const b = book(hit(far));
-    expect(await b.place({ address: far.display })).toEqual({ kind: "draussen", isSure: true });
-    expect(await b.place({ name: "Therapiebad" })).toEqual({ kind: "draussen", isSure: false });
+    expect(await b.place({ address: far.display })).toEqual({ kind: "draussen" });
+    expect(await b.place({ name: "Therapiebad" })).toEqual({ kind: "unklar", name: "Therapiebad" });
+    expect(await b.place({ address: "Schulweg 2" })).toEqual({ kind: "unklar", name: "Schulweg 2" });
+    expect(b.entries(new Set())).toEqual([]);
+  });
+
+  it("findet zu „Saal“ nichts Brauchbares und fragt auch nicht", async () => {
+    const b = book(hit());
+    expect(await b.place({ name: "Saal" })).toEqual({ kind: "unklar", name: "Saal" });
+    expect(b.lookUp).not.toHaveBeenCalled();
+    expect(b.notes()).toEqual(["Ort nicht zuzuordnen: Saal"]);
+  });
+
+  it("sicher außerhalb gemerkt und wieder genannt, bleibt er draußen", async () => {
+    const b = book(hit(), [{ ...open, reason: "ausserhalb", lastTry: "2026-10-04" }]);
+    expect(await b.place(KITA)).toEqual({ kind: "draussen" });
+    expect(b.lookUp).not.toHaveBeenCalled();
+  });
+
+  it("ein unklarer Ort: nur die Prüfung kennt ihn, gesucht wird er nie", async () => {
+    const id = "familientreff-beispiel-ort-unklar";
+    const unclear: FoundPlace = { id, name: KITA.name, since: "2026-01-01", reason: "unklar", lastTry: "2026-01-01" };
+    const b = book({ kind: "kein-treffer" }, [unclear]);
+    expect((await b.retry(new Set([id]))).ready).toEqual(new Set());
+    expect(b.lookUp).not.toHaveBeenCalled();
+    expect(b.provider().venues.map((v) => v.id)).toEqual(["haupt", "gemeinde", id]);
+    expect(b.providerForModel().venues.map((v) => v.id)).toEqual(["haupt", "gemeinde"]);
+    expect([b.unclear.has(id), b.unclear.has("haupt"), b.waiting().size]).toEqual([true, false, 0]);
+    // Wer denselben Namen belegt nennt, bekommt einen eigenen Eintrag, der sich nachschlagen lässt
+    expect(await b.place({ name: KITA.name })).toEqual({
+      kind: "wartet",
+      venueId: "familientreff-beispiel-kita-linde",
+    });
+    expect(b.entries(new Set([id])).map((p) => p.id)).toEqual([id]);
     expect(b.entries(new Set())).toEqual([]);
   });
 
@@ -164,7 +216,6 @@ describe("Ortsbuch", () => {
     expect(other).toEqual({ kind: "ort", venueId: `${KITA_ID}-2` });
   });
 
-  const open = { id: KITA_ID, ...KITA, since: "2026-10-01" };
   it("fragt offene nur nach, wenn sie fällig sind und jemand auf sie zeigt", async () => {
     const place: FoundPlace = { ...open, reason: "ausfall", lastTry: "2026-10-04" };
     const idle = book(hit(), [place]);
@@ -183,6 +234,7 @@ describe("Ortsbuch", () => {
     ["kein-treffer", "2026-09-10", false],
     ["kein-treffer", "2026-09-05", true],
     ["ausserhalb", "2026-01-01", false],
+    ["unklar", "2026-01-01", false],
   ] as const)("fällig: %s vom %s → %s", (reason, lastTry, expected) => {
     expect(isDue({ ...open, reason, lastTry }, TODAY)).toBe(expected);
   });

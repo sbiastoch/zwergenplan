@@ -4,7 +4,7 @@
  */
 import { type KnownReply, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { detailOf } from "./details.ts";
-import { evidencedPlace, type StatedPlace } from "./found-places.ts";
+import { evidencedName, evidencedPlace, type Placement, type StatedPlace } from "./found-places.ts";
 import type { PlaceBook } from "./place-book.ts";
 import type { Reading } from "./reading.ts";
 
@@ -18,14 +18,20 @@ export async function settlePlaces(
   if (!book) return { answer, complaints };
   const titles = reading.events.map((e) => e.title);
 
-  const settle = async (label: string, place: StatedPlace, lines: readonly number[], url: string) => {
+  const settle = async (
+    label: string,
+    place: StatedPlace,
+    lines: readonly number[],
+    url: string,
+  ): Promise<Placement> => {
     const source = [...lines.map((n) => reading.lines[n - 1]?.text ?? ""), detailOf(details, url) ?? ""].join("\n");
     const stated = evidencedPlace(place, source);
     if (stated) return book.place(stated);
     complaints.push(
       `${label}: place steht weder in seinen Zeilen noch auf seiner Detailseite; fehlt in lines die Zeile, die den Ort nennt, gehört sie dazu, sonst entfällt place`,
     );
-    return undefined;
+    const name = evidencedName(place, source);
+    return { kind: "unklar", ...(name ? { name } : {}) };
   };
 
   const events: Array<ReadAnswer["events"][number]> = [];
@@ -36,9 +42,13 @@ export async function settlePlaces(
       continue;
     }
     const at = await settle(newLabel(i, rest.fields.title), place, rest.lines, rest.fields.url);
-    if (!at) events.push({ ...rest, notHere: "unbelegt" });
-    else if (at.kind === "draussen") events.push({ ...rest, notHere: "fremd" });
-    else events.push({ ...rest, fields: { ...rest.fields, venueId: at.venueId } });
+    if (at.kind === "draussen") {
+      events.push({ ...rest, isOutside: true });
+      continue;
+    }
+    // Ohne klaren Ort fällt nichts weg (ADR 0057)
+    const venueId = at.kind === "unklar" ? book.unclear.add(at.name) : at.venueId;
+    events.push({ ...rest, fields: { ...rest.fields, venueId } });
   }
 
   const known = new Map<number, KnownReply>();
@@ -52,10 +62,11 @@ export async function settlePlaces(
     const { venueId: _, ...changes } = rest.changes;
     const url = changes.url ?? reading.events[index]?.url ?? "";
     const at = await settle(knownLabel(index, titles), place, rest.lines, url);
-    if (at?.kind === "ort") known.set(index, { ...rest, changes: { ...changes, venueId: at.venueId } });
-    else if (at?.kind === "wartet") known.set(index, { ...rest, changes: { ...changes, movingTo: at.venueId } });
+    if (at.kind === "unklar" && at.name) book.unclear.rename(reading.events[index]?.venueId ?? "", at.name);
+    if (at.kind === "ort") known.set(index, { ...rest, changes: { ...changes, venueId: at.venueId } });
+    else if (at.kind === "wartet") known.set(index, { ...rest, changes: { ...changes, movingTo: at.venueId } });
     // Ein bekanntes Angebot bleibt, wo es ist, wenn der neue Ort nicht sicher ist
-    else known.set(index, { ...rest, changes, ...(at?.kind === "draussen" && at.isSure ? { notHere: "fremd" } : {}) });
+    else known.set(index, { ...rest, changes, ...(at.kind === "draussen" ? { isOutside: true as const } : {}) });
   }
   return { answer: { ...answer, events, known }, complaints };
 }

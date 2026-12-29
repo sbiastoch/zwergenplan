@@ -8,6 +8,7 @@ import { CASE_KINDS, TRAPS } from "../lib/eval-score.ts";
 import type { CallRecord, ExtractInput, Extractor } from "../lib/extract.ts";
 import { applyOutcome, planRefresh } from "../lib/refresh.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
+import { unclearId } from "../lib/unclear-places.ts";
 import { contextsOf, type LoadedCase, loadCases, runEval, writeEval } from "./eval.ts";
 
 const tmpDirs: string[] = [];
@@ -160,6 +161,30 @@ describe("Eval-Lauf", () => {
   });
 });
 
+describe("Orte, die der Fall nicht kennt (Plan 0086)", () => {
+  it("mit fremder Anschrift entfällt ein Angebot, nur mit Namen steht es am unklaren Ort", async () => {
+    const settled: unknown[] = [];
+    const extractor: Extractor = async ({ places }) => {
+      if (!places) throw new Error("Ortsbuch fehlt");
+      const named = await places.place({ name: "Therapiebad" });
+      settled.push(await places.place({ address: "Seeweg 4, 91052 Erlangen" }), named);
+      const venueId = places.unclear.add(named.kind === "unklar" ? named.name : undefined);
+      return { outcome: okOutcome([{ ...krabbeltreff, venueId }], "fake"), calls: [] };
+    };
+    const run = await runEval({
+      cases: loadCases(["a-2026-10-11"], caseDir()),
+      extractor,
+      signal: new AbortController().signal,
+      concurrency: 1,
+      freeDaysFor: async () => ({}),
+    });
+    expect(settled).toEqual([{ kind: "draussen" }, { kind: "unklar", name: "Therapiebad" }]);
+    expect(run.results.map((r) => [r.outcome, r.predicted.map((o) => o.venueId)])).toEqual([
+      ["ok", [unclearId("familientreff-beispiel", 1)]],
+    ]);
+  });
+});
+
 /**
  * Die eingefrorenen Fälle selbst (Plan 0032, E9): Biome nimmt evals/cases aus, also prüft dieser Test Schema und
  * Invarianten, bevor ein bezahlter Eval-Lauf daran scheitert.
@@ -178,7 +203,9 @@ describe("evals/cases", () => {
     expect(name.startsWith(`${c.input.providerId}-`)).toBe(true);
     expect(c.input.catalog.id).toBe(c.input.providerId);
     expect(c.expected.window.from).toBe(c.input.today);
-    const venues = c.input.catalog.role === "anbieter" ? c.input.catalog.venues.map((v) => v.id) : [];
+    const inCatalog = c.input.catalog.role === "anbieter" ? c.input.catalog.venues.map((v) => v.id) : [];
+    // Nennt die Seite nur einen Namen, ist der Ort für das Eval unklar (Plan 0086, E3)
+    const venues = [...inCatalog, unclearId(c.input.providerId, 1)];
     for (const o of c.expected.offers) {
       expect(venues, o.title).toContain(o.venueId);
       for (const s of o.starts) {
