@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { evidencedPlace, isDue, knownVenue, type LookUp, type Lookup } from "./found-places.ts";
+import { evidencedPlace, isDue, knownVenue, type LookUp, type Lookup, type StatedPlace } from "./found-places.ts";
 import { createPlaceBook } from "./place-book.ts";
 import type { FoundPlace } from "./raw.ts";
 
@@ -46,6 +46,14 @@ describe("evidencedPlace", () => {
       { name: "Kita Linde", address: "Lindenweg 4" },
     ],
     ["Hausnummer geht weiter", { address: "Lindenweg 4" }, "Lindenweg 45", undefined],
+    // „ü“ ist für `\b` kein Buchstabe: Der Anfang der Stadt galt als Zusatz zur Hausnummer, „1n“
+    ...["Nürnberg", "Fürth", "Düsseldorf"].map((city): [string, StatedPlace, string, StatedPlace] => [
+      `${city} gleich hinter der Hausnummer`,
+      { name: "Kita Linde", address: `Lindenweg 1, ${city}` },
+      `in der Kita Linde, Lindenweg 1 ${city} am Sonntag`,
+      { name: "Kita Linde", address: `Lindenweg 1, ${city}` },
+    ]),
+    ["Zusatz mit Leerzeichen", { address: "Lindenweg 4a" }, "Lindenweg 4 a, Hof", { address: "Lindenweg 4a" }],
     [
       "Ortstyp vor der Straße",
       { address: "Turnhalle Lindenweg 4" },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:25:24+01:00",
+  "generatedAt": "2026-12-29T22:56:24+01:00",
   "horizon": {
     "from": "2026-12-29",
     "to": "2027-12-29"
@@ -21,7 +21,7 @@
       "availability": {
         "status": "warteliste",
         "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -93,7 +93,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -165,7 +165,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -238,7 +238,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -489,7 +489,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -735,7 +735,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -981,7 +981,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1232,7 +1232,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1478,7 +1478,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1727,7 +1727,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1976,7 +1976,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2227,7 +2227,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2473,7 +2473,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2721,7 +2721,7 @@
       "availability": {
         "status": "warteliste",
         "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -2794,7 +2794,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch 2 Plätze frei; Anmeldung über den Buchen-Button",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -2841,7 +2841,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar über den Buchen-Button; keine Platzangabe",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -2888,7 +2888,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
@@ -3135,7 +3135,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
@@ -3387,7 +3387,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -3641,7 +3641,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -3890,7 +3890,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -3940,7 +3940,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -3973,7 +3973,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4006,7 +4006,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4039,7 +4039,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4072,7 +4072,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4104,7 +4104,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4193,7 +4193,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4282,7 +4282,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4360,7 +4360,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4393,7 +4393,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4426,7 +4426,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4458,7 +4458,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4547,7 +4547,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4637,7 +4637,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4670,7 +4670,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4703,7 +4703,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4736,7 +4736,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4769,7 +4769,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4802,7 +4802,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4835,7 +4835,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4868,7 +4868,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -4900,7 +4900,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4989,7 +4989,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5079,7 +5079,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5112,7 +5112,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5144,7 +5144,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5234,7 +5234,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5323,7 +5323,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5401,7 +5401,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5434,7 +5434,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5467,7 +5467,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5500,7 +5500,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5533,7 +5533,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5566,7 +5566,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5599,7 +5599,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5632,7 +5632,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5665,7 +5665,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5698,7 +5698,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5731,7 +5731,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5763,7 +5763,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5852,7 +5852,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5942,7 +5942,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -5975,7 +5975,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6008,7 +6008,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6086,7 +6086,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6176,7 +6176,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6209,7 +6209,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6241,7 +6241,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6319,7 +6319,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6352,7 +6352,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6385,7 +6385,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6418,7 +6418,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6452,7 +6452,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6523,7 +6523,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6586,7 +6586,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6648,7 +6648,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6677,7 +6677,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6707,7 +6707,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6737,7 +6737,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Anmeldung nötig",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.efg-ol.de/termine/489-krabbelgruppe",
       "sourceUrl": "https://www.efg-ol.de/termine/489-krabbelgruppe",
@@ -6977,7 +6977,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
       "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
@@ -7211,522 +7211,6 @@
       "listedAt": "2026-12-29T22:15:12+01:00"
     },
     {
-      "id": "7dga7vml",
-      "providerId": "musik-mit-wiebke",
-      "venueId": "musik-mit-wiebke",
-      "title": "Eltern-Kind-Singen (3–9 Monate, dienstags 10:30)",
-      "summary": "Gemeinsam singen und musizieren mit Lied- und Spielideen zur Bindungsförderung in entspannter Runde. Einstieg jederzeit möglich; die Seite nennt als letzten Starttermin den 21.04.2026.",
-      "category": "musik",
-      "topics": [
-        "musik",
-        "singen",
-        "eltern-kind-gruppe"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über das Kurs-System der Website (Anfrage)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
-      },
-      "url": "https://www.musikmitwiebke.de/",
-      "sourceUrl": "https://www.musikmitwiebke.de/",
-      "sessions": [
-        {
-          "start": "2026-12-29T10:30:00+01:00",
-          "end": "2026-12-29T11:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-05T10:30:00+01:00",
-          "end": "2027-01-05T11:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-12T10:30:00+01:00",
-          "end": "2027-01-12T11:15:00+01:00"
-        },
-        {
-          "start": "2027-01-19T10:30:00+01:00",
-          "end": "2027-01-19T11:15:00+01:00"
-        },
-        {
-          "start": "2027-01-26T10:30:00+01:00",
-          "end": "2027-01-26T11:15:00+01:00"
-        },
-        {
-          "start": "2027-02-02T10:30:00+01:00",
-          "end": "2027-02-02T11:15:00+01:00",
-          "maybeOff": "Halbjahresferien"
-        },
-        {
-          "start": "2027-02-09T10:30:00+01:00",
-          "end": "2027-02-09T11:15:00+01:00"
-        },
-        {
-          "start": "2027-02-16T10:30:00+01:00",
-          "end": "2027-02-16T11:15:00+01:00"
-        },
-        {
-          "start": "2027-02-23T10:30:00+01:00",
-          "end": "2027-02-23T11:15:00+01:00"
-        },
-        {
-          "start": "2027-03-02T10:30:00+01:00",
-          "end": "2027-03-02T11:15:00+01:00"
-        },
-        {
-          "start": "2027-03-09T10:30:00+01:00",
-          "end": "2027-03-09T11:15:00+01:00"
-        },
-        {
-          "start": "2027-03-16T10:30:00+01:00",
-          "end": "2027-03-16T11:15:00+01:00"
-        },
-        {
-          "start": "2027-03-23T10:30:00+01:00",
-          "end": "2027-03-23T11:15:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-30T10:30:00+02:00",
-          "end": "2027-03-30T11:15:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-06T10:30:00+02:00",
-          "end": "2027-04-06T11:15:00+02:00"
-        },
-        {
-          "start": "2027-04-13T10:30:00+02:00",
-          "end": "2027-04-13T11:15:00+02:00"
-        },
-        {
-          "start": "2027-04-20T10:30:00+02:00",
-          "end": "2027-04-20T11:15:00+02:00"
-        },
-        {
-          "start": "2027-04-27T10:30:00+02:00",
-          "end": "2027-04-27T11:15:00+02:00"
-        },
-        {
-          "start": "2027-05-04T10:30:00+02:00",
-          "end": "2027-05-04T11:15:00+02:00"
-        },
-        {
-          "start": "2027-05-11T10:30:00+02:00",
-          "end": "2027-05-11T11:15:00+02:00"
-        },
-        {
-          "start": "2027-05-18T10:30:00+02:00",
-          "end": "2027-05-18T11:15:00+02:00",
-          "maybeOff": "Pfingstferien"
-        },
-        {
-          "start": "2027-05-25T10:30:00+02:00",
-          "end": "2027-05-25T11:15:00+02:00"
-        },
-        {
-          "start": "2027-06-01T10:30:00+02:00",
-          "end": "2027-06-01T11:15:00+02:00"
-        },
-        {
-          "start": "2027-06-08T10:30:00+02:00",
-          "end": "2027-06-08T11:15:00+02:00"
-        },
-        {
-          "start": "2027-06-15T10:30:00+02:00",
-          "end": "2027-06-15T11:15:00+02:00"
-        },
-        {
-          "start": "2027-06-22T10:30:00+02:00",
-          "end": "2027-06-22T11:15:00+02:00"
-        },
-        {
-          "start": "2027-06-29T10:30:00+02:00",
-          "end": "2027-06-29T11:15:00+02:00"
-        },
-        {
-          "start": "2027-07-06T10:30:00+02:00",
-          "end": "2027-07-06T11:15:00+02:00"
-        },
-        {
-          "start": "2027-07-13T10:30:00+02:00",
-          "end": "2027-07-13T11:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-20T10:30:00+02:00",
-          "end": "2027-07-20T11:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-27T10:30:00+02:00",
-          "end": "2027-07-27T11:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-03T10:30:00+02:00",
-          "end": "2027-08-03T11:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-10T10:30:00+02:00",
-          "end": "2027-08-10T11:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-17T10:30:00+02:00",
-          "end": "2027-08-17T11:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-24T10:30:00+02:00",
-          "end": "2027-08-24T11:15:00+02:00"
-        },
-        {
-          "start": "2027-08-31T10:30:00+02:00",
-          "end": "2027-08-31T11:15:00+02:00"
-        },
-        {
-          "start": "2027-09-07T10:30:00+02:00",
-          "end": "2027-09-07T11:15:00+02:00"
-        },
-        {
-          "start": "2027-09-14T10:30:00+02:00",
-          "end": "2027-09-14T11:15:00+02:00"
-        },
-        {
-          "start": "2027-09-21T10:30:00+02:00",
-          "end": "2027-09-21T11:15:00+02:00"
-        },
-        {
-          "start": "2027-09-28T10:30:00+02:00",
-          "end": "2027-09-28T11:15:00+02:00"
-        },
-        {
-          "start": "2027-10-05T10:30:00+02:00",
-          "end": "2027-10-05T11:15:00+02:00"
-        },
-        {
-          "start": "2027-10-12T10:30:00+02:00",
-          "end": "2027-10-12T11:15:00+02:00"
-        },
-        {
-          "start": "2027-10-19T10:30:00+02:00",
-          "end": "2027-10-19T11:15:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-26T10:30:00+02:00",
-          "end": "2027-10-26T11:15:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-02T10:30:00+01:00",
-          "end": "2027-11-02T11:15:00+01:00"
-        },
-        {
-          "start": "2027-11-09T10:30:00+01:00",
-          "end": "2027-11-09T11:15:00+01:00"
-        },
-        {
-          "start": "2027-11-16T10:30:00+01:00",
-          "end": "2027-11-16T11:15:00+01:00"
-        },
-        {
-          "start": "2027-11-23T10:30:00+01:00",
-          "end": "2027-11-23T11:15:00+01:00"
-        },
-        {
-          "start": "2027-11-30T10:30:00+01:00",
-          "end": "2027-11-30T11:15:00+01:00"
-        },
-        {
-          "start": "2027-12-07T10:30:00+01:00",
-          "end": "2027-12-07T11:15:00+01:00"
-        },
-        {
-          "start": "2027-12-14T10:30:00+01:00",
-          "end": "2027-12-14T11:15:00+01:00"
-        },
-        {
-          "start": "2027-12-21T10:30:00+01:00",
-          "end": "2027-12-21T11:15:00+01:00"
-        },
-        {
-          "start": "2027-12-28T10:30:00+01:00",
-          "end": "2027-12-28T11:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "156 Euro (12 Termine)",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 9
-      }
-    },
-    {
-      "id": "49vqhtb4",
-      "providerId": "musik-mit-wiebke",
-      "venueId": "musik-mit-wiebke",
-      "title": "Eltern-Kind-Singen (ab 9 Monate, dienstags 09:30)",
-      "summary": "Gemeinsam singen und musizieren mit Lied- und Spielideen zur Bindungsförderung in entspannter Runde. Einstieg jederzeit möglich; die Seite nennt als letzten Starttermin den 21.04.2026.",
-      "category": "musik",
-      "topics": [
-        "musik",
-        "singen",
-        "eltern-kind-gruppe"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über das Kurs-System der Website (Anfrage)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
-      },
-      "url": "https://www.musikmitwiebke.de/",
-      "sourceUrl": "https://www.musikmitwiebke.de/",
-      "sessions": [
-        {
-          "start": "2026-12-29T09:30:00+01:00",
-          "end": "2026-12-29T10:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-05T09:30:00+01:00",
-          "end": "2027-01-05T10:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-12T09:30:00+01:00",
-          "end": "2027-01-12T10:15:00+01:00"
-        },
-        {
-          "start": "2027-01-19T09:30:00+01:00",
-          "end": "2027-01-19T10:15:00+01:00"
-        },
-        {
-          "start": "2027-01-26T09:30:00+01:00",
-          "end": "2027-01-26T10:15:00+01:00"
-        },
-        {
-          "start": "2027-02-02T09:30:00+01:00",
-          "end": "2027-02-02T10:15:00+01:00",
-          "maybeOff": "Halbjahresferien"
-        },
-        {
-          "start": "2027-02-09T09:30:00+01:00",
-          "end": "2027-02-09T10:15:00+01:00"
-        },
-        {
-          "start": "2027-02-16T09:30:00+01:00",
-          "end": "2027-02-16T10:15:00+01:00"
-        },
-        {
-          "start": "2027-02-23T09:30:00+01:00",
-          "end": "2027-02-23T10:15:00+01:00"
-        },
-        {
-          "start": "2027-03-02T09:30:00+01:00",
-          "end": "2027-03-02T10:15:00+01:00"
-        },
-        {
-          "start": "2027-03-09T09:30:00+01:00",
-          "end": "2027-03-09T10:15:00+01:00"
-        },
-        {
-          "start": "2027-03-16T09:30:00+01:00",
-          "end": "2027-03-16T10:15:00+01:00"
-        },
-        {
-          "start": "2027-03-23T09:30:00+01:00",
-          "end": "2027-03-23T10:15:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-30T09:30:00+02:00",
-          "end": "2027-03-30T10:15:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-06T09:30:00+02:00",
-          "end": "2027-04-06T10:15:00+02:00"
-        },
-        {
-          "start": "2027-04-13T09:30:00+02:00",
-          "end": "2027-04-13T10:15:00+02:00"
-        },
-        {
-          "start": "2027-04-20T09:30:00+02:00",
-          "end": "2027-04-20T10:15:00+02:00"
-        },
-        {
-          "start": "2027-04-27T09:30:00+02:00",
-          "end": "2027-04-27T10:15:00+02:00"
-        },
-        {
-          "start": "2027-05-04T09:30:00+02:00",
-          "end": "2027-05-04T10:15:00+02:00"
-        },
-        {
-          "start": "2027-05-11T09:30:00+02:00",
-          "end": "2027-05-11T10:15:00+02:00"
-        },
-        {
-          "start": "2027-05-18T09:30:00+02:00",
-          "end": "2027-05-18T10:15:00+02:00",
-          "maybeOff": "Pfingstferien"
-        },
-        {
-          "start": "2027-05-25T09:30:00+02:00",
-          "end": "2027-05-25T10:15:00+02:00"
-        },
-        {
-          "start": "2027-06-01T09:30:00+02:00",
-          "end": "2027-06-01T10:15:00+02:00"
-        },
-        {
-          "start": "2027-06-08T09:30:00+02:00",
-          "end": "2027-06-08T10:15:00+02:00"
-        },
-        {
-          "start": "2027-06-15T09:30:00+02:00",
-          "end": "2027-06-15T10:15:00+02:00"
-        },
-        {
-          "start": "2027-06-22T09:30:00+02:00",
-          "end": "2027-06-22T10:15:00+02:00"
-        },
-        {
-          "start": "2027-06-29T09:30:00+02:00",
-          "end": "2027-06-29T10:15:00+02:00"
-        },
-        {
-          "start": "2027-07-06T09:30:00+02:00",
-          "end": "2027-07-06T10:15:00+02:00"
-        },
-        {
-          "start": "2027-07-13T09:30:00+02:00",
-          "end": "2027-07-13T10:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-20T09:30:00+02:00",
-          "end": "2027-07-20T10:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-27T09:30:00+02:00",
-          "end": "2027-07-27T10:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-03T09:30:00+02:00",
-          "end": "2027-08-03T10:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-10T09:30:00+02:00",
-          "end": "2027-08-10T10:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-17T09:30:00+02:00",
-          "end": "2027-08-17T10:15:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-24T09:30:00+02:00",
-          "end": "2027-08-24T10:15:00+02:00"
-        },
-        {
-          "start": "2027-08-31T09:30:00+02:00",
-          "end": "2027-08-31T10:15:00+02:00"
-        },
-        {
-          "start": "2027-09-07T09:30:00+02:00",
-          "end": "2027-09-07T10:15:00+02:00"
-        },
-        {
-          "start": "2027-09-14T09:30:00+02:00",
-          "end": "2027-09-14T10:15:00+02:00"
-        },
-        {
-          "start": "2027-09-21T09:30:00+02:00",
-          "end": "2027-09-21T10:15:00+02:00"
-        },
-        {
-          "start": "2027-09-28T09:30:00+02:00",
-          "end": "2027-09-28T10:15:00+02:00"
-        },
-        {
-          "start": "2027-10-05T09:30:00+02:00",
-          "end": "2027-10-05T10:15:00+02:00"
-        },
-        {
-          "start": "2027-10-12T09:30:00+02:00",
-          "end": "2027-10-12T10:15:00+02:00"
-        },
-        {
-          "start": "2027-10-19T09:30:00+02:00",
-          "end": "2027-10-19T10:15:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-26T09:30:00+02:00",
-          "end": "2027-10-26T10:15:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-02T09:30:00+01:00",
-          "end": "2027-11-02T10:15:00+01:00"
-        },
-        {
-          "start": "2027-11-09T09:30:00+01:00",
-          "end": "2027-11-09T10:15:00+01:00"
-        },
-        {
-          "start": "2027-11-16T09:30:00+01:00",
-          "end": "2027-11-16T10:15:00+01:00"
-        },
-        {
-          "start": "2027-11-23T09:30:00+01:00",
-          "end": "2027-11-23T10:15:00+01:00"
-        },
-        {
-          "start": "2027-11-30T09:30:00+01:00",
-          "end": "2027-11-30T10:15:00+01:00"
-        },
-        {
-          "start": "2027-12-07T09:30:00+01:00",
-          "end": "2027-12-07T10:15:00+01:00"
-        },
-        {
-          "start": "2027-12-14T09:30:00+01:00",
-          "end": "2027-12-14T10:15:00+01:00"
-        },
-        {
-          "start": "2027-12-21T09:30:00+01:00",
-          "end": "2027-12-21T10:15:00+01:00"
-        },
-        {
-          "start": "2027-12-28T09:30:00+01:00",
-          "end": "2027-12-28T10:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "156 Euro (12 Termine)",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 36
-      }
-    },
-    {
       "id": "kvjbe4zk",
       "providerId": "nappydancers-happydancers-mit-katharina-in",
       "venueId": "nappydancers-happydancers-mit-katharina-in-gorch-fock-strasse-5a",
@@ -7742,7 +7226,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -7805,7 +7289,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -7857,27 +7341,22 @@
       "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
       "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
       "title": "Babyschwimmen Freitag 11:00 (4–12 Monate)",
-      "summary": "Wassergewöhnung für Babys ab 4 Monaten mit Mutter oder Vater im auf 31–32 °C erwärmten Becken. Die Eltern-Kind-Beziehung und der Bewegungsdrang im Wasser stehen im Mittelpunkt.",
+      "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten gemeinsam mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
       "category": "wasser",
       "topics": [
         "babyschwimmen"
       ],
-      "format": "regelmaessig",
+      "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "status": "warteliste",
+        "note": "0 freie Plätze, Eintrag in die Warteliste möglich",
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
-      "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
-      "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
+      "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
+      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
       "sessions": [
-        {
-          "start": "2027-01-01T11:00:00+01:00",
-          "end": "2027-01-01T11:45:00+01:00",
-          "maybeOff": "Neujahr"
-        },
         {
           "start": "2027-01-08T11:00:00+01:00",
           "end": "2027-01-08T11:45:00+01:00"
@@ -7917,1455 +7396,89 @@
         {
           "start": "2027-03-12T11:00:00+01:00",
           "end": "2027-03-12T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-19T11:00:00+01:00",
-          "end": "2027-03-19T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-26T11:00:00+01:00",
-          "end": "2027-03-26T11:45:00+01:00",
-          "maybeOff": "Karfreitag"
-        },
-        {
-          "start": "2027-04-02T11:00:00+02:00",
-          "end": "2027-04-02T11:45:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-09T11:00:00+02:00",
-          "end": "2027-04-09T11:45:00+02:00"
-        },
-        {
-          "start": "2027-04-16T11:00:00+02:00",
-          "end": "2027-04-16T11:45:00+02:00"
-        },
-        {
-          "start": "2027-04-23T11:00:00+02:00",
-          "end": "2027-04-23T11:45:00+02:00"
-        },
-        {
-          "start": "2027-04-30T11:00:00+02:00",
-          "end": "2027-04-30T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-07T11:00:00+02:00",
-          "end": "2027-05-07T11:45:00+02:00",
-          "maybeOff": "Tag nach Himmelfahrt"
-        },
-        {
-          "start": "2027-05-14T11:00:00+02:00",
-          "end": "2027-05-14T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-21T11:00:00+02:00",
-          "end": "2027-05-21T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-28T11:00:00+02:00",
-          "end": "2027-05-28T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-04T11:00:00+02:00",
-          "end": "2027-06-04T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-11T11:00:00+02:00",
-          "end": "2027-06-11T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-18T11:00:00+02:00",
-          "end": "2027-06-18T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-25T11:00:00+02:00",
-          "end": "2027-06-25T11:45:00+02:00"
-        },
-        {
-          "start": "2027-07-02T11:00:00+02:00",
-          "end": "2027-07-02T11:45:00+02:00"
-        },
-        {
-          "start": "2027-07-09T11:00:00+02:00",
-          "end": "2027-07-09T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-16T11:00:00+02:00",
-          "end": "2027-07-16T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-23T11:00:00+02:00",
-          "end": "2027-07-23T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-30T11:00:00+02:00",
-          "end": "2027-07-30T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-06T11:00:00+02:00",
-          "end": "2027-08-06T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-13T11:00:00+02:00",
-          "end": "2027-08-13T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-20T11:00:00+02:00",
-          "end": "2027-08-20T11:45:00+02:00"
-        },
-        {
-          "start": "2027-08-27T11:00:00+02:00",
-          "end": "2027-08-27T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-03T11:00:00+02:00",
-          "end": "2027-09-03T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-10T11:00:00+02:00",
-          "end": "2027-09-10T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-17T11:00:00+02:00",
-          "end": "2027-09-17T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-24T11:00:00+02:00",
-          "end": "2027-09-24T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-01T11:00:00+02:00",
-          "end": "2027-10-01T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-08T11:00:00+02:00",
-          "end": "2027-10-08T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-15T11:00:00+02:00",
-          "end": "2027-10-15T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-22T11:00:00+02:00",
-          "end": "2027-10-22T11:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-29T11:00:00+02:00",
-          "end": "2027-10-29T11:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-05T11:00:00+01:00",
-          "end": "2027-11-05T11:45:00+01:00"
-        },
-        {
-          "start": "2027-11-12T11:00:00+01:00",
-          "end": "2027-11-12T11:45:00+01:00"
-        },
-        {
-          "start": "2027-11-19T11:00:00+01:00",
-          "end": "2027-11-19T11:45:00+01:00"
-        },
-        {
-          "start": "2027-11-26T11:00:00+01:00",
-          "end": "2027-11-26T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-03T11:00:00+01:00",
-          "end": "2027-12-03T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-10T11:00:00+01:00",
-          "end": "2027-12-10T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-17T11:00:00+01:00",
-          "end": "2027-12-17T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-24T11:00:00+01:00",
-          "end": "2027-12-24T11:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
         }
       ],
+      "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "116,00 € inkl. Eintrittspreis",
+      "price": "122,00 € (inkl. Eintrittspreis)",
       "age": {
         "minMonths": 4,
         "maxMonths": 12
-      }
-    },
-    {
-      "id": "qzy9sqaq",
-      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "title": "Babyschwimmen Mittwoch 09:15 (4–12 Monate)",
-      "summary": "Wassergewöhnung für Babys ab 4 Monaten mit Mutter oder Vater im auf 31–32 °C erwärmten Becken. Die Eltern-Kind-Beziehung und der Bewegungsdrang im Wasser stehen im Mittelpunkt.",
-      "category": "wasser",
-      "topics": [
-        "babyschwimmen"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
-      "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
-      "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "sessions": [
-        {
-          "start": "2026-12-30T09:15:00+01:00",
-          "end": "2026-12-30T10:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-06T09:15:00+01:00",
-          "end": "2027-01-06T10:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-13T09:15:00+01:00",
-          "end": "2027-01-13T10:00:00+01:00"
-        },
-        {
-          "start": "2027-01-20T09:15:00+01:00",
-          "end": "2027-01-20T10:00:00+01:00"
-        },
-        {
-          "start": "2027-01-27T09:15:00+01:00",
-          "end": "2027-01-27T10:00:00+01:00"
-        },
-        {
-          "start": "2027-02-03T09:15:00+01:00",
-          "end": "2027-02-03T10:00:00+01:00"
-        },
-        {
-          "start": "2027-02-10T09:15:00+01:00",
-          "end": "2027-02-10T10:00:00+01:00"
-        },
-        {
-          "start": "2027-02-17T09:15:00+01:00",
-          "end": "2027-02-17T10:00:00+01:00"
-        },
-        {
-          "start": "2027-02-24T09:15:00+01:00",
-          "end": "2027-02-24T10:00:00+01:00"
-        },
-        {
-          "start": "2027-03-03T09:15:00+01:00",
-          "end": "2027-03-03T10:00:00+01:00"
-        },
-        {
-          "start": "2027-03-10T09:15:00+01:00",
-          "end": "2027-03-10T10:00:00+01:00"
-        },
-        {
-          "start": "2027-03-17T09:15:00+01:00",
-          "end": "2027-03-17T10:00:00+01:00"
-        },
-        {
-          "start": "2027-03-24T09:15:00+01:00",
-          "end": "2027-03-24T10:00:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-31T09:15:00+02:00",
-          "end": "2027-03-31T10:00:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-07T09:15:00+02:00",
-          "end": "2027-04-07T10:00:00+02:00"
-        },
-        {
-          "start": "2027-04-14T09:15:00+02:00",
-          "end": "2027-04-14T10:00:00+02:00"
-        },
-        {
-          "start": "2027-04-21T09:15:00+02:00",
-          "end": "2027-04-21T10:00:00+02:00"
-        },
-        {
-          "start": "2027-04-28T09:15:00+02:00",
-          "end": "2027-04-28T10:00:00+02:00"
-        },
-        {
-          "start": "2027-05-05T09:15:00+02:00",
-          "end": "2027-05-05T10:00:00+02:00"
-        },
-        {
-          "start": "2027-05-12T09:15:00+02:00",
-          "end": "2027-05-12T10:00:00+02:00"
-        },
-        {
-          "start": "2027-05-19T09:15:00+02:00",
-          "end": "2027-05-19T10:00:00+02:00"
-        },
-        {
-          "start": "2027-05-26T09:15:00+02:00",
-          "end": "2027-05-26T10:00:00+02:00"
-        },
-        {
-          "start": "2027-06-02T09:15:00+02:00",
-          "end": "2027-06-02T10:00:00+02:00"
-        },
-        {
-          "start": "2027-06-09T09:15:00+02:00",
-          "end": "2027-06-09T10:00:00+02:00"
-        },
-        {
-          "start": "2027-06-16T09:15:00+02:00",
-          "end": "2027-06-16T10:00:00+02:00"
-        },
-        {
-          "start": "2027-06-23T09:15:00+02:00",
-          "end": "2027-06-23T10:00:00+02:00"
-        },
-        {
-          "start": "2027-06-30T09:15:00+02:00",
-          "end": "2027-06-30T10:00:00+02:00"
-        },
-        {
-          "start": "2027-07-07T09:15:00+02:00",
-          "end": "2027-07-07T10:00:00+02:00"
-        },
-        {
-          "start": "2027-07-14T09:15:00+02:00",
-          "end": "2027-07-14T10:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-21T09:15:00+02:00",
-          "end": "2027-07-21T10:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-28T09:15:00+02:00",
-          "end": "2027-07-28T10:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-04T09:15:00+02:00",
-          "end": "2027-08-04T10:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-11T09:15:00+02:00",
-          "end": "2027-08-11T10:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-18T09:15:00+02:00",
-          "end": "2027-08-18T10:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-25T09:15:00+02:00",
-          "end": "2027-08-25T10:00:00+02:00"
-        },
-        {
-          "start": "2027-09-01T09:15:00+02:00",
-          "end": "2027-09-01T10:00:00+02:00"
-        },
-        {
-          "start": "2027-09-08T09:15:00+02:00",
-          "end": "2027-09-08T10:00:00+02:00"
-        },
-        {
-          "start": "2027-09-15T09:15:00+02:00",
-          "end": "2027-09-15T10:00:00+02:00"
-        },
-        {
-          "start": "2027-09-22T09:15:00+02:00",
-          "end": "2027-09-22T10:00:00+02:00"
-        },
-        {
-          "start": "2027-09-29T09:15:00+02:00",
-          "end": "2027-09-29T10:00:00+02:00"
-        },
-        {
-          "start": "2027-10-06T09:15:00+02:00",
-          "end": "2027-10-06T10:00:00+02:00"
-        },
-        {
-          "start": "2027-10-13T09:15:00+02:00",
-          "end": "2027-10-13T10:00:00+02:00"
-        },
-        {
-          "start": "2027-10-20T09:15:00+02:00",
-          "end": "2027-10-20T10:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-27T09:15:00+02:00",
-          "end": "2027-10-27T10:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-03T09:15:00+01:00",
-          "end": "2027-11-03T10:00:00+01:00"
-        },
-        {
-          "start": "2027-11-10T09:15:00+01:00",
-          "end": "2027-11-10T10:00:00+01:00"
-        },
-        {
-          "start": "2027-11-17T09:15:00+01:00",
-          "end": "2027-11-17T10:00:00+01:00"
-        },
-        {
-          "start": "2027-11-24T09:15:00+01:00",
-          "end": "2027-11-24T10:00:00+01:00"
-        },
-        {
-          "start": "2027-12-01T09:15:00+01:00",
-          "end": "2027-12-01T10:00:00+01:00"
-        },
-        {
-          "start": "2027-12-08T09:15:00+01:00",
-          "end": "2027-12-08T10:00:00+01:00"
-        },
-        {
-          "start": "2027-12-15T09:15:00+01:00",
-          "end": "2027-12-15T10:00:00+01:00"
-        },
-        {
-          "start": "2027-12-22T09:15:00+01:00",
-          "end": "2027-12-22T10:00:00+01:00"
-        },
-        {
-          "start": "2027-12-29T09:15:00+01:00",
-          "end": "2027-12-29T10:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "116,00 € inkl. Eintrittspreis",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      }
+      "readTitle": "Babyschwimmen (4–12 Monate)"
     },
     {
-      "id": "cjeci9gt",
+      "id": "ygytxecy",
       "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
       "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "title": "Babyschwimmen Mittwoch 11:00 (4–12 Monate)",
-      "summary": "Wassergewöhnung für Babys ab 4 Monaten mit Mutter oder Vater im auf 31–32 °C erwärmten Becken. Die Eltern-Kind-Beziehung und der Bewegungsdrang im Wasser stehen im Mittelpunkt.",
-      "category": "wasser",
-      "topics": [
-        "babyschwimmen"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
-      },
-      "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
-      "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "sessions": [
-        {
-          "start": "2026-12-30T11:00:00+01:00",
-          "end": "2026-12-30T11:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-06T11:00:00+01:00",
-          "end": "2027-01-06T11:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-13T11:00:00+01:00",
-          "end": "2027-01-13T11:45:00+01:00"
-        },
-        {
-          "start": "2027-01-20T11:00:00+01:00",
-          "end": "2027-01-20T11:45:00+01:00"
-        },
-        {
-          "start": "2027-01-27T11:00:00+01:00",
-          "end": "2027-01-27T11:45:00+01:00"
-        },
-        {
-          "start": "2027-02-03T11:00:00+01:00",
-          "end": "2027-02-03T11:45:00+01:00"
-        },
-        {
-          "start": "2027-02-10T11:00:00+01:00",
-          "end": "2027-02-10T11:45:00+01:00"
-        },
-        {
-          "start": "2027-02-17T11:00:00+01:00",
-          "end": "2027-02-17T11:45:00+01:00"
-        },
-        {
-          "start": "2027-02-24T11:00:00+01:00",
-          "end": "2027-02-24T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-03T11:00:00+01:00",
-          "end": "2027-03-03T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-10T11:00:00+01:00",
-          "end": "2027-03-10T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-17T11:00:00+01:00",
-          "end": "2027-03-17T11:45:00+01:00"
-        },
-        {
-          "start": "2027-03-24T11:00:00+01:00",
-          "end": "2027-03-24T11:45:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-31T11:00:00+02:00",
-          "end": "2027-03-31T11:45:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-07T11:00:00+02:00",
-          "end": "2027-04-07T11:45:00+02:00"
-        },
-        {
-          "start": "2027-04-14T11:00:00+02:00",
-          "end": "2027-04-14T11:45:00+02:00"
-        },
-        {
-          "start": "2027-04-21T11:00:00+02:00",
-          "end": "2027-04-21T11:45:00+02:00"
-        },
-        {
-          "start": "2027-04-28T11:00:00+02:00",
-          "end": "2027-04-28T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-05T11:00:00+02:00",
-          "end": "2027-05-05T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-12T11:00:00+02:00",
-          "end": "2027-05-12T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-19T11:00:00+02:00",
-          "end": "2027-05-19T11:45:00+02:00"
-        },
-        {
-          "start": "2027-05-26T11:00:00+02:00",
-          "end": "2027-05-26T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-02T11:00:00+02:00",
-          "end": "2027-06-02T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-09T11:00:00+02:00",
-          "end": "2027-06-09T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-16T11:00:00+02:00",
-          "end": "2027-06-16T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-23T11:00:00+02:00",
-          "end": "2027-06-23T11:45:00+02:00"
-        },
-        {
-          "start": "2027-06-30T11:00:00+02:00",
-          "end": "2027-06-30T11:45:00+02:00"
-        },
-        {
-          "start": "2027-07-07T11:00:00+02:00",
-          "end": "2027-07-07T11:45:00+02:00"
-        },
-        {
-          "start": "2027-07-14T11:00:00+02:00",
-          "end": "2027-07-14T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-21T11:00:00+02:00",
-          "end": "2027-07-21T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-28T11:00:00+02:00",
-          "end": "2027-07-28T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-04T11:00:00+02:00",
-          "end": "2027-08-04T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-11T11:00:00+02:00",
-          "end": "2027-08-11T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-18T11:00:00+02:00",
-          "end": "2027-08-18T11:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-25T11:00:00+02:00",
-          "end": "2027-08-25T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-01T11:00:00+02:00",
-          "end": "2027-09-01T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-08T11:00:00+02:00",
-          "end": "2027-09-08T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-15T11:00:00+02:00",
-          "end": "2027-09-15T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-22T11:00:00+02:00",
-          "end": "2027-09-22T11:45:00+02:00"
-        },
-        {
-          "start": "2027-09-29T11:00:00+02:00",
-          "end": "2027-09-29T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-06T11:00:00+02:00",
-          "end": "2027-10-06T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-13T11:00:00+02:00",
-          "end": "2027-10-13T11:45:00+02:00"
-        },
-        {
-          "start": "2027-10-20T11:00:00+02:00",
-          "end": "2027-10-20T11:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-27T11:00:00+02:00",
-          "end": "2027-10-27T11:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-03T11:00:00+01:00",
-          "end": "2027-11-03T11:45:00+01:00"
-        },
-        {
-          "start": "2027-11-10T11:00:00+01:00",
-          "end": "2027-11-10T11:45:00+01:00"
-        },
-        {
-          "start": "2027-11-17T11:00:00+01:00",
-          "end": "2027-11-17T11:45:00+01:00"
-        },
-        {
-          "start": "2027-11-24T11:00:00+01:00",
-          "end": "2027-11-24T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-01T11:00:00+01:00",
-          "end": "2027-12-01T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-08T11:00:00+01:00",
-          "end": "2027-12-08T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-15T11:00:00+01:00",
-          "end": "2027-12-15T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-22T11:00:00+01:00",
-          "end": "2027-12-22T11:45:00+01:00"
-        },
-        {
-          "start": "2027-12-29T11:00:00+01:00",
-          "end": "2027-12-29T11:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "116,00 € inkl. Eintrittspreis",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      }
-    },
-    {
-      "id": "82q0emd1",
-      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "title": "Babyschwimmen Mittwoch 15:15 (4–12 Monate)",
-      "summary": "Wassergewöhnung für Babys ab 4 Monaten mit Mutter oder Vater im auf 31–32 °C erwärmten Becken. Die Eltern-Kind-Beziehung und der Bewegungsdrang im Wasser stehen im Mittelpunkt.",
-      "category": "wasser",
-      "topics": [
-        "babyschwimmen"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
-      },
-      "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
-      "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "sessions": [
-        {
-          "start": "2026-12-30T15:15:00+01:00",
-          "end": "2026-12-30T16:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-06T15:15:00+01:00",
-          "end": "2027-01-06T16:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-13T15:15:00+01:00",
-          "end": "2027-01-13T16:00:00+01:00"
-        },
-        {
-          "start": "2027-01-20T15:15:00+01:00",
-          "end": "2027-01-20T16:00:00+01:00"
-        },
-        {
-          "start": "2027-01-27T15:15:00+01:00",
-          "end": "2027-01-27T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-03T15:15:00+01:00",
-          "end": "2027-02-03T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-10T15:15:00+01:00",
-          "end": "2027-02-10T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-17T15:15:00+01:00",
-          "end": "2027-02-17T16:00:00+01:00"
-        },
-        {
-          "start": "2027-02-24T15:15:00+01:00",
-          "end": "2027-02-24T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-03T15:15:00+01:00",
-          "end": "2027-03-03T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-10T15:15:00+01:00",
-          "end": "2027-03-10T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-17T15:15:00+01:00",
-          "end": "2027-03-17T16:00:00+01:00"
-        },
-        {
-          "start": "2027-03-24T15:15:00+01:00",
-          "end": "2027-03-24T16:00:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-31T15:15:00+02:00",
-          "end": "2027-03-31T16:00:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-07T15:15:00+02:00",
-          "end": "2027-04-07T16:00:00+02:00"
-        },
-        {
-          "start": "2027-04-14T15:15:00+02:00",
-          "end": "2027-04-14T16:00:00+02:00"
-        },
-        {
-          "start": "2027-04-21T15:15:00+02:00",
-          "end": "2027-04-21T16:00:00+02:00"
-        },
-        {
-          "start": "2027-04-28T15:15:00+02:00",
-          "end": "2027-04-28T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-05T15:15:00+02:00",
-          "end": "2027-05-05T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-12T15:15:00+02:00",
-          "end": "2027-05-12T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-19T15:15:00+02:00",
-          "end": "2027-05-19T16:00:00+02:00"
-        },
-        {
-          "start": "2027-05-26T15:15:00+02:00",
-          "end": "2027-05-26T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-02T15:15:00+02:00",
-          "end": "2027-06-02T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-09T15:15:00+02:00",
-          "end": "2027-06-09T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-16T15:15:00+02:00",
-          "end": "2027-06-16T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-23T15:15:00+02:00",
-          "end": "2027-06-23T16:00:00+02:00"
-        },
-        {
-          "start": "2027-06-30T15:15:00+02:00",
-          "end": "2027-06-30T16:00:00+02:00"
-        },
-        {
-          "start": "2027-07-07T15:15:00+02:00",
-          "end": "2027-07-07T16:00:00+02:00"
-        },
-        {
-          "start": "2027-07-14T15:15:00+02:00",
-          "end": "2027-07-14T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-21T15:15:00+02:00",
-          "end": "2027-07-21T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-28T15:15:00+02:00",
-          "end": "2027-07-28T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-04T15:15:00+02:00",
-          "end": "2027-08-04T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-11T15:15:00+02:00",
-          "end": "2027-08-11T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-18T15:15:00+02:00",
-          "end": "2027-08-18T16:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-25T15:15:00+02:00",
-          "end": "2027-08-25T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-01T15:15:00+02:00",
-          "end": "2027-09-01T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-08T15:15:00+02:00",
-          "end": "2027-09-08T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-15T15:15:00+02:00",
-          "end": "2027-09-15T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-22T15:15:00+02:00",
-          "end": "2027-09-22T16:00:00+02:00"
-        },
-        {
-          "start": "2027-09-29T15:15:00+02:00",
-          "end": "2027-09-29T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-06T15:15:00+02:00",
-          "end": "2027-10-06T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-13T15:15:00+02:00",
-          "end": "2027-10-13T16:00:00+02:00"
-        },
-        {
-          "start": "2027-10-20T15:15:00+02:00",
-          "end": "2027-10-20T16:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-27T15:15:00+02:00",
-          "end": "2027-10-27T16:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-03T15:15:00+01:00",
-          "end": "2027-11-03T16:00:00+01:00"
-        },
-        {
-          "start": "2027-11-10T15:15:00+01:00",
-          "end": "2027-11-10T16:00:00+01:00"
-        },
-        {
-          "start": "2027-11-17T15:15:00+01:00",
-          "end": "2027-11-17T16:00:00+01:00"
-        },
-        {
-          "start": "2027-11-24T15:15:00+01:00",
-          "end": "2027-11-24T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-01T15:15:00+01:00",
-          "end": "2027-12-01T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-08T15:15:00+01:00",
-          "end": "2027-12-08T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-15T15:15:00+01:00",
-          "end": "2027-12-15T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-22T15:15:00+01:00",
-          "end": "2027-12-22T16:00:00+01:00"
-        },
-        {
-          "start": "2027-12-29T15:15:00+01:00",
-          "end": "2027-12-29T16:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "116,00 € inkl. Eintrittspreis",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      }
-    },
-    {
-      "id": "8ze5hqad",
-      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "title": "Babyschwimmen Mittwoch 16:00 (4–12 Monate)",
-      "summary": "Wassergewöhnung für Babys ab 4 Monaten mit Mutter oder Vater im auf 31–32 °C erwärmten Becken. Die Eltern-Kind-Beziehung und der Bewegungsdrang im Wasser stehen im Mittelpunkt.",
-      "category": "wasser",
-      "topics": [
-        "babyschwimmen"
-      ],
-      "format": "regelmaessig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
-      },
-      "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
-      "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "sessions": [
-        {
-          "start": "2026-12-30T16:00:00+01:00",
-          "end": "2026-12-30T16:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-06T16:00:00+01:00",
-          "end": "2027-01-06T16:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-13T16:00:00+01:00",
-          "end": "2027-01-13T16:45:00+01:00"
-        },
-        {
-          "start": "2027-01-20T16:00:00+01:00",
-          "end": "2027-01-20T16:45:00+01:00"
-        },
-        {
-          "start": "2027-01-27T16:00:00+01:00",
-          "end": "2027-01-27T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-03T16:00:00+01:00",
-          "end": "2027-02-03T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-10T16:00:00+01:00",
-          "end": "2027-02-10T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-17T16:00:00+01:00",
-          "end": "2027-02-17T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-24T16:00:00+01:00",
-          "end": "2027-02-24T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-03T16:00:00+01:00",
-          "end": "2027-03-03T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-10T16:00:00+01:00",
-          "end": "2027-03-10T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-17T16:00:00+01:00",
-          "end": "2027-03-17T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-24T16:00:00+01:00",
-          "end": "2027-03-24T16:45:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-03-31T16:00:00+02:00",
-          "end": "2027-03-31T16:45:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-07T16:00:00+02:00",
-          "end": "2027-04-07T16:45:00+02:00"
-        },
-        {
-          "start": "2027-04-14T16:00:00+02:00",
-          "end": "2027-04-14T16:45:00+02:00"
-        },
-        {
-          "start": "2027-04-21T16:00:00+02:00",
-          "end": "2027-04-21T16:45:00+02:00"
-        },
-        {
-          "start": "2027-04-28T16:00:00+02:00",
-          "end": "2027-04-28T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-05T16:00:00+02:00",
-          "end": "2027-05-05T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-12T16:00:00+02:00",
-          "end": "2027-05-12T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-19T16:00:00+02:00",
-          "end": "2027-05-19T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-26T16:00:00+02:00",
-          "end": "2027-05-26T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-02T16:00:00+02:00",
-          "end": "2027-06-02T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-09T16:00:00+02:00",
-          "end": "2027-06-09T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-16T16:00:00+02:00",
-          "end": "2027-06-16T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-23T16:00:00+02:00",
-          "end": "2027-06-23T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-30T16:00:00+02:00",
-          "end": "2027-06-30T16:45:00+02:00"
-        },
-        {
-          "start": "2027-07-07T16:00:00+02:00",
-          "end": "2027-07-07T16:45:00+02:00"
-        },
-        {
-          "start": "2027-07-14T16:00:00+02:00",
-          "end": "2027-07-14T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-21T16:00:00+02:00",
-          "end": "2027-07-21T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-28T16:00:00+02:00",
-          "end": "2027-07-28T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-04T16:00:00+02:00",
-          "end": "2027-08-04T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-11T16:00:00+02:00",
-          "end": "2027-08-11T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-18T16:00:00+02:00",
-          "end": "2027-08-18T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-25T16:00:00+02:00",
-          "end": "2027-08-25T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-01T16:00:00+02:00",
-          "end": "2027-09-01T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-08T16:00:00+02:00",
-          "end": "2027-09-08T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-15T16:00:00+02:00",
-          "end": "2027-09-15T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-22T16:00:00+02:00",
-          "end": "2027-09-22T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-29T16:00:00+02:00",
-          "end": "2027-09-29T16:45:00+02:00"
-        },
-        {
-          "start": "2027-10-06T16:00:00+02:00",
-          "end": "2027-10-06T16:45:00+02:00"
-        },
-        {
-          "start": "2027-10-13T16:00:00+02:00",
-          "end": "2027-10-13T16:45:00+02:00"
-        },
-        {
-          "start": "2027-10-20T16:00:00+02:00",
-          "end": "2027-10-20T16:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-27T16:00:00+02:00",
-          "end": "2027-10-27T16:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-03T16:00:00+01:00",
-          "end": "2027-11-03T16:45:00+01:00"
-        },
-        {
-          "start": "2027-11-10T16:00:00+01:00",
-          "end": "2027-11-10T16:45:00+01:00"
-        },
-        {
-          "start": "2027-11-17T16:00:00+01:00",
-          "end": "2027-11-17T16:45:00+01:00"
-        },
-        {
-          "start": "2027-11-24T16:00:00+01:00",
-          "end": "2027-11-24T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-01T16:00:00+01:00",
-          "end": "2027-12-01T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-08T16:00:00+01:00",
-          "end": "2027-12-08T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-15T16:00:00+01:00",
-          "end": "2027-12-15T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-22T16:00:00+01:00",
-          "end": "2027-12-22T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-29T16:00:00+01:00",
-          "end": "2027-12-29T16:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "116,00 € inkl. Eintrittspreis",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      }
-    },
-    {
-      "id": "rq6a64ll",
-      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
-      "title": "Eltern-Kind-Schwimmen (2 bis 3,5 Jahre), donnerstags 16:00",
-      "summary": "Schwimmen mit einem Elternteil für Kinder von etwa 2 bis 3,5 Jahren: Wasser spielerisch entdecken, Bewegungsspiele und Sprünge vom Beckenrand. Kurs mit 10 Terminen; das Startdatum steht auf der Seite nicht.",
+      "title": "Eltern-Kind-Schwimmen (2–3,5 J.), donnerstags 16:00",
+      "summary": "Kinder lernen das Wasser spielerisch kennen, mit Bewegungsspielen und ersten Sprüngen vom Beckenrand. Anschluss an das Babyschwimmen, Gruppenerlebnis für Eltern und Kind.",
       "category": "wasser",
       "topics": [
         "kleinkindschwimmen"
       ],
-      "format": "regelmaessig",
+      "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "availability": {
-        "status": "unbekannt",
-        "note": "Buchung online über den Kursplan; Platzangabe steht nicht auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+      "price": "116,00 € (inkl. Eintrittspreis)",
+      "registrationWindow": {
+        "opens": "2027-01-07T10:00:00+01:00"
       },
-      "url": "https://buchung.olantis.com/de/bookings/single_bookings/28/",
-      "sourceUrl": "https://buchung.olantis.com/de/courses/times/28/",
-      "sessions": [
-        {
-          "start": "2026-12-31T16:00:00+01:00",
-          "end": "2026-12-31T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-07T16:00:00+01:00",
-          "end": "2027-01-07T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-14T16:00:00+01:00",
-          "end": "2027-01-14T17:00:00+01:00"
-        },
-        {
-          "start": "2027-01-21T16:00:00+01:00",
-          "end": "2027-01-21T17:00:00+01:00"
-        },
-        {
-          "start": "2027-01-28T16:00:00+01:00",
-          "end": "2027-01-28T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-04T16:00:00+01:00",
-          "end": "2027-02-04T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-11T16:00:00+01:00",
-          "end": "2027-02-11T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-18T16:00:00+01:00",
-          "end": "2027-02-18T17:00:00+01:00"
-        },
-        {
-          "start": "2027-02-25T16:00:00+01:00",
-          "end": "2027-02-25T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-04T16:00:00+01:00",
-          "end": "2027-03-04T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-11T16:00:00+01:00",
-          "end": "2027-03-11T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-18T16:00:00+01:00",
-          "end": "2027-03-18T17:00:00+01:00"
-        },
-        {
-          "start": "2027-03-25T16:00:00+01:00",
-          "end": "2027-03-25T17:00:00+01:00"
-        },
-        {
-          "start": "2027-04-01T16:00:00+02:00",
-          "end": "2027-04-01T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-08T16:00:00+02:00",
-          "end": "2027-04-08T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-15T16:00:00+02:00",
-          "end": "2027-04-15T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-22T16:00:00+02:00",
-          "end": "2027-04-22T17:00:00+02:00"
-        },
-        {
-          "start": "2027-04-29T16:00:00+02:00",
-          "end": "2027-04-29T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-06T16:00:00+02:00",
-          "end": "2027-05-06T17:00:00+02:00",
-          "maybeOff": "Christi Himmelfahrt"
-        },
-        {
-          "start": "2027-05-13T16:00:00+02:00",
-          "end": "2027-05-13T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-20T16:00:00+02:00",
-          "end": "2027-05-20T17:00:00+02:00"
-        },
-        {
-          "start": "2027-05-27T16:00:00+02:00",
-          "end": "2027-05-27T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-03T16:00:00+02:00",
-          "end": "2027-06-03T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-10T16:00:00+02:00",
-          "end": "2027-06-10T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-17T16:00:00+02:00",
-          "end": "2027-06-17T17:00:00+02:00"
-        },
-        {
-          "start": "2027-06-24T16:00:00+02:00",
-          "end": "2027-06-24T17:00:00+02:00"
-        },
-        {
-          "start": "2027-07-01T16:00:00+02:00",
-          "end": "2027-07-01T17:00:00+02:00"
-        },
-        {
-          "start": "2027-07-08T16:00:00+02:00",
-          "end": "2027-07-08T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-15T16:00:00+02:00",
-          "end": "2027-07-15T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-22T16:00:00+02:00",
-          "end": "2027-07-22T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-29T16:00:00+02:00",
-          "end": "2027-07-29T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-05T16:00:00+02:00",
-          "end": "2027-08-05T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-12T16:00:00+02:00",
-          "end": "2027-08-12T17:00:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-19T16:00:00+02:00",
-          "end": "2027-08-19T17:00:00+02:00"
-        },
-        {
-          "start": "2027-08-26T16:00:00+02:00",
-          "end": "2027-08-26T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-02T16:00:00+02:00",
-          "end": "2027-09-02T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-09T16:00:00+02:00",
-          "end": "2027-09-09T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-16T16:00:00+02:00",
-          "end": "2027-09-16T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-23T16:00:00+02:00",
-          "end": "2027-09-23T17:00:00+02:00"
-        },
-        {
-          "start": "2027-09-30T16:00:00+02:00",
-          "end": "2027-09-30T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-07T16:00:00+02:00",
-          "end": "2027-10-07T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-14T16:00:00+02:00",
-          "end": "2027-10-14T17:00:00+02:00"
-        },
-        {
-          "start": "2027-10-21T16:00:00+02:00",
-          "end": "2027-10-21T17:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-28T16:00:00+02:00",
-          "end": "2027-10-28T17:00:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-04T16:00:00+01:00",
-          "end": "2027-11-04T17:00:00+01:00"
-        },
-        {
-          "start": "2027-11-11T16:00:00+01:00",
-          "end": "2027-11-11T17:00:00+01:00"
-        },
-        {
-          "start": "2027-11-18T16:00:00+01:00",
-          "end": "2027-11-18T17:00:00+01:00"
-        },
-        {
-          "start": "2027-11-25T16:00:00+01:00",
-          "end": "2027-11-25T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-02T16:00:00+01:00",
-          "end": "2027-12-02T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-09T16:00:00+01:00",
-          "end": "2027-12-09T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-16T16:00:00+01:00",
-          "end": "2027-12-16T17:00:00+01:00"
-        },
-        {
-          "start": "2027-12-23T16:00:00+01:00",
-          "end": "2027-12-23T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00",
-      "price": "116,00 € (10 Termine), inkl. Eintrittspreis",
+      "availability": {
+        "status": "frei",
+        "note": "15 freie Plätze; Buchung ab 07.01.2027, 10:00",
+        "checkedAt": "2026-12-29T22:56:06+01:00"
+      },
+      "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
+      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
       "age": {
         "minMonths": 24,
         "maxMonths": 36
-      }
+      },
+      "sessions": [
+        {
+          "start": "2027-03-04T16:00:00+01:00",
+          "end": "2027-03-04T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-11T16:00:00+01:00",
+          "end": "2027-03-11T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-18T16:00:00+01:00",
+          "end": "2027-03-18T16:30:00+01:00"
+        },
+        {
+          "start": "2027-03-25T16:00:00+01:00",
+          "end": "2027-03-25T16:30:00+01:00"
+        },
+        {
+          "start": "2027-04-01T16:00:00+02:00",
+          "end": "2027-04-01T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-08T16:00:00+02:00",
+          "end": "2027-04-08T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-15T16:00:00+02:00",
+          "end": "2027-04-15T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-22T16:00:00+02:00",
+          "end": "2027-04-22T16:30:00+02:00"
+        },
+        {
+          "start": "2027-04-29T16:00:00+02:00",
+          "end": "2027-04-29T16:30:00+02:00"
+        },
+        {
+          "start": "2027-05-13T16:00:00+02:00",
+          "end": "2027-05-13T16:30:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-29T22:56:24+01:00"
     },
     {
       "id": "ncgkkml0",
@@ -9384,7 +7497,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
@@ -9634,7 +7747,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -9708,7 +7821,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -9779,18 +7892,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-02-23T09:00:00+01:00",
@@ -9837,7 +7945,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:25:24+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "emicflo4",
@@ -9853,18 +7966,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-03-05T09:00:00+01:00",
@@ -9912,7 +8020,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:25:24+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "rkh6lziu",
@@ -9931,7 +8044,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10002,7 +8115,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10075,7 +8188,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10148,7 +8261,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10221,7 +8334,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10295,7 +8408,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10366,18 +8479,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-02-23T10:30:00+01:00",
@@ -10424,7 +8532,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:25:24+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "yfi8crha",
@@ -10440,18 +8553,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-03-05T10:30:00+01:00",
@@ -10499,7 +8607,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:25:24+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "klzykybx",
@@ -10518,7 +8631,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10589,7 +8702,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10662,7 +8775,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10735,7 +8848,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -10808,7 +8921,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -11060,7 +9173,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -11312,7 +9425,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -11386,7 +9499,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -11461,7 +9574,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -11535,7 +9648,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -11609,7 +9722,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur noch Warteliste",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -11682,7 +9795,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
@@ -11933,7 +10046,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-29T22:23:22+01:00"
+        "checkedAt": "2026-12-29T22:56:06+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
