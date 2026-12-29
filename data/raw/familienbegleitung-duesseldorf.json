@@ -119,30 +119,172 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf-stadtteilladen-wersten",
+     "title": "Offenes Stilltreffen Wersten (Mütter mit Stillkindern jeden Alters)",
+     "summary": "Treffen für Stillende und Schwangere im Stadtteilladen Wersten. Auch Väter, Co-Mamas und Geschwister sind willkommen. Vorherige Anmeldung nötig.",
+     "topics": [
+      "stillcafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Vorherige Anmeldung über das Formular auf der Terminseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:00",
+        "end": "2027-01-15T11:30"
+       },
+       {
+        "start": "2027-02-19T10:00",
+        "end": "2027-02-19T11:30"
+       },
+       {
+        "start": "2027-03-19T10:00",
+        "end": "2027-03-19T11:30"
+       },
+       {
+        "start": "2027-04-16T10:00",
+        "end": "2027-04-16T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf",
+     "title": "Ü1-Stilltreffen Urdenbach (Stillkinder ab 1 Jahr)",
+     "summary": "Treffen für Mütter mit gestillten Kindern ab einem Jahr in Urdenbach. Auch Väter, Co-Mamas und Geschwister sind willkommen. Vorherige Anmeldung nötig.",
+     "topics": [
+      "stillcafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Vorherige Anmeldung über das Formular auf der Terminseite"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-24T10:00",
+        "end": "2027-01-24T12:00"
+       },
+       {
+        "start": "2027-03-21T10:00",
+        "end": "2027-03-21T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf-sana",
+     "title": "Offene Still- und Beikostsprechstunde (Familiencafé am Sana Gerresheim)",
+     "summary": "Offene Sprechstunde zu Stillen und Beikost, ohne Anmeldung. Findet im Familiencafé am Sana Krankenhaus Gerresheim statt.",
+     "topics": [
+      "beratung",
+      "beikost",
+      "stillcafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "babykurse",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "offen, ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-01T10:00",
+        "end": "2027-03-01T11:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "familienbegleitung-duesseldorf",
+     "venueId": "familienbegleitung-duesseldorf-haus-fuer-kinder",
+     "title": "Offene Still- und Beikostsprechstunde (Familiencafé im Haus für Kinder, Lierenfeld)",
+     "summary": "Offene Sprechstunde zu Stillen und Beikost, ohne Anmeldung. Findet im Familiencafé im Haus für Kinder in Lierenfeld statt.",
+     "topics": [
+      "beratung",
+      "beikost",
+      "stillcafe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://familienbegleitung-duesseldorf.de/termine/",
+     "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
+     "category": "babykurse",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "offen, ohne Anmeldung"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-03T10:00",
+        "end": "2027-05-03T11:30"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "2e1e827381fa1b9722807856fe1b4408a4d543b9bde533a945b2f9f307dfc142",
+   "inputHash": "426a67695b736096862403449b13a0518202731aa79292dd8faa9e7546855fbe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "d2080c1f42fb5962",
+    "whole": "2026-12-29T03:29:32+01:00",
+    "excerpt": "dc6df9709854782a",
     "lines": "YMbJaBwB7KFT-lzkpvrFdqZtWBBvmw0Ard3QUpy8jy7szvGs-Eyi53VKFjnKbdhvHXivAfgXhWzJnYCVsQqxqV8hpQL65vsw5sChJqCMNSQY6T7aH80DUCxDOkLEz30DUCxDYkU5-O0DUCxDHZbAQGClVRPd4ed7J2PF8u6ougf8_IUSqtGNzbTuKu8axtoCqSulWDmZoEybpwTFYDyVLBJSLBJqBq7d9toc8oI7o256wHhm7LsXcKu-a_jIUpy8jyzbTuKuF0aabhd-ExYnu-a_jIUpy8jyzbTuKuGx48MSbSt41pfPnV-BqgODwkUpy8jyzbTuKu2drTEU4IUnnk1Alne7yVLBJSLBJqBqExd-kSX2f5HCWmJJq_Upy8jyzbTuKuzSQy-nYkU5-ORmcze-Upy8jyzbTuKuVJI-oxYkU5-ORmcze-Upy8jyzbTuKuw4Ghb35laKKiUCs-cxu9ytlVmZoEybpwTFYDyVLBJSLBJqBqFaPzs65laKKiHn-lPOgR83qYmZoEybpwTFYDyVLBJSLBJqBq97yPR04IUnnk1Alne7yVLBJSLBJqBqvnwaSsZQRt1aOxI_AxUpy8jyzbTuKuTkfHutc4rk9mbvrsVvUpy8jyzbTuKuqqcqVLMGxl4wBGo1byUpy8jyzbTuKueUoCuEyVLBJSLBJqBqEiEd8uIJ2mF8qgODwkUpy8jyzbTuKuv0ScUq5laKKiFVWFcJEFClNz7AJvEwsQbXwM8oI7o2yoxMq38oI7o256wHhm4iCbPz8oI7o256wHhmSROwKN8oI7o256wHhm5-B3fAX2f5HC8oI7o256wHhm7LsXcKzbTuKud-ExYnRe70IU",
     "at": [
      "38-44",
      "45-50",
      "76-78",
-     "107-111"
+     "107-111",
+     "33-37,79-83,87-91,112-114",
+     "56-60,92-96",
+     "84-86",
+     "120-122"
     ],
     "other": {
      "ohne-kind": "51-55,61-65,115-119",
-     "fremd": "33-37,56-60,66-75,79-106,112-114,120-122",
+     "fremd": "66-75,97-106",
      "ohne-termin": "123-143"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  }
 }

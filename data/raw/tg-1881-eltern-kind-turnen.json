@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung über Übungsleiterin Claudia Güssen, Mobil 0157-33704817"
+      "note": "Anmeldung bei der Übungsleiterin per Mobiltelefon"
      },
      "schedule": {
       "kind": "weekly",
@@ -37,23 +37,23 @@
      }
     }
    ],
-   "inputHash": "c1e3a1539f69185bc99d8fa6706b51bd5d175d70708336e4dbd9925ee5ab0307",
+   "inputHash": "9856945da8c22d79cd6423fbcb9171b6f5439d3376f3af90bd4f252c7def43bd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "d48a2ccf372aa3f9",
+    "whole": "2026-12-29T03:29:32+01:00",
+    "excerpt": "9a52d2be10608c86",
     "lines": "2ly6EQwB7KFTC1fkm18FvIQqPlHHs0cHKx1OomM_1zjeSig20Wp4unTqFdXvs2gzI-dtIbgdXJwckgocbjP7Lo-nwq6xv-a6bryQTuJV9UASqVtQXRQNOV9cYxn0Lhk4uwohaJg1AZXHth1lEhQQNnEP8w_W7yKtKMvNGOrVYbzlierSFCSogNTnfscnzl7WkGavol72aRVFY-8hajMi3g5NUfONG8EKiBP8zMfkehbFv1jhjeCzxHuyTBDO8hrYgRYX_VMmtrMP3V9iT88NuKYFGSMl7s-dih6RbXPyiArEXt-9H_qxz0_wTl8k5ITJzg3peXfZjr",
     "at": [
-     "6-23,32"
+     "6-18,20-23,32"
     ],
     "other": {
      "vorbei": "51-54"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  }
 }

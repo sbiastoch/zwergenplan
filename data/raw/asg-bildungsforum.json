@@ -20,8 +20,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -78,8 +78,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste möglich"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -107,8 +107,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -310,8 +310,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "bewegung",
      "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste möglich"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -340,8 +340,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -368,8 +368,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -397,8 +397,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -457,8 +457,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -487,8 +487,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -516,8 +516,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "babykurse",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -579,8 +579,8 @@
       "maxMonths": 8
      },
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -612,8 +612,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste möglich"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -641,8 +641,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "babykurse",
      "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -670,8 +670,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "bewegung",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -699,8 +699,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "bewegung",
      "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -728,8 +728,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "bewegung",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -757,8 +757,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "bewegung",
      "availability": {
-      "status": "wenige",
-      "note": "Nur noch wenige freie Plätze"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -785,8 +785,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "babykurse",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
      },
      "schedule": {
       "kind": "weekly",
@@ -843,8 +843,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste möglich"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -872,8 +872,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "babykurse",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -1022,8 +1022,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "warteliste",
-      "note": "Alle freien Plätze belegt, Warteliste möglich"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -1050,8 +1050,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "frei",
-      "note": "Anmeldung möglich"
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -1206,8 +1206,8 @@
      "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb"
+      "status": "frei",
+      "note": "Anmeldung möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -1751,87 +1751,237 @@
       "from": "2027-11-11",
       "count": 6
      }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-grevenbroicher-weg-5",
+     "title": "Elterncafé für Eltern und Kinder aus Lörick (Fr 10:00 Uhr)",
+     "summary": "Café-Treff zum Austausch für Eltern mit ihren kleinen Kindern, bei der Diakonie in Lörick.",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "category": "treffs-cafes",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "from": "2027-01-08",
+      "count": 12
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-sternwartstrasse-65",
+     "title": "Sing- und Bewegungsspiele (Di 9:30 Uhr, St. Bonifatius)",
+     "summary": "Lieder und Bewegungsspiele für Eltern mit ihren kleinen Kindern.",
+     "topics": [
+      "singen",
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "from": "2027-01-19",
+      "count": 9
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-sternwartstrasse-65",
+     "title": "Sing- und Bewegungsspiele (Di 10:45 Uhr, St. Bonifatius)",
+     "summary": "Lieder und Bewegungsspiele für Eltern mit ihren kleinen Kindern.",
+     "topics": [
+      "singen",
+      "bewegung",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:45",
+      "from": "2027-01-19",
+      "count": 9
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-rath",
+     "title": "Eltern-Kind-Kurs: Quality-Time nach dem Kindergarten (Do 16:00 Uhr)",
+     "summary": "Gemeinsame Eltern-Kind-Zeit am Nachmittag, nach dem Kindergartentag.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "from": "2027-02-11",
+      "count": 6
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-oberkassel",
+     "title": "Elternstart NRW: Offener Spieltreff (Mi 9:30 Uhr, ab 08.09.)",
+     "summary": "Offenes Spielangebot im Rahmen von Elternstart NRW, bei dem Eltern mit kleinen Kindern miteinander spielen und sich austauschen.",
+     "topics": [
+      "krabbelgruppe",
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:30",
+      "from": "2027-09-08",
+      "count": 12
+     }
     }
    ],
    "inputHash": "9ad66adf0908273b02e184467a011585a4fc25c37826ec7450ce0e19739aef45",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "16f83c642dcd63a8",
     "lines": "osi5WCwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblvVGmP1WpRMjBJLc_Tbb95VUpaXIxUcn4pmNYXG2JxicfZF1HYmOCrvt2oGthh8qOjwWpRMjBJLc_Tbq3ugtNKYtt7Fn4pmNYk8JR01cfZF1HYmOCrvt2oGthaBXp8KWpRMjBJLc_TbPMoAw6FUCTGjo37TzU69jWTxYmOCrvt2oGth4eT7q3aJkhc7FLJMdbPMoAw6bf_tATn4pmNYW3g7oicfZF1HdJ8DN6wJkfblCWZAiXaJkhc7FLJMdbPMoAw6rd4SUSNkH7WWJ06kHvcfZF1HYmOCrvt2oGth4eT7q3aJkhc7FLJMdbGwCylmbf_tATn4pmNYswiXOrcfZF1HYmOCrvt2oGthVD2LHG55JwR9etdE2cVImOzBT-VpKTn4pmNY88Glmg23VoWnexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthFt1I1A55JwR9etdE2cq3ugtNVuCj0JLwzWToP1rJ-KcfZF1HYmOCrvt2oGthVD2LHG55JwR9etdE2cjWlQrzT-VpKTn4pmNYWEzCieYmOCrvt2oGthFt1I1APSqbxptGKjskq3ugtNKYtt7FLwzWToooAQgucfZF1HYmOCrvt2oGthZsGcrKPSqbxptGKjsko5UNjxKYtt7FTf4-Jkz8ivJGYmOCrvt2oGth6mO-xtPSqbxptGKjskou5qjzKYtt7FNkH7WWL4AU8scfZF1HdJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HOKqdIWQ6edm0Ck64mE9tMBMpAjHyEoq3ugtNKYtt7FLwzWToDT8pj7cfZF1HxUor0GexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthEYJHFg9tMBMpAjHyEoWXeR8G7K8G-6LwzWToFZ1GI8OKqdIWQ6edm0XtVDDzWZQzAiDTBkKBuPtHUFVuCj0JNkH7WWnWV1fXcfZF1HOKqdIWQ6edm0ql9mNOWZQzAiDTBkKBq3ugtNVuCj0Jn4pmNYD9KnoGcfZF1HYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HYmOCrvt2oGthXtVDDzWZQzAiDTBkKBo5UNjxVuCj0JNkH7WWZ6J0itcfZF1HOKqdIWQ6edm0gROGvaWZQzAiDTBkKBtjEBuV_6zMVyn4pmNYwsY95TYmOCrvt2oGthUK9yRkWpRMjBliVoN8D49jeaKYtt7FLwzWToquILIncfZF1HX3s7BsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthSYNSduPSqbxpIl6V2jq3ugtNVuCj0JuFyLja13sSS5cfZF1HYmOCrvt2oGthSYNSduPSqbxpIl6V2jsFCYQEVuCj0JuFyLja2xdgTDcfZF1HdJ8DN6wJkfbllqWY8p9tMBMpzNGJRzXMqWowbf_tATn4pmNYjRJjvTcfZF1HYmOCrvt2oGth0LcY2F9tMBMpzNGJRzBaa_eUbf_tATn4pmNYChyy9xcfZF1HdJ8DN6wJkfblgROGvaWpRMjBjU8jWyZHyQrX_6zMVyNkH7WWKGZpu7cfZF1HOKqdIWQ6edm0ieFb1hWZQzAip4jOEXb95VUpvjP0fCpY2xIscvE1yucfZF1HYmOCrvt2oGthieFb1hWZQzAip4jOEXsFCYQEvjP0fCpY2xIsPFpgBrcfZF1HWruQT2exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnOKqdIWQ6edm0ENVjP3PSqbxpPiAwX5q3ugtNT-VpKTn4pmNYMoKBH5cfZF1HYmOCrvt2oGthENVjP3PSqbxpPiAwX5KMJf6vT-VpKTn4pmNYikrZIlcfZF1HOKqdIWQ6edm0VAoUKN9tMBMplLCn1VPMoAw6_6zMVyxW5RtXPJkCNsYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HYmOCrvt2oGthNtcae_WZQzAivkdNisD49jea_6zMVyLwzWTolBZfUZYmOCrvt2oGthVD2LHG55JwR9r1n_tOVImOzBLCACjJn4pmNYAVMyusYmOCrvt2oGthVD2LHG55JwR9r1n_tOjWlQrzLCACjJn4pmNYjsw84bJWaNDcexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblRB0WQeaJkhc7wwSbxvVfd4yST-VpKTpY2xIsLlSWdocfZF1HYmOCrvt2oGthRB0WQeaJkhc7wwSbxvKMJf6vT-VpKTpY2xIsp-uQcUcfZF1HdJ8DN6wJkfblgROGvaWZQzAivV7ltxtjEBuV_6zMVyn4pmNYtUVJJlcfZF1HYmOCrvt2oGthFt1I1A55JwR9huGJjVq3ugtNO-CXHFLwzWTog3bQ0ncfZF1HYmOCrvt2oGth2CxfnC55JwR9huGJjVodr1nB_6zMVyn4pmNYXCCDsucfZF1HYmOCrvt2oGthFt1I1APSqbxpgCq8Qeq3ugtNSpvAueLwzWToHYKFIQcfZF1HYmOCrvt2oGthZsGcrKPSqbxpgCq8Qeo5UNjxSpvAueTf4-Jk3b9S8RHzVZgwexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnZDL9PCwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1HdJ8DN6wJkfblCk64mE9tMBMprKRcJcq3ugtNSpvAueLwzWToQfrbLXcfZF1HYmOCrvt2oGthN3G22C9tMBMprKRcJcXMqWow_6zMVyn4pmNYMSgdAxcfZF1HYmOCrvt2oGth0LcY2F9tMBMprKRcJcBaa_eU_6zMVyn4pmNYAM8UpZcfZF1HYmOCrvt2oGthXtVDDzWZQzAikOrIzXuPtHUFFUCTGjNkH7WWmjkZICcfZF1HYmOCrvt2oGthUOwYD0WZQzAikOrIzXq3ugtNFUCTGjn4pmNYNWnkBAcfZF1HYmOCrvt2oGthXtVDDzWZQzAikOrIzXo5UNjxFUCTGjNkH7WW_ZmINTcfZF1H5jG4ZDexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn69DDgmwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthh8qOjwWpRMjBGzE5IOq3ugtNO-CXHFn4pmNYxIZfricfZF1HYmOCrvt2oGthgROGvaWpRMjBGzE5IOZHyQrX_6zMVyNkH7WW9qEZcFcfZF1HYmOCrvt2oGthUK9yRkWpRMjBGzE5IOD49jeaSpvAueLwzWToLhFL3kcfZF1HYmOCrvt2oGth4eT7q3aJkhc7FpRSF1PMoAw6FUCTGjn4pmNYoslNlTcfZF1HYmOCrvt2oGth4eT7q3aJkhc7FpRSF1GwCylmaXIxUcn4pmNYGrd86FcfZF1HYmOCrvt2oGthVD2LHG55JwR9-PZpscVImOzBvjP0fCn4pmNYnrfDCFYmOCrvt2oGthVD2LHG55JwR9-PZpscjWlQrzvjP0fCn4pmNYT8AIrswy31HRexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnMQ17xQwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthgROGvaWZQzAipcuqFhtjEBuV_6zMVyn4pmNYXgRe_hcfZF1HYmOCrvt2oGth2CxfnC55JwR9bxoGXOodr1nB_6zMVyn4pmNYlyNviccfZF1HYmOCrvt2oGthN3G22C9tMBMp6DlVnyXMqWow_6zMVyn4pmNYFd-Kp-cfZF1HYmOCrvt2oGth0LcY2F9tMBMp6DlVnyBaa_eU_6zMVyn4pmNYW--W7GcfZF1HYmOCrvt2oGthVD2LHG55JwR9njDctjVImOzB_6zMVyn4pmNYmwZkztYmOCrvt2oGthVD2LHG55JwR9njDctjjWlQrz_6zMVyn4pmNY6X7gxAYmOCrvt2oGthgROGvaWpRMjBECac4hZHyQrX_6zMVyNkH7WWMyL961cfZF1HrXOjWqexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnqHI9kcwB7KFTQfozIKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRDFKYBNRzJP4Sgb50RRDFKYBNDFKYBNRzJP4Sgb50RRDFKYBNyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HYmOCrvt2oGthgROGvaWZQzAiLnbKkKtjEBuV_6zMVyn4pmNYsd4RBEcfZF1HYmOCrvt2oGthgROGvaWpRMjBV4MxUyZHyQrX_6zMVyNkH7WWiPJGdmcfZF1HYmOCrvt2oGthgROGvaWpRMjBgNtPc1ZHyQrX_6zMVyNkH7WWF9Uv0dcfZF1HYmOCrvt2oGthgROGvaWZQzAi1Mo658tjEBuV_6zMVyn4pmNYwStyTzcfZF1Hy9jLmmexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,57,67,77,87,135,145,154,164,173,183,193,242,251,261,271,281,291,300,349,359,369,379,389,399,409,458,468,478,487,497,506,515,563,573,583,593,603,613,623,671,681,691,701,711,721,731,780,790,800,810,820,830,839,887,897,907,917,927,936,945,994,1004,1014,1024,1034,1044",
     "at": [
-     "27-36",
-     "37-46",
-     "56-65",
-     "66-75",
-     "76-85",
-     "86-92,132-133",
-     "134-143",
-     "144-152",
-     "153-162",
-     "163-171",
-     "172-181",
-     "182-191",
-     "192-199,239-240",
-     "241-249",
-     "250-259",
-     "260-269",
-     "280-289",
-     "290-298",
-     "299-306,346-347",
-     "368-377",
-     "378-387",
-     "388-397",
-     "398-407",
-     "408-415,455-456",
-     "457-466",
-     "467-476",
-     "477-485",
-     "505-513",
-     "514-520,560-561",
-     "582-591",
-     "592-601",
-     "602-611",
-     "612-621",
-     "622-628,668-669",
-     "670-679",
-     "680-689",
-     "690-699",
-     "700-709",
-     "710-719",
-     "720-729",
-     "730-737",
-     "777-786",
-     "787-796",
-     "797-806",
-     "807-816",
-     "817-826",
+     "25-33",
+     "35-43",
+     "54-62",
+     "64-72",
+     "74-82",
+     "84-92",
+     "132-140",
+     "142-150",
+     "151-159",
+     "161-169",
+     "170-178",
+     "180-188",
+     "190-198",
+     "239-247",
+     "248-256",
+     "258-266",
+     "278-286",
+     "288-296",
+     "297-305",
+     "366-374",
+     "376-384",
+     "386-394",
+     "396-404",
+     "406-414",
+     "455-463",
+     "465-473",
+     "475-483",
+     "503-511",
+     "512-520",
+     "580-588",
+     "590-598",
+     "600-608",
+     "610-618",
+     "620-628",
+     "668-676",
+     "678-686",
+     "688-696",
+     "698-706",
+     "708-716",
+     "718-726",
+     "728-736",
+     "777-785",
+     "787-795",
+     "797-805",
+     "807-815",
+     "817-825",
      "827-835",
      "836-844",
-     "884-893",
-     "894-903",
-     "904-913",
-     "914-923",
+     "884-892",
+     "894-902",
+     "904-912",
+     "914-922",
      "924-932",
      "933-941",
-     "942-951",
-     "1011-1020",
-     "1021-1030",
-     "1031-1040",
-     "1041-1050"
+     "942-950",
+     "1011-1019",
+     "1021-1029",
+     "1031-1039",
+     "1041-1049",
+     "45-53",
+     "346-354",
+     "356-364",
+     "494-502",
+     "991-999"
     ],
     "other": {
-     "ab-3": "496-504,562-581",
-     "ohne-kind": "270-279,486-495,991-1010",
-     "fremd": "47-55,348-367"
-    },
-    "doubts": 3
+     "ab-3": "560-568,570-578",
+     "ohne-kind": "268-276,484-492,1001-1009"
+    }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "list": {
     "pages": 10
    }
@@ -2700,25 +2850,25 @@
    "inputHash": "25a74514d87acf1060587b50a3d4e7a8194fbfbaeabc33828ee4730d3405823b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "5147f1c9dfb7d560",
     "lines": "1JyH6zwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfbl3AtLTu55JwR9etdE2cq3ugtNT-VpKTLwzWTol2EJY1cfZF1HdJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HOKqdIWQ6edm0gROGvaWZQzAiDTBkKBtjEBuV_6zMVyn4pmNYwsY95TdJ8DN6wJkfbl3AtLTuWpRMjBliVoN8VBE0P6T-VpKTpY2xIs_EO_tOcfZF1HdJ8DN6wJkfblgROGvaWpRMjBjU8jWyZHyQrX_6zMVyNkH7WWKGZpu7cfZF1HYmOCrvt2oGthaUdhPJPSqbxptqqpltuw-vYGaXIxUcseJopPpPUVQCcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HYmOCrvt2oGth3AtLTuWpRMjBgzsgyEVBE0P6T-VpKTpY2xIswSyvlncfZF1HOKqdIWQ6edm03AtLTu55JwR9r1n_tOq3ugtNT-VpKTLwzWTojvyLgLcfZF1HdJ8DN6wJkfblgROGvaWZQzAivV7ltxtjEBuV_6zMVyn4pmNYtUVJJlcfZF1HYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1HYmOCrvt2oGthgROGvaWpRMjBGzE5IOZHyQrX_6zMVyNkH7WW9qEZcFcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAeE6e6VBE0P6T-VpKTpY2xIswWztiDcfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth3AtLTu55JwR9psMes-q3ugtNT-VpKTLwzWTo5GyIXocfZF1HYmOCrvt2oGthgROGvaWZQzAipcuqFhtjEBuV_6zMVyn4pmNYXgRe_hcfZF1HYmOCrvt2oGth3AtLTuWpRMjBOTb49RVBE0P6T-VpKTpY2xIsUaiKugcfZF1HYmOCrvt2oGth3AtLTu55JwR9679zoxq3ugtNT-VpKTLwzWToQsuVFRcfZF1HYmOCrvt2oGthgROGvaWpRMjBECac4hZHyQrX_6zMVyNkH7WWMyL961cfZF1HYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTtWY-Q3dM3b7v4E0kxSnKknuyRzJP4Sgb50RRSHT60iRzJP4Sgb50RRSHT60iSHT60iRzJP4Sgb50RRSHT60iyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthgROGvaWZQzAiLnbKkKtjEBuV_6zMVyn4pmNYsd4RBEcfZF1HYmOCrvt2oGthgROGvaWpRMjBV4MxUyZHyQrX_6zMVyNkH7WWiPJGdmcfZF1HYmOCrvt2oGth3AtLTuWpRMjBAtahQqVBE0P6T-VpKTpY2xIsAayU9lcfZF1HYmOCrvt2oGthgROGvaWpRMjBgNtPc1ZHyQrX_6zMVyNkH7WWF9Uv0dcfZF1HYmOCrvt2oGthgROGvaWZQzAi1Mo658tjEBuV_6zMVyn4pmNYwStyTzcfZF1HYmOCrvt2oGth3AtLTuWpRMjBswQdLQVBE0P6T-VpKTpY2xIs7NZvpwcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,58,67,77,87,136,146,156,166,176,186,196,245,255,265,275,285,295,305,354,364,374,384,394,404",
     "at": [
      "25-34",
-     "3,35-44",
-     "3,45-54",
+     "35-44",
+     "45-54",
      "55-63",
      "64-73",
      "74-83",
-     "111,133-142",
+     "133-142",
      "143-152",
      "153-162",
      "163-172",
-     "111,173-182",
+     "173-182",
      "183-192",
      "193-202",
      "242-251",
@@ -2726,8 +2876,8 @@
      "262-271",
      "272-281",
      "282-291",
-     "220,292-301",
-     "220,302-311",
+     "292-301",
+     "302-311",
      "351-360",
      "361-370",
      "371-380",
@@ -2736,10 +2886,10 @@
      "401-410"
     ],
     "other": {
-     "fremd": "84-93"
+     "ohne-kind": "84-93"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "list": {
     "pages": 4
    }
@@ -4185,15 +4335,179 @@
       "from": "2027-09-14",
       "count": 10
      }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum",
+     "title": "Brasilianisches Jiu-Jitsu für Mütter und Kinder (So., ab 07.02.)",
+     "summary": "Selbstverteidigung mit Elementen aus dem brasilianischen Jiu-Jitsu für Mütter zusammen mit ihren Kindern.",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "category": "bewegung",
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle freien Plätze belegt, Warteliste"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SU"
+      ],
+      "start": "11:15",
+      "from": "2027-02-07",
+      "count": 5
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-florensstrasse-28",
+     "title": "Eltern-Kind-Turnworkshop: Freddy das Feuerwehrauto",
+     "summary": "Einmaliger Turnworkshop für Eltern mit ihren Kindern.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "category": "bewegung",
+     "availability": {
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-19T14:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-florensstrasse-28",
+     "title": "Eltern-Kind-Bewegungsworkshop: Kunterbunte Blumenwiese",
+     "summary": "Einmaliger Eltern-Kind-Bewegungsworkshop, bei dem Kinder und Eltern gemeinsam aktiv sind.",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-09T14:30"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-pastor-busch-weg-7-9",
+     "title": "Eltern-Kind-Bewegungsworkshop: Fuego sucht sein Feuer",
+     "summary": "Einmaliger Eltern-Kind-Bewegungsworkshop mit Bewegung und Spiel für Kinder und Eltern.",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-17T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-huelsmeyerstrasse-28",
+     "title": "Familienaktion: Ballkönig und Ballkönigin",
+     "summary": "Einmalige Familienaktion rund um Ballspiele zum gemeinsamen Mitmachen.",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-22T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-pastor-busch-weg-7-9",
+     "title": "Bewegungsworkshop: Im Dschungel ist was los",
+     "summary": "Einmaliger Bewegungsworkshop aus dem Eltern-Kind-Programm des Anbieters.",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-12T10:00"
+       }
+      ]
+     }
     }
    ],
    "inputHash": "8d275a54e4ef698bd62ba5864d0d46f5f1918d5e6026889f1272c4be2c83f419",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "7a295fa7e6ea0875",
     "lines": "7fUVfDwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnOKqdIWQ6edm03rzIDQWZQzAiVZLRQHWXeR8G7K8G-6Oy_ZaR3jaGt4cfZF1HOKqdIWQ6edm0zwvoCGWZQzAiVZLRQHbTDqEq7K8G-6Oy_ZaRrL7qOIcfZF1HYmOCrvt2oGthFeN-IvWpRMjBJLc_Tbou5qjzKYtt7FRCka7BfgscROYmOCrvt2oGth3rzIDQWpRMjBJLc_TbWXeR8GGA3HoFOy_ZaRH2-J_HcfZF1HOKqdIWQ6edm0zwvoCGWpRMjBJLc_TbbTDqEqGA3HoFOy_ZaRbQqB_1cfZF1HOKqdIWQ6edm0qZk3RzaJkhc7FLJMdbb95VUpO-CXHFOy_ZaRvAdYflcfZF1HdJ8DN6wJkfblPnFmLAaJkhc7FLJMdbo5UNjxO-CXHFOy_ZaRV-L-fDcfZF1H23VoWnexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthPGL4AqaJkhc7FLJMdbVBE0P6aXIxUcwerXmx5N5QeYcfZF1HYmOCrvt2oGthK2KBRBaJkhc7FLJMdbC5W8sOaXIxUcwerXmxkL3e-UcfZF1HdJ8DN6wJkfblEQ8AKnaJkhc7FLJMdbBaa_eUaXIxUcwerXmx61cOBfcfZF1HOKqdIWQ6edm03rzIDQ55JwR9etdE2cWXeR8Grd4SUSOy_ZaRXXQGkkcfZF1HdJ8DN6wJkfbly3nbAb55JwR9etdE2cD49jeaVuCj0Jn4pmNYckrpd6cfZF1HdJ8DN6wJkfblzwvoCG55JwR9etdE2cbTDqEqrd4SUSOy_ZaRHOrLpPcfZF1HYmOCrvt2oGthy3nbAb55JwR9etdE2cJDTl8fVuCj0Jn4pmNYIpCqZecfZF1HxUor0GexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGtho-bS6d55JwR9etdE2ciQCBxvrd4SUSqk3Asnv5VQoDYmOCrvt2oGthFeN-IvPSqbxptGKjskb95VUpKYtt7F368T733rI1L5YmOCrvt2oGth6mO-xtPSqbxptGKjskou5qjzKYtt7FNkH7WWL4AU8scfZF1HdJ8DN6wJkfbl3rzIDQPSqbxptGKjskHnnLsUKYtt7F9dmX1vWa5Ba8cfZF1HdJ8DN6wJkfbl3rzIDQPSqbxptGKjskWXeR8Gk2WZEqOy_ZaRG2vmH_cfZF1HdJ8DN6wJkfbl3rzIDQPSqbxptGKjskD49jeaKYtt7F9dmX1voH0RGdcfZF1HOKqdIWQ6edm0zwvoCGPSqbxptGKjskbTDqEqk2WZEqOy_ZaRmLn36RcfZF1HX3s7BsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfbl3rzIDQ9tMBMpAjHyEoWXeR8Gk2WZEqOy_ZaRUUBglmcfZF1HOKqdIWQ6edm03rzIDQ9tMBMpAjHyEoWXeR8GKYtt7F9dmX1v3kIMZLcfZF1HdJ8DN6wJkfblzwvoCG9tMBMpAjHyEobTDqEqk2WZEqOy_ZaRnAYAyycfZF1HdJ8DN6wJkfblavFBH49tMBMpAjHyEobTDqEqKYtt7FNkH7WWRHoGZXcfZF1HdJ8DN6wJkfbl3rzIDQ9tMBMpAjHyEobTDqEqKYtt7F9dmX1vZNF24ScfZF1HYmOCrvt2oGthavFBH49tMBMpAjHyEouw-vYGKYtt7FNkH7WWJe6pfdcfZF1HOKqdIWQ6edm0j3LAJ1PSqbxpIl6V2jWXeR8Gbf_tATn4pmNY7ow6gwcfZF1HWruQT2exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblj3LAJ1PSqbxpIl6V2jbTDqEqbf_tATn4pmNY48EOB_cfZF1HYmOCrvt2oGthy3nbAbWZQzAijxquEID49jeaVuCj0Jau6GrupgHAVBcfZF1HYmOCrvt2oGthy3nbAbWZQzAijxquEIJDTl8fVuCj0Jau6GrurexgkscfZF1HOKqdIWQ6edm0fYkU8gWpRMjBjU8jWy7MEdFEVuCj0Jn4pmNYNDCEmecfZF1HYmOCrvt2oGthKdxppcaJkhc75zQO9mPMoAw6UOrxE3vgjx6B3OdNyTYmOCrvt2oGthP-OPw5aJkhc75zQO9mPMoAw6UOrxE3vvqBDacxjKNCcfZF1HOKqdIWQ6edm0LC22sK9tMBMp6sIBuGWXeR8Gbf_tATpY2xIsOe-Hd2JWaNDcexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthvfrNW_aJkhc7mMWJpcPMoAw6UOrxE3gFAy7kBd8FSzdJ8DN6wJkfblwJebeCEphGNzLp6ZMXiYa80UT-VpKTpY2xIs55fWiKcfZF1HOKqdIWQ6edm0pPlqY8WpRMjBgzsgyE1R1-n4UOrxE32OM46r7-7AaQcfZF1HYmOCrvt2oGthmJCB_baJkhc70PI9LIjWlQrzUOrxE3xW5RtXo_CRa8YmOCrvt2oGth-B9EzY55JwR9uUZENJHnnLsUUOrxE3pY2xIsON0vOvcfZF1HYmOCrvt2oGth-B9EzYPSqbxp_t-JoEHnnLsUUOrxE3pY2xIsTPhdcScfZF1HYmOCrvt2oGth-B9EzY9tMBMpsseZ1JHnnLsUUOrxE3pY2xIs8zbkmbcfZF1HHzVZgwexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnZDL9PCwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-B9EzYWZQzAiOxv5cTHnnLsUUOrxE3pY2xIsjL2RJRcfZF1HYmOCrvt2oGthy3nbAb55JwR9huGJjVD49jeaSpvAuen4pmNY3IftPrcfZF1HYmOCrvt2oGthy3nbAb55JwR9huGJjVJDTl8fSpvAuen4pmNY9ndYdacfZF1HYmOCrvt2oGthFeN-IvPSqbxpgCq8Qeb95VUpKYtt7F368T73S7LcYmYmOCrvt2oGthj3LAJ1PSqbxpgCq8QeWXeR8GKYtt7Fn4pmNY8tOQ0jcfZF1HYmOCrvt2oGthj3LAJ1PSqbxpgCq8QebTDqEqKYtt7Fn4pmNYwAYmQNcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcbTDqEqFUCTGjNkH7WWnRzc3QcfZF1H5jG4ZDexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn69DDgmwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthavFBH49tMBMprKRcJcuw-vYGFUCTGjNkH7WWtq1K11cfZF1HYmOCrvt2oGthy3nbAbWZQzAikOrIzXD49jeaFUCTGjau6GrucS_lX4cfZF1HYmOCrvt2oGthy3nbAbWZQzAikOrIzXJDTl8fFUCTGjau6Gru4IqNu1cfZF1HYmOCrvt2oGthZaKQMsWpRMjBGzE5IO1R1-n4UOrxE32OM46r6j3y9TcfZF1HYmOCrvt2oGth7oWy7q9tMBMpXO6xB_VImOzB_6zMVyNkH7WWxXYwngYmOCrvt2oGth7oWy7q9tMBMpXO6xB_Vfd4yS_6zMVyNkH7WW1MKpPHYmOCrvt2oGthfYkU8gWpRMjBAeE6e67MEdFEaXIxUcn4pmNYglpHw6cfZF1Hwy31HRexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnMQ17xQwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthrj3vyRaJkhc7Ubq-FAPMoAw6UOrxE3BGM49ZBkCV59cfZF1HYmOCrvt2oGthwJebeCEphGNzVTIW3viYa80UvjP0fCpY2xIs9lyS7DcfZF1HYmOCrvt2oGthAi1ocNaJkhc7jBrr9fPMoAw6UOrxE3Ty_QBqLX1AaIcfZF1HYmOCrvt2oGthAi1ocNaJkhc7oIY8KwPMoAw6UOrxE3Ty_QBqR9OPEVcfZF1HYmOCrvt2oGth-XoPMZaJkhc7i9pbqFPMoAw6UOrxE3gFAy7klby5ZOYmOCrvt2oGthWu5AyhaJkhc7q7Srp1PMoAw6UOrxE3BGM49ZvwlNarcfZF1HYmOCrvt2oGthdLa77N9tMBMprPMh0AWXeR8GUOrxE3pY2xIscZhl2NcfZF1HrXOjWqexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnqHI9kcwB7KFTd78SWMdM3b7v4E0kxSnKknuyRzJP4Sgb50RRe2Jn5tRzJP4Sgb50RRe2Jn5te2Jn5tRzJP4Sgb50RRe2Jn5tyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthdLa77NWpRMjBF8me1BWXeR8GUOrxE3pY2xIsdmFs7jcfZF1HYmOCrvt2oGthdLa77N55JwR96UqCBbPMoAw6UOrxE3pY2xIsVND38KcfZF1HYmOCrvt2oGthdLa77N9tMBMp0TCd19WXeR8GUOrxE3pY2xIsfM1nkCcfZF1HYmOCrvt2oGthdLa77NWZQzAiL8qVnIWXeR8GUOrxE3pY2xIsqaRnoWcfZF1HYmOCrvt2oGthFeN-IvPSqbxpMw5hB9b95VUpKYtt7F368T73ipWBuNy9jLmmexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,57,67,77,87,136,146,156,166,176,186,196,245,254,263,273,283,293,303,352,362,372,382,392,402,412,461,471,481,491,501,510,520,568,577,587,597,606,616,626,675,685,695,705,714,724,734,783,793,803,813,823,832,841,890,900,910,920,930,939,949,998,1008,1018,1028,1038",
@@ -4230,32 +4544,35 @@
      "478-487",
      "488-497",
      "517-525",
-     "603-632,672-681",
-     "594-602",
+     "604-633,672-681",
+     "594-603",
      "682-691",
      "692-701",
      "702-710",
      "711-720",
      "721-730",
      "731-740",
-     "780-788",
-     "790-798",
-     "800-808",
+     "780-789",
+     "790-799",
+     "800-809",
      "820-828",
      "829-837",
-     "838-846",
-     "897-905",
-     "946-955,995-1033",
-     "1035-1043"
+     "838-847",
+     "897-906",
+     "946-955,995-1034",
+     "1035-1043",
+     "574-583",
+     "584-593",
+     "810-819",
+     "887-896",
+     "927-935",
+     "936-945"
     ],
     "other": {
-     "ab-3": "153-162,498-516,565-583",
-     "ohne-kind": "907-926",
-     "fremd": "584-593,810-818,887-895,927-944"
-    },
-    "doubts": 5
+     "ab-3": "153-162,498-516,565-573,907-926"
+    }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "list": {
     "pages": 10
    }
@@ -4808,15 +5125,152 @@
        }
       ]
      }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-diedenhofener-strasse-7-a",
+     "title": "Obstsalat – ein musikalisches Farbenfest (Sa 23.01., 10:00)",
+     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind rund ums Thema Obst und Farben.",
+     "topics": [
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "category": "musik",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-23T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-pastor-busch-weg-7-9",
+     "title": "Eltern-Kind-Musikworkshop: Wie klingt der Wald (Sa 27.02., 10:00)",
+     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind rund um Waldklänge.",
+     "topics": [
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "category": "musik",
+     "availability": {
+      "status": "warteliste",
+      "note": "Warteliste, alle freien Plätze belegt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-pastor-busch-weg-7-9",
+     "title": "Eltern-Kind-Musikworkshop: Wenn die Tiere munter werden (Sa 27.02., 11:15)",
+     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind, ein musikalisches Abenteuer rund um Tiere.",
+     "topics": [
+      "musik",
+      "tiere-natur"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "category": "musik",
+     "availability": {
+      "status": "wenige",
+      "note": "Nur noch wenige freie Plätze"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-27T11:15"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-auf-der-reide-2",
+     "title": "Eltern-Kind-Workshop: Instrumentenkarussell – Musik zum Anfassen (Sa 20.03., 10:00)",
+     "summary": "Einmaliger Musikworkshop, bei dem Eltern mit Kind verschiedene Instrumente zum Anfassen ausprobieren.",
+     "topics": [
+      "musik"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "category": "musik",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-20T10:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-am-scheitenweg-4",
+     "title": "Eltern-Kind-Musikworkshop: Tierisch musizieren (Sa 24.04., 10:30)",
+     "summary": "Einmaliger Musikworkshop zum Mitmachen für Eltern mit Kind rund um Tiere und Lieder.",
+     "topics": [
+      "musik",
+      "tiere-natur"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383",
+     "category": "musik",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-24T10:30"
+       }
+      ]
+     }
     }
    ],
    "inputHash": "7b19978491642dfe8be42ddac7f959b91b70f2e4902203b9be74b1c60645454b",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "d27ad430203e00c6",
     "lines": "LdUz_7wB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNndJ8DN6wJkfblvVGmP1WpRMjBJLc_Tbb95VUpaXIxUcn4pmNYXG2JxicfZF1HdJ8DN6wJkfblavFBH49tMBMpAjHyEobTDqEqKYtt7FNkH7WWRHoGZXcfZF1HYmOCrvt2oGthavFBH49tMBMpAjHyEouw-vYGKYtt7FNkH7WWJe6pfdcfZF1HdJ8DN6wJkfblWjIpB4WpRMjBliVoN8ad98QAKYtt7Fn4pmNYNioJMMcfZF1HYmOCrvt2oGthWjIpB4WpRMjBliVoN8VBE0P6KYtt7Fn4pmNYSh8_V1cfZF1HYmOCrvt2oGthABdw1FaJkhc7ezT93DPMoAw6T-VpKTpY2xIs0bhLGOcfZF1HdJ8DN6wJkfblABdw1FaJkhc7ezT93DjWlQrzT-VpKTpY2xIs0DetCpcfZF1HFeH6p5exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthKdxppcaJkhc75zQO9mPMoAw6UOrxE3vgjx6B3OdNyTdJ8DN6wJkfblObiyZ1aJkhc7wwSbxvPMoAw6UOrxE3BGM49ZIpPGg0cfZF1HOKqdIWQ6edm0cTbXWcaJkhc7wwSbxviYa80UUOrxE3BGM49ZgyJARVcfZF1HYmOCrvt2oGthiHSfHQaJkhc73wBbVuo5UNjxUOrxE3o6EXJ1FdI9s0cfZF1HYmOCrvt2oGthl2YAEXaJkhc7tOIdhfPMoAw6UOrxE3vvqBDac3ZqQIcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcbTDqEqFUCTGjNkH7WWnRzc3QcfZF1HYmOCrvt2oGthavFBH49tMBMprKRcJcuw-vYGFUCTGjNkH7WWtq1K11cfZF1H6ugiiMexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthoOQpz2WZQzAikOrIzXGwCylmFUCTGjvUMQtl_Au0EQcfZF1HYmOCrvt2oGthWjIpB4WpRMjBGzE5IOad98QAKYtt7Fn4pmNYLIvFEJcfZF1HYmOCrvt2oGtha-rypNWpRMjBGzE5IOVBE0P6KYtt7Fn4pmNY4sjqAYcfZF1HYmOCrvt2oGthObiyZ1aJkhc7FpRSF1o5UNjxUOrxE3368T73XE2IaIYmOCrvt2oGthABdw1FaJkhc7jBrr9fPMoAw6_6zMVypY2xIsBoh211cfZF1HYmOCrvt2oGth-CFaksaJkhc7jBrr9fo5UNjxUOrxE3Ifo65u-h9WFbcfZF1HYmOCrvt2oGthABdw1FaJkhc7jBrr9fjWlQrz_6zMVypY2xIsgli-AXcfZF1HRq4hW3exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTT1Y0IKdM3b7v4E0kxSnKknuyRzJP4Sgb50RRRsiQk5RzJP4Sgb50RRRsiQk5RsiQk5RzJP4Sgb50RRRsiQk5yRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGth-CFaksaJkhc7i9pbqFPMoAw6UOrxE3au6GruncURFnOKqdIWQ6edm0iHSfHQaJkhc7i9pbqFiYa80UUOrxE3au6Grur1UCN_YmOCrvt2oGthiHSfHQaJkhc7m6Hz4po5UNjxUOrxE3NkH7WW43XLYrcfZF1HVIcZUsexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "28,38,48,58,68,78,88,137,146,156,166,176,186,196,245,255,265,275,284,294,304,353,362,371",
@@ -4839,14 +5293,15 @@
      "301-310",
      "350-358",
      "359-367",
-     "368-377"
-    ],
-    "other": {
-     "fremd": "134-162,173-182,291-300"
-    },
-    "doubts": 5
+     "368-377",
+     "134-142",
+     "143-152",
+     "153-162",
+     "173-182",
+     "291-300"
+    ]
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "list": {
     "pages": 4
    }
@@ -5244,15 +5699,48 @@
       "from": "2027-09-09",
       "count": 12
      }
+    },
+    {
+     "providerId": "asg-bildungsforum",
+     "venueId": "asg-bildungsforum-grevenbroicher-weg-5",
+     "title": "Elterncafé Lörick (Elterninitiative), Fr 10:00 ab 08.01.2027",
+     "summary": "Offener Elterncafé-Treff der Elterninitiative für Eltern mit ihren Kindern aus Lörick, zum Austausch unter Familien. Eine feste Reihe mit Anmeldung.",
+     "topics": [
+      "elterncafe",
+      "elterntreff"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
+     "sourceUrl": "https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs",
+     "category": "treffs-cafes",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "from": "2027-01-08",
+      "count": 12
+     }
     }
    ],
    "inputHash": "c8664cfdcf3bfb2344072fae51bc6f81ba10b7bc610de34cdf53542582894c5d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "25f8837cfe6f538b",
     "lines": "eOQ4yHwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthaBXp8KWpRMjBJLc_TbPMoAw6FUCTGjo37TzU69jWTxYmOCrvt2oGth-yf53hWpRMjBJLc_Tb1R1-n4GA3HoFNkH7WWcsrCmaYmOCrvt2oGth-yf53hWpRMjBJLc_TbD49jeaGA3HoFNkH7WWtRZIXWYmOCrvt2oGthZsGcrKPSqbxptGKjsko5UNjxKYtt7FTf4-Jkz8ivJGYmOCrvt2oGthad3qJV9tMBMpAjHyEob95VUpk2WZEqpY2xIsFuZhHldJ8DN6wJkfblMMBnC39tMBMpAjHyEoq3ugtNVuCj0Jn4pmNYfbkKCKcfZF1HYmOCrvt2oGthEYJHFg9tMBMpAjHyEoWXeR8G7K8G-6LwzWToFZ1GI8SAqgYJexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmERzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthMMBnC3WZQzAiDTBkKBPMoAw6VuCj0JvUMQtlLxK0c7cfZF1HYmOCrvt2oGth3zOV-YWZQzAiDTBkKBtjEBuVrd4SUSFRQGI74wnzL_cfZF1HYmOCrvt2oGthDtqZU0PSqbxpIl6V2jHnnLsUUOrxE3sBK3Bgx9fFhAYmOCrvt2oGthzp90p3WZQzAivkdNisWXeR8Grd4SUSoQQ2C7JMhQIgcfZF1HYmOCrvt2oGthGZH0WBWpRMjBgzsgyEAKeyRXn3tv3Aqk3AsnnR8DFpYmOCrvt2oGthZsGcrKPSqbxpgCq8Qeo5UNjxSpvAueTf4-Jk3b9S8RYmOCrvt2oGthMMBnC39tMBMprKRcJcq3ugtNSpvAuen4pmNYxloIoxcfZF1Hj3Q7WiexGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTUOBeO6dM3b7v4E0kxSnKknuyRzJP4SFyIbmERzJP4SFyIbmEFyIbmEmdMokrRzJP4SFyIbmEyRWR9jfawk0M1PhdNnq8r8gtDZX9anMPslkSMYylSA1PhdNnYmOCrvt2oGthDtqZU0PSqbxp1txjdL1R1-n4UOrxE3BGM49Z5HmA6nYmOCrvt2oGthDtqZU0PSqbxpS_6QzR1R1-n4UOrxE3o6EXJ1Gm7gufYmOCrvt2oGthMMBnC39tMBMpTPZXzgq3ugtNFUCTGjn4pmNYLvP_sXcfZF1HYmOCrvt2oGthMMBnC3WZQzAiLnbKkKPMoAw6FUCTGjvUMQtlqqTpsecfZF1HCKgb5-exGPpZJxrokuf3RvxEM12OmFsv9zVLmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "24,33,42,51,60,69,79,125,135,145,154,164,173,182,229,238,247,257",
@@ -5268,19 +5756,116 @@
      "170-178",
      "179-187",
      "244-252",
-     "253-262"
+     "253-262",
+     "21-29"
     ],
     "other": {
      "ohne-kind": "141-150,226-243",
-     "fremd": "21-29",
      "kein-kinderangebot": "57-65,131-140"
-    },
-    "doubts": 4
+    }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "list": {
     "pages": 3
    }
   }
- }
+ },
+ "places": [
+  {
+   "id": "asg-bildungsforum-grevenbroicher-weg-5",
+   "name": "Diakonie Düsseldorf",
+   "address": "Grevenbroicher Weg 5, 40547 Düsseldorf",
+   "district": "Lörick",
+   "geo": {
+    "lat": 51.241379,
+    "lon": 6.728323
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-sternwartstrasse-65",
+   "name": "Familienzentrum St. Bonifatius",
+   "address": "Sternwartstraße 65, 40223 Düsseldorf",
+   "district": "Bilk",
+   "geo": {
+    "lat": 51.2042768,
+    "lon": 6.7637106
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-florensstrasse-28",
+   "name": "Familienzentrum St. Blasius",
+   "address": "Florensstraße 28, 40221 Düsseldorf",
+   "district": "Hamm",
+   "geo": {
+    "lat": 51.2064965,
+    "lon": 6.7406852
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-pastor-busch-weg-7-9",
+   "name": "Familienzentrum Christus König",
+   "address": "Pastor-Busch-Weg 7-9, 40547 Düsseldorf",
+   "district": "Oberkassel",
+   "geo": {
+    "lat": 51.23861,
+    "lon": 6.73705
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-huelsmeyerstrasse-28",
+   "name": "Städtisches Familienzentrum Hülsmeyerstraße",
+   "address": "Hülsmeyerstraße 28, 40629 Düsseldorf",
+   "district": "Grafenberg",
+   "geo": {
+    "lat": 51.2587229,
+    "lon": 6.8651332
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-diedenhofener-strasse-7-a",
+   "name": "Katholische Kindertagesstätte St. Michael Derendorf",
+   "address": "Diedenhofener Straße 7a, 40476 Düsseldorf",
+   "district": "Derendorf",
+   "geo": {
+    "lat": 51.2471906,
+    "lon": 6.7799487
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-auf-der-reide-2",
+   "name": "Familienzentrum Papst Johannes",
+   "address": "Auf der Reide 2, 40468 Düsseldorf",
+   "district": "Unterrath",
+   "geo": {
+    "lat": 51.2732391,
+    "lon": 6.7919164
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  },
+  {
+   "id": "asg-bildungsforum-am-scheitenweg-4",
+   "name": "Familienzentrum Itter-Himmelgeist",
+   "address": "Am Scheitenweg 4, 40589 Düsseldorf",
+   "district": "Himmelgeist",
+   "geo": {
+    "lat": 51.1741974,
+    "lon": 6.8082022
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  }
+ ]
 }

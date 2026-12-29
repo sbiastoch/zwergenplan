@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "Keine Platzangabe auf der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -61,7 +61,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "z. Zt. voll belegt"
      },
      "schedule": {
       "kind": "weekly",
@@ -98,7 +98,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "Keine Platzangabe auf der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -135,7 +135,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "Keine Platzangabe auf der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -172,7 +172,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe auf der Seite; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "Keine Platzangabe auf der Seite"
      },
      "schedule": {
       "kind": "weekly",
@@ -209,7 +209,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "z. Zt. voll belegt"
      },
      "schedule": {
       "kind": "weekly",
@@ -246,7 +246,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "z. Zt. voll belegt"
      },
      "schedule": {
       "kind": "weekly",
@@ -282,7 +282,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "z. Zt. voll belegt"
      },
      "schedule": {
       "kind": "weekly",
@@ -318,7 +318,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "z. Zt. voll belegt"
      },
      "schedule": {
       "kind": "weekly",
@@ -354,7 +354,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "z. Zt. voll belegt; Anfrage über die Geschäftsstelle, 0211/570865"
+      "note": "z. Zt. voll belegt"
      },
      "schedule": {
       "kind": "weekly",
@@ -370,33 +370,33 @@
      }
     }
    ],
-   "inputHash": "4bcd11d9efa7624754e953be2011e2fb38434829018844ccb6bbde186af3dc6e",
+   "inputHash": "597b4e81b06774ee5ca7d07871060a0ff62c905780bbc6be7bdb41d3aa78c2f5",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "f51c1e91dfd64dda",
+    "whole": "2026-12-29T03:29:32+01:00",
+    "excerpt": "0dfaa638e8db9585",
     "lines": "FwrW3XwB7KFTxE-MRxyHbEZIh6EolWRsa07HByFmx-ULUMFviH_8TipPMupRL0gUpCtwP8au0Ufav0XStha41PhdNnX7eoqfh26c9oNbcED-FmFWpSYbSTPLRZid5JNYUk9qn2jiEdNbcED-qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSYbSTPLde0XLNHh1pKvr25WqsLlgLzb4jX3MSsEdlnHtwP8auXStha41PhdNnX7eoqfYbSTPLL0gUpCwuECyh0Ufav0Ja6tsP1PhdNnkOEGLxh26c9oyCE8V3FmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdyCE8V3qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax3bRgk3MPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhJa6tsP1PhdNnkOEGLxUU9uneL0gUpCwuECyh0Ufav0kOEGLx1PhdNnF-pHJIh26c9ol7yyUdFmFWpSUU9uneRZid5JNYUk9qn2jiEdl7yyUdjrrNTtqrK4hevHu45hyHbEZIQNXTax6IK3IgMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhkOEGLx1PhdNnF-pHJIUU9uneL0gUpCwuECyh0Ufav0XStha41PhdNnX7eoqfh26c9oxzQmckFmFWpSlGJpJpRZid5JNYUk9qn2jiEdxzQmckqrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqflGJpJpL0gUpCwuECyh0Ufav0XStha41PhdNnX7eoqfh26c9oGwrCn7FmFWpSUU9uneRZid5JNYUk9qn2jiEdGwrCn7qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqfUU9uneL0gUpCdsk60V0Ufav0XStha41PhdNnX7eoqfh26c9oMXd1bZFmFWpSlGJpJpRZid5J4QQ-NPNYUk9qn2jiEdMXd1bZqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHdsk60VXStha41PhdNnX7eoqflGJpJpL0gUpCsVxNqo0Ufav0XStha41PhdNnX7eoqfh26c9oNGz5eQFmFWpSlGJpJpRZid5J4QQ-NPNYUk9qn2jiEdNGz5eQqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHsVxNqoXStha41PhdNnX7eoqflGJpJpL0gUpCWBXd8f0Ufav0X2Ylns1PhdNnXStha4h26c9oac-z8TFmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdac-z8TqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX2Ylns1PhdNnXStha4UU9uneL0gUpCWBXd8f0Ufav0XStha41PhdNnX7eoqfh26c9ok3uVa-FmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdk3uVa-qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fXStha41PhdNnX7eoqfUU9uneL0gUpCWBXd8f0Ufav0X7eoqf1PhdNnz10RJPh26c9oghrZMjFmFWpSUU9uneRZid5J4QQ-NPNYUk9qn2jiEdghrZMjqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX7eoqf1PhdNnz10RJPUU9une5fNfVMdPJJMfykba4aMPslkSEKiBP8twP8auXStha41PhdNnX7eoqfNbcED-YbSTPLNYUk9qn2jiEdNbcED-qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSYbSTPLde0XLNHh1pKvr25WqsLlgLzb4jX3MSsEdlnHtwP8auXStha41PhdNnX7eoqfYbSTPLwuECyhJa6tsP1PhdNnkOEGLxyCE8V3UU9une4QQ-NPNYUk9qn2jiEdyCE8V3qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax3bRgk3MPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhJa6tsP1PhdNnkOEGLxUU9unewuECyhkOEGLx1PhdNnF-pHJIl7yyUdUU9uneNYUk9qn2jiEdl7yyUdjrrNTtqrK4hevHu45hyHbEZIQNXTax6IK3IgMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhkOEGLx1PhdNnF-pHJIUU9unewuECyhXStha41PhdNnX7eoqfxzQmcklGJpJpNYUk9qn2jiEdxzQmckqrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqflGJpJpwuECyhXStha41PhdNnX7eoqfGwrCn7UU9uneNYUk9qn2jiEdGwrCn7qrK4hevHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHwuECyhXStha41PhdNnX7eoqfUU9unedsk60VXStha41PhdNnX7eoqfMXd1bZlGJpJp4QQ-NPNYUk9qn2jiEdMXd1bZqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHdsk60VXStha41PhdNnX7eoqflGJpJpsVxNqoXStha41PhdNnX7eoqfNGz5eQlGJpJp4QQ-NPNYUk9qn2jiEdNGz5eQqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSlGJpJpmYzIOIZPUhNHr25WqsLlgLzb4jX3MSsEdlnHsVxNqoXStha41PhdNnX7eoqflGJpJpWBXd8fX2Ylns1PhdNnXStha4ac-z8TUU9une4QQ-NPNYUk9qn2jiEdac-z8TqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX2Ylns1PhdNnXStha4UU9uneWBXd8fXStha41PhdNnX7eoqfk3uVa-UU9une4QQ-NPNYUk9qn2jiEdk3uVa-qrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fXStha41PhdNnX7eoqfUU9uneWBXd8fX7eoqf1PhdNnz10RJPghrZMjUU9une4QQ-NPNYUk9qn2jiEdghrZMjqrK4heJZAwSOTzUVcOap5ykUvHu45hyHbEZIQNXTax-yFbRMMPslkSUU9unessJ1HoHh1pKvr25WqsLlgLzb4jX3MSsEdlnHWBXd8fX7eoqf1PhdNnz10RJPUU9uneTVTe6fY84387a4ayc_4NTwlMlU5hVFQjBbmEDEa3LAFOES-rzlpd8Zj007oalvFvvGQrZ84paJK9Yi7PpByEfoT00sMAqYS21ncZDglvFvvGQrZ84paJK9Yi7PpByEr13gh8QSKLGKVotxUUxCk3-PuoNcaf0iP7nFtwRZh8Mbm7yOh6EolWqVUxnCPpRuLsqFDLNAZ6hpXO84-DTwqVUxnCMarDwOdcoM2Q0Zp6XXd_CVQp1f3BrwsEdlnHylbjOgm3DYNiW6hWStuj5TsvZPUhNHcZtZFENabAZ6M0dykvWf2k_1PpRuLsMl7s-dm3DYNiW6hWStuj5TsvZPUhNHcZtZFE7PpByEM0dykvWf2k_1m3kzqUTgsQhw-Ffju0BkrfhSLIAyS7NOesB7sc6FKS8f_FVJRZaUlKvM87TtspsyGoG6BGPEjbce0ofZ63rLCGP36FgIMjlpFpOlb4Kv0In1EMUU9i",
     "days": "12,38,44,74,80,107,113,139,145,171,177,207,213,243,249,279,285,315,321,351,361,383,388,414,419,442,447,469,474,496,501,527,532,558,563,589,594,620,625,651",
     "at": [
-     "11-42,361-387,731-732",
-     "43-78,388-418,731-732",
-     "79-111,419-446,731-732",
-     "112-143,447-473,731-732",
-     "144-175,474-500,731-732",
-     "176-211,501-531,731-732",
-     "212-247,532-562,731-732",
-     "248-283,563-593,731-732",
-     "284-319,594-624,731-732",
-     "320-355,625-655,731-732"
+     "11-21,24-42,361-387,731-732",
+     "43-53,57-78,388-418,731-732",
+     "79-89,92-111,419-446,731-732",
+     "112-122,125-143,447-473,731-732",
+     "144-154,157-175,474-500,731-732",
+     "176-186,190-211,501-531,731-732",
+     "212-222,226-247,532-562,731-732",
+     "248-258,262-283,563-593,731-732",
+     "284-294,298-319,594-624,731-732",
+     "320-330,334-355,625-655,731-732"
     ],
     "other": {
      "kein-kinderangebot": "733"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  }
 }

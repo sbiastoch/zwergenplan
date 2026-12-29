@@ -231,7 +231,7 @@
       ],
       "start": "16:00",
       "end": "17:00",
-      "from": "2026-12-30"
+      "from": "2027-01-06"
      }
     },
     {
@@ -264,7 +264,7 @@
       ],
       "start": "17:00",
       "end": "18:00",
-      "from": "2026-12-30"
+      "from": "2027-01-06"
      }
     },
     {
@@ -433,33 +433,33 @@
      }
     }
    ],
-   "inputHash": "08143af1ee1706e39535ee0dff76924af4ec6b4e641f9de5c3e68ace1794872f",
+   "inputHash": "0b572f9bc638d98c39aca3a5815941a9321aeaabdb594bb2dd479b6ef4f58fcb",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "5442f7cb8d2112cc",
+    "whole": "2026-12-29T03:29:32+01:00",
+    "excerpt": "ed4ab2548e409f6c",
     "lines": "4aX3u0wB7KFTDDvdWW4E0kxSatA_W6pGk87itVHOlV4p6fnIB_L8c3NTDRgGcHKx1OcnWyl5ZupkBKNypHTCb0JdMNolV0R2ow_H0PHvT9JDoXAQZRTPXwoogJeGu2xyNRGet95LxB7xSGBhGWOJuYYdiFq_zfd-E2kuEid-idXtuU0E7pGgnJT1R-m9o11HtJ1-jeI5Qce-MV1Hoy6BGfgh-ArIHIAGcv0wgHfaCWnSdZ_Suk8UcSEc1Gq6Lxeg-N7BaMVa1c1V8dgncln3pdmz1Qmls3_KZJsJXKeGDx0Zi_sREU0betBwblF4KM67SCbtMl7s-d4E0kxSatA_W6pGk87ikuEid--ArIHI0betBwblF4KM67SCbtMl7s-dcHKx1OzxULhNiufBs-zHrjI_2bw8vJFTmRhbyONuHWZ9QLb9P9jolYa8y0vUN7uUKNQmjdmDwpQK7BcxND9mw_OpVA6T_94j84fRA-4-ePDKWkFk06dOTDSozEcjRwFQORaizT_d8EMX8KaeSCuY4WnqVd4rMPslkSb7eTMS0j6GfjcHKx1OJApvNBhUmIsLSscrQzSyJ3d9sF4kR20j6GfjcHKx1Olys-EihUmIsLBK0Jnr1HNeOij2UiMA0j6GfjcHKx1Ok8rAdThUmIsLBK0Jnr1HNeOi7KBv3S0j6GfjcHKx1OHVKeyghUmIsLSscrQzSyJ3d9d6wxm_2PM6E6cHKx1Olys-EihUmIsLsALfcX1HNeOinBk8YE2PM6E6cHKx1Ok8rAdThUmIsLsALfcX1HNeOiGpSPG02PM6E6cHKx1OJuHtUvJOD_z1hUmIsLSip45dSyJ3d9PXpRrM2PM6E6cHKx1OKHgpKqtD-yVyhUmIsLSip45dSyJ3d9yFGBjaMAlOC-cHKx1OJApvNBhUmIsLSscrQzeQJpm-7GwWj0MAlOC-cHKx1Op4C5GUFy52djhUmIsLq6D3PXSkTcFT4GoyEUMAlOC-cHKx1OnbcLwdhUmIsLq6D3PXSkTcFT0S_-7bMAlOC-cHKx1Olys-EiuA_U6kBK0Jnr1HNeOinymhME7tj5AWcHKx1Ok8rAdThUmIsLSscrQzSyJ3d9qXsELXENlbFBGFGZuRp9OOjUI_Ffl0",
     "days": "93,100,107,114,121,128,135,143,151,158,166,173,180",
     "at": [
-     "65-84,93-99,187-189",
-     "65-84,100-106,187-189",
-     "65-84,107-113,187-189",
-     "65-84,114-120,187-189",
-     "65-84,121-127,187-189",
-     "65-84,128-134,187-189",
-     "65-84,135-142,187-189",
-     "65-84,143-150,187-189",
-     "65-84,151-157,187-189",
-     "65-84,158-165,187-189",
-     "65-84,166-172,187-189",
-     "65-84,173-179,187-189",
-     "65-84,180-189"
+     "93-99",
+     "100-106",
+     "107-113",
+     "114-120",
+     "121-127",
+     "128-134",
+     "135-142",
+     "143-150",
+     "151-157",
+     "158-165",
+     "166-172",
+     "173-179",
+     "180-186"
     ]
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   },
   "seite:https://www.gtv-sport.de/sportangebot-kurse/turn-knirpse/": {
    "events": [
@@ -504,20 +504,20 @@
    "inputHash": "5720d3b772fb7bd157c337ae70ab51d7c0e653b68e48b56e4b23ddf40995915f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "225f06b18d5906e4",
     "lines": "HrykMOwB7KFTA3NYag4E0kxSatA_W6pGk87itVHOlV4p6fnIB_L8c3NTDRgGcHKx1OcnWyl5ZupkBKNypHTCb0JdMNolV0R2ow_H0PHvT9JDoXAQZRTPXwoogJeGu2xyNRGet95LxB7xSGBhGWOJuYYdiFq_zfd-E2kuEid-idXtuU0E7pGgnJT1R-m9o11HtJ1-jeI5Qce-MV1Hoy6BGfgh-ArIHIAGcv0wgHfaCWnSdZ_Suk8UcSEc1Gq6Lxeg-N7BaMVa1c1V8dgncln3pdmz1Qmls3_KZJsJXKeGDx0Zi_sREU0betBwblF4KM67SCbtMl7s-d4E0kxSatA_W6pGk87ikuEid--ArIHI0betBwblF4KM67SCbtMl7s-didXtuU_LrmfiBzCPBv5cZirNX2k7eGLwd8NTI52qq41apTlCFf6RLk5pJJKGT8Hry1D1oUnq0fzcYX_Z6rdVAjOIi_9lWvcU7Fk25mjOiqUJKI1DbAQSEt4zKV3uWfQdO4dGXJaZdHa8WHUyQ42XaUBzCPBv5cZirNX2k7eGLwd8NTI52qq41apTlCgerfsA5pJJKGaEhG21D1oUnq0fzcYX_Z6rdVAjOIi_9lWvcU7Fk25mjOiqUJKI1DbAQSEt4zKV3uWfQdO4dGXJaZdHI_Ffl0",
     "at": [
-     "66-86"
+     "65-86"
     ],
     "other": {
      "vorbei": "89-110"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   },
   "seite:https://www.gtv-sport.de/sportangebot-kurse/fit-mit-baby-und-buggy/": {
    "events": [
@@ -556,17 +556,17 @@
    "inputHash": "579d6300ead62ac03c18d72d8b008d3cff723e01c82d48d9766461d1c03fb772",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "3490f83b81fec4db",
     "lines": "bmfZe0wB7KFTwSoAIV4E0kxSatA_W6pGk87itVHOlV4p6fnIB_L8c3NTDRgGcHKx1OcnWyl5ZupkBKNypHTCb0JdMNolV0R2ow_H0PHvT9JDoXAQZRTPXwoogJeGu2xyNRGet95LxB7xSGBhGWOJuYYdiFq_zfd-E2kuEid-idXtuU0E7pGgnJT1R-m9o11HtJ1-jeI5Qce-MV1Hoy6BGfgh-ArIHIAGcv0wgHfaCWnSdZ_Suk8UcSEc1Gq6Lxeg-N7BaMVa1c1V8dgncln3pdmz1Qmls3_KZJsJXKeGDx0Zi_sREU0betBwblF4KM67SCbtMl7s-d4E0kxSatA_W6pGk87ikuEid--ArIHI0betBwblF4KM67SCbtMl7s-dMV1HoyJ9bSuywi22_I1jzLjzRwxntjG_d2XLswl7FdK-lv8WNdQmaJ1apTlCvGjYAh5pJJKGS-TRbOPuAgzB0fzcYXD3826ZAjOIi_q6D3PX7Fk25mZVPuAe7XVe2cSFAdfLk_yPO7I_Ffl0",
     "at": [
      "65-87"
     ]
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  },
  "places": [

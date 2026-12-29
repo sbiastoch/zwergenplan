@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "Ausverkauft laut Spielplan; Reservierung nur telefonisch unter 0211 372401"
+      "note": "Ausverkauft laut Spielplan"
      },
      "schedule": {
       "kind": "dates",
@@ -40,7 +40,7 @@
    "inputHash": "c47d92f54de097c348f918a1da6d6fd0f023ad39b16b389c4ad8be6a0ebb91ac",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
