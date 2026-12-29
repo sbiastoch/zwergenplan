@@ -5,7 +5,7 @@ Datum: 2026-10-06
 
 (ADR 0003 Datenmodell und ICS, ADR 0007 Merklisten-ICS im Browser, ADR 0012 Startbudget mit Nachtrag aus Plan 0019 (100 kB), Plan 0003 Risiko „iOS und Blob“, Plan 0010 E8 A Export-Chunk, Plan 0015 E2 Datenhorizont 12 Monate; neu: ADR-Entwurf 0018.)
 
-Hinweis zur Nummer: Der Plan hieß kurz „0017“. Diese Nummer gehört dem Wochen-Push (`docs/plans/0017-wochen-push.md`, Branch `push-0017`), der schon Umsetzungs-Commits unter ihr hat.
+Hinweis zur Nummer: Der Plan hieß kurz „0017“. Diese Nummer gehört dem Wochen-Push (`docs/plans/archiv/0017-wochen-push.md`, Branch `push-0017`), der schon Umsetzungs-Commits unter ihr hat.
 
 ## Ziel
 

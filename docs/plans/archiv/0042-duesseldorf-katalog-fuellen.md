@@ -1,9 +1,9 @@
 # Plan 0042 – Düsseldorfer Katalog füllen
 
-Status: in Umsetzung
+Status: ersetzt durch Plan 0078. Der Katalog ging mit Plan 0078, Schritt 5 live, die Folgeseiten mit Plan 0073.
 Datum: 2026-10-18
 Bezug:
-- Plan 0039 (`docs/plans/0039-region-duesseldorf.md`), Abschnitt „Zwischenstand und Übergabe“: Trockenlauf mit 4 Anbietern, Hypothesen 1–5, Empfehlung „zuerst ein kleiner Plan ‚Düsseldorfer Katalog füllen‘“. Dort heißt er noch Plan 0040; die Nummer ist inzwischen vergeben.
+- Plan 0039 (`docs/plans/archiv/0039-region-duesseldorf.md`), Abschnitt „Zwischenstand und Übergabe“: Trockenlauf mit 4 Anbietern, Hypothesen 1–5, Empfehlung „zuerst ein kleiner Plan ‚Düsseldorfer Katalog füllen‘“. Dort heißt er noch Plan 0040; die Nummer ist inzwischen vergeben.
 - ADR 0025, Punkte 3, 6 und 7: Programmeinträge sind ausführbar; `aggregator` verlangt `adapter`; die Rolle entscheidet den Abruf.
 - ADR 0026, Punkt 2 („Links werden nie verfolgt“) und „Abweichungen“ zu ADR 0006 (keine Subagenten-Pakete für die Extraktion); ADR 0022 (IDs); ADR 0032 (Netze, `municipality`).
 - Plan 0002 (`docs/plans/archiv/0002-pipeline.md`): Muster der einmaligen Agenten-Recherche mit Subagenten je Paket.

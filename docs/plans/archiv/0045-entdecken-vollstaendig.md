@@ -5,7 +5,7 @@ Datum: 2026-10-25
 Bezug:
 - Plan 0032 (`docs/plans/0032-daten-automatisch.md`), E7 (Entdecken), E8 (Kosten und Grenzen), E9 (Entdecken-Eval).
 - ADR 0026, Punkt 1 (Entdecken wöchentlich), Punkt 2 („Links werden nie verfolgt“, Ausnahme Kontaktseiten; Nachtrag „das Bewerten setzt `follow` nie“), Punkt 3 (Modell), Punkt 5 (Rechte, G2), Punkt 6 (Bremsen); ADR 0025 (Katalog); ADR 0022 (IDs); ADR 0032 (Netze, `municipality`).
-- Plan 0042 (`docs/plans/0042-duesseldorf-katalog-fuellen.md`), Hypothese 1 (Navigator-Schnittstelle), E5 (Navigator als Fundquelle, hier aufgenommen), E6 (Portale in `abgelehnt`), Nicht-Ziel „robots.txt projektweit“.
+- Plan 0042 (`docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`), Hypothese 1 (Navigator-Schnittstelle), E5 (Navigator als Fundquelle, hier aufgenommen), E6 (Portale in `abgelehnt`), Nicht-Ziel „robots.txt projektweit“.
 - `evals/results.md`, Abschnitt „Entdecken“; Berichte `runs/2026-10-24/eval-discover/report.md` (Worktree `plan-0039`, gitignored) und Plan 0032, Stufe 5.
 - Skill `babyevents-nuernberg`, Abschnitt 6 (Region starten); `references/booking-systems.md`.
 - Nummer 0044 ist für „`site.json` je Gebiet teilen“ reserviert (Plan 0042, N6), Nummer 0046 für die Stufen C und D (E1). **ADR 0033** ist für diesen Plan reserviert (E10), ADR 0034 für Plan 0046; ein ADR aus Plan 0044 nimmt 0035.

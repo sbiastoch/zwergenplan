@@ -1,6 +1,6 @@
 # Plan 0052 – Browser-Installation in der CI: ab dem zweiten Versuch ohne Azure-Spiegel
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit f7507238 (2026-10-27). Der Restpunkt ist erledigt: `e2e/sortierung.spec.ts` misst das Etikett im Orts-Sheet inzwischen gepollt.
 Datum: 2026-10-27
 
 ## Anlass

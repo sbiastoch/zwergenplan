@@ -1,6 +1,6 @@
 # Plan 0079 – Enden, Dauern und Anzahlen nehmen, wie sie dastehen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 3a3251eb (2026-12-28)
 
 Voraussetzung: Plan 0075 (Messwerkzeug) und Plan 0073 (Listen ganz lesen), beide auf dem Zweig `claude/listen-ganz-lesen-2`. Die Nummern 0077 (Orte) und 0078 (mehrere Städte) sind vergeben, aber noch nicht geschrieben.
 

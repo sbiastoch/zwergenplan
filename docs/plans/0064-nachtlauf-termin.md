@@ -10,7 +10,7 @@ Datum: 2026-12-13
 - **Erst danach** wird die gewählte Variante umgesetzt, Q oder J. Bis dahin sind Workflows und Tests unverändert. Die Probe-Dateien sind noch nicht angelegt.
 
 Bezug:
-- Plan 0062 (`docs/plans/0062-sperre-nach-zustand.md`), E1 (Gruppe am Job), E2 (D1, V3), R4 („Ein Nachtlauf von Hand zählt nicht“) und R5 (Job- und Workflow-Gruppen teilen den Namensraum). Dieser Plan ersetzt V3 und R4. Je nach Variante ersetzt er auch D1 (Q) oder baut es um (J).
+- Plan 0062 (`docs/plans/archiv/0062-sperre-nach-zustand.md`), E1 (Gruppe am Job), E2 (D1, V3), R4 („Ein Nachtlauf von Hand zählt nicht“) und R5 (Job- und Workflow-Gruppen teilen den Namensraum). Dieser Plan ersetzt V3 und R4. Je nach Variante ersetzt er auch D1 (Q) oder baut es um (J).
 - `.github/workflows/nightly.yml` (Cron `30 1 * * *`, `concurrency: daten` am Workflow, Job `modus`).
 - `.github/workflows/discover.yml`, Job `modus`, Funktion `zustand` (D1 Z. 193–198, V3 mit `seit()` Z. 214–222), Job `entdecken` (Gruppe Z. 280–287).
 - `scripts/lib/nightly-workflow.test.ts`, `scripts/lib/discover-workflow.test.ts` (führt `modus` mit bash und einem `gh`-Ersatz aus).
@@ -187,7 +187,7 @@ Beide Varianten:
   - Wer den Nachtlauf von Hand startet, nimmt `modus` gleich dem Zeitplan (`NACHTLAUF_MODUS`) und lässt `only` und die Bremsen leer bzw. auf Standard, sonst läuft der Zeitplan-Lauf trotzdem.
   - Q: Keinen Lauf von Hand starten, wenn ein Zeitplan-Lauf schon wartet oder läuft. Er liefe danach ein zweites Mal, denn ein Lauf von Hand entfällt nie. J: Ebenso, sonst wird einer `cancelled` und `ampel` rot (Minor 6).
   - J: Wird ein Lauf von Hand abgebrochen, nachdem der Zeitplan-Lauf entfiel, bleibt die Nacht ohne Daten und ohne Meldung. Dann einen neuen Lauf von Hand starten (Minor 7).
-- `docs/plans/0062-sperre-nach-zustand.md`: Hinweise „ersetzt durch Plan 0064“ an V3 und R4, dazu an D1 (Q: entfällt, J: Erkennung über Jobs).
+- `docs/plans/archiv/0062-sperre-nach-zustand.md`: Hinweise „ersetzt durch Plan 0064“ an V3 und R4, dazu an D1 (Q: entfällt, J: Erkennung über Jobs).
 
 Nur Q: `concurrency` in `nightly.yml` und am Job `entdecken` mit `queue: max`. Die Strukturtests in `discover-workflow.test.ts` Z. 626 (`nightly.concurrency?.group == "daten"`) und die Tests der Gruppe aus Plan 0062 bekommen `queue: "max"`. Die Tests zu D1 werden gelöscht. Sie gelten als gelöschte Testzeilen mit Begründung im Commit.
 

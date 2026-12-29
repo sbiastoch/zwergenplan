@@ -1,6 +1,6 @@
 # Plan 0043 – Neu eingestellt: Datum, Sortierung, Etikett und passender Wochen-Push
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 482fc209 (2026-10-24)
 Datum: 2026-10-24
 Bezug:
 - Plan 0017 (Wochen-Push), E3 (`seenIds`, erste Woche allgemein), E4 (Text), E8 (Start-Budget), Nutzerentscheidung 4 (`navigate` immer Startseite)

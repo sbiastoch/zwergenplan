@@ -1,6 +1,6 @@
 # Plan 0054 – Abos mit Glocke: Anbieter und Suchen abonnieren
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 9777bda3 (2026-10-31). Gerätetest vom Nutzer bestätigt am 2026-12-29.
 Datum: 2026-10-29
 
 ## Anlass
@@ -409,7 +409,7 @@ Wunsch des Nutzers vom 2026-10-31: „Bei Entdecken sollte man auch nur nach Ang
 - SW: `src/sw/push-tailor.ts` (+ Test), `src/sw/sw.ts`, ggf. `src/sw/push-decision.test.ts`
 - UI: `src/ui/App.tsx`, `src/ui/Chrome.tsx`, `src/ui/use-offer-views.ts` (+ Test), `src/ui/use-app-state.ts` (+ Test), `src/ui/format.ts` (+ Test), `src/ui/KidSheet.tsx`, `src/ui/Overlays.tsx`, `src/ui/app-extras/use-push-switch.ts`, ggf. `src/ui/styles/chrome.css`
 - Regeln und Build: `.dependency-cruiser.cjs`, `vite.config.ts` (Kommentar), `scripts/lib/e2e-map.ts`, `scripts/screenshots.ts`
-- Doku: `docs/adr/0014-web-push.md`, `docs/adr/0027-app-chunk-beim-erststart-vorladen.md`, `docs/adr/0037-abos-mit-glocke.md`, `docs/architecture.md`, `scripts/lib/share-pages.ts`, `docs/ideas.md`, `docs/plans/0039-region-duesseldorf.md` (Hinweis)
+- Doku: `docs/adr/0014-web-push.md`, `docs/adr/0027-app-chunk-beim-erststart-vorladen.md`, `docs/adr/0037-abos-mit-glocke.md`, `docs/architecture.md`, `scripts/lib/share-pages.ts`, `docs/ideas.md`, `docs/plans/archiv/0039-region-duesseldorf.md` (Hinweis)
 - Tests, die mitziehen: `src/domain/route.test.ts` (importiert `searchOf`, Review m7)
 - E2E: `e2e/app.spec.ts`, `e2e/push.spec.ts`, `e2e/mobile-ux.spec.ts`, ggf. `e2e/pwa.spec.ts`
 

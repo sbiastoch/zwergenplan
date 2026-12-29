@@ -5,7 +5,7 @@ Datum: 2026-10-30
 Bezug:
 - Plan 0025 (`docs/plans/archiv/0025-merkliste-als-planungszentrale.md`): Merkliste mit Liste | Karte | Kalender, eigener Filter (E6), Schnellwahlen „ab …“ (E7), keine Wegzeit-Grenze (E8), Export aller gemerkten (E9). Dieser Plan löst E6, E7, E8 und E9 teilweise ab.
 - Plan 0028 (`docs/plans/archiv/0028-merkliste-altersgerecht.md`): Altersregel der Merkliste, bleibt.
-- Plan 0043 (`docs/plans/0043-neu-eingestellt.md`): Sortiermenü der Startseite (`SortMenu`), „Nächstgelegen“ (E7).
+- Plan 0043 (`docs/plans/archiv/0043-neu-eingestellt.md`): Sortiermenü der Startseite (`SortMenu`), „Nächstgelegen“ (E7).
 - Plan 0023 (`docs/plans/archiv/0023-zeitraumfilter.md`): Zeitraum von/bis im Filter-Sheet.
 - Plan 0008 (`docs/plans/archiv/0008-feinschliff.md`), E9: Toast ohne Bedienelement. Dieser Plan löst E9 für Toasts mit Aktion ab.
 - ADR 0007 (`docs/adr/0007-merkliste-ics-im-browser.md`), ADR 0018 (`docs/adr/0018-ics-altersgerecht.md`): Sammel-ICS im Browser, Chunk-Request unabhängig vom Inhalt.

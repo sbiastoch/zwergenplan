@@ -1,6 +1,6 @@
 # Plan 0039 – Region Düsseldorf: zweites Netz außerhalb von Bayern und VGN
 
-Status: in Umsetzung
+Status: ersetzt durch Plan 0078. Nie auf `main`; Plan 0078, E2 nennt, was übernommen wurde. Düsseldorf ist seit 2026-12-29 live.
 Datum: 2026-10-18
 Rebase-Notiz (2026-10-30): Plan 0050, S2c, ersetzt das optionale `Region.municipality` durch das Pflichtfeld `territory` für alle Regionen. Für Düsseldorf gilt `{ label: "Stadt Düsseldorf", municipalities: ["Düsseldorf"] }`. Eine unbekannte Gemeinde macht dort einen Klärfall. Es gelten die Regeln unter „Voraussetzungen“ in Plan 0050.
 Bezug:

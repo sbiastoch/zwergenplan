@@ -3,8 +3,8 @@
 Status: in Umsetzung
 
 Grundlagen:
-- Plan 0039 (`docs/plans/0039-region-duesseldorf.md`) und ADR 0032: Netze, VRR-Fahrplan, Stadtwahl. Auf dem Branch `plan-0039` fertig gebaut, zweimal geprüft und im Browser angesehen (Oktober 2026), nie auf `main`.
-- Plan 0042 (`docs/plans/0042-duesseldorf-katalog-fuellen.md`): der Düsseldorfer Katalog. Seine Folgeseiten (`follow`) sind durch Plan 0073 überholt.
+- Plan 0039 (`docs/plans/archiv/0039-region-duesseldorf.md`) und ADR 0032: Netze, VRR-Fahrplan, Stadtwahl. Auf dem Branch `plan-0039` fertig gebaut, zweimal geprüft und im Browser angesehen (Oktober 2026), nie auf `main`.
+- Plan 0042 (`docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`): der Düsseldorfer Katalog. Seine Folgeseiten (`follow`) sind durch Plan 0073 überholt.
 - Pläne 0073, 0075, 0077 und ADR 0050 bis 0052: Listen, Güte, Orte.
 
 ## Anlass

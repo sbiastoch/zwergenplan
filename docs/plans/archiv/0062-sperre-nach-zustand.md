@@ -1,6 +1,6 @@
 # Plan 0062 – Entdecken: Sperre nach dem Zustand des Nachtlaufs statt nach der Uhrzeit; E2E-Zeitlimit
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 027e49ea (2026-12-12). Abnahme bestanden: Pflege nach Zeitplan am 2026-12-16 (Lauf 49838902808), `modus` grün, `entdecken` gestartet, kein Nachtlauf verdrängt. Die Ampel war rot, das liegt nicht an der Sperre.
 Datum: 2026-12-12
 
 Bezug:

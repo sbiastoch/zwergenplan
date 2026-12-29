@@ -1,6 +1,6 @@
 # Plan 0051 – Größenbudgets der ÖPNV-Daten an den Katalog anpassen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit cdbadcd2 (2026-10-27)
 Datum: 2026-10-27
 
 ## Anlass

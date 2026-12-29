@@ -1,6 +1,6 @@
 # Plan 0077 – Orte, die der Katalog nicht kennt, aus der Seite übernehmen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit c33c11c5 (2026-12-28)
 
 Voraussetzung: `main` ab `a0dd142`. Danach folgt Plan 0078 (mehrere Städte, noch nicht geschrieben).
 

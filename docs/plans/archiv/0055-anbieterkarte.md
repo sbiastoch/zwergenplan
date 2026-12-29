@@ -79,7 +79,7 @@ Die Liste zeigt die Anbieter, die im Kartenausschnitt einen Ort haben. Ohne Kart
 - **Lesen bleibt tolerant:** Ein offener Tab mit neuem Code kann noch ein altes `anbieter.json` aus dem Cache des Service Workers lesen. Der Typ hat `geo` deshalb als Pflichtfeld, `providerPlaces` (E2) überspringt aber Orte ohne gültiges `geo`, statt zu werfen. Die Prüfung `isGeoPoint(x): x is GeoPoint` (endliche Zahlen `lat`/`lon`) kommt neu nach `src/domain/geo.ts`, mit Unit-Test (Review m2).
 - **Budget:** Die 15 kB bleiben. Gemessen wird nach dem Build, erwartet sind etwa 9 kB.
   - Düsseldorf (Plan 0039/0042) hatte das Budget schon ohne `geo` als „knapp“ hochgerechnet (13–18 kB). Mit `geo` wächst die Datei um etwa 16 %.
-  - Das ist ein Risiko für Plan 0042, nicht für diesen Plan. Es steht unter „Risiken“ und kommt als Hinweis nach `docs/plans/0042-duesseldorf-katalog-fuellen.md`.
+  - Das ist ein Risiko für Plan 0042, nicht für diesen Plan. Es steht unter „Risiken“ und kommt als Hinweis nach `docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`.
 
 ### E2 – Domäne `src/domain/provider-places.ts` (neu, rein)
 
@@ -311,7 +311,7 @@ Geändert:
 - **Regeln:** `.dependency-cruiser.cjs`, `scripts/check-architecture.ts`, `scripts/lib/e2e-map.ts`
 - **Datenschutztext:** `scripts/lib/share-pages.ts`
 - **E2E:** die Specs aus E8, `tests/fixtures/` nach Bedarf
-- **Doku:** `docs/architecture.md`, `docs/adr/0008-karte-openfreemap.md` (Statuszeile), `docs/ideas.md` (Vollbild-Karte), `docs/plans/0042-duesseldorf-katalog-fuellen.md` (Budget-Hinweis)
+- **Doku:** `docs/architecture.md`, `docs/adr/0008-karte-openfreemap.md` (Statuszeile), `docs/ideas.md` (Vollbild-Karte), `docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md` (Budget-Hinweis)
 
 ## Schritte
 

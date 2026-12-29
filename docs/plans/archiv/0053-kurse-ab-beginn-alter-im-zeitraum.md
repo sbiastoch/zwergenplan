@@ -1,6 +1,6 @@
 # Plan 0053 – Laufende Kurse ausblenden, Alter im Zeitraum, Alter aus Geburtszeitraum
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 990b88cb (2026-10-29). Gerätetest vom Nutzer bestätigt am 2026-12-29.
 Datum: 2026-10-29
 
 ## Anlass

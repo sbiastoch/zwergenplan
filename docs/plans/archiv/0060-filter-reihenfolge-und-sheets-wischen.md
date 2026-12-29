@@ -1,6 +1,6 @@
 # Plan 0060 – Filter-Reihenfolge und Sheets nach unten wischen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 15714e10 (2026-11-01). Gerätetest vom Nutzer bestätigt am 2026-12-29.
 Datum: 2026-11-01
 
 Bezug:

@@ -1,10 +1,10 @@
 # Plan 0073 – Listen bis zur letzten Seite lesen
 
-Status: Review eingearbeitet
+Status: in Umsetzung (Schritte 1 bis 4 auf `main` seit 2026-12-28, Nürnberg und Fürth abgenommen; offen aus „Abnahme“: Abgleich der Düsseldorfer Kursnummern und die Aufrufe im Mittel dreier Nächte)
 Datum: 2026-12-27
 Bezug:
 - Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot. Dieser Plan baut darauf auf und kommt erst nach deren Umstellung nach `main`.
-- Plan 0039 (`docs/plans/0039-region-duesseldorf.md`) und Plan 0042 (`docs/plans/0042-duesseldorf-katalog-fuellen.md`): Düsseldorf. Der Katalog dafür liegt auf dem Branch `plan-0039` (Commit `91859345`), nicht auf `main`.
+- Plan 0039 (`docs/plans/archiv/0039-region-duesseldorf.md`) und Plan 0042 (`docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`): Düsseldorf. Der Katalog dafür liegt auf dem Branch `plan-0039` (Commit `91859345`), nicht auf `main`.
 - Plan 0075 (`docs/plans/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
 - Plan 0074 (`docs/plans/0074-kursseiten.md`) liest danach die eigene Seite jedes Angebots.
 - Vorlagen: Auf dem Branch `claude/dazzling-bell-3clsu6` liegen im Ordner „anlagen“ bei den Plänen der Prototyp, der umgesetzte Düsseldorfer Katalog und die Messskripte. Sie sind Material zum Nachsehen, kein geprüfter Code, und kommen nicht nach `main`.

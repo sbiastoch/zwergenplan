@@ -1,6 +1,6 @@
 # Plan 0026 – Teilen per Link: Angebote, Anbieter und Merkliste
 
-Status: in Umsetzung (Stufe 1, Branch `teilen-0026-s1`; Stufe 2 nach Plan 0025). Review eingearbeitet, Nutzerentscheide N1–N4 vom 2026-10-08 siehe „Offene Punkte“, N4 für Angebote ersetzt durch Nachtrag A (Kachelbild je Angebot). Zwei Etappen: **Stufe 1** (Angebote und Anbieter) ist unabhängig umsetzbar. **Stufe 2** (Merkliste) wird eigens gemergt, nach Plan 0025 (Nutzerentscheid N1).
+Status: in Umsetzung (Stufe 1 live seit ca60ec9, Gerätetest vom Nutzer bestätigt am 2026-12-29; offen: Stufe 2, Merkliste). Review eingearbeitet, Nutzerentscheide N1–N4 vom 2026-10-08 siehe „Offene Punkte“, N4 für Angebote ersetzt durch Nachtrag A (Kachelbild je Angebot). Zwei Etappen: **Stufe 1** (Angebote und Anbieter) ist unabhängig umsetzbar. **Stufe 2** (Merkliste) wird eigens gemergt, nach Plan 0025 (Nutzerentscheid N1).
 Datum: 2026-10-08
 Bezug:
 - ADR 0002 (Datenfluss), ADR 0003 (stabile IDs), ADR 0009 (`noindex`), ADR 0012 (Startbudget), ADR 0013 (Service Worker), ADR 0016 (nächtlicher Deploy), **neu ADR 0020** (Entwurf, im selben Commit)

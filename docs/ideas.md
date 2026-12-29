@@ -174,6 +174,10 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **Testlücken und Doku-Drift aus der Nachprüfung** (Plan 0017, „Nachprüfung“): 15 von 128 Unit-Mutationen und eine von 7 E2E-Mutationen fing kein Test. Die Einzelliste stand nur in der damaligen Session.
+- **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
+- **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.
+- **Pflegelauf endet rot** (Plan 0049): Am 2026-12-16 und 2026-12-23 stand die Ampel nach zwei Stunden auf Rot, die Vorschläge stehen nur im Artefakt. Abhilfe in Plan 0065, Stufe 5: Lauf in zwei Hälften, Vorschläge ins Issue.
 - **Ampel wechselt, der Leser bestätigt die alte** (Plan 0081): Der Code berichtigt das nur, wenn ein Nachbar in der Liste den alten Status trägt.
 - **Hausanschrift im Bericht** (Plan 0082): `placeNotes` nennt ihre Postleitzahl weiter als „zu keinem Ort im Katalog“.
 - **Imiluv ohne künftige Babykurse** (Plan 0083): Bleibt es bis Ende März 2027 leer, `despiteRobots` durch `skipCrawl` ersetzen.
