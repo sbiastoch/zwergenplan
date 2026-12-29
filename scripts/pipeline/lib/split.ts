@@ -17,7 +17,7 @@
  * in den er passt, sonst in einen eigenen; über der Schwelle je Kandidat geschnitten.
  */
 import { slug } from "../../../src/domain/ids.ts";
-import { expansionWindow, inheritFrom, type JoinedEvent, withPauseOf } from "./raw.ts";
+import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPauseOf } from "./raw.ts";
 import { countsDiffer, type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
 import { similarTitle } from "./similar.ts";
@@ -286,7 +286,17 @@ export function splitInput(text: string, maxChars: number, layout: InputLayout):
 
 type Mergeable = Pick<
   JoinedEvent,
-  "title" | "ownTitle" | "sourceUrl" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "others" | "versions"
+  | "title"
+  | "ownTitle"
+  | "sourceUrl"
+  | "venueId"
+  | "schedule"
+  | "format"
+  | "age"
+  | "keepIds"
+  | "others"
+  | "versions"
+  | keyof Stated
 >;
 
 /** Fenster für den Vergleich der Termine (wie `validateRaw`: Kurse mit allen Terminen, sonst ab Horizontbeginn). */
@@ -352,6 +362,30 @@ export interface MergeResult<T> {
   notes: string[];
 }
 
+type Stated = Pick<RawEvent, "cost" | "price" | "availability" | "url">;
+/** Was `withoutContacts` (`raw.ts`) stehen lässt, wenn ein Hinweis nur aus Kontaktdaten bestand */
+const NO_CONTACT = "Kontakt auf der Website";
+/** Liegt die Seite `deep` auf derselben Website unter `top`? Dann ist sie der genauere Link */
+function isBelow(deep: string, top: string): boolean {
+  const [below, above] = [deep, top].map((url) => url.replace(/^https?:\/\/(?:www\.)?/, "").replace(/[/?#]+$/, ""));
+  return below !== undefined && above !== undefined && below.startsWith(`${above}/`);
+}
+/**
+ * Was die Fassung, die bleibt, offen lässt, sagt vielleicht die, die wegfällt: den Preis, die freien Plätze, den genaueren
+ * Link. Ohne Preis ist auch „kostenpflichtig“ nur angenommen, also kommen beide zusammen. Ein eigener Hinweis zu den
+ * Plätzen („Anmeldung ab März“) ist eine Angabe und bleibt.
+ */
+export function completedBy<T extends Stated>(own: T, other: Stated): T {
+  const { status, note } = own.availability;
+  const isOpen = status === "unbekannt" && (note === undefined || note === NO_CONTACT);
+  return {
+    ...own,
+    ...(own.price === undefined && other.price !== undefined ? { cost: other.cost, price: other.price } : {}),
+    ...(isOpen && other.availability.status !== "unbekannt" ? { availability: other.availability } : {}),
+    ...(isBelow(other.url, own.url) ? { url: other.url } : {}),
+  };
+}
+
 /**
  * Events aller Teile der Reihe nach vereinigen. Dasselbe Angebot auf mehreren Seiten (fbs-nuernberg.de: Kursliste,
  * Seite des Treffs, Suchseite) kommt aus mehreren Teilen, oft anders formuliert. Ein Event aus einem späteren Teil
@@ -388,7 +422,7 @@ export function mergeParts<T extends Mergeable>(
   const notes: string[] = [];
   const drop = (event: T, same: Kept) => {
     dropped.push({ event, into: same.index });
-    same.e = inheritFrom(same.e, event);
+    same.e = completedBy(inheritFrom(same.e, event), event);
     events[same.index] = same.e;
   };
   parts.forEach((part, p) => {

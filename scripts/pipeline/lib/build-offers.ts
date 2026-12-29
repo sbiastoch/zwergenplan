@@ -39,7 +39,7 @@ import {
   type ScheduledDate,
 } from "./schedule.ts";
 import { similarTitle } from "./similar.ts";
-import { mergeParts } from "./split.ts";
+import { completedBy, mergeParts } from "./split.ts";
 import {
   assignIds,
   checkIdContinuity,
@@ -598,7 +598,8 @@ function heldBeside(own: Draft["sessions"], other: Draft["sessions"]): Draft["se
  * Was von einer Fassung bleibt, die wegfällt: ihre Themen und was sie über Termine mit Vorbehalt weiß (Plan 0072, E4).
  * Nennt sie den letzten Termin des Kurses, steht sein Ende fest.
  */
-function absorb({ endMayShift, ...offer }: Draft, other: Draft): Draft {
+function absorb({ endMayShift, ...own }: Draft, other: Draft): Draft {
+  const offer = completedBy(own, other);
   const isEndNamed = other.endKnown && !other.endMayShift && lastStart(other) === lastStart(offer);
   return {
     ...offer,
@@ -888,6 +889,8 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
     for (const other of rest) {
       keep = { ...withKeep(keep, mergeKeep(keep, other, notes)), versions: versionsWith(keep, other) };
       // `category` bleibt die von `best`: ranghöhere Quelle, bei gleichem Rang das frühere Event (Plan 0037, E6)
+      // Vor dem Ergänzen: Danach fiele ein Widerspruch nicht mehr auf
+      const isAlike = sameAttributes(offer, other.offer);
       offer = absorb(offer, other.offer);
       if (other.rank !== best.rank) {
         notes.push(`${other.label}: Dublette von ${best.label} (ranghöhere Quelle) – entfällt`);
@@ -905,7 +908,7 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
         report.errors.push(
           `Schlüssel ${key}: „${offer.title}“ und „${other.offer.title}“ unterscheiden sich erst nach der Kürzung auf 60 Zeichen – Titel vorne unterscheidbar machen`,
         );
-      } else if (sameAttributes(offer, other.offer)) {
+      } else if (isAlike) {
         offer = { ...offer, sessions: unionSessions(offer.sessions, other.offer.sessions) };
         notes.push(`${other.label}: Termine mit ${best.label} vereinigt`);
       } else {

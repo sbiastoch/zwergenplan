@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RawEvent } from "./raw.ts";
-import { mergeParts, splitInput, splitRows } from "./split.ts";
+import { type RawEvent, withoutContacts } from "./raw.ts";
+import { completedBy, mergeParts, splitInput, splitRows } from "./split.ts";
 
 const header = (n: number, kind = "html") => `## Seite ${n}: https://example.org/s${n} (${kind})`;
 const filler = (n: number, chars: number) => `Text ${n} ${"x".repeat(Math.max(0, chars - 8))}`;
@@ -248,9 +248,15 @@ const ev = (
   title: string,
   from: string | string[],
   format: RawEvent["format"] = "kurs",
-): Pick<RawEvent, "title" | "sourceUrl" | "venueId" | "schedule" | "format" | "age" | "keepIds"> => ({
+): Pick<
+  RawEvent,
+  "title" | "sourceUrl" | "venueId" | "schedule" | "format" | "age" | "keepIds" | "cost" | "availability" | "url"
+> => ({
   venueId: "v",
   sourceUrl: "https://example.org/liste",
+  url: "https://example.org/liste",
+  cost: "kostenpflichtig",
+  availability: { status: "frei" },
   title,
   format,
   schedule: {
@@ -382,5 +388,42 @@ describe("mergeParts", () => {
   it("innerhalb eines Teils bleibt alles (dort prüft validateRaw)", () => {
     const r = merge([[ev("Krabbeln", "2026-10-12"), ev("Krabbeln", "2026-10-12")]]);
     expect(r.events).toHaveLength(2);
+  });
+});
+
+describe("completedBy: was die bleibende Fassung offen lässt, sagt die andere", () => {
+  type Stated = Parameters<typeof completedBy>[1];
+  const page: Stated = {
+    cost: "kostenpflichtig",
+    availability: { status: "unbekannt" },
+    url: "https://www.hebamme.example/",
+  };
+  const list: Stated = {
+    cost: "kostenlos",
+    price: "zahlt die Krankenkasse",
+    availability: { status: "warteliste", note: "Warteliste offen" },
+    url: "https://hebamme.example/kursliste",
+  };
+
+  it("Preis mit Kosten, Plätze und den genaueren Link", () => {
+    expect(completedBy(page, list)).toEqual(list);
+    const noted = {
+      ...page,
+      availability: { status: "unbekannt", note: withoutContacts("Mail an a@b.example") },
+    } as const;
+    expect(completedBy(noted, list).availability).toEqual(list.availability);
+  });
+
+  it("was sie selbst sagt, bleibt", () => {
+    const own: Stated = {
+      cost: "kostenpflichtig",
+      price: "8 €",
+      availability: { status: "unbekannt", note: "Anmeldung ab März" },
+      url: "https://hebamme.example/kurse/7",
+    };
+    expect(completedBy(own, list)).toEqual(own);
+    expect(completedBy(list, page)).toEqual(list);
+    const free: Stated = { ...page, availability: { status: "frei" }, url: "https://hebamme.example.org/" };
+    expect(completedBy(free, list)).toMatchObject({ availability: { status: "frei" }, url: free.url });
   });
 });
