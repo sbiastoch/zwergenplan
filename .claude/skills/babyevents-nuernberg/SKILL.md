@@ -13,7 +13,7 @@ Die Daten aktualisieren sich selbst (Plan 0032, ADR 0026):
 
 Dieser Skill ist der **Wartungsleitfaden** dafür. Er ruft dieselben Befehle wie die Workflows; Übersicht im Kopf von `scripts/pipeline/cli.ts` und `scripts/pipeline/eval.ts`. `data/offers.json`, `data/ruhend.json`, `data/raw/` und `data/discover/` werden nie von Hand bearbeitet; einzige Ausnahme ist `abgelehnt` in `data/discover/<region>.json`. Stimmt ein Angebot nicht, liest der Nachtlauf seine Seite auf Verlangen neu (Abschnitt „Falsch gelesen: Seite neu lesen“). Der Datenvertrag ist `src/domain/schema.ts` (Katalog exportiert nach `schema/providers.schema.json`).
 
-Läufe mit Modell kosten Geld bzw. Abo-Kontingent. Lokal nutzen sie den Login des Entwicklers (`io/llm.ts`). Vor einem Lauf ohne `--only` oder `--terms` kurz sagen, was er etwa kostet (Nachtlauf voll ≈ $0,60, Entdecken voll ≈ $0,80–1,00).
+**Abrechnung (Stand 2026-12-29):** Alle Läufe mit Modell gehen über das Claude-Abo des Nutzers, nicht über eine Abrechnung nach Verbrauch. Dollarbeträge in Berichten, `data/kosten.csv` und Plänen sind der geschätzte API-Gegenwert, keine Ausgaben. In der heutigen Größenordnung (ein Entdecken-Lauf für zwei Städte lag im Dezember 2026 bei 48 bis 62 $ Gegenwert) sind sie kein Grund, zu fragen, zu kürzen oder eine Bremse enger zu stellen (Nutzerentscheid). Knapp ist das Nutzungsfenster des Abos: Große Läufe nicht neben den Nachtlauf legen, die Bremsen bleiben als Schutz vor Ausreißern. Wechselt das Projekt auf die API (Abschnitt 8), gilt dieser Absatz nicht mehr. Lokal nutzen die Läufe den Login des Entwicklers (`io/llm.ts`).
 
 ## 1. Bericht sichten
 

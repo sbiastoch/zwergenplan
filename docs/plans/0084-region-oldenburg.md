@@ -33,7 +33,7 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 
 | Quelle | Zugang | Lizenz | Halt-IDs | Gültigkeit |
 |---|---|---|---|---|
-| Connect (VBN/Niedersachsen) | Konto und persönlicher Schlüssel | CC BY-SA 4.0 | DHID | nicht geprüft |
+| Connect (VBN/Niedersachsen) | Registrierung; Weitergabe laut Bedingungen nicht erlaubt | nicht geprüft | nicht geprüft | nicht geprüft |
 | DELFI, opendata-oepnv.de | laut Beschreibung nur für registrierte Nutzer | CC BY | DHID | bis 31.03.2027 |
 | public-transport.earth (Spiegel von DELFI) | frei, am 29.12. nicht erreichbar (HTTP 522) | CC BY 4.0 | nicht geprüft | nicht geprüft |
 | **gtfs.de, „Nahverkehr“, freie Fassung** | frei, feste URL, `ETag` und `Last-Modified` | CC BY 4.0 | eigene (`75ac`), mit `parent_station` | 26.12.2026–25.01.2027 |
@@ -57,8 +57,8 @@ Er ist als einziger ohne Konto zu haben. Der DELFI-Link antwortet zwar auch ohne
 - **Namensnennung:** „DELFI e.V., aufbereitet von gtfs.de“, Titel „Fahrplandaten Nahverkehr Deutschland vom …“, CC BY 4.0. `sourceOf` bekommt dafür einen optionalen Titel.
 - **Halt-IDs:** `cityPrefixes` erkennt Stadthalte an `de:<kreis>:`. Der Feed hat keine DHID, und eine nachgebaute wäre falsch. Deshalb schreibt der Auszug für dieses Netz `feed:<region>:<parent_station>:<Steig>`, für Halte ganz außerhalb jeder Region-bbox `feed:umland:…`. `areaId` bleibt, wie es ist: Die ersten drei Teile sind der Halt. `cityPrefixes` liefert je Region zusätzlich `feed:<region>:`. Der Schalter ist `Feed.stopIds: "dhid" | "feed"`.
 - **Folge:** Stadthalt heißt in Oldenburg „in der Region-bbox“, nicht „in der Stadtgrenze“. Am Rand bekommen so auch Ofen, Wahnbek oder Tungeln eine Wegzeit statt „außerhalb“. Das ist richtig gerechnet und schadet niemandem.
-- **Keine Züge:** In der Stadt halten sie nur am Hauptbahnhof und in Wechloy.
-- **Kurze Gültigkeit:** Der freie Feed reicht immer nur etwa 30 Tage. `timetableWarnings` warnt 14 Tage vorher, der Auszug will also alle zwei bis vier Wochen erneuert werden. Eine Warnung sperrt nichts. Dauerhaft besser ist Connect; das Konto kann nur der Nutzer anlegen (offener Punkt O1). Der Wechsel ist dann ein anderer Eintrag in `FEEDS`.
+- **Vorerst keine Züge:** In der Stadt halten sie nur am Hauptbahnhof und in Wechloy. gtfs.de bietet sie in einem eigenen freien Feed an (ADR 0055, Punkt 4).
+- **Kurze Gültigkeit:** Der freie Feed reicht immer nur etwa 30 Tage. `timetableWarnings` warnt 14 Tage vorher, der Auszug will also alle zwei bis vier Wochen erneuert werden. Eine Warnung sperrt nichts. Ob Connect dauerhaft besser wäre, ist offen (O1). Der Wechsel ist dann ein anderer Eintrag in `FEEDS`.
 - **Sommerferien:** Niedersachsen hat vom 08.07. bis 18.08.2027 frei. Etwa vom 7. bis 24. Juli enthält der Feed keinen Schul-Dienstag, `pickServiceDay` bricht dann ab. Nur das Erneuern scheitert, der alte Auszug bleibt; Anfang Juli einmal erneuern.
 - **Warum doch gtfs.de:** ADR 0011 verwarf es wegen Größe und 30 Tagen, weil es für Nürnberg den VGN-Feed gab. Hier gibt es ohne Konto keinen anderen. Gemessen: der ganze Lauf gut eine Minute, Spitze gut 4 GB RSS, mit dem vorhandenen Code. Streaming ist nicht nötig.
 - **Bedarfsverkehr:** `pickup_type` kennzeichnet hier nichts. Die Liniennamen im Auszug werden einmal auf Anrufverkehre durchgesehen.
@@ -108,7 +108,7 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 
 ## Offene Punkte
 
-- **O1 (Nutzer):** Konto bei https://www.connect-info.net/opendata/ anlegen und den Schlüssel bereitstellen, wenn die monatliche Erneuerung stört.
+- **O1 (Nutzer):** Konto bei https://www.connect-info.net/opendata/ anlegen, wenn die Erneuerung stört. Vorher klären, ob die Bedingungen einen Auszug im öffentlichen Repo erlauben. Alternative ohne Konto: Erneuern als geplanter Workflow.
 
 ## Review (2026-12-29) – Verdict: Überarbeiten, eingearbeitet
 
