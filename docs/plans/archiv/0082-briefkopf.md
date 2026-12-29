@@ -1,6 +1,6 @@
 # Plan 0082 – Ein Briefkopf ist kein Spielort
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 00ebca82 (2026-12-29)
 
 ## Anlass
 

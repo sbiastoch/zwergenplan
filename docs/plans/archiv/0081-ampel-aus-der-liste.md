@@ -1,6 +1,6 @@
 # Plan 0081 – Die Ampel einer Kursliste ordnet der Code zu
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 04992334 (2026-12-29)
 
 ## Anlass
 

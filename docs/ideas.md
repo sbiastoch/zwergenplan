@@ -174,6 +174,9 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **Ampel wechselt, der Leser bestätigt die alte** (Plan 0081): Der Code berichtigt das nur, wenn ein Nachbar in der Liste den alten Status trägt.
+- **Hausanschrift im Bericht** (Plan 0082): `placeNotes` nennt ihre Postleitzahl weiter als „zu keinem Ort im Katalog“.
+- **Düsseldorfer Anbieter ohne Termine** (Plan 0078): 18 von 49. Kunstpalast (403), Zwergenstube (Buchungssystem sperrt per robots.txt) und Aqua-Gym (fitogram nicht erreichbar) sind nicht abrufbar; für neun fehlt dem Katalog eine Terminseite.
 - **Plan 0067** (eigener Weg für Daten, live seit 211ccf62, 2026-12-26; Einzelheiten in E7 des Plans):
   - **Ein Unit-Test war in der CI einmal rot, und niemand weiß, welcher** (Lauf 52263068156, 28.12.). Das Log brach vor dem Namen ab. Kommt es wieder vor, steht er jetzt da; dann bekommt der Test mehr Zeit oder weniger Arbeit. Nicht vorbeugend Zeitlimits erhöhen.
 - **Plan 0061** („Neu“ nur, wenn es neu ist, live seit 673b052, 2026-11-19; Einzelheiten in „Arch-Review Etappe 2“ des Plans):
