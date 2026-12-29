@@ -84,12 +84,16 @@ Heute hängt `withDetails` die Kursseiten an den Text der Einheit, und `splitJud
 
 `INPUT_EPOCH` steigt auf 4, wie es ADR 0041 („Grenzen“) bei einer anderen Nachricht oder Teilung verlangt. Das liest nichts von selbst neu; das ID-Gate prüft nur je Einheit das erste Ergebnis. Der Schattenlauf dazu umfasst die neun Anbieter mit `detail`: Bei allen anderen ist die Nachricht Zeichen für Zeichen dieselbe.
 
+### E8 Tage einer Reihe aus mehreren Teilen vereinigen
+
+Der Trockenlauf der Kaiserswerther Familienakademie zeigte einen alten Fehler: Die Beratung steht dort zehnmal mit je einem Datum. Liest das Modell sie in mehreren Teilen als regelmäßiges Angebot, galt der spätere Teil als dasselbe Angebot und entfiel samt seinen Tagen; drei von zehn blieben. Mit mehr Teilen trifft das öfter. `mergeParts` nimmt die einzeln genannten Tage jetzt mit (`withDatesOf`).
+
 ## Umsetzung
 
 | Datei | Änderung |
 |---|---|
 | `scripts/pipeline/lib/details.ts` | Grenzen und `skipped` weg; Abbruch nach einer Minute ohne Antwort und über `mayContinue`; `placeDetails`, `shownIn`, `detailsAt`, `withDetailSize`; `withDetails` setzt `detailText` |
-| `scripts/pipeline/lib/split.ts`, `lib/view.ts` | `SplitRow.extra` zählt in `size`; `Row.isSummary` |
+| `scripts/pipeline/lib/split.ts`, `lib/view.ts` | `SplitRow.extra` zählt in `size`; `Row.isSummary`; `withDatesOf` in `mergeParts` |
 | `scripts/pipeline/lib/normalize.ts` | `INPUT_EPOCH = 4` |
 | `scripts/pipeline/lib/fetch.ts` | `FetchedUnit.detailText?: string` |
 | `scripts/pipeline/lib/run-reading.ts` | je Teil seine Kursseiten, Größe je Nachricht |

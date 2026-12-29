@@ -295,6 +295,8 @@ describe("mergeParts", () => {
       [ev(`${head}, Mittwoch 9 Uhr`, "2026-10-28", "regelmaessig"), ev("Krabbelkäfer", "2026-10-14", "regelmaessig")],
     ]);
     expect(r.events.map((e) => e.title)).toEqual([`${head} (Mi 9–10 Uhr)`, "Krabbelkäfer"]);
+    // Jeder Teil kennt nur seine Tage der Reihe; keiner geht verloren (Plan 0087, E8)
+    expect(r.events[0]?.schedule).toEqual(ev("", ["2026-10-14", "2026-10-28"]).schedule);
     expect(r.notes).toEqual([`Teil 2: „${head}, Mittwoch 9 Uhr“ entfällt, gleich „${head} (Mi 9–10 Uhr)“ aus Teil 1`]);
   });
 
