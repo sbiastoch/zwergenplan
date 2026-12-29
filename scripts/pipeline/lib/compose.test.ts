@@ -1525,6 +1525,39 @@ describe("compose: neue Angebote", () => {
     expect(offers).toEqual([{ event: rawEvent("PEKiP"), lines: [3, 4], label: "events.0 („PEKiP“)", answer: "neu" }]);
   });
 
+  it("in einer Kursliste sagt der Aufbau, welche Ampel gilt, auch bei Bekanntem ohne Antwort (Plan 0081)", () => {
+    const FREE = "[Status: Anmeldung möglich]";
+    const WAIT = "[Status: Warteliste]";
+    // Titel, Datum, Uhrzeit, Raum: Die eigene Ampel steht näher als die nächste
+    const list = [
+      ...HEAD,
+      ...[WAIT, "PEKiP", "14.10.2026, mittwochs 10 bis 11.30 Uhr", "Raum 1", "Kurs 17"],
+      ...[FREE, "Krabbeltreff", "15.10.2026, donnerstags 15 Uhr"],
+    ];
+    const wrong = { availability: { status: "frei", note: "Anmeldung möglich" } } as Partial<RawEvent>;
+    const fresh = run(firstReading(list), answer({ events: [newOffer("PEKiP", "4-8", wrong)] }));
+    expect(fresh.offers[0]).toMatchObject({
+      event: { availability: { status: "warteliste" } },
+      lines: [3, 4, 5, 6, 7],
+    });
+    expect(fresh.offers[0]?.event.availability).not.toHaveProperty("note");
+    expect(fresh.notes).toEqual(["events.0 („PEKiP“): nach seiner Ampel warteliste statt frei"]);
+
+    const known = [{ event: { ...pekip, ...wrong }, at: [[4, 8]] }] as const;
+    const kept = run(followUp(list, [...list, "Bis bald!"], known), answer({}));
+    expect(kept.offers[0]?.event).toEqual({ ...pekip, availability: { status: "warteliste" } });
+    expect(kept.offers[0]?.lines).toEqual([3, 4, 5, 6, 7]);
+
+    // Fehlt heute die Kursseite, stand es vielleicht dort
+    const url = "https://example.org/pekip";
+    const absent = { unknown: [url], gone: [] };
+    const blind = compose([answer({ events: [newOffer("PEKiP", "4-8", { ...wrong, url })] })], firstReading(list), {
+      ...ctx,
+      absent,
+    });
+    expect(blind.offers[0]?.event.availability).toEqual(wrong.availability);
+  });
+
   it("ohne Seite über der Fundstelle gibt es keine Quelle: ein Fehler mit Namen, kein Absturz", () => {
     const reading = { ...firstReading(BEFORE), layout: { pageUrls: [], candidates: 0 } };
     const r = run(reading, answer({ events: [newOffer("PEKiP", "3-4")] }));

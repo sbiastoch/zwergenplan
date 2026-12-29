@@ -86,3 +86,7 @@ Ergänzt die Punkte 5 bis 7 und ändert ADR 0048, Punkt 3. Manche Liste nennt nu
 - **Zu den Punkten 6 und 7:** „Nur nach ihm“ gilt für Seiten, die ein Angebot verlinkt. Für die übrigen kommen zwei Gründe für eine ganze Lesung dazu. Die letzte Lesung musste ohne die Seite auskommen und hat sich das gemerkt (`read.details`), und das gilt nicht mehr: Sie ist da, oder die Liste nennt sie nicht mehr. Oder sie ist neu, und ein Kurs ohne eigene steht unverändert da.
 
 Gemessen an 363 Angeboten mit wortgleicher Seite: Sind alle Detailseiten gestört oder umgezogen, ändert sich kein Termin, und keine ID geht verloren; vorher zeigten vier von sechs Kursen mit eigener Seite je drei Termine zu viel (Plan 0071, Nachtrag vom 28.12.). `INPUT_EPOCH` bleibt deshalb gleich.
+
+## Nachtrag (2026-12-29, Plan 0081): Welche Ampel gilt, sagt der Aufbau der Liste
+
+Ergänzt die Punkte 3 und 5. In Kursportalen steht bei jedem Eintrag eine Ampel, und das Modell nahm oft die des Nachbarn (ASG: 16 von 132) oder bestätigte sie. Wechseln sich Ampel und Datum in einem Abschnitt streng ab und steht die eigene überall näher als jede fremde, ordnet der Code sie zu (`marksOfDates` in `scripts/pipeline/lib/list-status.ts`) und berichtigt eine Verwechslung, auch bei einem Angebot, das sonst wörtlich bliebe. Was die Kursseite zu Plätzen sagt, geht vor.

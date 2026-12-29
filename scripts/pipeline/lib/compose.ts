@@ -7,6 +7,7 @@ import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { type AbsentDetails, detailOf, detailsWhere } from "./details.ts";
 import { describesCourse, namesSlot } from "./evidence.ts";
+import { markOf, marksOfDates, ownAvailability } from "./list-status.ts";
 import { datesUntil } from "./passages.ts";
 import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
 import { type JoinedEvent, type OtherReason, RawEvent, withPauseOf } from "./raw.ts";
@@ -344,6 +345,11 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     return !isHeld && isPauseOpen(rule, own, window) ? { pause: "offen" } : {};
   };
 
+  /** Ampeln einer Kursliste, wo ihr Aufbau sie sicher zuordnet (Plan 0081) */
+  const texts = reading.lines.map((l) => l.text);
+  const marks = marksOfDates(texts);
+  const markLines = new Set([...marks.values()].map((m) => m.line));
+
   const place = (
     label: string,
     lines: readonly number[],
@@ -424,7 +430,15 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const isGroup = answer !== undefined && evidenced.format === "regelmaessig";
     const year = isGroup ? statedSchoolYear(passageOf(lines)) : undefined;
     const bounded = withinSchoolYear(rule, year, ctx.freeDays);
-    const event = { ...evidenced, schedule: bounded };
+    const mark = markOf(lines, texts, marks);
+    const answered = evidenced.availability;
+    // Fehlt seine Kursseite heute, stand es vielleicht dort (ADR 0049, Punkt 7)
+    const isBlind = ctx.absent.unknown.includes(evidenced.url);
+    const sources = [...lines.map((n) => texts[n - 1] ?? ""), detailOf(ctx.details, evidenced.url) ?? ""];
+    const availability = isBlind ? answered : ownAvailability(answered, mark, sources);
+    if (availability.status !== answered.status)
+      notes.push(`${label}: nach seiner Ampel ${availability.status} statt ${answered.status}`);
+    const event = { ...evidenced, schedule: bounded, availability };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
     const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
@@ -438,7 +452,8 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     return [
       {
         event,
-        lines,
+        // Mit seiner Ampel und ohne die der Nachbarn: Ändert sie sich, wird das Angebot neu gelesen
+        lines: mark ? union([lines.filter((n) => !markLines.has(n)), [mark.line]]) : lines,
         label,
         answer,
         ...(isPlaced ? { isPlaced } : {}),
