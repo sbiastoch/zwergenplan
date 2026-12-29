@@ -5765,7 +5765,7 @@
       kind: html
       use: termine
       detail: https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/
-      hint: Nur Gruppen unter 3 Jahren. „Ausfall, Winterpause“ gilt nur für die gezeigte Woche; Wochentag, Uhrzeit und nächste Termine stehen auf der Kursseite.
+      hint: Alter aus dem Gruppennamen („ab 9 Monate“, „1,5-3 Jahre“), Krabbelgruppe 9–15 Monate; das Feld „Alter“ ist nur gerundet. Nur Gruppen unter 3. „Winterpause“ gilt nur für die gezeigte Woche.
   availability:
     shown: ja
   verified: 2026-12-29
@@ -5882,16 +5882,16 @@
       address: Im Kleigrund 5, 26135 Oldenburg
       district: Tweelbäke
       geo: { lat: 53.1090362, lon: 8.2466456 }
-    - id: stephanie-wordtmann-babyfit-3
-      name: Babyfit Kursort Nadorst
-      address: Nadorst, Oldenburg
-      district: Nadorst
-      geo: { lat: 53.1662169, lon: 8.2268362 }
-    - id: stephanie-wordtmann-babyfit-4
-      name: Babyfit Kursort Osternburg
-      address: Osternburg, Oldenburg
-      district: Osternburg
-      geo: { lat: 53.1332312, lon: 8.2284498 }
+    - id: stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg
+      name: Hebammenpraxis HE:Y Oldenburg
+      address: Nadorster Str. 125-127, 26123 Oldenburg
+      district: Bürgeresch
+      geo: { lat: 53.1496184, lon: 8.2160263 }
+    - id: stephanie-wordtmann-babyfit-kleine-amalie-oldenburg
+      name: Kleine Amalie Oldenburg
+      address: Amalienstr. 10, 26135 Oldenburg
+      district: Gerichtsviertel
+      geo: { lat: 53.1388204, lon: 8.2200759 }
 - id: vfl-oldenburg-sportzwerge
   publicId: dl7vennl
   role: anbieter
@@ -5934,6 +5934,7 @@
     - url: https://www.dsc-ol.de/sportarten-breitensport/kindersport
       kind: html
       use: termine
+      hint: Nur die Gruppen „ab 1 Jahr“. „1. Kindergartenjahr“ ist ab 3 Jahren und bleibt weg.
     - url: https://www.dsc-ol.de/sportstaetten
       kind: html
       use: info
