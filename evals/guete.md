@@ -17,6 +17,7 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 14 | `3973b4bf69c2` | opus (medium) | 7 von 100 (95 %: 3.4 bis 13.7 %) | 3.4 (7 an 120 von 411 Stellen) | bestanden | 11.33 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 16 | `3973b4bf69c2` | opus (medium) | 5 von 100 (95 %: 2.2 bis 11.2 %) | 3.3 (7 an 120 von 408 Stellen) | bestanden | 11.44 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 15 | `3973b4bf69c2` | opus (medium) | 3 von 100 (95 %: 1.0 bis 8.5 %) | 1.9 (4 an 120 von 408 Stellen) | bestanden | 11.40 $ |
+| 2026-12-29 | Oldenburg | 2026-12-29, Seed 7 | `3973b4bf69c2` | opus (medium) | 15 von 117 (95 %: 7.9 bis 20.1 %) | 0.0 (0 an 120 von 138 Stellen) | bestanden | 17.28 $ |
 
 ## Düsseldorf, erster Lauf, 29.12.2026
 
