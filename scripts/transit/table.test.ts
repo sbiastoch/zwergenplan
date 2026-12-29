@@ -18,7 +18,7 @@ import {
   cityPrefixes,
   contentId,
   encodeBytes,
-  MAX_BYTES_PER_CELL,
+  maxBytesPerCell,
   perCellIssues,
   tableRows,
   withoutAccess,
@@ -415,8 +415,8 @@ describe("bytesPerCell (Plan 0051)", () => {
   });
 
   it("perCellIssues meldet nur Werte über der Grenze (Gate in data:build)", () => {
-    expect(perCellIssues({ table: 0.92, lines: 0.6 }, MAX_BYTES_PER_CELL.vgn)).toEqual([]);
-    expect(perCellIssues({ table: 1.16, lines: 0.6 }, MAX_BYTES_PER_CELL.vgn)).toEqual([
+    expect(perCellIssues({ table: 0.92, lines: 0.6 }, maxBytesPerCell("vgn"))).toEqual([]);
+    expect(perCellIssues({ table: 1.16, lines: 0.6 }, maxBytesPerCell("vgn"))).toEqual([
       "Wegzeit: 1,16 Byte je Zelle, erlaubt 1,15 (Plan 0051)",
     ]);
     expect(perCellIssues({ table: 0.5, lines: 0.9 }, { table: 1, lines: 0.8 })).toEqual([

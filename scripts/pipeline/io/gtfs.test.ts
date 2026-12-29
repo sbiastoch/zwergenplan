@@ -91,7 +91,7 @@ describe("unzipFeed", () => {
   });
 });
 
-describe("fetchFeed: Cache je Netz und bedingter GET", () => {
+describe("fetchFeed: Cache je Quelle und bedingter GET", () => {
   const zip = zipOf(FEED_FILES);
   const lastModified = "Thu, 15 Oct 2026 08:03:48 GMT";
   const zipResponse = () =>
@@ -120,7 +120,7 @@ describe("fetchFeed: Cache je Netz und bedingter GET", () => {
     expect(f.log[1]?.headers.get("if-modified-since")).toBe(lastModified);
   });
 
-  it("die Caches der Netze sind getrennt, eine neue Ausgabe (neue URL) lädt ohne Bedingung", async () => {
+  it("die Caches der Quellen sind getrennt, eine neue Ausgabe (neue URL) lädt ohne Bedingung", async () => {
     const vgnUrl = "https://www.vgn.de/opendata/GTFS.zip";
     let edition = "okt";
     const vrrUrl = () => `https://api.opendata-oepnv.de/dataset/d/resource/${edition}/download/google_transit.zip`;

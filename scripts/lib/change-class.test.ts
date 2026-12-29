@@ -53,6 +53,9 @@ describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
     "data/ruhend.json",
     "data/netze/vrr/offers.json",
     "data/netze/vrr/ruhend.json",
+    // schreibt der Monatslauf (Plan 0085, E4; ADR 0056)
+    "data/oepnv/fahrplan.json",
+    "data/netze/vrr/fahrplan.json",
     "data/raw/fbs-nuernberg.json",
     "data/discover/nuernberg.json",
     "data/kosten.csv",
@@ -66,11 +69,10 @@ describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
   });
 
   it.each([
-    // eigener Weg über den Skill (ADR 0011), kein Lauf schreibt sie
-    "data/oepnv/fahrplan.json",
-    "data/netze/vrr/fahrplan.json",
     // was es heute nicht gibt, gilt als Code
     "data/neu.json",
+    "data/oepnv/neu.json",
+    "data/netze/vrr/neu.json",
     "data/raw/unter/ordner.json",
     "data/raw/x.ts",
     "data/raw.json",

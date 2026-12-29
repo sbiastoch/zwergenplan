@@ -18,7 +18,6 @@ import {
   networksWithData,
   ROOT,
   readCatalog,
-  TIMETABLE_REQUIRED,
   timetableIssues,
 } from "./lib/load-data.ts";
 import { EXTRACT_KEY_PARTS } from "./pipeline/io/extract.ts";
@@ -172,10 +171,10 @@ const stockIds = stocks.map(({ network, offers }) => ({
   label: dataPath(network, "offers.json"),
   ids: offers.offers.map((o) => o.id),
 }));
-// ein Auszug je Netz, alle Pflicht (Plan 0078)
+// ein Auszug je Netz, mit echten Daten alle Pflicht; ein neues Netz braucht keine Fixture (Plan 0085, E6)
 const timetables = NETWORK_IDS.map((network) => ({ network, load: loadTimetable(source, network) }));
 const timetableChecks = timetables.map(({ load, network }) =>
-  timetableIssues(load, { required: TIMETABLE_REQUIRED, network }),
+  timetableIssues(load, { required: source === "real", network }),
 );
 // Kennungen der Einheiten je Anbieter eindeutig (Plan 0048, E1)
 const unitIssues = catalog.flatMap((p) =>

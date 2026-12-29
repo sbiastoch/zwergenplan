@@ -53,12 +53,6 @@ export const readCatalog = (source: DataSource = dataSource()): Provider[] =>
 export const networksWithData = (source: DataSource = dataSource(), dir: URL = dataDir(source)): NetworkId[] =>
   NETWORK_IDS.filter((n) => NETWORKS[n].isPublic || existsSync(new URL(dataPath(n, "offers.json"), dir)));
 
-/**
- * Plan 0009, E7 (Review B1): Bis zum Zusammenführen von Pipeline und Tabelle (Schritt 5) gab es den echten
- * Fahrplanauszug noch nicht, sein Fehlen war nur eine Warnung. Seit Schritt 5 ist es rot.
- */
-export const TIMETABLE_REQUIRED = true;
-
 export type TimetableLoad =
   | { kind: "ok"; timetable: Timetable }
   | { kind: "missing"; file: string }

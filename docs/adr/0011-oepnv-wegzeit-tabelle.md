@@ -16,6 +16,8 @@ Status: angenommen (2026-10-05), Umsetzung mit Plan 0009. Ersetzt Teile von ADR 
 
 **Geändert durch ADR 0055 (Plan 0084):** „Alternativen“, gtfs.de: Für Oldenburg ist es die Quelle. Punkte 2 und 9: Hat der Feed keine DHID, bestimmt die Region-bbox das Startgebiet.
 
+**Geändert durch ADR 0056 (Plan 0085):** Punkt 4: Den Feed lädt einmal im Monat der Workflow `fahrplan.yml`, nicht mehr nur ein Lauf von Hand; Build, CI und Nachtlauf laden weiter keinen. Konsequenzen: Die Warnung kommt erst 35 Tage nach dem Ablauf.
+
 ## Kontext
 
 ADR 0005 legte fest, dass die Wegzeit aus einer statischen GTFS-Matrix entsteht: ~150 Halte U-Bahn, S-Bahn und Tram, `Venue.nearestStops`, Fahrzeit ohne Umsteige-Wartezeit. Plan 0009 hat das am VGN-Feed nachgemessen (Stand 24.06.2026, gültig bis 12.12.2026, 15,3 MB):

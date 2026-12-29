@@ -329,13 +329,11 @@ export function bytesPerCell(gzipBytes: number, rows: number, places: number): n
  * Schwelle = Messwert + rund 25 %: fängt eine Formatänderung, die je Zelle teurer wird, weit unter dem Budget. Je
  * Netz geeicht (Plan 0051, Arch-Review M1; ADR 0032, Punkt 3): `vrr` am 2026-12-28 mit den Orten des Probelaufs
  * (606 × 104) Tabelle 0,96, Linien 0,78 Byte. Um Düsseldorf fahren mehr Linien nebeneinander (1 282 Folgen statt 790).
+ * Die Werte von `vrr` gelten für jedes Netz ohne eigene Messung (Plan 0085, E6).
  */
-export const MAX_BYTES_PER_CELL: Readonly<Record<NetworkId, { table: number; lines: number }>> = {
-  vgn: { table: 1.15, lines: 0.75 },
-  vrr: { table: 1.2, lines: 0.98 },
-  // vorläufig wie vrr, bis der Katalog Orte hat (Plan 0084, Schritt 3)
-  oldenburg: { table: 1.2, lines: 0.98 },
-};
+export function maxBytesPerCell(network: NetworkId): { table: number; lines: number } {
+  return network === "vgn" ? { table: 1.15, lines: 0.75 } : { table: 1.2, lines: 0.98 };
+}
 
 /** Meldungen für Werte über der Grenze des Netzes (leer = in Ordnung). */
 export function perCellIssues(

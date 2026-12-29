@@ -49,6 +49,14 @@ export const VRR_BBOX = { minLat: 51.08, maxLat: 51.4, minLon: 6.62, maxLon: 7.0
 /** Stadt Oldenburg plus etwa 3 km Rand: Startpunkte im Netz `oldenburg` und Zuschnitt des Fahrplanauszugs (Plan 0084, E1) */
 export const OLDENBURG_NETWORK_BBOX = { minLat: 53.05, maxLat: 53.24, minLon: 8.08, maxLon: 8.36 } as const;
 
+/** Quelle aller Netze ohne eigenen Verbund-Feed (`feedOf` in `scripts/pipeline/lib/gtfs.ts`; ADR 0056) */
+const GTFS_DE: TransitAttribution = {
+  attribution: "DELFI e.V., aufbereitet von gtfs.de",
+  url: "https://gtfs.de/de/feeds/de_full/",
+  license: "CC BY 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.de",
+};
+
 export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
   vgn: {
     isPublic: true,
@@ -87,12 +95,7 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
     // Schlossplatz
     home: { lat: 53.137, lon: 8.216 },
     holidays: "DE-NI",
-    transitSource: {
-      attribution: "DELFI e.V., aufbereitet von gtfs.de",
-      url: "https://gtfs.de/de/feeds/de_full/",
-      license: "CC BY 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.de",
-    },
+    transitSource: GTFS_DE,
   },
 };
 

@@ -1,6 +1,6 @@
 /**
  * GTFS-Feeds für die Fahrplanauszüge (Plan 0009, E4; Plan 0078): URL auflösen (VRR über CKAN), bedingter GET
- * mit Cache je Netz unter ~/.cache/zwergenplan/gtfs/<netz>/ (wie io/cache.ts), Entpacken mit fflate, Lesen und
+ * mit Cache je Quelle unter ~/.cache/zwergenplan/gtfs/<feed>/ (wie io/cache.ts), Entpacken mit fflate, Lesen und
  * Schreiben des Auszugs (`dataPath`). Keine Logik: Auswahl und Zuschnitt liegen in lib/gtfs.ts.
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -14,6 +14,7 @@ import { type Timetable, timetableSchema } from "../../../src/domain/schema.ts";
 import {
   decodeBlocks,
   FEEDS,
+  type FeedId,
   type FeedLocation,
   GTFS_FILES,
   type GtfsTexts,
@@ -24,13 +25,13 @@ import { ROOT } from "./files.ts";
 
 const USER_AGENT = "zwergenplan-pipeline (+https://zwergenplan.app/)";
 
-/** Cache je Netz; zur Laufzeit gelesen, damit Tests XDG_CACHE_HOME umlenken können */
-function cacheDir(network: NetworkId): string {
-  return join(process.env["XDG_CACHE_HOME"] ?? join(homedir(), ".cache"), "zwergenplan", "gtfs", network);
+/** Cache je Quelle; zur Laufzeit gelesen, damit Tests XDG_CACHE_HOME umlenken können */
+function cacheDir(feed: FeedId): string {
+  return join(process.env["XDG_CACHE_HOME"] ?? join(homedir(), ".cache"), "zwergenplan", "gtfs", feed);
 }
 
 /** Auszug des Netzes unter `data/` (Plan 0078, E3) */
-export function timetableFile(network: NetworkId): string {
+function timetableFile(network: NetworkId): string {
   return join(ROOT, "data", dataPath(network, "fahrplan.json"));
 }
 
@@ -66,7 +67,7 @@ function readMeta(dir: string, url: string): FeedMeta | undefined {
   }
 }
 
-/** Gilt samt Lesen des ZIP; der Feed für Oldenburg hat 285 MB */
+/** Gilt samt Lesen des ZIP; der Feed von gtfs.de hat 285 MB */
 const TIMEOUT_MS = 15 * 60_000;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -96,11 +97,11 @@ export async function resolveFeedUrl(location: FeedLocation, fetchImpl: typeof f
   return latestCkanResource(await res.json(), location.fileName).url;
 }
 
-/** Lädt den Feed eines Netzes nur, wenn er sich geändert hat (If-None-Match / If-Modified-Since). */
-export async function fetchFeed(network: NetworkId, opts: { fetchImpl?: typeof fetch } = {}): Promise<FetchedFeed> {
+/** Lädt einen Feed nur, wenn er sich geändert hat (If-None-Match / If-Modified-Since). */
+export async function fetchFeed(id: FeedId, opts: { fetchImpl?: typeof fetch } = {}): Promise<FetchedFeed> {
   const fetchImpl = opts.fetchImpl ?? fetch;
-  const url = await resolveFeedUrl(FEEDS[network].location, fetchImpl);
-  const dir = cacheDir(network);
+  const url = await resolveFeedUrl(FEEDS[id].location, fetchImpl);
+  const dir = cacheDir(id);
   const zipFile = join(dir, "feed.zip");
   const cached = readMeta(dir, url);
   const headers: Record<string, string> = { "User-Agent": USER_AGENT };

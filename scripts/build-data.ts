@@ -7,8 +7,7 @@
  *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre site.json und anbieter.json,
  *   public/a/<id>/, public/p/<publicId>/, public/404.html (Vorschauseiten zum Teilen, Plan 0026, ADR 0020/0022),
  *   public/impressum/index.html (Impressum und Datenschutz, Plan 0034)
- * Ungültige Daten, ein ungültiger oder fehlender Auszug → Exit 1 → kein Build, kein Deploy
- * (`TIMETABLE_REQUIRED`, seit Plan 0009, Schritt 5).
+ * Ungültige Daten, ein ungültiger oder (mit echten Daten) fehlender Auszug → Exit 1 → kein Build, kein Deploy.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -24,19 +23,11 @@ import { NETWORK_IDS, NETWORKS, regionsOf } from "../src/domain/regions.ts";
 import { IMPRINT_PATH } from "../src/domain/share.ts";
 import { type SiteMeta, toProviderDirectory, toSiteData } from "../src/domain/site-data.ts";
 import { decodeTransitTable, INSIDE_METERS } from "../src/domain/transit.ts";
-import {
-  dataSource,
-  loadDataset,
-  loadTimetable,
-  networksWithData,
-  ROOT,
-  TIMETABLE_REQUIRED,
-  timetableIssues,
-} from "./lib/load-data.ts";
+import { dataSource, loadDataset, loadTimetable, networksWithData, ROOT, timetableIssues } from "./lib/load-data.ts";
 import { withoutNews } from "./lib/push-weekly-core.ts";
 import { checkSharePages, imprintPage, notFoundPage, offerSharePage, providerSharePage } from "./lib/share-pages.ts";
 import { accessIssues, transitGates } from "./transit/gates.ts";
-import { buildTransitTables, bytesPerCell, cityPrefixes, MAX_BYTES_PER_CELL, perCellIssues } from "./transit/table.ts";
+import { buildTransitTables, bytesPerCell, cityPrefixes, maxBytesPerCell, perCellIssues } from "./transit/table.ts";
 
 const source = dataSource();
 /** Bestand je Netz (Plan 0078, E3); `vgn` steht immer vorn */
@@ -129,7 +120,7 @@ console.log(
 // Eine Tabelle je Netz (Plan 0078): Auszug des Netzes, Orte der Angebote seiner Regionen, Zeilen aus deren Kreisen
 for (const network of NETWORK_IDS) {
   const timetable = loadTimetable(source, network);
-  const timetableCheck = timetableIssues(timetable, { required: TIMETABLE_REQUIRED, network });
+  const timetableCheck = timetableIssues(timetable, { required: source === "real", network });
   for (const w of timetableCheck.warnings) console.log(`::warning::${w}`);
   if (timetableCheck.errors.length > 0) {
     console.error(`✗ Wegzeit ${network}:\n  ${timetableCheck.errors.join("\n  ")}`);
@@ -164,7 +155,7 @@ for (const network of NETWORK_IDS) {
     };
     const fmt = (v: number) => v.toLocaleString("de-DE", { maximumFractionDigits: 2 });
     console.log(`✓ Byte je Zelle (gzip): Tabelle ${fmt(perCell.table)}, Linien ${fmt(perCell.lines)}`);
-    const issues = perCellIssues(perCell, MAX_BYTES_PER_CELL[network]);
+    const issues = perCellIssues(perCell, maxBytesPerCell(network));
     if (issues.length > 0) {
       console.error(`✗ ${issues.join("\n✗ ")}`);
       process.exit(1);

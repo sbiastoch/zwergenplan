@@ -1,5 +1,5 @@
 {
-  "source": {"attribution":"DELFI e.V., aufbereitet von gtfs.de","title":"Fahrplandaten Deutschland vom 26.12.2026","url":"https://gtfs.de/de/feeds/de_full/","download":"https://download.gtfs.de/germany/free/latest.zip","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/deed.de","modified":"2026-12-26T03:22:09+01:00","validFrom":"2026-12-26","validTo":"2027-01-25","fetchedAt":"2026-12-29T20:33:38+01:00"},
+  "source": {"attribution":"DELFI e.V., aufbereitet von gtfs.de","title":"Fahrplandaten Deutschland vom 26.12.2026","url":"https://gtfs.de/de/feeds/de_full/","download":"https://download.gtfs.de/germany/free/latest.zip","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/deed.de","modified":"2026-12-26T03:22:09+01:00","validFrom":"2026-12-26","validTo":"2027-01-25","fetchedAt":"2026-12-29T20:46:32+01:00"},
   "serviceDay": "2027-01-12",
   "window": {"from":"08:30","to":"10:30"},
   "stops": [

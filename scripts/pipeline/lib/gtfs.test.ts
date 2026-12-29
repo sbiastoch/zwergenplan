@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NETWORK_IDS, NETWORKS } from "../../../src/domain/regions.ts";
+import { NETWORK_IDS } from "../../../src/domain/regions.ts";
 import { type Timetable, timetableSchema } from "../../../src/domain/schema.ts";
 import {
   activeServices,
@@ -8,15 +8,19 @@ import {
   decodeBlocks,
   extractTimetable,
   FEEDS,
+  feedOf,
   feedValidity,
   GTFS_FILES,
   gtfsTables,
   gtfsTexts,
+  linesByMode,
   parseCsv,
   parseGtfsTime,
   pickServiceDay,
   serializeTimetable,
   splitLines,
+  splitStopTimes,
+  timetableSource,
 } from "./gtfs.ts";
 
 const FIXTURE = new URL("../../../tests/fixtures/pipeline/gtfs/", import.meta.url);
@@ -32,7 +36,7 @@ function fixtureTexts(transform: (text: string) => string = (t) => t): Texts {
 
 const csv = (text: string): CsvRow[] => [...parseCsv(splitLines(text))];
 
-const source = FEEDS.vgn.source({
+const source = timetableSource("vgn", {
   lastModified: "Wed, 24 Jun 2026 14:20:02 GMT",
   fetchedAt: new Date("2026-10-05T04:00:00Z"),
   validFrom: "2026-06-24",
@@ -139,22 +143,22 @@ describe("pickServiceDay", () => {
     expect(pickServiceDay({ ...valid, freeDays: { "2026-12-08": "Ferien" }, today: "2026-12-30" })).toBe("2026-12-01");
   });
 
-  it("bricht ohne Kandidaten ab", () => {
-    expect(() =>
+  it("liefert ohne Kandidaten nichts (Sommerferien mit einem 30-Tage-Feed, Plan 0085, E2)", () => {
+    expect(
       pickServiceDay({ validFrom: "2026-10-14", validTo: "2026-10-19", freeDays: {}, today: "2026-10-05" }),
-    ).toThrow(/Kein Dienstag/);
-    expect(() =>
+    ).toBeUndefined();
+    expect(
       pickServiceDay({
         validFrom: "2026-10-13",
         validTo: "2026-10-20",
         freeDays: { "2026-10-13": "x", "2026-10-20": "y" },
         today: "2026-10-05",
       }),
-    ).toThrow(/Kein Dienstag/);
+    ).toBeUndefined();
   });
 });
 
-describe("FEEDS.vgn.source", () => {
+describe("timetableSource: VGN", () => {
   it("Namensnennung nach CC BY-SA 3.0 DE mit Titel aus Last-Modified (Berliner Datum)", () => {
     expect(source).toEqual({
       attribution: "VGN – Verkehrsverbund Großraum Nürnberg GmbH",
@@ -172,7 +176,7 @@ describe("FEEDS.vgn.source", () => {
 
   it("bricht ohne lesbares Last-Modified ab", () => {
     const opts = { lastModified: "gestern", fetchedAt: new Date(), validFrom: "", validTo: "", download: "" };
-    expect(() => FEEDS.vgn.source(opts)).toThrow(/Last-Modified/);
+    expect(() => timetableSource("vgn", opts)).toThrow(/Last-Modified/);
   });
 });
 
@@ -200,7 +204,7 @@ describe("extractTimetable", () => {
   });
 
   it("zählt Steige, Fahrten, Verbindungen und weggelassene Bedarfsfahrten", () => {
-    expect(stats).toEqual({ stops: 7, trips: 7, connections: 12, demandTrips: 1 });
+    expect(stats).toEqual({ stops: 7, trips: 7, connections: 12, skippedTrips: 1 });
   });
 
   it("lässt Rufbus, fremde Dienste und Fahrten über 24:00 weg", () => {
@@ -350,12 +354,11 @@ describe("serializeTimetable", () => {
   });
 });
 
-describe("FEEDS: ein Feed je Netz (Plan 0039, E4)", () => {
-  it("hat für jedes Netz einen Eintrag mit der bbox des Netzes", () => {
-    for (const network of NETWORK_IDS) {
-      expect(FEEDS[network].network).toBe(network);
-      expect(FEEDS[network].bbox).toBe(NETWORKS[network].bbox);
-    }
+describe("FEEDS (Plan 0039, E4; Plan 0085, E1)", () => {
+  it("VGN und VRR haben ihre eigene Quelle, jedes andere Netz gtfs.de", () => {
+    expect(feedOf("vgn")).toBe("vgn");
+    expect(feedOf("vrr")).toBe("vrr");
+    for (const network of NETWORK_IDS.slice(2)) expect(feedOf(network)).toBe("gtfs-de");
   });
 
   it("VGN hat eine feste URL, VRR einen CKAN-Datensatz mit google_transit.zip", () => {
@@ -370,7 +373,7 @@ describe("FEEDS: ein Feed je Netz (Plan 0039, E4)", () => {
   it("VRR: Namensnennung nach CC BY 4.0 mit Titel aus Last-Modified und Download der Ausgabe", () => {
     const download = "https://api.opendata-oepnv.de/dataset/496eea5d/resource/2c652149/download/google_transit.zip";
     expect(
-      FEEDS.vrr.source({
+      timetableSource("vrr", {
         lastModified: "Thu, 15 Oct 2026 08:03:48 GMT",
         fetchedAt: new Date("2026-10-18T10:00:00Z"),
         validFrom: "2026-09-01",
@@ -449,7 +452,7 @@ const VRR_TEXTS: Texts = {
   ].join("\n"),
 };
 
-const vrrSource = FEEDS.vrr.source({
+const vrrSource = timetableSource("vrr", {
   lastModified: "Thu, 15 Oct 2026 08:03:48 GMT",
   fetchedAt: new Date("2026-10-18T10:00:00Z"),
   validFrom: "2026-09-01",
@@ -482,7 +485,7 @@ describe("extractTimetable: VRR-Feed (Plan 0039, E4)", () => {
 
   it("lässt Fahrten ohne regulären Halt als Bedarfsverkehr weg, Fahrten mit gesperrten Einzelhalten bleiben", () => {
     expect(modes.has("O12")).toBe(false);
-    expect(stats.demandTrips).toBe(1);
+    expect(stats.skippedTrips).toBe(1);
     expect(t.trips.find((trip) => trip.route === "707")?.flags).toEqual([1, 2]);
   });
 
@@ -490,7 +493,7 @@ describe("extractTimetable: VRR-Feed (Plan 0039, E4)", () => {
     expect(t.stops.map(([id]) => id)).toEqual(["de:05111:18000:1:1", "de:05111:18100:1:1", "de:05111:18235:1:1"]);
     const re1 = t.trips.find((trip) => trip.route === "RE1");
     expect(re1 && stopIds(t, re1)).toEqual(["de:05111:18000:1:1", "de:05111:18100:1:1"]);
-    expect(stats).toEqual({ stops: 3, trips: 6, connections: 6, demandTrips: 1 });
+    expect(stats).toEqual({ stops: 3, trips: 6, connections: 6, skippedTrips: 1 });
   });
 
   it("die bbox hängt am Netz: VRR-Feed als vgn bzw. VGN-Feed als vrr ergibt keinen Steig", () => {
@@ -511,10 +514,8 @@ describe("extractTimetable: VRR-Feed (Plan 0039, E4)", () => {
 
 /** gtfs.de: eigene IDs, zwei Steige eines Halts, ein Steig ohne Halt, einer im Umland, einer außerhalb des Netzes */
 const OLDENBURG_TEXTS = {
-  routes: ["route_id,agency_id,route_short_name,route_long_name,route_type", 'r1,1,"308",,3', 'r2,2,"RS30",,2'].join(
-    "\n",
-  ),
-  trips: ["route_id,service_id,trip_id", "r1,di,308-0900", "r1,di,308-0930", "r2,di,RS30-0940"].join("\n"),
+  routes: ["route_id,agency_id,route_short_name,route_long_name,route_type", 'r1,1,"308",,3'].join("\n"),
+  trips: ["route_id,service_id,trip_id", "r1,di,308-0900", "r1,di,308-0930"].join("\n"),
   stops: [
     "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station",
     '75ac,"Oldenburg Lappan",53.1435,8.2145,1,',
@@ -523,7 +524,6 @@ const OLDENBURG_TEXTS = {
     '2a,"Oldenburg Hauptbahnhof",53.1441,8.2228,,',
     '3a,"Wahnbek Schule",53.2101,8.2701,,80ff',
     '4a,"Bremen Hauptbahnhof",53.0831,8.8138,,90aa',
-    '5a,"Oldenburg-Wechloy",53.1499,8.1722,,95bb',
   ].join("\n"),
   calendar: [
     "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date",
@@ -538,13 +538,11 @@ const OLDENBURG_TEXTS = {
     "308-0900,09:55:00,09:55:00,4a,3,,",
     "308-0930,09:30:00,09:30:00,3a,0,,",
     "308-0930,09:45:00,09:45:00,1b,1,,",
-    "RS30-0940,09:40:00,09:40:00,2a,0,,",
-    "RS30-0940,09:44:00,09:44:00,5a,1,,",
   ].join("\n"),
 };
 
 describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
-  const oldenburgSource = FEEDS.oldenburg.source({
+  const oldenburgSource = timetableSource("oldenburg", {
     lastModified: "Mon, 28 Dec 2026 02:00:00 GMT",
     fetchedAt: new Date("2026-12-29T10:00:00Z"),
     validFrom: "2026-12-26",
@@ -564,13 +562,11 @@ describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
       "feed:oldenburg:2a:2a",
       "feed:oldenburg:75ac:1a",
       "feed:oldenburg:75ac:1b",
-      "feed:oldenburg:95bb:5a",
       "feed:umland:80ff:3a",
     ]);
     expect(t.trips.map((trip) => [trip.route, trip.mode, stopIds(t, trip)])).toEqual([
       ["308", "bus", ["feed:oldenburg:75ac:1a", "feed:oldenburg:2a:2a", "feed:umland:80ff:3a"]],
       ["308", "bus", ["feed:umland:80ff:3a", "feed:oldenburg:75ac:1b"]],
-      ["RS30", "bahn", ["feed:oldenburg:2a:2a", "feed:oldenburg:95bb:5a"]],
     ]);
   });
 
@@ -581,6 +577,26 @@ describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
     const ids = run(stops, stopTimes).stops.map(([id]) => id);
     expect(ids).toContain("feed:oldenburg:80ff:3a");
     expect(ids).toContain("feed:oldenburg:80ff:3b");
+  });
+
+  it("lässt Fernzüge und Rufbusse weg, S-Bahn, Regionalzüge und ein Bus „EN1“ bleiben (Plan 0085, E3)", () => {
+    const names = ["ICE 1", "IC2037", "RJX", "S6", "RE1", "EN1", "354 Rufbus"];
+    const routes = [
+      "route_id,agency_id,route_short_name,route_long_name,route_type",
+      ...names.map((name, i) => `r${i},1,${name},,${name === "EN1" || name.includes("Rufbus") ? 3 : 2}`),
+    ].join("\n");
+    const trips = ["route_id,service_id,trip_id", ...names.map((_, i) => `r${i},di,t${i}`)].join("\n");
+    const stopTimes = [
+      "trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type",
+      ...names.flatMap((_, i) => [`t${i},09:00:00,09:00:00,1a,0,,`, `t${i},09:05:00,09:05:00,2a,1,,`]),
+    ].join("\n");
+    const { timetable, stats } = extractTimetable(gtfsTables({ ...OLDENBURG_TEXTS, routes, trips, stopTimes }), {
+      network: "oldenburg",
+      serviceDay: "2027-01-12",
+      source: oldenburgSource,
+    });
+    expect(linesByMode(timetable)).toEqual(["bahn: RE1, S6", "bus: EN1"]);
+    expect(stats.skippedTrips).toBe(4);
   });
 
   it("nennt DELFI und gtfs.de mit dem Stand des Feeds", () => {
@@ -594,6 +610,44 @@ describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
   it("bricht bei einem Doppelpunkt in der ID ab, sonst läse areaId den falschen Halt", () => {
     const colon = (text: string) => text.replaceAll("1a", "1:a");
     expect(() => run(colon(OLDENBURG_TEXTS.stops), colon(OLDENBURG_TEXTS.stopTimes))).toThrow(/„:“/);
+  });
+});
+
+describe("splitStopTimes: ein Durchlauf für mehrere Netze (Plan 0085, E2)", () => {
+  /** Oldenburg und Düsseldorf in einem Feed; die Fahrten in Düsseldorf fahren nur am 19.01. */
+  const texts: Texts = {
+    ...OLDENBURG_TEXTS,
+    trips: `${OLDENBURG_TEXTS.trips}\nr1,spaet,ddorf`,
+    stops: `${OLDENBURG_TEXTS.stops}\n9a,Düsseldorf Hbf,51.2199,6.7944,,\n9b,Steinstraße,51.222,6.786,,`,
+    calendarDates: `${OLDENBURG_TEXTS.calendarDates}\nspaet,20270119,1`,
+    stopTimes: `${OLDENBURG_TEXTS.stopTimes}\nddorf,09:00:00,09:00:00,9a,0,,\nddorf,09:04:00,09:04:00,9b,1,,`,
+  };
+  const split = (vrrDay: string, stopTimes = texts.stopTimes) =>
+    splitStopTimes(
+      gtfsTables({ ...texts, stopTimes }),
+      new Map([
+        ["oldenburg", "2027-01-12"],
+        ["vrr", vrrDay],
+      ] as const),
+    );
+
+  it("gibt jedem Netz die Zeilen in seiner bbox an seinem Stichtag; Bremen fällt weg", () => {
+    const rows = split("2027-01-19");
+    expect(rows.get("oldenburg")?.map((r) => r["stop_id"])).toEqual(["1a", "2a", "3a", "3a", "1b"]);
+    expect(rows.get("vrr")?.map((r) => r["stop_id"])).toEqual(["9a", "9b"]);
+    expect(split("2027-01-12").get("vrr")).toEqual([]);
+  });
+
+  it("ergibt denselben Auszug wie der ganze Feed", () => {
+    const tables = gtfsTables(VRR_TEXTS);
+    const rows = splitStopTimes(gtfsTables(VRR_TEXTS), new Map([["vrr", "2026-11-03"]] as const));
+    const opts = { network: "vrr", serviceDay: "2026-11-03", source: vrrSource } as const;
+    expect(extractTimetable({ ...tables, stopTimes: rows.get("vrr") ?? [] }, opts)).toEqual(extractVrr());
+  });
+
+  it("bricht bei unbekannter Fahrt und unbekanntem Steig ab", () => {
+    expect(() => split("2027-01-19", texts.stopTimes.replace("ddorf,", "fremd,"))).toThrow(/unbekannte Fahrt fremd/);
+    expect(() => split("2027-01-19", texts.stopTimes.replace(",9a,", ",9z,"))).toThrow(/unbekanntem Steig 9z/);
   });
 });
 
