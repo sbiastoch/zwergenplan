@@ -15,6 +15,8 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 11 | `3973b4bf69c2` | opus (medium) | 3 von 100 (95 %: 1.0 bis 8.5 %) | 8.6 (17 an 120 von 422 Stellen) | nicht bestanden | 12.03 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 13 | `3973b4bf69c2` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 2.9 (6 an 120 von 411 Stellen) | bestanden | 11.23 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 14 | `3973b4bf69c2` | opus (medium) | 7 von 100 (95 %: 3.4 bis 13.7 %) | 3.4 (7 an 120 von 411 Stellen) | bestanden | 11.33 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 16 | `3973b4bf69c2` | opus (medium) | 5 von 100 (95 %: 2.2 bis 11.2 %) | 3.3 (7 an 120 von 408 Stellen) | bestanden | 11.44 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 15 | `3973b4bf69c2` | opus (medium) | 3 von 100 (95 %: 1.0 bis 8.5 %) | 1.9 (4 an 120 von 408 Stellen) | bestanden | 11.40 $ |
 
 ## Düsseldorf, erster Lauf, 29.12.2026
 
@@ -47,6 +49,10 @@ Trockenlauf mit den neuen Leseregeln für sechs Anbieter, 33 Aufrufe: keine ID v
 Seed 11 und 12 auf diesem Stand: je 3 von 100 mit Fehler, aber 8,6 und 6,0 je 100 fehlen, also nicht bestanden. Ursachen: Unter einer Straße mit Hausnummer stand die Kursnummer, und der Code zog beide Zahlen zusammen (`evidencedPlace`); alle eigenen Kurse des ASG in anderen Häusern fielen so weg. Und der Katalog verbot bei der Familienbegleitung andere Orte. Beides ist behoben, dazu die Vorgabe „Schulferien ausnehmen“ bei sieben Vereinen, deren Seiten zu den Ferien nichts sagen.
 
 Seed 13 und 14 danach, 714 Angebote: 8 und 7 von 100, es fehlen 2,9 und 3,4 je 100. Nach Punkt 4 nicht bestanden: Beim ASG bestätigte der Leser diesmal fünf falsche Platzangaben. Daraus wurde Plan 0081.
+
+**Seed 15 und 16 mit Plan 0081, 719 Angebote: bestanden, zweimal hintereinander.** 3 und 5 von 100 mit Fehler, es fehlen 1,9 und 3,3 je 100, nichts ist erst ab 3 Jahren, keine Ursache trifft drei Angebote eines Anbieters. Zu Unrecht vereint ist weiter nur `uuxzu1dn`. Mengenziele: 49 Anbieter im Katalog (30 mit Angeboten), 719 Angebote, 96 % des Verzeichnisses (Plan 0042, S3.1, gemessen im Oktober).
+
+Bekannt und hingenommen: Das Schauspielhaus fehlt, weil auf seiner Seite bei jedem Termin die Anschrift des Haupthauses steht. Nicht abrufbar sind Aqua-Gym, Kunstpalast und Zwergenstube.
 
 ## Nürnberg und Fürth, 28.12.2026
 
