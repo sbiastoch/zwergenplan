@@ -4213,11 +4213,12 @@
     shown: nein
     how: Buchung über einen externen Buchungskalender, Anmeldung zu Outdoor-Sport per WhatsApp
     system: keins
-  verified: 2026-10-24
+  verified: 2026-12-29
   skipCrawl:
     reason: Terminliste der Startseite mischt Daten ohne Jahr und vergangene Kurse, Buchung über externen Kalender (Recherche-Notiz)
     since: 2026-10-24
   notes:
+    - "Stand 2026-12-29: Die Startseite nennt für „Rückbildung mit Baby“ Wochentage und Starttermine, der letzte ist im November 2026. Termine für 2027 fehlen noch."
     - Praxis für Frauengesundheit; 'Rückbildung' (Kind kann dabei sein), 'Rückbildung ohne Baby', BuggyFit, 'CoreInBalance to Go Outdoor Sport'. Nur die Mit-Baby-Angebote taugen für die Anbieterübersicht.
     - Der Plan-0042-Anhang nennt 'buggyFit Düsseldorf / Core in Balance'; die buggyFit-Standortseite Volmerswerth ist ausgeschlossen, siehe unten.
   venues:
@@ -4421,13 +4422,14 @@
     shown: nein
     how: Quartalskurse, bei Ausbuchung Eintrag auf die Wartebank per E-Mail
     system: keins
-  verified: 2026-10-24
+  verified: 2026-12-29
   skipCrawl:
-    reason: Der Kursplan steht nur als Bild, die Kursseiten nennen Altersgruppen und Quartalsstart ohne Wochentage und Uhrzeiten
-    since: 2026-10-24
+    reason: Der Kursplan steht in einem yolawo-Widget, das nur die laufende Woche zeigt; die Kursliste dahinter (api.yolawo.de) sperrt robots.txt
+    since: 2026-12-29
   notes:
     - Gruppen Nestlinge (erstes Lebensjahr), Piepmatzen (12–18 Monate), Küken (1,5–3 Jahre). Kurse starten quartalsweise, meist drei Monate.
-    - "[rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf] Seite „Kursplan“ enthält nur ein Bild „Kursplan Herbst-Winter“, kein lesbarer Text"
+    - "[rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf] Seit Dezember 2026 yolawo-Widget statt Bild, „Kursplan Winter-Frühling 2027, Kursstart 07.01.2027“."
+    - "Gruppen: Nestlinge 4–8 Monate, Ästlinge 8–12 Monate, Piepmatzen 12–18 Monate, Küken 1,5–3 Jahre"
     - Adresse Eingang Bilker Allee.
   venues:
     - id: rohrspatz-duesseldorf
