@@ -1008,7 +1008,7 @@
    "inputHash": "f8e4698675154461a97b7d87f919367ca108beb5495f997d7334cfd6ecae8312",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "checkedAt": "2026-12-29T10:04:26+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -1742,7 +1742,7 @@
    "inputHash": "b8c51973aa2a9bfabe762dd99ca2a49fc84c83272a3b33c29c8d80f0ef6bc989",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "checkedAt": "2026-12-29T10:04:26+01:00",
    "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -1823,7 +1823,7 @@
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "detailsFailing": {
-    "reason": "Detailseite https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TP-2301-02&kursname=Bald%20gehts%20in%20die%20Kita%201%20-%203%20J&cHash=a782582a4c1028019ba4c865a26a63ca fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 1 weitere",
+    "reason": "Detailseite https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TU-2702-02&kursname=Musikalische%20Frueherziehung%20fuer%20die%20Kleinsten%201%20-%203%20J&cHash=4b31c7225f1cac3d47e93ca035322888 fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 3 weitere",
     "since": "2026-12-28T23:04:11+01:00"
    }
   }
