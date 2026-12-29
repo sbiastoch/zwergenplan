@@ -4,7 +4,7 @@ Status: abgeschlossen, live seit a8d4880 (2026-12-29)
 Datum: 2026-12-29
 Bezug:
 - ADR 0011 (Wegzeit-Tabelle), ADR 0032 (Netze), ADR 0055 (Oldenburg, gtfs.de), ADR 0045 (Datenweg)
-- Plan 0078 (`docs/plans/0078-mehrere-staedte.md`), Plan 0084 (`docs/plans/0084-region-oldenburg.md`)
+- Plan 0078 (`docs/plans/0078-mehrere-staedte.md`), Plan 0084 (`docs/plans/archiv/0084-region-oldenburg.md`)
 - Skill `babyevents-nuernberg`, Abschnitte 6 und 7
 
 ## Anlass

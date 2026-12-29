@@ -1,6 +1,6 @@
 # Plan 0084 – Region Oldenburg: drittes Netz
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 91dd17c (2026-12-29)
 Datum: 2026-12-29
 Bezug:
 - Plan 0078 (`docs/plans/0078-mehrere-staedte.md`): ein Netz je Alltagsgebiet, eigene Dateien, erst unsichtbar (E1, E3, E7)
@@ -114,9 +114,13 @@ Kein Blocker im committeten Stand. B1: Freischalten erst nach bestandener Messun
 
 Onboarding, Liste, Kind-Sheet und Detail bei 320, 390, 412 und 915 px, hell und dunkel. Vier Städte stehen als Kacheln in zwei Spalten, bei 320 px untereinander; nichts ist abgeschnitten, Kontrast und Abstände wie bei den anderen Städten, keine Konsolenfehler. Das Netz `oldenburg` hat 0,98 Byte je Zelle (Tabelle) und 0,60 (Linien), beide wie in Nürnberg.
 
+## Ergebnis (2026-12-29)
+
+12 Anbieter mit Angeboten, 111 Angebote, Güte zweimal bestanden (`evals/guete.md`, „Oldenburg“). Kurzcheck live bei 320 bis 915 px, hell und dunkel: Stadtwahl, Liste mit Wegzeit ab Osternburg, Karte und Detail stimmen, Service Worker aktiv, keine Konsolenfehler. `publicSince` steht auf dem 30.12., live ging es kurz vor Mitternacht; das verlängert nur die Sperre für „Neu“ um Stunden.
+
 ## Offene Punkte
 
-- **O1 (Nutzer):** Konto bei https://www.connect-info.net/opendata/ anlegen, wenn die Erneuerung stört. Vorher klären, ob die Bedingungen einen Auszug im öffentlichen Repo erlauben. Alternative ohne Konto: Erneuern als geplanter Workflow.
+Der Fahrplan (früher O1) ist mit Plan 0085 erledigt. Die übrigen Restpunkte stehen in `docs/ideas.md`.
 
 ## Review (2026-12-29) – Verdict: Überarbeiten, eingearbeitet
 
