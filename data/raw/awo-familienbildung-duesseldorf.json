@@ -460,7 +460,7 @@
       "maxMonths": 18
      },
      "availability": {
-      "status": "wenige",
+      "status": "frei",
       "note": "wenig Teilnehmer"
      },
      "schedule": {
@@ -530,7 +530,7 @@
       "maxMonths": 18
      },
      "availability": {
-      "status": "wenige",
+      "status": "frei",
       "note": "wenig Teilnehmer"
      },
      "schedule": {
@@ -600,8 +600,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "wenige",
-      "note": "Anmeldung nur telefonisch über AWO Familienzentrum Sternschnuppe, 0211/60025-474"
+      "status": "frei",
+      "note": "Anmeldung über das AWO Familienzentrum Sternschnuppe"
      },
      "schedule": {
       "kind": "dates",
@@ -836,7 +836,7 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "wenige",
+      "status": "frei",
       "note": "wenig Teilnehmer"
      },
      "schedule": {
@@ -1008,10 +1008,10 @@
    "inputHash": "f8e4698675154461a97b7d87f919367ca108beb5495f997d7334cfd6ecae8312",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "1cc0dc9aae41ed57",
     "lines": "86HGqVwB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP331uA_GmyRWR9j5-E9cUSHT60i0nKkGrETkNUerZzdtd29dBHqi3LJ7ucHRNguvS-cozkg5BPHfOANk602a-hQ2JZPN7CjVdroRZid5JqxZIc1JgG1ztMzuivqU_oWQ72JZPN7-IWSFKRZid5JqxZIc1JgG1zt6wkRsX7yaakqTwNibwdsPeiwRZid5JqxZIc1JgG1zt02hLXYIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1ztbgwhLAIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1ztUyfS8MIr3eJO2JZPN7CjVdroRZid5JqxZIc1JgG1zt-enppAACFeZD2JZPN7CjVdroRZid5JqxZIc1JgG1zt4WNRCAACFeZD2JZPN7CjVdroRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztSF4JB_KI1Pwtd7acZF-IWSFKRZid5JCVrDAhRgPJh4KI1PwtLdh4vK-IWSFKRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1zty63zAGKI1PwtLdh4vKdsPeiwRZid5JCVrDAhFoWcoX20feu_2JZPN7-IWSFKRZid5JqxZIc1JgG1zt6wkRsXd_lOwvLdh4vKdsPeiwRZid5JqxZIc1JgG1zt2IBwzHd_lOwvLdh4vKCjVdroRZid5JqxZIc1JgG1ztGDcO6ed_lOwvLdh4vK-IWSFKRZid5JqxZIc1JgG1ztvd8dMX-jpVFbj7_aua-IWSFKRZid5JCVrDAhHBwHW6vom0iDLdh4vKdsPeiwRZid5JqxZIc1JgG1ztMzuivqvom0iD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztmxJAVxcFnTehj7_aua-IWSFKRZid5JCVrDAhMzuivq2sFRBK2JZPN7-IWSFKRZid5JqxZIc1JgG1zt8ZqCGpvkwKUdYjjrsM-IWSFKRZid5JCVrDAhMzuivqPa4vjM2JZPN7-IWSFKRZid5JqxZIc1JgG1ztKRhz4x",
     "at": [
@@ -1024,8 +1024,8 @@
      "69-75",
      "76-82",
      "83-89",
-     "90-95",
-     "96-102",
+     "90-96",
+     "97-102",
      "103-109",
      "110-115",
      "116-122",
@@ -1033,9 +1033,8 @@
      "130-136"
     ],
     "other": {
-     "ohne-kind": "177-182",
      "kein-kinderangebot": "27-33,157-163,170-176,183-189",
-     "ohne-termin": "137-156,164-169"
+     "ohne-termin": "137-156,164-169,177-182"
     },
     "details": {
      "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2140-03&kursname=Yoga%20mit%20Baby%20Rueckbildung%20und%20Kraft%20fuer%20Mamas&cHash=c1028637c250d691f4629c927299fb38": "8DDpmW2m",
@@ -1065,7 +1064,7 @@
      "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TP-2413-03&kursname=Wald-und%20Pilzwanderung&cHash=28cc26656a5476daeaeca9de6f58b12c": "fehlt"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "detailsFailing": {
     "reason": "Detailseite https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=25&knr=TU-2801-02&kursname=Bilinguale%20Spielgruppe%20deutsch%20-%20russisch%208%20M%20-%203%20J&cHash=87a6f2ff0dc43f95c5296e0984c48c48 fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 2 weitere",
     "since": "2026-12-28T23:04:11+01:00"
@@ -1372,7 +1371,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Ampel: wenig Teilnehmer; Anmeldung über AWO Familienzentrum Sternschnuppe, Tel. 0211/60025-474"
+      "note": "Ampel: wenig Teilnehmer"
      },
      "schedule": {
       "kind": "dates",
@@ -1743,10 +1742,10 @@
    "inputHash": "b8c51973aa2a9bfabe762dd99ca2a49fc84c83272a3b33c29c8d80f0ef6bc989",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
+   "changedAt": "2026-12-29T03:29:32+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "815d41c6a3f2849c",
     "lines": "B-IAi7wB7KFTDOk7yuGWizsly-XP33ZNQrk0y-XP33SW6QgIyRWR9j5xQ9oMJqgNp0ZoMW7A26-h6t5_-egu5yaE8GzT3yZ-2LAur-0xDhS9RL2ofPRoDEJ-5ouWPCi3LJ7ucHRNguvS-cozkg5BPHSzHLqCAEsolaKqG1g2-IWSFKRZid5JCVrDAhN1Vz79AEsolaLdh4vK-IWSFKRZid5JCVrDAh2f1FPx7yaakqKqG1g2-IWSFKRZid5JCVrDAhSTNJF57yaakqTwNibw-IWSFKRZid5JqxZIc1JgG1ztM9f_HiIr3eJOLdh4vK-IWSFKRZid5JCVrDAhSt_wdxIr3eJOLdh4vKBCoM7xRZid5JCVrDAhBkS6K6Ir3eJO2JZPN7dsPeiwRZid5JqxZIc1JgG1ztaIthgsACFeZDKqG1g2-IWSFKRZid5JqxZIc1JgG1ztQARwS_ACFeZDTwNibw-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztvpGEGvACFeZD2JZPN7-IWSFKRZid5JqxZIc1JgG1ztSF4JB_KI1Pwtd7acZF-IWSFKRZid5JCVrDAhSF4JB_KI1PwtTwNibwCjVdroRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vK-IWSFKRZid5JqxZIc1JgG1ztRgPJh4KI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1zty63zAGKI1PwtLdh4vKdsPeiwRZid5JCVrDAhlaUMGTKI1PwtLdh4vKdsPeiwRZid5JqxZIc1JgG1ztbJFRs920feu_TwNibwdsPeiwRZid5JqxZIc1JgG1zt5pfqHv20feu_Ldh4vKBCoM7xRZid5JqxZIc1JgG1ztP_O_ON20feu_Ldh4vKBCoM7xRZid5JCVrDAha9nQzUd_lOwvKqG1g2-IWSFKRZid5JCVrDAh-6Dgnld_lOwvYjjrsM-IWSFKRZid5JCVrDAhlCyzYXd_lOwvYjjrsM-IWSFKRZid5JCVrDAhSF4JB_d_lOwvTwNibwBCoM7xRZid5JqxZIc1JgG1zt2IBwzHd_lOwvLdh4vKCjVdroRZid5JqxZIc1JgG1ztGDcO6ed_lOwvLdh4vK-IWSFKRZid5JqxZIc1JgG1ztwuQ2dfd_lOwvLdh4vK-IWSFKRZid5JCVrDAhgHCNeGd_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9d_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9d_lOwvLdh4vK-IWSFKRZid5JCVrDAhTModb9-jpVFbYjjrsM-IWSFKRZid5JCVrDAhTModb9-jpVFbYjjrsM-IWSFKRZid5JCVrDAhvd8dMX-jpVFbj7_aua-IWSFKRZid5JCVrDAhlaUMGT-jpVFbLdh4vKBCoM7xRZid5JqxZIc1JgG1ztoBwlu_-jpVFbLdh4vK-IWSFKRZid5JqxZIc1JgG1zt_OD7bA-jpVFbLdh4vKBCoM7xRZid5JqxZIc1JgG1ztclbLhI-jpVFbLdh4vKCjVdroRZid5JqxZIc1JgG1ztjJNA6Cvom0iDTwNibwCjVdroRZid5JqxZIc1JgG1ztHBwHW6vom0iDLdh4vKdsPeiwRZid5JqxZIc1JgG1ztMQadxGvom0iDLdh4vK-IWSFKRZid5JCVrDAh26pFtEPx8RIseFAR_W-IWSFKRZid5JqxZIc1JgG1ztF8bJ1x9Z7lBheFAR_WdsPeiwRZid5JqxZIc1JgG1ztmxJAVxcFnTehj7_aua-IWSFKRZid5JCVrDAhOwvX1I1Bd5EeLdh4vK-IWSFKRZid5JCVrDAhXUHrtGtYLrP-TwNibw-IWSFKRZid5JCVrDAhiDmBF2pCB61FeFAR_W-IWSFKRZid5JqxZIc1JgG1ztyIDN2d_meCiTTwNibw-IWSFKRZid5JqxZIc1JgG1ztLtyqjPCzUVchLdh4vK-IWSFKRZid5JCVrDAhb0PVS7dPBe_N0bocsv-IWSFKRZid5JCVrDAhKRhz4x",
     "at": [
@@ -1766,7 +1765,8 @@
      "138-144"
     ],
     "other": {
-     "ab-3": "32-43,51-62,152-157,164-175,197-232,246-252,287-293,307-332,339-344",
+     "ab-3": "38-43,51-62,164-175,197-232,246-252,287-293,307-332",
+     "ohne-kind": "32-37,152-157,339-344",
      "ohne-termin": "145-151,158-163,176-196,233-245,253-286,294-306,333-338"
     },
     "details": {
@@ -1821,7 +1821,7 @@
      "https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=VU-8736-09&kursname=Fit%20fuer%20die%20Schule%20fuer%20Kinder%20in%20Holthausen&cHash=a8e2f6ad4f9b07e50b4405ca12655137": "fehlt"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
    "detailsFailing": {
     "reason": "Detailseite https://www.awo-duesseldorf.de/awo-kurse/?kathaupt=20&katid=27&knr=TP-2301-02&kursname=Bald%20gehts%20in%20die%20Kita%201%20-%203%20J&cHash=a782582a4c1028019ba4c865a26a63ca fehlt (nicht geholt, die Seiten davor brauchten zu lange) – und 1 weitere",
     "since": "2026-12-28T23:04:11+01:00"

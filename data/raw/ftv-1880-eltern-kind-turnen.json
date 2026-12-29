@@ -136,27 +136,27 @@
      }
     }
    ],
-   "inputHash": "446385e6ff62d90e96256d2f5a230034ec83a8d035dba89d9a63f73361cb87fc",
+   "inputHash": "c2902faa6d8c5476a46d4891928f8d5fad5245407d5b1f3b0c24000aa27d041f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "bed93db7fc673d41",
+    "whole": "2026-12-29T03:29:32+01:00",
+    "excerpt": "f90b7f57687d6c26",
     "lines": "JE9LerwB7KFTYGGY-6OnhpU4-ArIHIu2EiBVAGcv0w1f3BrweyeUeCMl7s-duKYFGS9iT88NKUQizhjEXwhgs3f0nrcHKx1Oow_H0PBRPAPiyQ5D4Z7xSGBhzfd-E2LLZWGg6AsDHIcHKx1OBNA8QL5a7SDkkxNQEDLrue8fqwKYXAdstOYbi6hw3JQfEtJdH0ogVWC9EW94OPp9LRJKAOSPIFablpiXWj5Xl_nqWMMe3vbJuD70LaGe_ohHyMbS4lFQORaiMX8KaeMPslkSiLzSTTtwP8aunRHQX_7C7nvv494UJ0CiB1wpwuECyhvB1s1n15txN9EEJVv7amIMDbwuECyh5pV9nMFda176FMGPanamIMDbdsk60Vt6mcqvw5xexXyTH3LZamIMDbdsk60V-2rtd2w5xexXdwQdrdl62hBJN_IVzay-XP33TbVQzZauqiMJrKs4SspiPyYd0FJ-Szy-XP33txavXW",
     "days": "48,53,58,63,68",
     "at": [
-     "24-27,36-42,48-52",
-     "24-31,36-42,53-57",
-     "24-27,36-42,58-62",
-     "24-27,36-42,63-67"
+     "25-27,37-42,48-52",
+     "25-31,37-42,53-57",
+     "25-27,37-42,58-62",
+     "25-27,37-42,63-67"
     ],
     "other": {
      "ab-3": "68-72"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  },
  "places": [

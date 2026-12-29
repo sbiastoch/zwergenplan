@@ -140,26 +140,26 @@
      }
     }
    ],
-   "inputHash": "09b62bfe6bf682ac7a6b06b2b638cb5044aa66a0fc70350ef7466fcefc925603",
+   "inputHash": "0a5baf977122ad8bf6e29d782357992923e946833ee0527d5d346f3d3d018f65",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "checkedAt": "2026-12-29T03:29:32+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
-    "excerpt": "085b0e70fd58c793",
+    "whole": "2026-12-29T03:29:32+01:00",
+    "excerpt": "4f0ef9330f65e913",
     "lines": "0bhMhDwB7KFTJ_WM0aCLyNvycHKx1O0Ubvn40rhBmXIasq-3B3t9ZldDagKA5w2l9meCO75tiH_8Ti56wHhmAaAPqYO7gS0YFmFWpSrUNHsH8lSOPmzaeHun0aeQKBMl7s-ddseJZHWZyOjsLGuVf1WU0JyUUC_qCkXlLqXmw2_AFJWDqlQdR7jRsTqvRerQ4rvUz_CyS30mf74AhRNSdM4iZK9IpDsw4BHQapdgRq",
     "at": [
-     "5,7-15,17-18",
-     "5,7-15,17-18",
-     "5,7-14,16-18",
-     "5,7-14,16-18"
+     "5-18",
+     "5-18",
+     "5-18",
+     "5-18"
     ],
     "other": {
-     "vorbei": "24-32"
+     "vorbei": "24-31"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  }
 }
