@@ -5,7 +5,7 @@ import type { Occurrence } from "../domain/agenda.ts";
 import { isNewlyListed } from "../domain/listing.ts";
 import type { Reach } from "../domain/reach.ts";
 import type { SavedStage } from "../domain/saved.ts";
-import type { SiteOffer } from "../domain/site-data.ts";
+import { hasPlace, type SiteOffer } from "../domain/site-data.ts";
 import { CATEGORY_LABELS } from "../domain/topics.ts";
 import {
   ageRangeLabel,
@@ -117,8 +117,10 @@ export function OfferCard({
               <span className="dist">{reachShort(reach)}</span>
             </>
           ) : (
+            // ohne Lage kommt keine Wegzeit mehr: kein Platzhalter (Plan 0086, E5)
             ctx.reachPending &&
-            !atPlace && (
+            !atPlace &&
+            hasPlace(offer) && (
               <>
                 {" · "}
                 <DistPending />

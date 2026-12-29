@@ -182,19 +182,25 @@ export function toggleQuickRange(state: FilterState, range: DateRange): FilterSt
     : withDateRange(state, range.from, range.to);
 }
 
+/** `geo` fehlt, wenn die Lage unbekannt ist (Plan 0086, E4) */
+export type FilterOffer = Offer & { venue: { geo?: ReachTarget["geo"] | undefined } };
+
+const isLocated = (venue: FilterOffer["venue"]): venue is ReachTarget => venue.geo !== undefined;
+
 /**
  * Passt ein Angebot zu den Filtern (Kategorie, Format, Anmeldung, Kosten, Wegzeit)? Ohne Zeitbezug:
  * Auch ein vorbei-es Angebot kann passen. Gebraucht für „Für heute ist alles vorbei“ (Plan 0007, E2).
  * Die Wegzeit-Grenze wirkt nur mit Wegzeit; bei Luftlinie oder ohne Startpunkt nicht (E11).
  */
-export function matchesFilter(offer: Offer & { venue: ReachTarget }, state: FilterState, reach?: ReachFn): boolean {
+export function matchesFilter(offer: FilterOffer, state: FilterState, reach?: ReachFn): boolean {
   if (!matches(state.formats, offer.format)) return false;
   if (!matches(state.registration, offer.registration)) return false;
   if (!matches(state.cost, offer.cost)) return false;
   // nur die Hauptkategorie (Plan 0037, E9; ADR 0030): Etikett und Filter sind immer gleich
   if (state.categories.length > 0 && !state.categories.includes(offer.category)) return false;
   const limit = state.reachLimit;
-  if (reach && limit && withinLimit(reach(offer.venue), limit) === false) return false;
+  // ohne Lage bleibt es: Ein unbekannter Weg ist kein zu langer (Plan 0086, E5)
+  if (reach && limit && isLocated(offer.venue) && withinLimit(reach(offer.venue), limit) === false) return false;
   return true;
 }
 
@@ -215,11 +221,7 @@ export function inDaytime(daytimes: readonly Daytime[]): SessionFit | undefined 
  * „jetzt“ und wirken deshalb hier, am selben Termin: Das Angebot braucht einen Kandidaten (`candidateSessions`,
  * Plan 0023, E2; Plan 0057, E7). Liste, Statuszeile und Karte gehen alle hierüber und zeigen dieselbe Zahl.
  */
-export function applyFilters<T extends Offer & { venue: ReachTarget }>(
-  offers: readonly T[],
-  state: FilterState,
-  ctx: FilterContext,
-): T[] {
+export function applyFilters<T extends FilterOffer>(offers: readonly T[], state: FilterState, ctx: FilterContext): T[] {
   const { range, daytimes } = state;
   const byTerm = ruleActive(state);
   return offers.filter(

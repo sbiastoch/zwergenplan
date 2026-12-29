@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "@playwright/test";
-import { toSiteData } from "../src/domain/site-data.ts";
+import { allOffers, toSiteData } from "../src/domain/site-data.ts";
 import { type ClassRatio, chooseAdjust } from "./lib/font-adjust.ts";
 import { loadDataset } from "./lib/load-data.ts";
 
@@ -30,7 +30,7 @@ const DESCENT = 0.27;
 
 const loaded = loadDataset("real");
 if (!loaded.ok) throw new Error(`Daten ungültig: ${loaded.errors.join("; ")}`);
-const site = toSiteData(loaded.providers, loaded.offers);
+const offers = allOffers(toSiteData(loaded.providers, loaded.offers));
 const unique = (xs: string[]) => [...new Set(xs)];
 
 interface TextClass {
@@ -50,7 +50,7 @@ const CLASSES: TextClass[] = [
     fit: true,
     px: 22,
     weight: 800,
-    samples: unique(site.offers.map((o) => o.title)).slice(0, 150),
+    samples: unique(offers.map((o) => o.title)).slice(0, 150),
   },
   {
     name: "Tag 23/800",
@@ -144,7 +144,7 @@ const CLASSES: TextClass[] = [
     fit: true,
     px: 14,
     weight: 450,
-    samples: unique(site.offers.map((o) => `${o.providerName} · ${o.venue.district ?? o.venue.name}`)).slice(0, 100),
+    samples: unique(offers.map((o) => `${o.providerName} · ${o.venue.district ?? o.venue.name}`)).slice(0, 100),
   },
   {
     name: "Text 16/400",
@@ -152,7 +152,7 @@ const CLASSES: TextClass[] = [
     fit: true,
     px: 16,
     weight: 400,
-    samples: unique(site.offers.map((o) => o.summary)).slice(0, 60),
+    samples: unique(offers.map((o) => o.summary)).slice(0, 60),
   },
 ];
 

@@ -4,7 +4,8 @@
  * Themen. Verglichen und zugeordnet wird immer mit dem zuletzt **gelesenen** Titel (`asRead`), sonst verlöre die
  * Zuordnung IDs (Nachspielen über 57 Nächte: 143 statt 137 verlorene).
  */
-import type { Offer, Provider } from "../../../src/domain/schema.ts";
+import type { MergedProvider } from "../../../src/domain/found-venues.ts";
+import type { Offer } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, berlinKey, isoWeekday } from "../../../src/domain/time.ts";
 import { birthCohort, sameCohort } from "./cohort.ts";
 import { conflictingGroups, coreWords, kindWords, similarTitle } from "./similar.ts";
@@ -60,7 +61,7 @@ export interface WordingWindow {
 }
 
 /** Wörter aus den Namen des Anbieters und seiner Orte, je Katalog-ID: Sie sagen nicht, was stattfindet. */
-export const placeNames = (providers: readonly Provider[]): ReadonlyMap<string, ReadonlySet<string>> =>
+export const placeNames = (providers: readonly MergedProvider[]): ReadonlyMap<string, ReadonlySet<string>> =>
   new Map(
     providers.map((p) => [
       p.id,

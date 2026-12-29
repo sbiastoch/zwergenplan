@@ -65,6 +65,12 @@ describe("providerGeometry", () => {
   });
 });
 
+it("ein Angebot ohne Lage ergibt keinen Punkt auf der Anbieterkarte (Plan 0086, E5)", () => {
+  const open = upcoming.map((o) => ({ ...o, venue: { name: o.venue.name } }));
+  expect(providerGeometry({ providers: [], upcoming: open }).points).toEqual([]);
+  expect(providerPlaces({ providers: [], upcoming: open, visible: open })).toEqual([]);
+});
+
 describe("providersInBounds", () => {
   const geometry = providerGeometry({ providers: catalog, upcoming });
 

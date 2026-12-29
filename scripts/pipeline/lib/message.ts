@@ -2,6 +2,7 @@
  * Nachricht an das Modell für eine Lesung (Plan 0032, E4; Plan 0071, E5), rein. Der Prompt (`prompt/extract.md`) erklärt
  * ihren Aufbau und bleibt bei jeder Lesung gleich.
  */
+import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { keyOf, type Reading } from "./reading.ts";
@@ -11,7 +12,7 @@ import type { Row } from "./view.ts";
  * Katalogauszug für das Modell (Extraktion und Richter): ohne `notes` (ADR 0025), IDs, Koordinaten und gesperrte oder
  * reine Info-Seiten.
  */
-export function messageExcerpt(p: Provider) {
+export function messageExcerpt(p: MergedProvider) {
   const venues =
     p.role === "anbieter" ? p.venues.map(({ id, name, address, hint }) => ({ id, name, address, hint })) : [];
   return {

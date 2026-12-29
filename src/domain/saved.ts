@@ -7,9 +7,16 @@
 import { fittingSessions, sessionFit, splitByAge } from "./age.ts";
 import { courseEnding, courseRunning, type Occurrence, shownSession, upcomingSessions } from "./agenda.ts";
 import type { SessionRule } from "./date-range.ts";
-import { activeFilterCount, applyFilters, EMPTY_FILTER, type FilterState, matchesFilter } from "./filter.ts";
+import {
+  activeFilterCount,
+  applyFilters,
+  EMPTY_FILTER,
+  type FilterOffer,
+  type FilterState,
+  matchesFilter,
+} from "./filter.ts";
 import { resolveOfferId, resolveProviderId } from "./ids.ts";
-import type { ReachFn, ReachTarget } from "./reach.ts";
+import type { ReachFn } from "./reach.ts";
 import type { Offer, Session } from "./schema.ts";
 import { addDays, berlinIsoDate } from "./time.ts";
 
@@ -209,7 +216,7 @@ const fixedOnly = (saved: SavedFilter, state: SavedState) => (offer: Offer) =>
  * Anmeldung, Kosten, Tageszeit, mit `useRange` der Zeitraum (im Kalender nicht), mit `reach` die Wegzeit-Grenze; danach
  * „Nur fest eingeplant“. Ohne kommenden Termin fällt ein Angebot heraus.
  */
-export function applySavedFilter<T extends Offer & { venue: ReachTarget }>(
+export function applySavedFilter<T extends FilterOffer>(
   offers: readonly T[],
   saved: SavedFilter,
   state: SavedState,
@@ -228,7 +235,7 @@ export function applySavedFilter<T extends Offer & { venue: ReachTarget }>(
  * Termin heute schon vorbei ist (Plan 0057, E7).
  */
 export function matchesSavedFilter(
-  offer: Offer & { venue: ReachTarget },
+  offer: FilterOffer,
   saved: SavedFilter,
   state: SavedState,
   reach?: ReachFn,

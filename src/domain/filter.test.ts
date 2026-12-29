@@ -19,7 +19,7 @@ import {
 } from "./filter.ts";
 import { placeKey } from "./place-key.ts";
 import { airlineReach, type Origin, type ReachFn } from "./reach.ts";
-import type { SiteOffer } from "./site-data.ts";
+import { hasPlace, type SiteOffer } from "./site-data.ts";
 import { FIXTURE_NOW, fixtureKey, fixtureSiteOffers } from "./test-fixtures.ts";
 
 const offers = fixtureSiteOffers();
@@ -45,7 +45,7 @@ const MINUTES: Record<string, number> = {
   "musikschule-beispiel-sued": 29.6,
   "gemeinde-beispiel-gemeindehaus": 32.6,
 };
-const byPlace = new Map(offers.map((o) => [placeKey(o.venue.geo), MINUTES[o.venueId] ?? Number.NaN]));
+const byPlace = new Map(offers.filter(hasPlace).map((o) => [placeKey(o.venue.geo), MINUTES[o.venueId] ?? Number.NaN]));
 const wegzeitAbGostenhof: ReachFn = ({ geo }) => ({
   kind: "oepnv",
   minutes: byPlace.get(placeKey(geo)) ?? Number.NaN,
@@ -228,6 +228,12 @@ describe("applyFilters mit Wegzeit (Plan 0009, E8/E11)", () => {
     expect(
       applyFilters(offers, within20, { now: FIXTURE_NOW, reach: airlineReach(gostenhof) }).map(fixtureKey),
     ).toEqual(ids(EMPTY_FILTER));
+  });
+
+  it("behält ein Angebot ohne Lage: Ein unbekannter Weg ist kein zu langer (Plan 0086, E5)", () => {
+    const open = offers.map((o): SiteOffer => ({ ...o, venue: { name: o.venue.name } }));
+    const kept = applyFilters(open, within20, { now: FIXTURE_NOW, reach: wegzeitAbGostenhof });
+    expect(kept.map(fixtureKey)).toEqual(ids(EMPTY_FILTER));
   });
 
   it("wirkt ohne Wegzeit-Funktion nicht", () => {

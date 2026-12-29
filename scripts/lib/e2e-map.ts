@@ -227,6 +227,14 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     /^src\/data\/(site|preferences)\.ts$/,
     /^src\/domain\/(network-choice|regions)\.ts$/,
   ],
+  // Angebote, deren Lage niemand kennt (Plan 0086, E4, E5): Laden beider Felder, Kachel, Detail, Karten und ihre Listen,
+  // Anbieter-Sheet, Vorschauseite und Kalenderdatei aus build-data.ts
+  "e2e/ohne-ort.spec.ts": [
+    /^src\/ui\/(App|ListView|SavedView|OfferCard|DetailDialog|Ways)\.tsx$/,
+    /^src\/ui\/(use-offer-views|format)\.ts$/,
+    /^src\/domain\/(site-data|found-venues|listing|places|filter|ics)\.ts$/,
+    BUILD_DATA,
+  ],
   // Startpunkt und Wegzeit: Kind-Sheet und OriginPicker, Standort, Stadtteil, Tabelle und Linien (use-transit,
   // transit.ts), Rückfall auf die Luftlinie, Wegzeit-Filter im Filter-Sheet, Linien und Route im Detail.
   // Liest wegzeit.json und linien.json aus build-data.ts.

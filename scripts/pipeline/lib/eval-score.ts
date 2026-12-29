@@ -167,6 +167,7 @@ export function predictOffers(p: {
       },
     ],
     providers: [provider],
+    catalog: [provider],
     freeDays: p.freeDays,
     horizon: { from: p.today, to: addMonths(p.today, HORIZON_MONTHS) },
     generatedAt: fromBerlinLocal(`${p.today}T03:00`),

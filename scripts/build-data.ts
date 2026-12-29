@@ -21,7 +21,14 @@ import { icsContextFor, icsForSeries, icsForSession } from "../src/domain/ics.ts
 import { seriesIcsPath, sessionIcsPath } from "../src/domain/ics-paths.ts";
 import { NETWORK_IDS, NETWORKS, regionsOf } from "../src/domain/regions.ts";
 import { IMPRINT_PATH } from "../src/domain/share.ts";
-import { type SiteMeta, toProviderDirectory, toSiteData } from "../src/domain/site-data.ts";
+import {
+  allOffers,
+  type SiteData,
+  type SiteMeta,
+  type SiteOffer,
+  toProviderDirectory,
+  toSiteData,
+} from "../src/domain/site-data.ts";
 import { decodeTransitTable, INSIDE_METERS } from "../src/domain/transit.ts";
 import { dataSource, loadDataset, loadTimetable, networksWithData, ROOT, timetableIssues } from "./lib/load-data.ts";
 import { withoutNews } from "./lib/push-weekly-core.ts";
@@ -38,7 +45,13 @@ const stocks = networksWithData(source).map((network) => {
     process.exit(1);
   }
   const full = toSiteData(result.providers, result.offers);
-  const site = { ...full, offers: withoutNews(full.offers, NETWORKS[network], new Date(full.generatedAt)) };
+  const quiet = <T extends SiteOffer>(offers: readonly T[]) =>
+    withoutNews(offers, NETWORKS[network], new Date(full.generatedAt));
+  const site: SiteData = {
+    ...full,
+    offers: quiet(full.offers),
+    ...(full.offersWithoutPlace ? { offersWithoutPlace: quiet(full.offersWithoutPlace) } : {}),
+  };
   return { network, site, directory: toProviderDirectory(result.providers, site.generatedAt), summary: result.summary };
 });
 
@@ -79,7 +92,7 @@ for (const { network, site, directory } of stocks) {
 
 let files = 0;
 for (const { site } of stocks) {
-  for (const offer of site.offers) {
+  for (const offer of allOffers(site)) {
     const ctx = icsContextFor(offer, site.generatedAt);
     write(seriesIcsPath(offer), icsForSeries(offer, ctx));
     files++;
@@ -96,8 +109,8 @@ for (const { site } of stocks) {
 // Die Seiten nennen Angebote für Suchmaschinen und Links (Plan 0078, E7)
 const shared = stocks.filter((s) => NETWORKS[s.network].isPublic);
 const pages = shared.flatMap(({ network, site, directory }) => [
-  ...site.offers.map((offer) => offerSharePage(offer, site.generatedAt, network)),
-  ...directory.providers.map((provider) => providerSharePage(provider, site.offers, site.generatedAt, network)),
+  ...allOffers(site).map((offer) => offerSharePage(offer, site.generatedAt, network)),
+  ...directory.providers.map((provider) => providerSharePage(provider, allOffers(site), site.generatedAt, network)),
 ]);
 const pageErrors = checkSharePages(pages);
 if (pageErrors.length > 0) {
@@ -127,6 +140,7 @@ for (const network of NETWORK_IDS) {
     process.exit(1);
   }
   if (timetable.kind !== "ok") continue;
+  // nur Angebote mit Lage (Plan 0086, E4)
   const places = stocks.find((x) => x.network === network)?.site.offers.map((o) => o.venue.geo) ?? [];
   const started = performance.now();
   const { table, lines, stats } = buildTransitTables(timetable.timetable, places, cityPrefixes(network));

@@ -34,7 +34,7 @@ import {
   toggleId,
 } from "../domain/saved.ts";
 import { IMPRINT_PATH } from "../domain/share.ts";
-import type { SiteData, SiteOffer } from "../domain/site-data.ts";
+import { allOffers, hasPlace, type SiteData, type SiteOffer } from "../domain/site-data.ts";
 import { berlinIsoDate } from "../domain/time.ts";
 import { type ExtractCategory, withCategory } from "../domain/topics.ts";
 import { bellPush, preloadBell } from "./AppExtras.tsx";
@@ -74,14 +74,14 @@ import { type AgeEscape, EmptyState, ListPending, ListView } from "./ListView.ts
 import { MapPanel, ProviderMapPanel } from "./MapPanel.tsx";
 import { ForeignRows, VisitBar } from "./NetworkRows.tsx";
 import { IS_VISIT, NETWORK, repairWorker, watchRestore } from "./network.ts";
-import { type CardContext, type HeartCycle, type HeartHold, OfferCard } from "./OfferCard.tsx";
+import type { CardContext, HeartCycle, HeartHold } from "./OfferCard.tsx";
 import { Onboarding, preloadOnboarding } from "./Onboarding.tsx";
 import { Overlays, type SheetKind } from "./Overlays.tsx";
 import type { OnboardingEnd } from "./onboarding-types.ts";
 import { ProviderPanel } from "./ProviderPanel.tsx";
 import { ProviderSearch } from "./ProviderSearch.tsx";
 import { SavedCalendar } from "./SavedCalendar.tsx";
-import { SavedView } from "./SavedView.tsx";
+import { SavedMapList, SavedView } from "./SavedView.tsx";
 import { LimitAction, type LimitActionFor } from "./Sheets.tsx";
 import { SortMenu, type SortOption } from "./SortMenu.tsx";
 import { NO_TOAST, Toast } from "./Toast.tsx";
@@ -103,23 +103,27 @@ import { limitActive, useTransit } from "./use-transit.ts";
  * `site.json` im lockeren Format: Angebote ohne `category` aus einem Datencache vor Plan 0037, Stufe A (E13), oder mit
  * einem der zwölf alten Werte aus einem Cache vor Nachtrag A (NA6).
  */
-type LooseSiteData = Omit<SiteData, "offers"> & {
-  offers: Array<Omit<SiteOffer, "category"> & { category?: ExtractCategory }>;
+type LooseOffer = Omit<SiteOffer, "category"> & { category?: ExtractCategory };
+type LooseSiteData = Omit<SiteData, "offers" | "offersWithoutPlace"> & {
+  offers: LooseOffer[];
+  offersWithoutPlace?: LooseOffer[];
 };
+/** So hält die App den Datenstand: alle Angebote in einer Liste, ob mit oder ohne Lage (Plan 0086, E4) */
+type LoadedData = Pick<SiteData, "generatedAt"> & { offers: SiteOffer[] };
 
 /**
  * Übernimmt geladene Daten; ein Angebot ohne `category` bekommt den Rückfall aus den Themen, ein alter Wert wird
  * gefaltet. Einzige Stelle in `src/ui` dafür, nicht in `src/data` (ADR 0010, `data-domain-runtime-allowlist`).
  */
 // Übergang Plan 0037 (E13): Themen-Rückfall bis Stufe C; das Falten alter Werte bleibt (Nachtrag A, NA6)
-function adoptSite(data: LooseSiteData): SiteData {
-  return { ...data, offers: data.offers.map((offer) => withCategory<SiteOffer>(offer)) };
+function adoptSite(data: LooseSiteData): LoadedData {
+  return { generatedAt: data.generatedAt, offers: allOffers(data).map((offer) => withCategory<SiteOffer>(offer)) };
 }
 
 /** einmal je Seite gelesen: Lesen löscht den Merker */
 const RESUME = takeOnboardingResume();
 
-type LoadState = { kind: "loading" } | { kind: "error"; reason: LoadFailure } | { kind: "ready"; data: SiteData };
+type LoadState = { kind: "loading" } | { kind: "error"; reason: LoadFailure } | { kind: "ready"; data: LoadedData };
 /** Onboarding (Plan 0033, E9): „auto“ beim ersten Öffnen, „manuell“ über das Kind-Sheet (E12) */
 type OnboardingMode = "aus" | "auto" | "manuell";
 
@@ -244,8 +248,8 @@ export function App() {
   const offers = load.kind === "ready" ? load.data.offers : NO_OFFERS;
   // Orte der Seite: Die Wegzeit-Tabelle muss zu ihnen passen (E8). Erst mit site.json bekannt.
   const placeKeys = useMemo(
-    () => (load.kind === "ready" ? new Set(load.data.offers.map((o) => placeKey(o.venue.geo))) : undefined),
-    [load],
+    () => (load.kind === "ready" ? new Set(offers.filter(hasPlace).map((o) => placeKey(o.venue.geo))) : undefined),
+    [load.kind, offers],
   );
   // Wegzeit (Plan 0009, E9–E11): lädt beim Start nur mit gespeichertem Startpunkt, sonst erst auf Anlass
   const transit = useTransit(origin, placeKeys);
@@ -737,10 +741,8 @@ export function App() {
   const discoverList = (onShowAll: () => void) => (
     <>
       {askOrigin && originPrompt}
-      {listWaits ? (
-        <ListPending />
-      ) : offersNarrowed && views.inView.length === 0 ? (
-        // Ausschnitt ohne Angebote (Plan 0056, E5)
+      {!listWaits && offersNarrowed && views.inView.length === 0 && (
+        // Ausschnitt ohne Angebote (Plan 0056, E5); darunter bleibt, was keine Lage hat (Plan 0086, E5)
         <EmptyState icon="search" title="Hier ist gerade nichts">
           Im Kartenausschnitt gibt es gerade nichts.
           <br />
@@ -748,19 +750,24 @@ export function App() {
             Alle zeigen
           </button>
         </EmptyState>
+      )}
+      {listWaits ? (
+        <ListPending />
       ) : (
-        <ListView
-          groups={page.groups}
-          remaining={page.remaining}
-          onMore={views.showMore}
-          today={today}
-          ctx={discoverCtx}
-          hasData={offers.length > 0}
-          onResetFilter={resetIfActive}
-          age={ageEscape}
-          openOnDay={ruleActive(route.filter)}
-          origin={origin}
-        />
+        !(offersNarrowed && page.groups.length === 0) && (
+          <ListView
+            groups={page.groups}
+            remaining={page.remaining}
+            onMore={views.showMore}
+            today={today}
+            ctx={discoverCtx}
+            hasData={offers.length > 0}
+            onResetFilter={resetIfActive}
+            age={ageEscape}
+            openOnDay={ruleActive(route.filter)}
+            origin={origin}
+          />
+        )
       )}
     </>
   );
@@ -809,7 +816,7 @@ export function App() {
     views.map && (
       <MapPanel
         {...bigProps}
-        focusKey={listOpen && detailOffer ? placeKey(detailOffer.venue.geo) : undefined}
+        focusKey={listOpen && detailOffer && hasPlace(detailOffer) ? placeKey(detailOffer.venue.geo) : undefined}
         offers={shown}
         cameraOffers={views.map.cameraOffers}
         origin={origin}
@@ -1013,7 +1020,8 @@ export function App() {
             savedState={savedApi.state}
             visible={views.savedListVisible}
             inView={views.savedInView}
-            narrowed={route.tab === "merkliste-karte" && viewNarrows(mapView)}
+            withoutPlace={views.savedWithoutPlace}
+            narrowed={savedMapNarrowed}
             bigMap={big}
             onShowAll={showAll}
             filtered={views.savedFiltered}
@@ -1166,19 +1174,13 @@ export function App() {
               {route.tab === "anbieter" ? (
                 providerPanel(load.data.generatedAt, true)
               ) : route.tab === "merkliste-karte" ? (
-                views.savedInView.length === 0 ? (
-                  <EmptyState icon="search" title="Hier ist gerade nichts">
-                    Im Kartenausschnitt liegt nichts von deiner Merkliste.
-                    <br />
-                    <button type="button" className="linkbtn" onClick={showAllInList}>
-                      Alle zeigen
-                    </button>
-                  </EmptyState>
-                ) : (
-                  views.savedInView.map((item) => (
-                    <OfferCard key={item.offer.id} item={item} ctx={savedCtx} dated numbered />
-                  ))
-                )
+                <SavedMapList
+                  inView={views.savedInView}
+                  withoutPlace={views.savedWithoutPlace}
+                  narrowed={savedMapNarrowed}
+                  ctx={savedCtx}
+                  onShowAll={showAllInList}
+                />
               ) : (
                 // dieselbe Liste wie unter der kleinen Karte (Review N1, Minor 1; Arch-Review, Minor 1)
                 discoverList(showAllInList)

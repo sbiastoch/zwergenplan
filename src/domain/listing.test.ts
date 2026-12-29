@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sessionFit } from "./age.ts";
 import { groupByNextSession, type Occurrence } from "./agenda.ts";
-import { groupByListing, groupByReach, isNewlyListed, listingWeek } from "./listing.ts";
+import { groupByListing, groupByReach, isNewlyListed, listingWeek, withoutPlaceGroup } from "./listing.ts";
 import type { SiteOffer } from "./site-data.ts";
 import { FIXTURE_NOW, fixtureKey, fixtureSiteOffers } from "./test-fixtures.ts";
 
@@ -103,6 +103,15 @@ describe("groupByReach: Liste „Nächstgelegen“ (Plan 0043, E7)", () => {
   };
   const heads = (groups: ReturnType<typeof groupByReach>) =>
     groups.map((g) => [g.key, g.items.map((i) => fixtureKey(i.offer))]);
+
+  it("Kartenliste: Angebote ohne Lage als letzte Gruppe, nach Termin (Plan 0086, E5)", () => {
+    const [a, b] = [byKey("krabbeltreff"), byKey("babykonzert-advent")];
+    const group = withoutPlaceGroup([b, a], FIXTURE_NOW);
+    expect(group.map((g) => [g.kind, g.items.map((i) => fixtureKey(i.offer))])).toEqual([
+      ["ohne-ort", ["krabbeltreff", "babykonzert-advent"]],
+    ]);
+    expect(withoutPlaceGroup([], FIXTURE_NOW)).toEqual([]);
+  });
 
   it("Bänder in 5er-Schritten, auf gerundeten Minuten wie auf der Karte", () => {
     const treff = byKey("krabbeltreff");

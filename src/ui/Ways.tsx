@@ -19,10 +19,16 @@ export function routeLink(address: string): { href: string; target: string; rel:
 }
 
 /** Letzte Zeile jeder Routen-Kachel: zeigt, dass sie antippbar ist und wohin sie führt */
-export function RouteHint({ text = "Route in Google Maps" }: { text?: string }) {
+export function RouteHint({
+  text = "Route in Google Maps",
+  icon = "route",
+}: {
+  text?: string;
+  icon?: "route" | "external";
+}) {
   return (
     <span className="route-hint">
-      <Icon name="route" size={18} />
+      <Icon name={icon} size={18} />
       {text}
     </span>
   );
@@ -104,6 +110,22 @@ export function WhereTile({
         </div>
       </Dialog>
     </>
+  );
+}
+
+/**
+ * Kachel „Wo“ ohne Lage (Plan 0086, E5): führt zur Seite des Angebots, nie zu einer Route. „Weberstraße 5“ ohne Stadt
+ * fände Google Maps womöglich in einer anderen.
+ */
+export function OpenWhereTile({ url, name, address }: { url: string; name: string; address: string | undefined }) {
+  return (
+    <a className="label full route" href={url} target="_blank" rel="noopener">
+      <span className="cap">Wo</span>
+      <b>{name}</b>
+      {address && <span>{address}</span>}
+      <span>Genaue Lage unbekannt, bitte beim Anbieter nachsehen</span>
+      <RouteHint icon="external" text="Angebot beim Anbieter öffnen" />
+    </a>
   );
 }
 

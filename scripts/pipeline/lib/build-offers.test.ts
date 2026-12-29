@@ -57,6 +57,7 @@ const MATCH = { previous: undefined, horizon: { from: "2026-10-05", to: "2027-02
 const base = (over: Partial<BuildInput> = {}): BuildInput => ({
   batches: [],
   providers,
+  catalog: providers,
   freeDays: { "2026-11-04": "Herbstferien" },
   horizon: { from: "2026-10-05", to: "2027-02-05" },
   generatedAt: "2026-10-05T06:00:00+02:00",

@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { withFoundVenues } from "./found-venues.ts";
 import { icsContextFor, icsForSeries } from "./ics.ts";
 import { SHORT_ID_PATTERN } from "./ids.ts";
 import { OffersFile, Venue } from "./schema.ts";
-import { MIN_ADDRESS, type SiteProvider, toProviderDirectory, toSiteData, venueAddress } from "./site-data.ts";
+import {
+  allOffers,
+  hasPlace,
+  MIN_ADDRESS,
+  type SiteProvider,
+  toProviderDirectory,
+  toSiteData,
+  venueAddress,
+} from "./site-data.ts";
 import { fixtureKey, loadFixtures } from "./test-fixtures.ts";
 import { berlinDate, berlinKey, parseIsoDate, toIcsUtc } from "./time.ts";
 
@@ -255,6 +264,57 @@ describe("toSiteData mit Ortsnamen in der Adresse (H6)", () => {
     for (const line of locations) {
       expect(line).toBe("LOCATION:CVJM-Haus\\, Beispielstraße 1\\, 90402 Nürnberg");
     }
+  });
+});
+
+describe("Angebote ohne Lage (Plan 0086, E4)", () => {
+  const { providers, file } = loadFixtures();
+  const [first, second] = file.offers;
+  if (!first || !second) throw new Error("Fixture");
+  const vague = { id: "vager-ort", name: "Sporthalle der Schule" };
+  const street = { id: "strasse-ohne-stadt", name: "Turnhalle", address: "Weberstraße 5" };
+  const at = (id: string) => (id === first.id ? vague.id : id === second.id ? street.id : undefined);
+  const open = {
+    ...file,
+    offers: file.offers.map((o) => ({ ...o, venueId: at(o.id) ?? o.venueId })),
+    venues: { [first.providerId]: [vague], [second.providerId]: [street] },
+  };
+  if (first.providerId === second.providerId) open.venues = { [first.providerId]: [vague, street] };
+  const merged = withFoundVenues(providers, open.venues);
+  const site = toSiteData(merged, open);
+
+  it("stehen in einem eigenen Feld, nie in `offers`: Ältere App-Stände stürzten sonst ab", () => {
+    expect(site.offers.every(hasPlace)).toBe(true);
+    expect(site.offersWithoutPlace?.map((o) => o.id).sort()).toEqual([first.id, second.id].sort());
+    expect(site.offers).toHaveLength(file.offers.length - 2);
+    const venueOf = (id: string) => site.offersWithoutPlace?.find((o) => o.id === id)?.venue;
+    expect(venueOf(first.id)).toEqual({ name: vague.name });
+    expect(venueOf(second.id)).toEqual({ name: street.name, address: street.address });
+  });
+
+  it("fehlt das Feld, wenn alle eine Lage haben", () => {
+    expect("offersWithoutPlace" in toSiteData(providers, file)).toBe(false);
+  });
+
+  it("`allOffers` führt beide Listen in der Reihenfolge von `offers` zusammen, auch ohne das Feld", () => {
+    expect(allOffers(site).map((o) => o.id)).toEqual(toSiteData(providers, file).offers.map((o) => o.id));
+    expect(allOffers({ offers: site.offers })).toEqual(site.offers);
+  });
+
+  it("fehlen in der Ortsliste der Anbieter: Das Sheet verlinkt jede Anschrift als Route", () => {
+    expect(toProviderDirectory(merged, file.generatedAt)).toEqual(toProviderDirectory(providers, file.generatedAt));
+  });
+
+  it("nennen im Kalender nur den Namen, ohne „undefined“ und ohne Koordinate", () => {
+    const lines = (id: string) => {
+      const offer = allOffers(site).find((o) => o.id === id);
+      if (!offer) throw new Error("Fixture");
+      return icsForSeries(offer, icsContextFor(offer, site.generatedAt)).replaceAll("\r\n ", "").split("\r\n");
+    };
+    expect(lines(first.id)).toContain("LOCATION:Sporthalle der Schule");
+    expect(lines(second.id)).toContain("LOCATION:Turnhalle\\, Weberstraße 5");
+    for (const id of [first.id, second.id])
+      expect(lines(id).some((l) => l.startsWith("GEO:") || l.includes("undefined"))).toBe(false);
   });
 });
 

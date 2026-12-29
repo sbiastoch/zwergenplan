@@ -51,6 +51,15 @@ describe("placesOf", () => {
     expect(places.every((p) => p.district === undefined && !("district" in p))).toBe(true);
   });
 
+  it("lässt Angebote ohne Lage aus: kein Marker, nie im Ausschnitt (Plan 0086, E5)", () => {
+    const placed = offer("a", "Familienzentrum", HAUS);
+    const open = { id: "b", venue: { name: "Sporthalle der Schule" } };
+    expect(placesOf([placed, open]).map((p) => p.offers)).toEqual([[placed]]);
+    expect(offersInBounds([placed, open], { west: 0, south: 0, east: 90, north: 90 })).toEqual(
+      new Set([placeKey(HAUS)]),
+    );
+  });
+
   it("ist für keine Angebote leer", () => {
     expect(placesOf([])).toEqual([]);
   });

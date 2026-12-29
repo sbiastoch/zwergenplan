@@ -12,8 +12,10 @@
  * (`sameOfferTwice`). Passen beide gleich gut, trifft eine nach der Rangfolge; die andere ist verbraucht und fällt aus
  * allen weiteren Durchgängen (`openOlds`). Welche ID überlebt, ändert nichts daran, worauf ein alter Link zeigt.
  */
+
+import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import { offerKey, shortId } from "../../../src/domain/ids.ts";
-import type { Offer, OffersFile, Provider, Session } from "../../../src/domain/schema.ts";
+import type { Offer, OffersFile, Session } from "../../../src/domain/schema.ts";
 import { berlinDate, berlinKey } from "../../../src/domain/time.ts";
 import { compatibleAge, conflictingLabels, ratio, sameCoreTitle, similarTitle } from "./similar.ts";
 import type { ReadOffer } from "./wording.ts";
@@ -325,7 +327,7 @@ export function assignIds(input: {
   /** data/offers.json vor dem Lauf (fehlt beim ersten Lauf), mit gelesenen Titeln (Plan 0068, E1) */
   previous: (Pick<OffersFile, "horizon"> & { offers: readonly ReadOffer[] }) | undefined;
   /** Katalog, für vorhandene Orte */
-  providers: readonly Provider[];
+  providers: readonly MergedProvider[];
   /** Datenhorizont des Laufs (Berliner Daten) */
   horizon: { from: string; to: string };
   /** ruhende Angebote (`data/ruhend.json`, Plan 0061, E2) für Durchgang 2; fehlt: wie vor Plan 0061 */

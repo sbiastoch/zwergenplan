@@ -3,7 +3,8 @@
  * welche Stellen der Leser weggelassen hat. Beides sind die Grundlagen der Güteprüfung.
  */
 import { createHash } from "node:crypto";
-import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
+import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
+import type { Offer } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { unexplained } from "./complaints.ts";
 import type { UnitTexts } from "./fetch.ts";
@@ -23,7 +24,7 @@ export interface QualityRun {
   horizonTo: string;
   offers: readonly Offer[];
   /** der Katalog dieses Laufs */
-  catalog: ReadonlyMap<string, Anbieter>;
+  catalog: ReadonlyMap<string, MergedAnbieter>;
   raws: Readonly<Record<string, ProviderRaw>>;
   texts: UnitTexts;
   freeDays: Readonly<Record<string, string>>;

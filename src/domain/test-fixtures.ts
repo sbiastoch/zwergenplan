@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { validateDataset } from "./dataset.ts";
-import type { Anbieter, Offer, OffersFile, Provider } from "./schema.ts";
+import { type Anbieter, type Offer, type OffersFile, type Provider, ProvidersFile } from "./schema.ts";
 import { type SiteOffer, toSiteData } from "./site-data.ts";
 
 const root = new URL("../../tests/fixtures/", import.meta.url);
@@ -22,8 +22,10 @@ export function loadFixtures(): { providers: Provider[]; anbieter: Anbieter[]; f
   const raw = rawFixtures();
   const result = validateDataset(raw.providers, raw.offers);
   if (!result.ok) throw new Error(result.errors.join("\n"));
-  const anbieter = result.providers.filter((p): p is Anbieter => p.role === "anbieter");
-  return { providers: result.providers, anbieter, file: result.offers };
+  // der reine Katalog: Die Fixtures von `vgn` nennen keine gefundenen Orte
+  const providers = ProvidersFile.parse(raw.providers);
+  const anbieter = providers.filter((p) => p.role === "anbieter");
+  return { providers, anbieter, file: result.offers };
 }
 
 /** publicId eines Fixture-Anbieters zur Katalog-ID: Tests bleiben lesbar, `site.json` hat nur die publicId (ADR 0022). */

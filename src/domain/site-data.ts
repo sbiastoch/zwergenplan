@@ -1,23 +1,56 @@
 /**
  * Was die Oberfläche lädt (public/data/site.json): geprüfte Angebote, denormalisiert um
- * Anbietername und Ort. Die UI importiert hieraus nur Typen – kein zod im Client-Bundle.
+ * Anbietername und Ort. Das Schema kommt hier nur als Typ vor – kein zod im Client-Bundle.
  */
 import type { DatasetSummary } from "./dataset.ts";
+import type { MergedProvider } from "./found-venues.ts";
 import type { GeoPoint } from "./geo.ts";
 import type { NetworkId } from "./regions.ts";
-import type { Offer, OffersFile, Provider, Venue } from "./schema.ts";
+import type { Offer, OffersFile, OpenVenue } from "./schema.ts";
 
 /** `providerId` ist hier die `publicId` des Anbieters, nicht die Katalog-ID (ADR 0022); `venueId` bleibt intern. */
 export interface SiteOffer extends Omit<Offer, "readTitle" | "endKnown"> {
   /** steht nur da, wenn der Anbieter kein Ende nennt (`endUnknown`, Plan 0070, E5) */
   endKnown?: false;
   providerName: string;
-  venue: Pick<Venue, "name" | "address" | "district" | "geo">;
+  /** ohne `geo`: Lage unbekannt (Plan 0086, E4), dann auch ohne `address`, wenn die Seite keine nennt */
+  venue: Pick<OpenVenue, "name" | "address" | "district" | "geo">;
+}
+
+/** Angebot, dessen Lage feststeht: Marker, Wegzeit und Route gibt es nur dafür */
+export type PlacedOffer = SiteOffer & Placed;
+interface Placed {
+  venue: { address: string; geo: GeoPoint };
 }
 
 export interface SiteData {
   generatedAt: string;
-  offers: SiteOffer[];
+  offers: PlacedOffer[];
+  /**
+   * Angebote ohne Lage, im eigenen Feld: Ein älterer App-Stand aus dem Service Worker stürzte an einem Angebot ohne
+   * `geo` in `offers` ab, ein unbekanntes Feld übergeht er (Plan 0086, E4). Fehlt, wenn es keine gibt.
+   */
+  offersWithoutPlace?: SiteOffer[];
+}
+
+/** Steht die Lage fest? Dann gibt es Marker, Wegzeit und Route */
+export const hasPlace = <T extends { venue: SiteOffer["venue"] }>(offer: T): offer is T & Placed =>
+  offer.venue.geo !== undefined && offer.venue.address !== undefined;
+
+type Sortable = Pick<SiteOffer, "id" | "title" | "sessions">;
+/** Chronologisch nach erstem Termin, bei gleichem Beginn nach Titel: Die Kurz-ID wirkt zufällig (Plan 0015 E13). */
+const byStart = (a: Sortable, b: Sortable) =>
+  Date.parse(a.sessions[0]?.start ?? "") - Date.parse(b.sessions[0]?.start ?? "") ||
+  a.title.localeCompare(b.title, "de") ||
+  a.id.localeCompare(b.id);
+
+/** Alle Angebote aus `site.json`, mit und ohne Lage. Nur Wegzeit und Linien nehmen `offers` allein (Plan 0086, E4). */
+export function allOffers<T extends Sortable>(site: {
+  offers: readonly T[];
+  offersWithoutPlace?: readonly T[] | undefined;
+}): T[] {
+  const open = site.offersWithoutPlace ?? [];
+  return open.length > 0 ? [...site.offers, ...open].sort(byStart) : [...site.offers];
 }
 
 /**
@@ -81,7 +114,7 @@ export function venueAddress(name: string, address: string): string {
 /** Angebot ohne die Felder der Pipeline (Plan 0068, E1); ein bekanntes Ende sagt schon der letzte Termin */
 const forSite = ({ readTitle: _r, endKnown, ...offer }: Offer) => (endKnown === false ? { ...offer, endKnown } : offer);
 
-export function toSiteData(providers: readonly Provider[], file: OffersFile): SiteData {
+export function toSiteData(providers: readonly MergedProvider[], file: OffersFile): SiteData {
   const byId = new Map(providers.map((p) => [p.id, p]));
   const offers = file.offers.map(forSite).map((offer): SiteOffer => {
     const provider = byId.get(offer.providerId);
@@ -95,27 +128,27 @@ export function toSiteData(providers: readonly Provider[], file: OffersFile): Si
       providerName: provider.name,
       venue: {
         name,
-        address: venueAddress(name, address),
-        geo,
+        ...(address === undefined ? {} : { address: venueAddress(name, address) }),
+        ...(geo === undefined ? {} : { geo }),
         ...(district === undefined ? {} : { district }),
       },
     };
   });
-  // Chronologisch nach erstem Termin, bei gleichem Beginn nach Titel: Die Kurz-ID wirkt zufällig (Plan 0015 E13).
-  offers.sort(
-    (a, b) =>
-      Date.parse(a.sessions[0]?.start ?? "") - Date.parse(b.sessions[0]?.start ?? "") ||
-      a.title.localeCompare(b.title, "de") ||
-      a.id.localeCompare(b.id),
-  );
-  return { generatedAt: file.generatedAt, offers };
+  offers.sort(byStart);
+  const open = offers.filter((o) => !hasPlace(o));
+  return {
+    generatedAt: file.generatedAt,
+    offers: offers.filter(hasPlace),
+    ...(open.length > 0 ? { offersWithoutPlace: open } : {}),
+  };
 }
 
 /**
  * Katalog für die Anbieterübersicht (Plan 0010, E6): nur `role: anbieter`, auch ohne Angebote, nach Name (`de`).
+ * Orte ohne Lage fehlen: Das Anbieter-Sheet baut aus jeder Anschrift einen Routen-Link (Plan 0086, E4).
  * Genau die Felder aus `SiteProvider` – Recherche-Angaben (`programme`, `notes`, `region`, Orts-`hint` …) bleiben draußen.
  */
-export function toProviderDirectory(providers: readonly Provider[], generatedAt: string): ProviderDirectoryData {
+export function toProviderDirectory(providers: readonly MergedProvider[], generatedAt: string): ProviderDirectoryData {
   const list = providers.flatMap((p): SiteProvider[] =>
     p.role === "anbieter"
       ? [
@@ -123,12 +156,18 @@ export function toProviderDirectory(providers: readonly Provider[], generatedAt:
             id: p.publicId,
             name: p.name,
             url: p.url,
-            venues: p.venues.map(({ name, address, district, geo }) => ({
-              name,
-              address: venueAddress(name, address),
-              ...(district === undefined ? {} : { district }),
-              geo: { lat: geo.lat, lon: geo.lon },
-            })),
+            venues: p.venues.flatMap(({ name, address, district, geo }) =>
+              address === undefined || geo === undefined
+                ? []
+                : [
+                    {
+                      name,
+                      address: venueAddress(name, address),
+                      ...(district === undefined ? {} : { district }),
+                      geo: { lat: geo.lat, lon: geo.lon },
+                    },
+                  ],
+            ),
           },
         ]
       : [],

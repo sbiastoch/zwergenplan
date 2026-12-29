@@ -9,7 +9,8 @@
  * der Ursprung in einer Einheit, die nicht gated ist (über `mergeParts` vereinigt), kann der Richter dort nicht urteilen,
  * und der Verlust hängt an der ersten gated Einheit des Anbieters (`crossUnit`, gehalten).
  */
-import type { Anbieter, Offer, OffersFile } from "../../../src/domain/schema.ts";
+import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
+import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import type { Decision, FreshEvent, JudgeInput, LostOffer } from "./judge.ts";
 import { expansionWindow, isV2, type ProviderRaw, type RawEvent, type UnitState } from "./raw.ts";
@@ -165,7 +166,7 @@ export function expiredOf(
  * es ist kein zulässiges Ziel für `gleich` (Review N2-2, M2).
  */
 export function judgeInputOf(o: {
-  excerpt: Anbieter;
+  excerpt: MergedAnbieter;
   unit: string;
   text: string;
   layout: InputLayout;
@@ -208,7 +209,7 @@ export function judgeInputOf(o: {
 /**
  * Übernahme nach dem Urteil: Jedes `gleich` wird `keepIds` am Event (Beginn → alte ID).
  * `placed` nennt den Ort eines alten Angebots, wenn der des neuen noch offen ist (Plan 0077, E4): Dort bleibt es, bis
- * die Lage feststeht. Sonst erbte ein unsichtbares Angebot die ID, und die Nachprüfung hielte jede Nacht
+ * die Lage feststeht. Sonst verlöre ein bekanntes Angebot seinen Punkt auf der Karte
  */
 export function withKeepIds(
   next: UnitState,
@@ -220,7 +221,8 @@ export function withKeepIds(
     const own = keepIds.filter((k) => k.index === i);
     if (own.length === 0) return e;
     const old = own.flatMap((k) => placed(k.id, e.venueId) ?? [])[0];
-    const at = old === undefined ? {} : { venueId: old, movingTo: e.venueId };
+    // steht das alte schon an diesem offenen Ort, zieht nichts um
+    const at = old === undefined || old === e.venueId ? {} : { venueId: old, movingTo: e.venueId };
     return { ...e, ...at, keepIds: { ...e.keepIds, ...Object.fromEntries(own.map((k) => [k.start, k.id])) } };
   });
   return { ...next, events };

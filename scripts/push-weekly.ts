@@ -20,7 +20,7 @@ import { dataPath } from "../src/domain/data-path.ts";
 import { PUSH_TOPIC, PUSH_TTL_SECONDS } from "../src/domain/push-payload.ts";
 import type { PushSubscriptionJson } from "../src/domain/push-types.ts";
 import { NETWORK_IDS, NETWORKS, type NetworkId } from "../src/domain/regions.ts";
-import { toSiteData } from "../src/domain/site-data.ts";
+import { allOffers, toSiteData } from "../src/domain/site-data.ts";
 import { loadDataset, ROOT } from "./lib/load-data.ts";
 import {
   countsAsNews,
@@ -84,7 +84,7 @@ async function main() {
   const stocks = NETWORK_IDS.filter((n) => NETWORKS[n].isPublic).map((network) => {
     const data = loadDataset("real", network);
     if (!data.ok) throw new Error(`Daten ungültig (${network}): ${data.errors.join("; ")}`);
-    return { network, offers: toSiteData(data.providers, data.offers).offers };
+    return { network, offers: allOffers(toSiteData(data.providers, data.offers)) };
   });
   const auth = { authorization: `Bearer ${adminToken}`, "content-type": "application/json" };
   const worker = async (path: string, init: { method: string; body?: unknown } = { method: "GET" }) => {

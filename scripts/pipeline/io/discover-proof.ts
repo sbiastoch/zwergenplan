@@ -234,6 +234,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   const { file, report } = buildOffers({
     batches,
     providers,
+    catalog: [entry],
     previous: undefined,
     freeDays: ctx.freeDays,
     horizon: ctx.horizon,
@@ -258,6 +259,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     const built = buildOffers({
       batches: alone.batches,
       providers,
+      catalog: [entry],
       previous: undefined,
       freeDays: ctx.freeDays,
       horizon: ctx.horizon,

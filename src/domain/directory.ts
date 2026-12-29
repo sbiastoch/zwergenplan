@@ -6,7 +6,7 @@
 import { discoverable } from "./agenda.ts";
 import { isOutside, type MapExtent } from "./map-view.ts";
 import { compareReach, type Reach } from "./reach.ts";
-import type { SiteOffer, SiteProvider } from "./site-data.ts";
+import { hasPlace, type SiteOffer, type SiteProvider } from "./site-data.ts";
 import { CATEGORIES, type Category } from "./topics.ts";
 
 /** aktiv: ≥ 1 sichtbares Angebot; ausgeblendet: kommende, aber keins passt zur Auswahl; ohne-termine: keine kommenden */
@@ -42,13 +42,13 @@ const placeName = (venue: { name: string; district?: string | undefined }) => ve
 
 /**
  * Rückfall-Eintrag aus den Angeboten eines Anbieters, der in `anbieter.json` fehlt (Datenstand weicht trotz Reload
- * ab, M4): Name und Orte aus den Angeboten, keine Website.
+ * ab, M4): Name und Orte aus den Angeboten, keine Website. Orte ohne Lage fehlen wie im Katalog (Plan 0086, E4).
  */
 function fallbackEntry(own: readonly SiteOffer[]): ProviderEntry | undefined {
   const first = own[0];
   if (!first) return undefined;
   const venues = new Map<string, ProviderEntry["venues"][number]>();
-  for (const { venue } of own) {
+  for (const { venue } of own.filter(hasPlace)) {
     const { name, address, district } = venue;
     venues.set(`${name}\n${address}`, { name, address, ...(district === undefined ? {} : { district }) });
   }

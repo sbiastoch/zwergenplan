@@ -4,6 +4,7 @@
  * `mergeParts` gegeneinander abgeglichen werden.
  */
 import { createHash } from "node:crypto";
+import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import type { Anbieter } from "../../../src/domain/schema.ts";
 import type { Candidate } from "./candidate.ts";
 import { type Passage, samePassage } from "./passages.ts";
@@ -56,7 +57,10 @@ export interface UnitDef {
  * Kandidaten hat oder der Vorzustand die Einheit hat (`hadKandidaten`); ohne Kandidaten gilt sie dann als leere
  * Eingabe mit Einbruchschutz (E5).
  */
-export function unitsOf(p: Anbieter, opts: { candidates: boolean; hadKandidaten: boolean }): UnitDef[] {
+export function unitsOf(
+  p: Pick<Anbieter, "coveredBy" | "skipCrawl" | "programme">,
+  opts: { candidates: boolean; hadKandidaten: boolean },
+): UnitDef[] {
   const kandidaten: UnitDef = { id: KANDIDATEN, beilagen: [] };
   if (p.coveredBy || p.skipCrawl) return [kandidaten];
   const beilagen = p.programme.flatMap((g, i) => (active(g) && g.use === "verfuegbarkeit" ? [i] : []));
@@ -73,7 +77,7 @@ export function unitsOf(p: Anbieter, opts: { candidates: boolean; hadKandidaten:
  * Seite ändert den Auszug aller Einheiten (bewusst, Review 3, M3).
  * Kein gültiger Katalogeintrag: Bei `coveredBy` kann `programme` leer sein. Geprüft wird gegen den vollen Eintrag.
  */
-export function unitExcerpt(p: Anbieter, unit: UnitDef): Anbieter {
+export function unitExcerpt<P extends MergedAnbieter>(p: P, unit: UnitDef): Omit<P, "notes"> {
   const own = new Set([...(unit.own === undefined ? [] : [unit.own]), ...unit.beilagen]);
   const { notes: _notes, ...rest } = p;
   const programme = p.programme.flatMap((g, i) => {

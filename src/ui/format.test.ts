@@ -153,6 +153,10 @@ describe("Texte in fremder Zeitzone (Test läuft in America/Los_Angeles)", () =>
       "Di, 27. Okt. – Mo, 2. Nov.",
     );
     expect(listingHeading({ kind: "frueher" }, today)).toEqual({ title: "Früher eingestellt" });
+    expect(listingHeading({ kind: "ohne-ort" }, today)).toEqual({
+      title: "Ohne genauen Ort",
+      sub: "nicht auf der Karte",
+    });
     // Nächstgelegen (Plan 0043, E7)
     const gostenhof = { source: "stadtteil", label: "Gostenhof", point: { lat: 49.45, lon: 11.06 } } as const;
     expect(listingHeading({ kind: "wegzeit", band: { unit: "min", upTo: 20 } }, today, gostenhof)).toEqual({

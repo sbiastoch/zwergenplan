@@ -26,6 +26,7 @@ function buildProbe(events: RawEvent[], { provider: p, horizon, freeDays }: Chec
   const { report } = buildOffers({
     batches: [{ name: p.id, checkedAt: at, batch: { providers: { [p.id]: { status: "ok", checked: [] } }, events } }],
     providers: [provider],
+    catalog: [provider],
     freeDays,
     horizon,
     generatedAt: at,

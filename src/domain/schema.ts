@@ -54,6 +54,15 @@ export const Venue = z.strictObject({
   // `nearestStops` (ADR 0005) entfällt: nächste Halte sind ein abgeleiteter Wert (ADR 0011, Plan 0009 E12).
 });
 
+/**
+ * Ort, den der Nachtlauf fand, dessen Lage aber offen sein kann (Plan 0086, E4; ADR 0057): nur Name und, soweit die
+ * Seite sie nennt, Anschrift. Mit Lage gilt er wie ein Katalog-Ort; im Katalog bleibt beides Pflicht.
+ */
+export const OpenVenue = Venue.partial({ address: true, geo: true }).refine(
+  (v) => v.geo === undefined || v.address !== undefined,
+  { message: "Lage nur mit Anschrift", path: ["address"] },
+);
+
 /** Alter, das ein Anbieter insgesamt bedient (inklusiv, vollendete Monate) – auch über 3 Jahre hinaus. */
 export const ProviderAge = z
   .strictObject({ minMonths: z.int().min(0).max(216), maxMonths: z.int().min(0).max(216) })
@@ -343,7 +352,7 @@ export const OffersFile = z.strictObject({
   horizon: z.strictObject({ from: IsoDate, to: IsoDate }),
   offers: z.array(Offer),
   /** Orte je Anbieter, die der Nachtlauf fand und der Katalog nicht kennt, soweit ein Angebot dort steht (Plan 0077) */
-  venues: z.record(kebab, z.array(Venue).min(1)).optional(),
+  venues: z.record(kebab, z.array(OpenVenue).min(1)).optional(),
 });
 
 export const ProvidersFile = z.array(Provider);
@@ -423,6 +432,7 @@ export function timetableSchema(network: NetworkId) {
 }
 
 export type Venue = z.infer<typeof Venue>;
+export type OpenVenue = z.infer<typeof OpenVenue>;
 export type Provider = z.infer<typeof Provider>;
 /** Katalog-Eintrag, der selbst veranstaltet: nur er hat Orte und Angebote */
 export type Anbieter = Extract<Provider, { role: "anbieter" }>;

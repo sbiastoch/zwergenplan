@@ -3,7 +3,7 @@
  * Rein und deterministisch: gleiche Eingabe und gleicher Vorstand, gleiche Ausgabe samt IDs (ADR 0022).
  */
 import { validateDataset } from "../../../src/domain/dataset.ts";
-import { usedVenues, withFoundVenues } from "../../../src/domain/found-venues.ts";
+import { type MergedProvider, usedVenues, withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { Offer, OffersFile, Provider, Session } from "../../../src/domain/schema.ts";
 import { addDays, addMonths, berlinDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { fallbackCategory } from "../../../src/domain/topics.ts";
@@ -64,10 +64,13 @@ export interface BuildInput {
     /** vermisste Angebote (Plan 0073, E4): gewinnen gegen nichts, was heute gelesen ist */
     isKept?: true;
   }>;
-  /** Katalog; mit `found` samt den Orten, die der Nachtlauf fand */
-  providers: readonly Provider[];
-  /** der Katalog ohne die gefundenen Orte (Plan 0077): Was darüber hinausgeht, schreibt der Build nach `venues` */
-  catalog?: readonly Provider[];
+  /** Katalog samt den Orten, die der Nachtlauf fand, auch denen ohne Lage (Plan 0086, E4) */
+  providers: readonly MergedProvider[];
+  /**
+   * der Katalog ohne die gefundenen Orte (Plan 0077): Was darüber hinausgeht, schreibt der Build nach `venues`. Pflicht,
+   * denn `validateDataset` prüft den Katalog streng: Ein Ort ohne Lage darin bräche den Build (Plan 0086, E4)
+   */
+  catalog: readonly Provider[];
   /** bisheriger Stand (fehlt beim ersten Lauf) */
   previous?: OffersFile | undefined;
   freeDays: Readonly<Record<string, string>>;
@@ -117,7 +120,7 @@ export const HORIZON_MONTHS = 12;
  */
 export function batchesFromRaw(
   raws: Readonly<Record<string, ProviderRaw>>,
-  providers: readonly Provider[],
+  providers: readonly MergedProvider[],
   window: MatchWindow,
   rejected: readonly RejectedPage[] = [],
 ): {
@@ -786,7 +789,7 @@ function withFixedEnd({ endMayShift, ...offer }: Offer): Offer {
 }
 
 /** Gleicher Ort (≤ 50 m), gleicher Beginn, ähnlicher Titel, aber verschiedene Anbieter – meist derselbe Kurs zweimal erfasst. */
-function crossProviderDuplicates(offers: readonly Offer[], providers: readonly Provider[]): string[] {
+function crossProviderDuplicates(offers: readonly Offer[], providers: readonly MergedProvider[]): string[] {
   const geo = new Map(
     providers.flatMap((p) => (p.role === "anbieter" ? p.venues.map((v) => [v.id, v.geo] as const) : [])),
   );
@@ -1045,14 +1048,14 @@ export function buildOffers(input: BuildInput): { file?: OffersFile; report: Bui
 
   // 8. Sortierung (Plan 0015 E13), Prüfung
   offers.sort(compareOffers);
-  const venues = input.catalog ? usedVenues(input.catalog, input.providers, offers) : {};
+  const venues = usedVenues(input.catalog, input.providers, offers);
   const file: OffersFile = {
     generatedAt: input.generatedAt,
     horizon: input.horizon,
     offers,
     ...(Object.keys(venues).length > 0 ? { venues } : {}),
   };
-  const result = validateDataset(input.providers, file);
+  const result = validateDataset(input.catalog, file);
   if (!result.ok) report.errors.push(...result.errors);
   report.errors.push(...checkIdContinuity(input.previous, offers, input.resting?.entries));
   report.offers = offers.length;

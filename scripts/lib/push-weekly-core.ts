@@ -161,13 +161,17 @@ const isOlderThan = (publicSince: string | undefined, ms: number, now: Date): bo
  * Angebote eines Netzes, wie die App sie bekommt: in der Vorschau und bis `NEW_DAYS` nach der Freischaltung ohne
  * `listedAt`. Sonst trüge jede Karte das Schild „Neu“, denn es gilt länger als die Woche der Nachricht (`countsAsNews`)
  */
-export function withoutNews(
-  offers: readonly SiteOffer[],
+export function withoutNews<T extends SiteOffer>(
+  offers: readonly T[],
   { isPublic, publicSince }: Pick<Network, "isPublic" | "publicSince">,
   now: Date,
-): SiteOffer[] {
+): T[] {
   if (isPublic && isOlderThan(publicSince, NEW_DAYS * DAY_MS, now)) return [...offers];
-  return offers.map(({ listedAt: _, ...offer }) => offer);
+  return offers.map((offer) => {
+    const quiet = { ...offer };
+    delete quiet.listedAt;
+    return quiet;
+  });
 }
 
 /** IDs von vor einer Woche über alle Netze; fehlt ein Stand, entscheidet wie bisher `listedAt` */

@@ -3,7 +3,7 @@
  * Ausschnitt der Website. Der fremde Text steht zuletzt und unter eigener Überschrift.
  */
 import { REGIONS } from "../../../src/domain/regions.ts";
-import type { Offer, Session } from "../../../src/domain/schema.ts";
+import type { Offer, OpenVenue, Session } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate, isoWeekday } from "../../../src/domain/time.ts";
 import { type Gap, type Place, pageOf, type QualityRun, type UnitView, viewAt } from "./quality-stand.ts";
 
@@ -32,6 +32,10 @@ const PLACES: Record<Offer["availability"]["status"], string> = {
   "ohne-anmeldung": "ohne Anmeldung",
   unbekannt: "unbekannt",
 };
+
+/** Ohne Lage nennt die App den Ort nur beim Namen (ADR 0057) */
+const placeText = ({ name, address, geo }: OpenVenue) =>
+  `${[name, address].filter(Boolean).join(", ")}${geo ? "" : " (genaue Lage unbekannt)"}`;
 
 /** Mehr Tage stehen nicht einzeln da */
 const MAX_DAYS = 45;
@@ -65,7 +69,7 @@ export function shownOffer(
     `Preis: ${o.price ?? o.cost}`,
     `Anmeldung: ${o.registration}`,
     `Plätze: ${PLACES[o.availability.status]}${o.availability.note ? ` (${o.availability.note})` : ""}`,
-    `Ort: ${venue ? `${venue.name}, ${venue.address}` : "unbekannt"}`,
+    `Ort: ${venue ? placeText(venue) : "unbekannt"}`,
   ].join("\n");
 }
 

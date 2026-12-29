@@ -6,14 +6,11 @@
 import type { GeoPoint } from "./geo.ts";
 import { type Bounds, inBox } from "./map-view.ts";
 import { placeKey } from "./place-key.ts";
+import { hasPlace, type SiteOffer } from "./site-data.ts";
 
-/** Der Teil eines Angebots, den die Orte brauchen (passt auf `SiteOffer`). */
-interface PlaceVenue {
-  name: string;
-  address: string;
-  /** `| undefined`: so kommt es aus zod (`SiteOffer`) */
-  district?: string | undefined;
-  geo: GeoPoint;
+/** Der Teil eines Angebots, den die Orte brauchen (passt auf `SiteOffer`) */
+interface PlaceOffer {
+  venue: SiteOffer["venue"];
 }
 
 export interface Place<T> {
@@ -28,10 +25,11 @@ export interface Place<T> {
   offers: T[];
 }
 
-/** Bündelt Angebote nach Koordinate. Orte und Angebote in Reihenfolge des Auftretens. */
-export function placesOf<T extends { venue: PlaceVenue }>(offers: readonly T[]): Place<T>[] {
+/** Bündelt Angebote nach Koordinate, in Reihenfolge des Auftretens; ohne Lage kein Ort (Plan 0086, E5) */
+export function placesOf<T extends PlaceOffer>(offers: readonly T[]): Place<T>[] {
   const byKey = new Map<string, Place<T>>();
   for (const offer of offers) {
+    if (!hasPlace(offer)) continue;
     const { name, address, district, geo } = offer.venue;
     const key = placeKey(geo);
     const place = byKey.get(key);
@@ -53,6 +51,6 @@ export function placesOf<T extends { venue: PlaceVenue }>(offers: readonly T[]):
 }
 
 /** `placeKey`s der Orte im Kartenausschnitt; Ränder zählen mit (Plan 0056, E5) */
-export function offersInBounds(offers: readonly { venue: { geo: GeoPoint } }[], bounds: Bounds): Set<string> {
-  return new Set(offers.filter((o) => inBox(o.venue.geo, bounds)).map((o) => placeKey(o.venue.geo)));
+export function offersInBounds(offers: readonly PlaceOffer[], bounds: Bounds): Set<string> {
+  return new Set(offers.flatMap((o) => (hasPlace(o) && inBox(o.venue.geo, bounds) ? [placeKey(o.venue.geo)] : [])));
 }

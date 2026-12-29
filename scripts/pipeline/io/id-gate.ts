@@ -5,6 +5,7 @@
  * (`holdUnit`, Grund `unklar` oder `grenze`). Danach prüft ein dritter Build das Ergebnis aller Entscheidungen gegen
  * (b) (`recheck`). Gibt die geänderten Zustände zurück; schreiben tut der Nachtlauf.
  */
+import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import type { CallRecord } from "../lib/extract.ts";
@@ -19,7 +20,7 @@ import {
   withKeepIds,
 } from "../lib/id-gate.ts";
 import { decide, type Judge, type Verdict } from "../lib/judge.ts";
-import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
+import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState, venuesFrom } from "../lib/raw.ts";
 import { holdUnit, isGated } from "../lib/refresh.ts";
 import type { IdGateEntry } from "../lib/report.ts";
 import type { RestingFile } from "../lib/resting.ts";
@@ -168,7 +169,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       })
     : // (a) scheitert nur an den neuen Ergebnissen: alle gated Einheiten halten, nächste Nacht erneut
       [...gated].flatMap(([providerId, units]) => [...units].map((unit) => ({ providerId, unit, lost: [] })));
-  const byId = new Map(o.catalog.map((p) => [p.id, p] as const));
+  // Der Richter kennt auch die gefundenen Orte, sonst hielte er sie für falsch
+  const byId = new Map(withFoundVenues(o.catalog, venuesFrom(o.next)).map((p) => [p.id, p] as const));
   const window = { from: o.today, to: nightlyWindow(o.today).horizon.to, freeDays: o.freeDays };
   let stopped = false;
   /** Verluste, die gehen dürfen: Urteil `fehlerhaft`/`entfallen` oder hingenommen */
@@ -280,7 +282,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       continue;
     }
     for (const v of decision.dropped) allowed.add(v.id);
-    const known = new Set(provider.venues.map((v) => v.id));
+    // nur mit Lage: Sonst zöge ein „gleich“ ein bekanntes Angebot an den offenen Ort (Plan 0086, E4)
+    const known = new Set(provider.venues.flatMap((v) => (v.geo ? [v.id] : [])));
     const placed = (id: string, venueId: string) =>
       known.has(venueId) ? undefined : o.previous?.offers.find((x) => x.id === id)?.venueId;
     set(withKeepIds(nextUnit, decision.keepIds, placed));

@@ -7,7 +7,7 @@
  * Spike); nach Ablauf wird nichts mehr geschrieben. Seit Plan 0054, Nachtrag A (ADR 0042) ohne Wegzeit und Startpunkt.
  */
 import { newOfferIds, offersInWeek, type WeeklyText, weeklyText } from "../domain/news.ts";
-import type { SiteOffer } from "../domain/site-data.ts";
+import { allOffers, type SiteOffer } from "../domain/site-data.ts";
 
 export type TailorOutcome =
   | { kind: "text"; text: WeeklyText }
@@ -72,11 +72,14 @@ export async function tailorPush({
     for (const [index, key] of LEGACY_KEYS.entries()) {
       if (legacy[index] !== undefined && !late) await env.store.set(key, undefined).catch(() => undefined);
     }
-    const offers = (site as { offers?: unknown } | undefined)?.offers;
+    const { offers, offersWithoutPlace } = (site ?? {}) as { offers?: unknown; offersWithoutPlace?: unknown };
     if (!Array.isArray(offers)) return { kind: "fehler" };
     // site.json entsteht zur Build-Zeit aus Zod-geprüften Daten; ein Formfehler wirft unten und endet als „fehler“, dann
     // zeigt das System die allgemeine Fassung (Arch-Review N9)
-    const siteOffers = offers as SiteOffer[];
+    const siteOffers = allOffers({
+      offers: offers as SiteOffer[],
+      offersWithoutPlace: offersWithoutPlace as SiteOffer[] | undefined,
+    });
     const ids = siteOffers.map((o) => o.id);
     // Ohne gesehene IDs entscheidet `listedAt` (Plan 0043, E3); hat noch kein Angebot eins (Übergang), kein Zuschnitt
     const known = isStringArray(seen) ? seen : undefined;

@@ -8,7 +8,7 @@ import { isNewlyListed } from "../domain/listing.ts";
 import type { Origin, Reach } from "../domain/reach.ts";
 import { type ExportSelection, exportSessions, type SavedStage, seriesExport } from "../domain/saved.ts";
 import { ABOUT_DATA_PATH } from "../domain/share.ts";
-import type { SiteOffer } from "../domain/site-data.ts";
+import { hasPlace, type SiteOffer } from "../domain/site-data.ts";
 import { CATEGORY_LABELS } from "../domain/topics.ts";
 import {
   ageCheckLabel,
@@ -37,7 +37,7 @@ import { download, type IcsExport, loadExport } from "./ics-export.ts";
 import { DistPending, HeartButton, type HeartCycle, type HeartHold } from "./OfferCard.tsx";
 import { ReachLong } from "./ReachLong.tsx";
 import { LONG_TOAST_MS, type Say } from "./use-app-state.ts";
-import { WhereTile } from "./Ways.tsx";
+import { OpenWhereTile, WhereTile } from "./Ways.tsx";
 
 interface DetailProps {
   offer: SiteOffer;
@@ -183,12 +183,16 @@ export function DetailContent({
               <span>{when.sub}</span>
             </div>
             {/* Die ganze Kachel öffnet die Wege bzw. die Route in Google Maps (Plan 0019, E5, E10) */}
-            <WhereTile reach={reach} origin={origin} address={offer.venue.address}>
-              <span className="cap">Wo</span>
-              <b>{offer.venue.name}</b>
-              <span>{[offer.venue.address, offer.venue.district].filter(Boolean).join(" · ")}</span>
-              {origin && reach ? <ReachLong reach={reach} origin={origin} /> : reachPending && <DistPending />}
-            </WhereTile>
+            {hasPlace(offer) ? (
+              <WhereTile reach={reach} origin={origin} address={offer.venue.address}>
+                <span className="cap">Wo</span>
+                <b>{offer.venue.name}</b>
+                <span>{[offer.venue.address, offer.venue.district].filter(Boolean).join(" · ")}</span>
+                {origin && reach ? <ReachLong reach={reach} origin={origin} /> : reachPending && <DistPending />}
+              </WhereTile>
+            ) : (
+              <OpenWhereTile url={offer.url} name={offer.venue.name} address={offer.venue.address} />
+            )}
             <div className="label">
               <span className="cap">Alter</span>
               <b>{ageRangeLabel(offer.age)}</b>

@@ -6,14 +6,14 @@ import { placeKey } from "../domain/place-key.ts";
 import { airlineReach, type Origin, type ReachFn } from "../domain/reach.ts";
 import type { Route } from "../domain/route.ts";
 import type { SavedFilter } from "../domain/saved.ts";
-import type { SiteOffer } from "../domain/site-data.ts";
+import type { PlacedOffer, SiteOffer } from "../domain/site-data.ts";
 import { fromBerlinLocal } from "../domain/time.ts";
 import { type OfferViews, type OfferViewsInput, useOfferViews } from "./use-offer-views.ts";
 
 // Eigene Testangebote statt der Zod-Fixtures: src/ui bleibt zod-frei (no-zod-in-client), auch im Test.
 const NOW = new Date("2026-10-05T12:00:00+02:00");
 
-function offer(id: string, day: string, age?: SiteOffer["age"], format: SiteOffer["format"] = "einmalig"): SiteOffer {
+function offer(id: string, day: string, age?: SiteOffer["age"], format: SiteOffer["format"] = "einmalig"): PlacedOffer {
   return {
     id: `anbieter--${id}--ort`,
     providerId: "anbieter",
@@ -61,7 +61,8 @@ function render(input: Partial<OfferViewsInput>): OfferViews {
 }
 
 /** Zahl der Orte (Marker) der Angebote */
-const countPlaces = (offers: readonly SiteOffer[]) => new Set(offers.map((o) => placeKey(o.venue.geo))).size;
+const countPlaces = (offers: readonly SiteOffer[]) =>
+  new Set(offers.map((o) => o.venue.geo && placeKey(o.venue.geo))).size;
 /** Orte der passenden gemerkten Angebote, wie die Merklisten-Karte sie zeichnet */
 const savedPlaces = (v: OfferViews) => countPlaces(v.savedVisible.map((o) => o.offer));
 
@@ -330,7 +331,7 @@ describe("useOfferViews", () => {
   describe("Entfernung und Wegzeit (Plan 0004, E6/E7; Plan 0009, E8/E11)", () => {
     // Gostenhof; „nah“ liegt beim Theater (226 m), „fern“ bei der Gemeinde (3 008 m)
     const origin: Origin = { source: "stadtteil", point: { lat: 49.448, lon: 11.058 }, label: "Gostenhof" };
-    const at = (o: SiteOffer, lat: number, lon: number): SiteOffer => ({
+    const at = (o: PlacedOffer, lat: number, lon: number): PlacedOffer => ({
       ...o,
       venue: { ...o.venue, geo: { lat, lon } },
     });
@@ -420,6 +421,50 @@ describe("useOfferViews", () => {
       });
       expect(ids(saved.savedVisible.map((o) => o.offer)).sort()).toEqual(["fern", "nah"]);
       expect(ids(saved.savedInView.map((o) => o.offer))).toEqual(["nah"]);
+    });
+
+    describe("Angebot ohne Lage (Plan 0086, E5)", () => {
+      const open: SiteOffer = { ...offer("offen", "2026-10-09"), venue: { name: "Sporthalle der Schule" } };
+      const all = [nah, open, fern];
+      const extent = {
+        inView: new Set([placeKey(nah.venue.geo)]),
+        known: new Set([nah, fern].map((o) => placeKey(o.venue.geo))),
+      };
+      const nowhere = { ...extent, inView: new Set<string>() };
+      const kinds = (v: OfferViews) => v.page.groups.map((g) => [g.kind, ids(g.items.map((i) => i.offer))]);
+
+      it("hat keine Entfernung, bleibt in der Liste und steht bei „Nächstgelegen“ am Ende", () => {
+        const v = render({ offers: all, route: { ...within20, sort: "nah" }, reach: wegzeit });
+        expect(v.reachOf(open)).toBeUndefined();
+        expect(kinds(v)).toEqual([
+          ["wegzeit", ["nah"]],
+          ["ohne-wegzeit", ["offen"]],
+        ]);
+      });
+
+      it("steht in der Kartenliste am Ende, unabhängig vom Ausschnitt; die Zahl zählt nur den Ausschnitt", () => {
+        const karte: Route = { tab: "karte", filter: EMPTY_FILTER };
+        const v = render({ offers: all, route: karte, mapView: extent });
+        expect(ids(v.inView)).toEqual(["nah"]);
+        expect(kinds(v)).toEqual([
+          ["termin", ["nah"]],
+          ["ohne-ort", ["offen"]],
+        ]);
+        expect(kinds(render({ offers: all, route: karte, mapView: nowhere }))).toEqual([["ohne-ort", ["offen"]]]);
+        // auch, bevor die Karte bereit ist: Die Gruppe wechselt nicht den Platz
+        expect(kinds(render({ offers: all, route: karte })).at(-1)).toEqual(["ohne-ort", ["offen"]]);
+        // in der Liste steht es am Termin wie jedes andere
+        expect(kinds(render({ offers: all, mapView: extent }))[0]).toEqual(["termin", ["offen"]]);
+      });
+
+      it("Karte der Merkliste: eigene Liste, nicht im Ausschnitt", () => {
+        const input = { offers: all, savedIds: [fern.id, nah.id, open.id] };
+        const v = render({ ...input, route: { tab: "merkliste-karte", filter: EMPTY_FILTER }, mapView: extent });
+        expect(ids(v.savedInView.map((o) => o.offer))).toEqual(["nah"]);
+        expect(ids(v.savedWithoutPlace.map((o) => o.offer))).toEqual(["offen"]);
+        const list = render({ ...input, route: { tab: "merkliste", filter: EMPTY_FILTER } });
+        expect(ids(list.savedGroups.flatMap((g) => g.items.map((i) => i.offer)))).toEqual(["offen", "nah", "fern"]);
+      });
     });
 
     it("Karte der Merkliste: Orte der gemerkten Angebote, Startausschnitt wie in „Entdecken“ (Plan 0025, E4)", () => {

@@ -21,6 +21,8 @@ function env(
     hang?: boolean;
     setFails?: boolean;
     site?: readonly SiteOffer[];
+    /** Angebote ohne Lage im eigenen Feld (Plan 0086, E4) */
+    open?: readonly SiteOffer[];
     path?: string;
   } = {},
 ) {
@@ -33,7 +35,7 @@ function env(
       fetched.push(path);
       if (options.hang) return new Promise(() => undefined);
       if (options.siteFails) throw new TypeError("offline");
-      return { offers: options.site ?? offers };
+      return { offers: options.site ?? offers, ...(options.open ? { offersWithoutPlace: options.open } : {}) };
     },
     store: {
       get: async (key) => stored[key],
@@ -70,6 +72,17 @@ describe("tailorPush", () => {
         hits: [id("krabbelreime"), id("musikgarten-1")],
       },
     });
+    expect(writes).toEqual([["seenIds", allIds]]);
+  });
+
+  it("zählt Angebote ohne Lage mit und merkt sie als gesehen (Plan 0086, E4)", async () => {
+    const isOpen = (o: SiteOffer) => o.id === id("krabbelreime");
+    const { e, writes } = env(
+      { seenIds: without("krabbelreime") },
+      { site: offers.filter((o) => !isOpen(o)), open: offers.filter(isOpen) },
+    );
+    const result = await run(e);
+    expect(result.kind === "text" && result.text.hits).toEqual([id("krabbelreime"), id("musikgarten-1")]);
     expect(writes).toEqual([["seenIds", allIds]]);
   });
 

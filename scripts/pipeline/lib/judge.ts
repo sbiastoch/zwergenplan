@@ -10,7 +10,7 @@
  * (ADR 0022: lieber neu als vertauscht), ein Halten kostet nur Aktualität.
  */
 import { z } from "zod";
-import type { Anbieter } from "../../../src/domain/schema.ts";
+import type { MergedAnbieter } from "../../../src/domain/found-venues.ts";
 import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
 import { messageExcerpt } from "./message.ts";
 import type { RawEvent } from "./raw.ts";
@@ -44,7 +44,7 @@ export interface JudgeInput {
   /** Eingabetext der Einheit, wie ihn der Extraktor bekam */
   text: string;
   /** Katalogauszug der Einheit (`unitExcerpt`) */
-  excerpt: Anbieter;
+  excerpt: MergedAnbieter;
   lost: LostOffer[];
   fresh: FreshEvent[];
   /**

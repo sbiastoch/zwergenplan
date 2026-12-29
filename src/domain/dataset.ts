@@ -2,11 +2,11 @@
  * Prüfungen über einzelne Einträge hinaus. Läuft nur in scripts/ (Build, CI, Hooks),
  * nie im Browser – die Oberfläche bekommt ausschließlich bereits geprüfte Daten.
  */
-import { withFoundVenues } from "./found-venues.ts";
+import { type MergedProvider, withFoundVenues } from "./found-venues.ts";
 import { inBounds } from "./geo.ts";
 import { MAX_PUBLIC_ID_SEED, nextPublicId, SHORT_ID_PATTERN, shortId } from "./ids.ts";
 import { inNetwork, type NetworkId, REGIONS } from "./regions.ts";
-import { type OffersFile, OffersFile as OffersFileSchema, type Provider, ProvidersFile } from "./schema.ts";
+import { type OffersFile, OffersFile as OffersFileSchema, ProvidersFile } from "./schema.ts";
 import { vidsIn } from "./vid.ts";
 
 export interface DatasetSummary {
@@ -33,7 +33,7 @@ export const missingNetworks = (meta: Parameters<typeof deployedOf>[0], networks
     .map((n) => `Netz ${n} ist live, sein Bestand fehlt`);
 
 export type ValidationResult =
-  | { ok: true; providers: Provider[]; offers: OffersFile; summary: DatasetSummary }
+  | { ok: true; providers: MergedProvider[]; offers: OffersFile; summary: DatasetSummary }
   | { ok: false; errors: string[] };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -59,6 +59,10 @@ function missingPublicIds(rawProviders: unknown): string[] {
   return out;
 }
 
+/**
+ * `rawProviders` ist der reine Katalog: Gefundene Orte stehen in `offers.json` und dürfen dort ohne Lage sein, im Katalog
+ * nicht (Plan 0086, E4).
+ */
 export function validateDataset(rawProviders: unknown, rawOffers: unknown): ValidationResult {
   const errors: string[] = [...missingPublicIds(rawProviders)];
   const p = ProvidersFile.safeParse(rawProviders);
@@ -72,7 +76,7 @@ export function validateDataset(rawProviders: unknown, rawOffers: unknown): Vali
   const providers = withFoundVenues(p.data, found);
   const generatedAt = Date.parse(file.generatedAt);
 
-  const providerById = new Map<string, Provider>();
+  const providerById = new Map<string, MergedProvider>();
   const venueOwner = new Map<string, string>();
   for (const prov of providers) {
     if (providerById.has(prov.id)) errors.push(`Anbieter-ID doppelt: ${prov.id}`);
@@ -84,13 +88,14 @@ export function validateDataset(rawProviders: unknown, rawOffers: unknown): Vali
     }
   }
 
-  // Gefundene Orte (Plan 0077): wie im Katalog in der bbox der Region, sonst zeigte die Karte sie nicht
+  // Gefundene Orte (Plan 0077): wie im Katalog in der bbox der Region, sonst zeigte die Karte sie nicht; ohne Lage gibt es
+  // nichts zu prüfen (Plan 0086)
   for (const [id, venues] of Object.entries(found)) {
     const owner = providerById.get(id);
     if (owner?.role !== "anbieter") errors.push(`Gefundene Orte: ${id} ist kein Anbieter im Katalog`);
     else
       for (const v of venues)
-        if (!inBounds(v.geo, REGIONS[owner.region].bbox))
+        if (v.geo && !inBounds(v.geo, REGIONS[owner.region].bbox))
           errors.push(`Gefundener Ort ${v.id} liegt außerhalb der Region ${owner.region}`);
   }
 

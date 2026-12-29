@@ -8,7 +8,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { dataPath } from "../../../src/domain/data-path.ts";
-import { withFoundVenues } from "../../../src/domain/found-venues.ts";
 import { inNetwork, type NetworkId } from "../../../src/domain/regions.ts";
 import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
@@ -30,7 +29,7 @@ import { renderFetchMarkdown, runLimited, unitTexts } from "../lib/fetch.ts";
 import { rereadUnits } from "../lib/id-gate.ts";
 import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
-import { type ProviderRaw, rawsOf, venuesFrom } from "../lib/raw.ts";
+import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
 import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
@@ -307,8 +306,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     const gate = await runIdGate({
       prev: before,
       next,
-      // Der Richter kennt auch die gefundenen Orte, sonst hielte er sie für falsch
-      catalog: withFoundVenues(catalog, venuesFrom(next)),
+      catalog,
       previous,
       resting: resting.resting,
       today: o.today,

@@ -15,7 +15,7 @@ import { BASE, OUT_DIR } from "../site.config.ts";
 import { siteDataPath } from "../src/domain/data-path.ts";
 import { NETWORKS } from "../src/domain/regions.ts";
 import { offerImagePath, SHARE_DIRS } from "../src/domain/share.ts";
-import type { SiteData } from "../src/domain/site-data.ts";
+import { allOffers, type SiteData } from "../src/domain/site-data.ts";
 import { dataSource, networksWithData, ROOT } from "./lib/load-data.ts";
 import { type CardContent, OG_CANARY, OG_HEIGHT, OG_WIDTH, OG_ZOOM, offerCardHtml, ogDocument } from "./lib/og-card.ts";
 import { pickEngine } from "./lib/og-engine.ts";
@@ -45,7 +45,7 @@ const sites = networksWithData(source)
   .filter((n) => NETWORKS[n].isPublic)
   .map((n) => JSON.parse(readFileSync(join(out, "data", siteDataPath(n, "site.json")), "utf8")) as SiteData);
 /** Angebote aller öffentlichen Netze, je mit dem Stand ihres Netzes (Plan 0078, E7) */
-const offers = sites.flatMap((site) => site.offers.map((offer) => ({ offer, generatedAt: site.generatedAt })));
+const offers = sites.flatMap((site) => allOffers(site).map((offer) => ({ offer, generatedAt: site.generatedAt })));
 const indexHtml = readFileSync(join(out, "index.html"), "utf8");
 const stylesheets = [...indexHtml.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"/g)].map((m) => m[1] ?? "");
 if (stylesheets.length === 0) fail(`kein Stylesheet in ${out}/index.html`);

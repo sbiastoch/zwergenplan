@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Offer, Provider } from "../../../src/domain/schema.ts";
+import type { Offer, OpenVenue, Provider } from "../../../src/domain/schema.ts";
 import { fromBerlinLocal } from "../../../src/domain/time.ts";
 import { packKeys } from "./lines.ts";
 import { linesOf } from "./passages.ts";
@@ -254,6 +254,21 @@ describe("Nachricht an den Prüfer", () => {
     const two = shown({ ...mixed, sessions: [...mixed.sessions, ...late] });
     expect(two[4]).toBe("Termine (2): Mo 11.01.2027 10:00–11:00, Mo 18.01.2027 15:00–15:45");
     expect(two[5]).toBe("Uhrzeit: 10:00–11:00 oder 15:00–15:45");
+  });
+
+  it("sagt dem Prüfer, wenn die Lage unbekannt ist, mit und ohne Anschrift (ADR 0057)", () => {
+    const place = (venue: OpenVenue) => {
+      const base = run({ events: [], at: [] });
+      const catalog = new Map([[ID, { ...provider(), venues: [venue] }]]);
+      const o = { ...offer("a", "Turnen", ["2027-01-11"]), venueId: venue.id };
+      return shownOffer({ ...base, catalog }, o)
+        .split("\n")
+        .at(-1);
+    };
+    expect(place({ id: "x", name: "Turnhalle Ost" })).toBe("Ort: Turnhalle Ost (genaue Lage unbekannt)");
+    expect(place({ id: "x", name: "Kita Linde", address: "Lindenweg 4" })).toBe(
+      "Ort: Kita Linde, Lindenweg 4 (genaue Lage unbekannt)",
+    );
   });
 
   it("fasst lange Reihen und Ferien zusammen", () => {

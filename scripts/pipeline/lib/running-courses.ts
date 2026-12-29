@@ -5,7 +5,8 @@
  * mehr nennt. Sichtbar ist er nur auf der Merkliste und per Link, denn „Entdecken“ zeigt keine begonnenen Kurse
  * (`discoverable`, Plan 0053). Deshalb stört auch nicht, wenn derselbe Kurs daneben unter einer neuen ID steht.
  */
-import type { Offer, Provider } from "../../../src/domain/schema.ts";
+import type { MergedProvider } from "../../../src/domain/found-venues.ts";
+import type { Offer } from "../../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
 import { isV2, type ProviderRaw } from "./raw.ts";
 import { unitIdOf } from "./units.ts";
@@ -55,7 +56,7 @@ const pageRejected = (offer: Offer, rejected: readonly RejectedPage[]) =>
   );
 
 /** Kommt das Angebot von einer Seite, die als entfernt gilt (ADR 0033, Punkt 3: 14 Tage dauerhaft weg)? */
-const pageRemoved = (offer: Offer, provider: Provider, raw: ProviderRaw | undefined) =>
+const pageRemoved = (offer: Offer, provider: MergedProvider, raw: ProviderRaw | undefined) =>
   raw !== undefined &&
   isV2(raw) &&
   provider.programme.some((g) => raw.units[unitIdOf(g)]?.removedAt !== undefined && fills(g.url, offer.sourceUrl));
@@ -64,7 +65,7 @@ const pageRemoved = (offer: Offer, provider: Provider, raw: ProviderRaw | undefi
  * Verlinkt das Angebot eine Seite, die nur ihm gehört, also eine Detailseite nach dem Muster im Katalog (Plan 0070, E2)?
  * Sie verschwindet mit dem Eintrag in der Liste.
  */
-const linksOwnPage = (offer: Offer, provider: Provider | undefined) =>
+const linksOwnPage = (offer: Offer, provider: MergedProvider | undefined) =>
   provider?.programme.some((g) => g.detail !== undefined && offer.url.startsWith(g.detail)) === true;
 
 /**
@@ -75,7 +76,7 @@ const linksOwnPage = (offer: Offer, provider: Provider | undefined) =>
 export function runningCoursesToKeep(o: {
   previous: readonly Offer[];
   next: readonly Offer[];
-  providers: readonly Provider[];
+  providers: readonly MergedProvider[];
   raws: Readonly<Record<string, ProviderRaw>>;
   rejected: readonly RejectedPage[];
   from: string;

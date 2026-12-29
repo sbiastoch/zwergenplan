@@ -13,7 +13,7 @@ import { type GeoPoint, isGeoPoint } from "./geo.ts";
 import { type Bounds, inBox } from "./map-view.ts";
 import { placeKey } from "./place-key.ts";
 import type { Origin } from "./reach.ts";
-import type { SiteOffer, SiteProvider } from "./site-data.ts";
+import { hasPlace, type SiteOffer, type SiteProvider } from "./site-data.ts";
 
 export interface ProviderAtPlace {
   id: string;
@@ -78,7 +78,7 @@ function placedProviders(providers: readonly SiteProvider[], offers: readonly Si
     result.set(p.id, { id: p.id, name: p.name, venues });
   }
   const fallback = new Map<string, PlacedProvider>();
-  for (const { providerId, providerName, venue } of offers) {
+  for (const { providerId, providerName, venue } of offers.filter(hasPlace)) {
     if (result.has(providerId) || !isGeoPoint(venue.geo)) continue;
     const entry = fallback.get(providerId) ?? { id: providerId, name: providerName, venues: [] };
     entry.venues.push({ name: venue.name, address: venue.address, district: venue.district, geo: venue.geo });

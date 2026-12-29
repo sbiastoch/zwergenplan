@@ -344,9 +344,7 @@
           },
           "required": [
             "id",
-            "name",
-            "address",
-            "geo"
+            "name"
           ],
           "additionalProperties": false
         }

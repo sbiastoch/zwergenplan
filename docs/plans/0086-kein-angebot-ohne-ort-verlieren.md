@@ -1,6 +1,6 @@
 # Plan 0086 – Kein Angebot fällt weg, weil sein Ort unklar ist
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-29
 Bezug:
 - ADR 0052 und Plan 0077 (`docs/plans/archiv/`): Der Nachtlauf legt Orte an, die der Katalog nicht kennt
@@ -210,4 +210,14 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 
 **Architektur-Review** (Diff mit Plan, 29.12.2026): kein Blocker. Übernommen: auswärtige Nachbarstädte entfallen (E1), kein Import aus `src/` in `e2e/`, neue App mit alten Daten, englischer Feldname.
 
-**Mockup** (E5) am 29.12.2026 vorgelegt, Freigabe offen.
+**Mockup** (E5) am 29.12.2026 vorgelegt und freigegeben („beides ja“).
+
+**Abweichungen beim Umsetzen von Etappe 1:** Die beiden Fixture-Angebote ohne Lage stehen in Düsseldorf (`tests/fixtures/netze/vrr/`), damit die Zählungen der übrigen Tests bleiben; für Nürnberg nimmt der Test zwei Angeboten die Lage (`losePlaces`, `e2e/rewrite-site.ts`). Die Browser-Tests stehen gesammelt in `e2e/ohne-ort.spec.ts` statt verteilt auf sechs Specs. Ein Test „in `data/raw` steht kein `ausserhalb`“ fehlt mit Absicht: Der Nachtlauf darf den Eintrag jederzeit schreiben, der Test hielte dann die Daten an. Am 2026-12-29 stand keiner da.
+
+**Offene Orte, von Hand geprüft (E7.2, 2026-12-29):**
+
+- Kleine Amalie und Hebammenpraxis HE:Y (Oldenburg) stehen inzwischen mit Anschrift und derselben ID im Katalog.
+- Pfadfinderbildungsstätte Sager Schweiz: Sandhopskämpe 1, 26197 Großenkneten, also außerhalb. `hint` an der Programmseite.
+- Sporthalle der KGS Buchenstraße (Düsseldorf-Reisholz) und Weberstraße 5 (Düsseldorf): im Gebiet, Anschrift nicht vollständig belegt; der FTV nennt für Tischtennis die Weberstraße 3 in Friedrichstadt. Beide erscheinen ohne genaue Lage.
+
+**Trockenlauf (`--build-only` auf einer Kopie, 2026-12-29):** Düsseldorf 760 → 762 (Weberstraße, KGS Buchenstraße), Oldenburg 111 → 113 (Sager Schweiz, entfällt mit dem `hint`), Nürnberg/Fürth unverändert 380. Keine ID verloren.

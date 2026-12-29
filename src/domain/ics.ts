@@ -94,8 +94,8 @@ function vevent(offer: Offer, session: Session, index: number, ctx: IcsContext):
     `DTEND:${toIcsUtc(session.end)}`,
     `SUMMARY:${escapeText(title)}`,
     `DESCRIPTION:${escapeText(description(offer, session, ctx))}`,
-    `LOCATION:${escapeText(`${ctx.venue.name}, ${ctx.venue.address}`)}`,
-    `GEO:${ctx.venue.geo.lat};${ctx.venue.geo.lon}`,
+    `LOCATION:${escapeText([ctx.venue.name, ctx.venue.address].filter((x) => x !== undefined).join(", "))}`,
+    ...(ctx.venue.geo ? [`GEO:${ctx.venue.geo.lat};${ctx.venue.geo.lon}`] : []),
     `URL:${offer.url}`,
     "END:VEVENT",
   ];

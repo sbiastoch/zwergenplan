@@ -5,7 +5,7 @@
  */
 import type { ReactNode } from "react";
 import { courseEnding, type Occurrence } from "../domain/agenda.ts";
-import type { ListGroup } from "../domain/listing.ts";
+import type { ListGroup, ListGroupHead } from "../domain/listing.ts";
 import type { Origin } from "../domain/reach.ts";
 import { isSoon } from "../domain/saved.ts";
 import type { SiteOffer } from "../domain/site-data.ts";
@@ -57,17 +57,9 @@ export function ListView({
     <>
       {groups[0]?.kind === "frueher" && <p className="status">{NOTHING_NEW}</p>}
       {groups.map((group) => {
-        const { title, sub } = listingHeading(group, today, origin);
         const dated = group.kind !== "termin";
         return (
-          <section key={group.key} aria-label={sub ? `${title}, ${sub}` : title}>
-            {/* „flach“: eine Gruppe ohne sichtbaren Kopf („Zuletzt gemerkt“, Plan 0057, E6) */}
-            {group.kind !== "flach" && (
-              <h2 className={group.kind === "termin" && group.day === today ? "daylabel is-today" : "daylabel"}>
-                <span>{title}</span>
-                {sub && <small>{sub}</small>}
-              </h2>
-            )}
+          <ListSection key={group.key} group={group} today={today} origin={origin}>
             {group.items.map((item) => {
               const soon = savedExtras !== undefined && isSoon(item, savedExtras.now);
               const ends = savedExtras && courseEnding(item.offer, savedExtras.now);
@@ -87,7 +79,7 @@ export function ListView({
                 />
               );
             })}
-          </section>
+          </ListSection>
         );
       })}
       {remaining > 0 && (
@@ -98,6 +90,33 @@ export function ListView({
         </p>
       )}
     </>
+  );
+}
+
+/** Abschnitt einer Liste mit seinem Kopf; auch „Ohne genauen Ort“ auf der Merkliste (Plan 0086, E5) */
+export function ListSection({
+  group,
+  today,
+  origin,
+  children,
+}: {
+  group: ListGroupHead;
+  today: string;
+  origin?: Origin | undefined;
+  children: ReactNode;
+}) {
+  const { title, sub } = listingHeading(group, today, origin);
+  return (
+    <section aria-label={sub ? `${title}, ${sub}` : title}>
+      {/* „flach“: eine Gruppe ohne sichtbaren Kopf („Zuletzt gemerkt“, Plan 0057, E6) */}
+      {group.kind !== "flach" && (
+        <h2 className={group.kind === "termin" && group.day === today ? "daylabel is-today" : "daylabel"}>
+          <span>{title}</span>
+          {sub && <small>{sub}</small>}
+        </h2>
+      )}
+      {children}
+    </section>
   );
 }
 

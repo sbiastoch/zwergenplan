@@ -9,6 +9,7 @@ import type { Occurrence } from "../domain/agenda.ts";
 import type { SavedTab } from "../domain/route.ts";
 import { collectionExport, type SavedListChip, type SavedState } from "../domain/saved.ts";
 import type { SiteData, SiteOffer } from "../domain/site-data.ts";
+import { berlinIsoDate } from "../domain/time.ts";
 import { type ViewOption, ViewToggle } from "./Chrome.tsx";
 import {
   collectionToast,
@@ -24,7 +25,7 @@ import {
 } from "./format.ts";
 import { Icon } from "./icons.tsx";
 import { download, type IcsExport, loadExport } from "./ics-export.ts";
-import { EmptyState } from "./ListView.tsx";
+import { EmptyState, ListSection } from "./ListView.tsx";
 import { type CardContext, OfferCard } from "./OfferCard.tsx";
 import { LONG_TOAST_MS, type Say } from "./use-app-state.ts";
 import { ANNOUNCE_DELAY_MS, useSettled } from "./use-settled.ts";
@@ -44,6 +45,8 @@ interface SavedViewProps {
   visible: readonly Occurrence<SiteOffer>[];
   /** dieselben im Kartenausschnitt (`views.savedInView`, Plan 0056, E5): die Liste unter der Karte */
   inView: readonly Occurrence<SiteOffer>[];
+  /** dieselben ohne Lage (`views.savedWithoutPlace`, Plan 0086, E5): am Ende derselben Liste */
+  withoutPlace: readonly Occurrence<SiteOffer>[];
   /** Karte groß offen (Plan 0059, Review B1): Die Karte bleibt auch ohne Treffer stehen, mit ihr „Karte verkleinern“ */
   bigMap: boolean;
   /** Der Kartenausschnitt blendet Gemerktes aus: Statuszeile „im Kartenausschnitt“ mit „Alle zeigen“ */
@@ -98,6 +101,7 @@ export function SavedView({
   savedState,
   visible,
   inView,
+  withoutPlace,
   narrowed,
   bigMap,
   onShowAll,
@@ -233,21 +237,9 @@ export function SavedView({
                 <>
                   {renderMap(shown)}
                   {/* Liste unter der Karte, im Ausschnitt (Plan 0056, E5) */}
-                  {inView.length === 0 ? (
-                    <EmptyState icon="search" title="Hier ist gerade nichts">
-                      Im Kartenausschnitt liegt nichts von deiner Merkliste.
-                      <br />
-                      <button type="button" className="linkbtn" onClick={showAll}>
-                        Alle zeigen
-                      </button>
-                    </EmptyState>
-                  ) : (
-                    <div className="map-list">
-                      {inView.map((item) => (
-                        <OfferCard key={item.offer.id} item={item} ctx={ctx} dated numbered />
-                      ))}
-                    </div>
-                  )}
+                  <div className="map-list">
+                    <SavedMapList {...{ inView, withoutPlace, narrowed, ctx }} onShowAll={showAll} />
+                  </div>
                 </>
               )}
               {calendar && renderCalendar(filtered ? reset : undefined)}
@@ -255,6 +247,41 @@ export function SavedView({
             </>
           )}
         </>
+      )}
+    </>
+  );
+}
+
+/**
+ * Liste zur Merklisten-Karte, unter der kleinen und über der großen (Plan 0056, E5; Plan 0059, N2): Gemerktes im
+ * Ausschnitt, am Ende das ohne Lage, unabhängig vom Ausschnitt (Plan 0086, E5).
+ */
+export function SavedMapList({
+  inView,
+  withoutPlace,
+  narrowed,
+  ctx,
+  onShowAll,
+}: Pick<SavedViewProps, "inView" | "withoutPlace" | "narrowed" | "ctx" | "onShowAll">) {
+  const card = (item: Occurrence<SiteOffer>) => <OfferCard key={item.offer.id} item={item} ctx={ctx} dated numbered />;
+  return (
+    <>
+      {/* Ohne Ausschnitt fehlt nur dann alles, wenn keins eine Lage hat: Dann hülfe „Alle zeigen“ nicht */}
+      {inView.length === 0 && (narrowed || withoutPlace.length === 0) ? (
+        <EmptyState icon="search" title="Hier ist gerade nichts">
+          Im Kartenausschnitt liegt nichts von deiner Merkliste.
+          <br />
+          <button type="button" className="linkbtn" onClick={onShowAll}>
+            Alle zeigen
+          </button>
+        </EmptyState>
+      ) : (
+        inView.map(card)
+      )}
+      {withoutPlace.length > 0 && (
+        <ListSection group={{ kind: "ohne-ort" }} today={berlinIsoDate(ctx.now)}>
+          {withoutPlace.map(card)}
+        </ListSection>
       )}
     </>
   );

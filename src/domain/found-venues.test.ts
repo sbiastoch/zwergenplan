@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { validateDataset } from "./dataset.ts";
 import { usedVenues, withFoundVenues } from "./found-venues.ts";
-import { ProvidersFile, type Venue } from "./schema.ts";
+import { type OpenVenue, ProvidersFile, type Venue } from "./schema.ts";
 import { rawFixtures } from "./test-fixtures.ts";
 
 const fixtures = () => structuredClone(rawFixtures()) as { providers: unknown; offers: Record<string, unknown> };
@@ -16,6 +16,8 @@ const kita: Venue = {
   address: "Lindenweg 4, 90402 Nürnberg",
   geo: main.geo,
 };
+/** gefunden, aber ohne Lage (Plan 0086, E4) */
+const open: OpenVenue = { id: `${owner.id}-weberstrasse-5`, name: "Weberstraße 5" };
 
 const venuesOf = (providers: ReturnType<typeof withFoundVenues>) =>
   providers.flatMap((p) => (p.id === owner.id && p.role === "anbieter" ? p.venues : []));
@@ -30,6 +32,12 @@ describe("withFoundVenues", () => {
     const older = { ...kita, name: "Alte Kita" };
     const merged = withFoundVenues(catalog, { [owner.id]: [wrong, kita] }, { [owner.id]: [older] });
     expect(venuesOf(merged)).toEqual([...owner.venues, kita]);
+  });
+
+  it("reicht einen Ort ohne Lage durch (Plan 0086, E4)", () => {
+    const merged = withFoundVenues(catalog, { [owner.id]: [open] });
+    expect(venuesOf(merged)).toEqual([...owner.venues, open]);
+    expect(usedVenues(catalog, merged, [{ providerId: owner.id, venueId: open.id }])).toEqual({ [owner.id]: [open] });
   });
 
   it("lässt alles, wie es ist, wenn es den Anbieter nicht gibt", () => {
@@ -48,12 +56,12 @@ describe("usedVenues", () => {
 });
 
 describe("validateDataset mit gefundenen Orten", () => {
-  const check = (venues: Record<string, Venue[]>) => {
+  const check = (venues: Record<string, unknown[]>, venueId = kita.id) => {
     const { providers, offers } = fixtures();
     const list = offers["offers"] as Array<{ providerId: string; venueId: string }>;
     const first = list.find((o) => o.providerId === owner.id);
     if (!first) throw new Error("Fixture ohne Angebot");
-    first.venueId = kita.id;
+    first.venueId = venueId;
     return validateDataset(providers, { ...offers, venues });
   };
 
@@ -61,6 +69,23 @@ describe("validateDataset mit gefundenen Orten", () => {
     const r = check({ [owner.id]: [kita] });
     expect(r.ok ? [] : r.errors).toEqual([]);
     expect(r.ok && venuesOf(r.providers)).toContainEqual(kita);
+  });
+
+  it.each([
+    ["nur mit Namen", open],
+    ["mit Namen und Anschrift", { ...open, address: "Weberstraße 5, Hinterhaus" }],
+  ])("nimmt einen gefundenen Ort ohne Lage %s (Plan 0086, E4)", (_, venue) => {
+    const r = check({ [owner.id]: [venue] }, open.id);
+    expect(r.ok ? [] : r.errors).toEqual([]);
+    expect(r.ok && r.offers.venues).toEqual({ [owner.id]: [venue] });
+  });
+
+  it("verlangt im Katalog weiter Anschrift und Lage, bei gefundenen Orten zur Lage die Anschrift", () => {
+    const { providers, offers } = fixtures();
+    const list = structuredClone(providers) as Array<{ id: string; venues: unknown[] }>;
+    list.find((p) => p.id === owner.id)?.venues.push(open);
+    expect(validateDataset(list, offers).ok).toBe(false);
+    expect(check({ [owner.id]: [{ ...open, geo: main.geo }] }, open.id).ok).toBe(false);
   });
 
   it.each([

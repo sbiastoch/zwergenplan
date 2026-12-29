@@ -140,6 +140,8 @@ export function listingHeading(group: ListGroupHead, today: string, origin?: Ori
     }
     case "ohne-wegzeit":
       return { title: "Ohne Wegzeit" };
+    case "ohne-ort":
+      return { title: "Ohne genauen Ort", sub: "nicht auf der Karte" };
     case "flach":
       // kein sichtbarer Kopf, nur der Name des Abschnitts (Plan 0057, E6)
       return { title: "Zuletzt gemerkt" };

@@ -19,7 +19,7 @@ import {
 import { type CalendarSelection, clampDay } from "../domain/calendar.ts";
 import { quickRanges } from "../domain/date-range.ts";
 import { applyFilters, EMPTY_FILTER, fromProviders, inDaytime, providerFilter } from "../domain/filter.ts";
-import { groupByListing, groupByReach, type ListGroup } from "../domain/listing.ts";
+import { groupByListing, groupByReach, type ListGroup, withoutPlaceGroup } from "../domain/listing.ts";
 import { isOutside, type MapExtent } from "../domain/map-view.ts";
 import { placeKey } from "../domain/place-key.ts";
 import type { Reach, ReachFn } from "../domain/reach.ts";
@@ -42,7 +42,7 @@ import {
   savedRule,
   savedUnfitIds,
 } from "../domain/saved.ts";
-import type { SiteOffer } from "../domain/site-data.ts";
+import { hasPlace, type SiteOffer } from "../domain/site-data.ts";
 import { berlinIsoDate } from "../domain/time.ts";
 
 /** Angebote je Schritt in der Liste (Plan 0003, E8) */
@@ -102,13 +102,13 @@ export interface OfferViews {
   /** schaltet den Altersfilter und beginnt die Liste wieder mit dem ersten Schritt */
   setAgeOnly: (on: boolean) => void;
   /**
-   * Angebote der Liste: auf der Karte nur die im Ausschnitt (Plan 0056, E5), sonst `visible`. Daraus zählt die
-   * Statuszeile „im Kartenausschnitt“.
+   * Angebote der Liste: auf der Karte nur die im Ausschnitt (Plan 0056, E5), ohne die ohne Lage (Plan 0086, E5), sonst
+   * `visible`. Daraus zählt die Statuszeile „im Kartenausschnitt“.
    */
   inView: readonly SiteOffer[];
   /**
    * aktueller Ausschnitt der Liste „Entdecken“ bzw. der Liste unter der Karte: nach Terminen, „Neu eingestellt“ oder
-   * Wegzeit (Plan 0043, E4, E7), auf der Karte aus `inView`
+   * Wegzeit (Plan 0043, E4, E7), auf der Karte aus `inView`, zuletzt die Angebote ohne Lage (Plan 0086, E5)
    */
   page: { groups: ListGroup<Occurrence<SiteOffer>>[]; remaining: number };
   showMore: () => void;
@@ -128,6 +128,8 @@ export interface OfferViews {
   savedVisible: Occurrence<SiteOffer>[];
   /** dieselben im Kartenausschnitt der Merklisten-Karte (Plan 0056, E5); sonst `savedVisible` */
   savedInView: Occurrence<SiteOffer>[];
+  /** dieselben ohne Lage: stehen unter der Merklisten-Karte am Ende, unabhängig vom Ausschnitt (Plan 0086, E5) */
+  savedWithoutPlace: Occurrence<SiteOffer>[];
   /** dieselben nach den Schnellfiltern der Liste (Plan 0058, E3); außerhalb der Liste `savedVisible` */
   savedListVisible: Occurrence<SiteOffer>[];
   /**
@@ -196,15 +198,20 @@ export function savedChipView(tab: Route["tab"]): SavedChipView | undefined {
   return undefined;
 }
 
-/** Entfernung je Koordinate zwischengespeichert: Viele Angebote teilen sich einen Ort. */
+/** Steht das Angebot auf der Karte und dort im Ausschnitt? Ohne Karte (noch nicht bereit) zählt jeder Ort als darin. */
+const inExtent = (extent: MapExtent | undefined, offer: SiteOffer): boolean =>
+  hasPlace(offer) && !isOutside(extent, placeKey(offer.venue.geo));
+
+/** Entfernung je Koordinate zwischengespeichert: Viele Angebote teilen sich einen Ort. Ohne Lage keine (Plan 0086). */
 function reachCache(reachFn: ReachFn | undefined): (offer: SiteOffer) => Reach | undefined {
   if (!reachFn) return NO_REACH;
   const cache = new Map<string, Reach>();
-  return ({ venue }) => {
-    const key = placeKey(venue.geo);
+  return ({ venue: { geo } }) => {
+    if (!geo) return undefined;
+    const key = placeKey(geo);
     let reach = cache.get(key);
     if (!reach) {
-      reach = reachFn(venue);
+      reach = reachFn({ geo });
       cache.set(key, reach);
     }
     return reach;
@@ -270,12 +277,25 @@ export function useOfferViews({
   const sort = route.sort === "nah" && !reach ? undefined : route.sort;
   // Liste unter der Karte: nur im Ausschnitt (Plan 0056, E5); Marker und Zähler nehmen weiter `visible` (Review M1)
   const extent = route.tab === "karte" || route.tab === "merkliste-karte" ? mapView : undefined;
+  const onMap = route.tab === "karte";
   const inView = useMemo(
-    () =>
-      route.tab === "karte" && extent ? visible.filter((o) => !isOutside(extent, placeKey(o.venue.geo))) : visible,
-    [route.tab, extent, visible],
+    () => (onMap ? visible.filter((o) => inExtent(extent, o)) : visible),
+    [onMap, extent, visible],
   );
-  const groups = useMemo((): ListGroup<Occurrence<SiteOffer>>[] => {
+  // Angebote ohne Lage: am Ende der Kartenliste, unabhängig vom Ausschnitt (Plan 0086, E5)
+  const withoutPlace = useMemo(
+    () =>
+      onMap
+        ? withoutPlaceGroup(
+            visible.filter((o) => !hasPlace(o)),
+            now,
+            rule,
+            fits,
+          )
+        : [],
+    [onMap, visible, now, rule, fits],
+  );
+  const placedGroups = useMemo((): ListGroup<Occurrence<SiteOffer>>[] => {
     if (sort === "neu") return groupByListing(inView, now, rule, fits);
     if (sort === "nah") return groupByReach(inView, now, reachOf, rule, fits);
     return groupByNextSession(inView, now, rule, fits).map(({ day, items }) => ({
@@ -285,6 +305,7 @@ export function useOfferViews({
       items,
     }));
   }, [sort, inView, now, rule, fits, reachOf]);
+  const groups = useMemo(() => [...placedGroups, ...withoutPlace], [placedGroups, withoutPlace]);
   const dataEnd = useMemo(() => lastSessionDay(upcoming), [upcoming]);
   const today = berlinIsoDate(now);
   const savedQuick = useMemo(() => quickRanges(today, dataEnd), [today, dataEnd]);
@@ -331,13 +352,12 @@ export function useOfferViews({
   );
   const savedListVisibleList = useMemo(() => savedListVisible.map((o) => o.offer), [savedListVisible]);
   const savedFiltered = sheetFiltered || listChipsActive;
+  const onSavedMap = route.tab === "merkliste-karte";
   const savedInView = useMemo(
-    () =>
-      route.tab === "merkliste-karte" && extent
-        ? savedListVisible.filter((o) => !isOutside(extent, placeKey(o.offer.venue.geo)))
-        : savedListVisible,
-    [route.tab, extent, savedListVisible],
+    () => (onSavedMap ? savedListVisible.filter((o) => inExtent(extent, o.offer)) : savedListVisible),
+    [onSavedMap, extent, savedListVisible],
   );
+  const savedWithoutPlace = useMemo(() => savedListVisible.filter((o) => !hasPlace(o.offer)), [savedListVisible]);
   // Der Kalender der Merkliste zeigt regelmäßige Angebote nur an Terminen, die zum Alter passen, wie Liste, Statuszeile
   // und Datei (Plan 0028, E3). Unabhängig vom Altersfilter in „Entdecken“: Gemerktes ist bewusst gewählt.
   const savedFits = useMemo(() => sessionFit(birthDate), [birthDate]);
@@ -451,6 +471,7 @@ export function useOfferViews({
     savedVisible,
     savedListVisible,
     savedInView,
+    savedWithoutPlace,
     savedFiltered,
     savedFilterCount: savedCount,
     savedGroups,

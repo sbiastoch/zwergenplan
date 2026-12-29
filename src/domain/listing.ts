@@ -52,6 +52,8 @@ export type ListGroupHead =
   | { kind: "frueher" }
   | { kind: "wegzeit"; band: ReachBand }
   | { kind: "ohne-wegzeit" }
+  /** letzte Gruppe der Kartenliste: Angebote ohne Lage, nicht auf der Karte (Plan 0086, E5) */
+  | { kind: "ohne-ort" }
   /** eine Gruppe ohne sichtbaren Kopf: „Zuletzt gemerkt“ auf der Merkliste (Plan 0057, E6) */
   | { kind: "flach" };
 
@@ -161,4 +163,18 @@ export function groupByReach<T extends Offer>(
   if (without.length > 0)
     groups.push({ kind: "ohne-wegzeit", key: "ohne-wegzeit", items: without.sort(byStartThenTitle) });
   return groups;
+}
+
+/** Angebote ohne Lage als letzte Gruppe der Kartenliste, unabhängig vom Ausschnitt (Plan 0086, E5); leer ohne sie */
+export function withoutPlaceGroup<T extends Offer>(
+  offers: readonly T[],
+  now: Date,
+  rule?: SessionRule,
+  fits?: SessionFit,
+): ListGroup<Occurrence<T>>[] {
+  const items = offers.flatMap((offer) => {
+    const session = shownSession(offer, now, rule, fits);
+    return session ? [{ offer, session }] : [];
+  });
+  return items.length > 0 ? [{ kind: "ohne-ort", key: "ohne-ort", items: items.sort(byStartThenTitle) }] : [];
 }

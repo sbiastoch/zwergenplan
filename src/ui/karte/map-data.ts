@@ -4,15 +4,14 @@
  * Alter und Startpunkt (`useOfferViews().map`; ADR 0008, Arch-Review B1 und m1).
  */
 import { initialCamera, overviewCamera, type StartCamera } from "../../domain/camera.ts";
-import type { GeoPoint } from "../../domain/geo.ts";
 import { type Place, placesOf } from "../../domain/places.ts";
 import type { Origin } from "../../domain/reach.ts";
 import { NETWORKS } from "../../domain/regions.ts";
+import type { SiteOffer } from "../../domain/site-data.ts";
 import { NETWORK } from "../network.ts";
 
-interface MapOffer {
-  venue: { name: string; address: string; district?: string | undefined; geo: GeoPoint };
-}
+/** Angebote ohne Lage dürfen dabei sein: Sie ergeben keinen Ort (Plan 0086, E5) */
+type MapOffer = Pick<SiteOffer, "venue">;
 
 export function mapData<T extends MapOffer>(
   visible: readonly T[],

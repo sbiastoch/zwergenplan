@@ -6,6 +6,41 @@
   },
   "offers": [
     {
+      "id": "rheindd5",
+      "providerId": "rheinzwerge-beispiel",
+      "venueId": "rheinzwerge-beispiel-turnsaal",
+      "title": "Turnen in der Weberstraße",
+      "summary": "Fiktives Eltern-Kind-Turnen für die Tests, mit Anschrift, aber ohne Lage.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2026-10-06T16:30:00+02:00",
+          "end": "2026-10-06T17:30:00+02:00"
+        },
+        {
+          "start": "2026-10-13T16:30:00+02:00",
+          "end": "2026-10-13T17:30:00+02:00"
+        }
+      ],
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2026-10-05T05:40:00+02:00"
+      },
+      "url": "https://example.org/rheinzwerge",
+      "sourceUrl": "https://example.org/rheinzwerge",
+      "listedAt": "2026-09-28T05:00:00+02:00"
+    },
+    {
       "id": "rheinaa2",
       "providerId": "rheinzwerge-beispiel",
       "venueId": "rheinzwerge-beispiel-raum",
@@ -43,6 +78,41 @@
         {
           "start": "2026-11-04T10:00:00+01:00",
           "end": "2026-11-04T11:30:00+01:00"
+        }
+      ],
+      "availability": {
+        "status": "ohne-anmeldung",
+        "checkedAt": "2026-10-05T05:40:00+02:00"
+      },
+      "url": "https://example.org/rheinzwerge",
+      "sourceUrl": "https://example.org/rheinzwerge",
+      "listedAt": "2026-09-28T05:00:00+02:00"
+    },
+    {
+      "id": "rheincc4",
+      "providerId": "rheinzwerge-beispiel",
+      "venueId": "rheinzwerge-beispiel-sporthalle",
+      "title": "Turnen in der Sporthalle",
+      "summary": "Fiktives Eltern-Kind-Turnen für die Tests, dessen Ort niemand kennt.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2026-10-08T16:00:00+02:00",
+          "end": "2026-10-08T17:00:00+02:00"
+        },
+        {
+          "start": "2026-10-15T16:00:00+02:00",
+          "end": "2026-10-15T17:00:00+02:00"
         }
       ],
       "availability": {
@@ -117,5 +187,18 @@
       "sourceUrl": "https://example.org/rheinzwerge",
       "listedAt": "2026-09-15T05:00:00+02:00"
     }
-  ]
+  ],
+  "venues": {
+    "rheinzwerge-beispiel": [
+      {
+        "id": "rheinzwerge-beispiel-sporthalle",
+        "name": "Sporthalle der Schule am Beispielweg"
+      },
+      {
+        "id": "rheinzwerge-beispiel-turnsaal",
+        "name": "Turnsaal",
+        "address": "Weberstraße 5"
+      }
+    ]
+  }
 }

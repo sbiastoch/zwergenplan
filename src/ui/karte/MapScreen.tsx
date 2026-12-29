@@ -7,7 +7,6 @@
 import { type ComponentType, useCallback, useEffect, useMemo, useState } from "react";
 import { originKey } from "../../domain/camera.ts";
 import type { Bounds } from "../../domain/map-view.ts";
-import { placeKey as keyOf } from "../../domain/place-key.ts";
 import { offersInBounds, type Place } from "../../domain/places.ts";
 import type { SiteOffer } from "../../domain/site-data.ts";
 import { BigSlot } from "../BigMapBar.tsx";
@@ -52,7 +51,7 @@ export function MapScreen(props: MapScreenProps) {
   const { selected, reveal, tap } = useSelection(placeKey, props.overlayOpen, props.focusKey);
   const state = module.kind === "fehler" || problem ? "fehler" : ready && module.kind === "da" ? "bereit" : "laden";
   // Ausschnitt an die Liste unter der Karte, nach Orten (Plan 0056, E5)
-  const known = useMemo(() => new Set(offers.map((o) => keyOf(o.venue.geo))), [offers]);
+  const known = useMemo(() => new Set(places.map((p) => p.key)), [places]);
   const inBounds = useCallback((bounds: Bounds) => offersInBounds(offers, bounds), [offers]);
   const onViewport = useInViewReport(inBounds, known, state === "fehler", onInView);
 

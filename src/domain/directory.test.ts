@@ -11,8 +11,8 @@ import {
 import { applyFilters, EMPTY_FILTER, type FilterState } from "./filter.ts";
 import type { MapExtent } from "./map-view.ts";
 import { countProviders } from "./provider-count.ts";
-import { airlineReach, type Origin, type Reach } from "./reach.ts";
-import { type SiteOffer, type SiteProvider, toProviderDirectory } from "./site-data.ts";
+import { airlineReach, type Origin, type Reach, type ReachFn } from "./reach.ts";
+import { hasPlace, type SiteOffer, type SiteProvider, toProviderDirectory } from "./site-data.ts";
 import { FIXTURE_NOW, fixtureSiteOffers, loadFixtures, fixturePublicId as pid } from "./test-fixtures.ts";
 
 /** Katalog wie in anbieter.json (Plan 0010, E6): derselbe Weg wie im Build, damit die Tests nicht abdriften. */
@@ -71,6 +71,9 @@ const gostenhof: Origin = {
   label: "Gostenhof",
   districtId: "gostenhof",
 };
+
+/** Entfernung zum Ort des Angebots wie in der App (`reachCache`) */
+const at = (reach: ReachFn) => (o: SiteOffer) => (hasPlace(o) ? reach(o.venue) : undefined);
 
 describe("providerRows", () => {
   it("ohne Filter und Startpunkt: aktive alphabetisch, Turnverein ohne Termine am Ende", () => {
@@ -136,7 +139,7 @@ describe("providerRows", () => {
 
   it("Luftlinie ab Gostenhof: nach dem nächsten Ort sortiert, Turnverein weiter am Ende", () => {
     const reach = airlineReach(gostenhof);
-    const result = rows({ reachOf: (o) => reach(o.venue), byReach: true });
+    const result = rows({ reachOf: at(reach), byReach: true });
     expect(ids(result.active)).toEqual([
       pid("theater-beispiel"),
       pid("familientreff-beispiel"),
@@ -175,7 +178,7 @@ describe("providerRows", () => {
 
   it("byReach: Anbieter ohne Wert stehen hinter denen mit Wert, untereinander alphabetisch", () => {
     const reach = airlineReach(gostenhof);
-    const reachOf = (o: SiteOffer) => (o.providerId === pid("theater-beispiel") ? reach(o.venue) : undefined);
+    const reachOf = (o: SiteOffer) => (o.providerId === pid("theater-beispiel") ? at(reach)(o) : undefined);
     expect(ids(rows({ reachOf, byReach: true }).active)).toEqual([
       pid("theater-beispiel"),
       pid("stadtbibliothek-beispiel"),
@@ -187,7 +190,7 @@ describe("providerRows", () => {
 
   it("ohne byReach bleibt es alphabetisch, auch wenn reachOf Werte liefert", () => {
     const reach = airlineReach(gostenhof);
-    const result = rows({ reachOf: (o) => reach(o.venue) });
+    const result = rows({ reachOf: at(reach) });
     expect(ids(result.active)[0]).toBe(pid("stadtbibliothek-beispiel"));
     expect(result.active[0]?.nearest?.kind).toBe("luftlinie");
   });
@@ -210,6 +213,16 @@ describe("providerRows", () => {
     });
     expect(theater?.provider.url).toBeUndefined();
     expect(theater).toMatchObject({ shown: 2, upcoming: 2, places: ["Gostenhof"] });
+  });
+
+  it("Rückfall ohne Orte ohne Lage, wie im Katalog: Das Sheet verlinkt jede Anschrift als Route (Plan 0086, E4)", () => {
+    const theater = pid("theater-beispiel");
+    const open = upcoming.map((o) => (o.providerId === theater ? { ...o, venue: { name: "Sporthalle" } } : o));
+    const providers = catalog.filter((p) => p.id !== theater);
+    const row = rows({ providers, visible: open, upcoming: open }).active.find((r) => r.provider.id === theater);
+    expect(row?.provider.venues).toEqual([]);
+    // die Zeile nennt den Ort trotzdem
+    expect(row?.places).toEqual(["Sporthalle"]);
   });
 
   it("Invariante: active.length === Anzahl verschiedener Anbieter in visible", () => {
@@ -281,7 +294,7 @@ describe("providerRows: gemerkte Anbieter (Plan 0025, E3)", () => {
   it("die Suche wirkt auf saved; saved ist nach Name sortiert, auch mit Startpunkt", () => {
     const reach = airlineReach(gostenhof);
     const saved = [pid("turnverein-beispiel"), pid("theater-beispiel"), pid("familientreff-beispiel")];
-    const all = rows({ saved, reachOf: (o) => reach(o.venue), byReach: true });
+    const all = rows({ saved, reachOf: at(reach), byReach: true });
     const byName = [...all.saved].sort((a, b) => a.provider.name.localeCompare(b.provider.name, "de"));
     expect(ids(all.saved)).toEqual(ids(byName));
     expect(all.saved).toHaveLength(3);
