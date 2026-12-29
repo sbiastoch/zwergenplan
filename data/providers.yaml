@@ -3917,7 +3917,7 @@
     - url: https://familienbegleitung-duesseldorf.de/termine/
       kind: html
       use: termine
-      hint: Nur Termine im Geburtshaus, im Familiencafé am EVK und bei Mama macht. Babymassage im Geburtshaus weglassen (steht in der Hebamio-Liste); Termine an anderen Orten weglassen
+      hint: Babymassage im Geburtshaus weglassen (steht in der Hebamio-Liste)
     - url: https://familienbegleitung-duesseldorf.de/babymassage/
       kind: html
       use: info
@@ -3928,7 +3928,7 @@
   verified: 2026-10-24
   notes:
     - Die Babymassage im Geburtshaus (auch für queere Familien) steht auch in der Hebamio-Liste des Geburtshauses (Eintrag geburtshaus-duesseldorf).
-    - Weitere Orte der Terminliste sind Stadtteilladen Wersten, Haus für Kinder Lierenfeld, Urdenbach und Familiencafé SANA Gerresheim; vollständige Adressen nicht ermittelt, deshalb nicht aufgenommen.
+    - Zu den Treffen in Düsseldorf-Urdenbach nennt die Seite keine Adresse. Die Adressen von Stadtteilladen Wersten, SANA und Haus für Kinder stammen aus den Einträgen caritas-stadtteilladen-wersten und kinderschutzbund-duesseldorf.
     - Elternseminare bei Mama macht (Beikost, Abstillen) mit Baby erlaubt; Stillsprechstunden im Familiencafé am EVK.
   venues:
     - id: familienbegleitung-duesseldorf
@@ -3949,6 +3949,24 @@
       district: Friedrichstadt
       geo: { lat: 51.216573, lon: 6.780557 }
       hint: Elternseminare mit Baby (Beikost, Abstillen)
+    - id: familienbegleitung-duesseldorf-stadtteilladen-wersten
+      name: Stadtteilladen Wersten
+      address: Liebfrauenstr. 30, 40591 Düsseldorf
+      district: Wersten
+      geo: { lat: 51.189362, lon: 6.820343 }
+      hint: offenes Stilltreffen im Stadtteilladen Düsseldorf-Wersten
+    - id: familienbegleitung-duesseldorf-sana
+      name: Familiencafé am Sana Krankenhaus Gerresheim
+      address: Im Heidewinkel 8, 40625 Düsseldorf
+      district: Gerresheim
+      geo: { lat: 51.244628, lon: 6.855575 }
+      hint: Offene Still- und Beikostsprechstunde am SANA Gerresheim
+    - id: familienbegleitung-duesseldorf-haus-fuer-kinder
+      name: Familiencafé BLAUER ELEFANT (Haus für Kinder)
+      address: Posener Str. 60, 40231 Düsseldorf
+      district: Lierenfeld
+      geo: { lat: 51.210231, lon: 6.833333 }
+      hint: Offene Still- und Beikostsprechstunde im Haus für Kinder, Lierenfeld
 - id: duessel-mami
   publicId: wyn79777
   role: anbieter
@@ -4625,7 +4643,7 @@
     - url: https://www.duesseldorfertv.de/eltern-kind-turnen
       kind: html
       use: termine
-      hint: Feste Wochenzeiten, keine Einzeltermine. Wochenregel ausrollen, Schulferien NRW ausnehmen. Gruppen sind voll, nur Warteliste.
+      hint: Feste Wochenzeiten, keine Einzeltermine. Wochenregel ausrollen. Gruppen sind voll, nur Warteliste.
   availability:
     shown: ja
     how: Gruppen derzeit voll; Warteliste für Kinder unter 3 Jahren per Formular
@@ -4653,7 +4671,7 @@
     - url: https://tbh-sport.de/eltern-kind-turnen/
       kind: html
       use: termine
-      hint: Feste Wochenzeiten je Halle, keine Einzeltermine. Wochenregel ausrollen, Schulferien NRW ausnehmen. Für Kinder, die schon laufen können.
+      hint: Feste Wochenzeiten je Halle, keine Einzeltermine. Wochenregel ausrollen. Für Kinder, die schon laufen können.
   availability:
     shown: nein
     how: Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp
@@ -4694,7 +4712,7 @@
     - url: https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/
       kind: html
       use: termine
-      hint: Tabelle mit Tag, Uhrzeit, Ort und Altersgruppe. Wochenregel ausrollen, Schulferien NRW ausnehmen. Nur Gruppen mit Alter ab 2 Jahren; Gruppen 3–5 Jahre weglassen.
+      hint: Tabelle mit Tag, Uhrzeit, Ort und Altersgruppe. Wochenregel ausrollen. Nur Gruppen mit Alter ab 2 Jahren; Gruppen 3–5 Jahre weglassen.
   availability:
     shown: ja
     how: Kein Platz frei, Warteliste per E-Mail; frühestens im nächsten Jahr wieder Plätze
@@ -4735,7 +4753,7 @@
     - url: https://www.tsv-jahn.de/de/sportangebot/sportangebote-und-abteilungen/eltern-kind/
       kind: html
       use: termine
-      hint: Gruppenliste mit Wochentag, Zeit, Alter und Ort. Wochenregel ausrollen, Schulferien NRW ausnehmen. Hinweis „voll belegt“ als Warteliste lesen.
+      hint: Gruppenliste mit Wochentag, Zeit, Alter und Ort. Wochenregel ausrollen. Hinweis „voll belegt“ als Warteliste lesen.
   availability:
     shown: teilweise
     how: Hinweis „z. Zt. voll belegt“ je Gruppe, Nachfrage übersteigt das Angebot
@@ -4776,7 +4794,7 @@
     - url: https://ksv-duesseldorf.de/de/pages/kinder-und-jugendsport
       kind: html
       use: termine
-      hint: Krabbel- und Lauflerngruppe 1–2 Jahre, Eltern-Kind-Turnen 2–4 Jahre. Wochenregel ausrollen, Schulferien NRW ausnehmen. Kinderturnen ab 4 Jahren weglassen.
+      hint: Krabbel- und Lauflerngruppe 1–2 Jahre, Eltern-Kind-Turnen 2–4 Jahre. Wochenregel ausrollen. Kinderturnen ab 4 Jahren weglassen.
   availability:
     shown: nein
     how: Anmeldung über Kursanmeldung auf der Website, große Nachfrage mit Regeln für das Kinderprogramm
@@ -4817,7 +4835,7 @@
     - url: https://www.gtv-sport.de/sportangebot-verein/eltern-kind-turnen/
       kind: html
       use: termine
-      hint: Tabelle mit Tag, Zeit, Alter, Ort als Hallennummer (1–10), Warteliste im Feld. Wochenregel ausrollen, Schulferien NRW ausnehmen. Gruppen 2–5 Jahre sind Randfälle.
+      hint: Tabelle mit Tag, Zeit, Alter, Ort als Hallennummer (1–10), Warteliste im Feld. Wochenregel ausrollen. Gruppen 2–5 Jahre sind Randfälle.
     - url: https://www.gtv-sport.de/sportangebot-kurse/turn-knirpse/
       kind: html
       use: termine
@@ -4879,7 +4897,7 @@
     - url: https://www.tg1881.de/eltern-kind-turnen/
       kind: html
       use: termine
-      hint: Eine Gruppe jeden Dienstag; Wochenregel ausrollen, Schulferien NRW ausnehmen. Altersangabe fehlt auf der Seite.
+      hint: Eine Gruppe jeden Dienstag; Wochenregel ausrollen. Altersangabe fehlt auf der Seite.
   availability:
     shown: nein
     how: Anmeldung über die Übungsleiterin per Mobiltelefon

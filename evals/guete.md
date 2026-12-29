@@ -11,6 +11,10 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 8 | `3973b4bf69c2` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 2.6 (7 an 120 von 286 Stellen) | bestanden | 14.72 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 9 | `3973b4bf69c2` | opus (medium) | 9 von 100 (95 %: 4.8 bis 16.2 %) | 4.1 (8 an 120 von 425 Stellen) | bestanden | 14.75 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 10 | `3973b4bf69c2` | opus (medium) | 18 von 200 (95 %: 5.8 bis 13.8 %) | 2.5 (5 an 120 von 425 Stellen) | bestanden | 24.93 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 12 | `3973b4bf69c2` | opus (medium) | 3 von 100 (95 %: 1.0 bis 8.5 %) | 6.0 (12 an 120 von 422 Stellen) | nicht bestanden | 12.47 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 11 | `3973b4bf69c2` | opus (medium) | 3 von 100 (95 %: 1.0 bis 8.5 %) | 8.6 (17 an 120 von 422 Stellen) | nicht bestanden | 12.03 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 13 | `3973b4bf69c2` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 2.9 (6 an 120 von 411 Stellen) | bestanden | 11.23 $ |
+| 2026-12-29 | Düsseldorf | 2026-12-29, Seed 14 | `3973b4bf69c2` | opus (medium) | 7 von 100 (95 %: 3.4 bis 13.7 %) | 3.4 (7 an 120 von 411 Stellen) | bestanden | 11.33 $ |
 
 ## Düsseldorf, erster Lauf, 29.12.2026
 
@@ -39,6 +43,10 @@ Lauf `52407750137`, 699 Angebote von 30 Anbietern, zwei Ziehungen (Seed 9 und 10
 Unter den zu Unrecht fehlenden sind vor allem eigene Kurse in fremden Häusern (`fremd`); auch dazu gibt es jetzt eine Leseregel. Fehlalarme des Prüfers sind die Funde zur Sandküche (`sy6g3koi`, `76pvyugi`, `lz89dlrz`) und zum Mama-Yoga (`23avj9jj`): Die anderen Tage stehen als eigene Angebote in der App. Bei 145 Angeboten sah er sie nicht, weil er nur die ersten 30 ähnlichen bekam; seither sind es die ähnlichsten.
 
 Trockenlauf mit den neuen Leseregeln für sechs Anbieter, 33 Aufrufe: keine ID verloren, alle zwölf AGB-Kurse mit eigenem Alter. Beim ASG gegen die Seite gezählt: vorher 16 von 132 Platzangaben falsch, danach keine.
+
+Seed 11 und 12 auf diesem Stand: je 3 von 100 mit Fehler, aber 8,6 und 6,0 je 100 fehlen, also nicht bestanden. Ursachen: Unter einer Straße mit Hausnummer stand die Kursnummer, und der Code zog beide Zahlen zusammen (`evidencedPlace`); alle eigenen Kurse des ASG in anderen Häusern fielen so weg. Und der Katalog verbot bei der Familienbegleitung andere Orte. Beides ist behoben, dazu die Vorgabe „Schulferien ausnehmen“ bei sieben Vereinen, deren Seiten zu den Ferien nichts sagen.
+
+Seed 13 und 14 danach, 714 Angebote: 8 und 7 von 100, es fehlen 2,9 und 3,4 je 100. Nach Punkt 4 nicht bestanden: Beim ASG bestätigte der Leser diesmal fünf falsche Platzangaben. Daraus wurde Plan 0081.
 
 ## Nürnberg und Fürth, 28.12.2026
 

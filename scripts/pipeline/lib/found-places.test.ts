@@ -40,6 +40,13 @@ describe("evidencedPlace", () => {
     ["ganze Anschrift", KITA, "Kursort: Kita Linde, Lindenweg 4, 90408 Nürnberg", KITA],
     ["ohne belegte Postleitzahl", KITA, "Kita Linde, Lindenweg 4", { name: KITA.name, address: "Lindenweg 4" }],
     [
+      "Kursnummer in der nächsten Zeile",
+      { name: "Kita Linde", address: "Lindenweg 4" },
+      "14.30 Uhr\nKita Linde, Lindenweg 4\n2702621307",
+      { name: "Kita Linde", address: "Lindenweg 4" },
+    ],
+    ["Hausnummer geht weiter", { address: "Lindenweg 4" }, "Lindenweg 45", undefined],
+    [
       "Ortstyp vor der Straße",
       { address: "Turnhalle Lindenweg 4" },
       "Turnhalle Lindenweg 4",
