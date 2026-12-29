@@ -79,6 +79,21 @@
    "status": "ok",
    "checkedAt": "2026-12-29T22:23:22+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
+   "pending": {
+    "inputHash": "e9220020ce1b1c660e2c02e1679568c9b28f7834ef4af0a467ddc7461dbe9e30",
+    "read": {
+     "whole": "2026-12-29T22:49:09+01:00",
+     "excerpt": "c6527f4875febe43",
+     "lines": "JuJ0Y4wB7KFTE4gRikCLyNvyIu1El-Rdp7cO5zCu_aHCJzVuIYSLUubEz6VP2hBtkBNpb8MkgpJw6IN0PspOVzMXFKufgVjhUX-quvkWpcz2ocvAv_moP7kdpzs9dzkWpcz2Npb8Mkr9mPHVEKzuKZPUrA9gdElEJR8u0bJfxy9d8rZVdzmmlJkFCNOgX2KlcpWKeAfJy2o5lFDWtb05iynTJbUi-Kuzpw8ScpWKeAfJy2o5nvRJ-LioVog109kn8SPcEKWXTCZuWeBGT8JmZzljvmcoq1EMKmAvKW18mZ_XVST3jVSWQ12V0TH_ys9kAqgMfXmokVyLJodOJAWjUU9EqsB8bDFLByL60i7xLGJCMszwS5zNjWca9_yXLm6EZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk0TH_ys9kAqgMPB2EqKyLJodOJAWjUUEzyCQSLGJCMszwS5zNjWca9_hkucUqZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk7rx7jrutQFLuMNriVkpT6F9eapdgRq",
+     "days": "63,78",
+     "at": [],
+     "other": {
+      "vorbei": "51-84"
+     }
+    },
+    "model": "haiku",
+    "events": []
+   },
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
     "excerpt": "79102edd252ccd45",

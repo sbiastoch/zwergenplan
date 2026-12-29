@@ -1,6 +1,201 @@
 {
  "version": 2,
  "units": {
+  "seite:https://buchung.olantis.com/de/bookings/block_list/course_id/19/": {
+   "events": [],
+   "status": "fehler",
+   "reason": "Einbruch zurückgehalten (8 → 1 Angebote), Vorstand bleibt",
+   "checkedAt": "2026-12-29T22:49:09+01:00",
+   "failingSince": "2026-12-29T22:49:09+01:00",
+   "pending": {
+    "inputHash": "62204e5bb6874f2a26388fd14d0cc7be15ced650c8bc6aeae7186d74bcb2374a",
+    "read": {
+     "whole": "2026-12-29T22:49:09+01:00",
+     "excerpt": "57171ef75c3352fc",
+     "lines": "6DwZaHwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+     "at": [
+      "15-22,59-66"
+     ],
+     "other": {
+      "ohne-termin": "103-110"
+     },
+     "details": {
+      "https://buchung.olantis.com/de/course_blocks/details/6099/": "9A_YsUIH"
+     }
+    },
+    "model": "haiku",
+    "events": [
+     {
+      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+      "title": "Babyschwimmen (4–12 Monate)",
+      "summary": "Wassergewöhnung für Babys von 4 bis 12 Monaten gemeinsam mit einem Elternteil im extra erwärmten Becken. Die Einheiten dauern 45 Minuten.",
+      "topics": [
+       "babyschwimmen"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "122,00 € (inkl. Eintrittspreis)",
+      "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
+      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
+      "category": "wasser",
+      "age": {
+       "minMonths": 4,
+       "maxMonths": 12
+      },
+      "availability": {
+       "status": "warteliste",
+       "note": "0 freie Plätze, Eintrag in die Warteliste möglich"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-08T11:00",
+         "end": "2027-01-08T11:45"
+        },
+        {
+         "start": "2027-01-15T11:00",
+         "end": "2027-01-15T11:45"
+        },
+        {
+         "start": "2027-01-22T11:00",
+         "end": "2027-01-22T11:45"
+        },
+        {
+         "start": "2027-01-29T11:00",
+         "end": "2027-01-29T11:45"
+        },
+        {
+         "start": "2027-02-05T11:00",
+         "end": "2027-02-05T11:45"
+        },
+        {
+         "start": "2027-02-12T11:00",
+         "end": "2027-02-12T11:45"
+        },
+        {
+         "start": "2027-02-19T11:00",
+         "end": "2027-02-19T11:45"
+        },
+        {
+         "start": "2027-02-26T11:00",
+         "end": "2027-02-26T11:45"
+        },
+        {
+         "start": "2027-03-05T11:00",
+         "end": "2027-03-05T11:45"
+        },
+        {
+         "start": "2027-03-12T11:00",
+         "end": "2027-03-12T11:45"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "seite:https://buchung.olantis.com/de/bookings/block_list/course_id/28/": {
+   "events": [],
+   "status": "fehler",
+   "reason": "Einbruch zurückgehalten (8 → 1 Angebote), Vorstand bleibt",
+   "checkedAt": "2026-12-29T22:49:09+01:00",
+   "failingSince": "2026-12-29T22:49:09+01:00",
+   "pending": {
+    "inputHash": "bcb282dfb4acb0bb94a9e55406b60fc7d6cdb92ac636e3934bb8879758388374",
+    "read": {
+     "whole": "2026-12-29T22:49:09+01:00",
+     "excerpt": "0c7af614a5f5749e",
+     "lines": "Wn2ImPwB7KFTEgc5l8DX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwfUFjXeYuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3a4ayc_F5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF75IL2_wB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exQ2GweAxeKTWc-44g_CR8V7oqoIiztQKYtt7FerZ5h-zbwqmya4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOFJruPmCwB7KFT3dnCopDX6fqg4S0eTJnKknuyTSuzaPEycSyyYdOEkKAz8NC0LvthO31t424cnWMiwf9fC2exuhPhSpTd4PPDixCNqJR8V7oqoIiztQKYtt7FI6zVRatA7cSua4ayc_B93ua3X-zrZvF5ChBS9co4901Z7O0dOfqewZSESaFKrVc2aG1QWMLAuKYFGSXDL2mv7w_oc7gWvxWC9EHQ5wPGbCg5Hqm5KLoYaHL6jf28Lv1B9bSXutV-94E3PDOF",
+     "at": [
+      "15-22,103-110"
+     ],
+     "other": {
+      "ohne-termin": "59-66"
+     },
+     "details": {
+      "https://buchung.olantis.com/de/course_blocks/details/6810/": "Wuqyzmqg"
+     }
+    },
+    "model": "haiku",
+    "events": [
+     {
+      "providerId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+      "venueId": "olantis-schwimmschule-olantis-huntebad-sportwelt",
+      "title": "Eltern-Kind-Schwimmen (2–3,5 J.), donnerstags 16:00",
+      "summary": "Kinder lernen das Wasser spielerisch kennen, mit Bewegungsspielen und ersten Sprüngen vom Beckenrand. Anschluss an das Babyschwimmen, Gruppenerlebnis für Eltern und Kind.",
+      "topics": [
+       "kleinkindschwimmen"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "116,00 € (inkl. Eintrittspreis)",
+      "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
+      "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
+      "category": "wasser",
+      "age": {
+       "minMonths": 24,
+       "maxMonths": 36
+      },
+      "availability": {
+       "status": "frei",
+       "note": "15 freie Plätze; Buchung ab 07.01.2027, 10:00"
+      },
+      "registrationWindow": {
+       "opens": "2027-01-07T10:00"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-03-04T16:00",
+         "end": "2027-03-04T16:30"
+        },
+        {
+         "start": "2027-03-11T16:00",
+         "end": "2027-03-11T16:30"
+        },
+        {
+         "start": "2027-03-18T16:00",
+         "end": "2027-03-18T16:30"
+        },
+        {
+         "start": "2027-03-25T16:00",
+         "end": "2027-03-25T16:30"
+        },
+        {
+         "start": "2027-04-01T16:00",
+         "end": "2027-04-01T16:30"
+        },
+        {
+         "start": "2027-04-08T16:00",
+         "end": "2027-04-08T16:30"
+        },
+        {
+         "start": "2027-04-15T16:00",
+         "end": "2027-04-15T16:30"
+        },
+        {
+         "start": "2027-04-22T16:00",
+         "end": "2027-04-22T16:30"
+        },
+        {
+         "start": "2027-04-29T16:00",
+         "end": "2027-04-29T16:30"
+        },
+        {
+         "start": "2027-05-13T16:00",
+         "end": "2027-05-13T16:30"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
   "seite:https://buchung.olantis.com/de/courses/times/19/": {
    "events": [
     {
@@ -435,11 +630,11 @@
  "beilagen": {
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/19/": {
    "status": "ok",
-   "checkedAt": "2026-12-29T22:23:22+01:00"
+   "checkedAt": "2026-12-29T22:49:09+01:00"
   },
   "seite:https://buchung.olantis.com/de/bookings/single_bookings/28/": {
    "status": "ok",
-   "checkedAt": "2026-12-29T22:23:22+01:00"
+   "checkedAt": "2026-12-29T22:49:09+01:00"
   }
  }
 }
