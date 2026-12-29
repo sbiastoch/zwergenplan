@@ -1,0 +1,125 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.dsc-ol.de/sportarten-breitensport/kindersport": {
+   "events": [
+    {
+     "providerId": "dsc-oldenburg-e-v",
+     "venueId": "dsc-oldenburg-e-v",
+     "title": "Eltern/Kind-Turnen ab 1 Jahr (Montag)",
+     "summary": "Spielerisches Turnen für Eltern mit Kleinkind in der Sporthalle, mit Geräten, Bällen und Kleingeräten. Einfach vorbeikommen, Sportzeug mitbringen.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
+     "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:45",
+      "end": "17:30",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "dsc-oldenburg-e-v",
+     "venueId": "dsc-oldenburg-e-v-2",
+     "title": "Eltern/Kind-Sport ab 1 bis 3 Jahre (Mittwoch)",
+     "summary": "Eltern und Kleinkinder entdecken gemeinsam die Sporthalle mit all ihren Möglichkeiten. Einfach vorbeikommen, Sportzeug mitbringen.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
+     "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "dsc-oldenburg-e-v",
+     "venueId": "dsc-oldenburg-e-v-3",
+     "title": "Vater/Mutter/Kind-Sport im 1. Kindergartenjahr (Donnerstag)",
+     "summary": "Erste Bewegungsschritte in der Sporthalle zum Spielen, Toben und Kennenlernen der Geräte; die Großen spielen gerne mit. Einfach vorbeikommen, Sportzeug mitbringen.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
+     "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
+     "category": "bewegung",
+     "availability": {
+      "status": "ohne-anmeldung",
+      "note": "Einfach vorbeikommen"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "8ce9a098819e0676f21758edfb189211222ed995b49ca3eaaa6d3b14425ae77d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "4abe2a76d69f4b70",
+    "lines": "WeU3ZxwB7KFT1X6ReMVCPJsZxWucXz-GRkpE7xSGBhA7FdgWt_gK7cRxkeFylSgkmhIIGFHJvZRAH_mpb5f9P8HEACU8EDCPgrWKPeBX13lrSoCmYkGSLOfB1L3OO-lcVLzBtsnSwbFDuFcZ9K7sSSMX8KaetwP8au_Y3n2AnOl9KvRKUzxJ8qZDdeIU1wNYTHAhqLjHnIbHMX8KaewuECyhFothhwnOl9KvJPaR6P-ietV_8qZDdeIdzcWuIgLnCPTHAhqLMX8Kaedsk60Vp2hY2jnOl9KvM9TJ_OKOtLtG8qZDde6L2hcatfBXysTHAhqLEiG2eZMX8KaesVxNqop2hY2jM9KbhfIdzcWujb3VLAMX8KaesVxNqoFothhwnOl9KvECc5iIQWvenVL8W3cNA9V_BD6Hl9ZzsVxNqoV3dWgmGwrXhOOnhpU4Ml7s-duKYFGS9iT88N55Q0HsOnhpU4O5P4ZYgrWHWl1c1V8ddkyyQ_n42ofH6tNPedRxkeFyaHocvf3dfyXHBRPAPizPjdG4IU_q8WJyB0OZ",
+    "days": "27,36,46,57,63,71",
+    "at": [
+     "27-28,31-32",
+     "46-50",
+     "63-67"
+    ],
+    "other": {
+     "ab-3": "29-30,33-34,36-44,51-55,57-61",
+     "kein-kinderangebot": "68-72"
+    }
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  }
+ }
+}

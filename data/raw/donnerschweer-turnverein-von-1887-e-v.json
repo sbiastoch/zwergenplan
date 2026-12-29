@@ -1,0 +1,123 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/": {
+   "events": [
+    {
+     "providerId": "donnerschweer-turnverein-von-1887-e-v",
+     "venueId": "donnerschweer-turnverein-von-1887-e-v",
+     "title": "Eltern-Kind-Turnen, dienstags 16:00",
+     "summary": "Gemeinsames Turnen und Bewegungsspiele für Eltern mit ihren kleinen Kindern in der Halle der Grundschule Donnerschwee. Alter und Anmeldung stehen auf der Seite nicht.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
+     "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "17:45",
+      "from": "2026-12-29"
+     }
+    }
+   ],
+   "inputHash": "d828ccc69d1cc8648bb6e3dda38f482eafe65552fd394ae767324c48778babac",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "f2d38f4d276380a3",
+    "lines": "Y3JoQ_wB7KFT_nttN6Ub4mITI449uOq2nXbatTzyKZzO8WFzFQORaidPJJMftMAiZYtwP8aukiCkALwxsPsCOrfGfirwrtfJHtRDU_6DDO42wxsPsCOrfGfiJVAVo25CZa6icBNDqcwuECyhSevfiIcHKx1OrwrtfJwxsPsCY_O52NfiSfnv4p6fnInykrCAnhUezmdsk60VMrXQhV4nONbsV-aKZFEgzyLdHO_bhoRfu8MWFfLT5AfjSY1RsVxNqoUxJEeojzJwauHO_bhonfrm8PQWCHALvJINnCWBXd8fLsIWQqfpUJZFEyfiX2nUjrvToHHPYg4p6fnIfCKq2Ca5R-flwxsPsCOrfGfi",
+    "days": "12,24,34,43,50,57",
+    "at": [
+     "24-26"
+    ],
+    "other": {
+     "ab-3": "34-38",
+     "ohne-kind": "12-23,27-33,39-60"
+    }
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  },
+  "seite:https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/": {
+   "events": [
+    {
+     "providerId": "donnerschweer-turnverein-von-1887-e-v",
+     "venueId": "donnerschweer-turnverein-von-1887-e-v-rennplatzstrasse-182",
+     "title": "Eltern-Kind-Turnen Ohmstede (donnerstags)",
+     "summary": "Gemeinsames Turnen für Eltern und Kinder in der Halle der Grundschule Ohmstede, jeden Donnerstag. Alter und Anmeldung stehen auf der Seite nicht.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
+     "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "keine Angabe auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "17:00",
+      "from": "2026-12-31"
+     }
+    }
+   ],
+   "inputHash": "e1156ba6f8e45ce27cb1a48e54f170fb20e9c781ad2c35826bd1ec2447d3b37b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "f2d38f4d276380a3",
+    "lines": "39Y8jbwB7KFT_RbmbjHamKwAI449uOKFcl8KrsHe3Qm9ZoJYFQORaidPJJMftMAiZYtwP8auyNQMeHaw_HAjwuECyhLsIWQqLNLuTadOZVN2n_EyrklTaQ1xCXrSlF3uL_7Dspt6_vdsk60VLsIWQqvzMMFSdOZVN2CXrSlFfedXeQQc--KNsVxNqoOxs5bBcHKx1OWBXd8fl6MRMwMMtkXBHO_bhomxZknVoW94leaw_HAj",
+    "days": "12,15,24,31,34",
+    "at": [
+     "5-8,31-33"
+    ],
+    "other": {
+     "ab-3": "15-19,34-38",
+     "ohne-kind": "12-14,20-30,39-40"
+    }
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  }
+ },
+ "places": [
+  {
+   "id": "donnerschweer-turnverein-von-1887-e-v-rennplatzstrasse-182",
+   "name": "Grundschule Ohmstede",
+   "address": "Rennplatzstraße 182, 26125 Oldenburg",
+   "district": "Ohmstede",
+   "geo": {
+    "lat": 53.1673172,
+    "lon": 8.2485833
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  }
+ ]
+}

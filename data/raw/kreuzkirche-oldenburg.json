@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe": {
+   "events": [
+    {
+     "providerId": "kreuzkirche-oldenburg",
+     "venueId": "kreuzkirche-oldenburg",
+     "title": "Krabbelgruppe (mittwochs 16:00–17:30)",
+     "summary": "Offenes Treffen für Eltern mit Kleinkindern: Die Kinder spielen und lernen sich kennen, die Eltern kommen bei Kaffee oder Tee ins Gespräch.",
+     "topics": [
+      "krabbelgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
+     "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
+     "category": "krabbel-spielgruppen",
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "from": "2026-12-30"
+     }
+    }
+   ],
+   "inputHash": "157d0e6e3926b3e7647a41928c5baa9e6b36b41b56ca45859a37f27ee77fa8d1",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "fa973d7bbf893e27",
+    "lines": "5zjffnwB7KFTDM1PL5hkVUsJb9Ocz5Ml7s-dtdLF5M_KkEVsoymjImHtFpO583Zlf0CUhxobgrWHWlyeLMsFLVTQcP",
+    "at": [
+     "3-5"
+    ]
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  }
+ }
+}

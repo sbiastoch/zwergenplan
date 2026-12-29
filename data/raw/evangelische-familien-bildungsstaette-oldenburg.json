@@ -1,0 +1,2932 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12": {
+   "events": [
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni 2026 geb. Kinder 2. Teil (Mi 09:00)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-13",
+      "until": "2027-05-05",
+      "count": 15,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-24",
+       "2027-03-31"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni 2026 geb. Kinder 2. Teil (Mi 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Wartelistenanmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-13",
+      "until": "2027-05-05",
+      "count": 15,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-24",
+       "2027-03-31"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Okt. 2026 geb. Kinder 1. Teil (Mi 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "165,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Wartelistenanmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-13",
+      "until": "2027-04-28",
+      "count": 15,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-03"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Okt. 2026 geb. Kinder 1. Teil (Fr 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Wartelistenanmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-15",
+      "until": "2027-04-16",
+      "count": 12,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-26",
+       "2027-04-02"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni 2026 geb. Kinder 2. Teil (Mo 09:00)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-18",
+      "until": "2027-04-05",
+      "count": 12,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "nappydancers Eltern-Kind-Tanzen 1,5–3,5 J. (Mo 15:30)",
+     "summary": "Eltern-Kind-Tanzen mit Liedern, Bewegungsspielen und freiem Tanz. Kinder brauchen bei der ersten Teilnahme Tanzstoppersocken; eine Trinkflasche mitbringen.",
+     "topics": [
+      "tanz",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "88,00 € (weiteres Kind 30 €; Tanzstoppersocken 8 € bei erster Teilnahme)",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Wartelistenanmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "end": "16:20",
+      "from": "2027-01-18",
+      "until": "2027-03-15",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-15"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "nappydancers Eltern-Kind-Tanzen 1,5–3,5 J. (Mo 16:30)",
+     "summary": "Eltern-Kind-Tanzen mit Liedern, Bewegungsspielen und freiem Tanz. Kinder brauchen bei der ersten Teilnahme Tanzstoppersocken; eine Trinkflasche mitbringen.",
+     "topics": [
+      "tanz",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "88,00 € (weiteres Kind 30 €; Tanzstoppersocken 8 € bei erster Teilnahme)",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Wartelistenanmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:30",
+      "end": "17:20",
+      "from": "2027-01-18",
+      "until": "2027-03-15",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-15"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Nov. 2026 geb. Kinder 1. Teil (Mi 09:00)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-27",
+      "until": "2027-05-12",
+      "count": 15,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-03"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Krabbel- und Spieltreff, Eltern und Kinder ab 9 Monaten (Do 09:00)",
+     "summary": "Offener Austausch unter den Eltern zu wechselnden Themen, dazu Bewegungs- und Spielangebote für die Kinder. Die Themen richten sich nach den Anliegen der Gruppe.",
+     "topics": [
+      "krabbelgruppe",
+      "spielgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "110,00 € (weiteres Kind 45 €)",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Kurs voll, Wartelistenanmeldung möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-01-28",
+      "until": "2027-04-15",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-25",
+       "2027-04-01"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Nov. 2026 geb. Kinder 1. Teil (Do 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-28",
+      "until": "2027-05-27",
+      "count": 15,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-25",
+       "2027-04-01",
+       "2027-05-06"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juli 2026 geb. Kinder 2. Teil (Di 09:00)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-02-16",
+      "until": "2027-05-25",
+      "count": 15,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juli 2026 geb. Kinder 2. Teil (Di 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-02-16",
+      "until": "2027-05-25",
+      "count": 15,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "Babymassage nach Leboyer für Babys von 2–6 Monaten",
+     "summary": "Eltern lernen sanfte Massagegriffe für ihr Baby; danach wird das Baby gebadet. Badehandtuch und Babymassageöl mitbringen.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "60,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-02-23",
+      "until": "2027-04-06",
+      "count": 5,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-23",
+       "2027-03-30"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI Dez. 2026 geb. Kinder 1. Teil (Fr 09:00, Gemeindehaus)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-02-26",
+      "until": "2027-06-04",
+      "count": 15,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Aug. 2026 geb. Kinder 2. Teil (Mo 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-03-01",
+      "until": "2027-05-17",
+      "count": 12,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Dez. 2026 geb. Kinder 1. Teil (Fr 09:00, EFB)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-03-05",
+      "until": "2027-07-02",
+      "count": 15,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-26",
+       "2027-04-02",
+       "2027-05-07"
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI Aug. 2026 geb. Kinder 2. Teil (Mi 09:00)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-03-10",
+      "until": "2027-06-16",
+      "count": 15,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI Aug. 2026 geb. Kinder 2. Teil (Mi 10:45)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "180,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-03-10",
+      "until": "2027-06-16",
+      "count": 15,
+      "skipHolidays": false
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Sep. 2026 geb. Kinder 2. Teil (Fr 09:00)",
+     "summary": "Gemeinsame Gruppe für Eltern und Babys im ersten Lebensjahr mit Bewegungs- und Sinnesanregungen und Austausch unter den Eltern. Die Teilnehmenden bleiben ein Jahr zusammen. Handtücher und Wickelsachen mitbringen.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "144,00 €",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:30",
+      "from": "2027-03-19",
+      "until": "2027-06-25",
+      "count": 12,
+      "skipHolidays": false,
+      "except": [
+       "2027-03-26",
+       "2027-04-02",
+       "2027-05-07"
+      ]
+     }
+    }
+   ],
+   "inputHash": "e65c1f7a6172a91b18f4fdf09d49111d8261ce7a3491dec41936b818b2799d68",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "43312a402af5c0ea",
+    "lines": "ADbugewB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOXoQdsn0IoGNxbkR7qfZt0kytAKz8rPd55VIEP_G8uTXoQdsn0IoGNxsFCYQEZt0kytTXA4dKd55VIEP_G8uT_X7X810IoGNxsFCYQEek1FxkLhSXt3d55VIEP_G8uT_X7X81y10koYsFCYQEZt0kytpHTAt1MlBq4FG87WZOXoQdsnQqYIKZbkR7qfek1Fxk08iuqSd55VIEP_G8uTKAt34HQqYIKZWXeR8GZt0kytDJSf6Id55VIEP_G8uTKAt34HQqYIKZbTDqEqZt0kytTOKXIRMlBq4FG87WZOeRCM4zTkEptKWXeR8GZt0kytfWvAdOMlBq4FG87WZOvxI7KNtrR_MvbkR7qfek1FxkihpL0qd55VIEP_G8uT5jwStHtPpdCVg5--6fbkR7qfek1FxkJtKW30MlBq4FG87WZOvxI7KNg5--6fsFCYQEek1Fxk_ZXWZ0MlBq4FG87WZODo4tEQgXOQcybkR7qfek1FxkuwvsKoMlBq4FG87WZODo4tEQgXOQcysFCYQEek1Fxkz9B2K4MlBq4FG87WZO1AgRSKNpBYkjbkR7qf34hT8n6_353GMlBq4FG87WZOwuwwLkMB2cTvbkR7qf34hT8nq30omGMlBq4FG87WZOPE6S4dXnCSDZsFCYQEek1Fxk3EgQaQMlBq4FG87WZOwuwwLk0HlcLGbkR7qfek1FxkEEaRztMlBq4FG87WZOPE6S4dbw_75dbkR7qfHindbr5P80AxMlBq4FG87WZOPE6S4dbw_75dsFCYQEHindbrZQp3KzMlBq4FG87WZOUJ1RiNDai__xbkR7qfZt0kytv-OuRxMlBq4FG87WZOcToST28R8ksSbkR7qfHindbrrXrbjhMlBq4FG87WZOUJ1RiNSLtopIsFCYQE34hT8nDtCxd0MlBq4FG87WZOcToST2ARjDTJsFCYQEek1FxkKwxxupMlBq4FG87WZOyTosgYkIMIlJbkR7qf34hT8nXgVOdIMlBq4FG87WZOmVkBlpYj9qoSsFCYQEZt0kytOPlJVmA_ki6YmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOmVkBlpIJ8AomsFCYQEek1Fxk_MdJaLMlBq4FG87WZOt2ZhFa34IeTEbkR7qfek1FxkmLVUGcMlBq4FG87WZOhE9DKVbDV-nasFCYQE34hT8ncnh6rLMlBq4FG87WZOhE9DKVxGFZ2EsFCYQE34hT8n6F-xs0MlBq4FG87WZOt2ZhFaGGjw8zsFCYQEek1FxkjbhBHCMlBq4FG87WZO9LeSkAtsv8xGbkR7qf34hT8nexI3-yMlBq4FG87WZO-qb6lW2MrHXtbkR7qf34hT8n46cLrrMlBq4FG87WZO-qb6lW2MrHXtsFCYQE34hT8nvHhwDmMlBq4FG87WZO9LeSkAyqgG-lbkR7qfek1FxkL511hcMlBq4FG87WZO9y4QHjyqgG-lsFCYQEek1FxkVG1d4LMlBq4FG87WZOe5JgnqNyta50bkR7qfZt0kytIRAluvMlBq4FG87WZOP0UZHZNyta50bkR7qfek1FxkoCqHEeMlBq4FG87WZOe5JgnqNyta50sFCYQEZt0kytUkRZDPMlBq4FG87WZOP0UZHZJo6HOJbkR7qfZt0kytED0eaoMlBq4FG87WZOP0UZHZJo6HOJsFCYQEZt0kytRFph07MlBq4FG87WZO9y4QHj5cGe38bkR7qfHindbrLw_Km_MlBq4FG87WZObeGh3JrV88Wr1R1-n4Zt0kyt7FPohPMlBq4FG87WZOZDCiF_64mNW2bkR7qfek1Fxk6vn87hMlBq4FG87WZOZDCiF_64mNW2sFCYQEek1FxksVet_aMlBq4FG87WZO5jwStHtPpdCVQxY4LFbkR7qfek1FxkkPM1CFMlBq4FG87WZOYl8pzehWbWaPbkR7qf34hT8nCla9zeMlBq4FG87WZO8W9wTAP7IRpwbkR7qfHindbrB9qHyrMlBq4FG87WZO1AgRSKP7IRpwbkR7qfek1FxkwNYPwFMlBq4FG87WZO8W9wTAP7IRpwsFCYQEHindbrk2kBqdMlBq4FG87WZO8W9wTARlw6mdsFCYQEek1FxkbfnhFNss1STrmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOcOKHxQVcjIF6sFCYQE34hT8nk3LsdEMlBq4FG87WZOcOKHxQsSKaYUsFCYQE34hT8nwuNOr2MlBq4FG87WZOrLuGhBWycQ_OsFCYQE34hT8n_hwG-WMlBq4FG87WZOrLuGhBMmyPnhbkR7qfZt0kytFN5fhTMlBq4FG87WZOm-M--y5azq6kbkR7qf34hT8nH9uG1-MlBq4FG87WZOBdpQC05azq6kbkR7qfZt0kyt5rjiWWMlBq4FG87WZOm-M--y5azq6ksFCYQE34hT8n0kIC4VMlBq4FG87WZOBdpQC05azq6ksFCYQEZt0kytFQ0WTNMlBq4FG87WZOs1J3a3KQf9DwbkR7qfek1FxkAzvuQEMlBq4FG87WZOadyzIzKQf9DwsFCYQEek1FxkUDiRoJMlBq4FG87WZOadyzIzA_p43dsFCYQEZt0kytqmOeKKMlBq4FG87WZOs1J3a3xbC20rsFCYQEek1FxkHaQFMiMlBq4FG87WZOaMSKtVrkgEATbkR7qf34hT8nWkb6bUMlBq4FG87WZOaMSKtVrkgEATbkR7qfek1FxkVJhp4_MlBq4FG87WZOagclh2D6M4eUsFCYQEek1FxkcVQO5DMlBq4FG87WZOCIFrsBMNpSFLbkR7qfek1Fxk4ft_lAMlBq4FG87WZOnkMrUtMNpSFLsFCYQEek1FxknIG4ac3-W5Af5jJi7a3lZ7EKu7okQUsFCYQEek1FxknEgwI53-W5Af5jJi7aBsNGNDnbcqBfbkR7qfZt0kytx0tr1L3-W5Af5jJi7a3lZ7EKlKjyj9sFCYQEZt0kytQUocS13-W5Af5jJi7aJ95bt2FlcLhPsFCYQEHindbrfbShVP3-W5Af5jJi7aJ95bt2NAKUhxbkR7qfek1FxkRPieDn3-W5Af5jJi7a5jwStHtPpdCVWxPFkRbkR7qfek1FxkMjR0Vj3-W5Af5jJi7a-PsCdD0giRSHbkR7qf34hT8nCHKg4O3-W5Af5jJi7aBsNGNDJPoIjVsFCYQEZt0kytfUl1PnBBG0M1mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7afohErDxYnwS_bkR7qfek1Fxkrru7_u3-W5Af5jJi7afohErDK9el4xsFCYQEek1FxkmqDqmd3-W5Af5jJi7aLIKfFwuSKhdDbkR7qf34hT8nk6jfOW3-W5Af5jJi7aaMW72uRvGQhxbkR7qfHindbr34SGFk3-W5Af5jJi7aaMW72uRvGQhxsFCYQEHindbrDKgPi13-W5Af5jJi7aLIKfFwoEoYmubkR7qfek1Fxk3apeYz3-W5Af5jJi7aVVtwPNP1P0i2sFCYQE34hT8nRd7Z5a3-W5Af5jJi7ac-ou2NCsSRYbbkR7qfZt0kytcRJ1QU3-W5Af5jJi7a35zJpyCsSRYbsFCYQEek1FxkHQRym83-W5Af5jJi7aVVtwPNNK-9tZsFCYQEek1Fxkb0tXmZ3-W5Af5jJi7a3Jj3eqyCYuSjbkR7qf34hT8nRzNwi63-W5Af5jJi7ayjfn-OyCYuSjWXeR8GZt0kytDt_BaE3-W5Af5jJi7ank3cTUTJdS7hbkR7qfek1FxkeArKpN3-W5Af5jJi7agt5TP_TfrgA8sFCYQEek1FxkzPxwW73-W5Af5jJi7agt5TP_69lOPgsFCYQEZt0kytvkMnlH3-W5Af5jJi7asUIA5zJl8iINbkR7qfHindbr1GIhYz3-W5Af5jJi7a9xcNuAJl8iINsFCYQE34hT8noe6CdV3-W5Af5jJi7ankdEstjKnsgybkR7qfek1FxkeqbIDG3-W5Af5jJi7a9xcNuA1h7wyxsFCYQE34hT8nv1IS4j3-W5Af5jJi7abeGh3JM0ldQw1R1-n4Zt0kytMf9BJm3-W5Af5jJi7agkRqpZk-hcgjbkR7qf34hT8nelCmnT3-W5Af5jJi7agkRqpZk-hcgjsFCYQE34hT8nngk9Ey3-W5Af5jJi7aCkcicDQuEBwmbkR7qfek1FxkC5fkU-3-W5Af5jJi7aR-K3lFQuEBwmsFCYQEek1Fxkf32spx3-W5Af5jJi7akKIBz7GP09NqbkR7qfZt0kytPx3UPvGtlBBjmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7akKIBz7GP09NqsFCYQEZt0kytCg8JbY3-W5Af5jJi7a0bBefRjSmdytbkR7qf34hT8nxdijOI3-W5Af5jJi7aFuYcAqTQO0pGWXeR8GZt0kyt3d1BYW3-W5Af5jJi7aFuYcAqTQO0pGbTDqEqZt0kytWBeQA83-W5Af5jJi7adl_op28Cez2bWXeR8GZt0kytcCdepo3-W5Af5jJi7ayzUzmC0UeJU2bkR7qfZt0kytP_MnI63-W5Af5jJi7ayzUzmC0UeJU2sFCYQEZt0kytm6wXqJ3-W5Af5jJi7ayzUzmCzvVJrBbkR7qfek1Fxke7jjCo3-W5Af5jJi7a0bBefRL_ZZVHbkR7qfek1Fxkzz2Ftqd55VIEP_G8uTPT2U5l3j73YwbkR7qfek1FxkMrcZ8Xd55VIEP_G8uTM3DmEl3j73YwsFCYQE34hT8ndkqAEw3-W5Af5jJi7a5jwStHtPpdCV3j73YwsFCYQEek1Fxkilnlp83-W5Af5jJi7apiMz01z28HnVsFCYQEZt0kytonpvkbMlBq4FG87WZOxko5u7utExaDbkR7qf34hT8n0cf3u3d55VIEP_G8uTThgrgzutExaDbkR7qfek1FxkbKahedd55VIEP_G8uTThgrgzutExaDsFCYQEek1FxkgDSpdid55VIEP_G8uT-wzDVnIqqiGPsFCYQEek1FxkIbP-6Bd55VIEP_G8uTJdJpQk-C4Hh7sFCYQEek1FxkfGi5-b3-W5Af5jJi7aKAt34H-C4Hh7WXeR8GZt0kytklWUQd_ad6xVIFKdNdKAt34H-C4Hh7bTDqEqZt0kytoAOJhO3-W5Af5jJi7aeRCM4zhEoeiOWXeR8GZt0kyteaWCZSd55VIEP_G8uTJdJpQkPOoh_abkR7qfHindbrjGeu73MlBq4FG87WZOJdJpQkPOoh_asFCYQEHindbrexVdK_d55VIEP_G8uTrd8O85dFUZ1gbkR7qfZt0kytoOpV7Ld55VIEP_G8uTSPrLAtMdh00csFCYQE34hT8nTI39wjHpoXWvmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFTI5U-aHdM3b7v4E0kxSnKknuy9QLlPb9QLlPbI5U-aH9QLlPbI5U-aHyRWR9jI5U-aH2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAd55VIEP_G8uTrd8O852dplhKsFCYQE34hT8n7lM85qMlBq4FG87WZOPulbnZZ_rAszbkR7qfZt0kytxJ5ofcd55VIEP_G8uTPulbnZZ_rAszsFCYQEZt0kyt1DXIaRd55VIEP_G8uTiynKXs5zWGGrbkR7qf34hT8nlscXJPDYZCTcmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "at": [
+     "20-26",
+     "27-33",
+     "34-40",
+     "41-47",
+     "48-54",
+     "55-61",
+     "62-68",
+     "76-82",
+     "83-90",
+     "91-97",
+     "98-104",
+     "105-111",
+     "112-118",
+     "119-125",
+     "126-132",
+     "133-139",
+     "140-146",
+     "147-153",
+     "154-160"
+    ],
+    "other": {
+     "ab-3": "69-75",
+     "vorbei": "486-534,549-605,617-1081"
+    },
+    "details": {
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005": "650xbCnE",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006": "WqtzgsJj",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015": "t-a9IY8w",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014": "qpbfrpow",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003": "SKYiHv7m",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107": "LkKvVd7K",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108": "nGk2-DNA",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/happydancers-Kindertanz-4-bis-6-Jahre/V14109": "5jb1shcF",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020": "58OJRLvc",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105": "Lrur_HH4",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019": "4LBfzUiL",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007": "2hFr0Sh9",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008": "yzSPMpFA",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100": "b6tPWFUD",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026": "lQyDzjtD",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004": "koLXVY4W",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027": "ls8MT4f_",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009": "QNiOq38w",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010": "XFUTImfy",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013": "lSaW0PFU",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14034": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14011": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14035": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-1Teil/V14040": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14016": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14017": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14022": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14043": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14044": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14021": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14030": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14050": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14051": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14031": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14037": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14058": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14064": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14059": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14065": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14066": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14036": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Wie-schoen-dass-Du-da-bist/V14110": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14075": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14076": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14106": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-2Teil/V14041": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14077": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14101": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14078": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14079": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14045": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14046": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14080": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14081": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14052": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14060": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14053": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14061": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2027-geborene-Kinder-1Teil/W14008": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2027-geborene-Kinder-1Teil/W14006": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2027-geborene-Kinder-1Teil/W14005": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2027-geborene-Kinder-1Teil/W14007": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2027-geborene-Kinder-1Teil/W14009": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2027-geborene-Kinder-1Teil/W14010": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2028-geborene-Kinder-1Teil/W14011": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Ferienkurs-fuer-August-bis-November-2026-geborene-Kinder/V14054": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Ferienkurs-fuer-Dezember-2026-bis-Maerz-2027-geborene-Kinder/V14055": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2025-geborene-Kinder-1Teil/U14013": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2025-geborene-Kinder-2Teil/U14001": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2025-geborene-Kinder-1Teil/U14014": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2025-geborene-Kinder-1Teil/U14017": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2025-geborene-Kinder-1Teil/U14018": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/U14105": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-MaiJuni-2025-geborene-Kinder-2Teil/U14000": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2025-geborene-Kinder-2Teil/U14002": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2025-geborene-Kinder-2Teil/U14003": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2025-geborene-Kinder-2Teil/U14005": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-geborene-Kinder-1Teil/U14025": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2025-geborene-Kinder-2Teil/U14041": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2025-geborene-Kinder-2Teil/U14042": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-geborene-Kinder-1Teil/U14022": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2025-geborene-Kinder-2Teil/U14012": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2025-geborene-Kinder-2Teil/U14010": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2026-geborene-Kinder-1Teil/U14028": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2025-geborene-Kinder-2Teil/U14009": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2026-geborene-Kinder-1Teil/U14034": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Parents-unplugged-Chorprojekt-fuer-Eltern-mit-Kindern-von-0-bis-5-Jahren/U41901": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-JanuarFebruar-2026-geborene-Kinder-1Teil/U14900": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2025-geborene-Kinder-2Teil/U14015": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2025-geborene-Kinder-2Teil/U14016": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/PEKiP-Januar-Februar-2026-geborene-Kinder-1Teil/U14099": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2026-geborene-Kinder-1Teil/U14038": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2025-geborene-Kinder-2Teil/U14020": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2026-geborene-Kinder-1Teil/U14039": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Wie-schoen-dass-Du-da-bist/U14901": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2026-geborene-Kinder-1Teil/U14050": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2026-geborene-Kinder-1Teil/U14051": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Ferienkurs-fuer-August-bis-November-2025-geborene-Kinder/U14054": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Ferienkurs-fuer-Dezember-2025-bis-Maerz-2026-geborene-Kinder/U14055": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-1Teil/U14060": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-1Teil/U14061": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-geborene-Kinder-2Teil/U14027": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/NEU-nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/U14110": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/NEU-nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/U14112": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/NEU-happydancers-Kindertanz-4-bis-6-Jahre/U14111": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-1Teil/U14070": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-1Teil/U14071": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-1Teil/U14064": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-geborene-Kinder-2Teil/U14021": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-JanuarFebruar-2026-geborene-Kinder-2Teil/U14903": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-bis-Maerz-2026-geborene-Kinder-2-Teil/U14056": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/U14106": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2025-geborene-Kinder-2Teil-Fortsetzung/U14904": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2026-geborene-Kinder-2Teil/U14036": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14072": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14073": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2026-geborene-Kinder-2Teil/U14030": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14076": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/U14113": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/U14114": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/happydancers-Kindertanz-4-bis-6-Jahre/U14115": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14074": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14075": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14081": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2026-geborene-Kinder-2Teil/U14040": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14080": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14062": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14063": "fehlt",
+     "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2026-geborene-Kinder-2Teil/U14052": "fehlt"
+    },
+    "doubts": 9
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
+   "list": {
+    "pages": 6
+   }
+  },
+  "seite:https://www.efb-oldenburg.de/kurse/leben-mit-kindern": {
+   "events": [
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni-2026-Kinder, 2. Teil (Mi 13.01., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni-2026-Kinder, 2. Teil (Mi 13.01., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Oktober-2026-Kinder, 1. Teil (Mi 13.01., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-13T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Oktober-2026-Kinder, 1. Teil (Fr 15.01., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-15T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni-2026-Kinder, 2. Teil (Mo 18.01., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI November-2026-Kinder, 1. Teil (Mi 27.01., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-27T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Krabbel- und Spieltreff (ab 9 Monaten), Do 28.01., 9:00",
+     "summary": "Treff für Eltern und Kinder ab neun Monaten zum gemeinsamen Spielen und Austausch.",
+     "topics": [
+      "krabbelgruppe",
+      "spielgruppe",
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI November-2026-Kinder, 1. Teil (Do 28.01., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-28T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juli-2026-Kinder, 2. Teil (Di 16.02., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juli-2026-Kinder, 2. Teil (Di 16.02., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-16T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI Dezember-2026-Kinder, 1. Teil (Fr 26.02., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-26T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI August-2026-Kinder, 2. Teil (Mo 01.03., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-01T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Dezember-2026-Kinder, 1. Teil (Fr 05.03., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-05T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI August-2026-Kinder, 2. Teil (Mi 10.03., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-10T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI August-2026-Kinder, 2. Teil (Mi 10.03., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-10T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI September-2026-Kinder, 2. Teil (Fr 19.03., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-03-19T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI Januar-2027-Kinder, 1. Teil (Di 06.04., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-06T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI September-2026-Kinder, 2. Teil (Do 08.04., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-08T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Januar-2027-Kinder, 1. Teil (Fr 09.04., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-09T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-pfadfinderbildungsstaette-sa",
+     "title": "Waldentdeckertage für Familien, Sa 10.04., 13:00",
+     "summary": "Gemeinsam den Wald erkunden. Das Programm nennt kein Mindestalter der Kinder.",
+     "topics": [
+      "waldgruppe"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-10T13:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI Februar-2027-Kinder, 1. Teil (Di 27.04., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-27T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Oktober-2026-Kinder, 2. Teil (Fr 30.04., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-30T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Oktober-2026-Kinder, 2. Teil (Mi 05.05., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-05T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI November-2026-Kinder, 2. Teil (Mi 19.05., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-19T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI März-2027-Kinder, 1. Teil (Di 25.05., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-25T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI März-2027-Kinder, 1. Teil (Fr 28.05., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-05-28T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI November-2026-Kinder, 2. Teil (Do 17.06., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-17T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI Dezember-2026-Kinder, 2. Teil (Fr 18.06., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 5,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-18T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI April-2027-Kinder, 1. Teil (Mo 28.06., 9:00)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-28T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI April-2027-Kinder, 1. Teil (Mo 28.06., 10:45)",
+     "summary": "Eltern-Baby-Gruppe für Babys eines Geburtsmonats im ersten Lebensjahr. Im Programm steht nur der Starttermin.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-06-28T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "nappydancers® Eltern-Kind-Tanzen (1,5–3,5 J.), Mo 15:30",
+     "summary": "Eltern-Kind-Tanzen für Kinder von etwa 1,5 bis 3,5 Jahren.",
+     "topics": [
+      "tanz"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T15:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "nappydancers® Eltern-Kind-Tanzen (1,5–3,5 J.), Mo 16:30",
+     "summary": "Eltern-Kind-Tanzen für Kinder von etwa 1,5 bis 3,5 Jahren.",
+     "topics": [
+      "tanz"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "voll, Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-18T16:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "Babymassage nach Leboyer (Babys 2–6 Monate), Di 23.02., 9:00",
+     "summary": "Babymassage nach Leboyer, bei der Eltern die Massage mit ihrem Baby lernen.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-23T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Rückbildungsgymnastik mit Baby, Di 13.04., 9:30",
+     "summary": "Rückbildungsgymnastik, bei der die Babys mit dabei sein dürfen.",
+     "topics": [
+      "rueckbildung",
+      "fitness-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-04-13T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Dezember 2026 geborene Kinder (2. Teil), Fr 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-20T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Januar 2027 geborene Kinder (2. Teil), Fr 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-20T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Mai 2027 geborene Kinder (1. Teil), Mo 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-23T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni 2027 geborene Kinder (1. Teil), Mo 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-23T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Mai 2027 geborene Kinder (1. Teil), Mo 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-23T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Rückbildungsgymnastik mit Baby, Di 09:30 (ab 24.08.2027)",
+     "summary": "Gymnastik zur Rückbildung nach der Geburt, das Baby ist dabei. Anmeldung online.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-24T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni 2027 geborene Kinder (1. Teil), Mi 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-25T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juni 2027 geborene Kinder (1. Teil), Mi 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-25T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-pfadfinderbildungsstaette-sa",
+     "title": "Waldentdeckertage für Familien",
+     "summary": "Gemeinsames Erkunden der Natur im Wald für Familien, an einem Tag.",
+     "topics": [
+      "waldgruppe"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-08-28T13:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI Januar 2027 geborene Kinder (2. Teil), Di 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-14T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juli 2027 geborene Kinder (1. Teil), Di 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-28T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Juli 2027 geborene Kinder (1. Teil), Di 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-28T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Krabbel- und Spieltreff, Eltern und Kinder ab 9 Monaten",
+     "summary": "Treff für Eltern mit Kindern ab 9 Monaten zum Spielen und Austausch.",
+     "topics": [
+      "krabbelgruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 9,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-09-30T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI Februar 2027 geborene Kinder (2. Teil), Di 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-10-05T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI August 2027 geborene Kinder (1. Teil), Mi 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-10-13T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Babymassage nach Leboyer für Babys von 2–6 Monaten",
+     "summary": "Eltern lernen, ihr Baby nach Leboyer zu massieren. Kurs für Babys von 2 bis 6 Monaten.",
+     "topics": [
+      "babymassage"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 6
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-10-13T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-3",
+     "title": "DELFI August 2027 geborene Kinder (1. Teil), Mi 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-10-13T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI August 2027 geborene Kinder (1. Teil), Mo 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 3
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-01T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "Rückbildungsgymnastik mit Baby, Di 09:30 (ab 02.11.2027)",
+     "summary": "Gymnastik zur Rückbildung nach der Geburt, das Baby ist dabei. Anmeldung online.",
+     "topics": [
+      "rueckbildung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "bewegung",
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-02T09:30"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI März 2027 geborene Kinder (2. Teil), Di 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-02T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI März 2027 geborene Kinder (2. Teil), Fr 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-05T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI September 2027 geborene Kinder (1. Teil), Do 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-25T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI September 2027 geborene Kinder (1. Teil), Fr 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 1,
+      "maxMonths": 2
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-11-26T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI April 2027 geborene Kinder (2. Teil), Mo 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-12-06T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Mai 2027 geborene Kinder (2. Teil), Mo 09:00",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-12-06T09:00"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg-2",
+     "title": "DELFI April 2027 geborene Kinder (2. Teil), Mo 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 7,
+      "maxMonths": 8
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-12-06T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    },
+    {
+     "providerId": "evangelische-familien-bildungsstaette-oldenburg",
+     "venueId": "evangelische-familien-bildungsstaette-oldenburg",
+     "title": "DELFI Mai 2027 geborene Kinder (2. Teil), Mo 10:45",
+     "summary": "Kursreihe für Eltern mit Babys des genannten Geburtsmonats. Angegeben ist der Beginn dieses Teils; die Reihe hat mehrere Teile.",
+     "topics": [
+      "eltern-kind-gruppe"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 6,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "frei",
+      "note": "online buchbar"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-12-06T10:45"
+       }
+      ]
+     },
+     "openEnd": true
+    }
+   ],
+   "inputHash": "92940ab87ee71a033346dd5c94a4f87d8abc4d0dd00a197bf7baeb9da2d79386",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "c0bfc62e3425a903",
+    "lines": "T2dEwdwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZO8x0_2-V8EcxIuw-vYGek1FxkJCVRJVMlBq4FG87WZOGzo_neV8EcxIpP8LT_ek1FxkZze6nfMlBq4FG87WZOXoQdsn0IoGNxbkR7qfZt0kytAKz8rPd55VIEP_G8uTXoQdsn0IoGNxsFCYQEZt0kytTXA4dKd55VIEP_G8uT_X7X810IoGNxsFCYQEek1FxkLhSXt3d55VIEP_G8uT_X7X81y10koYsFCYQEZt0kytpHTAt1d55VIEP_G8uTjnYq0nd1MJEGJBAWXVKu5yQBX6bjrCHXyKIgMlBq4FG87WZOvN0lp0lAQE7L1lK5uRtjEBuVuQ2H7Q-BTnH0MlBq4FG87WZOXoQdsnQqYIKZbkR7qfek1Fxk08iuqSd55VIEP_G8uTKAt34HQqYIKZWXeR8GZt0kytDJSf6Id55VIEP_G8uTKAt34HQqYIKZbTDqEqZt0kytTOKXIRMlBq4FG87WZOeRCM4zTkEptKWXeR8GZt0kytfWvAdOMlBq4FG87WZOZvEnS-gDuTpa6c82m0L68GqNAkazm1odZYpvMlBq4FG87WZOvxI7KNtrR_MvbkR7qfek1FxkihpL0qd55VIEP_G8uT5jwStHtPpdCVg5--6fbkR7qfek1FxkJtKW30MlBq4FG87WZOvxI7KNg5--6fsFCYQEek1Fxk_ZXWZ0MlBq4FG87WZOrr2v8v6hkJVKCCzmmjtjEBuV7k6gNmkXsCk8MlBq4FG87WZOAV8JLxos_XZY9N_IqTD49jearVdA-M9mBd2WMlBq4FG87WZOorOk73uAKidN6Kr3AZD49jeaX6bjrCnEBmC4d55VIEP_G8uTjnYq0nd1MJEGlgOISEo5UNjxX6bjrCyGd--7MlBq4FG87WZOvhJGw-s9oyl_lgOISEtjEBuVX6bjrCrfpsBHMlBq4FG87WZOSyZ_V2mFZZRhbTDqEqX6bjrC-0QLLDMlBq4FG87WZOorOk73uAKidN9nQ8gJD49jeaX6bjrCaLcxjcMlBq4FG87WZOeO-UHgavwyrkjWlQrzUIFh_bdt_-1uMlBq4FG87WZODo4tEQgXOQcybkR7qfek1FxkuwvsKoWTs8K2mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZODo4tEQgXOQcysFCYQEek1Fxkz9B2K4MlBq4FG87WZOzwsPLcE2ydxucbAF4Yek1FxkCZDMdzMlBq4FG87WZOS_8u7JkilJQTD49jeaZt0kyt6389KxMlBq4FG87WZOorOk73uAKidNkilJQTD49jeaX6bjrCgeavnKMlBq4FG87WZOcCiGJBlAQE7L8oBkW4tjEBuVuQ2H7QV7H5TZMlBq4FG87WZO1AgRSKNpBYkjbkR7qf34hT8n6_353GMlBq4FG87WZOPkE_MlFbBLtYPMoAw6rO7AHli-YgUzMlBq4FG87WZOwuwwLkMB2cTvbkR7qf34hT8nq30omGMlBq4FG87WZOrr2v8v6hkJVKJHvDlctjEBuV7k6gNmirJlrxMlBq4FG87WZOPE6S4dXnCSDZsFCYQEek1Fxk3EgQaQMlBq4FG87WZO8x0_2-EXm9kmuw-vYGek1FxkPktsQ6MlBq4FG87WZOwuwwLk0HlcLGbkR7qfek1FxkEEaRztMlBq4FG87WZOx0RWfbfvLCpHYwGVcGPMoAw6Ati_EM0Yd8YiMlBq4FG87WZOAvKzBTTZDNRnFtTG5MtjEBuVX6bjrCDPuZ5LMlBq4FG87WZOPE6S4dbw_75dbkR7qfHindbr5P80AxMlBq4FG87WZOPE6S4dbw_75dsFCYQEHindbrZQp3Kzd55VIEP_G8uTjnYq0nd1MJEGyhJK4GKu5yQBX6bjrClWW1DoMlBq4FG87WZOUJ1RiNDai__xbkR7qfZt0kytv-OuRxMlBq4FG87WZOrLOy0fmhOfRADai__xWXeR8GrO7AHlrJxu6aMlBq4FG87WZOyKvz2ulAQE7Lr0HAxytjEBuVuQ2H7QQIjbCFMlBq4FG87WZOcToST28R8ksSbkR7qfHindbrrXrbjhMlBq4FG87WZOUJ1RiNSLtopIsFCYQE34hT8nDtCxd0MlBq4FG87WZOcToST2ARjDTJsFCYQEek1FxkKwxxupMlBq4FG87WZORWIn-nMIW-jyZHyQrXKzCXrBbVknKKMlBq4FG87WZOSyZ_V2OKUYu4bTDqEqX6bjrCHKY8AImbM18imBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOqcUiNmOKUYu4pP8LT_uQ2H7Qteo9eEMlBq4FG87WZOmQ27Q-guwGt1YLMTrZZt0kytUHYV0WMlBq4FG87WZO5UaEIvVmOSfTqIVkaED49jeaxGzFy3bP-71MMlBq4FG87WZOZui0KPvs_SjGJDTl8fA_wOH2hU-9HDMlBq4FG87WZOjnYq0nd1MJEGXRh3TEKu5yQBX6bjrCQ4NUQPMlBq4FG87WZOrr2v8v6hkJVKjoH2POtjEBuV7k6gNm2SkqQNMlBq4FG87WZOiM1cStlAQE7LjoH2POtjEBuVuQ2H7QXsux03MlBq4FG87WZOyTosgYkIMIlJbkR7qf34hT8nXgVOdIMlBq4FG87WZO8x0_2-kIMIlJuw-vYGek1FxkVnLe_3MlBq4FG87WZOVYsMeQ-BcO6ocbAF4Yek1Fxk2l1FkrMlBq4FG87WZOmVkBlpYj9qoSsFCYQEZt0kytOPlJVmMlBq4FG87WZOmVkBlpIJ8AomsFCYQEek1Fxk_MdJaLMlBq4FG87WZOt2ZhFa34IeTEbkR7qfek1FxkmLVUGcMlBq4FG87WZOhE9DKVbDV-nasFCYQE34hT8ncnh6rLMlBq4FG87WZOhE9DKVxGFZ2EsFCYQE34hT8n6F-xs0MlBq4FG87WZOwifq83DQdUw6xGFZ2EJDTl8fKzCXrBnZIsXkMlBq4FG87WZOS_8u7J10doHuD49jeaX6bjrC6IEZC4MlBq4FG87WZOt2ZhFaGGjw8zsFCYQEek1FxkjbhBHCMlBq4FG87WZO9LeSkAtsv8xGbkR7qf34hT8nexI3-yMlBq4FG87WZOTeMymvlAQE7LjxlzQ8tjEBuVuQ2H7QzETC7aMlBq4FG87WZO8x0_2-2hE7_guw-vYGek1Fxk070xbiMlBq4FG87WZO-qb6lW2MrHXtbkR7qf34hT8n46cLrrMlBq4FG87WZO-qb6lW2MrHXtsFCYQE34hT8nvHhwDmMlBq4FG87WZOGzo_ne8hRiMlpP8LT_ek1FxkOqeGYwMlBq4FG87WZO7XGrJb6RQnOecbAF4Yek1Fxk8SfVCSQ8XGjnmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnGj2SvTwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZO8x0_2-PFI_jxuw-vYGek1FxkupHFooMlBq4FG87WZO9LeSkAyqgG-lbkR7qfek1FxkL511hcMlBq4FG87WZO9y4QHjyqgG-lsFCYQEek1FxkVG1d4LMlBq4FG87WZOe5JgnqNyta50bkR7qfZt0kytIRAluvMlBq4FG87WZOP0UZHZNyta50bkR7qfek1FxkoCqHEeMlBq4FG87WZOe5JgnqNyta50sFCYQEZt0kytUkRZDPMlBq4FG87WZOmQ27Q-ut7wUYYLMTrZZt0kytipabflMlBq4FG87WZOP0UZHZJo6HOJbkR7qfZt0kytED0eaoMlBq4FG87WZOP0UZHZJo6HOJsFCYQEZt0kytRFph07MlBq4FG87WZOZui0KPzShsfvJDTl8fA_wOH2ihoJn8MlBq4FG87WZORWIn-nu3WBBPZHyQrXKzCXrB53tM9-MlBq4FG87WZOSyZ_V2ZiIPRAbTDqEqX6bjrC5ZnldbMlBq4FG87WZOAV8JLxos_XZYPeZ7uhD49jearVdA-MpPSZgoMlBq4FG87WZOjnYq0nd1MJEG_LVJUnKu5yQBX6bjrCJYZroVMlBq4FG87WZO9y4QHj5cGe38bkR7qfHindbrLw_Km_MlBq4FG87WZObeGh3JrV88Wr1R1-n4Zt0kyt7FPohPMlBq4FG87WZOp2Nv5rDbYiZ0PMoAw6X6bjrCpbrOgKMlBq4FG87WZOyiZTDhlAQE7LDbYiZ0tjEBuVuQ2H7QDyZwisMlBq4FG87WZOZDCiF_64mNW2bkR7qfek1Fxk6vn87hMlBq4FG87WZOZDCiF_64mNW2sFCYQEek1FxksVet_aMlBq4FG87WZO5jwStHtPpdCVQxY4LFbkR7qfek1FxkkPM1CFMlBq4FG87WZOYl8pzehWbWaPbkR7qf34hT8nCla9zeMlBq4FG87WZOS_8u7JoJYAO1D49jeaX6bjrC94jyx2MlBq4FG87WZO8x0_2-bxsSSeuw-vYGek1FxkxcNki2MlBq4FG87WZO8W9wTAP7IRpwbkR7qfHindbrB9qHyr7989wPmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn2EN0iVwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZO1AgRSKP7IRpwbkR7qfek1FxkwNYPwFMlBq4FG87WZO8W9wTAP7IRpwsFCYQEHindbrk2kBqdMlBq4FG87WZOPqINH8P7IRpwcbAF4Yek1Fxkx36FWKMlBq4FG87WZOrLOy0fmhOfRA1H_duiWXeR8GrO7AHl8rWhz5MlBq4FG87WZODByaldlAQE7L1idc_wtjEBuVuQ2H7QmB73SEMlBq4FG87WZOrr2v8v6hkJVKo_xRVjtjEBuV7k6gNmVD727mMlBq4FG87WZO8W9wTARlw6mdsFCYQEek1FxkbfnhFNMlBq4FG87WZOmQ27Q-VcjIF6YLMTrZZt0kytPLcPdZMlBq4FG87WZOcOKHxQVcjIF6sFCYQE34hT8nk3LsdEMlBq4FG87WZOcOKHxQsSKaYUsFCYQE34hT8nwuNOr2MlBq4FG87WZOvrL0FalAQE7LA3r17ktjEBuVuQ2H7QgET945MlBq4FG87WZOjnYq0nd1MJEGudbfNJKu5yQBX6bjrCYzgZUXMlBq4FG87WZOrr2v8v6hkJVK6X2BhltjEBuV7k6gNm6NWLpsMlBq4FG87WZOrLuGhBWycQ_OsFCYQE34hT8n_hwG-WMlBq4FG87WZOrLuGhBMmyPnhbkR7qfZt0kytFN5fhTMlBq4FG87WZOiV0DGglAQE7LR3r7iUjWlQrzuQ2H7QrSgZs0MlBq4FG87WZOm-M--y5azq6kbkR7qf34hT8nH9uG1-MlBq4FG87WZOBdpQC05azq6kbkR7qfZt0kyt5rjiWWMlBq4FG87WZOm-M--y5azq6ksFCYQE34hT8n0kIC4VMlBq4FG87WZOBdpQC05azq6ksFCYQEZt0kytFQ0WTNMlBq4FG87WZO8x0_2-WdZzRxuw-vYGek1FxkAbKGrjMlBq4FG87WZOs1J3a3KQf9DwbkR7qfek1FxkAzvuQEMlBq4FG87WZOadyzIzKQf9DwsFCYQEek1FxkUDiRoJMlBq4FG87WZOadyzIzA_p43dsFCYQEZt0kytqmOeKKMlBq4FG87WZOs1J3a3xbC20rsFCYQEek1FxkHaQFMiFvFFAKmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn754H3GwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAMlBq4FG87WZOaMSKtVrkgEATbkR7qf34hT8nWkb6bUMlBq4FG87WZOaMSKtVrkgEATbkR7qfek1FxkVJhp4_MlBq4FG87WZOagclh2D6M4eUsFCYQEek1FxkcVQO5DMlBq4FG87WZOCIFrsBMNpSFLbkR7qfek1Fxk4ft_lAMlBq4FG87WZOnkMrUtMNpSFLsFCYQEek1FxknIG4ac3-W5Af5jJi7aKisB9GyEUM5RDPP4VtPMoAw6DOFQTuUeSXOn3-W5Af5jJi7aGzo_neOIBZRSVgMk0-ek1FxkW0Zgae3-W5Af5jJi7a3lZ7EKu7okQUsFCYQEek1FxknEgwI53-W5Af5jJi7ajnYq0nd1MJEGzGPb10Ku5yQBX6bjrCQE0kgA3-W5Af5jJi7aKisB9GyEUM5RV_d-z1jWlQrz8U2HOXxCnH5V3-W5Af5jJi7aBsNGNDnbcqBfbkR7qfZt0kytx0tr1L3-W5Af5jJi7aAV8JLxdgZ7F6nlwFe3D49jearVdA-MQp6_VI3-W5Af5jJi7a3lZ7EKlKjyj9sFCYQEZt0kytQUocS1_ad6xVIFKdNdOGb9PCXGG1_nQQmvxv9vyEyfiE5wfw3-W5Af5jJi7ajnYq0nd1MJEGAtQWCAKu5yQBX6bjrCaaOVx73-W5Af5jJi7aJ95bt2FlcLhPsFCYQEHindbrfbShVP3-W5Af5jJi7aJ95bt2NAKUhxbkR7qfek1FxkRPieDn3-W5Af5jJi7a5jwStHtPpdCVWxPFkRbkR7qfek1FxkMjR0Vj3-W5Af5jJi7avhJGw-s9oyl_SIKPFxtjEBuVX6bjrCWQB-6P3-W5Af5jJi7a-PsCdD0giRSHbkR7qf34hT8nCHKg4O3-W5Af5jJi7aeO-UHgeOzpArjWlQrzUIFh_bhafJng3-W5Af5jJi7aBsNGNDJPoIjVsFCYQEZt0kytfUl1Pn3-W5Af5jJi7aDf4YcRJPoIjV-vugdJu8Kj7xmSuIg3_ad6xVIFKdNdlmrb57Js7gHsQQmvxv9vyEyf88cUBd3-W5Af5jJi7ajnYq0nd1MJEGpI8XkOKu5yQBX6bjrCZ6TwkNSF6sIPmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnZDL9PCwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7afohErDxYnwS_bkR7qfek1Fxkrru7_u3-W5Af5jJi7afohErDK9el4xsFCYQEek1FxkmqDqmd3-W5Af5jJi7aLIKfFwuSKhdDbkR7qf34hT8nk6jfOW3-W5Af5jJi7a-MW0ZR9pHIFYuw-vYGek1FxkSzJ7bp3-W5Af5jJi7aBIV16X9pHIFYpP8LT_ek1FxkGHCKiM3-W5Af5jJi7aaMW72uRvGQhxbkR7qfHindbr34SGFk3-W5Af5jJi7aaMW72uRvGQhxsFCYQEHindbrDKgPi13-W5Af5jJi7a4fbV4-RvGQhxcbAF4Yek1Fxk5cUf2R3-W5Af5jJi7aLIKfFwoEoYmubkR7qfek1Fxk3apeYz_ad6xVIFKdNdgo0gFTqEqVGNQQmvxv9vyEyfm-gvT33-W5Af5jJi7ax0RWfbfvLCpHhaKgrUjWlQrzi32NjEv4l9AF3-W5Af5jJi7aVVtwPNP1P0i2sFCYQE34hT8nRd7Z5a3-W5Af5jJi7ac-ou2NCsSRYbbkR7qfZt0kytcRJ1QU3-W5Af5jJi7a35zJpyCsSRYbsFCYQEek1FxkHQRym8_ad6xVIFKdNdcZQpwICsSRYbJDTl8fodApbHHIdmDQ3-W5Af5jJi7aqcUiNm9gahyMpP8LT_uQ2H7Qf3Ppta3-W5Af5jJi7aVVtwPNNK-9tZsFCYQEek1Fxkb0tXmZ3-W5Af5jJi7ayvgTLcY66LtfLE6PRGD49jeahIxQCPcK8jyc3-W5Af5jJi7azF5tXAPEOu-HpgG9nLPMoAw6uQ2H7QVCRind3-W5Af5jJi7aRWIn-npgG9nLZHyQrXKzCXrBuArGqD3-W5Af5jJi7aKz6-cceToC22pgG9nLHnnLsU45uNSYnhWMmR3-W5Af5jJi7ajnYq0nd1MJEGpgG9nLKu5yQBX6bjrCu8IOTs_ad6xVIFKdNd5EWev9l_bgTXQQmvxv9vyEyf1rKgx63-W5Af5jJi7andyz3XGbq4RsJDTl8fX6bjrCg5mP5p3-W5Af5jJi7a3Jj3eqyCYuSjbkR7qf34hT8nRzNwi69AZDLImBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn69DDgmwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7ayjfn-OyCYuSjWXeR8GZt0kytDt_BaE3-W5Af5jJi7amQ27Q-M2J4vRYLMTrZZt0kytcl2M6b3-W5Af5jJi7ank3cTUTJdS7hbkR7qfek1FxkeArKpN3-W5Af5jJi7aZvEnS-TJdS7hJDTl8fu8Kj7x4cIEEo3-W5Af5jJi7aS_8u7JX6q0KvD49jeaX6bjrCXxvMTA3-W5Af5jJi7awifq83DQdUw6X6q0KvJDTl8fKzCXrBv3wWjM_ad6xVIFKdNdrOLzg0RyUqzlQQmvxv9vyEyf_zUV7r3-W5Af5jJi7agt5TP_TfrgA8sFCYQEek1FxkzPxwW73-W5Af5jJi7a5xI1yIliXZgS-vugdJu8Kj7x3yHUmS3-W5Af5jJi7agt5TP_69lOPgsFCYQEZt0kytvkMnlH3-W5Af5jJi7aS_8u7J69lOPgD49jeaX6bjrCRFHgQc3-W5Af5jJi7aZui0KP69lOPgJDTl8fA_wOH2iBEcNY3-W5Af5jJi7asUIA5zJl8iINbkR7qfHindbr1GIhYz3-W5Af5jJi7a9xcNuAJl8iINsFCYQE34hT8noe6CdV3-W5Af5jJi7ankdEstjKnsgybkR7qfek1FxkeqbIDG3-W5Af5jJi7a9xcNuA1h7wyxsFCYQE34hT8nv1IS4j3-W5Af5jJi7a5UaEIvVmOSfT1h7wyxD49jeaxGzFy3gYdjYm3-W5Af5jJi7aY9_GRiXtjnzMYx4ftXiKH_Pe3cCB0A60iJ3z_ad6xVIFKdNdLaJbmF9_eZaiQQmvxv9vyEyfg1UOkQ3-W5Af5jJi7abeGh3JM0ldQw1R1-n4Zt0kytMf9BJm3-W5Af5jJi7aLYdRzKv3cVW_x484LwPMoAw6BJw28mJHlkH13-W5Af5jJi7agkRqpZk-hcgjbkR7qf34hT8nelCmnT3-W5Af5jJi7agkRqpZk-hcgjsFCYQE34hT8nngk9Ey3-W5Af5jJi7aBabQyK4Y3FzfcbAF4Yek1Fxk20jDgj3-W5Af5jJi7aKisB9GyEUM5RWwk2cJPMoAw6DOFQTul7Bgkx-o4mO7mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnMQ17xQwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7aKisB9GyEUM5R9OG3u_jWlQrz8U2HOX2vsUoD3-W5Af5jJi7aCkcicDQuEBwmbkR7qfek1FxkC5fkU-3-W5Af5jJi7aR-K3lFQuEBwmsFCYQEek1Fxkf32spx3-W5Af5jJi7akKIBz7GP09NqbkR7qfZt0kytPx3UPv3-W5Af5jJi7akKIBz7GP09NqsFCYQEZt0kytCg8JbY3-W5Af5jJi7a0bBefRjSmdytbkR7qf34hT8nxdijOI3-W5Af5jJi7aFuYcAqTQO0pGWXeR8GZt0kyt3d1BYW3-W5Af5jJi7aFuYcAqTQO0pGbTDqEqZt0kytWBeQA83-W5Af5jJi7adl_op28Cez2bWXeR8GZt0kytcCdepo3-W5Af5jJi7aGzo_ne8Cez2bpP8LT_ek1Fxk0GOV1S3-W5Af5jJi7ayzUzmC0UeJU2bkR7qfZt0kytP_MnI63-W5Af5jJi7ayzUzmC0UeJU2sFCYQEZt0kytm6wXqJ3-W5Af5jJi7aAV8JLxdgZ7F6rr-NmKD49jearVdA-Mv7V_iJ3-W5Af5jJi7ayzUzmCzvVJrBbkR7qfek1Fxke7jjCo3-W5Af5jJi7amQ27Q-4pkvXSYLMTrZZt0kytfso7Wh3-W5Af5jJi7ajnYq0nd1MJEG8ZoDDdKu5yQBX6bjrC9YvK5C3-W5Af5jJi7aZvEnS-u9N4c4JDTl8fu8Kj7x3ShkSM3-W5Af5jJi7a0bBefRL_ZZVHbkR7qfek1Fxkzz2Ftq3-W5Af5jJi7aZgNA56qbN18jQzJ5-FX6bjrCLYBHXv3-W5Af5jJi7aZui0KPw829PwJDTl8fA_wOH2XBeU4I3-W5Af5jJi7ap2Nv5rfp_AjxPMoAw6X6bjrCW_mM_03-W5Af5jJi7a8x0_2-tT4mXkuw-vYGek1FxkxemQIgd55VIEP_G8uTPT2U5l3j73YwbkR7qfek1FxkMrcZ8Xd55VIEP_G8uTM3DmEl3j73YwsFCYQE34hT8ndkqAEw3-W5Af5jJi7a5jwStHtPpdCV3j73YwsFCYQEek1Fxkilnlp8wDj6VPmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnqHI9kcwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA3-W5Af5jJi7apiMz01z28HnVsFCYQEZt0kytonpvkb3-W5Af5jJi7aMacK1X-QRal9z28HnV1R1-n41nURlv3-W5Af5jJi7aRWIn-nPQNkU4ZHyQrXKzCXrBDJyy6vMlBq4FG87WZOxko5u7utExaDbkR7qf34hT8n0cf3u3d55VIEP_G8uTThgrgzutExaDbkR7qfek1FxkbKahedd55VIEP_G8uTThgrgzutExaDsFCYQEek1FxkgDSpdid55VIEP_G8uT-wzDVnIqqiGPsFCYQEek1FxkIbP-6B3-W5Af5jJi7arLOy0fmhOfRA2NmOlQWXeR8GrO7AHlB6shvw3-W5Af5jJi7aCXh-YJrSkcppo5UNjxDLBCOTMTUptk3-W5Af5jJi7asPPGwGnNcohKjWlQrzuQ2H7Qzzto_8d55VIEP_G8uTJdJpQk-C4Hh7sFCYQEek1FxkfGi5-b3-W5Af5jJi7aKAt34H-C4Hh7WXeR8GZt0kytklWUQd_ad6xVIFKdNdKAt34H-C4Hh7bTDqEqZt0kytoAOJhO3-W5Af5jJi7aeRCM4zhEoeiOWXeR8GZt0kyteaWCZSd55VIEP_G8uTJdJpQkPOoh_abkR7qfHindbrjGeu73MlBq4FG87WZOJdJpQkPOoh_asFCYQEHindbrexVdK_d55VIEP_G8uTrd8O85dFUZ1gbkR7qfZt0kytoOpV7L3-W5Af5jJi7aDXQiGKoPw4LqcbAF4Yek1FxkMf38yM3-W5Af5jJi7aS_8u7JMhvWpmD49jeaX6bjrC2X8ELvMlBq4FG87WZOSyZ_V2PW-LimD49jeaX6bjrCzRb_vCd55VIEP_G8uTSPrLAtMdh00csFCYQE34hT8nTI39wj3-W5Af5jJi7aKz6-cceToC22G9RaY8HnnLsU45uNSYQ8n0js3-W5Af5jJi7ajnYq0nd1MJEGAX84_wKu5yQBX6bjrCb4iAXEd55VIEP_G8uTrd8O852dplhKsFCYQE34hT8n7lM85qMlBq4FG87WZOPulbnZZ_rAszbkR7qfZt0kytxJ5ofc3EkZcymBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnmCL05AwB7KFT9QLlPbdM3b7v4E0kxSnKknuy9QLlPb9QLlPb9QLlPbyRWR9j9QLlPbt-AYyS-ukDXGI5U-aHOESsEivurQmIQyOXIR2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAd55VIEP_G8uTPulbnZZ_rAszsFCYQEZt0kyt1DXIaRd55VIEP_G8uTiynKXs5zWGGrbkR7qf34hT8nlscXJPi-L3femBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "at": [
+     "37-43",
+     "44-50",
+     "51-57",
+     "58-64",
+     "81-87",
+     "117-123",
+     "124-131",
+     "132-138",
+     "201-207",
+     "241-247",
+     "292-298",
+     "307-313",
+     "321-327",
+     "344-350",
+     "351-357",
+     "366-372",
+     "389-395",
+     "396-402",
+     "403-409",
+     "410-416",
+     "510-516",
+     "531-537",
+     "538-544",
+     "545-551",
+     "552-558",
+     "559-565",
+     "581-587",
+     "588-594",
+     "610-616",
+     "617-623",
+     "88-94",
+     "95-101",
+     "278-284",
+     "464-470",
+     "678-684",
+     "685-691",
+     "692-698",
+     "699-705",
+     "706-712",
+     "713-719",
+     "720-726",
+     "727-733",
+     "741-747",
+     "771-777",
+     "800-806",
+     "807-813",
+     "814-821",
+     "822-828",
+     "843-849",
+     "883-889",
+     "890-896",
+     "928-934",
+     "935-941",
+     "942-948",
+     "949-955",
+     "980-986",
+     "987-993",
+     "1002-1008",
+     "1009-1015",
+     "1016-1022",
+     "1023-1029"
+    ],
+    "other": {
+     "ab-3": "65-80,102-108,139-200,262-277,299-306,328-343,358-365,373-388,417-423,471-478,486-509,566-573,595-602,748-770,792-799,904-927,956-979,994-1001",
+     "ohne-kind": "23-36,109-116,248-261,285-291,314-320,457-463,479-485,517-530,574-580,603-609,624-637,671-677,734-740,778-791,829-842,897-903,1030-1036",
+     "vorbei": "1037-1118,1133-1280,1292-1717,1742-1918,1952-2129,2163-2176",
+     "ohne-termin": "1119-1132"
+    },
+    "doubts": 7
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
+   "list": {
+    "pages": 11
+   }
+  }
+ },
+ "places": [
+  {
+   "id": "evangelische-familien-bildungsstaette-oldenburg-pfadfinderbildungsstaette-sa",
+   "name": "Pfadfinderbildungsstätte Sager Schweiz",
+   "address": "Pfadfinderbildungsstätte Sager Schweiz",
+   "since": "2026-12-29",
+   "reason": "kein-treffer",
+   "lastTry": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW": {
+   "events": [
+    {
+     "providerId": "die-familienweggefaehrtin-christin-losse",
+     "venueId": "die-familienweggefaehrtin-christin-losse",
+     "title": "Babymassage meets Babyyoga (ab 07.01.2027)",
+     "summary": "Liebevolle Babymassage mit sanften Yogabewegungen, Reimen und Liedern für Babys. Dazu Austausch unter Eltern und fachlicher Input zu Stillen, Babyschlaf und Beikost in kleiner Gruppe.",
+     "topics": [
+      "babymassage",
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "65 € (inkl. Massageöl & Handout)",
+     "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
+     "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Online buchbar über den Buchen-Button; keine Platzangabe"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-07T11:00",
+        "end": "2027-01-07T12:00"
+       },
+       {
+        "start": "2027-01-14T11:00",
+        "end": "2027-01-14T12:00"
+       },
+       {
+        "start": "2027-01-21T11:00",
+        "end": "2027-01-21T12:00"
+       },
+       {
+        "start": "2027-01-28T11:00",
+        "end": "2027-01-28T12:00"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "die-familienweggefaehrtin-christin-losse",
+     "venueId": "die-familienweggefaehrtin-christin-losse",
+     "title": "Babymassage meets Babyyoga (ab 04.02.2027)",
+     "summary": "Liebevolle Babymassage mit sanften Yogabewegungen, Reimen und Liedern für Babys. Dazu Austausch unter Eltern und fachlicher Input zu Stillen, Babyschlaf und Beikost in kleiner Gruppe.",
+     "topics": [
+      "babymassage",
+      "yoga-mit-baby"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "65 € (inkl. Massageöl & Handout)",
+     "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
+     "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 5
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "Nur noch 2 Plätze frei; Anmeldung über den Buchen-Button"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-02-04T11:00",
+        "end": "2027-02-04T12:00"
+       },
+       {
+        "start": "2027-02-11T11:00",
+        "end": "2027-02-11T12:00"
+       },
+       {
+        "start": "2027-02-18T11:00",
+        "end": "2027-02-18T12:00"
+       },
+       {
+        "start": "2027-02-25T11:00",
+        "end": "2027-02-25T12:00"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "88f1c32f1c9d46b1bf7538a9a4ea87ab510df73703031be43b68364d16a47503",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "02427ce0766f4a55",
+    "lines": "Xrv56TwB7KFTBVkeMHicimm-QDYHNRQdPsD-hADOvMYkU5-ORzJP4SsZPYWujJ4VK3NvV4ZLrXWqTLYoPaoBduLCBJbS_3zM_dd6812NPG867u3dzHc-ZANwPUzMz-_LU8LiCwjJstDg0b40ZzFYNKhtfu1gZzhLFqFmFWpSDL4s8ZljdQVjmIMpHm6P8a7qShhfFk5_bAEXSCuY4WUaeAKbfcqD0KMl7s-dHe1mKmlLMUBh9J-ve3ySM0lsEdTytYsEdlnHQDYHNRDpUx6l0DUCxDF-pHJIOXPgIulhZnLg-vN7EL0DUCxDF-pHJIOXPgIulhZnLgG_fDnc0DUCxDF-pHJIOXPgIulhZnLgCvvlOj0DUCxDF-pHJIOXPgIulhZnLgUFjXeYQDYHNRO8gd-d0DUCxDF-pHJIOXPgIulhZnLgyhl7HB0DUCxDF-pHJIOXPgIulhZnLgFfz-z40DUCxDF-pHJIOXPgIulhZnLgrQpSvO0DUCxDF-pHJIOXPgIulhZnLg1iYeEgUFjXeYAuuRGgsEdlnHQDYHNRDpUx6l0DUCxDF-pHJIOXPgIulhZnLg-vN7EL0DUCxDF-pHJIOXPgIulhZnLgG_fDnc0DUCxDF-pHJIOXPgIulhZnLgCvvlOj0DUCxDF-pHJIOXPgIulhZnLgUFjXeYQDYHNRO8gd-d0DUCxDF-pHJIOXPgIulhZnLgyhl7HB0DUCxDF-pHJIOXPgIulhZnLgFfz-z40DUCxDF-pHJIOXPgIulhZnLgrQpSvO0DUCxDF-pHJIOXPgIulhZnLg1iYeEgUFjXeYFBOV6ztHvcHoaVkjqtluljEa------",
+    "at": [
+     "3-37,45-66,93-113",
+     "3-37,67-89,114-136"
+    ]
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  }
+ }
+}

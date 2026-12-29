@@ -1,0 +1,551 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/": {
+   "events": [
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg",
+     "title": "Babyschwimmen-Kurs Dienstag 27/01 (3–12 Monate)",
+     "summary": "Spielerische Wassergewöhnung für Babys mit einem Erwachsenen, mit Liedern und Wasserspielzeug. Ziele sind Tauchen durch den Atemreflex und Selbstrettung.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:00",
+      "end": "15:30",
+      "from": "2027-02-02",
+      "until": "2027-04-06"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg",
+     "title": "Babyschwimmen-Kurs Donnerstag 27/01 (3–12 Monate)",
+     "summary": "Spielerische Wassergewöhnung für Babys mit einem Erwachsenen, mit Liedern und Wasserspielzeug. Ziele sind Tauchen durch den Atemreflex und Selbstrettung.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "10 / 10 Plätze belegt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "11:00",
+      "end": "11:30",
+      "from": "2027-02-04",
+      "until": "2027-04-08"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg",
+     "title": "Babyschwimmen-Kurs Fortgeschritten BSF 27/01 (12–24 Monate)",
+     "summary": "Wassergewöhnung für Babys ab einem Jahr mit einem Erwachsenen; Sprünge und Tauchübungen gehören zum Stundenablauf.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "10 / 10 Plätze belegt"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:40",
+      "end": "16:10",
+      "from": "2027-02-02",
+      "until": "2027-04-06"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg",
+     "title": "Wasserfloh-Kurs 27/01 (2–3 Jahre)",
+     "summary": "Wassergewöhnung für Kleinkinder ab zwei Jahren mit einem Erwachsenen; Sprünge, Tauchübungen und Strampelbeine gehören zum Stundenablauf.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "16:30",
+      "from": "2027-02-04",
+      "until": "2027-04-08"
+     }
+    }
+   ],
+   "inputHash": "72bbae023d6bc43f2bc6e93148b22ad3c27649769fa759f87f9ae7881f5799a3",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "937888a685576e8a",
+    "lines": "DhHiimwB7KFTZeoWrQz1Q2u4SFGcvy89AOSjFmFWpSViTA-2eD0UJrj8vA1ewuECyh9Qqf1SOXPgIuSg6thmCgNkapz1Q2u4sWIpFxp1zppkFmFWpSViTA-2eD0UJrj8vA1esVxNqoGEKr_nOXPgIupkpHxdULw1aXz1Q2u4sWIpFxCPA3fuFmFWpSViTA-2eD0UJrj8vA1ewuECyh9Qqf1SOXPgIuSg6thmDtfva1z1Q2u4sWIpFxn8P2ICFmFWpSViTA-2eD0UJrj8vA1esVxNqoGEKr_nOXPgIupkpHxdYJxCujz1Q2u4SFGcvycGf-yPFmFWpSViTA-2eD0UJrj8vA1esVxNqoGEKr_nOXPgIupkpHxdH99CLCglZTWySFGcvydqb_5SsWIpFx8RNssf",
+    "days": "11,23,35,47,59",
+    "at": [
+     "5-16",
+     "17-28",
+     "29-40",
+     "53-63"
+    ],
+    "other": {
+     "ab-3": "41-52"
+    },
+    "details": {
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013": "OgwiBkOI",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014": "jG1CF03v",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015": "sRqzaZap",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2017": "ddOMtd4I",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016": "25CZLWb2"
+    }
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  },
+  "seite:https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/": {
+   "events": [
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-3",
+     "title": "Kinderturnen Krabbelgruppe bis 1,5 J., Di 9:30",
+     "summary": "Bewegungslandschaften mit Kleinmaterial für Krabbelkinder; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "krabbelgruppe",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:20",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-2",
+     "title": "Kinderturnen Krabbelgruppe bis 1,5 J., Mi 9:30",
+     "summary": "Bewegungslandschaften mit Kleinmaterial für Krabbelkinder; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "krabbelgruppe",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-3",
+     "title": "Kinderturnen Krabbelgruppe bis 1,5 J., Fr 9:00",
+     "summary": "Bewegungslandschaften mit Kleinmaterial für Krabbelkinder; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "krabbelgruppe",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "from": "2027-01-08"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-3",
+     "title": "Kinderturnen Eltern/Kind ab 15 Monate, Di 10:30",
+     "summary": "Bewegungslandschaften mit Kleinmaterial; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-2",
+     "title": "Kinderturnen Eltern/Kind ab 9 Monate, Mi 10:30",
+     "summary": "Bewegungslandschaften mit Kleinmaterial; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "from": "2027-01-06"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-3",
+     "title": "Kinderturnen Eltern/Kind ab 15 Monate, Fr 10:00",
+     "summary": "Bewegungslandschaften mit Kleinmaterial; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-08"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-2",
+     "title": "Kinderturnen 1,5–3 Jahre, Do 15:30",
+     "summary": "Bewegungslandschaften mit Kleinmaterial für Kleinkinder; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-07"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-3",
+     "title": "Kinderturnen Eltern/Kind 9 Monate–3 J., Fr 15:30",
+     "summary": "Bewegungslandschaften mit Kleinmaterial; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "15:30",
+      "end": "16:30",
+      "from": "2027-01-08"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-3",
+     "title": "Kinderturnen 1,5–3 Jahre, Di 16:00",
+     "summary": "Bewegungslandschaften mit Kleinmaterial für Kleinkinder; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "16:00",
+      "end": "16:45",
+      "from": "2027-01-05"
+     }
+    },
+    {
+     "providerId": "btb-oldenburg",
+     "venueId": "btb-oldenburg-2",
+     "title": "Kinderturnen Eltern/Kind ab 9 Monate, Mi 16:00",
+     "summary": "Bewegungslandschaften mit Kleinmaterial; ein Elternteil ist dabei. Mitglieder kommen ohne Anmeldung, andere nur über das Schnupperangebot.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
+     "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Teilnahme ist möglich"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2027-01-06"
+     }
+    }
+   ],
+   "inputHash": "414accd058cdad8de901bdf2eccafc2d380f0b92dbb1df91f977a4e03551d74c",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "bdd6d8c0a1eaaf6b",
+    "lines": "_FSARswB7KFTbaJ1EMl3w_fAtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklSUbQ7kfA6hIORl1JaPaV8SR1j8vA1eGpod6pSUbQ7kfA6hIOywENvytsEcaIj8vA1eGpod6pSUbQ7kfA6hIOIrAledaV8SR1j8vA1eGpod6pSUbQ7kiVIgyape1CF6aV8SR1j8vA1eGpod6pSUbQ7kokJ0azpe1CF6tsEcaIj8vA1eGpod6pSUbQ7kiVIgyaLdE_WHaV8SR1j8vA1eGpod6pSUbQ7kRKUzxJmWmAOotsEcaIj8vA1eGpod6pSUbQ7kNJiHb8mzCuT0tsEcaIj8vA1eGpod6pSUbQ7kwsEGbVmzCuT0aV8SR1j8vA1eGpod6pSUbQ7kRKUzxJm5oqMPaV8SR1j8vA1eGpod6pSUbQ7k0s5iFtNaFl40tsEcaIj8vA1eGpod6pSUbQ7ks3aslFE_cdNvtsEcaIj8vA1eGpod6pSUbQ7k91AI2YE_cdNvaV8SR1j8vA1eGpod6pSUbQ7ks3aslFaqIZmraV8SR1j8vA1eGpod6pSUbQ7kokJ0az1_kYCLtsEcaIj8vA1eGpod6pglZTWySUbQ7khJBLFl",
+    "days": "5-11",
+    "at": [
+     "4-17",
+     "4-11,18-23",
+     "4-11,24-29",
+     "4-11,30-35",
+     "4-11,36-41",
+     "4-11,42-47",
+     "4-11,78-83",
+     "4-11,84-89",
+     "4-11,90-95",
+     "4-11,96-101"
+    ],
+    "other": {
+     "ab-3": "48-77"
+    },
+    "details": {
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382": "Qc0GJ97C",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409": "YErWyy8S",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956": "vPBkdb6L",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993": "0uN0mWK5",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195": "Ft4ZERnK",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891": "ob7v4SMw",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=256&date=181888": "w9oqG7_d",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=264&date=181798": "IOa_q3pp",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=778&date=187827": "bD5TQuPJ",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=262&date=181914": "ByRrh3RU",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=266&date=181736": "Gpcd63j5",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573": "IGyvM1HQ",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943": "ZIlyT1dX",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648": "wUehcxRW",
+     "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121": "PQHepiYW"
+    }
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  }
+ }
+}

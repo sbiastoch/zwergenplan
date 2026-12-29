@@ -1,0 +1,105 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://app.nappydancers.de/by/katharina-hammel": {
+   "events": [
+    {
+     "providerId": "nappydancers-happydancers-mit-katharina-in",
+     "venueId": "nappydancers-happydancers-mit-katharina-in-gorch-fock-strasse-5a",
+     "title": "nappydancers® mit Kind – Montag 15:30",
+     "summary": "Gemeinsamer Tanz für Eltern und Kleinkind zu eigens komponierter Musik; jedes Lied wird zusammen erlebt. Buchung über die Kursseite.",
+     "topics": [
+      "tanz"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://app.nappydancers.de/by/katharina-hammel",
+     "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über die Kursseite (Details und Buchung)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:30",
+      "from": "2027-01-18",
+      "count": 8
+     }
+    },
+    {
+     "providerId": "nappydancers-happydancers-mit-katharina-in",
+     "venueId": "nappydancers-happydancers-mit-katharina-in-gorch-fock-strasse-5a",
+     "title": "nappydancers® mit Kind – Montag 16:30",
+     "summary": "Gemeinsamer Tanz für Eltern und Kleinkind zu eigens komponierter Musik; jedes Lied wird zusammen erlebt. Buchung über die Kursseite.",
+     "topics": [
+      "tanz"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://app.nappydancers.de/by/katharina-hammel",
+     "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung über die Kursseite (Details und Buchung)"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:30",
+      "from": "2027-01-18",
+      "count": 8
+     }
+    }
+   ],
+   "inputHash": "b372ceac0aeb3e682d3bef636d985c4036273daec9741e576ec241c7e50dc819",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "changedAt": "2026-12-29T21:25:58+01:00",
+   "read": {
+    "whole": "2026-12-29T21:25:58+01:00",
+    "excerpt": "4fb62242a4c9f5fb",
+    "lines": "9aQkgVwB7KFT7dZlbR7dZlbR7dZlbRiwcgHPDopDzBu-0FY8R2GYjCTS4BKKYdLuE5R74qRrWBvIzjQ4oxMZeXPr6kJyEQQFdXNBHgfwhYYHPq23fd05iynTbSRi_ZsrLxBNfzHaFHMl7s-d0Dea_NzM9isiCWSPPCzOLnUT31jbAUAhdGH2iwcgHP_OIYx7j85mu6ipFOEizOLnUT31jbAUAhdGH2iwcgHP_OIYx7uTv8cOipFOEizOLnUT31jbAUAhdGH2iwcgHP_OIYx7IHWQn5ipFOEi------e-dc7XxnwEdajRLh06",
+    "at": [
+     "12,14-15,28-34",
+     "12,14-15,35-41"
+    ],
+    "other": {
+     "ohne-kind": "16-17,42-48"
+    }
+   },
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+  }
+ },
+ "places": [
+  {
+   "id": "nappydancers-happydancers-mit-katharina-in-gorch-fock-strasse-5a",
+   "name": "Ev. Familien-Bildungsstätte",
+   "address": "Gorch-Fock-Straße 5a, 26135 Oldenburg",
+   "district": "Osternburg",
+   "geo": {
+    "lat": 53.1295878,
+    "lon": 8.2206742
+   },
+   "since": "2026-12-29",
+   "foundOn": "2026-12-29"
+  }
+ ]
+}
