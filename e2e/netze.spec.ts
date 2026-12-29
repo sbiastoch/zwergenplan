@@ -71,7 +71,12 @@ test("wer nichts wählt, bleibt in Nürnberg und Fürth: kein Hinweis, nur desse
   await expect(page.locator(".network-row")).toHaveCount(0);
   await openKid(page);
   await expect(kid(page)).toBeVisible();
-  await expect(kid(page).getByLabel("Eure Stadt").locator("option")).toHaveText(["Düsseldorf", "Nürnberg", "Fürth"]);
+  await expect(kid(page).getByLabel("Eure Stadt").locator("option")).toHaveText([
+    "Düsseldorf",
+    "Nürnberg",
+    "Oldenburg",
+    "Fürth",
+  ]);
   await expect(kid(page).getByLabel("Eure Stadt").locator("option:checked")).toHaveText("Nürnberg");
   await expect(kid(page).getByLabel("Stadtteil")).not.toContainText("Bilk");
   expect(requests.filter((r) => r.includes("vrr"))).toEqual([]);

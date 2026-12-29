@@ -18,6 +18,24 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 16 | `3973b4bf69c2` | opus (medium) | 5 von 100 (95 %: 2.2 bis 11.2 %) | 3.3 (7 an 120 von 408 Stellen) | bestanden | 11.44 $ |
 | 2026-12-29 | Düsseldorf | 2026-12-29, Seed 15 | `3973b4bf69c2` | opus (medium) | 3 von 100 (95 %: 1.0 bis 8.5 %) | 1.9 (4 an 120 von 408 Stellen) | bestanden | 11.40 $ |
 | 2026-12-29 | Oldenburg | 2026-12-29, Seed 7 | `3973b4bf69c2` | opus (medium) | 15 von 117 (95 %: 7.9 bis 20.1 %) | 0.0 (0 an 120 von 138 Stellen) | bestanden | 17.28 $ |
+| 2026-12-29 | Oldenburg | 2026-12-29, Seed 8 | `3973b4bf69c2` | opus (medium) | 7 von 111 (95 %: 3.1 bis 12.4 %) | 0.0 (0 an 120 von 136 Stellen) | bestanden | 3.71 $ |
+| 2026-12-29 | Oldenburg | 2026-12-29, Seed 9 | `3973b4bf69c2` | opus (medium) | 7 von 111 (95 %: 3.1 bis 12.4 %) | 0.0 (0 an 120 von 136 Stellen) | bestanden | 3.12 $ |
+
+## Oldenburg, 29.12.2026
+
+**Erste Messung**, Lauf `52616459899`, 117 Angebote, alle geprüft: 15 mit Fehler, es fehlt nichts. Nach den Punkten 1 bis 3 bestanden, nach Punkt 4 nicht:
+
+| Ursache | Angebote | Behoben durch |
+|---|---|---|
+| OLantis: Der Stundenplan nennt Wochentage, „10 Termine“ und keine Daten; die App zeigte ein ganzes Jahr | 6 | Katalog: Liste der buchbaren Kurse statt Stundenplan, Kursseiten mit jedem Termin. Buchbar sind nur zwei der sechs |
+| Musik mit Wiebke: Ein Kurs von April 2026 mit 12 Terminen lief als Dauerreihe weiter | 2 | Hinweis im Katalog; der Anbieter hat bis zum nächsten Starttermin kein Angebot |
+| Babymassage bei Stephanie Wordtmann: „6 Termine“, Wochentag und Uhrzeit, aber kein Beginn | 2 | nichts: Ohne Beginn gilt die Gruppe als regelmäßig (ADR 0048) |
+| Beschreibung: „offener“ statt geleiteter Austausch (EFB) | 1 | nichts, einzelner Lesefehler |
+| Anschrift steht nicht auf der Website des Anbieters (Kleine Amalie, HE:Y) | 4 | **Fehlalarm:** Beide Häuser liegen dort, belegt durch ihre eigene Seite bzw. die eines anderen Anbieters im selben Haus |
+
+**Seed 8 und 9**, Lauf `52620865396`, 111 Angebote von 12 Anbietern: **bestanden, zweimal hintereinander.** Je 7 mit Fehler, beide Male dieselben: die vier Fehlalarme zur Anschrift und drei echte (zweimal Babymassage, einmal EFB). Es fehlt nichts, nichts ist erst ab 3 Jahren. Weil das Gebiet klein ist, prüfte jede Messung alle Angebote; der Seed zieht nur die weggelassenen Stellen anders. Die zweite Messung belegt also vor allem, dass der Prüfer gleich urteilt.
+
+Mengenziele (Plan 0084, Schritt 4): 12 Anbieter mit Angeboten (Ziel 12), 111 Angebote (Ziel 90). Gut die Hälfte der Angebote kommt von der Ev. Familien-Bildungsstätte. Von deren Kursen ab April steht nur der Beginn da, denn je Liste liest der Nachtlauf höchstens 20 Kursseiten.
 
 ## Düsseldorf, erster Lauf, 29.12.2026
 

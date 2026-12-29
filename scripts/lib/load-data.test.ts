@@ -116,7 +116,7 @@ describe("Bestand je Netz (Plan 0078, E3)", () => {
     };
     writeFileSync(
       join(dir, "providers.yaml"),
-      stringify([...catalog.filter((p) => p.region !== "duesseldorf"), other]),
+      stringify([...catalog.filter((p) => p.region !== "duesseldorf" && p.region !== "oldenburg"), other]),
     );
     writeFileSync(join(dir, "offers.json"), read("offers.json"));
     writeFileSync(join(dir, "netze/vrr/offers.json"), JSON.stringify(offers));
@@ -129,7 +129,7 @@ describe("Bestand je Netz (Plan 0078, E3)", () => {
 
   it("jedes Netz bekommt nur seine Anbieter und Angebote", () => {
     const dir = twoNetworks({ ...stock, offers: [rhein] });
-    expect(networksWithData("fixture", dir)).toEqual(["vgn", "vrr"]);
+    expect(networksWithData("fixture", dir)).toEqual(["vgn", "vrr", "oldenburg"]);
     const vgn = loadDataset("fixture", "vgn", dir);
     const vrr = loadDataset("fixture", "vrr", dir);
     if (!vgn.ok || !vrr.ok) throw new Error("ungültig");
@@ -148,10 +148,10 @@ describe("Bestand je Netz (Plan 0078, E3)", () => {
   });
 
   it("ein unsichtbares Netz ohne Bestand gehört nicht dazu, ein öffentliches ohne Bestand ist rot", () => {
-    expect(networksWithData("fixture")).toEqual(["vgn", "vrr"]);
-    const { vrr } = NETWORKS;
-    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: false } });
-    onTestFinished(() => void Object.assign(NETWORKS, { vrr }));
+    expect(networksWithData("fixture")).toEqual(["vgn", "vrr", "oldenburg"]);
+    const { vrr, oldenburg } = NETWORKS;
+    Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: false }, oldenburg: { ...oldenburg, isPublic: false } });
+    onTestFinished(() => void Object.assign(NETWORKS, { vrr, oldenburg }));
     const empty = pathToFileURL(`${mkdtempSync(join(tmpdir(), "zp-leer-"))}/`);
     expect(networksWithData("fixture", empty)).toEqual(["vgn"]);
     expect(loadDataset("fixture", "vgn", empty).ok).toBe(false);

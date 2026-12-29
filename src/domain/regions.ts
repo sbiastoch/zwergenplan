@@ -88,8 +88,8 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
     },
   },
   oldenburg: {
-    // bis zur bestandenen Güte und dem Ja des Nutzers (Plan 0084, E4)
-    isPublic: false,
+    isPublic: true,
+    publicSince: "2026-12-30",
     area: "von Oldenburg",
     bbox: OLDENBURG_NETWORK_BBOX,
     // Schlossplatz

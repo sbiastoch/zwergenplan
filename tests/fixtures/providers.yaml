@@ -149,3 +149,22 @@
       address: Marktplatz 2, 40213 Düsseldorf
       district: Altstadt
       geo: { lat: 51.226, lon: 6.773 }
+- id: huntezwerge-beispiel
+  publicId: mhp7yo7k
+  role: anbieter
+  region: oldenburg
+  name: Huntezwerge
+  url: https://example.org/huntezwerge
+  programme:
+    - url: https://example.org/huntezwerge
+      kind: html
+      use: termine
+  availability:
+    shown: ja
+  verified: 2026-10-01
+  venues:
+    - id: huntezwerge-beispiel-raum
+      name: Hunteraum
+      address: Schlossplatz 1, 26122 Oldenburg
+      district: Zentrum
+      geo: { lat: 53.138, lon: 8.216 }
