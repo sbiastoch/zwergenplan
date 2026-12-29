@@ -154,8 +154,8 @@ describe("Netze (Plan 0039, E1/E2)", () => {
     // ohne Datum meldete die erste Wochen-Nachricht alle Angebote als neu
     for (const n of NETWORK_IDS)
       if (n !== "vgn" && NETWORKS[n].isPublic) expect(NETWORKS[n].publicSince).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(Object.keys(PUBLIC_REGIONS).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg"]);
-    expect(regionList()).toBe("Düsseldorf, Nürnberg und Fürth");
+    expect(Object.keys(PUBLIC_REGIONS).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg", "oldenburg"]);
+    expect(regionList()).toBe("Düsseldorf, Nürnberg, Oldenburg und Fürth");
     expect(districtGroups().map((g) => g.name)).toEqual(["Nürnberg", "Fürth"]);
     expect(districtById(DISTRICTS_BY_REGION.duesseldorf[0]?.id ?? "")).toBeDefined();
   });
@@ -180,7 +180,7 @@ describe("Netze (Plan 0039, E1/E2)", () => {
   it("Oldenburg: Schlossplatz und Stadtgrenze (OSM-Relation 62409, 2026-12-29) liegen drin, der Landkreis nicht (Plan 0084, E1)", () => {
     const { bbox, network, population, territory } = REGIONS.oldenburg;
     expect(network).toBe("oldenburg");
-    expect(NETWORKS.oldenburg).toMatchObject({ bbox: OLDENBURG_NETWORK_BBOX, holidays: "DE-NI", isPublic: false });
+    expect(NETWORKS.oldenburg).toMatchObject({ bbox: OLDENBURG_NETWORK_BBOX, holidays: "DE-NI", isPublic: true });
     expect(population).toBe(177_000);
     expect(inBounds(NETWORKS.oldenburg.home, bbox)).toBe(true);
     expect(contains(bbox, { minLat: 53.0833, maxLat: 53.2048, minLon: 8.1292, maxLon: 8.3122 })).toBe(true);

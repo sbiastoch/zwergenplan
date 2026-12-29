@@ -91,10 +91,10 @@ describe("Stadt und Regionen", () => {
     const { vrr } = NETWORKS;
     Object.assign(NETWORKS, { vrr: { ...vrr, isPublic: false } });
     onTestFinished(() => void Object.assign(NETWORKS, { vrr }));
-    expect(Object.keys(visibleRegions("vgn"))).toEqual(["fuerth", "nuernberg"]);
+    expect(Object.keys(visibleRegions("vgn"))).toEqual(["fuerth", "nuernberg", "oldenburg"]);
     // auch nicht aus dem Speicher
     expect(activeNetwork("", "vrr")).toBe("vgn");
-    expect(Object.keys(visibleRegions("vrr")).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg"]);
+    expect(Object.keys(visibleRegions("vrr")).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg", "oldenburg"]);
   });
 
   it("ein Stadtteil gehört zu genau einem Netz", () => {

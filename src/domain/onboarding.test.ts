@@ -78,7 +78,12 @@ describe("appStepParts und onboardingSteps (E1)", () => {
 
 describe("cityChoices (E5)", () => {
   it("zeigt die öffentlichen Netze (Plan 0078, E7)", () => {
-    expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual(["Düsseldorf", "Nürnberg", "Fürth"]);
+    expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual([
+      "Düsseldorf",
+      "Nürnberg",
+      "Oldenburg",
+      "Fürth",
+    ]);
   });
 
   it("vier Regionen: vier Kacheln nach Einwohnern, kein Dropdown (Plan 0036; Plan 0039, E8)", () => {

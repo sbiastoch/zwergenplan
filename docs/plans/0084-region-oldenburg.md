@@ -110,6 +110,10 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 
 Kein Blocker im committeten Stand. B1: Freischalten erst nach bestandener Messung, so bleibt es (Schritt 4). M1: Mengenziele stehen jetzt in Schritt 4. M2, m1 und m2 kommen mit der Freischaltung: Satz in `docs/architecture.md`, `publicSince` am echten Tag, `MAX_BYTES_PER_CELL.oldenburg` nachgemessen. M3, ein Altfehler: Das Schild „Neu“ gilt 14 Tage, `withoutNews` hielt es nur 7 Tage zurück; ab Tag 8 hätte der ganze Erstbestand es getragen, auch in Düsseldorf. Behoben samt Test. m3 bis m6: Widersprüche zum Feed-Wechsel in diesem Plan bereinigt.
 
+## Browser-Review (2026-12-29, Build mit echten Daten)
+
+Onboarding, Liste, Kind-Sheet und Detail bei 320, 390, 412 und 915 px, hell und dunkel. Vier Städte stehen als Kacheln in zwei Spalten, bei 320 px untereinander; nichts ist abgeschnitten, Kontrast und Abstände wie bei den anderen Städten, keine Konsolenfehler. Das Netz `oldenburg` hat 0,98 Byte je Zelle (Tabelle) und 0,60 (Linien), beide wie in Nürnberg.
+
 ## Offene Punkte
 
 - **O1 (Nutzer):** Konto bei https://www.connect-info.net/opendata/ anlegen, wenn die Erneuerung stört. Vorher klären, ob die Bedingungen einen Auszug im öffentlichen Repo erlauben. Alternative ohne Konto: Erneuern als geplanter Workflow.

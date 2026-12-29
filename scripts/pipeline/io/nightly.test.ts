@@ -525,7 +525,9 @@ describe("runNightly: Archiv der Rohseiten (Plan 0066, E3)", () => {
     expect(r.build.written).toBeUndefined();
     const sealed = readFileSync(rawPagesFile);
     expect(sealed.subarray(0, 4).toString()).toBe("ZPR1");
-    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml")).filter((p) => p.region !== "duesseldorf");
+    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml")).filter(
+      (p) => p.region !== "duesseldorf" && p.region !== "oldenburg",
+    );
     const pages = planFetch(catalog, { today: TODAY }).providers.flatMap((p) => p.pages).length;
     expect(pages).toBeGreaterThan(1);
     expect(r.rawPages).toEqual({ pages, bytes: sealed.byteLength });
@@ -2063,7 +2065,9 @@ describe("Nachtlauf je Netz (Plan 0078, E3 und E6)", () => {
   /** Fixture-Bestand und ein Düsseldorfer Anbieter mit eigenem Zustand je Netz */
   function twoNetworks() {
     const dirsOf = tempData();
-    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml")).filter((p) => p.region !== "duesseldorf");
+    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml")).filter(
+      (p) => p.region !== "duesseldorf" && p.region !== "oldenburg",
+    );
     const own = catalog.find((p) => p.id === "familientreff-beispiel");
     if (own?.role !== "anbieter" || !own.venues[0]) throw new Error("Fixture ohne Anbieter");
     const rhein = {

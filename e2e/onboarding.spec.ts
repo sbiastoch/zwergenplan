@@ -95,8 +95,8 @@ test.describe("Test 2: Stadt", () => {
     // auf dem iPhone ist Stadt Schritt 2 (Plan 0035, E1)
     await goTo(page, "stadt");
     const city = intro(page).getByRole("group", { name: "Stadt" });
-    // drei Regionen (Plan 0036, 0078): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
-    await expect(city.getByRole("button")).toHaveText(["Düsseldorf", "Nürnberg", "Fürth"]);
+    // vier Regionen (Plan 0036, 0078, 0084): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
+    await expect(city.getByRole("button")).toHaveText(["Düsseldorf", "Nürnberg", "Oldenburg", "Fürth"]);
     await expect(city.getByRole("button", { name: "Nürnberg" })).toHaveAttribute("aria-pressed", "true");
     await expect(city.getByRole("button", { name: "Fürth" })).toHaveAttribute("aria-pressed", "false");
     await expect(intro(page).getByLabel("Weitere Städte")).toHaveCount(0);
