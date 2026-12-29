@@ -12,6 +12,7 @@
     - url: https://babykonzert.de/home/nuernberg/
       kind: html
       use: termine
+      hint: Unten auf der Seite steht versehentlich ein altes Jahr, es gilt das Datum beim Konzert. Der Ort wechselt, er steht beim Konzert.
   availability:
     shown: teilweise
     how: Ticketseite bei Eventim Light zeigt, ob Karten verfügbar oder ausverkauft sind
@@ -20,8 +21,8 @@
   notes:
     - "Live-Klassik auf der Krabbeldecke, Decke mitbringen. Erwachsene ca. 21 € (Doppelticket ca. 39 €), Babys und Kinder frei. Häufig schnell ausverkauft. Veranstalter: babykonzert.de (Saskia Dürr). Das Format heißt auch 'Herbst-Babykonzert' (gleicher Veranstalter)."
     - Ticketverkauf über Eventim Light
-    - "[babykonzert.de/home/nuernberg] Nürnberg-Seite mit dem nächsten Termin (nächster: So 08.11.2026, 11 Uhr). Kartenverkauf über ein eingebettetes Widget (JS). Ca. 3–4 Termine pro Jahr (Frühling/Muttertag, Herbst, Advent)."
-    - "Der Ort wechselt: 14.02.2027 in der Villa Leon. Die Seite schreibt die Straße auch „Philip-Körber-Weg“ und nennt unten versehentlich 2026."
+    - "[babykonzert.de/home/nuernberg] Nürnberg-Seite mit dem nächsten Termin. Kartenverkauf über ein eingebettetes Widget (JS). Ca. 3–4 Termine pro Jahr (Frühling/Muttertag, Herbst, Advent)."
+    - "Der Ort wechselt: 14.02.2027 in der Villa Leon. Die Seite schreibt die Straße auch „Philip-Körber-Weg“."
   venues:
     - id: babykonzert-nuernberg
       name: Marmorsaal des Presseclubs

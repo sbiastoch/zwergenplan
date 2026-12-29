@@ -51,12 +51,12 @@ Zwei Etappen, jede für sich live. **Etappe 1** (E4, E5) zeigt, was schon gelese
 | Ort belegt, aber ohne Lage (`kein-treffer`, `ausfall`) | wartet unsichtbar | sichtbar mit Name und Anschrift von der Seite, ohne Lage | 1 |
 | `place` nicht belegt | verworfen als `fremd` | sichtbar am **unklaren Ort** (E3), mit Namen, wenn der belegt ist (E2) | 2 |
 | belegt, aber als Name unbrauchbar („Saal“; `openPlace` liefert nichts) | verworfen als `fremd` | unklarer Ort | 2 |
-| Postleitzahl, die zu keinem Ort passt (`unknownPlace`), auch nach der Rückfrage | verworfen als `fremd` | Ist sie erkennbar fern, entfällt es. Sonst unklarer Ort | 2 |
+| Postleitzahl, die zu keinem Ort passt (`unknownPlace`), auch nach der Rückfrage | verworfen als `fremd` | Steht dahinter ein Ort außerhalb unserer Regionen, entfällt es. Sonst unklarer Ort | 2 |
 | außerhalb, aber nicht sicher (`isSure: false`), neues Angebot | verworfen | unklarer Ort mit dem Namen von der Seite | 2 |
 | derselbe Treffer bei `retry`, das Angebot ist schon sichtbar | entfällt über `gone` | bleibt sichtbar ohne Lage (`kein-treffer`) | 1 |
 | außerhalb und sicher (volle Anschrift mit Postleitzahl) | verworfen | unverändert | – |
 
-- **`unknownPlace`:** Der Ablauf bleibt: erst Einwand, dann gilt die letzte Antwort, entschieden in `compose` ohne Netz. „Gegend“ heißt dort nur gleiche erste Ziffer, auch Würzburg zählt für Nürnberg dazu. Erkennbar fern heißt: Keine Region hat eine Postleitzahl mit denselben ersten zwei Ziffern, und der Ort dahinter gehört zu keiner Region. `isCity` kennt vom Landkreis Fürth nur Fürth, Zirndorf fehlt; `Territory` bekommt deshalb eine Liste `towns` mit seinen Gemeinden.
+- **`unknownPlace`:** Der Ablauf bleibt: erst Einwand, dann gilt die letzte Antwort, entschieden in `compose` ohne Netz. „Gegend“ heißt dort nur gleiche erste Ziffer, auch Würzburg zählt für Nürnberg dazu. Deshalb entscheidet der Ort hinter der Postleitzahl: Gehört er zu keiner Region, steht die Anschrift sicher außerhalb, und das Angebot entfällt wie heute, auch in Ratingen, Rastede oder Erlangen. `isCity` kennt vom Landkreis Fürth nur Fürth, Zirndorf fehlt; `Territory` bekommt deshalb `towns` mit seinen 13 übrigen Gemeinden. Eine solche Liste lehnte `discover-pages.ts` ab, weil dort der Geocoder prüft. `compose` läuft ohne Netz, und die Gemeinden eines Landkreises ändern sich kaum; ein Test hält sie gegen `counties`.
 - **Ein bekanntes Angebot** behält in diesem Fall seinen Ort, und der Bericht nennt es. Heute entfällt auch es.
 - **`ausserhalb` wird nur noch sicher gemerkt (Etappe 1).** Bei unsicherem Treffer bleibt der Eintrag samt ID, mit `reason: "kein-treffer"` und neuem `lastTry`. Ein gemerkter Eintrag antwortet mit `isSure: true`. Heute steht keiner in `data/raw`, eine Umstellung ist nicht nötig; ein Test hält das fest.
 - **Entfällt ein sichtbares Angebot, weil `retry` seinen Ort sicher außerhalb findet**, geht es in die Ruhe (ADR 0044). `io/nightly.ts` vergleicht dazu nach dem Build den Vorstand mit den Orten, die `ausserhalb` wurden, und der Bericht nennt Titel, ID und Ort (Etappe 1, denn ab da sind solche Angebote sichtbar). Das ID-Gate sieht darin keinen Verlust, denn das Angebot fehlt in beiden Vergleichsbuilds.
@@ -87,8 +87,8 @@ Ein Eintrag in `places` mit `reason: "unklar"` (neuer Wert), Name von der Seite 
 - **`withFoundVenues` / `usedVenues`** reichen Orte ohne `geo` durch; `ausserhalb` bleibt in `venuesFrom` außen vor, auch was aus `previous.venues` kommt. Die Typen `Venue` und `OpenVenue` sind getrennt: Zuordnung der Sammelkalender, Dublettenregel nach Nähe, Entdecken und Pflege lassen Orte ohne `geo` aus.
 - **ID-Gate:** `known` in `io/id-gate.ts` enthält nur Orte mit `geo`. Sonst zöge ein Urteil „gleich“ ein bekanntes Angebot von seinem alten an den offenen Ort. Sind alter und neuer Ort gleich, setzt `withKeepIds` nichts. Ist der neue `unklar` (Etappe 2), setzt es nur `venueId` auf den alten, ohne `movingTo`.
 - **`FoundPlace`** (Etappe 2): `address` wird optional, nur bei `unklar`. Leser: `place-evidence`, `place-book`, `watch`, `report`.
-- **`site.json`**: Angebote ohne Lage stehen in einem **eigenen Feld** `ohneOrt`, nicht in `offers`. Grund: Der Service Worker hält alte App-Stände vor. Eine alte App, die ein Angebot ohne `geo` in `offers` bekommt, stürzt in `placeKey` ab; ein unbekanntes Feld übergeht sie.
-- **Alle Leser nehmen beide Listen** über eine Funktion `allOffers(site)` in `src/domain/site-data.ts`: die App beim Laden, ICS, Vorschauseiten von Angebot und Anbieter, `withoutNews` (`scripts/build-data.ts`), Kachelbilder (`scripts/og-images.ts`), Schriftmessung (`scripts/font-fallback.ts`), Wochen-Nachricht (`scripts/push-weekly.ts`, `src/sw/push-tailor.ts`), dazu `e2e/rewrite-site.ts`. Nur Wegzeit und Linien nehmen `offers` allein.
+- **`site.json`**: Angebote ohne Lage stehen in einem **eigenen Feld** `offersWithoutPlace`, nicht in `offers`. Grund: Der Service Worker hält alte App-Stände vor. Eine alte App, die ein Angebot ohne `geo` in `offers` bekommt, stürzt in `placeKey` ab; ein unbekanntes Feld übergeht sie. Umgekehrt kann die neue App eine alte Datei ohne das Feld aus dem Cache bekommen: Es ist optional, und `adoptSite` (`src/ui/App.tsx`) führt beide Listen zusammen und faltet auch dort die Kategorien.
+- **Alle Leser nehmen beide Listen** über eine Funktion `allOffers(site)` in `src/domain/site-data.ts`: die App beim Laden, ICS, Vorschauseiten von Angebot und Anbieter, `withoutNews` (`scripts/build-data.ts`), Kachelbilder (`scripts/og-images.ts`), Schriftmessung (`scripts/font-fallback.ts`), Wochen-Nachricht (`scripts/push-weekly.ts`, `src/sw/push-tailor.ts`). `e2e/rewrite-site.ts` behandelt beide Felder selbst, denn `e2e/` importiert nichts aus `src/` (`e2e-black-box`). Nur Wegzeit und Linien nehmen `offers` allein.
 - **`anbieter.json`**: Orte ohne Lage stehen **nicht** in der Ortsliste des Anbieters. Das Anbieter-Sheet baut aus jeder Anschrift einen Routen-Link; ohne `address` stürzten alte App-Stände ab, und „Weberstraße 5“ ohne Stadt führte irgendwohin.
 - **Texte:** `${venue.address}` mit `undefined` meldet der Compiler nicht. Geprüft werden ICS, Vorschauseite und Güte-Messung (`lib/quality-message.ts`); ihr Prüfer erfährt, dass „Lage unbekannt“ kein falscher Ort ist.
 - **Entfernung:** `ReachTarget.geo` wird optional. `matchesFilter` und `reachCache` rufen die `ReachFn` nur mit Lage auf. „Keine Lage“ ist ein eigener Zustand neben „lädt“, sonst zeigten Kachel und Detail den Ladeplatzhalter.
@@ -127,7 +127,7 @@ Ein Eintrag in `places` mit `reason: "unklar"` (neuer Wert), Name von der Seite 
 
 5. Verworfene kommen nur durch eine neue Lesung zurück: `neu_lesen` für die Anbieter, deren gemerkte Lesung `fremd` nennt (heute 15), vorher im Trockenlauf geprüft.
 
-**Rückweg:** ein neuer Commit, der offene Orte im Build auslässt, auch die aus `previous.venues`; `ohneOrt` ist dann leer. Kein Revert von Etappe 2: Kennt das Schema `reason: "unklar"` nicht mehr, sind die Rohdaten ungültig.
+**Rückweg:** ein neuer Commit, der offene Orte im Build auslässt, auch die aus `previous.venues`; `offersWithoutPlace` ist dann leer. Kein Revert von Etappe 2: Kennt das Schema `reason: "unklar"` nicht mehr, sind die Rohdaten ungültig.
 
 ## Verworfen
 
@@ -143,7 +143,7 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 **Etappe 1**
 
 1. Mockup zeigen, Freigabe abwarten.
-2. Domäne, test-first: `OpenVenue`, `found-venues`, `dataset`, `site-data` mit `ohneOrt` und `allOffers`, alle Leser aus E4, `reach`/`filter`/`listing`, `places`, `ics`; `pnpm schema:export`.
+2. Domäne, test-first: `OpenVenue`, `found-venues`, `dataset`, `site-data` mit `offersWithoutPlace` und `allOffers`, alle Leser aus E4, `reach`/`filter`/`listing`, `places`, `ics`; `pnpm schema:export`.
 3. Oberfläche nach Mockup: Laden, Kachel, Detail, Karten und Listen, Anbieter-Sheet. Fixture mit je einem Angebot mit Name und Anschrift und einem nur mit Namen, E2E in `detail`, `karte`, `sortierung`, `teilen`, `merkliste`, `anbieter`, mit `expectMobileUx` für Detail ohne Lage, „Ohne genauen Ort“ im Sheet und leeren Ausschnitt. `/browser-review`.
 4. Pipeline: offene Orte in den Build, Katalog und gefundene Orte getrennt (`build-offers`, `check-offers`, `io/nightly`, `io/id-gate`, `io/discover-proof`, `eval-score`), `ausserhalb` nur noch sicher (`place-book`), Bericht über Angebote, deren Ort außerhalb liegt, `quality-message`.
 5. ADR 0057 „Ein unklarer Ort nimmt kein Angebot von der Website“: ersetzt Punkt 3 von ADR 0052. `docs/architecture.md` und Skill nachziehen.
@@ -164,7 +164,8 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - ID-Gate: Richter sagt `gleich`, neuer Ort offen: bleibt am alten Ort.
 - Drei Nächte: Ausfall (sichtbar ohne Lage), Treffer (gleiche ID, mit Lage), nichts zu tun. Varianten: Treffer sicher außerhalb, das Angebot ruht und steht im Bericht; Treffer unsicher außerhalb, auch nach 30 Tagen, es bleibt sichtbar mit derselben ID.
 - Jeder Ort in `anbieter.json` hat `address` und `geo`. Kein „undefined“ in ICS, Vorschauseite und Güte-Nachricht.
-- `toSiteData`: `offers` enthält nie ein Angebot ohne `geo`. Zu jedem Angebot in `ohneOrt` gibt es ICS, `a/<id>/` und Kachelbild.
+- `toSiteData`: `offers` enthält nie ein Angebot ohne `geo`. Zu jedem Angebot in `offersWithoutPlace` gibt es ICS, `a/<id>/` und Kachelbild.
+- E2E: neue App mit altem `site.json` ohne `offersWithoutPlace` startet.
 - Filter mit Wegzeit-Grenze und mit Luftlinie, Sortierung, Kartenlisten, kein Platzhalter im Ladezustand, ICS ohne `GEO` und ohne doppelten Namen, keine Route.
 
 **Etappe 2**
@@ -173,7 +174,7 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - Gegentest zu E2: „Gemeindehaus, 90408 Nürnberg“ mit erfundener Straße landet nicht am Katalog-Gemeindehaus in 90431, auch nicht in der Nacht danach und nach 30 Tagen.
 - Ortsbuch: unsicher außerhalb ergibt den unklaren Ort; sicher außerhalb gemerkt und neu gelesen bleibt draußen; der unklare Ort wird nie nachgeschlagen, steht nicht in der Nachricht, besteht die Prüfung und ist nie `movingTo`.
 - Zwei gleichnamige Gruppen am unklaren Ort, mit gleichen und mit verschiedenen Merkmalen, in einer Einheit, in zwei Einheiten, in zwei Teilen einer Seite und nach einer Nachbesserung: zwei Angebote, kein Build-Fehler. Dieselbe Gruppe auf zwei Seiten: eines. Nach einer ganzen Lesung dieselben IDs.
-- `unknownPlace`, erster und letzter Versuch: Würzburg entfällt, Zirndorf und eine unbekannte Nürnberger Anschrift erscheinen, ein bekanntes Angebot behält seinen Ort.
+- `unknownPlace`, erster und letzter Versuch: Würzburg, Ratingen, Rastede, Erlangen und Schwabach entfallen, Zirndorf und eine unbekannte Nürnberger Anschrift erscheinen, ein bekanntes Angebot behält seinen Ort.
 - ID-Gate: Richter sagt `gleich`, neuer Ort unklar: alter Ort, kein `movingTo`. Entdecken: Ein Kandidat mit einem Angebot am unklaren Ort besteht den Ertragsbeweis. Die ganze Nachricht an das Modell nennt keine unklare ID.
 - Vom unklaren an einen offenen Ort: zieht um, gleiche ID.
 - Riegel aus E6.
@@ -206,5 +207,7 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - **B1** Orte ohne Lage bleiben aus `anbieter.json` (E4). **M1** `ausserhalb` nur noch sicher, schon in Etappe 1.
 - **M2** Gemeinden des Landkreises Fürth (E1). **M3** ID-Gate ohne `movingTo` an den unklaren Ort. **M4** `BuildInput.catalog` als Pflicht.
 - **m1** Bericht statt ID-Gate für Verluste „außerhalb“. **m2, m3** Texte und Nachricht. **m4** Etappe 1 hängt nicht an Etappe 2; „Florastr. (Realschule)“ kommt vorab in den Katalog, sobald die Hausnummer belegt ist.
+
+**Architektur-Review** (Diff mit Plan, 29.12.2026): kein Blocker. Übernommen: auswärtige Nachbarstädte entfallen (E1), kein Import aus `src/` in `e2e/`, neue App mit alten Daten, englischer Feldname.
 
 **Mockup** (E5) am 29.12.2026 vorgelegt, Freigabe offen.
