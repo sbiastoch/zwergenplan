@@ -1171,6 +1171,25 @@ describe("compose: bekannte Angebote", () => {
     expect(r.notes).toEqual(["events.0 („PEKiP“): Postleitzahl 90762 gehört zu keinem Ort im Katalog, entfällt"]);
   });
 
+  it("die Hausanschrift des Anbieters ist kein Spielort: Es bleibt, was den bekannten Ort nennt (Plan 0082)", () => {
+    const venues = [{ id: "treff", name: "Pavillon", address: "Winterstraße 22, 90431 Nürnberg" }];
+    const show = (place: string) => [
+      place,
+      "PEKiP",
+      "mittwochs 10 bis 11.30 Uhr",
+      "Familientreff",
+      "Marktplatz 1, 90402 Nürnberg",
+    ];
+    const events = [
+      newOffer("PEKiP", "3-7", { venueId: "treff" }),
+      newOffer("PEKiP groß", "8-12", { venueId: "treff" }),
+    ];
+    const reading = firstReading([...HEAD, ...show("Pavillon"), ...show("Großes Haus")]);
+    const r = compose([answer({ events })], reading, { ...ctx, venues });
+    expect(placed(r)).toEqual([["PEKiP", "3,4,5,6,7"]]);
+    expect(r.notes).toEqual(["events.1 („PEKiP groß“): Postleitzahl 90402 gehört zu keinem Ort im Katalog, entfällt"]);
+  });
+
   describe("wer ein bekanntes Angebot bestätigt, hat seinen Ort nicht verglichen", () => {
     const venues = [
       { id: "familientreff-beispiel-haus", name: "Familientreff", address: "Winterstraße 22, 90431 Nürnberg" },

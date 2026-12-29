@@ -171,7 +171,7 @@ describe("statedPlace: Der Ort, den der Code selbst setzt", () => {
 });
 
 describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog nicht kennt", () => {
-  const unknown = (text: string, venues = VENUES) => unknownPlace(text, venues, PROVIDER);
+  const unknown = (text: string, venues = VENUES) => unknownPlace(text, "haus", venues, PROVIDER);
 
   it("die Anschrift steht dabei, und kein Ort des Anbieters", () => {
     expect(unknown("Herzla-Laden, Geleitsgasse 4, 90762 Fürth\nDienstag 10:30h")).toBe("90762");
@@ -211,6 +211,74 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
     const venues = [{ id: "haus", name: "Gemeindehaus", address: "Gemeindehaus, Winterstraße 22, 90431 Nürnberg" }];
     expect(unknown("Gemeindehaus, Geleitsgasse 4, 90762 Fürth", venues)).toBe("90762");
     expect(unknown("Waldacker, Geleitsgasse 4, 90762 Fürth")).toBe("90762");
+  });
+
+  describe("steht der Name des Veranstalters direkt vor der Anschrift, ist es seine eigene (Plan 0082)", () => {
+    const venues = [
+      { id: "central", name: "Central (Theater), Central 2", address: "Torweg 140, 90431 Nürnberg" },
+      { id: "studio", name: "Studiobühne", address: "Seestraße 3, 90425 Nürnberg" },
+    ];
+    const at = (lines: string[], venueId = "central") =>
+      unknownPlace(lines.join("\n"), venueId, venues, "Stadttheater Musterstadt – Junge Bühne");
+    const OWN = ["Stadttheater Musterstadt", "Marktplatz 1, 90402 Nürnberg"];
+
+    it.each([
+      ["in zwei Zeilen", OWN],
+      ["in drei", ["Stadttheater Musterstadt", "Marktplatz 1", "90402 Nürnberg"]],
+      ["in einer", ["Veranstalter: Stadttheater Musterstadt, Gustav-Groß-Platz 1 a, 90402 Nürnberg"]],
+    ])("dann genügt der Name des Orts daneben: %s", (_, address) => {
+      expect(at(["So, 03.01.", "Central 2", "Bin gleich fertig!", ...address])).toBeUndefined();
+      expect(at([...address, "So, 03.01.", "Central 2"])).toBeUndefined();
+    });
+
+    it("aber nur der, an dem das Angebot steht, und kein Kartenverkauf", () => {
+      expect(at(["Studiobühne", ...OWN], "studio")).toBeUndefined();
+      expect(at(["Studiobühne", ...OWN])).toBe("90402");
+      expect(at(["Großes Haus", ...OWN])).toBe("90402");
+      expect(at(["Großes Haus", "Karten im Central", ...OWN])).toBe("90402");
+    });
+
+    it("jeder Termin muss den Ort nennen: Ein Stück spielt oft in mehreren Häusern", () => {
+      const both = ["So 3.1.", "Central 2", ...OWN, "So 10.1.", "Großes Haus", ...OWN];
+      expect(at(both)).toBe("90402");
+      expect(at(both.map((line) => line.replace("Großes Haus", "Central 1")))).toBeUndefined();
+    });
+
+    it("ein „Gemeindehaus“ gibt es überall, auch nach einem Umzug", () => {
+      const hall = [{ id: "saal", name: "Gemeindehaus", address: "Winterstraße 22, 90431 Nürnberg" }];
+      const text = ["Mo im Gemeindehaus", "St. Anna", "Hallstr. 5, 90402 Nürnberg"].join("\n");
+      expect(unknownPlace(text, "saal", hall, "St. Anna – Kirchengemeinde")).toBe("90402");
+    });
+
+    it.each([
+      ["in einer Zeile", ["Mo 10 Uhr, Central, Geleitsgasse 4, 90762 Fürth"]],
+      ["in drei Zeilen", ["Mo 10 Uhr", "Central", "Geleitsgasse 4", "90762 Fürth"]],
+      ["mit Raum", ["Central", "Saal 2", "Geleitsgasse 4, 90762 Fürth"]],
+      [
+        "Name des Veranstalters steht weiter oben",
+        ["Stadttheater Musterstadt zu Gast", "Central", "Geleitsgasse 4", "90762 Fürth"],
+      ],
+      [
+        "Veranstalter und fremdes Haus in einer Zeile",
+        ["Stadttheater Musterstadt im Haus Central am Park, Geleitsgasse 4, 90762 Fürth"],
+      ],
+      ["dazu der Briefkopf", ["Central", "Geleitsgasse 4, 90762 Fürth", ...OWN]],
+      [
+        "Veranstalter im fremden Haus",
+        ["Mo, Central", "Stadttheater Musterstadt im Central, Geleitsgasse 4, 90762 Fürth"],
+      ],
+      ["Zweigstelle", ["Mo, Central", "Stadttheater Musterstadt, Zweigstelle Süd, Hallstr. 5, 90762 Fürth"]],
+      ["gleichnamiger Verein anderswo", ["Mo, Central", "Stadttheater Musterstadt Fürth, Hallstr. 5, 90762 Fürth"]],
+      [
+        "zweite Anschrift in derselben Zeile",
+        ["Fest im Central", `${OWN.join(", ")}, Spielort: Central, Geleitsgasse 4, 90762 Fürth`],
+      ],
+      ["dieselbe Postleitzahl darunter", ["Fest im Central", ...OWN, "Central, Geleitsgasse 4, 90402 Nürnberg"]],
+      ["Gastspiel weit weg", ["Gastspiel: Central, Hallstr. 4, 50667 Köln", ...OWN]],
+      ["Name über zwei Zeilen", ["Studio", "bühne im Hof", ...OWN]],
+    ])("ein fremdes Haus gleichen Namens bleibt fremd: %s", (_, lines) => {
+      expect(at(lines)).toBeDefined();
+    });
   });
 
   it("eine Zahl ohne Straße davor oder ohne Stadt dahinter kann alles sein, etwa eine Kursnummer", () => {

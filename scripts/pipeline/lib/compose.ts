@@ -441,7 +441,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const event = { ...evidenced, schedule: bounded, availability };
     if ((event.age?.minMonths ?? 0) >= TOO_OLD) return leaveOut("ab-3", "erst ab 3 Jahren");
     if (!hasFuture([event], today, ctx.freeDays)) return leaveOut("vorbei", "kein Termin mehr ab heute");
-    const code = answer && unknownPlace(passageOf(lines), ctx.venues, ctx.provider);
+    const code = answer && unknownPlace(passageOf(lines), event.venueId, ctx.venues, ctx.provider);
     if (code)
       unplaced.push(
         `${label}: seine Zeilen nennen eine Anschrift mit ${code}, die zu keinem Ort in venues gehört; findet es dort statt, gehört sie nach place`,

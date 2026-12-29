@@ -153,16 +153,56 @@ const STREET_CHARS = 60;
  * Anbieters. Am Hauptort stünde das Angebot unter einer falschen Adresse. (Gemessen an 1.191 Fundstellen: 21 Treffer,
  * alle an zwei Orten, die dem Katalog wirklich fehlten.)
  */
-export function unknownPlace(source: string, venues: readonly Venue[], provider: string): string | undefined {
+export function unknownPlace(
+  source: string,
+  venueId: string,
+  venues: readonly Venue[],
+  provider: string,
+): string | undefined {
   // Ein Name zählt nur, wo der Katalog keine Postleitzahl hat („Wöhrder See“): Ein „Gemeindehaus“ gibt es überall
   if (mentionsOf(source, venues, provider).some((v) => v.street || v.code || (v.name && !v.hasCode))) return undefined;
   const known = knownCodes(venues);
-  return [...source.matchAll(NUMBERED)].flatMap(({ 0: matched, 1: code = "", index }) => {
+  const code = [...source.matchAll(NUMBERED)].flatMap(({ 0: matched, 1: found = "", index }) => {
     const isAddress =
       isCity(source.slice(index + matched.length)) ||
       STREET.test(source.slice(Math.max(0, index - STREET_CHARS), index));
-    return isAddress && isNear(code, known) ? [code] : [];
+    return isAddress && isNear(found, known) ? [found] : [];
   })[0];
+  if (code === undefined) return undefined;
+  return isAtOwnPlace(source, venueId, venues, provider) ? undefined : code;
+}
+
+/** Diese Namen trägt in jeder Stadt ein Haus, sie belegen nichts */
+const GENERIC = /^ (?:gemeinde|pfarr|turn|sport|kultur|familien|bürger|jugend)(?:haus|zentrum|saal|halle|heim) $/;
+/** „Karten im Central“ nennt keinen Spielort */
+const DESK = /karten|kasse|ticket|anmeld|vorverkauf|büro|abhol/i;
+/** Hinter dem Namen des Veranstalters: abgesetzt eine Straße mit Hausnummer und sonst nichts bis zur Postleitzahl */
+const STREET_ONLY = /^[ \t]*[,|·\n]\s*([^,|·\n]{3,40} \d{1,4} ?[a-z]?)[\s,|·]*$/i;
+
+/**
+ * Nennt jeder Termin des Angebots seinen Ort mit Namen, und ist jede Anschrift dabei die Hausanschrift des Veranstalters
+ * (Plan 0082)? Steht sein eigener Name direkt vor Straße und Postleitzahl, sagt sie nichts darüber, wo der Termin
+ * stattfindet. Jede andere Anschrift, auch eine ferne, ist vielleicht die eines fremden Hauses.
+ */
+function isAtOwnPlace(source: string, venueId: string, venues: readonly Venue[], provider: string): boolean {
+  const venue = venues.find((v) => v.id === venueId);
+  if (!venue || namesOf(venue).some((name) => GENERIC.test(name))) return false;
+  const nameOf = (text: string) => mentionsOf(text, venues, provider).some((v) => v.id === venueId && v.name);
+  const brand = brandOf(provider).trim().toLowerCase();
+  /** Was zwischen den Anschriften steht */
+  const parts: string[] = [];
+  let from = 0;
+  for (const { 0: code, index } of source.matchAll(CODE)) {
+    const before = source.slice(from, index);
+    const at = before.toLowerCase().lastIndexOf(brand);
+    const street = at < 0 ? undefined : STREET_ONLY.exec(before.slice(at + brand.length))?.[1];
+    if (street === undefined || nameOf(street)) return false;
+    parts.push(before.slice(0, at));
+    from = index + code.length;
+  }
+  parts.push(source.slice(from));
+  const named = parts.filter((part) => part.split("\n").some((line) => !DESK.test(line) && nameOf(line)));
+  return named.length >= parts.length - 1;
 }
 
 /**
