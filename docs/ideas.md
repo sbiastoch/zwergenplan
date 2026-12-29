@@ -176,6 +176,8 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
 
 - **Ampel wechselt, der Leser bestätigt die alte** (Plan 0081): Der Code berichtigt das nur, wenn ein Nachbar in der Liste den alten Status trägt.
 - **Hausanschrift im Bericht** (Plan 0082): `placeNotes` nennt ihre Postleitzahl weiter als „zu keinem Ort im Katalog“.
+- **Imiluv ohne künftige Babykurse** (Plan 0083): Bleibt es bis Ende März 2027 leer, `despiteRobots` durch `skipCrawl` ersetzen.
+- **Einzeln buchbare Stunden** (Plan 0083): Bietet ein Kurs auch einzelne Stunden an (Zwergenstube, 17 €), fällt der zweite Eintrag als Dublette weg, und die App sagt es nicht.
 - **`llms.txt` erlaubter Seiten** (Plan 0083): Ändert ein Host sie später und untersagt etwas, bemerkt es der Code nur bei Ausnahmen von robots.txt. Am 29.12.2026 hatten 17 von 110 Hosts eine, keine mit Verbot.
 - **Düsseldorfer Anbieter ohne Termine** (Plan 0078): 18 von 49 am 29.12.2026, seitdem kamen Zwergenstube und Rohrspatz dazu (Plan 0083). Kunstpalast (403) und Aqua-Gym (fitogram nicht erreichbar) sind nicht abrufbar; für neun fehlt dem Katalog eine Terminseite.
 - **Plan 0067** (eigener Weg für Daten, live seit 211ccf62, 2026-12-26; Einzelheiten in E7 des Plans):

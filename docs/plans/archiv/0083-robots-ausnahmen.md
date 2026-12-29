@@ -1,6 +1,6 @@
 # Plan 0083 – Ausnahmen von robots.txt im Katalog
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit f3baa9f5 (2026-12-29)
 
 ## Anlass
 
@@ -66,6 +66,8 @@ Ergebnis der Probeläufe vom 29.12.2026:
 - **Rohrspatz:** 34 Kurse, alle Baby- und Kleinkindgruppen (zwei gleichzeitige Freitagsgruppen wurden eine). Montags nennt die Liste 9 Termine, die App zeigte 10 samt Rosenmontag: `statedCounts` liest deshalb jetzt auch Datenfelder wie `"dateCount": 9`.
 - **Imiluv:** Abruf klappt, aber kein künftiger Babykurs. Der Eintrag bleibt trotzdem: Die Kurse liefen bis Anfang Dezember, und nur so kommen sie von selbst zurück. Bleibt es bis Ende März leer, kommt `skipCrawl` zurück.
 
+Live am 29.12.2026: Rohrspatz 33, Zwergenstube 6 Angebote. Im ersten Live-Lauf fehlten vier Rohrspatz-Kurse, weil ein Einwand Gruppennamen nicht als Kinder erkannte (behoben mit f3baa9f5).
+
 ## Verworfen
 
 - **Ausnahme je Host in einer Liste im Code** (wie `ROBOTS_EXEMPT_HOSTS`). Grund und Datum gehören zum Anbieter, und eBusy hat je Anbieter einen Host.
@@ -97,9 +99,9 @@ Ergebnis der Probeläufe vom 29.12.2026:
 
 `pnpm verify` grün, `/arch-review` ohne Blocker. Nach dem Live-Lauf stehen die Angebote im Bestand, keine ID ging verloren, und der Bericht nennt die Ausnahmen.
 
-## Offene Frage
+## Fragen
 
-- **N1:** Sollen Anbieter wegfallen, deren Host KI-Dienste mit Namen sperrt, uns aber nicht? Bis zur Antwort bleiben sie.
+- **N1, entschieden am 29.12.2026:** Anbieter, deren Host KI-Dienste mit Namen sperrt, uns aber nicht, bleiben immer (ADR 0054, Punkt 3).
 - **`llms.txt` auf erlaubten Seiten:** Gemessen, keine enthält ein Verbot. Neue Hosts prüft, wer den Anbieter in den Katalog aufnimmt oder sichtet (Skill). Eine spätere Änderung bemerkt der Code nur bei Ausnahmen; das steht als Restpunkt in `docs/ideas.md`.
 
 ## Review

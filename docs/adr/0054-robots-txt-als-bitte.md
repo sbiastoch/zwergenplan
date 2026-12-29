@@ -22,6 +22,7 @@ An Wünsche, die sich an Sprachmodelle richten, will er sich halten. Dafür gibt
 3. **Wünsche an Sprachmodelle gehen vor,** die Ausnahme gilt dann nicht:
    - Die robots.txt sperrt die Adresse für einen KI-Dienst **mit Namen**, oder für `zwergenplan` selbst. Ebenso `Content-Signal: ai-input=no`.
    - Der Host hat eine `llms.txt`, die niemand für diese Ausnahme gelesen hat. Freitext kann der Code nicht deuten, also hält er an, bis jemand sie liest.
+   Das betrifft nur Ausnahmen. **Erlaubt die robots.txt uns den Abruf, bleibt der Anbieter,** auch wenn sie KI-Dienste mit Namen sperrt (Nutzerentscheid vom 29.12.2026, gilt für alle künftigen Fälle).
 4. **Technische Sperren bleiben Sperren:** HTTP 401 und 403, Bot-Schutz, Anmeldung. Wir umgehen sie nicht und geben uns nicht als Browser aus; der User-Agent nennt die App.
 5. **Bittet ein Anbieter oder Betreiber uns, aufzuhören,** entfällt die Ausnahme sofort.
 
