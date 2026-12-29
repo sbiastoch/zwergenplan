@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T09:59:01+01:00",
+  "generatedAt": "2026-12-29T11:04:03+01:00",
   "horizon": {
     "from": "2026-12-29",
     "to": "2027-12-29"
@@ -18236,7 +18236,7 @@
       "availability": {
         "status": "wenige",
         "note": "Noch wenige Plätze",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-29T11:04:01+01:00"
       },
       "url": "https://bauersachs.hebamio.de/kursliste",
       "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
@@ -18280,13 +18280,13 @@
       "topics": ["rueckbildung"],
       "format": "kurs",
       "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
+      "cost": "kostenlos",
       "availability": {
-        "status": "unbekannt",
-        "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "status": "warteliste",
+        "note": "Warteliste offen",
+        "checkedAt": "2026-12-29T11:04:01+01:00"
       },
-      "url": "https://bauersachs.hebamio.de",
+      "url": "https://bauersachs.hebamio.de/kursliste",
       "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
       "sessions": [
         {
@@ -18319,7 +18319,8 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-11-06T09:44:47+01:00"
+      "listedAt": "2026-11-06T09:44:47+01:00",
+      "price": "wird von Krankenkassen bezahlt"
     },
     {
       "id": "w1i47dtk",
@@ -18335,7 +18336,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-29T11:04:01+01:00"
       },
       "url": "https://bauersachs.hebamio.de",
       "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
@@ -18382,7 +18383,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Warteliste offen",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "checkedAt": "2026-12-29T11:04:01+01:00"
       },
       "url": "https://bauersachs.hebamio.de/kursliste",
       "sourceUrl": "https://bauersachs.hebamio.de/kursliste",
@@ -18432,11 +18433,11 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Kontakt auf der Website",
-        "checkedAt": "2026-12-29T09:57:20+01:00"
+        "status": "frei",
+        "note": "Anmeldung möglich (Buchung je Termin)",
+        "checkedAt": "2026-12-29T11:04:01+01:00"
       },
-      "url": "https://www.kinder-hautnah.de",
+      "url": "https://kinder-hautnah.de/termine-aktuelles/",
       "sourceUrl": "https://nuernberger-nest.de/kursangebot/#nach-der-geburt",
       "sessions": [
         {
@@ -38167,7 +38168,8 @@
           "end": "2027-01-10T11:50:00+01:00"
         }
       ],
-      "listedAt": "2026-10-25T07:48:18+01:00"
+      "listedAt": "2026-10-25T07:48:18+01:00",
+      "price": "6 € (ohne VGN); Kinder unter 3 Jahren frei"
     },
     {
       "id": "r06s7n0b",
@@ -38193,7 +38195,8 @@
           "end": "2027-02-07T11:50:00+01:00"
         }
       ],
-      "listedAt": "2026-10-25T07:48:18+01:00"
+      "listedAt": "2026-10-25T07:48:18+01:00",
+      "price": "6 € (ohne VGN); Kinder unter 3 Jahren frei"
     },
     {
       "id": "ethg4nc1",
@@ -38219,7 +38222,8 @@
           "end": "2027-03-07T11:50:00+01:00"
         }
       ],
-      "listedAt": "2026-10-25T07:48:18+01:00"
+      "listedAt": "2026-10-25T07:48:18+01:00",
+      "price": "6 € (ohne VGN); Kinder unter 3 Jahren frei"
     },
     {
       "id": "ufklgg05",
@@ -38245,7 +38249,8 @@
           "end": "2027-04-04T11:50:00+02:00"
         }
       ],
-      "listedAt": "2026-10-25T07:48:18+01:00"
+      "listedAt": "2026-10-25T07:48:18+01:00",
+      "price": "6 € (ohne VGN); Kinder unter 3 Jahren frei"
     },
     {
       "id": "tkn1lns8",
@@ -38271,7 +38276,8 @@
           "end": "2027-05-09T11:50:00+02:00"
         }
       ],
-      "listedAt": "2026-10-25T07:48:18+01:00"
+      "listedAt": "2026-10-25T07:48:18+01:00",
+      "price": "6 € (ohne VGN); Kinder unter 3 Jahren frei"
     },
     {
       "id": "6z0oceg2",
@@ -38296,7 +38302,8 @@
           "start": "2027-01-24T11:00:00+01:00",
           "end": "2027-01-24T11:50:00+01:00"
         }
-      ]
+      ],
+      "price": "6 € (ohne VGN)"
     },
     {
       "id": "4t7qdg9q",
@@ -38321,7 +38328,8 @@
           "start": "2027-03-14T11:00:00+01:00",
           "end": "2027-03-14T11:50:00+01:00"
         }
-      ]
+      ],
+      "price": "6 € (ohne VGN)"
     },
     {
       "id": "ngvn2w0i",
@@ -38346,7 +38354,8 @@
           "start": "2027-02-21T11:00:00+01:00",
           "end": "2027-02-21T11:50:00+01:00"
         }
-      ]
+      ],
+      "price": "6 € (ohne VGN)"
     },
     {
       "id": "wm4xntsy",
@@ -38371,7 +38380,8 @@
           "start": "2027-04-25T11:00:00+02:00",
           "end": "2027-04-25T11:50:00+02:00"
         }
-      ]
+      ],
+      "price": "6 € (ohne VGN)"
     },
     {
       "id": "dclxyujx",
