@@ -29,7 +29,7 @@ Die Wegzeit-Tabelle liest bisher aus der DHID, welcher Halt in der Stadt liegt (
 - **Erneuern alle zwei bis vier Wochen.** `pnpm data:validate` warnt 14 Tage vor dem Ablauf. Eine Warnung sperrt nichts, der alte Auszug rechnet weiter.
 - **Sommerferien:** Reicht der Feed nur über freie Dienstage, bricht `pickServiceDay` ab, und der alte Auszug bleibt. Deshalb Anfang Juli einmal erneuern.
 - **Bedarfsverkehr ist im Feed nicht erkennbar.** Im ersten Auszug (56 Linien) trägt kein Linienname einen Hinweis darauf.
-- Das Erneuern braucht gut 4 GB Speicher und gut eine Minute.
+- Das Erneuern braucht gut 4 GB Speicher und gut eine Minute (Gesamtfeed, 29.12.2026: 64 s, 4,3 GB).
 - **Wechsel zu Connect:** mit Konto und geklärter Lizenz ein anderer Eintrag in `FEEDS`. Hat der Feed DHIDs, dann mit `stopIds: "dhid"` (`kreis` steht schon in der Region), sonst wie heute. Braucht der Download eine Anmeldung, kommt ein Schlüssel dazu. Netz, Pfade und Website bleiben gleich, denn Halt-IDs stehen nur im Auszug.
 
 ## Verworfen

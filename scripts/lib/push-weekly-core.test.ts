@@ -235,12 +235,13 @@ describe("mehrere Netze (Plan 0078, E5)", () => {
     expect(countsAsNews("2026-10-05", SATURDAY)).toBe(false);
     expect(countsAsNews("2026-10-03", SATURDAY)).toBe(true);
   });
-  it("so lange und in der Vorschau trägt auch keine Karte das Schild „Neu“", () => {
+  it("in der Vorschau und bis das Schild „Neu“ abliefe (14 Tage) trägt es keine Karte", () => {
     const marked = (network: Parameters<typeof withoutNews>[1]) =>
       withoutNews(offers, network, SATURDAY).filter((o) => o.listedAt !== undefined).length;
     expect(marked({ isPublic: true })).toBeGreaterThan(0);
-    expect(marked({ isPublic: true, publicSince: "2026-10-03" })).toBe(marked({ isPublic: true }));
-    expect(marked({ isPublic: true, publicSince: "2026-10-05" })).toBe(0);
+    expect(marked({ isPublic: true, publicSince: "2026-09-26" })).toBe(marked({ isPublic: true }));
+    // Tag 8: Die Nachricht zählt das Netz schon, der Erstbestand gälte im Schild noch als neu
+    expect(marked({ isPublic: true, publicSince: "2026-10-02" })).toBe(0);
     expect(marked({ isPublic: false })).toBe(0);
   });
   it("Angebote außerhalb der Kandidaten zählen für die Woche, nicht für „Neu“", async () => {
