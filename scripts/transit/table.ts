@@ -1,7 +1,7 @@
 /**
  * Wegzeit-Tabelle Halt → Ort (Plan 0009, E5/E7; ADR 0011): aus dem Fahrplanauszug und den Orten der Angebote
  * eines Netzes entsteht `wegzeit.json` (eine Tabelle je Netz, Ort: `siteDataPath`, Plan 0078). Zeilen sind die
- * Haltbereiche in den Stadtgebieten der Regionen des Netzes (`Region.kreis`, Plan 0036, E5; ADR 0029) mit Einstieg im Fenster, Spalten die Orte (`placeKey`). Jede Zelle ist der Median der Tür-zu-Tür-Zeit über die
+ * Haltbereiche in den Stadtgebieten der Regionen des Netzes (`cityPrefixes`, Plan 0036, E5; ADR 0029, ADR 0055) mit Einstieg im Fenster, Spalten die Orte (`placeKey`). Jede Zelle ist der Median der Tür-zu-Tür-Zeit über die
  * Abfahrtsminuten des Fensters, mit Warten am ersten Halt; den Fußweg zum Halt rechnet der Browser dazu.
  * Seit Plan 0012 (E4–E7, ADR 0015) mit höchstens einem Umstieg, Umstiegs-Bit und `linien.json`.
  *
@@ -33,16 +33,17 @@ import {
 } from "./profile-csa.ts";
 
 /**
- * DHID-Präfixe `de:<kreis>:` der Regionen eines Netzes: Zeilen nur für Haltbereiche dieser Kreise (Stadtgebiete; Plan
- * 0009, E5; Plan 0036, E5; je Netz seit Plan 0078, E5). Das Netz zum Rechnen ist der ganze Auszug.
+ * ID-Präfixe der Regionen eines Netzes: `de:<kreis>:` einer DHID (Stadtgebiete; Plan 0009, E5; Plan 0036, E5; je Netz
+ * seit Plan 0078, E5) und `feed:<region>:`, wo der Feed keine DHID kennt (Region-bbox, `lib/gtfs.ts`; ADR 0055). Zeilen
+ * gibt es nur für Haltbereiche mit einem davon. Das Netz zum Rechnen ist der ganze Auszug.
  */
 export function cityPrefixes(network: NetworkId): string[] {
-  return regionsOf(network).map((r) => `de:${REGIONS[r].kreis}:`);
+  return regionsOf(network).flatMap((r) => [`de:${REGIONS[r].kreis}:`, `feed:${r}:`]);
 }
 /** Abstand der Abfahrtsminuten */
 const STEP_SECONDS = 60;
 
-/** Haltbereich einer DHID: die ersten drei Teile („de:09564:510:11:U1“ → „de:09564:510“) */
+/** Haltbereich: die ersten drei Teile („de:09564:510:11:U1“ → „de:09564:510“, „feed:oldenburg:75ac:9f“ → „feed:oldenburg:75ac“) */
 export function areaId(dhid: string): string {
   return dhid.split(":").slice(0, 3).join(":");
 }
@@ -332,6 +333,8 @@ export function bytesPerCell(gzipBytes: number, rows: number, places: number): n
 export const MAX_BYTES_PER_CELL: Readonly<Record<NetworkId, { table: number; lines: number }>> = {
   vgn: { table: 1.15, lines: 0.75 },
   vrr: { table: 1.2, lines: 0.98 },
+  // vorläufig wie vrr, bis der Katalog Orte hat (Plan 0084, Schritt 3)
+  oldenburg: { table: 1.2, lines: 0.98 },
 };
 
 /** Meldungen für Werte über der Grenze des Netzes (leer = in Ordnung). */

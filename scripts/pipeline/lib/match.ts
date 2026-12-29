@@ -19,7 +19,7 @@ function meters(a: { lat: number; lon: number }, b: { lat: number; lon: number }
   return Math.hypot((a.lat - b.lat) * 110_540, (a.lon - b.lon) * 111_320 * Math.cos((a.lat * Math.PI) / 180));
 }
 
-/** „Frankenstr. 29, 90443 Nürnberg“ → „frankenstrasse29|90443“ (Straße + Nr. + PLZ). */
+/** „Frankenstr. 29, 90443 Nürnberg“ → „frankenstrasse29|90443“ (Straße + Nr. + PLZ, bundesweit seit Plan 0084). */
 export function addressKey(address: string | undefined): string | undefined {
   if (!address) return undefined;
   const clean = address
@@ -28,8 +28,8 @@ export function addressKey(address: string | undefined): string | undefined {
     .replace(/ß/g, "ss")
     .replace(/str\.|strasse/g, "strasse")
     .replace(/südl\./g, "suedliche");
-  const zip = /\b(9\d{4})\b/.exec(clean)?.[1];
-  const street = /([a-zäöü][a-zäöü.\- ]*?)\s*(\d+\s*[a-z]?)\b(?!\d)/.exec(clean.replace(/\b9\d{4}\b.*/, ""));
+  const zip = /\b(\d{5})\b/.exec(clean)?.[1];
+  const street = /([a-zäöü][a-zäöü.\- ]*?)\s*(\d+\s*[a-z]?)\b(?!\d)/.exec(clean.replace(/\b\d{5}\b.*/, ""));
   if (!zip || !street?.[1] || !street[2]) return undefined;
   const name =
     street[1]

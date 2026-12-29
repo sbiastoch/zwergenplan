@@ -10,14 +10,18 @@ describe("timetableWarnings", () => {
     expect(timetableWarnings(source, at("2026-11-28"), { fixture: false, network: "vgn" })).toEqual([]);
   });
 
-  it("warnt weniger als 14 Tage vor dem Fahrplanwechsel", () => {
+  it("warnt weniger als 14 Tage vor dem Ablauf", () => {
     const [w, ...rest] = timetableWarnings(source, at("2026-11-29"), { fixture: false, network: "vgn" });
     expect(rest).toEqual([]);
-    expect(w).toMatch(/VGN-Fahrplanwechsel steht an.*12\.12\.2026.*neuen VGN-Feed.*pnpm pipeline oepnv --netz vgn/);
+    expect(w).toMatch(
+      /VGN-Fahrplanauszug nur noch bis 12\.12\.2026 gültig.*neuen Feed.*pnpm pipeline oepnv --netz vgn/,
+    );
   });
 
   it("gilt am letzten Gültigkeitstag noch als gültig (nur die Vorwarnung)", () => {
-    expect(timetableWarnings(source, at("2026-12-12"), { fixture: false, network: "vgn" }).join()).toMatch(/steht an/);
+    expect(timetableWarnings(source, at("2026-12-12"), { fixture: false, network: "vgn" }).join()).toMatch(
+      /nur noch bis/,
+    );
   });
 
   it("warnt nach Ablauf mit Befehl zum Erneuern", () => {
@@ -28,7 +32,7 @@ describe("timetableWarnings", () => {
   it("nennt das Netz im Text (Plan 0039, E4)", () => {
     const [w] = timetableWarnings({ validTo: "2027-02-28" }, at("2027-02-20"), { fixture: false, network: "vrr" });
     expect(w).toBe(
-      "VRR-Fahrplanwechsel steht an: Auszug gültig bis 28.02.2027 – neuen VRR-Feed mit `pnpm pipeline oepnv --netz vrr` holen",
+      "VRR-Fahrplanauszug nur noch bis 28.02.2027 gültig – neuen Feed mit `pnpm pipeline oepnv --netz vrr` holen",
     );
   });
 

@@ -24,7 +24,8 @@
             "enum": [
               "fuerth",
               "nuernberg",
-              "duesseldorf"
+              "duesseldorf",
+              "oldenburg"
             ]
           },
           "name": {
@@ -328,7 +329,8 @@
             "enum": [
               "fuerth",
               "nuernberg",
-              "duesseldorf"
+              "duesseldorf",
+              "oldenburg"
             ]
           },
           "name": {
@@ -539,7 +541,8 @@
             "enum": [
               "fuerth",
               "nuernberg",
-              "duesseldorf"
+              "duesseldorf",
+              "oldenburg"
             ]
           },
           "name": {

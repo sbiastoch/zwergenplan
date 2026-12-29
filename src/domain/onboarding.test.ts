@@ -81,11 +81,12 @@ describe("cityChoices (E5)", () => {
     expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual(["Düsseldorf", "Nürnberg", "Fürth"]);
   });
 
-  it("Düsseldorf, Nürnberg und Fürth: drei Kacheln nach Einwohnern, kein Dropdown (Plan 0036; Plan 0039, E8)", () => {
+  it("alle vier Regionen: vier Kacheln nach Einwohnern, kein Dropdown (Plan 0036; Plan 0039, E8; Plan 0084)", () => {
     expect(cityChoices(REGIONS)).toEqual({
       tiles: [
         { id: "duesseldorf", name: "Düsseldorf" },
         { id: "nuernberg", name: "Nürnberg" },
+        { id: "oldenburg", name: "Oldenburg" },
         { id: "fuerth", name: "Fürth" },
       ],
       more: [],

@@ -66,6 +66,9 @@ function readMeta(dir: string, url: string): FeedMeta | undefined {
   }
 }
 
+/** Gilt samt Lesen des ZIP; der Feed für Oldenburg hat 275 MB */
+const TIMEOUT_MS = 15 * 60_000;
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function get(
@@ -76,7 +79,7 @@ async function get(
 ): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     try {
-      const res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(300_000), redirect: "follow" });
+      const res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
       if (res.status < 500 || attempt >= retries) return res;
     } catch (e) {
       if (attempt >= retries) throw e;

@@ -174,7 +174,9 @@ const stockIds = stocks.map(({ network, offers }) => ({
 }));
 // ein Auszug je Netz, alle Pflicht (Plan 0078)
 const timetables = NETWORK_IDS.map((network) => ({ network, load: loadTimetable(source, network) }));
-const timetableChecks = timetables.map(({ load }) => timetableIssues(load, { required: TIMETABLE_REQUIRED }));
+const timetableChecks = timetables.map(({ load, network }) =>
+  timetableIssues(load, { required: TIMETABLE_REQUIRED, network }),
+);
 // Kennungen der Einheiten je Anbieter eindeutig (Plan 0048, E1)
 const unitIssues = catalog.flatMap((p) =>
   p.role === "anbieter" ? duplicateUnitIds(p).map((id) => `data/providers.yaml ${p.id}: Seite doppelt (${id})`) : [],

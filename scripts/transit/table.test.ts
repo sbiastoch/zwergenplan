@@ -49,6 +49,7 @@ describe("areaId", () => {
   it("nimmt die ersten drei Teile der DHID als Haltbereich", () => {
     expect(areaId("de:09564:510:11:U1")).toBe("de:09564:510");
     expect(areaId("de:09564:510")).toBe("de:09564:510");
+    expect(areaId("feed:oldenburg:75ac:9f")).toBe("feed:oldenburg:75ac");
   });
 });
 
@@ -104,8 +105,29 @@ describe("tableRows", () => {
   });
 
   it("leitet die Präfixe aus den Regionen des Netzes ab", () => {
-    expect(cityPrefixes("vgn")).toEqual(["de:09563:", "de:09564:"]);
-    expect(cityPrefixes("vrr")).toEqual(["de:05111:"]);
+    expect(cityPrefixes("vgn")).toEqual(["de:09563:", "feed:fuerth:", "de:09564:", "feed:nuernberg:"]);
+    expect(cityPrefixes("vrr")).toEqual(["de:05111:", "feed:duesseldorf:"]);
+    expect(cityPrefixes("oldenburg")).toEqual(["de:03403:", "feed:oldenburg:"]);
+  });
+
+  it("Feed ohne DHID: zwei Steige eines Halts sind eine Zeile, das Umland keine (ADR 0055)", () => {
+    const stops: [string, number, number][] = [
+      ["feed:oldenburg:75ac:1a", 53.14, 8.214],
+      ["feed:oldenburg:75ac:1b", 53.142, 8.216],
+      ["feed:umland:80ff:2a", 53.22, 8.2],
+      ["feed:oldenburg:90aa:3a", 53.15, 8.22],
+    ];
+    const trip = (stops: number[]) => ({
+      route: "308",
+      mode: "bus" as const,
+      stops,
+      times: [32400, 0, 120, 0, 120, 0],
+      flags: [3, 3, 3],
+    });
+    const timetable = { stops, trips: [trip([0, 2, 3]), trip([2, 1, 3])], window: { from: "08:30", to: "10:30" } };
+    const rows = tableRows(timetable, cityPrefixes("oldenburg"));
+    expect(rows.map((r) => [r.id, r.steige])).toEqual([["feed:oldenburg:75ac", [0, 1]]]);
+    expect(rows[0]?.lat).toBeCloseTo(53.141, 10);
   });
 
   it("legt die Zeile in den Mittelpunkt aller Steige des Bereichs", () => {

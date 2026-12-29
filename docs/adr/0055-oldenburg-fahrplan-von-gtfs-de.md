@@ -1,0 +1,39 @@
+# ADR 0055 – Oldenburg: Fahrplan von gtfs.de, Halte ohne DHID
+
+Status: angenommen (2026-12-29), mit Plan 0084 (`docs/plans/0084-region-oldenburg.md`).
+
+- **Ändert** ADR 0011, „Alternativen“: gtfs.de war dort verworfen (ganz Deutschland, nur 30 Tage gültig). Für Oldenburg ist es die Quelle.
+- **Ergänzt** ADR 0011, Punkte 2 und 9, und ADR 0032, Punkt 3: Das Startgebiet der Wegzeit bestimmt bei einem Feed ohne DHID die Region-bbox statt des Kreisschlüssels.
+- **Ergänzt** ADR 0032, Punkt 1: Ein Netz heißt nach seinem Verbund oder nach seiner Stadt.
+
+## Kontext
+
+Oldenburg (Oldb) braucht einen eigenen Fahrplan. Geprüft am 2026-12-29:
+
+- **Connect** (Verkehrsverbünde in Niedersachsen und Bremen) verlangt ein Konto und einen persönlichen Schlüssel.
+- **DELFI auf opendata-oepnv.de** antwortet zwar ohne Anmeldung, die Beschreibung erlaubt den Download aber nur registrierten Nutzern.
+- **gtfs.de, „Nahverkehr“, freie Fassung:** feste URL, CC BY 4.0, aus den DELFI-Daten. ZIP 275 MB, `stop_times.txt` 1,4 GB. Gültig jeweils etwa 30 Tage. Eigene Halt-IDs (`75ac`) ohne Gemeinde, mit `parent_station`.
+
+Die Wegzeit-Tabelle liest bisher aus der DHID, welcher Halt in der Stadt liegt (`de:<kreis>:`) und welche Steige zusammengehören (die ersten drei Teile).
+
+## Entscheidung
+
+1. **Quelle ist gtfs.de.** Namensnennung „DELFI e.V., aufbereitet von gtfs.de“, CC BY 4.0, wie überall mit dem Hinweis „abgewandelt“. Den Feed liest nur `pnpm pipeline oepnv --netz oldenburg`, von Hand. CI und Nachtlauf laden ihn nie.
+2. **Eigene Halt-IDs im Auszug.** `Feed.stopIds: "feed"` schreibt `feed:<region>:<Halt>:<Steig>`. Die Region gilt je Halt: die, in deren bbox einer seiner Steige liegt, sonst `umland`. Je Steig bestimmt, zerfiele ein Halt am Rand in zwei. `areaId` bleibt unverändert, `cityPrefixes` kennt zusätzlich `feed:<region>:`. Eine DHID bilden wir nie nach.
+3. **Stadt heißt hier „in der Region-bbox“.** Am Rand bekommen auch Orte des Umlands eine Wegzeit statt „außerhalb“. Das ist richtig gerechnet, nur großzügiger. Für das Entdecken gilt weiter `territory`.
+4. **Keine Züge.** Der Feed enthält sie nicht. In der Stadt halten sie nur am Hauptbahnhof und in Wechloy.
+5. **Das Netz heißt `oldenburg`.** Die ID steht in Adressen, Speicher und Pfaden und ist dauerhaft. Der VBN reicht nach Bremen, also in ein zweites Bundesland mit eigenen Ferien; `vbn` stünde dann für das falsche Gebiet.
+
+## Konsequenzen
+
+- **Erneuern alle zwei bis vier Wochen.** `pnpm data:validate` warnt 14 Tage vor dem Ablauf. Eine Warnung sperrt nichts, der alte Auszug rechnet weiter.
+- **Sommerferien:** Reicht der Feed nur über freie Dienstage, bricht `pickServiceDay` ab, und der alte Auszug bleibt. Deshalb Anfang Juli einmal erneuern.
+- **Bedarfsverkehr ist im Feed nicht erkennbar.** Im ersten Auszug (56 Linien) trägt kein Linienname einen Hinweis darauf.
+- Das Erneuern braucht gut 4 GB Speicher und gut eine Minute.
+- **Rückweg:** Gibt es ein Konto bei Connect, ist der Wechsel ein anderer Eintrag in `FEEDS` mit `stopIds: "dhid"`. `kreis` steht dafür schon in der Region. Netz, Pfade und Website bleiben gleich, denn Halt-IDs stehen nur im Auszug.
+
+## Verworfen
+
+- **Oldenburg ohne Wegzeit:** Jede Region braucht einen Auszug (`TIMETABLE_REQUIRED`), und ohne ihn gäbe es nur Luftlinien.
+- **DELFI trotz der Beschreibung laden:** Der Betreiber verlangt eine Anmeldung.
+- **DHID über Namen oder Koordinaten zuordnen:** neue Pflege und Fehlerquelle ohne Nutzen für die Anzeige.

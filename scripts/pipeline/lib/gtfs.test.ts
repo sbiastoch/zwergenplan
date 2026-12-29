@@ -507,6 +507,89 @@ describe("extractTimetable: VRR-Feed (Plan 0039, E4)", () => {
   });
 });
 
+// ── Feed ohne DHID (Plan 0084, E2; ADR 0055) ─────────────────────────────────
+
+/** gtfs.de: eigene IDs, zwei Steige eines Halts, ein Steig ohne Halt, einer im Umland, einer außerhalb des Netzes */
+const OLDENBURG_TEXTS = {
+  routes: ["route_id,agency_id,route_short_name,route_long_name,route_type", 'r1,1,"308",,3'].join("\n"),
+  trips: ["route_id,service_id,trip_id", "r1,di,308-0900", "r1,di,308-0930"].join("\n"),
+  stops: [
+    "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station",
+    '75ac,"Oldenburg Lappan",53.1435,8.2145,1,',
+    '1a,"Oldenburg Lappan",53.1434,8.2144,,75ac',
+    '1b,"Oldenburg Lappan",53.1436,8.2146,,75ac',
+    '2a,"Oldenburg Hauptbahnhof",53.1441,8.2228,,',
+    '3a,"Wahnbek Schule",53.2101,8.2701,,80ff',
+    '4a,"Bremen Hauptbahnhof",53.0831,8.8138,,90aa',
+  ].join("\n"),
+  calendar: [
+    "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date",
+    "di,0,1,0,0,0,0,0,20261226,20270125",
+  ].join("\n"),
+  calendarDates: "service_id,date,exception_type",
+  stopTimes: [
+    "trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type",
+    "308-0900,09:00:00,09:00:00,1a,0,,",
+    "308-0900,09:03:00,09:03:00,2a,1,,",
+    "308-0900,09:15:00,09:15:00,3a,2,,",
+    "308-0900,09:55:00,09:55:00,4a,3,,",
+    "308-0930,09:30:00,09:30:00,3a,0,,",
+    "308-0930,09:45:00,09:45:00,1b,1,,",
+  ].join("\n"),
+};
+
+describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
+  const oldenburgSource = FEEDS.oldenburg.source({
+    lastModified: "Mon, 28 Dec 2026 02:00:00 GMT",
+    fetchedAt: new Date("2026-12-29T10:00:00Z"),
+    validFrom: "2026-12-26",
+    validTo: "2027-01-25",
+    download: "https://download.gtfs.de/germany/nv_free/latest.zip",
+  });
+  const run = (stops = OLDENBURG_TEXTS.stops, stopTimes = OLDENBURG_TEXTS.stopTimes) =>
+    extractTimetable(gtfsTables({ ...OLDENBURG_TEXTS, stops, stopTimes }), {
+      network: "oldenburg",
+      serviceDay: "2027-01-12",
+      source: oldenburgSource,
+    }).timetable;
+
+  it("schreibt Region, Halt und Steig in die ID; ohne parent_station ist der Steig sein Halt", () => {
+    const t = run();
+    expect(t.stops.map(([id]) => id)).toEqual([
+      "feed:oldenburg:2a:2a",
+      "feed:oldenburg:75ac:1a",
+      "feed:oldenburg:75ac:1b",
+      "feed:umland:80ff:3a",
+    ]);
+    expect(t.trips.map((trip) => [trip.route, trip.mode, stopIds(t, trip)])).toEqual([
+      ["308", "bus", ["feed:oldenburg:75ac:1a", "feed:oldenburg:2a:2a", "feed:umland:80ff:3a"]],
+      ["308", "bus", ["feed:umland:80ff:3a", "feed:oldenburg:75ac:1b"]],
+    ]);
+  });
+
+  it("ein Halt am Rand der Region-bbox bleibt einer: Die Region gilt je Halt, nicht je Steig", () => {
+    // 80ff bekommt einen zweiten Steig knapp südlich der Nordgrenze (53,21)
+    const stops = `${OLDENBURG_TEXTS.stops}\n3b,"Wahnbek Schule",53.2099,8.2702,,80ff`;
+    const stopTimes = OLDENBURG_TEXTS.stopTimes.replace("09:30:00,3a", "09:30:00,3b");
+    const ids = run(stops, stopTimes).stops.map(([id]) => id);
+    expect(ids).toContain("feed:oldenburg:80ff:3a");
+    expect(ids).toContain("feed:oldenburg:80ff:3b");
+  });
+
+  it("nennt DELFI und gtfs.de mit dem Stand des Feeds", () => {
+    expect(oldenburgSource).toMatchObject({
+      attribution: "DELFI e.V., aufbereitet von gtfs.de",
+      title: "Fahrplandaten Nahverkehr Deutschland vom 28.12.2026",
+      license: "CC BY 4.0",
+    });
+  });
+
+  it("bricht bei einem Doppelpunkt in der ID ab, sonst läse areaId den falschen Halt", () => {
+    const colon = (text: string) => text.replaceAll("1a", "1:a");
+    expect(() => run(colon(OLDENBURG_TEXTS.stops), colon(OLDENBURG_TEXTS.stopTimes))).toThrow(/„:“/);
+  });
+});
+
 describe("decodeBlocks: stop_times.txt blockweise (Plan 0039, E4)", () => {
   const encode = (text: string) => new TextEncoder().encode(text);
 

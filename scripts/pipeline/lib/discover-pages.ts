@@ -117,17 +117,31 @@ export function withoutLinks(pages: readonly FindPage[], blocked: ReadonlySet<st
 }
 
 /**
+ * Erste zwei Ziffern der Postleitzahlen im Umland jeder Region (Plan 0084, E3). Franken: Nürnberg, Fürth bis Schwabach,
+ * Erlangen und Bad Windsheim; Düsseldorf mit Ratingen, Neuss und dem Kreis Mettmann; Oldenburg mit Ammerland und Landkreis.
+ */
+const PLZ_AREA: Readonly<Record<RegionId, string>> = {
+  fuerth: "9[01]",
+  nuernberg: "9[01]",
+  duesseldorf: "4[0-2]",
+  oldenburg: "2[67]",
+};
+
+/**
  * „PLZ Ort“ nur im Adress-Kontext (Review 8, M1): nach einem Komma, nach „Straße Nr“ (auch in der Vorzeile) oder am
  * Zeilenanfang, dort aber nur mit Komma nach dem Ort („90547 Stein, Hirseweg 7“; „91301 Babyschwimmen“ allein nicht,
  * Arch-Review 3, Minor 2); davor keine Ziffer, kein „-“ und kein „/“ (Kurs- und Telefonnummern). Der Ort ist ein
  * Wort mit großem Anfangs- und sonst kleinen Buchstaben („PEKiP“ nicht), optional „Bad“, „St.“ oder „Sankt“ davor und
- * Teile mit Bindestrich, und danach endet die Angabe (Zeilenende oder Satzzeichen; „91234 Babymassage für …“ nicht). PLZ nur 90000–91999: Nürnberg, Fürth und ihr
- * Umland bis Schwabach, Erlangen und Bad Windsheim. Ein Termin weiter weg ist kein Fall für K4: Solche Orte nimmt das
+ * Teile mit Bindestrich, und danach endet die Angabe (Zeilenende oder Satzzeichen; „91234 Babymassage für …“ nicht). PLZ nur aus dem
+ * Umland der Region (`PLZ_AREA`). Ein Termin weiter weg ist kein Fall für K4: Solche Orte nimmt das
  * Bewerten selbst auf (Prompt), und der Geocoder lässt sie als „außerhalb“ weg. Eine Gemeindeliste gibt es im Repo nicht;
  * sie wäre neue Pflege für denselben Zweck.
  */
-const PLZ_TOWN =
-  /(?:,|(?<=\p{L}\.?[ \t][1-9]\d{0,3}[a-z]?\s)|(^))[ \t]*(9[01]\d{3})[ \t]+((?:(?:Bad|St\.|Sankt)[ \t]+)?\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)*)(?=[ \t]*(?:$|[,;.:()]))/gmu;
+const plzTown = (area: string) =>
+  new RegExp(
+    String.raw`(?:,|(?<=\p{L}\.?[ \t][1-9]\d{0,3}[a-z]?\s)|(^))[ \t]*(${area}\d{3})[ \t]+((?:(?:Bad|St\.|Sankt)[ \t]+)?\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)*)(?=[ \t]*(?:$|[,;.:()]))`,
+    "gmu",
+  );
 
 /**
  * Wörter in Kleinschrift, mit Leerzeichen gerahmt, für den Vergleich ganzer Wörter („Fürther“ ist nicht „Fürth“);
@@ -151,6 +165,7 @@ const words = (s: string): string =>
  * Ort (`prompt/extract.md`, „Hauptort“). Jede Stadt einmal, in der Reihenfolge der Texte.
  */
 export function missingTowns(
+  region: RegionId,
   texts: readonly string[],
   places: ReadonlyArray<{
     address: string;
@@ -163,8 +178,9 @@ export function missingTowns(
     [p.address, p.municipality, p.district, p.display].flatMap((x) => (x ? [words(x)] : [])),
   );
   const out: string[] = [];
+  const pattern = plzTown(PLZ_AREA[region]);
   for (const text of texts)
-    for (const m of text.matchAll(PLZ_TOWN)) {
+    for (const m of text.matchAll(pattern)) {
       const [, lineStart, plz = "", town = ""] = m;
       if (lineStart !== undefined && !/^[ \t]*,/.test(text.slice(m.index + m[0].length))) continue;
       const city = town.split("-")[0] ?? town;

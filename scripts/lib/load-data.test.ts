@@ -72,13 +72,15 @@ describe("timetableIssues", () => {
   });
 
   it("fehlender Auszug ist ohne Pflicht nur eine Warnung", () => {
-    const r = timetableIssues(missing, { required: false });
+    const r = timetableIssues(missing, { required: false, network: "vgn" });
     expect(r.errors).toEqual([]);
     expect(r.warnings.join()).toMatch(/Kein Fahrplanauszug.*Wegzeit entfällt/);
   });
 
   it("fehlender Auszug ist mit Pflicht ein Fehler", () => {
-    expect(timetableIssues(missing, { required: true }).errors.join()).toMatch(/Kein Fahrplanauszug/);
+    expect(timetableIssues(missing, { required: true, network: "vgn" }).errors.join()).toMatch(
+      /Kein Fahrplanauszug.*oepnv --netz vgn/,
+    );
   });
 
   it("ungültiger Auszug ist immer ein Fehler", () => {
@@ -87,14 +89,14 @@ describe("timetableIssues", () => {
       file: "data/netze/vrr/fahrplan.json",
       errors: ["trips.0.times: kaputt"],
     };
-    expect(timetableIssues(invalid, { required: false }).errors).toEqual([
+    expect(timetableIssues(invalid, { required: false, network: "vgn" }).errors).toEqual([
       "Fahrplanauszug data/netze/vrr/fahrplan.json: trips.0.times: kaputt",
     ]);
   });
 
   it("gültiger Auszug ergibt nichts", () => {
     const ok = loadTimetable("fixture", "vgn");
-    expect(timetableIssues(ok, { required: true })).toEqual({ errors: [], warnings: [] });
+    expect(timetableIssues(ok, { required: true, network: "vgn" })).toEqual({ errors: [], warnings: [] });
   });
 });
 

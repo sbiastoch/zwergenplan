@@ -150,6 +150,9 @@ describe("addressKey", () => {
     expect(addressKey("Frankenstr. 29, 90443 Nürnberg")).toBe("frankenstrasse29|90443");
     expect(addressKey("Markuskirche / FreiRaum, Frankenstraße 29, 90443 Nürnberg")).toBe("frankenstrasse29|90443");
     expect(addressKey("Neumühlweg 20a, 90449 Nürnberg")).toBe("neumuehlweg20a|90449");
+    // PLZ bundesweit (Plan 0084, E3): Düsseldorf und Oldenburg
+    expect(addressKey("Bilker Allee 217, 40215 Düsseldorf")).toBe("bilkerallee217|40215");
+    expect(addressKey("Schloßplatz 1, 26122 Oldenburg")).toBe("schlossplatz1|26122");
     expect(addressKey("wechselnd, Nürnberger Wald")).toBeUndefined();
     expect(addressKey(undefined)).toBeUndefined();
   });

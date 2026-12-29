@@ -1,6 +1,6 @@
 # Plan 0084 – Region Oldenburg: drittes Netz
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-29
 Bezug:
 - Plan 0078 (`docs/plans/0078-mehrere-staedte.md`): ein Netz je Alltagsgebiet, eigene Dateien, erst unsichtbar (E1, E3, E7)
@@ -55,12 +55,12 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 Er ist als einziger ohne Konto zu haben. Der DELFI-Link antwortet zwar auch ohne Anmeldung, die Beschreibung verlangt sie aber; daran halten wir uns.
 
 - **Namensnennung:** „DELFI e.V., aufbereitet von gtfs.de“, Titel „Fahrplandaten Nahverkehr Deutschland vom …“, CC BY 4.0. `sourceOf` bekommt dafür einen optionalen Titel.
-- **Halt-IDs:** `cityPrefixes` erkennt Stadthalte an `de:<kreis>:`. Der Feed hat keine DHID, und eine nachgebaute wäre falsch. Deshalb schreibt der Auszug für dieses Netz `feed:<region>:<parent_station>:<Steig>`, außerhalb jeder Region-bbox `feed:umland:…`. `areaId` bleibt, wie es ist: Die ersten drei Teile sind der Halt. `cityPrefixes` liefert je Region zusätzlich `feed:<region>:`. Der Schalter ist `Feed.stopIds: "dhid" | "feed"`.
+- **Halt-IDs:** `cityPrefixes` erkennt Stadthalte an `de:<kreis>:`. Der Feed hat keine DHID, und eine nachgebaute wäre falsch. Deshalb schreibt der Auszug für dieses Netz `feed:<region>:<parent_station>:<Steig>`, für Halte ganz außerhalb jeder Region-bbox `feed:umland:…`. `areaId` bleibt, wie es ist: Die ersten drei Teile sind der Halt. `cityPrefixes` liefert je Region zusätzlich `feed:<region>:`. Der Schalter ist `Feed.stopIds: "dhid" | "feed"`.
 - **Folge:** Stadthalt heißt in Oldenburg „in der Region-bbox“, nicht „in der Stadtgrenze“. Am Rand bekommen so auch Ofen, Wahnbek oder Tungeln eine Wegzeit statt „außerhalb“. Das ist richtig gerechnet und schadet niemandem.
 - **Keine Züge:** In der Stadt halten sie nur am Hauptbahnhof und in Wechloy.
 - **Kurze Gültigkeit:** Der freie Feed reicht immer nur etwa 30 Tage. `timetableWarnings` warnt 14 Tage vorher, der Auszug will also alle zwei bis vier Wochen erneuert werden. Eine Warnung sperrt nichts. Dauerhaft besser ist Connect; das Konto kann nur der Nutzer anlegen (offener Punkt O1). Der Wechsel ist dann ein anderer Eintrag in `FEEDS`.
 - **Sommerferien:** Niedersachsen hat vom 08.07. bis 18.08.2027 frei. Etwa vom 7. bis 24. Juli enthält der Feed keinen Schul-Dienstag, `pickServiceDay` bricht dann ab. Nur das Erneuern scheitert, der alte Auszug bleibt; Anfang Juli einmal erneuern.
-- **Warum doch gtfs.de:** ADR 0011 verwarf es wegen Größe und 30 Tagen, weil es für Nürnberg den VGN-Feed gab. Hier gibt es ohne Konto keinen anderen. Gemessen: Lesen 44 s, Spitze 3,9 GB RSS, mit dem vorhandenen Code. Streaming ist nicht nötig.
+- **Warum doch gtfs.de:** ADR 0011 verwarf es wegen Größe und 30 Tagen, weil es für Nürnberg den VGN-Feed gab. Hier gibt es ohne Konto keinen anderen. Gemessen: der ganze Lauf gut eine Minute, Spitze gut 4 GB RSS, mit dem vorhandenen Code. Streaming ist nicht nötig.
 - **Bedarfsverkehr:** `pickup_type` kennzeichnet hier nichts. Die Liniennamen im Auszug werden einmal auf Anrufverkehre durchgesehen.
 - **ADR 0055** hält fest: gtfs.de als Quelle (ändert ADR 0011, „Alternativen“), Stadthalt über die Region-bbox (ergänzt ADR 0011, Punkte 2 und 9, und ADR 0032, Punkt 3), `feed:`-IDs, keine Züge, Netz nach der Stadt, Rückweg zu Connect.
 
@@ -80,12 +80,12 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 2. **Katalog:** Entdecken mit `region=oldenburg`, `bootstrap=true`, erst `trocken` auf dem Branch, dann Güte, dann `live` auf `main` (Skill, Abschnitt 6).
 3. **Erster Nachtlauf** von Hand mit größerem Budget (`netz=oldenburg`, `budget_min=90`, `timeout=130`), am selben Tag wie Schritt 2, denn ab dann nimmt der Zeitplan das Netz mit normalem Budget mit. Danach jede Nacht. `MAX_BYTES_PER_CELL.oldenburg` mit den echten Orten nachmessen.
 4. **Messen:** `pnpm pipeline guete` zweimal bestanden (ADR 0051), Bilder an den Nutzer.
-5. **Freischalten** nach seiner Zustimmung: `isPublic: true`, `publicSince`, Texte.
+5. **Freischalten** nach seiner Zustimmung: `isPublic: true`, `publicSince`, Texte. Dazu gehören `share-pages.ts` („aus dem Fahrplan des VGN“, schon für Düsseldorf zu eng) und die Städtezahl in `e2e/netze.spec.ts` und `e2e/onboarding.spec.ts`.
 
 ## Tests
 
 - Angepasst werden auch `regions.test.ts` (`regionList(REGIONS)`), `onboarding.test.ts` (`cityChoices(REGIONS)`: vier Kacheln) und die Summe in `districts.test.ts`.
-- `regions.test.ts`: Rathaus und Stadtgrenze liegen in der bbox; Landkreis-Gemeinden sind draußen; die Netz-bboxen überlappen nicht; Oldenburg fehlt in `PUBLIC_REGIONS` und `regionList()`.
+- `regions.test.ts`: Schlossplatz und Stadtgrenze liegen in der bbox; Landkreis-Gemeinden sind draußen; die Netz-bboxen überlappen nicht; Oldenburg fehlt in `PUBLIC_REGIONS` und `regionList()`.
 - `districts.test.ts`: alle Stadtteile mit Halt (höchstens 30, Zahl nach dem ersten Build), IDs mit `oldenburg-`, Namen über alle Regionen eindeutig.
 - `gtfs.test.ts`: Auszug mit `stopIds: "feed"` (Stadt, Umland, zwei Steige eines Halts werden ein Bereich; Steig ohne `parent_station` bekommt sich selbst); Namensnennung.
 - `table.test.ts`: Zwei `feed:`-Steige eines Halts werden eine Zeile, Umland wird keine.
@@ -101,7 +101,7 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 
 ## Risiken
 
-- **Speicher:** 3,9 GB Spitze beim Erneuern, nur lokal. CI und Nachtlauf laden den Feed nie.
+- **Speicher:** gut 4 GB Spitze beim Erneuern, nur lokal. CI und Nachtlauf laden den Feed nie.
 - **Große Downloads:** gtfs.de erzeugt den Feed fast täglich neu, `pipeline oepnv` ohne `--netz` lädt dann 275 MB. Der Skill nennt deshalb `--netz`.
 - **IDs des Feeds wechseln** womöglich mit jeder Ausgabe. Sie stehen nur im Auszug, nie auf der Website und in keinem Speicher.
 - **Wenige Anbieter:** Oldenburg ist ein Drittel so groß wie Nürnberg. Mengenziele setzt Schritt 4 nach dem ersten Bootstrap.
@@ -119,3 +119,11 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 - **m1 bis m11** Sommerferien, `--netz`, Name, Startwert, betroffene Tests, Zahl der Stadtteile, Fixture, Bedarfsverkehr, Reihenfolge der Schritte 2 und 3, Doku. **m9:** drei weitere Adressen (Ohmstede, Eversten, Kreyenbrück) geprüft, alle `city: Oldenburg`.
 
 Der Blocker war ein Satz und ist ohne neuen Entwurf behoben; der Reviewer hält eine weitere volle Runde für Schritt 1 für unnötig.
+
+## Arch-Review Schritt 1 (2026-12-29)
+
+Kein Blocker, ein Major, sechs Minor.
+
+- **M1, behoben:** „Tag nach Himmelfahrt“ ist in Niedersachsen nur schulfrei, galt aber als Feiertag. Fixture `holidays-ni-2026.json` und Test.
+- **m1 bis m5, behoben:** Region je Halt statt je Steig, Doku, neutrale Warnung zum Ablauf, `--netz` im Hinweis, Zeitlimit des Downloads.
+- **m6:** Speicherangabe vereinheitlicht. „Fahrplan des VGN“ im Impressum kommt mit Schritt 5.

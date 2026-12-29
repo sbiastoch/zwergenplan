@@ -35,6 +35,7 @@ export const DISCOVER_SOURCES: Readonly<Record<RegionId, readonly SourceUse[]>> 
   fuerth: [...BASE, { quelle: "kikudoo" }],
   nuernberg: [...BASE, { quelle: "kikudoo" }],
   duesseldorf: [...BASE, { quelle: "navigator", params: { einrichtungId: 39 } }, { quelle: "kikudoo" }],
+  oldenburg: [...BASE, { quelle: "kikudoo" }],
 };
 
 /** Plattform-Quelle (eigener Abruf); nicht `isPlatform` aus `lib/site-crawl.ts` (Plattform-Host einer URL) */

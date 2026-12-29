@@ -96,13 +96,13 @@ export function loadTimetable(source: DataSource, network: NetworkId): Timetable
 /** Fehler und Warnungen zum Auszug; Aktualität prüft `timetableWarnings` (scripts/transit/freshness.ts). */
 export function timetableIssues(
   load: TimetableLoad,
-  opts: { required: boolean },
+  opts: { required: boolean; network: NetworkId },
 ): { errors: string[]; warnings: string[] } {
   if (load.kind === "invalid") {
     return { errors: load.errors.map((e) => `Fahrplanauszug ${load.file}: ${e}`), warnings: [] };
   }
   if (load.kind === "missing") {
-    const msg = `Kein Fahrplanauszug (${load.file}) – Wegzeit entfällt, \`pnpm pipeline oepnv\` ausführen`;
+    const msg = `Kein Fahrplanauszug (${load.file}) – Wegzeit entfällt, \`pnpm pipeline oepnv --netz ${opts.network}\` ausführen`;
     return opts.required ? { errors: [msg], warnings: [] } : { errors: [], warnings: [msg] };
   }
   return { errors: [], warnings: [] };

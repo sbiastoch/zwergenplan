@@ -216,15 +216,24 @@ describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korre
   it("eine Stadt ohne Ort im Eintrag fehlt; die Stadt eines Orts nicht", () => {
     expect(
       missingTowns(
+        "nuernberg",
         ["Krabbelgruppe Eibach, Gemeindehaus, 90451 Nürnberg. Außerdem in Stein: Hirseweg 7, 90547 Stein"],
         at("Eibacher Hauptstraße 1, 90451 Nürnberg"),
       ),
     ).toEqual(["Stein"]);
   });
 
+  it("Postleitzahlen aus dem Umland der Region (Plan 0084, E3)", () => {
+    const texts = ["Gemeindehaus, 26180 Rastede", "Halle, 40878 Ratingen", "Saal, 90547 Stein", "Saal, 80331 München"];
+    expect(missingTowns("oldenburg", texts, at("Schloßplatz 1, 26122 Oldenburg"))).toEqual(["Rastede"]);
+    expect(missingTowns("duesseldorf", texts, at("Marktplatz 1, 40213 Düsseldorf"))).toEqual(["Ratingen"]);
+    expect(missingTowns("fuerth", texts, at("Königstraße 86, 90762 Fürth"))).toEqual(["Stein"]);
+  });
+
   it("Stadtteil mit Bindestrich und Ort ohne PLZ zählen als vorhanden", () => {
     expect(
       missingTowns(
+        "nuernberg",
         ["Treff: Gemeindehaus, 90451 Nürnberg-Eibach\nTurnhalle Süd\n90762 Fürth"],
         at("Turnhalle, Nürnberg", "Bad, 90762 Fürth"),
       ),
@@ -234,6 +243,7 @@ describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korre
   it("„Bad“ und „St.“ samt Folgewort; jede Stadt nur einmal, in der Reihenfolge der Seiten", () => {
     expect(
       missingTowns(
+        "nuernberg",
         [
           "Kurhaus, 91438 Bad Windsheim",
           "Hallenbad, 91126 Schwabach\nAm Markt 3\n91126 Schwabach\nPfarrheim, 91999 St. Musterberg",
@@ -246,6 +256,7 @@ describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korre
   it("nur „PLZ Ort“ im Adress-Kontext: keine Kurs- oder Telefonnummer (Review 8, M1)", () => {
     expect(
       missingTowns(
+        "nuernberg",
         [
           [
             "Kurs-Nr. 90123 PEKiP",
@@ -265,41 +276,46 @@ describe("Orte der Terminseiten gegen die Orte des Eintrags (Plan 0050, S3-Korre
 
   it("Zeilenanfang nur mit Komma nach dem Ort oder Straße mit Nummer davor (Arch-Review 3, Minor 2)", () => {
     const nbg = at("Musterweg 1, 90402 Nürnberg");
-    expect(missingTowns(["Kurse\n91301 Babyschwimmen\n91302 Babymassage:\nKurse:\n91303 Krabbelgruppe."], nbg)).toEqual(
-      [],
-    );
-    expect(missingTowns(["Gemeindehaus\n90547 Stein, Hirseweg 7"], nbg)).toEqual(["Stein"]);
-    expect(missingTowns(["Hirseweg 7\n90547 Stein"], nbg)).toEqual(["Stein"]);
+    expect(
+      missingTowns("nuernberg", ["Kurse\n91301 Babyschwimmen\n91302 Babymassage:\nKurse:\n91303 Krabbelgruppe."], nbg),
+    ).toEqual([]);
+    expect(missingTowns("nuernberg", ["Gemeindehaus\n90547 Stein, Hirseweg 7"], nbg)).toEqual(["Stein"]);
+    expect(missingTowns("nuernberg", ["Hirseweg 7\n90547 Stein"], nbg)).toEqual(["Stein"]);
   });
 
   it("Umlaute und ß gleich ae/oe/ue/ss: „Nuernberg“, „Rosstal“ (Arch-Review 3, Minor 3)", () => {
-    expect(missingTowns(["Pfarrsaal, 90402 Nürnberg"], at("Musterweg 1, Nuernberg"))).toEqual([]);
-    expect(missingTowns(["Turnhalle, 90574 Roßtal"], at("Schulweg 2, Rosstal"))).toEqual([]);
+    expect(missingTowns("nuernberg", ["Pfarrsaal, 90402 Nürnberg"], at("Musterweg 1, Nuernberg"))).toEqual([]);
+    expect(missingTowns("nuernberg", ["Turnhalle, 90574 Roßtal"], at("Schulweg 2, Rosstal"))).toEqual([]);
   });
 
   it("Stadtteil und Adresse des Treffers zählen: „90453 Katzwang“ (Arch-Review 3, Minor 3)", () => {
     const text = ["Pfarrsaal, 90453 Katzwang"];
-    expect(missingTowns(text, [{ address: "Kirchweg 1", municipality: "Nürnberg", district: "Katzwang" }])).toEqual([]);
+    expect(
+      missingTowns("nuernberg", text, [{ address: "Kirchweg 1", municipality: "Nürnberg", district: "Katzwang" }]),
+    ).toEqual([]);
     // die PLZ steht nur in der Adresse aus Nominatim, nicht in der des Bewertens
     expect(
-      missingTowns(text, [
+      missingTowns("nuernberg", text, [
         { address: "Gemeindehaus", municipality: "Nürnberg", display: "Kirchweg 1, 90453 Nürnberg" },
       ]),
     ).toEqual([]);
-    expect(missingTowns(text, [{ address: "Gemeindehaus", municipality: "Nürnberg" }])).toEqual(["Katzwang"]);
+    expect(missingTowns("nuernberg", text, [{ address: "Gemeindehaus", municipality: "Nürnberg" }])).toEqual([
+      "Katzwang",
+    ]);
   });
 
   it("PLZ außerhalb von 90000–91999 zählt nicht", () => {
-    expect(missingTowns(["Messe, 80331 München"], at("Musterweg 1, 90402 Nürnberg"))).toEqual([]);
+    expect(missingTowns("nuernberg", ["Messe, 80331 München"], at("Musterweg 1, 90402 Nürnberg"))).toEqual([]);
   });
 
   it("Stadt als ganzes Wort: „Fürther Straße“ ist kein Ort in Fürth (Review 8, M2)", () => {
-    expect(missingTowns(["Stadthalle, 90762 Fürth"], at("Fürther Straße 3, Nürnberg"))).toEqual(["Fürth"]);
+    expect(missingTowns("nuernberg", ["Stadthalle, 90762 Fürth"], at("Fürther Straße 3, Nürnberg"))).toEqual(["Fürth"]);
   });
 
   it("Gemeinde des Geocoder-Treffers zählt, auch wenn die Adresse keine Stadt nennt (Review 8, M2)", () => {
     expect(
       missingTowns(
+        "nuernberg",
         ["Gemeindehaus St. Paul, 90451 Nürnberg"],
         [{ address: "Gemeindehaus St. Paul", municipality: "Nürnberg" }],
       ),

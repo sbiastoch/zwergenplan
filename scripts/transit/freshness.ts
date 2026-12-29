@@ -23,7 +23,7 @@ export function timetableWarnings(
     return [`${name}-Fahrplanauszug abgelaufen (gültig bis ${until}) – ${command} ausführen`];
   }
   if (source.validTo < addDays(today, LEAD_DAYS)) {
-    return [`${name}-Fahrplanwechsel steht an: Auszug gültig bis ${until} – neuen ${name}-Feed mit ${command} holen`];
+    return [`${name}-Fahrplanauszug nur noch bis ${until} gültig – neuen Feed mit ${command} holen`];
   }
   return [];
 }

@@ -14,8 +14,8 @@ const OpenHoliday = z.object({
 export const OpenHolidaysResponse = z.array(OpenHoliday);
 export type OpenHoliday = z.infer<typeof OpenHoliday>;
 
-/** Nur schulfrei: Ferien und der Buß- und Bettag; jeder andere freie Tag ist ein Feiertag */
-const SCHOOL_ONLY = /ferien|bettag/i;
+/** Nur schulfrei: Ferien, der Buß- und Bettag (Bayern) und der Tag nach Himmelfahrt (Niedersachsen); sonst Feiertag */
+const SCHOOL_ONLY = /ferien|bettag|nach himmelfahrt/i;
 export const isPublicHoliday = (label: string): boolean => !SCHOOL_ONLY.test(label);
 
 /** In welchen Ferien liegt der Tag? Ein Feiertag liegt darin, wenn sie davor und danach weitergehen */

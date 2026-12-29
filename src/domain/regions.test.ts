@@ -6,6 +6,7 @@ import {
   NETWORK_IDS,
   NETWORKS,
   networkOf,
+  OLDENBURG_NETWORK_BBOX,
   PUBLIC_REGIONS,
   REGION_IDS,
   REGIONS,
@@ -73,10 +74,11 @@ describe("zweite Region (Plan 0036, E1–E3)", () => {
     expect(REGIONS.nuernberg.kreis).toBe("09564");
     expect(REGIONS.fuerth.kreis).toBe("09563");
     expect(REGIONS.duesseldorf.kreis).toBe("05111");
+    expect(REGIONS.oldenburg.kreis).toBe("03403");
   });
 
   it("regionList nennt die Namen nach Einwohnern (E8)", () => {
-    expect(regionList(REGIONS)).toBe("Düsseldorf, Nürnberg und Fürth");
+    expect(regionList(REGIONS)).toBe("Düsseldorf, Nürnberg, Oldenburg und Fürth");
     const r = (name: string, population: number): Region => ({ ...REGIONS.fuerth, name, population });
     expect(regionList({ a: r("A", 3000), c: r("C", 1000), b: r("B", 2000) })).toBe("A, B und C");
     expect(regionList({ a: r("A", 3000) })).toBe("A");
@@ -145,6 +147,7 @@ describe("Netze (Plan 0039, E1/E2)", () => {
   it("regionsOf: Regionen eines Netzes in der Reihenfolge von REGION_IDS", () => {
     expect(regionsOf("vgn")).toEqual(["fuerth", "nuernberg"]);
     expect(regionsOf("vrr")).toEqual(["duesseldorf"]);
+    expect(regionsOf("oldenburg")).toEqual(["oldenburg"]);
     expect(NETWORK_IDS.flatMap((n) => regionsOf(n)).sort()).toEqual([...REGION_IDS].sort());
   });
 
@@ -173,5 +176,18 @@ describe("Netze (Plan 0039, E1/E2)", () => {
     const chorweiler = { lat: 51.02, lon: 6.9 };
     expect(inBounds(chorweiler, bbox)).toBe(false);
     expect(inBounds(chorweiler, VRR_BBOX)).toBe(false);
+  });
+
+  it("Oldenburg: Schlossplatz und Stadtgrenze (OSM-Relation 62409, 2026-12-29) liegen drin, der Landkreis nicht (Plan 0084, E1)", () => {
+    const { bbox, network, population, territory } = REGIONS.oldenburg;
+    expect(network).toBe("oldenburg");
+    expect(NETWORKS.oldenburg).toMatchObject({ bbox: OLDENBURG_NETWORK_BBOX, holidays: "DE-NI", isPublic: false });
+    expect(population).toBe(177_000);
+    expect(inBounds(NETWORKS.oldenburg.home, bbox)).toBe(true);
+    expect(contains(bbox, { minLat: 53.0833, maxLat: 53.2048, minLon: 8.1292, maxLon: 8.3122 })).toBe(true);
+    // Nominatim, 2026-12-29: die Stadt ohne `county`; der Landkreis heißt fast gleich
+    expect(territoryStatus(territory, { municipality: "Oldenburg" })).toBe("drin");
+    expect(territoryStatus(territory, { municipality: "Hatten", county: "Landkreis Oldenburg" })).toBe("draussen");
+    expect(territoryStatus(territory, { county: "Landkreis Oldenburg" })).toBe("draussen");
   });
 });

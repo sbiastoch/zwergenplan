@@ -497,6 +497,7 @@ export function entryFromAssessment(
   // verglichen mit den Adressen aller Orte und der Gemeinde der behaltenen (die Adresse nennt die Stadt nicht immer;
   // ein Katalog-Ort gilt für die Stadt seiner Region; Review 8, M2)
   const towns = missingTowns(
+    region,
     termineTexts,
     located.map((x) =>
       inside.some((i) => i.v === x.v)

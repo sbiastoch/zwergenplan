@@ -28,7 +28,7 @@
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
  *                                               Eval aller eingefrorenen Fälle: `pnpm eval` (scripts/pipeline/eval.ts, E9).
- *   nightly [--netz vgn|vrr] [--only a,b] [--dry-run] [--neu-lesen a,b|alle] [--umstellen a,b]
+ *   nightly [--netz <netz>] [--only a,b] [--dry-run] [--neu-lesen a,b|alle] [--umstellen a,b]
  *                                               Nachtlauf (Plan 0032, E5/E6; Plan 0048): Abruf, je Seite refresh (data/raw),
  *                                               build aus data/raw nach data/offers.json, Zeile in data/kosten.csv;
  *                                               Bericht runs/<heute>/nightly.json, Kosten runs/<heute>/kosten.jsonl.
@@ -41,7 +41,7 @@
  *                                               Seiten dieser Anbieter ganz neu, auch unveränderte (Plan 0071, E10).
  *                                               --umstellen stellt diese Anbieter auch bei Einbruch oder
  *                                               gescheiterter Seite auf V2 um (Plan 0048, E7).
- *   nightly --build-only [--netz vgn|vrr]       Nur Neubau des Bestands (ohne --netz jedes Netzes) aus data/raw und Katalog (gleicher
+ *   nightly --build-only [--netz <netz>]       Nur Neubau des Bestands (ohne --netz jedes Netzes) aus data/raw und Katalog (gleicher
  *                                               Build, Horizont und ID-Abgleich wie der Nachtlauf), ohne Abruf, ohne
  *                                               Modell, ohne Bericht und kosten.csv; entfernt data/raw/<id>.json von
  *                                               Anbietern, die nicht mehr im Katalog stehen. Nach der Rücknahme eines
@@ -75,7 +75,7 @@
  *                                               Eigenes Laufverzeichnis (-2, -3 …) oder --run-dir. Modell: Opus high
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
- *   pflege [--region <id> | --netz vgn|vrr] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
+ *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
  *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, bis zu 5
  *                                               Kandidatenseiten je Anbieter per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
@@ -122,7 +122,7 @@
  *                                               Lauf, pull --rebase, validate-data, push); schreibt RUN_DIR/issue.md,
  *                                               wenn ein Anbieter neu (E7.10) oder eine Seite angehängt ist (Plan
  *                                               0049, E5).
- *   holidays FROM TO [--netz vgn|vrr]           freie Tage im Land des Netzes (sonst Bayern)
+ *   holidays FROM TO [--netz <netz>]           freie Tage im Land des Netzes (sonst Bayern)
  *   guete --lauf DIR [--region <id>] [--anzahl 100] [--stellen 120] [--seed 7] [--ids DATEI | --gegen DIR]
  *         [--model opus] [--effort medium] [--out DIR]
  *                                               Güte der Daten messen (Plan 0075): Ein starkes Modell vergleicht gezogene
@@ -146,7 +146,7 @@
  *   publish RUN_DIR                             Nachtlauf veröffentlichen (E6, aus RUN_DIR/nightly.json): nur auf main,
  *                                               nur data/raw, data/offers.json, data/ruhend.json, data/kosten.csv,
  *                                               Commit-Text mit Kurzbericht, `pull --rebase` vor dem Push.
- *   oepnv [--netz vgn|vrr] [--force]            Fahrplanauszug (`dataPath`) aus dem GTFS-Feed des Netzes,
+ *   oepnv [--netz <netz>] [--force]            Fahrplanauszug (`dataPath`) aus dem GTFS-Feed des Netzes,
  *                                               ohne --netz für alle Netze (Cache + bedingter GET; unverändert →
  *                                               nichts tun, Plan 0009; je Netz Plan 0078)
  */

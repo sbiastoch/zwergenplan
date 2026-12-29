@@ -129,7 +129,7 @@ console.log(
 // Eine Tabelle je Netz (Plan 0078): Auszug des Netzes, Orte der Angebote seiner Regionen, Zeilen aus deren Kreisen
 for (const network of NETWORK_IDS) {
   const timetable = loadTimetable(source, network);
-  const timetableCheck = timetableIssues(timetable, { required: TIMETABLE_REQUIRED });
+  const timetableCheck = timetableIssues(timetable, { required: TIMETABLE_REQUIRED, network });
   for (const w of timetableCheck.warnings) console.log(`::warning::${w}`);
   if (timetableCheck.errors.length > 0) {
     console.error(`✗ Wegzeit ${network}:\n  ${timetableCheck.errors.join("\n  ")}`);

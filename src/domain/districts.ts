@@ -34,8 +34,16 @@
  *   node["place"="suburb"](area.a);
  *   out;
  *
+ * Oldenburg (Plan 0084): `place=suburb`-Punkte in der Stadtgrenze (OSM-Relation 62409), Overpass-Abfrage vom
+ * 2026-12-29 (overpass.private.coffee), auf 3 Nachkommastellen gerundet. Zwei allgemeine Namen tragen „(Oldenburg)“.
+ *
+ *   [out:json][timeout:60];
+ *   area(3600062409)->.a;
+ *   node["place"="suburb"](area.a);
+ *   out;
+ *
  * Die IDs sind fest: Sie stehen im localStorage (`zwergenplan.entfernung-ab`) und werden nie aus
- * dem Namen abgeleitet; Fürther mit Präfix `fuerth-`, Düsseldorfer mit `duesseldorf-` (Umlaute als ae/oe/ue). Reihenfolge je Region: alphabetisch nach Name, deutsche
+ * dem Namen abgeleitet; Fürther mit Präfix `fuerth-`, Düsseldorfer mit `duesseldorf-`, Oldenburger mit `oldenburg-` (Umlaute als ae/oe/ue). Reihenfolge je Region: alphabetisch nach Name, deutsche
  * Sortierung. Die Gruppen für die Auswahl bildet `district-groups.ts`.
  */
 import { type GeoPoint, haversineMeters } from "./geo.ts";
@@ -160,11 +168,45 @@ const DUESSELDORF: readonly District[] = [
   { id: "duesseldorf-wittlaer", name: "Wittlaer", point: { lat: 51.319, lon: 6.742 } },
 ];
 
+const OLDENBURG: readonly District[] = [
+  { id: "oldenburg-alexandersfeld", name: "Alexandersfeld", point: { lat: 53.189, lon: 8.201 } },
+  { id: "oldenburg-bahnhofsviertel", name: "Bahnhofsviertel (Oldenburg)", point: { lat: 53.143, lon: 8.218 } },
+  { id: "oldenburg-bloherfelde", name: "Bloherfelde", point: { lat: 53.142, lon: 8.165 } },
+  { id: "oldenburg-bornhorst", name: "Bornhorst", point: { lat: 53.17, lon: 8.267 } },
+  { id: "oldenburg-buemmerstede", name: "Bümmerstede", point: { lat: 53.094, lon: 8.21 } },
+  { id: "oldenburg-buergeresch", name: "Bürgeresch", point: { lat: 53.152, lon: 8.223 } },
+  { id: "oldenburg-buergerfelde", name: "Bürgerfelde", point: { lat: 53.168, lon: 8.205 } },
+  { id: "oldenburg-dietrichsfeld", name: "Dietrichsfeld", point: { lat: 53.169, lon: 8.185 } },
+  { id: "oldenburg-dobbenviertel", name: "Dobbenviertel", point: { lat: 53.141, lon: 8.201 } },
+  { id: "oldenburg-donnerschwee", name: "Donnerschwee", point: { lat: 53.152, lon: 8.236 } },
+  { id: "oldenburg-drielake", name: "Drielake", point: { lat: 53.137, lon: 8.243 } },
+  { id: "oldenburg-drielaker-moor", name: "Drielaker-Moor", point: { lat: 53.127, lon: 8.25 } },
+  { id: "oldenburg-ehnernviertel", name: "Ehnernviertel", point: { lat: 53.156, lon: 8.214 } },
+  { id: "oldenburg-etzhorn", name: "Etzhorn", point: { lat: 53.186, lon: 8.239 } },
+  { id: "oldenburg-eversten", name: "Eversten", point: { lat: 53.133, lon: 8.184 } },
+  { id: "oldenburg-gerichtsviertel", name: "Gerichtsviertel", point: { lat: 53.135, lon: 8.217 } },
+  { id: "oldenburg-haarenesch", name: "Haarenesch", point: { lat: 53.144, lon: 8.198 } },
+  { id: "oldenburg-haarentor", name: "Haarentor", point: { lat: 53.146, lon: 8.188 } },
+  { id: "oldenburg-innenstadt", name: "Innenstadt (Oldenburg)", point: { lat: 53.14, lon: 8.214 } },
+  { id: "oldenburg-kreyenbrueck", name: "Kreyenbrück", point: { lat: 53.107, lon: 8.208 } },
+  { id: "oldenburg-krusenbusch", name: "Krusenbusch", point: { lat: 53.095, lon: 8.251 } },
+  { id: "oldenburg-nadorst", name: "Nadorst", point: { lat: 53.166, lon: 8.227 } },
+  { id: "oldenburg-neuenwege", name: "Neuenwege", point: { lat: 53.135, lon: 8.273 } },
+  { id: "oldenburg-ofenerdiek", name: "Ofenerdiek", point: { lat: 53.195, lon: 8.204 } },
+  { id: "oldenburg-ohmstede", name: "Ohmstede", point: { lat: 53.167, lon: 8.247 } },
+  { id: "oldenburg-osternburg", name: "Osternburg", point: { lat: 53.133, lon: 8.228 } },
+  { id: "oldenburg-rauhehorst", name: "Rauhehorst", point: { lat: 53.164, lon: 8.19 } },
+  { id: "oldenburg-tweelbaeke", name: "Tweelbäke", point: { lat: 53.118, lon: 8.262 } },
+  { id: "oldenburg-wechloy", name: "Wechloy", point: { lat: 53.151, lon: 8.174 } },
+  { id: "oldenburg-ziegelhof", name: "Ziegelhof", point: { lat: 53.152, lon: 8.21 } },
+];
+
 /** Stadtteile je Region; der `Record` verlangt für jede neue Region eine Liste (Plan 0036, E6) */
 export const DISTRICTS_BY_REGION: Readonly<Record<RegionId, readonly District[]>> = {
   fuerth: FUERTH,
   nuernberg: NUERNBERG,
   duesseldorf: DUESSELDORF,
+  oldenburg: OLDENBURG,
 };
 
 export const DISTRICTS: readonly District[] = REGION_IDS.flatMap((r) => DISTRICTS_BY_REGION[r]);

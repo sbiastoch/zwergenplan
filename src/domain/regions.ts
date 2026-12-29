@@ -1,18 +1,19 @@
 /**
  * Regionen des Katalogs (Plan 0031, E1; ADR 0025) und die Netze, zu denen sie gehören (Plan 0039, E1; ADR 0032).
  * Jeder Katalog-Eintrag nennt seine `region`; das Schema prüft die Orte gegen deren bbox. Seit Plan 0036 (ADR 0029)
- * gibt es Nürnberg und Fürth, seit Plan 0039 Düsseldorf. Felder kommen erst, wenn etwas sie liest: `population`
+ * gibt es Nürnberg und Fürth, seit Plan 0039 Düsseldorf, seit Plan 0084 Oldenburg. Felder kommen erst, wenn etwas sie liest: `population`
  * sortiert die Stadt-Kacheln des Onboardings (Plan 0033, E5; Nachtrag ADR 0025), `kreis` ist das Startgebiet der
  * Wegzeit (`scripts/transit/table.ts`), `territory` das Gebiet fürs Entdecken (Plan 0050, S2c).
  *
- * Ein **Netz** ist ein Verkehrsverbund in genau einem Bundesland: Fahrplan, Wegzeit-Tabelle, Gültigkeitsbereich des
- * Startpunkts (`bbox`) und Ferien gelten je Netz, nicht je Stadt. Die Region bleibt die Einheit des
+ * Ein **Netz** ist ein Alltagsgebiet in genau einem Bundesland (Plan 0078, E1), benannt nach seinem Verkehrsverbund oder
+ * seiner Stadt (ADR 0055): Fahrplan, Wegzeit-Tabelle, Gültigkeitsbereich des Startpunkts (`bbox`) und Ferien gelten je
+ * Netz, nicht je Stadt. Die ID steht in Adressen, Speicher und Pfaden und wird nie geändert. Die Region bleibt die Einheit des
  * Katalogs und des Entdeckens. Regionen dürfen überlappen; jede Region-bbox liegt in der bbox ihres Netzes, die
  * Netz-bboxen überlappen nicht (ersetzt ADR 0029, Punkt 1; Test in `regions.test.ts`). Rein und ohne Zod.
  */
 import { type BBox, type GeoPoint, NUERNBERG_BBOX } from "./geo.ts";
 
-export const NETWORK_IDS = ["vgn", "vrr"] as const;
+export const NETWORK_IDS = ["vgn", "vrr", "oldenburg"] as const;
 export type NetworkId = (typeof NETWORK_IDS)[number];
 
 /** Namensnennung des Fahrplans; geht mit dem Auszug (`scripts/pipeline/lib/gtfs.ts`) */
@@ -31,7 +32,7 @@ export interface Network {
   /** Gültigkeitsbereich: Standort, Kartenmitte, gespeicherter Punkt, Steige des Auszugs */
   bbox: BBox;
   /** Schulferien und Feiertage (ISO 3166-2) */
-  holidays: "DE-BY" | "DE-NW";
+  holidays: "DE-BY" | "DE-NW" | "DE-NI";
   transitSource: TransitAttribution;
   /**
    * Steht es in Onboarding, Auswahl und Texten (Plan 0078, E7)? Daten und Güte laufen schon vorher. Ein Startpunkt oder
@@ -44,6 +45,9 @@ export interface Network {
 
 /** Stadt Düsseldorf plus etwa 3 km Rand: Startpunkte im Netz `vrr` und Zuschnitt des Fahrplanauszugs (Plan 0039, E2) */
 export const VRR_BBOX = { minLat: 51.08, maxLat: 51.4, minLon: 6.62, maxLon: 7.0 } as const;
+
+/** Stadt Oldenburg plus etwa 3 km Rand: Startpunkte im Netz `oldenburg` und Zuschnitt des Fahrplanauszugs (Plan 0084, E1) */
+export const OLDENBURG_NETWORK_BBOX = { minLat: 53.05, maxLat: 53.24, minLon: 8.08, maxLon: 8.36 } as const;
 
 export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
   vgn: {
@@ -75,6 +79,21 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.de",
     },
   },
+  oldenburg: {
+    // bis zur bestandenen Güte und dem Ja des Nutzers (Plan 0084, E4)
+    isPublic: false,
+    area: "von Oldenburg",
+    bbox: OLDENBURG_NETWORK_BBOX,
+    // Schlossplatz
+    home: { lat: 53.137, lon: 8.216 },
+    holidays: "DE-NI",
+    transitSource: {
+      attribution: "DELFI e.V., aufbereitet von gtfs.de",
+      url: "https://gtfs.de/de/feeds/de_nv/",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.de",
+    },
+  },
 };
 
 export interface Region {
@@ -84,7 +103,8 @@ export interface Region {
   population: number;
   /**
    * Kreisschlüssel (5 Ziffern; bei kreisfreien Städten gleich dem Gemeindeschlüssel ohne die drei Nullen). Präfix der
-   * DHID `de:<kreis>:` der Haltbereiche, die Zeilen der Wegzeit-Tabelle werden (ADR 0029, Punkt 3)
+   * DHID `de:<kreis>:` der Haltbereiche, die Zeilen der Wegzeit-Tabelle werden (ADR 0029, Punkt 3); hat der Feed keine
+   * DHID, entscheidet die bbox (ADR 0055)
    */
   kreis: string;
   /** Gebiet fürs Entdecken: zusätzlich zur bbox muss ein Ort laut Geocoding hier liegen (Plan 0050, S2c) */
@@ -124,7 +144,7 @@ export function territoryStatus(
  * damit ein Anbieter, den beide Suchen finden, der spezifischeren Region gehört (ADR 0029, Punkt 2; Test in
  * `regions.test.ts`). Die Kacheln sortieren unabhängig davon nach Einwohnern.
  */
-export const REGION_IDS = ["fuerth", "nuernberg", "duesseldorf"] as const;
+export const REGION_IDS = ["fuerth", "nuernberg", "duesseldorf", "oldenburg"] as const;
 export type RegionId = (typeof REGION_IDS)[number];
 
 /**
@@ -139,6 +159,12 @@ const FUERTH_BBOX = { minLat: 49.4, maxLat: 49.57, minLon: 10.85, maxLon: 11.04 
  * aus (Plan 0039, E2; Plan 0050, S2c).
  */
 const DUESSELDORF_BBOX = { minLat: 51.12, maxLat: 51.36, minLon: 6.68, maxLon: 6.945 } as const;
+
+/**
+ * Stadtgrenze Oldenburg (OSM-Relation 62409, Overpass 2026-12-29: lat 53,0833–53,2048, lon 8,1292–8,3122), nach außen
+ * gerundet. Randorte des Umlands schließt `territory` aus (Plan 0084, E1).
+ */
+const OLDENBURG_BBOX = { minLat: 53.08, maxLat: 53.21, minLon: 8.125, maxLon: 8.315 } as const;
 
 export const REGIONS: Record<RegionId, Region> = {
   // 131 712 Einwohner am 31.12.2023, Fortschreibung auf Basis Zensus 2022: Bayerisches Landesamt für Statistik,
@@ -178,6 +204,18 @@ export const REGIONS: Record<RegionId, Region> = {
     kreis: "05111",
     network: "vrr",
     territory: { label: "Stadt Düsseldorf", municipalities: ["Düsseldorf"] },
+  },
+  // 176 614 Einwohner am 31.12.2024 (Landesamt für Statistik Niedersachsen, Tabelle A100001G, wiedergegeben von der
+  // Stadt), 177 055 am 31.12.2025 (Wikidata Q2936); beides gerundet 177 000 (abgerufen 2026-12-29)
+  // `name` ohne „(Oldb)“: Er geht als Stadt an den Geocoder und in die Suchbegriffe
+  oldenburg: {
+    name: "Oldenburg",
+    bbox: OLDENBURG_BBOX,
+    population: 177_000,
+    kreis: "03403",
+    network: "oldenburg",
+    // nur die Stadt: Der Landkreis Oldenburg (Hatten, Wardenburg …) hat bei Nominatim ein `county`, die Stadt keins
+    territory: { label: "Stadt Oldenburg (Oldb)", municipalities: ["Oldenburg"] },
   },
 };
 

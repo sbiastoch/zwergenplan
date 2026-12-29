@@ -39,6 +39,10 @@ describe("Quellen je Region (Plan 0050, E2)", () => {
   it("Düsseldorf: Navigator und kikudoo", () => {
     expect(DISCOVER_SOURCES.duesseldorf.filter(isPlatformUse).map((u) => u.quelle)).toEqual(["navigator", "kikudoo"]);
   });
+
+  it("Oldenburg: kikudoo, kein Navigator (Plan 0084, E3)", () => {
+    expect(DISCOVER_SOURCES.oldenburg.filter(isPlatformUse).map((u) => u.quelle)).toEqual(["kikudoo"]);
+  });
 });
 
 describe("knownAsHints (E2: Funde bekannter Websites werden Hinweise)", () => {

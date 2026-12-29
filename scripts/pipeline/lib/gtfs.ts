@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import { type BBox, inBounds } from "../../../src/domain/geo.ts";
-import { NETWORKS, type NetworkId } from "../../../src/domain/regions.ts";
+import { NETWORKS, type NetworkId, REGIONS, type RegionId, regionsOf } from "../../../src/domain/regions.ts";
 import { type Timetable, type TransitMode, timetableSchema } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate, formatGermanDate, isoWeekday, toBerlinIso } from "../../../src/domain/time.ts";
 
@@ -281,14 +281,18 @@ interface SourceInput {
 
 /**
  * Namensnennung aus der Quelle des Netzes (`NETWORKS[…].transitSource`) und dem Stand des Feeds, Titel
- * „<Verbund>-Soll-Daten vom <Last-Modified>“. Den Hinweis „abgewandelt“ setzt die Anzeige (`src/ui/format.ts`).
+ * „<Verbund>-Soll-Daten vom <Last-Modified>“, sofern `name` nichts anderes nennt. Den Hinweis „abgewandelt“ setzt die Anzeige (`src/ui/format.ts`).
  */
-function sourceOf(network: NetworkId, opts: SourceInput): TimetableSource {
+function sourceOf(
+  network: NetworkId,
+  opts: SourceInput,
+  name = `${network.toUpperCase()}-Soll-Daten`,
+): TimetableSource {
   const modified = feedModified(opts.lastModified);
   const { attribution, url, license, licenseUrl } = NETWORKS[network].transitSource;
   return {
     attribution,
-    title: `${network.toUpperCase()}-Soll-Daten vom ${formatGermanDate(berlinIsoDate(modified))}`,
+    title: `${name} vom ${formatGermanDate(berlinIsoDate(modified))}`,
     url,
     download: opts.download,
     license,
@@ -317,6 +321,11 @@ export interface Feed {
    * jedem Feed Fahrten weg, die an keinem Halt regulär bedienen (`pickup_type`/`drop_off_type`).
    */
   isDemandRoute: (route: CsvRow) => boolean;
+  /**
+   * `dhid`: Die `stop_id` ist eine DHID und geht unverändert in den Auszug. `feed`: Der Feed hat eigene IDs ohne
+   * Gemeinde; der Auszug schreibt `feed:<region>:<Halt>:<Steig>` (ADR 0055)
+   */
+  stopIds: "dhid" | "feed";
   /** Namensnennung (Plan 0009, E3; Plan 0039, E4) */
   source: (opts: SourceInput) => TimetableSource;
 }
@@ -329,6 +338,7 @@ export const FEEDS: Readonly<Record<NetworkId, Feed>> = {
     network: "vgn",
     location: { kind: "url", url: "https://www.vgn.de/opendata/GTFS.zip" },
     bbox: NETWORKS.vgn.bbox,
+    stopIds: "dhid",
     // andere Typen kommen im VGN-Feed nicht vor
     modes: { "0": "tram", "1": "u-bahn", "2": "bahn", "3": "bus" },
     // Pflichtspalte: fehlt sie, hat sich der Feed geändert (Risiken: laut abbrechen)
@@ -345,6 +355,7 @@ export const FEEDS: Readonly<Record<NetworkId, Feed>> = {
       fileName: "google_transit.zip",
     },
     bbox: NETWORKS.vrr.bbox,
+    stopIds: "dhid",
     // 1 = Stadtbahn (U70–U83); 106 RE/RB, 109 S-Bahn; 405 Einschienenbahn (SkyTrain, Schwebebahn) auf eigenem
     // Fahrweg als `bahn`: eine eigene Art wäre eine Schemaänderung ohne sichtbaren Nutzen (gemessen 2026-10-18)
     modes: { "0": "tram", "1": "u-bahn", "3": "bus", "106": "bahn", "109": "bahn", "405": "bahn" },
@@ -352,6 +363,19 @@ export const FEEDS: Readonly<Record<NetworkId, Feed>> = {
     isDemandRoute: () => false,
     // CC BY 4.0; die Datensatzbeschreibung verlangt die „Nennung der VRR AöR“
     source: (opts) => sourceOf("vrr", opts),
+  },
+  oldenburg: {
+    network: "oldenburg",
+    // Nahverkehr ganz Deutschlands, 275 MB, nur etwa 30 Tage gültig; der einzige Feed für Oldenburg ohne Konto (ADR 0055)
+    location: { kind: "url", url: "https://download.gtfs.de/germany/nv_free/latest.zip" },
+    bbox: NETWORKS.oldenburg.bbox,
+    stopIds: "feed",
+    // im Zuschnitt nur Busse (gemessen 2026-12-29); Züge stehen bei gtfs.de in einem anderen Feed
+    modes: { "3": "bus" },
+    // der Feed kennzeichnet Bedarfsverkehr nicht an der Route
+    isDemandRoute: () => false,
+    // CC BY 4.0, Quelle laut gtfs.de: DELFI e.V.
+    source: (opts) => sourceOf("oldenburg", opts, "Fahrplandaten Nahverkehr Deutschland"),
   },
 };
 
@@ -449,13 +473,19 @@ export function extractTimetable(
     else tripRoute.set(id, route);
   }
 
+  /** `stop_id` → ID im Auszug, nur für Steige in der BBOX */
+  const outIds = new Map<string, string>();
   /** Steige (location_type 0 oder leer) → Koordinate, `undefined` außerhalb der BBOX */
   const stops = new Map<string, readonly [number, number] | undefined>();
+  const feedStopId = config.stopIds === "feed" ? feedStopIds(feed.stops, opts.network) : undefined;
   for (const s of feed.stops) {
     if (!regular(field(s, "location_type"))) continue;
     const lat = Number(field(s, "stop_lat"));
     const lon = Number(field(s, "stop_lon"));
-    stops.set(field(s, "stop_id"), inBounds({ lat, lon }, config.bbox) ? [lat, lon] : undefined);
+    const id = field(s, "stop_id");
+    const inside = inBounds({ lat, lon }, config.bbox);
+    stops.set(id, inside ? [lat, lon] : undefined);
+    if (inside) outIds.set(id, feedStopId ? feedStopId(s) : id);
   }
 
   const events = new Map<string, StopEvent[]>();
@@ -477,7 +507,7 @@ export function extractTimetable(
     if (list.length === 0) events.set(tripId, list);
     list.push({
       seq: Number(field(st, "stop_sequence")),
-      stop,
+      stop: outIds.get(stop) ?? stop,
       pos,
       arr: parseGtfsTime(field(st, "arrival_time")),
       dep: parseGtfsTime(field(st, "departure_time")),
@@ -542,6 +572,28 @@ function lineOf(
   const mode = modes[route.type];
   if (mode === undefined) throw new Error(`GTFS: Linie ${route.name} hat unbekannten route_type ${route.type}`);
   return { route: route.name, mode };
+}
+
+/**
+ * IDs der Steige ohne DHID (ADR 0055): `feed:<region>:<Halt>:<Steig>`, damit `areaId` und `cityPrefixes`
+ * (`scripts/transit/table.ts`) wie bei einer DHID Haltbereich und Stadt ablesen. Die Region gilt je Halt, sonst zerfiele
+ * einer am Rand in zwei: die erste, in deren bbox einer seiner Steige liegt, sonst `umland`. Ein Steig ohne
+ * `parent_station` ist sein eigener Halt.
+ */
+function feedStopIds(rows: readonly CsvRow[], network: NetworkId): (row: CsvRow) => string {
+  const haltOf = (row: CsvRow) => field(row, "parent_station") || field(row, "stop_id");
+  const regions = new Map<string, RegionId>();
+  for (const row of rows) {
+    if (!regular(field(row, "location_type")) || regions.has(haltOf(row))) continue;
+    const point = { lat: Number(field(row, "stop_lat")), lon: Number(field(row, "stop_lon")) };
+    const region = regionsOf(network).find((r) => inBounds(point, REGIONS[r].bbox));
+    if (region) regions.set(haltOf(row), region);
+  }
+  return (row) => {
+    const parts = [haltOf(row), field(row, "stop_id")];
+    if (parts.some((p) => p.includes(":"))) throw new Error(`GTFS: Steig ${parts[1]} mit „:“ in der ID`);
+    return ["feed", regions.get(haltOf(row)) ?? "umland", ...parts].join(":");
+  };
 }
 
 /** Code-Unit-Vergleich: unabhängig von der Locale, also deterministisch. */

@@ -398,7 +398,7 @@ const TimetableBase = z
     serviceDay: IsoDate,
     /** Abfahrtsfenster */
     window: z.strictObject({ from: ClockTime, to: ClockTime }),
-    /** Steige: [DHID, lat, lon] */
+    /** Steige: [DHID oder `feed:<region>:<Halt>:<Steig>` (ADR 0055), lat, lon] */
     stops: z.array(z.tuple([z.string().min(1), z.number(), z.number()])),
     trips: z.array(TimetableTrip),
   })

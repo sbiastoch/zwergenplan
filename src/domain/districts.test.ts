@@ -4,16 +4,18 @@ import { inBounds } from "./geo.ts";
 import { NETWORKS, networkOf, REGION_IDS, REGIONS } from "./regions.ts";
 
 describe("DISTRICTS", () => {
-  it("hat 35 Nürnberger, 18 Fürther und 50 Düsseldorfer Stadtteile mit eindeutigen kebab-case-IDs (Plan 0036, E6; Plan 0039, E13)", () => {
+  it("hat 35 Nürnberger, 18 Fürther, 50 Düsseldorfer und 30 Oldenburger Stadtteile mit eindeutigen kebab-case-IDs (Plan 0036, E6; Plan 0039, E13; Plan 0084)", () => {
     expect(DISTRICTS_BY_REGION.nuernberg).toHaveLength(35);
     expect(DISTRICTS_BY_REGION.fuerth).toHaveLength(18);
     expect(DISTRICTS_BY_REGION.duesseldorf).toHaveLength(50);
-    expect(DISTRICTS).toHaveLength(103);
+    expect(DISTRICTS_BY_REGION.oldenburg).toHaveLength(30);
+    expect(DISTRICTS).toHaveLength(133);
     const ids = DISTRICTS.map((d) => d.id);
-    expect(new Set(ids).size).toBe(103);
+    expect(new Set(ids).size).toBe(133);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const { id } of DISTRICTS_BY_REGION.fuerth) expect(id).toMatch(/^fuerth-/);
     for (const { id } of DISTRICTS_BY_REGION.duesseldorf) expect(id).toMatch(/^duesseldorf-/);
+    for (const { id } of DISTRICTS_BY_REGION.oldenburg) expect(id).toMatch(/^oldenburg-/);
   });
 
   it("hat über alle Regionen eindeutige Namen; allgemeine tragen in Fürth „(Fürth)“ (E6, Review M4)", () => {
@@ -25,6 +27,8 @@ describe("DISTRICTS", () => {
     const duesseldorf = DISTRICTS_BY_REGION.duesseldorf.map((d) => d.name);
     for (const general of ["Altstadt", "Stadtmitte", "Hafen", "Hamm"])
       expect(duesseldorf).toContain(`${general} (Düsseldorf)`);
+    const oldenburg = DISTRICTS_BY_REGION.oldenburg.map((d) => d.name);
+    for (const general of ["Bahnhofsviertel", "Innenstadt"]) expect(oldenburg).toContain(`${general} (Oldenburg)`);
   });
 
   it("Düsseldorfer IDs: Name in kebab-case, Umlaute als ae/oe/ue, ohne Zusatz (Plan 0039, E13)", () => {
@@ -33,6 +37,11 @@ describe("DISTRICTS", () => {
     expect(districtById("duesseldorf-flingern-sued")?.name).toBe("Flingern Süd");
     expect(districtById("duesseldorf-duesseltal")?.point).toEqual({ lat: 51.238, lon: 6.812 });
     expect(districtById("duesseldorf-hubbelrath")?.point).toEqual({ lat: 51.258, lon: 6.908 });
+  });
+
+  it("Oldenburger IDs: Umlaute als ae/oe/ue, ohne Zusatz (Plan 0084)", () => {
+    expect(districtById("oldenburg-innenstadt")?.name).toBe("Innenstadt (Oldenburg)");
+    expect(districtById("oldenburg-kreyenbrueck")?.point).toEqual({ lat: 53.107, lon: 8.208 });
   });
 
   it("liegt in der bbox der eigenen Region (damit in der ihres Netzes), mit höchstens 3 Nachkommastellen", () => {
