@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:59:30+01:00",
+  "generatedAt": "2026-12-29T04:51:57+01:00",
   "horizon": {
     "from": "2026-12-29",
     "to": "2027-12-29"
@@ -32054,7 +32054,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
       "availability": {
         "status": "unbekannt",
         "note": "Vorherige Anmeldung über das Formular auf der Terminseite",
@@ -32080,7 +32079,8 @@
           "end": "2027-04-16T11:30:00+02:00"
         }
       ],
-      "listedAt": "2026-12-29T03:59:30+01:00"
+      "listedAt": "2026-12-29T03:59:30+01:00",
+      "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie"
     },
     {
       "id": "ktr2n4p2",
@@ -32123,7 +32123,6 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
       "availability": {
         "status": "unbekannt",
         "note": "Vorherige Anmeldung über das Formular auf der Terminseite",
@@ -32131,10 +32130,6 @@
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-24T10:00:00+01:00",
@@ -32145,7 +32140,12 @@
           "end": "2027-03-21T12:00:00+01:00"
         }
       ],
-      "listedAt": "2026-12-29T03:59:30+01:00"
+      "listedAt": "2026-12-29T03:59:30+01:00",
+      "price": "Unkostenbeitrag nach eigenem Ermessen, mindestens 5 € pro Familie",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "yb2jtjfc",
@@ -48447,6 +48447,70 @@
         "minMonths": 30,
         "maxMonths": 36
       }
+    },
+    {
+      "id": "g6prwkl4",
+      "providerId": "schauspielhaus-junges-schauspiel",
+      "venueId": "schauspielhaus-junges-schauspiel",
+      "title": "Bin gleich fertig! – Theaterstück ab 2 Jahren",
+      "summary": "Theaterstück nach einem Bilderbuch für Kleinkinder ab 2 Jahren, als entspannte Relaxed Performance angelegt. Spielt im Central.",
+      "category": "buehne",
+      "topics": [
+        "theater"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "wenige",
+        "note": "03.01.: Restkarten; 18.01.: Karten. Kauf über den Ticketshop",
+        "checkedAt": "2026-12-29T04:50:57+01:00"
+      },
+      "url": "https://www.dhaus.de/programm/spielplan/junges-schauspiel/",
+      "sourceUrl": "https://www.dhaus.de/programm/spielplan/junges-schauspiel/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-03T16:00:00+01:00",
+          "end": "2027-01-03T16:45:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-29T04:51:57+01:00"
+    },
+    {
+      "id": "bvg3s7mw",
+      "providerId": "schauspielhaus-junges-schauspiel",
+      "venueId": "schauspielhaus-junges-schauspiel",
+      "title": "Bin gleich fertig! – Theaterstück ab 2 Jahren",
+      "summary": "Theaterstück nach einem Bilderbuch für Kleinkinder ab 2 Jahren, als entspannte Relaxed Performance angelegt. Spielt im Central.",
+      "category": "buehne",
+      "topics": [
+        "theater"
+      ],
+      "format": "einmalig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "wenige",
+        "note": "03.01.: Restkarten; 18.01.: Karten. Kauf über den Ticketshop",
+        "checkedAt": "2026-12-29T04:50:57+01:00"
+      },
+      "url": "https://www.dhaus.de/programm/spielplan/junges-schauspiel/",
+      "sourceUrl": "https://www.dhaus.de/programm/spielplan/junges-schauspiel/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-18T10:00:00+01:00",
+          "end": "2027-01-18T10:45:00+01:00"
+        }
+      ],
+      "listedAt": "2026-12-29T04:51:57+01:00"
     },
     {
       "id": "1430pcc7",
