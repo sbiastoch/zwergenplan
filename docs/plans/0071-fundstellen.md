@@ -937,3 +937,11 @@ Danach bekam die Simulation Kurse, deren Ausfälle sich ändern (Zeile 9). Sie z
 Beim letzten Nachspielen der echten Seiten fiel eine Schwäche der zweiten Korrektur auf: Sie rechnete immer zuerst ohne die Ausfälle, die der Code im Text nicht findet, und verwarf so auch richtige, sobald die Anzahl zufällig anders aufging. Jetzt gilt das nur, wenn der Text selbst andere nennt.
 
 Die Gegenprobe der Tests zeigte noch einen Fall: Nannte der Text sein Ende und „13 Einheiten“, die Antwort aber kein Ende und 20 Termine, galten die 20. Von der Antwort zählt jetzt nur eine Anzahl, die dasteht, und ohne die Kursseite auch nur ein Ende, das dasteht (Punkt 1 und 2).
+
+## Abnahme 7 und 8: drei Nächte auf `main`
+
+**29.12.2026** (Lauf `52484054650`, der erste nach Zeitplan mit beiden Netzen):
+
+- **Nürnberg und Fürth:** 379 → 380 Angebote, keine ID und kein kommender Termin weg, 3 Aufrufe, 15 Minuten. Neu und an der Seite belegt: „Familien-Wohlfühl-Yoga“ (VHS Fürth, 22.01.2027). Nicht abrufbar: dance-maxx, Treffpunkt MUT, die Miniclub-Seite des BRK; ihr Bestand blieb.
+- **Düsseldorf:** 720 → 721, keine ID weg, 37 Aufrufe, 57 Minuten, fast alles für neue Kursseiten des Geburtshauses. Nicht abrufbar: Kunstpalast, Zwergenstube, Aqua-Gym.
+- **Gefunden:** Beim Zusammenführen zweier Fassungen ging der Preis der einen verloren (Geburtshaus Nürnberger Nest „kostenpflichtig“ statt Krankenkasse, neunmal Theater Mummpitz). Behoben mit `completedBy`.
