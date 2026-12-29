@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:15:12+01:00",
+  "generatedAt": "2026-12-29T22:25:24+01:00",
   "horizon": {
     "from": "2026-12-29",
     "to": "2027-12-29"
@@ -18,18 +18,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
       "availability": {
         "status": "warteliste",
         "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-02-02T15:00:00+01:00",
@@ -75,7 +70,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 12
+      }
     },
     {
       "id": "y0she9wk",
@@ -90,18 +90,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-02-04T11:00:00+01:00",
@@ -147,7 +142,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 12
+      }
     },
     {
       "id": "fhr28cgz",
@@ -162,18 +162,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 24
-      },
       "sessions": [
         {
           "start": "2027-02-02T15:40:00+01:00",
@@ -219,7 +214,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 24
+      }
     },
     {
       "id": "qx90382l",
@@ -238,14 +238,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T16:00:00+01:00",
@@ -470,7 +466,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "umez7bln",
@@ -489,14 +489,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-07T15:30:00+01:00",
@@ -716,7 +712,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "eurj9jhr",
@@ -735,14 +735,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-08T15:30:00+01:00",
@@ -962,7 +958,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "fl34061p",
@@ -981,14 +981,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-05T10:30:00+01:00",
@@ -1213,7 +1209,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 15,
+        "maxMonths": 36
+      }
     },
     {
       "id": "66xe6m3z",
@@ -1232,14 +1232,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-08T10:00:00+01:00",
@@ -1459,7 +1455,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 15,
+        "maxMonths": 36
+      }
     },
     {
       "id": "8fbz8b92",
@@ -1478,14 +1478,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T10:30:00+01:00",
@@ -1708,7 +1704,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "585mi7pn",
@@ -1727,14 +1727,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-06T16:00:00+01:00",
@@ -1957,7 +1953,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "4j6stu06",
@@ -1976,14 +1976,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-05T09:30:00+01:00",
@@ -2208,7 +2204,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 15
+      }
     },
     {
       "id": "smtoq967",
@@ -2227,14 +2227,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-08T09:00:00+01:00",
@@ -2454,7 +2450,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 15
+      }
     },
     {
       "id": "luhdvj0q",
@@ -2473,14 +2473,10 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-06T09:30:00+01:00",
@@ -2703,7 +2699,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 15
+      }
     },
     {
       "id": "ughlxrxj",
@@ -2718,18 +2718,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
       "availability": {
         "status": "warteliste",
         "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-02-04T16:00:00+01:00",
@@ -2775,7 +2770,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "90 € (Nichtmitglieder), 80 € (Vereinsmitglieder)",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "w4e5upuw",
@@ -2791,18 +2791,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "65 € (inkl. Massageöl & Handout)",
       "availability": {
         "status": "wenige",
         "note": "Nur noch 2 Plätze frei; Anmeldung über den Buchen-Button",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 5
-      },
       "sessions": [
         {
           "start": "2027-02-04T11:00:00+01:00",
@@ -2822,7 +2817,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "65 € (inkl. Massageöl & Handout)",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 5
+      }
     },
     {
       "id": "6f3esukk",
@@ -2838,18 +2838,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "65 € (inkl. Massageöl & Handout)",
       "availability": {
         "status": "frei",
         "note": "Online buchbar über den Buchen-Button; keine Platzangabe",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 5
-      },
       "sessions": [
         {
           "start": "2027-01-07T11:00:00+01:00",
@@ -2869,7 +2864,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "65 € (inkl. Massageöl & Handout)",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 5
+      }
     },
     {
       "id": "h19bzb5o",
@@ -2888,7 +2888,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
@@ -3135,7 +3135,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
@@ -3387,14 +3387,10 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-12-30T16:00:00+01:00",
@@ -3622,7 +3618,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "76lkznh1",
@@ -3641,14 +3641,10 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T16:45:00+01:00",
@@ -3873,254 +3869,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
-    },
-    {
-      "id": "bmsu1ynp",
-      "providerId": "dsc-oldenburg-e-v",
-      "venueId": "dsc-oldenburg-e-v-3",
-      "title": "Vater/Mutter/Kind-Sport im 1. Kindergartenjahr (Donnerstag)",
-      "summary": "Erste Bewegungsschritte in der Sporthalle zum Spielen, Toben und Kennenlernen der Geräte; die Großen spielen gerne mit. Einfach vorbeikommen, Sportzeug mitbringen.",
-      "category": "bewegung",
-      "topics": [
-        "eltern-kind-turnen",
-        "bewegung"
-      ],
-      "format": "regelmaessig",
-      "registration": "ohne-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "ohne-anmeldung",
-        "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
-      },
-      "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
-      "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
-      "sessions": [
-        {
-          "start": "2026-12-31T16:00:00+01:00",
-          "end": "2026-12-31T16:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-07T16:00:00+01:00",
-          "end": "2027-01-07T16:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
-          "start": "2027-01-14T16:00:00+01:00",
-          "end": "2027-01-14T16:45:00+01:00"
-        },
-        {
-          "start": "2027-01-21T16:00:00+01:00",
-          "end": "2027-01-21T16:45:00+01:00"
-        },
-        {
-          "start": "2027-01-28T16:00:00+01:00",
-          "end": "2027-01-28T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-04T16:00:00+01:00",
-          "end": "2027-02-04T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-11T16:00:00+01:00",
-          "end": "2027-02-11T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-18T16:00:00+01:00",
-          "end": "2027-02-18T16:45:00+01:00"
-        },
-        {
-          "start": "2027-02-25T16:00:00+01:00",
-          "end": "2027-02-25T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-04T16:00:00+01:00",
-          "end": "2027-03-04T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-11T16:00:00+01:00",
-          "end": "2027-03-11T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-18T16:00:00+01:00",
-          "end": "2027-03-18T16:45:00+01:00"
-        },
-        {
-          "start": "2027-03-25T16:00:00+01:00",
-          "end": "2027-03-25T16:45:00+01:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-01T16:00:00+02:00",
-          "end": "2027-04-01T16:45:00+02:00",
-          "maybeOff": "Osterferien"
-        },
-        {
-          "start": "2027-04-08T16:00:00+02:00",
-          "end": "2027-04-08T16:45:00+02:00"
-        },
-        {
-          "start": "2027-04-15T16:00:00+02:00",
-          "end": "2027-04-15T16:45:00+02:00"
-        },
-        {
-          "start": "2027-04-22T16:00:00+02:00",
-          "end": "2027-04-22T16:45:00+02:00"
-        },
-        {
-          "start": "2027-04-29T16:00:00+02:00",
-          "end": "2027-04-29T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-06T16:00:00+02:00",
-          "end": "2027-05-06T16:45:00+02:00",
-          "maybeOff": "Christi Himmelfahrt"
-        },
-        {
-          "start": "2027-05-13T16:00:00+02:00",
-          "end": "2027-05-13T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-20T16:00:00+02:00",
-          "end": "2027-05-20T16:45:00+02:00"
-        },
-        {
-          "start": "2027-05-27T16:00:00+02:00",
-          "end": "2027-05-27T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-03T16:00:00+02:00",
-          "end": "2027-06-03T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-10T16:00:00+02:00",
-          "end": "2027-06-10T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-17T16:00:00+02:00",
-          "end": "2027-06-17T16:45:00+02:00"
-        },
-        {
-          "start": "2027-06-24T16:00:00+02:00",
-          "end": "2027-06-24T16:45:00+02:00"
-        },
-        {
-          "start": "2027-07-01T16:00:00+02:00",
-          "end": "2027-07-01T16:45:00+02:00"
-        },
-        {
-          "start": "2027-07-08T16:00:00+02:00",
-          "end": "2027-07-08T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-15T16:00:00+02:00",
-          "end": "2027-07-15T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-22T16:00:00+02:00",
-          "end": "2027-07-22T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-07-29T16:00:00+02:00",
-          "end": "2027-07-29T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-05T16:00:00+02:00",
-          "end": "2027-08-05T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-12T16:00:00+02:00",
-          "end": "2027-08-12T16:45:00+02:00",
-          "maybeOff": "Sommerferien"
-        },
-        {
-          "start": "2027-08-19T16:00:00+02:00",
-          "end": "2027-08-19T16:45:00+02:00"
-        },
-        {
-          "start": "2027-08-26T16:00:00+02:00",
-          "end": "2027-08-26T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-02T16:00:00+02:00",
-          "end": "2027-09-02T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-09T16:00:00+02:00",
-          "end": "2027-09-09T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-16T16:00:00+02:00",
-          "end": "2027-09-16T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-23T16:00:00+02:00",
-          "end": "2027-09-23T16:45:00+02:00"
-        },
-        {
-          "start": "2027-09-30T16:00:00+02:00",
-          "end": "2027-09-30T16:45:00+02:00"
-        },
-        {
-          "start": "2027-10-07T16:00:00+02:00",
-          "end": "2027-10-07T16:45:00+02:00"
-        },
-        {
-          "start": "2027-10-14T16:00:00+02:00",
-          "end": "2027-10-14T16:45:00+02:00"
-        },
-        {
-          "start": "2027-10-21T16:00:00+02:00",
-          "end": "2027-10-21T16:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-10-28T16:00:00+02:00",
-          "end": "2027-10-28T16:45:00+02:00",
-          "maybeOff": "Herbstferien"
-        },
-        {
-          "start": "2027-11-04T16:00:00+01:00",
-          "end": "2027-11-04T16:45:00+01:00"
-        },
-        {
-          "start": "2027-11-11T16:00:00+01:00",
-          "end": "2027-11-11T16:45:00+01:00"
-        },
-        {
-          "start": "2027-11-18T16:00:00+01:00",
-          "end": "2027-11-18T16:45:00+01:00"
-        },
-        {
-          "start": "2027-11-25T16:00:00+01:00",
-          "end": "2027-11-25T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-02T16:00:00+01:00",
-          "end": "2027-12-02T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-09T16:00:00+01:00",
-          "end": "2027-12-09T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-16T16:00:00+01:00",
-          "end": "2027-12-16T16:45:00+01:00"
-        },
-        {
-          "start": "2027-12-23T16:00:00+01:00",
-          "end": "2027-12-23T16:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        }
-      ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "3hr7jjgq",
@@ -4135,17 +3888,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "60,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-02-23T09:00:00+01:00",
@@ -4169,7 +3917,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "60,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 6
+      }
     },
     {
       "id": "ufk16mta",
@@ -4187,14 +3940,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-10-13T09:00:00+02:00",
@@ -4202,7 +3951,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 6
+      }
     },
     {
       "id": "0d9g00nc",
@@ -4220,14 +3973,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-12-06T09:00:00+01:00",
@@ -4235,7 +3984,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "48omn4l7",
@@ -4253,14 +4006,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-12-06T10:45:00+01:00",
@@ -4268,7 +4017,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "74wkvp71",
@@ -4286,14 +4039,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-06-28T10:45:00+02:00",
@@ -4301,7 +4050,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "qg08esxi",
@@ -4319,14 +4072,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-06-28T09:00:00+02:00",
@@ -4334,7 +4083,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "heiipx7g",
@@ -4349,17 +4102,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-03-10T09:00:00+01:00",
@@ -4423,7 +4171,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "w21dvumh",
@@ -4438,17 +4191,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-03-10T10:45:00+01:00",
@@ -4512,7 +4260,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "4mahj0fs",
@@ -4527,17 +4280,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-03-01T10:45:00+01:00",
@@ -4589,7 +4337,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "rmawb640",
@@ -4607,14 +4360,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-10-13T09:00:00+02:00",
@@ -4622,7 +4371,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "g81knc0w",
@@ -4640,14 +4393,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-10-13T10:45:00+02:00",
@@ -4655,7 +4404,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "96ekrvgj",
@@ -4673,14 +4426,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-11-01T10:45:00+01:00",
@@ -4688,7 +4437,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "l55hwyv8",
@@ -4703,17 +4456,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-03-05T09:00:00+01:00",
@@ -4777,7 +4525,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "k8x11imw",
@@ -4792,17 +4545,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-02-26T09:00:00+01:00",
@@ -4866,7 +4614,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "rztpvwzi",
@@ -4884,14 +4637,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-08-20T09:00:00+02:00",
@@ -4899,7 +4648,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "0ppx3g0x",
@@ -4917,14 +4670,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-06-18T09:00:00+02:00",
@@ -4932,7 +4681,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "m4x9imtd",
@@ -4950,14 +4703,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-10-05T09:00:00+02:00",
@@ -4965,7 +4714,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "1veonywi",
@@ -4983,14 +4736,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-04-27T09:00:00+02:00",
@@ -4998,7 +4747,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "co86mnuv",
@@ -5016,14 +4769,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-09-14T09:00:00+02:00",
@@ -5031,7 +4780,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "f3isp2uh",
@@ -5049,14 +4802,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-08-20T10:45:00+02:00",
@@ -5064,7 +4813,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "6y8ohghd",
@@ -5082,14 +4835,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-04-06T09:00:00+02:00",
@@ -5097,7 +4846,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "68luuq5b",
@@ -5115,14 +4868,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-04-09T10:45:00+02:00",
@@ -5130,7 +4879,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "36oxeicl",
@@ -5145,17 +4898,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-02-16T09:00:00+01:00",
@@ -5219,7 +4967,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "ai8ms6g1",
@@ -5234,17 +4987,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-02-16T10:45:00+01:00",
@@ -5308,7 +5056,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "lei3n2o9",
@@ -5326,14 +5079,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-09-28T09:00:00+02:00",
@@ -5341,7 +5090,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "zuunwu2d",
@@ -5359,14 +5112,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-09-28T10:45:00+02:00",
@@ -5374,7 +5123,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "qksmkt0w",
@@ -5389,17 +5142,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-01-13T09:00:00+01:00",
@@ -5463,7 +5211,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "m58icga5",
@@ -5478,18 +5231,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-01-13T10:45:00+01:00",
@@ -5553,7 +5301,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "79mm90hu",
@@ -5568,17 +5321,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-01-18T09:00:00+01:00",
@@ -5630,7 +5378,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "nvnpngk7",
@@ -5648,14 +5401,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-08-25T09:00:00+02:00",
@@ -5663,7 +5412,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "yiarcdrz",
@@ -5681,14 +5434,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-08-25T10:45:00+02:00",
@@ -5696,7 +5445,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "lebjab9o",
@@ -5714,14 +5467,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-08-23T09:00:00+02:00",
@@ -5729,7 +5478,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "k9k0ask9",
@@ -5747,14 +5500,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-08-23T09:00:00+02:00",
@@ -5762,7 +5511,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "eqpdpzcf",
@@ -5780,14 +5533,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-08-23T10:45:00+02:00",
@@ -5795,7 +5544,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "fzuel1iu",
@@ -5813,14 +5566,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-12-06T09:00:00+01:00",
@@ -5828,7 +5577,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "hjdgl11z",
@@ -5846,14 +5599,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-12-06T10:45:00+01:00",
@@ -5861,7 +5610,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "2pyt6jd1",
@@ -5879,14 +5632,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-02T10:45:00+01:00",
@@ -5894,7 +5643,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "b2g7c2nl",
@@ -5912,14 +5665,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-05T10:45:00+01:00",
@@ -5927,7 +5676,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "mukj82d1",
@@ -5945,14 +5698,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-05-25T10:45:00+02:00",
@@ -5960,7 +5709,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "65gb6u3c",
@@ -5978,14 +5731,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-05-28T10:45:00+02:00",
@@ -5993,7 +5742,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "oun6nfup",
@@ -6008,17 +5761,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-01-28T10:45:00+01:00",
@@ -6082,7 +5830,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "7b3ipawc",
@@ -6097,17 +5850,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-01-27T09:00:00+01:00",
@@ -6171,7 +5919,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "t6gdaatu",
@@ -6189,14 +5942,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-06-17T10:45:00+02:00",
@@ -6204,7 +5953,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "w7yztqzw",
@@ -6222,14 +5975,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-05-19T09:00:00+02:00",
@@ -6237,7 +5986,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "k7qdeaxl",
@@ -6252,18 +6005,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-01-15T10:45:00+01:00",
@@ -6315,7 +6063,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "u90xi230",
@@ -6330,18 +6083,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-01-13T10:45:00+01:00",
@@ -6405,7 +6153,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "jyzgyydi",
@@ -6423,14 +6176,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-04-30T10:45:00+02:00",
@@ -6438,7 +6187,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "afa327dw",
@@ -6456,14 +6209,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-05-05T10:45:00+02:00",
@@ -6471,7 +6220,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "znlnub6n",
@@ -6486,17 +6239,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-03-19T09:00:00+01:00",
@@ -6548,7 +6296,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "t2wl918h",
@@ -6566,14 +6319,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-11-25T10:45:00+01:00",
@@ -6581,7 +6330,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "p9h287mt",
@@ -6599,14 +6352,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-11-26T09:00:00+01:00",
@@ -6614,7 +6363,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "wrqwgokk",
@@ -6632,14 +6385,10 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-04-08T10:45:00+02:00",
@@ -6647,7 +6396,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "blvjnnwk",
@@ -6665,14 +6418,10 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-09-30T09:00:00+02:00",
@@ -6680,7 +6429,11 @@
         }
       ],
       "endKnown": false,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "8k0p6c9h",
@@ -6696,18 +6449,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "110,00 € (weiteres Kind 45 €)",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-28T09:00:00+01:00",
@@ -6751,7 +6499,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "110,00 € (weiteres Kind 45 €)",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "v0033i0v",
@@ -6767,18 +6520,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "88,00 € (weiteres Kind 30 €; Tanzstoppersocken 8 € bei erster Teilnahme)",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-18T15:30:00+01:00",
@@ -6814,7 +6562,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "88,00 € (weiteres Kind 30 €; Tanzstoppersocken 8 € bei erster Teilnahme)",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "sw59rnoq",
@@ -6830,18 +6583,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "88,00 € (weiteres Kind 30 €; Tanzstoppersocken 8 € bei erster Teilnahme)",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-18T16:30:00+01:00",
@@ -6877,7 +6625,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "88,00 € (weiteres Kind 30 €; Tanzstoppersocken 8 € bei erster Teilnahme)",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "q2zpf5sj",
@@ -6895,7 +6648,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6924,7 +6677,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6954,7 +6707,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -6984,14 +6737,10 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Anmeldung nötig",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.efg-ol.de/termine/489-krabbelgruppe",
       "sourceUrl": "https://www.efg-ol.de/termine/489-krabbelgruppe",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T10:00:00+01:00",
@@ -7206,7 +6955,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "80dwnsr6",
@@ -7224,7 +6977,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
       "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
@@ -7472,18 +7225,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "156 Euro (12 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über das Kurs-System der Website (Anfrage)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.musikmitwiebke.de/",
       "sourceUrl": "https://www.musikmitwiebke.de/",
-      "age": {
-        "minMonths": 3,
-        "maxMonths": 9
-      },
       "sessions": [
         {
           "start": "2026-12-29T10:30:00+01:00",
@@ -7713,7 +7461,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "156 Euro (12 Termine)",
+      "age": {
+        "minMonths": 3,
+        "maxMonths": 9
+      }
     },
     {
       "id": "49vqhtb4",
@@ -7730,18 +7483,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "156 Euro (12 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über das Kurs-System der Website (Anfrage)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.musikmitwiebke.de/",
       "sourceUrl": "https://www.musikmitwiebke.de/",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-12-29T09:30:00+01:00",
@@ -7971,7 +7719,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "156 Euro (12 Termine)",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "kvjbe4zk",
@@ -7989,14 +7742,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-18T15:30:00+01:00",
@@ -8034,7 +7783,11 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "e0ibhl3v",
@@ -8052,14 +7805,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-18T16:30:00+01:00",
@@ -8097,7 +7846,11 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "3t4ni451",
@@ -8112,18 +7865,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "116,00 € inkl. Eintrittspreis",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
       "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-01T11:00:00+01:00",
@@ -8347,7 +8095,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "116,00 € inkl. Eintrittspreis",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
+      }
     },
     {
       "id": "qzy9sqaq",
@@ -8362,18 +8115,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "116,00 € inkl. Eintrittspreis",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
       "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2026-12-30T09:15:00+01:00",
@@ -8601,7 +8349,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "116,00 € inkl. Eintrittspreis",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
+      }
     },
     {
       "id": "cjeci9gt",
@@ -8616,18 +8369,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "116,00 € inkl. Eintrittspreis",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
       "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2026-12-30T11:00:00+01:00",
@@ -8855,7 +8603,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "116,00 € inkl. Eintrittspreis",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
+      }
     },
     {
       "id": "82q0emd1",
@@ -8870,18 +8623,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "116,00 € inkl. Eintrittspreis",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
       "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2026-12-30T15:15:00+01:00",
@@ -9109,7 +8857,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "116,00 € inkl. Eintrittspreis",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
+      }
     },
     {
       "id": "8ze5hqad",
@@ -9124,18 +8877,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "116,00 € inkl. Eintrittspreis",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung im Online-Portal; Platzangabe steht nicht im Text",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://buchung.olantis.com/de/bookings/single_bookings/19/",
       "sourceUrl": "https://buchung.olantis.com/de/courses/times/19/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2026-12-30T16:00:00+01:00",
@@ -9363,7 +9111,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "116,00 € inkl. Eintrittspreis",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 12
+      }
     },
     {
       "id": "rq6a64ll",
@@ -9378,18 +9131,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "116,00 € (10 Termine), inkl. Eintrittspreis",
       "availability": {
         "status": "unbekannt",
         "note": "Buchung online über den Kursplan; Platzangabe steht nicht auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://buchung.olantis.com/de/bookings/single_bookings/28/",
       "sourceUrl": "https://buchung.olantis.com/de/courses/times/28/",
-      "age": {
-        "minMonths": 24,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-12-31T16:00:00+01:00",
@@ -9612,7 +9360,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "116,00 € (10 Termine), inkl. Eintrittspreis",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      }
     },
     {
       "id": "ncgkkml0",
@@ -9631,14 +9384,10 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 12
-      },
       "sessions": [
         {
           "start": "2027-01-01T10:00:00+01:00",
@@ -9862,7 +9611,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 12
+      }
     },
     {
       "id": "iq3paexs",
@@ -9878,18 +9631,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-01-05T09:00:00+01:00",
@@ -9936,7 +9684,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "po50tkmu",
@@ -9952,18 +9705,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-03-23T09:00:00+01:00",
@@ -10010,6 +9758,160 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
+    },
+    {
+      "id": "riarx05l",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 4–8 Monate, Di 09:00 (Kleine Amalie, ab 23.02.2027)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "bewegung"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 €",
+      "availability": {
+        "status": "frei",
+        "note": "Jetzt buchen",
+        "checkedAt": "2026-12-29T22:23:22+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-02-23T09:00:00+01:00",
+          "end": "2027-02-23T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-02T09:00:00+01:00",
+          "end": "2027-03-02T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-09T09:00:00+01:00",
+          "end": "2027-03-09T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-16T09:00:00+01:00",
+          "end": "2027-03-16T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-23T09:00:00+01:00",
+          "end": "2027-03-23T10:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T09:00:00+02:00",
+          "end": "2027-03-30T10:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T09:00:00+02:00",
+          "end": "2027-04-06T10:00:00+02:00"
+        },
+        {
+          "start": "2027-04-13T09:00:00+02:00",
+          "end": "2027-04-13T10:00:00+02:00"
+        },
+        {
+          "start": "2027-04-20T09:00:00+02:00",
+          "end": "2027-04-20T10:00:00+02:00"
+        },
+        {
+          "start": "2027-04-27T09:00:00+02:00",
+          "end": "2027-04-27T10:00:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-29T22:25:24+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "emicflo4",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 4–8 Monate, Fr 09:00 (HE:Y Nadorst, ab 05.03.2027)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "bewegung"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 €",
+      "availability": {
+        "status": "frei",
+        "note": "Jetzt buchen",
+        "checkedAt": "2026-12-29T22:23:22+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      },
+      "sessions": [
+        {
+          "start": "2027-03-05T09:00:00+01:00",
+          "end": "2027-03-05T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-12T09:00:00+01:00",
+          "end": "2027-03-12T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-19T09:00:00+01:00",
+          "end": "2027-03-19T10:00:00+01:00"
+        },
+        {
+          "start": "2027-03-26T09:00:00+01:00",
+          "end": "2027-03-26T10:00:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T09:00:00+02:00",
+          "end": "2027-04-02T10:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T09:00:00+02:00",
+          "end": "2027-04-09T10:00:00+02:00"
+        },
+        {
+          "start": "2027-04-16T09:00:00+02:00",
+          "end": "2027-04-16T10:00:00+02:00"
+        },
+        {
+          "start": "2027-04-23T09:00:00+02:00",
+          "end": "2027-04-23T10:00:00+02:00"
+        },
+        {
+          "start": "2027-04-30T09:00:00+02:00",
+          "end": "2027-04-30T10:00:00+02:00"
+        },
+        {
+          "start": "2027-05-07T09:00:00+02:00",
+          "end": "2027-05-07T10:00:00+02:00",
+          "maybeOff": "Tag nach Himmelfahrt"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-29T22:25:24+01:00",
       "endMayShift": true
     },
     {
@@ -10026,18 +9928,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-04-07T09:00:00+02:00",
@@ -10081,7 +9978,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "c288siwb",
@@ -10097,18 +9999,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-01-20T09:00:00+01:00",
@@ -10154,7 +10051,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "0i3765kx",
@@ -10170,18 +10072,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-04-05T09:00:00+02:00",
@@ -10227,7 +10124,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "kq0a19hq",
@@ -10243,18 +10145,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 4,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-01-11T09:00:00+01:00",
@@ -10300,7 +10197,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 4,
+        "maxMonths": 8
+      }
     },
     {
       "id": "8t91ota4",
@@ -10316,18 +10218,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-05T10:30:00+01:00",
@@ -10374,7 +10271,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "onuqn1fi",
@@ -10390,18 +10292,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-03-23T10:30:00+01:00",
@@ -10448,6 +10345,160 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
+    },
+    {
+      "id": "qzqnby6k",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-kleine-amalie-oldenburg",
+      "title": "Babyfit 8–18 Monate, Di 10:30 (Kleine Amalie, ab 23.02.2027)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "bewegung"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 €",
+      "availability": {
+        "status": "frei",
+        "note": "Jetzt buchen",
+        "checkedAt": "2026-12-29T22:23:22+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-02-23T10:30:00+01:00",
+          "end": "2027-02-23T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-02T10:30:00+01:00",
+          "end": "2027-03-02T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-09T10:30:00+01:00",
+          "end": "2027-03-09T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-16T10:30:00+01:00",
+          "end": "2027-03-16T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-23T10:30:00+01:00",
+          "end": "2027-03-23T11:30:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T10:30:00+02:00",
+          "end": "2027-03-30T11:30:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T10:30:00+02:00",
+          "end": "2027-04-06T11:30:00+02:00"
+        },
+        {
+          "start": "2027-04-13T10:30:00+02:00",
+          "end": "2027-04-13T11:30:00+02:00"
+        },
+        {
+          "start": "2027-04-20T10:30:00+02:00",
+          "end": "2027-04-20T11:30:00+02:00"
+        },
+        {
+          "start": "2027-04-27T10:30:00+02:00",
+          "end": "2027-04-27T11:30:00+02:00"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-29T22:25:24+01:00",
+      "endMayShift": true
+    },
+    {
+      "id": "yfi8crha",
+      "providerId": "stephanie-wordtmann-babyfit",
+      "venueId": "stephanie-wordtmann-babyfit-hebammenpraxis-he-y-oldenburg",
+      "title": "Babyfit 8–18 Monate, Fr 10:30 (HE:Y Nadorst, ab 05.03.2027)",
+      "summary": "Babykurs mit wöchentlich wechselnden Spielinseln für Tastsinn und Wahrnehmung, dazu Entwicklungsinfos und Austausch unter den Eltern. Stornierung ist bis vier Wochen vor Kursbeginn möglich, versäumte Stunden lassen sich nicht nachholen.",
+      "category": "babykurse",
+      "topics": [
+        "eltern-kind-gruppe",
+        "bewegung"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "195 €",
+      "availability": {
+        "status": "frei",
+        "note": "Jetzt buchen",
+        "checkedAt": "2026-12-29T22:23:22+01:00"
+      },
+      "url": "https://stephanie-wordtmann.de/babyfit/",
+      "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      },
+      "sessions": [
+        {
+          "start": "2027-03-05T10:30:00+01:00",
+          "end": "2027-03-05T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-12T10:30:00+01:00",
+          "end": "2027-03-12T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-19T10:30:00+01:00",
+          "end": "2027-03-19T11:30:00+01:00"
+        },
+        {
+          "start": "2027-03-26T10:30:00+01:00",
+          "end": "2027-03-26T11:30:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T10:30:00+02:00",
+          "end": "2027-04-02T11:30:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T10:30:00+02:00",
+          "end": "2027-04-09T11:30:00+02:00"
+        },
+        {
+          "start": "2027-04-16T10:30:00+02:00",
+          "end": "2027-04-16T11:30:00+02:00"
+        },
+        {
+          "start": "2027-04-23T10:30:00+02:00",
+          "end": "2027-04-23T11:30:00+02:00"
+        },
+        {
+          "start": "2027-04-30T10:30:00+02:00",
+          "end": "2027-04-30T11:30:00+02:00"
+        },
+        {
+          "start": "2027-05-07T10:30:00+02:00",
+          "end": "2027-05-07T11:30:00+02:00",
+          "maybeOff": "Tag nach Himmelfahrt"
+        }
+      ],
+      "endKnown": true,
+      "listedAt": "2026-12-29T22:25:24+01:00",
       "endMayShift": true
     },
     {
@@ -10464,18 +10515,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-04-07T10:30:00+02:00",
@@ -10519,7 +10565,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "mca7vtju",
@@ -10535,18 +10586,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-20T10:30:00+01:00",
@@ -10592,7 +10638,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "hrztw8af",
@@ -10608,18 +10659,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-04-05T10:30:00+02:00",
@@ -10665,7 +10711,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "6b5gzuvy",
@@ -10681,18 +10732,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 €",
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-11T10:30:00+01:00",
@@ -10738,7 +10784,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 18
+      }
     },
     {
       "id": "57ubkj08",
@@ -10754,18 +10805,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95,00 € inkl. 19 % MwSt (Epassi-Mitglieder 30 €)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2026-12-31T09:00:00+01:00",
@@ -10990,7 +11036,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "95,00 € inkl. 19 % MwSt (Epassi-Mitglieder 30 €)",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 6
+      }
     },
     {
       "id": "0x942qjw",
@@ -11006,18 +11057,13 @@
       "format": "regelmaessig",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "95,00 € inkl. 19 % MwSt (Epassi-Mitglieder 30 €)",
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-01-04T14:00:00+01:00",
@@ -11242,7 +11288,12 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "95,00 € inkl. 19 % MwSt (Epassi-Mitglieder 30 €)",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 6
+      }
     },
     {
       "id": "4fp34s40",
@@ -11258,18 +11309,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), mit Epassi 70 €",
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-02-11T10:30:00+01:00",
@@ -11316,7 +11362,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), mit Epassi 70 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "q626j27k",
@@ -11332,18 +11383,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), mit Epassi 70 €",
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-11-11T10:30:00+01:00",
@@ -11391,7 +11437,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), mit Epassi 70 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "xtz8zsup",
@@ -11407,18 +11458,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), mit Epassi 70 €",
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-05-13T10:30:00+02:00",
@@ -11465,7 +11511,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), mit Epassi 70 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "za90gdhu",
@@ -11481,18 +11532,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), mit Epassi 70 €",
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-08-26T10:30:00+02:00",
@@ -11539,7 +11585,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), mit Epassi 70 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "axo5nt4m",
@@ -11555,18 +11606,13 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "195 € (10 Termine), mit Epassi 70 €",
       "availability": {
         "status": "warteliste",
         "note": "Nur noch Warteliste",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-11T15:45:00+01:00",
@@ -11612,7 +11658,12 @@
       ],
       "endKnown": true,
       "listedAt": "2026-12-29T22:15:12+01:00",
-      "endMayShift": true
+      "endMayShift": true,
+      "price": "195 € (10 Termine), mit Epassi 70 €",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "oegqrn48",
@@ -11631,14 +11682,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2026-12-31T15:30:00+01:00",
@@ -11863,7 +11910,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     },
     {
       "id": "31rpc7ct",
@@ -11882,14 +11933,10 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-29T21:25:58+01:00"
+        "checkedAt": "2026-12-29T22:23:22+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-04T16:00:00+01:00",
@@ -12114,7 +12161,11 @@
           "maybeOff": "Weihnachtsferien"
         }
       ],
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 36
+      }
     }
   ],
   "venues": {

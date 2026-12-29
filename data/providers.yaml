@@ -5800,18 +5800,16 @@
   name: OLantis Schwimmschule (OLantis Huntebad SportWelt)
   url: https://olantis.com/
   programme:
-    - url: https://buchung.olantis.com/de/courses/times/19/
+    - url: https://buchung.olantis.com/de/bookings/block_list/course_id/19/
       kind: html
+      render: browser
       use: termine
-    - url: https://buchung.olantis.com/de/courses/times/28/
+      detail: https://buchung.olantis.com/de/course_blocks/details/
+    - url: https://buchung.olantis.com/de/bookings/block_list/course_id/28/
       kind: html
+      render: browser
       use: termine
-    - url: https://buchung.olantis.com/de/course_blocks/details/6099/
-      kind: html
-      use: termine
-    - url: https://buchung.olantis.com/de/course_blocks/details/6810/
-      kind: html
-      use: termine
+      detail: https://buchung.olantis.com/de/course_blocks/details/
     - url: https://buchung.olantis.com/de/bookings/single_bookings/19/
       kind: html
       use: verfuegbarkeit
@@ -6002,6 +6000,7 @@
     - url: https://www.musikmitwiebke.de/
       kind: html
       use: termine
+      hint: Jeder Kurs hat 12 Termine ab seinem Starttermin und endet dann, er läuft nicht weiter. Ist er vorbei, weglassen.
   availability:
     shown: unbekannt
   verified: 2026-12-29
