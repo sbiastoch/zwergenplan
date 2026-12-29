@@ -30,7 +30,11 @@
       "end": "10:15",
       "from": "2027-01-08",
       "until": "2027-03-12",
-      "count": 9
+      "count": 9,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
      }
     },
     {
@@ -60,7 +64,11 @@
       "end": "11:45",
       "from": "2027-01-08",
       "until": "2027-03-12",
-      "count": 9
+      "count": 9,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
      }
     },
     {
@@ -90,7 +98,11 @@
       "end": "14:15",
       "from": "2027-01-08",
       "until": "2027-03-12",
-      "count": 9
+      "count": 9,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-05"
+      ]
      }
     },
     {
@@ -121,7 +133,11 @@
       "end": "10:15",
       "from": "2027-01-12",
       "until": "2027-02-16",
-      "count": 5
+      "count": 5,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-09"
+      ]
      }
     },
     {
@@ -152,7 +168,11 @@
       "end": "11:45",
       "from": "2027-01-12",
       "until": "2027-02-16",
-      "count": 5
+      "count": 5,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-09"
+      ]
      }
     },
     {
@@ -182,7 +202,11 @@
       "end": "13:15",
       "from": "2027-01-12",
       "until": "2027-02-16",
-      "count": 5
+      "count": 5,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-09"
+      ]
      }
     },
     {
@@ -305,7 +329,11 @@
       "end": "10:15",
       "from": "2027-01-14",
       "until": "2027-03-11",
-      "count": 8
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-04"
+      ]
      }
     },
     {
@@ -335,7 +363,11 @@
       "end": "11:45",
       "from": "2027-01-14",
       "until": "2027-03-11",
-      "count": 8
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-04"
+      ]
      }
     },
     {
@@ -365,17 +397,21 @@
       "end": "13:45",
       "from": "2027-01-14",
       "until": "2027-03-18",
-      "count": 9
+      "count": 9,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-04"
+      ]
      }
     }
    ],
    "inputHash": "f9444f33008f4cfc156fdc0e7a48a6541308432096448fc7e62730abd40af7f4",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T23:04:11+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-29T00:27:45+01:00",
     "excerpt": "af6a37576dce8ed4",
     "lines": "235HSewB7KFTeI2irZ07hCn8VjLmRvBkwmlRaLUZDgEcrzDu324kCL2RdSnd07hCn8VjLmRv4TkpGXaLUZDg5glzjl324kCL2RdSnd07hCn8VjLmRv8HGHJBaLUZDgpU72ZK324kCL2RdSnd0y3iZZcYuHpqBdmPf2IBNw_e15gSoG324kCLiFg3kqOUt4PDcYuHpqdgV_SZIBNw_eocMq4y324kCLiFg3kq07hCn8cYuHpq0inl2iIBNw_eIyT_Xm324kCLiFg3kq07hCn85_X0xLhrgqRcnF87IwGWeSJr324kCLiFg3kq07hCn85_X0xL80sYWdnF87Iwsb96IL324kCLiFg3kq07hCn85_X0xLlyabRtnF87IwWBDsS9324kCLiFg3kq07hCn8hP2-UGo6k9uNvEBXk6u7TFgA324kCL2RdSnd07hCn8hP2-UGK6nAiCvEBXk6Fn3XKO324kCL2RdSnd07hCn8QHDtLCT5rJjSBYXelJ-2DWwf324kCL2RdSnd",
     "at": [

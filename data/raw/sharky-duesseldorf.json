@@ -236,7 +236,7 @@
    "inputHash": "a44a0c8f538adf32ed468dcad45b4afa59ba7bee4460c72f101c8adf9c1bfde3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T00:27:45+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -537,7 +537,7 @@
    "inputHash": "78d2d4329da1fe3576efa45ff8d9fd7248921089d26bf225d68a78c8390f428d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T00:27:45+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
@@ -681,8 +681,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "online buchbar (Kundenkonto)"
+      "status": "ausgebucht",
+      "note": "ausgebucht"
      },
      "schedule": {
       "kind": "weekly",
@@ -794,21 +794,21 @@
      }
     }
    ],
-   "inputHash": "2d98cc27db684930bfd54203aaa731a173304d8ed20188712a5e4e448b358329",
+   "inputHash": "4a38680c1879d3214b17ee63a081d3dc63e8cc051805390e1a64eeb50ea42a6f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T23:04:11+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-29T00:27:45+01:00",
+   "changedAt": "2026-12-29T00:27:45+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
     "excerpt": "f5690ddfd32f98e2",
-    "lines": "MHgFpp2_-xm2JFhDq-Ah-1ltM0HS8QvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltPLH3PyqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lts4NcriqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltghwyg-cOn1xZ5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltbfLv5PcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lttl4_MJnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltZSwulwnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC0Qs2qnz64NQkwB7KFT2gwYYiXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWt1d-VJI1d-VJI1d-VJIGdVoBX804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZu2ddZ0-qX3t6cYTKdyrtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vYTKdyr5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
+    "lines": "MHgFpp2_-xm2JFhDq-Ah-1ltM0HS8QvFJwC_5Ws5eLNPRLuDrPDgHydDAgrtrwccZC5SoYE8Ah-1ltPLH3PyqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lts4NcriqWPIQ45Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltghwyg-cOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltbfLv5PcOn1xZ5Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1lttl4_MJnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC5SoYE8Ah-1ltZSwulwnPLGG35Ws5eLNPRLuDrPDgHyjXzKCCrwccZC0Qs2qnz64NQkwB7KFT2gwYYiXrwdQjQ83KnuoymjImpKu2nZVm_i0EaI2yWtQ2GweAc4PFMF1d-VJIxBzlvu6qGuv9HCdh_SiVZjCIdXaxD2GRN6L8otsoRdMY4kjt4c_6VHbDlFycqZ5JyGsc7Oa4vuZoeduh2kYvirblTUzvgIZLFKwov4c0c9zBt977-c_uRDDNUKqGokKQNeeELxeg-NMl7s-d0Aqua328RooU4E0kxSaI2yWt1d-VJI1d-VJI1d-VJIGdVoBX804s6qnf70hS9l6Jqnca-WlA4c5qd4Y44kn0s0yZJNeQceddp-ZC8b7PNMyJl9HmhSca-WlAZ3DDGfqw8v1bsEdlnHmIMpHmsEdlnHX4KX_F_0dhZu2ddZ0-qX3t6cYTKdyrtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklaEiIwOk2NkGHB6KrzTTBd115poHehncTwM2vO_3RM7poHehncTwM2vYTKdyr5flhXM2ddZ0-5flhXM_0dhZutAVyGJqX3t6cchlm6r_L-ALgQgc2ZCELN3axdQl21nwBpho3LpmKUs9-0ePHUPXI7sjx09Q5O4B0nVWHhHO1xec6t1-BhYYBnfKIisA-D-HEy5tORS3H3Q9qtwP8au56wHhmLf6up9L4HinvojlpN3-T5QIvTP6WkjpZhFklt71SnUFn1lHN56wHhmERhpY_ANFDYfQXvwbQt1wXpVxPcp_SiJo-E4aXG4fRiy6xF9IJXDnAZ3AMJ4CFJqkPYuCjlRuKYFGSy-XP339iT88Ny-XP33aSjeiby-XP33mGZk-jy-XP33NKu_1J6OXzx-IfFxo7KsGQXMaBZOXazbTuKu",
     "days": "133-139,174,177,179,181",
     "at": [
      "4-12,107-111",
      "13-21,107-111",
      "22-30,107-111",
-     "31-39,107-111",
+     "31-39",
      "40-48,107-111",
      "49-57,107-111",
      "58-66,107-111"
