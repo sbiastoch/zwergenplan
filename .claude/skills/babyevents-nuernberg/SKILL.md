@@ -207,7 +207,7 @@ pnpm pipeline oepnv --netz <netz>
 
 fragt für das Netz (`vgn`, `vrr`, `oldenburg`; ohne Angabe alle) bei seiner Quelle mit bedingtem `GET` nach einem neuen GTFS-Feed (Cache unter `~/.cache/zwergenplan/gtfs/`, Plan 0009). Unverändert meldet er „Fahrplan aktuell“; neu schreibt er `data/oepnv/fahrplan.json` bzw. `data/netze/<netz>/fahrplan.json`, die man dann normal committet und pusht. Der Nachtlauf erneuert den Fahrplan nicht (ADR 0026 lässt ADR 0011 Nr. 4 unverändert). Anlass ist die Warnung von `pnpm data:validate`, der Auszug sei abgelaufen oder ein Fahrplanwechsel stehe an.
 
-**Oldenburg** (ADR 0055): Der Feed von gtfs.de gilt nur etwa 30 Tage, die Warnung kommt also alle zwei bis vier Wochen. Er hat 275 MB und braucht beim Lesen gut 4 GB Speicher; deshalb `--netz` angeben, wenn ein anderes Netz gemeint ist. In den niedersächsischen Sommerferien (2027: 08.07.–18.08.) fehlt ihm zeitweise ein Schul-Dienstag, und der Lauf bricht ab: Anfang Juli einmal erneuern.
+**Oldenburg** (ADR 0055): Der Feed von gtfs.de gilt nur etwa 30 Tage, die Warnung kommt also alle zwei bis vier Wochen. Er hat 285 MB und braucht beim Lesen gut 4 GB Speicher; deshalb `--netz` angeben, wenn ein anderes Netz gemeint ist. In den niedersächsischen Sommerferien (2027: 08.07.–18.08.) fehlt ihm zeitweise ein Schul-Dienstag, und der Lauf bricht ab: Anfang Juli einmal erneuern.
 
 ## 8. Vom Abo auf die API umsteigen
 

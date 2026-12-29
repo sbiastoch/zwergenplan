@@ -366,16 +366,16 @@ export const FEEDS: Readonly<Record<NetworkId, Feed>> = {
   },
   oldenburg: {
     network: "oldenburg",
-    // Nahverkehr ganz Deutschlands, 275 MB, nur etwa 30 Tage gültig; der einzige Feed für Oldenburg ohne Konto (ADR 0055)
-    location: { kind: "url", url: "https://download.gtfs.de/germany/nv_free/latest.zip" },
+    // Bus und Bahn in ganz Deutschland, 285 MB, nur etwa 30 Tage gültig; der einzige Feed für Oldenburg ohne Konto (ADR 0055)
+    location: { kind: "url", url: "https://download.gtfs.de/germany/free/latest.zip" },
     bbox: NETWORKS.oldenburg.bbox,
     stopIds: "feed",
-    // im Zuschnitt nur Busse (gemessen 2026-12-29); Züge stehen bei gtfs.de in einem anderen Feed
-    modes: { "3": "bus" },
+    // im Zuschnitt nur Busse und Züge (gemessen 2026-12-29)
+    modes: { "2": "bahn", "3": "bus" },
     // der Feed kennzeichnet Bedarfsverkehr nicht an der Route
     isDemandRoute: () => false,
     // CC BY 4.0, Quelle laut gtfs.de: DELFI e.V.
-    source: (opts) => sourceOf("oldenburg", opts, "Fahrplandaten Nahverkehr Deutschland"),
+    source: (opts) => sourceOf("oldenburg", opts, "Fahrplandaten Deutschland"),
   },
 };
 

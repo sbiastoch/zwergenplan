@@ -66,7 +66,7 @@ function readMeta(dir: string, url: string): FeedMeta | undefined {
   }
 }
 
-/** Gilt samt Lesen des ZIP; der Feed für Oldenburg hat 275 MB */
+/** Gilt samt Lesen des ZIP; der Feed für Oldenburg hat 285 MB */
 const TIMEOUT_MS = 15 * 60_000;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

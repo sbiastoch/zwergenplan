@@ -511,8 +511,10 @@ describe("extractTimetable: VRR-Feed (Plan 0039, E4)", () => {
 
 /** gtfs.de: eigene IDs, zwei Steige eines Halts, ein Steig ohne Halt, einer im Umland, einer außerhalb des Netzes */
 const OLDENBURG_TEXTS = {
-  routes: ["route_id,agency_id,route_short_name,route_long_name,route_type", 'r1,1,"308",,3'].join("\n"),
-  trips: ["route_id,service_id,trip_id", "r1,di,308-0900", "r1,di,308-0930"].join("\n"),
+  routes: ["route_id,agency_id,route_short_name,route_long_name,route_type", 'r1,1,"308",,3', 'r2,2,"RS30",,2'].join(
+    "\n",
+  ),
+  trips: ["route_id,service_id,trip_id", "r1,di,308-0900", "r1,di,308-0930", "r2,di,RS30-0940"].join("\n"),
   stops: [
     "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station",
     '75ac,"Oldenburg Lappan",53.1435,8.2145,1,',
@@ -521,6 +523,7 @@ const OLDENBURG_TEXTS = {
     '2a,"Oldenburg Hauptbahnhof",53.1441,8.2228,,',
     '3a,"Wahnbek Schule",53.2101,8.2701,,80ff',
     '4a,"Bremen Hauptbahnhof",53.0831,8.8138,,90aa',
+    '5a,"Oldenburg-Wechloy",53.1499,8.1722,,95bb',
   ].join("\n"),
   calendar: [
     "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date",
@@ -535,6 +538,8 @@ const OLDENBURG_TEXTS = {
     "308-0900,09:55:00,09:55:00,4a,3,,",
     "308-0930,09:30:00,09:30:00,3a,0,,",
     "308-0930,09:45:00,09:45:00,1b,1,,",
+    "RS30-0940,09:40:00,09:40:00,2a,0,,",
+    "RS30-0940,09:44:00,09:44:00,5a,1,,",
   ].join("\n"),
 };
 
@@ -544,7 +549,7 @@ describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
     fetchedAt: new Date("2026-12-29T10:00:00Z"),
     validFrom: "2026-12-26",
     validTo: "2027-01-25",
-    download: "https://download.gtfs.de/germany/nv_free/latest.zip",
+    download: "https://download.gtfs.de/germany/free/latest.zip",
   });
   const run = (stops = OLDENBURG_TEXTS.stops, stopTimes = OLDENBURG_TEXTS.stopTimes) =>
     extractTimetable(gtfsTables({ ...OLDENBURG_TEXTS, stops, stopTimes }), {
@@ -559,11 +564,13 @@ describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
       "feed:oldenburg:2a:2a",
       "feed:oldenburg:75ac:1a",
       "feed:oldenburg:75ac:1b",
+      "feed:oldenburg:95bb:5a",
       "feed:umland:80ff:3a",
     ]);
     expect(t.trips.map((trip) => [trip.route, trip.mode, stopIds(t, trip)])).toEqual([
       ["308", "bus", ["feed:oldenburg:75ac:1a", "feed:oldenburg:2a:2a", "feed:umland:80ff:3a"]],
       ["308", "bus", ["feed:umland:80ff:3a", "feed:oldenburg:75ac:1b"]],
+      ["RS30", "bahn", ["feed:oldenburg:2a:2a", "feed:oldenburg:95bb:5a"]],
     ]);
   });
 
@@ -579,7 +586,7 @@ describe("extractTimetable: Feed ohne DHID (Plan 0084, E2)", () => {
   it("nennt DELFI und gtfs.de mit dem Stand des Feeds", () => {
     expect(oldenburgSource).toMatchObject({
       attribution: "DELFI e.V., aufbereitet von gtfs.de",
-      title: "Fahrplandaten Nahverkehr Deutschland vom 28.12.2026",
+      title: "Fahrplandaten Deutschland vom 28.12.2026",
       license: "CC BY 4.0",
     });
   });

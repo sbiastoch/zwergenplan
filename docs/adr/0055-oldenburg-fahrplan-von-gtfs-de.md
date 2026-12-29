@@ -12,7 +12,7 @@ Oldenburg (Oldb) braucht einen eigenen Fahrplan. Geprüft am 2026-12-29:
 
 - **Connect** (Verkehrsverbünde in Niedersachsen und Bremen) verlangt eine Registrierung. Der Datensatz wird laut Anbieter meist täglich neu berechnet. Gültigkeit, Halt-IDs, Züge, Bedarfsverkehr und Lizenz stehen nicht auf den offenen Seiten. Die Nutzungsbedingungen (Stand 29.01.2024) erlauben nur eigene Zwecke, keine Weitergabe; ob ein Auszug im öffentlichen Repo damit vereinbar ist, ist offen.
 - **DELFI auf opendata-oepnv.de** antwortet zwar ohne Anmeldung, die Beschreibung erlaubt den Download aber nur registrierten Nutzern.
-- **gtfs.de, „Nahverkehr“, freie Fassung:** feste URL, CC BY 4.0, aus den DELFI-Daten. ZIP 275 MB, `stop_times.txt` 1,4 GB. Gültig jeweils etwa 30 Tage. Eigene Halt-IDs (`75ac`) ohne Gemeinde, mit `parent_station`.
+- **gtfs.de, Gesamtfeed, freie Fassung:** feste URL, CC BY 4.0, aus den DELFI-Daten, Bus und Bahn. ZIP 285 MB, `stop_times.txt` 1,4 GB. Gültig jeweils etwa 30 Tage. Eigene Halt-IDs (`75ac`) ohne Gemeinde, mit `parent_station`.
 
 Die Wegzeit-Tabelle liest bisher aus der DHID, welcher Halt in der Stadt liegt (`de:<kreis>:`) und welche Steige zusammengehören (die ersten drei Teile).
 
@@ -21,7 +21,7 @@ Die Wegzeit-Tabelle liest bisher aus der DHID, welcher Halt in der Stadt liegt (
 1. **Quelle ist gtfs.de.** Namensnennung „DELFI e.V., aufbereitet von gtfs.de“, CC BY 4.0, wie überall mit dem Hinweis „abgewandelt“. Den Feed liest nur `pnpm pipeline oepnv --netz oldenburg`, von Hand. CI und Nachtlauf laden ihn nie.
 2. **Eigene Halt-IDs im Auszug.** `Feed.stopIds: "feed"` schreibt `feed:<region>:<Halt>:<Steig>`. Die Region gilt je Halt: die, in deren bbox einer seiner Steige liegt, sonst `umland`. Je Steig bestimmt, zerfiele ein Halt am Rand in zwei. `areaId` bleibt unverändert, `cityPrefixes` kennt zusätzlich `feed:<region>:`. Eine DHID bilden wir nie nach.
 3. **Stadt heißt hier „in der Region-bbox“.** Am Rand bekommen auch Orte des Umlands eine Wegzeit statt „außerhalb“. Das ist richtig gerechnet, nur großzügiger. Für das Entdecken gilt weiter `territory`.
-4. **Vorerst keine Züge.** Der Nahverkehrs-Feed enthält sie nicht. In der Stadt halten sie nur am Hauptbahnhof und in Wechloy; beide verbindet am Stichtag zwischen 8:30 und 10:30 Uhr nur die RS30 (gemessen im freien Regionalzug-Feed von gtfs.de). Diesen Feed (9 MB, dieselbe Lizenz) oder den Gesamtfeed (285 MB) kann man später ergänzen, ohne Konto.
+4. **Züge sind dabei.** gtfs.de teilt nach Nah-, Regional- und Fernverkehr; wir nehmen den Gesamtfeed (285 statt 275 MB), also eine Quelle statt zweier. Im Auszug stehen RS3, RS30 und RE18. Was im Netz nur einen Halt hat (RE1, IC), fällt von selbst weg.
 5. **Das Netz heißt `oldenburg`.** Die ID steht in Adressen, Speicher und Pfaden und ist dauerhaft. Der VBN reicht nach Bremen, also in ein zweites Bundesland mit eigenen Ferien; `vbn` stünde dann für das falsche Gebiet.
 
 ## Konsequenzen

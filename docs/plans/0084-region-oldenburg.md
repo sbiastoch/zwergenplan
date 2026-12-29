@@ -21,7 +21,6 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 
 - Nachbarorte (Rastede, Bad Zwischenahn, Wardenburg, Hatten) und Bremen.
 - Sammelkalender-Adapter für Oldenburg (ADR 0049: kein Code für eine einzelne Website).
-- Bahnlinien im Fahrplan (E2).
 
 ## Ausgangslage (geprüft 2026-12-29)
 
@@ -54,10 +53,11 @@ Der Nutzer am 29.12.2026: „Richte Oldenburg ein.“ Oldenburg war seit Oktober
 
 Er ist als einziger ohne Konto zu haben. Der DELFI-Link antwortet zwar auch ohne Anmeldung, die Beschreibung verlangt sie aber; daran halten wir uns.
 
-- **Namensnennung:** „DELFI e.V., aufbereitet von gtfs.de“, Titel „Fahrplandaten Nahverkehr Deutschland vom …“, CC BY 4.0. `sourceOf` bekommt dafür einen optionalen Titel.
+- **Namensnennung:** „DELFI e.V., aufbereitet von gtfs.de“, Titel „Fahrplandaten Deutschland vom …“, CC BY 4.0. `sourceOf` bekommt dafür einen optionalen Titel.
 - **Halt-IDs:** `cityPrefixes` erkennt Stadthalte an `de:<kreis>:`. Der Feed hat keine DHID, und eine nachgebaute wäre falsch. Deshalb schreibt der Auszug für dieses Netz `feed:<region>:<parent_station>:<Steig>`, für Halte ganz außerhalb jeder Region-bbox `feed:umland:…`. `areaId` bleibt, wie es ist: Die ersten drei Teile sind der Halt. `cityPrefixes` liefert je Region zusätzlich `feed:<region>:`. Der Schalter ist `Feed.stopIds: "dhid" | "feed"`.
 - **Folge:** Stadthalt heißt in Oldenburg „in der Region-bbox“, nicht „in der Stadtgrenze“. Am Rand bekommen so auch Ofen, Wahnbek oder Tungeln eine Wegzeit statt „außerhalb“. Das ist richtig gerechnet und schadet niemandem.
-- **Vorerst keine Züge:** In der Stadt halten sie nur am Hauptbahnhof und in Wechloy. gtfs.de bietet sie in einem eigenen freien Feed an (ADR 0055, Punkt 4).
+- **Züge** (Nutzerentscheid 2026-12-29): Statt des Nahverkehrs-Feeds nehmen wir den Gesamtfeed von gtfs.de (ADR 0055, Punkt 4).
+- **Erneuern und GTFS als zentrale Quelle** bearbeitet eine andere Session (Nutzer, 2026-12-29).
 - **Kurze Gültigkeit:** Der freie Feed reicht immer nur etwa 30 Tage. `timetableWarnings` warnt 14 Tage vorher, der Auszug will also alle zwei bis vier Wochen erneuert werden. Eine Warnung sperrt nichts. Ob Connect dauerhaft besser wäre, ist offen (O1). Der Wechsel ist dann ein anderer Eintrag in `FEEDS`.
 - **Sommerferien:** Niedersachsen hat vom 08.07. bis 18.08.2027 frei. Etwa vom 7. bis 24. Juli enthält der Feed keinen Schul-Dienstag, `pickServiceDay` bricht dann ab. Nur das Erneuern scheitert, der alte Auszug bleibt; Anfang Juli einmal erneuern.
 - **Warum doch gtfs.de:** ADR 0011 verwarf es wegen Größe und 30 Tagen, weil es für Nürnberg den VGN-Feed gab. Hier gibt es ohne Konto keinen anderen. Gemessen: der ganze Lauf gut eine Minute, Spitze gut 4 GB RSS, mit dem vorhandenen Code. Streaming ist nicht nötig.
@@ -79,8 +79,8 @@ Wie Düsseldorf (Plan 0078, Schritte 5 und 6). Der Modus `live` von Entdecken un
 1. **Netz, Region, Fahrplan, unsichtbar** (dieser Branch). Auszug mit `pnpm pipeline oepnv --netz oldenburg`, Fixture `tests/fixtures/netze/oldenburg/fahrplan.json` (mit `feed:`-IDs), `pnpm schema:export`, README, Skill, `docs/architecture.md`, Hilfetext der CLI, `docs/ideas.md`, ADR 0055. `MAX_BYTES_PER_CELL` startet vorläufig mit den Werten von `vrr`. Prüfen mit `pnpm verify`, `pnpm e2e:local --affected --smoke`, `pnpm size`, `/arch-review`.
 2. **Katalog:** Entdecken mit `region=oldenburg`, `bootstrap=true`, erst `trocken` auf dem Branch, dann Güte, dann `live` auf `main` (Skill, Abschnitt 6).
 3. **Erster Nachtlauf** von Hand mit größerem Budget (`netz=oldenburg`, `budget_min=90`, `timeout=130`), am selben Tag wie Schritt 2, denn ab dann nimmt der Zeitplan das Netz mit normalem Budget mit. Danach jede Nacht. `MAX_BYTES_PER_CELL.oldenburg` mit den echten Orten nachmessen.
-4. **Messen:** `pnpm pipeline guete` zweimal bestanden (ADR 0051), Bilder an den Nutzer.
-5. **Freischalten** nach seiner Zustimmung: `isPublic: true`, `publicSince`, Texte. Dazu gehören `share-pages.ts` („aus dem Fahrplan des VGN“, schon für Düsseldorf zu eng) und die Städtezahl in `e2e/netze.spec.ts` und `e2e/onboarding.spec.ts`.
+4. **Messen:** `pnpm pipeline guete` bestanden (ADR 0051), Bilder an den Nutzer.
+5. **Freischalten** (Nutzerentscheid 2026-12-29: „zügig und pragmatisch live“): `isPublic: true`, `publicSince`, Texte. Dazu gehören `share-pages.ts` („aus dem Fahrplan des VGN“, schon für Düsseldorf zu eng) und die Städtezahl in `e2e/netze.spec.ts` und `e2e/onboarding.spec.ts`.
 
 ## Tests
 

@@ -89,7 +89,7 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
     holidays: "DE-NI",
     transitSource: {
       attribution: "DELFI e.V., aufbereitet von gtfs.de",
-      url: "https://gtfs.de/de/feeds/de_nv/",
+      url: "https://gtfs.de/de/feeds/de_full/",
       license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.de",
     },
