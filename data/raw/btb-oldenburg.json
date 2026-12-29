@@ -143,7 +143,7 @@
    "inputHash": "72bbae023d6bc43f2bc6e93148b22ad3c27649769fa759f87f9ae7881f5799a3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T21:25:58+01:00",
+   "checkedAt": "2026-12-29T22:23:22+01:00",
    "changedAt": "2026-12-29T21:25:58+01:00",
    "read": {
     "whole": "2026-12-29T21:25:58+01:00",
@@ -187,8 +187,8 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 9,
+      "maxMonths": 15
      },
      "availability": {
       "status": "frei",
@@ -220,8 +220,8 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 9,
+      "maxMonths": 15
      },
      "availability": {
       "status": "frei",
@@ -253,8 +253,8 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 0,
-      "maxMonths": 12
+      "minMonths": 9,
+      "maxMonths": 15
      },
      "availability": {
       "status": "frei",
@@ -286,7 +286,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 12,
+      "minMonths": 15,
       "maxMonths": 36
      },
      "availability": {
@@ -319,7 +319,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 0,
+      "minMonths": 9,
       "maxMonths": 36
      },
      "availability": {
@@ -352,7 +352,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 12,
+      "minMonths": 15,
       "maxMonths": 36
      },
      "availability": {
@@ -385,7 +385,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 12,
+      "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
@@ -418,7 +418,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 0,
+      "minMonths": 9,
       "maxMonths": 36
      },
      "availability": {
@@ -451,7 +451,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 12,
+      "minMonths": 18,
       "maxMonths": 36
      },
      "availability": {
@@ -484,7 +484,7 @@
      "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
      "category": "bewegung",
      "age": {
-      "minMonths": 0,
+      "minMonths": 9,
       "maxMonths": 36
      },
      "availability": {
@@ -502,27 +502,27 @@
      }
     }
    ],
-   "inputHash": "414accd058cdad8de901bdf2eccafc2d380f0b92dbb1df91f977a4e03551d74c",
+   "inputHash": "b284c1e41a0a430f8ccabbee539f96e57c2e060f0574f174089578feba93b382",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T21:25:58+01:00",
-   "changedAt": "2026-12-29T21:25:58+01:00",
+   "checkedAt": "2026-12-29T22:23:22+01:00",
+   "changedAt": "2026-12-29T22:23:22+01:00",
    "read": {
-    "whole": "2026-12-29T21:25:58+01:00",
-    "excerpt": "bdd6d8c0a1eaaf6b",
+    "whole": "2026-12-29T22:23:22+01:00",
+    "excerpt": "941d227b6fc5c33a",
     "lines": "_FSARswB7KFTbaJ1EMl3w_fAtwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFklSUbQ7kfA6hIORl1JaPaV8SR1j8vA1eGpod6pSUbQ7kfA6hIOywENvytsEcaIj8vA1eGpod6pSUbQ7kfA6hIOIrAledaV8SR1j8vA1eGpod6pSUbQ7kiVIgyape1CF6aV8SR1j8vA1eGpod6pSUbQ7kokJ0azpe1CF6tsEcaIj8vA1eGpod6pSUbQ7kiVIgyaLdE_WHaV8SR1j8vA1eGpod6pSUbQ7kRKUzxJmWmAOotsEcaIj8vA1eGpod6pSUbQ7kNJiHb8mzCuT0tsEcaIj8vA1eGpod6pSUbQ7kwsEGbVmzCuT0aV8SR1j8vA1eGpod6pSUbQ7kRKUzxJm5oqMPaV8SR1j8vA1eGpod6pSUbQ7k0s5iFtNaFl40tsEcaIj8vA1eGpod6pSUbQ7ks3aslFE_cdNvtsEcaIj8vA1eGpod6pSUbQ7k91AI2YE_cdNvaV8SR1j8vA1eGpod6pSUbQ7ks3aslFaqIZmraV8SR1j8vA1eGpod6pSUbQ7kokJ0az1_kYCLtsEcaIj8vA1eGpod6pglZTWySUbQ7khJBLFl",
     "days": "5-11",
     "at": [
-     "4-17",
-     "4-11,18-23",
-     "4-11,24-29",
-     "4-11,30-35",
-     "4-11,36-41",
-     "4-11,42-47",
-     "4-11,78-83",
-     "4-11,84-89",
-     "4-11,90-95",
-     "4-11,96-101"
+     "4-17,102-104",
+     "4-11,18-23,102-104",
+     "4-11,24-29,102-104",
+     "4-11,30-35,102-104",
+     "4-11,36-41,102-104",
+     "4-11,42-47,102-104",
+     "4-11,78-83,102-104",
+     "4-11,84-89,102-104",
+     "4-11,90-95,102-104",
+     "4-11,96-104"
     ],
     "other": {
      "ab-3": "48-77"
