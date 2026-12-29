@@ -188,34 +188,62 @@
      "keepIds": {
       "2027-01-14T17:00:00+01:00": "u1rh6i3r"
      }
+    },
+    {
+     "providerId": "vhs-fuerth",
+     "venueId": "vhs-fuerth",
+     "title": "Familien-Wohlfühl-Yoga (NAMASTE)",
+     "summary": "Gemeinsames Yoga für Familien mit spielerischen Elementen, Atem- und Dehnübungen; Eltern und Kinder machen zusammen mit. Ein Alter für die Kinder nennt die Ausschreibung nicht.",
+     "topics": [
+      "bewegung"
+     ],
+     "format": "einmalig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
+     "sourceUrl": "https://www.vhs-fuerth.de/p/gesellschaft-junge-vhs/junge-vhs-477-CAT-KAT26",
+     "category": "bewegung",
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über „In den Warenkorb“; Platzangabe fehlt"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-22T17:00"
+       }
+      ]
+     }
     }
    ],
-   "inputHash": "65a1e4446f99ba142fcd0866c01c771bb4b14872a9d7964ccd1c5aa89821629b",
+   "inputHash": "85200de563554e07432a8a7c4ab48cbd1a1b80316d20b4243aae835523920cf2",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "changedAt": "2026-12-29T09:57:20+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-29T09:57:20+01:00",
     "excerpt": "a739bdc9756244c9",
     "lines": "XLGIspwB7KFTBhy4pa1HBzraoxS9C1ylsMpQylsMpQiLd0TOGVgeJ9nKknuyR9KlFebWzsKTmDYKWU0PNV5Ma4ayc_CfqxaCa4ayc_wf9fh1SyJ3d9TgUZZhTgdAhWOsNmCH1uhL0chWi6P0M_3qJ7wewL98l0hxy2PD76uHnT2Opg9pjn6sY44kn0xyz7h2GVgeJ9ul7FHQL72h06r46HgPPSqbxpmmkUL_yONWnuQiG5uAXPGNWaBx6qFFKLksyc-8YPx0X6so78koSXQIkoSXQIoYtEQt_dS6ZOPWZ7gQ9tMBMp_Bpk3eX7eoqfQiG5uAQHc0gNj-o-Wa8_oCgV1CTKME-8YPx0CXCFhfkoSXQIkoSXQIoYtEQt_dS6ZOrmKn7F9tMBMp_Bpk3ez10RJPQiG5uAQHc0gNj-o-Wa8_oCgVEQ35y8-8YPx0k3EyofkoSXQIkoSXQIoYtEQt_dS6ZOm8Ax-kWZQzAiqie_OFX7eoqfQiG5uALvoBYLj-o-Wa8_oCgVDcEUu7-8YPx0kffcbwkoSXQIkoSXQIoYtEQt_dS6ZO--eAS3xk43ehaJkhc7k_UOAfF-pHJIQiG5uAbil7fUVI5dsDZ8kuy_-8YPx0g5VMHTkoSXQIkoSXQIoYtEQt_dS6ZOkhHhqjxk43ehEphGNzvo6k38F-pHJIQiG5uAbil7fUnIBzT9gDOYVt-8YPx0q2OKm1koSXQIkoSXQIoYtEQt_dS6ZO3abC6tpGoF2XWpRMjBBCIujYX2YlnsQiG5uAooHnT_xRdW1XFW8gbuz9OAFk-8YPx0QPJMYNkoSXQIkoSXQIoYtEQt_dS6ZOI4kO7x4UaDN1WpRMjBvom0iDX7eoqfQiG5uA0kLUiUJP7gvp_y83dq-8YPx0K-QoPokoSXQIkoSXQIoYtEQt_dS6ZOdh_amqaJkhc7Px8RIskOEGLxQiG5uA6_bLNldT74ZLWPvxTxNkqKrz-8YPx06tvByIkoSXQIkoSXQIoYtEQt_dS6ZO1aUpRnM6uiMMM6uiMMM6uiMM9iT88NGWZAHp9iT88Njbce0oDhAHUDDhAHUD_a-CsyR6QU5h8M6UUCR6QU5hn5i3x_R6QU5hzTsojohb8YqoR6QU5hKSN0D-8M6UUCKSN0D-n5i3x_KSN0D-FLxCAzhb8YqoKSN0D--3rM__8M6UUC-3rM__n5i3x_-3rM__gaZy7yhb8Yqo-3rM__v4zuPP8M6UUCv4zuPPn5i3x_v4zuPPNEA3SQhb8Yqov4zuPP9yHTuM------",
     "days": "37,51,66,81,97,112,127,143,157",
     "at": [
-     "50-60",
-     "80-90"
+     "50-64",
+     "80-94",
+     "141-155"
     ],
     "other": {
      "ab-3": "65-79,95-140",
-     "ohne-kind": "35-45,141-170",
+     "ohne-kind": "35-49,156-170",
      "kein-kinderangebot": "171"
     },
     "details": {
-     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301": "DLtsrXng",
-     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302": "ay0nLA8G",
-     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303": "5PQziyN_"
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-112-bis-212-jahre/262-16301": "0vwQ5q4C",
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-3-bis-4-jahre/262-16302": "EwjyZ0wF",
+     "https://www.vhs-fuerth.de/kurs/gesellschaft-junge-vhs/junge-vhs/eltern-kind-turnen-alter-2-bis-3-jahre/262-16303": "gmcWcx3W"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
   }
  }
 }

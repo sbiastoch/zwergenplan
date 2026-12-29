@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "warteliste",
-      "note": "Kurse aktuell ausgebucht. Anmeldung für die Warteliste per E-Mail an fsj@atv1873frankonia.de, Wunschtag nennen."
+      "note": "Kurse aktuell ausgebucht."
      },
      "schedule": {
       "kind": "weekly",
@@ -40,7 +40,7 @@
    "inputHash": "9816a32cae99bf0ac9a61572b4ed2363a3ea9aaa8e4b789aedbb3ca7be2a25ff",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

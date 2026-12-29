@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -61,7 +61,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -97,7 +97,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -133,7 +133,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -169,7 +169,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anmeldeformular per E-Mail an musikschule.nuernberg@stadt.nuernberg.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -187,7 +187,7 @@
    "inputHash": "a0adef8422beadcccefc20116297e5e67f88a34fd63d7660a5feac1410ec6366",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",

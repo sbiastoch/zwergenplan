@@ -54,7 +54,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anfrage per Mail: Kita.fz-julienstrasse-nuernberg@elkb.de"
+      "note": "Kontakt auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -118,7 +118,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung bei Julia K., Tel. 0177 7989334"
+      "note": "Kontakt auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -184,7 +184,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Anmeldung bei Julia K., Tel. 0177 7989334"
+      "note": "Kontakt auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -200,7 +200,7 @@
    "inputHash": "f8a56c152fc65254ec6d7f2a9c292dd632918b5e934ccf3c42288a98095331fe",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -521,7 +521,7 @@
    "inputHash": "ea417ca76b4f93e4212b172a7ff57d4dfdcbecb7357c02fc5efab8571f765528",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -834,7 +834,7 @@
    "inputHash": "d0b4c5470c1248ccc736b878afc7c47e40120d0b35bb059b54d42155d6f9f907",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"

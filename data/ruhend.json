@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:29:35+01:00",
+  "generatedAt": "2026-12-29T09:59:01+01:00",
   "entries": [
     {"id":"0f4tob3x","key":"musication-musikgarten--musikgarten-mittwoch-15-30-uhr-18-monate-3-jahre-20260930t1530--musication-musikgarten","providerId":"musication-musikgarten","venueId":"musication-musikgarten","title":"Musikgarten Mittwoch 15:30 Uhr (18 Monate–3 Jahre)","format":"kurs","age":{"minMonths":18,"maxMonths":36},"restingSince":"2026-12-10T17:06:21+01:00","horizonTo":"2027-04-01","starts":["2026-12-16T15:30:00+01:00","2026-12-23T15:30:00+01:00","2027-01-13T15:30:00+01:00","2027-01-20T15:30:00+01:00","2027-01-27T15:30:00+01:00"]},
     {"id":"0tzigmma","key":"fbs-nuernberg--milchzeit-offener-treff-fuer-stillen-und-milchernaehrung--fbs-nuernberg","providerId":"fbs-nuernberg","venueId":"fbs-nuernberg","title":"MilchZeit offener Treff für Stillen und Milchernährung, Mittwoch 9:00","format":"regelmaessig","restingSince":"2026-12-25T09:14:12+01:00","horizonTo":"2027-04-16","starts":["2027-01-13T09:00:00+01:00","2027-01-27T09:00:00+01:00","2027-02-17T09:00:00+01:00","2027-03-03T09:00:00+01:00","2027-03-17T09:00:00+01:00"]},

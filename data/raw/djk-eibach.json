@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anfrage per E-Mail an turnen@djk-eibach.de oder hertelu-djkeibach@email.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -57,7 +57,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Anfrage per E-Mail an turnen@djk-eibach.de oder hertelu-djkeibach@email.de"
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -73,7 +73,7 @@
    "inputHash": "5de6b79edf2d25567ec0f815b6e17d792fc3cca03ff49ace3de23acf36b2284d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

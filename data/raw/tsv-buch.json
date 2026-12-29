@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzanzeige. Schnuppern nach Absprache, Ansprechpartnerin Katharina Düngfelder (0176-67220174)."
+      "note": "Keine Platzanzeige."
      },
      "schedule": {
       "kind": "weekly",
@@ -41,7 +41,7 @@
    "inputHash": "224385346a49422eb4a7d604eb13e09a747510edd97785c4ccf4876db6139e99",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

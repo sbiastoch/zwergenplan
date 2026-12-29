@@ -25,7 +25,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe. Fragen an Saskia Schmidt, Telefon 0911 46206406 oder zwergenaufstand@feg-nuernberg.de"
+      "note": "Keine Platzangabe."
      },
      "schedule": {
       "kind": "weekly",
@@ -42,7 +42,7 @@
    "inputHash": "588175144dcfe4188bdc35c922ff8e90646a21fe61bbe1872560018a56a0065f",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-10-29T08:35:39+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",

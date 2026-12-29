@@ -6,7 +6,7 @@
    "inputHash": "f546f8709067d75301b2e26f75d634ce794607746f43a820a6293a2462d57fff",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "emptySince": "2026-12-28T10:23:17+01:00",
    "read": {
@@ -256,7 +256,7 @@
    "inputHash": "2e8a6eea203121ea9ec098fb8b17e4744fd0c69126b9d124d115ac1d273fbc0e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T10:23:17+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -308,7 +308,7 @@
    "inputHash": "17af403a4dac04a1965030c2eb0609b85a14631f89cb9a49a56f23a9c3ecdb85",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -344,7 +344,7 @@
      "category": "krabbel-spielgruppen",
      "availability": {
       "status": "unbekannt",
-      "note": "Infos und Auskunft über das Gemeinsame Büro, Tel. 0911 - 80 30 44"
+      "note": "Kontakt auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -360,7 +360,7 @@
    "inputHash": "f3925b729b190518cf827a12ede71ea052ec7fd1f2468438bb493d56989acc22",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
@@ -563,7 +563,7 @@
    "inputHash": "ca1affb51b561bab2dfce4c0f3379b9ac8c113fe031742850a8a65d0678a92fd",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "sources": [
     "evtermine"

@@ -24,7 +24,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "9 freie Plätze laut Detailseite; Anmeldung über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de"
+      "note": "9 freie Plätze laut Detailseite"
      },
      "schedule": {
       "kind": "weekly",
@@ -65,7 +65,7 @@
      },
      "availability": {
       "status": "ausgebucht",
-      "note": "ausgebucht; Anfragen über Kursverwaltung, Tel. 0911-540554764 oder schwimmen@post-sv.de"
+      "note": "ausgebucht"
      },
      "schedule": {
       "kind": "weekly",
@@ -89,7 +89,7 @@
    "inputHash": "aaf31467e0e021090108a82dbbcbec68b9fc624c2bf258ae4ad03c7f6051115d",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -130,7 +130,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite"
+      "note": "Platz frei laut Kurstabelle"
      },
      "schedule": {
       "kind": "weekly",
@@ -171,7 +171,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "Platz frei laut Kurstabelle; Anmeldung über Kursverwaltung (schwimmen@post-sv.de) bzw. Detailseite"
+      "note": "Platz frei laut Kurstabelle"
      },
      "schedule": {
       "kind": "weekly",
@@ -195,7 +195,7 @@
    "inputHash": "9e1a76510e7d7498b3ce219d0a57d1ad51bef5671212ce0bb73e8bef01ea7a3e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -222,7 +222,7 @@
    "inputHash": "8c8b9aeca75d8bdd93534846ef02bf06f9a139b16b1f4e163022e99d6baa8fbf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-10-27T09:00:54+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -513,7 +513,7 @@
    "inputHash": "3393fe0c4fdc3b8ec007a88bd5862d0aa83424883d8b4408223c948826ddd5e7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T14:14:22+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
@@ -561,7 +561,7 @@
      },
      "availability": {
       "status": "unbekannt",
-      "note": "Keine Platzangabe. Probetraining über das Onlineformular auf der Seite oder per Mail an traumtaenzer@post-sv.de vereinbaren."
+      "note": "Keine Platzangabe."
      },
      "schedule": {
       "kind": "weekly",
@@ -577,7 +577,7 @@
    "inputHash": "327d938bf1e292cb55bdc9c4ced311f94015c5df3d9c3b10220fcf7e2517d0be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-28T22:27:46+01:00",
+   "checkedAt": "2026-12-29T09:57:20+01:00",
    "changedAt": "2026-12-28T09:08:48+01:00",
    "read": {
     "whole": "2026-12-28T14:14:22+01:00",
