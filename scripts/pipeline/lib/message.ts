@@ -53,7 +53,7 @@ export interface Question {
 /** Was die letzte Lesung über ein Angebot weiß, ohne das, was Code setzt; auch einen unklaren Ort (ADR 0057) setzt er */
 const knownLine = (reading: Reading, index: number, isUnclear: (venueId: string) => boolean) =>
   `${keyOf(index)} ${JSON.stringify(reading.events[index], (key, value) =>
-    ["providerId", "sourceUrl", "url", "via", "keepIds", "openEnd", "movingTo"].includes(key) ||
+    ["providerId", "sourceUrl", "url", "via", "keepIds", "openEnd", "movingTo", "verdict"].includes(key) ||
     (key === "venueId" && isUnclear(value))
       ? undefined
       : value,

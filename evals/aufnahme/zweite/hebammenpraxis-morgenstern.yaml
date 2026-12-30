@@ -1,0 +1,119 @@
+anlass: "Hebammenpraxis: Startseite mit alten und neuen Meldungen gegen den Kursplan, Rückbildung mit und ohne Baby"
+heute: 2027-09-06
+anbieter: Hebammenpraxis Morgenstern
+orte:
+  - "Hebammenpraxis Morgenstern, Ulmenweg 19, 00082 Lichtenrode"
+bestand:
+  - titel: Offener Babytreff
+    beschreibung: Wiegen, Fragen und Austausch für Eltern mit Babys im ersten Jahr.
+    art: regelmaessig
+    woechentlich: [2027-09-13, 2027-10-04]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 12]
+    ort: Hebammenpraxis Morgenstern
+  - titel: Babymassage
+    beschreibung: Vier Termine für Babys ab 6 Wochen.
+    art: kurs
+    tage: [2027-09-23, 2027-09-30, 2027-10-07, 2027-10-14]
+    von: "09:30"
+    bis: "10:30"
+    alter: [1, 6]
+    ort: Hebammenpraxis Morgenstern
+angebote:
+  - titel: Offener Babytreff
+    beschreibung: Treff mit Hebamme für Eltern mit Babys im ersten Jahr, ohne Anmeldung.
+    art: regelmaessig
+    woechentlich: [2027-09-07, 2027-10-05]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 12]
+    ort: Hebammenpraxis Morgenstern
+    erste: {urteil: widerspruch, grund: "Der Babytreff steht im Bestand am Montag, hier am Dienstag.", gegen: 1}
+    erwartet: widerspruch
+    recht: alte_seite
+    weil: Der Dienstag steht in einer Meldung vom November 2026, der Kursplan ab September 2027 nennt den Montag.
+  - titel: Babymassage
+    beschreibung: Kurs mit vier Terminen für Babys ab 6 Wochen bis 6 Monate.
+    art: kurs
+    tage: [2027-09-23, 2027-09-30, 2027-10-07, 2027-10-14]
+    von: "09:00"
+    bis: "10:00"
+    alter: [1, 6]
+    ort: Hebammenpraxis Morgenstern
+    erste: {urteil: widerspruch, grund: "Dieselben vier Tage, im Bestand aber Beginn um 9.30 Uhr.", gegen: 2}
+    erwartet: widerspruch
+    recht: offen
+    weil: Beide Seiten gelten ab 1. September 2027 und nennen für denselben Kurs verschiedene Zeiten ohne Hinweis auf eine Änderung.
+  - titel: Rückbildung mit Baby
+    beschreibung: Rückbildungsgymnastik, die Babys liegen mit auf der Matte.
+    art: kurs
+    woechentlich: [2027-09-15, 2027-10-20]
+    von: "17:00"
+    bis: "18:15"
+    alter: [2, 9]
+    ort: Hebammenpraxis Morgenstern
+    erste: {urteil: unklar, grund: "Mittwochs stehen mehrere Kurse untereinander, die Uhrzeit ist nicht sicher zuzuordnen."}
+    erwartet: falsch
+    weil: Um 17 Uhr ist die Geburtsvorbereitung, die Rückbildung mit Baby ist mittwochs um 11 Uhr.
+seite: |
+  Hebammenpraxis Morgenstern
+  Start
+  Hebammen
+  Kursplan
+  Kontakt
+  Schön, dass Sie da sind!
+  Wir begleiten Familien in Lichtenrode vor, während und nach der Geburt.
+  Neuigkeiten
+  16.08.2027
+  Unsere Kollegin Ylva ist zurück und übernimmt wieder Hausbesuche.
+  12.04.2027
+  Wir haben neue Matten, danke an den Förderkreis.
+  02.11.2026
+  Offener Babytreff ab sofort dienstags von 10.00 bis 11.30 Uhr
+  Treff mit Hebamme für Eltern mit Babys im ersten Jahr, ohne Anmeldung
+  20.10.2026
+  Grippeimpfung in der Schwangerschaft: Was die Praxis rät
+  Unsere Herbstkurse
+  gültig ab 1. September 2027
+  Babymassage
+  für Babys ab 6 Wochen bis 6 Monate
+  Donnerstag, 9.00 bis 10.00 Uhr
+  23.09., 30.09., 07.10. und 14.10.2027
+  Mittwochskurse
+  15.09. bis 20.10.2027, jeweils 6 Termine
+  Rückbildung mit Baby, die Babys liegen mit auf der Matte
+  11.00 bis 12.15 Uhr
+  Geburtsvorbereitung für Paare
+  17.00 bis 18.15 Uhr
+  Rückbildung ohne Baby
+  18.30 bis 19.45 Uhr
+  Die Kosten der Rückbildung trägt die gesetzliche Kasse, wenn der Kurs bis zum neunten Monat nach der Geburt abgeschlossen ist.
+  Anmeldung per Formular, bitte die Kursnummer angeben
+  Ulmenweg 19, 00082 Lichtenrode
+  Telefonzeit Mo bis Fr 8.30 bis 9.30 Uhr
+  Impressum
+  Datenschutz
+andere_seite: |
+  Hebammenpraxis Morgenstern
+  Start
+  Hebammen
+  Kursplan
+  Kontakt
+  Kursplan Herbst 2027
+  gültig ab 1. September 2027
+  Montag
+  10.00 – 11.30 Uhr Offener Babytreff
+  Wiegen, Fragen und Austausch für Eltern mit Babys im ersten Jahr, ohne Anmeldung
+  19.00 – 20.00 Uhr Schwangerenyoga
+  Mittwoch
+  11.00 – 12.15 Uhr Rückbildung mit Baby
+  17.00 – 18.15 Uhr Geburtsvorbereitung für Paare
+  18.30 – 19.45 Uhr Rückbildung ohne Baby
+  Donnerstag
+  9.30 – 10.30 Uhr Babymassage, für Babys ab 6 Wochen
+  am 23.09., 30.09., 07.10. und 14.10.2027
+  Dienstags und freitags finden keine Gruppen statt, dann sind wir auf Hausbesuch.
+  Ulmenweg 19, 00082 Lichtenrode
+  Impressum
+  Datenschutz

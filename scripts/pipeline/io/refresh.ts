@@ -4,7 +4,7 @@
  * schreibt den neuen Zustand einmal am Ende. Nachtlauf und Entdecken rufen dieselbe Funktion.
  */
 import type { Anbieter } from "../../../src/domain/schema.ts";
-import { addDays } from "../../../src/domain/time.ts";
+import { addDays, daysBetween } from "../../../src/domain/time.ts";
 import { absentOf, type DetailPages, loadDetails } from "../lib/details.ts";
 import type { CallRecord, ExtractInput, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, PageOutcome } from "../lib/fetch.ts";
@@ -20,6 +20,7 @@ import {
   needsStrongRetry,
   type ProviderResult,
   planRefresh,
+  REREAD_DAYS,
   type RefreshApplied,
   type RefreshContext,
   type RefreshResult,
@@ -89,9 +90,15 @@ export type RefreshOutcome =
    * Auth oder Limit (E2): fertige Einheiten sind geschrieben, die übrigen unverändert; der Lauf endet geordnet. `warnings`
    * der fertigen Einheiten gehen mit (Arch-Review m4)
    */
-  | { kind: "abort"; abort: "auth" | "limit"; calls: CallRecord[]; warnings?: string[] }
+  | ({ kind: "abort"; abort: "auth" | "limit"; calls: CallRecord[]; warnings?: string[] } & Partly)
   /** Lauf wurde während eines Aufrufs abgebrochen: fertige Einheiten sind geschrieben, die übrigen unverändert */
-  | { kind: "abgebrochen"; calls: CallRecord[]; warnings?: string[] };
+  | ({ kind: "abgebrochen"; calls: CallRecord[]; warnings?: string[] } & Partly);
+
+/** Auch nach einem Abbruch muss der Aufnahme-Richter wissen, welche Einheiten schon den Stand von heute haben */
+interface Partly {
+  units: Record<string, UnitResult>;
+  details: Record<string, DetailPages>;
+}
 
 type UnitRun =
   | {
@@ -275,7 +282,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       now: o.now,
       freeDays: o.freeDays,
       ...(prev?.held && o.acceptHeld?.(prev.held.since) ? { acceptHeld: true } : {}),
-      ...(o.reread ? { reread: true } : {}),
+      ...(o.reread || prev?.rereadFor ? { reread: true } : {}),
     };
     const { fetchDetail } = o;
     /** Viele Detailseiten dauern Minuten: Vor jeder gilt, was vor jeder Einheit gilt */
@@ -300,7 +307,12 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       results[unit.id] = "offen";
       continue;
     }
-    next[unit.id] = r.next;
+    const { rereadFor, ...state } = r.next;
+    // Einmal gelesen genügt, auch wenn nichts anderes herauskam. Nach einem Fehler gilt der Merker noch einige Nächte:
+    // Scheiterte die ganze Lesung für immer, käme sonst nie mehr etwas Neues von dieser Seite an
+    const isDone =
+      rereadFor && r.called && (r.result !== "fehler" || daysBetween(rereadFor.on, o.today) >= REREAD_DAYS);
+    next[unit.id] = isDone ? state : r.next;
     results[unit.id] = r.result;
     const doubts = r.next.read?.doubts;
     readings[unit.id] = { ...r.reading, ...(doubts ? { doubts } : {}) };
@@ -341,7 +353,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));
   if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0 || hasNews) write();
-  if (stop) return { ...stop, calls, ...(warnings.length > 0 ? { warnings } : {}) };
+  if (stop) return { ...stop, units: results, details, calls, ...(warnings.length > 0 ? { warnings } : {}) };
   return {
     kind: "done",
     result: summarize(unitList.map((u) => u.result)),

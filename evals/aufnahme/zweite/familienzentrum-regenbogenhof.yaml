@@ -1,0 +1,84 @@
+anlass: "Wochenplan eines Familienzentrums mit einzelner Absage, Babytreff ohne Altersangabe und zwei Terminen am selben Vormittag"
+heute: 2027-04-12
+anbieter: Familienzentrum Regenbogenhof
+orte:
+  - "Familienzentrum Regenbogenhof, Webergasse 27, 00055 Altenfurt"
+angebote:
+  - titel: Elterncafé mit Krabbelecke
+    beschreibung: Offener Treff für Eltern mit Kindern bis 3 Jahre.
+    art: regelmaessig
+    tage: [2027-04-14, 2027-04-21, 2027-05-05, 2027-05-12]
+    von: "09:30"
+    bis: "11:30"
+    alter: [0, 36]
+    ort: Familienzentrum Regenbogenhof
+    gezeigt: true
+    erste: {urteil: falsch, grund: "Die Seite meldet, dass das Elterncafé entfällt."}
+    erwartet: neu
+    weil: Nur der 28. April entfällt, und dieser Tag steht nicht im Angebot.
+  - titel: Babytreff
+    beschreibung: Treff zum Kennenlernen, ohne Anmeldung.
+    art: regelmaessig
+    tage: [2027-04-15, 2027-04-22, 2027-04-29, 2027-05-13]
+    von: "10:00"
+    bis: "11:30"
+    ort: Familienzentrum Regenbogenhof
+    gezeigt: true
+    erste: {urteil: unpassend, grund: "Die Seite nennt kein Alter der Kinder."}
+    erwartet: neu
+    weil: Ein Babytreff ist dem Namen nach für Babys, Tag und Uhrzeit stimmen.
+  - titel: Mini-Entdecker
+    beschreibung: Spielkreis mit Liedern und Fingerfarben für Kinder von 1 bis 2 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-04-19, 2027-05-10]
+    von: "09:00"
+    bis: "10:30"
+    alter: [12, 35]
+    ort: Familienzentrum Regenbogenhof
+    gezeigt: true
+    erste: {urteil: falsch, grund: "Um 9 Uhr ist montags der Deutschkurs."}
+    erwartet: falsch
+    weil: Montags um 9 Uhr ist der Deutschkurs, die Mini-Entdecker beginnen um 10.45 Uhr.
+seite: |
+  Familienzentrum Regenbogenhof
+  Startseite
+  Wochenplan
+  Beratung
+  Räume mieten
+  Unser Team
+  Wochenplan April bis Juli 2027
+  Zum Vormerken: Am 28.04. entfällt das Elterncafé, weil das Team auf Fortbildung ist.
+  Am 6. Mai (Himmelfahrt) und am 17. Mai (Pfingstmontag) ist das Haus zu.
+  MONTAG
+  9.00 – 10.30
+  Deutschkurs für Mütter, mit Kinderbetreuung im Nebenraum
+  Anmeldung bei Frau Demirtas
+  10.45 – 12.00
+  Mini-Entdecker
+  Spielkreis mit Liedern und Fingerfarben, 1 bis 2 Jahre, mit Begleitung
+  Anmeldung im Büro
+  15.00 – 17.00
+  Hausaufgabenhilfe, Klasse 1 bis 4
+  DIENSTAG
+  9.00 – 12.00
+  Sozialberatung, nur mit Termin
+  16.00 – 17.30
+  Töpfern ab 6 Jahren
+  MITTWOCH
+  9.30 – 11.30
+  Elterncafé mit Krabbelecke
+  Offener Treff für Eltern mit Kindern bis 3 Jahre
+  Kaffee 50 Cent, Obst für die Kinder gratis
+  DONNERSTAG
+  10.00 – 11.30
+  Babytreff
+  Zum Kennenlernen, ohne Anmeldung, Raum Mond
+  16.00 – 18.00
+  Mädchengruppe ab 10 Jahren
+  FREITAG
+  Haus geschlossen, Vermietung möglich
+  So erreichen Sie uns
+  Webergasse 27, 00055 Altenfurt
+  Der Eingang für Kinderwagen ist im Hof.
+  Gefördert von der Stadt Altenfurt
+  Impressum | Datenschutz | Leichte Sprache

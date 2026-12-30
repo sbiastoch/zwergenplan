@@ -1,0 +1,104 @@
+anlass: "Hallenplan mit Kürzeln: Beschreibung der Gruppen oben, Tag und Uhrzeit weit unten in einer Tabelle"
+heute: 2027-02-08
+anbieter: Turnverein Birkenau 1908
+orte:
+  - "Turnhalle Birkenau, Schulgasse 14, 00031 Birkenau"
+angebote:
+  - titel: Eltern-Kind-Turnen, Gruppe 2
+    beschreibung: Klettern, Rutschen und Balancieren für Kinder von 2 bis 3 Jahren mit einem Elternteil.
+    art: regelmaessig
+    woechentlich: [2027-02-15, 2027-03-15]
+    von: "16:15"
+    bis: "17:15"
+    alter: [24, 36]
+    ort: Turnhalle Birkenau
+    erste: {urteil: unklar, grund: "Es gibt zwei Gruppen mit fast gleichem Namen, die Zuordnung der Uhrzeit ist nicht sicher."}
+    erwartet: neu
+    weil: ELKI 2 steht im Hallenplan am Montag um 16.15 Uhr, die Legende löst das Kürzel auf.
+  - titel: Windelflitzer
+    beschreibung: Bewegungslandschaft für Kinder von 10 bis 18 Monaten mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-02-18, 2027-03-18]
+    von: "10:15"
+    bis: "11:15"
+    alter: [10, 18]
+    ort: Turnhalle Birkenau
+    erste: {urteil: unklar, grund: "Im Hallenplan stehen nur Kürzel, der Donnerstag ist nicht eindeutig."}
+    erwartet: falsch
+    weil: WIFL ist donnerstags um 9.00 Uhr, um 10.15 Uhr ist die Seniorengymnastik.
+  - titel: Krabbelturnen
+    beschreibung: Erste Bewegungsspiele auf Matten für Babys ab 6 Monaten, bis sie laufen.
+    art: regelmaessig
+    woechentlich: [2027-02-16, 2027-03-16]
+    von: "09:30"
+    bis: "10:15"
+    alter: [6, 14]
+    ort: Turnhalle Birkenau
+    gezeigt: true
+    erste: {urteil: falsch, grund: "Beim Krabbelturnen nennt die Seite weder Tag noch Uhrzeit."}
+    erwartet: neu
+    weil: Das Kürzel KRAB steht im Hallenplan am Dienstag von 9.30 bis 10.15 Uhr.
+  - titel: Purzelbande
+    beschreibung: Turnen an Geräten und Bewegungsspiele in der Gruppe.
+    art: regelmaessig
+    woechentlich: [2027-02-17, 2027-03-17]
+    von: "15:00"
+    bis: "16:00"
+    alter: [24, 60]
+    ort: Turnhalle Birkenau
+    gezeigt: true
+    erwartet: unpassend
+    weil: Die Purzelbande ist für Kinder von 3 bis 5 Jahren und ohne Eltern.
+seite: |
+  TV Birkenau 1908 e. V.
+  Verein
+  Abteilungen
+  Hallenplan
+  Mitglied werden
+  Kontakt
+  Abteilung Kinderturnen
+  Bei uns turnen über 140 Kinder. Eine Schnupperstunde ist immer frei, danach ist die Mitgliedschaft nötig.
+  Unsere Gruppen
+  Krabbelturnen (KRAB)
+  Erste Bewegungsspiele auf Matten für Babys ab 6 Monaten, bis sie sicher laufen
+  Leitung: Hedda Brüning
+  Windelflitzer (WIFL)
+  Bewegungslandschaft für Kinder von 10 bis 18 Monaten mit Begleitung
+  Leitung: Hedda Brüning
+  Eltern-Kind-Turnen, Gruppe 1 (ELKI 1)
+  Für Kinder von 18 Monaten bis 2 Jahren mit einem Elternteil
+  Leitung: Tilo Wachs
+  Eltern-Kind-Turnen, Gruppe 2 (ELKI 2)
+  Klettern, Rutschen und Balancieren für Kinder von 2 bis 3 Jahren mit einem Elternteil
+  Leitung: Tilo Wachs
+  Purzelbande (PURZ)
+  Turnen an Geräten und Bewegungsspiele, 3 bis 5 Jahre
+  Die Eltern warten bitte draußen.
+  Leitung: Svenja Ohm
+  Was brauchen wir?
+  Bequeme Kleidung und Gymnastikschläppchen oder Stoppersocken. Bitte nichts in der Halle essen.
+  Fragen an kinderturnen (at) tv-birkenau.example
+  Hallenplan Turnhalle Birkenau
+  gültig ab 1. Februar 2027
+  Zeit | Gruppe | Hallenteil
+  Montag
+  15.00–16.00 | ELKI 1 | A
+  16.15–17.15 | ELKI 2 | A
+  16.15–17.45 | Geräteturnen Mädchen | B
+  18.00–19.30 | Volleyball Jugend | A+B
+  Dienstag
+  9.30–10.15 | KRAB | A
+  10.30–11.30 | Rückenfit | A
+  17.00–18.30 | Handball E-Jugend | A+B
+  Mittwoch
+  15.00–16.00 | PURZ | A
+  16.00–17.00 | Kindertanz ab 6 | A
+  Donnerstag
+  9.00–10.00 | WIFL | A
+  10.15–11.15 | Seniorengymnastik | A
+  19.00–21.00 | Badminton | A+B
+  In den Osterferien (22.03. bis 02.04.) bleibt die Halle geschlossen.
+  Turnhalle Birkenau, Schulgasse 14, 00031 Birkenau
+  Satzung
+  Impressum
+  Datenschutz

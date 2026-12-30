@@ -1,71 +1,55 @@
 /**
  * Pflege bekannter Anbieter (Plan 0049, E2, E4, E5), reine Logik: Vergleichsstand, simulierter Nachtlauf über den
- * Ertragsbeweis einer Kandidatenseite, Abdeckung (`coveredBy`), Ergebnis, Reihenfolge, Ruhezeit, Zustand und Bericht.
- * Erkundung und Auswahl der Kandidaten stehen in `lib/site-crawl.ts`, Abruf und Extraktion in `io/pflege.ts`.
- *
- * Neue IDs sind kein Beleg für Neues (`assignIds` vergibt im Zweifel eine neue): „neu“ heißt deshalb, dass kein
- * Angebot des Vergleichsstands mit ähnlichem Titel und passenden Terminen existiert, bewusst lockerer als die
- * Zuordnung der IDs.
+ * Ertragsbeweis einer Kandidatenseite, Ergebnis aus den Urteilen, Reihenfolge, Ruhezeit, Zustand und Bericht.
+ * Erkundung und Auswahl der Kandidaten stehen in `lib/site-crawl.ts`, Abruf und Extraktion in `io/pflege.ts`. Ob ein
+ * Angebot neu ist, entscheidet der Aufnahme-Richter (Plan 0096).
  */
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { haversineMeters } from "../../../src/domain/geo.ts";
-import { type Anbieter, Offer, type OffersFile, type Provider, type Session } from "../../../src/domain/schema.ts";
-import {
-  addDays,
-  berlinIsoDate,
-  berlinKey,
-  daysBetween,
-  formatGermanDate,
-  isoWeekday,
-} from "../../../src/domain/time.ts";
+import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
+import { addDays, berlinIsoDate, daysBetween, formatGermanDate } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
 import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
-import type { ProviderRaw, UnitState } from "./raw.ts";
-import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
-import { unitsOf } from "./units.ts";
+import type { ProviderRaw, UnitState, Verdict } from "./raw.ts";
+import { eventUnits } from "./refresh.ts";
+import { unitIdOf, unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
+import { eventsIn, isAdmitted } from "./verdicts.ts";
 import { asRead } from "./wording.ts";
 
 /** Eine Einheit fällt aus dem Vergleichsstand, wenn sie seit so vielen Kalendertagen `dauerhaft` scheitert (E2, Ziel 3) */
 const DURABLE_MIN_DAYS = 2;
 /** Ruhezeit geprüfter Kandidaten (E4): 8 Wochen */
 const REST_DAYS = 56;
-/** Orte anderer Anbieter in diesem Umkreis zählen für `fremder-anbieter` (E2) */
-const NEIGHBOR_RADIUS_M = 100;
-/** Orts-`hint` an einer `termine`-Seite (E5): Eine neue Seite hätte ihn nicht, die Pflege berichtet nur */
-const ORTS_HINT = /weglassen|nur termine an/i;
-/** Ergebnisse mit Ruhezeit; `fehler` kommt im nächsten Lauf wieder, `anhaengen` steht danach im Katalog */
-const RESTING: ReadonlySet<PflegeErgebnis> = new Set([
-  "deckungsgleich",
-  "ohne-ertrag",
-  "abgeschnitten",
-  "fremder-anbieter",
-  "budget",
-]);
+/** Was beiden Instanzen unklar blieb, bekommt früher einen neuen Versuch (Plan 0096, P4a) */
+const RETRY_DAYS = 28;
+/** Ruhe je Ergebnis; `fehler` kommt im nächsten Lauf wieder, `anhaengen` steht danach im Katalog */
+const REST: Readonly<Partial<Record<PflegeErgebnis, number>>> = {
+  deckungsgleich: REST_DAYS,
+  "ohne-ertrag": REST_DAYS,
+  abgeschnitten: REST_DAYS,
+  "fremder-anbieter": REST_DAYS,
+  budget: REST_DAYS,
+  unklar: RETRY_DAYS,
+};
 
 type Programm = Anbieter["programme"][number];
 
 /** G3 (E3): höchstens so viele angehängte Seiten je Anbieter und je Lauf */
 export const MAX_APPEND_PER_PROVIDER = 3;
 export const MAX_APPEND_PER_RUN = 20;
+/** So viele selbst angehängte Seiten trägt ein Anbieter zugleich (Plan 0096, P5) */
+export const MAX_AUTO_PAGES = 10;
+/** So lange zählt eine angehängte Seite, von der nichts gezeigt wird */
+const IDLE_AUTO_DAYS = 56;
 
-/**
- * N4 (Nachtrag 3): Anbieter mit einem `hint` an einer Terminseite werden angehängt, mit Vermerk im Commit und im
- * Issue, oder nur berichtet wie beim Orts-`hint`. Entschieden nach Schritt F, Trockenlauf 1: N4 = 2 (Gugelrund,
- * Rückbildung ohne Kind), also „bericht“ (Schritt G, Nachtrag 6).
- */
-export type TermineHintsModus = "anhaengen" | "bericht";
-export const TERMINE_HINTS: TermineHintsModus = "bericht";
-
-/**
- * N3 (b) (Plan 0049, Nachtrag 3, Schritt E; Nachtrag 4): ein zweiter Beweis nach `ohne-ertrag`. Aus: Im Trockenlauf
- * läuft er als Schatten und zählt nicht (`zweiterVersuch`, Einträge mit `schatten` in `anhaengen.json`); live läuft er
- * nicht. An: Er läuft immer, und sein Ergebnis zählt. Entschieden nach der Abnahme D2: an (Nachtrag 5). Zurück auf
- * aus nach Schritt F, Trockenlauf 1 (Nachtrag 6): Die Anhänge erst im zweiten Versuch waren 0 von 2 richtig
- * (Gugelrund, Rückbildung ohne Kind), die Regel von Schritt F verlangt dafür 90 %.
- */
-export const PFLEGE_WIEDERHOLEN: boolean = false;
+/** Angehängte Seiten, die zählen: Eine tote oder leere nähme sonst für immer einer neuen den Platz */
+export const livingAutoPages = (p: Pick<Anbieter, "programme">, raw: ProviderRaw | undefined, today: string): number =>
+  p.programme.filter((g) => {
+    if (g.auto === undefined) return false;
+    const unit = raw?.units[unitIdOf(g)];
+    return daysBetween(g.auto, today) < IDLE_AUTO_DAYS || eventUnits(eventsIn(unit).filter(isAdmitted), today) > 0;
+  }).length;
 
 /** Scheitert seit mindestens `DURABLE_MIN_DAYS` Kalendertagen (Europe/Berlin) dauerhaft */
 const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string): boolean =>
@@ -193,168 +177,25 @@ export function simulateNight(o: {
   };
 }
 
-const futureStarts = (o: Offer, today: string) => o.sessions.filter((s) => berlinIsoDate(s.start) >= today);
-/**
- * Wochentag und Uhrzeit (Europe/Berlin), etwa „3 1000“. `berlinKey` ist `20261216T1000`; bis Nachtrag 6 nahm der
- * Ausschnitt nur die Minute, und „Mi 15:00“ galt als abgedeckt durch „Mi 9:00“ (Korrektur S).
- */
-const slot = (start: string) => `${isoWeekday(berlinIsoDate(start))} ${berlinKey(start).slice(9)}`;
-
-/**
- * Abgedeckt (E2): ein Angebot aus `pool` mit ähnlichem Kerntitel (`sameCoreTitle` oder `similarTitle`) und gleichem
- * erstem künftigem Beginn, mindestens 50 % gleichen künftigen Beginnzeiten oder gleichem Wochentag und gleicher
- * Uhrzeit des ersten künftigen Termins. Der Aufrufer wählt den Pool (eigener Anbieter bzw. Nachbarn).
- */
-export function coveredBy(offer: Offer, pool: readonly Offer[], today: string): Offer | undefined {
-  const mine = futureStarts(offer, today);
-  const first = mine[0];
-  if (!first) return undefined;
-  const starts = mine.map((s) => Date.parse(s.start));
-  return pool.find((other) => {
-    if (!sameCoreTitle(offer.title, other.title) && !similarTitle(offer.title, other.title)) return false;
-    const theirs = futureStarts(other, today);
-    const theirFirst = theirs[0];
-    if (!theirFirst) return false;
-    if (Date.parse(theirFirst.start) === starts[0]) return true;
-    const set = new Set(theirs.map((s) => Date.parse(s.start)));
-    if (starts.filter((t) => set.has(t)).length * 2 >= starts.length) return true;
-    return theirs.some((s) => slot(s.start) === slot(first.start));
-  });
+/** Urteil über ein gelesenes Angebot der Kandidatenseite, für Bericht und Commit-Text */
+export interface Judged {
+  title: string;
+  kind: Verdict["kind"];
+  /** Begründung der Instanz, die entschied */
+  reason?: string;
+  /** Eine nötige Instanz lief nicht */
+  open?: true;
 }
 
-const WEEKDAY_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] as const;
-const clock = (instant: string) => {
-  const k = berlinKey(instant);
-  return `${k.slice(9, 11)}:${k.slice(11, 13)}`;
-};
-/** „Di 10:00–12:00“ */
-const windowText = (s: Session) =>
-  `${WEEKDAY_SHORT[isoWeekday(berlinIsoDate(s.start)) - 1]} ${clock(s.start)}–${clock(s.end)}`;
-const within = (inner: Session, outer: Session) =>
-  Date.parse(outer.start) <= Date.parse(inner.start) && Date.parse(inner.end) <= Date.parse(outer.end);
-
-/** Erstes Terminpaar an einem gemeinsamen künftigen Tag, bei dem ein Zeitfenster das andere enthält */
-function containedPair(offer: Offer, other: Offer, today: string): [Session, Session] | undefined {
-  const theirs = new Map<string, Session[]>();
-  for (const s of futureStarts(other, today)) {
-    const day = berlinIsoDate(s.start);
-    theirs.set(day, [...(theirs.get(day) ?? []), s]);
-  }
-  for (const x of futureStarts(offer, today))
-    for (const y of theirs.get(berlinIsoDate(x.start)) ?? []) if (within(x, y) || within(y, x)) return [x, y];
-  return undefined;
-}
-
-/**
- * Überschneidung (Nachtrag 6, B): ein Angebot aus `own`, das wahrscheinlich dieselbe Gruppe aus einer anderen Quelle
- * ist, ohne sie abzudecken. Gleiche Kategorie, gleicher Ort (wenn beide einen haben), ähnlicher Titel wie in
- * `coveredBy` ohne widersprechende Kennung, verträgliches Alter, und an einem gemeinsamen künftigen Tag enthält ein
- * Zeitfenster das andere (ET „Di 10:30–11:30“ in der Website „Di 10:00–12:00“). Nur teilweise überlappende oder
- * angrenzende Fenster sind Parallelgruppen im Takt und zählen nicht; die Kategorie trennt Kurse, deren Titel nur den
- * Wochentag teilen (`similarTitle` zählt ihn als Schlüsselwort).
- */
-export function overlapOf(offer: Offer, own: readonly Offer[], today: string): Offer | undefined {
-  return own.find(
-    (other) =>
-      other.category === offer.category &&
-      (offer.venueId === undefined || other.venueId === undefined || offer.venueId === other.venueId) &&
-      (sameCoreTitle(offer.title, other.title) || similarTitle(offer.title, other.title)) &&
-      !conflictingLabels(offer.title, other.title) &&
-      compatibleAge(offer.age, other.age) &&
-      containedPair(offer, other, today) !== undefined,
-  );
-}
-
-export interface Verdict {
-  ergebnis: Extract<PflegeErgebnis, "anhaengen" | "deckungsgleich" | "fremder-anbieter" | "ohne-ertrag">;
-  grund?: string;
-  /** neue Angebote (nicht abgedeckt, künftiger Termin, ab höchstens 36 Monaten) */
-  neu: Offer[];
-  /** beim Nachbarn abgedeckte Angebote */
-  fremd: Array<{ offer: Offer; by: Offer }>;
-  /** `deckungsgleich` wegen einer Überschneidung mit einem eigenen Angebot (Nachtrag 6, B): nur berichten */
-  ueberschneidung?: true;
-}
-
-/**
- * Ergebnis des Ertragsbeweises (E2). `relevant` ist `isRelevant` über den Text der Einheit. Neue Angebote neben
- * fremden ergeben `anhaengen`; nur fremde `fremder-anbieter` (sonst stünde dasselbe Angebot unter zwei Anbietern).
- */
-export function judgeProof(o: {
-  candidate: readonly Offer[];
-  own: readonly Offer[];
-  neighbors: readonly Offer[];
-  relevant: boolean;
-  today: string;
-  /**
-   * Die Extraktion des Kandidaten fand künftige Termine (`status: ok`). Ohne eigene Angebote heißt das: Der Build hat
-   * alle mit bestehenden Seiten vereinigt, der Kandidat ist deckungsgleich, nicht ohne Ertrag.
-   */
-  extracted?: boolean;
-}): Verdict {
-  const valid = o.candidate.filter((x) => futureStarts(x, o.today).length > 0 && (x.age?.minMonths ?? 0) <= 36);
-  if (valid.length === 0 && o.candidate.length === 0 && o.extracted)
-    return { ergebnis: "deckungsgleich", grund: "mit bestehenden Seiten vereinigt", neu: [], fremd: [] };
-  if (valid.length === 0)
-    return { ergebnis: "ohne-ertrag", grund: "kein Angebot mit künftigem Termin", neu: [], fremd: [] };
-  const open = valid.filter((x) => !coveredBy(x, o.own, o.today));
-  if (open.length === 0) return { ergebnis: "deckungsgleich", neu: [], fremd: [] };
-  const fremd: Verdict["fremd"] = [];
-  const neu: Offer[] = [];
-  for (const x of open) {
-    const by = coveredBy(x, o.neighbors, o.today);
-    if (by) fremd.push({ offer: x, by });
-    else neu.push(x);
-  }
-  if (neu.length > 0 && !o.relevant)
-    return { ergebnis: "ohne-ertrag", grund: "kein Kleinkindbezug im Text", neu: [], fremd };
-  // Nachtrag 6, B: eine Überschneidung hält die ganze Seite zurück, denn ein Anhang brächte alle ihre Angebote mit
-  for (const x of neu) {
-    const by = overlapOf(x, o.own, o.today);
-    const pair = by && containedPair(x, by, o.today);
-    if (by && pair)
-      return {
-        ergebnis: "deckungsgleich",
-        grund: `Überschneidung: „${clean(x.title, 80)}“ ${windowText(pair[0])} neben „${clean(by.title, 80)}“ ${windowText(pair[1])}, zweite Fassung? Von Hand prüfen`,
-        neu,
-        fremd,
-        ueberschneidung: true,
-      };
-  }
-  if (neu.length > 0) return { ergebnis: "anhaengen", neu, fremd };
-  return { ergebnis: "fremder-anbieter", grund: `abgedeckt bei ${fremd[0]?.by.providerId}`, neu: [], fremd };
-}
-
-/** Andere Anbieter mit einem Ort in höchstens `NEIGHBOR_RADIUS_M` (E2, `fremder-anbieter`) */
-export function neighborIds(provider: Anbieter, catalog: readonly Provider[]): Set<string> {
-  const out = new Set<string>();
-  for (const p of catalog) {
-    if (p.id === provider.id || p.role !== "anbieter") continue;
-    if (p.venues.some((v) => provider.venues.some((w) => haversineMeters(v.geo, w.geo) <= NEIGHBOR_RADIUS_M)))
-      out.add(p.id);
-  }
-  return out;
-}
-
-/** Orts-`hint` an einer `termine`-Seite (E5): Kandidaten nur im Bericht */
-export const ortsHint = (provider: Anbieter): boolean =>
-  provider.programme.some((g) => g.use === "termine" && g.hint !== undefined && ORTS_HINT.test(g.hint));
-
-/**
- * Hinweise (`hint`) an den Terminseiten des Anbieters (S1-Messung): Sie gelten nur für ihre Seite. Eine neue Seite
- * hätte sie nicht (etwa „nur Kurse mit Baby; Rückbildung ist ohne Kind“), deshalb nennt der Bericht sie bei jedem
- * „würde anhängen“ für die Abnahme je Seite (Ziel 2).
- */
-export const termineHints = (provider: Anbieter): string[] => [
-  ...new Set(provider.programme.flatMap((g) => (g.use === "termine" && g.hint ? [g.hint] : []))),
-];
-
-/** Grund, warum die Pflege einen Anbieter nur berichtet und nichts anhängt (E5, N4), sonst `undefined` */
-export function reportOnly(provider: Anbieter, termine: TermineHintsModus = TERMINE_HINTS): string | undefined {
-  if (ortsHint(provider)) return "Orts-hint an einer Terminseite: Ort von Hand prüfen";
-  if (termine === "bericht" && termineHints(provider).length > 0)
-    return "Hinweis an einer Terminseite: Seite von Hand prüfen";
-  return undefined;
+/** Ergebnis der Seite aus den Urteilen (Plan 0096, P4): ein neues Angebot genügt zum Anhängen */
+export function outcomeOf(judged: readonly Judged[]): { ergebnis: PflegeErgebnis; grund?: string } {
+  const has = (...kinds: Array<Judged["kind"]>) => judged.some((j) => kinds.includes(j.kind));
+  if (has("neu")) return { ergebnis: "anhaengen" };
+  if (judged.some((j) => j.open)) return { ergebnis: "fehler", grund: "zweite Instanz nicht gelaufen" };
+  if (has("unklar", "widerspruch")) return { ergebnis: "unklar", grund: "auch die zweite Instanz blieb unsicher" };
+  if (has("vorhanden")) return { ergebnis: "deckungsgleich", grund: "kein neues Angebot" };
+  if (has("fremd")) return { ergebnis: "fremder-anbieter", grund: "Angebote anderer Veranstalter" };
+  return { ergebnis: "ohne-ertrag", grund: "kein passendes Angebot" };
 }
 
 const FOLLOW_LABEL = /^\s*(weiter\b|nächste\b|naechste\b|mehr termine|ältere\b|›|»|>)/i;
@@ -383,19 +224,13 @@ export function careOrder(
 }
 
 /**
- * Ruht der Kandidat (E4)? 8 Wochen nach einem Ergebnis mit Ruhezeit, außer der Stand hat sich geändert oder der
- * Anbieter steht in Gruppe 1 (Ersatz nach einem Relaunch, Ziel 3). `fehler` kommt im nächsten Lauf wieder.
- * `anhaengen` ruht nur, wenn der Anbieter jetzt nur berichtet wird (`nurBericht`, Orts-`hint` oder G): Die Seite ist
- * berichtet, nicht angehängt, und käme sonst jede Woche mit neuem Beweis wieder (Nachtrag 6, Arch-Review N6-1,
- * Major 1). Sonst bleibt `anhaengen` ohne Ruhe, denn nach einem Abbruch live steht die Seite nicht im Katalog.
+ * Ruht der Kandidat (E4)? Je Ergebnis unterschiedlich lange (`REST`), außer der Stand hat sich geändert oder der
+ * Anbieter steht in Gruppe 1 (Ersatz nach einem Relaunch, Ziel 3). `anhaengen` ruht nicht, denn nach einem Abbruch
+ * live steht die Seite nicht im Katalog.
  */
-export function inRest(
-  seite: Seite | undefined,
-  o: { stand: string; durable: boolean; today: string; nurBericht?: boolean },
-): boolean {
+export function inRest(seite: Seite | undefined, o: { stand: string; durable: boolean; today: string }): boolean {
   if (!seite || o.durable || seite.stand !== o.stand) return false;
-  if (!RESTING.has(seite.ergebnis) && !(o.nurBericht && seite.ergebnis === "anhaengen")) return false;
-  return daysBetween(seite.geprueft, o.today) < REST_DAYS;
+  return daysBetween(seite.geprueft, o.today) < (REST[seite.ergebnis] ?? 0);
 }
 
 const keyOf = (url: string) => normalizeUrl(canonicalUrl(url) ?? url) ?? url;
@@ -459,10 +294,8 @@ export interface ReportCandidate {
   grund?: string;
   neu: ReadonlyArray<{ title: string; first: string }>;
   hinweise: readonly string[];
-  /** zweiter Beweis nach `ohne-ertrag` (Nachtrag 4, Schritt E) */
-  zweiterVersuch?: { ergebnis: PflegeErgebnis; grund?: string };
-  /** `deckungsgleich` wegen einer Überschneidung (Nachtrag 6, B): steht unter „Nur berichtet“ */
-  ueberschneidung?: true;
+  /** Urteile über die gelesenen Angebote */
+  urteile?: readonly Judged[];
 }
 
 export interface ReportRow {
@@ -477,8 +310,6 @@ export interface ReportRow {
   kandidaten: readonly ReportCandidate[];
   /** Seiten, die seit zwei Tagen dauerhaft scheitern (Ersatz gesucht) */
   ersatzFuer?: readonly string[];
-  /** Grund, warum der Anbieter nur berichtet wird (Orts-`hint`) */
-  nurBericht?: string | undefined;
   /** Fehler der Erkundung selbst */
   fehler?: string;
   /** weitere Hinweise zum Anbieter (G3, G1 rot) */
@@ -490,6 +321,9 @@ function clean(s: string, max = 120): string {
   const t = s.replace(/\s*[\r\n]+\s*/g, " ").replaceAll("@", "(at)");
   return t.length <= max ? t : `${t.slice(0, max - 1)}…`;
 }
+
+/** „falsch: „Titel“ – Grund“ */
+const judgedText = (u: Judged) => `${u.kind}: „${clean(u.title, 80)}“${u.reason ? ` – ${clean(u.reason, 200)}` : ""}`;
 
 /** „n Abrufe (+ m Startseiten)“: Startseiten aus dem Katalog zählen nicht zum Budget (Nachtrag 3) */
 const abrufe = (counted: number, starts: number) => `${counted} Abrufe (+ ${starts} Startseiten)`;
@@ -512,11 +346,10 @@ export function pflegeReport(r: {
   angehaengt?: ReadonlyArray<{ anbieter: string; url: string }>;
 }): string {
   const all = r.rows.flatMap((row) => row.kandidaten.map((k) => ({ row, k })));
-  const proven = all.filter(({ row, k }) => k.ergebnis === "anhaengen" && !row.nurBericht);
+  const proven = all.filter(({ k }) => k.ergebnis === "anhaengen");
   const done = r.angehaengt && new Set(r.angehaengt.map((a) => `${a.anbieter} ${a.url}`));
   const append = done ? proven.filter(({ row, k }) => done.has(`${row.id} ${k.url}`)) : proven;
   const notAppended = done ? proven.filter(({ row, k }) => !done.has(`${row.id} ${k.url}`)) : [];
-  const reported = all.filter(({ row, k }) => k.ueberschneidung || (k.ergebnis === "anhaengen" && row.nurBericht));
   const count = (e: ReportErgebnis) => all.filter(({ k }) => k.ergebnis === e).length;
   const sum = (f: (row: ReportRow) => number) => r.rows.reduce((n, x) => n + f(x), 0);
   const ergebnisse: ReportErgebnis[] = [
@@ -524,6 +357,7 @@ export function pflegeReport(r: {
     "deckungsgleich",
     "fremder-anbieter",
     "ohne-ertrag",
+    "unklar",
     "abgeschnitten",
     "fehler",
     "ruhe",
@@ -557,17 +391,6 @@ export function pflegeReport(r: {
           ...notAppended.map(({ row, k }) => `- ${row.id}: ${k.url} (${k.kind}) – Lauf vorzeitig beendet${first(k)}`),
         ]
       : []),
-    ...(reported.length > 0
-      ? [
-          "",
-          `## Nur berichtet (${reported.length})`,
-          "",
-          ...reported.map(
-            ({ row, k }) =>
-              `- ${row.id}: ${k.url} – ${clean((k.ueberschneidung ? k.grund : row.nurBericht) ?? "", 300)}${first(k)}`,
-          ),
-        ]
-      : []),
     "",
     "## Je Anbieter",
     "",
@@ -575,19 +398,15 @@ export function pflegeReport(r: {
   for (const row of r.rows) {
     lines.push(`### ${row.id}: ${abrufe(row.fetches, row.startAbrufe)}, ${row.kandidaten.length} Kandidaten`, "");
     if (row.fehler) lines.push(`- Fehler: ${clean(row.fehler)}`);
-    if (row.nurBericht) lines.push(`- nur berichtet: ${row.nurBericht}`);
     for (const u of row.ersatzFuer ?? []) lines.push(`- Ersatz für ${u} gesucht (dauerhaft seit zwei Tagen)`);
     for (const u of row.gesperrt) lines.push(`- robots.txt gesperrt: ${u}`);
     for (const u of row.crawlDelay ?? []) lines.push(`- Crawl-delay, nicht abgerufen: ${u}`);
     for (const h of row.hinweise ?? []) lines.push(`- ${clean(h, 300)}`);
     for (const k of row.kandidaten) {
-      const notes = [
-        ...(k.grund ? [clean(k.grund)] : []),
-        ...k.hinweise,
-        ...(k.zweiterVersuch ? [`zweiter Versuch: ${k.zweiterVersuch.ergebnis}`] : []),
-      ].join("; ");
+      const notes = [...(k.grund ? [clean(k.grund)] : []), ...k.hinweise].join("; ");
       lines.push(
         `- ${k.ergebnis}: ${k.url} (${k.kind}${k.browser ? ", Browser" : ""}, ${k.future} künftig)${notes ? ` – ${notes}` : ""}${first(k)}`,
+        ...(k.urteile ?? []).map((u) => `  - ${judgedText(u)}`),
       );
     }
     lines.push("");
@@ -595,8 +414,26 @@ export function pflegeReport(r: {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
-/** Ampel des Pflegelaufs (Nachtrag 3): rot bei jedem vorzeitigen Ende (Abbruch, Limit, Zeitbudget, Bremse), wie beim Entdecken */
-export const pflegeAmpel = (abort: string | undefined): "rot" | "gruen" => (abort ? "rot" : "gruen");
+/** So lange darf ein Anbieter ungepflegt bleiben, bevor ein zu kurzer Lauf auffällt */
+const CARE_DAYS = 21;
+
+/**
+ * Ampel des Pflegelaufs: Reicht Zeit oder Bremse nicht für alle, ist das in Ordnung, solange jeder Anbieter in den
+ * letzten `CARE_DAYS` Tagen dran war (Plan 0096, P5). Wer noch nie dran war, steht im nächsten Lauf vorn.
+ */
+export function pflegeAmpel(o: {
+  abort: string | undefined;
+  participants: readonly string[];
+  /** Zustand nach dem Lauf */
+  gepflegt: ReadonlyArray<{ anbieter: string; datum: string }>;
+  today: string;
+}): "rot" | "gruen" {
+  if (!o.abort) return "gruen";
+  if (!["zeit", "aufrufe", "tokens"].includes(o.abort)) return "rot";
+  const ids = new Set(o.participants);
+  const isLate = o.gepflegt.some((g) => ids.has(g.anbieter) && daysBetween(g.datum, o.today) > CARE_DAYS);
+  return isLate ? "rot" : "gruen";
+}
 
 /**
  * `lauf.json` eines Pflegelaufs (Nachtrag 3): je Anbieter die Zeile des Berichts und die abgerufenen Seiten mit Grund,
@@ -636,8 +473,7 @@ export const PflegeLauf = z.object({
           url: z.string(),
           ergebnis: z.string(),
           grund: z.string().optional(),
-          /** zweiter Beweis nach `ohne-ertrag` (Nachtrag 4, Schritt E) */
-          zweiterVersuch: z.object({ ergebnis: z.string(), grund: z.string().optional() }).optional(),
+          urteile: z.array(z.object({ title: z.string(), kind: z.string(), reason: z.string().optional() })).optional(),
         }),
       ),
       seiten: z.array(LaufSeite),
@@ -648,8 +484,8 @@ export type PflegeLauf = z.infer<typeof PflegeLauf>;
 
 /**
  * `anhaengen.json` eines Pflegelaufs: je Seite, die angehängt würde, Anbieter, Katalogeintrag der Seite und die neuen
- * Angebote. Geschrieben von `io/pflege.ts`, gelesen von der Messung für Ziel 1 (Nachtrag 3, Schritt C). `schatten`:
- * nur der zweite Versuch (Nachtrag 4, Schritt E) hätte angehängt; der Lauf hängt sie nicht an.
+ * Angebote. Geschrieben von `io/pflege.ts`, gelesen von der Messung für Ziel 1 (Nachtrag 3, Schritt C). `schatten`
+ * steht nur in Läufen vor Plan 0096: Erst ein zweiter Versuch hätte die Seite angehängt.
  */
 export const AnhaengenFile = z.array(
   z.object({
@@ -665,75 +501,21 @@ export type AnhaengenFile = z.infer<typeof AnhaengenFile>;
 interface AppendedPage {
   page: Programm;
   neu: ReadonlyArray<{ title: string; first: string }>;
+  urteile?: readonly Judged[] | undefined;
   hinweise: readonly string[];
 }
 
 const PFLEGE_SUBJECT = /^data: Programmseite für (\S+) \((\d+)\)$/;
-/** Zustands-Commit der Pflege: nach dem Lauf (`pflegeStateMessage`) oder nach rotem Budget (`budgetStateMessage`) */
-const STATE_SUBJECT = /^data: Pflege \d{4}-\d{2}-\d{2} \(/;
 
-/** Seite, die die Pflege nicht anhängt, sondern einem Menschen nennt (Nachtrag 6, Review Major 2) */
-export interface Berichtet {
-  anbieter: string;
-  url: string;
-  grund: string;
-}
-
-/**
- * Berichtete Seiten eines Laufs: Kandidaten mit Überschneidung (B) und Kandidaten mit `anhaengen` bei Anbietern, die
- * nur berichtet werden (Orts-`hint`, Hinweis an einer Terminseite, G).
- */
-export function berichteteSeiten(rows: readonly ReportRow[]): Berichtet[] {
-  return rows.flatMap((row) =>
-    row.kandidaten.flatMap((k): Berichtet[] => {
-      if (k.ueberschneidung) return [{ anbieter: row.id, url: k.url, grund: k.grund ?? "Überschneidung" }];
-      if (k.ergebnis === "anhaengen" && row.nurBericht)
-        return [{ anbieter: row.id, url: k.url, grund: row.nurBericht }];
-      return [];
-    }),
-  );
-}
-
-const BERICHTET_LINE = /^Berichtet: (\S+) (\S+) – (.+)$/;
-const oneToken = (t: string) => clean(t, 300).replace(/\s/g, "");
-
-/** Je Seite eine Zeile `Berichtet: <anbieter> <url> – <grund>`; fremder Text einzeilig, gekürzt, `@` entschärft */
-export const berichtetLines = (seiten: readonly Berichtet[]): string[] =>
-  seiten.map((b) => `Berichtet: ${oneToken(b.anbieter)} ${oneToken(b.url)} – ${clean(b.grund, 300)}`);
-
-/** Die `Berichtet:`-Zeilen eines Commit-Texts (Gegenstück zu `berichtetLines`) */
-export function parseBerichtet(text: string): Berichtet[] {
-  return text.split("\n").flatMap((l) => {
-    const m = BERICHTET_LINE.exec(l);
-    return m?.[1] && m[2] && m[3] ? [{ anbieter: m[1], url: m[2], grund: m[3] }] : [];
-  });
-}
-
-/**
- * Die berichteten Seiten aus Commit-Texten, nur aus Zustands-Commits der Pflege (`pflegeStateMessage`,
- * `budgetStateMessage`), in Reihenfolge; fürs Issue und für den Zustands-Commit nach rotem Budget (Arch-Review N6-1,
- * Minor 1)
- */
-export const berichtetAusCommits = (messages: readonly string[]): Berichtet[] =>
-  messages.flatMap((m) => (STATE_SUBJECT.test(m.split("\n")[0] ?? "") ? parseBerichtet(m) : []));
-
-/** Text des Zustands-Commits eines Live-Laufs, mit den berichteten Seiten für das Issue */
-export function pflegeStateMessage(date: string, appended: number, berichtet: readonly Berichtet[]): string {
-  const extra = berichtet.length > 0 ? `, ${berichtet.length} nur berichtet` : "";
-  return [
-    `data: Pflege ${date} (${appended} Seiten angehängt${extra})`,
-    "",
-    ...(berichtet.length > 0 ? [...berichtetLines(berichtet), ""] : []),
-    "Plan 0049, E5 (pnpm pipeline pflege)",
-  ].join("\n");
-}
+/** Text des Zustands-Commits eines Live-Laufs */
+export const pflegeStateMessage = (date: string, appended: number): string =>
+  [`data: Pflege ${date} (${appended} Seiten angehängt)`, "", "Plan 0049, E5 (pnpm pipeline pflege)"].join("\n");
 const pageLine = (g: Programm) => `${g.url} (${g.kind}${g.render === "browser" ? ", Browser" : ""})`;
 
 /**
  * Commit-Text (G4, E3): Betreff `data: Programmseite für <id> (<n>)`, je Seite URL und Art, neue Angebote mit erstem
- * Termin und die Hinweise des Beweises (darunter der Vermerk zu den Hinweisen der Terminseiten, N4). Hat der Anbieter
- * Seiten, die seit zwei Tagen dauerhaft scheitern, nennt er jede mit ihrem `hint` („Ersatz für“), damit ein Mensch den
- * Hinweis übernehmen kann. Fremder Text ist einzeilig, gekürzt, `@` entschärft.
+ * Termin, das Urteil je gelesenem Angebot und die Hinweise des Beweises. Hat der Anbieter Seiten, die seit zwei Tagen
+ * dauerhaft scheitern, nennt er jede („Ersatz für“). Fremder Text ist einzeilig, gekürzt, `@` entschärft.
  */
 export function programmeCommitMessage(o: {
   id: string;
@@ -746,6 +528,7 @@ export function programmeCommitMessage(o: {
     ...o.pages.flatMap((p) => [
       `Seite: ${pageLine(p.page)}`,
       ...p.neu.map((n) => `Neu: „${clean(n.title, 80)}“ ab ${formatGermanDate(berlinIsoDate(n.first))}`),
+      ...(p.urteile ?? []).map((u) => `Urteil: ${judgedText(u)}`),
       ...p.hinweise.map((h) => `Hinweis: ${clean(h, 200)}`),
     ]),
     ...o.ersatz.map((e) => `Ersatz für: ${e.url}${e.hint ? ` (hint: ${clean(e.hint, 200)})` : ""}`),
@@ -763,7 +546,6 @@ export function pflegeIssue(
   o: { repoUrl: string; date: string },
 ): { title: string; body: string } | undefined {
   let pages = 0;
-  const berichtet = berichtetAusCommits(commits.map((c) => c.message));
   const lines = commits.flatMap((c) => {
     const [subject = "", ...rest] = c.message.split("\n");
     const m = PFLEGE_SUBJECT.exec(subject);
@@ -775,44 +557,23 @@ export function pflegeIssue(
       if (l.startsWith("Seite: ")) {
         pages++;
         out.push(`- ${link}: ${clean(l.slice("Seite: ".length), 300)}`);
-      } else if (/^(Neu|Hinweis): /.test(l) && out.length > 0) out.push(`  - ${clean(l, 300)}`);
+      } else if (/^(Neu|Urteil|Hinweis): /.test(l) && out.length > 0) out.push(`  - ${clean(l, 300)}`);
     }
     return out.length > 0 ? [...out, ...ersatz] : [];
   });
-  if (pages === 0 && berichtet.length === 0) return undefined;
-  const extra = berichtet.length > 0 ? `, ${berichtet.length} nur berichtet` : "";
+  if (pages === 0) return undefined;
+  const what = pages === 1 ? "Programmseite" : "Programmseiten";
   return {
-    title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt${extra}`,
+    title: `Pflege ${o.date}: ${pages} ${pages === 1 ? "Seite" : "Seiten"} angehängt`,
     body: [
-      // nur berichtet: keine Einleitung „0 angehängt“ und kein Revert-Hinweis (Arch-Review N6-1, Minor 3)
-      ...(pages > 0
-        ? [
-            `Die Pflege bekannter Anbieter (Plan 0049) hat ${pages} ${pages === 1 ? "Programmseite" : "Programmseiten"} an den Katalog angehängt; die nächste Nacht extrahiert sie:`,
-            "",
-            ...lines,
-            "",
-          ]
-        : ["Die Pflege bekannter Anbieter (Plan 0049) hat keine Seite angehängt.", ""]),
-      ...(berichtet.length > 0
-        ? [
-            `Nur berichtet (von Hand prüfen; anhängen per Skill \`babyevents-nuernberg\` oder \`abgelehnt\` setzen, Plan 0049, Nachtrag 6):`,
-            "",
-            // geparst aus dem Commit-Text: noch einmal entschärft (Arch-Review N6-1, Major 2)
-            ...berichtet.map((b) => `- ${oneToken(b.anbieter)}: ${oneToken(b.url)} – ${clean(b.grund, 300)}`),
-            "",
-          ]
-        : []),
-      ...(pages > 0
-        ? [
-            "Falsch angehängt? `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
-              '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`, ' +
-              "sonst hängt die nächste Pflege sie wieder an. Lief seit dem Commit ein Nachtlauf, danach " +
-              "`pnpm pipeline nightly --build-only`, damit ihre Angebote aus `data/offers.json` verschwinden.",
-          ]
-        : []),
-    ]
-      .join("\n")
-      .trimEnd(),
+      `Die Pflege bekannter Anbieter hat ${pages} ${what} an den Katalog angehängt. Die nächste Nacht liest sie und zeigt, was der Richter aufnimmt; später prüft sie es von selbst nach (Plan 0096). Hier ist nichts zu tun.`,
+      "",
+      ...lines,
+      "",
+      "Soll eine Seite trotzdem weg: `git revert <sha>` des Commits und die Seite in `data/discover/<region>.json` unter " +
+        '`abgelehnt` eintragen: `{ "url": "<Seite>", "anbieter": "<id>", "grund": "<warum>", "datum": "<heute>" }`. ' +
+        "Lief seit dem Commit ein Nachtlauf, danach `pnpm pipeline nightly --build-only`.",
+    ].join("\n"),
   };
 }
 

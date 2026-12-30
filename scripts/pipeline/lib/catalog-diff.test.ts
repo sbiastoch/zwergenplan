@@ -61,7 +61,7 @@ describe("catalogDiff (Plan 0032, E7 G2)", () => {
 });
 
 describe("catalogDiff mit allowProgrammeAppend (Plan 0049, E3: nur der Pflegelauf)", () => {
-  const page = (url: string) => ({ url, kind: "html", use: "termine" });
+  const page = (url: string) => ({ url, kind: "html", use: "termine", auto: "2026-11-01" });
   const p = {
     id: "p",
     role: "anbieter",
@@ -99,14 +99,15 @@ describe("catalogDiff mit allowProgrammeAppend (Plan 0049, E3: nur der Pflegelau
     for (const e of [changed, reordered, removed, renamed]) expect(catalogDiff([p], [e], allow).ok).toBe(false);
   });
 
-  it("Fehler mit Option: Anhang mit hint, request oder fremdem Schlüssel, ohne use: termine", () => {
+  it("Fehler mit Option: Anhang mit hint, request oder fremdem Schlüssel, ohne use: termine oder auto", () => {
     const base = page("https://example.org/b");
     for (const extra of [
       { ...base, hint: "x" },
       { ...base, request: { method: "GET" } },
       { ...base, blocked: "robots.txt" },
       { ...base, use: "verfuegbarkeit" },
-      { url: "https://example.org/b", use: "termine" },
+      { url: "https://example.org/b", use: "termine", auto: "2026-11-01" },
+      { url: "https://example.org/b", kind: "html", use: "termine" },
     ]) {
       const r = catalogDiff([p], [withPages(p, extra)], allow);
       expect(r.ok, JSON.stringify(extra)).toBe(false);

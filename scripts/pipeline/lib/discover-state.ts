@@ -47,6 +47,7 @@ const PFLEGE_ERGEBNISSE = [
   "deckungsgleich",
   "fremder-anbieter",
   "ohne-ertrag",
+  "unklar",
   "abgeschnitten",
   "budget",
   "fehler",

@@ -1,0 +1,118 @@
+anlass: "Kursstudio mit Kursblöcken: Babymassage mit anderer Uhrzeit im Bestand, Grund- und Aufbaukurs, Krabbelkurs im Frühling"
+heute: 2027-04-19
+anbieter: Kursstudio Wiegeschritt
+orte:
+  - "Kursstudio Wiegeschritt, Gerberstraße 41, 00018 Neuwerder"
+bestand:
+  - titel: Babymassage im Mai
+    beschreibung: Kurs für Babys von 6 Wochen bis 6 Monaten, vier Vormittage.
+    art: kurs
+    tage: [2027-05-04, 2027-05-11, 2027-05-18, 2027-05-25]
+    von: "10:00"
+    bis: "11:00"
+    alter: [1, 6]
+    ort: Kursstudio Wiegeschritt
+  - titel: Tanzen mit Baby in der Trage
+    beschreibung: Leichte Schrittfolgen für Eltern mit Babys von 3 bis 12 Monaten.
+    art: kurs
+    tage: [2027-04-29, 2027-05-13, 2027-05-20]
+    von: "09:30"
+    bis: "10:30"
+    alter: [3, 12]
+    ort: Kursstudio Wiegeschritt
+angebote:
+  - titel: Babymassage
+    beschreibung: Vier Vormittage für Babys von 6 Wochen bis 6 Monaten mit einem Elternteil.
+    art: kurs
+    tage: [2027-05-04, 2027-05-11, 2027-05-18, 2027-05-25]
+    von: "11:15"
+    bis: "12:15"
+    alter: [1, 6]
+    ort: Kursstudio Wiegeschritt
+    erste: {urteil: widerspruch, grund: "Gleicher Kurs an denselben Tagen, im Bestand aber um 10 Uhr.", gegen: 1}
+    erwartet: widerspruch
+    recht: neue_seite
+    weil: Die Seite vom 16.04. nennt die Verlegung von 10.00 auf 11.15 Uhr, die andere hat den Stand 1. März.
+  - titel: Tanzen mit Baby in der Trage, Aufbaukurs
+    beschreibung: Längere Choreografien für Eltern mit Babys von 3 bis 12 Monaten.
+    art: kurs
+    tage: [2027-04-29, 2027-05-13, 2027-05-20]
+    von: "10:45"
+    bis: "11:45"
+    alter: [3, 12]
+    ort: Kursstudio Wiegeschritt
+    erste: {urteil: widerspruch, grund: "Derselbe Tanzkurs steht im Bestand mit Beginn um 9.30 Uhr.", gegen: 2}
+    erwartet: neu
+    weil: Grundkurs um 9.30 Uhr und Aufbaukurs um 10.45 Uhr sind zwei Kurse, im Bestand steht nur der Grundkurs.
+  - titel: Krabbeln und Entdecken
+    beschreibung: Materialien fühlen und Hindernisse überwinden, für Kinder von 7 bis 14 Monaten.
+    art: kurs
+    tage: [2027-04-23, 2027-04-30]
+    von: "09:30"
+    bis: "10:45"
+    alter: [7, 14]
+    ort: Kursstudio Wiegeschritt
+    gezeigt: true
+    erwartet: falsch
+    weil: Der Kurs lief vom 5. März bis zum 9. April, der nächste beginnt erst im September.
+seite: |
+  wiegeschritt
+  Kursstudio für Eltern und Babys
+  Kurse
+  Team
+  Preise
+  Buchen
+  Kurse im Frühjahr 2027
+  Seite aktualisiert am 16.04.2027
+  BABYMASSAGE
+  Vier Vormittage für Babys von 6 Wochen bis 6 Monaten mit einem Elternteil
+  dienstags, 04.05., 11.05., 18.05. und 25.05.2027
+  11.15 – 12.15 Uhr
+  Achtung: Wir mussten den Kurs von 10.00 auf 11.15 Uhr verlegen. Alle Angemeldeten haben eine E-Mail bekommen.
+  58 Euro inklusive Öl
+  TANZEN MIT BABY IN DER TRAGE
+  Für Eltern mit Babys von 3 bis 12 Monaten. Eine eigene Trage bitte mitbringen.
+  Grundkurs: leichte Schrittfolgen
+  donnerstags 9.30 – 10.30 Uhr
+  29.04., 13.05., 20.05.2027
+  Aufbaukurs: längere Choreografien, Grundkurs erwünscht
+  donnerstags 10.45 – 11.45 Uhr
+  29.04., 13.05., 20.05.2027
+  je 36 Euro
+  Beide Kurse sind einzeln buchbar.
+  KRABBELN UND ENTDECKEN
+  Materialien fühlen und Hindernisse überwinden, für Kinder von 7 bis 14 Monaten
+  freitags 9.30 – 10.45 Uhr
+  05.03. bis 09.04.2027 (nicht am Karfreitag)
+  Kurs beendet. Der nächste startet im September, die Warteliste ist offen.
+  BECKENBODEN KOMPAKT
+  Für Frauen, ohne Kinder
+  mittwochs 19.00 – 20.00 Uhr, ab 21.04.2027
+  Gut zu wissen
+  Versäumte Stunden können wir nicht erstatten.
+  Mit dem Familienpass gibt es 10 Prozent Rabatt.
+  Kursstudio Wiegeschritt
+  Gerberstraße 41, 00018 Neuwerder
+  Straßenbahn 3 und 7, Haltestelle Gerbertor
+  AGB
+  Impressum
+  Datenschutz
+andere_seite: |
+  wiegeschritt
+  Kursstudio für Eltern und Babys
+  Kurse
+  Team
+  Preise
+  Buchen
+  Kursvorschau April bis Juni
+  Stand: 1. März 2027, Änderungen vorbehalten
+  Kurs | Tage | Zeit
+  Babymassage | Di 04.05., 11.05., 18.05., 25.05.2027 | 10.00 – 11.00 Uhr
+  für Babys von 6 Wochen bis 6 Monaten
+  Tanzen mit Baby in der Trage, Grundkurs | Do 29.04., 13.05., 20.05.2027 | 9.30 – 10.30 Uhr
+  für Babys von 3 bis 12 Monaten, leichte Schrittfolgen
+  Ein Aufbaukurs ist in Planung.
+  Beckenboden kompakt | Mi ab 21.04.2027 | 19.00 – 20.00 Uhr
+  Anmeldung über den Menüpunkt Buchen
+  Impressum
+  Datenschutz

@@ -6,7 +6,7 @@
  *
  * Nur der Pflegelauf (Plan 0049, E3; ADR 0033, Punkt 4) setzt `allowProgrammeAppend`: Dann darf ein gecrawlter
  * Anbieter (`role: anbieter` ohne `coveredBy` und `skipCrawl`) am Ende von `programme` neue Seiten bekommen, mit genau
- * den Schlüsseln `url`, `kind`, `use: termine` und optional `render`; sonst ändert sich an ihm nichts.
+ * den Schlüsseln `url`, `kind`, `use: termine`, `auto` und optional `render`; sonst ändert sich an ihm nichts.
  */
 
 export type CatalogDiff =
@@ -14,7 +14,7 @@ export type CatalogDiff =
   | { ok: false; errors: string[] };
 
 /** Schlüssel einer angehängten Seite (E3): Hinweise, Anfragen und Sperren setzt nur ein Mensch */
-const APPEND_KEYS = new Set(["url", "kind", "use", "render"]);
+const APPEND_KEYS = new Set(["url", "kind", "use", "render", "auto"]);
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -50,7 +50,8 @@ function appendedPages(before: Record<string, unknown>, after: Record<string, un
     if (!isRecord(g) || typeof g["url"] !== "string" || typeof g["kind"] !== "string" || g["use"] !== "termine")
       return "Anhang ohne url, kind oder use: termine";
     const foreign = Object.keys(g).filter((k) => !APPEND_KEYS.has(k));
-    if (foreign.length > 0) return `Anhang mit ${foreign.join(", ")} (erlaubt: url, kind, use, render)`;
+    if (foreign.length > 0) return `Anhang mit ${foreign.join(", ")} (erlaubt: url, kind, use, render, auto)`;
+    if (g["auto"] === undefined) return "Anhang ohne auto: Ohne das Feld erschiene alles auf der Seite ungeprüft";
     urls.push(g["url"]);
   }
   return urls;

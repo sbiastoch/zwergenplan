@@ -104,7 +104,7 @@ describe("commitNewProvider (Plan 0032, E7 G1/G2/G4)", () => {
 
 const ANBIETER =
   "- id: alt\n  role: anbieter\n  name: Alt\n  programme:\n    - url: https://example.org/a\n      kind: html\n      use: termine\n";
-const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n";
+const PAGE = "    - url: https://example.org/b\n      kind: html\n      use: termine\n      auto: 2026-11-01\n";
 
 describe("commitProgrammePages (Plan 0049, E3: G1, G2 mit Anhang, G4)", () => {
   const pflegeSetup = () => {

@@ -1,6 +1,10 @@
-/** Aufnahme-Richter (Plan 0096): Anleitung `prompt/admission.md`, Aufruf über `io/llm.ts`, Regeln in `lib/admission.ts` */
+/**
+ * Aufnahme-Richter und zweite Instanz (Plan 0096): Anleitungen in `prompt/`, Aufruf über `io/llm.ts`, Regeln in
+ * `lib/admission.ts` und `lib/appeal.ts`
+ */
 import { fileURLToPath } from "node:url";
 import { type AdmissionInput, type AdmissionResult, admissionResponseSchema, runAdmission } from "../lib/admission.ts";
+import { type AppealInput, type AppealResult, appealResponseSchema, runAppeal } from "../lib/appeal.ts";
 import { effortOf } from "./extract.ts";
 import { callLlm, type Effort, type LlmOptions } from "./llm.ts";
 
@@ -19,6 +23,10 @@ export interface AdmissionOptions {
   /** für Tests: Attrappe der CLI und ihre Umgebung */
   llm?: LlmOptions;
 }
+
+export const APPEAL_PROMPT = fileURLToPath(new URL("../prompt/appeal.md", import.meta.url));
+const APPEAL_SCHEMA = appealResponseSchema();
+export const APPEAL_DEFAULT = { model: "opus", effort: "high" } as const;
 
 export function createAdmission(o: AdmissionOptions = {}) {
   const model = o.model ?? process.env["LLM_MODEL_ADMISSION"] ?? ADMISSION_DEFAULT.model;
@@ -44,3 +52,32 @@ export function createAdmission(o: AdmissionOptions = {}) {
         ),
     });
 }
+
+/** Zweite Instanz; `LLM_MODEL_APPEAL` und `LLM_EFFORT_APPEAL` wie beim ersten */
+export function createAppeal(o: AdmissionOptions = {}) {
+  const model = o.model ?? process.env["LLM_MODEL_APPEAL"] ?? APPEAL_DEFAULT.model;
+  const effort = o.effort ?? effortOf(process.env, "LLM_EFFORT_APPEAL") ?? APPEAL_DEFAULT.effort;
+  return (input: AppealInput, signal: AbortSignal): Promise<AppealResult> =>
+    runAppeal({
+      input,
+      model,
+      signal,
+      call: (user) =>
+        callLlm(
+          {
+            model,
+            effort,
+            systemPromptFile: APPEAL_PROMPT,
+            user,
+            tools: "none",
+            schema: APPEAL_SCHEMA,
+            maxTurns: MAX_TURNS,
+            signal,
+          },
+          o.llm,
+        ),
+    });
+}
+
+export type Admit = ReturnType<typeof createAdmission>;
+export type Appeal = ReturnType<typeof createAppeal>;

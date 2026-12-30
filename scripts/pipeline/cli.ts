@@ -131,8 +131,8 @@
  *   guete --eichen [--model opus] [--effort medium]
  *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
  *                                               bestandene Eichung entscheidet `guete` nichts.
- *   aufnahme [uebung|pruefung] [--model opus] [--effort low] [--only a,b]
- *                                               Aufnahme-Richter an den erfundenen Seiten in evals/aufnahme/ messen
+ *   aufnahme [uebung|pruefung|zweite|zweite-unklar|zweite-gezeigt] [--model opus] [--effort low] [--only a,b]
+ *                                               Aufnahme-Richter und zweite Instanz an erfundenen Seiten messen
  *                                               (Plan 0096); ohne --only eine Zeile in evals/aufnahme.md.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
@@ -164,8 +164,8 @@ import {
 } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
-import { ADMISSION_DEFAULT } from "./io/admission.ts";
-import { ADMISSION_SETS, measureAdmission } from "./io/admission-eval.ts";
+import { createAdmission, createAppeal } from "./io/admission.ts";
+import { ADMISSION_SETS, admissionDefault, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
 import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
 import {
@@ -241,15 +241,7 @@ import { promptHash } from "./lib/eval-score.ts";
 import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
-import {
-  AnhaengenFile,
-  berichtetAusCommits,
-  berichteteSeiten,
-  PflegeLauf,
-  pflegeAmpel,
-  pflegeIssue,
-  pflegeStateMessage,
-} from "./lib/pflege.ts";
+import { AnhaengenFile, PflegeLauf, pflegeAmpel, pflegeIssue, pflegeStateMessage } from "./lib/pflege.ts";
 import {
   drawSample,
   Gemessen,
@@ -547,6 +539,7 @@ async function nightly() {
     strongRetry: true,
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
     judge: createJudge(),
+    admission: { admit: createAdmission(), appeal: createAppeal() },
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
     ...(reread ? { reread } : {}),
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),
@@ -961,7 +954,7 @@ async function oepnv() {
 
 /**
  * Pflege bekannter Anbieter (Plan 0049, E5). Exit 1 nur bei falschen Argumenten, G1 schon vor dem Lauf rot oder G2;
- * Abbruch, Bremse, Zeitbudget und G1 rot an einem Anbieter enden geordnet (Ampel rot).
+ * Abbruch und G1 rot an einem Anbieter enden geordnet (Ampel rot), Bremse und Zeitbudget nach `pflegeAmpel`.
  */
 async function pflegeCmd() {
   const date = today();
@@ -1044,6 +1037,8 @@ async function pflegeCmd() {
         crawlFetch: (scope) => crawlFetcher(scope, { queue, browser }),
         fetchTask: (task) => queue(task.url, () => fetchOutcome(task, browser)),
         extractor: createExtractor({ model }),
+        admit: createAdmission(),
+        appeal: createAppeal(),
       },
     });
     print(
@@ -1056,8 +1051,7 @@ async function pflegeCmd() {
         commitRunState({
           git,
           root: ROOT,
-          // mit den berichteten Seiten fürs Issue (Plan 0049, Nachtrag 6)
-          message: pflegeStateMessage(date, r.append.length, berichteteSeiten(r.rows)),
+          message: pflegeStateMessage(date, r.append.length),
           gate: discoverGates,
         });
       } catch (e) {
@@ -1073,7 +1067,9 @@ async function pflegeCmd() {
     appendFileSync(join(runDir, "report.md"), `\n${crawlDelay}`);
     print(crawlDelay);
     if (summary) appendFileSync(summary, `${r.report}${extra.length > 0 ? `\n${extra.join("")}` : ""}\n${crawlDelay}`);
-    actionsOutput("ampel", red.length > 0 ? "rot" : pflegeAmpel(r.abort));
+    const gepflegt = Object.values(r.states).flatMap((x) => x?.gepflegt ?? []);
+    const ampel = pflegeAmpel({ abort: r.abort, participants, gepflegt, today: date });
+    actionsOutput("ampel", red.length > 0 ? "rot" : ampel);
     // Seiten für katalog-budget: live angehängt, im Trockenlauf würde angehängt (--nur-messen, Arch-Review S2, M2)
     actionsOutput("seiten", String(r.append.length));
   } finally {
@@ -1101,7 +1097,7 @@ function katalogBudgetCmd() {
     },
     restate: (v) => restateVerworfen(join(ROOT, "data"), v),
     gate: discoverGates,
-    stateMessage: (v, dropped) => budgetStateMessage(today(), v, berichtetAusCommits(dropped)),
+    stateMessage: (v) => budgetStateMessage(today(), v),
     nurMessen: values["nur-messen"],
     log: print,
   });
@@ -1239,14 +1235,15 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
-/** Aufnahme-Richter an seinen Fällen messen (Plan 0096, E6) */
+/** Aufnahme-Richter oder zweite Instanz an ihren Fällen messen (Plan 0096, E6 und P4a) */
 async function aufnahmeCmd() {
   const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
-  const effort = EFFORTS.find((e) => e === (values.effort ?? ADMISSION_DEFAULT.effort));
+  const standard = admissionDefault(set ?? "");
+  const effort = EFFORTS.find((e) => e === (values.effort ?? standard.effort));
   if (!set || !effort) fail(`Aufruf: aufnahme [${ADMISSION_SETS.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
   const { score, row } = await measureAdmission({
     set,
-    model: values.model ?? ADMISSION_DEFAULT.model,
+    model: values.model ?? standard.model,
     effort,
     date: today(),
     ...(values.only ? { only: values.only.split(",") } : {}),

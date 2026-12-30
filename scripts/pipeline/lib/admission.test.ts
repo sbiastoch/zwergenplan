@@ -9,6 +9,7 @@ import {
   type ShownOffer,
 } from "./admission.ts";
 import type { ModelReply } from "./extract.ts";
+import { SAME_PAGE } from "./raw.ts";
 
 const offer = (o: Partial<ShownOffer> = {}): ShownOffer => ({
   title: "Krabbeltreff",
@@ -223,9 +224,31 @@ describe("runAdmission", () => {
     expect(r.outcome).toMatchObject({ kind: "ok", admissions: [{ kind: "neu" }] });
     expect(r.calls.map((c) => c.result)).toEqual(["error", "ok"]);
   });
-  it("endet bei Abbruch und abgeschnittener Ausgabe sofort", async () => {
+  it("endet bei Abbruch sofort; ein einzelnes Angebot ohne lesbare Antwort bleibt unklar", async () => {
     expect(await run([reply({ abort: "limit" }), good])).toMatchObject({ outcome: { abort: "limit" }, calls: [{}] });
-    expect(await run([reply({ truncated: true }), good])).toMatchObject({ outcome: { kind: "fehler" }, calls: [{}] });
+    const cut = reply({ truncated: true });
+    expect((await run([cut])).outcome).toMatchObject({ kind: "ok", admissions: [{ kind: "unklar" }] });
+    const two = input({ candidates: [offer(), offer()] });
+    expect((await run([cut, cut, good], two)).outcome).toMatchObject({
+      kind: "ok",
+      admissions: [{ kind: "unklar" }, { kind: "neu" }],
+    });
+    // Antwortet es nirgends lesbar, liegt es nicht an den Angeboten
+    const four = input({ candidates: Array.from({ length: 4 }, () => offer()) });
+    expect(
+      (
+        await run(
+          Array.from({ length: 9 }, () => cut),
+          four,
+        )
+      ).outcome,
+    ).toMatchObject({ kind: "fehler" });
+  });
+  it("fragt nach einer abgeschnittenen Ausgabe nach der Hälfte", async () => {
+    const three = input({ candidates: [offer(), offer(), offer()] });
+    const r = await run([reply({ truncated: true }), good, good], three);
+    expect(r.calls.map((c) => c.part)).toEqual([undefined, "1-2/3", "3-3/3"]);
+    expect(r.outcome.kind === "ok" && r.outcome.admissions.map((a) => a.kind)).toEqual(["neu", "unklar", "neu"]);
   });
   it("teilt viele Angebote; scheitert ein Teil, kommt nichts herein", async () => {
     const many = input({ candidates: Array.from({ length: MAX_CANDIDATES + 1 }, () => offer()) });
@@ -236,7 +259,7 @@ describe("runAdmission", () => {
     const repeated = reply({ output: { urteile: [{ ...neu, urteil: "vorhanden", gegen: "B1" }] } });
     const second = await run([good, repeated], many);
     if (second.outcome.kind !== "ok") throw new Error("kein Urteil");
-    expect(second.outcome.admissions.at(-1)).toEqual({ kind: "vorhanden", reason: "fehlt" });
+    expect(second.outcome.admissions.at(-1)).toEqual({ kind: "vorhanden", reason: "fehlt", known: SAME_PAGE });
     expect((await run([good], many)).outcome).toEqual({ kind: "fehler", reason: "zu viele Aufrufe" });
   });
 });

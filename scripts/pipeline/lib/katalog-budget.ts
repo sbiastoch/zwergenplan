@@ -6,7 +6,6 @@
  */
 import { z } from "zod";
 import { KEBAB_ID_PATTERN } from "../../../src/domain/ids.ts";
-import { type Berichtet, berichtetLines } from "./pflege.ts";
 import type { ProviderRaw, UnitState } from "./raw.ts";
 
 /** Relativer Pfad ohne `..`: `beweis` wird an das Laufverzeichnis gehängt */
@@ -21,6 +20,7 @@ const AppendedPage = z.strictObject({
   kind: z.enum(["html", "pdf", "ical", "json-api"]),
   render: z.literal("browser").optional(),
   use: z.literal("termine"),
+  auto: z.iso.date().optional(),
 });
 
 /**
@@ -54,18 +54,14 @@ export const mergeProofUnit = (old: ProviderRaw | undefined, einheit: string, un
 });
 
 /**
- * Text des Zustands-Commits nach dem Verwerfen (statt „n Seiten angehängt“ des verworfenen Commits). `berichtet`: die
- * `Berichtet:`-Zeilen der verworfenen Commits (`berichtetLines`), damit das Issue sie weiter nennt (Plan 0049,
- * Nachtrag 6).
- */
-export function budgetStateMessage(date: string, v: Verworfen, berichtet: readonly Berichtet[] = []): string {
+ * Text des Zustands-Commits nach dem Verwerfen (statt „n Seiten angehängt“ des verworfenen Commits). */
+export function budgetStateMessage(date: string, v: Verworfen): string {
   const n = v.seiten.length;
   return [
     `data: Pflege ${date} (${v.ergebnis === "budget" ? "Budget" : "Build"} rot, ${n} ${n === 1 ? "Seite" : "Seiten"} verworfen)`,
     "",
     `Grund: ${v.grund.replaceAll("\n", " ").slice(0, 300)}`,
     ...v.seiten.map((s) => `Verworfen: ${s.anbieter} ${s.url}`),
-    ...berichtetLines(berichtet),
     "",
     "Plan 0049, E3 (pnpm pipeline katalog-budget)",
   ].join("\n");

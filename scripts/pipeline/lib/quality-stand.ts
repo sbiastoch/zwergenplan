@@ -16,6 +16,7 @@ import { expandSchedule } from "./schedule.ts";
 import { ratio } from "./similar.ts";
 import { namesClock, namesDay } from "./text-dates.ts";
 import { samePage } from "./url.ts";
+import { admittedUnits } from "./verdicts.ts";
 
 export interface QualityRun {
   /** Tag des Laufs, nicht der Messung */
@@ -50,7 +51,7 @@ export interface Stand {
 }
 
 /** Die letzte Lesung auf dem Text des Laufs: Verliert eine Seite nur Zeilen, bleibt die alte Lesung stehen */
-function viewOf(
+export function viewOf(
   provider: string,
   unit: string,
   { events, read }: UnitState,
@@ -79,8 +80,9 @@ export function standOf(run: QualityRun): Stand {
   const unchecked: Array<Stand["unchecked"][number]> = [];
   let units = 0;
   for (const [provider, raw] of Object.entries(run.raws).sort(([a], [b]) => a.localeCompare(b))) {
-    if (!run.catalog.has(provider)) continue;
-    for (const [unit, state] of Object.entries(raw.units)) {
+    const entry = run.catalog.get(provider);
+    if (!entry) continue;
+    for (const [unit, state] of Object.entries(admittedUnits(entry, raw.units))) {
       // nie gelesen, entfernt oder ohne Eingabe: Hier steht nichts, was ein Leser übersehen konnte
       if (state.inputHash === undefined || isEmpty(state)) continue;
       units++;
@@ -199,8 +201,9 @@ export function placeFinder(run: QualityRun, { views }: Stand): (offer: Offer) =
   };
   const eventsOf = (provider: string) => {
     const raw = run.raws[provider];
-    if (!raw) return [];
-    return Object.entries(raw.units).flatMap(([unit, { events, kept }]) => {
+    const entry = run.catalog.get(provider);
+    if (!raw || !entry) return [];
+    return Object.entries(admittedUnits(entry, raw.units)).flatMap(([unit, { events, kept }]) => {
       const view = views.find((v) => v.provider === provider && v.unit === unit);
       return [
         ...events.map((event, i) => ({ view, event, lines: view?.at[i] })),

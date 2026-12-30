@@ -5,21 +5,15 @@
  * (a) und mit dem Schatten (b), kumulierte Gegenprobe. Rein; Dateien und Netz liegen in `cli.ts` (`pflege-stichprobe`,
  * `pflege-ziel1`).
  */
+
 import { z } from "zod";
 import { type Anbieter, Offer, type OffersFile, type Provider } from "../../../src/domain/schema.ts";
+import { berlinIsoDate, berlinKey, isoWeekday } from "../../../src/domain/time.ts";
+import { neighborIds } from "./admission-input.ts";
 import { seededRandom } from "./eval-discover.ts";
-import {
-  type AnhaengenFile,
-  comparisonRaws,
-  coveredBy,
-  judgeProof,
-  neighborIds,
-  type PflegeLauf,
-  reportOnly,
-  simulateNight,
-  withCandidate,
-} from "./pflege.ts";
+import { type AnhaengenFile, comparisonRaws, type PflegeLauf, simulateNight, withCandidate } from "./pflege.ts";
 import type { ProviderRaw } from "./raw.ts";
+import { sameCoreTitle, similarTitle } from "./similar.ts";
 import {
   type CrawlFetch,
   crawlScope,
@@ -69,12 +63,53 @@ export const Stichprobe = z.object({
 export type Stichprobe = z.infer<typeof Stichprobe>;
 
 /**
- * Teilnehmer wie im Pflegelauf (ohne `coveredBy`, `skipCrawl`), ohne die, die die Pflege nur berichtet (`reportOnly`:
- * Orts-`hint`, seit Schritt G auch Hinweis an einer Terminseite, Nachtrag 6), mit mindestens zwei Terminseiten
+ * Teilnehmer wie im Pflegelauf (ohne `coveredBy`, `skipCrawl`) mit mindestens zwei Terminseiten
  */
 function eligible(p: Provider): p is Anbieter {
-  if (p.role !== "anbieter" || p.coveredBy || p.skipCrawl || reportOnly(p)) return false;
+  if (p.role !== "anbieter" || p.coveredBy || p.skipCrawl) return false;
   return unitsOf(p, { candidates: false, hadKandidaten: false }).length >= 2;
+}
+
+const futureStarts = (o: Offer, today: string) => o.sessions.filter((s) => berlinIsoDate(s.start) >= today);
+/**
+ * Wochentag und Uhrzeit (Europe/Berlin), etwa „3 1000“. `berlinKey` ist `20261216T1000`; bis Nachtrag 6 nahm der
+ * Ausschnitt nur die Minute, und „Mi 15:00“ galt als abgedeckt durch „Mi 9:00“ (Korrektur S).
+ */
+const slot = (start: string) => `${isoWeekday(berlinIsoDate(start))} ${berlinKey(start).slice(9)}`;
+
+/**
+ * Abgedeckt (E2): ein Angebot aus `pool` mit ähnlichem Kerntitel (`sameCoreTitle` oder `similarTitle`) und gleichem
+ * erstem künftigem Beginn, mindestens 50 % gleichen künftigen Beginnzeiten oder gleichem Wochentag und gleicher
+ * Uhrzeit des ersten künftigen Termins. Der Aufrufer wählt den Pool (eigener Anbieter bzw. Nachbarn).
+ */
+export function coveredBy(offer: Offer, pool: readonly Offer[], today: string): Offer | undefined {
+  const mine = futureStarts(offer, today);
+  const first = mine[0];
+  if (!first) return undefined;
+  const starts = mine.map((s) => Date.parse(s.start));
+  return pool.find((other) => {
+    if (!sameCoreTitle(offer.title, other.title) && !similarTitle(offer.title, other.title)) return false;
+    const theirs = futureStarts(other, today);
+    const theirFirst = theirs[0];
+    if (!theirFirst) return false;
+    if (Date.parse(theirFirst.start) === starts[0]) return true;
+    const set = new Set(theirs.map((s) => Date.parse(s.start)));
+    if (starts.filter((t) => set.has(t)).length * 2 >= starts.length) return true;
+    return theirs.some((s) => slot(s.start) === slot(first.start));
+  });
+}
+
+/** Angebote für Kleinkinder, die weder der Anbieter noch ein Nachbar schon hat */
+function uncovered(
+  o: { candidate: readonly Offer[]; own: readonly Offer[]; neighbors: readonly Offer[] },
+  today: string,
+) {
+  return o.candidate.filter(
+    (x) =>
+      futureStarts(x, today).length > 0 &&
+      (x.age?.minMonths ?? 0) <= 36 &&
+      !coveredBy(x, [...o.own, ...o.neighbors], today),
+  );
 }
 
 /** Eintrag ohne die Seite `index` und der Katalog dazu, so wie der Messlauf sie sieht (M2) */
@@ -103,8 +138,8 @@ function measurable(p: Anbieter, index: number, catalog: readonly Provider[]): b
  * Pool für Ziel 1: je Teilnehmer jede messbare Terminseite, die der Messlauf ohne sie erreichen kann und die nicht
  * abgedeckt ist. Bereich und Vergleich kommen aus Eintrag und Katalog **ohne diese Seite**, wie im Messlauf (M2).
  * Erreichbar heißt im Bereich, oder auf einer Plattform und von einer eigenen Startseite verlinkt (`linked`, M4).
- * Nicht abgedeckt heißt: Der simulierte Nachtlauf mit der Einheit aus `data/raw` als Kandidat ergibt `anhaengen`; die
- * neuen Angebote daraus sind das Erwartete.
+ * Nicht abgedeckt heißt: Der simulierte Nachtlauf mit der Einheit aus `data/raw` als Kandidat bringt Angebote, die
+ * sonst niemand hat (`coveredBy`); sie sind das Erwartete.
  */
 export function samplePool(o: {
   catalog: readonly Provider[];
@@ -143,9 +178,8 @@ export function samplePool(o: {
         neighbors: neighborIds(entry, catalog),
       });
       if (night.errors.length > 0) continue;
-      // die Seite steht im Katalog, ihr Kleinkindbezug ist geprüft
-      const verdict = judgeProof({ ...night, relevant: true, today: o.today, extracted: state.status === "ok" });
-      if (verdict.ergebnis === "anhaengen") out.push({ anbieter: p.id, url: g.url, einheit, erwartet: verdict.neu });
+      const erwartet = uncovered(night, o.today);
+      if (erwartet.length > 0) out.push({ anbieter: p.id, url: g.url, einheit, erwartet });
     }
   }
   return out;

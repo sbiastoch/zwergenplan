@@ -139,6 +139,11 @@ const Programme = z.strictObject({
   despiteRobots: RobotsException.optional(),
   /** kurzer Extraktionshinweis für das Modell, ohne Datum (das veraltet) */
   hint: Hint.optional(),
+  /**
+   * An diesem Tag von der Pflege angehängt (Plan 0096): Von der Seite erscheint nur, was der Aufnahme-Richter für neu
+   * hält. Ohne das Feld gilt sie als von Hand gepflegt, und alles erscheint
+   */
+  auto: IsoDate.optional(),
 });
 
 /** Eine Notiz je Eintrag; „ | “ klebte früher mehrere zusammen (Plan 0030). */

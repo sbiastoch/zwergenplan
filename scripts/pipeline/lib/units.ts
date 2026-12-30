@@ -82,8 +82,11 @@ export function unitExcerpt<P extends MergedAnbieter>(p: P, unit: UnitDef): Omit
   const { notes: _notes, ...rest } = p;
   const programme = p.programme.flatMap((g, i) => {
     if (!active(g)) return [];
-    if (own.has(i)) return [g];
-    const { hint: _hint, detail: _detail, ...other } = g;
+    const { auto, ...page } = g;
+    if (own.has(i)) return [page];
+    // Sonst läse jede Seite, die die Pflege anhängt, alle übrigen des Anbieters neu
+    if (auto) return [];
+    const { hint: _hint, detail: _detail, ...other } = page;
     return [other];
   });
   return { ...rest, programme };

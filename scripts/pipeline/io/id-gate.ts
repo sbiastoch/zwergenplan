@@ -25,6 +25,7 @@ import { holdUnit, isGated } from "../lib/refresh.ts";
 import type { IdGateEntry } from "../lib/report.ts";
 import type { RestingFile } from "../lib/resting.ts";
 import { type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
+import { admittedIndexes } from "../lib/verdicts.ts";
 
 export interface IdGateOptions {
   /** Zustand vor dem Lauf (`data/raw`) */
@@ -49,6 +50,8 @@ export interface IdGateOptions {
   mayJudge: (calls: readonly CallRecord[]) => boolean;
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens (`acceptanceFor`) */
   accepted: (providerId: string, heldSince: string) => { grund: string } | undefined;
+  /** IDs, die der Aufnahme-Richter bestätigt zurücknahm (Plan 0096, P4a): Sie dürfen fehlen */
+  withdrawn?: ReadonlySet<string>;
 }
 
 export interface IdGateResult {
@@ -173,15 +176,15 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
   const byId = new Map(withFoundVenues(o.catalog, venuesFrom(o.next)).map((p) => [p.id, p] as const));
   const window = { from: o.today, to: nightlyWindow(o.today).horizon.to, freeDays: o.freeDays };
   let stopped = false;
-  /** Verluste, die gehen dürfen: Urteil `fehlerhaft`/`entfallen` oder hingenommen */
-  const allowed = new Set<string>();
+  /** Verluste, die gehen dürfen: Urteil `fehlerhaft`/`entfallen`, hingenommen oder zurückgenommen */
+  const allowed = new Set<string>(o.withdrawn);
 
   for (const { lost: all, ...rest } of losses) {
     const state = unitsIn(o.next[rest.providerId])[rest.unit];
     const expired = state ? expiredOf(all, state, window) : [];
     for (const x of expired) allowed.add(x.id);
     // Scheitert der Build (a), nennt der Verlust keine IDs, und die Einheit muss trotzdem warten
-    if (expired.length > 0 && expired.length === all.length) continue;
+    if (all.length > 0 && all.every((x) => allowed.has(x.id))) continue;
     const loss: UnitLoss = { ...rest, lost: all.filter((x) => !allowed.has(x.id)) };
     const raw = out.raws[loss.providerId] ?? o.next[loss.providerId];
     const prevRaw = o.prev[loss.providerId];
@@ -247,6 +250,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       continue;
     }
     const def = unitsOf(provider, { candidates: true, hadKandidaten: true }).find((d) => d.id === loss.unit);
+    // Eine alte ID auf einem ausgeschlossenen Event wäre verloren
+    const shownIndexes = admittedIndexes(provider, loss.unit, nextUnit);
     const input = judgeInputOf({
       excerpt: unitExcerpt(provider, def ?? ({ id: loss.unit, beilagen: [] } satisfies UnitDef)),
       unit: loss.unit,
@@ -254,7 +259,7 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       details: unit.detailText,
       layout: { pageUrls: unit.pages.map((p) => p.url), candidates: unit.candidates.length },
       lost: loss.lost,
-      events: nextUnit.events,
+      events: shownIndexes.flatMap((i) => nextUnit.events[i] ?? []),
       a: a.file,
       previous: o.previous,
       window,
@@ -293,7 +298,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
       if (unclear.has(venueId)) return provider.venues.some((v) => v.id === old) ? { venueId: old } : undefined;
       return known.has(old) ? { venueId: old, movingTo: venueId } : undefined;
     };
-    set(withKeepIds(nextUnit, decision.keepIds, placed));
+    const keepIds = decision.keepIds.map((k) => ({ ...k, index: shownIndexes[k.index] ?? k.index }));
+    set(withKeepIds(nextUnit, keepIds, placed));
     out.entries.push({
       provider: loss.providerId,
       unit: loss.unit,

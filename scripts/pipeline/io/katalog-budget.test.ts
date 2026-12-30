@@ -5,14 +5,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import { type TempRepo, tempRepo } from "../../lib/temp-repo.ts";
 import { type DiscoverState, emptyState } from "../lib/discover-state.ts";
 import { budgetStateMessage } from "../lib/katalog-budget.ts";
-import { berichtetAusCommits } from "../lib/pflege.ts";
 import type { ProviderRaw, UnitState } from "../lib/raw.ts";
 import { type BudgetRunner, katalogBudget } from "./katalog-budget.ts";
 import { restateVerworfen } from "./pflege.ts";
 
 const P = "familientreff-beispiel";
-const BERICHTET =
-  "Berichtet: anderer-anbieter https://example.org/anders – Überschneidung: „Krabbeltreff“ Mi 09:30–12:00";
 const OLD = "https://example.org/familientreff/programm";
 const NEW = "https://example.org/familientreff/neu";
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -72,11 +69,7 @@ function setup(o: { rot?: boolean } = {}) {
   };
   write(repo.dir, "data/discover/nuernberg.json", json(state));
   write(repo.dir, "data/kosten.csv", "kopf\nzeile\n");
-  repo.git(
-    "commit",
-    "-qam",
-    `data: Pflege 2026-10-06 (1 Seite angehängt, 1 nur berichtet)\n\n${BERICHTET}\n\nPlan 0049, E5`,
-  );
+  repo.git("commit", "-qam", `data: Pflege 2026-10-06 (1 Seite angehängt)\n\nPlan 0049, E5`);
   writeProof(runDir, "angehaengt.json");
   return { repo, runDir, base, git: (args: string[]) => repo.git(...args).trim() };
 }
@@ -141,8 +134,7 @@ const budget = (s: ReturnType<typeof setup>, run: BudgetRunner, gate: () => void
     run,
     restate: (v) => restateVerworfen(join(s.repo.dir, "data"), v),
     gate,
-    // wie cli.ts: die Texte der verworfenen Commits, daraus die berichteten Seiten (Arch-Review N6-1, Minor 2)
-    stateMessage: (v, dropped) => budgetStateMessage("2026-10-06", v, berichtetAusCommits(dropped)),
+    stateMessage: (v) => budgetStateMessage("2026-10-06", v),
   });
 const subjects = (s: ReturnType<typeof setup>) => s.git(["log", "--format=%s"]).split("\n");
 const stateOf = (s: ReturnType<typeof setup>): DiscoverState =>
@@ -169,7 +161,7 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     expect(readFileSync(join(s.repo.dir, "data/raw/familientreff-beispiel.json"), "utf8")).toBe(rawBefore);
     expect(s.git(["status", "--porcelain"])).toBe("");
     expect(s.git(["worktree", "list"]).split("\n")).toHaveLength(1);
-    expect(subjects(s)[0]).toBe("data: Pflege 2026-10-06 (1 Seite angehängt, 1 nur berichtet)");
+    expect(subjects(s)[0]).toBe("data: Pflege 2026-10-06 (1 Seite angehängt)");
   });
 
   it("erst die Einheit der angehängten Seite reißt das Budget: Anhang verworfen, nur der Zustands-Commit bleibt", () => {
@@ -181,8 +173,6 @@ describe("katalogBudget (Plan 0049, E3)", () => {
     // neuer Text: der alte sagte „angehängt“ (Arch-Review S2, Minor 3)
     expect(subjects(s)).toEqual(["data: Pflege 2026-10-06 (Budget rot, 1 Seite verworfen)", "start"]);
     expect(s.git(["log", "-1", "--format=%B"])).toContain(`Verworfen: ${P} ${NEW}`);
-    // berichtete Seiten des verworfenen Zustands-Commits bleiben für das Issue (Nachtrag 6, Review Major 2)
-    expect(s.git(["log", "-1", "--format=%B"]).split("\n")).toContain(BERICHTET);
     expect(s.git(["show", "--name-only", "--format=", "HEAD"]).split("\n").sort()).toEqual([
       "data/discover/nuernberg.json",
       "data/kosten.csv",

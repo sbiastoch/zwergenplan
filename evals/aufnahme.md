@@ -21,6 +21,14 @@ Nachgemessen nach der letzten Änderung an der Belegprüfung (`501edce38fd6`; se
 
 **Entscheidung:** Opus mit `low`. Alle drei Einstellungen nehmen nichts Falsches auf und übersehen gleich viel. Opus war in der ersten Fassung am offenen Fall vorsichtiger. Sonnet mit `medium` ist ebenbürtig und wird im Trockenlauf von Etappe 2 gegen Opus verglichen. Ob die 5 % halten, zeigt erst Etappe 2.
 
+## Zweite Instanz (Plan 0096, P4a)
+
+Opus mit `high`. Drei Sätze: `zweite` sind 14 eigene Seiten mit 46 Angeboten, geschrieben ohne Kenntnis der Anleitung. `zweite-unklar` und `zweite-gezeigt` fragen die Fälle des ersten Richters anders: als habe er sich nicht festgelegt, oder als stehe das Angebot schon in der App. Dort heißt „falsch aufgenommen“, dass etwas Falsches stehen bliebe, und „übersehen“, dass etwas Richtiges verschwände.
+
+- Die erste Fassung der Anleitung (`67519505c85a`) ließ einen Sprachkurs mit Kinderbetreuung zu und behielt gezeigte Angebote, zu denen die Seite kein Kind nennt. Zwei Sätze in der Anleitung klären das.
+- Drei der vier Fehler in ihrer Zeile `zweite-unklar` waren keine: Der Fall sagt nicht, welche von zwei Seiten stimmt, und die neue erklärt sich selbst für aktueller. Das zählt seitdem nicht mehr.
+- `zweite` lief erst mit der endgültigen Fassung (`ed9dfe96e180`), die Zahlen sind also unabhängig.
+
 ## Messungen an den erfundenen Fällen
 
 Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht der Richter zu jedem Tag die Uhrzeit, und die Prüfung hat sechs neue Fälle (35 Angebote), geschrieben ohne Kenntnis der Anleitung. Alle fünf Angebote mit vertauschten Uhrzeiten erkannte er.
@@ -59,3 +67,9 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2026-12-30 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.18 $ | 17 s |
 | 2026-12-30 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.32 $ | 28 s |
 | 2026-12-30 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.32 $ | 28 s |
+| 2026-12-30 | zweite-unklar | `67519505c85a` | opus (high) | 2.1.358 | 4 von 100 | 2 von 54 | 0 | nicht bestanden | 1.48 $ | 33 s |
+| 2026-12-30 | zweite-gezeigt | `67519505c85a` | opus (high) | 2.1.358 | 7 von 71 | 0 von 83 | 0 | nicht bestanden | 1.61 $ | 41 s |
+| 2026-12-30 | zweite-unklar | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 100 | 2 von 54 | 0 | bestanden | 1.40 $ | 31 s |
+| 2026-12-30 | zweite-gezeigt | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 71 | 0 von 83 | 0 | bestanden | 1.49 $ | 36 s |
+| 2026-12-31 | zweite | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 22 | 0 von 24 | 0 | bestanden | 0.49 $ | 11 s |
+| 2026-12-31 | zweite | `ed9dfe96e180` | opus (high) | 2.1.358 | 0 von 22 | 0 von 24 | 0 | bestanden | 0.21 $ | 12 s |

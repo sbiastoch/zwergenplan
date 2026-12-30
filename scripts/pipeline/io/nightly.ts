@@ -13,14 +13,18 @@ import type { OffersFile, Provider } from "../../../src/domain/schema.ts";
 import { type BuildInput, buildFromState, nightlyWindow } from "../lib/build-offers.ts";
 import { isSource } from "../lib/candidate.ts";
 import {
+  ADMISSION_BRAKES,
+  APPEAL_BRAKES,
   appendCsvRow,
   type BrakeKind,
   type Brakes,
   brakeHit,
   costJsonl,
+  GATE_RESERVE_MIN,
   JUDGE_BUDGET_MIN,
   judgeBrakeHit,
   NIGHT_BRAKES,
+  stepBrakeHit,
   summarizeCosts,
 } from "../lib/cost.ts";
 import { type DetailPages, withDetails } from "../lib/details.ts";
@@ -31,8 +35,11 @@ import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
 import { goneOutside } from "../lib/moves.ts";
 import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
+import { isOfToday } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
+import type { Admit, Appeal } from "./admission.ts";
+import { runAdmissions } from "./admission-step.ts";
 import type { fetchDetail, fetchInputs } from "./fetch-inputs.ts";
 import {
   readCatalog,
@@ -99,6 +106,8 @@ export interface NightlyOptions {
    * Regeln) übernimmt der Lauf jedes Ergebnis wie vor dem Gate.
    */
   judge?: Judge;
+  /** Urteilt über Angebote selbst angehängter Seiten (Plan 0096); ohne erscheint dort nur, was schon ein Urteil hat */
+  admission?: { admit: Admit; appeal: Appeal };
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;
   /** Datei für das verschlüsselte Archiv der abgerufenen Seiten (Plan 0066, E3); ohne: nichts gesammelt */
@@ -129,8 +138,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const byId = new Map(catalog.map((p) => [p.id, p] as const));
   const previous = readPreviousOffers(join(o.dataDir, dataPath(network, "offers.json")));
   const brakes = o.brakes ?? NIGHT_BRAKES;
-  // Zustand vor dem Lauf für das ID-Gate: was gated ist, und Stand (b)
-  const before = o.judge ? rawsOf(all, network, readRawDir(rawDir)) : {};
+  // Zustand vor dem Lauf für Aufnahme-Richter und ID-Gate: was gated ist, und Stand (b)
+  const before = o.judge || o.admission ? rawsOf(all, network, readRawDir(rawDir)) : {};
 
   const plan = planFetch(catalog, { today: o.today, ...(o.only ? { only: o.only } : {}) });
   // erst hier geladen: fetch-inputs zieht Playwright nach, das Tests mit Fake-Abruf nicht brauchen
@@ -174,6 +183,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   let brake: BrakeKind | undefined;
   let cached = 0;
   const units: NonNullable<NightlyReport["units"]> = {};
+  /** wie `units`, auch von Anbietern, bei denen der Lauf abbrach: Was fertig ist, steht schon in `data/raw` */
+  const read: NonNullable<NightlyReport["units"]> = {};
   const readings: NonNullable<NightlyReport["readings"]> = {};
   const details: Record<string, Record<string, DetailPages>> = {};
   const span = nightlyWindow(o.today).freeDaysSpan;
@@ -239,11 +250,12 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           outDir,
         });
         calls.push(...r.calls);
+        read[provider.id] = r.units;
+        if (r.details) details[provider.id] = r.details;
         if (r.kind === "done") {
           results[provider.id] = r.result;
           units[provider.id] = r.units;
           readings[provider.id] = r.readings;
-          if (r.details) details[provider.id] = r.details;
           // verwaiste Einheiten (geänderte URL) entfallen mit Hinweis (E6; Arch-Review 2 und 3, m1)
           const notes = [
             ...(r.warnings ?? []),
@@ -286,19 +298,55 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   // ebenso einmal gelesen: Gate und Build mit derselben Ruhe (Plan 0061, E2; Risiken)
   const resting = readResting(join(o.dataDir, dataPath(network, "ruhend.json")), generatedAt);
   let idGate: NightlyReport["idGate"];
-  if (o.judge) {
-    // ID-Gate (ADR 0041): nach allen Anbietern, vor dem Build; eigene Bremse. Frist ab Laufstart (Arch-Review M2): Der
-    // Richter urteilt nur bis Budget + JUDGE_BUDGET_MIN, ein laufender Aufruf bricht dort ab (Halten mit `grenze`).
-    // Läuft die Schleife schon länger (Überhang bis Budget + 30), urteilt er gar nicht; die Marge des Jobs reicht so.
-    const deadlineMin = o.budgetMin + JUDGE_BUDGET_MIN;
+  let admissions: NightlyReport["admissions"];
+  // Aufnahme-Richter und ID-Gate (ADR 0041) laufen nach allen Anbietern und vor dem Build, mit eigenen Bremsen. Die
+  // Frist zählt ab Laufstart (Arch-Review M2): Geurteilt wird nur bis Budget + JUDGE_BUDGET_MIN, ein laufender Aufruf
+  // bricht dort ab. Läuft die Schleife schon länger (Überhang bis Budget + 30), urteilt niemand; die Marge des Jobs
+  // reicht so.
+  const untilMin = (deadlineMin: number) => {
     const restMs = Math.max(0, Math.floor((deadlineMin - elapsedMin()) * 60_000));
-    const judgeSignal = AbortSignal.any([controller.signal, AbortSignal.timeout(restMs)]);
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(restMs)]);
     // `AbortSignal.timeout` feuert erst über die Ereignisschleife, auch bei 0: Vor jedem Aufruf zählt deshalb die Uhr
     // selbst, sonst liefe nach abgelaufener Frist noch ein Aufruf an
-    const inTime = () => !judgeSignal.aborted && elapsedMin() < deadlineMin;
-    const next = rawsOf(all, network, { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(outDir) : {}) });
-    const gate = await runIdGate({
+    return { signal, inTime: () => !signal.aborted && elapsedMin() < deadlineMin };
+  };
+  const readNext = () => rawsOf(all, network, { ...readRawDir(rawDir), ...(o.dryRun ? readRawDir(outDir) : {}) });
+  const inputs = Object.fromEntries(
+    Object.entries(fetched.inputs).map(([id, input]) => [id, withDetails(input, details[id])]),
+  );
+  let withdrawn: ReadonlySet<string> = new Set();
+  let prevForGate = before;
+  if (o.admission) {
+    const { signal, inTime } = untilMin(o.budgetMin + JUDGE_BUDGET_MIN - GATE_RESERVE_MIN);
+    const isStopped = (own: readonly CallRecord[]) => own.some((c) => c.result === "abort");
+    const r = await runAdmissions({
       prev: before,
+      next: readNext(),
+      catalog,
+      previous,
+      resting: resting.resting,
+      today: o.today,
+      generatedAt,
+      freeDays,
+      sources,
+      inputs,
+      isCurrent: (id, unit) => isOfToday(read[id]?.[unit]),
+      ...o.admission,
+      signal,
+      mayAdmit: (own) => inTime() && !isStopped(own) && !stepBrakeHit("admission", own, ADMISSION_BRAKES),
+      mayAppeal: (own) => inTime() && !isStopped(own) && !stepBrakeHit("appeal", own, APPEAL_BRAKES),
+    });
+    calls.push(...r.calls);
+    for (const [id, raw] of Object.entries(r.raws)) writeRaw(outDir, id, raw);
+    withdrawn = r.withdrawn;
+    prevForGate = { ...before, ...r.prev };
+    if (r.entries.length > 0) admissions = r.entries;
+  }
+  if (o.judge) {
+    const { signal: judgeSignal, inTime } = untilMin(o.budgetMin + JUDGE_BUDGET_MIN);
+    const next = readNext();
+    const gate = await runIdGate({
+      prev: prevForGate,
       next,
       catalog,
       previous,
@@ -308,13 +356,12 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
       generatedAt,
       freeDays,
       sources,
-      inputs: Object.fromEntries(
-        Object.entries(fetched.inputs).map(([id, input]) => [id, withDetails(input, details[id])]),
-      ),
+      inputs,
       judge: o.judge,
       signal: judgeSignal,
       mayJudge: (own) => inTime() && judgeBrakeHit(own) === undefined,
       accepted: o.accepted ?? (() => undefined),
+      withdrawn,
     });
     calls.push(...gate.calls);
     for (const [id, raw] of Object.entries(gate.raws)) writeRaw(outDir, id, raw);
@@ -353,6 +400,7 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     removed,
     adapters: fetched.adapters,
     build,
+    ...(admissions ? { admissions } : {}),
     ...(idGate ? { idGate } : {}),
     ...(rawPages ? { rawPages } : {}),
     ...(previous

@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
-import type { Anbieter, Offer, Provider } from "../../../src/domain/schema.ts";
+import type { Anbieter, Offer, Provider, Session } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { AnhaengenFile, PflegeLauf } from "./pflege.ts";
 import {
+  coveredBy,
   drawSample,
   Gemessen,
   gegenprobe,
@@ -217,13 +218,10 @@ describe("samplePool: erreichbare, nicht abgedeckte Seiten (Nachtrag 3, Schritt 
     expect(kurse?.erwartet.map((o) => o.providerId)).toEqual([kinderhaus.id]);
   });
 
-  it("ohne Orts-hint, ohne Anbieter mit weniger als zwei Terminseiten, ohne coveredBy und skipCrawl", () => {
+  it("auch mit Hinweis an einer Terminseite; ohne Anbieter mit weniger als zwei, ohne coveredBy und skipCrawl", () => {
     const ids = new Set(all.map((p) => p.anbieter));
-    for (const p of [einzeln, ortsHinweis, gedeckt, ausgelassen]) expect(ids.has(p.id)).toBe(false);
-  });
-
-  it("ohne Anbieter, die die Pflege nur berichtet (reportOnly): auch Hinweis an einer Terminseite (Nachtrag 6, G; Review Major 3)", () => {
-    expect(new Set(all.map((p) => p.anbieter)).has(terminHinweis.id)).toBe(false);
+    for (const p of [einzeln, gedeckt, ausgelassen]) expect(ids.has(p.id)).toBe(false);
+    for (const p of [ortsHinweis, terminHinweis]) expect(ids.has(p.id)).toBe(true);
   });
 
   it("Sammelkalender, Kontakt, blocked, request, Platzhalter, Fremdhost, url, Wurzel, dauerhaft fallen weg (M3)", () => {
@@ -895,5 +893,76 @@ describe("Pool und Nachtrag 5 (Plan 0049)", () => {
       "blaettern-test https://blaettern.example/kalender?cat=familien",
       "blaettern-test https://blaettern.example/kalender?cat=familien&page=2",
     ]);
+  });
+});
+
+const session = (start: string, end = start): Session => ({ start, end });
+const offer = (id: string, over: Partial<Offer> = {}): Offer => ({
+  id,
+  providerId: base.id,
+  venueId: venue.id,
+  title: `Angebot ${id}`,
+  summary: "Für Babys.",
+  category: "treffs-cafes",
+  topics: ["krabbelgruppe"],
+  format: "regelmaessig",
+  registration: "ohne-anmeldung",
+  cost: "kostenlos",
+  sessions: [session("2026-10-07T10:00:00+02:00", "2026-10-07T11:30:00+02:00")],
+  availability: { status: "ohne-anmeldung", checkedAt: NOW },
+  url: "https://example.org/familientreff",
+  sourceUrl: "https://example.org/familientreff/programm",
+  ...over,
+});
+const weekly = (dates: string[], time = "10:00") => dates.map((d) => session(`${d}T${time}:00+02:00`));
+
+describe("coveredBy: abgedeckt (Plan 0049, E2)", () => {
+  const overview = offer("a1", {
+    title: "Krabbelgruppe Mäusenest",
+    sessions: weekly(["2026-10-07", "2026-10-14", "2026-10-21", "2026-10-28"]),
+  });
+
+  it("Teaser mit dem nächsten Termin: gleicher erster künftiger Beginn", () => {
+    const teaser = offer("t", { title: "Krabbelgruppe Mäusenest", sessions: weekly(["2026-10-07"]) });
+    expect(coveredBy(teaser, [overview], TODAY)?.id).toBe("a1");
+  });
+
+  it("Druckansicht mit umformuliertem Titel: ähnlicher Kerntitel und mindestens 50 % gleiche Beginnzeiten", () => {
+    const print = offer("d", {
+      title: "Mäusenest – Krabbelgruppe",
+      sessions: weekly(["2026-10-14", "2026-10-21", "2026-11-04"]),
+    });
+    expect(coveredBy(print, [overview], TODAY)?.id).toBe("a1");
+  });
+
+  it("Detailseite eines Kurses der Übersicht: gleicher Wochentag und gleiche Uhrzeit", () => {
+    const detail = offer("k", { title: "Krabbelgruppe Mäusenest", sessions: weekly(["2026-11-11", "2026-11-18"]) });
+    expect(coveredBy(detail, [overview], TODAY)?.id).toBe("a1");
+  });
+
+  it("anderer Titel oder andere Zeit: nicht abgedeckt; vergangene Termine zählen nicht", () => {
+    const other = offer("x", { title: "Babymassage", sessions: weekly(["2026-10-07"]) });
+    expect(coveredBy(other, [overview], TODAY)).toBeUndefined();
+    const later = offer("y", { title: "Krabbelgruppe Mäusenest", sessions: weekly(["2026-11-12"], "16:00") });
+    expect(coveredBy(later, [overview], TODAY)).toBeUndefined();
+    const past = offer("p", {
+      title: "Krabbelgruppe Mäusenest",
+      sessions: weekly(["2026-09-30", "2026-10-08"], "16:00"),
+    });
+    const pastOverview = offer("q", { title: "Krabbelgruppe Mäusenest", sessions: weekly(["2026-09-30"], "16:00") });
+    expect(coveredBy(past, [pastOverview], TODAY)).toBeUndefined();
+  });
+
+  it("gleicher Wochentag, gleiche Minute, andere Stunde ist nicht abgedeckt", () => {
+    const wed = ["2026-10-07", "2026-10-14", "2026-10-21"];
+    const igel = offer("i", { title: "Krabbelgruppe Igel", sessions: wed.map((d) => session(`${d}T09:00:00+02:00`)) });
+    const maeuse = offer("m", {
+      title: "Krabbelgruppe Mäuse",
+      sessions: ["2026-11-11", "2026-11-18"].map((d) => session(`${d}T15:00:00+01:00`)),
+    });
+    expect(coveredBy(maeuse, [igel], TODAY)).toBeUndefined();
+    // gleiche Stunde bleibt abgedeckt (Detailseite eines Kurses der Übersicht)
+    const detail = offer("d", { title: "Krabbelgruppe Igel", sessions: [session("2026-11-11T09:00:00+01:00")] });
+    expect(coveredBy(detail, [igel], TODAY)?.id).toBe("i");
   });
 });

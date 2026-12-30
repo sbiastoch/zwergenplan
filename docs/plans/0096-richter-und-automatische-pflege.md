@@ -155,14 +155,14 @@ Die Pflege hängt neue Seiten selbst an. Was davon in die App kommt, entscheidet
 ### P1 – Kennzeichen und Urteile
 
 - **Katalog:** Eine von selbst angehängte Seite trägt in `programme` das Feld `auto: <JJJJ-MM-TT>`. Es bleibt auf Dauer stehen, niemand muss es entfernen. Ohne das Feld gilt eine Seite wie von Hand gepflegt, und alles auf ihr erscheint. G2 (`lib/catalog-diff.ts`) und `AppendedPage` (`lib/katalog-budget.ts`) lassen das Feld zu.
-- **`data/raw`:** Das Urteil steht am Event, als Feld `verdict: { kind, on, against? }`, das nur der Code setzt, wie `keepIds`. So übersteht es Halten, Einbruch, `kept` und die Wege, die Events umschreiben (`withKeepIds`, `withMoves`). `knownLine` zeigt es dem Leser nicht. Der Grund steht nur im Bericht.
-- **`against`** nennt das Gegenstück eines `vorhanden` oder `widerspruch`: die ID eines Angebots oder, wenn es auf derselben Seite steht, den Index des Events. Fehlt beides, gilt das Urteil wie `unklar`. `runAdmission` lässt das Gegenstück heute weg, wenn es aus einem früheren Teilaufruf derselben Seite stammt; es muss dafür den Index des Kandidaten liefern.
+- **`data/raw`:** Das Urteil steht am Event, als Feld `verdict: { kind, on, against?, since?, ids?, open? }` (seit wann und unter welchen IDs es in der App steht; `open`: ein Richter fehlte, die nächste Nacht fragt wieder), das nur der Code setzt, wie `keepIds`. So übersteht es Halten, Einbruch, `kept` und die Wege, die Events umschreiben (`withKeepIds`, `withMoves`). `knownLine` zeigt es dem Leser nicht. Der Grund steht nur im Bericht.
+- **`against`** nennt das Gegenstück eines `vorhanden` oder `widerspruch`: die ID eines Angebots oder, wenn es auf derselben Seite steht, `seite`. Fehlt beides, gilt das Urteil wie `unklar`. `runAdmission` lässt das Gegenstück heute weg, wenn es aus einem früheren Teilaufruf derselben Seite stammt; es muss dafür den Index des Kandidaten liefern.
 - **Auszug für den Leser:** Seiten mit `auto` stehen nur im Auszug ihrer eigenen Einheit. Sonst läse jeder Anhang alle Seiten des Anbieters neu (`lib/units.ts`).
 - `schema/` erzeugt `pnpm schema:export`.
 
 ### P2 – Was der Build zeigt
 
-Eine Funktion `admittedEvents` (neues Modul `lib/verdicts.ts`, nicht unter `lib/pflege*`, das der Nachtlauf nicht erreichen darf; `shownEvents` heißt schon etwas anderes in `lib/kept.ts`) gibt von einer Einheit die Events, die gelten. Bei Seiten mit `auto` sind das nur die mit `neu`; ein Event ohne Urteil erscheint nicht. Der Build ruft sie vor `withSharedMinutes` auf, die Güteprüfung (`lib/quality-stand.ts`) ebenso, damit Ausgeschlossenes als ungezeigt zählt.
+Eine Funktion `admittedUnits` (neues Modul `lib/verdicts.ts`, nicht unter `lib/pflege*`, das der Nachtlauf nicht erreichen darf; `shownEvents` heißt schon etwas anderes in `lib/kept.ts`) gibt von einer Einheit die Events, die gelten. Bei Seiten mit `auto` sind das nur die mit `neu`; ein Event ohne Urteil erscheint nicht. Der Build ruft sie vor `withSharedMinutes` auf, die Güteprüfung (`lib/quality-stand.ts`) ebenso, damit Ausgeschlossenes als ungezeigt zählt.
 
 **Verwaiste Einheiten:** Trägt eine Einheit Urteile, bleibt sie gefiltert, solange ihre Seite nicht ohne `auto` im Katalog steht. Sonst brächte eine gestrichene Seite alles Verworfene zurück.
 
@@ -173,7 +173,9 @@ Nach dem Lesen und **vor** dem ID-Gate gehen je Seite mit `auto` zum Richter:
 1. Events mit künftigem Termin ohne gültiges Urteil,
 2. `vorhanden` und `widerspruch`, deren Gegenstück im Bestand der Vornacht **und** im heutigen fehlt (eine einzelne schlechte Nacht löst nichts aus),
 3. `neu`, wenn der übrige Bestand seitdem ein Angebot am selben Wochentag zur selben Zeit bekam,
-4. `unklar` nach 28 Tagen.
+4. `unklar` nach 28 Tagen, `falsch`, `fremd` und `unpassend` nach 90: Auch ein sicheres Nein kann falsch sein.
+
+Geurteilt wird nur, wenn der Stand der Einheit die Seite von heute beschreibt. Nach einem Einbruch, einem Fehler des Lesers oder solange das ID-Gate hält, stehen dort die Angebote der Vornacht; an ihnen mäße er den neuen Text falsch. Neues kommt zuerst dran, Nachprüfungen zuletzt, die ältesten zuerst.
 
 **Übertragung beim Neulesen:** Ein Event übernimmt das Urteil seines Vorgängers, wenn Kerntitel (`sameCoreTitle`), Art, Alter und Ort gleich sind und alle künftigen Beginne schon beurteilt waren. Fällt nur ein vergangener Termin weg, ändert sich der Preis oder ist ein Kurs ausgebucht, bleibt das Urteil. In `compose` verliert ein geändertes Event sein Urteil, wenn diese Bedingung nicht gilt.
 
@@ -208,11 +210,13 @@ Was der erste Richter nicht sicher entscheidet, geht im selben Lauf an Opus mit 
 
 - **Die neue Seite hat recht:** Die alte Einheit bekommt den Merker `rereadFor: { against, on }`. In der nächsten Nacht liest der Lauf nur diese Einheit einmal ganz neu und löscht den Merker; das ID-Gate prüft wie sonst. `reread` gilt heute je Anbieter und muss dafür je Einheit gehen. Besteht der Widerspruch danach weiter, gilt der Bestand, und nach 28 Tagen folgt ein neuer Versuch. So kreist nichts.
 - **Grenze:** Das behebt Lesefehler. Ist die alte Seite selbst veraltet, liest der Leser wieder dasselbe, und das alte Angebot bleibt stehen.
-- **Bestätigter Wegfall und ID-Gate:** Die betroffenen IDs gehen an das Gate und zählen dort als erlaubt (`allowed` in `io/id-gate.ts`, wie `expiredOf`). Sonst fragte es seinen eigenen Richter, und ein `unklar` hielte die Seite, bis ein Mensch eingreift.
-- **Pflege:** Eine Seite ohne `neu` ruht nach der zweiten Instanz 28 Tage, auch bei `unklar` oder `widerspruch`. Nur nach einem technischen Fehler kommt sie im nächsten Lauf wieder.
+- **Bestätigter Wegfall und ID-Gate:** Die betroffenen IDs gehen an das Gate und zählen dort als erlaubt (`allowed` in `io/id-gate.ts`, wie `expiredOf`). Sonst fragte es seinen eigenen Richter, und ein `unklar` hielte die Seite, bis ein Mensch eingreift. Hält das Gate die Seite wegen eines anderen Angebots, gilt die Rücknahme trotzdem: Der Lauf trägt sie auch in den Vorstand ein, den das Gate stehen lässt.
+- **Pflege:** Eine Seite ohne `neu` ruht nach der zweiten Instanz 56 Tage, bei `unklar` oder `widerspruch` 28. Nur nach einem technischen Fehler kommt sie im nächsten Lauf wieder.
 - **Bremse:** `APPEAL_BRAKES`, eigene Grenze je Lauf. Für das ID-Gate bleibt eine feste Mindestzeit reserviert. Was nicht drankommt, gilt als unsicher und ist im nächsten Lauf zuerst dran.
 
 Vor dem Einbau wird sie an eigenen Fällen gemessen, mit derselben Grenze wie der Richter (E6).
+
+**Ergebnis (2026-12-31):** bestanden, 0 von 22 falsch und 0 von 24 übersehen, zweimal; an den Fällen des ersten Richters 0 von 100 und 0 von 71 falsch (`evals/aufnahme.md`, „Zweite Instanz“).
 
 Nach `data/raw` schreibt die Pflege nichts. Ein Nachtlauf neben `veroeffentlichen` träfe sonst dieselbe Datei, und der Push scheiterte.
 
@@ -222,7 +226,7 @@ Nach `data/raw` schreibt die Pflege nichts. Ein Nachtlauf neben `veroeffentliche
 - Reicht die Zeit nicht, ist der Lauf **nicht mehr rot**, solange jeder Anbieter in den letzten 21 Tagen dran war.
 - **Rücknahme ohne Mensch:** Der Nachtlauf prüft Gezeigtes nach. Er legt der zweiten Instanz reihum gezeigte Angebote von `auto`-Seiten vor, jedes etwa alle 30 Tage, mit einer Obergrenze je Nacht. Weg fällt eines nur, wenn es nicht auf der Seite steht, nicht für Kleinkinder ist, einem anderen Veranstalter gehört oder Tag oder Beginn falsch sind; ein falscher Preis oder Text genügt nicht. Das Ergebnis steht als `verdict` am Event in `data/raw`, das der Nachtlauf ohnehin schreibt. Er braucht dafür weder `data/discover` noch Plan 0076 noch ein neues Feld in `abgelehnt`.
 - **Laufende Kurse:** `keepRunning` arbeitet auf Angeboten. Der Build gibt ihm die IDs der verworfenen Events mit, sonst bliebe ein begonnener Kurs trotzdem stehen.
-- **Selbsttätige Notbremse:** Sind von den letzten 40 nachgeprüften `auto`-Angeboten mehr als 5 % zurückgenommen (bei weniger als 40 ab zwei), hängt die Pflege nichts mehr an. Das Nachprüfen läuft weiter, und unter der Grenze geht es von selbst weiter. Dazu höchstens 10 `auto`-Seiten je Anbieter.
+- **Selbsttätige Notbremse:** Sind von den letzten 40 nachgeprüften `auto`-Angeboten mehr als 5 % zurückgenommen (bei weniger als 40 ab zwei), hängt die Pflege nichts mehr an. Die Ergebnisse stehen als `auto.checks` an der Einheit und überstehen, dass die Seite das Angebot nicht mehr nennt; was die zweite Instanz nach einer Änderung der Seite entscheidet, zählt nicht mit. Das Nachprüfen läuft weiter, und unter der Grenze geht es von selbst weiter. Dazu höchstens 10 `auto`-Seiten je Anbieter.
 
 ### P6 – Freigabe
 
@@ -314,6 +318,23 @@ Nach der Vorgabe des Nutzers neu: P4a, Rücknahme und Notbremse (P5), `live` als
 - **Major:** `vorhanden` hätte ein gezeigtes Angebot samt ID herausnehmen können (P3).
 - **Belegprüfung:** Das Ende einer umgebrochenen Spanne und „am 12.10 14 Uhr“ zählten als Beginn.
 - **Messzeilen:** `ADMISSION_EPOCH` steckt jetzt im Hash, sonst sähe man ihnen eine Änderung am Code nicht an.
+
+## Architektur-Review der Etappe 2 (2026-12-31)
+
+Urteil „Nacharbeit nötig“: ein Blocker, vier Major, vier Minor. Alle behoben, bis auf einen Teil von Minor 7.
+
+- **Blocker:** Die Nachprüfung maß nach einem Einbruch oder Lesefehler alte Angebote am neuen Seitentext und hätte sie samt ID für immer herausgenommen.
+- **Major:** Eine Rücknahme überstand das Halten des ID-Gates nicht. Neue Tage an einem bekannten Angebot erschienen ohne Urteil. Nicht abrufbare Seiten verbrauchten das Kontingent der Nachprüfungen. Die Notbremse vergaß Rücknahmen, sobald die Seite sich änderte.
+- **Minor:** Herkunft `auto` an der Einheit, Hälfte der Angebote bei abgeschnittener Antwort, Neues zuerst, Frist von 90 Tagen.
+- **Zweiter Durchgang** auf dem neuen Stand: ein Blocker, sechs Major, drei Minor, alle behoben.
+  - **Blocker:** Tragen zwei Wochentage ein Angebot, fehlt seine ID erst ohne beide. Einzeln galten sie als nicht gezeigt und wären ohne Bestätigung gefallen. Jetzt gilt als gezeigt, was die alten Termine des Angebots nennt; kommt nur ein Tag dazu, ist er neu.
+  - **Urteile:** Zieht Code einen Ort um, während niemand urteilt, bleiben sie. Ein neuer Einzeltermin einer Liste wird ein eigenes Event mit eigenem Urteil. Was die zweite Instanz einmal herausnahm, nimmt 365 Tage lang nur sie wieder auf (`auto.withdrawn`).
+  - **Nichts dreht sich im Kreis:** Die verlangte ganze Lesung (`rereadFor`) endet nach drei Tagen auch ohne Erfolg. Wartendes kommt nach der Dauer dran, Gescheitertes zuletzt (`auto.open`). Ein einzelnes Angebot ohne lesbare Antwort gilt als `unklar` und hält die Seite nicht mehr auf. Bei `MAX_AUTO_PAGES` zählt nur, was etwas zeigt oder jünger als 56 Tage ist; tote Seiten nimmt Etappe 4 aus dem Katalog.
+- **Dritter Durchgang** auf dem neuen Stand: ein Blocker, zwei Major, drei Minor, alle behoben, Blocker und Major mit vorher roten Tests; einen vierten gab es nicht (höchstens zwei neue Reviewer je Änderung).
+  - **Blocker:** Endete der Lauf mitten in einem Anbieter (Nutzungslimit), galten seine fertigen Seiten als nicht von heute, und Gezeigtes erschien ohne Urteil nicht mehr. Der Leser meldet sie jetzt auch nach einem Abbruch, und im Zweifel gilt der Stand der Vornacht.
+  - **Major:** Die erste Instanz sieht auch, was gerade nur nachgeprüft wird. Als gezeigt gilt ein Angebot auch, wenn es gestern noch eine zweite Seite nannte.
+  - **Minor:** `rereadFor` endet nach drei Tagen auch, wenn erst der Richter scheitert; Zeitmangel zählt nicht als Fehlschlag; Doku.
+- **Offen gelassen:** Scheitert die erste Instanz an einer Seite jede Nacht, bleibt diese beim Stand der Vornacht. Den neuen Stand ohne Urteil zu übernehmen, nähme Gezeigtes heraus. Seit sie bei zu langer Antwort nach der Hälfte fragt, ist der einzige bekannte Anlass weg.
 
 ## Zweiter Architektur-Review (2026-12-30)
 

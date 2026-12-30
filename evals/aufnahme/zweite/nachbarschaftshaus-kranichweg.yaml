@@ -1,0 +1,76 @@
+anlass: "Nachbarschaftshaus vor dem Sommer: Wochenangebote oben, Änderungen unten, Treff im Freien, Vätertreff mit anderem Titel"
+heute: 2027-06-07
+anbieter: Nachbarschaftshaus Kranichweg
+orte:
+  - "Nachbarschaftshaus Kranichweg, Kranichweg 33, 00087 Auenstadt"
+angebote:
+  - titel: Krabbelwiese
+    beschreibung: Decken, Wasserwanne und Schattenplatz im Garten für Babys und Kleinkinder bis 2 Jahre mit Eltern.
+    art: regelmaessig
+    woechentlich: [2027-06-15, 2027-07-06]
+    von: "10:00"
+    bis: "12:00"
+    alter: [0, 24]
+    ort: Nachbarschaftshaus Kranichweg
+    erste: {urteil: unklar, grund: "Bei schlechtem Wetter ist nicht sicher, ob der Treff stattfindet."}
+    erwartet: neu
+    weil: Dienstags 10 Uhr vom 15.06. bis 06.07. steht fest, bei Regen geht es in den Saal.
+  - titel: Spielkreis Hummeln
+    beschreibung: Fester Spielkreis für Kinder von 1 bis 3 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-06-10, 2027-07-01]
+    von: "09:30"
+    bis: "11:00"
+    alter: [12, 36]
+    ort: Nachbarschaftshaus Kranichweg
+    gezeigt: true
+    erwartet: falsch
+    weil: Laut den Änderungen hat sich der Spielkreis aufgelöst, das letzte Treffen war am 20. Mai.
+  - titel: Väterfrühstück
+    beschreibung: Brötchen und Spielzeit für Väter mit kleinen Kindern.
+    art: regelmaessig
+    tage: [2027-06-12, 2027-07-10]
+    von: "10:00"
+    bis: "12:00"
+    alter: [0, 36]
+    ort: Nachbarschaftshaus Kranichweg
+    gezeigt: true
+    erwartet: neu
+    weil: Auf der Seite heißt es Papa-Zeit, der 2. Samstag im Monat, die Uhrzeit und das Alter stimmen.
+seite: |
+  Nachbarschaftshaus Kranichweg e. V.
+  Haus
+  Angebote
+  Garten
+  Spenden
+  Kontakt
+  Angebote für Familien
+  Spielkreis Hummeln
+  Fester Spielkreis für Kinder von 1 bis 3 Jahren mit Begleitung
+  Donnerstag 9.30 – 11.00 Uhr, Raum Birke
+  Papa-Zeit
+  Väter und ihre Kinder von 0 bis 3 Jahren frühstücken und spielen zusammen
+  jeden 2. Samstag im Monat, 10.00 – 12.00 Uhr, Raum Birke
+  Die Brötchen stellen wir, Belag bringt jeder mit.
+  Krabbelwiese
+  Decken, Wasserwanne und Schattenplatz im Garten, für Babys und Kleinkinder bis 2 Jahre mit Eltern
+  Dienstag 10.00 – 12.00 Uhr, vom 15.06. bis 06.07.2027
+  Bei Regen sind wir im Saal.
+  Kinderküche
+  Montag 16.00 – 17.30 Uhr, für Kinder ab 7 Jahren
+  Angebote für alle
+  Gartengruppe, Mittwoch ab 16 Uhr
+  Chor ohne Vorsingen, Montag 19.30 Uhr
+  Flohmarkt am Sonntag, 20.06.2027, 11 – 16 Uhr
+  Standgebühr: ein Kuchen
+  Aktuelle Änderungen
+  Der Chor probt am 14. Juni nicht.
+  Die Hummeln sagen Tschüss: Weil fast alle Kinder in die Kita gewechselt sind, hat sich der Spielkreis am 20. Mai zum letzten Mal getroffen. Wer eine neue Gruppe gründen möchte, meldet sich im Büro.
+  Der Toberaum ist wegen Malerarbeiten bis Ende Juni zu.
+  Sommerpause
+  Vom 26. Juli bis 13. August ist das Haus geschlossen.
+  Büro
+  Di und Do 10 – 13 Uhr
+  Kranichweg 33, 00087 Auenstadt
+  Impressum
+  Datenschutz

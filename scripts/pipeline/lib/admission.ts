@@ -10,6 +10,7 @@ import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
 import { numbersIn, parseRanges } from "./lines.ts";
 import { isSection } from "./passages.ts";
 import { excerptAround, MAX_LINE, shorten } from "./quality-message.ts";
+import { ADMISSION_KINDS, SAME_PAGE } from "./raw.ts";
 import { mentionsChild, namesAgedGroup } from "./relevance.ts";
 import {
   isDayHeading,
@@ -46,23 +47,24 @@ export interface AdmissionInput {
   candidates: ReadonlyArray<ShownOffer & { lines?: readonly number[] | undefined }>;
   /** alles, was die App von diesem Anbieter ohne die neue Seite zeigt */
   known: readonly ShownOffer[];
+  /** was dieselbe Seite schon beisteuert: Es steht in der Nachricht hinter `known` */
+  own?: readonly ShownOffer[] | undefined;
   /** Angebote anderer Anbieter in der Nähe */
   neighbors: ReadonlyArray<ShownOffer & { provider: string }>;
   text: string;
 }
 
-const KINDS = ["neu", "vorhanden", "widerspruch", "fremd", "falsch", "unpassend", "unklar"] as const;
-export const AdmissionKind = z.enum(KINDS);
+export const AdmissionKind = z.enum(ADMISSION_KINDS);
 export type AdmissionKind = z.infer<typeof AdmissionKind>;
 
 export interface Admission {
   kind: AdmissionKind;
   reason: string;
-  /** bei `vorhanden` und `widerspruch`: Index in `known`; fehlt, wenn ein Angebot derselben Seite gemeint ist */
-  known?: number;
+  /** bei `vorhanden` und `widerspruch`: Index in `known` oder ein Angebot derselben Seite */
+  known?: number | typeof SAME_PAGE;
 }
 
-const AdmissionVerdict = z.strictObject({
+export const AdmissionVerdict = z.strictObject({
   /** „A1“ */
   nr: z.string(),
   urteil: AdmissionKind,
@@ -107,8 +109,8 @@ function timesOf(sessions: readonly ShownSession[]): { tage: string; uhrzeit: st
 }
 
 /** U+2028 und U+2029 sehen aus wie ein Zeilenumbruch, `JSON.stringify` lässt sie stehen */
-const withoutBreaks = (text: string) => text.replace(/[\u2028\u2029]/g, " ");
-const jsonLine = (value: object) => withoutBreaks(JSON.stringify(value));
+export const withoutBreaks = (text: string) => text.replace(/[\u2028\u2029]/g, " ");
+export const jsonLine = (value: object) => withoutBreaks(JSON.stringify(value));
 
 /** Eine Zeile JSON: Titel und Beschreibung stammen von fremden Seiten und dürfen keinen Abschnitt vortäuschen */
 const entryText = (nr: string, o: ShownOffer & { provider?: string }) =>
@@ -233,8 +235,8 @@ function unproven(
   return missingClock ? `die Zeilen nennen keinen Beginn um ${missingClock}` : undefined;
 }
 
-const Outer = z.object({ urteile: z.array(z.unknown()) });
-const numberOf = (item: unknown): unknown =>
+export const Outer = z.object({ urteile: z.array(z.unknown()) });
+export const numberOf = (item: unknown): unknown =>
   typeof item === "object" && item !== null && "nr" in item ? item.nr : undefined;
 const unclear = (reason: string): Admission => ({ kind: "unklar", reason });
 
@@ -275,46 +277,96 @@ export interface AdmissionResult {
 /** So viele Angebote gehen in einen Aufruf */
 export const MAX_CANDIDATES = 40;
 
-/** Je 40 Angebote ein Aufruf und höchstens eine Wiederholung; scheitert einer, kommt von der Seite nichts herein */
+/** Unsicher: Gezeigtes bleibt, Neues bleibt draußen und bekommt nach der Frist einen neuen Versuch */
+export const UNANSWERED = { kind: "unklar", reason: "keine lesbare Antwort" } as const;
+
+/** So viele einzelne Angebote dürfen ohne lesbare Antwort bleiben, danach liegt es nicht an ihnen */
+const MAX_UNANSWERED = 2;
+
+/**
+ * Je `size` Angebote ein Aufruf und höchstens eine Wiederholung; scheitert einer, gilt keins der Urteile. Passt die
+ * Antwort nicht in die Ausgabe oder ist sie nicht lesbar, fragt er nach der Hälfte, und ein einzelnes Angebot bekommt
+ * `unanswered`: Sonst scheiterte dieselbe Seite jede Nacht
+ */
+export async function runParts<T>(p: {
+  step: Extract<CallRecord["step"], "admission" | "appeal">;
+  input: Pick<AdmissionInput, "providerId" | "unit" | "candidates">;
+  size: number;
+  model: string;
+  /** Nachricht zu den Angeboten ab `from`; `done` sind die Urteile davor */
+  part: (from: number, size: number, done: readonly T[]) => { user: string; read: (output: unknown) => T[] };
+  call: (user: string) => Promise<ModelReply>;
+  unanswered: T;
+  signal: AbortSignal;
+}): Promise<{ outcome: { kind: "ok"; done: T[] } | Exclude<AdmissionOutcome, { kind: "ok" }>; calls: CallRecord[] }> {
+  const { input, model } = p;
+  const calls: CallRecord[] = [];
+  const done: T[] = [];
+  const total = input.candidates.length;
+  let { size } = p;
+  let unanswered = 0;
+  while (done.length < total) {
+    const from = done.length;
+    const { user, read } = p.part(from, size, done);
+    let error = "";
+    let isAnswered = false;
+    let isTooLong = false;
+    let isUnreadable = false;
+    for (let attempt = 0; attempt < 2 && !isAnswered && !isTooLong; attempt++) {
+      if (p.signal.aborted) return { outcome: { kind: "fehler", reason: "Lauf abgebrochen" }, calls };
+      const reply = await p.call(user);
+      const isReadable = Outer.safeParse(reply.output).success;
+      const failed = reply.abort ? "abort" : reply.truncated ? "truncated" : reply.output == null ? "error" : "invalid";
+      calls.push({
+        ...callRecordOf(p.step, input.providerId, model, reply, isReadable ? "ok" : failed),
+        unit: input.unit,
+        ...(total > size ? { part: `${from + 1}-${Math.min(from + size, total)}/${total}` } : {}),
+      });
+      if (reply.abort) return { outcome: { kind: "abort", abort: reply.abort }, calls };
+      isTooLong = reply.truncated;
+      isUnreadable = isTooLong || (reply.output != null && !isReadable);
+      if (isTooLong) error = "Ausgabe abgeschnitten";
+      else if (isReadable) done.push(...read(reply.output));
+      else error = reply.error ?? "Antwort ohne Urteile";
+      isAnswered = isReadable && !isTooLong;
+    }
+    const asked = Math.min(size, total - from);
+    if (isAnswered) continue;
+    if (isUnreadable && asked > 1) size = Math.ceil(asked / 2);
+    else if (isUnreadable && unanswered++ < MAX_UNANSWERED) done.push(p.unanswered);
+    else return { outcome: { kind: "fehler", reason: error }, calls };
+  }
+  return { outcome: { kind: "ok", done }, calls };
+}
+
+/** Ein Gegenstück hinter dem Bestand hat dieser Aufruf erst dazugestellt: Es steht auf derselben Seite */
+export const withSamePage = <T extends Admission>(a: T, known: number): T =>
+  typeof a.known === "number" && a.known >= known ? { ...a, known: SAME_PAGE } : a;
+
 export async function runAdmission(p: {
   input: AdmissionInput;
   model: string;
   call: (user: string) => Promise<ModelReply>;
   signal: AbortSignal;
 }): Promise<AdmissionResult> {
-  const { input, model } = p;
-  const calls: CallRecord[] = [];
-  const admissions: Admission[] = [];
-  const count = Math.ceil(input.candidates.length / MAX_CANDIDATES);
-  for (let i = 0; i < count; i++) {
-    const part = {
-      ...input,
-      candidates: input.candidates.slice(i * MAX_CANDIDATES, (i + 1) * MAX_CANDIDATES),
-      // was ein früherer Aufruf aufnahm, ist für diesen Bestand, sonst kämen zwei Fassungen herein
-      known: [...input.known, ...input.candidates.filter((_, n) => admissions[n]?.kind === "neu")],
-    };
-    const user = admissionMessage(part);
-    let error = "";
-    let isAnswered = false;
-    for (let attempt = 0; attempt < 2 && !isAnswered; attempt++) {
-      if (p.signal.aborted) return { outcome: { kind: "fehler", reason: "Lauf abgebrochen" }, calls };
-      const reply = await p.call(user);
-      const isReadable = Outer.safeParse(reply.output).success;
-      const failed = reply.abort ? "abort" : reply.truncated ? "truncated" : reply.output == null ? "error" : "invalid";
-      calls.push({
-        ...callRecordOf("admission", input.providerId, model, reply, isReadable ? "ok" : failed),
-        unit: input.unit,
-        ...(count > 1 ? { part: `${i + 1}/${count}` } : {}),
-      });
-      if (reply.abort) return { outcome: { kind: "abort", abort: reply.abort }, calls };
-      if (reply.truncated) return { outcome: { kind: "fehler", reason: "Ausgabe abgeschnitten" }, calls };
-      if (isReadable)
-        for (const { known, ...a } of readAdmissions(part, reply.output))
-          admissions.push(known !== undefined && known < input.known.length ? { ...a, known } : a);
-      else error = reply.error ?? "Antwort ohne Urteile";
-      isAnswered = isReadable;
-    }
-    if (!isAnswered) return { outcome: { kind: "fehler", reason: error }, calls };
-  }
-  return { outcome: { kind: "ok", admissions }, calls };
+  const { input } = p;
+  const { outcome, calls } = await runParts<Admission>({
+    ...p,
+    step: "admission",
+    size: MAX_CANDIDATES,
+    unanswered: UNANSWERED,
+    part: (from, size, done) => {
+      const part = {
+        ...input,
+        candidates: input.candidates.slice(from, from + size),
+        // was ein früherer Aufruf aufnahm, ist für diesen Bestand, sonst kämen zwei Fassungen herein
+        known: [...input.known, ...(input.own ?? []), ...input.candidates.filter((_, n) => done[n]?.kind === "neu")],
+      };
+      return {
+        user: admissionMessage(part),
+        read: (output) => readAdmissions(part, output).map((a) => withSamePage(a, input.known.length)),
+      };
+    },
+  });
+  return { outcome: outcome.kind === "ok" ? { kind: "ok", admissions: outcome.done } : outcome, calls };
 }

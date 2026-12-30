@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { berlinIsoDate } from "../../../src/domain/time.ts";
-import { ADMISSION_SETS, loadAdmissionCases } from "../io/admission-eval.ts";
+import { CASE_DIRS, loadAdmissionCases } from "../io/admission-eval.ts";
 import { type AdmissionInput, readAdmissions } from "./admission.ts";
-import { AdmissionCase, caseInput, passes, scoreCases } from "./admission-cases.ts";
+import {
+  AdmissionCase,
+  appealInput,
+  caseInput,
+  isAskable,
+  passes,
+  scoreCases,
+  scoreRulings,
+} from "./admission-cases.ts";
 import { mentionsChild, namesAgedGroup } from "./relevance.ts";
 import { namesDate, namesDay, statedBegins, statedDays, withPointedDates } from "./text-dates.ts";
 
-const all = ADMISSION_SETS.flatMap((set) => loadAdmissionCases(set).map((c) => ({ ...c, set })));
+const all = CASE_DIRS.flatMap((set) => loadAdmissionCases(set).map((c) => ({ ...c, set })));
 
 /** Findet sich für das Angebot irgendein Paar von Zeilen, das der Code als Beleg annimmt? */
 function isProvable(input: AdmissionInput, index: number): boolean {
@@ -32,7 +40,7 @@ function isProvable(input: AdmissionInput, index: number): boolean {
 }
 
 describe("Fälle", () => {
-  it("es sind genug, in beiden Sätzen", () => {
+  it("es sind genug", () => {
     const offers = all.flatMap((c) => c.data.angebote.map((o) => ({ set: c.set, isFresh: o.erwartet === "neu" })));
     expect(offers.length).toBeGreaterThanOrEqual(100);
     expect(offers.filter((o) => o.isFresh).length).toBeGreaterThanOrEqual(30);
@@ -41,9 +49,19 @@ describe("Fälle", () => {
   it.each(all.map((c) => [`${c.set}/${c.name}`, c] as const))("%s: jedes neu ist belegbar", (_, c) => {
     const input = caseInput(c.name, c.data);
     c.data.angebote.forEach((o, i) => {
-      if (o.erwartet === "neu") expect(isProvable(input, i), o.titel).toBe(true);
+      if (o.erwartet === "neu" && !o.gezeigt) expect(isProvable(input, i), o.titel).toBe(true);
     });
   });
+  it.each(all.filter((c) => c.set === "zweite").map((c) => [c.name, c.data] as const))(
+    "zweite/%s: fragt, was der Nachtlauf fragt",
+    (_, data) => {
+      for (const o of data.angebote) {
+        expect(isAskable(o), o.titel).toBe(true);
+        expect(o.recht !== undefined, o.titel).toBe(o.erwartet === "widerspruch");
+        if (o.erste?.gegen) expect(data.bestand[o.erste.gegen - 1], o.titel).toBeDefined();
+      }
+    },
+  );
 });
 
 it("abweichend gibt einzelnen Tagen eine andere Uhrzeit", () => {
@@ -81,7 +99,7 @@ describe("scoreCases", () => {
     ],
   } as unknown as AdmissionCase; // nur diese Felder zählen
   const score = (...kinds: Array<"neu" | "falsch" | "vorhanden">) =>
-    scoreCases([{ name: "fall", data, admissions: kinds.map((kind) => ({ kind, reason: "" })) }]);
+    scoreCases([{ name: "fall", data, answers: kinds.map((kind) => ({ kind, reason: "" })) }]);
   it("zählt falsch Aufgenommenes und Übersehenes getrennt von Verwechslungen", () => {
     expect(score("neu", "vorhanden")).toMatchObject({ offers: 2, fresh: 1, wronglyAdmitted: 0, missed: 0 });
     expect(passes(score("neu", "vorhanden"))).toBe(true);
@@ -89,6 +107,53 @@ describe("scoreCases", () => {
     expect(passes(score("neu", "neu"))).toBe(false);
   });
   it("ein Fall ohne Urteil besteht nicht", () => {
-    expect(passes(scoreCases([{ name: "fall", data, admissions: undefined }]))).toBe(false);
+    expect(passes(scoreCases([{ name: "fall", data, answers: undefined }]))).toBe(false);
+  });
+});
+
+describe("zweite Instanz", () => {
+  const base = all.find((c) => c.name === "familienzentrum-andere-zeit")?.data;
+  if (!base) throw new Error("Fall fehlt");
+  const [clash, fresh, unfit] = base.angebote;
+  if (!clash || !fresh || !unfit) throw new Error("Angebote fehlen");
+  const erste = { urteil: "widerspruch", grund: "Uhrzeit", gegen: 1 } as const;
+  const data: AdmissionCase = {
+    ...base,
+    andere_seite: "Mi 14.30",
+    angebote: [
+      { ...clash, erste, recht: "neue_seite" },
+      { ...fresh, gezeigt: true, erste: { urteil: "falsch", grund: "x" } },
+      { ...unfit, gezeigt: true },
+    ],
+  };
+
+  it("fragt wie im Fall beschrieben oder den Fall der ersten anders", () => {
+    const { questions } = appealInput("x", data, "eigen");
+    expect(questions[0]).toEqual({
+      first: { kind: "widerspruch", reason: "Uhrzeit", known: 0 },
+      isShown: false,
+      other: "Mi 14.30",
+    });
+    expect(questions.slice(1).map((q) => [q.isShown, q.first?.kind])).toEqual([
+      [true, "falsch"],
+      [true, undefined],
+    ]);
+    expect(new Set(appealInput("x", data, "unklar").questions.map((q) => q.first?.kind))).toEqual(new Set(["unklar"]));
+    expect(appealInput("x", data, "gezeigt").questions.every((q) => q.isShown && !q.first)).toBe(true);
+  });
+
+  it("Gezeigtes bleibt, solange es niemand herausnimmt; beim Widerspruch zählt, welche Seite stimmt", () => {
+    const run = (answers: Parameters<typeof scoreRulings>[0][number]["answers"]) =>
+      scoreRulings([{ name: "x", data, answers }], "eigen");
+    const right = { kind: "widerspruch", reason: "", right: "neu" } as const;
+    const reason = "";
+    const good = run([right, { kind: "unklar", reason }, { kind: "unpassend", reason }]);
+    expect(good).toMatchObject({ offers: 3, fresh: 2, wronglyAdmitted: 0, missed: 0 });
+    const bad = run([
+      { ...right, right: "alt" },
+      { kind: "fremd", reason },
+      { kind: "neu", reason },
+    ]);
+    expect(bad).toMatchObject({ wronglyAdmitted: 1, missed: 2 });
   });
 });
