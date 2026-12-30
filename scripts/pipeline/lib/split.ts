@@ -20,7 +20,7 @@ import { slug } from "../../../src/domain/ids.ts";
 import { expansionWindow, inheritFrom, type JoinedEvent, type RawEvent, withPauseOf } from "./raw.ts";
 import { countsDiffer, type ExpandWindow, expandSchedule, type ScheduledDate } from "./schedule.ts";
 import { isSeriesHead } from "./series.ts";
-import { similarTitle } from "./similar.ts";
+import { similarName } from "./similar.ts";
 
 /**
  * Schwelle in Zeichen je Teil. Gemessen mit Haiku an fbs-nuernberg.de (2026-10-11, dichteste Eingabe, ~1 600 Zeichen
@@ -408,7 +408,7 @@ function withDatesOf<T extends Pick<RawEvent, "schedule">>(own: T, other: Pick<R
  * - denselben Schlüssel hat (`sameOfferKey`; ein regelmäßiges Angebot mit derselben ID wäre im Build eines oder ein
  *   Fehler, ADR 0006),
  * - oder gleich gebaut ist (Ort, Format, Alter, Beginn und Ende des ersten Termins, Wochentage), einen ähnlichen Titel
- *   hat (`similarTitle`) und keine andere Anzahl nennt.
+ *   hat (`similarName`) und keine andere Anzahl nennt.
  * Im ersten Fall entfällt es, seine einzeln genannten Tage kommen zum früheren (`withDatesOf`). Im zweiten entfällt es, wenn seine sicheren Termine im früheren enthalten sind; sonst bekommt es den Titel des
  * früheren, damit der Build die Termine vereinigt (gleicher `windowKey`). Das gilt für gleichrangige Events, deshalb
  * die strenge Gleichheit; zwei parallele Gruppen mit anderem Alter oder anderer Uhrzeit bleiben beide. Dubletten
@@ -457,7 +457,7 @@ export function mergeParts<T extends Mergeable>(
           occ.length > 0 &&
           x.shape === own &&
           sameEnd(x.occ, occ) &&
-          similarTitle(x.e.title, e.title) &&
+          similarName(x.e.title, e.title) &&
           !countsDiffer(x.e.schedule, e.schedule),
       );
       if (twin && (e.format === "regelmaessig" || isCovered(e, twin.e, window))) {

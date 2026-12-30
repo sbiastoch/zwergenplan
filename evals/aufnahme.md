@@ -1,6 +1,6 @@
 # Aufnahme-Richter
 
-Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0095): Der Richter entscheidet an erfundenen Seiten, welche Angebote in den Bestand kommen. Bestanden heißt: nichts falsch aufgenommen, höchstens 10 % übersehen, kein Fall ohne Urteil. `uebung` dient der Anleitung, `pruefung` der Auswahl von Modell und Stufe.
+Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0096): Der Richter entscheidet an erfundenen Seiten, welche Angebote in den Bestand kommen. Bestanden heißt: nichts falsch aufgenommen, höchstens 10 % übersehen, kein Fall ohne Urteil. `uebung` dient der Anleitung, `pruefung` der Auswahl von Modell und Stufe.
 
 ## Gegenprobe an echten Seiten (2026-12-30)
 

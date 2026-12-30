@@ -133,7 +133,7 @@
  *                                               bestandene Eichung entscheidet `guete` nichts.
  *   aufnahme [uebung|pruefung] [--model opus] [--effort low] [--only a,b]
  *                                               Aufnahme-Richter an den erfundenen Seiten in evals/aufnahme/ messen
- *                                               (Plan 0095); ohne --only eine Zeile in evals/aufnahme.md.
+ *                                               (Plan 0096); ohne --only eine Zeile in evals/aufnahme.md.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
  *                                               nuernberg, höchstens 4 Anfragen pro Minute (15 s Abstand), gecacht.
@@ -1239,7 +1239,7 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
-/** Aufnahme-Richter an seinen Fällen messen (Plan 0095, E6) */
+/** Aufnahme-Richter an seinen Fällen messen (Plan 0096, E6) */
 async function aufnahmeCmd() {
   const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
   const effort = EFFORTS.find((e) => e === (values.effort ?? ADMISSION_DEFAULT.effort));

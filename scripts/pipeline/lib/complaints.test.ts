@@ -518,3 +518,64 @@ describe("complaintsOf: Was gilt in den Ferien? (Plan 0072, E2)", () => {
     ]);
   });
 });
+
+describe("complaintsOf: Widerspricht die Antwort der eigenen Detailseite? (Plan 0095, E3)", () => {
+  const URL = "https://beispiel.de/kurs/271-1";
+  const days = ["11.01.2027", "18.01.2027", "01.02.2027"];
+  const details = [
+    `## Seite 2: ${URL} (html)`,
+    "Kurs 271-1",
+    "3 Termine",
+    ...days.map((d) => `Montag ${d} 10:00 - 11:00 Uhr`),
+    "Entgelt",
+    "45,00 €",
+  ].join("\n");
+  const page = ["Yoga mit Baby", "Kurs 271-1", "montags 10:00 - 11:00 Uhr, 11.01.2027 bis 01.02.2027"];
+  const rule = { kind: "weekly" as const, weekdays: ["MO" as const], start: "10:00", end: "11:00", from: "2027-01-11" };
+  const yoga = (over: Partial<RawEvent> = {}, hasOwnPage = true): Placed => ({
+    ...offer("Yoga mit Baby", [3, 4, 5], {
+      format: "kurs",
+      url: URL,
+      schedule: { ...rule, until: "2027-02-01" },
+      price: "45 €",
+      ...over,
+    }),
+    ...(hasOwnPage ? { hasOwnPage } : {}),
+  });
+  const listed = dates("2027-01-11", "2027-01-18", "2027-02-01");
+  const found = (o: Placed, text = details) => complaints(page, [o], {}, { details: text });
+
+  it("nennt er andere Tage, gehen beide zurück", () => {
+    expect(found(yoga())).toEqual([
+      "events.0 („Yoga mit Baby“): seine Detailseite zählt alle Termine auf, nicht dabei sind 2027-01-25 10:00; genau die aufgezählten gehören in dates",
+    ]);
+    expect(found(yoga(listed))).toEqual([]);
+  });
+
+  it("sagt nur die Liste einen Tag ab, bleibt er ausgefallen", () => {
+    const off = [...page, "am 25.01.2027 kein Kurs"];
+    const all = details
+      .replace("3 Termine", "4 Termine")
+      .replace("Entgelt", "Montag 25.01.2027 10:00 - 11:00 Uhr\nEntgelt");
+    const o = { ...yoga(listed), lines: [3, 4, 5, 6] };
+    expect(complaints(page, [yoga(listed)], {}, { details: all })).toHaveLength(1);
+    expect(complaints(off, [o], {}, { details: all })).toEqual([]);
+  });
+
+  it("fehlt der Preis, nennt ihn der Einwand, mit den Terminen zusammen in einem", () => {
+    expect(found(yoga({ price: undefined, cost: "kostenpflichtig" }))).toEqual([
+      expect.stringMatching(/in dates; sie nennt den Preis 45,00 €, er fehlt in price$/),
+    ]);
+    const free = details.replace("45,00", "0,00");
+    expect(found(yoga({ ...listed, price: undefined, cost: "kostenpflichtig" }), free)).toEqual([
+      expect.stringMatching(/seine Detailseite nennt 0 € als Preis, also ist es kostenlos \(cost\)$/),
+    ]);
+    expect(found(yoga({ ...listed, price: undefined, cost: "kostenlos" }), free)).toEqual([]);
+    // „kostenlos“, und die Seite nennt einen Preis
+    expect(found(yoga({ ...listed, price: undefined, cost: "kostenlos" }))).toHaveLength(1);
+  });
+
+  it("steht nicht fest, dass es seine Seite ist, fragt niemand", () => {
+    expect(found(yoga({ price: undefined }, false))).toEqual([]);
+  });
+});

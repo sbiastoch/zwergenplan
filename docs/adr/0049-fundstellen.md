@@ -1,6 +1,6 @@
 # ADR 0049 – Fundstellen statt Sondercode je Website
 
-Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten.
+Status: **angenommen** (2026-12-27, mit Plan 0071). Anlass ist der Einwand des Nutzers vom selben Tag: Eigener Code für einen Anbieter trägt nicht, wenn 20 bis 30 Städte dazukommen. Nachträge am selben Tag: Punkt 9, verschiedene Anzahl; Punkte 5 und 6, falscher Ort. Nachträge vom 2026-12-28: Punkt 5, ein Schuljahr begrenzt; Punkte 5 bis 7, fehlende und umgezogene Detailseiten. Nachtrag vom 2026-12-30: Punkt 5, die Kursseite prüft die Antwort.
 
 - **Ersetzt** ADR 0047 (fester Leser und Schlüssel des Anbieters).
 - **Ändert** ADR 0026, Punkt 2 und Konsequenzen: Gelesen wird, wenn auf der Seite etwas Neues steht, nicht mehr bei jedem anderen Eingabe-Hash. Eine Änderung an Prompt, Schema oder Modell liest von selbst nichts neu.
@@ -90,3 +90,10 @@ Gemessen an 363 Angeboten mit wortgleicher Seite: Sind alle Detailseiten gestör
 ## Nachtrag (2026-12-29, Plan 0081): Welche Ampel gilt, sagt der Aufbau der Liste
 
 Ergänzt die Punkte 3 und 5. In Kursportalen steht bei jedem Eintrag eine Ampel, und das Modell nahm oft die des Nachbarn (ASG: 16 von 132) oder bestätigte sie. Wechseln sich Ampel und Datum in einem Abschnitt streng ab und steht die eigene überall näher als jede fremde, ordnet der Code sie zu (`marksOfDates` in `scripts/pipeline/lib/list-status.ts`) und berichtigt eine Verwechslung, auch bei einem Angebot, das sonst wörtlich bliebe. Was die Kursseite zu Plätzen sagt, geht vor.
+
+## Nachtrag (2026-12-30, Plan 0095): Die Kursseite prüft die Antwort
+
+Ergänzt Punkt 5 und den Nachtrag vom 28.12. zu Detailseiten.
+
+- **Welche Seite einem Kurs gehört,** sagt zuerst eine Zeile, die von allen Detailseiten nur sie nennt und die auf der Liste einmal steht, meist die Kursnummer (`pageAt` in `scripts/pipeline/lib/compose.ts`). Dazu muss sie seinen ersten Tag nennen und darf nach derselben Regel zu keinem anderen Kurs gehören. Tag und Uhrzeit allein trennen Kurse nicht, die zugleich beginnen: Bei der efa verlinkten so 3 von 171 Kursen ihre Seite, nun alle. Die Regeln für fehlende Seiten gehen vor.
+- **Zählt diese Seite alle Termine auf, müssen es die der Antwort sein** (`otherThanListed` in `scripts/pipeline/lib/listed-sessions.ts`), und nennt sie genau einen Preis, darf er nicht fehlen (`labelledPrice`). Sonst geht der Unterschied einmal ans Modell zurück. Der Code setzt die Termine nicht selbst: Streicht die Seite Vergangenes oder fehlt sie, bräuchte das eigene Regeln für die folgenden Nächte. Widerspricht sich die Seite selbst, schweigt der Einwand.

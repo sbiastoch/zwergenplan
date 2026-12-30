@@ -312,6 +312,93 @@ describe("compose: bekannte Angebote", () => {
       expect(read(fresh)).toEqual(wanted);
     });
 
+    describe("steht auf der Liste etwas, das nur seine Seite nennt, etwa die Kursnummer", () => {
+      const listed = [...HEAD, "Baby-Yoga", "Kurs 271-1", "Baby-Yoga", "Kurs 271-2"];
+      const at = (n: number, url: string) =>
+        `## Seite ${n}: ${url} (html)\nBaby-Yoga\nKurs 271-${n - 1}\nBeginn\n15.01.2027\n10:45 Uhr`;
+      const both = [at(2, ONE), at(3, TWO)].join("\n\n");
+      const yoga = (title: string, url = TEST_PAGE) => course(title, "10:45", "11:15", url);
+      const [first, second] = [yoga("Baby-Yoga 271-1"), yoga("Baby-Yoga 271-2")];
+      const urls = (
+        events: RawEvent[],
+        details: string,
+        absent: Partial<ComposeContext["absent"]> = {},
+        page = listed,
+      ) => {
+        const reading = { ...firstReading(page), events, asked: new Set(events.keys()) };
+        const known = Object.fromEntries(events.map((_, i) => [i, same(i === 0 ? "3-4" : "5-6")]));
+        const r = compose([answer({ known })], reading, {
+          ...ctx,
+          details,
+          absent: { unknown: [], gone: [], ...absent },
+        });
+        return r.offers.map((o) => [o.event.url, o.hasOwnPage ?? false]);
+      };
+
+      it("bekommt von zwei Kursen zur selben Zeit jeder seine, auch gegen den Link der Antwort", () => {
+        const wanted = [
+          [ONE, true],
+          [TWO, true],
+        ];
+        expect(urls([first, second], both)).toEqual(wanted);
+        expect(urls([yoga(first.title, TWO), yoga(second.title, ONE)], both)).toEqual(wanted);
+      });
+
+      it("nennt die Seite eines anderen seine Kursnummer als Ausweichkurs, ist es nicht seine", () => {
+        const full = `${at(2, ONE)}\nNoch Plätze frei: Kurs 271-2`;
+        // Kurs 1 steht in keinem Angebot, die Seite von Kurs 2 gibt es nicht
+        const reading = { ...firstReading(listed), events: [second], asked: new Set([0]) };
+        const r = compose([answer({ known: { 0: same("5-6") } })], reading, { ...ctx, details: full });
+        expect(r.offers.map((o) => [o.event.url, o.hasOwnPage])).toEqual([[TEST_PAGE, undefined]]);
+      });
+
+      it("fehlt heute seine Seite, bleiben die einzeln bekannten Termine, auch wenn die Antwort eine Regel nennt", () => {
+        const days = ["2027-01-15", "2027-01-29", "2027-02-05"].map((d) => ({
+          start: `${d}T10:45`,
+          end: `${d}T11:15`,
+        }));
+        const known = { ...yoga("Baby-Yoga 271-1", ONE), schedule: { kind: "dates" as const, dates: days } };
+        const weekly = { kind: "weekly" as const, weekdays: ["FR" as const], start: "10:45", from: "2027-01-15" };
+        const read = (schedule: RawEvent["schedule"], unknown: string[]) => {
+          const reading = { ...firstReading(listed), events: [known], asked: new Set([0]) };
+          const r = compose([answer({ known: { 0: changed("3-4", { schedule }) } })], reading, {
+            ...ctx,
+            absent: { unknown, gone: [] },
+          });
+          return r.offers[0]?.event.schedule;
+        };
+        expect(read({ ...weekly, count: 10 }, [ONE])).toEqual({ kind: "dates", dates: days });
+        expect(read({ ...weekly, count: 10, except: ["2027-01-29"] }, [ONE])).toEqual({
+          kind: "dates",
+          dates: [days[0], days[2]],
+        });
+        // Eine andere Reihe, etwa der nächste Durchgang, gilt
+        expect(read({ ...weekly, from: "2027-04-09", count: 10 }, [ONE])).toMatchObject({ from: "2027-04-09" });
+      });
+
+      it("Titel und Ort genügen nicht: Sie teilt vielleicht ein Kurs, dessen Seite fehlt", () => {
+        const page = [...HEAD, "Baby-Yoga", "freitags 10:45 Uhr", "Baby-Yoga", "freitags 10:45 Uhr"];
+        // Nur auf Tag und Uhrzeit gestützt gilt der Link nicht als sicher
+        expect(urls([first, second], at(2, ONE), {}, page).map(([, isSure]) => isSure)).toEqual([false, false]);
+      });
+
+      it("fehlt eine Seite, bekommt ihr Kurs nicht die des Nachbarn, obwohl dort nun allein sein Name steht", () => {
+        const only = at(2, ONE);
+        expect(urls([first, second], only, { unknown: [TWO] })).toEqual([
+          [TEST_PAGE, false],
+          [TEST_PAGE, false],
+        ]);
+        expect(urls([yoga(first.title, ONE), yoga(second.title, TWO)], only, { unknown: [TWO] })[1]).toEqual([
+          TWO,
+          false,
+        ]);
+        expect(urls([yoga(first.title, ONE), yoga(second.title, TWO)], only, { gone: [TWO] })[1]?.[0]).not.toBe(ONE);
+        // … auch wenn die Antwort sie nennt
+        for (const absent of [{ unknown: [TWO] }, { gone: [TWO] }])
+          expect(urls([first, yoga(second.title, ONE)], only, absent)[1]).toEqual([TEST_PAGE, false]);
+      });
+    });
+
     it("bleibt der Link im Zweifel, wie er ist", () => {
       // Zwei Kurse zur selben Zeit, aber nur eine Seite; oder zwei Seiten zu einem Kurs
       const twin = { ...early, title: "Baby 3–6 Monate, Bahn 2" };

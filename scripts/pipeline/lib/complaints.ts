@@ -6,8 +6,9 @@ import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
 import { detailOf, detailsAt, placeDetails } from "./details.ts";
-import { earlierDays, otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
+import { earlierDays, labelledPrice, otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
 import { formatRanges, toRanges } from "./lines.ts";
+import { otherThanListed } from "./listed-sessions.ts";
 import { isSection, type Line } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
@@ -181,6 +182,22 @@ function withoutUntil(s: RawEvent["schedule"]): RawEvent["schedule"] {
   return open;
 }
 
+/** Was die eigene Detailseite über Termine und Preis genauer sagt als die Antwort, in einem Einwand */
+function againstPage({ label, event }: Placed, text: string, other: ReturnType<typeof otherThanListed>): string[] {
+  const said: string[] = [];
+  if (other) {
+    const missing = other.missing.length > 0 ? [`es fehlen ${other.missing.join(", ")}`] : [];
+    const extra = other.extra.length > 0 ? [`nicht dabei sind ${other.extra.join(", ")}`] : [];
+    said.push(
+      `zählt alle Termine auf, ${[...missing, ...extra].join(" und ")}; genau die aufgezählten gehören in dates`,
+    );
+  }
+  const price = event.price ? undefined : labelledPrice(text);
+  if (price === 0 && event.cost !== "kostenlos") said.push("nennt 0 € als Preis, also ist es kostenlos (cost)");
+  else if (price) said.push(`nennt den Preis ${price.toFixed(2).replace(".", ",")} €, er fehlt in price`);
+  return said.length > 0 ? [`${label}: seine Detailseite ${said.join("; sie ")}`] : [];
+}
+
 export function complaintsOf(answered: Answered): string[] {
   const { offers, gone, reasons, rows, page, details, today, freeDays } = answered;
   const owned = new Set(offers.flatMap((o) => o.lines));
@@ -219,7 +236,13 @@ export function complaintsOf(answered: Answered): string[] {
     const { schedule: s } = event;
     const own = ownText(offer, answered);
     const other = otherEnd(read, { page: detailOf(details, event.url) ?? "", lines: passageOf(lines, page) }, freeDays);
-    if (other)
+    const detail = (offer.hasOwnPage && detailOf(details, event.url)) || "";
+    // Sagt die Liste einen Tag ab, den die Detailseite noch aufzählt, gilt die Liste
+    const isOff = clausesOff(passageOf(lines, page)).some(namesDay);
+    const listed = isOff ? undefined : otherThanListed(event, detail, today, freeDays);
+    out.push(...againstPage(offer, detail, listed));
+    // Sagt schon die Aufzählung, welche Termine gelten, verwirrte das Ende nur
+    if (other && !listed)
       out.push(
         `${label}: nach dieser Antwort endet es am ${other.last}, seine Zeilen nennen aber den ${other.end}; geht es bis dahin, gehört dieser Tag in until`,
       );

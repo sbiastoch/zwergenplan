@@ -59,7 +59,7 @@ const fallbackModelOf = (env: NodeJS.ProcessEnv): string => env["LLM_MODEL_FALLB
 
 /**
  * Effort eines Schritts aus der Umgebung: Extraktion `LLM_EFFORT_EXTRACT`, Entdecken `LLM_EFFORT_DISCOVER`, Richter
- * `LLM_EFFORT_JUDGE` (Plan 0049, Nachtrag 2, B3), Aufnahme `LLM_EFFORT_ADMISSION` (Plan 0095); leer oder fehlend heißt Standard der CLI.
+ * `LLM_EFFORT_JUDGE` (Plan 0049, Nachtrag 2, B3), Aufnahme `LLM_EFFORT_ADMISSION` (Plan 0096); leer oder fehlend heißt Standard der CLI.
  */
 export function effortOf(
   env: NodeJS.ProcessEnv,

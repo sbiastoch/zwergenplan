@@ -1,4 +1,4 @@
-/** Aufnahme-Richter (Plan 0095): Anleitung `prompt/admission.md`, Aufruf über `io/llm.ts`, Regeln in `lib/admission.ts` */
+/** Aufnahme-Richter (Plan 0096): Anleitung `prompt/admission.md`, Aufruf über `io/llm.ts`, Regeln in `lib/admission.ts` */
 import { fileURLToPath } from "node:url";
 import { type AdmissionInput, type AdmissionResult, admissionResponseSchema, runAdmission } from "../lib/admission.ts";
 import { effortOf } from "./extract.ts";

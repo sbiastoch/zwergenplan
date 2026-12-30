@@ -23,6 +23,22 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-30 | Eichung | evals/guete | `ef91a045b8ef` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.75 $ |
 | 2026-12-30 | Potsdam | 2026-12-30, Seed 7 | `ef91a045b8ef` | opus (medium) | 5 von 100 (95 %: 2.2 bis 11.2 %) | 2.0 (2 an 80 von 80 Stellen) | bestanden | 11.58 $ |
 | 2026-12-30 | Eichung | evals/guete | `ef91a045b8ef` | opus (medium, CLI 2.1.358) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.85 $ |
+| 2026-12-30 | Nürnberg und Fürth | 2026-12-30, Seed 14 | `ef91a045b8ef` | opus (medium) | 8 von 100 (95 %: 4.1 bis 15.0 %) | 1.9 (1 an 120 von 861 Stellen) | bestanden | 11.95 $ |
+
+## Nürnberg und Fürth am echten Nachtlauf, 30.12.2026
+
+Lauf `52710895911` (geplanter Nachtlauf auf `main`), Seed 14, 100 von 381 Angeboten: **bestanden**, 8 mit Fehler, wie am 28.12. Im Laufordner lagen auch die Rohdateien der anderen Netze; ohne sie gerechnet ist auch Punkt 2 bestanden (dieselben Urteile, kein neuer Aufruf).
+
+| Ursache | Angebote | Behoben durch |
+|---|---|---|
+| „8x 75 Minuten“ oder „10x“ ohne Beginn, die App zeigt eine Dauergruppe | `t3784elr`, `lrtipbup` (Hebammen Wunderwerk), `gp2w2u0o` (Studio Herzschlag) | nichts: Ohne Beginn gilt die Gruppe als regelmäßig (ADR 0048) |
+| Kosten und Anmeldung stehen nur auf der Detailseite des Kalenders | `vq5l6lmq` (Eibach) | offen (`docs/ideas.md`) |
+| „Kinder ab 2 Jahren“ überlesen, die Beschreibung sagt „nicht angegeben“ | `4i8tuss3` (Dance Maxx) | nichts, einzelner Lesefehler |
+| Beginn und Ende eines Zeitraums als zwei Termine gelesen | `vnt26ope` (Zoff & Harmonie) | nichts, einzelner Lesefehler |
+| Ticketknopf als Anmeldepflicht gelesen | `fs159rue` (Neues Museum) | nichts, bekannt seit dem 28.12. |
+| Anschrift steht nicht auf der Seite des Kurses | `vl02bo51` (Happy Bellies) | offen (`docs/ideas.md`) |
+
+Das eine fehlende Angebot ist ein Sprachcafé für Frauen, zu dem Kinder mitkommen dürfen (Mütterzentrum Fürth). Nichts ist erst ab 3 Jahren, keine Ursache trifft drei Angebote eines Anbieters.
 
 ## Potsdam, 30.12.2026
 

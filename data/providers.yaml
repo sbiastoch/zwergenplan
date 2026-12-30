@@ -5225,29 +5225,36 @@
     - url: https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen/kurs/
       hint: Nur Kurse mit Baby oder Kind bis 3 Jahre; Schwangerschafts- und Rückbildungskurse ohne Kind weglassen
     - url: https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys/kurs/
     - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen/kurs/
       hint: Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen
     - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern/kurs/
       hint: Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen
     - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse/kurs/
       hint: Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen
     - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern/kurs/
       hint: Nur Kurse, die Kinder unter 3 Jahren einschließen; Kurse ab 4 Jahren weglassen
     - url: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen
       kind: html
       use: termine
+      detail: https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen/kurs/
       hint: Nur Kurse für Kinder bis 3 Jahre; Kurse ab 3 Jahren weglassen
   availability:
     shown: ja
@@ -5255,7 +5262,7 @@
     system: Kufer
   verified: 2026-10-24
   notes:
-    - Kufer-Kursliste (25 Kurse je Seite, Folgeseiten per browse=forward); die Liste nennt Beginn, Uhrzeit und Zahl der Termine ("15 Termine"), daher wöchentliche Reihe mit Schulferienpause.
+    - Kufer-Kursliste (25 Kurse je Seite, Folgeseiten per browse=forward); die Liste nennt Beginn, Uhrzeit und Zahl der Termine ("15 Termine"). Jeden Termin samt Ausfällen und das Entgelt nennen nur die Kursseiten (detail, 2026-12-30).
     - Messung 2026-10-24, sieben Kategorien, 9 Seiten, 53 443 Zeichen; Kategorien 'Treffen für Mütter und Väter mit Babys' und 'Wasserspaß' haben je eine Seite.
     - Orte außerhalb der efa-Häuser sind Familienzentren und Gemeinden; die Liste führt sie als 'Stadtteil, Straße Nr, Name'.
     - "Nicht aufgenommen: Gartenhallenbad Unterrath (Mettlacher Str. 55), dort nur Eltern-Kind-Schwimmen für 4 bis 5 Jahre."
@@ -5477,31 +5484,36 @@
     - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kategorie/Spielgruppen+Fruehfoerderung/1379
       kind: html
       use: termine
-      hint: Nur Gruppen mit Kindern bis 3 Jahre; Gruppen für 3- bis 6-Jährige und Elternkurse ohne Kind weglassen
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/
+      hint: Nur Gruppen mit Kindern bis 3 Jahre; Gruppen für 3- bis 6-Jährige und Elternkurse ohne Kind weglassen. Widerspricht sich eine Kursseite beim Alter, gelten Seitentitel und Beschreibung
     - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380
       kind: html
       use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kurs/
       hint: Online-Termine weglassen
     - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kategorie/Eltern-Kind+Turnen+Bewegung/1381
       kind: html
       use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-turnen-bewegung/kurs/
       hint: Nur Kurse mit Kindern bis 3 Jahre (Alter steht im Kurstitel oder Kurstext); Kurse ab 3 oder 4 Jahren weglassen
     - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kategorie/Eltern-Kind+Musik/1383
       kind: html
       use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/eltern-kind-musik/kurs/
       hint: Nur Kurse mit Kindern bis 3 Jahre; Kurse ab 3 Jahren weglassen
     - url: https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs
       kind: html
       use: termine
+      detail: https://www.asg-bildungsforum.de/kurse/familie/elterncafes-offene-treffs/kurs/
       hint: Nur Treffs für Eltern mit Kindern bis 3 Jahre; Treffs für Tagespflegepersonen, Sprachcafés und Gärtnern weglassen
   availability:
     shown: ja
-    how: Ampel je Kurs in der Liste (grün frei, gelb wenige, rot Warteliste); die Liste nennt Kursbeginn, Uhrzeit und 'N Termine' (wöchentliche Reihe, Schulferien beachten)
+    how: Ampel je Kurs in der Liste (grün frei, gelb wenige, rot Warteliste); die Liste nennt nur Kursbeginn, Uhrzeit und Zahl der Termine, jeden Termin nennt die Kursseite
     system: Kufer (KuferWeb)
   # kleiner als bei den anderen Kufer-Trägern: 4 400 Zeichen brachen ab (Plan 0042, S2)
   verified: 2026-10-24
   notes:
-    - Kursliste je Kategorie 7 Kurse pro Seite, Folgeseiten per browse=forward (Plan 0042, E2). Die Liste nennt die Zahl der Termine, Detailseiten nicht nötig.
+    - Kursliste je Kategorie 7 Kurse pro Seite, Folgeseiten per browse=forward (Plan 0042, E2). Jeden Termin, Entgelt und Alter nennen nur die Kursseiten (`detail`, 2026-12-30).
     - Familientreff Flingern liegt im Bildungsforum (Gerresheimer Straße 90). Online-Termine (Kursort 'Online / Digital') und Rheinufer Oberkassel (Wodanstraße, Freifläche ohne Hausnummer) nicht als Ort aufgenommen.
     - Viele Turn- und Musikkurse richten sich an Kinder ab 3 Jahren; das Alter steht im Kurstitel bzw. in der Kurs-URL.
   venues:
