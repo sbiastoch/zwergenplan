@@ -246,3 +246,5 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - Dieselbe Reihe aus mehreren Teilen einer Seite blieb am unklaren Ort getrennt. Jetzt vergleicht `compose` dort nach Titel, Ortsname, Tag und Uhrzeit.
 - Nannte die Antwort als Link nur die Liste, zählte die Anschrift auf der Kursseite nicht als Beleg. Jetzt gilt die Kursseite, die zu seinen Zeilen gehört (`detailsBeside`).
 - Dazu drei Minor: Trägt jemand den Ort in den Katalog ein, gilt er nicht mehr als offen; einen Namen bekommt ein unklarer Ort erst, wenn die Antwort gilt; das Modell sieht unklare Orte auch ohne Geocoder nicht.
+
+**Eval, zwei volle Läufe (2026-12-30, Prompt `bdff3cf51e17`, vor den Korrekturen des zweiten Reviews):** Termine gefunden 99 % und 100 % (am 29.12.: 100 %), davon erwartet 94 % und 93 % (96 %). Zu viel sind auch die echten Kurse in Fürth und Nürnberg, die der Katalogauszug nicht kennt; `ev-langwasser-miniclubs` (79 und 53) schwankte schon vorher zwischen 53 und 87. Im ersten Lauf fehlte ein Kurs bei `schwimmschule-ohana-nuernberg`, danach in sechs Läufen keiner mehr; die Ursache ist offen.
