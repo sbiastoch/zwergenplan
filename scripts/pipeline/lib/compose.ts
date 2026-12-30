@@ -151,6 +151,26 @@ function goesOn(rule: RawEvent["schedule"], listed: RawEvent["schedule"], text: 
   return starts.some((s) => s === listed.dates[0]?.start) && namesDate(statedDays(text), end);
 }
 
+/**
+ * Die Tage eines bekannten Angebots, wenn mehrere Teile einer Seite sie einzeln nennen: Jeder kennt nur seine, und mit
+ * den Tagen des ersten allein fehlten die übrigen (`withDatesOf` macht dasselbe für neue). „Gleich“ steht für die
+ * bekannten. Es zählt nur, was im Text des Teils steht: Das Modell wiederholt auch Tage, die es dort nicht sieht
+ */
+function datesOfParts(parts: ReadonlyArray<{ schedule: Schedule; text: string }>): Schedule | undefined {
+  if (parts.length < 2) return undefined;
+  const byStart = new Map<string, Extract<Schedule, { kind: "dates" }>["dates"][number]>();
+  for (const { schedule, text } of parts) {
+    if (schedule.kind !== "dates") return undefined;
+    const stated = statedDays(text);
+    for (const date of schedule.dates) {
+      const day = date.start.slice(0, 10);
+      if (namesDate(stated, day) && !byStart.has(date.start)) byStart.set(date.start, date);
+    }
+  }
+  const dates = [...byStart.values()].sort((a, b) => a.start.localeCompare(b.start));
+  return dates.length > 0 ? { kind: "dates", dates } : undefined;
+}
+
 /** So viel der gemeinsamen Zeit müssen zwei Fassungen teilen, wie bei Dubletten (ADR 0044) */
 const SHARED = 0.8;
 /** Dasselbe Angebot, nur anderswo: gleicher Kerntitel, verträgliches Alter und dieselben künftigen Beginne */
@@ -526,7 +546,14 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
       return place(label, standsAt, event, isPaused || isPlaceAsked ? "bekannt" : undefined, changes);
     }
     const lines = union(own.map((r) => r.lines));
-    const changes = withDates(event, mergeChanges(own.map((r) => r.changes)), lines, event);
+    const said = mergeChanges(own.map((r) => r.changes));
+    const schedule = datesOfParts(
+      own.map((r) => ({
+        schedule: r.changes.schedule ?? event.schedule,
+        text: ownTexts(r.lines, said.url ?? event.url).join("\n"),
+      })),
+    );
+    const changes = withDates(event, schedule ? { ...said, schedule } : said, lines, event);
     return place(label, lines, event, "bekannt", changes, farOff(own));
   };
   const byIndex = reading.events.map(placedAs);
