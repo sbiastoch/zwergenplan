@@ -182,6 +182,9 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **Zwei Fälle nach dem unklaren Ort** (Plan 0086, „Noch offen“):
+  - Die „Waldentdeckertage“ in der Sager Schweiz (Großenkneten, `w39iwhfp`, `yq6y0m2s`) sind weiter sichtbar. Der `hint` an der Programmseite schließt sie aus, das Modell behielt sie trotzdem, und die Seite nennt keine Anschrift, an der der Code es erkennt. Denkbar wäre, dass der Katalog einen Ort als auswärts nennen kann.
+  - `hebammen-johannis` hat noch keine neue Lesung: „Yoga mit Baby“ stünde sonst als laufender Kurs da, obwohl die Seite nur vergangene Starttermine nennt (16.04. und 11.06.2026).
 - **Oldenburg: Anbieter, die noch fehlen** (Plan 0084, nachgesehen am 2026-12-29):
   - Hochschulsport der Universität: erreichbar und erlaubt, hat aber gerade kein Angebot unter 3 Jahren. Das Kleinkinderschwimmen aus dem Trockenlauf steht nicht mehr im Programm, die Wassergewöhnung ist für 3 bis 4 Jahre. Vor dem Sommersemester wieder nachsehen. Dann ist auch der Abruf zu klären: `fetch-page` lässt auf diesen Seiten die Kurstabelle weg.
   - GVO Oldenburg (Eltern-Kind-Turnen): `robots.txt` erlaubt die Seite, der Server antwortet dem Abruf aber mit einer Bot-Prüfung statt mit dem Programm. Umgangen wird sie nicht; es bliebe, den Verein zu fragen.
