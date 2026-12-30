@@ -14,10 +14,12 @@ import { berlinIsoDate } from "../src/domain/time.ts";
 import {
   dataSource,
   loadDataset,
+  loadStreets,
   loadTimetable,
   networksWithData,
   ROOT,
   readCatalog,
+  streetsIssues,
   timetableIssues,
 } from "./lib/load-data.ts";
 import { EXTRACT_KEY_PARTS } from "./pipeline/io/extract.ts";
@@ -176,6 +178,9 @@ const timetables = NETWORK_IDS.map((network) => ({ network, load: loadTimetable(
 const timetableChecks = timetables.map(({ load, network }) =>
   timetableIssues(load, { required: source === "real", network }),
 );
+const streetChecks = NETWORK_IDS.map((network) =>
+  streetsIssues(loadStreets(source, network), { required: source === "real", network }),
+);
 // Kennungen der Einheiten je Anbieter eindeutig (Plan 0048, E1)
 const unitIssues = catalog.flatMap((p) =>
   p.role === "anbieter" ? duplicateUnitIds(p).map((id) => `data/providers.yaml ${p.id}: Seite doppelt (${id})`) : [],
@@ -183,7 +188,7 @@ const unitIssues = catalog.flatMap((p) =>
 const errors = [
   ...labelled("errors"),
   ...missingNetworks(deployed, networks),
-  ...timetableChecks.flatMap((c) => c.errors),
+  ...[...timetableChecks, ...streetChecks].flatMap((c) => c.errors),
   ...rawIssues(),
   ...discoverIssues(),
   ...unitIssues,
@@ -193,7 +198,7 @@ const errors = [
 ];
 const warnings = [
   ...labelled("warnings"),
-  ...timetableChecks.flatMap((c) => c.warnings),
+  ...[...timetableChecks, ...streetChecks].flatMap((c) => c.warnings),
   ...timetables.flatMap(({ network, load }) =>
     load.kind === "ok" ? timetableWarnings(load.timetable.source, now, { fixture, network }) : [],
   ),

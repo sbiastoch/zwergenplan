@@ -212,9 +212,16 @@ describe("stepText (E10)", () => {
     });
     expect(stepText("weg", { first: false })).toEqual({
       kicker: "Gut erreichbar",
-      title: "Nur, was ihr mit Bus und Bahn schafft",
-      lead: "Ich zeige, wie lange ihr mit Bus und Bahn braucht – mit höchstens einem Umstieg.",
+      title: "Nur, was ihr gut erreicht",
+      lead: "Ich zeige, wie lange ihr mit Bus und Bahn braucht, mit höchstens einem Umstieg.",
     });
+    // je Verkehrsmittel (Plan 0095, E15)
+    expect(stepText("weg", { first: false, travel: "auto" }).lead).toBe(
+      "Ich zeige, wie lange ihr mit dem Auto braucht, inklusive 5 Minuten fürs Parken.",
+    );
+    expect(stepText("weg", { first: false, travel: "beides" }).lead).toBe(
+      "Ich zeige beide Zeiten: mit Bus und Bahn und mit dem Auto, inklusive 5 Minuten fürs Parken.",
+    );
   });
 
   it("drei Varianten des App-Schritts", () => {

@@ -1,11 +1,12 @@
 /**
- * Entfernung bzw. Wegzeit ab einem Startpunkt (Plan 0004, E1/E2; Plan 0009, E8). Je Startpunkt gilt eine Art:
- * die Wegzeit mit Bus & Bahn (`transitReach` in transit.ts) oder als Rückfall die Luftlinie (`airlineReach`).
+ * Entfernung bzw. Wegzeit ab einem Startpunkt (Plan 0004, E1/E2; Plan 0009, E8; Plan 0095, E7). Je Startpunkt gilt
+ * eine Art: die Wegzeit mit Bus & Bahn, mit dem Auto oder beide (`wayReach` in transit.ts), als Rückfall die Luftlinie
+ * (`airlineReach`).
  * Die UI rechnet nie selbst mit Metern oder Minuten, sie ruft nur eine `ReachFn`, `compareReach`, `withinLimit`
  * und formatiert über `roundedDistance` bzw. `roundedMinutes`.
  */
 import { type GeoPoint, haversineMeters } from "./geo.ts";
-import type { TransitReach } from "./transit-types.ts";
+import type { BothReach, DriveReach, TransitReach } from "./transit-types.ts";
 
 /**
  * Herkunft des Startpunkts; „karte“ ist die Kartenmitte (Plan 0005, E8), wie der Standort gerundet und nur
@@ -23,7 +24,7 @@ export interface Origin {
 }
 
 /** Wie weit ein Ort vom Startpunkt weg ist: Luftlinie oder Wegzeit (`minutes` ungerundet, `Infinity` = über 2 Std.). */
-export type Reach = { kind: "luftlinie"; meters: number } | TransitReach;
+export type Reach = { kind: "luftlinie"; meters: number } | TransitReach | DriveReach | BothReach;
 
 /** Ziel einer Entfernung. Die Wegzeit (Plan 0009, ADR 0011) braucht nur die Koordinate. */
 export interface ReachTarget {
@@ -38,18 +39,25 @@ export function airlineReach(origin: Origin): ReachFn {
   return (target) => ({ kind: "luftlinie", meters: haversineMeters(origin.point, target.geo) });
 }
 
-const amount = (reach: Reach) => (reach.kind === "oepnv" ? reach.minutes : reach.meters);
+const amount = (reach: Reach) => (reach.kind === "luftlinie" ? reach.meters : reach.minutes);
 
 /**
  * Kleiner 0: a ist näher. Taugt direkt für `Array.prototype.sort`. Vergleicht statt zu subtrahieren, sonst
  * ergäbe `Infinity − Infinity` ein `NaN` (m11). Gemischt steht die Wegzeit vor der Luftlinie (totale Ordnung).
  */
 export function compareReach(a: Reach, b: Reach): number {
-  if (a.kind !== b.kind) return a.kind === "oepnv" ? -1 : 1;
+  const airline = Number(a.kind === "luftlinie") - Number(b.kind === "luftlinie");
+  if (airline !== 0) return airline;
   const x = amount(a);
   const y = amount(b);
   return x < y ? -1 : x > y ? 1 : 0;
 }
+
+/**
+ * Zuschlag auf jede Fahrt mit dem Auto: Parkplatz suchen und zur Tür laufen, überall gleich (Nutzerentscheid
+ * 2026-12-30, Plan 0095).
+ */
+export const PARKING_MINUTES = 5;
 
 /** Stufen des Filters „Wegzeit“ (Plan 0009, E8) */
 export const LIMIT_MINUTES = [10, 20, 30, 45] as const;
@@ -62,7 +70,7 @@ export type ReachLimit = { kind: "minuten"; value: (typeof LIMIT_MINUTES)[number
  * `undefined`, der Filter wirkt dann nicht (E11).
  */
 export function withinLimit(reach: Reach, limit: ReachLimit): boolean | undefined {
-  return reach.kind === "oepnv" ? reach.minutes <= limit.value : undefined;
+  return reach.kind === "luftlinie" ? undefined : reach.minutes <= limit.value;
 }
 
 /**

@@ -5,6 +5,7 @@
  * Ansichten: start, merkliste, merkliste-chips, merkliste-laeuft (Plan 0058), merkliste-sortieren, merkliste-filter, merkliste-filter-kalender, merkliste-nah (Plan 0057,
  * E5–E7a), detail, filter, filter-tageszeit (Plan 0057, E7), kind (Plan 0003), merkliste-kalender (Plan 0025, E8; früher der Tab
  * „kalender“), start-startpunkt (Plan 0004), karte, ort (Plan 0005), filter-wegzeit, kind-quelle (Plan 0009: Filtergruppe „Wegzeit“, Quellenhinweis im Kind-Sheet), anbieter,
+ * auto-start, beides-start, beides-filter, beides-kind, beides-detail, beides-wege (Plan 0095: Verkehrsmittel),
  * anbieter-sheet, tabs (Plan 0010: Liste, Sheet, Tab-Leiste mit Badge; im Viewport „quer“ als Seitenleiste), karte-gross,
  * karte-gross-detail, karte-gross-liste, anbieter-gross (Plan 0059: große Karte, Detail und Liste als Sheet darüber), push
  * (Plan 0017, 0054: Abos im Kind-Sheet), meine-anbieter (Plan 0054, Nachtrag A: Chip gedrückt), onboarding (Plan 0033, E15: alle Schritte der Einführung
@@ -53,6 +54,22 @@ async function withGostenhof(page: Page) {
   await page.reload();
   await ready(page);
   await page.locator(".meta .dist:not(.pending)").first().waitFor();
+}
+
+/** Gostenhof mit gewähltem Verkehrsmittel (Plan 0095, E9) */
+async function withTravel(page: Page, travel: "auto" | "beides") {
+  await page.evaluate((value) => localStorage.setItem("zwergenplan.unterwegs", value), travel);
+  await withGostenhof(page);
+}
+
+/** Detail mit „Beides“, dessen Wege in einem eigenen Sheet stehen */
+async function openMusikgarten(page: Page) {
+  await withTravel(page, "beides");
+  await page
+    .getByRole("heading", { level: 3, name: /^Musikgarten/ })
+    .getByRole("button")
+    .click();
+  await page.getByRole("dialog").waitFor();
 }
 
 /** Kachel-Mock für die lokale Preview (wie e2e/fixtures.ts, tiles: "mock"): Stile, Glyphen, leere Kacheln. */
@@ -250,6 +267,26 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     const sheet = page.getByRole("dialog", { name: "Filter" });
     await sheet.getByRole("button", { name: "bis 30 Min." }).click();
     await sheet.getByRole("heading", { name: "Wegzeit" }).scrollIntoViewIfNeeded();
+  },
+  // Verkehrsmittel (Plan 0095): Kacheln, Filter, Kind-Sheet und Detail mit „Auto“ bzw. „Beides“
+  "auto-start": (page) => withTravel(page, "auto"),
+  "beides-start": (page) => withTravel(page, "beides"),
+  "beides-filter": async (page) => {
+    await withTravel(page, "beides");
+    await page.getByRole("button", { name: /^Alle Filter/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filter" });
+    await sheet.getByRole("heading", { name: "Wegzeit" }).scrollIntoViewIfNeeded();
+  },
+  "beides-kind": async (page) => {
+    await withTravel(page, "beides");
+    await page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Beides" }).scrollIntoViewIfNeeded();
+  },
+  "beides-detail": openMusikgarten,
+  "beides-wege": async (page) => {
+    await openMusikgarten(page);
+    await page.getByRole("button", { name: /Wege & Route in Google Maps/ }).click();
+    await page.getByRole("dialog", { name: "Wege ab Gostenhof" }).waitFor();
   },
   karte: openMap,
   ort: async (page) => {

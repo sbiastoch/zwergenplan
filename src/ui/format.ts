@@ -22,6 +22,7 @@ import { type ListGroupHead, METER_BANDS, NEW_DAYS } from "../domain/listing.ts"
 import {
   distanceText,
   type Origin,
+  PARKING_MINUTES,
   type Reach,
   type ReachLimit,
   roundedMinutes,
@@ -33,7 +34,14 @@ import { type ExportSelection, type SavedListChip, type SavedStage, SOON_DAYS } 
 import type { Format, Session } from "../domain/schema.ts";
 import type { SiteOffer } from "../domain/site-data.ts";
 import { addDays, berlinDate, berlinIsoDate, daysBetween, isoWeekday, parseIsoDate } from "../domain/time.ts";
-import type { TransitLineNames, TransitOther, TransitSource } from "../domain/transit-types.ts";
+import type {
+  BothReach,
+  TransitLineNames,
+  TransitOther,
+  TransitReach,
+  TransitSource,
+  TravelMode,
+} from "../domain/transit-types.ts";
 import { NETWORK } from "./network.ts";
 import type { ReachMode } from "./use-transit.ts";
 
@@ -107,7 +115,7 @@ function weekdayDayMonth(day: string, withMonth = true): string {
 /**
  * Überschrift einer Gruppe der Liste (Plan 0043, E4, E7): Termine wie `dayHeading`; „Neu diese Woche“ mit „seit So, 18.
  * Okt.“, „Neu vorige Woche“ mit dem Zeitraum, „Früher eingestellt“ ohne Unterzeile; Wegzeit-Bänder („Bis 15 Minuten“,
- * „Über 10 km“) mit „mit Bus & Bahn ab …“ bzw. „Luftlinie ab …“.
+ * „Über 10 km“) mit „mit Bus & Bahn ab …“, „mit dem Auto ab …“ (Plan 0095, E15) bzw. „Luftlinie ab …“.
  */
 export function listingHeading(group: ListGroupHead, today: string, origin?: Origin): { title: string; sub?: string } {
   switch (group.kind) {
@@ -126,12 +134,12 @@ export function listingHeading(group: ListGroupHead, today: string, origin?: Ori
       return { title: "Früher eingestellt" };
     case "wegzeit": {
       // Bänder der Sortierung „Nächstgelegen“ (Plan 0043, E7); „darüber“ ist mehr als 2 Std. wie auf der Karte
-      const { unit, upTo } = group.band;
+      const { unit, upTo, travel = "oepnv" } = group.band;
       const from = origin ? ` ${originPhrase(origin)}` : "";
       if (unit === "min")
         return {
           title: upTo === undefined ? "Über 2 Stunden" : `Bis ${upTo} Minuten`,
-          sub: `${BY_TRANSIT}${from}`,
+          sub: `${BY[travel]}${from}`,
         };
       return {
         title: upTo === undefined ? `Über ${(METER_BANDS.at(-1) ?? 0) / 1000} km` : `Bis ${upTo / 1000} km`,
@@ -458,13 +466,46 @@ export function ageCheckLabel(check: AgeCheck, selection: ExportSelection | unde
   return `${check.fits ? "Passt" : "Passt nicht"}: am ${day} ${plural(check.months, "Monat", "Monate")} alt${window ? ` · ${window}` : ""}`;
 }
 
-/** Kachel: „25 Min.“, „über 2 Std.“ bzw. „1,4 km“ – gerundet von der Domäne (E8). */
-export function reachShort(reach: Reach): string {
-  if (reach.kind === "oepnv") {
-    const { over, value } = roundedMinutes(reach.minutes);
-    return over ? "über 2 Std." : `${value} Min.`;
+const minutesText = (minutes: number): string => {
+  const { over, value } = roundedMinutes(minutes);
+  return over ? "über 2 Std." : `${value} Min.`;
+};
+const aboutText = (minutes: number): string =>
+  roundedMinutes(minutes).over ? minutesText(minutes) : `ca. ${minutesText(minutes)}`;
+
+/** Eine Zeit der kurzen Form; `by`: Symbol davor, vorgelesen als „mit dem Auto“ usw. */
+interface ReachTime {
+  by?: "tram" | "car";
+  text: string;
+}
+
+/**
+ * Kachel und Anbieterzeile, gerendert in `ReachShort.tsx`: „25 Min.“, „über 2 Std.“ bzw. „1,4 km“, gerundet von der
+ * Domäne (E8). Mit dem Auto trägt die Zeit ein Symbol; bei „Beides“ stehen beide da, „40 · 25 Min.“ (Plan 0095, E11).
+ */
+export function reachTimes(reach: Reach): ReachTime[] {
+  switch (reach.kind) {
+    case "luftlinie":
+      return [{ text: distanceText(reach.meters) }];
+    case "oepnv":
+      return [{ text: minutesText(reach.minutes) }];
+    case "auto":
+      return [
+        reach.byFoot
+          ? { text: `${minutesText(reach.minutes)} zu Fuß` }
+          : { by: "car", text: minutesText(reach.minutes) },
+      ];
+    case "beides": {
+      const { oepnv, auto } = reach;
+      const byCar = reachTimes(auto);
+      // zu Fuß ist für beide derselbe Weg
+      if (oepnv.byFoot) return auto.byFoot ? byCar : [{ text: `${minutesText(oepnv.minutes)} zu Fuß` }, ...byCar];
+      // die Einheit steht einmal am Ende, wenn beide Zeiten sie haben
+      const shared = !auto.byFoot && !roundedMinutes(auto.minutes).over && !roundedMinutes(oepnv.minutes).over;
+      const text = minutesText(oepnv.minutes);
+      return [{ by: "tram", text: shared ? text.replace(" Min.", "") : text }, ...byCar];
+    }
   }
-  return distanceText(reach.meters);
 }
 
 const ORIGIN_PHRASES = { standort: "ab deinem Standort", karte: "ab der Kartenmitte" } as const;
@@ -475,6 +516,8 @@ export function originPhrase(origin: Origin): string {
 }
 
 const BY_TRANSIT = "mit Bus & Bahn";
+const BY_CAR = "mit dem Auto";
+const BY: Record<TravelMode, string> = { oepnv: BY_TRANSIT, auto: BY_CAR, beides: "mit Bus & Bahn oder Auto" };
 
 /**
  * Lange Form in Teilen (Plan 0012, E10): Text davor, die Linien (eine oder zwei, gerendert mit Pfeil in
@@ -489,19 +532,31 @@ export interface ReachLongParts {
 /**
  * Detail und Orts-Sheet: sagt immer, was gemeint ist (E1): „mit Bus 37 → U1“ bzw. „mit Bus & Bahn“, „zu Fuß“ oder
  * „Luftlinie“. Über 2 Std. oder ohne Weg neutral „über 2 Std. ab … (mit höchstens 1 Umstieg)“ (Plan 0012, E10).
+ * „Beides“ nennt beide Zeiten, der Startpunkt steht dann vorn (Plan 0095, E12).
  */
 export function reachLong(reach: Reach, origin: Origin): ReachLongParts {
-  const short = reachShort(reach);
   const from = originPhrase(origin);
-  if (reach.kind === "luftlinie") return { before: `ca. ${short} Luftlinie ${from}`, after: "" };
-  if (reach.byFoot) return { before: `ca. ${short} zu Fuß ${from}`, after: "" };
-  if (roundedMinutes(reach.minutes).over) return { before: `${short} ${from} (mit höchstens 1 Umstieg)`, after: "" };
-  if (reach.lines) return { before: `ca. ${short} mit `, lines: reach.lines, after: ` ${from}` };
-  return { before: `ca. ${short} ${BY_TRANSIT} ${from}`, after: "" };
+  if (reach.kind === "luftlinie") return { before: `ca. ${distanceText(reach.meters)} Luftlinie ${from}`, after: "" };
+  if (reach.kind === "beides") {
+    const { oepnv, auto } = reach;
+    if (oepnv.byFoot && auto.byFoot) return reachLong(auto, origin);
+    const time = `${from} ${aboutText(oepnv.minutes)}`;
+    // die zweite Zeit steht oft am Zeilenende und bricht nicht in sich
+    const after = `, ${aboutText(auto.minutes).replaceAll(" ", "\u00a0")} ${auto.byFoot ? "zu Fuß" : BY_CAR}`;
+    if (oepnv.byFoot) return { before: `${time} zu Fuß${after}`, after: "" };
+    if (oepnv.lines) return { before: `${time} mit `, lines: oepnv.lines, after };
+    return { before: `${time} ${BY_TRANSIT}${after}`, after: "" };
+  }
+  const time = aboutText(reach.minutes);
+  if (reach.byFoot) return { before: `${time} zu Fuß ${from}`, after: "" };
+  if (reach.kind === "auto") return { before: `${time} ${BY_CAR} ${from}`, after: "" };
+  if (roundedMinutes(reach.minutes).over) return { before: `${time} ${from} (mit höchstens 1 Umstieg)`, after: "" };
+  if (reach.lines) return { before: `${time} mit `, lines: reach.lines, after: ` ${from}` };
+  return { before: `${time} ${BY_TRANSIT} ${from}`, after: "" };
 }
 
 /** Eine Zeile der Karte „Wege ab …“ (Plan 0019, E6): Minuten, Linien (mit Pfeil in `LineChain`), Zusätze */
-interface WayRow {
+export interface WayRow {
   minutes: string;
   lines?: TransitLineNames;
   /** „zu Fuß“ bzw. „1 Umstieg“, „6 Min. zum Halt“; je ein Segment, das nicht umbricht (Review 3, N6) */
@@ -510,32 +565,39 @@ interface WayRow {
   main: boolean;
 }
 
-const about = (minutes: number) => `ca. ${roundedMinutes(minutes).value} Min.`;
-
 function wayRow(way: TransitOther, main: boolean): WayRow {
-  if (way.byFoot) return { minutes: about(way.minutes), extra: ["zu Fuß"], main };
+  if (way.byFoot) return { minutes: aboutText(way.minutes), extra: ["zu Fuß"], main };
   const extra = [`${stopMinutes(way.toStop)} Min. zum Halt`];
   if (way.transfer) extra.unshift("1 Umstieg");
-  return { minutes: about(way.minutes), lines: way.lines, extra, main };
+  return { minutes: aboutText(way.minutes), lines: way.lines, extra, main };
+}
+
+/** Hauptweg; `undefined` bei Bus & Bahn ohne Linien oder Halt, statt ihn als „zu Fuß“ umzudeuten (Arch-Review 0019, m1) */
+function mainWay({ byFoot, minutes, lines, toStop, transfer }: TransitReach): TransitOther | undefined {
+  if (byFoot) return { byFoot, minutes };
+  if (!lines || toStop === undefined) return undefined;
+  return { byFoot, minutes, lines, toStop, ...(transfer && { transfer }) };
+}
+
+interface WayParts {
+  title: string;
+  /** Wege mit Bus & Bahn oder zu Fuß */
+  rows: WayRow[];
+  reason: string | undefined;
+  /** Weg mit dem Auto, nur bei „Beides“ (Plan 0095, E13) */
+  car?: WayRow;
 }
 
 /**
  * Karte „Wege ab …“ im Detail (Plan 0019, E6): Hauptweg zuerst, dann die anderen Wege aus `transitReach`. Nur mit
  * anderen Wegen. Der Grund steht nur, wenn ein anderer Weg in der Anzeige schneller ist (Review 3, H1).
  */
-export function wayParts(
-  reach: Reach,
-  origin: Origin,
-): { title: string; rows: WayRow[]; reason: string | undefined } | undefined {
+export function wayParts(reach: Reach, origin: Origin): WayParts | undefined {
+  if (reach.kind === "beides") return bothParts(reach, origin);
   if (reach.kind !== "oepnv" || !reach.others) return undefined;
-  const { minutes, lines, toStop, transfer } = reach;
-  // Bus & Bahn ohne Linien oder Halt: keine Karte, statt den Weg als „zu Fuß“ umzudeuten (Arch-Review 0019, m1)
-  if (!reach.byFoot && (!lines || toStop === undefined)) return undefined;
-  const main: TransitOther =
-    reach.byFoot || !lines || toStop === undefined
-      ? { byFoot: true, minutes }
-      : { byFoot: false, minutes, lines, toStop, ...(transfer && { transfer }) };
-  const shown = roundedMinutes(minutes).value;
+  const main = mainWay(reach);
+  if (!main) return undefined;
+  const shown = roundedMinutes(reach.minutes).value;
   const faster = reach.others.some((other) => roundedMinutes(other.minutes).value < shown);
   return {
     title: `Wege ${originPhrase(origin)}`,
@@ -544,17 +606,39 @@ export function wayParts(
   };
 }
 
-/** Untertitel von „Nächstgelegen“ im Sortiermenü (Plan 0043, E7; Review 3, K3) */
+/**
+ * Teile des Sheets „Wege ab …“ bei „Beides“ (Plan 0095, E13): die Wege mit Bus & Bahn und die eine Zeit mit dem Auto.
+ * Es öffnet immer, wenn das Auto eine eigene Zeit hat, auch ohne Linien; ist zu Fuß schneller, gilt `wayParts`.
+ */
+function bothParts({ oepnv, auto }: BothReach, origin: Origin): WayParts | undefined {
+  const byTransit = wayParts(oepnv, origin);
+  if (auto.byFoot) return byTransit;
+  const only = mainWay(oepnv);
+  return {
+    title: `Wege ${originPhrase(origin)}`,
+    // ohne Linien nur die Zeit, „Vorschlag“ nur bei mehreren
+    rows: byTransit?.rows ?? [
+      only ? wayRow(only, false) : { minutes: aboutText(oepnv.minutes), extra: [], main: false },
+    ],
+    reason: byTransit?.reason,
+    car: { minutes: aboutText(auto.minutes), extra: [`inkl. ${PARKING_MINUTES} Min. Parken`], main: false },
+  };
+}
+
+/** Untertitel von „Nächstgelegen“ im Sortiermenü (Plan 0043, E7; Review 3, K3), je Verkehrsmittel (Plan 0095, E15) */
 export function nearSortSub(mode: ReachMode | undefined, origin: Origin | undefined): string {
   if (!origin) return "Startpunkt wählen";
-  return `${mode?.kind === "luftlinie" ? "Luftlinie" : "Wegzeit"} ${originPhrase(origin)}`;
+  const travel = mode?.kind === "wegzeit" && !mode.driveMissing ? mode.travel : "oepnv";
+  const time = { oepnv: "Wegzeit", auto: "Autozeit", beides: "Kürzere Wegzeit" }[travel];
+  return `${mode?.kind === "luftlinie" ? "Luftlinie" : time} ${originPhrase(origin)}`;
 }
 
 /**
  * Zusatz der Statuszeile hinter der Zahl (Plan 0056, E2; ADR 0039): nur der seltene Rückfall auf die Luftlinie, kurz
- * mit Grund (ADR 0011, 9). Den Startpunkt nennen Kind-Sheet und Sortiermenü.
+ * mit Grund (ADR 0011, 9), und bei „Beides“ die fehlende Autozeit (Plan 0095, E8). Den Startpunkt nennen Kind-Sheet und Sortiermenü.
  */
 export function reachNote(mode: ReachMode): string | undefined {
+  if (mode.kind === "wegzeit" && mode.driveMissing) return "Autozeit fehlt";
   if (mode.kind !== "luftlinie") return undefined;
   return mode.reason === "fehler" ? "Luftlinie, Wegzeit fehlt" : "Luftlinie, außerhalb";
 }
@@ -609,10 +693,19 @@ export function limitReason(mode: ReachMode | undefined): string | undefined {
   return undefined;
 }
 
+/** Hinweis im Filter-Sheet: „Beides“ ohne Autozeiten, die Grenzen gelten weiter für Bus & Bahn (Plan 0095, E8) */
+export function driveMissingText(mode: ReachMode | undefined): string | undefined {
+  return mode?.kind === "wegzeit" && mode.driveMissing
+    ? "Autozeiten gerade nicht verfügbar, es zählen nur Bus & Bahn."
+    : undefined;
+}
+
 /** Hinweis unter der Statuszeile, wenn `wegzeit=` gesetzt ist, aber nicht wirkt (E11); beim Laden keiner. */
 export function limitHint(limit: ReachLimit, mode: ReachMode | undefined): string | undefined {
   const label = `„${reachLimitLabel(limit)}“`;
   if (!mode) return `${label} braucht einen Startpunkt.`;
+  if (mode.kind === "wegzeit" && mode.driveMissing)
+    return `${label} gilt gerade nur für Bus & Bahn: Autozeiten nicht geladen.`;
   if (mode.kind !== "luftlinie") return undefined;
   return mode.reason === "fehler"
     ? `${label} wirkt gerade nicht: Wegzeiten nicht geladen.`
@@ -629,9 +722,12 @@ const NOWRAP_MAX = 20;
  * auf die Quelle), „abgewandelt“, Lizenz (Link). Aus `source` in `wegzeit.json`; ohne geladene Tabelle nur der
  * Verkehrsverbund des Netzes und Lizenz.
  */
-export function transitSourceNote(source: TransitSource | undefined): NotePart[] {
-  // Die Erklärung des Modells liefert die geladene Tabelle (`source.rule`, Lazy-Chunk; Arch-Review 0012, Befund 2).
-  const lead = `${source?.rule ? `${source.rule} ` : ""}Fahrplan: `;
+export function transitSourceNote(source: TransitSource | undefined, travel: TravelMode): NotePart[] {
+  // Die Erklärung des Modells liefert die geladene Tabelle (`source.rules`, Lazy-Chunk; Arch-Review 0012, Befund 2).
+  const rule = source?.rules?.[travel];
+  // Mit dem Auto zählt kein Fahrplan; die Straßen nennt `OriginPicker` (Plan 0095, E15)
+  if (travel === "auto") return rule ? [rule] : [];
+  const lead = `${rule ? `${rule} ` : ""}Fahrplan: `;
   if (!source) {
     const { attribution, url, license, licenseUrl } = NETWORKS[NETWORK].transitSource;
     return [lead, { text: attribution, href: url }, ", ", { text: license, href: licenseUrl, nowrap: true }, "."];

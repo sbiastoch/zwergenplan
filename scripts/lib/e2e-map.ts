@@ -23,7 +23,7 @@ const SHELL: readonly RegExp[] = [
   /^src\/ui\/categories\.ts$/,
 ];
 
-/** `scripts/build-data.ts` schreibt angebote.json, site.json, anbieter.json, wegzeit.json, linien.json, ICS-Dateien und Vorschauseiten. */
+/** `scripts/build-data.ts` schreibt angebote.json, site.json, anbieter.json, wegzeit.json, linien.json, auto.json, ICS-Dateien und Vorschauseiten. */
 const BUILD_DATA = /^scripts\/build-data\.ts$/;
 /** Vorschauseiten zum Teilen und 404.html (Plan 0026). */
 const SHARE_PAGES = /^scripts\/lib\/share-pages\.ts$/;
@@ -54,6 +54,17 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     /^src\/ui\/anbieter\//,
     /^src\/data\/providers\.ts$/,
     /^src\/domain\/(directory|provider-count)\.ts$/,
+    BUILD_DATA,
+  ],
+  // Wegzeit mit dem Auto (Plan 0095): Umschalter in Kind-Sheet, Filter und Onboarding, kurze Form auf Kachel und
+  // Anbieterzeile, Filter, Sortierung, Detail und Wege-Sheet je Verkehrsmittel, Rückfall ohne auto.json, Privatsphäre.
+  // Liest auto.json aus build-data.ts.
+  "e2e/auto.spec.ts": [
+    /^src\/ui\/(TravelToggle|ReachShort|ReachLong|Ways|Sheets|OriginPicker|KidSheet)\.tsx$/,
+    /^src\/ui\/(use-transit|format)\.ts$/,
+    /^src\/data\/(transit|preferences)\.ts$/,
+    /^src\/ui\/(anbieter\/ProviderSheet|karte\/(PlaceSheet|ProviderMapScreen))\.tsx$/,
+    /^src\/domain\/(reach|transit|transit-types|listing|maps-link)\.ts$/,
     BUILD_DATA,
   ],
   // Kern „Entdecken“: Liste nach Tagen, Schnellfilter und Sticker in der URL, Filter-Sheet, Altersfilter mit

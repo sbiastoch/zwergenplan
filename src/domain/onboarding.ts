@@ -8,9 +8,10 @@ import { discoverable } from "./agenda.ts";
 import { plural } from "./labels.ts";
 import { countProviders } from "./provider-count.ts";
 import type { InstallState, PushCapability } from "./pwa.ts";
-import { LIMIT_MINUTES, type ReachLimit } from "./reach.ts";
+import { LIMIT_MINUTES, PARKING_MINUTES, type ReachLimit } from "./reach.ts";
 import { byPopulation, type Region } from "./regions.ts";
 import type { Offer } from "./schema.ts";
+import type { TravelMode } from "./transit-types.ts";
 
 export type StepId = "stadt" | "alter" | "weg" | "app";
 
@@ -144,6 +145,13 @@ function appText(app: AppStepParts | undefined): StepText {
   };
 }
 
+/** Lead des Schritts „Weg“ je Verkehrsmittel (Plan 0095, E15) */
+const WAY_LEADS: Record<TravelMode, string> = {
+  oepnv: "Ich zeige, wie lange ihr mit Bus und Bahn braucht, mit höchstens einem Umstieg.",
+  auto: `Ich zeige, wie lange ihr mit dem Auto braucht, inklusive ${PARKING_MINUTES} Minuten fürs Parken.`,
+  beides: `Ich zeige beide Zeiten: mit Bus und Bahn und mit dem Auto, inklusive ${PARKING_MINUTES} Minuten fürs Parken.`,
+};
+
 /**
  * Kicker, Überschrift und Lead je Schritt (E10). Ohne Daten oder ohne Angebote steht der Lead ohne Zahlen. `first`:
  * Schritt 1 des Flows. Der Kicker hängt an der Position (Plan 0035, E2): Schritt 1 heißt „Willkommen“; steht Stadt
@@ -151,7 +159,7 @@ function appText(app: AppStepParts | undefined): StepText {
  */
 export function stepText(
   step: StepId,
-  ctx: { first: boolean; stats?: { offers: number; providers: number }; app?: AppStepParts },
+  ctx: { first: boolean; stats?: { offers: number; providers: number }; app?: AppStepParts; travel?: TravelMode },
 ): StepText {
   switch (step) {
     case "stadt": {
@@ -174,8 +182,8 @@ export function stepText(
     case "weg":
       return {
         kicker: "Gut erreichbar",
-        title: "Nur, was ihr mit Bus und Bahn schafft",
-        lead: "Ich zeige, wie lange ihr mit Bus und Bahn braucht – mit höchstens einem Umstieg.",
+        title: "Nur, was ihr gut erreicht",
+        lead: WAY_LEADS[ctx.travel ?? "oepnv"],
       };
     case "app": {
       const text = appText(ctx.app);

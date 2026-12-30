@@ -8,7 +8,6 @@ import type { ThemeChoice } from "../data/preferences.ts";
 import { ageInMonths } from "../domain/age.ts";
 import { byPopulation, type NetworkId, REGION_IDS, type RegionId } from "../domain/regions.ts";
 import { ABOUT_DATA_PATH, IMPRINT_PATH, STATS_PATH } from "../domain/share.ts";
-import type { TransitSource } from "../domain/transit-types.ts";
 import { useAppExtras } from "./AppExtras.tsx";
 import { BIRTH_DATE_INVALID, useBirthDateInput } from "./birth-date-input.ts";
 import { markAutofocus } from "./Dialog.tsx";
@@ -17,8 +16,9 @@ import { Icon } from "./icons.tsx";
 import { ForeignRows, SwitchHint } from "./NetworkRows.tsx";
 import { cancelSwitch, HAS_CHOICE, homeCity, IS_VISIT, shownCity, switchCity, VISIBLE_REGIONS } from "./network.ts";
 import { OriginPicker } from "./OriginPicker.tsx";
+import { TravelToggle } from "./TravelToggle.tsx";
 import type { OriginApi } from "./use-app-state.ts";
-import type { ReachMode } from "./use-transit.ts";
+import type { TransitApi } from "./use-transit.ts";
 
 /** Abos für die Verwaltung im Kind-Sheet (Plan 0054, E7), aus dem State der App */
 export interface AboListProps {
@@ -132,8 +132,7 @@ export function KidSheet({
   onTheme,
   today,
   origin,
-  reachMode,
-  transitSource,
+  transit,
   focusOrigin,
   onIntro,
   onClose,
@@ -144,10 +143,8 @@ export function KidSheet({
   onTheme: (t: ThemeChoice) => void;
   today: string;
   origin: OriginApi;
-  /** Modus ab dem Startpunkt: „außerhalb“ sagt das Sheet selbst (Plan 0009, N3) */
-  reachMode: ReachMode | undefined;
-  /** Namensnennung der Wegzeit-Tabelle (E3); `undefined`, solange sie nicht geladen ist */
-  transitSource: TransitSource | undefined;
+  /** Verkehrsmittel (Plan 0095, E10), Modus ab dem Startpunkt (Plan 0009, N3) und Namensnennung (E3) */
+  transit: TransitApi;
   /** geöffnet über „Startpunkt wählen“: die Stadtteil-Auswahl bekommt den Fokus */
   focusOrigin: boolean;
   /** „Einführung ansehen“: Onboarding erneut (Plan 0033, E12) */
@@ -206,13 +203,9 @@ export function KidSheet({
         </p>
         <p className="small">Bleibt nur auf diesem Gerät. Unpassende Angebote blendet der Filter aus.</p>
         {HAS_CHOICE && <CitySelect city={city} onCity={setCity} />}
-        <OriginPicker
-          api={origin}
-          mode={reachMode}
-          source={transitSource}
-          focus={focusOrigin}
-          city={IS_VISIT ? shownCity() : city}
-        />
+        <h3>Unterwegs mit</h3>
+        <TravelToggle transit={transit} />
+        <OriginPicker api={origin} transit={transit} focus={focusOrigin} city={IS_VISIT ? shownCity() : city} />
         <h3>Darstellung</h3>
         <fieldset className="plain">
           <legend className="sr-only">Darstellung</legend>

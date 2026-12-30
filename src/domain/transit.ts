@@ -6,8 +6,11 @@
  */
 import { haversineMeters } from "./geo.ts";
 import { placeKey } from "./place-key.ts";
-import { type Origin, type ReachTarget, roundedMinutes, stopMinutes } from "./reach.ts";
+import { type Origin, PARKING_MINUTES, type ReachFn, type ReachTarget, roundedMinutes, stopMinutes } from "./reach.ts";
 import type {
+  BothReach,
+  DriveReach,
+  DriveTableFile,
   TransitLineNames,
   TransitLines,
   TransitLinesFile,
@@ -15,6 +18,7 @@ import type {
   TransitReach,
   TransitTable,
   TransitTableFile,
+  TravelMode,
 } from "./transit-types.ts";
 
 /** Formatversion von `wegzeit.json` (E7); 2 seit Plan 0012 (Umstiegs-Bit, `id`) */
@@ -49,6 +53,14 @@ export const TRANSFER_PENALTY_MINUTES = 10;
  * Lazy-Chunk statt in `src/ui/format.ts`, um Start-JS zu sparen (Arch-Review 0012, Befund 2).
  */
 export const TRANSIT_RULE = `Geschätzte Wegzeit mit Bus & Bahn oder zu Fuß für einen Dienstagvormittag, inklusive Warten. Direktverbindungen gehen vor, ein Umstieg nur, wenn er mindestens ${TRANSFER_PENALTY_MINUTES} Min. spart; mehr als einen Umstieg gibt es nicht, dann lieber zu Fuß (bis ${String(ACCESS_METERS / 1000).replace(".", ",")} km zum und vom Halt). Genannt sind die Linien der häufigsten Verbindung.`;
+
+const FLAT_PARKING = `${PARKING_MINUTES} Min. fürs Parken`;
+/** Erklärung je Verkehrsmittel (Plan 0095, E15) */
+const RULES: Record<TravelMode, string> = {
+  oepnv: TRANSIT_RULE,
+  auto: `Geschätzte Zeit mit dem Auto an einem Vormittag unter der Woche, inklusive ${FLAT_PARKING} und den Weg zur Tür. Aktuelle Staus kennen wir nicht. Ist es zu Fuß schneller, zeigen wir das.`,
+  beides: `Geschätzte Zeiten für einen Vormittag unter der Woche. Bus & Bahn inklusive Warten, Auto inklusive ${FLAT_PARKING} und ohne aktuelle Staus.`,
+};
 
 /** Andere Wege (Plan 0019, E4): höchstens so viele Minuten länger als der Hauptweg, Grenze inklusiv */
 export const OTHER_SLACK_MINUTES = 15;
@@ -120,7 +132,7 @@ export function decodeTransitTable(file: TransitTableFile, placeKeys: ReadonlySe
   for (const key of placeKeys) if (!columns.has(key)) return undefined;
   return {
     id,
-    source: { ...file.source, rule: TRANSIT_RULE },
+    source: { ...file.source, rules: RULES },
     serviceDay: file.serviceDay,
     window: file.window,
     places,
@@ -153,6 +165,21 @@ export function decodeTransitLines(file: TransitLinesFile, table: TransitTable):
     if (a > names.length || b > names.length || (a === 0 && b !== 0)) return undefined;
   }
   return { names, first, second };
+}
+
+/** Formatversion von `auto.json` (Plan 0095, E5) */
+const DRIVE_TABLE_VERSION = 1;
+
+/**
+ * Prüft und dekodiert `auto.json` gegen die Datei der Tabelle, zu der sie gehört (Plan 0095, E8): Version, Kennung,
+ * Zahl der Zellen, Werte. `undefined`, wenn etwas nicht passt. Ohne Zod wie die Tabelle.
+ */
+export function decodeDriveTable(file: DriveTableFile, table: TransitTableFile): Uint8Array | undefined {
+  if (typeof file !== "object" || file === null || file.version !== DRIVE_TABLE_VERSION) return undefined;
+  if (file.table !== table.id || typeof file.minutes !== "string") return undefined;
+  const bytes = fromBase64(file.minutes);
+  if (bytes?.length !== table.lat.length * table.places.length) return undefined;
+  return bytes.every((b) => b <= MAX_MINUTES || b === NO_MINUTES) ? bytes : undefined;
 }
 
 /** Wegzeit je Ort ab einem Startpunkt (E8). */
@@ -270,6 +297,78 @@ export function transitReach(table: TransitTable, origin: Origin, lines?: Transi
       .map(toOther);
     return kept.length > 0 ? kept : undefined;
   }
+}
+
+/** So viele Haltbereiche mitteln die Fahrzeit ab einem Punkt dazwischen (Plan 0095, E6) */
+const DRIVE_ROWS = 3;
+/** Glättet das Gewicht 1 / Abstand, sonst zählte ein Halt direkt am Startpunkt allein */
+const DRIVE_SMOOTH_METERS = 50;
+
+/**
+ * Wegzeit mit dem Auto ab `origin` (Plan 0095, E6): Mittel der nächsten Zeilen, nach Abstand gewichtet, plus Parken;
+ * zu Fuß, wenn das höchstens so lange dauert. Zeilen ohne Angabe zählen nicht mit. `undefined` außerhalb des
+ * Stadtgebiets, wie bei `transitReach`.
+ */
+export function driveReach(
+  table: TransitTable,
+  drive: Uint8Array,
+  origin: Origin,
+): ((target: ReachTarget) => DriveReach) | undefined {
+  const { lat, lon, columns } = table;
+  const cols = table.places.length;
+  const near = Array.from(lat, (value, row) => ({
+    row,
+    meters: haversineMeters(origin.point, { lat: value, lon: valueAt(lon, row) }),
+  }))
+    .sort((a, b) => a.meters - b.meters)
+    .slice(0, DRIVE_ROWS);
+  if (!near[0] || near[0].meters > INSIDE_METERS) return undefined;
+  const cache = new Map<string, DriveReach>();
+  return ({ geo }) => {
+    const key = placeKey(geo);
+    const hit = cache.get(key);
+    if (hit) return hit;
+    const col = columns.get(key);
+    let sum = 0;
+    let weights = 0;
+    for (const { row, meters } of near) {
+      const minutes = col === undefined ? NO_MINUTES : valueAt(drive, row * cols + col);
+      if (minutes === NO_MINUTES) continue;
+      const weight = 1 / (meters + DRIVE_SMOOTH_METERS);
+      sum += weight * minutes;
+      weights += weight;
+    }
+    const byCar = weights === 0 ? Number.POSITIVE_INFINITY : sum / weights + PARKING_MINUTES;
+    const walk = walkMinutes(haversineMeters(origin.point, geo));
+    const byFoot = walk <= MAX_MINUTES && walk <= byCar;
+    const reach: DriveReach = { kind: "auto", minutes: byFoot ? walk : byCar, byFoot };
+    cache.set(key, reach);
+    return reach;
+  };
+}
+
+/** Wegzeit ab `origin` mit dem gewählten Verkehrsmittel (Plan 0095, E7); ohne `drive` nur mit Bus & Bahn */
+export function wayReach(
+  table: TransitTable,
+  origin: Origin,
+  travel: TravelMode,
+  { lines, drive }: { lines?: TransitLines | undefined; drive?: Uint8Array | null | undefined },
+): ReachFn | undefined {
+  const byCar = travel !== "oepnv" && drive ? driveReach(table, drive, origin) : undefined;
+  if (travel === "auto" && byCar) return byCar;
+  const byTransit = transitReach(table, origin, lines);
+  if (!byCar || !byTransit) return byTransit;
+  const cache = new Map<string, BothReach>();
+  return (target) => {
+    const key = placeKey(target.geo);
+    const hit = cache.get(key);
+    if (hit) return hit;
+    const oepnv = byTransit(target);
+    const auto = byCar(target);
+    const reach: BothReach = { kind: "beides", minutes: Math.min(oepnv.minutes, auto.minutes), oepnv, auto };
+    cache.set(key, reach);
+    return reach;
+  };
 }
 
 /** Ein Weg in der Auswahl der anderen Wege (Plan 0019, E4); `walk` ist bei zu Fuß die ganze Zeit */

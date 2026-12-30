@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { type GeoPoint, haversineMeters } from "./geo.ts";
 import { placeKey } from "./place-key.ts";
-import type { Origin } from "./reach.ts";
+import { type Origin, PARKING_MINUTES } from "./reach.ts";
 import {
   ACCESS_METERS,
+  decodeDriveTable,
   decodeTransitLines,
   decodeTransitTable,
+  driveReach,
   INSIDE_METERS,
   MAX_MINUTES,
   MAX_OTHERS,
@@ -17,8 +19,16 @@ import {
   transitReach,
   valueAt,
   walkMinutes,
+  wayReach,
 } from "./transit.ts";
-import type { TransitLines, TransitLinesFile, TransitReach, TransitTable, TransitTableFile } from "./transit-types.ts";
+import type {
+  DriveTableFile,
+  TransitLines,
+  TransitLinesFile,
+  TransitReach,
+  TransitTable,
+  TransitTableFile,
+} from "./transit-types.ts";
 
 /** Meter je Grad Breite auf der Kugel aus `geo.ts` (R · π / 180) */
 const M_PER_DEG = (6_371_008.8 * Math.PI) / 180;
@@ -96,7 +106,10 @@ describe("decodeTransitTable", () => {
     expect(Array.from(t?.minutes ?? [])).toEqual([12, 30, 10, 255]);
     expect(t?.columns.get("49.4362,11.0851")).toBe(1);
     expect(t?.places).toEqual([...keys]);
-    expect(t?.source).toEqual({ ...source, rule: TRANSIT_RULE });
+    expect(t?.source).toMatchObject(source);
+    expect(t?.source.rules?.oepnv).toBe(TRANSIT_RULE);
+    for (const mode of ["auto", "beides"] as const)
+      expect(t?.source.rules?.[mode]).toContain(`inklusive ${PARKING_MINUTES} Min. fürs Parken`);
     expect(t?.serviceDay).toBe("2026-10-13");
     expect(t?.window).toEqual({ from: "08:30", to: "10:30" });
   });
@@ -611,5 +624,116 @@ describe("Format-Konstanten", () => {
     expect(TRANSFER_PENALTY_MINUTES).toBe(10);
     expect(MAX_MINUTES).toBe(120);
     expect(NO_MINUTES).toBe(255);
+  });
+});
+
+describe("decodeDriveTable (Plan 0095, E8)", () => {
+  const drive = (overrides: Partial<DriveTableFile> = {}): DriveTableFile => ({
+    version: 1,
+    table: "0badc0de",
+    source: {
+      attribution: "© OpenStreetMap-Mitwirkende",
+      title: "",
+      url: "",
+      license: "",
+      licenseUrl: "",
+      modified: "",
+    },
+    minutes: base64([12, 30, 0, 255]),
+    ...overrides,
+  });
+
+  it("dekodiert die Zellen der passenden Tabelle", () => {
+    expect(Array.from(decodeDriveTable(drive(), file()) ?? [])).toEqual([12, 30, 0, 255]);
+  });
+
+  it.each<[string, DriveTableFile]>([
+    ["andere Version", drive({ version: 2 as 1 })],
+    ["andere Tabelle", drive({ table: "deadbeef" })],
+    ["zu wenige Zellen", drive({ minutes: base64([12, 30, 0]) })],
+    ["Wert über 120 Minuten", drive({ minutes: base64([12, 30, 121, 255]) })],
+    ["kein gültiges Base64", drive({ minutes: "%%%" })],
+    ["keine Datei", null as unknown as DriveTableFile],
+  ])("lehnt ab: %s", (_, given) => {
+    expect(decodeDriveTable(given, file())).toBeUndefined();
+  });
+});
+
+describe("driveReach (Plan 0095, E6)", () => {
+  const place = north(start, 8000);
+  const target = { geo: place };
+  const at = (rows: number[], values: number[]) => ({
+    table: table(
+      rows.map((m) => north(start, m)),
+      [place],
+      values.map(() => [255]),
+    ),
+    drive: Uint8Array.from(values),
+  });
+
+  it("mittelt die drei nächsten Zeilen nach 1 / (Abstand + 50 m) und schlägt das Parken auf", () => {
+    // Gewichte 1/50, 1/100, 1/200 = 4 : 2 : 1; die vierte Zeile zählt nicht
+    const { table: t, drive } = at([-150, 0, 50, 900], [24, 10, 17, 100]);
+    const reach = driveReach(t, drive, origin())?.(target);
+    expect(reach).toMatchObject({ kind: "auto", byFoot: false });
+    expect(reach?.minutes).toBeCloseTo((4 * 10 + 2 * 17 + 24) / 7 + PARKING_MINUTES, 6);
+  });
+
+  it("lässt Zeilen ohne Angabe aus dem Mittel weg", () => {
+    const { table: t, drive } = at([0, 50, 150], [255, 20, 20]);
+    expect(driveReach(t, drive, origin())?.(target).minutes).toBeCloseTo(20 + PARKING_MINUTES, 9);
+  });
+
+  it("zählt ohne jede Angabe als unendlich, ebenso für einen unbekannten Ort", () => {
+    const { table: t, drive } = at([0, 50, 150], [255, 255, 255]);
+    expect(driveReach(t, drive, origin())?.(target).minutes).toBe(Number.POSITIVE_INFINITY);
+    expect(driveReach(t, drive, origin())?.({ geo: north(start, 9000) }).minutes).toBe(Number.POSITIVE_INFINITY);
+  });
+
+  it("geht zu Fuß, wenn das höchstens so lange dauert", () => {
+    const close = north(start, 300); // 5,2 Min. zu Fuß
+    const t = table([start], [close], [[255]]);
+    const byFoot = driveReach(t, Uint8Array.of(1), origin())?.({ geo: close });
+    expect(byFoot).toMatchObject({ kind: "auto", byFoot: true });
+    expect(byFoot?.minutes).toBeCloseTo(walkMinutes(300), 6);
+    expect(driveReach(t, Uint8Array.of(0), origin())?.({ geo: close })).toMatchObject({ minutes: 5, byFoot: false });
+  });
+
+  it("gibt außerhalb des Stadtgebiets nichts zurück", () => {
+    const { table: t, drive } = at([INSIDE_METERS + 50], [10]);
+    expect(driveReach(t, drive, origin())).toBeUndefined();
+  });
+});
+
+describe("wayReach (Plan 0095, E7)", () => {
+  const place = north(start, 8000);
+  const target = { geo: place };
+  const t = table([start], [place], [[30]]);
+  const drive = Uint8Array.of(12);
+
+  it("rechnet je Verkehrsmittel, bei „beides“ zählt die kürzere Zeit", () => {
+    expect(wayReach(t, origin(), "oepnv", { drive })?.(target)).toMatchObject({ kind: "oepnv", minutes: 30 });
+    expect(wayReach(t, origin(), "auto", { drive })?.(target)).toMatchObject({ kind: "auto", minutes: 17 });
+    expect(wayReach(t, origin(), "beides", { drive })?.(target)).toMatchObject({
+      kind: "beides",
+      minutes: 17,
+      oepnv: { minutes: 30 },
+      auto: { minutes: 17 },
+    });
+  });
+
+  it("bleibt bei „beides“ ohne Autozeiten bei Bus & Bahn", () => {
+    expect(wayReach(t, origin(), "beides", { drive: null })?.(target)).toMatchObject({ kind: "oepnv" });
+  });
+
+  it("gibt außerhalb nichts zurück", () => {
+    const far = origin(north(start, INSIDE_METERS + 50));
+    for (const travel of ["oepnv", "auto", "beides"] as const)
+      expect(wayReach(t, far, travel, { drive })).toBeUndefined();
+  });
+
+  it("liefert je Ort dasselbe Objekt (kein neues Rendern der Kacheln)", () => {
+    const reach = wayReach(t, origin(), "beides", { drive });
+    expect(reach?.(target)).toBe(reach?.(target));
   });
 });

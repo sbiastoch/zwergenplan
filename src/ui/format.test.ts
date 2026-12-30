@@ -22,6 +22,7 @@ import {
   collectionToast,
   dayHeading,
   daysUntilLabel,
+  driveMissingText,
   endsLabel,
   exportLabel,
   formatFact,
@@ -45,7 +46,7 @@ import {
   reachLimitLabel,
   reachLong,
   reachNote,
-  reachShort,
+  reachTimes,
   registrationNote,
   savedFilteredEmpty,
   savedFilterStatusParts,
@@ -67,6 +68,10 @@ import {
 import type { ReachMode } from "./use-transit.ts";
 
 // Eigene Testangebote statt der Zod-Fixtures: src/ui bleibt zod-frei (no-zod-in-client), auch im Test.
+/** Modi mit Wegzeit (Plan 0095, E7, E8) */
+const WEGZEIT = { kind: "wegzeit", travel: "oepnv" } as const;
+const DRIVE_MISSING = { kind: "wegzeit", travel: "beides", driveMissing: true } as const;
+
 const FIXTURE_NOW = new Date("2026-10-05T12:00:00+02:00");
 
 /** Termine alle `step` Tage ab `firstDay`, Berliner Ortszeit */
@@ -172,7 +177,15 @@ describe("Texte in fremder Zeitzone (Test läuft in America/Los_Angeles)", () =>
     expect(listingHeading({ kind: "ohne-wegzeit" }, today)).toEqual({ title: "Ohne Wegzeit" });
     expect(listingHeading({ kind: "flach" }, today)).toEqual({ title: "Zuletzt gemerkt" });
     expect(nearSortSub(undefined, undefined)).toBe("Startpunkt wählen");
-    expect(nearSortSub({ kind: "oepnv" }, gostenhof)).toBe("Wegzeit ab Gostenhof");
+    expect(nearSortSub(WEGZEIT, gostenhof)).toBe("Wegzeit ab Gostenhof");
+    // je Verkehrsmittel (Plan 0095, E15)
+    expect(nearSortSub({ kind: "wegzeit", travel: "auto" }, gostenhof)).toBe("Autozeit ab Gostenhof");
+    expect(nearSortSub({ kind: "wegzeit", travel: "beides" }, gostenhof)).toBe("Kürzere Wegzeit ab Gostenhof");
+    expect(nearSortSub(DRIVE_MISSING, gostenhof)).toBe("Wegzeit ab Gostenhof");
+    const min = (travel: "auto" | "beides") =>
+      listingHeading({ kind: "wegzeit", band: { unit: "min", travel, upTo: 20 } }, today, gostenhof).sub;
+    expect(min("auto")).toBe("mit dem Auto ab Gostenhof");
+    expect(min("beides")).toBe("mit Bus & Bahn oder Auto ab Gostenhof");
     expect(nearSortSub({ kind: "laedt" }, gostenhof)).toBe("Wegzeit ab Gostenhof");
     expect(nearSortSub({ kind: "luftlinie", reason: "ausserhalb" }, gostenhof)).toBe("Luftlinie ab Gostenhof");
     expect(listedSince("2026-10-22T05:00:00+02:00")).toBe("Im Zwergenplan seit 22. Oktober");
@@ -455,23 +468,47 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
   const standort: Origin = { source: "standort", point: { lat: 49.452, lon: 11.077 }, label: "Mein Standort" };
   const karte: Origin = { source: "karte", point: { lat: 49.452, lon: 11.077 }, label: "Kartenmitte" };
 
+  /** Kurze Form als Text; Symbole in Klammern (`ReachShort`) */
+  const short = (reach: Reach) =>
+    reachTimes(reach)
+      .map(({ by, text }) => (by ? `[${by}] ${text}` : text))
+      .join(" · ");
+  const auto = (minutes: number, byFoot = false): Reach & { kind: "auto" } => ({ kind: "auto", minutes, byFoot });
+  const both = (a: Reach, b: Reach & { kind: "auto" }): Reach => {
+    if (a.kind !== "oepnv") throw new Error("nur Bus & Bahn");
+    return { kind: "beides", minutes: Math.min(a.minutes, b.minutes), oepnv: a, auto: b };
+  };
+
+  it("kurz für die Kachel: Auto und Beides (Plan 0095, E11)", () => {
+    expect(short(auto(23))).toBe("[car] 25 Min.");
+    expect(short(auto(5, true))).toBe("5 Min. zu Fuß");
+    expect(short(auto(Number.POSITIVE_INFINITY))).toBe("[car] über 2 Std.");
+    expect(short(both(oepnv(41), auto(23)))).toBe("[tram] 40 · [car] 25 Min.");
+    expect(short(both(oepnv(130), auto(46)))).toBe("[tram] über 2 Std. · [car] 45 Min.");
+    expect(short(both(oepnv(30), auto(130)))).toBe("[tram] 30 Min. · [car] über 2 Std.");
+    // zu Fuß steht nur einmal, wenn es für beide gilt
+    expect(short(both(oepnv(5, true), auto(5, true)))).toBe("5 Min. zu Fuß");
+    expect(short(both(oepnv(16, true), auto(9)))).toBe("15 Min. zu Fuß · [car] 10 Min.");
+    expect(short(both(oepnv(9), auto(12, true)))).toBe("[tram] 10 Min. · 10 Min. zu Fuß");
+  });
+
   it("kurz für die Kachel: Luftlinie gerundet mit deutschem Komma", () => {
-    expect(reachShort(luftlinie(0))).toBe("100 m");
-    expect(reachShort(luftlinie(226))).toBe("200 m");
-    expect(reachShort(luftlinie(400))).toBe("400 m");
-    expect(reachShort(luftlinie(1427))).toBe("1,4 km");
-    expect(reachShort(luftlinie(2000))).toBe("2 km");
-    expect(reachShort(luftlinie(9960))).toBe("10 km");
-    expect(reachShort(luftlinie(12_400))).toBe("12 km");
+    expect(short(luftlinie(0))).toBe("100 m");
+    expect(short(luftlinie(226))).toBe("200 m");
+    expect(short(luftlinie(400))).toBe("400 m");
+    expect(short(luftlinie(1427))).toBe("1,4 km");
+    expect(short(luftlinie(2000))).toBe("2 km");
+    expect(short(luftlinie(9960))).toBe("10 km");
+    expect(short(luftlinie(12_400))).toBe("12 km");
   });
 
   it("kurz für die Kachel: Wegzeit gerundet, über 2 Std.", () => {
-    expect(reachShort(oepnv(23))).toBe("25 Min.");
-    expect(reachShort(oepnv(13.6))).toBe("15 Min.");
-    expect(reachShort(oepnv(0, true))).toBe("5 Min.");
-    expect(reachShort(oepnv(64))).toBe("60 Min.");
-    expect(reachShort(oepnv(121))).toBe("über 2 Std.");
-    expect(reachShort(oepnv(Number.POSITIVE_INFINITY))).toBe("über 2 Std.");
+    expect(short(oepnv(23))).toBe("25 Min.");
+    expect(short(oepnv(13.6))).toBe("15 Min.");
+    expect(short(oepnv(0, true))).toBe("5 Min.");
+    expect(short(oepnv(64))).toBe("60 Min.");
+    expect(short(oepnv(121))).toBe("über 2 Std.");
+    expect(short(oepnv(Number.POSITIVE_INFINITY))).toBe("über 2 Std.");
   });
 
   it("nennt den Startpunkt", () => {
@@ -513,6 +550,25 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
     expect(long(withLines(23, [`Bus${NB}37`, "U1"]), gostenhof)).toBe(
       `ca. 25 Min. mit Bus${NB}37${NB}→ U1 ab Gostenhof`,
     );
+  });
+
+  it("Auto und Beides (Plan 0095, E12)", () => {
+    expect(long(auto(19), gostenhof)).toBe("ca. 20 Min. mit dem Auto ab Gostenhof");
+    expect(long(auto(130), gostenhof)).toBe("über 2 Std. mit dem Auto ab Gostenhof");
+    expect(long(auto(9.6, true), standort)).toBe("ca. 10 Min. zu Fuß ab deinem Standort");
+    expect(long(both(withLines(21, ["U1"]), auto(19)), gostenhof)).toBe(
+      "ab Gostenhof ca. 20 Min. mit U1, ca.\u00a020\u00a0Min. mit dem Auto",
+    );
+    expect(long(both(oepnv(41), auto(19)), gostenhof)).toBe(
+      "ab Gostenhof ca. 40 Min. mit Bus & Bahn, ca.\u00a020\u00a0Min. mit dem Auto",
+    );
+    expect(long(both(oepnv(130), auto(46)), gostenhof)).toBe(
+      "ab Gostenhof über 2 Std. mit Bus & Bahn, ca.\u00a045\u00a0Min. mit dem Auto",
+    );
+    expect(long(both(oepnv(16, true), auto(9)), gostenhof)).toBe(
+      "ab Gostenhof ca. 15 Min. zu Fuß, ca.\u00a010\u00a0Min. mit dem Auto",
+    );
+    expect(long(both(oepnv(5, true), auto(5, true)), gostenhof)).toBe("ca. 5 Min. zu Fuß ab Gostenhof");
   });
 
   it("zu Fuß ignoriert Linien", () => {
@@ -579,6 +635,40 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
       expect(wayParts(reach, standort)?.title).toBe("Wege ab deinem Standort");
     });
 
+    it("„Beides“: Wege mit Bus & Bahn und die eine Zeit mit dem Auto (Plan 0095, E13)", () => {
+      const car = { minutes: "ca. 20 Min.", extra: ["inkl. 5 Min. Parken"], main: false };
+      const others: TransitOther[] = [{ byFoot: true, minutes: 40.9 }];
+      const u1 = { kind: "oepnv", byFoot: false, minutes: 21, lines: ["U1"], toStop: 5 } satisfies Reach;
+      const row = { minutes: "ca. 20 Min.", lines: ["U1"], extra: ["5 Min. zum Halt"] };
+      expect(wayParts(both({ ...u1, others }, auto(19)), gostenhof)).toEqual({
+        title: "Wege ab Gostenhof",
+        rows: [
+          { ...row, main: true },
+          { minutes: "ca. 40 Min.", extra: ["zu Fuß"], main: false },
+        ],
+        reason: undefined,
+        car,
+      });
+      // ein Weg: keine Marke „Vorschlag“
+      expect(wayParts(both(u1, auto(19)), gostenhof)).toMatchObject({ rows: [{ ...row, main: false }], car });
+      // ohne Linien nur die Zeit
+      const bare = (minutes: number) => wayParts(both(oepnv(minutes), auto(19)), gostenhof);
+      expect(bare(41)).toMatchObject({ rows: [{ minutes: "ca. 40 Min.", extra: [], main: false }], car });
+      expect(bare(130)).toMatchObject({ rows: [{ minutes: "über 2 Std.", extra: [], main: false }], car });
+      expect(wayParts(both(oepnv(16, true), auto(9)), gostenhof)?.rows).toEqual([
+        { minutes: "ca. 15 Min.", extra: ["zu Fuß"], main: false },
+      ]);
+      // zu Fuß schneller als mit dem Auto: wie bei Bus & Bahn
+      expect(wayParts(both({ ...u1, others }, auto(9, true)), gostenhof)).toEqual(
+        wayParts({ ...u1, others }, gostenhof),
+      );
+      expect(wayParts(both(oepnv(5, true), auto(5, true)), gostenhof)).toBeUndefined();
+    });
+
+    it("nur mit dem Auto gibt es einen Weg, also keine Karte", () => {
+      expect(wayParts(auto(19), gostenhof)).toBeUndefined();
+    });
+
     it("Hauptweg zu Fuß", () => {
       const reach: Reach = {
         ...base,
@@ -609,8 +699,10 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
   });
 
   it("Statuszeile: nur der Rückfall auf die Luftlinie, kurz mit Grund (Plan 0056, E2; ADR 0039)", () => {
-    expect(reachNote({ kind: "oepnv" })).toBeUndefined();
+    expect(reachNote(WEGZEIT)).toBeUndefined();
     expect(reachNote({ kind: "laedt" })).toBeUndefined();
+    // „Beides“ ohne Autozeiten (Plan 0095, E8)
+    expect(reachNote(DRIVE_MISSING)).toBe("Autozeit fehlt");
     expect(reachNote({ kind: "luftlinie", reason: "fehler" })).toBe("Luftlinie, Wegzeit fehlt");
     expect(reachNote({ kind: "luftlinie", reason: "ausserhalb" })).toBe("Luftlinie, außerhalb");
   });
@@ -627,7 +719,11 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
     expect(limitReason({ kind: "luftlinie", reason: "ausserhalb" })).toBe(
       "Wegzeiten gibt es nur für Startpunkte in Nürnberg und Fürth.",
     );
-    expect(limitReason({ kind: "oepnv" })).toBeUndefined();
+    expect(limitReason(WEGZEIT)).toBeUndefined();
+    // „Beides“ ohne Autozeiten: Die Chips bleiben bedienbar, der Hinweis steht extra (Plan 0095, E8)
+    expect(limitReason(DRIVE_MISSING)).toBeUndefined();
+    expect(driveMissingText(DRIVE_MISSING)).toBe("Autozeiten gerade nicht verfügbar, es zählen nur Bus & Bahn.");
+    expect(driveMissingText(WEGZEIT)).toBeUndefined();
   });
 
   it("Hinweis unter der Statuszeile, wenn wegzeit= nicht wirkt (E11)", () => {
@@ -641,7 +737,10 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
     );
     // lädt: Platzhalter-Block statt Hinweis; mit Wegzeit wirkt die Grenze
     expect(limitHint(at30, { kind: "laedt" })).toBeUndefined();
-    expect(limitHint(at30, { kind: "oepnv" })).toBeUndefined();
+    expect(limitHint(at30, WEGZEIT)).toBeUndefined();
+    expect(limitHint(at30, DRIVE_MISSING)).toBe(
+      "„bis 30 Min.“ gilt gerade nur für Bus & Bahn: Autozeiten nicht geladen.",
+    );
   });
 });
 
@@ -654,15 +753,15 @@ describe("Quellenhinweis der Wegzeit (Plan 0009, E3: CC BY-SA 3.0 DE, 4a und 4c)
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/",
     validFrom: "2026-06-24",
     validTo: "2026-12-12",
-    // Satz zum Modell: setzt erst decodeTransitTable (Lazy-Chunk, TRANSIT_RULE); hier ein Platzhalter
-    rule: "Regel.",
+    // Satz zum Modell: setzt erst decodeTransitTable (Lazy-Chunk); hier ein Platzhalter
+    rules: { oepnv: "Regel.", auto: "Auto-Regel.", beides: "Beide-Regel." },
   };
   const text = (parts: ReturnType<typeof transitSourceNote>) =>
     parts.map((p) => (typeof p === "string" ? p : p.text)).join("");
   const links = (parts: ReturnType<typeof transitSourceNote>) => parts.filter((p) => typeof p !== "string");
 
   it("nennt Rechteinhaber, Titel mit Stand, „abgewandelt“ und die Lizenz, beide als Link", () => {
-    const parts = transitSourceNote(source);
+    const parts = transitSourceNote(source, "oepnv");
     expect(text(parts)).toBe(
       "Regel. " +
         "Fahrplan: VGN – Verkehrsverbund Großraum Nürnberg GmbH, ‚VGN-Soll-Daten vom 24.06.2026‘, abgewandelt, " +
@@ -675,7 +774,7 @@ describe("Quellenhinweis der Wegzeit (Plan 0009, E3: CC BY-SA 3.0 DE, 4a und 4c)
   });
 
   it("nennt den Satz zum Modell aus der Domäne, mit 10 Min. und 1,5 km aus den Konstanten (Arch-Review 0012, H7)", () => {
-    const parts = transitSourceNote({ ...source, rule: TRANSIT_RULE });
+    const parts = transitSourceNote({ ...source, rules: { ...source.rules, oepnv: TRANSIT_RULE } }, "oepnv");
     expect(text(parts)).toMatch(
       /^Geschätzte Wegzeit mit Bus & Bahn oder zu Fuß für einen Dienstagvormittag, inklusive Warten\. /,
     );
@@ -683,23 +782,32 @@ describe("Quellenhinweis der Wegzeit (Plan 0009, E3: CC BY-SA 3.0 DE, 4a und 4c)
     expect(TRANSIT_RULE).toContain(`mindestens ${TRANSFER_PENALTY_MINUTES} Min. spart`);
     expect(TRANSIT_RULE).toContain(`bis ${String(ACCESS_METERS / 1000).replace(".", ",")} km zum und vom Halt`);
     // ohne Erklärung (Tabelle noch nicht dekodiert) nur die Quelle
-    const { rule: _rule, ...plain } = source;
-    expect(text(transitSourceNote(plain))).toMatch(/^Fahrplan: VGN/);
+    const { rules: _rules, ...plain } = source;
+    expect(text(transitSourceNote(plain, "oepnv"))).toMatch(/^Fahrplan: VGN/);
+  });
+
+  it("je Verkehrsmittel (Plan 0095, E15): Auto ohne Fahrplan, Beides mit", () => {
+    expect(transitSourceNote(source, "auto")).toEqual(["Auto-Regel."]);
+    expect(text(transitSourceNote(source, "beides"))).toMatch(/^Beide-Regel\. Fahrplan: VGN/);
+    // Tabelle noch nicht geladen
+    expect(transitSourceNote(undefined, "auto")).toEqual([]);
   });
 
   it("lange Lizenz-Bezeichnung aus den Daten darf umbrechen (N4)", () => {
     const long = { ...source, license: "Datenlizenz Deutschland – Namensnennung – Version 2.0" };
-    expect(links(transitSourceNote(long)).at(-1)).toEqual({ text: long.license, href: long.licenseUrl });
+    expect(links(transitSourceNote(long, "oepnv")).at(-1)).toEqual({ text: long.license, href: long.licenseUrl });
   });
 
   it("entsteht aus `source`, nicht fest im Code", () => {
     const fixture = { ...source, attribution: "Fiktive Testdaten", title: "Fiktiver Fahrplan", license: "CC0 1.0" };
-    expect(text(transitSourceNote(fixture))).toContain("Fahrplan: Fiktive Testdaten, ‚Fiktiver Fahrplan‘, abgewandelt");
-    expect(text(transitSourceNote(fixture))).toContain("Lizenz CC0 1.0.");
+    expect(text(transitSourceNote(fixture, "oepnv"))).toContain(
+      "Fahrplan: Fiktive Testdaten, ‚Fiktiver Fahrplan‘, abgewandelt",
+    );
+    expect(text(transitSourceNote(fixture, "oepnv"))).toContain("Lizenz CC0 1.0.");
   });
 
   it("ohne geladene Tabelle: VGN und Lizenz, beide als Link (die Erklärung kommt mit der Tabelle)", () => {
-    const parts = transitSourceNote(undefined);
+    const parts = transitSourceNote(undefined, "oepnv");
     expect(text(parts)).toBe("Fahrplan: VGN – Verkehrsverbund Großraum Nürnberg GmbH, CC BY-SA 3.0 DE.");
     expect(links(parts)).toEqual([
       { text: "VGN – Verkehrsverbund Großraum Nürnberg GmbH", href: "https://www.vgn.de/web-entwickler/open-data/" },
@@ -872,7 +980,7 @@ describe("Hinweis im Kind-Sheet (Plan 0009, N3)", () => {
       cls: "hint bad",
       text: "Dein Standort liegt außerhalb des Großraums Nürnberg. Wähle einen Stadtteil.",
     });
-    expect(originHint("denied", standort, { kind: "oepnv" })?.cls).toBe("hint bad");
+    expect(originHint("denied", standort, WEGZEIT)?.cls).toBe("hint bad");
   });
 
   it("außerhalb des Stadtgebiets sagt es das Sheet selbst, für Standort und Kartenmitte", () => {
@@ -882,7 +990,7 @@ describe("Hinweis im Kind-Sheet (Plan 0009, N3)", () => {
   });
 
   it("Standort: Wegzeit nur, wenn sie kommt oder da ist; ohne Tabelle Entfernung", () => {
-    const modes: ReachMode[] = [{ kind: "oepnv" }, { kind: "laedt" }];
+    const modes: ReachMode[] = [WEGZEIT, { kind: "laedt" }];
     for (const mode of modes) {
       expect(originHint(undefined, standort, mode)).toEqual({
         cls: "hint ok",
@@ -897,7 +1005,7 @@ describe("Hinweis im Kind-Sheet (Plan 0009, N3)", () => {
   it("kein Hinweis ohne Startpunkt, beim Stadtteil und bei der Kartenmitte im Stadtgebiet", () => {
     expect(originHint(undefined, undefined, undefined)).toBeUndefined();
     expect(originHint(undefined, stadtteil, fehler)).toBeUndefined();
-    expect(originHint(undefined, karte, { kind: "oepnv" })).toBeUndefined();
+    expect(originHint(undefined, karte, WEGZEIT)).toBeUndefined();
     expect(originHint(undefined, karte, fehler)).toBeUndefined();
   });
 });

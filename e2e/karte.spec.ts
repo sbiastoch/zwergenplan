@@ -219,7 +219,9 @@ test("Startseite lädt weder Karten- noch Wegzeit-Code und fragt OpenFreeMap nic
   await page.goto("./");
   await expect(page.getByTestId("offer").first()).toBeVisible();
   await page.waitForLoadState("networkidle");
-  expect(requests.filter((url) => /\/assets\/(karte|oepnv)\/|openfreemap|\/data\/wegzeit\.json/.test(url))).toEqual([]);
+  expect(
+    requests.filter((url) => /\/assets\/(karte|oepnv)\/|openfreemap|\/data\/(wegzeit|linien|auto)\.json/.test(url)),
+  ).toEqual([]);
 });
 
 test.describe("mit gemockten Kacheln", () => {
@@ -356,6 +358,20 @@ test.describe("mit gemockten Kacheln", () => {
     await expect(page.getByTestId("offer").first().locator(".meta")).toContainText(/ · \d+ Min\.$/);
   });
 
+  test("Orts-Sheet mit dem Auto: Zeit und Route mit dem Auto (Plan 0095, E12, E14)", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
+      localStorage.setItem("zwergenplan.unterwegs", "auto");
+    });
+    await openMap(page);
+    await tapAt(page, ...BEISPIELHOF);
+    const route = page
+      .getByRole("dialog", { name: "Familientreff Beispielhof" })
+      .getByRole("link", { name: /Route in Google Maps/ });
+    await expect(route.locator(".reach-long")).toHaveText("ca. 10 Min. mit dem Auto ab Gostenhof");
+    await expect(route).toHaveAttribute("href", /&travelmode=driving$/);
+  });
+
   test("Orts-Sheet mit zwei Linien: „→“ in einer Zeile mit beiden Namen (Plan 0012, E1, Review 2, W3)", async ({
     page,
   }) => {
@@ -387,8 +403,9 @@ test.describe("mit gemockten Kacheln", () => {
     const chunk = page.waitForResponse((r) => /\/assets\/oepnv\/[^/]+\.js$/.test(r.url()) && r.ok());
     // Plan 0012, E3: die Linien kommen nach Tabelle und Chunk; erst danach beginnt die Zählung
     const lines = page.waitForResponse((r) => r.url().endsWith("/data/linien.json") && r.ok());
+    const drive = page.waitForResponse((r) => r.url().endsWith("/data/auto.json") && r.ok());
     await page.getByRole("button", { name: "Karte", exact: true }).click();
-    await Promise.all([table, chunk, lines]);
+    await Promise.all([table, chunk, lines, drive]);
     await expect(mapBox(page)).toHaveAttribute("data-state", "bereit", MAP_READY);
 
     // Startpunkt über das Kind-Sheet: ab der Wahl kein Request außer Kacheln (die Karte fährt hin, ADR 0039)

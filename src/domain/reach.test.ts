@@ -33,6 +33,25 @@ const theater = { geo: { lat: 49.4495, lon: 11.0601 } };
 const luftlinie = (meters: number): Reach => ({ kind: "luftlinie", meters });
 const oepnv = (minutes: number, byFoot = false): Reach => ({ kind: "oepnv", minutes, byFoot });
 
+describe("Auto und Beides (Plan 0095, E7)", () => {
+  const auto = (minutes: number): Reach => ({ kind: "auto", minutes, byFoot: false });
+  const both = (minutes: number): Reach => ({
+    kind: "beides",
+    minutes,
+    oepnv: { kind: "oepnv", minutes: 50, byFoot: false },
+    auto: { kind: "auto", minutes, byFoot: false },
+  });
+
+  it("vergleicht und begrenzt nach den Minuten, bei „Beides“ nach der kürzeren Zeit", () => {
+    expect(compareReach(auto(10), auto(20))).toBeLessThan(0);
+    expect(compareReach(both(20), both(10))).toBeGreaterThan(0);
+    expect(compareReach(auto(90), luftlinie(10))).toBeLessThan(0);
+    expect(withinLimit(auto(20), { kind: "minuten", value: 20 })).toBe(true);
+    expect(withinLimit(both(20), { kind: "minuten", value: 20 })).toBe(true);
+    expect(withinLimit(both(45), { kind: "minuten", value: 20 })).toBe(false);
+  });
+});
+
 describe("airlineReach", () => {
   it("liefert die Luftlinie vom Startpunkt zum Ort (bisher reachTo)", () => {
     const reach = airlineReach(gostenhof)(theater);

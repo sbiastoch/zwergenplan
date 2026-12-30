@@ -1,10 +1,12 @@
 /**
  * Alles, was nur auf diesem Gerät bleibt (localStorage): Geburtsdatum, Merkliste (samt Vorgemerktem), gemerkte Anbieter,
- * Darstellung, Startpunkt (Stadtteil-ID oder gerundeter Punkt, ADR 0017), die gewählte Stadt samt Netz (Plan 0078, E4; ihr Netz sieht man an der geladenen Datei, ADR 0053), dazu das Flag „Onboarding erledigt“ (ohne Personenbezug,
+ * Darstellung, Verkehrsmittel, Startpunkt (Stadtteil-ID oder gerundeter Punkt, ADR 0017), die gewählte Stadt samt Netz (Plan 0078, E4; ihr Netz sieht man an der geladenen Datei, ADR 0053), dazu das Flag „Onboarding erledigt“ (ohne Personenbezug,
  * Plan 0033, E2; versioniert seit Plan 0035, E4). Nichts davon gelangt in URL,
  * Logs oder Requests (docs/architecture.md). Jeder Zugriff ist gekapselt: Im privaten Modus o. ä. gilt die
  * Einstellung nur für die Sitzung.
  */
+import type { TravelMode } from "../domain/transit-types.ts";
+
 const KEYS = {
   birthDate: "zwergenplan.geburtsdatum",
   saved: "zwergenplan.merkliste",
@@ -14,6 +16,8 @@ const KEYS = {
   theme: "zwergenplan.darstellung",
   originDistrict: "zwergenplan.entfernung-ab",
   originPoint: "zwergenplan.startpunkt",
+  /** „auto“ oder „beides“; ohne Eintrag Bus & Bahn (Plan 0095, E9) */
+  travel: "zwergenplan.unterwegs",
   onboarding: "zwergenplan.einfuehrung",
   /** gewählte Stadt und ihr Netz (Plan 0078, E4); das Netz liest auch das Inline-Skript in index.html */
   city: "zwergenplan.stadt",
@@ -126,6 +130,19 @@ export function loadTheme(): ThemeChoice {
 
 export function saveTheme(choice: ThemeChoice): void {
   write(KEYS.theme, choice === "auto" ? undefined : choice);
+}
+
+/**
+ * Verkehrsmittel für die Wegzeit (Plan 0095, E9): nur auf dem Gerät, nie in der URL oder in einem Request; allein der
+ * Routen-Link zu Google Maps nennt es, auf Tipp (ADR 0061, Punkt 6). Ohne Eintrag gilt Bus & Bahn.
+ */
+export function loadTravel(): TravelMode {
+  const value = read(KEYS.travel);
+  return value === "auto" || value === "beides" ? value : "oepnv";
+}
+
+export function saveTravel(travel: TravelMode): void {
+  write(KEYS.travel, travel === "oepnv" ? undefined : travel);
 }
 
 /**

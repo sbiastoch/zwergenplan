@@ -1,14 +1,14 @@
 /**
- * Wegzeit-Tabelle und Linien laden (Plan 0009, E9; Plan 0012, E9; ADR 0011, ADR 0015): nur `fetch` vom eigenen
- * Origin, die Dateien des gewählten Netzes. Aus src/domain nur der Pfad (ADR 0010); prüfen und dekodieren machen
- * `decodeTransitTable` und `decodeTransitLines`. Wann geladen wird, entscheidet `useTransit`
- * (src/ui/use-transit.ts), nie die Wahl eines Startpunkts.
+ * Wegzeit-Tabelle, Linien und Autozeiten laden (Plan 0009, E9; Plan 0012, E9; Plan 0095, E8; ADR 0011, 0015, 0061):
+ * nur `fetch` vom eigenen Origin, die Dateien des gewählten Netzes. Aus src/domain nur der Pfad (ADR 0010); prüfen und
+ * dekodieren macht `src/domain/transit.ts`. Wann geladen wird, entscheidet `useTransit` (src/ui/use-transit.ts), nie
+ * die Wahl eines Startpunkts oder Verkehrsmittels.
  */
 import { siteDataPath } from "../domain/data-path.ts";
 import type { NetworkId } from "../domain/regions.ts";
-import type { TransitLinesFile, TransitTableFile } from "../domain/transit-types.ts";
+import type { DriveTableFile, TransitLinesFile, TransitTableFile } from "../domain/transit-types.ts";
 
-/** Gemeinsames Zeitlimit für Tabelle (Abruf und Lesen) und Rechenlogik (E9); die Linien haben ein eigenes gleich langes */
+/** Gemeinsames Zeitlimit für Tabelle (Abruf und Lesen) und Rechenlogik (E9); Linien und Autozeiten je ein eigenes gleich langes */
 export const TRANSIT_TIMEOUT_MS = 8000;
 
 /** Abhängigkeiten von `loadTransit`, wie `SiteEnv`: Im Unit-Test stehen hier Stubs. */
@@ -40,6 +40,11 @@ export interface TransitLoad<L> {
    * Minuten warten nicht darauf.
    */
   lines: Promise<TransitLinesFile | undefined>;
+  /**
+   * Autozeiten (Plan 0095, E8), geladen wie die Linien und **immer** mit ihnen, auch ohne Wahl „Auto“: So verrät kein
+   * Request die Wahl. Wirft nie.
+   */
+  drive: Promise<DriveTableFile | undefined>;
 }
 
 export type ChunkOutcome = "ok" | "fehler" | "zeitlimit";
@@ -71,11 +76,17 @@ export async function loadTransit<L>(
       Promise.race([logic, expired]),
       getJson<TransitTableFile>(siteDataPath(network, "wegzeit.json"), { signal, cache }, env),
     ]);
-    if (settled === "zeitlimit") return { logic: undefined, file, chunk: settled, lines: Promise.resolve(undefined) };
-    // Ohne Logik gibt es keine Wegzeit, ohne Tabelle keine Zellen: dann keine Linien-Anfrage (Review W2, H10)
-    const lines =
-      settled.value !== undefined && file !== undefined ? loadLines(network, cache, env) : Promise.resolve(undefined);
-    return { logic: settled.value, file, chunk: settled.chunk, lines };
+    const { value, chunk } = settled === "zeitlimit" ? { value: undefined, chunk: settled } : settled;
+    // Ohne Logik gibt es keine Wegzeit, ohne Tabelle keine Zellen: dann keine weitere Anfrage (Review W2, H10)
+    const more = value !== undefined && file !== undefined;
+    const none = Promise.resolve(undefined);
+    return {
+      logic: value,
+      file,
+      chunk,
+      lines: more ? loadMore<TransitLinesFile>("linien.json", network, cache, env) : none,
+      drive: more ? loadMore<DriveTableFile>("auto.json", network, cache, env) : none,
+    };
   } finally {
     clearTimeout(timer);
   }
@@ -83,7 +94,7 @@ export async function loadTransit<L>(
 
 /**
  * Build-Artefakt vom eigenen Origin als JSON, `undefined` bei Netz-, HTTP- oder JSON-Fehler. Ohne Zod im Client:
- * `decodeTransitTable` bzw. `decodeTransitLines` prüfen den Inhalt (E8; Plan 0012, E8). Wirft nie.
+ * die `decode…`-Funktionen der Rechenlogik prüfen den Inhalt (E8; Plan 0012, E8). Wirft nie.
  */
 async function getJson<T>(
   file: string,
@@ -99,15 +110,18 @@ async function getJson<T>(
 }
 
 /**
- * `linien.json` mit niedriger Priorität, eigenem Abbruch und eigenem Zeitlimit ab der Anfrage; das `finally` von
- * `loadTransit` räumt diesen Timer nicht ab (Plan 0012, E9). Wirft nie.
+ * Datei zur Tabelle (`linien.json`, `auto.json`) mit niedriger Priorität, eigenem Abbruch und eigenem Zeitlimit ab der
+ * Anfrage; das `finally` von `loadTransit` räumt diesen Timer nicht ab (Plan 0012, E9). Wirft nie.
  */
-function loadLines(network: NetworkId, cache: RequestCache, env: TransitEnv): Promise<TransitLinesFile | undefined> {
+function loadMore<T>(
+  name: "linien.json" | "auto.json",
+  network: NetworkId,
+  cache: RequestCache,
+  env: TransitEnv,
+): Promise<T | undefined> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), env.timeoutMs);
-  return getJson<TransitLinesFile>(
-    siteDataPath(network, "linien.json"),
-    { signal: controller.signal, cache, priority: "low" },
-    env,
-  ).finally(() => clearTimeout(timer));
+  return getJson<T>(siteDataPath(network, name), { signal: controller.signal, cache, priority: "low" }, env).finally(
+    () => clearTimeout(timer),
+  );
 }

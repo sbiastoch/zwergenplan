@@ -74,9 +74,16 @@
   }
 
   /* Kachel: „25 Min.“ bzw. „1,4 km“ bricht nie zwischen Zahl und Einheit */
-  .meta .dist {
+  .dist {
     white-space: nowrap;
+  }
+  .meta .dist {
     font-weight: 700;
+  }
+  .dist .ic {
+    display: inline-block;
+    vertical-align: -3px;
+    margin-right: 4px;
   }
 
   /*

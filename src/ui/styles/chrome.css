@@ -348,6 +348,30 @@
     }
   }
 
+  /* Umschalter „Unterwegs mit“ (TravelToggle.tsx, Plan 0095, E10): Knöpfe so breit wie ihr Text, bei wenig Platz oder
+     großer Schrift untereinander. Der gewählte trägt die Fläche selbst, die Spalten sind ungleich breit. */
+  .travel {
+    margin: 0 5px 12px 0;
+  }
+  .travel .seg {
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 26px;
+  }
+  .travel .seg-btn {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    border: 2px solid transparent;
+    border-radius: 22px;
+  }
+  .travel .seg-btn[aria-pressed="true"] {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+
   /* Hinweise zu anderen Städten (Plan 0078): Rückweg aus einem Besuch, Gemerktes dort */
   .network-row {
     display: flex;

@@ -431,6 +431,105 @@ export function timetableSchema(network: NetworkId) {
   });
 }
 
+/** Straßenarten mit Autoverkehr aus OSM `highway` (Plan 0095, E1) */
+export const ROAD_CLASSES = [
+  "motorway",
+  "trunk",
+  "primary",
+  "secondary",
+  "tertiary",
+  "unclassified",
+  "residential",
+  "living_street",
+  "motorway_link",
+  "trunk_link",
+  "primary_link",
+  "secondary_link",
+  "tertiary_link",
+] as const;
+export type RoadClass = (typeof ROAD_CLASSES)[number];
+
+const Count = z.int().nonnegative();
+/** Straßen reichen bis zur nächsten Kreuzung über die bbox hinaus, eine Autobahn einige Kilometer */
+const STREET_MARGIN = 0.3;
+
+/**
+ * Straßenauszug für die Wegzeit mit dem Auto (Plan 0095, E1; ADR 0061), erzeugt von `pnpm pipeline strassen` aus
+ * OpenStreetMap. Rohangaben ohne Sekunden: Das Tempo rechnet erst der Build (`scripts/transit/streets.ts`). Spalten
+ * statt Objekte, weil es Zehntausende Abschnitte sind.
+ */
+const StreetsBase = z
+  .strictObject({
+    source: z.strictObject({
+      attribution: z.string().min(1),
+      title: z.string().min(1),
+      url: z.url(),
+      license: z.string().min(1),
+      licenseUrl: z.url(),
+      /** Stand der OSM-Daten (`timestamp_osm_base`) */
+      modified: Instant,
+      fetchedAt: Instant,
+    }),
+    /** Straßenart, Tempolimit in km/h (`null` = nicht angegeben) und Einbahn; `kind` eines Abschnitts zeigt hierher */
+    kinds: z.array(z.tuple([z.enum(ROAD_CLASSES), z.int().min(1).max(130).nullable(), z.boolean()])),
+    /** Knoten (Kreuzungen und Enden): Grad × 1e5, ab dem zweiten Wert als Differenz */
+    lat: z.array(z.int()).min(2),
+    lon: z.array(z.int()),
+    /** Knoten mit Ampel, aufsteigend, ab dem zweiten Wert als Differenz */
+    lights: z.array(Count),
+    /** Abschnitte: Anfangsknoten als Differenz zum vorigen Abschnitt, Endknoten als Differenz zum Anfang */
+    from: z.array(Count),
+    to: z.array(z.int()),
+    /** Länge in Metern */
+    meters: z.array(z.int().positive()),
+    kind: z.array(Count),
+    /** Ampeln unterwegs, ohne die beiden Enden */
+    signals: z.array(Count),
+  })
+  .refine((s) => s.lat.length === s.lon.length, { message: "lat und lon brauchen gleich viele Werte", path: ["lon"] })
+  .refine((s) => [s.to, s.meters, s.kind, s.signals].every((x) => x.length === s.from.length), {
+    message: "from, to, meters, kind und signals brauchen gleich viele Werte",
+    path: ["from"],
+  })
+  .refine((s) => s.kind.every((k) => k < s.kinds.length), { message: "kind außerhalb von kinds", path: ["kind"] })
+  .refine((s) => s.lights.reduce((sum, d) => sum + d, 0) < s.lat.length, {
+    message: "Ampel an einem unbekannten Knoten",
+    path: ["lights"],
+  })
+  .refine(
+    (s) => {
+      let from = 0;
+      return s.to.every((d, i) => {
+        from += s.from[i] ?? 0;
+        return from < s.lat.length && from + d >= 0 && from + d < s.lat.length;
+      });
+    },
+    { message: "Abschnitt an einem unbekannten Knoten", path: ["to"] },
+  );
+
+/** Schema des Straßenauszugs eines Netzes: alle Knoten in dessen bbox, mit Rand für angeschnittene Straßen */
+export function streetsSchema(network: NetworkId) {
+  const { minLat, maxLat, minLon, maxLon } = NETWORKS[network].bbox;
+  const bbox = {
+    minLat: minLat - STREET_MARGIN,
+    maxLat: maxLat + STREET_MARGIN,
+    minLon: minLon - STREET_MARGIN,
+    maxLon: maxLon + STREET_MARGIN,
+  };
+  return StreetsBase.refine(
+    (s) => {
+      let lat = 0;
+      let lon = 0;
+      return s.lat.every((d, i) => {
+        lat += d;
+        lon += s.lon[i] ?? 0;
+        return inBounds({ lat: lat / 1e5, lon: lon / 1e5 }, bbox);
+      });
+    },
+    { message: `alle Knoten müssen in der bbox des Netzes ${network} liegen`, path: ["lat"] },
+  );
+}
+
 export type Venue = z.infer<typeof Venue>;
 export type OpenVenue = z.infer<typeof OpenVenue>;
 export type Provider = z.infer<typeof Provider>;
@@ -443,6 +542,7 @@ export type Offer = z.infer<typeof Offer>;
 export type OffersFile = z.infer<typeof OffersFile>;
 export type Timetable = z.infer<typeof TimetableBase>;
 export type TransitMode = z.infer<typeof TransitMode>;
+export type Streets = z.infer<typeof StreetsBase>;
 export type Format = z.infer<typeof Format>;
 export type Registration = z.infer<typeof Registration>;
 export type Cost = z.infer<typeof Cost>;

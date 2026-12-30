@@ -277,7 +277,7 @@ jobs:
         if: needs.scope.outputs.data == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          ERLAUBT: '^(?:data/(?:offers|ruhend)\.json|data/netze/[a-z]+/(?:offers|ruhend|fahrplan)\.json|data/oepnv/fahrplan\.json|data/(?:raw|discover)/[^/]+\.json|data/kosten\.csv|data/(?:providers|id-hinnehmen)\.yaml|docs/(?!design/).+\.md|[^/]+\.md|\.claude/skills/.+\.md|\.claude/agents/[^/]+\.md)$'
+          ERLAUBT: '^(?:data/(?:offers|ruhend)\.json|data/netze/[a-z]+/(?:offers|ruhend|fahrplan|strassen)\.json|data/oepnv/(?:fahrplan|strassen)\.json|data/(?:raw|discover)/[^/]+\.json|data/kosten\.csv|data/(?:providers|id-hinnehmen)\.yaml|docs/(?!design/).+\.md|[^/]+\.md|\.claude/skills/.+\.md|\.claude/agents/[^/]+\.md)$'
         run: |
           fehler() { echo "::error::Datenweg: $1"; exit 1; }
           api="repos/$GITHUB_REPOSITORY/deployments"

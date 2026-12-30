@@ -41,6 +41,16 @@ async function withGostenhof(page: Page) {
   await expect(page.locator(".meta .dist").first()).toHaveText(/ Min\.$/);
 }
 
+/** Verkehrsmittel vor dem Laden gemerkt (Plan 0095, E9), Startpunkt Gostenhof, alle Zeiten da */
+async function withTravel(page: Page, travel: "auto" | "beides", path = "./") {
+  await page.evaluate((value) => {
+    localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
+    localStorage.setItem("zwergenplan.unterwegs", value);
+  }, travel);
+  await page.goto(path);
+  await expect(page.getByTestId("offer").filter({ hasText: "Musikgarten" })).toContainText("mit dem Auto 15 Min.");
+}
+
 /** Karte mit Stadtteil als Startpunkt (Plan 0005): Liste darunter mit Wegzeit (Plan 0056, E5), keine Werkzeugzeile (E4). */
 async function openMap(page: Page) {
   await withGostenhof(page);
@@ -150,6 +160,7 @@ const MAP_VIEWS = new Set([
 const CONSOLE_ERRORS: Record<string, RegExp[]> = {
   "entdecken-wegzeit-rueckfall": [/\/data\/wegzeit\.json\b/],
   "filter-sheet-wegzeit-rueckfall": [/\/data\/wegzeit\.json\b/],
+  "filter-sheet-auto-rueckfall": [/\/data\/auto\.json\b/],
   "anbieter-fehler": [/\/data\/anbieter\.json\b/],
   "anbieter-sheet-fehler": [/\/data\/anbieter\.json\b/],
 };
@@ -476,6 +487,58 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
       .getByRole("button", { name: /Wege & Route in Google Maps/ })
       .click();
     await expect(page.getByRole("dialog", { name: "Wege ab Gostenhof" }).locator(".ways li")).toHaveCount(2);
+  },
+  // Plan 0095, E10 bis E13: zwei Zeiten je Kachel, Umschalter in Filter und Kind-Sheet, Sheet mit zwei Abschnitten und
+  // zwei Maps-Knöpfen. Musikgarten: 30 Min. mit Bus & Bahn, 15 mit dem Auto (nachgerechnet in auto.spec.ts)
+  "entdecken-auto": (page) => withTravel(page, "auto"),
+  "entdecken-beides": (page) => withTravel(page, "beides"),
+  "filter-sheet-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page.getByRole("button", { name: /^Alle Filter/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filter" });
+    await sheet.getByRole("heading", { name: "Wegzeit" }).scrollIntoViewIfNeeded();
+    await expect(sheet.getByText("Es reicht, wenn eine der beiden Zeiten passt.")).toBeVisible();
+  },
+  "filter-sheet-auto-rueckfall": async (page) => {
+    await page.route("**/data/auto.json", (route) => route.abort());
+    await page.evaluate(() => {
+      localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
+      localStorage.setItem("zwergenplan.unterwegs", "beides");
+    });
+    await page.goto("./");
+    await expect(page.getByRole("status")).toContainText("Autozeit fehlt");
+    await page.getByRole("button", { name: /^Alle Filter/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filter" });
+    await sheet.getByRole("button", { name: "Nochmal laden" }).scrollIntoViewIfNeeded();
+  },
+  "kind-sheet-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page.getByRole("button", { name: /^Kind und Einstellungen/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Kind und Einstellungen" });
+    await expect(sheet.getByText(/Straßen und Stadtteile/)).toBeVisible();
+    await expect(page.locator(".app-pending")).toHaveCount(0);
+    await expect(page.locator("html")).toHaveAttribute("data-push", "bereit");
+  },
+  "detail-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page
+      .getByRole("heading", { level: 3, name: /^Eltern-Kind-Bewegungslandschaft/ })
+      .getByRole("button")
+      .click();
+    await expect(page.getByRole("dialog").locator(".reach-long")).toContainText("Bus\u00a0202E");
+    await expect(page.getByRole("dialog").locator(".reach-long")).toContainText("mit dem Auto");
+  },
+  "detail-wege-beides": async (page) => {
+    await withTravel(page, "beides");
+    await page
+      .getByRole("heading", { level: 3, name: /^Musikgarten/ })
+      .getByRole("button")
+      .click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: /Wege & Route in Google Maps/ })
+      .click();
+    await expect(page.getByRole("dialog", { name: "Wege ab Gostenhof" }).locator(".ways li")).toHaveCount(3);
   },
   // dasselbe Detail ohne Startpunkt (Arch-Review 0012, Befund 3): Preis in der halben Spalte
   "detail-gemeinde": async (page) => {

@@ -1,9 +1,9 @@
 # Plan 0095 – Wegzeit mit dem Auto
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-30
 Mockup: https://claude.ai/artifact/LBkh2b9XqZ6sxdaLPg2Qhj (drei Optionen, vom Nutzer am 2026-12-30 freigegeben)
-Bezug: ADR 0011 (Tabelle Halt→Ort), ADR 0015 (Linien), ADR 0045 und 0056 (Datenweg, Monatslauf), ADR 0010 (Schichten), Plan 0019 (Wege-Sheet). Braucht ein neues ADR.
+Bezug: ADR 0011 (Tabelle Halt→Ort), ADR 0015 (Linien), ADR 0045 und 0056 (Datenweg, Monatslauf), ADR 0010 (Schichten), Plan 0019 (Wege-Sheet). Entscheidung: ADR 0061.
 
 ## Anlass
 
@@ -151,3 +151,10 @@ Alle Befunde übernommen:
 - **Blocker** Onboarding-Budget: E20.
 - **M1** Linien gehen beim Auffrischen verloren, **M2** `want()` wirft die Tabelle weg: E8 (Auffrischen, Wiederholen). **M3** `ReachMode` offen: E7, E8. **M4** Gruppenköpfe: E15, Schritt 5.
 - **m1** Sheet ohne Linien: E13. **m2** Datenbudget weiterer Netze, **m4** `data:validate`: E5. **m3** Mittelwert mit 255: E6.
+
+## Umsetzung (2026-12-30)
+
+Schritte 1–6 sind umgesetzt. Offen ist Schritt 7 (Plausibilität), dann der Weg nach `main` und `/browser-review live`.
+
+- **Arch-Review**: kein Blocker. Behoben: Routen-Link nennt das Verkehrsmittel, jetzt auch im Datenschutztext, in ADR 0061 und in `docs/architecture.md` (M1); alte Autozeiten gelten beim Auffrischen weiter (m1); Pipeline-Module dokumentiert (m2); `offerAt` in der Domäne und Links je Art an allen Stellen getestet (m3); außerhalb des Stadtgebiets kein Ladefehler (m4).
+- **Browser-Review lokal**: behoben sind Umbrüche bei „Beides“ (Trennpunkt am Zeilenanfang, „ca. 15 / Min.“) und das kleinere Bild im Onboarding-Schritt „Weg“, damit „Weiter“ bei 390 × 844 sichtbar bleibt. Bei 320 px steht „Beides“ im Umschalter in einer zweiten Zeile, das bleibt so.

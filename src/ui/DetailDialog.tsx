@@ -10,6 +10,7 @@ import { type ExportSelection, exportSessions, type SavedStage, seriesExport } f
 import { ABOUT_DATA_PATH } from "../domain/share.ts";
 import { hasPlace, type SiteOffer } from "../domain/site-data.ts";
 import { CATEGORY_LABELS } from "../domain/topics.ts";
+import type { TravelMode } from "../domain/transit-types.ts";
 import {
   ageCheckLabel,
   ageRangeLabel,
@@ -52,6 +53,8 @@ interface DetailProps {
   reach: Reach | undefined;
   /** Wegzeit lädt: Platzhalter statt Entfernung (Plan 0009, E11) */
   reachPending: boolean;
+  /** gewähltes Verkehrsmittel für den Routen-Link (Plan 0095, E14) */
+  travel: TravelMode;
   /** Stufe auf der Merkliste und Herz-Aktionen (Plan 0057, E2) */
   stage: SavedStage;
   onCycle: HeartCycle;
@@ -79,6 +82,7 @@ export function DetailContent({
   origin,
   reach,
   reachPending,
+  travel,
   stage,
   onCycle,
   onHold,
@@ -184,7 +188,7 @@ export function DetailContent({
             </div>
             {/* Die ganze Kachel öffnet die Wege bzw. die Route in Google Maps (Plan 0019, E5, E10) */}
             {hasPlace(offer) ? (
-              <WhereTile reach={reach} origin={origin} address={offer.venue.address}>
+              <WhereTile reach={reach} origin={origin} travel={travel} address={offer.venue.address}>
                 <span className="cap">Wo</span>
                 <b>{offer.venue.name}</b>
                 <span>{[offer.venue.address, offer.venue.district].filter(Boolean).join(" · ")}</span>

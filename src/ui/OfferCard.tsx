@@ -7,6 +7,7 @@ import type { Reach } from "../domain/reach.ts";
 import type { SavedStage } from "../domain/saved.ts";
 import { hasPlace, type SiteOffer } from "../domain/site-data.ts";
 import { CATEGORY_LABELS } from "../domain/topics.ts";
+import type { TravelMode } from "../domain/transit-types.ts";
 import {
   ageRangeLabel,
   availabilityLabel,
@@ -14,7 +15,6 @@ import {
   costLabel,
   formatFact,
   maybeOffLabel,
-  reachShort,
   registrationLabel,
   sessionDay,
   shortDate,
@@ -22,6 +22,7 @@ import {
 } from "./format.ts";
 import { type GestureEvent, HOLD_MS, heartGesture, IDLE_GESTURE, SWALLOW_MS } from "./heart-gesture.ts";
 import { Icon, Shape } from "./icons.tsx";
+import { ReachShort } from "./ReachShort.tsx";
 
 /** Was jede Kachel von außen braucht – von allen Ansichten gemeinsam genutzt. */
 export interface CardContext {
@@ -40,6 +41,8 @@ export interface CardContext {
   reachOf: (offer: SiteOffer) => Reach | undefined;
   /** Wegzeit lädt: Platzhalter statt Entfernung, ohne Layoutsprung (Plan 0009, E11) */
   reachPending: boolean;
+  /** gewähltes Verkehrsmittel für die Routen-Links (Plan 0095, E14) */
+  travel: TravelMode;
 }
 
 interface OfferCardProps {
@@ -114,7 +117,7 @@ export function OfferCard({
           {reach ? (
             <>
               {" · "}
-              <span className="dist">{reachShort(reach)}</span>
+              <ReachShort reach={reach} />
             </>
           ) : (
             // ohne Lage kommt keine Wegzeit mehr: kein Platzhalter (Plan 0086, E5)

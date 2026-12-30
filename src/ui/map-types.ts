@@ -13,6 +13,7 @@ import type { Origin } from "../domain/reach.ts";
 import type { ProviderDirectoryData, SiteOffer } from "../domain/site-data.ts";
 import type { CardContext } from "./OfferCard.tsx";
 import type { ToastMessage } from "./Toast.tsx";
+import type { TransitApi } from "./use-transit.ts";
 
 /** Karte groß (Plan 0059), gleich für alle drei Karten; `App` reicht sie durch */
 export interface BigMapProps {
@@ -66,6 +67,8 @@ export interface ProviderMapScreenProps extends BigMapProps {
   now: Date;
   /** wird nur gezeichnet, nie angefahren, auch kein Stadtteil (ADR 0038) */
   origin: Origin | undefined;
+  /** Verkehrsmittel und Wegzeit für den Routen-Link im Orts-Sheet (Plan 0095, E14) */
+  transit: Pick<TransitApi, "travel" | "reach">;
   dark: boolean;
   /** IDs der abonnierten Anbieter: Glocke im Orts-Sheet (Plan 0054) */
   saved: readonly string[];

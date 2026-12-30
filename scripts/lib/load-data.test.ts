@@ -9,10 +9,12 @@ import { inNetwork, NETWORKS } from "../../src/domain/regions.ts";
 import { OffersFile, ProvidersFile } from "../../src/domain/schema.ts";
 import {
   loadDataset,
+  loadStreets,
   loadTimetable,
   networksWithData,
   ROOT,
   readTimetable,
+  streetsIssues,
   type TimetableLoad,
   timetableIssues,
 } from "./load-data.ts";
@@ -92,6 +94,26 @@ describe("timetableIssues", () => {
   it("gültiger Auszug ergibt nichts", () => {
     const ok = loadTimetable("fixture", "vgn");
     expect(timetableIssues(ok, { required: true, network: "vgn" })).toEqual({ errors: [], warnings: [] });
+  });
+});
+
+describe("Straßenauszug laden (Plan 0095, E1)", () => {
+  it("jedes Fixture-Netz mit Fahrplan hat gültige Straßen", () => {
+    for (const network of ["vgn", "vrr", "oldenburg"] as const)
+      expect(loadStreets("fixture", network).kind, network).toBe("ok");
+  });
+
+  it("fehlt er, ist das nur mit Pflicht ein Fehler und nennt den Befehl", () => {
+    const missing = loadStreets("fixture", "potsdam");
+    expect(missing).toEqual({ kind: "missing", file: "tests/fixtures/netze/potsdam/strassen.json" });
+    const message =
+      "Kein Straßenauszug (tests/fixtures/netze/potsdam/strassen.json) – Wegzeit mit dem Auto entfällt, " +
+      "`pnpm pipeline strassen --netz potsdam` ausführen";
+    expect(streetsIssues(missing, { required: true, network: "potsdam" })).toEqual({ errors: [message], warnings: [] });
+    expect(streetsIssues(missing, { required: false, network: "potsdam" })).toEqual({
+      errors: [],
+      warnings: [message],
+    });
   });
 });
 

@@ -3,6 +3,7 @@ import {
   findProvider,
   hasOffersOutside,
   matchesProviderQuery,
+  offerAt,
   type ProviderRow,
   providerCategories,
   providerOffers,
@@ -388,6 +389,16 @@ describe("hasOffersOutside", () => {
     expect(hasOffersOutside(own, upcoming)).toBe(false);
     expect(hasOffersOutside(own, visibleWith(kultur))).toBe(true);
     expect(hasOffersOutside([], visibleWith(kultur))).toBe(false);
+  });
+});
+
+describe("offerAt (Plan 0095, E14)", () => {
+  it("findet ein Angebot an derselben Adresse, sonst nichts", () => {
+    const own = providerOffers(offers, pid("theater-beispiel"), FIXTURE_NOW);
+    const address = own[0]?.venue.address ?? "";
+    expect(offerAt(own, address)).toBe(own[0]);
+    expect(offerAt(own, "Woanders 1, 90402 Nürnberg")).toBeUndefined();
+    expect(offerAt([], address)).toBeUndefined();
   });
 });
 

@@ -62,7 +62,7 @@ test.describe("Startpunkt Gostenhof", () => {
     await openList(page);
     await expect(row(page, THEATER)).toContainText("2 Angebote · Gostenhof · 5 Min.");
     expect(await names(activeRows(page))).toEqual([THEATER, TREFF, BIBLIOTHEK, GEMEINDE, MUSIKSCHULE]);
-    const lines = await activeRows(page).locator("span").allInnerTexts();
+    const lines = await activeRows(page).locator("span:not(.dist)").allInnerTexts();
     expect(lines.map((l) => l.split(" · ").at(-1))).toEqual(["5 Min.", "15 Min.", "15 Min.", "25 Min.", "30 Min."]);
     await expect(list(page).locator(".place").last()).toContainText(TURNVEREIN);
   });
@@ -77,7 +77,7 @@ test.describe("Startpunkt Gostenhof", () => {
       await expect(page.getByRole("status")).toContainText("Luftlinie, Wegzeit fehlt");
       await expect(row(page, THEATER)).toContainText("200 m");
       expect(await names(activeRows(page))).toEqual([THEATER, TREFF, BIBLIOTHEK, MUSIKSCHULE, GEMEINDE]);
-      const lines = await activeRows(page).locator("span").allInnerTexts();
+      const lines = await activeRows(page).locator("span:not(.dist)").allInnerTexts();
       for (const line of lines.slice(1)) expect(line).toMatch(/ · \d+(,\d)? km$/);
       await expect(list(page).locator(".place").last()).toContainText(TURNVEREIN);
     });

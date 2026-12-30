@@ -154,7 +154,60 @@ function RulerArt() {
   );
 }
 
-function TramArt() {
+function Tram({ window }: { window: string }) {
+  return (
+    <g className="drive">
+      <path className="ln" d="M142 140 L160 114 L178 140 M148 114 H172" />
+      <g className="sh">
+        <rect className="o" x="40" y="138" width="240" height="94" rx="28" fill="#5CB8FF" />
+      </g>
+      <rect className="o sc" x="58" y="152" width="204" height="42" rx="12" fill="#E8F1FF" />
+      <g clipPath={`url(#${window})`}>
+        <g transform="translate(72 146) scale(.42)">
+          <Face fill="#FFD93B" />
+          <path className="ln" d="M50 90 Q60 99 70 90" />
+        </g>
+        <path className="o" fill="#FF8CC0" d="M150 196 V180 a18 18 0 0 1 36 0 Z" />
+        <path className="o pa" fill="#FFFFFF" d="M150 180 h36 v16 h-36z" />
+        <circle className="o" cx="226" cy="170" r="11" fill="#A6DB5E" />
+        <path className="ln" d="M226 181 V196" />
+      </g>
+      <path className="ln" d="M126 152 V194 M196 152 V194" />
+      <rect x="50" y="206" width="220" height="8" fill="#FFFFFF" />
+      <circle className="ink" cx="92" cy="234" r="13" />
+      <circle className="ink" cx="228" cy="234" r="13" />
+      <circle cx="92" cy="234" r="4" fill="#FFFFFF" />
+      <circle cx="228" cy="234" r="4" fill="#FFFFFF" />
+    </g>
+  );
+}
+
+/** Auto statt Straßenbahn (Plan 0095, E15) */
+function Car() {
+  return (
+    <g className="drive">
+      <g className="sh">
+        <path
+          className="o"
+          fill="#FF8CC0"
+          d="M52 226 V196 q0-14 14-16 l34-6 22-30 q6-8 16-8 h70 q10 0 16 8 l22 32 20 6 q12 4 12 16 v28 Z"
+        />
+      </g>
+      <path className="o sc" fill="#E8F1FF" d="M116 176 l18-25 q4-5 11-5 h30 v30 Z" />
+      <path className="o sc" fill="#E8F1FF" d="M184 146 h24 q6 0 9 5 l17 25 h-50 Z" />
+      <g transform="translate(130 141) scale(.32)">
+        <Face fill="#FFD93B" />
+        <path className="ln" d="M50 90 Q60 99 70 90" />
+      </g>
+      <circle className="ink" cx="102" cy="228" r="20" />
+      <circle className="ink" cx="228" cy="228" r="20" />
+      <circle cx="102" cy="228" r="7" fill="#FFFFFF" />
+      <circle cx="228" cy="228" r="7" fill="#FFFFFF" />
+    </g>
+  );
+}
+
+function WayArt({ car }: { car: boolean }) {
   const win = useId();
   return (
     <>
@@ -173,33 +226,16 @@ function TramArt() {
         <path className="ink" transform="translate(270 42)" d={STAR} />
       </g>
       <path className="ln" d="M6 176 H30 M0 196 H24 M8 216 H30" />
-      <g className="drive">
-        <path className="ln" d="M142 140 L160 114 L178 140 M148 114 H172" />
-        <g className="sh">
-          <rect className="o" x="40" y="138" width="240" height="94" rx="28" fill="#5CB8FF" />
-        </g>
-        <rect className="o sc" x="58" y="152" width="204" height="42" rx="12" fill="#E8F1FF" />
-        <g clipPath={`url(#${win})`}>
-          <g transform="translate(72 146) scale(.42)">
-            <Face fill="#FFD93B" />
-            <path className="ln" d="M50 90 Q60 99 70 90" />
-          </g>
-          <path className="o" fill="#FF8CC0" d="M150 196 V180 a18 18 0 0 1 36 0 Z" />
-          <path className="o pa" fill="#FFFFFF" d="M150 180 h36 v16 h-36z" />
-          <circle className="o" cx="226" cy="170" r="11" fill="#A6DB5E" />
-          <path className="ln" d="M226 181 V196" />
-        </g>
-        <path className="ln" d="M126 152 V194 M196 152 V194" />
-        <rect x="50" y="206" width="220" height="8" fill="#FFFFFF" />
-        <circle className="ink" cx="92" cy="234" r="13" />
-        <circle className="ink" cx="228" cy="234" r="13" />
-        <circle cx="92" cy="234" r="4" fill="#FFFFFF" />
-        <circle cx="228" cy="234" r="4" fill="#FFFFFF" />
-      </g>
+      {car ? <Car /> : <Tram window={win} />}
       <path className="ln" style={{ strokeWidth: 4 }} d="M0 252 H320" />
+      {/* Straßenmarkierung bzw. Schwellen */}
       <path
         className="ln"
-        d="M20 252 v8 M60 252 v8 M100 252 v8 M140 252 v8 M180 252 v8 M220 252 v8 M260 252 v8 M300 252 v8"
+        d={
+          car
+            ? "M20 264 h36 M96 264 h36 M172 264 h36 M248 264 h36"
+            : "M20 252 v8 M60 252 v8 M100 252 v8 M140 252 v8 M180 252 v8 M220 252 v8 M260 252 v8 M300 252 v8"
+        }
       />
       <g transform="rotate(10 266 116)">
         <g className="fl2 sh">
@@ -293,19 +329,19 @@ function PhoneArt() {
   );
 }
 
-const ART: Record<StepId, ComponentType> = {
+const ART: Record<StepId, ComponentType<{ car: boolean }>> = {
   stadt: CastleArt,
   alter: RulerArt,
-  weg: TramArt,
+  weg: WayArt,
   app: PhoneArt,
 };
 
 /** Illustration eines Schritts; `key` am Aufrufer startet die Einflug-Animation je Schritt neu */
-export function StepArt({ step }: { step: StepId }) {
+export function StepArt({ step, car }: { step: StepId; car: boolean }) {
   const Art = ART[step];
   return (
     <svg className="onb-art" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
-      <Art />
+      <Art car={car} />
     </svg>
   );
 }

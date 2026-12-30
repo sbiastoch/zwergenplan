@@ -29,6 +29,8 @@ const isTable = (url: string) => new URL(url).pathname.endsWith("/data/wegzeit.j
 const isChunk = (url: string) => /\/assets\/oepnv\/[^/]+\.js$/.test(new URL(url).pathname);
 const LINES = "**/data/linien.json";
 const isLines = (url: string) => new URL(url).pathname.endsWith("/data/linien.json");
+/** Fahrzeit mit dem Auto (Plan 0095, E8): lädt bei jeder Wahl zusammen mit den Linien */
+const isDrive = (url: string) => new URL(url).pathname.endsWith("/data/auto.json");
 const NB = "\u00a0";
 /** Offener Krabbeltreff (Fixture), für die vorbelegte Merkliste (Plan 0025) */
 const TREFF_ID = "lxizt974";
@@ -62,7 +64,7 @@ async function openKidSheet(page: Page) {
 }
 
 /**
- * Wartet auf die Antworten von Tabelle, Rechenlogik (Lazy-Chunk) und Linien (Plan 0012, E3), bevor die Zählung
+ * Wartet auf die Antworten von Tabelle, Rechenlogik (Lazy-Chunk), Linien und Autozeiten, bevor die Zählung
  * „kein Request ab der Wahl“ beginnt (M9). Vor dem Auslöser aufrufen, danach auslösen, dann abwarten.
  */
 function transitLoaded(page: Page) {
@@ -70,6 +72,7 @@ function transitLoaded(page: Page) {
     page.waitForResponse((r) => isTable(r.url()) && r.ok()),
     page.waitForResponse((r) => isChunk(r.url()) && r.ok()),
     page.waitForResponse((r) => isLines(r.url()) && r.ok()),
+    page.waitForResponse((r) => isDrive(r.url()) && r.ok()),
   ]);
 }
 
@@ -247,10 +250,10 @@ test.describe("Statuszeile auf „Karte“", () => {
   });
 });
 
-test("Kein Laden ohne Anlass: ohne Stadtteil, Kind-Sheet und Karte kein Request auf wegzeit.json und linien.json (E9)", async ({
+test("Kein Laden ohne Anlass: ohne Stadtteil, Kind-Sheet und Karte kein Request auf Wegzeit-Daten (E9)", async ({
   page,
 }) => {
-  const requests = tableRequests(page, (url) => isTable(url) || isLines(url));
+  const requests = tableRequests(page, (url) => isTable(url) || isLines(url) || isDrive(url));
   await page.addInitScript((ids) => localStorage.setItem("zwergenplan.merkliste", ids), JSON.stringify([TREFF_ID]));
   await ready(page);
   // Filter-Sheet und die Merkliste als Liste und Kalender sind kein Anlass (Plan 0025, E4, E8)
@@ -315,9 +318,10 @@ test.describe("Gespeicherter Stadtteil", () => {
     await page.addInitScript((key) => localStorage.setItem(key, "gostenhof"), KEY);
     const requests = tableRequests(page);
     const lines = tableRequests(page, isLines);
+    const drive = tableRequests(page, isDrive);
     await ready(page);
     await expectWegzeit(page);
-    await expect.poll(() => lines.length).toBe(1);
+    await expect.poll(() => [lines.length, drive.length]).toEqual([1, 1]);
     const sheet = await openKidSheet(page);
     await sheet.getByRole("button", { name: "Fertig" }).click();
     await page.getByRole("button", { name: "Karte", exact: true }).click();
@@ -325,6 +329,7 @@ test.describe("Gespeicherter Stadtteil", () => {
     await page.waitForTimeout(300);
     expect(requests).toHaveLength(1);
     expect(lines).toHaveLength(1);
+    expect(drive).toHaveLength(1);
   });
 });
 
@@ -407,9 +412,10 @@ test.describe("Gespeicherter Standort (Plan 0016)", () => {
     });
     const requests = tableRequests(page);
     const lines = tableRequests(page, isLines);
+    const drive = tableRequests(page, isDrive);
     await ready(page);
     await expectWegzeit(page);
-    await expect.poll(() => lines.length).toBe(1);
+    await expect.poll(() => [lines.length, drive.length]).toEqual([1, 1]);
     const sheet = await openKidSheet(page);
     await expect(sheet.getByText("Startpunkt:")).toContainText("Mein Standort");
     await expect(sheet.getByText(/Wegzeit ab deinem Standort \(auf ca\. 100 m gerundet\)/)).toBeVisible();
@@ -422,6 +428,7 @@ test.describe("Gespeicherter Standort (Plan 0016)", () => {
     await page.waitForTimeout(300);
     expect(requests).toHaveLength(1);
     expect(lines).toHaveLength(1);
+    expect(drive).toHaveLength(1);
   });
 
   test("Stadtteil-Wahl ersetzt den gespeicherten Standort: erst „Startpunkt entfernen“, dann die Auswahl (Plan 0022)", async ({
@@ -472,7 +479,7 @@ test.describe("Gespeicherter Standort (Plan 0016)", () => {
     await sheet.getByRole("button", { name: "Fertig" }).click();
     expect(await storedValues(page)).toEqual([]);
 
-    const requests = tableRequests(page, (url) => isTable(url) || isLines(url));
+    const requests = tableRequests(page, (url) => isTable(url) || isLines(url) || isDrive(url));
     await ready(page);
     await expect(page.getByRole("status")).toHaveText("8 Angebote");
     await page.waitForTimeout(300);

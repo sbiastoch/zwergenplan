@@ -8,6 +8,8 @@ Status: angenommen (2026-10-05), Umsetzung mit Plan 0012. Nutzerentscheidungen v
 
 **Geändert durch ADR 0019 (Plan 0020):** Die Statuszeile nennt nur den Startpunkt („Wegzeit ab Gostenhof“). Die Annahme „Di vormittags, höchstens 1 Umstieg, inkl. Warten“ steht nur noch im Kind-Sheet unter „Wegzeit ab“.
 
+**Ergänzt durch ADR 0061 (Plan 0095):** Nach Tabelle und Rechenlogik lädt neben `linien.json` auch `auto.json`. Linien gibt es nur für Bus & Bahn.
+
 Details, Messungen und Alternativen stehen in Plan 0012.
 
 ## Kontext
