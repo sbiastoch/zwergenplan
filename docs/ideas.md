@@ -4,6 +4,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 - **Eigenes LLM der Nutzer** (Claude, ChatGPT …) für die Recherche: Nutzer aktualisieren Daten selbst.
 - **Anbieter vorschlagen** über ein GitHub-Issue-Template (Name, Programm-URL). Ein Agent arbeitet die Vorschläge ab.
+- **Zwergenplan in Zahlen, Ausbau** (Plan 0090, Nicht-Ziele): Verlauf über die Zeit (dazu Stände aufheben) und Kinder unter 3 statt Einwohner als Bezug. Amtliche Zahlen fanden sich nur für Nürnberg (13.872) und Fürth (3.471, beide 31.12.2024, Bayerisches Landesamt für Statistik).
 - **Mehrere Kinder / Geschwister**: Ein Angebot passt, wenn es für eines der Kinder passt.
 - **Abo-Feeds (webcal)** für vordefinierte Filter-Sets.
 - **Wochen-Nachricht nur bei Treffern (Stufe 3)**: Filterung beim Absender. Dazu bekäme der Push-Worker Anbieter-Abos und Geburtsmonat; eigenes ADR, ändert die Privatsphäre-Invarianten (Plan 0017, „Stufe 3“).
