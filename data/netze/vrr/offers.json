@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T13:10:57+01:00",
+  "generatedAt": "2026-12-30T17:27:57+01:00",
   "horizon": {
     "from": "2026-12-30",
     "to": "2027-12-30"
@@ -16584,7 +16584,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini/27-1545",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -16659,7 +16659,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen/27-1546",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -16733,7 +16733,7 @@
       "availability": {
         "status": "frei",
         "note": "9 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -16763,7 +16763,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Kinder-15-2-Jahre/27-1550",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -16830,7 +16830,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Kinder-2-3-Jahre/27-1551",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -16896,7 +16896,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs schon voll, Warteliste ist möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Eltern-Kind-Schwimmen-EKiS/27-3070",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kategorie/142",
@@ -16970,7 +16970,7 @@
       "availability": {
         "status": "frei",
         "note": "7 Plätze sind frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Eltern-Kind-Schwimmen-EKiS/27-3072",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kategorie/142",
@@ -17044,7 +17044,7 @@
       "availability": {
         "status": "frei",
         "note": "12 Plätze sind frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Interessentenliste-Eltern-Kind-Schwimmen-EKiS/27-3067",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kategorie/142",
@@ -18117,8 +18117,8 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "note": "8 Plätze sind frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "note": "7 Plätze sind frei",
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kurs/Eltern-Kind-Schwimmen-EKiS-15-25-Jahre/27-3002",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kategorie/142",
@@ -18188,7 +18188,7 @@
       "availability": {
         "status": "frei",
         "note": "5 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-08-1026/27-1032",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
@@ -18239,7 +18239,7 @@
       "availability": {
         "status": "frei",
         "note": "70 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-Elterncaf/27-1003",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
@@ -18382,7 +18382,7 @@
       "availability": {
         "status": "frei",
         "note": "19 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-Elterncaf/27-1005",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
@@ -18524,7 +18524,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "8 Plätze laut Buchungsseite; keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff/27-1051",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
@@ -19687,7 +19687,7 @@
       "availability": {
         "status": "wenige",
         "note": "1 Platz frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-von-2-3-Jahren/27-1490",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -19757,8 +19757,8 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "note": "4 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "note": "3 Plätze frei",
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1374",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -19889,7 +19889,7 @@
       "availability": {
         "status": "frei",
         "note": "3 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-1-Jahr-25-Jahre/27-1517",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -19960,7 +19960,7 @@
       "availability": {
         "status": "wenige",
         "note": "2 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-8-Monate-bis-15-Jahre/27-1563",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -20087,7 +20087,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1372",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -20218,7 +20218,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1373",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -20349,7 +20349,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-8-Monate-15-Jahre/27-1516",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -20420,7 +20420,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-15-25-Jahre/27-1526",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -20542,8 +20542,8 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "note": "4 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "note": "3 Plätze frei",
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-2-3-Jahre/27-1527",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -20666,7 +20666,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Warteliste ist möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-Kinder-1-2-Jahre/27-1471",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/135",
@@ -20741,7 +20741,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Warteliste ist möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-Kinder-ab-8-Monate-1-Jahr/27-1470",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/135",
@@ -20816,7 +20816,7 @@
       "availability": {
         "status": "frei",
         "note": "4 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-ab-1-Jahr/27-1428",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/135",
@@ -20951,7 +20951,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-ab-7-Monaten/27-1427",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/135",
@@ -21086,7 +21086,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-2-3-Jahre/27-1514",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -21174,7 +21174,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-mit-Vaetern-8-Monate-bis-15-Jahre/27-1565",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -21305,7 +21305,7 @@
       "availability": {
         "status": "frei",
         "note": "4 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-2-3-Jahre/27-1515",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -21393,7 +21393,7 @@
       "availability": {
         "status": "frei",
         "note": "4 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-mit-Vaetern-15-3-Jahre/27-1566",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -21524,7 +21524,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-1-2-Jahre/27-1513",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -21612,7 +21612,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-mit-Vaetern-15--3-Jahren/27-1564",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
@@ -21744,7 +21744,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-International/27-1322",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -21812,7 +21812,7 @@
       "availability": {
         "status": "wenige",
         "note": "1 Platz frei (von 12)",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-International/27-1321",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -21880,7 +21880,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-1-2-Jahre/27-1336",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -21956,7 +21956,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-1-2-Jahre/27-1337",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -22032,7 +22032,7 @@
       "availability": {
         "status": "wenige",
         "note": "2 Plätze frei (von 9)",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-112-3-Jahre/27-1314",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -22100,7 +22100,7 @@
       "availability": {
         "status": "wenige",
         "note": "1 Platz frei (von 10)",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-15-3-Jahre/27-1338",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -22168,7 +22168,7 @@
       "availability": {
         "status": "warteliste",
         "note": "schon voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1301",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131",
@@ -22251,7 +22251,7 @@
       "availability": {
         "status": "frei",
         "note": "4 Plätze frei",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-2-5-Jahre/27-1885",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
@@ -22329,7 +22329,7 @@
       "availability": {
         "status": "frei",
         "note": "13 Plätze frei (Einzeltermine buchbar)",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1811",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
@@ -22337,6 +22337,10 @@
         {
           "start": "2027-01-23T10:00:00+01:00",
           "end": "2027-01-23T11:00:00+01:00"
+        },
+        {
+          "start": "2027-02-20T10:00:00+01:00",
+          "end": "2027-02-20T11:00:00+01:00"
         },
         {
           "start": "2027-03-20T10:00:00+01:00",
@@ -22379,7 +22383,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Warteliste möglich",
-        "checkedAt": "2026-12-30T11:41:14+01:00"
+        "checkedAt": "2026-12-30T17:05:58+01:00"
       },
       "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Waldscouts/27-2268",
       "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143",
