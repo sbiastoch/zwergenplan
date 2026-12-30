@@ -2,6 +2,7 @@
  * robots.txt je Origin und Lauf (Plan 0048, E8): einmal abgerufen, dann aus dem Cache geprüft. Den Abruf reicht
  * `io/http.ts` herein (Weiterleitungen der robots.txt verfolgt er selbst); so entsteht kein Importzyklus.
  */
+import { reasonOf } from "../lib/fetch.ts";
 import {
   bannedByName,
   type RobotsState,
@@ -22,9 +23,6 @@ type RobotsVerdict =
   | { ok: false; reason: string; klasse: "gesperrt"; crawlDelayMs?: number; bannedName?: string };
 
 type FetchRobotsTxt = (url: string) => Promise<{ status: number; body: string }>;
-
-export const reasonOf = (e: unknown) =>
-  (e instanceof Error ? e.message.split("\n")[0] : String(e))?.slice(0, 120) ?? "";
 
 export interface RobotsCache {
   /** `signal`: abgebrochen heißt nicht „unerreichbar“; der Fehler geht weiter und bleibt nicht im Cache */

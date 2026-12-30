@@ -1,6 +1,6 @@
 # Plan 0092 – robots.txt nicht erreichbar heißt erlaubt
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 
 ## Anlass
 
@@ -81,6 +81,7 @@ Danach die offenen Anbieter aus `docs/ideas.md` („Potsdam: Anbieter, die noch 
 
 ## Risiken
 
+- **Aufnahme eines gesperrten Anbieters:** Fällt die robots.txt im Entdecken aus, kann ein Anbieter in den Katalog kommen, der uns ausschließt. Der Hinweis „ohne lesbare robots.txt aufgenommen“ steht in Bericht, Commit und Issue.
 - **Abweichung von RFC 9309, 2.3.1.4.** Bewusst, siehe ADR 0060. Folge: Fällt eine robots.txt aus, die uns etwas verbietet, kann der Seitenfinder oder das Nachladen von Kursseiten (`detail`) in diesem Lauf eine gesperrte Seite lesen, die der Katalog nicht als gesperrt kennt. Eine so gelesene Kursseite ist in der nächsten Nacht wieder weg; der Kurs behält, was die Liste nennt.
 
 ## Review (2026-12-30) – Verdict: Freigabe mit Änderungen, eingearbeitet
@@ -92,3 +93,5 @@ Abweichung bei M3: Kein genereller Verzicht auf Wiederholungen, sondern nur, wen
 ## Arch-Review (2026-12-30) – Verdict: Nacharbeit, eingearbeitet
 
 M1 (Sperrliste in jedem Einstieg; nie gesetzt heißt zu), M2 (Browser-Weg), m1 (5xx erst nach Wiederholungen), m2 (Zählung, Ablehnungen und Wortlaut im Bericht), m3 (Platzhalter in `blocked`), m4 (Tests räumen auf), m5 (Doku).
+
+**Zweites Arch-Review (2026-12-30) – Verdict: Nacharbeit (kein Blocker), eingearbeitet:** M1 (Hinweis bei der Aufnahme, Folge im ADR), m1 (nur Verbindungsfehler des Browsers), m2 (`knownBansOf` in `lib/`), m3 (`fetch-page` mit ungültigem Katalog), m4 (Zeitlimit im ADR, Test), m5 (Test im Browser), m6 (ein `reasonOf` mit Fehlercode), m7 (Doku).

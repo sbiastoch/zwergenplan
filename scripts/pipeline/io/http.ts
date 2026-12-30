@@ -3,6 +3,7 @@
  * Timeout, Zeichensatz-Erkennung, 2 Wiederholungen bei Netz-/5xx-Fehlern.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
+import { reasonOf } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { blockedUrl, nextHop } from "../lib/redirect.ts";
 import { type CrawlDelayStat, delayRefusal, paceDecision } from "../lib/robots.ts";
@@ -12,12 +13,13 @@ import {
   type ExceptionStat,
   exceptionRefusal,
   exceptionsOf,
+  knownBansOf,
   type LlmsState,
   llmsFromResponse,
   type RobotsException,
 } from "../lib/robots-exceptions.ts";
 import { type Clock, realClock } from "./clock.ts";
-import { bothUnreachable, type RobotsCache, reasonOf, robotsCache } from "./robots.ts";
+import { bothUnreachable, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** Browser-UA des alten Abrufs; entfällt mit dem Schalter (Plan 0048, E8) */
 export const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36";
@@ -64,16 +66,9 @@ let exceptions: readonly RobotsException[] = [];
  * vergisst es einer, bleibt ohne lesbare robots.txt alles zu.
  */
 export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0] | undefined): void {
-  knownBans = catalog?.flatMap((p) =>
-    p.programme.flatMap((g) => [
-      ...(g.blocked ? [{ prefix: beforePlaceholder(g.url) }] : []),
-      ...(g.despiteRobots ? [{ prefix: g.despiteRobots.prefix }] : []),
-    ]),
-  );
+  knownBans = catalog && knownBansOf(catalog);
 }
 let knownBans: ReadonlyArray<{ prefix: string }> | undefined;
-/** `…/plan?ort=1&von={von}` → `…/plan?ort=1`: der Anfang bis zur letzten Grenze vor dem Platzhalter */
-const beforePlaceholder = (url: string) => (/\{(von|bis)\}/.test(url) ? url.replace(/[/?&][^/?&{]*\{.*$/, "") : url);
 const llmsByOrigin = new Map<string, Promise<LlmsState>>();
 const exceptionStats = new Map<string, ExceptionStat>();
 /** Genutzte und nicht geltende Ausnahmen dieses Laufs, für den Bericht */
@@ -483,6 +478,11 @@ async function fetchFollowing(
   }
 }
 
+const isConnectionError = (e: unknown): boolean =>
+  e instanceof Error &&
+  (e.name === "TimeoutError" ||
+    /net::ERR_(CONNECTION_|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|TIMED_OUT|SSL_|CERT_)/.test(e.message));
+
 /** Seite an Verbindung oder Zeitlimit gescheitert: War schon die robots.txt weg, ist der Host tot (ADR 0060, Punkt 3) */
 function pageError(url: string, e: unknown): unknown {
   const both = robots.pageFailed(new URL(url).origin, reasonOf(e));
@@ -551,8 +551,8 @@ export async function withHostSlot<T>(url: string, fn: () => Promise<T>): Promis
   const delayMs = await admit(url, {});
   return pacer.run(url, delayMs, undefined, () =>
     fn().catch((e: unknown) => {
-      // nur Fehler der Verbindung, nicht jeder Fehler des Browsers
-      throw /net::ERR_|Timeout|Zeitüberschreitung/.test(`${e}`) ? pageError(url, e) : e;
+      // nur Fehler der Verbindung, nicht jeder Fehler des Browsers; ein `RobotsError` meint evtl. einen anderen Host
+      throw !(e instanceof RobotsError) && isConnectionError(e) ? pageError(url, e) : e;
     }),
   );
 }
@@ -566,6 +566,9 @@ export const checkPageUrl = (
   url: string,
   opts: Pick<RequestOptions, "fetchImpl" | "signal"> = {},
 ): Promise<number | undefined> => checkRobots(url, opts);
+
+/** Warum die robots.txt zu dieser Adresse in diesem Lauf nicht zu lesen war, sonst `undefined` (ADR 0060) */
+export const robotsUnreachable = (url: string): string | undefined => robots.unreachable(new URL(url).origin);
 
 /** Ist die robots.txt des Origins in diesem Lauf schon geladen (auch „unerreichbar“)? Nach `setAbruf` nicht mehr */
 export const robotsCached = (origin: string): boolean => robots.has(origin);

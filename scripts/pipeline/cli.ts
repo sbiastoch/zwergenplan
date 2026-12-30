@@ -216,6 +216,7 @@ import {
   fetchPage,
   robotsBlockedKnown,
   robotsExceptionStats,
+  robotsUnreachable,
   setAbruf,
   setKnownBans,
   setRobotsExceptions,
@@ -368,7 +369,12 @@ const print = (value: unknown) => console.log(typeof value === "string" ? value 
 async function fetchPageCmd() {
   // Katalog-URLs mit {von}/{bis} direkt abrufbar (Plan 0031, E3)
   const url = fillPlaceholders(need(args[0], "URL"), today());
-  setKnownBans(readCatalog());
+  try {
+    setKnownBans(readCatalog());
+  } catch {
+    // während der Pflege ist der Katalog oft kurz ungültig; ohne Sperrliste bleibt ohne lesbare robots.txt alles zu
+    console.error("Hinweis: Katalog ungültig, bekannte Sperren nicht geladen (pnpm data:validate)");
+  }
   try {
     print(renderFetchReport(await fetchPage(url), { maxChars: Number(values["max-chars"]), links: values.links }));
   } catch (e) {
@@ -774,6 +780,7 @@ async function discoverCmd() {
       // wie vor S3 der Abruf fürs Bewerten: 15 s ohne Wiederholung, bis zu 20 Seiten je Kandidat (Minor 4)
       crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
       robotsBlocked: robotsBlockedKnown,
+      robotsUnreachable,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)

@@ -14,6 +14,15 @@ import { type ExceptionStat, renderRobotsExceptions } from "./robots-exceptions.
 import type { PageTask } from "./select.ts";
 import { candidateSeries, icalSeries } from "./series.ts";
 
+/** Eine Zeile je Fehler, ohne Stacktrace; Zeitüberschreitung und Netzfehler lesbar. */
+export function reasonOf(e: unknown): string {
+  if (e instanceof Error && e.name === "TimeoutError") return "Zeitüberschreitung";
+  const c = e instanceof Error ? e.cause : undefined;
+  const cause = c instanceof Error ? ` (${"code" in c && typeof c.code === "string" ? c.code : c.message})` : "";
+  const msg = e instanceof Error ? e.message : String(e);
+  return `${msg.split("\n")[0]}${cause}`.replace(/\s+/g, " ").slice(0, 200);
+}
+
 /** Eingabe-Obergrenze je Anbieter (E3): darüber `fehler`, nie gekürzt. */
 export const MAX_INPUT_CHARS = 350_000;
 

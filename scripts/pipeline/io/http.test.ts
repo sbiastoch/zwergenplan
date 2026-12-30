@@ -13,6 +13,7 @@ import {
   robotsBlockedKnown,
   robotsCached,
   robotsExceptionStats,
+  robotsUnreachable,
   setAbruf,
   setKnownBans,
   setRobotsExceptions,
@@ -325,6 +326,21 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
       expect(r.results[2]).toBe("Kurse");
     });
 
+    it("robots.txt hängt: nach zweimal 15 s gilt sie als nicht erreichbar", async () => {
+      const m = manualClock();
+      setAbruf("neu", m.clock);
+      const impl = ((input: string | URL | Request, init?: RequestInit) =>
+        String(input).endsWith("/robots.txt")
+          ? new Promise<Response>((_, reject) => {
+              init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+            })
+          : Promise.resolve(new Response("Kurse"))) as typeof fetch; // Cast: wie `fakeFetch`
+      const page = await drive(m, fetchPage(`${A}/kurse`, { fetchImpl: impl }));
+      expect(page.body).toBe("Kurse");
+      expect(m.now()).toBeGreaterThanOrEqual(30_000);
+      expect(robotsUnreachable(`${A}/kurse`)).toBe("robots.txt nicht erreichbar (Zeitüberschreitung)");
+    });
+
     it("Sperrliste nie gesetzt: alles zu", async () => {
       setKnownBans(undefined);
       const r = await run({ [`${A}/robots.txt`]: status(503) });
@@ -341,7 +357,11 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
           m,
           withHostSlot(`${A}/x`, () => Promise.reject(new Error(message))).catch((e: unknown) => e),
         );
-      expect(await slot("Execution context was destroyed")).not.toBeInstanceOf(RobotsError);
+      for (const other of ["Execution context was destroyed", "page.goto: net::ERR_ABORTED"])
+        expect(await slot(other)).not.toBeInstanceOf(RobotsError);
+      const foreign = new RobotsError("robots.txt nicht erreichbar (Zeitüberschreitung)", "voruebergehend");
+      const landed = withHostSlot(`${A}/x`, () => Promise.reject(foreign)).catch((e: unknown) => e);
+      expect(await drive(m, landed)).toBe(foreign);
       expect(() => refuseServerError(`${A}/x`, 503)).toThrow("die Seite auch nicht (HTTP 503)");
       expect(() => refuseServerError(`${A}/x`, 404)).not.toThrow();
       const both = "die Seite auch nicht (page.goto: net::ERR_CONNECTION_REFUSED)";

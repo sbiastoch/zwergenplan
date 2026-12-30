@@ -4,13 +4,13 @@
  * 0063), Browser
  * bei `jsRendered` oder Bot-Schutz auf Plattformen, PDF über `pdftotext`. Die Auswahl steht in `lib/site-crawl.ts`.
  */
-import { botWall } from "../lib/fetch.ts";
+import { botWall, reasonOf } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
 import { type CrawlFetch, type CrawlScope, kindOf, SEITENFINDER_MAX_DELAY_S, wantsBrowser } from "../lib/site-crawl.ts";
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
 import { type Clock, realClock } from "./clock.ts";
-import { pdftotext, reasonOf } from "./fetch-inputs.ts";
+import { pdftotext } from "./fetch-inputs.ts";
 import {
   checkPageUrl,
   crawlDelayRefusal,

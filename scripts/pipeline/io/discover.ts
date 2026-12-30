@@ -113,6 +113,8 @@ export interface DiscoverDeps {
    * gesperrte Links kommen nicht ins Bewerten (Plan 0050, S3-Korrekturen, K1)
    */
   robotsBlocked(urls: readonly string[]): Promise<ReadonlySet<string>>;
+  /** Warum die robots.txt zu dieser Adresse nicht zu lesen war (`robotsUnreachable` aus `io/http.ts`; ADR 0060) */
+  robotsUnreachable(url: string): string | undefined;
   /**
    * Geocoder des Laufs (`createGeocoder`, Plan 0050, E5): `known` sind die Orte des Katalogs im Lauf (im Eval nach dem
    * Ausblenden), `orte` die Treffer aus `data/discover/`, auch im Trockenlauf gelesen
@@ -749,6 +751,11 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
             return;
           }
           if (report.adopted.length >= maxNew) return;
+          // ohne lesbare robots.txt aufgenommen: Sperrt sie uns, muss es ein Mensch sehen (ADR 0060)
+          for (const g of entry.programme) {
+            const unread = o.deps.robotsUnreachable(g.url);
+            if (unread) notes.push(`ohne lesbare robots.txt aufgenommen, bitte dort nachsehen: ${g.url} (${unread})`);
+          }
           report.hints.push(...notes.map((n) => `${entry.id}: ${n}`));
           const adopted: Adopted = {
             id: entry.id,
