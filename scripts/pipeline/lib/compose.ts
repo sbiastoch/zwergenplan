@@ -6,7 +6,7 @@
 import { slug } from "../../../src/domain/ids.ts";
 import { type SaidChanges as Changes, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { type AbsentDetails, detailOf, detailsWhere } from "./details.ts";
-import { describesCourse, namesSlot } from "./evidence.ts";
+import { describesCourse, namesSlot, slotsOf } from "./evidence.ts";
 import { markOf, marksOfDates, ownAvailability } from "./list-status.ts";
 import { datesUntil } from "./passages.ts";
 import { statedPlace, unknownPlace, type Venue } from "./place-evidence.ts";
@@ -81,10 +81,13 @@ export interface Composed {
 /** Orte ohne Anschrift für Angebote, deren Ort die Seite nicht belegt (ADR 0057); das Ortsbuch führt sie */
 export interface UnclearPlaces {
   has(venueId: string): boolean;
-  /** Legt einen für ein Angebot an, mit dem Namen von der Seite, und nennt seine vorläufige ID */
-  add(name?: string): string;
-  /** Eine spätere Lesung nennt den Namen */
-  rename(venueId: string, name: string): void;
+  /**
+   * Legt einen für ein Angebot an, mit dem Namen von der Seite, und nennt seine vorläufige ID. `at`: der unklare Ort, an
+   * dem es schon steht; er bekommt den Namen erst, wenn die Antwort gilt
+   */
+  add(name?: string, at?: string): string;
+  /** `undefined`, wenn die Seite keinen Namen nennt */
+  nameOf(venueId: string): string | undefined;
 }
 
 type Fields = Omit<RawEvent, "providerId" | "sourceUrl">;
@@ -574,13 +577,32 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   const found = kept.flatMap((placed, index) => (placed.length > 0 ? [index] : []));
   const fresh = read.map((part) => part.filter((o) => !taken.has(o)));
 
+  /**
+   * Am unklaren Ort hat jedes Angebot seinen eigenen, also vergliche `mergeParts` nie zwei. Aus zwei Teilen einer Seite
+   * ist es dasselbe, wenn Titel und Name übereinstimmen, bei einer Gruppe auch Tag und Uhrzeit
+   */
+  const comparedAt = ({ venueId, title, format, schedule: s }: RawEvent): string => {
+    if (!ctx.unclear?.has(venueId)) return venueId;
+    const clocks = [...new Set(slotsOf({ schedule: s }).map((slot) => slot.clock.slice(0, 5)))].sort();
+    const slots = s.kind === "dates" ? clocks : slotsOf({ schedule: s });
+    return JSON.stringify(["unklar", ctx.unclear.nameOf(venueId), slug(title), format === "regelmaessig" ? slots : ""]);
+  };
   const merged = mergeParts(
-    [known, ...fresh].map((part) => part.map((offer): JoinedEvent & { offer: Placed } => ({ ...offer.event, offer }))),
+    [known, ...fresh].map((part) =>
+      part.map((offer): JoinedEvent & { offer: Placed } => ({
+        ...offer.event,
+        venueId: comparedAt(offer.event),
+        offer,
+      })),
+    ),
     { ...ctx.horizon, freeDays: ctx.freeDays },
     (part) => (part === 0 ? "Bestand" : answers.length > 1 ? `Teil ${part}` : "Neu"),
   );
   const offers = merged.events.map(
-    ({ offer, others: _, versions: _v, ownTitle: _t, ...event }): Placed => ({ ...offer, event }),
+    ({ offer, others: _, versions: _v, ownTitle: _t, ...event }): Placed => ({
+      ...offer,
+      event: { ...event, venueId: offer.event.venueId },
+    }),
   );
   for (const { event, into } of merged.dropped) {
     const survivor = offers[into];

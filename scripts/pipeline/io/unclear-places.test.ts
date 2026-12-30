@@ -15,6 +15,7 @@ import type { FetchedUnit } from "../lib/fetch.ts";
 import type { LookUp, Lookup } from "../lib/found-places.ts";
 import { linesOf } from "../lib/passages.ts";
 import { isV2, type RawEvent } from "../lib/raw.ts";
+import type { RestingFile } from "../lib/resting.ts";
 import { runReading } from "../lib/run-reading.ts";
 import { newOffer } from "../lib/test-events.ts";
 import { readRaw } from "./files.ts";
@@ -56,6 +57,8 @@ interface Night {
   reread?: boolean;
   /** Teilt die Seite, sobald sie länger ist */
   maxChars?: number;
+  /** Text der Detailseiten */
+  details?: string;
   catalog?: Anbieter;
 }
 const says = (events: readonly object[], known: readonly object[] = []) => ({ known, events, other: [] });
@@ -64,6 +67,7 @@ let n = 0;
 function site() {
   const dir = join(scratch, `raw-${n++}`);
   let previous: OffersFile | undefined;
+  let resting: RestingFile = { generatedAt: "2026-10-01T00:00:00Z", entries: [] };
   return async (o: Night) => {
     const entry = o.catalog ?? provider;
     const date = `2026-10-${String(o.day).padStart(2, "0")}`;
@@ -86,6 +90,7 @@ function site() {
           ...(input.known ?? { events: [], asked: new Set() }),
         },
         places: input.places,
+        details: o.details,
         horizon,
         freeDays: {},
         maxChars: o.maxChars ?? 25_000,
@@ -133,6 +138,7 @@ function site() {
       raws: { [provider.id]: raw },
       catalog: [entry],
       previous,
+      resting,
       today: date,
       freeDays: {},
       generatedAt: `${date}T03:10:00+02:00`,
@@ -142,6 +148,7 @@ function site() {
     const file = built.file;
     if (!file) throw new Error("kein Build");
     previous = file;
+    resting = built.resting ?? resting;
     const names = new Map((file.venues?.[provider.id] ?? []).map((v) => [v.id, v]));
     // Nichts, was ans Modell geht, nennt einen unklaren Ort
     if (!o.catalog) expect(messages.join("\n")).not.toContain("ort-unklar");
@@ -335,6 +342,69 @@ describe("gleichnamige Gruppen am unklaren Ort", () => {
     expect(r.shown.map((x) => x.slice(0, 3))).toEqual(both.map((x) => x.slice(0, 3)));
   });
 
+  describe("dasselbe aus zwei Teilen einer Seite", () => {
+    const filler = Array.from({ length: 30 }, (_, i) => `Hinweis ${i}: Bitte bequeme Kleidung`);
+    const parts = (first: object, second: object, times: [string, string]) => {
+      const lines = ["PEKiP", times[0], "n. A.", ...filler, "PEKiP", times[1], "n. A."];
+      const from = lines.lastIndexOf("PEKiP") + 2;
+      const place = { name: "n. A." };
+      return site()({
+        day: 5,
+        pages: [lines],
+        maxChars: 1200,
+        says: [says([pekip("2-4", { place, ...first })]), says([pekip(`${from}-${from + 2}`, { place, ...second })])],
+      });
+    };
+    const on = (...days: number[]): RawEvent["schedule"] => ({
+      kind: "dates",
+      dates: days.map((d) => ({
+        start: `2026-10-${d}T10:00`,
+        end: `2026-10-${d}T11:30`,
+      })),
+    });
+
+    it("eine Reihe mit einzelnen Tagen: ein Angebot mit allen Tagen", async () => {
+      const r = await parts({ schedule: on(14) }, { schedule: on(21) }, [
+        "14.10.2026, 10 bis 11.30 Uhr",
+        "21.10.2026, 10 bis 11.30 Uhr",
+      ]);
+      expect(r.messages.length).toBeGreaterThan(1);
+      expect(r.shown).toEqual([["PEKiP", UNCLEAR, NAMELESS, undefined]]);
+      const [event] = Object.values(r.raw.units).flatMap((u) => u.events);
+      expect(event?.schedule.kind === "dates" && event.schedule.dates.map((d) => d.start.slice(8, 10))).toEqual([
+        "14",
+        "21",
+      ]);
+    });
+
+    it("andere Uhrzeit oder anderer Wochentag: zwei Angebote", async () => {
+      const thursday = { ...at("10"), weekdays: ["TH"], from: "2026-10-08" };
+      for (const [second, time] of [
+        [at("16"), "mittwochs 16 bis 16.45 Uhr"],
+        [thursday, "donnerstags 10 bis 10.45 Uhr"],
+      ] as const) {
+        const r = await parts({ schedule: at("10") }, { schedule: second }, ["mittwochs 10 bis 10.45 Uhr", time]);
+        expect(r.shown.map((x) => x[1])).toEqual([UNCLEAR, `${UNCLEAR}-2`]);
+      }
+    });
+  });
+
+  it("eine Nummer kommt nie wieder: Ein ruhendes Angebot gibt weder Ort noch ID an ein fremdes weiter", async () => {
+    const night = site();
+    const one = (name: string, hour: string, known: object[] = []) =>
+      says([pekip("2-4", { place: invented(name), schedule: at(hour) })], known);
+    const pages = (hour: string, name: string) => [["PEKiP", `mittwochs ${hour} bis ${hour}.45 Uhr`, name]];
+    const gone = [{ key: "K1", state: "weg" }];
+    const first = await night({ day: 5, pages: pages("10", "Saal Ost"), says: [one("Saal Ost", "10")] });
+    expect(first.shown.map((x) => x[1])).toEqual([UNCLEAR]);
+    const empty = [["Zurzeit keine Kurse"]];
+    for (const day of [6, 7, 8]) await night({ day, pages: empty, says: [says([], gone)] });
+    const r = await night({ day: 12, pages: pages("16", "Saal West"), says: [one("Saal West", "16")] });
+    expect(r.shown).toEqual([["PEKiP", `${UNCLEAR}-2`, "Saal West", undefined]]);
+    expect(r.ids).not.toEqual(first.ids);
+    expect(r.raw.unclearIssued).toBe(2);
+  });
+
   it("verschiedene Angebote: jedes hat seinen eigenen, denn ähnliche Titel zur selben Zeit hielte der Build für eines", async () => {
     const r = await site()({
       day: 5,
@@ -448,6 +518,34 @@ describe("bekannte Angebote", () => {
     expect([r.shown, r.ids]).toEqual([[["PEKiP", UNCLEAR, "Realschule", undefined]], first.ids]);
   });
 
+  it("gilt die Antwort nicht, die einen Namen nannte, bleibt der alte", async () => {
+    const night = site();
+    await night({ day: 5, pages: [["PEKiP", TIME]], says: [says([pekip("2-3", { place: invented("Saal") })])] });
+    const r = await night({
+      day: 6,
+      pages: [["PEKiP, jetzt:", TIME, "neben der Realschule"]],
+      // Der erste Versuch geht zurück, denn die Straße steht nicht da
+      says: [
+        says([], [changed({ place: invented("Realschule") })]),
+        says([], [{ key: "K1", state: "gleich", lines: "2-4" }]),
+      ],
+    });
+    expect(r.messages).toHaveLength(2);
+    expect(r.shown).toEqual([["PEKiP", UNCLEAR, NAMELESS, undefined]]);
+  });
+
+  it("steht die Anschrift nur auf der Kursseite und nennt die Antwort als Link die Liste, gilt sie trotzdem", async () => {
+    const url = `${PAGES[0]}/pekip-7`;
+    const r = await site()({
+      day: 5,
+      pages: [["PEKiP Kurs 7", TIME]],
+      details: `## Seite 2: ${url} (html)\nPEKiP Kurs 7\n${KITA.name}\n${KITA.address}\n`,
+      says: [says([pekip("2-3", { place: KITA })])],
+      geo: hit(KITA.address, "Nürnberg"),
+    });
+    expect(r.shown).toEqual([["PEKiP", KITA_ID, KITA.name, KITA.address]]);
+  });
+
   it("trägt ein Mensch den Ort mit derselben ID in den Katalog ein, steht das Angebot dort", async () => {
     const night = site();
     const nameless = says([pekip("2-3", { place: invented("Saal") })]);
@@ -457,6 +555,8 @@ describe("bekannte Angebote", () => {
     const same = says([], [{ key: "K1", state: "gleich", lines: "2-3" }]);
     const r = await night({ day: 6, pages, says: [same], catalog: { ...provider, venues } });
     expect([r.shown.map((x) => x[1]), r.ids]).toEqual([[UNCLEAR], first.ids]);
+    // Für Bericht und Wächter ist er damit nicht mehr offen
+    expect(r.raw.places?.every((p) => p.geo)).toBe(true);
     // Die nächste Lesung hält ihn für einen Ort wie jeden anderen, und niemand sonst bekommt ihn
     const more = says(
       [{ ...newOffer("Turnen", "4-5"), place: invented("Halle") }],

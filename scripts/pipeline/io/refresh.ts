@@ -236,6 +236,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const book = createPlaceBook({
     provider: o.provider,
     places: last?.places ?? [],
+    issued: last?.unclearIssued,
     lookUp: o.lookUp ?? (async () => ({ kind: "ausfall", grund: "in diesem Lauf nicht nachgeschlagen" })),
     today: o.today,
   });
@@ -341,7 +342,9 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   Object.assign(next, versions.units);
   warnings.push(...moved, ...book.notes());
   // Hält das ID-Gate eine Einheit im Vorstand, braucht sie auch dessen Orte noch
-  const places = book.entries(new Set([...placesIn(lastUnits), ...placesIn(next)]));
+  const used = new Set([...placesIn(lastUnits), ...placesIn(next)]);
+  const places = book.entries(used);
+  const unclearIssued = book.issued(used);
 
   const write = (): void => {
     const beilagen = nextBeilagen(o.fetched.beilagen, prevRaw && isV2(prevRaw) ? prevRaw.beilagen : undefined, o.now);
@@ -350,6 +353,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       units: next,
       ...(beilagen ? { beilagen } : {}),
       ...(places.length > 0 ? { places } : {}),
+      ...(unclearIssued > 0 ? { unclearIssued } : {}),
     });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));

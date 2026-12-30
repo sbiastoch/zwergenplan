@@ -105,7 +105,7 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
   /** … ohne die unklaren: Sie belegen nichts, und das Modell kennt sie nicht */
   const venuesNow = () => {
     const now = p.places?.providerForModel() ?? p.provider;
-    return now.role === "anbieter" ? now.venues : [];
+    return now.role === "anbieter" ? now.venues.filter((v) => !isUnclear(v.id)) : [];
   };
   const isUnclear = p.isUnclear ?? ((id: string) => p.places?.unclear.has(id) ?? false);
   const checked = () => ({ ...p, provider: providerNow(), isHidden: isUnclear });

@@ -187,6 +187,29 @@ describe("Ortsbuch", () => {
     expect(b.entries(new Set())).toEqual([]);
   });
 
+  it.each([
+    ["Nachbarstadt", "Karolinenstraße 1A, 90402 Nürnberg", { municipality: "Nürnberg", lat: 49.45, lon: 11.075 }],
+    [
+      "Rand des eigenen Landkreises",
+      "Hauptstraße 5, 90579 Langenzenn",
+      { municipality: "Langenzenn", county: "Landkreis Fürth", lat: 49.49, lon: 10.79 },
+    ],
+  ])(
+    "eine Anschrift in unserem Gebiet nimmt nie ein Angebot weg, auch neben der Region des Anbieters: %s",
+    async (_, address, at) => {
+      const b = createPlaceBook({
+        provider: { ...provider, region: "fuerth" },
+        places: [],
+        lookUp: async () => hit({ ...at, display: address }),
+        today: TODAY,
+      });
+      const found = await b.place({ address });
+      expect(found.kind).toBe("wartet");
+      const [place] = b.entries(b.waiting());
+      expect([place?.address, place?.geo, place?.reason]).toEqual([address, undefined, "kein-treffer"]);
+    },
+  );
+
   it("findet zu „Saal“ nichts Brauchbares und fragt auch nicht", async () => {
     const b = book(hit());
     expect(await b.place({ name: "Saal" })).toEqual({ kind: "unklar", name: "Saal" });

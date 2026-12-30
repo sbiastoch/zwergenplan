@@ -187,7 +187,7 @@ export function judgeHit(
   | { kind: "ort" }
   | { kind: "unpassend" }
   | { kind: "bekannt"; venue: Venue }
-  /** `isSure` nur mit voller Anschrift */
+  /** `isSure` nur mit voller Anschrift und nur, wenn es in keiner unserer Regionen liegt */
   | { kind: "draussen"; isSure: boolean } {
   const parts = partsOf(stated);
   const address = addressOf(parts);
@@ -196,8 +196,11 @@ export function judgeHit(
     return { kind: "unpassend" };
   const place = { municipality: geo.municipality, county: geo.county };
   const isOurs = REGION_IDS.some((id) => territoryStatus(REGIONS[id].territory, place) !== "draussen");
-  if (!isOurs || !inBounds(geo, REGIONS[region].bbox))
-    return { kind: "draussen", isSure: address !== undefined && parts.postcode !== undefined };
+  if (!isOurs || !inBounds(geo, REGIONS[region].bbox)) {
+    // Ein Fürther Anbieter in Nürnberg: Die Anschrift stimmt, nur zeigt die Karte seiner Region den Punkt nicht (ADR 0057)
+    if (isOurs && address) return { kind: "unpassend" };
+    return { kind: "draussen", isSure: !isOurs && address !== undefined && parts.postcode !== undefined };
+  }
   const near = address ? undefined : venues.find((v) => haversineMeters(v.geo, geo) <= SAME_SITE_METERS);
   return near ? { kind: "bekannt", venue: near } : { kind: "ort" };
 }

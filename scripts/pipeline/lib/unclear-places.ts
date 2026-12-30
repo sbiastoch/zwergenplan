@@ -18,14 +18,25 @@ export function unclearId(providerId: string, n: number): string {
   return `${base}-ort-unklar${n > 1 ? `-${n}` : ""}`;
 }
 
-export const isUnclearId = (venueId: string): boolean => /-ort-unklar(?:-\d+)?$/.test(venueId);
+const NUMBERED = /-ort-unklar(?:-(\d+))?$/;
+/** Die höchste Nummer unter diesen Orten; 0, wenn keiner unklar ist */
+export const lastNumber = (venueIds: Iterable<string>): number =>
+  Math.max(0, ...[...venueIds].map((id) => (NUMBERED.test(id) ? Number(NUMBERED.exec(id)?.[1] ?? 1) : 0)));
+
+export const isUnclearId = (venueId: string): boolean => NUMBERED.test(venueId);
+
+/** Ein vorläufiger Ort: der Name von der Seite und, bei einem bekannten Angebot, der unklare Ort, an dem es steht */
+export interface Draft {
+  name?: string | undefined;
+  at?: string | undefined;
+}
 
 interface Question {
   providerId: string;
   /** Das fertige Ergebnis einer Einheit */
   events: readonly RawEvent[];
-  /** Vorläufige IDs darin, je Angebot eine, mit dem Namen von der Seite */
-  drafts: ReadonlyMap<string, string | undefined>;
+  /** Vorläufige IDs darin, je Angebot eine */
+  drafts: ReadonlyMap<string, Draft>;
   /** Vorstand dieser Einheit, auch Behaltenes und Zurückgehaltenes */
   before: readonly RawEvent[];
   /** Alles aus den übrigen Einheiten */
@@ -34,6 +45,8 @@ interface Question {
   places: ReadonlyMap<string, FoundPlace>;
   /** IDs, die im Katalog stehen */
   catalogIds: ReadonlySet<string>;
+  /** Höchste je vergebene Nummer aus dem Zustand */
+  issued: number;
   window: ExpandWindow;
   today: string;
 }
@@ -42,7 +55,9 @@ interface Question {
  * Vergibt die Orte erst, wenn das Ergebnis einer Einheit fertig ist: So verbraucht keine verworfene Antwort eine Nummer.
  * Bekanntes behält seinen Ort. Ein neues Angebot übernimmt den desselben Angebots, wenn es auf einer anderen Seite steht
  * oder in dieser Lesung nicht mehr vorkommt; so bleibt die ID. Zwei verschiedene Namen sind zwei Angebote. Sonst bekommt es
- * einen, an dem nichts steht: Der Build hält auch ähnliche Titel am selben Ort zur selben Zeit für ein Angebot.
+ * einen neuen: Der Build hält auch ähnliche Titel am selben Ort zur selben Zeit für ein Angebot. Eine Nummer kommt nie
+ * wieder, auch wenn nichts mehr dort steht: An ihr hängen vielleicht ein ruhendes Angebot, ein laufender Kurs oder ein
+ * Eintrag, den ein Mensch gerade in den Katalog übernimmt.
  */
 export function assignUnclearPlaces(q: Question): { events: RawEvent[]; places: FoundPlace[] } {
   const places = new Map(q.places);
@@ -54,21 +69,24 @@ export function assignUnclearPlaces(q: Question): { events: RawEvent[]; places: 
   const old = [...q.before, ...q.others];
   const isAt = (id: string, list: readonly RawEvent[]) => list.some((x) => x.venueId === id);
 
-  const nameOf = (e: RawEvent) => q.drafts.get(e.venueId);
+  const nameOf = (e: RawEvent) => q.drafts.get(e.venueId)?.name;
   const inherited = (e: RawEvent, fits: (name: string) => boolean) =>
     old.find(({ venueId, ...x }) => {
       const name = nameAt(venueId);
       return name !== undefined && fits(name) && !isAt(venueId, now) && isSameOffer(e, x, q.window);
     })?.venueId;
   const free = () => {
-    for (let n = 1; ; n++) {
+    for (let n = q.issued + 1; ; n++) {
       const id = unclearId(q.providerId, n);
+      // Eine Nummer aus einer verworfenen Antwort dieses Laufs steht schon in `places`, aber nichts dort
       const isOurs = !q.catalogIds.has(id) && (!places.has(id) || nameAt(id) !== undefined);
       if (isOurs && !isAt(id, now) && !isAt(id, old)) return id;
     }
   };
   /** Wer genau passt, wählt zuerst: Sonst nähme ein namenloses Angebot einem anderen dessen Ort */
   const rounds: Array<(e: RawEvent) => string | undefined> = [
+    // Es bleibt, wo es ist, und der Ort bekommt den Namen
+    (e) => q.drafts.get(e.venueId)?.at,
     (e) => inherited(e, (name) => name === (nameOf(e) ?? UNCLEAR_NAME)),
     (e) => inherited(e, (name) => name === UNCLEAR_NAME || nameOf(e) === undefined),
     free,

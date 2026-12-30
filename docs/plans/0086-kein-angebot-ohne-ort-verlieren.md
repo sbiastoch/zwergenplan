@@ -238,3 +238,11 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - Babykonzert am 14.02.2027 in der Villa Leon und das Eltern-Kind-Turnen der Sportgeister in der Florastraße, beide aus dem Befund, beide mit Lage.
 - Babyschwimmen freitags 13:45 bei der Schwimmschule Bär: Als Bad steht dort „n. A.“. Im ersten Lauf nahm das Modell den Hauptort, also eine falsche Adresse. Seitdem gilt: Sagt die Seite, dass der Ort fehlt, ist es nicht der Hauptort (`isUnstated`, Leseanleitung). In drei weiteren Läufen stand der Kurs jedes Mal am unklaren Ort.
 - „Yoga mit Baby“ und „Tanzen für Mama & Baby“ bei den Hebammen in Johannis, beide am Hauptort.
+
+**Zweites Architektur-Review (2026-12-30, nach der Zusammenführung mit Plan 0087):** kein Blocker, vier Major, alle behoben und getestet.
+
+- Eine volle Anschrift in unserem Gebiet, aber neben der Region des Anbieters, galt als sicher außerhalb: Ein Fürther Anbieter hätte seinen Kurs in Nürnberg verloren. Jetzt bleibt der Ort offen und die Anschrift steht da.
+- Frei gewordene Nummern wurden neu vergeben; ein ruhendes Angebot hätte so seine ID an ein fremdes weitergegeben. Jetzt kommt keine wieder (`unclearIssued`).
+- Dieselbe Reihe aus mehreren Teilen einer Seite blieb am unklaren Ort getrennt. Jetzt vergleicht `compose` dort nach Titel, Ortsname, Tag und Uhrzeit.
+- Nannte die Antwort als Link nur die Liste, zählte die Anschrift auf der Kursseite nicht als Beleg. Jetzt gilt die Kursseite, die zu seinen Zeilen gehört (`detailsBeside`).
+- Dazu drei Minor: Trägt jemand den Ort in den Katalog ein, gilt er nicht mehr als offen; einen Namen bekommt ein unklarer Ort erst, wenn die Antwort gilt; das Modell sieht unklare Orte auch ohne Geocoder nicht.

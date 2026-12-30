@@ -474,8 +474,10 @@ export const ProviderRawV2 = z
     version: z.literal(2),
     units: z.record(z.string().regex(/^(seite:.+|kandidaten)$/), UnitState),
     beilagen: z.record(z.string().regex(/^seite:.+$/), BeilageState).optional(),
-    /** gefundene und offene Orte; entfallen nie von selbst, sonst wechselte die ID eines Orts; nur ein unklarer geht, wenn nichts mehr dort steht */
+    /** gefundene und offene Orte; entfallen nie von selbst, sonst wechselte die ID eines Orts; nur ein unklarer geht, wenn nichts mehr dort steht (seine Nummer bleibt vergeben, `unclearIssued`) */
     places: z.array(FoundPlace).min(1).optional(),
+    /** höchste je vergebene Nummer eines unklaren Orts: Keine kommt wieder (ADR 0057) */
+    unclearIssued: z.int().min(1).optional(),
   })
   .superRefine((r, ctx) => {
     for (const [id, u] of Object.entries(r.units))

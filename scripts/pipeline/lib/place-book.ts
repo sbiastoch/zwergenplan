@@ -20,7 +20,7 @@ import {
 } from "./found-places.ts";
 import type { FoundPlace, RawEvent } from "./raw.ts";
 import type { ExpandWindow } from "./schedule.ts";
-import { assignUnclearPlaces, UNCLEAR_NAME, unclearId } from "./unclear-places.ts";
+import { assignUnclearPlaces, type Draft, lastNumber, UNCLEAR_NAME, unclearId } from "./unclear-places.ts";
 
 export interface PlaceBook {
   /** Der Anbieter mit allen Orten, ohne die außerhalb. Ein offener trägt die Lage des Hauptorts: Lesung und Prüfung brauchen sie nicht */
@@ -44,6 +44,8 @@ export interface PlaceBook {
   retry(ids: ReadonlySet<string>): Promise<{ ready: ReadonlySet<string>; gone: ReadonlySet<string> }>;
   /** Für den Zustand: alle von früher und die neuen, auf die etwas zeigt; ein unklarer nur, solange etwas auf ihn zeigt */
   entries(used: ReadonlySet<string>): FoundPlace[];
+  /** Für den Zustand: die höchste je vergebene Nummer eines unklaren Orts */
+  issued(used: ReadonlySet<string>): number;
   /** Hinweise für den Bericht */
   notes(): readonly string[];
 }
@@ -51,6 +53,8 @@ export interface PlaceBook {
 export function createPlaceBook(o: {
   provider: Anbieter;
   places: readonly FoundPlace[];
+  /** wie `ProviderRawV2.unclearIssued` */
+  issued?: number | undefined;
   lookUp: LookUp;
   today: string;
 }): PlaceBook {
@@ -59,8 +63,9 @@ export function createPlaceBook(o: {
   const catalogIds = new Set(provider.venues.map((v) => v.id));
   const known = new Set(o.places.map((p) => p.id));
   const places = new Map(o.places.map((p) => [p.id, p] as const));
-  /** vorläufige unklare Orte mit dem Namen von der Seite */
-  const drafts = new Map<string, string | undefined>();
+  const issued = Math.max(o.issued ?? 0, lastNumber(known));
+  /** vorläufige unklare Orte */
+  const drafts = new Map<string, Draft>();
   const own = () => [...places.values()].filter((p) => !catalogIds.has(p.id));
   const isUnclear = (id: string) => drafts.has(id) || (!catalogIds.has(id) && places.get(id)?.reason === "unklar");
   const venuesOf = (list: readonly FoundPlace[]) =>
@@ -104,10 +109,13 @@ export function createPlaceBook(o: {
   const settleAt = (place: FoundPlace, { geo, address, district }: Venue) =>
     places.set(place.id, locatedPlace(place, { ...geo, display: address, ...(district ? { district } : {}) }, today));
 
-  // Trug ein Mensch die Adresse unter einer anderen ID in den Katalog ein, ist die Lage bekannt
-  for (const place of own()) {
-    const { geo, address } = place;
-    const same = geo || !address ? undefined : provider.venues.find((v) => sameStreetAddress(v.address, address));
+  // Trug ein Mensch den Ort in den Katalog ein, mit derselben ID oder mit derselben Adresse, ist die Lage bekannt
+  for (const place of [...places.values()]) {
+    const { id, geo, address } = place;
+    const same = geo
+      ? undefined
+      : (provider.venues.find((v) => v.id === id) ??
+        provider.venues.find((v) => address !== undefined && sameStreetAddress(v.address, address)));
     if (same) settleAt(place, same);
   }
 
@@ -115,24 +123,35 @@ export function createPlaceBook(o: {
     provider: () =>
       shown([
         ...own(),
-        ...[...drafts].map(([id, name = UNCLEAR_NAME]) => ({ id, name, since: today, reason: "unklar" as const })),
+        ...[...drafts].map(([id, { name = UNCLEAR_NAME }]) => ({ id, name, since: today, reason: "unklar" as const })),
       ]),
     providerForModel: () => shown(own().filter((p) => p.reason !== "unklar")),
     waiting: () => new Set(own().flatMap((p) => (p.geo || p.reason === "unklar" ? [] : [p.id]))),
     unclear: {
       has: isUnclear,
-      add(name) {
+      add(name, at) {
         const id = `${unclearId(provider.id, 1)}-neu-${drafts.size + 1}`;
-        drafts.set(id, name);
+        // Fragt eine Nachfrage noch einmal, ist der Ort davor selbst vorläufig
+        const before = at && drafts.get(at);
+        drafts.set(id, { name, at: before ? before.at : at });
         return id;
       },
-      rename(id, name) {
-        const place = isUnclear(id) ? places.get(id) : undefined;
-        if (place) places.set(id, { ...place, name });
+      nameOf(id) {
+        const name = drafts.has(id) ? drafts.get(id)?.name : isUnclear(id) ? places.get(id)?.name : undefined;
+        return name === UNCLEAR_NAME ? undefined : name;
       },
     },
     assign(events, around) {
-      const r = assignUnclearPlaces({ ...around, providerId: provider.id, events, drafts, places, catalogIds, today });
+      const r = assignUnclearPlaces({
+        ...around,
+        providerId: provider.id,
+        events,
+        drafts,
+        places,
+        catalogIds,
+        issued,
+        today,
+      });
       for (const p of r.places) places.set(p.id, p);
       return r.events;
     },
@@ -176,6 +195,7 @@ export function createPlaceBook(o: {
       return { ready: new Set([...ids].filter(isReady)), gone: new Set(gone) };
     },
     notes: () => notes,
+    issued: (used) => Math.max(issued, lastNumber(used)),
     entries: (used) => [...places.values()].filter((p) => used.has(p.id) || (known.has(p.id) && p.reason !== "unklar")),
   };
 }
