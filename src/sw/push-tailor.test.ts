@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { SiteOffer } from "../domain/site-data.ts";
+import { hasPlace, type SiteOffer } from "../domain/site-data.ts";
+import { packSite } from "../domain/site-file.ts";
 import { FIXTURE_NOW, type FixtureKey, fixtureKey, fixtureSiteOffers } from "../domain/test-fixtures.ts";
 import { type TailorEnv, tailorPush } from "./push-tailor.ts";
 
@@ -10,7 +11,7 @@ const id = (key: FixtureKey) => {
   return offer.id;
 };
 const allIds = offers.map((o) => o.id);
-/** `site.json` vor Plan 0043: kein Angebot trägt `listedAt` */
+/** Daten wie vor Plan 0043: kein Angebot trägt `listedAt` */
 const unlisted = offers.map(({ listedAt: _, ...o }) => o);
 const without = (...keys: FixtureKey[]) => allIds.filter((i) => !keys.map(id).includes(i));
 
@@ -30,12 +31,18 @@ function env(
   const fetched: string[] = [];
   const e: TailorEnv = {
     timeoutMs: 5000,
-    sitePath: async () => options.path ?? "data/site.json",
+    sitePath: async () => options.path ?? "data/angebote.json",
     fetchJson: async (path) => {
       fetched.push(path);
       if (options.hang) return new Promise(() => undefined);
       if (options.siteFails) throw new TypeError("offline");
-      return { offers: options.site ?? offers, ...(options.open ? { offersWithoutPlace: options.open } : {}) };
+      // wie der Build sie schreibt (Plan 0088)
+      const { offers: placed, offersWithoutPlace } = packSite({
+        generatedAt: "",
+        offers: [...(options.site ?? offers)].filter(hasPlace),
+        ...(options.open ? { offersWithoutPlace: [...options.open] } : {}),
+      });
+      return { offers: placed, ...(offersWithoutPlace ? { offersWithoutPlace } : {}) };
     },
     store: {
       get: async (key) => stored[key],
@@ -56,9 +63,9 @@ afterEach(() => {
 
 describe("tailorPush", () => {
   it("lädt genau die Datei des gewählten Netzes (Plan 0078, E5)", async () => {
-    const { e, fetched } = env({ seenIds: allIds }, { path: "data/vrr/site.json" });
+    const { e, fetched } = env({ seenIds: allIds }, { path: "data/vrr/angebote.json" });
     await run(e);
-    expect(fetched).toEqual(["data/vrr/site.json"]);
+    expect(fetched).toEqual(["data/vrr/angebote.json"]);
   });
 
   it("ohne Abos und Alter: alle neuen, schreibt danach die IDs als gesehen", async () => {
@@ -67,7 +74,7 @@ describe("tailorPush", () => {
       kind: "text",
       text: {
         title: "2 neue Angebote im Zwergenplan",
-        // Reihenfolge von site.json (dort sortiert)
+        // Reihenfolge von angebote.json (dort sortiert)
         body: "Krabbelreime & Fingerspiele und Musikgarten 1 (1–2 Jahre)",
         hits: [id("krabbelreime"), id("musikgarten-1")],
       },
@@ -86,10 +93,10 @@ describe("tailorPush", () => {
     expect(writes).toEqual([["seenIds", allIds]]);
   });
 
-  it("holt nur site.json, keine Wegzeit-Tabelle (Plan 0054, Nachtrag A, N3)", async () => {
+  it("holt nur angebote.json, keine Wegzeit-Tabelle (Plan 0054, Nachtrag A, N3)", async () => {
     const { e, fetched } = env({ seenIds: [], origin: "gostenhof", searches: '["kat=musik&wegzeit=20"]' });
     await run(e);
-    expect(fetched).toEqual(["data/site.json"]);
+    expect(fetched).toEqual(["data/angebote.json"]);
   });
 
   it("Anbieter-Abo und Alter", async () => {
@@ -180,7 +187,7 @@ describe("tailorPush", () => {
     expect((await run(e)).kind).toBe("text");
   });
 
-  it("ohne site.json: Fehler (das System zeigt den allgemeinen Text)", async () => {
+  it("ohne angebote.json: Fehler (das System zeigt den allgemeinen Text)", async () => {
     const { e, writes } = env({ seenIds: [] }, { siteFails: true });
     expect(await run(e)).toEqual({ kind: "fehler" });
     expect(writes).toEqual([]);

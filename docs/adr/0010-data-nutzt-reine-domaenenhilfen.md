@@ -16,3 +16,7 @@ Der erste Stand importierte zusätzlich `districts.ts` in `preferences.ts`, um u
 - Die Rundung passiert dort, wo die Koordinate entsteht. Die UI sieht nie eine Rohkoordinate.
 - `src/data` bleibt dünn: Speicher, Netz und Geräte-APIs, keine eigene Fachlogik. Die Validierung gespeicherter Werte liegt in der UI-Zustandsschicht, die ohnehin aus `src/domain` importiert.
 - Die Allowlist ist eng. Ein neuer Laufzeit-Import aus `src/domain` wird rot, statt still durchzurutschen.
+
+## Nachtrag (2026-12-30, Plan 0088)
+
+Auf der Liste stehen heute `geo`, `data-path` (Pfad je Netz, Plan 0078) und `site-file`: `src/data/site.ts` packt damit die Termine aus `angebote.json` aus (ADR 0058). Das gehört zum Einlesen der Datei. Hinter `loadSiteData` kennt niemand das kompakte Format. Das Modul ist rein und importiert `SiteData` nur als Typ.

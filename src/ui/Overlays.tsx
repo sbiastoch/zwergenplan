@@ -56,7 +56,7 @@ interface OverlaysProps {
   bellBusy: boolean;
   /** ID weder im Katalog noch in den Angeboten: `anbieter=` entfernen */
   onUnknownProvider: () => void;
-  /** Datenstand von site.json; `undefined`, solange sie lädt */
+  /** Datenstand von angebote.json; `undefined`, solange sie lädt */
   generatedAt: string | undefined;
   /** alle Angebote und die sichtbaren (Filter, Alter) für das Anbieter-Sheet */
   offers: readonly SiteOffer[];

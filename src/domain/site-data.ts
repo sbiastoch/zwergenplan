@@ -1,5 +1,5 @@
 /**
- * Was die Oberfläche lädt (public/data/site.json): geprüfte Angebote, denormalisiert um
+ * Was die Oberfläche lädt (public/data/angebote.json): geprüfte Angebote, denormalisiert um
  * Anbietername und Ort. Das Schema kommt hier nur als Typ vor – kein zod im Client-Bundle.
  */
 import type { DatasetSummary } from "./dataset.ts";
@@ -44,7 +44,7 @@ const byStart = (a: Sortable, b: Sortable) =>
   a.title.localeCompare(b.title, "de") ||
   a.id.localeCompare(b.id);
 
-/** Alle Angebote aus `site.json`, mit und ohne Lage. Nur Wegzeit und Linien nehmen `offers` allein (Plan 0086, E4). */
+/** Alle Angebote aus `angebote.json`, mit und ohne Lage. Nur Wegzeit und Linien nehmen `offers` allein (Plan 0086, E4). */
 export function allOffers<T extends Sortable>(site: {
   offers: readonly T[];
   offersWithoutPlace?: readonly T[] | undefined;
@@ -73,7 +73,7 @@ export interface SiteProvider {
 
 /** Was die Anbieterübersicht lädt (public/data/anbieter.json), erst beim Öffnen von Tab oder Sheet (E6). */
 export interface ProviderDirectoryData {
-  /** derselbe Datenstand wie site.json; weicht er ab, lädt `ensureFresh` einmal neu (M4) */
+  /** derselbe Datenstand wie angebote.json; weicht er ab, lädt `ensureFresh` einmal neu (M4) */
   generatedAt: string;
   /** nach Name sortiert (`de`) */
   providers: SiteProvider[];

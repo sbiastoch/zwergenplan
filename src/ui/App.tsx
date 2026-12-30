@@ -100,8 +100,8 @@ import { ANNOUNCE_DELAY_MS, useSettled } from "./use-settled.ts";
 import { limitActive, useTransit } from "./use-transit.ts";
 
 /**
- * `site.json` im lockeren Format: Angebote ohne `category` aus einem Datencache vor Plan 0037, Stufe A (E13), oder mit
- * einem der zwölf alten Werte aus einem Cache vor Nachtrag A (NA6).
+ * Geladene Daten im lockeren Format: Angebote ohne `category` (vor Plan 0037, Stufe A; E13) oder mit einem der zwölf
+ * alten Werte (vor Nachtrag A; NA6). `angebote.json` ist jünger und hat beides nie (ADR 0058); Rückbau: `docs/ideas.md`.
  */
 type LooseOffer = Omit<SiteOffer, "category"> & { category?: ExtractCategory };
 type LooseSiteData = Omit<SiteData, "offers" | "offersWithoutPlace"> & {
@@ -115,7 +115,7 @@ type LoadedData = Pick<SiteData, "generatedAt"> & { offers: SiteOffer[] };
  * Übernimmt geladene Daten; ein Angebot ohne `category` bekommt den Rückfall aus den Themen, ein alter Wert wird
  * gefaltet. Einzige Stelle in `src/ui` dafür, nicht in `src/data` (ADR 0010, `data-domain-runtime-allowlist`).
  */
-// Übergang Plan 0037 (E13): Themen-Rückfall bis Stufe C; das Falten alter Werte bleibt (Nachtrag A, NA6)
+// Übergang Plan 0037 (E13): Themen-Rückfall bis Stufe C; seit ADR 0058 kann auch das Falten entfallen (docs/ideas.md)
 function adoptSite(data: LooseSiteData): LoadedData {
   return { generatedAt: data.generatedAt, offers: allOffers(data).map((offer) => withCategory<SiteOffer>(offer)) };
 }
@@ -201,7 +201,7 @@ export function App() {
   const statusLine = useRef<HTMLParagraphElement>(null);
   /*
    * Onboarding (Plan 0033, E2; Plan 0035, E3): synchron entschieden, ohne Inline-Skript. Bei „zeigen“ laden Chunk und
-   * App-Teil sofort, parallel zu site.json. Gespeicherte Angaben zählen nicht, Bestandsnutzer sehen es also auch, und
+   * App-Teil sofort, parallel zu angebote.json. Gespeicherte Angaben zählen nicht, Bestandsnutzer sehen es also auch, und
    * kein Request verrät, ob etwas gespeichert ist (Review H1).
    */
   const [onboarding, setOnboarding] = useState<OnboardingMode>(() => {
@@ -246,7 +246,7 @@ export function App() {
   useEffect(() => (dataReady ? preloadExportWhenIdle() : undefined), [dataReady]);
 
   const offers = load.kind === "ready" ? load.data.offers : NO_OFFERS;
-  // Orte der Seite: Die Wegzeit-Tabelle muss zu ihnen passen (E8). Erst mit site.json bekannt.
+  // Orte der Seite: Die Wegzeit-Tabelle muss zu ihnen passen (E8). Erst mit angebote.json bekannt.
   const placeKeys = useMemo(
     () => (load.kind === "ready" ? new Set(offers.filter(hasPlace).map((o) => placeKey(o.venue.geo))) : undefined),
     [load.kind, offers],
@@ -592,7 +592,7 @@ export function App() {
     ) : (
       viewToggle
     ));
-  // Ohne site.json bliebe das Anbieter-Sheet beim Laden stehen, modal über der Fehlerseite (Arch-Review m3). Es öffnet
+  // Ohne angebote.json bliebe das Anbieter-Sheet beim Laden stehen, modal über der Fehlerseite (Arch-Review m3). Es öffnet
   // erst mit den Daten; `anbieter=` bleibt in der URL, „Nochmal versuchen“ öffnet es dann.
   const sheetProviderId = load.kind === "error" ? undefined : route.providerId;
   // Sichtbare Glocke: App-Chunk vorladen, damit ein Tipp Push synchron einschalten kann (Plan 0054, E5; ADR 0037)

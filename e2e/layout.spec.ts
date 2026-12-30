@@ -428,12 +428,12 @@ test.describe("Monatsraster", () => {
 });
 
 /**
- * Mehr gemerkte Angebote, als die Fixture hat (9): `site.json` bekommt Kopien des Krabbeltreffs mit eigener ID, die
+ * Mehr gemerkte Angebote, als die Fixture hat (9): `angebote.json` bekommt Kopien des Krabbeltreffs mit eigener ID, die
  * Merkliste kennt nur die Kopien. Nur über Netz und localStorage, die Seite bleibt Black-Box.
  */
 async function saveCopies(page: Page, count: number) {
   const ids = Array.from({ length: count }, (_, i) => `badge-kopie-${i}`);
-  await page.route("**/data/site.json", async (route) => {
+  await page.route("**/data/angebote.json", async (route) => {
     const response = await route.fetch();
     const site = (await response.json()) as { offers: { id: string; title: string }[] };
     const template = site.offers.find((o) => o.title === "Offener Krabbeltreff");

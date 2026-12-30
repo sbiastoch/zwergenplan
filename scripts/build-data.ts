@@ -4,7 +4,7 @@
  *   public/data/anbieter.json (Anbieterübersicht, lädt erst beim Öffnen; Plan 0010, E6),
  *   public/data/wegzeit.json (Wegzeit-Tabelle aus dem Fahrplanauszug, Plan 0009, E5/E7) und
  *   public/data/linien.json (Linien je Zelle der Tabelle, Plan 0012, E7); weitere Netze mit Angeboten
- *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre site.json und anbieter.json,
+ *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre angebote.json, site.json und anbieter.json,
  *   public/a/<id>/, public/p/<publicId>/, public/404.html (Vorschauseiten zum Teilen, Plan 0026, ADR 0020/0022),
  *   public/impressum/index.html (Impressum und Datenschutz, Plan 0034)
  * Ungültige Daten, ein ungültiger oder (mit echten Daten) fehlender Auszug → Exit 1 → kein Build, kein Deploy.
@@ -83,7 +83,11 @@ const meta: SiteMeta = {
 };
 write("data/meta.json", `${JSON.stringify(meta, null, 2)}\n`);
 for (const { network, site, directory } of stocks) {
-  const packed = JSON.stringify(packSite(site));
+  const file = packSite(site);
+  // verlustfrei, aber größer: Häufen sie sich, etwa nach einem neuen Feld am Termin, wird der Start still langsamer
+  const unpacked = [...file.offers, ...(file.offersWithoutPlace ?? [])].filter((o) => !("slots" in o)).length;
+  if (unpacked > 0) console.log(`::warning::${network}: ${unpacked} Angebote mit ausgeschriebenen Terminen (ADR 0058)`);
+  const packed = JSON.stringify(file);
   // Ein Termin, der anders zurückkäme, fiele sonst erst jemandem vor verschlossener Tür auf
   if (!isDeepStrictEqual(unpackSite(JSON.parse(packed) as SiteFile), JSON.parse(JSON.stringify(site)))) {
     throw new Error(`angebote.json (${network}): Die gepackten Termine ergeben nicht dieselben Angebote`);
@@ -91,7 +95,7 @@ for (const { network, site, directory } of stocks) {
   write(`data/${siteDataPath(network, "angebote.json")}`, packed);
   // Für App-Stände vor Plan 0088 in Service Workern und offenen Tabs (E2); Ende: docs/ideas.md
   write(`data/${siteDataPath(network, "site.json")}`, JSON.stringify(site));
-  // derselbe Datenstand wie site.json: Weicht er im Browser ab, lädt ensureFresh einmal neu (src/data/providers.ts)
+  // derselbe Datenstand wie angebote.json: Weicht er im Browser ab, lädt ensureFresh einmal neu (src/data/providers.ts)
   // Übergang (Plan 0030, Review M1): Ein Tab, der seit dem Deploy sichtbar blieb, läuft noch mit altem Code, der
   // `[...provider.topics]` rechnet. Erst `watchFreshness` hebt ihn auf neuen Code. Das leere Feld bleibt deshalb bis
   // frühestens einen Tag nach dem Deploy stehen (Restpunkt in docs/ideas.md).

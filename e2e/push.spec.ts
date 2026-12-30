@@ -138,10 +138,10 @@ function writeStore(page: Page, entries: Record<string, unknown>): Promise<void>
   );
 }
 
-/** Angebots-IDs aus site.json, nach Titelanfang */
+/** Angebots-IDs aus angebote.json, nach Titelanfang */
 async function siteIds(page: Page): Promise<{ all: string[]; byTitle: (start: string) => string }> {
   const offers: { id: string; title: string }[] = await page.evaluate(async () => {
-    const site = await (await fetch("data/site.json")).json();
+    const site = await (await fetch("data/angebote.json")).json();
     return site.offers.map((o: { id: string; title: string }) => ({ id: o.id, title: o.title }));
   });
   return {
@@ -184,7 +184,7 @@ function payload({ test: isTest = false, sentAt = SENT_AT }: { test?: boolean; s
 
 /**
  * Push zustellen und die angezeigte Nachricht lesen (danach geschlossen). Zählt dabei die Requests des Service
- * Workers auf `data/` (Privatsphäre: je Push genau einer auf site.json, ohne Query; ADR 0042).
+ * Workers auf `data/` (Privatsphäre: je Push genau einer auf angebote.json, ohne Query; ADR 0042).
  */
 async function deliver(
   page: Page,
@@ -443,7 +443,7 @@ test.describe("Onboarding spiegelt am Ende einmal, ohne Request (Plan 0035, E9)"
   });
 });
 
-test("Zuschnitt im Service Worker: neu, nichts Neues, Testversand, Anbieter; nur site.json, für alle gleich (E10)", async ({
+test("Zuschnitt im Service Worker: neu, nichts Neues, Testversand, Anbieter; nur angebote.json, für alle gleich (E10)", async ({
   page,
   context,
 }) => {
@@ -455,7 +455,7 @@ test("Zuschnitt im Service Worker: neu, nichts Neues, Testversand, Anbieter; nur
   // Ziel jedes Tipps: „Neu eingestellt“ (Plan 0043, E6; ADR 0014, Nachtrag)
   const startPage = new URL("./?sortierung=neu", test.info().project.use.baseURL ?? "").href;
   // je Push genau ein Request, keine Wegzeit-Tabelle, mit und ohne Startpunkt und Abo gleich (ADR 0042, Review M4)
-  const SAME_REQUESTS = ["/data/site.json"];
+  const SAME_REQUESTS = ["/data/angebote.json"];
 
   // ohne Abos und Alter: alle neuen
   await writeStore(page, { seenIds: seen });
@@ -484,7 +484,7 @@ test("Zuschnitt im Service Worker: neu, nichts Neues, Testversand, Anbieter; nur
 
   // Anbieter-Abo (Plan 0054, E2): nur die neuen Angebote dieses Anbieters, dieselben Requests
   const provider: string = await page.evaluate(async () => {
-    const site = await (await fetch("data/site.json")).json();
+    const site = await (await fetch("data/angebote.json")).json();
     return site.offers.find((o: { title: string }) => o.title.startsWith("Musikgarten")).providerId;
   });
   // dazu die Altlast Startpunkt und Such-Abo im Geräte-Speicher: Sie zählt nicht und wird gelöscht (Review M1)

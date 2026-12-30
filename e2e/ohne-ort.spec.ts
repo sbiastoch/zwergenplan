@@ -184,7 +184,7 @@ test("Anbieter-Sheet: das Angebot steht darin, sein Ort nicht in der Ortsliste",
 });
 
 test("Daten von vor Plan 0086 im Cache: ohne `offersWithoutPlace` startet die App wie immer", async ({ page }) => {
-  await page.route("**/data/site.json", async (route) => {
+  await page.route("**/data/angebote.json", async (route) => {
     const response = await route.fetch();
     const { offersWithoutPlace: _, ...site } = (await response.json()) as Record<string, unknown>;
     await route.fulfill({ response, json: site });

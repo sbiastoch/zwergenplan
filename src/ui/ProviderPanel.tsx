@@ -54,18 +54,18 @@ export function loadProviderUi(): Promise<ProviderUi> {
   return pending;
 }
 
-/** Startet Chunk und Katalog, bevor site.json da ist (E3). Ein Fehlschlag zeigt sich erst im Tab bzw. Sheet. */
+/** Startet Chunk und Katalog, bevor angebote.json da ist (E3). Ein Fehlschlag zeigt sich erst im Tab bzw. Sheet. */
 export const preloadProviderUi = (): void => void loadProviderUi().catch(() => {});
 
 /**
- * Abgeglichene Kataloge je Datenstand von site.json: Ein neuer Mount (Tabwechsel, nächstes Sheet) hat das Ergebnis so
+ * Abgeglichene Kataloge je Datenstand von angebote.json: Ein neuer Mount (Tabwechsel, nächstes Sheet) hat das Ergebnis so
  * sofort, ohne einen Frame mit dem Ladekasten (Arch-Review m4). `ensureFresh` merkt sich das Promise ohnehin.
  */
 const fresh = new Map<string, ProviderDirectoryData>();
 
 /**
- * Katalog mit dem Datenstand von site.json (`expected`). Gleich: sofort. Abweichend: höchstens ein Reload
- * (`ensureFresh`), solange `undefined`. Ohne `expected` (site.json lädt noch, Deep-Link) ebenfalls `undefined`.
+ * Katalog mit dem Datenstand von angebote.json (`expected`). Gleich: sofort. Abweichend: höchstens ein Reload
+ * (`ensureFresh`), solange `undefined`. Ohne `expected` (angebote.json lädt noch, Deep-Link) ebenfalls `undefined`.
  */
 function useFreshDirectory(
   data: ProviderDirectoryData | undefined,
@@ -142,7 +142,7 @@ export type ProviderDirectoryState =
   | { kind: "da"; directory: ProviderDirectoryData; ui: ProviderUi }
   | { kind: "fehler"; attempt: number; retry: () => void };
 
-/** Chunk und Katalog mit dem Datenstand von site.json (`generatedAt`); startet das Laden beim ersten Aufruf. */
+/** Chunk und Katalog mit dem Datenstand von angebote.json (`generatedAt`); startet das Laden beim ersten Aufruf. */
 export function useProviderDirectory(generatedAt: string): ProviderDirectoryState {
   const state = useSyncExternalStore(subscribe, snapshot);
   // Ein neuer Mount (Rückkehr in den Tab) versucht es nach einem Fehlschlag neu, wie früher `useLazy`
@@ -179,7 +179,7 @@ function Failed({ attempt, retry }: { attempt: number; retry: () => void }) {
 }
 
 type ProviderPanelProps = Omit<ProviderScreenProps, "directory"> & {
-  /** Datenstand von site.json */
+  /** Datenstand von angebote.json */
   generatedAt: string;
 };
 
@@ -193,7 +193,7 @@ export function ProviderPanel({ generatedAt, ...props }: ProviderPanelProps) {
 type ProviderSheetLoaderProps = Omit<ProviderSheetProps, "directory"> & {
   /** ID weder im Katalog noch in den Angeboten: Die App entfernt `anbieter=` (E3) */
   onUnknown: () => void;
-  /** Datenstand von site.json; `undefined`, solange site.json noch lädt (Deep-Link `?anbieter=`) */
+  /** Datenstand von angebote.json; `undefined`, solange angebote.json noch lädt (Deep-Link `?anbieter=`) */
   generatedAt: string | undefined;
 };
 

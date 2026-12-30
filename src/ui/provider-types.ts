@@ -13,9 +13,9 @@ import type { ReachMode } from "./use-transit.ts";
 
 /** Props der Anbieterliste im Tab „Anbieter“ */
 export interface ProviderScreenProps {
-  /** Katalog, schon mit dem Datenstand von site.json abgeglichen (`ensureFresh` im ProviderPanel, E6) */
+  /** Katalog, schon mit dem Datenstand von angebote.json abgeglichen (`ensureFresh` im ProviderPanel, E6) */
   directory: ProviderDirectoryData;
-  /** alle Angebote aus site.json; „kommend“ rechnet der Chunk (`applyFilters` ohne Filter, E4), Rückfall-Zeilen auch */
+  /** alle Angebote aus angebote.json; „kommend“ rechnet der Chunk (`applyFilters` ohne Filter, E4), Rückfall-Zeilen auch */
   offers: readonly SiteOffer[];
   /** sichtbare Angebote im Tab: Kategorie und Alter (`providerVisible`, Plan 0055, E3) */
   visible: readonly SiteOffer[];

@@ -28,16 +28,16 @@ export const STALE_RETRY_MS = 30_000;
  * (ADR 0010).
  */
 const DAY = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "numeric", timeZone: "Europe/Berlin" });
-/** Statuszeile, wenn `site.json` aus dem Cache des Service Workers kommt (E4): „Offline – Stand vom 5.10.“ */
+/** Statuszeile, wenn `angebote.json` aus dem Cache des Service Workers kommt (E4): „Offline – Stand vom 5.10.“ */
 export const offlineNote = (generatedAt: string) => `Offline – Stand vom ${DAY.format(new Date(generatedAt))}`;
 /** Toast: Der Service Worker meldet eine Kalender-Datei, die offline nicht lädt (E4, Regel 2) */
 export const ICS_OFFLINE = "Kalender-Datei braucht Netz";
 
 /** Was die App beisteuert (`pwa-start.ts`) */
 export interface PwaHooks {
-  /** letzter erfolgreicher Abruf von `site.json` (`lastSiteLoad` aus site.ts) */
+  /** letzter erfolgreicher Abruf von `angebote.json` (`lastSiteLoad` aus site.ts) */
   lastLoad: () => { at: number; stale: boolean; generatedAt: string } | undefined;
-  /** meldet jedes erfolgreiche Laden von `site.json` (`onSiteLoad`), auch nach dem Start des Kerns (B1) */
+  /** meldet jedes erfolgreiche Laden von `angebote.json` (`onSiteLoad`), auch nach dem Start des Kerns (B1) */
   onLoad: (fn: () => void) => void;
   /** Frische-Anlass ohne neuen Service Worker: Daten (und eine geladene Wegzeit-Tabelle) neu laden */
   refresh: () => Promise<unknown>;
@@ -162,7 +162,7 @@ function watchFreshness(hooks: PwaHooks, env: PwaEnv, registration: UpdatableReg
   const offOnline = env.listen("online", () => {
     if (hooks.lastLoad()?.stale) void occasion();
   });
-  // Nach jedem Laden auswerten, nicht nur jetzt: Live ist site.json oft erst nach dem Start des Kerns gelesen
+  // Nach jedem Laden auswerten, nicht nur jetzt: Live ist angebote.json oft erst nach dem Start des Kerns gelesen
   // (Browser-Review live, B1). Ist sie schon da, wirkt der erste Aufruf sofort. Der Wiederholer (H5) einmal je Seite.
   let retried = false;
   const evaluate = () => {

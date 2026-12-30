@@ -105,7 +105,7 @@ export function useRoute(): RouteApi {
     // Im Initializer statt im Effekt, damit der erste Render schon zur URL passt; zweimal (StrictMode) schadet nicht,
     // denn der zweite Lauf liest schon die umgeschriebene Adresse.
     const parsed = routeFromLocation();
-    // Deep-Link: Chunk und Katalog starten, bevor site.json da ist (Plan 0010, E3). Gemerkt im Lader, also auch unter
+    // Deep-Link: Chunk und Katalog starten, bevor angebote.json da ist (Plan 0010, E3). Gemerkt im Lader, also auch unter
     // StrictMode (doppelter Initializer) nur ein Request.
     if (parsed.providerId !== undefined || parsed.tab === "anbieter") preloadProviderUi();
     return parsed;

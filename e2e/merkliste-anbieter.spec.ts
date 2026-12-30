@@ -35,13 +35,13 @@ const isChunk = (url: string) => /\/assets\/anbieter\/[^/]+\.js$/.test(new URL(u
 /** wie FIXTURE_NOW in fixtures.ts: Mo 5.10.2026 12:00 Berlin (für den zweiten Kontext im Privatsphäre-Test) */
 const FIXTURE_NOW = new Date("2026-10-05T12:00:00+02:00");
 
-/** site.json zurückhalten, bis `release()` gerufen wird (wie in e2e/anbieter.spec.ts) */
+/** angebote.json zurückhalten, bis `release()` gerufen wird (wie in e2e/anbieter.spec.ts) */
 async function holdSite(page: Page) {
   let release: () => void = () => {};
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/data/site.json", async (route) => {
+  await page.route("**/data/angebote.json", async (route) => {
     await held;
     await route.continue();
   });

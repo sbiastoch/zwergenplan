@@ -136,7 +136,7 @@ describe("splitByAge", () => {
     const upcoming = applyFilters(fixtureSiteOffers(), EMPTY_FILTER, { now: FIXTURE_NOW });
     // Kind geb. 1.9.2026: im Oktober 1 Monat alt
     const { fitting, unfit } = splitByAge(upcoming, "2026-09-01", FIXTURE_NOW);
-    // Reihenfolge der Eingabe, also wie in site.json chronologisch nach erstem Termin
+    // Reihenfolge der Eingabe, also wie in angebote.json chronologisch nach erstem Termin
     expect(fitting.map(fixtureKey)).toEqual([
       "krabbelreime",
       "pekip-herbst",

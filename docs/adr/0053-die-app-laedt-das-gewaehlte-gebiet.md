@@ -2,6 +2,8 @@
 
 Status: **angenommen** (2026-12-28, mit Plan 0078, E3 bis E5 und E8), Nutzerentscheid vom 2026-12-28 („Darf GitHub sehen, welches Gebiet jemand gewählt hat?“ – ja).
 
+**Seit ADR 0058** (2026-12-30) heißt die Datei der Angebote `angebote.json`; „`site.json`“ meint hier dieselben Angebote.
+
 - **Ersetzt** ADR 0032, Punkt 4: eine `site.json` für alle, „Merkliste, Detail, Deep-Links und gemerkte Anbieter zeigen alles“, `elsewhereText`, der Netzwechsel im laufenden Betrieb (`useSwitchCity`, `networkTransitReducer`).
 - **Erweitert** ADR 0032, Punkt 5: Auch Angebote und Anbieterkatalog hängen am gewählten Netz, beim Start und bei der Nachricht der Woche. `seenIds` gilt je Netz und beginnt beim Wechsel neu.
 - **Ändert** ADR 0014, Punkt 4 („für alle gleich“), ADR 0017, Punkt 5 (geprüft wird gegen die bbox des gezeigten Netzes) und ergänzt ADR 0022 um `netz=`.

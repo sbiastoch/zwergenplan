@@ -2,7 +2,7 @@
  * Service Worker des Zwergenplans (Plan 0011, E3, E4; ADR 0013). Gebaut von `scripts/vite-sw.ts` als IIFE `sw.js`.
  * Die Regeln stehen rein in `routes.ts`; hier nur Events, Caches und Fetch.
  *
- * - Precache im `install`: Schale (`index.html` am HTTP-Cache vorbei, Start-Assets) und `site.json` des Netzes, damit die
+ * - Precache im `install`: Schale (`index.html` am HTTP-Cache vorbei, Start-Assets) und `angebote.json` des Netzes, damit die
  *   App auch beim ersten Start offline öffnet.
  * - `activate`: alte Schalen löschen, Navigation Preload an, `clients.claim()`. Kein automatisches Neuladen; das
  *   macht nur die Seite beim Frische-Anlass (E4a, `src/data/pwa.ts`).
@@ -19,6 +19,7 @@ import {
   assetsToEvict,
   DATA_CACHE,
   keepSite,
+  legacySites,
   NAVIGATION_TIMEOUT_MS,
   OFFLINE_HEADER,
   SITE_TIMEOUT_MS,
@@ -63,6 +64,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       await Promise.all(staleShells(await caches.keys(), __SW_VERSION__).map((name) => caches.delete(name)));
+      const data = await caches.open(DATA_CACHE);
+      const urls = (await data.keys()).map((request) => request.url);
+      await Promise.all(legacySites(urls, self.registration.scope).map((url) => data.delete(url)));
       await self.registration.navigationPreload?.enable();
       await self.clients.claim();
     })(),

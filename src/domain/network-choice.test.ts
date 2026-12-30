@@ -53,7 +53,7 @@ describe("activeNetwork (Plan 0078, E4)", () => {
     const storage = { getItem: (key: string) => (key === "zwergenplan.netz" ? (stored ?? null) : null) };
     expect(inline(search, storage)).toEqual({
       netz,
-      urls: [`/data/${netz === "vgn" ? "" : `${netz}/`}site.json`],
+      urls: [`/data/${netz === "vgn" ? "" : `${netz}/`}angebote.json`],
     });
   });
 

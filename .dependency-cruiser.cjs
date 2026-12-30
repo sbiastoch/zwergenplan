@@ -256,9 +256,13 @@ module.exports = {
       name: "data-domain-runtime-allowlist",
       severity: "error",
       comment:
-        "src/data importiert aus src/domain zur Laufzeit nur reine Hilfen ohne Zod (ADR 0010): geo (Runden, Stadtgrenze) und data-path (Pfad je Netz, ohne weitere Importe; Plan 0078, E3). Typ-Importe sind frei.",
+        "src/data importiert aus src/domain zur Laufzeit nur reine Hilfen ohne Zod (ADR 0010): geo (Runden, Stadtgrenze), data-path (Pfad je Netz, ohne weitere Importe; Plan 0078, E3) und site-file (packt die Termine aus angebote.json aus; Plan 0088, E1). Typ-Importe sind frei.",
       from: { path: "^src/data/", pathNot: "\\.test\\.ts$" },
-      to: { path: "^src/domain/", pathNot: "^src/domain/(geo|data-path)\\.ts$", dependencyTypesNot: ["type-only"] },
+      to: {
+        path: "^src/domain/",
+        pathNot: "^src/domain/(geo|data-path|site-file)\\.ts$",
+        dependencyTypesNot: ["type-only"],
+      },
     },
     {
       name: "scripts-not-ui",

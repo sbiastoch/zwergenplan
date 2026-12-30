@@ -587,7 +587,7 @@ test.describe("Rückfall auf die Luftlinie (E11)", () => {
   });
 });
 
-// Arch-Review 0009, Befund 2: Eine alte wegzeit.json (HTTP-Cache) passt nicht zu site.json. „Nochmal laden“ muss
+// Arch-Review 0009, Befund 2: Eine alte wegzeit.json (HTTP-Cache) passt nicht zu angebote.json. „Nochmal laden“ muss
 // dann wirklich neu laden, und zwar am HTTP-Cache vorbei, sonst käme dieselbe Datei wieder.
 test("Veraltete Tabelle: Hinweis, „Nochmal laden“ lädt ohne Cache neu und bringt die Minuten (E8, E11)", async ({
   page,
@@ -608,7 +608,7 @@ test("Veraltete Tabelle: Hinweis, „Nochmal laden“ lädt ohne Cache neu und b
   await page.route(TABLE, async (route) => {
     const response = await route.fetch();
     const file = await response.json();
-    // ein Ort, den site.json nicht mehr kennt: Die Spalte für einen Ort der Seite fehlt
+    // ein Ort, den angebote.json nicht mehr kennt: Die Spalte für einen Ort der Seite fehlt
     file.places[0] = "0,0";
     await route.fulfill({ response, json: file });
   });

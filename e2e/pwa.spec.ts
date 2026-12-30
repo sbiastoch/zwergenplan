@@ -21,7 +21,7 @@ async function expectWegzeit(page: Page) {
   await expect(page.locator(".meta .dist").first()).toHaveText(/ Min\.$/);
   await expect(page.getByRole("status")).not.toContainText("Luftlinie");
 }
-const isSite = (url: string) => new URL(url).pathname.endsWith("/data/site.json");
+const isSite = (url: string) => new URL(url).pathname.endsWith("/data/angebote.json");
 
 /** Seite laden und warten, bis der Service Worker aktiv ist und die Seite kontrolliert (clients.claim). */
 async function installed(page: Page, path = "./") {
@@ -170,7 +170,7 @@ test.describe("offline", () => {
     await expect(page.getByText("Krabbeln am Rhein")).toBeVisible();
     await expect
       .poll(() =>
-        page.evaluate(async () => (await caches.match("data/vrr/site.json", { ignoreSearch: true })) !== undefined),
+        page.evaluate(async () => (await caches.match("data/vrr/angebote.json", { ignoreSearch: true })) !== undefined),
       )
       .toBe(true);
     await context.setOffline(true);
@@ -244,7 +244,7 @@ test.describe("offline", () => {
 });
 
 /**
- * Live (Browser-Review, B1): Die echte site.json (≈ 600 KB) ist oft erst nach `load` gelesen, also nach dem Start des
+ * Live (Browser-Review, B1): Die echte angebote.json (≈ 480 KB) ist oft erst nach `load` gelesen, also nach dem Start des
  * PWA-Kerns. Hier hält ein Init-Skript die Antwort zurück, bis der Kern läuft (`data-pwa="bereit"`).
  */
 async function holdSiteUntilPwaReady(page: Page) {
@@ -264,12 +264,12 @@ async function holdSiteUntilPwaReady(page: Page) {
     window.fetch = (input, init) => {
       const response = original(input, init);
       const url = input instanceof Request ? input.url : String(input);
-      return url.includes("data/site.json") ? pwaReady.then(() => response) : response;
+      return url.includes("data/angebote.json") ? pwaReady.then(() => response) : response;
     };
   });
 }
 
-test("offline: site.json kommt erst nach dem Start des PWA-Kerns, die Zeile erscheint trotzdem (Browser-Review live, B1)", async ({
+test("offline: angebote.json kommt erst nach dem Start des PWA-Kerns, die Zeile erscheint trotzdem (Browser-Review live, B1)", async ({
   page,
   context,
 }) => {
@@ -300,7 +300,7 @@ test("H5 mit später Antwort: Kopie trotz Netz nach dem Start des Kerns → nach
     });
     window.fetch = async (input, init) => {
       const url = input instanceof Request ? input.url : String(input);
-      if (!first || !url.includes("data/site.json")) return original(input, init);
+      if (!first || !url.includes("data/angebote.json")) return original(input, init);
       first = false;
       const res = await original(input, init);
       await pwaReady;
@@ -334,7 +334,7 @@ test("5 Kalender-Datei offline: Seite bleibt stehen, Toast „Kalender-Datei bra
   await expect(detail).toBeVisible();
 });
 
-test("6 online kommt site.json aus dem Netz (ohne X-Zp-Cache), durch den Service Worker (E4)", async ({ page }) => {
+test("6 online kommt angebote.json aus dem Netz (ohne X-Zp-Cache), durch den Service Worker (E4)", async ({ page }) => {
   await installed(page);
   const site = page.waitForResponse((r) => isSite(r.url()));
   await page.reload();
@@ -394,9 +394,24 @@ test.describe("Laufzeit-Cache der Daten (Arch-Review Stufe 1, B1)", () => {
     await expect(page.getByRole("dialog").getByText(KRABBELTREFF_TRAM)).toBeVisible();
   });
 
-  test("(b) jeder Online-Abruf erneuert site.json in zp-data (E4, Regel 4)", async ({ page }) => {
+  test("eine Kopie von site.json aus der Zeit vor Plan 0088 ist nach dem Aktivieren weg", async ({ page }) => {
+    // vor der ersten Registrierung angelegt, wie sie ein alter Service Worker hinterließ
+    await page.goto("./impressum/");
+    await page.evaluate(async () => {
+      const data = await caches.open("zp-data");
+      for (const path of ["/data/site.json", "/data/vrr/site.json"]) await data.put(path, new Response("{}"));
+    });
     await installed(page);
-    const url = new URL("data/site.json", page.url()).href;
+    const paths = () =>
+      page.evaluate(async () =>
+        (await (await caches.open("zp-data")).keys()).map((request) => new URL(request.url).pathname),
+      );
+    await expect.poll(paths).toEqual(["/data/angebote.json"]);
+  });
+
+  test("(b) jeder Online-Abruf erneuert angebote.json in zp-data (E4, Regel 4)", async ({ page }) => {
+    await installed(page);
+    const url = new URL("data/angebote.json", page.url()).href;
     // Kopie vom Install durch eine erkennbar alte ersetzen
     await page.evaluate(async (u) => {
       const data = await caches.open("zp-data");

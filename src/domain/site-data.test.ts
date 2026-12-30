@@ -104,7 +104,7 @@ describe("toProviderDirectory (Plan 0010, E6)", () => {
   const { providers, anbieter, file } = loadFixtures();
   const directory = toProviderDirectory(providers, file.generatedAt);
 
-  it("übernimmt den Datenstand von site.json", () => {
+  it("übernimmt den Datenstand von angebote.json", () => {
     expect(directory.generatedAt).toBe(file.generatedAt);
     expect(directory.generatedAt).toBe(toSiteData(providers, file).generatedAt);
   });

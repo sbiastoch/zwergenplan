@@ -24,7 +24,7 @@ const ok = (data: ProviderDirectoryData) => () => new Response(JSON.stringify(da
 const status = (code: number) => () => new Response("weg", { status: code });
 
 describe("loadProviderDirectory (Plan 0010, E6)", () => {
-  it("lädt data/anbieter.json vom eigenen Origin, ohne Kenntnis von site.json", async () => {
+  it("lädt data/anbieter.json vom eigenen Origin, ohne Kenntnis von angebote.json", async () => {
     const fetch = fetchReturning(ok(directory("A")));
     expect(loadProviderDirectory.length).toBe(1);
     expect(await loadProviderDirectory("vgn", fetch)).toEqual(directory("A"));

@@ -2,6 +2,8 @@
 
 Status: **angenommen** (2026-12-29, mit Plan 0086, Etappe 1; Punkte 7 bis 10 am 2026-12-30 mit Etappe 2). Anlass ist die Vorgabe des Nutzers vom selben Tag: „Grundsätzlich sollte niemals ein gefundenes Event oder ein gefundener Kurs wegfallen, nur weil wir irgendwie den Ort nicht zuordnen können.“
 
+**Seit ADR 0058** (2026-12-30) heißt die Datei der Angebote `angebote.json`; „`site.json`“ meint hier dieselben Angebote.
+
 - **Ersetzt** Punkt 3 von ADR 0052 („Kein Ort ist besser als ein falscher“: Neues ohne Lage bleibt unsichtbar). Die übrigen Punkte gelten weiter.
 - **Ändert** ADR 0049, Punkt 5: Eine Anschrift, die der Katalog nicht kennt, ist kein Grund mehr zum Weglassen, nur eine auswärtige (Punkt 8).
 - **Ändert** ADR 0052, Punkt 4: Vom unklaren Ort zieht ein bekanntes Angebot sofort um (Punkt 10).

@@ -2,12 +2,13 @@
  * Zuschnitt der Wochen-Nachricht im Service Worker (Plan 0017, E10; ADR 0014). Die Umgebung (Netz, Cache,
  * Geräte-Speicher) kommt herein, damit alles ohne Browser testbar ist; `sw.ts` verdrahtet nur.
  *
- * Bei **jedem** Push: genau einmal `site.json` des gewählten Netzes (sonst hängt an nichts Gespeichertem etwas, ADR 0053), dazu Geburtsdatum, Anbieter-Abos und
+ * Bei **jedem** Push: genau einmal `angebote.json` des gewählten Netzes (sonst hängt an nichts Gespeichertem etwas, ADR 0053), dazu Geburtsdatum, Anbieter-Abos und
  * gesehene IDs aus dem Geräte-Speicher. Alles in höchstens `timeoutMs` (iOS beendet den Service Worker nach ≈ 10 s,
  * Spike); nach Ablauf wird nichts mehr geschrieben. Seit Plan 0054, Nachtrag A (ADR 0042) ohne Wegzeit und Startpunkt.
  */
 import { newOfferIds, offersInWeek, type WeeklyText, weeklyText } from "../domain/news.ts";
-import { allOffers, type SiteOffer } from "../domain/site-data.ts";
+import { allOffers } from "../domain/site-data.ts";
+import { type SiteFile, unpackSite } from "../domain/site-file.ts";
 
 export type TailorOutcome =
   | { kind: "text"; text: WeeklyText }
@@ -28,7 +29,7 @@ export interface TailorEnv {
   timeoutMs: number;
   /** Netz am HTTP-Cache vorbei (bedingt); wirft bei Netz- oder Serverfehler */
   fetchJson(path: string): Promise<unknown>;
-  /** `site.json` des gewählten Netzes; wirft nie */
+  /** `angebote.json` des gewählten Netzes; wirft nie */
   sitePath(): Promise<string>;
   store: {
     get(key: StoreKey | LegacyKey): Promise<unknown>;
@@ -72,14 +73,11 @@ export async function tailorPush({
     for (const [index, key] of LEGACY_KEYS.entries()) {
       if (legacy[index] !== undefined && !late) await env.store.set(key, undefined).catch(() => undefined);
     }
-    const { offers, offersWithoutPlace } = (site ?? {}) as { offers?: unknown; offersWithoutPlace?: unknown };
-    if (!Array.isArray(offers)) return { kind: "fehler" };
-    // site.json entsteht zur Build-Zeit aus Zod-geprüften Daten; ein Formfehler wirft unten und endet als „fehler“, dann
+    const file = (site ?? {}) as Partial<SiteFile>;
+    if (!Array.isArray(file.offers)) return { kind: "fehler" };
+    // angebote.json entsteht zur Build-Zeit aus Zod-geprüften Daten; ein Formfehler wirft unten und endet als „fehler“, dann
     // zeigt das System die allgemeine Fassung (Arch-Review N9)
-    const siteOffers = allOffers({
-      offers: offers as SiteOffer[],
-      offersWithoutPlace: offersWithoutPlace as SiteOffer[] | undefined,
-    });
+    const siteOffers = allOffers(unpackSite(file as SiteFile));
     const ids = siteOffers.map((o) => o.id);
     // Ohne gesehene IDs entscheidet `listedAt` (Plan 0043, E3); hat noch kein Angebot eins (Übergang), kein Zuschnitt
     const known = isStringArray(seen) ? seen : undefined;

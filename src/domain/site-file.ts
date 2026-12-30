@@ -34,7 +34,11 @@ function switchOver(year: number, month: number): number {
   return +last / MINUTE - last.getUTCDay() * DAY;
 }
 
-/** Sommerzeit in Berlin nach der Regel der EU, ohne `Intl`: Beim Start mit einigen tausend Terminen wäre es zu langsam */
+/**
+ * Sommerzeit in Berlin nach der Regel der EU, ohne `Intl`: Beim Start mit einigen tausend Terminen wäre es zu langsam.
+ * Die Regel gehört zum Dateiformat: Wer sie ändert, braucht einen neuen Dateinamen, sonst zeigen ausgelieferte
+ * App-Stände falsche Zeiten (ADR 0058, Punkt 3). Bei neuer Zeitregel den Test eingrenzen, nicht diese Funktion ändern.
+ */
 function isSummer(minute: number): boolean {
   const year = new Date(minute * MINUTE).getUTCFullYear();
   return minute >= switchOver(year, 2) && minute < switchOver(year, 9);

@@ -24,7 +24,7 @@ export interface TransitSource {
 }
 
 /**
- * `public/data/wegzeit.json`: Build-Artefakt wie `site.json`, ohne Zod im Client. Entsteht nur durch
+ * `public/data/wegzeit.json`: Build-Artefakt wie `angebote.json`, ohne Zod im Client. Entsteht nur durch
  * `scripts/transit/table.ts`, geprüft im Round-Trip-Test (E12).
  */
 export interface TransitTableFile {
@@ -37,7 +37,7 @@ export interface TransitTableFile {
   serviceDay: string;
   /** Abfahrtsfenster, „08:30“–„10:30“ */
   window: { from: string; to: string };
-  /** `placeKey` je Spalte, in der Reihenfolge der ersten Nennung in `site.json` */
+  /** `placeKey` je Spalte, in der Reihenfolge der ersten Nennung in `angebote.json` */
   places: string[];
   /** Zeilen (Haltbereiche): Grad × 1e4, ganzzahlig, ab dem zweiten Wert als Differenz zum vorigen */
   lat: number[];
