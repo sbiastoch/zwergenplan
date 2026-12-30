@@ -1,0 +1,59 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://song-potsdam.de/kinderwagenchor": {
+   "events": [
+    {
+     "providerId": "song-singen-ohne-noten-susanna-glimmerveen",
+     "venueId": "song-singen-ohne-noten-susanna-glimmerveen",
+     "title": "Kinderwagenchor – Singen ohne Noten für Eltern mit Babys",
+     "summary": "Eltern singen ohne Notenkenntnisse mehrstimmige Wiegenlieder und Lieder aus aller Welt. Babys dürfen dabei spielen, schlafen oder rasseln. Der Kurs findet ab sechs Teilnehmenden statt.",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "75 € (8 Termine), Einzeltermin 12 €",
+     "url": "https://song-potsdam.de/kinderwagenchor",
+     "sourceUrl": "https://song-potsdam.de/kinderwagenchor",
+     "category": "musik",
+     "availability": {
+      "status": "frei",
+      "note": "Anmeldung über den Button „Anmelden“ auf der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "10:00",
+      "end": "11:00",
+      "from": "2027-01-07",
+      "until": "2027-03-04",
+      "count": 8,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-04"
+      ]
+     }
+    }
+   ],
+   "inputHash": "01b187ae2fe9da15e6751ee49237e4f8e1a3175c1622514af126f175acc04d0a",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "3846f4fa47d07b19",
+    "lines": "yYx6UZwB7KFTilPghPVIYRzlH0OK0YMcLXXruzliZi6qysKWUxJR_cVIYRzlIjE7ATZyRpmK6qysKWBdlyPy3rQ0Ye89mBWkApwHGUo3_UI4TWmBeNGWHF7zUmaEGO6cJELWtz1Rt7dMytngSIt6rP9SWgi19mVcfpilA6v3oymjImsH65e0S7I0wJAtWif2",
+    "at": [
+     "12,14-29"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}

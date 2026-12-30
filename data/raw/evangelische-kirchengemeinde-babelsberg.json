@@ -1,0 +1,59 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche": {
+   "events": [
+    {
+     "providerId": "evangelische-kirchengemeinde-babelsberg",
+     "venueId": "evangelische-kirchengemeinde-babelsberg",
+     "title": "Baby-Kirchenliedersingen (Babys bis 18 Monate)",
+     "summary": "Gemeinsames Singen von Kirchenliedern mit Babys in der Friedrichskirche. Die Gruppe läuft wöchentlich und ist ohne Anmeldung offen.",
+     "topics": [
+      "singen",
+      "musik"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
+     "sourceUrl": "https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche",
+     "category": "musik",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:30",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "14e44ad104f49385f46032b6a6036a456340f7c98e379fc76d126ae45665841c",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "6fbb1c843430ac7c",
+    "lines": "xpjOEHwB7KFTiTZ6NmrBb-smY4ZK3_2ZmG3urlpC0dfU3_EmtEOL0003ajIXBEz7rEw00Y2NpNWxbZn2OA-CiGRHx-Sevxmi7v0DqRz_ftnqTp-gAjxdmAUwbV3o1wLFxDYvNaMBLepW77qJQfEtJdZl7eYc6ouXGiw2QfhU3dl6sk3zr7Oi5wkyUyogOXaiMlP7U14GHqljh8Ox0nQfEtJdsfx7QX6ouXGiw2QfhU3dl6sk3zr7OifopCRg8wfTuboTfxeh_l3Etf6ouXGiw2QfhU3dl6sk3zr7OiVS0JYqkWZN1xyR2i4CMuuxq8Ur2uo47U4nOkpNgsP1a13r_XyR2VcIMLJV_-88W2WkoD-fUq28sVUm3qeTMhKP2ujeoaWTbTQDxeLY3qeTMhKP2ujeoaWTbTqBdYA93qeTMhKP2ujeoaWTbT-Ffju03qeTMhKP2ujeoaWTbTNS-MRQ-rtXaKYxNMKqv9BwKNPznVw0OXPgIua4ayc_oxjCQholUTx-uoPmySSugVcvOXPgIua4ayc_oxjCQh_LX0DfRsvwHho2yxEbMI3a72or57wuhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCt93RkxMyR2i4CMuuxq81XR70JhR9OXtGwWsmr0RbPnLyR2i4CMuuxq8659EcNrFX7mclYpBC2j3N8BayR2i4CMuuxq883-rt_CPOR6DcevCqQH6stkWyR2i4CMuuxq866nVkgP9augo9w6SuoMqtvM4yR2i4CMuuxq8-Ha2TxMqtvM4wDW3LRCxmp1qVZrq0IhCB0IWCPJxiHL2P1q_5jK3CVwBbr3_ayPA1fc6YOIQ9nqxCtwWf65VolUTx-wJba5cPznVw04sIVqd_LX0DfPFSHRQSugVcvlVWklawg5icT1XR70JrFX7mcwg5icT659EcNCPOR6Dwg5icT83-rt_RsvwHhwg5icT66nVkgfsGwrjwg5icT-Ha2Tx7U4nOkwg5icTUr2uo4",
+    "at": [
+     "31-32"
+    ],
+    "other": {
+     "ab-3": "20-24,33-35",
+     "ohne-kind": "14-15",
+     "ohne-termin": "16-18"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}

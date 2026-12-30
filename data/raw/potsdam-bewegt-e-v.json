@@ -1,0 +1,259 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://potsdam-bewegt.de/eltern-kind-turnen/": {
+   "events": [
+    {
+     "providerId": "potsdam-bewegt-e-v",
+     "venueId": "potsdam-bewegt-e-v",
+     "title": "Eltern-Kind-Turnen 2–4 J., Mo 16:00 Uhr, Eiche",
+     "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
+     "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "from": "2026-12-30",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-17",
+       "2028-05-01",
+       "2028-06-05"
+      ]
+     }
+    },
+    {
+     "providerId": "potsdam-bewegt-e-v",
+     "venueId": "potsdam-bewegt-e-v",
+     "title": "Eltern-Kind-Turnen 2–4 J., Mo 17:00 Uhr, Eiche",
+     "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
+     "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "17:00",
+      "from": "2026-12-30",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-17",
+       "2028-05-01",
+       "2028-06-05"
+      ]
+     }
+    },
+    {
+     "providerId": "potsdam-bewegt-e-v",
+     "venueId": "potsdam-bewegt-e-v-2",
+     "title": "Eltern-Kind-Turnen 2–4 J., Do 16:00 Uhr, Innenstadt (Eisenhart)",
+     "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
+     "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "from": "2026-12-30",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "potsdam-bewegt-e-v",
+     "venueId": "potsdam-bewegt-e-v-2",
+     "title": "Eltern-Kind-Turnen 2–4 J., Do 17:00 Uhr, Innenstadt (Eisenhart)",
+     "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
+     "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "17:00",
+      "from": "2026-12-30",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "potsdam-bewegt-e-v",
+     "venueId": "potsdam-bewegt-e-v-3",
+     "title": "Eltern-Kind-Turnen 2–4 J., Do 16:00 Uhr, Historische Sporthalle (Gruppe 3)",
+     "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
+     "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "from": "2026-12-30",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    },
+    {
+     "providerId": "potsdam-bewegt-e-v",
+     "venueId": "potsdam-bewegt-e-v-3",
+     "title": "Eltern-Kind-Turnen 2–4 J., Do 17:00 Uhr, Historische Sporthalle (Gruppe 4)",
+     "summary": "Gemeinsames Bewegungsprogramm für Kinder von 2 bis 4 Jahren mit einem Elternteil: toben, klettern und spielen. Alle Gruppen sind derzeit voll; Eintrag auf die Warteliste möglich, Einstieg auf Anfrage.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "90 € pro Halbjahr (Trainingsgruppe); Probestunde 5 €; Aufnahmegebühr 20 € bei Neuanmeldung",
+     "url": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "sourceUrl": "https://potsdam-bewegt.de/eltern-kind-turnen/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "warteliste",
+      "note": "Alle Gruppen belegt; Platz auf der Warteliste sichern"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "17:00",
+      "from": "2026-12-30",
+      "skipHolidays": true,
+      "except": [
+       "2027-05-06",
+       "2028-05-25"
+      ]
+     }
+    }
+   ],
+   "inputHash": "ced1d121faf6eb2d13e460910c8a07fb03b7be1531ff359b1afe9af0412451ab",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "edf57da8248bfc52",
+    "lines": "KCqtmMwB7KFTBU6F1lAiP9SD7zi3iBk_T1it2LjXQUyGcr9oKWEeAYCCdjVndaIGSy8xQWf4AZjzTSO6-bVTeFmtmWDcrOgZFzt6Y0E_qilDhPeT64ScrW6ero1dVNiH_8Tijj2DjaympajeMPslkSkg5BPHjvGGasCtMrnuQzMF2vWl6Sdx-nTpF-CtMrnuQzMF2vWl6Sdx2IzAbUcLt9e8QzMF2vWl6Sdx8njd12cLt9e8QzMF2vWl6Sdx2IzAbUH5knvhWl6Sdx8njd12krDaZnWl6Sdx2RZY9oDGBILJzws8DIKeDpwI2hmBcy7wVeyjfl5fpxv4CBXDAFh2f7AXXexhM1_8A3le54JiE11DlJXJqacvao1BFpiI1keWmuS8DjztSjsAgYtcxfztSjsAjQit96muyaAC3lpveBLm3y_JFlNJ2WkxzGtjfAv0To1GvrGBb6wFor",
+    "days": "14",
+    "at": [
+     "3,5,8-10,13-30,49-50,57,61-62,74-75",
+     "3,5,8-10,13-26,31-34,49-50,57,61-62,74-75",
+     "3,5,8-10,13-26,35-38,49-50,57,61-62,74-75",
+     "3,5,8-10,13-26,39-42,49-50,57,61-62,74-75",
+     "3,5,8-10,13-26,43-45,49-50,57,61-62,74-75",
+     "3,5,8-10,13-26,46-50,57,61-62,74-75"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}
