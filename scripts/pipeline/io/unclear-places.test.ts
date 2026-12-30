@@ -195,6 +195,7 @@ describe("Riegel: Ein neues Angebot erscheint bei jedem Ausgang", () => {
       hit("Therapiebad, Erlangen", "Erlangen", 49.59),
       ["PEKiP", UNCLEAR, "Therapiebad", undefined],
     ],
+    ["die Seite sagt, dass er fehlt", ["n. A."], { name: "n. A." }, none, ["PEKiP", UNCLEAR, NAMELESS, undefined]],
     ["nur „Saal“", ["Saal"], { name: "Saal" }, none, ["PEKiP", UNCLEAR, "Saal", undefined]],
     [
       "Straße nicht belegt, Name schon",

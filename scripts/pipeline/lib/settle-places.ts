@@ -4,7 +4,7 @@
  */
 import { type KnownReply, knownLabel, newLabel, type ReadAnswer } from "./answer.ts";
 import { detailOf } from "./details.ts";
-import { evidencedName, evidencedPlace, type Placement, type StatedPlace } from "./found-places.ts";
+import { evidencedName, evidencedPlace, isUnstated, type Placement, type StatedPlace } from "./found-places.ts";
 import type { PlaceBook } from "./place-book.ts";
 import type { Reading } from "./reading.ts";
 
@@ -25,6 +25,7 @@ export async function settlePlaces(
     url: string,
   ): Promise<Placement> => {
     const source = [...lines.map((n) => reading.lines[n - 1]?.text ?? ""), detailOf(details, url) ?? ""].join("\n");
+    if (isUnstated(place, source)) return { kind: "unklar" };
     const stated = evidencedPlace(place, source);
     if (stated) return book.place(stated);
     complaints.push(

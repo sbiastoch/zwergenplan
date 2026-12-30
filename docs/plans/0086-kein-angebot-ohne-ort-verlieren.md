@@ -232,3 +232,9 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 - **Unbenutzte unklare Orte entfallen** nach einer Nacht aus `places`, anders als gefundene (ADR 0052, Punkt 5): An ihnen hängt keine Lage. Die eine Nacht braucht das ID-Gate, falls es die Lesung hält.
 - **Die Erkennung einer Anschrift bleibt, wie sie war**; die 14 Gemeinden des Landkreises Fürth (`towns`) entscheiden nur, ob sie im Gebiet liegt. Mit ihnen in der Erkennung hätten Fundstellen am eigenen Ort plötzlich als fremd gegolten.
 - **Eval** (Schritt 8): Beide Fälle der Falle `fremder-ort` nennen volle Anschriften, ihr Soll bleibt. Wieder erwartet wird der Mittagskurs in `geburtshaus-nuernberger-nest-2026-10-27`; die Seite nennt nur „Hebammenpraxis Katrina Bauersachs“. „Fehlverortet“ zählt nur noch Angebote an einem Katalogort, denn am unklaren steht keine falsche Adresse. Die Kurse der Falle, die in Fürth und Nürnberg liegen (Hintere Straße 112, 90768 Fürth; Karolinenstraße 1A, 90402 Nürnberg), sind in Wirklichkeit richtig; das Eval kennt nur den Katalogauszug und zählt sie als zu viel.
+
+**Trockenlauf mit `neu_lesen` (2026-12-30, alle 15 Anbieter mit gemerktem `fremd`):** keine ID verloren. Neu sichtbar und an der Seite geprüft:
+
+- Babykonzert am 14.02.2027 in der Villa Leon und das Eltern-Kind-Turnen der Sportgeister in der Florastraße, beide aus dem Befund, beide mit Lage.
+- Babyschwimmen freitags 13:45 bei der Schwimmschule Bär: Als Bad steht dort „n. A.“. Im ersten Lauf nahm das Modell den Hauptort, also eine falsche Adresse. Seitdem gilt: Sagt die Seite, dass der Ort fehlt, ist es nicht der Hauptort (`isUnstated`, Leseanleitung). In drei weiteren Läufen stand der Kurs jedes Mal am unklaren Ort.
+- „Yoga mit Baby“ und „Tanzen für Mama & Baby“ bei den Hebammen in Johannis, beide am Hauptort.

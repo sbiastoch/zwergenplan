@@ -88,7 +88,7 @@ Beispiel:
 Regeln:
 
 - **Werte werden nie geraten.** Fehlt eine Angabe, fehlt das Feld. Ausnahme sind die Pflichtfelder; für sie gelten die Regeln unten.
-- `venueId` ist eine `id` aus `venues` des Anbieters. Gibt es mehrere, entscheidet, welche Straße, welches Haus oder welcher Treffpunkt bei diesem Angebot steht. Steht dort nichts, ist es der Hauptort (der erste).
+- `venueId` ist eine `id` aus `venues` des Anbieters. Gibt es mehrere, entscheidet, welche Straße, welches Haus oder welcher Treffpunkt bei diesem Angebot steht. Steht dort nichts, ist es der Hauptort (der erste). Steht dort aber, dass der Ort fehlt („n. A.“, „Ort folgt“, „wird noch bekannt gegeben“), ist es nicht der Hauptort: Dann schreibst du genau das nach `place`, etwa `{"name": "n. A."}`.
 - `place` steht nur da, wenn dieses Angebot in einem Haus oder an einem Treffpunkt stattfindet, der **nicht** in `venues` steht. `name` ist die Einrichtung („Kita Lindenbaum“), `address` Straße, Hausnummer, Postleitzahl und Ort, soweit sie dastehen, beides abgeschrieben. Die Zeile, die ihn nennt, gehört zu `lines`; er darf auch auf der Detailseite des Angebots stehen. `venueId` ist dann der Hauptort und zählt nicht. Bei einem bekannten Angebot steht `place` neben `changes`. Kein `place` sind:
   - ein Raum oder Stockwerk in einem Haus aus `venues` („Kleiner Saal“, „Bewegungsraum“),
   - die Anschrift für Anmeldung, Büro, Bank oder Impressum und eine, die für die ganze Seite gilt,

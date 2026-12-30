@@ -5,6 +5,7 @@ import {
   evidencedName,
   evidencedPlace,
   isDue,
+  isUnstated,
   knownVenue,
   type LookUp,
   type Lookup,
@@ -100,6 +101,21 @@ describe("evidencedPlace", () => {
     ["steht nicht da", { name: "Kita Linde" }, "PEKiP", undefined],
   ])("%s", (_, stated, source, expected) => {
     expect(evidencedPlace(stated, source)).toEqual(expected);
+  });
+});
+
+describe("isUnstated", () => {
+  it.each([
+    ["n. A.", true],
+    ["k.A.", true],
+    ["Ort folgt", true],
+    ["Kursort wird noch bekannt gegeben", true],
+    ["Folgthaus", false],
+    ["Offener Treff", false],
+    ["Haus am See", false],
+  ])("„%s“: %s", (name, expected) => {
+    expect(isUnstated({ name }, `Babyschwimmen\n${name}\nFreitag`)).toBe(expected);
+    expect(isUnstated({ name }, "Babyschwimmen\nFreitag")).toBe(false);
   });
 });
 

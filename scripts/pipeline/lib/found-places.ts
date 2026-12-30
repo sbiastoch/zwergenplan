@@ -141,6 +141,14 @@ export const shownName = (stated: StatedPlace): string | undefined => {
 export const evidencedName = (stated: StatedPlace, source: string): string | undefined =>
   has(source, partsOf(stated).name);
 
+const UNSTATED =
+  /^(?:[nk]\. ?a\.?|(?:(?:kurs|treff)?ort )?(?:folgt|(?:noch )?offen|unbekannt|nicht angegeben|noch nicht bekannt|wird noch bekannt ?gegeben|steht noch nicht fest))$/iu;
+/** Der Text sagt selbst, dass der Ort fehlt („n. A.“): Dann ist es auch nicht der Hauptort */
+export const isUnstated = ({ name = "", address = "" }: StatedPlace, source: string): boolean => {
+  const said = (name || address).trim();
+  return UNSTATED.test(said) && source.toLowerCase().includes(said.toLowerCase());
+};
+
 /** Widersprechen sich Straßenname, Postleitzahl oder, wo eine fehlt, der Ort? */
 const isElsewhere = (a: Parts, b: Parts) =>
   (a.road !== undefined && b.street !== undefined && !plain(b.street).startsWith(plain(a.road))) ||
