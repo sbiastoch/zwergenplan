@@ -2,60 +2,25 @@
  "version": 2,
  "units": {
   "seite:https://puppentheater.de/": {
-   "events": [
-    {
-     "providerId": "puppentheater-helmholtzstrasse",
-     "venueId": "puppentheater-helmholtzstrasse",
-     "title": "Kasper und der Weihnachtsmann (ab 2,5 Jahren)",
-     "summary": "Kasper bringt seinen Wunschzettel persönlich zum Weihnachtsmann und reist mit den Kindern zum Nordpol. Live gespieltes Puppentheater, etwa 35 Minuten. Karten nur telefonisch reservieren.",
-     "topics": [
-      "theater"
-     ],
-     "format": "einmalig",
-     "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
-     "price": "Kinder 10 €, Erwachsene 10 €, Familientag 8 €",
-     "url": "https://puppentheater.de/veranstaltungen/kasper-und-der-weihnachtsmann-23/",
-     "sourceUrl": "https://puppentheater.de/",
-     "category": "buehne",
-     "age": {
-      "minMonths": 30,
-      "maxMonths": 36
-     },
-     "availability": {
-      "status": "ausgebucht",
-      "note": "Ausverkauft laut Spielplan"
-     },
-     "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2026-12-29T11:00",
-        "end": "2026-12-29T11:35"
-       }
-      ]
-     }
-    }
-   ],
-   "inputHash": "c47d92f54de097c348f918a1da6d6fd0f023ad39b16b389c4ad8be6a0ebb91ac",
+   "events": [],
+   "inputHash": "bc2491767aac613d3077ba0c81cff5ab2272431a52e3eb473057b8efdea8c72c",
    "model": "haiku",
-   "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "changedAt": "2026-12-30T09:47:04+01:00",
+   "emptySince": "2026-12-30T09:47:04+01:00",
    "read": {
     "whole": "2026-12-28T23:04:11+01:00",
     "excerpt": "d23bd14714b33fab",
-    "lines": "0JdkpN2_-xm2JFhDq-Ah-1ltyUmVz8bSszTOyXtkxnl90IH_5SoYE8Ah-1ltyUmVz8B5fLpZyXtkxn46z5w95SoYE8Ah-1ltcMIQ3eO0Sn3PLcNSdf67Tr2z0Qs2qnz64NQkwB7KFTmrNRam8FvIQqsn8QkZpk46m8BIrzIb3owp8__yIysGHtFpO5mnU4Mic652g6a48eecNkE_57VqYh1VGziabTS9fdF10j6GfjWeGXBt2DJSGMF-pHJIyBSMosDQ1KSPF-pHJIfQLDAmScAZsnfQLDAmkR28Fp5kgdKrUvDy2YZhWYy-0icknkBCbplpDhnuphgNx3vPdPJJMfVJMT8fNvFQT1Po5ehc0j6GfjWeGXBt2DJSGMX2Ylnsp9KJ3dyBSMosDQ1KSPX2YlnsfQLDAmScAZsnfQLDAmkR28Fp5kgdKrUvDy2YZhWYy-0icknkBCbplpDhnuphgNx3vPdPJJMfSzPmNONvFQT1Po5ehcFqtyh0NRNaqm2DJSGMF-pHJIp9KJ3dAH_ohXk8xhZyF-pHJIfQLDAmZ3XwLWfQLDAmrSviTJbpzggAWM0LEOZhWYy-M6so1nzbTuKuBCbplp0WIOhagNx3vPdPJJMf299mmqNvFQT1Po5ehc6mEQ2D_yIysGy7GUB28GitXw9nFOPHuAsRa9p9gIEB9j8MF3deWV4rhvhWgzbG3Epz8GitXw9nFOPHuAsRa9p9gIEB9j8MF3HGD5OGsVxNqo1PhdNn-T5QIvnh1tUGyIpj2FkOEGLxFpA6mYWQ4eugdeWV4rhvhWgzbG3EpzHGD5OGsVxNqo1PhdNn-T5QIvnh1tUGyIpj2FNo9ABUvmTk2IVuCVSc0h32MzBukCyY6qGuv9QuD3J5zvgIZLQuD3J5dfnLgLyCYwnmJyLzpk98YkafZh5AhT9O2sCSyRi3ZjQecMp4I5jLqOb79Ox_u-C3UiqF4Y0U-O8arsVR_fyBjf4I8WurwbEPkKnuEUybXQmCC_NzNI1M5tYAAHz-mziIOo87Ml7s-d5zRvaskyh8ki1B9bSXutV-94Ml7s-dCUFYTgoqNxGfUbllnRDha7GaJxeJDGAHz-mzDgDknDrFMRZfQY9ACMHitWSDrma2e3B6VDsVzAujfmSBSuOj5q2VCD0kUpo06lZWGpInPc8QUs6ZakUl9CVR2syy4SS2irOE",
-    "days": "39,61,84,125,127,129,137,139,141",
-    "at": [
-     "16-21,84-107,145-152"
-    ],
+    "lines": "0JdkpNwB7KFTmrNRam8FvIQqsn8QkZpk46m8BIrzIb3owp8__yIysGHtFpO5mnU4Mic652g6a48eecNkE_57VqYh1VGziabTS9fdF14b7Ap56mEQ2D_yIysGy7GUB28GitXw9nFOPHuAsRa9p9gIEB9j8MF3deWV4rhvhWgzbG3Epz8GitXw9nFOPHuAsRa9p9gIEB9j8MF3HGD5OGsVxNqo1PhdNn-T5QIvnh1tUGyIpj2FkOEGLxFpA6mYWQ4eugdeWV4rhvhWgzbG3EpzHGD5OGsVxNqo1PhdNn-T5QIvnh1tUGyIpj2FNo9ABUvmTk2IVuCVSc0h32MzBukCyY6qGuv9QuD3J5zvgIZLQuD3J5dfnLgLyCYwnmJyLzpk98YkafZh5AhT9O2sCSyRi3ZjQecMp4I5jLqOb79Ox_u-C3UiqF4Y0U-O8arsVR_fyBjf4I8WurwbEPkKnuEUybXQmCC_NzNI1M5tYAAHz-mziIOo87Ml7s-d5zRvaskyh8ki1B9bSXutV-94Ml7s-dCUFYTgoqNxGfUbllnRDha7GaJxeJDGAHz-mzDgDknDrFMRZfQY9ACMHitWSDrma2e3B6VDsVzAujfmSBSuOj5q2VCD0kUpo06lZWGpInPc8QUs6ZakUl9CVR2syy4SS2irOE",
+    "days": "36,38,40,48,50,52",
+    "at": [],
     "other": {
-     "ab-3": "4-15,39-83",
-     "kein-kinderangebot": "124-143,194"
+     "kein-kinderangebot": "27-29,35-43,47-54,105",
+     "ohne-termin": "18"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }

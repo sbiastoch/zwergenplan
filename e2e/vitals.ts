@@ -47,6 +47,12 @@ declare global {
   }
 }
 
+/**
+ * Grenze für die Ladezeit (LCP) in ms, gedrosselt gemessen. Nutzerentscheid 2026-12-30: 3 s statt 2,5 s, weil die
+ * Messung bei unverändertem Code um 2,5 s schwankte (2 500–2 532 ms auf `main` und auf Branches) und ständig rot war.
+ */
+export const LCP_BUDGET_MS = 3000;
+
 /** LCP und alle Layout-Shifts samt Verursachern und Eingabe-Merkmal mitschreiben, vor dem Laden registrieren. */
 export async function observeVitals(page: Page) {
   await page.addInitScript(() => {

@@ -7,6 +7,7 @@ import {
   NETWORKS,
   networkOf,
   OLDENBURG_NETWORK_BBOX,
+  POTSDAM_NETWORK_BBOX,
   PUBLIC_REGIONS,
   REGION_IDS,
   REGIONS,
@@ -75,6 +76,7 @@ describe("zweite Region (Plan 0036, E1–E3)", () => {
     expect(REGIONS.fuerth.kreis).toBe("09563");
     expect(REGIONS.duesseldorf.kreis).toBe("05111");
     expect(REGIONS.oldenburg.kreis).toBe("03403");
+    expect(REGIONS.potsdam.kreis).toBe("12054");
   });
 
   it("regionList nennt die Namen nach Einwohnern (E8)", () => {
@@ -188,5 +190,20 @@ describe("Netze (Plan 0039, E1/E2)", () => {
     expect(territoryStatus(territory, { municipality: "Oldenburg" })).toBe("drin");
     expect(territoryStatus(territory, { municipality: "Hatten", county: "Landkreis Oldenburg" })).toBe("draussen");
     expect(territoryStatus(territory, { county: "Landkreis Oldenburg" })).toBe("draussen");
+  });
+
+  it("Potsdam: Alter Markt und Stadtgrenze (OSM-Relation 62369, 2026-12-30) liegen drin, Umland und Berlin nicht (Plan 0088, E1)", () => {
+    const { bbox, network, population, territory } = REGIONS.potsdam;
+    expect(network).toBe("potsdam");
+    expect(NETWORKS.potsdam).toMatchObject({ bbox: POTSDAM_NETWORK_BBOX, holidays: "DE-BB" });
+    expect(population).toBe(185_000);
+    expect(inBounds(NETWORKS.potsdam.home, bbox)).toBe(true);
+    expect(contains(bbox, { minLat: 52.342, maxLat: 52.5147, minLon: 12.8868, maxLon: 13.1682 })).toBe(true);
+    // Nominatim, 2026-12-30: Ortsteile stehen als `village`, die Gemeinde bleibt Potsdam
+    expect(territoryStatus(territory, { municipality: "Potsdam" })).toBe("drin");
+    expect(territoryStatus(territory, { municipality: "Werder (Havel)", county: "Potsdam-Mittelmark" })).toBe(
+      "draussen",
+    );
+    expect(territoryStatus(territory, { municipality: "Berlin" })).toBe("draussen");
   });
 });

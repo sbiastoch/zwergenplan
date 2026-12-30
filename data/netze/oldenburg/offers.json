@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:01:34+01:00",
+  "generatedAt": "2026-12-30T10:22:11+01:00",
   "horizon": {
     "from": "2026-12-30",
     "to": "2027-12-30"
@@ -21,7 +21,7 @@
       "availability": {
         "status": "warteliste",
         "note": "10 / 10 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2013",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -93,7 +93,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2014",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -165,7 +165,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "10 / 10 Plätze belegt",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2015",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -238,7 +238,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=271&date=181648",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -489,7 +489,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=274&date=181573",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -740,7 +740,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=777&date=187943",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -986,7 +986,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=253&date=181993",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1237,7 +1237,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=251&date=187891",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1483,7 +1483,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=254&date=182195",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1732,7 +1732,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=273&date=182121",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -1981,7 +1981,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=249&date=182382",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2232,7 +2232,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=248&date=187956",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2478,7 +2478,7 @@
       "availability": {
         "status": "frei",
         "note": "Teilnahme ist möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/course-details/?displayCourse=250&date=182409",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/kinderturnen/",
@@ -2726,7 +2726,7 @@
       "availability": {
         "status": "warteliste",
         "note": "8 / 8 Plätze belegt, Anmeldung auf der Warteliste möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/course-details/?displayCourse=2016",
       "sourceUrl": "https://kursverwaltung.btb-oldenburg.de/de/angebote/baby---kleinkindschwimmen/",
@@ -2799,7 +2799,7 @@
       "availability": {
         "status": "wenige",
         "note": "Nur noch 2 Plätze frei; Anmeldung über den Buchen-Button",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -2846,7 +2846,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar über den Buchen-Button; keine Platzangabe",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
       "sourceUrl": "https://www.kikudoo.com/die-familienweggefahrtin/courses/QYzrXW",
@@ -2893,7 +2893,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "keine Angabe auf der Seite",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-ohmstede/",
@@ -3145,7 +3145,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Keine Platzangabe auf der Seite",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
       "sourceUrl": "https://www.donnerschweer-tv.de/sportangebote/sportangebot-halle-donnerschwee/",
@@ -3392,7 +3392,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -3646,7 +3646,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Einfach vorbeikommen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
       "sourceUrl": "https://www.dsc-ol.de/sportarten-breitensport/kindersport",
@@ -3895,7 +3895,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14100",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -3945,7 +3945,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14101",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -3995,7 +3995,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2026-geborene-Kinder-2Teil/U14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4085,7 +4085,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14050",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4175,7 +4175,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14051",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4264,7 +4264,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4353,7 +4353,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14053",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4443,7 +4443,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14074",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4533,7 +4533,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4623,7 +4623,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4712,7 +4712,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14009",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4801,7 +4801,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14010",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4890,7 +4890,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-2Teil/V14004",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -4968,7 +4968,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14077",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5058,7 +5058,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14078",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5148,7 +5148,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14079",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5238,7 +5238,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-bis-Maerz-2026-geborene-Kinder-2-Teil/U14056",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5327,7 +5327,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14027",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5416,7 +5416,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-1Teil/V14026",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5506,7 +5506,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14031",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5596,7 +5596,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5686,7 +5686,7 @@
       "availability": {
         "status": "frei",
         "note": "Kurs buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2026-geborene-Kinder-2Teil/U14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5775,7 +5775,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-1Teil/V14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5865,7 +5865,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-2Teil/V14041",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -5955,7 +5955,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2026-geborene-Kinder-2Teil/U14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6024,7 +6024,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14034",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6113,7 +6113,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14035",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6203,7 +6203,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6293,7 +6293,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14037",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6383,7 +6383,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-JanuarFebruar-2026-geborene-Kinder-2Teil/U14903",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6461,7 +6461,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14072",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6551,7 +6551,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14073",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6640,7 +6640,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14007",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6729,7 +6729,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-2Teil/V14008",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6819,7 +6819,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6909,7 +6909,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -6998,7 +6998,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14005",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7088,7 +7088,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14006",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7177,7 +7177,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2026-geborene-Kinder-2Teil/V14003",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7255,7 +7255,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14065",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7345,7 +7345,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14066",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7435,7 +7435,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14064",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7525,7 +7525,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14062",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7603,7 +7603,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14063",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7681,7 +7681,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14058",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7759,7 +7759,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14059",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7836,7 +7836,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14060",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7913,7 +7913,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14061",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -7991,7 +7991,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2026-geborene-Kinder-2Teil/U14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8081,7 +8081,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14043",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8171,7 +8171,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14044",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8260,7 +8260,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14045",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8349,7 +8349,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14046",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8438,7 +8438,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14019",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8527,7 +8527,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-1Teil/V14020",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8617,7 +8617,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14021",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8707,7 +8707,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14022",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8797,7 +8797,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14014",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8875,7 +8875,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-1Teil/V14015",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -8964,7 +8964,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14016",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9042,7 +9042,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14017",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9132,7 +9132,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9222,7 +9222,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9311,7 +9311,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14011",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9400,7 +9400,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14013",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9477,7 +9477,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9566,7 +9566,7 @@
       "cost": "kostenpflichtig",
       "availability": {
         "status": "frei",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9657,7 +9657,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14106",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9728,7 +9728,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14105",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9799,7 +9799,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14107",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9862,7 +9862,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/nappydancers-Eltern-Kind-Tanzen-15-bis-ca-35-Jahre/V14108",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -9924,7 +9924,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -9953,7 +9953,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -9983,7 +9983,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -10012,7 +10012,7 @@
       "availability": {
         "status": "frei",
         "note": "online buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -10040,7 +10040,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern",
@@ -10068,7 +10068,7 @@
       "availability": {
         "status": "frei",
         "note": "buchbar online",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Wie-schoen-dass-Du-da-bist/V14110",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
@@ -10098,7 +10098,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff, keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.efg-ol.de/termine/489-krabbelgruppe",
       "sourceUrl": "https://www.efg-ol.de/termine/489-krabbelgruppe",
@@ -10343,7 +10343,7 @@
       "cost": "kostenlos",
       "availability": {
         "status": "ohne-anmeldung",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
       "sourceUrl": "https://kreuzkirche-oldenburg.de/dabeisein-mitmachen/krabbelgruppe",
@@ -10592,7 +10592,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -10655,7 +10655,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Buchung über die Kursseite (Details und Buchung)",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://app.nappydancers.de/by/katharina-hammel",
       "sourceUrl": "https://app.nappydancers.de/by/katharina-hammel",
@@ -10718,7 +10718,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, Eintrag in die Warteliste möglich",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6099/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/19/",
@@ -10792,7 +10792,7 @@
       "availability": {
         "status": "frei",
         "note": "15 freie Plätze; Buchung ab 07.01.2027, 10:00",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://buchung.olantis.com/de/course_blocks/details/6810/",
       "sourceUrl": "https://buchung.olantis.com/de/bookings/block_list/course_id/28/",
@@ -10863,7 +10863,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
@@ -11113,7 +11113,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11187,7 +11187,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11261,7 +11261,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11335,7 +11335,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11410,7 +11410,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11481,7 +11481,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11554,7 +11554,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11627,7 +11627,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11700,7 +11700,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11774,7 +11774,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11848,7 +11848,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11922,7 +11922,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11997,7 +11997,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12068,7 +12068,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12141,7 +12141,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12214,7 +12214,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12287,7 +12287,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -12544,7 +12544,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -12796,7 +12796,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -12870,7 +12870,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -12945,7 +12945,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13019,7 +13019,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13093,7 +13093,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur noch Warteliste",
-        "checkedAt": "2026-12-30T07:59:40+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13166,7 +13166,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",
@@ -13422,7 +13422,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anfrage über den Kontakt auf der Seite",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T10:21:04+01:00"
       },
       "url": "https://vfl-oldenburg.de/sportzwerge/",
       "sourceUrl": "https://vfl-oldenburg.de/sportzwerge/",

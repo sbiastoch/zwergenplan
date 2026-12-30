@@ -216,6 +216,8 @@ describe("unknownPlace: Das Angebot findet an einem Ort statt, den der Katalog n
   it.each([
     ["Rheinweg 1, 40221 Düsseldorf", "Markt 3, 40878 Ratingen", true],
     ["Huntestr. 1, 26135 Oldenburg", "Schlossweg 3, 26180 Rastede", true],
+    ["Am Alten Markt 1, 14467 Potsdam", "Schlossweg 3, 14109 Berlin", true],
+    ["Am Alten Markt 1, 14467 Potsdam", "Dorfstraße 5, 14476 Groß Glienicke", false],
     ["Rheinweg 1, 40221 Düsseldorf", "Markt 3, 40599 Düsseldorf", false],
     ["Festweg 1, 90402 Nürnberg", "Hauptstr. 4, 90455 Kornburg", false],
     ["Festweg 1, 90402 Nürnberg", "Schulweg 2, 90762 Fuerth", false],

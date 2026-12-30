@@ -40,8 +40,8 @@ describe("Quellen je Region (Plan 0050, E2)", () => {
     expect(DISCOVER_SOURCES.duesseldorf.filter(isPlatformUse).map((u) => u.quelle)).toEqual(["navigator", "kikudoo"]);
   });
 
-  it("Oldenburg: kikudoo, kein Navigator (Plan 0084, E3)", () => {
-    expect(DISCOVER_SOURCES.oldenburg.filter(isPlatformUse).map((u) => u.quelle)).toEqual(["kikudoo"]);
+  it.each(["oldenburg", "potsdam"] as const)("%s: kikudoo, kein Navigator (Plan 0084, E3; Plan 0088)", (region) => {
+    expect(DISCOVER_SOURCES[region].filter(isPlatformUse).map((u) => u.quelle)).toEqual(["kikudoo"]);
   });
 });
 

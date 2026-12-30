@@ -118,13 +118,15 @@ export function withoutLinks(pages: readonly FindPage[], blocked: ReadonlySet<st
 
 /**
  * Erste zwei Ziffern der Postleitzahlen im Umland jeder Region (Plan 0084, E3). Franken: Nürnberg, Fürth bis Schwabach,
- * Erlangen und Bad Windsheim; Düsseldorf mit Ratingen, Neuss und dem Kreis Mettmann; Oldenburg mit Ammerland und Landkreis.
+ * Erlangen und Bad Windsheim; Düsseldorf mit Ratingen, Neuss und dem Kreis Mettmann; Oldenburg mit Ammerland und
+ * Landkreis; Potsdam mit Berlin, Werder, Teltow und Falkensee.
  */
 const PLZ_AREA: Readonly<Record<RegionId, string>> = {
   fuerth: "9[01]",
   nuernberg: "9[01]",
   duesseldorf: "4[0-2]",
   oldenburg: "2[67]",
+  potsdam: "1[0-4]",
 };
 
 /**

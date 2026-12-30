@@ -1538,12 +1538,2316 @@
     }
    },
    "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
+   "held": {
+    "inputHash": "6d27fb555ba1923a68a747e718536d7adf2ab6ba4f076aebb628aa57b93e757d",
+    "read": {
+     "whole": "2026-12-30T09:47:04+01:00",
+     "excerpt": "b043c4f213d790e4",
+     "lines": "Y64CQZwB7KFT9cnuWLdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-9cnuWLZTsYQTEaX8w-9cnuWLyRWR9jVIYRzl9cnuWL2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO1L2LFL0DUCxDb95VUpsAxoz3Os8E6B3-W5Af5jJi7aiFyMWC9tMBMpJmyzR2uPtHUFyeGGg8r24YXlkO8Am-G87WZOiFyMWC9tMBMpXtFFWzHnnLsUWNBp2ZtMGEONkO8Am-G87WZOwTpZSWWpRMjBJLc_TbVImOzBWNBp2ZINR3z5kO8Am-G87WZOhv4LSDWpRMjBJLc_Tbq3ugtNsAxoz3QPTS0QkO8Am-G87WZOzvPLf2WpRMjBJLc_TbVfd4ySsAxoz3g7Whbu9rg6Nwn2mOrXhdYQ9mWpRMjBJLc_TbjWlQrzWNBp2Z-YRTVMkO8Am-G87WZOZjsUhZ55JwR9etdE2cVImOzBiE2yVx5a2wHmkO8Am-G87WZO3yG_Rk55JwR9etdE2cjWlQrz9QsUzr6g1Hlo9rg6Nwn2mOrXj04rixPSqbxptGKjskb95VUpiE2yVxqS8Kdf9rg6Nwn2mOrXFVxQrOPSqbxptGKjsksFCYQE9QsUzrTy_8pFkO8Am-G87WZOYf6aMH9tMBMpAjHyEob95VUpsAxoz3KRbS-w9rg6Nwn2mOrXiFyMWC9tMBMpAjHyEoAy4hsz9QsUzrlTgyfDkO8Am-G87WZOpg2YZ-WZQzAiDTBkKBZHyQrXsAxoz3_wA8CakO8Am-G87WZOnUcdZu55JwR99gpjbBb95VUpsAxoz3bqLv9K9rg6Nwn2mOrXMDNj8W55JwR99gpjbBsFCYQEsAxoz3T9ceXCkO8Am-G87WZOpg2YZ-55JwR99gpjbBVBE0P6WNBp2ZuTW7s7kO8Am-G87WZOtLM_fvPSqbxpIl6V2jq3ugtNsAxoz3DO1dlykO8Am-G87WZOmsiPI-PSqbxpIl6V2jiYa80UsAxoz3ESRe4bkO8Am-G87WZOpg2YZ-9tMBMpzNGJRzZHyQrX9QsUzrdX2mUu9rg6Nwn2mOrXpFax6K55JwR9FpFW2BVImOzB9VBXuh9BBybRkO8Am-G87WZOSaz98W55JwR9FpFW2BjWlQrz9VBXuhFYyjiTkO8Am-G87WZO-eDCTV55JwR9FpFW2BiYa80U9VBXuhbh5E-lkO8Am-G87WZO-iDHA7PSqbxptqqpltb95VUpWNBp2Z_yoRWy9rg6Nwn2mOrXcw3ebXPSqbxptqqpltsFCYQEWNBp2ZPnu4q7BqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFT9cnuWLdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-9cnuWLZTsYQTEaX8w-9cnuWLyRWR9jVIYRzl9cnuWL2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO_A3mt99tMBMp6sIBuGb95VUpWNBp2ZmNt-pSkO8Am-G87WZOgx5ZKh9tMBMp6sIBuGb95VUpWNBp2ZA-eOLRkO8Am-G87WZOebefJ59tMBMp6sIBuGsFCYQEWNBp2ZHEJEivkO8Am-G87WZOKtkhMl9tMBMp6sIBuGsFCYQEWNBp2Z4x_YdNkO8Am-G87WZOpg2YZ-aJkhc7lb2RfRKMJf6vsAxoz3FaCH5AkO8Am-G87WZOpg2YZ-55JwR9GdPb-5-JkIMW9VBXuhIGh5HakO8Am-G87WZOoSCkjQ9tMBMpGfWx-Wb95VUpsAxoz39NpnUxkO8Am-G87WZOuRJu4E55JwR9r1n_tOVImOzB9QsUzrFcChyBkO8Am-G87WZOnUcdZuPSqbxpxqEffcq3ugtNsAxoz36t_bTQkO8Am-G87WZOnUcdZuPSqbxpxqEffciYa80UsAxoz3Fmecv_kO8Am-G87WZOpg2YZ-55JwR9J_XR3fVBE0P6WNBp2ZNo70QQkO8Am-G87WZOpg2YZ-9tMBMpEda95oZHyQrX9QsUzrl9BSIykO8Am-G87WZO_7ObI2WZQzAiOxv5cTb95VUpWNBp2Z9653uYkO8Am-G87WZO1L2LFLWpRMjBx8tfm6Vfd4ySsAxoz3WuiHHEkO8Am-G87WZO-rEI4N55JwR9psMes-jWlQrziE2yVxhF_VlOkO8Am-G87WZOpg2YZ-55JwR9psMes-VBE0P6WNBp2Z9MuacIkO8Am-G87WZOpg2YZ-9tMBMpGWGxdiZHyQrX9QsUzrmA_vHpkO8Am-G87WZOpg2YZ-WZQzAiwmy0AwZHyQrXsAxoz3dVsPf3kO8Am-G87WZO1L2LFL55JwR9gMS6aJsFCYQEsAxoz32A1pnekO8Am-G87WZO1L2LFLWpRMjBZDi3xkVfd4ySsAxoz3chN1wukO8Am-G87WZOpg2YZ-WZQzAiyaLqa7ZHyQrXsAxoz3nDdIulkO8Am-G87WZOpg2YZ-55JwR9YaNjlxVBE0P6WNBp2Z-dpHLxIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+     "days": "33,41,49,57,65,73,81,89,97,105,113,121,129,137,145,153,161,169,177,185,193,201,209,217,257,265,273,281,289,297,305,313,321,329,337,345,353,361,369,377,385,393,401,409,417,425",
+     "at": [
+      "23-29",
+      "38-45",
+      "48-55",
+      "56-63",
+      "64-71",
+      "72-79",
+      "80-87",
+      "88-95",
+      "96-103",
+      "104-111",
+      "112-119",
+      "120-127",
+      "128-135",
+      "136-143",
+      "144-151",
+      "152-159",
+      "160-167",
+      "168-175",
+      "176-183",
+      "184-191",
+      "192-199",
+      "200-207",
+      "208-215",
+      "216-221",
+      "255-262",
+      "263-270",
+      "271-278",
+      "279-286",
+      "287-294",
+      "295-302",
+      "303-310",
+      "311-318",
+      "319-326",
+      "327-334",
+      "335-342",
+      "343-350",
+      "351-358",
+      "359-366",
+      "367-374",
+      "375-382",
+      "383-390",
+      "391-398",
+      "399-406",
+      "407-414",
+      "415-422",
+      "423-429"
+     ],
+     "other": {
+      "vorbei": "30-37"
+     },
+     "details": {
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1072": "SZycvyV-",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff/26-1091": "FJ60W6T3",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff/27-1051": "khOhK4TW",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-geb-726-926/27-1153": "j90cjPLt",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-mit-Stillberatung-Storchennest/27-1070": "VPd1XauU",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-August-Oktober/27-1185": "OZkTwLRr",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-geb-726-826/27-1154": "UmiJKaF_",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-Babys-geb-August-Oktober-2026/27-1021": "mKVMNoKI",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-Februar-Maerz-2026/27-1102": "crvSQcC2",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-Juni-Juli-2026/27-1104": "o9WqVPjS",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-April-Mail-2026/27-1105": "CDRKj70_",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten-Oktober--Dezember/27-1076": "Vp0u045f",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff/27-1011": "mXojuMD8",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1065": "IeZDY5Vj",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1181": "I2gxUbT1",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-geb-April-Juni-26/27-1182": "I9pXcIFH",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1040": "T3yGjb5r",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten-geb-September-November/27-1074": "j31YHCcu",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten-geb-ab-November--Dez/27-1075": "0TIQqXTs",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1007": "NCWDqAJE",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-04-0726/27-1213": "m-GP2Wvy",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-08-1026/27-1032": "ut0pfVHU",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-08-1026/27-1214": "bi53iK2U",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Mai-Juni-2026/27-1231": "6k5Bc858",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Maerz-April-2026/27-1232": "3r6EEj6G",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-Babys-geb-September-November-26/27-1053": "rE3Sv4qe",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Oktober-November-2026/27-1233": "LBxP0wFX",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-Babys-geb-November-Dezember-26/27-1054": "aKwqumlv",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-November-Dezember-2026/27-1234": "s8w0HbZj",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1066": "xi2DdYVe",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1035": "CvTJcWg5",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa/27-1251": "X51P1s6V",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-August-Oktober-2026/27-1101": "w8BVr58O",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1183": "2TAJZX0M",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1184": "sgY2gA08",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1041": "LvQegY6L",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1008": "yKcj8jdq",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Januar--Februar-2027/27-1235": "jk84oOV_",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1079": "Y0MWfkNk",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-Babys-geb-November-Dezember-2026/27-1022": "b11Blcaa",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1042": "BNW6k1kb",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1009": "mou9QLk9",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1067": "RF559zcP",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1073": "b9t1AF_4",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1080": "CAIlZsNK",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1068": "cD-TYwNg",
+      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1043": "h--0ki0b"
+     }
+    },
+    "model": "haiku",
+    "events": [
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (Mo 9:00 Uhr)",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1072",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "10 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "MO"
+       ],
+       "start": "09:00",
+       "end": "10:30",
+       "from": "2027-01-18",
+       "count": 5,
+       "except": [
+        "2027-02-08"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Offener Treff (Mi 15:00 Uhr)",
+      "summary": "Offener Treff für Eltern mit Kind im ersten Lebensjahr, mit Spielen und Singen und einer Fachkraft. Keine Anmeldung nötig.",
+      "topics": [
+       "elterntreff"
+      ],
+      "format": "regelmaessig",
+      "registration": "ohne-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff/27-1051",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "treffs-cafes",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "ohne-anmeldung",
+       "note": "Anmeldung nicht erforderlich"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "WE"
+       ],
+       "start": "15:00",
+       "end": "16:30",
+       "from": "2027-01-06",
+       "count": 11
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern-Baby-Zeit (geb. Juli–Sept. 2026), Fr 9:15 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "109,00 € (weiteres Kind 108,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-geb-726-926/27-1153",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 3,
+       "maxMonths": 6
+      },
+      "availability": {
+       "status": "frei",
+       "note": "3 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "FR"
+       ],
+       "start": "09:15",
+       "end": "10:45",
+       "from": "2027-01-08",
+       "count": 12,
+       "except": [
+        "2027-02-05",
+        "2027-03-26",
+        "2027-04-02"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW Offener Treff mit Stillberatung",
+      "summary": "Offener Treff mit Stillberaterin zu Stillen, Flaschennahrung und Beikost, dazu Spielen und Singen für Eltern mit Kind im ersten Lebensjahr.",
+      "topics": [
+       "stillcafe",
+       "elterntreff"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-mit-Stillberatung-Storchennest/27-1070",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "treffs-cafes",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "14 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "FR"
+       ],
+       "start": "09:30",
+       "end": "11:45",
+       "from": "2027-01-08",
+       "count": 26,
+       "except": [
+        "2027-03-26",
+        "2027-04-02"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Eltern-Baby-Zeit (August–Oktober), Fr 10:15 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "100,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-August-Oktober/27-1185",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "4 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "FR"
+       ],
+       "start": "10:15",
+       "end": "11:45",
+       "from": "2027-01-08",
+       "count": 11
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern-Baby-Zeit (geb. Juli–Aug. 2026), Fr 11:00 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "109,00 € (weiteres Kind 108,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-geb-726-826/27-1154",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 4,
+       "maxMonths": 6
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "FR"
+       ],
+       "start": "11:00",
+       "end": "12:30",
+       "from": "2027-01-08",
+       "count": 12,
+       "except": [
+        "2027-02-05",
+        "2027-03-26",
+        "2027-04-02"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Elternstart NRW – Kurs (Babys geb. Aug.–Okt. 2026), Mo 9:15 Uhr",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-Babys-geb-August-Oktober-2026/27-1021",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 2,
+       "maxMonths": 5
+      },
+      "availability": {
+       "status": "wenige",
+       "note": "1 von 7 Plätzen frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "MO"
+       ],
+       "start": "09:15",
+       "end": "10:45",
+       "from": "2027-01-11",
+       "count": 5,
+       "except": [
+        "2027-02-08"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Eltern-Baby-Zeit (Babys geb. Feb.–März 2026), Mo 11:00 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "118,00 € (weiteres Kind 108,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-Februar-Maerz-2026/27-1102",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 9,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "3 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "MO"
+       ],
+       "start": "11:00",
+       "end": "12:30",
+       "from": "2027-01-11",
+       "count": 12,
+       "except": [
+        "2027-02-08",
+        "2027-03-29"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Eltern-Baby-Zeit (Babys geb. Juni–Juli 2026), Di 9:00 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "118,00 € (weiteres Kind 108,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-Juni-Juli-2026/27-1104",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 5,
+       "maxMonths": 7
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "TU"
+       ],
+       "start": "09:00",
+       "end": "10:30",
+       "from": "2027-01-12",
+       "count": 12,
+       "except": [
+        "2027-03-23",
+        "2027-03-30"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Eltern-Baby-Zeit (Babys geb. Apr.–Mai 2026), Di 10:45 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "118,00 € (weiteres Kind 108,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-April-Mail-2026/27-1105",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 7,
+       "maxMonths": 9
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "TU"
+       ],
+       "start": "10:45",
+       "end": "12:15",
+       "from": "2027-01-12",
+       "count": 12,
+       "except": [
+        "2027-03-23",
+        "2027-03-30"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (geb. Okt.–Dez.), Mi 9:00 Uhr",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten-Oktober--Dezember/27-1076",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "wenige",
+       "note": "2 von 10 Plätzen frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "WE"
+       ],
+       "start": "09:00",
+       "end": "10:30",
+       "from": "2027-01-13",
+       "count": 5
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Elternstart NRW – Offener Treff (Mi 9:45 Uhr)",
+      "summary": "Offener Treff für Eltern mit Kind im ersten Lebensjahr, mit Spielen, Turnen und Singen unter Anleitung einer Fachkraft. Einmalig kostenfrei.",
+      "topics": [
+       "elterntreff"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff/27-1011",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "treffs-cafes",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "WE"
+       ],
+       "start": "09:45",
+       "end": "12:00",
+       "from": "2027-01-13",
+       "count": 25,
+       "except": [
+        "2027-03-24",
+        "2027-03-31"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW – Babymassage (ab 14.01.), Do 13:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys ab der 6. Lebenswoche bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "46,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1065",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "6 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "TH"
+       ],
+       "start": "13:00",
+       "end": "14:30",
+       "from": "2027-01-14",
+       "count": 5
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Eltern-Baby-Zeit (Mo 9:00 Uhr)",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1181",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "3 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "MO"
+       ],
+       "start": "09:00",
+       "end": "10:30",
+       "from": "2027-01-18",
+       "count": 10,
+       "except": [
+        "2027-02-08",
+        "2027-03-15",
+        "2027-03-22",
+        "2027-03-29"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Eltern-Baby-Zeit (geb. Apr.–Juni 2026), Mo 10:45 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres. Mitbringen: dünne Decke oder Handtuch.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-geb-April-Juni-26/27-1182",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "MO"
+       ],
+       "start": "10:45",
+       "end": "12:15",
+       "from": "2027-01-18",
+       "count": 10,
+       "except": [
+        "2027-02-08",
+        "2027-03-15",
+        "2027-03-22",
+        "2027-03-29"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Babymassage (ab 18.01.), Mo 12:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys ab der 6. Lebenswoche bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1040",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "6 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "MO"
+       ],
+       "start": "12:00",
+       "end": "13:30",
+       "from": "2027-01-18",
+       "count": 5,
+       "except": [
+        "2027-02-08"
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (geb. Sept.–Nov.), Di",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten-geb-September-November/27-1074",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "9 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "TU"
+       ],
+       "start": "09:00",
+       "end": "10:30",
+       "from": "2027-01-19",
+       "count": 5
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (geb. ab Nov.–Dez.), Di",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten-geb-ab-November--Dez/27-1075",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "3 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "TU"
+       ],
+       "start": "12:15",
+       "end": "13:45",
+       "from": "2027-01-19",
+       "count": 5
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Elternstart NRW – Babymassage (ab 20.01.), Mi 13:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys ab der 6. Lebenswoche bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1007",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "7 Plätze frei"
+      },
+      "schedule": {
+       "kind": "weekly",
+       "weekdays": [
+        "WE"
+       ],
+       "start": "13:00",
+       "end": "14:30",
+       "from": "2027-01-20",
+       "count": 5
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (geb. 04–07.26), Mo 9:15",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "64,00 € (weiteres Kind: 180,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-25T09:15",
+         "end": "2027-01-25T10:45"
+        },
+        {
+         "start": "2027-02-01T09:15",
+         "end": "2027-02-01T10:45"
+        },
+        {
+         "start": "2027-02-15T09:15",
+         "end": "2027-02-15T10:45"
+        },
+        {
+         "start": "2027-02-22T09:15",
+         "end": "2027-02-22T10:45"
+        },
+        {
+         "start": "2027-03-01T09:15",
+         "end": "2027-03-01T10:45"
+        },
+        {
+         "start": "2027-03-08T09:15",
+         "end": "2027-03-08T10:45"
+        },
+        {
+         "start": "2027-03-15T09:15",
+         "end": "2027-03-15T10:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf",
+      "title": "Elternstart NRW – Kurs (*08–10.26), Mo 11:00",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "5 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-25T11:00",
+         "end": "2027-01-25T12:30"
+        },
+        {
+         "start": "2027-02-01T11:00",
+         "end": "2027-02-01T12:30"
+        },
+        {
+         "start": "2027-02-15T11:00",
+         "end": "2027-02-15T12:30"
+        },
+        {
+         "start": "2027-02-22T11:00",
+         "end": "2027-02-22T12:30"
+        },
+        {
+         "start": "2027-03-01T11:00",
+         "end": "2027-03-01T12:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (*08–10.26), Mo 11:15",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "64,00 € (weiteres Kind: 63,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-08-1026/27-1214",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "8 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-25T11:15",
+         "end": "2027-01-25T12:45"
+        },
+        {
+         "start": "2027-02-01T11:15",
+         "end": "2027-02-01T12:45"
+        },
+        {
+         "start": "2027-02-15T11:15",
+         "end": "2027-02-15T12:45"
+        },
+        {
+         "start": "2027-02-22T11:15",
+         "end": "2027-02-22T12:45"
+        },
+        {
+         "start": "2027-03-01T11:15",
+         "end": "2027-03-01T12:45"
+        },
+        {
+         "start": "2027-03-08T11:15",
+         "end": "2027-03-08T12:45"
+        },
+        {
+         "start": "2027-03-15T11:15",
+         "end": "2027-03-15T12:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (geb. Mai–Juni 2026), Di 9:00",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 6,
+       "maxMonths": 8
+      },
+      "availability": {
+       "status": "wenige",
+       "note": "2 von 9 Plätzen frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-26T09:00",
+         "end": "2027-01-26T10:30"
+        },
+        {
+         "start": "2027-02-02T09:00",
+         "end": "2027-02-02T10:30"
+        },
+        {
+         "start": "2027-02-09T09:00",
+         "end": "2027-02-09T10:30"
+        },
+        {
+         "start": "2027-02-16T09:00",
+         "end": "2027-02-16T10:30"
+        },
+        {
+         "start": "2027-02-23T09:00",
+         "end": "2027-02-23T10:30"
+        },
+        {
+         "start": "2027-03-02T09:00",
+         "end": "2027-03-02T10:30"
+        },
+        {
+         "start": "2027-03-09T09:00",
+         "end": "2027-03-09T10:30"
+        },
+        {
+         "start": "2027-03-16T09:00",
+         "end": "2027-03-16T10:30"
+        },
+        {
+         "start": "2027-04-06T09:00",
+         "end": "2027-04-06T10:30"
+        },
+        {
+         "start": "2027-04-13T09:00",
+         "end": "2027-04-13T10:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (geb. März–Apr. 2026), Di 10:45",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 8,
+       "maxMonths": 10
+      },
+      "availability": {
+       "status": "warteliste"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-26T10:45",
+         "end": "2027-01-26T12:15"
+        },
+        {
+         "start": "2027-02-02T10:45",
+         "end": "2027-02-02T12:15"
+        },
+        {
+         "start": "2027-02-09T10:45",
+         "end": "2027-02-09T12:15"
+        },
+        {
+         "start": "2027-02-16T10:45",
+         "end": "2027-02-16T12:15"
+        },
+        {
+         "start": "2027-02-23T10:45",
+         "end": "2027-02-23T12:15"
+        },
+        {
+         "start": "2027-03-02T10:45",
+         "end": "2027-03-02T12:15"
+        },
+        {
+         "start": "2027-03-09T10:45",
+         "end": "2027-03-09T12:15"
+        },
+        {
+         "start": "2027-03-16T10:45",
+         "end": "2027-03-16T12:15"
+        },
+        {
+         "start": "2027-04-06T10:45",
+         "end": "2027-04-06T12:15"
+        },
+        {
+         "start": "2027-04-13T10:45",
+         "end": "2027-04-13T12:15"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Kurs (geb. Sept.–Nov. 26), Mi 9:00",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-Babys-geb-September-November-26/27-1053",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 1,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "wenige",
+       "note": "2 von 9 Plätzen frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-27T09:00",
+         "end": "2027-01-27T10:30"
+        },
+        {
+         "start": "2027-02-03T09:00",
+         "end": "2027-02-03T10:30"
+        },
+        {
+         "start": "2027-02-10T09:00",
+         "end": "2027-02-10T10:30"
+        },
+        {
+         "start": "2027-02-17T09:00",
+         "end": "2027-02-17T10:30"
+        },
+        {
+         "start": "2027-02-24T09:00",
+         "end": "2027-02-24T10:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (geb. Okt.–Nov. 2026), Mi 9:00",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Oktober-November-2026/27-1233",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 1,
+       "maxMonths": 3
+      },
+      "availability": {
+       "status": "frei",
+       "note": "6 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-27T09:00",
+         "end": "2027-01-27T10:30"
+        },
+        {
+         "start": "2027-02-03T09:00",
+         "end": "2027-02-03T10:30"
+        },
+        {
+         "start": "2027-02-10T09:00",
+         "end": "2027-02-10T10:30"
+        },
+        {
+         "start": "2027-02-17T09:00",
+         "end": "2027-02-17T10:30"
+        },
+        {
+         "start": "2027-02-24T09:00",
+         "end": "2027-02-24T10:30"
+        },
+        {
+         "start": "2027-03-03T09:00",
+         "end": "2027-03-03T10:30"
+        },
+        {
+         "start": "2027-03-10T09:00",
+         "end": "2027-03-10T10:30"
+        },
+        {
+         "start": "2027-03-17T09:00",
+         "end": "2027-03-17T10:30"
+        },
+        {
+         "start": "2027-04-07T09:00",
+         "end": "2027-04-07T10:30"
+        },
+        {
+         "start": "2027-04-14T09:00",
+         "end": "2027-04-14T10:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Kurs (geb. Nov.–Dez. 26), Mi 10:45",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Kurs-Babys-geb-November-Dezember-26/27-1054",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 2
+      },
+      "availability": {
+       "status": "frei",
+       "note": "4 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-27T10:45",
+         "end": "2027-01-27T12:15"
+        },
+        {
+         "start": "2027-02-03T10:45",
+         "end": "2027-02-03T12:15"
+        },
+        {
+         "start": "2027-02-10T10:45",
+         "end": "2027-02-10T12:15"
+        },
+        {
+         "start": "2027-02-17T10:45",
+         "end": "2027-02-17T12:15"
+        },
+        {
+         "start": "2027-02-24T10:45",
+         "end": "2027-02-24T12:15"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (geb. Nov.–Dez. 2026), Mi 10:45",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-November-Dezember-2026/27-1234",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 2
+      },
+      "availability": {
+       "status": "frei",
+       "note": "4 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-01-27T10:45",
+         "end": "2027-01-27T12:15"
+        },
+        {
+         "start": "2027-02-03T10:45",
+         "end": "2027-02-03T12:15"
+        },
+        {
+         "start": "2027-02-10T10:45",
+         "end": "2027-02-10T12:15"
+        },
+        {
+         "start": "2027-02-17T10:45",
+         "end": "2027-02-17T12:15"
+        },
+        {
+         "start": "2027-02-24T10:45",
+         "end": "2027-02-24T12:15"
+        },
+        {
+         "start": "2027-03-03T10:45",
+         "end": "2027-03-03T12:15"
+        },
+        {
+         "start": "2027-03-10T10:45",
+         "end": "2027-03-10T12:15"
+        },
+        {
+         "start": "2027-03-17T10:45",
+         "end": "2027-03-17T12:15"
+        },
+        {
+         "start": "2027-04-07T10:45",
+         "end": "2027-04-07T12:15"
+        },
+        {
+         "start": "2027-04-14T10:45",
+         "end": "2027-04-14T12:15"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW – Babymassage (ab 13.02.), Sa 12:30 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "46,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1066",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "10 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-02-13T12:30",
+         "end": "2027-02-13T14:00"
+        },
+        {
+         "start": "2027-02-20T12:30",
+         "end": "2027-02-20T14:00"
+        },
+        {
+         "start": "2027-02-27T12:30",
+         "end": "2027-02-27T14:00"
+        },
+        {
+         "start": "2027-03-06T12:30",
+         "end": "2027-03-06T14:00"
+        },
+        {
+         "start": "2027-03-13T12:30",
+         "end": "2027-03-13T14:00"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf",
+      "title": "Elternstart NRW – Babymassage (ab 15.02.), Mo 13:15 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1035",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "8 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-02-15T13:15",
+         "end": "2027-02-15T14:45"
+        },
+        {
+         "start": "2027-02-22T13:15",
+         "end": "2027-02-22T14:45"
+        },
+        {
+         "start": "2027-03-01T13:15",
+         "end": "2027-03-01T14:45"
+        },
+        {
+         "start": "2027-03-08T13:15",
+         "end": "2027-03-08T14:45"
+        },
+        {
+         "start": "2027-03-15T13:15",
+         "end": "2027-03-15T14:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (ab 17.02.), Mi 9:00",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa/27-1251",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "9 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-02-17T09:00",
+         "end": "2027-02-17T10:30"
+        },
+        {
+         "start": "2027-02-24T09:00",
+         "end": "2027-02-24T10:30"
+        },
+        {
+         "start": "2027-03-03T09:00",
+         "end": "2027-03-03T10:30"
+        },
+        {
+         "start": "2027-03-10T09:00",
+         "end": "2027-03-10T10:30"
+        },
+        {
+         "start": "2027-03-17T09:00",
+         "end": "2027-03-17T10:30"
+        },
+        {
+         "start": "2027-04-07T09:00",
+         "end": "2027-04-07T10:30"
+        },
+        {
+         "start": "2027-04-14T09:00",
+         "end": "2027-04-14T10:30"
+        },
+        {
+         "start": "2027-04-21T09:00",
+         "end": "2027-04-21T10:30"
+        },
+        {
+         "start": "2027-04-28T09:00",
+         "end": "2027-04-28T10:30"
+        },
+        {
+         "start": "2027-05-05T09:00",
+         "end": "2027-05-05T10:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Eltern-Baby-Zeit (Babys geb. Aug.–Okt. 2026), Mo 9:15 Uhr",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "73,00 € (weiteres Kind 63,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit-Babys-geb-August-Oktober-2026/27-1101",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 3,
+       "maxMonths": 6
+      },
+      "availability": {
+       "status": "frei",
+       "note": "3 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-02-22T09:15",
+         "end": "2027-02-22T10:45"
+        },
+        {
+         "start": "2027-03-01T09:15",
+         "end": "2027-03-01T10:45"
+        },
+        {
+         "start": "2027-03-08T09:15",
+         "end": "2027-03-08T10:45"
+        },
+        {
+         "start": "2027-03-15T09:15",
+         "end": "2027-03-15T10:45"
+        },
+        {
+         "start": "2027-03-22T09:15",
+         "end": "2027-03-22T10:45"
+        },
+        {
+         "start": "2027-04-05T09:15",
+         "end": "2027-04-05T10:45"
+        },
+        {
+         "start": "2027-04-12T09:15",
+         "end": "2027-04-12T10:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Eltern-Baby-Zeit (Di 9:30 Uhr, ab 23.02.)",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1183",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "10 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-02-23T09:30",
+         "end": "2027-02-23T11:00"
+        },
+        {
+         "start": "2027-03-02T09:30",
+         "end": "2027-03-02T11:00"
+        },
+        {
+         "start": "2027-03-09T09:30",
+         "end": "2027-03-09T11:00"
+        },
+        {
+         "start": "2027-03-16T09:30",
+         "end": "2027-03-16T11:00"
+        },
+        {
+         "start": "2027-04-06T09:30",
+         "end": "2027-04-06T11:00"
+        },
+        {
+         "start": "2027-04-13T09:30",
+         "end": "2027-04-13T11:00"
+        },
+        {
+         "start": "2027-04-20T09:30",
+         "end": "2027-04-20T11:00"
+        },
+        {
+         "start": "2027-04-27T09:30",
+         "end": "2027-04-27T11:00"
+        },
+        {
+         "start": "2027-05-04T09:30",
+         "end": "2027-05-04T11:00"
+        },
+        {
+         "start": "2027-05-11T09:30",
+         "end": "2027-05-11T11:00"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Eltern-Baby-Zeit (Di 11:15 Uhr, ab 23.02.)",
+      "summary": "Praktische Anleitung zur Entwicklung des Babys und Austausch unter Eltern, ab der 6. Lebenswoche bis Ende des 1. Lebensjahres.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "91,00 € (weiteres Kind 90,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Baby-Zeit/27-1184",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei",
+       "note": "10 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-02-23T11:15",
+         "end": "2027-02-23T12:45"
+        },
+        {
+         "start": "2027-03-02T11:15",
+         "end": "2027-03-02T12:45"
+        },
+        {
+         "start": "2027-03-09T11:15",
+         "end": "2027-03-09T12:45"
+        },
+        {
+         "start": "2027-03-16T11:15",
+         "end": "2027-03-16T12:45"
+        },
+        {
+         "start": "2027-04-06T11:15",
+         "end": "2027-04-06T12:45"
+        },
+        {
+         "start": "2027-04-13T11:15",
+         "end": "2027-04-13T12:45"
+        },
+        {
+         "start": "2027-04-20T11:15",
+         "end": "2027-04-20T12:45"
+        },
+        {
+         "start": "2027-04-27T11:15",
+         "end": "2027-04-27T12:45"
+        },
+        {
+         "start": "2027-05-04T11:15",
+         "end": "2027-05-04T12:45"
+        },
+        {
+         "start": "2027-05-11T11:15",
+         "end": "2027-05-11T12:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Babymassage (ab 01.03.), Mo 12:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1041",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "7 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-03-01T12:00",
+         "end": "2027-03-01T13:30"
+        },
+        {
+         "start": "2027-03-08T12:00",
+         "end": "2027-03-08T13:30"
+        },
+        {
+         "start": "2027-03-15T12:00",
+         "end": "2027-03-15T13:30"
+        },
+        {
+         "start": "2027-03-22T12:00",
+         "end": "2027-03-22T13:30"
+        },
+        {
+         "start": "2027-04-05T12:00",
+         "end": "2027-04-05T13:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Elternstart NRW – Babymassage (ab 03.03.), Mi 13:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1008",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei",
+       "note": "7 Plätze frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-03-03T13:00",
+         "end": "2027-03-03T14:30"
+        },
+        {
+         "start": "2027-03-10T13:00",
+         "end": "2027-03-10T14:30"
+        },
+        {
+         "start": "2027-03-17T13:00",
+         "end": "2027-03-17T14:30"
+        },
+        {
+         "start": "2027-03-24T13:00",
+         "end": "2027-03-24T14:30"
+        },
+        {
+         "start": "2027-04-07T13:00",
+         "end": "2027-04-07T14:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Eltern und Babys im ersten Lebensjahr – ElBa (geb. Jan.–Feb. 2027), Do 9:00",
+      "summary": "Eltern-Kind-Kurs für Eltern mit Baby im ersten Lebensjahr.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "127,00 € (weiteres Kind 126,00 €)",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-und-Babys-im-ersten-Lebensjahr-ElBa-Babys-geb-Januar--Februar-2027/27-1235",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-03-25T09:00",
+         "end": "2027-03-25T10:30"
+        },
+        {
+         "start": "2027-04-08T09:00",
+         "end": "2027-04-08T10:30"
+        },
+        {
+         "start": "2027-04-15T09:00",
+         "end": "2027-04-15T10:30"
+        },
+        {
+         "start": "2027-04-22T09:00",
+         "end": "2027-04-22T10:30"
+        },
+        {
+         "start": "2027-04-29T09:00",
+         "end": "2027-04-29T10:30"
+        },
+        {
+         "start": "2027-05-13T09:00",
+         "end": "2027-05-13T10:30"
+        },
+        {
+         "start": "2027-05-20T09:00",
+         "end": "2027-05-20T10:30"
+        },
+        {
+         "start": "2027-06-03T09:00",
+         "end": "2027-06-03T10:30"
+        },
+        {
+         "start": "2027-06-10T09:00",
+         "end": "2027-06-10T10:30"
+        },
+        {
+         "start": "2027-06-17T09:00",
+         "end": "2027-06-17T10:30"
+        },
+        {
+         "start": "2027-06-24T09:00",
+         "end": "2027-06-24T10:30"
+        },
+        {
+         "start": "2027-07-01T09:00",
+         "end": "2027-07-01T10:30"
+        },
+        {
+         "start": "2027-07-08T09:00",
+         "end": "2027-07-08T10:30"
+        },
+        {
+         "start": "2027-07-15T09:00",
+         "end": "2027-07-15T10:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (ab 02.04.), Fr 10:15 Uhr",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1079",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-04-02T10:15",
+         "end": "2027-04-02T11:45"
+        },
+        {
+         "start": "2027-04-09T10:15",
+         "end": "2027-04-09T11:45"
+        },
+        {
+         "start": "2027-04-16T10:15",
+         "end": "2027-04-16T11:45"
+        },
+        {
+         "start": "2027-04-23T10:15",
+         "end": "2027-04-23T11:45"
+        },
+        {
+         "start": "2027-04-30T10:15",
+         "end": "2027-04-30T11:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Elternstart NRW – Kurs (Babys geb. Nov.–Dez. 2026), Mo 11:00 Uhr",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-Babys-geb-November-Dezember-2026/27-1022",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-04-19T11:00",
+         "end": "2027-04-19T12:30"
+        },
+        {
+         "start": "2027-04-26T11:00",
+         "end": "2027-04-26T12:30"
+        },
+        {
+         "start": "2027-05-03T11:00",
+         "end": "2027-05-03T12:30"
+        },
+        {
+         "start": "2027-05-10T11:00",
+         "end": "2027-05-10T12:30"
+        },
+        {
+         "start": "2027-05-24T11:00",
+         "end": "2027-05-24T12:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Babymassage (ab 19.04.), Mo 12:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1042",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-04-19T12:00",
+         "end": "2027-04-19T13:30"
+        },
+        {
+         "start": "2027-04-26T12:00",
+         "end": "2027-04-26T13:30"
+        },
+        {
+         "start": "2027-05-03T12:00",
+         "end": "2027-05-03T13:30"
+        },
+        {
+         "start": "2027-05-10T12:00",
+         "end": "2027-05-10T13:30"
+        },
+        {
+         "start": "2027-05-24T12:00",
+         "end": "2027-05-24T13:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-benrath",
+      "title": "Elternstart NRW – Babymassage (ab 21.04.), Mi 13:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1009",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-04-21T13:00",
+         "end": "2027-04-21T14:30"
+        },
+        {
+         "start": "2027-04-28T13:00",
+         "end": "2027-04-28T14:30"
+        },
+        {
+         "start": "2027-05-05T13:00",
+         "end": "2027-05-05T14:30"
+        },
+        {
+         "start": "2027-05-12T13:00",
+         "end": "2027-05-12T14:30"
+        },
+        {
+         "start": "2027-05-19T13:00",
+         "end": "2027-05-19T14:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW – Babymassage (ab 22.04.), Do 13:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "46,00 € : 0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1067",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-04-22T13:00",
+         "end": "2027-04-22T14:30"
+        },
+        {
+         "start": "2027-04-29T13:00",
+         "end": "2027-04-29T14:30"
+        },
+        {
+         "start": "2027-05-13T13:00",
+         "end": "2027-05-13T14:30"
+        },
+        {
+         "start": "2027-05-20T13:00",
+         "end": "2027-05-20T14:30"
+        },
+        {
+         "start": "2027-06-03T13:00",
+         "end": "2027-06-03T14:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (ab 03.05.), Mo 10:45 Uhr",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1073",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-05-03T10:45",
+         "end": "2027-05-03T12:15"
+        },
+        {
+         "start": "2027-05-10T10:45",
+         "end": "2027-05-10T12:15"
+        },
+        {
+         "start": "2027-05-24T10:45",
+         "end": "2027-05-24T12:15"
+        },
+        {
+         "start": "2027-05-31T10:45",
+         "end": "2027-05-31T12:15"
+        },
+        {
+         "start": "2027-06-07T10:45",
+         "end": "2027-06-07T12:15"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW für unsere Kleinsten (ab 04.06.), Fr 10:15 Uhr",
+      "summary": "Gemeinsam spielen, turnen und singen mit einer Fachkraft, für Eltern mit Kind im ersten Lebensjahr. Einmalig kostenfrei.",
+      "topics": [
+       "eltern-kind-gruppe"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-fuer-unsere-Kleinsten/27-1080",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "krabbel-spielgruppen",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 11
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-06-04T10:15",
+         "end": "2027-06-04T11:45"
+        },
+        {
+         "start": "2027-06-11T10:15",
+         "end": "2027-06-11T11:45"
+        },
+        {
+         "start": "2027-06-18T10:15",
+         "end": "2027-06-18T11:45"
+        },
+        {
+         "start": "2027-06-25T10:15",
+         "end": "2027-06-25T11:45"
+        },
+        {
+         "start": "2027-07-02T10:15",
+         "end": "2027-07-02T11:45"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
+      "title": "Elternstart NRW – Babymassage (ab 10.06.), Do 13:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "price": "46,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1068",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-06-10T13:00",
+         "end": "2027-06-10T14:30"
+        },
+        {
+         "start": "2027-06-17T13:00",
+         "end": "2027-06-17T14:30"
+        },
+        {
+         "start": "2027-06-24T13:00",
+         "end": "2027-06-24T14:30"
+        },
+        {
+         "start": "2027-07-01T13:00",
+         "end": "2027-07-01T14:30"
+        },
+        {
+         "start": "2027-07-08T13:00",
+         "end": "2027-07-08T14:30"
+        }
+       ]
+      }
+     },
+     {
+      "providerId": "drk-familienbildung-duesseldorf",
+      "venueId": "drk-familienbildung-duesseldorf-gerresheim",
+      "title": "Elternstart NRW – Babymassage (ab 21.06.), Mo 12:00 Uhr",
+      "summary": "Babymassage nach Leboyer mit Austausch und Begleitung durch eine Fachkraft, für Babys bis zum 4. Monat. Mitbringen: Handtuch und Massageöl.",
+      "topics": [
+       "babymassage"
+      ],
+      "format": "kurs",
+      "registration": "mit-anmeldung",
+      "cost": "kostenlos",
+      "price": "0,00 €",
+      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW--Kurs-mit-Babymassage/27-1043",
+      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/130",
+      "category": "babykurse",
+      "age": {
+       "minMonths": 0,
+       "maxMonths": 4
+      },
+      "availability": {
+       "status": "frei"
+      },
+      "schedule": {
+       "kind": "dates",
+       "dates": [
+        {
+         "start": "2027-06-21T12:00",
+         "end": "2027-06-21T13:30"
+        },
+        {
+         "start": "2027-06-28T12:00",
+         "end": "2027-06-28T13:30"
+        },
+        {
+         "start": "2027-07-05T12:00",
+         "end": "2027-07-05T13:30"
+        },
+        {
+         "start": "2027-07-12T12:00",
+         "end": "2027-07-12T13:30"
+        },
+        {
+         "start": "2027-07-19T12:00",
+         "end": "2027-07-19T13:30"
+        }
+       ]
+      }
+     }
+    ],
+    "missed": [],
+    "since": "2026-12-30T09:47:04+01:00",
+    "reason": "unklar",
+    "lost": [
+     "t0zzfowg"
+    ]
+   },
    "list": {
     "pages": 2
-   },
-   "detailsFailing": {
-    "reason": "Kurs ohne Ende trotz Detailseiten: „Eltern und Babys im ersten Lebensjahr – ElBa (geb. 04–07.26), Mo 9:15“ – und 26 weitere",
-    "since": "2026-12-28T23:04:11+01:00"
    }
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/131": {
@@ -2053,7 +4357,7 @@
    "inputHash": "c042a195c201ce938ad24c2bd4522fbc89ff436e14bf68bd578d89d0745ac80e",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
+   "checkedAt": "2026-12-30T09:47:04+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
@@ -3438,7 +5742,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "5 Plätze frei"
+      "note": "4 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -3630,7 +5934,7 @@
      },
      "availability": {
       "status": "frei",
-      "note": "4 Plätze frei"
+      "note": "3 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
@@ -3690,7 +5994,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
+     "price": "145,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-8-Monate-bis-15-Jahre/27-1563",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
      "age": {
@@ -3698,24 +6003,116 @@
       "maxMonths": 18
      },
      "availability": {
-      "status": "frei",
-      "note": "buchbar"
+      "status": "wenige",
+      "note": "2 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-13T10:45"
+        "start": "2027-01-13T10:45",
+        "end": "2027-01-13T11:45"
+       },
+       {
+        "start": "2027-01-20T10:45",
+        "end": "2027-01-20T11:45"
+       },
+       {
+        "start": "2027-01-27T10:45",
+        "end": "2027-01-27T11:45"
+       },
+       {
+        "start": "2027-02-03T10:45",
+        "end": "2027-02-03T11:45"
+       },
+       {
+        "start": "2027-02-10T10:45",
+        "end": "2027-02-10T11:45"
+       },
+       {
+        "start": "2027-02-17T10:45",
+        "end": "2027-02-17T11:45"
+       },
+       {
+        "start": "2027-02-24T10:45",
+        "end": "2027-02-24T11:45"
+       },
+       {
+        "start": "2027-03-03T10:45",
+        "end": "2027-03-03T11:45"
+       },
+       {
+        "start": "2027-03-10T10:45",
+        "end": "2027-03-10T11:45"
+       },
+       {
+        "start": "2027-03-17T10:45",
+        "end": "2027-03-17T11:45"
+       },
+       {
+        "start": "2027-04-07T10:45",
+        "end": "2027-04-07T11:45"
+       },
+       {
+        "start": "2027-04-14T10:45",
+        "end": "2027-04-14T11:45"
+       },
+       {
+        "start": "2027-04-21T10:45",
+        "end": "2027-04-21T11:45"
+       },
+       {
+        "start": "2027-04-28T10:45",
+        "end": "2027-04-28T11:45"
+       },
+       {
+        "start": "2027-05-05T10:45",
+        "end": "2027-05-05T11:45"
+       },
+       {
+        "start": "2027-05-12T10:45",
+        "end": "2027-05-12T11:45"
+       },
+       {
+        "start": "2027-05-19T10:45",
+        "end": "2027-05-19T11:45"
+       },
+       {
+        "start": "2027-05-26T10:45",
+        "end": "2027-05-26T11:45"
+       },
+       {
+        "start": "2027-06-02T10:45",
+        "end": "2027-06-02T11:45"
+       },
+       {
+        "start": "2027-06-09T10:45",
+        "end": "2027-06-09T11:45"
+       },
+       {
+        "start": "2027-06-16T10:45",
+        "end": "2027-06-16T11:45"
+       },
+       {
+        "start": "2027-06-23T10:45",
+        "end": "2027-06-23T11:45"
+       },
+       {
+        "start": "2027-06-30T10:45",
+        "end": "2027-06-30T11:45"
+       },
+       {
+        "start": "2027-07-07T10:45",
+        "end": "2027-07-07T11:45"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
      "title": "Mi 15:15 · Spiel und Bewegung",
-     "summary": "Gemeinsame Bewegungs- und Spielzeit für Eltern und Kinder in der Gruppe. Altersangabe fehlt im Eintrag.",
+     "summary": "Gemeinsame Bewegungs- und Spielzeit für Eltern und Kinder von 1 bis 3 Jahren in der Gruppe mit Bewegungslandschaften und Materialien.",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -3723,9 +6120,14 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
+     "price": "151,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1372",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "warteliste",
       "note": "schon voll, Warteliste möglich"
@@ -3734,17 +6136,113 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-13T15:15"
+        "start": "2027-01-13T15:15",
+        "end": "2027-01-13T16:15"
+       },
+       {
+        "start": "2027-01-20T15:15",
+        "end": "2027-01-20T16:15"
+       },
+       {
+        "start": "2027-01-27T15:15",
+        "end": "2027-01-27T16:15"
+       },
+       {
+        "start": "2027-02-03T15:15",
+        "end": "2027-02-03T16:15"
+       },
+       {
+        "start": "2027-02-10T15:15",
+        "end": "2027-02-10T16:15"
+       },
+       {
+        "start": "2027-02-17T15:15",
+        "end": "2027-02-17T16:15"
+       },
+       {
+        "start": "2027-02-24T15:15",
+        "end": "2027-02-24T16:15"
+       },
+       {
+        "start": "2027-03-03T15:15",
+        "end": "2027-03-03T16:15"
+       },
+       {
+        "start": "2027-03-10T15:15",
+        "end": "2027-03-10T16:15"
+       },
+       {
+        "start": "2027-03-17T15:15",
+        "end": "2027-03-17T16:15"
+       },
+       {
+        "start": "2027-04-07T15:15",
+        "end": "2027-04-07T16:15"
+       },
+       {
+        "start": "2027-04-14T15:15",
+        "end": "2027-04-14T16:15"
+       },
+       {
+        "start": "2027-04-21T15:15",
+        "end": "2027-04-21T16:15"
+       },
+       {
+        "start": "2027-04-28T15:15",
+        "end": "2027-04-28T16:15"
+       },
+       {
+        "start": "2027-05-05T15:15",
+        "end": "2027-05-05T16:15"
+       },
+       {
+        "start": "2027-05-12T15:15",
+        "end": "2027-05-12T16:15"
+       },
+       {
+        "start": "2027-05-19T15:15",
+        "end": "2027-05-19T16:15"
+       },
+       {
+        "start": "2027-05-26T15:15",
+        "end": "2027-05-26T16:15"
+       },
+       {
+        "start": "2027-06-02T15:15",
+        "end": "2027-06-02T16:15"
+       },
+       {
+        "start": "2027-06-09T15:15",
+        "end": "2027-06-09T16:15"
+       },
+       {
+        "start": "2027-06-16T15:15",
+        "end": "2027-06-16T16:15"
+       },
+       {
+        "start": "2027-06-23T15:15",
+        "end": "2027-06-23T16:15"
+       },
+       {
+        "start": "2027-06-30T15:15",
+        "end": "2027-06-30T16:15"
+       },
+       {
+        "start": "2027-07-07T15:15",
+        "end": "2027-07-07T16:15"
+       },
+       {
+        "start": "2027-07-14T15:15",
+        "end": "2027-07-14T16:15"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
      "title": "Mi 16:30 · Spiel und Bewegung",
-     "summary": "Gemeinsame Bewegungs- und Spielzeit für Eltern und Kinder in der Gruppe. Altersangabe fehlt im Eintrag.",
+     "summary": "Gemeinsame Bewegungs- und Spielzeit für Eltern und Kinder von 1 bis 3 Jahren in der Gruppe mit Bewegungslandschaften und Materialien.",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -3752,9 +6250,14 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
+     "price": "151,00 €",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1373",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "warteliste",
       "note": "schon voll, Warteliste möglich"
@@ -3763,11 +6266,107 @@
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-13T16:30"
+        "start": "2027-01-13T16:30",
+        "end": "2027-01-13T17:30"
+       },
+       {
+        "start": "2027-01-20T16:30",
+        "end": "2027-01-20T17:30"
+       },
+       {
+        "start": "2027-01-27T16:30",
+        "end": "2027-01-27T17:30"
+       },
+       {
+        "start": "2027-02-03T16:30",
+        "end": "2027-02-03T17:30"
+       },
+       {
+        "start": "2027-02-10T16:30",
+        "end": "2027-02-10T17:30"
+       },
+       {
+        "start": "2027-02-17T16:30",
+        "end": "2027-02-17T17:30"
+       },
+       {
+        "start": "2027-02-24T16:30",
+        "end": "2027-02-24T17:30"
+       },
+       {
+        "start": "2027-03-03T16:30",
+        "end": "2027-03-03T17:30"
+       },
+       {
+        "start": "2027-03-10T16:30",
+        "end": "2027-03-10T17:30"
+       },
+       {
+        "start": "2027-03-17T16:30",
+        "end": "2027-03-17T17:30"
+       },
+       {
+        "start": "2027-04-07T16:30",
+        "end": "2027-04-07T17:30"
+       },
+       {
+        "start": "2027-04-14T16:30",
+        "end": "2027-04-14T17:30"
+       },
+       {
+        "start": "2027-04-21T16:30",
+        "end": "2027-04-21T17:30"
+       },
+       {
+        "start": "2027-04-28T16:30",
+        "end": "2027-04-28T17:30"
+       },
+       {
+        "start": "2027-05-05T16:30",
+        "end": "2027-05-05T17:30"
+       },
+       {
+        "start": "2027-05-12T16:30",
+        "end": "2027-05-12T17:30"
+       },
+       {
+        "start": "2027-05-19T16:30",
+        "end": "2027-05-19T17:30"
+       },
+       {
+        "start": "2027-05-26T16:30",
+        "end": "2027-05-26T17:30"
+       },
+       {
+        "start": "2027-06-02T16:30",
+        "end": "2027-06-02T17:30"
+       },
+       {
+        "start": "2027-06-09T16:30",
+        "end": "2027-06-09T17:30"
+       },
+       {
+        "start": "2027-06-16T16:30",
+        "end": "2027-06-16T17:30"
+       },
+       {
+        "start": "2027-06-23T16:30",
+        "end": "2027-06-23T17:30"
+       },
+       {
+        "start": "2027-06-30T16:30",
+        "end": "2027-06-30T17:30"
+       },
+       {
+        "start": "2027-07-07T16:30",
+        "end": "2027-07-07T17:30"
+       },
+       {
+        "start": "2027-07-14T16:30",
+        "end": "2027-07-14T17:30"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
@@ -3781,7 +6380,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
+     "price": "56,00 € (weiteres Kind: 55,00 €)",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-von-2-3-Jahren/27-1490",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
      "age": {
@@ -3789,24 +6389,60 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "buchbar"
+      "status": "wenige",
+      "note": "1 Platz frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-15T15:30"
+        "start": "2027-01-15T15:30",
+        "end": "2027-01-15T16:25"
+       },
+       {
+        "start": "2027-01-22T15:30",
+        "end": "2027-01-22T16:25"
+       },
+       {
+        "start": "2027-01-29T15:30",
+        "end": "2027-01-29T16:25"
+       },
+       {
+        "start": "2027-02-26T15:30",
+        "end": "2027-02-26T16:25"
+       },
+       {
+        "start": "2027-03-05T15:30",
+        "end": "2027-03-05T16:25"
+       },
+       {
+        "start": "2027-03-12T15:30",
+        "end": "2027-03-12T16:25"
+       },
+       {
+        "start": "2027-03-19T15:30",
+        "end": "2027-03-19T16:25"
+       },
+       {
+        "start": "2027-04-02T15:30",
+        "end": "2027-04-02T16:25"
+       },
+       {
+        "start": "2027-04-09T15:30",
+        "end": "2027-04-09T16:25"
+       },
+       {
+        "start": "2027-04-16T15:30",
+        "end": "2027-04-16T16:25"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
      "venueId": "drk-familienbildung-duesseldorf-pempelfort",
      "title": "Fr 16:15 · Spiel und Bewegung",
-     "summary": "Gemeinsame Bewegungs- und Spielzeit für Eltern und Kinder in der Gruppe. Altersangabe fehlt im Eintrag.",
+     "summary": "Gemeinsame Bewegungs- und Spielzeit mit Bewegungslandschaften und wechselnden Materialien; Eltern tauschen sich mit anderen Familien aus.",
      "topics": [
       "bewegung",
       "spielgruppe"
@@ -3814,22 +6450,123 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
+     "price": "151,00 € (weiteres Kind: 150,00 €)",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1374",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 36
+     },
      "availability": {
       "status": "frei",
-      "note": "buchbar"
+      "note": "4 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-01-15T16:15"
+        "start": "2027-01-15T16:15",
+        "end": "2027-01-15T17:15"
+       },
+       {
+        "start": "2027-01-22T16:15",
+        "end": "2027-01-22T17:15"
+       },
+       {
+        "start": "2027-01-29T16:15",
+        "end": "2027-01-29T17:15"
+       },
+       {
+        "start": "2027-02-05T16:15",
+        "end": "2027-02-05T17:15"
+       },
+       {
+        "start": "2027-02-12T16:15",
+        "end": "2027-02-12T17:15"
+       },
+       {
+        "start": "2027-02-19T16:15",
+        "end": "2027-02-19T17:15"
+       },
+       {
+        "start": "2027-02-26T16:15",
+        "end": "2027-02-26T17:15"
+       },
+       {
+        "start": "2027-03-05T16:15",
+        "end": "2027-03-05T17:15"
+       },
+       {
+        "start": "2027-03-12T16:15",
+        "end": "2027-03-12T17:15"
+       },
+       {
+        "start": "2027-03-19T16:15",
+        "end": "2027-03-19T17:15"
+       },
+       {
+        "start": "2027-04-09T16:15",
+        "end": "2027-04-09T17:15"
+       },
+       {
+        "start": "2027-04-16T16:15",
+        "end": "2027-04-16T17:15"
+       },
+       {
+        "start": "2027-04-23T16:15",
+        "end": "2027-04-23T17:15"
+       },
+       {
+        "start": "2027-04-30T16:15",
+        "end": "2027-04-30T17:15"
+       },
+       {
+        "start": "2027-05-07T16:15",
+        "end": "2027-05-07T17:15"
+       },
+       {
+        "start": "2027-05-14T16:15",
+        "end": "2027-05-14T17:15"
+       },
+       {
+        "start": "2027-05-21T16:15",
+        "end": "2027-05-21T17:15"
+       },
+       {
+        "start": "2027-05-28T16:15",
+        "end": "2027-05-28T17:15"
+       },
+       {
+        "start": "2027-06-04T16:15",
+        "end": "2027-06-04T17:15"
+       },
+       {
+        "start": "2027-06-11T16:15",
+        "end": "2027-06-11T17:15"
+       },
+       {
+        "start": "2027-06-18T16:15",
+        "end": "2027-06-18T17:15"
+       },
+       {
+        "start": "2027-06-25T16:15",
+        "end": "2027-06-25T17:15"
+       },
+       {
+        "start": "2027-07-02T16:15",
+        "end": "2027-07-02T17:15"
+       },
+       {
+        "start": "2027-07-09T16:15",
+        "end": "2027-07-09T17:15"
+       },
+       {
+        "start": "2027-07-16T16:15",
+        "end": "2027-07-16T17:15"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
@@ -3843,7 +6580,8 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
-     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
+     "price": "82,00 € (weiteres Kind: 81,00 €)",
+     "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-112-3-Jahre/27-1314",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
      "age": {
@@ -3851,18 +6589,21 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "buchbar"
+      "status": "wenige",
+      "note": "2 Plätze frei"
      },
      "schedule": {
-      "kind": "dates",
-      "dates": [
-       {
-        "start": "2027-01-19T10:45"
-       }
-      ]
-     },
-     "openEnd": true
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:45",
+      "end": "12:15",
+      "from": "2027-01-19",
+      "until": "2027-03-16",
+      "count": 9,
+      "skipHolidays": false
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
@@ -3876,6 +6617,7 @@
      "format": "kurs",
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
+     "price": "64,00 € (weiteres Kind: 54,00 €)",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "bewegung",
@@ -3884,18 +6626,50 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "buchbar"
+      "status": "wenige",
+      "note": "1 Platz frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-02-02T15:30"
+        "start": "2027-02-02T15:30",
+        "end": "2027-02-02T16:30"
+       },
+       {
+        "start": "2027-02-09T15:30",
+        "end": "2027-02-09T16:30"
+       },
+       {
+        "start": "2027-02-16T15:30",
+        "end": "2027-02-16T16:30"
+       },
+       {
+        "start": "2027-02-23T15:30",
+        "end": "2027-02-23T16:30"
+       },
+       {
+        "start": "2027-03-02T15:30",
+        "end": "2027-03-02T16:30"
+       },
+       {
+        "start": "2027-03-09T15:30",
+        "end": "2027-03-09T16:30"
+       },
+       {
+        "start": "2027-03-16T15:30",
+        "end": "2027-03-16T16:30"
+       },
+       {
+        "start": "2027-04-06T15:30",
+        "end": "2027-04-06T16:30"
+       },
+       {
+        "start": "2027-04-13T15:30",
+        "end": "2027-04-13T16:30"
        }
       ]
-     },
-     "openEnd": true
+     }
     },
     {
      "providerId": "drk-familienbildung-duesseldorf",
@@ -3907,33 +6681,35 @@
      ],
      "format": "einmalig",
      "registration": "mit-anmeldung",
-     "cost": "kostenpflichtig",
+     "cost": "kostenlos",
+     "price": "0,00 €",
      "url": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "sourceUrl": "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/134",
      "category": "buehne",
      "availability": {
       "status": "frei",
-      "note": "buchbar"
+      "note": "9 Plätze frei"
      },
      "schedule": {
       "kind": "dates",
       "dates": [
        {
-        "start": "2027-03-18T15:00"
+        "start": "2027-03-18T15:00",
+        "end": "2027-03-18T17:15"
        }
       ]
      }
     }
    ],
-   "inputHash": "3e86e5592c2793486ce06294a2dbf02271fd3fdab815718894a31a5973b54602",
+   "inputHash": "2db44bc832333f3cb56f318932263a2a29bc6ce3a1819bf4279d3bbf9a72dbd7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
+    "whole": "2026-12-30T09:47:04+01:00",
     "excerpt": "a1ac1bdb61571a04",
-    "lines": "v8KGCSwB7KFTLcWNCmdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-LcWNCmZTsYQTEaX8w-LcWNCmyRWR9jVIYRzlLcWNCm2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrXLsvPp1PSqbxpILNIh9WXeR8GXD0EpJSIjz3T9rg6Nwn2mOrXGY7v5NPSqbxpILNIh9bTDqEqXD0EpJ7kPW2lkO8Am-G87WZO_DVSyuWZQzAiVZLRQHb95VUpXD0EpJR391yn9rg6Nwn2mOrX_DVSyuWZQzAiVZLRQHo5UNjxXD0EpJ9iv8Tp9rg6Nwn2mOrXXLU7PTWZQzAiVZLRQHWXeR8GXD0EpJLc0deC9rg6Nwn2mOrXB-Nr3MWZQzAiVZLRQHbTDqEqXD0EpJzp7ShO9rg6Nwn2mOrXunoODraJkhc7FLJMdbb95VUp9VBXuhRZA7t_9rg6Nwn2mOrX7wZPbJaJkhc7FLJMdbb95VUpsAxoz37uR1Nh9rg6Nwn2mOrXe_pEg3aJkhc7FLJMdbrxaNVi9VBXuh9BKBMQ9rg6Nwn2mOrXYzg_ygaJkhc7FLJMdbrxaNVisAxoz3IoPOVAkO8Am-G87WZOe_pEg3aJkhc7FLJMdbad98QA9VBXuh49rnukkO8Am-G87WZOFCFwp4aJkhc7FLJMdbad98QAsAxoz3kxpejg9rg6Nwn2mOrXjYYLts55JwR9etdE2cq3ugtN-UPHNoj5qCAY9rg6Nwn2mOrXjYYLts55JwR9etdE2cWXeR8G-UPHNoks9eAC9rg6Nwn2mOrXK7Viwy55JwR9etdE2cbTDqEq9VBXuhFNbD0vkO8Am-G87WZOFaKC-B55JwR9etdE2cq4hoRoWNBp2ZYLcoYBkO8Am-G87WZOe_pEg355JwR9etdE2cMjRkhm9VBXuheJqBf4kO8Am-G87WZOU9ptifPSqbxptGKjskbTDqEq3P_5GVdAIzzT9rg6Nwn2mOrXlT0FwL9tMBMpAjHyEob95VUp9VBXuhyDRSQskO8Am-G87WZOZOJJ3W9tMBMpAjHyEoxu8LyD9VBXuhVCOK7akO8Am-G87WZOeiN4cu9tMBMpAjHyEosFCYQEsAxoz3icssgE9rg6Nwn2mOrXCPLHED9tMBMpAjHyEokr8MN91IdGzPEv8J2D9rg6Nwn2mOrXCPLHED9tMBMpAjHyEobTDqEq1IdGzPHX9aX_kO8Am-G87WZOFaKC-B9tMBMpAjHyEoq4hoRoWNBp2ZC8uuHfkO8Am-G87WZOhVHBnUWpRMjBliVoN8WXeR8GXD0EpJkLuzFFBqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTLcWNCmdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-LcWNCmZTsYQTEaX8w-LcWNCmyRWR9jVIYRzlLcWNCm2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO6CP-TnWpRMjBliVoN8WXeR8GUTlYuWNXsdkGkO8Am-G87WZOCPLHEDWpRMjBliVoN8Ku5yQBsAxoz3haSs8m9rg6Nwn2mOrXU9ptifWpRMjBliVoN8EoxbrCXD0EpJ6Tbr9OkO8Am-G87WZOn0ix4MPSqbxpIl6V2jsFCYQE9VBXuhGDAbnxkO8Am-G87WZODAxIEzWZQzAijxquEIKu5yQBsAxoz3GMoCkYkO8Am-G87WZOmavva4WpRMjBjU8jWyHnnLsUqPX8TtKD7D5pkO8Am-G87WZOmavva4WpRMjBjU8jWy7MEdFEqPX8Tta6CbzMkO8Am-G87WZOSajD2APSqbxpPiAwX5WXeR8G-UPHNo7O7u-LkO8Am-G87WZOFaKC-BPSqbxpPiAwX5q4hoRo-UPHNo8IuCImkO8Am-G87WZONB-GvjWZQzAiDgraE1HnnLsUcGJje2O9pHGAkO8Am-G87WZOoIL1JuEphGNz_BOZrpBaa_eU3P_5GV4vZN0fkO8Am-G87WZOoIL1JuEphGNz_BOZrpWXeR8G3P_5GVgvL1tlkO8Am-G87WZO5UKSbgWZQzAiOylM9YHnnLsUcGJje2vAO_JqkO8Am-G87WZOPZVFLRWZQzAiyaLqa7WXeR8GDivhrxfJw2lUkO8Am-G87WZOV9WzKdPSqbxplGpTmaHnnLsUUTlYuWDYuYmXIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "lines": "v8KGCSwB7KFTLcWNCmdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-LcWNCmZTsYQTEaX8w-LcWNCmyRWR9jVIYRzlLcWNCm2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrXLsvPp1PSqbxpILNIh9WXeR8GXD0EpJSIjz3T9rg6Nwn2mOrXGY7v5NPSqbxpILNIh9bTDqEqXD0EpJ7kPW2lkO8Am-G87WZO_DVSyuWZQzAiVZLRQHb95VUpXD0EpJR391yn9rg6Nwn2mOrX_DVSyuWZQzAiVZLRQHo5UNjxXD0EpJ9iv8Tp9rg6Nwn2mOrXXLU7PTWZQzAiVZLRQHWXeR8GXD0EpJLc0deC9rg6Nwn2mOrXB-Nr3MWZQzAiVZLRQHbTDqEqXD0EpJzp7ShO9rg6Nwn2mOrXunoODraJkhc7FLJMdbb95VUp9VBXuhRZA7t_9rg6Nwn2mOrX7wZPbJaJkhc7FLJMdbb95VUpsAxoz37uR1Nh9rg6Nwn2mOrXe_pEg3aJkhc7FLJMdbrxaNVi9VBXuh9BKBMQ9rg6Nwn2mOrXYzg_ygaJkhc7FLJMdbrxaNVisAxoz3IoPOVAkO8Am-G87WZOe_pEg3aJkhc7FLJMdbad98QA9VBXuh49rnukkO8Am-G87WZOFCFwp4aJkhc7FLJMdbad98QAsAxoz3kxpejg9rg6Nwn2mOrXjYYLts55JwR9etdE2cq3ugtN-UPHNoj5qCAY9rg6Nwn2mOrXjYYLts55JwR9etdE2cWXeR8G-UPHNoks9eAC9rg6Nwn2mOrXK7Viwy55JwR9etdE2cbTDqEq9VBXuhFNbD0vkO8Am-G87WZOFaKC-B55JwR9etdE2cq4hoRoWNBp2ZYLcoYBkO8Am-G87WZOe_pEg355JwR9etdE2cMjRkhm9VBXuheJqBf4kO8Am-G87WZOU9ptifPSqbxptGKjskbTDqEq3P_5GVdAIzzT9rg6Nwn2mOrXlT0FwL9tMBMpAjHyEob95VUp9VBXuhyDRSQskO8Am-G87WZOZOJJ3W9tMBMpAjHyEoxu8LyD9VBXuhVCOK7akO8Am-G87WZOeiN4cu9tMBMpAjHyEosFCYQEsAxoz3icssgE9rg6Nwn2mOrXCPLHED9tMBMpAjHyEokr8MN91IdGzPEv8J2D9rg6Nwn2mOrXCPLHED9tMBMpAjHyEobTDqEq1IdGzPHX9aX_9rg6Nwn2mOrXFaKC-B9tMBMpAjHyEoq4hoRoWNBp2ZC8uuHfkO8Am-G87WZOhVHBnUWpRMjBliVoN8WXeR8GXD0EpJkLuzFFBqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTLcWNCmdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-LcWNCmZTsYQTEaX8w-LcWNCmyRWR9jVIYRzlLcWNCm2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZO6CP-TnWpRMjBliVoN8WXeR8GUTlYuWNXsdkGkO8Am-G87WZOCPLHEDWpRMjBliVoN8Ku5yQBsAxoz3haSs8m9rg6Nwn2mOrXU9ptifWpRMjBliVoN8EoxbrCXD0EpJ6Tbr9OkO8Am-G87WZOn0ix4MPSqbxpIl6V2jsFCYQE9VBXuhGDAbnxkO8Am-G87WZODAxIEzWZQzAijxquEIKu5yQBsAxoz3GMoCkYkO8Am-G87WZOmavva4WpRMjBjU8jWyHnnLsUqPX8TtKD7D5pkO8Am-G87WZOmavva4WpRMjBjU8jWy7MEdFEqPX8Tta6CbzMkO8Am-G87WZOSajD2APSqbxpPiAwX5WXeR8G-UPHNo7O7u-LkO8Am-G87WZOFaKC-BPSqbxpPiAwX5q4hoRo-UPHNo8IuCImkO8Am-G87WZONB-GvjWZQzAiDgraE1HnnLsUcGJje2O9pHGAkO8Am-G87WZOoIL1JuEphGNz_BOZrpBaa_eU3P_5GV4vZN0fkO8Am-G87WZOoIL1JuEphGNz_BOZrpWXeR8G3P_5GVgvL1tlkO8Am-G87WZO5UKSbgWZQzAiOylM9YHnnLsUcGJje2vAO_JqkO8Am-G87WZOPZVFLRWZQzAiyaLqa7WXeR8GDivhrxfJw2lUkO8Am-G87WZOV9WzKdPSqbxplGpTmaHnnLsUUTlYuWDYuYmXIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162,170,178,186,194,202,210,218,258,266,274,282,290,298,306,314,322,330,338,346,354,362,370",
     "at": [
      "23-30",
@@ -3948,24 +6724,24 @@
      "95-102",
      "103-110",
      "111-118",
-     "119-126",
-     "127-134",
-     "135-142",
-     "151-158",
-     "167-174",
-     "175-182",
-     "183-190",
-     "191-198",
-     "199-206",
-     "215-222",
+     "120-127",
+     "128-135",
+     "136-143",
+     "152-159",
+     "168-175",
+     "176-183",
+     "184-191",
+     "192-199",
+     "200-207",
+     "216-223",
      "263-270",
      "279-286",
      "311-318",
      "351-358"
     ],
     "other": {
-     "ab-3": "143-150,159-166,207-214,255-262,271-278,287-310,319-326,335-350,359-366",
-     "ohne-kind": "327-334,367-374"
+     "ab-3": "145-151,161-167,209-215,255-262,271-278,287-310,319-326,335-350,361-368",
+     "ohne-kind": "327-334,369-374"
     },
     "details": {
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini/27-1545": "_riNw9il",
@@ -3984,39 +6760,35 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-1-2-Jahre/27-1336": "RXkPDEOi",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-15-25-Jahre/27-1526": "D7QnNlNB",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-von-4-6-Jahren/27-1579": "5WBrbALL",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-2-3-Jahre/27-1527": "LVOdPis8",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-2-3-Jahre/27-1527": "isd7Kmhu",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-ab-3-Jahren/27-1480": "D21h6GKf",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-8-Monate-15-Jahre/27-1516": "MJf_F0t_",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-1-Jahr-25-Jahre/27-1517": "JU4bqiz_",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-8-Monate-bis-15-Jahre/27-1563": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1372": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1373": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-von-4-6-Jahren/27-1575": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-von-2-3-Jahren/27-1490": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Kind-Yoga-Kinder-ab-4-Jahren/27-2260": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1374": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-ab-3-Jahren/27-1491": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-112-3-Jahre/27-1314": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-ab-3-Jahren/27-1578": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Eltern-und-Kinder-ab-3-Jahren/27-2400": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Eltern-und-Kinder-ab-3-Jahren/27-2401": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-15-3-Jahre/27-1338": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-von-4-6-Jahren/27-1581": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternabend-Sauberkeitsentwicklung-Mein-Kind-wird-trocken/27-2262": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Workshop-fuer-Eltern-und-Kinder-ab-3-Jahre/27-1931": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Workshop-fuer-Eltern-und-Kinder-ab-3-Jahre/27-1932": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kunst-zu-zweit-Diptychon/27-2263": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Schrottroboter-bauen/27-2175": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternabend-Sauberkeitsentwicklung-Fruehkindliche-Sexualitaet/27-2269": "fehlt"
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-1-Jahr-25-Jahre/27-1517": "cs9Y4ML7",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Turnloewen-Mini-8-Monate-bis-15-Jahre/27-1563": "1xQYQdVW",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1372": "j2FZI-J3",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1373": "VmmyqnnY",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-von-4-6-Jahren/27-1575": "9tudihZK",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-von-2-3-Jahren/27-1490": "xhgdZQPP",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Eltern-Kind-Yoga-Kinder-ab-4-Jahren/27-2260": "rDzLqjfq",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung/27-1374": "bk7R6Le5",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-fuer-Eltern-und-Kinder-ab-3-Jahren/27-1491": "gpNpMcwX",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-112-3-Jahre/27-1314": "gNM-_JJ4",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-ab-3-Jahren/27-1578": "TQ485rGV",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Eltern-und-Kinder-ab-3-Jahren/27-2400": "VsBAje-X",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Eltern-und-Kinder-ab-3-Jahren/27-2401": "VHNXct5c",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Spiel-und-Bewegung-Kinder-15-3-Jahre/27-1338": "C7LmqMdy",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Yogaloewen-Eltern-und-Kinder-von-4-6-Jahren/27-1581": "qXWzaHTU",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternabend-Sauberkeitsentwicklung-Mein-Kind-wird-trocken/27-2262": "PpKTyO6K",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Workshop-fuer-Eltern-und-Kinder-ab-3-Jahre/27-1931": "2skqX2HI",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kreativer-Tanz-Workshop-fuer-Eltern-und-Kinder-ab-3-Jahre/27-1932": "6ZNzy0f8",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Kunst-zu-zweit-Diptychon/27-2263": "VBj0BS1n",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Schrottroboter-bauen/27-2175": "lRmNFsfB",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternabend-Sauberkeitsentwicklung-Fruehkindliche-Sexualitaet/27-2269": "XDFbPZLW"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074",
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2",
    "list": {
     "pages": 2
-   },
-   "detailsFailing": {
-    "reason": "Kurs ohne Ende trotz Detailseiten: „Mi 10:45 · Turnlöwen Mini (8 Monate–1,5 Jahre)“ – und 6 weitere",
-    "since": "2026-12-28T23:04:11+01:00"
    }
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/135": {
@@ -4042,8 +6814,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "frei",
-      "note": "4 Plätze frei"
+      "status": "warteliste",
+      "note": "schon voll, Warteliste möglich"
      },
      "schedule": {
       "kind": "dates",
@@ -4438,15 +7210,15 @@
      }
     }
    ],
-   "inputHash": "78ab1cd98909ea6d891e640c33ee0767c7fb18b579b115af983c0fc38f261bf7",
+   "inputHash": "5fcf91e3bffe022d2ac057c23925d6bf0065e829605ac5fee0c6bdd58b214b36",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",
     "excerpt": "c3e1bd853800a9af",
-    "lines": "FtN_3dwB7KFTVsyZXwdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-VsyZXwZTsYQTEaX8w-VsyZXwyRWR9jVIYRzlVsyZXw2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOxhi83UWpRMjBJLc_TbVImOzB9VBXuhVzIhx0kO8Am-G87WZO-POkzHWpRMjBJLc_TbPMoAw69VBXuhBSmlQu9rg6Nwn2mOrXQEDvWt55JwR9etdE2cq3ugtNWNBp2Z41GiPu9rg6Nwn2mOrX2Tqeqp55JwR9etdE2co5UNjxWNBp2ZJ-Zoh9mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "lines": "FtN_3dwB7KFTVsyZXwdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-VsyZXwZTsYQTEaX8w-VsyZXwyRWR9jVIYRzlVsyZXw2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSA9rg6Nwn2mOrXxhi83UWpRMjBJLc_TbVImOzB9VBXuhVzIhx0kO8Am-G87WZO-POkzHWpRMjBJLc_TbPMoAw69VBXuhBSmlQu9rg6Nwn2mOrXQEDvWt55JwR9etdE2cq3ugtNWNBp2Z41GiPu9rg6Nwn2mOrX2Tqeqp55JwR9etdE2co5UNjxWNBp2ZJ-Zoh9mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50",
     "at": [
      "23-30",
@@ -4455,13 +7227,13 @@
      "47-54"
     ],
     "details": {
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-ab-7-Monaten/27-1427": "B8fL5Ztu",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-ab-7-Monaten/27-1427": "UsHpScQH",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-ab-1-Jahr/27-1428": "C9TFD6My",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-Kinder-ab-8-Monate-1-Jahr/27-1470": "7yoRFtgW",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Musikloewen-Kinder-1-2-Jahre/27-1471": "5t9jDcDg"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kategorie/143": {
    "events": [
@@ -5245,18 +8017,6 @@
        },
        {
         "start": "2027-02-20T10:00"
-       },
-       {
-        "start": "2027-03-20T10:00"
-       },
-       {
-        "start": "2027-04-17T10:00"
-       },
-       {
-        "start": "2027-05-22T10:00"
-       },
-       {
-        "start": "2027-06-19T10:00"
        }
       ]
      }
@@ -5292,13 +8052,13 @@
      }
     }
    ],
-   "inputHash": "98c8d156b1e6239b0db90ff8a5aded273f49943fe175c284a72b6ecc60ace537",
+   "inputHash": "adfd5e55b245968e5ae2b1985fe7b2c9ee56a03c15d256e371558889ae08f9be",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T09:47:04+01:00",
+   "changedAt": "2026-12-30T09:47:04+01:00",
    "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
+    "whole": "2026-12-30T09:47:04+01:00",
     "excerpt": "b93ed3376d9d9dd9",
     "lines": "_dBuWRwB7KFTqk10nAdM3b7v4E0kxSnKknuyEaX8w-ZTsYQTEaX8w-qk10nAZTsYQTEaX8w-qk10nAyRWR9jVIYRzlqk10nA2zaJrX1PhdNnq8r8gtDZX9anMPslkSMYylSAkO8Am-G87WZOYrIzbS9tMBMpXtFFWzb95VUpXD0EpJnh2waNkO8Am-G87WZOiFyMWC9tMBMpXtFFWzHnnLsUWNBp2ZtMGEONkO8Am-G87WZOhv4LSDWpRMjBJLc_Tbq3ugtNsAxoz3QPTS0QkO8Am-G87WZODDNng_aJkhc7FLJMdbPMoAw6XD0EpJzGVCz4kO8Am-G87WZOYrIzbS9tMBMpAjHyEoq3ugtN3P_5GVJTPK2i9rg6Nwn2mOrXiFyMWC9tMBMpAjHyEoAy4hsz9QsUzrlTgyfDkO8Am-G87WZOVVFjy49tMBMpzNGJRzq3ugtNXD0EpJPO3odBkO8Am-G87WZO7ImqEQaJkhc75zQO9mPMoAw6XD0EpJlIvDxgkO8Am-G87WZOSaz98W55JwR9FpFW2BjWlQrz9VBXuhFYyjiTkO8Am-G87WZONGyZ3455JwR9FpFW2BbTDqEq9VBXuhz9Z9xCkO8Am-G87WZORvjyen9tMBMplLCn1Vb95VUpXD0EpJWxb_dykO8Am-G87WZO7ImqEQaJkhc73gEotdPMoAw6XD0EpJ6GEVIikO8Am-G87WZOiLBs_DWpRMjBxZg3uzPMoAw6sAxoz3eJPlI9kO8Am-G87WZOZT49F0WpRMjBxZg3uzL68GqNXD0EpJ_LVKdfkO8Am-G87WZOVVFjy4WpRMjB1FZlfkq3ugtNsAxoz3W_0JokkO8Am-G87WZO7ImqEQaJkhc7tOIdhfPMoAw6XD0EpJjnyQUxkO8Am-G87WZO0tkmHf9tMBMpXO6xB_q3ugtNXD0EpJ73QBzNkO8Am-G87WZOg068dgWpRMjBAeE6e6q3ugtNsAxoz3GQOdJikO8Am-G87WZO7ImqEQaJkhc7Ubq-FAPMoAw6XD0EpJfSkppp9rg6Nwn2mOrXxq2bcRaJkhc7jBrr9fPMoAw6UTlYuWAA1nU7kO8Am-G87WZO7ILMl09tMBMprePJ5qq3ugtN3P_5GVb303AwkO8Am-G87WZO7ImqEQaJkhc7i9pbqFPMoAw6WNBp2ZAzPVJwkO8Am-G87WZO7ImqEQaJkhc7ZFtT1SPMoAw6XD0EpJWpwEYqmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
     "days": "26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162,170,178,186,194,202",
@@ -5310,11 +8070,11 @@
      "55-62",
      "63-70",
      "87-94",
-     "79-86,111-118,143-150,167-174,191-206",
-     "175-182"
+     "79-86,111-118,145-152,169-176,193-206",
+     "176-183"
     ],
     "other": {
-     "ohne-kind": "71-78,95-110,119-142,151-166,183-190"
+     "ohne-kind": "71-78,95-110,119-126,129-144,153-168,185-192"
     },
     "details": {
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Elternstart-NRW-Offener-Treff-Elterncaf/27-1005": "2dFCZaWm",
@@ -5337,12 +8097,13 @@
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Gesunde-Fruehstuecksalternativen/27-1748": "IDC7Dr0Z",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814": "BXjONbWO",
      "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Waldscouts/27-2268": "l55ibZhf",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Zurueck-in-den-Job/27-1955": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.1": "fehlt",
-     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.2": "fehlt"
-    }
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Themenfruehstueck-Zurueck-in-den-Job/27-1955": "VxpeyWrz",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.1": "3UtvQZw2",
+     "https://www.drk-bildung-duesseldorf.de/kurse/eltern-kind-angebote/kurs/Vaeter-im-Viertel-Offener-Treff-fuer-Vaeter-und-Kinder-bis-zu-3-Jahren/27-1814.2": "k0CE0IaO"
+    },
+    "doubts": 1
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   },
   "seite:https://www.drk-bildung-duesseldorf.de/kurse/familienbildung/kategorie/142": {
    "events": [
@@ -5594,7 +8355,7 @@
    "inputHash": "f409887690eab4402d7464d82ffaf90900c9aec2e586ccb0b3d9030b7e3a2298",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
+   "checkedAt": "2026-12-30T09:47:04+01:00",
    "changedAt": "2026-12-28T23:04:11+01:00",
    "read": {
     "whole": "2026-12-29T03:29:32+01:00",

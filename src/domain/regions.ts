@@ -1,7 +1,7 @@
 /**
  * Regionen des Katalogs (Plan 0031, E1; ADR 0025) und die Netze, zu denen sie gehören (Plan 0039, E1; ADR 0032).
  * Jeder Katalog-Eintrag nennt seine `region`; das Schema prüft die Orte gegen deren bbox. Seit Plan 0036 (ADR 0029)
- * gibt es Nürnberg und Fürth, seit Plan 0039 Düsseldorf, seit Plan 0084 Oldenburg. Felder kommen erst, wenn etwas sie liest: `population`
+ * gibt es Nürnberg und Fürth, seit Plan 0039 Düsseldorf, seit Plan 0084 Oldenburg, seit Plan 0088 Potsdam. Felder kommen erst, wenn etwas sie liest: `population`
  * sortiert die Stadt-Kacheln des Onboardings (Plan 0033, E5; Nachtrag ADR 0025), `kreis` ist das Startgebiet der
  * Wegzeit (`scripts/transit/table.ts`), `territory` das Gebiet fürs Entdecken (Plan 0050, S2c).
  *
@@ -13,7 +13,7 @@
  */
 import { type BBox, type GeoPoint, NUERNBERG_BBOX } from "./geo.ts";
 
-export const NETWORK_IDS = ["vgn", "vrr", "oldenburg"] as const;
+export const NETWORK_IDS = ["vgn", "vrr", "oldenburg", "potsdam"] as const;
 export type NetworkId = (typeof NETWORK_IDS)[number];
 
 /** Namensnennung des Fahrplans; geht mit dem Auszug (`scripts/pipeline/lib/gtfs.ts`) */
@@ -32,7 +32,7 @@ export interface Network {
   /** Gültigkeitsbereich: Standort, Kartenmitte, gespeicherter Punkt, Steige des Auszugs */
   bbox: BBox;
   /** Schulferien und Feiertage (ISO 3166-2) */
-  holidays: "DE-BY" | "DE-NW" | "DE-NI";
+  holidays: "DE-BY" | "DE-NW" | "DE-NI" | "DE-BB";
   transitSource: TransitAttribution;
   /**
    * Steht es in Onboarding, Auswahl und Texten (Plan 0078, E7)? Daten und Güte laufen schon vorher. Ein Startpunkt oder
@@ -48,6 +48,12 @@ export const VRR_BBOX = { minLat: 51.08, maxLat: 51.4, minLon: 6.62, maxLon: 7.0
 
 /** Stadt Oldenburg plus etwa 3 km Rand: Startpunkte im Netz `oldenburg` und Zuschnitt des Fahrplanauszugs (Plan 0084, E1) */
 export const OLDENBURG_NETWORK_BBOX = { minLat: 53.05, maxLat: 53.24, minLon: 8.08, maxLon: 8.36 } as const;
+
+/**
+ * Stadt Potsdam plus etwa 3 km Rand: Startpunkte im Netz `potsdam` und Zuschnitt des Fahrplanauszugs (Plan 0088, E1).
+ * Reicht bis Wannsee, Kladow und Kleinmachnow
+ */
+export const POTSDAM_NETWORK_BBOX = { minLat: 52.31, maxLat: 52.55, minLon: 12.83, maxLon: 13.22 } as const;
 
 /** Quelle aller Netze ohne eigenen Verbund-Feed (`feedOf` in `scripts/pipeline/lib/gtfs.ts`; ADR 0056) */
 const GTFS_DE: TransitAttribution = {
@@ -95,6 +101,15 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
     // Schlossplatz
     home: { lat: 53.137, lon: 8.216 },
     holidays: "DE-NI",
+    transitSource: GTFS_DE,
+  },
+  potsdam: {
+    isPublic: false,
+    area: "von Potsdam",
+    bbox: POTSDAM_NETWORK_BBOX,
+    // Alter Markt
+    home: { lat: 52.396, lon: 13.061 },
+    holidays: "DE-BB",
     transitSource: GTFS_DE,
   },
 };
@@ -147,7 +162,7 @@ export function territoryStatus(
  * damit ein Anbieter, den beide Suchen finden, der spezifischeren Region gehört (ADR 0029, Punkt 2; Test in
  * `regions.test.ts`). Die Kacheln sortieren unabhängig davon nach Einwohnern.
  */
-export const REGION_IDS = ["fuerth", "nuernberg", "duesseldorf", "oldenburg"] as const;
+export const REGION_IDS = ["fuerth", "nuernberg", "duesseldorf", "oldenburg", "potsdam"] as const;
 export type RegionId = (typeof REGION_IDS)[number];
 
 /**
@@ -168,6 +183,12 @@ const DUESSELDORF_BBOX = { minLat: 51.12, maxLat: 51.36, minLon: 6.68, maxLon: 6
  * gerundet. Randorte des Umlands schließt `territory` aus (Plan 0084, E1).
  */
 const OLDENBURG_BBOX = { minLat: 53.08, maxLat: 53.21, minLon: 8.125, maxLon: 8.315 } as const;
+
+/**
+ * Stadtgrenze Potsdam (OSM-Relation 62369, Overpass 2026-12-30: lat 52,3420–52,5147, lon 12,8868–13,1682), nach außen
+ * gerundet. Enthält Teile von Berlin (Kladow), Werder und Nuthetal; die schließt `territory` aus (Plan 0088, E1).
+ */
+const POTSDAM_BBOX = { minLat: 52.34, maxLat: 52.52, minLon: 12.88, maxLon: 13.17 } as const;
 
 export const REGIONS: Record<RegionId, Region> = {
   // 131 712 Einwohner am 31.12.2023, Fortschreibung auf Basis Zensus 2022: Bayerisches Landesamt für Statistik,
@@ -219,6 +240,18 @@ export const REGIONS: Record<RegionId, Region> = {
     network: "oldenburg",
     // nur die Stadt: Der Landkreis Oldenburg (Hatten, Wardenburg …) hat bei Nominatim ein `county`, die Stadt keins
     territory: { label: "Stadt Oldenburg (Oldb)", municipalities: ["Oldenburg"] },
+  },
+  // 184 754 Einwohner am 31.12.2024, 185 137 am 31.12.2025: Amt für Statistik Berlin-Brandenburg, Statistischer Bericht
+  // A I 4 / A V 2 – j / 25 (Juni 2026), Tabelle 2, Potsdam (12054000); beides gerundet 185 000 (abgerufen 2026-12-30)
+  potsdam: {
+    name: "Potsdam",
+    bbox: POTSDAM_BBOX,
+    population: 185_000,
+    kreis: "12054",
+    network: "potsdam",
+    // nur die Stadt samt ihrer Ortsteile (Nominatim: `village` Groß Glienicke, aber `city` Potsdam); das Umland und
+    // Berlin haben eine andere Gemeinde
+    territory: { label: "Stadt Potsdam", municipalities: ["Potsdam"] },
   },
 };
 

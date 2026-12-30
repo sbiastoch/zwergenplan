@@ -20,10 +20,14 @@ describe("unser Gebiet in Anschriften (Plan 0086, E1)", () => {
     ["90513", true],
     ["40599", true],
     ["26121", true],
+    ["14467", true],
+    ["14482", true],
     ["91052", false],
     ["91126", false],
     ["40878", false],
     ["26180", false],
+    ["14109", false],
+    ["14542", false],
   ])("Postleitzahl %s: %s", (code, expected) => {
     expect(isOurCode(code)).toBe(expected);
   });

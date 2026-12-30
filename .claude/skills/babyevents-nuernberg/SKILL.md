@@ -193,7 +193,7 @@ Eine neue Region ist ein eigener Plan (Muster: Plan 0084 Oldenburg, ADR 0029, AD
 1. **`src/domain/regions.ts`, Region:** ID in `REGION_IDS` (spezifischere Region vor der umfassenden, in dieser Reihenfolge läuft das Entdecken) und Eintrag in `REGIONS` mit bbox (in der bbox des Netzes), Einwohnern mit Quelle, `kreis` und `territory` (Gebiet fürs Entdecken: Gemeinden und Kreise laut Nominatim, Label für den Prompt; Plan 0050, S2c).
 2. **`src/domain/regions.ts`, Netz** (nur außerhalb der bestehenden Netze): ID in `NETWORK_IDS` und Eintrag in `NETWORKS` mit bbox, Ferienland (`holidays`, bei einem neuen Land auch im Typ), `isPublic: false` und `transitSource: GTFS_DE`. Die Quelle des Fahrplans ist dann von selbst gtfs.de (`feedOf`), ein Fixture-Fahrplan ist nicht nötig.
 3. **`src/domain/districts.ts`:** Stadtteile mit der Overpass-Abfrage aus dem Dateikopf, IDs `<region>-<name>`, Namen über alle Regionen eindeutig.
-4. **`scripts/pipeline/lib/discover-pages.ts`:** Postleitzahlen in `PLZ_AREA`.
+4. **Postleitzahlen:** das Umland in `PLZ_AREA` (`scripts/pipeline/lib/discover-pages.ts`), das eigene Gebiet in `POSTCODES` (`scripts/pipeline/lib/our-area.ts`); zählt ein Landkreis dazu, dort auch seine Gemeinden in `COUNTY_TOWNS`.
 5. **`scripts/pipeline/lib/discover-sources.ts`:** Quellen in `DISCOVER_SOURCES`.
 6. **Texte** der Region.
 7. **Erzeugen und prüfen:**

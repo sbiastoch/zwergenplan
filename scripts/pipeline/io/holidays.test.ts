@@ -35,6 +35,7 @@ describe("freeDaysIn: Land des Netzes in Abruf und Cache (Plan 0078)", () => {
     ["vgn", "DE-BY"],
     ["vrr", "DE-NW"],
     ["oldenburg", "DE-NI"],
+    ["potsdam", "DE-BB"],
   ] as const)("%s fragt %s, legt je Land ab und liest den alten Cache nicht", async (network, land) => {
     writeCache("holidays-2026.json", { fetchedAt: Date.now(), entries: [{ startDate: "falsch" }] });
     const days = await freeDaysIn(network)("2026-11-01", "2026-11-30");

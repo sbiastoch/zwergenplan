@@ -18,7 +18,7 @@ import {
   setTextScaleRelayout,
 } from "./mobile-ux.ts";
 import { dataMeta } from "./real-data.ts";
-import { clsFrom, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
+import { clsFrom, LCP_BUDGET_MS, observeVitals, readVitals, throttleMobile } from "./vitals.ts";
 
 async function openAtDataTime(page: Page): Promise<{ offers: number }> {
   const meta = await dataMeta(page);
@@ -189,7 +189,7 @@ test("LCP und CLS bleiben mit echten Daten im Budget", { tag: "@vitals" }, async
   await page.waitForTimeout(500);
   const vitals = await readVitals(page);
   console.warn(`[perf] smoke | Start | LCP (ms) ${Math.round(vitals.lcp)}`);
-  expect(vitals.lcp, "LCP (ms)").toBeLessThan(2500);
+  expect(vitals.lcp, "LCP (ms)").toBeLessThan(LCP_BUDGET_MS);
   const { cls, detail } = clsFrom(vitals);
   expect(cls, `CLS\n${detail}`).toBeLessThan(0.05);
 });
@@ -238,7 +238,7 @@ test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im B
   console.warn(
     `[perf] smoke | Wegzeit gespeichert | LCP (ms) ${vitals.lcp} | wegzeit.json fertig (ms) ${Math.round(tableEnd)}`,
   );
-  expect(vitals.lcp, "LCP (ms)").toBeLessThan(2500);
+  expect(vitals.lcp, "LCP (ms)").toBeLessThan(LCP_BUDGET_MS);
   const { cls, detail } = clsFrom(vitals);
   expect(cls, `CLS\n${detail}`).toBeLessThan(0.05);
 });
@@ -246,7 +246,8 @@ test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im B
 /**
  * LCP und CLS mit Service Worker (Plan 0011, E6): erster Besuch (Registrierung nach `load`, Precache) und zweiter
  * Besuch (Navigation über den Service Worker, Schale und Assets aus dem Cache, Daten aus dem Netz). Ein Rot wird an der
- * Ursache behoben (spätere Registrierung, kleinere Precache-Liste), nie mit einer höheren Schwelle.
+ * Ursache behoben (spätere Registrierung, kleinere Precache-Liste). Die Grenze steht in vitals.ts; über sie
+ * entscheidet nur der Nutzer (zuletzt 2026-12-30).
  */
 test.describe("mit Service Worker (Plan 0011)", () => {
   test.use({ serviceWorkers: "allow" });
@@ -270,7 +271,7 @@ test.describe("mit Service Worker (Plan 0011)", () => {
       await page.waitForTimeout(500);
       const vitals = await readVitals(page);
       console.warn(`[perf] smoke | Service Worker, ${visit} Besuch | LCP (ms) ${Math.round(vitals.lcp)}`);
-      expect(vitals.lcp, `LCP (ms), ${visit} Besuch`).toBeLessThan(2500);
+      expect(vitals.lcp, `LCP (ms), ${visit} Besuch`).toBeLessThan(LCP_BUDGET_MS);
       const { cls, detail } = clsFrom(vitals);
       expect(cls, `CLS, ${visit} Besuch\n${detail}`).toBeLessThan(0.05);
       // erst mit aktivem Service Worker zum zweiten Besuch

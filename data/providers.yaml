@@ -6084,3 +6084,494 @@
       address: Alter Postweg 1, 26133 Oldenburg
       district: Kreyenbrück
       geo: { lat: 53.0998245, lon: 8.2082212 }
+- id: awo-familientreff-krabbelkaefer-babelsberg
+  publicId: zqj1yd1q
+  role: anbieter
+  region: potsdam
+  name: AWO Familientreff Krabbelkäfer Babelsberg
+  url: https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/
+  programme:
+    - url: https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Krabbelgruppe: https://awo-potsdam.de/de/standort/familientreff-krabbelkaefer-babelsberg/ – Der Familientreff bietet eine offene Krabbelgruppe für Kinder von 0 bis 12 Monaten in der Pasteurstraße 26 in Potsdam-Babelsberg an und nennt konkrete Termine am Montag und Mittwoch."
+  age:
+    minMonths: 0
+    maxMonths: 12
+  venues:
+    - id: awo-familientreff-krabbelkaefer-babelsberg
+      name: AWO Familientreff Krabbelkäfer Babelsberg
+      address: Pasteurstrasse 26, 14482 Potsdam
+      district: Babelsberg Nord
+      geo: { lat: 52.3967326, lon: 13.1010083 }
+- id: schwimmschule-kugelfisch
+  publicId: i01aphdi
+  role: anbieter
+  region: potsdam
+  name: Schwimmschule Kugelfisch
+  url: https://www.schwimmschule-kugelfisch.de/
+  programme:
+    - url: https://www.schwimmschule-kugelfisch.de/kursplan/
+      kind: html
+      use: termine
+    - url: https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/
+      kind: html
+      use: termine
+    - url: https://www.schwimmschule-kugelfisch.de/
+      kind: html
+      use: verfuegbarkeit
+    - url: https://www.schwimmschule-kugelfisch.de/anmeldung/
+      kind: html
+      use: info
+  availability:
+    shown: teilweise
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Krabbelgruppe: https://schwimmschule-kugelfisch.de/kurse – Die Schwimmschule bietet in Potsdam selbst Babyschwimmen ab 3,5 Monaten mit je einem Elternteil an, dazu Eltern-Kind-Schwimmen ab 1 Jahr und Eltern-Kind-Turnen ab 2 Jahren, und hat einen Kursplan mit Wochentagen und Uhrzeiten veröffentlicht."
+  age:
+    minMonths: 3
+    maxMonths: 60
+  venues:
+    - id: schwimmschule-kugelfisch
+      name: Schwimmschule Kugelfisch
+      address: Heinrich-von-Kleist-Str. 39, 14482 Potsdam
+      district: Babelsberg Süd
+      geo: { lat: 52.3855458, lon: 13.0975025 }
+    - id: schwimmschule-kugelfisch-2
+      name: Turnhalle Kurfürstenstraße
+      address: Kurfürstenstraße 48, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.4049569, lon: 13.0641459 }
+- id: bornimer-sc-e-v
+  publicId: kf4s6rpt
+  role: anbieter
+  region: potsdam
+  name: Bornimer SC e.V.
+  url: https://www.bornimer-sc.de/
+  programme:
+    - url: https://www.bornimer-sc.de/eltern-kind-sport/
+      kind: html
+      render: browser
+      use: termine
+    - url: https://www.bornimer-sc.de/schnupperkurse-potsdam/
+      kind: html
+      render: browser
+      use: termine
+    - url: https://www.bornimer-sc.de/ferienkalender/
+      kind: html
+      use: info
+  availability:
+    shown: teilweise
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:PEKiP: https://www.bornimer-sc.de/pekip-potsdam/ – Der Verein bietet selbst Eltern-Kind-Sport für Kinder von 1,5 bis 3 Jahren mit Eltern in mehreren Potsdamer Ortsteilen an, mit Kursplan auf der Website."
+  age:
+    minMonths: 18
+    maxMonths: 36
+  venues:
+    - id: bornimer-sc-e-v
+      name: Trainingszentrum Bornim
+      address: Potsdamer Str. 95, 14469 Potsdam
+      district: Bornim
+      geo: { lat: 52.4231067, lon: 13.0013497 }
+    - id: bornimer-sc-e-v-in-der-feldmark-28
+      name: Grundschule Golm
+      address: In der Feldmark 28, 14476 Potsdam
+      geo: { lat: 52.4121027, lon: 12.981577 }
+    - id: bornimer-sc-e-v-karl-foerster-schule
+      name: Karl-Förster-Schule
+      address: Kirschallee 172, 14469 Potsdam
+      district: Bornstedter Feld
+      geo: { lat: 52.4153691, lon: 13.0342526 }
+    - id: bornimer-sc-e-v-konrad-zuse-ring-4
+      name: Fröbel-Kita am Jungfernsee
+      address: Konrad-Zuse-Ring 4, 14469 Potsdam
+      district: Nauener Vorstadt
+      geo: { lat: 52.432468, lon: 13.0559762 }
+- id: pinguin-schwimmschule-sc-potsdam
+  publicId: c31ioi3d
+  role: anbieter
+  region: potsdam
+  name: Pinguin Schwimmschule SC Potsdam
+  url: https://www.sc-potsdam.de/schwimmschule/
+  programme:
+    - url: https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/
+      kind: html
+      use: termine
+    - url: https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/
+      kind: html
+      use: termine
+    - url: https://www.sc-potsdam.de/schwimmschule/schwimmangebote/
+      kind: html
+      use: info
+    - url: https://www.sc-potsdam.de/schwimmschule/2026/08/10/jetzt-neu-voranmeldung-schwimmkurs-online/
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Babyschwimmen: https://www.sc-potsdam.de/schwimmschule/schwimmangebote/ – Die Pinguin Schwimmschule bietet in Potsdam-Bornstedt Babyschwimmen ab 10 Wochen und Kleinkinderschwimmen ab 1 Jahr an, ein Elternteil ist mit im Wasser, und die Zeiten stehen in einem Wochenplan (PDF) und auf der Babyschwimmen-Seite."
+  age:
+    minMonths: 2
+    maxMonths: 54
+  venues:
+    - id: pinguin-schwimmschule-sc-potsdam
+      name: Schwimmschule Pinguin
+      address: Erich-Mendelsohn-Allee 87, 14469 Potsdam
+      district: Bornstedter Feld
+      geo: { lat: 52.4206798, lon: 13.0456894 }
+- id: treffpunkt-freizeit
+  publicId: nrjsetlc
+  role: anbieter
+  region: potsdam
+  name: Treffpunkt Freizeit
+  url: https://www.treffpunktfreizeit.de/
+  programme:
+    - url: https://www.treffpunktfreizeit.de/kurse/eltern-kind-angebote/
+      kind: html
+      use: termine
+      detail: https://www.treffpunktfreizeit.de/angebote/
+      hint: TURNFLUMMIS-Kurse weglassen (eigener Anbieter), GESCHWISTERsport behalten. Die Liste nennt je Kurs nur den nächsten Termin, der Rhythmus steht auf der Kursseite.
+    - url: https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Krabbelgruppe: https://treffpunktfreizeit.de/kurse/eltern-kind-angebote/ – Treffpunkt Freizeit in Potsdam führt selbst Angebote für Eltern mit Kleinkindern durch, darunter Krabbel-Treff (bis 2 Jahre), PEKiP, Känguru-Tanzen mit Baby, MAMA Workout und Turnflummis MINIsport, und veröffentlicht die Termine mit Datum in der Rubrik Eltern-Kind-Angebote."
+    - "Kalender, 7- und 30-Tage-Vorschau zeigen dieselben Kurse noch einmal und sind deshalb keine Programmseiten. Winterspielplätze (Januar und Februar, sonntags) gelten ab 4 Jahren."
+  venues:
+    - id: treffpunkt-freizeit
+      name: Treffpunkt Freizeit
+      address: Am Neuen Garten 64, 14469 Potsdam
+      district: Nauener Vorstadt
+      geo: { lat: 52.407563, lon: 13.0653578 }
+- id: potsdam-bewegt-e-v
+  publicId: y3q61fuz
+  role: anbieter
+  region: potsdam
+  name: Potsdam bewegt e.V.
+  url: https://potsdam-bewegt.de/
+  programme:
+    - url: https://potsdam-bewegt.de/eltern-kind-turnen/
+      kind: html
+      use: termine
+    - url: https://potsdam-bewegt.de/kontakt.html
+      kind: html
+      use: info
+  availability:
+    shown: ja
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Eltern-Kind-Turnen: https://potsdam-bewegt.de/eltern-kind-turnen/ – Der Verein bietet selbst Eltern-Kind-Turnen für Kinder ab 2 Jahren mit Mama oder Papa an, mit festen Zeiten und Platzstatus in Turnhallen in Potsdam-Eiche und der Innenstadt."
+  age:
+    minMonths: 24
+    maxMonths: 48
+  venues:
+    - id: potsdam-bewegt-e-v
+      name: Turnhalle der Ludwig-Renn-Grundschule (Eiche)
+      address: Kaiser-Friedrich-Straße 15, 14469 Potsdam
+      district: Eiche
+      geo: { lat: 52.4052931, lon: 12.9943195 }
+    - id: potsdam-bewegt-e-v-2
+      name: Turnhalle der Eisenhart-Grundschule (Innenstadt)
+      address: Kurfürstenstraße 51, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.404302, lon: 13.0615011 }
+    - id: potsdam-bewegt-e-v-3
+      name: Historische Sporthalle (Innenstadt)
+      address: Kurfürstenstraße 49, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.4046886, lon: 13.0634615 }
+- id: turnflummis-potsdam
+  publicId: t27jpjya
+  role: anbieter
+  region: potsdam
+  name: Turnflummis Potsdam
+  url: https://www.turnflummis-potsdam.de/
+  programme:
+    - url: https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27
+      kind: html
+      use: termine
+    - url: https://www.turnflummis-potsdam.de/
+      kind: html
+      use: termine
+    - url: https://www.turnflummis-potsdam.de/kursbeschreibung
+      kind: html
+      use: info
+  availability:
+    shown: ja
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Eltern-Kind-Turnen: https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27 – Turnflummis bieten eigenen Eltern-Kind-Sport an, darunter MINIsport für 10–30 Monate und KINDERsport für 2- und 3-Jährige mit Begleitperson, in der Sporthalle Treffpunkt Freizeit in Potsdam, und veröffentlichen Kurstermine."
+  age:
+    minMonths: 10
+    maxMonths: 95
+  venues:
+    - id: turnflummis-potsdam
+      name: Sporthalle Treffpunkt Freizeit
+      address: Am Neuen Garten 64, 14469 Potsdam
+      district: Nauener Vorstadt
+      geo: { lat: 52.407563, lon: 13.0653578 }
+    - id: turnflummis-potsdam-2
+      name: YOGAflummis Babelsberg
+      address: Tuchmacherstr. 17, 14482 Potsdam
+      district: Babelsberg Nord
+      geo: { lat: 52.3968811, lon: 13.0932352 }
+- id: geburtshaus-apfelbaum
+  publicId: 5tn3wovg
+  role: anbieter
+  region: potsdam
+  name: Geburtshaus Apfelbaum
+  url: https://www.geburtshaus-apfelbaum.de/
+  programme:
+    - url: https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/
+      kind: html
+      use: termine
+    - url: https://apfelbaum.hebamio.de/kursliste/10
+      kind: html
+      render: browser
+      use: termine
+      hint: Einträge mit „WARTELISTE“ im Titel sind Platzhalter ohne echte Termine, weglassen
+  availability:
+    shown: ja
+    how: "Hebamio je Kurs: 'Plätze vorhanden' / 'Noch wenige Plätze' / 'Ausgebucht', dazu 'Warteliste offen'"
+    system: Hebamio
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Babymassage: https://www.geburtshaus-apfelbaum.de/eltern-kind-kurse/ – Das Geburtshaus Apfelbaum in Potsdam bietet selbst Kurse für Eltern mit Baby an (Babymassage, PEKiP, SpielRaum nach Pikler, wöchentliche Still- und Babygruppen ab 0 Monaten) und veröffentlicht die Termine auf der Website und im Hebamio-Buchungssystem."
+    - "Hebamio-Kursliste 10 führt alle Kurse, auch die der Listen 11 (Babymassage), 12 (PEKiP) und 19 (SpielRaum)."
+    - "Die Still- und Babygruppen stehen auf drei Seiten mit kleinen Widersprüchen: 6–12 Monate 10 Uhr oder 9:45 Uhr, über 1 Jahr jeden oder nur den letzten Mittwoch. Katalogseite ist die, deren Angaben je zwei von drei Seiten teilen."
+  venues:
+    - id: geburtshaus-apfelbaum
+      name: Geburtshaus Apfelbaum
+      address: Tuchmacherstr. 17, 14482 Potsdam
+      district: Babelsberg Nord
+      geo: { lat: 52.3968811, lon: 13.0932352 }
+- id: song-singen-ohne-noten-susanna-glimmerveen
+  publicId: 4rl63z2t
+  role: anbieter
+  region: potsdam
+  name: SoNg – Singen ohne Noten (Susanna Glimmerveen)
+  url: https://song-potsdam.de/
+  programme:
+    - url: https://song-potsdam.de/kinderwagenchor
+      kind: html
+      use: termine
+    - url: https://song-potsdam.de/angebote
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Musikgarten: https://song-potsdam.de/kinderwagenchor – Im Kinderwagenchor singen Eltern mit ihren Babys donnerstags im Heidehaus in Potsdam-Babelsberg, und der nächste Kurs (7. Januar bis 4. März 2027) ist veröffentlicht."
+  venues:
+    - id: song-singen-ohne-noten-susanna-glimmerveen
+      name: Heidehaus
+      address: Großbeerenstraße 98a, 14482 Potsdam
+      district: Babelsberg Süd
+      geo: { lat: 52.3872306, lon: 13.1039618 }
+- id: awo-eltern-kind-zentrum-ekiz
+  publicId: 3c81jpql
+  role: anbieter
+  region: potsdam
+  name: AWO Eltern-Kind-Zentrum (EKiZ)
+  url: https://awo-potsdam.de/de/standort/eltern-kind-zentrum/
+  programme:
+    - url: https://awo-potsdam.de/de/standort/eltern-kind-zentrum/
+      kind: html
+      use: termine
+      hint: Krabbelgruppe im Familientreff Krabbelkäfer Babelsberg weglassen (eigener Anbieter)
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Familienzentrum: https://awo-potsdam.de/de/standort/eltern-kind-zentrum/ – Das AWO Eltern-Kind-Zentrum in Potsdam Am Stern führt selbst eine Eltern-Kind-Gruppe, einen offenen Kleinkindtreff sowie offene Familien-Spielenachmittage und Turnhallenzeiten durch und veröffentlicht dafür Termine mit Datum und Uhrzeit."
+  venues:
+    - id: awo-eltern-kind-zentrum-ekiz
+      name: AWO Eltern-Kind-Zentrum (EKiZ)
+      address: Röhrenstraße 6, 14480 Potsdam
+      district: Stern
+      geo: { lat: 52.3803692, lon: 13.131796 }
+- id: evangelische-kirchengemeinde-babelsberg
+  publicId: cw65fft4
+  role: anbieter
+  region: potsdam
+  name: Evangelische Kirchengemeinde Babelsberg
+  url: https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg
+  programme:
+    - url: https://www.evangelisch-in-potsdam.de/gemeinden/babelsberg/gemeindeleben/kinder-und-jugendliche
+      kind: html
+      use: termine
+      hint: Das Baby-Kirchenliedersingen ist für Eltern mit Babys bis 18 Monate
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Eltern-Kind-Gruppe Pfarrei: https://www.evangelisch-in-potsdam.de/fileadmin/sites/kirchenkreis-potsdam.de/Gemeinden/Babelsberg/PDF/Babelsberg_Feb_2026-web.pdf – Laut Gemeindeblatt lädt die Gemeinde freitags um 9:30 Uhr zum Singen für Eltern mit Babys bis 18 Monaten im Bethlehemsaal bzw. in der Friedrichskirche in Potsdam-Babelsberg ein, dazu kommt ein Eltern-Kind-Kreis."
+    - "Der Gemeindebrief hat jeden Monat eine neue Adresse; die Seite Kinder und Jugendliche nennt das Baby-Kirchenliedersingen dauerhaft (freitags 9:30 Uhr, Friedrichskirche)."
+  venues:
+    - id: evangelische-kirchengemeinde-babelsberg
+      name: Friedrichskirche
+      address: Weberplatz, 14482 Potsdam
+      district: Babelsberg Nord
+      geo: { lat: 52.3941265, lon: 13.0955921 }
+- id: buergerhaus-bornim
+  publicId: 536azl8f
+  role: anbieter
+  region: potsdam
+  name: Bürgerhaus Bornim
+  url: https://xn--brgerhaus-bornim-jzb.de/
+  programme:
+    - url: https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/
+      kind: html
+      use: termine
+    - url: https://xn--brgerhaus-bornim-jzb.de/angebote/
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Entdeckt 2026-12-30 über suche:Eltern-Kind-Gruppe Pfarrei: https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/ – Das Bürgerhaus Bornim bietet selbst montags um 10:30 Uhr eine offene Eltern-Kind-Gruppe für Kinder bis 1,5 Jahre an, in Potsdam-Bornim, mit Terminen im eigenen Veranstaltungskalender."
+  age:
+    minMonths: 0
+    maxMonths: 18
+  venues:
+    - id: buergerhaus-bornim
+      name: Bewegungsraum - Bürgerhaus Bornim
+      address: Potsdamer Str. 90, 14469 Potsdam
+      district: Bornim
+      geo: { lat: 52.4225634, lon: 13.0029862 }
+- id: baeder-potsdam
+  publicId: a42uyn9r
+  role: anbieter
+  region: potsdam
+  name: Bäder Potsdam (blu und Kiezbad Am Stern)
+  url: https://www.swp-potsdam.de/de/b%C3%A4der/kurse-und-schwimmschule/babyschwimmen-kiezbad/
+  programme:
+    - url: https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs
+      kind: html
+      use: termine
+      detail: https://blp-potsdam.ewv-shop.de/babyschwimmen-
+      hint: Alle Kurse dieser Liste finden im Kiezbad Am Stern statt. Zeitraum, Wochentag und Uhrzeit stehen auf der Kursseite.
+    - url: https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse
+      kind: html
+      use: termine
+      hint: Alle Kurse dieser Seite finden im Sport- und Freizeitbad blu statt
+    - url: https://www.swp-potsdam.de/de/b%C3%A4der/kurse-und-schwimmschule/babyschwimmen-kiezbad/
+      kind: html
+      use: info
+    - url: https://www.swp-potsdam.de/de/b%C3%A4der/kurse-und-schwimmschule/mini-kurs-f%C3%BCr-kinder/
+      kind: html
+      use: info
+  availability:
+    shown: ja
+    how: "Kursshop je Durchgang: 'n freie Plätze'"
+  verified: 2026-12-30
+  notes:
+    - "Klärfall des Entdeckens 2026-12-30 („Startseite leer“), von Hand geprüft: Termine stehen nur im Kursshop blp-potsdam.ewv-shop.de. Kein /llms.txt."
+  age:
+    minMonths: 3
+    maxMonths: 24
+  venues:
+    - id: baeder-potsdam
+      name: Kiezbad Am Stern
+      address: Newtonstraße 12, 14480 Potsdam
+      district: Stern
+      geo: { lat: 52.3767958, lon: 13.1323568 }
+      hint: Babyschwimmen 3–7 und 8–12 Monate
+    - id: baeder-potsdam-blu
+      name: Sport- und Freizeitbad blu
+      address: Brauhausberg 1, 14473 Potsdam
+      district: Hauptbahnhof und Brauhausberg Nord
+      geo: { lat: 52.3899464, lon: 13.0634422 }
+      hint: Mini-Kurs 1–2 Jahre
+- id: hebamme-potsdam
+  publicId: fkhmnzds
+  role: anbieter
+  region: potsdam
+  name: Hebamme Potsdam (Praxis Jägerallee)
+  url: https://www.hebamme-potsdam.de/
+  programme:
+    - url: https://www.hebamme-potsdam.de/kurs/pekip/
+      kind: html
+      use: termine
+  availability:
+    shown: unbekannt
+  verified: 2026-12-30
+  notes:
+    - "Klärfall des Entdeckens 2026-12-30 (Crawl-delay 20 s, dort höchstens 10 s), von Hand geprüft. Der Nachtlauf hält den Abstand ein, deshalb nur diese eine Seite. Kein /llms.txt."
+    - "PEKiP mit Babymassage-Anteil: neun Gruppen je Woche in Durchgängen zu 8 Terminen, 130 €. Die Seite nennt keinen Beginn der Durchgänge."
+  age:
+    minMonths: 0
+    maxMonths: 12
+  venues:
+    - id: hebamme-potsdam
+      name: Hebamme Potsdam
+      address: Jägerallee 26, 14469 Potsdam
+      district: Jägervorstadt
+      geo: { lat: 52.4054115, lon: 13.0533187 }
+- id: fabrik-potsdam
+  publicId: se2egrb7
+  role: anbieter
+  region: potsdam
+  name: fabrik Potsdam
+  url: https://fabrikpotsdam.de/kurse
+  programme:
+    - url: https://fabrikpotsdam.de/course/55
+      kind: html
+      use: termine
+    - url: https://fabrikpotsdam.de/kurse
+      kind: html
+      use: info
+  availability:
+    shown: ja
+    how: "Satz auf der Kursseite: 'Der Kurs ist momentan ausgebucht'"
+  verified: 2026-12-30
+  notes:
+    - "Klärfall des Entdeckens 2026-12-30 (robots.txt nicht erreichbar), später erreichbar und erlaubt. Einziger Kurs unter 3 Jahren ist „Groß und Klein tanzen (1,5–4 J.)“, die Kursseite nennt alle Termine. Kein /llms.txt."
+  age:
+    minMonths: 18
+    maxMonths: 48
+  venues:
+    - id: fabrik-potsdam
+      name: Studiohaus
+      address: Schiffbauergasse 4G, 14467 Potsdam
+      district: Berliner Vorstadt
+      geo: { lat: 52.4020004, lon: 13.0731031 }
+- id: rochenkinder
+  publicId: cxhuqcdu
+  role: anbieter
+  region: potsdam
+  name: ROCHENKINDER Schwimmschule
+  url: https://rochenkinder.de/
+  programme:
+    - url: https://rochenkinder.de/schwimmkurs/
+      kind: html
+      use: termine
+    - url: https://rochenkinder.de/uebersicht-kursstart-potsdam/
+      kind: html
+      use: info
+  availability:
+    shown: ja
+    how: "Je Gruppe mit Wochentag und Uhrzeit: 'Plätze frei'"
+  verified: 2026-12-30
+  notes:
+    - "Klärfall des Entdeckens 2026-12-30 (Ort ohne Adresse), von Hand geprüft: Die Kursseite für 2- bis 3-Jährige nennt Steinstraße 80-84 in Potsdam-Babelsberg. Andere Kurse beginnen ab 4 Jahren. Kein /llms.txt."
+  age:
+    minMonths: 24
+    maxMonths: 47
+  venues:
+    - id: rochenkinder
+      name: Schwimmschule ROCHENKINDER
+      address: Steinstraße 80, 14480 Potsdam
+      district: Stern
+      geo: { lat: 52.3863784, lon: 13.1401079 }

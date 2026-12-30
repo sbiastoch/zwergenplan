@@ -212,3 +212,9 @@ Weitere Kandidaten außerhalb der Tabelle in E8 haben nichts gebracht: Minifier-
 ## Nachtrag (2026-12-26): Messungen bei reinen Datenständen, ADR 0045
 
 Über Ladezeit und Bedienbarkeit wachen LCP, CLS und Schrift-Swap weiter, und die Budgets aus `.size-limit.json` gelten weiter. Bei einem Stand, der sich vom Live-Stand nur in Daten und Doku unterscheidet, halten sie den Deploy nicht mehr auf, sondern stehen am nächsten Morgen im Wächter-Issue. Für Code sperren sie wie bisher. Gemessen wird seitdem im Job „Messungen (Ladezeit, Layout, Größe)“; der Job „Smoke (Deploy-Build) & Budgets“ heißt „Smoke (Deploy-Build)“.
+
+## Nachtrag (2026-12-30): LCP-Grenze 3 s statt 2,5 s
+
+- **Ausgangslage:** Die Messung mit echten Daten schwankte bei gleichem Code um 2,5 s und machte „Messungen“ immer wieder rot: `main` e45120a 2500/2520 ms, der Branch zu Plan 0088 2512/2508 und 2500/2532 ms, `main` 24f879f mit demselben Code grün. Lokal, je 14 Läufe, lag der Median bei 2288 ms ohne und 2280 ms mit Potsdam.
+- **Nutzerentscheid (2026-12-30), wörtlich: „Diese Ladeseitentests sind gefühlt andauernd rot. Setzte sie auf 3 Sekunden hoch.“** Alle LCP-Prüfungen nutzen `LCP_BUDGET_MS = 3000` (`e2e/vitals.ts`). CLS < 0,05, Schrift-Swap und `.size-limit.json` bleiben unverändert.
+- **Folge:** Wo die Nachträge oben „LCP < 2,5 s bleibt unverändert“ als Gegengewicht zum größeren Start-JS nennen, gilt jetzt 3 s. Der Puffer von rund 0,7 s zum Median ist für Schwankungen da, nicht als Raum für mehr Start-JS; die Messwerte stehen weiter in jedem CI-Log.
