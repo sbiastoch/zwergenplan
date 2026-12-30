@@ -40,6 +40,7 @@ const POSTCODES: Record<RegionId, ReadonlyArray<readonly [number, number]>> = {
   nuernberg: [[90402, 90491]],
   duesseldorf: [[40210, 40629]],
   oldenburg: [[26121, 26135]],
+  potsdam: [[14467, 14482]],
 };
 export const isOurCode = (code: string) =>
   Object.values(POSTCODES).some((ranges) => ranges.some(([from, to]) => Number(code) >= from && Number(code) <= to));

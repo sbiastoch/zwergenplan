@@ -21,6 +21,8 @@ Private, mobile-first Seite mit Angeboten für Kinder unter 3 Jahren in Düsseld
 - **Fahrplan Oldenburg**: DELFI e.V., aufbereitet von gtfs.de, „Fahrplandaten Deutschland vom 26.12.2026“, https://gtfs.de/de/feeds/de_full/. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) (https://creativecommons.org/licenses/by/4.0/deed.de).
   - **Abgewandelt:** Auszug für einen Dienstagvormittag (`data/netze/oldenburg/fahrplan.json`, erzeugt mit `pnpm pipeline oepnv --netz oldenburg`), mit eigenen Halt-IDs (ADR 0055). Maßgeblich für Titel und Stand ist das Feld `source` darin.
   - Die Nennung bedeutet keine Unterstützung durch DELFI oder gtfs.de.
+- **Fahrplan Potsdam**: dieselbe Quelle, derselbe Titel und dieselbe Lizenz wie bei Oldenburg (DELFI e.V., aufbereitet von gtfs.de, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)).
+  - **Abgewandelt:** Auszug für einen Dienstagvormittag (`data/netze/potsdam/fahrplan.json`, erzeugt mit `pnpm pipeline oepnv --netz potsdam`), mit eigenen Halt-IDs (ADR 0055). Maßgeblich für Titel und Stand ist das Feld `source` darin.
 
 ## Als App installieren
 

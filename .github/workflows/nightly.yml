@@ -41,7 +41,7 @@ on:
         description: "Zeitbudget RUN_BUDGET_MIN in Minuten"
         default: "50"
       netz:
-        description: "nur dieses Netz (vgn, vrr, oldenburg; leer = alle mit Anbietern; mit stand gilt leer als vgn; nicht bei messen)"
+        description: "nur dieses Netz (vgn, vrr, oldenburg, potsdam; leer = alle mit Anbietern; mit stand gilt leer als vgn; nicht bei messen)"
         default: ""
       only:
         description: "nur diese Anbieter (Komma-Liste, leer = alle)"

@@ -104,6 +104,30 @@ describe("freeDays", () => {
     );
   });
 
+  it("DE-BB: Der variable Ferientag ist nur schulfrei, die Pfingstferien sind ein Tag (Plan 0088)", () => {
+    const days = freeDays([...mixed, ...api("holidays-bb-2026.json")], "DE-BB", "2026-01-01", "2026-12-31");
+    expect(days["2026-05-14"]).toBe("Christi Himmelfahrt");
+    expect(days["2026-05-15"]).toBe("Variabler Ferientag");
+    expect(days["2026-05-24"]).toBe("Pfingstsonntag");
+    expect(days["2026-05-26"]).toBe("Pfingstferien");
+    expect(days["2026-10-31"]).toBe("Reformationstag");
+    expect(days["2026-11-01"]).toBeUndefined(); // Allerheiligen gilt nicht
+    // Pfingstmontag liegt nicht „in den Ferien“, nur weil der Dienstag danach frei ist
+    expect(holidaysAround("2026-05-25", days)).toBeUndefined();
+    const open = Object.values(days).filter((label) => !isPublicHoliday(label));
+    expect(new Set(open)).toEqual(
+      new Set([
+        "Weihnachtsferien",
+        "Winterferien",
+        "Osterferien",
+        "Variabler Ferientag",
+        "Pfingstferien",
+        "Sommerferien",
+        "Herbstferien",
+      ]),
+    );
+  });
+
   it("DE-BY: bayerische Ferien, keine aus NRW", () => {
     const days = freeDays(mixed, "DE-BY", "2026-01-01", "2026-12-31");
     expect(days["2026-11-03"]).toBe("Herbstferien");

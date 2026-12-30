@@ -1,6 +1,6 @@
 # Plan 0088 – Region Potsdam: viertes Netz
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-30
 Bezug:
 - Plan 0084 (`docs/plans/archiv/0084-region-oldenburg.md`): Muster für Region, Netz und Reihenfolge
@@ -58,6 +58,7 @@ Mit Potsdam sind es fünf öffentliche Städte. Das Onboarding zeigt vier Kachel
 
 - `cityChoices` (`src/domain/onboarding.ts`) samt Tests für fünf und sechs Städte,
 - eine fünfte Punktfarbe: `DOTS` in `src/ui/onboarding/steps.tsx` und `.c5` in `onboarding.css`, hell und dunkel. Heute sind es vier; die fünfte Kachel bekäme still die Klasse `undefined`,
+- Größe: Das Onboarding-JS liegt genau an seiner Grenze (7,3 von 7,3 kB, 30.12.2026). Neuer Code muss dort etwas einsparen,
 - `e2e/onboarding.spec.ts` mit `expectMobileUx`, auch bei 320 px (einspaltig) und quer.
 
 Bleibt es beim Dropdown, braucht „Weitere Städte“ einen eigenen E2E-Test.
@@ -103,3 +104,7 @@ Bleibt es beim Dropdown, braucht „Weitere Städte“ einen eigenen E2E-Test.
 - **M1** Übernahme aus dem Trockenlauf je Datei, Abweichung vom Skill begründet, Zeitpunkte für `main`. **M2** Regel für fünf und sechs Städte, fünfte Punktfarbe, Tests. **M3** Prüfungen für die Schritte 2 und 5.
 - **m1 bis m5** Sichtbarkeit per Adresse, `pnpm size`, betroffene Tests, Durchfallen der Güte, Postleitzahl 14476.
 - Der Code von Schritt 1 entstand als Entwurf vor diesem Review, damit die Messwerte (Fahrplan, Zugangshalte) stimmen; committet wurde er danach.
+
+## Arch-Review Schritt 1 (2026-12-30) – Verdict: OK
+
+Kein Blocker, kein Major, fünf Minor, alle behoben: Kommentare in `regions.ts` und `holidays.ts`, Statuszeile, Grenzwert im Test, Punkt zu `our-area.ts` im Skill.
