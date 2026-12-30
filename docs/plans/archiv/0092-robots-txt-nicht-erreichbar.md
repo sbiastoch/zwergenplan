@@ -1,6 +1,6 @@
 # Plan 0092 – robots.txt nicht erreichbar heißt erlaubt
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit ea4f6847 (2026-12-30)
 
 ## Anlass
 
@@ -78,6 +78,8 @@ Danach die offenen Anbieter aus `docs/ideas.md` („Potsdam: Anbieter, die noch 
 ## Abnahme
 
 `pnpm verify` und CI grün, E2E entfällt lokal (Pipeline und ein Satz im Impressum; die Auswahl prüft `--affected`). Im nächsten Nachtlauf für `vrr` scheitert Aqua-Gym (`widget.fitogram.pro`, heute „robots.txt nicht erreichbar (fetch failed)“) nicht mehr an der robots.txt, sondern liefert oder nennt den Grund der Seite.
+
+**Ergebnis (Trockenlauf 52792268833, 2026-12-30):** Aqua-Gym nennt jetzt beide Gründe, `ENOTFOUND` bei robots.txt und Seite: Den Host `widget.fitogram.pro` gibt es im DNS nicht mehr.
 
 ## Risiken
 
