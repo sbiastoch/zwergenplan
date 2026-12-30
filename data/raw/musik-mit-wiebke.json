@@ -3,23 +3,24 @@
  "units": {
   "seite:https://www.musikmitwiebke.de/": {
    "events": [],
-   "inputHash": "e9220020ce1b1c660e2c02e1679568c9b28f7834ef4af0a467ddc7461dbe9e30",
+   "inputHash": "3b92f9e650578ba7f3005f0ea0d85947843b9c5c25510563c43bcedf4b2df4bf",
    "model": "haiku",
    "status": "keine-termine",
-   "checkedAt": "2026-12-29T22:56:06+01:00",
+   "checkedAt": "2026-12-30T01:19:47+01:00",
    "changedAt": "2026-12-29T22:56:06+01:00",
    "emptySince": "2026-12-29T22:56:06+01:00",
    "read": {
     "whole": "2026-12-29T22:49:09+01:00",
     "excerpt": "c6527f4875febe43",
-    "lines": "JuJ0Y4wB7KFTE4gRikCLyNvyIu1El-Rdp7cO5zCu_aHCJzVuIYSLUubEz6VP2hBtkBNpb8MkgpJw6IN0PspOVzMXFKufgVjhUX-quvkWpcz2ocvAv_moP7kdpzs9dzkWpcz2Npb8Mkr9mPHVEKzuKZPUrA9gdElEJR8u0bJfxy9d8rZVdzmmlJkFCNOgX2KlcpWKeAfJy2o5lFDWtb05iynTJbUi-Kuzpw8ScpWKeAfJy2o5nvRJ-LioVog109kn8SPcEKWXTCZuWeBGT8JmZzljvmcoq1EMKmAvKW18mZ_XVST3jVSWQ12V0TH_ys9kAqgMfXmokVyLJodOJAWjUU9EqsB8bDFLByL60i7xLGJCMszwS5zNjWca9_yXLm6EZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk0TH_ys9kAqgMPB2EqKyLJodOJAWjUUEzyCQSLGJCMszwS5zNjWca9_hkucUqZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk7rx7jrutQFLuMNriVkpT6F9eapdgRq",
-    "days": "63,78",
+    "lines": "JuJ0Y4wB7KFTE4gRikRdp7cO5zCu_aHCJzVuth00JENpb8MkNpb8MkgpJw6IN0PspOVzMXFKufgVjhUX-quvkWpcz2ocvAv_moP7kdpzs9dzkWpcz2r9mPHVEKzuKZPUrA9gdElEJRxy9d8rZVdzmmlJkFCNOgX2KlcpWKeAfJy2o5lFDWtb05iynTJbUi-Kuzpw8ScpWKeAfJy2o5nvRJ-LioVog109kn8SPcEKWXTCZuWeBGT8JmZzljvmcoq1EMKmAvKW18mZ_XVST3jVSWQ12V9kAqgMfXmokVyLJodOJAWjUUfK0th3jWca9_yXLm6EZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk0TH_ys9kAqgMPB2EqKyLJodOJAWjUUfK0th3jWca9_hkucUqZsEtDl5dLZ6JOl_2UxXn7I_fxPrcfk0TH_ysIu1El--dNAfeXDTkh7zO8WFzHiFfl82-1t6-utQFLu",
+    "days": "53,66",
     "at": [],
     "other": {
-     "vorbei": "51-84"
+     "ab-3": "16-19",
+     "vorbei": "12-15,46-73"
     }
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "736aace2f3f4d57e074ebd9862830bde8d019e58a4d5be1f693a71b133d9e5ca"
   }
  }
 }
