@@ -52,13 +52,14 @@
      "category": "treffs-cafes",
      "availability": {
       "status": "unbekannt",
-      "note": "Kontakt auf der Website"
+      "note": "Anmeldung über Kiss Nürnberg Fürth"
      },
      "schedule": {
       "kind": "monthly",
       "nth": 4,
       "weekday": "MO",
       "start": "10:00",
+      "end": "11:30",
       "from": "2026-12-28"
      }
     }
@@ -66,10 +67,10 @@
    "inputHash": "a1ba891ca08536c8038fb05ea28daaf89e6a7bfa9e8d43a6a2cf2cd265bf5522",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-30T07:46:24+01:00",
+   "changedAt": "2026-12-30T07:46:24+01:00",
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
+    "whole": "2026-12-30T07:46:24+01:00",
     "excerpt": "5078cfc29f70395f",
     "lines": "qAQXMywB7KFTizGMlrOJ0Js-izGMlrCnmwymgo-ilIhrX4hijW5ChPrU5b4O5M7CoG-we0X8_rh6zg591La-cUTVteJCA86E_qz51YJQlHoDYT9QBGHw4OzNR9OZ8QgA1svvezBhKwRMsG_dDi974Kxc1yQRmtNCyvE19sFXyLelZVzkAxBP_ERpah1rfSzCt0su7VF3q6dOTuR6cK8dWy99rvyXSBUnTLT5Yin74NIYqPsHUekF525g7JAZEFSPr5Em9K0eySRhHHfijiN9_isL0hYl2Htd_rh6zgCnmwymgX9jGELpnU0scUTVteCnmwymG-qEK3lWO1VoFfPvgQilwNwE7l-XldA0pSr45EF7Zs6x6ZWK7a0a6sCcG4HDlF1n4SaEiPu5eUNlDNexMKgurENFBahiRPB61WoUZRZQUYNhu6Am0QrVYW5RB0uMql-BBkhKYQqmhl_qz51YCnmwym-YrV2JvecQjzYBrz0qiLzSTTL6ag7UsEdlnHNRgY7vMt32rgplrlF0qN3u6fWTS5cESCuY4WjManfYYT9QBGCnmwymh72h-xgihh9qiLzSTTL6ag7UsEdlnHjvxfcMMt32rgplrlF0qN3u6f2wKO61SCuY4WH6hsh9R9OZ8QCnmwymZ_hN_fJkbykxKhDPPTjAfue84LnFoXiLzSTTizGMlrsEdlnHmA_2KlqN3u6f2wKO61SCuY4WPWkgfxezBhKwCnmwymD-n9Or4xcTI6iLzSTTL6ag7UsEdlnH4RTsPQMt32rgOU3qyoqN3u6f2wKO61SCuY4WRA-1rcDi974KCnmwymllHbdmIjQ7uIVfQph5p_mISriLzSTTVYwbFlsEdlnHO70sLamtNCyvCnmwym5KPyPzIlPsKJitG192iLzSTTizGMlrMt32rgA4EyAUyLelZVCnmwymefvH9r-s54r5iLzSTTVYwbFlMl7s-dRaCgMSsEdlnHUBQHh8_ERpahCnmwymdCPjbr5IO20riLzSTTVYwbFlsEdlnHS2cRBWt0su7VCnmwymdCPjbrEPXUEnC4StfTi3eLtiiLzSTTPcdUUAMl7s-dUwMjROsEdlnHo4-9gXTuR6cKCnmwymWZGd6kesyhUQiLzSTTVYwbFlsEdlnHXnWZT6rvyXSBCnmwymmGNkRaLr5GbfiLzSTTVYwbFlsEdlnHHAMxB-1HJg9aw1Nf0ojkX6zWYin74N86BNxBKMaRxQUekF52CnmwymdCPjbrayg0GMhMwpMX19LEsttEwE_um2SlO-m2SlO-VD6V4j19LEstW8Ukww8RJDUQm2SlO-VD6V4j19LEstiOdU8ThLEyV3hLEyV3VD6V4j19LEstrqk_IvzvnyZRzvnyZRVD6V4jEFSPr5Cnmwym2PKzgXuNvUZHQEw3d3QyAtvDySRhHHCnmwymgo-ilIHaaiGHH9bTW5Mmc5vUW0x4oN_isL0hCnmwymI-AtlsjTVMtvEnqPSgCPpEvA291NiSCnmwym5PSQ1K5AbnIoCMzz4QGG9B5ST3WwYnNOplKqGL6ztlxbxXr6KVApIBLeizNm9hIXHQxFoK0ACnmwymgo-ilICnmwymgo-ilIMQEMPDjx0y8yK4GbwKLADEeRc8wAkvznYI__J0dmVCwrLympPCsfsv-XMaimntHUdXBkFaHiSWDDHeZSVxr_nhh74wQ0M1iQwrLympPCsfsvONMnO-jGjZKbppX26xuFLu98FpSiMvEFfO1HmYfwUulcr_lGwrLympPCsfsvLRiul2VjFGU2hRbrS-DmBWQVDm3BX6xpSPMWsVLA6pNHjlEiYCm_m0kapzmqizGMlrbaau2FwrLympPCsfsvJaFBzfFyxDYWvKycSwMoas5wHXndrpFHE-JKslrEiO7kY2lC5w4Z4tMfifRoRjoawpGJEu2HohPrIWHLC6ElwOFuqR5e61MUkKZ8EE",
     "days": "212,217,222,227",
@@ -78,14 +79,13 @@
      "173-184"
     ],
     "other": {
-     "ab-3": "78-106,122-135,245-250",
-     "ohne-kind": "136-145,155-172,185-192,207-231",
-     "fremd": "193-200",
-     "kein-kinderangebot": "53-77,320-327",
-     "ohne-termin": "146-154,204-206,232-237"
+     "ab-3": "78-106,122-135",
+     "ohne-kind": "136-145,155-172,185-200",
+     "kein-kinderangebot": "53-77,207-231,238-244,320-327",
+     "ohne-termin": "146-154,204-206,232-237,245-250"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }
