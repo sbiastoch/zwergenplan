@@ -13,7 +13,7 @@ import type { PageOutcome } from "../lib/fetch.ts";
 import { extractPage } from "../lib/html-extract.ts";
 import { AngehaengtFile } from "../lib/katalog-budget.ts";
 import { AnhaengenFile, berichteteSeiten, PFLEGE_WIEDERHOLEN, PflegeLauf } from "../lib/pflege.ts";
-import { type ProviderRawV2, RawEvent, type UnitState } from "../lib/raw.ts";
+import { type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
 import type { CrawlFetch } from "../lib/site-crawl.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
 import { commitProgrammePages, GateError } from "./discover-git.ts";
@@ -91,6 +91,7 @@ const event = (over: Partial<RawEvent> = {}): RawEvent =>
     venueId: VENUE,
     title: "Offener Krabbeltreff",
     summary: "Spielen und Austausch für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",
@@ -113,6 +114,7 @@ const massage = (sourceUrl: string, over: Partial<RawEvent> = {}) =>
   event({
     ...over,
     title: "Babymassage am Freitag",
+    category: "babykurse",
     topics: ["babymassage"],
     url: sourceUrl,
     sourceUrl,
@@ -164,6 +166,7 @@ function extractor() {
           event({
             ...own,
             title: name,
+            category: "krabbel-spielgruppen",
             topics: ["krabbelgruppe"],
             url: src,
             sourceUrl: src,
@@ -192,12 +195,12 @@ const unit = (events: RawEvent[], over: Partial<UnitState> = {}): UnitState => (
   changedAt: NOW,
   ...over,
 });
-const raw = (units: Record<string, UnitState>): ProviderRawV2 => ({ version: 2, units });
+const raw = (units: Record<string, UnitState>): ProviderRaw => ({ version: 2, units });
 
 let runs = 0;
 async function pflege(o: {
   pages: Record<string, string>;
-  raws?: Record<string, ProviderRawV2>;
+  raws?: Record<string, ProviderRaw>;
   state?: DiscoverState;
   catalog?: Provider[];
   today?: string;
@@ -598,13 +601,11 @@ describe("Nachtrag 5 im Pflegelauf (Plan 0049)", () => {
   });
 });
 
-describe("pflegeArgsError (E5, E6, M3)", () => {
-  it("nur mit --abruf neu, --katalog nur mit --dry-run; live erlaubt (S2)", () => {
-    expect(pflegeArgsError({ dryRun: true, abruf: "alt" })).toMatch(/robots\.txt/);
-    expect(pflegeArgsError({ dryRun: false, abruf: "alt" })).toMatch(/robots\.txt/);
-    expect(pflegeArgsError({ dryRun: false, katalog: "k.yaml", abruf: "neu" })).toMatch(/--katalog nur mit --dry-run/);
-    expect(pflegeArgsError({ dryRun: false, abruf: "neu" })).toBeUndefined();
-    expect(pflegeArgsError({ dryRun: true, katalog: "k.yaml", abruf: "neu" })).toBeUndefined();
+describe("pflegeArgsError (E6)", () => {
+  it("--katalog nur mit --dry-run; live erlaubt (S2)", () => {
+    expect(pflegeArgsError({ dryRun: false, katalog: "k.yaml" })).toMatch(/--katalog nur mit --dry-run/);
+    expect(pflegeArgsError({ dryRun: false })).toBeUndefined();
+    expect(pflegeArgsError({ dryRun: true, katalog: "k.yaml" })).toBeUndefined();
   });
 });
 

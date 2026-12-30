@@ -13,8 +13,8 @@ import { INPUT_EPOCH } from "./normalize.ts";
  *
  * Gepinnt ist die ganze Kette einer eingefrorenen Einheit (Arch-Review B, M1): Seitentext je Art (`programmeText` für
  * HTML, iCal und PDF), Zusammensetzung des Einheitentexts (`assembleProvider`: Seitenköpfe, Kandidaten-Abschnitt,
- * Leerraum) und die Prüfsummen (`lineKeys`). Die Abrufart (`--abruf alt|neu`) liegt davor und ist hier nicht pinbar; sie
- * geht als eigener Bestandteil in die Fassung ein (Arch-Review 2, M2).
+ * Leerraum) und die Prüfsummen (`lineKeys`). Der Abruf (`io/http.ts`) liegt davor und ist hier nicht pinbar: Ändert er,
+ * was die Seiten liefern, muss jemand die Epoche von Hand erhöhen (Arch-Review 2, M2).
  */
 const PAGES: ReadonlyArray<{ kind: "html" | "ical" | "pdf"; url: string; body: string }> = [
   {

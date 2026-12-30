@@ -9,7 +9,7 @@ import { z } from "zod";
 import type { FoundVenues } from "../../../src/domain/found-venues.ts";
 import { slug } from "../../../src/domain/ids.ts";
 import { type NetworkId, networkOf } from "../../../src/domain/regions.ts";
-import { CategoryField, OfferFields, type Provider, ProviderAge, Venue } from "../../../src/domain/schema.ts";
+import { OfferFields, type Provider, ProviderAge, Venue } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
 import { categoriesOf } from "../../../src/domain/topics.ts";
 import { sameStreetAddress } from "./address.ts";
@@ -51,6 +51,7 @@ export const RawEvent = OfferFields.pick({
   venueId: true,
   title: true,
   summary: true,
+  category: true,
   topics: true,
   format: true,
   registration: true,
@@ -59,11 +60,6 @@ export const RawEvent = OfferFields.pick({
   url: true,
   sourceUrl: true,
 }).extend({
-  /**
-   * Hauptkategorie (ADR 0030). Steht bewusst hier und nicht im `pick`: Wird `OfferFields.category` in Stufe B Pflicht,
-   * bleibt sie im Rohformat optional (Plan 0037, E1, E3), denn alte Stände in `data/raw` haben sie nicht.
-   */
-  category: CategoryField.optional(),
   /** Alter laut Quelle; die Pipeline kappt auf 0–36 Monate */
   age: ProviderAge.optional(),
   summary: OfferFields.shape.summary.transform(withoutContacts),
@@ -248,7 +244,7 @@ const Held = z
   })
   .superRefine(readRules);
 
-/** Felder, die Anbieter (V1) und Einheit (V2) gemeinsam haben, mit denselben Regeln (Plan 0032, E5). */
+/** Gelesener Stand einer Einheit; dieselben Regeln prüft `stateRules` (Plan 0032, E5). */
 const stateFields = {
   /** zuletzt übernommene Events; `via` setzt der Code (E4) */
   events: z.array(RawEvent),
@@ -307,19 +303,6 @@ function stateRules(r: StateShape, ctx: z.RefinementCtx): void {
     });
 }
 
-/**
- * Zustand je Anbieter im alten Format (V1, ohne `version`; Plan 0032, E5). Gültig bis Plan 0048, S5: Die Umstellung
- * schreibt jeden Anbieter in V2, sobald alle seine Einheiten ein Ergebnis haben (E7).
- */
-export const ProviderRawV1 = z
-  .strictObject({
-    ...stateFields,
-    /** Sammelkalender, die Kandidaten zur Eingabe beigetragen haben */
-    sources: z.array(z.enum(SOURCES)),
-  })
-  .superRefine(stateRules);
-export type ProviderRawV1 = z.infer<typeof ProviderRawV1>;
-
 /** Fehlerklasse eines Abrufs (Plan 0048, E8): 404/410 dauerhaft, robots.txt gesperrt, sonst vorübergehend. */
 export const FailureClass = z.enum(["dauerhaft", "gesperrt", "voruebergehend"]);
 export type FailureClass = z.infer<typeof FailureClass>;
@@ -341,7 +324,7 @@ function klasseRules(
     ctx.addIssue({ code: "custom", message: "klasse nur bei status fehler", path: ["klasse"] });
 }
 
-/** Zustand einer Einheit (Plan 0048, E4): wie ein Anbieter in V1, dazu Fehlerklasse und `emptySince`. */
+/** Zustand einer Einheit (Plan 0048, E4). */
 export const UnitState = z
   .strictObject({
     ...stateFields,
@@ -466,10 +449,13 @@ export const FoundPlace = Venue.omit({ geo: true, hint: true })
 export type FoundPlace = z.infer<typeof FoundPlace>;
 
 /**
- * Zustand je Anbieter, Version 2 (Plan 0048, E4): je Einheit (Kennung aus `lib/units.ts`) ein `UnitState`, dazu die
- * Beilagen. Den Status des Anbieters berechnet `providerStatus`, er wird nicht gespeichert.
+ * Zustand je Anbieter in `data/raw/<providerId>.json` (Plan 0032, E5; Plan 0048, E4): je Einheit (Kennung aus
+ * `lib/units.ts`) ein `UnitState`, dazu die Beilagen. Den Status des Anbieters berechnet `providerStatus`, er wird nicht
+ * gespeichert. Dauerhafter Zustand der Pipeline, kein Vertrag der Website. Den Inhalt erzeugt nur `refreshProvider`
+ * (`io/refresh.ts`, Regeln in `lib/refresh.ts`); das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher.
+ * Der Build in `pipeline nightly` macht daraus `data/offers.json`. Exportiert nach schema/provider-raw.schema.json.
  */
-export const ProviderRawV2 = z
+export const ProviderRaw = z
   .strictObject({
     version: z.literal(2),
     units: z.record(z.string().regex(/^(seite:.+|kandidaten)$/), UnitState),
@@ -484,22 +470,11 @@ export const ProviderRawV2 = z
       if (u.sources !== undefined && id !== "kandidaten")
         ctx.addIssue({ code: "custom", message: "sources nur bei kandidaten", path: ["units", id, "sources"] });
   });
-export type ProviderRawV2 = z.infer<typeof ProviderRawV2>;
-
-/**
- * Zustand je Anbieter in `data/raw/<providerId>.json` (Plan 0032, E5; Plan 0048, E4): dauerhafter Zustand der
- * Pipeline, kein Vertrag der Website. Den Inhalt erzeugt nur `refreshProvider` (`io/refresh.ts`, Regeln in
- * `lib/refresh.ts`); das Entdecken kopiert bei Aufnahme nur seinen Ertragsbeweis hierher. Bis S5 V1 oder V2.
- * Der Build in `pipeline nightly` macht daraus `data/offers.json`. Exportiert nach schema/provider-raw.schema.json.
- */
-export const ProviderRaw = z.union([ProviderRawV2, ProviderRawV1]);
 export type ProviderRaw = z.infer<typeof ProviderRaw>;
-
-export const isV2 = (raw: ProviderRaw): raw is ProviderRawV2 => "version" in raw;
 
 /**
  * Status des Anbieters (E4), berechnet: `fehler`, wenn alle Einheiten `fehler` sind; `keine-termine`, wenn keine
- * Einheit Events hat; sonst `ok`, dazu die Zahl der Einheiten im Fehler. V1 trägt den Status selbst.
+ * Einheit Events hat; sonst `ok`, dazu die Zahl der Einheiten im Fehler.
  */
 export function providerStatus(raw: ProviderRaw): {
   status: ProviderCheck["status"];
@@ -507,13 +482,6 @@ export function providerStatus(raw: ProviderRaw): {
   failingSince?: string;
   failedUnits: number;
 } {
-  if (!isV2(raw))
-    return {
-      status: raw.status,
-      ...(raw.reason ? { reason: raw.reason } : {}),
-      ...(raw.failingSince ? { failingSince: raw.failingSince } : {}),
-      failedUnits: raw.status === "fehler" ? 1 : 0,
-    };
   const units = Object.entries(raw.units);
   const failed = units.filter(([, u]) => u.status === "fehler");
   const reasons = failed.map(([id, u]) => `${id}: ${u.reason ?? "Fehler"}`).join("; ");
@@ -524,11 +492,7 @@ export function providerStatus(raw: ProviderRaw): {
   return { status, ...(failed.length > 0 ? { reason: reasons } : {}), failedUnits: failed.length };
 }
 
-/** Zustände je Einheit mit Kennung; V1 als eine Einheit ohne Kennung (`""`). */
-export const unitStates = (raw: ProviderRaw): Array<[string, ProviderRawV1 | UnitState]> =>
-  isV2(raw) ? Object.entries(raw.units) : [["", raw]];
-
-const placesOf = (raw: ProviderRaw): readonly FoundPlace[] => (isV2(raw) && raw.places) || [];
+const placesOf = (raw: ProviderRaw): readonly FoundPlace[] => raw.places ?? [];
 
 /**
  * Die gefundenen Orte je Anbieter für `withFoundVenues`, auch die, deren Lage noch offen ist (ADR 0057). Kennt die Seite
@@ -553,38 +517,29 @@ export const outsidePlaces = (raws: Readonly<Record<string, ProviderRaw>>): Read
     Object.values(raws).flatMap((raw) => placesOf(raw).flatMap((p) => (p.reason === "ausserhalb" ? [p.id] : []))),
   );
 
-/** Alle Events eines Zustands (V1: der Anbieter; V2: alle Einheiten in gespeicherter Reihenfolge). */
+/** Alle Events eines Zustands, die Einheiten in gespeicherter Reihenfolge. */
 export const rawEvents = (raw: ProviderRaw): RawEvent[] =>
-  isV2(raw)
-    ? Object.values(raw.units).flatMap((u) => [...u.events, ...(u.kept ?? []).map((k) => k.event)])
-    : raw.events;
+  Object.values(raw.units).flatMap((u) => [...u.events, ...(u.kept ?? []).map((k) => k.event)]);
 
 /** Ob Events aus einer Extraktion stammen (Build: keine Übernahme aus dem Vorstand, Arch-Review S2, m2). */
 export const rawExtracted = (raw: ProviderRaw): boolean =>
-  isV2(raw)
-    ? // eine entfernte Seite zählt mit: Ihre Angebote sollen wegfallen, nicht aus dem Vorstand kommen (Arch-Review M1)
-      Object.values(raw.units).some((u) => u.inputHash !== undefined || u.removedAt !== undefined)
-    : raw.inputHash !== undefined;
+  // eine entfernte Seite zählt mit: Ihre Angebote sollen wegfallen, nicht aus dem Vorstand kommen (Arch-Review M1)
+  Object.values(raw.units).some((u) => u.inputHash !== undefined || u.removedAt !== undefined);
 
 /** Prüfung einer Datei `data/raw/<id>.json` für `pnpm data:validate` (E13): Schema, Katalog-Anbieter, eigene Events. */
 export function providerRawIssues(label: string, id: string, raw: unknown, anbieter: ReadonlySet<string>): string[] {
-  // gezielt je Version: Die Vereinigung meldete sonst nur „Invalid input“ an der Wurzel
-  const versioned = typeof raw === "object" && raw !== null && "version" in raw;
-  const r = (versioned ? ProviderRawV2 : ProviderRawV1).safeParse(raw);
+  const r = ProviderRaw.safeParse(raw);
   if (!r.success) return r.error.issues.map((i) => `${label}: ${i.path.join(".") || "(Wurzel)"}: ${i.message}`);
   const issues: string[] = [];
   if (!anbieter.has(id)) issues.push(`${label}: ${id} ist kein Anbieter im Katalog (räumt der nächste Nachtlauf weg)`);
-  const states = isV2(r.data) ? Object.values(r.data.units) : [r.data];
+  const states = Object.values(r.data.units);
   // auch zurückgehaltene und gehaltene Stände: Sie werden später übernommen (Arch-Review B, m4)
-  const held = (s: (typeof states)[number]) => ("held" in s ? (s.held?.events ?? []) : []);
-  const kept = (s: (typeof states)[number]) => ("kept" in s ? (s.kept ?? []).map((k) => k.event) : []);
-  const lost = (s: (typeof states)[number]) => ("lost" in s ? (s.lost?.events ?? []) : []);
   for (const e of states.flatMap((s) => [
     ...s.events,
     ...(s.pending?.events ?? []),
-    ...held(s),
-    ...kept(s),
-    ...lost(s),
+    ...(s.held?.events ?? []),
+    ...(s.kept ?? []).map((k) => k.event),
+    ...(s.lost?.events ?? []),
   ]))
     if (e.providerId !== id) issues.push(`${label}: Event „${e.title}“ gehört zu ${e.providerId}`);
   return issues;
@@ -596,7 +551,7 @@ export function providerRawIssues(label: string, id: string, raw: unknown, anbie
  */
 export function foundPlaceWarnings(raw: ProviderRaw, provider: Extract<Provider, { role: "anbieter" }>): string[] {
   const ids = new Set(provider.venues.map((v) => v.id));
-  const places = (isV2(raw) && raw.places) || [];
+  const places = placesOf(raw);
   const twins = places.flatMap((p) => {
     const { address } = p;
     const twin =

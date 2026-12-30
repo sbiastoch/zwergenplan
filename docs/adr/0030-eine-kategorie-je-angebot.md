@@ -31,3 +31,7 @@ Status: angenommen (2026-10-12), mit Plan 0037, Stufe A (Schritt A5): Ab dann wi
 - Eine falsche Hauptkategorie wird über Prompt und Eval korrigiert, nie in den Daten. Die Evals bewerten `category` exakt.
 - `site.json` wächst um rund 25 Bytes je Angebot.
 - `TOPIC_CATEGORIES` dient nach Stufe C nur noch der Themenregel und der Warnung.
+
+## Nachtrag (2026-12-30, Plan 0037, Stufe C): Übergang abgeschlossen
+
+`category` ist jetzt auch im Rohformat Pflicht (Punkt 6, Stufe C). Vorher geprüft: Alle 2074 Events in `data/raw/`, auch zurückgehaltene, haben eine Kategorie. Der Rückfall aus den Themen, sein Zähler im Bericht und das Kompatibilitätsnetz in der App sind entfernt. `TOPIC_CATEGORIES` dient nur noch der Themenregel und der Warnung „passt zu keinem Thema“.

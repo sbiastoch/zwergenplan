@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { shortId } from "../../../src/domain/ids.ts";
 import { OffersFile, type Provider } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
-import { fallbackCategory } from "../../../src/domain/topics.ts";
 import {
   type BuildInput,
   batchesFromRaw,
@@ -14,7 +13,7 @@ import {
   nightlyWindow,
 } from "./build-offers.ts";
 import { packKeys } from "./lines.ts";
-import { ProviderRaw, RawBatch, RawEvent } from "./raw.ts";
+import { ProviderRaw, RawBatch, RawEvent, type UnitState } from "./raw.ts";
 import type { RestingFile } from "./resting.ts";
 import { checkIdContinuity, type Draft, SAME_SOURCE_SESSIONS } from "./stable-ids.ts";
 import { asRead, type ReadOffer } from "./wording.ts";
@@ -70,6 +69,7 @@ const ev = (over: Record<string, unknown> = {}) => ({
   venueId: "familientreff-beispiel-haus",
   title: "Offener Krabbeltreff",
   summary: "Spielen und Austausch für Familien mit Babys.",
+  category: "krabbel-spielgruppen",
   topics: ["krabbelgruppe"],
   format: "regelmaessig",
   registration: "ohne-anmeldung",
@@ -516,8 +516,11 @@ describe("buildOffers", () => {
 
   it("aus data/raw: Anbieter ohne Raw-Datei behalten den Vorstand, auch mit coveredBy (Plan 0032, E5)", () => {
     const { file: prev } = loadFixtures();
-    const raw = (over: Partial<ProviderRaw>): ProviderRaw =>
-      ProviderRaw.parse({ events: [], status: "keine-termine", checkedAt: CHECKED, sources: [], ...over });
+    const raw = (over: Partial<UnitState>): ProviderRaw =>
+      ProviderRaw.parse({
+        version: 2,
+        units: { "seite:https://example.org/x": { events: [], status: "keine-termine", checkedAt: CHECKED, ...over } },
+      });
     const hashed = { inputHash: "a".repeat(64), model: "haiku", changedAt: CHECKED };
     const { batches, notes } = batchesFromRaw(
       {
@@ -559,7 +562,7 @@ describe("buildOffers", () => {
     expect(own("musikschule-beispiel")).toEqual([]);
     expect(own("familientreff-beispiel").map((o) => o.title)).toContain("Offener Krabbeltreff");
     expect(own("familientreff-beispiel")[0]?.availability.checkedAt).toBe(CHECKED);
-    expect(report.failures).toEqual([{ id: "gemeinde-beispiel", reason: "HTTP 503" }]);
+    expect(report.failures).toEqual([{ id: "gemeinde-beispiel", reason: "seite:https://example.org/x: HTTP 503" }]);
   });
 
   it("aus data/raw: extrahierter Anbieter mit fehler nimmt nur seine Rohdaten, nichts zusätzlich aus dem Vorstand", () => {
@@ -567,15 +570,19 @@ describe("buildOffers", () => {
     const { batches, extracted } = batchesFromRaw(
       {
         "familientreff-beispiel": ProviderRaw.parse({
-          events: [RawEvent.parse(ev())],
-          inputHash: "a".repeat(64),
-          model: "haiku",
-          changedAt: CHECKED,
-          status: "fehler",
-          reason: "HTTP 503",
-          failingSince: CHECKED,
-          checkedAt: CHECKED,
-          sources: [],
+          version: 2,
+          units: {
+            "seite:https://example.org/x": {
+              events: [RawEvent.parse(ev())],
+              inputHash: "a".repeat(64),
+              model: "haiku",
+              changedAt: CHECKED,
+              status: "fehler",
+              reason: "HTTP 503",
+              failingSince: CHECKED,
+              checkedAt: CHECKED,
+            },
+          },
         }),
       },
       providers,
@@ -633,20 +640,6 @@ describe("buildOffers", () => {
       );
       expect(report.errors).toEqual([]);
       expect(file?.offers.map((o) => o.category)).toEqual(["buehne", "buehne"]);
-      expect(report.derivedCategories).toBe(0);
-      expect(report.notes.join("\n")).not.toContain("aus den Themen abgeleitet");
-    });
-
-    it("b) ohne category: Rückfall aus den Themen, gezählt und je Anbieter gemeldet", () => {
-      const { file, report } = buildOffers(
-        base({ batches: [batch("batch-1", [ev({ topics: ["konzert", "musik"] })])] }),
-      );
-      expect(report.errors).toEqual([]);
-      expect(file?.offers[0]?.category).toBe("musik");
-      expect(report.derivedCategories).toBe(1);
-      expect(report.notes).toContain(
-        "familientreff-beispiel: 1 Angebot ohne category – aus den Themen abgeleitet (Übergang Plan 0037)",
-      );
     });
 
     const konzert = (category: string, topics: string[], via?: string, title = "Babykonzert im Advent") =>
@@ -704,16 +697,11 @@ describe("buildOffers", () => {
       expect(file?.offers[0]?.topics).toEqual(["konzert", "musik"]);
     });
 
-    it("e) Übernahme aus dem Altbestand ohne category: Rückfall, gezählt; f) die Datei besteht OffersFile", () => {
+    it("e) Übernahme aus dem Altbestand behält die Kategorie; f) die Datei besteht OffersFile", () => {
       const { file: prev } = loadFixtures();
-      // Ab Stufe B verlangt der Typ `category`; ein Altbestand ohne das Feld kommt nur noch aus einer Datei vor A6.
-      // Der JSON-Umweg (implizites `any` statt `as`) baut ihn nach, bis Stufe C das Netz entfernt (Plan 0037, E5).
-      const ohne: OffersFile = JSON.parse(
-        JSON.stringify({ ...prev, offers: prev.offers.map(({ category: _, ...o }) => o) }),
-      );
       const { file, report } = buildOffers(
         base({
-          previous: ohne,
+          previous: prev,
           horizon: { from: "2026-10-15", to: "2027-02-15" },
           generatedAt: "2026-10-15T06:00:00+02:00",
           batches: [
@@ -728,11 +716,7 @@ describe("buildOffers", () => {
       expect(report.errors).toEqual([]);
       const offers = file?.offers ?? [];
       expect(offers.length).toBeGreaterThan(0);
-      for (const o of offers) expect(o.category).toBe(fallbackCategory(o.topics));
-      expect(report.derivedCategories).toBe(offers.length);
-      expect(report.notes.join("\n")).toContain(
-        "familientreff-beispiel: 3 Angebote ohne category – aus den Themen abgeleitet",
-      );
+      for (const o of offers) expect(o.category).toBe(prev.offers.find((p) => p.id === o.id)?.category);
       expect(OffersFile.safeParse(file).success).toBe(true);
     });
   });
@@ -817,7 +801,6 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
       order,
       label: `turnverein-beispiel#${order} „${offer.title}“`,
       batch: "turnverein-beispiel",
-      derivedCategory: false,
     };
   };
   const none: ReadOffer[] = [];
@@ -825,7 +808,7 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
     asRead({ id, ...c.offer, ...(listedAt === undefined ? {} : { listedAt }) });
 
   it("5) gleiche Quelle, gleicher Kerntitel, gleiche Termine → das frühere bleibt, Themen vereinigt", () => {
-    const a = { ...cand(0, { age: { minMonths: 0, maxMonths: 12 } }), derivedCategory: true };
+    const a = cand(0, { age: { minMonths: 0, maxMonths: 12 } });
     const b = cand(1, {
       title: "PEKiP-Gruppe (Babys geb. Jan.–März 2026)",
       topics: ["pekip", "babymassage"],
@@ -835,7 +818,6 @@ describe("dropSameSourceDuplicates: Dubletten gleicher Quelle (Plan 0038, E1; AD
     const { kept, notes } = dropSameSourceDuplicates([a, b], none, FROM);
     expect(kept).toHaveLength(1);
     expect(kept[0]?.offer).toEqual({ ...a.offer, topics: ["pekip", "babymassage"] });
-    expect(kept[0]?.derivedCategory).toBe(true);
     expect(notes).toEqual([`${b.label}: Dublette von ${a.label} (gleiche Quelle, gleiche Termine) – entfällt`]);
   });
 

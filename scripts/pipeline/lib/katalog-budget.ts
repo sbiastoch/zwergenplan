@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { KEBAB_ID_PATTERN } from "../../../src/domain/ids.ts";
 import { type Berichtet, berichtetLines } from "./pflege.ts";
-import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
+import type { ProviderRaw, UnitState } from "./raw.ts";
 
 /** Relativer Pfad ohne `..`: `beweis` wird an das Laufverzeichnis gehängt */
 const relativePath = z
@@ -46,16 +46,12 @@ export interface Verworfen {
   seiten: Array<{ anbieter: string; url: string }>;
 }
 
-/**
- * Einheit eines Ertragsbeweises in die Rohdatei des Anbieters, wie sie die nächste Nacht schriebe. Ein Stand in V1
- * bleibt als Einheit `kandidaten` erhalten (dieselben Felder): Sonst fielen seine Angebote aus dem Build, und die
- * Messung unterschätzte die Größe.
- */
-export function mergeProofUnit(old: ProviderRaw | undefined, einheit: string, unit: UnitState): ProviderRawV2 {
-  if (!old) return { version: 2, units: { [einheit]: unit } };
-  if (isV2(old)) return { ...old, units: { ...old.units, [einheit]: unit } };
-  return { version: 2, units: { kandidaten: old, [einheit]: unit } };
-}
+/** Einheit eines Ertragsbeweises in die Rohdatei des Anbieters, wie sie die nächste Nacht schriebe */
+export const mergeProofUnit = (old: ProviderRaw | undefined, einheit: string, unit: UnitState): ProviderRaw => ({
+  ...old,
+  version: 2,
+  units: { ...old?.units, [einheit]: unit },
+});
 
 /**
  * Text des Zustands-Commits nach dem Verwerfen (statt „n Seiten angehängt“ des verworfenen Commits). `berichtet`: die

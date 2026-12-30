@@ -31,7 +31,6 @@ import type { Judge } from "../lib/judge.ts";
 import { sessionJumps } from "../lib/jumps.ts";
 import { goneOutside } from "../lib/moves.ts";
 import { type ProviderRaw, rawsOf } from "../lib/raw.ts";
-import { offerUnits } from "../lib/refresh.ts";
 import { changedProviders, type NightlyReport, type ProviderState } from "../lib/report.ts";
 import { planFetch } from "../lib/select.ts";
 import type { fetchDetail, fetchInputs } from "./fetch-inputs.ts";
@@ -51,7 +50,7 @@ import {
 } from "./files.ts";
 import { type Geocoder, type GeocoderOptions, knownPlaces, lookUpIn } from "./geocode.ts";
 import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
-import { type Abruf, crawlDelayStats, robotsExceptionStats } from "./http.ts";
+import { crawlDelayStats, robotsExceptionStats } from "./http.ts";
 import { runIdGate } from "./id-gate.ts";
 import { type RawPage, saveRawPages } from "./raw-pages.ts";
 import { refreshProvider } from "./refresh.ts";
@@ -86,8 +85,6 @@ export interface NightlyOptions {
    * Hauptmodell ist (Plan 0048, E5: Die Streuung zwischen zwei Läufen ist groß). Standard aus; `pipeline nightly` an.
    */
   strongRetry?: boolean;
-  /** Anbieter, deren Umstellung auf V2 erzwungen wird (Plan 0048, E7, `--umstellen` nach Prüfung) */
-  forceMigrate?: readonly string[];
   /** Anbieter, deren Seiten ganz neu gelesen werden, auch unverändert (`--neu-lesen`, Plan 0071, E10) */
   reread?: readonly string[];
   /**
@@ -97,11 +94,6 @@ export interface NightlyOptions {
   judge?: Judge;
   /** Eintrag in `data/id-hinnehmen.yaml` für Anbieter und Beginn des Haltens; ohne: nichts hingenommen */
   accepted?: (providerId: string, heldSince: string) => { grund: string } | undefined;
-  /**
-   * Abrufart des Laufs (`--abruf`, `setAbruf`): Teil der Fassung, die das ID-Gate vergleicht (Arch-Review 2, M2). Ohne
-   * Angabe die des Nachtlaufs (`neu`).
-   */
-  abruf?: Abruf;
   /** Datei für das verschlüsselte Archiv der abgerufenen Seiten (Plan 0066, E3); ohne: nichts gesammelt */
   rawPagesFile?: string;
   /** für Tests: Abruf und Ferien ohne Netz */
@@ -177,11 +169,9 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
   const units: NonNullable<NightlyReport["units"]> = {};
   const readings: NonNullable<NightlyReport["readings"]> = {};
   const details: Record<string, Record<string, DetailPages>> = {};
-  const migrations: Record<string, string> = {};
   const span = nightlyWindow(o.today).freeDaysSpan;
   // vor den Einheiten geladen: `hasFuture` (E5) braucht sie, der Build danach dieselben
   const freeDays = await (o.freeDays ?? freeDaysIn(network))(span.from, span.to);
-  const force = new Set(o.forceMigrate ?? []);
   const reread = new Set(o.reread ?? []);
   const work = plan.providers.flatMap((p) => {
     const provider = byId.get(p.id);
@@ -224,7 +214,6 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
         const r = await refreshProvider({
           provider,
           fetched: input,
-          prevOfferCount: offerUnits(previous?.offers ?? [], provider.id),
           extractor: o.extractor,
           ...(geocoder ? { lookUp: lookUpIn(geocoder, provider.region) } : {}),
           signal: controller.signal,
@@ -234,10 +223,8 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           // dieselben Grenzen wie vor jedem Anbieter, jetzt vor jeder Einheit und vor dem zweiten Versuch
           mayContinue: mayGo,
           ...(o.strongRetry ? { mayRetry: mayGo } : {}),
-          forceMigrate: force.has(provider.id),
           reread: reread.has(provider.id),
           ...(o.accepted ? { acceptHeld: (since: string) => o.accepted?.(provider.id, since) !== undefined } : {}),
-          ...(o.abruf ? { abruf: o.abruf } : {}),
           freeDays,
           today: o.today,
           now: fetchedAt,
@@ -250,7 +237,6 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
           units[provider.id] = r.units;
           readings[provider.id] = r.readings;
           if (r.details) details[provider.id] = r.details;
-          if (r.migration) migrations[provider.id] = r.migration;
           // verwaiste Einheiten (geänderte URL) entfallen mit Hinweis (E6; Arch-Review 2 und 3, m1)
           const notes = [
             ...(r.warnings ?? []),
@@ -351,7 +337,6 @@ export async function runNightly(o: NightlyOptions): Promise<NightlyReport> {
     results,
     units,
     readings,
-    ...(Object.keys(migrations).length > 0 ? { migrations } : {}),
     calls,
     warnings,
     cached,
@@ -454,7 +439,6 @@ async function buildFromRaw(o: {
         ...report.notes,
       ],
       ...(written ? { written } : {}),
-      derivedCategories: report.derivedCategories,
       joined: report.joined,
       ...(file && o.previous ? { jumps: sessionJumps(o.previous.offers, file.offers, o.today) } : {}),
       ...(file && outside.length > 0 ? { outside } : {}),

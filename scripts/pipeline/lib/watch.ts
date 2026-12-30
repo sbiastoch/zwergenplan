@@ -10,7 +10,7 @@ import { addDays, berlinIsoDate, formatGermanDate } from "../../../src/domain/ti
 import type { DiscoverState } from "./discover-state.ts";
 import { shownEvents } from "./kept.ts";
 import { placesIn } from "./moves.ts";
-import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState } from "./raw.ts";
+import type { ProviderRaw, UnitState } from "./raw.ts";
 import type { NightlyReport } from "./report.ts";
 import { hostOf, normalizeUrl } from "./url.ts";
 
@@ -24,7 +24,6 @@ type WatchKind =
   | "liste"
   | "verlust"
   | "anbieter"
-  | "umstellung"
   | "ort"
   | "klaerfall"
   | "sprung"
@@ -112,7 +111,7 @@ function heldReason(held: NonNullable<UnitState["held"]>): string {
   return `${n} ${n === 1 ? "ID" : "IDs"}: ${why} (${held.lost.join(", ")})`;
 }
 
-function beilageFindings(providerId: string, raw: ProviderRawV2, today: string): WatchFinding[] {
+function beilageFindings(providerId: string, raw: ProviderRaw, today: string): WatchFinding[] {
   return Object.entries(raw.beilagen ?? {}).flatMap(([page, b]): WatchFinding[] => {
     const reason = `Beilage: ${b.reason ?? "Fehler"}`;
     if (b.klasse === "gesperrt") return [{ subject: providerId, kind: "gesperrt", page, reason, since: b.klasseSince }];
@@ -194,7 +193,7 @@ const jumpFindings = (jumps: NightlyReport["build"]["jumps"]): WatchFinding[] =>
 /** So viele Nächte darf ein Ort offen sein, ehe der Wächter ihn nennt */
 const OPEN_PLACE_DAYS = 2;
 /** Orte ohne Lage, an denen ein Angebot steht oder auf die es wartet (Plan 0077, E4), auch unklare (Plan 0086, E6) */
-function placeFindings(providerId: string, raw: ProviderRawV2, today: string): WatchFinding[] {
+function placeFindings(providerId: string, raw: ProviderRaw, today: string): WatchFinding[] {
   const used = placesIn(raw.units);
   const open = (raw.places ?? []).filter(
     (p) =>
@@ -231,10 +230,6 @@ export function watchFindings(i: {
   const out: WatchFinding[] = [];
   for (const [providerId, raw] of Object.entries(i.raws)) {
     if (!crawled.has(providerId)) continue;
-    if (!isV2(raw)) {
-      out.push({ subject: providerId, kind: "umstellung", reason: "Rohdatei noch im alten Format (V1)" });
-      continue;
-    }
     const units = Object.entries(raw.units);
     const pages = units.flatMap(([page, u]) => unitFindings(providerId, page, u, i.today));
     const allFailing =

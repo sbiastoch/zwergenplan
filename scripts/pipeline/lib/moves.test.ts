@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { goneOutside, placesIn, withMoves } from "./moves.ts";
-import type { ProviderRawV2, UnitState } from "./raw.ts";
+import type { ProviderRaw, UnitState } from "./raw.ts";
 import { rawEvent } from "./test-events.ts";
 
 const stand = (venueId: string) => ({ inputHash: "x", model: "haiku", events: [rawEvent("PEKiP", { venueId })] });
@@ -50,7 +50,7 @@ describe("goneOutside", () => {
   if (!offer || !owner || !venue) throw new Error("Fixture ohne Angebot");
   const day = "2026-10-05";
   const stray = { id: "wald", name: "Waldheim", address: "Waldweg 1, 91052 Erlangen", since: day, lastTry: day };
-  const raws = (id: string): Record<string, ProviderRawV2> => ({
+  const raws = (id: string): Record<string, ProviderRaw> => ({
     [owner.id]: { version: 2, units: {}, places: [{ ...stray, id, reason: "ausserhalb" }] },
   });
   const previous = {

@@ -156,20 +156,20 @@ export const ICAL_HEADING = "## ICAL\n";
  * Buchungsknöpfe ohne Text, `markBookingLinks` in `lib/html-extract.ts`).
  *
  * Grenzen des Pins (Arch-Review B, M1):
- * - Die Abrufart (`--abruf alt|neu`, `io/http.ts`) liegt vor `programmeText` und ist nicht pinbar. Sie ist per
- *   Workflow-Start ohne Commit umschaltbar und geht deshalb selbst in die Fassung (`partsHashOf`, Arch-Review 2, M2).
+ * - Der Abruf (`io/http.ts`) liegt vor `programmeText` und ist nicht pinbar. Ändert er, was die Seiten liefern, muss
+ *   jemand die Epoche erhöhen (Arch-Review 2, M2).
  * - `LLM_MODEL_FALLBACK` gehört bewusst nicht zur Fassung: Über das Gate entscheidet die Fassung des Laufs, nicht welches
  *   Modell am Ende geantwortet hat.
  */
 export const INPUT_EPOCH = 5;
 
-/** Prüfsumme der Fassung, mit der ein Lauf liest; ohne Angabe gilt die Abrufart des Nachtlaufs */
-export const partsHashOf = (
-  { prompt, schema, model }: { prompt: string; schema: string; model: string },
-  abruf: "alt" | "neu" = "neu",
-): string =>
+/**
+ * Prüfsumme der Fassung, mit der ein Lauf liest. `"neu"` stand für die Abrufart, als es noch zwei gab; es bleibt, sonst
+ * hielte das ID-Gate alle gespeicherten Stände für Lesungen einer anderen Fassung.
+ */
+export const partsHashOf = ({ prompt, schema, model }: { prompt: string; schema: string; model: string }): string =>
   createHash("sha256")
-    .update(JSON.stringify([prompt, schema, model, abruf, INPUT_EPOCH]))
+    .update(JSON.stringify([prompt, schema, model, "neu", INPUT_EPOCH]))
     .digest("hex");
 
 function hash(input: HashInput, pageText: (text: string) => string): string {

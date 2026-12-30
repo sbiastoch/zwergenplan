@@ -169,7 +169,7 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
   - **Link je Zeile.** HTML-Seiten verlieren ihre Links im Text. Stünde an der Zeile, wohin sie führt, könnte Code auch dort `url` setzen und Detailseiten ihrer Stelle in der Liste zuordnen.
   - **„Unbekannt“ für Kosten und Anmeldung.** Schweigt die Quelle, nimmt das Modell das Übliche an. 133 von 355 Angeboten sind kostenpflichtig ohne Preis. In zwei Probeläufen traf das Modell „unbekannt“ in 41 von 41 Fällen; dafür braucht es eine Schemaänderung und einen Text in der Oberfläche.
   - **Die Adapter `stadt-vk` und `frankenkids` durch gewöhnliche Programmseiten ersetzen.** Sie sind die letzten zwei mit Code für eine einzelne Website (ADR 0049, Punkt 1).
-  - **Den Weg vom alten Rohformat V1 entfernen** (`migrate`, `--umstellen`, `--abruf`), sobald kein Lauf ihn mehr braucht, und `keepWording`, wenn die Titel unverändert bleiben (ADR 0046).
+  - **`keepWording` entfernen**, wenn die Titel unverändert bleiben (ADR 0046).
   - **Dichte Stundenpläne** kosten bis zu 42.000 Token je Antwort. Eine kürzere Antwortform für Angebote, die sich nur in Tag und Uhrzeit unterscheiden, würde das senken.
   - **Drei Anbieter erst ab 3 Jahren** (`kindertheaterreihe-kuf`, `staatstheater-nuernberg-familie`, `theater-salz-pfeffer`) können seit der Altersgrenze kaum noch etwas liefern. Prüfen, ob sie im Katalog bleiben.
   - **Tippfehler der Seite** (falscher Tag, falscher Monat, Datum ohne Punkt am Ende) erkennt niemand; sie fallen nur auf, wenn ein Termin deshalb fehlt. Ein vertipptes Jahr findet Plan 0071, E7.
@@ -185,6 +185,9 @@ Bewusst zurückgestellt. Wer eine davon angeht, schreibt zuerst einen Plan (`doc
 
 Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Einzelheiten stehen jeweils im genannten Abschnitt des Plans in `docs/plans/archiv/`. Die meisten Punkte sind Prüfungen am echten Gerät, die nur der Nutzer machen kann.
 
+- **Aus Plan 0048 (Seite als Einheit), vor einer Änderung im Eval zu messen:**
+  - **Kontext für `kandidaten`:** Die Einheit der Sammelkalender sieht die Texte der eigenen Seiten nicht und nimmt so Angebote auf, die eine Seite wegen des Alters ausschließt (`ev-fischbach`). Denkbar: Kandidaten, deren Quelle zugleich eine eigene Seite ist, nur aus der Seite nehmen.
+  - **Zwillinge gleicher Bauart** (`stadtteilhaus-fisch`): Sammelfassung und Einzelgruppen auch bei gleichem Format zusammenlegen, wenn die Termine der einen ganz in der anderen liegen. Es dürfen keine echten Parallelgruppen verloren gehen.
 - **Aqua-Gym Düsseldorf ohne Terminquelle** (Plan 0092, Abnahme): `widget.fitogram.pro` ist im DNS nicht mehr zu finden (Trockenlauf 52792268833, 2026-12-30), beide Terminseiten im Katalog sind damit tot. Auf der Website des Anbieters nachsehen, worüber jetzt gebucht wird; gibt es keine lesbare Quelle, `skipCrawl` mit Grund.
 - **Preise und Alter in Düsseldorf** (Plan 0093, E2): Die drei größten Lücken der Stadt sind das ASG-Bildungsforum ohne Preis (160 Angebote) und ohne Alter (130) sowie die efa ohne Preis (134; Stand 2026-12-30). Nachsehen, ob die Seiten beides nennen und wir es nicht lesen.
 - **Kartenformen je Stadt nachladen** (Plan 0093, E1): Jede Stadt macht `zahlen/` rund 1,6 kB größer (gepackt 35 von 48 kB). Ab etwa sieben weiteren Städten nur die gewählte Form laden.
@@ -249,7 +252,6 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - Extraktion stabiler machen: Titel, Format, Ort, Anmeldung und Kosten wechseln von Lauf zu Lauf; Sternenhaus-Vorstellungen fehlen; Wassermäuse-Reihe bis Oktober 2027 statt bis zum nächsten Kurs.
   - Dubletten mit verschiedenem ersten Kernwort („Tanzen für Mama & Baby …“ / „MAWIBA-Tanzkurs …“, FBS am 18.10.) und über verschiedene Formate (FBS „Abenteuerturnen 1“ als `kurs` und als drei `einmalig`) bleiben stehen; die alte ID wird dann mehrdeutig.
   - Dubletten mit leerem Kerntitel (Ev. Langwasser „MiniClub Eltern-Kind-Gruppe (Mo 15–17 Uhr)“, CVJM „Mini-Club Dienstagvormittag“) bleiben stehen.
-- **Plan 0037** (eine Kategorie je Angebot, noch aktiv): Stufe C steht aus. Frühestens 7 Tage nach Stufe B, wenn zwei Nachtläufe `derivedCategories` = 0 melden und `data/raw/` kein Event ohne `category` mehr hat (E7). Dann `RawEvent.category` Pflicht, Rückfall, Zähler und `fallbackCategory` entfernen. `withCategory` und `adoptSite` verlieren nur den Themen-Rückfall, das Falten alter Werte bleibt (Nachtrag A, NA6). Dieser Punkt entfällt mit Stufe C. **Nachtrag Plan 0089:** `angebote.json` gibt es erst seit dem 2026-12-30, ein Altwert kann darin nicht stehen. `withCategory` und `adoptSite` können deshalb ganz entfallen, mit Nachtrag zu ADR 0043, Punkt 5; `filterFromSearch` braucht `foldCategory` weiter.
 - **Plan 0032** (Daten automatisch, ersetzt durch Plan 0050; am 2026-12-30 am Code nachgesehen, was noch gilt):
   - Weiterleitungen ohne DNS-Prüfung (`lib/redirect.ts`): Ein öffentlicher Name, der auf eine interne Adresse auflöst, kommt durch. Der Abruf läuft nur im Job mit Leserecht.
   - `evals/results.md` nennt nur den Hash über Prompt und Schema, nicht über die Eval-Fälle. Ändern sich die Fälle, sind zwei Zeilen mit gleichem Hash nicht vergleichbar.

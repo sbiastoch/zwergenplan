@@ -22,7 +22,7 @@ import { emptyState } from "../lib/discover-state.ts";
 import type { CallRecord, ExtractOutcome, Extractor, ExtractResult } from "../lib/extract.ts";
 import type { PageOutcome } from "../lib/fetch.ts";
 import type { Judge, JudgeInput, JudgeResult, Verdict } from "../lib/judge.ts";
-import { isV2, type ProviderRaw, providerStatus, RawEvent } from "../lib/raw.ts";
+import { type ProviderRaw, providerStatus, RawEvent } from "../lib/raw.ts";
 import { RestingFile } from "../lib/resting.ts";
 import { type FetchPlan, planFetch } from "../lib/select.ts";
 import { okOutcome, unitOfInput } from "../lib/test-events.ts";
@@ -142,15 +142,16 @@ const fakeFetch =
     return out;
   };
 
-/** Zustand einer Einheit bzw. des Anbieters (V1) */
+/** Zustand einer Einheit, ohne Angabe der ersten */
 const unitOf = (raw: ProviderRaw | undefined, unit?: string) =>
-  raw && isV2(raw) ? (unit ? raw.units[unit] : Object.values(raw.units)[0]) : raw;
+  raw ? (unit ? raw.units[unit] : Object.values(raw.units)[0]) : raw;
 
 const treff = RawEvent.parse({
   providerId: "familientreff-beispiel",
   venueId: "familientreff-beispiel-haus",
   title: "Offener Krabbeltreff",
   summary: "Spielen und Austausch für Familien mit Babys.",
+  category: "krabbel-spielgruppen",
   topics: ["krabbelgruppe"],
   format: "regelmaessig",
   registration: "ohne-anmeldung",
@@ -175,7 +176,7 @@ const treffs = [1, 2, 3].map((k) => ({
   schedule: { ...treff.schedule, start: `1${k}:00`, end: `1${k}:45` },
 }));
 
-/** Fake-Extraktor: zählt Aufrufe; Familientreff bekommt drei Treffs (genug für die Umstellung), alle anderen keine Termine. */
+/** Fake-Extraktor: zählt Aufrufe; Familientreff bekommt drei Treffs, alle anderen keine Termine. */
 function fakeExtractor(outcomeFor?: (id: string) => ExtractOutcome | undefined) {
   const seen: string[] = [];
   const extractor: Extractor = async (input): Promise<ExtractResult> => {
@@ -215,7 +216,7 @@ const options = (dirsOf: ReturnType<typeof tempData>, extractor: Extractor) => (
 });
 
 describe("runNightly (Plan 0032, E5/E6)", () => {
-  it("extrahiert, schreibt data/raw (V2) und offers.json; die zweite Nacht mit gleicher Eingabe ruft kein Modell", async () => {
+  it("extrahiert, schreibt data/raw und offers.json; die zweite Nacht mit gleicher Eingabe ruft kein Modell", async () => {
     const dirsOf = tempData();
     const { extractor, seen } = fakeExtractor();
     const first = await runNightly({ ...options(dirsOf, extractor), fetch: fakeFetch(["gemeinde-beispiel"]) });
@@ -223,10 +224,8 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(first.calls).toHaveLength(seen.length);
     expect(first.results["familientreff-beispiel"]).toBe("extrahiert");
     expect(first.results["musikschule-beispiel"]).toBe("extrahiert");
-    // ohne Rohdatei, mit Angeboten im Vorstand: umgestellt wird nur ganz (E7)
-    // Ausfall bleibt sichtbar (Ampel), der Grund der ausstehenden Umstellung steht in migrations
+    // Ausfall ohne Vorzustand: Der Zustand hält den Fehler fest, die Angebote kommen aus dem Vorstand
     expect(first.results["gemeinde-beispiel"]).toBe("ausgefallen");
-    expect(first.migrations?.["gemeinde-beispiel"]).toMatch(/^ohne gültiges Ergebnis: seite:/);
     expect(first.units?.["familientreff-beispiel"]).toEqual({
       "seite:https://example.org/familientreff/programm": "extrahiert",
     });
@@ -244,13 +243,12 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     );
     const rawDir = join(dirsOf.dataDir, "raw");
     const ft = readRaw(rawDir, "familientreff-beispiel");
-    expect(ft && isV2(ft)).toBe(true);
     expect(unitOf(ft)?.events).toHaveLength(3);
     expect(unitOf(readRaw(rawDir, "musikschule-beispiel"))).toMatchObject({ status: "keine-termine", model: "haiku" });
-    expect(readRaw(rawDir, "gemeinde-beispiel")).toBeUndefined();
+    expect(unitOf(readRaw(rawDir, "gemeinde-beispiel"))).toMatchObject({ events: [], status: "fehler" });
     const offers = JSON.parse(readFileSync(join(dirsOf.dataDir, "offers.json"), "utf8"));
     expect(offers.horizon).toEqual({ from: TODAY, to: "2027-10-06" });
-    // gemeinde-beispiel (nicht umgestellt) behält seinen Vorstand
+    // gemeinde-beispiel (nie gelesen) behält seinen Vorstand
     expect(offers.offers.some((o: { providerId: string }) => o.providerId === "gemeinde-beispiel")).toBe(true);
     expect(existsSync(join(dirsOf.runDir, "nightly.json"))).toBe(true);
     expect(existsSync(join(dirsOf.runDir, "fetch", "hashes.json"))).toBe(true);
@@ -263,18 +261,6 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(again.results["musikschule-beispiel"]).toBe("unveraendert");
     expect(read(again)).toEqual({ fresh: 0, kept: 3, gone: 0 });
     expect(again.cached).toBeGreaterThan(0);
-  });
-
-  it("Abrufart des Laufs landet in partsHash, nicht in inputHash (Arch-Review 2, M2)", async () => {
-    const unitAfter = async (abruf?: "alt" | "neu") => {
-      const dirsOf = tempData();
-      await runNightly({ ...options(dirsOf, fakeExtractor().extractor), ...(abruf ? { abruf } : {}) });
-      const raw = readRaw(join(dirsOf.dataDir, "raw"), "familientreff-beispiel");
-      return raw && isV2(raw) ? Object.values(raw.units)[0] : undefined;
-    };
-    const [none, alt] = [await unitAfter(), await unitAfter("alt")];
-    expect(alt?.inputHash).toBe(none?.inputHash);
-    expect(alt?.partsHash).not.toBe(none?.partsHash);
   });
 
   it("Anbieter mit coveredBy und Terminseite: kein Absturz, nur die Einheit kandidaten (Arch-Review 2, B1)", async () => {
@@ -292,7 +278,7 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
   it("geänderte URL mit Prüfhinweis: beide Hinweise stehen im Bericht (Arch-Review 3, m1)", async () => {
     const dirsOf = tempData();
     const only = ["familientreff-beispiel"];
-    await runNightly({ ...options(dirsOf, fakeExtractor().extractor), only, forceMigrate: only });
+    await runNightly({ ...options(dirsOf, fakeExtractor().extractor), only });
     const file = join(dirsOf.dataDir, "providers.yaml");
     const entries = parse(readFileSync(file, "utf8")) as Array<{ id: string; programme: Array<{ url: string }> }>;
     const ft = entries.find((p) => p.id === "familientreff-beispiel");
@@ -308,24 +294,6 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     ]);
   });
 
-  it("Umstellung mit Einbruch bleibt aus; --umstellen erzwingt sie (Plan 0048, E7)", async () => {
-    const dirsOf = tempData();
-    const one = (id: string): ExtractOutcome | undefined =>
-      id === "familientreff-beispiel" ? okOutcome([treff]) : undefined;
-    const r = await runNightly({ ...options(dirsOf, fakeExtractor(one).extractor), only: ["familientreff-beispiel"] });
-    expect(r.results["familientreff-beispiel"]).toBe("umstellung-ausstehend");
-    expect(r.migrations?.["familientreff-beispiel"]).toBe("Einbruch (4 → 1 Angebote)");
-    const rawDir = join(dirsOf.dataDir, "raw");
-    expect(readRaw(rawDir, "familientreff-beispiel")).toBeUndefined();
-    const forced = await runNightly({
-      ...options(dirsOf, fakeExtractor(one).extractor),
-      only: ["familientreff-beispiel"],
-      forceMigrate: ["familientreff-beispiel"],
-    });
-    expect(forced.results["familientreff-beispiel"]).toBe("extrahiert");
-    expect(unitOf(readRaw(rawDir, "familientreff-beispiel"))?.events).toHaveLength(1);
-  });
-
   it("Hinweise der Prüfung je Anbieter stehen im Bericht (nightly.json)", async () => {
     const dirsOf = tempData();
     const { extractor } = fakeExtractor((id) =>
@@ -335,18 +303,6 @@ describe("runNightly (Plan 0032, E5/E6)", () => {
     expect(r.warnings).toEqual({ "musikschule-beispiel": ["Kurs ist schon vorbei"] });
     const report = JSON.parse(readFileSync(join(dirsOf.runDir, "nightly.json"), "utf8"));
     expect(report.warnings).toEqual(r.warnings);
-  });
-
-  it("schreibt build.derivedCategories nach nightly.json (Übergang Plan 0037, E5)", async () => {
-    const dirsOf = tempData();
-    // Rohevent ohne category (Zustand vor Stufe A): gemeinde-beispiel bekommt es und der Build leitet die Kategorie ab
-    const ohneCategory = { ...treff, providerId: "gemeinde-beispiel", venueId: "gemeinde-beispiel-gemeindehaus" };
-    const { extractor } = fakeExtractor((id) => (id === "gemeinde-beispiel" ? okOutcome([ohneCategory]) : undefined));
-    const r = await runNightly(options(dirsOf, extractor));
-    expect(r.build.derivedCategories).toBeGreaterThan(0);
-    const report = JSON.parse(readFileSync(join(dirsOf.runDir, "nightly.json"), "utf8"));
-    expect(report.build.derivedCategories).toBe(r.build.derivedCategories);
-    expect(report.build.notes.join("\n")).toContain("aus den Themen abgeleitet");
   });
 
   it("der erste abort beendet den Lauf geordnet: Rest bleibt unverändert, build läuft trotzdem", async () => {
@@ -651,7 +607,6 @@ describe("runNightly: Seitenausfall kostet nur die Seite (Plan 0048, Ziel 1)", (
       fetch: fakeFetch(fails, (url) => `Programm ${url}${url === A && a.length > 0 ? " mit neuem Kurs" : ""}`, 404),
       today: day,
       now: () => `${day}T03:00:00+02:00`,
-      forceMigrate: ["familientreff-beispiel"],
     });
     const offers = readPreviousOffers(join(dirsOf.dataDir, "offers.json"))?.offers ?? [];
     const idOf = (title: string) => offers.find((o) => o.title === title)?.id;
@@ -742,7 +697,7 @@ describe("runNightly: zweiter Versuch auch bei gleichem Fallback-Modell (Plan 00
   it("Einbruch mit opus/opus: zweiter Aufruf, erst danach pending", async () => {
     const dirsOf = tempData();
     const only = ["familientreff-beispiel"];
-    await runNightly({ ...options(dirsOf, fakeExtractor().extractor), only, forceMigrate: only });
+    await runNightly({ ...options(dirsOf, fakeExtractor().extractor), only });
     const seen: boolean[] = [];
     const extractor: Extractor = async (input) => {
       seen.push(input.strong ?? false);
@@ -785,7 +740,6 @@ describe("runBuildOnly (nightly --build-only, Arch-Review S5, M1)", () => {
     await runNightly({
       ...options(dirsOf, fakeExtractor().extractor),
       fetch: fakeFetch(["theater-beispiel"]),
-      forceMigrate: ["theater-beispiel"],
     });
     const rawDir = join(dirsOf.dataDir, "raw");
     const theater = readRaw(rawDir, "theater-beispiel");
@@ -854,7 +808,7 @@ describe("runBuildOnly: eine falsch angehängte Seite loswerden (Skill babyevent
       outcome: okOutcome(unitOfInput(input) === `seite:${WRONG}` ? [wrong] : treffs),
       calls: [],
     });
-    await runNightly({ ...options(dirsOf, extractor), only: [ID], forceMigrate: [ID] });
+    await runNightly({ ...options(dirsOf, extractor), only: [ID] });
     const offersFile = join(dirsOf.dataDir, "offers.json");
     const hasWrong = () => readPreviousOffers(offersFile)?.offers.some((o) => o.title === wrong.title);
     const buildOnly = () =>
@@ -978,7 +932,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     );
   function rawUnit(dirsOf: Dirs, unit = UNIT_A, dir = join(dirsOf.dataDir, "raw")) {
     const r = readRaw(dir, PROVIDER);
-    return r && isV2(r) ? r.units[unit] : undefined;
+    return r ? r.units[unit] : undefined;
   }
   const byId = (ids: Record<string, string>) => Object.entries(ids).sort(([, a], [, b]) => a.localeCompare(b));
   const expectInherited = (dirsOf: Dirs, ids: Record<string, string>, file?: string) => {
@@ -1001,7 +955,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     const dirsOf = tempData();
     if (withB) addPageB(dirsOf);
     const { extractor } = unitExtractor((u) => (u === UNIT_B ? [massage] : treffs));
-    const r = await runNightly({ ...options(dirsOf, extractor), only, forceMigrate: only });
+    const r = await runNightly({ ...options(dirsOf, extractor), only });
     expect(r.build.errors).toEqual([]);
     const ids = idsByTitle(dirsOf);
     expect(Object.keys(ids).sort()).toEqual([...treffs.map((t) => t.title), ...(withB ? ["Babymassage"] : [])].sort());
@@ -1185,7 +1139,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
         outcome: okOutcome(treffs.map((e) => ({ ...e, venueId: input.places?.unclear.add("Saal") ?? "" }))),
         calls: [call("extract", PROVIDER)],
       });
-      const first = await runNightly({ ...options(dirsOf, lost), only, forceMigrate: only, geocoder: geocoder(down) });
+      const first = await runNightly({ ...options(dirsOf, lost), only, geocoder: geocoder(down) });
       expect(first.build.errors).toEqual([]);
       const before = shown(dirsOf);
       expect(before.venues.map((v) => v.includes("ort-unklar"))).toEqual([true, true, true]);
@@ -1203,7 +1157,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
       expect(held.build.errors).toEqual([]);
       expect(shown(dirsOf)).toMatchObject({ ids: before.ids, venues: before.venues });
       const state = readRaw(join(dirsOf.dataDir, "raw"), PROVIDER);
-      const kept = state && isV2(state) ? (state.places ?? []).map((p) => p.id).sort() : [];
+      const kept = state ? (state.places ?? []).map((p) => p.id).sort() : [];
       expect(kept).toEqual([...before.venues].sort());
     });
   });
@@ -1323,7 +1277,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     async function withCourse() {
       const dirsOf = tempData();
       const { extractor } = unitExtractor(() => [...treffs, running]);
-      await runNightly({ ...options(dirsOf, extractor), only, forceMigrate: only });
+      await runNightly({ ...options(dirsOf, extractor), only });
       const id = idsByTitle(dirsOf)[running.title];
       if (id === undefined) throw new Error("Kurs fehlt");
       const course = () => readPreviousOffers(join(dirsOf.dataDir, "offers.json"))?.offers.find((o) => o.id === id);
@@ -1673,7 +1627,6 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     await runNightly({
       ...options(dirsOf, unitExtractor(() => [old]).extractor),
       only,
-      forceMigrate: only,
     });
     const before = (readPreviousOffers(join(dirsOf.dataDir, "offers.json"))?.offers ?? []).filter(
       (o) => o.providerId === PROVIDER,
@@ -1713,7 +1666,6 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     await runNightly({
       ...options(dirsOf, unitExtractor((u) => (u === UNIT_A ? [massage] : treffs)).extractor),
       only,
-      forceMigrate: only,
     });
     const ids = idsByTitle(dirsOf);
     expect(ids["Babymassage"]).toBeDefined();
@@ -1917,9 +1869,7 @@ describe("runNightly: ID-Gate (ADR 0041; Plan 0049, Nachtrag 2, B)", () => {
     expect(rawUnit(dirsOf, UNIT_A)).toEqual(beforeA);
     // B hat in der neuen Fassung ebenfalls ein neues Ergebnis (anderer Schlüssel), ohne Verlust; auch B geht auf den Vorstand
     const after = readRaw(rawDir, PROVIDER);
-    expect(after && isV2(after) && before && isV2(before) ? after.units : undefined).toEqual(
-      before && isV2(before) ? before.units : undefined,
-    );
+    expect(after && before ? after.units : undefined).toEqual(before ? before.units : undefined);
     expect(r.idGate?.map((e) => [e.unit, e.outcome, e.held, e.ids])).toEqual([
       [UNIT_B, "gehalten", "grenze", []],
       [UNIT_A, "gehalten", "grenze", []],

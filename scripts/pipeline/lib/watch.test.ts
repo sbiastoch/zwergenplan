@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { DiscoverState } from "./discover-state.ts";
-import { type ProviderRaw, type ProviderRawV1, type ProviderRawV2, RawEvent, type UnitState } from "./raw.ts";
+import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import {
   type Measurement,
   measurementOf,
@@ -22,6 +22,7 @@ const ev = RawEvent.parse({
   venueId: "familientreff-beispiel-haus",
   title: "Offener Krabbeltreff",
   summary: "Spielen und Austausch für Familien mit Babys.",
+  category: "krabbel-spielgruppen",
   topics: ["krabbelgruppe"],
   format: "regelmaessig",
   registration: "ohne-anmeldung",
@@ -45,7 +46,7 @@ const ok = (over: Partial<UnitState> = {}): UnitState => ({
 /** Einheit im Fehler seit `since` */
 const failing = (since: string, over: Partial<UnitState> = {}): UnitState =>
   ok({ status: "fehler", reason: "HTTP 503", failingSince: since, ...over });
-const v2 = (units: Record<string, UnitState>, beilagen?: ProviderRawV2["beilagen"]): ProviderRawV2 => ({
+const v2 = (units: Record<string, UnitState>, beilagen?: ProviderRaw["beilagen"]): ProviderRaw => ({
   version: 2,
   units,
   ...(beilagen ? { beilagen } : {}),
@@ -138,7 +139,7 @@ describe("watchFindings (Plan 0048, E10)", () => {
 
   it("ort ab der dritten Nacht, auch ein unklarer, solange etwas dort steht (Plan 0086, E6)", () => {
     const id = "familientreff-beispiel-ort-unklar";
-    const since = (day: string, venueId = id): ProviderRawV2 => ({
+    const since = (day: string, venueId = id): ProviderRaw => ({
       ...v2({ [A]: ok({ events: [{ ...ev, venueId }] }) }),
       places: [{ id, name: "Aula", since: day, reason: "unklar", lastTry: day }],
     });
@@ -274,21 +275,6 @@ describe("watchFindings (Plan 0048, E10)", () => {
       a: v2({ [A]: failing("2026-10-24T03:00:00+02:00"), [B]: failing("2026-10-27T03:00:00+01:00") }),
     });
     expect(mixed.map((f) => f.kind)).toEqual(["seite"]);
-  });
-
-  it("umstellung je V1-Datei", () => {
-    const v1: ProviderRawV1 = {
-      events: [ev],
-      inputHash: "h",
-      model: "haiku",
-      status: "ok",
-      checkedAt: "2026-10-27T03:00:00+01:00",
-      changedAt: "2026-10-20T03:00:00+02:00",
-      sources: [],
-    };
-    expect(find({ b: v1, a: v2({ [A]: ok() }) })).toEqual([
-      { subject: "b", kind: "umstellung", reason: "Rohdatei noch im alten Format (V1)" },
-    ]);
   });
 
   it("gescheiterte Beilage ab dem zweiten Tag", () => {
@@ -430,14 +416,14 @@ describe("watchIssue (Plan 0048, E10)", () => {
 
   it("Liste mit Anbieter, Art, Seite, Grund, seit; letzte Zeile der Marker", () => {
     const text = watchIssue(
-      [f(), f({ subject: "b", kind: "umstellung", page: undefined, reason: "V1", since: undefined })],
+      [f(), f({ subject: "b", kind: "anbieter", page: undefined, reason: "HTTP 500", since: undefined })],
       today,
     );
     const lines = text.split("\n");
     expect(lines[0]).toContain("27.10.2026");
     expect(lines).toContain(`- \`a\` · seite · \`${B}\` · \`HTTP 503\` · seit 25.10.2026`);
-    expect(lines).toContain("- `b` · umstellung · `V1`");
-    expect(lines.at(-1)).toBe(`<!-- waechter: a#${hash8(B)}:seite,b:umstellung -->`);
+    expect(lines).toContain("- `b` · anbieter · `HTTP 500`");
+    expect(lines.at(-1)).toBe(`<!-- waechter: a#${hash8(B)}:seite,b:anbieter -->`);
     expect(lines.at(-1)).toMatch(WATCH_MARKER);
   });
 

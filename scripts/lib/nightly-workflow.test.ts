@@ -55,10 +55,8 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(workflow.on.workflow_dispatch.inputs["timeout"]?.default).toBe("90");
   });
 
-  it("umstellen und only werden geprüft und weitergegeben, budget_min bleibt 40 Minuten unter timeout", () => {
-    expect(step?.env).toMatchObject({ UMSTELLEN: "${{ inputs.umstellen }}", TIMEOUT: "${{ inputs.timeout || '90' }}" });
-    expect(step?.run).toContain('[[ "$UMSTELLEN" =~ ^[a-z0-9,-]*$ ]]');
-    expect(step?.run).toContain('args+=(--umstellen "$UMSTELLEN")');
+  it("budget_min bleibt 40 Minuten unter timeout", () => {
+    expect(step?.env).toMatchObject({ TIMEOUT: "${{ inputs.timeout || '90' }}" });
     expect(step?.run).toContain("+ 40 > TIMEOUT");
     // budget_min und timeout nur als Zahl in die Arithmetik (Arch-Review m4)
     expect(step?.run).toContain('[[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]]');
@@ -127,23 +125,6 @@ describe("nightly.yml (Plan 0048, E7)", () => {
     expect(modusOf({ ...base, INPUT_MODUS: "messen", NETZ: "vgn" }).text).toContain("nicht bei messen");
     expect(modusOf({ ...base, INPUT_MODUS: "messen", NETZ: "" }).ok).toBe(true);
     expect(modusOf({ ...base, INPUT_MODUS: "trocken", NETZ: "vrr" }).ok).toBe(true);
-  });
-
-  it("abruf als Auswahl, beim Zeitplan neu (N1), an nightly und fetch weitergegeben (Plan 0048, E8)", () => {
-    expect(workflow.on.workflow_dispatch.inputs["abruf"]).toMatchObject({
-      options: ["neu", "alt", "beide"],
-      default: "neu",
-    });
-    expect(step?.env).toMatchObject({ ABRUF: "${{ inputs.abruf || 'neu' }}" });
-    expect(step?.run).toContain('--abruf "$ABRUF"');
-    const fetchStep = workflow.jobs["fetch"]?.steps.find((s) => s.name === "Abruf");
-    expect(fetchStep?.env).toMatchObject({ ABRUF: "${{ inputs.abruf || 'neu' }}" });
-    expect(fetchStep?.run).toContain('--abruf "$ABRUF"');
-    // mit alt keine Vornacht aus dem anderen Abruf (Arch-Review S3, m8)
-    const save = workflow.jobs["fetch"]?.steps.filter(
-      (s) => s.name === "Hashes für die nächste Nacht" || s.uses?.startsWith("actions/cache/save"),
-    );
-    expect(save?.map((s) => s.if)).toEqual(["inputs.abruf != 'alt'", "inputs.abruf != 'alt'"]);
   });
 
   it("Modell und Effort: Nachtlauf Haiku high, Entdecken Opus high (Plan 0048, Nachtrag 4)", () => {
@@ -428,14 +409,12 @@ exit 0
   });
 
   it("offenes Issue, neues Paar: bearbeiten und kommentieren mit Anbieter und Art", () => {
-    const log = run({ state: "OPEN", body: text("a:leer") }, text("a:leer,b#1a2b3c4d:seite,c:umstellung"));
+    const log = run({ state: "OPEN", body: text("a:leer") }, text("a:leer,b#1a2b3c4d:seite,c:einbruch"));
     expect(calls(log)).toEqual([
       "gh issue edit 7 --repo o/r --body-file waechter/waechter.md",
       "gh issue comment 7 --repo o/r --body-file kommentar.md",
     ]);
-    expect(log).toMatch(
-      /Neue Befunde \([0-9.]+\), Einzelheiten im Text oben:\n\n- `b` · seite\n- `c` · umstellung\n>>/,
-    );
+    expect(log).toMatch(/Neue Befunde \([0-9.]+\), Einzelheiten im Text oben:\n\n- `b` · seite\n- `c` · einbruch\n>>/);
   });
 
   it("offenes Issue, gleiche Paare: nur bearbeiten", () => {

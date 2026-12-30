@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CallRecord } from "./extract.ts";
-import { CATEGORY_CONFLICT, ProviderRaw, RawEvent } from "./raw.ts";
+import { CATEGORY_CONFLICT, ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 import {
   assessRun,
   changedProviders,
@@ -50,16 +50,38 @@ function report(over: Partial<NightlyReport> = {}): NightlyReport {
 
 const live: LiveStatus = { kind: "aktuell", commit: "abc1234" };
 
-const raw = (over: Partial<ProviderRaw>): ProviderRaw =>
+const UNIT = "seite:https://example.org/x";
+const raw = (over: Partial<UnitState>): ProviderRaw =>
   ProviderRaw.parse({
-    events: [],
-    inputHash: "h0",
-    model: "haiku",
-    changedAt: "2026-10-01T02:00:00+02:00",
-    status: "ok",
-    checkedAt: "2026-10-12T02:00:00+02:00",
-    sources: [],
-    ...over,
+    version: 2,
+    units: {
+      [UNIT]: {
+        events: [],
+        inputHash: "h0",
+        model: "haiku",
+        changedAt: "2026-10-01T02:00:00+02:00",
+        status: "ok",
+        checkedAt: "2026-10-12T02:00:00+02:00",
+        ...over,
+      },
+    },
+  });
+
+const event = (i: number) =>
+  RawEvent.parse({
+    providerId: "a",
+    venueId: "a-haus",
+    title: `Treff ${i}`,
+    summary: "Spielen und Austausch.",
+    category: "krabbel-spielgruppen",
+    topics: ["krabbelgruppe"],
+    format: "regelmaessig",
+    registration: "ohne-anmeldung",
+    cost: "kostenlos",
+    url: "https://example.org/a",
+    sourceUrl: "https://example.org/a",
+    availability: { status: "ohne-anmeldung" },
+    schedule: { kind: "weekly", weekdays: ["WE"], start: "10:00", from: "2026-10-07", skipHolidays: true },
   });
 
 describe("assessRun (E6: Ampel)", () => {
@@ -171,10 +193,10 @@ describe("renderStatus (E10)", () => {
       b: raw({ status: "fehler", reason: "HTTP 404", failingSince: "2026-10-09T02:00:00+02:00" }),
       c: raw({
         status: "ok",
-        pending: { inputHash: "h", model: "haiku", events: [] },
+        events: [event(0), event(1), event(2)],
+        pending: { inputHash: "h", model: "haiku", events: [event(0)] },
       }),
     },
-    stock: { c: 7 },
     fetchReport: "# Abruf 2026-10-12\n\n- Anbieter: 4",
   });
 
@@ -184,6 +206,7 @@ describe("renderStatus (E10)", () => {
       venueId: "a-ort-unklar",
       title: "Turnen | Mini",
       summary: "Turnen mit Kind.",
+      category: "krabbel-spielgruppen",
       topics: ["krabbelgruppe"],
       format: "regelmaessig",
       registration: "ohne-anmeldung",
@@ -201,7 +224,7 @@ describe("renderStatus (E10)", () => {
       units: { "seite:https://example.org/a": { ...checked, events: [event], checkedAt: at, changedAt: at } },
       places: [{ ...place, reason: "unklar" }],
     });
-    const text = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: { a }, stock: {} });
+    const text = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: { a } });
     expect(text).toMatch(/\| a \| Aula \| – \| offen \(unklar\) \| 1: Turnen .{1,2} Mini \|/);
   });
 
@@ -217,12 +240,12 @@ describe("renderStatus (E10)", () => {
   });
 
   it("jede Quelle mit fehler samt Grund und failingSince, auch Sammelkalender", () => {
-    expect(md).toContain("| b | HTTP 404 | 09.10.2026 |");
+    expect(md).toContain(`| b ${UNIT} | HTTP 404 | 09.10.2026 |`);
     expect(md).toContain("| evangelische-termine (Sammelkalender) | HTTP 502 | – |");
   });
 
   it("zurückgehaltene Einbrüche mit Bestand und neuer Zahl", () => {
-    expect(md).toContain("| c | 7 | 0 |");
+    expect(md).toContain(`| c ${UNIT} | 3 | 1 |`);
   });
 
   it("Warnungen je Anbieter", () => {
@@ -245,7 +268,7 @@ describe("renderStatus (E10)", () => {
   it("Archiv der Rohseiten: Zahl und Größe, sonst der Fehler in einer Zeile; ohne Archiv nichts (Plan 0066, E3)", () => {
     const line = (rawPages: NightlyReport["rawPages"]) => {
       const r = report({ ...(rawPages ? { rawPages } : {}) });
-      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })
+      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} })
         .split("\n")
         .find((l) => l.includes("Rohseiten"));
     };
@@ -260,7 +283,7 @@ describe("renderStatus (E10)", () => {
     const line = (build: Partial<NightlyReport["build"]>) => {
       const base = report();
       const r = NightlyReport.parse({ ...base, build: { ...base.build, ...build } });
-      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })
+      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} })
         .split("\n")
         .find((l) => l.includes("Sprung"));
     };
@@ -277,7 +300,7 @@ describe("renderStatus (E10)", () => {
     const line = (outside?: NonNullable<NightlyReport["build"]["outside"]>) => {
       const base = report();
       const r = NightlyReport.parse({ ...base, build: { ...base.build, ...(outside ? { outside } : {}) } });
-      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })
+      return renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} })
         .split("\n")
         .find((l) => l.includes("außerhalb des Gebiets"));
     };
@@ -295,7 +318,7 @@ describe("renderStatus (E10)", () => {
         return [`seite:${i}`, reading] as const;
       });
       const r = report({ readings: { a: Object.fromEntries(units) } });
-      const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} });
+      const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} });
       return md.split("\n").find((l) => l.includes("Gelesen"));
     };
     expect(line(2, undefined, 1)).toMatch(/0 entfallen; 3 Einwände offen auf 2 Seiten$/);
@@ -306,7 +329,7 @@ describe("renderStatus (E10)", () => {
   it("Lesungen in einer Zeile, auch im Commit-Text; in alten Berichten nichts (Plan 0071, E13)", () => {
     const line = (readings: NightlyReport["readings"]) => {
       const r = report({ ...(readings ? { readings } : {}) });
-      const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} });
+      const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {} });
       return [md, nightlyCommitMessage(r, {})].map((text) => text.split("\n").find((l) => l.includes("Gelesen")));
     };
     const text =
@@ -340,7 +363,6 @@ describe("renderStatus (E10)", () => {
       verdict: assessRun(undefined, { live }),
       live,
       raws: {},
-      stock: {},
     });
     expect(none).toContain("Ampel: rot");
     expect(none).toContain("kein Bericht");
@@ -357,7 +379,7 @@ describe("nightlyCommitMessage (Commit des Nachtlaufs)", () => {
     expect(subject).toBe("data: Nachtlauf 2026-10-12 (330 Angebote, 2 Anbieter geändert)");
     expect(empty).toBe("");
     expect(body).toContain("Angebote 330 (vorher 325), Termine 2.100 (vorher 2.050)");
-    expect(body).toContain("Fehler: b (HTTP 404)");
+    expect(body).toContain(`Fehler: b (${UNIT}: HTTP 404)`);
     expect(body.join("\n")).toContain("Schätzung API-Gegenwert");
   });
 
@@ -421,47 +443,7 @@ describe("parseCommitLog (Commits mit Dateien, für den Live-Stand)", () => {
   });
 });
 
-describe("Übergang Plan 0037: abgeleitete Kategorien und Widersprüche (E2, E5)", () => {
-  const LINE = "Kategorie aus Themen abgeleitet: 3 Angebote (Übergang Plan 0037)";
-  const withBuild = (derivedCategories?: number) =>
-    report({
-      build: {
-        offers: 330,
-        sessions: 2100,
-        errors: [],
-        notes: [],
-        written: "data/offers.json",
-        ...(derivedCategories === undefined ? {} : { derivedCategories }),
-      },
-    });
-
-  it("Zeile „Kategorie aus Themen abgeleitet“ nur bei N > 0, im Commit-Text und im Bericht", () => {
-    expect(nightlyCommitMessage(withBuild(3), {})).toContain(LINE);
-    expect(nightlyCommitMessage(withBuild(0), {})).not.toContain("Kategorie aus Themen abgeleitet");
-    expect(nightlyCommitMessage(withBuild(), {})).not.toContain("Kategorie aus Themen abgeleitet");
-    const r = withBuild(3);
-    expect(renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: {}, stock: {} })).toContain(LINE);
-  });
-
-  it("NightlyReport liest einen alten Bericht ohne derivedCategories", () => {
-    expect(withBuild().build.derivedCategories).toBeUndefined();
-  });
-
-  const event = (i: number) =>
-    RawEvent.parse({
-      providerId: "a",
-      venueId: "a-haus",
-      title: `Treff ${i}`,
-      summary: "Spielen und Austausch.",
-      topics: ["krabbelgruppe"],
-      format: "regelmaessig",
-      registration: "ohne-anmeldung",
-      cost: "kostenlos",
-      url: "https://example.org/a",
-      sourceUrl: "https://example.org/a",
-      availability: { status: "ohne-anmeldung" },
-      schedule: { kind: "weekly", weekdays: ["WE"], start: "10:00", from: "2026-10-07", skipHolidays: true },
-    });
+describe("Kategorie gegen Themen (Plan 0037, E2)", () => {
   const events = (n: number) => Array.from({ length: n }, (_, i) => event(i));
   const conflict = `events.0 („Treff 0“).category: musik ${CATEGORY_CONFLICT} (krabbelgruppe)`;
   const raws = {
@@ -478,13 +460,13 @@ describe("Übergang Plan 0037: abgeleitete Kategorien und Widersprüche (E2, E5)
     });
     const line = "Kategorie passt zu keinem Thema: 1 von 12 neuen Events (8 %)";
     expect(nightlyCommitMessage(r, raws)).toContain(line);
-    expect(renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws, stock: {} })).toContain(line);
+    expect(renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws })).toContain(line);
   });
 
   it("ohne Widerspruch keine Zeile", () => {
     const r = report({ results: { a: "extrahiert", b: "pending-uebernommen" }, warnings: { a: ["anderes"] } });
     expect(nightlyCommitMessage(r, raws)).not.toContain("Kategorie passt zu keinem Thema");
-    expect(renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws, stock: {} })).not.toContain(
+    expect(renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws })).not.toContain(
       "Kategorie passt zu keinem Thema",
     );
   });
@@ -514,24 +496,19 @@ describe("Bericht je Einheit (Plan 0048, E10)", () => {
     },
   });
 
-  it("teilausfall und umstellung-ausstehend machen gelb, nicht rot, und zählen nicht zur 20-%-Regel", () => {
+  it("teilausfall macht gelb, nicht rot, und zählt nicht zur 20-%-Regel", () => {
     const r = report({
-      results: { a: "teilausfall", b: "teilausfall", c: "umstellung-ausstehend", d: "unveraendert" },
+      results: { a: "teilausfall", b: "teilausfall", c: "unveraendert", d: "unveraendert" },
     });
     const v = assessRun(r, { live });
     expect(v.light).toBe("gelb");
     expect(v.red).toEqual([]);
-    expect(v.yellow).toEqual(
-      expect.arrayContaining([
-        "2 Anbieter mit einzelnen Seiten im Fehler",
-        "1 Anbieter noch nicht umgestellt (Plan 0048, E7)",
-      ]),
-    );
+    expect(v.yellow).toContain("2 Anbieter mit einzelnen Seiten im Fehler");
   });
 
   it("renderStatus nennt Fehler und Einbrüche je Einheit mit Kennung", () => {
     const r = report({ results: { a: "teilausfall" } });
-    const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: { a: v2 }, stock: { a: 3 } });
+    const md = renderStatus({ report: r, verdict: assessRun(r, { live }), live, raws: { a: v2 } });
     expect(md).toContain("| a seite:https://a.de/1 | HTTP 404 | 09.10.2026 |");
     expect(md).toContain("| a seite:https://a.de/2 | 0 | 0 |");
   });

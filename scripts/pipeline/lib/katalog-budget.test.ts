@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AngehaengtFile, budgetStateMessage, mergeProofUnit } from "./katalog-budget.ts";
 import { berichtetLines, parseBerichtet } from "./pflege.ts";
-import type { ProviderRawV1, UnitState } from "./raw.ts";
+import type { UnitState } from "./raw.ts";
 
 const NOW = "2026-10-06T03:00:00+02:00";
 const unit = (hash: string): UnitState => ({
@@ -44,14 +44,6 @@ describe("mergeProofUnit (Arch-Review S2, Minor 9)", () => {
   it("V2: Einheit dazu, die übrigen bleiben", () => {
     const old = { version: 2 as const, units: { "seite:https://example.org/alt": unit("alt") } };
     expect(mergeProofUnit(old, entry.einheit, neu).units).toEqual({ ...old.units, [entry.einheit]: neu });
-  });
-
-  it("V1: der alte Stand bleibt als Einheit kandidaten, sonst unterschätzte die Messung die Größe", () => {
-    const v1: ProviderRawV1 = { ...unit("alt"), sources: [] };
-    expect(mergeProofUnit(v1, entry.einheit, neu)).toEqual({
-      version: 2,
-      units: { kandidaten: v1, [entry.einheit]: neu },
-    });
   });
 });
 
