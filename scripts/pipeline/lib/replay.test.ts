@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Offer, OffersFile } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { addDays, addMonths, fromBerlinLocal } from "../../../src/domain/time.ts";
-import { isV2, type ProviderRaw, RawEvent } from "./raw.ts";
+import { type ProviderRaw, RawEvent } from "./raw.ts";
 import {
   type HistoryNight,
   heldTitles,
@@ -216,6 +216,7 @@ const event = (over: Partial<RawEvent> = {}): RawEvent =>
     venueId: VENUE,
     title: "Offener Krabbeltreff",
     summary: "Spielen und Austausch für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",
@@ -294,7 +295,6 @@ describe("replayNights: Kette durch den echten Build (Plan 0066, E5)", () => {
       ...n,
       raws: Object.fromEntries(
         Object.entries(n.raws).map(([id, raw]) => {
-          if (!isV2(raw)) throw new Error("V2 erwartet");
           const units = Object.entries(raw.units).map(([u, state]) => [u, { ...state, inputHash, partsHash }]);
           return [id, { ...raw, units: Object.fromEntries(units) }];
         }),

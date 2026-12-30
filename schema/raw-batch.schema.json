@@ -66,6 +66,23 @@
             "minLength": 1,
             "maxLength": 320
           },
+          "category": {
+            "type": "string",
+            "enum": [
+              "babykurse",
+              "krabbel-spielgruppen",
+              "treffs-cafes",
+              "bewegung",
+              "wasser",
+              "musik",
+              "kreativ",
+              "buecher",
+              "museum",
+              "buehne",
+              "natur",
+              "beratung"
+            ]
+          },
           "topics": {
             "minItems": 1,
             "type": "array",
@@ -145,23 +162,6 @@
           "sourceUrl": {
             "type": "string",
             "format": "uri"
-          },
-          "category": {
-            "type": "string",
-            "enum": [
-              "babykurse",
-              "krabbel-spielgruppen",
-              "treffs-cafes",
-              "bewegung",
-              "wasser",
-              "musik",
-              "kreativ",
-              "buecher",
-              "museum",
-              "buehne",
-              "natur",
-              "beratung"
-            ]
           },
           "age": {
             "type": "object",
@@ -452,6 +452,7 @@
           "venueId",
           "title",
           "summary",
+          "category",
           "topics",
           "format",
           "registration",

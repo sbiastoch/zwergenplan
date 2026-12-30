@@ -14,11 +14,10 @@ import { addDays } from "../../src/domain/time.ts";
 import { createExtractor } from "./io/extract.ts";
 import { fetchInputs } from "./io/fetch-inputs.ts";
 import { readPreviousOffers, readRaw } from "./io/files.ts";
-import { setAbruf } from "./io/http.ts";
+import { resetHttp } from "./io/http.ts";
 import { drive, manualClock } from "./io/manual-clock.ts";
 import { runNightly } from "./io/nightly.ts";
 import type { Judge } from "./lib/judge.ts";
-import { isV2 } from "./lib/raw.ts";
 
 const FAKE_CLI = fileURLToPath(new URL("../../tests/fixtures/fake-claude.mjs", import.meta.url));
 const LIST = "https://verein.example.org/kurse";
@@ -65,7 +64,7 @@ const roots: string[] = [];
 afterEach(() => {
   for (const r of roots.splice(0)) rmSync(r, { recursive: true, force: true });
   vi.unstubAllGlobals();
-  setAbruf("alt");
+  resetHttp();
 });
 
 function stock() {
@@ -91,12 +90,13 @@ function stock() {
     writeFileSync(answer, JSON.stringify({ known: [], events: [], other: [], ...o.answer }));
     rmSync(call, { force: true });
     const m = manualClock();
-    setAbruf("alt", m.clock);
+    resetHttp(m.clock);
     const page = (body: string) =>
       new Response(
         `<html><body><main>${body}<p>${"Wir freuen uns auf euch und eure Babys. ".repeat(6)}</p></main></body></html>`,
       );
     vi.stubGlobal("fetch", async (url: unknown) => {
+      if (String(url).endsWith("/robots.txt")) return new Response("", { status: 404 });
       if (String(url) === LIST)
         return page(
           `<p>FAKE reply ${call} ${answer}</p><p>${row(JAN)}</p><ul class="pagination"><li><a href="?page=2">2</a></li></ul>`,
@@ -130,7 +130,7 @@ function stock() {
     );
     expect(report.build.errors).toEqual([]);
     const raw = readRaw(join(dataDir, "raw"), "verein-beispiel");
-    const unit = raw && isV2(raw) ? raw.units[`seite:${LIST}`] : undefined;
+    const unit = raw ? raw.units[`seite:${LIST}`] : undefined;
     const offers = readPreviousOffers(join(dataDir, "offers.json"))?.offers ?? [];
     return {
       input: report.calls.length > 0 ? String(JSON.parse(readFileSync(call, "utf8")).stdin) : undefined,

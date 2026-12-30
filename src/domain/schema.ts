@@ -286,7 +286,7 @@ export const OfferFields = z.strictObject({
   title: z.string().min(1).max(140),
   /** eigene Zusammenfassung, nie 1:1 kopierter Anbietertext */
   summary: z.string().min(1).max(320),
-  /** Hauptkategorie (ADR 0030), Pflicht seit Stufe B von Plan 0037 (E1); `RawEvent` hält sie bis Stufe C optional */
+  /** Hauptkategorie (ADR 0030), Pflicht, auch in den Rohdaten (Plan 0037, Stufe C) */
   category: CategoryField,
   topics: z.array(Topic).min(1),
   format: Format,

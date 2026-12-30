@@ -14,7 +14,7 @@ import type { Extractor } from "../lib/extract.ts";
 import type { FetchedUnit } from "../lib/fetch.ts";
 import type { LookUp, Lookup } from "../lib/found-places.ts";
 import { linesOf } from "../lib/passages.ts";
-import { isV2, type RawEvent } from "../lib/raw.ts";
+import type { RawEvent } from "../lib/raw.ts";
 import type { RestingFile } from "../lib/resting.ts";
 import { runReading } from "../lib/run-reading.ts";
 import { newOffer } from "../lib/test-events.ts";
@@ -133,7 +133,7 @@ function site() {
       rawDir: dir,
     });
     const raw = readRaw(dir, provider.id);
-    if (!raw || !isV2(raw)) throw new Error(`kein Zustand: ${JSON.stringify(r)}`);
+    if (!raw) throw new Error(`kein Zustand: ${JSON.stringify(r)}`);
     const built = buildFromState({
       raws: { [provider.id]: raw },
       catalog: [entry],

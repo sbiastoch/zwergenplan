@@ -142,13 +142,12 @@ describe("inputHash (Plan 0032, E3/E4)", () => {
 });
 
 describe("Fassung und Katalogauszug (ADR 0041; Plan 0071, E10)", () => {
-  it("Prompt, Schema, Modell und Abrufart machen je eine eigene Fassung; ohne Angabe gilt der Abruf des Nachtlaufs", () => {
+  it("Prompt, Schema und Modell machen je eine eigene Fassung", () => {
     const parts = { prompt: "Prompt v1", schema: "{}", model: "haiku" };
     const own = partsHashOf(parts);
     expect(own).toMatch(/^[0-9a-f]{64}$/);
-    expect(partsHashOf(parts, "neu")).toBe(own);
     const others = [{ prompt: "Prompt v2" }, { schema: '{"x":1}' }, { model: "sonnet" }];
-    const hashes = [own, partsHashOf(parts, "alt"), ...others.map((o) => partsHashOf({ ...parts, ...o }))];
-    expect(new Set(hashes).size).toBe(5);
+    const hashes = [own, ...others.map((o) => partsHashOf({ ...parts, ...o }))];
+    expect(new Set(hashes).size).toBe(4);
   });
 });

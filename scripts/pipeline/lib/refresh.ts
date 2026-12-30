@@ -2,14 +2,14 @@
  * Zustand je Einheit und Schutz des Bestands (Plan 0032, E5; Plan 0048, E5; Plan 0071, E9), rein. Entscheidet nur:
  * 1. `planRefresh`: Steht der neue Zustand schon fest, oder braucht es das Modell, und wofür?
  * 2. `applyOutcome`: neuer Zustand aus altem Zustand und Ergebnis der Lesung.
- * 3. `summarize` und `migrate`: Ergebnis je Anbieter und Umstellung vom alten Format (E7).
+ * 3. `summarize`: Ergebnis je Anbieter.
  * Abrufen, Lesen und Schreiben liegen in `io/refresh.ts`.
  *
  * Grundsatz: `read` beschreibt immer die Seite, aus der `events` stammen. Ein Fehler lässt beide stehen; die nächste Nacht
  * versucht es erneut, statt den Fehler zu cachen.
  */
 import { createHash } from "node:crypto";
-import type { Anbieter, Offer } from "../../../src/domain/schema.ts";
+import type { Anbieter } from "../../../src/domain/schema.ts";
 import { addDays, berlinIsoDate } from "../../../src/domain/time.ts";
 import type { Candidate, Source } from "./candidate.ts";
 import { linksOf } from "./compose.ts";
@@ -31,7 +31,7 @@ import {
   type OfferState,
   pastDateKeys,
 } from "./passages.ts";
-import type { FailureClass, ProviderRawV2, RawEvent, Read, UnitState } from "./raw.ts";
+import type { FailureClass, ProviderRaw, RawEvent, Read, UnitState } from "./raw.ts";
 import { hasFuture, type Known, reasonsFrom, reasonsTo } from "./reading.ts";
 import type { ExpandWindow } from "./schedule.ts";
 import { sameCoreTitle } from "./similar.ts";
@@ -52,14 +52,9 @@ export interface RefreshContext {
   prev: UnitState | undefined;
   /**
    * Nur bei neuer Einheit: künftige Angebote, gegen die ihre erste Extraktion geprüft wird (verwaiste Einheiten nach
-   * geänderter URL, E1). Fehlt sie, gibt es keine Einbruchprüfung (neue Seite, Umstellung: die prüft `migrate`).
+   * geänderter URL, E1). Fehlt sie, gibt es keine Einbruchprüfung (neue Seite).
    */
   baseline?: number;
-  /**
-   * Sammelkalender der Vornacht, wenn es keinen Zustand der Einheit gibt (Umstellung aus V1: dort stehen sie am
-   * Anbieter). Sonst erkennte `adapterFailure` einen Ausfall nicht, und die Kandidaten-Angebote fielen weg (Arch-Review 3, M1).
-   */
-  prevSources?: readonly Source[];
   keyParts: ExtractKeyParts;
   /** YYYY-MM-DD, Europe/Berlin */
   today: string;
@@ -71,11 +66,6 @@ export interface RefreshContext {
   reread?: boolean;
   /** ID-Gate (Plan 0049, Nachtrag 2, B5): ein gehaltenes Ergebnis übernehmen, `data/id-hinnehmen.yaml` */
   acceptHeld?: boolean;
-  /**
-   * Abrufart des Laufs (`--abruf`, `io/http.ts`): Teil der Fassung (Arch-Review 2, M2). Ohne Angabe gilt die des
-   * Nachtlaufs (`partsHashOf`).
-   */
-  abruf?: "alt" | "neu";
 }
 
 /** Was mit der Einheit geschah, für Bericht und Statistik. */
@@ -138,7 +128,7 @@ const pageOf = ({ unit, excerpt, details }: RefreshContext): Page => ({
 });
 
 /** Fassung, mit der dieser Lauf liest. Eine neue liest nichts von selbst neu, aber das ID-Gate prüft ihre Ergebnisse */
-const partsOf = ({ keyParts, abruf }: RefreshContext) => partsHashOf(keyParts, abruf);
+const partsOf = ({ keyParts }: RefreshContext) => partsHashOf(keyParts);
 
 /** Sammelkalender, die zur Eingabe beigetragen haben; gespeichert nur bei `kandidaten`. */
 const sourcesOf = (candidates: readonly Candidate[]): Source[] => [...new Set(candidates.map((c) => c.source))].sort();
@@ -157,11 +147,6 @@ export const eventUnits = (events: readonly RawEvent[], today: string) =>
     return n + (e.format === "einmalig" ? future : Math.min(future, 1));
   }, 0);
 
-/** Zahl der Angebote eines Anbieters im Vorstand (`pipeline status`). */
-export function offerUnits(offers: readonly Offer[], providerId: string): number {
-  return offers.filter((o) => o.providerId === providerId).length;
-}
-
 /**
  * Ausfall eines Sammelkalenders, der zur Einheit `kandidaten` beiträgt (E5: „Adapter ausgefallen, auch teilweise“).
  * Relevant sind der eigene Adapter (`coveredBy`), die Quellen der Vornacht (`sources`) und die dieses Laufs. Ohne
@@ -172,7 +157,7 @@ function adapterFailure(ctx: RefreshContext): string | undefined {
   if (ctx.unit.id !== KANDIDATEN) return undefined;
   const { fetched, prev } = ctx;
   const relevant = new Set<string>([
-    ...(prev?.sources ?? ctx.prevSources ?? []),
+    ...(prev?.sources ?? []),
     ...sourcesOf(ctx.unit.candidates),
     ...(fetched.ownAdapter ? [fetched.ownAdapter] : []),
   ]);
@@ -608,7 +593,7 @@ function adopt(
 }
 
 /** Ergebnis je Anbieter aus den Ergebnissen seiner Einheiten (Bericht, Ampel; Plan 0048, E10). */
-export type ProviderResult = RefreshResult | "teilausfall" | "umstellung-ausstehend" | "offen";
+export type ProviderResult = RefreshResult | "teilausfall" | "offen";
 
 const FAILING: ReadonlySet<string> = new Set(["ausgefallen", "fehler", "entfernt"]);
 
@@ -634,26 +619,6 @@ export function summarize(results: readonly (RefreshResult | "offen")[]): Provid
   ] as const)
     if (results.includes(r)) return r;
   return "unveraendert";
-}
-
-/**
- * Umstellung vom alten Format (E7): Ein Anbieter wechselt nur in V2, wenn alle Einheiten ein gültiges Ergebnis haben
- * (extrahiert oder leer) und die Summe ihrer künftigen Angebote nicht unter die Hälfte der alten fällt (bei mindestens
- * 3 alten). Sonst bleibt die V1-Datei unverändert; `--umstellen` erzwingt nach Prüfung.
- */
-export function migrate(input: {
-  /** künftige Angebote im alten Stand (`eventUnits` der V1-Datei, ohne Rohdatei die Angebote in `offers.json`) */
-  old: number;
-  units: ReadonlyArray<{ id: string; result: RefreshResult | "offen"; events: readonly RawEvent[] }>;
-  today: string;
-}): { ok: true } | { ok: false; reason: string } {
-  const bad = input.units.filter((u) => u.result !== "extrahiert" && u.result !== "leer");
-  if (bad.length > 0)
-    return { ok: false, reason: `ohne gültiges Ergebnis: ${bad.map((u) => `${u.id} (${u.result})`).join(", ")}` };
-  const { old } = input;
-  const fresh = input.units.reduce((n, u) => n + eventUnits(u.events, input.today), 0);
-  if (old >= COLLAPSE_MIN_OLD && fresh < old / 2) return { ok: false, reason: `Einbruch (${old} → ${fresh} Angebote)` };
-  return { ok: true };
 }
 
 /** Stände von vor Plan 0071 haben keine Lesung; dort gilt der Schlüssel der Eingabe (nur noch `pipeline nachspielen`) */
@@ -752,10 +717,10 @@ export function holdUnit(
  * Fehlt eine davon im Vorstand, bleibt sie neu.
  */
 export function mergeUnitStates(
-  prev: ProviderRawV2 | undefined,
-  next: ProviderRawV2,
+  prev: ProviderRaw | undefined,
+  next: ProviderRaw,
   keep: ReadonlySet<string>,
-): ProviderRawV2 {
+): ProviderRaw {
   const units = Object.fromEntries(
     Object.entries(next.units).map(([id, u]) => [id, keep.has(id) ? (prev?.units[id] ?? u) : u] as const),
   );

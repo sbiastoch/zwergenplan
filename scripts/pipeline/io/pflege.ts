@@ -46,7 +46,7 @@ import {
   termineHints,
   withCandidate,
 } from "../lib/pflege.ts";
-import { isV2, type ProviderRaw, type UnitState } from "../lib/raw.ts";
+import type { ProviderRaw, UnitState } from "../lib/raw.ts";
 import { isRelevant, joinWordBreaks } from "../lib/relevance.ts";
 import { type PageTask, pageTask } from "../lib/select.ts";
 import {
@@ -148,16 +148,8 @@ export interface PflegeRun {
 
 type Stop = NonNullable<PflegeRun["abort"]>;
 
-/**
- * Argumente von `pipeline pflege` (E5, E6, M3): nur mit robots.txt (`--abruf neu`, ADR 0033, Punkt 1), `--katalog` nur
- * im Trockenlauf. Fehlertext oder undefined.
- */
-export function pflegeArgsError(a: {
-  dryRun: boolean;
-  katalog?: string | undefined;
-  abruf: string;
-}): string | undefined {
-  if (a.abruf !== "neu") return "pflege ruft nur mit robots.txt ab (--abruf neu, ADR 0033, Punkt 1)";
+/** Argumente von `pipeline pflege` (E6): `--katalog` nur im Trockenlauf. Fehlertext oder undefined. */
+export function pflegeArgsError(a: { dryRun: boolean; katalog?: string | undefined }): string | undefined {
   if (a.katalog !== undefined && !a.dryRun) return "--katalog nur mit --dry-run (E6)";
   return undefined;
 }
@@ -560,7 +552,7 @@ const pick = (page: Anbieter["programme"][number]) => (page.render ? { render: p
 
 /** Vergleichsstand des Anbieters mit der Einheit einer im Lauf angehängten Seite */
 function withUnit(raw: ProviderRaw | undefined, unitId: string, unit: UnitState): ProviderRaw {
-  const { places, units = {} } = raw && isV2(raw) ? raw : {};
+  const { places, units = {} } = raw ? raw : {};
   return { version: 2, units: { ...units, [unitId]: unit }, ...(places ? { places } : {}) };
 }
 

@@ -4,7 +4,7 @@ Status: abgeschlossen, live seit cbe5a56 (2026-10-12)
 Datum: 2026-10-12
 Bezug:
 - ADR 0025 (Katalog regionsfähig; Punkt 1 „Weitere Region-Felder … kommen mit der zweiten Region“, Nachtrag `population`)
-- ADR 0026 und Plan 0032 (`docs/plans/0032-daten-automatisch.md`), E7 (Entdecken), E13 (Regionen), Abschnitt „Nutzerentscheide“ nach dem Trockenlauf (Region = Stadt plus direkt angrenzende Orte; Orte außerhalb fallen aus dem Eintrag)
+- ADR 0026 und Plan 0032 (`docs/plans/archiv/0032-daten-automatisch.md`), E7 (Entdecken), E13 (Regionen), Abschnitt „Nutzerentscheide“ nach dem Trockenlauf (Region = Stadt plus direkt angrenzende Orte; Orte außerhalb fallen aus dem Eintrag)
 - ADR 0011 (Wegzeit-Tabelle; Punkt 2 „Haltbereich im Stadtgebiet Nürnberg (DHID `de:09564:`)“, Punkt 9 „Startgebiet ist das Stadtgebiet Nürnberg“), ADR 0017 (Startpunkt gespeichert), ADR 0012 (Startbudget)
 - Plan 0031 (`docs/plans/archiv/0031-katalog-crawlbar-und-regionsfaehig.md`), Plan 0033 (`docs/plans/archiv/0033-onboarding.md`, E5 Stadt-Kacheln), Plan 0035 (`docs/plans/archiv/0035-onboarding-fuer-alle.md`)
 - Skill `babyevents-nuernberg`, Abschnitt 6 „Region starten“

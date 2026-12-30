@@ -33,13 +33,13 @@ on:
         default: trocken
       max_calls:
         description: "Bremse MAX_CALLS (E8)"
-        default: "150"
+        default: "500"
       max_tokens:
         description: "Bremse MAX_TOKENS (E8)"
-        default: "3000000"
+        default: "3200000"
       budget_min:
         description: "Zeitbudget RUN_BUDGET_MIN in Minuten"
-        default: "50"
+        default: "130"
       netz:
         description: "nur dieses Netz (vgn, vrr, oldenburg, potsdam; leer = alle mit Anbietern; mit stand gilt leer als vgn; nicht bei messen)"
         default: ""
@@ -48,21 +48,13 @@ on:
         default: ""
       timeout:
         description: "timeout-minutes des Nachtlaufs (Plan 0048, E7; mindestens budget_min + 40)"
-        default: "90"
-      umstellen:
-        description: "Umstellung auf V2 erzwingen, nach Prüfung (Plan 0048, E7; Komma-Liste)"
-        default: ""
+        default: "170"
       neu_lesen:
         description: "Seiten dieser Anbieter ganz neu lesen, auch unveränderte (Plan 0071, E10; Komma-Liste oder alle)"
         default: ""
       stand:
         description: "nur trocken: auf dem Ergebnis dieses früheren Laufs aufsetzen (Plan 0071, E13; Nummer des Laufs)"
         default: ""
-      abruf:
-        description: "Abruf (Plan 0048, E8): neu (User-Agent zwergenplan, robots.txt; Standard) | alt (Rückfall) | beide (nur messen)"
-        type: choice
-        options: [neu, alt, beide]
-        default: neu
 
 permissions:
   contents: read
@@ -185,8 +177,7 @@ jobs:
       - name: Abruf
         env:
           OUT: runs/${{ steps.datum.outputs.datum }}/fetch
-          ABRUF: ${{ inputs.abruf || 'neu' }}
-        run: pnpm pipeline fetch --out "$OUT" --compare .cache/nightly-prev/hashes.json --abruf "$ABRUF" --rohseiten rohseiten/seiten.zpr
+        run: pnpm pipeline fetch --out "$OUT" --compare .cache/nightly-prev/hashes.json --rohseiten rohseiten/seiten.zpr
       # Jede Programmseite ungekürzt und verschlüsselt (Plan 0066): lesbar nur mit dem privaten Schlüssel zu
       # scripts/pipeline/rohseiten.pub.pem. Nicht komprimieren, der Inhalt ist schon gepackt. `always()`, weil nach dem
       # Zeitlimit eines Jobs nur solche Schritte noch laufen; das eigene Limit hält einen hängenden Upload kurz.
@@ -210,16 +201,13 @@ jobs:
         run: |
           cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY" || echo "kein Bericht" >> "$GITHUB_STEP_SUMMARY"
           [[ "$ROHSEITEN" == success ]] || echo "Rohseiten: **kein Archiv**, Hochladen: ${ROHSEITEN:-ohne Ergebnis}" >> "$GITHUB_STEP_SUMMARY"
-      # mit abruf alt wäre die Vornacht ein anderer Abruf; die nächste Nacht (neu) meldete Scheinänderungen (S3, m8)
       - name: Hashes für die nächste Nacht
-        if: inputs.abruf != 'alt'
         env:
           OUT: runs/${{ steps.datum.outputs.datum }}/fetch
         run: |
           mkdir -p .cache/nightly-prev
           cp "$OUT/hashes.json" .cache/nightly-prev/hashes.json
       - uses: actions/cache/save@v4
-        if: inputs.abruf != 'alt'
         with:
           path: .cache/nightly-prev
           key: nightly-hashes-${{ github.run_id }}
@@ -279,9 +267,7 @@ jobs:
       budget_min: ${{ inputs.budget_min }}
       only: ${{ inputs.only }}
       timeout: ${{ inputs.timeout }}
-      umstellen: ${{ inputs.umstellen }}
       neu_lesen: ${{ inputs.neu_lesen }}
       stand: ${{ inputs.stand }}
-      abruf: ${{ inputs.abruf }}
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

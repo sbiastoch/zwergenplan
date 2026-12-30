@@ -27,7 +27,7 @@ import type { LookUp } from "../lib/found-places.ts";
 import { eventsIn } from "../lib/moves.ts";
 import { passagesOf } from "../lib/passages.ts";
 import { createPlaceBook } from "../lib/place-book.ts";
-import { isV2, type UnitState } from "../lib/raw.ts";
+import type { UnitState } from "../lib/raw.ts";
 import { applyOutcome, excerptHash, planRefresh, type RefreshContext } from "../lib/refresh.ts";
 import { planFetch } from "../lib/select.ts";
 import { mergeParts } from "../lib/split.ts";
@@ -317,7 +317,7 @@ export async function freezeCase(o: {
   const provider = catalog.find((p) => p.id === o.providerId);
   if (!provider) throw new Error(`${o.providerId}: unbekannter Anbieter`);
   const raw = o.kinds.includes("folgelesung") ? readRaw(RAW_DIR, o.providerId) : undefined;
-  const before = raw && isV2(raw) ? raw.units : undefined;
+  const before = raw ? raw.units : undefined;
   const fetched = await fetchInputs(planFetch(catalog, { today: o.today, only: [o.providerId] }), catalog, o.today);
   const f = fetched.inputs[o.providerId];
   if (f?.status !== "ok")

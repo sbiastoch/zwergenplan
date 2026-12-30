@@ -18,7 +18,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { appendProgramme } from "../lib/catalog-yaml.ts";
 import { AngehaengtFile, mergeProofUnit, type Verworfen } from "../lib/katalog-budget.ts";
-import { isV2, ProviderRaw } from "../lib/raw.ts";
+import { ProviderRaw } from "../lib/raw.ts";
 import { commitRunState } from "./discover-git.ts";
 import type { Git } from "./publish.ts";
 
@@ -61,7 +61,7 @@ function firstRed(run: BudgetRunner, cwd: string, steps: ReadonlyArray<readonly 
 /** Einheit des Beweises in die Rohdatei des Anbieters im Worktree (wie sie die nächste Nacht schriebe) */
 function addProofUnit(worktree: string, runDir: string, a: AngehaengtFile[number]): void {
   const proof = ProviderRaw.parse(JSON.parse(readFileSync(join(runDir, a.beweis), "utf8")));
-  const unit = isV2(proof) ? proof.units[a.einheit] : undefined;
+  const unit = proof.units[a.einheit];
   if (!unit) throw new Error(`${a.beweis}: Einheit ${a.einheit} fehlt`);
   const file = join(worktree, "data", "raw", `${a.anbieter}.json`);
   const old = existsSync(file) ? ProviderRaw.parse(JSON.parse(readFileSync(file, "utf8"))) : undefined;

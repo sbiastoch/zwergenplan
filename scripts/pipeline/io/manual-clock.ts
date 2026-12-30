@@ -1,5 +1,5 @@
 /**
- * Nur für Tests (Plan 0063): eine Uhr, die der Test vorstellt, für `setAbruf("neu", clock)` und die Uhr des Seitenfinders.
+ * Nur für Tests (Plan 0063): eine Uhr, die der Test vorstellt, für `resetHttp(clock)` und die Uhr des Seitenfinders.
  */
 import type { Clock } from "./clock.ts";
 

@@ -15,11 +15,10 @@ import { berlinIsoDate } from "../../src/domain/time.ts";
 import { createExtractor } from "./io/extract.ts";
 import { fetchInputs } from "./io/fetch-inputs.ts";
 import { readPreviousOffers, readRaw } from "./io/files.ts";
-import { setAbruf } from "./io/http.ts";
+import { resetHttp } from "./io/http.ts";
 import { drive, manualClock } from "./io/manual-clock.ts";
 import { runNightly } from "./io/nightly.ts";
 import { UnitTexts } from "./lib/fetch.ts";
-import { isV2 } from "./lib/raw.ts";
 
 const FAKE_CLI = fileURLToPath(new URL("../../tests/fixtures/fake-claude.mjs", import.meta.url));
 const LIST = "https://verein.example.org/schwimmen";
@@ -82,7 +81,7 @@ const roots: string[] = [];
 afterEach(() => {
   for (const r of roots.splice(0)) rmSync(r, { recursive: true, force: true });
   vi.unstubAllGlobals();
-  setAbruf("alt");
+  resetHttp();
 });
 
 const COURSE_LINE = "Babyschwimmen, freitags 10:00 bis 10:45 Uhr, ab 15.01.2027";
@@ -121,9 +120,10 @@ function stock(freeDays: Record<string, string> = {}) {
     writeFileSync(answer, JSON.stringify(o.answer));
     rmSync(call, { force: true });
     const m = manualClock();
-    setAbruf("alt", m.clock);
+    resetHttp(m.clock);
     const html = (body: string) => new Response(`<html><body><main>${body}</main></body></html>`);
     vi.stubGlobal("fetch", async (url: unknown) => {
+      if (String(url).endsWith("/robots.txt")) return new Response("", { status: 404 });
       if (String(url) === LIST)
         return html(
           `<p>FAKE reply ${call} ${answer}</p><p>${o.hint ?? "Kurse im Winter"}</p>
@@ -152,7 +152,7 @@ function stock(freeDays: Record<string, string> = {}) {
     );
     expect(report.build.errors).toEqual([]);
     const raw = readRaw(join(dataDir, "raw"), provider.id);
-    const unit = raw && isV2(raw) ? raw.units[`seite:${LIST}`] : undefined;
+    const unit = raw ? raw.units[`seite:${LIST}`] : undefined;
     const offers = readPreviousOffers(join(dataDir, "offers.json"))?.offers ?? [];
     const startOf = (o: (typeof offers)[number]) => o.sessions[0]?.start ?? "";
     const [offer, ...others] = offers.toSorted((a, b) => startOf(b).localeCompare(startOf(a)));

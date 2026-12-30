@@ -422,16 +422,6 @@ test.describe("Eine Kategorie je Angebot (Plan 0037)", () => {
     await expect(offers(page).locator(".pill")).toHaveText("Bewegung & Draußen");
   });
 
-  test("c3) ein Altwert der Kategorie wird gefaltet (Plan 0037, Nachtrag A, NA6)", async ({ page }) => {
-    await rewriteSite(page, (list) => {
-      const treff = list.find((o) => o["title"] === "Offener Krabbeltreff");
-      if (!treff) throw new Error("Krabbeltreff fehlt in den Fixture-Daten");
-      treff["category"] = "natur";
-    });
-    await page.goto("./");
-    await expect(pill(page, "Offener Krabbeltreff")).toHaveText("Bewegung & Draußen");
-  });
-
   test("d1) ?kat=treffs-cafes: der Krabbeltreff fällt heraus, Leerzustand", async ({ page }) => {
     // Das einzige Treffs-Angebot der Fixtures (Elterncafé, 9–10 Uhr) ist zur Fixture-Uhr (12 Uhr) vorbei.
     await page.goto("./?kat=treffs-cafes");
@@ -471,17 +461,6 @@ test.describe("Eine Kategorie je Angebot (Plan 0037)", () => {
       await expect(day.locator("span.k-musik")).toHaveCount(0);
     });
   }
-
-  test("Angebote ohne category: Rückfall aus den Themen, ohne Fehler", { tag: OWN_START }, async ({ page }) => {
-    // Übergang Plan 0037 (E13, Test 17): adoptSite füllt category; entfällt in Stufe C
-    await rewriteSite(page, (list) => {
-      for (const offer of list) delete offer["category"];
-    });
-    await page.goto("./");
-    await expect(pill(page, "Babykonzert im Advent")).toHaveText("Musik & Singen");
-    await page.goto("./?kat=musik");
-    await expect(offers(page).filter({ hasText: "Babykonzert im Advent" })).toHaveCount(1);
-  });
 });
 
 /** Alte Links auf den entfallenen Tab „Kalender“ landen in „Angebote“, die URL wird kanonisch (Plan 0025, E8, Test 13) */

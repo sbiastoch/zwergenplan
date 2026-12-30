@@ -1,12 +1,12 @@
 # Plan 0037 – Eine Kategorie je Angebot
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 6d51ae83 (2026-12-30).
 Datum: 2026-10-12
 Bezug:
 - ADR 0030 (neu, `docs/adr/0030-eine-kategorie-je-angebot.md`): löst ADR 0003, Punkt „Themen und Kategorien“, und die Invariante „Kategorien werden berechnet, nie gespeichert“ (`docs/architecture.md`, ADR 0012) teilweise ab
 - Plan 0014 (`docs/plans/archiv/0014-kategorie-etikett-folgt-filter.md`): wird zurückgebaut
 - Plan 0024 (`docs/plans/archiv/0024-karte-im-app-look.md`, E5 `mainCategory`), Plan 0030 und ADR 0024 (Kategorien eines Anbieters aus seinen Angeboten)
-- Plan 0032 (`docs/plans/0032-daten-automatisch.md`): Cache-Schlüssel E4, Bremsen E8, Evals E9, N3 (Neu-Extraktion nach Wechsel von Prompt, Schema oder Modell)
+- Plan 0032 (`docs/plans/archiv/0032-daten-automatisch.md`): Cache-Schlüssel E4, Bremsen E8, Evals E9, N3 (Neu-Extraktion nach Wechsel von Prompt, Schema oder Modell)
 - Skill `babyevents-nuernberg`, Abschnitt 5 („Modell wechseln“: einmal höhere Token-Bremse)
 
 ## Anlass
@@ -764,3 +764,9 @@ Abgelehnt: nichts.
 - **Live seit `569aa0c` (2026-10-31).** Die Branch-CI war grün; ein abgebrochener Shard (chromium 2/4) lief beim zweiten Versuch grün. Danach `origin/main` (Plan 0049, S1) eingeführt, Konflikt nur in einer Importzeile von `io/extract.test.ts`. Die CI auf `main` ist grün, `meta.json` zeigt `569aa0c`.
 - **Kurzcheck live (2026-10-31): bestanden.** `site.json` hat sieben Werte (bewegung 128, musik 87, babykurse 65, krabbel-spielgruppen 54, buehne 41, wasser 36, treffs-cafes 25). Der Build faltet also schon, bevor der Nachtlauf `data/offers.json` umschreibt. Screenshots start, filter und karte-gross bei 390 px, hell und dunkel: Etiketten „Bewegung & Draußen“, sieben Markerfarben, Parkgrün unverändert.
 - **Offen:** Nach dem nächsten Nachtlauf prüfen, dass `data/offers.json` nur noch sieben Werte hat. Der Nachtrag selbst ist damit abgeschlossen. Der Plan bleibt `in Umsetzung` wegen Stufe C.
+
+## Stufe C – Umsetzung (2026-12-30)
+
+- **Voraussetzungen (E7):** `data/raw/` hat 2074 Events, davon 0 ohne `category`, gezählt über alle Einheiten samt `pending`, `held`, `kept` und `lost` (der Einzeiler in E7 kennt nur das alte Rohformat). Damit kann auch der Zähler nicht über 0 liegen. Stufe B ist seit Oktober live.
+- **Umgesetzt:** `RawEvent.category` ist Pflicht; Rückfall, Zähler, Berichtszeile und `fallbackCategory` sind entfernt, `schema/` ist neu exportiert. Das Antwortschema und damit die Fassung der Extraktion bleiben gleich, es wird nichts neu gelesen.
+- **Abweichung von Nachtrag A (NA6):** `withCategory` entfällt ganz statt nur seines Themen-Rückfalls. `angebote.json` gibt es erst seit dem 2026-12-30, ein Altwert kann darin nicht stehen (ADR 0043, Nachtrag). Die E2E-Fälle „ohne category“ und „Altwert“ (c3) entfallen mit.

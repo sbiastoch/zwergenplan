@@ -53,7 +53,7 @@ export interface PlaceBook {
 export function createPlaceBook(o: {
   provider: Anbieter;
   places: readonly FoundPlace[];
-  /** wie `ProviderRawV2.unclearIssued` */
+  /** wie `ProviderRaw.unclearIssued` */
   issued?: number | undefined;
   lookUp: LookUp;
   today: string;

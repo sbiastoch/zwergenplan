@@ -5,7 +5,7 @@ import { kikudooQuery } from "../lib/sources/discover/kikudoo.ts";
 import { navigatorUrl } from "../lib/sources/discover/navigator.ts";
 import type { Clock } from "./clock.ts";
 import { fetchPlatformSource } from "./discover-sources.ts";
-import { BOT_UA, setAbruf } from "./http.ts";
+import { BOT_UA, resetHttp } from "./http.ts";
 
 const fixture = (file: string) =>
   readFileSync(new URL(`../../../tests/fixtures/pipeline/api/${file}`, import.meta.url), "utf8");
@@ -30,8 +30,8 @@ const text =
   () =>
     new Response(body, { status, headers: { "content-type": "text/plain" } });
 
-beforeEach(() => setAbruf("neu"));
-afterEach(() => setAbruf("neu"));
+beforeEach(() => resetHttp());
+afterEach(() => resetHttp());
 
 describe("fetchPlatformSource (Plan 0050, E2)", () => {
   it("kikudoo: erst robots.txt, dann ein Abruf mit dem User-Agent der Pipeline", async () => {
@@ -69,7 +69,7 @@ describe("fetchPlatformSource (Plan 0050, E2)", () => {
       fetchImpl: ok.impl,
     });
     expect(r.finds.map((x) => [x.quelle, x.name])).toEqual([["navigator:39", "Musikschule Klangfarbe"]]);
-    setAbruf("neu");
+    resetHttp();
     const bad = fakeFetch({ [robots]: text("User-agent: *\nDisallow:\n"), [api]: json('{"data": "kaputt"}') });
     await expect(
       fetchPlatformSource({ quelle: "navigator", params: { einrichtungId: 39 } }, "nuernberg", { fetchImpl: bad.impl }),
@@ -87,12 +87,12 @@ describe("fetchPlatformSource (Plan 0050, E2)", () => {
     };
     const api = kikudooQuery(REGIONS.nuernberg.bbox);
     const robots = { "https://api.kikudoo.com/robots.txt": text("User-agent: *\nDisallow:\n") };
-    setAbruf("neu", instant);
+    resetHttp(instant);
     const gone = fakeFetch({ ...robots, [api]: text("weg", 404) });
     await expect(fetchPlatformSource({ quelle: "kikudoo" }, "nuernberg", { fetchImpl: gone.impl })).rejects.toThrow(
       "HTTP 404",
     );
-    setAbruf("neu", instant);
+    resetHttp(instant);
     const down = fakeFetch({ ...robots, [api]: text("kaputt", 503) });
     await expect(fetchPlatformSource({ quelle: "kikudoo" }, "nuernberg", { fetchImpl: down.impl })).rejects.toThrow(
       "HTTP 503",

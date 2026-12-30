@@ -75,3 +75,9 @@ Punkt 5 (Rechte) bleibt, wie er ist, und die übrigen Artefakte des Laufs ebenso
 ## Nachtrag (2026-12-28, Plan 0075, ADR 0051): Eine Messung sperrt eine Stadt
 
 **Zu Punkt 7:** „Evals messen, sie sperren nicht“ gilt weiter für das Lesen. Ob eine Stadt in die App kommt, entscheidet dagegen die Messung nach ADR 0051, nicht mehr der Blick des Nutzers auf einen Trockenlauf.
+
+## Nachtrag (2026-12-30, Plan 0048, S4 und S5): Grenzen und Rohformat
+
+**Zu Punkt 4:** Den Zustand gibt es nur noch je Einheit. Das Format je Anbieter liest niemand mehr.
+
+**Zu den Bremsen:** Sie schützen vor Schleifen und richten sich nach dem größten gemessenen Lauf, nicht nach den Kosten (ADR 0033, Punkt 7 und Nachtrag 13).

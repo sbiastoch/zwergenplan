@@ -36,7 +36,6 @@ import {
 import { IMPRINT_PATH } from "../domain/share.ts";
 import { allOffers, hasPlace, type SiteData, type SiteOffer } from "../domain/site-data.ts";
 import { berlinIsoDate } from "../domain/time.ts";
-import { type ExtractCategory, withCategory } from "../domain/topics.ts";
 import { bellPush, preloadBell } from "./AppExtras.tsx";
 import { BigMapBar } from "./BigMapBar.tsx";
 import {
@@ -99,26 +98,10 @@ import { savedChipView, useOfferViews } from "./use-offer-views.ts";
 import { ANNOUNCE_DELAY_MS, useSettled } from "./use-settled.ts";
 import { limitActive, useTransit } from "./use-transit.ts";
 
-/**
- * Geladene Daten im lockeren Format: Angebote ohne `category` (vor Plan 0037, Stufe A; E13) oder mit einem der zwölf
- * alten Werte (vor Nachtrag A; NA6). `angebote.json` ist jünger und hat beides nie (ADR 0058); Rückbau: `docs/ideas.md`.
- */
-type LooseOffer = Omit<SiteOffer, "category"> & { category?: ExtractCategory };
-type LooseSiteData = Omit<SiteData, "offers" | "offersWithoutPlace"> & {
-  offers: LooseOffer[];
-  offersWithoutPlace?: LooseOffer[];
-};
 /** So hält die App den Datenstand: alle Angebote in einer Liste, ob mit oder ohne Lage (Plan 0086, E4) */
 type LoadedData = Pick<SiteData, "generatedAt"> & { offers: SiteOffer[] };
 
-/**
- * Übernimmt geladene Daten; ein Angebot ohne `category` bekommt den Rückfall aus den Themen, ein alter Wert wird
- * gefaltet. Einzige Stelle in `src/ui` dafür, nicht in `src/data` (ADR 0010, `data-domain-runtime-allowlist`).
- */
-// Übergang Plan 0037 (E13): Themen-Rückfall bis Stufe C; seit ADR 0058 kann auch das Falten entfallen (docs/ideas.md)
-function adoptSite(data: LooseSiteData): LoadedData {
-  return { generatedAt: data.generatedAt, offers: allOffers(data).map((offer) => withCategory<SiteOffer>(offer)) };
-}
+const adoptSite = (data: SiteData): LoadedData => ({ generatedAt: data.generatedAt, offers: allOffers(data) });
 
 /** einmal je Seite gelesen: Lesen löscht den Merker */
 const RESUME = takeOnboardingResume();
