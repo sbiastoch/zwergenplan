@@ -1,12 +1,12 @@
 # Plan 0092 – robots.txt nicht erreichbar heißt erlaubt
 
-Status: Entwurf
+Status: Review eingearbeitet
 
 ## Anlass
 
 Beim Einrichten von Potsdam (Plan 0088) blieben Anbieter außen vor, weil ihre robots.txt nicht erreichbar war. Entscheidung des Nutzers vom 30.12.2026: „Im Zweifel gehen wir davon aus, dass wir es dürfen.“
 
-Heute gilt nach RFC 9309 (2.3.1.4): Scheitert der Abruf der robots.txt an der Verbindung, mit 5xx oder mit 429, ist der ganze Origin für den Lauf gesperrt (`voruebergehend`). Der Abruf wird nicht wiederholt, ein einzelner Verbindungsfehler genügt also. Beleg: Im Entdecken-Lauf 52702155567 fielen so `www.uni-potsdam.de` (die robots.txt sperrt dort nur `/typo3/`) und `fabrikpotsdam.de` (steht inzwischen im Katalog und wird jede Nacht gelesen) aus, beide mit „fetch failed“.
+Heute gilt: Scheitert der Abruf der robots.txt an der Verbindung oder mit 5xx (RFC 9309, 2.3.1.4) oder mit 429 (eigene, strengere Regel; der RFC erlaubte bei 4xx alles), ist der ganze Origin für den Lauf gesperrt (`voruebergehend`). Der Abruf wird nicht wiederholt, ein einzelner Verbindungsfehler genügt also. Beleg: Im Entdecken-Lauf 52702155567 fielen so `www.uni-potsdam.de` (die robots.txt sperrt dort nur `/typo3/`) und `fabrikpotsdam.de` (steht inzwischen im Katalog und wird jede Nacht gelesen) aus, beide mit „fetch failed“.
 
 ## Ziel
 
@@ -20,42 +20,69 @@ Eine nicht erreichbare robots.txt hält keinen Abruf mehr auf. Ob die Seite lesb
 
 ## Entscheidungen
 
-### E1 – Verbindungsfehler und 5xx: erlaubt, mit Abstand
+### E1 – Verbindungsfehler und 5xx: erst wiederholen, dann erlaubt, mit Abstand
 
-`robotsCache().check` (`scripts/pipeline/io/robots.ts`) liefert für `unerreichbar` künftig `{ ok: true, crawlDelayMs: 5000, unreachable: <Grund> }`. Der Abstand von 5 s ist derselbe wie bei Ausnahmen (`EXCEPTION_DELAY_MS`): Wir kennen den Wunsch des Hosts nicht, und ein Server mit 5xx ist womöglich überlastet. Er liegt unter der Grenze des Seitenfinders (10 s), der Seitenfinder erkundet solche Hosts also. Die Seite holt `fetchPage` mit den üblichen zwei Wiederholungen.
+- Die robots.txt wird einmal wiederholt (`retries: 1`), das Zeitlimit je Versuch sinkt dafür von 30 auf 15 s. Die alte Begründung für „ohne Wiederholung“ („gilt ohnehin für den ganzen Lauf“) entfällt.
+- Danach liefert `robotsCache().check` (`scripts/pipeline/io/robots.ts`) `{ ok: true, crawlDelayMs: 5000, unreachable: <Grund> }`. Der Abstand ist der von Ausnahmen (`EXCEPTION_DELAY_MS`): Wir kennen den Wunsch des Hosts nicht, und ein Server mit 5xx ist womöglich überlastet. Er liegt unter der Grenze des Seitenfinders (10 s), dieser erkundet solche Hosts also.
 
-### E2 – 429 bleibt „für diesen Lauf nicht“
+### E2 – 429 bleibt „in diesem Lauf nicht“
 
-429 ist kein Zweifel, sondern die Bitte, gerade keine Anfragen zu schicken. `robotsFromResponse` liefert dafür einen eigenen Stand `gebremst`, der wie heute `voruebergehend` mit dem Grund „robots.txt nicht erreichbar (HTTP 429)“ ergibt.
+429 ist kein Zweifel, sondern die Bitte, gerade keine Anfragen zu schicken. `robotsFromResponse` liefert dafür den Stand `gebremst`; er ergibt wie heute `voruebergehend` mit dem Grund „robots.txt nicht erreichbar (HTTP 429)“.
 
-### E3 – Adressen mit Ausnahme (`despiteRobots`): wie heute
+### E3 – Bekannte Sperren gelten weiter
 
-Dort ist nichts im Zweifel: Wir wissen, dass die robots.txt die Adresse sperrt, und die Ausnahme setzt voraus, dass sie keinen KI-Dienst mit Namen ausschließt (ADR 0054, Punkt 3). Ohne die Datei lässt sich das nicht prüfen. `checkRobots` (`io/http.ts`) wirft deshalb weiter `voruebergehend`, wenn die robots.txt unerreichbar ist und eine Ausnahme die Adresse deckt (`coveringExceptions`).
+Steht im Katalog, dass eine Adresse gesperrt ist (`blocked` oder `despiteRobots`), ist nichts im Zweifel, und die Bedingungen einer Ausnahme (ADR 0054, Punkt 3) lassen sich ohne die Datei nicht prüfen. Bei unerreichbarer robots.txt wirft `checkRobots` (`io/http.ts`) für diese Adressen und alles darunter `voruebergehend`. Die Liste setzt `setKnownBans(catalog)`; `setRobotsExceptions` ruft es mit auf, Entdecken und Pflege rufen es allein auf (Ausnahmen gelten dort weiter nicht, Plan 0083, E2).
 
-### E4 – Potsdamer Anbieter
+### E4 – Ist auch die Seite weg, ist der Host für den Lauf tot
 
-Danach die offenen Anbieter aus `docs/ideas.md` („Potsdam: Anbieter, die noch fehlen“) erneut versuchen, je mit einem Trockenlauf in GitHub Actions (`nightly.yml`, `modus=trocken`, `netz=potsdam`, `only=<id>`), weil der Netzfilter der Entwicklungsumgebung einzelne Hosts nicht erreicht. In den Katalog kommt, wer dabei mindestens ein Angebot für 0–3 Jahre liefert. Der Hochschulsport meldet auf seiner Website, dass die Buchungsseiten vom 24.12.2026 bis 03.01.2027 von außen nur teilweise erreichbar sind; scheitert er, bleibt er mit diesem Grund in `docs/ideas.md`.
+Scheitert bei unerreichbarer robots.txt auch eine Seite an Verbindung oder Zeitlimit, gibt es keine Wiederholung, und jede weitere Anfrage an diesen Origin scheitert sofort: „robots.txt nicht erreichbar (…), die Seite auch nicht (…)“, `voruebergehend`. Antwortet die Seite mit 5xx, scheitert nur sie so. Damit
+
+- bleibt der Zeitaufwand klein (`fbs-nuernberg` hat 12 Adressen auf einem Host): Durch den Abstand laufen die Anfragen nacheinander, nach der ersten gescheiterten kostet jede weitere höchstens die 5 s;
+- bleibt der Ertragsbeweis, wie er ist: `io/discover-proof.ts` erkennt „robots.txt nicht erreichbar“ und lässt solche Seiten aus dem Eintrag.
+
+### E5 – Der Bericht nennt es
+
+`CrawlDelayStat` bekommt `ohneRobots?: <Grund>`. `renderCrawlDelay` führt solche Hosts nicht als „Crawl-delay“, sondern im Abschnitt „Ohne lesbare robots.txt abgerufen (ADR 0060)“ mit Host, Zahl der Anfragen und Grund. So steht es ohne neue Leitungen in den Berichten von Nachtlauf, `fetch`, Pflege und Entdecken.
+
+### E6 – Impressum
+
+„beachtet deren robots.txt“ (`scripts/lib/share-pages.ts`) wird „beachtet deren robots.txt, sofern sie erreichbar ist,“. Der Test hält den neuen Satz fest.
+
+### E7 – Potsdamer Anbieter
+
+Danach die offenen Anbieter aus `docs/ideas.md` („Potsdam: Anbieter, die noch fehlen“) erneut versuchen: Städtische Musikschule, Babyzeit, Hochschulsport samt FamFIT. Das Werner-Alfred-Bad gehört nicht dazu, dort ist das Buchungssystem im Abruf leer.
+
+- Einträge auf dem Branch anlegen (`publicId` nach `pnpm data:validate`), dann **ein** Trockenlauf in GitHub Actions mit allen (`nightly.yml`, `modus=trocken`, `netz=potsdam`, `only=a,b,c`), weil der Netzfilter der Entwicklungsumgebung einzelne Hosts nicht erreicht. Nur starten, wenn in der Gruppe `daten` kein Lauf wartet.
+- Wer kein Angebot für 0–3 Jahre liefert, verlässt den Katalog vor `main` wieder.
+- Der Hochschulsport meldet, dass die Buchungsseiten vom 24.12.2026 bis 03.01.2027 von außen nur teilweise erreichbar sind; scheitert er, bleibt er mit diesem Grund in `docs/ideas.md`.
 
 ## Schritte
 
-1. ADR 0060, Verweise in ADR 0033 (Punkt 1) und in `docs/architecture.md`.
-2. Test-first: `lib/robots.ts`, `io/robots.ts`, `io/http.ts`; Kommentare in `io/site-crawl.ts`, `io/discover-proof.ts`.
-3. Anbieter (E4), `docs/ideas.md` nachführen.
+1. ADR 0060; Verweise in ADR 0033 (Punkt 1, Nachtrag 2, Nachtrag 4), ADR 0054 (Punkt 1) und `docs/architecture.md`.
+2. E1 bis E6 test-first: `lib/robots.ts`, `io/robots.ts`, `io/http.ts`, `cli.ts`, `scripts/lib/share-pages.ts`.
+3. E7, `docs/ideas.md` nachführen.
 
 ## Tests
 
-1. `robotsFromResponse`: 500 und 503 → `unerreichbar`, 429 → `gebremst`.
-2. `robotsCache`: Netzfehler → `ok` mit 5 s Abstand und Grund, ein Abruf je Lauf; 429 → `voruebergehend`.
-3. `fetchPage`: robots.txt mit 503, Seite 200 → Inhalt; robots.txt mit 429 → `voruebergehend`, Seite nicht abgerufen.
-4. `fetchPage`: robots.txt mit 503 und deckende Ausnahme → `voruebergehend`; andere Adresse desselben Hosts → Inhalt.
-5. Seitenfinder: robots.txt mit 503 → Seiten werden erkundet und zählen; mit 429 → `ohneAbruf`, Kosten 0, nicht in `gesperrt`.
-6. Abbruch während des Ladens der robots.txt bleibt ein Abbruch (bestehender Test).
+1. `robotsFromResponse`: 500 und 503 → `unerreichbar`, 429 → `gebremst` (kehrt `lib/robots.test.ts` „5xx und 429 sperren alles“ um).
+2. `robotsCache`: Netzfehler → `ok` mit 5 s und Grund, ein Laden je Lauf (kehrt `io/robots.test.ts` „Netzfehler“ um); 429 → `voruebergehend`; nach `failed()` → `voruebergehend` mit beiden Gründen; `failed()` bei lesbarer robots.txt ändert nichts.
+3. `fetchPage` mit gestellter Uhr: robots.txt erst 503, dann 200 → ihre Regeln gelten; zweimal 503, Seite 200 → Inhalt; 429 → Seite nicht abgerufen (kehrt `io/http.test.ts` „nicht erreichbar (5xx)“ um).
+4. Bekannte Sperre und robots.txt 503 → `voruebergehend`, andere Adresse desselben Hosts → Inhalt. „die Ausnahme hilft nicht“ (`io/http.test.ts`) bleibt unverändert grün.
+5. Toter Host, drei Seiten zugleich: ein Abruf einer Seite, die übrigen scheitern ohne Abruf.
+6. Seitenfinder: 503 → erkundet; 429 → `ohneAbruf`, Kosten 0, nicht in `gesperrt`.
+7. `renderCrawlDelay`: Host ohne robots.txt im eigenen Abschnitt, nicht in der Tabelle.
+8. Impressum: neuer Satz.
 
 ## Abnahme
 
-`pnpm verify` und CI grün. Ein Trockenlauf für ein bestehendes Netz ist nicht nötig: Für erreichbare robots.txt ändert sich nichts.
+`pnpm verify` und CI grün, E2E entfällt lokal (Pipeline und ein Satz im Impressum; die Auswahl prüft `--affected`). Im nächsten Nachtlauf für `vrr` scheitert Aqua-Gym (`widget.fitogram.pro`, heute „robots.txt nicht erreichbar (fetch failed)“) nicht mehr an der robots.txt, sondern liefert oder nennt den Grund der Seite.
 
 ## Risiken
 
-- **Abweichung von RFC 9309, 2.3.1.4.** Bewusst, siehe ADR 0060. Folge: Fällt eine robots.txt aus, die uns etwas verbietet, kann der Seitenfinder in diesem Lauf eine gesperrte Seite lesen. Seiten im Katalog sind davon kaum betroffen, denn gesperrte tragen dort `blocked` oder `despiteRobots`.
-- **Tote Hosts kosten mehr Zeit:** Statt nach der robots.txt (höchstens 30 s) endet der Versuch erst nach der Seite und ihren Wiederholungen. Je Host sind das wenige Seiten, denn ohne Startseite gibt es keine Folgelinks.
+- **Abweichung von RFC 9309, 2.3.1.4.** Bewusst, siehe ADR 0060. Folge: Fällt eine robots.txt aus, die uns etwas verbietet, kann der Seitenfinder oder das Nachladen von Kursseiten (`detail`) in diesem Lauf eine gesperrte Seite lesen, die der Katalog nicht als gesperrt kennt. Eine so gelesene Kursseite ist in der nächsten Nacht wieder weg; der Kurs behält, was die Liste nennt.
+
+## Review (2026-12-30) – Verdict: Freigabe mit Änderungen, eingearbeitet
+
+Übernommen: M1 (E3 auch für Entdecken und Pflege), M2 und M3 (E4), M4 (E5), M5 (E6), M6 (E1, eine Wiederholung), M7 (E7, ein Lauf mit Einträgen auf dem Branch), m1, m2, m4 bis m7. Zu m3: Der Bericht des Laufs nennt „fetch failed“; „HTTP 503“ in Plan 0088 stammt aus der Entwicklungsumgebung, deren Netzfilter so antwortet.
+
+Abweichung bei M3: Kein genereller Verzicht auf Wiederholungen, sondern nur, wenn nach der robots.txt auch die Seite an der Verbindung scheitert.
