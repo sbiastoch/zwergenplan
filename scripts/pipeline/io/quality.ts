@@ -57,7 +57,7 @@ import {
 } from "../lib/quality-stand.ts";
 import { NightlyReport } from "../lib/report.ts";
 import { samePage } from "../lib/url.ts";
-import type { fetchDetail } from "./fetch-inputs.ts";
+import { type DetailFetch, detailFetcher } from "./detail-fetcher.ts";
 import { ROOT, readCatalog, readJson, readRawDir, writeJson } from "./files.ts";
 import { type FreeDaysLoader, freeDaysIn } from "./holidays.ts";
 import { callLlm, type Effort, type LlmOptions } from "./llm.ts";
@@ -236,7 +236,7 @@ async function readRun(dir: string, region: RegionId | undefined, freeDaysOf?: F
 }
 
 /** Eigene Seiten der Angebote: aus dem Lauf, sonst einmal geholt und im Ausgabeordner aufgehoben */
-function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, fetchOne: typeof fetchDetail) {
+function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, fetchOne: DetailFetch) {
   const file = join(outDir, "seiten.json");
   const Pages = z.record(z.string(), z.string().nullable());
   /** in diesem Start gescheitert; nur was dauerhaft fehlt, wird aufgehoben, den Rest versucht der nächste wieder */
@@ -264,7 +264,10 @@ function ownPages(run: QualityRun, views: readonly UnitView[], outDir: string, f
         .join("\n");
     if (listed !== undefined) return { page: { url, text: listed } };
     if (fetched[url] === undefined && !failed.has(url)) {
-      const page = await fetchOne(url);
+      const inBrowser = run.catalog
+        .get(providerId)
+        ?.programme.some((g) => g.render === "browser" && samePage(g.url, offer.sourceUrl));
+      const page = await fetchOne(url, undefined, inBrowser === true);
       if (!page.ok) failed.set(url, page.reason);
       if (page.ok || page.klasse === "dauerhaft") {
         fetched[url] = page.ok ? page.text : null;
@@ -293,7 +296,7 @@ export interface QualityOptions extends JudgeSetup {
   selection: Selection;
   /** für Tests: ohne Netz */
   freeDays?: FreeDaysLoader;
-  fetchDetail?: typeof fetchDetail;
+  fetchDetail?: DetailFetch;
 }
 
 interface Drawn {
@@ -353,6 +356,15 @@ export interface QualityOutcome {
 }
 
 export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
+  const pages = detailFetcher();
+  try {
+    return await measure(o, o.fetchDetail ?? pages.fetch);
+  } finally {
+    await pages.close();
+  }
+}
+
+async function measure(o: QualityOptions, fetchOne: DetailFetch): Promise<QualityOutcome> {
   const started = performance.now();
   const run = await readRun(o.dir, o.region, o.freeDays);
   const stand: Stand = standOf(run);
@@ -360,8 +372,6 @@ export async function runQuality(o: QualityOptions): Promise<QualityOutcome> {
   const drawn = await draw(o, run, allGaps);
   const placeOf = placeFinder(run, stand);
   const asker = createAsker(o, o.outDir, o.date);
-  const fetchOne: typeof fetchDetail =
-    o.fetchDetail ?? (async (url) => (await import("./fetch-inputs.ts")).fetchDetail(url));
   const own = ownPages(run, stand.views, o.outDir, fetchOne);
 
   const judged: JudgedOffer[] = [];

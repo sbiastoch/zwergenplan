@@ -28,7 +28,7 @@ export function providerLine(row: ProviderRow, mode: ReachMode | undefined): str
 export function idleLine(row: ProviderRow): string {
   const text =
     row.state === "ohne-termine"
-      ? "Gerade keine Termine im Plan"
+      ? "Gerade keine neuen Termine"
       : row.upcoming === 1
         ? "1 Angebot, passt nicht zur Auswahl"
         : `${row.upcoming} Angebote, keins passt zur Auswahl`;

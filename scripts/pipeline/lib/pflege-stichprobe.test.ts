@@ -335,7 +335,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       gezogen("weniger", "https://weniger.example/kurse"),
       gezogen("beweis", "https://beweis.example/kurse"),
       gezogen("robots", "https://robots.example/kurse"),
-      gezogen("grenze", "https://grenze.example/kurse"),
+      gezogen("wartet", "https://wartet.example/kurse"),
       gezogen("signal", "https://signal.example/kurse"),
       gezogen("budget", "https://budget.example/kurse"),
       gezogen("offen", "https://offen.example/kurse"),
@@ -371,7 +371,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       row("weniger"),
       row("beweis", { kandidaten: [{ url: "https://beweis.example/kurse", ergebnis: "ohne-ertrag", grund: "x" }] }),
       row("robots", { gesperrt: ["https://robots.example/kurse"] }),
-      row("grenze", { seiten: [seite("https://grenze.example/kurse", false, "Grenze 5 Kandidaten")] }),
+      row("wartet", { seiten: [seite("https://wartet.example/kurse", true, "3 künftige Daten")] }),
       row("signal", { seiten: [seite("https://signal.example/kurse", false, "kein Terminsignal")] }),
       row("budget", { fetches: 30 }),
       row("offen", { fetches: 9 }),
@@ -399,7 +399,7 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
   it("jede Ursache einzeln, in der festen Reihenfolge", () => {
     expect(by["beweis"]?.ursache).toBe("Beweis: ohne-ertrag");
     expect(by["robots"]?.ursache).toBe("robots.txt");
-    expect(by["grenze"]?.ursache).toBe("Grenze 5 Kandidaten");
+    expect(by["wartet"]?.ursache).toBe("Beweis nicht gelaufen");
     expect(by["signal"]?.ursache).toBe("Signal: kein Terminsignal");
     expect(by["budget"]?.ursache).toBe("Budget");
     expect(by["offen"]?.ursache).toBe("nicht erreicht");
@@ -657,8 +657,8 @@ describe("scoreZiel1: wiedergefunden oder Ursache", () => {
       anbieter: lauf.anbieter.map((x) =>
         x.id === "url"
           ? { ...x, kandidaten: [{ url: "https://url.example/kurse", ergebnis: "anhaengen" }] }
-          : x.id === "grenze"
-            ? { ...x, kandidaten: [{ url: "https://grenze.example/kurse", ergebnis: "ruhe" }] }
+          : x.id === "wartet"
+            ? { ...x, kandidaten: [{ url: "https://wartet.example/kurse", ergebnis: "ruhe" }] }
             : x,
       ),
     };

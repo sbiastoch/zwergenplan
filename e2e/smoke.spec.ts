@@ -352,7 +352,7 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
     expect(states.length, "Zeilen = Anbieter im Katalog").toBe(total);
     if (active < total) {
       expect(states.indexOf(true), "erste blasse Zeile nach allen aktiven").toBe(active);
-      await expect(list(page).locator(".place.idle").first()).toContainText("Gerade keine Termine im Plan");
+      await expect(list(page).locator(".place.idle").first()).toContainText("Gerade keine neuen Termine");
     }
     // Namen aus Daten dürfen umbrechen: Prüfung 5 nur mit Fixtures (Plan 0007, E10).
     await expectMobileUx(page, { buttons: false });
@@ -376,7 +376,10 @@ test.describe("Anbieter mit echten Daten (Plan 0010)", () => {
     await list(page).locator(".place:not(.idle)").nth(counts.indexOf(most)).click();
     const sheet = page.getByRole("dialog", { name: "Anbieter" });
     await expect(sheet.getByRole("heading", { level: 3, name: `Kommende Angebote (${most})` })).toBeVisible();
-    await expect(sheet.getByTestId("offer")).toHaveCount(most);
+    // darunter die laufenden Kurse (Plan 0096, E1), an echten Daten mal mehr, mal keine
+    const running = await sheet.getByRole("heading", { level: 3, name: /^Laufende Kurse/ }).allInnerTexts();
+    const more = Number(/\((\d+)\)/.exec(running[0] ?? "")?.[1] ?? 0);
+    await expect(sheet.getByTestId("offer")).toHaveCount(most + more);
     await expectMobileUx(page, { buttons: false });
   });
 

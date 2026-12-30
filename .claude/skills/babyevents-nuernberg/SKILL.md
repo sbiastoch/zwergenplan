@@ -154,7 +154,7 @@ legt aus einem frischen Abruf eine Vorlage unter `runs/eval-vorlagen/<id>-<heute
 **Pflege bekannter Anbieter von Hand** (Plan 0049): Der Zeitplan läuft mittwochs; ein Lauf von Hand geht so. Er berichtet, welche Seiten er anhängen würde, und ändert nichts an `data/`. Den Modus `live`, der Seiten selbst anhängt, gibt es im Workflow noch; er ist außer Kraft (ADR 0046, Punkt 8).
 
 ```
-gh workflow run discover.yml -f lauf=pflege -f modus=trocken [-f only=a,b]    # abgelehnt, solange ein Nachtlauf wartet oder Entdecken läuft
+gh workflow run discover.yml -f lauf=pflege -f modus=trocken [-f netz=vrr] [-f only=a,b]    # abgelehnt, solange ein Nachtlauf wartet oder Entdecken läuft
 gh workflow run discover.yml -f lauf=pflege -f modus=trocken -f stichprobe=49 # misst Ziel 1, Ergebnis in ziel1.md
 ```
 

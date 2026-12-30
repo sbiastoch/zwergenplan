@@ -70,8 +70,8 @@
  *                                               für alle fünf LLM_*-Variablen, soweit nicht gesetzt.
  *                                               --model/--effort: Suche und Bewerten (vor LLM_*_DISCOVER).
  *   pflege [--region <id> | --netz <netz>] [--only a,b] [--dry-run] [--katalog <datei>] [--run-dir <pfad>]
- *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, bis zu 5
- *                                               Kandidatenseiten je Anbieter per Ertragsbeweis prüfen (Modell wie der
+ *                                               Pflege bekannter Anbieter (Plan 0049, E5): Website erkunden, jede
+ *                                               Kandidatenseite per Ertragsbeweis prüfen (Modell wie der
  *                                               Nachtlauf, LLM_MODEL_EXTRACT/LLM_EFFORT_EXTRACT), Bericht nach
  *                                               runs/<heute>/pflege/. --dry-run: Zustand und Liste „würde anhängen“ nur
  *                                               dorthin, nichts nach data/. Ohne: je Anbieter bis zu 3 Seiten an
@@ -79,8 +79,8 @@
  *                                               G1/G2 (S2), am Ende Zustand und kosten.csv als Commit; angehaengt.json
  *                                               für katalog-budget. --katalog
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
- *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen
- *                                               MAX_CALLS (300), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
+ *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (240), Bremsen
+ *                                               MAX_CALLS (600), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
  *                                               $GITHUB_STEP_SUMMARY, `ampel=` (rot bei jedem vorzeitigen Ende und bei
  *                                               G1 rot), `run_dir=` und `seiten=` (Seiten für katalog-budget) nach
  *                                               $GITHUB_OUTPUT; Exit 0 auch bei rot, Exit 1 bei G2. Im Trockenlauf

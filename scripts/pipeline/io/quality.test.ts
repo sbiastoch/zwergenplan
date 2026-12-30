@@ -12,7 +12,7 @@ import { linesOf } from "../lib/passages.ts";
 import { drawOrder, FIELDS } from "../lib/quality.ts";
 import { caseMessage } from "../lib/quality-cases.ts";
 import { calibrationRow, isCalibrated, passesCalibration } from "../lib/quality-report.ts";
-import type { fetchDetail } from "./fetch-inputs.ts";
+import type { DetailFetch } from "./detail-fetcher.ts";
 import { addQualityRow, calibrate, loadQualityCases, type QualityOptions, qualityHash, runQuality } from "./quality.ts";
 
 const BIN = fileURLToPath(new URL("../../../tests/fixtures/fake-claude.mjs", import.meta.url));
@@ -268,7 +268,7 @@ describe("runQuality (Plan 0075, E1 und E2)", () => {
       { name: "vier", reply: wrong, own: own("vier"), wasRead: true },
     ]);
     const asked: string[] = [];
-    const page: typeof fetchDetail = async (url) => {
+    const page: DetailFetch = async (url) => {
       asked.push(url);
       const base = { url, art: "html" as const, ms: 1 };
       return url === own("zwei")

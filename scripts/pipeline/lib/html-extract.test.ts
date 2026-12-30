@@ -7,6 +7,47 @@ const html = (file: string) =>
   readFileSync(new URL(`../../../tests/fixtures/pipeline/html/${file}`, import.meta.url), "utf8");
 
 describe("extractPage", () => {
+  it("eine Kurstabelle im Formular bleibt, auch wenn die übrige Seite länger ist (Plan 0096, E8)", () => {
+    const page = extractPage(
+      `<body><h1>Mini-Kurs</h1><p>${"Eltern und Kinder entdecken das Wasser. ".repeat(40)}</p><form><table><tr><td>Dienstag</td><td>05.01.2027</td><td>15:00</td></tr></table><label>Menge</label><input name="qty"><button>Buchen</button></form></body>`,
+      "https://bad.example.org/kurse",
+    );
+    expect(page.text).toMatch(/Dienstag\s+05\.01\.2027\s+15:00/);
+    expect(page.text).not.toMatch(/Menge|Buchen/);
+  });
+
+  it("ein Formular um den ganzen Inhalt ist eine Hülle und bleibt, ohne seine Bedienelemente (Plan 0096, E8)", () => {
+    const card = (day: string) =>
+      `<a href="/e/${day}"><h3>Eltern-Kind-Gruppe</h3><p>Dienstag, ${day}. Januar 2027, 10:00 Uhr</p></a>`;
+    const page = extractPage(
+      `<body><h1>Aktivitäten</h1><form><input name="q"><button>Suchen</button>${card("5")}${card("12")}</form><p>© Gemeinde</p></body>`,
+      "https://widget.example.org/kalender",
+    );
+    expect(page.text).toContain("Dienstag, 5. Januar 2027, 10:00 Uhr");
+    expect(page.text).toContain("Dienstag, 12. Januar 2027, 10:00 Uhr");
+    expect(page.text).not.toContain("Suchen");
+    expect(page.links.map((l) => l.url)).toContain("https://widget.example.org/e/5");
+  });
+
+  it("eine Kalenderauswahl im Suchformular fällt weg: Kürzel und Zahlen allein sind kein Termin", () => {
+    const days = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So", ...Array.from({ length: 31 }, (_, i) => `${i + 1}`)];
+    const page = extractPage(
+      `<body><p>Offene Angebote</p><form><table><tr>${days.map((d) => `<td>${d}</td>`).join("")}</tr></table></form></body>`,
+      "https://example.org/kurse",
+    );
+    expect(page.text.trim()).toBe("Offene Angebote");
+  });
+
+  it("ein Kontakt- oder Suchformular fällt weg, auch mit langer Länderauswahl", () => {
+    const options = Array.from({ length: 200 }, (_, i) => `<option>Land Nummer ${i}</option>`).join("");
+    const page = extractPage(
+      `<body><p>Babymassage montags um 10 Uhr im Familienzentrum.</p><form><label>Land</label><select>${options}</select><p>Pflichtfeld</p></form></body>`,
+      "https://example.org/kurs",
+    );
+    expect(page.text).toContain("Babymassage montags");
+    expect(page.text).not.toMatch(/Land|Pflichtfeld/);
+  });
+
   it("FBS: Status-Ampeln aus Attributen erscheinen im Text", () => {
     const page = extractPage(
       html("fbs-eltern-kind.html"),

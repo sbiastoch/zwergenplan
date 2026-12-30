@@ -34,10 +34,10 @@ export interface ProviderPlace {
   providers: ProviderAtPlace[];
 }
 
-/** Zeile eines Anbieters im Orts-Sheet (E4): „n Angebote“ bzw. „Gerade keine Termine“ */
+/** Zeile eines Anbieters im Orts-Sheet (E4): „n Angebote“ bzw. „Gerade keine neuen Termine“ */
 export function placeProviderLine(provider: ProviderAtPlace): string {
   if (provider.state === "ausgeblendet") return "Passt nicht zur Auswahl";
-  if (provider.state !== "aktiv") return "Gerade keine Termine";
+  if (provider.state !== "aktiv") return "Gerade keine neuen Termine";
   return provider.shown === 1 ? "1 Angebot" : `${provider.shown} Angebote`;
 }
 

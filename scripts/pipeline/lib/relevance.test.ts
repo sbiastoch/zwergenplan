@@ -18,6 +18,37 @@ describe("joinWordBreaks (Plan 0049, Nachtrag 4, D)", () => {
   });
 });
 
+describe("isRelevant (Plan 0096, E8)", () => {
+  it.each([
+    "Musikalische Früherziehung für Familien mit Kindern von 1-3 Jahren",
+    "Rhythmik mit Eltern und Kindern (1 - 3 Jahre)",
+    "Malkurs für Kinder von 2 - 3,5 Jahren",
+    "Für Familien mit Kinder von 2,5 bis 6 Jahren",
+    "Gottesdienst für Familien mit Kinder von 0 - 10 Jahren",
+    "Minikirche",
+    "Minigottesdienst zum Erntedank",
+    "Mini-Gottesdienst",
+    "Turnen für 1- bis 3-Jährige",
+    "Singen für 1-3-Jährige",
+    "Kinder zwischen 1 und 3 Jahren",
+    "Musik für Familien mit Kindern von 6-12 Monaten",
+    "Tanzen 1.5–3 Jahre",
+    "Für Kinder bis 3 Jahre mit Eltern",
+    "Kinder unter 3 Jahren",
+  ])("„%s“ kann ein Angebot unter 3 sein", (text) => expect(isRelevant(text)).toBe(true));
+  it.each([
+    "für Kindergartenkinder ab 4 -6 Jahren",
+    "Kinder im Alter von 10-12 Jahren",
+    "für Kinder von 3,5 - 5,5 Jahren",
+    "für Kinder 1.- 4. Klasse / 1. Gruppe",
+    "Kindergottesdienst",
+    "Kinderfreizeit 1.-5.8.2027",
+    "Kinder von 4 bis 6 Jahren",
+    "Kinder unter 13 Jahren",
+    "Feier zum 2. und 3. Jahrestag",
+  ])("„%s“ nicht", (text) => expect(isRelevant(text)).toBe(false));
+});
+
 describe("mentionsChild", () => {
   it.each([
     "Babymassage",

@@ -22,7 +22,7 @@ const PAGES: ReadonlyArray<{ kind: "html" | "ical" | "pdf"; url: string; body: s
     url: "https://fz.example.org/kurse/",
     body: `<html><head><script type="application/ld+json">{"@type":"Event","name":"Krabbelgruppe","startDate":"2026-11-03T09:30"}</script></head>
 <body><header>Kopf</header><nav>Menü</nav><main><h1>Kurse</h1><p>Babymassage   dienstags 9:30&nbsp;Uhr</p>
-<ul><li>PEKiP, Do 10:00</li><li>Krabbelgruppe Mo 15:30 – <b>ausgebucht</b></li></ul><a href="/anmeldung">Anmeldung</a></main><footer>Tellerringstr. 56</footer></body></html>`,
+<ul><li>PEKiP, Do 10:00</li><li>Krabbelgruppe Mo 15:30 – <b>ausgebucht</b></li></ul><form><p>Musikgarten, Mi 9:00 Uhr</p><button>Buchen</button></form><form><p>Newsletter</p></form><a href="/anmeldung">Anmeldung</a></main><footer>Tellerringstr. 56</footer></body></html>`,
   },
   {
     kind: "ical",
@@ -100,7 +100,7 @@ const outcomes = (): PageOutcome[] =>
     return { url: p.url, art: p.kind, ok: true, text: list, ms: 0 };
   });
 
-const PINNED = { epoch: 5, text: "bfe349d0186b2aa9", lines: 50, keys: "05edd2a6289e30df" };
+const PINNED = { epoch: 6, text: "81879b3716457f2b", lines: 52, keys: "f768d163cc971d8c" };
 
 describe("INPUT_EPOCH (Pin)", () => {
   it("Eingabetext und Prüfsummen einer eingefrorenen Einheit sind unverändert, sonst Epoche erhöhen", () => {

@@ -3,7 +3,7 @@
  * Abgeleitet, nie gespeichert. Nur der Lazy-Chunk `src/ui/anbieter/` importiert dieses Modul (`directory-only-lazy`),
  * und es greift auf nichts zu, was nur die Karte nutzt (`places.ts`, `camera.ts`, `provider-places.ts`; `lazy-domain-apart`).
  */
-import { discoverable } from "./agenda.ts";
+import { discoverable, nextSession, startedCourse } from "./agenda.ts";
 import { isOutside, type MapExtent } from "./map-view.ts";
 import { compareReach, type Reach } from "./reach.ts";
 import { hasPlace, type SiteOffer, type SiteProvider } from "./site-data.ts";
@@ -166,9 +166,22 @@ export function providerRows(input: {
   };
 }
 
-/** Alle kommenden Angebote eines Anbieters, unabhängig von Filtern und Alter, ohne laufende Kurse (Sheet, E4; Plan 0053, E1) */
+/** Alle kommenden Angebote eines Anbieters, unabhängig von Filtern und Alter, ohne laufende Kurse (Plan 0053, E1; dafür `runningProviderCourses`) */
 export function providerOffers(offers: readonly SiteOffer[], providerId: string, now: Date): SiteOffer[] {
   return offers.filter((o) => o.providerId === providerId && discoverable(o, now));
+}
+
+/**
+ * Laufende Kurse eines Anbieters (Plan 0096, E1): schon begonnen und mit Anmeldung, mit noch einem Termin. Sie stehen
+ * nur im Sheet, für sich. Ein Kurs, den die Website nicht mehr nennt (`unlistedSince`), entfällt, wenn ein gelistetes
+ * Angebot des Anbieters mit derselben Kategorie am selben Ort denselben nächsten Beginn hat: Dann ist es dieselbe Gruppe
+ * unter neuer ID (ADR 0046). Ohne die Kategorie fiele eine andere Gruppe weg, die im selben Haus zur selben Zeit läuft.
+ */
+export function runningProviderCourses(offers: readonly SiteOffer[], providerId: string, now: Date): SiteOffer[] {
+  const slot = (o: SiteOffer) => `${o.category} ${o.venueId} ${Date.parse(nextSession(o, now)?.start ?? "")}`;
+  const own = offers.filter((o) => o.providerId === providerId && nextSession(o, now));
+  const listed = new Set(own.filter((o) => !o.unlistedSince).map(slot));
+  return own.filter((o) => startedCourse(o, now) && !(o.unlistedSince && listed.has(slot(o))));
 }
 
 /** Blendet die Auswahl (Filter, Alter, Wegzeit) Angebote dieses Anbieters aus? Dann sagt das Sheet es dazu (E4). */

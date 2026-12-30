@@ -152,7 +152,7 @@ test.describe("Anbieterkarte (Plan 0055)", () => {
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText("2 Anbieter an diesem Ort");
     await expect(sheet.locator("button.place")).toHaveCount(2);
-    await expect(sheet.locator("button.place.idle")).toContainText("Gerade keine Termine");
+    await expect(sheet.locator("button.place.idle")).toContainText("Gerade keine neuen Termine");
     await expect(sheet.getByRole("button", { name: /Nachbarhaus \(fiktiv\) abonnieren/ })).toBeVisible();
     await sheet.locator("button.place", { hasText: "Nachbarhaus" }).click();
     await expect(sheet).toBeHidden();

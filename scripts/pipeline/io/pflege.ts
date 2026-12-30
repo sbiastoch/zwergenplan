@@ -1,6 +1,6 @@
 /**
- * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), bis zu 5
- * Kandidaten per Ertragsbeweis prüfen (E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
+ * Pflegelauf bekannter Anbieter (Plan 0049, E5): je Anbieter die Website erkunden (`lib/site-crawl.ts`), jeden
+ * Kandidaten per Ertragsbeweis prüfen (E2; Plan 0096, E2) und das Ergebnis berichten. Der Beweis extrahiert nur die Einheit des
  * Kandidaten mit ihren Beilagen in ein frisches Verzeichnis unter `runs/<datum>/pflege/beweis/` (B1) und schreibt nie
  * nach `data/raw`. Live (S2) hängt der Lauf die Seiten je Anbieter an `programme` an (G3) und committet sie über
  * `live.commit` (G1, G2, G4); Zustand und `kosten.csv` schreibt er dann nach `data/`, den Commit dafür macht `cli.ts`.
@@ -156,7 +156,7 @@ export function pflegeArgsError(a: { dryRun: boolean; katalog?: string | undefin
 
 /**
  * Pflegelauf (E5) über `participants` in der Reihenfolge `careOrder`, bis Zeitbudget, Bremse, ein Abbruch des
- * Modells oder G3 greift; ein angefangener Anbieter zählt bei einem Abbruch nicht als gepflegt. Schreibt Bericht,
+ * Modells oder (nur live) G3 greift; ein angefangener Anbieter zählt bei einem Abbruch nicht als gepflegt. Schreibt Bericht,
  * Zustand je Region und `kosten.jsonl` nach `runDir`, live den Zustand nach `data/discover/`.
  */
 export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
@@ -203,8 +203,9 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
   for (const id of order) {
     abort ??= stopNow();
     if (abort) break;
-    // G3 je Lauf (E3): die übrigen Anbieter gelten nicht als gepflegt und stehen im nächsten Lauf vorn
-    if (append.length >= MAX_APPEND_PER_RUN) {
+    // G3 je Lauf (E3), nur live: Der Trockenlauf hängt nichts an und prüft alle (Plan 0096, E3). Die übrigen Anbieter
+    // gelten nicht als gepflegt und stehen im nächsten Lauf vorn
+    if (o.live && append.length >= MAX_APPEND_PER_RUN) {
       runNotes.push(`G3: höchstens ${MAX_APPEND_PER_RUN} Seiten je Lauf erreicht, übrige Anbieter im nächsten Lauf`);
       break;
     }
@@ -285,8 +286,10 @@ export async function runPflege(o: PflegeOptions): Promise<PflegeRun> {
       };
     });
     const beilagen = beilagenOf(o, provider);
-    // G3 je Anbieter und Rest je Lauf
-    const cap = Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length);
+    // G3 je Anbieter und Rest je Lauf, nur live (Plan 0096, E3)
+    const cap = o.live
+      ? Math.min(MAX_APPEND_PER_PROVIDER, MAX_APPEND_PER_RUN - append.length)
+      : Number.POSITIVE_INFINITY;
     const notes: string[] = [];
     // Eintrag und Vergleichsstand mit den Anhängen dieses Laufs: eine zweite Fassung ist dann deckungsgleich
     let current: Anbieter = provider;

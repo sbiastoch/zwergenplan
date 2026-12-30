@@ -820,12 +820,27 @@ describe("G3 und zweite Fassung im selben Lauf (Plan 0049, E3)", () => {
     }),
   );
 
-  it("höchstens 3 je Anbieter und 20 je Lauf; danach endet der Lauf ohne Abbruch, der Rest kommt im nächsten", async () => {
+  it("Trockenlauf: keine Grenze, jeder Kandidat jedes Anbieters wird geprüft (Plan 0096, E3)", async () => {
     const { run, seen } = await pflege({
       pages: sitePages,
       catalog: [...catalog, ...clones],
       participants: clones.map((c) => c.id),
       raws: {},
+    });
+    expect(run.append).toHaveLength(32);
+    expect(seen).toHaveLength(32);
+    expect(run.rows.map((r) => r.id)).toEqual(clones.map((c) => c.id));
+    expect(run.report).not.toContain("G3");
+  });
+
+  it("live höchstens 3 je Anbieter und 20 je Lauf; danach endet der Lauf ohne Abbruch, der Rest kommt im nächsten", async () => {
+    const list = [...catalog, ...clones];
+    const { run, seen } = await pflege({
+      pages: sitePages,
+      catalog: list,
+      participants: clones.map((c) => c.id),
+      raws: {},
+      live: liveRepo(() => {}, stringify(list)).live,
     });
     const per = (id: string) => run.append.filter((a) => a.anbieter === id).length;
     expect(run.append).toHaveLength(20);

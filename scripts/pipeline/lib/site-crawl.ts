@@ -33,8 +33,6 @@ interface CrawlLimits {
  */
 export const PFLEGE_CRAWL: CrawlLimits = { maxFetches: 30, freeStarts: true, rank: "pflege" };
 const MAX_DEPTH = 2;
-/** Höchstens so viele Kandidaten je Anbieter in den Ertragsbeweis */
-const MAX_CANDIDATES = 5;
 
 /**
  * Buchungs- und Baukasten-Plattformen: viele Anbieter auf einem Host. Bei `jimdofree.com` und `wixsite.com` ist die
@@ -710,8 +708,8 @@ export interface PageVerdict {
 
 /**
  * Kandidaten (E1) mit Grund je Seite, in der Reihenfolge von `crawl.pages`: Signale, nicht im Katalog, kein
- * Sammelkalender; höchstens 5, nach künftigen Terminen, dann URL. `skip` (Pflege: abgelehnt oder in Ruhe, E4) nimmt
- * eine Seite vor der Grenze heraus, sonst verdrängten ruhende Seiten neue auf Dauer.
+ * Sammelkalender; ohne Höchstzahl (Plan 0096, E2), nach künftigen Terminen, dann URL. `skip` (Pflege: abgelehnt oder
+ * in Ruhe, E4) nimmt eine Seite heraus.
  */
 export function classifyPages(
   crawl: CrawlResult,
@@ -799,13 +797,11 @@ function rankPages(
       b.candidate.future - a.candidate.future ||
       (a.candidate.url < b.candidate.url ? -1 : a.candidate.url > b.candidate.url ? 1 : 0),
   );
-  for (const [rank, { index }] of ranked.entries()) {
+  for (const { index } of ranked) {
     const v = verdicts[index];
-    if (!v) continue;
-    if (rank < MAX_CANDIDATES) v.kandidat = true;
-    else v.grund = `Grenze ${MAX_CANDIDATES} Kandidaten`;
+    if (v) v.kandidat = true;
   }
-  return { verdicts, chosen: ranked.slice(0, MAX_CANDIDATES).map((e) => e.candidate) };
+  return { verdicts, chosen: ranked.map((e) => e.candidate) };
 }
 
 /** Seitentext für den Vergleich in K (Nachtrag 5): Leerraum zusammengefasst; leerer Text vergleicht nie */

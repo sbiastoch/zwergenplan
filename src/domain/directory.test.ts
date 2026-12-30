@@ -7,6 +7,7 @@ import {
   providerCategories,
   providerOffers,
   providerRows,
+  runningProviderCourses,
 } from "./directory.ts";
 import { applyFilters, EMPTY_FILTER, type FilterState } from "./filter.ts";
 import type { MapExtent } from "./map-view.ts";
@@ -371,13 +372,41 @@ describe("providerOffers", () => {
   });
 });
 
-describe("providerOffers ohne laufende Kurse (Plan 0053, E1)", () => {
-  it("ein laufender Kurs fehlt im Sheet", () => {
-    const pekip = offers.find((o) => o.title.startsWith("PEKiP"));
-    if (!pekip) throw new Error("PEKiP fehlt in den Fixtures");
-    const titles = (now: Date) => providerOffers(offers, pekip.providerId, now).map((o) => o.title);
-    expect(titles(FIXTURE_NOW)).toContain(pekip.title);
-    expect(titles(new Date("2026-10-20T12:00:00+02:00"))).not.toContain(pekip.title);
+describe("runningProviderCourses (Plan 0096, E1): laufende Kurse stehen im Sheet für sich", () => {
+  const pekip = offers.find((o) => o.title.startsWith("PEKiP"));
+  if (!pekip) throw new Error("PEKiP fehlt in den Fixtures");
+  /** Kurs läuft seit dem 13.10. */
+  const running = new Date("2026-10-20T12:00:00+02:00");
+  const ids = (list: readonly SiteOffer[], now: Date) => ({
+    upcoming: providerOffers(list, pekip.providerId, now).map((o) => o.id),
+    running: runningProviderCourses(list, pekip.providerId, now).map((o) => o.id),
+  });
+
+  it("steht vor dem Beginn unter den kommenden, danach unter den laufenden, nach dem letzten Termin nirgends", () => {
+    expect(ids(offers, FIXTURE_NOW).upcoming).toContain(pekip.id);
+    expect(ids(offers, FIXTURE_NOW).running).toEqual([]);
+    expect(ids(offers, running).upcoming).not.toContain(pekip.id);
+    expect(ids(offers, running).running).toEqual([pekip.id]);
+    expect(ids(offers, new Date("2027-03-01T12:00:00+01:00")).running).toEqual([]);
+  });
+
+  it("nur Kurse dieses Anbieters", () => {
+    expect(runningProviderCourses(offers, pid("turnverein-beispiel"), running)).toEqual([]);
+  });
+
+  it("ein nicht mehr gelisteter Kurs steht da, außer ein gelistetes Angebot hat dort denselben nächsten Beginn", () => {
+    const unlisted: SiteOffer = { ...pekip, id: "altealte", unlistedSince: "2026-10-14T03:00:00+02:00" };
+    expect(ids([unlisted], running).running).toEqual(["altealte"]);
+    // dieselbe Gruppe unter neuer ID (ADR 0046): als laufender Kurs oder nur noch mit den Terminen ab heute
+    expect(ids([unlisted, pekip], running).running).toEqual([pekip.id]);
+    const relisted: SiteOffer = { ...pekip, id: "neueneue", sessions: pekip.sessions.slice(2) };
+    expect(ids([unlisted, relisted], running)).toEqual({ upcoming: ["neueneue"], running: [] });
+    // anderer Ort oder andere Kategorie: eine eigene Gruppe
+    const other: SiteOffer = { ...relisted, category: "musik" };
+    expect(pekip.category).not.toBe("musik");
+    expect(ids([unlisted, other], running).running).toEqual(["altealte"]);
+    const elsewhere: SiteOffer = { ...relisted, venueId: "anderswo" };
+    expect(ids([unlisted, elsewhere], running).running).toEqual(["altealte"]);
   });
 });
 

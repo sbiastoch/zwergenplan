@@ -174,11 +174,11 @@
   publicId: p1kz99tj
   role: anbieter
   region: nuernberg
-  name: Kindertheaterreihe 'Kurze Beine, kurze Wege' (KUF, Kulturläden)
-  url: https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe.html
+  name: Kulturläden Nürnberg (KUF)
+  url: https://www.nuernberg.de/internet/kuf_kultur/
   age:
-    minMonths: 36
-    maxMonths: 36
+    minMonths: 0
+    maxMonths: 48
   programme:
     - url: https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe.html
       kind: html
@@ -204,12 +204,36 @@
     - url: https://www.nuernberg.de/internet/kuf_kultur/kindertheaterreihe_april.html
       kind: html
       use: termine
+    - url: https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Krabbel&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF
+      kind: json-api
+      use: termine
+      hint: "url https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html"
+    - url: https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Musikgarten&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF
+      kind: json-api
+      use: termine
+      hint: "url https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html"
+    - url: https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF
+      kind: json-api
+      use: termine
+      hint: "url https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html"
+    - url: https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF
+      kind: json-api
+      use: termine
+      hint: "Nur Gruppen und Kurse mit Baby; Geburtsvorbereitung, Rückbildung am Abend, Vorträge, Partys weglassen. url https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html"
+    - url: https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html
+      kind: html
+      render: browser
+      use: info
   availability:
     shown: nein
     how: Keine Platzanzeige; Reservierung per Telefon/Kontaktformular beim jeweiligen Kulturladen
     system: keins
-  verified: 2026-10-04
+  verified: 2026-12-30
   notes:
+    - "2026-12-30: Krabbeltreff Inselzwerge (Zeltnerschloss, Mi 9:30), Ungarische Mini-Kindergruppe 2–4 J. mit Eltern (Loni-Übler-Haus, Mi 15:00), Musikgarten für Babys und Kleinkinder (Röthenbach, Fr 9:00–11:30, mehrere Kurse), Musikgarten (Vischers, Mi 16:00 und Do 15:00, ohne Altersangabe)"
+    - "[nuernberg.de/cgi-bin/ajax_vk.pl] Kurse und Gruppen der Kulturläden liefert die Datenbank nur mit USERNAME=KundF, deshalb sieht sie der Sammelkalender stadt-vk nicht. SUCHTEXT verträgt nur ein Wort"
+    - "Gemeinschaftshaus Langwasser: „Musik und Tanz 3 – Musik mit Mama“ (Di 17:30) nennt kein Alter; nicht aufgenommen"
+    - "2026-12-30: vorher nur die Kindertheaterreihe „Kurze Beine, kurze Wege“ (daher die ID). Ein Eintrag für alle Kulturläden, sonst wäre bei Einträgen aus dem Stadtkalender der Anbieter nicht eindeutig (Plan 0096, E8)"
     - Aggregator plus Veranstalter. Puppen- und Erzähltheater für Familien und Kitas, Familienvorstellung 5 € pro Kopf. Die jüngsten Stücke sind ab 3 Jahren (z. B. Dornerei 'Was macht die Maus im Wichtelhaus', So 11.10.2026 15 Uhr im Loni-Übler-Haus), viele erst ab 4. Vormittagstermine (10 Uhr) sind meist für Kitas, Familien eher So/Nachmittag.
     - "Ort Kulturladen Ziegelstein: im ev. Gemeindesaal"
     - "Spielzeit 2026/27: alle Stücke ab 3 bzw. 4 Jahren. Kulturladen Schloss Almoshof spielt im Gemeindezentrum Thon, Cuxhavener Str. 60"
@@ -240,7 +264,7 @@
       geo: { lat: 49.416174, lon: 11.073692 }
     - id: kindertheaterreihe-kuf-kulturladen-zeltnerschloss
       name: Kulturladen Zeltnerschloss
-      address: Gleißhammerstraße 6, 90408 Nürnberg
+      address: Gleißhammerstraße 6, 90480 Nürnberg
       geo: { lat: 49.447443, lon: 11.109439 }
     - id: kindertheaterreihe-kuf-villa-leon
       name: Villa Leon
@@ -263,6 +287,32 @@
       name: KUF im südpunkt
       address: Pillenreuther Straße 147, 90459 Nürnberg
       geo: { lat: 49.43142, lon: 11.087226 }
+- id: kunsthalle-nuernberg
+  publicId: iscvsbkf
+  role: anbieter
+  region: nuernberg
+  name: Kunsthalle Nürnberg – Baby an Bord
+  url: https://www.kunstkulturquartier.de/kunsthalle/programm/veranstaltungen
+  age:
+    minMonths: 0
+    maxMonths: 12
+  programme:
+    - url: https://www.kunstkulturquartier.de/kunsthalle/programm/veranstaltungen
+      kind: html
+      use: termine
+      hint: "Nur „Baby an Bord“ (Führung für Eltern mit Baby, 0–1 Jahr); alle anderen Führungen weglassen"
+  availability:
+    shown: nein
+    how: keine Platzanzeige
+  verified: 2026-12-30
+  notes:
+    - "2026-12-30: „Baby an Bord“ einmal je Ausstellung, zuerst im Stadtkalender gefunden (stadt-vk, Veranstalter nicht im Katalog). llms.txt gibt es nicht (Startseite mit 200)"
+  venues:
+    - id: kunsthalle-nuernberg
+      name: Kunsthalle Nürnberg
+      address: Lorenzer Straße 32, 90402 Nürnberg
+      district: Altstadt, St. Lorenz
+      geo: { lat: 49.4495257, lon: 11.0825403 }
 - id: neues-museum-baby-museum
   publicId: czcuc73o
   role: anbieter
@@ -567,20 +617,20 @@
     - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/experimente-fuer-gross-und-klein.html
       kind: html
       use: termine
-    - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/miniclub-fuer-kinder-von-12-24-monaten.html
-      kind: html
-      use: termine
     - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa.html
       kind: html
       use: termine
     - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/auf-entdeckungsreise-mit-papa-1.html
       kind: html
       use: termine
+    - url: https://www.kvnuernberg-stadt.brk.de/kurse-termine/kursangebote/kurse-fuer-eltern-und-kinder/familientreff-wintertraum.html
+      kind: html
+      use: termine
   availability:
     shown: nein
     how: Keine Platzanzeige; Anmeldung nur per Telefon (0911/5301-280) oder E-Mail, Anmeldeschluss 14 Tage vor Kursbeginn
     system: keins (Typo3-Seiten des BRK, statischer Text)
-  verified: 2026-12-26
+  verified: 2026-12-30
   notes:
     - Hausanschrift Sulzbacher Str. 42, Kurse aber in Nunnenbeckstr. 43 (~500 m östlich Laufertorgraben). Termine nur als Fließtext auf Einzelseiten, keine Event-Struktur. PEKiP 140 €/10 Einheiten. 'Väter im Zentrum' und 'Fit fürs Baby' sind ohne Kind (nicht aufnehmen).
     - Termine stehen auch im frankenkids-Kalender (z.B. PEKiP). Evtl. Überschneidung mit Familienbildungs-Recherche.
@@ -589,16 +639,22 @@
     - "[kvnuernberg-stadt.brk.de/…/kurse-fuer-eltern-und-kinder.html] Übersicht mit Links zu Einzelseiten je Kursart (enthält auch Schwangeren-/Großelternkurse – filtern)"
     - "[kvnuernberg-stadt.brk.de/…/prager-eltern-kind-programm-pekip.html] PEKiP-Gruppen nach Geburtsmonaten, Termine als Fließtext ('Dienstag, 22. Sept - 8. Dezember (Nicht am ...)')"
     - "[kvnuernberg-stadt.brk.de/…/experimente-fuer-gross-und-klein.html] 'Singen mit dem Baby' (4-18 Mon.) – URL-Slug irreführend"
-    - "[kvnuernberg-stadt.brk.de/…/miniclub-fuer-kinder-von-12-24-monaten.html] 'Musik Club international' – mehrsprachige Lieder + Babyzeichen, 6-18 Mon. (URL-Slug irreführend)"
     - "[kvnuernberg-stadt.brk.de/…/auf-entdeckungsreise-mit-papa.html] Vater-Kind-Spielgruppe 10-24 Mon., Mi 16:00-17:30, 6er-Blöcke"
     - "[kvnuernberg-stadt.brk.de/…/auf-entdeckungsreise-mit-papa-1.html] 'Auf Entdeckungsreise mit Mama oder Papa', Eltern-Kind-Gruppe 1-2 J., freitags 11:00-12:30, 7er-Block (URL-Slug irreführend)"
     - "2026-12-26: miniclub-fuer-kinder-von-12-24-monaten.html seit 15.12. HTTP 404, entfällt nach 14 Tagen von selbst"
+    - "2026-12-30: miniclub-fuer-kinder-von-12-24-monaten.html ('Musik Club international', 6–18 Mon.) gestrichen. familientreff-wintertraum.html ergänzt: Die Pflege fand die Seite zweimal und ließ sie an der Grenze von 5 Kandidaten fallen (Plan 0096). Offener Treff 0–4 J., montags 10–13 Uhr, 5 €, im Stadtteilcafé Nr. 47"
   venues:
     - id: brk-familienzentrum
       name: BRK Familienzentrum – Kreisverband Nürnberg-Stadt (Familienstützpunkt)
       address: Nunnenbeckstraße 43 (EG), 90489 Nürnberg
       district: Veilhof/Wöhrd-Nord (östl. Laufertor)
       geo: { lat: 49.45703, lon: 11.095069 }
+    - id: brk-familienzentrum-stadtteilcafe
+      name: BRK-Stadtteilcafé
+      address: Nunnenbeckstraße 47 (1. OG), 90489 Nürnberg
+      district: Veilhof/Wöhrd-Nord (östl. Laufertor)
+      geo: { lat: 49.4570906, lon: 11.0957342 }
+      hint: Familientreff Wintertraum
 - id: die-familienbox
   publicId: tnlbssze
   role: anbieter
@@ -1184,21 +1240,31 @@
     - url: https://www.evangelische-termine.de/ical?vid=124
       kind: ical
       use: termine
+    - url: https://www.zabo-evangelisch.de/download/oktober-november-2026-2/?wpdmdl=2855
+      kind: pdf
+      use: termine
+      hint: "Gemeindebrief: nur Miniclubs und Musikzwerge unter „Kinder“. GS = Großer Saal, A = Arche Kötztinger Str. 88"
   availability:
     shown: nein
     how: keine Platzangabe
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2026-12-30
   notes:
     - Kosten/Anmeldung nicht in ET – Musikgruppen dieser Art sind üblicherweise kostenpflichtig mit Anmeldung (unbestätigt). Gemeindeseite zabo-evangelisch.de war am Prüftag nicht erreichbar.
     - "[evangelische-termine.de/ical?vid=124] ET vid=124: Musikzwerge ab ca. 3 Monaten (Mo 10:30), ab 1 J. (Di 9:15), ab 18 Mon. (Di 10:30), ab 2 J. (Mo 9:15), Miniclubraum im gr. Saal"
+    - "2026-12-30: ET nennt die Musikzwerge nicht mehr, der Gemeindebrief schon (Mo und Di 9:15 und 10:30 Uhr), dazu den Miniclub (Do 9 Uhr, bis 2 Jahre) in der Arche. Der Brief erscheint alle zwei Monate unter neuer Adresse (zabo-evangelisch.de/auferstehungsbote/): Eintrag dann nachziehen. Der Name im Link (Oktober/November) ist falsch, die Datei ist Dezember/Januar"
   venues:
     - id: ev-zerzabelshof-musikzwerge
       name: Ev. Auferstehungskirche Zerzabelshof – Musikzwerge (Eltern mit Baby/Kleinkind)
       address: Julius-Schieder-Platz 2, 90480 Nürnberg
       district: Zerzabelshof
       geo: { lat: 49.442408, lon: 11.129587 }
-  coveredBy: et-dekanat-nuernberg
+    - id: ev-zerzabelshof-musikzwerge-arche
+      name: Arche
+      address: Kötztinger Straße 88, 90480 Nürnberg
+      district: Zerzabelshof
+      geo: { lat: 49.450151, lon: 11.1219974 }
+      hint: Miniclub donnerstags
 - id: ev-altenfurt-minigottesdienst
   publicId: 93olledn
   role: anbieter
@@ -1212,45 +1278,52 @@
     - url: https://www.evangelische-termine.de/ical?vid=558
       kind: ical
       use: termine
+    - url: https://www.christuskirche-altenfurt.de/gruppen-und-kreise/kinder/eltern-kind-gruppen
+      kind: html
+      use: termine
+      hint: Nur die Babykrabbelgruppe (wenige Monate bis 2 oder 3 Jahre)
   availability:
     shown: nein
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2026-12-30
   venues:
     - id: ev-altenfurt-minigottesdienst
       name: Evang. Gemeindehaus Altenfurt
       address: Evang. Gemeindehaus Altenfurt, Schornbaumstraße 14, 90475 Nürnberg
       district: Altenfurt
       geo: { lat: 49.406553, lon: 11.166538 }
-  coveredBy: et-dekanat-nuernberg
   notes:
     - "[evangelische-termine.de/ical?vid=558] ET vid=558, 'Minigottesdienst' ca. monatlich So 16:00"
+    - "2026-12-30: ET führt nur noch Gottesdienste; die Babykrabbelgruppe (Di 9:30–10:30) steht auf der Gemeindeseite. Deshalb eigene Seite statt coveredBy (Plan 0096, E8)"
 - id: ev-emmaus-gartenstadt
   publicId: qwj4v7g6
   role: anbieter
   region: nuernberg
-  name: Ev. Emmauskirche Gartenstadt – Miniclub / Flitzefüchse
+  name: Ev. Emmauskirche Gartenstadt – Krabbelzwerge / Flitzefüchse
   url: https://www.evangelische-termine.de/ical?vid=562
   age:
     minMonths: 0
-    maxMonths: 36
+    maxMonths: 60
   programme:
     - url: https://www.evangelische-termine.de/ical?vid=562
       kind: ical
       use: termine
+    - url: https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html
+      kind: html
+      use: termine
   availability:
     shown: nein
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2026-12-30
   venues:
     - id: ev-emmaus-gartenstadt
       name: Gemeindezentrum
       address: Gemeindezentrum, Schulze-Delitzsch-Weg 28, 90469 Nürnberg
       district: Gartenstadt
       geo: { lat: 49.401249, lon: 11.090512 }
-  coveredBy: et-dekanat-nuernberg
   notes:
     - "[evangelische-termine.de/ical?vid=562] ET vid=562, 'Miniclub' Do 9:30-11; laut feb-Übersicht zusätzlich 'Flitzefüchse' Do 15:30-16:30"
+    - "2026-12-30: ET nennt nur noch die Flitzefüchse, die Gemeindeseite dazu die Krabbelzwerge (bis 2 Jahre, Do 10–11 Uhr). Der Gemeindebrief sagt 9:30–11 Uhr; es gilt die Website. Eigene Seite statt coveredBy (Plan 0096, E8)"
 - id: ev-laufamholz-miniclub
   publicId: mpva9i1b
   role: anbieter
@@ -1508,19 +1581,23 @@
     - url: https://www.evangelische-termine.de/ical?vid=582
       kind: ical
       use: termine
+    - url: http://www.st-jobst.de/index.php/dokumente?task=download.send&id=277&catid=4&m=0
+      kind: pdf
+      use: termine
+      hint: "Gemeindebrief von fünf Gemeinden: nur die Miniclub-Gruppe von St. Jobst (Dienstag, 1 bis 2 Jahre)"
   availability:
     shown: nein
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2026-12-30
   venues:
     - id: ev-st-jobst
       name: Miniclubraum
       address: Miniclubraum, Äußere Sulzbacher Straße 144, 90491 Nürnberg
       district: Erlenstegen
       geo: { lat: 49.465142, lon: 11.121603 }
-  coveredBy: et-dekanat-nuernberg
   notes:
     - "[evangelische-termine.de/ical?vid=582] ET vid=582, Di 15-16:30, Kinder 1-2 Jahre"
+    - "2026-12-30: ET nennt den Miniclub nicht mehr, der Gemeindebrief (S. 8 und 28) schon. Die Seite Miniclubs auf st-jobst.de nennt undatiert Do 10–12 Uhr und ist keine Quelle. Neue Ausgabe: neue id im Link (st-jobst.de, Dokumente), Eintrag dann nachziehen, auch bei ev-st-matthaeus-nordstadt"
 - id: ev-moegeldorf-minigottesdienst
   publicId: y8wwsevv
   role: anbieter
@@ -1601,6 +1678,36 @@
       district: Großreuth hinter der Veste
       geo: { lat: 49.436436, lon: 11.021007 }
   coveredBy: et-dekanat-nuernberg
+- id: ev-st-matthaeus-nordstadt
+  publicId: brjeu7q4
+  role: anbieter
+  region: nuernberg
+  name: Ev. St. Matthäus Nordstadt – Krabbelgruppe
+  url: https://st-matthaeus-n.de/
+  age:
+    minMonths: 0
+    maxMonths: 36
+  programme:
+    - url: https://www.evangelische-termine.de/ical?vid=588
+      kind: ical
+      use: termine
+    - url: http://www.st-jobst.de/index.php/dokumente?task=download.send&id=277&catid=4&m=0
+      kind: pdf
+      use: termine
+      hint: "Gemeindebrief von fünf Gemeinden: nur die Krabbelgruppe von St. Matthäus (Mo, Di, Do im Gemeindehaus), Anmeldung nötig"
+  availability:
+    shown: nein
+    how: keine Angabe; Anmeldung über das Pfarramt
+    system: evangelische-termine.de
+  verified: 2026-12-30
+  notes:
+    - "2026-12-30: Krabbelgruppe Mo, Di, Do 10:30–12 Uhr laut Gemeindebrief der Region Nord-Ost (S. 8); die Gemeindeseite nennt sie nicht. Neue Ausgabe: siehe ev-st-jobst"
+  venues:
+    - id: ev-st-matthaeus-nordstadt
+      name: Gemeindehaus St. Matthäus
+      address: Rollnerstraße 104, 90408 Nürnberg
+      district: Nordstadt
+      geo: { lat: 49.4670848, lon: 11.0822241 }
 - id: ev-st-johannis
   publicId: 6kyjnf4s
   role: anbieter
@@ -1655,15 +1762,20 @@
     - url: https://www.lutherkirche-nuernberg.de/
       kind: html
       use: info
+    - url: https://www.lutherkirche-nuernberg.de/gruppen-und-kreise/kinder-und-jugendliche
+      kind: html
+      use: termine
+      hint: Nur die Krabbelgruppe (wöchentlich, 0–3 Jahre). Kids Club, Jugendtreff und Bastelgruppe sind für Größere
   availability:
     shown: nein
     how: keine Angabe
     system: evangelische-termine.de
-  verified: 2026-10-04
+  verified: 2026-12-30
   notes:
     - Kaum Beschreibung in ET; Kosten/Anmeldung nicht angegeben.
     - "[evangelische-termine.de/ical?vid=571] ET vid=571, 'Krabbelgruppe' Di 10:30"
     - "[lutherkirche-nuernberg.de] Gemeindeseite"
+    - "2026-12-30: Der ET-Kalender führt die Krabbelgruppe nicht mehr, die Gemeindeseite schon (Di 10–12 Uhr). Steht sie wieder in beiden, die Uhrzeiten vergleichen (früher 10:30)"
   venues:
     - id: ev-lutherkirche-hasenbuck
       name: Pfarramt Lutherkirche
@@ -2378,11 +2490,15 @@
     - url: https://post-sv.de/abteilungen/tanz/baby-dance/
       kind: html
       use: termine
+    - url: https://post-sv.de/sport/ballsport/postis-ballschule/
+      kind: html
+      use: termine
+      hint: Nur die Bambini-Gruppen (2–4 Jahre, mit Begleitperson), Altersstufe 1 und 2 sind ab 4. Einstieg jederzeit nach Absprache mit dem Sportbüro
   availability:
     shown: ja
     how: "Kurstabellen Spalte 'Belegung' = 'Platz frei' / 'ausgebucht'; Detailseite 'Freie Plätze: ...' + Warteliste. Dauerangebote (Turnzwerge) ohne Platzanzeige"
     system: eigenes WordPress-Kursplugin (wpmp_kurse)
-  verified: 2026-12-28
+  verified: 2026-12-30
   notes:
     - "2026-12-28: Die Zahl der Termine steht nur auf der Detailseite. Nennt das Modell als Link die Liste, ordnet der Code die Detailseite zu; ein Hinweis an den Seiten half nicht verlässlich und ist wieder weg"
     - Schwimmkurse 10 Einheiten, Nichtmitglieder 180 EUR / Mitglieder 95 EUR; aktuell Baby 3-6 Mon. (Fr 10:45) Platz frei, 6-12 Mon. ausgebucht. Turnzwerge/Krabbelturner nur mit Vereinsmitgliedschaft + Zusatzbeitrag 'Fit und Gesund – Kinder', Probestunde möglich (dann ohne Anmeldung).
@@ -2397,6 +2513,7 @@
     - "[post-sv.de/sport/schwimmen/kursangebot/kleinkindschwimmen/] Kleinkindschwimmen 2-3 und 3-4 J., gleiche Tabelle"
     - "[post-sv.de/sport/schwimmen/kursangebot/baby-kleinkindschwimmen/] Baby-Kleinkindschwimmen, aktuell ohne Termine"
     - "[post-sv.de/sport/postis-kinderwelt/postis-kindersport/] Dauerangebote 'Turnzwerge (mit Eltern)': Krabbelturner 0-1 Mi 9:30, Turnzwerge 1-3 an mehreren Hallen; Eltern-Kind-Turnen 2-6 J. (u. a. Grundschule Paniersplatz – innen, aber erst ab 3 J.)"
+    - "[post-sv.de/sport/ballsport/postis-ballschule/] Postis Ballschule, 5 Bambini-Gruppen (2–4 J.); Mitgliedschaft plus 15 €/Monat, kostenlose Probestunde, keine Stunden in den Ferien. Ergänzt am 2026-12-30 mit dem Ort Gretel-Bergmann-Schule"
     - "[post-sv.de/abteilungen/tanz/baby-dance/] Babydance (Eltern-Kleinkind-Tanz ab 1 J.), Trainingszeiten-Tabelle aktuell leer"
   venues:
     - id: post-sv-nuernberg
@@ -2435,6 +2552,12 @@
       address: Albertstraße 4, 90478 Nürnberg
       geo: { lat: 49.4462423, lon: 11.1040052 }
       hint: Babydance
+    - id: post-sv-nuernberg-gretel-bergmann-schule
+      name: Gretel-Bergmann-Schule Dep. Zugspitzstraße
+      address: Zugspitzstraße 123, 90471 Nürnberg
+      district: Langwasser
+      geo: { lat: 49.4090349, lon: 11.1177295 }
+      hint: Postis Ballschule, Bambini
 - id: schwimmschule-baer-ritterbad
   publicId: uf1n3gsi
   role: anbieter
@@ -3041,6 +3164,7 @@
   notes:
     - Aggregator. Zusatzquelle für Kinderangebote der Kulturläden, die oft nicht einzeln gelistet sind. Daten kommen aus vk.nuernberg.de (gleiche Datenbank wie der Stadtkalender und die App zoom:in). Alter steht im Einzeltermin.
     - "KUF-Kulturläden haben aktuell (Okt-Dez 2026) praktisch keine offenen Krabbelgruppen/Eltern-Kind-Cafés; nur obige Vereinsgruppen. Gemeinschaftshaus Langwasser, Villa Leon, südpunkt, Vischers, Gartenstadt, Ziegelstein, Almoshof: nur Angebote ab 3-4 J. gefunden. Sammel-Eintrag, damit der Skill die API regelmäßig abfragt und neue 0-3-Angebote findet."
+    - "2026-12-30: Stimmt nicht mehr, vier Gruppen für unter 3 laufen ab Januar; seitdem eigener Eintrag kuf-eltern-kind-gruppen (Plan 0096, E8)"
     - Die json-api-URL deckt nur 15 ortIDs ab (Widget nutzt ~60 ortIDs + 19 veranstalterIDs) und findet nur als Bereich_Kinder getaggte Termine – Kindertheater (z. B. Dornerei) zusätzlich über kindertheaterreihe-kuf bzw. stadt_vk.py prüfen.
     - "Sitz: Amt für Kultur und Freizeit, Gewerbemuseumsplatz 1, 90403 Nürnberg"
     - "Ort Kulturladen Loni-Übler-Haus: Ungarische Mini-Kindergruppe 2-3 J. mit Eltern, Mi 15:00; 'Baby Mama Club'"
@@ -4999,20 +5123,22 @@
   url: https://www.tonhalle.de/programm-fuer-kinder-und-familie
   age:
     minMonths: 0
-    maxMonths: 36
+    maxMonths: 48
   programme:
     - url: https://www.tonhalle.de/programm-fuer-kinder-und-familie
       kind: html
       render: browser
       use: termine
-      hint: Nur Reihe Himmelblau und Pinseltöne für 0–2 Jahre; Ultraschall-Konzert (Schwangere) und Konzerte ab 3 Jahren weglassen
+      detail: https://www.tonhalle.de/veranstaltung/
+      hint: Nur Himmelblau und Pinseltöne (0–2 Jahre) und Sterntaler (2–4 Jahre); Ultraschall (Schwangere), Relaxed Performance und alles ab 3 Jahren weglassen. Uhrzeiten je Tag stehen auf der Einzelseite
   availability:
     shown: unbekannt
     how: Kartenverkauf über tonhalle.de; Familienkonzerte sind laut Presse oft schnell ausverkauft
     system: eigener Shop (Drupal, Seite client-seitig gerendert)
-  verified: 2026-10-24
+  verified: 2026-12-30
   notes:
     - "[tonhalle.de/programm-fuer-kinder-und-familie] fetch-page liefert nur den Sprunglink, die Seite braucht render: browser. Die Sitemap (sitemap.xml) nennt Einzelseiten /veranstaltung/himmelblau/<nr>-himmelblau-fuer-0-2-jahre; nächste Termine laut Suche: 13.10.2026 (vorbei), 01.03.2027 (Familienmusikwoche)."
+    - "2026-12-30: Die Übersicht nennt nur Tage, die Uhrzeiten stehen auf den Einzelseiten, und auch die brauchen den Browser: Deshalb fehlten alle Konzerte. Seitdem detail (Plan 0096, E8). Sterntaler (2–4 Jahre) ergänzt"
     - Himmelblau und Pinseltöne laufen mehrmals im Jahr in Familienmusikwochen mit mehreren Vorstellungen je Tag; Saal (Kleine Tonhalle?) und Preis nicht geprüft.
   venues:
     - id: tonhalle-duesseldorf
@@ -5121,24 +5247,39 @@
       render: browser
       use: termine
       hint: Nur "Gottesdienst für kleine Leut’" (0–5 Jahre); Kindergottesdienst, Jung-und-Alt- und Schulgottesdienste weglassen
+    - url: https://widget.churchdesk.com/de/w/2882/event/y33DoxHVKUML/1/1369738
+      kind: html
+      use: termine
+      hint: Nur „Gottesdienst für kleine Leut´“ (0–5 Jahre)
+    - url: https://widget.churchdesk.com/de/w/2882/event/cqPrvETt-1-j/1/1369738
+      kind: html
+      use: termine
+      hint: Nur die beiden Eltern-Kind-Gruppen (1–3 Jahre), jeweils wöchentlich; Lörick und Oberkassel sind zwei Angebote
     - url: https://www.evdus.de/evangelisch-vor-ort/linksrheinisch/linksrheinisch-kinder-und-jugend/linksrheinisch-kinder-und-familien
       kind: html
       use: info
   availability:
     shown: nein
     system: keins
-  verified: 2026-10-24
+  verified: 2026-12-30
   notes:
     - "[evdus.de/…/linksrheinisch-gottesdienste-fuer-kinder-und-familien] Text sichtbar, die nächsten Termine kommen aus einem ChurchDesk-Kalender (JS), mit fetch-page nicht lesbar. 30 Min. Gottesdienst, danach Brunch im Festsaal und Basteln."
     - "[evdus.de/…/linksrheinisch-kinder-und-familien] Zwei Eltern-Kind-Gruppen (1–3 Jahre) in Oberkassel und in Lörick unter Leitung der Jugenddiakonin, ohne Zeiten und Adressen auf der Seite. Als Ort nicht aufgenommen, solange Adresse und Zeiten fehlen."
     - Der gemeinsame Kalender evdus.de/kalender/regelmaessige-treffs ist ebenfalls JS (ChurchDesk).
+    - "2026-12-30: Die Termine stehen in zwei eingebetteten ChurchDesk-Widgets, die ohne Browser lesbar sind (Gottesdienst; Eltern-Kind-Gruppen Di 10:00 Lörick, Do 15:30 Oberkassel). Seit Plan 0096, E8 liest der Nachtlauf auch Inhalt in <form>"
   venues:
     - id: ev-kg-linksrheinisch
       name: Auferstehungskirche Oberkassel (Festsaal)
       address: Arnulfstraße 33, 40545 Düsseldorf
       district: Oberkassel
       geo: { lat: 51.233748, lon: 6.749406 }
-      hint: Gottesdienst für kleine Leut’ mit Brunch
+      hint: Gottesdienst für kleine Leut’ mit Brunch; Eltern-Kind-Gruppe Oberkassel (Jugendräume Souterrain)
+    - id: ev-kg-linksrheinisch-loerick
+      name: Ehemaliges Pfarrhaus Lörick
+      address: Grevenbroicher Weg 5, 40547 Düsseldorf
+      district: Lörick
+      geo: { lat: 51.241379, lon: 6.728323 }
+      hint: Eltern-Kind-Gruppe Lörick
 - id: ev-friedens-kg-duesseldorf
   publicId: m3x5zh4p
   role: anbieter

@@ -288,3 +288,11 @@ Baut eine Website ihren Inhalt erst im Browser auf, liefert der einfache Abruf n
 - **Punkt 1:** Den Schalter `--abruf alt` und den Browser-User-Agent gibt es nicht mehr. Jeder Abruf nennt `zwergenplan` und fragt vorher robots.txt; Ausnahmen regelt nur der Katalog (ADR 0054).
 - **Punkt 3:** Das alte Rohformat je Anbieter (V1) und die Umstellung (`--umstellen`, Ergebnis `umstellung-ausstehend`, Befund `umstellung`) sind entfernt. Alle Rohdateien führen ihren Zustand je Einheit.
 - **Punkt 7:** Die Grenzen des Nachtlaufs stehen auf dem Doppelten des größten gemessenen Laufs: 500 Aufrufe, 3,2 Mio. Tokens (Opus-Gegenwert), 130 Minuten Zeitbudget, 170 Minuten für den Job. Drei Anbieter laufen weiter gleichzeitig. Das ist ein Tempo und keine Bremse.
+
+## Nachtrag 14 (2026-12-30, Plan 0096): die Pflege prüft alles
+
+- **Punkt 4 und Nachtrag 2, „höchstens 5 Ertragsbeweise je Anbieter und Lauf“, entfällt.** Jede Seite mit Terminsignal wird geprüft. Die Grenze ließ am 30.12. 14 Seiten ungeprüft, darunter eine mit einem Treff für unter 3 Jahren. Dass sie „in der nächsten Woche nachrückt“, stimmte nicht mehr, seit der Trockenlauf keinen Zustand schreibt (Nachtrag 6).
+- **G3** (3 Seiten je Anbieter, 20 je Lauf) gilt nur, wenn der Lauf Seiten selbst anhängt, also nur live.
+- **Punkt 7:** Zeitbudget 240 statt 120 Minuten, 600 statt 300 Aufrufe. 120 Minuten reichten für 44 bis 54 von 67 Anbietern, jede Woche für dieselben. Ein voller Lauf braucht keinen Zustand und muss nicht geteilt werden (ersetzt „zwei Hälften“, Plan 0065, Stufe 5).
+- **Von Hand läuft die Pflege für jedes Netz,** im Zeitplan weiter nur für `vgn`.
+- **Unverändert:** höchstens 30 gezählte Abrufe je Anbieter (Nachtrag 2). Sie schonen fremde Server. Eine Messung mit 100 Abrufen an sechs Anbietern fand jenseits der 30 noch 8 von 30 Kandidaten, aber keinen mit einem Angebot, das in der App fehlte.

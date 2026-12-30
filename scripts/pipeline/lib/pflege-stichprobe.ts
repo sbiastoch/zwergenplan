@@ -358,7 +358,6 @@ function causeOf(url: string, row: PflegeLauf["anbieter"][number] | undefined): 
   if (seite && !seite.ok) return `Abruf: ${seite.grund}`;
   // Kandidat ohne Beweis: Bremse, Zeitbudget oder Abbruch kam davor
   if (seite?.kandidat) return "Beweis nicht gelaufen";
-  if (seite?.grund === "Grenze 5 Kandidaten") return seite.grund;
   // der Ausschluss aus Nachtrag 5 ist kein Signal (Arch-Review N5-1, Minor 3)
   if (seite) return EXCLUDED.test(seite.grund) ? seite.grund : `Signal: ${seite.grund}`;
   // eine Weiterleitung oder der Browser kann das Budget zuletzt überziehen

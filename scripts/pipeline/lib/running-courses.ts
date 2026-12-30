@@ -2,8 +2,9 @@
  * Laufende Kurse behalten (Plan 0068, E2; Plan 0065, Stufe 1), rein: Viele Anbieter nehmen einen Kurs von der Seite,
  * sobald er begonnen hat. Wer ihn auf der Merkliste hat, verlöre ihn mitten im Kurs. Ein begonnener Kurs mit Anmeldung,
  * dessen Ende die Quelle genannt hat, bleibt deshalb bis zu seinem letzten Termin im Bestand, auch wenn ihn keine Seite
- * mehr nennt. Sichtbar ist er nur auf der Merkliste und per Link, denn „Entdecken“ zeigt keine begonnenen Kurse
- * (`discoverable`, Plan 0053). Deshalb stört auch nicht, wenn derselbe Kurs daneben unter einer neuen ID steht.
+ * mehr nennt. Sichtbar ist er auf der Merkliste, per Link und im Anbieter-Sheet, nicht in „Entdecken“ (`discoverable`,
+ * Plan 0053). Steht derselbe Kurs daneben unter einer neuen ID, lässt das Sheet den alten weg
+ * (`runningProviderCourses`, Plan 0096, E1).
  */
 import type { MergedProvider } from "../../../src/domain/found-venues.ts";
 import type { Offer } from "../../../src/domain/schema.ts";

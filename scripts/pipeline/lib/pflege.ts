@@ -46,7 +46,7 @@ const RESTING: ReadonlySet<PflegeErgebnis> = new Set([
 
 type Programm = Anbieter["programme"][number];
 
-/** G3 (E3): höchstens so viele angehängte Seiten je Anbieter und je Lauf */
+/** G3 (E3): höchstens so viele angehängte Seiten je Anbieter und je Lauf, nur live (Plan 0096, E3) */
 export const MAX_APPEND_PER_PROVIDER = 3;
 export const MAX_APPEND_PER_RUN = 20;
 

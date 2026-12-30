@@ -83,3 +83,7 @@ Anlass ist ein Einwand des Nutzers: Die Zahl 20 war willkürlich. Sie traf siebe
 - **Neue Eingabe-Fassung** (`INPUT_EPOCH` 4, ADR 0041): Das ID-Gate prüft je Seite das erste Ergebnis.
 - **Verworfen: eine Zahl je Anbieter.** Jemand müsste sie pflegen, und zu niedrig fiele sie so wenig auf wie die 20.
 - **Verworfen: jede Nacht nur einen Teil holen und reihum wechseln.** Eine ganze Lesung vergisst, welche Seiten frühere Nächte kannten; bei einem langsamen Anbieter kämen die hinteren nie dran.
+
+## Nachtrag (2026-12-30, Plan 0096, E8): Detailseiten im Browser
+
+Detailseiten holt der Lauf ohne Browser, weil dort jede Minute zählt. Braucht aber schon die Terminseite einen (`render: browser`), stehen auch ihre Detailseiten ohne ihn leer da: Bei der Tonhalle Düsseldorf fehlten so alle Uhrzeiten und damit alle Konzerte. Nur für solche Terminseiten liest der Lauf jetzt auch die Detailseiten im Browser. Die Wartegrenze von einer Minute ohne Antwort gilt weiter.

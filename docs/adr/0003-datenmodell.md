@@ -33,3 +33,7 @@ Status: angenommen (2026-10-04), ID-Regel ergänzt durch ADR 0006; „Stabile ID
 - „Die Pipeline berücksichtigt Ferien und Ausfälle“ heißt jetzt: nur, was die Website sagt. Schweigt sie, steht der Termin da und trägt `maybeOff` mit dem Namen der Ferien oder des Feiertags. Kachel, Detail und Kalenderdatei sagen dann, dass man vorher nachfragen soll.
 - `endMayShift` steht an einem Kurs, dessen letzter Termin sich nur aus der Anzahl ergibt und der so einen Termin hat: Fällt einer aus, endet er später.
 - Trägt ein Kurs so einen Termin, entfällt in der Kalenderdatei die Nummer im Titel („(3/15)“), denn sie verschöbe sich.
+
+## Nachtrag (2026-12-30, Plan 0096): laufende Kurse beim Anbieter
+
+- Zum Nachtrag vom 2026-10-29: Ein begonnener Kurs steht außer auf der Merkliste auch im Anbieter-Sheet, in einem eigenen Abschnitt „Laufende Kurse“. Wer beim Anbieter nachsieht, will wissen, was er macht, nicht nur, was gerade neu beginnt (Nutzerentscheid). „Entdecken“, Karte, Anbieterzeile und Vorschauseite bleiben bei Angeboten, zu denen man sich noch anmelden kann.

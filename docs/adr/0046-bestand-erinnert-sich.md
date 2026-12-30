@@ -55,3 +55,7 @@ Der Build kannte vom Vortag nur die IDs. Alles andere übernahm er jede Nacht so
 - **Eine abgelehnte Seite wirkt sofort:** `pnpm pipeline nightly --build-only` nimmt ihre Angebote heraus. Vorher blieb ihre Lesung stehen, weil der Build jede Lesung einer gestrichenen Seite weiter nahm. Bei einer nur gestrichenen Seite bleibt das so, damit eine geänderte Adresse keine Lücke lässt.
 - **Zurücknehmen nur durch Abschalten, nie durch einen Revert.** Kennt das Schema die drei Felder nicht mehr, lehnt der Nachtlauf den Bestand ab und bricht ab. Wer eine Regel zurücknimmt, ruft sie nicht mehr auf und lässt die Felder im Schema.
 - `pnpm pipeline nachspielen` zählt verlorene IDs, neue Titel und falsches „neu“ nur an Angeboten, die auf einer Seite stehen. Sonst verdeckte ein behaltener Kurs den Wechsel seiner ID.
+
+## Nachtrag (2026-12-30, Plan 0096): Anbieter-Sheet
+
+- **„Ein Kurs kann doppelt dastehen“** gilt jetzt auch fürs Anbieter-Sheet, denn dort stehen laufende Kurse. Das Sheet lässt deshalb einen Kurs, den keine Seite mehr nennt (`unlistedSince`), weg, wenn ein gelistetes Angebot desselben Anbieters mit derselben Kategorie am selben Ort denselben nächsten Beginn hat (`runningProviderCourses`). Im Bestand und auf der Merkliste bleiben beide.

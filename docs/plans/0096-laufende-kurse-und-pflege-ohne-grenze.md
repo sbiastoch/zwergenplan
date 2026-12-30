@@ -1,0 +1,141 @@
+# Plan 0096 – Laufende Kurse beim Anbieter, Pflege ohne Fünfergrenze
+
+Status: in Umsetzung
+Datum: 2026-12-30
+
+## Anlass
+
+Rückmeldung des Nutzers vom 2026-12-30:
+
+1. Der „Familientreff Wintertraum“ des BRK Nürnberg fehlt.
+2. „Singen mit dem Baby“ (BRK, `6iz4rlwh`, läuft seit 11.11.2026 bis 3.2.2027) fehlt, wenn man beim Anbieter nachsieht, welche Kurse er anbietet. Dort sollen auch laufende Kurse stehen, nicht nur kommende.
+3. Die Grenze von fünf Seiten je Anbieter in der Pflege ist willkürlich und kostet Qualität.
+4. „Es ist ganz wichtig, dass keine Kurse fehlen in der App.“ Vollständigkeit geht vor Laufzeit und Kosten.
+
+## Befund
+
+1. Die Seite `…/familientreff-wintertraum.html` steht nicht im Katalog. Die Pflege hat sie am 23.12. und 30.12. abgerufen und als Programmseite erkannt, aber mit „Grenze 5 Kandidaten“ verworfen (`lauf.json` der Läufe 51328734368 und 52752417898).
+2. `providerOffers` (`src/domain/directory.ts`) nutzt `discoverable` und lässt begonnene Kurse mit Anmeldung weg (Plan 0053, E1). Am 2026-12-30 betrifft das 37 Kurse bei 11 Anbietern. Kein Anbieter hat nur laufende Kurse.
+3. `MAX_CANDIDATES = 5` (`scripts/pipeline/lib/site-crawl.ts`) lässt nur die fünf Seiten mit den meisten künftigen Daten in den Ertragsbeweis. Am 30.12. fielen so 14 Seiten bei 6 Anbietern weg, am 23.12. 16. Die Annahme „live rückt die Seite über die Ruhe nach“ (Plan 0049, Nachtrag 5) gilt nicht mehr: Seit ADR 0046, Punkt 8 läuft die Pflege nur trocken und speichert keinen Zustand, also belegen jede Woche dieselben fünf Seiten die Plätze.
+4. Aus demselben Grund beginnt jeder Lauf bei denselben Anbietern. 67 nehmen teil (Nürnberg 59, Fürth 8). Das Zeitbudget von 120 Minuten endete am 23.12. nach 54 und am 30.12. nach 44 Anbietern; 43 davon waren dieselben. Wer hinten steht, kommt nie dran. Fiele nur die Fünfergrenze, würde das schlimmer.
+5. Von den 14 Seiten, die am 30.12. wegfielen, nennt nur der Wintertraum ein Angebot für unter 3, das in der App fehlt (von Hand gesichtet).
+6. Was die Pflege findet, erreicht niemanden: Die Vorschläge stehen nur im Artefakt eines roten Laufs. Die Krabbelgruppe der Lutherkirche Hasenbuck stand dort am 30.12. als Vorschlag, die Ballschule des Post SV seit dem 26.12. in `docs/ideas.md`. Beide fehlen in der App.
+7. Die Pflege läuft nur für `vgn`. Düsseldorf (41 Anbieter), Oldenburg (13) und Potsdam (17) hat sie nie geprüft.
+8. Auch G3 (höchstens 3 Seiten je Anbieter, 20 je Lauf) bricht im Trockenlauf die Prüfung ab, obwohl dort nichts angehängt wird.
+9. Anbieter, die in der App keine kommenden Angebote haben, von Hand gegen ihre Website geprüft (Nürnberg, Fürth, Düsseldorf, Oldenburg), dazu die Einträge der drei Sammelkalender, die keinem Anbieter zugeordnet werden, und alle 768 Termine der städtischen Kulturläden. Die fehlenden Gruppen haben sechs Ursachen:
+   - evangelische-termine.de trägt im Feld Stadt manchmal den Ortsteil ein („Boxdorf“); der Filter verwarf alles, was nicht mit „Nü“ beginnt.
+   - `isRelevant` kannte weder „Minikirche“ und „Minigottesdienst“ noch Altersspannen („1 - 3 Jahre“).
+   - Vier Gemeinden führen ihre Krabbelgruppe nicht mehr im gemeinsamen Kalender, nur noch auf der eigenen Seite oder im Gemeindebrief.
+   - Die Stadt-Datenbank nennt die Kurse der Kulturläden nur mit `USERNAME=KundF`; der Sammelkalender fragt ohne.
+   - Der Extraktor entfernt `<form>`. Im Kalender von ChurchDesk steht alles darin, in Buchungssystemen manchmal die Kurstabelle.
+   - Detailseiten holt der Lauf ohne Browser. Bei der Tonhalle stehen die Uhrzeiten nur dort, und ohne Browser sind sie leer.
+
+Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ API-Gegenwert.
+
+## Entscheidungen
+
+**E1 – Das Anbieter-Sheet zeigt laufende Kurse in einem eigenen Abschnitt.**
+- Neu in `src/domain/directory.ts`: `runningProviderCourses(offers, providerId, now)` = Angebote des Anbieters mit `startedCourse` und `nextSession`. `providerOffers` bleibt, wie es ist.
+- `ProviderSheet.tsx`: unter „Kommende Angebote (n)“ der Abschnitt „Laufende Kurse (m)“, nur bei m > 0. Satz darunter: „Schon begonnen. Ob ein Einstieg noch geht, weiß der Anbieter.“ Kacheln wie darüber (`dated`, `context="provider"`), sortiert nach nächstem Termin; `formatFact` nennt dann von selbst „Kurs · Termin 7 von 10“, wenn das Ende bekannt ist und kein Termin unsicher (`maybeOff`).
+- Die Kategorien im Kopf zählen laufende Kurse mit.
+- Ohne kommende, aber mit laufenden Angeboten heißt der Leertext „Gerade beginnt nichts Neues.“ statt „Gerade stehen keine Termine …“.
+- Unter „Kommende Angebote“ führt eine Sprungmarke „Dazu m laufende Kurse“ nach unten, denn bei großen Anbietern steht der Abschnitt unter Dutzenden Kacheln.
+- **Dubletten:** Der Bestand behält einen Kurs, den keine Seite mehr nennt (`unlistedSince`, ADR 0046), auch wenn derselbe Kurs daneben eine neue ID hat. Das Sheet lässt ihn weg, wenn ein gelistetes Angebot derselben Kategorie am selben Ort denselben nächsten Beginn hat.
+- Anbieterzeile und Karte sagen „Gerade keine neuen Termine“ statt „Gerade keine Termine (im Plan)“, sonst widerspräche die Zeile dem Sheet.
+- „Alle Angebote, auch die außerhalb deiner Auswahl.“ bezieht sich weiter nur auf die kommenden.
+- **Unverändert:** „Entdecken“, Karte, Zahlen im Anbieter-Tab, Vorschauseite `p/<publicId>/` und Wochen-Nachricht. Sie zeigen, wozu man sich anmelden kann.
+
+**E2 – Keine Höchstzahl der Kandidaten.** `MAX_CANDIDATES` entfällt; jede Seite mit Signal geht in den Ertragsbeweis. Die Reihenfolge (künftige Daten, dann URL) bleibt, sie zählt bei einem Abbruch. Nach oben begrenzt nur noch die Erkundung (30 Abrufe je Anbieter, ADR 0033, Nachtrag 2). Die bleibt, denn sie schont fremde Server. Gemessen mit 100 statt 30 Abrufen an 6 von 24 ausgelosten Anbietern (mehr schaffte die Messung in 9 Minuten nicht): 8 von 30 Kandidaten lagen jenseits der 30, keiner davon nennt ein Angebot für unter 3, das in der App fehlt.
+
+**E3 – G3 gilt nur live.** Im Trockenlauf prüft die Pflege alle Kandidaten und alle Anbieter. G3 schützt davor, dass ein Lauf ungeprüft viel anhängt; im Trockenlauf hängt nichts an.
+
+**E4 – Das Zeitbudget reicht für alle Anbieter.** `PFLEGE_BUDGET_MIN` 120 → 240, `BUDGET_PFLEGE` in `discover.yml` ebenso (Job 330 Minuten, wie das Entdecken). Hochgerechnet: 121 Min. ÷ 44 × 67 = 184 Min., dazu etwa 10 Min. für die zusätzlichen Beweise. `PFLEGE_BRAKES.maxCalls` 300 → 600: hochgerechnet 209 Aufrufe plus höchstens 60, verdoppelt nach ADR 0033, Punkt 7. `maxTokens` bleibt.
+- Prüft jeder Lauf alle Anbieter, braucht der Trockenlauf keinen Zustand. Verworfen: Zustand im Trockenlauf nach `main` schreiben (Schreibrecht und Übergabe für einen Lauf, der nichts ändern soll) und ihn aus dem Artefakt des Vorlaufs lesen (14 Tage haltbar, bricht still ab).
+
+- Das ersetzt „zwei Hälften“ aus Plan 0065, Stufe 5. Vor `main` misst ein voller Trockenlauf vom Branch, ob die Hochrechnung stimmt.
+- `katalog-budget` misst trocken jetzt mit allen Vorschlägen, nicht mit höchstens 20. Wird es dabei rot, ist das eine Aussage über das Größenbudget, keine über den Lauf.
+
+**E5 – Drei Seiten in den Katalog.**
+
+`brk-familienzentrum` bekommt die Seite (`use: termine`) und den Ort `brk-familienzentrum-stadtteilcafe` „BRK-Stadtteilcafé“, Nunnenbeckstraße 47 (1. OG), 90489 Nürnberg, mit `venues[].hint` „Familientreff Wintertraum“. Koordinaten aus `pipeline geocode`. `verified` auf heute, eine Notiz zum Anlass.
+- Dieselbe Prüfung für die beiden anderen belegten Lücken: `ev-lutherkirche-hasenbuck` bekommt `…/gruppen-und-kreise/kinder-und-jugendliche` (Krabbelgruppe, Di 10–12 Uhr; evangelische-termine.de führt sie nicht), `post-sv-nuernberg` die Seite „Postis Ballschule“ mit dem Ort Gretel-Bergmann-Schule, Zugspitzstraße 123 (Adresse von der Hallenseite des Vereins).
+- Ein neuer Ort lässt alle Seiten des Anbieters neu lesen. Vorher ein Trockenlauf vom Branch (`nightly.yml`, `modus=trocken`, `only=` die drei): Der Treff steht drin (Mo 10–13 Uhr, ab 18.01.2027, 5 €, Nr. 47), Krabbelgruppe und Bambini-Ballschule auch, und keine Angebots-ID der drei mit künftigem Termin fehlt.
+
+**E7 – Pflege von Hand für jedes Netz.** Eingabe `netz` (`vgn`, `vrr`, `oldenburg`, `potsdam`) in `discover.yml`: andere als `vgn` nur für die Pflege im Trockenlauf ohne `stichprobe`. Die CLI kann das schon.
+
+**Gebaut und wieder entfernt:** ein Issue je Netz mit den Vorschlägen der Pflege, das jemand abarbeitet (Befund 6). Der Nutzer will nichts von Hand prüfen müssen; ein Richter-Modell soll Funde selbst aufnehmen (in Arbeit auf dem Branch `claude/optimistic-thompson-2wij23`, „Richter je Angebot“, dort Etappe 2). Die Etappe setzt auf E2 bis E4 auf: Was die Pflege nicht prüft, kann auch der Richter nicht aufnehmen. Bis dahin stehen die Vorschläge wie bisher nur im Bericht des Laufs.
+
+**E8 – Weitere Ursachen fehlender Gruppen (Nutzer, 2026-12-30: „Es ist ganz wichtig, dass keine Kurse fehlen in der App“).**
+- `evtermine.ts`: Beginnt das Feld Stadt nicht mit „Nü“, entscheidet die Postleitzahl (`isOurCode`), ohne sie ein „Nürnberg“ irgendwo im Feld.
+- `relevance.ts`: „Minikirche“, „Minigottesdienst“ und jedes Alter unter 3 als Spanne oder Grenze („1- bis 3-Jährige“, „6-12 Monaten“, „bis 3 Jahre“). Die Regel gilt überall, wo `isRelevant` filtert, auch in Pflege und Entdecken. Gegenprobe am 30.12. an 23 Gemeinden: Von 461 Einträgen im nächsten halben Jahr bleiben 30; unter den übrigen ist keiner für unter 3, den der Katalog nicht über die eigene Seite liest.
+- `html-extract.ts`: Ein `<form>`, das ein Datum oder eine Uhrzeit nennt, bleibt ohne seine Bedienelemente; die übrigen fallen weg wie bisher. Der Eingabetext ändert sich, also `INPUT_EPOCH` 6 (ADR 0041), der Pin kennt jetzt beide Arten. Gemessen am 30.12. ohne Modell an 347 HTML-Seiten aller vier Netze, auch denen im Browser: Sechs ändern sich, bei keiner fällt eine Zeile weg. Es sind die beiden ChurchDesk-Widgets, zwei Schwimmkurse in Oldenburg, „Mini Kurs blu“ in Potsdam und „Sinneszauber“ bei Mamalea. Neu in die App bringt die Regel heute nur die Gruppen von ChurchDesk, die übrigen Kurse stehen dort schon. Offen: Schattenlauf (ADR 0041, Punkt 9) für diese Anbieter, siehe Schritt 4.
+- Detailseiten: im Browser, wenn schon die Terminseite `render: browser` braucht, sonst wie bisher ohne (Nachtrag zu ADR 0048). Den Browser teilen sich alle Anbieter des Laufs (`io/detail-fetcher.ts`, auch für die Güteprüfung); auch dort gelten 20 s und eine Wiederholung.
+- Katalog: Gemeindeseiten für `ev-altenfurt-minigottesdienst` und `ev-emmaus-gartenstadt`, Gemeindebriefe für `ev-zerzabelshof-musikzwerge` und `ev-st-jobst`; alle vier ohne `coveredBy`. Neu: `ev-st-matthaeus-nordstadt`, `kunsthalle-nuernberg`. Die Gruppen der Kulturläden kommen zu `kindertheaterreihe-kuf`, das jetzt „Kulturläden Nürnberg (KUF)“ heißt: Zwei Anbieter an denselben Orten machten die Zuordnung aus dem Stadtkalender mehrdeutig. Düsseldorf: `ev-kg-linksrheinisch` (zwei Widgets, Ort Lörick), `tonhalle-duesseldorf` (`detail`, dazu Sterntaler für 2–4 Jahre). Postleitzahl des Zeltnerschlosses berichtigt.
+- **Nicht hier** (`docs/ideas.md`): Puppentheater Helmholtzstraße, Kunstpalast, neue Ausgaben der Gemeindebriefe finden, offene Einträge der Sammelkalender melden.
+
+**E6 – Doku.** `docs/architecture.md` (Invariante „Laufende Kurse“), ADR 0048 (Nachtrag: Detailseiten im Browser), ADR 0003 (Nachtrag: laufende Kurse auch im Anbieter-Sheet), ADR 0033 (Nachtrag 14: E2 bis E4 und E7, ersetzt „höchstens 5 Ertragsbeweise“), ADR 0046 (Nachtrag: Dubletten im Sheet), Plan 0065 (Stufe 5), Skill `babyevents-nuernberg`, Kommentare in `discover.yml` und `cost.ts`, `docs/ideas.md`.
+
+## Dateien
+
+`src/domain/directory.ts`, `src/ui/anbieter/ProviderSheet.tsx`, `src/ui/anbieter/provider-format.ts`, `src/domain/provider-places.ts`, `src/ui/styles/anbieter.css`, `scripts/pipeline/lib/site-crawl.ts`, `scripts/pipeline/lib/pflege.ts`, `scripts/pipeline/lib/pflege-stichprobe.ts`, `scripts/pipeline/io/pflege.ts`, `scripts/pipeline/lib/cost.ts`, `.github/workflows/discover.yml`, `data/providers.yaml`, Doku aus E6, Tests.
+
+## Tests
+
+1. `directory.test.ts`: PEKiP (Fixture, läuft seit 13.10.) am 5.10. nur in `providerOffers`, am 20.10. nur in `runningProviderCourses`, nach dem letzten Termin in keinem; fremder Anbieter leer; Dublette mit `unlistedSince` weg, an anderem Ort nicht.
+2. `site-crawl.test.ts`: sieben Seiten mit Signal ergeben sieben Kandidaten, nach künftigen Daten geordnet (ersetzt den Test der Grenze).
+3. `io/pflege.test.ts`: Trockenlauf schlägt alle 32 anhängbaren Seiten vor; live bleibt es bei 3 je Anbieter und 20 je Lauf.
+4. `discover-workflow.test.ts`: Zeitlimit der Pflege 330, `BUDGET_PFLEGE` gleich `PFLEGE_BUDGET_MIN`; `netz` geprüft.
+5. E2E `anbieter-inhalt.spec.ts`: Am 20.10. steht PEKiP im Sheet unter „Laufende Kurse (1)“ und öffnet sein Detail; am 5.10. gibt es den Abschnitt nicht. Hat ein Anbieter nur laufende Kurse, sagen Zeile und Sheet dasselbe.
+6. E8: `sources.test.ts` (Ortsteil, Postleitzahl), `relevance.test.ts` (Spannen, Gegenbeispiele), `html-extract.test.ts` (Hülle, Kurstabelle, Kontaktformular), `input-epoch.test.ts`, `detail-fetcher.test.ts`, `fetch-inputs.test.ts` und `nightly.test.ts` (Detailseite im Browser).
+7. `mobile-ux.spec.ts`: Ansicht `anbieter-sheet-laufend`.
+
+## Schritte
+
+1. Tests rot, dann E1 bis E4, `pnpm verify`.
+2. `pnpm e2e:local --affected`, `/browser-review` für das Sheet.
+3. Doku, `/arch-review`, Commit, Push auf den Branch.
+4. Trockenlauf des Nachtlaufs vom Branch für E5 und E8 (`vgn` und `vrr`), volle Pflege trocken vom Branch zum Messen von E4. Beide nur, wenn in der Gruppe `daten` nichts läuft oder wartet.
+5. Nach `main` und dem nächsten Nachtlauf: `/browser-review live` und den Treff in der App prüfen. Nach dem nächsten Pflegelauf: alle 67 Anbieter erreicht, kein „Grenze …“ in `lauf.json`. Danach die Pflege je einmal von Hand für `vrr`, `oldenburg` und `potsdam`.
+
+## Prüfungen (2026-12-30)
+
+- `pnpm verify` grün. `pnpm e2e:local --affected --smoke`: 164 und 28 bestanden, 2 übersprungen; dazu `mobile-ux` und `anbieter-inhalt` ganz: 336 bestanden, 3 übersprungen.
+- `/browser-review` am Fixture-Build (320×640, 390×844, 915×412, hell und dunkel): kein Überlauf, keine Konsolenfehler. Wann, was, Ort und Status stehen auf der Kachel wie bei kommenden Angeboten, die Überschrift trennt beide Abschnitte, „Teilen“ und „Schließen“ bleiben unten. Leerer Zustand: „Gerade beginnt nichts Neues.“, darunter die laufenden Kurse.
+
+## Review (2026-12-30, plan-reviewer): Freigabe mit Änderungen, kein Blocker
+
+| Befund | Ergebnis |
+|---|---|
+| Major 1: Vorschläge erreichen niemanden | erst übernommen, dann dem Richter überlassen (E7) |
+| Major 2: E4 ersetzt Plan 0065 „zwei Hälften“ stillschweigend; Hochrechnung ungemessen | übernommen: genannt, Plan 0065 geändert, Messlauf in Schritt 4 |
+| Major 3: Dubletten aus ADR 0046 werden im Sheet sichtbar | übernommen, E1 „Dubletten“, ADR-Nachtrag |
+| Major 4: „Gerade keine Termine“ in Zeile und Karte widerspricht dem Sheet | übernommen, E1, E2E-Test |
+| Major 5: Test von G3 prüfte nur trocken | übernommen, Test 3 |
+| Minor 1, 2, 5: Tests und Kommentare zur Grenze | übernommen |
+| Minor 3: Doku-Stellen zur Grenze | übernommen, E6 |
+| Minor 4: `katalog-budget` misst jetzt mehr | übernommen, E4 |
+| Minor 6: Trockenläufe können den Nachtlauf verdrängen | übernommen, Schritt 4 |
+| Minor 7: verworfene Seiten sichten | erledigt, Befund 5 |
+| Minor 8: Abschnitt liegt bei großen Anbietern weit unten | übernommen, Sprungmarke |
+| Minor 9: „Termin x von y“ erscheint nicht immer | übernommen, E1 |
+
+E7 kam nach diesem Review dazu.
+
+## Architektur-Review (2026-12-30, arch-reviewer, zwei Durchgänge): kein Blocker
+
+Befunde zum Issue mit den Vorschlägen (im ersten Durchgang ein Major und vier Minor, im zweiten ein Major und drei Minor) sind mit ihm entfallen (E7).
+
+| Befund | Ergebnis |
+|---|---|
+| 1, Major: `expectMobileUx` fehlte für „Laufende Kurse“ | behoben: `anbieter-sheet-laufend` |
+| 1, Minor: Dublettenregel konnte eine Parallelgruppe ausblenden | behoben: gleiche Kategorie nötig, Test |
+| 1, Minor: veraltete Sätze in `schema.ts`, `catalog.md`, `discover.yml`, Notizen im Katalog | behoben |
+| 2, Major: Eingabetext geändert, `INPUT_EPOCH` nicht | behoben: Epoche 6, Pin um eine Formularhülle erweitert, alle Netze gemessen (E8) |
+| 2, Minor: „nü“ schlug die Postleitzahl | behoben: Sie entscheidet, außer das Feld beginnt mit „Nü“ |
+| 2, Minor: Altersspannen lückenhaft | behoben: „1- bis 3-Jährige“, „zwischen 1 und 3 Jahren“, „6-12 Monaten“ |
+| 2, Minor: Zeitlimit für Detailseiten galt im Browser nicht | behoben: `render(url, limits)` |
+| 2, Minor: Schwelle der Formularhülle ist relativ | behoben, E8 |
+| 2, Minor: KUF-Gruppen nahmen der Kindertheaterreihe die Zuordnung | behoben: ein Anbieter für alle Kulturläden |
+| 2, Minor: gemeinsamer Browser ohne Test | behoben |
+| 2, Minor: Hinweis der Kunsthalle nannte Angebotsdaten | behoben |
+| 2, Minor: Güteprüfung las Detailseiten ohne Browser | behoben |

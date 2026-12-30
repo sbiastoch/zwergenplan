@@ -527,6 +527,33 @@ describe("runNightly: Archiv der Rohseiten (Plan 0066, E3)", () => {
     expect(r.rawPages.bytes).toBe(readFileSync(rawPagesFile).byteLength);
   });
 
+  it("braucht die Terminseite einen Browser, dann auch ihre Detailseiten (Plan 0096, E8)", async () => {
+    const asked = async (render: boolean) => {
+      const dirsOf = tempData();
+      const file = join(dirsOf.dataDir, "providers.yaml");
+      const text = readFileSync(file, "utf8");
+      const at = text.indexOf("kind: html", text.indexOf("- id: familientreff-beispiel"));
+      if (render) writeFileSync(file, `${text.slice(0, at)}render: browser\n      ${text.slice(at)}`);
+      const inBrowser: boolean[] = [];
+      await runNightly({
+        ...options(dirsOf, fakeExtractor().extractor),
+        fetch: async (plan, catalog) => {
+          const r = await fakeFetch()(plan, catalog);
+          const [unit] = r.inputs["familientreff-beispiel"]?.units ?? [];
+          if (unit) unit.details = ["https://example.org/kurs?id=1"];
+          return r;
+        },
+        fetchDetail: async (url, _keep, browser) => {
+          inBrowser.push(browser);
+          return { url, art: "html", ok: true, text: "Kurs", ms: 1 };
+        },
+      });
+      return inBrowser;
+    };
+    expect(await asked(false)).toEqual([false]);
+    expect(await asked(true)).toEqual([true]);
+  });
+
   it("lässt sich die Datei nicht schreiben, läuft die Nacht normal zu Ende und nennt den Fehler", async () => {
     const dirsOf = tempData();
     const rawPagesFile = join(dirsOf.dataDir, "offers.json", "seiten.zpr");
