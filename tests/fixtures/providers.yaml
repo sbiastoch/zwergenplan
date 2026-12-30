@@ -168,3 +168,22 @@
       address: Schlossplatz 1, 26122 Oldenburg
       district: Zentrum
       geo: { lat: 53.138, lon: 8.216 }
+- id: havelzwerge-beispiel
+  publicId: qjv2d4uu
+  role: anbieter
+  region: potsdam
+  name: Havelzwerge
+  url: https://example.org/havelzwerge
+  programme:
+    - url: https://example.org/havelzwerge
+      kind: html
+      use: termine
+  availability:
+    shown: ja
+  verified: 2026-10-01
+  venues:
+    - id: havelzwerge-beispiel-raum
+      name: Havelraum
+      address: Am Alten Markt 1, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.396, lon: 13.061 }

@@ -60,14 +60,16 @@ export function onboardingSteps(install: InstallState, push: PushCapability): St
 
 /**
  * Stadt-Kacheln (E5): absteigend nach Einwohnern, bei Gleichstand nach Name; die ersten `maxTiles` als Kacheln, der
- * Rest im Dropdown „Weitere Städte“. Generisch, damit Tests eigene Regionen ohne Cast nutzen.
+ * Rest im Dropdown „Weitere Städte“. Eine Stadt allein stünde nie im Dropdown, sie wird auch Kachel (Plan 0088, E4).
+ * Generisch, damit Tests eigene Regionen ohne Cast nutzen.
  */
 export function cityChoices<K extends string>(
   regions: Readonly<Partial<Record<K, Region>>>,
   maxTiles = 4,
 ): { tiles: { id: K; name: string }[]; more: { id: K; name: string }[] } {
   const sorted = byPopulation(regions).map(({ id, name }) => ({ id, name }));
-  return { tiles: sorted.slice(0, maxTiles), more: sorted.slice(maxTiles) };
+  const count = sorted.length === maxTiles + 1 ? sorted.length : maxTiles;
+  return { tiles: sorted.slice(0, count), more: sorted.slice(count) };
 }
 
 /** Zahlen für den Willkommens-Text (E5): Angebote mit kommendem Termin und deren Anbieter, wie die Statuszeile */

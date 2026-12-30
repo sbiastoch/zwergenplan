@@ -99,6 +99,12 @@ describe("cityChoices (E5)", () => {
     });
   });
 
+  it("fünf Regionen: alle als Kacheln, denn allein im Dropdown stünde nie eine Stadt (Plan 0088, E4)", () => {
+    const { tiles, more } = cityChoices(REGIONS);
+    expect(tiles.map((t) => t.name)).toEqual(["Düsseldorf", "Nürnberg", "Potsdam", "Oldenburg", "Fürth"]);
+    expect(more).toEqual([]);
+  });
+
   it("sechs Regionen: vier Kacheln nach Einwohnern absteigend, Gleichstand nach Name, Rest im Dropdown", () => {
     const region = (name: string, population: number): Region => ({ ...REGIONS.nuernberg, name, population });
     const regions = {

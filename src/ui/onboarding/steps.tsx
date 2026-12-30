@@ -17,8 +17,6 @@ import { SwitchHint } from "../NetworkRows.tsx";
 import { VISIBLE_REGIONS } from "../network.ts";
 import type { OnboardingFlowProps } from "../onboarding-types.ts";
 
-const DOTS = ["c1", "c2", "c3", "c4"];
-
 /**
  * Stadt-Kacheln der sichtbaren Netze, sortiert nach Einwohnern, der Rest im Dropdown (E5). Gespeichert wird die Wahl mit
  * „Weiter“ (Plan 0078, E4); ein Hinweis steht hier, denn der Dialog verdeckt den Toast.
@@ -49,7 +47,7 @@ export function CityStep({
             aria-pressed={city === t.id}
             onClick={() => setCity(t.id)}
           >
-            <span className={`dot ${DOTS[i]}`}>{city === t.id && <Icon name="check" size={16} />}</span>
+            <span className={`dot c${i + 1}`}>{city === t.id && <Icon name="check" size={16} />}</span>
             {t.name}
           </button>
         ))}

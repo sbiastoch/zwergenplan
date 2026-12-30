@@ -61,7 +61,9 @@ Mit Potsdam sind es fünf öffentliche Städte. Das Onboarding zeigt vier Kachel
 - Größe: Das Onboarding-JS liegt genau an seiner Grenze (7,3 von 7,3 kB, 30.12.2026). Neuer Code muss dort etwas einsparen,
 - `e2e/onboarding.spec.ts` mit `expectMobileUx`, auch bei 320 px (einspaltig) und quer.
 
-Bleibt es beim Dropdown, braucht „Weitere Städte“ einen eigenen E2E-Test.
+**Nutzerentscheid 2026-12-30, an Bildern:** fünf Kacheln, und Potsdam wird nach bestandener Güte für alle sichtbar. Umgesetzt: Genau eine überzählige Stadt wird auch Kachel (`cityChoices`), die Punktfarbe kommt aus dem Platz der Kachel (`c1` bis `c5`, kein Array mehr), die fünfte ist das Lila der App.
+
+**Reihenfolge:** Ein öffentliches Netz ohne Bestand macht `data:validate` und den Build rot. Die Kacheln kommen deshalb vorab, das Sichtbarschalten (`isPublic`, Texte) erst nach dem ersten Live-Nachtlauf für Potsdam (Schritt 3) nach `main`.
 
 ## Schritte
 

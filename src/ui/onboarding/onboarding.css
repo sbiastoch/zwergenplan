@@ -330,6 +330,9 @@
   .onb-tile .c4 {
     --c: #a6db5e;
   }
+  .onb-tile .c5 {
+    --c: #b99cff;
+  }
   /* Vier Chips in einer Zeile, sonst 2 × 2 statt „Egal“ allein in voller Breite, bei großer Schrift je einer (Browser-Review) */
   .onb-chips {
     display: flex;

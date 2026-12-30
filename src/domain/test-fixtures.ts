@@ -2,16 +2,18 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { validateDataset } from "./dataset.ts";
+import { regionsOf } from "./regions.ts";
 import { type Anbieter, type Offer, type OffersFile, type Provider, ProvidersFile } from "./schema.ts";
 import { type SiteOffer, toSiteData } from "./site-data.ts";
 
 const root = new URL("../../tests/fixtures/", import.meta.url);
 
 export function rawFixtures(): { providers: unknown; offers: unknown } {
+  const vgn: readonly string[] = regionsOf("vgn");
   return {
     // Nur `vgn`: Die Anbieter der anderen Netze gehören zu den Beständen in `netze/` (Plan 0078)
     providers: (parse(readFileSync(new URL("providers.yaml", root), "utf8")) as Array<{ region?: string }>).filter(
-      (p) => p.region !== "duesseldorf" && p.region !== "oldenburg",
+      (p) => vgn.includes(p.region ?? ""),
     ),
     offers: JSON.parse(readFileSync(new URL("offers.json", root), "utf8")),
   };

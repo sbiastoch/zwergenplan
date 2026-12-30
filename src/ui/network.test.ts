@@ -33,9 +33,10 @@ async function open(o: { search?: string; stored?: Record<string, string>; vrrPu
   vi.doMock("../domain/regions.ts", async (original) => {
     const regions = await original<typeof import("../domain/regions.ts")>();
     const vrr = { ...regions.NETWORKS.vrr, isPublic: o.vrrPublic ?? true };
-    // Oldenburg unsichtbar, damit der Schalter von Düsseldorf allein entscheidet
+    // die übrigen unsichtbar, damit der Schalter von Düsseldorf allein entscheidet
     const oldenburg = { ...regions.NETWORKS.oldenburg, isPublic: false };
-    Object.assign(regions.NETWORKS, { vrr, oldenburg });
+    const potsdam = { ...regions.NETWORKS.potsdam, isPublic: false };
+    Object.assign(regions.NETWORKS, { vrr, oldenburg, potsdam });
     return regions;
   });
   // vorgewärmt: `switchCity` wartet höchstens eine Sekunde auf den Geräte-Speicher, unter Last reicht das dem ersten Import nicht
@@ -44,13 +45,13 @@ async function open(o: { search?: string; stored?: Record<string, string>; vrrPu
   return { network, values, replace, assign, device, loaded };
 }
 
-const { vrr, oldenburg } = NETWORKS;
+const { vrr, oldenburg, potsdam } = NETWORKS;
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.doUnmock("../data/site.ts");
   vi.doUnmock("../data/device-store.ts");
   vi.doUnmock("../domain/regions.ts");
-  Object.assign(NETWORKS, { vrr, oldenburg });
+  Object.assign(NETWORKS, { vrr, oldenburg, potsdam });
 });
 
 const DUESSELDORF = { "zwergenplan.stadt": "duesseldorf", "zwergenplan.netz": "vrr" };

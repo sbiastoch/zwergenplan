@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
 import { validateDataset } from "../../../src/domain/dataset.ts";
 import { shortId } from "../../../src/domain/ids.ts";
+import { inNetwork } from "../../../src/domain/regions.ts";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { importsOf } from "../../lib/import-graph.ts";
 import { JUDGE_BRAKES } from "../lib/cost.ts";
@@ -525,9 +526,7 @@ describe("runNightly: Archiv der Rohseiten (Plan 0066, E3)", () => {
     expect(r.build.written).toBeUndefined();
     const sealed = readFileSync(rawPagesFile);
     expect(sealed.subarray(0, 4).toString()).toBe("ZPR1");
-    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml")).filter(
-      (p) => p.region !== "duesseldorf" && p.region !== "oldenburg",
-    );
+    const catalog = inNetwork(readCatalog(join(dirsOf.dataDir, "providers.yaml")), "vgn");
     const pages = planFetch(catalog, { today: TODAY }).providers.flatMap((p) => p.pages).length;
     expect(pages).toBeGreaterThan(1);
     expect(r.rawPages).toEqual({ pages, bytes: sealed.byteLength });
@@ -2145,9 +2144,7 @@ describe("Nachtlauf je Netz (Plan 0078, E3 und E6)", () => {
   /** Fixture-Bestand und ein Düsseldorfer Anbieter mit eigenem Zustand je Netz */
   function twoNetworks() {
     const dirsOf = tempData();
-    const catalog = readCatalog(join(dirsOf.dataDir, "providers.yaml")).filter(
-      (p) => p.region !== "duesseldorf" && p.region !== "oldenburg",
-    );
+    const catalog = inNetwork(readCatalog(join(dirsOf.dataDir, "providers.yaml")), "vgn");
     const own = catalog.find((p) => p.id === "familientreff-beispiel");
     if (own?.role !== "anbieter" || !own.venues[0]) throw new Error("Fixture ohne Anbieter");
     const rhein = {
