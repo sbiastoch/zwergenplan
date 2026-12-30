@@ -14,3 +14,9 @@
 @import "./styles/map.css";
 @import "./styles/anbieter.css";
 @import "./styles/motion.css";
+
+@theme {
+  --font-sans: var(--font-text);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+}

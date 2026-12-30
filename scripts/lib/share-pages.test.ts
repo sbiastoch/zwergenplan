@@ -341,6 +341,8 @@ describe("Impressum und Datenschutz (Plan 0034, E1, E2, E7)", () => {
       "meldet sich bei den Websites als „zwergenplan“",
       "beachtet deren robots.txt",
       `href="${BASE}"`,
+      // „Zwergenplan in Zahlen“ (Plan 0090, E7)
+      `href="${BASE}zahlen/"`,
     ]) {
       expect(html).toContain(text);
     }

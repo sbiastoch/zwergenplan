@@ -1,0 +1,184 @@
+/**
+ * „Zwergenplan in Zahlen“ (Plan 0090; ADR 0059): eigene Seite `zahlen/`, fertig aus dem Build, vom Skript in der Seite
+ * nachgezeichnet. Geprüft werden Bedienung und Gates, nicht die Zahlen: Die rechnet scripts/lib/stats.test.ts.
+ */
+import type { Page } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
+import {
+  expectAccessible,
+  expectMobileUx,
+  expectNoBrightIslands,
+  expectNoHorizontalScroll,
+  expectTextFits,
+  expectTouchTargets,
+  setTextScale,
+} from "./mobile-ux.ts";
+import { clsFrom, observeVitals, readVitals } from "./vitals.ts";
+
+const parents = (page: Page) => page.getByRole("tabpanel", { name: "Für Eltern" });
+const quality = (page: Page) => page.getByRole("tabpanel", { name: "Wie gut sind die Daten?" });
+const tab = (page: Page, name: string) => page.getByRole("tab", { name });
+const city = (page: Page, name: string) => page.getByRole("group", { name: "Stadt" }).getByRole("button", { name });
+const districts = (page: Page, name: string) => page.getByRole("heading", { name: `Stadtteile in ${name}` });
+
+test("zwei Reiter: Fragment, Zurück und Pfeiltasten", async ({ page }) => {
+  await page.goto("zahlen/");
+  await expect(parents(page)).toBeVisible();
+  await expect(quality(page)).toBeHidden();
+  await tab(page, "Wie gut sind die Daten?").click();
+  await expect(page).toHaveURL(/\/zahlen\/#daten$/);
+  await expect(quality(page)).toBeVisible();
+  await expect(parents(page)).toBeHidden();
+  await page.goBack();
+  await expect(parents(page)).toBeVisible();
+  await expect(quality(page)).toBeHidden();
+  await tab(page, "Für Eltern").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tab(page, "Wie gut sind die Daten?")).toBeFocused();
+  await expect(tab(page, "Wie gut sind die Daten?")).toHaveAttribute("aria-selected", "true");
+  await expect(quality(page)).toBeVisible();
+});
+
+test("öffnet direkt im zweiten Reiter", async ({ page }) => {
+  await page.goto("zahlen/#daten");
+  await expect(quality(page)).toBeVisible();
+  await expect(parents(page)).toBeHidden();
+});
+
+test("Zählweise, Stadt, Umfang, Wegzeit, Stadtteil und Alter lassen sich wählen", async ({ page }) => {
+  await page.goto("zahlen/");
+  await page.getByRole("button", { name: "Termine pro Woche" }).click();
+  await expect(page.getByRole("heading", { name: "Termine pro Woche je 10.000 Einwohner" })).toBeVisible();
+
+  await city(page, "Oldenburg").click();
+  await expect(districts(page, "Oldenburg")).toBeVisible();
+  await expect(city(page, "Oldenburg")).toHaveAttribute("aria-pressed", "true");
+  await expect(city(page, "Oldenburg")).toBeFocused();
+  await expect(page.locator('.city [aria-pressed="true"]')).toHaveCount(1);
+
+  await city(page, "Nürnberg").click();
+  await page.getByRole("button", { name: "45 Min." }).click();
+  await expect(page.getByRole("heading", { name: "Die meisten Angebote in 45 Minuten" })).toBeVisible();
+  await page.getByRole("button", { name: "Im Stadtteil" }).click();
+  await expect(page.getByRole("heading", { name: "Die meisten Angebote vor Ort" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Wegzeit" })).toBeHidden();
+
+  const select = page.getByRole("combobox", { name: "Dein Stadtteil" });
+  await select.selectOption("Gostenhof");
+  await expect(page.locator(".pick").getByRole("heading", { name: "Gostenhof" })).toBeVisible();
+
+  await page.getByRole("slider", { name: "Alter deines Kindes in Monaten" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByText(/mit 11 Monaten/)).toBeVisible();
+});
+
+test("Tipp auf die Karte wählt den nächsten Stadtteil, weit daneben nichts", async ({ page }) => {
+  await page.goto("zahlen/");
+  await city(page, "Nürnberg").click();
+  const picked = page.locator(".pick h3");
+  const dot = page.locator(".map circle:not(.on)").first();
+  const name = (await dot.locator("title").textContent())?.split(":")[0] ?? "";
+  await dot.scrollIntoViewIfNeeded();
+  const box = await dot.boundingBox();
+  if (!box) throw new Error("Punkt ohne Fläche");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(picked).toHaveText(name);
+  await page.locator(".map svg").click({ position: { x: 2, y: 2 } });
+  await expect(picked).toHaveText(name);
+});
+
+test.describe("ohne JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("stehen beide Bereiche da, ohne Knöpfe", async ({ page }) => {
+    await page.goto("zahlen/");
+    await expect(page.getByRole("heading", { name: "Angebot und Nachfrage" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welche Angaben sind bekannt?" })).toBeVisible();
+    await expect(page.getByRole("button")).toHaveCount(0);
+    await expect(page.getByRole("tab")).toHaveCount(0);
+  });
+});
+
+test.describe("Stadt aus der App", () => {
+  for (const [stored, network, expected] of [
+    ["nuernberg", "vgn", "Nürnberg"],
+    ["oldenburg", "oldenburg", "Oldenburg"],
+    ["duesseldorf", "vrr", "Düsseldorf"],
+    // Fürth hat in den Fixtures kein Angebot und fehlt deshalb auf der Seite: Es bleibt die gebaute Stadt
+    ["fuerth", "vgn", "Düsseldorf"],
+  ] as const)
+    test(`gespeichert ist ${stored}: ${expected} ist vorgewählt`, async ({ page }) => {
+      await page.addInitScript(
+        ([c, n]) => {
+          localStorage.setItem("zwergenplan.stadt", c);
+          localStorage.setItem("zwergenplan.netz", n);
+        },
+        [stored, network] as const,
+      );
+      await page.goto("zahlen/");
+      await expect(districts(page, expected)).toBeVisible();
+    });
+  test("ohne gespeicherte Stadt die mit den meisten Einwohnern; die Seite speichert nichts", async ({ page }) => {
+    await page.goto("zahlen/");
+    await expect(districts(page, "Düsseldorf")).toBeVisible();
+    const before = await page.evaluate(() => JSON.stringify(localStorage));
+    await city(page, "Nürnberg").click();
+    await expect(districts(page, "Nürnberg")).toBeVisible();
+    expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(before);
+  });
+});
+
+for (const [name, hash, stored] of [
+  ["Eltern", "", undefined],
+  ["Daten", "#daten", undefined],
+  ["andere Stadt gespeichert", "", "oldenburg"],
+] as const)
+  test(`lädt ruhig und nur von der eigenen Adresse (${name})`, async ({ page }) => {
+    if (stored)
+      await page.addInitScript((id) => {
+        localStorage.setItem("zwergenplan.stadt", id);
+        localStorage.setItem("zwergenplan.netz", id);
+      }, stored);
+    const foreign: string[] = [];
+    page.on("request", (r) => {
+      if (new URL(r.url()).origin !== new URL(page.url()).origin && page.url() !== "about:blank") foreign.push(r.url());
+    });
+    await observeVitals(page);
+    await page.goto(`zahlen/${hash}`);
+    await page.evaluate(() => document.fonts.ready);
+    const { cls, detail } = clsFrom(await readVitals(page));
+    expect(cls, detail).toBeLessThan(0.05);
+    expect(foreign).toEqual([]);
+  });
+
+/** Aufgeklappt, damit die Gates auch die langen Listen darin messen */
+const openLists = (page: Page) =>
+  page.evaluate(() => {
+    for (const list of document.querySelectorAll("details")) list.open = true;
+  });
+
+for (const [name, hash] of [
+  ["Eltern", ""],
+  ["Daten", "#daten"],
+] as const) {
+  for (const colorScheme of ["light", "dark"] as const)
+    test(`${name}: Mobile-UX-Gates (${colorScheme === "light" ? "hell" : "dunkel"})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(`zahlen/${hash}`);
+      await openLists(page);
+      await expectMobileUx(page);
+      if (colorScheme === "dark") await expectNoBrightIslands(page);
+    });
+  test(`${name}: 320 px und 200 % Textgröße`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`zahlen/${hash}`);
+    await openLists(page);
+    await expectNoHorizontalScroll(page);
+    await expectTouchTargets(page);
+    await expectTextFits(page);
+    await setTextScale(page, 2);
+    await expectNoHorizontalScroll(page);
+    await expectTextFits(page, { scale: 2 });
+    await expectAccessible(page);
+  });
+}

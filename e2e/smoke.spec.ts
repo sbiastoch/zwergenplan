@@ -514,3 +514,20 @@ test.describe("Teilen mit echten Daten (Plan 0026, Tests 9; Nachtrag A; ADR 0022
     await expect(page.getByRole("dialog", { name: offer.text })).toBeVisible();
   });
 });
+
+test("„Zwergenplan in Zahlen“ zeigt jede Stadt aus den echten Daten (Plan 0090)", async ({ page }) => {
+  const file: { cities?: { name: string }[] } = await (await page.request.get("./data/zahlen.json")).json();
+  const names = (file.cities ?? []).map((c) => c.name);
+  expect(names.length).toBeGreaterThan(0);
+  await page.goto("zahlen/");
+  await expect(page.getByRole("heading", { level: 1, name: "Zwergenplan in Zahlen" })).toBeVisible();
+  for (const name of names) {
+    await page.getByRole("group", { name: "Stadt" }).getByRole("button", { name }).click();
+    await expect(page.getByRole("heading", { name: `Stadtteile in ${name}` })).toBeVisible();
+  }
+  await expect(page.locator("body")).not.toContainText(/NaN|undefined/);
+  await expectNoHorizontalScroll(page);
+  await page.getByRole("tab", { name: "Wie gut sind die Daten?" }).click();
+  await expect(page.getByRole("heading", { name: "Welche Angaben sind bekannt?" })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+});

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { extractPage, renderFetchReport } from "./html-extract.ts";
+import { marksOfDates } from "./list-status.ts";
 
 const html = (file: string) =>
   readFileSync(new URL(`../../../tests/fixtures/pipeline/html/${file}`, import.meta.url), "utf8");
@@ -78,6 +79,51 @@ describe("extractPage", () => {
       { label: "Kurs 1", url: "https://anbieter.example/kurs/1" },
       { label: "Buchen", url: "https://booking.example/42" },
     ]);
+  });
+});
+
+describe("extractPage: Buchungsknopf ohne Text (Kufer)", () => {
+  /** wie bei der efa: derselbe Knopf für schmale und breite Fenster, der Platzstatus nur in Klasse und `title` */
+  const button = (cls: string, title: string, nr: string, icon = "Warenkorb-Symbol") =>
+    `<a href="/warenkorb?knradd=${nr}" class="wk-btn ${cls}"${title && ` title="${title}"`}><i class="bi" aria-label="${icon}"></i></a>`;
+  const row = (day: string, nr: string, link: string, ampel = "") =>
+    `<tr><td><a href="/kurs/${nr}">Babytreff</a></td><td>ab ${day}<br>9.30 Uhr</td><td>Musterstr. 1${ampel}<span class="d-sm-none">${link}</span></td>
+    <td>${nr}</td><td class="d-none">${link}<a href="/merkliste" class="wk-btn mk-liste" title="Kurs zur Merkliste hinzufügen"><i class="bi bi-heart" aria-label="Speichern-Symbol"></i></a></td></tr>`;
+  const free = (nr: string) => button("buchbar", "Kurs in den Warenkorb legen", nr);
+  const full = (nr: string) => button("warteliste", "Ausgebuchten Kurs in den Warenkorb legen", nr);
+  const textOf = (...rows: string[]) =>
+    extractPage(`<body><table>${rows.join("")}</table></body>`, "https://a.example/").text;
+  const booking = (text: string) => text.split("\n").filter((line) => /buchbar|warteliste/.test(line));
+
+  it("Klasse und title stehen im Text, je Kurs einmal und beim richtigen Kurs", () => {
+    const text = textOf(
+      row("05.01.2027", "1", free("1")),
+      row("06.01.2027", "2", full("2")),
+      row("07.01.2027", "3", button("nicht-buchbar", "", "3", "Keine-Anmeldung-Symbol")),
+      row("08.01.2027", "4", free("4")),
+    );
+    expect(booking(text)).toEqual([
+      "[Status: Kurs in den Warenkorb legen wk-btn buchbar]",
+      "[Status: Ausgebuchten Kurs in den Warenkorb legen wk-btn warteliste]",
+      "[Status: wk-btn nicht-buchbar]",
+      "[Status: Kurs in den Warenkorb legen wk-btn buchbar]",
+    ]);
+    expect(text).not.toContain("mk-liste");
+    const marks = marksOfDates(text.split("\n"));
+    expect([...marks.values()].map((m) => m.status)).toEqual(["frei", "warteliste", "unbekannt", "frei"]);
+  });
+
+  it("hat die Seite eine eigene Ampel, bleibt ihr Text, wie er war", () => {
+    const ampel = '<span class="ampelicon buchbar" title="Anmeldung möglich"><i class="bi bi-circle"></i></span>';
+    const text = textOf(row("05.01.2027", "1", free("1"), ampel), row("06.01.2027", "2", full("2"), ampel));
+    expect(text).not.toContain("wk-btn");
+  });
+
+  it("ein Knopf mit Text und fremde Klassen sagen nichts dazu", () => {
+    const written = '<a href="/w" class="btn buchbar">In den Warenkorb</a>';
+    const text = textOf(row("05.01.2027", "1", written), row("06.01.2027", "2", button("nurbuchbare", "Filter", "2")));
+    expect(text).toContain("In den Warenkorb");
+    expect(text).not.toMatch(/\[Status: [^\]]*buchbar/);
   });
 });
 

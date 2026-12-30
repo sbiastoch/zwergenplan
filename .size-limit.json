@@ -9,6 +9,8 @@
   { "name": "App-Extras JS (lazy)", "path": "dist/assets/app/*.js", "limit": "7.6 kB", "gzip": true },
   { "name": "Onboarding JS (lazy)", "path": "dist/assets/onboarding/*.js", "limit": "7.3 kB", "gzip": true },
   { "name": "Onboarding CSS (lazy)", "path": "dist/assets/onboarding/*.css", "limit": "2.5 kB", "gzip": true },
+  { "name": "Zahlen (Seite)", "path": "dist/zahlen/index.html", "limit": "48 kB", "gzip": true },
+  { "name": "Zahlen CSS", "path": "dist/assets/zahlen/*.css", "limit": "8 kB", "gzip": true },
   { "name": "Service Worker", "path": "dist/sw.js", "limit": "12 kB", "gzip": true },
   { "name": "Daten (angebote.json)", "path": "dist/data/angebote.json", "limit": "150 kB", "gzip": true },
   { "name": "Daten (site.json)", "path": "dist/data/site.json", "limit": "250 kB", "gzip": true },

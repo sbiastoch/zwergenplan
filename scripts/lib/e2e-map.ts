@@ -32,6 +32,9 @@ const OG_IMAGES = /^scripts\/(og-images|lib\/(og-card|og-engine))\.ts$/;
 /** Service-Worker-Build (`sw.js`, Precache-Liste). */
 const VITE_SW = /^scripts\/vite-sw\.ts$/;
 
+/** „Zwergenplan in Zahlen“ (Plan 0090): Seite, Build-Plugin und Kennzahlen. */
+const ZAHLEN = /^(src\/zahlen\/|scripts\/(vite-zahlen|lib\/stats)\.ts$)/;
+
 /** Je Spec: welche Dateien sie über die Oberfläche treibt. Reihenfolge wie `ls e2e/*.spec.ts`. */
 export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
   // Inhalt der Anbieterliste und des Anbieter-Sheets: Sortierung nach Wegzeit oder Luftlinie, Suche, Sticker-Filter.
@@ -205,7 +208,7 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
   ],
   // Deploy-Build mit echten Daten: data/, alle Ausgaben von build-data.ts, Vorschauseiten und Kachelbilder, der
   // Service Worker im Deploy-Build („mit Service Worker“).
-  "e2e/smoke.spec.ts": [/^data\//, BUILD_DATA, SHARE_PAGES, OG_IMAGES, VITE_SW, /^src\/sw\//],
+  "e2e/smoke.spec.ts": [/^data\//, BUILD_DATA, ZAHLEN, SHARE_PAGES, OG_IMAGES, VITE_SW, /^src\/sw\//],
   // Sheets nach unten wegwischen (Plan 0060): Geste, Einbau in Dialog, Animation und touch-action der Sheets. Die
   // Styles lösen ohnehin die volle Auswahl aus (oben); sie stehen hier als Doku, welche CSS die Geste trägt.
   "e2e/sheet-swipe.spec.ts": [
@@ -261,6 +264,8 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
   "e2e/theme.spec.ts": [...SHELL, /^src\/ui\/KidSheet\.tsx$/, /^src\/ui\/use-app-state\.ts$/],
   // „Heute“ als Berliner Tag in der Liste und im Kalender der Merkliste.
   "e2e/timezone.spec.ts": [/^src\/ui\/(ListView|SavedCalendar)\.tsx$/, /^src\/domain\/time\.ts$/],
+  // „Zwergenplan in Zahlen“ (Plan 0090): Reiter, Auswahl, ohne JavaScript, Stadt aus dem Speicher, Mobile-UX-Gates.
+  "e2e/zahlen.spec.ts": [ZAHLEN, BUILD_DATA, /^src\/data\/preferences\.ts$/, /^src\/domain\/network-choice\.ts$/],
   // Zeitraumfilter: von/bis im Filter-Sheet, Liste am Termin im Zeitraum, Detail eines Kurses (den Kalender der
   // Merkliste betrifft der Zeitraum nicht, Plan 0025, E5).
   "e2e/zeitraum.spec.ts": [

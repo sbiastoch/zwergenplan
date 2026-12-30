@@ -18,6 +18,8 @@ export const IMPRINT_PATH = "impressum/";
 /** Abschnitt „So entsteht der Zwergenplan“ im Impressum: Herkunft der Daten und KI-Hinweis */
 export const ABOUT_DATA_ID = "so-entsteht";
 export const ABOUT_DATA_PATH = `${IMPRINT_PATH}#${ABOUT_DATA_ID}`;
+/** „Zwergenplan in Zahlen“, eigene Seite mit eigenem Build (Plan 0090; ADR 0059); relativ zur Basis */
+export const STATS_PATH = "zahlen/";
 /** Ordner bis ADR 0022 – nur noch Weiterleitungsregeln in `404.html` */
 export const LEGACY_SHARE_DIRS = { offer: "angebot", provider: "anbieter" } as const;
 

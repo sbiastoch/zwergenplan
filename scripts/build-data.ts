@@ -7,6 +7,7 @@
  *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre angebote.json, site.json und anbieter.json,
  *   public/a/<id>/, public/p/<publicId>/, public/404.html (Vorschauseiten zum Teilen, Plan 0026, ADR 0020/0022),
  *   public/impressum/index.html (Impressum und Datenschutz, Plan 0034)
+ *   public/data/zahlen.json     (Kennzahlen für zahlen/, Plan 0090; die Seite baut scripts/vite-zahlen.ts)
  * Ungültige Daten, ein ungültiger oder (mit echten Daten) fehlender Auszug → Exit 1 → kein Build, kein Deploy.
  */
 import { execFileSync } from "node:child_process";
@@ -20,7 +21,7 @@ import { sumOf } from "../src/domain/dataset.ts";
 import { DISTRICTS_BY_REGION } from "../src/domain/districts.ts";
 import { icsContextFor, icsForSeries, icsForSession } from "../src/domain/ics.ts";
 import { seriesIcsPath, sessionIcsPath } from "../src/domain/ics-paths.ts";
-import { NETWORK_IDS, NETWORKS, regionsOf } from "../src/domain/regions.ts";
+import { NETWORK_IDS, NETWORKS, type NetworkId, regionsOf } from "../src/domain/regions.ts";
 import { IMPRINT_PATH } from "../src/domain/share.ts";
 import {
   allOffers,
@@ -31,10 +32,11 @@ import {
   toSiteData,
 } from "../src/domain/site-data.ts";
 import { packSite, type SiteFile, unpackSite } from "../src/domain/site-file.ts";
-import { decodeTransitTable, INSIDE_METERS } from "../src/domain/transit.ts";
+import { decodeTransitTable, INSIDE_METERS, transitReach } from "../src/domain/transit.ts";
 import { dataSource, loadDataset, loadTimetable, networksWithData, ROOT, timetableIssues } from "./lib/load-data.ts";
 import { withoutNews } from "./lib/push-weekly-core.ts";
 import { checkSharePages, imprintPage, notFoundPage, offerSharePage, providerSharePage } from "./lib/share-pages.ts";
+import { type StatsInput, statsOf } from "./lib/stats.ts";
 import { accessIssues, transitGates } from "./transit/gates.ts";
 import { buildTransitTables, bytesPerCell, cityPrefixes, maxBytesPerCell, perCellIssues } from "./transit/table.ts";
 
@@ -54,7 +56,14 @@ const stocks = networksWithData(source).map((network) => {
     offers: quiet(full.offers),
     ...(full.offersWithoutPlace ? { offersWithoutPlace: quiet(full.offersWithoutPlace) } : {}),
   };
-  return { network, site, directory: toProviderDirectory(result.providers, site.generatedAt), summary: result.summary };
+  const { providers } = result;
+  return {
+    network,
+    site,
+    providers,
+    directory: toProviderDirectory(result.providers, site.generatedAt),
+    summary: result.summary,
+  };
 });
 
 const publicDir = fileURLToPath(new URL("public/", ROOT));
@@ -143,6 +152,8 @@ console.log(
   `✓ Vorschauseiten: ${pages.length} Angebote und Anbieter, größte ${(largest / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} kB`,
 );
 
+/** Wegzeit ab einem Stadtteil je Netz, für die Kennzahlen (Plan 0090) */
+const reachFrom = new Map<NetworkId, StatsInput["reachFrom"]>();
 // Eine Tabelle je Netz (Plan 0078): Auszug des Netzes, Orte der Angebote seiner Regionen, Zeilen aus deren Kreisen
 for (const network of NETWORK_IDS) {
   const timetable = loadTimetable(source, network);
@@ -163,6 +174,9 @@ for (const network of NETWORK_IDS) {
     write(`data/${siteDataPath(network, "wegzeit.json")}`, JSON.stringify(table));
     write(`data/${siteDataPath(network, "linien.json")}`, JSON.stringify(lines));
   }
+  const decoded = decodeTransitTable(table, new Set(table.places));
+  if (decoded)
+    reachFrom.set(network, ({ name, point }) => transitReach(decoded, { source: "stadtteil", label: name, point }));
   const took = seconds.toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
   console.log(`✓ Wegzeit ${network}: ${table.lat.length} Halte × ${table.places.length} Orte in ${took} s`);
   console.log(
@@ -193,7 +207,7 @@ for (const network of NETWORK_IDS) {
   // nur wenige Stadtteile ab, vgn Gostenhof und Fürth-Innenstadt (Halt 9100, Plan 0036), vrr ein Mini-Netz um
   // Stadtmitte (Düsseldorf) (Plan 0078).
   if (source === "real") {
-    const missing = accessIssues(decodeTransitTable(table, new Set(table.places)), network);
+    const missing = accessIssues(decoded, network);
     if (missing.length > 0) {
       console.error(`✗ Wegzeit ${network}: ohne Zugangshalt (${INSIDE_METERS} m): ${missing.join(", ")}`);
       process.exit(1);
@@ -202,3 +216,10 @@ for (const network of NETWORK_IDS) {
     console.log(`✓ Zugangshalt ${network}: alle ${districts} Stadtteile`);
   }
 }
+
+const statsStarted = performance.now();
+const zahlen = statsOf(stocks.map((s) => ({ ...s, reachFrom: reachFrom.get(s.network) ?? (() => undefined) })));
+write("data/zahlen.json", JSON.stringify(zahlen));
+console.log(
+  `✓ Zahlen: ${zahlen.cities.map((c) => `${c.name} ${c.offers}`).join(", ")} in ${((performance.now() - statsStarted) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} s`,
+);

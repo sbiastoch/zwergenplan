@@ -36,8 +36,8 @@ describe("e2e-map: Wächter (B6)", () => {
     expect(dead).toEqual([]);
   });
 
-  it("3: jedes Modul unter src/ui/ und src/sw/ steht bei einer Spec außer app.spec (Review 2, m5)", () => {
-    const modules = files.filter((f) => /^src\/(ui|sw)\/[^\0]+\.(ts|tsx)$/.test(f) && !isTest(f));
+  it("3: jedes Modul unter src/ui/, src/sw/ und src/zahlen/ steht bei einer Spec außer app.spec (Review 2, m5)", () => {
+    const modules = files.filter((f) => /^src\/(ui|sw|zahlen)\/[^\0]+\.(ts|tsx)$/.test(f) && !isTest(f));
     const others = Object.entries(SPEC_COVERS)
       .filter(([spec]) => spec !== "e2e/app.spec.ts")
       .flatMap(([, list]) => list);
@@ -77,6 +77,8 @@ describe("e2e-map: Wächter (B6)", () => {
       "src/main.tsx",
       "src/sw/sw.ts",
       "src/sw/kill.ts",
+      // aus scripts/vite-zahlen.ts über src/zahlen/index.html (Plan 0090)
+      "src/zahlen/main.ts",
     ];
     const graph = readGraph(ROOT, files);
     const reached = new Set<string>();
