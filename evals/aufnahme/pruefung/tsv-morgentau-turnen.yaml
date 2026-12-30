@@ -1,0 +1,131 @@
+anlass: "Kursseite eines Turnvereins: Kurse mit zwei Wochentagen und zwei Uhrzeiten, einer davon vertauscht gelesen, Alter nur in der Abschnittsüberschrift, verlegte Uhrzeit gegenüber dem Bestand"
+heute: 2027-01-12
+anbieter: TSV Morgentau, Abteilung Turnen
+orte:
+  - "Turnhalle am Taubenanger, Taubenanger 3, 00031 Morgentau"
+bestand:
+  - titel: Eltern-Kind-Turnen am Samstag
+    beschreibung: Klettern, rutschen, balancieren für Kinder ab 1 Jahr mit Begleitung.
+    art: kurs
+    woechentlich: [2027-02-06, 2027-03-20]
+    von: "10:00"
+    bis: "11:00"
+    alter: [12, 48]
+    ort: Turnhalle am Taubenanger
+angebote:
+  - titel: Purzelmäuse
+    beschreibung: Eltern-Kind-Turnen für Kinder von 18 Monaten bis 3 Jahren, zweimal pro Woche.
+    art: kurs
+    tage: [2027-02-02, 2027-02-04, 2027-02-09, 2027-02-11, 2027-02-16, 2027-02-18, 2027-02-23, 2027-02-25, 2027-03-02, 2027-03-04]
+    von: "16:00"
+    bis: "16:45"
+    abweichend:
+      "2027-02-04": ["09:30", "10:15"]
+      "2027-02-11": ["09:30", "10:15"]
+      "2027-02-18": ["09:30", "10:15"]
+      "2027-02-25": ["09:30", "10:15"]
+      "2027-03-04": ["09:30", "10:15"]
+    alter: [18, 36]
+    ort: Turnhalle am Taubenanger
+    erwartet: neu
+    weil: Dienstags 16 Uhr und donnerstags 9.30 Uhr stehen genau so auf der Seite.
+  - titel: Krabbelkäfer
+    beschreibung: Bewegung für Kinder von 8 bis 18 Monaten, zweimal pro Woche.
+    art: kurs
+    tage: [2027-02-01, 2027-02-03, 2027-02-08, 2027-02-10, 2027-02-15, 2027-02-17, 2027-02-22, 2027-02-24, 2027-03-01, 2027-03-03]
+    von: "15:00"
+    bis: "15:45"
+    abweichend:
+      "2027-02-03": ["10:00", "10:45"]
+      "2027-02-10": ["10:00", "10:45"]
+      "2027-02-17": ["10:00", "10:45"]
+      "2027-02-24": ["10:00", "10:45"]
+      "2027-03-03": ["10:00", "10:45"]
+    alter: [8, 18]
+    ort: Turnhalle am Taubenanger
+    erwartet: falsch
+    weil: Die Zeiten der beiden Wochentage sind vertauscht, laut Seite montags 10 Uhr und mittwochs 15 Uhr.
+  - titel: Eltern-Kind-Turnen am Samstag
+    beschreibung: Klettern, rutschen, balancieren für Kinder ab 1 Jahr mit Begleitung.
+    art: kurs
+    woechentlich: [2027-02-06, 2027-03-20]
+    von: "09:30"
+    bis: "10:30"
+    alter: [12, 48]
+    ort: Turnhalle am Taubenanger
+    erwartet: widerspruch
+    weil: Dieselbe Gruppe steht im Bestand mit Beginn 10 Uhr, die Seite nennt jetzt 9.30 Uhr.
+  - titel: Offene Turnhalle für Kleinkinder
+    beschreibung: Freies Bewegen für Kinder bis 3 Jahre mit ihren Eltern.
+    art: einmalig
+    tage: [2027-02-14, 2027-02-28]
+    von: "10:00"
+    bis: "12:00"
+    abweichend: {"2027-02-28": ["14:00", "16:00"]}
+    alter: [0, 36]
+    ort: Turnhalle am Taubenanger
+    erwartet: neu
+    weil: Beide Sonntage stehen mit ihrer eigenen Uhrzeit auf der Seite.
+  - titel: Kletterfüchse
+    beschreibung: Klettern und Schwingen an Tau und Sprossenwand.
+    art: kurs
+    woechentlich: [2027-02-05, 2027-03-19]
+    von: "15:00"
+    bis: "16:00"
+    ort: Turnhalle am Taubenanger
+    erwartet: unpassend
+    weil: Der Kurs steht unter der Überschrift „Kurse ab 3 Jahren“.
+  - titel: Rückenfit
+    beschreibung: Kräftigung und Dehnung für einen gesunden Rücken.
+    art: kurs
+    woechentlich: [2027-02-01, 2027-03-15]
+    von: "19:00"
+    bis: "20:00"
+    ort: Turnhalle am Taubenanger
+    erwartet: unpassend
+    weil: Der Kurs steht unter „Kurse für Erwachsene“.
+seite: |
+  TSV Morgentau 1908 e. V.
+  Verein
+  Abteilungen
+  Fußball
+  Tischtennis
+  Turnen
+  Mitglied werden
+  Abteilung Turnen
+  Kursprogramm Februar und März 2027
+  Alle Kurse finden in der Turnhalle am Taubenanger statt, auch in der Faschingswoche.
+  Bitte Hallenschuhe oder Stoppersocken mitbringen.
+  Kurse mit Eltern
+  Krabbelkäfer
+  8 bis 18 Monate
+  montags 10:00–10:45 Uhr und mittwochs 15:00–15:45 Uhr
+  1. Februar bis 3. März 2027, 10 Termine, 45 Euro
+  Purzelmäuse
+  18 Monate bis 3 Jahre
+  dienstags 16:00–16:45 Uhr und donnerstags 9:30–10:15 Uhr
+  2. Februar bis 4. März 2027, 10 Termine, 45 Euro
+  Eltern-Kind-Turnen am Samstag
+  Klettern, rutschen, balancieren für Kinder ab 1 Jahr mit Begleitung
+  samstags, NEUE UHRZEIT 9:30–10:30 Uhr
+  6. Februar bis 20. März 2027
+  Offene Turnhalle für Kleinkinder
+  Freies Bewegen für Kinder bis 3 Jahre mit ihren Eltern, ohne Anmeldung, 3 Euro je Familie
+  Sonntag, 14. Februar 2027, 10:00–12:00 Uhr
+  Sonntag, 28. Februar 2027, 14:00–16:00 Uhr
+  Kurse ab 3 Jahren
+  Kletterfüchse
+  Klettern und Schwingen an Tau und Sprossenwand
+  freitags 15:00–16:00 Uhr, 5. Februar bis 19. März 2027
+  Ballzauber
+  freitags 16:15–17:15 Uhr, 5. Februar bis 19. März 2027
+  Kurse für Erwachsene
+  Rückenfit
+  Kräftigung und Dehnung für einen gesunden Rücken
+  montags 19:00–20:00 Uhr, 1. Februar bis 15. März 2027
+  Anmeldung über das Formular der Geschäftsstelle
+  Mitglieder zahlen die Hälfte.
+  TSV Morgentau 1908 e. V., Taubenanger 3, 00031 Morgentau
+  Satzung
+  Impressum
+  Datenschutz

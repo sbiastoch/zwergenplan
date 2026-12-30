@@ -352,6 +352,14 @@ describe("statedBegins", () => {
     ["12.10. 15 - 16 Uhr", "15:00"],
     ["12.10.15-16 Uhr", "15:00"],
     ["19.01.27 - 16.03.27, 9.30 - 11.00", "09:30"],
+    // ein Datum ohne Schlusspunkt
+    ["Sa 12.10 14 Uhr", "14:00"],
+    ["Samstag, 12.10, 14.30-16 Uhr", "14:30"],
+    ["22.09-24.11.2026, 9.30 Uhr", "09:30"],
+    ["Sa 9.10 - 10 Uhr", "09:10"],
+    ["Sa 9.10 Uhr", "09:10"],
+    ["Sa 9.10 10 bis 10.40 Uhr", "10:00"],
+    ["So 24.10 15 bis 15.40 Uhr", "15:00"],
   ])("„%s“ → %s", (text, clocks) => expect([...statedBegins(text)].sort().join(", ")).toBe(clocks));
 });
 

@@ -131,7 +131,7 @@
  *   guete --eichen [--model opus] [--effort medium]
  *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
  *                                               bestandene Eichung entscheidet `guete` nichts.
- *   aufnahme [uebung|pruefung] [--model opus] [--effort medium] [--only a,b]
+ *   aufnahme [uebung|pruefung] [--model opus] [--effort low] [--only a,b]
  *                                               Aufnahme-Richter an den erfundenen Seiten in evals/aufnahme/ messen
  *                                               (Plan 0095); ohne --only eine Zeile in evals/aufnahme.md.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
@@ -164,6 +164,7 @@ import {
 } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
+import { ADMISSION_DEFAULT } from "./io/admission.ts";
 import { ADMISSION_SETS, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
 import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
@@ -1241,11 +1242,11 @@ function pflegeZiel1Cmd() {
 /** Aufnahme-Richter an seinen Fällen messen (Plan 0095, E6) */
 async function aufnahmeCmd() {
   const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
-  const effort = EFFORTS.find((e) => e === (values.effort ?? "medium"));
+  const effort = EFFORTS.find((e) => e === (values.effort ?? ADMISSION_DEFAULT.effort));
   if (!set || !effort) fail(`Aufruf: aufnahme [${ADMISSION_SETS.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
   const { score, row } = await measureAdmission({
     set,
-    model: values.model ?? "opus",
+    model: values.model ?? ADMISSION_DEFAULT.model,
     effort,
     date: today(),
     ...(values.only ? { only: values.only.split(",") } : {}),

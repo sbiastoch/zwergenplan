@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { addDays } from "../../../src/domain/time.ts";
 import {
   type AdmissionInput,
   admissionMessage,
@@ -85,10 +86,16 @@ describe("neu braucht einen Beleg", () => {
     ["viele riesige Bereiche", offer(), { zeilen_beginn: Array(200).fill("1-999999").join(",") }, /für den Beginn/],
     ["zu viele Zeilen", offer(), { zeilen_beginn: "1-9" }, /für den Beginn/],
     ["keine Zeilen", offer(), { zeilen_kind: undefined }, /für das Alter/],
+    ["Zeile ohne Kind", offer(), { zeilen_kind: "6" }, /kein Kind/],
   ])("%s wird unklar", (_, candidate, verdict, reason) => {
     const got = judge(verdict, input({ candidates: [candidate] }));
     expect(got?.kind).toBe("unklar");
     expect(got?.reason).toMatch(reason);
+  });
+  it("ein Gruppenname belegt das Kind, wenn ein Hinweis sein Alter erklärt", () => {
+    const text = [...PAGE.slice(0, 5), "Nestlinge"].join("\n");
+    expect(judge({ zeilen_kind: "6" }, input({ text }))?.reason).toMatch(/kein Kind/);
+    expect(judge({ zeilen_kind: "6" }, input({ text, hints: ["Nestlinge 4–8 Monate"] }))?.kind).toBe("neu");
   });
   it("ab 36 Monaten ist nichts neu, gleich wer es las", () => {
     expect(judge({ ab_monate: 35 })?.kind).toBe("neu");
@@ -119,6 +126,20 @@ describe("Nachricht", () => {
     expect(text.match(/^## Bestand des Anbieters$/gm)).toHaveLength(1);
     expect(text.endsWith("6| Wir freuen uns auf euch!")).toBe(true);
   });
+  it("nennt bei mehreren Uhrzeiten zu jedem Tag seine", () => {
+    const at = (day: string, hour: number) => ({
+      start: `${day}T${hour}:00:00+01:00`,
+      end: `${day}T${hour + 1}:00:00+01:00`,
+    });
+    const shown = (sessions: ShownOffer["sessions"]) => admissionMessage(input({ candidates: [offer({ sessions })] }));
+    const two = shown([at("2027-02-06", 15), at("2027-02-07", 11)]);
+    expect(two).toContain("Sa 06.02.2027 15:00–16:00, So 07.02.2027 11:00–12:00");
+    // viele Tage: je Wochentag
+    const weeks = Array.from({ length: 7 }, (_, i) => addDays("2027-02-01", 7 * i));
+    const many = shown(weeks.flatMap((d) => [at(d, 10), at(addDays(d, 2), 14)]));
+    expect(many).toContain("Mo 10:00–11:00, Mi 14:00–15:00: 14 Termine von");
+    expect(shown([at("2027-02-06", 15), at("2027-02-13", 15)])).toContain('"uhrzeit":"15:00–16:00"');
+  });
   it("nennt Nachbarn nur zur selben Zeit", () => {
     const at = (day: string) => ({
       ...offer({ title: day, sessions: [{ start: `${day}T10:00:00+01:00` }] }),
@@ -139,6 +160,13 @@ describe("Nachricht", () => {
     expect(cite("123")).toBe("neu");
     expect(cite("50")).toBe("unklar");
   });
+});
+
+it("behält beim Kürzen Zeilen mit einem Mindestalter", () => {
+  const filler = Array.from({ length: 60 }, (_, i) => `Absatz ${i} ${"x".repeat(80)}`);
+  const text = [...filler, "Kurse ab 3 Jahren", ...filler, "Dienstag 9.30 Uhr Turnen"].join("\n");
+  const candidates = [{ ...offer(), lines: [122] }];
+  expect(admissionMessage(input({ text, candidates }), 2000)).toContain("[…]\n61| Kurse ab 3 Jahren\n[…]");
 });
 
 describe("fremde Zeichen und lange Zeilen", () => {

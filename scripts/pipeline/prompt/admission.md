@@ -18,10 +18,10 @@ Dieselbe Gruppe oder eine zweite? Eine zweite ist es, wenn die Seite beide neben
 
 Sind zwei Angebote `A` dasselbe, bekommt das genauere sein Urteil und das andere `falsch`.
 
-Zu `neu` nennst du die Zeilen, die es belegen, als Nummern wie „12“ oder „12,14-15“, höchstens 8 je Angabe:
+Zu `neu` nennst du die Zeilen, die es belegen, als Nummern wie „12“ oder „12,14-15“, höchstens 8 je Angabe (bei `"art":"einmalig"` für `zeilen_tag` je Tag eine mehr):
 - `zeilen_tag`: Zeilen, die jeden Wochentag oder das Datum nennen, auch eine Überschrift.
 - `zeilen_beginn`: Zeilen, die die Uhrzeit des Beginns nennen.
-- `zeilen_kind`: Zeilen, aus denen folgt, dass Kinder unter 3 dabei sind.
+- `zeilen_kind`: Zeilen, aus denen folgt, dass Kinder unter 3 dabei sind. Ein Fest „für alle“ sagt das nicht.
 - `ab_monate`: jüngstes Alter bei Beginn in Monaten, wenn die Seite eines nennt.
 
 Findest du für Tag oder Beginn keine Zeile, ist es nicht `neu`.

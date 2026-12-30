@@ -8,19 +8,21 @@ export const ADMISSION_PROMPT = fileURLToPath(new URL("../prompt/admission.md", 
 const SCHEMA = admissionResponseSchema();
 /** Der Abschluss über StructuredOutput zählt mit */
 const MAX_TURNS = 3;
+/** gemessen, nicht geschätzt: `evals/aufnahme.md` */
+export const ADMISSION_DEFAULT = { model: "opus", effort: "low" } as const;
 
 export interface AdmissionOptions {
   /** Standard `LLM_MODEL_ADMISSION`, sonst Opus */
   model?: string;
-  /** Standard `LLM_EFFORT_ADMISSION`; leer heißt Standard der CLI */
+  /** Standard `LLM_EFFORT_ADMISSION`, sonst `low` */
   effort?: Effort;
   /** für Tests: Attrappe der CLI und ihre Umgebung */
   llm?: LlmOptions;
 }
 
 export function createAdmission(o: AdmissionOptions = {}) {
-  const model = o.model ?? process.env["LLM_MODEL_ADMISSION"] ?? "opus";
-  const effort = o.effort ?? effortOf(process.env, "LLM_EFFORT_ADMISSION");
+  const model = o.model ?? process.env["LLM_MODEL_ADMISSION"] ?? ADMISSION_DEFAULT.model;
+  const effort = o.effort ?? effortOf(process.env, "LLM_EFFORT_ADMISSION") ?? ADMISSION_DEFAULT.effort;
   return (input: AdmissionInput, signal: AbortSignal): Promise<AdmissionResult> =>
     runAdmission({
       input,
@@ -30,7 +32,7 @@ export function createAdmission(o: AdmissionOptions = {}) {
         callLlm(
           {
             model,
-            ...(effort ? { effort } : {}),
+            effort,
             systemPromptFile: ADMISSION_PROMPT,
             user,
             tools: "none",

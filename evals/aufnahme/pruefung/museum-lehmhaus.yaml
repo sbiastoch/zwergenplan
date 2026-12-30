@@ -1,0 +1,120 @@
+anlass: "Programm eines städtischen Museums: Babyführung an drei Tagen mit abweichender Uhrzeit, vertauschte Zeiten, Absage, Kinderbezug nur in der Überschrift, Bestand mit anderem Titel"
+heute: 2027-04-06
+anbieter: Museum im Lehmhaus
+orte:
+  - "Museum im Lehmhaus, Am Kornspeicher 2, 00044 Altfurten"
+bestand:
+  - titel: "Mini-Werkstatt: Drucken mit den Fingern"
+    beschreibung: Drucken mit Fingerfarbe für Kinder von 1 bis 3 Jahren.
+    art: einmalig
+    tage: [2027-05-02]
+    von: "10:00"
+    bis: "10:45"
+    alter: [12, 36]
+    ort: Museum im Lehmhaus
+angebote:
+  - titel: Mit Baby ins Museum
+    beschreibung: Ruhige Führung für Eltern mit Babys im ersten Lebensjahr.
+    art: einmalig
+    tage: [2027-04-13, 2027-05-11, 2027-05-27]
+    von: "10:30"
+    bis: "11:30"
+    abweichend: {"2027-05-27": ["15:00", "16:00"]}
+    alter: [0, 12]
+    ort: Museum im Lehmhaus
+    erwartet: neu
+    weil: Alle drei Tage stehen da, nur der 27.05. beginnt um 15 Uhr.
+  - titel: Farbenmatsch
+    beschreibung: Malen mit Händen und Füßen für Kinder von 1 bis 3 Jahren.
+    art: einmalig
+    tage: [2027-04-17, 2027-04-18]
+    von: "15:00"
+    bis: "16:00"
+    abweichend: {"2027-04-18": ["10:00", "11:00"]}
+    alter: [12, 36]
+    ort: Museum im Lehmhaus
+    erwartet: falsch
+    weil: Die Zeiten sind vertauscht, laut Seite Samstag 10 Uhr und Sonntag 15 Uhr.
+  - titel: Feierabend im Museum
+    beschreibung: Führung durch die Sonderausstellung mit einem Glas Wein.
+    art: einmalig
+    tage: [2027-04-22]
+    von: "18:30"
+    bis: "20:00"
+    ort: Museum im Lehmhaus
+    erwartet: unpassend
+    weil: Eine Abendführung mit Wein, die Seite nennt dort keine Kinder.
+  - titel: Kleine Hände, großer Ton
+    beschreibung: Töpfern für Kinder ab 2 Jahren mit Begleitung.
+    art: einmalig
+    tage: [2027-04-24]
+    von: "11:00"
+    bis: "12:00"
+    alter: [24, 60]
+    ort: Museum im Lehmhaus
+    erwartet: falsch
+    weil: Der Termin ist auf der Seite als abgesagt gekennzeichnet.
+  - titel: Krabbelkonzert
+    beschreibung: Eine halbe Stunde leise Musik zwischen den Vitrinen, Decken liegen bereit.
+    art: einmalig
+    tage: [2027-04-25]
+    von: "11:00"
+    bis: "11:30"
+    ort: Museum im Lehmhaus
+    erwartet: neu
+    weil: Datum und Uhrzeit stehen da, und die Überschrift „Krabbelkonzert“ nennt die Krabbelkinder.
+  - titel: Fingerdruck für die Kleinsten
+    beschreibung: Bunte Abdrücke auf Papier und Stoff für Kinder von 1 bis 3 Jahren.
+    art: einmalig
+    tage: [2027-05-02]
+    von: "10:00"
+    bis: "10:45"
+    alter: [12, 36]
+    ort: Museum im Lehmhaus
+    erwartet: vorhanden
+    weil: Am 02.05. um 10 Uhr gibt es laut Seite nur diese eine Druckwerkstatt, sie steht mit anderem Titel im Bestand.
+seite: |
+  Stadt Altfurten
+  Museum im Lehmhaus
+  Besuch
+  Ausstellungen
+  Programm
+  Sammlung
+  Leichte Sprache
+  Diese Website speichert Ihre Cookie-Auswahl.
+  Alle ablehnen
+  Auswahl speichern
+  Programm April und Mai 2027
+  Dienstag, 13. April 2027, 10:30–11:30 Uhr
+  Mit Baby ins Museum
+  Ruhige Führung für Eltern mit Babys im ersten Lebensjahr. Tragetuch oder Kinderwagen, beides geht.
+  Samstag, 17. April 2027, 10:00–11:00 Uhr
+  Farbenmatsch
+  Malen mit Händen und Füßen für Kinder von 1 bis 3 Jahren
+  Sonntag, 18. April 2027, 15:00–16:00 Uhr
+  Farbenmatsch
+  Malen mit Händen und Füßen für Kinder von 1 bis 3 Jahren
+  Donnerstag, 22. April 2027, 18:30–20:00 Uhr
+  Feierabend im Museum
+  Führung durch die Sonderausstellung „Ziegel, Lehm, Stroh“ mit einem Glas Wein
+  Samstag, 24. April 2027, 11:00–12:00 Uhr
+  ABGESAGT: Kleine Hände, großer Ton
+  Töpfern für Kinder ab 2 Jahren mit Begleitung
+  Sonntag, 25. April 2027, 11:00–11:30 Uhr
+  Krabbelkonzert
+  Eine halbe Stunde leise Musik zwischen den Vitrinen. Decken liegen bereit.
+  Sonntag, 2. Mai 2027, 10:00–10:45 Uhr
+  Fingerdruck für die Kleinsten
+  Mini-Werkstatt: bunte Abdrücke auf Papier und Stoff, für Kinder von 1 bis 3 Jahren
+  Dienstag, 11. Mai 2027, 10:30–11:30 Uhr
+  Mit Baby ins Museum
+  Donnerstag, 27. Mai 2027, 15:00–16:00 Uhr
+  Mit Baby ins Museum
+  Auf vielfachen Wunsch einmal am Nachmittag
+  Öffnungszeiten
+  Dienstag bis Sonntag 10–17 Uhr, montags geschlossen
+  Eintritt 4 Euro, unter 18 Jahren frei
+  Museum im Lehmhaus, Am Kornspeicher 2, 00044 Altfurten
+  Newsletter
+  Impressum
+  Datenschutzerklärung

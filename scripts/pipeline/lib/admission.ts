@@ -10,7 +10,8 @@ import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
 import { numbersIn, parseRanges } from "./lines.ts";
 import { isSection } from "./passages.ts";
 import { excerptAround, MAX_LINE, shorten } from "./quality-message.ts";
-import { isDayHeading, namesDate, statedBegins, statedDays, statedWeekdays } from "./text-dates.ts";
+import { mentionsChild, namesAgedGroup } from "./relevance.ts";
+import { isDayHeading, namesDate, statedBegins, statedDays, statedWeekdays, withPointedDates } from "./text-dates.ts";
 
 /** Ein Angebot, wie der Richter es sieht */
 export interface ShownOffer {
@@ -79,14 +80,22 @@ const clockOf = (instant: string) => toBerlinIso(new Date(instant)).slice(11, 16
 /** Mehr Tage stehen nicht einzeln da */
 const MAX_DAYS = 12;
 
-function daysText(sessions: ShownOffer["sessions"]): string {
-  const day = ({ start }: { start: string }) =>
-    `${WEEKDAYS[weekdayOf(start) - 1]} ${formatGermanDate(berlinIsoDate(start))}`;
+type ShownSession = ShownOffer["sessions"][number];
+const hoursOf = (s: ShownSession) => clockOf(s.start) + (s.end ? `–${clockOf(s.end)}` : "");
+
+/** Bei mehreren Uhrzeiten steht jede bei ihrem Tag, sonst fiele nicht auf, wenn der Leser sie vertauscht hat */
+function timesOf(sessions: readonly ShownSession[]): { tage: string; uhrzeit: string } {
   const [first, last] = [sessions[0], sessions.at(-1)];
-  if (!first || !last) return "keine";
-  if (sessions.length <= MAX_DAYS) return sessions.map(day).join(", ");
-  const weekdays = [...new Set(sessions.map((s) => weekdayOf(s.start)))].sort().map((d) => WEEKDAYS[d - 1]);
-  return `${weekdays.join(", ")}: ${sessions.length} Termine von ${day(first)} bis ${day(last)}`;
+  if (!first || !last) return { tage: "keine", uhrzeit: "" };
+  const isMixed = new Set(sessions.map(hoursOf)).size > 1;
+  const weekday = (s: ShownSession) => WEEKDAYS[weekdayOf(s.start) - 1] ?? "";
+  const day = (s: ShownSession) => `${weekday(s)} ${formatGermanDate(berlinIsoDate(s.start))}`;
+  const timed = (text: string, s: ShownSession) => (isMixed ? `${text} ${hoursOf(s)}` : text);
+  const uhrzeit = isMixed ? "je Tag verschieden" : hoursOf(first);
+  if (sessions.length <= MAX_DAYS) return { tage: sessions.map((s) => timed(day(s), s)).join(", "), uhrzeit };
+  const weekly = [...sessions].sort((a, b) => weekdayOf(a.start) - weekdayOf(b.start)).map((s) => timed(weekday(s), s));
+  const span = `${sessions.length} Termine von ${day(first)} bis ${day(last)}`;
+  return { tage: `${[...new Set(weekly)].join(", ")}: ${span}`, uhrzeit };
 }
 
 /** U+2028 und U+2029 sehen aus wie ein Zeilenumbruch, `JSON.stringify` lässt sie stehen */
@@ -101,8 +110,7 @@ const entryText = (nr: string, o: ShownOffer & { provider?: string }) =>
     titel: o.title,
     beschreibung: o.summary,
     art: o.format,
-    tage: daysText(o.sessions),
-    uhrzeit: [...new Set(o.sessions.map((s) => clockOf(s.start) + (s.end ? `–${clockOf(s.end)}` : "")))].join(" / "),
+    ...timesOf(o.sessions),
     alter: o.age ? `${o.age.minMonths} bis ${o.age.maxMonths} Monate` : "keine Angabe",
     ort: o.place,
   });
@@ -132,7 +140,8 @@ interface Page {
   shown: ReadonlySet<number>;
 }
 
-/** Überschriften bleiben immer, sonst verlöre eine Gruppe ihr „ab 3 Jahren“ */
+const MINIMUM_AGE = /(?<!\p{L})ab\s*(?:dem\s*)?\d+(?:[.,]\d+)?\.?\s*(?:j\.|jahr|lebensjahr|mon)/iu;
+/** Tage und Mindestalter bleiben immer: Sie stehen oft in einer Überschrift weit über der Gruppe */
 function pageOf(input: AdmissionInput, maxChars: number): Page {
   const isShort = input.text.length <= maxChars;
   const lines = withoutBreaks(input.text)
@@ -142,7 +151,7 @@ function pageOf(input: AdmissionInput, maxChars: number): Page {
   const near = input.candidates.flatMap((c) => c.lines ?? []);
   const kept = excerptAround(lines, near, maxChars);
   lines.forEach((line, i) => {
-    if (isSection(line) || isDayHeading(line)) kept.add(i + 1);
+    if (isSection(line) || isDayHeading(line) || MINIMUM_AGE.test(line)) kept.add(i + 1);
   });
   return { lines, shown: kept };
 }
@@ -183,7 +192,7 @@ function unproven(
   v: z.infer<typeof AdmissionVerdict>,
   offer: ShownOffer,
   page: Page,
-  today: string,
+  { today, hints }: Pick<AdmissionInput, "today" | "hints">,
 ): string | undefined {
   if (offer.sessions.length === 0) return "keine künftigen Termine";
   const isDated = offer.format === "einmalig";
@@ -194,11 +203,13 @@ function unproven(
   if (day === undefined) return "keine gültigen Zeilen für den Tag";
   if (begin === undefined) return "keine gültigen Zeilen für den Beginn";
   if (!child?.trim()) return "keine gültigen Zeilen für das Alter";
-  const weekdays = statedWeekdays(day, today);
+  if (!mentionsChild(child) && !hints.some((hint) => namesAgedGroup(hint, child))) return "die Zeilen nennen kein Kind";
+  const dayText = withPointedDates(day);
+  const weekdays = statedWeekdays(dayText, today);
   const missingDay = offer.sessions.find((s) => !weekdays.has(weekdayOf(s.start)));
   if (missingDay) return `die Zeilen nennen keinen ${WEEKDAYS[weekdayOf(missingDay.start) - 1]}`;
   // `einmalig` wird im Build je Termin ein eigenes Angebot, also braucht jeder Tag seinen Beleg
-  const dates = statedDays(day);
+  const dates = statedDays(dayText);
   const missingDate = offer.sessions.map((s) => berlinIsoDate(s.start)).find((d) => !namesDate(dates, d));
   if (isDated && missingDate) return `die Zeilen nennen den ${missingDate} nicht`;
   const begins = statedBegins(begin);
@@ -230,7 +241,7 @@ export function readAdmissions(input: AdmissionInput, response: unknown, maxChar
     if (v.urteil !== "neu") return { kind: v.urteil, reason: v.grund };
     const from = Math.max(v.ab_monate ?? 0, offer.age?.minMonths ?? 0);
     if (from >= TOO_OLD) return { kind: "unpassend", reason: `erst ab ${from} Monaten` };
-    const why = unproven(v, offer, page, input.today);
+    const why = unproven(v, offer, page, input);
     return why ? unclear(`neu ohne Beleg: ${why}`) : { kind: "neu", reason: v.grund };
   });
 }

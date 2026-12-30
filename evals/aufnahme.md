@@ -4,21 +4,25 @@ Ergebnisse von `pnpm pipeline aufnahme <satz> --model M --effort E` (Plan 0095):
 
 ## Gegenprobe an echten Seiten (2026-12-30)
 
-90 Angebote von 37 Seiten von 24 Anbietern (Region Nürnberg/Fürth), wie der Leser sie gelesen hat: 25 Seiten aus den Trockenläufen der Pflege, 12 Seiten aus dem Katalog, deren Angebote im Bestand ausgeblendet waren. Das Soll legte ein eigener Prüfer fest, bevor der Richter lief: 47 `neu`, 42 etwas anderes, 1 offen. Die Seiten liegen nicht im Repo. CLI 2.1.358, Anleitung `497b5a597991`, je drei Läufe mit der endgültigen Belegprüfung.
+90 Angebote von 37 Seiten von 24 Anbietern (Region Nürnberg/Fürth), wie der Leser sie gelesen hat: 25 Seiten aus den Trockenläufen der Pflege, 12 Seiten aus dem Katalog, deren Angebote im Bestand ausgeblendet waren. Das Soll legte ein eigener Prüfer fest, bevor der Richter lief: 47 `neu`, 42 etwas anderes, 1 offen. Die Seiten liegen nicht im Repo. CLI 2.1.358, je drei Läufe.
 
-| Modell | klar falsch aufgenommen | offener Fall aufgenommen | übersehen von 47 |
-|---|---|---|---|
-| opus (low) | 0, 0, 0 | 1 von 3 Läufen | 2, 2, 1 |
-| sonnet (low) | 0, 0, 0 | 3 von 3 Läufen | 2, 1, 1 |
+Endgültige Fassung (Anleitung `363563f7396d`):
 
-- **Offener Fall:** ein Spiel- und Grillabend „für Menschen aus dem Stadtteil“. Tag und Uhrzeit stimmen, Kinder nennt die Seite nicht. Zählt man ihn als Fehler, hat Opus in einem von drei Läufen einen, Sonnet in jedem.
-- **Übersehen:** Eine Seite schreibt „von 930-11.00“, das liest die Belegprüfung nicht. Bei einem „Samstags“-Frühstück ist einer der genannten Tage ein Donnerstag. Beides bleibt zu Recht vorsichtig draußen.
+| Modell | falsch aufgenommen von 43 | übersehen von 47 |
+|---|---|---|
+| opus (low) | 0, 0, 0 | 3, 3, 3 |
+| sonnet (low) | 0, 0, 0 | 3, 4, 2 |
 
-**Entscheidung:** Opus mit `low`. In den erfundenen Fällen sind beide gleich gut, am offenen Fall ist Opus vorsichtiger, und die Dauer ist dieselbe. `medium` und `high` brachten an der Übung nichts. Ob die 5 % halten, zeigt erst die Güteprüfung in Etappe 2.
+- **Offener Fall**, hier als Fehler gezählt: ein Spiel- und Grillabend „für Menschen aus dem Stadtteil“, die Seite nennt keine Kinder. Die erste Fassung (`497b5a597991`) nahm ihn auf, Opus in einem von drei Läufen, Sonnet in jedem. Seit der Code zu jedem `neu` eine Zeile verlangt, die ein Kind nennt, bleibt er draußen. Diese Regel entstand mit Blick auf den Fall; für ihn ist die Zahl also kein unabhängiger Beleg.
+- **Übersehen**, bei Opus jedes Mal dieselben drei: ein Laternenfest, dessen Zeilen kein Kind nennen (Preis der neuen Regel), „von 930-11.00“, das die Belegprüfung nicht liest, und ein „Samstags“-Frühstück, von dessen Tagen einer ein Donnerstag ist. In der ersten Fassung waren es 1 bis 2.
+
+**Entscheidung:** Opus mit `low`. Beide Modelle nehmen nichts Falsches auf; Opus urteilt gleichmäßiger und war in der ersten Fassung am offenen Fall vorsichtiger. `medium` und `high` brachten an der Übung nichts. Ob die 5 % halten, zeigt erst Etappe 2.
 
 ## Messungen an den erfundenen Fällen
 
-Die jeweils letzten drei Zeilen je Modell vom 2026-12-30 liefen mit der Belegprüfung nach dem Architektur-Review, die davor mit der ersten Fassung.
+Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht der Richter zu jedem Tag die Uhrzeit, und die Prüfung hat sechs neue Fälle (35 Angebote), geschrieben ohne Kenntnis der Anleitung. Alle fünf Angebote mit vertauschten Uhrzeiten erkannte er.
+
+Übersehen werden dort zwei Gruppen, die auf der Seite nur „Seesternchen“ und „Seepferdchen“ heißen: `namesAgedGroup` liest Hinweise wie „Küken 1–3 Jahre“, nicht „„Seesternchen“ sind Gruppen für Kinder von 6 bis 18 Monaten“. Das bleibt so, damit der Code nicht an die Prüffälle angepasst wird.
 
 | Datum | Satz | Anleitung | Modell | CLI | falsch aufgenommen | übersehen | ohne Urteil | Ergebnis | Gegenwert | Dauer |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -40,3 +44,9 @@ Die jeweils letzten drei Zeilen je Modell vom 2026-12-30 liefen mit der Belegpr�
 | 2026-12-30 | uebung | `497b5a597991` | opus (low) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.18 $ | 17 s |
 | 2026-12-30 | pruefung | `497b5a597991` | opus (low) | 2.1.358 | 0 von 49 | 0 von 23 | 0 | bestanden | 0.22 $ | 19 s |
 | 2026-12-30 | pruefung | `497b5a597991` | opus (low) | 2.1.358 | 0 von 49 | 0 von 23 | 0 | bestanden | 0.22 $ | 19 s |
+| 2026-12-30 | uebung | `363563f7396d` | opus (low) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.35 $ | 16 s |
+| 2026-12-30 | pruefung | `363563f7396d` | opus (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.72 $ | 28 s |
+| 2026-12-30 | pruefung | `363563f7396d` | opus (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.32 $ | 28 s |
+| 2026-12-30 | uebung | `363563f7396d` | sonnet (low) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.23 $ | 17 s |
+| 2026-12-30 | pruefung | `363563f7396d` | sonnet (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.41 $ | 31 s |
+| 2026-12-30 | pruefung | `363563f7396d` | sonnet (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.21 $ | 31 s |

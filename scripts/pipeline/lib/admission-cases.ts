@@ -19,6 +19,8 @@ const CaseOffer = z
     woechentlich: z.tuple([Day, Day]).optional(),
     von: Clock,
     bis: Clock.optional(),
+    /** Tage mit einer anderen Uhrzeit: [von, bis] */
+    abweichend: z.record(Day, z.tuple([Clock, Clock])).optional(),
     /** Monate */
     alter: z.tuple([z.int(), z.int()]).optional(),
     ort: z.string(),
@@ -57,10 +59,10 @@ function shownOf(o: CaseOffer): ShownOffer {
     title: o.titel,
     summary: o.beschreibung,
     format: o.art,
-    sessions: days.map((d) => ({
-      start: fromBerlinLocal(`${d}T${o.von}`),
-      ...(o.bis ? { end: fromBerlinLocal(`${d}T${o.bis}`) } : {}),
-    })),
+    sessions: days.map((d) => {
+      const [from, to] = o.abweichend?.[d] ?? [o.von, o.bis];
+      return { start: fromBerlinLocal(`${d}T${from}`), ...(to ? { end: fromBerlinLocal(`${d}T${to}`) } : {}) };
+    }),
     ...(o.alter ? { age: { minMonths: o.alter[0], maxMonths: o.alter[1] } } : {}),
     place: o.ort,
   };

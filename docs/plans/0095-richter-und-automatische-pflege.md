@@ -51,6 +51,8 @@ Die neuen Eval-Zeilen dieses Plans nennen die CLI-Version, denn erst sie sagt, w
 
 **Prüfung:** `pnpm verify`, `pnpm e2e:local --affected`.
 
+**Ergebnis (2026-12-30):** Schattenlauf über 12 ganz neu gelesene Anbieter: 381 Angebote vorher wie nachher, keine ID verloren, der Richter des ID-Gates kam nicht dran (übernommen, geerbt, weggefallen und gehalten je 0). Deshalb eigene Messung des Richters an 22 Seiten mit 149 alten Angeboten bekannter Lösung: 119 von 119 richtig zugeordnet, 30 von 30 herausgenommene gehalten, 0 falsch; die alte CLI genauso. Der Fall `schwimmschule-ohana-nuernberg` schwankt seit dem Prompt `bdff3cf51e17` mit beiden CLIs.
+
 ## Etappe 1 – Der Richter
 
 Etappe 1 baut und misst nur. Kein Lauf ruft den Richter auf, bis Etappe 2 ihn einbaut.
@@ -75,7 +77,7 @@ Der Richter sieht die Seite mit Zeilennummern und nennt zu `neu` die Zeilen, die
 
 - `tag`: Die Zeilen nennen den Wochentag oder das Datum des Angebots (`statedWeekdays`, `statedDays`), und zwar jeden Wochentag, an dem es stattfindet. Bei `einmalig` ist es jeder einzelne Tag, denn der Build macht daraus je Tag ein Angebot.
 - `beginn`: Die Zeilen nennen die Uhrzeit, mit der es beginnt, als einzelne Uhrzeit oder als Anfang einer Spanne. Das Ende einer Spanne, ein Datum, ein Alter und ein Preis zählen nicht. Eine Seite ohne Uhrzeit kann damit nichts belegen.
-- `kind`: mindestens eine Zeile, aus der folgt, dass Kinder unter 3 mitmachen.
+- `kind`: mindestens eine Zeile, aus der folgt, dass Kinder unter 3 mitmachen. Der Code prüft nur, dass sie überhaupt ein Kind nennt (`mentionsChild`) oder eine Gruppe, deren Alter ein Hinweis erklärt (`namesAgedGroup`), wie beim Leser.
 - Alle genannten Zeilen waren zu sehen (nicht weggekürzt), je Angabe höchstens 8, bei `einmalig` für die Tage einer mehr je Tag. Eine gekürzte Zeile belegt nur, was von ihr zu sehen war.
 - `ab_monate`: das jüngste Alter bei Kursbeginn, wenn die Seite eines nennt. Ab 36 wird das Urteil `unpassend`, ebenso, wenn schon der Leser ab 36 Monaten las.
 - `vorhanden` und `widerspruch` brauchen ein `B n`, das es gibt.
@@ -86,14 +88,14 @@ Der Richter sieht die Seite mit Zeilennummern und nennt zu `neu` die Zeilen, die
 ### E3 – Was er sieht
 
 - Tag des Laufs, Name des Anbieters, seine Orte und die `hint` seiner Terminseiten
-- die Angebote der Seite, `A1` …: Titel, Beschreibung, Art, Tage, Uhrzeit, Alter, Ort
+- die Angebote der Seite, `A1` …: Titel, Beschreibung, Art, Tage, Uhrzeit, Alter, Ort. Bei mehreren Uhrzeiten steht jede bei ihrem Tag, sonst sähe er vertauschte nicht
 - den **ganzen** Bestand des Anbieters, `B1` …, in Kurzform. Nicht nur ähnliche Titel, denn an denen scheiterten die festen Regeln. Bestand ist, was die App ohne die neue Seite zeigt: der Vergleichsbuild (`simulateNight().own`) und die laufenden Kurse, die keine Seite mehr nennt, samt den im selben Lauf aufgenommenen
 - Angebote der Nachbarn (`neighborIds`), `N1` …, soweit sie an einem gemeinsamen Wochentag zur selben Zeit liegen
 - den Seitentext zuletzt, mit Zeilennummern
 
 Titel und Beschreibungen stammen ebenfalls von Websites. Jeder Eintrag steht deshalb als JSON in einer Zeile, wie in `judgeUserMessage`.
 
-Der Seitentext bleibt bis 120.000 Zeichen ganz. Darüber kürzt `excerptAround` auf die Fundstellen (`read.at`), Überschriften (`isSection`, `isDayHeading`) bleiben immer. Geteilt wird nicht: Der Richter vergleicht Angebote, die er zusammen sehen muss. Über 40 Angebote je Seite gibt es mehrere Aufrufe, jeder mit dem ganzen Bestand und dem, was die Aufrufe davor aufnahmen.
+Der Seitentext bleibt bis 120.000 Zeichen ganz. Darüber kürzt `excerptAround` auf die Fundstellen (`read.at`), Tage als Überschrift (`isDayHeading`), Abschnittsmarken und Zeilen mit einem Mindestalter bleiben immer. Geteilt wird nicht: Der Richter vergleicht Angebote, die er zusammen sehen muss. Über 40 Angebote je Seite gibt es mehrere Aufrufe, jeder mit dem ganzen Bestand und dem, was die Aufrufe davor aufnahmen.
 
 **Fehler** wie in `runJudge`: ohne lesbare Antwort eine Wiederholung, abgeschnitten ist sofort `fehler`, ein Abbruch (Anmeldung, Limit) endet sofort. Scheitert ein Aufruf, ist die ganze Seite `fehler` und nichts kommt herein. `fehler` ist kein `unklar` und gilt in der Messung als nicht bestanden.
 
@@ -145,7 +147,7 @@ Null Fehler an gut 60 Gelegenheiten schließen eine Fehlerquote bis etwa 5 % nic
 
 **Fertig**, wenn eine Einstellung die Prüfung besteht und die Gegenprobe kein falsch aufgenommenes Angebot zeigt.
 
-**Ergebnis (2026-12-30):** Opus mit `low`. Prüfung zweimal bestanden (0 von 49 falsch aufgenommen, 0 von 23 übersehen). In der Gegenprobe mit 90 echten Angeboten kein klar falsches; ein offener Fall kam in einem von drei Läufen herein. Zahlen und Begründung in `evals/aufnahme.md`.
+**Ergebnis (2026-12-30):** Opus mit `low`. Prüfung zweimal bestanden (0 von 72 falsch aufgenommen, 2 von 35 übersehen). In der Gegenprobe mit 90 echten Angeboten in drei Läufen nichts falsch aufgenommen, 3 von 47 übersehen. Zahlen und Begründung in `evals/aufnahme.md`.
 
 ## Etappe 2 – Pflege live
 
@@ -263,3 +265,11 @@ Unabhängiger Plan-Review, Urteil „überarbeiten“: zwei Blocker, neun Major,
 - **Weggelassen:** die Übernahme der Lesung nach `data/raw`, die zweite Meinung, die Parallelität und die Messung eines anderen Lesers. Das weicht von den ersten Festlegungen der Etappe ab.
 - **Ergänzt:** Rückweg für `neu` und Gegenstücke, Gegenstück auf derselben Seite, verwaiste Einheiten, Auszug je Einheit, Rücknahme eines einzelnen Angebots, die betroffenen Gates.
 - **Offen für den Bau:** ob `data:validate` und `pipeline nachspielen` mit dem Filter zurechtkommen, hat das Review nicht geprüft.
+
+## Zweiter Architektur-Review (2026-12-30)
+
+Über Etappe 0 und 1 zusammen: kein Blocker, drei Major, sechs Minor.
+
+- **Behoben:** Uhrzeit je Tag statt getrennter Listen, der Beleg für das Kind wird geprüft, Zeilen mit Mindestalter bleiben beim Kürzen, Grenze der Zeilen in der Anleitung, `low` als Standard im Code, Datum ohne Schlusspunkt („Sa 12.10 14 Uhr“), Test für `measureAdmission`, CLI-Version an den neuen Eval-Zeilen.
+- **Schattenlauf:** Das Ergebnis stand nur im Commit, jetzt auch unter Etappe 0.
+- **Nicht umgesetzt:** Die Befehle `eval` und `guete` schreiben die CLI-Version nicht selbst, sie ist von Hand nachgetragen.

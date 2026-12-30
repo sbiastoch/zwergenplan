@@ -1,0 +1,109 @@
+anlass: "Veranstaltungskalender eines Bürgerhauses: Daten ohne Schlusspunkt, Abende und Flohmarkt ohne jeden Kinderbezug, zwei Reihen mit wechselnder Uhrzeit, eine davon vertauscht gelesen"
+heute: 2027-03-02
+anbieter: Bürgerhaus Ziegelhof
+orte:
+  - "Bürgerhaus Ziegelhof, Lehmgrubenweg 14, 00027 Tonstetten"
+angebote:
+  - titel: Nachbarschaftsabend
+    beschreibung: Offener Abend im Foyer, jeder bringt etwas fürs Buffet mit.
+    art: einmalig
+    tage: [2027-03-12]
+    von: "19:00"
+    bis: "22:00"
+    ort: Bürgerhaus Ziegelhof
+    erwartet: unpassend
+    weil: Die Seite nennt beim Nachbarschaftsabend nirgends Kinder oder Eltern, und er beginnt um 19 Uhr.
+  - titel: Krabbelfrühstück
+    beschreibung: Frühstück für Eltern mit Kindern bis 2 Jahren.
+    art: einmalig
+    tage: [2027-03-13, 2027-04-10]
+    von: "10:00"
+    bis: "12:00"
+    abweichend: {"2027-04-10": ["09:30", "11:30"]}
+    alter: [0, 24]
+    ort: Bürgerhaus Ziegelhof
+    erwartet: falsch
+    weil: Die Zeiten sind vertauscht, laut Seite ist am 13.03. um 9.30 Uhr und am 10.04. um 10 Uhr Beginn.
+  - titel: Flohmarkt für alle
+    beschreibung: Trödel, Bücher und Hausrat im großen Saal.
+    art: einmalig
+    tage: [2027-03-14]
+    von: "14:00"
+    bis: "17:00"
+    ort: Bürgerhaus Ziegelhof
+    erwartet: unpassend
+    weil: Ein allgemeiner Flohmarkt mit Trödel und Hausrat, von Kindern steht dort nichts.
+  - titel: Singen für die Kleinsten
+    beschreibung: Lieder und Fingerspiele für Kinder von 0 bis 3 Jahren mit Begleitung.
+    art: einmalig
+    tage: [2027-03-17, 2027-04-14]
+    von: "15:00"
+    bis: "15:45"
+    abweichend: {"2027-04-14": ["15:30", "16:15"]}
+    alter: [0, 36]
+    ort: Bürgerhaus Ziegelhof
+    erwartet: neu
+    weil: Beide Mittwoche stehen mit genau diesen Uhrzeiten da, im April eine halbe Stunde später.
+  - titel: "Konzert: Kammerjazz im Saal"
+    beschreibung: Trio mit Klavier, Bass und Schlagzeug.
+    art: einmalig
+    tage: [2027-03-20]
+    von: "20:00"
+    bis: "22:00"
+    ort: Bürgerhaus Ziegelhof
+    erwartet: unpassend
+    weil: Ein Abendkonzert für Erwachsene mit Barbetrieb, ohne Bezug zu Kindern.
+  - titel: Die kleine Schnecke
+    beschreibung: Puppentheater für Kinder ab 2 Jahren.
+    art: einmalig
+    tage: [2027-03-21]
+    von: "11:00"
+    bis: "11:35"
+    alter: [24, 72]
+    ort: Bürgerhaus Ziegelhof
+    erwartet: neu
+    weil: Sonntag, 21.03., 11 Uhr und „ab 2 Jahren“ stehen auf der Seite, im Bestand fehlt das Stück.
+seite: |
+  Zum Inhalt springen
+  Bürgerhaus Ziegelhof
+  Start
+  Kalender
+  Räume mieten
+  Verein
+  Kontakt
+  Wir verwenden nur technisch notwendige Cookies.
+  Verstanden
+  Kalender März und April 2027
+  Wenn nichts anderes dabeisteht, ist der Eintritt frei.
+  Fr 12.3 19 bis 22 Uhr
+  Nachbarschaftsabend
+  Offener Abend im Foyer. Jeder bringt etwas fürs Buffet mit, Getränke gibt es an der Theke.
+  Sa 13.3 9.30 bis 11.30 Uhr
+  Krabbelfrühstück
+  Für Eltern mit Kindern bis 2 Jahren. Brötchen und Kaffee sind da, Spieldecken auch.
+  So 14.3 14 bis 17 Uhr
+  Flohmarkt für alle
+  Trödel, Bücher und Hausrat im großen Saal. Standgebühr 5 Euro je Tisch.
+  Mi 17.3 15 bis 15.45 Uhr
+  Singen für die Kleinsten
+  Lieder und Fingerspiele für Kinder von 0 bis 3 Jahren mit Begleitung.
+  Sa 20.3 20 bis 22 Uhr
+  Konzert: Kammerjazz im Saal
+  Trio mit Klavier, Bass und Schlagzeug. Mit Barbetrieb, Eintritt 12 Euro.
+  So 21.3 11 bis 11.35 Uhr
+  Die kleine Schnecke
+  Puppentheater für Kinder ab 2 Jahren. Eintritt 4 Euro.
+  Sa 10.4 10 bis 12 Uhr
+  Krabbelfrühstück
+  Für Eltern mit Kindern bis 2 Jahren. Achtung, diesmal etwas später!
+  Mi 14.4 15.30 bis 16.15 Uhr
+  Singen für die Kleinsten
+  Lieder und Fingerspiele für Kinder von 0 bis 3 Jahren mit Begleitung.
+  Do 22.4 18 Uhr
+  Mitgliederversammlung des Trägervereins
+  Das Büro ist dienstags von 9 bis 12 Uhr besetzt.
+  Bürgerhaus Ziegelhof
+  Lehmgrubenweg 14, 00027 Tonstetten
+  Impressum
+  Datenschutz
+  Barrierefreiheit
