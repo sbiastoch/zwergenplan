@@ -1613,6 +1613,26 @@ describe("compose: neue Angebote", () => {
     expect(r.offers[0]).toMatchObject({ event: { price: "99 €", cost: "kostenpflichtig" }, lines: [3, 4] });
   });
 
+  it("nennt jeder Teil andere Tage eines bekannten Angebots, zählen alle, die in seinem Text stehen", () => {
+    const page = [...HEAD, "Väter 14.10.2026, 10 Uhr", "Yoga", "Väter 18.11.2026, 10 Uhr", "Väter 16.12.2026, 10 Uhr"];
+    const dates = (...days: string[]): RawEvent["schedule"] => ({
+      kind: "dates",
+      dates: days.map((d) => ({ start: `${d}T10:00` })),
+    });
+    const [oct, nov, dec, jan] = ["2026-10-14", "2026-11-18", "2026-12-16", "2027-01-13"] as const;
+    const event = rawEvent("Väter", { format: "regelmaessig", schedule: dates(oct, jan) });
+    const reading = { ...firstReading(page), events: [event], asked: new Set([0]) };
+    const schedule = (first: KnownReply, second: KnownReply) =>
+      run(reading, answer({ known: { 0: first } }), answer({ known: { 0: second } })).offers[0]?.event.schedule;
+    const second = changed("5-6", { schedule: dates(nov, dec) });
+    expect(schedule(changed("3", { schedule: dates(oct) }), second)).toEqual(dates(oct, nov, dec));
+    // „Gleich“ steht für die bekannten; der Tag im Januar steht nicht mehr da
+    expect(schedule(same("3"), second)).toEqual(dates(oct, nov, dec));
+    // Nennt ein Teil einen Rhythmus, gilt wie bisher der erste
+    const weekly = { ...treff.schedule, from: oct } as RawEvent["schedule"];
+    expect(schedule(changed("3", { schedule: dates(oct) }), changed("5-6", { schedule: weekly }))).toEqual(dates(oct));
+  });
+
   it("eine Zeile gehört zu einem Angebot oder hat einen Grund, nie beides", () => {
     const r = run(
       firstReading(BEFORE),

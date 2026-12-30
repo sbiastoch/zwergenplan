@@ -130,21 +130,23 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   return out;
 }
 
-/** So weit reicht der Bestand; spätere Tage lässt die Antwort zu Recht weg */
+/** Weiter zurück liegt kein Beginn eines Kurses, der noch läuft; „Stand 22.04.2024“ ist keiner */
 const YEAR = 365;
 
 /**
- * Künftige Tage mit Jahr, die ein Eintrag samt Uhrzeit nennt, wenn kein Termin des Angebots auf einen von ihnen fällt.
- * Fasst das Modell mehrere Einträge einer Liste zusammen, nennt es sonst manchmal nur die Tage der ersten, und weil auch
- * die übrigen Zeilen zu einem Angebot gehören, bemerkt es niemand („Väter im Viertel“ des DRK). (Gemessen an 1.649
- * Fundstellen vom 30.12.2026: drei Einwände, alle berechtigt.)
+ * Vergangene Termine eines laufenden Kurses, die seine Zeilen nennen und das Angebot nicht. Ohne seinen Beginn gilt er
+ * als noch nicht begonnen und verschwindet mit der Seite statt nach dem letzten Termin (ADR 0046, Punkt 2). Zählt nur,
+ * was in einer Zeile mit Wochentag und Beginn seiner Termine steht
  */
-export function skippedDays({ schedule: s }: Pick<RawEvent, "schedule">, entry: string, today: string): string[] {
-  const text = inBerlinTime(entry);
-  if (s.kind !== "dates" || !namesClock(text)) return [];
-  const stated = statedDays(text);
-  if (listedDays(s).some((day) => namesDate(stated, day))) return [];
-  return [...stated].filter((d) => d.length === 10 && d > today && daysBetween(today, d) <= YEAR);
+export function earlierDays(e: Pick<RawEvent, "schedule" | "format">, source: string, today: string): string[] {
+  const [first] = listedDays(e.schedule).sort();
+  if (e.format !== "kurs" || first === undefined || first <= today) return [];
+  const slots = inBerlinTime(source)
+    .split("\n")
+    .filter((line) => namesSlot(e, line, today));
+  return [...statedDays(slots.join("\n"))]
+    .filter((d) => d.length === 10 && d < today && daysBetween(d, today) <= YEAR)
+    .sort();
 }
 
 /** Länger zählt niemand die Termine einer Reihe */

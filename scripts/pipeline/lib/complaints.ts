@@ -6,8 +6,8 @@ import { daysBetween } from "../../../src/domain/time.ts";
 import type { PlaceFinding, PlacesBefore } from "./answer.ts";
 import type { Placed } from "./compose.ts";
 import { detailOf, detailsAt, placeDetails } from "./details.ts";
-import { otherEnd, skippedDays, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
-import { formatRanges, numbersIn, toRanges } from "./lines.ts";
+import { earlierDays, otherEnd, slotsOf, unstated, unstatedInTitle } from "./evidence.ts";
+import { formatRanges, toRanges } from "./lines.ts";
 import { isSection, type Line } from "./passages.ts";
 import { otherPlaces, type Venue } from "./place-evidence.ts";
 import type { OtherReason, RawEvent } from "./raw.ts";
@@ -199,14 +199,11 @@ export function complaintsOf(answered: Answered): string[] {
     const read = offer.isEndDerived ? { ...event, schedule: withoutUntil(event.schedule) } : event;
     const missing = unstated(read, text, today);
     if (missing.length > 0) out.push(`${label}: seine Zeilen nennen ${missing.join(" und ")}`);
-    for (const range of toRanges(lines)) {
-      const entry = numbersIn([range]).map((n) => ({ n, text: page[n - 1]?.text ?? "", hot: true }));
-      const skipped = skippedDays(event, entry.map((r) => r.text).join("\n"), today);
-      if (skipped.length > 0)
-        out.push(
-          `${label}: in ${whereOf(entry)} steht der ${skipped.join(", ")}, unter seinen Terminen nicht; findet es dann statt, fehlt der Tag in dates, sonst gehören die Zeilen nicht in lines`,
-        );
-    }
+    const earlier = earlierDays(event, passageOf(lines, page), today);
+    if (earlier.length > 0)
+      out.push(
+        `${label}: läuft schon, seine Zeilen nennen auch den ${earlier.join(", ")}; diese Termine gehören mit in dates, auch wenn sonst alles gleich ist`,
+      );
     const outdated = unstatedInTitle(event.title, text, today);
     if (outdated.length > 0) out.push(`${label}: sein Titel nennt ${outdated.join(", ")}, seine Zeilen nicht`);
     const isKnownGroup = answered.hints?.some((hint) => namesAgedGroup(hint, text));
