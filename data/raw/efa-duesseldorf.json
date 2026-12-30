@@ -22,8 +22,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -54,8 +54,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -86,8 +86,8 @@
       "maxMonths": 9
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -118,8 +118,8 @@
       "maxMonths": 3
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -150,8 +150,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -182,8 +182,8 @@
       "maxMonths": 7
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -214,8 +214,8 @@
       "maxMonths": 3
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -246,8 +246,8 @@
       "maxMonths": 11
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -274,8 +274,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -306,8 +306,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -334,8 +334,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -363,8 +363,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -395,8 +395,8 @@
       "maxMonths": 11
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -428,8 +428,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -460,8 +460,8 @@
       "maxMonths": 7
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -488,8 +488,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "category": "babykurse",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -521,8 +521,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -549,8 +549,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "category": "babykurse",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -582,8 +582,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -599,12 +599,12 @@
      "providerId": "efa-duesseldorf",
      "venueId": "efa-duesseldorf",
      "title": "DELFI (Babys Mai–Juli 2026), Fr 11:15",
-     "summary": "Gruppe für Eltern mit Babys, die nach Geburtsmonaten zusammengestellt ist. Laut Liste ohne Anmeldung.",
+     "summary": "Gruppe für Eltern mit Babys, die nach Geburtsmonaten zusammengestellt ist.",
      "topics": [
       "eltern-kind-gruppe"
      ],
      "format": "kurs",
-     "registration": "ohne-anmeldung",
+     "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -614,8 +614,8 @@
       "maxMonths": 8
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Listenhinweis „keine Anmeldung“"
+      "status": "unbekannt",
+      "note": "Buchung im Warenkorb derzeit nicht möglich"
      },
      "schedule": {
       "kind": "weekly",
@@ -646,8 +646,8 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -679,8 +679,8 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -711,8 +711,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -746,8 +746,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -778,8 +778,8 @@
       "maxMonths": 9
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -807,8 +807,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
      "category": "bewegung",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -839,8 +839,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -871,8 +871,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb der Website"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -885,51 +885,51 @@
      }
     }
    ],
-   "inputHash": "e3bb5dabcce2638d3db0c865db5ffad491de02b7f5e6bbf982466843d3b442b8",
+   "inputHash": "0ebb8f15db87b36edf21b98eb9995c0ec91cba5c1396ec384f5861908c77dac9",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "18bdafc46dc42ba7",
-    "lines": "UANj7rwB7KFTqFWvG4dM3b7v4E0kxSnKknuy0s0ZDAqFWvG40s0ZDAqFWvG4yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAsltLg-Xmvc5g-44g_C55JwR9LKRBd_SAuMFYT-VpKT-bcnadcfZF1HL8DoSecfZF1HBjLfBAlfvuD7MrxEti-44g_CPSqbxpILNIh9q3ugtNaXIxUcT0XtgacfZF1Hzb1XIDcfZF1HBjLfBAlfvuD7kteYap-44g_CPSqbxpILNIh9iYa80UaXIxUcT0XtgacfZF1HUXsAQ4cfZF1HBjLfBAlfvuD7gHs5cQ-44g_CPSqbxpILNIh9tjEBuVaXIxUcT0XtgacfZF1HWknqxVcfZF1HBjLfBAsltLg-Xmvc5g-44g_C9tMBMpXtFFWziYa80UT-VpKTtDiuiTcfZF1H8XsqZ8cfZF1HBjLfBAWqErkalz46T1-44g_C55JwR9etdE2cq3ugtNKYtt7FT0XtgacfZF1Huq6px6cfZF1HBjLfBAWqErkaeJQ1Hn-44g_C55JwR9etdE2ciYa80UKYtt7FT0XtgacfZF1HAN9hNdcfZF1HBjLfBArFo3YwSuOSXF-44g_CPSqbxptGKjskq3ugtNaXIxUctDiuiTcfZF1HeKFfZZcfZF1HBjLfBASFcgIq-44g_CPSqbxptGKjskjWlQrzKYtt7Fk8m3dncfZF1HO2F5i2cfZF1HBjLfBArFo3YwYzGmWz-44g_CPSqbxptGKjskiYa80UaXIxUctDiuiTcfZF1HKmH_UYcfZF1HBjLfBAiFyMWC-44g_C9tMBMpAjHyEojWlQrzKYtt7FE_rWRbcfZF1HaS-Di4cfZF1HBjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0XtgacfZF1H2d5yRpcfZF1HBjLfBAWqErka-4b8Ra-44g_CWZQzAiDTBkKBq3ugtNaXIxUcT0XtgacfZF1Hxx3OD0cfZF1HBjLfBAgL7g_HtMaNO3-44g_CWZQzAiDTBkKBjWlQrzKYtt7FTdh40IcfZF1HkXpC85cfZF1HBjLfBAWqErkatCYPyh-44g_CWZQzAiDTBkKBiYa80UaXIxUcT0XtgacfZF1HpyJZgNcfZF1HBjLfBAlfvuD7-44g_CWZQzAiDTBkKBiYa80UaXIxUctDiuiTcfZF1H7quMNfcfZF1HBjLfBAk5FMZwPqTgTS-44g_CWZQzAiDTBkKBtjEBuVKYtt7FtDiuiTcfZF1HK0A8MZcfZF1HBjLfBASFcgIq-44g_CWpRMjBliVoN8b95VUpKYtt7FoWIodacfZF1HFU4AgAcfZF1HBjLfBAlfvuD7-44g_CWpRMjBliVoN8q3ugtNaXIxUcT0XtgacfZF1HC_klr0cfZF1HBjLfBA_mDRN1JmRQ_p-44g_CWpRMjBliVoN8o5UNjxKYtt7FtDiuiTcfZF1HxUGD-WcfZF1HBjLfBAlfvuD7bWMQOy-44g_CWpRMjBliVoN8iYa80UaXIxUcT0XtgaqbpL8bPzZfZoqbpL8bBjLfBAYkU5-OWfcssD-44g_CWpRMjBliVoN8SAuMFYtb31c7oWIodacfZF1H_7YhU3cfZF1HBjLfBAkcyC-kkifkoh-44g_CWpRMjBliVoN8KMJf6vKYtt7FtDiuiTcfZF1Hjku7XucfZF1HBjLfBASHT60ixm1WXv-44g_C55JwR99gpjbBq3ugtNT-VpKTtDiuiTcfZF1HdCsVFOcfZF1HBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fcfZF1HtsrQCicfZF1HBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTqFWvG4dM3b7v4E0kxSnKknuy0s0ZDAqFWvG40s0ZDAqFWvG40s0ZDAqFWvG4yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAWqErkaMrxEti-44g_CPSqbxptqqpltJDTl8fbf_tATT0XtgacfZF1H6hHqeRcfZF1HBjLfBAdhOR5O-44g_C55JwR9GdPb-5jWlQrzvjP0fCNqcaqMcfZF1H2u2lUccfZF1HBjLfBAHC7yA8-44g_CPSqbxpY0469kq3ugtNT-VpKT04Siq1cfZF1Hd4cifgcfZF1HBjLfBASHT60ixm1WXv-44g_C9tMBMpGfWx-WPMoAw6T-VpKTT0XtgacfZF1HIqxt5vcfZF1HBjLfBAsltLg-Xmvc5g-44g_C9tMBMpllUwcViYa80UT-VpKT_e7JWLcfZF1H5SVTYLcfZF1HBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "20,32,44,56,68,80,92,104,115,127,138,150,162,174,186,197,209,220,231,243,255,267,279,291,302,342,353,364,376,388",
+    "lines": "UANj7rwB7KFTqFWvG4dM3b7v4E0kxSnKknuy0s0ZDAqFWvG40s0ZDAqFWvG4yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAsltLg-Xmvc5g-44g_C55JwR9LKRBd_SAuMFYT-VpKT-bcnadz8VcPlL8DoSeBjLfBAlfvuD7MrxEti-44g_CPSqbxpILNIh9q3ugtNaXIxUcT0XtgafWLFLezb1XIDBjLfBAlfvuD7kteYap-44g_CPSqbxpILNIh9iYa80UaXIxUcT0Xtgaz8VcPlUXsAQ4BjLfBAlfvuD7gHs5cQ-44g_CPSqbxpILNIh9tjEBuVaXIxUcT0Xtgaz8VcPlWknqxVBjLfBAsltLg-Xmvc5g-44g_C9tMBMpXtFFWziYa80UT-VpKTtDiuiTz8VcPl8XsqZ8BjLfBAWqErkalz46T1-44g_C55JwR9etdE2cq3ugtNKYtt7FT0XtgafWLFLeuq6px6BjLfBAWqErkaeJQ1Hn-44g_C55JwR9etdE2ciYa80UKYtt7FT0XtgafWLFLeAN9hNdBjLfBArFo3YwSuOSXF-44g_CPSqbxptGKjskq3ugtNaXIxUctDiuiTfWLFLeeKFfZZBjLfBASFcgIq-44g_CPSqbxptGKjskjWlQrzKYtt7Fk8m3dnz8VcPlO2F5i2BjLfBArFo3YwYzGmWz-44g_CPSqbxptGKjskiYa80UaXIxUctDiuiTz8VcPlKmH_UYBjLfBAiFyMWC-44g_C9tMBMpAjHyEojWlQrzKYtt7FE_rWRbz8VcPlaS-Di4BjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0Xtgaz8VcPl2d5yRpBjLfBAWqErka-4b8Ra-44g_CWZQzAiDTBkKBq3ugtNaXIxUcT0Xtgaz8VcPlxx3OD0BjLfBAgL7g_HtMaNO3-44g_CWZQzAiDTBkKBjWlQrzKYtt7FTdh40IfWLFLekXpC85BjLfBAWqErkatCYPyh-44g_CWZQzAiDTBkKBiYa80UaXIxUcT0XtgafWLFLepyJZgNBjLfBAlfvuD7-44g_CWZQzAiDTBkKBiYa80UaXIxUctDiuiTz8VcPl7quMNfBjLfBAk5FMZwPqTgTS-44g_CWZQzAiDTBkKBtjEBuVKYtt7FtDiuiTfWLFLeK0A8MZBjLfBASFcgIq-44g_CWpRMjBliVoN8b95VUpKYtt7FoWIodaz8VcPlFU4AgABjLfBAlfvuD7-44g_CWpRMjBliVoN8q3ugtNaXIxUcT0Xtgaz8VcPlC_klr0BjLfBA_mDRN1JmRQ_p-44g_CWpRMjBliVoN8o5UNjxKYtt7FtDiuiTz8VcPlxUGD-WBjLfBAlfvuD7bWMQOy-44g_CWpRMjBliVoN8iYa80UaXIxUcT0XtgaiDUnVLPzZfZoBjLfBAYkU5-OWfcssD-44g_CWpRMjBliVoN8SAuMFYtb31c7oWIodaz8VcPl_7YhU3BjLfBAkcyC-kkifkoh-44g_CWpRMjBliVoN8KMJf6vKYtt7FtDiuiTz8VcPljku7XuBjLfBASHT60ixm1WXv-44g_C55JwR99gpjbBq3ugtNT-VpKTtDiuiTz8VcPldCsVFOBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTqFWvG4dM3b7v4E0kxSnKknuy0s0ZDAqFWvG40s0ZDAqFWvG40s0ZDAqFWvG4yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAWqErkaMrxEti-44g_CPSqbxptqqpltJDTl8fbf_tATT0XtgafWLFLe6hHqeRBjLfBAdhOR5O-44g_C55JwR9GdPb-5jWlQrzvjP0fCNqcaqMz8VcPl2u2lUcBjLfBAHC7yA8-44g_CPSqbxpY0469kq3ugtNT-VpKT04Siq1z8VcPld4cifgBjLfBASHT60ixm1WXv-44g_C9tMBMpGfWx-WPMoAw6T-VpKTT0Xtgaz8VcPlIqxt5vBjLfBAsltLg-Xmvc5g-44g_C9tMBMpllUwcViYa80UT-VpKT_e7JWLz8VcPl5SVTYLBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "20,31,42,53,64,75,86,97,107,118,128,139,150,161,172,182,193,203,213,224,235,246,257,268,278,317,327,337,348,359",
     "at": [
-     "17-26",
-     "65-74",
-     "29-38",
-     "41-50",
-     "53-62",
-     "77-86",
-     "89-98",
-     "101-110",
-     "113-121",
-     "124-133",
-     "218-226",
-     "147-156",
-     "159-168",
-     "171-180",
-     "183-192",
-     "195-203",
-     "206-215",
-     "229-237",
-     "240-249",
-     "252-261",
-     "264-273",
+     "17-27",
+     "61-71",
+     "28-38",
+     "39-49",
+     "50-60",
+     "72-82",
+     "83-93",
+     "94-104",
+     "105-114",
+     "115-125",
+     "201-210",
+     "136-146",
+     "147-157",
+     "158-168",
+     "169-179",
+     "180-189",
+     "190-200",
+     "211-220",
+     "221-231",
+     "232-242",
+     "243-253",
+     "254-264",
+     "265-275",
      "276-285",
-     "288-297",
-     "300-308",
-     "339-348",
-     "351-359",
-     "373-382",
-     "385-394"
+     "314-324",
+     "325-334",
+     "345-355",
+     "356-366"
     ],
     "other": {
-     "ohne-kind": "136-144,362-370"
+     "ohne-kind": "126-135,335-344"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4",
    "list": {
     "pages": 2
    }
@@ -956,8 +956,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -988,8 +988,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1016,8 +1016,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1049,8 +1049,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1082,8 +1082,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1115,8 +1115,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1143,8 +1143,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1175,8 +1175,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1209,8 +1209,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1237,8 +1237,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1270,8 +1270,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1303,8 +1303,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1332,8 +1332,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1364,8 +1364,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1392,8 +1392,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1426,8 +1426,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1455,8 +1455,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1484,8 +1484,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht"
+      "status": "frei",
+      "note": "Buchung über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -1498,38 +1498,38 @@
      }
     }
    ],
-   "inputHash": "792ed36faea747f4385f5c7497b3ccc0d4db2eb33bc295b3a29e86769c5b60e6",
+   "inputHash": "0dd1ae8d46a4a2cb7d2b836ea1fe0a2f8769f6b8b49411a70b272f4f7f528ada",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "b94b63de25885ea4",
-    "lines": "9pB7XSwB7KFTmAJS-RdM3b7v4E0kxSnKknuy0s0ZDAmAJS-R0s0ZDAmAJS-RyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEcfZF1H3mYsW4cfZF1HBjLfBA34FFDCxm1WXv-44g_C55JwR9etdE2cq3ugtN4HQMGxL2Ijd2cfZF1HX6saD3cfZF1HBjLfBAVY6NOL-44g_C55JwR9etdE2cPMoAw64HQMGx_S1D8_cfZF1HOiqLhjcfZF1HBjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEcfZF1HqnN3QQcfZF1HBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEcfZF1HHgD1Z1cfZF1HBjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEcfZF1HFHRbROcfZF1HBjLfBAaLSROc-44g_CPSqbxptGKjskuPtHUFKYtt7FL2Ijd2cfZF1HA7zuEVcfZF1HBjLfBA4mR5g4xm1WXv-44g_CPSqbxptGKjskPMoAw6KYtt7F_S1D8_cfZF1HWih0_DcfZF1HBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEcfZF1HUlaOVycfZF1HBjLfBA_nOHrq-44g_C9tMBMpAjHyEoPMoAw6n3tv3A_S1D8_cfZF1HtnmwkJcfZF1HBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2fcfZF1Hp_X-TncfZF1HBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fcfZF1HERBy7kcfZF1HBjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0XtgacfZF1H2d5yRpcfZF1HBjLfBA34FFDCxm1WXv-44g_CWZQzAiDTBkKBq3ugtNn3tv3AL2Ijd2cfZF1Heit_xicfZF1HBjLfBAPnTFYP-44g_CWpRMjBliVoN8q3ugtNKYtt7FL2Ijd2cfZF1HFQy-AgcfZF1HBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fcfZF1HtsrQCicfZF1HBjLfBAQB-upz-44g_CWZQzAip4jOEXAy4hszvjP0fC_S1D8_cfZF1HsUZ0UIcfZF1HBjLfBAHC7yA8-44g_CPSqbxpY0469kq3ugtNT-VpKT04Siq1cfZF1Hd4cifgcfZF1HBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "19,31,42,53,64,75,86,98,109,120,131,142,154,166,177,188,197,199,210",
+    "lines": "9pB7XSwB7KFTmAJS-RdM3b7v4E0kxSnKknuy0s0ZDAmAJS-R0s0ZDAmAJS-RyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEz8VcPl3mYsW4BjLfBA34FFDCxm1WXv-44g_C55JwR9etdE2cq3ugtN4HQMGxL2Ijd2z8VcPlX6saD3BjLfBAVY6NOL-44g_C55JwR9etdE2cPMoAw64HQMGx_S1D8_z8VcPlOiqLhjBjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEfWLFLeqnN3QQBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEfWLFLeHgD1Z1BjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEz8VcPlFHRbROBjLfBAaLSROc-44g_CPSqbxptGKjskuPtHUFKYtt7FL2Ijd2z8VcPlA7zuEVBjLfBA4mR5g4xm1WXv-44g_CPSqbxptGKjskPMoAw6KYtt7F_S1D8_z8VcPlWih0_DBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBA_nOHrq-44g_C9tMBMpAjHyEoPMoAw6n3tv3A_S1D8_z8VcPltnmwkJBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2ffWLFLep_X-TnBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fz8VcPlERBy7kBjLfBAQvd_M7yY7Dnd-44g_C9tMBMpAjHyEoD49jeaKYtt7FT0Xtgaz8VcPl2d5yRpBjLfBA34FFDCxm1WXv-44g_CWZQzAiDTBkKBq3ugtNn3tv3AL2Ijd2z8VcPleit_xiBjLfBAPnTFYP-44g_CWpRMjBliVoN8q3ugtNKYtt7FL2Ijd2z8VcPlFQy-AgBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBAQB-upz-44g_CWZQzAip4jOEXAy4hszvjP0fC_S1D8_z8VcPlsUZ0UIBjLfBAHC7yA8-44g_CPSqbxpY0469kq3ugtNT-VpKT04Siq1z8VcPld4cifgBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,30,40,50,60,70,80,91,101,111,121,131,142,153,163,173,181,183,193",
     "at": [
-     "17-27",
-     "28-39",
-     "40-50",
-     "51-61",
-     "62-72",
-     "73-83",
-     "10,84-94",
-     "95-106",
-     "107-117",
-     "118-128",
-     "129-139",
-     "140-150",
-     "10,151-162",
-     "163-174",
-     "175-185",
-     "186-196",
-     "10,197-207",
-     "10,208-218"
+     "17-25",
+     "27-36",
+     "38-46",
+     "48-56",
+     "58-66",
+     "68-76",
+     "78-86",
+     "88-97",
+     "99-107",
+     "109-117",
+     "119-127",
+     "129-137",
+     "139-148",
+     "150-159",
+     "161-169",
+     "171-179",
+     "181-189",
+     "191-199"
     ]
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4"
   },
   "seite:https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen": {
    "events": [
@@ -1553,8 +1553,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1586,8 +1586,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1619,8 +1619,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1647,8 +1647,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
      "category": "krabbel-spielgruppen",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1681,8 +1681,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1715,8 +1715,8 @@
       "maxMonths": 18
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1748,8 +1748,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1782,8 +1782,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1815,8 +1815,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1848,8 +1848,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1881,8 +1881,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1915,8 +1915,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1948,8 +1948,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -1981,8 +1981,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2014,8 +2014,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2047,8 +2047,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2080,8 +2080,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2113,8 +2113,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2148,8 +2148,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2182,8 +2182,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "Ausgebucht, Warteliste über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2215,8 +2215,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2249,8 +2249,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2282,8 +2282,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "Anmeldung über den Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2296,47 +2296,47 @@
      }
     }
    ],
-   "inputHash": "711d4e246a0ec46bf7ef9503ca1605c89ec56da32bc79b16dd375ba64edb379e",
+   "inputHash": "f8925b7d199fccb17e1362ce9257611653b947f5579d83323d36e6af2e063bb3",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "5832df2666236ccd",
-    "lines": "iKX6pRwB7KFTCN-wa5dM3b7v4E0kxSnKknuy4JdcupCN-wa54JdcupCN-wa5yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSA2TqvnKVlhWP5-44g_C55JwR9etdE2cq3ugtNVuCj0Jhzg0bfcfZF1HslMmlgcfZF1HBjLfBA6SrwkY-44g_C55JwR9etdE2cq3ugtNVuCj0JTdh40IcfZF1HnVsZLJcfZF1HBjLfBA2TqvnKVlhWP5-44g_CPSqbxptGKjskb95VUpKYtt7Fk8m3dncfZF1HZA_3d3cfZF1HBjLfBASFcgIq-44g_CPSqbxptGKjskjWlQrzKYtt7Fk8m3dncfZF1HO2F5i2cfZF1HBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEcfZF1HUlaOVycfZF1HBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEcfZF1HkP---XcfZF1HBjLfBA2TqvnKVlhWP5-44g_C9tMBMpAjHyEoVImOzBKYtt7FE_rWRbcfZF1Hpdb64jcfZF1HBjLfBAS7sbzy-44g_C9tMBMpAjHyEoq3ugtNKYtt7FTdh40IcfZF1H6bsuHZcfZF1HBjLfBA2BaTGHVlhWP5-44g_C9tMBMpAjHyEoPMoAw6KYtt7FITD14fcfZF1HgaCfDwcfZF1HBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2fcfZF1Hp_X-TncfZF1HBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fcfZF1HERBy7kcfZF1HBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodacfZF1HaZsxYLcfZF1HBjLfBATHVkPDxi1898-44g_CWZQzAiDTBkKBq3ugtNKYtt7FTdh40IcfZF1HDguzObcfZF1HBjLfBA2BaTGHVlhWP5-44g_CWZQzAiDTBkKBPMoAw6aXIxUcEbyv5gcfZF1HpHlKcxcfZF1HBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodacfZF1HtmVUAkcfZF1HBjLfBAfnDakj-44g_CWpRMjBliVoN8q3ugtNKYtt7FTdh40IcfZF1H29JT8wcfZF1HBjLfBAEH2aN9-44g_CWpRMjBliVoN8WXeR8GKYtt7F_S1D8_cfZF1Hlv_5JrcfZF1HBjLfBAA2deE09S52Jc-44g_CaJkhc7ezT93Do5UNjxKYtt7FVVjvadcfZF1HnmgDqKcfZF1HBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_cfZF1H28cHu4cfZF1HBjLfBAuFpwBQVlhWP5-44g_CaJkhc7ezT93DHnnLsUT-VpKTG6nWm1cfZF1HTIAbR6cfZF1HBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEcfZF1HxI_yElcfZF1HBjLfBAuFpwBQVlhWP5-44g_CaJkhc75zQO9mHnnLsUT-VpKTG6nWm1cfZF1HCkRlW9cfZF1HBjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fcfZF1HtsrQCicfZF1HBjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEcfZF1H7y2MOTcfZF1HBjLfBAXJmM4o-44g_CEphGNzmvGR7nPMoAw6LCACjJ_S1D8_cfZF1HLrO5HacfZF1HBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTCN-wa5dM3b7v4E0kxSnKknuy4JdcupCN-wa54JdcupCN-wa54JdcupCN-wa5yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAdlCn8yVlhWP5-44g_C55JwR90Bx-Buq3ugtNvjP0fC_z-TSKcfZF1HIggAEkcfZF1HBjLfBAwWqIJcVlhWP5-44g_CPSqbxpPiAwX5jWlQrzbf_tAT_z-TSKcfZF1HfmrA1acfZF1HBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "20,31,43,54,65,76,88,99,111,122,133,144,156,168,179,190,201,213,224,236,247,259,270,281,292,332,344",
+    "lines": "iKX6pRwB7KFTCN-wa5dM3b7v4E0kxSnKknuy4JdcupCN-wa54JdcupCN-wa5yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSA2TqvnKVlhWP5-44g_C55JwR9etdE2cq3ugtNVuCj0Jhzg0bffWLFLeslMmlgBjLfBA6SrwkY-44g_C55JwR9etdE2cq3ugtNVuCj0JTdh40Iz8VcPlnVsZLJBjLfBA2TqvnKVlhWP5-44g_CPSqbxptGKjskb95VUpKYtt7Fk8m3dnfWLFLeZA_3d3BjLfBASFcgIq-44g_CPSqbxptGKjskjWlQrzKYtt7Fk8m3dnz8VcPlO2F5i2BjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEz8VcPlkP---XBjLfBA2TqvnKVlhWP5-44g_C9tMBMpAjHyEoVImOzBKYtt7FE_rWRbfWLFLepdb64jBjLfBAS7sbzy-44g_C9tMBMpAjHyEoq3ugtNKYtt7FTdh40Iz8VcPl6bsuHZBjLfBA2BaTGHVlhWP5-44g_C9tMBMpAjHyEoPMoAw6KYtt7FITD14ffWLFLegaCfDwBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2ffWLFLep_X-TnBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fz8VcPlERBy7kBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodafWLFLeaZsxYLBjLfBATHVkPDxi1898-44g_CWZQzAiDTBkKBq3ugtNKYtt7FTdh40Iz8VcPlDguzObBjLfBA2BaTGHVlhWP5-44g_CWZQzAiDTBkKBPMoAw6aXIxUcEbyv5gz8VcPlpHlKcxBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodaz8VcPltmVUAkBjLfBAfnDakj-44g_CWpRMjBliVoN8q3ugtNKYtt7FTdh40IfWLFLe29JT8wBjLfBAEH2aN9-44g_CWpRMjBliVoN8WXeR8GKYtt7F_S1D8_z8VcPllv_5JrBjLfBAA2deE09S52Jc-44g_CaJkhc7ezT93Do5UNjxKYtt7FVVjvadz8VcPlnmgDqKBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_z8VcPl28cHu4BjLfBAuFpwBQVlhWP5-44g_CaJkhc7ezT93DHnnLsUT-VpKTG6nWm1z8VcPlTIAbR6BjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEz8VcPlxI_yElBjLfBAuFpwBQVlhWP5-44g_CaJkhc75zQO9mHnnLsUT-VpKTG6nWm1z8VcPlCkRlW9BjLfBAd4u4vX-44g_CEphGNzSRZVIcAy4hsztb31c7N_fe2fz8VcPltsrQCiBjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEfWLFLe7y2MOTBjLfBAXJmM4o-44g_CEphGNzmvGR7nPMoAw6LCACjJ_S1D8_z8VcPlLrO5HaBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTCN-wa5dM3b7v4E0kxSnKknuy4JdcupCN-wa54JdcupCN-wa54JdcupCN-wa5yRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAdlCn8yVlhWP5-44g_C55JwR90Bx-Buq3ugtNvjP0fC_z-TSKz8VcPlIggAEkBjLfBAwWqIJcVlhWP5-44g_CPSqbxpPiAwX5jWlQrzbf_tAT_z-TSKz8VcPlfmrA1aBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "20,30,41,51,61,71,82,92,103,113,123,133,144,155,165,175,185,196,206,217,227,238,248,258,268,307,318",
     "at": [
-     "17-28",
-     "29-39",
-     "40-51",
-     "52-62",
-     "63-73",
-     "74-84",
-     "85-96",
-     "108-119",
-     "120-130",
-     "131-141",
-     "153-164",
-     "165-176",
-     "188-198",
-     "210-221",
-     "222-232",
-     "233-244",
-     "245-255",
-     "256-267",
-     "268-278",
-     "279-289",
-     "290-300",
-     "329-340",
-     "341-352"
+     "17-26",
+     "28-36",
+     "38-47",
+     "49-57",
+     "59-67",
+     "69-77",
+     "79-88",
+     "100-109",
+     "111-119",
+     "121-129",
+     "141-150",
+     "152-161",
+     "173-181",
+     "193-202",
+     "204-211",
+     "214-222",
+     "225-232",
+     "235-243",
+     "246-253",
+     "256-263",
+     "266-273",
+     "304-312",
+     "315-323"
     ],
     "other": {
-     "ab-3": "177-187,199-209",
-     "ohne-kind": "97-107,142-152"
+     "ab-3": "163-171,183-191",
+     "ohne-kind": "90-98,131-139"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4",
    "list": {
     "pages": 2
    }
@@ -2363,8 +2363,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2396,8 +2396,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2428,8 +2428,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2461,8 +2461,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2494,8 +2494,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2526,8 +2526,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2558,8 +2558,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2592,8 +2592,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2626,8 +2626,8 @@
       "maxMonths": 18
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2658,8 +2658,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2690,8 +2690,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2722,8 +2722,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -2754,8 +2754,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2787,8 +2787,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2819,8 +2819,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2852,8 +2852,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2885,8 +2885,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2917,8 +2917,8 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2949,8 +2949,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -2981,8 +2981,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -3013,8 +3013,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -3046,8 +3046,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -3078,8 +3078,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "weekly",
@@ -3111,8 +3111,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text"
+      "status": "frei",
+      "note": "buchbar (Warenkorb)"
      },
      "schedule": {
       "kind": "dates",
@@ -3124,47 +3124,47 @@
      }
     }
    ],
-   "inputHash": "41d7e70c055b1c2ec7e5e9d22864bb5259b353ba1a2fb907804142f396e1d9c2",
+   "inputHash": "f67ea57deb60aaf27980f99c8561661b0775e1758b86cbb0fea47d360602e71c",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "99a4874e698bdf94",
-    "lines": "M_3B9DwB7KFTPLR-xCdM3b7v4E0kxSnKknuy4JdcupPLR-xC4JdcupPLR-xCyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEcfZF1H3mYsW4cfZF1HBjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEcfZF1HqnN3QQcfZF1HBjLfBAoP3dmjVlhWP5-44g_C55JwR9etdE2cjWlQrzVuCj0J59bhdDcfZF1HLHDGITcfZF1HBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEcfZF1HHgD1Z1cfZF1HBjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEcfZF1HFHRbROcfZF1HBjLfBANivc-GGtW9_y-44g_C55JwR9etdE2cD49jeaVuCj0J3GkpAEcfZF1Hl2dhElcfZF1HBjLfBAoP3dmjwbJef1-44g_C55JwR9etdE2cD49jeaVuCj0Jwd_Jc4cfZF1HHl6jEXcfZF1HBjLfBAAzwjURO1FUaI-44g_CPSqbxptGKjskPMoAw6KYtt7F_z-TSKcfZF1H0JCCjkcfZF1HBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEcfZF1HUlaOVycfZF1HBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEcfZF1HkP---XcfZF1HBjLfBAcrGspVGtW9_y-44g_CPSqbxptGKjskD49jeaKYtt7F_z-TSKcfZF1H_62152cfZF1HBjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2fcfZF1Hp_X-TncfZF1HBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fcfZF1HERBy7kcfZF1HBjLfBAoP3dmjmj3x5K-44g_C9tMBMpAjHyEoWXeR8GKYtt7F_z-TSKcfZF1H3PqIjUcfZF1HBjLfBA6DhsWVqqsbRo-44g_C9tMBMpAjHyEoD49jeaKYtt7Fjw2n7JcfZF1HqDykgNcfZF1HBjLfBAUmtZ6OO1FUaI-44g_CWZQzAiDTBkKBkr8MN9KYtt7Fjw2n7JcfZF1HBnB3TycfZF1HBjLfBAHUKes3eAQdCG-44g_CWZQzAiDTBkKBKu5yQBVuCj0Jk2I2FEcfZF1HvmkRXycfZF1HBjLfBAoP3dmjwbJef1-44g_CWZQzAiDTBkKBKu5yQBKYtt7Fjw2n7JcfZF1HANyiedcfZF1HBjLfBAVD2LHGVlhWP5-44g_CWpRMjBliVoN8q3ugtNr_vPzY_z-TSKcfZF1H1fVCJecfZF1HBjLfBAtP_rzFO1FUaI-44g_CaJkhc7ezT93DAy4hszT-VpKTtDiuiTcfZF1HCS0tuXcfZF1HBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEcfZF1HxI_yElcfZF1HBjLfBAoP3dmjeAQdCG-44g_CaJkhc75zQO9mPMoAw6T-VpKT04Siq1cfZF1HFQ3XtacfZF1HBjLfBApoVzDHeAQdCG-44g_CWZQzAip4jOEXD49jeabf_tATD4A5EKcfZF1H_h-gG6cfZF1HBjLfBAv--idA8MhE5h-44g_CaJkhc7mMWJpcPMoAw6iibayYVOAkaOqbpL8bNSIjVgqbpL8bBjLfBA557-6V-44g_CaJkhc7mMWJpctjEBuViibayYN_fe2fcfZF1HiwYsspcfZF1HBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTPLR-xCdM3b7v4E0kxSnKknuy4JdcupPLR-xC4JdcupPLR-xC4JdcupPLR-xCyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAVFxa15cL05PX-44g_C55JwR90Bx-BuPMoAw6_6zMVyHVU-g8cfZF1HcAVDYBcfZF1HBjLfBAvUQfxxTFsrGd-44g_C55JwR90Bx-BujWlQrz_6zMVyHVU-g8cfZF1HuH-79XcfZF1HBjLfBA6DhsWVqqsbRo-44g_CWpRMjBj-sQnmD49jeavjP0fC59bhdDcfZF1H3l1j3ucfZF1HBjLfBAoP3dmjwbJef1-44g_CWpRMjBj-sQnmbTDqEqvjP0fC3GkpAEcfZF1HxNx65qcfZF1HBjLfBAzlcCdPVlhWP5-44g_CaJkhc7lb2RfRPMoAw6iibayYk8m3dncfZF1HVV_e6DcfZF1HBjLfBAE8_JaU-44g_CaJkhc73gEotdtjEBuViibayYN_fe2fcfZF1HxwoX7kcfZF1HBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "19,30,42,53,64,76,88,100,111,122,134,145,156,168,180,192,204,216,228,240,251,263,275,287,298,338,350,362,374,386,397",
+    "lines": "M_3B9DwB7KFTPLR-xCdM3b7v4E0kxSnKknuy4JdcupPLR-xC4JdcupPLR-xCyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEz8VcPl3mYsW4BjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEfWLFLeqnN3QQBjLfBAoP3dmjVlhWP5-44g_C55JwR9etdE2cjWlQrzVuCj0J59bhdDz8VcPlLHDGITBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEfWLFLeHgD1Z1BjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEz8VcPlFHRbROBjLfBANivc-GGtW9_y-44g_C55JwR9etdE2cD49jeaVuCj0J3GkpAEz8VcPll2dhElBjLfBAoP3dmjwbJef1-44g_C55JwR9etdE2cD49jeaVuCj0Jwd_Jc4z8VcPlHl6jEXBjLfBAAzwjURO1FUaI-44g_CPSqbxptGKjskPMoAw6KYtt7F_z-TSKz8VcPl0JCCjkBjLfBALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEz8VcPlkP---XBjLfBAcrGspVGtW9_y-44g_CPSqbxptGKjskD49jeaKYtt7F_z-TSKz8VcPl_62152BjLfBAvWWaku-44g_C9tMBMpAjHyEoo5UNjxKYtt7FN_fe2ffWLFLep_X-TnBjLfBAvWWaku-44g_C9tMBMpAjHyEoSAuMFYKYtt7FN_fe2fz8VcPlERBy7kBjLfBAoP3dmjmj3x5K-44g_C9tMBMpAjHyEoWXeR8GKYtt7F_z-TSKfWLFLe3PqIjUBjLfBA6DhsWVqqsbRo-44g_C9tMBMpAjHyEoD49jeaKYtt7Fjw2n7Jz8VcPlqDykgNBjLfBAUmtZ6OO1FUaI-44g_CWZQzAiDTBkKBkr8MN9KYtt7Fjw2n7Jz8VcPlBnB3TyBjLfBAHUKes3eAQdCG-44g_CWZQzAiDTBkKBKu5yQBVuCj0Jk2I2FEz8VcPlvmkRXyBjLfBAoP3dmjwbJef1-44g_CWZQzAiDTBkKBKu5yQBKYtt7Fjw2n7Jz8VcPlANyiedBjLfBAVD2LHGVlhWP5-44g_CWpRMjBliVoN8q3ugtNr_vPzY_z-TSKz8VcPl1fVCJeBjLfBAtP_rzFO1FUaI-44g_CaJkhc7ezT93DAy4hszT-VpKTtDiuiTz8VcPlCS0tuXBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEz8VcPlxI_yElBjLfBAoP3dmjeAQdCG-44g_CaJkhc75zQO9mPMoAw6T-VpKT04Siq1z8VcPlFQ3XtaBjLfBApoVzDHeAQdCG-44g_CWZQzAip4jOEXD49jeabf_tATD4A5EKz8VcPl_h-gG6BjLfBAv--idA8MhE5h-44g_CaJkhc7mMWJpcPMoAw6iibayYVOAkaOiDUnVLNSIjVgBjLfBA557-6V-44g_CaJkhc7mMWJpctjEBuViibayYN_fe2fz8VcPliwYsspBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTPLR-xCdM3b7v4E0kxSnKknuy4JdcupPLR-xC4JdcupPLR-xC4JdcupPLR-xCyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAVFxa15cL05PX-44g_C55JwR90Bx-BuPMoAw6_6zMVyHVU-g8z8VcPlcAVDYBBjLfBAvUQfxxTFsrGd-44g_C55JwR90Bx-BujWlQrz_6zMVyHVU-g8z8VcPluH-79XBjLfBA6DhsWVqqsbRo-44g_CWpRMjBj-sQnmD49jeavjP0fC59bhdDz8VcPl3l1j3uBjLfBAoP3dmjwbJef1-44g_CWpRMjBj-sQnmbTDqEqvjP0fC3GkpAEz8VcPlxNx65qBjLfBAzlcCdPVlhWP5-44g_CaJkhc7lb2RfRPMoAw6iibayYk8m3dnz8VcPlVV_e6DBjLfBAE8_JaU-44g_CaJkhc73gEotdtjEBuViibayYN_fe2fz8VcPlxwoX7kBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,29,40,50,60,71,82,93,103,113,124,134,144,155,166,177,188,199,210,221,231,242,253,264,274,313,324,335,346,357,367",
     "at": [
-     "17-27",
-     "28-38",
-     "39-50",
-     "51-61",
-     "62-72",
-     "85-96",
-     "97-108",
-     "109-119",
-     "120-130",
-     "143-153",
-     "154-164",
-     "165-176",
-     "189-200",
-     "201-212",
-     "213-224",
-     "225-236",
-     "237-248",
-     "249-259",
-     "260-271",
-     "272-283",
-     "335-346",
-     "347-358",
-     "371-382",
-     "383-394"
+     "17-26",
+     "27-36",
+     "37-47",
+     "48-57",
+     "58-67",
+     "79-89",
+     "90-100",
+     "101-110",
+     "111-120",
+     "132-141",
+     "142-151",
+     "152-162",
+     "174-184",
+     "185-195",
+     "196-206",
+     "207-217",
+     "218-228",
+     "229-238",
+     "239-249",
+     "250-260",
+     "310-320",
+     "321-331",
+     "343-353",
+     "354-364"
     ],
     "other": {
-     "ab-3": "73-84,131-142,177-188,284-306,359-370,395-405"
+     "ab-3": "68-78,121-131,163-173,261-281,332-342,365-374"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4",
    "list": {
     "pages": 2
    }
@@ -3191,8 +3191,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3224,8 +3223,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3257,8 +3255,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3290,8 +3287,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3324,8 +3320,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3357,8 +3352,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3390,8 +3384,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3423,8 +3416,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3456,8 +3448,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3489,8 +3480,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3521,8 +3511,7 @@
       "maxMonths": 30
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3554,8 +3543,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3587,8 +3575,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3620,8 +3607,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3653,8 +3639,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3686,8 +3671,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig"
+      "status": "unbekannt",
+      "note": "im Warenkorb nicht buchbar, Anmeldeweg unklar"
      },
      "schedule": {
       "kind": "weekly",
@@ -3719,8 +3704,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3753,8 +3737,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3786,8 +3769,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3819,8 +3801,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3851,8 +3832,7 @@
       "maxMonths": 30
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -3884,8 +3864,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3917,8 +3896,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3950,8 +3928,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -3983,8 +3960,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4016,8 +3992,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "ohne-anmeldung",
-      "note": "Keine Anmeldung nötig"
+      "status": "unbekannt",
+      "note": "im Warenkorb nicht buchbar, Anmeldeweg unklar"
      },
      "schedule": {
       "kind": "weekly",
@@ -4049,8 +4025,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4082,8 +4057,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4115,8 +4089,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4148,8 +4121,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4181,8 +4153,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4214,8 +4185,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4247,8 +4217,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4279,8 +4248,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4312,8 +4280,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4345,8 +4312,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4378,8 +4344,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4411,8 +4376,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4444,8 +4408,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4476,8 +4439,7 @@
       "maxMonths": 24
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4509,8 +4471,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4542,8 +4503,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4576,8 +4536,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "warteliste"
      },
      "schedule": {
       "kind": "weekly",
@@ -4609,8 +4568,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4647,8 +4605,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "dates",
@@ -4679,8 +4636,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben"
+      "status": "frei"
      },
      "schedule": {
       "kind": "weekly",
@@ -4693,69 +4649,69 @@
      }
     }
    ],
-   "inputHash": "5c7e7f538a21b3894c7660a464030c71b52eecdc448a2a2521419c3561597873",
+   "inputHash": "762444dfce443dd996c3ca468f4287912348e66a5b47759863a7d50fc0e7e899",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "d10287ebe77ffbf3",
-    "lines": "WtPlDbwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEcfZF1H3mYsW4cfZF1HBjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEcfZF1HqnN3QQcfZF1HBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEcfZF1HHgD1Z1cfZF1HBjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEcfZF1HFHRbROcfZF1HBjLfBAaOQ8RN-44g_C55JwR9etdE2cbTDqEqVuCj0JBASRGacfZF1HbisQI4cfZF1HBjLfBAGThdzF-44g_C55JwR9etdE2cbTDqEqVuCj0JoWIodacfZF1HNnjnYscfZF1HBjLfBAsEKxkWwuEqVH-44g_CPSqbxptGKjskq3ugtNKYtt7FHVU-g8cfZF1HizAlhRcfZF1HBjLfBAsEKxkWwuEqVH-44g_CPSqbxptGKjsko5UNjxKYtt7FHVU-g8cfZF1HbRBVsrcfZF1HBjLfBAF2PPPrVlhWP5-44g_CPSqbxptGKjsk1R1-n4n3tv3A_z-TSKcfZF1HjOaBwlcfZF1HBjLfBAaEZDI59S52Jc-44g_CPSqbxptGKjskkr8MN9KYtt7FHVU-g8cfZF1Hgl0410cfZF1HBjLfBAA2deE0Wi5fbn-44g_CPSqbxptGKjskWXeR8GKYtt7FTdh40IcfZF1HDU2eI0cfZF1HBjLfBAaEZDI5e3hsMl-44g_CPSqbxptGKjskKu5yQBKYtt7FHVU-g8cfZF1H9jwvWJcfZF1HBjLfBAaEZDI5wbJef1-44g_CPSqbxptGKjskbTDqEqKYtt7FPJzVD6cfZF1HfAh3BYcfZF1HBjLfBAeNUaIF-44g_CPSqbxptGKjskbTDqEqKYtt7Fk2I2FEcfZF1H2ymyu6cfZF1HBjLfBAaEZDI5byq-0M-44g_C9tMBMpAjHyEoVfd4ySKYtt7FHVU-g8cfZF1Ha4MhLPcfZF1HBjLfBA-3jzOs-44g_C9tMBMpAjHyEoiYa80UKYtt7FHVU-g8cfZF1HdqLSXdcfZF1HBjLfBAVtZioyVlhWP5-44g_C9tMBMpAjHyEoWXeR8GKYtt7FDQLyXuqbpL8bdAMswNqbpL8bBjLfBAaEZDI59S52Jc-44g_C9tMBMpAjHyEo7MEdFEKYtt7FHVU-g8cfZF1Hvdz5JgcfZF1HBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodacfZF1HaZsxYLcfZF1HBjLfBAsEKxkWVlhWP5-44g_CWZQzAiDTBkKBq3ugtNKYtt7FHVU-g8cfZF1HAI_0sAcfZF1HBjLfBAsEKxkWwuEqVH-44g_CWZQzAiDTBkKBo5UNjxKYtt7FHVU-g8cfZF1HNpvCUOcfZF1HBjLfBAA2deE0Wi5fbn-44g_CWZQzAiDTBkKBWXeR8GKYtt7FTdh40IcfZF1Hmx4vitcfZF1HBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodacfZF1HtmVUAkcfZF1HBjLfBAHUKes3eAQdCG-44g_CWZQzAiDTBkKBKu5yQBVuCj0Jk2I2FEcfZF1HvmkRXycfZF1HBjLfBAaEZDI5wbJef1-44g_CWZQzAiDTBkKBbTDqEqKYtt7FeNTZEacfZF1H8jPTgLcfZF1HBjLfBASAqgYJmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAsEKxkWVlhWP5-44g_CWpRMjBliVoN8Ay4hszKYtt7FHVU-g8cfZF1HG-dG3wcfZF1HBjLfBAsEKxkWwuEqVH-44g_CWpRMjBliVoN8sFCYQEKYtt7FHVU-g8cfZF1HporvVicfZF1HBjLfBANivc-GQHODsC-44g_CWpRMjBliVoN81R1-n4T-VpKTjjVjImqbpL8bAUFJPtqbpL8bBjLfBAsEKxkWVlhWP5-44g_CWpRMjBliVoN8HnnLsUKYtt7FHVU-g8cfZF1H6eujmLcfZF1HBjLfBAaEZDI5eAQdCG-44g_CWpRMjBliVoN8HnnLsUKYtt7FJBWiLAcfZF1H5OgVYocfZF1HBjLfBAEH2aN9-44g_CWpRMjBliVoN8WXeR8GKYtt7F_S1D8_cfZF1Hlv_5JrcfZF1HBjLfBAsEKxkWwuEqVH-44g_CWpRMjBliVoN8D49jeaKYtt7FHVU-g8cfZF1H4ono-7cfZF1HBjLfBAaEZDI5eAQdCG-44g_CWpRMjBliVoN8D49jeaKYtt7FJBWiLAcfZF1Hdvzy7dcfZF1HBjLfBAaEZDI5wbJef1-44g_CWpRMjBliVoN8Ku5yQBKYtt7Fwd_Jc4cfZF1H6-IRyTcfZF1HBjLfBAaEZDI59S52Jc-44g_CWpRMjBliVoN8JDTl8fKYtt7FHVU-g8cfZF1H-ZNGwtcfZF1HBjLfBAaZsPrrDOuey0-44g_CaJkhc7ezT93Dq3ugtNT-VpKTHVU-g8cfZF1HJ3UJwEcfZF1HBjLfBAA2deE09S52Jc-44g_CaJkhc7ezT93Dq3ugtNKYtt7FVVjvadcfZF1HBGlOkJcfZF1HBjLfBAaEZDI5eAQdCG-44g_CaJkhc7ezT93DPMoAw6KYtt7F5cJ86TcfZF1HKWCoqZcfZF1HBjLfBAeq171WqqsbRo-44g_CaJkhc7ezT93DPMoAw6iibayYTsYzv9cfZF1HYttmzHcfZF1HBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_cfZF1H28cHu4cfZF1HBjLfBAaZsPrrDOuey0-44g_CaJkhc7ezT93DsFCYQET-VpKTHVU-g8cfZF1HtbTqchcfZF1HBjLfBAI893pF-44g_CEphGNzxjaFP1PMoAw6bf_tATHVU-g8cfZF1HT-w5NjcfZF1HBjLfBAsEKxkWwuEqVH-44g_C55JwR99gpjbBHnnLsUbf_tATHVU-g8cfZF1HoN5MuDcfZF1HBjLfBAaEZDI5eAQdCG-44g_C55JwR99gpjbBD49jeabf_tATHVU-g8cfZF1HwAMVevcfZF1HBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEcfZF1HxI_yElcfZF1HBjLfBAaZsPrrDOuey0-44g_CaJkhc75zQO9mq3ugtNT-VpKTHVU-g8cfZF1H2c4KFRcfZF1HBjLfBAb6P69Lo_5p03-44g_CaJkhc75zQO9msFCYQET-VpKTHVU-g8cfZF1H7TJU4_cfZF1HBjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEcfZF1H7y2MOTcfZF1HBjLfBAaFvkKveAQdCG-44g_CWpRMjB76B_z11R1-n4iibayYxMjzWjcfZF1HP4LkercfZF1HBjLfBAeq171WqqsbRo-44g_CaJkhc7mMWJpcPMoAw6iibayYSGR5-QcfZF1HABh1sucfZF1HBjLfBAj3Q7WimBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAESVWcFGtW9_y-44g_CaJkhc7mMWJpcPMoAw6iibayYEbyv5gcfZF1HnRhjI5cfZF1HBjLfBAXJmM4o-44g_CEphGNzmvGR7nPMoAw6LCACjJ_S1D8_cfZF1HLrO5HacfZF1HBjLfBAzlcCdPVlhWP5-44g_CaJkhc7lb2RfRPMoAw6iibayYk8m3dncfZF1HVV_e6DcfZF1HBjLfBAaFvkKveAQdCG-44g_CWpRMjBgzsgyE1R1-n4iibayYxMjzWjcfZF1HC2FKFFcfZF1HBjLfBAKzahPGqqsbRo-44g_CaJkhc7wwSbxvPMoAw6iibayYhNmKDhcfZF1HAEUcSucfZF1HBjLfBAaFvkKveAQdCG-44g_CWpRMjB1FZlfk1R1-n4iibayYxMjzWjcfZF1HKj1H_fcfZF1HBjLfBACKgb5-mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "19,30,41,52,63,74,86,98,110,122,134,146,158,169,181,192,204,216,227,239,251,263,274,286,298,338,350,362,374,386,397,409,421,433,445,457,469,481,493,504,516,527,539,551,562,574,583,586,597,609,621,661,672,684,696,708,720",
+    "lines": "WtPlDbwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAiSvc-c-44g_C55JwR9etdE2cb95VUpVuCj0Jk2I2FEz8VcPl3mYsW4BjLfBA09obcg-44g_C55JwR9etdE2cPMoAw6VuCj0Jk2I2FEfWLFLeqnN3QQBjLfBAiSvc-c-44g_C55JwR9etdE2cjWlQrzVuCj0Jk2I2FEfWLFLeHgD1Z1BjLfBAiSvc-c-44g_C55JwR9etdE2cVBE0P6VuCj0Jk2I2FEz8VcPlFHRbROBjLfBAaOQ8RN-44g_C55JwR9etdE2cbTDqEqVuCj0JBASRGaz8VcPlbisQI4BjLfBAGThdzF-44g_C55JwR9etdE2cbTDqEqVuCj0JoWIodafWLFLeNnjnYsBjLfBAsEKxkWwuEqVH-44g_CPSqbxptGKjskq3ugtNKYtt7FHVU-g8z8VcPlizAlhRBjLfBAsEKxkWwuEqVH-44g_CPSqbxptGKjsko5UNjxKYtt7FHVU-g8fWLFLebRBVsrBjLfBAF2PPPrVlhWP5-44g_CPSqbxptGKjsk1R1-n4n3tv3A_z-TSKz8VcPljOaBwlBjLfBAaEZDI59S52Jc-44g_CPSqbxptGKjskkr8MN9KYtt7FHVU-g8fWLFLegl0410BjLfBAA2deE0Wi5fbn-44g_CPSqbxptGKjskWXeR8GKYtt7FTdh40IfWLFLeDU2eI0BjLfBAaEZDI5e3hsMl-44g_CPSqbxptGKjskKu5yQBKYtt7FHVU-g8fWLFLe9jwvWJBjLfBAaEZDI5wbJef1-44g_CPSqbxptGKjskbTDqEqKYtt7FPJzVD6z8VcPlfAh3BYBjLfBAeNUaIF-44g_CPSqbxptGKjskbTDqEqKYtt7Fk2I2FEz8VcPl2ymyu6BjLfBAaEZDI5byq-0M-44g_C9tMBMpAjHyEoVfd4ySKYtt7FHVU-g8fWLFLea4MhLPBjLfBA-3jzOs-44g_C9tMBMpAjHyEoiYa80UKYtt7FHVU-g8fWLFLedqLSXdBjLfBAVtZioyVlhWP5-44g_C9tMBMpAjHyEoWXeR8GKYtt7FDQLyXuiDUnVLdAMswNBjLfBAaEZDI59S52Jc-44g_C9tMBMpAjHyEo7MEdFEKYtt7FHVU-g8fWLFLevdz5JgBjLfBATzdqaM-44g_C9tMBMpAjHyEoD49jeaKYtt7FoWIodafWLFLeaZsxYLBjLfBAsEKxkWVlhWP5-44g_CWZQzAiDTBkKBq3ugtNKYtt7FHVU-g8fWLFLeAI_0sABjLfBAsEKxkWwuEqVH-44g_CWZQzAiDTBkKBo5UNjxKYtt7FHVU-g8fWLFLeNpvCUOBjLfBAA2deE0Wi5fbn-44g_CWZQzAiDTBkKBWXeR8GKYtt7FTdh40IfWLFLemx4vitBjLfBAz1gnIa-44g_CWZQzAiDTBkKBWXeR8GVuCj0JoWIodaz8VcPltmVUAkBjLfBAHUKes3eAQdCG-44g_CWZQzAiDTBkKBKu5yQBVuCj0Jk2I2FEz8VcPlvmkRXyBjLfBAaEZDI5wbJef1-44g_CWZQzAiDTBkKBbTDqEqKYtt7FeNTZEaz8VcPl8jPTgLBjLfBASAqgYJmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAsEKxkWVlhWP5-44g_CWpRMjBliVoN8Ay4hszKYtt7FHVU-g8z8VcPlG-dG3wBjLfBAsEKxkWwuEqVH-44g_CWpRMjBliVoN8sFCYQEKYtt7FHVU-g8z8VcPlporvViBjLfBANivc-GQHODsC-44g_CWpRMjBliVoN81R1-n4T-VpKTjjVjImiDUnVLAUFJPtBjLfBAsEKxkWVlhWP5-44g_CWpRMjBliVoN8HnnLsUKYtt7FHVU-g8fWLFLe6eujmLBjLfBAaEZDI5eAQdCG-44g_CWpRMjBliVoN8HnnLsUKYtt7FJBWiLAz8VcPl5OgVYoBjLfBAEH2aN9-44g_CWpRMjBliVoN8WXeR8GKYtt7F_S1D8_z8VcPllv_5JrBjLfBAsEKxkWwuEqVH-44g_CWpRMjBliVoN8D49jeaKYtt7FHVU-g8fWLFLe4ono-7BjLfBAaEZDI5eAQdCG-44g_CWpRMjBliVoN8D49jeaKYtt7FJBWiLAfWLFLedvzy7dBjLfBAaEZDI5wbJef1-44g_CWpRMjBliVoN8Ku5yQBKYtt7Fwd_Jc4z8VcPl6-IRyTBjLfBAaEZDI59S52Jc-44g_CWpRMjBliVoN8JDTl8fKYtt7FHVU-g8z8VcPl-ZNGwtBjLfBAaZsPrrDOuey0-44g_CaJkhc7ezT93Dq3ugtNT-VpKTHVU-g8fWLFLeJ3UJwEBjLfBAA2deE09S52Jc-44g_CaJkhc7ezT93Dq3ugtNKYtt7FVVjvadz8VcPlBGlOkJBjLfBAaEZDI5eAQdCG-44g_CaJkhc7ezT93DPMoAw6KYtt7F5cJ86Tz8VcPlKWCoqZBjLfBAeq171WqqsbRo-44g_CaJkhc7ezT93DPMoAw6iibayYTsYzv9z8VcPlYttmzHBjLfBAsfSgT5-44g_CaJkhc7ezT93Do5UNjxKYtt7F_S1D8_z8VcPl28cHu4BjLfBAaZsPrrDOuey0-44g_CaJkhc7ezT93DsFCYQET-VpKTHVU-g8fWLFLetbTqchBjLfBAI893pF-44g_CEphGNzxjaFP1PMoAw6bf_tATHVU-g8fWLFLeT-w5NjBjLfBAsEKxkWwuEqVH-44g_C55JwR99gpjbBHnnLsUbf_tATHVU-g8z8VcPloN5MuDBjLfBAaEZDI5eAQdCG-44g_C55JwR99gpjbBD49jeabf_tATHVU-g8fWLFLewAMVevBjLfBAQ1RV37-44g_C9tMBMpzNGJRzq3ugtNVuCj0Jk2I2FEz8VcPlxI_yElBjLfBAaZsPrrDOuey0-44g_CaJkhc75zQO9mq3ugtNT-VpKTHVU-g8fWLFLe2c4KFRBjLfBAb6P69Lo_5p03-44g_CaJkhc75zQO9msFCYQET-VpKTHVU-g8fWLFLe7TJU4_BjLfBA40VV5c-44g_CWpRMjB76B_z1PMoAw6bf_tATk2I2FEfWLFLe7y2MOTBjLfBAaFvkKveAQdCG-44g_CWpRMjB76B_z11R1-n4iibayYxMjzWjz8VcPlP4LkerBjLfBAeq171WqqsbRo-44g_CaJkhc7mMWJpcPMoAw6iibayYSGR5-QfWLFLeABh1suBjLfBAj3Q7WimBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnhPzELTwB7KFTPagJmddM3b7v4E0kxSnKknuy4JdcupPagJmd4JdcupPagJmd4JdcupPagJmdyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAESVWcFGtW9_y-44g_CaJkhc7mMWJpcPMoAw6iibayYEbyv5gz8VcPlnRhjI5BjLfBAXJmM4o-44g_CEphGNzmvGR7nPMoAw6LCACjJ_S1D8_z8VcPlLrO5HaBjLfBAzlcCdPVlhWP5-44g_CaJkhc7lb2RfRPMoAw6iibayYk8m3dnz8VcPlVV_e6DBjLfBAaFvkKveAQdCG-44g_CWpRMjBgzsgyE1R1-n4iibayYxMjzWjz8VcPlC2FKFFBjLfBAKzahPGqqsbRo-44g_CaJkhc7wwSbxvPMoAw6iibayYhNmKDhz8VcPlAEUcSuBjLfBAaFvkKveAQdCG-44g_CWpRMjB1FZlfk1R1-n4iibayYxMjzWjz8VcPlKj1H_fBjLfBACKgb5-mBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,29,39,49,59,69,80,91,102,113,124,135,146,156,167,177,188,199,209,220,231,242,252,263,274,313,324,335,346,357,367,378,389,400,411,422,433,444,455,465,476,486,497,508,518,529,537,540,550,561,572,611,621,632,643,654,665",
     "at": [
-     "17-27",
-     "28-38",
-     "39-49",
-     "50-60",
-     "61-71",
-     "72-82",
-     "83-94",
-     "95-106",
-     "107-118",
-     "119-130",
-     "131-142",
-     "143-154",
-     "155-166",
-     "178-189",
-     "190-200",
-     "201-212",
-     "213-224",
-     "225-235",
-     "236-247",
-     "248-259",
-     "260-271",
-     "283-294",
-     "295-306",
-     "335-346",
-     "347-358",
-     "359-370",
-     "371-382",
-     "383-394",
-     "406-417",
-     "418-429",
-     "430-441",
-     "442-453",
-     "454-465",
-     "466-477",
-     "478-489",
-     "502-512",
-     "513-524",
-     "536-547",
-     "548-559",
-     "560-570",
-     "571-582",
-     "583-594",
-     "595-605",
-     "606-617,693-704,717-728",
-     "681-692",
-     "670-680"
+     "17-25",
+     "27-35",
+     "37-45",
+     "47-55",
+     "57-65",
+     "67-75",
+     "77-86",
+     "88-97",
+     "99-108",
+     "110-119",
+     "121-130",
+     "132-141",
+     "143-152",
+     "164-173",
+     "175-184",
+     "185-194",
+     "196-205",
+     "207-215",
+     "217-226",
+     "228-237",
+     "239-248",
+     "260-269",
+     "271-280",
+     "310-319",
+     "321-330",
+     "332-341",
+     "343-352",
+     "354-363",
+     "375-384",
+     "386-395",
+     "397-406",
+     "408-417",
+     "419-428",
+     "430-439",
+     "441-450",
+     "463-471",
+     "473-482",
+     "494-503",
+     "505-514",
+     "516-524",
+     "526-535",
+     "537-546",
+     "548-556",
+     "558-567,640-649,662-671",
+     "629-638",
+     "619-627"
     ],
     "other": {
-     "ab-3": "167-177,272-282,395-405,490-501,525-535,618-629,658-669,705-716"
+     "ab-3": "154-162,250-258,365-373,452-461,484-492,569-578,608-617,651-660"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4",
    "list": {
     "pages": 3
    }
@@ -4781,8 +4737,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -4813,8 +4769,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -4845,8 +4801,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -4877,8 +4833,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -4909,8 +4865,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "warteliste",
+      "note": "ausgebucht, Warteliste im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -4941,8 +4897,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -4973,8 +4929,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -5005,8 +4961,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt"
+      "status": "frei",
+      "note": "buchbar im Warenkorb"
      },
      "schedule": {
       "kind": "weekly",
@@ -5019,31 +4975,31 @@
      }
     }
    ],
-   "inputHash": "b70110493f8517259f71a56f22b00e1995d81f2ac7c2d0e35aa84b4d7caa8d4e",
+   "inputHash": "4e1e5371b786625ae80cd0da3d3717b02c3d84fb5f48e790bcdc6e661eeed3af",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "815168eed7059e88",
-    "lines": "SZxehzwB7KFTODQlbudM3b7v4E0kxSnKknuy4JdcupODQlbu4JdcupODQlbuyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAGsWvEQ-44g_CWZQzAiVZLRQHWXeR8GaXIxUcLaZ_P7cfZF1HMVAsL3cfZF1HBjLfBAMi44F_-44g_CWZQzAiVZLRQHKu5yQBaXIxUcLaZ_P7cfZF1HKF4Me9cfZF1HBjLfBA6aQWrl-44g_CWZQzAiVZLRQHKu5yQBaXIxUc6DZPfYcfZF1HR3rah1cfZF1HBjLfBAYZ3Ob0-44g_CWZQzAiVZLRQHJDTl8faXIxUc6DZPfYcfZF1H2FVAWwcfZF1HBjLfBA0yNtvO-44g_CWZQzAiVZLRQHcbAF4YaXIxUc6DZPfYcfZF1HAkJERbcfZF1HBjLfBAGyhk9H-44g_CWpRMjBJLc_TbKu5yQBaXIxUcy6rwSWcfZF1HUsTPr4cfZF1HBjLfBAyyrE0H-44g_CWpRMjBJLc_TbJDTl8faXIxUcy6rwSWcfZF1Hrfd--AcfZF1HBjLfBAyyrE0H-44g_CWpRMjBJLc_TbcbAF4YaXIxUcy6rwSWcfZF1Hvv0MbKcfZF1HBjLfBAGLCu9y-44g_CaJkhc7FLJMdb3mLRGAaXIxUcLaZ_P7cfZF1HanlMGBcfZF1HBjLfBAFAY6Tb-44g_CaJkhc7FLJMdbHnnLsUaXIxUcLaZ_P7cfZF1HI4IIV4cfZF1HBjLfBAGLCu9y-44g_CaJkhc7FLJMdb7MEdFEaXIxUcLaZ_P7cfZF1HVWjVKOcfZF1HBjLfBAGsWvEQ-44g_CaJkhc7FLJMdbbTDqEqaXIxUcLaZ_P7cfZF1HIMv1yUcfZF1HBjLfBA0yNtvO-44g_CaJkhc7FLJMdbiQCBxvaXIxUcLaZ_P7cfZF1HqBkUXbcfZF1HBjLfBAbli3mU-44g_CEphGNzZuTSd_b95VUpaXIxUc6DZPfYcfZF1HFz4oR9cfZF1HBjLfBAbli3mU-44g_CEphGNzZuTSd_Ay4hszaXIxUc6DZPfYcfZF1H_0lfV3cfZF1HBjLfBAoegC_0-44g_CEphGNzZuTSd_o5UNjxaXIxUc6DZPfYcfZF1HCtV2AscfZF1HBjLfBA0yNtvO-44g_C9tMBMpAjHyEouw-vYGKYtt7F8BixvRcfZF1H5kXok0cfZF1HBjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "19,30,41,52,63,74,85,96,107,118,129,140,151,162,173,184,195",
+    "lines": "SZxehzwB7KFTODQlbudM3b7v4E0kxSnKknuy4JdcupODQlbu4JdcupODQlbuyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAGsWvEQ-44g_CWZQzAiVZLRQHWXeR8GaXIxUcLaZ_P7fWLFLeMVAsL3BjLfBAMi44F_-44g_CWZQzAiVZLRQHKu5yQBaXIxUcLaZ_P7fWLFLeKF4Me9BjLfBA6aQWrl-44g_CWZQzAiVZLRQHKu5yQBaXIxUc6DZPfYfWLFLeR3rah1BjLfBAYZ3Ob0-44g_CWZQzAiVZLRQHJDTl8faXIxUc6DZPfYfWLFLe2FVAWwBjLfBA0yNtvO-44g_CWZQzAiVZLRQHcbAF4YaXIxUc6DZPfYfWLFLeAkJERbBjLfBAGyhk9H-44g_CWpRMjBJLc_TbKu5yQBaXIxUcy6rwSWfWLFLeUsTPr4BjLfBAyyrE0H-44g_CWpRMjBJLc_TbJDTl8faXIxUcy6rwSWfWLFLerfd--ABjLfBAyyrE0H-44g_CWpRMjBJLc_TbcbAF4YaXIxUcy6rwSWfWLFLevv0MbKBjLfBAGLCu9y-44g_CaJkhc7FLJMdb3mLRGAaXIxUcLaZ_P7z8VcPlanlMGBBjLfBAFAY6Tb-44g_CaJkhc7FLJMdbHnnLsUaXIxUcLaZ_P7z8VcPlI4IIV4BjLfBAGLCu9y-44g_CaJkhc7FLJMdb7MEdFEaXIxUcLaZ_P7z8VcPlVWjVKOBjLfBAGsWvEQ-44g_CaJkhc7FLJMdbbTDqEqaXIxUcLaZ_P7fWLFLeIMv1yUBjLfBA0yNtvO-44g_CaJkhc7FLJMdbiQCBxvaXIxUcLaZ_P7fWLFLeqBkUXbBjLfBAbli3mU-44g_CEphGNzZuTSd_b95VUpaXIxUc6DZPfYfWLFLeFz4oR9BjLfBAbli3mU-44g_CEphGNzZuTSd_Ay4hszaXIxUc6DZPfYfWLFLe_0lfV3BjLfBAoegC_0-44g_CEphGNzZuTSd_o5UNjxaXIxUc6DZPfYfWLFLeCtV2AsBjLfBA0yNtvO-44g_C9tMBMpAjHyEouw-vYGKYtt7F8BixvRfWLFLe5kXok0BjLfBAmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,29,39,49,59,69,79,89,99,109,119,129,139,149,159,169,179",
     "at": [
-     "39-49",
-     "50-60",
-     "72-82",
-     "83-93",
-     "94-104",
-     "105-115",
-     "116-126",
-     "127-137"
+     "37-46",
+     "47-56",
+     "67-76",
+     "77-86",
+     "87-96",
+     "97-106",
+     "107-116",
+     "117-126"
     ],
     "other": {
-     "ab-3": "17-38,61-71,138-203"
+     "ab-3": "17-36,57-66,127-186"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4"
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4"
   },
   "seite:https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen": {
    "events": [
@@ -5068,7 +5024,7 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5099,10 +5055,10 @@
      "category": "krabbel-spielgruppen",
      "age": {
       "minMonths": 12,
-      "maxMonths": 18
+      "maxMonths": 15
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5135,7 +5091,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5168,8 +5124,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb auf der Website"
+      "status": "warteliste",
+      "note": "Warteliste über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -5201,8 +5157,8 @@
       "maxMonths": 12
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb auf der Website"
+      "status": "warteliste",
+      "note": "Warteliste über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -5234,8 +5190,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb auf der Website"
+      "status": "warteliste",
+      "note": "Warteliste über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -5267,7 +5223,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5300,7 +5256,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5333,7 +5289,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5366,7 +5322,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5399,7 +5355,7 @@
       "maxMonths": 6
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5432,8 +5388,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb auf der Website"
+      "status": "warteliste",
+      "note": "Warteliste über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -5465,7 +5421,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5498,7 +5454,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5531,7 +5487,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5564,8 +5520,8 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb auf der Website"
+      "status": "warteliste",
+      "note": "Warteliste über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -5597,7 +5553,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5626,8 +5582,8 @@
      "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
      "category": "treffs-cafes",
      "availability": {
-      "status": "unbekannt",
-      "note": "Anmeldung über den Warenkorb auf der Website"
+      "status": "warteliste",
+      "note": "Warteliste über den Warenkorb auf der Website"
      },
      "schedule": {
       "kind": "weekly",
@@ -5659,7 +5615,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5692,7 +5648,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5725,7 +5681,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5758,7 +5714,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5791,7 +5747,7 @@
       "maxMonths": 36
      },
      "availability": {
-      "status": "unbekannt",
+      "status": "frei",
       "note": "Anmeldung über den Warenkorb auf der Website"
      },
      "schedule": {
@@ -5805,46 +5761,46 @@
      }
     }
    ],
-   "inputHash": "c04dec36cf5042dbbfa60e1f13e3ef8da0541787c2d06b03a3fb795dc523b930",
+   "inputHash": "1fbdf6b055a7f368c6cfc310f79701f07cdc2929c8dca62366477bdcb19b5178",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-30T09:47:04+01:00",
-   "changedAt": "2026-12-28T23:04:11+01:00",
+   "checkedAt": "2026-12-30T13:01:31+01:00",
+   "changedAt": "2026-12-30T13:01:31+01:00",
    "read": {
-    "whole": "2026-12-28T23:04:11+01:00",
+    "whole": "2026-12-30T13:01:31+01:00",
     "excerpt": "ba6c1ad9a9402e11",
-    "lines": "w9mhEuwB7KFTt3utmSdM3b7v4E0kxSnKknuy4Jdcupt3utmS4Jdcupt3utmSyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEcfZF1HUlaOVycfZF1HBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEcfZF1HkP---XcfZF1HBjLfBATXc2_Lp58Vk_-44g_C9tMBMpAjHyEoHnnLsUKYtt7FN_fe2fcfZF1HqWBuricfZF1HBjLfBANJ4DIc-44g_C9tMBMpAjHyEobTDqEqKYtt7FN_fe2fcfZF1HDmznNecfZF1HBjLfBAVD2LHGVlhWP5-44g_CWZQzAiDTBkKBVImOzBr_vPzY_z-TSKcfZF1HWdJ-VAcfZF1HBjLfBAgL7g_HtMaNO3-44g_CWZQzAiDTBkKBjWlQrzKYtt7FTdh40IcfZF1HkXpC85cfZF1HBjLfBAk5FMZwPqTgTS-44g_CWZQzAiDTBkKBtjEBuVKYtt7FtDiuiTcfZF1HK0A8MZcfZF1HBjLfBAu5lORUJmRQ_p-44g_CWZQzAiDTBkKBWXeR8GKYtt7FtDiuiTcfZF1HCteyoOcfZF1HBjLfBAVk1wLKJmRQ_p-44g_CWpRMjBliVoN8q3ugtNKYtt7FtDiuiTcfZF1HX6qs72cfZF1HBjLfBAVD2LHGVlhWP5-44g_CWpRMjBliVoN8q3ugtNr_vPzY_z-TSKcfZF1H1fVCJecfZF1HBjLfBA_mDRN1JmRQ_p-44g_CWpRMjBliVoN8o5UNjxKYtt7FtDiuiTcfZF1HxUGD-WcfZF1HBjLfBAVD2LHGwbJef1-44g_CWpRMjBliVoN8jWlQrzr_vPzY_z-TSKcfZF1HBNzRXBcfZF1HBjLfBAkcyC-kkifkoh-44g_CWpRMjBliVoN8KMJf6vKYtt7FtDiuiTcfZF1Hjku7XucfZF1HBjLfBATXc2_LVlhWP5-44g_CWpRMjBliVoN8bTDqEqaXIxUc_z-TSKcfZF1H8aSldUcfZF1HBjLfBAo-VbBP-44g_CaJkhc7ezT93DPMoAw6KYtt7FN_fe2fcfZF1Hc-IE4CcfZF1HBjLfBA2iO_e_ax2SbH-44g_CaJkhc7ezT93Do5UNjxaXIxUc_z-TSKcfZF1H69vMz6cfZF1HBjLfBA8UjwXR8uqOib-44g_CWZQzAijxquEID49jeaVuCj0JT0XtgacfZF1HCa1u0-cfZF1HBjLfBAv19JBP8uqOib-44g_CWZQzAijxquEIJDTl8fVuCj0JtDiuiTcfZF1HGuKyFucfZF1HBjLfBA8UjwXRVlhWP5-44g_CWpRMjBjU8jWyjWlQrzVuCj0J59bhdDcfZF1HcgMSKRcfZF1HBjLfBAqffiaAhaUw_b-44g_CaJkhc7mMWJpcPMoAw6tb31c7tDiuiTcfZF1HINJ9A_cfZF1HBjLfBATXc2_LVlhWP5-44g_CWZQzAiqV_Y7OjWlQrzbf_tAT_z-TSKcfZF1HWfdRtacfZF1HBjLfBATXc2_LVlhWP5-44g_CWpRMjBj-sQnmHnnLsUbf_tAT_z-TSKcfZF1HQhwo0XcfZF1HBjLfBATVtY-iVlhWP5-44g_CWpRMjBj-sQnmD49jea_6zMVytDiuiTcfZF1H5Eh-rhcfZF1HBjLfBAnTwI1S9aXS9q-44g_CaJkhc7lb2RfRHnnLsUJL4WNKtDiuiTcfZF1HseACT5cfZF1HBjLfBAadnqyL-XjnPv-44g_CWZQzAitGMJgHWXeR8GLCACjJ_z-TSKcfZF1H_9VbzrcfZF1HBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTt3utmSdM3b7v4E0kxSnKknuy4Jdcupt3utmS4Jdcupt3utmS4Jdcupt3utmSyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAUAMyVl-XjnPv-44g_C55JwR9J_XR3fPMoAw6tb31c74gcRMccfZF1HQSYFEycfZF1HBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
-    "days": "19,30,42,53,65,77,89,101,113,125,137,149,161,173,184,196,208,220,232,241,244,256,268,280,292,304,344",
+    "lines": "w9mhEuwB7KFTt3utmSdM3b7v4E0kxSnKknuy4Jdcupt3utmS4Jdcupt3utmSyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSALz6seb-44g_CPSqbxptGKjskjWlQrzKYtt7Fk2I2FEz8VcPlUlaOVyBjLfBAFfbWHC-44g_CPSqbxptGKjsktjEBuVKYtt7Fk2I2FEz8VcPlkP---XBjLfBATXc2_Lp58Vk_-44g_C9tMBMpAjHyEoHnnLsUKYtt7FN_fe2fz8VcPlqWBuriBjLfBANJ4DIc-44g_C9tMBMpAjHyEobTDqEqKYtt7FN_fe2fz8VcPlDmznNeBjLfBAVD2LHGVlhWP5-44g_CWZQzAiDTBkKBVImOzBr_vPzY_z-TSKz8VcPlWdJ-VABjLfBAgL7g_HtMaNO3-44g_CWZQzAiDTBkKBjWlQrzKYtt7FTdh40IfWLFLekXpC85BjLfBAk5FMZwPqTgTS-44g_CWZQzAiDTBkKBtjEBuVKYtt7FtDiuiTfWLFLeK0A8MZBjLfBAu5lORUJmRQ_p-44g_CWZQzAiDTBkKBWXeR8GKYtt7FtDiuiTfWLFLeCteyoOBjLfBAVk1wLKJmRQ_p-44g_CWpRMjBliVoN8q3ugtNKYtt7FtDiuiTz8VcPlX6qs72BjLfBAVD2LHGVlhWP5-44g_CWpRMjBliVoN8q3ugtNr_vPzY_z-TSKz8VcPl1fVCJeBjLfBA_mDRN1JmRQ_p-44g_CWpRMjBliVoN8o5UNjxKYtt7FtDiuiTz8VcPlxUGD-WBjLfBAVD2LHGwbJef1-44g_CWpRMjBliVoN8jWlQrzr_vPzY_z-TSKz8VcPlBNzRXBBjLfBAkcyC-kkifkoh-44g_CWpRMjBliVoN8KMJf6vKYtt7FtDiuiTz8VcPljku7XuBjLfBATXc2_LVlhWP5-44g_CWpRMjBliVoN8bTDqEqaXIxUc_z-TSKfWLFLe8aSldUBjLfBAo-VbBP-44g_CaJkhc7ezT93DPMoAw6KYtt7FN_fe2fz8VcPlc-IE4CBjLfBA2iO_e_ax2SbH-44g_CaJkhc7ezT93Do5UNjxaXIxUc_z-TSKz8VcPl69vMz6BjLfBA8UjwXR8uqOib-44g_CWZQzAijxquEID49jeaVuCj0JT0Xtgaz8VcPlCa1u0-BjLfBAv19JBP8uqOib-44g_CWZQzAijxquEIJDTl8fVuCj0JtDiuiTfWLFLeGuKyFuBjLfBA8UjwXRVlhWP5-44g_CWpRMjBjU8jWyjWlQrzVuCj0J59bhdDz8VcPlcgMSKRBjLfBAqffiaAhaUw_b-44g_CaJkhc7mMWJpcPMoAw6tb31c7tDiuiTfWLFLeINJ9A_BjLfBATXc2_LVlhWP5-44g_CWZQzAiqV_Y7OjWlQrzbf_tAT_z-TSKz8VcPlWfdRtaBjLfBATXc2_LVlhWP5-44g_CWpRMjBj-sQnmHnnLsUbf_tAT_z-TSKz8VcPlQhwo0XBjLfBATVtY-iVlhWP5-44g_CWpRMjBj-sQnmD49jea_6zMVytDiuiTz8VcPl5Eh-rhBjLfBAnTwI1S9aXS9q-44g_CaJkhc7lb2RfRHnnLsUJL4WNKtDiuiTz8VcPlseACT5BjLfBAadnqyL-XjnPv-44g_CWZQzAitGMJgHWXeR8GLCACjJ_z-TSKz8VcPl_9VbzrBjLfBABqPUIXmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSnJHoWFpwB7KFTt3utmSdM3b7v4E0kxSnKknuy4Jdcupt3utmS4Jdcupt3utmS4Jdcupt3utmSyRWR9j2zaJrXq8r8gtkTWILTMPslkSMYylSAUAMyVl-XjnPv-44g_C55JwR9J_XR3fPMoAw6tb31c74gcRMcz8VcPlQSYFEyBjLfBAIDF89bmBqVQEDPSscbOJgvlLoymjImMZIYRFzalhkC1t424cVLBRJpZB9pSn",
+    "days": "19,29,40,50,61,72,83,94,105,116,127,138,149,160,170,181,192,203,214,222,225,236,247,258,269,280,319",
     "at": [
-     "17-27",
-     "28-38",
-     "62-73",
-     "74-85",
-     "86-97",
-     "98-109",
-     "110-121",
-     "122-133",
-     "134-145",
-     "146-157",
-     "158-169",
-     "170-181",
-     "182-192",
-     "193-204",
-     "205-216",
-     "217-228",
-     "229-240",
-     "241-252",
-     "253-264",
-     "265-276",
-     "277-288",
-     "301-312",
-     "341-352"
+     "17-25",
+     "27-35",
+     "58-67",
+     "69-78",
+     "80-89",
+     "91-100",
+     "102-111",
+     "113-122",
+     "124-133",
+     "135-144",
+     "146-155",
+     "157-166",
+     "168-176",
+     "178-187",
+     "189-198",
+     "200-209",
+     "211-220",
+     "222-231",
+     "233-242",
+     "244-253",
+     "255-264",
+     "277-286",
+     "316-325"
     ],
     "other": {
-     "ab-3": "39-61,289-300"
+     "ab-3": "37-57,266-276"
     }
    },
-   "partsHash": "21cfe3786578e02298e8b4482e38581ee403be67f1db796d2c1c04be5e0588d4",
+   "partsHash": "6c190508e4f8c00c0dc8ed82f86faa9951737fc5db6b73c5ac8b256dbbad44b4",
    "list": {
     "pages": 2
    }

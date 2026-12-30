@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:00:25+01:00",
+  "generatedAt": "2026-12-30T13:10:57+01:00",
   "horizon": {
     "from": "2026-12-30",
     "to": "2027-12-30"
@@ -23422,9 +23422,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -23465,9 +23465,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -23542,9 +23542,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -23613,9 +23613,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -23683,9 +23682,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -23749,9 +23748,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -23819,9 +23817,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -23889,9 +23886,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -23959,9 +23955,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24021,9 +24016,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24091,9 +24085,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24161,9 +24154,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24231,9 +24223,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24301,9 +24292,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24371,9 +24361,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24441,9 +24430,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24511,9 +24499,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24582,9 +24569,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24636,9 +24622,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24686,9 +24671,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -24736,9 +24720,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -24789,9 +24773,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -24857,9 +24841,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -24898,9 +24882,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -25006,9 +24990,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -25081,9 +25065,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -25147,18 +25131,18 @@
       "providerId": "efa-duesseldorf",
       "venueId": "efa-duesseldorf",
       "title": "DELFI (Babys Mai–Juli 2026), Fr 11:15",
-      "summary": "Gruppe für Eltern mit Babys, die nach Geburtsmonaten zusammengestellt ist. Laut Liste ohne Anmeldung.",
+      "summary": "Gruppe für Eltern mit Babys, die nach Geburtsmonaten zusammengestellt ist.",
       "category": "babykurse",
       "topics": [
         "eltern-kind-gruppe"
       ],
       "format": "kurs",
-      "registration": "ohne-anmeldung",
+      "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "ohne-anmeldung",
-        "note": "Listenhinweis „keine Anmeldung“",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "unbekannt",
+        "note": "Buchung im Warenkorb derzeit nicht möglich",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -25231,9 +25215,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -25306,9 +25290,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -25377,9 +25361,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -25449,9 +25433,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -25499,9 +25483,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -25548,9 +25532,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -25613,9 +25597,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -25686,9 +25670,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -25759,9 +25743,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -25832,9 +25816,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -25905,9 +25889,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -25978,9 +25962,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -26047,9 +26031,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -26161,9 +26145,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26211,9 +26195,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26316,9 +26300,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -26358,9 +26342,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26428,9 +26412,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26498,9 +26482,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26568,9 +26552,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26638,9 +26622,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Warteliste über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -26709,9 +26693,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -26770,9 +26754,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26821,9 +26805,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26872,9 +26856,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -26925,9 +26909,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -26971,9 +26955,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -27040,9 +27024,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -27105,9 +27089,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -27171,9 +27155,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -27241,9 +27225,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -27307,9 +27291,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -27352,9 +27336,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -27426,9 +27410,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Warteliste über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -27492,9 +27476,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -27606,9 +27589,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -27727,9 +27710,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -27850,9 +27833,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -27971,9 +27954,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Warteliste über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -28009,9 +27992,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -28074,9 +28057,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -28143,9 +28125,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -28212,9 +28193,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -28282,9 +28262,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -28352,9 +28332,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -28428,9 +28408,9 @@
       "registration": "ohne-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "ohne-anmeldung",
-        "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "unbekannt",
+        "note": "im Warenkorb nicht buchbar, Anmeldeweg unklar",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -28477,9 +28457,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -28531,9 +28511,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -28584,9 +28564,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -28646,9 +28626,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -28704,9 +28684,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -28769,9 +28748,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -28870,9 +28849,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -28940,9 +28919,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -28972,9 +28951,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29041,9 +29020,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29110,9 +29089,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29175,9 +29154,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29244,9 +29223,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29293,9 +29272,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29362,9 +29341,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29419,9 +29398,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -29485,9 +29464,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -29555,9 +29534,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -29624,9 +29603,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -29685,9 +29664,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -29760,9 +29739,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -29835,9 +29814,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -29904,9 +29883,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -29974,9 +29953,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -30029,9 +30008,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -30100,9 +30079,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -30170,9 +30149,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -30236,9 +30215,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -30302,9 +30281,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -30368,9 +30347,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe steht in der Liste nicht",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Buchung über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/treffen-fuer-muetter-und-vaeter-mit-babys",
@@ -30434,9 +30413,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe fehlt im Text",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar (Warenkorb)",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/musik-und-tanz-mit-kindern",
@@ -30484,9 +30463,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -30548,9 +30527,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -30612,9 +30591,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Warteliste über den Warenkorb auf der Website",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -30688,9 +30667,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -30758,9 +30737,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -30804,9 +30783,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -30870,9 +30848,9 @@
       "registration": "ohne-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "ohne-anmeldung",
-        "note": "Keine Anmeldung nötig",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "unbekannt",
+        "note": "im Warenkorb nicht buchbar, Anmeldeweg unklar",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -30940,9 +30918,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31010,9 +30988,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31080,9 +31058,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "Ausgebucht, Warteliste über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31146,9 +31124,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31211,9 +31189,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "buchbar im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -31286,9 +31264,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/familie-werden/pekip-delfi-eltern-baby-gruppen",
@@ -31362,9 +31340,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31432,9 +31410,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31497,9 +31475,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "note": "Anmeldung über den Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/spielgruppen",
@@ -31555,9 +31533,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -31621,9 +31599,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
+        "status": "frei",
         "note": "Anmeldung über den Warenkorb auf der Website",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/japanische-spanische-italienische-spielgruppen",
@@ -31687,9 +31665,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -31729,9 +31706,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -31799,9 +31775,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -31869,9 +31844,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -31939,9 +31913,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32009,9 +31982,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32079,9 +32051,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32141,9 +32112,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32211,9 +32181,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32281,9 +32250,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "frei",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32351,9 +32319,8 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Anmeldung über den Warenkorb; Platzzahl nicht angegeben",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/bewegungsspiele-und-turnmaeuse",
@@ -32420,9 +32387,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
@@ -32493,9 +32460,9 @@
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
       "availability": {
-        "status": "unbekannt",
-        "note": "Buchung über den Warenkorb auf der Website; Platzangabe nicht angezeigt",
-        "checkedAt": "2026-12-30T09:47:04+01:00"
+        "status": "warteliste",
+        "note": "ausgebucht, Warteliste im Warenkorb",
+        "checkedAt": "2026-12-30T13:01:31+01:00"
       },
       "url": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
       "sourceUrl": "https://www.efa-duesseldorf.de/kurse/mit-kindern-leben/wasserspass-mit-kindern",
