@@ -1,6 +1,6 @@
 # Plan 0094 – Link-Vorschau: neue Tagline statt „in Nürnberg“
 
-Status: Review eingearbeitet
+Status: abgeschlossen, live seit b3d7721 (2026-12-30)
 
 ## Anlass
 
