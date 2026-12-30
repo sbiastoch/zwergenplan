@@ -14,6 +14,8 @@ Endgültige Fassung (Anleitung `363563f7396d`):
 | sonnet (low) | 0, 0, 0 | 3, 4, 2 |
 | sonnet (medium) | 0, 0, 0 | 3, 2, 3 |
 
+Nachgemessen nach der letzten Änderung an der Belegprüfung (`501edce38fd6`; seitdem steckt auch `ADMISSION_EPOCH` im Hash, die Anleitung ist dieselbe): opus (low), zwei Läufe, falsch 0 und 0, übersehen 2 und 3.
+
 - **Offener Fall**, hier als Fehler gezählt: ein Spiel- und Grillabend „für Menschen aus dem Stadtteil“, die Seite nennt keine Kinder. Die erste Fassung (`497b5a597991`) nahm ihn auf, Opus in einem von drei Läufen, Sonnet in jedem. Seit der Code zu jedem `neu` eine Zeile verlangt, die ein Kind nennt, bleibt er draußen. Diese Regel entstand mit Blick auf den Fall; für ihn ist die Zahl also kein unabhängiger Beleg.
 - **Übersehen**, bei Opus jedes Mal dieselben drei: ein Laternenfest, dessen Zeilen kein Kind nennen (Preis der neuen Regel), „von 930-11.00“, das die Belegprüfung nicht liest, und ein „Samstags“-Frühstück, von dessen Tagen einer ein Donnerstag ist. In der ersten Fassung waren es 1 bis 2.
 
@@ -54,3 +56,6 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2026-12-30 | uebung | `363563f7396d` | sonnet (medium) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.12 $ | 20 s |
 | 2026-12-30 | pruefung | `363563f7396d` | sonnet (medium) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.22 $ | 33 s |
 | 2026-12-30 | pruefung | `363563f7396d` | sonnet (medium) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.22 $ | 32 s |
+| 2026-12-30 | uebung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.18 $ | 17 s |
+| 2026-12-30 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.32 $ | 28 s |
+| 2026-12-30 | pruefung | `501edce38fd6` | opus (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.32 $ | 28 s |

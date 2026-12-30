@@ -1,6 +1,6 @@
 /**
  * Aufnahme-Richter (Plan 0095), rein: Welche Angebote einer neu gefundenen Seite kommen in den Bestand? Er urteilt je
- * Angebot; ein `neu` gilt nur, wenn die Zeilen, die er nennt, Tag und Beginn wirklich enthalten. Im Zweifel bleibt ein
+ * Angebot; ein `neu` gilt nur, wenn die Zeilen, die er nennt, Tag, Beginn und ein Kind wirklich enthalten. Im Zweifel bleibt ein
  * Angebot draußen, anders als beim Richter des ID-Gates (`judge.ts`), der im Zweifel den alten Stand hält.
  */
 import { z } from "zod";
@@ -11,7 +11,15 @@ import { numbersIn, parseRanges } from "./lines.ts";
 import { isSection } from "./passages.ts";
 import { excerptAround, MAX_LINE, shorten } from "./quality-message.ts";
 import { mentionsChild, namesAgedGroup } from "./relevance.ts";
-import { isDayHeading, namesDate, statedBegins, statedDays, statedWeekdays, withPointedDates } from "./text-dates.ts";
+import {
+  isDayHeading,
+  namesDate,
+  statedBegins,
+  statedDays,
+  statedWeekdays,
+  withoutSpanTail,
+  withPointedDates,
+} from "./text-dates.ts";
 
 /** Ein Angebot, wie der Richter es sieht */
 export interface ShownOffer {
@@ -175,6 +183,9 @@ export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): st
   ].join("\n\n");
 }
 
+/** Steigt, wenn sich Nachricht oder Belegprüfung ändern; steckt im Hash der Messzeilen (`evals/aufnahme.md`) */
+export const ADMISSION_EPOCH = 1;
+
 /** Mehr Zeilen belegen nichts Bestimmtes mehr */
 const MAX_CITED = 8;
 /** Ab diesem Alter bei Kursbeginn ist ein Angebot nichts für die App */
@@ -184,7 +195,12 @@ function citedText(cited: string | undefined, { lines, shown }: Page, max = MAX_
   const ranges = parseRanges(cited ?? "", max);
   if (!ranges || !numbersIn(ranges).every((n) => shown.has(n))) return undefined;
   // Trennzeichen: Zeilen, die nicht aufeinander folgen, ergeben keine Spanne
-  return ranges.map(([from, to]) => lines.slice(from - 1, to).join("\n")).join("\n|\n");
+  return ranges
+    .map(([from, to]) => {
+      const [first = "", ...rest] = lines.slice(from - 1, to);
+      return [withoutSpanTail(first, lines[from - 2] ?? ""), ...rest].join("\n");
+    })
+    .join("\n|\n");
 }
 
 /** Warum die genannten Zeilen das Angebot nicht belegen; `undefined`, wenn sie es tun */

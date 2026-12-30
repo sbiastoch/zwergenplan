@@ -360,6 +360,8 @@ describe("statedBegins", () => {
     ["Sa 9.10 Uhr", "09:10"],
     ["Sa 9.10 10 bis 10.40 Uhr", "10:00"],
     ["So 24.10 15 bis 15.40 Uhr", "15:00"],
+    ["am 12.10 14 Uhr", "14:00"],
+    ["am 9.10 Uhr", "09:10"],
   ])("„%s“ → %s", (text, clocks) => expect([...statedBegins(text)].sort().join(", ")).toBe(clocks));
 });
 

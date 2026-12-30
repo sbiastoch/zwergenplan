@@ -92,6 +92,19 @@ describe("neu braucht einen Beleg", () => {
     expect(got?.kind).toBe("unklar");
     expect(got?.reason).toMatch(reason);
   });
+  it("eine umgebrochene Spanne beginnt nicht mit ihrem Ende, ein Spiegelstrich ist keine Spanne", () => {
+    const at = (start: string, lines: string[]) =>
+      judge(
+        { zeilen_beginn: "4", zeilen_kind: "5" },
+        input({
+          candidates: [offer({ sessions: [{ start: `2027-01-12T${start}:00+01:00` }] })],
+          text: ["## TEXT", "Dienstag", ...lines, "für Kinder von 0 bis 3 Jahren"].join("\n"),
+        }),
+      )?.kind;
+    expect(at("11:00", ["Krabbeltreff 9.30", "- 11.00 Uhr"])).toBe("unklar");
+    expect(at("11:00", ["Krabbeltreff 9 Uhr", "– 11 Uhr"])).toBe("unklar");
+    expect(at("11:00", ["Krabbeltreff in Raum 3", "- 11.00 Uhr"])).toBe("neu");
+  });
   it("ein Gruppenname belegt das Kind, wenn ein Hinweis sein Alter erklärt", () => {
     const text = [...PAGE.slice(0, 5), "Nestlinge"].join("\n");
     expect(judge({ zeilen_kind: "6" }, input({ text }))?.reason).toMatch(/kein Kind/);

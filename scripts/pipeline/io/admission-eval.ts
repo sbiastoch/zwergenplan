@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { type Admission, type AdmissionResult, admissionResponseSchema } from "../lib/admission.ts";
+import { ADMISSION_EPOCH, type Admission, type AdmissionResult, admissionResponseSchema } from "../lib/admission.ts";
 import { AdmissionCase, type AdmissionScore, caseInput, passes, scoreCases } from "../lib/admission-cases.ts";
 import { promptHash } from "../lib/eval-score.ts";
 import { runLimited } from "../lib/fetch.ts";
@@ -61,7 +61,7 @@ export async function measureAdmission(o: {
   const usd = [...results.values()].flatMap((r) => r.calls).reduce((n, c) => n + (c.costUsd ?? 0), 0);
   const hash = promptHash({
     prompt: readFileSync(ADMISSION_PROMPT, "utf8"),
-    schema: JSON.stringify(admissionResponseSchema()),
+    schema: JSON.stringify([admissionResponseSchema(), ADMISSION_EPOCH]),
   });
   const cells = [
     o.date,

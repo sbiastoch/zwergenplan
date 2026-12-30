@@ -50,7 +50,7 @@ Die neuen Eval-Zeilen dieses Plans nennen die CLI-Version, denn erst sie sagt, w
 
 **Prüfung:** `pnpm verify`, `pnpm e2e:local --affected`.
 
-**Ergebnis (2026-12-30):** Schattenlauf über 12 ganz neu gelesene Anbieter: 381 Angebote vorher wie nachher, keine ID verloren, der Richter des ID-Gates kam nicht dran (übernommen, geerbt, weggefallen und gehalten je 0). Deshalb eigene Messung des Richters an 22 Seiten mit 149 alten Angeboten bekannter Lösung: 119 von 119 richtig zugeordnet, 30 von 30 herausgenommene gehalten, 0 falsch; die alte CLI genauso. Der Fall `schwimmschule-ohana-nuernberg` schwankt seit dem Prompt `bdff3cf51e17` mit beiden CLIs.
+**Ergebnis (2026-12-30):** Schattenlauf über 12 ganz neu gelesene Anbieter: 381 Angebote vorher wie nachher, keine ID verloren, der Richter des ID-Gates kam nicht dran (übernommen, geerbt, weggefallen und gehalten je 0). Deshalb eigene Messung des Richters an 22 Seiten mit 149 alten Angeboten bekannter Lösung: 119 von 119 richtig zugeordnet, 30 von 30 herausgenommene gehalten, 0 falsch; die alte CLI genauso. Das weicht von ADR 0041, Punkt 9 ab, der alle Anbieter verlangt, und genügt hier: Der Leser und seine Fassung sind unverändert, gewechselt hat nur der Richter, und den misst der zweite Teil direkt. Der Fall `schwimmschule-ohana-nuernberg` schwankt seit dem Prompt `bdff3cf51e17` mit beiden CLIs.
 
 ## Etappe 1 – Der Richter
 
@@ -146,7 +146,7 @@ Null Fehler an gut 60 Gelegenheiten schließen eine Fehlerquote bis etwa 5 % nic
 
 **Fertig**, wenn eine Einstellung die Prüfung besteht und die Gegenprobe kein falsch aufgenommenes Angebot zeigt.
 
-**Ergebnis (2026-12-30):** Opus mit `low`. Prüfung zweimal bestanden (0 von 72 falsch aufgenommen, 2 von 35 übersehen). In der Gegenprobe mit 90 echten Angeboten in drei Läufen nichts falsch aufgenommen, 3 von 47 übersehen. Zahlen und Begründung in `evals/aufnahme.md`.
+**Ergebnis (2026-12-30):** Opus mit `low`, obwohl Sonnet mit `low` dieselben Sätze günstiger bestand: Kosten zählen hier nicht (Abo), und Opus war am offenen Fall der Gegenprobe vorsichtiger. Prüfung zweimal bestanden (0 von 72 falsch aufgenommen, 2 von 35 übersehen). In der Gegenprobe mit 90 echten Angeboten in drei Läufen nichts falsch aufgenommen, 3 von 47 übersehen. Zahlen und Begründung in `evals/aufnahme.md`.
 
 ## Etappe 2 – Pflege live
 
@@ -156,7 +156,7 @@ Die Pflege hängt neue Seiten selbst an. Was davon in die App kommt, entscheidet
 
 - **Katalog:** Eine von selbst angehängte Seite trägt in `programme` das Feld `auto: <JJJJ-MM-TT>`. Es bleibt auf Dauer stehen, niemand muss es entfernen. Ohne das Feld gilt eine Seite wie von Hand gepflegt, und alles auf ihr erscheint. G2 (`lib/catalog-diff.ts`) und `AppendedPage` (`lib/katalog-budget.ts`) lassen das Feld zu.
 - **`data/raw`:** Das Urteil steht am Event, als Feld `verdict: { kind, on, against? }`, das nur der Code setzt, wie `keepIds`. So übersteht es Halten, Einbruch, `kept` und die Wege, die Events umschreiben (`withKeepIds`, `withMoves`). `knownLine` zeigt es dem Leser nicht. Der Grund steht nur im Bericht.
-- **`against`** nennt das Gegenstück eines `vorhanden` oder `widerspruch`: die ID eines Angebots oder, wenn es auf derselben Seite steht, den Index des Events. Fehlt beides, gilt das Urteil wie `unklar`.
+- **`against`** nennt das Gegenstück eines `vorhanden` oder `widerspruch`: die ID eines Angebots oder, wenn es auf derselben Seite steht, den Index des Events. Fehlt beides, gilt das Urteil wie `unklar`. `runAdmission` lässt das Gegenstück heute weg, wenn es aus einem früheren Teilaufruf derselben Seite stammt; es muss dafür den Index des Kandidaten liefern.
 - **Auszug für den Leser:** Seiten mit `auto` stehen nur im Auszug ihrer eigenen Einheit. Sonst läse jeder Anhang alle Seiten des Anbieters neu (`lib/units.ts`).
 - `schema/` erzeugt `pnpm schema:export`.
 
@@ -177,7 +177,7 @@ Nach dem Lesen und **vor** dem ID-Gate gehen je Seite mit `auto` zum Richter:
 
 **Übertragung beim Neulesen:** Ein Event übernimmt das Urteil seines Vorgängers, wenn Kerntitel (`sameCoreTitle`), Art, Alter und Ort gleich sind und alle künftigen Beginne schon beurteilt waren. Fällt nur ein vergangener Termin weg, ändert sich der Preis oder ist ein Kurs ausgebucht, bleibt das Urteil. In `compose` verliert ein geändertes Event sein Urteil, wenn diese Bedingung nicht gilt.
 
-**Was in der App steht, fällt nicht aus Vorsicht heraus** (ADR 0041): War der Vorgänger `neu`, nehmen ihn nur `falsch`, `fremd`, `unpassend` und `vorhanden` heraus. Bei `unklar` und `widerspruch` bleibt `neu`, mit Hinweis im Bericht. Den Vorgänger bestimmt der Abgleich, den der Build für IDs benutzt.
+**Was in der App steht, fällt nicht aus Vorsicht heraus** (ADR 0041): War der Vorgänger `neu`, nehmen ihn nur `falsch`, `fremd` und `unpassend` heraus, und nur bestätigt (P4a). Bei `unklar`, `widerspruch` und `vorhanden` bleibt `neu`, mit Hinweis im Bericht. Gegen `vorhanden` allein fällt nichts Gezeigtes: Welche von zwei Fassungen bleibt, entscheidet weiter der Build, und die ältere behält ihre ID (ADR 0044, Punkt 3). Den Vorgänger bestimmt der Abgleich, den der Build für IDs benutzt.
 
 **ID-Gate:** Es baut mit demselben Filter, und sein Richter bekommt nur gezeigte Events (Index umrechnen in `io/id-gate.ts`). Sonst landete eine alte ID auf einem ausgeblendeten Event, und das Gate hielte jede Nacht neu.
 
@@ -229,7 +229,7 @@ Nach `data/raw` schreibt die Pflege nichts. Ein Nachtlauf neben `veroeffentliche
 1. Trockenlauf der Pflege über alle Anbieter in zwei Läufen, aufgeteilt per `only`, weil ein Trockenlauf seinen Zustand vergisst. Danach ein Trockenlauf des Nachtlaufs mit dem Katalog, den sie angehängt hätte; er liegt dafür auf einem Branch, denn `stand` nimmt `providers.yaml` nicht mit.
 2. Ein getrennter Prüfer (Opus mit `high`, ohne die Urteile zu kennen) beurteilt jedes Angebot, das dabei neu in `offers.json` steht, gegen die Website. Freigabe bei höchstens 5 % falschen, unter 40 Angeboten bei keinem. Zusätzlich beurteilt er 40 ausgeschlossene Events; höchstens 10 % davon hätten hineingehört.
 3. Ein zweiter Trockenlauf des Nachtlaufs auf diesem Stand (`stand=<Lauf>`): Die neuen Angebote bleiben mit derselben ID, und kein bestehendes geht verloren.
-4. Neues ADR: ersetzt ADR 0046, Punkt 8, ändert dort Punkt 2 (ein bestätigtes Urteil beendet auch einen laufenden Kurs) und ergänzt ADR 0041 um den Schritt vor dem Gate. Besteht die Messung, wird `live` im Zeitplan Standard; ein Start von Hand bleibt ohne Angabe `trocken`. `scripts/lib/discover-workflow.test.ts` hält heute „leer = trocken“ fest und wird angepasst. Umschalten muss danach niemand etwas.
+4. Neues ADR: ersetzt ADR 0046, Punkt 8, ändert dort Punkt 2 (ein bestätigtes Urteil beendet auch einen laufenden Kurs) und ergänzt ADR 0041 um den Schritt vor dem Gate. Es ergänzt auch ADR 0049 (`architecture.md`, „Fundstellen“): Ein bestätigtes Urteil nimmt ein Angebot heraus, dessen Zeilen unverändert dastehen, und `rereadFor` liest eine Einheit von selbst ganz neu. Besteht die Messung, wird `live` im Zeitplan Standard; ein Start von Hand bleibt ohne Angabe `trocken`. `scripts/lib/discover-workflow.test.ts` hält heute „leer = trocken“ fest und wird angepasst. Umschalten muss danach niemand etwas.
 
 Verfehlt P6 die 5 %, geht jedes `neu` vor dem ersten Erscheinen auch an die zweite Instanz, und P6 beginnt neu.
 
@@ -242,7 +242,7 @@ Verfehlt P6 die 5 %, geht jedes `neu` vor dem ersten Erscheinen auch an die zwei
 
 - `lib/verdicts.ts`: Übertragung bei neuem Preis, neuer Beschreibung, ausgebucht und vergangenem Termin; neues Urteil bei anderem Titel, neuer Uhrzeit, anderem Alter und Ort. Verwaiste Einheit, Seite ohne `auto`.
 - Build: `auto` ohne Urteil zeigt nichts, nur `neu` erscheint, `keepRunning` hält ein zurückgenommenes Angebot nicht.
-- Nachtlauf mit Attrappe: Nur Neues wird beurteilt; Gegenstück eine Nacht weg ändert nichts, zwei Nächte weg führt zu neuem Urteil; neuer Zwilling im Bestand prüft `neu` erneut; gezeigtes Angebot bleibt bei `unklar`; Fehler in allen drei Fällen; der Gate-Richter sieht nur gezeigte Events.
+- Nachtlauf mit Attrappe: Nur Neues wird beurteilt; Gegenstück eine Nacht weg ändert nichts, zwei Nächte weg führt zu neuem Urteil; neuer Zwilling im Bestand prüft `neu` erneut; gezeigtes Angebot bleibt bei `unklar`, `widerspruch` und `vorhanden` samt ID; Fehler in allen drei Fällen; der Gate-Richter sieht nur gezeigte Events.
 - Zweite Instanz mit Attrappe: Merker liest genau eine Einheit genau einmal; fortbestehender Widerspruch ruht 28 Tage; ein bestätigtes `falsch` in einer ganz neu gelesenen Einheit wird vom ID-Gate nicht gehalten, ein unsicheres nimmt nichts heraus; Obergrenze je Nacht und Notbremse, auch das Wiederanlaufen.
 - Auszug: Eine neue Seite mit `auto` ändert die Kennung der übrigen Einheiten nicht.
 - Pflege mit Attrappe: `neu` neben `falsch` hängt die Seite an; nur `falsch` hängt nichts an; `data/raw` bleibt unberührt.
@@ -306,6 +306,14 @@ Nach der Vorgabe des Nutzers neu: P4a, Rücknahme und Notbremse (P5), `live` als
 - **Blocker:** Die Rücknahme hing an Plan 0076, der nicht gebaut ist und nichts schreiben darf; jetzt macht sie der Nachtlauf. Eine Sperre über die Angebots-ID griff nicht, weil Events beim Filtern noch keine haben; jetzt steht das Urteil am Event. Und das ID-Gate hätte einen bestätigten Wegfall dauerhaft halten können.
 - **Major:** Neulesen bei Widerspruch mit Merker und Ende, zweite Instanz auch in der Pflege, was „falsch“ heißt, selbsttätige Notbremse, Weg für das ID-Gate in Etappe 4.
 - **Entfallen:** das Feld `angebot` in `abgelehnt` und das Streichen leerer Seiten. Eine Seite ohne `neu` zeigt ohnehin nichts.
+
+## Dritter Architektur-Review (2026-12-30)
+
+Über den ganzen Branch: kein Blocker, ein Major, acht Minor. Alle behoben, nur das Gegenstück aus einem früheren Teilaufruf (`against`) gehört zum Bau von Etappe 2 (P1).
+
+- **Major:** `vorhanden` hätte ein gezeigtes Angebot samt ID herausnehmen können (P3).
+- **Belegprüfung:** Das Ende einer umgebrochenen Spanne und „am 12.10 14 Uhr“ zählten als Beginn.
+- **Messzeilen:** `ADMISSION_EPOCH` steckt jetzt im Hash, sonst sähe man ihnen eine Änderung am Code nicht an.
 
 ## Zweiter Architektur-Review (2026-12-30)
 

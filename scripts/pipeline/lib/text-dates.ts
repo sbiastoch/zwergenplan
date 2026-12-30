@@ -364,9 +364,9 @@ export function statedClocks(text: string): Set<string> {
 /** „12.10.“, „3.1.2027“: Tag und Monat, keine Uhrzeit; in „12.10. 15 Uhr“ und „12.10.15-16 Uhr“ ist 15 kein Jahr */
 const PRINTED_DATE =
   /(?<![\d.:])\d{1,2}\.\s?(?:0?[1-9]|1[0-2])\.(?:\s?20\d{2}(?![\d.:])|\d{2}(?![\d.:]|\s*(?:[-–—]|uhr)))?/giu;
-/** „Sa 12.10 14 Uhr“: ein Datum ohne Schlusspunkt, denn die Uhrzeit folgt erst */
+/** „Sa 12.10 14 Uhr“, „am 12.10 14 Uhr“: ein Datum ohne Schlusspunkt, denn die Uhrzeit folgt erst */
 const UNPOINTED_DATE =
-  /(?<=(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tags?|mittwochs?|sonnabends?|mo|di|mi|do|fr|sa|so)[.,]?\s*)\d{1,2}\.(?:0?[1-9]|1[0-2])(?=,?\s+(?:(?:um|ab|von)\s+)?\d{1,2}(?:[.:]\d{2})?\s*(?:uhr|h(?!\p{L})|[-–—]|bis(?!\p{L})))/giu;
+  /(?<=(?<!\p{L})(?:(?:mon|diens|donners|frei|sams|sonn)tags?|mittwochs?|sonnabends?|mo|di|mi|do|fr|sa|so|am|den)[.,]?\s*)\d{1,2}\.(?:0?[1-9]|1[0-2])(?=,?\s+(?:(?:um|ab|von)\s+)?\d{1,2}(?:[.:]\d{2})?\s*(?:uhr|h(?!\p{L})|[-–—]|bis(?!\p{L})))/giu;
 /** Ergänzt den fehlenden Punkt; sonst zählte der Tag als Uhrzeit und nicht als Tag */
 export const withPointedDates = (text: string): string => text.replace(UNPOINTED_DATE, "$&.");
 /** „0 bis 3 Jahren“, „9-12 Monate“, „12.30 €“: Zahlen mit Maß, keine Uhrzeit */
@@ -394,6 +394,11 @@ export function statedBegins(text: string): Set<string> {
     .replace(SPAN_END, " Uhr ");
   return new Set([...statedClocks(bare)].filter((clock) => clock >= EARLIEST));
 }
+
+const ENDS_WITH_CLOCK = /(?<!\d)(?:\d{1,2}[.:]\d{2}(?:\s*(?:uhr|h))?|\d{1,2}\s*(?:uhr|h))\s*$/iu;
+/** „- 11.00 Uhr“ unter „9.30“: Die Zeile führt eine Spanne fort. Gibt sie ohne deren Ende zurück */
+export const withoutSpanTail = (line: string, previous: string): string =>
+  ENDS_WITH_CLOCK.test(previous) ? line.replace(/^\s*[-–—]\s*\d{1,2}(?:[.:]\d{2})?(?!\d)/u, " ") : line;
 
 const WEEKDAY_NAMES = [
   ["Mo", "montag"],
