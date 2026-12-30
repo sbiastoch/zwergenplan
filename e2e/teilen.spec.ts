@@ -21,6 +21,8 @@ const PROVIDER_LEGACY = "familientreff-beispiel";
 const PROVIDER = "Familientreff Beispielhof (fiktiv)";
 const SITE_URL = "https://zwergenplan.app/";
 const COPIED = "Link kopiert – zum Einfügen in WhatsApp & Co.";
+/** Tagline in Bild, Titel und Alt-Text; ohne Stadt (Plan 0094) */
+const TAGLINE = "Zwergenplan – Was machen wir heute mit den Kleinen?";
 const GONE = "Dieses Angebot ist nicht mehr im Zwergenplan.";
 /** iMessage holt Vorschauen mit JavaScript und diesem User-Agent (Plan 0026, E4, Review M1) */
 const IMESSAGE_UA =
@@ -73,7 +75,7 @@ async function home(page: Page) {
 
 /** Wert eines `<meta property|name="…" content="…">` aus rohem HTML */
 function meta(html: string, key: string): string | undefined {
-  return html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)">`))?.[1];
+  return html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"\\s*/?>`))?.[1];
 }
 
 test.describe("Knopf „Teilen“ (E6)", () => {
@@ -194,10 +196,18 @@ test.describe("Vorschauseite (E2–E4)", () => {
     const html = await res.text();
     expect(meta(html, "og:title")).toBe(PROVIDER);
     expect(meta(html, "og:url")).toBe(`${SITE_URL}p/${PROVIDER_ID}/`);
-    expect(meta(html, "og:image")).toBe(`${SITE_URL}og/vorschau-v1.jpg`);
-    const image = await request.get("og/vorschau-v1.jpg");
+    expect(meta(html, "og:image")).toBe(`${SITE_URL}og/vorschau-v2.jpg`);
+    expect(meta(html, "og:image:alt")).toBe(TAGLINE);
+    const image = await request.get("og/vorschau-v2.jpg");
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toContain("image/jpeg");
+  });
+
+  test("Startseite: Tagline ohne Stadt, dasselbe Bild wie bei Anbietern (Plan 0094)", async ({ request }) => {
+    const html = await (await request.get("./")).text();
+    expect(meta(html, "og:title")).toBe(TAGLINE);
+    expect(meta(html, "og:image")).toBe(`${SITE_URL}og/vorschau-v2.jpg`);
+    expect(meta(html, "og:image:alt")).toBe(TAGLINE);
   });
 
   test("Kachelbild (Nachtrag A): JPEG unter 300 kB, 1200 × 630, je Angebot eigene Bytes", async ({ page, request }) => {

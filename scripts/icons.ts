@@ -8,9 +8,9 @@
  * - maskable-512.png: randlos, Motiv auf 80 % verkleinert (10 % Schutzzone je Seite);
  * - apple-touch-180.png: randlos und **deckend** (iOS rundet selbst und setzt sonst Schwarz hinter Transparenz).
  *
- * Dazu das generische Vorschaubild für Link-Vorschauen (Plan 0026, E5): public/og/vorschau-v1.jpg, 1200 × 630, Icon
+ * Dazu das generische Vorschaubild für Link-Vorschauen (Plan 0026, E5): public/og/vorschau-v2.jpg, 1200 × 630, Icon
  * links, Schriftzug rechts, in der gebündelten Bricolage (per `@font-face` als data-URL, unabhängig von den
- * Systemschriften). Das `-v1` umgeht Caches bei einem späteren Wechsel.
+ * Systemschriften). Die Nummer im Namen umgeht Caches: neues Bild, neue Nummer (Plan 0094).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,7 +18,7 @@ import { chromium, type Page } from "@playwright/test";
 
 const SOURCE = "design/icon.svg";
 const OUT = "public/icons";
-const OG_OUT = "public/og/vorschau-v1.jpg";
+const OG_OUT = "public/og/vorschau-v2.jpg";
 const FONT = "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2";
 /** Ecken des „any“-Icons: 22 % wie die üblichen Launcher-Formen */
 const RADIUS = 112;
@@ -57,8 +57,10 @@ async function renderPreview(page: Page) {
     svg{flex:none;width:300px;height:300px;border-radius:66px;box-shadow:10px 10px 0 #13212e;border:4px solid #13212e}
     h1{margin:0 0 18px;font-size:104px;font-weight:800;letter-spacing:-.045em;line-height:1}
     p{margin:0;font-size:46px;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+    p+p{margin-top:22px;font-size:32px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
   </style></head><body>${rounded.replace('width="512" height="512"', 'width="300" height="300"')}
-    <div><h1>Zwergenplan</h1><p>Angebote für Kinder unter&nbsp;3 in&nbsp;Nürnberg</p></div></body></html>`);
+    <div><h1>Zwergenplan</h1><p>Was machen wir heute mit&nbsp;den&nbsp;Kleinen?</p>
+    <p>Kurse, Krabbelgruppen und Ausflüge für&nbsp;Kinder&nbsp;unter&nbsp;3</p></div></body></html>`);
   await page.evaluate(() => document.fonts.ready);
   const ok = await page.evaluate(() => document.fonts.check('800 104px "Bricolage"'));
   if (!ok) throw new Error("Vorschaubild: Bricolage nicht geladen");

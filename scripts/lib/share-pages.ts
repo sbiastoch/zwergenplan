@@ -79,8 +79,8 @@ const MAX_FACT = 40;
  * Text (seit Plan 0034 mit Fußlink aufs Impressum und dessen Stilregeln) ≈ 9,1 kB. Der Wert bleibt, darüber liegt nur ein Bug.
  */
 const MAX_PAGE_BYTES = 10_000;
-const GENERIC_IMAGE = "og/vorschau-v1.jpg";
-const GENERIC_ALT = "Zwergenplan – Angebote für Kinder unter 3";
+const GENERIC_IMAGE = "og/vorschau-v2.jpg";
+const GENERIC_ALT = "Zwergenplan – Was machen wir heute mit den Kleinen?";
 /** fest statt Titel: der stünde sonst ein weiteres Mal escaped in der Seite (Review A, m5) */
 const OFFER_IMAGE_ALT = "Kachel des Angebots im Zwergenplan";
 /** Nur Abrufer, die JavaScript ausführen könnten, bleiben auf der Seite (E4, Review M1; ADR 0020, Punkt 3). */
