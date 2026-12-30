@@ -126,7 +126,7 @@ describe("Bestand je Netz (Plan 0078, E3)", () => {
 
   it("jedes Netz bekommt nur seine Anbieter und Angebote", () => {
     const dir = twoNetworks({ ...stock, offers: [rhein] });
-    expect(networksWithData("fixture", dir)).toEqual(["vgn", "vrr", "oldenburg"]);
+    expect(networksWithData("fixture", dir)).toEqual(["vgn", "vrr", "oldenburg", "potsdam"]);
     const vgn = loadDataset("fixture", "vgn", dir);
     const vrr = loadDataset("fixture", "vrr", dir);
     if (!vgn.ok || !vrr.ok) throw new Error("ungültig");

@@ -95,8 +95,13 @@ test.describe("Test 2: Stadt", () => {
     // auf dem iPhone ist Stadt Schritt 2 (Plan 0035, E1)
     await goTo(page, "stadt");
     const city = intro(page).getByRole("group", { name: "Stadt" });
-    // vier Regionen (Plan 0036, 0078, 0084): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
-    await expect(city.getByRole("button")).toHaveText(["Düsseldorf", "Nürnberg", "Oldenburg", "Fürth"]);
+    // fünf Regionen (Plan 0036, 0078, 0084, 0088): Kacheln nach Einwohnern, kein Dropdown „Weitere Städte“
+    await expect(city.getByRole("button")).toHaveText(["Düsseldorf", "Nürnberg", "Potsdam", "Oldenburg", "Fürth"]);
+    // jede Kachel hat ihre eigene Punktfarbe
+    const colors = await city
+      .locator(".dot")
+      .evaluateAll((dots) => dots.map((dot) => getComputedStyle(dot).backgroundColor));
+    expect(new Set(colors).size).toBe(5);
     await expect(city.getByRole("button", { name: "Nürnberg" })).toHaveAttribute("aria-pressed", "true");
     await expect(city.getByRole("button", { name: "Fürth" })).toHaveAttribute("aria-pressed", "false");
     await expect(intro(page).getByLabel("Weitere Städte")).toHaveCount(0);

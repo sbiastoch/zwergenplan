@@ -156,8 +156,8 @@ describe("Netze (Plan 0039, E1/E2)", () => {
     // ohne Datum meldete die erste Wochen-Nachricht alle Angebote als neu
     for (const n of NETWORK_IDS)
       if (n !== "vgn" && NETWORKS[n].isPublic) expect(NETWORKS[n].publicSince).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(Object.keys(PUBLIC_REGIONS).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg", "oldenburg"]);
-    expect(regionList()).toBe("Düsseldorf, Nürnberg, Oldenburg und Fürth");
+    expect(Object.keys(PUBLIC_REGIONS).sort()).toEqual(["duesseldorf", "fuerth", "nuernberg", "oldenburg", "potsdam"]);
+    expect(regionList()).toBe("Düsseldorf, Nürnberg, Potsdam, Oldenburg und Fürth");
     expect(districtGroups().map((g) => g.name)).toEqual(["Nürnberg", "Fürth"]);
     expect(districtById(DISTRICTS_BY_REGION.duesseldorf[0]?.id ?? "")).toBeDefined();
   });
@@ -195,7 +195,7 @@ describe("Netze (Plan 0039, E1/E2)", () => {
   it("Potsdam: Alter Markt und Stadtgrenze (OSM-Relation 62369, 2026-12-30) liegen drin, Umland und Berlin nicht (Plan 0088, E1)", () => {
     const { bbox, network, population, territory } = REGIONS.potsdam;
     expect(network).toBe("potsdam");
-    expect(NETWORKS.potsdam).toMatchObject({ bbox: POTSDAM_NETWORK_BBOX, holidays: "DE-BB" });
+    expect(NETWORKS.potsdam).toMatchObject({ bbox: POTSDAM_NETWORK_BBOX, holidays: "DE-BB", isPublic: true });
     expect(population).toBe(185_000);
     expect(inBounds(NETWORKS.potsdam.home, bbox)).toBe(true);
     expect(contains(bbox, { minLat: 52.342, maxLat: 52.5147, minLon: 12.8868, maxLon: 13.1682 })).toBe(true);

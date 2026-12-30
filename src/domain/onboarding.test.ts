@@ -81,6 +81,7 @@ describe("cityChoices (E5)", () => {
     expect(cityChoices(PUBLIC_REGIONS).tiles.map((t) => t.name)).toEqual([
       "Düsseldorf",
       "Nürnberg",
+      "Potsdam",
       "Oldenburg",
       "Fürth",
     ]);

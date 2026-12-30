@@ -104,7 +104,8 @@ export const NETWORKS: Readonly<Record<NetworkId, Network>> = {
     transitSource: GTFS_DE,
   },
   potsdam: {
-    isPublic: false,
+    isPublic: true,
+    publicSince: "2026-12-30",
     area: "von Potsdam",
     bbox: POTSDAM_NETWORK_BBOX,
     // Alter Markt

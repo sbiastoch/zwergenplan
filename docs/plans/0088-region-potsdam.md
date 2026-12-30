@@ -118,6 +118,8 @@ Lauf 52712672167 auf dem Branch, grün: 16 Anbieter, **102 Angebote**, 3 215 Ter
 
 **Güte (Schritt 4), am 2026-12-30 bestanden:** gemessen an der zweiten Probenacht (Lauf 52727717327), damit der Katalog erst danach live geht. Tabelle und Ursachen in `evals/guete.md`, „Potsdam“.
 
+**Erster Live-Nachtlauf (Schritt 3), 2026-12-30:** Lauf 52732868968, grün, 16 Anbieter, 105 Angebote, 3 245 Termine (Commit 44c4c798). Danach folgte die Freischaltung (Schritt 5).
+
 ## Tests
 
 - `regions.test.ts`: Alter Markt und Stadtgrenze in der bbox, Umland und Berlin draußen, Netz-bboxen ohne Überlappung (vorhandener Test), `kreis`.

@@ -74,6 +74,7 @@ test("wer nichts wählt, bleibt in Nürnberg und Fürth: kein Hinweis, nur desse
   await expect(kid(page).getByLabel("Eure Stadt").locator("option")).toHaveText([
     "Düsseldorf",
     "Nürnberg",
+    "Potsdam",
     "Oldenburg",
     "Fürth",
   ]);
