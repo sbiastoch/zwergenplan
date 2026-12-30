@@ -62,7 +62,7 @@ Status: angenommen (2026-10-18), mit Plan 0039 (`docs/plans/archiv/0039-region-d
 - **Fahrplan:** Zwei Auszüge wollen erneuert werden; der VRR-Feed ist „Beta“ und erscheint unregelmäßig, die Frische-Warnung nennt das Netz. Der Auszug des VRR braucht lokal bis etwa 1,9 GB RSS.
 - **Übergang:** Die alten Pfade `data/wegzeit.json` und `data/linien.json` fallen weg; der neue Service Worker löscht ihre Kopien in `zp-data`. Ein offener Tab mit altem Code bekommt einmal 404 und zeigt „Nochmal laden“.
 - **Nachbarstädte:** Ein Fehler des Geocodings ließe einen Ort aus Neuss durch oder einen Düsseldorfer Ort wegfallen; Abhilfe sind `abgelehnt` und Katalogpflege.
-- **Bewusste Lücken** (`docs/ideas.md`): Die allgemeine Fassung der Wochen-Nachricht (iOS ohne Zuschnitt) zählt die neuen Angebote beider Netze. Kachelbild und `GENERIC_ALT` sagen weiter „in Nürnberg“. Merkliste und Deep-Links filtern nicht nach Netz.
+- **Bewusste Lücken** (`docs/ideas.md`): Die allgemeine Fassung der Wochen-Nachricht (iOS ohne Zuschnitt) zählt die neuen Angebote beider Netze. Kachelbild und `GENERIC_ALT` sagen weiter „in Nürnberg“ (erledigt mit Plan 0094). Merkliste und Deep-Links filtern nicht nach Netz.
 - **Eine weitere Region** in einem bestehenden Netz ist ein Eintrag in `regions.ts` samt Stadtteilen; in einem neuen Netz zusätzlich ein Eintrag in `NETWORKS` (bbox, `home`, `holidays`, `transitSource`), ein Feed in `FEEDS` (seit ADR 0056 nur, wenn gtfs.de nicht genügt), ein Auszug, Budgets je Netz und ein Cron im Entdecken (Skill `babyevents-nuernberg`, Abschnitt 6). Ein Verbund über eine Landesgrenze braucht einen eigenen Plan.
 
 ## Nachtrag (2026-10-30, Plan 0050, S2c): Gebiet für alle Regionen
