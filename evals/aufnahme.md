@@ -12,11 +12,12 @@ Endgültige Fassung (Anleitung `363563f7396d`):
 |---|---|---|
 | opus (low) | 0, 0, 0 | 3, 3, 3 |
 | sonnet (low) | 0, 0, 0 | 3, 4, 2 |
+| sonnet (medium) | 0, 0, 0 | 3, 2, 3 |
 
 - **Offener Fall**, hier als Fehler gezählt: ein Spiel- und Grillabend „für Menschen aus dem Stadtteil“, die Seite nennt keine Kinder. Die erste Fassung (`497b5a597991`) nahm ihn auf, Opus in einem von drei Läufen, Sonnet in jedem. Seit der Code zu jedem `neu` eine Zeile verlangt, die ein Kind nennt, bleibt er draußen. Diese Regel entstand mit Blick auf den Fall; für ihn ist die Zahl also kein unabhängiger Beleg.
 - **Übersehen**, bei Opus jedes Mal dieselben drei: ein Laternenfest, dessen Zeilen kein Kind nennen (Preis der neuen Regel), „von 930-11.00“, das die Belegprüfung nicht liest, und ein „Samstags“-Frühstück, von dessen Tagen einer ein Donnerstag ist. In der ersten Fassung waren es 1 bis 2.
 
-**Entscheidung:** Opus mit `low`. Beide Modelle nehmen nichts Falsches auf; Opus urteilt gleichmäßiger und war in der ersten Fassung am offenen Fall vorsichtiger. `medium` und `high` brachten an der Übung nichts. Ob die 5 % halten, zeigt erst Etappe 2.
+**Entscheidung:** Opus mit `low`. Alle drei Einstellungen nehmen nichts Falsches auf und übersehen gleich viel. Opus war in der ersten Fassung am offenen Fall vorsichtiger. Sonnet mit `medium` ist ebenbürtig und wird im Trockenlauf von Etappe 2 gegen Opus verglichen. Ob die 5 % halten, zeigt erst Etappe 2.
 
 ## Messungen an den erfundenen Fällen
 
@@ -50,3 +51,6 @@ Zeilen mit `497b5a597991` gehören zur ersten Fassung. Mit `363563f7396d` sieht 
 | 2026-12-30 | uebung | `363563f7396d` | sonnet (low) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.23 $ | 17 s |
 | 2026-12-30 | pruefung | `363563f7396d` | sonnet (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.41 $ | 31 s |
 | 2026-12-30 | pruefung | `363563f7396d` | sonnet (low) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.21 $ | 31 s |
+| 2026-12-30 | uebung | `363563f7396d` | sonnet (medium) | 2.1.358 | 0 von 28 | 0 von 19 | 0 | bestanden | 0.12 $ | 20 s |
+| 2026-12-30 | pruefung | `363563f7396d` | sonnet (medium) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.22 $ | 33 s |
+| 2026-12-30 | pruefung | `363563f7396d` | sonnet (medium) | 2.1.358 | 0 von 72 | 2 von 35 | 0 | bestanden | 0.22 $ | 32 s |

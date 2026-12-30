@@ -4,6 +4,15 @@ Private, mobile-first PWA, die Angebote für Kinder unter 3 Jahren in Düsseldor
 
 UI-Texte und Doku sind auf Deutsch, Code-Identifier auf Englisch. Die Kommandos stehen in `package.json`.
 
+## Ziel: vollautonomer Betrieb
+
+Das Projekt soll von selbst laufen, ohne dass regelmäßig ein Mensch etwas tun muss (Nutzervorgabe, 2026-12-30). Daraus folgt für jeden Plan und jede Änderung:
+
+- Was laufend zu beurteilen ist, etwa ob ein Fund stimmt, welche von zwei Quellen recht hat oder ob etwas zurückgenommen wird, entscheidet ein ausreichend starkes Modell. Wie gut es das kann, ist vorher gemessen.
+- Kein neuer Ablauf endet mit „von Hand prüfen“, „der Nutzer entscheidet“ oder einem Issue, das jemand abarbeiten muss. Berichte dienen dem Nachsehen, nichts wartet auf sie.
+- Bleibt ein Urteil unsicher, gibt es eine sichere Vorgabe, die ohne Menschen gilt (nichts Neues aufnehmen, Bestehendes samt ID behalten), und einen späteren neuen Versuch.
+- Wo heute noch Handarbeit beschrieben ist (Katalogpflege, Wächter-Issue, `data/id-hinnehmen.yaml`, `abgelehnt`), ist das der Ist-Stand und nicht das Ziel. Den Abbau plant Plan 0095.
+
 ## Arbeitsweise (Pflicht)
 
 1. **Plan**: Für jede nicht-triviale Änderung zuerst `docs/plans/NNNN-<thema>.md` schreiben. Fertig ist der Plan, wenn ein Fremder ihn ohne den Chat umsetzen könnte.

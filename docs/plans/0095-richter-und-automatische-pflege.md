@@ -11,7 +11,7 @@ Bezug:
 
 ## Auftrag
 
-Der Nutzer am 2026-12-30: Dass die Pflege nur vorschlägt, sei für den Moment entschieden gewesen, „aber grundsätzlich ist das ja Mist. Wie kann man die Qualität steigern, sodass tatsächlich alles vollautomatisch läuft?“ Danach: Die früheren Messungen liefen mit Opus 5.5 und Sonnet 5.5, inzwischen gibt es 5.6, das auch mit niedrigem Effort sehr gut ist. Reihenfolge: zuerst der Richter, dann die Pflege, dann das Entdecken. Dazu: „Update auch die CLI.“
+Der Nutzer am 2026-12-30: Dass die Pflege nur vorschlägt, sei für den Moment entschieden gewesen, „aber grundsätzlich ist das ja Mist. Wie kann man die Qualität steigern, sodass tatsächlich alles vollautomatisch läuft?“ Danach: Die früheren Messungen liefen mit Opus 5.5 und Sonnet 5.5, inzwischen gibt es 5.6, das auch mit niedrigem Effort sehr gut ist. Reihenfolge: zuerst der Richter, dann die Pflege, dann das Entdecken. Dazu: „Update auch die CLI.“ Später am selben Tag: „Ich möchte nicht per Hand irgendetwas tun müssen. Alles soll vollautomatisch passieren. Wo ich das beurteilen müsste, soll das ein ausreichend starkes Modell tun.“ Das steht seitdem als Ziel in `CLAUDE.md`.
 
 ## Befund
 
@@ -38,8 +38,7 @@ Der Nutzer am 2026-12-30: Dass die Pflege nur vorschlägt, sei für den Moment e
 
 ## Nicht-Ziele
 
-- Widersprüche zwischen zwei Quellen auflösen. Der Richter erkennt sie, der Bestand bleibt.
-- Den Nachtlauf für von Hand gepflegte Seiten ändern.
+- Seiten ohne `auto` nachträglich beurteilen. Ausnahme ist die ältere Seite in einem Widerspruch (P4a).
 
 ## Etappe 0 – CLI
 
@@ -155,7 +154,7 @@ Die Pflege hängt neue Seiten selbst an. Was davon in die App kommt, entscheidet
 
 ### P1 – Kennzeichen und Urteile
 
-- **Katalog:** Eine von selbst angehängte Seite trägt in `programme` das Feld `auto: <JJJJ-MM-TT>`. Nimmt ein Mensch das Feld heraus, gilt sie wie von Hand gepflegt, und alles auf ihr erscheint. G2 (`lib/catalog-diff.ts`) und `AppendedPage` (`lib/katalog-budget.ts`) lassen das Feld zu.
+- **Katalog:** Eine von selbst angehängte Seite trägt in `programme` das Feld `auto: <JJJJ-MM-TT>`. Es bleibt auf Dauer stehen, niemand muss es entfernen. Ohne das Feld gilt eine Seite wie von Hand gepflegt, und alles auf ihr erscheint. G2 (`lib/catalog-diff.ts`) und `AppendedPage` (`lib/katalog-budget.ts`) lassen das Feld zu.
 - **`data/raw`:** Das Urteil steht am Event, als Feld `verdict: { kind, on, against? }`, das nur der Code setzt, wie `keepIds`. So übersteht es Halten, Einbruch, `kept` und die Wege, die Events umschreiben (`withKeepIds`, `withMoves`). `knownLine` zeigt es dem Leser nicht. Der Grund steht nur im Bericht.
 - **`against`** nennt das Gegenstück eines `vorhanden` oder `widerspruch`: die ID eines Angebots oder, wenn es auf derselben Seite steht, den Index des Events. Fehlt beides, gilt das Urteil wie `unklar`.
 - **Auszug für den Leser:** Seiten mit `auto` stehen nur im Auszug ihrer eigenen Einheit. Sonst läse jeder Anhang alle Seiten des Anbieters neu (`lib/units.ts`).
@@ -163,7 +162,7 @@ Die Pflege hängt neue Seiten selbst an. Was davon in die App kommt, entscheidet
 
 ### P2 – Was der Build zeigt
 
-Eine Funktion `shownEvents` (neues Modul `lib/verdicts.ts`, nicht unter `lib/pflege*`, das der Nachtlauf nicht erreichen darf) gibt von einer Einheit die Events, die gelten. Bei Seiten mit `auto` sind das nur die mit `neu`; ein Event ohne Urteil erscheint nicht. Der Build ruft sie vor `withSharedMinutes` auf, die Güteprüfung (`lib/quality-stand.ts`) ebenso, damit Ausgeschlossenes als ungezeigt zählt.
+Eine Funktion `admittedEvents` (neues Modul `lib/verdicts.ts`, nicht unter `lib/pflege*`, das der Nachtlauf nicht erreichen darf; `shownEvents` heißt schon etwas anderes in `lib/kept.ts`) gibt von einer Einheit die Events, die gelten. Bei Seiten mit `auto` sind das nur die mit `neu`; ein Event ohne Urteil erscheint nicht. Der Build ruft sie vor `withSharedMinutes` auf, die Güteprüfung (`lib/quality-stand.ts`) ebenso, damit Ausgeschlossenes als ungezeigt zählt.
 
 **Verwaiste Einheiten:** Trägt eine Einheit Urteile, bleibt sie gefiltert, solange ihre Seite nicht ohne `auto` im Katalog steht. Sonst brächte eine gestrichene Seite alles Verworfene zurück.
 
@@ -193,9 +192,27 @@ Mehrere Seiten eines Anbieters urteilt der Lauf in der Reihenfolge des Katalogs,
 
 - **Der Richter ersetzt die festen Regeln** `coveredBy`, `overlapOf` und den Abgleich mit Nachbarn in `judgeProof`. Davor bleiben: kein künftiger Termin, kein Kleinkindbezug, Fehler im Build. `reportOnly` entfällt, denn der Richter sieht die Hinweise der Terminseiten.
 - Mindestens ein `neu`: Die Seite wird mit `auto` angehängt, wie bisher ein Commit je Anbieter nur an `data/providers.yaml`. Der Commit-Text nennt je Angebot Titel, Urteil und Grund.
-- Kein `neu`: Die Seite ruht wie bisher. War etwas `unklar` oder scheiterte der Richter, kommt sie im nächsten Lauf wieder.
+- Kein `neu`: Die Seite ruht wie bisher. Was bei `unklar`, `widerspruch` und Fehlern gilt, steht in P4a.
 - `katalog-budget` misst mit den Beweisen; sie bekommen dafür die Urteile der Pflege, sonst mäße es zu klein.
 - G3 bleibt bei 3 Seiten je Anbieter und 20 je Lauf. `PFLEGE_BRAKES` wird nach dem ersten Trockenlauf mit doppeltem Puffer gesetzt.
+
+### P4a – Zweite Instanz statt Mensch
+
+Was der erste Richter nicht sicher entscheidet, geht im selben Lauf an Opus mit `high`, in der Pflege wie im Nachtlauf. Sie bekommt den ganzen Seitentext, den Grund der ersten Instanz und bei einem Widerspruch den Text der anderen Seite. Ihr Urteil gilt.
+
+| Anlass | Entscheidung | wenn auch sie unsicher ist |
+|---|---|---|
+| `unklar` | eines der übrigen Urteile; auch hier gilt ein `neu` nur mit Beleg (E2) | bleibt draußen, neuer Versuch nach 28 Tagen |
+| `widerspruch` | welche Seite recht hat. Die alte: wie `vorhanden`. Die neue: siehe unten | der Bestand gilt, neuer Versuch nach 28 Tagen |
+| ein gezeigtes Angebot soll weg (`falsch`, `fremd`, `unpassend`) | bestätigt oder nicht | es bleibt |
+
+- **Die neue Seite hat recht:** Die alte Einheit bekommt den Merker `rereadFor: { against, on }`. In der nächsten Nacht liest der Lauf nur diese Einheit einmal ganz neu und löscht den Merker; das ID-Gate prüft wie sonst. `reread` gilt heute je Anbieter und muss dafür je Einheit gehen. Besteht der Widerspruch danach weiter, gilt der Bestand, und nach 28 Tagen folgt ein neuer Versuch. So kreist nichts.
+- **Grenze:** Das behebt Lesefehler. Ist die alte Seite selbst veraltet, liest der Leser wieder dasselbe, und das alte Angebot bleibt stehen.
+- **Bestätigter Wegfall und ID-Gate:** Die betroffenen IDs gehen an das Gate und zählen dort als erlaubt (`allowed` in `io/id-gate.ts`, wie `expiredOf`). Sonst fragte es seinen eigenen Richter, und ein `unklar` hielte die Seite, bis ein Mensch eingreift.
+- **Pflege:** Eine Seite ohne `neu` ruht nach der zweiten Instanz 28 Tage, auch bei `unklar` oder `widerspruch`. Nur nach einem technischen Fehler kommt sie im nächsten Lauf wieder.
+- **Bremse:** `APPEAL_BRAKES`, eigene Grenze je Lauf. Für das ID-Gate bleibt eine feste Mindestzeit reserviert. Was nicht drankommt, gilt als unsicher und ist im nächsten Lauf zuerst dran.
+
+Vor dem Einbau wird sie an eigenen Fällen gemessen, mit derselben Grenze wie der Richter (E6).
 
 Nach `data/raw` schreibt die Pflege nichts. Ein Nachtlauf neben `veroeffentlichen` träfe sonst dieselbe Datei, und der Push scheiterte.
 
@@ -203,16 +220,18 @@ Nach `data/raw` schreibt die Pflege nichts. Ein Nachtlauf neben `veroeffentliche
 
 - Live schreibt der Lauf `gepflegt` und `seiten` nach `data/discover/` (gibt es schon). Damit kommen alle 67 Anbieter in zwei Läufen dran.
 - Reicht die Zeit nicht, ist der Lauf **nicht mehr rot**, solange jeder Anbieter in den letzten 21 Tagen dran war.
-- **Rücknahme einer Seite** wie bisher (Skill, Abschnitt 2). **Rücknahme eines Angebots:** `abgelehnt` bekommt ein optionales Feld `angebot` (ID). `shownEvents` und `keepRunning` beachten es, denn ein begonnener Kurs bliebe sonst trotzdem stehen.
+- **Rücknahme ohne Mensch:** Der Nachtlauf prüft Gezeigtes nach. Er legt der zweiten Instanz reihum gezeigte Angebote von `auto`-Seiten vor, jedes etwa alle 30 Tage, mit einer Obergrenze je Nacht. Weg fällt eines nur, wenn es nicht auf der Seite steht, nicht für Kleinkinder ist, einem anderen Veranstalter gehört oder Tag oder Beginn falsch sind; ein falscher Preis oder Text genügt nicht. Das Ergebnis steht als `verdict` am Event in `data/raw`, das der Nachtlauf ohnehin schreibt. Er braucht dafür weder `data/discover` noch Plan 0076 noch ein neues Feld in `abgelehnt`.
+- **Laufende Kurse:** `keepRunning` arbeitet auf Angeboten. Der Build gibt ihm die IDs der verworfenen Events mit, sonst bliebe ein begonnener Kurs trotzdem stehen.
+- **Selbsttätige Notbremse:** Sind von den letzten 40 nachgeprüften `auto`-Angeboten mehr als 5 % zurückgenommen (bei weniger als 40 ab zwei), hängt die Pflege nichts mehr an. Das Nachprüfen läuft weiter, und unter der Grenze geht es von selbst weiter. Dazu höchstens 10 `auto`-Seiten je Anbieter.
 
 ### P6 – Freigabe
 
-1. Trockenlauf der Pflege über alle Anbieter in zwei Läufen, danach ein Trockenlauf des Nachtlaufs mit dem Katalog, den sie angehängt hätte.
-2. Ein getrennter Prüfer beurteilt jedes Angebot, das dabei neu in `offers.json` steht, gegen die Website. Freigabe bei höchstens 5 % falschen, unter 40 Angeboten bei keinem. Zusätzlich beurteilt er 40 ausgeschlossene Events; höchstens 10 % davon hätten hineingehört.
+1. Trockenlauf der Pflege über alle Anbieter in zwei Läufen, aufgeteilt per `only`, weil ein Trockenlauf seinen Zustand vergisst. Danach ein Trockenlauf des Nachtlaufs mit dem Katalog, den sie angehängt hätte; er liegt dafür auf einem Branch, denn `stand` nimmt `providers.yaml` nicht mit.
+2. Ein getrennter Prüfer (Opus mit `high`, ohne die Urteile zu kennen) beurteilt jedes Angebot, das dabei neu in `offers.json` steht, gegen die Website. Freigabe bei höchstens 5 % falschen, unter 40 Angeboten bei keinem. Zusätzlich beurteilt er 40 ausgeschlossene Events; höchstens 10 % davon hätten hineingehört.
 3. Ein zweiter Trockenlauf des Nachtlaufs auf diesem Stand (`stand=<Lauf>`): Die neuen Angebote bleiben mit derselben ID, und kein bestehendes geht verloren.
-4. Neues ADR: ersetzt ADR 0046, Punkt 8, und ergänzt ADR 0041 um den Schritt vor dem Gate. Danach stellt der Nutzer `PFLEGE_MODUS` um.
+4. Neues ADR: ersetzt ADR 0046, Punkt 8, ändert dort Punkt 2 (ein bestätigtes Urteil beendet auch einen laufenden Kurs) und ergänzt ADR 0041 um den Schritt vor dem Gate. Besteht die Messung, wird `live` im Zeitplan Standard; ein Start von Hand bleibt ohne Angabe `trocken`. `scripts/lib/discover-workflow.test.ts` hält heute „leer = trocken“ fest und wird angepasst. Umschalten muss danach niemand etwas.
 
-Verfehlt P6 die 5 %, kommt eine zweite Meinung durch die Güteprüfung dazu. Vorher nicht: Sie braucht den Ordner eines Nachtlaufs, übersieht selbst jeden fünften Fehler (ADR 0051), und die zweite Lesung im Nachtlauf prüft schon.
+Verfehlt P6 die 5 %, geht jedes `neu` vor dem ersten Erscheinen auch an die zweite Instanz, und P6 beginnt neu.
 
 ### Zurückgestellt
 
@@ -221,9 +240,10 @@ Verfehlt P6 die 5 %, kommt eine zweite Meinung durch die Güteprüfung dazu. Vor
 
 ### Tests
 
-- `lib/verdicts.ts`: Übertragung bei neuem Preis, neuer Beschreibung, ausgebucht und vergangenem Termin; neues Urteil bei anderem Titel, neuer Uhrzeit, anderem Alter und Ort. Verwaiste Einheit, Seite ohne `auto`, zurückgenommenes Angebot.
+- `lib/verdicts.ts`: Übertragung bei neuem Preis, neuer Beschreibung, ausgebucht und vergangenem Termin; neues Urteil bei anderem Titel, neuer Uhrzeit, anderem Alter und Ort. Verwaiste Einheit, Seite ohne `auto`.
 - Build: `auto` ohne Urteil zeigt nichts, nur `neu` erscheint, `keepRunning` hält ein zurückgenommenes Angebot nicht.
 - Nachtlauf mit Attrappe: Nur Neues wird beurteilt; Gegenstück eine Nacht weg ändert nichts, zwei Nächte weg führt zu neuem Urteil; neuer Zwilling im Bestand prüft `neu` erneut; gezeigtes Angebot bleibt bei `unklar`; Fehler in allen drei Fällen; der Gate-Richter sieht nur gezeigte Events.
+- Zweite Instanz mit Attrappe: Merker liest genau eine Einheit genau einmal; fortbestehender Widerspruch ruht 28 Tage; ein bestätigtes `falsch` in einer ganz neu gelesenen Einheit wird vom ID-Gate nicht gehalten, ein unsicheres nimmt nichts heraus; Obergrenze je Nacht und Notbremse, auch das Wiederanlaufen.
 - Auszug: Eine neue Seite mit `auto` ändert die Kennung der übrigen Einheiten nicht.
 - Pflege mit Attrappe: `neu` neben `falsch` hängt die Seite an; nur `falsch` hängt nichts an; `data/raw` bleibt unberührt.
 
@@ -232,6 +252,19 @@ Verfehlt P6 die 5 %, kommt eine zweite Meinung durch die Güteprüfung dazu. Vor
 ## Etappe 3 – Entdecken
 
 Derselbe Richter für die Angebote neuer Anbieter, neues Eval mit 5.6 (auch mit niedrigen Stufen), danach der Monatslauf (Plan 0050, S6). Eigenes Kapitel und Review vor dem Bau.
+
+## Etappe 4 – Übrige Handarbeit
+
+Was danach noch auf einen Menschen wartet, bekommt je ein Kapitel mit Review:
+
+| heute von Hand | soll |
+|---|---|
+| ID-Gate `unklar` und `data/id-hinnehmen.yaml` | Der Richter ist schon Opus mit `high`, ein stärkeres Modell hilft nicht. Nach einigen Nächten gilt das neue Ergebnis, und nur die strittigen alten Angebote bleiben samt ID mit Frist (Vorbild `kept`, ADR 0050). So endet jedes Halten von selbst |
+| Klärfälle und Ablehnungen des Entdeckens | zweite Instanz (Etappe 3) |
+| unbekannter oder unklarer Ort | zweiter Versuch mit einem starken Modell und dem Geocoder |
+| tote oder gesperrte Seite, neue Adresse | die Pflege sucht Ersatz und streicht die alte Seite |
+| rotes Größenbudget | noch offen; bis dahin hängt die Pflege nichts an und versucht es später wieder |
+| Wächter-Issue | nur noch Nachricht über Ausfälle, die kein Lauf beheben kann (Anmeldung, Technik) |
 
 ## Risiken
 
@@ -265,6 +298,14 @@ Unabhängiger Plan-Review, Urteil „überarbeiten“: zwei Blocker, neun Major,
 - **Weggelassen:** die Übernahme der Lesung nach `data/raw`, die zweite Meinung, die Parallelität und die Messung eines anderen Lesers. Das weicht von den ersten Festlegungen der Etappe ab.
 - **Ergänzt:** Rückweg für `neu` und Gegenstücke, Gegenstück auf derselben Seite, verwaiste Einheiten, Auszug je Einheit, Rücknahme eines einzelnen Angebots, die betroffenen Gates.
 - **Offen für den Bau:** ob `data:validate` und `pipeline nachspielen` mit dem Filter zurechtkommen, hat das Review nicht geprüft.
+
+## Nachtrag: ohne Handarbeit (2026-12-30)
+
+Nach der Vorgabe des Nutzers neu: P4a, Rücknahme und Notbremse (P5), `live` als Standard (P6), Etappe 4. Unabhängiger Plan-Review dieser Teile, Urteil „überarbeiten“: drei Blocker, fünf Major, zwei Minor. Alle eingearbeitet.
+
+- **Blocker:** Die Rücknahme hing an Plan 0076, der nicht gebaut ist und nichts schreiben darf; jetzt macht sie der Nachtlauf. Eine Sperre über die Angebots-ID griff nicht, weil Events beim Filtern noch keine haben; jetzt steht das Urteil am Event. Und das ID-Gate hätte einen bestätigten Wegfall dauerhaft halten können.
+- **Major:** Neulesen bei Widerspruch mit Merker und Ende, zweite Instanz auch in der Pflege, was „falsch“ heißt, selbsttätige Notbremse, Weg für das ID-Gate in Etappe 4.
+- **Entfallen:** das Feld `angebot` in `abgelehnt` und das Streichen leerer Seiten. Eine Seite ohne `neu` zeigt ohnehin nichts.
 
 ## Zweiter Architektur-Review (2026-12-30)
 
