@@ -1,22 +1,58 @@
 {
  "version": 2,
  "units": {
+  "seite:https://api.production.bsport.io/book/v1/offer/?company=2795&activity=1115067&min_date={von}&max_date={bis}&page_size=200": {
+   "events": [],
+   "inputHash": "2bab27c33a01d421c81601af994c60136374567a9b700a7414dec0f8dae417fd",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T09:35:57+01:00",
+   "read": {
+    "whole": "2026-12-30T09:35:57+01:00",
+    "excerpt": "90db20495a7565bd",
+    "lines": "nJVvfvAh-1ltMmebZKXW5uDP14WsjI5SoYE8Xz6PdHLKft9QmB0-p7YyFiRJAh-1ltuDlQbfIdQHD7uHFMWwgkjf-wPPVHHRhY7WAJgcwaOxkWiOhGw4xXj-BdU7dtfju6pPJAp0MhkQIc-pR2BVzxuw2mnBeGBwJix9K7gi8x_3DO9UABKwI2_q8BqYK868vufmkn3wKl8vlwfgi31XDfhM7xc_R72xhbDTj7ZNfFft1-icOdS1TgWqnGYjmNO36AAbVt4ZwrRRaeA_WfQv7fuFABJ4IjIVfoMaeAmt5aJf2z4nSELYsF-O84pSDlne9HW6_le6AFyiDdrJrTJC64CnMYae-qFR7fb0IBku3lq267xT1js1ty17ByuEqhU9OrLCPsjYIunk_Q-0aEAh-1ltyyIczFqnGUk7aHloH13S4NwIaKVaXFy9Ouz9-Sw3sC5SoYE8Ah-1ltYE44LPPwqTUGaHloH13S4NwIaKVaXFy9Ouz9-Sw3sC0Qs2qnz64NQk5SoYE8Ah-1ltuDlQbfIdQHD7uHFMWwgkjf-wPPVHHRhY7WAJXuEGQTkWiOhGw4xXj-BdU7dtfju6pPJAp0MhkQIc-pR2BVzxuw2mnB0qJ0shx9K7gi8x_3DO9UABKwniG5Z_36vpe3vufmkn3wKl8vlwfgi3v-QbAHzKHoofP2Dzq8hOluKKnzWryMOdS1TgWqnGYjmNO36AAbVt4ZwrRRaeA_WfQv7fuFABJ4IjIVfoMaeAmt5aJf2z4nSELYsF-O84pSDlne9HW6_le6AFyiDdrJrTJC64CnMYae-qFR7fb0IBku3lq267xT1js1ty17ByuEqhU9OrLCPsjYIunk_Q-0aEAh-1ltyyIczFqnGUk7aHloH13S4NwIaKVaXFy9Ouz9-Sw3sC5SoYE8Ah-1ltYE44LPPwqTUGaHloH13S4NwIaKVaXFy9Ouz9-Sw3sC0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn",
+    "at": [],
+    "other": {
+     "vorbei": "11-164"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://api.production.bsport.io/book/v1/offer/?company=2795&activity=1125443&min_date={von}&max_date={bis}&page_size=200": {
+   "events": [],
+   "inputHash": "f6b86dd85e6b756220d010ce2098d874b0b3394274fbfd91cde6380b97b7f6ac",
+   "model": "haiku",
+   "status": "keine-termine",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T09:35:57+01:00",
+   "read": {
+    "whole": "2026-12-30T09:35:57+01:00",
+    "excerpt": "61b938fcabbb8764",
+    "lines": "Kw1Z9lAh-1ltMmebZKXW5uDP14WsjI5SoYE8Xz6PdHLKft9QW9Q1FkYyFiRJAh-1ltuDlQbfsj-cnDLvmVrDgkjf-wPPVHHRNhzupWXuEGQTkWiOhGw4xXj-BdU7dtfju6pPUnKYftElDDiKPecdqyDhs03FJlwOMnRG6G5HddVi6H9UABKwnx_2WPAhmKW2vufmkn3wKl8vRbN7IuWqnGYjRPEEKJH-nlufctP0_gA_WfQv7fuFABJ4IjIVfoMaeAmt5aJf2z4nSELYsF-O84pSDlne9HW6_le6AFyiDdrJrTJC64CnMYae-qFR7fb0IBku3lq267xT1js1ty17ByuEqhU9OrLCPsjYIunk_Q-0aEAh-1ltyyIczFqnGUk70W-3Xb3S4NwIaKVaXFy9Ouz9-Sw3sC5SoYE8Ah-1ltYE44LPPwqTUG0W-3Xb3S4NwIaKVaXFy9Ouz9-Sw3sC0Qs2qnz64NQk0Qs2qnz64NQk0Qs2qn",
+    "at": [],
+    "other": {
+     "vorbei": "11-81"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
   "kandidaten": {
    "events": [],
-   "inputHash": "abf877be7199677574d840aa6edf502bee38705bca19dfac9895b11f1b21e4ca",
+   "inputHash": "9c67100541a76815d923a1b7a115d27a72d2989a4c46978d8dcd6727aafa40bb",
    "model": "ohne-eingabe",
    "status": "keine-termine",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
    "changedAt": "2026-11-22T09:38:14+01:00",
    "emptySince": "2026-11-22T09:38:14+01:00",
    "sources": [],
    "read": {
-    "whole": "2026-12-28T09:08:48+01:00",
-    "excerpt": "7c00cd8923f20e35",
+    "whole": "2026-12-30T09:35:57+01:00",
+    "excerpt": "f2ed444fdbe888a1",
     "lines": "------",
     "at": []
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }
