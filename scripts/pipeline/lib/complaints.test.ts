@@ -116,6 +116,31 @@ describe("complaintsOf: Fundstelle belegt das Angebot nicht", () => {
     expect(complaints(page, [invented], {}, own("Ersatztermin: 4.11."))).toEqual([]);
   });
 
+  it("mehrere Einträge der Liste, aber der Termin eines davon fehlt", () => {
+    const entry = (day: string) => ["Väter im Viertel", "Sa.", `${day},`, "10.00 Uhr"];
+    const page = [...entry("17.10.2026"), "Yoga", ...entry("21.11.2026"), "Yoga", ...entry("19.12.2026")];
+    const lines = [3, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16];
+    const treff = (...days: string[]) => offer("Väter im Viertel", lines, dates(...days));
+    const missed =
+      "events.0 („Väter im Viertel“): in Zeilen 8-11 („Väter im Viertel“) steht der 2026-11-21, unter seinen Terminen nicht; findet es dann statt, fehlt der Tag in dates, sonst gehören die Zeilen nicht in lines";
+    expect(complaints(page, [treff("2026-10-17", "2026-12-19")])).toEqual([missed]);
+    expect(complaints(page, [treff("2026-10-17", "2026-11-21", "2026-12-19")])).toEqual([]);
+    expect(complaints(page, [{ ...treff("2026-10-17"), answer: undefined }])).toEqual([]);
+  });
+
+  it("ein Eintrag ohne Uhrzeit, mit vergangenem oder zu spätem Tag oder neben einem seiner Termine fehlt nicht", () => {
+    const at = (...page: string[]) =>
+      complaints(
+        ["Treff 17.10.2026, 10 Uhr", "Yoga", ...page],
+        [offer("Treff", [3, ...page.map((_, i) => 5 + i)], dates("2026-10-17"))],
+      );
+    expect(at("Anmeldung bis 10.10.2026")).toEqual([]);
+    expect(at("19.09.2026, 10 Uhr")).toEqual([]);
+    expect(at("21.10.2027, 10 Uhr")).toEqual([]);
+    expect(at("17.10.2026, 10 Uhr", "Anmeldung bis 10.10.2026, 12 Uhr")).toEqual([]);
+    expect(at("21.11.2026, 10 Uhr")).toHaveLength(1);
+  });
+
   it("Tage vor heute und Tage in einem genannten Zeitraum sind belegt", () => {
     const span = offer("PEKiP", [3], dates("2026-09-30", "2026-10-14", "2026-10-21", "2026-10-28"));
     expect(complaints(["PEKiP, Mi 14.10. – 28.10.26, 10 Uhr"], [span])).toEqual([]);

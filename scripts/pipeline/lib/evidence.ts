@@ -130,6 +130,23 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   return out;
 }
 
+/** So weit reicht der Bestand; spätere Tage lässt die Antwort zu Recht weg */
+const YEAR = 365;
+
+/**
+ * Künftige Tage mit Jahr, die ein Eintrag samt Uhrzeit nennt, wenn kein Termin des Angebots auf einen von ihnen fällt.
+ * Fasst das Modell mehrere Einträge einer Liste zusammen, nennt es sonst manchmal nur die Tage der ersten, und weil auch
+ * die übrigen Zeilen zu einem Angebot gehören, bemerkt es niemand („Väter im Viertel“ des DRK). (Gemessen an 1.649
+ * Fundstellen vom 30.12.2026: drei Einwände, alle berechtigt.)
+ */
+export function skippedDays({ schedule: s }: Pick<RawEvent, "schedule">, entry: string, today: string): string[] {
+  const text = inBerlinTime(entry);
+  if (s.kind !== "dates" || !namesClock(text)) return [];
+  const stated = statedDays(text);
+  if (listedDays(s).some((day) => namesDate(stated, day))) return [];
+  return [...stated].filter((d) => d.length === 10 && d > today && daysBetween(today, d) <= YEAR);
+}
+
 /** Länger zählt niemand die Termine einer Reihe */
 const TWO_YEARS = 730;
 
