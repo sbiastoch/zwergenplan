@@ -1,9 +1,9 @@
 # Plan 0046 – Verfügbarkeit per Rezept: Stufe D neben der Extraktion
 
-Status: Entwurf
+Status: ersetzt durch Plan 0071 (2026-12-30). Seit Plan 0071 liest das Modell nur geänderte Zeilen, ein neuer Platzstand kostet also kaum noch etwas. Die Idee steht weiter in `docs/ideas.md`.
 Datum: 2026-10-25
 
-**Zurückgestellt (Nutzer, 2026-10-25):** „Die Verfügbarkeit, also freie Plätze ist für mich eher optional. Wichtiger ist, dass neue Angebote von bekannten Anbietern zuverlässig auftauchen.“ Dieser Plan bleibt als ausgearbeiteter Entwurf mit drei Reviews liegen und steht in `docs/ideas.md`.
+**Zurückgestellt (Nutzer, 2026-10-25):** „Die Verfügbarkeit, also freie Plätze ist für mich eher optional. Wichtiger ist, dass neue Angebote von bekannten Anbietern zuverlässig auftauchen.“ Dieser Plan blieb als ausgearbeiteter Entwurf mit drei Reviews liegen und steht in `docs/ideas.md`.
 
 **Neuschnitt (2026-10-26):** ADR 0033 (`docs/adr/0033-crawling-architektur.md`) ordnet die Crawling-Architektur neu. Die Programmseite wird die Einheit der Extraktion (Plan 0048, `docs/plans/0048-nachtlauf-seite-als-einheit.md`); damit hätte ein Rezept seine Einheit, und `live`/`recipes` gehörten an die Einheit statt an den Anbieter. Die Reservierung ADR 0034 entfällt. Wird dieser Plan wieder aufgenommen, muss er auf Plan 0048 aufsetzen und neu reviewt werden. Die Bezüge auf Plan 0045 und Plan 0047 zeigen auf deren Archiv-Fassungen.
 

@@ -6,7 +6,7 @@ Bezug:
 - ADR 0030 (neu, `docs/adr/0030-eine-kategorie-je-angebot.md`): löst ADR 0003, Punkt „Themen und Kategorien“, und die Invariante „Kategorien werden berechnet, nie gespeichert“ (`docs/architecture.md`, ADR 0012) teilweise ab
 - Plan 0014 (`docs/plans/archiv/0014-kategorie-etikett-folgt-filter.md`): wird zurückgebaut
 - Plan 0024 (`docs/plans/archiv/0024-karte-im-app-look.md`, E5 `mainCategory`), Plan 0030 und ADR 0024 (Kategorien eines Anbieters aus seinen Angeboten)
-- Plan 0032 (`docs/plans/0032-daten-automatisch.md`): Cache-Schlüssel E4, Bremsen E8, Evals E9, N3 (Neu-Extraktion nach Wechsel von Prompt, Schema oder Modell)
+- Plan 0032 (`docs/plans/archiv/0032-daten-automatisch.md`): Cache-Schlüssel E4, Bremsen E8, Evals E9, N3 (Neu-Extraktion nach Wechsel von Prompt, Schema oder Modell)
 - Skill `babyevents-nuernberg`, Abschnitt 5 („Modell wechseln“: einmal höhere Token-Bremse)
 
 ## Anlass
