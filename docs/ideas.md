@@ -184,6 +184,7 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - GVO Oldenburg (Eltern-Kind-Turnen): `robots.txt` erlaubt die Seite, der Server antwortet dem Abruf aber mit einer Bot-Prüfung statt mit dem Programm. Umgangen wird sie nicht; es bliebe, den Verein zu fragen.
   - Nicole Rohlfs (Babymassage): `robots.txt` sperrt die ganze Website für alle. Ob eine Ausnahme nach ADR 0054 in Frage kommt, ist nicht geprüft.
   - Musik mit Wiebke hat erst mit dem nächsten Starttermin wieder Angebote.
+- **Gehaltene Listen nach dem Lesen aller Kursseiten** (Plan 0087, „Schattenlauf“): Im Trockenlauf hielt das ID-Gate die DRK-Kategorie 130 (alte Dublette) und die Kaiserswerther Familienakademie (Beratungstermine werden zu einer Monatsreihe). Nennt sie nach dem Düsseldorfer Nachtlauf auch das Wächter-Issue, entscheidet der Nutzer über einen Eintrag in `data/id-hinnehmen.yaml`.
 - **Testlücken und Doku-Drift aus der Nachprüfung** (Plan 0017, „Nachprüfung“): 15 von 128 Unit-Mutationen und eine von 7 E2E-Mutationen fing kein Test. Die Einzelliste stand nur in der damaligen Session.
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
 - **Kurs, dessen Quelle vergangene Termine nicht mehr nennt** (Plan 0053, „Offen“): Er gilt dann als noch nicht begonnen. Für schon bekannte Kurse hält der Bestand den Beginn seit Plan 0068 fest; neu gefundene trifft es weiter.

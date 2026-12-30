@@ -1,6 +1,6 @@
 # Plan 0087 – Alle Kursseiten einer Liste lesen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 485d7928 (2026-12-30)
 Datum: 2026-12-29
 Bezug:
 - ADR 0048 und Plan 0070 (`docs/plans/archiv/`): Der Nachtlauf holt die Kursseiten, die eine Terminseite verlinkt (`detail` im Katalog)
@@ -155,3 +155,7 @@ Das ID-Gate hielt zwei Einheiten, sie zeigen bis zu einer Entscheidung den alten
 
 - **DRK, Kategorie 130:** ein altes Angebot passt zu demselben neuen Kurs wie ein anderes (vermutlich eine alte Dublette). Im zurückgehaltenen Ergebnis hat kein Kurs mehr nur einen Termin, bisher sind es 27.
 - **Kaiserswerther:** Zehn einzelne Beratungstermine werden zu einer Monatsreihe, fünf alte IDs haben kein eigenes Ziel mehr.
+
+## Live geprüft (30.12.2026)
+
+Nachtlauf Oldenburg auf `485d7928`: Die Ev. Familien-Bildungsstätte hat 77 statt 59 Angebote und 986 statt 284 Termine, 3 statt 40 ohne Ende (Rückbildung, die nur auf der Sammelseite steht). Keine ID ging verloren. Beginn und Ende stimmen bei allen 72 Angeboten mit Kursseite. Düsseldorf folgt mit dem nächsten Nachtlauf.
