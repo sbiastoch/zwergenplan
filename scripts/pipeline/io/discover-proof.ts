@@ -15,7 +15,7 @@ import type { CallRecord, ExtractKeyParts, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
 import type { LookUp } from "../lib/found-places.ts";
 import { createPlaceBook } from "../lib/place-book.ts";
-import { isV2, providerStatus } from "../lib/raw.ts";
+import { providerStatus } from "../lib/raw.ts";
 import { planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import type { fetchInputs } from "./fetch-inputs.ts";
@@ -185,7 +185,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
     const id = unitIdOf({ url });
     const unit = input.units.find((u) => u.id === id);
     if (unit?.status === "fehler") return `nicht abrufbar: ${unit.reason ?? "Fehler"}`;
-    const state = raw && isV2(raw) ? raw.units[id] : undefined;
+    const state = raw ? raw.units[id] : undefined;
     if (state?.status === "fehler") return `Extraktion gescheitert: ${state.reason ?? "Fehler"}`;
     return "kein Angebot für 0–3 Jahre mit künftigem Termin";
   };
@@ -195,7 +195,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   const technical = termine.flatMap((g) => {
     const id = unitIdOf(g);
     const unit = input.units.find((u) => u.id === id);
-    const state = raw && isV2(raw) ? raw.units[id] : undefined;
+    const state = raw ? raw.units[id] : undefined;
     // ein Abruffehler steht auch im Zustand der Einheit; dort zählt nur seine Klasse (K1)
     const failed = unit?.status === "fehler" ? technicalFetch(unit) : state?.status === "fehler";
     return failed ? [g.url] : [];
@@ -221,7 +221,7 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   // Auch ein Ort mit noch offener Lage zählt: Sonst entschiede eine Störung des Geocoders über die Aufnahme
   const book = createPlaceBook({
     provider: entry,
-    places: (isV2(raw) && raw.places) || [],
+    places: raw.places ?? [],
     lookUp: ctx.lookUp(entry.region),
     today: ctx.today,
   });
@@ -248,7 +248,6 @@ async function proveFetched(entry: Anbieter, input: FetchedProvider, ctx: ProofC
   // Legt der Build das Angebot einer Seite mit dem einer anderen zusammen, zählt es nur bei einer. Bringt die Seite
   // allein ein Angebot, hat sie trotzdem Ertrag und bleibt (S3-Korrekturen, K5: post-sv, Babyschwimmen)
   const solo = (url: string): boolean => {
-    if (!isV2(raw)) return false;
     const unit = raw.units[unitIdOf({ url })];
     if (!unit || unit.events.length === 0) return false;
     const alone = batchesFromRaw({ [entry.id]: { ...raw, units: { [unitIdOf({ url })]: unit } } }, providers, {

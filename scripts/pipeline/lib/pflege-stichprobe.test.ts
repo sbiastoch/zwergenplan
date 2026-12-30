@@ -76,6 +76,7 @@ const event = (providerId: string, url: string, title = TITLES[n % TITLES.length
     venueId: `${providerId}-ort`,
     title,
     summary: "Für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",

@@ -21,7 +21,7 @@ import {
 } from "../../../src/domain/time.ts";
 import { buildFromState } from "./build-offers.ts";
 import type { DiscoverState, PflegeErgebnis, Seite } from "./discover-state.ts";
-import { isV2, type ProviderRaw, type UnitState } from "./raw.ts";
+import type { ProviderRaw, UnitState } from "./raw.ts";
 import { compatibleAge, conflictingLabels, sameCoreTitle, similarTitle } from "./similar.ts";
 import { unitsOf } from "./units.ts";
 import { canonicalUrl, normalizeUrl } from "./url.ts";
@@ -78,7 +78,7 @@ const durableLong = (u: Pick<UnitState, "klasse" | "klasseSince">, today: string
  * Einheiten, die der wirksame Katalog nicht nennt (`--katalog`, entfernte Seite), zählen nicht (Arch-Review S1, m4).
  */
 export function durableUnitIds(provider: Anbieter, raw: ProviderRaw | undefined, today: string): string[] {
-  if (!raw || !isV2(raw)) return [];
+  if (!raw) return [];
   const known = new Set(unitsOf(provider, { candidates: true, hadKandidaten: true }).map((u) => u.id));
   return Object.entries(raw.units)
     .filter(([id, u]) => known.has(id) && durableLong(u, today))
@@ -102,10 +102,6 @@ export function comparisonRaws(
   for (const [id, raw] of Object.entries(raws)) {
     const p = byId.get(id);
     if (p?.role !== "anbieter") continue;
-    if (!isV2(raw)) {
-      out[id] = raw;
-      continue;
-    }
     const known = new Set(unitsOf(p, { candidates: true, hadKandidaten: true }).map((u) => u.id));
     const units = Object.fromEntries(
       Object.entries(raw.units).filter(([u, s]) => known.has(u) && !durableLong(s, today)),
@@ -154,7 +150,7 @@ export function simulateNight(o: {
 }): { candidate: Offer[]; own: Offer[]; neighbors: Offer[]; errors: string[] } {
   const id = o.entry.id;
   const base = o.comparison[id];
-  const { units, places } = base && isV2(base) ? base : { units: {} };
+  const { units, places } = base ? base : { units: {} };
   // Sonst fehlten hier die Angebote an gefundenen Orten, und jede Seite, die sie nennt, hätte Ertrag
   const own = places ? { places } : {};
   const others: Record<string, ProviderRaw> = {};

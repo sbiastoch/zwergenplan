@@ -9,20 +9,22 @@ import {
   ROBOTS_EXEMPT_HOSTS,
   RobotsError,
   refuseServerError,
+  resetHttp,
   resolvePageUrl,
   robotsBlockedKnown,
   robotsCached,
   robotsExceptionStats,
   robotsUnreachable,
-  setAbruf,
   setKnownBans,
   setRobotsExceptions,
-  UA,
   withHostSlot,
 } from "./http.ts";
 import { drive, type Manual, manualClock, settle } from "./manual-clock.ts";
 
-/** Fake-Server: Antwort je URL; protokolliert URL, Methode, Body und `redirect` jedes Aufrufs */
+/**
+ * Fake-Server: Antwort je URL; protokolliert URL, Methode, Body und `redirect` jedes Aufrufs. Eine robots.txt, die der
+ * Test nicht nennt, gibt es nicht (404, alles erlaubt); ihre Abrufe stehen in `robots` statt in `log`.
+ */
 function fakeFetch(routes: Record<string, () => Response>) {
   const log: Array<{
     url: string;
@@ -31,8 +33,14 @@ function fakeFetch(routes: Record<string, () => Response>) {
     redirect: string | undefined;
     headers: Record<string, string>;
   }> = [];
+  const robots: string[] = [];
   const impl = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = String(input);
+    const route = routes[url];
+    if (!route && url.endsWith("/robots.txt")) {
+      robots.push(url);
+      return new Response("", { status: 404 });
+    }
     log.push({
       headers: Object.fromEntries(new Headers(init?.headers)),
       url,
@@ -40,17 +48,15 @@ function fakeFetch(routes: Record<string, () => Response>) {
       body: typeof init?.body === "string" ? init.body : undefined,
       redirect: init?.redirect,
     });
-    const route = routes[url];
     if (!route) throw new Error(`unerwarteter Abruf ${url}`);
     return route();
     // Cast nötig: das Fake deckt nur die von io/http.ts genutzte Signatur ab, nicht `fetch.preconnect`
   }) as typeof fetch;
-  return { impl, log };
+  return { impl, log, robots };
 }
 
-// Mechanik von Weiterleitung und Zeichensatz ohne robots.txt; die Tests zu `neu` schalten selbst um (Plan 0048, N1)
 beforeEach(() => {
-  setAbruf("alt");
+  resetHttp();
   setKnownBans([]);
 });
 
@@ -73,12 +79,13 @@ describe("fetchPage: Weiterleitungen je Sprung", () => {
     const f = fakeFetch({ "https://a.example.net/": redirect(302, "http://169.254.169.254/latest/meta-data") });
     await expect(fetchPage("https://a.example.net/", { fetchImpl: f.impl })).rejects.toThrow(/interne Adresse/);
     expect(f.log).toHaveLength(1);
+    expect(f.robots).toEqual(["https://a.example.net/robots.txt"]);
   });
 
   it("interne Adresse schon als erstes Ziel: kein Abruf", async () => {
     const f = fakeFetch({});
     await expect(fetchPage("http://localhost:3000/", { fetchImpl: f.impl })).rejects.toThrow(/interne Adresse/);
-    expect(f.log).toEqual([]);
+    expect([...f.log, ...f.robots]).toEqual([]);
   });
 
   it("mehr als 5 Sprünge: Fehler", async () => {
@@ -182,20 +189,12 @@ describe("fetchPage: Zeichensatz", () => {
   });
 });
 
-describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
-  afterEach(() => setAbruf("alt"));
+describe("User-Agent und robots.txt (Plan 0048, E8)", () => {
+  afterEach(() => resetHttp());
   const robots = (txt: string) => () => new Response(txt, { status: 200, headers: { "content-type": "text/plain" } });
 
-  it("alt: Browser-UA, keine robots.txt", async () => {
-    setAbruf("alt");
-    const f = fakeFetch({ "https://a.example.net/kurse": ok("Kurse") });
-    await fetchPage("https://a.example.net/kurse", { fetchImpl: f.impl });
-    expect(f.log.map((l) => l.url)).toEqual(["https://a.example.net/kurse"]);
-    expect(f.log[0]?.headers["user-agent"]).toBe(UA);
-  });
-
-  it("neu: eigener User-Agent auch für robots.txt, robots.txt einmal je Origin und Lauf", async () => {
-    setAbruf("neu");
+  it("eigener User-Agent auch für robots.txt, robots.txt einmal je Origin und Lauf", async () => {
+    resetHttp();
     const f = fakeFetch({
       "https://a.example.net/robots.txt": robots("User-agent: *\nDisallow: /intern/\n"),
       "https://a.example.net/kurse": ok("Kurse"),
@@ -213,7 +212,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
   });
 
   it("gesperrt: RobotsError mit klasse gesperrt, ohne Abruf der Seite und ohne Wiederholung", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://a.example.net/robots.txt": robots("User-agent: zwergenplan\nDisallow: /intern/\n"),
     });
@@ -224,7 +223,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
   });
 
   it("jede Station einer Weiterleitung wird geprüft, robots.txt selbst wird weitergeleitet", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://a.example.net/robots.txt": robots(""),
       "https://a.example.net/alt": redirect(301, "https://b.example.net/intern/neu"),
@@ -242,7 +241,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     const status = (n: number) => () => new Response("weg", { status: n });
     const run = async (routes: Record<string, () => Response>, urls = [`${A}/kurse`]) => {
       const m = manualClock();
-      setAbruf("neu", m.clock);
+      resetHttp(m.clock);
       const f = fakeFetch(routes);
       const one = (u: string) =>
         fetchPage(u, { fetchImpl: f.impl }).then(
@@ -328,7 +327,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
 
     it("robots.txt hängt: nach zweimal 15 s gilt sie als nicht erreichbar", async () => {
       const m = manualClock();
-      setAbruf("neu", m.clock);
+      resetHttp(m.clock);
       const impl = ((input: string | URL | Request, init?: RequestInit) =>
         String(input).endsWith("/robots.txt")
           ? new Promise<Response>((_, reject) => {
@@ -349,7 +348,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
 
     it("Browser: Verbindungsfehler macht den Host tot, ein anderer Fehler nicht, 5xx nennt beide Gründe", async () => {
       const m = manualClock();
-      setAbruf("neu", m.clock);
+      resetHttp(m.clock);
       const f = fakeFetch({ [`${A}/robots.txt`]: status(503) });
       await drive(m, checkPageUrl(`${A}/x`, { fetchImpl: f.impl }));
       const slot = (message: string) =>
@@ -375,7 +374,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
   });
 
   it("robots.txt mit mehr als 5 Weiterleitungen gilt als nicht vorhanden: alles erlaubt (RFC 9309, 2.3.1.2)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const routes: Record<string, () => Response> = { "https://a.example.net/kurse": ok("Kurse") };
     routes["https://a.example.net/robots.txt"] = redirect(302, "/r0");
     for (let i = 0; i < 7; i++) routes[`https://a.example.net/r${i}`] = redirect(302, `/r${i + 1}`);
@@ -386,7 +385,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
   });
 
   it("checkPageUrl reicht fetchImpl und signal an die robots.txt weiter (Nachtrag 4, M3)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const seen: Array<{ url: string; signal: AbortSignal | null | undefined }> = [];
     const impl = (async (input: string | URL | Request, init?: RequestInit) => {
       seen.push({ url: String(input), signal: init?.signal });
@@ -406,19 +405,19 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     expect(seen[0]?.signal?.aborted).toBe(true);
   });
 
-  it("robotsCached: nach dem ersten Abruf ja, nach setAbruf nein (Nachtrag 4, Minor 3)", async () => {
-    setAbruf("neu");
+  it("robotsCached: nach dem ersten Abruf ja, nach resetHttp nein (Nachtrag 4, Minor 3)", async () => {
+    resetHttp();
     const f = fakeFetch({ "https://d.example.net/robots.txt": () => new Response("weg", { status: 429 }) });
     expect(robotsCached("https://d.example.net")).toBe(false);
     await checkPageUrl("https://d.example.net/kurse", { fetchImpl: f.impl }).catch(() => undefined);
     // auch „unerreichbar“ steht im Cache
     expect(robotsCached("https://d.example.net")).toBe(true);
-    setAbruf("neu");
+    resetHttp();
     expect(robotsCached("https://d.example.net")).toBe(false);
   });
 
   it("robotsBlockedKnown: gesperrte URLs geladener Origins, fremde Origins ohne Abruf (Plan 0050, S3-Korrekturen, K1)", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://e.example.net/robots.txt": () => new Response("User-agent: *\nDisallow: /medien/\n", { status: 200 }),
     });
@@ -435,12 +434,10 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     // (Arch-Review 2, Minor)
     expect(f.log.map((l) => l.url)).toEqual(["https://e.example.net/robots.txt"]);
     expect(robotsCached("https://fremd.example.org")).toBe(false);
-    setAbruf("alt");
-    expect((await robotsBlockedKnown(["https://e.example.net/medien/programm.pdf"])).size).toBe(0);
   });
 
   it("Nominatim und OpenHolidays ohne robots-Prüfung", async () => {
-    setAbruf("neu");
+    resetHttp();
     expect(ROBOTS_EXEMPT_HOSTS).toEqual(["nominatim.openstreetmap.org", "openholidaysapi.org"]);
     const f = fakeFetch({
       "https://nominatim.openstreetmap.org/search?q=x": () => new Response("[]", { status: 200 }),
@@ -448,11 +445,11 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
     });
     await fetchJson("https://nominatim.openstreetmap.org/search?q=x", { fetchImpl: f.impl });
     await fetchJson("https://openholidaysapi.org/PublicHolidays", { fetchImpl: f.impl });
-    expect(f.log.map((l) => l.url).some((u) => u.endsWith("/robots.txt"))).toBe(false);
+    expect(f.robots).toEqual([]);
   });
 
   it("resolvePageUrl: Ziel nach Weiterleitungen, jede Station geprüft, Status egal", async () => {
-    setAbruf("neu");
+    resetHttp();
     const f = fakeFetch({
       "https://a.example.net/robots.txt": robots(""),
       "https://a.example.net/widget": redirect(302, "/widget/neu"),
@@ -465,7 +462,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
 });
 
 describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
-  afterEach(() => setAbruf("alt"));
+  afterEach(() => resetHttp());
   const robotsTxt = (txt: string) => () =>
     new Response(txt, { status: 200, headers: { "content-type": "text/plain" } });
   /** wie fakeFetch, aber mit der Zeit jedes Abrufs */
@@ -484,7 +481,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("robots.txt noch nicht geladen, zwei Seiten parallel: nichts verklemmt, je 60 s Abstand", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
       "https://a.example.net/eins": ok("1"),
@@ -507,7 +504,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("Weiterleitung auf denselben Host wartet, auf einen fremden nicht; http → https desselben Hosts wartet", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
       "http://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
@@ -532,7 +529,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("Wiederholung nach 5xx wartet max(2 s, Abstand)", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     let n = 0;
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 30\n"),
@@ -544,7 +541,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("die Wartezeit zählt nicht ins Zeitlimit; ein hängender Body reißt es, resolvePageUrl liest ihn nicht", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const hanging = () => new Response(new ReadableStream({ start() {} }), { status: 200 });
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
@@ -568,7 +565,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("verschiedene Hosts warten nicht aufeinander; ohne Abstand laufen Abrufe parallel", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
       "https://b.example.net/robots.txt": robotsTxt("User-agent: *\nDisallow: /intern/\n"),
@@ -592,7 +589,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("über 120 s: gesperrt ohne Abruf der Seite; erschöpfte Wartezeit: voruebergehend, die Seiten davor kommen durch", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const routes: Record<string, () => Response> = {
       "https://weit.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 121\n"),
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 100\n"),
@@ -623,7 +620,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("maxCrawlDelayMs: auch eine Weiterleitung auf einen Host über der Grenze wird abgelehnt", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt(""),
       "https://langsam.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
@@ -643,7 +640,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("Abbruch während des Wartens: sofort, ohne Anfrage", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
       "https://a.example.net/kurse": ok("Kurse"),
@@ -662,7 +659,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("Abbruch in der Schlange: sofort, auch wenn die Anfrage davor noch wartet (Arch-Review Minor 5)", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 60\n"),
       "https://a.example.net/eins": ok("1"),
@@ -690,7 +687,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("withHostSlot: robots.txt eines zweiten Origins im eigenen Platz verklemmt nicht (Arch-Review Minor 1)", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
       "http://a.example.net/robots.txt": robotsTxt(""),
@@ -706,7 +703,7 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
 
   it("withHostSlot: fn läuft im Platz, mit Abstand zur vorigen Anfrage", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = timedFetch(m, {
       "https://a.example.net/robots.txt": robotsTxt("User-agent: *\nCrawl-delay: 10\n"),
     });
@@ -718,21 +715,21 @@ describe("Crawl-delay: Abstand je Host (Plan 0063, E2, E3)", () => {
     expect(at).toBe(10_000);
   });
 
-  it("checkPageUrl liefert den Abstand; ohne Crawl-delay und mit alt keinen, ohne Statistik", async () => {
-    setAbruf("neu");
+  it("checkPageUrl liefert den Abstand; ohne Crawl-delay keinen, ohne Statistik", async () => {
+    resetHttp();
     const f = fakeFetch({
       "https://c.example.net/robots.txt": () => new Response("User-agent: *\nCrawl-delay: 2.5\n"),
     });
     await expect(checkPageUrl("https://c.example.net/kurse", { fetchImpl: f.impl })).resolves.toBe(2500);
-    setAbruf("alt");
-    await expect(checkPageUrl("https://c.example.net/kurse", { fetchImpl: f.impl })).resolves.toBeUndefined();
+    resetHttp();
+    await expect(checkPageUrl("https://frei.example.net/kurse", { fetchImpl: f.impl })).resolves.toBeUndefined();
     expect(crawlDelayStats()).toEqual([]);
   });
 });
 
 describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
   afterEach(() => {
-    setAbruf("alt");
+    resetHttp();
     setRobotsExceptions([]);
   });
   const text = (body: string) => () => new Response(body, { status: 200, headers: { "content-type": "text/plain" } });
@@ -759,7 +756,7 @@ describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
   /** Abruf mit gestellter Uhr: Text der Seite oder Fehler */
   async function get(routes: Record<string, () => Response>, url = URL_) {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = fakeFetch(routes);
     const result = await drive(
       m,
@@ -861,7 +858,7 @@ describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
   it("Browser im Platz des Hosts landet auf der Ausnahme, während ein anderer sie abruft: nichts verklemmt (M2)", async () => {
     except(undefined);
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const open = `${P}/offen`;
     const f = fakeFetch({ ...base, [`${P}/robots.txt`]: text("User-agent: *\nCrawl-delay: 10\nDisallow: /kurse/\n") });
     // `withHostSlot` nimmt kein fetchImpl; robots.txt und llms.txt lädt deshalb die Vorprüfung in den Cache des Laufs
@@ -878,7 +875,7 @@ describe("Ausnahmen von robots.txt (ADR 0054, Plan 0083)", () => {
   it("robots.txt und llms.txt je Origin und Lauf einmal", async () => {
     except(undefined);
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     const f = fakeFetch({ ...base, [`${P}/kurse/2`]: text("2") });
     const both = [URL_, `${P}/kurse/2`].map((u) => fetchPage(u, { fetchImpl: f.impl }));
     await drive(m, Promise.all(both));

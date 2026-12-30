@@ -20,7 +20,7 @@ import {
   withKeepIds,
 } from "../lib/id-gate.ts";
 import { decide, type Judge, type Verdict } from "../lib/judge.ts";
-import { isV2, type ProviderRaw, type ProviderRawV2, type UnitState, venuesFrom } from "../lib/raw.ts";
+import { type ProviderRaw, type UnitState, venuesFrom } from "../lib/raw.ts";
 import { holdUnit, isGated } from "../lib/refresh.ts";
 import type { IdGateEntry } from "../lib/report.ts";
 import type { RestingFile } from "../lib/resting.ts";
@@ -53,7 +53,7 @@ export interface IdGateOptions {
 
 export interface IdGateResult {
   /** geänderte Zustände je Anbieter (nur die mit gerichteten Einheiten) */
-  raws: Record<string, ProviderRawV2>;
+  raws: Record<string, ProviderRaw>;
   entries: IdGateEntry[];
   calls: CallRecord[];
   /** Einheiten, die gehalten wurden (Ergebnis `gehalten` im Bericht) */
@@ -95,7 +95,7 @@ function revertAll(o: IdGateOptions, calls: CallRecord[], why: string): IdGateRe
   const gated = new Map<string, Set<string>>();
   for (const [id, n] of Object.entries(o.next)) {
     const p = o.prev[id];
-    if (!p || !isV2(p) || !isV2(n)) continue;
+    if (!p) continue;
     // ohne `gatedUnits` (das selbst geworfen haben kann): jede Einheit mit neuem Ergebnis, eine Obermenge der gated
     const units = new Set(
       Object.entries(n.units).flatMap(([u, after]) => {
@@ -108,7 +108,7 @@ function revertAll(o: IdGateOptions, calls: CallRecord[], why: string): IdGateRe
   }
   for (const [id, raw] of Object.entries(heldBack(o.prev, o.next, gated))) {
     const units = gated.get(id);
-    if (!units || !isV2(raw)) continue;
+    if (!units) continue;
     out.raws[id] = raw;
     out.held[id] = [...units].sort();
     for (const unit of out.held[id] ?? [])
@@ -125,7 +125,7 @@ function holdAll(o: IdGateOptions, out: IdGateResult, gated: ReturnType<typeof g
         holdAfterCheck(o, out, { providerId, unit, lost: [] }, unit, "grenze", why);
 }
 
-const unitsIn = (raw: ProviderRaw | undefined) => (raw && isV2(raw) ? raw.units : {});
+const unitsIn = (raw: ProviderRaw | undefined) => (raw ? raw.units : {});
 
 /** Inkonsistenter Zustand im Gate: nie still durchlassen (Arch-Review m1), sondern über `runIdGate` halten. */
 function inconsistent(what: string): never {
@@ -186,8 +186,8 @@ async function gate(o: IdGateOptions, calls: CallRecord[]): Promise<IdGateResult
     const raw = out.raws[loss.providerId] ?? o.next[loss.providerId];
     const prevRaw = o.prev[loss.providerId];
     const provider = byId.get(loss.providerId);
-    if (!raw || !isV2(raw) || !prevRaw || !isV2(prevRaw) || provider?.role !== "anbieter")
-      inconsistent(`${loss.providerId} ohne Zustand V2 oder nicht im Katalog`);
+    if (!raw || !prevRaw || provider?.role !== "anbieter")
+      inconsistent(`${loss.providerId} ohne Zustand oder nicht im Katalog`);
     const prevUnit = prevRaw.units[loss.unit];
     const nextUnit = raw.units[loss.unit];
     if (!prevUnit || !nextUnit) inconsistent(`${loss.providerId} ${loss.unit} fehlt`);
@@ -368,8 +368,7 @@ function holdAfterCheck(
   const prevRaw = o.prev[loss.providerId];
   const raw = out.raws[loss.providerId] ?? o.next[loss.providerId];
   const fresh = o.next[loss.providerId];
-  if (!prevRaw || !isV2(prevRaw) || !raw || !isV2(raw) || !fresh || !isV2(fresh))
-    inconsistent(`${loss.providerId} ohne Zustand V2`);
+  if (!prevRaw || !raw || !fresh) inconsistent(`${loss.providerId} ohne Zustand`);
   const prevUnit = prevRaw.units[unit];
   // das neue Ergebnis ohne `keepIds`: Das Erbe gilt nur mit dem Urteil, das hier nicht trug
   const nextUnit = fresh.units[unit];

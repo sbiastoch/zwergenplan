@@ -12,12 +12,11 @@ import type { LookUp } from "../lib/found-places.ts";
 import { shownEvents } from "../lib/kept.ts";
 import { eventsIn, placesIn, withMoves, withOtherVersions } from "../lib/moves.ts";
 import { createPlaceBook, type PlaceBook } from "../lib/place-book.ts";
-import { type BeilageState, isV2, type ProviderRawV2, type UnitState } from "../lib/raw.ts";
+import type { BeilageState, ProviderRaw, UnitState } from "../lib/raw.ts";
 import {
   afterStrongRetry,
   applyOutcome,
   eventUnits,
-  migrate,
   needsStrongRetry,
   type ProviderResult,
   planRefresh,
@@ -32,7 +31,6 @@ import {
 import type { ExpandWindow } from "../lib/schedule.ts";
 import { KANDIDATEN, type UnitDef, unitExcerpt, unitsOf } from "../lib/units.ts";
 import { RAW_DIR, readRaw, writeRaw } from "./files.ts";
-import type { Abruf } from "./http.ts";
 
 export interface RefreshOptions {
   provider: Anbieter;
@@ -49,13 +47,6 @@ export interface RefreshOptions {
   mayRetry?: (own: readonly CallRecord[]) => boolean;
   /** vor jeder Einheit (Plan 0048, E9): Zeitbudget und Bremse; nein → die übrigen Einheiten bleiben `offen` */
   mayContinue?: (own: readonly CallRecord[]) => boolean;
-  /**
-   * Angebote des Anbieters im Vorstand (`offerUnits`): Ohne Rohdatei gilt der Anbieter als umzustellen und wird gegen
-   * sie geprüft (E7). Standard 0 (Entdecken: ein neuer Anbieter).
-   */
-  prevOfferCount?: number;
-  /** Umstellung auch bei Einbruch oder gescheiterter Einheit (E7, `--umstellen` nach Prüfung) */
-  forceMigrate?: boolean;
   /** Schlägt Orte nach, die der Katalog nicht kennt (Plan 0077, E2); ohne bleibt ein Angebot dort am Hauptort */
   lookUp?: LookUp;
   /** Jede Einheit ganz neu lesen (`--neu-lesen`, Plan 0071, E10) */
@@ -72,8 +63,6 @@ export interface RefreshOptions {
   outDir?: string;
   /** ID-Gate (ADR 0041): Hat ein Mensch das seit `heldSince` gehaltene Ergebnis hingenommen (`data/id-hinnehmen.yaml`)? */
   acceptHeld?: (heldSince: string) => boolean;
-  /** Abrufart des Laufs (`setAbruf`), Teil der Fassung (Arch-Review 2, M2); ohne Angabe die des Nachtlaufs */
-  abruf?: Abruf;
 }
 
 type UnitResult = RefreshResult | "offen";
@@ -81,8 +70,7 @@ type UnitResult = RefreshResult | "offen";
 export type RefreshOutcome =
   /**
    * `units`: Ergebnis je Einheit; `warnings`: Hinweise der Prüfung zu neuen Antworten (`validateRaw`), nur wenn es
-   * welche gibt; `migration`: Grund, warum die Umstellung aussteht (V1 bleibt unverändert, E7); `dropped`: verwaiste
-   * Einheiten, die entfallen sind (E1, geänderte URL)
+   * welche gibt; `dropped`: verwaiste Einheiten, die entfallen sind (E1, geänderte URL)
    */
   | {
       kind: "done";
@@ -93,7 +81,6 @@ export type RefreshOutcome =
       called: boolean;
       calls: CallRecord[];
       warnings?: string[];
-      migration?: string;
       dropped?: string[];
       /** je Einheit ihre Detailseiten von heute (Plan 0070, E2) */
       details?: Record<string, DetailPages>;
@@ -207,9 +194,9 @@ async function refreshUnit(
 /** Zustand der Beilagen nach diesem Abruf (E1): Fehlerserie und Fehlerklasse wie bei Einheiten. */
 function nextBeilagen(
   fetched: FetchedProvider["beilagen"],
-  prev: ProviderRawV2["beilagen"],
+  prev: ProviderRaw["beilagen"],
   now: string,
-): ProviderRawV2["beilagen"] {
+): ProviderRaw["beilagen"] {
   const out: Record<string, BeilageState> = {};
   for (const [id, b] of Object.entries(fetched)) {
     const old = prev?.[id];
@@ -230,9 +217,7 @@ function nextBeilagen(
 export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome> {
   const rawDir = o.rawDir ?? RAW_DIR;
   const outDir = o.outDir ?? rawDir;
-  const prevRaw = readRaw(rawDir, o.provider.id);
-  const v1 = prevRaw && !isV2(prevRaw) ? prevRaw : undefined;
-  const last = prevRaw && isV2(prevRaw) ? prevRaw : undefined;
+  const last = readRaw(rawDir, o.provider.id);
   const book = createPlaceBook({
     provider: o.provider,
     places: last?.places ?? [],
@@ -247,7 +232,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const hasNews = (last?.places ?? []).some((p) => !p.geo && news.ready.has(p.id));
   const prevUnits: Readonly<Record<string, UnitState>> = withMoves(lastUnits, news);
   // `kandidaten` gibt es, wenn er nur über Kandidaten läuft, Kandidaten hat oder der Vorzustand sie hat (E1)
-  const hadKandidaten = prevUnits[KANDIDATEN] !== undefined || (v1?.sources.length ?? 0) > 0;
+  const hadKandidaten = prevUnits[KANDIDATEN] !== undefined;
   const units = o.fetched.units.filter(
     (u) => u.id !== KANDIDATEN || o.fetched.via === "kandidaten" || u.candidates.length > 0 || hadKandidaten,
   );
@@ -258,7 +243,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const orphans = Object.keys(prevUnits).filter((id) => !ids.has(id));
   const fresh = units.filter((u) => prevUnits[u.id] === undefined);
   const baseline =
-    !v1 && fresh.length > 0 && orphans.length > 0
+    fresh.length > 0 && orphans.length > 0
       ? orphans.reduce((n, id) => n + eventUnits(shownEvents(prevUnits[id] ?? { events: [] }), o.today), 0)
       : undefined;
 
@@ -285,14 +270,12 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
       fetched: o.fetched,
       prev,
       ...(prev === undefined && baseline !== undefined ? { baseline } : {}),
-      ...(v1 && unit.id === KANDIDATEN ? { prevSources: v1.sources } : {}),
       keyParts: o.keyParts,
       today: o.today,
       now: o.now,
       freeDays: o.freeDays,
       ...(prev?.held && o.acceptHeld?.(prev.held.since) ? { acceptHeld: true } : {}),
       ...(o.reread ? { reread: true } : {}),
-      ...(o.abruf ? { abruf: o.abruf } : {}),
     };
     const { fetchDetail } = o;
     /** Viele Detailseiten dauern Minuten: Vor jeder gilt, was vor jeder Einheit gilt */
@@ -347,7 +330,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
   const unclearIssued = book.issued(used);
 
   const write = (): void => {
-    const beilagen = nextBeilagen(o.fetched.beilagen, prevRaw && isV2(prevRaw) ? prevRaw.beilagen : undefined, o.now);
+    const beilagen = nextBeilagen(o.fetched.beilagen, last?.beilagen, o.now);
     writeRaw(outDir, o.provider.id, {
       version: 2,
       units: next,
@@ -357,38 +340,7 @@ export async function refreshProvider(o: RefreshOptions): Promise<RefreshOutcome
     });
   };
   const unitList = units.map((u) => ({ id: u.id, result: results[u.id] ?? "offen", events: next[u.id]?.events ?? [] }));
-  // ohne Rohdatei, aber mit Angeboten im Vorstand: wie eine Umstellung gegen diese Angebote geprüft
-  // eine V1-Datei ohne inputHash (nie extrahiert, Vorstand aus offers.json) wird gegen den Vorstand geprüft (Arch-Review 3, m2)
-  const legacy = v1
-    ? v1.inputHash !== undefined
-      ? eventUnits(v1.events, o.today)
-      : (o.prevOfferCount ?? 0)
-    : prevRaw === undefined && (o.prevOfferCount ?? 0) > 0
-      ? o.prevOfferCount
-      : undefined;
-  if (legacy !== undefined) {
-    // Umstellung (E7): nur ganz oder mit `--umstellen`; sonst bleibt die V1-Datei unverändert (bzw. es gibt keine)
-    const m = migrate({ old: legacy, units: unitList, today: o.today });
-    if (stop) return { ...stop, calls, ...(warnings.length > 0 ? { warnings } : {}) };
-    // eine offene Einheit (Zeitbudget, Bremse) hat keinen Stand: auch `--umstellen` schreibt dann nicht, sonst fielen
-    // ihre alten Angebote samt IDs weg (Arch-Review M2)
-    const open = unitList.some((u) => u.result === "offen");
-    // Ausfall und offene Einheiten zählen wie sonst (Ampel, 20-%-Regel; Arch-Review 2, M1); der Grund steht in `migration`
-    const summary = summarize(unitList.map((u) => u.result));
-    const visible = ["ausgefallen", "fehler", "offen", "teilausfall"].includes(summary);
-    if (open || (!m.ok && !o.forceMigrate))
-      return {
-        kind: "done",
-        result: visible ? summary : "umstellung-ausstehend",
-        units: results,
-        readings,
-        called,
-        calls,
-        migration: m.ok ? "Lauf vorzeitig beendet" : m.reason,
-        ...(warnings.length > 0 ? { warnings } : {}),
-      };
-    write();
-  } else if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0 || hasNews) write();
+  if (Object.values(results).some((r) => r !== "offen") || dropped.length > 0 || hasNews) write();
   if (stop) return { ...stop, calls, ...(warnings.length > 0 ? { warnings } : {}) };
   return {
     kind: "done",

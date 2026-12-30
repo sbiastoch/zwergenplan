@@ -8,7 +8,7 @@ import { buildFromState } from "../lib/build-offers.ts";
 import type { ExtractInput, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
 import type { LookUp, Lookup, StatedPlace } from "../lib/found-places.ts";
-import { type FoundPlace, isV2, type ProviderRawV2, type RawEvent } from "../lib/raw.ts";
+import type { FoundPlace, ProviderRaw, RawEvent } from "../lib/raw.ts";
 import { isGated } from "../lib/refresh.ts";
 import { okOutcome, rawEvent } from "../lib/test-events.ts";
 import { readRaw, writeRaw } from "./files.ts";
@@ -63,12 +63,12 @@ const fetched = (units: FetchedUnit[]): FetchedProvider => ({
 
 let n = 0;
 /** Mehrere Nächte über demselben Verzeichnis */
-function nights(start?: ProviderRawV2) {
+function nights(start?: ProviderRaw) {
   const dir = join(scratch, `raw-${n++}`);
   if (start) writeRaw(dir, provider.id, start);
   const raw = () => {
     const r = readRaw(dir, provider.id);
-    if (!r || !isV2(r)) throw new Error("kein Zustand");
+    if (!r) throw new Error("kein Zustand");
     return r;
   };
   return {
@@ -100,7 +100,7 @@ function nights(start?: ProviderRawV2) {
     },
   };
 }
-const build = (raw: ProviderRawV2, day: number, previous?: OffersFile) => {
+const build = (raw: ProviderRaw, day: number, previous?: OffersFile) => {
   const date = `2026-10-${String(day).padStart(2, "0")}`;
   const r = buildFromState({
     raws: { [provider.id]: raw },

@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import type { Offer, OffersFile } from "../../src/domain/schema.ts";
 import { berlinIsoDate } from "../../src/domain/time.ts";
 import { frozenNight } from "./frozen-night.ts";
-import { isV2, type ProviderRaw } from "./lib/raw.ts";
+import type { ProviderRaw } from "./lib/raw.ts";
 import type { RestingFile } from "./lib/resting.ts";
 import { listedOffers } from "./lib/running-courses.ts";
 
@@ -66,9 +66,7 @@ describe("Laufende Kurse und fester Wortlaut an einer ganzen Nacht (Plan 0068, E
   const silent = Object.fromEntries(
     Object.entries(night.raws).map(([id, raw]): [string, ProviderRaw] => [
       id,
-      isV2(raw)
-        ? { ...raw, units: Object.fromEntries(Object.entries(raw.units).map(([u, s]) => [u, { ...s, events: [] }])) }
-        : { ...raw, events: [] },
+      { ...raw, units: Object.fromEntries(Object.entries(raw.units).map(([u, s]) => [u, { ...s, events: [] }])) },
     ]),
   );
 

@@ -6,7 +6,7 @@ import { type PageOutcome, programmeText } from "../lib/fetch.ts";
 import { type PageTask, planFetch } from "../lib/select.ts";
 import { unitIdOf } from "../lib/units.ts";
 import { fetchDetail, fetchInputs, fetchOutcome, proofInput, unitInputs } from "./fetch-inputs.ts";
-import { setAbruf } from "./http.ts";
+import { resetHttp } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { openArchive, packPages, type RawPage, sealArchive, unpackPages } from "./raw-pages.ts";
 import { hostQueue } from "./site-crawl.ts";
@@ -150,7 +150,7 @@ const keys = generateKeyPairSync("rsa", {
 describe("fetchInputs mit keep (Plan 0066, E1)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    setAbruf("alt");
+    resetHttp();
   });
   const KURSE = "https://example.org/kurse?von={von}";
   const API = "https://api.example/graphql";
@@ -187,6 +187,7 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
   const answers = () =>
     vi.stubGlobal("fetch", async (input: string | URL | Request) => {
       const url = String(input);
+      if (url.endsWith("/robots.txt")) return new Response("", { status: 404 });
       const html = { headers: { "content-type": "text/html; charset=utf-8" } };
       if (url.startsWith("https://example.org/kurse")) return new Response(HTML, html);
       if (url === API) return new Response(JSON_BODY, { headers: { "content-type": "application/json" } });
@@ -197,7 +198,7 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
   /** Abruf mit vorgestellter Uhr: Die Seite ohne Antwort wird zweimal wiederholt, mit Pausen */
   const run = (opts: Parameters<typeof fetchInputs>[3]) => {
     const m = manualClock();
-    setAbruf("alt", m.clock);
+    resetHttp(m.clock);
     answers();
     return drive(m, fetchInputs(planFetch(catalog, { today: "2026-10-11" }), catalog, "2026-10-11", opts));
   };
@@ -234,7 +235,7 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
   });
 
   it("PDF: die Bytes, bevor `pdftotext` sie liest, auch bei 404 (Arch-Review Teil A, 1)", async () => {
-    setAbruf("alt");
+    resetHttp();
     const bytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x00, 0xff]);
     vi.stubGlobal("fetch", async () => new Response(bytes, { status: 404 }));
     const keep = vi.fn();
@@ -270,7 +271,7 @@ describe("fetchInputs mit keep (Plan 0066, E1)", () => {
 describe("Detailseiten (Plan 0070, E1 und E2)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    setAbruf("alt");
+    resetHttp();
   });
   const DETAIL = "https://example.org/kurs?id=";
   const BODY = `<html><body><p>Unsere Kurse</p>${PROSE}<a href="/kurs?id=7">PEKiP</a><a href="/kontakt">Kontakt</a></body></html>`;
@@ -279,7 +280,7 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
     vi.stubGlobal("fetch", async () => new Response(BODY, { status, headers: { "content-type": "text/html" } }));
 
   it("die Terminseite nennt sie, aus dem Abruf wie aus dem Browser; ohne `detail` nichts", async () => {
-    setAbruf("alt");
+    resetHttp();
     answer();
     const task = { url: A, kind: "html", detail: DETAIL } as const;
     const browser = { render: async () => ({ status: 200, finalUrl: A, body: BODY, contentType: "text/html" }) };
@@ -299,7 +300,7 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
   });
 
   it("eine Detailseite wird abgerufen wie jede andere: Text, Antwort fürs Archiv, Fehlerklasse", async () => {
-    setAbruf("alt");
+    resetHttp();
     answer();
     const keep = vi.fn();
     expect(await fetchDetail(`${DETAIL}7`, keep)).toMatchObject({
@@ -315,8 +316,12 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
 
   it("hängt sie, ist nach 42 s Schluss (zwei Versuche zu 20 s), nicht nach drei Minuten", async () => {
     const m = manualClock();
-    setAbruf("alt", m.clock);
-    vi.stubGlobal("fetch", async () => new Response(new ReadableStream({ start() {} })));
+    resetHttp(m.clock);
+    vi.stubGlobal("fetch", async (url: unknown) =>
+      String(url).endsWith("/robots.txt")
+        ? new Response("", { status: 404 })
+        : new Response(new ReadableStream({ start() {} })),
+    );
     const page = await drive(m, fetchDetail(`${DETAIL}7`));
     expect(page).toMatchObject({ ok: false, klasse: "voruebergehend" });
     expect(m.now()).toBe(42_000);
@@ -326,12 +331,12 @@ describe("Detailseiten (Plan 0070, E1 und E2)", () => {
 describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    setAbruf("alt");
+    resetHttp();
   });
   const SHELL = '<html><body><div id="app"></div><p>Hebamio v2</p></body></html>';
   const COURSES = `<html><body><h1>Kursliste</h1><p>Rückbildung mit Baby, Do 14.01.2027, 10:15 Uhr</p>${PROSE}</body></html>`;
   const serve = (html: string) => {
-    setAbruf("alt");
+    resetHttp();
     vi.stubGlobal("fetch", async () => new Response(html, { headers: { "content-type": "text/html" } }));
   };
   /** Antwort des Servers und Dokument im Browser */
@@ -394,14 +399,14 @@ describe("Seite ohne Text (Hebamio seit Oktober 2026)", () => {
 describe("fetchOutcome: Crawl-delay (Plan 0063, E3, Test 20)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    setAbruf("alt");
+    resetHttp();
   });
   const noBrowser = { render: async () => Promise.reject(new Error("kein Browser")) };
   const task = (url: string): PageTask => ({ url, kind: "html" });
 
   it("über der Obergrenze: gesperrt; Wartezeit erschöpft: voruebergehend, je mit Grund", async () => {
     const m = manualClock();
-    setAbruf("neu", m.clock);
+    resetHttp(m.clock);
     vi.stubGlobal("fetch", async (input: string | URL | Request) => {
       const url = String(input);
       if (url === "https://weit.example.net/robots.txt") return new Response("User-agent: *\nCrawl-delay: 60200\n");
@@ -434,14 +439,15 @@ describe("Folgeseiten einer Liste (Plan 0073, E2)", () => {
   const plan = () => planFetch([list], { today: "2027-01-04" });
   afterEach(() => {
     vi.unstubAllGlobals();
-    setAbruf("alt");
+    resetHttp();
   });
   /** Antworten je Adresse; nennt die Adressen in der Reihenfolge der Abrufe */
   const run = async (pages: Record<string, () => Response>, opts: Parameters<typeof fetchInputs>[3] = {}) => {
     const m = manualClock();
-    setAbruf("alt", m.clock);
+    resetHttp(m.clock);
     const asked: string[] = [];
     vi.stubGlobal("fetch", async (url: unknown) => {
+      if (String(url).endsWith("/robots.txt")) return new Response("", { status: 404 });
       asked.push(String(url));
       return pages[String(url)]?.() ?? new Response("", { status: 503 });
     });

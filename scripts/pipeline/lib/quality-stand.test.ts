@@ -33,6 +33,7 @@ const event = (title: string, days: string[], start = "10:00") =>
     venueId: "halle",
     title,
     summary: "Turnen für Kleine.",
+    category: "bewegung",
     topics: ["bewegung"],
     format: "kurs",
     registration: "mit-anmeldung",

@@ -15,10 +15,8 @@ on:
       budget_min: { type: string, default: "" }
       only: { type: string, default: "" }
       timeout: { type: string, default: "" }
-      umstellen: { type: string, default: "" }
       neu_lesen: { type: string, default: "" }
       stand: { type: string, default: "" }
-      abruf: { type: string, default: "" }
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: { required: true }
 
@@ -44,8 +42,8 @@ jobs:
   nachtlauf:
     name: Nachtlauf (${{ inputs.modus }})
     runs-on: ubuntu-latest
-    # beim Zeitplan sind die Eingaben leer, dann gilt 90 (Plan 0048, E7)
-    timeout-minutes: ${{ fromJSON(inputs.timeout || '90') }}
+    # beim Zeitplan sind die Eingaben leer, dann gilt 170 (Plan 0048, E7)
+    timeout-minutes: ${{ fromJSON(inputs.timeout || '170') }}
     # auch nicht über den Aufrufer: Er reicht Schreibrechte für die anderen Jobs durch
     permissions:
       contents: read
@@ -95,28 +93,23 @@ jobs:
           MAX_TOKENS: ${{ inputs.max_tokens }}
           RUN_BUDGET_MIN: ${{ inputs.budget_min }}
           ONLY: ${{ inputs.only }}
-          UMSTELLEN: ${{ inputs.umstellen }}
           NEU_LESEN: ${{ inputs.neu_lesen }}
-          TIMEOUT: ${{ inputs.timeout || '90' }}
-          ABRUF: ${{ inputs.abruf || 'neu' }}
+          TIMEOUT: ${{ inputs.timeout || '170' }}
           NETZ: ${{ inputs.netz }}
         run: |
           [[ "$ONLY" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::only enthält unerlaubte Zeichen"; exit 1; }
-          [[ "$UMSTELLEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::umstellen enthält unerlaubte Zeichen"; exit 1; }
           [[ "$NEU_LESEN" =~ ^[a-z0-9,-]*$ ]] || { echo "::error::neu_lesen enthält unerlaubte Zeichen"; exit 1; }
-          [[ "${RUN_BUDGET_MIN:-50}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::budget_min und timeout müssen Zahlen sein"; exit 1; }
+          [[ "${RUN_BUDGET_MIN:-130}" =~ ^[0-9]+$ && "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::budget_min und timeout müssen Zahlen sein"; exit 1; }
           # Zeitbudget mindestens 40 Minuten unter dem Job-Limit: laufende Einheiten (bis zu zwei Aufrufe à 15 Min.),
           # Build, Gates, Bericht und Upload brauchen ihre Zeit; ein Timeout verwirft den ganzen Lauf (E7, Review 4 M1)
-          if (( ${RUN_BUDGET_MIN:-50} + 40 > TIMEOUT )); then
-            echo "::error::budget_min (${RUN_BUDGET_MIN:-50}) + 40 > timeout ($TIMEOUT)"; exit 1
+          if (( ${RUN_BUDGET_MIN:-130} + 40 > TIMEOUT )); then
+            echo "::error::budget_min (${RUN_BUDGET_MIN:-130}) + 40 > timeout ($TIMEOUT)"; exit 1
           fi
           [[ "$NETZ" =~ ^[a-z]+$ ]] || { echo "::error::netz enthält unerlaubte Zeichen"; exit 1; }
           args=(--netz "$NETZ")
           [[ -n "$ONLY" ]] && args+=(--only "$ONLY")
-          [[ -n "$UMSTELLEN" ]] && args+=(--umstellen "$UMSTELLEN")
           [[ -n "$NEU_LESEN" ]] && args+=(--neu-lesen "$NEU_LESEN")
-          # `beide` nur im Modus messen; die CLI lehnt es hier ab (Plan 0048, E8)
-          pnpm pipeline nightly "${args[@]}" --abruf "$ABRUF" --rohseiten rohseiten/seiten.zpr
+          pnpm pipeline nightly "${args[@]}" --rohseiten rohseiten/seiten.zpr
       # wie im Job `fetch`. Scheitert oder hängt nur das Hochladen, darf der Job nicht rot werden: `veroeffentlichen` hielte
       # sonst die Daten der Nacht zurück. Bericht und Wächter melden es (Plan 0066, E3)
       - name: Rohseiten sichern

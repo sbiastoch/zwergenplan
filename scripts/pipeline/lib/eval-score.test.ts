@@ -39,6 +39,7 @@ const event = (over: Record<string, unknown> = {}) =>
     venueId: VENUE,
     title: "Offener Krabbeltreff",
     summary: "Spielen und Austausch für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",
@@ -157,11 +158,6 @@ describe("toEvalOffers", () => {
       sessions: [{ start: "2026-10-12T10:00:00+02:00", end: "2026-10-12T11:00:00+02:00" }],
     } satisfies Offer;
     expect(toEvalOffers([o], { from: "2026-10-11", to: "2027-02-04" })[0]?.category).toBe("buehne");
-    // Bestand vor Stufe A ohne category: Rückfall aus den Themen (Übergang Plan 0037, E10; entfällt in Stufe C).
-    // Der Typ verlangt category seit Stufe B, der JSON-Umweg (implizites `any` statt `as`) baut den alten Stand nach; entfällt in Stufe C.
-    const { category: _, ...ohne } = o;
-    const alt: Offer = JSON.parse(JSON.stringify(ohne));
-    expect(toEvalOffers([alt], { from: "2026-10-11", to: "2027-02-04" })[0]?.category).toBe("musik");
   });
 });
 

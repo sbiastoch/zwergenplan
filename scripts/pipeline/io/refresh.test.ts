@@ -6,7 +6,7 @@ import type { Anbieter } from "../../../src/domain/schema.ts";
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import type { CallRecord, ExtractInput, ExtractOutcome, Extractor } from "../lib/extract.ts";
 import type { FetchedProvider, FetchedUnit } from "../lib/fetch.ts";
-import { isV2, type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
+import { type ProviderRaw, RawEvent, type UnitState } from "../lib/raw.ts";
 import { readRaw, writeRaw } from "./files.ts";
 import { refreshProvider } from "./refresh.ts";
 
@@ -36,6 +36,7 @@ const ev = (title: string): RawEvent =>
     venueId: "familientreff-beispiel-haus",
     title,
     summary: "Spielen und Austausch für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",
@@ -129,7 +130,7 @@ async function run(
     rawDir: dir,
   });
   const raw = readRaw(dir, provider.id);
-  return { r, raw, u: (k = 0) => (raw && isV2(raw) ? raw.units[unitId(k)] : undefined) };
+  return { r, raw, u: (k = 0) => (raw ? raw.units[unitId(k)] : undefined) };
 }
 
 /** Antwort zur Seite: Alle Angebote stehen in ihrer einzigen Zeile */
@@ -284,15 +285,6 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     expect(f.seen[2]?.known).toEqual({ events: events(2), asked: new Set([0, 1]), isReread: true });
   });
 
-  it("Abrufart des Laufs geht in partsHash, nicht in inputHash; ohne Angabe wie neu (Arch-Review 2, M2)", async () => {
-    const extracted = async (abruf?: "alt" | "neu") =>
-      (await run(fake(ok(2, "haiku"), ok(2, "sonnet")), abruf ? { abruf } : {})).u();
-    const [none, neu, alt] = [await extracted(), await extracted("neu"), await extracted("alt")];
-    expect(alt?.inputHash).toBe(neu?.inputHash);
-    expect(alt?.partsHash).not.toBe(neu?.partsHash);
-    expect(none?.partsHash).toBe(neu?.partsHash);
-  });
-
   it("Abbruch über mayContinue nach zwei von drei Einheiten: zwei neue, eine alte, Datei gültig", async () => {
     let left = 2;
     const f = fake(ok(3, "haiku", "Neu"), ok(3, "sonnet"));
@@ -308,7 +300,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
       [unitId(1)]: "extrahiert",
       [unitId(2)]: "offen",
     });
-    expect(raw && isV2(raw)).toBe(true);
+    expect(raw).toBeDefined();
     expect(u(0)?.events[0]?.title).toBe("Neu 1");
     expect(u(2)).toEqual(state(2));
   });
@@ -344,117 +336,6 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     expect(u(1)).toBeUndefined();
   });
 
-  describe("Umstellung vom alten Format (E7)", () => {
-    const v1: ProviderRaw = { ...state(6), sources: [] };
-
-    it("alle Einheiten gelungen: V2", async () => {
-      const { r, raw } = await run(
-        fake(ok(3, "haiku"), ok(3, "sonnet")),
-        { provider: three, fetched: fetchedWith([unit(0), unit(1), unit(2)]) },
-        v1,
-      );
-      expect(r).toMatchObject({ kind: "done", result: "extrahiert" });
-      expect(raw && isV2(raw) && Object.keys(raw.units)).toEqual([unitId(0), unitId(1), unitId(2)]);
-    });
-
-    it("eine Einheit gescheitert: V1 unverändert, sichtbar als teilausfall, Grund in migration", async () => {
-      const down = unit(1, { status: "fehler", reason: "HTTP 500", klasse: "voruebergehend", pages: [], text: "" });
-      const { r, raw } = await run(
-        fake(ok(3, "haiku"), ok(3, "sonnet")),
-        { provider: three, fetched: fetchedWith([unit(0), down, unit(2)]) },
-        v1,
-      );
-      expect(r).toMatchObject({ kind: "done", result: "teilausfall" });
-      expect(r.kind === "done" && r.migration).toBe(`ohne gültiges Ergebnis: ${unitId(1)} (ausgefallen)`);
-      expect(raw).toEqual(v1);
-    });
-
-    it("Sammelkalender der Vornacht fällt aus: kandidaten ausgefallen, V1 unverändert (Arch-Review 3, M1)", async () => {
-      const withSources: ProviderRaw = { ...state(6), sources: ["evtermine"] };
-      const empty: FetchedUnit = {
-        id: "kandidaten",
-        status: "leer",
-        pages: [],
-        candidates: [],
-        text: "",
-      };
-      const { r, raw } = await run(
-        fake(ok(6, "haiku"), ok(6, "sonnet")),
-        { fetched: { ...fetchedWith([unit(0), empty]), adapterIssues: { evtermine: "HTTP 500" } } },
-        withSources,
-      );
-      expect(r.kind === "done" && r.units["kandidaten"]).toBe("ausgefallen");
-      expect(r).toMatchObject({ kind: "done", result: "teilausfall" });
-      expect(raw).toEqual(withSources);
-    });
-
-    it("V1 ohne inputHash: geprüft gegen den Vorstand (Arch-Review 3, m2)", async () => {
-      const never: ProviderRaw = {
-        events: [],
-        status: "fehler",
-        reason: "Bot-Schutz",
-        failingSince: "2026-10-01T03:00:00+02:00",
-        checkedAt: "2026-10-01T03:00:00+02:00",
-        sources: [],
-      };
-      const { r, raw } = await run(fake(ok(1, "haiku"), ok(1, "sonnet")), { prevOfferCount: 6 }, never);
-      expect(r).toMatchObject({
-        kind: "done",
-        result: "umstellung-ausstehend",
-        migration: "Einbruch (6 → 1 Angebote)",
-      });
-      expect(raw).toEqual(never);
-    });
-
-    it("Einbruch: V1 unverändert", async () => {
-      const { r, raw } = await run(fake(ok(1, "haiku"), ok(1, "sonnet")), {}, v1);
-      expect(r).toMatchObject({
-        kind: "done",
-        result: "umstellung-ausstehend",
-        migration: "Einbruch (6 → 1 Angebote)",
-      });
-      expect(raw).toEqual(v1);
-    });
-
-    it("--umstellen mit offener Einheit (Zeitbudget): V1 bleibt unverändert (Arch-Review M2)", async () => {
-      let left = 1;
-      const { r, raw } = await run(
-        fake(ok(3, "haiku"), ok(3, "sonnet")),
-        {
-          provider: three,
-          fetched: fetchedWith([unit(0), unit(1), unit(2)]),
-          forceMigrate: true,
-          mayContinue: () => left-- > 0,
-        },
-        v1,
-      );
-      expect(r).toMatchObject({ kind: "done", result: "offen" });
-      expect(raw).toEqual(v1);
-    });
-
-    it("alle Seiten ausgefallen: ausgefallen wie sonst, nicht nur umstellung-ausstehend (Arch-Review 2, M1)", async () => {
-      const down = unit(0, { status: "fehler", reason: "HTTP 503", klasse: "voruebergehend", pages: [], text: "" });
-      const { r, raw } = await run(fake(ok(3, "haiku"), ok(3, "sonnet")), { fetched: fetchedWith([down]) }, v1);
-      expect(r).toMatchObject({
-        kind: "done",
-        result: "ausgefallen",
-        migration: `ohne gültiges Ergebnis: ${unitId(0)} (ausgefallen)`,
-      });
-      expect(raw).toEqual(v1);
-    });
-
-    it("--umstellen: V2 auch mit dauerhaft scheiternder Seite; die Einheit beginnt leer mit fehler", async () => {
-      const down = unit(1, { status: "fehler", reason: "HTTP 404", klasse: "dauerhaft", pages: [], text: "" });
-      const { r, u } = await run(
-        fake(ok(3, "haiku"), ok(3, "sonnet")),
-        { provider: three, fetched: fetchedWith([unit(0), down, unit(2)]), forceMigrate: true },
-        v1,
-      );
-      expect(r).toMatchObject({ kind: "done", result: "teilausfall" });
-      expect(u(1)).toMatchObject({ events: [], status: "fehler", klasse: "dauerhaft" });
-    });
-  });
-
   it("gescheiterte Beilage: jede Einheit wird ohne sie extrahiert, beilagen hält den Fehler, nie entfernt", async () => {
     const PLAETZE = `${PAGE}/plaetze`;
     const p: Anbieter = {
@@ -468,7 +349,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
       fetched: { ...fetchedWith([unit(0)]), beilagen: { [`seite:${PLAETZE}`]: down } },
     });
     expect(f.seen[0]?.text).not.toContain("plaetze");
-    expect(first.raw && isV2(first.raw) && first.raw.beilagen?.[`seite:${PLAETZE}`]).toMatchObject({
+    expect(first.raw && first.raw.beilagen?.[`seite:${PLAETZE}`]).toMatchObject({
       status: "fehler",
       reason: "Bot-Schutz (Cloudflare)",
       klasse: "voruebergehend",
@@ -496,7 +377,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
       { provider: p, fetched: { ...fetchedWith([unit(0)]), beilagen: { [`seite:${PLAETZE}`]: down } } },
       prev,
     );
-    expect(again.raw && isV2(again.raw) && again.raw.beilagen?.[`seite:${PLAETZE}`]).toMatchObject({
+    expect(again.raw && again.raw.beilagen?.[`seite:${PLAETZE}`]).toMatchObject({
       klasseSince: "2026-10-01T03:00:00+02:00",
       failingSince: "2026-10-01T03:00:00+02:00",
     });
@@ -511,7 +392,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
       text: "",
     };
     const none = await run(fake(ok(4, "haiku"), ok(4, "sonnet")), { fetched: fetchedWith([unit(0), empty]) });
-    expect(none.raw && isV2(none.raw) && Object.keys(none.raw.units)).toEqual([unitId(0)]);
+    expect(none.raw && Object.keys(none.raw.units)).toEqual([unitId(0)]);
     const had: ProviderRaw = {
       version: 2,
       units: { [unitId(0)]: state(4), kandidaten: state(2, { sources: ["evtermine"] }) },
@@ -519,7 +400,7 @@ describe("refreshProvider je Einheit (Plan 0048, E1, E5, E7)", () => {
     const kept = await run(fake(ok(4, "haiku"), ok(4, "sonnet")), { fetched: fetchedWith([unit(0), empty]) }, had);
     expect(kept.r.kind === "done" && kept.r.units["kandidaten"]).toBe("einbruch");
     const raw = kept.raw;
-    expect(raw && isV2(raw) && raw.units["kandidaten"]?.events).toHaveLength(2);
+    expect(raw && raw.units["kandidaten"]?.events).toHaveLength(2);
   });
 });
 
@@ -631,7 +512,7 @@ describe("refreshProvider: Detailseiten (Plan 0070, E2; Plan 0071, E14)", () => 
     const f = fake(ok(4, "haiku"), ok(4, "sonnet"));
     const fetched = linked({ details: [DETAIL, `${DETAIL}2`] });
     const { raw } = await run(f, { fetched, fetchDetail: fetching("voruebergehend").fetchDetail });
-    expect(raw && isV2(raw) && raw.units[unitId(0)]?.detailsFailing).toBeDefined();
+    expect(raw && raw.units[unitId(0)]?.detailsFailing).toBeDefined();
     const controller = new AbortController();
     const { fetchDetail, asked } = fetching();
     const stopped = await run(

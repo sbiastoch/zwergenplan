@@ -3,7 +3,7 @@ import type { Anbieter, Offer, OffersFile, Provider, Session } from "../../../sr
 import { loadFixtures } from "../../../src/domain/test-fixtures.ts";
 import { buildFromState } from "./build-offers.ts";
 import { gatedUnits, heldBack, judgeInputOf, unitLosses, withKeepIds } from "./id-gate.ts";
-import { type ProviderRaw, type ProviderRawV2, RawEvent, type UnitState } from "./raw.ts";
+import { type ProviderRaw, RawEvent, type UnitState } from "./raw.ts";
 
 const TODAY = "2026-10-06";
 const NOW = "2026-10-06T03:00:00+02:00";
@@ -31,6 +31,7 @@ const event = (over: Partial<RawEvent> = {}): RawEvent =>
     venueId: VENUE,
     title: "Offener Krabbeltreff",
     summary: "Spielen und Austausch für Familien mit Babys.",
+    category: "krabbel-spielgruppen",
     topics: ["krabbelgruppe"],
     format: "regelmaessig",
     registration: "ohne-anmeldung",
@@ -73,7 +74,7 @@ const unit = (events: RawEvent[], o: { inputHash?: string; partsHash?: string } 
   checkedAt: NOW,
   changedAt: NOW,
 });
-const raw = (units: Record<string, UnitState>): ProviderRawV2 => ({ version: 2, units });
+const raw = (units: Record<string, UnitState>): ProviderRaw => ({ version: 2, units });
 
 const session = (start: string, end = start): Session => ({ start, end });
 const offer = (id: string, over: Partial<Offer> = {}): Offer => ({
@@ -128,12 +129,6 @@ describe("gatedUnits: Einheiten mit neuer Fassung (ADR 0041, Punkt 2)", () => {
     const legacy = { [P]: raw({ [A]: unit([event()]) }) };
     expect(gatedUnits(legacy, sameParts)).toEqual(new Map([[P, new Set([A])]]));
   });
-
-  it("V1-Zustand auf einer Seite: kein Gate", () => {
-    const v1: ProviderRaw = { events: [event()], status: "ok", checkedAt: NOW, inputHash: "h", sources: [] };
-    const next = { [P]: raw({ [A]: unit([event()], { inputHash: "h-neu", partsHash: "f2" }) }) };
-    expect(gatedUnits({ [P]: v1 }, next).size).toBe(0);
-  });
 });
 
 describe("heldBack: Stand (b)", () => {
@@ -148,7 +143,7 @@ describe("heldBack: Stand (b)", () => {
     expect(b[P]).toEqual(raw({ [A]: oldA, [B]: newB }));
     expect(b["musikschule-beispiel"]).toBe(other);
     // Eingaben bleiben unverändert
-    expect((next[P] as ProviderRawV2).units[A]).toBe(newA);
+    expect((next[P] as ProviderRaw).units[A]).toBe(newA);
   });
 });
 

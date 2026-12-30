@@ -6,12 +6,10 @@
  *                                               Abruf aller Eingaben nach Katalog, normalisiert und gehasht (Plan 0032,
  *                                               E3, S1.2): DIR (Standard runs/<heute>/fetch/) bekommt <id>.txt,
  *                                               hashes.json und report.md; --compare = hashes.json der Vornacht.
- *                                               Kein Modell, nichts nach data/. --abruf beide ruft alles zweimal ab
- *                                               (alt, dann neu) und vergleicht (Plan 0048, S3); Hashes aus neu.
+ *                                               Kein Modell, nichts nach data/.
  *   --rohseiten DATEI                           für `fetch` und `nightly` (Plan 0066, E3): jede Programmseite ungekürzt
  *                                               (bei `render: browser` das gerenderte Dokument), verschlüsselt nach
  *                                               DATEI. Ein Fehler dabei steht im Bericht und beendet den Lauf nicht.
- *                                               Bei --abruf beide nur `neu`.
  *   rohseiten DATEI --schluessel PRIVAT.PEM --out DIR
  *                                               Archiv entschlüsseln und nach DIR auspacken (außerhalb des Repos, muss
  *                                               leer sein): je Seite eine Datei, dazu index.json (Plan 0066, E4).
@@ -22,25 +20,21 @@
  *                                               genügt (2026-12-01), beide einschließlich. Tabelle auf der Konsole,
  *                                               Einzelfälle in DIR/nachspielen.json (Standard runs/<heute>/nachspielen/).
  *                                               Kein Modell, kein Abruf außer den Ferien, nichts nach data/.
- *   --abruf alt|neu                             für jeden Befehl mit Abruf (Plan 0048, E8): neu (Standard seit N1) mit
- *                                               User-Agent zwergenplan und robots.txt, alt (Rückfall) mit Browser-UA.
  *   extract ID [--from DIR]                     Probe der Extraktion eines Anbieters mit dem Modell (Plan 0032, E4):
  *                                               Eingabe aus DIR (Ausgabe von `fetch`), sonst frisch abgerufen;
  *                                               Ergebnis und Aufrufe nach runs/<heute>/extract/<id>.json, nichts nach data/.
  *                                               Eval aller eingefrorenen Fälle: `pnpm eval` (scripts/pipeline/eval.ts, E9).
- *   nightly [--netz <netz>] [--only a,b] [--dry-run] [--neu-lesen a,b|alle] [--umstellen a,b]
+ *   nightly [--netz <netz>] [--only a,b] [--dry-run] [--neu-lesen a,b|alle]
  *                                               Nachtlauf (Plan 0032, E5/E6; Plan 0048): Abruf, je Seite refresh (data/raw),
  *                                               build aus data/raw nach data/offers.json, Zeile in data/kosten.csv;
  *                                               Bericht runs/<heute>/nightly.json, Kosten runs/<heute>/kosten.jsonl.
  *                                               --netz (Standard vgn): nur dessen Anbieter, Bestand und Ruhe unter
  *                                               data/netze/<netz>/ (Plan 0078, E3).
  *                                               --dry-run schreibt raw/, offers.json und kosten.csv nach
- *                                               runs/<heute>/. Zeitbudget RUN_BUDGET_MIN (Standard 50), Bremsen
- *                                               MAX_CALLS (150) und MAX_TOKENS (3 Mio., Opus-Gegenwert) (E8). Rot nur, wenn der
+ *                                               runs/<heute>/. Zeitbudget RUN_BUDGET_MIN (Standard 130), Bremsen
+ *                                               MAX_CALLS (500) und MAX_TOKENS (3,2 Mio., Opus-Gegenwert) (E8). Rot nur, wenn der
  *                                               Build scheitert; die Ampel rechnet `status`. --neu-lesen liest die
  *                                               Seiten dieser Anbieter ganz neu, auch unveränderte (Plan 0071, E10).
- *                                               --umstellen stellt diese Anbieter auch bei Einbruch oder
- *                                               gescheiterter Seite auf V2 um (Plan 0048, E7).
  *   nightly --build-only [--netz <netz>]       Nur Neubau des Bestands (ohne --netz jedes Netzes) aus data/raw und Katalog (gleicher
  *                                               Build, Horizont und ID-Abgleich wie der Nachtlauf), ohne Abruf, ohne
  *                                               Modell, ohne Bericht und kosten.csv; entfernt data/raw/<id>.json von
@@ -83,7 +77,7 @@
  *                                               dorthin, nichts nach data/. Ohne: je Anbieter bis zu 3 Seiten an
  *                                               programme anhängen (höchstens 20 je Lauf), ein Commit je Anbieter nach
  *                                               G1/G2 (S2), am Ende Zustand und kosten.csv als Commit; angehaengt.json
- *                                               für katalog-budget. Nur mit --abruf neu (robots.txt). --katalog
+ *                                               für katalog-budget. --katalog
  *                                               (nur mit --dry-run) ersetzt data/providers.yaml (Messung Ziel 1) und
  *                                               ignoriert die Ruhezeiten. Zeitbudget PFLEGE_BUDGET_MIN (120), Bremsen
  *                                               MAX_CALLS (300), MAX_TOKENS (30 Mio.). In Actions: Bericht nach
@@ -168,13 +162,7 @@ import {
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
 import { browserSession } from "./io/browser.ts";
-import {
-  createDiscoverModel,
-  DISCOVER_CONCURRENCY,
-  discoverArgsError,
-  fetchAggregatorCandidates,
-  runDiscover,
-} from "./io/discover.ts";
+import { createDiscoverModel, DISCOVER_CONCURRENCY, fetchAggregatorCandidates, runDiscover } from "./io/discover.ts";
 import {
   commitNewProvider,
   commitProgrammePages,
@@ -217,7 +205,6 @@ import {
   robotsBlockedKnown,
   robotsExceptionStats,
   robotsUnreachable,
-  setAbruf,
   setKnownBans,
   setRobotsExceptions,
 } from "./io/http.ts";
@@ -246,7 +233,7 @@ import { abortOf, MAX_NEW_PER_RUN, newProvidersIssue, renderDiscoverReport } fro
 import { selectTerms } from "./lib/discover-terms.ts";
 import { DiscoverEvalSchema, evalRegions, freshRunDir, modelEnv, UrteileSchema } from "./lib/eval-discover.ts";
 import { promptHash } from "./lib/eval-score.ts";
-import { compareAbruf, compareHashes, HashesFile, renderAbrufVergleich, renderFetchMarkdown } from "./lib/fetch.ts";
+import { compareHashes, HashesFile, renderFetchMarkdown } from "./lib/fetch.ts";
 import { renderFetchReport } from "./lib/html-extract.ts";
 import { budgetStateMessage } from "./lib/katalog-budget.ts";
 import {
@@ -277,7 +264,6 @@ import { fillPlaceholders } from "./lib/placeholders.ts";
 import { GAP_SAMPLE, OFFER_SAMPLE } from "./lib/quality.ts";
 import { qualityRow } from "./lib/quality-report.ts";
 import { acceptanceFor, type ProviderRaw, rawsOf } from "./lib/raw.ts";
-import { offerUnits } from "./lib/refresh.ts";
 import { renderReplay, replayNights, replayReport } from "./lib/replay.ts";
 import {
   assessRun,
@@ -316,12 +302,10 @@ const { positionals, values } = parseArgs({
     model: { type: "string" },
     effort: { type: "string" },
     "build-only": { type: "boolean", default: false },
-    umstellen: { type: "string" },
     "neu-lesen": { type: "string" },
     venue: { type: "string" },
     faelle: { type: "boolean", default: false },
     aufzeichnen: { type: "boolean", default: false },
-    abruf: { type: "string" },
     katalog: { type: "string" },
     netz: { type: "string" },
     seed: { type: "string" },
@@ -344,13 +328,6 @@ const { positionals, values } = parseArgs({
   },
 });
 const [command, ...args] = positionals;
-// Schalter des Abrufs (Plan 0048, E8), vorübergehend bis N1; `beide` nur für `fetch`
-const abrufValue = values.abruf ?? "neu";
-if (!(abrufValue === "alt" || abrufValue === "neu" || (abrufValue === "beide" && command === "fetch"))) {
-  console.error(`✗ --abruf: alt oder neu erwartet${command === "fetch" ? " (oder beide)" : ""}, nicht ${abrufValue}`);
-  process.exit(1);
-}
-setAbruf(abrufValue === "neu" ? "neu" : "alt");
 
 const today = () => {
   const { year, month, day } = berlinDate(new Date());
@@ -402,20 +379,11 @@ async function fetchCmd() {
     `Abruf: ${plan.providers.length} Anbieter, ${plan.providers.reduce((s, p) => s + p.pages.length, 0)} Seiten, ` +
       `Sammelkalender ${plan.adapters.map((a) => a.adapter).join(", ") || "keine"}`,
   );
-  // bei `beide` zuerst alt; Texte und Hashes sind die des neuen Abrufs (Standard, Cache der Vornacht)
-  const alt = abrufValue === "beide" ? await fetchInputs(plan, catalog, date) : undefined;
-  if (alt) {
-    setAbruf("neu");
-    print("Abruf neu (User-Agent zwergenplan, robots.txt) zum Vergleich");
-  }
   const kept: RawPage[] = [];
   const result = await fetchInputs(plan, catalog, date, values.rohseiten ? { keep: (page) => kept.push(page) } : {});
   const rawPages = values.rohseiten
     ? saveRawPages(kept, { file: resolve(values.rohseiten), fetchedAt: toBerlinIso(new Date()) })
     : undefined;
-  const vergleich = alt
-    ? renderAbrufVergleich(compareAbruf(alt.providers, result.providers), { alt: alt.adapters, neu: result.adapters })
-    : "";
   mkdirSync(out, { recursive: true });
   for (const [id, text] of Object.entries(result.texts)) writeFileSync(join(out, `${id}.txt`), `${text}\n`);
   writeJson(join(out, "hashes.json"), result.providers);
@@ -429,7 +397,7 @@ async function fetchCmd() {
     crawlDelay: crawlDelayStats(),
     robotsExceptions: robotsExceptionStats(),
   });
-  const full = [report, vergleich, rawPages ? `- ${rawPagesLine(rawPages)}\n` : ""].filter((x) => x !== "").join("\n");
+  const full = [report, rawPages ? `- ${rawPagesLine(rawPages)}\n` : ""].filter((x) => x !== "").join("\n");
   writeFileSync(join(out, "report.md"), full);
   print(full);
   print(`✓ ${out}`);
@@ -551,14 +519,12 @@ async function nightly() {
   setRobotsExceptions(catalog);
   const own = new Set(inNetwork(catalog, network).map((p) => p.id));
   /** Genannte Anbieter dieses Netzes; die der anderen übernimmt deren Lauf (Matrix in nightly.yml, Plan 0078, E6) */
-  const providersOf = (option: "only" | "umstellen" | "neu-lesen") => {
+  const providersOf = (option: "only" | "neu-lesen") => {
     const ids = values[option]?.split(",").filter(Boolean);
     const unknown = ids?.find((id) => !catalog.some((p) => p.id === id));
     if (unknown !== undefined) fail(`--${option}: unbekannter Anbieter ${unknown}`);
     return ids?.filter((id) => own.has(id));
   };
-  // nach Prüfung erzwungene Umstellung einzelner Anbieter (Plan 0048, E7); Daten schreibt nur der Workflow
-  const umstellen = providersOf("umstellen");
   const reread = values["neu-lesen"] === "alle" ? [...own] : providersOf("neu-lesen");
   const only = providersOf("only");
   if (only?.length === 0) fail(`--only: kein Anbieter im Netz ${network}`);
@@ -577,10 +543,7 @@ async function nightly() {
     // ID-Gate (ADR 0041): Richter mit LLM_MODEL_JUDGE (Standard opus), Hinnehmen aus data/id-hinnehmen.yaml
     judge: createJudge(),
     accepted: (providerId, heldSince) => acceptanceFor(acceptance, providerId, heldSince, date),
-    ...(umstellen ? { forceMigrate: umstellen } : {}),
     ...(reread ? { reread } : {}),
-    // Abrufart gehört zur Fassung des ID-Gates (Arch-Review 2, M2); `beide` gibt es nur bei fetch
-    abruf: abrufValue === "neu" ? "neu" : "alt",
     ...(values.rohseiten ? { rawPagesFile: resolve(values.rohseiten) } : {}),
     budgetMin,
     brakes: brakes.brakes,
@@ -690,8 +653,6 @@ async function discoverCmd() {
   const date = today();
   const dryRun = values["dry-run"];
   const isEval = values.eval;
-  const argError = discoverArgsError({ abruf: abrufValue });
-  if (argError) fail(argError);
   if (isEval && !dryRun) fail("--eval nur mit --dry-run (Entdecken-Eval)");
   // die Stichprobe enthält Fürther Anbieter: --eval läuft immer für Nürnberg und Fürth zusammen (Plan 0050, E6)
   if (isEval && values.region) fail("--eval läuft immer für Nürnberg und Fürth zusammen, ohne --region");
@@ -895,16 +856,12 @@ async function status() {
   const gates = stepOutcome(values.gates, "--gates");
   const push = stepOutcome(values.push, "--push");
   const verdict = assessRun(report, { live, ...(gates ? { gates } : {}), ...(push ? { push } : {}) });
-  const offersFile = report?.build.written ?? stockFile(report?.network ?? "vgn");
-  const offers = existsSync(offersFile) ? (readPreviousOffers(offersFile)?.offers ?? []) : [];
-  const stock = Object.fromEntries(Object.keys(raws).map((id) => [id, offerUnits(offers, id)]));
   const fetchFile = join(runDir, "fetch", "report.md");
   let md = renderStatus({
     report,
     verdict,
     live,
     raws,
-    stock,
     ...(existsSync(fetchFile) ? { fetchReport: readFileSync(fetchFile, "utf8") } : {}),
   });
   mkdirSync(runDir, { recursive: true });
@@ -1004,7 +961,7 @@ async function oepnv() {
 async function pflegeCmd() {
   const date = today();
   const dryRun = values["dry-run"];
-  const argError = pflegeArgsError({ dryRun, katalog: values.katalog, abruf: abrufValue });
+  const argError = pflegeArgsError({ dryRun, katalog: values.katalog });
   if (argError) fail(argError);
   if (values.region && values.netz) fail("--region oder --netz, nicht beides");
   const regions: RegionId[] = values.region

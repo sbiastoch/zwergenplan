@@ -8,7 +8,7 @@ import { NETWORK_IDS } from "../../../src/domain/regions.ts";
 import { berlinIsoDate, formatGermanDate } from "../../../src/domain/time.ts";
 import { type CostSummary, summarizeCosts } from "./cost.ts";
 import { CALL_STEPS, type CallRecord } from "./extract.ts";
-import { CATEGORY_CONFLICT, isV2, type ProviderRaw, providerStatus, rawEvents, unitStates } from "./raw.ts";
+import { CATEGORY_CONFLICT, type ProviderRaw, providerStatus, rawEvents } from "./raw.ts";
 import type { ProviderResult } from "./refresh.ts";
 
 const REFRESH_RESULTS = [
@@ -24,7 +24,6 @@ const REFRESH_RESULTS = [
   "leer",
   "fehler",
   "teilausfall",
-  "umstellung-ausstehend",
   "offen",
 ] as const satisfies readonly ProviderResult[];
 
@@ -116,8 +115,6 @@ export const NightlyReport = z.object({
   units: z.record(z.string(), z.record(z.string(), z.string())).optional(),
   /** je Einheit, was zu lesen war (`UnitReading`, Plan 0071, E13); fehlt in älteren Berichten */
   readings: z.record(z.string(), z.record(z.string(), UnitReadingSchema)).optional(),
-  /** Anbieter mit ausstehender Umstellung und Grund (E7); fehlt in älteren Berichten */
-  migrations: z.record(z.string(), z.string()).optional(),
   calls: z.array(CallRecordSchema),
   /** Hinweise der Prüfung je Anbieter mit neuer Antwort (`validateRaw`, Teile), nur Anbieter mit Hinweisen */
   warnings: z.record(z.string(), z.array(z.string())),
@@ -136,8 +133,6 @@ export const NightlyReport = z.object({
     errors: z.array(z.string()),
     notes: z.array(z.string()),
     written: z.string().optional(),
-    /** Angebote mit aus den Themen abgeleiteter Kategorie (Übergang Plan 0037, E5); fehlt in älteren Berichten */
-    derivedCategories: z.number().optional(),
     /** vereinte Fassungen (`BuildReport.joined`, Plan 0075, E1); fehlt in älteren Berichten */
     joined: z.array(z.object({ id: z.string(), kept: VersionSchema, dropped: VersionSchema })).optional(),
     /** Anbieter mit einem Sprung nach oben, künftige Termine davor und danach (Plan 0068, E4) */
@@ -257,8 +252,6 @@ export function assessRun(
     // einzelne Seiten im Fehler zählen nicht zur 20-%-Regel (Plan 0048, E10)
     const partial = countOf(r, new Set<ProviderState>(["teilausfall"]));
     if (partial > 0) yellow.push(`${partial} Anbieter mit einzelnen Seiten im Fehler`);
-    const pendingMigration = countOf(r, new Set<ProviderState>(["umstellung-ausstehend"]));
-    if (pendingMigration > 0) yellow.push(`${pendingMigration} Anbieter noch nicht umgestellt (Plan 0048, E7)`);
     const collapses = countOf(r, new Set<ProviderState>(["einbruch"]));
     if (collapses > 0) yellow.push(`${collapses} ${collapses === 1 ? "Einbruch" : "Einbrüche"} zurückgehalten`);
     const undone = countOf(r, UNDONE);
@@ -315,13 +308,11 @@ export function costSection(c: CostSummary, results: Readonly<Record<string, str
 }
 
 /**
- * Zeilen zum Übergang auf `category` (Plan 0037, E2, E5), je nur bei N > 0: abgeleitete Kategorien im Build und
- * Widersprüche zu den Themen in den Events der frisch extrahierten Anbieter. Ohne Einfluss auf die Ampel.
+ * Widersprüche zwischen `category` und Themen in den Events der frisch extrahierten Anbieter, nur bei N > 0 (Plan 0037,
+ * E2). Ohne Einfluss auf die Ampel.
  */
 function categoryLines(r: NightlyReport, raws: Readonly<Record<string, ProviderRaw>>): string[] {
   const out: string[] = [];
-  const derived = r.build.derivedCategories ?? 0;
-  if (derived > 0) out.push(`Kategorie aus Themen abgeleitet: ${de(derived)} Angebote (Übergang Plan 0037)`);
   // Nur frisch extrahierte Anbieter: `pending-uebernommen` läuft ohne Modellaufruf und ohne Warnungen und würde den
   // Nenner nur aufblähen.
   const adopted = Object.keys(r.results).filter((id) => r.results[id] === "extrahiert");
@@ -343,8 +334,6 @@ export interface StatusInput {
   live: LiveStatus;
   /** Zustand je Anbieter nach dem Lauf (data/raw, im Trockenlauf überlagert von runs/<datum>/raw) */
   raws: Readonly<Record<string, ProviderRaw>>;
-  /** Angebote je Anbieter im geschriebenen Stand (für zurückgehaltene Einbrüche) */
-  stock: Readonly<Record<string, number>>;
   /** `runs/<datum>/fetch/report.md` */
   fetchReport?: string;
 }
@@ -396,7 +385,7 @@ const outsideLine = (outside: NonNullable<NightlyReport["build"]["outside"]>) =>
 function placesSection(raws: Readonly<Record<string, ProviderRaw>>, date: string): string[] {
   const rows = Object.entries(raws).flatMap(([id, raw]) => {
     const events = rawEvents(raw);
-    return ((isV2(raw) && raw.places) || []).flatMap((p) => {
+    return (raw.places ?? []).flatMap((p) => {
       const here = events.filter((e) => (e.movingTo ?? e.venueId) === p.id);
       if (p.geo ? p.foundOn !== date : here.length === 0) return [];
       const state = p.geo ? "neu" : `offen (${p.reason})`;
@@ -453,11 +442,10 @@ export function renderStatus(s: StatusInput): string {
   if (r.build.errors.length > 0) out.push("", "**Build-Fehler:**", ...r.build.errors.map((e) => `- ${e}`));
 
   // je Einheit (Plan 0048): eine ausgefallene Seite steht mit ihrer Kennung da
-  const label = (id: string, unit: string) => (unit === "" ? id : `${id} ${unit}`);
   const failing = Object.entries(s.raws).flatMap(([id, raw]) =>
-    unitStates(raw)
+    Object.entries(raw.units)
       .filter(([, u]) => u.status === "fehler")
-      .map(([unit, u]) => `| ${cell(label(id, unit))} | ${cell(u.reason ?? "")} | ${day(u.failingSince)} |`),
+      .map(([unit, u]) => `| ${cell(`${id} ${unit}`)} | ${cell(u.reason ?? "")} | ${day(u.failingSince)} |`),
   );
   const adapterFailures = Object.entries(r.adapters)
     .filter(([, a]) => a.status === "fehler")
@@ -474,14 +462,12 @@ export function renderStatus(s: StatusInput): string {
     );
 
   const pending = Object.entries(s.raws).flatMap(([id, raw]) =>
-    unitStates(raw).flatMap(([unit, u]) => (u.pending ? [{ id, unit, u, pending: u.pending }] : [])),
+    Object.entries(raw.units).flatMap(([unit, u]) => (u.pending ? [{ id, unit, u, pending: u.pending }] : [])),
   );
   if (pending.length > 0) {
     out.push("", "## Zurückgehaltene Einbrüche (E5)", "", "| Anbieter | Bestand | neu |", "|---|---|---|");
     for (const p of pending)
-      out.push(
-        `| ${cell(label(p.id, p.unit))} | ${p.unit === "" ? (s.stock[p.id] ?? 0) : p.u.events.length} | ${p.pending.events.length} |`,
-      );
+      out.push(`| ${cell(`${p.id} ${p.unit}`)} | ${p.u.events.length} | ${p.pending.events.length} |`);
   }
   out.push(...placesSection(s.raws, r.date));
   if (r.removed.length > 0) out.push("", `Zustand entfernt (nicht mehr im Katalog): ${r.removed.join(", ")}`);

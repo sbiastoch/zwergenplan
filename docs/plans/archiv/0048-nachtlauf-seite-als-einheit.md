@@ -1,6 +1,6 @@
 # Plan 0048 – Nachtlauf: die Programmseite als Einheit, ein Wächter, ein Abruf
 
-Status: in Umsetzung (S1 live seit `4328b2d`, Umstellung `32ca5b8` am 2026-10-27; Nachtrag 3 live seit `62f6180`; S2 Wächter live seit `28509f1`; Nachtrag 4 Modellwechsel live seit `dde68a2`; Nachtrag 5 Token-Bremse je Modell; S3 Abruf live seit `b8bcd4a`, N1 entschieden: Standard `neu`; offen: S4 Grenzen und S5 Abschluss, darunter V1-Umstellung und Schalter `--abruf alt` ausbauen)
+Status: abgeschlossen, live seit 6d51ae83 (2026-12-30). Die Schnitte S1 bis S3 sind seit Oktober live (`4328b2d`, `28509f1`, `dde68a2`, `b8bcd4a`), S4 und S5 seit diesem Stand.
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`): Punkte 1 (ein Abruf), 2 (Einheit Seite), 3 (Zustand und Gesundheit), 5 (Wächter) und 7 (Grenzen nach Qualität). Dieser Plan setzt sie um.
@@ -587,7 +587,34 @@ Wegwerf-Skripte unter `runs/s0-0048/` (gitignored): `s0.ts` (Abruf, Einheiten na
   - Impressum: Absatz „Abruf“ (User-Agent `zwergenplan`, robots.txt, einmal pro Nacht, Widerspruch per robots.txt oder Mail), Test in `share-pages.test.ts`, `/browser-review`.
   - **Abweichung:** Der Schalter `--abruf alt` bleibt eine Woche als Rückfall; er und `UA` entfallen mit S5.
 
-### Restpunkte (kommen bei S5 nach `docs/ideas.md`)
+### S4 – Umsetzung (2026-12-30): Grenzen
+
+Gemessen an den Nachtläufen in Actions seit der Umstellung auf Haiku; größter Wert je Größe:
+
+| Größe | größter Lauf | bisher | neu |
+|---|---|---|---|
+| Aufrufe (`MAX_CALLS`) | 246 (52252355959, 28.12., `vgn` ganz neu gelesen) | 150 | 500 |
+| Tokens, Opus-Gegenwert ohne Richter (`MAX_TOKENS`) | 1,58 Mio. (derselbe Lauf) | 3 Mio. | 3,2 Mio. |
+| Zeitbudget (`RUN_BUDGET_MIN`) | 62 Min. (52394557166, 28.12., erster Lauf von `vrr`) | 50 | 130 |
+| `timeout` des Jobs | Zeitbudget + 40 Min. (E7) | 90 | 170 |
+
+- **Begründung der Schwellenänderung:** Die Grenzen sollen vor Schleifen schützen, nicht die Arbeit einer Nacht begrenzen (ADR 0033, Punkt 7). Das alte Zeitbudget tat das nicht mehr: Am 2026-12-29 brach die geplante Nacht von `vrr` nach 50 Minuten mit offenen Anbietern ab (3.395 s, 47 Aufrufe). Gewöhnliche Nächte von `vgn` dauern höchstens 34 Minuten.
+- **Abweichung von E9:** `CONCURRENCY` bleibt 3. Es ist ein Tempo und keine Grenze; mehr gleichzeitige Aufrufe belasten das Nutzungsfenster des Abos.
+- Die Grenzen des Entdeckens setzt Plan 0050, E8.
+
+### S5 – Umsetzung (2026-12-30): Abschluss
+
+- **V1 entfernt.** Alle 160 Rohdateien aller Netze sind V2. `ProviderRaw` ist nur noch das Format je Einheit. Es entfallen `migrate`, `--umstellen` samt Eingabe des Workflows, das Ergebnis `umstellung-ausstehend` und der Befund `umstellung`. `pipeline nachspielen` liest auch die alten Nächte: Mit dem neuen Schema läuft es ab seinem Standard (2026-10-31) für `vgn`, `vrr` und `oldenburg` durch, jeder Build gelang (gemessen am 2026-12-30; `potsdam` hat noch keine zwei Nächte).
+- **Geändertes Verhalten:** Ein Anbieter ohne Rohdatei, aber mit Angeboten im Vorstand, galt bisher als umzustellen und schrieb bei einem Ausfall nichts. Jetzt schreibt er seinen Zustand wie jeder andere, also auch den Fehler. Seine Angebote bleiben, solange er nie gelesen wurde (`rawExtracted`). Gelingt von mehreren Seiten nur ein Teil, gilt er als gelesen, und die Angebote der übrigen Seiten entfallen, bis sie gelesen sind; auch die Einbruchprüfung gegen den Vorstand fehlt. Das ist hingenommen, denn jeder Anbieter mit Angeboten hat heute eine Rohdatei.
+- **Schalter `--abruf` und Browser-User-Agent entfernt**, damit auch der Vergleich `beide`. `partsHashOf` behält das Wort `neu` in der Prüfsumme, sonst liefe jede Einheit einmal unnötig durch das ID-Gate.
+- **Ziele, Woche vom 22. bis 30.12.** (Netz `vgn`, aus der Historie von `data/offers.json` und `data/raw`):
+  - Ziel 1: Kein künftiges Angebot verschwand, dessen Seite gerade im Fehler stand.
+  - Ziel 3: Beide Wächter-Issues (`vgn`, `vrr`) sind offen und wurden am 30.12. fortgeschrieben.
+  - Ziel 5: erfüllt, siehe oben. Ziel 6 ist bei der Umstellung gemessen (Abschnitt „Umstellung“).
+  - ID-Wechsel (Angebot weg, neues desselben Anbieters mit demselben nächsten Beginn): 6 in neun Tagen, alle bei `fbs-nuernberg` am 22. und 24.12.; seit dem 25.12. keiner.
+- **Restpunkte:** „Kontext für `kandidaten`“ und „E12 bei gleicher Bauart“ stehen in `docs/ideas.md`. „Erfundene Folgetermine“ hat Plan 0071, E8 gelöst.
+
+### Restpunkte (seit S5 in `docs/ideas.md`, soweit noch offen)
 
 - **Kontext für `kandidaten`** (S1-Abnahme, `ev-fischbach`): Die Einheit sieht die Texte der eigenen Seiten nicht und nimmt so Angebote auf, die eine Seite ausschließt (Alter). Mögliche Abhilfe: Kandidaten, deren Quelle zugleich eine eigene Seite ist (hier `evangelische-termine.de`, `vid=556`), nur aus der Seite nehmen; vorher im Eval messen.
 - **E12 bei gleicher Bauart** (S1-Abnahme, `stadtteilhaus-fisch`): Zwillinge auch bei gleichem Format und `schedule.kind` erkennen, wenn die Termine des einen ganz im anderen liegen und `mergeParts` sie nicht zusammenlegt (Sammelfassung gegen Einzelgruppen). Vorher im Eval messen, ob dabei echte Parallelgruppen verloren gehen.

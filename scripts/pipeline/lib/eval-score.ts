@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { CategoryField, type Offer, OfferFields, Provider } from "../../../src/domain/schema.ts";
 import { addMonths, berlinIsoDate, fromBerlinLocal } from "../../../src/domain/time.ts";
-import { categoriesOf, fallbackCategory } from "../../../src/domain/topics.ts";
+import { categoriesOf } from "../../../src/domain/topics.ts";
 import { buildOffers, HORIZON_MONTHS } from "./build-offers.ts";
 import { Candidate, type Source } from "./candidate.ts";
 import type { CallRecord } from "./extract.ts";
@@ -132,8 +132,7 @@ export function toEvalOffers(offers: readonly Offer[], window: Window): EvalOffe
           format: o.format,
           registration: o.registration,
           cost: o.cost,
-          // Übergang Plan 0037 (E10): Rückfall für Bestände ohne category (`pnpm eval freeze`); entfällt in Stufe C
-          category: o.category ?? fallbackCategory(o.topics),
+          category: o.category,
           topics: o.topics,
           availability: { status: o.availability.status },
           starts: sessions.map((s) => s.start),

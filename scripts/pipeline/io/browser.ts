@@ -7,15 +7,7 @@
 import { type Browser, type BrowserContext, chromium } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
-import {
-  checkPageUrl,
-  RobotsError,
-  refuseServerError,
-  resolvePageUrl,
-  robotsActive,
-  userAgent,
-  withHostSlot,
-} from "./http.ts";
+import { BOT_UA, checkPageUrl, RobotsError, refuseServerError, resolvePageUrl, withHostSlot } from "./http.ts";
 
 const GOTO_TIMEOUT_MS = 45_000;
 /**
@@ -61,15 +53,15 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
   let browser: ReturnType<BrowserDeps["launch"]> | undefined;
   const once = async (url: string): Promise<FetchedPage> => {
     browser ??= launch();
-    // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: Mit robots.txt löst
-    // `http.ts` die Kette vorher auf und prüft jede Station (Plan 0048, E8)
-    const target = robotsActive() ? await resolveFirst(url) : url;
+    // `page.route` sieht nur die erste Anfrage, Weiterleitungen folgt der Browser selbst: `http.ts` löst
+    // die Kette vorher auf und prüft jede Station gegen robots.txt (Plan 0048, E8)
+    const target = await resolveFirst(url);
     // Ohne festen UA meldet sich Headless-Chromium als „HeadlessChrome“, und eversports zeigt nur die
     // Cloudflare-Sperrseite (Probe 2026-10-11: 9 von 17 Browser-Abrufen); mit UA kommen die Kurse.
     const context = await (await browser).newContext({
       locale: "de-DE",
       timezoneId: "Europe/Berlin",
-      userAgent: userAgent(),
+      userAgent: BOT_UA,
     });
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
@@ -86,7 +78,7 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     // Landet der Browser woanders (Weiterleitung per Skript, Cookie), gilt robots.txt auch dort. Abweichung vom
     // Plan: nicht jede Abweichung ist ein Fehler, nur eine gesperrte. Geprüft wird nur das Dokument oben, nicht
     // Iframes und XHR der Seite (Umfang in Plan 0048, S3; Arch-Review S3, m7)
-    if (robotsActive()) await checkLanding(target, page.url(), checkPageUrl);
+    await checkLanding(target, page.url(), checkPageUrl);
     const deadline = Date.now() + SETTLE_TIMEOUT_MS;
     await page.waitForLoadState("networkidle", { timeout: SETTLE_TIMEOUT_MS }).catch(() => undefined);
     let last = -1;

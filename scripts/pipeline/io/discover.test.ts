@@ -23,7 +23,6 @@ import {
   createDiscoverModel,
   type DiscoverDeps,
   type DiscoverOptions,
-  discoverArgsError,
   runDiscover,
   type StepReply,
 } from "./discover.ts";
@@ -156,6 +155,7 @@ function fakeExtractor(empty: readonly string[] = []): Extractor {
               venueId: input.provider.role === "anbieter" ? input.provider.venues[0]?.id : "",
               title: "Krabbelgruppe",
               summary: "Spielen für Babys.",
+              category: "krabbel-spielgruppen",
               topics: ["krabbelgruppe"],
               format: "regelmaessig",
               registration: "ohne-anmeldung",
@@ -1036,6 +1036,7 @@ describe("Tiefe: Seitenfinder, Ertrag je Seite, zweite Runde, Parallelität (Pla
               venueId: input.provider.role === "anbieter" ? input.provider.venues[0]?.id : "",
               title: TITLES[i % TITLES.length],
               summary: "Spielen für Babys.",
+              category: "krabbel-spielgruppen",
               topics: ["krabbelgruppe"],
               format: "regelmaessig",
               registration: "ohne-anmeldung",
@@ -1818,12 +1819,5 @@ describe("Websuche nur mit Suche (Plan 0050, E3)", () => {
     expect(
       args("bewerten").slice(args("bewerten").indexOf("--tools"), args("bewerten").indexOf("--tools") + 2),
     ).toEqual(["--tools", ""]);
-  });
-});
-
-describe("discoverArgsError (Arch-Review S3, Minor 5)", () => {
-  it("nur mit --abruf neu: der Seitenfinder braucht robots.txt", () => {
-    expect(discoverArgsError({ abruf: "neu" })).toBeUndefined();
-    expect(discoverArgsError({ abruf: "alt" })).toMatch(/--abruf neu/);
   });
 });
