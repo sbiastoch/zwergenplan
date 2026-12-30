@@ -359,8 +359,8 @@ describe("runReading: Der Ort eines Angebots", () => {
       expect((await read(fake(silent, worse), over)).outcome).toMatchObject(stays);
     });
 
-    it("stand der Einwand nicht mehr in der Nachricht, hat das Modell auch nicht geschwiegen", async () => {
-      // 31 Zeilen mit einem Tag, zu denen die erste Antwort nichts sagt, gehen dem Ort voraus
+    it("er geht allen anderen vor, denn die Nachricht nennt nur dreißig; schweigt das Modell dazu, gilt der andere Ort", async () => {
+      // 31 Zeilen mit einem Tag, zu denen die erste Antwort nichts sagt
       const rows = Array.from({ length: 31 }, (_, i) => ({ n: 7 + 2 * i, texts: ["montags 9 Uhr", "Café"] }));
       const reading = firstReading([...page.slice(0, 5), ...rows.flatMap((r) => r.texts)]);
       const besides = (lines: string) =>
@@ -369,8 +369,8 @@ describe("runReading: Der Ort eines Angebots", () => {
       const known = { ...reading, events: [rawEvent("PEKiP")], asked: new Set([0]) };
       const { outcome } = await read(f, { ...over, reading: known });
       expect(f.seen[1]?.user).toContain("… und 2 weitere");
-      expect(f.seen[1]?.user).not.toContain(objection);
-      expect(outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
+      expect(f.seen[1]?.user).toContain(`fiel auf:\n- ${objection}`);
+      expect(outcome).toMatchObject({ events: [{ venueId: halle.id }] });
     });
 
     describe("steht der alte auch da, ist es eine Frage", () => {

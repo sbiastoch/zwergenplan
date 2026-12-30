@@ -201,8 +201,12 @@ export async function runReading(p: ReadRequest): Promise<ExtractResult> {
     const { errors = [], complaints = [], places = [], notes: hints = [] } = last.judged ?? {};
     const questions = last.judged ? questionsOf(last.judged) : [];
     if (errors.length + complaints.length + questions.length > 0) {
-      // Fragen zum Ort zuerst: Auf eine, die nicht mehr in die Nachricht passt, setzt auch der Code keinen
-      const findings = [...errors, ...questions, ...complaints, ...hints.map((h) => `Hinweis, kein Fehler: ${h}`)];
+      // Zum Ort zuerst: Was davon nicht mehr in die Nachricht passt, dazu setzt auch der Code keinen
+      const about = places.map((o) => o.text);
+      const findings = [
+        ...new Set([...errors, ...about, ...complaints]),
+        ...hints.map((h) => `Hinweis, kein Fehler: ${h}`),
+      ];
       // Schweigen kann das Modell nur zu dem, was in der Nachricht stand
       const shown = new Set(findings.slice(0, MAX_FEEDBACK_LINES));
       const before = places.map((o) => ({ ...o, isAsked: shown.has(o.text) }));

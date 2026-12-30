@@ -41,7 +41,21 @@ describe("listedSessions", () => {
 
   it("genügt, wenn eine von mehreren Zahlen stimmt, und eine Teilnahmebedingung ist keine Absage", () => {
     const small = "Entfällt ein Termin, erhalten Sie eine Nachricht.";
-    expect(starts(`2 Termine\n4 Einheiten\n${two}\n${small}`)).toEqual(WANTED.slice(0, 2));
+    const three = `${two}\nMo 01.02.2027 10:00 - 11:00 Uhr`;
+    expect(starts(`3 Termine\n6 Einheiten\n${three}\n${small}`)).toEqual(WANTED);
+  });
+
+  it("Beginn und Ende sind keine Aufzählung, und zwei von zehn nicht alle", () => {
+    const head = "Beginn\nMo.\n, 11.01.2027,\num 10:00 Uhr\nEnde\nMo.\n, 22.03.2027,\num 11:00 Uhr";
+    expect(starts(head)).toEqual([]);
+    expect(starts(`${head}\nAnzahl Termine: 10`)).toEqual([]);
+    expect(starts(`10 Termine, je 2 Einheiten\n${two}`)).toEqual([]);
+    expect(starts(`${head}\n2 Termine\n${two}`)).toEqual(WANTED.slice(0, 2));
+  });
+
+  it("liest Zeitpunkte in UTC als Berliner Zeit", () => {
+    const iso = ["2027-01-11", "2027-01-18", "2027-02-01"].map((d) => `"startDate": "${d}T09:00:00Z"`).join("\n");
+    expect(starts(iso)).toEqual(WANTED);
   });
 
   it("zählt die Seite bei zwei Kursleitungen jeden Termin doppelt, gilt er einmal", () => {

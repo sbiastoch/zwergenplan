@@ -32,6 +32,7 @@ import { type SourceFields, sourceFields } from "./source-fields.ts";
 import { mergeParts } from "./split.ts";
 import {
   evidencedPart,
+  keptDates,
   knownRule,
   type ReadPage,
   sameSeries,
@@ -233,9 +234,9 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   /** Titel, Ort, Termine und Link aller Angebote (`of`) nach diesen Antworten, erst die bekannten, dann die neuen */
   const named = [
     ...reading.events.map((of, i) => {
-      const { title, venueId, schedule, url } = mergeChanges(standOf(i).told.map((r) => r.changes));
+      const { title, venueId, schedule, url, format } = mergeChanges(standOf(i).told.map((r) => r.changes));
       const said = { title: title ?? of.title, venueId: venueId ?? of.venueId, url: url ?? of.url };
-      return { of, ...said, schedule: schedule ?? of.schedule };
+      return { of, ...said, schedule: schedule ?? of.schedule, format: format ?? of.format };
     }),
     ...answers.flatMap((a) => a.events.map(({ fields }) => ({ of: fields, ...fields }))),
   ];
@@ -298,9 +299,13 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
   };
   // Ohne bekannte Links: Ein falscher bestätigte sich sonst selbst
   const pagesAt = placeDetails(ctx.details, { lines: reading.lines, events: [], asked: new Set() });
-  /** Nennt der Text den ersten Tag des Kurses oder, wenn er schon läuft, den bekannten ersten oder letzten? */
+  /** Nennt der Text den ersten oder letzten Tag des Kurses? Läuft er schon, streicht manche Seite den ersten */
   const namesStart = ({ schedule: s }: Pick<Timed, "schedule">, { schedule: known }: Fields, text: string) => {
-    const days = [s, known].flatMap((x) => (x.kind === "dates" ? [x.dates[0]?.start.slice(0, 10)] : [x.from, x.until]));
+    const days = [s, known].flatMap((x) => {
+      if (x.kind !== "dates") return [x.from, x.until];
+      const listed = x.dates.map((d) => d.start.slice(0, 10)).sort();
+      return [listed[0], listed.at(-1)];
+    });
     const stated = statedDays(text);
     return days.some((day) => day !== undefined && stated.has(day));
   };
@@ -309,25 +314,20 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     ...reading.events.map((of, i) => {
       const { told, standsAt } = standOf(i);
       const lines = union([...told.map((r) => r.lines), standsAt ?? []]);
-      return { of, schedule: named[i]?.schedule ?? of.schedule, lines };
+      return { of, ...(named[i] ?? of), lines };
     }),
-    ...answers.flatMap((a) => a.events.map(({ fields, lines }) => ({ of: fields, schedule: fields.schedule, lines }))),
+    ...answers.flatMap((a) => a.events.map(({ fields, lines }) => ({ of: fields, ...fields, lines }))),
   ];
-  /**
-   * Die eine Seite, die nach ihren eigenen Worten zu diesen Zeilen gehört, meist über die Kursnummer, und zu keinem anderen
-   * Kurs mit demselben ersten Tag
-   */
+  /** Die eine Seite, die nach ihren eigenen Worten zu diesen Zeilen gehört, meist über die Kursnummer */
+  const besideOf = (offer: Pick<Timed, "schedule">, of: Fields, lines: readonly number[]) =>
+    pageBeside(pagesAt, lines, (section) => namesStart(offer, of, section));
+  /** Gehört die Seite so zu einem anderen Kurs? */
+  const isBesideAnother = (page: string, of: Fields) =>
+    places.some((o) => o.of !== of && o.format === "kurs" && besideOf(o, o.of, o.lines) === page);
+  /** … und zu keinem anderen Kurs mit demselben ersten Tag */
   const pageAt = (offer: Timed, of: Fields, lines: readonly number[]): string | undefined => {
-    const page = pageBeside(pagesAt, lines, (section) => namesStart(offer, of, section));
-    if (!page) return undefined;
-    const isIts = (section: string) => section === detailOf(ctx.details, page);
-    const isShared = places.some(
-      (o) =>
-        o.of !== of &&
-        o.of.format === "kurs" &&
-        pageBeside(pagesAt, o.lines, (section) => isIts(section) && namesStart(o, o.of, section)) !== undefined,
-    );
-    return isShared ? undefined : page;
+    const page = besideOf(offer, of, lines);
+    return page && !isBesideAnother(page, of) ? page : undefined;
   };
   /** Angebote, deren Link nach `pageAt` feststeht */
   const sure = new Set<string>();
@@ -348,6 +348,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const isTheirs = (text: string) => others.some((o) => isAbout(o, o.of, text));
     const isHis = (page: string) => {
       const text = detailOf(ctx.details, page);
+      if (isBesideAnother(page, of) && besideOf(offer, of, lines) !== page) return false;
       return text !== undefined && (isAbout(offer, of, text) || !isTheirs(text));
     };
     const isLinkedElsewhere = (page: string) => others.some((o) => o.url === page || o.of.url === page);
@@ -370,7 +371,7 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     }
     const [page, another] = detailsWhere(ctx.details, (section) => isAbout(offer, of, section));
     const text = page && !another && detailOf(ctx.details, page);
-    if (!text || isTheirs(text)) return known;
+    if (!text || isTheirs(text) || !isHis(page)) return known;
     if (page !== known) notes.push(`${label}: Detailseite nach Tag und Uhrzeit ${page}`);
     return page;
   };
@@ -391,6 +392,13 @@ export function compose(answers: readonly ReadAnswer[], reading: Reading, ctx: C
     const { own, all } = text;
     const { freeDays } = ctx;
     const window = { to, freeDays };
+    const kept = text.isBlind && keptDates(offer.schedule, before, window);
+    if (kept)
+      return {
+        schedule: kept,
+        isUnstated: false,
+        taken: "Termine wie bei der letzten Lesung, seine Detailseite fehlt",
+      };
     const said = withoutSchoolYearEnd(offer.schedule, all, freeDays);
     const last = sameSeries(said, withoutSchoolYearEnd(before, all, freeDays), text, window);
     const known = knownRule({ format: offer.format, schedule: said }, last, text, window);

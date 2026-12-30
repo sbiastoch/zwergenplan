@@ -237,7 +237,9 @@ export function complaintsOf(answered: Answered): string[] {
     const own = ownText(offer, answered);
     const other = otherEnd(read, { page: detailOf(details, event.url) ?? "", lines: passageOf(lines, page) }, freeDays);
     const detail = (offer.hasOwnPage && detailOf(details, event.url)) || "";
-    const listed = otherThanListed(event, detail, today, freeDays);
+    // Sagt die Liste einen Tag ab, den die Detailseite noch aufzählt, gilt die Liste
+    const isOff = clausesOff(passageOf(lines, page)).some(namesDay);
+    const listed = isOff ? undefined : otherThanListed(event, detail, today, freeDays);
     out.push(...againstPage(offer, detail, listed));
     // Sagt schon die Aufzählung, welche Termine gelten, verwirrte das Ende nur
     if (other && !listed)

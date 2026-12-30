@@ -130,19 +130,25 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   return out;
 }
 
-const PRICE_LABEL = /^\s*(?:entgelt|(?:kurs|teilnahme)?gebühr(?:en)?|kosten|(?:kurs)?preis)(?!\p{L})\s*:?(.*)$/iu;
-const EUROS = /(\d+(?:[.,]\d{2})?)\s*(?:€|euro\b|eur\b)/gi;
-/** So viele Zeilen unter „Entgelt:“ steht der Betrag höchstens */
-const PRICE_BELOW = 2;
+/** Direkt dahinter steht der Betrag oder nichts: „Kosten für Material: 5 €“ ist kein Kurspreis */
+const PRICE_LABEL =
+  /^\s*(?:entgelt|(?:kurs|teilnahme)?gebühr(?:en)?|kosten|(?:kurs)?preis)(?!\p{L})\s*:?\s*(?=\d|$)(.*)$/iu;
+const EUROS = /(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:[.,]\d{2})?)\s*(?:€|euro\b|eur\b)/gi;
+const eurosOf = (number: string) => amountOf(/\.\d{3}/.test(number) ? number.replaceAll(".", "") : number);
 
-/** Der Betrag in Euro hinter „Entgelt“ oder „Kosten“, wenn der Text dort genau einen nennt */
+/**
+ * Der Betrag in Euro hinter „Entgelt“ oder „Kosten“, wenn der Text dort genau einen nennt; steht dahinter nichts, der in
+ * der Zeile darunter, wenn sie mit ihm beginnt
+ */
 export function labelledPrice(text: string): number | undefined {
-  const lines = text.split("\n");
+  const lines = text.split("\n").filter((line) => line.trim());
   const found = lines.flatMap((line, i) => {
     const [, rest] = PRICE_LABEL.exec(line) ?? [];
     if (rest === undefined) return [];
-    const near = rest.trim() ? rest : lines.slice(i + 1, i + 1 + PRICE_BELOW).join("\n");
-    return [...near.matchAll(EUROS)].map(([, n = ""]) => amountOf(n));
+    // „82,50“ und „€“ stehen manchmal in zwei Zeilen
+    const [below = "", unit = ""] = lines.slice(i + 1).map((l) => l.trim());
+    const near = rest || (/^(?:€|euro?\b)/i.test(unit) ? `${below} ${unit}` : below);
+    return /^\d/.test(near) ? [...near.matchAll(EUROS)].map(([, n = ""]) => eurosOf(n)) : [];
   });
   const [amount, another] = new Set(found);
   return another === undefined ? amount : undefined;

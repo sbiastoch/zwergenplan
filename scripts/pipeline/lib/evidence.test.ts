@@ -129,7 +129,10 @@ describe("labelledPrice", () => {
     ["zweimal derselbe", "Kosten 12 €\nPreis: 12,00 Euro", 12],
     ["zwei verschiedene", "Gebühr: 45 € (Mitglieder 30 €)", undefined],
     ["nur Storno und Material", "Stornogebühr 10 €\nMaterialkosten 5 €\nKostenlos parken, Ticket 3 €", undefined],
-    ["zu weit weg", "Kosten\nHinweise\nMitbringen\nSpende 5 €", undefined],
+    ["darunter, mit einem Zuschlag", "Entgelt\n91,00 €\nweiteres Kind: 90,00 €", 91],
+    ["Betrag und Euro in zwei Zeilen", "Gebühr\n82,50\n€\npro Paar", 82.5],
+    ["Tausender", "Kursgebühr: 1.200,00 €", 1200],
+    ["etwas anderes", "Kosten für Material: 5 €\nGebühr bei Stornierung: 10 €\nKosten\nSpende 5 €", undefined],
   ])("%s", (_, text, price) => {
     expect(labelledPrice(text)).toBe(price);
   });

@@ -8,7 +8,7 @@ import { slotsOf } from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 import { type ExpandWindow, expandSchedule } from "./schedule.ts";
 import { clausesOff } from "./text-breaks.ts";
-import { namesDay, statedClocks, statedCounts, statedDays } from "./text-dates.ts";
+import { inBerlinTime, namesDay, statedClocks, statedCounts, statedDays } from "./text-dates.ts";
 
 interface ListedSession {
   /** YYYY-MM-DDTHH:MM, Ortszeit wie in `Schedule` */
@@ -45,10 +45,12 @@ const shapeOf = (line: string) =>
 
 /**
  * Die Aufzählung der Seite oder nichts: mindestens zwei Einträge gleicher Form. Nennt die Seite eine Anzahl, muss sie
- * stimmen, sonst zeigt sie nicht alle. Nennt sie keine und stehen an einem Tag zwei Uhrzeiten, ist es der Kalender
- * mehrerer Angebote. Sagt sie einen Tag ab, weiß niemand, ob es in der Aufzählung noch steht.
+ * stimmen, sonst zeigt sie nicht alle; zwei stimmen nur, wenn keine größere dasteht („10 Termine, je 2 Einheiten“). Nennt
+ * sie keine, sind zwei Einträge vielleicht nur Beginn und Ende, und zwei Uhrzeiten an einem Tag der Kalender mehrerer
+ * Angebote. Sagt sie einen Tag ab, weiß niemand, ob er in der Aufzählung noch steht.
  */
-export function listedSessions(text: string): ListedSession[] {
+export function listedSessions(source: string): ListedSession[] {
+  const text = inBerlinTime(source);
   if (clausesOff(text).some(namesDay)) return [];
   const lines = text.split("\n");
   const groups = new Map<string, ListedSession[]>();
@@ -76,14 +78,21 @@ export function listedSessions(text: string): ListedSession[] {
       }
     }
   });
-  const [entries = []] = [...groups.values()].sort((a, b) => b.length - a.length);
+  // Bei gleich vielen gehen die mit Ende vor: „Beginn … um 10:00 Uhr, Ende … um 11:00 Uhr“ hat keines
+  const weight = (entries: readonly ListedSession[]) => entries.length + (entries[0]?.end ? 0.5 : 0);
+  const [entries = []] = [...groups.values()].sort((a, b) => weight(b) - weight(a));
   const sessions = [...new Map(entries.map((s) => [s.start, s])).values()].sort((a, b) =>
     a.start.localeCompare(b.start),
   );
   if (sessions.length < 2) return [];
   const counts = statedCounts(text).filter((n) => n > 1);
-  if (counts.length > 0) return counts.includes(entries.length) || counts.includes(sessions.length) ? sessions : [];
-  return new Set(sessions.map(dayOf)).size === sessions.length ? sessions : [];
+  if (counts.length > 0) {
+    const isAll = [entries.length, sessions.length].some(
+      (n) => counts.includes(n) && (n > 2 || Math.max(...counts) === 2),
+    );
+    return isAll ? sessions : [];
+  }
+  return sessions.length > 2 && new Set(sessions.map(dayOf)).size === sessions.length ? sessions : [];
 }
 
 const dayOf = ({ start }: { start: string }) => start.slice(0, 10);
@@ -114,7 +123,7 @@ export function otherThanListed(
   const starts = listed.map((s) => s.start);
   if (!own.some((s) => starts.includes(s))) {
     // Nur die Uhrzeit ist anders: Nennt die Seite auch seine, widerspricht sie sich selbst (gemessen: drei Kurse des DRK)
-    const clocks = statedClocks(text);
+    const clocks = statedClocks(inBerlinTime(text));
     const days = new Set(listed.map(dayOf));
     if (slots.some((slot) => clocks.has(slot.clock)) || !own.some((s) => days.has(s.slice(0, 10)))) return undefined;
   }

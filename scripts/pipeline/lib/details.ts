@@ -131,13 +131,18 @@ export function detailsAt(placed: readonly PlacedDetail[], shown: Iterable<numbe
 export const detailsBeside = (placed: readonly PlacedDetail[], lines: readonly number[]): string =>
   placed.flatMap(({ section, at }) => (lines.some((n) => at.has(n)) ? [section] : [])).join("\n");
 
-/** Die einzige Detailseite, die sicher zu diesen Zeilen gehört und auf die das zutrifft */
+/**
+ * Die einzige Detailseite, die sicher zu diesen Zeilen gehört und auf die das zutrifft. Gehört sie auch zu anderen, nennt
+ * sie vielleicht nur einen Ausweichkurs, dessen Seite fehlt
+ */
 export function pageBeside(
   placed: readonly PlacedDetail[],
   lines: readonly number[],
   isWanted: (section: string) => boolean,
 ): string | undefined {
-  const [page, another] = placed.filter(({ section, sure }) => lines.some((n) => sure.has(n)) && isWanted(section));
+  const [page, another] = placed.filter(
+    ({ section, sure }) => sure.size > 0 && [...sure].every((n) => lines.includes(n)) && isWanted(section),
+  );
   return page && !another ? addressOf(page.section) : undefined;
 }
 

@@ -58,30 +58,30 @@ Gemessen an allen Rohdateien der vier Netze: Von 2.046 Paaren, die heute als äh
 
 `placeDetails` (`lib/details.ts`) kennt die Zeilen der Liste, in denen etwas steht, das von allen Kursseiten nur eine hat. Neu merkt es sich getrennt die **sicheren** (`sure`): Ihr Text steht auf der Liste nur einmal, meist ist es die Kursnummer. Ort, Titel oder Kursleitung teilen sich oft Nachbarn. (Gefunden beim Nachrechnen: Die Seite eines ausgebuchten Kurses beim ASG nennt auch die Ausweichkurse, und über den gemeinsamen Ort galt sie für einen von ihnen.)
 
-Die eigene Seite eines Kurses (`pageAt` in `compose.ts`) ist die einzige, die eine sichere Zeile mit ihm teilt und seinen ersten Tag nennt, mit Jahr (läuft er schon, auch den bekannten ersten oder letzten). Links zählen nicht mit, ein falscher bestätigt sich also nicht selbst. Sie gilt nicht, wenn sie nach derselben Regel auch zu einem anderen Kurs gehört.
+Die eigene Seite eines Kurses (`pageAt` in `compose.ts`) ist die einzige, deren sichere Zeilen alle zu ihm gehören und die seinen ersten oder letzten Tag nennt, mit Jahr (auch den bekannten: Läuft er schon, streicht manche Seite den ersten). Liegt eine ihrer sicheren Zeilen bei einem anderen Eintrag, nennt sie vielleicht nur einen Ausweichkurs, dessen Seite fehlt. Links zählen nicht mit, ein falscher bestätigt sich also nicht selbst. Sie gilt nicht, wenn sie nach derselben Regel auch zu einem anderen Kurs gehört.
 
-`ownPage` nimmt sie vor dem Link der Antwort, außer in den Fällen, für die ADR 0049 schon Regeln hat, und die gehen vor: Die bekannte Seite fehlt heute; heute fehlt eine Seite, die kein anderes Angebot verlinkt; die eigene gibt es nicht mehr. Gibt es keine solche Seite, bleibt alles, wie es ist. Steht sie fest, merkt es sich das Angebot (`Placed.hasOwnPage`).
+`ownPage` nimmt sie vor dem Link der Antwort, außer in den Fällen, für die ADR 0049 schon Regeln hat, und die gehen vor: Die bekannte Seite fehlt heute; heute fehlt eine Seite, die kein anderes Angebot verlinkt; die eigene gibt es nicht mehr. Gibt es keine solche Seite, bleibt alles, wie es ist, nur dass die sichere Seite eines anderen Kurses nie seine ist, auch wenn die Antwort sie nennt. Steht sie fest, merkt es sich das Angebot (`Placed.hasOwnPage`).
 
 Gemessen an den Seiten vom 30.12.: efa 171 von 171 Kursen, ASG 122 von 127, DRK 91 von 91, Kaiserswerth 40 von 40, Post SV 4 von 4, vhs Fürth 2 von 2, AWO 11 von 46 (dort haben 35 keine). Heute verlinken bei der efa 3 von 171 ihre Seite.
 
 ### E3 – Rückfrage statt Überschreiben
 
-`complaintsOf` meldet zu jedem beantworteten Kurs, dessen eigene Seite feststeht, höchstens einen weiteren Einwand. Er geht mit der vorhandenen, einmaligen Nachbesserung ans Modell; was danach offen bleibt, steht wie jeder Einwand im Bericht. Fragen zum Ort stehen in der Nachbesserung künftig vor den Einwänden: Sie nennt höchstens 30 Punkte, und auf eine Frage, die nicht darin stand, setzt auch der Code keinen Ort.
+`complaintsOf` meldet zu jedem beantworteten Kurs, dessen eigene Seite feststeht, höchstens einen weiteren Einwand. Er geht mit der vorhandenen, einmaligen Nachbesserung ans Modell; was danach offen bleibt, steht wie jeder Einwand im Bericht. Was den Ort betrifft, steht in der Nachbesserung künftig vor allen anderen Einwänden: Sie nennt höchstens 30 Punkte, und zu dem, was nicht darin stand, setzt auch der Code keinen Ort.
 
 **Termine.** Neues Modul `lib/listed-sessions.ts`, rein. `listedSessions(text)` gibt die Termine, die eine Seite einzeln aufzählt:
 
 - Ein Eintrag ist ein Tag mit Jahr und dahinter oder in den drei Zeilen darunter eine Uhrzeit. Zwei Tage auf einer Zeile sind ein Zeitraum.
-- Es gilt die größte Gruppe von Einträgen gleicher Form, mindestens zwei. Doppelte zählen einmal: Bei zwei Kursleitungen nennt die efa jeden Termin zweimal und „20 Termine“ für zehn.
-- Nennt die Seite Anzahlen („10 Termine, 20 Einheiten“), muss **eine** passen, sonst zeigt sie nicht alle. Läuft der Kurs und fehlen vergangene Termine, schweigt der Einwand also. Nennt sie keine und hat ein Tag zwei Uhrzeiten, ist es der Kalender mehrerer Angebote.
-- Sagt sie einen bestimmten Tag ab, weiß niemand, ob er in der Aufzählung noch steht: Das Ergebnis ist leer. „Entfällt ein Termin, …“ in den Bedingungen zählt nicht.
+- Es gilt die größte Gruppe von Einträgen gleicher Form, mindestens zwei, ohne genannte Anzahl drei (sonst sind es Beginn und Ende). Doppelte zählen einmal: Bei zwei Kursleitungen nennt die efa jeden Termin zweimal und „20 Termine“ für zehn.
+- Nennt die Seite Anzahlen („10 Termine, 20 Einheiten“), muss **eine** passen, sonst zeigt sie nicht alle; eine Zwei nur, wenn keine größere dasteht. Läuft der Kurs und fehlen vergangene Termine, schweigt der Einwand also. Nennt sie keine und hat ein Tag zwei Uhrzeiten, ist es der Kalender mehrerer Angebote.
+- Sagt sie oder die Liste beim Kurs einen bestimmten Tag ab, gibt es keinen Einwand zu Terminen: Auf der Seite weiß niemand, ob er in der Aufzählung noch steht: und auf der Liste gilt der Ausfall. „Entfällt ein Termin, …“ in den Bedingungen zählt nicht.
 
 `otherThanListed` vergleicht sie mit den Terminen aus der Antwort, ab morgen und bis vier Wochen nach dem letzten aufgezählten Tag, unabhängig vom Horizont. Der Einwand nennt die fehlenden und die überzähligen. Einträge zu anderer Uhrzeit zählen nicht, wenn der Kurs an diesem Tag schon stattfindet (Aufbau) oder es ein anderer Wochentag ist (Elternabend). Stimmt kein Beginn überein, aber ein Tag, ist die Uhrzeit falsch, und das ist ebenfalls ein Einwand; nennt die Seite auch die Uhrzeit der Antwort, widerspricht sie sich selbst (drei Kurse beim DRK), und es gibt keinen. Neben diesem Einwand entfällt der zum Ende (`otherEnd`), er riete zu `until`.
 
-**Preis.** Nennt die Antwort keinen Preis und die Seite genau einen Betrag hinter „Entgelt“, „Gebühr“, „Kursgebühr“, „Teilnahmegebühr“, „Kosten“ oder „Preis“, nennt der Einwand ihn; bei 0 € verlangt er „kostenlos“. Das Etikett steht am Zeilenanfang als ganzes Wort, der Betrag dahinter oder in den zwei Zeilen darunter. „Stornogebühr“ und „Materialkosten“ zählen nicht.
+**Preis.** Nennt die Antwort keinen Preis und die Seite genau einen Betrag hinter „Entgelt“, „Gebühr“, „Kursgebühr“, „Teilnahmegebühr“, „Kosten“ oder „Preis“, nennt der Einwand ihn; bei 0 € verlangt er „kostenlos“. Das Etikett steht am Zeilenanfang als ganzes Wort, der Betrag direkt dahinter oder am Anfang der nächsten Zeile. „Stornogebühr“, „Kosten für Material“ und „Geschwistergebühr“ zählen nicht.
 
-Damit bleibt jede Regel des Gedächtnisses, wie sie ist: Was gilt, sagt weiter die Antwort, geprüft an ihren Zeilen (ADR 0049).
+**Folgende Nächte.** Was gilt, sagt weiter die Antwort, geprüft an ihren Zeilen (ADR 0049). Ein Kurs hat danach aber öfter einzeln genannte Termine, und die kannte das Gedächtnis bisher nicht. Neu (`keptDates` in `lib/stated-start.ts`): Fehlt heute seine Seite und nennt die Antwort nur eine Regel, die einen bekannten Termin trifft, bleiben die bekannten, ohne die Tage, die sie ausnimmt.
 
-Nachgerechnet am Trockenlauf: 34 Einwände zu Terminen (ASG 14, efa 20) und 93 zum Preis (8 und 85), bei den übrigen Anbietern zwei, beide berechtigt (Café Clementinchen und „Spiel & Bewegung“ laufen über das aufgezählte Ende hinaus).
+Nachgerechnet am Trockenlauf: 34 Einwände zu Terminen (ASG 14, efa 20) und 106 zum Preis (21 und 85), bei den übrigen Anbietern zwei, beide berechtigt (Café Clementinchen und „Spiel & Bewegung“ laufen über das aufgezählte Ende hinaus).
 
 ## Umsetzung
 
@@ -92,6 +92,7 @@ Nachgerechnet am Trockenlauf: 34 Einwände zu Terminen (ASG 14, efa 20) und 93 z
 | `scripts/pipeline/lib/evidence.ts` | `labelledPrice` |
 | `scripts/pipeline/lib/details.ts` | sichere Zeilen, `pageBeside` |
 | `scripts/pipeline/lib/compose.ts` | `pageAt`, in `ownPage`; `hasOwnPage` |
+| `scripts/pipeline/lib/stated-start.ts` | `keptDates` |
 | `scripts/pipeline/lib/complaints.ts`, `run-reading.ts` | Einwand; Fragen zum Ort zuerst |
 | Doku | Nachträge zu ADR 0031 (Punkt 5) und ADR 0049 (Punkt 5, Nachtrag vom 28.12.), `docs/architecture.md`, `docs/ideas.md` |
 
@@ -120,6 +121,8 @@ Katalogzeilen und Code gehen zusammen nach `main`; kämen die `detail`-Zeilen al
 ## Risiken
 
 - **Mehr Rückfragen,** also längere erste Läufe. Der Trockenlauf brauchte 84 Minuten; die Grenze für den ersten echten Lauf steht auf 120. Danach fragt der Lauf nur, wo sich etwas ändert.
+- **Eine Seite, die kein Angebot verlinkt und dauerhaft gestört ist,** schaltet Zuordnung und Einwände für ihre ganze Liste ab (Vorrang aus ADR 0049). Der Bericht nennt die Seite, und die Kurse ohne eigene stehen dort mit Hinweis.
+- **Mehr Folgelesungen:** Verlinkt ein Kurs seine Seite, zählt jede Zeile darauf, auch die Zahl der Plätze. Bei DRK und Kaiserswerth ist das schon so. Wird beim Abnehmen gemessen.
 - **Zwei Spielgruppen zur selben Zeit am selben Ort** („Japanische Spielgruppe“, „Spanische Spielgruppe“) teilen ein Kernwort und gälten weiter als eine. Heute gibt es kein solches Paar. Verschiedene Adressen trennen sie nicht: Derselbe Kurs hat auf zwei Listen zwei Adressen.
 - **Das Modell übergeht auch den Einwand.** Dann bleibt der Kurs, wie er heute wäre, und der Bericht nennt ihn.
 - **Schritt zurück:** `detail` bei den zwölf Seiten streichen; die nächste Nacht liest sie wieder nur als Liste.
@@ -136,3 +139,8 @@ Katalogzeilen und Code gehen zusammen nach `main`; kämen die `detail`-Zeilen al
 - **Übernommen:** Blocker 1 (die Regeln für fehlende Seiten gehen vor, Zuordnung in beide Richtungen eindeutig, dazu nur noch Zeilen, die auf der Liste einmal stehen; der Einwand nutzt dasselbe Ergebnis), 2 (Nenner und Vergleichswerte je Kurs), 4 (Regeln ausgeschrieben, Bedingungen und mehrere Anzahlen getestet), 5 (andere Uhrzeit), 6 (ein Einwand je Kurs, Fragen zum Ort zuerst, Test des Ablaufs), 7, 8.
 - **Abgelehnt, 3 (verschiedene Kursseiten trennen in `mergeParts`):** Die Adresse enthält die Kategorie, derselbe Kurs hat auf zwei Listen zwei Adressen und erschiene doppelt. Das Paar „Japanische“/„Spanische Spielgruppe“ steht unter Risiken.
 - **Abgelehnt, 3 (`similarName` in `stated-start.ts`):** Dort geht es um das Gedächtnis eines Angebots, dessen Titel sich von Nacht zu Nacht ändert. Strenger hieße, Bekanntes zu vergessen; ein Schaden ist nicht gemessen.
+
+## Review 3 und Architektur-Review (2026-12-30), eingearbeitet
+
+- **Übernommen:** Die sichere Seite eines anderen gilt auch gegen den Link der Antwort nicht; Absage nur auf der Liste; Beginn und Ende sind keine Aufzählung; bekannte Termine bleiben, wenn die Seite fehlt (`keptDates`); Ausweichkurs ohne eigene Seite; erster und letzter Tag, neues Format; UTC; engere Preiszeile; alles zum Ort zuerst.
+- **Als Risiko genannt:** eine dauerhaft gestörte Seite ohne Angebot, mehr Folgelesungen.

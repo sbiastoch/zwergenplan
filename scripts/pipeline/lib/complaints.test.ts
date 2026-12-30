@@ -552,6 +552,16 @@ describe("complaintsOf: Widerspricht die Antwort der eigenen Detailseite? (Plan 
     expect(found(yoga(listed))).toEqual([]);
   });
 
+  it("sagt nur die Liste einen Tag ab, bleibt er ausgefallen", () => {
+    const off = [...page, "am 25.01.2027 kein Kurs"];
+    const all = details
+      .replace("3 Termine", "4 Termine")
+      .replace("Entgelt", "Montag 25.01.2027 10:00 - 11:00 Uhr\nEntgelt");
+    const o = { ...yoga(listed), lines: [3, 4, 5, 6] };
+    expect(complaints(page, [yoga(listed)], {}, { details: all })).toHaveLength(1);
+    expect(complaints(off, [o], {}, { details: all })).toEqual([]);
+  });
+
   it("fehlt der Preis, nennt ihn der Einwand, mit den Terminen zusammen in einem", () => {
     expect(found(yoga({ price: undefined, cost: "kostenpflichtig" }))).toEqual([
       expect.stringMatching(/in dates; sie nennt den Preis 45,00 €, er fehlt in price$/),

@@ -344,6 +344,38 @@ describe("compose: bekannte Angebote", () => {
         expect(urls([yoga(first.title, TWO), yoga(second.title, ONE)], both)).toEqual(wanted);
       });
 
+      it("nennt die Seite eines anderen seine Kursnummer als Ausweichkurs, ist es nicht seine", () => {
+        const full = `${at(2, ONE)}\nNoch Plätze frei: Kurs 271-2`;
+        // Kurs 1 steht in keinem Angebot, die Seite von Kurs 2 gibt es nicht
+        const reading = { ...firstReading(listed), events: [second], asked: new Set([0]) };
+        const r = compose([answer({ known: { 0: same("5-6") } })], reading, { ...ctx, details: full });
+        expect(r.offers.map((o) => [o.event.url, o.hasOwnPage])).toEqual([[TEST_PAGE, undefined]]);
+      });
+
+      it("fehlt heute seine Seite, bleiben die einzeln bekannten Termine, auch wenn die Antwort eine Regel nennt", () => {
+        const days = ["2027-01-15", "2027-01-29", "2027-02-05"].map((d) => ({
+          start: `${d}T10:45`,
+          end: `${d}T11:15`,
+        }));
+        const known = { ...yoga("Baby-Yoga 271-1", ONE), schedule: { kind: "dates" as const, dates: days } };
+        const weekly = { kind: "weekly" as const, weekdays: ["FR" as const], start: "10:45", from: "2027-01-15" };
+        const read = (schedule: RawEvent["schedule"], unknown: string[]) => {
+          const reading = { ...firstReading(listed), events: [known], asked: new Set([0]) };
+          const r = compose([answer({ known: { 0: changed("3-4", { schedule }) } })], reading, {
+            ...ctx,
+            absent: { unknown, gone: [] },
+          });
+          return r.offers[0]?.event.schedule;
+        };
+        expect(read({ ...weekly, count: 10 }, [ONE])).toEqual({ kind: "dates", dates: days });
+        expect(read({ ...weekly, count: 10, except: ["2027-01-29"] }, [ONE])).toEqual({
+          kind: "dates",
+          dates: [days[0], days[2]],
+        });
+        // Eine andere Reihe, etwa der nächste Durchgang, gilt
+        expect(read({ ...weekly, from: "2027-04-09", count: 10 }, [ONE])).toMatchObject({ from: "2027-04-09" });
+      });
+
       it("Titel und Ort genügen nicht: Sie teilt vielleicht ein Kurs, dessen Seite fehlt", () => {
         const page = [...HEAD, "Baby-Yoga", "freitags 10:45 Uhr", "Baby-Yoga", "freitags 10:45 Uhr"];
         // Nur auf Tag und Uhrzeit gestützt gilt der Link nicht als sicher
@@ -361,6 +393,9 @@ describe("compose: bekannte Angebote", () => {
           false,
         ]);
         expect(urls([yoga(first.title, ONE), yoga(second.title, TWO)], only, { gone: [TWO] })[1]?.[0]).not.toBe(ONE);
+        // … auch wenn die Antwort sie nennt
+        for (const absent of [{ unknown: [TWO] }, { gone: [TWO] }])
+          expect(urls([first, yoga(second.title, ONE)], only, absent)[1]).toEqual([TEST_PAGE, false]);
       });
     });
 
