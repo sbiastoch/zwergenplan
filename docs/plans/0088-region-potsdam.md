@@ -111,8 +111,8 @@ Kein Blocker. Major: Kommentar im Smoke-Test, Nachtrag in ADR 0012, Verbleib der
 Lauf 52712672167 auf dem Branch, grün: 16 Anbieter, **102 Angebote**, 3 215 Termine, 12 Minuten. Mengenziele (12 und 90) erreicht. Nach Durchsicht aller 102 Angebote am Katalog geändert:
 
 - `bornimer-sc-e-v`: „Kita am Jungfernsee“ heißt jetzt wie auf der Seite, sonst entstand ein zweiter Ort ohne Lage und der Schnupperkurs stand doppelt. Karl-Förster-Schule mit der Adresse aus dem Kursplan (Alexander-Klein-Straße).
-- `treffpunkt-freizeit`: Der „AKI - Kids Club“ ist ein Raum im Haus, der `hint` sagt es.
-- `schwimmschule-kugelfisch`: Das Turnen am Montag fehlte (Seite: „immer Montag oder Mittwoch“), jetzt per `hint`. Der Kursplan der Wasserkurse ist nur ein grobes Schema ohne Termine und keine Programmseite mehr.
+- `treffpunkt-freizeit`: Der „AKI - Kids Club“ ist ein Raum im Haus, der `hint` sagt es. MAMA Workout, Känguru-Tanzen und GESCHWISTERsport nennen kein Ende und behalten nur ihren nächsten Termin (ADR 0048, Punkt 3).
+- `schwimmschule-kugelfisch`: Das Turnen am Montag fehlte (Seite: „immer Montag oder Mittwoch“), jetzt per `hint`. Der erste Wortlaut machte daraus einen Kurs mit einem Termin (Lauf 52724073279, 100 Angebote); seit der `hint` „Wochengruppe“ und die vier Zeiten nennt, stimmen alle vier Gruppen (lokaler Trockenlauf). Der Kursplan der Wasserkurse ist nur ein grobes Schema ohne Termine und keine Programmseite mehr.
 
 ## Tests
 

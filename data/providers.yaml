@@ -6121,7 +6121,7 @@
     - url: https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/
       kind: html
       use: termine
-      hint: Das Turnen gibt es montags und mittwochs, je eine Gruppe um 16 und eine um 17 Uhr. Jede Familie wählt eine davon.
+      hint: Das Turnen läuft das ganze Jahr als Wochengruppe (Mitgliedschaft, kein Kurs mit Beginn). Es sind vier Gruppen, montags um 16 und um 17 Uhr, mittwochs um 16 und um 17 Uhr.
     - url: https://www.schwimmschule-kugelfisch.de/
       kind: html
       use: verfuegbarkeit
@@ -6239,7 +6239,7 @@
       kind: html
       use: termine
       detail: https://www.treffpunktfreizeit.de/angebote/
-      hint: TURNFLUMMIS-Kurse weglassen (eigener Anbieter), GESCHWISTERsport behalten. Der Rhythmus steht auf der Kursseite. Sporthalle und AKI - Kids Club sind Räume im Treffpunkt Freizeit.
+      hint: TURNFLUMMIS weglassen, GESCHWISTERsport behalten. Datum in der Liste = nächster Termin, kein Beginn; „jeden Montag“ ohne Ende ist eine Wochengruppe. Sporthalle und AKI - Kids Club sind Räume im Haus.
     - url: https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/
       kind: html
       use: termine
