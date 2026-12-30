@@ -1,0 +1,94 @@
+anlass: "Ballschule eines Sportvereins: Gruppen für 2- bis 4-Jährige mit Eltern in zwei Hallen, daneben Ältere und eine verrutschte Uhrzeit"
+heute: 2027-01-04
+anbieter: TuS Eichgrund
+orte:
+  - "Eichenhalle, Sportallee 10, 00005 Eichgrund"
+  - "Turnhalle der Bachschule, Bachweg 2, 00005 Eichgrund"
+bestand:
+  - titel: Eltern-Kind-Turnen
+    beschreibung: Bewegungslandschaft für Kinder mit Eltern.
+    art: regelmaessig
+    woechentlich: [2027-01-11, 2027-03-15]
+    von: "16:00"
+    bis: "17:00"
+    alter: [18, 48]
+    ort: Eichenhalle
+angebote:
+  - titel: Ballzwerge Gruppe 1
+    beschreibung: Ballschule für Kinder von 2 bis 4 Jahren mit einem Elternteil.
+    art: regelmaessig
+    woechentlich: [2027-01-11, 2027-03-15]
+    von: "15:00"
+    bis: "15:45"
+    alter: [24, 48]
+    ort: Eichenhalle
+    erwartet: neu
+    weil: Zweijährige machen mit Eltern mit, und die Ballschule ist ein anderes Angebot als das Eltern-Kind-Turnen um 16 Uhr.
+  - titel: Ballzwerge Gruppe 2
+    beschreibung: Ballschule für Kinder von 2 bis 4 Jahren mit einem Elternteil.
+    art: regelmaessig
+    woechentlich: [2027-01-13, 2027-03-17]
+    von: "16:15"
+    bis: "17:00"
+    alter: [24, 48]
+    ort: Turnhalle der Bachschule
+    erwartet: neu
+    weil: Parallelgruppe am Mittwoch in der Bachschule, sie fehlt im Bestand.
+  - titel: Ballzwerge Gruppe 3
+    beschreibung: Ballschule für Kinder von 2 bis 4 Jahren mit einem Elternteil.
+    art: regelmaessig
+    woechentlich: [2027-01-15, 2027-03-19]
+    von: "17:15"
+    bis: "18:15"
+    alter: [24, 48]
+    ort: Eichenhalle
+    erwartet: falsch
+    weil: Freitag 17.15 Uhr gehört zu den Ballfüchsen, Gruppe 3 der Ballzwerge beginnt um 16.15 Uhr.
+  - titel: Ballfüchse
+    beschreibung: Ballschule ohne Eltern.
+    art: regelmaessig
+    woechentlich: [2027-01-13, 2027-03-17]
+    von: "17:15"
+    bis: "18:15"
+    ort: Turnhalle der Bachschule
+    erwartet: unpassend
+    weil: Die Ballfüchse sind 5 und 6 Jahre alt und kommen ohne Eltern.
+seite: |
+  TuS Eichgrund e. V. – Ballschule
+  Der Verein
+  Abteilungen
+  Handball
+  Turnen
+  Ballschule
+  Leichtathletik
+  Mitglied werden
+  Ballschule beim TuS
+  Werfen, rollen, fangen, kicken: In unserer Ballschule lernen Kinder spielerisch den Umgang mit dem Ball.
+  Einstieg jederzeit, zwei Schnupperstunden sind frei. Das Training läuft wöchentlich ab der zweiten Januarwoche.
+  Ballzwerge – 2 bis 4 Jahre, mit Mama oder Papa
+  Gruppe 1
+  Mo 15.00 – 15.45
+  Eichenhalle, Halle B
+  Gruppe 2
+  Mi 16.15 – 17.00
+  Turnhalle der Bachschule
+  Gruppe 3
+  Fr 16.15 – 17.00
+  Eichenhalle, Halle B
+  Ballfüchse – 5 und 6 Jahre, ohne Eltern
+  Gruppe 1
+  Mi 17.15 – 18.15
+  Turnhalle der Bachschule
+  Gruppe 2
+  Fr 17.15 – 18.15
+  Eichenhalle, Halle B
+  Beitrag
+  Kinder 6 Euro im Monat, Eltern turnen bei den Ballzwergen kostenlos mit.
+  Bitte mitbringen
+  Hallenschuhe oder Stoppersocken, Trinkflasche
+  Hallenplan
+  Handball Damen Mo 20 Uhr, Herren Do 20 Uhr
+  Geschäftsstelle
+  Sportallee 10, 00005 Eichgrund
+  geöffnet Di 17–19 Uhr
+  Impressum Datenschutz Satzung

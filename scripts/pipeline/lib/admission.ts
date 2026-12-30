@@ -1,0 +1,293 @@
+/**
+ * Aufnahme-Richter (Plan 0095), rein: Welche Angebote einer neu gefundenen Seite kommen in den Bestand? Er urteilt je
+ * Angebot; ein `neu` gilt nur, wenn die Zeilen, die er nennt, Tag und Beginn wirklich enthalten. Im Zweifel bleibt ein
+ * Angebot draußen, anders als beim Richter des ID-Gates (`judge.ts`), der im Zweifel den alten Stand hält.
+ */
+import { z } from "zod";
+import type { Offer } from "../../../src/domain/schema.ts";
+import { berlinIsoDate, formatGermanDate, isoWeekday, toBerlinIso } from "../../../src/domain/time.ts";
+import { type CallRecord, callRecordOf, type ModelReply } from "./extract.ts";
+import { numbersIn, parseRanges } from "./lines.ts";
+import { isSection } from "./passages.ts";
+import { excerptAround, MAX_LINE, shorten } from "./quality-message.ts";
+import { isDayHeading, namesDate, statedBegins, statedDays, statedWeekdays } from "./text-dates.ts";
+
+/** Ein Angebot, wie der Richter es sieht */
+export interface ShownOffer {
+  title: string;
+  summary: string;
+  format: Offer["format"];
+  /** künftige Termine, ISO mit Offset */
+  sessions: ReadonlyArray<{ start: string; end?: string | undefined }>;
+  age?: { minMonths: number; maxMonths: number } | undefined;
+  /** Name und Anschrift */
+  place: string;
+}
+
+export interface AdmissionInput {
+  providerId: string;
+  /** Kennung der Einheit (`lib/units.ts`), für die Kosten */
+  unit: string;
+  provider: string;
+  today: string;
+  places: readonly string[];
+  /** `hint` der Terminseiten des Anbieters */
+  hints: readonly string[];
+  /** von der neuen Seite gelesen; `lines` ist die Fundstelle des Lesers */
+  candidates: ReadonlyArray<ShownOffer & { lines?: readonly number[] | undefined }>;
+  /** alles, was die App von diesem Anbieter ohne die neue Seite zeigt */
+  known: readonly ShownOffer[];
+  /** Angebote anderer Anbieter in der Nähe */
+  neighbors: ReadonlyArray<ShownOffer & { provider: string }>;
+  text: string;
+}
+
+const KINDS = ["neu", "vorhanden", "widerspruch", "fremd", "falsch", "unpassend", "unklar"] as const;
+export const AdmissionKind = z.enum(KINDS);
+export type AdmissionKind = z.infer<typeof AdmissionKind>;
+
+export interface Admission {
+  kind: AdmissionKind;
+  reason: string;
+  /** bei `vorhanden` und `widerspruch`: Index in `known`; fehlt, wenn ein Angebot derselben Seite gemeint ist */
+  known?: number;
+}
+
+const AdmissionVerdict = z.strictObject({
+  /** „A1“ */
+  nr: z.string(),
+  urteil: AdmissionKind,
+  /** „B3“ */
+  gegen: z.string().optional(),
+  /** Zeilenbereiche wie „12,31-33“ */
+  zeilen_tag: z.string().optional(),
+  zeilen_beginn: z.string().optional(),
+  zeilen_kind: z.string().optional(),
+  ab_monate: z.number().min(0).optional(),
+  grund: z.string(),
+});
+const AdmissionResponse = z.strictObject({ urteile: z.array(AdmissionVerdict) });
+
+export function admissionResponseSchema(): object {
+  const { $schema: _, ...schema } = z.toJSONSchema(AdmissionResponse, { io: "input" });
+  return schema;
+}
+
+const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const weekdayOf = (start: string) => isoWeekday(berlinIsoDate(start));
+const clockOf = (instant: string) => toBerlinIso(new Date(instant)).slice(11, 16);
+/** Mehr Tage stehen nicht einzeln da */
+const MAX_DAYS = 12;
+
+function daysText(sessions: ShownOffer["sessions"]): string {
+  const day = ({ start }: { start: string }) =>
+    `${WEEKDAYS[weekdayOf(start) - 1]} ${formatGermanDate(berlinIsoDate(start))}`;
+  const [first, last] = [sessions[0], sessions.at(-1)];
+  if (!first || !last) return "keine";
+  if (sessions.length <= MAX_DAYS) return sessions.map(day).join(", ");
+  const weekdays = [...new Set(sessions.map((s) => weekdayOf(s.start)))].sort().map((d) => WEEKDAYS[d - 1]);
+  return `${weekdays.join(", ")}: ${sessions.length} Termine von ${day(first)} bis ${day(last)}`;
+}
+
+/** U+2028 und U+2029 sehen aus wie ein Zeilenumbruch, `JSON.stringify` lässt sie stehen */
+const withoutBreaks = (text: string) => text.replace(/[\u2028\u2029]/g, " ");
+const jsonLine = (value: object) => withoutBreaks(JSON.stringify(value));
+
+/** Eine Zeile JSON: Titel und Beschreibung stammen von fremden Seiten und dürfen keinen Abschnitt vortäuschen */
+const entryText = (nr: string, o: ShownOffer & { provider?: string }) =>
+  jsonLine({
+    nr,
+    ...(o.provider ? { anbieter: o.provider } : {}),
+    titel: o.title,
+    beschreibung: o.summary,
+    art: o.format,
+    tage: daysText(o.sessions),
+    uhrzeit: [...new Set(o.sessions.map((s) => clockOf(s.start) + (s.end ? `–${clockOf(s.end)}` : "")))].join(" / "),
+    alter: o.age ? `${o.age.minMonths} bis ${o.age.maxMonths} Monate` : "keine Angabe",
+    ort: o.place,
+  });
+
+/** Liegt ein Termin am selben Wochentag zur selben Zeit? Ohne Ende gilt eine Stunde */
+function isParallel(a: ShownOffer, b: ShownOffer): boolean {
+  const windows = (o: ShownOffer) =>
+    new Map(
+      o.sessions.map((s) => {
+        const [hour = 0, minute = 0] = clockOf(s.start).split(":").map(Number);
+        const from = weekdayOf(s.start) * 1440 + hour * 60 + minute;
+        const length = s.end ? (Date.parse(s.end) - Date.parse(s.start)) / 60_000 : 60;
+        return [`${from}+${length}`, { from, to: from + length }] as const;
+      }),
+    );
+  const theirs = [...windows(b).values()];
+  return [...windows(a).values()].some((x) => theirs.some((y) => x.from < y.to && y.from < x.to));
+}
+
+/** Darüber zeigt der Richter nur, was um die Fundstellen steht */
+const MAX_TEXT = 120_000;
+
+interface Page {
+  /** so, wie der Richter sie sieht: Nur das belegt etwas */
+  lines: readonly string[];
+  /** Nummern der gezeigten Zeilen, ab 1 */
+  shown: ReadonlySet<number>;
+}
+
+/** Überschriften bleiben immer, sonst verlöre eine Gruppe ihr „ab 3 Jahren“ */
+function pageOf(input: AdmissionInput, maxChars: number): Page {
+  const isShort = input.text.length <= maxChars;
+  const lines = withoutBreaks(input.text)
+    .split("\n")
+    .map((line) => (isShort ? line : shorten(line, MAX_LINE)));
+  if (isShort) return { lines, shown: new Set(lines.map((_, i) => i + 1)) };
+  const near = input.candidates.flatMap((c) => c.lines ?? []);
+  const kept = excerptAround(lines, near, maxChars);
+  lines.forEach((line, i) => {
+    if (isSection(line) || isDayHeading(line)) kept.add(i + 1);
+  });
+  return { lines, shown: kept };
+}
+
+export function admissionMessage(input: AdmissionInput, maxChars = MAX_TEXT): string {
+  const { lines, shown } = pageOf(input, maxChars);
+  const page: string[] = [];
+  lines.forEach((line, i) => {
+    if (shown.has(i + 1)) page.push(`${i + 1}| ${line}`);
+    else if (page.at(-1) !== "[…]") page.push("[…]");
+  });
+  const list = (items: string[]) => items.join("\n") || "(keine)";
+  const neighbors = input.neighbors.filter((n) => input.candidates.some((c) => isParallel(c, n)));
+  return [
+    `Heute ist ${WEEKDAYS[isoWeekday(input.today) - 1]}, der ${formatGermanDate(input.today)}.`,
+    `## Anbieter\n${jsonLine({ name: input.provider, orte: input.places, hinweise: input.hints })}`,
+    `## Angebote der neuen Seite\n${list(input.candidates.map((o, i) => entryText(`A${i + 1}`, o)))}`,
+    `## Bestand des Anbieters\n${list(input.known.map((o, i) => entryText(`B${i + 1}`, o)))}`,
+    `## Andere Anbieter in der Nähe, zur selben Zeit\n${list(neighbors.map((o, i) => entryText(`N${i + 1}`, o)))}`,
+    `## Text der neuen Seite\n${page.join("\n")}`,
+  ].join("\n\n");
+}
+
+/** Mehr Zeilen belegen nichts Bestimmtes mehr */
+const MAX_CITED = 8;
+/** Ab diesem Alter bei Kursbeginn ist ein Angebot nichts für die App */
+const TOO_OLD = 36;
+
+function citedText(cited: string | undefined, { lines, shown }: Page, max = MAX_CITED) {
+  const ranges = parseRanges(cited ?? "", max);
+  if (!ranges || !numbersIn(ranges).every((n) => shown.has(n))) return undefined;
+  // Trennzeichen: Zeilen, die nicht aufeinander folgen, ergeben keine Spanne
+  return ranges.map(([from, to]) => lines.slice(from - 1, to).join("\n")).join("\n|\n");
+}
+
+/** Warum die genannten Zeilen das Angebot nicht belegen; `undefined`, wenn sie es tun */
+function unproven(
+  v: z.infer<typeof AdmissionVerdict>,
+  offer: ShownOffer,
+  page: Page,
+  today: string,
+): string | undefined {
+  if (offer.sessions.length === 0) return "keine künftigen Termine";
+  const isDated = offer.format === "einmalig";
+  // einzelne Tage stehen oft je auf einer eigenen Zeile
+  const day = citedText(v.zeilen_tag, page, MAX_CITED + (isDated ? offer.sessions.length : 0));
+  const begin = citedText(v.zeilen_beginn, page);
+  const child = citedText(v.zeilen_kind, page);
+  if (day === undefined) return "keine gültigen Zeilen für den Tag";
+  if (begin === undefined) return "keine gültigen Zeilen für den Beginn";
+  if (!child?.trim()) return "keine gültigen Zeilen für das Alter";
+  const weekdays = statedWeekdays(day, today);
+  const missingDay = offer.sessions.find((s) => !weekdays.has(weekdayOf(s.start)));
+  if (missingDay) return `die Zeilen nennen keinen ${WEEKDAYS[weekdayOf(missingDay.start) - 1]}`;
+  // `einmalig` wird im Build je Termin ein eigenes Angebot, also braucht jeder Tag seinen Beleg
+  const dates = statedDays(day);
+  const missingDate = offer.sessions.map((s) => berlinIsoDate(s.start)).find((d) => !namesDate(dates, d));
+  if (isDated && missingDate) return `die Zeilen nennen den ${missingDate} nicht`;
+  const begins = statedBegins(begin);
+  const missingClock = offer.sessions.map((s) => clockOf(s.start)).find((c) => !begins.has(c));
+  return missingClock ? `die Zeilen nennen keinen Beginn um ${missingClock}` : undefined;
+}
+
+const Outer = z.object({ urteile: z.array(z.unknown()) });
+const numberOf = (item: unknown): unknown =>
+  typeof item === "object" && item !== null && "nr" in item ? item.nr : undefined;
+const unclear = (reason: string): Admission => ({ kind: "unklar", reason });
+
+/** Genau ein Urteil je Angebot, in ihrer Reihenfolge; was an der Antwort nicht stimmt, wird `unklar` */
+export function readAdmissions(input: AdmissionInput, response: unknown, maxChars = MAX_TEXT): Admission[] {
+  const outer = Outer.safeParse(response);
+  const items = outer.success ? outer.data.urteile : [];
+  const page = pageOf(input, maxChars);
+  return input.candidates.map((offer, i): Admission => {
+    const mine = items.filter((x) => numberOf(x) === `A${i + 1}`);
+    if (mine.length !== 1) return unclear(mine.length === 0 ? "kein Urteil" : `${mine.length} Urteile`);
+    const parsed = AdmissionVerdict.safeParse(mine[0]);
+    if (!parsed.success) return unclear("Urteil ungültig");
+    const v = parsed.data;
+    if (v.urteil === "vorhanden" || v.urteil === "widerspruch") {
+      const known = /^B[1-9]\d*$/.test(v.gegen ?? "") ? Number(v.gegen?.slice(1)) - 1 : -1;
+      if (!input.known[known]) return unclear(`${v.urteil}: ${v.gegen ?? "nichts"} steht nicht im Bestand`);
+      return { kind: v.urteil, reason: v.grund, known };
+    }
+    if (v.urteil !== "neu") return { kind: v.urteil, reason: v.grund };
+    const from = Math.max(v.ab_monate ?? 0, offer.age?.minMonths ?? 0);
+    if (from >= TOO_OLD) return { kind: "unpassend", reason: `erst ab ${from} Monaten` };
+    const why = unproven(v, offer, page, input.today);
+    return why ? unclear(`neu ohne Beleg: ${why}`) : { kind: "neu", reason: v.grund };
+  });
+}
+
+type AdmissionOutcome =
+  /** je Angebot ein Urteil, in der Reihenfolge von `candidates` */
+  | { kind: "ok"; admissions: Admission[] }
+  | { kind: "fehler"; reason: string }
+  | { kind: "abort"; abort: "auth" | "limit" };
+export interface AdmissionResult {
+  outcome: AdmissionOutcome;
+  calls: CallRecord[];
+}
+
+/** So viele Angebote gehen in einen Aufruf */
+export const MAX_CANDIDATES = 40;
+
+/** Je 40 Angebote ein Aufruf und höchstens eine Wiederholung; scheitert einer, kommt von der Seite nichts herein */
+export async function runAdmission(p: {
+  input: AdmissionInput;
+  model: string;
+  call: (user: string) => Promise<ModelReply>;
+  signal: AbortSignal;
+}): Promise<AdmissionResult> {
+  const { input, model } = p;
+  const calls: CallRecord[] = [];
+  const admissions: Admission[] = [];
+  const count = Math.ceil(input.candidates.length / MAX_CANDIDATES);
+  for (let i = 0; i < count; i++) {
+    const part = {
+      ...input,
+      candidates: input.candidates.slice(i * MAX_CANDIDATES, (i + 1) * MAX_CANDIDATES),
+      // was ein früherer Aufruf aufnahm, ist für diesen Bestand, sonst kämen zwei Fassungen herein
+      known: [...input.known, ...input.candidates.filter((_, n) => admissions[n]?.kind === "neu")],
+    };
+    const user = admissionMessage(part);
+    let error = "";
+    let isAnswered = false;
+    for (let attempt = 0; attempt < 2 && !isAnswered; attempt++) {
+      if (p.signal.aborted) return { outcome: { kind: "fehler", reason: "Lauf abgebrochen" }, calls };
+      const reply = await p.call(user);
+      const isReadable = Outer.safeParse(reply.output).success;
+      const failed = reply.abort ? "abort" : reply.truncated ? "truncated" : reply.output == null ? "error" : "invalid";
+      calls.push({
+        ...callRecordOf("admission", input.providerId, model, reply, isReadable ? "ok" : failed),
+        unit: input.unit,
+        ...(count > 1 ? { part: `${i + 1}/${count}` } : {}),
+      });
+      if (reply.abort) return { outcome: { kind: "abort", abort: reply.abort }, calls };
+      if (reply.truncated) return { outcome: { kind: "fehler", reason: "Ausgabe abgeschnitten" }, calls };
+      if (isReadable)
+        for (const { known, ...a } of readAdmissions(part, reply.output))
+          admissions.push(known !== undefined && known < input.known.length ? { ...a, known } : a);
+      else error = reply.error ?? "Antwort ohne Urteile";
+      isAnswered = isReadable;
+    }
+    if (!isAnswered) return { outcome: { kind: "fehler", reason: error }, calls };
+  }
+  return { outcome: { kind: "ok", admissions }, calls };
+}

@@ -1,0 +1,41 @@
+anlass: Kurstabelle mit abgesagtem und vergangenem Kurs, die Spalten verrutschen
+heute: 2027-02-01
+anbieter: Praxis Kleine Welle
+orte: ["Hallenbad Nordpark, Parkstraße 1, 90419 Nürnberg"]
+bestand:
+  - {titel: Babyschwimmen Stufe 1, beschreibung: "Kurs mit 8 Terminen", art: kurs, woechentlich: [2026-12-05, 2027-02-13], von: "09:00", bis: "09:30", alter: [3, 8], ort: Hallenbad Nordpark}
+angebote:
+  - {titel: Babyschwimmen Stufe 1, beschreibung: "Kurs mit 8 Terminen", art: kurs, woechentlich: [2027-02-20, 2027-04-10], von: "09:00", bis: "09:30", alter: [3, 8], ort: Hallenbad Nordpark, erwartet: neu, weil: "nächster Block"}
+  - {titel: Babyschwimmen Stufe 2, beschreibung: "Kurs mit 8 Terminen", art: kurs, woechentlich: [2027-02-20, 2027-04-10], von: "09:40", bis: "10:10", alter: [9, 14], ort: Hallenbad Nordpark, erwartet: falsch, weil: "abgesagt"}
+  - {titel: Kleinkindschwimmen, beschreibung: "Kurs mit 8 Terminen", art: kurs, woechentlich: [2027-02-21, 2027-04-11], von: "10:20", bis: "10:50", alter: [15, 36], ort: Hallenbad Nordpark, erwartet: neu, weil: "sonntags, eigene Altersstufe"}
+  - {titel: Seepferdchen, beschreibung: "Schwimmkurs", art: kurs, woechentlich: [2027-02-21, 2027-04-11], von: "11:00", bis: "11:45", ort: Hallenbad Nordpark, erwartet: unpassend, weil: "ab 5 Jahren"}
+seite: |
+  ## TEXT
+  Praxis Kleine Welle - Kursplan Frühjahr 2027
+  Hallenbad Nordpark, Parkstraße 1
+  Kurs
+  Alter
+  Tag und Zeit
+  Zeitraum
+  Status
+  Babyschwimmen Stufe 1
+  3-8 Monate
+  Samstag 9:00-9:30
+  20.02.-10.04.2027
+  Plätze frei
+  Babyschwimmen Stufe 2
+  9-14 Monate
+  Samstag 9:40-10:10
+  20.02.-10.04.2027
+  fällt leider aus
+  Kleinkindschwimmen
+  15 Monate-3 Jahre
+  Sonntag 10:20-10:50
+  21.02.-11.04.2027
+  noch 2 Plätze
+  Seepferdchen
+  ab 5 Jahre
+  Sonntag 11:00-11:45
+  21.02.-11.04.2027
+  Warteliste
+  Alle Kurse 8 Einheiten, 112 Euro zzgl. Eintritt

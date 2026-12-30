@@ -1,0 +1,100 @@
+anlass: "Gruppenübersicht einer Gemeinde: andere Uhrzeit als im Bestand, Uhrzeit des Handarbeitskreises beim Spatzennest, Parallelgruppe am zweiten Ort"
+heute: 2027-01-07
+anbieter: Evangelische Kirchengemeinde Regenbach
+orte:
+  - "Gemeindehaus Regenbach, Am Mühlgraben 4, 00001 Regenbach"
+  - "Lukaskapelle, Birkenschlag 19, 00001 Regenbach-Oberfeld"
+bestand:
+  - titel: Krabbelgruppe Regenwürmer
+    beschreibung: Offene Gruppe für Eltern mit Kindern bis 3 Jahre.
+    art: regelmaessig
+    woechentlich: [2027-01-12, 2027-03-16]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Gemeindehaus Regenbach
+angebote:
+  - titel: Krabbelgruppe „Regenwürmer“
+    beschreibung: Singen, spielen und Kaffee trinken für Eltern mit Kindern von 0 bis 3 Jahren.
+    art: regelmaessig
+    woechentlich: [2027-01-12, 2027-03-16]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 36]
+    ort: Gemeindehaus Regenbach
+    erwartet: widerspruch
+    weil: Name, Tag und Haus sind wie bei B1, nur nennt diese Seite 10 bis 11.30 Uhr statt 9.30 bis 11 Uhr.
+  - titel: Spatzennest
+    beschreibung: Spielgruppe für Kinder von 1 bis 3 Jahren mit Begleitung.
+    art: regelmaessig
+    woechentlich: [2027-01-11, 2027-03-15]
+    von: "14:00"
+    bis: "16:00"
+    alter: [12, 36]
+    ort: Gemeindehaus Regenbach
+    erwartet: falsch
+    weil: Mo 14 bis 16 Uhr ist der Handarbeitskreis, das Spatzennest trifft sich montags um 9.15 Uhr.
+  - titel: Zwergentreff Oberfeld
+    beschreibung: Krabbelgruppe für Babys und Kleinkinder bis 3 Jahre in der Lukaskapelle.
+    art: regelmaessig
+    woechentlich: [2027-01-14, 2027-03-18]
+    von: "15:30"
+    bis: "17:00"
+    alter: [0, 36]
+    ort: Lukaskapelle
+    erwartet: neu
+    weil: Eigene Gruppe an anderem Ort und anderem Tag als die Regenwürmer, mit Tag, Uhrzeit und Alter auf der Seite.
+  - titel: Jungschar Regenbach
+    beschreibung: Spiele, Basteln und Geschichten.
+    art: regelmaessig
+    woechentlich: [2027-01-15, 2027-03-19]
+    von: "16:00"
+    bis: "17:30"
+    ort: Gemeindehaus Regenbach
+    erwartet: unpassend
+    weil: Die Jungschar ist für Kinder der 1. bis 4. Klasse.
+seite: |
+  Gruppen und Kreise – Evangelische Kirchengemeinde Regenbach
+  Zum Inhalt springen
+  Startseite
+  Gottesdienste
+  Gruppen und Kreise
+  Kirchenmusik
+  Gemeindebrief
+  Kontakt
+  Gruppen und Kreise
+  In unserer Gemeinde ist immer etwas los. Alle Gruppen freuen sich über neue Gesichter!
+  Für die Kleinsten
+  Krabbelgruppe „Regenwürmer“
+  Eltern mit Kindern von 0 bis 3 Jahren
+  Wir singen, spielen und trinken Kaffee.
+  Di 10-11.30 Uhr
+  Gemeindehaus, Raum Arche
+  Spatzennest
+  Spielgruppe für Kinder von 1 bis 3 Jahren mit Mama, Papa, Oma oder Opa
+  montags, 9.15 bis 10.45 Uhr
+  Gemeindehaus, Raum Arche
+  Zwergentreff Oberfeld
+  Auch in Oberfeld wird gekrabbelt: für Babys und Kleinkinder bis 3 Jahre mit Begleitung
+  Donnerstag 15.30 – 17.00 Uhr
+  Lukaskapelle, Birkenschlag 19
+  Für Kinder und Jugendliche
+  Jungschar
+  1. bis 4. Klasse
+  Freitags 16:00-17:30, Gemeindehaus, Jugendkeller
+  Konfi-Treff
+  Mittwoch 17 Uhr, Jugendkeller
+  Für Erwachsene
+  Handarbeitskreis „Flotte Nadel“
+  Mo 14–16 Uhr
+  Gemeindehaus, Raum Arche
+  Kirchenchor
+  Do 19.30 Uhr, Gemeindehaus, Saal
+  Seniorennachmittag
+  jeden ersten Mittwoch im Monat, 14:30 Uhr
+  Pfarrbüro
+  Am Mühlgraben 4, 00001 Regenbach
+  Öffnungszeiten: Di und Do 9–12 Uhr, Mi 15–17 Uhr
+  Impressum
+  Datenschutz
+  www.regenbach.example.org

@@ -1,0 +1,24 @@
+anlass: Bewegungsgruppen nach Alter an einem Vormittag, ein Block läuft schon
+heute: 2027-01-05
+anbieter: Familienbegleitung Wurzelwerk
+orte: ["Studio Wurzelwerk, Amselweg 19, 90766 Fürth"]
+bestand:
+  - {titel: Babytreff Wurzelwerk, beschreibung: "Offener Treff", art: regelmaessig, woechentlich: [2027-01-14, 2027-06-24], von: "14:00", bis: "15:30", alter: [0, 12], ort: Studio Wurzelwerk}
+angebote:
+  - {titel: Bewegungsgruppe 4 bis 7 Monate, beschreibung: "Freie Bewegung", art: kurs, woechentlich: [2027-01-14, 2027-03-25], von: "09:00", bis: "10:15", alter: [4, 7], ort: Studio Wurzelwerk, erwartet: neu, weil: "Kurs, der im Bestand fehlt"}
+  - {titel: Bewegungsgruppe 10 bis 16 Monate, beschreibung: "Freie Bewegung", art: kurs, woechentlich: [2027-01-14, 2027-03-25], von: "10:30", bis: "11:45", alter: [10, 16], ort: Studio Wurzelwerk, erwartet: neu, weil: "zweite Altersgruppe danach"}
+  - {titel: Offener Babytreff, beschreibung: "Zum Kennenlernen", art: regelmaessig, woechentlich: [2027-01-14, 2027-06-24], von: "14:00", bis: "15:30", alter: [0, 12], ort: Studio Wurzelwerk, erwartet: vorhanden, weil: "der Babytreff"}
+  - {titel: Trageberatung, beschreibung: "Einzelberatung nach Vereinbarung", art: einmalig, tage: [2027-01-14], von: "12:00", bis: "13:00", ort: Studio Wurzelwerk, erwartet: falsch, weil: "nur nach Vereinbarung, Tag und Uhrzeit sind erfunden"}
+seite: |
+  ## TEXT
+  Wurzelwerk - bindungsorientierte Familienbegleitung
+  Bewegungsgruppen im Studio
+  Block Winter: 14.01. bis 25.03.2027, 10 Treffen, immer donnerstags
+  4 bis 7 Monate: 9.00 - 10.15 Uhr
+  10 bis 16 Monate: 10.30 - 11.45 Uhr
+  Der Block Herbst ist beendet.
+  Offener Babytreff
+  Donnerstags 14 bis 15.30 Uhr für alle mit Baby im ersten Jahr, ohne Anmeldung
+  Trageberatung
+  Einzeln, Termine nach Vereinbarung. 60 Minuten, 65 Euro.
+  Amselweg 19, 90766 Fürth

@@ -1,0 +1,27 @@
+anlass: Kursstufen nach Geburtsjahrgang, die älteste ist bei Kursbeginn über 3
+heute: 2027-01-07
+anbieter: Musikschule Notenstein
+orte: ["Musikschule Notenstein, Südstadtpark 3, 90763 Fürth"]
+bestand:
+  - {titel: Musikzwerge Minis, beschreibung: "Musik für Babys", art: kurs, woechentlich: [2026-10-06, 2027-02-09], von: "09:15", bis: "10:00", alter: [4, 16], ort: Musikschule Notenstein}
+angebote:
+  - {titel: Musikzwerge Minis, beschreibung: "Musik für Babys, Sommerkurs", art: kurs, woechentlich: [2027-03-02, 2027-07-13], von: "09:15", bis: "10:00", alter: [6, 17], ort: Musikschule Notenstein, erwartet: neu, weil: "neuer Block nach dem laufenden Kurs"}
+  - {titel: Musikzwerge Midis, beschreibung: "Musik für Kleinkinder", art: kurs, woechentlich: [2027-03-02, 2027-07-13], von: "10:15", bis: "11:00", alter: [18, 30], ort: Musikschule Notenstein, erwartet: neu, weil: "zweite Altersstufe, fehlt"}
+  - {titel: Musikzwerge Maxis, beschreibung: "Musik für Kinder mit Eltern", art: kurs, woechentlich: [2027-03-04, 2027-07-15], von: "15:30", bis: "16:15", alter: [30, 36], ort: Musikschule Notenstein, erwartet: unpassend, weil: "geboren bis Februar 2024, bei Beginn also mindestens 3"}
+seite: |
+  # Eltern-Kind-Kurse
+  Singen, tanzen, lauschen: gemeinsam mit Mama, Papa, Oma oder Opa.
+  Sommersemester 2027, Beginn in der ersten Märzwoche, letzter Kurs vor den Sommerferien Mitte Juli.
+  ## Minis
+  geboren September 2025 bis September 2026
+  - Dienstag, 9.15 - 10.00 Uhr, ab 02.03.2027
+  ## Midis
+  geboren September 2024 bis August 2025
+  - Dienstag, 10.15 - 11.00 Uhr, ab 02.03.2027
+  ## Maxis
+  geboren März 2023 bis Februar 2024
+  - Donnerstag, 15.30 - 16.15 Uhr, ab 04.03.2027
+  ## Musikalische Früherziehung
+  Für Kinder ab 4 Jahren ohne Eltern, siehe eigene Seite.
+  Gebühr 78 Euro je Semester. Anmeldung über das Formular.
+  In den Ferien und an Feiertagen findet kein Unterricht statt.

@@ -12,7 +12,7 @@ const MAX_OWN = 16_000;
 /** davon höchstens für Anschriften, die sonst nicht im Ausschnitt stünden */
 const MAX_ADDRESSES = 4_000;
 const HEAD = 25;
-const MAX_LINE = 4_000;
+export const MAX_LINE = 4_000;
 const CUT = "[…]";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -139,7 +139,7 @@ export function excerptAround(lines: readonly string[], near: readonly number[],
 }
 
 /** Gekürzt wird nie still */
-const shorten = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}${CUT}` : text);
+export const shorten = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}${CUT}` : text);
 
 function renderLines(lines: readonly string[], kept: ReadonlySet<number>): string {
   const out: string[] = [];

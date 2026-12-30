@@ -1,0 +1,26 @@
+anlass: Terminleiste mit Gruppen anderer Gemeinden, der Leser setzt den eigenen Ort
+heute: 2027-01-07
+anbieter: Kirchengemeinde Südhang
+orte: ["Gemeindezentrum Südhang, Hangweg 15, 90459 Nürnberg"]
+bestand:
+  - {titel: Krabbelgruppe Südhang, beschreibung: "Offene Gruppe", art: regelmaessig, woechentlich: [2027-01-14, 2027-06-24], von: "09:30", bis: "11:00", alter: [0, 36], ort: Gemeindezentrum Südhang}
+nachbarn:
+  - {anbieter: Christophorusgemeinde, titel: Eltern-Kind-Gruppe, beschreibung: "Gruppe", art: regelmaessig, woechentlich: [2027-01-12, 2027-06-29], von: "09:00", bis: "11:00", alter: [0, 36], ort: Christophorussaal}
+angebote:
+  - {titel: Eltern-Kind-Gruppe, beschreibung: "Treffen für Eltern mit kleinen Kindern", art: regelmaessig, tage: [2027-01-12, 2027-01-19], von: "09:00", alter: [0, 36], ort: Gemeindezentrum Südhang, erwartet: fremd, weil: "Gruppe der Christophorusgemeinde"}
+  - {titel: Krabbelgottesdienst, beschreibung: "Kurzer Gottesdienst für die Kleinsten", art: einmalig, tage: [2027-01-24], von: "11:15", bis: "11:45", alter: [0, 36], ort: Gemeindezentrum Südhang, erwartet: neu, weil: "eigener Termin mit Datum und Uhrzeit"}
+  - {titel: Familienkonzert Peter und der Wolf, beschreibung: "Konzert des Stadtorchesters", art: einmalig, tage: [2027-01-31], von: "15:00", alter: [0, 36], ort: Gemeindezentrum Südhang, erwartet: fremd, weil: "Veranstalter ist das Stadtorchester, nur ein Werbehinweis"}
+seite: |
+  ## TEXT
+  Willkommen in der Kirchengemeinde Südhang
+  Nächste Termine in der Region Süd
+  Di 12.01. 9 Uhr Eltern-Kind-Gruppe, Christophorussaal, Christophorusgemeinde
+  Di 19.01. 9 Uhr Eltern-Kind-Gruppe, Christophorussaal, Christophorusgemeinde
+  Do 14.01. 9.30 Uhr Krabbelgruppe Südhang, Gemeindezentrum Südhang
+  So 24.01. 11.15 Uhr Krabbelgottesdienst, Gemeindezentrum Südhang
+  mehr Termine
+  Krabbelgottesdienst
+  Eine halbe Stunde singen, staunen und beten für Kinder von 0 bis 3 mit ihren Familien.
+  Tipp aus der Nachbarschaft
+  Das Stadtorchester lädt am So, 31.01. um 15 Uhr zum Familienkonzert "Peter und der Wolf" in den Kulturhof ein. Karten beim Stadtorchester.
+  Hangweg 15, 90459 Nürnberg

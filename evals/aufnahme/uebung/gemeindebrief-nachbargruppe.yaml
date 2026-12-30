@@ -1,0 +1,30 @@
+anlass: Die Uhrzeit der Handarbeitsgruppe landet bei der Kindergruppe (Gemeindebrief als PDF)
+heute: 2027-01-05
+anbieter: Kirchengemeinde Am Anger
+orte: ["Gemeindehaus Am Anger, Angerstraße 12, 90471 Nürnberg", "Kapelle Süd, Südring 80, 90471 Nürnberg"]
+bestand:
+  - {titel: MiniTreff am Anger, beschreibung: "Eltern-Kind-Gruppe", art: regelmaessig, woechentlich: [2027-01-11, 2027-06-28], von: "15:00", bis: "17:00", alter: [0, 36], ort: Gemeindehaus Am Anger}
+angebote:
+  - {titel: MiniTreff, beschreibung: "Eltern-Kind-Gruppe", art: regelmaessig, tage: [2027-01-11, 2027-01-25], von: "13:00", bis: "16:00", alter: [0, 36], ort: Gemeindehaus Am Anger, erwartet: falsch, weil: "13 bis 16 Uhr ist der Handarbeitskreis"}
+  - {titel: Zwergengruppe, beschreibung: "Für Eltern mit Kindern bis 3 Jahre", art: regelmaessig, woechentlich: [2027-01-14, 2027-06-24], von: "09:00", bis: "10:30", alter: [0, 36], ort: Kapelle Süd, erwartet: neu, weil: "zweite Gruppe an einem anderen Ort und Tag"}
+  - {titel: Kinderchor, beschreibung: "Singen für Kinder", art: regelmaessig, woechentlich: [2027-01-13, 2027-06-30], von: "16:00", bis: "16:45", ort: Gemeindehaus Am Anger, erwartet: unpassend, weil: "Vorschulkinder ab 5"}
+seite: |
+  ## TEXT
+  Gemeindebrief Januar und Februar 2027
+  Angedacht
+  Ein neues Jahr liegt vor uns wie ein frisch verschneiter Weg.
+  Termine im Gemeindehaus Am Anger
+  Montag
+  Handarbeitskreis 11.01., 25.01., 08.02. 13.00 - 16.00 Uhr, Kleiner Saal
+  MiniTreff jeden Montag 15.00 - 17.00 Uhr, Jugendraum
+  Mittwoch
+  Kinderchor 16.00 - 16.45 Uhr, Vorschulkinder und 1. Klasse
+  Posaunenchor 19.30 Uhr
+  Termine in der Kapelle Süd, Südring 80
+  Donnerstag
+  Zwergengruppe 9.00 - 10.30 Uhr, für Eltern mit Kindern bis 3 Jahre
+  Seniorenkreis 14.30 Uhr (14.01., 11.02.)
+  Unsere Gottesdienste
+  10.01. 10.00 Uhr Gemeindehaus
+  17.01. 10.00 Uhr Kapelle Süd, mit Abendmahl
+  Pfarramt Am Anger, Angerstraße 12, 90471 Nürnberg

@@ -137,6 +137,9 @@
  *   guete --eichen [--model opus] [--effort medium]
  *                                               denselben Prüfer an den erfundenen Fällen in evals/guete/ messen; ohne
  *                                               bestandene Eichung entscheidet `guete` nichts.
+ *   aufnahme [uebung|pruefung] [--model opus] [--effort medium] [--only a,b]
+ *                                               Aufnahme-Richter an den erfundenen Seiten in evals/aufnahme/ messen
+ *                                               (Plan 0095); ohne --only eine Zeile in evals/aufnahme.md.
  *   geocode "Adresse" [--region <id>] [--venue <Name>]
  *                                               Koordinaten, Stadtteil, Stufe (Plan 0050, E5); Region Standard
  *                                               nuernberg, höchstens 4 Anfragen pro Minute (15 s Abstand), gecacht.
@@ -167,6 +170,7 @@ import {
 } from "../../src/domain/regions.ts";
 import { berlinDate, berlinIsoDate, toBerlinIso } from "../../src/domain/time.ts";
 import { withoutGitEnv } from "../lib/git-env.ts";
+import { ADMISSION_SETS, measureAdmission } from "./io/admission-eval.ts";
 import { browserSession } from "./io/browser.ts";
 import {
   createDiscoverModel,
@@ -1277,6 +1281,23 @@ function pflegeZiel1Cmd() {
   if (schreibfehler) fail(`gemessen.json nicht geschrieben: ${schreibfehler}`);
 }
 
+/** Aufnahme-Richter an seinen Fällen messen (Plan 0095, E6) */
+async function aufnahmeCmd() {
+  const set = ADMISSION_SETS.find((s) => s === (args[0] ?? "uebung"));
+  const effort = EFFORTS.find((e) => e === (values.effort ?? "medium"));
+  if (!set || !effort) fail(`Aufruf: aufnahme [${ADMISSION_SETS.join("|")}] --model M --effort ${EFFORTS.join("|")}`);
+  const { score, row } = await measureAdmission({
+    set,
+    model: values.model ?? "opus",
+    effort,
+    date: today(),
+    ...(values.only ? { only: values.only.split(",") } : {}),
+  });
+  for (const note of score.notes) print(`- ${note}`);
+  print(row);
+  if (!values.only) appendFileSync(join(ROOT, "evals/aufnahme.md"), `${row}\n`);
+}
+
 /** Güte messen oder den Prüfer eichen (Plan 0075) */
 async function gueteCmd() {
   const date = today();
@@ -1369,6 +1390,9 @@ switch (command) {
     break;
   case "holidays":
     print(await freeDaysIn(networkOption())(need(args[0], "FROM"), need(args[1], "TO")));
+    break;
+  case "aufnahme":
+    await aufnahmeCmd();
     break;
   case "geocode":
     await geocodeCmd();

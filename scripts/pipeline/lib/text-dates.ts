@@ -361,6 +361,31 @@ export function statedClocks(text: string): Set<string> {
   return new Set(clocks.map(([hour, minute]) => `${pad(hour)}:${pad(minute)}`));
 }
 
+/** „12.10.“, „3.1.2027“: Tag und Monat, keine Uhrzeit; in „12.10. 15 Uhr“ und „12.10.15-16 Uhr“ ist 15 kein Jahr */
+const PRINTED_DATE =
+  /(?<![\d.:])\d{1,2}\.\s?(?:0?[1-9]|1[0-2])\.(?:\s?20\d{2}(?![\d.:])|\d{2}(?![\d.:]|\s*(?:[-–—]|uhr)))?/giu;
+/** „0 bis 3 Jahren“, „9-12 Monate“, „12.30 €“: Zahlen mit Maß, keine Uhrzeit */
+const MEASURED = new RegExp(
+  [
+    String.raw`(?:€|(?<!\p{L})eur(?:o)?)\s*\d+(?:[.,]\d+)?`,
+    String.raw`(?<![\d.:,])\d+(?:[.:,]\d+)?(?:\s*(?:[-–—]|bis)\s*\d+(?:[.:,]\d+)?)?(?:${MEASURE}|\s*-?\s*(?:jähr|einheit|termin)\p{L}*)`,
+  ].join("|"),
+  "giu",
+);
+/** Früher beginnt nichts mit kleinen Kindern; „0-3“ ohne Maß ist ein Alter */
+const EARLIEST = "06:00";
+/** Ende einer Spanne: „- 11 Uhr“ in „9 - 11 Uhr“, „bis 12.30“ */
+const SPAN_END =
+  /(?:(?<=\d\s*(?:uhr|h)?\s*)[-–—]|(?<!\p{L})bis(?!\p{L}))\s*(?:ca\.?\s*)?\d{1,2}(?:[.:]\d{2})?(?!\d)/giu;
+/**
+ * Uhrzeiten, zu denen laut Text etwas beginnen kann (Plan 0095, E2): wie `statedClocks`, aber ohne das Ende einer Spanne,
+ * ohne Datum, Alter und Preis. Damit wird belegt, nicht nur widerlegt
+ */
+export function statedBegins(text: string): Set<string> {
+  const bare = inBerlinTime(text).replace(PRINTED_DATE, " ").replace(MEASURED, " ").replace(SPAN_END, " Uhr ");
+  return new Set([...statedClocks(bare)].filter((clock) => clock >= EARLIEST));
+}
+
 const WEEKDAY_NAMES = [
   ["Mo", "montag"],
   ["Di", "dienstag"],

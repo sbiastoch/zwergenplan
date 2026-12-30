@@ -1,0 +1,28 @@
+anlass: Dieselbe offene Gruppe, die zweite Seite nennt nur den Beginn und eine andere Uhrzeit
+heute: 2027-01-04
+anbieter: Familienzentrum Lindenhof
+orte: ["Familienzentrum Lindenhof, Lindenhofweg 4, 90763 Fürth"]
+bestand:
+  - {titel: Offene Krabbelgruppe, beschreibung: "Treff für Eltern mit Babys und Kleinkindern", art: regelmaessig, woechentlich: [2027-01-13, 2027-06-30], von: "15:00", bis: "17:00", alter: [0, 36], ort: Familienzentrum Lindenhof}
+  - {titel: Babymassage, beschreibung: "Kurs mit 5 Terminen", art: kurs, woechentlich: [2027-01-14, 2027-02-11], von: "09:30", bis: "10:30", alter: [1, 6], ort: Familienzentrum Lindenhof}
+angebote:
+  - {titel: Internationale Krabbelgruppe, beschreibung: "Mehrsprachiger offener Treff", art: regelmaessig, woechentlich: [2027-01-13, 2027-06-30], von: "14:30", alter: [0, 36], ort: Familienzentrum Lindenhof, erwartet: widerspruch, weil: "derselbe offene Treff am Mittwoch, nur 14.30 statt 15 Uhr"}
+  - {titel: Türkisch-deutsche Spielstunde, beschreibung: "Singen und spielen in zwei Sprachen", art: regelmaessig, woechentlich: [2027-01-15, 2027-06-25], von: "10:00", bis: "11:30", alter: [12, 36], ort: Familienzentrum Lindenhof, erwartet: neu, weil: "freitags steht nichts im Bestand"}
+  - {titel: Deutschkurs mit Kinderbetreuung, beschreibung: "Sprachkurs für Mütter", art: kurs, woechentlich: [2027-01-12, 2027-03-23], von: "09:00", bis: "12:00", ort: Familienzentrum Lindenhof, erwartet: unpassend, weil: "Kurs für Erwachsene, die Kinder werden getrennt betreut"}
+seite: |
+  ## TEXT
+  Familienzentrum Lindenhof
+  Start | Kurse | Offene Angebote | Interkulturelle Angebote | Über uns
+  Interkulturelle Angebote
+  Bei uns sind Familien aus über 30 Ländern zu Hause.
+  Offene Krabbelgruppe international
+  Mi ab 14.30 Uhr im Café. Unsere offene Krabbelgruppe besuchen viele Familien, die zu Hause mehrere Sprachen sprechen.
+  Ohne Anmeldung, einfach vorbeikommen.
+  Türkisch-deutsche Spielstunde
+  Freitags 10.00 - 11.30 Uhr, für Kinder von 1 bis 3 Jahren mit Mama, Papa oder Großeltern
+  Wir singen und spielen in beiden Sprachen. Nicht in den Ferien.
+  Deutschkurs für Mütter
+  Ab 12. Januar dienstags 9 - 12 Uhr, 10 Termine. Ihre Kinder werden während des Kurses im Nebenraum betreut.
+  Kontakt
+  Lindenhofweg 4, 90763 Fürth
+  Büro: Mo - Fr 9 - 12 Uhr

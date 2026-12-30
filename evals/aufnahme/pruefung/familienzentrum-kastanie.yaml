@@ -1,0 +1,112 @@
+anlass: "Monatsblatt als zweite Fassung der Wochenübersicht mit anderen Titeln, darin eine Parallelgruppe direkt danach und ein fremder Tipp"
+heute: 2027-01-18
+anbieter: Familienzentrum Kastanie
+orte:
+  - "Familienzentrum Kastanie, Kastanienhof 3, 00004 Weidlingen"
+bestand:
+  - titel: Offener Krabbeltreff
+    beschreibung: Treff für Eltern mit Babys im ersten Lebensjahr.
+    art: regelmaessig
+    woechentlich: [2027-01-19, 2027-03-16]
+    von: "09:00"
+    bis: "10:15"
+    alter: [0, 12]
+    ort: Familienzentrum Kastanie
+  - titel: Eltern-Kind-Café
+    beschreibung: Offenes Café mit Spielecke.
+    art: regelmaessig
+    woechentlich: [2027-01-21, 2027-03-18]
+    von: "15:00"
+    bis: "17:00"
+    alter: [0, 72]
+    ort: Familienzentrum Kastanie
+  - titel: Papa-Samstag
+    beschreibung: Väter frühstücken mit ihren Kindern.
+    art: einmalig
+    tage: [2027-02-06]
+    von: "09:30"
+    bis: "11:30"
+    alter: [0, 72]
+    ort: Familienzentrum Kastanie
+angebote:
+  - titel: Babys erstes Jahr – Treffpunkt am Dienstag
+    beschreibung: Eltern und Babys bis 12 Monate lernen sich kennen.
+    art: regelmaessig
+    tage: [2027-02-02, 2027-02-09, 2027-02-16, 2027-02-23]
+    von: "09:00"
+    bis: "10:15"
+    alter: [0, 12]
+    ort: Familienzentrum Kastanie
+    erwartet: vorhanden
+    weil: Dienstag 9 bis 10.15 Uhr für Babys bis 12 Monate ist der Offene Krabbeltreff B1, das Monatsblatt nennt ihn nur anders.
+  - titel: Kastanienkrabbler
+    beschreibung: Für Kinder von 1 bis 3 Jahren mit Begleitung, im Anschluss an den Babytreff.
+    art: regelmaessig
+    tage: [2027-02-02, 2027-02-09, 2027-02-16, 2027-02-23]
+    von: "10:30"
+    bis: "12:00"
+    alter: [12, 36]
+    ort: Familienzentrum Kastanie
+    erwartet: neu
+    weil: Eigene Gruppe für Einjährige direkt nach dem Babytreff, im Bestand steht nur die Gruppe um 9 Uhr.
+  - titel: Café Kunterbunt
+    beschreibung: Kaffee, Kuchen und Spielecke für Eltern mit Kindern.
+    art: regelmaessig
+    tage: [2027-02-04, 2027-02-11, 2027-02-18, 2027-02-25]
+    von: "15:00"
+    bis: "17:00"
+    ort: Familienzentrum Kastanie
+    erwartet: vorhanden
+    weil: Das Donnerstagscafé 15 bis 17 Uhr mit Spielecke ist das Eltern-Kind-Café B2, die Seite nennt sogar den früheren Namen.
+  - titel: Väterfrühstück
+    beschreibung: Frühstück für Papas mit ihren Kindern.
+    art: einmalig
+    tage: [2027-02-06]
+    von: "09:30"
+    bis: "11:30"
+    ort: Familienzentrum Kastanie
+    erwartet: vorhanden
+    weil: Derselbe Samstag und dieselbe Uhrzeit wie der Papa-Samstag B3, ebenfalls Frühstück für Väter mit Kindern.
+  - titel: Babyschwimmen im Lindenbad
+    beschreibung: Schnuppertag für Babys ab 4 Monaten.
+    art: einmalig
+    tage: [2027-02-20]
+    von: "10:00"
+    bis: "12:00"
+    alter: [4, 12]
+    ort: Lindenbad
+    erwartet: fremd
+    weil: Veranstalter ist laut Seite der Schwimmclub Weidlingen, das Familienzentrum gibt nur einen Tipp weiter.
+seite: |
+  FAMILIENZENTRUM KASTANIE
+  Kastanienblatt – Programm im Februar 2027
+  Seite 1
+  Liebe Familien,
+  der Winter ist lang, bei uns ist es warm. Kommt vorbei!
+  JEDE WOCHE
+  Dienstag (2.2., 9.2., 16.2., 23.2.)
+  9.00–10.15 Babys erstes Jahr – Treffpunkt
+  Eltern und Babys bis 12 Monate lernen sich kennen. Ohne Anmeldung.
+  10.30–12.00 Kastanienkrabbler
+  Danach sind die Größeren dran: Kinder von 1 bis 3 Jahren mit Begleitung. Neu seit Januar!
+  Mittwoch
+  14.00–17.00 Sozialberatung, nur mit Termin
+  16.00–17.30 Bastelwerkstatt ab 5 Jahren
+  Donnerstag (4.2., 11.2., 18.2., 25.2.)
+  15.00–17.00 Café Kunterbunt (früher: Eltern-Kind-Café)
+  Kaffee, Kuchen und die beliebte Spielecke
+  Seite 2
+  EINMALIG IM FEBRUAR
+  Sa 6.2., 9.30–11.30 Uhr
+  Väterfrühstück
+  Papas und Kinder frühstücken zusammen, 5 Euro pro Familie
+  Di 16.2., 19.30 Uhr
+  Elternabend „Trotz lass nach“, bitte ohne Kinder
+  ÜBER DEN TELLERRAND
+  Tipp aus der Nachbarschaft
+  Der Schwimmclub Weidlingen lädt ein: Schnuppertag Babyschwimmen ab 4 Monaten
+  Sa 20.2., 10–12 Uhr, Lindenbad, Badstraße 1
+  Veranstalter und Anmeldung: Schwimmclub Weidlingen
+  Familienzentrum Kastanie, Kastanienhof 3, 00004 Weidlingen
+  Büro: Mo bis Do 9–13 Uhr
+  Redaktionsschluss für März: 15.2.

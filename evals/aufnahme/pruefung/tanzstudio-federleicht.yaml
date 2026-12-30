@@ -1,0 +1,105 @@
+anlass: "Kindertanz nach Jahrgängen: Kurs für Dreijährige als Kleinkindkurs gelesen, zwei Gruppen direkt hintereinander, vergangene Probestunde"
+heute: 2027-01-08
+anbieter: Tanzstudio Federleicht
+orte:
+  - "Tanzstudio Federleicht, Weberstraße 33, 00012 Garnfeld"
+bestand:
+  - titel: Tanzmäuse
+    beschreibung: Tanzen für Kinder ab 18 Monaten mit Mama oder Papa.
+    art: regelmaessig
+    woechentlich: [2027-01-14, 2027-03-18]
+    von: "15:00"
+    bis: "15:45"
+    alter: [18, 36]
+    ort: Tanzstudio Federleicht
+angebote:
+  - titel: Tanzmäuse II
+    beschreibung: Tanzen für Kinder von 18 Monaten bis 3 Jahren mit Mama oder Papa.
+    art: regelmaessig
+    woechentlich: [2027-01-14, 2027-03-18]
+    von: "15:50"
+    bis: "16:35"
+    alter: [18, 36]
+    ort: Tanzstudio Federleicht
+    erwartet: neu
+    weil: Laut Seite gibt es zwei Gruppen direkt hintereinander, im Bestand steht nur die um 15 Uhr.
+  - titel: Tanzmäuse I
+    beschreibung: Tanzen für Kinder von 18 Monaten bis 3 Jahren mit Mama oder Papa.
+    art: regelmaessig
+    woechentlich: [2027-01-14, 2027-03-18]
+    von: "15:00"
+    bis: "15:45"
+    alter: [18, 36]
+    ort: Tanzstudio Federleicht
+    erwartet: vorhanden
+    weil: Gruppe I am Donnerstag 15 bis 15.45 Uhr ist die Gruppe B1.
+  - titel: Ballettflöhe
+    beschreibung: Erste Schritte zu klassischer Musik.
+    art: kurs
+    tage: [2027-02-15, 2027-02-22, 2027-03-01, 2027-03-08, 2027-03-15]
+    von: "15:00"
+    bis: "15:45"
+    alter: [30, 48]
+    ort: Tanzstudio Federleicht
+    erwartet: unpassend
+    weil: Der Kurs ist für den Jahrgang 2023, zum Start am 15.02.2027 sind diese Kinder alle schon 3 Jahre alt.
+  - titel: Tragetanz
+    beschreibung: Tanzen mit Baby in der Trage, für Babys ab 3 Monaten.
+    art: kurs
+    tage: [2027-01-20, 2027-01-27, 2027-02-03, 2027-02-10, 2027-02-17]
+    von: "10:00"
+    bis: "11:00"
+    alter: [3, 14]
+    ort: Tanzstudio Federleicht
+    erwartet: neu
+    weil: Die Babys sind in der Trage dabei, alle fünf Mittwoche und die Uhrzeit stehen da, und der Kurs fehlt im Bestand.
+  - titel: Probestunde Tanzmäuse
+    beschreibung: Kostenlose Probestunde für Kinder ab 18 Monaten.
+    art: einmalig
+    tage: [2027-12-03]
+    von: "15:00"
+    bis: "15:45"
+    alter: [18, 36]
+    ort: Tanzstudio Federleicht
+    erwartet: falsch
+    weil: Die Probestunde war am 03.12.2026, eine im Dezember 2027 nennt die Seite nicht.
+seite: |
+  TANZSTUDIO FEDERLEICHT
+  Kinder
+  Jugend
+  Erwachsene
+  Stundenplan
+  Studio
+  Kindertanz
+  Bei uns tanzen schon die Kleinsten. Die Gruppen haben höchstens zehn Kinder.
+  Tanzmäuse
+  18 Monate bis 3 Jahre, gemeinsam mit Mama oder Papa
+  Wegen der großen Nachfrage tanzen wir jetzt in zwei Gruppen:
+  Gruppe I: Donnerstag 15:00-15:45
+  Gruppe II: Donnerstag 15:50-16:35
+  fortlaufend, 32 Euro im Monat
+  Probestunde
+  Kostenlos und unverbindlich war unsere Probestunde am Do, 03.12.2026, 15:00-15:45. Danke fürs Kommen!
+  Ballettflöhe
+  für Kinder des Jahrgangs 2023, ohne Eltern im Saal
+  Montag 15:00-15:45
+  15.02. / 22.02. / 01.03. / 08.03. / 15.03.2027
+  Kursgebühr 55 Euro
+  Tragetanz
+  Du tanzt, dein Baby schläft oder schaut zu: Kurs für Eltern mit Babys ab 3 Monaten in der Trage
+  Mittwoch 10:00-11:00
+  20.01. / 27.01. / 03.02. / 10.02. / 17.02.2027
+  Kursgebühr 65 Euro, Tragen können geliehen werden
+  Kreativer Kindertanz
+  5 bis 7 Jahre: Freitag 15:00-16:00
+  8 bis 10 Jahre: Freitag 16:15-17:15
+  Hip-Hop
+  ab 9 Jahren: Dienstag 17:00-18:00
+  Aufführung
+  Unsere Sommergala findet am 04.07.2027 statt.
+  Tanzstudio Federleicht
+  Weberstraße 33, 00012 Garnfeld
+  Büro Mo–Do 14–18 Uhr
+  AGB
+  Impressum
+  Datenschutz

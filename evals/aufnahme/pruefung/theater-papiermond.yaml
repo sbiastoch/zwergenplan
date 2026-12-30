@@ -1,0 +1,122 @@
+anlass: "Spielplan eines Figurentheaters: einzelne Vorstellungen, Stück ab 4, abgesagte Vorstellung, Gastspiel bei einem anderen Haus, Zusatztermin"
+heute: 2027-01-05
+anbieter: Figurentheater Papiermond
+orte:
+  - "Figurentheater Papiermond, Laternengasse 6, 00016 Schattenhausen"
+bestand:
+  - titel: Der kleine Wassertropfen
+    beschreibung: Theater für die Allerkleinsten ab 1 Jahr.
+    art: einmalig
+    tage: [2027-01-24]
+    von: "11:00"
+    bis: "11:30"
+    alter: [12, 48]
+    ort: Figurentheater Papiermond
+angebote:
+  - titel: Der kleine Wassertropfen (Zusatzvorstellung)
+    beschreibung: Theater für die Allerkleinsten ab 1 Jahr.
+    art: einmalig
+    tage: [2027-02-14]
+    von: "11:00"
+    bis: "11:30"
+    alter: [12, 48]
+    ort: Figurentheater Papiermond
+    erwartet: neu
+    weil: Dasselbe Stück an einem weiteren Sonntag, im Bestand steht nur die Vorstellung am 24.01.
+  - titel: Tropfen, plitsch! Theater ab 1
+    beschreibung: Die Geschichte vom kleinen Wassertropfen, 30 Minuten.
+    art: einmalig
+    tage: [2027-01-24]
+    von: "11:00"
+    bis: "11:30"
+    alter: [12, 48]
+    ort: Figurentheater Papiermond
+    erwartet: vorhanden
+    weil: Am 24.01. um 11 Uhr läuft laut Seite nur „Der kleine Wassertropfen“, also B1 mit anderer Überschrift.
+  - titel: Kuschelkonzert
+    beschreibung: Musik und Schattenbilder für Kinder von 0 bis 3 Jahren mit ihren Eltern.
+    art: einmalig
+    tage: [2027-02-06]
+    von: "10:00"
+    bis: "10:40"
+    alter: [0, 36]
+    ort: Figurentheater Papiermond
+    erwartet: neu
+    weil: Datum, Uhrzeit und Alter stehen da, und das Konzert fehlt im Bestand.
+  - titel: Der Drache im Keller
+    beschreibung: Figurentheater mit viel Rauch.
+    art: einmalig
+    tage: [2027-01-30]
+    von: "15:00"
+    bis: "15:50"
+    alter: [24, 96]
+    ort: Figurentheater Papiermond
+    erwartet: unpassend
+    weil: Das Stück ist laut Seite ab 4 Jahren und für jüngere Kinder nicht geeignet.
+  - titel: Gute Nacht, Igel
+    beschreibung: Ein leises Stück für Kinder ab 2 Jahren.
+    art: einmalig
+    tage: [2027-02-21]
+    von: "16:00"
+    bis: "16:35"
+    alter: [24, 60]
+    ort: Figurentheater Papiermond
+    erwartet: falsch
+    weil: Die Vorstellung am 21.02. fällt laut Seite aus.
+  - titel: Klangkiste für Krabbelkinder
+    beschreibung: Mitmachkonzert für Kinder bis 2 Jahre.
+    art: einmalig
+    tage: [2027-02-28]
+    von: "10:30"
+    bis: "11:15"
+    alter: [0, 24]
+    ort: Kulturscheune Schattenhausen
+    erwartet: fremd
+    weil: Das Mitmachkonzert ist eine Veranstaltung der Kulturscheune in ihrem eigenen Haus, das Theater empfiehlt sie nur.
+seite: |
+  Figurentheater Papiermond
+  Spielplan
+  Stücke
+  Für Kitas und Schulen
+  Karten
+  Das Haus
+  Spielplan Januar und Februar 2027
+  Einlass 20 Minuten vor Beginn. Freie Platzwahl.
+  JANUAR
+  So 24.01.2027, 11:00–11:30 Uhr
+  Tropfen, plitsch!
+  Der kleine Wassertropfen
+  Theater für die Allerkleinsten ab 1 Jahr
+  Karten 7 Euro
+  Sa 30.01.2027, 15:00–15:50 Uhr
+  Der Drache im Keller
+  Figurentheater mit viel Rauch ab 4 Jahren, für jüngere Kinder nicht geeignet
+  Karten 9 Euro
+  FEBRUAR
+  Sa 06.02.2027, 10:00–10:40 Uhr
+  Kuschelkonzert
+  Musik und Schattenbilder für Kinder von 0 bis 3 Jahren mit ihren Eltern
+  Karten 7 Euro, Babys unter 1 Jahr frei
+  Fr 12.02.2027, 20:00 Uhr
+  Nachtfalter – Figurentheater für Erwachsene
+  Karten 16 Euro
+  So 14.02.2027, 11:00–11:30 Uhr
+  Zusatzvorstellung: Der kleine Wassertropfen
+  Theater für die Allerkleinsten ab 1 Jahr
+  Karten 7 Euro
+  So 21.02.2027, 16:00–16:35 Uhr
+  Gute Nacht, Igel
+  Ein leises Stück für Kinder ab 2 Jahren
+  FÄLLT AUS wegen Krankheit. Gekaufte Karten erstatten wir.
+  UNSERE FREUNDE EMPFEHLEN
+  So 28.02.2027, 10:30–11:15 Uhr
+  Klangkiste für Krabbelkinder, Mitmachkonzert für Kinder bis 2 Jahre
+  Eine Veranstaltung der Kulturscheune Schattenhausen, Scheunenweg 12. Karten nur dort.
+  Kartenbestellung
+  über das Bestellformular oder an der Tageskasse
+  Kasse geöffnet: Mi–Fr 15–18 Uhr
+  Figurentheater Papiermond
+  Laternengasse 6, 00016 Schattenhausen
+  Gefördert vom Kulturamt
+  Impressum
+  Datenschutz

@@ -1,0 +1,26 @@
+anlass: Bücherei mit ähnlichen Reihen für verschiedene Alter, eine davon in der Zweigstelle
+heute: 2027-01-18
+anbieter: Stadtbücherei Amselfeld
+orte: ["Hauptstelle, Marktplatz 6, 90762 Fürth", "Zweigstelle West, Weststraße 40, 90768 Fürth"]
+bestand:
+  - {titel: Bücherbabys, beschreibung: "Reime und erste Bücher", art: regelmaessig, tage: [2027-02-03, 2027-03-03, 2027-04-07], von: "10:00", bis: "10:30", alter: [6, 36], ort: Hauptstelle}
+angebote:
+  - {titel: Bücherbabys West, beschreibung: "Reime und erste Bücher", art: regelmaessig, tage: [2027-02-10, 2027-03-10, 2027-04-14], von: "10:00", bis: "10:30", alter: [6, 36], ort: Zweigstelle West, erwartet: neu, weil: "zweite Reihe in der Zweigstelle, anderer Mittwoch im Monat"}
+  - {titel: Lesestart für Babys, beschreibung: "Fingerspiele und Bücher", art: regelmaessig, tage: [2027-02-03, 2027-03-03, 2027-04-07], von: "10:00", bis: "10:30", alter: [6, 36], ort: Hauptstelle, erwartet: vorhanden, weil: "die Bücherbabys der Hauptstelle"}
+  - {titel: Vorlesezeit, beschreibung: "Geschichten", art: regelmaessig, woechentlich: [2027-01-22, 2027-06-25], von: "16:00", bis: "16:45", alter: [36, 72], ort: Hauptstelle, erwartet: unpassend, weil: "ab 3 Jahren"}
+  - {titel: Bilderbuchwerkstatt, beschreibung: "Bilderbuch basteln", art: einmalig, tage: [2027-01-16], von: "14:00", bis: "16:00", alter: [24, 36], ort: Hauptstelle, erwartet: falsch, weil: "war am 16. Januar, ist vorbei"}
+seite: |
+  ## TEXT
+  Stadtbücherei Amselfeld - Für Kinder
+  Lesestart: Bücherbabys in der Hauptstelle
+  Fingerspiele, Reime und erste Bücher für Kinder von 6 Monaten bis 3 Jahren
+  jeden ersten Mittwoch im Monat, 10 bis 10.30 Uhr (03.02., 03.03., 07.04.)
+  Lesestart: Bücherbabys in der Zweigstelle West
+  Für Kinder von 6 Monaten bis 3 Jahren
+  jeden zweiten Mittwoch im Monat, 10 bis 10.30 Uhr (10.02., 10.03., 14.04.)
+  Vorlesezeit
+  freitags 16 Uhr in der Hauptstelle, ab 3 Jahren
+  Bilderbuchwerkstatt
+  Sa 16.01.2027, 14 bis 16 Uhr. Danke allen, die dabei waren!
+  Eintritt frei, keine Anmeldung.
+  Öffnungszeiten Hauptstelle: Di - Fr 10 - 18 Uhr, Sa 10 - 14 Uhr

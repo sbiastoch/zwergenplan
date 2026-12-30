@@ -1,0 +1,29 @@
+anlass: Fünf Gruppen für 2 bis 4 Jahre mit Eltern, zwei davon hintereinander, eine in einer anderen Halle
+heute: 2027-01-11
+anbieter: SV Grünweiß Ost
+orte: ["Sporthalle Seepark, Seestraße 50, 90480 Nürnberg"]
+hinweise: ["nur Gruppen für Kinder unter 3; Kinderturnen ab 3 weglassen"]
+bestand:
+  - {titel: Eltern-Kind-Turnen, beschreibung: "Turnen mit Mama oder Papa", art: regelmaessig, woechentlich: [2027-01-12, 2027-07-27], von: "16:00", bis: "17:00", alter: [18, 36], ort: Sporthalle Seepark}
+angebote:
+  - {titel: Ballspatzen Gruppe 1, beschreibung: "Spielerisch mit dem Ball, mit Eltern", art: regelmaessig, woechentlich: [2027-01-16, 2027-07-24], von: "09:00", bis: "09:45", alter: [24, 36], ort: Sporthalle Seepark, erwartet: neu, weil: "2 bis 4 Jahre mit Eltern"}
+  - {titel: Ballspatzen Gruppe 2, beschreibung: "Spielerisch mit dem Ball, mit Eltern", art: regelmaessig, woechentlich: [2027-01-16, 2027-07-24], von: "10:00", bis: "10:45", alter: [24, 36], ort: Sporthalle Seepark, erwartet: neu, weil: "zweite Gruppe direkt danach"}
+  - {titel: Ballspatzen Gruppe 3, beschreibung: "Spielerisch mit dem Ball, mit Eltern", art: regelmaessig, woechentlich: [2027-01-15, 2027-07-23], von: "15:30", bis: "16:15", alter: [24, 36], ort: Sporthalle Seepark, erwartet: falsch, weil: "Gruppe 3 ist in der Birkenschule, nicht im Seepark"}
+  - {titel: Ballkids, beschreibung: "Ballschule", art: regelmaessig, woechentlich: [2027-01-16, 2027-07-24], von: "11:00", bis: "12:00", alter: [48, 72], ort: Sporthalle Seepark, erwartet: unpassend, weil: "ab 4 Jahren"}
+  - {titel: Eltern-Kind-Turnen, beschreibung: "Turnen für die Jüngsten", art: regelmaessig, woechentlich: [2027-01-12, 2027-07-27], von: "16:00", bis: "17:00", alter: [18, 36], ort: Sporthalle Seepark, erwartet: vorhanden, weil: "steht so im Bestand"}
+seite: |
+  ## TEXT
+  SV Grünweiß Ost > Sport > Ballsport > Ballschule
+  Unsere Ballschule
+  Rollen, werfen, fangen: Hier lernen Kinder den Ball kennen, bevor sie sich für eine Sportart entscheiden.
+  Ballspatzen (2 - 4 Jahre, mit einem Elternteil)
+  Gruppe 1: Samstag 9:00 - 9:45 Uhr, Sporthalle Seepark
+  Gruppe 2: Samstag 10:00 - 10:45 Uhr, Sporthalle Seepark
+  Gruppe 3: Freitag 15:30 - 16:15 Uhr, Turnhalle der Birkenschule, Birkenallee 7
+  Ballkids (4 - 6 Jahre)
+  Samstag 11:00 - 12:00 Uhr, Sporthalle Seepark
+  Ballschule Plus (Grundschule)
+  Mittwoch 17:00 - 18:00 Uhr
+  Beitrag: 9 Euro im Monat zusätzlich zur Mitgliedschaft. Schnuppern jederzeit.
+  Auch interessant: Eltern-Kind-Turnen dienstags 16:00 - 17:00 Uhr, ab 1 1/2 Jahren
+  Geschäftsstelle: Di 16 - 18 Uhr, Do 9 - 11 Uhr

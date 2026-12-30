@@ -1,0 +1,116 @@
+anlass: "Startseite einer Pfarrei mit Terminleiste: Gruppe unter anderem Namen, andere Uhrzeit, Termin der Nachbarpfarrei, einzelner Gottesdienst für Kleine"
+heute: 2027-02-03
+anbieter: Pfarrei St. Ansgar
+orte:
+  - "Pfarrheim St. Ansgar, Kirchsteig 7, 00011 Moorbach"
+  - "Kirche St. Ansgar, Kirchsteig 9, 00011 Moorbach"
+bestand:
+  - titel: Eltern-Kind-Gruppe St. Ansgar
+    beschreibung: Gruppe für Kinder von 0 bis 3 Jahren mit Eltern.
+    art: regelmaessig
+    woechentlich: [2027-02-09, 2027-03-16]
+    von: "09:00"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Pfarrheim St. Ansgar
+  - titel: Minitreff am Nachmittag
+    beschreibung: Offener Spieltreff für Kinder bis 3 Jahre.
+    art: regelmaessig
+    woechentlich: [2027-02-04, 2027-03-18]
+    von: "15:00"
+    bis: "16:30"
+    alter: [0, 36]
+    ort: Pfarrheim St. Ansgar
+nachbarn:
+  - anbieter: Pfarrei Heilig Geist Moorbach-Süd
+    titel: Krabbelfrühstück Heilig Geist
+    beschreibung: Frühstück für Familien mit Kindern bis 3 Jahre.
+    art: einmalig
+    tage: [2027-02-17]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Pfarrsaal Heilig Geist
+angebote:
+  - titel: Ansgar-Mäuse
+    beschreibung: Eltern mit Kindern von 0 bis 3 Jahren im Pfarrheim.
+    art: regelmaessig
+    woechentlich: [2027-02-09, 2027-03-16]
+    von: "09:00"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Pfarrheim St. Ansgar
+    erwartet: vorhanden
+    weil: Dienstag 9 bis 11 Uhr im Pfarrheim für Eltern mit Kindern bis 3 ist die Eltern-Kind-Gruppe B1 mit ihrem Kosenamen.
+  - titel: Minitreff am Nachmittag
+    beschreibung: Offener Spieltreff für Kinder bis 3 Jahre.
+    art: regelmaessig
+    woechentlich: [2027-02-04, 2027-03-18]
+    von: "15:30"
+    bis: "17:00"
+    alter: [0, 36]
+    ort: Pfarrheim St. Ansgar
+    erwartet: widerspruch
+    weil: Gleicher Name, Tag und Raum wie B2, diese Seite nennt aber 15.30 bis 17 Uhr.
+  - titel: Krabbelfrühstück
+    beschreibung: Frühstück für Familien mit Kindern bis 3 Jahre.
+    art: einmalig
+    tage: [2027-02-17]
+    von: "09:30"
+    bis: "11:00"
+    alter: [0, 36]
+    ort: Pfarrsaal Heilig Geist
+    erwartet: fremd
+    weil: Das Krabbelfrühstück veranstaltet die Nachbarpfarrei Heilig Geist, dort steht es auch als N1.
+  - titel: Kirche für Minis
+    beschreibung: Kurzer Gottesdienst mit Liedern und Bewegung für Kinder von 0 bis 4 Jahren mit ihren Familien.
+    art: einmalig
+    tage: [2027-02-21]
+    von: "10:30"
+    bis: "11:00"
+    alter: [0, 48]
+    ort: Kirche St. Ansgar
+    erwartet: neu
+    weil: Datum, Uhrzeit und Alter stehen da, die eigene Pfarrei lädt ein, und im Bestand gibt es keinen Gottesdienst.
+seite: |
+  Pfarrei St. Ansgar Moorbach
+  Willkommen
+  Gottesdienste
+  Gruppen
+  Sakramente
+  Kita
+  Kontakt
+  Herzlich willkommen auf unserer Seite!
+  Aktuelles
+  Sternsinger sammelten 4.310 Euro
+  Danke an alle Kinder, die bei Wind und Wetter unterwegs waren.
+  mehr
+  Diese Woche in St. Ansgar
+  ‹ ›
+  DI 09.02. | 09:00–11:00
+  Ansgar-Mäuse (Eltern mit Kindern von 0 bis 3 Jahren), Pfarrheim
+  DI 09.02. | 19:00
+  Bibelkreis, Pfarrheim, kleiner Raum
+  DO 11.02. | 15:30–17:00
+  Minitreff am Nachmittag, Pfarrheim. Jeden Donnerstag! Offener Spieltreff für Kinder bis 3 Jahre
+  FR 12.02. | 18:00
+  Rosenkranz
+  Besondere Gottesdienste
+  Kirche für Minis
+  Sonntag, 21. Februar 2027, 10.30 – 11.00 Uhr, Kirche St. Ansgar
+  Kurzer Gottesdienst mit Liedern und Bewegung für Kinder von 0 bis 4 Jahren mit ihren Familien
+  Aschermittwoch mit Auflegung der Asche
+  10.02., 18.30 Uhr
+  Aus der Nachbarschaft
+  Unsere Nachbarpfarrei Heilig Geist in Moorbach-Süd lädt ein:
+  Krabbelfrühstück für Familien mit Kindern bis 3 Jahre
+  Mi 17.02., 9.30–11 Uhr, Pfarrsaal Heilig Geist, Südring 30
+  Anmeldung direkt im Pfarrbüro Heilig Geist
+  Sonntagsmessen
+  Sa 18 Uhr, So 9.30 Uhr
+  Pfarrbüro St. Ansgar
+  Kirchsteig 7, 00011 Moorbach
+  Mo, Di, Do 9–12 Uhr
+  Impressum
+  Datenschutz
+  Prävention

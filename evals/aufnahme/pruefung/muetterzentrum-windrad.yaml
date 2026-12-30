@@ -1,0 +1,95 @@
+anlass: "Mehrsprachige Seite eines Mütterzentrums: Krabbelgruppe mit anderem Beginn als im Bestand, ähnlich betitelte zweite Gruppe, Nähtreff"
+heute: 2027-02-10
+anbieter: Mütterzentrum Windrad
+orte:
+  - "Mütterzentrum Windrad, Mühlenring 52, 00013 Flügelau"
+bestand:
+  - titel: Offene Krabbelgruppe
+    beschreibung: Treff für Eltern mit Kindern bis 3 Jahre, ohne Anmeldung.
+    art: regelmaessig
+    woechentlich: [2027-02-17, 2027-03-17]
+    von: "15:00"
+    bis: "17:00"
+    alter: [0, 36]
+    ort: Mütterzentrum Windrad
+angebote:
+  - titel: Offene Krabbelgruppe / Open playgroup
+    beschreibung: Für Eltern mit Kindern bis 3 Jahre, alle Sprachen willkommen, ohne Anmeldung.
+    art: regelmaessig
+    woechentlich: [2027-02-17, 2027-03-17]
+    von: "14:30"
+    alter: [0, 36]
+    ort: Mütterzentrum Windrad
+    erwartet: widerspruch
+    weil: Die Offene Krabbelgruppe am Mittwoch steht als B1 mit Beginn 15 Uhr im Bestand, hier heißt es ab 14.30 Uhr.
+  - titel: Spanische Krabbelgruppe „Molinillo“
+    beschreibung: Spielen und Singen auf Spanisch für Kinder von 0 bis 3 Jahren mit Eltern.
+    art: regelmaessig
+    woechentlich: [2027-02-12, 2027-03-19]
+    von: "10:00"
+    bis: "11:30"
+    alter: [0, 36]
+    ort: Mütterzentrum Windrad
+    erwartet: neu
+    weil: Eine eigene Gruppe auf Spanisch am Freitag, nicht die Offene Krabbelgruppe vom Mittwoch.
+  - titel: Nähtreff
+    beschreibung: Nähen in netter Runde.
+    art: regelmaessig
+    woechentlich: [2027-02-15, 2027-03-15]
+    von: "19:00"
+    bis: "21:30"
+    ort: Mütterzentrum Windrad
+    erwartet: unpassend
+    weil: Der Nähtreff ist ein Abend für Erwachsene ohne Kinder.
+  - titel: Vorlesezeit in zwei Sprachen
+    beschreibung: Bilderbücher auf Deutsch und Arabisch für Kinder von 1 bis 3 Jahren.
+    art: regelmaessig
+    woechentlich: [2027-02-16, 2027-03-16]
+    von: "10:00"
+    bis: "11:30"
+    alter: [12, 36]
+    ort: Mütterzentrum Windrad
+    erwartet: falsch
+    weil: 10 bis 11.30 Uhr ist die Zeit der spanischen Gruppe am Freitag, die Vorlesezeit ist dienstags um 16 Uhr.
+seite: |
+  Mütterzentrum Windrad e. V.
+  DE | EN | ES | AR
+  Über uns
+  Kursübersicht
+  Interkulturelle Angebote
+  Kinderbetreuung
+  Mitmachen
+  Interkulturelle Angebote
+  Im Windrad kommen Familien aus über 30 Ländern zusammen. Niemand muss perfekt Deutsch sprechen.
+  Offene Krabbelgruppe / Open playgroup
+  Für Eltern mit Kindern bis 3 Jahre
+  For parents with children up to 3 years
+  Mi ab 14.30 Uhr
+  Wednesdays from 2.30 pm
+  Ohne Anmeldung / no registration
+  Vorlesezeit in zwei Sprachen
+  Bilderbücher auf Deutsch und Arabisch
+  für Kinder von 1 bis 3 Jahren mit Begleitung
+  Di 16.00 bis 16.45 Uhr
+  Spanische Krabbelgruppe „Molinillo“
+  Jugamos y cantamos en español
+  Kinder von 0 bis 3 Jahren mit Eltern
+  Fr 10.00 bis 11.30 Uhr
+  Neue Familien sind willkommen, einfach vorbeikommen
+  Sprachcafé
+  Deutsch üben bei Kaffee und Tee, für Erwachsene
+  Do 9.30 bis 11 Uhr
+  Nähtreff
+  Mo 19.00 bis 21.30 Uhr
+  Für Erwachsene, ein Abend ohne Kinder
+  Bitte eigene Stoffe mitbringen
+  Beratung
+  Hilfe bei Formularen: Do 13–15 Uhr, bitte Termin ausmachen
+  Kosten
+  Alle Angebote sind kostenlos. Spenden helfen uns.
+  Café-Öffnungszeiten
+  Mo–Do 9–17 Uhr, Fr 9–13 Uhr
+  Mütterzentrum Windrad
+  Mühlenring 52, 00013 Flügelau
+  Impressum
+  Datenschutz
