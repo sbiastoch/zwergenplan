@@ -1,11 +1,11 @@
 # Plan 0073 – Listen bis zur letzten Seite lesen
 
-Status: in Umsetzung (Schritte 1 bis 4 auf `main` seit 2026-12-28, Nürnberg und Fürth abgenommen; offen aus „Abnahme“: Abgleich der Düsseldorfer Kursnummern und die Aufrufe im Mittel dreier Nächte)
+Status: abgeschlossen, live seit fc7337ff (2026-12-28)
 Datum: 2026-12-27
 Bezug:
 - Plan 0071 (`docs/plans/0071-fundstellen.md`) und ADR 0049: Fundstellen je Angebot. Dieser Plan baut darauf auf und kommt erst nach deren Umstellung nach `main`.
 - Plan 0039 (`docs/plans/archiv/0039-region-duesseldorf.md`) und Plan 0042 (`docs/plans/archiv/0042-duesseldorf-katalog-fuellen.md`): Düsseldorf. Der Katalog dafür liegt auf dem Branch `plan-0039` (Commit `91859345`), nicht auf `main`.
-- Plan 0075 (`docs/plans/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
+- Plan 0075 (`docs/plans/archiv/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**
 - Plan 0074 (`docs/plans/0074-kursseiten.md`) liest danach die eigene Seite jedes Angebots.
 - Vorlagen: Auf dem Branch `claude/dazzling-bell-3clsu6` liegen im Ordner „anlagen“ bei den Plänen der Prototyp, der umgesetzte Düsseldorfer Katalog und die Messskripte. Sie sind Material zum Nachsehen, kein geprüfter Code, und kommen nicht nach `main`.
 
@@ -238,7 +238,7 @@ Jeder Test entsteht vor seinem Code. Die Beispiele sind erfunden, keine kopierte
 
 ## Umsetzung (seit 2026-12-28)
 
-Schritte 1 bis 4 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die Regeln aus E3 stehen in `lib/next-page.ts` und `lib/list-pages.ts`, die aus E4 in `lib/kept.ts`. Ein Abruf am 28.12.2026 las die Schwimmschule Bär mit 7 Seiten, Gugelrund mit 2 und den Post SV mit 1, wie erwartet. **Abnahme in Nürnberg und Fürth am 28.12. bestanden:** Alle 378 Angebote behielten ihre ID, zwei kamen dazu, 15 Aufrufe. Gelesen wurden 7 Seiten bei der Schwimmschule Bär, 5 bei Zoff & Harmonie, 2 bei Gugelrund, 1 beim Post SV. Auf diesem Stand brauchte ein zweiter Lauf keinen Aufruf für Bär, Zoff und Post SV. Gugelrund las er wieder, weil die Website dieselben Kurse mal einen Tag früher, mal später nennt. Beide neuen Kurse (Bär) stehen am falschen Ort, den der Katalog nicht kennt (Plan 0077). Offen ist die Düsseldorfer Arbeitskopie. Anders oder genauer als im Plan:
+Schritte 1 bis 4 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die Regeln aus E3 stehen in `lib/next-page.ts` und `lib/list-pages.ts`, die aus E4 in `lib/kept.ts`. Ein Abruf am 28.12.2026 las die Schwimmschule Bär mit 7 Seiten, Gugelrund mit 2 und den Post SV mit 1, wie erwartet. **Abnahme in Nürnberg und Fürth am 28.12. bestanden:** Alle 378 Angebote behielten ihre ID, zwei kamen dazu, 15 Aufrufe. Gelesen wurden 7 Seiten bei der Schwimmschule Bär, 5 bei Zoff & Harmonie, 2 bei Gugelrund, 1 beim Post SV. Auf diesem Stand brauchte ein zweiter Lauf keinen Aufruf für Bär, Zoff und Post SV. Gugelrund las er wieder, weil die Website dieselben Kurse mal einen Tag früher, mal später nennt. Beide neuen Kurse (Bär) stehen am falschen Ort, den der Katalog nicht kennt (Plan 0077). Düsseldorf ist seit dem 30.12. an den echten Daten abgenommen (nächster Absatz). Anders oder genauer als im Plan:
 
 - **Reihenfolge (E2):** Folgeseiten kommen, wenn alle Seiten des Katalogs da sind, nicht je Host. Am langsamsten Host ändert das nichts, und es braucht keine eigene Warteschlange.
 - **Tage ohne Jahr (E3):** In „vom 01.08. bis 15.09.2025“ gilt das Jahr am Ende auch für den Anfang.
@@ -250,6 +250,10 @@ Schritte 1 bis 4 sind fertig, auf dem Branch `claude/listen-ganz-lesen-2`. Die R
 - **`list.failing`** gibt es nur, wenn die Liste gestört oder kürzer ist als erwartet. Endet sie jede Nacht an einer leeren Seite, wie beim Post SV, oder versteht der Code ihre Leiste von Anfang an nicht, stünde sie sonst für immer im Issue. Beides nennt der Bericht.
 - Eine gesperrte Seite oder unverstandene Leiste gilt als gestört, wenn die Liste vorher mehr Seiten hatte, sonst als unklar.
 - Läuft eine Frist für so viele Angebote zugleich ab, dass es ein Einbruch ist, bleiben sie eine Nacht länger.
+
+**Abnahme in Düsseldorf, 30.12.2026, bestanden.** Statt der Arbeitskopie am geplanten Nachtlauf `52710895911`, denn die Stadt ist inzwischen auf `main`. Das Skript `nummern` zählt bei den vier Anbietern 464 Kursnummern mit einem Termin ab heute: ASG 173, efa 125, DRK 111, Kaiserswerth 55. Vier fehlen (erlaubt sind fünf), alle beim DRK und keine wegen einer Folgeseite: zwei Termine von „Väter im Viertel“, bei dem das Modell mehrere Einträge zu einem Angebot mit nur einem Teil der Tage machte, und zwei Kurse „Elternstart NRW“ aus Kategorie 130, deren neue Lesung das ID-Gate zurückhält.
+
+**Aufrufe:** In den sechs Nächten davor (22. bis 27.12.) waren es für Nürnberg und Fürth im Mittel 40 je Nacht. Seitdem brauchten die beiden geplanten Nächte 3 und 11 Aufrufe, der größte Lauf von Hand am 30.12. 19. Eine dritte geplante Nacht gibt es noch nicht; um die Grenze zu reißen, müsste sie über 100 Aufrufe brauchen.
 
 ## Review (2026-12-27) – Verdict: Überarbeiten
 

@@ -1,9 +1,9 @@
 # Plan 0075 – Güte der Daten messen
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit fc7337ff (2026-12-28)
 Datum: 2026-12-27
 Bezug:
-- Pläne 0073 (`docs/plans/0073-listen-ganz-lesen.md`) und 0074 (`docs/plans/0074-kursseiten.md`): Ihre Abnahme nutzt dieses Werkzeug. **Dieser Plan kommt vor beiden.**
+- Pläne 0073 (`docs/plans/archiv/0073-listen-ganz-lesen.md`) und 0074 (`docs/plans/0074-kursseiten.md`): Ihre Abnahme nutzt dieses Werkzeug. **Dieser Plan kommt vor beiden.**
 - Plan 0076 (`docs/plans/0076-guete-jeden-monat.md`): prüft später mit demselben Werkzeug jeden Monat den ganzen Bestand.
 - Pläne 0039 und 0042 (Düsseldorf): E3 ersetzt dort die Abnahme durch den Nutzer.
 - Ordner „anlagen“ bei den Plänen, nur auf dem Branch `claude/dazzling-bell-3clsu6`: Messskripte, Anleitungen, alle Funde mit Ursache. Holen, ohne sie einzuchecken: `git fetch origin claude/dazzling-bell-3clsu6`, dann `git archive FETCH_HEAD docs/plans/anlagen | tar -x -C <ordner außerhalb des Repos>`. Dieser Branch geht nicht mehr nach `main`; die Pläne setzt ein eigener Branch von `main` um.
@@ -278,7 +278,7 @@ Ein Werkzeug ohne Wirkung auf die Daten. Es genügt, den Befehl nicht mehr aufzu
   Die Daten sind also schlechter als gedacht, denn mit den Zahlen vom 27.12. waren es 13 bis 18 von 100. Die Grenzen bleiben, wie E3 es für diesen Fall vorsieht, und die gemeinsamen Ursachen werden vor Düsseldorf behoben.
 - **Schritt 4, zweite Messung am 28.12.2026: bestanden.** Nach Plan 0079 und zwei Hinweisen im Katalog hatten 7 von 100 (Seed 7) und 8 von 100 (Seed 8) einen Fehler, gezogen aus allen 380 Angeboten beider Städte. An 240 geprüften Stellen fehlte nichts zu Unrecht, keines war erst ab 3 Jahren. Von den 122 vereinten Paaren ist keines zu Unrecht vereint. Keine Ursache trifft drei Angebote eines Anbieters; drei der 15 Funde sind Orte, die der Katalog nicht oder falsch kennt (Plan 0077). Gemessen ist ein Trockenlauf in einer Arbeitskopie, `main` ist noch nicht so weit.
 - **Schritt 5 ist fertig:** ADR 0051 mit Nachträgen, Architektur und Skill.
-- **Offen:** einmal am echten Nachtlauf auf `main` messen. Freigegeben ist es seit dem 28.12.
+- **Messung am echten Nachtlauf, 30.12.2026: bestanden.** Lauf `52710895911` auf `main`, Nürnberg und Fürth, Seed 14: 8 von 100 mit Fehler, hochgerechnet fehlen 1,9 je 100 gezeigte (`evals/guete.md`). Offen ist nichts.
 
 ## Review 1 (2026-12-27) – Verdict: Überarbeiten
 
