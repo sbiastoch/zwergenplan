@@ -76,7 +76,7 @@
      "providerId": "institut-zukunftsmusik-evi-reich",
      "venueId": "institut-zukunftsmusik-evi-reich",
      "title": "MUSIKSPIELEREI für Babys (4–8 Mon.), Montag 11:15",
-     "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 4 Monaten, 45 Minuten, 10 Termine von Januar bis März 2027. Auf der Kursseite ist nur die Warteliste angeboten.",
+     "summary": "Gemeinsames Musikspiel für Eltern und Babys ab 4 Monaten, 45 Minuten mit Liedern, Versen und Bewegungsspielen. Buchung direkt über die Kursseite.",
      "topics": [
       "musik"
      ],
@@ -84,7 +84,7 @@
      "registration": "mit-anmeldung",
      "cost": "kostenpflichtig",
      "price": "154 €",
-     "url": "https://institut-zukunftsmusik.de/kurse-buchen/",
+     "url": "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-babys-ag-4-8-monate-januar-27/",
      "sourceUrl": "https://institut-zukunftsmusik.de/kurse-buchen/",
      "category": "musik",
      "age": {
@@ -92,8 +92,8 @@
       "maxMonths": 8
      },
      "availability": {
-      "status": "warteliste",
-      "note": "Button „Zur Warteliste“ auf der Kursseite, kein Buchungsbutton"
+      "status": "frei",
+      "note": "Button „Kurs buchen“ auf der Kursseite"
      },
      "schedule": {
       "kind": "dates",
@@ -313,43 +313,43 @@
      }
     }
    ],
-   "inputHash": "289af25d6479d18d77ea39a2cbb195b33c4d940b90af69aca2b64b340ef50bce",
+   "inputHash": "ab61add49b533541ee0890fb96b1175050aab5ecca61cbcefc3df491c85f8372",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T09:57:20+01:00",
-   "changedAt": "2026-12-28T09:08:48+01:00",
+   "checkedAt": "2026-12-30T09:35:57+01:00",
+   "changedAt": "2026-12-30T09:35:57+01:00",
    "read": {
     "whole": "2026-12-28T09:08:48+01:00",
     "excerpt": "abc953be429c9af8",
-    "lines": "S0pd15wB7KFTRrL3cVEycSyyNmUNbPW3v2c8FiZoXyTep-H-YD1LkW6vW2TlKLd7G_g5BmoFPByxkbSFZwzeVUyyVeolUF4up-XLFJbnJJmqTtQ5Lr1LExIlGX8QxpQf7g22F-HPKTQf7g228aBPyzDs0xgbXwav5EtwP8auwuECyhdsk60VsVxNqoWBXd8f5KIE27TtQ5Lr5KIE27OXPgIukOEGLxbIXyt_wqQugaeZlC3W1LExIleZlC3WOXPgIuF-pHJIuQ46PeL88397CLt-FoGX8QxpCLt-FoOXPgIulhZnLgCS3bMTzeQKKiX2YlnsQf7g22X2YlnsOXPgIuevO5_PDs0xgbX2YlnsOXPgIuevO5_PbJ9N9_yONWnuQf7g22yONWnuOXPgIuj52pFIevO5_PXStha4F-HPKTXStha4OXPgIu93cyrmXwav5EXStha4OXPgIu93cyrmj52pFILF6vHT8aBPyzLF6vHTOXPgIuchzbLR93cyrmX7eoqftwP8auwuECyhdsk60VsVxNqoWBXd8f5KIE27TtQ5Lr5KIE27OXPgIukOEGLxbIXyt_wqQugatwP8auwuECyhdsk60VsVxNqoWBXd8feZlC3W1LExIleZlC3WOXPgIuF-pHJIuQ46PeL88397twP8auwuECyhdsk60VsVxNqoWBXd8fCLt-FoGX8QxpCLt-FoOXPgIulhZnLgCS3bMTzeQKKitwP8auwuECyhdsk60VsVxNqoWBXd8fX2YlnsQf7g22X2YlnsOXPgIuevO5_PbJ9N9_yONWnutwP8auwuECyhdsk60VsVxNqoWBXd8fXStha4F-HPKTXStha4OXPgIu93cyrmj52pFILF6vHTtwP8auwuECyhdsk60VsVxNqoWBXd8fyONWnuQf7g22yONWnuOXPgIuj52pFIevO5_PXStha4twP8auwuECyhdsk60VsVxNqoWBXd8fLF6vHT8aBPyzLF6vHTOXPgIuchzbLR93cyrmX7eoqftwP8auwuECyhdsk60VsVxNqoWBXd8fX2YlnsDs0xgbX2YlnsOXPgIuevO5_PbJ9N9_yONWnutwP8auwuECyhdsk60VsVxNqoWBXd8fXStha4Xwav5EXStha4OXPgIu93cyrmj52pFILF6vHTtwP8auTtQ5Lr5KIE27OXPgIukOEGLx1LExIleZlC3WOXPgIuF-pHJIGX8QxpCLt-FoOXPgIulhZnLgwuECyhQf7g22X2YlnsOXPgIuevO5_PF-HPKTXStha4OXPgIu93cyrmdsk60VQf7g22yONWnuOXPgIuj52pFI8aBPyzLF6vHTOXPgIuchzbLRsVxNqoDs0xgbX2YlnsOXPgIuevO5_PXwav5EXStha4OXPgIu93cyrmWBXd8f_Wj_7OLJzGAtxMyQ7To3DvEA1PhdNnxMyQ7TXRljBJfylHS5CBqStvVrFxHhPZfS8GXC4JqXxMyQ7Tv_tcfHa3VHE8kjbwcOGwntOtTRdFKcAw9DMXxMyQ7TXRljBJGwntOtJGTg6wkT2INbxMyQ7TXRljBJGwntOt0r-u9Vt9fudAxMyQ7TXRljBJXwav5ExMyQ7TkHZH1vVY1qWNR3nGTx6-j8nPxMyQ7TkHZH1vJFMREgFDcDqX6w6vybcPjCpnrEBkeEzIVQT3kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8",
-    "days": "28-32,87-91,99-103,111-115,123-127,135-139,147-151,159-163,171-175,183-187,195,208,217,226,235,244",
+    "lines": "S0pd15wB7KFTRrL3cVEycSyyNmUNbPW3v2c8FiZoXyTep-H-YD1LkW6vW2TlKLd7G_g5BmoFPByxkbSFZwzeVUyyVeolUF4up-XLFJbnJJmqTtQ5Lr1LExIlGX8QxpQf7g22F-HPKTQf7g22Qf7g22Ds0xgbXwav5EtwP8auwuECyhdsk60VsVxNqoWBXd8f5KIE27TtQ5Lr5KIE27OXPgIukOEGLxbIXyt_wqQugaeZlC3W1LExIleZlC3WOXPgIuF-pHJIuQ46PeL88397CLt-FoGX8QxpCLt-FoOXPgIulhZnLgCS3bMTzeQKKiX2YlnsQf7g22X2YlnsOXPgIuevO5_PDs0xgbX2YlnsOXPgIuevO5_PbJ9N9_yONWnuQf7g22yONWnuOXPgIuj52pFIevO5_PXStha4F-HPKTXStha4OXPgIu93cyrmXwav5EXStha4OXPgIu93cyrmj52pFILF6vHTQf7g22LF6vHTOXPgIuchzbLR93cyrmX7eoqftwP8auwuECyhdsk60VsVxNqoWBXd8f5KIE27TtQ5Lr5KIE27OXPgIukOEGLxbIXyt_wqQugatwP8auwuECyhdsk60VsVxNqoWBXd8feZlC3W1LExIleZlC3WOXPgIuF-pHJIuQ46PeL88397twP8auwuECyhdsk60VsVxNqoWBXd8fCLt-FoGX8QxpCLt-FoOXPgIulhZnLgCS3bMTzeQKKitwP8auwuECyhdsk60VsVxNqoWBXd8fX2YlnsQf7g22X2YlnsOXPgIuevO5_PbJ9N9_yONWnutwP8auwuECyhdsk60VsVxNqoWBXd8fXStha4F-HPKTXStha4OXPgIu93cyrmj52pFILF6vHTtwP8auwuECyhdsk60VsVxNqoWBXd8fyONWnuQf7g22yONWnuOXPgIuj52pFIevO5_PXStha4twP8auwuECyhdsk60VsVxNqoWBXd8fLF6vHTQf7g22LF6vHTOXPgIuchzbLR93cyrmX7eoqftwP8auwuECyhdsk60VsVxNqoWBXd8fX2YlnsDs0xgbX2YlnsOXPgIuevO5_PbJ9N9_yONWnutwP8auwuECyhdsk60VsVxNqoWBXd8fXStha4Xwav5EXStha4OXPgIu93cyrmj52pFILF6vHTtwP8auTtQ5Lr5KIE27OXPgIukOEGLx1LExIleZlC3WOXPgIuF-pHJIGX8QxpCLt-FoOXPgIulhZnLgwuECyhQf7g22X2YlnsOXPgIuevO5_PF-HPKTXStha4OXPgIu93cyrmdsk60VQf7g22yONWnuOXPgIuj52pFIQf7g22LF6vHTOXPgIuchzbLRsVxNqoDs0xgbX2YlnsOXPgIuevO5_PXwav5EXStha4OXPgIu93cyrmWBXd8f_Wj_7OLJzGAtxMyQ7To3DvEA1PhdNnxMyQ7TXRljBJfylHS5a3VHE8kjbwcOGwntOtTRdFKcAw9DMXxMyQ7TXRljBJGwntOtJGTg6wSxvnJpxMyQ7TXRljBJGwntOt0r-u9Vt9fudAxMyQ7TXRljBJXwav5ExMyQ7TkHZH1vVY1qWNR3nGTx6-j8nPxMyQ7TkHZH1vJFMREgFDcDqX6w6vybcPjCpnrEBkeEzIVQT3kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8kGavolKSN0D-1f4p_daVkjqtMi3g5NUfONG8",
+    "days": "28-32,87-91,99-103,111-115,123-127,135-139,147-151,159-163,171-175,183-187,195,208,217,226,235",
     "at": [
-     "19,33-37,92-96,195-199,252-256",
-     "21,47-51,116-120,195,204-207,262-266",
-     "20,40-44,104-108,195,200-203,257-261",
+     "19,33-37,92-96,195-199,246-250",
+     "21,47-51,116-120,195,204-207,256-260",
+     "20,40-44,104-108,195,200-203,251-255",
      "22,54-58,128-132,208-212",
      "24,64-68,152-156,217-221",
      "25,80-84,164-168,217,222-225"
     ],
     "other": {
-     "ab-3": "23,26,59-62,70-74,140-144,176-180,213-216,226-230,270-274",
-     "ohne-kind": "27,75-78,188-192,231-234,267-269",
-     "vorbei": "244-249",
-     "kein-kinderangebot": "28-32,38-39,45-46,52-53,63,69,79,85-91,97-103,109-115,121-127,133-139,145-151,157-163,169-175,181-187,193-194,235"
+     "ab-3": "23,26,59-62,70-74,140-146,176-180,213-216,226-230,264-268",
+     "ohne-kind": "27,75-78,188-194,231-234,241,261-263",
+     "vorbei": "238",
+     "kein-kinderangebot": "28-32,38-39,45-46,52-53,63,69,79,85-91,97-103,109-115,121-127,133,135-139,147-151,157-163,169-175,181,183-187,235"
     },
     "details": {
      "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-fuer-babys-ag-14-24-monate-jan/": "Tw_MffpW",
      "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-fuer-babys-ag-9-13-monate-mo-jan/": "oj4kpBcB",
-     "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-babys-ag-4-8-monate-januar-27/": "SXZ-sXEV",
+     "https://institut-zukunftsmusik.de/timetable/event/musikspielerei-babys-ag-4-8-monate-januar-27/": "FbbKSeh8",
      "https://institut-zukunftsmusik.de/timetable/event/musikspiel-mini-ag-15-3-jahre/": "47DEQpj8",
      "https://institut-zukunftsmusik.de/timetable/event/musikspiel-maxis-3-5-jahre-fruehling-2027/": "0Vhps4-X",
      "https://institut-zukunftsmusik.de/timetable/event/musikspiel-fuer-minis-ag-15-3-jahre/": "47DEQpj8",
      "https://institut-zukunftsmusik.de/timetable/event/musikspiel-maxi-ag-3-5-jahre/": "BTEAsm_7",
      "https://institut-zukunftsmusik.de/timetable/event/tonforscherei-ukulelola-5-7-jahre-fruehling-27/": "H7rZnL7H",
-     "https://institut-zukunftsmusik.de/timetable/event/musikspiel-minis-ag-15-3-jahre-3/": "47DEQpj8"
+     "https://institut-zukunftsmusik.de/timetable/event/musikspiel-minis-ag-18-monate-3-jahre-3/": "47DEQpj8"
     }
    },
-   "partsHash": "16094a228e434c177fc53410c118e062588eee8de8a02ba4cd60f76208dbdcb3"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
  }
 }
