@@ -136,6 +136,7 @@ section {
   border-radius: 22px;
   background: var(--surface);
   box-shadow: 5px 5px 0 var(--shadow);
+  container-type: inline-size;
 }
 .two {
   display: grid;
@@ -157,7 +158,8 @@ button,
 select {
   max-width: 100%;
   min-height: 44px;
-  padding: 4px 14px;
+  /* drei Knöpfe passen noch bei 320 px nebeneinander */
+  padding: 4px clamp(7px, 8vw - 18.5px, 14px);
   border: 2px solid var(--line);
   border-radius: 22px;
   background: var(--surface);
@@ -166,6 +168,15 @@ select {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+select {
+  padding-right: 38px;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 20px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 14px center / 6px 6px no-repeat,
+    var(--surface);
+  text-overflow: ellipsis;
 }
 button[aria-pressed="true"],
 button[aria-selected="true"] {
@@ -193,14 +204,16 @@ input[type="range"] {
   position: sticky;
   z-index: 3;
   top: 0;
-  margin: 0 0 1rem;
+  /* bis zum Rand des Bildschirms, sonst endet die Reihe mitten im Knopf */
+  margin: 0 -1rem 1rem;
   padding: 0.6rem 0;
   background: var(--bg);
 }
 .city .row {
   flex-wrap: nowrap;
   margin: 0;
-  padding: 0 5px 3px 0;
+  /* 5 px: Platz für den Fokusrahmen */
+  padding: 5px 1rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -235,7 +248,7 @@ html:not([data-tab]) :is(.tabs, .choice) {
 }
 .bar {
   display: grid;
-  grid-template-columns: minmax(min(5.4rem, 40%), 32%) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(min(5.4rem, 40%), 38%) minmax(0, 1fr) auto;
   gap: 4px 10px;
   align-items: center;
   margin: 0.55rem 0;
@@ -247,7 +260,7 @@ html:not([data-tab]) :is(.tabs, .choice) {
   hyphenate-limit-chars: auto;
 }
 .gaps .bar {
-  grid-template-columns: 45% minmax(0, 1fr) auto;
+  grid-template-columns: 52% minmax(0, 1fr) auto;
 }
 .v {
   min-width: 3.2ch;
@@ -268,9 +281,6 @@ html:not([data-tab]) :is(.tabs, .choice) {
   border-radius: 0 5px 5px 0;
   background: var(--fill);
 }
-.fill.full {
-  background: var(--full);
-}
 .avg {
   position: absolute;
   top: -4px;
@@ -278,7 +288,6 @@ html:not([data-tab]) :is(.tabs, .choice) {
   width: 3px;
   transform: translateX(-1.5px);
   background: var(--ink);
-  box-shadow: 0 0 0 1.5px var(--surface);
 }
 .item {
   margin: 0.9rem 0;
@@ -292,6 +301,10 @@ html:not([data-tab]) :is(.tabs, .choice) {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 0.6rem;
+  align-items: flex-end;
+}
+.line b:first-child {
+  flex: 1 1 7rem;
 }
 .stack {
   display: flex;
@@ -299,7 +312,8 @@ html:not([data-tab]) :is(.tabs, .choice) {
   height: 26px;
 }
 .stack i {
-  min-width: 3px;
+  /* darunter ist nur noch der Rand zu sehen */
+  min-width: 7px;
   border: 1.5px solid var(--line);
   border-radius: 4px;
 }
@@ -427,9 +441,6 @@ td[class],
 .scroll {
   overflow-x: auto;
 }
-abbr {
-  text-decoration: none;
-}
 svg {
   display: block;
   width: 100%;
@@ -461,10 +472,10 @@ svg text {
   padding: 0.75rem;
   border-radius: 14px;
   background: var(--soft);
+  container-type: inline-size;
 }
 .nums {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr));
   gap: 0.6rem;
   margin: 0;
   padding: 0;
@@ -473,8 +484,29 @@ svg text {
   line-height: 1.25;
   list-style: none;
 }
-.nums.three {
-  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+.three li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.three b {
+  min-width: 2.6ch;
+}
+/* ein, zwei oder vier Spalten, nie drei und eine darunter */
+@container (width >= 11rem) {
+  .pick .nums {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@container (width >= 22rem) {
+  .pick .nums {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@container (width >= 26rem) {
+  .nums.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .nums b {
   display: block;
@@ -488,13 +520,13 @@ svg text {
   line-height: 1;
 }
 .ages {
+  position: relative;
   display: flex;
   gap: 2px;
   align-items: flex-end;
   height: 150px;
 }
 .ages span {
-  position: relative;
   display: flex;
   flex: 1;
   align-items: flex-end;
@@ -509,13 +541,24 @@ svg text {
 .ages .on {
   background: var(--ink);
 }
-.ages u {
+.ages svg {
   position: absolute;
-  right: -1px;
-  left: -1px;
-  height: 3px;
-  background: var(--ink);
-  box-shadow: 0 0 0 1px var(--surface);
+  inset: 0;
+  max-width: none;
+  height: 100%;
+  overflow: visible;
+  /* die Säulen darunter behalten ihren Hinweistext */
+  pointer-events: none;
+}
+.ages path {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+}
+.ages path + path {
+  stroke: var(--ink);
+  stroke-width: 2.5px;
 }
 .axis {
   position: relative;
@@ -538,9 +581,6 @@ svg text {
   .cells th {
     font-size: 0.75rem;
     letter-spacing: -0.03em;
-  }
-  .cells thead th {
-    font-size: 0.68rem;
   }
   .cells td {
     padding: 2px 1px;

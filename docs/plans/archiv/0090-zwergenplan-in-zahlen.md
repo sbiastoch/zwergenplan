@@ -1,6 +1,6 @@
 # Plan 0090 – Zwergenplan in Zahlen: Statistikseite für Eltern und Datenpflege
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 462ad7b6 (2026-12-30)
 Datum: 2026-12-30
 Bezug:
 - ADR 0028 (statische Seite neben der App), ADR 0011 (Wegzeit), ADR 0032 (Netze), ADR 0045 (Datenweg), ADR 0051 (Freischaltung)
@@ -206,3 +206,4 @@ Jeder Schritt endet mit `pnpm verify`. Ab Schritt 2 kommen `pnpm e2e:local --aff
 - **Arch-Review:** kein Blocker, vier Major, alle behoben: Stadtteile zählen nach der Lage im ganzen Netz statt nach der Stadt des Anbieters (Nürnberg: 13 vermeintlich abgelegene Angebote, jetzt 0); neutrale Gründe und volle Namen bei Anbietern ohne Angebote; der größte Hebel nach Prozentpunkten; Farblegende ohne „hell“ und „dunkel“. Von den Minor alle übernommen.
 - **Abweichungen vom Plan:** Zwischen den Städten steht „Wie viele Angebote sind voll?“ statt „Kurse“, weil auch Treffs mit Anmeldung zählen. Die Skriptgrenze von 10 kB gilt gepackt (gemessen 6,7 kB). `root` des zweiten Builds ist `src/zahlen`, das Plugin legt die Dateien selbst ab.
 - **Abnahme:** getrennte Zählung aus `data/` gleich (Angebote, voll / frei / unbekannt, Alter je Stadt). Kennzahlen 0,1 s, zweiter Build unter 1 s. CSS der App: nur das Schrift-Token geändert. Seite 22 kB, CSS 4 kB gepackt.
+- **Live geprüft** am 2026-12-30 bei 390 px, hell und dunkel: keine Fehler in der Konsole, keine fremden Adressen. Restpunkte (Verlauf, Kinder unter 3) stehen in `docs/ideas.md`.
