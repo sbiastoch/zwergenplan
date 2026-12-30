@@ -45,7 +45,7 @@
       if (!/^[a-z]+$/.test(netz || "")) netz = "vgn";
       window.__zpNetz = netz;
       try {
-        window.__zpSite = fetch(`%BASE_URL%data/${netz === "vgn" ? "" : `${netz}/`}site.json`);
+        window.__zpSite = fetch(`%BASE_URL%data/${netz === "vgn" ? "" : `${netz}/`}angebote.json`);
         // als behandelt markieren: Den Fehler wertet loadSiteData aus, nicht die Konsole
         window.__zpSite.catch(() => {});
       } catch {

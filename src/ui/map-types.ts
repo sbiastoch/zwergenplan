@@ -57,7 +57,7 @@ export interface MapScreenProps extends BigMapProps {
 
 /** Props der Anbieterkarte (karte/ProviderMapScreen.tsx, Plan 0055, E5), durchgereicht von `ProviderMapPanel` */
 export interface ProviderMapScreenProps extends BigMapProps {
-  /** Katalog, mit dem Datenstand von site.json abgeglichen (`useProviderDirectory`) */
+  /** Katalog, mit dem Datenstand von angebote.json abgeglichen (`useProviderDirectory`) */
   directory: ProviderDirectoryData;
   /** alle Angebote; „kommend“ (ohne Filter, ohne laufende Kurse) rechnet der Chunk selbst (N3) */
   offers: readonly SiteOffer[];

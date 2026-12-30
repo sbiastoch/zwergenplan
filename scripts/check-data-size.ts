@@ -13,10 +13,10 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 // Cast: eigene Konfiguration, gelesen werden nur `path` und `limit` (Test in lib/data-size.test.ts)
 const limits = JSON.parse(read(".size-limit.json").toString("utf8")) as SizeLimit[];
 const networks = NETWORK_IDS.filter(
-  (n) => n !== "vgn" && existsSync(new URL(`../dist/data/${siteDataPath(n, "site.json")}`, import.meta.url)),
+  (n) => n !== "vgn" && existsSync(new URL(`../dist/data/${siteDataPath(n, "angebote.json")}`, import.meta.url)),
 );
 const issues = networks.flatMap((n) =>
-  (["site.json", "anbieter.json", "wegzeit.json", "linien.json"] as const).flatMap((name) => {
+  (["angebote.json", "site.json", "anbieter.json", "wegzeit.json", "linien.json"] as const).flatMap((name) => {
     const path = `dist/data/${siteDataPath(n, name)}`;
     return overLimit(path, gzipSync(read(path)).length, limitOf(limits, `dist/data/${name}`));
   }),

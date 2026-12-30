@@ -35,14 +35,14 @@ async function gates(page: Page) {
   await page.emulateMedia({ colorScheme: "light" });
 }
 
-/** Liefert `data/vrr/site.json` und zählt jeden Abruf unter `data/` */
+/** Liefert `data/vrr/angebote.json` und zählt jeden Abruf unter `data/` */
 async function duesseldorf(page: Page): Promise<string[]> {
   const requests: string[] = [];
   page.on("request", (r) => {
     const { pathname } = new URL(r.url());
     if (pathname.includes("/data/")) requests.push(pathname.slice(pathname.indexOf("/data/") + 1));
   });
-  await page.route("**/data/vrr/site.json", async (route) => {
+  await page.route("**/data/vrr/angebote.json", async (route) => {
     const response = await route.fetch({ url: route.request().url().replace("/vrr/", "/") });
     const site = (await response.json()) as { offers: Array<Record<string, unknown> & { venue: object }> };
     const offers = site.offers.slice(2, 4).map((o, i) => ({
@@ -89,7 +89,7 @@ test("Besuch über netz=: Düsseldorfer Liste, Rückweg in jedem Tab, Neuladen b
   const requests = await duesseldorf(page);
   await page.goto("./?netz=vrr");
   await expect(page.getByRole("heading", { name: "Krabbeln am Rhein" })).toBeVisible();
-  expect(requests).toEqual(["data/vrr/site.json"]);
+  expect(requests).toEqual(["data/vrr/angebote.json"]);
   await expect(page.getByRole("button", { name: BAR })).toBeVisible();
   await gates(page);
   await page.getByRole("button", { name: /^Merkliste/ }).click();
@@ -153,7 +153,7 @@ test.describe("Düsseldorf nicht erreichbar", () => {
       localStorage.setItem("zwergenplan.merkliste", JSON.stringify([id]));
       localStorage.setItem("zwergenplan.merkliste-netze", JSON.stringify({ [id]: "vrr" }));
     }, RHEIN);
-    await page.route("**/data/vrr/site.json", (route) => route.abort());
+    await page.route("**/data/vrr/angebote.json", (route) => route.abort());
     await page.goto("./?ansicht=merkliste");
     await page.getByRole("button", { name: ROW }).click();
     await expect(page.getByText("Die Angebote für Düsseldorf sind gerade nicht erreichbar.")).toBeVisible();
@@ -161,7 +161,7 @@ test.describe("Düsseldorf nicht erreichbar", () => {
   });
 
   test("im Besuch steht der Rückweg auch auf der Fehlerseite", async ({ page }) => {
-    await page.route("**/data/vrr/site.json", (route) => route.abort());
+    await page.route("**/data/vrr/angebote.json", (route) => route.abort());
     await page.goto("./?netz=vrr");
     await expect(page.getByRole("alert")).toContainText("Das hat nicht geklappt");
     await page.getByRole("button", { name: BAR }).click();
@@ -234,7 +234,7 @@ test.describe("Onboarding", () => {
       await duesseldorf(page);
       await page.goto("./?netz=vrr");
       await toCity(page);
-      await page.route("**/data/site.json", (route) => route.abort());
+      await page.route("**/data/angebote.json", (route) => route.abort());
       await primary(page).click();
       await expect(intro(page)).toContainText("Die Angebote für Nürnberg und Fürth sind gerade nicht erreichbar.");
       await gates(page);
@@ -248,12 +248,12 @@ test.describe("Onboarding", () => {
     await duesseldorf(page);
     await page.goto("./?netz=vrr");
     await toCity(page);
-    const home = await held(page, "**/data/site.json");
+    const home = await held(page, "**/data/angebote.json");
     await primary(page).click();
     await expect(intro(page)).toContainText("Lade die Angebote");
     await expect.poll(home.asked).toBe(1);
     await intro(page).getByRole("button", { name: "Überspringen" }).click();
-    const done = page.waitForResponse("**/data/site.json");
+    const done = page.waitForResponse("**/data/angebote.json");
     home.release();
     await (await done).finished();
     await expect(page.getByRole("heading", { name: "Krabbeln am Rhein" })).toBeVisible();
@@ -270,13 +270,13 @@ test.describe("Stadt im Kind-Sheet", () => {
     await page.goto("./?netz=vrr");
     await openKid(page);
     const select = kid(page).getByLabel("Eure Stadt");
-    await page.route("**/data/site.json", (route) => route.abort());
+    await page.route("**/data/angebote.json", (route) => route.abort());
     await select.selectOption({ label: "Fürth" });
     await expect(kid(page)).toContainText("Die Angebote für Nürnberg und Fürth sind gerade nicht erreichbar.");
     await expect(select).toHaveValue("nuernberg");
     await gates(page);
     expect(await page.evaluate(() => localStorage.getItem("zwergenplan.stadt"))).toBeNull();
-    await page.unroute("**/data/site.json");
+    await page.unroute("**/data/angebote.json");
     await select.selectOption({ label: "Fürth" });
     await expect(offers(page).first()).toBeVisible();
     await expect(page.locator(".network-row")).toHaveCount(0);

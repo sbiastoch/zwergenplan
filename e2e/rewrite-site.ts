@@ -9,8 +9,9 @@ interface Site {
 }
 
 async function reroute(page: Page, change: (site: Site) => void) {
-  await page.route("**/data/site.json", async (route) => {
-    const response = await route.fetch();
+  await page.route("**/data/angebote.json", async (route) => {
+    // dieselben Angebote mit ausgeschriebenen Terminen; die App nimmt beides (ADR 0058)
+    const response = await route.fetch({ url: route.request().url().replace("angebote.json", "site.json") });
     const site = (await response.json()) as Site;
     change(site);
     await route.fulfill({ response, json: site });
@@ -20,7 +21,7 @@ async function reroute(page: Page, change: (site: Site) => void) {
 const missing = (id: string) => new Error(`${id} fehlt in den Fixture-Daten`);
 
 /**
- * `site.json` aus dem Netz, vor dem Ausliefern umgeschrieben; die Seite bleibt Black-Box. `change` ändert die Angebote
+ * `angebote.json` aus dem Netz, vor dem Ausliefern umgeschrieben; die Seite bleibt Black-Box. `change` ändert die Angebote
  * selbst, nicht die Liste.
  */
 export async function rewriteSite(page: Page, change: (offers: Offers) => void) {

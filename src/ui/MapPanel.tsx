@@ -33,7 +33,7 @@ async function loadProviderScreen(): Promise<ComponentType<ProviderMapScreenProp
 }
 
 type ProviderMapPanelProps = Omit<ProviderMapScreenProps, "directory"> & {
-  /** Datenstand von site.json */
+  /** Datenstand von angebote.json */
   generatedAt: string;
 };
 

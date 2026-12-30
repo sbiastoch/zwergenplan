@@ -1,7 +1,7 @@
 /**
  * Katalog der Anbieterübersicht laden (Plan 0010, E6): `data/anbieter.json` des gewählten Netzes vom eigenen Origin, erst
  * beim Öffnen von Tab oder Sheet (bzw. beim Start mit `ansicht=anbieter`/`anbieter=` in der URL). Zwei getrennte
- * Schritte (Review 2, M1): `loadProviderDirectory` kennt `site.json` nicht und kann deshalb schon beim Parsen der Route
+ * Schritte (Review 2, M1): `loadProviderDirectory` kennt `angebote.json` nicht und kann deshalb schon beim Parsen der Route
  * starten; `ensureFresh` gleicht danach den Datenstand ab. `fetch` wird injiziert, weil Unit-Tests ihn verbieten.
  */
 import { siteDataPath } from "../domain/data-path.ts";
@@ -36,7 +36,7 @@ export function loadProviderDirectory(
 const reloads = new Map<string, Promise<ProviderDirectoryData>>();
 
 /**
- * Datenstand-Abgleich (M4): Stimmt `data.generatedAt` mit `expected` (aus site.json) überein, kommt `data` zurück.
+ * Datenstand-Abgleich (M4): Stimmt `data.generatedAt` mit `expected` (aus angebote.json) überein, kommt `data` zurück.
  * Sonst, weil Pages oder der Browser eine ältere Fassung cachen, **höchstens ein** Request am HTTP-Cache vorbei.
  * Weicht der Stand danach immer noch ab oder scheitert der Request, gilt die Datei trotzdem: Fehlende Anbieter baut
  * der Chunk als Rückfall-Zeilen aus den Angeboten. Wirft nie.

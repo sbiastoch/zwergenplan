@@ -15,7 +15,7 @@ export type Strategy =
   | "ics"
   /** gehashte Assets: Cache zuerst, sonst Netz und in `zp-assets` */
   | "asset"
-  /** `site.json`: Netz zuerst, nach 5 s oder bei Netzfehler die Kopie */
+  /** `angebote.json`: Netz zuerst, nach 5 s oder bei Netzfehler die Kopie */
   | "site"
   /** Wegzeit-Daten (`TRANSIT_FILES`: Tabelle und Linien, Plan 0012): Netz zuerst, offline die Kopie; nie im Precache */
   | "oepnv"
@@ -43,7 +43,9 @@ interface Target {
 /** Dateien der Wegzeit (Plan 0009, Plan 0012): Sie laden nur auf Anlass, deshalb kein Precache, nur Laufzeit-Cache */
 const TRANSIT_FILES = /^data\/(?:[a-z]+\/)?(?:wegzeit|linien)\.json$/;
 /** je Netz eine (Plan 0078, E4) */
-const SITE_FILE = /^data\/(?:[a-z]+\/)?site\.json$/;
+const SITE_FILE = /^data\/(?:[a-z]+\/)?angebote\.json$/;
+/** hieß bis Plan 0089 so; nur noch für alte App-Stände, dieser Service Worker hält sie nicht vor (ADR 0058) */
+const LEGACY_SITE_FILE = /^data\/(?:[a-z]+\/)?site\.json$/;
 
 /** Die Regeln in Prüfreihenfolge: Die erste passende gilt. Pfadregeln stehen vor der Navigationsregel. */
 export const RULES: ReadonlyArray<{ strategy: Exclude<Strategy, "netz">; test: (t: Target) => boolean }> = [
@@ -71,7 +73,7 @@ export function strategyFor({ url, scope, method, navigate }: RouteRequest): Str
 /** Header an Antworten aus dem Cache; nur `src/data/site.ts` liest ihn (gleicher Name dort, E4). */
 export const OFFLINE_HEADER = "X-Zp-Cache";
 
-/** `site.json`: so lange wartet die Seite aufs Netz, wenn eine Kopie da ist (Funkloch) */
+/** `angebote.json`: so lange wartet die Seite aufs Netz, wenn eine Kopie da ist (Funkloch) */
 export const SITE_TIMEOUT_MS = 5000;
 /** Navigation: so lange auf die Preload-Antwort warten, dann die vorgehaltene Schale */
 export const NAVIGATION_TIMEOUT_MS = 3000;
@@ -100,10 +102,14 @@ export function assetsToEvict(keys: readonly string[], keep: ReadonlySet<string>
   return keys.filter((key) => !keep.has(key)).slice(0, excess);
 }
 
-const siteFile = (stored: unknown) => `data/${siteDataPath(storedNetwork(String(stored)), "site.json")}`;
+/** Kopien aus der Zeit vor Plan 0089: Keine App dieses Stands liest sie */
+export const legacySites = (urls: readonly string[], scope: string): string[] =>
+  urls.filter((url) => url.startsWith(scope) && LEGACY_SITE_FILE.test(url.slice(scope.length)));
+
+const siteFile = (stored: unknown) => `data/${siteDataPath(storedNetwork(String(stored)), "angebote.json")}`;
 
 /**
- * `site.json` des gewählten Netzes (Plan 0078, E4), ohne Eintrag `vgn`. `limit`: Ein hängender oder kaputter
+ * `angebote.json` des gewählten Netzes (Plan 0078, E4), ohne Eintrag `vgn`. `limit`: Ein hängender oder kaputter
  * Geräte-Speicher darf Installation und Nachricht nicht aufhalten
  */
 export const sitePathFrom = async (stored: Promise<unknown>, limit: Promise<undefined>): Promise<string> =>

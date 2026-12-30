@@ -203,7 +203,7 @@ describe("resolveReach: Modus je Lage (E11)", () => {
     for (const state of [initialTransitState(false), initialTransitState(true)]) {
       expect(resolveReach(state, undefined, GOSTENHOF)).toEqual({ mode: { kind: "laedt" }, reach: undefined });
     }
-    // Tabelle da, aber site.json noch nicht: noch keine Spalten zum Prüfen
+    // Tabelle da, aber angebote.json noch nicht: noch keine Spalten zum Prüfen
     expect(resolveReach(ready(), undefined, GOSTENHOF).mode).toEqual({ kind: "laedt" });
   });
 

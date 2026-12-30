@@ -15,7 +15,8 @@ import { BASE, OUT_DIR } from "../site.config.ts";
 import { siteDataPath } from "../src/domain/data-path.ts";
 import { NETWORKS } from "../src/domain/regions.ts";
 import { offerImagePath, SHARE_DIRS } from "../src/domain/share.ts";
-import { allOffers, type SiteData } from "../src/domain/site-data.ts";
+import { allOffers } from "../src/domain/site-data.ts";
+import { type SiteFile, unpackSite } from "../src/domain/site-file.ts";
 import { dataSource, networksWithData, ROOT } from "./lib/load-data.ts";
 import { type CardContent, OG_CANARY, OG_HEIGHT, OG_WIDTH, OG_ZOOM, offerCardHtml, ogDocument } from "./lib/og-card.ts";
 import { pickEngine } from "./lib/og-engine.ts";
@@ -43,7 +44,9 @@ const out = fileURLToPath(new URL(`${OUT_DIR[source]}/`, ROOT));
 // Cast begründet: eigene Build-Ausgabe von build-data, dort per Zod geprüft (ADR 0001); kein zweites Prüfen hier.
 const sites = networksWithData(source)
   .filter((n) => NETWORKS[n].isPublic)
-  .map((n) => JSON.parse(readFileSync(join(out, "data", siteDataPath(n, "site.json")), "utf8")) as SiteData);
+  .map((n) =>
+    unpackSite(JSON.parse(readFileSync(join(out, "data", siteDataPath(n, "angebote.json")), "utf8")) as SiteFile),
+  );
 /** Angebote aller öffentlichen Netze, je mit dem Stand ihres Netzes (Plan 0078, E7) */
 const offers = sites.flatMap((site) => allOffers(site).map((offer) => ({ offer, generatedAt: site.generatedAt })));
 const indexHtml = readFileSync(join(out, "index.html"), "utf8");

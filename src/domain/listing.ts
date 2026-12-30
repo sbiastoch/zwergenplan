@@ -26,7 +26,7 @@ function weeks(today: string) {
 
 /**
  * Heute und die 6 Tage davor: `diese-woche`; die 7 Tage davor: `vorige-woche`; älter oder ohne `listedAt`: `frueher`.
- * Liegt `listedAt` nach heute (die Nachricht kam verspätet an, `site.json` ist schon neuer), zählt es zu `diese-woche`.
+ * Liegt `listedAt` nach heute (die Nachricht kam verspätet an, `angebote.json` ist schon neuer), zählt es zu `diese-woche`.
  */
 export function listingWeek(offer: Pick<Offer, "listedAt">, now: Date): ListingWeek {
   if (offer.listedAt === undefined) return "frueher";

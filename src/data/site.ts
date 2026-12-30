@@ -2,6 +2,7 @@
 import { siteDataPath } from "../domain/data-path.ts";
 import type { NetworkId } from "../domain/regions.ts";
 import type { SiteData } from "../domain/site-data.ts";
+import { type SiteFile, unpackSite } from "../domain/site-file.ts";
 
 /** Warum die Daten fehlen (Plan 0008, E5). Den Text dazu wählt die Oberfläche (`loadErrorText`). */
 export type LoadFailure = "offline" | "netz" | "server";
@@ -35,7 +36,7 @@ let last: { at: number; stale: boolean; generatedAt: string } | undefined;
 export const lastSiteLoad = () => last;
 
 /**
- * Rückruf nach jedem erfolgreichen Abruf, für den PWA-Kern (ein Abonnent). Live ist die echte site.json oft erst nach
+ * Rückruf nach jedem erfolgreichen Abruf, für den PWA-Kern (ein Abonnent). Live ist die echte angebote.json oft erst nach
  * dem Start des Kerns gelesen; ohne Rückruf fehlte die Zeile „Offline – Stand vom …“ (Browser-Review live, B1).
  */
 let loaded: (() => void) | undefined;
@@ -86,7 +87,7 @@ async function requestSite(network: NetworkId, env: SiteEnv): Promise<{ data: Si
   let res: Response;
   try {
     // Pfad wie im Frühstart in index.html
-    res = await (env.early ?? env.fetch(`${import.meta.env.BASE_URL}data/${siteDataPath(network, "site.json")}`));
+    res = await (env.early ?? env.fetch(`${import.meta.env.BASE_URL}data/${siteDataPath(network, "angebote.json")}`));
   } catch (e) {
     // „Failed to fetch“, „Load failed“, Abbruch: Das Netz entscheidet, ob offline oder abgebrochen.
     throw new SiteLoadError(env.online() ? "netz" : "offline", e);
@@ -95,7 +96,7 @@ async function requestSite(network: NetworkId, env: SiteEnv): Promise<{ data: Si
   let data: SiteData;
   try {
     // Bereits beim Build mit Zod geprüft (scripts/build-data.ts) – hier kein erneutes Parsen.
-    data = (await res.json()) as SiteData;
+    data = unpackSite((await res.json()) as SiteFile);
   } catch (e) {
     throw new SiteLoadError("server", e);
   }
