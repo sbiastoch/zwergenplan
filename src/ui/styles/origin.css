@@ -80,6 +80,11 @@
   .meta .dist {
     font-weight: 700;
   }
+  /* eine Zeit mit Symbol und Trennpunkt (ReachShort.tsx) */
+  .dist-part {
+    display: inline-block;
+    white-space: nowrap;
+  }
   .dist .ic {
     display: inline-block;
     vertical-align: -3px;

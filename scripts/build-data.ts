@@ -34,7 +34,7 @@ import {
   toSiteData,
 } from "../src/domain/site-data.ts";
 import { packSite, type SiteFile, unpackSite } from "../src/domain/site-file.ts";
-import { decodeTransitTable, INSIDE_METERS, transitReach, valueAt } from "../src/domain/transit.ts";
+import { decodeDriveTable, decodeTransitTable, INSIDE_METERS, transitReach, valueAt } from "../src/domain/transit.ts";
 import {
   dataSource,
   loadDataset,
@@ -226,12 +226,18 @@ for (const network of NETWORK_IDS) {
     const driveStarted = performance.now();
     const rows = Array.from(decoded.lat, (lat, i) => ({ lat, lon: valueAt(decoded.lon, i) }));
     const byKey = new Map(places.map((p) => [placeKey(p), p]));
-    const columns = table.places.flatMap((key) => byKey.get(key) ?? []);
+    const columns = table.places.map((key) => {
+      const place = byKey.get(key);
+      if (!place) throw new Error(`Autozeit ${network}: Ort ${key} der Wegzeit-Tabelle fehlt`);
+      return place;
+    });
     const drive = buildDriveTable(streets.streets, { id: table.id, rows, places: columns });
+    // dieselbe Prüfung wie im Browser; lehnte er die Datei ab, sähe man mit „Auto“ nur die Luftlinie
+    if (!decodeDriveTable(drive.file, table)) throw new Error(`Autozeit ${network}: auto.json passt nicht zur Tabelle`);
     write(`data/${siteDataPath(network, "auto.json")}`, JSON.stringify(drive.file));
     const cells = rows.length * columns.length;
     const gzipMinutes = source === "real" ? gzipSync(drive.file.minutes).length : 0;
-    const driveCheck = driveGates({ network, far: drive.stats.far, gzipMinutes, cells });
+    const driveCheck = driveGates({ network, ...drive.stats, gzipMinutes, cells });
     for (const w of driveCheck.warnings) console.log(`::warning::${w}`);
     if (driveCheck.errors.length > 0) {
       console.error(`✗ ${driveCheck.errors.join("\n✗ ")}`);

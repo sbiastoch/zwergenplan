@@ -105,7 +105,7 @@ export function groupByListing<T extends Offer>(
   return groups;
 }
 
-/** Gerundeter Wert wie auf der Karte (`reachShort`) und sein Band; „über 2 Std.“ zählt als unendlich */
+/** Gerundeter Wert wie auf der Karte (`reachTimes`) und sein Band; „über 2 Std.“ zählt als unendlich */
 function reachKey(reach: Reach): { band: ReachBand; value: number } {
   if (reach.kind !== "luftlinie") {
     const { over, value } = roundedMinutes(reach.minutes);

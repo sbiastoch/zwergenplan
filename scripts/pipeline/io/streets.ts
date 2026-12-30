@@ -9,7 +9,7 @@ import { NETWORKS, type NetworkId } from "../../../src/domain/regions.ts";
 import { type Streets, streetsSchema } from "../../../src/domain/schema.ts";
 import { berlinIsoDate, formatGermanDate, toBerlinIso } from "../../../src/domain/time.ts";
 import { reachableShare } from "../../transit/streets.ts";
-import { extractStreets, isPatchy, overpassQuery, serializeStreets } from "../lib/streets.ts";
+import { extractStreets, isPatchy, OverpassAborted, overpassQuery, serializeStreets } from "../lib/streets.ts";
 import { ROOT } from "./files.ts";
 
 const USER_AGENT = "zwergenplan-pipeline (+https://zwergenplan.app/)";
@@ -59,7 +59,13 @@ export async function refreshStreets(o: Refresh): Promise<NetworkId[]> {
   return failed;
 }
 
-/** Fragt die Server abwechselnd, bis eine Antwort vollständig ist */
+/** Ein HTTP-Status, den Warten nicht ändert, etwa 400 */
+class Refused extends Error {}
+
+/**
+ * Fragt die Server abwechselnd, bis eine Antwort vollständig ist. Wiederholt werden Netzfehler, 429, 5xx, Antworten ohne
+ * JSON und Abbrüche; was sich nicht ändert (anderer Status, unerwarteter Inhalt), scheitert sofort (E2).
+ */
 async function fetchStreets(network: NetworkId, o: Refresh): Promise<Streets> {
   const fetchImpl = o.fetchImpl ?? fetch;
   const sleep = o.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -68,14 +74,29 @@ async function fetchStreets(network: NetworkId, o: Refresh): Promise<Streets> {
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     if (attempt > 0) await sleep(WAIT_MS);
     const url = SERVERS[attempt % SERVERS.length] ?? SERVERS[0];
+    const host = new URL(url).host;
+    const failure = (e: unknown) => {
+      const text = `${host}: ${(e as Error).message}`;
+      o.print(`  ${network}, Versuch ${attempt + 1} von ${ATTEMPTS}: ${text}`);
+      return text;
+    };
+    let raw: unknown;
     try {
       const headers = { "User-Agent": USER_AGENT };
       const res = await fetchImpl(url, { method: "POST", headers, body, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (!res.ok && res.status !== 429 && res.status < 500) throw new Refused(`${host}: HTTP ${res.status}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return extractStreets(await res.json(), network, toBerlinIso(new Date()));
+      raw = await res.json();
     } catch (e) {
-      reason = `${new URL(url).host}: ${(e as Error).message}`;
-      o.print(`  ${network}, Versuch ${attempt + 1} von ${ATTEMPTS}: ${reason}`);
+      if (e instanceof Refused) throw e;
+      reason = failure(e);
+      continue;
+    }
+    try {
+      return extractStreets(raw, network, toBerlinIso(new Date()));
+    } catch (e) {
+      if (!(e instanceof OverpassAborted)) throw e;
+      reason = failure(e);
     }
   }
   throw new Error(reason);

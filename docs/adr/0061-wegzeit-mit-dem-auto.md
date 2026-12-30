@@ -19,7 +19,7 @@ Google verbietet das Speichern von Fahrzeiten, ein Aufruf zur Laufzeit schickte 
 2. **Rechnung im Build** (`scripts/transit/streets.ts`): je Ort ein Dijkstra rückwärts. Tempo 0,65 × Limit, auf Autobahnen 0,75, dazu 15 s je Ampel. Das ergibt in allen vier Netzen 21 bis 23 Min. je 10 km. Gemeint ist ein Vormittag unter der Woche.
 3. **`auto.json` je Netz** in den Zeilen und Spalten der Wegzeit-Tabelle, an sie gebunden über deren `id`.
 4. **Rechnung im Browser**: abstandsgewichtetes Mittel der drei nächsten Halte plus 5 Min. fürs Parken; ist der Fußweg höchstens so lang, gilt er.
-5. **`auto.json` lädt für alle**, unabhängig von der Wahl. Sonst verriete der Request das Verkehrsmittel. Umschalten lädt nichts.
+5. **`auto.json` lädt für alle**, unabhängig von der Wahl. Sonst verriete der Request das Verkehrsmittel. Umschalten lädt nichts. Fehlt nur diese Datei, lädt der nächste Anlass (Kind-Sheet, Karte, „Nochmal laden“) Tabelle, Linien und Autozeiten neu, ebenfalls bei jeder Wahl.
 6. **Die Wahl bleibt auf dem Gerät** (`zwergenplan.unterwegs`), nie in der URL der App oder in einem Request. Einzige Ausnahme ist der Routen-Link zu Google Maps, den man selbst antippt: Er nennt Adresse und Verkehrsmittel. Bei „Beides“ nennt ein einzelner Link das ab dem Startpunkt schnellere und verrät damit ein Bit über ihn; den Startpunkt selbst enthält er nie. Der Datenschutztext sagt das. Voreingestellt ist Bus & Bahn.
 7. **„Beides“ zeigt zwei Zeiten.** Das Auto ist fast immer schneller; „die kürzere Zeit“ sähe aus wie „Auto“. Im Filter reicht eine der beiden, sortiert wird nach der kürzeren.
 
@@ -41,7 +41,7 @@ Gemessen mit `pnpm build && pnpm size` am 2026-12-30, echte Daten:
 
 Das Onboarding wächst um das zweite Bild (Auto statt Tram) und zwei weitere Texte. Beides gehört zum freigegebenen Mockup. Der Chunk lädt nur beim ersten Öffnen und nie im Start.
 
-`auto.json` kommt in allen Netzen auf 0,63 bis 0,65 Byte je Zelle (gzip); über 0,82 bricht der Build ab.
+`auto.json` kommt in allen Netzen auf 0,63 bis 0,65 Byte je Zelle (gzip); über 0,82 bricht der Build ab. Ebenso bei mehr als 5 % Zellen ohne Zeit oder wenn die Datei die Prüfung des Browsers nicht besteht: Neue Straßendaten gehen über den Datenweg live (ADR 0045), dort prüfen nur Build und Smoke-Test.
 
 ## Konsequenzen
 

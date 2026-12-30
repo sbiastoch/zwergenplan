@@ -11,18 +11,25 @@ import { Icon } from "./icons.tsx";
 const SPOKEN = { tram: "mit Bus und Bahn ", car: "mit dem Auto " };
 
 export function ReachShort({ reach }: { reach: Reach }) {
-  return reachTimes(reach).map(({ by, text }, i) => (
-    <Fragment key={by ?? text}>
-      {i > 0 && "\u00a0· "}
-      <span className="dist">
-        {by && (
-          <>
-            <Icon name={by} size={17} />
-            <span className="sr-only">{SPOKEN[by]}</span>
-          </>
-        )}
-        {text}
-      </span>
-    </Fragment>
-  ));
+  return reachTimes(reach).map(({ by, text }, i, all) => {
+    const more = i < all.length - 1;
+    return (
+      <Fragment key={by ?? text}>
+        {/* eigener Kasten: Vor einem Symbol in `nowrap` bricht WebKit nicht um, die Zeit ragte aus der Kachel */}
+        <span className="dist-part">
+          <span className="dist">
+            {by && (
+              <>
+                <Icon name={by} size={17} />
+                <span className="sr-only">{SPOKEN[by]}</span>
+              </>
+            )}
+            {text}
+          </span>
+          {more && "\u00a0·"}
+        </span>
+        {more && " "}
+      </Fragment>
+    );
+  });
 }

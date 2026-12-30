@@ -253,7 +253,7 @@ interface FarPlace {
 export function buildDriveTable(
   streets: Streets,
   table: { id: string; rows: readonly GeoPoint[]; places: readonly GeoPoint[] },
-): { file: DriveTableFile; stats: { far: FarPlace[] } } {
+): { file: DriveTableFile; stats: { far: FarPlace[]; empty: number } } {
   const graph = roadGraph(streets);
   const { member } = largestComponent(graph);
   const snap = snapper(
@@ -264,6 +264,7 @@ export function buildDriveTable(
   const rowNodes = rows.map(snap);
   const bytes = new Uint8Array(rows.length * places.length);
   const far: FarPlace[] = [];
+  let empty = 0;
   places.forEach((place, col) => {
     const node = snap(place);
     const meters = haversineMeters(place, { lat: valueAt(graph.lat, node), lon: valueAt(graph.lon, node) });
@@ -271,6 +272,7 @@ export function buildDriveTable(
     const seconds = shortest(graph.backward, node);
     rowNodes.forEach((from, row) => {
       const minutes = Math.round(valueAt(seconds, from) / 60);
+      if (minutes > MAX_MINUTES) empty++;
       bytes[row * places.length + col] = minutes <= MAX_MINUTES ? minutes : NO_MINUTES;
     });
   });
@@ -282,12 +284,18 @@ export function buildDriveTable(
       source: { attribution, title, url, license, licenseUrl, modified },
       minutes: encodeBytes(bytes),
     },
-    stats: { far },
+    stats: { far, empty },
   };
 }
 
 /** Obergrenze je Zelle wie `maxBytesPerCell`: gemessen 0,63 bis 0,65 Byte in allen Netzen, plus rund 25 % (E5) */
 const MAX_BYTES_PER_CELL = 0.82;
+
+/**
+ * So viele Zellen dürfen ohne Zeit sein. Innerhalb eines Netzes ist jeder Ort in 2 Std. erreichbar (gemessen 0 % in allen
+ * Netzen); mehr heißt, der Auszug taugt nicht. Der Datenweg fährt keine Fixture-Suite, das Gate steht deshalb im Build.
+ */
+const MAX_EMPTY_SHARE = 0.05;
 
 /** Gates der Autozeit eines Netzes. Ein Ort abseits der Straßen warnt nur: Der Nachtlauf legt Orte selbst an (E4). */
 export function driveGates(input: {
@@ -295,18 +303,26 @@ export function driveGates(input: {
   far: readonly FarPlace[];
   gzipMinutes: number;
   cells: number;
+  /** Zellen ohne Zeit */
+  empty: number;
 }): {
   errors: string[];
   warnings: string[];
 } {
-  const { network, far, gzipMinutes, cells } = input;
+  const { network, far, gzipMinutes, cells, empty } = input;
   const fmt = (v: number) => v.toLocaleString("de-DE", { maximumFractionDigits: 2 });
   const perCell = cells === 0 ? 0 : gzipMinutes / cells;
+  const errors: string[] = [];
+  if (perCell > MAX_BYTES_PER_CELL)
+    errors.push(
+      `Autozeit ${network}: ${fmt(perCell)} Byte je Zelle, erlaubt ${fmt(MAX_BYTES_PER_CELL)} (Plan 0096, E5)`,
+    );
+  if (empty > cells * MAX_EMPTY_SHARE)
+    errors.push(
+      `Autozeit ${network}: ${fmt((100 * empty) / cells)} % der Zellen ohne Zeit, erlaubt ${MAX_EMPTY_SHARE * 100} %`,
+    );
   return {
-    errors:
-      perCell > MAX_BYTES_PER_CELL
-        ? [`Autozeit ${network}: ${fmt(perCell)} Byte je Zelle, erlaubt ${fmt(MAX_BYTES_PER_CELL)} (Plan 0096, E5)`]
-        : [],
+    errors,
     warnings: far.map(
       ({ place, meters }) => `Autozeit ${network}: Ort ${place} liegt ${fmt(meters)} m von der nächsten Kreuzung`,
     ),

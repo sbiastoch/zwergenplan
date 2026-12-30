@@ -1,7 +1,8 @@
 /**
  * Wegzeit-Tabelle: Laden und Modus der Anzeige (Plan 0009, E9–E11; ADR 0011). Kern ist ein reiner Reducer
  * (wie origin-state.ts): Geladen wird nur auf `want()` (Kind-Sheet, Karte, „Nochmal laden“) oder beim Start mit
- * gespeichertem Startpunkt (ADR 0017), höchstens einmal je Sitzung. Die Wahl eines Startpunkts löst nie einen
+ * gespeichertem Startpunkt (ADR 0017), höchstens einmal je Sitzung; fehlen danach nur die
+ * Autozeiten, lädt der nächste Anlass alles noch einmal (Plan 0096, E8). Die Wahl eines Startpunkts löst nie einen
  * Request aus, die des Verkehrsmittels auch nicht (Plan 0096, E8): Beides geht nur in `resolveReach` ein, nie in den
  * Ladezustand.
  */

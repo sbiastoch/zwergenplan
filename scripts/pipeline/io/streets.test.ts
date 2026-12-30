@@ -77,6 +77,15 @@ describe("refreshStreets (Plan 0096, E1/E2)", () => {
     expect(r.written.get("oldenburg")?.from).toHaveLength(10);
   });
 
+  it("was Warten nicht ändert, wird nicht wiederholt: falsche Anfrage oder unerwarteter Inhalt", async () => {
+    for (const reply of [status(400), () => Response.json({ elements: "keine Liste" })]) {
+      const r = await run([reply, ok(10)]);
+      expect(r.failed).toEqual(["oldenburg"]);
+      expect(r.calls).toHaveLength(1);
+      expect(r.waits).toEqual([]);
+    }
+  });
+
   it("deutlich dünner als bisher: der alte bleibt, außer mit --force", async () => {
     const current = (await run([ok(20)])).written.get("oldenburg");
     const thin = await run([ok(10)], { current });

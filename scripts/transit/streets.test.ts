@@ -174,7 +174,7 @@ it("reachableShare: Anteil der größten zusammenhängenden Komponente (E2)", ()
 });
 
 describe("driveGates (E4/E5)", () => {
-  const input = { network: "vrr" as const, far: [], gzipMinutes: 60, cells: 100 };
+  const input = { network: "vrr" as const, far: [], gzipMinutes: 60, cells: 100, empty: 5 };
   it("meldet nichts im Rahmen", () => {
     expect(driveGates(input)).toEqual({ errors: [], warnings: [] });
   });
@@ -185,6 +185,9 @@ describe("driveGates (E4/E5)", () => {
   });
   it("zu viele Byte je Zelle sind ein Fehler", () => {
     expect(driveGates({ ...input, gzipMinutes: 83 }).errors.join()).toMatch(/0,83 Byte je Zelle, erlaubt 0,82/);
-    expect(driveGates({ ...input, gzipMinutes: 0, cells: 0 }).errors).toEqual([]);
+    expect(driveGates({ ...input, gzipMinutes: 0, cells: 0, empty: 0 }).errors).toEqual([]);
+  });
+  it("zu viele Zellen ohne Zeit sind ein Fehler: Der Auszug taugt nicht", () => {
+    expect(driveGates({ ...input, empty: 6 }).errors.join()).toMatch(/vrr: 6 % der Zellen ohne Zeit, erlaubt 5 %/);
   });
 });

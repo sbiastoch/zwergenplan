@@ -79,9 +79,12 @@ const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const delta = (values: readonly number[]) => values.map((v, i) => v - (values[i - 1] ?? 0));
 
 /** Baut den Auszug und prüft ihn. Wirft bei einer unvollständigen Antwort (E2). */
+/** Der Server hat mittendrin aufgehört (Zeitlimit, Speicher): ein neuer Versuch kann gelingen */
+export class OverpassAborted extends Error {}
+
 export function extractStreets(raw: unknown, network: NetworkId, fetchedAt: string): Streets {
   const answer = Answer.parse(raw);
-  if (answer.remark) throw new Error(`Overpass hat abgebrochen: ${answer.remark}`);
+  if (answer.remark) throw new OverpassAborted(`Overpass hat abgebrochen: ${answer.remark}`);
   const points = new Map<number, z.infer<typeof OsmNode>>();
   const ways: Array<{ nodes: number[]; road: RoadClass; tags: z.infer<typeof Tags> }> = [];
   for (const e of answer.elements) if (e.type === "node") points.set(e.id, e);

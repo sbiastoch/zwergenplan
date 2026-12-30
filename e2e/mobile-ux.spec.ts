@@ -38,7 +38,13 @@ async function withGostenhof(page: Page) {
   await sheet.getByRole("button", { name: "Fertig" }).click();
   await expect(sheet).toBeHidden();
   // die Statuszeile nennt den Startpunkt nicht mehr (Plan 0056, E2)
-  await expect(page.locator(".meta .dist").first()).toHaveText(/ Min\.$/);
+  // bei „Beides“ steht „Min.“ nur an der zweiten Zeit
+  await expect(
+    page
+      .locator(".meta .dist")
+      .filter({ hasText: / Min\.$/ })
+      .first(),
+  ).toBeVisible();
 }
 
 /** Verkehrsmittel vor dem Laden gemerkt (Plan 0096, E9), Startpunkt Gostenhof, alle Zeiten da */
@@ -145,6 +151,7 @@ const MAP_VIEWS = new Set([
   "karte-ausschnitt",
   "orts-sheet",
   "orts-sheet-wegzeit",
+  "orts-sheet-beides",
   "karte-fehler",
   "merkliste-karte",
   "karte-gross",
@@ -673,6 +680,12 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await openProviders(page);
     await expect(providerRow(page, "Kleines Theater")).toContainText("5 Min.");
   },
+  // zwei Zeiten je Zeile (Plan 0096, E12)
+  "anbieter-beides": async (page) => {
+    await withTravel(page, "beides");
+    await openProviders(page);
+    await expect(providerRow(page, "Musikschule")).toContainText("mit dem Auto 15 Min.");
+  },
   // Sticker „Musik“: eine aktive Zeile, „Filter zurücksetzen“, vier ausgeblendete und der Turnverein blass
   "anbieter-filter": async (page) => {
     await page.goto("./?kat=musik&ansicht=anbieter");
@@ -779,6 +792,16 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await expect(page.getByRole("dialog", { name: "Familientreff Beispielhof" }).locator(".reach-long")).toContainText(
       "Bus\u00a0202E",
     );
+  },
+  // dasselbe mit beiden Zeiten, die längste Form (Plan 0096, E12)
+  "orts-sheet-beides": async (page) => {
+    await twoLinesEverywhere(page);
+    await withTravel(page, "beides");
+    await openMap(page);
+    await tapTreff(page);
+    const reach = page.getByRole("dialog", { name: "Familientreff Beispielhof" }).locator(".reach-long");
+    await expect(reach).toContainText("Bus\u00a0202E");
+    await expect(reach).toContainText("mit dem Auto");
   },
   // Karte groß (Plan 0059, E8 Nr. 7): Vollbild, Detail halb und ganz, Orts-Sheet, Merkliste und Anbieter
   "karte-gross": async (page) => {
