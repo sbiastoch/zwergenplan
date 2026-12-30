@@ -130,6 +130,25 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   return out;
 }
 
+/** Weiter zurück liegt kein Beginn eines Kurses, der noch läuft; „Stand 22.04.2024“ ist keiner */
+const YEAR = 365;
+
+/**
+ * Vergangene Termine eines laufenden Kurses, die seine Zeilen nennen und das Angebot nicht. Ohne seinen Beginn gilt er
+ * als noch nicht begonnen und verschwindet mit der Seite statt nach dem letzten Termin (ADR 0046, Punkt 2). Zählt nur,
+ * was in einer Zeile mit Wochentag und Beginn seiner Termine steht
+ */
+export function earlierDays(e: Pick<RawEvent, "schedule" | "format">, source: string, today: string): string[] {
+  const [first] = listedDays(e.schedule).sort();
+  if (e.format !== "kurs" || first === undefined || first <= today) return [];
+  const slots = inBerlinTime(source)
+    .split("\n")
+    .filter((line) => namesSlot(e, line, today));
+  return [...statedDays(slots.join("\n"))]
+    .filter((d) => d.length === 10 && d < today && daysBetween(d, today) <= YEAR)
+    .sort();
+}
+
 /** Länger zählt niemand die Termine einer Reihe */
 const TWO_YEARS = 730;
 

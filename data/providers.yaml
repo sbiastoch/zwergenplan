@@ -2496,7 +2496,7 @@
           Origin: https://app.wassermaeuse.kursorganizer.com
           x-application-type: end-user-app
         body: '{"query":"query { coursesWithPaginationPublic(filters:{city:\"Nürnberg\", courseTypeIds:[\"30b59552-3a6d-4eb4-a4f5-ee7cfe951cff\",\"35fc9f49-9347-4ee4-a3cb-ee8ae5830903\",\"8aa2dc7a-e2e4-438b-b2b2-bdda6912d4f2\",\"a0a68895-1cb0-4f6b-a337-e11ef6ba77dd\",\"ac0c3b04-2c64-4dff-bcc3-9848f02529c7\",\"761ab061-5cfb-4f9e-a82e-83039736ccbb\"]}, options:{limit:200,offset:0}) { total items { id startDateTime freePlaces maxAttendees waitListCount location { name } courseType { name } lessons { startDateTime endDateTime } } } }"}'
-      hint: Zeiten UTC; Einzeltermine in lessons (laufende Kurse mit allen künftigen Terminen übernehmen); Kurstitel aus courseType.name, Ort aus location.name, Plätze aus freePlaces und waitListCount
+      hint: Zeiten UTC; Termine sind alle lessons, auch vergangene (laufende Kurse ab dem ersten Termin); Titel aus courseType.name, Ort aus location.name, Plätze aus freePlaces und waitListCount
     - url: https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/
       kind: html
       use: info

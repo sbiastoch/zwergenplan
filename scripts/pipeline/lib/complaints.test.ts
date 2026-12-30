@@ -116,6 +116,27 @@ describe("complaintsOf: Fundstelle belegt das Angebot nicht", () => {
     expect(complaints(page, [invented], {}, own("Ersatztermin: 4.11."))).toEqual([]);
   });
 
+  it("läuft ein Kurs schon, gehören seine vergangenen Termine dazu, auch in UTC", () => {
+    const lessons = ["2026-09-23", "2026-09-30", "2026-10-07"].map((d) => `"startDateTime": "${d}T08:00:00.000Z",`);
+    const course = (...days: string[]) => offer("PEKiP", [3, 4, 5, 6], { format: "kurs", ...dates(...days) });
+    const page = ["PEKiP", ...lessons];
+    expect(complaints(page, [course("2026-10-07")])).toEqual([
+      "events.0 („PEKiP“): läuft schon, seine Zeilen nennen auch den 2026-09-23, 2026-09-30; diese Termine gehören mit in dates, auch wenn sonst alles gleich ist",
+    ]);
+    expect(complaints(page, [course("2026-09-23", "2026-09-30", "2026-10-07")])).toEqual([]);
+    // Ein anderer Wochentag oder Beginn ist etwas anderes, und bei einer Gruppe zählt nur, was kommt
+    const info = [
+      "PEKiP",
+      "Infoabend 24.09.2026, 10 Uhr",
+      "Mi 23.09.2026, 19 Uhr",
+      "Stand: Mi 24.04.2024, 10 Uhr",
+      "Mi 07.10.2026, 10 Uhr",
+    ];
+    expect(complaints(info, [{ ...course("2026-10-07"), lines: [3, 4, 5, 6, 7] }])).toEqual([]);
+    const group = offer("PEKiP", [3, 4, 5, 6], { format: "regelmaessig", ...dates("2026-10-07") });
+    expect(complaints(page, [group])).toEqual([]);
+  });
+
   it("Tage vor heute und Tage in einem genannten Zeitraum sind belegt", () => {
     const span = offer("PEKiP", [3], dates("2026-09-30", "2026-10-14", "2026-10-21", "2026-10-28"));
     expect(complaints(["PEKiP, Mi 14.10. – 28.10.26, 10 Uhr"], [span])).toEqual([]);
