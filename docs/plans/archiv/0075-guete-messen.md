@@ -3,7 +3,7 @@
 Status: abgeschlossen, live seit fc7337ff (2026-12-28)
 Datum: 2026-12-27
 Bezug:
-- Pläne 0073 (`docs/plans/archiv/0073-listen-ganz-lesen.md`) und 0074 (`docs/plans/0074-kursseiten.md`): Ihre Abnahme nutzt dieses Werkzeug. **Dieser Plan kommt vor beiden.**
+- Pläne 0073 (`docs/plans/archiv/0073-listen-ganz-lesen.md`) und 0074 (`docs/plans/archiv/0074-kursseiten.md`): Ihre Abnahme nutzt dieses Werkzeug. **Dieser Plan kommt vor beiden.**
 - Plan 0076 (`docs/plans/0076-guete-jeden-monat.md`): prüft später mit demselben Werkzeug jeden Monat den ganzen Bestand.
 - Pläne 0039 und 0042 (Düsseldorf): E3 ersetzt dort die Abnahme durch den Nutzer.
 - Ordner „anlagen“ bei den Plänen, nur auf dem Branch `claude/dazzling-bell-3clsu6`: Messskripte, Anleitungen, alle Funde mit Ursache. Holen, ohne sie einzuchecken: `git fetch origin claude/dazzling-bell-3clsu6`, dann `git archive FETCH_HEAD docs/plans/anlagen | tar -x -C <ordner außerhalb des Repos>`. Dieser Branch geht nicht mehr nach `main`; die Pläne setzt ein eigener Branch von `main` um.

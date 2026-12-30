@@ -1,6 +1,6 @@
 # Plan 0074 – Die eigene Seite eines Angebots lesen
 
-Status: Entwurf
+Status: ersetzt durch Plan 0095
 Datum: 2026-12-27
 Bezug:
 - Plan 0075 (`docs/plans/archiv/0075-guete-messen.md`): das Werkzeug für die Abnahme. **Kommt vorher.**

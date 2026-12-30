@@ -3,7 +3,7 @@
 Status: Review eingearbeitet
 Datum: 2026-12-30
 Bezug:
-- Plan 0074 (`docs/plans/0074-kursseiten.md`): Ziel und Befund. Dieser Plan ersetzt ihn und braucht nur einen kleinen Teil davon.
+- Plan 0074 (`docs/plans/archiv/0074-kursseiten.md`): Ziel und Befund. Dieser Plan ersetzt ihn und braucht nur einen kleinen Teil davon.
 - Plan 0087 (`docs/plans/archiv/0087-alle-kursseiten-lesen.md`): holt seit dem 30.12.2026 alle Kursseiten einer Liste, wenn der Katalog bei der Seite `detail` nennt.
 - ADR 0048 (Kurse zeigen nur belegte Termine), ADR 0049 (Fundstellen), ADR 0031 (Dubletten), ADR 0041 (ID-Gate).
 
@@ -73,7 +73,7 @@ Gemessen an den Seiten vom 30.12.: efa 171 von 171 Kursen, ASG 122 von 127, DRK 
 - Ein Eintrag ist ein Tag mit Jahr und dahinter oder in den drei Zeilen darunter eine Uhrzeit. Zwei Tage auf einer Zeile sind ein Zeitraum.
 - Es gilt die größte Gruppe von Einträgen gleicher Form, mindestens zwei, ohne genannte Anzahl drei (sonst sind es Beginn und Ende). Doppelte zählen einmal: Bei zwei Kursleitungen nennt die efa jeden Termin zweimal und „20 Termine“ für zehn.
 - Nennt die Seite Anzahlen („10 Termine, 20 Einheiten“), muss **eine** passen, sonst zeigt sie nicht alle; eine Zwei nur, wenn keine größere dasteht. Läuft der Kurs und fehlen vergangene Termine, schweigt der Einwand also. Nennt sie keine und hat ein Tag zwei Uhrzeiten, ist es der Kalender mehrerer Angebote.
-- Sagt sie oder die Liste beim Kurs einen bestimmten Tag ab, gibt es keinen Einwand zu Terminen: Auf der Seite weiß niemand, ob er in der Aufzählung noch steht: und auf der Liste gilt der Ausfall. „Entfällt ein Termin, …“ in den Bedingungen zählt nicht.
+- Sagt sie oder die Liste beim Kurs einen bestimmten Tag ab, gibt es keinen Einwand zu Terminen: Von einer Absage auf der Seite weiß niemand, ob der Tag in der Aufzählung noch steht, und eine auf der Liste gilt. „Entfällt ein Termin, …“ in den Bedingungen zählt nicht.
 
 `otherThanListed` vergleicht sie mit den Terminen aus der Antwort, ab morgen und bis vier Wochen nach dem letzten aufgezählten Tag, unabhängig vom Horizont. Der Einwand nennt die fehlenden und die überzähligen. Einträge zu anderer Uhrzeit zählen nicht, wenn der Kurs an diesem Tag schon stattfindet (Aufbau) oder es ein anderer Wochentag ist (Elternabend). Stimmt kein Beginn überein, aber ein Tag, ist die Uhrzeit falsch, und das ist ebenfalls ein Einwand; nennt die Seite auch die Uhrzeit der Antwort, widerspricht sie sich selbst (drei Kurse beim DRK), und es gibt keinen. Neben diesem Einwand entfällt der zum Ende (`otherEnd`), er riete zu `until`.
 
