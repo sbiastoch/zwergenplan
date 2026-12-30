@@ -1,6 +1,6 @@
 # Plan 0088 – Region Potsdam: viertes Netz
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit cd8722b4 (2026-12-30)
 Datum: 2026-12-30
 Bezug:
 - Plan 0084 (`docs/plans/archiv/0084-region-oldenburg.md`): Muster für Region, Netz und Reihenfolge
@@ -134,6 +134,10 @@ Lauf 52712672167 auf dem Branch, grün: 16 Anbieter, **102 Angebote**, 3 215 Ter
 1. `pnpm verify` und CI grün; Auswahl und Texte nennen Potsdam bis Schritt 5 nirgends.
 2. `pnpm data:build` nennt „Zugangshalt potsdam: alle 39 Stadtteile“.
 3. Schritte 2 bis 5 je nach ihrem Ergebnis; bis dahin bleibt der Plan `in Umsetzung`.
+
+## Freischaltung (Schritt 5, 2026-12-30)
+
+`/browser-review` lokal (320 bis 915 px, hell und dunkel): fünf Kacheln mit eigenen Farben, bei 320 und 360 px untereinander, nichts abgeschnitten, keine Konsolenfehler. Onboarding-JS 7,29 von 7,3 kB. Kurzcheck live auf `cd8722b4` (390 px, hell und dunkel): Stadtwahl, 39 Stadtteile, Liste mit 94 kommenden Angeboten und Wegzeit ab Babelsberg Süd, Detail, Karte, Service Worker aktiv, keine Konsolenfehler. Restpunkte stehen in `docs/ideas.md`: fehlende Anbieter und „Ferienzeit“.
 
 ## Risiken
 
