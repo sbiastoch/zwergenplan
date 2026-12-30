@@ -85,6 +85,8 @@ function jsonLdEvents($: CheerioAPI): JsonLdEvent[] {
 
 const FEED_HREF = /(\.ics\b|\bical\b|[./?&]ical|webcal:|\/feed\b|\.rss\b)/i;
 const STATUS_CLASS = /ampel|status|avail|frei|belegt|ausgebucht|booked|(?<![-\w])full(?![-\w])|traffic/i;
+/** Klassen, die sagen, ob sich ein Kurs buchen lässt; `filter-buchbare` und `kw-nurbuchbare` sind Schalter der Seite */
+const BOOKING_CLASS = /(?<![\w-])(?:(?:nicht-?)?buchbar|warteliste|ausgebucht|belegt)(?![\w-])/i;
 
 function absolute(href: string, base: string): string | undefined {
   try {
@@ -135,6 +137,32 @@ function links($: CheerioAPI, base: string): PageExtract["links"] {
   return out;
 }
 
+const classOf = ($el: ReturnType<CheerioAPI>) => ($el.attr("class") ?? "").trim().split(/\s+/).join(" ");
+const statusLine = (label: string | undefined, cls: string) =>
+  ` [Status: ${label ?? ""} ${cls}] `.replace(/ {2}/g, " ");
+
+/**
+ * Manche Kufer-Liste hat keine Ampel, nur einen Knopf ohne Text, dessen Farbe aus der Klasse kommt:
+ * `<a class="wk-btn warteliste"><i …></i></a>`. Gibt es daneben eine Ampel, sagt der Knopf nichts Neues, und der Text der
+ * Seite bleibt, wie er war. Steht derselbe Knopf für schmale und breite Fenster zweimal in der Zeile, zählt der erste:
+ * Je Kurs eine Ampel, sonst ordnet `marksOfDates` nichts zu.
+ */
+function markBookingLinks($: CheerioAPI): void {
+  const named = $("body")
+    .find("[class]")
+    .filter((_, el) => BOOKING_CLASS.test(classOf($(el))));
+  if (named.is(":not(a)")) return;
+  named.each((_, el) => {
+    const $el = $(el);
+    if ($el.text().trim()) return;
+    const isSame = (a: typeof el) => classOf($(a)) === classOf($el) && $(a).attr("href") === $el.attr("href");
+    const [first = el] = $el.closest("tr").find("a").toArray().filter(isSame);
+    // Auch das Symbol darin geht: „Keine-Anmeldung-Symbol“ läse sich wie eine zweite Ampel oder „ohne Anmeldung“
+    $el.empty();
+    if (first === el) $el.append(statusLine($el.attr("title") ?? $el.attr("aria-label"), classOf($el)));
+  });
+}
+
 export function extractPage(html: string, url: string): PageExtract {
   const $ = load(html);
   const pageLinks = links($, url);
@@ -150,16 +178,17 @@ export function extractPage(html: string, url: string): PageExtract {
     const abs = /rss|calendar/.test(type) ? absolute($(el).attr("href") ?? "", url) : undefined;
     if (abs) feeds.add(abs);
   });
+  markBookingLinks($);
   // Status-Ampeln stehen oft nur in title/alt/aria-label/class (z. B. FBS: <span class="ampel red" title="…">)
   $("body")
     .find("span, i, abbr, div, img, em")
     .each((_, el) => {
       const $el = $(el);
       if ($el.text().trim()) return;
-      const cls = ($el.attr("class") ?? "").trim().split(/\s+/).join(" ");
+      const cls = classOf($el);
       const label = $el.attr("title") ?? $el.attr("aria-label") ?? $el.attr("alt");
       if (STATUS_CLASS.test(cls) || (label && ["span", "i", "abbr"].includes(el.tagName))) {
-        $el.append(` [Status: ${label ?? ""} ${cls}] `.replace(/ {2}/g, " "));
+        $el.append(statusLine(label, cls));
       }
     });
   const scripts = $("script").length;
