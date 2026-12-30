@@ -1,6 +1,6 @@
 # Plan 0086 – Kein Angebot fällt weg, weil sein Ort unklar ist
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 7f034a1e (2026-12-30)
 Datum: 2026-12-29
 Bezug:
 - ADR 0052 und Plan 0077 (`docs/plans/archiv/`): Der Nachtlauf legt Orte an, die der Katalog nicht kennt
@@ -252,3 +252,5 @@ Nach jedem Schritt `pnpm verify`, nach 3 und 4 dazu `pnpm e2e:local --affected -
 **Trockenlauf wiederholt nach dem zweiten Review (2026-12-30, dieselben 15 Anbieter):** wieder keine ID verloren, dieselben Angebote neu. Einziger Unterschied: Das Eltern-Kind-Turnen in der Florastraße steht diesmal am unklaren Ort, denn das Modell nannte eine Anschrift, die nicht auf der Seite steht. Beides ist richtig, nur verschieden genau; nennt eine spätere Lesung den belegten Ort, zieht es mit derselben ID um.
 
 **Noch offen:** Die „Waldentdeckertage“ in der Sager Schweiz (`w39iwhfp`, `yq6y0m2s`) sind trotz `hint` nach dem Oldenburger Nachtlauf vom 30.12. weiter sichtbar. Die Seite wurde in diesem Lauf neu gelesen, der `hint` stand im Katalogauszug, das Modell behielt beide trotzdem. Die Seite nennt nur den Namen, keine Anschrift, also erkennt auch der Code sie nicht als auswärts. `neu_lesen` allein hilft deshalb wohl nicht; der Weg ist offen. `hebammen-johannis` dagegen erst nach einer Prüfung: „Yoga mit Baby“ nennt nur vergangene Starttermine (16.04. und 11.06.2026).
+
+**Etappe 2** ist live seit `7f034a1e` (2026-12-30). `neu_lesen` für 14 Anbieter (Lauf 52696880741, ohne `hebammen-johannis`): keine ID verloren. Neu auf der Website: Babykonzert am 14.02.2027 in der Villa Leon mit Lage; ohne Lage das Babyschwimmen freitags 13:45 und das Eltern-Kind-Turnen in der Florastraße, dazu aus Etappe 1 Weberstraße und KGS Buchenstraße. Restpunkte stehen in `docs/ideas.md`.
