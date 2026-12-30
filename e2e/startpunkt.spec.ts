@@ -29,7 +29,7 @@ const isTable = (url: string) => new URL(url).pathname.endsWith("/data/wegzeit.j
 const isChunk = (url: string) => /\/assets\/oepnv\/[^/]+\.js$/.test(new URL(url).pathname);
 const LINES = "**/data/linien.json";
 const isLines = (url: string) => new URL(url).pathname.endsWith("/data/linien.json");
-/** Fahrzeit mit dem Auto (Plan 0095, E8): lädt bei jeder Wahl zusammen mit den Linien */
+/** Fahrzeit mit dem Auto (Plan 0096, E8): lädt bei jeder Wahl zusammen mit den Linien */
 const isDrive = (url: string) => new URL(url).pathname.endsWith("/data/auto.json");
 const NB = "\u00a0";
 /** Offener Krabbeltreff (Fixture), für die vorbelegte Merkliste (Plan 0025) */

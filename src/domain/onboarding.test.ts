@@ -215,7 +215,7 @@ describe("stepText (E10)", () => {
       title: "Nur, was ihr gut erreicht",
       lead: "Ich zeige, wie lange ihr mit Bus und Bahn braucht, mit höchstens einem Umstieg.",
     });
-    // je Verkehrsmittel (Plan 0095, E15)
+    // je Verkehrsmittel (Plan 0096, E15)
     expect(stepText("weg", { first: false, travel: "auto" }).lead).toBe(
       "Ich zeige, wie lange ihr mit dem Auto braucht, inklusive 5 Minuten fürs Parken.",
     );

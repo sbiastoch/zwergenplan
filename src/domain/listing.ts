@@ -64,7 +64,7 @@ export type ListGroupHead =
  */
 interface ReachBand {
   unit: "min" | "m";
-  /** nur bei Minuten: womit gerechnet ist (Plan 0095, E15) */
+  /** nur bei Minuten: womit gerechnet ist (Plan 0096, E15) */
   travel?: TravelMode;
   upTo?: number;
 }

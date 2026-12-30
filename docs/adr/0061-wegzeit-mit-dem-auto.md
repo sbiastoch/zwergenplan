@@ -1,6 +1,6 @@
 # ADR 0061 – Wegzeit mit dem Auto aus eigener Straßentabelle
 
-Status: **angenommen** (2026-12-30, mit Plan 0095). Nutzerentscheide vom selben Tag: pauschal 5 Min. fürs Parken; wählbar sind Bus & Bahn, Auto und beides; der Umschalter steht auch im Filter. Vergleich der Wege, Messungen und Texte stehen in Plan 0095.
+Status: **angenommen** (2026-12-30, mit Plan 0096). Nutzerentscheide vom selben Tag: pauschal 5 Min. fürs Parken; wählbar sind Bus & Bahn, Auto und beides; der Umschalter steht auch im Filter. Vergleich der Wege, Messungen und Texte stehen in Plan 0096.
 
 - **Ergänzt** ADR 0011: Die Wegzeit gibt es nicht mehr nur mit Bus & Bahn. Punkt 6 (Laden) gilt für eine dritte Datei.
 - **Ergänzt** ADR 0015: Neben `linien.json` lädt nach der Tabelle auch `auto.json`.

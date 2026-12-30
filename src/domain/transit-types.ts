@@ -16,14 +16,14 @@ export interface TransitSource {
   validFrom: string;
   validTo: string;
   /**
-   * Erklärung des Modells für den Quellenhinweis, je Verkehrsmittel (Plan 0012, E10; Plan 0095, E15). Steht nie in den
+   * Erklärung des Modells für den Quellenhinweis, je Verkehrsmittel (Plan 0012, E10; Plan 0096, E15). Steht nie in den
    * Dateien, erst `decodeTransitTable` setzt sie aus den Konstanten der Rechnung. So liegen die Texte im Lazy-Chunk
    * statt im Start-JS (Arch-Review 0012, Befund 2).
    */
   rules?: Record<TravelMode, string>;
 }
 
-/** Womit man unterwegs ist (Plan 0095, E7); „beides“ zeigt beide Zeiten nebeneinander */
+/** Womit man unterwegs ist (Plan 0096, E7); „beides“ zeigt beide Zeiten nebeneinander */
 export type TravelMode = "oepnv" | "auto" | "beides";
 
 /**
@@ -67,7 +67,7 @@ export interface TransitLinesFile {
   second: string;
 }
 
-/** `public/data/auto.json` (Plan 0095, E5): Fahrzeit mit dem Auto je Zelle der Wegzeit-Tabelle, ohne Parken */
+/** `public/data/auto.json` (Plan 0096, E5): Fahrzeit mit dem Auto je Zelle der Wegzeit-Tabelle, ohne Parken */
 export interface DriveTableFile {
   version: 1;
   /** `id` der passenden `wegzeit.json`: deren Zeilen und Spalten gelten auch hier */
@@ -123,14 +123,14 @@ export interface TransitReach {
   others?: readonly TransitOther[];
 }
 
-/** Wegzeit mit dem Auto samt Parken oder zu Fuß, wenn das nicht länger dauert (Plan 0095, E6) */
+/** Wegzeit mit dem Auto samt Parken oder zu Fuß, wenn das nicht länger dauert (Plan 0096, E6) */
 export interface DriveReach {
   kind: "auto";
   minutes: number;
   byFoot: boolean;
 }
 
-/** Beide Zeiten nebeneinander (Plan 0095, E7); `minutes` ist die kürzere, sie zählt für Filter und Sortierung */
+/** Beide Zeiten nebeneinander (Plan 0096, E7); `minutes` ist die kürzere, sie zählt für Filter und Sortierung */
 export interface BothReach {
   kind: "beides";
   minutes: number;

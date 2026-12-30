@@ -1,5 +1,5 @@
 /**
- * Wegzeit-Tabelle, Linien und Autozeiten laden (Plan 0009, E9; Plan 0012, E9; Plan 0095, E8; ADR 0011, 0015, 0061):
+ * Wegzeit-Tabelle, Linien und Autozeiten laden (Plan 0009, E9; Plan 0012, E9; Plan 0096, E8; ADR 0011, 0015, 0061):
  * nur `fetch` vom eigenen Origin, die Dateien des gewählten Netzes. Aus src/domain nur der Pfad (ADR 0010); prüfen und
  * dekodieren macht `src/domain/transit.ts`. Wann geladen wird, entscheidet `useTransit` (src/ui/use-transit.ts), nie
  * die Wahl eines Startpunkts oder Verkehrsmittels.
@@ -41,7 +41,7 @@ export interface TransitLoad<L> {
    */
   lines: Promise<TransitLinesFile | undefined>;
   /**
-   * Autozeiten (Plan 0095, E8), geladen wie die Linien und **immer** mit ihnen, auch ohne Wahl „Auto“: So verrät kein
+   * Autozeiten (Plan 0096, E8), geladen wie die Linien und **immer** mit ihnen, auch ohne Wahl „Auto“: So verrät kein
    * Request die Wahl. Wirft nie.
    */
   drive: Promise<DriveTableFile | undefined>;

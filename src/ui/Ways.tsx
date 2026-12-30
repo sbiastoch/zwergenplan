@@ -43,7 +43,7 @@ export function WhereTile({
   travel,
   children,
 }: {
-  /** gewähltes Verkehrsmittel (Plan 0095, E14) */
+  /** gewähltes Verkehrsmittel (Plan 0096, E14) */
   travel: TravelMode;
   reach: Reach | undefined;
   origin: Origin | undefined;
@@ -92,7 +92,7 @@ export function WhereTile({
           </section>
           <div className="sheetfoot">
             {car ? (
-              // Google Maps kennt je Link nur ein Verkehrsmittel (Plan 0095, E13)
+              // Google Maps kennt je Link nur ein Verkehrsmittel (Plan 0096, E13)
               <>
                 <p className="small maps-cap" id={capId}>
                   In Google Maps navigieren

@@ -46,7 +46,7 @@ describe("loadTransit: Tabelle und Rechenlogik (Plan 0009, E9)", () => {
     expect(await core(Promise.resolve(result))).toEqual({ logic: LOGIC, file: FILE, chunk: "ok" });
     expect(e.fetch).toHaveBeenCalledWith(URL, { signal: expect.any(AbortSignal), cache: "default" });
     expect(await result.lines).toEqual(LINES);
-    // Autozeiten immer dazu, so verrät kein Request das gewählte Verkehrsmittel (Plan 0095, E8)
+    // Autozeiten immer dazu, so verrät kein Request das gewählte Verkehrsmittel (Plan 0096, E8)
     expect(await result.drive).toEqual(DRIVE);
     expect(e.fetch).toHaveBeenCalledWith(DRIVE_URL, {
       signal: expect.any(AbortSignal),

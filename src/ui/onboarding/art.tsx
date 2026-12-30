@@ -182,7 +182,7 @@ function Tram({ window }: { window: string }) {
   );
 }
 
-/** Auto statt Straßenbahn (Plan 0095, E15) */
+/** Auto statt Straßenbahn (Plan 0096, E15) */
 function Car() {
   return (
     <g className="drive">

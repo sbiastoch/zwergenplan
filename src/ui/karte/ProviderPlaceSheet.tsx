@@ -19,7 +19,7 @@ export function ProviderPlaceSheet({
   onClose,
 }: {
   place: ProviderPlace;
-  /** Verkehrsmittel der Route in Google Maps (Plan 0095, E14) */
+  /** Verkehrsmittel der Route in Google Maps (Plan 0096, E14) */
   mode: RouteMode;
   saved: readonly string[];
   bellBusy: boolean;

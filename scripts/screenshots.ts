@@ -5,7 +5,7 @@
  * Ansichten: start, merkliste, merkliste-chips, merkliste-laeuft (Plan 0058), merkliste-sortieren, merkliste-filter, merkliste-filter-kalender, merkliste-nah (Plan 0057,
  * E5–E7a), detail, filter, filter-tageszeit (Plan 0057, E7), kind (Plan 0003), merkliste-kalender (Plan 0025, E8; früher der Tab
  * „kalender“), start-startpunkt (Plan 0004), karte, ort (Plan 0005), filter-wegzeit, kind-quelle (Plan 0009: Filtergruppe „Wegzeit“, Quellenhinweis im Kind-Sheet), anbieter,
- * auto-start, beides-start, beides-filter, beides-kind, beides-detail, beides-wege (Plan 0095: Verkehrsmittel),
+ * auto-start, beides-start, beides-filter, beides-kind, beides-detail, beides-wege (Plan 0096: Verkehrsmittel),
  * anbieter-sheet, tabs (Plan 0010: Liste, Sheet, Tab-Leiste mit Badge; im Viewport „quer“ als Seitenleiste), karte-gross,
  * karte-gross-detail, karte-gross-liste, anbieter-gross (Plan 0059: große Karte, Detail und Liste als Sheet darüber), push
  * (Plan 0017, 0054: Abos im Kind-Sheet), meine-anbieter (Plan 0054, Nachtrag A: Chip gedrückt), onboarding (Plan 0033, E15: alle Schritte der Einführung
@@ -56,7 +56,7 @@ async function withGostenhof(page: Page) {
   await page.locator(".meta .dist:not(.pending)").first().waitFor();
 }
 
-/** Gostenhof mit gewähltem Verkehrsmittel (Plan 0095, E9) */
+/** Gostenhof mit gewähltem Verkehrsmittel (Plan 0096, E9) */
 async function withTravel(page: Page, travel: "auto" | "beides") {
   await page.evaluate((value) => localStorage.setItem("zwergenplan.unterwegs", value), travel);
   await withGostenhof(page);
@@ -268,7 +268,7 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
     await sheet.getByRole("button", { name: "bis 30 Min." }).click();
     await sheet.getByRole("heading", { name: "Wegzeit" }).scrollIntoViewIfNeeded();
   },
-  // Verkehrsmittel (Plan 0095): Kacheln, Filter, Kind-Sheet und Detail mit „Auto“ bzw. „Beides“
+  // Verkehrsmittel (Plan 0096): Kacheln, Filter, Kind-Sheet und Detail mit „Auto“ bzw. „Beides“
   "auto-start": (page) => withTravel(page, "auto"),
   "beides-start": (page) => withTravel(page, "beides"),
   "beides-filter": async (page) => {

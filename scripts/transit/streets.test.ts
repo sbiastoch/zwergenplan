@@ -48,7 +48,7 @@ function minutes(s: Streets, rows: number[], places: number[]): number[][] {
 const STREET: Kind = ["primary", 50, false];
 const ONEWAY: Kind = ["primary", 50, true];
 
-describe("buildDriveTable (Plan 0095, E3/E4)", () => {
+describe("buildDriveTable (Plan 0096, E3/E4)", () => {
   it("rechnet 0,65 × Limit: 6 500 m bei 50 km/h sind 12 Min.", () => {
     // 50 × 0,65 = 32,5 km/h; 6,5 km ÷ 32,5 km/h = 0,2 h
     expect(minutes(streets(2, [[0, 1, 6500, STREET]]), [0, 1], [0, 1])).toEqual([

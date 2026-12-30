@@ -9,7 +9,7 @@ Status: **angenommen** (2026-12-26, mit Plan 0067), Nutzerentscheide 2 und 3 zu 
 >
 > **Geändert durch ADR 0056 (2026-12-29, Plan 0085):** Fahrplanauszüge zählen als Daten (Punkt 1): `data/oepnv/fahrplan.json` und `data/netze/<netz>/fahrplan.json`.
 >
-> **Geändert durch ADR 0061 (2026-12-30, Plan 0095):** Auch die Straßenauszüge `strassen.json` daneben zählen als Daten (Punkt 1).
+> **Geändert durch ADR 0061 (2026-12-30, Plan 0096):** Auch die Straßenauszüge `strassen.json` daneben zählen als Daten (Punkt 1).
 
 ## Kontext
 

@@ -15,7 +15,7 @@ describe("mapsDirectionsUrl", () => {
   });
 });
 
-describe("Verkehrsmittel (Plan 0095, E14)", () => {
+describe("Verkehrsmittel (Plan 0096, E14)", () => {
   const both = (transit: number, car: number) =>
     ({
       kind: "beides",

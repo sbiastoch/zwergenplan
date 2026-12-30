@@ -680,7 +680,7 @@ test.describe("Test 13: Mobile-UX je Schritt", () => {
     });
   });
 
-  // Plan 0095, E15: „Beides“ hat den längsten Lead, „Auto“ ein eigenes Bild
+  // Plan 0096, E15: „Beides“ hat den längsten Lead, „Auto“ ein eigenes Bild
   for (const travel of ["Auto", "Beides"]) {
     test(`Schritt „Weg“ mit „${travel}“ besteht die Gates, auch bei 320 px und 200 %`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });

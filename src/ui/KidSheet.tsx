@@ -143,7 +143,7 @@ export function KidSheet({
   onTheme: (t: ThemeChoice) => void;
   today: string;
   origin: OriginApi;
-  /** Verkehrsmittel (Plan 0095, E10), Modus ab dem Startpunkt (Plan 0009, N3) und Namensnennung (E3) */
+  /** Verkehrsmittel (Plan 0096, E10), Modus ab dem Startpunkt (Plan 0009, N3) und Namensnennung (E3) */
   transit: TransitApi;
   /** geöffnet über „Startpunkt wählen“: die Stadtteil-Auswahl bekommt den Fokus */
   focusOrigin: boolean;

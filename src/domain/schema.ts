@@ -431,7 +431,7 @@ export function timetableSchema(network: NetworkId) {
   });
 }
 
-/** Straßenarten mit Autoverkehr aus OSM `highway` (Plan 0095, E1) */
+/** Straßenarten mit Autoverkehr aus OSM `highway` (Plan 0096, E1) */
 export const ROAD_CLASSES = [
   "motorway",
   "trunk",
@@ -454,7 +454,7 @@ const Count = z.int().nonnegative();
 const STREET_MARGIN = 0.3;
 
 /**
- * Straßenauszug für die Wegzeit mit dem Auto (Plan 0095, E1; ADR 0061), erzeugt von `pnpm pipeline strassen` aus
+ * Straßenauszug für die Wegzeit mit dem Auto (Plan 0096, E1; ADR 0061), erzeugt von `pnpm pipeline strassen` aus
  * OpenStreetMap. Rohangaben ohne Sekunden: Das Tempo rechnet erst der Build (`scripts/transit/streets.ts`). Spalten
  * statt Objekte, weil es Zehntausende Abschnitte sind.
  */

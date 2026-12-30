@@ -373,7 +373,7 @@ test("Frische-Anlass nach 30 Min.: Wegzeit bleibt, genau ein weiterer Request au
   await page.waitForTimeout(300);
   expect(tables, "genau ein weiterer Request auf wegzeit.json").toHaveLength(1);
   expect(lines, "genau ein weiterer Request auf linien.json (Plan 0012)").toHaveLength(1);
-  expect(drives, "genau ein weiterer Request auf auto.json (Plan 0095)").toHaveLength(1);
+  expect(drives, "genau ein weiterer Request auf auto.json (Plan 0096)").toHaveLength(1);
 });
 
 test.describe("Laufzeit-Cache der Daten (Arch-Review Stufe 1, B1)", () => {
@@ -390,7 +390,7 @@ test.describe("Laufzeit-Cache der Daten (Arch-Review Stufe 1, B1)", () => {
     await page.reload();
     expect((await table).fromServiceWorker()).toBe(true);
     expect((await lines).fromServiceWorker(), "linien.json über den Service Worker (Plan 0012)").toBe(true);
-    expect((await drive).fromServiceWorker(), "auto.json über den Service Worker (Plan 0095)").toBe(true);
+    expect((await drive).fromServiceWorker(), "auto.json über den Service Worker (Plan 0096)").toBe(true);
     await expectWegzeit(page);
     await context.setOffline(true);
     await page.reload();

@@ -1,5 +1,5 @@
 /**
- * Entfernung bzw. Wegzeit ab einem Startpunkt (Plan 0004, E1/E2; Plan 0009, E8; Plan 0095, E7). Je Startpunkt gilt
+ * Entfernung bzw. Wegzeit ab einem Startpunkt (Plan 0004, E1/E2; Plan 0009, E8; Plan 0096, E7). Je Startpunkt gilt
  * eine Art: die Wegzeit mit Bus & Bahn, mit dem Auto oder beide (`wayReach` in transit.ts), als Rückfall die Luftlinie
  * (`airlineReach`).
  * Die UI rechnet nie selbst mit Metern oder Minuten, sie ruft nur eine `ReachFn`, `compareReach`, `withinLimit`
@@ -55,7 +55,7 @@ export function compareReach(a: Reach, b: Reach): number {
 
 /**
  * Zuschlag auf jede Fahrt mit dem Auto: Parkplatz suchen und zur Tür laufen, überall gleich (Nutzerentscheid
- * 2026-12-30, Plan 0095).
+ * 2026-12-30, Plan 0096).
  */
 export const PARKING_MINUTES = 5;
 

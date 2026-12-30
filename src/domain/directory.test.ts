@@ -392,7 +392,7 @@ describe("hasOffersOutside", () => {
   });
 });
 
-describe("offerAt (Plan 0095, E14)", () => {
+describe("offerAt (Plan 0096, E14)", () => {
   it("findet ein Angebot an derselben Adresse, sonst nichts", () => {
     const own = providerOffers(offers, pid("theater-beispiel"), FIXTURE_NOW);
     const address = own[0]?.venue.address ?? "";

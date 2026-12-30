@@ -56,7 +56,7 @@ export const SPEC_COVERS: Readonly<Record<string, readonly RegExp[]>> = {
     /^src\/domain\/(directory|provider-count)\.ts$/,
     BUILD_DATA,
   ],
-  // Wegzeit mit dem Auto (Plan 0095): Umschalter in Kind-Sheet, Filter und Onboarding, kurze Form auf Kachel und
+  // Wegzeit mit dem Auto (Plan 0096): Umschalter in Kind-Sheet, Filter und Onboarding, kurze Form auf Kachel und
   // Anbieterzeile, Filter, Sortierung, Detail und Wege-Sheet je Verkehrsmittel, Rückfall ohne auto.json, Privatsphäre.
   // Liest auto.json aus build-data.ts.
   "e2e/auto.spec.ts": [

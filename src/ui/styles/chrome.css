@@ -348,7 +348,7 @@
     }
   }
 
-  /* Umschalter „Unterwegs mit“ (TravelToggle.tsx, Plan 0095, E10): Knöpfe so breit wie ihr Text, bei wenig Platz oder
+  /* Umschalter „Unterwegs mit“ (TravelToggle.tsx, Plan 0096, E10): Knöpfe so breit wie ihr Text, bei wenig Platz oder
      großer Schrift untereinander. Der gewählte trägt die Fläche selbst, die Spalten sind ungleich breit. */
   .travel {
     margin: 0 5px 12px 0;

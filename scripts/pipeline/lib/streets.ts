@@ -1,5 +1,5 @@
 /**
- * Straßenauszug eines Netzes aus einer Overpass-Antwort (Plan 0095, E1/E2; ADR 0061). Rein: Abfrage, Zuschnitt,
+ * Straßenauszug eines Netzes aus einer Overpass-Antwort (Plan 0096, E1/E2; ADR 0061). Rein: Abfrage, Zuschnitt,
  * Prüfung und Text; Netz und Dateien liegen in io/streets.ts.
  *
  * Aus den Wegen werden Abschnitte zwischen Kreuzungen, denn nur dort kann man abbiegen. Nicht beachtet sind

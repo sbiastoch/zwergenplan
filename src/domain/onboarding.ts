@@ -145,7 +145,7 @@ function appText(app: AppStepParts | undefined): StepText {
   };
 }
 
-/** Lead des Schritts „Weg“ je Verkehrsmittel (Plan 0095, E15) */
+/** Lead des Schritts „Weg“ je Verkehrsmittel (Plan 0096, E15) */
 const WAY_LEADS: Record<TravelMode, string> = {
   oepnv: "Ich zeige, wie lange ihr mit Bus und Bahn braucht, mit höchstens einem Umstieg.",
   auto: `Ich zeige, wie lange ihr mit dem Auto braucht, inklusive ${PARKING_MINUTES} Minuten fürs Parken.`,

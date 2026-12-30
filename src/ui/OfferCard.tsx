@@ -41,7 +41,7 @@ export interface CardContext {
   reachOf: (offer: SiteOffer) => Reach | undefined;
   /** Wegzeit lädt: Platzhalter statt Entfernung, ohne Layoutsprung (Plan 0009, E11) */
   reachPending: boolean;
-  /** gewähltes Verkehrsmittel für die Routen-Links (Plan 0095, E14) */
+  /** gewähltes Verkehrsmittel für die Routen-Links (Plan 0096, E14) */
   travel: TravelMode;
 }
 

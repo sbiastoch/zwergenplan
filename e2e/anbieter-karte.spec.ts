@@ -141,7 +141,7 @@ test.describe("Anbieterkarte (Plan 0055)", () => {
         },
       ],
     }));
-    // Verkehrsmittel gilt auch ohne Startpunkt für den Routen-Link (Plan 0095, E14)
+    // Verkehrsmittel gilt auch ohne Startpunkt für den Routen-Link (Plan 0096, E14)
     await page.addInitScript(() => localStorage.setItem("zwergenplan.unterwegs", "auto"));
     await openTab(page);
     const props = await features(page);

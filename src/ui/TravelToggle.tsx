@@ -1,5 +1,5 @@
 /**
- * Umschalter „Unterwegs mit“ (Plan 0095, E10): Bus & Bahn, Auto oder beides. Eine Komponente für Kind-Sheet,
+ * Umschalter „Unterwegs mit“ (Plan 0096, E10): Bus & Bahn, Auto oder beides. Eine Komponente für Kind-Sheet,
  * Filter-Sheets und Onboarding; die Wahl hält `useTransit`. Umschalten löst nie einen Request aus.
  */
 import type { TravelMode } from "../domain/transit-types.ts";

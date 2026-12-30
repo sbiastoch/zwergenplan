@@ -23,7 +23,7 @@ const PATHS = {
   share: "M12 3v12M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7",
   // Navigationspfeil (Plan 0019, E5): Route in Google Maps
   route: "m4 11 16-7-7 16-2-7z",
-  // Verkehrsmittel der Wegzeit (Plan 0095, E10)
+  // Verkehrsmittel der Wegzeit (Plan 0096, E10)
   tram: "M7 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 11h14M8.5 14h.01M15.5 14h.01M8 17l-2 3M16 17l2 3",
   car: "M4 12.5 6 7.2A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.2l2 5.3M3.5 12.5h17V17h-17zM6 17v2M18 17v2M7 14.8h.01M17 14.8h.01",
   face: "M9 15.5c1.6 1.4 4.4 1.4 6 0M9.5 11.5h.01M14.5 11.5h.01M12 5c-.8-1.6.6-2.8 2-2",

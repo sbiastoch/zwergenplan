@@ -627,7 +627,7 @@ describe("Format-Konstanten", () => {
   });
 });
 
-describe("decodeDriveTable (Plan 0095, E8)", () => {
+describe("decodeDriveTable (Plan 0096, E8)", () => {
   const drive = (overrides: Partial<DriveTableFile> = {}): DriveTableFile => ({
     version: 1,
     table: "0badc0de",
@@ -659,7 +659,7 @@ describe("decodeDriveTable (Plan 0095, E8)", () => {
   });
 });
 
-describe("driveReach (Plan 0095, E6)", () => {
+describe("driveReach (Plan 0096, E6)", () => {
   const place = north(start, 8000);
   const target = { geo: place };
   const at = (rows: number[], values: number[]) => ({
@@ -705,7 +705,7 @@ describe("driveReach (Plan 0095, E6)", () => {
   });
 });
 
-describe("wayReach (Plan 0095, E7)", () => {
+describe("wayReach (Plan 0096, E7)", () => {
   const place = north(start, 8000);
   const target = { geo: place };
   const t = table([start], [place], [[30]]);

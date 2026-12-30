@@ -97,7 +97,7 @@ describe("timetableIssues", () => {
   });
 });
 
-describe("Straßenauszug laden (Plan 0095, E1)", () => {
+describe("Straßenauszug laden (Plan 0096, E1)", () => {
   it("jedes Fixture-Netz mit Fahrplan hat gültige Straßen", () => {
     for (const network of ["vgn", "vrr", "oldenburg"] as const)
       expect(loadStreets("fixture", network).kind, network).toBe("ok");

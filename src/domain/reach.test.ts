@@ -33,7 +33,7 @@ const theater = { geo: { lat: 49.4495, lon: 11.0601 } };
 const luftlinie = (meters: number): Reach => ({ kind: "luftlinie", meters });
 const oepnv = (minutes: number, byFoot = false): Reach => ({ kind: "oepnv", minutes, byFoot });
 
-describe("Auto und Beides (Plan 0095, E7)", () => {
+describe("Auto und Beides (Plan 0096, E7)", () => {
   const auto = (minutes: number): Reach => ({ kind: "auto", minutes, byFoot: false });
   const both = (minutes: number): Reach => ({
     kind: "beides",

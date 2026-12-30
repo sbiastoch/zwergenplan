@@ -103,7 +103,7 @@ export function loadTimetable(source: DataSource, network: NetworkId): Timetable
   return readTimetable(new URL(dataPath(network, "fahrplan.json"), dataDir(source)), network);
 }
 
-/** Straßenauszug des Netzes (`streetsSchema`; Plan 0095, E1) */
+/** Straßenauszug des Netzes (`streetsSchema`; Plan 0096, E1) */
 export function loadStreets(source: DataSource, network: NetworkId): StreetsLoad {
   const load = readExtract(new URL(dataPath(network, "strassen.json"), dataDir(source)), streetsSchema(network));
   return load.kind === "ok" ? { kind: "ok", streets: load.data } : load;
@@ -122,7 +122,7 @@ interface Issues {
 export const timetableIssues = (load: TimetableLoad, opts: IssueOptions): Issues =>
   extractIssues(load, opts, { name: "Fahrplanauszug", gone: "Wegzeit entfällt", command: "oepnv" });
 
-/** Fehler und Warnungen zum Straßenauszug (Plan 0095, E5) */
+/** Fehler und Warnungen zum Straßenauszug (Plan 0096, E5) */
 export const streetsIssues = (load: StreetsLoad, opts: IssueOptions): Issues =>
   extractIssues(load, opts, { name: "Straßenauszug", gone: "Wegzeit mit dem Auto entfällt", command: "strassen" });
 

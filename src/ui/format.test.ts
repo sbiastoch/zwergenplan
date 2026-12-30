@@ -68,7 +68,7 @@ import {
 import type { ReachMode } from "./use-transit.ts";
 
 // Eigene Testangebote statt der Zod-Fixtures: src/ui bleibt zod-frei (no-zod-in-client), auch im Test.
-/** Modi mit Wegzeit (Plan 0095, E7, E8) */
+/** Modi mit Wegzeit (Plan 0096, E7, E8) */
 const WEGZEIT = { kind: "wegzeit", travel: "oepnv" } as const;
 const DRIVE_MISSING = { kind: "wegzeit", travel: "beides", driveMissing: true } as const;
 
@@ -178,7 +178,7 @@ describe("Texte in fremder Zeitzone (Test läuft in America/Los_Angeles)", () =>
     expect(listingHeading({ kind: "flach" }, today)).toEqual({ title: "Zuletzt gemerkt" });
     expect(nearSortSub(undefined, undefined)).toBe("Startpunkt wählen");
     expect(nearSortSub(WEGZEIT, gostenhof)).toBe("Wegzeit ab Gostenhof");
-    // je Verkehrsmittel (Plan 0095, E15)
+    // je Verkehrsmittel (Plan 0096, E15)
     expect(nearSortSub({ kind: "wegzeit", travel: "auto" }, gostenhof)).toBe("Autozeit ab Gostenhof");
     expect(nearSortSub({ kind: "wegzeit", travel: "beides" }, gostenhof)).toBe("Kürzere Wegzeit ab Gostenhof");
     expect(nearSortSub(DRIVE_MISSING, gostenhof)).toBe("Wegzeit ab Gostenhof");
@@ -479,7 +479,7 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
     return { kind: "beides", minutes: Math.min(a.minutes, b.minutes), oepnv: a, auto: b };
   };
 
-  it("kurz für die Kachel: Auto und Beides (Plan 0095, E11)", () => {
+  it("kurz für die Kachel: Auto und Beides (Plan 0096, E11)", () => {
     expect(short(auto(23))).toBe("[car] 25 Min.");
     expect(short(auto(5, true))).toBe("5 Min. zu Fuß");
     expect(short(auto(Number.POSITIVE_INFINITY))).toBe("[car] über 2 Std.");
@@ -552,7 +552,7 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
     );
   });
 
-  it("Auto und Beides (Plan 0095, E12)", () => {
+  it("Auto und Beides (Plan 0096, E12)", () => {
     expect(long(auto(19), gostenhof)).toBe("ca. 20 Min. mit dem Auto ab Gostenhof");
     expect(long(auto(130), gostenhof)).toBe("über 2 Std. mit dem Auto ab Gostenhof");
     expect(long(auto(9.6, true), standort)).toBe("ca. 10 Min. zu Fuß ab deinem Standort");
@@ -635,7 +635,7 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
       expect(wayParts(reach, standort)?.title).toBe("Wege ab deinem Standort");
     });
 
-    it("„Beides“: Wege mit Bus & Bahn und die eine Zeit mit dem Auto (Plan 0095, E13)", () => {
+    it("„Beides“: Wege mit Bus & Bahn und die eine Zeit mit dem Auto (Plan 0096, E13)", () => {
       const car = { minutes: "ca. 20 Min.", extra: ["inkl. 5 Min. Parken"], main: false };
       const others: TransitOther[] = [{ byFoot: true, minutes: 40.9 }];
       const u1 = { kind: "oepnv", byFoot: false, minutes: 21, lines: ["U1"], toStop: 5 } satisfies Reach;
@@ -701,7 +701,7 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
   it("Statuszeile: nur der Rückfall auf die Luftlinie, kurz mit Grund (Plan 0056, E2; ADR 0039)", () => {
     expect(reachNote(WEGZEIT)).toBeUndefined();
     expect(reachNote({ kind: "laedt" })).toBeUndefined();
-    // „Beides“ ohne Autozeiten (Plan 0095, E8)
+    // „Beides“ ohne Autozeiten (Plan 0096, E8)
     expect(reachNote(DRIVE_MISSING)).toBe("Autozeit fehlt");
     expect(reachNote({ kind: "luftlinie", reason: "fehler" })).toBe("Luftlinie, Wegzeit fehlt");
     expect(reachNote({ kind: "luftlinie", reason: "ausserhalb" })).toBe("Luftlinie, außerhalb");
@@ -720,7 +720,7 @@ describe("Entfernung und Wegzeit (Plan 0004, E6; Plan 0009, E1/E8/E11)", () => {
       "Wegzeiten gibt es nur für Startpunkte in Nürnberg und Fürth.",
     );
     expect(limitReason(WEGZEIT)).toBeUndefined();
-    // „Beides“ ohne Autozeiten: Die Chips bleiben bedienbar, der Hinweis steht extra (Plan 0095, E8)
+    // „Beides“ ohne Autozeiten: Die Chips bleiben bedienbar, der Hinweis steht extra (Plan 0096, E8)
     expect(limitReason(DRIVE_MISSING)).toBeUndefined();
     expect(driveMissingText(DRIVE_MISSING)).toBe("Autozeiten gerade nicht verfügbar, es zählen nur Bus & Bahn.");
     expect(driveMissingText(WEGZEIT)).toBeUndefined();
@@ -786,7 +786,7 @@ describe("Quellenhinweis der Wegzeit (Plan 0009, E3: CC BY-SA 3.0 DE, 4a und 4c)
     expect(text(transitSourceNote(plain, "oepnv"))).toMatch(/^Fahrplan: VGN/);
   });
 
-  it("je Verkehrsmittel (Plan 0095, E15): Auto ohne Fahrplan, Beides mit", () => {
+  it("je Verkehrsmittel (Plan 0096, E15): Auto ohne Fahrplan, Beides mit", () => {
     expect(transitSourceNote(source, "auto")).toEqual(["Auto-Regel."]);
     expect(text(transitSourceNote(source, "beides"))).toMatch(/^Beide-Regel\. Fahrplan: VGN/);
     // Tabelle noch nicht geladen

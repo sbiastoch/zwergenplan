@@ -47,7 +47,7 @@ async function run(
   return { failed, written, log: log.join("\n"), calls, waits };
 }
 
-describe("refreshStreets (Plan 0095, E1/E2)", () => {
+describe("refreshStreets (Plan 0096, E1/E2)", () => {
   it("holt die Straßen in der bbox des Netzes und schreibt den Auszug", async () => {
     const r = await run([ok(10)]);
     expect(r.failed).toEqual([]);

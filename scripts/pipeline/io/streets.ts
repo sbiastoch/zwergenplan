@@ -1,5 +1,5 @@
 /**
- * Erneuert die Straßenauszüge (Plan 0095, E1/E2; ADR 0061): eine Overpass-Abfrage je Netz. Scheitert ein Netz oder
+ * Erneuert die Straßenauszüge (Plan 0096, E1/E2; ADR 0061): eine Overpass-Abfrage je Netz. Scheitert ein Netz oder
  * wirkt die Antwort unvollständig, bleibt sein alter Auszug, die übrigen laufen weiter (wie `io/timetables.ts`).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

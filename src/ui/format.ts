@@ -115,7 +115,7 @@ function weekdayDayMonth(day: string, withMonth = true): string {
 /**
  * Überschrift einer Gruppe der Liste (Plan 0043, E4, E7): Termine wie `dayHeading`; „Neu diese Woche“ mit „seit So, 18.
  * Okt.“, „Neu vorige Woche“ mit dem Zeitraum, „Früher eingestellt“ ohne Unterzeile; Wegzeit-Bänder („Bis 15 Minuten“,
- * „Über 10 km“) mit „mit Bus & Bahn ab …“, „mit dem Auto ab …“ (Plan 0095, E15) bzw. „Luftlinie ab …“.
+ * „Über 10 km“) mit „mit Bus & Bahn ab …“, „mit dem Auto ab …“ (Plan 0096, E15) bzw. „Luftlinie ab …“.
  */
 export function listingHeading(group: ListGroupHead, today: string, origin?: Origin): { title: string; sub?: string } {
   switch (group.kind) {
@@ -481,7 +481,7 @@ interface ReachTime {
 
 /**
  * Kachel und Anbieterzeile, gerendert in `ReachShort.tsx`: „25 Min.“, „über 2 Std.“ bzw. „1,4 km“, gerundet von der
- * Domäne (E8). Mit dem Auto trägt die Zeit ein Symbol; bei „Beides“ stehen beide da, „40 · 25 Min.“ (Plan 0095, E11).
+ * Domäne (E8). Mit dem Auto trägt die Zeit ein Symbol; bei „Beides“ stehen beide da, „40 · 25 Min.“ (Plan 0096, E11).
  */
 export function reachTimes(reach: Reach): ReachTime[] {
   switch (reach.kind) {
@@ -532,7 +532,7 @@ export interface ReachLongParts {
 /**
  * Detail und Orts-Sheet: sagt immer, was gemeint ist (E1): „mit Bus 37 → U1“ bzw. „mit Bus & Bahn“, „zu Fuß“ oder
  * „Luftlinie“. Über 2 Std. oder ohne Weg neutral „über 2 Std. ab … (mit höchstens 1 Umstieg)“ (Plan 0012, E10).
- * „Beides“ nennt beide Zeiten, der Startpunkt steht dann vorn (Plan 0095, E12).
+ * „Beides“ nennt beide Zeiten, der Startpunkt steht dann vorn (Plan 0096, E12).
  */
 export function reachLong(reach: Reach, origin: Origin): ReachLongParts {
   const from = originPhrase(origin);
@@ -584,7 +584,7 @@ interface WayParts {
   /** Wege mit Bus & Bahn oder zu Fuß */
   rows: WayRow[];
   reason: string | undefined;
-  /** Weg mit dem Auto, nur bei „Beides“ (Plan 0095, E13) */
+  /** Weg mit dem Auto, nur bei „Beides“ (Plan 0096, E13) */
   car?: WayRow;
 }
 
@@ -607,7 +607,7 @@ export function wayParts(reach: Reach, origin: Origin): WayParts | undefined {
 }
 
 /**
- * Teile des Sheets „Wege ab …“ bei „Beides“ (Plan 0095, E13): die Wege mit Bus & Bahn und die eine Zeit mit dem Auto.
+ * Teile des Sheets „Wege ab …“ bei „Beides“ (Plan 0096, E13): die Wege mit Bus & Bahn und die eine Zeit mit dem Auto.
  * Es öffnet immer, wenn das Auto eine eigene Zeit hat, auch ohne Linien; ist zu Fuß schneller, gilt `wayParts`.
  */
 function bothParts({ oepnv, auto }: BothReach, origin: Origin): WayParts | undefined {
@@ -625,7 +625,7 @@ function bothParts({ oepnv, auto }: BothReach, origin: Origin): WayParts | undef
   };
 }
 
-/** Untertitel von „Nächstgelegen“ im Sortiermenü (Plan 0043, E7; Review 3, K3), je Verkehrsmittel (Plan 0095, E15) */
+/** Untertitel von „Nächstgelegen“ im Sortiermenü (Plan 0043, E7; Review 3, K3), je Verkehrsmittel (Plan 0096, E15) */
 export function nearSortSub(mode: ReachMode | undefined, origin: Origin | undefined): string {
   if (!origin) return "Startpunkt wählen";
   const travel = mode?.kind === "wegzeit" && !mode.driveMissing ? mode.travel : "oepnv";
@@ -635,7 +635,7 @@ export function nearSortSub(mode: ReachMode | undefined, origin: Origin | undefi
 
 /**
  * Zusatz der Statuszeile hinter der Zahl (Plan 0056, E2; ADR 0039): nur der seltene Rückfall auf die Luftlinie, kurz
- * mit Grund (ADR 0011, 9), und bei „Beides“ die fehlende Autozeit (Plan 0095, E8). Den Startpunkt nennen Kind-Sheet und Sortiermenü.
+ * mit Grund (ADR 0011, 9), und bei „Beides“ die fehlende Autozeit (Plan 0096, E8). Den Startpunkt nennen Kind-Sheet und Sortiermenü.
  */
 export function reachNote(mode: ReachMode): string | undefined {
   if (mode.kind === "wegzeit" && mode.driveMissing) return "Autozeit fehlt";
@@ -693,7 +693,7 @@ export function limitReason(mode: ReachMode | undefined): string | undefined {
   return undefined;
 }
 
-/** Hinweis im Filter-Sheet: „Beides“ ohne Autozeiten, die Grenzen gelten weiter für Bus & Bahn (Plan 0095, E8) */
+/** Hinweis im Filter-Sheet: „Beides“ ohne Autozeiten, die Grenzen gelten weiter für Bus & Bahn (Plan 0096, E8) */
 export function driveMissingText(mode: ReachMode | undefined): string | undefined {
   return mode?.kind === "wegzeit" && mode.driveMissing
     ? "Autozeiten gerade nicht verfügbar, es zählen nur Bus & Bahn."
@@ -725,7 +725,7 @@ const NOWRAP_MAX = 20;
 export function transitSourceNote(source: TransitSource | undefined, travel: TravelMode): NotePart[] {
   // Die Erklärung des Modells liefert die geladene Tabelle (`source.rules`, Lazy-Chunk; Arch-Review 0012, Befund 2).
   const rule = source?.rules?.[travel];
-  // Mit dem Auto zählt kein Fahrplan; die Straßen nennt `OriginPicker` (Plan 0095, E15)
+  // Mit dem Auto zählt kein Fahrplan; die Straßen nennt `OriginPicker` (Plan 0096, E15)
   if (travel === "auto") return rule ? [rule] : [];
   const lead = `${rule ? `${rule} ` : ""}Fahrplan: `;
   if (!source) {

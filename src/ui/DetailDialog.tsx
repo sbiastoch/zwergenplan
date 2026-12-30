@@ -53,7 +53,7 @@ interface DetailProps {
   reach: Reach | undefined;
   /** Wegzeit lädt: Platzhalter statt Entfernung (Plan 0009, E11) */
   reachPending: boolean;
-  /** gewähltes Verkehrsmittel für den Routen-Link (Plan 0095, E14) */
+  /** gewähltes Verkehrsmittel für den Routen-Link (Plan 0096, E14) */
   travel: TravelMode;
   /** Stufe auf der Merkliste und Herz-Aktionen (Plan 0057, E2) */
   stage: SavedStage;

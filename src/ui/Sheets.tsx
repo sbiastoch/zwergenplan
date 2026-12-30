@@ -95,7 +95,7 @@ export function LimitAction({
   onRetry: () => void;
 }) {
   if (mode?.kind === "laedt" || (mode?.kind === "wegzeit" && !mode.driveMissing)) return null;
-  // Fehlen nur die Autozeiten, lädt derselbe Knopf neu (Plan 0095, E8)
+  // Fehlen nur die Autozeiten, lädt derselbe Knopf neu (Plan 0096, E8)
   const failed = mode?.kind === "wegzeit" || mode?.reason === "fehler";
   const retry = () => {
     focusTarget.current?.focus();
@@ -236,7 +236,7 @@ export function FilterSheet({
   resultCount: number;
   /** nur mit Wegzeit sind die Grenzen bedienbar; sonst steht die Begründung darunter (E11, M6) */
   transit: TransitApi;
-  /** für die Überschrift „Wegzeit ab …“ (Plan 0095, E10) */
+  /** für die Überschrift „Wegzeit ab …“ (Plan 0096, E10) */
   origin: Origin | undefined;
   /** Knopf zur Begründung (`LimitAction`), Fokus-Ziel ist die Überschrift „Wegzeit“ (N2) */
   limitAction: LimitActionFor;

@@ -174,7 +174,7 @@ describe("Altlast Such-Abos (Plan 0054, Nachtrag A)", () => {
   });
 });
 
-describe("Verkehrsmittel (Plan 0095, E9)", () => {
+describe("Verkehrsmittel (Plan 0096, E9)", () => {
   const TRAVEL_KEY = "zwergenplan.unterwegs";
   let storage: ReturnType<typeof fakeStorage>;
 

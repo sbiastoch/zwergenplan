@@ -1,4 +1,4 @@
-# Plan 0095 – Wegzeit mit dem Auto
+# Plan 0096 – Wegzeit mit dem Auto
 
 Status: in Umsetzung
 Datum: 2026-12-30

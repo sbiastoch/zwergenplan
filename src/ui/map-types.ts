@@ -67,7 +67,7 @@ export interface ProviderMapScreenProps extends BigMapProps {
   now: Date;
   /** wird nur gezeichnet, nie angefahren, auch kein Stadtteil (ADR 0038) */
   origin: Origin | undefined;
-  /** Verkehrsmittel und Wegzeit für den Routen-Link im Orts-Sheet (Plan 0095, E14) */
+  /** Verkehrsmittel und Wegzeit für den Routen-Link im Orts-Sheet (Plan 0096, E14) */
   transit: Pick<TransitApi, "travel" | "reach">;
   dark: boolean;
   /** IDs der abonnierten Anbieter: Glocke im Orts-Sheet (Plan 0054) */

@@ -1,5 +1,5 @@
 /**
- * Fahrzeit mit dem Auto (Plan 0095, E3–E5; ADR 0061): aus dem Straßenauszug eines Netzes entsteht `auto.json` mit den
+ * Fahrzeit mit dem Auto (Plan 0096, E3–E5; ADR 0061): aus dem Straßenauszug eines Netzes entsteht `auto.json` mit den
  * Zeilen und Spalten der Wegzeit-Tabelle. Je Ort läuft ein Dijkstra rückwärts, also vom Ort zu allen Kreuzungen.
  *
  * Rein: keine Dateien, kein Netz (dependency-cruiser `transit-build-pure`).
@@ -14,7 +14,7 @@ import { encodeBytes } from "./table.ts";
 
 /**
  * Tempo an einem Vormittag unter der Woche: Anteil des Tempolimits und Halt je Ampel. Damit kommen in allen vier
- * Netzen 21 bis 23 Min. je 10 km heraus, TomTom misst für Nürnberg und Düsseldorf 23 bis 25 (Plan 0095, Messung).
+ * Netzen 21 bis 23 Min. je 10 km heraus, TomTom misst für Nürnberg und Düsseldorf 23 bis 25 (Plan 0096, Messung).
  */
 const TOWN_SHARE = 0.65;
 const MOTORWAY_SHARE = 0.75;
@@ -305,7 +305,7 @@ export function driveGates(input: {
   return {
     errors:
       perCell > MAX_BYTES_PER_CELL
-        ? [`Autozeit ${network}: ${fmt(perCell)} Byte je Zelle, erlaubt ${fmt(MAX_BYTES_PER_CELL)} (Plan 0095, E5)`]
+        ? [`Autozeit ${network}: ${fmt(perCell)} Byte je Zelle, erlaubt ${fmt(MAX_BYTES_PER_CELL)} (Plan 0096, E5)`]
         : [],
     warnings: far.map(
       ({ place, meters }) => `Autozeit ${network}: Ort ${place} liegt ${fmt(meters)} m von der nächsten Kreuzung`,

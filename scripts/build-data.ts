@@ -4,7 +4,7 @@
  *   public/data/anbieter.json (Anbieterübersicht, lädt erst beim Öffnen; Plan 0010, E6),
  *   public/data/wegzeit.json (Wegzeit-Tabelle aus dem Fahrplanauszug, Plan 0009, E5/E7) und
  *   public/data/linien.json (Linien je Zelle der Tabelle, Plan 0012, E7),
- *   public/data/auto.json (Fahrzeit mit dem Auto je Zelle aus dem Straßenauszug, Plan 0095, E5); weitere Netze mit Angeboten
+ *   public/data/auto.json (Fahrzeit mit dem Auto je Zelle aus dem Straßenauszug, Plan 0096, E5); weitere Netze mit Angeboten
  *   unter public/data/<netz>/ (`siteDataPath`, Plan 0078, E3), dort auch ihre angebote.json, site.json und anbieter.json,
  *   public/a/<id>/, public/p/<publicId>/, public/404.html (Vorschauseiten zum Teilen, Plan 0026, ADR 0020/0022),
  *   public/impressum/index.html (Impressum und Datenschutz, Plan 0034)
@@ -214,7 +214,7 @@ for (const network of NETWORK_IDS) {
       process.exit(1);
     }
   }
-  // Fahrzeit mit dem Auto in denselben Zeilen und Spalten (Plan 0095, E5)
+  // Fahrzeit mit dem Auto in denselben Zeilen und Spalten (Plan 0096, E5)
   const streets = loadStreets(source, network);
   const streetsCheck = streetsIssues(streets, { required: source === "real", network });
   for (const w of streetsCheck.warnings) console.log(`::warning::${w}`);

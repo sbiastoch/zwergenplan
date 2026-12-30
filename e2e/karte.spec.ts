@@ -358,7 +358,7 @@ test.describe("mit gemockten Kacheln", () => {
     await expect(page.getByTestId("offer").first().locator(".meta")).toContainText(/ · \d+ Min\.$/);
   });
 
-  test("Orts-Sheet mit dem Auto: Zeit und Route mit dem Auto (Plan 0095, E12, E14)", async ({ page }) => {
+  test("Orts-Sheet mit dem Auto: Zeit und Route mit dem Auto (Plan 0096, E12, E14)", async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
       localStorage.setItem("zwergenplan.unterwegs", "auto");

@@ -47,7 +47,7 @@ function segments(s: Streets): string[] {
   });
 }
 
-describe("extractStreets (Plan 0095, E1)", () => {
+describe("extractStreets (Plan 0096, E1)", () => {
   it("fasst Knicke zusammen, zählt Ampeln unterwegs und merkt sich die an Kreuzungen", () => {
     const s = extract(
       way(10, [1, 2, 3, 4], { highway: "primary", maxspeed: "50" }),

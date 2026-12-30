@@ -1,5 +1,5 @@
 /**
- * Kurze Wegzeit auf Kachel und Anbieterzeile (Plan 0095, E11): „25 Min.“, mit dem Auto mit Symbol, bei „Beides“ zwei
+ * Kurze Wegzeit auf Kachel und Anbieterzeile (Plan 0096, E11): „25 Min.“, mit dem Auto mit Symbol, bei „Beides“ zwei
  * Zeiten. Jede Zeit ist ein Segment, das nicht umbricht; dazwischen darf die Zeile brechen. Keine Logik außer den
  * Teilen aus `reachTimes`.
  */

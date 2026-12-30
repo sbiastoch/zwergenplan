@@ -16,7 +16,7 @@ const KEYS = {
   theme: "zwergenplan.darstellung",
   originDistrict: "zwergenplan.entfernung-ab",
   originPoint: "zwergenplan.startpunkt",
-  /** „auto“ oder „beides“; ohne Eintrag Bus & Bahn (Plan 0095, E9) */
+  /** „auto“ oder „beides“; ohne Eintrag Bus & Bahn (Plan 0096, E9) */
   travel: "zwergenplan.unterwegs",
   onboarding: "zwergenplan.einfuehrung",
   /** gewählte Stadt und ihr Netz (Plan 0078, E4); das Netz liest auch das Inline-Skript in index.html */
@@ -133,7 +133,7 @@ export function saveTheme(choice: ThemeChoice): void {
 }
 
 /**
- * Verkehrsmittel für die Wegzeit (Plan 0095, E9): nur auf dem Gerät, nie in der URL oder in einem Request; allein der
+ * Verkehrsmittel für die Wegzeit (Plan 0096, E9): nur auf dem Gerät, nie in der URL oder in einem Request; allein der
  * Routen-Link zu Google Maps nennt es, auf Tipp (ADR 0061, Punkt 6). Ohne Eintrag gilt Bus & Bahn.
  */
 export function loadTravel(): TravelMode {

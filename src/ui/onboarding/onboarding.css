@@ -48,7 +48,7 @@
     border-bottom: 3px solid #13212e;
     border-radius: 0 0 50% 50% / 0 0 34px 34px;
   }
-  /* Der Umschalter „Unterwegs mit“ braucht 64 px (Plan 0095, E10): um so viel kleiner, damit „Weiter“ im Bild bleibt */
+  /* Der Umschalter „Unterwegs mit“ braucht 64 px (Plan 0096, E10): um so viel kleiner, damit „Weiter“ im Bild bleibt */
   .onb-k-weg .onb-stage {
     height: clamp(180px, 34dvh, 254px);
   }

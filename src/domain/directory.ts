@@ -178,7 +178,7 @@ export function hasOffersOutside(own: readonly SiteOffer[], visible: readonly Si
 }
 
 /**
- * Angebot an der Adresse eines Katalog-Orts (Plan 0095, E14): Der Ort im Sheet trägt keine Lage, die Wegzeit dorthin
+ * Angebot an der Adresse eines Katalog-Orts (Plan 0096, E14): Der Ort im Sheet trägt keine Lage, die Wegzeit dorthin
  * kennt nur ein Angebot. `undefined`, wenn dort gerade keins stattfindet.
  */
 export const offerAt = (own: readonly SiteOffer[], address: string): SiteOffer | undefined =>

@@ -55,7 +55,7 @@ export const TRANSFER_PENALTY_MINUTES = 10;
 export const TRANSIT_RULE = `Geschätzte Wegzeit mit Bus & Bahn oder zu Fuß für einen Dienstagvormittag, inklusive Warten. Direktverbindungen gehen vor, ein Umstieg nur, wenn er mindestens ${TRANSFER_PENALTY_MINUTES} Min. spart; mehr als einen Umstieg gibt es nicht, dann lieber zu Fuß (bis ${String(ACCESS_METERS / 1000).replace(".", ",")} km zum und vom Halt). Genannt sind die Linien der häufigsten Verbindung.`;
 
 const FLAT_PARKING = `${PARKING_MINUTES} Min. fürs Parken`;
-/** Erklärung je Verkehrsmittel (Plan 0095, E15) */
+/** Erklärung je Verkehrsmittel (Plan 0096, E15) */
 const RULES: Record<TravelMode, string> = {
   oepnv: TRANSIT_RULE,
   auto: `Geschätzte Zeit mit dem Auto an einem Vormittag unter der Woche, inklusive ${FLAT_PARKING} und den Weg zur Tür. Aktuelle Staus kennen wir nicht. Ist es zu Fuß schneller, zeigen wir das.`,
@@ -167,11 +167,11 @@ export function decodeTransitLines(file: TransitLinesFile, table: TransitTable):
   return { names, first, second };
 }
 
-/** Formatversion von `auto.json` (Plan 0095, E5) */
+/** Formatversion von `auto.json` (Plan 0096, E5) */
 const DRIVE_TABLE_VERSION = 1;
 
 /**
- * Prüft und dekodiert `auto.json` gegen die Datei der Tabelle, zu der sie gehört (Plan 0095, E8): Version, Kennung,
+ * Prüft und dekodiert `auto.json` gegen die Datei der Tabelle, zu der sie gehört (Plan 0096, E8): Version, Kennung,
  * Zahl der Zellen, Werte. `undefined`, wenn etwas nicht passt. Ohne Zod wie die Tabelle.
  */
 export function decodeDriveTable(file: DriveTableFile, table: TransitTableFile): Uint8Array | undefined {
@@ -299,13 +299,13 @@ export function transitReach(table: TransitTable, origin: Origin, lines?: Transi
   }
 }
 
-/** So viele Haltbereiche mitteln die Fahrzeit ab einem Punkt dazwischen (Plan 0095, E6) */
+/** So viele Haltbereiche mitteln die Fahrzeit ab einem Punkt dazwischen (Plan 0096, E6) */
 const DRIVE_ROWS = 3;
 /** Glättet das Gewicht 1 / Abstand, sonst zählte ein Halt direkt am Startpunkt allein */
 const DRIVE_SMOOTH_METERS = 50;
 
 /**
- * Wegzeit mit dem Auto ab `origin` (Plan 0095, E6): Mittel der nächsten Zeilen, nach Abstand gewichtet, plus Parken;
+ * Wegzeit mit dem Auto ab `origin` (Plan 0096, E6): Mittel der nächsten Zeilen, nach Abstand gewichtet, plus Parken;
  * zu Fuß, wenn das höchstens so lange dauert. Zeilen ohne Angabe zählen nicht mit. `undefined` außerhalb des
  * Stadtgebiets, wie bei `transitReach`.
  */
@@ -347,7 +347,7 @@ export function driveReach(
   };
 }
 
-/** Wegzeit ab `origin` mit dem gewählten Verkehrsmittel (Plan 0095, E7); ohne `drive` nur mit Bus & Bahn */
+/** Wegzeit ab `origin` mit dem gewählten Verkehrsmittel (Plan 0096, E7); ohne `drive` nur mit Bus & Bahn */
 export function wayReach(
   table: TransitTable,
   origin: Origin,

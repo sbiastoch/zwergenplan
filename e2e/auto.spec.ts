@@ -1,5 +1,5 @@
 /**
- * Wegzeit mit dem Auto (Plan 0095): Umschalter „Unterwegs mit“ in Kind-Sheet, Filter und Onboarding, Zeiten, Filter,
+ * Wegzeit mit dem Auto (Plan 0096): Umschalter „Unterwegs mit“ in Kind-Sheet, Filter und Onboarding, Zeiten, Filter,
  * Sortierung und Links je Verkehrsmittel, Rückfall ohne auto.json, Privatsphäre. Fixtures, Uhr Mo 5.10.2026 12:00.
  *
  * Autozeit ab Gostenhof (49,448 / 11,058) aus tests/fixtures/oepnv/strassen.json, von Hand nachgerechnet (Zellen in

@@ -42,7 +42,7 @@ export function mapsDestination(address: string): string {
 export type RouteMode = "oepnv" | "auto";
 
 /**
- * Verkehrsmittel eines einzelnen Routen-Links (Plan 0095, E14): das gewählte, bei „Beides“ das schnellere. Ohne bekannte
+ * Verkehrsmittel eines einzelnen Routen-Links (Plan 0096, E14): das gewählte, bei „Beides“ das schnellere. Ohne bekannte
  * Zeit Bus & Bahn.
  */
 export function routeMode(travel: TravelMode, reach: Reach | undefined): RouteMode {
@@ -50,7 +50,7 @@ export function routeMode(travel: TravelMode, reach: Reach | undefined): RouteMo
   return reach?.kind === "beides" && reach.auto.minutes < reach.oepnv.minutes ? "auto" : "oepnv";
 }
 
-/** `https://www.google.com/maps/dir/?api=1&destination=…&travelmode=transit` bzw. `driving` (E1; Plan 0095, E14) */
+/** `https://www.google.com/maps/dir/?api=1&destination=…&travelmode=transit` bzw. `driving` (E1; Plan 0096, E14) */
 export function mapsDirectionsUrl(address: string, mode: RouteMode): string {
   const travelmode = mode === "auto" ? "driving" : "transit";
   const query = new URLSearchParams({ api: "1", destination: mapsDestination(address), travelmode });

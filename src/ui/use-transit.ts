@@ -2,7 +2,7 @@
  * Wegzeit-Tabelle: Laden und Modus der Anzeige (Plan 0009, E9–E11; ADR 0011). Kern ist ein reiner Reducer
  * (wie origin-state.ts): Geladen wird nur auf `want()` (Kind-Sheet, Karte, „Nochmal laden“) oder beim Start mit
  * gespeichertem Startpunkt (ADR 0017), höchstens einmal je Sitzung. Die Wahl eines Startpunkts löst nie einen
- * Request aus, die des Verkehrsmittels auch nicht (Plan 0095, E8): Beides geht nur in `resolveReach` ein, nie in den
+ * Request aus, die des Verkehrsmittels auch nicht (Plan 0096, E8): Beides geht nur in `resolveReach` ein, nie in den
  * Ladezustand.
  */
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -47,7 +47,7 @@ async function loadLogic(): Promise<TransitLogic> {
 
 /** Was die Anzeige je Startpunkt zeigt (E11). Ohne Startpunkt gibt es keinen Modus. */
 export type ReachMode =
-  /** `driveMissing`: „Beides“ ohne Autozeiten, es zählen nur Bus & Bahn (Plan 0095, E8) */
+  /** `driveMissing`: „Beides“ ohne Autozeiten, es zählen nur Bus & Bahn (Plan 0096, E8) */
   | { kind: "wegzeit"; travel: TravelMode; driveMissing?: true }
   /** Platzhalter, weder Luftlinie noch Wegzeit (M7) */
   | { kind: "laedt" }
@@ -63,7 +63,7 @@ export type TransitState =
   | { kind: "laedt"; attempt: number; retry: boolean }
   /**
    * `lines`: Linien-Datei, sobald sie da ist (Plan 0012, E9); sie kommt nach der Tabelle oder gar nicht.
-   * `drive`: Autozeiten (Plan 0095, E8); fehlt = unterwegs, `null` = gescheitert oder passt nicht zur Tabelle.
+   * `drive`: Autozeiten (Plan 0096, E8); fehlt = unterwegs, `null` = gescheitert oder passt nicht zur Tabelle.
    * `refresh`: lädt nach einem Frische-Anlass oder für fehlende Autozeiten neu (Plan 0011, E4a); bis dahin gelten die
    * alte Tabelle, ihre Linien und Autozeiten.
    */
@@ -87,7 +87,7 @@ export type TransitAction =
   | { type: "stale"; attempt: number }
   /** Linien angekommen (Plan 0012, E9): nur für die fertige Tabelle desselben Versuchs */
   | { type: "lines"; attempt: number; lines: TransitLinesFile }
-  /** Autozeiten angekommen (Plan 0095, E8), `null`: gescheitert oder passen nicht */
+  /** Autozeiten angekommen (Plan 0096, E8), `null`: gescheitert oder passen nicht */
   | { type: "drive"; attempt: number; drive: Uint8Array | null }
   /** Frische-Anlass (Plan 0011, E4a): eine fertige Tabelle neu laden, am HTTP-Cache vorbei */
   | { type: "refresh" };
@@ -109,7 +109,7 @@ export function transitReducer(state: TransitState, action: TransitAction): Tran
   switch (action.type) {
     case "want":
       if (state.kind === "bereit" && state.drive === null) {
-        // Autozeiten fehlen (Plan 0095, E8): alles neu laden, sonst passten sie womöglich nicht zur alten Tabelle. Vom
+        // Autozeiten fehlen (Plan 0096, E8): alles neu laden, sonst passten sie womöglich nicht zur alten Tabelle. Vom
         // Knopf aus gelten sie bis dahin als unterwegs.
         const { drive: _missing, ...rest } = state;
         const next = action.retry ? rest : state;
@@ -173,7 +173,7 @@ export function reloadAfterRetry(retry: boolean, load: { chunk: ChunkOutcome; fi
  * **ohne** `isLive`. Der Effekt ist nach `loaded` schon abgeräumt (`attempt` wird 0), sie kommen später; geschützt
  * wird allein über den Reducer (nur „bereit“, gleicher Versuch).
  *
- * Beim Neuladen (`outdated` gesetzt; Plan 0095, E8) wartet `loaded` auf die Autozeiten, sonst verschwänden die alten
+ * Beim Neuladen (`outdated` gesetzt; Plan 0096, E8) wartet `loaded` auf die Autozeiten, sonst verschwänden die alten
  * kurz und die Liste spränge. Passt die alte Tabelle nicht mehr zu den Orten der Seite (`outdated` erfüllt sich), kommt
  * die neue sofort.
  */
@@ -240,7 +240,7 @@ export function decodeLinesFor(
 
 /**
  * Modus und Entfernung je Lage (E11). Je Startpunkt ist alles eine Art: Wegzeit oder Luftlinie. Ohne Autozeiten fällt
- * „Auto“ auf die Luftlinie zurück, „Beides“ auf Bus & Bahn; Bus & Bahn wartet nie auf sie (Plan 0095, E8).
+ * „Auto“ auf die Luftlinie zurück, „Beides“ auf Bus & Bahn; Bus & Bahn wartet nie auf sie (Plan 0096, E8).
  */
 export function resolveReach(
   state: TransitState,
@@ -281,7 +281,7 @@ export interface TransitApi {
   reach: ReachFn | undefined;
   /** Namensnennung aus `wegzeit.json` (E3), sobald die Tabelle passt */
   source: TransitSource | undefined;
-  /** gewähltes Verkehrsmittel (Plan 0095, E9), gilt auch ohne Startpunkt für die Routen-Links */
+  /** gewähltes Verkehrsmittel (Plan 0096, E9), gilt auch ohne Startpunkt für die Routen-Links */
   travel: TravelMode;
   /** speichert die Wahl; löst nie einen Request aus */
   setTravel: (travel: TravelMode) => void;

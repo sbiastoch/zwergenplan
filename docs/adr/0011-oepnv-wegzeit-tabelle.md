@@ -18,7 +18,7 @@ Status: angenommen (2026-10-05), Umsetzung mit Plan 0009. Ersetzt Teile von ADR 
 
 **Geändert durch ADR 0056 (Plan 0085):** Punkt 4: Den Feed lädt einmal im Monat der Workflow `fahrplan.yml`, nicht mehr nur ein Lauf von Hand; Build, CI und Nachtlauf laden weiter keinen. Konsequenzen: Die Warnung kommt erst 35 Tage nach dem Ablauf.
 
-**Ergänzt durch ADR 0061 (Plan 0095):** Wegzeit auch mit dem Auto, aus einem Straßenauszug von OpenStreetMap. `auto.json` hat die Zeilen und Spalten dieser Tabelle und lädt mit ihr (Punkt 6), bei jeder Wahl gleich.
+**Ergänzt durch ADR 0061 (Plan 0096):** Wegzeit auch mit dem Auto, aus einem Straßenauszug von OpenStreetMap. `auto.json` hat die Zeilen und Spalten dieser Tabelle und lädt mit ihr (Punkt 6), bei jeder Wahl gleich.
 
 ## Kontext
 

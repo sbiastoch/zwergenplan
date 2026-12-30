@@ -364,7 +364,7 @@ describe("Linien (Plan 0012, E9, S2)", () => {
   });
 });
 
-describe("Autozeiten (Plan 0095, E8)", () => {
+describe("Autozeiten (Plan 0096, E8)", () => {
   const table = decodeFor(FILE, logic, KEYS);
   const DRIVE_FILE: DriveTableFile = {
     version: 1,
@@ -420,11 +420,11 @@ describe("Autozeiten (Plan 0095, E8)", () => {
     expect(mode(state, "beides")).toEqual({ kind: "wegzeit", travel: "beides", driveMissing: true });
     expect(resolveReach(state, table, GOSTENHOF, "beides").reach?.(BEISPIELHOF).kind).toBe("oepnv");
     expect(mode(state, "oepnv")).toEqual(WEGZEIT);
-    // außerhalb des Stadtgebiets ist das der Grund, „Nochmal laden“ hülfe nicht (Arch-Review 0095, m4)
+    // außerhalb des Stadtgebiets ist das der Grund, „Nochmal laden“ hülfe nicht (Arch-Review 0096, m4)
     expect(mode(state, "auto", FERN)).toEqual({ kind: "luftlinie", reason: "ausserhalb" });
   });
 
-  it("scheitern beim Auffrischen nur die Autozeiten, gelten die alten, solange die Tabelle gleich ist (Arch-Review 0095, m1)", () => {
+  it("scheitern beim Auffrischen nur die Autozeiten, gelten die alten, solange die Tabelle gleich ist (Arch-Review 0096, m1)", () => {
     const refreshing = transitReducer(withDrive(), { type: "refresh" });
     const loaded = (file: TransitTableFile) =>
       transitReducer(refreshing, { type: "loaded", attempt: 2, file, logic, drive: null });

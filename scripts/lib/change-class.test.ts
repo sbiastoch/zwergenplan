@@ -56,7 +56,7 @@ describe("isDataPath: Positivliste der Daten (Plan 0067, E1)", () => {
     // schreibt der Monatslauf (Plan 0085, E4; ADR 0056)
     "data/oepnv/fahrplan.json",
     "data/netze/vrr/fahrplan.json",
-    // Straßen für die Wegzeit mit dem Auto (Plan 0095, E17)
+    // Straßen für die Wegzeit mit dem Auto (Plan 0096, E17)
     "data/oepnv/strassen.json",
     "data/netze/vrr/strassen.json",
     "data/raw/fbs-nuernberg.json",

@@ -41,7 +41,7 @@ async function withGostenhof(page: Page) {
   await expect(page.locator(".meta .dist").first()).toHaveText(/ Min\.$/);
 }
 
-/** Verkehrsmittel vor dem Laden gemerkt (Plan 0095, E9), Startpunkt Gostenhof, alle Zeiten da */
+/** Verkehrsmittel vor dem Laden gemerkt (Plan 0096, E9), Startpunkt Gostenhof, alle Zeiten da */
 async function withTravel(page: Page, travel: "auto" | "beides", path = "./") {
   await page.evaluate((value) => {
     localStorage.setItem("zwergenplan.entfernung-ab", "gostenhof");
@@ -488,7 +488,7 @@ const VIEWS: Record<string, (page: Page) => Promise<void>> = {
       .click();
     await expect(page.getByRole("dialog", { name: "Wege ab Gostenhof" }).locator(".ways li")).toHaveCount(2);
   },
-  // Plan 0095, E10 bis E13: zwei Zeiten je Kachel, Umschalter in Filter und Kind-Sheet, Sheet mit zwei Abschnitten und
+  // Plan 0096, E10 bis E13: zwei Zeiten je Kachel, Umschalter in Filter und Kind-Sheet, Sheet mit zwei Abschnitten und
   // zwei Maps-Knöpfen. Musikgarten: 30 Min. mit Bus & Bahn, 15 mit dem Auto (nachgerechnet in auto.spec.ts)
   "entdecken-auto": (page) => withTravel(page, "auto"),
   "entdecken-beides": (page) => withTravel(page, "beides"),
