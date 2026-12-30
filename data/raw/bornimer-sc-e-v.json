@@ -1,0 +1,365 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.bornimer-sc.de/eltern-kind-sport/": {
+   "events": [
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v-in-der-feldmark-28",
+     "title": "Eltern-Kind-Sport 1,5–3 Jahre, Montag 16:00 (Grundschule Golm)",
+     "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v-karl-foerster-schule",
+     "title": "Eltern-Kind-Sport 1,5–3 Jahre, Montag 16:00 (Karl-Förster-Schule)",
+     "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Keine Platzangabe; Probestunde vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v",
+     "title": "Eltern-Kind-Sport 1,5–3 Jahre, Mittwoch 15:15 (Trainingszentrum Bornim)",
+     "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:15",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v-konrad-zuse-ring-4",
+     "title": "Eltern-Kind-Sport 1,5–3 Jahre, Donnerstag 16:00 (Kita am Jungfernsee)",
+     "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v",
+     "title": "Eltern-Kind-Sport 1,5–3 Jahre, Samstag 09:30 (Trainingszentrum Bornim)",
+     "summary": "Bewegungsgruppe für Kinder von 1,5 bis 3 Jahren mit einem Elternteil: Parcours, Spiele und erste Ballaktionen, dazu Eltern-Fitness, bei der die Kinder mitmachen. Einstieg jederzeit möglich, vorher kurz melden.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "sourceUrl": "https://www.bornimer-sc.de/eltern-kind-sport/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze laut Kursplan; Probestunde vorab vereinbaren"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:30",
+      "from": "2027-01-02"
+     }
+    }
+   ],
+   "inputHash": "8f909db3cf1fd2f61835e031738a5431e6b17853c39d299ace94062476e4b96f",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "340d8472b668d48a",
+    "lines": "JaMHpGwB7KFT57HkTYAiP9SDlNpxkbmt26t98ANvf3uGpC0dLUbOspBSkCwlKIIa9QlNpxkbmt26t98ANvf3uGpC0dLUbOspBSkCwlKIIa9QFtyteIapPq74mt26t9Ur3-uEaqP4EnqgWJLh_nhwzRw3g7cUFjkQum57lnZAzbTuKu0f6VteFL5fiVzbTuKuqcLpNOCOJBKUQJWFE_L_a4WZMaxaC--7AJm6twP8auDvrLxAKLrJp9SCuY4WKO6AsydPJJMf6ZurZAMPslkSS28hGf9WiC18DvrLxASCuY4WKO6AsydPJJMf6ZurZAMPslkS9_DQ-iwuECyhaHsPS0dsk60VDvrLxAKLrJp9SCuY4WKO6AsydPJJMfAmrej4MPslkSFr-g1D9WiC18sVxNqoDvrLxAKLrJp9SCuY4WKO6AsydPJJMf6ZurZAMPslkSzo5XCo9WiC18WBXd8faHsPS0fCKq2CDvrLxAKLrJp9SCuY4WKO6AsydPJJMfLmfv8dMPslkSFr-g1D9WiC181c1V8dS28hGfV7QX749_DQ-iPmsgCEzo5XCoYTOw8_Fr-g1DfXHjLCUfANc1u9nuQlFfG511a_RYLqtYwlo1RscXZ7GYa3mUFMW7t2EyczRA-5SArnTq4PnZLns4mQGCyBeCkKnuEU7HyZT1hVLMnpYZrL4mIfJLtARmzojOSpBRGBLLtRSPCG_bL-ELaV9a------xnwEdae-dc7XOc09Mmtb9hbtFklbV6jbce0o7SdXw4sY6T9TnnQH6xqkaUqMjbce0o",
+    "days": "39,56,58,68,78,80",
+    "at": [
+     "22-24,39-48,114",
+     "22-24,39,49-55,114",
+     "22-24,58-67,114",
+     "22-24,68-77,114",
+     "22-24,80-89,114"
+    ],
+    "other": {
+     "kein-kinderangebot": "56-57,78-79"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://www.bornimer-sc.de/schnupperkurse-potsdam/": {
+   "events": [
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v-in-der-feldmark-28",
+     "title": "Eltern Kind Sport 1,5–3 Jahre, Montag 16:00 Uhr (Golm)",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
+     "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-04T00:00"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "16:00",
+      "from": "2027-01-25",
+      "until": "2027-02-27"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v",
+     "title": "Eltern Kind Sport 1,5–3 Jahre, Mittwoch 15:15 Uhr (Bornim)",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
+     "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-04T00:00"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:15",
+      "from": "2027-01-27",
+      "until": "2027-02-27"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v-konrad-zuse-ring-4",
+     "title": "Eltern Kind Sport 1,5–3 Jahre, Donnerstag 16:00 Uhr (Kita am Jungfernsee)",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
+     "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-04T00:00"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "from": "2027-01-28",
+      "until": "2027-02-27"
+     }
+    },
+    {
+     "providerId": "bornimer-sc-e-v",
+     "venueId": "bornimer-sc-e-v",
+     "title": "Eltern Kind Sport 1,5–3 Jahre, Samstag 9:30 Uhr (Bornim)",
+     "summary": "Gemeinsames Bewegen für Eltern mit Kind von etwa 1,5 bis 3 Jahren. Fünf Wochen zum Ausprobieren, Einstieg in der ersten oder zweiten Woche möglich; danach kann man Mitglied werden.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "40 € einmalig (Schnupperkurs, 5 Wochen)",
+     "url": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "sourceUrl": "https://www.bornimer-sc.de/schnupperkurse-potsdam/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 18,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Schnuppern möglich; Anmeldung über den Chat Bornie ab 04.01.2027"
+     },
+     "registrationWindow": {
+      "opens": "2027-01-04T00:00"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:30",
+      "from": "2027-01-30",
+      "until": "2027-02-27"
+     }
+    }
+   ],
+   "inputHash": "dae3f00410a63b100cd75a1954a47504326c099e772e0c1b66fbdfb9906f2a7e",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "340d8472b668d48a",
+    "lines": "Sk-o9XwB7KFTuhgaTNAiP9SDH851qVwUmsGXWfa8P58tXqBNI92ax4xqtIL1OA3EjMklRnqMB0dxg7oRhvy6a4ayc_h5P7_UTep-H-YdOEkKQtgjjM1HNeOinPTRRkjl0idlTgdAhWHWrUZU0k7kSNK6a8Z3SVUqomSCuY4WXuBAQlb285AP6qGuv9xj9FrzzvgIZLFNX8VLvAtQG7mt26t9RxkeFybr5RVo2LjXQUBRPAPit95LxBVpgpfAezq_JPkLbZ3GbuDNel3BT6MClw0Y2YpZC9aPA7FdgWqcLpNOCOJBKUQJWFE_L_a4WZMaxaC-muyaAC-7AJm66jPtIILF85dQt9Y7NVtwP8autwP8au3Rm9B7B0PXlGDvrLxAv81v4iSCuY4WKO6AsydPJJMf6ZurZAMPslkSS28hGf9WiC182bHhPz8Be8xNv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSPNcLDl9WiC18RpmOvUv81v4iSCuY4WpDVsXNdPJJMf6ZurZAMPslkSEQOszi9WiC18nUzPSIv81v4iSCuY4Wl5h7GMdPJJMfUwwOdPMPslkSEQOszi9WiC18DgGdtxv81v4iSCuY4WvJxOFldPJJMfUwwOdPMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSPNcLDl9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMfUwwOdPMPslkS2YJqhz9WiC18fPrbj9v81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkS9_DQ-i9WiC18dowiT_v81v4iSCuY4Wzkhft_dPJJMftd4Ru_MPslkSS28hGf9WiC18dowiT_v81v4iSCuY4Wzkhft_dPJJMftd4Ru_MPslkS2YJqhz9WiC18dwx54Tv81v4iSCuY4WW9J3iUdPJJMftd4Ru_MPslkSFr-g1D_O75K-v81v4iSCuY4Wk98KJ-dPJJMfo94QtLMPslkSFr-g1D9WiC18pSLAXlv81v4iSCuY4WoSDOR0dPJJMfbcsKk4MPslkSEQOszi9WiC18JFD-HCv81v4iSCuY4Wt23qCtdPJJMfIpHe0uMPslkS2YJqhz9WiC18wuECyhwuECyh69LodKB0PXlG07WftUv81v4iSCuY4WDCsPZvdPJJMf7UEkg3MPslkSFr-g1D9WiC18se3Ijuv81v4iSCuY4W_P8O9ZdPJJMftN56vNMPslkSPNcLDl9WiC182bHhPzwVlro1v81v4iSCuY4WKxGPCZdPJJMf6ZurZAMPslkSPMq8gQ9WiC18fNpKnRv81v4iSCuY4WvJxOFldPJJMf6ZurZAMPslkSPNcLDl9WiC18mbFJSLv81v4iSCuY4WSABZP8dPJJMf6ZurZAMPslkSEQOszi9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkS9_DQ-i9WiC18RpmOvUv81v4iSCuY4WpDVsXNdPJJMf6ZurZAMPslkSFr-g1D9WiC182bHhPzt50kfwv81v4iSCuY4WSABZP8dPJJMfUwwOdPMPslkSPMq8gQ9WiC18nUzPSIv81v4iSCuY4Wl5h7GMdPJJMfUwwOdPMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSS28hGf9WiC18G1hxgCv81v4iSCuY4W_P8O9ZdPJJMfUwwOdPMPslkS9_DQ-i9WiC18m60nNKv81v4iSCuY4W2wij6FdPJJMflDk4lJMPslkS2YJqhz9WiC182bHhPzmxxQ1ov81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkSPMq8gQ9WiC18JFD-HCv81v4iSCuY4Wt23qCtdPJJMftd4Ru_MPslkSFr-g1D9WiC18gQ35Qgv81v4iSCuY4Wzkhft_dPJJMftd4Ru_MPslkS9_DQ-i9WiC18ugXKb8v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkS9_DQ-i9WiC18dsk60Vdsk60VNzBO4FB0PXlGt9q_qrv81v4iSCuY4WoSDOR0dPJJMfEwP_39MPslkSFr-g1D9WiC182bHhPz07WftUv81v4iSCuY4WDCsPZvdPJJMf7UEkg3MPslkSFr-g1D9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMfNYEjnrMPslkSPNcLDl9WiC182bHhPzvxB-Kwv81v4iSCuY4WKxGPCZdPJJMftN56vNMPslkSEQOszi9WiC18DvrLxAv81v4iSCuY4WKO6AsydPJJMfAmrej4MPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfzgtyCQMPslkSRTkxoi9WiC18orYUaev81v4iSCuY4WnWWkuxdPJJMf6ZurZAMPslkS9_DQ-i9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMf6ZurZAMPslkS2YJqhz9WiC182bHhPzneC2Pxv81v4iSCuY4WSABZP8dPJJMf6ZurZAMPslkSEQOszi9WiC18WBFG9Lv81v4iSCuY4WKxGPCZdPJJMfqQ9F9KMPslkSzo5XCo9WiC182oF1FWv81v4iSCuY4WSABZP8dPJJMfUwwOdPMPslkSS28hGf9WiC185q40wdv81v4iSCuY4WGEP2NtdPJJMfUwwOdPMPslkS2YJqhz9WiC18r2dWUqv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSFr-g1D9WiC18Htx3c8v81v4iSCuY4W_P8O9ZdPJJMfUwwOdPMPslkSdJ8HXl9WiC182oF1FWv81v4iSCuY4WSABZP8dPJJMflDk4lJMPslkSzo5XCo9WiC182bHhPzWz7jrNv81v4iSCuY4Wt23qCtdPJJMftd4Ru_MPslkSFr-g1D9WiC18CpWe_6v81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkSS28hGf9WiC18KUVq7Cv81v4iSCuY4WV6oMvrdPJJMftd4Ru_MPslkS9_DQ-i9WiC18Lz3NXzv81v4iSCuY4WiFaJhndPJJMftd4Ru_MPslkS9_DQ-i2bHhPzeP_uI-v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkS9_DQ-i9WiC18-iTqbav81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkSFr-g1D9WiC18lgsy6Nv81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkSdJ8HXl9WiC18sVxNqosVxNqo62StiOB0PXlGvbMiQyv81v4iSCuY4WKxGPCZdPJJMftN56vNMPslkSFr-g1D9WiC18iEqlw2v81v4iSCuY4WvJxOFldPJJMfKeTmSPMPslkSPNcLDl9WiC18DvrLxAv81v4iSCuY4WKO6AsydPJJMf6ZurZAMPslkSzo5XCo9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18onn6x2v81v4iSCuY4WdI3EocdPJJMf6ZurZAMPslkS9_DQ-i9WiC18s6zJFMv81v4iSCuY4WSABZP8dPJJMf6ZurZAMPslkSEQOszi9WiC18Knpv5rv81v4iSCuY4WUWD75wdPJJMfUwwOdPMPslkSS28hGf9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMfUwwOdPMPslkSzo5XCo9WiC18TdYzxWv81v4iSCuY4WJUVKMsdPJJMfUwwOdPMPslkSEQOszi9WiC18Febu9fv81v4iSCuY4WTMdhmLdPJJMfUwwOdPMPslkSFr-g1D9WiC1803llPxv81v4iSCuY4WoSDOR0dPJJMfUwwOdPMPslkS2YJqhz9WiC18KUVq7Cv81v4iSCuY4WV6oMvrdPJJMftd4Ru_MPslkSS28hGf9WiC187kAvMZv81v4iSCuY4WJUVKMsdPJJMftd4Ru_MPslkSEQOszi9WiC182bHhPzWHhVGiv81v4iSCuY4W8VxZXrdPJJMftd4Ru_MPslkSFr-g1D9WiC18ugXKb8v81v4iSCuY4WoSDOR0dPJJMftd4Ru_MPslkS2YJqhz9WiC182bHhPzWz7jrNv81v4iSCuY4Wt23qCtdPJJMfo94QtLMPslkSS28hGf9WiC18bdxDp4v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkSFr-g1D9WiC18WBXd8fWBXd8fRv5r4fB0PXlG07WftUv81v4iSCuY4WDCsPZvdPJJMf7UEkg3MPslkSEQOszi9WiC18V0GAg_v81v4iSCuY4WTMdhmLdPJJMffuPx2fMPslkSdJ8HXl9WiC18sCLTkCv81v4iSCuY4WvJxOFldPJJMfCSzzWVMPslkSdJ8HXl9WiC182bHhPzKnpv5rv81v4iSCuY4WUWD75wdPJJMf6ZurZAMPslkS9_DQ-i9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf6ZurZAMPslkSFr-g1D9WiC18nsoMd8v81v4iSCuY4WUWD75wdPJJMfUwwOdPMPslkS9_DQ-iKUVq7Cv81v4iSCuY4WV6oMvrdPJJMftd4Ru_MPslkS9_DQ-i9WiC18Lz3NXzv81v4iSCuY4W5EePGBdPJJMftd4Ru_MPslkS9_DQ-i2bHhPzeP_uI-v81v4iSCuY4WoSDOR0dPJJMfo94QtLMPslkS9_DQ-i9WiC18fCKq2CfCKq2C0-y2cEB0PXlGDvrLxAv81v4iSCuY4WKO6AsydPJJMfLmfv8dMPslkSFr-g1D9WiC18rhfXJUv81v4iSCuY4WdZ3oiLdPJJMf633-wRMPslkSFr-g1D9WiC18y3lwTsFBdKhfRxBfwaOA3EjM8k8YwE1c1V8d-EjyApIL4KT-Fr-g1DFTaXfuKEGbRGMs-Ti6IL4KT-EQOsziLI3Ff0KEGbRGMs-Ti62YJqhz3ILROsKEGbRGMs-Ti69_DQ-ifG81Gi7BZtB0KEGbRGMs-Ti6S28hGfySeIb_KEGbRGMs-Ti6dJ8HXlPpBhFKKEGbRGMs-Ti6PNcLDliEzrJJKEGbRGMs-Ti6PMq8gQVd35UfKEGbRGMs-Ti6pf1nzplVi3cIKEGbRGMs-Ti6RTkxoiCCgTgqKEGbRGMs-Ti6ZQKSPs3O9E_9KEGbRGMs-Ti6PQK_cSuGtvNCKEGbRGMs-Ti6yiaVkNOT2NaCFb18P71Z7O0dxMyQ7TSSNAUablPqmWKQyd2oKoabifgd9ZR1mopa0Nfv9pW2UXJo5GzZNFPpC0-UUwhXfhsGPKxWs67oRi_7Ba5oIT3SKH7ndATx3dhUG1N8CUsvE1uC8gBwgDmDFGpfSlU2VYHnLM1Z7O0dcWVBU0QSunAjGcxy78V_QU2FqI0sck9mgYMzxmRxXJ5q3MD9NtzX2TletcWsjveO24whv2AcfzGcesQw7K5JZjZk6j1Z7O0dn04ql7IbS1jYriUgUBldMwdWbbmucuqUqdOOuTfme21Z7O0dmkxg4ovLP9QSGZKEtynVQPrHzbTuKuUfANc1u9nuQlDcdFsHOA3EjMdRjtKDwhv2AcbMxqwqELaV9a------xnwEdae-dc7XOc09Mmtb9hbtFklbV6jbce0o7SdXw4FBdKhfSmvwxUqkaUqMjbce0o",
+    "days": "60-61,199-200,350-351,565-566,724-725,809-810",
+    "at": [
+     "5,7-8,14,60-61,64-72,832,891-894,919,922,942-943,948,962",
+     "5,7-8,14,350-351,392-400,832,891-894,919,922,942-943,948,962",
+     "5,7-8,14,565-566,587-595,832,891-894,919,922,942-943,948,962",
+     "5,7-8,14,809-810,813-821,832,891-894,919,922,942-943,948,962"
+    ],
+    "other": {
+     "ab-3": "73-189,212-322,332-349,352-362,373-391,401-500,511-536,547-564,567-586,596-704,715-723,737-798,822-830",
+     "ohne-kind": "190-211,323-331,363-372,501-510,537-546,705-714,724-736,799-808"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}

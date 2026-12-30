@@ -1,0 +1,285 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27": {
+   "events": [
+    {
+     "providerId": "turnflummis-potsdam",
+     "venueId": "turnflummis-potsdam",
+     "title": "S1 MINIsport (10–30 Monate), Samstag",
+     "summary": "Gemeinsames Turnen für Kleinkinder mit einer Begleitperson. Die Anmeldung garantiert keinen Platz; Plätze werden nach Eingang vergeben.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "79,- €",
+     "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
+     "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 10,
+      "maxMonths": 30
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze laut Seite; Anmeldung über die Seite, Platzvergabe nach Eingang (first-come-first-served)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-09T09:00",
+        "end": "2027-01-09T09:45"
+       },
+       {
+        "start": "2027-01-16T09:00",
+        "end": "2027-01-16T09:45"
+       },
+       {
+        "start": "2027-01-23T09:00",
+        "end": "2027-01-23T09:45"
+       },
+       {
+        "start": "2027-01-30T09:00",
+        "end": "2027-01-30T09:45"
+       },
+       {
+        "start": "2027-02-06T09:00",
+        "end": "2027-02-06T09:45"
+       }
+      ]
+     }
+    },
+    {
+     "providerId": "turnflummis-potsdam",
+     "venueId": "turnflummis-potsdam",
+     "title": "M2 KINDERsport (2–3 Jahre), Mittwoch",
+     "summary": "Gemeinsames Turnen für Kinder von zwei bis drei Jahren mit einer Begleitperson. Die Anmeldung garantiert keinen Platz; Plätze werden nach Eingang vergeben.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "79,- €",
+     "url": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
+     "sourceUrl": "https://www.turnflummis-potsdam.de/eltern-kind-sport-w26-27",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "frei",
+      "note": "Freie Plätze laut Seite; Anmeldung über die Seite, Platzvergabe nach Eingang (first-come-first-served)"
+     },
+     "schedule": {
+      "kind": "dates",
+      "dates": [
+       {
+        "start": "2027-01-06T15:40",
+        "end": "2027-01-06T16:25"
+       },
+       {
+        "start": "2027-01-13T15:40",
+        "end": "2027-01-13T16:25"
+       },
+       {
+        "start": "2027-01-20T15:40",
+        "end": "2027-01-20T16:25"
+       },
+       {
+        "start": "2027-01-27T15:40",
+        "end": "2027-01-27T16:25"
+       },
+       {
+        "start": "2027-02-03T15:40",
+        "end": "2027-02-03T16:25"
+       }
+      ]
+     }
+    }
+   ],
+   "inputHash": "eecf1deca96a2c445a4d64f3936883c7e9a55c70cb30e74cdfe54c0ece758720",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "5da6062c671aba44",
+    "lines": "RwjZowwB7KFTnACayYCLyNvyUQ95q5Mt32rg9QRahXtpUSAw_zmp7qiJwvp15D5KuC4s_5IM9Vur4zjdzDFn8g2ghXWDRlkmgakveD9Vur4zjdzDFnIE-Fnjir_dKqhWzJnYFFetxhzbTuKuESJXJyrQlUziMsXuurapdgRq",
+    "at": [
+     "9-14,25-27",
+     "9,15-19,25-27"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://www.turnflummis-potsdam.de/": {
+   "events": [
+    {
+     "providerId": "turnflummis-potsdam",
+     "venueId": "turnflummis-potsdam",
+     "title": "MINIsport 1&2 Jahre – Mittwoch 14:40 Uhr (M1)",
+     "summary": "Pädagogisch begleiteter Eltern-Kind-Sport für Kleinkinder: Bewegung, motorische Entwicklung und gemeinsame Zeit mit den Eltern. Kursrunde ab Februar 2027.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.turnflummis-potsdam.de/",
+     "sourceUrl": "https://www.turnflummis-potsdam.de/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 35
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung ab 24.01.2027 über die Website"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "14:40",
+      "end": "15:25",
+      "from": "2027-02-10",
+      "until": "2027-04-21"
+     }
+    },
+    {
+     "providerId": "turnflummis-potsdam",
+     "venueId": "turnflummis-potsdam",
+     "title": "MINIsport 1&2 Jahre – Samstag 09:00 Uhr (S1)",
+     "summary": "Pädagogisch begleiteter Eltern-Kind-Sport für Kleinkinder: Bewegung, motorische Entwicklung und gemeinsame Zeit mit den Eltern. Kursrunde ab Februar 2027.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.turnflummis-potsdam.de/",
+     "sourceUrl": "https://www.turnflummis-potsdam.de/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 35
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung ab 24.01.2027 über die Website"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:00",
+      "end": "09:45",
+      "from": "2027-02-13",
+      "until": "2027-04-24"
+     }
+    },
+    {
+     "providerId": "turnflummis-potsdam",
+     "venueId": "turnflummis-potsdam",
+     "title": "KINDERsport I 2&3 Jahre – Mittwoch 15:30 Uhr (M2)",
+     "summary": "Pädagogisch begleiteter Eltern-Kind-Sport mit Rennen, Klettern und kleinen Spielen; Ausprobieren und Spaß stehen im Vordergrund. Kursrunde ab Februar 2027.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.turnflummis-potsdam.de/",
+     "sourceUrl": "https://www.turnflummis-potsdam.de/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung ab 24.01.2027 über die Website"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:30",
+      "end": "16:15",
+      "from": "2027-02-10",
+      "until": "2027-04-21"
+     }
+    },
+    {
+     "providerId": "turnflummis-potsdam",
+     "venueId": "turnflummis-potsdam",
+     "title": "KINDERsport I 2&3 Jahre – Samstag 09:50 Uhr (S2)",
+     "summary": "Pädagogisch begleiteter Eltern-Kind-Sport mit Rennen, Klettern und kleinen Spielen; Ausprobieren und Spaß stehen im Vordergrund. Kursrunde ab Februar 2027.",
+     "topics": [
+      "bewegung",
+      "eltern-kind-turnen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.turnflummis-potsdam.de/",
+     "sourceUrl": "https://www.turnflummis-potsdam.de/",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Buchung ab 24.01.2027 über die Website"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:50",
+      "end": "10:35",
+      "from": "2027-02-13",
+      "until": "2027-04-24"
+     }
+    }
+   ],
+   "inputHash": "e8d943f3eb1ded33c16a5d23ebcc21ddfae9fcb6a486888b55d2bb1b58eef529",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "5da6062c671aba44",
+    "lines": "bsFN_jwB7KFTLKv934CLyNvyY8MDKeeTqvbG6K3F3OOrzJlMf36XUMOtnIetnMy68RZTkE8dSPk3MDxaQoSuC7Rrgw5r0ciFPMSVhRqwONxGEiKseeqf56TlYFJVW_LP9ENT2m9zV-IErOGTir_dKqlR3O46VuCVSc18BIQG-OOtL3WHjv9i4f3YM9ALT23POtnIetnMy68RCoZOqWSPk3MDxaQoSupgM3_mTE7yQhYd_dvcqwONxGaIzZNdoWv1PlYFJVW_LP9ENT2m9zV-IErOGTir_dKqlR3O46VuCVSc18BIQG-OOtL3WHjv9i4f3YM9U10NqbOtnIetnMy68R7-wJGhSPk3MD0Y9v6ApgM3_mTE7yQhfHoK5ZUxegYT9xXIP7qwONxG75NqQPyFu0ghYFJVW_LP9ENT2m9zV-IErOGTir_dKqlR3O46VuCVSc18BIQG-OOtL3WHjv9i4f3YM9Dk3eg6sRP0nW9sIVYkehbF3DVwAYh3GZk5M17N1Z71psGNR23VGczPFZJAKLObwScb5gh-j1pdTc1NkEklwIIf90zR2PcDCA3Ct7uuFysEy-DMzCKWd_kYIU9DUm3omAhAszDk3eg6Y3uxB1W4AlGWapdgRq",
+    "at": [
+     "9-31",
+     "9-31",
+     "32-54",
+     "32-54"
+    ],
+    "other": {
+     "ab-3": "55-89,101-104",
+     "ohne-termin": "92-95"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}

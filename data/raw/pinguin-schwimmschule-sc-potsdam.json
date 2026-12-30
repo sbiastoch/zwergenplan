@@ -1,0 +1,272 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/": {
+   "events": [
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Babyschwimmen (Mo, 9:45–13:30 Uhr)",
+     "summary": "Babyschwimmen Haut an Haut mit einem Elternteil in kleiner Gruppe von 6 bis 8 Babys, 45 Minuten im 32 Grad warmen Wasser. Für Babys ab etwa 10 Wochen mit Mindestgewicht und stabilem Kopf. Einstieg auf Anfrage, Laufzeit 12–13 Wochen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:45",
+      "end": "13:30",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Babyschwimmen (Di–Do, 9–13:30 Uhr)",
+     "summary": "Babyschwimmen Haut an Haut mit einem Elternteil in kleiner Gruppe von 6 bis 8 Babys, 45 Minuten im 32 Grad warmen Wasser. Für Babys ab etwa 10 Wochen mit Mindestgewicht und stabilem Kopf. Einstieg auf Anfrage, Laufzeit 12–13 Wochen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU",
+       "WE",
+       "TH"
+      ],
+      "start": "09:00",
+      "end": "13:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Babyschwimmen (Fr, 9–11:15 Uhr)",
+     "summary": "Babyschwimmen Haut an Haut mit einem Elternteil in kleiner Gruppe von 6 bis 8 Babys, 45 Minuten im 32 Grad warmen Wasser. Für Babys ab etwa 10 Wochen mit Mindestgewicht und stabilem Kopf. Einstieg auf Anfrage, Laufzeit 12–13 Wochen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/babyschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 2,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Telefon oder E-Mail bei der Schwimmschule"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "FR"
+      ],
+      "start": "09:00",
+      "end": "11:15",
+      "from": "2027-01-01"
+     }
+    }
+   ],
+   "inputHash": "4b92f7752338f6a24e0c84cc8abc6227fba32e642ae09d8a618b31161f0cfd21",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "d784dbaf9d13ed44",
+    "lines": "oLJrQWwB7KFTR7kQLvrFdqZtQ2GweA6Rl8HvAV9pASBy6MzraOJWt3xBFNEbEPDKQqVEuHiqmC3vsDfiexyW35f4MI4d5GPKraI3twY4SM-nLn9yqolv50xmPqz4yz7tCk5XW11HOLrXMtoFb5B6Ks6bR0QYS2O_p2asXnUHpGeRmyb5B6Ksd0rE73qVtQXRWslHMQ1bDsrzF0egaX_FqCfTXv6rRA1bDsrzQ2GweAaSIDGfj4GFrOzFOo0diFqvNWiYCG9q1bDsrzaMotfLCMHV2pMTBXt90S6KoZIMnqF1rw2lHMafz3NACig47PMl7s-d_qKtNM",
+    "at": [
+     "5-21,24",
+     "5-20,22,24",
+     "5-20,23-24"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/": {
+   "events": [
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Kleinkinderschwimmen Montag 15:00–18:45",
+     "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Kontakt oder Voranmeldung online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "15:00",
+      "end": "18:45",
+      "from": "2027-01-04"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Kleinkinderschwimmen Dienstag 14:15–16:30",
+     "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Kontakt oder Voranmeldung online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "14:15",
+      "end": "16:30",
+      "from": "2026-12-31"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Kleinkinderschwimmen Mittwoch 15:00–18:45",
+     "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Kontakt oder Voranmeldung online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "15:00",
+      "end": "18:45",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "pinguin-schwimmschule-sc-potsdam",
+     "venueId": "pinguin-schwimmschule-sc-potsdam",
+     "title": "Kleinkinderschwimmen Samstag 09:00–12:45",
+     "summary": "Kleinkinder ab etwa einem Jahr lernen gemeinsam mit Mama oder Papa spielerisch das Wasser kennen und erste Schwimmbewegungen. 45 Minuten im 32 Grad warmen Wasser. Einstieg auf Anfrage, Angebotsdauer 12–13 Wochen.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "sourceUrl": "https://www.sc-potsdam.de/schwimmschule/schwimmangebote/kleinkinderschwimmen/",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 48
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anfrage per Kontakt oder Voranmeldung online"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "SA"
+      ],
+      "start": "09:00",
+      "end": "12:45",
+      "from": "2027-01-02"
+     }
+    }
+   ],
+   "inputHash": "473b6699c6ed80ba624b7cf006251c994fe29ce58a045b2ca0da0908abd769c2",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "d784dbaf9d13ed44",
+    "lines": "zR-HY4wB7KFTvPN2X1rFdqZtaSIDGfPfP6pkcLH_Oqb1kMgeVEuHiqmC3vsDfiexyW35f4MI4d5GPKraI3twY4SM-nLn9yqodXYXkHGDVEJhSE8ejnsp1mUKb3krJ6QEdCh8b5B6Ks6bR0QYS2O_p2asXnUHpGeRmyb5B6Ksd0rE73qVtQXRWslHMQ1bDsrzF0egaX_FqCfTXv6rRA1bDsrzQ2GweAaSIDGfj4GFrOzFOo0diFqvNWiYCG9q1bDsrzaMotfLCMHV2pMTBXt90S6KoZIMnqF1rw2lHMafz3NACig47PMl7s-d_qKtNM",
+    "at": [
+     "5-8,12,15,17-18,22",
+     "5-8,12,15,17,19,22",
+     "5-8,12,15,17,20,22",
+     "5-8,12,15,17,21-22"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}
