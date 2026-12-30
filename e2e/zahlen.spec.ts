@@ -88,8 +88,8 @@ test("Tipp auf die Karte wählt den Stadtteil, auch auf seinem Namen, neben der 
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(picked).toHaveText(name);
   await expect(map.locator("text").first()).toHaveText(name);
-  // Ein Name liegt oft über der Nachbarfläche: Der Tipp gilt der Fläche darunter, nicht dem Text
-  const label = await map.locator("text").nth(1).boundingBox();
+  // Der Name liegt neben seiner Fläche, also über einer anderen: Der Tipp gilt der Fläche darunter, nicht dem Text
+  const label = await map.locator("text").first().boundingBox();
   if (!label) throw new Error("Name ohne Fläche");
   const [x, y] = [label.x + label.width / 2, label.y + label.height / 2];
   const under = await page.evaluate(
@@ -97,6 +97,7 @@ test("Tipp auf die Karte wählt den Stadtteil, auch auf seinem Namen, neben der 
     [x, y] as const,
   );
   expect(under).toBeTruthy();
+  expect(under).not.toBe(name);
   await page.mouse.click(x, y);
   await expect(picked).toHaveText(under ?? "");
   await map.click({ position: { x: 2, y: 2 } });
