@@ -20,6 +20,7 @@ import {
   MAX_INPUT_CHARS,
   type PageOutcome,
   programmeText,
+  reasonOf,
   runLimited,
 } from "../lib/fetch.ts";
 import { followList } from "../lib/list-pages.ts";
@@ -58,15 +59,6 @@ function blankError(text: string, where = ""): Error {
     .trim()
     .slice(0, 60);
   return new Error(`Seite ohne Text${where}${rest ? ` („${rest}“)` : ""}`);
-}
-
-/** Eine Zeile je Fehler, ohne Stacktrace; Zeitüberschreitung und Netzfehler lesbar. */
-export function reasonOf(e: unknown): string {
-  if (e instanceof Error && e.name === "TimeoutError") return "Zeitüberschreitung";
-  const c = e instanceof Error ? e.cause : undefined;
-  const cause = c instanceof Error ? ` (${"code" in c && typeof c.code === "string" ? c.code : c.message})` : "";
-  const msg = e instanceof Error ? e.message : String(e);
-  return `${msg.split("\n")[0]}${cause}`.replace(/\s+/g, " ").slice(0, 200);
 }
 
 export function pdftotext(bytes: Uint8Array): Promise<string> {

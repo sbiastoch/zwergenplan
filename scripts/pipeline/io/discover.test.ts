@@ -230,6 +230,7 @@ function deps(f: Fakes): DiscoverDeps {
     fetchPage: async (url) => page(url, HOME),
     crawlFetch: crawlVia(async (url) => page(url, HOME)),
     robotsBlocked: async () => new Set(),
+    robotsUnreachable: () => undefined,
     geocoder: fakeGeocoder(f.geocode),
     extractor: fakeExtractor(f.empty),
     fetchInputs: fakeFetchInputs,
@@ -808,6 +809,16 @@ describe("Härte: Orte und Klärfälle (Plan 0050, E5)", () => {
     search: kandidaten({ name: "Krabbelzwerge Gostenhof", url: SITE }),
     assess: { [SITE]: twoPlaces("Krabbelzwerge Gostenhof") },
     ...over,
+  });
+
+  it("robots.txt nicht zu lesen: aufgenommen mit Hinweis je Seite (ADR 0060)", async () => {
+    const f = one({ geocode: async () => GOSTENHOF });
+    const why = "robots.txt nicht erreichbar (HTTP 503)";
+    const r = await run(tempData(), f, { deps: { ...deps(f), robotsUnreachable: () => why } });
+    const adopted = r.regions[0]?.adopted[0];
+    expect(adopted?.notes?.join("\n")).toMatch(/ohne lesbare robots\.txt aufgenommen.*https:.*HTTP 503/);
+    const plain = await run(tempData(), f);
+    expect(plain.regions[0]?.adopted[0]?.notes?.join("\n") ?? "").not.toContain("robots.txt");
   });
 
   it("ein Ort ohne Treffer: aufgenommen mit dem übrigen, Hinweis, hint nennt nur den weggelassenen", async () => {

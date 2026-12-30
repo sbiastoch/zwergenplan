@@ -216,7 +216,9 @@ import {
   fetchPage,
   robotsBlockedKnown,
   robotsExceptionStats,
+  robotsUnreachable,
   setAbruf,
+  setKnownBans,
   setRobotsExceptions,
 } from "./io/http.ts";
 import { createJudge } from "./io/judge.ts";
@@ -367,6 +369,12 @@ const print = (value: unknown) => console.log(typeof value === "string" ? value 
 async function fetchPageCmd() {
   // Katalog-URLs mit {von}/{bis} direkt abrufbar (Plan 0031, E3)
   const url = fillPlaceholders(need(args[0], "URL"), today());
+  try {
+    setKnownBans(readCatalog());
+  } catch {
+    // während der Pflege ist der Katalog oft kurz ungültig; ohne Sperrliste bleibt ohne lesbare robots.txt alles zu
+    console.error("Hinweis: Katalog ungültig, bekannte Sperren nicht geladen (pnpm data:validate)");
+  }
   try {
     print(renderFetchReport(await fetchPage(url), { maxChars: Number(values["max-chars"]), links: values.links }));
   } catch (e) {
@@ -678,6 +686,7 @@ async function geocodeCmd() {
 
 /** Entdecken (Plan 0032, E7). Exit 1 nur bei G2 oder Programmfehler; Abbruch und Bremse enden geordnet (Ampel rot). */
 async function discoverCmd() {
+  setKnownBans(readCatalog());
   const date = today();
   const dryRun = values["dry-run"];
   const isEval = values.eval;
@@ -771,6 +780,7 @@ async function discoverCmd() {
       // wie vor S3 der Abruf fürs Bewerten: 15 s ohne Wiederholung, bis zu 20 Seiten je Kandidat (Minor 4)
       crawlFetch: (scope, signal) => crawlFetcher(scope, { queue, browser, timeoutMs: 15_000, retries: 0, signal }),
       robotsBlocked: robotsBlockedKnown,
+      robotsUnreachable,
       geocoder: (init) => createGeocoder({ today: date, ...init }),
       extractor: createExtractor({ model }),
       // dieselbe Warteschlange je Host wie der Seitenfinder (ADR 0033, Punkt 1; Arch-Review S3, Minor 2)
@@ -1002,6 +1012,7 @@ async function pflegeCmd() {
     : regionsOf(networkOption());
   const network = networkOf(regions[0] ?? "nuernberg");
   const catalog = values.katalog ? readCatalog(resolve(values.katalog)) : readCatalog();
+  setKnownBans(catalog);
   const only = values.only?.split(",").filter(Boolean);
   for (const id of only ?? []) if (!catalog.some((p) => p.id === id)) fail(`--only: unbekannter Anbieter ${id}`);
   for (const id of only ?? []) {
@@ -1159,6 +1170,7 @@ async function pflegeStichprobeCmd() {
   const outDir = values.out ? resolve(values.out) : join(ROOT, "runs", date, `stichprobe-${seed}`);
   const catalogFile = join(ROOT, "data", "providers.yaml");
   const catalog = readCatalog(catalogFile);
+  setKnownBans(catalog);
   // M4: Ist eine Plattform-Seite von einer eigenen Startseite verlinkt? data/raw hat keinen Seitentext, also abrufen,
   // wie der Seitenfinder (robots.txt, Warteschlange je Host)
   const queue = hostQueue();

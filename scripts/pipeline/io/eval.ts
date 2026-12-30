@@ -36,6 +36,7 @@ import { EXTRACT_KEY_PARTS } from "./extract.ts";
 import { fetchInputs } from "./fetch-inputs.ts";
 import { RAW_DIR, ROOT, readCatalog, readJson, readPreviousOffers, readRaw, writeJson } from "./files.ts";
 import { freeDaysIn } from "./holidays.ts";
+import { setKnownBans } from "./http.ts";
 
 const CASES_DIR = join(ROOT, "evals/cases");
 /** Echte Seitentexte gehören nicht ins öffentliche Repo; `runs/` steht in `.gitignore` */
@@ -312,6 +313,7 @@ export async function freezeCase(o: {
   const caseDir = join(o.dir ?? TEMPLATES_DIR, name);
   if (existsSync(caseDir) && !o.force) throw new Error(`${caseDir} gibt es schon (überschreiben mit --force)`);
   const catalog = readCatalog();
+  setKnownBans(catalog);
   const provider = catalog.find((p) => p.id === o.providerId);
   if (!provider) throw new Error(`${o.providerId}: unbekannter Anbieter`);
   const raw = o.kinds.includes("folgelesung") ? readRaw(RAW_DIR, o.providerId) : undefined;

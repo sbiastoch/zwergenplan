@@ -207,7 +207,7 @@ const step = (v: number, max: number) => (v > 0 && max > 0 ? Math.min(5, Math.ce
 type Point = { x: number; y: number };
 interface Cell extends Point {
   district: DistrictStats;
-  /** Was diesem Mittelpunkt näher liegt als jedem anderen der Stadt (Plan 0092, E1) */
+  /** Was diesem Mittelpunkt näher liegt als jedem anderen der Stadt (Plan 0093, E1) */
   area: Point[];
 }
 

@@ -27,7 +27,7 @@ Status: angenommen (2026-12-30), mit Plan 0090. **Ergänzt** ADR 0028, Punkt 1 (
 - **Lazy-Ansicht in der App:** neue Route und neuer Zustand für eine Seite, die kaum jemand öffnet.
 - **Zweiter Einstieg im selben Build:** Beide Einstiege teilten Chunks. Das träfe Chunk-Wächter, Startgruppe und Precache-Liste.
 
-## Nachtrag (2026-12-30, Plan 0092): Karte ohne Kacheln
+## Nachtrag (2026-12-30, Plan 0093): Karte ohne Kacheln
 
 - Die Karte der Stadtteile ist ein SVG. Stadtgrenze und Gewässer liegen als fertige Pfade in `scripts/lib/city-shapes.json` und reisen mit `data/zahlen.json`. Die Seite lädt weiterhin nur von der eigenen Adresse, Datenschutz und „fertig aus dem Build“ bleiben, wie sie sind.
 - Erzeugt wird die Datei **von Hand** mit `scripts/city-shapes.ts` (Nominatim, Kacheln von OpenFreeMap). Außer der App-Karte (`src/data/tiles.ts`) ruft nur dieses Skript den Kachel-Host ab; es läuft weder im Build noch im Browser. Eine neue Region scheitert bei den Typen, bis sie eine Form hat.

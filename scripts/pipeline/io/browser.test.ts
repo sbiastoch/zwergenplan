@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { browserSession, checkLanding } from "./browser.ts";
-import { setAbruf } from "./http.ts";
+import { setAbruf, setKnownBans } from "./http.ts";
+import { drive, manualClock } from "./manual-clock.ts";
 
 describe("checkLanding (Plan 0048, E8; Abweichung in S3)", () => {
   it("gleiche Adresse: keine Prüfung; andere Adresse: robots.txt dort, gesperrt wirft", async () => {
@@ -19,7 +20,36 @@ describe("checkLanding (Plan 0048, E8; Abweichung in S3)", () => {
 });
 
 describe("browserSession: Laden im Platz des Taktgebers (Plan 0063, E2, Test 21)", () => {
-  afterEach(() => setAbruf("alt"));
+  afterEach(() => {
+    setAbruf("alt");
+    vi.unstubAllGlobals();
+  });
+
+  it("robots.txt nicht zu lesen und Seite 503: scheitert mit beiden Gründen (ADR 0060)", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    setKnownBans([]);
+    const url = "https://b.example/kurse";
+    vi.stubGlobal("fetch", async (u: string) => new Response("", { status: u.endsWith("/robots.txt") ? 503 : 200 }));
+    const page = {
+      goto: async () => ({ status: () => 503, headerValue: async () => "text/html" }),
+      url: () => url,
+      waitForLoadState: async () => undefined,
+      waitForTimeout: async () => undefined,
+      evaluate: async () => 42,
+      content: async () => "",
+    };
+    const context = { newPage: async () => page, close: async () => undefined };
+    const session = browserSession({
+      // Cast: wie unten
+      launch: async () => ({ newContext: async () => context, close: async () => undefined }) as never,
+    });
+    const r = await drive(
+      m,
+      session.render(url).catch((e: unknown) => e),
+    );
+    expect(r).toMatchObject({ message: "robots.txt nicht erreichbar (HTTP 503), die Seite auch nicht (HTTP 503)" });
+  });
 
   it("goto und content laufen innerhalb von slot, für das Ziel; der Kontext schließt danach", async () => {
     setAbruf("alt");

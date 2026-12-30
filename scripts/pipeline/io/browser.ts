@@ -7,7 +7,15 @@
 import { type Browser, type BrowserContext, chromium } from "@playwright/test";
 import { RESOLVE_PREFIX } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
-import { checkPageUrl, RobotsError, resolvePageUrl, robotsActive, userAgent, withHostSlot } from "./http.ts";
+import {
+  checkPageUrl,
+  RobotsError,
+  refuseServerError,
+  resolvePageUrl,
+  robotsActive,
+  userAgent,
+  withHostSlot,
+} from "./http.ts";
 
 const GOTO_TIMEOUT_MS = 45_000;
 /**
@@ -65,7 +73,9 @@ export function browserSession(deps: Partial<BrowserDeps> = {}): BrowserSession 
     });
     // Laden bis Inhalt im Platz des Taktgebers: das Dokument ist eine Anfrage an den Host (Plan 0063, E2)
     try {
-      return await slot(target, () => load(context, target));
+      const page = await slot(target, () => load(context, target));
+      refuseServerError(target, page.status);
+      return page;
     } finally {
       await context.close();
     }

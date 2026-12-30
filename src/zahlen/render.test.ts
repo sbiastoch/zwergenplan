@@ -153,7 +153,7 @@ describe("Stadtteile", () => {
   });
 });
 
-describe("Karte (Plan 0092, E1)", () => {
+describe("Karte (Plan 0093, E1)", () => {
   const { shape } = CITY;
   const at = (x: number, y: number, i: number) => ({
     name: `Stadtteil ${i}`,
@@ -284,7 +284,7 @@ describe("Tabellen je Stadt (Plan 0091, F1)", () => {
   });
 });
 
-describe("Die drei größten Lücken je Stadt (Plan 0092, E2)", () => {
+describe("Die drei größten Lücken je Stadt (Plan 0093, E2)", () => {
   it("nennt Angabe und Zahl je Stadt; ohne Lücken entfällt der Abschnitt", () => {
     const gaps: CityStats["gaps"] = [
       { provider: "Haus A (ehem. B)", info: "price", missing: 10 },

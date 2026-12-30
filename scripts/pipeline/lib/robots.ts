@@ -1,5 +1,5 @@
 /**
- * robots.txt nach RFC 9309 (Plan 0048, E8), rein: Datei lesen, Regeln für unseren Token wählen, einen Pfad prüfen;
+ * robots.txt nach RFC 9309 (Plan 0048, E8; nicht erreichbar heißt erlaubt, ADR 0060), rein: Datei lesen, Regeln für unseren Token wählen, einen Pfad prüfen;
  * dazu `Crawl-delay` und die Entscheidungen des Taktgebers (Plan 0063). Den Abruf samt Cache je Origin (RFC 9309, 2.3)
  * macht `io/robots.ts`, den Takt je Host `io/http.ts`.
  */
@@ -189,14 +189,22 @@ export function robotsAllows(r: RobotsRules, pathAndQuery: string): boolean {
 export type RobotsState =
   | { kind: "regeln"; rules: RobotsRules; text: string }
   | { kind: "alles" }
-  /** Server-Fehler, 429 oder nicht erreichbar: für diesen Lauf ist alles gesperrt (RFC 9309, 2.3.1.4) */
-  | { kind: "unerreichbar"; reason: string };
+  /** Server-Fehler oder Netz: im Zweifel erlaubt, mit Abstand (ADR 0060, bewusst anders als RFC 9309, 2.3.1.4) */
+  | { kind: "unerreichbar"; reason: string }
+  /** 429: Bitte um Pause, in diesem Lauf kein Abruf (ADR 0060, Punkt 4) */
+  | { kind: "gebremst"; reason: string };
 
-/** Stand nach dem Abruf der robots.txt (Weiterleitungen schon verfolgt): 4xx erlaubt alles, 5xx und 429 sperren */
+/** Abstand je Host, dessen robots.txt nicht zu lesen ist (ADR 0060, Punkt 2) */
+export const UNREACHABLE_DELAY_MS = 5000;
+
+/** Stand nach dem Abruf der robots.txt (Weiterleitungen schon verfolgt): 4xx außer 429 erlaubt alles */
 export function robotsFromResponse(status: number, body: string): RobotsState {
   if (status >= 200 && status < 300) return { kind: "regeln", rules: parseRobots(body), text: body };
   if (status === 429 || status >= 500)
-    return { kind: "unerreichbar", reason: `robots.txt nicht erreichbar (HTTP ${status})` };
+    return {
+      kind: status === 429 ? "gebremst" : "unerreichbar",
+      reason: `robots.txt nicht erreichbar (HTTP ${status})`,
+    };
   return { kind: "alles" };
 }
 
@@ -222,13 +230,15 @@ export function paceDecision(i: {
   now: number;
   waitedMs: number;
   maxWaitMs?: number;
+  /** robots.txt nicht zu lesen: Der Abstand ist unserer (ADR 0060) */
+  ohneRobots?: boolean;
 }): { waitMs: number } | { refuse: string } {
   if (i.delayMs === undefined || i.lastEndMs === undefined) return { waitMs: 0 };
   const waitMs = Math.max(0, i.lastEndMs + i.delayMs - i.now);
   const max = i.maxWaitMs ?? MAX_HOST_WAIT_MIN * 60_000;
   if (waitMs > 0 && i.waitedMs + waitMs > max)
     return {
-      refuse: `robots.txt: Crawl-delay ${seconds(i.delayMs)}, Wartezeit je Host (${Math.round(max / 60_000)} Min.) erschöpft`,
+      refuse: `${i.ohneRobots ? "Abstand ohne lesbare robots.txt" : "robots.txt: Crawl-delay"} ${seconds(i.delayMs)}, Wartezeit je Host (${Math.round(max / 60_000)} Min.) erschöpft`,
     };
   return { waitMs };
 }
@@ -240,10 +250,23 @@ export interface CrawlDelayStat {
   requests: number;
   waitedMs: number;
   refused: ReadonlyArray<{ url: string; reason: string }>;
+  /** Warum die robots.txt nicht zu lesen war; der Abstand ist dann unserer (ADR 0060, Punkt 7) */
+  ohneRobots?: string;
 }
 
 /** Abschnitt „Crawl-delay“ für die Berichte von Nachtlauf, `fetch`, Pflege und Entdecken (Plan 0063, E6) */
-export function renderCrawlDelay(stats: readonly CrawlDelayStat[]): string {
+export function renderCrawlDelay(all: readonly CrawlDelayStat[]): string {
+  const without = all.filter((s) => s.ohneRobots).sort((a, b) => a.host.localeCompare(b.host));
+  const own = renderDelays(all.filter((s) => !s.ohneRobots));
+  if (without.length === 0) return own;
+  const lines = without.flatMap((s) => [
+    `- ${s.host}: ${s.requests} Anfragen, ${s.ohneRobots}`,
+    ...s.refused.map((x) => `  - nicht abgerufen: ${x.url}: ${x.reason}`),
+  ]);
+  return [own, "## Ohne lesbare robots.txt abgerufen (ADR 0060)", "", ...lines, ""].join("\n");
+}
+
+function renderDelays(stats: readonly CrawlDelayStat[]): string {
   if (stats.length === 0) return "## Crawl-delay\n\nkein Host mit Crawl-delay\n";
   const min = (ms: number) => (ms / 60_000).toLocaleString("de-DE", { maximumFractionDigits: 1 });
   const rows = [...stats].sort((a, b) => a.host.localeCompare(b.host));

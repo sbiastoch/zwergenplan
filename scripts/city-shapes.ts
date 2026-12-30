@@ -1,5 +1,5 @@
 /**
- * Stadtgrenzen und Gewässer für die Karte auf „Zwergenplan in Zahlen“ (Plan 0092, E1): schreibt
+ * Stadtgrenzen und Gewässer für die Karte auf „Zwergenplan in Zahlen“ (Plan 0093, E1): schreibt
  * `scripts/lib/city-shapes.json`, fertige SVG-Pfade je Region. Von Hand nach einer neuen Region:
  *   node scripts/city-shapes.ts
  *
@@ -31,7 +31,7 @@ const ZOOM = 11;
 const SIDE = 2 ** ZOOM;
 /** kleinere Gewässer und Inseln sieht man nicht; Fläche in Einheiten der viewBox */
 const MIN_AREA = 8;
-/** gepackt gut 1,5 kB je Stadt; die Seite trägt alle Formen (Plan 0092) */
+/** gepackt gut 1,5 kB je Stadt; die Seite trägt alle Formen (Plan 0093) */
 const MAX_CHARS = 7000;
 
 /** Nominatim setzt gelegentlich aus: bis zu drei Versuche, dazwischen fünf Sekunden */

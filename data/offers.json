@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:40:26+01:00",
+  "generatedAt": "2026-12-30T17:01:41+01:00",
   "horizon": {
     "from": "2026-12-30",
     "to": "2027-12-30"
@@ -9123,10 +9123,6 @@
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-14T15:00:00+01:00",
@@ -9325,7 +9321,11 @@
           "end": "2027-12-16T16:30:00+01:00"
         }
       ],
-      "listedAt": "2026-12-30T09:40:26+01:00"
+      "listedAt": "2026-12-30T09:40:26+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "wm7pi0st",
@@ -9345,10 +9345,6 @@
       },
       "url": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
       "sourceUrl": "https://www.evangelische-termine.de/detail-bt?ID=8383630",
-      "age": {
-        "minMonths": 0,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-15T09:00:00+01:00",
@@ -9547,7 +9543,11 @@
           "end": "2027-12-17T10:30:00+01:00"
         }
       ],
-      "listedAt": "2026-12-30T09:40:26+01:00"
+      "listedAt": "2026-12-30T09:40:26+01:00",
+      "age": {
+        "minMonths": 0,
+        "maxMonths": 36
+      }
     },
     {
       "id": "urucmi7q",
@@ -33491,7 +33491,7 @@
       "providerId": "schwimmschule-wassermaeuse-nuernberg",
       "venueId": "schwimmschule-wassermaeuse-nuernberg-boxdorfer-werkstatt",
       "title": "Babyschwimmen (3–12 Monate), Boxdorfer Werkstatt – ab 07.12.2026",
-      "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten, Termine je 40 Minuten. Der Kurs ist ausgebucht. Bereits gelaufene Termine sind nicht aufgeführt.",
+      "summary": "Babyschwimmen für Babys von 3 bis 12 Monaten, Termine je 40 Minuten. Der Kurs läuft bereits und ist ausgebucht.",
       "category": "wasser",
       "topics": ["babyschwimmen"],
       "format": "kurs",
@@ -33500,11 +33500,23 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 freie Plätze",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
       "sessions": [
+        {
+          "start": "2026-12-07T16:20:00+01:00",
+          "end": "2026-12-07T17:00:00+01:00"
+        },
+        {
+          "start": "2026-12-14T16:20:00+01:00",
+          "end": "2026-12-14T17:00:00+01:00"
+        },
+        {
+          "start": "2026-12-21T16:20:00+01:00",
+          "end": "2026-12-21T17:00:00+01:00"
+        },
         {
           "start": "2027-01-11T16:20:00+01:00",
           "end": "2027-01-11T17:00:00+01:00"
@@ -33551,7 +33563,7 @@
       "availability": {
         "status": "frei",
         "note": "7 Plätze frei",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33618,7 +33630,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, 4 auf der Warteliste",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33676,7 +33688,7 @@
       "availability": {
         "status": "frei",
         "note": "6 Plätze frei",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33746,7 +33758,7 @@
       "availability": {
         "status": "frei",
         "note": "5 Plätze frei",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33801,7 +33813,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 freie Plätze",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33868,7 +33880,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 freie Plätze",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33926,7 +33938,7 @@
       "availability": {
         "status": "frei",
         "note": "10 Plätze frei",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",
@@ -33993,7 +34005,7 @@
       "availability": {
         "status": "warteliste",
         "note": "0 freie Plätze, 1 auf der Warteliste",
-        "checkedAt": "2026-12-30T09:35:57+01:00"
+        "checkedAt": "2026-12-30T17:00:09+01:00"
       },
       "url": "https://www.schwimmschule-wassermaeuse.de/standorte/nuernberg-fuerth/",
       "sourceUrl": "https://api.kursorganizer.com/graphql",

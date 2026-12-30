@@ -41,7 +41,7 @@ interface TopicStats {
 export const MAP = { width: 300, maxHeight: 340, pad: 4 } as const;
 
 /**
- * Umriss und Gewässer einer Stadt als SVG-Pfade (Plan 0092, E1), erzeugt von `scripts/city-shapes.ts`. Ein Punkt liegt
+ * Umriss und Gewässer einer Stadt als SVG-Pfade (Plan 0093, E1), erzeugt von `scripts/city-shapes.ts`. Ein Punkt liegt
  * bei `((lon − west) · x, (north − lat) · y)`.
  */
 export interface CityShape {

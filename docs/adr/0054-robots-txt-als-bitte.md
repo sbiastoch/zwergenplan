@@ -13,7 +13,7 @@ An Wünsche, die sich an Sprachmodelle richten, will er sich halten. Dafür gibt
 
 ## Entscheidung
 
-1. **robots.txt gilt weiter als Regelfall,** auch `Crawl-delay`. Sie hält uns von Seiten fern, auf denen nichts für uns steht, und schont kleine Server.
+1. **robots.txt gilt weiter als Regelfall,** auch `Crawl-delay`. Ist sie nicht erreichbar, gilt ADR 0060. Sie hält uns von Seiten fern, auf denen nichts für uns steht, und schont kleine Server.
 2. **Eine Ausnahme gilt für einen Adressanfang** und steht mit Grund und Datum im Katalog (`despiteRobots` an der Programmseite). Es gibt keinen Schalter für einen Host oder einen ganzen Lauf. Sie setzt voraus:
    - Dort stehen die Termine des Anbieters, und es gibt keine erlaubte Quelle dafür.
    - Die Daten sind ohne Anmeldung für jeden Besucher sichtbar.

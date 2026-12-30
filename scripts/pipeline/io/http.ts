@@ -3,6 +3,7 @@
  * Timeout, Zeichensatz-Erkennung, 2 Wiederholungen bei Netz-/5xx-Fehlern.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
+import { reasonOf } from "../lib/fetch.ts";
 import type { FetchedPage } from "../lib/html-extract.ts";
 import { blockedUrl, nextHop } from "../lib/redirect.ts";
 import { type CrawlDelayStat, delayRefusal, paceDecision } from "../lib/robots.ts";
@@ -12,12 +13,13 @@ import {
   type ExceptionStat,
   exceptionRefusal,
   exceptionsOf,
+  knownBansOf,
   type LlmsState,
   llmsFromResponse,
   type RobotsException,
 } from "../lib/robots-exceptions.ts";
 import { type Clock, realClock } from "./clock.ts";
-import { type RobotsCache, robotsCache } from "./robots.ts";
+import { bothUnreachable, type RobotsCache, robotsCache } from "./robots.ts";
 
 /** Browser-UA des alten Abrufs; entfällt mit dem Schalter (Plan 0048, E8) */
 export const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36";
@@ -54,8 +56,19 @@ export function setAbruf(a: Abruf, c: Clock = realClock): void {
  */
 export function setRobotsExceptions(catalog: Parameters<typeof exceptionsOf>[0]): void {
   exceptions = exceptionsOf(catalog);
+  setKnownBans(catalog);
 }
 let exceptions: readonly RobotsException[] = [];
+
+/**
+ * Adressen, von denen der Katalog weiß, dass sie gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht
+ * zu lesen, gibt es dort keinen Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Jeder Lauf setzt sie;
+ * vergisst es einer, bleibt ohne lesbare robots.txt alles zu.
+ */
+export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0] | undefined): void {
+  knownBans = catalog && knownBansOf(catalog);
+}
+let knownBans: ReadonlyArray<{ prefix: string }> | undefined;
 const llmsByOrigin = new Map<string, Promise<LlmsState>>();
 const exceptionStats = new Map<string, ExceptionStat>();
 /** Genutzte und nicht geltende Ausnahmen dieses Laufs, für den Bericht */
@@ -115,7 +128,7 @@ export const robotsActive = (): boolean => abruf === "neu";
 export const ROBOTS_EXEMPT_HOSTS: readonly string[] = ["nominatim.openstreetmap.org", "openholidaysapi.org"];
 
 /**
- * robots.txt verbietet den Abruf (`gesperrt`), ist nicht erreichbar (`voruebergehend`) oder ihr `Crawl-delay` lässt ihn
+ * robots.txt verbietet den Abruf (`gesperrt`), bremst ihn oder ist wie die Seite weg (`voruebergehend`), oder ihr `Crawl-delay` lässt ihn
  * nicht zu (`crawlDelayS`, Plan 0063, E3); keine Wiederholung
  */
 export class RobotsError extends Error {
@@ -185,6 +198,7 @@ function hostPacer(c: Clock) {
       statOf(hostKey(url), delayMs).refused.push({ url, reason });
     },
     async run<T>(url: string, own: number | undefined, signal: AbortSignal | undefined, fn: () => Promise<T>) {
+      const { origin } = new URL(url);
       const host = hostKey(url);
       if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
       const delayMs = own ?? known.get(host);
@@ -200,8 +214,17 @@ function hostPacer(c: Clock) {
       );
       try {
         await untilOrAborted(prev, signal);
+        // inzwischen kann eine andere Seite des Hosts gescheitert sein: ohne Warten, ohne Anfrage (ADR 0060, Punkt 3)
+        const gone = robots.dead(origin);
+        if (gone) throw new RobotsError(gone, "voruebergehend");
         const st = statOf(host, delayMs);
-        const d = paceDecision({ delayMs, lastEndMs: lastEnd.get(host), now: c.now(), waitedMs: st.waitedMs });
+        const d = paceDecision({
+          delayMs,
+          lastEndMs: lastEnd.get(host),
+          now: c.now(),
+          waitedMs: st.waitedMs,
+          ohneRobots: robots.unreachable(origin) !== undefined,
+        });
         if ("refuse" in d) {
           st.refused.push({ url, reason: d.refuse });
           // am Lauf, nicht an der Seite: technisch, im Entdecken ein Klärfall (Review, M3)
@@ -228,7 +251,11 @@ function hostPacer(c: Clock) {
 }
 
 /** Statistik des Taktgebers dieses Laufs: Hosts mit `Crawl-delay` (Plan 0063, E6) */
-export const crawlDelayStats = (): CrawlDelayStat[] => pacer.stats();
+export const crawlDelayStats = (): CrawlDelayStat[] =>
+  pacer.stats().map((s) => {
+    const ohneRobots = robots.unreachable(`https://${s.host}`) ?? robots.unreachable(`http://${s.host}`);
+    return ohneRobots ? { ...s, ohneRobots } : s;
+  });
 
 /** robots.txt prüfen; liefert den Abstand des Origins (`Crawl-delay` in ms) oder `undefined` */
 async function checkRobots(url: string, opts: RequestOptions): Promise<number | undefined> {
@@ -238,8 +265,8 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     url,
     async (robotsUrl) => {
       try {
-        // ohne Wiederholung: „nicht erreichbar“ gilt ohnehin für den ganzen Lauf (RFC 9309, 2.3.1.4; Arch-Review S3, m3)
-        const page = await fetchPage(robotsUrl, robotsFileOpts(opts));
+        // eine Wiederholung, dafür kürzer: Danach gilt „im Zweifel erlaubt“ (ADR 0060, Punkt 1)
+        const page = await fetchPage(robotsUrl, { ...robotsFileOpts(opts), retries: 1, timeoutMs: 15_000 });
         return { status: page.status, body: page.body };
       } catch (e) {
         // zu viele Sprünge oder ein Sprung nach innen: „unavailable“ wie 4xx, also alles erlaubt (RFC 9309, 2.3.1.2;
@@ -251,6 +278,8 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     opts.signal,
   );
   if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
+  if (verdict.ok && verdict.unreachable && (!knownBans || coveringExceptions(knownBans, url).length > 0))
+    throw new RobotsError(verdict.unreachable, "voruebergehend");
   const { origin } = new URL(url);
   // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
   // der Ausnahme landet, wartete der auf einen Abruf, der auf seinen Platz wartet (Arch-Review, M2)
@@ -264,7 +293,7 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
   return verdict.ok ? verdict.crawlDelayMs : applyException(url, verdict, llms, opts);
 }
 
-/** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, ohne Wiederholung */
+/** Abruf der robots.txt und der llms.txt: ohne robots-Prüfung, die llms.txt ohne Wiederholung */
 const robotsFileOpts = (opts: RequestOptions): RequestOptions => ({
   robots: false,
   retries: 0,
@@ -423,6 +452,8 @@ async function fetchFollowing(
         if (hop.kind === "fertig" && readBody) return { res, hop, bytes: await readBodyOf(res, signal) };
         await res.body?.cancel().catch(() => undefined);
         return { res, hop, bytes: new Uint8Array() };
+      } catch (e) {
+        throw opts.robots === false || opts.signal?.aborted ? e : pageError(at, e);
       } finally {
         usedMs += clock.now() - started;
         timeout.clear();
@@ -447,6 +478,23 @@ async function fetchFollowing(
   }
 }
 
+const isConnectionError = (e: unknown): boolean =>
+  e instanceof Error &&
+  (e.name === "TimeoutError" ||
+    /net::ERR_(CONNECTION_|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|TIMED_OUT|SSL_|CERT_)/.test(e.message));
+
+/** Seite an Verbindung oder Zeitlimit gescheitert: War schon die robots.txt weg, ist der Host tot (ADR 0060, Punkt 3) */
+function pageError(url: string, e: unknown): unknown {
+  const both = robots.pageFailed(new URL(url).origin, reasonOf(e));
+  return both ? new RobotsError(both, "voruebergehend") : e;
+}
+
+/** 5xx der Seite, nachdem schon die robots.txt nicht zu lesen war: mit beiden Gründen scheitern (Plan 0092, E4) */
+export function refuseServerError(url: string, status: number): void {
+  const lost = status >= 500 ? robots.unreachable(new URL(url).origin) : undefined;
+  if (lost) throw new RobotsError(bothUnreachable(lost, `HTTP ${status}`), "voruebergehend");
+}
+
 /** Antwort als Bytes (PDF); Wiederholungen bei Netzfehler, Zeitüberschreitung und 5xx wie `fetchPage`. */
 export async function fetchBytes(
   url: string,
@@ -460,6 +508,7 @@ export async function fetchBytes(
         await clock.sleep(2000 * (attempt + 1), opts.signal);
         continue;
       }
+      if (opts.robots !== false) refuseServerError(finalUrl, status);
       return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes };
     } catch (e) {
       if (e instanceof RedirectError || e instanceof RobotsError || opts.signal?.aborted || attempt >= retries) throw e;
@@ -500,7 +549,12 @@ export async function resolvePageUrl(url: string, opts: Pick<RequestOptions, "fe
  */
 export async function withHostSlot<T>(url: string, fn: () => Promise<T>): Promise<T> {
   const delayMs = await admit(url, {});
-  return pacer.run(url, delayMs, undefined, fn);
+  return pacer.run(url, delayMs, undefined, () =>
+    fn().catch((e: unknown) => {
+      // nur Fehler der Verbindung, nicht jeder Fehler des Browsers; ein `RobotsError` meint evtl. einen anderen Host
+      throw !(e instanceof RobotsError) && isConnectionError(e) ? pageError(url, e) : e;
+    }),
+  );
 }
 
 /**
@@ -512,6 +566,9 @@ export const checkPageUrl = (
   url: string,
   opts: Pick<RequestOptions, "fetchImpl" | "signal"> = {},
 ): Promise<number | undefined> => checkRobots(url, opts);
+
+/** Warum die robots.txt zu dieser Adresse in diesem Lauf nicht zu lesen war, sonst `undefined` (ADR 0060) */
+export const robotsUnreachable = (url: string): string | undefined => robots.unreachable(new URL(url).origin);
 
 /** Ist die robots.txt des Origins in diesem Lauf schon geladen (auch „unerreichbar“)? Nach `setAbruf` nicht mehr */
 export const robotsCached = (origin: string): boolean => robots.has(origin);

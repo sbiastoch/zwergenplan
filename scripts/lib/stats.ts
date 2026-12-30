@@ -79,7 +79,7 @@ function knownIn(offers: readonly SiteOffer[], info: Info): Known {
   return { known: count(list, INFO[info].has), of: list.length };
 }
 
-/** Die größten Lücken einer Stadt: ein Anbieter, eine Angabe, gezählt in Angeboten (Plan 0092, E2) */
+/** Die größten Lücken einer Stadt: ein Anbieter, eine Angabe, gezählt in Angeboten (Plan 0093, E2) */
 function gapsOf(byProvider: readonly { provider: MergedAnbieter; offers: readonly SiteOffer[] }[]): Gap[] {
   return byProvider
     .flatMap(({ provider, offers }) =>

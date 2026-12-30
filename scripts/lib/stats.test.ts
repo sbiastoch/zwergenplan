@@ -222,7 +222,7 @@ describe("Städte (E3)", () => {
   });
 });
 
-describe("Die drei größten Lücken (Plan 0092, E2)", () => {
+describe("Die drei größten Lücken (Plan 0093, E2)", () => {
   const providers = [provider("p1"), provider("p2", "nuernberg", { availability: { shown: "teilweise", how: "" } })];
   it("ein Anbieter und eine Angabe je Lücke, die mit den meisten Angeboten zuerst", () => {
     const age = { minMonths: 0, maxMonths: 12 };

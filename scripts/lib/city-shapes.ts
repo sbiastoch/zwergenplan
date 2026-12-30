@@ -1,5 +1,5 @@
 /**
- * Reine Teile von `scripts/city-shapes.ts` (Plan 0092, E1): Ausschnitt der Karte, Vereinfachung und SVG-Pfad.
+ * Reine Teile von `scripts/city-shapes.ts` (Plan 0093, E1): Ausschnitt der Karte, Vereinfachung und SVG-Pfad.
  */
 import { type CityShape, MAP } from "../../src/zahlen/types.ts";
 

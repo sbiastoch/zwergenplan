@@ -4,13 +4,13 @@
  * 0063), Browser
  * bei `jsRendered` oder Bot-Schutz auf Plattformen, PDF über `pdftotext`. Die Auswahl steht in `lib/site-crawl.ts`.
  */
-import { botWall } from "../lib/fetch.ts";
+import { botWall, reasonOf } from "../lib/fetch.ts";
 import { extractPage, type FetchedPage, type PageExtract } from "../lib/html-extract.ts";
 import { type CrawlFetch, type CrawlScope, kindOf, SEITENFINDER_MAX_DELAY_S, wantsBrowser } from "../lib/site-crawl.ts";
 import { hostOf } from "../lib/url.ts";
 import type { BrowserSession } from "./browser.ts";
 import { type Clock, realClock } from "./clock.ts";
-import { pdftotext, reasonOf } from "./fetch-inputs.ts";
+import { pdftotext } from "./fetch-inputs.ts";
 import {
   checkPageUrl,
   crawlDelayRefusal,
@@ -73,7 +73,7 @@ export interface CrawlDeps {
  * nicht für den Browser, fällt die Seite mit Grund weg (Arch-Review S1, M4). Weiterleitungen innerhalb eines Abrufs
  * lassen sich nicht vorab ablehnen; sie zählen danach. Startseiten aus dem Katalog bekommen `Infinity` (Plan 0049,
  * Nachtrag 3: sie zählen nicht). Vor dem Abruf prüft robots.txt die Adresse selbst (Nachtrag 4, A): gesperrt oder
- * robots.txt unerreichbar heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
+ * aufgehalten (HTTP 429, toter Host; ADR 0060) heißt `ohneAbruf`, Kosten 0. Nur das Laden der robots.txt geht durch die Warteschlange.
  */
 export function crawlFetcher(
   scope: CrawlScope,

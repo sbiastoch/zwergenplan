@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
 import type { Clock } from "./clock.ts";
-import { crawlDelayStats, robotsCached, setAbruf } from "./http.ts";
+import { crawlDelayStats, robotsCached, setAbruf, setKnownBans } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
 
@@ -43,6 +43,7 @@ function fakeFetch(routes: Record<string, () => Response>) {
 const html = (body: string) => () =>
   new Response(`<html><body>${body}</body></html>`, { status: 200, headers: { "content-type": "text/html" } });
 
+beforeEach(() => setKnownBans([]));
 afterEach(() => setAbruf("alt"));
 
 describe("hostQueue (Plan 0049, Ziel 4)", () => {
@@ -286,10 +287,10 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
     expect(robotsCached("https://a.de")).toBe(false);
   });
 
-  it("robots.txt unerreichbar: Seite nicht abgerufen, Kosten 0, Grund aus der Vorprüfung, nicht in `gesperrt` (Nachtrag 4, A, Minor 4)", async () => {
+  it("robots.txt mit 429: Seite nicht abgerufen, Kosten 0, Grund aus der Vorprüfung, nicht in `gesperrt` (Nachtrag 4, A, Minor 4)", async () => {
     setAbruf("neu");
     const f = fakeFetch({
-      "https://u.de/robots.txt": () => new Response("weg", { status: 503 }),
+      "https://u.de/robots.txt": () => new Response("weg", { status: 429 }),
       "https://u.de/": html('<a href="/kurse">Kurse</a>'),
     });
     const p = provider("u", "https://u.de/");
@@ -303,6 +304,25 @@ describe("crawlFetcher: Vorprüfung mit robots.txt (Plan 0049, Nachtrag 4, A)", 
     expect(r.pages[0]?.result.ok === false && r.pages[0].result.reason).toMatch(/^robots\.txt nicht erreichbar/);
     expect(r.gesperrt).toEqual([]);
     expect(r.startFetches).toBe(0);
+  });
+
+  it("robots.txt unerreichbar: Seiten erkundet und gezählt (ADR 0060)", async () => {
+    const m = manualClock();
+    setAbruf("neu", m.clock);
+    const f = fakeFetch({
+      "https://u.de/robots.txt": () => new Response("weg", { status: 503 }),
+      "https://u.de/": html('<a href="/kurse">Kurse</a>'),
+      "https://u.de/kurse": html("Babykurs"),
+    });
+    const p = provider("u", "https://u.de/");
+    const scope = crawlScope(p, [p]);
+    const fetcher = crawlFetcher(scope, { queue: hostQueue(fakeClock()), browser, fetchImpl: f.impl });
+    const r = await drive(m, exploreSite(scope, fetcher));
+    expect(r.pages.map((x) => [x.result.url, x.result.ok])).toEqual([
+      ["https://u.de/", true],
+      ["https://u.de/kurse", true],
+    ]);
+    expect(r.startFetches).toBe(1);
   });
 });
 

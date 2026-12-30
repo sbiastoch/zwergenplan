@@ -14,8 +14,20 @@ export const EXCEPTION_DELAY_MS = 5000;
 export const exceptionsOf = (catalog: ReadonlyArray<Pick<Provider, "programme">>): RobotsException[] =>
   catalog.flatMap((p) => p.programme.flatMap((g) => (g.despiteRobots ? [g.despiteRobots] : [])));
 
+/** `…/plan?ort=1&von={von}` → `…/plan?ort=1`: der Anfang bis zur letzten Grenze vor dem Platzhalter */
+const beforePlaceholder = (url: string) => url.replace(/[/?&][^/?&{]*\{(von|bis)\}.*$/, "");
+
+/** Adressen, von denen der Katalog weiß, dass sie gesperrt sind (ADR 0060, Punkt 5) */
+export const knownBansOf = (catalog: ReadonlyArray<Pick<Provider, "programme">>): Array<{ prefix: string }> =>
+  catalog.flatMap((p) =>
+    p.programme.flatMap((g) => [
+      ...(g.blocked ? [{ prefix: beforePlaceholder(g.url) }] : []),
+      ...(g.despiteRobots ? [{ prefix: g.despiteRobots.prefix }] : []),
+    ]),
+  );
+
 /** Ausnahmen, deren Adressanfang die URL deckt: gleicher Origin, und der Anfang endet an einer Grenze des Pfads */
-export function coveringExceptions(exceptions: readonly RobotsException[], url: string): RobotsException[] {
+export function coveringExceptions<T extends { prefix: string }>(exceptions: readonly T[], url: string): T[] {
   const u = new URL(url);
   const path = normalize(`${u.pathname}${u.search}`);
   return exceptions.filter((e) => {
