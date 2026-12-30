@@ -6590,3 +6590,38 @@
       address: Steinstraße 80, 14480 Potsdam
       district: Stern
       geo: { lat: 52.3863784, lon: 13.1401079 }
+- id: staedtische-musikschule-potsdam
+  publicId: 08zzo1tm
+  role: anbieter
+  region: potsdam
+  name: Städtische Musikschule Potsdam „Johann Sebastian Bach“
+  url: https://www.potsdam.de/de/musik-von-anfang
+  programme:
+    - url: https://www.potsdam.de/de/online-anmeldung
+      kind: html
+      use: termine
+      hint: Nur Baby-Klanggarten, Klanggarten 1 und Klanggarten 2; die übrigen Kurse beginnen ab 3,5 Jahren oder später
+    - url: https://www.potsdam.de/de/musik-von-anfang
+      kind: html
+      use: info
+  availability:
+    shown: unbekannt
+    how: Anmeldung über potsdam.musikschul-anmeldung.de; die Kursübersicht nennt keine freien Plätze
+  verified: 2026-12-30
+  notes:
+    - "Klärfall des Entdeckens 2026-12-30. Die Angebotsübersicht auf vv.potsdam.de antwortet GitHub nicht (Probeläufe 52779925598, 52807694019); dieselben Kurse stehen mit Orten und Zeiten auf www.potsdam.de/de/online-anmeldung."
+    - Die Kursübersicht gilt je Schuljahr und wechselt im Sommer.
+  age:
+    minMonths: 6
+    maxMonths: 47
+  venues:
+    - id: staedtische-musikschule-potsdam
+      name: Jägerstraße 3-4 (Städtische Musikschule)
+      address: Jägerstraße 3-4, 14467 Potsdam
+      district: Historische Innenstadt
+      geo: { lat: 52.4024528, lon: 13.0553032 }
+    - id: staedtische-musikschule-potsdam-stern
+      name: Galileistraße 6 (Städtische Musikschule)
+      address: Galileistraße 6, 14480 Potsdam
+      district: Stern
+      geo: { lat: 52.376029, lon: 13.1343927 }
