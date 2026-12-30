@@ -6117,10 +6117,11 @@
   programme:
     - url: https://www.schwimmschule-kugelfisch.de/kursplan/
       kind: html
-      use: termine
+      use: info
     - url: https://www.schwimmschule-kugelfisch.de/wasserkurse/eltern-kind-turnen/
       kind: html
       use: termine
+      hint: Das Turnen gibt es montags und mittwochs, je eine Gruppe um 16 und eine um 17 Uhr. Jede Familie wählt eine davon.
     - url: https://www.schwimmschule-kugelfisch.de/
       kind: html
       use: verfuegbarkeit
@@ -6131,6 +6132,7 @@
     shown: teilweise
   verified: 2026-12-30
   notes:
+    - "Der Kursplan der Wasserkurse ist laut Seite nur „ein vereinfachtes Schema“ (Babyschwimmen 9–13:45 Uhr); den Termin erfährt man erst nach der Anmeldung. Deshalb keine Programmseite."
     - "Entdeckt 2026-12-30 über suche:Krabbelgruppe: https://schwimmschule-kugelfisch.de/kurse – Die Schwimmschule bietet in Potsdam selbst Babyschwimmen ab 3,5 Monaten mit je einem Elternteil an, dazu Eltern-Kind-Schwimmen ab 1 Jahr und Eltern-Kind-Turnen ab 2 Jahren, und hat einen Kursplan mit Wochentagen und Uhrzeiten veröffentlicht."
   age:
     minMonths: 3
@@ -6168,6 +6170,7 @@
     shown: teilweise
   verified: 2026-12-30
   notes:
+    - "Karl-Förster-Schule: Adresse wie im Kursplan, Koordinate Straßenmitte"
     - "Entdeckt 2026-12-30 über suche:PEKiP: https://www.bornimer-sc.de/pekip-potsdam/ – Der Verein bietet selbst Eltern-Kind-Sport für Kinder von 1,5 bis 3 Jahren mit Eltern in mehreren Potsdamer Ortsteilen an, mit Kursplan auf der Website."
   age:
     minMonths: 18
@@ -6184,11 +6187,11 @@
       geo: { lat: 52.4121027, lon: 12.981577 }
     - id: bornimer-sc-e-v-karl-foerster-schule
       name: Karl-Förster-Schule
-      address: Kirschallee 172, 14469 Potsdam
+      address: Alexander-Klein-Straße, 14469 Potsdam
       district: Bornstedter Feld
-      geo: { lat: 52.4153691, lon: 13.0342526 }
+      geo: { lat: 52.4155188, lon: 13.0355451 }
     - id: bornimer-sc-e-v-konrad-zuse-ring-4
-      name: Fröbel-Kita am Jungfernsee
+      name: Kita am Jungfernsee
       address: Konrad-Zuse-Ring 4, 14469 Potsdam
       district: Nauener Vorstadt
       geo: { lat: 52.432468, lon: 13.0559762 }
@@ -6236,7 +6239,7 @@
       kind: html
       use: termine
       detail: https://www.treffpunktfreizeit.de/angebote/
-      hint: TURNFLUMMIS-Kurse weglassen (eigener Anbieter), GESCHWISTERsport behalten. Die Liste nennt je Kurs nur den nächsten Termin, der Rhythmus steht auf der Kursseite.
+      hint: TURNFLUMMIS-Kurse weglassen (eigener Anbieter), GESCHWISTERsport behalten. Der Rhythmus steht auf der Kursseite. Sporthalle und AKI - Kids Club sind Räume im Treffpunkt Freizeit.
     - url: https://www.treffpunktfreizeit.de/angebote/tanzparcours-fuer-kinder-iii/
       kind: html
       use: termine
