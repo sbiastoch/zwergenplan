@@ -4,10 +4,11 @@
  */
 import { haversineMeters, inBounds } from "../../../src/domain/geo.ts";
 import { slug } from "../../../src/domain/ids.ts";
-import { REGION_IDS, REGIONS, territoryStatus, townsOf } from "../../../src/domain/regions.ts";
+import { REGION_IDS, REGIONS, territoryStatus } from "../../../src/domain/regions.ts";
 import type { Anbieter, Venue } from "../../../src/domain/schema.ts";
 import { daysBetween } from "../../../src/domain/time.ts";
 import { normalizeAddress, ROOM, sameStreetAddress } from "./address.ts";
+import { OUR_TOWNS } from "./our-area.ts";
 import { namesOf, plain, worded } from "./place-evidence.ts";
 import type { FoundPlace } from "./raw.ts";
 
@@ -68,9 +69,7 @@ interface Parts {
   city?: string | undefined;
   name?: string | undefined;
 }
-const TOWNS = new Set(
-  Object.values(REGIONS).flatMap((r) => [r.name, ...townsOf(r.territory)].map((town) => town.toLowerCase())),
-);
+const TOWNS = new Set([...Object.values(REGIONS).map((r) => r.name), ...OUR_TOWNS].map((town) => town.toLowerCase()));
 function partsOf(stated: StatedPlace): Parts {
   const parts = normalizeAddress(stated.address ?? "");
   const { street, streetCore, postcode } = parts;

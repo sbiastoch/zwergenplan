@@ -14,7 +14,6 @@ import {
   regionList,
   regionsOf,
   territoryStatus,
-  townsOf,
   VRR_BBOX,
 } from "./regions.ts";
 
@@ -98,16 +97,6 @@ describe("Gebiet je Region (Plan 0050, S2c)", () => {
     expect(territoryStatus(t, { municipality: "Nürnberg" })).toBe("drin");
     expect(territoryStatus(t, { municipality: "Erlangen", county: "Erlangen" })).toBe("draussen");
     expect(territoryStatus(t, { municipality: "Stein", county: "Landkreis Fürth" })).toBe("draussen");
-  });
-
-  it("wer einen Landkreis zählt, nennt auch seine Gemeinden, und die aus dem Label sind dabei (Plan 0086, E1)", () => {
-    for (const { territory: t } of Object.values(REGIONS)) {
-      const isRural = t.counties?.some((c) => c.startsWith("Landkreis ")) ?? false;
-      expect(t.towns !== undefined, t.label).toBe(isRural);
-      const labelled = isRural ? (/\((.+)\)/.exec(t.label)?.[1]?.split(", ") ?? []) : [];
-      expect(townsOf(t)).toEqual(expect.arrayContaining(labelled));
-    }
-    expect(REGIONS.fuerth.territory.towns).toHaveLength(14);
   });
 
   it("Fürth ist Stadt plus Landkreis, der Kreis zählt auch ohne Gemeinde", () => {

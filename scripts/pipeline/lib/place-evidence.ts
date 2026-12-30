@@ -3,8 +3,9 @@
  * Gemessen an 641 Fundstellen aus 15 Nächten und 82 Anbietern: Straße und Postleitzahl fanden die Waldgruppe, die am
  * falschen Ort stand, und fünf Gruppen an Orten, die der Katalog nicht kennt.
  */
-import { REGIONS, type RegionId, townsOf } from "../../../src/domain/regions.ts";
+import { REGIONS } from "../../../src/domain/regions.ts";
 import type { Anbieter } from "../../../src/domain/schema.ts";
+import { isOurCode, OUR_TOWNS } from "./our-area.ts";
 
 export type Venue = Pick<Anbieter["venues"][number], "id" | "name" | "address">;
 
@@ -137,22 +138,6 @@ const startsWith = (after: string, towns: readonly string[]) =>
   towns.some((town) => after.toLowerCase().startsWith(town.toLowerCase()) && !/^\p{L}/u.test(after.slice(town.length)));
 /** Steht eine Stadt der Regionen dahinter, ist es eine Anschrift */
 const isCity = (after: string) => startsWith(after, CITIES);
-const TOWNS = Object.values(REGIONS).flatMap((r) => townsOf(r.territory));
-/**
- * Postleitzahlen der Regionen, von–bis: „90455 Kornburg“ nennt einen Ortsteil, „90762 Fuerth“ ist nur anders geschrieben,
- * beides liegt im Gebiet. Bei Fürth stehen die Gemeinden des Landkreises dabei
- */
-const POSTCODES: Record<RegionId, ReadonlyArray<readonly [number, number]>> = {
-  fuerth: [
-    [90762, 90768],
-    ...[90513, 90522, 90547, 90556, 90574, 90579, 90587, 90613, 90614, 90617, 91452].map((c) => [c, c] as const),
-  ],
-  nuernberg: [[90402, 90491]],
-  duesseldorf: [[40210, 40629]],
-  oldenburg: [[26121, 26135]],
-};
-const isOurCode = (code: string) =>
-  Object.values(POSTCODES).some((ranges) => ranges.some(([from, to]) => Number(code) >= from && Number(code) <= to));
 /**
  * In einem Ort des Umlands ist es eine, wenn eine Straße davor steht, vielleicht eine Zeile höher: mit Hausnummer, oder in
  * einem Wort und mit Komma („Festplatz,“). „1 freier Platz“ ist keine.
@@ -183,7 +168,7 @@ export function unknownPlace(
   const addresses = [...source.matchAll(NUMBERED)].flatMap(({ 0: matched, 1: code = "", index }) => {
     const after = source.slice(index + matched.length);
     const isAddress = isCity(after) || STREET.test(source.slice(Math.max(0, index - STREET_CHARS), index));
-    return isAddress && isNear(code, known) ? [{ code, isOurs: startsWith(after, TOWNS) || isOurCode(code) }] : [];
+    return isAddress && isNear(code, known) ? [{ code, isOurs: startsWith(after, OUR_TOWNS) || isOurCode(code) }] : [];
   });
   const address = addresses.find((a) => a.isOurs) ?? addresses[0];
   if (!address || isAtOwnPlace(source, venueId, venues, provider)) return undefined;

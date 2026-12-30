@@ -128,17 +128,9 @@ export interface Territory {
    * Eine kreisfreie Stadt steht mit hier: Nominatim nennt Ortsteile auch als `city` („Unterfürberg“, Eval S3, B-3)
    */
   counties?: readonly string[];
-  /**
-   * Die Gemeinden eines Landkreises aus `counties`, für Texte ohne Geocoder (Plan 0086, E1): „90513 Zirndorf“ liegt im
-   * Gebiet. `territoryStatus` braucht sie nicht
-   */
-  towns?: readonly string[];
 }
 
 export type TerritoryStatus = "drin" | "draussen" | "unbekannt";
-
-/** Alle Orte des Gebiets, wie sie in einer Anschrift stehen */
-export const townsOf = ({ municipalities, towns = [] }: Territory): string[] => [...municipalities, ...towns];
 
 /** Kreis vor Gemeinde: ein Ort im Landkreis ohne Gemeinde (POI ohne `village`) zählt trotzdem */
 export function territoryStatus(
@@ -192,23 +184,6 @@ export const REGIONS: Record<RegionId, Region> = {
         "Stadt Fürth und angrenzender Landkreis Fürth (Zirndorf, Oberasbach, Stein, Cadolzburg, Veitsbronn, Seukendorf)",
       municipalities: ["Fürth"],
       counties: ["Landkreis Fürth", "Fürth"],
-      // alle 14 Gemeinden des Landkreises (09573)
-      towns: [
-        "Ammerndorf",
-        "Cadolzburg",
-        "Großhabersdorf",
-        "Langenzenn",
-        "Oberasbach",
-        "Obermichelbach",
-        "Puschendorf",
-        "Roßtal",
-        "Seukendorf",
-        "Stein",
-        "Tuchenbach",
-        "Veitsbronn",
-        "Wilhermsdorf",
-        "Zirndorf",
-      ],
     },
   },
   // 526 606 Einwohner am 31.12.2023, Fortschreibung auf Basis Zensus 2022: Bayerisches Landesamt für Statistik,
