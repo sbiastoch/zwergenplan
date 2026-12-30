@@ -200,15 +200,48 @@
       "end": "17:00",
       "from": "2026-12-29"
      }
+    },
+    {
+     "providerId": "sportgeister-duesseldorf",
+     "venueId": "sportgeister-duesseldorf-ort-unklar",
+     "title": "Eltern-Kind-Turnen ca. 2–4 Jahre, donnerstags, Bilk (Florastraße)",
+     "summary": "Turnen für Kleinkinder gemeinsam mit Eltern in der Realschule an der Florastraße. Die Gruppe läuft fortlaufend; Anmeldung und Vereinsmitgliedschaft über das Online-Portal.",
+     "topics": [
+      "eltern-kind-turnen",
+      "bewegung"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
+     "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
+     "category": "bewegung",
+     "age": {
+      "minMonths": 24,
+      "maxMonths": 36
+     },
+     "availability": {
+      "status": "ausgebucht",
+      "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "16:00",
+      "end": "17:00",
+      "from": "2026-12-31"
+     }
     }
    ],
    "inputHash": "5cd4a88c59bb46a34e93c61d96897e85815a44a979cd0be6836f819a2a70fbb7",
    "model": "haiku",
    "status": "ok",
-   "checkedAt": "2026-12-29T10:04:26+01:00",
-   "changedAt": "2026-12-29T03:29:32+01:00",
+   "checkedAt": "2026-12-30T07:53:51+01:00",
+   "changedAt": "2026-12-30T07:53:51+01:00",
    "read": {
-    "whole": "2026-12-29T03:29:32+01:00",
+    "whole": "2026-12-30T07:53:51+01:00",
     "excerpt": "4083e7003891ab1a",
     "lines": "scKGGzwB7KFTEKBo9RxNwSJCeVgiQ_G184VmNIUW7QvP8A6XHtFpO5C8G1MlMl7s-duKYFGSnWMiwfTSuzaPayKdPrhWzJnYR6e5_48X72FmJY8e2JsFHrvtpsPSUcNBCJ6T8n2iYWlJJ2mUIzw30XaozZakCcGxthrzCPNmyuI32zeH8pFvZZL-597Vv3nJpvYAXv4vzRYibIqNM8I8kUvcpvYAXvHZ3JezDHnbVzI8kUvcCSQ3KY4vzRYiQM4TVDI8kUvcCSQ3KYHZ3JezLAw-fcI8kUvcMoTUYrVrARGTx4dkFjI8kUvcMoTUYrHR-xWwEHXF4mI8kUvcMoTUYrNNsQ0_X176mII8kUvcMoTUYrHZ3JezjSN2SCI8kUvcMoTUYrJkliQrQM4TVD54bCgRMoTUYrUCRKaRLAw-fc1HNeOiX4KX_FMoTUYr-uDzWqS-cuEYhTv4cOMoTUYrQZL5zVTTNFVVI8kUvcMoTUYrjdPSKBTcOWG6I8kUvcjJ6HrW4vzRYiB9FBbv54bCgRcwQATtjJ6HrWpmFopxX1ZsjX0c8lAiGIvPpRlnOoB6Rk8IBl54bCgRGIvPpRjrI0ozLBh35zI8kUvcGIvPpRyaJq_qJeE6SiI8kUvcGIvPpRHR-xWwZkXf4sI8kUvcGIvPpRp3rAo5kUSgcdI8kUvcGIvPpRHZ3JezUfyAyXI8kUvcpb4QMV7L0mW56mTDjlI8kUvcHPstzZt6qJTPx4dkFjI8kUvcHPstzZ990x8lEHXF4mI8kUvcHPstzZ7L0mW5iBVbJoI8kUvc8k8YwEeVgiQ_",
     "days": "8,22",
@@ -218,16 +251,26 @@
      "24,28,57-60",
      "24,28,111-114",
      "24,28,86-90",
-     "24,28,123-126"
+     "24,28,123-126",
+     "24,28,41-44"
     ],
     "other": {
-     "ab-3": "19-20,37-40,45-48,53-56,61-85,91-110,115-122,127-134",
-     "fremd": "41-44",
+     "ab-3": "37-40,45-48,53-56,61-85,91-110,115-122,127-134",
      "ohne-termin": "8,21-23"
     },
     "doubts": 1
    },
-   "partsHash": "da9d3a86366471fd2c28f1fcd8eea34cec0654e2d38dac7bbe38c99f92a0d074"
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
   }
- }
+ },
+ "places": [
+  {
+   "id": "sportgeister-duesseldorf-ort-unklar",
+   "name": "Ort beim Anbieter nachsehen",
+   "since": "2026-12-30",
+   "reason": "unklar",
+   "lastTry": "2026-12-30"
+  }
+ ],
+ "unclearIssued": 1
 }

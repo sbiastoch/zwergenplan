@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-29T12:26:41+01:00",
+  "generatedAt": "2026-12-30T07:56:29+01:00",
   "horizon": {
-    "from": "2026-12-29",
-    "to": "2027-12-29"
+    "from": "2026-12-30",
+    "to": "2027-12-30"
   },
   "offers": [
     {
@@ -11738,11 +11738,6 @@
       "sourceUrl": "https://www.babybee-spielraum.de/duesseldorf",
       "sessions": [
         {
-          "start": "2026-12-29T09:30:00+01:00",
-          "end": "2026-12-29T18:15:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2026-12-30T09:30:00+01:00",
           "end": "2026-12-30T18:15:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -13293,6 +13288,11 @@
           "start": "2027-12-29T09:30:00+01:00",
           "end": "2027-12-29T18:15:00+01:00",
           "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-12-30T09:30:00+01:00",
+          "end": "2027-12-30T18:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -13724,6 +13724,11 @@
         {
           "start": "2027-12-23T08:30:00+01:00",
           "end": "2027-12-23T10:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T08:30:00+01:00",
+          "end": "2027-12-30T10:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -21131,11 +21136,6 @@
       "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
       "sessions": [
         {
-          "start": "2026-12-29T16:25:00+01:00",
-          "end": "2026-12-29T17:10:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2027-01-05T16:25:00+01:00",
           "end": "2027-01-05T17:10:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -21387,11 +21387,6 @@
       "url": "https://www.duesseldorfertv.de/eltern-kind-turnen",
       "sourceUrl": "https://www.duesseldorfertv.de/eltern-kind-turnen",
       "sessions": [
-        {
-          "start": "2026-12-29T17:15:00+01:00",
-          "end": "2026-12-29T18:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T17:15:00+01:00",
           "end": "2027-01-05T18:00:00+01:00",
@@ -21864,6 +21859,11 @@
         {
           "start": "2027-12-23T16:25:00+01:00",
           "end": "2027-12-23T17:10:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:25:00+01:00",
+          "end": "2027-12-30T17:10:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -22115,6 +22115,11 @@
         {
           "start": "2027-12-23T17:15:00+01:00",
           "end": "2027-12-23T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T17:15:00+01:00",
+          "end": "2027-12-30T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -31908,7 +31913,7 @@
       "availability": {
         "status": "frei",
         "note": "nur noch 4 Plätze frei",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -31938,7 +31943,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Terminseite",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -31969,7 +31974,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offen, ohne Anmeldung",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -31999,7 +32004,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offen, ohne Anmeldung",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -32029,7 +32034,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "offen, ohne Anmeldung",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -32057,7 +32062,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Vorherige Anmeldung über das Formular auf der Terminseite",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -32098,7 +32103,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über die Terminseite",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -32126,7 +32131,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Vorherige Anmeldung über das Formular auf der Terminseite",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://familienbegleitung-duesseldorf.de/termine/",
       "sourceUrl": "https://familienbegleitung-duesseldorf.de/termine/",
@@ -32163,7 +32168,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt anmelden (buchbar)",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32229,7 +32234,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt anmelden (buchbar)",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32298,7 +32303,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32365,7 +32370,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32432,7 +32437,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32499,7 +32504,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt anmelden (buchbar)",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32561,7 +32566,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt anmelden (buchbar)",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32623,7 +32628,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32695,7 +32700,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32766,7 +32771,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32837,7 +32842,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32908,7 +32913,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -32979,7 +32984,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt anmelden (buchbar)",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -33024,7 +33029,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -33095,7 +33100,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt anmelden (buchbar)",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -33141,7 +33146,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -33209,7 +33214,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "nicht mehr buchbar: ausgebucht oder Anmeldefrist abgelaufen",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://app1.edoobox.com/de/HVH/?edref=hvh",
       "sourceUrl": "https://app1.edoobox.com/de/HVH/?edref=hvh",
@@ -33287,11 +33292,6 @@
       "url": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
       "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
       "sessions": [
-        {
-          "start": "2026-12-29T16:30:00+01:00",
-          "end": "2026-12-29T17:45:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T16:30:00+01:00",
           "end": "2027-01-05T17:45:00+01:00",
@@ -33520,6 +33520,257 @@
         "minMonths": 24,
         "maxMonths": 36
       }
+    },
+    {
+      "id": "n807hu3s",
+      "providerId": "ftv-1880-eltern-kind-turnen",
+      "venueId": "ftv-1880-eltern-kind-turnen-weberstrasse-5",
+      "title": "Eltern-Kind-Turnen Dienstag, 2–5 Jahre (Weberstraße)",
+      "summary": "Gemeinsame Bewegungsstunde für Eltern und Kinder mit Aufwärmspiel, Bewegungslandschaft und Abschlussspiel. Ein Elternteil und das Kind müssen im Verein angemeldet sein. Derzeit nur Warteliste.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "Kein Platz frei; Warteliste per E-Mail an die angegebene Adresse, frühestens nächstes Jahr wieder Plätze",
+        "checkedAt": "2026-12-29T10:04:26+01:00"
+      },
+      "url": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
+      "sourceUrl": "https://www.ftv-duesseldorf.de/sportangebot/eltern-kind-turnen/",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-05T16:30:00+01:00",
+          "end": "2027-01-05T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-12T16:30:00+01:00",
+          "end": "2027-01-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-19T16:30:00+01:00",
+          "end": "2027-01-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-26T16:30:00+01:00",
+          "end": "2027-01-26T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-02T16:30:00+01:00",
+          "end": "2027-02-02T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-09T16:30:00+01:00",
+          "end": "2027-02-09T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-16T16:30:00+01:00",
+          "end": "2027-02-16T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-23T16:30:00+01:00",
+          "end": "2027-02-23T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-02T16:30:00+01:00",
+          "end": "2027-03-02T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-09T16:30:00+01:00",
+          "end": "2027-03-09T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-16T16:30:00+01:00",
+          "end": "2027-03-16T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-23T16:30:00+01:00",
+          "end": "2027-03-23T18:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-03-30T16:30:00+02:00",
+          "end": "2027-03-30T18:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-06T16:30:00+02:00",
+          "end": "2027-04-06T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-13T16:30:00+02:00",
+          "end": "2027-04-13T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-20T16:30:00+02:00",
+          "end": "2027-04-20T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-27T16:30:00+02:00",
+          "end": "2027-04-27T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-04T16:30:00+02:00",
+          "end": "2027-05-04T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-11T16:30:00+02:00",
+          "end": "2027-05-11T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-18T16:30:00+02:00",
+          "end": "2027-05-18T18:00:00+02:00",
+          "maybeOff": "Pfingstferien"
+        },
+        {
+          "start": "2027-05-25T16:30:00+02:00",
+          "end": "2027-05-25T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-01T16:30:00+02:00",
+          "end": "2027-06-01T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-08T16:30:00+02:00",
+          "end": "2027-06-08T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-15T16:30:00+02:00",
+          "end": "2027-06-15T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-22T16:30:00+02:00",
+          "end": "2027-06-22T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-29T16:30:00+02:00",
+          "end": "2027-06-29T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-06T16:30:00+02:00",
+          "end": "2027-07-06T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-13T16:30:00+02:00",
+          "end": "2027-07-13T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-20T16:30:00+02:00",
+          "end": "2027-07-20T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-27T16:30:00+02:00",
+          "end": "2027-07-27T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-03T16:30:00+02:00",
+          "end": "2027-08-03T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-10T16:30:00+02:00",
+          "end": "2027-08-10T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-17T16:30:00+02:00",
+          "end": "2027-08-17T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-24T16:30:00+02:00",
+          "end": "2027-08-24T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-31T16:30:00+02:00",
+          "end": "2027-08-31T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-07T16:30:00+02:00",
+          "end": "2027-09-07T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-14T16:30:00+02:00",
+          "end": "2027-09-14T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-21T16:30:00+02:00",
+          "end": "2027-09-21T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-28T16:30:00+02:00",
+          "end": "2027-09-28T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-05T16:30:00+02:00",
+          "end": "2027-10-05T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-12T16:30:00+02:00",
+          "end": "2027-10-12T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-19T16:30:00+02:00",
+          "end": "2027-10-19T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-26T16:30:00+02:00",
+          "end": "2027-10-26T18:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-02T16:30:00+01:00",
+          "end": "2027-11-02T18:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-09T16:30:00+01:00",
+          "end": "2027-11-09T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-16T16:30:00+01:00",
+          "end": "2027-11-16T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-23T16:30:00+01:00",
+          "end": "2027-11-23T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-30T16:30:00+01:00",
+          "end": "2027-11-30T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-07T16:30:00+01:00",
+          "end": "2027-12-07T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-14T16:30:00+01:00",
+          "end": "2027-12-14T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-21T16:30:00+01:00",
+          "end": "2027-12-21T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-28T16:30:00+01:00",
+          "end": "2027-12-28T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2026-12-30T07:56:29+01:00"
     },
     {
       "id": "ru0d8rnw",
@@ -37977,6 +38228,11 @@
         {
           "start": "2027-12-23T16:00:00+01:00",
           "end": "2027-12-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:00:00+01:00",
+          "end": "2027-12-30T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -38227,6 +38483,11 @@
         {
           "start": "2027-12-23T16:30:00+01:00",
           "end": "2027-12-23T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:30:00+01:00",
+          "end": "2027-12-30T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -38477,6 +38738,11 @@
         {
           "start": "2027-12-23T16:30:00+01:00",
           "end": "2027-12-23T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:30:00+01:00",
+          "end": "2027-12-30T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -38727,6 +38993,11 @@
         {
           "start": "2027-12-23T17:15:00+01:00",
           "end": "2027-12-23T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T17:15:00+01:00",
+          "end": "2027-12-30T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -41742,7 +42013,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Platzangabe nicht genannt",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.hebavit.de/hebavit-aktuelle-termine/",
       "sourceUrl": "https://www.hebavit.de/hebavit-aktuelle-termine/",
@@ -48478,39 +48749,6 @@
       }
     },
     {
-      "id": "smu3qkvc",
-      "providerId": "puppentheater-helmholtzstrasse",
-      "venueId": "puppentheater-helmholtzstrasse",
-      "title": "Kasper und der Weihnachtsmann (ab 2,5 Jahren)",
-      "summary": "Kasper bringt seinen Wunschzettel persönlich zum Weihnachtsmann und reist mit den Kindern zum Nordpol. Live gespieltes Puppentheater, etwa 35 Minuten. Karten nur telefonisch reservieren.",
-      "category": "buehne",
-      "topics": [
-        "theater"
-      ],
-      "format": "einmalig",
-      "registration": "mit-anmeldung",
-      "cost": "kostenpflichtig",
-      "availability": {
-        "status": "ausgebucht",
-        "note": "Ausverkauft laut Spielplan",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
-      },
-      "url": "https://puppentheater.de/veranstaltungen/kasper-und-der-weihnachtsmann-23/",
-      "sourceUrl": "https://puppentheater.de/",
-      "sessions": [
-        {
-          "start": "2026-12-29T11:00:00+01:00",
-          "end": "2026-12-29T11:35:00+01:00"
-        }
-      ],
-      "listedAt": "2026-12-29T00:04:27+01:00",
-      "price": "Kinder 10 €, Erwachsene 10 €, Familientag 8 €",
-      "age": {
-        "minMonths": 30,
-        "maxMonths": 36
-      }
-    },
-    {
       "id": "hht10a71",
       "providerId": "rohrspatz-duesseldorf",
       "venueId": "rohrspatz-duesseldorf",
@@ -49234,7 +49472,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165 € (10 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail",
@@ -49242,10 +49479,6 @@
       },
       "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
       "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-      "age": {
-        "minMonths": 18,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-01-08T10:30:00+01:00",
@@ -49289,7 +49522,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T12:26:41+01:00"
+      "listedAt": "2026-12-29T12:26:41+01:00",
+      "price": "165 € (10 Termine)",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      }
     },
     {
       "id": "6e983105",
@@ -50547,7 +50785,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165 € (10 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail",
@@ -50555,10 +50792,6 @@
       },
       "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
       "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-08T10:30:00+01:00",
@@ -50602,7 +50835,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T12:26:41+01:00"
+      "listedAt": "2026-12-29T12:26:41+01:00",
+      "price": "165 € (10 Termine)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 18
+      }
     },
     {
       "id": "2nhj0x9u",
@@ -50618,7 +50856,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165 € (10 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail",
@@ -50626,10 +50863,6 @@
       },
       "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
       "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-08T11:30:00+01:00",
@@ -50673,7 +50906,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T12:26:41+01:00"
+      "listedAt": "2026-12-29T12:26:41+01:00",
+      "price": "165 € (10 Termine)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 18
+      }
     },
     {
       "id": "drbruitk",
@@ -50689,7 +50927,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165 € (10 Termine)",
       "availability": {
         "status": "unbekannt",
         "note": "Online buchbar; bei Ausbuchung Eintrag auf die Wartebank per E-Mail",
@@ -50697,10 +50934,6 @@
       },
       "url": "https://rohrspatz-duesseldorf.de/eltern-kind-kurs-duesseldorf",
       "sourceUrl": "https://api.yolawo.de/widgets/6b224b3168e8df6e91856ae9/offers?view=default",
-      "age": {
-        "minMonths": 12,
-        "maxMonths": 18
-      },
       "sessions": [
         {
           "start": "2027-01-08T11:30:00+01:00",
@@ -50744,7 +50977,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T12:26:41+01:00"
+      "listedAt": "2026-12-29T12:26:41+01:00",
+      "price": "165 € (10 Termine)",
+      "age": {
+        "minMonths": 12,
+        "maxMonths": 18
+      }
     },
     {
       "id": "g71j9gho",
@@ -52789,11 +53027,6 @@
       "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sessions": [
         {
-          "start": "2026-12-29T10:00:00+01:00",
-          "end": "2026-12-29T12:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2027-01-05T10:00:00+01:00",
           "end": "2027-01-05T12:00:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -53260,6 +53493,11 @@
         {
           "start": "2027-12-23T16:00:00+01:00",
           "end": "2027-12-23T17:30:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:00:00+01:00",
+          "end": "2027-12-30T17:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -53505,6 +53743,11 @@
         {
           "start": "2027-12-23T10:30:00+01:00",
           "end": "2027-12-23T12:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T10:30:00+01:00",
+          "end": "2027-12-30T12:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -53781,11 +54024,6 @@
       "url": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sessions": [
-        {
-          "start": "2026-12-29T10:30:00+01:00",
-          "end": "2026-12-29T12:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T10:30:00+01:00",
           "end": "2027-01-05T12:00:00+01:00",
@@ -54252,6 +54490,11 @@
         {
           "start": "2027-12-23T09:00:00+01:00",
           "end": "2027-12-23T10:30:00+01:00"
+        },
+        {
+          "start": "2027-12-30T09:00:00+01:00",
+          "end": "2027-12-30T10:30:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -55266,11 +55509,6 @@
       "sourceUrl": "https://www.sos-kinderdorf.de/service/download/Programm%20im%20Mehrgenerationenhaus?id=238436",
       "sessions": [
         {
-          "start": "2026-12-29T09:30:00+01:00",
-          "end": "2026-12-29T10:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
-        {
           "start": "2027-01-05T09:30:00+01:00",
           "end": "2027-01-05T10:30:00+01:00",
           "maybeOff": "Weihnachtsferien"
@@ -55764,16 +56002,11 @@
       "availability": {
         "status": "wenige",
         "note": "2 Plätze frei laut Übersicht; Anmeldung im Online-Portal",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sessions": [
-        {
-          "start": "2026-12-29T16:30:00+01:00",
-          "end": "2026-12-29T17:30:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T16:30:00+01:00",
           "end": "2027-01-05T17:30:00+01:00",
@@ -56020,16 +56253,11 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sessions": [
-        {
-          "start": "2026-12-29T16:00:00+01:00",
-          "end": "2026-12-29T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T16:00:00+01:00",
           "end": "2027-01-05T17:00:00+01:00",
@@ -56260,6 +56488,261 @@
       }
     },
     {
+      "id": "vmac2ov3",
+      "providerId": "sportgeister-duesseldorf",
+      "venueId": "sportgeister-duesseldorf-ort-unklar",
+      "title": "Eltern-Kind-Turnen ca. 2–4 Jahre, donnerstags, Bilk (Florastraße)",
+      "summary": "Turnen für Kleinkinder gemeinsam mit Eltern in der Realschule an der Florastraße. Die Gruppe läuft fortlaufend; Anmeldung und Vereinsmitgliedschaft über das Online-Portal.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "ausgebucht",
+        "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal",
+        "checkedAt": "2026-12-30T07:53:51+01:00"
+      },
+      "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
+      "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
+      "age": {
+        "minMonths": 24,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2026-12-31T16:00:00+01:00",
+          "end": "2026-12-31T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        },
+        {
+          "start": "2027-01-07T16:00:00+01:00",
+          "end": "2027-01-07T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-14T16:00:00+01:00",
+          "end": "2027-01-14T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-21T16:00:00+01:00",
+          "end": "2027-01-21T17:00:00+01:00"
+        },
+        {
+          "start": "2027-01-28T16:00:00+01:00",
+          "end": "2027-01-28T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-04T16:00:00+01:00",
+          "end": "2027-02-04T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-11T16:00:00+01:00",
+          "end": "2027-02-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-18T16:00:00+01:00",
+          "end": "2027-02-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-02-25T16:00:00+01:00",
+          "end": "2027-02-25T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-04T16:00:00+01:00",
+          "end": "2027-03-04T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-11T16:00:00+01:00",
+          "end": "2027-03-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-18T16:00:00+01:00",
+          "end": "2027-03-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-03-25T16:00:00+01:00",
+          "end": "2027-03-25T17:00:00+01:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-01T16:00:00+02:00",
+          "end": "2027-04-01T17:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-08T16:00:00+02:00",
+          "end": "2027-04-08T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-15T16:00:00+02:00",
+          "end": "2027-04-15T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-22T16:00:00+02:00",
+          "end": "2027-04-22T17:00:00+02:00"
+        },
+        {
+          "start": "2027-04-29T16:00:00+02:00",
+          "end": "2027-04-29T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-06T16:00:00+02:00",
+          "end": "2027-05-06T17:00:00+02:00",
+          "maybeOff": "Christi Himmelfahrt"
+        },
+        {
+          "start": "2027-05-13T16:00:00+02:00",
+          "end": "2027-05-13T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-20T16:00:00+02:00",
+          "end": "2027-05-20T17:00:00+02:00"
+        },
+        {
+          "start": "2027-05-27T16:00:00+02:00",
+          "end": "2027-05-27T17:00:00+02:00",
+          "maybeOff": "Fronleichnam"
+        },
+        {
+          "start": "2027-06-03T16:00:00+02:00",
+          "end": "2027-06-03T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-10T16:00:00+02:00",
+          "end": "2027-06-10T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-17T16:00:00+02:00",
+          "end": "2027-06-17T17:00:00+02:00"
+        },
+        {
+          "start": "2027-06-24T16:00:00+02:00",
+          "end": "2027-06-24T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-01T16:00:00+02:00",
+          "end": "2027-07-01T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-08T16:00:00+02:00",
+          "end": "2027-07-08T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-15T16:00:00+02:00",
+          "end": "2027-07-15T17:00:00+02:00"
+        },
+        {
+          "start": "2027-07-22T16:00:00+02:00",
+          "end": "2027-07-22T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-29T16:00:00+02:00",
+          "end": "2027-07-29T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-05T16:00:00+02:00",
+          "end": "2027-08-05T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-12T16:00:00+02:00",
+          "end": "2027-08-12T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-19T16:00:00+02:00",
+          "end": "2027-08-19T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-26T16:00:00+02:00",
+          "end": "2027-08-26T17:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-02T16:00:00+02:00",
+          "end": "2027-09-02T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-09T16:00:00+02:00",
+          "end": "2027-09-09T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-16T16:00:00+02:00",
+          "end": "2027-09-16T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-23T16:00:00+02:00",
+          "end": "2027-09-23T17:00:00+02:00"
+        },
+        {
+          "start": "2027-09-30T16:00:00+02:00",
+          "end": "2027-09-30T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-07T16:00:00+02:00",
+          "end": "2027-10-07T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-14T16:00:00+02:00",
+          "end": "2027-10-14T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-21T16:00:00+02:00",
+          "end": "2027-10-21T17:00:00+02:00"
+        },
+        {
+          "start": "2027-10-28T16:00:00+02:00",
+          "end": "2027-10-28T17:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-04T16:00:00+01:00",
+          "end": "2027-11-04T17:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-11T16:00:00+01:00",
+          "end": "2027-11-11T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-18T16:00:00+01:00",
+          "end": "2027-11-18T17:00:00+01:00"
+        },
+        {
+          "start": "2027-11-25T16:00:00+01:00",
+          "end": "2027-11-25T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-02T16:00:00+01:00",
+          "end": "2027-12-02T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-09T16:00:00+01:00",
+          "end": "2027-12-09T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-16T16:00:00+01:00",
+          "end": "2027-12-16T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-23T16:00:00+01:00",
+          "end": "2027-12-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:00:00+01:00",
+          "end": "2027-12-30T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2026-12-30T07:56:29+01:00"
+    },
+    {
       "id": "0q90dqqz",
       "providerId": "sportgeister-duesseldorf",
       "venueId": "sportgeister-duesseldorf",
@@ -56276,7 +56759,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
@@ -56527,16 +57010,11 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sessions": [
-        {
-          "start": "2026-12-29T16:00:00+01:00",
-          "end": "2026-12-29T17:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T16:00:00+01:00",
           "end": "2027-01-05T17:00:00+01:00",
@@ -56783,7 +57261,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
@@ -57032,7 +57510,7 @@
       "availability": {
         "status": "ausgebucht",
         "note": "0 Plätze laut Übersicht; Anmeldung im Online-Portal",
-        "checkedAt": "2026-12-29T10:04:26+01:00"
+        "checkedAt": "2026-12-30T07:53:51+01:00"
       },
       "url": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
       "sourceUrl": "https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze",
@@ -57511,6 +57989,11 @@
         {
           "start": "2027-12-23T16:15:00+01:00",
           "end": "2027-12-23T17:15:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:15:00+01:00",
+          "end": "2027-12-30T17:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -57761,6 +58244,11 @@
         {
           "start": "2027-12-23T17:15:00+01:00",
           "end": "2027-12-23T18:15:00+01:00"
+        },
+        {
+          "start": "2027-12-30T17:15:00+01:00",
+          "end": "2027-12-30T18:15:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -58268,6 +58756,255 @@
       }
     },
     {
+      "id": "sforvr95",
+      "providerId": "tbh-hassels-eltern-kind-turnen",
+      "venueId": "tbh-hassels-eltern-kind-turnen-sporthalle-der-kgs-buchenstrasse",
+      "title": "Eltern-Kind-Turnen Freitag 16:00 (Reisholz, Alica, Geschwister willkommen)",
+      "summary": "Offenes Konzept, bei dem auch Geschwister mitmachen können, zusammen mit einer vertrauten Begleitperson. Für Kinder, die schon laufen können. Anmeldung bei der Übungsleiterin.",
+      "category": "bewegung",
+      "topics": [
+        "eltern-kind-turnen",
+        "bewegung"
+      ],
+      "format": "regelmaessig",
+      "registration": "mit-anmeldung",
+      "cost": "kostenpflichtig",
+      "availability": {
+        "status": "unbekannt",
+        "note": "Anmeldung über die Übungsleiterinnen per Telefon oder WhatsApp",
+        "checkedAt": "2026-12-29T10:04:26+01:00"
+      },
+      "url": "https://tbh-sport.de/eltern-kind-turnen/",
+      "sourceUrl": "https://tbh-sport.de/eltern-kind-turnen/",
+      "age": {
+        "minMonths": 18,
+        "maxMonths": 36
+      },
+      "sessions": [
+        {
+          "start": "2027-01-01T16:00:00+01:00",
+          "end": "2027-01-01T18:00:00+01:00",
+          "maybeOff": "Neujahr"
+        },
+        {
+          "start": "2027-01-08T16:00:00+01:00",
+          "end": "2027-01-08T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-15T16:00:00+01:00",
+          "end": "2027-01-15T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-22T16:00:00+01:00",
+          "end": "2027-01-22T18:00:00+01:00"
+        },
+        {
+          "start": "2027-01-29T16:00:00+01:00",
+          "end": "2027-01-29T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-05T16:00:00+01:00",
+          "end": "2027-02-05T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-12T16:00:00+01:00",
+          "end": "2027-02-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-19T16:00:00+01:00",
+          "end": "2027-02-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-02-26T16:00:00+01:00",
+          "end": "2027-02-26T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-05T16:00:00+01:00",
+          "end": "2027-03-05T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-12T16:00:00+01:00",
+          "end": "2027-03-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-19T16:00:00+01:00",
+          "end": "2027-03-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-03-26T16:00:00+01:00",
+          "end": "2027-03-26T18:00:00+01:00",
+          "maybeOff": "Karfreitag"
+        },
+        {
+          "start": "2027-04-02T16:00:00+02:00",
+          "end": "2027-04-02T18:00:00+02:00",
+          "maybeOff": "Osterferien"
+        },
+        {
+          "start": "2027-04-09T16:00:00+02:00",
+          "end": "2027-04-09T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-16T16:00:00+02:00",
+          "end": "2027-04-16T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-23T16:00:00+02:00",
+          "end": "2027-04-23T18:00:00+02:00"
+        },
+        {
+          "start": "2027-04-30T16:00:00+02:00",
+          "end": "2027-04-30T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-07T16:00:00+02:00",
+          "end": "2027-05-07T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-14T16:00:00+02:00",
+          "end": "2027-05-14T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-21T16:00:00+02:00",
+          "end": "2027-05-21T18:00:00+02:00"
+        },
+        {
+          "start": "2027-05-28T16:00:00+02:00",
+          "end": "2027-05-28T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-04T16:00:00+02:00",
+          "end": "2027-06-04T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-11T16:00:00+02:00",
+          "end": "2027-06-11T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-18T16:00:00+02:00",
+          "end": "2027-06-18T18:00:00+02:00"
+        },
+        {
+          "start": "2027-06-25T16:00:00+02:00",
+          "end": "2027-06-25T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-02T16:00:00+02:00",
+          "end": "2027-07-02T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-09T16:00:00+02:00",
+          "end": "2027-07-09T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-16T16:00:00+02:00",
+          "end": "2027-07-16T18:00:00+02:00"
+        },
+        {
+          "start": "2027-07-23T16:00:00+02:00",
+          "end": "2027-07-23T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-07-30T16:00:00+02:00",
+          "end": "2027-07-30T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-06T16:00:00+02:00",
+          "end": "2027-08-06T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-13T16:00:00+02:00",
+          "end": "2027-08-13T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-20T16:00:00+02:00",
+          "end": "2027-08-20T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-08-27T16:00:00+02:00",
+          "end": "2027-08-27T18:00:00+02:00",
+          "maybeOff": "Sommerferien"
+        },
+        {
+          "start": "2027-09-03T16:00:00+02:00",
+          "end": "2027-09-03T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-10T16:00:00+02:00",
+          "end": "2027-09-10T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-17T16:00:00+02:00",
+          "end": "2027-09-17T18:00:00+02:00"
+        },
+        {
+          "start": "2027-09-24T16:00:00+02:00",
+          "end": "2027-09-24T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-01T16:00:00+02:00",
+          "end": "2027-10-01T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-08T16:00:00+02:00",
+          "end": "2027-10-08T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-15T16:00:00+02:00",
+          "end": "2027-10-15T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-22T16:00:00+02:00",
+          "end": "2027-10-22T18:00:00+02:00"
+        },
+        {
+          "start": "2027-10-29T16:00:00+02:00",
+          "end": "2027-10-29T18:00:00+02:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-05T16:00:00+01:00",
+          "end": "2027-11-05T18:00:00+01:00",
+          "maybeOff": "Herbstferien"
+        },
+        {
+          "start": "2027-11-12T16:00:00+01:00",
+          "end": "2027-11-12T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-19T16:00:00+01:00",
+          "end": "2027-11-19T18:00:00+01:00"
+        },
+        {
+          "start": "2027-11-26T16:00:00+01:00",
+          "end": "2027-11-26T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-03T16:00:00+01:00",
+          "end": "2027-12-03T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-10T16:00:00+01:00",
+          "end": "2027-12-10T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-17T16:00:00+01:00",
+          "end": "2027-12-17T18:00:00+01:00"
+        },
+        {
+          "start": "2027-12-24T16:00:00+01:00",
+          "end": "2027-12-24T18:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
+        }
+      ],
+      "listedAt": "2026-12-30T07:56:29+01:00"
+    },
+    {
       "id": "1112u4bd",
       "providerId": "tbh-hassels-eltern-kind-turnen",
       "venueId": "tbh-hassels-eltern-kind-turnen",
@@ -58543,11 +59280,6 @@
       "url": "https://www.tg1881.de/eltern-kind-turnen/",
       "sourceUrl": "https://www.tg1881.de/eltern-kind-turnen/",
       "sessions": [
-        {
-          "start": "2026-12-29T17:00:00+01:00",
-          "end": "2026-12-29T18:00:00+01:00",
-          "maybeOff": "Weihnachtsferien"
-        },
         {
           "start": "2027-01-05T17:00:00+01:00",
           "end": "2027-01-05T18:00:00+01:00",
@@ -60486,6 +61218,11 @@
         {
           "start": "2027-12-23T16:00:00+01:00",
           "end": "2027-12-23T17:00:00+01:00"
+        },
+        {
+          "start": "2027-12-30T16:00:00+01:00",
+          "end": "2027-12-30T17:00:00+01:00",
+          "maybeOff": "Weihnachtsferien"
         }
       ],
       "listedAt": "2026-12-29T00:04:27+01:00",
@@ -61831,8 +62568,8 @@
       {
         "id": "drk-familienbildung-duesseldorf-philipp-scheidemann-strasse-15",
         "name": "städt. Familienzentrum",
-        "address": "Philipp-Scheidemann-Straße 15, 40595 Düsseldorf",
         "district": "Hellerhof",
+        "address": "Philipp-Scheidemann-Straße 15, 40595 Düsseldorf",
         "geo": {
           "lat": 51.1320496,
           "lon": 6.9003053
@@ -61841,32 +62578,50 @@
       {
         "id": "drk-familienbildung-duesseldorf-ingeborg-bachmann-strasse-29",
         "name": "Ingeborg-Bachmann-Straße 29",
-        "address": "Ingeborg-Bachmann-Straße 29, 40595 Düsseldorf",
         "district": "Hellerhof",
+        "address": "Ingeborg-Bachmann-Straße 29, 40595 Düsseldorf",
         "geo": {
           "lat": 51.130766,
           "lon": 6.9059164
         }
       }
     ],
+    "tbh-hassels-eltern-kind-turnen": [
+      {
+        "id": "tbh-hassels-eltern-kind-turnen-sporthalle-der-kgs-buchenstrasse",
+        "name": "Sporthalle der KGS Buchenstraße"
+      }
+    ],
+    "ftv-1880-eltern-kind-turnen": [
+      {
+        "id": "ftv-1880-eltern-kind-turnen-weberstrasse-5",
+        "name": "Weberstraße 5"
+      }
+    ],
     "gtv-gerresheim-eltern-kind": [
       {
         "id": "gtv-gerresheim-eltern-kind-tannenhofweg-45",
         "name": "Wasserspielplatz",
-        "address": "Tannenhofweg 45, 40627 Düsseldorf",
         "district": "Vennhausen",
+        "address": "Tannenhofweg 45, 40627 Düsseldorf",
         "geo": {
           "lat": 51.2139542,
           "lon": 6.8569827
         }
       }
     ],
+    "sportgeister-duesseldorf": [
+      {
+        "id": "sportgeister-duesseldorf-ort-unklar",
+        "name": "Ort beim Anbieter nachsehen"
+      }
+    ],
     "efa-duesseldorf": [
       {
         "id": "efa-duesseldorf-daimlerstrasse-12",
         "name": "Ev. Familienzentrum NRW",
-        "address": "Daimlerstraße 12, 40235 Düsseldorf",
         "district": "Flingern Nord",
+        "address": "Daimlerstraße 12, 40235 Düsseldorf",
         "geo": {
           "lat": 51.2308197,
           "lon": 6.8240501
@@ -61875,8 +62630,8 @@
       {
         "id": "efa-duesseldorf-wettinerstrasse-6",
         "name": "Ev. Familienzentrum",
-        "address": "Wettinerstraße 6, 40547 Düsseldorf",
         "district": "Oberkassel",
+        "address": "Wettinerstraße 6, 40547 Düsseldorf",
         "geo": {
           "lat": 51.2343446,
           "lon": 6.749346
@@ -61885,8 +62640,8 @@
       {
         "id": "efa-duesseldorf-vereinsstrasse-10",
         "name": "Ev. Familienzentrum",
-        "address": "Vereinsstraße 10, 40625 Düsseldorf",
         "district": "Gerresheim",
+        "address": "Vereinsstraße 10, 40625 Düsseldorf",
         "geo": {
           "lat": 51.2273342,
           "lon": 6.8632281
@@ -61895,8 +62650,8 @@
       {
         "id": "efa-duesseldorf-wildenbruchstrasse-39-c",
         "name": "Ev. Familienzentrum",
-        "address": "Wildenbruchstraße 39c, 40545 Düsseldorf",
         "district": "Oberkassel",
+        "address": "Wildenbruchstraße 39c, 40545 Düsseldorf",
         "geo": {
           "lat": 51.2281897,
           "lon": 6.7552428
@@ -61905,8 +62660,8 @@
       {
         "id": "efa-duesseldorf-dresdener-strasse-59",
         "name": "Städt. Kita",
-        "address": "Dresdener Straße 59, 40595 Düsseldorf",
         "district": "Hellerhof",
+        "address": "Dresdener Straße 59, 40595 Düsseldorf",
         "geo": {
           "lat": 51.1342472,
           "lon": 6.9100653
@@ -61915,8 +62670,8 @@
       {
         "id": "efa-duesseldorf-oberrather-strasse-33",
         "name": "Ev. Familienzentrum",
-        "address": "Oberrather Straße 33, 40472 Düsseldorf",
         "district": "Rath",
+        "address": "Oberrather Straße 33, 40472 Düsseldorf",
         "geo": {
           "lat": 51.2645563,
           "lon": 6.8243186
@@ -61925,8 +62680,8 @@
       {
         "id": "efa-duesseldorf-ahornallee-7",
         "name": "Ev. Familienzentrum",
-        "address": "Ahornallee 7, 40468 Düsseldorf",
         "district": "Unterrath",
+        "address": "Ahornallee 7, 40468 Düsseldorf",
         "geo": {
           "lat": 51.2749913,
           "lon": 6.7822214
@@ -61935,8 +62690,8 @@
       {
         "id": "efa-duesseldorf-hoeherweg-6",
         "name": "Städt. Familienzentrum",
-        "address": "Höherweg 6, 40233 Düsseldorf",
         "district": "Flingern Süd",
+        "address": "Höherweg 6, 40233 Düsseldorf",
         "geo": {
           "lat": 51.2242901,
           "lon": 6.806304
@@ -61945,8 +62700,8 @@
       {
         "id": "efa-duesseldorf-am-falder-137",
         "name": "Ev. Familienzentrum",
-        "address": "Am Falder 137, 40589 Düsseldorf",
         "district": "Holthausen",
+        "address": "Am Falder 137, 40589 Düsseldorf",
         "geo": {
           "lat": 51.1725482,
           "lon": 6.8261416
@@ -61957,8 +62712,8 @@
       {
         "id": "awo-familienbildung-duesseldorf-immigrather-strasse-45",
         "name": "AWO Aktiv- und Stadtteiltreff Wersten",
-        "address": "Immigrather Straße 45, 40591 Düsseldorf",
         "district": "Wersten",
+        "address": "Immigrather Straße 45, 40591 Düsseldorf",
         "geo": {
           "lat": 51.1835127,
           "lon": 6.8282114
@@ -61969,8 +62724,8 @@
       {
         "id": "asg-bildungsforum-grevenbroicher-weg-5",
         "name": "Diakonie Düsseldorf",
-        "address": "Grevenbroicher Weg 5, 40547 Düsseldorf",
         "district": "Lörick",
+        "address": "Grevenbroicher Weg 5, 40547 Düsseldorf",
         "geo": {
           "lat": 51.241379,
           "lon": 6.728323
@@ -61979,8 +62734,8 @@
       {
         "id": "asg-bildungsforum-sternwartstrasse-65",
         "name": "Familienzentrum St. Bonifatius",
-        "address": "Sternwartstraße 65, 40223 Düsseldorf",
         "district": "Bilk",
+        "address": "Sternwartstraße 65, 40223 Düsseldorf",
         "geo": {
           "lat": 51.2042768,
           "lon": 6.7637106
@@ -61989,8 +62744,8 @@
       {
         "id": "asg-bildungsforum-florensstrasse-28",
         "name": "Familienzentrum St. Blasius",
-        "address": "Florensstraße 28, 40221 Düsseldorf",
         "district": "Hamm",
+        "address": "Florensstraße 28, 40221 Düsseldorf",
         "geo": {
           "lat": 51.2064965,
           "lon": 6.7406852
@@ -61999,8 +62754,8 @@
       {
         "id": "asg-bildungsforum-pastor-busch-weg-7-9",
         "name": "Familienzentrum Christus König",
-        "address": "Pastor-Busch-Weg 7-9, 40547 Düsseldorf",
         "district": "Oberkassel",
+        "address": "Pastor-Busch-Weg 7-9, 40547 Düsseldorf",
         "geo": {
           "lat": 51.23861,
           "lon": 6.73705
@@ -62009,8 +62764,8 @@
       {
         "id": "asg-bildungsforum-huelsmeyerstrasse-28",
         "name": "Städtisches Familienzentrum Hülsmeyerstraße",
-        "address": "Hülsmeyerstraße 28, 40629 Düsseldorf",
         "district": "Grafenberg",
+        "address": "Hülsmeyerstraße 28, 40629 Düsseldorf",
         "geo": {
           "lat": 51.2587229,
           "lon": 6.8651332
@@ -62019,8 +62774,8 @@
       {
         "id": "asg-bildungsforum-diedenhofener-strasse-7-a",
         "name": "Katholische Kindertagesstätte St. Michael Derendorf",
-        "address": "Diedenhofener Straße 7a, 40476 Düsseldorf",
         "district": "Derendorf",
+        "address": "Diedenhofener Straße 7a, 40476 Düsseldorf",
         "geo": {
           "lat": 51.2471906,
           "lon": 6.7799487
@@ -62029,8 +62784,8 @@
       {
         "id": "asg-bildungsforum-auf-der-reide-2",
         "name": "Familienzentrum Papst Johannes",
-        "address": "Auf der Reide 2, 40468 Düsseldorf",
         "district": "Unterrath",
+        "address": "Auf der Reide 2, 40468 Düsseldorf",
         "geo": {
           "lat": 51.2732391,
           "lon": 6.7919164
@@ -62039,8 +62794,8 @@
       {
         "id": "asg-bildungsforum-am-scheitenweg-4",
         "name": "Familienzentrum Itter-Himmelgeist",
-        "address": "Am Scheitenweg 4, 40589 Düsseldorf",
         "district": "Himmelgeist",
+        "address": "Am Scheitenweg 4, 40589 Düsseldorf",
         "geo": {
           "lat": 51.1741974,
           "lon": 6.8082022
