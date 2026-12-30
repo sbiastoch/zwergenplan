@@ -1,5 +1,5 @@
 /**
- * robots.txt nach RFC 9309 (Plan 0048, E8), rein: Datei lesen, Regeln für unseren Token wählen, einen Pfad prüfen;
+ * robots.txt nach RFC 9309 (Plan 0048, E8; nicht erreichbar heißt erlaubt, ADR 0060), rein: Datei lesen, Regeln für unseren Token wählen, einen Pfad prüfen;
  * dazu `Crawl-delay` und die Entscheidungen des Taktgebers (Plan 0063). Den Abruf samt Cache je Origin (RFC 9309, 2.3)
  * macht `io/robots.ts`, den Takt je Host `io/http.ts`.
  */
@@ -230,13 +230,15 @@ export function paceDecision(i: {
   now: number;
   waitedMs: number;
   maxWaitMs?: number;
+  /** robots.txt nicht zu lesen: Der Abstand ist unserer (ADR 0060) */
+  ohneRobots?: boolean;
 }): { waitMs: number } | { refuse: string } {
   if (i.delayMs === undefined || i.lastEndMs === undefined) return { waitMs: 0 };
   const waitMs = Math.max(0, i.lastEndMs + i.delayMs - i.now);
   const max = i.maxWaitMs ?? MAX_HOST_WAIT_MIN * 60_000;
   if (waitMs > 0 && i.waitedMs + waitMs > max)
     return {
-      refuse: `robots.txt: Crawl-delay ${seconds(i.delayMs)}, Wartezeit je Host (${Math.round(max / 60_000)} Min.) erschöpft`,
+      refuse: `${i.ohneRobots ? "Abstand ohne lesbare robots.txt" : "robots.txt: Crawl-delay"} ${seconds(i.delayMs)}, Wartezeit je Host (${Math.round(max / 60_000)} Min.) erschöpft`,
     };
   return { waitMs };
 }
@@ -257,7 +259,10 @@ export function renderCrawlDelay(all: readonly CrawlDelayStat[]): string {
   const without = all.filter((s) => s.ohneRobots).sort((a, b) => a.host.localeCompare(b.host));
   const own = renderDelays(all.filter((s) => !s.ohneRobots));
   if (without.length === 0) return own;
-  const lines = without.map((s) => `- ${s.host}: ${s.requests} Anfragen, ${s.ohneRobots}`);
+  const lines = without.flatMap((s) => [
+    `- ${s.host}: ${s.requests} Anfragen, ${s.ohneRobots}`,
+    ...s.refused.map((x) => `  - nicht abgerufen: ${x.url}: ${x.reason}`),
+  ]);
   return [own, "## Ohne lesbare robots.txt abgerufen (ADR 0060)", "", ...lines, ""].join("\n");
 }
 

@@ -60,17 +60,20 @@ let exceptions: readonly RobotsException[] = [];
 
 /**
  * Adressen, von denen der Katalog weiß, dass sie gesperrt sind (`blocked`, `despiteRobots`): Ist die robots.txt nicht
- * zu lesen, gibt es dort keinen Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Jeder Lauf setzt sie.
+ * zu lesen, gibt es dort keinen Zweifel, und sie bleiben für den Lauf zu (ADR 0060, Punkt 5). Jeder Lauf setzt sie;
+ * vergisst es einer, bleibt ohne lesbare robots.txt alles zu.
  */
-export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0]): void {
-  knownBans = catalog.flatMap((p) =>
+export function setKnownBans(catalog: Parameters<typeof exceptionsOf>[0] | undefined): void {
+  knownBans = catalog?.flatMap((p) =>
     p.programme.flatMap((g) => [
-      ...(g.blocked ? [{ prefix: g.url }] : []),
+      ...(g.blocked ? [{ prefix: beforePlaceholder(g.url) }] : []),
       ...(g.despiteRobots ? [{ prefix: g.despiteRobots.prefix }] : []),
     ]),
   );
 }
-let knownBans: ReadonlyArray<{ prefix: string }> = [];
+let knownBans: ReadonlyArray<{ prefix: string }> | undefined;
+/** `…/plan?ort=1&von={von}` → `…/plan?ort=1`: der Anfang bis zur letzten Grenze vor dem Platzhalter */
+const beforePlaceholder = (url: string) => (/\{(von|bis)\}/.test(url) ? url.replace(/[/?&][^/?&{]*\{.*$/, "") : url);
 const llmsByOrigin = new Map<string, Promise<LlmsState>>();
 const exceptionStats = new Map<string, ExceptionStat>();
 /** Genutzte und nicht geltende Ausnahmen dieses Laufs, für den Bericht */
@@ -200,6 +203,7 @@ function hostPacer(c: Clock) {
       statOf(hostKey(url), delayMs).refused.push({ url, reason });
     },
     async run<T>(url: string, own: number | undefined, signal: AbortSignal | undefined, fn: () => Promise<T>) {
+      const { origin } = new URL(url);
       const host = hostKey(url);
       if (own) known.set(host, Math.max(known.get(host) ?? 0, own));
       const delayMs = own ?? known.get(host);
@@ -215,8 +219,17 @@ function hostPacer(c: Clock) {
       );
       try {
         await untilOrAborted(prev, signal);
+        // inzwischen kann eine andere Seite des Hosts gescheitert sein: ohne Warten, ohne Anfrage (ADR 0060, Punkt 3)
+        const gone = robots.dead(origin);
+        if (gone) throw new RobotsError(gone, "voruebergehend");
         const st = statOf(host, delayMs);
-        const d = paceDecision({ delayMs, lastEndMs: lastEnd.get(host), now: c.now(), waitedMs: st.waitedMs });
+        const d = paceDecision({
+          delayMs,
+          lastEndMs: lastEnd.get(host),
+          now: c.now(),
+          waitedMs: st.waitedMs,
+          ohneRobots: robots.unreachable(origin) !== undefined,
+        });
         if ("refuse" in d) {
           st.refused.push({ url, reason: d.refuse });
           // am Lauf, nicht an der Seite: technisch, im Entdecken ein Klärfall (Review, M3)
@@ -270,7 +283,7 @@ async function checkRobots(url: string, opts: RequestOptions): Promise<number | 
     opts.signal,
   );
   if (!verdict.ok && verdict.klasse === "voruebergehend") throw new RobotsError(verdict.reason, verdict.klasse);
-  if (verdict.ok && verdict.unreachable && coveringExceptions(knownBans, url).length > 0)
+  if (verdict.ok && verdict.unreachable && (!knownBans || coveringExceptions(knownBans, url).length > 0))
     throw new RobotsError(verdict.unreachable, "voruebergehend");
   const { origin } = new URL(url);
   // auch für erlaubte Adressen: So ist die llms.txt vor jedem Platz auf dem Host da. Käme sie erst, wenn ein Browser auf
@@ -423,11 +436,7 @@ async function fetchFollowing(
     const delayMs = await admit(current, opts);
     const at = current;
     const sent = { headers, method, body };
-    const { origin } = new URL(at);
-    const lost = opts.robots === false ? undefined : robots.unreachable(origin);
     const step = await pacer.run(at, delayMs, opts.signal, async () => {
-      // im Platz erneut prüfen: Inzwischen kann eine andere Seite des Hosts gescheitert sein (ADR 0060, Punkt 3)
-      if (lost) await checkRobots(at, opts);
       const started = clock.now();
       const timeout = timeoutAfter(budgetMs - usedMs);
       const signal = opts.signal ? AbortSignal.any([timeout.signal, opts.signal]) : timeout.signal;
@@ -438,11 +447,6 @@ async function fetchFollowing(
           redirect: "manual",
           ...(sent.method === "POST" ? { method: sent.method, body: sent.body ?? "" } : {}),
         });
-        // ohne Body fragt nur der Browser nach dem Ziel, dort zählt der Status nicht (`resolvePageUrl`)
-        if (lost && readBody && res.status >= 500) {
-          await res.body?.cancel().catch(() => undefined);
-          throw new RobotsError(bothUnreachable(lost, `HTTP ${res.status}`), "voruebergehend");
-        }
         const hop = nextHop({
           url: at,
           status: res.status,
@@ -454,8 +458,7 @@ async function fetchFollowing(
         await res.body?.cancel().catch(() => undefined);
         return { res, hop, bytes: new Uint8Array() };
       } catch (e) {
-        if (!lost || e instanceof RobotsError || opts.signal?.aborted) throw e;
-        throw new RobotsError(robots.pageFailed(origin, reasonOf(e)) ?? lost, "voruebergehend");
+        throw opts.robots === false || opts.signal?.aborted ? e : pageError(at, e);
       } finally {
         usedMs += clock.now() - started;
         timeout.clear();
@@ -480,6 +483,18 @@ async function fetchFollowing(
   }
 }
 
+/** Seite an Verbindung oder Zeitlimit gescheitert: War schon die robots.txt weg, ist der Host tot (ADR 0060, Punkt 3) */
+function pageError(url: string, e: unknown): unknown {
+  const both = robots.pageFailed(new URL(url).origin, reasonOf(e));
+  return both ? new RobotsError(both, "voruebergehend") : e;
+}
+
+/** 5xx der Seite, nachdem schon die robots.txt nicht zu lesen war: mit beiden Gründen scheitern (Plan 0092, E4) */
+export function refuseServerError(url: string, status: number): void {
+  const lost = status >= 500 ? robots.unreachable(new URL(url).origin) : undefined;
+  if (lost) throw new RobotsError(bothUnreachable(lost, `HTTP ${status}`), "voruebergehend");
+}
+
 /** Antwort als Bytes (PDF); Wiederholungen bei Netzfehler, Zeitüberschreitung und 5xx wie `fetchPage`. */
 export async function fetchBytes(
   url: string,
@@ -493,6 +508,7 @@ export async function fetchBytes(
         await clock.sleep(2000 * (attempt + 1), opts.signal);
         continue;
       }
+      if (opts.robots !== false) refuseServerError(finalUrl, status);
       return { status, finalUrl, contentType: headers.get("content-type") ?? "", redirects, bytes };
     } catch (e) {
       if (e instanceof RedirectError || e instanceof RobotsError || opts.signal?.aborted || attempt >= retries) throw e;
@@ -533,7 +549,12 @@ export async function resolvePageUrl(url: string, opts: Pick<RequestOptions, "fe
  */
 export async function withHostSlot<T>(url: string, fn: () => Promise<T>): Promise<T> {
   const delayMs = await admit(url, {});
-  return pacer.run(url, delayMs, undefined, fn);
+  return pacer.run(url, delayMs, undefined, () =>
+    fn().catch((e: unknown) => {
+      // nur Fehler der Verbindung, nicht jeder Fehler des Browsers
+      throw /net::ERR_|Timeout|Zeitüberschreitung/.test(`${e}`) ? pageError(url, e) : e;
+    }),
+  );
 }
 
 /**

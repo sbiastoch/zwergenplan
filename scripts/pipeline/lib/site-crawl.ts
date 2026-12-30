@@ -486,7 +486,7 @@ export type CrawlFetch =
       reason: string;
       cost: number;
       gesperrt?: boolean;
-      /** nicht abgerufen (robots.txt sperrt oder ist unerreichbar, Vorprüfung): zählt nicht (Nachtrag 4, A) */
+      /** nicht abgerufen (robots.txt sperrt, HTTP 429 oder toter Host, Vorprüfung; ADR 0060): zählt nicht (Nachtrag 4, A) */
       ohneAbruf?: true;
       /** wegen `Crawl-delay` nicht abgerufen, der Wert in Sekunden (Plan 0063, E4) */
       crawlDelayS?: number;

@@ -8,6 +8,7 @@ import {
   fetchPage,
   ROBOTS_EXEMPT_HOSTS,
   RobotsError,
+  refuseServerError,
   resolvePageUrl,
   robotsBlockedKnown,
   robotsCached,
@@ -47,7 +48,10 @@ function fakeFetch(routes: Record<string, () => Response>) {
 }
 
 // Mechanik von Weiterleitung und Zeichensatz ohne robots.txt; die Tests zu `neu` schalten selbst um (Plan 0048, N1)
-beforeEach(() => setAbruf("alt"));
+beforeEach(() => {
+  setAbruf("alt");
+  setKnownBans([]);
+});
 
 const redirect = (status: number, location: string) => () => new Response(null, { status, headers: { location } });
 const ok = (text: string) => () => new Response(text, { status: 200, headers: { "content-type": "text/html" } });
@@ -281,6 +285,7 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
       const reason = "robots.txt nicht erreichbar (fetch failed), die Seite auch nicht (fetch failed)";
       for (const e of r.results) expect(e).toMatchObject({ klasse: "voruebergehend", message: reason });
       expect(r.urls.filter((u) => !u.endsWith("/robots.txt"))).toHaveLength(1);
+      expect(crawlDelayStats()).toMatchObject([{ requests: 3 }]);
     });
 
     it("Seite mit 5xx: nur sie scheitert, mit beiden Gründen", async () => {
@@ -305,14 +310,47 @@ describe("Abruf neu: User-Agent und robots.txt (Plan 0048, E8)", () => {
               use: "termine",
               blocked: { reason: "robots.txt sperrt /intern", since: "2026-12-30" },
             },
+            {
+              url: `${A}/plan?ort=1&von={von}`,
+              kind: "html",
+              use: "termine",
+              blocked: { reason: "robots.txt sperrt /plan", since: "2026-12-30" },
+            },
           ],
         },
       ]);
       const routes = { [`${A}/robots.txt`]: status(503), [`${A}/kurse`]: ok("Kurse") };
-      const r = await run(routes, [`${A}/intern/x`, `${A}/kurse`]);
-      setKnownBans([]);
+      const r = await run(routes, [`${A}/intern/x`, `${A}/plan?ort=1&von=2027-01-01`, `${A}/kurse`]);
+      expect(r.results.slice(0, 2)).toMatchObject([{ klasse: "voruebergehend" }, { klasse: "voruebergehend" }]);
+      expect(r.results[2]).toBe("Kurse");
+    });
+
+    it("Sperrliste nie gesetzt: alles zu", async () => {
+      setKnownBans(undefined);
+      const r = await run({ [`${A}/robots.txt`]: status(503) });
       expect(r.results[0]).toMatchObject({ klasse: "voruebergehend" });
-      expect(r.results[1]).toBe("Kurse");
+    });
+
+    it("Browser: Verbindungsfehler macht den Host tot, ein anderer Fehler nicht, 5xx nennt beide Gründe", async () => {
+      const m = manualClock();
+      setAbruf("neu", m.clock);
+      const f = fakeFetch({ [`${A}/robots.txt`]: status(503) });
+      await drive(m, checkPageUrl(`${A}/x`, { fetchImpl: f.impl }));
+      const slot = (message: string) =>
+        drive(
+          m,
+          withHostSlot(`${A}/x`, () => Promise.reject(new Error(message))).catch((e: unknown) => e),
+        );
+      expect(await slot("Execution context was destroyed")).not.toBeInstanceOf(RobotsError);
+      expect(() => refuseServerError(`${A}/x`, 503)).toThrow("die Seite auch nicht (HTTP 503)");
+      expect(() => refuseServerError(`${A}/x`, 404)).not.toThrow();
+      const both = "die Seite auch nicht (page.goto: net::ERR_CONNECTION_REFUSED)";
+      expect(await slot("page.goto: net::ERR_CONNECTION_REFUSED")).toMatchObject({
+        klasse: "voruebergehend",
+        message: expect.stringContaining(both),
+      });
+      // die nächste Seite: ohne Aufruf des Browsers
+      expect(await slot("nicht aufgerufen")).toMatchObject({ message: expect.stringContaining(both) });
     });
   });
 

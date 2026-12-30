@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Provider } from "../../../src/domain/schema.ts";
 import { crawlScope, exploreSite } from "../lib/site-crawl.ts";
 import type { Clock } from "./clock.ts";
-import { crawlDelayStats, robotsCached, setAbruf } from "./http.ts";
+import { crawlDelayStats, robotsCached, setAbruf, setKnownBans } from "./http.ts";
 import { drive, manualClock } from "./manual-clock.ts";
 import { crawlFetcher, HOST_GAP_MS, hostQueue } from "./site-crawl.ts";
 
@@ -43,6 +43,7 @@ function fakeFetch(routes: Record<string, () => Response>) {
 const html = (body: string) => () =>
   new Response(`<html><body>${body}</body></html>`, { status: 200, headers: { "content-type": "text/html" } });
 
+beforeEach(() => setKnownBans([]));
 afterEach(() => setAbruf("alt"));
 
 describe("hostQueue (Plan 0049, Ziel 4)", () => {

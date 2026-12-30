@@ -38,6 +38,8 @@ export interface RobotsCache {
    * für den Lauf tot: Grund, sonst `undefined` (ADR 0060, Punkt 3)
    */
   pageFailed(origin: string, why: string): string | undefined;
+  /** Grund, wenn der Origin für den Lauf tot ist */
+  dead(origin: string): string | undefined;
 }
 
 export const bothUnreachable = (robotsReason: string, why: string) => `${robotsReason}, die Seite auch nicht (${why})`;
@@ -62,6 +64,7 @@ export function robotsCache(): RobotsCache {
   return {
     has: (origin) => byOrigin.has(origin),
     unreachable: (origin) => lost.get(origin),
+    dead: (origin) => dead.get(origin),
     pageFailed(origin, why) {
       const reason = lost.get(origin);
       if (reason === undefined) return undefined;

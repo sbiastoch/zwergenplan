@@ -219,10 +219,12 @@ describe("renderCrawlDelay (Plan 0063, E6)", () => {
 
   it("Host ohne lesbare robots.txt: eigener Abschnitt, nicht als Crawl-delay (ADR 0060)", () => {
     const reason = "robots.txt nicht erreichbar (HTTP 503)";
+    const no = { url: "https://still.example/a", reason: "Wartezeit" };
     const md = renderCrawlDelay([
-      { host: "still.example", delayS: 5, requests: 4, waitedMs: 15_000, refused: [], ohneRobots: reason },
+      { host: "still.example", delayS: 5, requests: 4, waitedMs: 15_000, refused: [no], ohneRobots: reason },
     ]);
     expect(md).toContain("kein Host mit Crawl-delay");
     expect(md).toContain(`## Ohne lesbare robots.txt abgerufen (ADR 0060)\n\n- still.example: 4 Anfragen, ${reason}\n`);
+    expect(md).toContain("  - nicht abgerufen: https://still.example/a: Wartezeit");
   });
 });

@@ -368,6 +368,7 @@ const print = (value: unknown) => console.log(typeof value === "string" ? value 
 async function fetchPageCmd() {
   // Katalog-URLs mit {von}/{bis} direkt abrufbar (Plan 0031, E3)
   const url = fillPlaceholders(need(args[0], "URL"), today());
+  setKnownBans(readCatalog());
   try {
     print(renderFetchReport(await fetchPage(url), { maxChars: Number(values["max-chars"]), links: values.links }));
   } catch (e) {
