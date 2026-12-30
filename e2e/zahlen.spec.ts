@@ -73,19 +73,34 @@ test("Zählweise, Stadt, Umfang, Wegzeit, Stadtteil und Alter lassen sich wähle
   await expect(page.getByText(/mit 11\sMonaten/)).toBeVisible();
 });
 
-test("Tipp auf die Karte wählt den nächsten Stadtteil, weit daneben nichts", async ({ page }) => {
+test("Tipp auf die Karte wählt den Stadtteil, auch auf seinem Namen, neben der Stadt nichts", async ({ page }) => {
   await page.goto("zahlen/");
   await city(page, "Nürnberg").click();
   const picked = page.locator(".pick h3");
-  const dot = page.locator(".map circle:not(.on)").first();
-  const name = (await dot.locator("title").textContent())?.split(":")[0] ?? "";
+  const map = page.locator(".map svg");
+  // Punkte mit Namen liegen in ihrer Fläche; der erste gehört dem gewählten Stadtteil
+  const name = (await map.locator("text").nth(1).textContent()) ?? "";
+  await expect(picked).not.toHaveText(name);
+  const dot = map.locator("circle").nth(1);
   await dot.scrollIntoViewIfNeeded();
   const box = await dot.boundingBox();
   if (!box) throw new Error("Punkt ohne Fläche");
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(picked).toHaveText(name);
-  await page.locator(".map svg").click({ position: { x: 2, y: 2 } });
-  await expect(picked).toHaveText(name);
+  await expect(map.locator("text").first()).toHaveText(name);
+  // Ein Name liegt oft über der Nachbarfläche: Der Tipp gilt der Fläche darunter, nicht dem Text
+  const label = await map.locator("text").nth(1).boundingBox();
+  if (!label) throw new Error("Name ohne Fläche");
+  const [x, y] = [label.x + label.width / 2, label.y + label.height / 2];
+  const under = await page.evaluate(
+    ([px, py]) => document.elementFromPoint(px, py)?.closest("[data-district]")?.getAttribute("data-district"),
+    [x, y] as const,
+  );
+  expect(under).toBeTruthy();
+  await page.mouse.click(x, y);
+  await expect(picked).toHaveText(under ?? "");
+  await map.click({ position: { x: 2, y: 2 } });
+  await expect(picked).toHaveText(under ?? "");
 });
 
 test.describe("ohne JavaScript", () => {

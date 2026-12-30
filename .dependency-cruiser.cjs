@@ -190,8 +190,15 @@ module.exports = {
       name: "zahlen-not-imported",
       severity: "error",
       comment:
-        "Nur das Build-Plugin scripts/vite-zahlen.ts und der Rechner scripts/lib/stats.ts (Typen) nutzen src/zahlen/ (Plan 0090, E2): In der App läge die Seite sonst im Start-Bundle.",
-      from: { pathNot: ["^src/zahlen/", "^scripts/vite-zahlen\\.(test\\.)?ts$", "^scripts/lib/stats\\.ts$"] },
+        "Nur das Build-Plugin scripts/vite-zahlen.ts, der Rechner scripts/lib/stats.ts (Typen) und der Erzeuger der Kartenformen scripts/city-shapes.ts (Typ und Maße, ADR 0059, Nachtrag) nutzen src/zahlen/ (Plan 0090, E2): In der App läge die Seite sonst im Start-Bundle.",
+      from: {
+        pathNot: [
+          "^src/zahlen/",
+          "^scripts/vite-zahlen\\.(test\\.)?ts$",
+          "^scripts/lib/stats\\.ts$",
+          "^scripts/(lib/)?city-shapes\\.(test\\.)?ts$",
+        ],
+      },
       to: { path: "^src/zahlen/" },
     },
     {

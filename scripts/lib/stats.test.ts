@@ -222,58 +222,40 @@ describe("Städte (E3)", () => {
   });
 });
 
-describe("Lücken und Hebel (E5)", () => {
-  const providers = [provider("p1"), provider("p2")];
-  it("nennt den Anbieter mit den meisten unbekannten Angeboten und die Prozentpunkte", () => {
-    const file = statsOf([
-      input([...times(6, "frei"), ...times(1, "unbekannt"), ...times(3, "unbekannt", { providerId: "p2" })], {
-        providers,
-      }),
+describe("Die drei größten Lücken (Plan 0092, E2)", () => {
+  const providers = [provider("p1"), provider("p2", "nuernberg", { availability: { shown: "teilweise", how: "" } })];
+  it("ein Anbieter und eine Angabe je Lücke, die mit den meisten Angeboten zuerst", () => {
+    const age = { minMonths: 0, maxMonths: 12 };
+    const price = "10 €";
+    const c = city(
+      [
+        // p1: Alter fehlt bei allen fünf, Plätze bei dreien, Preis bei einem kostenpflichtigen
+        ...times(3, "unbekannt", { price }),
+        ...times(1, "frei", { price }),
+        ...times(1, "frei"),
+        // p2: Plätze fehlen bei vieren; ohne Anmeldung und kostenlos zählt nicht als Lücke
+        ...times(4, "unbekannt", { providerId: "p2", age, price }),
+        ...times(6, "ohne-anmeldung", { providerId: "p2", age, cost: "kostenlos", registration: "ohne-anmeldung" }),
+      ].map((o) => ({ ...o, format: "regelmaessig" })),
+      { providers },
+    );
+    expect(c.gaps).toEqual([
+      { provider: "Anbieter p1", info: "age", missing: 5 },
+      { provider: "Anbieter p2", info: "places", missing: 4 },
+      { provider: "Anbieter p1", info: "places", missing: 3, onSite: true },
     ]);
-    expect(file.gaps.map((g) => [g.provider, g.unknown, g.shown])).toEqual([
-      ["Anbieter p2", 3, "ja"],
-      ["Anbieter p1", 1, "ja"],
+  });
+  it("bei gleicher Zahl nach Name, dann Plätze vor Alter vor Preis", () => {
+    const offers = ["p2", "p1"].flatMap((providerId) => times(2, "unbekannt", { providerId, format: "regelmaessig" }));
+    expect(city(offers, { providers }).gaps.map((g) => [g.provider, g.info])).toEqual([
+      ["Anbieter p1", "places"],
+      ["Anbieter p1", "age"],
+      ["Anbieter p1", "price"],
     ]);
-    expect(file.lever).toMatchObject({
-      provider: "Anbieter p2",
-      city: "Nürnberg",
-      unknown: 3,
-      cityUnknown: 4,
-      points: 30,
-    });
   });
-
-  it("wählt nach der Wirkung auf die eigene Stadt, nicht nach der Zahl; Städte mit wenigen Angeboten zählen nicht", () => {
-    const file = statsOf([
-      input([...times(4, "unbekannt"), ...times(96, "frei")]),
-      input([...times(3, "unbekannt"), ...times(17, "frei")], {
-        network: "oldenburg",
-        providers: [provider("p1", "oldenburg", { name: "Klein" })],
-      }),
-      input(times(2, "unbekannt"), { network: "vrr", providers: [provider("p1", "duesseldorf", { name: "Winzig" })] }),
-    ]);
-    expect(file.lever).toMatchObject({ provider: "Klein", unknown: 3, points: 15 });
-  });
-
-  it("entfällt unter fünf Prozentpunkten", () => {
-    expect(statsOf([input([...times(30, "frei"), ...times(1, "unbekannt")])]).lever).toBeUndefined();
-  });
-});
-
-describe("Rechenwege (E4)", () => {
-  const providers = Array.from({ length: 6 }, (_, i) => provider(`p${i + 1}`));
-  const offers = providers.flatMap((_, i) => times(4, i % 2 ? "ausgebucht" : "frei", { providerId: `p${i + 1}` }));
-  it("nach Anbietern gezogen ist das Intervall breiter als einzeln gezählt, bei jedem Lauf gleich", () => {
-    const run = () => statsOf([input([...offers, offer({ status: "unbekannt" })], { providers })]).method;
-    const m = run();
-    if (!m) throw new Error("kein Beispiel");
-    expect(m).toMatchObject({ city: "Nürnberg", providers: 6, allOrNone: 5 });
-    expect(m.span).toEqual([12 / 25, 13 / 25]);
-    expect(m.clustered[1] - m.clustered[0]).toBeGreaterThan(m.single[1] - m.single[0]);
-    expect(run()).toEqual(m);
-  });
-  it("fehlt bei weniger als fünf Anbietern mit Angaben", () => {
-    expect(statsOf([input([offer()])]).method).toBeUndefined();
+  it("ohne Lücke bleibt die Liste leer", () => {
+    const full = { age: { minMonths: 0, maxMonths: 12 }, price: "10 €" };
+    expect(city([offer({ ...full, format: "regelmaessig" })]).gaps).toEqual([]);
   });
 });
 

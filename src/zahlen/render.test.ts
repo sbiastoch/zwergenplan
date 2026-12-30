@@ -1,6 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { average, type Choice, firstChoice, knownPercent, minutesShown, PARTS, page, placesText } from "./render.ts";
+import {
+  average,
+  type Choice,
+  cellsOf,
+  firstChoice,
+  knownPercent,
+  minutesShown,
+  PARTS,
+  page,
+  placesText,
+} from "./render.ts";
 import type { CityStats, Places, ZahlenFile } from "./types.ts";
 
 const places = (full: number, free: number, unknown: number): Places => ({
@@ -14,6 +24,16 @@ const CITY: CityStats = {
   id: "nuernberg",
   name: "Nürnberg",
   population: 100_000,
+  shape: {
+    west: 10.9,
+    north: 49.6,
+    x: 1000,
+    y: 1500,
+    height: 300,
+    outline: "M0 0m10 10 280 0 0 280-280 0z",
+    water: "M0 0m90 90 20 0 0 20z",
+    rivers: "",
+  },
   beyondCity: false,
   offers: 20,
   sessionsPerWeek: 10,
@@ -35,6 +55,7 @@ const CITY: CityStats = {
   known: { places: { known: 10, of: 20 }, age: { known: 16, of: 20 }, price: all(0), end: all(3), location: all(20) },
   providers: 3,
   activeProviders: 2,
+  gaps: [],
   oldEntries: 0,
   largest: { name: "Studio X (ehem. Y)", offers: 10 },
   empty: [],
@@ -42,7 +63,6 @@ const CITY: CityStats = {
 const file = (cities: CityStats[], more: Partial<ZahlenFile> = {}): ZahlenFile => ({
   cities,
   networks: [{ cities: ["Nürnberg"], generatedAt: "2027-01-06T05:00:00+01:00", timetable: "VGN" }],
-  gaps: [],
   ...more,
 });
 const OTHER: CityStats = { ...CITY, id: "fuerth", name: "Fürth", offers: 10, topics: [] };
@@ -133,53 +153,102 @@ describe("Stadtteile", () => {
   });
 });
 
-describe("Karte: Namen verdecken nichts (Plan 0091, F2)", () => {
+describe("Karte (Plan 0092, E1)", () => {
+  const { shape } = CITY;
+  const at = (x: number, y: number, i: number) => ({
+    name: `Stadtteil ${i}`,
+    lat: shape.north - y / shape.y,
+    lon: shape.west + x / shape.x,
+    here: i + 1,
+  });
+  const grid = (n: number, gap: number, from = 40) =>
+    Array.from({ length: n * n }, (_, i) => at(from + gap * (i % n), from + gap * Math.floor(i / n), i));
+  const spread = Array.from({ length: 50 }, (_, i) => at((i * 137) % 300, (i * 89) % 300, i));
+
+  it.each([
+    ["ein Stadtteil", [at(120, 80, 0)]],
+    ["Raster", grid(4, 60)],
+    ["verstreut", spread],
+  ])("Flächen füllen das Bild ohne Lücke, jede enthält, was ihrem Punkt am nächsten liegt: %s", (_, districts) => {
+    const cells = cellsOf({ ...CITY, districts });
+    const size = (area: { x: number; y: number }[]) =>
+      area.reduce((sum, p, i) => {
+        const q = area[(i + 1) % area.length] ?? p;
+        return sum + (p.x * q.y - q.x * p.y) / 2;
+      }, 0);
+    const sizes = cells.map((c) => Math.abs(size(c.area)));
+    expect(sizes.reduce((a, b) => a + b, 0)).toBeCloseTo(300 * 300, 3);
+    for (const cell of cells) {
+      const middle = {
+        x: cell.area.reduce((a, p) => a + p.x, 0) / cell.area.length,
+        y: cell.area.reduce((a, p) => a + p.y, 0) / cell.area.length,
+      };
+      const [nearest] = [...cells].sort(
+        (a, b) => Math.hypot(a.x - middle.x, a.y - middle.y) - Math.hypot(b.x - middle.x, b.y - middle.y),
+      );
+      expect(nearest?.district.name).toBe(cell.district.name);
+    }
+  });
+
+  it("eine Fläche je Stadtteil, die gewählte Kontur darüber, Namen zuletzt", () => {
+    const z = file([{ ...CITY, districts: grid(3, 90) }]);
+    const svg = PARTS.districtMap(z, choose(z, { district: "Stadtteil 4" }));
+    expect(svg.match(/data-district=/g)).toHaveLength(9);
+    expect(svg).toContain('<path data-district="Stadtteil 8" class="s5"');
+    const order = ['data-district="Stadtteil 8"', 'class="water"', 'class="ring on"', 'class="border"', "<text"];
+    const found = order.map((part) => svg.indexOf(part));
+    expect(found).toEqual([...found].sort((a, b) => a - b));
+    expect(found[0]).toBeGreaterThan(0);
+  });
+
+  it("der Name des gewählten steht neben seiner Fläche, nicht darauf", () => {
+    const districts = grid(5, 45, 60);
+    const z = file([{ ...CITY, districts }]);
+    const svg = PARTS.districtMap(z, choose(z, { district: "Stadtteil 12" }));
+    const [label] = labelsOf(svg);
+    // Mittelpunkt bei 150, die Fläche reicht bis 172,5
+    expect(label?.name).toBe("Stadtteil 12");
+    expect(label?.left).toBeGreaterThan(172.5);
+  });
+
   /** Kästen der Namen aus dem SVG, Breite wie in render.ts geschätzt */
   const labelsOf = (svg: string) =>
     [...svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([^<]+)</g)].map(
       ([, x, y, anchor, name]) => {
-        const w = (name ?? "").length * 7.4;
+        const w = (name ?? "").length * 7.8;
         const left = Number(x) - (anchor === "start" ? 0 : anchor === "end" ? w : w / 2);
         return { name, left, right: left + w, top: Number(y) - 13.5, bottom: Number(y) + 4.5 };
       },
     );
-  const dotsOf = (svg: string) =>
-    [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="(\d+)"/g)].map((m) => ({
-      x: Number(m[1]),
-      y: Number(m[2]),
-      // mit halber Kontur (zahlen.css): gewählt 3,5, sonst 1,5
-      r: Number(m[3]) + (Number(m[3]) > 7 ? 1.75 : 0.75),
-    }));
-  const grid = (n: number, gap: number) =>
-    Array.from({ length: n * n }, (_, i) => ({
-      name: `Stadtteil ${i}`,
-      lat: 49.4 + gap * Math.floor(i / n),
-      lon: 11 + gap * (i % n),
-      here: i + 1,
-    }));
   it.each([
-    ["locker", grid(3, 0.05), "Stadtteil 4"],
-    ["gewählt am oberen Rand", grid(3, 0.05), "Stadtteil 7"],
-    ["gewählt am unteren Rand", grid(3, 0.05), "Stadtteil 1"],
-    ["dicht", grid(9, 0.01), "Stadtteil 40"],
-  ])("%s", (_, districts, district) => {
+    ["locker", grid(3, 90), "Stadtteil 4"],
+    ["gewählt am oberen Rand", grid(3, 90, 8), "Stadtteil 1"],
+    ["gewählt am unteren Rand", grid(3, 90, 110), "Stadtteil 7"],
+    ["dicht", grid(9, 12), "Stadtteil 40"],
+    // so lang wie „Hauptbahnhof und Brauhausberg Nord“ in Potsdam: passt weder rechts noch links
+    [
+      "langer Name am Rand",
+      [{ ...at(230, 150, 9), name: "Hauptbahnhof und Brauhausberg Nord" }, ...grid(3, 90)],
+      "Hauptbahnhof und Brauhausberg Nord",
+    ],
+  ])("Namen verdecken weder Namen noch deren Punkte: %s", (_, districts, district) => {
     const z = file([{ ...CITY, districts }]);
     const svg = PARTS.districtMap(z, choose(z, { district }));
-    const height = Number(svg.match(/viewBox="0 0 300 (\d+)"/)?.[1]);
     const labels = labelsOf(svg);
-    // im dichten Feld ist um den gewählten kein Platz
-    expect(labels.some((l) => l.name === district)).toBe(districts.length === 9);
-    expect(svg.match(/<circle[^>]*>/g)?.at(-1)).toContain(' on"');
-    for (const l of labels) {
+    const dots = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    expect(labels[0]?.name).toBe(district);
+    expect(labels.length).toBeGreaterThan(1);
+    expect(dots).toHaveLength(labels.length);
+    labels.forEach((l, i) => {
       expect(l.left).toBeGreaterThanOrEqual(-0.1);
       expect(l.right).toBeLessThanOrEqual(300.1);
       expect(l.top).toBeGreaterThanOrEqual(-0.1);
-      expect(l.bottom).toBeLessThanOrEqual(height + 0.1);
-      for (const d of dotsOf(svg)) {
-        const apart = l.right <= d.x - d.r || l.left >= d.x + d.r || l.bottom <= d.y - d.r || l.top >= d.y + d.r;
-        expect(apart, `${l.name} auf Punkt ${d.x}/${d.y}`).toBe(true);
-      }
-    }
+      expect(l.bottom).toBeLessThanOrEqual(300.1);
+      for (const [x = 0, y = 0] of dots)
+        expect(l.right <= x - 3 || l.left >= x + 3 || l.bottom <= y - 3 || l.top >= y + 3, `${l.name}`).toBe(true);
+      for (const o of labels.slice(i + 1))
+        expect(l.right <= o.left || l.left >= o.right || l.bottom <= o.top || l.top >= o.bottom).toBe(true);
+    });
   });
 });
 
@@ -215,31 +284,35 @@ describe("Tabellen je Stadt (Plan 0091, F1)", () => {
   });
 });
 
-describe("Datenqualität (E5)", () => {
-  it("nennt den Hebel nur, wenn es einen gibt", () => {
-    const lever = {
-      provider: "efa – Werk",
-      city: "Nürnberg",
-      unknown: 8,
-      cityUnknown: 10,
-      places: CITY.places,
-      points: 40,
-    };
-    const z = file([CITY], { lever });
-    expect(page(z, choose(z), "/")).toContain("von 50 auf 10 Prozentpunkte");
-    expect(page(file([CITY]), choose(z), "/")).not.toContain("größten Unterschied");
+describe("Die drei größten Lücken je Stadt (Plan 0092, E2)", () => {
+  it("nennt Angabe und Zahl je Stadt; ohne Lücken entfällt der Abschnitt", () => {
+    const gaps: CityStats["gaps"] = [
+      { provider: "Haus A (ehem. B)", info: "price", missing: 10 },
+      { provider: "Haus C", info: "places", missing: 4, onSite: true },
+    ];
+    const z = file([{ ...CITY, gaps }, OTHER]);
+    const [html = ""] = page(z, choose(z), "/").split("Die drei größten Lücken je Stadt</h2>").slice(1);
+    const [section = ""] = html.split("</section>");
+    expect(section).toContain('Haus A<br><span class="m">Preis</span>');
+    expect(section).toContain('Haus C<br><span class="m">Plätze, stehen auf der Website</span>');
+    // gemeinsame Skala: die größte Lücke füllt den Balken
+    expect([...section.matchAll(/width:([\d.]+)%/g)].map((m) => m[1])).toEqual(["100", "40"]);
+    expect(section).not.toContain("Fürth");
+    expect(page(file([CITY]), choose(z), "/")).not.toContain("größten Lücken");
   });
 });
 
 describe("ganze Seite", () => {
   it("escapet Namen aus dem Katalog", () => {
     const evil = `<img src=x onerror="a">&`;
-    const z = file(
-      [{ ...CITY, largest: { name: evil, offers: 1 }, empty: [{ name: evil, reason: "nichts-gefunden" }] }],
+    const z = file([
       {
-        gaps: [{ provider: evil, city: "Nürnberg", unknown: 1, shown: "ja" }],
+        ...CITY,
+        largest: { name: evil, offers: 1 },
+        empty: [{ name: evil, reason: "nichts-gefunden" }],
+        gaps: [{ provider: evil, info: "age", missing: 1 }],
       },
-    );
+    ]);
     const html = page(z, choose(z), "/");
     expect(html).not.toContain("<img");
     expect(html.match(/&lt;img src=x onerror=&quot;a&quot;&gt;&amp;/g)).toHaveLength(3);

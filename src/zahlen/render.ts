@@ -10,6 +10,7 @@ import {
   type EmptyReason,
   type Gap,
   type Known,
+  MAP,
   type Places,
   REACH_MINUTES,
   type ZahlenFile,
@@ -203,91 +204,107 @@ function districtPick(z: ZahlenFile, o: Choice): string {
 /** 0 = nichts, 1 bis 5 = Fünftel des größten Werts */
 const step = (v: number, max: number) => (v > 0 && max > 0 ? Math.min(5, Math.ceil((5 * v) / max)) : 0);
 
-/** Einheiten der viewBox; auf dem Telefon etwa ein Pixel */
-const MAP = { width: 300, maxHeight: 340, pad: 20, dot: 7, letter: 7.4, labels: 5 } as const;
-
-/** Punkte in der viewBox, Norden oben */
-export function mapPoints(c: CityStats): {
-  height: number;
-  points: { district: DistrictStats; x: number; y: number }[];
-} {
-  const scale = Math.cos(((c.districts[0]?.lat ?? 0) * Math.PI) / 180);
-  const xs = c.districts.map((d) => d.lon * scale);
-  const ys = c.districts.map((d) => -d.lat);
-  const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
-  const [w, h] = [Math.max(...xs) - x0, Math.max(...ys) - y0];
-  const size = Math.min((MAP.width - 2 * MAP.pad) / (w || 1), (MAP.maxHeight - 2 * MAP.pad) / (h || 1));
-  const left = (MAP.width - w * size) / 2;
-  return {
-    height: Math.round(h * size + 2 * MAP.pad),
-    points: c.districts.map((district, i) => ({
-      district,
-      x: left + ((xs[i] ?? x0) - x0) * size,
-      y: MAP.pad + ((ys[i] ?? y0) - y0) * size,
-    })),
-  };
+type Point = { x: number; y: number };
+interface Cell extends Point {
+  district: DistrictStats;
+  /** Was diesem Mittelpunkt näher liegt als jedem anderen der Stadt (Plan 0092, E1) */
+  area: Point[];
 }
 
-type Box = { x: number; y: number; w: number; h: number };
+export function cellsOf({ shape, districts }: CityStats): Cell[] {
+  const points = districts.map((district) => ({
+    district,
+    x: (district.lon - shape.west) * shape.x,
+    y: (shape.north - district.lat) * shape.y,
+  }));
+  const frame = [0, MAP.width].flatMap((x) => [0, shape.height].map((y) => ({ x, y: x === 0 ? y : shape.height - y })));
+  return points.map((p) => ({
+    ...p,
+    area: points.reduce((area: Point[], q) => {
+      const [dx, dy] = [q.x - p.x, q.y - p.y];
+      if (dx === 0 && dy === 0) return area;
+      /** über 0: näher an q als an p */
+      const side = (v: Point) => (v.x - (p.x + q.x) / 2) * dx + (v.y - (p.y + q.y) / 2) * dy;
+      return area.flatMap((v, i) => {
+        const next = area[(i + 1) % area.length] ?? v;
+        const [a, b] = [side(v), side(next)];
+        const cut = { x: v.x + (a / (a - b)) * (next.x - v.x), y: v.y + (a / (a - b)) * (next.y - v.y) };
+        return [...(a <= 0 ? [v] : []), ...(a < 0 !== b < 0 && a !== 0 && b !== 0 ? [cut] : [])];
+      });
+    }, frame),
+  }));
+}
+
+type Box = Point & { w: number; h: number };
 const overlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+/** Namen auf der Karte: Zahl, Breite je Zeichen und Halbmesser des Punkts, je in Einheiten der viewBox */
+const LABELS = { max: 5, letter: 7.8, dot: 3 } as const;
+
+/** Plätze für einen Namen rund um einen Kasten: rechts, links, darüber, darunter; die mittigen rücken vom Rand ins Bild */
+function spotsAround(p: Point, b: Box, w: number): [Box, string, number][] {
+  const x = Math.min(Math.max(p.x, w / 2), MAP.width - w / 2);
+  return [
+    [{ x: b.x + b.w, y: p.y - 9, w, h: 18 }, "start", b.x + b.w],
+    [{ x: b.x - w, y: p.y - 9, w, h: 18 }, "end", b.x],
+    [{ x: x - w / 2, y: b.y - 17, w, h: 18 }, "middle", x],
+    [{ x: x - w / 2, y: b.y + b.h - 1, w, h: 18 }, "middle", x],
+  ];
+}
+const boxOf = (points: readonly Point[], pad: number): Box => {
+  const [xs, ys] = [points.map((p) => p.x), points.map((p) => p.y)];
+  const [x, y] = [Math.min(...xs) - pad, Math.min(...ys) - pad];
+  return { x, y, w: Math.max(...xs) + pad - x, h: Math.max(...ys) + pad - y };
+};
+
+/** Der gewählte zuerst, neben einer Fläche, die kleiner ist als sein Name; dann die größten; jeder nur, wo er keinen anderen Namen samt Punkt verdeckt */
+function mapLabels(cells: readonly Cell[], chosen: DistrictStats | undefined, height: number): string {
+  const taken: Box[] = [];
+  const labels: string[] = [];
+  for (const { district, area, ...p } of cells) {
+    if (labels.length >= LABELS.max) break;
+    const w = district.name.length * LABELS.letter;
+    const dot = boxOf([p], LABELS.dot + 1);
+    const free = ([b]: [Box, string, number]) =>
+      b.x >= 0 && b.x + w <= MAP.width && b.y >= 0 && b.y + b.h <= height && !taken.some((t) => overlap(b, t));
+    const cell = boxOf(area, 3);
+    const beside = district === chosen && cell.w < w ? spotsAround(p, cell, w).find(free) : undefined;
+    const spot =
+      beside ?? (taken.some((t) => overlap(dot, t)) ? undefined : spotsAround(p, boxOf([p], 6), w).find(free));
+    if (!spot) continue;
+    const [box, anchor, x] = spot;
+    taken.push(box, beside ? boxOf(area, 0) : dot);
+    labels.push(
+      `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${LABELS.dot}"/><text x="${x.toFixed(1)}" y="${(box.y + 13.5).toFixed(1)}" text-anchor="${anchor}">${esc(district.name)}</text>`,
+    );
+  }
+  return labels.join("");
+}
 
 function districtMap(z: ZahlenFile, o: Choice): string {
   const c = cityOf(z, o.city);
   if (c.districts.length === 0) return "";
   const value = amountIn(c, o);
   const chosen = chosenDistrict(c, o);
-  const { points, height } = mapPoints(c);
+  const cells = cellsOf(c);
   const max = Math.max(...c.districts.map((d) => value(d) ?? 0));
-  const order = ranked(c, o).flatMap((d) => points.filter((p) => p.district === d));
-  type Point = (typeof points)[number];
-  /** mit Kontur (zahlen.css, `circle`) */
-  const radius = (p: Point) => (p.district === chosen ? MAP.dot + 5 : MAP.dot + 1);
-  const dotBox = (p: Point): Box => ({ x: p.x - radius(p), y: p.y - radius(p), w: 2 * radius(p), h: 2 * radius(p) });
-  // Namen: zuerst der gewählte, dann die größten, jeder nur, wo er nichts verdeckt
-  const boxes: Box[] = [];
-  const labels: string[] = [];
-  for (const p of [...order.filter((q) => q.district === chosen), ...order.filter((q) => q.district !== chosen)]) {
-    if (labels.length >= MAP.labels) break;
-    if (p.district !== chosen && !value(p.district)) continue;
-    const w = p.district.name.length * MAP.letter;
-    const gap = radius(p) + 4;
-    const spots: [Box, string][] = [
-      [{ x: p.x + gap, y: p.y - 9, w, h: 18 }, "start"],
-      [{ x: p.x - gap - w, y: p.y - 9, w, h: 18 }, "end"],
-      [{ x: p.x - w / 2, y: p.y - gap - 15, w, h: 18 }, "middle"],
-      [{ x: p.x - w / 2, y: p.y + gap - 3, w, h: 18 }, "middle"],
-    ];
-    const free = ([b]: [Box, string]) =>
-      b.x >= 0 &&
-      b.x + w <= MAP.width &&
-      b.y >= 0 &&
-      b.y + b.h <= height &&
-      !boxes.some((q) => overlap(b, q)) &&
-      !points.some((q) => q !== p && overlap(b, dotBox(q)));
-    const spot = spots.find(free);
-    if (!spot) continue;
-    const [box, anchor] = spot;
-    boxes.push(box);
-    const x = { start: box.x, middle: p.x, end: box.x + w }[anchor] ?? box.x;
-    labels.push(
-      `<text x="${x.toFixed(1)}" y="${(box.y + 13.5).toFixed(1)}" text-anchor="${anchor}">${esc(p.district.name)}</text>`,
-    );
-  }
-  // die größten zuletzt, ganz oben der gewählte: Sein Ring ist oft die einzige Markierung
-  const dots = [...order]
-    .reverse()
-    .sort((a, b) => Number(a.district === chosen) - Number(b.district === chosen))
-    .map(({ district, x, y }) => {
-      const v = value(district);
-      const on = district === chosen;
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? MAP.dot + 3 : MAP.dot}" class="s${v === undefined ? "x" : step(v, max)}${on ? " on" : ""}"><title>${esc(district.name)}: ${valueText(v)}</title></circle>`;
-    })
-    .join("");
+  const path = ({ area }: Cell) => `M${area.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L")}Z`;
+  const areas = cells.map((cell) => {
+    const v = value(cell.district);
+    const name = esc(cell.district.name);
+    return `<path data-district="${name}" class="s${v === undefined ? "x" : step(v, max)}" d="${path(cell)}"><title>${name}: ${valueText(v)}</title></path>`;
+  });
+  const own = cells.find((cell) => cell.district === chosen);
+  const ring = own ? `<path class="ring" d="${path(own)}"/><path class="ring on" d="${path(own)}"/>` : "";
+  const order = ranked(c, o).filter((d) => d !== chosen && value(d));
+  const named = [...(chosen ? [chosen] : []), ...order].flatMap((d) => cells.filter((cell) => cell.district === d));
+  const { height, outline, water, rivers } = c.shape;
   const steps = max > 0 ? [1, 2, 3, 4, 5].map((s) => ({ s, to: Math.floor((max * s) / 5) })) : [];
   const key = steps
     .filter(({ to }, i) => to > (steps[i - 1]?.to ?? 0))
     .map(({ s, to }) => `<span><i class="s${s}"></i>bis ${to}</span>`);
-  return `<svg viewBox="0 0 ${MAP.width} ${height}" role="img" aria-label="Karte der Stadtteile von ${c.name}, die Zahlen stehen in der Liste darunter">${dots}${labels.join("")}</svg>
+  return `<svg viewBox="0 0 ${MAP.width} ${height}" role="img" aria-label="Karte der Stadtteile von ${c.name}, die Zahlen stehen in der Liste daneben">
+<clipPath id="city"><path d="${outline}"/></clipPath>
+<g clip-path="url(#city)">${areas.join("")}</g><path class="water" d="${water}"/><path class="river" d="${rivers}"/><g clip-path="url(#city)">${ring}</g><path class="border" d="${outline}"/>${mapLabels(named, chosen, height)}</svg>
 <p class="key"><span><i class="s0"></i>keins</span>${key.join("")}${c.districts.some((d) => value(d) === undefined) ? '<span><i class="sx"></i>keine Angabe</span>' : ""}</p>`;
 }
 
@@ -306,7 +323,7 @@ ${items(top)}<details><summary>Alle Stadtteile</summary>${items(list)}</details>
 function districtNote(z: ZahlenFile, o: Choice): string {
   const c = cityOf(z, o.city);
   const together = c.reachCities.length > 1 ? `, ${listed(c.reachCities)} zusammen` : "";
-  return `${hasReach(c) ? `„Erreichbar“ heißt: Tür zu Tür an einem Dienstagvormittag, mit Warten und höchstens einem Umstieg${together}. ` : ""}Jeder Stadtteil steht für seinen Mittelpunkt, jedes Angebot zählt zum nächsten.${
+  return `${hasReach(c) ? `„Erreichbar“ heißt: Tür zu Tür an einem Dienstagvormittag, mit Warten und höchstens einem Umstieg${together}. ` : ""}Jeder Stadtteil steht für seinen Mittelpunkt, jedes Angebot zählt zum nächsten. Die Flächen auf der Karte zeigen das ungefähr, es sind nicht die amtlichen Grenzen.${
     c.farOff > 0
       ? ` ${offersText(c.farOff)} ${c.farOff === 1 ? "liegt" : "liegen"} weiter als 2,5 km von jedem Stadtteilpunkt und ${c.farOff === 1 ? "fehlt" : "fehlen"} bei „Im Stadtteil“.`
       : ""
@@ -397,29 +414,6 @@ function free(z: ZahlenFile, o: Choice): string {
 
 // ── Wie gut sind die Daten? ─────────────────────────────────────────────────────────────────────────────────────────
 
-function lever({ lever: l }: ZahlenFile): string {
-  if (!l) return "";
-  const before = percent(l.cityUnknown, l.places.n);
-  const after = percent(l.cityUnknown - l.unknown, l.places.n);
-  const rest = l.cityUnknown - l.unknown;
-  const name = esc(shortName(l.provider));
-  const parts: [string, number][] = [
-    ["full", l.places.full],
-    ["known", l.unknown],
-    ["unknown", rest],
-    ["free", l.places.free],
-  ];
-  return `<section><h2>Eine Quelle macht den größten Unterschied</h2><div class="two"><div>
-<p>In ${l.city} ist bei ${l.cityUnknown} Angeboten unbekannt, ob Plätze frei sind. ${l.unknown} davon gehören zu: ${name}.</p>
-<p>Wäre der Status dort bekannt, würde die Spanne für ganz ${l.city} von ${before} auf ${after} Prozentpunkte schrumpfen.</p></div><div>
-<div class="item"><p class="line"><b>Heute</b><b>${placesText(l.places)}</b></p>${stack(l.places)}</div>
-<div class="item"><p class="line"><b>Dann</b><b>${after}&nbsp;% unbekannt</b></p><div class="stack" aria-hidden="true">${parts
-    .filter(([, n]) => n > 0)
-    .map(([t, n]) => `<i class="${t}" style="flex:${n} 0 0"></i>`)
-    .join("")}</div></div>
-<p class="key"><span><i class="full"></i>voll</span><span><i class="known"></i>dann bekannt</span><span><i class="unknown"></i>unbekannt</span><span><i class="free"></i>Plätze frei</span></p></div></div></section>`;
-}
-
 const KNOWN: [string, keyof CityStats["known"]][] = [
   ["Plätze", "places"],
   ["Alter", "age"],
@@ -462,22 +456,27 @@ ${cityTable(
 <p class="m">Plätze: ob welche frei sind, nur Angebote mit Anmeldung. Preis: nur kostenpflichtige. Ende: Kursende, nur Kurse.</p></section>`;
 }
 
-const SHOWN: Record<Gap["shown"], string> = {
-  ja: "zeigt&nbsp;Plätze",
-  teilweise: "zeigt&nbsp;teilweise",
-  nein: "zeigt&nbsp;keine",
-  unbekannt: "ungeprüft",
-};
 function gaps(z: ZahlenFile): string {
-  if (z.gaps.length === 0) return "";
-  const max = z.gaps[0]?.unknown ?? 1;
-  return `<section><h2>Wo die Platzangaben fehlen</h2><p>Die Anbieter mit den meisten Angeboten, bei denen wir nicht wissen, ob Plätze frei sind. Rot heißt: Laut unserem Katalog zeigt die Website Plätze, wir lesen sie aber nicht. Dort lohnt sich Nacharbeit.</p>
-<ul class="bars gaps">${z.gaps
+  const cities = z.cities.filter((c) => c.gaps.length > 0);
+  if (cities.length === 0) return "";
+  const max = Math.max(...cities.flatMap((c) => c.gaps.map((g) => g.missing / c.offers)));
+  const head = (info: Gap["info"]) => KNOWN.find(([, key]) => key === info)?.[0] ?? "";
+  return `<section><h2>Die drei größten Lücken je Stadt</h2><p>Bei welchem Anbieter welche Angabe am häufigsten fehlt. Die Zahl zählt Angebote, der Balken zeigt ihren Anteil an allen Angeboten der Stadt.</p>
+<div class="two">${cities
     .map(
-      (g) =>
-        `<li class="bar"><span><b>${esc(shortName(g.provider))}</b><br><span class="m">${g.city}, ${SHOWN[g.shown]}</span></span><span class="track"><i class="fill${g.shown === "ja" ? " full" : ""}" style="width:${(100 * g.unknown) / max}%"></i></span><span class="v">${g.unknown}</span></li>`,
+      (c) =>
+        `<div><h3>${c.name}</h3><ul class="bars gaps">${c.gaps
+          .map((g) =>
+            bar(
+              `${esc(shortName(g.provider))}<br><span class="m">${head(g.info)}${g.onSite ? ", stehen auf der Website" : ""}</span>`,
+              g.missing / c.offers,
+              max,
+              whole(g.missing),
+            ),
+          )
+          .join("")}</ul></div>`,
     )
-    .join("")}</ul></section>`;
+    .join("")}</div></section>`;
 }
 
 function dependence(z: ZahlenFile): string {
@@ -521,19 +520,6 @@ ${
         )
         .join("")}</details>`
 }</section>`;
-}
-
-function method({ method: m }: ZahlenFile): string {
-  const row = (label: string, [a, b]: [number, number], note: string, own = false) =>
-    `<div class="item"><p class="line"><b>${label}</b><b>${Math.round(100 * a)} bis ${Math.round(100 * b)}&nbsp;%</b></p><div class="range" aria-hidden="true"><i class="${own ? "own" : ""}" style="left:${100 * a}%;width:${100 * (b - a)}%"></i></div><p class="m">${note}</p></div>`;
-  const text = `<p>Ein Konfidenzintervall setzt voraus, dass die bekannten Angebote eine zufällige Auswahl sind. Das sind sie nicht: Meist nennt ein Anbieter die Plätze für alle seine Angebote oder für keins.${
-    m ? ` In ${m.city} gilt das für ${m.allOrNone} von ${m.providers} Anbietern mit Anmeldung.` : ""
-  }</p><p>Zählt man einzelne Angebote, wirkt das Ergebnis deshalb viel zu genau. Die Spanne kommt ohne Annahme aus: Der wahre Anteil unter den erfassten Angeboten liegt darin, solange die gelesenen Angaben stimmen.</p>`;
-  return `<section><h2>Warum Spannen statt Konfidenzintervalle?</h2>${
-    m
-      ? `<div class="two"><div>${text}</div><div><h3>Anteil voller Angebote in ${m.city}</h3>${row("Angebote einzeln gezählt", m.single, "95-%-Intervall, zu genau")}${row("Anbieter als Ganzes gezählt", m.clustered, "95-%-Intervall, nur wenn die übrigen Anbieter ähnlich sind")}${row("Spanne ohne Annahme", m.span, "zeigen wir", true)}</div></div>`
-      : text
-  }</section>`;
 }
 
 // ── Ganze Seite ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -608,10 +594,11 @@ ${part("topics", "section")}
 ${part("free", "section")}
 </div>
 <div id="p-daten" role="tabpanel" aria-labelledby="t-daten">
-${lever(z)}${known(z)}${gaps(z)}<div class="two">${dependence(z)}${catalog(z)}</div>${method(z)}
+${gaps(z)}${known(z)}<div class="two">${dependence(z)}${catalog(z)}</div>
 </div>
 </main>
 <footer><p>Datenstand: ${z.networks.map((n) => `${listed(n.cities)} ${stamp(n.generatedAt)}`).join(", ")}. Gezählt wird, was in der App unter „Entdecken“ steht, also ohne Kurse mit Anmeldung, die schon begonnen haben.</p>
-<p>Einwohner: Statistische Landesämter, gerundet${beyond.length > 0 ? `; bei ${listed(beyond)} zählen Angebote aus dem angrenzenden Landkreis mit, Einwohner nur die der Stadt` : ""}. Wegzeit: Fahrpläne von ${[...new Set(z.networks.map((n) => n.timetable))].map(esc).join("; ")}, bearbeitet. Stadtteile: © OpenStreetMap-Mitwirkende. Im Schnitt zählt jede Stadt gleich viel.</p>
+<p>Einwohner: Statistische Landesämter, gerundet${beyond.length > 0 ? `; bei ${listed(beyond)} zählen Angebote aus dem angrenzenden Landkreis mit, Einwohner nur die der Stadt` : ""}. Wegzeit: Fahrpläne von ${[...new Set(z.networks.map((n) => n.timetable))].map(esc).join("; ")}, bearbeitet. Im Schnitt zählt jede Stadt gleich viel.</p>
+<p>Stadtteile, Stadtgrenzen und Gewässer: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>, <a href="https://openmaptiles.org/">© OpenMapTiles</a>, über <a href="https://openfreemap.org/">OpenFreeMap</a></p>
 <p><a href="${base}">Zum Zwergenplan</a> · <a href="${base}${IMPRINT_PATH}">Impressum</a></p></footer>`;
 }

@@ -12,6 +12,9 @@ export interface Places {
   unknown: number;
 }
 
+/** Angaben, deren Vollständigkeit wir zählen */
+export type Info = "places" | "age" | "price" | "end" | "location";
+
 /** Wie viele der Angebote, bei denen eine Angabe zählt, sie haben */
 export interface Known {
   known: number;
@@ -34,6 +37,24 @@ interface TopicStats {
   places: Places;
 }
 
+/** Karte in Einheiten der viewBox; auf dem Telefon etwa ein Pixel */
+export const MAP = { width: 300, maxHeight: 340, pad: 4 } as const;
+
+/**
+ * Umriss und Gewässer einer Stadt als SVG-Pfade (Plan 0092, E1), erzeugt von `scripts/city-shapes.ts`. Ein Punkt liegt
+ * bei `((lon − west) · x, (north − lat) · y)`.
+ */
+export interface CityShape {
+  west: number;
+  north: number;
+  x: number;
+  y: number;
+  height: number;
+  outline: string;
+  water: string;
+  rivers: string;
+}
+
 /** Warum ein Anbieter im Katalog keine Angebote hat */
 export type EmptyReason = "nicht-gelesen" | "laeuft-schon" | "sammelkalender" | "nichts-gefunden";
 
@@ -41,6 +62,7 @@ export interface CityStats {
   id: RegionId;
   name: string;
   population: number;
+  shape: CityShape;
   /** Zählen Angebote aus dem Landkreis mit, obwohl `population` nur die Stadt meint? */
   beyondCity: boolean;
   offers: number;
@@ -64,7 +86,9 @@ export interface CityStats {
   free: number;
   withoutRegistration: number;
   freeAndWithout: number;
-  known: { places: Known; age: Known; price: Known; end: Known; location: Known };
+  known: Record<Info, Known>;
+  /** die drei größten */
+  gaps: Gap[];
   providers: number;
   activeProviders: number;
   /** Katalogeinträge, deren letzte Prüfung älter als 60 Tage ist */
@@ -73,34 +97,20 @@ export interface CityStats {
   empty: { name: string; reason: EmptyReason }[];
 }
 
-/** Anbieter, bei dem Platzangaben fehlen */
+/** Eine Angabe, die bei einem Anbieter fehlt */
 export interface Gap {
   provider: string;
-  city: string;
-  unknown: number;
-  /** Zeigt die Website laut Katalog Plätze? */
-  shown: "ja" | "teilweise" | "nein" | "unbekannt";
-}
-
-/** Vergleich der drei Rechenwege an einer Stadt (Plan 0090, E4); Anteile von 0 bis 1 */
-export interface MethodExample {
-  city: string;
-  providers: number;
-  /** Anbieter, die Plätze für alle Angebote nennen oder für keins */
-  allOrNone: number;
-  single: [number, number];
-  clustered: [number, number];
-  span: [number, number];
+  info: Info;
+  /** Angebote ohne die Angabe */
+  missing: number;
+  /** nur Plätze: Laut Katalog zeigt die Website sie, wir lesen sie aber nicht */
+  onSite?: true;
 }
 
 export interface ZahlenFile {
   /** nach Einwohnern absteigend; nie leer */
   cities: CityStats[];
   networks: { cities: string[]; generatedAt: string; timetable: string }[];
-  gaps: Gap[];
-  /** der Anbieter, dessen fehlende Angaben die Spanne seiner Stadt am stärksten weiten; `points` in Prozentpunkten */
-  lever?: { provider: string; city: string; unknown: number; cityUnknown: number; places: Places; points: number };
-  method?: MethodExample;
 }
 
 export const REACH_MINUTES = [20, 30, 45] as const;

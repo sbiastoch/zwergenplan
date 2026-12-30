@@ -6,7 +6,7 @@ import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "./zahlen.css";
 import { loadCity, loadNetwork } from "../data/preferences.ts";
 import { activeCity, storedNetwork } from "../domain/network-choice.ts";
-import { type Choice, firstChoice, mapPoints, minutesShown, PARTS, type Part, scopeShown } from "./render.ts";
+import { type Choice, firstChoice, minutesShown, PARTS, type Part, scopeShown } from "./render.ts";
 import type { ZahlenFile } from "./types.ts";
 
 function byId<T extends HTMLElement>(id: string, type: new () => T): T {
@@ -59,21 +59,11 @@ district.addEventListener("change", () => set("district", district.value));
 const age = byId("age", HTMLInputElement);
 age.addEventListener("input", () => set("age", Number(age.value)));
 
-/** Karte: Ein Tipp wählt den nächsten Punkt; der Weg ohne Zeiger ist die Auswahl daneben (E6) */
-const TAP_PIXELS = 32;
-document.querySelector(".map")?.addEventListener("click", (event) => {
-  const svg = event.target instanceof Element ? event.target.closest("svg") : null;
-  const city = z.cities.find((c) => c.id === choice.city);
-  if (!svg || !city || !(event instanceof MouseEvent)) return;
-  const box = svg.getBoundingClientRect();
-  const scale = box.width / svg.viewBox.baseVal.width;
-  const near = mapPoints(city)
-    .points.map((p) => ({
-      name: p.district.name,
-      pixels: Math.hypot(p.x * scale - (event.clientX - box.left), p.y * scale - (event.clientY - box.top)),
-    }))
-    .sort((a, b) => a.pixels - b.pixels)[0];
-  if (near && near.pixels <= TAP_PIXELS) set("district", near.name);
+/** Karte: Ein Tipp wählt die getroffene Fläche; der Weg ohne Zeiger ist die Auswahl daneben (E6) */
+document.querySelector(".map")?.addEventListener("click", ({ target }) => {
+  const area = target instanceof Element ? target.closest("[data-district]") : null;
+  const name = area?.getAttribute("data-district");
+  if (name) set("district", name);
 });
 
 /** Reiter: Das Fragment entscheidet. Beim Laden hat es das Skript im Kopf schon gesetzt (kein Sprung) */

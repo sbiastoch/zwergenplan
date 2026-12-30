@@ -21,15 +21,18 @@ import { addDays, berlinIsoDate, berlinKey, daysBetween, isoWeekday } from "../.
 import { CATEGORIES, CATEGORY_LABELS } from "../../src/domain/topics.ts";
 import type { TransitReachFn } from "../../src/domain/transit.ts";
 import type {
+  CityShape,
   CityStats,
   DistrictStats,
   EmptyReason,
   Gap,
-  MethodExample,
+  Info,
+  Known,
   Places,
   REACH_MINUTES,
   ZahlenFile,
 } from "../../src/zahlen/types.ts";
+import shapes from "./city-shapes.json" with { type: "json" };
 
 export interface StatsInput {
   network: NetworkId;
@@ -39,20 +42,15 @@ export interface StatsInput {
   reachFrom: (district: District) => TransitReachFn | undefined;
 }
 
+/** Umriss und Gewässer; eine neue Region scheitert hier, bis `scripts/city-shapes.ts` lief */
+const CITY_SHAPES: Record<RegionId, CityShape> = shapes;
 const WEEKS = 8;
 const HEAT_WEEKS = 4;
 /** weiter weg gehört ein Angebot zu keinem Stadtteil (Rand der Stadt, Landkreis) */
 const MAX_DISTRICT_METERS = 2500;
 const MAX_MONTHS = 36;
 const OLD_DAYS = 60;
-const MAX_GAPS = 10;
-/** darunter lohnt der Abschnitt „größter Hebel“ nicht (E5) */
-const MIN_LEVER_POINTS = 5;
-/** mit weniger Anbietern sagt das Ziehen ganzer Anbieter nichts */
-const MIN_CLUSTERS = 5;
-const DRAWS = 2000;
-/** Aus weniger Angeboten mit Anmeldung wird keine Aussage über eine Stadt (E4) */
-const MIN_PLACES = 10;
+const MAX_GAPS = 3;
 
 const isFull = (o: SiteOffer) => o.availability.status === "ausgebucht" || o.availability.status === "warteliste";
 const isFree = (o: SiteOffer) => o.availability.status === "frei" || o.availability.status === "wenige";
@@ -64,6 +62,36 @@ function placesOf(offers: readonly SiteOffer[]): Places {
   const full = count(list, isFull);
   const free = count(list, isFree);
   return { n: list.length, full, free, unknown: list.length - full - free };
+}
+
+/** Bei welchen Angeboten eine Angabe zählt und wann sie vorliegt (Plan 0090, E3) */
+const INFO: Record<Info, { counts: (o: SiteOffer) => boolean; has: (o: SiteOffer) => boolean }> = {
+  places: { counts: hasPlaces, has: (o) => isFull(o) || isFree(o) },
+  age: { counts: () => true, has: (o) => o.age !== undefined },
+  price: { counts: (o) => o.cost === "kostenpflichtig", has: (o) => !!o.price },
+  end: { counts: (o) => o.format === "kurs", has: (o) => !endUnknown(o) },
+  location: { counts: () => true, has: (o) => o.venue.geo !== undefined },
+};
+// Cast begründet: `Object.keys` verliert den Schlüsseltyp des Records darüber
+const INFOS = Object.keys(INFO) as Info[];
+function knownIn(offers: readonly SiteOffer[], info: Info): Known {
+  const list = offers.filter(INFO[info].counts);
+  return { known: count(list, INFO[info].has), of: list.length };
+}
+
+/** Die größten Lücken einer Stadt: ein Anbieter, eine Angabe, gezählt in Angeboten (Plan 0092, E2) */
+function gapsOf(byProvider: readonly { provider: MergedAnbieter; offers: readonly SiteOffer[] }[]): Gap[] {
+  return byProvider
+    .flatMap(({ provider, offers }) =>
+      INFOS.map((info): Gap => {
+        const { known, of } = knownIn(offers, info);
+        const onSite = info === "places" && provider.availability.shown === "ja";
+        return { provider: provider.name, info, missing: of - known, ...(onSite ? { onSite } : {}) };
+      }),
+    )
+    .filter((g) => g.missing > 0)
+    .sort((a, b) => b.missing - a.missing || a.provider.localeCompare(b.provider, "de"))
+    .slice(0, MAX_GAPS);
 }
 
 function weeksOf(offers: readonly SiteOffer[], generatedAt: string) {
@@ -142,13 +170,7 @@ function nearestDistrict(districts: readonly District[], geo: GeoPoint): Distric
 const emptyReason = (p: MergedAnbieter, hasStarted: boolean): EmptyReason =>
   hasStarted ? "laeuft-schon" : p.skipCrawl ? "nicht-gelesen" : p.coveredBy ? "sammelkalender" : "nichts-gefunden";
 
-interface City {
-  stats: Omit<CityStats, "reachCities">;
-  /** je Anbieter mit Angeboten */
-  byProvider: { provider: MergedAnbieter; offers: number; places: Places }[];
-}
-
-function cityOf(region: RegionId, input: StatsInput, all: readonly SiteOffer[]): City | undefined {
+function cityOf(region: RegionId, input: StatsInput, all: readonly SiteOffer[]) {
   const { generatedAt } = input.site;
   // Kurse, in die niemand mehr einsteigen kann: Sie zählen nicht, erklären aber, warum ein Anbieter leer ist
   const running = new Set(
@@ -160,30 +182,25 @@ function cityOf(region: RegionId, input: StatsInput, all: readonly SiteOffer[]):
   const ids = new Set(providers.map((p) => p.publicId));
   const own = all.filter((o) => ids.has(o.providerId));
   const byProvider = providers
-    .map((provider) => {
-      const offers = own.filter((o) => o.providerId === provider.publicId);
-      return { provider, offers: offers.length, places: placesOf(offers) };
-    })
-    .sort((a, b) => b.offers - a.offers || a.provider.name.localeCompare(b.provider.name, "de"));
+    .map((provider) => ({ provider, offers: own.filter((o) => o.providerId === provider.publicId) }))
+    .sort((a, b) => b.offers.length - a.offers.length || a.provider.name.localeCompare(b.provider.name, "de"));
   const [largest] = byProvider;
   const info = PUBLIC_REGIONS[region];
   if (!largest || !info || own.length === 0) return undefined;
 
-  const places = placesOf(own);
-  const paid = own.filter((o) => o.cost === "kostenpflichtig");
-  const courses = own.filter((o) => o.format === "kurs");
-  const openEnded = count(courses, endUnknown);
+  const end = knownIn(own, "end");
   const isGratis = (o: SiteOffer) => o.cost === "kostenlos";
   const isOpen = (o: SiteOffer) => o.registration === "ohne-anmeldung";
   const today = berlinIsoDate(generatedAt);
-  const stats = {
+  return {
     id: region,
     name: info.name,
     population: info.population,
+    shape: CITY_SHAPES[region],
     beyondCity: info.territory.counties?.some((c) => c.startsWith("Landkreis ")) ?? false,
     offers: own.length,
-    openEnded,
-    places,
+    openEnded: end.of - end.known,
+    places: placesOf(own),
     ...weeksOf(own, generatedAt),
     ...districtsOf(region, own, all, input),
     ages: Array.from({ length: MAX_MONTHS + 1 }, (_, m) =>
@@ -199,69 +216,21 @@ function cityOf(region: RegionId, input: StatsInput, all: readonly SiteOffer[]):
     withoutRegistration: count(own, isOpen),
     freeAndWithout: count(own, (o) => isGratis(o) && isOpen(o)),
     known: {
-      places: { known: places.n - places.unknown, of: places.n },
-      age: { known: count(own, (o) => o.age !== undefined), of: own.length },
-      price: { known: count(paid, (o) => !!o.price), of: paid.length },
-      end: { known: courses.length - openEnded, of: courses.length },
-      location: { known: count(own, (o) => o.venue.geo !== undefined), of: own.length },
+      places: knownIn(own, "places"),
+      age: knownIn(own, "age"),
+      price: knownIn(own, "price"),
+      end,
+      location: knownIn(own, "location"),
     },
+    gaps: gapsOf(byProvider),
     providers: providers.length,
-    activeProviders: count(byProvider, (p) => p.offers > 0),
+    activeProviders: count(byProvider, (p) => p.offers.length > 0),
     oldEntries: count(providers, (p) => daysBetween(p.verified, today) > OLD_DAYS),
-    largest: { name: largest.provider.name, offers: largest.offers },
+    largest: { name: largest.provider.name, offers: largest.offers.length },
     empty: byProvider
-      .filter((p) => p.offers === 0)
+      .filter((p) => p.offers.length === 0)
       .map(({ provider }) => ({ name: provider.name, reason: emptyReason(provider, running.has(provider.publicId)) })),
-  } satisfies City["stats"];
-  return { stats, byProvider: byProvider.filter((p) => p.offers > 0) };
-}
-
-/** Wilson-Intervall (95 %): so täte man, wenn jedes Angebot unabhängig vom anderen bekannt wäre */
-function wilson(hits: number, n: number): [number, number] {
-  const z = 1.96;
-  const p = hits / n;
-  const mid = p + (z * z) / (2 * n);
-  const half = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
-  const scale = 1 + (z * z) / n;
-  return [(mid - half) / scale, (mid + half) / scale];
-}
-
-/** 95-%-Intervall, das ganze Anbieter zieht; fester Startwert, damit gleiche Daten dieselbe Datei ergeben */
-function clustered(clusters: readonly Places[]): [number, number] {
-  let seed = 7;
-  const random = () => {
-    // LCG (Numerical Recipes)
-    seed = (Math.imul(seed, 1_664_525) + 1_013_904_223) >>> 0;
-    return seed / 2 ** 32;
-  };
-  const shares = Array.from({ length: DRAWS }, () => {
-    let full = 0;
-    let known = 0;
-    for (let i = 0; i < clusters.length; i++) {
-      const c = clusters[Math.floor(random() * clusters.length)];
-      full += c?.full ?? 0;
-      known += (c?.full ?? 0) + (c?.free ?? 0);
-    }
-    return full / known;
-  }).sort((a, b) => a - b);
-  return [shares[DRAWS * 0.025] ?? 0, shares[DRAWS * 0.975 - 1] ?? 1];
-}
-
-function methodOf(cities: readonly City[]): MethodExample | undefined {
-  const known = (p: Places) => p.full + p.free;
-  const withKnown = (c: City) => c.byProvider.map((p) => p.places).filter((p) => known(p) > 0);
-  const [best] = [...cities].sort((a, b) => withKnown(b).length - withKnown(a).length);
-  if (!best || withKnown(best).length < MIN_CLUSTERS) return undefined;
-  const { places, name } = best.stats;
-  const asking = best.byProvider.map((p) => p.places).filter((p) => p.n > 0);
-  return {
-    city: name,
-    providers: asking.length,
-    allOrNone: count(asking, (p) => p.unknown === 0 || p.unknown === p.n),
-    single: wilson(places.full, known(places)),
-    clustered: clustered(withKnown(best)),
-    span: [places.full / places.n, (places.full + places.unknown) / places.n],
-  };
+  } satisfies Omit<CityStats, "reachCities">;
 }
 
 export function statsOf(inputs: readonly StatsInput[]): ZahlenFile {
@@ -272,20 +241,12 @@ export function statsOf(inputs: readonly StatsInput[]): ZahlenFile {
     return regionsOf(input.network).flatMap((region) => cityOf(region, input, all) ?? []);
   });
   const order = byPopulation<RegionId>(PUBLIC_REGIONS).map((r) => r.id);
-  const cities = found.sort((a, b) => order.indexOf(a.stats.id) - order.indexOf(b.stats.id));
+  const cities = found.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   if (cities.length === 0) throw new Error("Zahlen: keine Stadt mit Angeboten");
 
-  const gaps = cities
-    .flatMap((city) => city.byProvider.map((p) => ({ ...p, city: city.stats })))
-    .filter((p) => p.places.unknown > 0)
-    .sort((a, b) => b.places.unknown - a.places.unknown || a.provider.name.localeCompare(b.provider.name, "de"));
-  const pointsOf = (p: (typeof gaps)[number]) => (100 * p.places.unknown) / p.city.places.n;
-  const [top] = gaps.filter((p) => p.city.places.n >= MIN_PLACES).sort((a, b) => pointsOf(b) - pointsOf(a));
-  const points = top ? pointsOf(top) : 0;
-  const method = methodOf(cities);
-  const namesIn = (n: NetworkId) => cities.filter((c) => networkOf(c.stats.id) === n).map((c) => c.stats.name);
+  const namesIn = (n: NetworkId) => cities.filter((c) => networkOf(c.id) === n).map((c) => c.name);
   return {
-    cities: cities.map(({ stats }) => ({ ...stats, reachCities: namesIn(networkOf(stats.id)) })),
+    cities: cities.map((c) => ({ ...c, reachCities: namesIn(networkOf(c.id)) })),
     networks: open
       .filter((i) => namesIn(i.network).length > 0)
       .map(({ network, site }) => ({
@@ -293,26 +254,5 @@ export function statsOf(inputs: readonly StatsInput[]): ZahlenFile {
         generatedAt: site.generatedAt,
         timetable: NETWORKS[network].transitSource.attribution,
       })),
-    gaps: gaps.slice(0, MAX_GAPS).map(
-      ({ provider, city, places }): Gap => ({
-        provider: provider.name,
-        city: city.name,
-        unknown: places.unknown,
-        shown: provider.availability.shown,
-      }),
-    ),
-    ...(top && points >= MIN_LEVER_POINTS
-      ? {
-          lever: {
-            provider: top.provider.name,
-            city: top.city.name,
-            unknown: top.places.unknown,
-            cityUnknown: top.city.places.unknown,
-            places: top.city.places,
-            points,
-          },
-        }
-      : {}),
-    ...(method ? { method } : {}),
   };
 }

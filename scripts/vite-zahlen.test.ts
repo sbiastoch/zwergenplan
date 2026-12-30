@@ -21,10 +21,10 @@ const data = {
       known: Object.fromEntries(["places", "age", "price", "end", "location"].map((k) => [k, { known: 0, of: 0 }])),
       largest: { name: EVIL, offers: 1 },
       empty: [],
+      gaps: [],
     },
   ],
   networks: [],
-  gaps: [],
 } as unknown as ZahlenFile;
 
 describe("withContent", () => {

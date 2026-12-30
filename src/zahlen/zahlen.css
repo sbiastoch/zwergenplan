@@ -18,6 +18,14 @@
   --s5: #0c3f80;
   --hatch: rgba(19, 33, 46, 0.32);
 }
+.map {
+  --water: #8ccbfb;
+  --s1: #ffe3b8;
+  --s2: #ffc266;
+  --s3: #ee9430;
+  --s4: #b85f12;
+  --s5: #743704;
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --full: #e45f5f;
@@ -31,6 +39,14 @@
     --s4: #7db5ec;
     --s5: #c4e0ff;
     --hatch: rgba(238, 243, 248, 0.3);
+  }
+  :root:not([data-theme="light"]) .map {
+    --water: #2f6da3;
+    --s1: #4f3820;
+    --s2: #80501d;
+    --s3: #b9721f;
+    --s4: #eaa24a;
+    --s5: #ffdcab;
   }
 }
 /* gleiche Werte wie im @media-Zweig */
@@ -46,6 +62,14 @@
   --s4: #7db5ec;
   --s5: #c4e0ff;
   --hatch: rgba(238, 243, 248, 0.3);
+}
+:root[data-theme="dark"] .map {
+  --water: #2f6da3;
+  --s1: #4f3820;
+  --s2: #80501d;
+  --s3: #b9721f;
+  --s4: #eaa24a;
+  --s5: #ffdcab;
 }
 
 *,
@@ -259,6 +283,9 @@ html:not([data-tab]) :is(.tabs, .choice) {
   overflow-wrap: anywhere;
   hyphenate-limit-chars: auto;
 }
+.gaps {
+  margin-bottom: 1.4rem;
+}
 .gaps .bar {
   grid-template-columns: 52% minmax(0, 1fr) auto;
 }
@@ -326,9 +353,6 @@ html:not([data-tab]) :is(.tabs, .choice) {
 .none {
   background: var(--soft);
 }
-.known {
-  background: var(--fill);
-}
 .unknown {
   background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 7px);
 }
@@ -363,24 +387,7 @@ html:not([data-tab]) :is(.tabs, .choice) {
   border: 0;
   background: var(--ink);
 }
-.range {
-  position: relative;
-  height: 22px;
-  border-radius: 5px;
-  background: var(--soft);
-}
-.range i {
-  position: absolute;
-  height: 100%;
-  border: 1.5px solid var(--line);
-  border-radius: 5px;
-  background: var(--s2);
-}
-.range .own {
-  background: var(--fill);
-}
-
-/* Mengen: Tabellenzellen, Punkte, Legende */
+/* Mengen: Tabellenzellen, Flächen der Karte, Legende */
 .s0 {
   --on: var(--ink);
   --at: var(--s0);
@@ -447,18 +454,47 @@ svg {
   max-width: 400px;
   margin: auto;
 }
+/* Karte: eigene Rampe in Orange, denn Blau ist hier das Wasser */
+.map path,
 circle {
-  fill: var(--at);
+  fill: var(--at, none);
   stroke: var(--line);
-  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-width: 0.7;
+  /* ein Tipp gilt der Fläche, auch auf Fluss und Namen */
+  pointer-events: none;
 }
-circle.sx {
-  stroke-dasharray: 3 3;
+.map [data-district] {
+  pointer-events: auto;
+  cursor: pointer;
 }
-circle.on {
-  stroke-width: 3.5;
+/* Kacheln überlappen: ein Rand in derselben Farbe schließt die Naht */
+.map .water {
+  fill: var(--water);
+  stroke: var(--water);
+}
+.map .river {
+  stroke: var(--water);
+  stroke-width: 2.5;
+}
+.map .border {
+  stroke-width: 2;
+}
+.map .ring {
+  stroke: var(--surface);
+  stroke-width: 6;
+}
+.map .on {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+circle {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 1;
 }
 svg text {
+  pointer-events: none;
   fill: var(--ink);
   stroke: var(--surface);
   stroke-linejoin: round;
