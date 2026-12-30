@@ -103,6 +103,9 @@ Kosten des Laufs vom 30.12.: 137 Aufrufe, 37 von 121 Minuten im Modell, 0,40 $ A
 
 - `pnpm verify` grün. `pnpm e2e:local --affected --smoke`: 164 und 28 bestanden, 2 übersprungen; dazu `mobile-ux` und `anbieter-inhalt` ganz: 336 bestanden, 3 übersprungen.
 - `/browser-review` am Fixture-Build (320×640, 390×844, 915×412, hell und dunkel): kein Überlauf, keine Konsolenfehler. Wann, was, Ort und Status stehen auf der Kachel wie bei kommenden Angeboten, die Überschrift trennt beide Abschnitte, „Teilen“ und „Schließen“ bleiben unten. Leerer Zustand: „Gerade beginnt nichts Neues.“, darunter die laufenden Kurse.
+- Trockenläufe mit Modell für E5 und E8, zugleich der Schattenlauf für Epoche 6 (lokal, ganze Lesung von 18 Anbietern in vier Netzen): Ampel überall grün, keine Angebots-ID verloren. Nürnberg bekommt 26 neue Angebote bei 12 Anbietern, darunter den Wintertraum (Mo 10–13 Uhr, ab 18.01.2027), Düsseldorf 30 bei drei Anbietern (davon 26 Konzerttermine der Tonhalle). Oldenburg und Potsdam: gleiche Angebote. Eine Einheit hielt das ID-Gate (`brk-familienzentrum`, Sammelkalender, ein PEKiP-Termin), ihr alter Stand bleibt.
+- Der Nachtlauf `vrr` vom 30.12. auf `main` nahm beim ASG-Bildungsforum 22 Angebote heraus. Nachgeprüft an den Kursseiten: alle für Kinder ab 3 oder älter, kein Verlust.
+- Offen: die volle Pflege trocken (E4). Sie belegt die Gruppe `daten` bis zu vier Stunden und hielte den Nachtlauf auf.
 
 ## Review (2026-12-30, plan-reviewer): Freigabe mit Änderungen, kein Blocker
 

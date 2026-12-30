@@ -1308,11 +1308,10 @@
     - url: https://www.evangelische-termine.de/ical?vid=562
       kind: ical
       use: termine
-      hint: Die Flitzefüchse sind eine Eltern-Kind-Gruppe für Kleinkinder, die schon laufen, bis 5 Jahre; also aufnehmen
     - url: https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html
       kind: html
       use: termine
-      hint: Nur die Krabbelzwerge; die Flitzefüchse stehen mit ihren einzelnen Terminen im Kalender der Gemeinde
+      hint: "Zwei Eltern-Kind-Gruppen, beide aufnehmen: Krabbelzwerge 0–2 Jahre, Flitzefüchse 1–5 Jahre (Kleinkinder, die schon laufen)"
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -1326,6 +1325,7 @@
   notes:
     - "[evangelische-termine.de/ical?vid=562] ET vid=562, 'Miniclub' Do 9:30-11; laut feb-Übersicht zusätzlich 'Flitzefüchse' Do 15:30-16:30"
     - "2026-12-30: ET nennt nur noch die Flitzefüchse, die Gemeindeseite dazu die Krabbelzwerge (bis 2 Jahre, Do 10–11 Uhr). Der Gemeindebrief sagt 9:30–11 Uhr; es gilt die Website. Eigene Seite statt coveredBy (Plan 0096, E8)"
+    - "2026-12-30: Im Kalender lässt das Modell die Flitzefüchse weg (dort steht kein Alter), deshalb gilt für beide Gruppen die Gemeindeseite"
 - id: ev-laufamholz-miniclub
   publicId: mpva9i1b
   role: anbieter
