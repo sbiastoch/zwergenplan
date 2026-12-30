@@ -106,6 +106,16 @@ Die offenen stehen in `docs/ideas.md`: Ein Trockenlauf vermerkt Klärfälle nich
 
 Kein Blocker. Major: Kommentar im Smoke-Test, Nachtrag in ADR 0012, Verbleib der offenen Klärfälle, `hint` gegen die Wartelisten-Platzhalter bei `geburtshaus-apfelbaum`. Minor: Postleitzahlen, unbelegter Ort der Gemeinde Babelsberg, `availability` von Hebamio, alte LCP-Angaben. Zum Verdacht „GESCHWISTERsport doppelt“: Der Kurs gehört zu Turnflummis, steht aber nur beim Treffpunkt Freizeit und bleibt deshalb dort.
 
+## Erster Trockenlauf (Schritt 3, 2026-12-30)
+
+Lauf 52712672167 auf dem Branch, grün: 16 Anbieter, **102 Angebote**, 3 215 Termine, 12 Minuten. Mengenziele (12 und 90) erreicht. Nach Durchsicht aller 102 Angebote am Katalog geändert:
+
+- `bornimer-sc-e-v`: „Kita am Jungfernsee“ heißt jetzt wie auf der Seite, sonst entstand ein zweiter Ort ohne Lage und der Schnupperkurs stand doppelt. Karl-Förster-Schule mit der Adresse aus dem Kursplan (Alexander-Klein-Straße).
+- `treffpunkt-freizeit`: Der „AKI - Kids Club“ ist ein Raum im Haus, der `hint` sagt es. MAMA Workout, Känguru-Tanzen und GESCHWISTERsport nennen kein Ende und behalten nur ihren nächsten Termin (ADR 0048, Punkt 3).
+- `schwimmschule-kugelfisch`: Das Turnen am Montag fehlte (Seite: „immer Montag oder Mittwoch“), jetzt per `hint`. Der erste Wortlaut machte daraus einen Kurs mit einem Termin (Lauf 52724073279, 100 Angebote); seit der `hint` „Wochengruppe“ und die vier Zeiten nennt, stimmen alle vier Gruppen (lokaler Trockenlauf). Der Kursplan der Wasserkurse ist nur ein grobes Schema ohne Termine und keine Programmseite mehr.
+
+**Güte (Schritt 4), am 2026-12-30 bestanden:** gemessen an der zweiten Probenacht (Lauf 52727717327), damit der Katalog erst danach live geht. Tabelle und Ursachen in `evals/guete.md`, „Potsdam“.
+
 ## Tests
 
 - `regions.test.ts`: Alter Markt und Stadtgrenze in der bbox, Umland und Berlin draußen, Netz-bboxen ohne Überlappung (vorhandener Test), `kreis`.

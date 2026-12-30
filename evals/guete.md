@@ -20,6 +20,22 @@ Ergebnisse von `pnpm pipeline guete` (Plan 0075): Ein starkes Modell vergleicht 
 | 2026-12-29 | Oldenburg | 2026-12-29, Seed 7 | `3973b4bf69c2` | opus (medium) | 15 von 117 (95 %: 7.9 bis 20.1 %) | 0.0 (0 an 120 von 138 Stellen) | bestanden | 17.28 $ |
 | 2026-12-29 | Oldenburg | 2026-12-29, Seed 8 | `3973b4bf69c2` | opus (medium) | 7 von 111 (95 %: 3.1 bis 12.4 %) | 0.0 (0 an 120 von 136 Stellen) | bestanden | 3.71 $ |
 | 2026-12-29 | Oldenburg | 2026-12-29, Seed 9 | `3973b4bf69c2` | opus (medium) | 7 von 111 (95 %: 3.1 bis 12.4 %) | 0.0 (0 an 120 von 136 Stellen) | bestanden | 3.12 $ |
+| 2026-12-30 | Eichung | evals/guete | `ef91a045b8ef` | opus (medium) | 16 von 16 gefunden, 0 von 8 Fehlalarm | 6 von 6 gefunden, 0 von 4 Fehlalarm | bestanden | 0.75 $ |
+| 2026-12-30 | Potsdam | 2026-12-30, Seed 7 | `ef91a045b8ef` | opus (medium) | 5 von 100 (95 %: 2.2 bis 11.2 %) | 2.0 (2 an 80 von 80 Stellen) | bestanden | 11.58 $ |
+
+## Potsdam, 30.12.2026
+
+Lauf `52727717327` (zweite Probenacht), 100 Angebote von 16 Anbietern, alle geprüft: **bestanden**, 5 mit Fehler. Die Anleitung hatte sich seit dem 28.12. geändert, deshalb kam eine neue Eichung dazu; die Urteile stammen vom selben Tag.
+
+| Ursache | Angebote | Behoben durch |
+|---|---|---|
+| Krabbel-Treff pausiert „während der Ferienzeit“, die App zeigt die Ferientage mit „?“ | `o9c4ds7n` | offen: Der Einwand im Code hält „Ferienzeit“ nicht für alle Schulferien (`docs/ideas.md`) |
+| MAMA-Workout: 3er und 6er Block in derselben Stunde zu einem Kurs vereint | `gw4qekpp` | nichts, die Termine des 6er Blocks stimmen |
+| EKiZ: zwei Schließtage zwischen den Jahren | `1hz16sdj` | nichts, mit dem Jahreswechsel erledigt |
+| Beschreibung: 6–8 Wochen gelten für den Beginn, nicht die Anmeldung | `mlec8z3v` | nichts, einzelner Lesefehler |
+| Anschrift der Friedrichskirche (Weberplatz) steht nicht auf der Seite | `akamlhoj` | **Fehlalarm:** Die Kirche liegt dort |
+
+Die beiden „fehlenden“ Angebote sind keine: Turnflummis und der Familientreff Krabbelkäfer sind eigene Anbieter im Katalog, ihre eigene Seite gilt. Nichts ist erst ab 3 Jahren, keine Ursache trifft mehr als ein Angebot. Mengenziele (Plan 0088, Schritt 4): 16 Anbieter (Ziel 12), 100 Angebote (Ziel 90). 40 der Angebote kommen vom Geburtshaus Apfelbaum.
 
 ## Oldenburg, 29.12.2026
 

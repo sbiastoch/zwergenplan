@@ -945,3 +945,14 @@ Die Gegenprobe der Tests zeigte noch einen Fall: Nannte der Text sein Ende und �
 - **Nürnberg und Fürth:** 379 → 380 Angebote, keine ID und kein kommender Termin weg, 3 Aufrufe, 15 Minuten. Neu und an der Seite belegt: „Familien-Wohlfühl-Yoga“ (VHS Fürth, 22.01.2027). Nicht abrufbar: dance-maxx, Treffpunkt MUT, die Miniclub-Seite des BRK; ihr Bestand blieb.
 - **Düsseldorf:** 720 → 721, keine ID weg, 37 Aufrufe, 57 Minuten, fast alles für neue Kursseiten des Geburtshauses. Nicht abrufbar: Kunstpalast, Zwergenstube, Aqua-Gym.
 - **Gefunden:** Beim Zusammenführen zweier Fassungen ging der Preis der einen verloren (Geburtshaus Nürnberger Nest „kostenpflichtig“ statt Krankenkasse, neunmal Theater Mummpitz). Behoben mit `completedBy`.
+
+**30.12.2026** (Lauf `52710895911` nach Zeitplan, davor am selben Tag ein kleiner Lauf von Hand, `52696880741`; verglichen mit dem Stand `f8aebfdd` vom 29.12.):
+
+- **Nürnberg und Fürth:** 380 → 381 Angebote, 11 Aufrufe, 20 Minuten. Drei IDs weg, alle erklärt:
+  - `lw1s6e45` (Miniclub St. Jobst): Der letzte Termin war am 29.12.
+  - `blnm42vl` und `it9mks4n` (Wassermäuse Langwasser, Kurse ab 29.11.): Die Schnittstelle des Anbieters nennt sie nicht mehr, am Morgen von Hand nachgefragt. Der Richter urteilte „entfallen“.
+- **Lücke dabei:** Beide Kurse laufen noch bis 07.02.2027 und hätten nach ADR 0046, Punkt 2, bleiben müssen. Der Hinweis im Katalog verlangt nur die künftigen Termine, also kannte der Bestand den Beginn nicht und hielt sie für noch nicht begonnen. Denselben Fehler hat `8xslcpw5` (Boxdorf, seit 07.12.).
+- **Düsseldorf:** 760 → 777, 51 Aufrufe, 36 Minuten. Eine ID weg: `smu3qkvc` (Puppentheater), letzter Termin am 29.12. Die 15 neuen Angebote der AWO stehen mit Tag, Uhrzeit und Kursnummer auf der Seite. Fünf IDs der Kaiserswerther Familienakademie und eine des DRK hält das ID-Gate („unklar“).
+- **Falsch gelesen:** `gyibcwn1` („Väter im Viertel“, DRK) verlor vier Samstage (20.03., 17.04., 22.05., 19.06.), obwohl alle sechs Termine weiter in der Liste stehen; der Fehler ist als „Mehrere Einträge, ein Termin“ bekannt (`docs/ideas.md`). Mit `neu_lesen` am selben Tag (Lauf `52730607969`, keine ID weg) kamen die vier zurück, dafür fehlt jetzt der 20.02., der ebenfalls dasteht. Noch einmal lesen wäre ein Glücksspiel; es braucht den Einwand aus `docs/ideas.md`.
+- **Zwei Quellen, zwei Enden:** `urucmi7q` (Ziegelstein) verlor den 27.07.2027. Der Sammelkalender nennt ihn nicht mehr, der eigene Kalender der Gemeinde schon; gezeigt wird die kürzere Fassung.
+- **Nicht abrufbar:** Miniclub-Seite des BRK (404 seit 15.12.), Kunstpalast, Aqua-Gym.
