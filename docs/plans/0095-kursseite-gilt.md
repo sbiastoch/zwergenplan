@@ -1,0 +1,138 @@
+# Plan 0095 – Was die Kursseite aufzählt, gilt
+
+Status: Review eingearbeitet
+Datum: 2026-12-30
+Bezug:
+- Plan 0074 (`docs/plans/0074-kursseiten.md`): Ziel und Befund. Dieser Plan ersetzt ihn und braucht nur einen kleinen Teil davon.
+- Plan 0087 (`docs/plans/archiv/0087-alle-kursseiten-lesen.md`): holt seit dem 30.12.2026 alle Kursseiten einer Liste, wenn der Katalog bei der Seite `detail` nennt.
+- ADR 0048 (Kurse zeigen nur belegte Termine), ADR 0049 (Fundstellen), ADR 0031 (Dubletten), ADR 0041 (ID-Gate).
+
+## Anlass
+
+Beim ASG-Bildungsforum (160 Angebote) und bei der efa (135) fehlt jeder Preis, beim ASG 130-mal das Alter, und viele Termine sind gerechnet statt gelesen. Alles steht auf den Kursseiten. Commit `a59f36b0` trägt deshalb bei ihren zwölf Listen `detail` ein.
+
+## Befund
+
+Trockenlauf `52814802710` (30.12.2026, 84 Minuten, 102 Aufrufe). „Genau“ heißt: dieselben Termine ab heute wie auf der Kursseite mit diesem Beginn.
+
+| | heute | Trockenlauf | folgt jeder Kurs seiner Seite (nachgerechnet) |
+|---|---|---|---|
+| ASG: genau | 61 von 160 | 95 von 132 | 109 von 137 |
+| ASG: ohne Preis | 160 | 20 | 13 |
+| efa: genau | 76 von 135 | 121 von 138 | 127 von 139 |
+| efa: ohne Preis | 135 | 64 | 20 |
+
+Die Zahlen des Trockenlaufs gelten mit übernommenen Lesungen der efa; tatsächlich hielt das ID-Gate alle sieben Listen. Beim ASG entfallen 32 Angebote, alle zu Recht: Ihre Kursseiten nennen „von 4 bis 6 Jahren“, „ab 3 Jahren“ und Ähnliches (jede nachgesehen).
+
+Drei Ursachen für das, was fehlt:
+
+1. **Falsche Dublette.** `mergeParts` streicht die „Montessori English Playgroup, 1–3 Jahre, Fr 9:30 Uhr“ als Fassung der „Japanischen Spielgruppe (1–3 Jahre), Fr 09:30 Uhr“: gleicher Ort, gleiches Alter, gleicher Beginn, und ihre zehn Termine liegen in den 22 der anderen. Die Titel gelten als ähnlich (`ratio` ≥ 0,6), weil Alter, Tag und Uhrzeit darin gleich sind. Die ID `1w1x2vli` ging verloren, das Gate hielt ihre Liste und bei der Nachprüfung die sechs anderen.
+2. **Kursseite nicht erkannt.** `describesCourse` verlangt Wochentag, Beginn und Ende in einer Zeile. Bei der efa stehen „Mo.“, „, 11.01.2027“ und „11:30 - 13:00 Uhr“ untereinander: 0 von 174 Kursen trafen eine Seite, also blieb der Link bei der Liste.
+3. **Das Modell übergeht, was dasteht.** Es rechnet weiter „10 × dienstags“, und in manchen Aufrufen nennt es zu keinem Kurs den Preis. Beim ASG haben vier von 71 Kursen mit Kursseite deshalb andere Termine als sie.
+
+## Ziele
+
+- Weicht die Antwort von der Kursseite ab, erfährt es das Modell und berichtigt es: andere Termine, fehlender Preis.
+- Die App verlinkt bei einem Kurs seine Kursseite, auch wenn mehrere Kurse zugleich beginnen.
+- Zwei verschiedene Kurse zur selben Zeit am selben Ort bleiben zwei.
+
+## Nicht-Ziele
+
+- Termine per Code überschreiben. Die erste Fassung dieses Plans wollte das; siehe Review.
+- Kursseiten ohne `detail` im Katalog finden (Plan 0074, E1). Geprüft am 30.12.: Das brächte derzeit nichts, die übrigen Anbieter haben keine eigenen Kursseiten, oder sie nennen nicht mehr als die Liste.
+- Gruppen (`regelmaessig`) und Einzeltermine (`einmalig`).
+- Falsche vergangene Tage und falsches „Neu“, wenn ein Kurs berichtigt wird (Plan 0074, E7). Nachgerechnet: Von 263 Angeboten mit alter ID gelten einmalig zehn als neu. Das kommt in `docs/ideas.md`.
+- Prompt, Nachricht und Aufteilung. `INPUT_EPOCH` bleibt.
+
+## Entscheidungen
+
+### E1 – Ähnlich heißt ähnlicher Name, nicht gleiche Uhrzeit
+
+Neu in `lib/similar.ts`: `similarName(a, b)` gilt, wenn `similarTitle` gilt **und** die Kernwörter (`coreWords`, also ohne Alter, Tag und Uhrzeit) ein gemeinsames Wort haben oder nach `ratio` ≥ 0,6 ähnlich sind. Hat eine Seite keine Kernwörter, entscheidet `similarTitle` allein. Damit ist es nie großzügiger als bisher.
+
+Nur `mergeParts` nimmt `similarName`. Dort sind Alter, Tag und Uhrzeit schon über `shape` gleich, im Titel beweisen sie nichts mehr. IDs und Eval behalten `similarTitle`.
+
+Gemessen an allen Rohdateien der vier Netze: Von 2.046 Paaren, die heute als ähnlich gelten und zur selben Zeit am selben Ort beginnen, trennt das zwei verschiedene, das genannte und „Elternstart NRW für unsere Kleinsten“ / „Eltern-Baby-Zeit“ (DRK), ebenfalls zwei Kurse.
+
+### E2 – Welche Kursseite zu einem Kurs gehört
+
+`placeDetails` (`lib/details.ts`) kennt die Zeilen der Liste, in denen etwas steht, das von allen Kursseiten nur eine hat. Neu merkt es sich getrennt die **sicheren** (`sure`): Ihr Text steht auf der Liste nur einmal, meist ist es die Kursnummer. Ort, Titel oder Kursleitung teilen sich oft Nachbarn. (Gefunden beim Nachrechnen: Die Seite eines ausgebuchten Kurses beim ASG nennt auch die Ausweichkurse, und über den gemeinsamen Ort galt sie für einen von ihnen.)
+
+Die eigene Seite eines Kurses (`pageAt` in `compose.ts`) ist die einzige, die eine sichere Zeile mit ihm teilt und seinen ersten Tag nennt, mit Jahr (läuft er schon, auch den bekannten ersten oder letzten). Links zählen nicht mit, ein falscher bestätigt sich also nicht selbst. Sie gilt nicht, wenn sie nach derselben Regel auch zu einem anderen Kurs gehört.
+
+`ownPage` nimmt sie vor dem Link der Antwort, außer in den Fällen, für die ADR 0049 schon Regeln hat, und die gehen vor: Die bekannte Seite fehlt heute; heute fehlt eine Seite, die kein anderes Angebot verlinkt; die eigene gibt es nicht mehr. Gibt es keine solche Seite, bleibt alles, wie es ist. Steht sie fest, merkt es sich das Angebot (`Placed.hasOwnPage`).
+
+Gemessen an den Seiten vom 30.12.: efa 171 von 171 Kursen, ASG 122 von 127, DRK 91 von 91, Kaiserswerth 40 von 40, Post SV 4 von 4, vhs Fürth 2 von 2, AWO 11 von 46 (dort haben 35 keine). Heute verlinken bei der efa 3 von 171 ihre Seite.
+
+### E3 – Rückfrage statt Überschreiben
+
+`complaintsOf` meldet zu jedem beantworteten Kurs, dessen eigene Seite feststeht, höchstens einen weiteren Einwand. Er geht mit der vorhandenen, einmaligen Nachbesserung ans Modell; was danach offen bleibt, steht wie jeder Einwand im Bericht. Fragen zum Ort stehen in der Nachbesserung künftig vor den Einwänden: Sie nennt höchstens 30 Punkte, und auf eine Frage, die nicht darin stand, setzt auch der Code keinen Ort.
+
+**Termine.** Neues Modul `lib/listed-sessions.ts`, rein. `listedSessions(text)` gibt die Termine, die eine Seite einzeln aufzählt:
+
+- Ein Eintrag ist ein Tag mit Jahr und dahinter oder in den drei Zeilen darunter eine Uhrzeit. Zwei Tage auf einer Zeile sind ein Zeitraum.
+- Es gilt die größte Gruppe von Einträgen gleicher Form, mindestens zwei. Doppelte zählen einmal: Bei zwei Kursleitungen nennt die efa jeden Termin zweimal und „20 Termine“ für zehn.
+- Nennt die Seite Anzahlen („10 Termine, 20 Einheiten“), muss **eine** passen, sonst zeigt sie nicht alle. Läuft der Kurs und fehlen vergangene Termine, schweigt der Einwand also. Nennt sie keine und hat ein Tag zwei Uhrzeiten, ist es der Kalender mehrerer Angebote.
+- Sagt sie einen bestimmten Tag ab, weiß niemand, ob er in der Aufzählung noch steht: Das Ergebnis ist leer. „Entfällt ein Termin, …“ in den Bedingungen zählt nicht.
+
+`otherThanListed` vergleicht sie mit den Terminen aus der Antwort, ab morgen und bis vier Wochen nach dem letzten aufgezählten Tag, unabhängig vom Horizont. Der Einwand nennt die fehlenden und die überzähligen. Einträge zu anderer Uhrzeit zählen nicht, wenn der Kurs an diesem Tag schon stattfindet (Aufbau) oder es ein anderer Wochentag ist (Elternabend). Stimmt kein Beginn überein, aber ein Tag, ist die Uhrzeit falsch, und das ist ebenfalls ein Einwand; nennt die Seite auch die Uhrzeit der Antwort, widerspricht sie sich selbst (drei Kurse beim DRK), und es gibt keinen. Neben diesem Einwand entfällt der zum Ende (`otherEnd`), er riete zu `until`.
+
+**Preis.** Nennt die Antwort keinen Preis und die Seite genau einen Betrag hinter „Entgelt“, „Gebühr“, „Kursgebühr“, „Teilnahmegebühr“, „Kosten“ oder „Preis“, nennt der Einwand ihn; bei 0 € verlangt er „kostenlos“. Das Etikett steht am Zeilenanfang als ganzes Wort, der Betrag dahinter oder in den zwei Zeilen darunter. „Stornogebühr“ und „Materialkosten“ zählen nicht.
+
+Damit bleibt jede Regel des Gedächtnisses, wie sie ist: Was gilt, sagt weiter die Antwort, geprüft an ihren Zeilen (ADR 0049).
+
+Nachgerechnet am Trockenlauf: 34 Einwände zu Terminen (ASG 14, efa 20) und 93 zum Preis (8 und 85), bei den übrigen Anbietern zwei, beide berechtigt (Café Clementinchen und „Spiel & Bewegung“ laufen über das aufgezählte Ende hinaus).
+
+## Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `scripts/pipeline/lib/similar.ts`, `split.ts` | `similarName`, in `mergeParts` |
+| `scripts/pipeline/lib/listed-sessions.ts` (neu) | `listedSessions`, Vergleich mit einem Angebot |
+| `scripts/pipeline/lib/evidence.ts` | `labelledPrice` |
+| `scripts/pipeline/lib/details.ts` | sichere Zeilen, `pageBeside` |
+| `scripts/pipeline/lib/compose.ts` | `pageAt`, in `ownPage`; `hasOwnPage` |
+| `scripts/pipeline/lib/complaints.ts`, `run-reading.ts` | Einwand; Fragen zum Ort zuerst |
+| Doku | Nachträge zu ADR 0031 (Punkt 5) und ADR 0049 (Punkt 5, Nachtrag vom 28.12.), `docs/architecture.md`, `docs/ideas.md` |
+
+Katalogzeilen und Code gehen zusammen nach `main`; kämen die `detail`-Zeilen allein, hielte das ID-Gate die Listen.
+
+## Tests (E2E entfällt, reine Pipeline)
+
+- `similar.test.ts`, `split.test.ts`: Montessori und Japanisch bleiben beide, auch mit „Freitag“ im Titel; „Musikzwerge ab 6 Mon., Mi 10:30 Uhr“ und „Musikzwerge (ab 6 Monate), Mi 10:30 Uhr“ bleiben eins.
+- `listed-sessions.test.ts`: je ein nachgebauter Aufbau (ein Eintrag je Zeile, Tag und Uhrzeit untereinander, „Datum:“/„Uhrzeit:“, Monatsname); falsche Anzahl, Absage, Zeitraum und Kalender ergeben nichts, Teilnahmebedingung und zweite Anzahl stören nicht; Vergleich mit Lücke, anderer Uhrzeit, laufendem Kurs und fremder Seite.
+- `evidence.test.ts`: Preis dahinter und darunter, 0 €, zwei Preise, Stornogebühr.
+- `compose.test.ts`: Zwei Kurse zur selben Zeit bekommen über die Kursnummer je ihre Seite, auch wenn die Antwort die des Nachbarn nennt; fehlt eine Seite heute oder auf Dauer, bekommt ihr Kurs nicht die des Nachbarn; Titel und Ort genügen nicht.
+- `complaints.test.ts`: Termine, Preis, beides in einem, und keiner bei Übereinstimmung oder unsicherer Seite.
+- `run-reading.test.ts`: Die berichtigte zweite Antwort gilt; bleibt das Modell dabei, steht der Einwand im Bericht.
+- Beispieltexte sind erfunden; Seitentexte der Anbieter kommen nicht ins Repo.
+
+## Abnahme
+
+1. `pnpm verify` grün, `/arch-review` ohne Blocker.
+2. Neuer Trockenlauf für beide Anbieter, ohne Übernahme von Hand: Keine ID geht ohne Urteil verloren, und keine Liste der efa ist gehalten. Gezählt werden Kurse (`kurs`):
+   - Mindestens 95 % verlinken ihre Kursseite (vorher ASG 64 %, efa 2 %). Geprüft unabhängig vom Code: Die Kursnummer der Adresse steht in den Zeilen des Angebots. Keine falsche.
+   - Von denen, deren Seite alle Termine aufzählt, haben mindestens 95 % genau diese (vorher ASG 88 %, efa 88 %).
+   - Von denen, deren Seite genau einen Preis nennt, fehlt er höchstens bei 5 % (vorher efa bei der Hälfte).
+3. Übrige Anbieter mit `detail` (elf im Katalog, dazu diese beiden): Wo Kurse verlinkt sind, nachgerechnet (Zahlen in E2 und E3).
+4. Auf `main`, dann Nachtlauf für beide, Zahlen auf der Live-Seite nachgesehen. Plan 0074 wird „ersetzt durch Plan 0095“ und kommt ins Archiv; die Verweise in `docs/ideas.md` (vier Stellen) und in den Plänen 0073, 0075 und 0076 ziehen mit.
+
+## Risiken
+
+- **Mehr Rückfragen,** also längere erste Läufe. Der Trockenlauf brauchte 84 Minuten; die Grenze für den ersten echten Lauf steht auf 120. Danach fragt der Lauf nur, wo sich etwas ändert.
+- **Zwei Spielgruppen zur selben Zeit am selben Ort** („Japanische Spielgruppe“, „Spanische Spielgruppe“) teilen ein Kernwort und gälten weiter als eine. Heute gibt es kein solches Paar. Verschiedene Adressen trennen sie nicht: Derselbe Kurs hat auf zwei Listen zwei Adressen.
+- **Das Modell übergeht auch den Einwand.** Dann bleibt der Kurs, wie er heute wäre, und der Bericht nennt ihn.
+- **Schritt zurück:** `detail` bei den zwölf Seiten streichen; die nächste Nacht liest sie wieder nur als Liste.
+
+## Review (2026-12-30) – Verdict: Überarbeiten, eingearbeitet
+
+- **Übernommen durch einen anderen Zuschnitt (B1, B2, M6 zum Teil, m1):** Die erste Fassung ersetzte Termine und Preis per Code. Das hätte eigene Regeln für die folgenden Nächte gebraucht (gestrichene, abgesagte und verlegte Termine). Jetzt fragt der Lauf nach, und das Gedächtnis bleibt unberührt.
+- **Übernommen:** M1 (Zuordnung über Zeilen vor dem Link der Antwort, ohne bekannte Links), M3 (nie großzügiger als `similarTitle`, kein Wochentag), M4 (Nachträge zu ADR 0031 und 0049), M5 (13 Anbieter, nachgerechnet), M6 (Anteil über alle Kurse, Zuordnung unabhängig geprüft), m2, m3.
+- **Als Nicht-Ziel begründet:** M2. Zehn Angebote gelten einmalig als neu; das ist kein Grund, den Abgleich der Stände zu ändern.
+- **Abgelehnt, M5 (Trockenlauf mit `neu_lesen` für alle 13):** Nachricht und Aufteilung bleiben gleich, und ohne Anlass liest der Lauf dort nichts neu.
+
+## Review 2 (2026-12-30) – Verdict: Überarbeiten, eingearbeitet
+
+- **Übernommen:** Blocker 1 (die Regeln für fehlende Seiten gehen vor, Zuordnung in beide Richtungen eindeutig, dazu nur noch Zeilen, die auf der Liste einmal stehen; der Einwand nutzt dasselbe Ergebnis), 2 (Nenner und Vergleichswerte je Kurs), 4 (Regeln ausgeschrieben, Bedingungen und mehrere Anzahlen getestet), 5 (andere Uhrzeit), 6 (ein Einwand je Kurs, Fragen zum Ort zuerst, Test des Ablaufs), 7, 8.
+- **Abgelehnt, 3 (verschiedene Kursseiten trennen in `mergeParts`):** Die Adresse enthält die Kategorie, derselbe Kurs hat auf zwei Listen zwei Adressen und erschiene doppelt. Das Paar „Japanische“/„Spanische Spielgruppe“ steht unter Risiken.
+- **Abgelehnt, 3 (`similarName` in `stated-start.ts`):** Dort geht es um das Gedächtnis eines Angebots, dessen Titel sich von Nacht zu Nacht ändert. Strenger hieße, Bekanntes zu vergessen; ein Schaden ist nicht gemessen.
