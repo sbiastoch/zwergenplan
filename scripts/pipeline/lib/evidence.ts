@@ -130,6 +130,30 @@ export function unstated(e: Pick<RawEvent, "schedule" | "price">, source: string
   return out;
 }
 
+/** Direkt dahinter steht der Betrag oder nichts: „Kosten für Material: 5 €“ ist kein Kurspreis */
+const PRICE_LABEL =
+  /^\s*(?:entgelt|(?:kurs|teilnahme)?gebühr(?:en)?|kosten|(?:kurs)?preis)(?!\p{L})\s*:?\s*(?=\d|$)(.*)$/iu;
+const EUROS = /(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:[.,]\d{2})?)\s*(?:€|euro\b|eur\b)/gi;
+const eurosOf = (number: string) => amountOf(/\.\d{3}/.test(number) ? number.replaceAll(".", "") : number);
+
+/**
+ * Der Betrag in Euro hinter „Entgelt“ oder „Kosten“, wenn der Text dort genau einen nennt; steht dahinter nichts, der in
+ * der Zeile darunter, wenn sie mit ihm beginnt
+ */
+export function labelledPrice(text: string): number | undefined {
+  const lines = text.split("\n").filter((line) => line.trim());
+  const found = lines.flatMap((line, i) => {
+    const [, rest] = PRICE_LABEL.exec(line) ?? [];
+    if (rest === undefined) return [];
+    // „82,50“ und „€“ stehen manchmal in zwei Zeilen
+    const [below = "", unit = ""] = lines.slice(i + 1).map((l) => l.trim());
+    const near = rest || (/^(?:€|euro?\b)/i.test(unit) ? `${below} ${unit}` : below);
+    return /^\d/.test(near) ? [...near.matchAll(EUROS)].map(([, n = ""]) => eurosOf(n)) : [];
+  });
+  const [amount, another] = new Set(found);
+  return another === undefined ? amount : undefined;
+}
+
 /** Weiter zurück liegt kein Beginn eines Kurses, der noch läuft; „Stand 22.04.2024“ ist keiner */
 const YEAR = 365;
 

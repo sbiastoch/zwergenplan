@@ -117,6 +117,35 @@ describe("runReading: eine Antwort", () => {
     expect(worse.outcome).toMatchObject({ warnings: [expect.stringMatching(/^Zeile 4 /)] });
   });
 
+  it("widerspricht ein Kurs seiner Detailseite, erfährt es das Modell; bleibt es dabei, steht es im Bericht", async () => {
+    const url = "https://beispiel.de/kurs/271-1";
+    const days = ["2027-01-11", "2027-01-18", "2027-02-01"].map((d) => ({ start: `${d}T10:00`, end: `${d}T11:00` }));
+    const page = [...HEAD, "PEKiP", "Kurs 271-1", "montags 10:00 - 11:00 Uhr, ab 11.01.2027"];
+    const details = `## Seite 2: ${url} (html)\nKurs 271-1\n3 Termine\n11.01.2027 10:00 - 11:00 Uhr\n18.01.2027 10:00 - 11:00 Uhr\n01.02.2027 10:00 - 11:00 Uhr`;
+    const over = { reading: firstReading(page), details };
+    const rule = {
+      kind: "weekly" as const,
+      weekdays: ["MO" as const],
+      start: "10:00",
+      end: "11:00",
+      from: "2027-01-11",
+    };
+    const course = (schedule: RawEvent["schedule"]) =>
+      says([newOffer("PEKiP", "3-5", { ...rawEvent("PEKiP"), format: "kurs", schedule })]);
+    const wrong = course({ ...rule, count: 3 });
+
+    const f = fake(wrong, course({ kind: "dates", dates: days }));
+    const better = await read(f, over);
+    expect(f.seen[1]?.user).toContain("seine Detailseite zählt alle Termine auf, es fehlen 2027-02-01 10:00 und nicht");
+    expect(better.outcome).toMatchObject({ kind: "ok", events: [{ url, schedule: { dates: days } }] });
+
+    const stubborn = await read(fake(wrong, wrong), over);
+    expect(stubborn.outcome).toMatchObject({ events: [{ url, schedule: { kind: "weekly", count: 3 } }], doubts: 1 });
+    expect(stubborn.outcome).toMatchObject({
+      warnings: expect.arrayContaining([expect.stringContaining("zählt alle Termine auf")]),
+    });
+  });
+
   it("scheitert die Nachbesserung, gilt die erste gültige Antwort", async () => {
     for (const second of [invalid, truncated, reply({ error: "Zeitüberschreitung" })]) {
       const r = await read(fake(incomplete, second));
@@ -330,8 +359,8 @@ describe("runReading: Der Ort eines Angebots", () => {
       expect((await read(fake(silent, worse), over)).outcome).toMatchObject(stays);
     });
 
-    it("stand der Einwand nicht mehr in der Nachricht, hat das Modell auch nicht geschwiegen", async () => {
-      // 31 Zeilen mit einem Tag, zu denen die erste Antwort nichts sagt, gehen dem Ort voraus
+    it("er geht allen anderen vor, denn die Nachricht nennt nur dreißig; schweigt das Modell dazu, gilt der andere Ort", async () => {
+      // 31 Zeilen mit einem Tag, zu denen die erste Antwort nichts sagt
       const rows = Array.from({ length: 31 }, (_, i) => ({ n: 7 + 2 * i, texts: ["montags 9 Uhr", "Café"] }));
       const reading = firstReading([...page.slice(0, 5), ...rows.flatMap((r) => r.texts)]);
       const besides = (lines: string) =>
@@ -340,8 +369,8 @@ describe("runReading: Der Ort eines Angebots", () => {
       const known = { ...reading, events: [rawEvent("PEKiP")], asked: new Set([0]) };
       const { outcome } = await read(f, { ...over, reading: known });
       expect(f.seen[1]?.user).toContain("… und 2 weitere");
-      expect(f.seen[1]?.user).not.toContain(objection);
-      expect(outcome).toMatchObject({ events: [{ venueId: old }], doubts: 1, warnings: [objection] });
+      expect(f.seen[1]?.user).toContain(`fiel auf:\n- ${objection}`);
+      expect(outcome).toMatchObject({ events: [{ venueId: halle.id }] });
     });
 
     describe("steht der alte auch da, ist es eine Frage", () => {

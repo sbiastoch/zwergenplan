@@ -1,7 +1,9 @@
 /**
- * Textähnlichkeit für Deduplizierung und Zuordnung (aus enrich.same_event). Zwei Strengen, bewusst getrennt (ADR 0031):
- * - `similarTitle` ist großzügig (ein gemeinsames Schlüsselwort genügt, auch ein Wochentag). Es dient `mergeParts`
- *   (split.ts), der Eval-Bewertung und der Zuordnung der IDs, wo Termine und Eindeutigkeit den Rest entscheiden.
+ * Textähnlichkeit für Deduplizierung und Zuordnung (aus enrich.same_event). Drei Strengen, bewusst getrennt (ADR 0031):
+ * - `similarTitle` ist großzügig (ein gemeinsames Schlüsselwort genügt, auch ein Wochentag). Es dient der Eval-Bewertung
+ *   und der Zuordnung der IDs, wo Termine und Eindeutigkeit den Rest entscheiden.
+ * - `similarName` lässt dabei Alter, Tag und Uhrzeit nicht gelten. Es dient `mergeParts` (split.ts): Die sind dort
+ *   ohnehin gleich.
  * - `sameCoreTitle` ist streng (gleiches erstes Kernwort oder alle, mindestens zwei, Kernwörter einer Seite in der
  *   anderen, ohne Kernwort gleiche Tokenfolge; keine widersprechende Gruppe, Name, Zeitraum oder verschiedene Daten
  *   im Titel; Plan 0061, E1.2). Es dient den Dubletten gleicher Quelle im Build, den Zwillingen des Vorstands
@@ -89,6 +91,17 @@ const differ = <T>(a: ReadonlySet<T>, b: ReadonlySet<T>) => a.size > 0 && b.size
 /** Kernwörter in Titelreihenfolge: wie `keywords`, aber ohne Kalender- und weitere Füllwörter. */
 export function coreWords(title: string): string[] {
   return words(title).filter(isCore);
+}
+
+/**
+ * Ähnlicher Titel, auch ohne Alter, Tag und Uhrzeit darin? Sonst wären „Japanische Spielgruppe (1–3 Jahre), Fr 09:30 Uhr“
+ * und „Montessori English Playgroup, 1–3 Jahre, Fr 9:30 Uhr“ ein Angebot. Ohne Kernwort zählt der ganze Titel
+ */
+export function similarName(a: string, b: string): boolean {
+  if (!similarTitle(a, b)) return false;
+  const [x, y] = [coreWords(a), coreWords(b)];
+  if (x.length === 0 || y.length === 0) return true;
+  return x.some((w) => y.includes(w)) || ratio(x.join(" "), y.join(" ")) >= 0.6;
 }
 
 const KIND = new Set(["krabbelgruppe", "miniclub", "club", "gruppe", "treff"]);

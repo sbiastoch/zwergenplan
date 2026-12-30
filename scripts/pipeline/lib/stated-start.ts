@@ -198,6 +198,18 @@ export function withKnownPause(
   };
 }
 
+/**
+ * Die einzeln bekannten Termine, wenn die Antwort dafür nur eine Regel hat, die einen davon trifft: Sie standen auf der
+ * Detailseite, und die fehlt heute. Was die Regel ausnimmt, fällt aus
+ */
+export function keptDates(s: Schedule, before: Schedule | undefined, window: ExpandWindow): Schedule | undefined {
+  if (s.kind === "dates" || before?.kind !== "dates" || before.dates.length < 2) return undefined;
+  const starts = new Set(expandSchedule(s, window).map((d) => d.start));
+  if (!before.dates.some((d) => starts.has(d.start))) return undefined;
+  const dates = before.dates.filter((d) => !s.except?.includes(d.start.slice(0, 10)));
+  return dates.length > 0 ? { ...before, dates } : undefined;
+}
+
 /** Was eine Regel der letzten Lesung verdankt, für den Bericht */
 export function takenOver(said: Schedule, whole: Schedule): string | undefined {
   if (said.kind === "dates" || whole.kind === "dates") return undefined;
