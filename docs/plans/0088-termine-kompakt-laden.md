@@ -1,6 +1,6 @@
 # Plan 0088 – Termine kompakt laden, damit die Startseite Luft hat
 
-Status: Review eingearbeitet
+Status: in Umsetzung
 Datum: 2026-12-30
 Bezug:
 - Gate „LCP < 2,5 s“ (`docs/architecture.md`, Mobile-UX-Gates; `e2e/smoke.spec.ts`, Etikett `@vitals`), ADR 0045 (Messung meldet im Datenweg nur)
@@ -91,7 +91,7 @@ Zwei Commits, damit der Rückweg trägt: Schritt 1 und 2 zuerst, 3 bis 7 danach.
 
 ## Tests
 
-- `site-file.test.ts`: Wochenreihe über beide Zeitumstellungen; verschiedene Dauern; Ende nach Mitternacht; Termine in der doppelten Stunde; `maybeOff`; Angebote ohne Lage; Sekunden oder fremder Offset gehen mit `sessions` durch; reines `SiteData` geht durch; Offset-Regel gegen `toBerlinIso` über 20 Jahre; Fixtures und die drei echten Bestände durch JSON hin und zurück gleich (die Unit-Tests laufen in `America/Los_Angeles`).
+- `site-file.test.ts`: Wochenreihe über beide Zeitumstellungen; verschiedene Dauern; Ende nach Mitternacht; Termine in der doppelten Stunde; `maybeOff`; Angebote ohne Lage; Sekunden oder fremder Offset gehen mit `sessions` durch; reines `SiteData` geht durch; Offset-Regel gegen `toBerlinIso` über 20 Jahre; Fixtures durch JSON hin und zurück gleich (die echten Bestände prüft der Build) (die Unit-Tests laufen in `America/Los_Angeles`).
 - `site.test.ts`: neue Adresse, Formfehler → `server`.
 - `routes.test.ts`, `push-tailor.test.ts`: Strategie (`data/site.json` → `netz`), Vorhalten, genau ein Abruf auf `data/angebote.json`, Zuschnitt aus der gepackten Form.
 - `network-choice.test.ts`: Inline-Skript nennt die neue Datei.

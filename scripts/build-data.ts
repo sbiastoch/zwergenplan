@@ -1,6 +1,6 @@
 /**
  * Prüft den Datenbestand und erzeugt die statischen Daten-Assets der Seite:
- *   public/data/site.json, public/data/meta.json, public/ics/**.ics,
+ *   public/data/angebote.json, public/data/site.json (dasselbe für alte App-Stände), public/data/meta.json, public/ics/**.ics,
  *   public/data/anbieter.json (Anbieterübersicht, lädt erst beim Öffnen; Plan 0010, E6),
  *   public/data/wegzeit.json (Wegzeit-Tabelle aus dem Fahrplanauszug, Plan 0009, E5/E7) und
  *   public/data/linien.json (Linien je Zelle der Tabelle, Plan 0012, E7); weitere Netze mit Angeboten
@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import { gzipSync } from "node:zlib";
 import { siteDataPath } from "../src/domain/data-path.ts";
 import { sumOf } from "../src/domain/dataset.ts";
@@ -29,6 +30,7 @@ import {
   toProviderDirectory,
   toSiteData,
 } from "../src/domain/site-data.ts";
+import { packSite, type SiteFile, unpackSite } from "../src/domain/site-file.ts";
 import { decodeTransitTable, INSIDE_METERS } from "../src/domain/transit.ts";
 import { dataSource, loadDataset, loadTimetable, networksWithData, ROOT, timetableIssues } from "./lib/load-data.ts";
 import { withoutNews } from "./lib/push-weekly-core.ts";
@@ -81,6 +83,13 @@ const meta: SiteMeta = {
 };
 write("data/meta.json", `${JSON.stringify(meta, null, 2)}\n`);
 for (const { network, site, directory } of stocks) {
+  const packed = JSON.stringify(packSite(site));
+  // Ein Termin, der anders zurückkäme, fiele sonst erst jemandem vor verschlossener Tür auf
+  if (!isDeepStrictEqual(unpackSite(JSON.parse(packed) as SiteFile), JSON.parse(JSON.stringify(site)))) {
+    throw new Error(`angebote.json (${network}): Die gepackten Termine ergeben nicht dieselben Angebote`);
+  }
+  write(`data/${siteDataPath(network, "angebote.json")}`, packed);
+  // Für App-Stände vor Plan 0088 in Service Workern und offenen Tabs (E2); Ende: docs/ideas.md
   write(`data/${siteDataPath(network, "site.json")}`, JSON.stringify(site));
   // derselbe Datenstand wie site.json: Weicht er im Browser ab, lädt ensureFresh einmal neu (src/data/providers.ts)
   // Übergang (Plan 0030, Review M1): Ein Tab, der seit dem Deploy sichtbar blieb, läuft noch mit altem Code, der

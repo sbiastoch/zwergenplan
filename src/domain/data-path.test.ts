@@ -6,6 +6,7 @@ describe("Pfade je Netz (Plan 0078, E3)", () => {
     expect(dataPath("vgn", "fahrplan.json")).toBe("oepnv/fahrplan.json");
     expect(dataPath("vgn", "offers.json")).toBe("offers.json");
     expect(dataPath("vgn", "ruhend.json")).toBe("ruhend.json");
+    expect(siteDataPath("vgn", "angebote.json")).toBe("angebote.json");
     expect(siteDataPath("vgn", "site.json")).toBe("site.json");
     expect(siteDataPath("vgn", "wegzeit.json")).toBe("wegzeit.json");
     expect(siteDataPath("vgn", "linien.json")).toBe("linien.json");
