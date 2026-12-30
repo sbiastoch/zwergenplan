@@ -6588,7 +6588,7 @@
     - url: https://www.potsdam.de/de/online-anmeldung
       kind: html
       use: termine
-      hint: Nur Baby-Klanggarten, Klanggarten 1 und Klanggarten 2; die übrigen Kurse beginnen ab 3,5 Jahren oder später
+      hint: "Nur Baby-Klanggarten, Klanggarten 1 und 2. Die Überschrift „Kursübersicht der EMP …“ mit dem Schuljahr gilt für jeden Kurs: ihre Zeile bei jedem Angebot in lines nennen"
     - url: https://www.potsdam.de/de/musik-von-anfang
       kind: html
       use: info
