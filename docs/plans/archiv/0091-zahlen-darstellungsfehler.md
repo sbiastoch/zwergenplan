@@ -1,6 +1,6 @@
 # Plan 0091: Darstellungsfehler auf „Zwergenplan in Zahlen“
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit fa7a5acb (2026-12-30)
 
 Anlass: Der Nutzer meldet am 2026-12-30 „Live sind noch einige visuelle Fehler“ (Seite aus Plan 0090). Sichtprüfung der Live-Seite bei 320, 390, 430, 820 und 1440 px, hell und dunkel, alle fünf Städte. Das freigegebene Mockup gilt weiter: gleiche Inhalte, gleiche Reihenfolge, der Schnitt bleibt ein kleiner Hinweis.
 
