@@ -1,0 +1,164 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs": {
+   "events": [
+    {
+     "providerId": "baeder-potsdam",
+     "venueId": "baeder-potsdam",
+     "title": "Babyschwimmen 3-7 Monate",
+     "summary": "Eltern und Baby gemeinsam im warmen Wasser: spielerische Wassergewöhnung und Bewegung. Ein Elternteil begleitet das Kind ins Wasser; Babyschwimmwindel ist nötig. Stornierung ist ausgeschlossen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "155,00 € (10 Termine)",
+     "url": "https://blp-potsdam.ewv-shop.de/babyschwimmen-3-7-monate",
+     "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs",
+     "category": "wasser",
+     "age": {
+      "minMonths": 3,
+      "maxMonths": 7
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "1 freie Plätze laut Kursshop; Buchung im Kursshop"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:45",
+      "end": "10:15",
+      "from": "2027-01-05",
+      "until": "2027-03-16",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-02"
+      ]
+     }
+    },
+    {
+     "providerId": "baeder-potsdam",
+     "venueId": "baeder-potsdam",
+     "title": "Babyschwimmen 8-12 Monate",
+     "summary": "Eltern und Baby gemeinsam im warmen Wasser: spielerische Wassergewöhnung und Bewegung. Ein Elternteil begleitet das Kind ins Wasser; Babyschwimmwindel ist nötig. Stornierung ist ausgeschlossen.",
+     "topics": [
+      "babyschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "155,00 € (10 Termine)",
+     "url": "https://blp-potsdam.ewv-shop.de/babyschwimmen-8-12-monate",
+     "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkindschwimmkurs",
+     "category": "wasser",
+     "age": {
+      "minMonths": 8,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "frei",
+      "note": "4 freie Plätze laut Kursshop; Buchung im Kursshop"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "10:30",
+      "end": "11:00",
+      "from": "2027-01-05",
+      "until": "2027-03-16",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-02"
+      ]
+     }
+    }
+   ],
+   "inputHash": "f96eebd2c245068855398395ef9477b00bbdff73fff6ee8aa8c9ed896b58fa8d",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "e79a4586f19afe5e",
+    "lines": "FY7C1GwB7KFT_WSxQpVm_i0EoymjIm1t424cA-okCK25vJ9C4E0kxS9MSEm8nKknuy-uLjxLpMGZ_Y_XTjzOZUA3W3TKDMp-qbYsRGN9so1MjRT25yT0FwjHTqFIDYKUHhAbnKknuylM5t0MZUA3W3pMGZ_YjRT25ypztLkZCM5GCXxYYlYzma9mBv4E0kxS9MSEm8nKknuy-uLjxLpMGZ_Y_XTjzOZUA3W3TKDMp-qbYsRGN9so1MjRT25yT0FwjHTqFIDYKUHhAbnKknuylM5t0MZUA3W3pMGZ_YjRT25ypztLkZCM5GCXxYYlYzOnhpU4il7asoKUHhAbil7asonKknuyil7asolM5t0MBVuPm59MSEm8KUHhAbnKknuylM5t0MZUA3W3pMGZ_YjRT25ypztLkZCM5GCXxYYlYzlM5t0MLi9tZIwrId37PFr28TV4kmSmbQMa8Q9HgwYwGmIjg8ulesxrgyPq6mlBFODqAZMJwXS1PaDsGP3YS4zSPnKR6RtghA5xiiYItb7zZzBLwDOK-lUyE-5zWvMSb4m9P9vh8o2nklbjL6DAJ1XBZDBv4erSe3gUGSs5jfS1PaDsGB9ZPYzSPnKR6RtghA5xiiYItb7zZzBLwDOK-lUyE-5zWvMSb4m9P9vh8o2nklbjL6DAJ1XBZDBv4erSe3gUHLC6ElmGZk-j32cAxLxWrPCu9iT88NuKYFGSXarxECTgsQhwXPIcY7XPIcY7MX6UUX1t424cXT8Nrd1B9bSX-3rM__utV-94NKu_1JwX0qHadeIi7aquPphN",
+    "at": [
+     "83-98",
+     "99-114"
+    ],
+    "details": {
+     "https://blp-potsdam.ewv-shop.de/babyschwimmen-3-7-monate": "PUnSERzG",
+     "https://blp-potsdam.ewv-shop.de/babyschwimmen-8-12-monate": "Hh8u5mpZ"
+    }
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  },
+  "seite:https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse": {
+   "events": [
+    {
+     "providerId": "baeder-potsdam",
+     "venueId": "baeder-potsdam-blu",
+     "title": "Mini-Kurs blu (1–2 Jahre)",
+     "summary": "Wassergewöhnung und Spiel für Kleinkinder im Anschluss ans Babyschwimmen; ein Elternteil geht mit ins Wasser. Vor der ersten Stunde ist eine Bestätigung des Kinderarztes nötig. Stornierung ist ausgeschlossen.",
+     "topics": [
+      "kleinkindschwimmen"
+     ],
+     "format": "kurs",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "€155,00 (10 Termine)",
+     "url": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse",
+     "sourceUrl": "https://blp-potsdam.ewv-shop.de/baby-und-kleinkinderkurse",
+     "category": "wasser",
+     "age": {
+      "minMonths": 12,
+      "maxMonths": 24
+     },
+     "availability": {
+      "status": "wenige",
+      "note": "2 freie Plätze"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "15:00",
+      "end": "15:30",
+      "from": "2027-01-05",
+      "until": "2027-03-16",
+      "count": 10,
+      "skipHolidays": false,
+      "except": [
+       "2027-02-02"
+      ]
+     }
+    }
+   ],
+   "inputHash": "cba76639bfa3cf67c1dd409cd2e1e13d5360e435d0381f05a7778592a70dc5f7",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "78d96a0f8b57ea8c",
+    "lines": "AUSKTmwB7KFT-QhLx6Vm_i0EoymjIm1t424cA-okCK25vJ9C4E0kxS9MSEm8nKknuy-uLjxLpMGZ_Y_XTjzOZUA3W3TKDMp-qbYsRGN9so1MjRT25yT0FwjHTqFIDYKUHhAbnKknuylM5t0MZUA3W3pMGZ_YjRT25ypztLkZCM5GCXxYYlYzma9mBv4E0kxS9MSEm8nKknuy-uLjxLpMGZ_Y_XTjzOZUA3W3TKDMp-qbYsRGN9so1MjRT25yT0FwjHTqFIDYKUHhAbnKknuylM5t0MZUA3W3pMGZ_YjRT25ypztLkZCM5GCXxYYlYzOnhpU4il7aso9MSEm8il7asonKknuyil7aso-uLjxLil7asoM21jVoM21jVoeekfTD4zwdxReLy33Pyn7DUo_h1vFbo_4jIVDAJ1XBHH_sl5JGyH0E7O0TbnTjDns_xgwXJZMNZjO_kTWILTBi7P8k5fNfVMIKbWlQBi7P8ktwP8auwuECyhdsk60VsVxNqoWBXd8ffCKq2CpZhFkljxI2X-KYtt7Fy1keSKiEavXR0y3iZZh5F5pTZDBv4eiEavXRUFjXeYHLC6ElmGZk-j32cAxLxWrPCu9iT88NuKYFGSXarxECTgsQhwXPIcY7XPIcY7MX6UUX1t424cXT8Nrd1B9bSX-3rM__utV-94NKu_1JwX0qHadeIi7aquPphN",
+    "days": "82-88",
+    "at": [
+     "63-97"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Plan 0089 – Termine kompakt laden, damit die Startseite Luft hat
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 45715635 (2026-12-30)
 Datum: 2026-12-30
 Bezug:
 - Gate „LCP < 2,5 s“ (`docs/architecture.md`, Mobile-UX-Gates; `e2e/smoke.spec.ts`, Etikett `@vitals`), ADR 0045 (Messung meldet im Datenweg nur)
@@ -126,3 +126,5 @@ Alles übernommen:
 - **Größe (gzip):** vgn 64, vrr 91, oldenburg 13 kB, vorher 114, 156 und 28.
 - **Abnahme:** Job „Messungen“ fünfmal auf dem Branch (Lauf 52715770069, Datenstand vom 30.12.): Start 1824, 1800, 1944, 2132, 1860 ms; mit Service Worker, erster Besuch 1880, 1832, 1960, 2116, 1872 ms. Der schlechteste Wert liegt unter 2400 ms, „weniger Kacheln beim ersten Zeichnen“ war nicht nötig. Zum Vergleich `main` am selben Morgen ohne diese Änderung: 2520 und 2608 ms.
 - **Grenze:** `LCP_BUDGET_MS` steht seit dem 2026-12-30 auf 3000 ms (Nutzerentscheid in der parallelen Session, `e2e/vitals.ts`). Dieser Plan ändert daran nichts.
+- **Live geprüft (2026-12-30):** `meta.json` zeigt `4571563`. Ein frischer Besuch lädt unter `data/` nur `angebote.json`, im Cache des Service Workers liegt nur diese Datei, und offline erscheint der letzte Stand mit Hinweis. Der CI-Lauf auf `main` maß beim Start 1904 ms.
+- **Rest:** `site.json` ab Juli 2027 nicht mehr bauen (`docs/ideas.md`).

@@ -1,0 +1,55 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/": {
+   "events": [
+    {
+     "providerId": "buergerhaus-bornim",
+     "venueId": "buergerhaus-bornim",
+     "title": "Offene Eltern-Kind-Gruppe montags (Babys bis 1,5 Jahre)",
+     "summary": "Offene Gruppe für Eltern mit Babys bis etwa 1,5 Jahre zum gemütlichen Beisammensein und Austausch. Einstieg ohne feste Anmeldung möglich.",
+     "topics": [
+      "eltern-kind-gruppe",
+      "elterntreff"
+     ],
+     "format": "regelmaessig",
+     "registration": "ohne-anmeldung",
+     "cost": "kostenlos",
+     "url": "https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/",
+     "sourceUrl": "https://xn--brgerhaus-bornim-jzb.de/events/krabbelgruppe/",
+     "category": "krabbel-spielgruppen",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 18
+     },
+     "availability": {
+      "status": "ohne-anmeldung"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:30",
+      "end": "12:30",
+      "from": "2027-01-04"
+     }
+    }
+   ],
+   "inputHash": "bb564a051f9e264f4269e139bc7acf715ca9f1cdc8ee6269ed9c12fce5bcddf3",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "db59fc511a4b7717",
+    "lines": "P8E-6z2_-xm2JFhDq-Ah-1ltrGtOGglln6iYqPdKON6a-lyZ0-27hWdDAgrtfrhndt0Qs2qnz64NQkwB7KFTGg5FMhAiP9SDoJRNCpLUaDF3BrlGHO7CNe1Yyvr4CN37InG1M27k6rNk8RSykTWILTSqiZ7dMX8KaeB4M1mFk0uImcqBwmZl6qGuv9g4Y7PzqNbiyaD9ubBuUvKoek2474GWtTFjSeAaVfQ8B18VKkPP_5ZX-mkG12Nk8RSyL65vswEc7uhuAhat6H3nUDsT8R_TM58R_TM5rw90EUDRbil3Gm_5yNGm_5yNLAV4LhwMIPplwMIPpliq2-MOuZ3TTn9ZBM969ZBM96r8fX5wQYgPyba1iz1HbtM_pqGNMNl5xnwEdae-dc7XutVQoFM3ly3GutVQoF143jZn143jZn143jZnAhat6H",
+    "at": [
+     "3-13,15,17-23,25-28,30-34"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}

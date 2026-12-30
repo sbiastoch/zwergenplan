@@ -1,0 +1,328 @@
+{
+ "version": 2,
+ "units": {
+  "seite:https://www.hebamme-potsdam.de/kurs/pekip/": {
+   "events": [
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Montag 9:20 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "09:20",
+      "end": "10:20",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Montag 10:45 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "10:45",
+      "end": "11:45",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Montag 12:15 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "MO"
+      ],
+      "start": "12:15",
+      "end": "13:15",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Dienstag 9:30 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Dienstag 11:00 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TU"
+      ],
+      "start": "11:00",
+      "end": "12:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Mittwoch 9:30 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Mittwoch 11:00 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "11:00",
+      "end": "12:00",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Mittwoch 12:30 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "WE"
+      ],
+      "start": "12:30",
+      "end": "13:30",
+      "from": "2026-12-30"
+     }
+    },
+    {
+     "providerId": "hebamme-potsdam",
+     "venueId": "hebamme-potsdam",
+     "title": "PEKiP-Gruppe Donnerstag 9:30 Uhr (Babys im 1. Lebensjahr)",
+     "summary": "Bewegungs- und Spielanregungen für Babys im ersten Lebensjahr sowie Austausch für Eltern. Ein Durchgang umfasst 8 Termine; die Altersgruppe je Kurszeit bitte vorab erfragen.",
+     "topics": [
+      "pekip"
+     ],
+     "format": "regelmaessig",
+     "registration": "mit-anmeldung",
+     "cost": "kostenpflichtig",
+     "price": "130 € pro Durchgang",
+     "url": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "sourceUrl": "https://www.hebamme-potsdam.de/kurs/pekip/",
+     "category": "babykurse",
+     "age": {
+      "minMonths": 0,
+      "maxMonths": 12
+     },
+     "availability": {
+      "status": "unbekannt",
+      "note": "Anmeldung über das Anmeldeformular der Seite"
+     },
+     "schedule": {
+      "kind": "weekly",
+      "weekdays": [
+       "TH"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "from": "2026-12-30"
+     }
+    }
+   ],
+   "inputHash": "0b5b4c1d7dd2bd8d68d52c376c0244bef74381d90bfdefeed96cc4fb07a5588b",
+   "model": "haiku",
+   "status": "ok",
+   "checkedAt": "2026-12-30T12:05:18+01:00",
+   "changedAt": "2026-12-30T12:05:18+01:00",
+   "read": {
+    "whole": "2026-12-30T12:05:18+01:00",
+    "excerpt": "2c51cada921f4004",
+    "lines": "rePrsxwB7KFTbXDI6MLCKwbLEf26e1I8fBQPnXImLYRSdgTa-mhDcqIuitSsa8oMgZ_3goCxeM6jh_ljQVNjreJKxxNQbi2NKaPuu_Y2DRgHKgZRKnxknogahilC--cbBO4GjUHQkmZhs0-2R2Wbxk0aeQKBOqSfFtOqSfFtOqSfFtTL7rreXzg1GAc1p5s4DWsNdU_Kp5WqcSmkKuKgZRKnxknogahilC--cbBO4GUtcoUaaQby7PaW035zQtg_nLtrMP3V7zTZPz3I_3o2-BhYYBF7a9Li",
+    "at": [
+     "4,17,19,23-24,35-36,41,43",
+     "4,17,19,23-24,35-36,41,43",
+     "4,17,19,23-24,35-36,41,43",
+     "4,17,20,23-24,35,37,41,43",
+     "4,17,20,23-24,35,37,41,43",
+     "4,17,21,23-24,35,38,41,43",
+     "4,17,21,23-24,35,38,41,43",
+     "4,17,21,23-24,35,38,41,43",
+     "4,17,22-24,35,39,41,43"
+    ]
+   },
+   "partsHash": "705212ff8d3924e66e277a9d8d6fabd3e011a7b8f5d3e111295752ff8b7cbcf2"
+  }
+ }
+}
