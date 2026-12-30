@@ -138,3 +138,20 @@ Der Trockenlauf der Kaiserswerther Familienakademie zeigte einen alten Fehler: D
 | M7 Ausgabegrenze | E3, an den Tokens vom 29.12. belegt |
 
 `/arch-review` am 29.12.2026: kein Blocker. Behoben: Zusammenfassungen brachten Kursseiten unveränderter Kurse mit; drei schnelle Fehler hätten die hinteren Kurse dauerhaft gesperrt (jetzt zählt die Wartezeit); Seiten ohne Stelle zählten beim Aufteilen nicht; Tag oder Uhrzeit allein ordneten zu; `INPUT_EPOCH` blieb stehen (E7).
+
+## Schattenlauf (29./30.12.2026, `INPUT_EPOCH` 4, Haiku high)
+
+| Anbieter | Angebote | Termine | ohne Ende |
+|---|---|---|---|
+| Ev. Familien-Bildungsstätte Oldenburg | 59 → 77 | 284 → 977 | 40 → 4 |
+| DRK Düsseldorf | 86 → 86 | 734 → 834 | 31 → 26 |
+| Kaiserswerther Familienakademie | 49 → 49 (gehalten) | 159 → 159 | 17 → 17 |
+| AWO Düsseldorf | 24 → 42 | 204 → 306 | 0 → 0 |
+| BTB, Olantis, Post SV, Zukunftsmusik, vhs Fürth | 38 → 38 | 1.309 → 1.307 | 0 → 0 |
+
+Zusammen 256 → 292 Angebote (der Commit-Text von `485d7928` nennt andere Zahlen, sie waren verrechnet). Keine ID ging verloren, kein Aufruf wurde abgeschnitten. Bei der EFB stimmen Beginn und Ende an 70 von 71 Kursseiten; beim Krabbel- und Spieltreff mischte das Modell zwei Durchgänge.
+
+Das ID-Gate hielt zwei Einheiten, sie zeigen bis zu einer Entscheidung den alten Stand:
+
+- **DRK, Kategorie 130:** ein altes Angebot passt zu demselben neuen Kurs wie ein anderes (vermutlich eine alte Dublette). Im zurückgehaltenen Ergebnis hat kein Kurs mehr nur einen Termin, bisher sind es 27.
+- **Kaiserswerther:** Zehn einzelne Beratungstermine werden zu einer Monatsreihe, fünf alte IDs haben kein eigenes Ziel mehr.
