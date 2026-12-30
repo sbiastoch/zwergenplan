@@ -191,6 +191,10 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - GVO Oldenburg (Eltern-Kind-Turnen): `robots.txt` erlaubt die Seite, der Server antwortet dem Abruf aber mit einer Bot-Prüfung statt mit dem Programm. Umgangen wird sie nicht; es bliebe, den Verein zu fragen.
   - Nicole Rohlfs (Babymassage): `robots.txt` sperrt die ganze Website für alle. Ob eine Ausnahme nach ADR 0054 in Frage kommt, ist nicht geprüft.
   - Musik mit Wiebke hat erst mit dem nächsten Starttermin wieder Angebote.
+- **Potsdam: Anbieter, die noch fehlen** (Plan 0088, nachgesehen am 2026-12-30; der Trockenlauf hat sie nicht im Zustand vermerkt, also von Hand wieder ansehen):
+  - Werner-Alfred-Bad (Babyschwimmen ab 5 Monaten): Zeiten nur im eingebetteten Buchungssystem auf `werneralfredbad.de/kursbuchungen/`, im Abruf leer.
+  - Städtische Musikschule (Klanggarten, 6 Monate bis 3 Jahre): Kurszeiten nur auf `vv.potsdam.de`, robots.txt dort nicht erreichbar (HTTP 503).
+  - Babyzeit Potsdam, Hochschulsport Potsdam (Babyschwimmen) und Uni Potsdam FamFIT: robots.txt nicht erreichbar.
 - **Gehaltene Listen nach dem Lesen aller Kursseiten** (Plan 0087, „Schattenlauf“): Im Trockenlauf hielt das ID-Gate die DRK-Kategorie 130 (alte Dublette) und die Kaiserswerther Familienakademie (Beratungstermine werden zu einer Monatsreihe). Nennt sie nach dem Düsseldorfer Nachtlauf auch das Wächter-Issue, entscheidet der Nutzer über einen Eintrag in `data/id-hinnehmen.yaml`.
 - **Testlücken und Doku-Drift aus der Nachprüfung** (Plan 0017, „Nachprüfung“): 15 von 128 Unit-Mutationen und eine von 7 E2E-Mutationen fing kein Test. Die Einzelliste stand nur in der damaligen Session.
 - **Startpunkt nach dem Stadtwechsel** (Plan 0039, Browser-Review, niedrig): Er verschwindet unter der Falz ohne Hinweis. An der heutigen App (Plan 0078) nachsehen.
@@ -218,7 +222,7 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - **Karten-Tests warten auf `loaded()` allein**: `e2e/startpunkt.spec.ts` und `e2e/saved.spec.ts` haben eigene `idle`-Kopien ohne `isMoving()`; bei Flakiness auf `mapIdle()` aus `e2e/fixtures.ts` umstellen (wie f3c0777, 367b6d2).
   - **`scripts/lib/change-class.test.ts`** riss unter Maschinenlast (≈ 12–22) zweimal die 5-s-Grenze (allein ≈ 3,9 s); eigenes Zeitlimit mit Begründung wie `REFERENCE_TIMEOUT_MS`.
   - **Fehlende Tests**: Platzhalter der Merklisten-Liste bei gesetzter Wegzeit-Grenze und ladender Tabelle (praktisch unerreichbar, die Grenze ist erst mit Tabelle wählbar); Layout-Test für den Toast ohne Aktion.
-  - **LCP-Puffer** im Smoke mit echten Daten lokal nur etwa 80 ms (Nachtrag S6). Der nächste merkliche Zuwachs am Start-JS braucht „Merkliste als Lazy-Chunk“ (oben) und eine Nutzerentscheidung.
+  - **LCP-Puffer** im Smoke mit echten Daten lokal nur etwa 80 ms (Nachtrag S6; damals Grenze 2,5 s, seit 2026-12-30: 3 s). Der nächste merkliche Zuwachs am Start-JS braucht „Merkliste als Lazy-Chunk“ (oben) und eine Nutzerentscheidung.
 - **Plan 0056** (Karten-Feedback, live seit 669478b, 2026-10-30; Einzelheiten in „Umsetzungsnotizen“ des Plans):
   - **Padding beim Start am Startpunkt**: Der Start `{ around, radiusKm }` setzt Mitte und Zoom ohne Padding; bei 320 px liegt ein Cluster halb unter den Zoom-Knöpfen. Möglich: `easeTo`/Konstruktor mit `padding` (MapLibre verschiebt dann die Mitte), ohne den Radius zu verkleinern.
   - **Statuszeile bei 390 px**: „N Angebote im Kartenausschnitt“ bricht neben „Liste | Karte“ und dem Sortierknopf zweizeilig um; kürzer wäre z. B. „N im Ausschnitt“. Nach Rückmeldung.

@@ -245,7 +245,8 @@ test("LCP mit gespeichertem Stadtteil und ?wegzeit= bleibt mit echten Daten im B
 /**
  * LCP und CLS mit Service Worker (Plan 0011, E6): erster Besuch (Registrierung nach `load`, Precache) und zweiter
  * Besuch (Navigation über den Service Worker, Schale und Assets aus dem Cache, Daten aus dem Netz). Ein Rot wird an der
- * Ursache behoben (spätere Registrierung, kleinere Precache-Liste), nie mit einer höheren Schwelle.
+ * Ursache behoben (spätere Registrierung, kleinere Precache-Liste). Die Grenze steht in vitals.ts; über sie
+ * entscheidet nur der Nutzer (zuletzt 2026-12-30).
  */
 test.describe("mit Service Worker (Plan 0011)", () => {
   test.use({ serviceWorkers: "allow" });
