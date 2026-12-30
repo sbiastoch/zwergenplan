@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T01:57:37+01:00",
+  "generatedAt": "2026-12-30T08:01:34+01:00",
   "horizon": {
     "from": "2026-12-30",
     "to": "2027-12-30"
@@ -3942,7 +3942,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "60,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -3950,10 +3949,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Babymassage-nach-Leboyer-fuer-Babys-von-2-6-Monaten/V14101",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-10-13T09:00:00+02:00",
@@ -3977,7 +3972,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "60,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 6
+      }
     },
     {
       "id": "s8vcdg9p",
@@ -3992,7 +3992,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -4000,10 +3999,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2026-geborene-Kinder-2Teil/U14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2026-12-07T09:00:00+01:00",
@@ -4067,7 +4062,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "qg08esxi",
@@ -4082,7 +4082,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -4090,10 +4089,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14050",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-06-28T09:00:00+02:00",
@@ -4157,7 +4152,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "74wkvp71",
@@ -4172,7 +4172,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -4180,10 +4179,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-1Teil/V14051",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-06-28T10:45:00+02:00",
@@ -4247,7 +4242,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "0d9g00nc",
@@ -4262,17 +4262,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14052",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-12-06T09:00:00+01:00",
@@ -4336,7 +4331,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "48omn4l7",
@@ -4351,17 +4351,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-April-2027-geborene-Kinder-2Teil/V14053",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-12-06T10:45:00+01:00",
@@ -4425,7 +4420,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "2qzictrq",
@@ -4440,7 +4440,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -4448,10 +4447,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14074",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2026-10-28T09:00:00+01:00",
@@ -4515,7 +4510,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "md2wm8eh",
@@ -4530,7 +4530,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -4538,10 +4537,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2026-10-28T10:45:00+01:00",
@@ -4605,7 +4600,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "4ehglew8",
@@ -4620,7 +4620,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -4628,10 +4627,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2026-geborene-Kinder-1Teil/U14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2026-10-26T10:45:00+01:00",
@@ -4695,7 +4690,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "heiipx7g",
@@ -4965,7 +4965,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -4973,10 +4972,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14077",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-10-13T09:00:00+02:00",
@@ -5040,7 +5035,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "g81knc0w",
@@ -5055,7 +5055,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -5063,10 +5062,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14078",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-10-13T10:45:00+02:00",
@@ -5130,7 +5125,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "96ekrvgj",
@@ -5145,7 +5145,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -5153,10 +5152,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-August-2027-geborene-Kinder-1Teil/V14079",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-11-01T10:45:00+01:00",
@@ -5220,7 +5215,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "vamq66y6",
@@ -5235,7 +5235,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -5243,10 +5242,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2025-bis-Maerz-2026-geborene-Kinder-2-Teil/U14056",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 9
-      },
       "sessions": [
         {
           "start": "2026-09-24T10:45:00+02:00",
@@ -5310,7 +5305,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 9
+      }
     },
     {
       "id": "l55hwyv8",
@@ -5503,7 +5503,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -5511,10 +5510,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14031",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-08-20T09:00:00+02:00",
@@ -5578,7 +5573,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "0ppx3g0x",
@@ -5593,7 +5593,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -5601,10 +5600,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Dezember-2026-geborene-Kinder-2Teil/V14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-06-18T09:00:00+02:00",
@@ -5668,7 +5663,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "2ro9z880",
@@ -5683,7 +5683,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "frei",
         "note": "Kurs buchbar",
@@ -5691,10 +5690,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2026-geborene-Kinder-2Teil/U14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2026-09-29T09:00:00+02:00",
@@ -5758,7 +5753,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 7
+      }
     },
     {
       "id": "1veonywi",
@@ -5773,17 +5773,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-1Teil/V14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-04-27T09:00:00+02:00",
@@ -5847,7 +5842,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "m4x9imtd",
@@ -5862,7 +5862,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -5870,10 +5869,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Februar-2027-geborene-Kinder-2Teil/V14041",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-10-05T09:00:00+02:00",
@@ -5937,7 +5932,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "d0uvq12w",
@@ -5952,7 +5952,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "110,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -5960,10 +5959,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2026-geborene-Kinder-2Teil/U14030",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 8,
-        "maxMonths": 9
-      },
       "sessions": [
         {
           "start": "2026-10-02T10:45:00+02:00",
@@ -6007,7 +6002,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "110,00 €",
+      "age": {
+        "minMonths": 8,
+        "maxMonths": 9
+      }
     },
     {
       "id": "6y8ohghd",
@@ -6022,17 +6022,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14034",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-04-06T09:00:00+02:00",
@@ -6096,7 +6091,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "68luuq5b",
@@ -6111,17 +6111,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-1Teil/V14035",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-04-09T10:45:00+02:00",
@@ -6185,7 +6180,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "co86mnuv",
@@ -6200,7 +6200,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -6208,10 +6207,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14036",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-09-14T09:00:00+02:00",
@@ -6275,7 +6270,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "f3isp2uh",
@@ -6290,7 +6290,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -6298,10 +6297,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Januar-2027-geborene-Kinder-2Teil/V14037",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-08-20T10:45:00+02:00",
@@ -6365,7 +6360,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "59jrvecc",
@@ -6380,7 +6380,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "132,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -6388,10 +6387,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-JanuarFebruar-2026-geborene-Kinder-2Teil/U14903",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2026-09-24T09:00:00+02:00",
@@ -6443,7 +6438,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "132,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 8
+      }
     },
     {
       "id": "8alv3wer",
@@ -6458,7 +6458,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -6466,10 +6465,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14072",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2026-09-29T09:00:00+02:00",
@@ -6533,7 +6528,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "l2d3lnxu",
@@ -6548,7 +6548,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -6556,10 +6555,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2026-geborene-Kinder-1Teil/U14073",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2026-09-29T10:45:00+02:00",
@@ -6623,7 +6618,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "36oxeicl",
@@ -6816,7 +6816,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -6824,10 +6823,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14075",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-09-28T09:00:00+02:00",
@@ -6891,7 +6886,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "zuunwu2d",
@@ -6906,7 +6906,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -6914,10 +6913,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juli-2027-geborene-Kinder-1Teil/V14076",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-09-28T10:45:00+02:00",
@@ -6981,7 +6976,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "qksmkt0w",
@@ -7252,7 +7252,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -7260,10 +7259,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14065",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-08-25T09:00:00+02:00",
@@ -7327,7 +7322,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "yiarcdrz",
@@ -7342,7 +7342,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -7350,10 +7349,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14066",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-08-25T10:45:00+02:00",
@@ -7417,7 +7412,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "lebjab9o",
@@ -7432,7 +7432,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -7440,10 +7439,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Juni-2027-geborene-Kinder-1Teil/V14064",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-08-23T09:00:00+02:00",
@@ -7507,7 +7502,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "fjl6vee0",
@@ -7522,7 +7522,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "132,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -7530,10 +7529,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14062",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2026-11-30T09:00:00+01:00",
@@ -7585,7 +7580,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "132,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 6
+      }
     },
     {
       "id": "nhmios8j",
@@ -7600,7 +7600,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "132,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -7608,10 +7607,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2026-geborene-Kinder-2Teil/U14063",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2026-11-30T10:45:00+01:00",
@@ -7663,7 +7658,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "132,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 6
+      }
     },
     {
       "id": "k9k0ask9",
@@ -7678,7 +7678,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -7686,10 +7685,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14058",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-08-23T09:00:00+02:00",
@@ -7741,7 +7736,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "eqpdpzcf",
@@ -7756,7 +7756,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -7764,10 +7763,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-1Teil/V14059",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 2,
-        "maxMonths": 3
-      },
       "sessions": [
         {
           "start": "2027-08-23T10:45:00+02:00",
@@ -7819,7 +7814,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 2,
+        "maxMonths": 3
+      }
     },
     {
       "id": "fzuel1iu",
@@ -7834,17 +7834,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14060",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-12-06T09:00:00+01:00",
@@ -7896,7 +7891,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "hjdgl11z",
@@ -7911,17 +7911,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Mai-2027-geborene-Kinder-2Teil/V14061",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-12-06T10:45:00+01:00",
@@ -7973,7 +7968,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "7doryeur",
@@ -7988,7 +7988,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -7996,10 +7995,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2026-geborene-Kinder-2Teil/U14040",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2026-11-10T10:45:00+01:00",
@@ -8063,7 +8058,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "mukj82d1",
@@ -8078,7 +8078,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -8086,10 +8085,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14043",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-05-25T10:45:00+02:00",
@@ -8153,7 +8148,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "65gb6u3c",
@@ -8168,7 +8168,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -8176,10 +8175,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-1Teil/V14044",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-05-28T10:45:00+02:00",
@@ -8243,7 +8238,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "2pyt6jd1",
@@ -8258,17 +8258,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14045",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-02T10:45:00+01:00",
@@ -8332,7 +8327,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "b2g7c2nl",
@@ -8347,17 +8347,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Maerz-2027-geborene-Kinder-2Teil/V14046",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 7,
-        "maxMonths": 8
-      },
       "sessions": [
         {
           "start": "2027-11-05T10:45:00+01:00",
@@ -8421,7 +8416,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 7,
+        "maxMonths": 8
+      }
     },
     {
       "id": "oun6nfup",
@@ -8614,7 +8614,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -8622,10 +8621,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14021",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-06-17T10:45:00+02:00",
@@ -8689,7 +8684,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "w7yztqzw",
@@ -8704,7 +8704,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -8712,10 +8711,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-November-2026-geborene-Kinder-2Teil/V14022",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-05-19T09:00:00+02:00",
@@ -8779,7 +8774,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "k7qdeaxl",
@@ -8962,17 +8962,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "144,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14016",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 5,
-        "maxMonths": 6
-      },
       "sessions": [
         {
           "start": "2027-04-30T10:45:00+02:00",
@@ -9024,7 +9019,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "144,00 €",
+      "age": {
+        "minMonths": 5,
+        "maxMonths": 6
+      }
     },
     {
       "id": "afa327dw",
@@ -9039,7 +9039,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "note": "buchbar",
@@ -9047,10 +9046,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-Oktober-2026-geborene-Kinder-2Teil/V14017",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-05-05T10:45:00+02:00",
@@ -9114,7 +9109,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "5y1vnx4w",
@@ -9129,7 +9129,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -9137,10 +9136,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2026-11-26T10:45:00+01:00",
@@ -9204,7 +9199,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "uqt9d1dk",
@@ -9219,7 +9219,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "165,00 €",
       "availability": {
         "status": "warteliste",
         "note": "Kurs voll, Wartelistenanmeldung möglich",
@@ -9227,10 +9226,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-1Teil/U14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 1
-      },
       "sessions": [
         {
           "start": "2026-10-30T09:00:00+01:00",
@@ -9294,7 +9289,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "165,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 1
+      }
     },
     {
       "id": "wrqwgokk",
@@ -9309,17 +9309,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2026-geborene-Kinder-2Teil/V14011",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 6,
-        "maxMonths": 7
-      },
       "sessions": [
         {
           "start": "2027-04-08T10:45:00+02:00",
@@ -9383,7 +9378,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 6,
+        "maxMonths": 7
+      }
     },
     {
       "id": "znlnub6n",
@@ -9475,17 +9475,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14080",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-11-25T10:45:00+01:00",
@@ -9549,7 +9544,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "p9h287mt",
@@ -9564,17 +9564,12 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "180,00 €",
       "availability": {
         "status": "frei",
         "checkedAt": "2026-12-30T01:19:47+01:00"
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/DELFI-September-2027-geborene-Kinder-1Teil/V14081",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 1,
-        "maxMonths": 2
-      },
       "sessions": [
         {
           "start": "2027-11-26T09:00:00+01:00",
@@ -9638,7 +9633,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "180,00 €",
+      "age": {
+        "minMonths": 1,
+        "maxMonths": 2
+      }
     },
     {
       "id": "blvjnnwk",
@@ -9654,7 +9654,6 @@
       "format": "kurs",
       "registration": "mit-anmeldung",
       "cost": "kostenpflichtig",
-      "price": "110,00 € (weiteres Kind 45,00 €)",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -9662,10 +9661,6 @@
       },
       "url": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kurs/Krabbel--und-Spieltreff-fuer-Eltern-und-Kinder-ab-9-Monaten/V14106",
       "sourceUrl": "https://www.efb-oldenburg.de/kurse/leben-mit-kindern/kategorie/12",
-      "age": {
-        "minMonths": 9,
-        "maxMonths": 36
-      },
       "sessions": [
         {
           "start": "2027-09-30T09:00:00+02:00",
@@ -9709,7 +9704,12 @@
         }
       ],
       "endKnown": true,
-      "listedAt": "2026-12-29T22:15:12+01:00"
+      "listedAt": "2026-12-29T22:15:12+01:00",
+      "price": "110,00 € (weiteres Kind 45,00 €)",
+      "age": {
+        "minMonths": 9,
+        "maxMonths": 36
+      }
     },
     {
       "id": "8k0p6c9h",
@@ -10065,7 +10065,6 @@
       "format": "einmalig",
       "registration": "mit-anmeldung",
       "cost": "kostenlos",
-      "price": "0,00 € pro Familie",
       "availability": {
         "status": "frei",
         "note": "buchbar online",
@@ -10079,7 +10078,8 @@
           "end": "2027-09-17T16:00:00+02:00"
         }
       ],
-      "listedAt": "2026-12-30T01:57:37+01:00"
+      "listedAt": "2026-12-30T01:57:37+01:00",
+      "price": "0,00 € pro Familie"
     },
     {
       "id": "9f857b0s",
@@ -10863,7 +10863,7 @@
       "availability": {
         "status": "ohne-anmeldung",
         "note": "Offener Treff ohne Anmeldung",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
       "sourceUrl": "https://www.oldenburg.de/startseite/leben-in-oldenburg/familie/was-ist-los-in-oldenburg.html",
@@ -11113,7 +11113,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11187,7 +11187,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11261,7 +11261,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11335,7 +11335,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11410,7 +11410,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11481,7 +11481,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11554,7 +11554,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11627,7 +11627,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11700,7 +11700,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11774,7 +11774,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11848,7 +11848,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11922,7 +11922,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -11997,7 +11997,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12068,7 +12068,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12141,7 +12141,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12214,7 +12214,7 @@
       "availability": {
         "status": "frei",
         "note": "Jetzt buchen",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babyfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/babyfit/",
@@ -12287,7 +12287,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -12544,7 +12544,7 @@
       "availability": {
         "status": "unbekannt",
         "note": "Anmeldung über das Formular auf der Seite",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
       "sourceUrl": "https://stephanie-wordtmann.de/babymassagekurs-meets-baby-yoga/",
@@ -12796,7 +12796,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -12870,7 +12870,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -12945,7 +12945,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13019,7 +13019,7 @@
       "availability": {
         "status": "frei",
         "note": "Online buchbar (Jetzt buchen)",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
@@ -13093,7 +13093,7 @@
       "availability": {
         "status": "warteliste",
         "note": "Nur noch Warteliste",
-        "checkedAt": "2026-12-30T01:19:47+01:00"
+        "checkedAt": "2026-12-30T07:59:40+01:00"
       },
       "url": "https://stephanie-wordtmann.de/kinderfit/",
       "sourceUrl": "https://stephanie-wordtmann.de/kinderfit/",
