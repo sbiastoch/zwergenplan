@@ -1,6 +1,6 @@
 # Plan 0093 – Zahlen: echte Karte, drei Lücken je Stadt
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit cd01cfd4 (2026-12-30)
 
 ## Anlass
 
@@ -17,7 +17,7 @@ Zur Karte: `districtMap` (`src/zahlen/render.ts`) zeichnet nur Punkte an den Sta
   - Je Stadt: OSM-Relation und Namen der Flüsse, die erst als Linie sichtbar werden (Pegnitz, Rednitz, Regnitz, Hunte, Haaren). Die Tabelle ist `Record<RegionId, …>`: Eine neue Region scheitert bei den Typen, bis sie eingetragen ist. Das Skript bricht ab, wenn ein Flussname fehlt oder eine Form über 7000 Zeichen hat. Ein Test verlangt eine Form je öffentlicher Region und jeden Stadtteilpunkt innerhalb der Grenze und an Land; Inseln bleiben also Land. Reine Teile (Ausschnitt, Vereinfachung, Pfad) stehen mit Unit-Tests in `scripts/lib/city-shapes.ts`.
   - Nur das größte Teilgebiet einer Stadt (Nürnberg hat Exklaven im Osten; sie würden die Karte um ein Drittel verkleinern).
   - Dekodieren: `@mapbox/vector-tile` und `pbf` als `devDependencies`. Beide sind über `maplibre-gl` schon im Lockfile, dieselben Versionen; nichts davon erreicht den Browser.
-- Größe: je Stadt rund 1,6 kB gepackt, alle fünf 8 kB; die Seite wächst von 24 auf gut 32 kB (Grenze 48). Bei etwa zehn weiteren Städten müsste die Form je Stadt nachgeladen werden.
+- Größe: je Stadt rund 1,6 kB gepackt, alle fünf 8 kB; die Seite wächst von 24 auf 35 kB (Grenze 48). Bei etwa sieben weiteren Städten müsste die Form je Stadt nachgeladen werden.
 - Form in `zahlen.json`: `CityStats.shape: CityShape { west, north, x, y, height, outline, water, rivers }`; `x`/`y` = Einheiten der viewBox (300 breit) je Grad. Damit liegen Mittelpunkte und Pfade im selben Netz. Auch der Fixture-Build trägt die Formen; `stats.ts` importiert die JSON-Datei, damit die E2E-Auswahl die Kante sieht.
 - **Farben**: Wasser ist blau. Die blaue Mengenrampe daneben wäre nicht zu unterscheiden, deshalb bekommt `.map` eine eigene Rampe in Orange (hell und dunkel, mit dem Skript des dataviz-Skills geprüft). Uhrzeit- und Angabentabelle bleiben blau.
 - **Namen**: wie bisher höchstens fünf (gewählter zuerst, dann die größten), je mit kleinem Punkt am Mittelpunkt; kein Name überdeckt einen anderen Namen oder dessen Punkt.
