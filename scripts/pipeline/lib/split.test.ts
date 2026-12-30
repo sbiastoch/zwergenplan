@@ -288,6 +288,12 @@ describe("mergeParts", () => {
     expect(r.notes).toEqual(["Teil 2: „Krabbeln“ entfällt, gleich „Krabbeln“ aus Teil 1"]);
   });
 
+  it("zwei Kurse zur selben Zeit am selben Ort bleiben zwei, auch wenn Alter, Tag und Uhrzeit im Titel gleich sind", () => {
+    const long = ev("Japanische Spielgruppe (1–3 Jahre), Fr 09:30 Uhr", ["2027-01-15", "2027-01-22", "2027-01-29"]);
+    const short = ev("Montessori English Playgroup, 1–3 Jahre, Fr 9:30 Uhr", ["2027-01-15", "2027-01-22"]);
+    expect(merge([[long], [short]])).toMatchObject({ events: [long, short], notes: [] });
+  });
+
   it("regelmäßig: gleiche ID (gekürzter Titel, Ort) aus einem späteren Teil ist dasselbe Angebot, beide Titel im Hinweis", () => {
     const head = "MilchZeit – Offener Treff für Schwangere und Eltern mit Baby";
     const r = merge([

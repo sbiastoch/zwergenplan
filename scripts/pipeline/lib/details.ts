@@ -81,6 +81,8 @@ export const detailsWhere = (text: string, isWanted: (section: string) => boolea
 interface PlacedDetail {
   section: string;
   at: ReadonlySet<number>;
+  /** davon die, deren Text auf der Liste nur einmal steht, etwa die Kursnummer; Ort und Titel teilt oft ein Nachbar */
+  sure: ReadonlySet<number>;
 }
 
 /**
@@ -108,7 +110,9 @@ export function placeDetails(
     // Von einem gefragten Angebot steht vielleicht keine Zeile mehr da: Dann weiß niemand, welcher Teil seinen Kurs hat
     const isLost = states.some(({ n, state }) => state && asked.has(n) && !("lines" in state && state.lines?.length));
     const known = states.flatMap(({ state }) => (state && "lines" in state ? (state.lines ?? []) : []));
-    return { section, at: new Set(isLost ? [] : [...own.flatMap((key) => onList.get(key) ?? []), ...known]) };
+    const lists = own.map((key) => onList.get(key) ?? []);
+    const at = new Set(isLost ? [] : [...lists.flat(), ...known]);
+    return { section, at, sure: new Set(lists.flatMap((list) => (list.length === 1 ? list : []))) };
   });
 }
 
@@ -126,6 +130,16 @@ export function detailsAt(placed: readonly PlacedDetail[], shown: Iterable<numbe
 /** Text der Detailseiten, die sicher zu diesen Zeilen gehören; eine ohne Stelle beschreibt vielleicht einen anderen Kurs */
 export const detailsBeside = (placed: readonly PlacedDetail[], lines: readonly number[]): string =>
   placed.flatMap(({ section, at }) => (lines.some((n) => at.has(n)) ? [section] : [])).join("\n");
+
+/** Die einzige Detailseite, die sicher zu diesen Zeilen gehört und auf die das zutrifft */
+export function pageBeside(
+  placed: readonly PlacedDetail[],
+  lines: readonly number[],
+  isWanted: (section: string) => boolean,
+): string | undefined {
+  const [page, another] = placed.filter(({ section, sure }) => lines.some((n) => sure.has(n)) && isWanted(section));
+  return page && !another ? addressOf(page.section) : undefined;
+}
 
 /**
  * Zeilen, die beim Aufteilen auch für ihre Detailseiten zählen: jede Seite dort, wo sie zum ersten Mal gezeigt wird. Bei

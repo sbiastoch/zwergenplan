@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describesCourse, namesSlot, otherEnd, unstated, unstatedInTitle } from "./evidence.ts";
+import { describesCourse, labelledPrice, namesSlot, otherEnd, unstated, unstatedInTitle } from "./evidence.ts";
 import type { RawEvent } from "./raw.ts";
 
 const TODAY = "2026-12-26";
@@ -118,6 +118,20 @@ describe("unstated: Preis", () => {
   it("ohne Betrag gibt es nichts zu prüfen", () => {
     expect(check(text, weekly(), "auf Anfrage")).toEqual([]);
     expect(check(text, weekly())).toEqual([]);
+  });
+});
+
+describe("labelledPrice", () => {
+  it.each([
+    ["dahinter", "Entgelt: 45,00 €", 45],
+    ["darunter", "Kursgebühr\n87,50 €", 87.5],
+    ["null", "Entgelt\n0,00 €", 0],
+    ["zweimal derselbe", "Kosten 12 €\nPreis: 12,00 Euro", 12],
+    ["zwei verschiedene", "Gebühr: 45 € (Mitglieder 30 €)", undefined],
+    ["nur Storno und Material", "Stornogebühr 10 €\nMaterialkosten 5 €\nKostenlos parken, Ticket 3 €", undefined],
+    ["zu weit weg", "Kosten\nHinweise\nMitbringen\nSpende 5 €", undefined],
+  ])("%s", (_, text, price) => {
+    expect(labelledPrice(text)).toBe(price);
   });
 });
 

@@ -6,6 +6,7 @@ import {
   keywords,
   ratio,
   sameCoreTitle,
+  similarName,
   similarTitle,
 } from "./similar.ts";
 
@@ -25,6 +26,24 @@ describe("similar", () => {
     expect(similarTitle("Musikzwerge für Eltern mit Baby", "Musikzwerge (3–12 Monate)")).toBe(true);
     expect(similarTitle("Mini-Club", "Miniclub")).toBe(true);
     expect(similarTitle("Krabbelgruppe", "Babymassage")).toBe(false);
+  });
+});
+
+describe("similarName", () => {
+  it.each([
+    ["Japanische Spielgruppe (1–3 Jahre), Fr 09:30 Uhr", "Montessori English Playgroup, 1–3 Jahre, Fr 9:30 Uhr"],
+    ["Montessori Playgroup am Freitag", "Japanischer Singkreis am Freitag"],
+    // als ganze Titel verschieden, nach ihren Kernwörtern ähnlich: nie großzügiger als `similarTitle`
+    ["Spielkreis, Di 09:30–11:00 Uhr", "Singkreis (0–1 J.)"],
+  ])("trennt „%s“ und „%s“", (a, b) => {
+    expect(similarName(a, b)).toBe(false);
+  });
+
+  it.each([
+    ["Musikzwerge ab 6 Mon., Mi 10:30 Uhr", "Musikzwerge (ab 6 Monate), Mi 10:30 Uhr"],
+    ["Mini-Club, Mo 9 Uhr", "Miniclub, Mo 9 Uhr"],
+  ])("hält „%s“ und „%s“ für eins", (a, b) => {
+    expect(similarName(a, b)).toBe(true);
   });
 });
 

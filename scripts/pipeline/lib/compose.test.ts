@@ -312,6 +312,58 @@ describe("compose: bekannte Angebote", () => {
       expect(read(fresh)).toEqual(wanted);
     });
 
+    describe("steht auf der Liste etwas, das nur seine Seite nennt, etwa die Kursnummer", () => {
+      const listed = [...HEAD, "Baby-Yoga", "Kurs 271-1", "Baby-Yoga", "Kurs 271-2"];
+      const at = (n: number, url: string) =>
+        `## Seite ${n}: ${url} (html)\nBaby-Yoga\nKurs 271-${n - 1}\nBeginn\n15.01.2027\n10:45 Uhr`;
+      const both = [at(2, ONE), at(3, TWO)].join("\n\n");
+      const yoga = (title: string, url = TEST_PAGE) => course(title, "10:45", "11:15", url);
+      const [first, second] = [yoga("Baby-Yoga 271-1"), yoga("Baby-Yoga 271-2")];
+      const urls = (
+        events: RawEvent[],
+        details: string,
+        absent: Partial<ComposeContext["absent"]> = {},
+        page = listed,
+      ) => {
+        const reading = { ...firstReading(page), events, asked: new Set(events.keys()) };
+        const known = Object.fromEntries(events.map((_, i) => [i, same(i === 0 ? "3-4" : "5-6")]));
+        const r = compose([answer({ known })], reading, {
+          ...ctx,
+          details,
+          absent: { unknown: [], gone: [], ...absent },
+        });
+        return r.offers.map((o) => [o.event.url, o.hasOwnPage ?? false]);
+      };
+
+      it("bekommt von zwei Kursen zur selben Zeit jeder seine, auch gegen den Link der Antwort", () => {
+        const wanted = [
+          [ONE, true],
+          [TWO, true],
+        ];
+        expect(urls([first, second], both)).toEqual(wanted);
+        expect(urls([yoga(first.title, TWO), yoga(second.title, ONE)], both)).toEqual(wanted);
+      });
+
+      it("Titel und Ort genügen nicht: Sie teilt vielleicht ein Kurs, dessen Seite fehlt", () => {
+        const page = [...HEAD, "Baby-Yoga", "freitags 10:45 Uhr", "Baby-Yoga", "freitags 10:45 Uhr"];
+        // Nur auf Tag und Uhrzeit gestützt gilt der Link nicht als sicher
+        expect(urls([first, second], at(2, ONE), {}, page).map(([, isSure]) => isSure)).toEqual([false, false]);
+      });
+
+      it("fehlt eine Seite, bekommt ihr Kurs nicht die des Nachbarn, obwohl dort nun allein sein Name steht", () => {
+        const only = at(2, ONE);
+        expect(urls([first, second], only, { unknown: [TWO] })).toEqual([
+          [TEST_PAGE, false],
+          [TEST_PAGE, false],
+        ]);
+        expect(urls([yoga(first.title, ONE), yoga(second.title, TWO)], only, { unknown: [TWO] })[1]).toEqual([
+          TWO,
+          false,
+        ]);
+        expect(urls([yoga(first.title, ONE), yoga(second.title, TWO)], only, { gone: [TWO] })[1]?.[0]).not.toBe(ONE);
+      });
+    });
+
     it("bleibt der Link im Zweifel, wie er ist", () => {
       // Zwei Kurse zur selben Zeit, aber nur eine Seite; oder zwei Seiten zu einem Kurs
       const twin = { ...early, title: "Baby 3–6 Monate, Bahn 2" };
