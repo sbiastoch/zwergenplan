@@ -5485,7 +5485,7 @@
       kind: html
       use: termine
       detail: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/spielgruppen-fruehfoerderung/kurs/
-      hint: Nur Gruppen mit Kindern bis 3 Jahre; Gruppen für 3- bis 6-Jährige und Elternkurse ohne Kind weglassen
+      hint: Nur Gruppen mit Kindern bis 3 Jahre; Gruppen für 3- bis 6-Jährige und Elternkurse ohne Kind weglassen. Widerspricht sich eine Kursseite beim Alter, gelten Seitentitel und Beschreibung
     - url: https://www.asg-bildungsforum.de/kurse/familie/eltern-kind-kurse/elternstart-nrw/kategorie/Elternstart+NRW/1380
       kind: html
       use: termine

@@ -144,3 +144,17 @@ Katalogzeilen und Code gehen zusammen nach `main`; kämen die `detail`-Zeilen al
 
 - **Übernommen:** Die sichere Seite eines anderen gilt auch gegen den Link der Antwort nicht; Absage nur auf der Liste; Beginn und Ende sind keine Aufzählung; bekannte Termine bleiben, wenn die Seite fehlt (`keptDates`); Ausweichkurs ohne eigene Seite; erster und letzter Tag, neues Format; UTC; engere Preiszeile; alles zum Ort zuerst.
 - **Als Risiko genannt:** eine dauerhaft gestörte Seite ohne Angebot, mehr Folgelesungen.
+
+## Trockenläufe (2026-12-30, Codestand 41c65bb9)
+
+| | efa | ASG |
+|---|---|---|
+| Kurse mit eigener Kursseite | 170 von 171 | 129 von 129 |
+| Davon genau die Termine der Seite (wo sie aufzählt) | 170 von 170 | 128 von 128 |
+| Preis fehlt, obwohl die Seite einen nennt | 0 (ein 0-€-Kurs nennt die Umlage) | 0 |
+| Angebote ohne Preis in der App | 0 (vorher 135) | 60 (vorher 160), alle auf der gehaltenen Liste |
+| IDs weg | 0 | 31, jede mit Urteil und Seite ab 3 Jahren |
+| Gehaltene Listen | keine | eine (Spielgruppen) |
+| Fehlende Seiten | keine | keine |
+
+Die gehaltene Liste hat das ID-Gate zu Recht angehalten: „Saturday Family Time“ (`zg45ypit`) ist laut Seitentitel und Beschreibung für 1- bis 2-Jährige, nur der Untertitel sagt „3-5“, und der Leser ließ den Kurs deswegen weg. Der Hinweis im Katalog sagt jetzt, was dann gilt. Greift er nicht, bleibt die Liste, wie sie war.
