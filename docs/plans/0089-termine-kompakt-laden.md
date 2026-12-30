@@ -1,4 +1,4 @@
-# Plan 0088 – Termine kompakt laden, damit die Startseite Luft hat
+# Plan 0089 – Termine kompakt laden, damit die Startseite Luft hat
 
 Status: in Umsetzung
 Datum: 2026-12-30
@@ -119,3 +119,10 @@ Alles übernommen:
 - **M1** Zwei Commits, Rückweg nimmt nur die Leser zurück. **M2** Stellen in den E2E-Specs aufgezählt. **M3** Ziel und Abnahme als schlechtester Wert aus mehreren Läufen, mit festgelegtem nächsten Schritt; beide LCP-Tests geben ihren Wert aus. **M4** Abweichende Angebote gehen ganz mit `sessions` durch.
 - **m1** Union-Typ. **m2** Rundreise durch JSON. **m3** entfällt: Der Offset folgt aus dem Zeitpunkt, `base` und `offsets` gibt es nicht mehr. **m4** bis **m9** eingearbeitet.
 - **m10** gemessen: Beginn und Dauer je Termin ergeben 88 bis 90 kB. Die Abstände in Minuten sind so klein wie der erste Entwurf und einfacher.
+
+## Umsetzung (2026-12-30)
+
+- **Nummer:** Der Plan entstand als 0088. Dieselbe Nummer hatte eine parallele Session für die Region Potsdam vergeben, die zuerst live war. Commits vor der Umbenennung nennen ihn deshalb „Plan 0088“.
+- **Größe (gzip):** vgn 64, vrr 91, oldenburg 13 kB, vorher 114, 156 und 28.
+- **Abnahme:** Job „Messungen“ fünfmal auf dem Branch (Lauf 52715770069, Datenstand vom 30.12.): Start 1824, 1800, 1944, 2132, 1860 ms; mit Service Worker, erster Besuch 1880, 1832, 1960, 2116, 1872 ms. Der schlechteste Wert liegt unter 2400 ms, „weniger Kacheln beim ersten Zeichnen“ war nicht nötig. Zum Vergleich `main` am selben Morgen ohne diese Änderung: 2520 und 2608 ms.
+- **Grenze:** `LCP_BUDGET_MS` steht seit dem 2026-12-30 auf 3000 ms (Nutzerentscheid in der parallelen Session, `e2e/vitals.ts`). Dieser Plan ändert daran nichts.

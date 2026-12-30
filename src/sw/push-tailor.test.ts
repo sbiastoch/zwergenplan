@@ -36,7 +36,7 @@ function env(
       fetched.push(path);
       if (options.hang) return new Promise(() => undefined);
       if (options.siteFails) throw new TypeError("offline");
-      // wie der Build sie schreibt (Plan 0088)
+      // wie der Build sie schreibt (Plan 0089)
       const { offers: placed, offersWithoutPlace } = packSite({
         generatedAt: "",
         offers: [...(options.site ?? offers)].filter(hasPlace),

@@ -1,5 +1,5 @@
 /**
- * Dateiformat von `angebote.json` (Plan 0088, E1; ADR 0058): `SiteData`, nur die Termine kompakt. Ausgeschrieben waren
+ * Dateiformat von `angebote.json` (Plan 0089, E1; ADR 0058): `SiteData`, nur die Termine kompakt. Ausgeschrieben waren
  * sie die Hälfte dessen, worauf die erste Kachel wartet. Kommt in App und Service Worker, deshalb rein und ohne Zod.
  */
 import type { PlacedOffer, SiteData, SiteOffer } from "./site-data.ts";

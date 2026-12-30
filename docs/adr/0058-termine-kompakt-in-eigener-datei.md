@@ -1,10 +1,10 @@
 # ADR 0058 – Die App lädt die Termine kompakt, in einer eigenen Datei
 
-Status: angenommen (2026-12-30), mit Plan 0088. **Ergänzt** ADR 0010 (ein Modul mehr auf der Allowlist) und **ändert** in allen früheren ADRs (vor allem 0011, 0013, 0014, 0037, 0038, 0042, 0043, 0053, 0057), was dort „`site.json`“ heißt: Die App und der Service Worker laden seitdem `angebote.json`.
+Status: angenommen (2026-12-30), mit Plan 0089. **Ergänzt** ADR 0010 (ein Modul mehr auf der Allowlist) und **ändert** in allen früheren ADRs (vor allem 0011, 0013, 0014, 0037, 0038, 0042, 0043, 0053, 0057), was dort „`site.json`“ heißt: Die App und der Service Worker laden seitdem `angebote.json`.
 
 ## Kontext
 
-- Die Startseite lag in der Messung dauerhaft knapp unter der Grenze von 2,5 s und auf langsamen Runnern darüber (Plan 0088, „Anlass“). Bis zur ersten Kachel müssen JS, CSS und alle Angebote geladen sein.
+- Die Startseite lag in der Messung dauerhaft knapp unter der Grenze von 2,5 s und auf langsamen Runnern darüber (Plan 0089, „Anlass“). Bis zur ersten Kachel müssen JS, CSS und alle Angebote geladen sein.
 - Die Hälfte der Angebotsdatei waren Termine, jeder mit zwei vollen Zeitpunkten, obwohl fast alle Wochenreihen sind.
 - Alte App-Stände leben im Service Worker und in offenen Tabs weiter. Sie lesen `site.json` und erwarten dort ausgeschriebene Termine.
 

@@ -44,7 +44,7 @@ interface Target {
 const TRANSIT_FILES = /^data\/(?:[a-z]+\/)?(?:wegzeit|linien)\.json$/;
 /** je Netz eine (Plan 0078, E4) */
 const SITE_FILE = /^data\/(?:[a-z]+\/)?angebote\.json$/;
-/** hieß bis Plan 0088 so; nur noch für alte App-Stände, dieser Service Worker hält sie nicht vor (ADR 0058) */
+/** hieß bis Plan 0089 so; nur noch für alte App-Stände, dieser Service Worker hält sie nicht vor (ADR 0058) */
 const LEGACY_SITE_FILE = /^data\/(?:[a-z]+\/)?site\.json$/;
 
 /** Die Regeln in Prüfreihenfolge: Die erste passende gilt. Pfadregeln stehen vor der Navigationsregel. */
@@ -102,7 +102,7 @@ export function assetsToEvict(keys: readonly string[], keep: ReadonlySet<string>
   return keys.filter((key) => !keep.has(key)).slice(0, excess);
 }
 
-/** Kopien aus der Zeit vor Plan 0088: Keine App dieses Stands liest sie */
+/** Kopien aus der Zeit vor Plan 0089: Keine App dieses Stands liest sie */
 export const legacySites = (urls: readonly string[], scope: string): string[] =>
   urls.filter((url) => url.startsWith(scope) && LEGACY_SITE_FILE.test(url.slice(scope.length)));
 

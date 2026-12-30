@@ -256,7 +256,7 @@ module.exports = {
       name: "data-domain-runtime-allowlist",
       severity: "error",
       comment:
-        "src/data importiert aus src/domain zur Laufzeit nur reine Hilfen ohne Zod (ADR 0010): geo (Runden, Stadtgrenze), data-path (Pfad je Netz, ohne weitere Importe; Plan 0078, E3) und site-file (packt die Termine aus angebote.json aus; Plan 0088, E1). Typ-Importe sind frei.",
+        "src/data importiert aus src/domain zur Laufzeit nur reine Hilfen ohne Zod (ADR 0010): geo (Runden, Stadtgrenze), data-path (Pfad je Netz, ohne weitere Importe; Plan 0078, E3) und site-file (packt die Termine aus angebote.json aus; Plan 0089, E1). Typ-Importe sind frei.",
       from: { path: "^src/data/", pathNot: "\\.test\\.ts$" },
       to: {
         path: "^src/domain/",

@@ -394,7 +394,7 @@ test.describe("Laufzeit-Cache der Daten (Arch-Review Stufe 1, B1)", () => {
     await expect(page.getByRole("dialog").getByText(KRABBELTREFF_TRAM)).toBeVisible();
   });
 
-  test("eine Kopie von site.json aus der Zeit vor Plan 0088 ist nach dem Aktivieren weg", async ({ page }) => {
+  test("eine Kopie von site.json aus der Zeit vor Plan 0089 ist nach dem Aktivieren weg", async ({ page }) => {
     // vor der ersten Registrierung angelegt, wie sie ein alter Service Worker hinterließ
     await page.goto("./impressum/");
     await page.evaluate(async () => {

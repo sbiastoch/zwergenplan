@@ -119,7 +119,7 @@ describe("Fehlerarten (Plan 0008, E5)", () => {
     expect(String(error.cause)).toContain("503");
   });
 
-  it("packt die Termine aus (Plan 0088)", async () => {
+  it("packt die Termine aus (Plan 0089)", async () => {
     const offers = [{ id: "a", slots: { gaps: [Date.UTC(2026, 10, 4, 8) / 60_000], minutes: 45 } }];
     const packed = async () => new Response(JSON.stringify({ ...DATA, offers }), { status: 200 });
     expect((await loadSiteData("vgn", env({ fetch: packed }))).offers).toEqual([

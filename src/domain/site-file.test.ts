@@ -18,7 +18,7 @@ const withSessions = (sessions: SiteOffer["sessions"]): SiteData => ({
 });
 const isPacked = ({ offers }: SiteFile) => offers.every((o) => "slots" in o && !("sessions" in o));
 
-describe("angebote.json (Plan 0088, E1)", () => {
+describe("angebote.json (Plan 0089, E1)", () => {
   it.each([
     [
       "Wochenreihe über beide Zeitumstellungen",

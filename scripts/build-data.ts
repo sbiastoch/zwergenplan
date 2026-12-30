@@ -93,7 +93,7 @@ for (const { network, site, directory } of stocks) {
     throw new Error(`angebote.json (${network}): Die gepackten Termine ergeben nicht dieselben Angebote`);
   }
   write(`data/${siteDataPath(network, "angebote.json")}`, packed);
-  // Für App-Stände vor Plan 0088 in Service Workern und offenen Tabs (E2); Ende: docs/ideas.md
+  // Für App-Stände vor Plan 0089 in Service Workern und offenen Tabs (E2); Ende: docs/ideas.md
   write(`data/${siteDataPath(network, "site.json")}`, JSON.stringify(site));
   // derselbe Datenstand wie angebote.json: Weicht er im Browser ab, lädt ensureFresh einmal neu (src/data/providers.ts)
   // Übergang (Plan 0030, Review M1): Ein Tab, der seit dem Deploy sichtbar blieb, läuft noch mit altem Code, der
