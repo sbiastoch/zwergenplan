@@ -39,9 +39,12 @@ const AGED_GROUP =
 export const namesAgedGroup = (hint: string, text: string): boolean =>
   [...hint.matchAll(AGED_GROUP)].some(([, name = ""]) => !NO_GROUP.test(name) && text.includes(name));
 
+/** Nennt der Text ein Alter unter 3 als Spanne oder Grenze? */
+export const namesUnderThree = (text: string): boolean => UNDER_THREE.test(text);
+
 export function isRelevant(...texts: Array<string | null | undefined>): boolean {
   const text = texts.filter(Boolean).join(" ");
-  return RELEVANT.test(text) || UNDER_THREE.test(text);
+  return RELEVANT.test(text) || namesUnderThree(text);
 }
 
 /**

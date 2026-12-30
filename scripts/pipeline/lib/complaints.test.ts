@@ -217,6 +217,19 @@ describe("complaintsOf: Gründe, die der Text widerlegt", () => {
     expect(complaints(["Rückbildung mit Baby, Mo 9 Uhr"], [], { 3: "kein-kinderangebot" })).toHaveLength(1);
   });
 
+  it("aussortiert, obwohl die Zeile ein Alter unter 3 nennt (Plan 0096, E8)", () => {
+    expect(complaints(["Familienturnen ca 2,5-5 Jahre", "Do 16.45-17.30"], [], { 3: "ab-3", 4: "ab-3" })).toEqual([
+      "Zeile 3 („Familienturnen ca 2,5-5 Jahre“): ab-3, aber die Zeile nennt ein Alter unter 3 Jahren",
+    ]);
+    expect(complaints(["Kleine Entdecker für Kinder von 2-3 Jahren, Mi 16 Uhr"], [], { 3: "ohne-kind" })).toHaveLength(
+      1,
+    );
+    expect(complaints(["Eltern-Kind-Turnen 3-5 Jahre, Do 16 Uhr"], [], { 3: "ab-3" })).toEqual([]);
+    expect(complaints(["Erste Hilfe für Säuglinge und Kleinkinder, Sa 10 Uhr"], [], { 3: "ohne-kind" })).toEqual([]);
+    // Ein anderer Veranstalter bleibt es auch mit Altersangabe
+    expect(complaints(["Babyfit 1-2 Jahre, Mo 9 Uhr"], [], { 3: "fremd" })).toEqual([]);
+  });
+
   it("ohne Termin: Auch wo Tag und Uhrzeit stehen, kann der Start noch in Planung sein", () => {
     const page = ["Yoga mit Baby", "mittwochs 17.30 Uhr", "Start in Planung"];
     expect(complaints(page, [], { 4: "ohne-termin" })).toEqual([]);

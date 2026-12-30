@@ -215,7 +215,7 @@
     - url: https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Kleinkinder&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF
       kind: json-api
       use: termine
-      hint: "url https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html"
+      hint: "Gruppen von Vereinen im Kulturladen gehören dazu, etwa die ungarische Mini-Kindergruppe (2–4 Jahre, mit Eltern). url https://www.nuernberg.de/internet/kuf_kultur/kinder_familie_kurse.html"
     - url: https://www.nuernberg.de/cgi-bin/ajax_vk.pl?SUCHTEXT=Baby&AUSGABEFELDER=TITEL,UNTERTITEL,BESCHREIBUNG,DATUM,ORT&MAX_LIMIT=100&ALLETERMINE=1&ORDER=DATUM&START_DATUM={von}&USERNAME=KundF
       kind: json-api
       use: termine
@@ -829,7 +829,7 @@
     - url: https://www.hebammen-johannis.de/kurse
       kind: html
       use: termine
-      hint: Termine als Freitext
+      hint: Termine als Freitext. „Tanzen für Mama & Baby“ (dienstags, Sophie) gehört zu diesem Anbieter; Yoga mit Baby hat einen eigenen Eintrag
     - url: https://www.wolfpack.yoga
       kind: html
       use: termine
@@ -838,7 +838,7 @@
     shown: nein
     how: Keine Platzanzeige; Anmeldung per Telefon/Mail bei der jeweiligen Kursleitung
     system: keins
-  verified: 2026-10-04
+  verified: 2026-12-30
   notes:
     - Babymassage nach Leboyer auf Anfrage (Do vormittags, 90 €); Yoga mit Baby 3-12 M. (Do 9:15, 96 €, nächste Starts auf Seite teils veraltet); Tanzen für Mama & Baby in der Trage (Di 11:15, 80 €); Musikgarten; Erste Hilfe am Kind (Babys bis 6 M. dürfen mit). Rückbildung OHNE Baby und nur für betreute Frauen.
     - Musikgarten-Cuesta-Buchungsseite tot (HTTP 500, fremde Inhalte) – entfernt. Yoga mit Baby aktuell auf wolfpack.yoga/yoga-mit-baby
@@ -1308,9 +1308,11 @@
     - url: https://www.evangelische-termine.de/ical?vid=562
       kind: ical
       use: termine
+      hint: Die Flitzefüchse sind eine Eltern-Kind-Gruppe für Kleinkinder, die schon laufen, bis 5 Jahre; also aufnehmen
     - url: https://www.emmaus-nuernberg.de/gemeindeleben/kinder-familien/die-kleinen.html
       kind: html
       use: termine
+      hint: Nur die Krabbelzwerge; die Flitzefüchse stehen mit ihren einzelnen Terminen im Kalender der Gemeinde
   availability:
     shown: nein
     system: evangelische-termine.de
@@ -5070,7 +5072,7 @@
     - url: https://www.sportgeister.de/uebersicht_sportgruppen_und_freie_plaetze
       kind: html
       use: termine
-      hint: Gruppenliste mit Stadtteil/Adresse, Inhalt, Tag/Uhrzeit und freien Plätzen. Nur Eltern-Kind-Turnen aufnehmen; Familienturnen, Kinderturnen, Fußball und Multisport weglassen.
+      hint: Gruppenliste mit Stadtteil/Adresse, Inhalt, Tag/Uhrzeit und Plätzen. Turnen mit Alter ab 2 oder 2,5 Jahren aufnehmen, auch Familienturnen; Gruppen ab 3 Jahren, Fußball und Multisport weglassen
     - url: https://www.sportgeister.de/bewegungsangebote
       kind: html
       use: info
@@ -5078,12 +5080,12 @@
     shown: ja
     how: Spalte „N Plätze“ je Gruppe (0 Plätze = voll); Buchung im Onlineportal nach Anmeldung
     system: ClubDesk
-  verified: 2026-10-24
+  verified: 2026-12-30
   notes:
     - Gruppen laufen fortlaufend, Wochenplan ohne Einzeltermine. Eltern-Kind-Turnen ca. 1,5 bis 3,5 Jahre; die Liste nennt meist 2 bis 4 Jahre.
     - Homepage und Buchungsportal sind laut Seite nicht synchron.
     - PLZ der Hallen nicht von der Quelle, aus Schulverzeichnissen ergänzt (Konkordiastr. 40219, Paulusplatz 40237, Flurstr. 40235, Lindenstr. 102 40233, Wersten 40591). Die Gruppe „Bilk, Florastr. (Realschule)“ ist ohne Hausnummer und nicht als Ort angelegt.
-    - Zusätzlich Kurs Familienturnen am Samstag (sportgeister.de/kurs_familienturnen_am_samstag) nicht geprüft.
+    - "2026-12-30: Kurs Familienturnen am Samstag (sportgeister.de/kurs_familienturnen_am_samstag) ist für ca. 3–5 Jahre, nicht aufgenommen. Der hint schloss bis dahin jedes Familienturnen aus, auch das am Donnerstag ab 2,5 Jahren (Plan 0096, E8)"
   venues:
     - id: sportgeister-duesseldorf
       name: Turnhalle Konkordiastraße (Bilk)
