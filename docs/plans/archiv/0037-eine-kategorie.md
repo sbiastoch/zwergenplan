@@ -1,6 +1,6 @@
 # Plan 0037 – Eine Kategorie je Angebot
 
-Status: in Umsetzung
+Status: abgeschlossen, live seit 6d51ae83 (2026-12-30).
 Datum: 2026-10-12
 Bezug:
 - ADR 0030 (neu, `docs/adr/0030-eine-kategorie-je-angebot.md`): löst ADR 0003, Punkt „Themen und Kategorien“, und die Invariante „Kategorien werden berechnet, nie gespeichert“ (`docs/architecture.md`, ADR 0012) teilweise ab

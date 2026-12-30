@@ -1,6 +1,6 @@
 # Plan 0048 – Nachtlauf: die Programmseite als Einheit, ein Wächter, ein Abruf
 
-Status: in Umsetzung (S1 live seit `4328b2d`, Umstellung `32ca5b8` am 2026-10-27; Nachtrag 3 live seit `62f6180`; S2 Wächter live seit `28509f1`; Nachtrag 4 Modellwechsel live seit `dde68a2`; Nachtrag 5 Token-Bremse je Modell; S3 Abruf live seit `b8bcd4a`, N1 entschieden: Standard `neu`; S4 Grenzen und S5 Abschluss umgesetzt am 2026-12-30, noch nicht live)
+Status: abgeschlossen, live seit 6d51ae83 (2026-12-30). Die Schnitte S1 bis S3 sind seit Oktober live (`4328b2d`, `28509f1`, `dde68a2`, `b8bcd4a`), S4 und S5 seit diesem Stand.
 Datum: 2026-10-26
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`): Punkte 1 (ein Abruf), 2 (Einheit Seite), 3 (Zustand und Gesundheit), 5 (Wächter) und 7 (Grenzen nach Qualität). Dieser Plan setzt sie um.

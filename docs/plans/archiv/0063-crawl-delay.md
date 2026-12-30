@@ -4,7 +4,7 @@ Status: abgeschlossen, live seit d82b66f1 (2026-12-12). Abnahme Punkt 4: erster 
 Datum: 2026-12-12
 Bezug:
 - **ADR 0033** (`docs/adr/0033-crawling-architektur.md`), Punkt 1 (ein Abruf, robots.txt für jeden Seitenabruf). Dieser Plan ergänzt Punkt 1 um `Crawl-delay` (Nachtrag zum ADR, E7).
-- Plan 0048 (`docs/plans/0048-nachtlauf-seite-als-einheit.md`), E8 (Abruf mit User-Agent und robots.txt) und Nicht-Ziele: „`Crawl-delay`: später, wenn eine Website es verlangt.“ Jetzt verlangen es fünf Hosts des Katalogs.
+- Plan 0048 (`docs/plans/archiv/0048-nachtlauf-seite-als-einheit.md`), E8 (Abruf mit User-Agent und robots.txt) und Nicht-Ziele: „`Crawl-delay`: später, wenn eine Website es verlangt.“ Jetzt verlangen es fünf Hosts des Katalogs.
 - Plan 0049 (`docs/plans/archiv/0049-seitenfinder.md`), Ziel 4 („Höflich“: ein Abruf je Sekunde und Host), E1 (Abruf des Seitenfinders) und Schritt F. Er läuft parallel; die Berührungspunkte stehen unten.
 
 ## Anlass
