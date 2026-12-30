@@ -191,6 +191,7 @@ Restpunkte archivierter Pläne (Plan 0027, Etappe 6, Nutzerentscheid 3). Die Ein
   - GVO Oldenburg (Eltern-Kind-Turnen): `robots.txt` erlaubt die Seite, der Server antwortet dem Abruf aber mit einer Bot-Prüfung statt mit dem Programm. Umgangen wird sie nicht; es bliebe, den Verein zu fragen.
   - Nicole Rohlfs (Babymassage): `robots.txt` sperrt die ganze Website für alle. Ob eine Ausnahme nach ADR 0054 in Frage kommt, ist nicht geprüft.
   - Musik mit Wiebke hat erst mit dem nächsten Starttermin wieder Angebote.
+- **„Ferienzeit“ heißt alle Schulferien** (Plan 0088, Güte vom 2026-12-30, `o9c4ds7n`): „Der Krabbeltreff findet während der Ferienzeit nicht statt“ löst in `lib/complaints.ts` den Einwand „nicht alle Ferien“ aus, und die Ferientage bleiben mit „?“ stehen statt zu entfallen. Braucht einen Unit-Test und eine Prüfung an den übrigen Anbietern.
 - **Potsdam: Anbieter, die noch fehlen** (Plan 0088, nachgesehen am 2026-12-30; der Trockenlauf hat sie nicht im Zustand vermerkt, also von Hand wieder ansehen):
   - Werner-Alfred-Bad (Babyschwimmen ab 5 Monaten): Zeiten nur im eingebetteten Buchungssystem auf `werneralfredbad.de/kursbuchungen/`, im Abruf leer.
   - Städtische Musikschule (Klanggarten, 6 Monate bis 3 Jahre): Kurszeiten nur auf `vv.potsdam.de`, robots.txt dort nicht erreichbar (HTTP 503).

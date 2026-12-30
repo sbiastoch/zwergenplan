@@ -114,6 +114,8 @@ Lauf 52712672167 auf dem Branch, grün: 16 Anbieter, **102 Angebote**, 3 215 Ter
 - `treffpunkt-freizeit`: Der „AKI - Kids Club“ ist ein Raum im Haus, der `hint` sagt es. MAMA Workout, Känguru-Tanzen und GESCHWISTERsport nennen kein Ende und behalten nur ihren nächsten Termin (ADR 0048, Punkt 3).
 - `schwimmschule-kugelfisch`: Das Turnen am Montag fehlte (Seite: „immer Montag oder Mittwoch“), jetzt per `hint`. Der erste Wortlaut machte daraus einen Kurs mit einem Termin (Lauf 52724073279, 100 Angebote); seit der `hint` „Wochengruppe“ und die vier Zeiten nennt, stimmen alle vier Gruppen (lokaler Trockenlauf). Der Kursplan der Wasserkurse ist nur ein grobes Schema ohne Termine und keine Programmseite mehr.
 
+**Güte (Schritt 4), am 2026-12-30 bestanden:** gemessen an der zweiten Probenacht (Lauf 52727717327), damit der Katalog erst danach live geht. Tabelle und Ursachen in `evals/guete.md`, „Potsdam“.
+
 ## Tests
 
 - `regions.test.ts`: Alter Markt und Stadtgrenze in der bbox, Umland und Berlin draußen, Netz-bboxen ohne Überlappung (vorhandener Test), `kreis`.
